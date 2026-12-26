@@ -28,6 +28,8 @@ export async function GET() {
         league: {
           include: {
             members: {
+              // A child a parent has removed is never shown.
+              where:   { student: { deletedAt: null } },
               orderBy: { weeklyXP: 'desc' },
               include: {
                 student: {

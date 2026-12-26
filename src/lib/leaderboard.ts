@@ -378,8 +378,9 @@ async function closeLeague(leagueId: string, tier: number, weekStart: Date): Pro
     });
     if (alreadyRanked > 0) return false;
 
+    // A child a parent has removed is not ranked, moved or given an award.
     const members = await tx.leagueMembership.findMany({
-      where:   { leagueId },
+      where:   { leagueId, student: { deletedAt: null } },
       orderBy: [{ weeklyXP: 'desc' }, { id: 'asc' }],
       include: { student: { select: { currentLeagueTier: true } } },
     });

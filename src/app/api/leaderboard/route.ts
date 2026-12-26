@@ -21,7 +21,7 @@ export async function GET() {
     // Get the student's current membership
     const membership = await prisma.leagueMembership.findFirst({
       where:   { studentId, league: { weekStart } },
-      include: { league: { include: { members: { include: { student: { select: { id: true, name: true, displayName: true, avatarColor: true, hiddenFromLeaderboard: true } } } } } } },
+      include: { league: { include: { members: { where: { student: { deletedAt: null } }, include: { student: { select: { id: true, name: true, displayName: true, avatarColor: true, hiddenFromLeaderboard: true } } } } } } },
     });
 
     if (!membership) {
@@ -31,6 +31,7 @@ export async function GET() {
     const { league } = membership;
 
     // Build ranked members (live ranks by weeklyXP desc)
+    // Removed children (deletedAt set) are left out by the query above.
     // A child who chose "Hide from leaderboard" is not shown to league-mates
     // (they still see themself).
     const visibleMembers = league.members.filter(
