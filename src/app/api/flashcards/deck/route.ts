@@ -7,7 +7,9 @@ import {
 } from '@/data/flashcardData';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { shuffle } from '@/lib/shuffle';
+import { istDayStart } from '@/lib/sharedUtils';
 import { logError } from '@/lib/logger';
+import type { QuizOption } from '@/lib/quizBlitz';
 import type { FlashCard } from '@/types';
 
 export const dynamic = 'force-dynamic';
@@ -17,6 +19,72 @@ const NO_STORE = { 'Cache-Control': 'private, no-store' };
 
 // Leitner box → review interval in days
 const BOX_INTERVALS = [0, 1, 2, 5, 14, 30]; // index 0 unused; box 1→1d, box 2→2d, etc.
+
+/**
+ * Four answer choices (A-D) for a quiz card: the card's own back text, and
+ * three distractors from the same grade, same topic first, each a different
+ * text. Built on the server so the quiz modes do not need the card bank.
+ */
+function generateMCQOptions(
+  correctCard: FlashCard,
+  gradePool: FlashCard[],
+  usedDistractorIds: Set<string>,
+): QuizOption[] {
+  const correctText = correctCard.back.trim();
+
+  // Collect distractor candidates (prioritize same topic, same grade)
+  const sameTopic = gradePool.filter(
+    (c) => c.topicId === correctCard.topicId && c.id !== correctCard.id && c.back.trim() !== correctText,
+  );
+  const sameGrade = gradePool.filter(
+    (c) =>
+      c.id !== correctCard.id &&
+      c.back.trim() !== correctText &&
+      c.topicId !== correctCard.topicId,
+  );
+
+  // Priority: same topic first, then same grade, avoid already-used
+  const pool = [
+    ...shuffle(sameTopic.filter((c) => !usedDistractorIds.has(c.id))),
+    ...shuffle(sameGrade.filter((c) => !usedDistractorIds.has(c.id))),
+    ...shuffle(sameTopic), // fallback: reuse if needed
+    ...shuffle(sameGrade),
+  ];
+
+  // Pick 3 unique distractors (unique by back text)
+  const distractors: FlashCard[] = [];
+  const usedTexts = new Set([correctText.toLowerCase()]);
+
+  for (const card of pool) {
+    if (distractors.length >= 3) break;
+    const text = card.back.trim().toLowerCase();
+    if (!usedTexts.has(text)) {
+      usedTexts.add(text);
+      distractors.push(card);
+      usedDistractorIds.add(card.id);
+    }
+  }
+
+  // Build options array
+  const labels = ['A', 'B', 'C', 'D'];
+  const rawOptions = [
+    { text: correctCard.back, isCorrect: true },
+    ...distractors.map((d) => ({ text: d.back, isCorrect: false })),
+  ];
+
+  // Pad if we couldn't find enough distractors
+  while (rawOptions.length < 4) {
+    rawOptions.push({ text: '—', isCorrect: false });
+  }
+
+  // Shuffle and assign labels
+  const shuffled = shuffle(rawOptions);
+  return shuffled.map((opt, i) => ({
+    id: labels[i],
+    text: opt.text,
+    isCorrect: opt.isCorrect,
+  }));
+}
 
 /**
  * GET /api/flashcards/deck?studentId=xxx&grade=N&deck=due|quick|mental_math|voice|<topicId>
@@ -35,10 +103,21 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   const { searchParams } = new URL(req.url);
-  const grade = parseInt(searchParams.get('grade') ?? '4', 10);
   const deckId = searchParams.get('deck') ?? 'quick';
+  // Quiz modes ask for the four answer choices of each card, built here so the
+  // whole card bank never has to be sent to the device.
+  const withOptions = searchParams.get('options') === '1';
 
   try {
+
+  // The grade asked for (a deep link can ask for another grade's cards), else
+  // the signed-in child's own grade.
+  const askedGrade = parseInt(searchParams.get('grade') ?? '', 10);
+  let grade = askedGrade >= 2 && askedGrade <= 9 ? askedGrade : 0;
+  if (!grade) {
+    const me = await prisma.student.findUnique({ where: { id: studentId }, select: { grade: true } });
+    grade = me?.grade ?? 4;
+  }
 
   // ── Resolve candidate cards ─────────────────────────────────────────────
   let candidates: FlashCard[];
@@ -60,9 +139,18 @@ export async function GET(req: Request) {
   } else {
     // topicId
     candidates = getFlashcardsByTopic(grade, deckId);
-    // Fallback: if no topic match for this grade, try all grades
+    // Not a topic of this grade: use the topic's cards of ONE other grade, the
+    // nearest one (the lower on a tie), never a mix of grades.
     if (candidates.length === 0) {
-      candidates = getAllFlashcards().filter((c) => c.topicId === deckId);
+      const inTopic = getAllFlashcards().filter((c) => c.topicId === deckId);
+      let nearest = 0;
+      for (let i = 0; i < inTopic.length; i++) {
+        const g = inTopic[i].grade;
+        const d = Math.abs(g - grade);
+        const best = Math.abs(nearest - grade);
+        if (!nearest || d < best || (d === best && g < nearest)) nearest = g;
+      }
+      candidates = nearest ? getFlashcardsByTopic(nearest, deckId) : [];
     }
   }
 
@@ -88,8 +176,7 @@ export async function GET(req: Request) {
   const now = new Date();
 
   // ── Daily new card cap: max 5 new cards introduced today ────────────────
-  const todayStart = new Date(now);
-  todayStart.setHours(0, 0, 0, 0);
+  const todayStart = istDayStart(now); // the child's day in India
   const newCardsSeenToday = await prisma.flashcardProgress.count({
     where: {
       studentId,
@@ -192,6 +279,8 @@ export async function GET(req: Request) {
   }
 
   // ── Attach progress data to each card for the client ────────────────────
+  // Distractors are not reused across the deck while others are left.
+  const usedDistractorIds = new Set<string>();
   const cardsWithProgress = deck.map((c) => {
     const p = progressMap.get(c.id);
     return {
@@ -200,6 +289,9 @@ export async function GET(req: Request) {
       timesSeen: p?.timesSeen ?? 0,
       timesCorrect: p?.timesCorrect ?? 0,
       streakOnCard: p?.streakOnCard ?? 0,
+      ...(withOptions
+        ? { options: generateMCQOptions(c, getFlashcardsForGrade(c.grade), usedDistractorIds) }
+        : {}),
     };
   });
 

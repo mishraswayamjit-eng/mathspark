@@ -133,7 +133,7 @@ interface SpeedRoundSessionProps {
 
 export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessionProps) {
   const router = useRouter();
-  const { fetchDeck } = useFlashcardDeck(deckId, { limit: 40 });
+  const { fetchDeck } = useFlashcardDeck(deckId, { limit: 40, withOptions: true });
   const { playCorrect, playWrong, playStreak, playMastery } = useSounds();
 
   const [phase, setPhase] = useState<Phase>('loading');
@@ -159,8 +159,12 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
   // Session
   const sessionSavedRef = useRef(false);
 
-  // XP tracking
-  const [sessionXP, setSessionXP] = useState<{ total: number; streakMultiplier: number; streakBonus: number } | null>(null);
+  // XP tracking: what the server credited, card by card, plus any streak
+  // milestone bonus it paid when the session was saved.
+  const [cardXP, setCardXP] = useState(0);
+  const [milestoneXP, setMilestoneXP] = useState(0);
+  // The question already answered: a second tap during the flash is ignored.
+  const answeredIndexRef = useRef(-1);
 
   // Concept journey suggestions
   const speedAccuracy = answered > 0 ? Math.round((correctCount / answered) * 100) : 0;
@@ -171,15 +175,12 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
   // ── Load deck ──────────────────────────────────────────────────────────────
 
   const loadDeck = useCallback(() => {
-    const grade = localStorage.getItem('mathspark_student_grade') || '4';
-
     fetchDeck()
       .then((data) => {
-        if (!data || data.cards.length === 0) {
+        const qs = data ? generateQuizQuestions(data.cards as CardWithProgress[]) : [];
+        if (!data || qs.length === 0) {
           setPhase('complete');
         } else {
-          const gradeNum = parseInt(grade, 10);
-          const qs = generateQuizQuestions(data.cards as CardWithProgress[], gradeNum);
           setQuestions(qs);
           setPhase('countdown');
         }
@@ -232,7 +233,7 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
     sessionSavedRef.current = true;
 
     const sid = localStorage.getItem('mathspark_student_id');
-    if (!sid) return;
+    if (!sid || answered === 0) return;
 
     playMastery();
 
@@ -248,9 +249,7 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
     })
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
       .then((data) => {
-        if (data.ok && data.xp) {
-          setSessionXP({ total: data.xp.total, streakMultiplier: data.xp.streakMultiplier, streakBonus: data.xp.streakBonus });
-        }
+        if (data.ok && data.xp) setMilestoneXP(data.xp.milestoneBonus ?? 0);
       })
       .catch((err) => logError('[fetch]', err));
   }, [phase, answered, correctCount, playMastery]);
@@ -263,20 +262,27 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
 
       const q = questions[currentIndex];
       if (!q) return;
+      if (answeredIndexRef.current === currentIndex) return;
+      answeredIndexRef.current = currentIndex;
 
       const selected = q.options.find((o) => o.id === optionId);
       const correct = selected?.isCorrect ?? false;
 
       setAnswered((prev) => prev + 1);
 
-      // Update Leitner (fire-and-forget)
+      // Update Leitner; the XP shown is what the server credited.
       const sid = localStorage.getItem('mathspark_student_id');
       if (sid) {
         fetch('/api/flashcards/progress', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ cardId: q.cardId, correct }),
-        }).catch((err) => logError('[fetch]', err));
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data && data.ok && data.xpEarned > 0) setCardXP((x) => x + data.xpEarned);
+          })
+          .catch((err) => logError('[fetch]', err));
       }
 
       if (correct) {
@@ -360,9 +366,10 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
         answered={answered}
         correctCount={correctCount}
         maxStreak={maxStreak}
-        sessionXP={sessionXP}
+        sessionXP={{ total: cardXP + milestoneXP, streakMultiplier: 1, streakBonus: 0 }}
         onPlayAgain={() => {
           sessionSavedRef.current = false;
+          answeredIndexRef.current = -1;
           setCurrentIndex(0);
           setCorrectCount(0);
           setAnswered(0);
@@ -371,7 +378,8 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
           setTimeRemaining(ROUND_DURATION_MS);
           setCountdownNum(3);
           setFlashColor(null);
-          setSessionXP(null);
+          setCardXP(0);
+          setMilestoneXP(0);
           setPhase('loading');
           loadDeck();
         }}
@@ -407,9 +415,9 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
               if (timerRef.current) clearInterval(timerRef.current);
               setPhase('complete');
             }}
-            className="text-white text-sm font-bold"
+            aria-label="Close" className="w-12 h-12 -ml-3 -my-2 flex items-center justify-center text-white text-lg font-bold"
           >
-            ✕
+            <span aria-hidden="true">✕</span>
           </button>
 
           <div className="flex items-center gap-3">

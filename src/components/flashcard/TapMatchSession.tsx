@@ -161,6 +161,9 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
   const sessionSavedRef = useRef(false);
   const elapsedRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const allCardsRef = useRef<CardWithProgress[]>([]);
+  // Pairs the child started from (turned first) and then missed: matched
+  // later, they are not counted as known.
+  const missedPairsRef = useRef<Set<string>>(new Set());
 
   // Concept journey suggestions
   const whatsNextSuggestions = useConceptSuggestions(
@@ -193,6 +196,7 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
     }
 
     setTiles(shuffle(tilePairs));
+    missedPairsRef.current = new Set();
     setFlippedIds([]);
     setMatchedPairIds(new Set());
     setMoves(0);
@@ -257,17 +261,19 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
     sessionSavedRef.current = true;
 
     const sid = localStorage.getItem('mathspark_student_id');
-    if (!sid) return;
+    if (!sid || totalPairs === 0) return;
 
     playMastery();
 
+    // One card per pair; a pair counts as known only when it was matched
+    // without a miss from its first tile.
     fetch('/api/flashcards/session', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         mode: 'match',
-        cardsReviewed: totalPairs * 2,
-        cardsCorrect: totalPairs,
+        cardsReviewed: totalPairs,
+        cardsCorrect: Math.max(0, totalPairs - missedPairsRef.current.size),
         duration: elapsed,
       }),
     }).catch((err) => logError('[fetch]', err));
@@ -316,7 +322,7 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
             fetch('/api/flashcards/progress', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ cardId: first.pairId, correct: true }),
+              body: JSON.stringify({ cardId: first.pairId, correct: !missedPairsRef.current.has(first.pairId) }),
             }).catch((err) => logError('[fetch]', err));
           }
 
@@ -331,7 +337,9 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
             setTimeout(() => setPhase('complete'), 500);
           }
         } else {
-          // Mismatch — flip back after delay
+          // Mismatch — flip back after delay. The card turned first was not
+          // matched to its answer, so it no longer counts as known.
+          missedPairsRef.current.add(first.pairId);
           setConsecutiveMatches(0);
           setIsLocked(true);
           playWrong();
@@ -400,9 +408,9 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
         <div className="flex items-center justify-between max-w-md mx-auto">
           <button
             onClick={() => router.push('/flashcards')}
-            className="text-white text-sm font-bold"
+            aria-label="Close" className="w-12 h-12 -ml-3 -my-2 flex items-center justify-center text-white text-lg font-bold"
           >
-            ✕
+            <span aria-hidden="true">✕</span>
           </button>
 
           <div className="flex items-center gap-3">

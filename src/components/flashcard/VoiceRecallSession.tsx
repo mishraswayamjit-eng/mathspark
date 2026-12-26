@@ -238,10 +238,10 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
   const [accumulatedXP, setAccumulatedXP] = useState(0);
   const [lastXP, setLastXP] = useState(0);
   const [xpTrigger, setXpTrigger] = useState(0);
-  const accumulatedBonusRef = useRef(0);
-  const [sessionXP, setSessionXP] = useState<{
-    total: number; streakMultiplier: number; streakBonus: number;
-  } | null>(null);
+  // Streak milestone bonus the server paid when the session was saved.
+  const [milestoneXP, setMilestoneXP] = useState(0);
+  // The card already marked: a second tap before the next card shows is ignored.
+  const answeredIndexRef = useRef(-1);
 
   // Concept journey suggestions
   const voiceAccuracy = completed > 0 ? Math.round((correctCount / completed) * 100) : 0;
@@ -367,6 +367,8 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
     (correct: boolean) => {
       const card = cards[currentIndex];
       if (!card) return;
+      if (answeredIndexRef.current === currentIndex) return;
+      answeredIndexRef.current = currentIndex;
 
       const sid = localStorage.getItem('mathspark_student_id');
 
@@ -396,8 +398,6 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
               setAccumulatedXP((prev) => prev + data.xpEarned);
               setLastXP(data.xpEarned);
               setXpTrigger(Date.now());
-              const bonus = (data.xpBreakdown?.levelUpBonus ?? 0) + (data.xpBreakdown?.masteryBonus ?? 0);
-              if (bonus > 0) accumulatedBonusRef.current += bonus;
             }
 
             // Celebrations
@@ -459,18 +459,11 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
         cardsReviewed: completed,
         cardsCorrect: correctCount,
         duration,
-        bonusXP: accumulatedBonusRef.current,
       }),
     })
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
       .then((data) => {
-        if (data.ok && data.xp) {
-          setSessionXP({
-            total: data.xp.total,
-            streakMultiplier: data.xp.streakMultiplier,
-            streakBonus: data.xp.streakBonus,
-          });
-        }
+        if (data.ok && data.xp) setMilestoneXP(data.xp.milestoneBonus ?? 0);
       })
       .catch((err) => logError('[fetch]', err));
   }, [startTime, completed, correctCount]);
@@ -530,17 +523,17 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
         cardsCorrect={correctCount}
         duration={duration}
         transitions={transitions}
-        sessionXP={sessionXP}
+        sessionXP={{ total: accumulatedXP + milestoneXP, streakMultiplier: 1, streakBonus: 0 }}
         onPlayAgain={() => {
           sessionSavedRef.current = false;
+          answeredIndexRef.current = -1;
           setCurrentIndex(0);
           setCompleted(0);
           setCorrectCount(0);
           setTransitions([]);
           setAccumulatedXP(0);
           setLastXP(0);
-          setSessionXP(null);
-          accumulatedBonusRef.current = 0;
+          setMilestoneXP(0);
           setPhase('loading');
           loadDeck();
         }}
@@ -597,9 +590,9 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
               if (completed > 0) saveSession();
               router.push('/flashcards');
             }}
-            className="text-white text-sm font-bold"
+            aria-label="Close" className="w-12 h-12 -ml-3 -my-2 flex items-center justify-center text-white text-lg font-bold"
           >
-            ✕
+            <span aria-hidden="true">✕</span>
           </button>
           <h2 className="text-white text-title truncate max-w-[180px]">
             🎙️ {deckName}

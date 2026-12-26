@@ -365,14 +365,15 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
 
     const duration = Math.round((Date.now() - startTime) / 1000);
     const totalCards = quickfireCards.length + formulaCards.length + confidenceCards.length;
+    if (totalCards === 0) return;
 
     fetch('/api/flashcards/session', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         mode: 'warmup',
+        // Warm-up cards are only revealed, never answered: nothing to count as right.
         cardsReviewed: totalCards,
-        cardsCorrect: totalCards, // warm-up = all reviewed
         duration,
       }),
     }).catch((err) => logError('[fetch]', err));
@@ -461,8 +462,8 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
         {/* Top bar */}
         <div className="sticky top-0 z-30 bg-ink px-4 py-2.5">
           <div className="flex items-center justify-between max-w-md mx-auto">
-            <button onClick={() => router.push('/flashcards')} className="text-white text-sm font-bold">
-              ✕
+            <button onClick={() => router.push('/flashcards')} aria-label="Close" className="w-12 h-12 -ml-3 -my-2 flex items-center justify-center text-white text-lg font-bold">
+              <span aria-hidden="true">✕</span>
             </button>
             <span className="font-display text-title text-white">🧘 Calm Your Mind</span>
             <span className="text-xs font-bold text-white/70 tabular-nums">
@@ -506,9 +507,9 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
               saveSession();
               router.push('/flashcards');
             }}
-            className="text-white text-sm font-bold"
+            aria-label="Close" className="w-12 h-12 -ml-3 -my-2 flex items-center justify-center text-white text-lg font-bold"
           >
-            ✕
+            <span aria-hidden="true">✕</span>
           </button>
 
           <div className="flex items-center gap-2">
