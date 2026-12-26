@@ -52,6 +52,8 @@ export default function TestHistoryPage() {
   }, []);  // eslint-disable-line react-hooks/exhaustive-deps
 
   const completed = tests.filter((t) => t.status === 'completed');
+  // The list comes newest first; the trend shows the newest 8, oldest on the left.
+  const trend = completed.slice(0, 8).reverse();
 
   if (loading) {
     return (
@@ -81,7 +83,7 @@ export default function TestHistoryPage() {
           <div className="bg-white border-2 border-line rounded-card p-4">
             <p className="text-caption text-ink-muted mb-3">Score Trend</p>
             <div className="flex items-end gap-2 h-20">
-              {completed.slice(-8).map((t, i) => {
+              {trend.map((t) => {
                 const h = t.totalQuestions > 0 ? ((t.score ?? 0) / t.totalQuestions) * 100 : 0;
                 return (
                   <div key={t.id} className="flex-1 flex flex-col items-center gap-1">
@@ -133,7 +135,7 @@ export default function TestHistoryPage() {
                   <TypeBadge type={t.type} />
                   {!isCompleted && (
                     <span className="text-xs font-extrabold px-2 py-0.5 rounded-full bg-hint text-hint-ink">
-                      {t.status === 'in_progress' ? 'In Progress' : 'Abandoned'}
+                      {t.status === 'in_progress' ? 'In Progress' : 'Ended (no score)'}
                     </span>
                   )}
                 </div>
@@ -146,18 +148,18 @@ export default function TestHistoryPage() {
               {isCompleted ? (
                 <button
                   onClick={() => router.push(`/test/${t.id}/results`)}
-                  className="text-xs font-extrabold text-action hover:text-action-dark flex-shrink-0"
+                  className="min-h-[48px] text-xs font-extrabold text-action hover:text-action-dark flex-shrink-0"
                 >
                   View Results →
                 </button>
-              ) : (
+              ) : t.status === 'in_progress' ? (
                 <button
                   onClick={() => router.push(`/test/${t.id}`)}
-                  className="text-xs font-extrabold text-action hover:text-action-dark flex-shrink-0"
+                  className="min-h-[48px] text-xs font-extrabold text-action hover:text-action-dark flex-shrink-0"
                 >
                   Resume →
                 </button>
-              )}
+              ) : null}
             </div>
           );
         })}

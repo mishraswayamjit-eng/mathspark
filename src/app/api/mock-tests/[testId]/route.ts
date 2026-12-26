@@ -31,7 +31,7 @@ export async function GET(
           include: {
             question: {
               select: {
-                id: true, topicId: true, subTopic: true, difficulty: true,
+                id: true, topicId: true, subTopic: true, nodeId: true, difficulty: true,
                 questionText: true, questionLatex: true,
                 option1: true, option2: true, option3: true, option4: true,
                 correctAnswer: true,

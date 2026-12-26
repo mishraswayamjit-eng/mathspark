@@ -104,7 +104,10 @@ export default function TestConfigPage() {
         const failure = await res.json().catch(() => null);
         if (res.status === 401) throw new Error('Session expired — please log in again.');
         if (res.status === 429) throw new Error('Too many tests created. Wait a minute and try again.');
-        throw new Error(failure?.error || "We couldn't set up that test. Please try again.");
+        // Only the server's plain-language answers to a bad request reach the child;
+        // anything else gets the friendly message.
+        const said = failure && typeof failure.error === 'string' ? failure.error : '';
+        throw new Error(res.status === 400 && said ? said : "We couldn't set up that test. Please try again.");
       }
       const { testId } = await res.json();
       router.push(`/test/${testId}`);
