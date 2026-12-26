@@ -1,15 +1,27 @@
 # CLAUDE.md — MathSpark / Socratic Configuration
 
-## CRITICAL: No Local Node.js
+## Local development (since Dec 2026)
 
-**The developer does NOT have Node.js installed locally. NEVER instruct to run `npm`, `npx`, `node`, `prisma`, or any Node-based CLI command.**
+Node.js now runs locally (portable Node 26, no admin rights; `npm install` done, `package-lock.json` committed).
 
-All build, migration, and seeding happens on Vercel automatically:
-- `vercel.json` buildCommand: `prisma generate && prisma db push --accept-data-loss && next build`
-- Pushing to `main` triggers Vercel → schema migrates → app builds → deploys
-- Database seeding: call `GET /api/seed?secret=SEED_SECRET&page=0` (paginated, 200 per batch)
+**Before every push, run both and fix anything they report:**
+- `npx tsc --noEmit` (typecheck, about 40s)
+- `npx vitest run` (unit tests, about 5s)
 
-**The development loop is: edit code → git push → Vercel deploys → test in browser.**
+**Running the app:** `npm run dev` serves http://localhost:3000 and reads `.env.local`.
+- `.env.local` must point `DATABASE_URL` at the Neon **`dev`** branch (schema-only: no children's data), never at
+  `production`. Only the owner edits `.env.local`. Agents never read it and never write a database password into
+  any file.
+- Load or refresh the question bank in dev: `node --env-file=.env.local scripts/bank/sync.mjs --force` (`--force`
+  because the sync skips non-production builds). It fails if the `Topic` table is empty; the 24 topics are
+  `BANK_TOPICS` in `scripts/bank/bankRows.mjs`.
+- Never run the local app, scripts or SQL against the `production` branch.
+
+**Production still deploys only through Vercel:** pushing to `main` triggers the build in `vercel.json`. That runs
+`prisma generate`, then `prisma db push` on production builds only (no `--accept-data-loss`), then the bank sync
+(`scripts/bank/sync.mjs`), then `next build`. CI (`.github/workflows/`) installs with `npm ci`.
+
+**The development loop is: edit → typecheck + unit tests locally → (check in the local app) → push → CI + Vercel.**
 
 ## Project Overview
 MathSpark (Socratic) is a child-safe, kid-friendly math learning and IPM exam prep app for Indian students (Grades 2-9). The app must NEVER hallucinate, use age-appropriate language, and feel warm and encouraging at all times.
@@ -26,14 +38,16 @@ MathSpark (Socratic) is a child-safe, kid-friendly math learning and IPM exam pr
 ## Deployment & Database Workflow
 
 ### Schema Changes (Prisma)
-1. Edit `prisma/schema.prisma`
-2. Commit and push to `main`
-3. Vercel runs `prisma db push` automatically during build
-4. **NEVER tell the user to run `npx prisma db push` locally**
+1. Edit `prisma/schema.prisma` (ask the owner first: schema changes need approval and a Neon snapshot of production)
+2. Try it on the `dev` branch only. The Prisma CLI reads `.env`, not `.env.local`, so give it the dev
+   `DATABASE_URL` explicitly. Never run `prisma db push` against production.
+3. Commit and push to `main`; the Vercel production build runs `prisma db push` (no `--accept-data-loss`)
 
 ### Seeding Data
-- API route: `GET /api/seed?secret=xxx&page=0` (upserts questions in batches of 200)
-- Test data: `GET /api/seed-test?secret=xxx`
+- Questions: the bank in `data/bank/gradeN/*.json` is synced by `scripts/bank/sync.mjs` (automatically on
+  production builds; locally with `--force`, see above)
+- Legacy seed route: `GET /api/seed?secret=xxx&page=0` (also creates topics and plans)
+- Test data: `GET /api/seed-test?secret=xxx` (refused in production)
 - Static JSON data (lessons, skill-drills, etc.) is bundled via `outputFileTracingIncludes` in `next.config.mjs`
 
 ### Adding New Data Files
@@ -210,4 +224,4 @@ Typecheck, lint, tests, build, dependency audit, bundle size diff, and a grouped
 - If any check fails mid-track, stop and report before fixing.
 - If a track produces zero high-confidence low-risk changes, say so explicitly — do not manufacture changes.
 - Ask before touching: public APIs, database schemas, migration files, CI config, or deployment code.
-- **Node.js constraint still applies:** typecheck/lint/tests/build cannot be run locally. Verification will be via git push → Vercel build logs, or by asking the user to run checks.
+- **Verification:** run typecheck and unit tests locally (`npx tsc --noEmit`, `npx vitest run`) after every track; the full build and E2E run in CI after push.
