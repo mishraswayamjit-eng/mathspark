@@ -135,20 +135,20 @@ export default function SeedPage() {
     }
   }
 
-  async function runFixSubtopics(dryRun: boolean) {
+  // Read-only: the route no longer writes (data/bank is the source of truth and
+  // the deploy build syncs it into the database).
+  async function runFixSubtopics() {
     const sec = fixSecret || secret || testSecret;
     if (!sec.trim()) { setFixMessage('Enter your SEED_SECRET first.'); setFixStatus('error'); return; }
     setFixStatus('running');
-    setFixMessage(dryRun ? 'Running dry-run analysis...' : 'Re-tagging subtopics...');
+    setFixMessage('Running read-only analysis...');
     setFixReport(null);
     try {
-      const res  = await fetch(`/api/fix-subtopics?secret=${encodeURIComponent(sec)}&dryRun=${dryRun}`);
+      const res  = await fetch(`/api/fix-subtopics?secret=${encodeURIComponent(sec)}&dryRun=true`);
       const data = await res.json();
       if (!res.ok) { setFixMessage(data.error ?? 'Something went wrong.'); setFixStatus('error'); return; }
       setFixReport(data as FixReport);
-      setFixMessage(dryRun
-        ? `Dry-run complete — ${(data as FixReport).stats.pendingUpdates} updates pending.`
-        : `Done! ${(data as FixReport).stats.dbUpdated} questions updated in DB.`);
+      setFixMessage(`Read-only report — ${(data as FixReport).stats.pendingUpdates} rows differ from the old mapping. Nothing was written.`);
       setFixStatus('done');
     } catch (err) {
       setFixMessage(`Network error: ${err}`);
@@ -594,8 +594,8 @@ export default function SeedPage() {
         <div className="flex items-center gap-3">
           <span className="text-3xl">🏷️</span>
           <div>
-            <p className="font-bold text-gray-800">Fix SubTopics</p>
-            <p className="text-xs text-gray-500">Re-tags question subtopics in DB to match curriculum lessons (Grades 2–9)</p>
+            <p className="font-bold text-gray-800">SubTopic report (read-only)</p>
+            <p className="text-xs text-gray-500">Shows how the old keyword mapping would tag questions (Grades 2–9). It never writes: change sub-topics in data/bank and deploy.</p>
           </div>
         </div>
 
@@ -614,16 +614,10 @@ export default function SeedPage() {
             {fixMessage && <p className="text-sm text-red-500">{fixMessage}</p>}
             <div className="flex gap-3">
               <button
-                onClick={() => runFixSubtopics(true)}
+                onClick={() => runFixSubtopics()}
                 className="flex-1 bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold py-3.5 rounded-2xl transition-colors text-sm"
               >
-                Dry Run (preview)
-              </button>
-              <button
-                onClick={() => runFixSubtopics(false)}
-                className="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-3.5 rounded-2xl transition-colors text-sm"
-              >
-                Apply Fix →
+                Run read-only report
               </button>
             </div>
           </>
