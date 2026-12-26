@@ -4,6 +4,7 @@ import * as path from 'path';
 import { prisma } from '@/lib/db';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { resolveLinksForGrade } from '@/data/conceptTopicMap';
+import { getFlashcardsByTopic } from '@/data/flashcardData';
 import { logError } from '@/lib/logger';
 
 export const dynamic = 'force-dynamic';
@@ -168,14 +169,11 @@ export async function GET(req: Request) {
         const fcTopicId = resolved.flashcard.topicId;
         const fcGrade = resolved.flashcard.grade;
 
-        // Load flashcard data to count total cards for this deck
-        const flashcardDataPath = path.join(process.cwd(), 'data', 'concept_flashcards_all_grades.json');
-        let totalCards = 0;
+        // The deck's cards, from the flashcard data loaded and indexed once per
+        // server instance (it used to re-read and parse the whole file here on every request).
         try {
-          const fcData = JSON.parse(fs.readFileSync(flashcardDataPath, 'utf-8'));
-          const cards = (fcData.cards as { topicId: string; grade: number; id: string }[])
-            .filter((c) => c.topicId === fcTopicId && c.grade === fcGrade);
-          totalCards = cards.length;
+          const cards = getFlashcardsByTopic(fcGrade, fcTopicId);
+          const totalCards = cards.length;
 
           if (totalCards > 0) {
             const cardIds = cards.map((c) => c.id);

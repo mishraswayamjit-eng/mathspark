@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Sparky from '@/components/Sparky';
 import { logError } from '@/lib/logger';
+import { useStudentGrade } from '@/components/lesson/useStudentGrade';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -166,6 +167,12 @@ export default function ConceptMapPage() {
   const [expandedDomain, setExpandedDomain] = useState<string | null>(null);
   const [detail, setDetail] = useState<ConceptDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  // The child's grade from the app shell (null for a moment when it is not known yet).
+  const studentGrade = useStudentGrade();
+  // False until the starting grade has been chosen; the map is not fetched before then.
+  const [ready, setReady] = useState(false);
+  // The ?open= deep link opens its concept once, not again on every grade change.
+  const openedDeepLinkRef = useRef<string | null>(null);
 
   // Lock body scroll when detail sheet is open
   useEffect(() => {
@@ -177,37 +184,38 @@ export default function ConceptMapPage() {
     return () => { document.body.style.overflow = ''; };
   }, [detail, detailLoading]);
 
-  // Auto-detect student grade on mount
+  // The map opens on the child's own grade. Chosen once; after that the chips are in charge.
   useEffect(() => {
-    fetch('/api/dashboard')
-      .then((r) => { if (!r.ok) throw new Error('Fetch failed'); return r.json(); })
-      .then((data) => {
-        if (data.grade && typeof data.grade === 'number') {
-          setSelectedGrade(data.grade);
-        }
-      })
-      .catch((err) => logError('[concept-map] fetch dashboard grade', err));
-  }, []);
+    if (ready || studentGrade === null) return;
+    setSelectedGrade(studentGrade);
+    setReady(true);
+  }, [ready, studentGrade]);
 
   // Fetch map data
   useEffect(() => {
+    if (!ready) return;
+    let live = true;
     const qs = selectedGrade ? `?grade=${selectedGrade}` : '';
     setLoading(true);
+    setFetchError(false);
     fetch(`/api/concept-map${qs}`)
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
       .then((data) => {
+        // A later grade choice has started its own fetch: this answer is stale.
+        if (!live) return;
         setNodes(data.nodes ?? []);
         setEdges(data.edges ?? []);
         if (data.meta?.domains) setDomains(data.meta.domains);
       })
-      .catch((err) => { logError('[fetch]', err); setFetchError(true); })
-      .finally(() => setLoading(false));
-  }, [selectedGrade]);
+      .catch((err) => { if (!live) return; logError('[fetch]', err); setFetchError(true); })
+      .finally(() => { if (live) setLoading(false); });
+    return () => { live = false; };
+  }, [ready, selectedGrade]);
 
   // Fetch concept detail
   const openDetail = useCallback((id: string) => {
     setDetailLoading(true);
-    fetch(`/api/concept-map?id=${id}`)
+    fetch(`/api/concept-map?id=${encodeURIComponent(id)}`)
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
       .then((data) => setDetail(data))
       .catch((err) => logError('[fetch]', err))
@@ -217,7 +225,8 @@ export default function ConceptMapPage() {
   // Deep link: ?open=CN_XXX auto-opens the concept detail sheet
   useEffect(() => {
     const openId = searchParams.get('open');
-    if (openId && !loading) {
+    if (openId && !loading && openedDeepLinkRef.current !== openId) {
+      openedDeepLinkRef.current = openId;
       openDetail(openId);
     }
   }, [searchParams, loading, openDetail]);
@@ -247,7 +256,7 @@ export default function ConceptMapPage() {
     <div className="min-h-screen bg-paper pb-24">
       {/* Header */}
       <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        <Link href="/learn" className="text-white/70 hover:text-white text-lg font-bold">&larr;</Link>
+        <Link href="/learn" aria-label="Back" className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center">&larr;</Link>
         <div className="flex-1">
           <h1 className="text-white text-title">Concept Map</h1>
           <p className="text-white/70 text-xs font-medium">
