@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Sparky from '@/components/Sparky';
 import { logError } from '@/lib/logger';
+import { useStudentGrade } from '@/components/lesson/useStudentGrade';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -73,21 +74,32 @@ function FrequencyBadge({ freq }: { freq: string }) {
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function MistakePatternsPage() {
-  const [patterns, setPatterns] = useState<MistakePattern[]>([]);
+  // Every pattern for the child's grade; the category chips filter this list.
+  const [gradePatterns, setGradePatterns] = useState<MistakePattern[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [showRight, setShowRight] = useState<Set<string>>(new Set());
+  // The child's grade from the app shell (null for a moment when it is not known yet).
+  const grade = useStudentGrade();
 
   useEffect(() => {
-    const qs = selectedCategory ? `?category=${selectedCategory}` : '';
+    if (grade === null) return;
+    let live = true;
     setLoading(true);
-    fetch(`/api/mistake-patterns${qs}`)
+    setLoadFailed(false);
+    fetch(`/api/mistake-patterns?grade=${grade}`)
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
-      .then((data) => setPatterns(data.patterns ?? []))
-      .catch((err) => logError('[fetch]', err))
-      .finally(() => setLoading(false));
-  }, [selectedCategory]);
+      .then((data) => { if (live) setGradePatterns(data.patterns ?? []); })
+      .catch((err) => { if (!live) return; logError('[mistake-patterns] fetch', err); setLoadFailed(true); })
+      .finally(() => { if (live) setLoading(false); });
+    return () => { live = false; };
+  }, [grade]);
+
+  const patterns = selectedCategory
+    ? gradePatterns.filter((p) => p.category === selectedCategory)
+    : gradePatterns;
 
   function toggleRight(id: string) {
     setShowRight((prev) => {
@@ -97,18 +109,23 @@ export default function MistakePatternsPage() {
     });
   }
 
-  const categories = Object.keys(CATEGORY_META);
+  // Only the categories that have a pattern for this grade.
+  const categories = Object.keys(CATEGORY_META).filter((cat) =>
+    gradePatterns.some((p) => p.category === cat),
+  );
 
   return (
     <div className="min-h-screen bg-paper pb-24">
       {/* Header */}
       <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        <Link href="/practice/exam-tips" className="text-white/70 hover:text-white text-lg font-bold">&larr;</Link>
+        <Link href="/practice/exam-tips" aria-label="Back" className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center">&larr;</Link>
         <div className="flex-1">
           <h1 className="text-white text-title">Mistake Patterns</h1>
-          <p className="text-white/70 text-xs font-medium">50 traps &middot; Learn from common mistakes!</p>
+          <p className="text-white/70 text-xs font-medium">
+            {loading ? 'Learn from common mistakes!' : <>{gradePatterns.length} traps &middot; Learn from common mistakes!</>}
+          </p>
         </div>
-        <span className="text-2xl">🚨</span>
+        <span className="text-2xl" aria-hidden="true">🚨</span>
       </div>
 
       <div className="max-w-lg mx-auto px-4 pt-5">
@@ -118,7 +135,7 @@ export default function MistakePatternsPage() {
           <div>
             <p className="text-sm font-bold text-ink">Everyone makes mistakes — toppers learn from them!</p>
             <p className="text-xs text-ink-muted mt-0.5">
-              These 50 patterns are the most common traps in math exams. Know them = avoid them!
+              These patterns are the most common traps in math exams. Know them = avoid them!
             </p>
           </div>
         </div>
@@ -133,7 +150,7 @@ export default function MistakePatternsPage() {
                 : 'bg-white text-ink border-line'
             }`}
           >
-            All ({patterns.length || 50})
+            All ({gradePatterns.length})
           </button>
           {categories.map((cat) => {
             const meta = getCatMeta(cat);
@@ -319,10 +336,22 @@ export default function MistakePatternsPage() {
         {!loading && patterns.length === 0 && (
           <div className="flex flex-col items-center gap-4 py-12">
             <Sparky mood="thinking" size={64} />
-            <p className="text-sm font-bold text-ink-muted">No patterns found for this category.</p>
-            <button onClick={() => setSelectedCategory(null)} className="text-sm text-action font-bold underline">
-              Show all
-            </button>
+            <p className="text-sm font-bold text-ink-muted">
+              {loadFailed
+                ? 'Sparky could not load the mistake patterns. Please try again.'
+                : selectedCategory
+                  ? 'No patterns found for this category.'
+                  : 'No patterns for your grade yet.'}
+            </p>
+            {loadFailed ? (
+              <button onClick={() => window.location.reload()} className="text-sm text-action font-bold underline min-h-[48px]">
+                Try again
+              </button>
+            ) : selectedCategory && (
+              <button onClick={() => setSelectedCategory(null)} className="text-sm text-action font-bold underline min-h-[48px]">
+                Show all
+              </button>
+            )}
           </div>
         )}
       </div>
