@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { validateBody, ValidationError } from '@/lib/validateBody';
+import { isPastAnswerDeadline } from '@/lib/mockTest';
 import { logError } from '@/lib/logger';
 
 // PATCH /api/mock-tests/[testId]/response
@@ -41,7 +42,7 @@ export async function PATCH(
     // Verify test exists, is in progress, and belongs to student
     const mockTest = await prisma.mockTest.findUnique({
       where: { id: testId },
-      select: { status: true, studentId: true },
+      select: { status: true, studentId: true, startedAt: true, timeLimitMs: true },
     });
     if (!mockTest) {
       return NextResponse.json({ error: 'Test not found' }, { status: 404 });
@@ -51,6 +52,11 @@ export async function PATCH(
     }
     if (mockTest.status !== 'in_progress') {
       return NextResponse.json({ error: 'Test already completed' }, { status: 409 });
+    }
+    // The time limit is kept here, not only in the browser: once the time (and
+    // its grace) is up, nothing more is saved.
+    if (isPastAnswerDeadline(mockTest)) {
+      return NextResponse.json({ error: 'Time is up for this test.', timeUp: true }, { status: 409 });
     }
 
     // Build update data

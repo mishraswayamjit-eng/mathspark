@@ -2,7 +2,9 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { logError } from '@/lib/logger';
+import { addWeeklyXP } from '@/lib/leaderboard';
 import { withVisual } from '@/lib/figures/lookup';
+import { completeMockTest, isPastAnswerDeadline, MOCK_TEST_XP_PER_CORRECT } from '@/lib/mockTest';
 
 function safeParseSteps(json: string | null): unknown[] {
   try { return JSON.parse(json ?? '[]'); } catch { return []; }
@@ -21,7 +23,7 @@ export async function GET(
 
     const { testId } = params;
 
-    const mockTest = await prisma.mockTest.findUnique({
+    const loadTest = () => prisma.mockTest.findUnique({
       where: { id: testId },
       include: {
         responses: {
@@ -45,6 +47,8 @@ export async function GET(
       },
     });
 
+    let mockTest = await loadTest();
+
     if (!mockTest) {
       return NextResponse.json({ error: 'Test not found' }, { status: 404 });
     }
@@ -54,16 +58,41 @@ export async function GET(
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
+    // A test whose time (and grace) ran out while nobody was looking is graded
+    // now, from the answers saved in time, and comes back completed.
+    if (mockTest.status === 'in_progress' && isPastAnswerDeadline(mockTest)) {
+      const { completed, correct } = await completeMockTest(testId, studentId);
+      if (completed && correct > 0) {
+        await addWeeklyXP(studentId, correct * MOCK_TEST_XP_PER_CORRECT)
+          .catch((err) => logError('[mock-tests GET] addWeeklyXP', err));
+      }
+      mockTest = await loadTest();
+      if (!mockTest) {
+        return NextResponse.json({ error: 'Test not found' }, { status: 404 });
+      }
+    }
+
     const isCompleted = mockTest.status === 'completed';
+
+    const serverNow = Date.now();
+    const remainingMs = Math.max(0, mockTest.startedAt.getTime() + mockTest.timeLimitMs - serverNow);
 
     const result = {
       ...mockTest,
+      // The clock the test page counts down from: the server's, never the device's.
+      serverNow: new Date(serverNow).toISOString(),
+      remainingMs,
       responses: mockTest.responses.map((r) => {
         if (!r.question) return { ...r, question: undefined };
-        const { correctAnswer, stepByStep, misconceptionA, misconceptionB, misconceptionC, misconceptionD, ...qRest } = r.question;
-        // Only include correctAnswer, stepByStep, and misconceptions after test is completed (for review screen)
-        // Figures follow the same rule: the before-answering figure only while the
-        // test is in progress, the step figures and computed steps once it is complete.
+        const {
+          correctAnswer, stepByStep, misconceptionA, misconceptionB, misconceptionC, misconceptionD,
+          hint1, hint2, hint3,
+          ...qRest
+        } = r.question;
+        // Only include correctAnswer, hints, stepByStep, and misconceptions after the test is
+        // completed (for the review screen). Figures follow the same rule: the before-answering
+        // figure only while the test is in progress, the step figures and computed steps once
+        // it is complete.
         return {
           ...r,
           question: isCompleted
@@ -73,7 +102,7 @@ export async function GET(
       }),
     };
 
-    return NextResponse.json(result);
+    return NextResponse.json(result, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch (err) {
     logError('[mock-tests GET]', err);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
