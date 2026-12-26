@@ -3,6 +3,7 @@ import CredentialsProvider from 'next-auth/providers/credentials';
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/lib/db';
 import { logError } from '@/lib/logger';
+import { checkRateLimit, isRateLimited, recordRateLimitHit, clientIpFromForwardedFor } from '@/lib/rateLimit';
 
 /**
  * Lazy getter for NEXTAUTH_SECRET — read at request time, not module init.
@@ -26,19 +27,47 @@ export const authOptions: NextAuthOptions = {
         email:    { label: 'Email',    type: 'email'    },
         password: { label: 'Password', type: 'password' },
       },
-      async authorize(credentials) {
+      async authorize(credentials, req) {
         if (!credentials?.email || !credentials?.password) return null;
+        // bcrypt hashes at most 72 bytes; anything this long is not a real password
+        // and only costs CPU.
+        if (credentials.password.length > 1024) return null;
+
+        // Rate limits. A parent session can open every child of that parent without
+        // their PINs, so password guessing must be throttled.
+        //   - per IP, every try:            20 per 15 min
+        //   - per email + IP, failures:      5 per 15 min (the strict one)
+        //   - per email, failures (backstop): 25 per hour, so many IPs together
+        //     cannot keep guessing, while one stranger alone (at most 5 per
+        //     15 min) cannot lock the real parent out.
+        // Tripped limits return null, which the login page shows as a failed sign-in.
+        const email = credentials.email.toLowerCase().trim();
+        const ip = clientIpFromForwardedFor(req?.headers?.['x-forwarded-for']);
+        const emailIpKey = `parent-login-fail:${email}:${ip}`;
+        const emailKey = `parent-login-fail:${email}`;
+        if (!checkRateLimit(`parent-login:${ip}`, 20, 15 * 60_000)) return null;
+        if (isRateLimited(emailIpKey, 5) || isRateLimited(emailKey, 25)) return null;
+        const recordFailure = () => {
+          recordRateLimitHit(emailIpKey, 15 * 60_000);
+          recordRateLimitHit(emailKey, 60 * 60_000);
+        };
 
         try {
           const parent = await prisma.parent.findUnique({
-            where: { email: credentials.email.toLowerCase().trim() },
+            where: { email },
           });
           // Treat soft-deleted accounts as if they don't exist so a deleted
           // user cannot resurrect their session by re-entering credentials.
-          if (!parent || parent.deletedAt) return null;
+          if (!parent || parent.deletedAt) {
+            recordFailure();
+            return null;
+          }
 
           const valid = await bcrypt.compare(credentials.password, parent.passwordHash);
-          if (!valid) return null;
+          if (!valid) {
+            recordFailure();
+            return null;
+          }
 
           return { id: parent.id, email: parent.email, name: parent.name };
         } catch (err) {

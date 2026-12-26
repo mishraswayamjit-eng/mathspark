@@ -31,3 +31,41 @@ export function checkRateLimit(key: string, limit: number, windowMs: number): bo
   entry.count++;
   return true;
 }
+
+// ── Failure-counting helpers ────────────────────────────────────────────────
+// checkRateLimit counts every request. For lockouts (wrong PIN, wrong password)
+// only FAILED attempts should count, so the owner's own successful logins never
+// lock them out. Pattern: `isRateLimited` before the check, `recordRateLimitHit`
+// after a failure. Same in-memory store, same per-process caveat as above.
+
+/**
+ * Returns true if `key` already has `limit` or more hits in its current window.
+ * Does not count a hit.
+ */
+export function isRateLimited(key: string, limit: number): boolean {
+  const entry = store.get(key);
+  if (!entry || Date.now() > entry.resetAt) return false;
+  return entry.count >= limit;
+}
+
+/** Counts one hit (e.g. a failed attempt) against `key`, opening a window if none is open. */
+export function recordRateLimitHit(key: string, windowMs: number): void {
+  const now = Date.now();
+  const entry = store.get(key);
+  if (!entry || now > entry.resetAt) {
+    store.set(key, { count: 1, resetAt: now + windowMs });
+    return;
+  }
+  entry.count++;
+}
+
+/**
+ * Client IP from an `x-forwarded-for` value (first hop; Vercel sets this header).
+ * Accepts the raw header value, an array of values, or nothing.
+ */
+export function clientIpFromForwardedFor(value: unknown): string {
+  const raw: unknown = Array.isArray(value) ? value[0] : value;
+  if (typeof raw !== 'string') return 'unknown';
+  const first = raw.split(',')[0].trim();
+  return first || 'unknown';
+}
