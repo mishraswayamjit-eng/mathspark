@@ -1,3 +1,4 @@
+import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db';
 import { getDisplayName, usageDayKey } from '@/lib/sharedUtils';
 import type { LeagueTierName, LeagueMember } from '@/types';
@@ -14,9 +15,10 @@ export const TIER_NAMES: Record<number, LeagueTierName> = {
 
 const MAX_LEAGUE_SIZE = 25;
 
-// A league smaller than this has nobody moved down: with two or three children
-// "the bottom 20%" would be whoever happened to come last.
-const MIN_LEAGUE_SIZE_FOR_DEMOTION = 5;
+// A league smaller than this has nobody moved up or down: with two or three
+// children "the top 20%" or "the bottom 20%" would be whoever happened to come
+// first or last.
+const MIN_LEAGUE_SIZE_FOR_MOVES = 5;
 
 /**
  * How many members at the bottom of a league move down a tier at week-end.
@@ -24,8 +26,103 @@ const MIN_LEAGUE_SIZE_FOR_DEMOTION = 5;
  * Shared by the weekly cron and the routes that draw the "zone" on the list.
  */
 export function leagueDemoteCount(total: number, tier: number): number {
-  if (total < MIN_LEAGUE_SIZE_FOR_DEMOTION || tier <= 1) return 0;
+  if (total < MIN_LEAGUE_SIZE_FOR_MOVES || tier <= 1) return 0;
   return Math.max(1, Math.floor(total * 0.2));
+}
+
+/**
+ * How many places at the top of a league move up a tier at week-end (the most;
+ * a member there with no XP for the week still does not move up). Zero in a
+ * small league and in the top tier (there is nowhere to go up to).
+ * Shared by the weekly cron and the routes that draw the "zone" on the list.
+ */
+export function leaguePromoteCount(total: number, tier: number): number {
+  if (total < MIN_LEAGUE_SIZE_FOR_MOVES || tier >= 5) return 0;
+  return Math.max(1, Math.floor(total * 0.2));
+}
+
+export interface LeagueMoveInput {
+  weeklyXP:    number;
+  currentTier: number;
+}
+
+export interface LeagueMove {
+  rank:     number;
+  promoted: boolean;
+  demoted:  boolean;
+  newTier:  number;
+}
+
+/**
+ * The week-end result for each member of one league, in the order given (which
+ * must be weeklyXP, highest first; position = rank).
+ *  - Up: a place in the top `leaguePromoteCount` AND some XP earned this week.
+ *  - Down: a place in the bottom `leagueDemoteCount`, never together with up.
+ *  - The new tier stays between 1 and 5.
+ */
+export function computeLeagueMoves(
+  members: ReadonlyArray<LeagueMoveInput>,
+  tier:    number,
+): LeagueMove[] {
+  const total        = members.length;
+  const promoteCount = leaguePromoteCount(total, tier);
+  const demoteCount  = leagueDemoteCount(total, tier);
+  return members.map((m, idx) => {
+    const rank      = idx + 1;
+    const promoted  = rank <= promoteCount && m.weeklyXP > 0;
+    const demoted   = !promoted && rank > total - demoteCount;
+    const tierDelta = promoted ? 1 : demoted ? -1 : 0;
+    const newTier   = Math.min(5, Math.max(1, (m.currentTier || 1) + tierDelta));
+    return { rank, promoted, demoted, newTier };
+  });
+}
+
+// ── Daily XP cap ──────────────────────────────────────────────────────────────
+
+/** The most XP a child can earn in one India-time day, practice and flashcards together. */
+export const DAILY_XP_CAP = 500;
+
+/**
+ * Credit up to `rawXP` inside the caller's transaction: what is left of the
+ * day's cap goes onto the daily log, the current league week (when there is a
+ * membership) and the lifetime total, all together. Returns the XP credited.
+ *
+ * The caller must already have written this student's UsageLog row for
+ * `dayKey` (an upsert) earlier in the same transaction: that write locks the
+ * row, so two requests from one child are credited one after the other and the
+ * cap cannot be overshot by answering twice at once.
+ */
+export async function creditCappedXP(
+  tx:           Prisma.TransactionClient,
+  studentId:    string,
+  membershipId: string | null,
+  rawXP:        number,
+  dayKey:       Date,
+): Promise<number> {
+  if (!(rawXP > 0)) return 0;
+  const log = await tx.usageLog.findUnique({
+    where:  { studentId_date: { studentId, date: dayKey } },
+    select: { xpEarned: true },
+  });
+  const xpToday  = log?.xpEarned ?? 0;
+  const xpActual = Math.min(Math.round(rawXP), Math.max(0, DAILY_XP_CAP - xpToday));
+  if (xpActual <= 0) return 0;
+
+  await tx.usageLog.update({
+    where: { studentId_date: { studentId, date: dayKey } },
+    data:  { xpEarned: { increment: xpActual } },
+  });
+  if (membershipId) {
+    await tx.leagueMembership.update({
+      where: { id: membershipId },
+      data:  { weeklyXP: { increment: xpActual } },
+    });
+  }
+  await tx.student.update({
+    where: { id: studentId },
+    data:  { totalLifetimeXP: { increment: xpActual } },
+  });
+  return xpActual;
 }
 
 // ── Week bounds (IST-aware) ────────────────────────────────────────────────────
@@ -233,111 +330,178 @@ export function computeXPForAttempt(
 
 // ── Weekly cron: process league promotions / demotions + awards ───────────────
 
-export async function processWeeklyLeagues(): Promise<{ processed: number }> {
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+/**
+ * Close last week's leagues: final ranks, moves up and down, and the weekly
+ * awards. Safe to run more than once: each league is closed in one transaction
+ * that first checks whether it has been closed already (see `closeLeague`), so
+ * a second run (or two runs at once) skips it and moves nobody twice.
+ */
+export async function processWeeklyLeagues(): Promise<{ processed: number; skipped: number }> {
   const { weekStart: currentWeekStart } = getWeekBounds();
-  const prevWeekStart = new Date(currentWeekStart.getTime() - 7 * 24 * 60 * 60 * 1000);
+  const prevWeekStart = new Date(currentWeekStart.getTime() - WEEK_MS);
 
   const leagues = await prisma.league.findMany({
-    where:   { weekStart: prevWeekStart },
-    include: {
-      members: {
-        orderBy: { weeklyXP: 'desc' },
-        include: { student: { select: { id: true, currentLeagueTier: true } } },
-      },
-    },
+    where:  { weekStart: prevWeekStart },
+    select: { id: true, tier: true },
   });
 
   let processed = 0;
-
-  for (const league of leagues) {
-    const total        = league.members.length;
-    if (total === 0) continue;
-
-    const promoteCount = Math.max(1, Math.floor(total * 0.2));
-    const demoteCount  = leagueDemoteCount(total, league.tier);
-
-    const updates = league.members.map((m, idx) => {
-      const rank      = idx + 1;
-      const promoted  = rank <= promoteCount;
-      // Never both: a member who is promoted is not also moved down.
-      const demoted   = !promoted && rank > total - demoteCount;
-      const tierDelta = promoted ? 1 : demoted ? -1 : 0;
-      const newTier   = Math.min(5, Math.max(1, (m.student.currentLeagueTier ?? 1) + tierDelta));
-
-      return {
-        membershipId: m.id,
-        rank,
-        promoted,
-        demoted,
-        studentId: m.studentId,
-        newTier,
-      };
-    });
-
-    // Batch all membership + student tier updates in a single transaction.
-    // For larger leagues (100+ members), consider raw SQL CASE WHEN for fewer round trips.
-    await prisma.$transaction([
-      ...updates.map((u) =>
-        prisma.leagueMembership.update({
-          where: { id: u.membershipId },
-          data:  { rank: u.rank, promoted: u.promoted, demoted: u.demoted },
-        }),
-      ),
-      ...updates.map((u) =>
-        prisma.student.update({
-          where: { id: u.studentId },
-          data:  { currentLeagueTier: u.newTier },
-        }),
-      ),
-    ]);
-
-    await computeAndSaveAwards(league.id, prevWeekStart, league.members);
-    processed++;
+  let skipped   = 0;
+  for (let i = 0; i < leagues.length; i++) {
+    const closed = await closeLeague(leagues[i].id, leagues[i].tier, prevWeekStart);
+    if (closed) processed++;
+    else skipped++;
   }
 
-  return { processed };
+  return { processed, skipped };
 }
 
-// ── Compute and save weekly awards for a league ───────────────────────────────
+/**
+ * Close one league, all in one transaction. Returns false when there was
+ * nothing to do (already closed, or no members).
+ *
+ * The "already closed" marker is the final `rank` on the memberships: it is
+ * null all week and written only here, in the same transaction as the tier
+ * moves and the awards, so a league with any rank set has been closed. A
+ * transaction-scoped advisory lock per league makes an overlapping second run
+ * wait for the first and then see its ranks.
+ */
+async function closeLeague(leagueId: string, tier: number, weekStart: Date): Promise<boolean> {
+  return prisma.$transaction(async (tx) => {
+    const lockKey = `league-close:${leagueId}`;
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`;
 
-async function computeAndSaveAwards(
-  leagueId:   string,
+    const alreadyRanked = await tx.leagueMembership.count({
+      where: { leagueId, rank: { not: null } },
+    });
+    if (alreadyRanked > 0) return false;
+
+    const members = await tx.leagueMembership.findMany({
+      where:   { leagueId },
+      orderBy: [{ weeklyXP: 'desc' }, { id: 'asc' }],
+      include: { student: { select: { currentLeagueTier: true } } },
+    });
+    if (members.length === 0) return false;
+
+    const moves = computeLeagueMoves(
+      members.map((m) => ({ weeklyXP: m.weeklyXP, currentTier: m.student.currentLeagueTier ?? 1 })),
+      tier,
+    );
+
+    for (let i = 0; i < members.length; i++) {
+      const m    = members[i];
+      const move = moves[i];
+      await tx.leagueMembership.update({
+        where: { id: m.id },
+        data:  { rank: move.rank, promoted: move.promoted, demoted: move.demoted },
+      });
+      if (move.newTier !== (m.student.currentLeagueTier ?? 1)) {
+        await tx.student.update({
+          where: { id: m.studentId },
+          data:  { currentLeagueTier: move.newTier },
+        });
+      }
+    }
+
+    const awards = await computeAwards(tx, weekStart, members);
+    if (awards.length > 0) {
+      await tx.weeklyAward.createMany({
+        data:           awards.map((a) => ({ ...a, weekStart })),
+        skipDuplicates: true,
+      });
+    }
+    return true;
+  }, { maxWait: 10_000, timeout: 30_000 });
+}
+
+/** Fastest a real answer is taken to be (quicker is a tap, not an answer). */
+const FAST_ANSWER_MIN_MS = 3000;
+/** A right answer given within this time of the one before counts as fast. */
+const FAST_ANSWER_MAX_MS = 10_000;
+
+/**
+ * Fast right answers per child, from the server's own timestamps (never the
+ * time the device reports): a right answer recorded 3 to 10 seconds after the
+ * same child's previous answer. The first answer of a sitting has no answer
+ * just before it and is not counted.
+ */
+export function fastAnswerCounts(
+  attempts: ReadonlyArray<{ studentId: string; isCorrect: boolean; createdAt: Date }>,
+): Record<string, number> {
+  const sorted = attempts.slice().sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+  const lastAt: Record<string, number> = {};
+  const counts: Record<string, number> = {};
+  for (let i = 0; i < sorted.length; i++) {
+    const a  = sorted[i];
+    const at = a.createdAt.getTime();
+    const before = lastAt[a.studentId];
+    if (before !== undefined && a.isCorrect) {
+      const gap = at - before;
+      if (gap >= FAST_ANSWER_MIN_MS && gap < FAST_ANSWER_MAX_MS) {
+        counts[a.studentId] = (counts[a.studentId] ?? 0) + 1;
+      }
+    }
+    lastAt[a.studentId] = at;
+  }
+  return counts;
+}
+
+// ── Compute the weekly awards for a league ────────────────────────────────────
+
+async function computeAwards(
+  tx:         Prisma.TransactionClient,
   weekStart:  Date,
   members:    Array<{ studentId: string; weeklyXP: number }>,
-) {
-  const weekEnd = new Date(weekStart.getTime() + 7 * 24 * 60 * 60 * 1000 - 1);
-  const memberIds = members.map((m) => m.studentId);
+): Promise<Array<{ studentId: string; awardType: string; value: string }>> {
+  const weekEnd    = new Date(weekStart.getTime() + WEEK_MS - 1);
+  const weekBefore = new Date(weekStart.getTime() - WEEK_MS);
+  const memberIds  = members.map((m) => m.studentId);
 
-  const attempts = await prisma.attempt.findMany({
-    where: {
-      studentId:  { in: memberIds },
-      createdAt:  { gte: weekStart, lte: weekEnd },
-    },
-    select: {
-      studentId:   true,
-      isCorrect:   true,
-      timeTakenMs: true,
-      question:    { select: { topicId: true, nodeId: true } },
-    },
-  });
+  const [attempts, lastWeek] = await Promise.all([
+    tx.attempt.findMany({
+      where: {
+        studentId:  { in: memberIds },
+        createdAt:  { gte: weekStart, lte: weekEnd },
+      },
+      select: {
+        studentId:   true,
+        isCorrect:   true,
+        createdAt:   true,
+        question:    { select: { topicId: true, nodeId: true } },
+      },
+    }),
+    // The same children's league XP the week before, for "most improved".
+    tx.leagueMembership.findMany({
+      where:  { studentId: { in: memberIds }, league: { weekStart: weekBefore } },
+      select: { studentId: true, weeklyXP: true },
+    }),
+  ]);
 
   const awards: Array<{ studentId: string; awardType: string; value: string }> = [];
 
-  // ── most_improved: highest weeklyXP, excluding rank #1 last week ─────────
-  const sorted = [...members].sort((a, b) => b.weeklyXP - a.weeklyXP);
-  if (sorted.length >= 2) {
-    const improved = sorted[1]; // #2 = most improved excluding winner
-    awards.push({ studentId: improved.studentId, awardType: 'most_improved', value: `${improved.weeklyXP} XP` });
+  // ── most_improved: the biggest rise in weekly XP over the week before ──────
+  // Only a child who was in a league the week before can have improved on it.
+  const xpWeekBefore: Record<string, number> = {};
+  for (let i = 0; i < lastWeek.length; i++) {
+    xpWeekBefore[lastWeek[i].studentId] = lastWeek[i].weeklyXP;
   }
-
-  // ── speed_demon: most correct answers < 10s (min 5 qualifying) ───────────
-  const speedMap: Record<string, number> = {};
-  for (const a of attempts) {
-    if (a.isCorrect && a.timeTakenMs < 10000 && a.timeTakenMs >= 3000) {
-      speedMap[a.studentId] = (speedMap[a.studentId] ?? 0) + 1;
+  let improved: { studentId: string; gain: number } | null = null;
+  for (let i = 0; i < members.length; i++) {
+    const before = xpWeekBefore[members[i].studentId];
+    if (before === undefined) continue;
+    const gain = members[i].weeklyXP - before;
+    if (gain > 0 && (!improved || gain > improved.gain)) {
+      improved = { studentId: members[i].studentId, gain };
     }
   }
-  const speedEntries = Object.entries(speedMap).filter(([, v]) => v >= 5);
+  if (improved) {
+    awards.push({ studentId: improved.studentId, awardType: 'most_improved', value: `+${improved.gain} XP jump` });
+  }
+
+  // ── speed_demon: most fast right answers (server timestamps, min 5) ───────
+  const speedEntries = Object.entries(fastAnswerCounts(attempts)).filter(([, v]) => v >= 5);
   if (speedEntries.length > 0) {
     const [sid, count] = speedEntries.sort((a, b) => b[1] - a[1])[0];
     awards.push({ studentId: sid, awardType: 'speed_demon', value: `${count} fast answers` });
@@ -375,10 +539,5 @@ async function computeAndSaveAwards(
     awards.push({ studentId: sid, awardType: 'explorer', value: `${count} topics` });
   }
 
-  if (awards.length > 0) {
-    await prisma.weeklyAward.createMany({
-      data:             awards.map((a) => ({ ...a, weekStart })),
-      skipDuplicates:   true,
-    });
-  }
+  return awards;
 }

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { ensureCurrentWeekLeague, getWeekBounds, TIER_NAMES, buildLeagueMembers, leagueDemoteCount } from '@/lib/leaderboard';
+import { ensureCurrentWeekLeague, getWeekBounds, TIER_NAMES, buildLeagueMembers, leagueDemoteCount, leaguePromoteCount } from '@/lib/leaderboard';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { logError } from '@/lib/logger';
 import type { LeagueData, LeagueMember } from '@/types';
@@ -38,7 +38,7 @@ export async function GET() {
     );
     const members: LeagueMember[] = buildLeagueMembers(visibleMembers, studentId);
     const total  = members.length;
-    const promoteCount = Math.max(1, Math.floor(total * 0.2));
+    const promoteCount = leaguePromoteCount(total, league.tier);
     const demoteCount  = leagueDemoteCount(total, league.tier);
 
     const myMember = members.find((m) => m.isMe);
