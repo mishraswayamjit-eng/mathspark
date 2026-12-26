@@ -175,6 +175,49 @@ describe('getNextQuestion', () => {
     expect(result!.id).toBe('m1');
   });
 
+  it('whole-grade rotation serves an unseen topic before repeating a used-up one', async () => {
+    // Place value has one question, already seen; Multiplication has one unseen.
+    prisma.question.findMany.mockResolvedValue([
+      { id: 'pv1', topicId: 'grade5', subTopic: 'Grade 5 — Numbers (place value)', difficulty: 'Easy', source: 'auto_generated' },
+      { id: 'mul1', topicId: 'grade5', subTopic: 'Grade 5 — Multiplication & Division', difficulty: 'Easy', source: 'auto_generated' },
+    ]);
+    prisma.attempt.findMany.mockImplementation(
+      (args?: { where?: { misconceptionType?: unknown }; select?: { question?: unknown } }) => {
+        if (args && args.where && args.where.misconceptionType) return Promise.resolve([]);
+        if (args && args.select && args.select.question) return Promise.resolve([]); // rotation tally
+        return Promise.resolve([{ questionId: 'pv1', isCorrect: true }]); // seen in the window
+      },
+    );
+    prisma.progress.findUnique.mockResolvedValue(null);
+
+    for (let i = 0; i < 20; i++) {
+      const result = await getNextQuestion('s1', 'grade5');
+      expect(result!.id).toBe('mul1');
+    }
+  });
+
+  it('whole-grade rotation repeats a question once every topic is used up', async () => {
+    prisma.question.findMany.mockResolvedValue([
+      { id: 'pv1', topicId: 'grade5', subTopic: 'Grade 5 — Numbers (place value)', difficulty: 'Easy', source: 'auto_generated' },
+      { id: 'mul1', topicId: 'grade5', subTopic: 'Grade 5 — Multiplication & Division', difficulty: 'Easy', source: 'auto_generated' },
+    ]);
+    prisma.attempt.findMany.mockImplementation(
+      (args?: { where?: { misconceptionType?: unknown }; select?: { question?: unknown } }) => {
+        if (args && args.where && args.where.misconceptionType) return Promise.resolve([]);
+        if (args && args.select && args.select.question) return Promise.resolve([]);
+        return Promise.resolve([
+          { questionId: 'pv1', isCorrect: true },
+          { questionId: 'mul1', isCorrect: true },
+        ]);
+      },
+    );
+    prisma.progress.findUnique.mockResolvedValue(null);
+
+    const result = await getNextQuestion('s1', 'grade5');
+    expect(result).not.toBeNull();
+    expect(['pv1', 'mul1']).toContain(result!.id);
+  });
+
   it('5 right in a row → raises difficulty', async () => {
     prisma.question.findMany.mockResolvedValue([
       makeQuestion('q1', 'Easy'),
