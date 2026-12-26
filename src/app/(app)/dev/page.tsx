@@ -166,7 +166,8 @@ export default function DevPage() {
           open in that browser for 4 hours. Other pages:{' '}
           <a href="/dev/figures" className="underline">figures</a>,{' '}
           <a href="/dev/voice" className="underline">voice</a>,{' '}
-          <a href="/dev/teach" className="underline">teach board</a>.
+          <a href="/dev/teach" className="underline">teach board</a>,{' '}
+          <a href="/dev/living" className="underline">Living Maths prototype</a>.
         </p>
       </div>
 
