@@ -35,8 +35,6 @@ const nextConfig = {
       '/api/seed':                  ['./data/**/*'],
       '/api/seed-test':             ['./data/**/*'],
       '/api/daily-challenge-data':  ['./data/daily-challenges.json'],
-      '/api/papers':                ['./data/paper-bank.json'],
-      '/api/papers/[paperId]':      ['./data/paper-bank.json'],
       '/api/mistake-patterns':      ['./data/mistake-patterns.json'],
       '/api/skill-drills':          ['./data/skill-drills.json'],
       '/api/worked-examples':       ['./data/worked-examples.json'],

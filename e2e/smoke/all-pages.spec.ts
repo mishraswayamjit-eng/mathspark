@@ -108,8 +108,8 @@ test.describe('Authenticated pages', () => {
     await expectNoJSErrors(page, '/practice/skill-drill', 'Skill Drills');
   });
 
-  test('/practice/papers', async ({ authenticatedPage: page }) => {
-    await expectNoJSErrors(page, '/practice/papers', 'Exam Papers');
+  test('/practice/papers (retired, leads to Tests)', async ({ authenticatedPage: page }) => {
+    await expectNoJSErrors(page, '/practice/papers', 'Past papers');
   });
 
   test('/progress', async ({ authenticatedPage: page }) => {

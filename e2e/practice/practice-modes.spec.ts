@@ -109,22 +109,17 @@ test.describe('Skill Drill — /practice/skill-drill', () => {
  * Papers
  * ──────────────────────────────────────────────────────────────────────────── */
 
-test.describe('Papers — /practice/papers', () => {
-  test('papers page loads with content', async ({ authenticatedPage: page }) => {
+test.describe('Papers — /practice/papers (retired)', () => {
+  test('old papers address leads to the Tests screen', async ({ authenticatedPage: page }) => {
     await page.goto('/practice/papers', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(50);
+    await page.waitForURL(/\/test$/, { timeout: 15_000 });
+    expect(new URL(page.url()).pathname).toBe('/test');
   });
 
-  test('shows paper categories or past papers list', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/papers', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const pageText = await page.textContent('body');
-    const hasPapers = /paper|exam|past|ipm|year|question/i.test(pageText ?? '');
-    expect(hasPapers).toBeTruthy();
+  test('old single-paper address leads to the Tests screen', async ({ authenticatedPage: page }) => {
+    await page.goto('/practice/papers/g6_60_v1', { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(/\/test$/, { timeout: 15_000 });
+    expect(new URL(page.url()).pathname).toBe('/test');
   });
 });
 
@@ -152,7 +147,7 @@ test.describe('Exam Papers — /practice/exam-papers', () => {
  * ──────────────────────────────────────────────────────────────────────────── */
 
 test.describe('Practice modes — error-free', () => {
-  const routes = ['/practice/daily', '/practice/skill-drill', '/practice/papers'];
+  const routes = ['/practice/daily', '/practice/skill-drill', '/test'];
 
   for (const route of routes) {
     test(`${route} has no JS errors`, async ({ authenticatedPage: page }) => {

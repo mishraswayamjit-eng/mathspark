@@ -40,12 +40,10 @@ test.describe('Practice Hub', () => {
     await expect(page.getByText('Skill Drills')).toBeVisible();
   });
 
-  test('papers page renders', async ({ authenticatedPage: page }) => {
+  test('old papers address leads to Tests', async ({ authenticatedPage: page }) => {
     await page.goto('/practice/papers', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(10);
+    await page.waitForURL(/\/test$/, { timeout: 15_000 });
+    expect(new URL(page.url()).pathname).toBe('/test');
   });
 
   test('exam papers page renders', async ({ authenticatedPage: page }) => {
