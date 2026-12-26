@@ -5,44 +5,84 @@ import { useRouter } from 'next/navigation';
 import Sparky from '@/components/Sparky';
 import type { DashboardData } from '@/types';
 import { logError } from '@/lib/logger';
+import { useStudent } from '@/components/shell/StudentProvider';
+import { resolveStudentId } from '@/components/shell/restoreStudentId';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
+
+/**
+ * One topic as GET /api/dashboard reports it for a keyed grade (Grade 5 and
+ * the other grades whose topics share one database topic). Same shape as on
+ * the Progress page.
+ */
+interface NodeTopic {
+  id: string;
+  name: string;
+  attempted: number;
+  correct: number;
+}
+
+/** The dashboard response, with the per-topic rows keyed grades also get. */
+type ReportData = DashboardData & {
+  nodeTopics?: NodeTopic[] | null;
+  nodeTopicsMastered?: number | null;
+};
+
+/** One topic in the report, whichever source it came from. */
+interface ReportTopic {
+  id: string;
+  name: string;
+  attempted: number;
+  correct: number;
+}
 
 function accuracyPct(t: { attempted: number; correct: number }) {
   return t.attempted > 0 ? Math.round((t.correct / t.attempted) * 100) : 0;
 }
 
 function masteryColor(pct: number) {
-  if (pct >= 90) return { bg: '#dff6ea', border: '#12805c', text: '#1d2a4d', label: 'Mastered ✅' };
-  if (pct >= 75) return { bg: '#dff3f8', border: '#0e7490', text: '#0e7490', label: 'Strong 💪' };
-  if (pct >= 50) return { bg: '#fff1b8', border: '#5a4300', text: '#5a4300', label: 'Developing 🔄' };
-  return                 { bg: '#fde8ea', border: '#c62f3d', text: '#c62f3d', label: 'Needs Practice 🎯' };
+  if (pct >= 90) return { bg: '#dff6ea', border: '#12805c', text: '#1d2a4d', label: 'Mastered', emoji: '✅' };
+  if (pct >= 75) return { bg: '#dff3f8', border: '#0e7490', text: '#0e7490', label: 'Strong', emoji: '💪' };
+  if (pct >= 50) return { bg: '#fff1b8', border: '#5a4300', text: '#5a4300', label: 'Developing', emoji: '🔄' };
+  return                 { bg: '#fde8ea', border: '#c62f3d', text: '#c62f3d', label: 'Needs Practice', emoji: '🎯' };
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function ParentReportPage() {
   const router = useRouter();
-  const [data, setData] = useState<DashboardData | null>(null);
+  const { student: shellStudent } = useStudent();
+  const [data, setData] = useState<ReportData | null>(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
-  const [studentId, setStudentId] = useState('');
+  const [copyFailed, setCopyFailed] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
-    const id = localStorage.getItem('mathspark_student_id');
-    if (!id) { router.replace('/start'); return; }
-    setStudentId(id);
+    let cancelled = false;
+    // An empty localStorage (iOS clears it) is not "signed out": ask the
+    // session first, and only send a truly signed-out visitor to /start.
+    resolveStudentId(shellStudent).then((who) => {
+      if (cancelled) return;
+      if (who.status === 'signed-out') { router.replace('/start'); return; }
+      if (who.status === 'unknown') { setLoadFailed(true); setLoading(false); return; }
 
-    fetch('/api/dashboard')
-      .then((r) => {
-        // Signed out (the session ran out): go and sign in again.
-        if (r.status === 401) { router.replace('/student/login'); return null; }
-        if (!r.ok) throw new Error("Fetch failed");
-        return r.json();
-      })
-      .then((d: DashboardData | null) => { if (d) { setData(d); setLoading(false); } })
-      .catch((err) => { logError('[progress/report] fetch dashboard', err); setLoadFailed(true); setLoading(false); });
+      fetch('/api/dashboard', { cache: 'no-store' })
+        .then((r) => {
+          // Signed out (the session ran out): go and sign in again.
+          if (r.status === 401 || r.status === 404) { router.replace('/student/login'); return null; }
+          if (!r.ok) throw new Error('Fetch failed');
+          return r.json();
+        })
+        .then((d: ReportData | null) => { if (d && !cancelled) { setData(d); setLoading(false); } })
+        .catch((err) => {
+          if (cancelled) return;
+          logError('[progress/report] fetch dashboard', err);
+          setLoadFailed(true);
+          setLoading(false);
+        });
+    });
+    return () => { cancelled = true; };
   }, []);  // eslint-disable-line react-hooks/exhaustive-deps
 
   if (loadFailed) {
@@ -64,7 +104,7 @@ export default function ParentReportPage() {
     return (
       <div className="flex items-center justify-center min-h-screen bg-paper">
         <div className="text-center">
-          <div className="text-5xl mb-4 animate-bounce">📊</div>
+          <div className="text-5xl mb-4 animate-bounce" aria-hidden="true">📊</div>
           <p className="text-ink-muted font-bold">Generating report…</p>
         </div>
       </div>
@@ -77,7 +117,20 @@ export default function ParentReportPage() {
   const overallAccuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
   const maxBar = Math.max(...weeklyData.map((d) => d.count), 1);
 
-  const attemptedTopics = topics.filter((t) => t.attempted > 0);
+  // The topics this report lists, the same way the Progress page picks them. A
+  // keyed grade (Grade 5 …) keeps all its questions under ONE database topic,
+  // so `topics` is a single "Grade N" row; its real topics come as `nodeTopics`.
+  const nodeTopics = data.nodeTopics;
+  const hasNodeTopics = Array.isArray(nodeTopics) && nodeTopics.length > 0;
+  const topicRows: ReportTopic[] = Array.isArray(nodeTopics) && nodeTopics.length > 0
+    ? nodeTopics.map((t) => ({ id: t.id, name: t.name, attempted: t.attempted, correct: t.correct }))
+    : topics.map((t) => ({ id: t.id, name: t.name, attempted: t.attempted, correct: t.correct }));
+  // Topics mastered: for a keyed grade the count comes from the per-topic rows.
+  const masteredCount = hasNodeTopics && typeof data.nodeTopicsMastered === 'number'
+    ? data.nodeTopicsMastered
+    : stats.topicsMastered;
+
+  const attemptedTopics = topicRows.filter((t) => t.attempted > 0);
   const strengths = attemptedTopics
     .filter((t) => t.attempted >= 5 && accuracyPct(t) >= 80)
     .sort((a, b) => accuracyPct(b) - accuracyPct(a));
@@ -87,18 +140,18 @@ export default function ParentReportPage() {
 
   // Readiness
   const practiceConsistency = Math.min(100, Math.round((stats.streakDays / 7) * 100));
-  const readinessScore = attemptedTopics.length > 0
-    ? Math.round(overallAccuracy * 0.6 + practiceConsistency * 0.25 + Math.min(100, (attemptedTopics.length / topics.length) * 100) * 0.15)
+  const readinessScore = attemptedTopics.length > 0 && topicRows.length > 0
+    ? Math.round(overallAccuracy * 0.6 + practiceConsistency * 0.25 + Math.min(100, (attemptedTopics.length / topicRows.length) * 100) * 0.15)
     : 0;
 
-  const readinessLabel = readinessScore >= 90 ? '🏆 Exam Ready!'
-    : readinessScore >= 75 ? '💪 Almost There'
-    : readinessScore >= 60 ? '🔄 Good Foundation'
-    : readinessScore >= 40 ? '🎯 Building Up'
-    : '🌱 Getting Started';
+  const readiness = readinessScore >= 90 ? { emoji: '🏆', text: 'Exam Ready!' }
+    : readinessScore >= 75 ? { emoji: '💪', text: 'Almost There' }
+    : readinessScore >= 60 ? { emoji: '🔄', text: 'Good Foundation' }
+    : readinessScore >= 40 ? { emoji: '🎯', text: 'Building Up' }
+    : { emoji: '🌱', text: 'Getting Started' };
 
   // Share link
-  const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/parent/${studentId}` : '';
+  const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/parent/${student.id}` : '';
 
   const today = new Date();
   const dateStr = today.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -125,10 +178,10 @@ export default function ParentReportPage() {
               { value: stats.totalSolved, label: 'Solved', emoji: '✅' },
               { value: `${overallAccuracy}%`, label: 'Accuracy', emoji: '🎯' },
               { value: `${stats.streakDays}d`, label: 'Streak', emoji: '🔥' },
-              { value: `${stats.topicsMastered}`, label: 'Mastered', emoji: '⭐' },
+              { value: `${masteredCount}`, label: 'Mastered', emoji: '⭐' },
             ].map((s) => (
               <div key={s.label} className="bg-white/10 rounded-tile p-2.5 text-center">
-                <span className="text-lg">{s.emoji}</span>
+                <span className="text-lg" aria-hidden="true">{s.emoji}</span>
                 <p className="text-white font-extrabold text-lg leading-none mt-0.5">{s.value}</p>
                 <p className="text-white/70 text-xs font-bold mt-0.5">{s.label}</p>
               </div>
@@ -152,7 +205,9 @@ export default function ParentReportPage() {
           </div>
           <div>
             <p className="font-extrabold text-ink text-sm">Exam Readiness Score</p>
-            <p className="text-xs text-ink-muted font-medium mt-0.5">{readinessLabel}</p>
+            <p className="text-xs text-ink-muted font-medium mt-0.5">
+              <span aria-hidden="true">{readiness.emoji} </span>{readiness.text}
+            </p>
           </div>
         </div>
 
@@ -160,7 +215,7 @@ export default function ParentReportPage() {
         {strengths.length > 0 && (
           <div className="bg-white rounded-card border-2 border-line p-5 mt-3">
             <h2 className="text-title text-ink mb-3">
-              💪 What {student.name} is Great At
+              <span aria-hidden="true">💪 </span>What {student.name} is Great At
             </h2>
             <div className="space-y-2">
               {strengths.slice(0, 4).map((t) => (
@@ -180,7 +235,7 @@ export default function ParentReportPage() {
         {weakAreas.length > 0 && (
           <div className="bg-white rounded-card border-2 border-line p-5 mt-3">
             <h2 className="text-title text-ink mb-3">
-              🎯 Areas to Strengthen
+              <span aria-hidden="true">🎯 </span>Areas to Strengthen
             </h2>
             <p className="text-xs text-ink-muted font-medium mb-2">
               These topics just need a bit more practice — totally fixable!
@@ -221,13 +276,13 @@ export default function ParentReportPage() {
         {/* ── Topic Mastery Map ─────────────────────────────────────── */}
         <div className="bg-white rounded-card border-2 border-line p-5 mt-3">
           <h2 className="text-title text-ink mb-3">
-            🗺️ Topic Mastery Map
+            <span aria-hidden="true">🗺️ </span>Topic Mastery Map
           </h2>
           <div className="space-y-1.5">
-            {topics.map((t) => {
+            {topicRows.map((t) => {
               const pct = accuracyPct(t);
               const level = t.attempted === 0
-                ? { bg: '#ffffff', border: '#d3deee', text: '#5d6b8c', label: 'Not started' }
+                ? { bg: '#ffffff', border: '#d3deee', text: '#5d6b8c', label: 'Not started', emoji: '' }
                 : masteryColor(pct);
               return (
                 <div
@@ -239,7 +294,10 @@ export default function ParentReportPage() {
                   {t.attempted > 0 && (
                     <span className="text-xs font-extrabold shrink-0" style={{ color: level.text }}>{pct}%</span>
                   )}
-                  <span className="text-xs font-bold shrink-0" style={{ color: level.text }}>{level.label}</span>
+                  <span className="text-xs font-bold shrink-0" style={{ color: level.text }}>
+                    {level.label}
+                    {level.emoji && <span aria-hidden="true"> {level.emoji}</span>}
+                  </span>
                 </div>
               );
             })}
@@ -249,12 +307,12 @@ export default function ParentReportPage() {
         {/* ── Recommendations ──────────────────────────────────────── */}
         <div className="bg-white rounded-card border-2 border-line p-5 mt-3">
           <h2 className="text-title text-ink mb-3">
-            📋 What to Do This Week
+            <span aria-hidden="true">📋 </span>What to Do This Week
           </h2>
           <div className="space-y-2.5">
             {weakAreas.length > 0 && (
               <div className="flex items-start gap-2">
-                <span className="text-sm shrink-0 mt-0.5">1️⃣</span>
+                <span className="text-sm shrink-0 mt-0.5" aria-hidden="true">1️⃣</span>
                 <p className="text-xs text-ink font-medium">
                   Spend 10 minutes on <strong>{weakAreas[0].name}</strong> — {student.name} is at {accuracyPct(weakAreas[0])}%.
                   A few focused practice sessions will make a big difference!
@@ -263,14 +321,14 @@ export default function ParentReportPage() {
             )}
             {strengths.length > 0 && (
               <div className="flex items-start gap-2">
-                <span className="text-sm shrink-0 mt-0.5">2️⃣</span>
+                <span className="text-sm shrink-0 mt-0.5" aria-hidden="true">2️⃣</span>
                 <p className="text-xs text-ink font-medium">
                   Keep <strong>{strengths[0].name}</strong> sharp with a quick 5-minute review this week!
                 </p>
               </div>
             )}
             <div className="flex items-start gap-2">
-              <span className="text-sm shrink-0 mt-0.5">3️⃣</span>
+              <span className="text-sm shrink-0 mt-0.5" aria-hidden="true">3️⃣</span>
               <p className="text-xs text-ink font-medium">
                 Try a practice paper to test overall exam readiness. Even 15 minutes helps!
               </p>
@@ -299,21 +357,38 @@ export default function ParentReportPage() {
         <div className="mt-5 space-y-3">
           <button
             onClick={() => {
-              navigator.clipboard.writeText(shareUrl);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 2000);
+              // The clipboard is missing on some older browsers and on plain
+              // http; then the link is shown so it can be copied by hand.
+              const done = () => {
+                setCopyFailed(false);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+              };
+              try {
+                if (!navigator.clipboard) { setCopyFailed(true); return; }
+                navigator.clipboard.writeText(shareUrl).then(done, () => setCopyFailed(true));
+              } catch {
+                setCopyFailed(true);
+              }
             }}
-            className="w-full bg-action text-white border-2 border-ink shadow-hard-sm font-extrabold text-sm py-3 rounded-control hover:bg-action-dark transition-colors active:scale-[0.98]"
+            className="w-full min-h-[48px] bg-action text-white border-2 border-ink shadow-hard-sm font-extrabold text-sm py-3 rounded-control hover:bg-action-dark transition-colors active:scale-[0.98]"
           >
-            {copied ? '✓ Link Copied!' : '🔗 Copy Link for Your Parent'}
+            {copied
+              ? <>✓ Link Copied!</>
+              : <><span aria-hidden="true">🔗 </span>Copy Link for Your Parent</>}
           </button>
+          {copyFailed && (
+            <p className="text-xs text-ink font-semibold text-center break-all select-all bg-white border-2 border-line rounded-control px-3 py-2">
+              {shareUrl}
+            </p>
+          )}
           <p className="text-xs text-ink-muted font-medium text-center">
             Your parent opens the link after signing in to their MathSpark parent account.
           </p>
 
           <button
             onClick={() => window.history.length > 1 ? router.back() : router.push('/progress')}
-            className="w-full text-action font-bold text-sm py-2"
+            className="w-full min-h-[48px] text-action font-bold text-sm py-2"
           >
             ← Back to Progress
           </button>

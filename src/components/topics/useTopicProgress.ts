@@ -5,7 +5,9 @@ import { logError } from '@/lib/logger';
 import type { TopicProgress } from '@/components/topics/TopicList';
 
 // Progress for the topic list, from /api/dashboard (the same source, and the
-// same five-minute device cache, that Practise → By topic uses).
+// same device copy, that Practise → By topic uses). The copy shows at once,
+// and the server is always asked as well, so mastery colours catch up straight
+// after a practice session instead of up to five minutes later.
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
@@ -28,6 +30,7 @@ export function progressByTopicId(topics: ProgressRow[] | null | undefined): Rec
 }
 
 interface DashboardSlice {
+  student?: { id?: string };
   topics?: ProgressRow[];
 }
 
@@ -41,42 +44,45 @@ export function useTopicProgress(): Record<string, TopicProgress> | null {
   useEffect(() => {
     let cancelled = false;
 
-    function load(): void {
-      let studentId: string | null = null;
-      try { studentId = localStorage.getItem('mathspark_student_id'); } catch { /* storage unavailable */ }
-      if (!studentId) return;
+    let studentId: string | null = null;
+    try { studentId = localStorage.getItem('mathspark_student_id'); } catch { /* storage unavailable */ }
 
-      const cacheKey = `mathspark_dashboard_${studentId}`;
+    // This device's copy first, for an instant paint.
+    if (studentId) {
       try {
-        const cached = localStorage.getItem(cacheKey);
+        const cached = localStorage.getItem(`mathspark_dashboard_${studentId}`);
         if (cached) {
           const parsed = JSON.parse(cached) as { data?: DashboardSlice; ts?: number } | null;
           if (parsed && parsed.data && typeof parsed.ts === 'number' && Date.now() - parsed.ts < CACHE_TTL_MS) {
             setProgress(progressByTopicId(parsed.data.topics));
-            return;
           }
         }
-      } catch { /* unreadable cache: fetch instead */ }
-
-      fetch('/api/dashboard')
-        .then((r) => {
-          if (!r.ok) throw new Error('dashboard not available');
-          return r.json() as Promise<DashboardSlice>;
-        })
-        .then((data) => {
-          if (cancelled) return;
-          setProgress(progressByTopicId(data.topics));
-          try {
-            localStorage.setItem(cacheKey, JSON.stringify({ data, ts: Date.now() }));
-          } catch { /* storage full or unavailable */ }
-        })
-        .catch((err) => {
-          // The list still works without numbers.
-          logError('[topics] progress', err);
-        });
+      } catch { /* unreadable copy: the server answer below replaces it */ }
     }
 
-    load();
+    // Then the server, every time. The session cookie decides who is asking,
+    // so this works even when localStorage has been cleared.
+    fetch('/api/dashboard', { cache: 'no-store' })
+      .then((r) => {
+        // Signed out: nothing to show, and the page itself sends the child on.
+        if (r.status === 401 || r.status === 404) return null;
+        if (!r.ok) throw new Error('dashboard not available');
+        return r.json() as Promise<DashboardSlice>;
+      })
+      .then((data: DashboardSlice | null) => {
+        if (cancelled || !data) return;
+        setProgress(progressByTopicId(data.topics));
+        const id = data.student && typeof data.student.id === 'string' ? data.student.id : studentId;
+        if (!id) return;
+        try {
+          localStorage.setItem(`mathspark_dashboard_${id}`, JSON.stringify({ data, ts: Date.now() }));
+        } catch { /* storage full or unavailable */ }
+      })
+      .catch((err) => {
+        // The list still works without numbers (or with the copy above).
+        logError('[topics] progress', err);
+      });
+
     return () => { cancelled = true; };
   }, []);
 

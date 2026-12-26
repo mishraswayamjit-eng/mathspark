@@ -66,7 +66,7 @@ function StatsBar({ data }: { data: HomeData }) {
   const leagueEmoji = LEAGUE_EMOJI[data.leagueTier] ?? '🥉';
   return (
     <div className="flex items-center gap-2 flex-wrap">
-      <div className="flex items-center gap-1.5 bg-card rounded-tile px-3 py-1.5 border-2 border-line">
+      <div className="flex items-center gap-1.5 bg-card rounded-tile px-3 py-1.5 border-2 border-line min-h-[48px]">
         <span className="text-sm" aria-hidden="true">🔥</span>
         {data.streak > 0 ? (
           <span className="text-sm font-extrabold text-ink">
@@ -80,13 +80,13 @@ function StatsBar({ data }: { data: HomeData }) {
           </span>
         )}
       </div>
-      <div className="flex items-center gap-1.5 bg-card rounded-tile px-3 py-1.5 border-2 border-line">
+      <div className="flex items-center gap-1.5 bg-card rounded-tile px-3 py-1.5 border-2 border-line min-h-[48px]">
         <span className="text-sm" aria-hidden="true">⭐</span>
         <span className="text-sm font-extrabold text-ink">{`${data.todayXP} XP`}</span>
       </div>
       <Link
         href="/leaderboard"
-        className="flex items-center gap-1.5 bg-card rounded-tile px-3 py-1.5 border-2 border-line"
+        className="flex items-center gap-1.5 bg-card rounded-tile px-3 py-1.5 border-2 border-line min-h-[48px]"
       >
         <span className="text-sm" aria-hidden="true">{leagueEmoji}</span>
         <span className="text-sm font-extrabold text-ink">
@@ -155,7 +155,15 @@ export default async function HomePage() {
   // No child session on the server. A tiny client component decides between
   // /student/login (this device has been signed in before) and /start (new
   // visitor), because only the browser can tell those apart.
-  const studentId = await getAuthenticatedStudentId();
+  // The check throws when the database cannot confirm the account (see
+  // studentAuth). That is not "signed out": offer the retry screen instead.
+  let studentId: string | null = null;
+  try {
+    studentId = await getAuthenticatedStudentId();
+  } catch (err) {
+    logError('[home] could not confirm the signed-in child', err);
+    return <HomeRetry />;
+  }
   if (!studentId) return <HomeSignedOut />;
 
   let data: HomeData | null = null;

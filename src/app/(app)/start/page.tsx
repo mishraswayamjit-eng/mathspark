@@ -11,6 +11,7 @@ import Confetti from '@/components/Confetti';
 import DuoButton from '@/components/DuoButton';
 import SparkyBubble from '@/components/SparkyBubble';
 import type { Question, AnswerKey, DiagnosticAnswer } from '@/types';
+import { useStudent } from '@/components/shell/StudentProvider';
 
 // ── Diagnostic plan — grade-aware ─────────────────────────────────────────────
 
@@ -183,6 +184,26 @@ function OnboardingShell({ children, step, variant = 'dark' }: {
 
 export default function StartPage() {
   const router = useRouter();
+
+  // A child who is already signed in (valid session cookie) must not make a
+  // second account here, which happened when iOS had cleared localStorage:
+  // send them Home. Checked once, on arrival, so a child who signs up on this
+  // page is never moved on before the last step.
+  const { student: signedInStudent } = useStudent();
+  useEffect(() => {
+    if (signedInStudent) { router.replace('/home'); return; }
+    // The shell could not load the child on the server (or nobody is signed
+    // in): ask the session once. Offline or signed out: stay here.
+    let cancelled = false;
+    fetch('/api/home?shell=1', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((body: { student?: { id?: string } } | null) => {
+        if (cancelled || !body || !body.student || !body.student.id) return;
+        router.replace('/home');
+      })
+      .catch(() => { /* offline: onboarding still works */ });
+    return () => { cancelled = true; };
+  }, []);  // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Navigation state ──────────────────────────────────────────────────────
   const [step,          setStep]         = useState<Step>('welcome');
