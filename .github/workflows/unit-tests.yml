@@ -31,17 +31,20 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # Same Node version as e2e.yml, and like it no dependency cache: the
-      # repository has no package-lock.json for a cache (or `npm ci`) to use.
+      # Same Node version and npm cache as e2e.yml. The cache is keyed on
+      # package-lock.json, so it refreshes whenever the lockfile changes.
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       # The postinstall script runs `prisma generate`, which the tests that
       # import the real Prisma client need. It does not contact a database.
+      # `npm ci` installs exactly what package-lock.json lists and fails if the
+      # lockfile and package.json disagree.
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       # Reads the question bank (data/bank) and checks it is fit to sync: ids
       # unique, required fields present. No database is contacted. The same
