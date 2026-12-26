@@ -41,7 +41,16 @@ interface TestStreak {
 }
 
 // GET /api/seed-test?secret=xxx
+// Never runs on the production deployment: it upserts parent accounts with the
+// shared password 'test1234' and resets them on every run.
 export async function GET(req: Request) {
+  if (process.env.VERCEL_ENV === 'production') {
+    return NextResponse.json(
+      { error: 'Test users cannot be seeded on the production deployment.' },
+      { status: 403 },
+    );
+  }
+
   const { searchParams } = new URL(req.url);
   if (!verifySecret(searchParams.get('secret'))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });

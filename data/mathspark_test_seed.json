@@ -12,7 +12,7 @@
     {
       "id": "parent_001",
       "name": "Rajesh Sharma",
-      "email": "rajesh.sharma@gmail.com",
+      "email": "rajesh.sharma@mathspark.test",
       "phone": "+919876543210",
       "passwordPlain": "test1234",
       "passwordHash": "$2b$12$LJ3m5Z1qX9K2vN8wY7gZ3eR4tU6yI0oP2aS4dF6gH8jK0lZ3xC5v",
@@ -21,7 +21,7 @@
     {
       "id": "parent_002",
       "name": "Priya Mehta",
-      "email": "priya.mehta@outlook.com",
+      "email": "priya.mehta@mathspark.test",
       "phone": "+919988776655",
       "passwordPlain": "test1234",
       "passwordHash": "$2b$12$LJ3m5Z1qX9K2vN8wY7gZ3eR4tU6yI0oP2aS4dF6gH8jK0lZ3xC5v",
@@ -30,7 +30,7 @@
     {
       "id": "parent_003",
       "name": "Amit Patel",
-      "email": "amit.patel@yahoo.com",
+      "email": "amit.patel@mathspark.test",
       "phone": "+919123456789",
       "passwordPlain": "test1234",
       "passwordHash": "$2b$12$LJ3m5Z1qX9K2vN8wY7gZ3eR4tU6yI0oP2aS4dF6gH8jK0lZ3xC5v",
@@ -39,7 +39,7 @@
     {
       "id": "parent_004",
       "name": "Sneha Iyer",
-      "email": "sneha.iyer@gmail.com",
+      "email": "sneha.iyer@mathspark.test",
       "phone": "+919765432109",
       "passwordPlain": "test1234",
       "passwordHash": "$2b$12$LJ3m5Z1qX9K2vN8wY7gZ3eR4tU6yI0oP2aS4dF6gH8jK0lZ3xC5v",
@@ -48,7 +48,7 @@
     {
       "id": "parent_005",
       "name": "Vikram Reddy",
-      "email": "vikram.reddy@hotmail.com",
+      "email": "vikram.reddy@mathspark.test",
       "phone": "+919654321098",
       "passwordPlain": "test1234",
       "passwordHash": "$2b$12$LJ3m5Z1qX9K2vN8wY7gZ3eR4tU6yI0oP2aS4dF6gH8jK0lZ3xC5v",
@@ -691,11 +691,11 @@
   "testLoginCredentials": {
     "note": "Use these to test the app. All parent passwords are 'test1234'",
     "parents": [
-      {"email": "rajesh.sharma@gmail.com", "password": "test1234", "children": ["Aarav (Unlimited)", "Ananya (Unlimited)"]},
-      {"email": "priya.mehta@outlook.com", "password": "test1234", "children": ["Vivaan (Advanced)", "Ishika (Advanced)"]},
-      {"email": "amit.patel@yahoo.com", "password": "test1234", "children": ["Arjun (Starter — hits daily limit)"]},
-      {"email": "sneha.iyer@gmail.com", "password": "test1234", "children": ["Saanvi (Unlimited — power user, 23-day streak)", "Dhruv (Starter — just started)"]},
-      {"email": "vikram.reddy@hotmail.com", "password": "test1234", "children": ["Meera (Advanced)", "Kabir (Advanced)", "Tara (Starter — brand new)"]},
+      {"email": "rajesh.sharma@mathspark.test", "password": "test1234", "children": ["Aarav (Unlimited)", "Ananya (Unlimited)"]},
+      {"email": "priya.mehta@mathspark.test", "password": "test1234", "children": ["Vivaan (Advanced)", "Ishika (Advanced)"]},
+      {"email": "amit.patel@mathspark.test", "password": "test1234", "children": ["Arjun (Starter — hits daily limit)"]},
+      {"email": "sneha.iyer@mathspark.test", "password": "test1234", "children": ["Saanvi (Unlimited — power user, 23-day streak)", "Dhruv (Starter — just started)"]},
+      {"email": "vikram.reddy@mathspark.test", "password": "test1234", "children": ["Meera (Advanced)", "Kabir (Advanced)", "Tara (Starter — brand new)"]},
       {"email": "meera@mathspark.test", "password": "test1234", "children": ["Aarav Gr2 (Free)", "Priya Gr3 (Starter)"]},
       {"email": "rajesh@mathspark.test", "password": "test1234", "children": ["Rahul Gr4 (Advanced)"]},
       {"email": "sunita@mathspark.test", "password": "test1234", "children": ["Sneha Gr5 (Unlimited)", "Arjun Gr6 (Free)"]},
