@@ -8,6 +8,9 @@ import KatexRenderer from '@/components/KatexRenderer';
 import ShareSheet from '@/components/ShareSheet';
 import FigureView from '@/components/figures/FigureView';
 import StepPlayer, { hasSolutionSteps } from '@/components/figures/StepPlayer';
+import { TOPIC_TREE } from '@/data/topicTree';
+import type { TopicNode } from '@/data/topicTree';
+import { matchesSubTopicKey } from '@/lib/sharedUtils';
 import type { MockTestDetail, MockTestResponse, TopicResult, Recommendation } from '@/types';
 
 // ── Topic metadata ────────────────────────────────────────────────────────────
@@ -67,22 +70,67 @@ function getGradeBand(pct: number): { label: string; color: string } {
   return { label: 'More practice needed 📚', color: 'text-retry' };
 }
 
+// ── Topic of a question ───────────────────────────────────────────────────────
+
+type ResultQuestion = NonNullable<MockTestResponse['question']> & { nodeId?: string | null };
+
+/** Where a question's result is counted, and where "practise this" goes. */
+interface TopicBucket { key: string; name: string; emoji: string; href: string }
+
+/** Practice link for a topic; keyed grades share one DB topic, so it carries the sub-topic. */
+function practiceHref(dbTopicId: string, subTopicKey?: string): string {
+  return subTopicKey
+    ? `/practice/${dbTopicId}?subTopic=${encodeURIComponent(subTopicKey)}`
+    : `/practice/${dbTopicId}`;
+}
+
+/**
+ * Grades 2, 3 and 5-9 keep every question under one topicId (gradeN), so the
+ * breakdown groups by the topic-tree node instead: the question's nodeId, or
+ * else the node whose subTopicKey its sub-topic label matches. Grade 4's
+ * chapter topics (ch06, ...) stay as they are.
+ */
+function topicBucketFor(q: ResultQuestion): TopicBucket {
+  if (/^grade\d+$/.test(q.topicId)) {
+    let node: TopicNode | undefined;
+    if (q.nodeId) node = TOPIC_TREE.find((n) => n.id === q.nodeId);
+    if (!node) {
+      node = TOPIC_TREE.find((n) =>
+        n.dbTopicId === q.topicId && !!n.subTopicKey && matchesSubTopicKey(q.subTopic, n.subTopicKey));
+    }
+    if (node) {
+      return { key: node.id, name: node.name, emoji: node.emoji, href: practiceHref(node.dbTopicId, node.subTopicKey) };
+    }
+  }
+  return {
+    key: q.topicId,
+    name: TOPIC_NAMES[q.topicId] ?? q.topicId,
+    emoji: TOPIC_EMOJI[q.topicId] ?? '📚',
+    href: practiceHref(q.topicId),
+  };
+}
+
 // ── Analytics computation ─────────────────────────────────────────────────────
 
-function computeTopicResults(responses: MockTestResponse[]): TopicResult[] {
-  const map = new Map<string, { correct: number; total: number; timeMs: number }>();
+type TopicRow = TopicResult & { emoji: string; href: string };
+type TopicRecommendation = Recommendation & { href: string };
+
+function computeTopicResults(responses: MockTestResponse[]): TopicRow[] {
+  const map = new Map<string, { bucket: TopicBucket; correct: number; total: number; timeMs: number }>();
   for (const r of responses) {
     if (!r.question) continue;
-    const tid = r.question.topicId;
-    if (!map.has(tid)) map.set(tid, { correct: 0, total: 0, timeMs: 0 });
-    const entry = map.get(tid)!;
+    const bucket = topicBucketFor(r.question);
+    if (!map.has(bucket.key)) map.set(bucket.key, { bucket, correct: 0, total: 0, timeMs: 0 });
+    const entry = map.get(bucket.key)!;
     entry.total++;
     if (r.isCorrect) entry.correct++;
     entry.timeMs += r.timeTakenMs ?? 0;
   }
-  return Array.from(map.entries()).map(([topicId, { correct, total, timeMs }]) => ({
-    topicId,
-    topicName: TOPIC_NAMES[topicId] ?? topicId,
+  return Array.from(map.values()).map(({ bucket, correct, total, timeMs }) => ({
+    topicId: bucket.key,
+    topicName: bucket.name,
+    emoji: bucket.emoji,
+    href: bucket.href,
     correct,
     total,
     accuracy: total > 0 ? correct / total : 0,
@@ -90,15 +138,15 @@ function computeTopicResults(responses: MockTestResponse[]): TopicResult[] {
   })).sort((a, b) => a.accuracy - b.accuracy);
 }
 
-function computeRecommendations(topicResults: TopicResult[]): Recommendation[] {
-  const recs: Recommendation[] = [];
+function computeRecommendations(topicResults: TopicRow[]): TopicRecommendation[] {
+  const recs: TopicRecommendation[] = [];
   for (const t of topicResults) {
     if (t.accuracy < 0.6) {
-      recs.push({ type: 'priority', topicId: t.topicId, topicName: t.topicName, reason: `${Math.round(t.accuracy * 100)}% accuracy — needs focused practice` });
+      recs.push({ type: 'priority', topicId: t.topicId, topicName: t.topicName, href: t.href, reason: `${Math.round(t.accuracy * 100)}% this time. Some practice will help` });
     } else if (t.avgTimeMs > 90_000) {
-      recs.push({ type: 'speed', topicId: t.topicId, topicName: t.topicName, reason: `Avg ${formatMs(t.avgTimeMs)} per question — practice for speed` });
+      recs.push({ type: 'speed', topicId: t.topicId, topicName: t.topicName, href: t.href, reason: `Avg ${formatMs(t.avgTimeMs)} per question. Practise for speed` });
     } else if (t.accuracy >= 0.8) {
-      recs.push({ type: 'strength', topicId: t.topicId, topicName: t.topicName, reason: `${Math.round(t.accuracy * 100)}% — great work!` });
+      recs.push({ type: 'strength', topicId: t.topicId, topicName: t.topicName, href: t.href, reason: `${Math.round(t.accuracy * 100)}%. Great work!` });
     }
   }
   // Sort: priority first, then speed, then strength
@@ -211,7 +259,7 @@ function QuestionAccordion({ r, idx }: { r: MockTestResponse; idx: number }) {
           )}
 
           <button
-            onClick={() => router.push(`/practice/${q.topicId}`)}
+            onClick={() => router.push(topicBucketFor(q).href)}
             className="w-full min-h-[40px] rounded-control bg-white border-2 border-ink shadow-hard-sm text-ink font-bold text-sm hover:bg-soft transition-colors"
           >
             Practice similar →
@@ -245,9 +293,15 @@ export default function TestResultsPage() {
 
     async function load() {
       try {
-        const res = await fetch(`/api/mock-tests/${testId}`);
+        const res = await fetch(`/api/mock-tests/${testId}`, { cache: 'no-store' });
         if (!res.ok) { router.replace('/test'); return; }
         const data: MockTestDetail = await res.json();
+        // Results exist only for a graded test: one still open goes back to it,
+        // one ended without a score goes back to the Tests screen.
+        if (data.status !== 'completed') {
+          router.replace(data.status === 'in_progress' ? `/test/${testId}` : '/test');
+          return;
+        }
         setTest(data);
         if (data.totalQuestions > 0 && (data.score ?? 0) / data.totalQuestions >= 0.8) {
           setShowConfetti(true);
@@ -378,7 +432,7 @@ export default function TestResultsPage() {
               <div key={t.topicId} className="bg-white border-2 border-line rounded-card p-4">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xl">{TOPIC_EMOJI[t.topicId] ?? '📚'}</span>
+                    <span className="text-xl" aria-hidden="true">{t.emoji}</span>
                     <div>
                       <p className="font-extrabold text-gray-800 text-sm">{t.topicName}</p>
                       <p className="text-xs text-gray-500 font-semibold">{t.correct}/{t.total} correct · avg {formatMs(t.avgTimeMs)}</p>
@@ -497,7 +551,7 @@ export default function TestResultsPage() {
                         <p className="font-extrabold text-gray-800 text-sm">{rec.topicName}</p>
                         <p className="text-xs text-gray-500 font-medium">{rec.reason}</p>
                       </div>
-                      <DuoButton variant="red" onClick={() => router.push(`/practice/${rec.topicId}`)}>
+                      <DuoButton variant="red" onClick={() => router.push(rec.href)}>
                         Practice →
                       </DuoButton>
                     </div>
@@ -516,7 +570,7 @@ export default function TestResultsPage() {
                         <p className="font-extrabold text-ink text-sm">{rec.topicName}</p>
                         <p className="text-xs text-hint-ink font-medium">{rec.reason}</p>
                       </div>
-                      <DuoButton variant="orange" onClick={() => router.push(`/practice/${rec.topicId}?mode=speed`)}>
+                      <DuoButton variant="orange" onClick={() => router.push(`${rec.href}${rec.href.indexOf('?') === -1 ? '?' : '&'}mode=speed`)}>
                         ⚡ Speed
                       </DuoButton>
                     </div>

@@ -1,14 +1,22 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { generateMockPaper, generateMegaTest, listPastPapers } from '@/lib/mockTest';
+import {
+  generateMockPaper, listPastPapers, completeMockTest, isPastAnswerDeadline, MOCK_TEST_XP_PER_CORRECT,
+} from '@/lib/mockTest';
+import { addWeeklyXP } from '@/lib/leaderboard';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
-import type { TestType, PYQYear } from '@/types';
+import type { PYQYear } from '@/types';
 
-/** A test left open this long after its time ran out is over: nobody can still be sitting it. */
-const EXPIRY_GRACE_MS = 10 * 60_000;
+/** The kinds of test the Tests screen offers. Nothing else can be started. */
+const STARTABLE_TYPES = ['quick', 'ipm', 'pyq'] as const;
+type StartableType = typeof STARTABLE_TYPES[number];
+
+function isStartableType(value: unknown): value is StartableType {
+  return typeof value === 'string' && (STARTABLE_TYPES as readonly string[]).indexOf(value) !== -1;
+}
 
 interface OpenTest {
   id: string;
@@ -18,11 +26,7 @@ interface OpenTest {
   totalQuestions: number;
 }
 
-function hasRunOut(test: { startedAt: Date; timeLimitMs: number }): boolean {
-  return Date.now() > test.startedAt.getTime() + test.timeLimitMs + EXPIRY_GRACE_MS;
-}
-
-/** Closes every open test of this student without a score. */
+/** Closes every open test of this student without a score (the child chose to end it). */
 async function closeOpenTests(studentId: string): Promise<void> {
   await prisma.mockTest.updateMany({
     where: { studentId, status: 'in_progress' },
@@ -31,21 +35,38 @@ async function closeOpenTests(studentId: string): Promise<void> {
 }
 
 /**
- * The test this student still has open, if any. One whose time ran out long
- * ago is closed here, so an old forgotten test can never get in the way.
+ * Grades a test whose time ran out, from the answers saved in time, and awards
+ * its XP. Only the request that actually completes it awards anything.
+ */
+async function gradeExpiredTest(testId: string, studentId: string): Promise<void> {
+  const { completed, correct } = await completeMockTest(testId, studentId);
+  if (completed && correct > 0) {
+    await addWeeklyXP(studentId, correct * MOCK_TEST_XP_PER_CORRECT)
+      .catch((err) => logError('[mock-tests] addWeeklyXP (expired test)', err));
+  }
+}
+
+/**
+ * The test this student still has open, if any. One whose time ran out is
+ * graded here (what was answered in time is scored), so an old forgotten test
+ * can never get in the way and its answers are not thrown away.
  */
 async function findOpenTest(studentId: string): Promise<OpenTest | null> {
-  const open = await prisma.mockTest.findFirst({
+  const open = await prisma.mockTest.findMany({
     where: { studentId, status: 'in_progress' },
     orderBy: { startedAt: 'desc' },
+    take: 5,
     select: { id: true, type: true, startedAt: true, timeLimitMs: true, totalQuestions: true },
   });
-  if (!open) return null;
-  if (hasRunOut(open)) {
-    await closeOpenTests(studentId);
-    return null;
+  let current: OpenTest | null = null;
+  for (let i = 0; i < open.length; i++) {
+    if (isPastAnswerDeadline(open[i])) {
+      await gradeExpiredTest(open[i].id, studentId);
+    } else if (!current) {
+      current = open[i];
+    }
   }
-  return open;
+  return current;
 }
 
 // GET /api/mock-tests
@@ -94,7 +115,8 @@ export async function GET() {
 }
 
 // POST /api/mock-tests
-// Body: { type, topicIds?, year?, grade?, replace? }
+// Body: { type: 'quick' | 'ipm' | 'pyq', year?, replace? }
+// The paper is always built for the student's own grade, read on the server.
 // With a test already open: `replace: true` closes it and starts the new one;
 // otherwise the open test is returned ({ resumed: true }) and nothing is created.
 export async function POST(req: Request) {
@@ -109,35 +131,22 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Too many tests created. Try again later.' }, { status: 429 });
     }
 
-    const { type, topicIds, year, grade, replace } = validateBody<{
-      type: TestType;
-      topicIds?: string[];
+    const { type, year, replace } = validateBody<{
+      type: string;
       year?: PYQYear;
-      grade?: number;
       replace?: boolean;
     }>(
       await req.json(),
-      { type: 'string', topicIds: 'array?', year: 'number?', grade: 'number?', replace: 'boolean?' },
+      { type: 'string', year: 'number?', replace: 'boolean?' },
     );
 
-    if (!type) {
-      return NextResponse.json({ error: 'type required' }, { status: 400 });
-    }
-    if (typeof type !== 'string' || !['quick', 'half', 'full', 'ipm', 'pyq', 'mega'].includes(type)) {
+    if (!isStartableType(type)) {
       return NextResponse.json({ error: 'Invalid test type' }, { status: 400 });
     }
-    if (topicIds && (!Array.isArray(topicIds) || topicIds.some((t: unknown) => typeof t !== 'string' || (t as string).length > 30))) {
-      return NextResponse.json({ error: 'Invalid topicIds' }, { status: 400 });
-    }
-    if (grade !== undefined && (typeof grade !== 'number' || grade < 2 || grade > 9)) {
-      return NextResponse.json({ error: 'Invalid grade' }, { status: 400 });
-    }
-
     if (type === 'pyq' && !year) {
       return NextResponse.json({ error: 'year required for pyq type' }, { status: 400 });
     }
 
-    // Validate studentId exists
     const student = await prisma.student.findUnique({
       where: { id: studentId },
       select: { id: true, grade: true },
@@ -145,17 +154,12 @@ export async function POST(req: Request) {
     if (!student) {
       return NextResponse.json({ error: 'Student not found' }, { status: 404 });
     }
-
-    // Validate mega grade range
-    const effectiveGrade = grade ?? (topicIds?.[0]?.startsWith('grade') ? parseInt(topicIds[0].replace('grade', ''), 10) : student.grade) ?? 4;
-    if (type === 'mega' && (effectiveGrade < 2 || effectiveGrade > 9)) {
-      return NextResponse.json({ error: 'Invalid grade for mega test (must be 2-9)' }, { status: 400 });
-    }
+    const grade = student.grade;
 
     // A past paper must be one this grade really has: the year decides which
     // real questions are served, so it is never taken on trust.
     if (type === 'pyq') {
-      const papers = await listPastPapers(student.grade);
+      const papers = await listPastPapers(grade);
       if (!papers.some((p) => p.year === year)) {
         return NextResponse.json({ error: 'That past paper is not available for your grade.' }, { status: 400 });
       }
@@ -174,12 +178,10 @@ export async function POST(req: Request) {
 
     // Generate paper OUTSIDE the transaction — these run multiple DB queries
     // and would cause lock contention / timeouts inside a transaction
-    const paper = type === 'mega'
-      ? await generateMegaTest(studentId, effectiveGrade)
-      : await generateMockPaper(studentId, type, topicIds, year, student.grade);
+    const paper = await generateMockPaper(studentId, type, undefined, type === 'pyq' ? year : undefined, grade);
 
     if (paper.questions.length === 0) {
-      logError(`[mock-tests POST] 0 questions for type=${type} grade=${effectiveGrade} student=${studentId}`);
+      logError(`[mock-tests POST] 0 questions for type=${type} grade=${grade} student=${studentId}`);
       return NextResponse.json({ error: 'Not enough questions available for this test type. Please try a different test.' }, { status: 500 });
     }
 

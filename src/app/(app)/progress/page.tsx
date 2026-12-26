@@ -256,8 +256,8 @@ export default function ProgressPage() {
     if (recs.length < 3) {
       recs.push({
         emoji: '📝',
-        text: 'Try a practice paper to test your exam readiness!',
-        link: '/practice/papers',
+        text: 'Try a test to see how ready you are for the exam!',
+        link: '/test',
       });
     }
     return recs;

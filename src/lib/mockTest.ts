@@ -1,4 +1,3 @@
-import { MS_PER_DAY } from '@/lib/timeConstants';
 import { prisma, USABLE_QUESTION_FILTER } from '@/lib/db';
 import { isAiTextbookServeEnabled, isAiQuestionsServeEnabled, isEqualSurfacingEnabled } from '@/lib/llm/featureFlags';
 import { getTopicsForGrade, extraTopicKeys } from '@/data/topicTree';
@@ -357,25 +356,64 @@ export async function generatePYQPaper(year: PYQYear, grade: number = 4) {
 
 // ── IPM Blueprint Paper Generator ─────────────────────────────────────────────
 
-const PYQ_SOURCES = [
-  'previous_year_2016', 'previous_year_2017', 'previous_year_2018', 'previous_year_2019',
-  'g4_mse_final_2020', 'g4_mse_final_2021', 'g4_mse_final_2022', 'g4_mse_final_2023', 'g4_mse_final_2024', 'g4_mse_final_2025',
-];
+/**
+ * Source prefixes of every real past paper in the bank, for every grade. A
+ * past-paper source is the prefix followed by the year (g5_final_2019), so a
+ * prefix covers future years too. Built from PAST_PAPER_FAMILY, plus
+ * `official_ipm_`, a year-tagged real paper source no family serves.
+ */
+export const PAST_PAPER_SOURCE_PREFIXES: string[] = (() => {
+  const out: string[] = [];
+  const grades = Object.keys(PAST_PAPER_FAMILY);
+  for (let i = 0; i < grades.length; i++) {
+    const family = PAST_PAPER_FAMILY[Number(grades[i])];
+    const prefixes = pastPaperPrefixes(family);
+    for (let p = 0; p < prefixes.length; p++) {
+      if (out.indexOf(prefixes[p]) === -1) out.push(prefixes[p]);
+    }
+  }
+  if (out.indexOf('official_ipm_') === -1) out.push('official_ipm_');
+  return out;
+})();
+
+/** True for a question from a real past paper (of any grade). */
+export function isPastPaperSource(source: string | null | undefined): boolean {
+  if (!source) return false;
+  for (let i = 0; i < PAST_PAPER_SOURCE_PREFIXES.length; i++) {
+    if (source.indexOf(PAST_PAPER_SOURCE_PREFIXES[i]) === 0) return true;
+  }
+  return false;
+}
 
 /**
- * Sources excluded from generated mock papers. PYQ pools are always reserved for
- * the dedicated PYQ papers. Generated sources are gated by their serve flags:
+ * Sources excluded by name from generated mock papers. Generated sources are
+ * gated by their serve flags:
  *   - `ipm_textbook` (real exam stems) — allowed once `AI_TEXTBOOK_SERVE` is on.
  *   - `ai_generated` (synthetic) — normally barred from mocks for exam realism;
  *     allowed only when `EQUAL_SURFACING` AND `AI_QUESTIONS_SERVE` are both on
  *     (the product decision to stop discriminating by source quality).
  */
 function mockExcludedSources(): string[] {
-  const excluded = [...PYQ_SOURCES];
+  const excluded: string[] = [];
   const serveAiInMocks = isEqualSurfacingEnabled() && isAiQuestionsServeEnabled();
   if (!serveAiInMocks) excluded.push('ai_generated');
   if (!isAiTextbookServeEnabled()) excluded.push('ipm_textbook');
   return excluded;
+}
+
+/**
+ * The `where` fragment that keeps a generated paper (quick test, full mock) to
+ * the sources it may use. Real past-paper questions of every grade are always
+ * left out, by prefix: they are reserved for the past-paper sittings.
+ */
+export function mockSourceWhere(): {
+  source: { notIn: string[] };
+  NOT: Array<{ source: { startsWith: string } }>;
+} {
+  return {
+    source: { notIn: mockExcludedSources() },
+    NOT: PAST_PAPER_SOURCE_PREFIXES.map((p) => ({ source: { startsWith: p } })),
+  };
 }
 
 const QUESTION_SELECT = {
@@ -440,7 +478,7 @@ async function generateBlueprintPaper(studentId: string, grade: number, cfg: Pap
   const allQuestions = (await prisma.question.findMany({
     where: {
       topicId: { in: topicIds },
-      source: { notIn: mockExcludedSources() },
+      ...mockSourceWhere(),
       ...USABLE_QUESTION_FILTER,
     },
     select: QUESTION_SELECT,
@@ -629,7 +667,7 @@ export async function generateMockPaper(
   const allQuestions = await prisma.question.findMany({
     where: {
       topicId: { in: activeTopicIds },
-      source: { notIn: mockExcludedSources() },
+      ...mockSourceWhere(),
       ...USABLE_QUESTION_FILTER,
     },
     select: QUESTION_SELECT,
@@ -702,55 +740,118 @@ export async function generateMockPaper(
   };
 }
 
-// ── Helpers for Mega test ─────────────────────────────────────────────────────
+// ── Time limit and grading ────────────────────────────────────────────────────
 
-async function getRecentlySeenIds(studentId: string, days: number): Promise<string[]> {
-  const since = new Date(Date.now() - days * MS_PER_DAY);
-  const attempts = await prisma.attempt.findMany({
-    where: { studentId, createdAt: { gte: since } },
-    select: { questionId: true },
-  });
-  return Array.from(new Set(attempts.map((a) => a.questionId)));
+/**
+ * How long after its time limit a test still accepts answers (network delay, a
+ * save queued while offline). The same grace keeps the explanations of a test's
+ * questions locked (see the teach and explain routes), so a child can never read
+ * an explanation while the test still takes answers.
+ */
+export const TEST_GRACE_MS = 10 * 60_000;
+
+/** The moment (ms) after which a test takes no more answers. */
+export function answerDeadlineMs(test: { startedAt: Date; timeLimitMs: number }): number {
+  return test.startedAt.getTime() + test.timeLimitMs + TEST_GRACE_MS;
 }
 
-// ── Mega Test Generator ───────────────────────────────────────────────────────
-
-export async function generateMegaTest(studentId: string, grade: number) {
-  const topics = getTopicsForGrade(grade).map((t) => t.dbTopicId);
-  const uniqueTopics = Array.from(new Set(topics));
-
-  const recentIds = await getRecentlySeenIds(studentId, 30);
-
-  const questions = await prisma.question.findMany({
-    where: {
-      topicId: { in: uniqueTopics },
-      difficulty: 'Hard',
-      id: { notIn: recentIds.length > 0 ? recentIds : ['__none__'] },
-      source: { notIn: mockExcludedSources() },
-      ...USABLE_QUESTION_FILTER,
-    },
-    select: {
-      id: true, topicId: true, difficulty: true, source: true,
-      questionText: true, questionLatex: true,
-      option1: true, option2: true, option3: true, option4: true,
-      correctAnswer: true, hint1: true, hint2: true, hint3: true,
-      stepByStep: true,
-      misconceptionA: true, misconceptionB: true, misconceptionC: true, misconceptionD: true,
-      subTopic: true,
-    },
-    take: 50,
-    orderBy: { id: 'asc' },
-  });
-
-  // Extra-practice topics are not on the real paper, so not on this test either.
-  const extraKeys = extraTopicKeys(grade);
-  const shuffled = shuffle(questions.filter((q) => !isExtraPracticeQuestion(q.subTopic, extraKeys))).slice(0, 15);
-
-  return {
-    questions: shuffled.map((q) => ({ ...q, stepByStep: safeParseSteps(q.stepByStep) })),
-    timeLimitMs:    45 * 60 * 1000,
-    totalQuestions: shuffled.length,
-  };
+/** True once a test can take no more answers. */
+export function isPastAnswerDeadline(test: { startedAt: Date; timeLimitMs: number }, nowMs: number = Date.now()): boolean {
+  return nowMs > answerDeadlineMs(test);
 }
+
+export interface GradableResponse {
+  id: string;
+  selectedAnswer: string | null;
+  answeredAt: Date | null;
+  correctAnswer: string;
+}
+
+/**
+ * Sorts a test's responses for grading. Only answers saved by the deadline
+ * count; an answer saved later (it slipped past the cut-off in a race) is
+ * treated as not answered. A row with an answer but no save time predates
+ * `answeredAt` and counts.
+ */
+export function gradeResponses(
+  responses: GradableResponse[],
+  deadlineMs: number,
+): { correctIds: string[]; notCorrectIds: string[]; lateIds: string[] } {
+  const correctIds: string[] = [];
+  const notCorrectIds: string[] = [];
+  const lateIds: string[] = [];
+  for (let i = 0; i < responses.length; i++) {
+    const r = responses[i];
+    if (r.selectedAnswer == null) { notCorrectIds.push(r.id); continue; }
+    if (r.answeredAt && r.answeredAt.getTime() > deadlineMs) { lateIds.push(r.id); continue; }
+    if (r.selectedAnswer === r.correctAnswer) correctIds.push(r.id);
+    else notCorrectIds.push(r.id);
+  }
+  return { correctIds, notCorrectIds, lateIds };
+}
+
+/**
+ * Grades an open test and marks it completed, scoring only the answers saved
+ * in time. Completion is conditional (status still `in_progress`), so when two
+ * requests race only one of them grades: `completed` is true for that one only,
+ * and only that caller may award XP.
+ */
+export async function completeMockTest(
+  testId: string,
+  studentId: string,
+): Promise<{ completed: boolean; correct: number }> {
+  return prisma.$transaction(async (tx) => {
+    const test = await tx.mockTest.findFirst({
+      where: { id: testId, studentId },
+      select: { status: true, startedAt: true, timeLimitMs: true, totalQuestions: true },
+    });
+    if (!test || test.status !== 'in_progress') return { completed: false, correct: 0 };
+
+    // Time used never reads as more than the time allowed (a test graded after it ran out).
+    const completedAt = new Date(Math.min(Date.now(), test.startedAt.getTime() + test.timeLimitMs));
+    const claim = await tx.mockTest.updateMany({
+      where: { id: testId, studentId, status: 'in_progress' },
+      data: { status: 'completed', completedAt },
+    });
+    if (claim.count !== 1) return { completed: false, correct: 0 };
+
+    const rows = await tx.mockTestResponse.findMany({
+      where: { mockTestId: testId },
+      select: { id: true, selectedAnswer: true, answeredAt: true, question: { select: { correctAnswer: true } } },
+    });
+    const { correctIds, notCorrectIds, lateIds } = gradeResponses(
+      rows.map((r) => ({
+        id: r.id,
+        selectedAnswer: r.selectedAnswer,
+        answeredAt: r.answeredAt,
+        correctAnswer: r.question.correctAnswer,
+      })),
+      answerDeadlineMs(test),
+    );
+
+    if (correctIds.length > 0) {
+      await tx.mockTestResponse.updateMany({ where: { id: { in: correctIds } }, data: { isCorrect: true } });
+    }
+    if (notCorrectIds.length > 0) {
+      await tx.mockTestResponse.updateMany({ where: { id: { in: notCorrectIds } }, data: { isCorrect: false } });
+    }
+    if (lateIds.length > 0) {
+      await tx.mockTestResponse.updateMany({
+        where: { id: { in: lateIds } },
+        data: { isCorrect: false, selectedAnswer: null },
+      });
+    }
+
+    const correct = correctIds.length;
+    await tx.mockTest.update({
+      where: { id: testId },
+      data: { score: correct, accuracy: test.totalQuestions > 0 ? correct / test.totalQuestions : 0 },
+    });
+    return { completed: true, correct };
+  }, { timeout: 15_000 });
+}
+
+/** XP for a graded test: 15 per correct answer. */
+export const MOCK_TEST_XP_PER_CORRECT = 15;
 
 export { ALL_TOPIC_IDS };

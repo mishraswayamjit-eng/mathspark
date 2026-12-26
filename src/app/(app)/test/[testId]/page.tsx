@@ -11,23 +11,32 @@ import type { MockTestDetail, MockTestResponse, AnswerKey } from '@/types';
 
 // ── Timer hook ────────────────────────────────────────────────────────────────
 
-function useTestTimer(startedAt: string | null, timeLimitMs: number | null) {
+/**
+ * Counts down to `endsAtLocalMs`, a moment on this device's clock worked out
+ * from the time the server said was left when the test loaded. The device's
+ * own date and time setting therefore never changes how long the child gets.
+ */
+function useTestTimer(endsAtLocalMs: number | null) {
   const [remaining, setRemaining] = useState<number | null>(null);
 
   useEffect(() => {
-    if (!startedAt || !timeLimitMs) return;
+    if (endsAtLocalMs === null) return;
     const tick = () => {
-      const elapsed = Date.now() - new Date(startedAt).getTime();
-      const left    = Math.max(0, timeLimitMs - elapsed);
-      setRemaining(left);
+      setRemaining(Math.max(0, endsAtLocalMs - Date.now()));
     };
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
-  }, [startedAt, timeLimitMs]);
+  }, [endsAtLocalMs]);
 
   return remaining;
 }
+
+/** What GET /api/mock-tests/[testId] returns: the test plus the server's clock. */
+type LoadedTest = MockTestDetail & { remainingMs?: number; serverNow?: string };
+
+/** Saves are retried this many times before a submit gives up and asks the child to try again. */
+const SAVE_RETRIES = 4;
 
 function formatTime(ms: number): string {
   const totalSec = Math.floor(ms / 1000);
@@ -189,19 +198,20 @@ export default function TestEnginePage() {
   const [submitError,    setSubmitError]    = useState('');
   const [autoSubmitted,  setAutoSubmitted]  = useState(false);
   const [isOffline,      setIsOffline]      = useState(false);
+  const [endsAtLocalMs,  setEndsAtLocalMs]  = useState<number | null>(null);
 
   const questionStartRef = useRef<number>(Date.now());
   const currentNumRef    = useRef(1);
   const patchQueueRef    = useRef<Array<() => Promise<void>>>([]);
-  const flushingRef      = useRef(false);
+  const flushPromiseRef  = useRef<Promise<void> | null>(null);
 
   // Load test data
   useEffect(() => {
     async function load() {
       try {
-        const res = await fetch(`/api/mock-tests/${testId}`);
+        const res = await fetch(`/api/mock-tests/${testId}`, { cache: 'no-store' });
         if (!res.ok) { router.replace('/test'); return; }
-        const data: MockTestDetail = await res.json();
+        const data: LoadedTest = await res.json();
         if (data.status === 'completed') {
           router.replace(`/test/${testId}/results`);
           return;
@@ -213,6 +223,11 @@ export default function TestEnginePage() {
         }
         setTest(data);
         setResponses(data.responses);
+        // The server's count of the time left; the device clock only measures from now.
+        const leftMs = typeof data.remainingMs === 'number'
+          ? data.remainingMs
+          : Math.max(0, new Date(data.startedAt).getTime() + data.timeLimitMs - Date.now());
+        setEndsAtLocalMs(Date.now() + leftMs);
 
         // Jump to first unanswered question
         const firstUnanswered = data.responses.find((r) => !r.selectedAnswer);
@@ -230,7 +245,7 @@ export default function TestEnginePage() {
   }, [testId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Timer
-  const remaining = useTestTimer(test?.startedAt ?? null, test?.timeLimitMs ?? null);
+  const remaining = useTestTimer(endsAtLocalMs);
 
   // Auto-submit when time runs out
   useEffect(() => {
@@ -241,21 +256,43 @@ export default function TestEnginePage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remaining, autoSubmitted, test, loading]);
 
-  // Flush PATCH queue — peek first, only shift on success so offline items stay for retry
-  const flushQueue = useCallback(async () => {
-    if (flushingRef.current || patchQueueRef.current.length === 0) return;
-    flushingRef.current = true;
-    while (patchQueueRef.current.length > 0) {
-      const fn = patchQueueRef.current[0]; // peek — don't remove yet
+  // Flush PATCH queue — peek first, only shift on success so offline items stay for retry.
+  // While a flush is running, every caller gets that same flush to wait on, so a
+  // submit can never overtake the last answer's save.
+  const flushQueue = useCallback((): Promise<void> => {
+    if (flushPromiseRef.current) return flushPromiseRef.current;
+    if (patchQueueRef.current.length === 0) return Promise.resolve();
+    const run = (async () => {
       try {
-        await fn();
-        patchQueueRef.current.shift(); // remove only after confirmed success
-      } catch {
-        break; // network gone — leave item at front, stop until reconnect
+        while (patchQueueRef.current.length > 0) {
+          const fn = patchQueueRef.current[0]; // peek — don't remove yet
+          try {
+            await fn();
+            patchQueueRef.current.shift(); // remove only after confirmed success
+          } catch {
+            break; // network gone — leave item at front, stop until reconnect
+          }
+        }
+      } finally {
+        flushPromiseRef.current = null;
+      }
+    })();
+    flushPromiseRef.current = run;
+    return run;
+  }, []);
+
+  // Waits until every queued save has reached the server, retrying failed saves
+  // a few times. True when the queue is empty.
+  const drainQueue = useCallback(async (): Promise<boolean> => {
+    for (let attempt = 0; attempt <= SAVE_RETRIES; attempt++) {
+      await flushQueue();
+      if (patchQueueRef.current.length === 0) return true;
+      if (attempt < SAVE_RETRIES) {
+        await new Promise<void>((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
       }
     }
-    flushingRef.current = false;
-  }, []);
+    return patchQueueRef.current.length === 0;
+  }, [flushQueue]);
 
   // Retry queued saves when connectivity returns; track offline state for banner
   useEffect(() => {
@@ -280,7 +317,13 @@ export default function TestEnginePage() {
         method: 'PATCH',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ questionNumber, ...data }),
-      }).then((res) => { if (!res.ok) throw new Error(`PATCH failed: ${res.status}`); })
+      }).then((res) => {
+        if (res.ok) return;
+        // The server will never take this save (the test is over, its time is up,
+        // or the request is bad): drop it rather than block every save behind it.
+        if (res.status === 400 || res.status === 403 || res.status === 404 || res.status === 409) return;
+        throw new Error(`PATCH failed: ${res.status}`);
+      })
     );
     flushQueue();
   }, [testId, flushQueue]);
@@ -337,19 +380,23 @@ export default function TestEnginePage() {
 
   // Submit
   async function handleSubmit() {
+    if (submitting) return;
     setShowSubmitModal(false);
     setSubmitting(true);
     setSubmitError('');
-    // Drain any queued answer saves first
-    await flushQueue();
-    // Record final time on current question
+    // Record final time on current question, behind every answer still queued
     const elapsed = Date.now() - questionStartRef.current;
     if (elapsed > 0) {
-      await fetch(`/api/mock-tests/${testId}/response`, {
-        method: 'PATCH',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ questionNumber: currentNumRef.current, additionalTimeMs: elapsed }),
-      }).catch((err) => logError('[test/submit] save final time', err));
+      saveResponse(currentNumRef.current, { additionalTimeMs: elapsed });
+      questionStartRef.current = Date.now();
+    }
+    // Every answer must reach the server before the test is graded
+    const saved = await drainQueue();
+    if (!saved) {
+      logError('[test/submit] answers still unsaved', new Error(`${patchQueueRef.current.length} saves pending`));
+      setSubmitError("We couldn't save all your answers yet. Please check your connection and tap Try again.");
+      setSubmitting(false);
+      return;
     }
     try {
       const res = await fetch(`/api/mock-tests/${testId}/submit`, { method: 'POST' });
@@ -442,8 +489,15 @@ export default function TestEnginePage() {
 
       {/* Submit error banner */}
       {submitError && (
-        <div className="bg-retry-soft text-retry text-xs font-extrabold text-center py-1.5 px-4 flex-shrink-0">
-          {submitError}
+        <div className="bg-retry-soft text-retry text-xs font-extrabold text-center py-1.5 px-4 flex-shrink-0 flex items-center justify-center gap-3">
+          <span>{submitError}</span>
+          <button
+            onClick={() => { handleSubmit(); }}
+            disabled={submitting}
+            className="min-h-[48px] px-4 rounded-control bg-white border-2 border-retry font-extrabold text-retry flex-shrink-0 disabled:opacity-60"
+          >
+            Try again
+          </button>
         </div>
       )}
 
