@@ -7,7 +7,9 @@ export function getAccessibleGrades(
 ): { fullAccess: number[]; sampleOnly: number[] } {
   const below = Array.from({ length: studentGrade - 2 }, (_, i) => i + 2); // 2..studentGrade-1
 
-  if (!tier || tier === 0) {
+  // No tier, 0, a negative or a non-number value all mean "free": only a
+  // known paid tier opens more (an odd value never falls through to Unlimited).
+  if (!tier || !(tier > 0)) {
     return { fullAccess: [studentGrade, ...below], sampleOnly: [] };
   }
   if (tier === 1) {

@@ -38,6 +38,11 @@ describe('getAccessibleGrades', () => {
     expect(result.sampleOnly).toEqual([]);
   });
 
+  it('a negative or non-number tier is treated as free, never Unlimited', () => {
+    expect(getAccessibleGrades(4, -1)).toEqual(getAccessibleGrades(4, 0));
+    expect(getAccessibleGrades(4, NaN)).toEqual(getAccessibleGrades(4, 0));
+  });
+
   it('grade 2 + free → full [2] only', () => {
     const result = getAccessibleGrades(2, 0);
     expect(result.fullAccess).toEqual([2]);
