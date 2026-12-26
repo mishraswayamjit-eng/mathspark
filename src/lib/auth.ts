@@ -37,16 +37,16 @@ export const authOptions: NextAuthOptions = {
         // their PINs, so password guessing must be throttled.
         //   - per IP, every try:            20 per 15 min
         //   - per email + IP, failures:      5 per 15 min (the strict one)
-        //   - per email, failures (backstop): 25 per hour, so many IPs together
-        //     cannot keep guessing, while one stranger alone (at most 5 per
-        //     15 min) cannot lock the real parent out.
+        //   - per email, failures (backstop): 30 per hour, so many IPs together
+        //     cannot keep guessing, while one stranger alone (5 per 15-min window,
+        //     at most 25 in any hour) cannot lock the real parent out.
         // Tripped limits return null, which the login page shows as a failed sign-in.
         const email = credentials.email.toLowerCase().trim();
         const ip = clientIpFromForwardedFor(req?.headers?.['x-forwarded-for']);
         const emailIpKey = `parent-login-fail:${email}:${ip}`;
         const emailKey = `parent-login-fail:${email}`;
         if (!checkRateLimit(`parent-login:${ip}`, 20, 15 * 60_000)) return null;
-        if (isRateLimited(emailIpKey, 5) || isRateLimited(emailKey, 25)) return null;
+        if (isRateLimited(emailIpKey, 5) || isRateLimited(emailKey, 30)) return null;
         const recordFailure = () => {
           recordRateLimitHit(emailIpKey, 15 * 60_000);
           recordRateLimitHit(emailKey, 60 * 60_000);
