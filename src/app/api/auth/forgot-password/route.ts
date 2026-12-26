@@ -6,6 +6,7 @@ import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
 import { escapeHtml } from '@/lib/emailReport';
 import { Resend } from 'resend';
+import { SITE_URL } from '@/lib/siteUrl';
 
 export async function POST(req: Request) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0] ?? 'unknown';
@@ -60,7 +61,7 @@ export async function POST(req: Request) {
     });
 
     // Send raw token in email link; only the hash is stored in DB
-    const baseUrl = process.env.NEXTAUTH_URL ?? 'https://mathspark-five.vercel.app';
+    const baseUrl = process.env.NEXTAUTH_URL ?? SITE_URL;
     const link    = `${baseUrl}/auth/reset-password?token=${rawToken}`;
 
     // Lazy init — avoids crash during Next.js build-time page collection

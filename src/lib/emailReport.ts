@@ -37,7 +37,7 @@ export interface ReportInput {
   streakDays: number;
   topicsMastered: number;
   topics: ReportTopic[];
-  appUrl: string;         // e.g. https://mathspark.vercel.app
+  appUrl: string;         // e.g. https://mathspark-five.vercel.app
   /**
    * Optional AI-generated encouragement narrative (Feature 4b). Plain text —
    * it is HTML-escaped before rendering. When omitted, a static warm default

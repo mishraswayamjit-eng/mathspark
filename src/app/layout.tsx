@@ -5,6 +5,7 @@ import './globals.css';
 import SessionProvider from '@/components/SessionProvider';
 import { Analytics } from '@vercel/analytics/next';
 import localFont from 'next/font/local';
+import { SITE_URL } from '@/lib/siteUrl';
 
 // Fonts are self-hosted: see ./fonts.css (no request to Google Fonts at build time).
 //
@@ -43,7 +44,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://mathspark.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'MathSpark — Maths Practice & IPM Prep',
     template: '%s | MathSpark',

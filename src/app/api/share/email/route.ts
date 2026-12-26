@@ -7,9 +7,10 @@ import { escapeHtml } from '@/lib/emailReport';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
 import { TOPIC_TREE } from '@/data/topicTree';
+import { SITE_URL } from '@/lib/siteUrl';
 
-const FROM    = process.env.RESEND_FROM_EMAIL ?? 'MathSpark <achievements@mathspark.in>';
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://mathspark.in';
+const FROM    = process.env.RESEND_FROM_EMAIL ?? 'MathSpark <noreply@mathspark.app>';
+const APP_URL = SITE_URL;
 
 // POST /api/share/email
 // Body: { cardType, cardData }
