@@ -3,16 +3,33 @@ import { prisma } from '@/lib/db';
 import { logError } from '@/lib/logger';
 import type { LlmFeature } from './types';
 
-/** Deterministic cache key for an AiExplanation row. */
+/**
+ * Short fingerprint of the verified content an explanation is built from
+ * (question text, options, misconception text, ...). Folded into the cache key
+ * so that fixing a question in the bank makes the old explanation unreachable
+ * and a fresh one is generated from the corrected content.
+ */
+export function contentFingerprint(parts: ReadonlyArray<string | null | undefined>): string {
+  const joined = parts.map((p) => (typeof p === 'string' ? p : '')).join('\u0000');
+  return crypto.createHash('sha256').update(joined).digest('hex').slice(0, 16);
+}
+
+/**
+ * Deterministic cache key for an AiExplanation row. With a content fingerprint
+ * the key changes whenever the source content does; without one it is the
+ * original `feature|refId|variant|grade` key.
+ */
 export function explanationCacheKey(
   feature: LlmFeature,
   refId: string,
   variant: string,
   grade: number,
+  fingerprint: string = '',
 ): string {
+  const base = `${feature}|${refId}|${variant}|${grade}`;
   return crypto
     .createHash('sha256')
-    .update(`${feature}|${refId}|${variant}|${grade}`)
+    .update(fingerprint ? `${base}|${fingerprint}` : base)
     .digest('hex');
 }
 
@@ -21,6 +38,12 @@ export interface GetOrCreateExplanationArgs {
   refId: string;
   variant?: string;
   grade: number;
+  /**
+   * The verified content the explanation is grounded on. Its fingerprint is
+   * part of the cache key, so a question-bank fix never serves a stale
+   * explanation.
+   */
+  sourceContent?: ReadonlyArray<string | null | undefined>;
   /** Produces the content + the model id that generated it. */
   generate: () => Promise<{ content: string; model: string }>;
 }
@@ -41,7 +64,8 @@ export async function getOrCreateExplanation(
   args: GetOrCreateExplanationArgs,
 ): Promise<ExplanationResult | null> {
   const variant = args.variant ?? '';
-  const cacheKey = explanationCacheKey(args.feature, args.refId, variant, args.grade);
+  const fingerprint = args.sourceContent ? contentFingerprint(args.sourceContent) : '';
+  const cacheKey = explanationCacheKey(args.feature, args.refId, variant, args.grade, fingerprint);
 
   // Cache lookup — a cache miss must never block the feature, so swallow read
   // errors and treat them as a miss.

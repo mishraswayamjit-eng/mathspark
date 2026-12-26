@@ -8,6 +8,7 @@ import { isLlmConfigured } from '@/lib/llm/client';
 import { streamCompletion } from '@/lib/llm/complete';
 import { kidSafeRules, gradeDescriptor } from '@/lib/llm/guardrails';
 import { buildGroundedUserPrompt } from '@/lib/llm/grounding';
+import { isQuestionInOpenTest } from '@/lib/openTest';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -47,13 +48,22 @@ export async function POST(req: Request) {
     return Response.json({ error: 'AI coach is not configured.' }, { status: 503 });
   }
 
-  const [student, question] = await Promise.all([
+  const [student, question, inOpenTest] = await Promise.all([
     prisma.student.findUnique({ where: { id: studentId }, select: { grade: true } }),
     prisma.question.findUnique({
       where: { id: questionId },
       select: { questionText: true, stepByStep: true },
     }),
+    // Coaching walks through the solution steps, so none during a test.
+    isQuestionInOpenTest(studentId, questionId),
   ]);
+
+  if (inOpenTest) {
+    return Response.json(
+      { error: 'This question is part of your test. Finish the test first, then Sparky can help!' },
+      { status: 403 },
+    );
+  }
 
   if (!question) {
     return Response.json({ error: 'Question not found' }, { status: 404 });

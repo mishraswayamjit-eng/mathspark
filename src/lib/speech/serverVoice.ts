@@ -8,13 +8,15 @@
  *
  * There are two ways to the audio:
  *
- *   GET  /api/voice/say   fixed lines (questions, hints, lessons, the tutor's
- *                         stock reactions). The answer is stored by Vercel's
- *                         CDN and by the browser, so a line is made once and
- *                         then served from storage to every child.
- *   POST /api/voice/tts   everything that must not be stored for everyone:
- *                         `{ personal: true }` lines (the child's name, live
- *                         coaching), and lines too long for an address.
+ *   GET  /api/voice/say   fixed lines the server signed when it handed them out
+ *                         (a question, its hints and steps, a lesson; see
+ *                         `registerVoiceSignatures`). The answer is stored by
+ *                         Vercel's CDN and by the browser, so a line is made
+ *                         once and then served from storage to every child.
+ *   POST /api/voice/tts   everything else: `{ personal: true }` lines (the
+ *                         child's name, live coaching), lines with no server
+ *                         signature (the tutor's reactions, lines composed in
+ *                         the browser), and lines too long for an address.
  *
  * The stored line is fetched here with `fetch` and handed on as a data URL,
  * not given to the `Audio` element as an address. Two reasons: an audio
@@ -29,7 +31,7 @@
  * and this module stops asking for the rest of the visit.
  */
 
-import { normaliseSpeechText, sayUrl, voiceProfileOrDefault, voiceSpeedOrDefault } from '@/lib/speech/voices';
+import { normaliseSpeechText, sayUrl, speechKey, voiceProfileOrDefault, voiceSpeedOrDefault } from '@/lib/speech/voices';
 import { getVoicePrefs } from '@/lib/speech/voicePrefs';
 
 export interface ServerVoiceOptions {
@@ -46,6 +48,38 @@ export interface ServerVoiceOptions {
 
 // null: not yet known. false: the server has no voice configured, stop asking.
 let available: boolean | null = null;
+
+// The server's signatures for lines it handed out (a question, its hints and
+// steps, a lesson), keyed by `speechKey(line)`. Only a signed line may use the
+// stored GET address; the rest are made through POST.
+const MAX_SIGS = 2000;
+const sigKeys: string[] = [];
+const sigs: Record<string, string> = {};
+
+/** Remember signatures sent by the server with a question or a lesson (`voiceSigs`). */
+export function registerVoiceSignatures(map: unknown): void {
+  if (!map || typeof map !== 'object') return;
+  const entries = map as Record<string, unknown>;
+  const keys = Object.keys(entries);
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    const v = entries[k];
+    if (typeof v !== 'string' || !v) continue;
+    if (!Object.prototype.hasOwnProperty.call(sigs, k)) {
+      sigKeys.push(k);
+      if (sigKeys.length > MAX_SIGS) {
+        const oldest = sigKeys.shift();
+        if (oldest !== undefined) delete sigs[oldest];
+      }
+    }
+    sigs[k] = v;
+  }
+}
+
+function signatureFor(text: string): string {
+  const k = speechKey(text);
+  return Object.prototype.hasOwnProperty.call(sigs, k) ? sigs[k] : '';
+}
 
 // A few recent readings, so tapping "read again" does not make a second request.
 const CACHE_SIZE = 24;
@@ -87,8 +121,10 @@ function blobToDataUrl(blob: Blob): Promise<string | null> {
 
 async function load(text: string, voiceId: string, speedId: string, personal: boolean): Promise<string | null> {
   try {
-    // 1. The stored line, when this text may have an address.
-    const url = personal ? null : sayUrl(text, voiceId, speedId);
+    // 1. The stored line, when this text may have an address: never personal,
+    //    and only with the server's signature (an unsigned line would get 403).
+    const sig = personal ? '' : signatureFor(text);
+    const url = sig ? sayUrl(text, voiceId, speedId, sig) : null;
     if (url) {
       const res = await fetch(url);
       if (res.status === 503) {

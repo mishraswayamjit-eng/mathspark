@@ -22,6 +22,7 @@ import {
 import { loadStreakAttempts } from '@/lib/student/streakData';
 import { MONETIZATION_ENABLED, UNLIMITED_TIER } from '@/lib/monetization';
 import { logError } from '@/lib/logger';
+import { isAiSurfaceEnabled } from '@/lib/llm/featureFlags';
 import { getWeekBounds, TIER_NAMES } from '@/lib/leaderboard';
 import { TOPIC_TREE, getTopicsForGrade } from '@/data/topicTree';
 import type { TopicNode } from '@/data/topicTree';
@@ -415,7 +416,11 @@ export async function loadHomeData(studentId: string): Promise<HomeData | null> 
   const parsedNudges     = fresh ? fresh.nudges
     : safeJson<Nudge[]>(analytics?.nudges, []);
   // The narration is never recomputed on this path: always the stored one.
-  const parsedSurface   = safeJson<HomeSurfacePlan | null>(analytics?.surfacePlan, null);
+  // AI_SURFACE_ENABLED off hides a plan stored while it was on, so the kill
+  // switch takes effect at once (Home then shows the raw Brain Engine order).
+  const parsedSurface   = isAiSurfaceEnabled()
+    ? safeJson<HomeSurfacePlan | null>(analytics?.surfacePlan, null)
+    : null;
 
   // Topic summary counts (from already-parsed analytics, no extra DB query)
   const masteryArray = Array.isArray(parsedMastery) ? parsedMastery : [];

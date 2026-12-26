@@ -9,6 +9,7 @@ import LessonControls from './player/LessonControls';
 import { useLessonPlayer } from './player/useLessonPlayer';
 import { rememberTeachAvailability } from './player/useTeachAvailable';
 import { logContentView } from '@/lib/contentView';
+import { registerVoiceSignatures } from '@/lib/speech/serverVoice';
 
 /**
  * "Explain it to me": plays the teacher's lesson for one question.
@@ -67,8 +68,9 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
           setLoad({ status: 'trouble' });
           return;
         }
-        const data = (await res.json()) as { beats?: TeachBeat[] };
+        const data = (await res.json()) as { beats?: TeachBeat[]; voiceSigs?: Record<string, string> };
         if (!live) return;
+        registerVoiceSignatures(data.voiceSigs);
         const beats = Array.isArray(data.beats) ? data.beats : [];
         setLoad(beats.length > 0 ? { status: 'ready', beats } : { status: 'none' });
       } catch {

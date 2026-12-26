@@ -8,6 +8,7 @@ import { validateInteractiveAnswer } from '@/lib/interactiveGrading';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
 import { istDayStart, usageDayKey } from '@/lib/sharedUtils';
+import { isQuestionInOpenTest } from '@/lib/openTest';
 
 /** XP for a right answer on a question already tried earlier the same day. */
 const REVIEW_XP = 10;
@@ -73,6 +74,15 @@ export async function POST(req: Request) {
     }
     if (interactiveAnswer !== undefined && interactiveAnswer.length > 300) {
       return NextResponse.json({ error: 'Invalid interactiveAnswer' }, { status: 400 });
+    }
+
+    // This reply says whether the answer is right, so it is not given for a
+    // question that is part of a test the student is still sitting.
+    if (await isQuestionInOpenTest(studentId, questionId)) {
+      return NextResponse.json(
+        { error: 'This question is part of your test. Finish the test first, then we can look at it together!' },
+        { status: 409 },
+      );
     }
 
     // Server-side grading: look up the correct answer and override client's isCorrect

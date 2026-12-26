@@ -12,6 +12,7 @@ import speech from '@/data/questionSpeech/speech.json';
 import type { QuestionSpeech } from '@/types';
 import type { ServedVisual } from './types';
 import { withFixes } from '@/lib/questionFixes';
+import { questionVoiceSigs, type VoiceSigs } from '@/lib/speech/voiceSign';
 
 const ALL = figures as unknown as Record<string, ServedVisual>;
 // Authored narration, built by `python scripts/speech/validate.py --build`.
@@ -53,14 +54,17 @@ export function speechFor(questionId: string, opts: { withSolution: boolean }): 
 export function withVisual<T extends { id: string }>(
   question: T,
   opts: { withSolution: boolean },
-): T & { visual?: ServedVisual; speech?: QuestionSpeech } {
+): T & { visual?: ServedVisual; speech?: QuestionSpeech; voiceSigs?: VoiceSigs } {
   const fixed = withFixes(question, opts);
   const visual = visualFor(question.id, opts);
   const spoken = speechFor(question.id, opts);
-  if (!visual && !spoken) return fixed;
-  const out: T & { visual?: ServedVisual; speech?: QuestionSpeech } = { ...fixed };
+  const out: T & { visual?: ServedVisual; speech?: QuestionSpeech; voiceSigs?: VoiceSigs } = { ...fixed };
   if (visual) out.visual = visual;
   if (spoken) out.speech = spoken;
+  // Signatures for the lines read aloud from this question, so the voice can
+  // use the stored (CDN) copy: see src/lib/speech/voiceSign.ts.
+  const sigs = questionVoiceSigs(out as unknown as Record<string, unknown>, opts);
+  if (sigs) out.voiceSigs = sigs;
   return out;
 }
 

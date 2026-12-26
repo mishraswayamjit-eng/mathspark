@@ -41,6 +41,9 @@ export const prisma = {
     findMany: vi.fn(),
     create: vi.fn(),
   },
+  mockTest: {
+    findMany: vi.fn(),
+  },
   $transaction: vi.fn(),
 };
 

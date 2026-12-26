@@ -6,7 +6,7 @@
  * "Truth vs Delivery" split from CLAUDE.md:
  *
  *  - TRUTH: `solveTextbookFresh` decides an answer by self-consistency (Sonnet,
- *    N=3, majority >= 2 with one temp-0 tie-break). No majority -> null, and the
+ *    N=3, majority >= 2, no tie-break). No majority -> null, and the
  *    caller REJECTS the question. The import route uses this for answerless rows
  *    and for printed answers that fail `sanityCheck`.
  *  - DELIVERY: `enrichTextbookQuestion` (Opus) generates hints / step-by-step /
@@ -133,7 +133,7 @@ export interface FreshSolveResult {
   correctKey: 'A' | 'B' | 'C' | 'D' | null;
   /** Fraction of samples backing the winner (0–1). */
   agreement: number;
-  /** True when consensus was imperfect (resolved via tie-break). */
+  /** True when consensus was imperfect (2 of 3) or absent. */
   flagged: boolean;
 }
 
@@ -200,15 +200,8 @@ export async function solveTextbookFresh(
     };
   }
 
-  // No majority among the samples → one deterministic tie-break vote. Only accept
-  // it if it joins an earlier vote to form a real majority; otherwise reject.
-  const tieKey = await draw(0);
-  if (tieKey) {
-    const combined = (tally.get(tieKey) ?? 0) + 1;
-    if (combined >= 2) {
-      return { correctKey: tieKey, agreement: combined / (FRESH_SAMPLES + 1), flagged: true };
-    }
-  }
-
+  // No majority among the 3 samples → reject (CLAUDE.md: an answerless
+  // question's answer must win N=3 self-consistency, majority >= 2). No
+  // tie-break vote: 2 of 4 after a tie-break is not a majority of the 3.
   return { correctKey: null, agreement: majority ? majority.count / FRESH_SAMPLES : 0, flagged: true };
 }

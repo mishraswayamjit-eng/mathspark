@@ -1,12 +1,10 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/db';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { logError } from '@/lib/logger';
 import { teachFor } from '@/lib/teach/lookup';
-
-/** A test left open this long after its time ran out no longer counts as in progress. */
-const TEST_GRACE_MS = 10 * 60_000;
+import { isQuestionInOpenTest } from '@/lib/openTest';
+import { addSpeechSigs } from '@/lib/speech/voiceSign';
 
 /**
  * GET /api/teach/[questionId]
@@ -51,28 +49,9 @@ export async function GET(
 
   try {
     // Is this question sitting in a test the student is still doing? A test
-    // that was left open and whose time ran out long ago no longer counts
-    // (the same rule as /api/questions/explain), so walking away from a test
-    // does not hold its lessons back for good.
-    const openTests = await prisma.mockTest.findMany({
-      where: {
-        studentId,
-        status: 'in_progress',
-        responses: { some: { questionId } },
-      },
-      select: { startedAt: true, timeLimitMs: true },
-      orderBy: { startedAt: 'desc' },
-      take: 10,
-    });
-    const nowMs = Date.now();
-    let inOpenTest = false;
-    for (let i = 0; i < openTests.length; i++) {
-      const t = openTests[i];
-      if (nowMs < new Date(t.startedAt).getTime() + t.timeLimitMs + TEST_GRACE_MS) {
-        inOpenTest = true;
-        break;
-      }
-    }
+    // that was left open and whose time ran out long ago no longer counts, so
+    // walking away from a test does not hold its lessons back for good.
+    const inOpenTest = await isQuestionInOpenTest(studentId, questionId);
 
     if (inOpenTest) {
       if (checkOnly) return NextResponse.json({ questionId, available: false });
@@ -80,7 +59,16 @@ export async function GET(
     }
 
     if (checkOnly) return NextResponse.json({ questionId, available: true });
-    return NextResponse.json({ questionId, beats: lesson.beats });
+    // Signatures for the lines the teacher speaks, so the voice can use the
+    // stored copy (src/lib/speech/voiceSign.ts).
+    const spoken: string[] = [];
+    for (let i = 0; i < lesson.beats.length; i++) {
+      const b = lesson.beats[i];
+      spoken.push(b.say);
+      if (b.ask && b.ask.kind === 'choose') spoken.push(b.ask.ifNot);
+    }
+    const voiceSigs = addSpeechSigs({}, spoken);
+    return NextResponse.json({ questionId, beats: lesson.beats, voiceSigs });
   } catch (err) {
     logError('[teach GET]', err);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });

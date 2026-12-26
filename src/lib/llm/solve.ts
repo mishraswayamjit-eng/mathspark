@@ -10,8 +10,8 @@
  *  - `solveFresh(problemText)` — homework typed by the student. There is no
  *    verified answer, so we run SELF-CONSISTENCY: N independent Opus samples,
  *    require a majority to agree on the final answer, and always append a
- *    "double-check this yourself" disclaimer. Low agreement → flagged + a
- *    gentle suggestion to ask Sparky in Chat.
+ *    "double-check this yourself" disclaimer. No majority → NO answer at all,
+ *    just a kind "I'm not sure, ask Sparky in Chat" message (flagged).
  *
  * Per CLAUDE.md, fresh solves are NEVER fed into graded practice.
  */
@@ -25,6 +25,10 @@ import { MODELS } from './models';
 
 export const SOLVE_DISCLAIMER =
   '⚠️ I worked this out step by step, but I can make mistakes — always double-check it yourself!';
+
+/** Shown instead of an answer when the independent tries did not agree. */
+export const SOLVE_NOT_SURE_MESSAGE =
+  "I'm not sure about this one, so I won't guess. 🤔 Try asking Sparky in Chat, and we can work through it together!";
 
 export interface SolveResult {
   /** Kid-friendly worked explanation (markdown-ish plain text). */
@@ -128,7 +132,8 @@ const FRESH_SAMPLES = 3;
 
 /**
  * Solve a fresh homework problem via self-consistency. Requires a majority of
- * samples to agree; otherwise flags the result. Always appends the disclaimer.
+ * samples to agree; otherwise returns no answer (empty `answer`, a kind
+ * "not sure" explanation, flagged). An answer always carries the disclaimer.
  */
 export async function solveFresh(
   problemText: string,
@@ -184,20 +189,13 @@ ${kidSafeRules(grade)}`;
     };
   }
 
-  // No majority → one deterministic tie-break pass, but flag it and be honest.
-  const tieBreak = await complete({
-    model: 'opus',
-    maxTokens: 700,
-    temperature: 0,
-    system,
-    messages: [{ role: 'user', content: userPrompt }],
-  });
-  const final = extractFinal(tieBreak.text);
-
+  // No majority: the samples did not agree, so there is no answer we can
+  // stand behind (CLAUDE.md: fresh solves need N-sample majority agreement).
+  // No tie-break, no guess: say so kindly and point to Chat.
   return {
-    explanation: `${tieBreak.text.trim()}\n\nI wasn't fully sure on this one, so please double-check carefully — or ask Sparky in Chat for another look!\n\n${SOLVE_DISCLAIMER}`,
+    explanation: SOLVE_NOT_SURE_MESSAGE,
     path: 'fresh',
-    answer: final,
+    answer: '',
     agreement: winner ? winner.count / FRESH_SAMPLES : 0,
     flagged: true,
     model: MODELS.opus,

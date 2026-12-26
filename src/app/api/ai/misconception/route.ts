@@ -10,6 +10,7 @@ import { kidSafeRules, gradeDescriptor } from '@/lib/llm/guardrails';
 import { buildGroundedUserPrompt } from '@/lib/llm/grounding';
 import { getOrCreateExplanation } from '@/lib/llm/cache';
 import { MODELS } from '@/lib/llm/models';
+import { isQuestionInOpenTest } from '@/lib/openTest';
 import type { AnswerKey } from '@/types';
 
 export const dynamic = 'force-dynamic';
@@ -56,21 +57,30 @@ export async function POST(req: Request) {
     return NextResponse.json({ nudge: null });
   }
 
-  const [student, question] = await Promise.all([
+  const [student, question, inOpenTest] = await Promise.all([
     prisma.student.findUnique({ where: { id: studentId }, select: { grade: true } }),
     prisma.question.findUnique({
       where: { id: questionId },
       select: {
         questionText: true,
+        option1: true,
+        option2: true,
+        option3: true,
+        option4: true,
+        correctAnswer: true,
         misconceptionA: true,
         misconceptionB: true,
         misconceptionC: true,
         misconceptionD: true,
       },
     }),
+    // A nudge tells the child their choice was not the right one, so none is
+    // given for a question in a test they are still sitting. The reply is the
+    // same as "no nudge for this option", so it gives nothing away.
+    isQuestionInOpenTest(studentId, questionId),
   ]);
 
-  if (!student || !question) {
+  if (!student || !question || inOpenTest) {
     return NextResponse.json({ nudge: null });
   }
 
@@ -94,6 +104,16 @@ export async function POST(req: Request) {
     refId: questionId,
     variant: selected,
     grade,
+    // Fixing the question, its options or this note in the bank makes a new nudge.
+    sourceContent: [
+      question.questionText,
+      question.option1,
+      question.option2,
+      question.option3,
+      question.option4,
+      question.correctAnswer,
+      verifiedMisconception,
+    ],
     generate: async () => {
       const system = `You are Sparky, a warm math tutor for a ${gradeDescriptor(grade)}. A student just picked a wrong answer. Turn the "common mistake" note below into ONE or TWO short, warm sentences that gently help them see WHERE their thinking slipped — without ever stating the correct answer.
 
