@@ -13,7 +13,9 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' https://checkout.razorpay.com",
+              // `next dev` (local development only) runs its live-reload code through eval, so the
+              // local server allows it; production builds (`next build`) never get 'unsafe-eval'.
+              `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''} https://checkout.razorpay.com`,
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob:",
               // The voice route returns audio as data in its answer; without this line the
