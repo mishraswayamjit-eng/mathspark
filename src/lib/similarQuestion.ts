@@ -75,6 +75,10 @@ export async function findSimilarQuestion(
 
   const base = {
     id: { notIn: excluded },
+    // Multiple choice only: the "try a similar one" screen sends a chosen
+    // letter, not the answer a tap, drag or build question needs, so an
+    // interactive question would be recorded as missed even when right.
+    interactionType: null,
     ...aiSourceFilter(),
     ...USABLE_QUESTION_FILTER,
   };
