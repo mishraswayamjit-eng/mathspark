@@ -46,7 +46,7 @@ export default function ConceptTrainerRunner() {
       <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-3 px-6 text-center">
         <Sparky mood="thinking" size={64} />
         <p className="text-ink font-bold">This trainer isn&apos;t available yet.</p>
-        <Link href="/learn/concept-trainer" className="text-action font-bold text-sm">
+        <Link href="/learn/concept-trainer" className="text-action font-bold text-sm min-h-[48px] flex items-center">
           ← Back to trainers
         </Link>
       </div>
@@ -64,20 +64,22 @@ export default function ConceptTrainerRunner() {
         <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
           <button
             onClick={() => setActive(null)}
-            className="text-white/70 hover:text-white text-lg font-bold"
+            className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center"
             aria-label="Back to list"
           >
             &larr;
           </button>
           <h1 className="text-white text-title truncate">{trainer.title}</h1>
         </div>
+        {/* Keyed so each item starts fresh: no picks or open hints carried over from the last one. */}
         <ConceptItemView
+          key={`${mod.code}:${item.code}`}
           module={mod}
           item={item}
           index={ii + 1}
           total={mod.items.length}
           onBack={() => setActive(null)}
-          onNext={hasNext ? () => setActive([mi, ii + 1]) : null}
+          onNext={hasNext ? () => { setActive([mi, ii + 1]); window.scrollTo(0, 0); } : null}
         />
       </div>
     );
@@ -89,7 +91,7 @@ export default function ConceptTrainerRunner() {
       <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
         <Link
           href="/learn/concept-trainer"
-          className="text-white/70 hover:text-white text-lg font-bold"
+          className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center"
           aria-label="Back"
         >
           &larr;
