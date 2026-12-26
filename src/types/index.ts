@@ -111,6 +111,8 @@ export interface Question {
   visual?: import('@/lib/figures/types').ServedVisual;
   /** Authored narration: the words the voice says for this question, when it has them. */
   speech?: QuestionSpeech;
+  /** Server signatures for the lines read aloud from this question (src/lib/speech/voiceSign.ts). */
+  voiceSigs?: Record<string, string>;
 }
 
 /**

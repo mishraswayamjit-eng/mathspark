@@ -4,6 +4,7 @@ import { checkRateLimit } from '@/lib/rateLimit';
 import { logError } from '@/lib/logger';
 import { teachFor } from '@/lib/teach/lookup';
 import { isQuestionInOpenTest } from '@/lib/openTest';
+import { addSpeechSigs } from '@/lib/speech/voiceSign';
 
 /**
  * GET /api/teach/[questionId]
@@ -58,7 +59,16 @@ export async function GET(
     }
 
     if (checkOnly) return NextResponse.json({ questionId, available: true });
-    return NextResponse.json({ questionId, beats: lesson.beats });
+    // Signatures for the lines the teacher speaks, so the voice can use the
+    // stored copy (src/lib/speech/voiceSign.ts).
+    const spoken: string[] = [];
+    for (let i = 0; i < lesson.beats.length; i++) {
+      const b = lesson.beats[i];
+      spoken.push(b.say);
+      if (b.ask && b.ask.kind === 'choose') spoken.push(b.ask.ifNot);
+    }
+    const voiceSigs = addSpeechSigs({}, spoken);
+    return NextResponse.json({ questionId, beats: lesson.beats, voiceSigs });
   } catch (err) {
     logError('[teach GET]', err);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });

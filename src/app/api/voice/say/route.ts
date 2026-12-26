@@ -8,6 +8,7 @@ import {
   getVoiceSpeed,
   normaliseSpeechText,
 } from '@/lib/speech/voices';
+import { verifySpeechSig } from '@/lib/speech/voiceSign';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,7 +26,7 @@ function refuse(status: number, error: string): Response {
 }
 
 /**
- * GET /api/voice/say?k=<version>&v=<voice id>&s=<speed id>&t=<text>
+ * GET /api/voice/say?k=<version>&v=<voice id>&s=<speed id>&t=<text>&g=<signature>
  *   →  the audio itself (audio/mpeg, or audio/wav when Sarvam answers in WAV)
  *
  * One fixed line, spoken once and then kept. The answer carries
@@ -44,6 +45,12 @@ function refuse(status: number, error: string): Response {
  * about one child (their name, a chat reply, live coaching on their own
  * working) MUST NOT use this route: the client keeps those on POST
  * /api/voice/tts with `fetchServerVoice(text, { personal: true })`.
+ *
+ * SIGNED LINES ONLY: `g` must be the server's signature over the line
+ * (src/lib/speech/voiceSign.ts). The server signs the lines it hands out with a
+ * question or a lesson; a signed-in child can no longer have any text of their
+ * choosing made and stored here for a year. An unsigned line gets 403 and the
+ * client speaks it through POST /api/voice/tts instead.
  *
  * Every request that does reach this function needs a signed-in child and
  * counts against that child's voice limits. The voice and the speed must be
@@ -68,6 +75,9 @@ export async function GET(req: Request) {
   const text = normaliseSpeechText(params.get('t') || '');
   if (!text) return refuse(400, 'text required');
   if (text.length > SAY_MAX_CHARS) return refuse(413, 'Text too long');
+  // Only a line the server handed out (signed in voiceSign.ts) is made and
+  // stored here. Anything else is refused; the client then uses POST /api/voice/tts.
+  if (!verifySpeechSig(text, params.get('g'))) return refuse(403, 'Unsigned line');
 
   const apiKey = process.env.SARVAM_API_KEY;
   if (!apiKey) return refuse(503, 'Voice is not configured.');

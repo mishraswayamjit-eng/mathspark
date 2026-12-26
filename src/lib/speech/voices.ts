@@ -160,7 +160,12 @@ export function normaliseSpeechText(text: string): string {
  * null when the line cannot have an address (empty, or too long for a URL);
  * the caller then uses POST /api/voice/tts or the device voice.
  */
-export function sayUrl(text: string, voiceId?: string | null, speedId?: string | null): string | null {
+export function sayUrl(
+  text: string,
+  voiceId?: string | null,
+  speedId?: string | null,
+  sig?: string | null,
+): string | null {
   const clean = normaliseSpeechText(text);
   if (!clean || clean.length > SAY_MAX_CHARS) return null;
   const voice = voiceProfileOrDefault(voiceId);
@@ -171,6 +176,25 @@ export function sayUrl(text: string, voiceId?: string | null, speedId?: string |
   } catch {
     return null; // half of a surrogate pair: not encodable
   }
-  const url = `/api/voice/say?k=${VOICE_CACHE_VERSION}&v=${encodeURIComponent(voice.id)}&s=${encodeURIComponent(speed.id)}&t=${encoded}`;
+  let url = `/api/voice/say?k=${VOICE_CACHE_VERSION}&v=${encodeURIComponent(voice.id)}&s=${encodeURIComponent(speed.id)}&t=${encoded}`;
+  // The server's signature over the line (see src/lib/speech/voiceSign.ts): GET
+  // /api/voice/say makes audio only for a line the server itself handed out.
+  if (sig) url += `&g=${encodeURIComponent(sig)}`;
   return url.length > SAY_MAX_URL ? null : url;
+}
+
+/**
+ * A short, non-secret key for a line (djb2 over the normalised text, as 8 hex
+ * digits). The server sends line signatures keyed by this, so a payload does
+ * not have to repeat the text; the browser looks a line up by the same key.
+ * Not a security measure: the signature is.
+ */
+export function speechKey(text: string): string {
+  const clean = normaliseSpeechText(text);
+  let h = 5381;
+  for (let i = 0; i < clean.length; i++) {
+    h = ((h * 33) ^ clean.charCodeAt(i)) >>> 0;
+  }
+  const hex = h.toString(16);
+  return '00000000'.slice(hex.length) + hex;
 }

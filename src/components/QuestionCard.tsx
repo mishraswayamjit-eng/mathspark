@@ -6,6 +6,7 @@ import QuestionDiagram from './diagrams/QuestionDiagram';
 import ReadAloudButton from './ReadAloudButton';
 import { questionToSpeech } from '@/lib/speech/mathToSpeech';
 import { narrationAudioSrc } from '@/hooks/useReadAloud';
+import { registerVoiceSignatures } from '@/lib/speech/serverVoice';
 import { tidyQuestionText, questionTextSize, topicChipLabel, type QuestionTextSize } from '@/lib/questionDisplay';
 import type { AnswerKey, Difficulty, Question } from '@/types';
 
@@ -99,6 +100,10 @@ const QuestionCard = React.memo(function QuestionCard({
   figureSlot,
   hideTopicChip,
 }: QuestionCardProps) {
+  // The server's signatures for this question's spoken lines (question, hints,
+  // steps), so the voice can play the stored copy of each.
+  React.useEffect(() => { registerVoiceSignatures(question.voiceSigs); }, [question.voiceSigs]);
+
   const options: Array<{ key: AnswerKey; text: string }> = [
     { key: 'A', text: question.option1 },
     { key: 'B', text: question.option2 },
