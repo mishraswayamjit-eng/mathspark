@@ -7,11 +7,9 @@ import { matchesSubTopicKey } from '@/lib/sharedUtils';
 import { logError } from '@/lib/logger';
 import { withVisual } from '@/lib/figures/lookup';
 import { hasTeachScript } from '@/lib/teach/lookup';
+import { hasOpenTest } from '@/lib/openTest';
 
 export const dynamic = 'force-dynamic';
-
-/** A test left open this long after its time ran out no longer counts as in progress. */
-const TEST_GRACE_MS = 10 * 60_000;
 
 /**
  * GET /api/questions/explain?questionId=&topicId=&subTopic=
@@ -28,7 +26,8 @@ const TEST_GRACE_MS = 10 * 60_000;
  *   - this student has already attempted it (the link is only ever made for a
  *     question the child missed, so this route cannot be used to look up
  *     questions the child has never been shown);
- *   - the student has no test in progress.
+ *   - the student has no test in progress (an unfinished test whose time ran
+ *     out long ago no longer counts; see src/lib/openTest.ts).
  *
  * Read-only. Nothing here touches grading, XP or mastery, and no model is called.
  */
@@ -60,7 +59,7 @@ export async function GET(req: Request) {
 
     if (!hasTeachScript(questionId)) return notAvailable();
 
-    const [question, attempted, openTests] = await Promise.all([
+    const [question, attempted, testRunning] = await Promise.all([
       prisma.question.findFirst({
         where: { id: questionId, topicId, ...USABLE_QUESTION_FILTER, ...aiSourceFilter() },
       }),
@@ -68,29 +67,15 @@ export async function GET(req: Request) {
         where: { studentId, questionId },
         select: { id: true },
       }),
-      prisma.mockTest.findMany({
-        where: { studentId, status: 'in_progress' },
-        select: {
-          startedAt: true,
-          timeLimitMs: true,
-          responses: { where: { questionId }, select: { id: true }, take: 1 },
-        },
-        orderBy: { startedAt: 'desc' },
-        take: 10,
-      }),
+      hasOpenTest(studentId),
     ]);
 
     if (!question || !attempted) return notAvailable();
     if (subTopic && !matchesSubTopicKey(question.subTopic, subTopic)) return notAvailable();
 
-    const nowMs = Date.now();
-    for (let i = 0; i < openTests.length; i++) {
-      const t = openTests[i];
-      // The question sits in an unfinished test (the lesson route would hold it back too).
-      if (t.responses.length > 0) return notAvailable();
-      // A test is running right now: nothing is explained meanwhile.
-      if (nowMs < new Date(t.startedAt).getTime() + t.timeLimitMs + TEST_GRACE_MS) return notAvailable();
-    }
+    // A test is running right now (this question in it or not): nothing is
+    // explained meanwhile, as the lesson route would hold it back too.
+    if (testRunning) return notAvailable();
 
     const stepByStep = parseUnknownArray(question.stepByStep);
     // Same payload as /api/questions/next (correctAnswer included for the same

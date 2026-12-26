@@ -10,6 +10,7 @@ import { kidSafeRules, gradeDescriptor } from '@/lib/llm/guardrails';
 import { buildGroundedUserPrompt } from '@/lib/llm/grounding';
 import { getOrCreateExplanation } from '@/lib/llm/cache';
 import { MODELS } from '@/lib/llm/models';
+import { isQuestionInOpenTest } from '@/lib/openTest';
 import type { AnswerKey } from '@/types';
 
 export const dynamic = 'force-dynamic';
@@ -56,7 +57,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ nudge: null });
   }
 
-  const [student, question] = await Promise.all([
+  const [student, question, inOpenTest] = await Promise.all([
     prisma.student.findUnique({ where: { id: studentId }, select: { grade: true } }),
     prisma.question.findUnique({
       where: { id: questionId },
@@ -68,9 +69,13 @@ export async function POST(req: Request) {
         misconceptionD: true,
       },
     }),
+    // A nudge tells the child their choice was not the right one, so none is
+    // given for a question in a test they are still sitting. The reply is the
+    // same as "no nudge for this option", so it gives nothing away.
+    isQuestionInOpenTest(studentId, questionId),
   ]);
 
-  if (!student || !question) {
+  if (!student || !question || inOpenTest) {
     return NextResponse.json({ nudge: null });
   }
 

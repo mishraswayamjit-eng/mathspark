@@ -8,6 +8,7 @@ import { withVisual } from '@/lib/figures/lookup';
 import { isLlmConfigured } from '@/lib/llm/client';
 import { isBoardCoachEnabled } from '@/lib/llm/featureFlags';
 import { askBoardCoach, type BoardCoachQuestion } from '@/lib/llm/boardCoach';
+import { isQuestionInOpenTest } from '@/lib/openTest';
 
 export const dynamic = 'force-dynamic';
 // NOTE: ignored on Vercel Hobby (10s hard limit); the model call gives up at 9s.
@@ -100,11 +101,9 @@ export async function POST(req: Request) {
 
   try {
     const [inTest, row, student] = await Promise.all([
-      // No coaching on a question that is part of a test this student is sitting.
-      prisma.mockTestResponse.findFirst({
-        where: { questionId, mockTest: { studentId, status: 'in_progress' } },
-        select: { id: true },
-      }),
+      // No coaching on a question that is part of a test this student is sitting
+      // (an unfinished test whose time ran out long ago no longer counts).
+      isQuestionInOpenTest(studentId, questionId),
       prisma.question.findUnique({
         where: { id: questionId },
         select: {
