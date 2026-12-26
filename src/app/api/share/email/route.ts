@@ -356,7 +356,7 @@ function buildShareEmail(
     <!-- Footer -->
     <p style="text-align:center;margin-top:20px;font-size:12px;color:#9CA3AF;">
       MathSpark · Grade 4 Math &amp; IPM Prep ·
-      <a href="${APP_URL}" style="color:#9CA3AF;">mathspark.in</a>
+      <a href="${APP_URL}" style="color:#9CA3AF;">${APP_URL.replace(/^https?:\/\//, '')}</a>
     </p>
   </div>
 </body>

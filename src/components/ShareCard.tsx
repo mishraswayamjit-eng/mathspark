@@ -1,6 +1,9 @@
 'use client';
 
 import React from 'react';
+import { SITE_URL } from '@/lib/siteUrl';
+
+const SITE_HOST = SITE_URL.replace(/^https?:\/\//, '');
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -111,7 +114,7 @@ function Watermark() {
     }}>
       <span style={{ fontSize: 13, color: SECONDARY }}>✨</span>
       <span style={{ fontSize: 12, color: SECONDARY, fontWeight: 700, letterSpacing: 0.5 }}>
-        MathSpark · mathspark.in
+        MathSpark · {SITE_HOST}
       </span>
     </div>
   );

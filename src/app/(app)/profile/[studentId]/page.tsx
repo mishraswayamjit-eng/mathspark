@@ -189,7 +189,7 @@ export default function PublicProfilePage() {
       {!isMe && (
         <div className="px-4 pt-6 text-center">
           <a
-            href={`mailto:admin@mathspark.in?subject=Report profile ${targetId}&body=I want to report this profile for the following reason:`}
+            href={`mailto:hello@mathspark.app?subject=Report profile ${targetId}&body=I want to report this profile for the following reason:`}
             className="text-xs text-ink-muted font-medium underline"
           >
             🚩 Report this profile
