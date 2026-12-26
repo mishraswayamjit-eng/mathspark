@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { ConceptItem, ConceptModule } from '@/types/conceptTrainer';
 import ConceptVisualView from './ConceptVisual';
+import { positionLetter, seededShuffle, stepShuffleKey } from './shuffleChoices';
 
 interface Props {
   module: ConceptModule;
@@ -18,11 +19,22 @@ interface Props {
  * progressively: you must choose the correct option for a step before the next
  * one reveals. Every option shows its diagnostic feedback (naming the
  * misconception) — a wrong pick is a teaching moment, not a dead end.
+ *
+ * The data lists the correct choice first, so each step's choices are shown in
+ * a seeded shuffled order (same order every visit, different per step) and
+ * lettered A/B/C by position. `picked` keeps the choice's stored letter, so the
+ * feedback shown is always the chosen choice's own.
  */
 export default function ConceptItemView({ module, item, index, total, onBack, onNext }: Props) {
   // picked[i] = the letter the student has selected for step i (or undefined)
   const [picked, setPicked] = useState<Record<number, string>>({});
   const [hintOpen, setHintOpen] = useState<Record<number, boolean>>({});
+
+  // Display order of each step's choices.
+  const orders = useMemo(
+    () => item.steps.map((step, i) => seededShuffle(step.choices, stepShuffleKey(module.code, item.code, i, step.prompt))),
+    [module.code, item],
+  );
 
   const isStepDone = (i: number): boolean => {
     const letter = picked[i];
@@ -48,7 +60,7 @@ export default function ConceptItemView({ module, item, index, total, onBack, on
       {/* Breadcrumb / back */}
       <button
         onClick={onBack}
-        className="text-action text-sm font-bold mb-3 min-h-[36px] flex items-center gap-1"
+        className="text-action text-sm font-bold mb-3 min-h-[48px] flex items-center gap-1"
       >
         &larr; {module.title}
       </button>
@@ -82,7 +94,7 @@ export default function ConceptItemView({ module, item, index, total, onBack, on
             </div>
 
             <div className="space-y-2">
-              {step.choices.map((c) => {
+              {orders[i].map((c, pos) => {
                 const isChosen = chosen === c.letter;
                 const showState = isChosen;
                 let cls = 'border-line bg-white';
@@ -100,7 +112,7 @@ export default function ConceptItemView({ module, item, index, total, onBack, on
                     }`}
                   >
                     <div className="flex items-start gap-2">
-                      <span className="font-extrabold text-ink-muted text-sm">{c.letter}</span>
+                      <span className="font-extrabold text-ink-muted text-sm">{positionLetter(pos)}</span>
                       <span className="text-sm text-ink font-medium">{c.text}</span>
                     </div>
                     {showState && (
@@ -123,9 +135,9 @@ export default function ConceptItemView({ module, item, index, total, onBack, on
               <div className="mt-2">
                 <button
                   onClick={() => setHintOpen((h) => ({ ...h, [i]: !h[i] }))}
-                  className="text-action text-xs font-bold min-h-[32px]"
+                  className="text-action text-xs font-bold min-h-[48px]"
                 >
-                  {hintOpen[i] ? 'Hide hint' : 'Need a hint? 💡'}
+                  {hintOpen[i] ? 'Hide hint' : <>Need a hint? <span aria-hidden="true">💡</span></>}
                 </button>
                 {hintOpen[i] && (
                   <p className="text-[13px] font-bold text-hint-ink bg-hint border-2 border-dashed border-hint-ink rounded-control px-3 py-2 mt-1 leading-snug">

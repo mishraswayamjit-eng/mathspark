@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import type { LessonTopic, LessonLevel, Lesson } from '@/types/lesson';
+import { LESSON_TOPICS } from '@/data/lessonTopics';
 
 /**
  * Shared loader for static concept-lesson JSON (`data/lessons/<slug>.json`).
@@ -11,9 +12,14 @@ import type { LessonTopic, LessonLevel, Lesson } from '@/types/lesson';
 const cache = new Map<string, LessonTopic | null>();
 export const LESSON_SLUG_RE = /^[a-z0-9-]+$/;
 
+// Only the topics on the lesson grid are ever read or cached. The routes that call this are
+// public, so caching every slug-shaped input (even as "not found") would let the cache grow
+// without limit. A new lesson file must also be added to LESSON_TOPICS.
+const KNOWN_SLUGS = new Set<string>(LESSON_TOPICS.map((t) => t.id));
+
 /** Load a topic's lesson JSON, cached in-memory. Returns null if not found. */
 export function loadTopic(slug: string): LessonTopic | null {
-  if (!LESSON_SLUG_RE.test(slug)) return null;
+  if (!LESSON_SLUG_RE.test(slug) || !KNOWN_SLUGS.has(slug)) return null;
   if (cache.has(slug)) return cache.get(slug) ?? null;
 
   const filePath = path.join(process.cwd(), 'data', 'lessons', `${slug}.json`);

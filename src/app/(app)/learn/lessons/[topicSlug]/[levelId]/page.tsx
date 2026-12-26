@@ -51,6 +51,11 @@ export default function LessonSessionPage({
       .then((data) => {
         const lvl = data.levels?.find((l: LessonLevel) => l.id === levelId);
         if (!lvl) throw new Error('Level not found');
+        // The lesson viewer and the quiz both open on their first item: a level
+        // missing either would crash the page, so it is shown as not found instead.
+        if (!Array.isArray(lvl.lessons) || lvl.lessons.length === 0 || !Array.isArray(lvl.quiz) || lvl.quiz.length === 0) {
+          throw new Error('Level has no lessons or quiz');
+        }
         setLevel(lvl);
         setAccentColor(lvl.color || data.color || '#4f46e5');
       })
