@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { toSpeech, hintsToSpeech } from '../speech/mathToSpeech';
+import { toSpeech, hintsToSpeech, splitAlgebraS } from '../speech/mathToSpeech';
 
 describe('toSpeech', () => {
   it('reads plain fractions', () => {
@@ -50,5 +50,20 @@ describe('toSpeech', () => {
 describe('hintsToSpeech', () => {
   it('joins hints as separate sentences', () => {
     expect(hintsToSpeech(['Count the parts', 'Then shade 3.'])).toBe('Count the parts. Then shade 3.');
+  });
+});
+
+describe('splitAlgebraS', () => {
+  it('splits a term next to a maths sign, or when s stands alone', () => {
+    expect(splitAlgebraS('5s − 3s + 4s = 6s')).toBe('5 s − 3 s + 4 s = 6 s');
+    expect(splitAlgebraS('12s − 120 = 168; s = 24')).toBe('12 s − 120 = 168; s = 24');
+    expect(splitAlgebraS('selling s samosas at 12 each is 12s')).toBe('selling s samosas at 12 each is 12 s');
+  });
+
+  it('leaves plurals alone', () => {
+    expect(splitAlgebraS('Count up in 20s: 20, 40.')).toBe('Count up in 20s: 20, 40.');
+    expect(splitAlgebraS('Take three 2s and one 3: 2 × 2 × 2 × 3')).toBe('Take three 2s and one 3: 2 × 2 × 2 × 3');
+    expect(splitAlgebraS('digit sum = 4 × (number of 4s)')).toBe('digit sum = 4 × (number of 4s)');
+    expect(splitAlgebraS("Let's count the 1s")).toBe("Let's count the 1s");
   });
 });

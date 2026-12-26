@@ -36,6 +36,14 @@ const SAMPLES = [
   { label: 'A solution step', text: 'Step 2. Half of 20 times 7 is 70, so the area of the triangle is 70 square centimetres.' },
   { label: 'Praise', text: 'You got it! That was excellent thinking. Ready for a trickier one?' },
   { label: 'Fractions and symbols', text: '3/4 + 1/8 = 7/8, and 25% of ₹480 is ₹120.' },
+  // Pronunciation check: patterns where the voice has to guess. Listen to each and note
+  // any that sound wrong; number plurals ("20s") are already written out in words.
+  { label: 'Check: number plurals', text: 'Count up in 20s: 20, 40, 60. Both lines have two 2s. How many 57s fit into 999?' },
+  { label: 'Check: algebra letters', text: '12 s minus 120 equals 168. 3 m plus 4 n. 2 x plus 5 equals 11. 6 a take away 2 a.' },
+  { label: 'Check: glued algebra', text: '3x + 5 = 20, so 3x = 15. 4m - 2 = 10. 5y = 35.' },
+  { label: 'Check: one-letter units', text: '500 g of rice, 2 m of ribbon, 45 s on the clock, 3 h of travel, 2 l of milk.' },
+  { label: 'Check: common units', text: '12 cm, 4 kg, 3 km, 250 ml, 60 km/h, 8 mm.' },
+  { label: 'Check: ordinals and times', text: 'The 5th term, the 21st day, the 3rd row. School starts at 8:30 am and ends at 3 pm.' },
 ];
 
 interface Heard { model: string; speaker: string; pace: number; temperature: number }

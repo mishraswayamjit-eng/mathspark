@@ -73,9 +73,39 @@ function speakPower(exp: string): string {
 }
 
 /** Convert one piece of text (may contain LaTeX) to speakable English. */
+/**
+ * In question text "12s" can be algebra (12 times s) as well as a plural
+ * ("two 2s"). Every spoken line later has its number plurals written out in
+ * words ("twos"), so an algebra term is split here first ("12 s") and is then
+ * left alone. It counts as algebra when the text has s on its own ("s = 24",
+ * "selling s samosas") or when any such term sits next to a maths sign.
+ */
+export function splitAlgebraS(text: string): string {
+  const term = /\b(\d+)s\b/g;
+  if (!term.test(text)) return text;
+  // Brackets are not signs here: "(number of 4s)" is a plural.
+  const signs = '=+-\u2212\u00d7\u00f7*/^<>\u2264\u2265';
+  let algebra = /(^|[^A-Za-z0-9'\u2019])s(?![A-Za-z0-9'\u2019])/.test(text);
+  if (!algebra) {
+    term.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = term.exec(text)) !== null) {
+      const before = text.slice(0, m.index).replace(/\s+$/, '');
+      const after = text.slice(m.index + m[0].length).replace(/^\s+/, '');
+      const prev = before.charAt(before.length - 1);
+      const next = after.charAt(0);
+      if ((prev && signs.indexOf(prev) !== -1) || (next && (signs.indexOf(next) !== -1 || next === '\u00b2'))) {
+        algebra = true;
+        break;
+      }
+    }
+  }
+  return algebra ? text.replace(/\b(\d+)s\b/g, '$1 s') : text;
+}
+
 export function toSpeech(input: string | null | undefined): string {
   if (!input) return '';
-  let s = String(input);
+  let s = splitAlgebraS(String(input));
 
   // ── LaTeX structure ──────────────────────────────────────────────────────
   s = s.replace(/_{2,}/g, ' blank ');                 // fill-in-the-blank lines (before subscripts)

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchServerVoice, serverVoiceMayBeAvailable } from '@/lib/speech/serverVoice';
 import { getVoicePrefs } from '@/lib/speech/voicePrefs';
-import { voiceProfileOrDefault, voiceSpeedOrDefault, type VoiceGender } from '@/lib/speech/voices';
+import { voiceProfileOrDefault, voiceSpeedOrDefault, type VoiceGender, normaliseSpeechText } from '@/lib/speech/voices';
 
 /**
  * Read-aloud for verified content.
@@ -168,7 +168,7 @@ export function useReadAloud() {
         finish(false);
         return;
       }
-      const utter = new SpeechSynthesisUtterance(text);
+      const utter = new SpeechSynthesisUtterance(normaliseSpeechText(text));
       const prefs = getVoicePrefs();
       const profile = voiceProfileOrDefault((opts && opts.voiceId) || prefs.voiceId);
       const voice = pickVoice(profile.gender);

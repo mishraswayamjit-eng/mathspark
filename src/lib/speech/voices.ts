@@ -147,7 +147,60 @@ export function voiceSpeedOrDefault(id: string | null | undefined): VoiceSpeed {
  * line then share one address whatever the spacing was.
  */
 export function normaliseSpeechText(text: string): string {
-  return typeof text === 'string' ? text.replace(/\s+/g, ' ').trim() : '';
+  if (typeof text !== 'string') return '';
+  return spokenNumberPlurals(text.replace(/\s+/g, ' ').trim());
+}
+
+// ── Numbers said as plurals ─────────────────────────────────────────────────
+//
+// "Count up in 20s", "two 2s", "how many 57s fit": a number with an s stuck to
+// it is a plural. Left as written, the voice has to guess and has been heard
+// to say "20 space s". So it is written out in words ("twenties", "twos",
+// "fifty sevens") before any voice sees it. This runs on every spoken line, so
+// a line that may also be algebra ("12s - 120") must be separated first; the
+// maths converter does that for question text (see splitAlgebraTerms).
+
+const SMALL_NUMBERS = [
+  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen',
+];
+const TENS_WORDS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+/** A whole number from 0 to 9999 in words, as a voice should say it ("fifty seven"). */
+export function numberInWords(n: number): string {
+  if (n < 20) return SMALL_NUMBERS[n];
+  if (n < 100) {
+    const rest = n % 10;
+    return rest ? `${TENS_WORDS[Math.floor(n / 10)]} ${SMALL_NUMBERS[rest]}` : TENS_WORDS[n / 10];
+  }
+  if (n < 1000) {
+    const rest = n % 100;
+    const head = `${SMALL_NUMBERS[Math.floor(n / 100)]} hundred`;
+    return rest ? `${head} and ${numberInWords(rest)}` : head;
+  }
+  const rest = n % 1000;
+  const head = `${numberInWords(Math.floor(n / 1000))} thousand`;
+  if (!rest) return head;
+  return rest < 100 ? `${head} and ${numberInWords(rest)}` : `${head} ${numberInWords(rest)}`;
+}
+
+function pluralOfWord(word: string): string {
+  if (/y$/.test(word)) return `${word.slice(0, -1)}ies`;   // twenty -> twenties
+  if (/x$/.test(word)) return `${word}es`;                 // six -> sixes
+  return `${word}s`;
+}
+
+/** "20s" -> "twenties", "2s" -> "twos", "100s" -> "hundreds"; anything over 9999 is left alone. */
+export function spokenNumberPlurals(text: string): string {
+  return text.replace(/\b(\d{1,4})s\b/g, (whole: string, digits: string) => {
+    const n = parseInt(digits, 10);
+    if (digits.length > 1 && digits.charAt(0) === '0') return whole;
+    if (n === 100) return 'hundreds';
+    if (n === 1000) return 'thousands';
+    const words = numberInWords(n).split(' ');
+    words[words.length - 1] = pluralOfWord(words[words.length - 1]);
+    return words.join(' ');
+  });
 }
 
 /**

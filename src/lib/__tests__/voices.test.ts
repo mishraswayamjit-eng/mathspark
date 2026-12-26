@@ -10,7 +10,9 @@ import {
   getVoiceProfile,
   getVoiceSpeed,
   normaliseSpeechText,
+  numberInWords,
   sayUrl,
+  spokenNumberPlurals,
   voiceProfileOrDefault,
   voiceSpeedOrDefault,
 } from '../speech/voices';
@@ -63,6 +65,36 @@ describe('normaliseSpeechText', () => {
     expect(normaliseSpeechText('  What is\n 3  plus\t4? ')).toBe('What is 3 plus 4?');
     expect(normaliseSpeechText('')).toBe('');
     expect(normaliseSpeechText('   ')).toBe('');
+  });
+});
+
+describe('number plurals are said in words', () => {
+  it('writes out a number with an s stuck to it', () => {
+    expect(spokenNumberPlurals('Count up in 20s: 20, 40.')).toBe('Count up in twenties: 20, 40.');
+    expect(spokenNumberPlurals('Both lines have two 2s.')).toBe('Both lines have two twos.');
+    expect(spokenNumberPlurals('How many 57s fit into 999?')).toBe('How many fifty sevens fit into 999?');
+    expect(spokenNumberPlurals('in 6s and 10s')).toBe('in sixes and tens');
+    expect(spokenNumberPlurals('three 100s and four 1s')).toBe('three hundreds and four ones');
+    expect(spokenNumberPlurals('all the 9s become 0s')).toBe('all the nines become zeros');
+  });
+
+  it('leaves everything else alone', () => {
+    expect(spokenNumberPlurals('12 s minus 120 equals 168')).toBe('12 s minus 120 equals 168');
+    expect(spokenNumberPlurals('the 5th term, 20 seconds, 20 s')).toBe('the 5th term, 20 seconds, 20 s');
+    expect(spokenNumberPlurals('12345s 007s')).toBe('12345s 007s');
+  });
+
+  it('applies to every line that is normalised for a voice', () => {
+    expect(normaliseSpeechText('  Count up in 20s ')).toBe('Count up in twenties');
+  });
+
+  it('says numbers the way a voice should', () => {
+    expect(numberInWords(0)).toBe('zero');
+    expect(numberInWords(57)).toBe('fifty seven');
+    expect(numberInWords(90)).toBe('ninety');
+    expect(numberInWords(305)).toBe('three hundred and five');
+    expect(numberInWords(2024)).toBe('two thousand and twenty four');
+    expect(numberInWords(4500)).toBe('four thousand five hundred');
   });
 });
 

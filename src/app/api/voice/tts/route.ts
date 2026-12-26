@@ -2,6 +2,7 @@ import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
+import { normaliseSpeechText } from '@/lib/speech/voices';
 import { SARVAM_URL, requestSpeech, sarvamBody, voiceSettings, type VoiceSettings } from '@/lib/speech/sarvamServer';
 
 export const dynamic = 'force-dynamic';
@@ -116,7 +117,8 @@ export async function POST(req: Request) {
       await req.json(),
       { text: 'string', voice: 'string?', speed: 'string?', model: 'string?', speaker: 'string?', pace: 'number?', temperature: 'number?' },
     );
-    text = parsed.text.trim();
+    // The same clean-up every spoken line gets (number plurals in words, and so on).
+    text = normaliseSpeechText(parsed.text);
     voice = voiceSettings(parsed);
   } catch (err) {
     if (err instanceof ValidationError) {
