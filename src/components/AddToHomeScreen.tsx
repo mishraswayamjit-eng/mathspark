@@ -1,13 +1,30 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { isBottomNavHidden } from '@/lib/navVisibility';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
+/**
+ * Screens where the install tip would get in the way: wherever the app chrome
+ * is hidden (onboarding, sign-in, active tests and papers, flashcard sessions),
+ * a practice session, and everything else under /practice/ and /test/ (daily
+ * challenge, skill drills, test runs).
+ */
+function isBusyScreen(pathname: string): boolean {
+  return (
+    isBottomNavHidden(pathname) ||
+    pathname.indexOf('/practice/') === 0 ||
+    pathname.indexOf('/test/') === 0
+  );
+}
+
 export default function AddToHomeScreen() {
+  const pathname = usePathname() ?? '';
   const [show,   setShow]   = useState(false);
   const [isIOS,  setIsIOS]  = useState(false);
   const [prompt, setPrompt] = useState<BeforeInstallPromptEvent | null>(null);
@@ -33,7 +50,8 @@ export default function AddToHomeScreen() {
     return () => window.removeEventListener('beforeinstallprompt', handler as EventListener);
   }, []);
 
-  if (!show) return null;
+  // Kept ready, but only shown once the child is on a calm screen.
+  if (!show || isBusyScreen(pathname)) return null;
 
   function dismiss() {
     localStorage.setItem('mathspark_a2hs_dismissed', 'true');
@@ -47,29 +65,29 @@ export default function AddToHomeScreen() {
 
   return (
     <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-lg">
-      <div className="bg-ink rounded-card border-2 border-white px-4 py-3 flex items-center gap-3">
-        <span className="text-2xl">🧮</span>
+      <div className="bg-ink rounded-card border-2 border-white px-4 py-2 flex items-center gap-3">
+        <span className="text-2xl" aria-hidden="true">🧮</span>
         <p className="flex-1 text-white text-xs font-bold">
           {isIOS
-            ? 'Tap Share → Add to Home Screen 📱'
-            : 'Install MathSpark for quick access! 📱'}
+            ? <>Tap Share, then Add to Home Screen <span aria-hidden="true">📱</span></>
+            : <>Install MathSpark for quick access! <span aria-hidden="true">📱</span></>}
         </p>
         {!isIOS && (
           <button
+            type="button"
             onClick={install}
-            style={{ minHeight: 0 }}
-            className="bg-action text-white border-2 border-white text-xs font-extrabold rounded-full px-3 py-1"
+            className="min-h-[48px] bg-action text-white border-2 border-white text-xs font-extrabold rounded-full px-4"
           >
             Install
           </button>
         )}
         <button
+          type="button"
           onClick={dismiss}
-          style={{ minHeight: 0 }}
-          className="text-white/70 text-lg leading-none"
+          className="min-h-[48px] min-w-[48px] flex items-center justify-center text-white/70 text-lg leading-none"
           aria-label="Dismiss"
         >
-          ×
+          <span aria-hidden="true">×</span>
         </button>
       </div>
     </div>
