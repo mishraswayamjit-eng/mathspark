@@ -6,8 +6,9 @@ import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
 import { isLlmConfigured } from '@/lib/llm/client';
 import { isAiSolveEnabled } from '@/lib/llm/featureFlags';
-import { checkAndIncrementUsage } from '@/lib/llm/usage';
+import { checkAndIncrementUsage, refundUsage } from '@/lib/llm/usage';
 import { solveGrounded, solveFresh } from '@/lib/llm/solve';
+import { isQuestionInOpenTest } from '@/lib/openTest';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -22,6 +23,18 @@ export const maxDuration = 60;
  * Usage-gated (shared daily AI budget) + rate-limited. Every solve is audited
  * in AiSolveLog. Fresh solves never touch graded practice.
  */
+/**
+ * Give back the daily-budget message counted above when the child got nothing
+ * for it (unknown question, or the model call failed), as chat does.
+ */
+async function giveBack(studentId: string): Promise<void> {
+  try {
+    await refundUsage(studentId, 'solve');
+  } catch (err) {
+    logError('[solve] could not give the message back', err);
+  }
+}
+
 export async function POST(req: Request) {
   if (!isAiSolveEnabled()) {
     return NextResponse.json({ error: 'Solve is not available right now.' }, { status: 403 });
@@ -60,6 +73,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Provide a questionId or problemText.' }, { status: 400 });
   }
 
+  // A grounded solve walks through the verified answer, so none for a question
+  // in a test this student is still sitting (checked before any budget is used).
+  if (questionId && await isQuestionInOpenTest(studentId, questionId)) {
+    return NextResponse.json(
+      { error: 'This question is part of your test. Finish the test first, then we can solve it together!' },
+      { status: 403 },
+    );
+  }
+
   // Count this against the shared daily AI budget.
   const usage = await checkAndIncrementUsage(studentId, 'solve');
   if (!usage.allowed) {
@@ -81,6 +103,7 @@ export async function POST(req: Request) {
       : await solveFresh(problemText as string, grade);
 
     if (!result) {
+      await giveBack(studentId);
       return NextResponse.json({ error: 'Question not found.' }, { status: 404 });
     }
 
@@ -107,6 +130,7 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     logError('[solve] generation failed', err);
+    await giveBack(studentId);
     return NextResponse.json(
       { error: "I couldn't work this one out — try asking Sparky in Chat!" },
       { status: 502 },
