@@ -69,8 +69,8 @@ export default function RegisterPage() {
             className="w-full bg-white border-2 border-line rounded-control px-4 py-3 text-ink placeholder:text-ink-muted outline-none focus:border-action focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           />
           <input
-            type="password" name="password" id="new-password" placeholder="Password (min 8 characters)" required minLength={8} autoComplete="new-password"
-            aria-label="Password (min 8 characters)"
+            type="password" name="password" id="new-password" placeholder="Password (8+ characters, a letter and a number)" required minLength={8} maxLength={128} autoComplete="new-password"
+            aria-label="Password (8+ characters, a letter and a number)"
             value={form.password} onChange={field('password')}
             className="w-full bg-white border-2 border-line rounded-control px-4 py-3 text-ink placeholder:text-ink-muted outline-none focus:border-action focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           />

@@ -3,6 +3,8 @@ import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/lib/db';
 import { checkRateLimit } from '@/lib/rateLimit';
+import { validateBody, ValidationError } from '@/lib/validateBody';
+import { passwordProblem } from '@/lib/passwordRules';
 import { logError } from '@/lib/logger';
 
 export async function POST(req: Request) {
@@ -12,14 +14,26 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Too many requests. Please wait and try again.' }, { status: 429 });
   }
 
+  let body: unknown;
   try {
-    const { token, password } = await req.json() as { token: string; password: string };
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+  }
 
-    if (!token || !password) {
+  try {
+    const { token, password } = validateBody<{ token: string; password: string }>(
+      body,
+      { token: 'string', password: 'string' },
+    );
+
+    // Reset tokens are 64 hex characters; anything else cannot match.
+    if (!token || token.length > 128 || !password) {
       return NextResponse.json({ error: 'Token and password are required.' }, { status: 400 });
     }
-    if (password.length < 8) {
-      return NextResponse.json({ error: 'Password must be at least 8 characters.' }, { status: 400 });
+    const problem = passwordProblem(password);
+    if (problem) {
+      return NextResponse.json({ error: problem }, { status: 400 });
     }
 
     // Hash the incoming token to compare against the stored hash
@@ -44,6 +58,9 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (err) {
+    if (err instanceof ValidationError) {
+      return NextResponse.json({ error: err.message }, { status: 400 });
+    }
     logError('[reset-password] Unexpected error:', err);
     return NextResponse.json({ error: "We couldn't finish that. Please try again." }, { status: 500 });
   }
