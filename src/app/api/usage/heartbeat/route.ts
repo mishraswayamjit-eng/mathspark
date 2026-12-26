@@ -4,7 +4,8 @@ import { FREE_DAILY_MINUTES, UNLIMITED_THRESHOLD, isUnlimitedPlan } from '@/lib/
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
 import { logError } from '@/lib/logger';
-import { usageDayKey } from '@/lib/sharedUtils';
+import { istDayStart, usageDayKey } from '@/lib/sharedUtils';
+import { getEffectivePlan } from '@/lib/tierGate';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,47 +23,47 @@ export async function POST() {
       return NextResponse.json({ allowed: true, used: 0, limit: UNLIMITED_THRESHOLD, remaining: null });
     }
 
-    const today = usageDayKey(); // the India-time day
-    const todayStr = today.toISOString().slice(0, 10);
+    const now      = new Date();
+    const today    = usageDayKey(now);   // the India-time day (UsageLog key)
+    const dayStart = istDayStart(now);   // its first instant
 
-    // Upsert daily usage log (increment 1 minute per heartbeat)
-    await prisma.usageLog.upsert({
+    const student = await prisma.student.findUnique({ where: { id: studentId }, select: { id: true } });
+    if (!student) throw new Error('Student not found');
+
+    // Upsert daily usage log (increment 1 minute per heartbeat). This row is
+    // keyed by the India day, so its count is today's minutes.
+    const log = await prisma.usageLog.upsert({
       where:  { studentId_date: { studentId, date: today } },
       update: { minutesUsed: { increment: 1 } },
       create: { studentId, date: today, minutesUsed: 1 },
+      select: { minutesUsed: true },
     });
+    const newUsed = log.minutesUsed;
 
-    // Atomically read + update student daily counter to prevent race condition
-    // on concurrent heartbeats that span a day boundary.
-    const { newUsed, limit } = await prisma.$transaction(async (tx) => {
-      const student = await tx.student.findUnique({
-        where:  { id: studentId },
-        select: {
-          dailyUsageMinutes: true,
-          lastActiveDate:    true,
-          subscription:      { select: { dailyLimitMinutes: true } },
+    // Keep the student's daily counters in step. The day test is the India day
+    // (as in src/lib/llm/usage.ts, which shares lastActiveDate): comparing UTC
+    // dates here used to reset the AI chat count between 00:00 and 05:30 IST.
+    // Each write carries its own condition, so concurrent heartbeats (or a chat
+    // message) cannot both reset the day.
+    await prisma.$transaction(async (tx) => {
+      const reset = await tx.student.updateMany({
+        where: {
+          id: studentId,
+          OR: [{ lastActiveDate: null }, { lastActiveDate: { lt: dayStart } }],
         },
+        data: { dailyUsageMinutes: 1, aiChatMessagesUsedToday: 0, lastActiveDate: today },
       });
-      if (!student) throw new Error('Student not found');
-
-      const lastStr = student.lastActiveDate
-        ? new Date(student.lastActiveDate).toISOString().slice(0, 10)
-        : '';
-
-      const isNewDay = lastStr !== todayStr;
-
-      await tx.student.update({
-        where: { id: studentId },
-        data: isNewDay
-          ? { dailyUsageMinutes: 1, aiChatMessagesUsedToday: 0, lastActiveDate: today }
-          : { dailyUsageMinutes: { increment: 1 }, lastActiveDate: today },
-      });
-
-      const newUsed = isNewDay ? 1 : student.dailyUsageMinutes + 1;
-      const limit   = student.subscription?.dailyLimitMinutes ?? FREE_DAILY_MINUTES;
-
-      return { newUsed, limit };
+      if (reset.count !== 1) {
+        await tx.student.update({
+          where: { id: studentId },
+          data:  { dailyUsageMinutes: { increment: 1 }, lastActiveDate: today },
+        });
+      }
     });
+
+    // The limit comes from a paid plan that has not run out.
+    const plan  = await getEffectivePlan(studentId, now);
+    const limit = plan ? plan.dailyLimitMinutes : FREE_DAILY_MINUTES;
 
     if (isUnlimitedPlan(limit)) {
       return NextResponse.json({ allowed: true, used: newUsed, limit, remaining: null });

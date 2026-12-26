@@ -6,6 +6,7 @@ import { prisma } from '@/lib/db';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
+import { pendingInvoiceNumber } from '../_lib/orders';
 
 // POST /api/payment/create-order
 // Body: { subscriptionId, studentId }
@@ -38,7 +39,7 @@ export async function POST(req: Request) {
 
   try {
     const { subscriptionId, studentId } = validateBody<{ subscriptionId: string; studentId: string }>(
-      await req.json(),
+      await req.json().catch(() => null),
       { subscriptionId: 'string', studentId: 'string' },
     );
     if (!subscriptionId || !studentId) {
@@ -47,7 +48,7 @@ export async function POST(req: Request) {
 
     // Verify student belongs to this parent
     const student = await prisma.student.findFirst({
-      where: { id: studentId, parentId: userId },
+      where: { id: studentId, parentId: userId, deletedAt: null },
       select: { id: true },
     });
     if (!student) {
@@ -63,6 +64,26 @@ export async function POST(req: Request) {
       amount:   plan.priceINR,
       currency: 'INR',
       notes:    { subscriptionId, studentId, parentId: userId },
+    });
+
+    // The pending order is the server's record of what is being bought: verify
+    // and the webhook take the plan, child and amount from this row, never from
+    // a request. Real dates and the invoice number are set when it is paid.
+    const now = new Date();
+    await prisma.order.create({
+      data: {
+        parentId:        userId,
+        subscriptionId:  plan.id,
+        studentId:       student.id,
+        amountPaise:     plan.priceINR,
+        currency:        'INR',
+        paymentMethod:   'razorpay',
+        paymentStatus:   'pending',
+        razorpayOrderId: order.id,
+        invoiceNumber:   pendingInvoiceNumber(order.id),
+        startsAt:        now,
+        expiresAt:       now,
+      },
     });
 
     return NextResponse.json({

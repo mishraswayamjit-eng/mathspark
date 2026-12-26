@@ -4,6 +4,7 @@ import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { parseUnknownArray } from '@/lib/jsonFields';
 import { logError } from '@/lib/logger';
 import { withVisual } from '@/lib/figures/lookup';
+import { checkPracticeAccess, practiceBlockBody } from '@/lib/tierGate';
 
 // GET /api/questions/next?topicId=&subTopic=&exclude=&confidence=
 export async function GET(req: Request) {
@@ -24,6 +25,11 @@ export async function GET(req: Request) {
     if (!topicId) {
       return NextResponse.json({ error: 'topicId required' }, { status: 400 });
     }
+
+    // Paid-tier gate (grade locks, free trial, daily minutes). Does nothing
+    // while payments are switched off (MONETIZATION_ENABLED = false).
+    const blocked = await checkPracticeAccess(studentId, topicId);
+    if (blocked) return NextResponse.json(practiceBlockBody(blocked), { status: 403 });
 
     const { question: q, ladder } = await getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence);
 

@@ -5,6 +5,7 @@ import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
 import { logError } from '@/lib/logger';
 import { istDayStart, usageDayKey } from '@/lib/sharedUtils';
+import { getEffectivePlan } from '@/lib/tierGate';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,41 +26,36 @@ export async function GET() {
       });
     }
 
-    const [student, lifetimeCount, todayAttemptCount] = await Promise.all([
-      prisma.student.findUnique({
-        where:  { id: studentId },
-        select: {
-          dailyUsageMinutes: true,
-          lastActiveDate:    true,
-          subscription: { select: { dailyLimitMinutes: true } },
-        },
+    const now = new Date();
+    const [student, plan, todayLog, lifetimeCount, todayAttemptCount] = await Promise.all([
+      prisma.student.findUnique({ where: { id: studentId }, select: { id: true } }),
+      // Paid status: a paid plan that has not run out (Student.subscriptionId
+      // is never cleared when a plan ends).
+      getEffectivePlan(studentId, now),
+      // Today's minutes: the India-day UsageLog row the heartbeat counts into.
+      prisma.usageLog.findUnique({
+        where:  { studentId_date: { studentId, date: usageDayKey(now) } },
+        select: { minutesUsed: true },
       }),
       prisma.attempt.count({ where: { studentId } }),
       prisma.attempt.count({
         where: {
           studentId,
-          createdAt: { gte: istDayStart(new Date()) },
+          createdAt: { gte: istDayStart(now) },
         },
       }),
     ]);
 
     if (!student) return NextResponse.json({ error: 'Student not found' }, { status: 404 });
 
-    const today    = usageDayKey(); // the India-time day
-    const todayStr = today.toISOString().slice(0, 10);
-    const lastStr  = student.lastActiveDate
-      ? new Date(student.lastActiveDate).toISOString().slice(0, 10)
-      : '';
-
-    // If last active was a previous day, today's usage resets to 0
-    const used  = lastStr === todayStr ? student.dailyUsageMinutes : 0;
-    const limit = student.subscription?.dailyLimitMinutes ?? FREE_DAILY_MINUTES;
+    const used  = todayLog ? todayLog.minutesUsed : 0;
+    const limit = plan ? plan.dailyLimitMinutes : FREE_DAILY_MINUTES;
 
     const allowed   = isUnlimitedPlan(limit) || isPracticeAllowed(used, limit);
     const remaining = isUnlimitedPlan(limit) ? null : Math.max(0, limit - used);
 
     const trial = {
-      isSubscribed:      student.subscription !== null,
+      isSubscribed:      plan !== null,
       lifetimeQuestions: lifetimeCount,
       todayQuestions:    todayAttemptCount,
     };
