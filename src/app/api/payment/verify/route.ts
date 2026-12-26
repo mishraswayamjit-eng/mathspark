@@ -2,99 +2,91 @@ import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
-import { prisma } from '@/lib/db';
+import { checkRateLimit } from '@/lib/rateLimit';
 import { validateBody, ValidationError } from '@/lib/validateBody';
-import { MS_PER_DAY } from '@/lib/timeConstants';
 import { logError } from '@/lib/logger';
+import { activatePaidOrder } from '../_lib/orders';
 
-function generateInvoiceNumber(count: number): string {
-  const year = new Date().getFullYear();
-  const seq  = String(count + 1).padStart(5, '0');
-  return `MS-${year}-${seq}`;
-}
+/** Razorpay ids and signatures are short; anything longer is not one. */
+const MAX_FIELD_LENGTH = 128;
 
 // POST /api/payment/verify
-// Body: { razorpayOrderId, razorpayPaymentId, razorpaySignature, subscriptionId, studentId }
+// Body: { razorpayOrderId, razorpayPaymentId, razorpaySignature }
+// The plan, child and amount come from the pending Order that
+// /api/payment/create-order stored for this Razorpay order, never from the body
+// (any subscriptionId / studentId sent by older clients is ignored).
 export async function POST(req: Request) {
+  // Without the secret no signature can be checked: refuse rather than accept
+  // signatures made with an empty key.
+  const secret = process.env.RAZORPAY_KEY_SECRET;
+  if (!secret) {
+    logError('[payment/verify] RAZORPAY_KEY_SECRET is not set');
+    return NextResponse.json(
+      { error: 'Payments are not configured. Please contact support.' },
+      { status: 503 },
+    );
+  }
+
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  const parentId = session.user.id;
+
+  if (!checkRateLimit(`payment-verify:${parentId}`, 10, 60_000)) {
+    return NextResponse.json({ error: 'Too many requests.' }, { status: 429 });
+  }
 
   try {
-    const {
-      razorpayOrderId,
-      razorpayPaymentId,
-      razorpaySignature,
-      subscriptionId,
-      studentId,
-    } = validateBody<{
+    const { razorpayOrderId, razorpayPaymentId, razorpaySignature } = validateBody<{
       razorpayOrderId: string;
       razorpayPaymentId: string;
       razorpaySignature: string;
-      subscriptionId: string;
-      studentId: string;
     }>(
-      await req.json(),
-      { razorpayOrderId: 'string', razorpayPaymentId: 'string', razorpaySignature: 'string', subscriptionId: 'string', studentId: 'string' },
+      await req.json().catch(() => null),
+      { razorpayOrderId: 'string', razorpayPaymentId: 'string', razorpaySignature: 'string' },
     );
-
-    // Verify Razorpay signature
-    const secret    = process.env.RAZORPAY_KEY_SECRET ?? '';
-    const body      = `${razorpayOrderId}|${razorpayPaymentId}`;
-    const expected  = crypto.createHmac('sha256', secret).update(body).digest('hex');
-
     if (
-      expected.length !== razorpaySignature.length ||
-      !crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(razorpaySignature))
+      !razorpayOrderId || !razorpayPaymentId || !razorpaySignature ||
+      razorpayOrderId.length > MAX_FIELD_LENGTH ||
+      razorpayPaymentId.length > MAX_FIELD_LENGTH ||
+      razorpaySignature.length > MAX_FIELD_LENGTH
     ) {
+      return NextResponse.json({ error: 'Invalid payment details.' }, { status: 400 });
+    }
+
+    // Verify Razorpay signature (timing-safe)
+    const expected = crypto
+      .createHmac('sha256', secret)
+      .update(`${razorpayOrderId}|${razorpayPaymentId}`)
+      .digest('hex');
+    const expectedBuf = Buffer.from(expected);
+    const givenBuf    = Buffer.from(razorpaySignature);
+    if (expectedBuf.length !== givenBuf.length || !crypto.timingSafeEqual(expectedBuf, givenBuf)) {
       return NextResponse.json({ error: 'Invalid payment signature.' }, { status: 400 });
     }
 
-    // Verify student belongs to parent
-    const student = await prisma.student.findFirst({
-      where: { id: studentId, parentId: session.user.id },
-      select: { id: true },
-    });
-    if (!student) return NextResponse.json({ error: 'Student not found.' }, { status: 404 });
+    const result = await activatePaidOrder({ razorpayOrderId, razorpayPaymentId, parentId });
 
-    const plan = await prisma.subscription.findUnique({ where: { id: subscriptionId } });
-    if (!plan) return NextResponse.json({ error: 'Plan not found.' }, { status: 404 });
-
-    const now      = new Date();
-    const expiresAt = new Date(now.getTime() + plan.durationDays * MS_PER_DAY);
-
-    // Create order + activate subscription atomically.
-    // Invoice number count is inside the transaction to prevent duplicates.
-    const invoiceNumber = await prisma.$transaction(async (tx) => {
-      const orderCount = await tx.order.count();
-      const inv = generateInvoiceNumber(orderCount);
-
-      await tx.order.create({
-        data: {
-          parentId:         session.user.id,
-          subscriptionId,
-          studentId,
-          amountPaise:      plan.priceINR,
-          paymentMethod:    'razorpay',
-          paymentStatus:    'paid',
-          razorpayOrderId,
-          razorpayPaymentId,
-          invoiceNumber:    inv,
-          startsAt:         now,
-          expiresAt,
-        },
-      });
-
-      await tx.student.update({
-        where: { id: studentId },
-        data:  { subscriptionId },
-      });
-
-      return inv;
-    });
-
-    return NextResponse.json({ ok: true, invoiceNumber, expiresAt: expiresAt.toISOString() });
+    switch (result.status) {
+      case 'activated':
+      case 'already_paid':
+        return NextResponse.json({
+          ok:            true,
+          invoiceNumber: result.invoiceNumber,
+          expiresAt:     result.expiresAt.toISOString(),
+        });
+      case 'plan_inactive':
+        logError(`[payment/verify] paid order ${razorpayOrderId} (payment ${razorpayPaymentId}) is for an inactive plan`);
+        return NextResponse.json(
+          { error: 'This plan is no longer available. Please contact support about your payment.' },
+          { status: 409 },
+        );
+      case 'student_unavailable':
+        return NextResponse.json({ error: 'Student not found.' }, { status: 404 });
+      default:
+        return NextResponse.json({ error: 'Order not found.' }, { status: 404 });
+    }
   } catch (err) {
     if (err instanceof ValidationError) {
       return NextResponse.json({ error: err.message }, { status: 400 });
