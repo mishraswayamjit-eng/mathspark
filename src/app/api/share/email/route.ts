@@ -323,7 +323,7 @@ function buildShareEmail(
 
     <!-- Header -->
     <div style="text-align:center;margin-bottom:24px;">
-      <p style="margin:0 0 6px;font-size:13px;color:#6B7280;font-weight:700;letter-spacing:2px;text-transform:uppercase;">MathSpark · Grade 4 IPM Prep</p>
+      <p style="margin:0 0 6px;font-size:13px;color:#6B7280;font-weight:700;letter-spacing:2px;text-transform:uppercase;">MathSpark · Maths Practice &amp; IPM Prep</p>
     </div>
 
     <!-- Card -->

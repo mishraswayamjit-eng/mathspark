@@ -45,11 +45,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://mathspark.vercel.app'),
   title: {
-    default: 'MathSpark — Fun Math Practice for Grade 4 IPM',
+    default: 'MathSpark — Maths Practice & IPM Prep',
     template: '%s | MathSpark',
   },
   description:
-    'Adaptive math learning and IPM exam prep for Grade 4. 2,345 questions with hints and step-by-step solutions. Free & child-safe.',
+    'Adaptive maths practice and IPM exam prep for children in Grades 2 to 9, with hints and step-by-step solutions. Free and child-safe.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -57,8 +57,8 @@ export const metadata: Metadata = {
     title: 'MathSpark',
   },
   openGraph: {
-    title: 'MathSpark — Fun Math Practice for Grade 4 IPM',
-    description: 'Adaptive math, 2,345 questions, IPM prep, child-safe.',
+    title: 'MathSpark — Maths Practice & IPM Prep',
+    description: 'Adaptive maths practice and IPM exam prep for Grades 2 to 9. Child-safe.',
     type: 'website',
     locale: 'en_IN',
   },

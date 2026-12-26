@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'MathSpark — Fun Math Practice for Grade 4 IPM';
+export const alt = 'MathSpark — Maths Practice & IPM Prep';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -44,7 +44,7 @@ export default function OgImage() {
             letterSpacing: 1,
           }}
         >
-          Grade 4 Math · IPM Exam Prep · India
+          Grades 2 to 9 · IPM Exam Prep · India
         </div>
         <div
           style={{
@@ -58,7 +58,7 @@ export default function OgImage() {
             color: '#A8FF5A',
           }}
         >
-          2,345 questions · Hints · Step-by-step solutions
+          Hints · Step-by-step solutions · Child-safe
         </div>
       </div>
     ),
