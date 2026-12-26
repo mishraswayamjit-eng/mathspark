@@ -185,7 +185,7 @@ interface QuizBlitzSessionProps {
 
 export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSessionProps) {
   const router = useRouter();
-  const { fetchDeck } = useFlashcardDeck(deckId);
+  const { fetchDeck } = useFlashcardDeck(deckId, { withOptions: true });
   const { playCorrect, playWrong, playStreak, playMastery } = useSounds();
 
   const [phase, setPhase] = useState<Phase>('loading');
@@ -213,9 +213,10 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
   const [startTime] = useState(() => Date.now());
   const sessionSavedRef = useRef(false);
 
-  // XP tracking
-  const [sessionXP, setSessionXP] = useState<{ total: number; streakMultiplier: number; streakBonus: number } | null>(null);
-  const accumulatedBonusRef = useRef(0);
+  // XP tracking: what the server credited, card by card, plus any streak
+  // milestone bonus it paid when the session was saved.
+  const [cardXP, setCardXP] = useState(0);
+  const [milestoneXP, setMilestoneXP] = useState(0);
 
   // Points animation
   const [pointsPopup, setPointsPopup] = useState<{ points: number; key: number } | null>(null);
@@ -229,16 +230,13 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
   // ── Load deck & generate questions ─────────────────────────────────────────
 
   const loadDeck = useCallback(() => {
-    const grade = localStorage.getItem('mathspark_student_grade') || '4';
-
     fetchDeck()
       .then((data) => {
-        if (!data || data.cards.length === 0) {
+        const qs = data ? generateQuizQuestions(data.cards as CardWithProgress[]) : [];
+        if (!data || qs.length === 0) {
           setDeckName(data?.deckName ?? 'Empty');
           setPhase('complete');
         } else {
-          const gradeNum = parseInt(grade, 10);
-          const qs = generateQuizQuestions(data.cards as CardWithProgress[], gradeNum);
           setQuestions(qs);
           setDeckName(data.deckName ?? 'Quiz Blitz');
           setPhase('playing');
@@ -284,6 +282,9 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
     const sid = localStorage.getItem('mathspark_student_id');
     if (!sid) return;
 
+    // The questions actually answered (the child may leave part-way).
+    const answered = Math.min(questions.length, currentIndex + (isAnswered ? 1 : 0));
+    if (answered === 0) return;
     const duration = Math.round((Date.now() - startTime) / 1000);
 
     fetch('/api/flashcards/session', {
@@ -291,20 +292,17 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         mode: 'quiz',
-        cardsReviewed: questions.length,
-        cardsCorrect: correctCount,
+        cardsReviewed: answered,
+        cardsCorrect: Math.min(correctCount, answered),
         duration,
-        bonusXP: accumulatedBonusRef.current,
       }),
     })
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
       .then((data) => {
-        if (data.ok && data.xp) {
-          setSessionXP({ total: data.xp.total, streakMultiplier: data.xp.streakMultiplier, streakBonus: data.xp.streakBonus });
-        }
+        if (data.ok && data.xp) setMilestoneXP(data.xp.milestoneBonus ?? 0);
       })
       .catch((err) => logError('[fetch]', err));
-  }, [startTime, questions.length, correctCount]);
+  }, [startTime, questions.length, correctCount, currentIndex, isAnswered]);
 
   // ── Handle answer ──────────────────────────────────────────────────────────
 
@@ -348,9 +346,7 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
                   reachedMastery: data.reachedMastery,
                 },
               ]);
-              // Track bonus XP for session multiplier
-              const bonus = (data.xpBreakdown?.levelUpBonus ?? 0) + (data.xpBreakdown?.masteryBonus ?? 0);
-              if (bonus > 0) accumulatedBonusRef.current += bonus;
+              if (data.xpEarned > 0) setCardXP((x) => x + data.xpEarned);
             }
           })
           .catch((err) => logError('[fetch]', err));
@@ -484,7 +480,7 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
         maxCombo={maxCombo}
         duration={duration}
         transitions={transitions}
-        sessionXP={sessionXP}
+        sessionXP={{ total: cardXP + milestoneXP, streakMultiplier: 1, streakBonus: 0 }}
         onPlayAgain={() => {
           sessionSavedRef.current = false;
           setCurrentIndex(0);
@@ -495,8 +491,8 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
           setTransitions([]);
           setIsAnswered(false);
           setSelectedOption(null);
-          setSessionXP(null);
-          accumulatedBonusRef.current = 0;
+          setCardXP(0);
+          setMilestoneXP(0);
           setPhase('loading');
           loadDeck();
         }}
@@ -524,9 +520,9 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
               if (currentIndex > 0) saveSession();
               router.push('/flashcards');
             }}
-            className="text-white text-sm font-bold"
+            aria-label="Close" className="w-12 h-12 -ml-3 -my-2 flex items-center justify-center text-white text-lg font-bold"
           >
-            ✕
+            <span aria-hidden="true">✕</span>
           </button>
 
           <div className="flex items-center gap-3">

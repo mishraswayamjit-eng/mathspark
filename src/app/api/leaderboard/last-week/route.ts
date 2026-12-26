@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { getWeekBounds, TIER_NAMES, buildLeagueMembers, leagueDemoteCount } from '@/lib/leaderboard';
+import { getWeekBounds, TIER_NAMES, buildLeagueMembers, leagueDemoteCount, leaguePromoteCount } from '@/lib/leaderboard';
 import { getDisplayName } from '@/lib/sharedUtils';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { logError } from '@/lib/logger';
@@ -28,6 +28,8 @@ export async function GET() {
         league: {
           include: {
             members: {
+              // A child a parent has removed is never shown.
+              where:   { student: { deletedAt: null } },
               orderBy: { weeklyXP: 'desc' },
               include: {
                 student: {
@@ -75,7 +77,7 @@ export async function GET() {
       .map((m) => ({ ...m, demoted: m.demoted && !m.promoted && league.tier > 1 }));
     const members: LeagueMember[] = buildLeagueMembers(visibleMembers, studentId);
     const total  = members.length;
-    const promoteCount = Math.max(1, Math.floor(total * 0.2));
+    const promoteCount = leaguePromoteCount(total, league.tier);
     const demoteCount  = leagueDemoteCount(total, league.tier);
     const myDemoted    = membership.demoted && !membership.promoted && league.tier > 1;
 

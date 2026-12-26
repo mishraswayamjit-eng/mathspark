@@ -26,6 +26,7 @@ import {
   type StreakData,
 } from '@/lib/streak';
 import type { Question, AnswerKey, StepItem } from '@/types';
+import { usageDayKey } from '@/lib/sharedUtils';
 import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
 import DailySkeleton from './DailySkeleton';
 
@@ -103,9 +104,6 @@ export default function DailyChallengePage() {
   const [showConfetti, setShowConfetti] = useState(false);
   const [showMiniConfetti, setShowMiniConfetti] = useState(false);
   const [newMilestone, setNewMilestone] = useState<string | null>(null);
-
-  // XP count-up for done screen
-  const [displayXp, setDisplayXp] = useState(0);
 
   // ── Load data ──────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -197,7 +195,7 @@ export default function DailyChallengePage() {
 
       // Save result
       saveChallengeResult({
-        date: new Date().toISOString().slice(0, 10),
+        date: usageDayKey().toISOString().slice(0, 10), // the India-time date
         grade,
         challengeId: challenge.challengeId,
         score,
@@ -222,19 +220,8 @@ export default function DailyChallengePage() {
     }
   }, [challenge, currentIdx, results, grade, playLevelUp, playStreak]);
 
-  // XP count-up
-  useEffect(() => {
-    if (phase !== 'done') return;
-    const totalXp = results.filter(Boolean).length * 20;
-    let cur = 0;
-    const step = totalXp / 30;
-    const interval = setInterval(() => {
-      cur = Math.min(cur + step, totalXp);
-      setDisplayXp(Math.round(cur));
-      if (cur >= totalXp) clearInterval(interval);
-    }, 40);
-    return () => clearInterval(interval);
-  }, [phase, results]);
+  // (No XP here: the Daily Challenge is not scored for XP on the server, so
+  // none is shown.)
 
   // ── Publish the question on screen for the Sparky widget ───────────────────
   // SAFETY: the question, the choices and (once answered) the child's pick and
@@ -350,12 +337,6 @@ export default function DailyChallengePage() {
           <p className="text-sm font-bold text-ink-muted">
             {score === total ? 'Perfect Score!' : `${score} correct`}
           </p>
-        </div>
-
-        {/* XP tally */}
-        <div className="bg-hint border-2 border-star rounded-card px-8 py-3 text-center animate-pop-in">
-          <p className="text-caption text-hint-ink">XP earned</p>
-          <p className="text-3xl font-extrabold text-ink">+{displayXp} <span aria-hidden="true">⭐</span></p>
         </div>
 
         {/* Milestone */}
@@ -490,9 +471,6 @@ export default function DailyChallengePage() {
                     <p className="text-base font-extrabold text-ink">
                       {['Great job! ⭐', 'You got it! 🎯', 'Excellent! 🧠', 'Well done! 🌟', 'Awesome! 🎉'][currentIdx % 5]}
                     </p>
-                  </div>
-                  <div className="animate-scale-in flex-shrink-0 bg-white border-2 border-line rounded-full px-3 py-1">
-                    <span className="text-sm font-extrabold text-ink">+20 XP</span>
                   </div>
                 </div>
                 <DuoButton variant="green" fullWidth onClick={handleNext}>

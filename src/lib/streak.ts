@@ -1,5 +1,7 @@
 'use client';
 
+import { istDayNumber } from '@/lib/sharedUtils';
+
 // ── Streak Management ────────────────────────────────────────────────────────
 // All state persisted in localStorage under "mathspark_streak"
 
@@ -13,23 +15,28 @@ export interface StreakData {
 }
 
 const STORAGE_KEY = 'mathspark_streak';
+const DAY_MS = 86_400_000;
+
+// Days are India-time calendar days (as everywhere else in the app), whatever
+// the device's clock zone: the day rolls over at midnight in India.
+
+/** The India-time date `dayNumber` (see istDayNumber) as YYYY-MM-DD. */
+function isoDateOfDay(dayNumber: number): string {
+  return new Date(dayNumber * DAY_MS).toISOString().slice(0, 10);
+}
 
 function today(): string {
-  return new Date().toISOString().slice(0, 10);
+  return isoDateOfDay(istDayNumber(Date.now()));
 }
 
 function yesterday(): string {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  return d.toISOString().slice(0, 10);
+  return isoDateOfDay(istDayNumber(Date.now()) - 1);
 }
 
 function getMondayOfWeek(): string {
-  const d = new Date();
-  const day = d.getDay(); // 0=Sun, 1=Mon, ...
-  const diff = d.getDate() - day + (day === 0 ? -6 : 1);
-  d.setDate(diff);
-  return d.toISOString().slice(0, 10);
+  const day = istDayNumber(Date.now());
+  // Day 0 (1 January 1970) was a Thursday, so (day + 3) % 7 is 0 on a Monday.
+  return isoDateOfDay(day - ((day + 3) % 7));
 }
 
 function defaultStreak(): StreakData {

@@ -478,6 +478,12 @@ export default function PracticePage() {
      * the mastery "speed" figure only: XP is decided by the server's own timer.
      */
     timeTakenMs?: number;
+    /**
+     * When the answer was given (ISO time). Set only on an answer that waits
+     * in the offline queue, so the server can time it and put it on the right
+     * day when it is sent later.
+     */
+    answeredAt?: string;
   }
 
   /** The answers waiting to be sent. An unreadable store counts as empty. */
@@ -491,8 +497,9 @@ export default function PracticePage() {
   }
 
   function queueAttempt(p: AttemptPayload) {
+    const stamped: AttemptPayload = p.answeredAt ? p : { ...p, answeredAt: new Date().toISOString() };
     try {
-      localStorage.setItem(ATTEMPT_QUEUE_KEY, JSON.stringify(readAttemptQueue().concat([p])));
+      localStorage.setItem(ATTEMPT_QUEUE_KEY, JSON.stringify(readAttemptQueue().concat([stamped])));
     } catch (err) {
       logError('[practice] queue attempt', err);
     }
@@ -513,22 +520,29 @@ export default function PracticePage() {
     if (!waiting.length) return;
     // Taken out first, so two flushes close together never send an answer twice.
     try { localStorage.removeItem(ATTEMPT_QUEUE_KEY); } catch { /* storage unavailable */ }
-    waiting.forEach((p) => {
-      fetch('/api/attempts', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(p),
-      })
-        .then((r) => { if (!r.ok && worthSendingAgain(r.status)) queueAttempt(p); })
-        .catch((err) => { logError('[practice] send queued attempt', err); queueAttempt(p); });
-    });
+    // One at a time, oldest first: the server times each answer from the one
+    // before it, so they must arrive in the order they were given.
+    waiting.reduce<Promise<void>>(
+      (prev, p) => prev.then(() =>
+        fetch('/api/attempts', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(p),
+        })
+          .then((r) => { if (!r.ok && worthSendingAgain(r.status)) queueAttempt(p); })
+          .catch((err) => { logError('[practice] send queued attempt', err); queueAttempt(p); }),
+      ),
+      Promise.resolve(),
+    );
   }
 
   // Resolves once the answer has been saved, or has been put in the queue
   // (never rejects), so the caller can fetch the next question after it.
   function submitAttempt(payload: AttemptPayload, onXpAwarded?: (xp: number) => void): Promise<void> {
+    // If it has to wait in the queue, it keeps the time it was really given.
+    const forQueue: AttemptPayload = { ...payload, answeredAt: new Date().toISOString() };
     if (!navigator.onLine) {
-      queueAttempt(payload);
+      queueAttempt(forQueue);
       return Promise.resolve();
     }
     return fetch('/api/attempts', {
@@ -538,11 +552,11 @@ export default function PracticePage() {
     })
       .then((r) => {
         if (r.ok) return r.json();
-        if (worthSendingAgain(r.status)) queueAttempt(payload);
+        if (worthSendingAgain(r.status)) queueAttempt(forQueue);
         return null;
       })
       .then((data) => { if (onXpAwarded && data?.xpAwarded) onXpAwarded(data.xpAwarded); })
-      .catch((err) => { logError('[practice] save attempt', err); queueAttempt(payload); });
+      .catch((err) => { logError('[practice] save attempt', err); queueAttempt(forQueue); });
   }
 
   // Fetch the next question ahead of time, once the answer just given has been
@@ -698,6 +712,8 @@ export default function PracticePage() {
   // A different question on screen: put the sheet away.
   const shownQuestionId = shownQuestion ? shownQuestion.id : null;
   useEffect(() => { setShowSteps(false); setShowTeach(false); }, [shownQuestionId]);
+  // A new question: what was built or tapped on the last one is not its answer.
+  useEffect(() => { interactiveAnswerRef.current = null; }, [shownQuestionId]);
 
   // Does the question on screen have an "Explain it to me" lesson? One light
   // call per question (yes or no, never the lesson itself); the working pane
@@ -1064,13 +1080,12 @@ export default function PracticePage() {
     }
 
     const newStreak   = correct ? streak + 1 : 0;
-    const earnedXp    = correct ? (isReviewing ? XP_REVIEW : XP_CORRECT) : 0;
-    const newXp       = xp + earnedXp;
     const heartLost   = !correct && !hintUsed;
     const newHearts   = heartLost ? hearts - 1 : hearts;
 
+    // The lesson's XP total is what the server credits (after the daily cap),
+    // added when each answer's reply arrives: see submitAttempt below.
     setStreak(newStreak);
-    setXp(newXp);
     if (heartLost) setHearts(newHearts);
 
     // Feedback message
@@ -1155,18 +1170,18 @@ export default function PracticePage() {
           hintUsed: hintLevel,
           misconceptionType,
           timeTakenMs: msOnQuestion(),
-          ...(currentQuestion.interactionType && interactiveAnswerRef.current
+          // Time ran out: nothing was built or tapped for this question.
+          ...(!timedOut && currentQuestion.interactionType && interactiveAnswerRef.current
             ? { interactiveAnswer: interactiveAnswerRef.current }
             : {}),
         },
-        correct
-          ? (awarded) => {
-              if (awarded > 0) {
-                setShowXpFloat(true);
-                setTimeout(() => setShowXpFloat(false), 1500);
-              }
-            }
-          : undefined,
+        (awarded) => {
+          if (awarded > 0) {
+            setXp((x) => x + awarded);
+            setShowXpFloat(true);
+            setTimeout(() => setShowXpFloat(false), 1500);
+          }
+        },
       );
     }
 
@@ -1319,8 +1334,6 @@ export default function PracticePage() {
     if (!bonusQuestion) return;
     const correct   = key === bonusQuestion.correctAnswer;
     const newStreak = correct ? streak + 1 : 0;
-    // A bonus question earns the smaller amount, as the server awards it.
-    const earnedXp  = correct ? XP_REVIEW : 0;
     const heartLost = !correct && !bonusHintUsed;
     const newHearts = heartLost ? hearts - 1 : hearts;
 
@@ -1328,7 +1341,6 @@ export default function PracticePage() {
     setBonusCorrect(correct);
     setBonusMode('result');
     setStreak(newStreak);
-    setXp((x) => x + earnedXp);
     if (heartLost) setHearts(newHearts);
 
     const CORRECT_MSGS = ['Great job! ⭐', 'You got it! 🎯', 'Excellent! 🧠', 'Well done! 🌟', 'Awesome! 🎉'];
@@ -1375,7 +1387,7 @@ export default function PracticePage() {
         timeTakenMs:     msOnQuestion(),
         isBonusQuestion: true,
         parentQuestionId: bonusOriginRef.current?.id ?? null,
-      });
+      }, (awarded) => { if (awarded > 0) setXp((x) => x + awarded); });
     }
   }
 

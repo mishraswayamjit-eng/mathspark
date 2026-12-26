@@ -340,10 +340,12 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
   const [accumulatedXP, setAccumulatedXP] = useState(0);
   const [lastXP, setLastXP] = useState(0);
   const [xpTrigger, setXpTrigger] = useState(0);
-  const accumulatedBonusRef = useRef(0); // level-up/mastery bonuses for session API
-  const [sessionXP, setSessionXP] = useState<{
-    total: number; base: number; streakMultiplier: number; streakBonus: number; milestoneBonus: number;
-  } | null>(null);
+  // Streak milestone bonus the server paid when the session was saved (card
+  // XP is what the server credited card by card: accumulatedXP).
+  const [milestoneXP, setMilestoneXP] = useState(0);
+  // The card already answered: a second tap (the last card stays on screen
+  // for a moment) is ignored.
+  const answeredIndexRef = useRef(-1);
   const [streakMilestone, setStreakMilestone] = useState<StreakMilestone | null>(null);
 
   // Concept journey suggestions (pre-fetched, computed on complete)
@@ -356,16 +358,15 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
 
   useEffect(() => {
     const sid = localStorage.getItem('mathspark_student_id');
+    // No grade known yet: none is sent, and the server uses the child's own.
     const grade = gradeOverride
-      || (shellGradeRef.current !== null ? String(shellGradeRef.current) : null)
-      || localStorage.getItem('mathspark_student_grade')
-      || '4';
+      || (shellGradeRef.current !== null ? String(shellGradeRef.current) : '');
     if (!sid) {
       router.replace('/start');
       return;
     }
 
-    fetch(`/api/flashcards/deck?grade=${grade}&deck=${encodeURIComponent(deckId)}`)
+    fetch(`/api/flashcards/deck?grade=${encodeURIComponent(grade)}&deck=${encodeURIComponent(deckId)}`)
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
       .then((data) => {
         if (data.cards && data.cards.length > 0) {
@@ -402,13 +403,12 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
         cardsReviewed: completed,
         cardsCorrect: correctCount,
         duration,
-        bonusXP: accumulatedBonusRef.current,
       }),
     })
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
       .then((data) => {
         if (data.ok) {
-          setSessionXP(data.xp ?? null);
+          setMilestoneXP(data.xp?.milestoneBonus ?? 0);
           if (data.streak?.achievedMilestone) {
             setStreakMilestone(data.streak.achievedMilestone);
           }
@@ -423,6 +423,8 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
     (correct: boolean) => {
       const card = cards[currentIndex];
       if (!card) return;
+      if (answeredIndexRef.current === currentIndex) return;
+      answeredIndexRef.current = currentIndex;
 
       const sid = localStorage.getItem('mathspark_student_id');
 
@@ -456,9 +458,6 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
               setAccumulatedXP((prev) => prev + data.xpEarned);
               setLastXP(data.xpEarned);
               setXpTrigger(Date.now());
-              // Track bonus XP (level-up + mastery) for session multiplier
-              const bonus = (data.xpBreakdown?.levelUpBonus ?? 0) + (data.xpBreakdown?.masteryBonus ?? 0);
-              if (bonus > 0) accumulatedBonusRef.current += bonus;
             }
 
             // Celebrations
@@ -579,11 +578,18 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
           cardsCorrect={correctCount}
           duration={duration}
           transitions={transitions}
-          sessionXP={sessionXP}
+          sessionXP={{
+            total: accumulatedXP + milestoneXP,
+            base: accumulatedXP,
+            streakMultiplier: 1,
+            streakBonus: 0,
+            milestoneBonus: milestoneXP,
+          }}
           onDone={() => router.push(conceptId ? `/learn/concept-map?open=${conceptId}` : '/flashcards')}
           suggestions={whatsNextSuggestions}
           onRestart={() => {
             sessionSavedRef.current = false;
+            answeredIndexRef.current = -1;
             setCurrentIndex(0);
             setCompleted(0);
             setCorrectCount(0);
@@ -591,18 +597,15 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
             setSessionStreak(0);
             setAccumulatedXP(0);
             setLastXP(0);
-            setSessionXP(null);
-            accumulatedBonusRef.current = 0;
+            setMilestoneXP(0);
             setPhase('loading');
 
           const sid = localStorage.getItem('mathspark_student_id');
           const grade = gradeOverride
-            || (shellGradeRef.current !== null ? String(shellGradeRef.current) : null)
-            || localStorage.getItem('mathspark_student_grade')
-            || '4';
+            || (shellGradeRef.current !== null ? String(shellGradeRef.current) : '');
           if (!sid) return;
 
-          fetch(`/api/flashcards/deck?grade=${grade}&deck=${encodeURIComponent(deckId)}`)
+          fetch(`/api/flashcards/deck?grade=${encodeURIComponent(grade)}&deck=${encodeURIComponent(deckId)}`)
             .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
             .then((data) => {
               if (data.cards?.length > 0) {
@@ -637,9 +640,9 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
               if (completed > 0) saveSession();
               router.push('/flashcards');
             }}
-            className="text-white text-sm font-bold"
+            aria-label="Close" className="w-12 h-12 -ml-3 -my-2 flex items-center justify-center text-white text-lg font-bold"
           >
-            ✕
+            <span aria-hidden="true">✕</span>
           </button>
           <h2 className="text-white text-title truncate max-w-[200px]">
             {deckName}

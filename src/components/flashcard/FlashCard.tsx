@@ -74,6 +74,13 @@ export default function FlashCard({
     setIsFlipped((prev) => !prev);
   }, []);
 
+  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault(); // Space would otherwise scroll the page
+      handleFlip();
+    }
+  }, [handleFlip]);
+
   // ── Touch / swipe handlers ───────────────────────────────────────────────
 
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
@@ -221,11 +228,16 @@ export default function FlashCard({
       {/* ── Main card container ───────────────────────────────────────────── */}
       <div
         ref={cardRef}
-        className="relative z-10 w-[85%] max-w-[400px] cursor-pointer select-none"
+        className="relative z-10 w-[85%] max-w-[400px] cursor-pointer select-none rounded-card focus:outline-none focus-visible:ring-4 focus-visible:ring-action"
         style={{
           aspectRatio: '3/4',
           ...cardStyle,
         }}
+        role="button"
+        tabIndex={0}
+        aria-pressed={isFlipped}
+        aria-roledescription="flashcard"
+        onKeyDown={handleKeyDown}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}

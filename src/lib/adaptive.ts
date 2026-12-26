@@ -167,7 +167,10 @@ export async function getNextQuestionWithLadder(
 
   // Scoped selection for a single sub-topic key (empty key = whole pool). This is
   // the original `getNextQuestion` body verbatim — same queries, same order.
-  async function pickForSubtopic(key: string) {
+  // `allowRepeats` false: return null rather than serve a question already seen
+  // in the window (the whole-grade rotation first looks for a topic that still
+  // has unseen questions).
+  async function pickForSubtopic(key: string, allowRepeats: boolean = true) {
     // Which questions belong to this key. A question that names its own topic
     // (`nodeId`) is served only there: a "Fraction addition" question belongs to
     // Fractions, though its label also matches the key of Addition & Subtraction.
@@ -233,6 +236,7 @@ export async function getNextQuestionWithLadder(
     for (const a of sessionAttempts) seenBefore.add(a.questionId);
     let candidateIds = poolIds.filter((id) => !seenBefore.has(id));
     if (candidateIds.length === 0) {
+      if (!allowRepeats) return null;
       const inLesson = new Set<string>(clientExcludeIds);
       candidateIds = poolIds.filter((id) => !inLesson.has(id));
     }
@@ -331,6 +335,7 @@ export async function getNextQuestionWithLadder(
 
     // Absolute fallback: session exhausted — pick from full set but still
     // respect client-provided IDs (those are in-flight in the current lesson)
+    if (!allowRepeats) return null;
     const clientExclude = new Set(clientExcludeIds);
     const notInLesson   = allQuestions.filter((q) => !clientExclude.has(q.id));
     if (notInLesson.length > 0) return pickBest(notInLesson);
@@ -382,9 +387,17 @@ export async function getNextQuestionWithLadder(
         .sort((a, b) => a.n - b.n || a.r - b.r)
         .map((x) => x.k);
 
+      // First every topic that still has a question not seen in the window,
+      // least-served first; only when all are used up, a repeat (again
+      // least-served first). A used-up topic never repeats while another
+      // topic still has unseen questions.
+      for (const k of ordered) {
+        const q = await pickForSubtopic(k, false);
+        if (q) return { question: q, ladder: null }; // first sub-topic with an unseen question wins
+      }
       for (const k of ordered) {
         const q = await pickForSubtopic(k);
-        if (q) return { question: q, ladder: null }; // first non-exhausted sub-topic wins
+        if (q) return { question: q, ladder: null };
       }
       // Every sub-topic exhausted → fall through to whole-pool (original behavior).
     }

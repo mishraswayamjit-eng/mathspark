@@ -1,5 +1,5 @@
 // MathSpark Service Worker — v2
-// Handles offline caching for static assets and lesson API
+// Handles offline caching for static assets
 
 const CACHE_NAME = 'mathspark-v2';
 const STATIC_ASSETS = ['/manifest.json', '/icon'];
@@ -25,20 +25,6 @@ self.addEventListener('activate', (event) => {
 // Fetch strategy
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-
-  // Network-first + cache fallback for lesson API (5-min stale)
-  if (event.request.url.includes('/api/questions/lesson')) {
-    event.respondWith(
-      fetch(event.request)
-        .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          return res;
-        })
-        .catch(() => caches.match(event.request).then((r) => r ?? Response.error())),
-    );
-    return;
-  }
 
   // Network-first for everything else
   event.respondWith(

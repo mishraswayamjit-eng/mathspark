@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import * as fs from 'fs';
 import * as path from 'path';
+import { usageDayKey } from '@/lib/sharedUtils';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,11 +16,13 @@ function loadData() {
   return cached;
 }
 
+const DAY_MS = 86_400_000;
+
+/** Day of the year (1 January = 1) of today's India-time date, so the challenge changes at midnight in India. */
 function getDayOfYear(): number {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  const diff = now.getTime() - start.getTime();
-  return Math.floor(diff / (1000 * 60 * 60 * 24));
+  const indiaDate = usageDayKey(new Date()); // that date at 00:00 UTC
+  const start = Date.UTC(indiaDate.getUTCFullYear(), 0, 0);
+  return Math.round((indiaDate.getTime() - start) / DAY_MS);
 }
 
 // GET /api/daily-challenge-data?grade=6

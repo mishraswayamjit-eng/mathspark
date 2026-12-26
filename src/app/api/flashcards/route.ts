@@ -7,6 +7,8 @@ import {
 import { getTopicColor } from '@/data/topicColors';
 import { getStreakMultiplier, getMilestoneProgress, getAchievedMilestone } from '@/lib/flashcardXP';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
+import { computeStreak, istDayStart } from '@/lib/sharedUtils';
+import { MS_PER_DAY } from '@/lib/timeConstants';
 import { logError } from '@/lib/logger';
 
 export const dynamic = 'force-dynamic';
@@ -25,8 +27,8 @@ export async function GET(req: Request) {
     const gradeCardIds = gradeCards.map((c) => c.id);
 
     const now = new Date();
-    const todayStart = new Date(now);
-    todayStart.setHours(0, 0, 0, 0);
+    // "Today" is the child's day in India, not the server's.
+    const todayStart = istDayStart(now);
 
     // The three queries below need only the student id (and this grade's card
     // ids), not each other's results, so they run together.
@@ -44,10 +46,10 @@ export async function GET(req: Request) {
       }),
       // Recent flashcard sessions, for the study streak
       prisma.flashcardSession.findMany({
-        where: { studentId },
-        orderBy: { createdAt: 'desc' },
+        // A date window, not a row count: several sessions a day must not cut
+        // the streak short.
+        where: { studentId, createdAt: { gte: new Date(now.getTime() - 365 * MS_PER_DAY) } },
         select: { createdAt: true },
-        take: 60, // ~2 months of daily sessions max
       }),
       // New cards first seen today, for the daily cap
       prisma.flashcardProgress.count({
@@ -142,35 +144,9 @@ export async function GET(req: Request) {
     const totalMastered = progress.filter((p) => p.leitnerBox >= 4).length;
 
     // ── Flashcard study streak ─────────────────────────────────────────────
-    // Count consecutive days with at least 1 flashcard session (backwards from today)
-    let studyStreak = 0;
-    if (sessions.length > 0) {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      // Build set of unique session dates (YYYY-MM-DD)
-      const sessionDates = new Set(
-        sessions.map((s) => {
-          const d = new Date(s.createdAt);
-          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        }),
-      );
-
-      // Walk backwards from today
-      const checkDate = new Date(today);
-      for (let i = 0; i < 60; i++) {
-        const key = `${checkDate.getFullYear()}-${String(checkDate.getMonth() + 1).padStart(2, '0')}-${String(checkDate.getDate()).padStart(2, '0')}`;
-        if (sessionDates.has(key)) {
-          studyStreak++;
-        } else if (i === 0) {
-          // Today doesn't have a session — still check yesterday
-          // (streak only counts if they studied today or yesterday)
-        } else {
-          break;
-        }
-        checkDate.setDate(checkDate.getDate() - 1);
-      }
-    }
+    // Consecutive India-time days with at least 1 flashcard session, ending
+    // today (or yesterday, when today has none yet).
+    const studyStreak = computeStreak(sessions, false, now);
 
     // ── Daily new card cap info: newCardsToday, fetched above ───────────────
 

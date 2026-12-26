@@ -1,5 +1,7 @@
 'use client';
 
+import { usageDayKey } from '@/lib/sharedUtils';
+
 // ── Daily Challenge Selector ─────────────────────────────────────────────────
 // Picks today's challenge from data/daily-challenges.json based on day-of-year
 
@@ -86,7 +88,7 @@ export function getTodaysChallengeResult(): ChallengeResult | null {
     const raw = localStorage.getItem(LAST_CHALLENGE_KEY);
     if (!raw) return null;
     const result = JSON.parse(raw) as ChallengeResult;
-    const today = new Date().toISOString().slice(0, 10);
+    const today = usageDayKey().toISOString().slice(0, 10); // the India-time date
     if (result.date === today) return result;
     return null;
   } catch {

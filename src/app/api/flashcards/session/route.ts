@@ -1,15 +1,38 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { computeSessionXP, getAchievedMilestone, getMilestoneProgress } from '@/lib/flashcardXP';
+import { getAchievedMilestone, getMilestoneProgress } from '@/lib/flashcardXP';
+import { creditCappedXP, ensureCurrentWeekLeague } from '@/lib/leaderboard';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { validateBody, ValidationError } from '@/lib/validateBody';
+import { checkRateLimit } from '@/lib/rateLimit';
+import { computeStreak, istDayStart, usageDayKey } from '@/lib/sharedUtils';
+import { MS_PER_DAY } from '@/lib/timeConstants';
 import { logError } from '@/lib/logger';
 
 export const dynamic = 'force-dynamic';
 
+const MODES = ['classic', 'quiz', 'speed', 'match', 'warmup', 'voice'];
+
+/** Longest a session can sensibly last, in seconds (a stored figure only). */
+const MAX_DURATION_S = 6 * 60 * 60;
+
+/** A whole number from 0 to `max`, or null when `value` is not one. */
+function wholeNumber(value: number | undefined, max: number): number | null {
+  if (value === undefined) return 0;
+  if (typeof value !== 'number' || !isFinite(value) || value < 0 || value > max) return null;
+  return Math.round(value);
+}
+
 /**
  * POST /api/flashcards/session
- * Body: { mode, cardsReviewed, cardsCorrect, duration }
+ * Body: { mode, cardsReviewed, cardsCorrect?, duration? }
+ *
+ * Records a finished flashcard session. The counts are stored for the child's
+ * own statistics only: XP is never worked out from them (card XP is earned,
+ * and checked, card by card in /api/flashcards/progress). The one reward here
+ * is the study-streak milestone bonus, which the server works out from the
+ * sessions it has recorded, and pays at most once a day (on the day's first
+ * session), through the daily XP cap.
  */
 export async function POST(req: Request) {
   try {
@@ -18,110 +41,105 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const body = validateBody<{ mode?: string; cardsReviewed?: number; cardsCorrect?: number; duration?: number; bonusXP?: number }>(
-      await req.json(),
-      { mode: 'string?', cardsReviewed: 'number?', cardsCorrect: 'number?', duration: 'number?' },
-    );
-    const { mode, cardsReviewed, cardsCorrect, duration } = body;
-
-    if (!mode || cardsReviewed == null) {
-      return NextResponse.json(
-        { error: 'mode and cardsReviewed required' },
-        { status: 400 },
-      );
+    if (!checkRateLimit(`fc-session:${studentId}`, 10, 60_000)) {
+      return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
     }
-    if (typeof mode !== 'string' || mode.length > 30) {
+
+    let rawBody: unknown;
+    try {
+      rawBody = await req.json();
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+    }
+
+    const body = validateBody<{ mode: string; cardsReviewed: number; cardsCorrect?: number; duration?: number }>(
+      rawBody,
+      { mode: 'string', cardsReviewed: 'number', cardsCorrect: 'number?', duration: 'number?' },
+    );
+
+    if (MODES.indexOf(body.mode) === -1) {
       return NextResponse.json({ error: 'Invalid mode' }, { status: 400 });
     }
-    if (typeof cardsReviewed !== 'number' || cardsReviewed < 0 || cardsReviewed > 1000) {
+    const cardsReviewed = wholeNumber(body.cardsReviewed, 1000);
+    if (cardsReviewed === null || cardsReviewed < 1) {
       return NextResponse.json({ error: 'Invalid cardsReviewed' }, { status: 400 });
     }
+    const cardsCorrect = wholeNumber(body.cardsCorrect, cardsReviewed);
+    if (cardsCorrect === null) {
+      return NextResponse.json({ error: 'Invalid cardsCorrect' }, { status: 400 });
+    }
+    const duration = wholeNumber(body.duration, MAX_DURATION_S);
+    if (duration === null) {
+      return NextResponse.json({ error: 'Invalid duration' }, { status: 400 });
+    }
 
-    // ── Compute study streak for XP multiplier ───────────────────────────
-    const todayStart = new Date();
-    todayStart.setHours(0, 0, 0, 0);
+    const now = new Date();
+    const today = usageDayKey(now);
+    const todayStart = istDayStart(now);
 
-    // Single query: fetch all session dates in last 365 days
-    const cutoff = new Date(todayStart);
-    cutoff.setDate(cutoff.getDate() - 365);
+    // ── Study streak (India-time days), counting this session as today's ────
     const sessions = await prisma.flashcardSession.findMany({
-      where: { studentId, createdAt: { gte: cutoff } },
+      where:  { studentId, createdAt: { gte: new Date(now.getTime() - 365 * MS_PER_DAY) } },
       select: { createdAt: true },
-      orderBy: { createdAt: 'desc' },
     });
+    const dailyStreak = computeStreak(sessions.concat([{ createdAt: now }]), false, now);
+    const milestone = getAchievedMilestone(dailyStreak);
 
-    // Build set of unique date keys
-    const datesWithSessions = new Set(
-      sessions.map((s) => {
-        const d = new Date(s.createdAt);
-        return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-      }),
-    );
+    const membership = milestone
+      ? await ensureCurrentWeekLeague(studentId).catch((err) => {
+          logError('[flashcards/session] ensureCurrentWeekLeague failed:', err);
+          return null;
+        })
+      : null;
 
-    // Walk backwards from today counting consecutive days
-    let dailyStreak = 0;
-    const day = new Date(todayStart);
-    for (let i = 0; i < 365; i++) {
-      const key = `${day.getFullYear()}-${day.getMonth()}-${day.getDate()}`;
-      // For today (i=0), count this session as contributing
-      if (datesWithSessions.has(key) || i === 0) {
-        dailyStreak++;
-        day.setDate(day.getDate() - 1);
-      } else {
-        break;
-      }
-    }
-
-    // ── Compute session XP ───────────────────────────────────────────────
-    const bonusXP = body.bonusXP ?? 0; // accumulated per-card bonuses from level-ups
-    const { totalXP, baseXP, streakMultiplier, streakBonus } = computeSessionXP(
-      cardsCorrect ?? 0,
-      cardsReviewed,
-      dailyStreak,
-      bonusXP,
-    );
-
-    // Check streak milestone
-    const achievedMilestone = getAchievedMilestone(dailyStreak);
-    const milestoneXP = achievedMilestone?.xpBonus ?? 0;
-    const finalXP = totalXP + milestoneXP;
-
-    const session = await prisma.flashcardSession.create({
-      data: {
-        studentId,
-        mode,
-        cardsReviewed,
-        cardsCorrect: cardsCorrect ?? 0,
-        duration: duration ?? 0,
-        xpEarned: finalXP,
-      },
-    });
-
-    // ── Update student's lifetime XP ─────────────────────────────────────
-    try {
-      await prisma.student.update({
-        where: { id: studentId },
-        data: { totalLifetimeXP: { increment: finalXP } },
+    const { session, milestoneXP, milestoneToday } = await prisma.$transaction(async (tx) => {
+      // Lock this child's daily-log row, so two sessions saved at once are
+      // handled one after the other and only the first can be the day's first.
+      await tx.usageLog.upsert({
+        where:  { studentId_date: { studentId, date: today } },
+        update: { xpEarned: { increment: 0 } },
+        create: { studentId, date: today },
       });
-    } catch (err) {
-      logError('[flashcards/session] XP update failed:', err);
-    }
+
+      // The milestone is reached on the day's first session; later sessions
+      // the same day have the same streak and are not paid again.
+      const earlierToday = await tx.flashcardSession.count({
+        where: { studentId, createdAt: { gte: todayStart } },
+      });
+      const isFirstToday = earlierToday === 0;
+      const reached = isFirstToday && milestone !== null;
+
+      const credited = reached && milestone
+        ? await creditCappedXP(tx, studentId, membership ? membership.id : null, milestone.xpBonus, today)
+        : 0;
+
+      const created = await tx.flashcardSession.create({
+        data: {
+          studentId,
+          mode: body.mode,
+          cardsReviewed,
+          cardsCorrect,
+          duration,
+          xpEarned: credited,
+        },
+      });
+
+      return { session: created, milestoneXP: credited, milestoneToday: reached };
+    });
 
     const milestoneProgress = getMilestoneProgress(dailyStreak);
 
     return NextResponse.json({
       ok: true,
       sessionId: session.id,
+      // Only the milestone bonus is paid here; card XP was paid card by card.
       xp: {
-        total: finalXP,
-        base: baseXP,
-        streakMultiplier,
-        streakBonus,
+        total: milestoneXP,
         milestoneBonus: milestoneXP,
       },
       streak: {
         days: dailyStreak,
-        achievedMilestone: achievedMilestone ?? null,
+        achievedMilestone: milestoneToday ? milestone : null,
         nextMilestone: milestoneProgress.milestone,
         progress: milestoneProgress.progress,
       },

@@ -13,6 +13,18 @@ import { isQuestionInOpenTest } from '@/lib/openTest';
 /** XP for a right answer on a question already tried earlier the same day. */
 const REVIEW_XP = 10;
 
+/** How old a replayed answer's own time may be and still be used. */
+const REPLAY_WINDOW_MS = 24 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** A replayed answer's own time, when it is in the last 24 hours and not in the future; else null. */
+function replayTime(answeredAt: string | undefined): Date | null {
+  if (typeof answeredAt !== 'string' || answeredAt.length > 40) return null;
+  const t = new Date(answeredAt).getTime();
+  const nowMs = Date.now();
+  return isFinite(t) && t <= nowMs && t >= nowMs - REPLAY_WINDOW_MS ? new Date(t) : null;
+}
+
 // POST /api/attempts
 // body: { questionId, topicId, selected, isCorrect, hintUsed?, timeTakenMs?, isBonusQuestion? }
 export async function POST(req: Request) {
@@ -38,12 +50,12 @@ export async function POST(req: Request) {
       questionId: string; topicId: string; selected: string; isCorrect: boolean;
       hintUsed?: number; timeTakenMs?: number; misconceptionType?: string;
       isBonusQuestion?: boolean; parentQuestionId?: string;
-      interactiveAnswer?: string;
+      interactiveAnswer?: string; answeredAt?: string;
     }>(rawBody, {
       questionId: 'string', topicId: 'string', selected: 'string', isCorrect: 'boolean',
       hintUsed: 'number?', timeTakenMs: 'number?', misconceptionType: 'string?',
       isBonusQuestion: 'boolean?', parentQuestionId: 'string?',
-      interactiveAnswer: 'string?',
+      interactiveAnswer: 'string?', answeredAt: 'string?',
     });
 
     const {
@@ -116,8 +128,12 @@ export async function POST(req: Request) {
       return null;
     });
 
-    // The start of today in India, for the "second try today" rule below.
-    const indiaDayStart = istDayStart(new Date());
+    // An answer given offline and sent later carries the time it was given
+    // (`answeredAt`). It is used, for the anti-tap gap and the India day, only
+    // when it lies in the last 24 hours and not in the future; inside the
+    // transaction it must also come after the child's previous answer.
+    // Otherwise the server's own clock is used, as for every live answer.
+    const replayAt = replayTime(body.answeredAt);
 
     // ── Atomic core: create attempt + count daily usage + cap XP + league/lifetime XP ─
     const { attempt, xpAwarded } = await prisma.$transaction(async (tx) => {
@@ -125,43 +141,63 @@ export async function POST(req: Request) {
       const student = await tx.student.findUnique({ where: { id: studentId }, select: { id: true } });
       if (!student) throw new Error('Student not found');
 
-      const created = await tx.attempt.create({
-        data: {
-          studentId, questionId, selected, isCorrect: serverIsCorrect,
-          hintUsed, timeTakenMs, misconceptionType,
-          isBonusQuestion, parentQuestionId,
-        },
-      });
-
+      // Lock this student's daily-log row for today first (a replayed answer
+      // is counted on its own day below instead): from here on the student's
+      // attempts and flashcard XP are handled one at a time. A second request
+      // that arrived together with this one waits here until this one is
+      // committed, and then sees this attempt in the reads below.
       await tx.usageLog.upsert({
         where:  { studentId_date: { studentId, date: today } },
-        update: { questionsAttempted: { increment: 1 } },
-        create: { studentId, date: today, questionsAttempted: 1 },
+        update: { questionsAttempted: { increment: replayAt ? 0 : 1 } },
+        create: { studentId, date: today, questionsAttempted: replayAt ? 0 : 1 },
       });
-
-      // The upsert above locks this student's row for today, so from here on
-      // the student's attempts are handled one at a time: a second request that
-      // arrived together with this one waits there until this one is committed,
-      // and then sees this attempt in the two reads below. Read before that
-      // point, two simultaneous requests could each miss the other.
 
       // Server-authoritative anti-tap timer: time since the student's PREVIOUS
       // recorded attempt, not the client-supplied `timeTakenMs` (which a script
       // can forge to dodge the 3s XP gate). First-ever attempt → undefined →
       // full credit. The client value is still stored on the row for analytics.
       const previous = await tx.attempt.findFirst({
-        where:   { studentId, id: { not: created.id } },
+        where:   { studentId },
         orderBy: { createdAt: 'desc' },
         select:  { createdAt: true },
       });
+
+      // A replayed answer keeps its own time only when it comes after the
+      // previous answer; otherwise it is stamped now (and its gap is tiny).
+      const answeredAt =
+        replayAt && (!previous || replayAt.getTime() > previous.createdAt.getTime()) ? replayAt : null;
+
+      const created = await tx.attempt.create({
+        data: {
+          studentId, questionId, selected, isCorrect: serverIsCorrect,
+          hintUsed, timeTakenMs, misconceptionType,
+          isBonusQuestion, parentQuestionId,
+          ...(answeredAt ? { createdAt: answeredAt } : {}),
+        },
+      });
+
+      // The India-time day the answer was given on: today for a live answer.
+      const answerDay = usageDayKey(created.createdAt);
+      if (replayAt) {
+        await tx.usageLog.upsert({
+          where:  { studentId_date: { studentId, date: answerDay } },
+          update: { questionsAttempted: { increment: 1 } },
+          create: { studentId, date: answerDay, questionsAttempted: 1 },
+        });
+      }
+
       const serverElapsedMs = previous ? created.createdAt.getTime() - previous.createdAt.getTime() : undefined;
 
       // A second try at the same question on the same India-time day (the review
       // round, "review mistakes") comes after the correct answer has been shown,
       // so it earns the review amount, not the full amount. Worked out from the
       // recorded attempts: the client is not asked.
+      const answerDayStart = istDayStart(created.createdAt);
       const sameQuestionToday = await tx.attempt.count({
-        where: { studentId, questionId, createdAt: { gte: indiaDayStart } },
+        where: {
+          studentId, questionId,
+          createdAt: { gte: answerDayStart, lt: new Date(answerDayStart.getTime() + DAY_MS) },
+        },
       });
       const isRepeatToday = sameQuestionToday > 1;
 
@@ -172,7 +208,7 @@ export async function POST(req: Request) {
 
       if (rawXP > 0) {
         const todayLog = await tx.usageLog.findUnique({
-          where:  { studentId_date: { studentId, date: today } },
+          where:  { studentId_date: { studentId, date: answerDay } },
           select: { xpEarned: true },
         });
         const xpToday  = todayLog?.xpEarned ?? 0;
@@ -180,7 +216,7 @@ export async function POST(req: Request) {
 
         if (xpActual > 0) {
           await tx.usageLog.update({
-            where: { studentId_date: { studentId, date: today } },
+            where: { studentId_date: { studentId, date: answerDay } },
             data:  { xpEarned: { increment: xpActual } },
           });
           // League weeklyXP + student totalLifetimeXP increment in the same tx so

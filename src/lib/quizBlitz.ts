@@ -1,7 +1,3 @@
-import {
-  getFlashcardsForGrade,
-} from '@/data/flashcardData';
-import { shuffle } from '@/lib/shuffle';
 import type { FlashCard } from '@/types';
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -22,96 +18,31 @@ export interface QuizQuestion {
   timeLimitMs: number;
 }
 
-// ── MCQ Generation ───────────────────────────────────────────────────────────
-
-/**
- * Generate 4 MCQ options for a flashcard.
- * Correct answer = card's back text.
- * 3 distractors from same-topic or same-grade cards (distinct back text).
- */
-export function generateMCQOptions(
-  correctCard: FlashCard,
-  grade: number,
-  usedDistractorIds: Set<string>,
-  allGradeCards?: FlashCard[],
-): QuizOption[] {
-  const correctText = correctCard.back.trim();
-  const gradePool = allGradeCards ?? getFlashcardsForGrade(grade);
-
-  // Collect distractor candidates (prioritize same topic, same grade)
-  const sameTopic = gradePool.filter(
-    (c) => c.topicId === correctCard.topicId && c.id !== correctCard.id && c.back.trim() !== correctText,
-  );
-  const sameGrade = gradePool.filter(
-    (c) =>
-      c.id !== correctCard.id &&
-      c.back.trim() !== correctText &&
-      c.topicId !== correctCard.topicId,
-  );
-
-  // Priority: same topic first, then same grade, avoid already-used
-  const pool = [
-    ...shuffle(sameTopic.filter((c) => !usedDistractorIds.has(c.id))),
-    ...shuffle(sameGrade.filter((c) => !usedDistractorIds.has(c.id))),
-    ...shuffle(sameTopic), // fallback: reuse if needed
-    ...shuffle(sameGrade),
-  ];
-
-  // Pick 3 unique distractors (unique by back text)
-  const distractors: FlashCard[] = [];
-  const usedTexts = new Set([correctText.toLowerCase()]);
-
-  for (const card of pool) {
-    if (distractors.length >= 3) break;
-    const text = card.back.trim().toLowerCase();
-    if (!usedTexts.has(text)) {
-      usedTexts.add(text);
-      distractors.push(card);
-      usedDistractorIds.add(card.id);
-    }
-  }
-
-  // Build options array
-  const labels = ['A', 'B', 'C', 'D'];
-  const rawOptions = [
-    { text: correctCard.back, isCorrect: true },
-    ...distractors.map((d) => ({ text: d.back, isCorrect: false })),
-  ];
-
-  // Pad if we couldn't find enough distractors
-  while (rawOptions.length < 4) {
-    rawOptions.push({ text: '—', isCorrect: false });
-  }
-
-  // Shuffle and assign labels
-  const shuffled = shuffle(rawOptions);
-  return shuffled.map((opt, i) => ({
-    id: labels[i],
-    text: opt.text,
-    isCorrect: opt.isCorrect,
-  }));
+/** A deck card with its four answer choices, as /api/flashcards/deck?options=1 sends it. */
+export interface FlashCardWithOptions extends FlashCard {
+  options?: QuizOption[];
 }
 
-/**
- * Generate a full set of QuizQuestions from a deck of flashcards.
- */
-export function generateQuizQuestions(
-  cards: FlashCard[],
-  grade: number,
-): QuizQuestion[] {
-  const usedDistractors = new Set<string>();
-  // Precompute grade-level pool ONCE instead of per-card
-  const gradeCards = getFlashcardsForGrade(grade);
+// ── Questions ────────────────────────────────────────────────────────────────
 
-  return cards.map((card) => ({
-    cardId: card.id,
-    cardFront: card.front,
-    cardFormula: card.formula,
-    topicName: card.topicName,
-    difficulty: card.difficulty,
-    options: generateMCQOptions(card, grade, usedDistractors, gradeCards),
-    timeLimitMs: 12000, // 12 seconds per question
-  }));
+/**
+ * Turn a deck (fetched with `options=1`, so the server has already built each
+ * card's four choices) into quiz questions. This module no longer reads the
+ * card bank, so it adds nothing big to the page that uses it. A card that came
+ * without choices (should not happen) is left out rather than shown broken.
+ */
+export function generateQuizQuestions(cards: FlashCardWithOptions[]): QuizQuestion[] {
+  return cards
+    .filter((card) => Array.isArray(card.options) && card.options.length > 0)
+    .map((card) => ({
+      cardId: card.id,
+      cardFront: card.front,
+      cardFormula: card.formula,
+      topicName: card.topicName,
+      difficulty: card.difficulty,
+      options: card.options as QuizOption[],
+      timeLimitMs: 12000, // 12 seconds per question
+    }));
 }
 
 // ── Scoring ──────────────────────────────────────────────────────────────────
