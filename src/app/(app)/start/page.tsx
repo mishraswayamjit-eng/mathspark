@@ -2,7 +2,7 @@
 
 import { MS_PER_DAY } from '@/lib/timeConstants';
 import { logError } from '@/lib/logger';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import QuestionCard from '@/components/QuestionCard';
 import ProgressBar from '@/components/ProgressBar';
@@ -230,6 +230,10 @@ export default function StartPage() {
   const countUp      = useCountUp(totalCorrect, step === 'results');
   const xpCountUp    = useCountUp(50, step === 'results');
 
+  // The server's signed list of the questions it has served this visitor; the
+  // grader only checks a question on that list.
+  const diagnosticTokenRef = useRef<string>('');
+
   // ── Fetch one diagnostic question (public, no auth) ───────────────────────
   const fetchQuestion = useCallback(async (topicId: string, diff: Diff, seen: string[]) => {
     setLoading(true);
@@ -241,9 +245,13 @@ export default function StartPage() {
         difficulty: diff,
         exclude: seen.join(','),
       });
-      const res = await fetch(`/api/diagnostic?${params}`);
+      if (diagnosticTokenRef.current) params.set('token', diagnosticTokenRef.current);
+      const res = await fetch(`/api/diagnostic?${params}`, { cache: 'no-store' });
       if (!res.ok) { setQuestion(null); return; }
-      setQuestion(await res.json());
+      const data: Question & { diagnosticToken?: string } = await res.json();
+      if (typeof data.diagnosticToken === 'string') diagnosticTokenRef.current = data.diagnosticToken;
+      const { diagnosticToken: _token, ...served } = data;
+      setQuestion(served);
     } finally {
       setLoading(false);
     }
@@ -255,6 +263,7 @@ export default function StartPage() {
     const plan = getDiagnosticPlan(selectedGrade);
     setActivePlan(plan);
     setStep('quiz');
+    diagnosticTokenRef.current = '';
     await fetchQuestion(plan[0].topicId, 'Medium', []);
   }
 
@@ -269,7 +278,7 @@ export default function StartPage() {
       const res = await fetch('/api/diagnostic/check', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ questionId: question.id, selected: key }),
+        body: JSON.stringify({ questionId: question.id, selected: key, token: diagnosticTokenRef.current }),
       });
       if (res.ok) {
         const data = await res.json();
@@ -278,7 +287,7 @@ export default function StartPage() {
         setQuestion((prev) => prev ? { ...prev, correctAnswer: data.correctAnswer } : null);
       }
     } catch {
-      // Fallback: treat as incorrect on network error
+      // No connection: count it as not yet known
     }
 
     setAnswered(true);
