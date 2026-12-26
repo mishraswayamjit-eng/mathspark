@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AvatarLink from '@/components/shell/AvatarLink';
 import { useStudent } from '@/components/shell/StudentProvider';
+import { resolveStudentId } from '@/components/shell/restoreStudentId';
 import TopicList from '@/components/topics/TopicList';
 import TopicLinkRow from '@/components/topics/TopicLinkRow';
 import { useTopicProgress } from '@/components/topics/useTopicProgress';
@@ -43,8 +44,18 @@ export default function LearnIndexPage() {
   const progress = useTopicProgress();
 
   useEffect(() => {
-    if (!localStorage.getItem('mathspark_student_id')) { router.replace('/start'); return; }
-    setStoredGrade(validGrade(Number(localStorage.getItem('mathspark_student_grade'))));
+    let cancelled = false;
+    // An empty localStorage (iOS clears it) is not "signed out": ask the
+    // session first (this also writes the child back), and only send a truly
+    // signed-out visitor to /start. When the server cannot be asked, stay.
+    resolveStudentId(student).then((who) => {
+      if (cancelled) return;
+      if (who.status === 'signed-out') { router.replace('/start'); return; }
+      try {
+        setStoredGrade(validGrade(Number(localStorage.getItem('mathspark_student_grade'))));
+      } catch { /* storage unavailable */ }
+    });
+    return () => { cancelled = true; };
   }, []);  // eslint-disable-line react-hooks/exhaustive-deps
 
   const grade = validGrade(student ? student.grade : null) || storedGrade;

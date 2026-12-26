@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Sparky from '@/components/Sparky';
 import AvatarLink from '@/components/shell/AvatarLink';
+import { useStudent } from '@/components/shell/StudentProvider';
+import { resolveStudentId } from '@/components/shell/restoreStudentId';
 import type { DashboardData } from '@/types';
 import { logError } from '@/lib/logger';
 
@@ -96,46 +98,60 @@ interface MistakePattern {
 
 export default function ProgressPage() {
   const router = useRouter();
+  const { student: shellStudent } = useStudent();
   const [data, setData] = useState<ProgressData | null>(null);
   const [mistakes, setMistakes] = useState<MistakePattern[]>([]);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState(false);
 
   useEffect(() => {
-    const studentId = localStorage.getItem('mathspark_student_id');
-    if (!studentId) { router.replace('/start'); return; }
+    let cancelled = false;
+    // An empty localStorage (iOS clears it) is not "signed out": ask the
+    // session first, and only send a truly signed-out visitor to /start.
+    resolveStudentId(shellStudent).then((who) => {
+      if (cancelled) return;
+      if (who.status === 'signed-out') { router.replace('/start'); return; }
+      if (who.status === 'unknown') { setFetchError(true); setLoading(false); return; }
+      loadProgress();
+    });
 
-    // The sign-in has run out (or the account is gone). That is not a connection
-    // problem: send the child to log in again, and keep the loading screen up
-    // meanwhile instead of telling them to check their connection.
-    let signedOut = false;
+    function loadProgress(): void {
+      // The sign-in has run out (or the account is gone). That is not a connection
+      // problem: send the child to log in again, and keep the loading screen up
+      // meanwhile instead of telling them to check their connection.
+      let signedOut = false;
 
-    Promise.all([
-      fetch('/api/dashboard').then((r) => {
-        if (r.status === 401 || r.status === 404) {
-          signedOut = true;
-          throw new Error('Signed out');
-        }
-        if (!r.ok) throw new Error('Dashboard fetch failed');
-        return r.json();
-      }),
-      fetch('/api/mistake-patterns').then((r) => r.ok ? r.json() : { patterns: [] }).catch((err) => { logError('[progress] fetch mistake-patterns', err); return { patterns: [] }; }),
-    ])
-      .then(([dashData, mistakeData]) => {
-        setData(dashData);
-        setMistakes(mistakeData.patterns ?? []);
-        setLoading(false);
-      })
-      .catch((err) => {
-        if (signedOut) {
-          clearChildFromDevice();
-          router.replace('/student/login');
-          return;
-        }
-        logError('[fetch]', err);
-        setFetchError(true);
-        setLoading(false);
-      });
+      Promise.all([
+        fetch('/api/dashboard', { cache: 'no-store' }).then((r) => {
+          if (r.status === 401 || r.status === 404) {
+            signedOut = true;
+            throw new Error('Signed out');
+          }
+          if (!r.ok) throw new Error('Dashboard fetch failed');
+          return r.json();
+        }),
+        fetch('/api/mistake-patterns').then((r) => r.ok ? r.json() : { patterns: [] }).catch((err) => { logError('[progress] fetch mistake-patterns', err); return { patterns: [] }; }),
+      ])
+        .then(([dashData, mistakeData]) => {
+          if (cancelled) return;
+          setData(dashData);
+          setMistakes(mistakeData.patterns ?? []);
+          setLoading(false);
+        })
+        .catch((err) => {
+          if (cancelled) return;
+          if (signedOut) {
+            clearChildFromDevice();
+            router.replace('/student/login');
+            return;
+          }
+          logError('[fetch]', err);
+          setFetchError(true);
+          setLoading(false);
+        });
+    }
+
+    return () => { cancelled = true; };
   }, []);  // eslint-disable-line react-hooks/exhaustive-deps
 
   const topics = data?.topics ?? [];
@@ -258,7 +274,7 @@ export default function ProgressPage() {
       <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-4 pb-24">
         <p className="text-ink font-extrabold text-lg">Oops! Sparky tripped over a number</p>
         <p className="text-ink-muted text-sm">Could not load progress data. Check your connection.</p>
-        <button onClick={() => window.location.reload()} className="bg-action text-white border-2 border-ink shadow-hard-sm font-extrabold px-6 py-2.5 rounded-control text-sm active:scale-95 transition-transform">
+        <button onClick={() => window.location.reload()} className="min-h-[48px] bg-action text-white border-2 border-ink shadow-hard-sm font-extrabold px-6 py-2.5 rounded-control text-sm active:scale-95 transition-transform">
           Retry
         </button>
       </div>

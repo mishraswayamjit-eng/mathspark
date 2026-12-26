@@ -14,6 +14,7 @@ import TopicList, { getListedTopics } from '@/components/topics/TopicList';
 import { progressByTopicId } from '@/components/topics/useTopicProgress';
 import ChaptersSkeleton from './ChaptersSkeleton';
 import { useStudent } from '@/components/shell/StudentProvider';
+import { resolveStudentId } from '@/components/shell/restoreStudentId';
 
 // ── Topic metadata ─────────────────────────────────────────────────────────────
 
@@ -42,6 +43,20 @@ function getHearts(): number {
   return parseInt(localStorage.getItem('mathspark_hearts') ?? '5', 10);
 }
 
+/** Sign-in is gone: forget this device's child (same keys as the Progress page). */
+function clearChildFromDevice(): void {
+  try {
+    Object.keys(localStorage)
+      .filter((k) =>
+        k === 'mathspark_student_id' || k === 'mathspark_student_name' ||
+        k === 'mathspark_student_grade' || k === 'mathspark_subscription_tier' ||
+        k.indexOf('mathspark_dashboard_') === 0)
+      .forEach((k) => localStorage.removeItem(k));
+  } catch {
+    // Storage blocked: nothing to forget.
+  }
+}
+
 // ── Loading skeleton ───────────────────────────────────────────────────────────
 
 // Lives in ./ChaptersSkeleton.tsx so loading.tsx shows the very same placeholder.
@@ -65,66 +80,101 @@ export default function ChaptersPage() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [lockedGradeTarget, setLockedGradeTarget] = useState<number | null>(null);
   const gradeTabsRef = useRef<HTMLDivElement>(null);
+  // The grade last taken from the dashboard, and whether the child has put a
+  // nudge away (see applyDashboard below).
+  const syncedGradeRef = useRef<number | null>(null);
+  const nudgeDismissedRef = useRef(false);
 
   useEffect(() => {
-    const id = localStorage.getItem('mathspark_student_id');
-    if (!id) { router.replace('/start'); return; }
+    let cancelled = false;
     setHearts(getHearts());
 
-    const CACHE_KEY = `mathspark_dashboard_${id}`;
-    const CACHE_TTL = 5 * 60 * 1000;
-
-    // Check cache first
-    try {
-      const cached = localStorage.getItem(CACHE_KEY);
-      if (cached) {
-        const { data: cachedData, ts } = JSON.parse(cached) as { data: DashboardData; ts: number };
-        if (Date.now() - ts < CACHE_TTL) {
-          setData(cachedData);
-          setLoading(false);
-          const serverGrade = cachedData.student.grade;
-          if (serverGrade >= 2 && serverGrade <= 9) {
-            setSelectedGrade(serverGrade);
-            localStorage.setItem('mathspark_student_grade', String(serverGrade));
-          }
-          localStorage.setItem('mathspark_subscription_tier', String(cachedData.subscriptionTier ?? 0));
-          const n = computeNudge({
-            streakDays:     cachedData.stats.streakDays,
-            topicsMastered: cachedData.stats.topicsMastered,
-            topics:         cachedData.topics,
-          });
-          if (n) setNudge(n);
-          return;
-        }
-      }
-    } catch { /* ignore parse errors */ }
-
-    // Cache miss — fetch from API
-    fetch('/api/dashboard')
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
-      .then((d: DashboardData) => {
-        setData(d);
-        setLoading(false);
-        // Store in cache
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ data: d, ts: Date.now() }));
-        } catch { /* ignore storage errors */ }
-        // Sync grade from server (source of truth)
-        const serverGrade = d.student.grade;
-        if (serverGrade >= 2 && serverGrade <= 9) {
+    // Show the dashboard (from this device's copy or the server).
+    // `fresh` is true for the server's answer, which may replace the copy.
+    function applyDashboard(d: DashboardData, fresh: boolean): void {
+      setData(d);
+      setLoading(false);
+      // Sync grade from server (source of truth). The same grade arriving a
+      // second time (copy, then server) must not move a tab the child has
+      // already switched to; only a different grade does.
+      const serverGrade = d.student.grade;
+      if (serverGrade >= 2 && serverGrade <= 9) {
+        if (syncedGradeRef.current !== serverGrade) {
           setSelectedGrade(serverGrade);
-          localStorage.setItem('mathspark_student_grade', String(serverGrade));
+          syncedGradeRef.current = serverGrade;
         }
-        // Cache subscription tier
-        localStorage.setItem('mathspark_subscription_tier', String(d.subscriptionTier ?? 0));
-        const n = computeNudge({
-          streakDays:     d.stats.streakDays,
-          topicsMastered: d.stats.topicsMastered,
-          topics:         d.topics,
+        try { localStorage.setItem('mathspark_student_grade', String(serverGrade)); } catch { /* storage unavailable */ }
+      }
+      try { localStorage.setItem('mathspark_subscription_tier', String(d.subscriptionTier ?? 0)); } catch { /* storage unavailable */ }
+      // A nudge the child has put away stays away when the fresh answer lands.
+      if (fresh && nudgeDismissedRef.current) return;
+      const n = computeNudge({
+        streakDays:     d.stats.streakDays,
+        topicsMastered: d.stats.topicsMastered,
+        topics:         d.topics,
+      });
+      if (n || fresh) setNudge(n);
+    }
+
+    // An empty localStorage (iOS clears it) is not "signed out": ask the
+    // session first, and only send a truly signed-out visitor to /start.
+    resolveStudentId(shellStudent).then((who) => {
+      if (cancelled) return;
+      if (who.status === 'signed-out') { router.replace('/start'); return; }
+      if (who.status === 'unknown') { setFetchError(true); setLoading(false); return; }
+
+      const CACHE_KEY = `mathspark_dashboard_${who.id}`;
+      const CACHE_TTL = 5 * 60 * 1000;
+
+      // This device's copy shows at once, but it is never the last word: the
+      // server is always asked as well, so mastery colours are up to date
+      // straight after a practice session (the copy is not cleared then).
+      let showedCopy = false;
+      try {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+          const { data: cachedData, ts } = JSON.parse(cached) as { data: DashboardData; ts: number };
+          const usable = !!cachedData && !!cachedData.student && !!cachedData.stats && Array.isArray(cachedData.topics);
+          if (usable && Date.now() - ts < CACHE_TTL) {
+            applyDashboard(cachedData, false);
+            showedCopy = true;
+          }
+        }
+      } catch { /* unreadable copy: wait for the server */ }
+
+      // The sign-in has run out (or the account is gone): not a connection problem.
+      let signedOut = false;
+      fetch('/api/dashboard', { cache: 'no-store' })
+        .then((r) => {
+          if (r.status === 401 || r.status === 404) {
+            signedOut = true;
+            throw new Error('Signed out');
+          }
+          if (!r.ok) throw new Error('Fetch failed');
+          return r.json();
+        })
+        .then((d: DashboardData) => {
+          if (cancelled) return;
+          applyDashboard(d, true);
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ data: d, ts: Date.now() }));
+          } catch { /* ignore storage errors */ }
+        })
+        .catch((err) => {
+          if (cancelled) return;
+          if (signedOut) {
+            // Send the child to log in again; Retry here would only loop.
+            clearChildFromDevice();
+            router.replace('/student/login');
+            return;
+          }
+          logError('[chapters] fetch topics', err);
+          // With the copy on screen, a failed refresh changes nothing.
+          if (!showedCopy) { setFetchError(true); setLoading(false); }
         });
-        if (n) setNudge(n);
-      })
-      .catch((err) => { logError('[chapters] fetch topics', err); setFetchError(true); setLoading(false); });
+    });
+
+    return () => { cancelled = true; };
   }, []);  // eslint-disable-line react-hooks/exhaustive-deps
 
   const studentGrade     = data?.student.grade ?? 4;
@@ -225,12 +275,12 @@ export default function ChaptersPage() {
           {/* Streak */}
           <div className="flex items-center gap-1 bg-white/15 rounded-full px-2.5 py-1">
             <span className="text-sm" aria-hidden="true">🔥</span>
-            <span className="text-white text-xs font-extrabold">{streakDays}</span>
+            <span className="text-white text-xs font-extrabold">{streakDays}<span className="sr-only"> day streak</span></span>
           </div>
           {/* XP */}
           <div className="flex items-center gap-1 bg-white/15 rounded-full px-2.5 py-1">
             <span className="text-sm" aria-hidden="true">💎</span>
-            <span className="text-white text-xs font-extrabold">{xp}</span>
+            <span className="text-white text-xs font-extrabold">{xp}<span className="sr-only"> XP</span></span>
           </div>
           {/* Hearts */}
           <div className="flex items-center gap-0.5">
@@ -244,7 +294,7 @@ export default function ChaptersPage() {
             ))}
           </div>
           {/* Avatar */}
-          <div className="w-8 h-8 rounded-full bg-star flex items-center justify-center font-extrabold text-sm text-ink border-2 border-white">
+          <div className="w-8 h-8 rounded-full bg-star flex items-center justify-center font-extrabold text-sm text-ink border-2 border-white" aria-hidden="true">
             {studentName ? studentName[0].toUpperCase() : '?'}
           </div>
         </div>
@@ -261,6 +311,7 @@ export default function ChaptersPage() {
               );
               if (topic) markMasteryShown(topic.id);
             }
+            nudgeDismissedRef.current = true;
             setNudge(null);
           }}
         />
@@ -273,7 +324,7 @@ export default function ChaptersPage() {
         </h1>
         <p className="text-sm text-ink-muted font-semibold mt-0.5">
           {goalMet
-            ? `Daily goal met! 🎯 ${todayCorrect} correct today`
+            ? <>Daily goal met! <span aria-hidden="true">🎯</span> {todayCorrect} correct today</>
             : `${todayCorrect} / ${DAILY_GOAL} questions correct today`}
         </p>
       </div>
@@ -310,10 +361,11 @@ export default function ChaptersPage() {
               <span aria-hidden="true">{GRADE_EMOJI[g]}</span>
               <span>Gr {g}</span>
               {isEnrolled && !isSelected && (
-                <span className="w-1.5 h-1.5 rounded-full bg-action" />
+                <span className="w-1.5 h-1.5 rounded-full bg-action" aria-hidden="true" />
               )}
-              {access.sample && <span className="text-xs">🔓</span>}
-              {access.locked && <span className="text-xs">🔒</span>}
+              {isEnrolled && <span className="sr-only"> (your grade)</span>}
+              {access.sample && <><span className="text-xs" aria-hidden="true">🔓</span><span className="sr-only"> (sample questions)</span></>}
+              {access.locked && <><span className="text-xs" aria-hidden="true">🔒</span><span className="sr-only"> (locked)</span></>}
             </button>
           );
         })}
@@ -401,7 +453,7 @@ export default function ChaptersPage() {
             <p className="text-ink font-extrabold text-sm leading-tight">IPM Mock Test</p>
             <p className="text-ink-muted text-xs">Timed · No hints · Full paper simulation</p>
           </div>
-          <span className="text-ink-muted text-sm">→</span>
+          <span className="text-ink-muted text-sm" aria-hidden="true">→</span>
         </button>
       </div>
 
@@ -454,7 +506,7 @@ export default function ChaptersPage() {
                       <button
                         key={g}
                         onClick={() => { setSelectedGrade(g); }}
-                        className="bg-white border-2 border-line rounded-control p-3 flex items-center gap-2 active:scale-[0.97] transition-transform text-left min-h-0"
+                        className="bg-white border-2 border-line rounded-control p-3 flex items-center gap-2 active:scale-[0.97] transition-transform text-left min-h-[48px]"
                       >
                         <span className="text-xl" aria-hidden="true">{GRADE_EMOJI[g]}</span>
                         <div className="flex-1 min-w-0">
@@ -476,21 +528,26 @@ export default function ChaptersPage() {
       {/* ── Upgrade modal for locked grades ────────────────────────────── */}
       {showUpgradeModal && lockedGradeTarget && (
         <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 p-4">
-          <div className="bg-white rounded-card border-2 border-ink p-6 w-full max-w-sm shadow-hard-lg space-y-4 animate-slide-up">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="chapters-locked-title"
+            className="bg-white rounded-card border-2 border-ink p-6 w-full max-w-sm shadow-hard-lg space-y-4 animate-slide-up"
+          >
             <div className="text-center">
               <span className="text-5xl" aria-hidden="true">🔒</span>
-              <h3 className="text-heading text-ink mt-2">
+              <h3 id="chapters-locked-title" className="text-heading text-ink mt-2">
                 Grade {lockedGradeTarget} is locked
               </h3>
               <p className="text-ink-muted text-sm mt-1">
-                Upgrade your plan to access Grade {lockedGradeTarget} {GRADE_EMOJI[lockedGradeTarget]} questions
+                Upgrade your plan to access Grade {lockedGradeTarget} <span aria-hidden="true">{GRADE_EMOJI[lockedGradeTarget]}</span> questions
               </p>
             </div>
             <button
               onClick={() => { setShowUpgradeModal(false); router.push('/pricing'); }}
               className="w-full min-h-[48px] bg-action hover:bg-action-dark text-white font-extrabold rounded-control border-2 border-ink shadow-hard-sm text-sm"
             >
-              Upgrade Plan 🚀
+              Upgrade Plan <span aria-hidden="true">🚀</span>
             </button>
             <button
               onClick={() => setShowUpgradeModal(false)}
