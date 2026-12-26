@@ -9,6 +9,7 @@ import VoicePicker from '@/components/voice/VoicePicker';
 import { getTopicsForGrade } from '@/data/topicTree';
 import { logError } from '@/lib/logger';
 import { useStudent } from '@/components/shell/StudentProvider';
+import { resolveStudentId } from '@/components/shell/restoreStudentId';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
 
 // ── Sub-components ────────────────────────────────────────────────────────────
@@ -124,7 +125,6 @@ export default function ProfilePage() {
   const [sessionLengthMins,      setSessionLengthMins]      = useState(15);
   const [preferredPracticeTime,  setPreferredPracticeTime]  = useState('');
   const [muted,                  setMuted]                  = useState(false);
-  const [notifications,          setNotifications]          = useState(false);
   const [hiddenFromLeaderboard,  setHiddenFromLeaderboard]  = useState(false);
 
   // Focus areas
@@ -148,49 +148,64 @@ export default function ProfilePage() {
   }
 
   useEffect(() => {
-    const id = localStorage.getItem('mathspark_student_id');
-    if (!id) { router.replace('/start'); return; }
-    setStudentId(id);
+    let cancelled = false;
+    // An empty localStorage (iOS clears it) is not "signed out": ask the
+    // session first, and only send a truly signed-out visitor to /start.
+    resolveStudentId(shellStudent).then((who) => {
+      if (cancelled) return;
+      if (who.status === 'signed-out') { router.replace('/start'); return; }
+      if (who.status === 'unknown') { setFetchError(true); setLoading(false); return; }
+      setStudentId(who.id);
+      loadProfile();
+    });
 
-    // Restore local prefs
-    setMuted(localStorage.getItem('mathspark_muted') === 'true');
-    setNotifications(localStorage.getItem('mathspark_notifications') === 'true');
+    function loadProfile(): void {
+      // Restore local prefs
+      setMuted(localStorage.getItem('mathspark_muted') === 'true');
 
-    // Fetch student data
-    fetch('/api/profile')
-      .then((r) => {
-        // Signed out (the session ran out): go and sign in again.
-        if (r.status === 401) { router.replace('/student/login'); return null; }
-        if (!r.ok) throw new Error("Fetch failed");
-        return r.json();
-      })
-      .then((d) => {
-        if (!d) return;
-        const s = d.student ?? d;
-        setName(s.name ?? '');
-        setNewName(s.name ?? '');
-        setNewDisplayName(s.displayName ?? '');
-        setSavedDisplayName(s.displayName ?? '');
-        setGrade(s.grade ?? 4);
-        setAvatarColor(s.avatarColor ?? '#3B82F6');
-        setCreatedAt(s.createdAt ?? '');
-        setStreakDays(d.stats?.streakDays ?? 0);
-        setLeagueTier(s.currentLeagueTier ?? 1);
-        setCity(s.city ?? '');
-        setExamName(s.examName ?? 'IPM 2027');
-        setExamDate(s.examDate ? s.examDate.split('T')[0] : '');
-        setTargetScore(s.targetScore ?? null);
-        setDailyGoalMins(s.dailyGoalMins ?? 20);
-        setSessionLengthMins(s.sessionLengthMins ?? 15);
-        setPreferredPracticeTime(s.preferredPracticeTime ?? '');
-        setHiddenFromLeaderboard(s.hiddenFromLeaderboard ?? false);
-        try { setFocusTopics(JSON.parse(s.focusTopics ?? '[]')); } catch { setFocusTopics([]); }
-        try { setConfidentTopics(JSON.parse(s.confidentTopics ?? '[]')); } catch { setConfidentTopics([]); }
-        setParentEmail(s.parentEmail ?? '');
-        setParentWhatsApp(s.parentWhatsApp ?? '');
-        setLoading(false);
-      })
-      .catch((err) => { logError('[profile] fetch student settings', err); setFetchError(true); setLoading(false); });
+      // Fetch student data
+      fetch('/api/profile', { cache: 'no-store' })
+        .then((r) => {
+          // Signed out (the session ran out): go and sign in again.
+          if (r.status === 401 || r.status === 404) { router.replace('/student/login'); return null; }
+          if (!r.ok) throw new Error("Fetch failed");
+          return r.json();
+        })
+        .then((d) => {
+          if (!d || cancelled) return;
+          const s = d.student ?? d;
+          setName(s.name ?? '');
+          setNewName(s.name ?? '');
+          setNewDisplayName(s.displayName ?? '');
+          setSavedDisplayName(s.displayName ?? '');
+          setGrade(s.grade ?? 4);
+          setAvatarColor(s.avatarColor ?? '#3B82F6');
+          setCreatedAt(s.createdAt ?? '');
+          setStreakDays(d.stats?.streakDays ?? 0);
+          setLeagueTier(s.currentLeagueTier ?? 1);
+          setCity(s.city ?? '');
+          setExamName(s.examName ?? 'IPM 2027');
+          setExamDate(s.examDate ? s.examDate.split('T')[0] : '');
+          setTargetScore(s.targetScore ?? null);
+          setDailyGoalMins(s.dailyGoalMins ?? 20);
+          setSessionLengthMins(s.sessionLengthMins ?? 15);
+          setPreferredPracticeTime(s.preferredPracticeTime ?? '');
+          setHiddenFromLeaderboard(s.hiddenFromLeaderboard ?? false);
+          try { setFocusTopics(JSON.parse(s.focusTopics ?? '[]')); } catch { setFocusTopics([]); }
+          try { setConfidentTopics(JSON.parse(s.confidentTopics ?? '[]')); } catch { setConfidentTopics([]); }
+          setParentEmail(s.parentEmail ?? '');
+          setParentWhatsApp(s.parentWhatsApp ?? '');
+          setLoading(false);
+        })
+        .catch((err) => {
+          if (cancelled) return;
+          logError('[profile] fetch student settings', err);
+          setFetchError(true);
+          setLoading(false);
+        });
+    }
+
+    return () => { cancelled = true; };
   }, []);  // eslint-disable-line react-hooks/exhaustive-deps
 
   const NOT_SAVED = "That didn't save. Please try again.";
@@ -274,12 +289,6 @@ export default function ProfilePage() {
     const next = !muted;
     setMuted(next);
     localStorage.setItem('mathspark_muted', String(next));
-  }
-
-  function toggleNotifications() {
-    const next = !notifications;
-    setNotifications(next);
-    localStorage.setItem('mathspark_notifications', String(next));
   }
 
   // The choices below show at once and go back to what they were if the save does not go through.
@@ -524,7 +533,7 @@ export default function ProfilePage() {
             </p>
             <div className="flex items-center gap-2 mt-1">
               <span className="text-white/70 text-xs font-medium">
-                {tierEmoji} {tierName} League
+                <span aria-hidden="true">{tierEmoji} </span>{tierName} League
               </span>
               {streakDays > 0 && (
                 <span className="text-star text-xs font-extrabold"><span aria-hidden="true">🔥 </span>{streakDays}-day streak</span>
@@ -566,13 +575,13 @@ export default function ProfilePage() {
             />
             {examDaysLeft !== null && (
               <p className="text-xs text-ink-muted font-semibold mt-1">
-                📅 {examDaysLeft} days to exam
+                <span aria-hidden="true">📅 </span>{examDaysLeft} days to exam
               </p>
             )}
           </div>
           <div>
-            <label className="text-xs font-extrabold text-ink-muted mb-1.5 block">Target score (out of 40)</label>
-            <div className="flex gap-2">
+            <p id="profile-target-score" className="text-xs font-extrabold text-ink-muted mb-1.5 block">Target score (out of 40)</p>
+            <div className="flex gap-2" role="group" aria-labelledby="profile-target-score">
               {[25, 30, 35, 38].map((s) => (
                 <button
                   key={s}
@@ -628,7 +637,7 @@ export default function ProfilePage() {
         <div>
           <p className="text-sm font-bold text-gray-700 mb-2">Best time to practice</p>
           <div className="flex gap-2 mb-4">
-            {[['morning', 'Morning 🌅'], ['afternoon', 'Afternoon ☀️'], ['evening', 'Evening 🌙']].map(([v, l]) => (
+            {[['morning', 'Morning', '🌅'], ['afternoon', 'Afternoon', '☀️'], ['evening', 'Evening', '🌙']].map(([v, l, e]) => (
               <button
                 key={v}
                 onClick={() => updatePracticeTime(v)}
@@ -639,7 +648,7 @@ export default function ProfilePage() {
                     : 'bg-soft border-line text-ink-muted hover:border-ink'
                 }`}
               >
-                {l}
+                {l} <span aria-hidden="true">{e}</span>
               </button>
             ))}
           </div>
@@ -647,11 +656,6 @@ export default function ProfilePage() {
             icon="🔊" label="Sound effects"
             sublabel={muted ? 'Sounds are off' : 'Sounds are on'}
             control={<Toggle on={!muted} onToggle={toggleMuted} label="Sound effects" />}
-          />
-          <SettingRow
-            icon="🔔" label="Daily reminders"
-            sublabel="Coming soon"
-            control={<Toggle on={notifications} onToggle={toggleNotifications} label="Daily reminders" />}
           />
           <SettingRow
             icon="🙈" label="Hide from leaderboard"
@@ -669,7 +673,7 @@ export default function ProfilePage() {
 
       {/* ── 5. Focus Areas ────────────────────────────────────────────────── */}
       <Card title="Focus Areas">
-        <p className="text-xs text-gray-500 font-medium mb-3">These help Sparky prioritise your practice 🧠</p>
+        <p className="text-xs text-gray-500 font-medium mb-3">These help Sparky prioritise your practice <span aria-hidden="true">🧠</span></p>
 
         <div className="mb-4">
           <p className="text-sm font-bold text-gray-700 mb-2"><span aria-hidden="true">📌 </span>Topics I Find Hard</p>
