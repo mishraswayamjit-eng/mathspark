@@ -3,6 +3,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useReadAloud } from '@/hooks/useReadAloud';
 import { lineSaysName, tutorLineWith, type TutorContext, type TutorEvent } from '@/lib/tutor/reactions';
+import { registerVoiceSignatures } from '@/lib/speech/serverVoice';
+
+// The server signs the tutor's fixed reaction lines so they can be fetched from
+// the shared, cached voice address instead of being made again each time.
+// Asked for once per page load; a failure just leaves them on the slower path.
+let reactionSigsRequested = false;
+function loadReactionSignatures(): void {
+  if (reactionSigsRequested || typeof window === 'undefined') return;
+  reactionSigsRequested = true;
+  fetch('/api/voice/reaction-sigs')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data: { voiceSigs?: unknown } | null) => { if (data) registerVoiceSignatures(data.voiceSigs); })
+    .catch(() => { reactionSigsRequested = false; });
+}
 
 export interface TutorVoice {
   /** React to something the child did: picks a line and says it (when the voice is on). Returns the line. */
@@ -93,6 +107,8 @@ export function useTutorVoice(): TutorVoice {
   const waitingRef = useRef<Waiting | null>(null);
   const recentRef = useRef<string[]>([]);
   const lastAnswerRef = useRef<'correct' | 'miss' | null>(null);
+
+  useEffect(() => { loadReactionSignatures(); }, []);
 
   const cancelWaiting = useCallback(() => {
     if (waitingRef.current) {
