@@ -6,11 +6,14 @@ import { logError } from '@/lib/logger';
 import { isLlmConfigured } from '@/lib/llm/client';
 import type Anthropic from '@anthropic-ai/sdk';
 import type { ChatScreenContext } from '@/lib/llm/guardrails';
-import { buildTutorStablePrompt, buildTutorStudentPrompt } from '@/lib/llm/tutorPrompt';
+import { buildTutorStablePrompt, buildTutorStudentPrompt, buildScreenNote } from '@/lib/llm/tutorPrompt';
+import type { VerifiedScreenQuestion } from '@/lib/llm/tutorPrompt';
 import { streamChat } from '@/lib/llm/complete';
 import { checkAndIncrementUsage, refundUsage } from '@/lib/llm/usage';
 import type { LlmMessage } from '@/lib/llm/types';
 import { PHOTO_NOTE } from '@/lib/chatPhotoNote';
+import { withFixes } from '@/lib/questionFixes';
+import { isQuestionInOpenTest } from '@/lib/openTest';
 
 export const dynamic = 'force-dynamic';
 // NOTE: maxDuration is ignored on Vercel Hobby (10s hard limit). Only effective on Pro+.
@@ -18,6 +21,11 @@ export const maxDuration = 60;
 
 // How many of the most recent messages Sparky sees on each turn.
 const HISTORY_WINDOW = 40;
+// ...and at most this much text of them in all (roughly 12k tokens), newest kept.
+const MAX_HISTORY_CHARS = 48_000;
+// One long earlier reply is shortened to its start and end before it is sent again.
+const MAX_HISTORY_MESSAGE_CHARS = 12_000;
+const MAX_QUESTION_ID_CHARS = 50;
 // Room for the model's reasoning plus a full worked explanation.
 const MAX_REPLY_TOKENS = 16000;
 // Longest typed message we accept (a pasted word problem with working fits easily).
@@ -35,6 +43,45 @@ const EMPTY_FALLBACK = "Hmm, I couldn't put that one into words. 🤔 Could you 
 const ERROR_FALLBACK = "I'm having a little trouble thinking right now! 🤔 Could you try again in a moment?";
 // Added to the end of a reply that stopped part-way.
 const CUT_OFF_NOTE = 'Oh, I got cut off before I finished! 🙈 Shall I carry on?';
+
+/** An earlier message, shortened to its start and end when it is very long. */
+function clipForHistory(text: string): string {
+  if (text.length <= MAX_HISTORY_MESSAGE_CHARS) return text;
+  const half = Math.floor(MAX_HISTORY_MESSAGE_CHARS / 2);
+  return `${text.slice(0, half)}\n[…]\n${text.slice(text.length - half)}`;
+}
+
+interface ScreenQuestionLookup {
+  verified: VerifiedScreenQuestion | null;
+  inOpenTest: boolean;
+}
+
+/**
+ * The question on the child's screen, read from the question bank (with any
+ * corrections applied), so the model is never handed question text the browser
+ * made up. `verified` is null when there is no such question, or when it is
+ * part of a mock test the child is still sitting (`inOpenTest`: then nothing
+ * about it goes to the model).
+ */
+async function loadScreenQuestion(studentId: string, questionId: string): Promise<ScreenQuestionLookup> {
+  const [inOpenTest, row] = await Promise.all([
+    isQuestionInOpenTest(studentId, questionId),
+    prisma.question.findUnique({
+      where: { id: questionId },
+      select: {
+        id: true, questionText: true, interactionType: true,
+        option1: true, option2: true, option3: true, option4: true,
+      },
+    }),
+  ]);
+  if (inOpenTest) return { verified: null, inOpenTest: true };
+  if (!row) return { verified: null, inOpenTest: false };
+  const fixed = withFixes(row, { withSolution: false });
+  const options = fixed.interactionType
+    ? []
+    : [fixed.option1, fixed.option2, fixed.option3, fixed.option4].filter((o) => typeof o === 'string' && o.trim() !== '');
+  return { verified: { questionText: fixed.questionText, options }, inOpenTest: false };
+}
 
 // ── POST /api/chat ────────────────────────────────────────────────────────────
 
@@ -82,7 +129,9 @@ export async function POST(req: Request) {
     // Sanitise/narrow the optional screen context — string fields only, NO answer.
     if (parsed.context && typeof parsed.context === 'object') {
       const c = parsed.context;
+      const qid = typeof c.questionId === 'string' ? c.questionId.trim() : '';
       screenContext = {
+        questionId:   qid && qid.length <= MAX_QUESTION_ID_CHARS ? qid : undefined,
         screen:       typeof c.screen === 'string' ? c.screen : undefined,
         topicName:    typeof c.topicName === 'string' ? c.topicName : undefined,
         questionText: typeof c.questionText === 'string' ? c.questionText : undefined,
@@ -124,8 +173,9 @@ export async function POST(req: Request) {
     );
   }
 
-  // Load student + their progress context
-  const [student, progress] = await Promise.all([
+  // Load student + their progress context, and the question on screen from the bank
+  const screenQuestionId = screenContext && screenContext.questionId ? screenContext.questionId : '';
+  const [student, progress, screenQuestion] = await Promise.all([
     prisma.student.findUnique({
       where: { id: studentId },
       select: { id: true, name: true, grade: true },
@@ -136,6 +186,9 @@ export async function POST(req: Request) {
       orderBy: { updatedAt: 'desc' },
       take: 20,
     }),
+    screenQuestionId
+      ? loadScreenQuestion(studentId, screenQuestionId)
+      : Promise.resolve<ScreenQuestionLookup>({ verified: null, inOpenTest: false }),
   ]);
 
   if (!student) {
@@ -190,29 +243,55 @@ export async function POST(req: Request) {
   // loading oldest-first kept only the first 20 messages of a session forever,
   // so Sparky could not see the question it had just asked.)
   const recent = [...session.messages].reverse();
-  const history: LlmMessage[] = [];
+  const usable: LlmMessage[] = [];
   for (const m of recent) {
     const role: LlmMessage['role'] | null =
       m.role === 'assistant' ? 'assistant' : m.role === 'user' ? 'user' : null;
     if (!role) continue;
     if (role === 'assistant' && (m.content === ERROR_FALLBACK || m.content === EMPTY_FALLBACK)) continue;
+    usable.push({ role, content: clipForHistory(m.content) });
+  }
+  // Keep the newest messages that fit the size cap, so one long chat cannot
+  // make every turn huge (and costly).
+  let start = usable.length;
+  let total = 0;
+  while (start > 0 && total + usable[start - 1].content.length <= MAX_HISTORY_CHARS) {
+    total += usable[start - 1].content.length;
+    start--;
+  }
+  const history: LlmMessage[] = [];
+  for (let i = start; i < usable.length; i++) {
     // The API needs the conversation to open with the student.
-    if (history.length === 0 && role === 'assistant') continue;
-    history.push({ role, content: m.content });
+    if (history.length === 0 && usable[i].role === 'assistant') continue;
+    history.push(usable[i]);
   }
 
+  // Earlier turns. The last one carries a cache point, so on the next turn the
+  // conversation so far is read from the API's cache instead of afresh.
+  const messages: Anthropic.MessageParam[] = history.map((m, i): Anthropic.MessageParam => (
+    i === history.length - 1
+      ? { role: m.role, content: [{ type: 'text', text: m.content, cache_control: { type: 'ephemeral' } }] }
+      : { role: m.role, content: m.content }
+  ));
+
+  // What is on screen goes in this turn, ahead of the child's words, never in
+  // the system prompt: the question comes from the bank when it could be looked
+  // up, and the rest is marked as unverified. Nothing at all about a question
+  // in a test the child is still sitting. The note is not stored with the message.
+  const screenNote = screenQuestion.inOpenTest ? '' : buildScreenNote(screenContext, screenQuestion.verified);
+  const turnText = screenNote ? `${screenNote}\n\n${typed}` : typed;
+
   // This turn: the child's words, with the photo in front of them when there is one.
-  const messages: Anthropic.MessageParam[] = history.map((m) => ({ role: m.role, content: m.content }));
   if (imageBase64 && imageType) {
     messages.push({
       role: 'user',
       content: [
         { type: 'image', source: { type: 'base64', media_type: IMAGE_TYPES[imageType], data: imageBase64 } },
-        { type: 'text', text: typed },
+        { type: 'text', text: turnText },
       ],
     });
   } else {
-    messages.push({ role: 'user', content: typed });
+    messages.push({ role: 'user', content: turnText });
   }
 
   const currentSessionId = session.id;
@@ -224,8 +303,8 @@ export async function POST(req: Request) {
       system: [
         // Same for every student in a grade: cached by the API between turns.
         { type: 'text', text: buildTutorStablePrompt(student.grade), cache_control: { type: 'ephemeral' } },
-        // Per student, per screen: after the cache point so it never invalidates it.
-        { type: 'text', text: buildTutorStudentPrompt(student.grade, student.name, progressLines, screenContext) },
+        // Per student (name and practice record only): after the cache point so it never invalidates it.
+        { type: 'text', text: buildTutorStudentPrompt(student.grade, student.name, progressLines) },
       ],
       messages,
     },

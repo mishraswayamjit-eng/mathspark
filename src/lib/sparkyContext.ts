@@ -26,6 +26,8 @@ export type ScreenKind =
 export interface ScreenContext {
   /** Which kind of screen the student is on — drives suggestion chips + prompt. */
   screen: ScreenKind;
+  /** Id of the question shown, so the server reads it from the question bank. */
+  questionId?: string;
   /** Human-readable topic name, if the screen has one. */
   topicName?: string;
   /** The question / problem text currently shown. NEVER the answer. */

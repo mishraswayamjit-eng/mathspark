@@ -681,6 +681,7 @@ export default function PracticePage() {
     const pickIndex = shownPick ? 'ABCD'.indexOf(shownPick) : -1;
     publishScreenContext({
       screen: 'practice',
+      questionId: shownQuestion.id,
       topicName: topicName || undefined,
       questionText: shownQuestion.questionText,
       // Interactive questions (tap, drag, build) have no A-D choices to list.

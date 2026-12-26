@@ -51,6 +51,8 @@ SAFETY — NON-NEGOTIABLE:
  * ever know the question text, never the correct answer.
  */
 export interface ChatScreenContext {
+  /** Id of the question on screen. When given, /api/chat reads the question from the bank instead of trusting the text below. */
+  questionId?: string;
   screen?: string;
   topicName?: string;
   questionText?: string;
