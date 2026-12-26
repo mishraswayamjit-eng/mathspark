@@ -6,17 +6,40 @@ import { checkRateLimit } from '@/lib/rateLimit';
 import { escapeHtml } from '@/lib/emailReport';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
-import type {
-  LessonCardData, MockTestCardData, BadgeCardData,
-  StreakCardData, MasteredCardData,
-} from '@/components/ShareCard';
+import { TOPIC_TREE } from '@/data/topicTree';
 
 const FROM    = process.env.RESEND_FROM_EMAIL ?? 'MathSpark <achievements@mathspark.in>';
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://mathspark.in';
 
 // POST /api/share/email
 // Body: { cardType, cardData }
-// Sends a beautifully formatted HTML achievement email to the parent.
+// Sends a formatted HTML achievement email to the parent.
+//
+// Every name and label in the email comes from the server (database or the
+// topic tree), never from cardData, so a child's client cannot make MathSpark
+// send arbitrary text to whatever parent email is on file:
+//   - student name:   Student.name
+//   - lesson topic:   used only if it is a known topic name (topic tree or Topic table)
+//   - mock test:      the student's completed MockTest (cardData.testId if it is
+//                     theirs, otherwise the latest) with topic names from Topic
+//   - streak:         Student.currentStreak
+//   - mastered topic: must be a Topic the student has Mastered in Progress
+//   - badge:          not sent. Student.badges holds ids only and there is no
+//                     server badge catalogue, and no screen shares badge cards.
+// cardData may still supply plain numbers for a lesson (score, XP); they are
+// coerced and clamped.
+
+type ShareFacts =
+  | { kind: 'lesson'; topicName: string | null; topicEmoji: string; correct: number; total: number; xp: number }
+  | { kind: 'mocktest'; score: number; totalQ: number; pct: number; timeMin: number;
+      strongTopic: string | null; weakTopic: string | null }
+  | { kind: 'streak'; days: number }
+  | { kind: 'mastered'; topicName: string; topicEmoji: string; questionsTotal: number; accuracy: number;
+      daysPracticed: number };
+
+/** A reason, shown to the child, why this card can't be emailed. */
+type ShareRefusal = { refused: string };
+
 export async function POST(req: Request) {
   try {
     const studentId = await getAuthenticatedStudentId();
@@ -29,14 +52,16 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Too many share emails. Try again later.' }, { status: 429 });
     }
 
-    const resend = new Resend(process.env.RESEND_API_KEY);
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+    }
     const { cardType, cardData } = validateBody<{
       cardType: string;
       cardData: Record<string, unknown>;
-    }>(
-      await req.json(),
-      { cardType: 'string', cardData: 'object' },
-    );
+    }>(body, { cardType: 'string', cardData: 'object' });
 
     if (!cardType) {
       return NextResponse.json({ error: 'cardType required' }, { status: 400 });
@@ -44,7 +69,7 @@ export async function POST(req: Request) {
 
     const student = await prisma.student.findUnique({
       where:  { id: studentId },
-      select: { name: true, parentEmail: true },
+      select: { name: true, parentEmail: true, currentStreak: true, totalDaysPracticed: true },
     });
 
     if (!student?.parentEmail) {
@@ -54,9 +79,20 @@ export async function POST(req: Request) {
       );
     }
 
-    const { subject, html } = buildShareEmail(cardType, cardData, escapeHtml(student.name), studentId);
+    const facts = await resolveShareFacts(cardType, cardData, studentId, student);
+    if ('refused' in facts) {
+      return NextResponse.json({ error: facts.refused }, { status: 400 });
+    }
 
-    await resend.emails.send({ from: FROM, to: student.parentEmail, subject, html });
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { subject, html } = buildShareEmail(facts, student.name, studentId);
+
+    // Resend reports delivery problems in the result rather than by throwing.
+    const { error: sendError } = await resend.emails.send({ from: FROM, to: student.parentEmail, subject, html });
+    if (sendError) {
+      logError('[share/email] Resend:', sendError);
+      return NextResponse.json({ error: "We couldn't send that email. Please try again." }, { status: 502 });
+    }
 
     return NextResponse.json({ success: true, sentTo: student.parentEmail });
   } catch (err) {
@@ -64,80 +100,215 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: err.message }, { status: 400 });
     }
     logError('[share/email]', err);
-    return NextResponse.json({ error: 'Failed to send email. Please try again.' }, { status: 500 });
+    return NextResponse.json({ error: "We couldn't send that email. Please try again." }, { status: 500 });
   }
+}
+
+// ── Server-side facts ───────────────────────────────────────────────────────
+
+/** Whole number in [min, max]; anything else becomes `min`. */
+function clampInt(value: unknown, min: number, max: number): number {
+  const n = Math.round(Number(value));
+  if (!isFinite(n)) return min;
+  return Math.min(max, Math.max(min, n));
+}
+
+function treeEmojiFor(name: string, dbTopicId?: string): string | null {
+  for (let i = 0; i < TOPIC_TREE.length; i++) {
+    const node = TOPIC_TREE[i];
+    if (node.name === name) return node.emoji;
+  }
+  if (dbTopicId) {
+    for (let i = 0; i < TOPIC_TREE.length; i++) {
+      const node = TOPIC_TREE[i];
+      if (node.dbTopicId === dbTopicId && !node.subTopicKey) return node.emoji;
+    }
+  }
+  return null;
+}
+
+/** The topic if `raw` is a name the app itself uses (topic tree or Topic table), else null. */
+async function knownTopic(raw: unknown): Promise<{ name: string; emoji: string } | null> {
+  if (typeof raw !== 'string') return null;
+  const wanted = raw.trim();
+  if (!wanted || wanted.length > 100) return null;
+  for (let i = 0; i < TOPIC_TREE.length; i++) {
+    if (TOPIC_TREE[i].name === wanted) return { name: TOPIC_TREE[i].name, emoji: TOPIC_TREE[i].emoji };
+  }
+  const topic = await prisma.topic.findFirst({ where: { name: wanted }, select: { id: true, name: true } });
+  if (!topic) return null;
+  return { name: topic.name, emoji: treeEmojiFor(topic.name, topic.id) ?? '📚' };
+}
+
+async function resolveShareFacts(
+  cardType: string,
+  cardData: Record<string, unknown>,
+  studentId: string,
+  student: { currentStreak: number; totalDaysPracticed: number },
+): Promise<ShareFacts | ShareRefusal> {
+  if (cardType === 'lesson') {
+    const topic = await knownTopic(cardData.topicName);
+    const total = clampInt(cardData.total, 0, 200);
+    return {
+      kind: 'lesson',
+      topicName: topic ? topic.name : null,
+      topicEmoji: topic ? topic.emoji : '📚',
+      correct: clampInt(cardData.correct, 0, total),
+      total,
+      xp: clampInt(cardData.xp, 0, 5000),
+    };
+  }
+
+  if (cardType === 'mocktest') {
+    const wantedId = typeof cardData.testId === 'string' && cardData.testId.length <= 40
+      ? cardData.testId
+      : '';
+    // The student's own completed test: the one asked for, else the latest.
+    const findTest = (id: string) =>
+      prisma.mockTest.findFirst({
+        where: { studentId, status: 'completed', completedAt: { not: null }, ...(id ? { id } : {}) },
+        orderBy: { completedAt: 'desc' },
+        select: {
+          score: true, totalQuestions: true, startedAt: true, completedAt: true,
+          responses: { select: { isCorrect: true, question: { select: { topicId: true } } } },
+        },
+      });
+    let test = wantedId ? await findTest(wantedId) : null;
+    if (!test) test = await findTest('');
+    if (!test) return { refused: "We couldn't find a finished mock test to share." };
+
+    const score = test.score ?? 0;
+    const totalQ = test.totalQuestions;
+    const pct = totalQ > 0 ? Math.round((score / totalQ) * 100) : 0;
+    const timeMin = test.completedAt
+      ? Math.max(0, Math.round((test.completedAt.getTime() - test.startedAt.getTime()) / 60_000))
+      : 0;
+
+    // Per-topic accuracy, as the results page computes it: weakest first.
+    const byTopic = new Map<string, { correct: number; total: number }>();
+    for (let i = 0; i < test.responses.length; i++) {
+      const r = test.responses[i];
+      const tid = r.question.topicId;
+      const entry = byTopic.get(tid) ?? { correct: 0, total: 0 };
+      entry.total++;
+      if (r.isCorrect) entry.correct++;
+      byTopic.set(tid, entry);
+    }
+    const ranked = Array.from(byTopic.entries())
+      .map(([topicId, e]) => ({ topicId, accuracy: e.total > 0 ? e.correct / e.total : 0 }))
+      .sort((a, b) => a.accuracy - b.accuracy);
+    let strongTopic: string | null = null;
+    let weakTopic: string | null = null;
+    if (ranked.length > 0) {
+      const ids = [ranked[0].topicId, ranked[ranked.length - 1].topicId];
+      const topics = await prisma.topic.findMany({ where: { id: { in: ids } }, select: { id: true, name: true } });
+      const nameOf = (id: string) => topics.find((t) => t.id === id)?.name ?? null;
+      weakTopic = nameOf(ranked[0].topicId);
+      strongTopic = nameOf(ranked[ranked.length - 1].topicId);
+    }
+    return { kind: 'mocktest', score, totalQ, pct, timeMin, strongTopic, weakTopic };
+  }
+
+  if (cardType === 'streak') {
+    return { kind: 'streak', days: Math.max(0, student.currentStreak) };
+  }
+
+  if (cardType === 'mastered') {
+    const wanted = typeof cardData.topicName === 'string' ? cardData.topicName.trim() : '';
+    const progress = wanted && wanted.length <= 100
+      ? await prisma.progress.findFirst({
+          where: { studentId, mastery: 'Mastered', topic: { name: wanted } },
+          select: { attempted: true, correct: true, topic: { select: { id: true, name: true } } },
+        })
+      : null;
+    if (!progress) return { refused: "We couldn't find that mastered topic to share." };
+    return {
+      kind: 'mastered',
+      topicName: progress.topic.name,
+      topicEmoji: treeEmojiFor(progress.topic.name, progress.topic.id) ?? '📚',
+      questionsTotal: progress.attempted,
+      accuracy: progress.attempted > 0 ? Math.round((progress.correct / progress.attempted) * 100) : 0,
+      daysPracticed: student.totalDaysPracticed,
+    };
+  }
+
+  if (cardType === 'badge') {
+    return { refused: "Badge emails aren't available yet." };
+  }
+
+  return { refused: 'Unknown card type.' };
 }
 
 // ── Email builder ─────────────────────────────────────────────────────────────
 
+/** Mock-test band label, the same bands as the results page. */
+function gradeBandLabel(pct: number): string {
+  if (pct >= 90) return 'Outstanding! 🏆';
+  if (pct >= 80) return 'Excellent! ⭐';
+  if (pct >= 70) return 'Good work! 👍';
+  if (pct >= 60) return 'Keep going! 💪';
+  return 'More practice needed 📚';
+}
+
+function todayLabel(): string {
+  return new Date().toLocaleDateString('en-IN', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata',
+  });
+}
+
 function buildShareEmail(
-  cardType: string,
-  cardData: Record<string, unknown>,
-  studentName: string,
+  facts:       ShareFacts,
+  rawName:     string,
   studentId:   string,
 ): { subject: string; html: string } {
   const progressUrl = `${APP_URL}/parent/${studentId}`;
   const esc = escapeHtml; // shorthand
+  // Subject is plain text (no escaping); everything in the HTML body is escaped.
+  const plainName = rawName.replace(/[\r\n]+/g, ' ').trim() || 'Your child';
+  const name = esc(plainName);
+  const date = esc(todayLabel());
 
-  let subject = `🌟 ${studentName}'s MathSpark Achievement!`;
+  let subject = `🌟 ${plainName}'s MathSpark Achievement!`;
   let headline = '';
   let statsHtml = '';
   let footerNote = '';
 
-  if (cardType === 'lesson') {
-    const d = cardData as unknown as LessonCardData;
-    const pct = Math.round((d.correct / d.total) * 100);
-    const name = esc(String(d.studentName ?? studentName));
-    const topic = esc(String(d.topicName ?? ''));
-    subject   = `🏆 ${name} completed a lesson on MathSpark!`;
+  if (facts.kind === 'lesson') {
+    const pct = facts.total > 0 ? Math.round((facts.correct / facts.total) * 100) : 0;
+    const topic = facts.topicName ? esc(facts.topicName) : '';
+    subject   = `🏆 ${plainName} completed a lesson on MathSpark!`;
     headline  = `${name} just completed a lesson! 🏆`;
-    footerNote = `They've been working hard on <strong>${topic}</strong> — keep encouraging them!`;
-    statsHtml  = statRow('📐 Topic',    esc(String(d.topicEmoji ?? '')) + ' ' + topic)
-               + statRow('🎯 Score',    `${Number(d.correct) || 0} / ${Number(d.total) || 0} correct`)
+    footerNote = topic
+      ? `They've been working hard on <strong>${topic}</strong> — keep encouraging them!`
+      : `They've been working hard — keep encouraging them!`;
+    statsHtml  = (topic ? statRow('📐 Topic', esc(facts.topicEmoji) + ' ' + topic) : '')
+               + statRow('🎯 Score',    `${facts.correct} / ${facts.total} correct`)
                + statRow('📊 Accuracy', `${pct}%`)
-               + statRow('⭐ XP Earned', `+${Number(d.xp) || 0} XP`);
-  } else if (cardType === 'mocktest') {
-    const d = cardData as unknown as MockTestCardData;
-    const timeMin = Math.round((Number(d.timeUsedMs) || 0) / 60_000);
-    const name = esc(String(d.studentName ?? studentName));
-    subject   = `📝 ${name} took an IPM Mock Test — ${Number(d.pct) || 0}%!`;
+               + statRow('⭐ XP Earned', `+${facts.xp} XP`);
+  } else if (facts.kind === 'mocktest') {
+    subject   = `📝 ${plainName} took an IPM Mock Test — ${facts.pct}%!`;
     headline  = `${name} just took an IPM Mock Test! 📝`;
-    footerNote = `They scored <strong>${Number(d.score) || 0}/${Number(d.totalQ) || 0}</strong> — great preparation for the IPM exam!`;
-    statsHtml  = statRow('🎯 Score',       `${Number(d.score) || 0} / ${Number(d.totalQ) || 0}  (${Number(d.pct) || 0}%)`)
-               + statRow('📊 Grade',       esc(String(d.gradeLabel ?? '')))
-               + statRow('⏱ Time taken',  `${timeMin} min`)
-               + statRow('💪 Strongest',   esc(String(d.strongTopic ?? '')))
-               + statRow('📚 Focus area',  esc(String(d.weakTopic ?? '')));
-  } else if (cardType === 'badge') {
-    const d = cardData as unknown as BadgeCardData;
-    const name = esc(String(d.studentName ?? studentName));
-    const badge = esc(String(d.badgeName ?? ''));
-    subject   = `🏅 ${name} earned the ${badge} badge!`;
-    headline  = `${name} earned a new badge! 🏅`;
-    footerNote = `Every badge is a real achievement — they're making great progress!`;
-    statsHtml  = statRow('🏅 Badge',       esc(String(d.badgeEmoji ?? '')) + ' ' + badge)
-               + statRow('📋 Description', esc(String(d.badgeDesc ?? '')))
-               + statRow('📅 Date',        esc(String(d.date ?? '')));
-  } else if (cardType === 'streak') {
-    const d = cardData as unknown as StreakCardData;
-    const name = esc(String(d.studentName ?? studentName));
-    const days = Number(d.streakDays) || 0;
-    subject   = `🔥 ${name} is on a ${days}-day streak!`;
-    headline  = `${name} is on a ${days}-day streak! 🔥`;
+    footerNote = `They scored <strong>${facts.score}/${facts.totalQ}</strong> — great preparation for the IPM exam!`;
+    statsHtml  = statRow('🎯 Score',       `${facts.score} / ${facts.totalQ}  (${facts.pct}%)`)
+               + statRow('📊 Grade',       esc(gradeBandLabel(facts.pct)))
+               + statRow('⏱ Time taken',  `${facts.timeMin} min`)
+               + (facts.strongTopic ? statRow('💪 Strongest',  esc(facts.strongTopic)) : '')
+               + (facts.weakTopic   ? statRow('📚 Focus area', esc(facts.weakTopic))   : '');
+  } else if (facts.kind === 'streak') {
+    subject   = `🔥 ${plainName} is on a ${facts.days}-day streak!`;
+    headline  = `${name} is on a ${facts.days}-day streak! 🔥`;
     footerNote = `Consistent daily practice is the secret to IPM success. They're building an amazing habit!`;
-    statsHtml  = statRow('🔥 Streak',  `${days} days in a row!`)
-               + statRow('📅 Date',    esc(String(d.date ?? '')));
-  } else if (cardType === 'mastered') {
-    const d = cardData as unknown as MasteredCardData;
-    const name = esc(String(d.studentName ?? studentName));
-    const topic = esc(String(d.topicName ?? ''));
-    subject   = `🏆 ${name} mastered ${topic} on MathSpark!`;
+    statsHtml  = statRow('🔥 Streak',  `${facts.days} days in a row!`)
+               + statRow('📅 Date',    date);
+  } else {
+    const topic = esc(facts.topicName);
+    subject   = `🏆 ${plainName} mastered ${facts.topicName} on MathSpark!`;
     headline  = `${name} mastered ${topic}! 🏆`;
     footerNote = `Mastering a topic means scoring 80%+ consistently. This is a huge milestone!`;
-    statsHtml  = statRow('📐 Topic',       esc(String(d.topicEmoji ?? '')) + ' ' + topic)
-               + statRow('✅ Questions',   `${Number(d.questionsTotal) || 0} solved`)
-               + statRow('📊 Accuracy',    `${Number(d.accuracy) || 0}%`)
-               + statRow('📅 Days practiced', `${Number(d.daysPracticed) || 0} days`);
+    statsHtml  = statRow('📐 Topic',       esc(facts.topicEmoji) + ' ' + topic)
+               + statRow('✅ Questions',   `${facts.questionsTotal} solved`)
+               + statRow('📊 Accuracy',    `${facts.accuracy}%`)
+               + statRow('📅 Days practiced', `${facts.daysPracticed} days`);
   }
 
   const html = `
