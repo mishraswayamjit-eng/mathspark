@@ -6,10 +6,27 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
 
+/**
+ * Only same-site paths are allowed after sign-in: "/..." but not "//host" or
+ * anything with a backslash (browsers treat "/\host" like "//host") or a control
+ * character (URL parsing drops tabs and newlines, so "/\t/host" becomes "//host").
+ */
+function safeCallbackUrl(raw: string | null): string {
+  const fallback = '/parent/dashboard';
+  if (!raw || raw.charAt(0) !== '/' || raw.charAt(1) === '/' || raw.indexOf('\\') !== -1) {
+    return fallback;
+  }
+  for (let i = 0; i < raw.length; i++) {
+    const code = raw.charCodeAt(i);
+    if (code < 0x20 || code === 0x7f) return fallback;
+  }
+  return raw;
+}
+
 function LoginForm() {
   const router       = useRouter();
   const searchParams = useSearchParams();
-  const callbackUrl  = searchParams.get('callbackUrl') ?? '/parent/dashboard';
+  const callbackUrl  = safeCallbackUrl(searchParams.get('callbackUrl'));
 
   const [email,    setEmail]    = useState('');
   const [password, setPassword] = useState('');
