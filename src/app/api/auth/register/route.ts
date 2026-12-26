@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/lib/db';
 import { checkRateLimit } from '@/lib/rateLimit';
+import { validateBody, ValidationError } from '@/lib/validateBody';
+import { passwordProblem } from '@/lib/passwordRules';
 import { logError } from '@/lib/logger';
 
 export async function POST(req: Request) {
@@ -10,26 +12,29 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Too many requests. Please wait a minute.' }, { status: 429 });
   }
 
+  let body: unknown;
   try {
-    const body = await req.json();
-    const { name, email, password, phone } = body as Record<string, string>;
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+  }
 
-    if (!name?.trim() || !email?.trim() || !password) {
+  try {
+    const { name, email, password, phone } = validateBody<{
+      name: string; email: string; password: string; phone?: string;
+    }>(body, { name: 'string', email: 'string', password: 'string', phone: 'string?' });
+
+    if (!name.trim() || !email.trim() || !password) {
       return NextResponse.json({ error: 'Name, email and password are required.' }, { status: 400 });
     }
 
     const emailClean = email.toLowerCase().trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailClean)) {
+    if (emailClean.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailClean)) {
       return NextResponse.json({ error: 'Invalid email address.' }, { status: 400 });
     }
-    if (password.length < 8) {
-      return NextResponse.json({ error: 'Password must be at least 8 characters.' }, { status: 400 });
-    }
-    if (password.length > 128) {
-      return NextResponse.json({ error: 'Password must be at most 128 characters.' }, { status: 400 });
-    }
-    if (!/[a-zA-Z]/.test(password) || !/\d/.test(password)) {
-      return NextResponse.json({ error: 'Password must contain at least one letter and one digit.' }, { status: 400 });
+    const problem = passwordProblem(password);
+    if (problem) {
+      return NextResponse.json({ error: problem }, { status: 400 });
     }
 
     const existing = await prisma.parent.findUnique({ where: { email: emailClean } });
@@ -49,6 +54,9 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ id: parent.id, name: parent.name, email: parent.email }, { status: 201 });
   } catch (err) {
+    if (err instanceof ValidationError) {
+      return NextResponse.json({ error: err.message }, { status: 400 });
+    }
     logError('[auth/register]', err);
     return NextResponse.json({ error: "We couldn't finish that. Please try again." }, { status: 500 });
   }

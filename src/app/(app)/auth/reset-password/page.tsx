@@ -61,8 +61,8 @@ function ResetForm() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <input
-            type="password" placeholder="New password (min 8 characters)" required minLength={8}
-            aria-label="New password (min 8 characters)"
+            type="password" placeholder="New password (8+ characters, a letter and a number)" required minLength={8} maxLength={128}
+            aria-label="New password (8+ characters, a letter and a number)"
             value={password} onChange={(e) => setPassword(e.target.value)}
             className="w-full bg-white border-2 border-line rounded-control px-4 py-3 text-ink placeholder:text-ink-muted outline-none focus:border-action focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           />

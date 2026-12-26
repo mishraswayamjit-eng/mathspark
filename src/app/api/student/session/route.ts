@@ -3,7 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/db';
 import { createStudentToken, COOKIE_NAME } from '@/lib/studentAuth';
-import { checkRateLimit } from '@/lib/rateLimit';
+import { checkRateLimit, isRateLimited, recordRateLimitHit } from '@/lib/rateLimit';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import bcrypt from 'bcryptjs';
 
@@ -70,9 +70,17 @@ export async function POST(req: Request) {
     if (!pin) {
       return NextResponse.json({ error: 'PIN required', requiresPin: true }, { status: 401 });
     }
-    // Per-account limit on PIN tries, on top of the per-IP limit above: a
-    // 4-digit PIN must not be guessable by trying them all.
-    if (!checkRateLimit(`student-pin:${student.id}`, 8, 15 * 60_000)) {
+    // Limits on PIN tries, on top of the per-IP limit above: a 4-digit PIN must
+    // not be guessable by trying them all. Only PINs that don't match count, so
+    // the child's own logins never use up tries.
+    //   - per account + IP: 8 per 15 min (the strict one). Keyed by IP too, so a
+    //     stranger who knows a studentId (it is in leaderboard links) cannot keep
+    //     the child locked out from the child's own device.
+    //   - per account, any IP: 50 per hour (backstop). One IP can make at most
+    //     about 40 in an hour, so it takes several IPs together to reach it.
+    const pinIpKey = `student-pin:${student.id}:${ip}`;
+    const pinAccountKey = `student-pin:${student.id}`;
+    if (isRateLimited(pinIpKey, 8) || isRateLimited(pinAccountKey, 50)) {
       return NextResponse.json(
         { error: 'Too many tries. Take a short break and try again in a few minutes.' },
         { status: 429 },
@@ -80,6 +88,8 @@ export async function POST(req: Request) {
     }
     const pinValid = await bcrypt.compare(pin, student.pinHash);
     if (!pinValid) {
+      recordRateLimitHit(pinIpKey, 15 * 60_000);
+      recordRateLimitHit(pinAccountKey, 60 * 60_000);
       return NextResponse.json({ error: "That PIN didn't match — let's try again!" }, { status: 401 });
     }
   }

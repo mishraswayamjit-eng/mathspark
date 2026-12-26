@@ -239,8 +239,16 @@ function classifyDBQuestion(
   return { key: subs?.[0]?.key ?? 'unknown', method: 'fallback' };
 }
 
-// ─── GET /api/fix-subtopics?secret=xxx[&dryRun=true] ────────────────────────
-// Reads questions from DB, classifies them, updates subTopic directly in DB.
+// ─── GET /api/fix-subtopics?secret=xxx ──────────────────────────────────────
+// READ-ONLY report: reads questions from DB, classifies them and shows what the
+// old re-tagging would change. It never writes.
+//
+// Writes were removed on purpose. The question bank (data/bank) is the source of
+// truth and the deploy build syncs it into the database (scripts/bank/sync.mjs).
+// `subTopic` is a bank content column, so re-tagging rows here would make every
+// later deploy try to revert them, and above 3,000 content changes the sync stops
+// the deploy. The Grade 5 mapping below is also out of date. To change sub-topics,
+// edit data/bank and deploy.
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -248,7 +256,13 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const dryRun = searchParams.get('dryRun') === 'true';
+  if (searchParams.get('apply') !== null || searchParams.get('dryRun') === 'false') {
+    return NextResponse.json(
+      { error: 'fix-subtopics no longer writes. Change sub-topics in data/bank and deploy; the build sync updates the database.' },
+      { status: 410 },
+    );
+  }
+  const dryRun = true;
 
   try {
     // Fetch all non-ch-series questions from DB
@@ -332,17 +346,6 @@ export async function GET(req: Request) {
     let pendingUpdates = 0;
     Array.from(updateGroups.values()).forEach((ids) => { pendingUpdates += ids.length; });
 
-    // Apply updates to DB — one updateMany per subTopic group (~30 queries total)
-    if (!dryRun && updateGroups.size > 0) {
-      for (const [newSubTopic, ids] of Array.from(updateGroups)) {
-        const result = await prisma.question.updateMany({
-          where: { id: { in: ids } },
-          data: { subTopic: newSubTopic },
-        });
-        stats.dbUpdated += result.count;
-      }
-    }
-
     // Build per-grade distribution report
     const gradeReport: Record<string, { topic: string; label: string; count: number }[]> = {};
     for (const grade of [2, 3, 4, 5, 6, 7, 8, 9]) {
@@ -357,7 +360,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json({
       dryRun,
-      written: !dryRun,
+      written: false,
       stats: {
         total: stats.total,
         tagged: stats.tagged,
