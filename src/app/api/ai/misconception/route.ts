@@ -63,6 +63,11 @@ export async function POST(req: Request) {
       where: { id: questionId },
       select: {
         questionText: true,
+        option1: true,
+        option2: true,
+        option3: true,
+        option4: true,
+        correctAnswer: true,
         misconceptionA: true,
         misconceptionB: true,
         misconceptionC: true,
@@ -99,6 +104,16 @@ export async function POST(req: Request) {
     refId: questionId,
     variant: selected,
     grade,
+    // Fixing the question, its options or this note in the bank makes a new nudge.
+    sourceContent: [
+      question.questionText,
+      question.option1,
+      question.option2,
+      question.option3,
+      question.option4,
+      question.correctAnswer,
+      verifiedMisconception,
+    ],
     generate: async () => {
       const system = `You are Sparky, a warm math tutor for a ${gradeDescriptor(grade)}. A student just picked a wrong answer. Turn the "common mistake" note below into ONE or TWO short, warm sentences that gently help them see WHERE their thinking slipped — without ever stating the correct answer.
 
