@@ -17,7 +17,13 @@
  *     units (but a month or weekday in the answer must be typed too); words the child does type must match the answer's own words
  *     ("min" for "minutes", but not "July" for "August" or "PM" for "AM");
  *   - an answer that starts "Yes," or "No," is right when the child's answer
- *     starts with the same word.
+ *     starts with the same word;
+ *   - an answer made only of words ("The short hand", "break-even", "obtuse")
+ *     is right when the child types the same words, in any order, leaving out
+ *     "the", "a", "an", "is", "it" and the words "angle" and "lines", with
+ *     hyphens as spaces; a word may be shortened as a unit may, to at least
+ *     three letters that begin like the word ("obt" for "obtuse", never "p"
+ *     for "parallel"), and a month or weekday must be named.
  *
  * A different number is never accepted. Pure functions: no DOM, no React.
  * This only decides what the quiz screen shows; see the lesson progress route
@@ -181,6 +187,65 @@ function has(list: string[], word: string): boolean {
   return list.indexOf(word) !== -1;
 }
 
+// Words left out when the answer is only words. Kept short on purpose: "angle" and "lines"
+// name the kind of thing asked about ("obtuse angle", "parallel lines"), never which one.
+const WORD_ANSWER_FILLER = ['the', 'a', 'an', 'is', 'it', 'angle', 'angles', 'line', 'lines'];
+
+/** The words of an answer that has no numbers: hyphens as spaces, "×", "*" and "times" as "x", no filler. */
+function answerWords(text: string): string[] {
+  const found = text.replace(/[×*]/g, ' x ').replace(/\btimes\b/g, ' x ').replace(/-/g, ' ').match(/[a-z]+/g);
+  const out: string[] = [];
+  if (!found) return out;
+  for (let i = 0; i < found.length; i++) {
+    if (!has(WORD_ANSWER_FILLER, found[i])) out.push(found[i]);
+  }
+  return out;
+}
+
+/**
+ * One typed word against one word of a words-only answer. A month or weekday
+ * must be named as namesSame allows; any other word may be shortened as
+ * wordsAlike allows, but to at least three letters that start with the
+ * word's first two, because a looser short form fits another word too
+ * ("p" is "parallel" and "perpendicular"; "par" is a subsequence of
+ * "perpendicular" but means "parallel").
+ */
+function answerWordAlike(typed: string, stored: string): boolean {
+  if (typed === stored) return true;
+  if (has(NAMING, stored)) return namesSame(typed, stored);
+  return typed.length >= 3 && typed.substring(0, 2) === stored.substring(0, 2) && wordsAlike(typed, stored);
+}
+
+/** Every word of `from` is alike some word of `to` (typed words first when `typedFirst`). */
+function everyWordAlike(from: string[], to: string[], typedFirst: boolean): boolean {
+  for (let i = 0; i < from.length; i++) {
+    let found = false;
+    for (let k = 0; k < to.length; k++) {
+      if (typedFirst ? answerWordAlike(from[i], to[k]) : answerWordAlike(to[k], from[i])) {
+        found = true;
+        break;
+      }
+    }
+    if (!found) return false;
+  }
+  return true;
+}
+
+/**
+ * A stored answer with no numbers ("The short hand", "break-even"). Right when
+ * the child typed no numbers either and the same words: every typed word is
+ * one of the answer's words and every answer word was typed. "breakeven" for
+ * "break-even" is the same letters run together, so it is accepted too.
+ */
+function matchWordsOnly(typed: string, stored: string): boolean {
+  if (numberTokens(typed).length > 0) return false;
+  const want = answerWords(stored);
+  const got = answerWords(typed);
+  if (want.length === 0 || got.length === 0) return false;
+  if (want.join('') === got.join('')) return true;
+  return everyWordAlike(got, want, true) && everyWordAlike(want, got, false);
+}
+
 /** One answer against one stored answer (no lists, no yes/no). Both already folded. */
 function matchOne(typedFolded: string, storedFolded: string): boolean {
   const typed = tighten(stripNumberCommas(typedFolded));
@@ -208,7 +273,7 @@ function matchOne(typedFolded: string, storedFolded: string): boolean {
 
   // The stored answer has numbers with units or words round them.
   const storedNumbers = numberTokens(stored);
-  if (storedNumbers.length === 0) return false;
+  if (storedNumbers.length === 0) return matchWordsOnly(typed, stored);
   const typedNumbers = numberTokens(typed);
   if (typedNumbers.length !== storedNumbers.length) return false;
   for (let i = 0; i < storedNumbers.length; i++) {

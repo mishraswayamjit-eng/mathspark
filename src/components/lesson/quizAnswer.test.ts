@@ -100,6 +100,57 @@ describe('isQuizAnswerRight', () => {
     expect(isQuizAnswerRight('no', 'Yes')).toBe(false);
   });
 
+  it('accepts the same words for an answer made only of words', () => {
+    expect(isQuizAnswerRight('short hand', 'The short hand')).toBe(true);
+    expect(isQuizAnswerRight('the short hand', 'The short hand')).toBe(true);
+    expect(isQuizAnswerRight('short-hand', 'The short hand')).toBe(true);
+    expect(isQuizAnswerRight('break even', 'break-even')).toBe(true);
+    expect(isQuizAnswerRight('Break-Even.', 'break-even')).toBe(true);
+    expect(isQuizAnswerRight('breakeven', 'break-even')).toBe(true);
+    expect(isQuizAnswerRight('obtuse angle', 'obtuse')).toBe(true);
+    expect(isQuizAnswerRight('It is an obtuse angle', 'obtuse')).toBe(true);
+    expect(isQuizAnswerRight('obt', 'obtuse')).toBe(true);
+    expect(isQuizAnswerRight('parallel lines', 'parallel')).toBe(true);
+    expect(isQuizAnswerRight('ananya', 'Ananya')).toBe(true);
+    expect(isQuizAnswerRight('s × t', 'S x T')).toBe(true);
+    expect(isQuizAnswerRight('S*T', 'S x T')).toBe(true);
+    expect(isQuizAnswerRight('S times T', 'S x T')).toBe(true);
+    expect(isQuizAnswerRight('SxT', 'S x T')).toBe(true);
+  });
+
+  it('does not accept a different word, a missing word or a number for a words-only answer', () => {
+    expect(isQuizAnswerRight('the long hand', 'The short hand')).toBe(false);
+    expect(isQuizAnswerRight('the hour hand', 'The short hand')).toBe(false);
+    expect(isQuizAnswerRight('short', 'The short hand')).toBe(false);
+    expect(isQuizAnswerRight('the', 'The short hand')).toBe(false);
+    expect(isQuizAnswerRight('loss', 'break-even')).toBe(false);
+    expect(isQuizAnswerRight('break', 'break-even')).toBe(false);
+    expect(isQuizAnswerRight('acute', 'obtuse')).toBe(false);
+    expect(isQuizAnswerRight('right angle', 'obtuse')).toBe(false);
+    expect(isQuizAnswerRight('perpendicular', 'parallel')).toBe(false);
+    expect(isQuizAnswerRight('Priya', 'Ananya')).toBe(false);
+    expect(isQuizAnswerRight('S + T', 'S x T')).toBe(false);
+    expect(isQuizAnswerRight('150', 'obtuse')).toBe(false);
+    expect(isQuizAnswerRight('obtuse 150', 'obtuse')).toBe(false);
+  });
+
+  it('needs at least three letters, starting like the word, to shorten it', () => {
+    expect(isQuizAnswerRight('o', 'obtuse')).toBe(false);
+    expect(isQuizAnswerRight('ob', 'obtuse')).toBe(false);
+    expect(isQuizAnswerRight('p', 'parallel')).toBe(false);
+    // "par" is a subsequence of "perpendicular", but it is short for "parallel".
+    expect(isQuizAnswerRight('par', 'perpendicular')).toBe(false);
+    expect(isQuizAnswerRight('perp', 'perpendicular')).toBe(true);
+  });
+
+  it('still needs a month or weekday named when the answer is only words', () => {
+    expect(isQuizAnswerRight('aug', 'August')).toBe(true);
+    expect(isQuizAnswerRight('au', 'August')).toBe(false);
+    expect(isQuizAnswerRight('agt', 'August')).toBe(false);
+    expect(isQuizAnswerRight('July', 'August')).toBe(false);
+    expect(isQuizAnswerRight('thurs', 'Thursday')).toBe(true);
+  });
+
   it('matches a list item by item, in order', () => {
     expect(isQuizAnswerRight('1/5,1/3,1/2', '1/5, 1/3, 1/2')).toBe(true);
     expect(isQuizAnswerRight('1/5 , 1/3 , 1/2', '1/5, 1/3, 1/2')).toBe(true);
