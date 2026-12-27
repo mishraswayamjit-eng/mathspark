@@ -214,7 +214,7 @@ function correctText(q: BankQuestion): string {
   return opt ? opt.text : '';
 }
 
-const COVERAGE = { lessons: 0, made: 0, ids: [] as string[] };
+const COVERAGE = { lessons: 0, made: 0, ids: [] as string[], shapes: {} as Record<string, number> };
 
 describe('Grade 5 gr5_divisibility: every question with a lesson', () => {
   for (const q of bank('grade5/gr5_divisibility.json')) {
@@ -225,6 +225,8 @@ describe('Grade 5 gr5_divisibility: every question with a lesson', () => {
     if (!living) continue;
     COVERAGE.made++;
     COVERAGE.ids.push(q.id);
+    const shape = isDigitScene(living.scene) ? living.scene.mode : 'tree';
+    COVERAGE.shapes[shape] = (COVERAGE.shapes[shape] ?? 0) + 1;
     it(q.id + ': ' + living.scene.title, () => {
       expect(factorLogic.problems(living.scene)).toEqual([]);
       expect(living.intro).toEqual(lesson.beats.slice(0, living.intro.length));
@@ -239,11 +241,24 @@ describe('Grade 5 gr5_divisibility: every question with a lesson', () => {
   it('covers the digit-rule questions', () => {
     // eslint-disable-next-line no-console
     console.log('divisibility coverage', JSON.stringify(COVERAGE));
-    // 59 questions. The rest are prime listing, counting factors, remainders, multiples in a
-    // range, "always divisible" puzzles, two-rule counting, a rule for 7, 11 with stars, and
-    // "all of these" keys.
+    // 59 questions. The rest are prime listing and testing, remainders, multiples in a range,
+    // "always divisible" puzzles, a rule for 7, factor stories that ask something else (the
+    // most friends, the smallest number with 6 factors), and "all of these" keys.
     expect(COVERAGE.lessons).toBe(59);
-    expect(COVERAGE.made).toBeGreaterThanOrEqual(13);
+    expect(COVERAGE.made).toBeGreaterThanOrEqual(22);
+    // Floors per shape: which number passes, digits tried in order, the least to add, hidden
+    // digits worked out (11 with stars, two-rule counting), and factor pairs.
+    expect(COVERAGE.shapes.which ?? 0).toBeGreaterThanOrEqual(8);
+    expect(COVERAGE.shapes.missing ?? 0).toBeGreaterThanOrEqual(2);
+    expect(COVERAGE.shapes.nudge ?? 0).toBeGreaterThanOrEqual(3);
+    expect(COVERAGE.shapes.solve ?? 0).toBeGreaterThanOrEqual(5);
+    expect(COVERAGE.shapes.pairs ?? 0).toBeGreaterThanOrEqual(4);
+    // Every question served before the third pass still is.
+    for (const id of [
+      'EXT_G5_WS_B4_002', 'EXT_G5_WS_B4_005', 'EXT_G5_WS_B4_006', 'EXT_G5_WS_B4_009', 'EXT_G5_WS_B4_010', 'EXT_G5_WS_B4_014',
+      'VAR_EXT_G5_WS_B3_016_02', 'VAR_EXT_G5_WS_B3_017_02', 'VAR_EXT_G5_WS_B4_001_02', 'VAR_EXT_G5_WS_B4_003_02',
+      'VAR_EXT_G5_WS_B4_006_02', 'VAR_EXT_G5_WS_B4_007_02', 'VAR_EXT_G5_WS_B4_012_02',
+    ]) expect(COVERAGE.ids).toContain(id);
   });
 
   it('keeps out a lesson that answers before its working', () => {

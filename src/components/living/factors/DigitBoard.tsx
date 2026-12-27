@@ -21,6 +21,10 @@ import { parseTileKey, STAR, type DigitRow, type DigitScene } from '@/lib/living
  *   - A number that passes gets a ring; one that doesn't fades back, with its rows.
  *   - A missing digit: each try writes its sum and its times-table line side by side; the
  *     digit that works flies up into the stars; the answer is ringed; the check is ticked.
+ *   - Solving for hidden digits (P, Q, ✻): each rule's rows are written under the tiles; when
+ *     a digit is certain it flies up into its tiles; a number crossed off for NOT is struck
+ *     through; every number that fits is divided and ticked.
+ *   - Factor pairs: two pairs to a line, then the count, the answer and the list of factors.
  * A camera keeps the move in view. Only transform and opacity are animated. With reduced
  * motion, each move simply appears in place.
  */
@@ -43,6 +47,8 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
   const [stageW, setStageW] = useState(DIGIT_W);
 
   const lay = useMemo(() => digitLayout(scene), [scene]);
+  /** Is this character a hidden digit (a star, or a solve scene's letter)? */
+  const isHole = (c: string) => c === STAR || (scene.mode === 'solve' && (scene.holes ?? []).some((h) => h.name === c));
   const state = useMemo(() => digitBoardAt(scene, cursor), [scene, cursor]);
   /** The line each row is written on, and the digits tried that did not work. */
   const rowLine = useMemo(() => {
@@ -95,9 +101,26 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
     const track = <T extends gsap.core.Animation>(t: T) => { tweens.push(t); return t; };
 
     // The camera keeps the move a little above the middle of the stage (board units).
-    const focus = focusY(scene, lay, cursor);
     const stageH = stage.clientHeight / scale;
-    const target = Math.round(Math.max(Math.min(0, stageH - lay.height - 4), Math.min(0, stageH * 0.5 - focus)));
+    let focus = focusY(scene, lay, cursor);
+    // A hidden digit flying up into its tiles: keep the tiles in view too, when they fit.
+    const setOf = scene.lines[cursor.line]?.frames[cursor.frame]?.set?.of;
+    const setBox = setOf ? lay.boxes[setOf] : undefined;
+    if (setBox && focus - setBox.y < stageH * 0.8) focus = Math.min(focus, setBox.y + stageH * 0.42);
+    const tall = scene.mode === 'solve' || scene.mode === 'pairs';
+    const lowest = Math.min(0, stageH - lay.height - 4);
+    let target = Math.round(Math.max(lowest, Math.min(0, stageH * (tall ? 0.7 : 0.5) - focus)));
+    if (tall) {
+      // Never cut the tiles or a written row in half at the top edge: hide it, or show all of it.
+      const bands = [
+        ...Object.values(lay.boxes).map((b) => [b.y - 8, b.y + b.h + 8] as const),
+        ...Object.values(lay.rows).map((r) => [r.y - ROW_H / 2, r.y + ROW_H / 2] as const),
+      ];
+      for (const [top, bottom] of bands) {
+        const view = -target;
+        if (view > top + 1 && view < bottom - 1) target = -bottom >= lowest ? -Math.ceil(bottom) : -Math.max(0, Math.floor(top));
+      }
+    }
     const from = Number(cam.dataset.camY ?? target);
     cam.dataset.camY = String(target);
     gsap.set(cam, { y: from });
@@ -173,6 +196,21 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
       });
     });
 
+    // 3b. A hidden digit that is certain flies up from its row into its tiles.
+    if (frame.set) {
+      const set = frame.set;
+      const optRow = (frame.rows ?? []).map((id) => scene.rows.find((x) => x.id === id)).find((x) => x?.kind === 'options' && x.hole === set.hole);
+      const src = optRow ? byKey(`r:${optRow.id}:v0`) : null;
+      const base = Math.max(0, (frame.rows?.length ?? 1) - 1) * move * 0.9 + move * 0.5;
+      scene.numbers.find((x) => x.id === set.of)?.digits.forEach((c, j) => {
+        if (c !== set.hole) return;
+        const el = byKey(`d:${set.of}:${j}`);
+        if (!el) return;
+        if (src) fly(src, boxOf(el), base + j * 0.05, false);
+        track(gsap.fromTo(el, { scale: 1 }, { scale: 1.2, duration: 0.25, delay: base + move * 0.75, yoyo: true, repeat: 1 }));
+      });
+    }
+
     // 3. The digit found flies up into the stars.
     if (frame.fill) {
       const fill = frame.fill;
@@ -219,6 +257,10 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
     ? `Testing numbers with the rule for ${scene.divisor}`
     : scene.mode === 'nudge'
     ? `Finding the last digit of a product, to make ${scene.divisor} divide it`
+    : scene.mode === 'pairs'
+    ? `Finding the factors of ${scene.divisor} in pairs`
+    : scene.mode === 'solve'
+    ? `Working out the hidden digits so that ${scene.divisor} divides the number`
     : `Finding the hidden digit so that ${scene.divisor} divides the number`;
 
   return (
@@ -233,7 +275,6 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
             const shown = state.numbers.has(n.id);
             const box = lay.boxes[n.id];
             const placed = state.places.has(n.id);
-            const filled = state.filled.get(n.id);
             const size = lay.tileSize[n.id];
             return (
               <div key={n.id} style={{ opacity: faded(n.id) ? 0.4 : 1, transition: 'opacity 600ms' }}>
@@ -251,7 +292,8 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
                 {n.digits.map((c, j) => {
                   const p = lay.tiles[`d:${n.id}:${j}`];
                   if (!p) return null;
-                  const star = c === STAR;
+                  const star = isHole(c);
+                  const filled = scene.mode === 'solve' ? state.set.get(`${n.id}:${c}`) : state.filled.get(n.id);
                   const on = lit(`d:${n.id}:${j}`);
                   const ink = star ? (filled !== undefined ? 'var(--color-success)' : 'var(--color-ink-muted)') : placed ? PLACE_INK[j % 2] : 'var(--color-ink)';
                   const bg = on ? 'var(--color-hint)' : star && filled !== undefined ? 'var(--color-success-soft)' : placed ? PLACE_TINT[j % 2] : 'var(--color-card)';
@@ -267,7 +309,7 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
                         scale: on ? '1.1' : undefined, transition: 'background-color 300ms, color 300ms, border-color 300ms, scale 300ms',
                       }}
                     >
-                      {star ? (filled !== undefined ? filled : STAR) : c}
+                      {star ? (filled !== undefined ? filled : c) : c}
                     </div>
                   );
                 })}
@@ -301,17 +343,24 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
                 }}
               >
                 <div className="relative flex items-center gap-[0.28em] whitespace-nowrap text-[18px] font-bold tabular-nums">
-                  {r.tokens.map((t) => (
-                    <span
-                      key={t.id}
-                      data-k={`r:${r.id}:${t.id}`}
-                      className={`inline-block ${t.role === 'label' ? 'text-[16px] font-extrabold' : ''}`}
-                      style={{ visibility: shown ? 'visible' : 'hidden', color: tokenInk(r, t.id, t.text), scale: lit(`r:${r.id}:${t.id}`) ? '1.15' : undefined, transition: 'scale 300ms' }}
-                    >
-                      {t.text}
-                    </span>
-                  ))}
-                  {r.kind === 'result' && (
+                  {r.tokens.map((t) => {
+                    const struck = state.strikes.has(`r:${r.id}:${t.id}`);
+                    return (
+                      <span
+                        key={t.id}
+                        data-k={`r:${r.id}:${t.id}`}
+                        className={`inline-block ${t.role === 'label' ? 'text-[16px] font-extrabold' : ''}`}
+                        style={{
+                          visibility: shown ? 'visible' : 'hidden', color: struck ? 'var(--color-ink-muted)' : tokenInk(r, t.id, t.text),
+                          textDecoration: struck ? 'line-through' : undefined, textDecorationThickness: struck ? '2px' : undefined, opacity: struck ? 0.6 : 1,
+                          scale: lit(`r:${r.id}:${t.id}`) ? '1.15' : undefined, transition: 'scale 300ms, opacity 400ms',
+                        }}
+                      >
+                        {t.text}
+                      </span>
+                    );
+                  })}
+                  {(r.kind === 'result' || r.kind === 'options') && (
                     <span
                       data-row-ring={r.id}
                       aria-hidden="true"
@@ -344,13 +393,20 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
 /** The colour of a row token: place colours for 11, the retry colour for a remainder or "odd". */
 function tokenInk(r: DigitRow, id: string, text: string): string | undefined {
   if (r.kind === 'alt' && r.part !== undefined) return PLACE_INK[r.part];
+  if (r.kind === 'expr' && r.part !== undefined && /^\d/.test(text)) return PLACE_INK[r.part];
+  if (r.kind === 'try' && r.by === 11 && r.part !== undefined && id !== 'eq') return PLACE_INK[r.part];
   if ((r.kind === 'fact' || r.kind === 'last') && (id === 'r' || id === 'pl')) return 'var(--color-retry)';
   if (r.kind === 'end' && id === 'k') return text === 'even' ? 'var(--color-success)' : 'var(--color-retry)';
   if (r.kind === 'end' && id === 'w') return 'var(--color-ink-muted)';
-  if (r.kind === 'try' && id.startsWith('g')) return 'var(--color-action)';
+  if (r.kind === 'try' && id.startsWith('g') && r.by !== 11) return 'var(--color-action)';
   if ((r.kind === 'result' && id === 'v') || (r.kind === 'check' && id === 'Q')) return 'var(--color-success)';
   if (r.kind === 'result' && id === 'w') return 'var(--color-ink-muted)';
   if ((r.kind === 'count' || r.kind === 'adj') && id === 'k') return 'var(--color-action)';
+  if (r.kind === 'options' && id === 'h') return 'var(--color-ink-muted)';
+  if (r.kind === 'options' && /^v\d+$/.test(id)) return 'var(--color-action)';
+  if (r.kind === 'expr' && !/^\d/.test(text) && text !== '+') return 'var(--color-ink-muted)';
+  if (r.kind === 'pick') return 'var(--color-action)';
+  if ((r.kind === 'double' && id === 'S') || (r.kind === 'less' && id === 'e')) return 'var(--color-success)';
   return undefined;
 }
 
@@ -359,6 +415,9 @@ function focusY(scene: DigitScene, lay: DigitLayout, cursor: { line: number; fra
   const frame = scene.lines[cursor.line]?.frames[cursor.frame];
   const ys = (frame?.rows ?? []).map((id) => lay.rows[id]?.y).filter((y): y is number => y !== undefined);
   if (ys.length > 0) return Math.max(...ys);
+  // A move that only lights up rows already written (the pairs meeting): look at them.
+  const litRows = (frame?.lift ?? []).map((k) => /^r:([^:]+):/.exec(k)?.[1]).map((id) => (id ? lay.rows[id]?.y : undefined)).filter((y): y is number => y !== undefined);
+  if (litRows.length > 0) return Math.max(...litRows);
   const shown = frame?.numbers?.[0] ?? frame?.fill?.of;
   if (shown) {
     const box = lay.boxes[shown];

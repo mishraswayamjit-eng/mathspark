@@ -20,6 +20,9 @@
 import type { StepAsk } from '../types';
 import type { RowToken } from './types';
 import { STAR, tokenKey, type DigitFrame, type DigitLine, type DigitNum, type DigitRow, type DigitScene } from './digitTypes';
+import { buildPairs, type PairsInput } from './digitPairs';
+import { buildSolve, type SolveInput } from './digitSolve';
+import { factTokens, hash, listOf, lotsAndMore, ordinal, Refuse, refuse, row, sumTokens, tok, WORD } from './digitWords';
 
 /** The divisors this scene has a digit rule for. */
 export const DIGIT_DIVISORS: ReadonlySet<number> = new Set([2, 3, 4, 6, 8, 9, 11, 12, 18]);
@@ -50,13 +53,9 @@ export const NUDGE_DIVISORS: ReadonlySet<number> = new Set([5, 10]);
 export type DigitSceneInput =
   | { id: string; mode: 'which'; divisor: number; numbers: number[] }
   | { id: string; mode: 'missing'; divisor: number; pattern: string; pick: 'smallest' | 'largest' }
-  | { id: string; mode: 'nudge'; divisor: number; factors: [number, number]; direction: 'add' | 'take' };
-
-class Refuse extends Error {}
-
-function refuse(why: string): never {
-  throw new Refuse(why);
-}
+  | { id: string; mode: 'nudge'; divisor: number; factors: [number, number]; direction: 'add' | 'take' }
+  | SolveInput
+  | PairsInput;
 
 export function whyNotDigits(input: DigitSceneInput): string | null {
   try {
@@ -79,62 +78,9 @@ export function buildDigitScene(input: DigitSceneInput): DigitScene | null {
 function build(input: DigitSceneInput): DigitScene {
   if (input.mode === 'which') return buildWhich(input);
   if (input.mode === 'missing') return buildMissing(input);
+  if (input.mode === 'solve') return buildSolve(input);
+  if (input.mode === 'pairs') return buildPairs(input);
   return buildNudge(input);
-}
-
-// ── Words and tokens ──────────────────────────────────────────────────────────
-
-const WORD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
-
-function hash(s: string): number {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
-  return Math.abs(h);
-}
-
-/** "7", "2 and 3", "2, 3 and 5". */
-function listOf(parts: Array<string | number>): string {
-  const p = parts.map(String);
-  if (p.length <= 1) return p.join('');
-  return p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1];
-}
-
-function ordinal(k: number): string {
-  return k === 1 ? '1st' : k === 2 ? '2nd' : k === 3 ? '3rd' : k + 'th';
-}
-
-/** "9 and 4 more" (one lot), "3 times 7, and 2 more". */
-function lotsAndMore(k: number, q: number, r: number): string {
-  if (r === 0) return `${k} times ${q}`;
-  return q === 1 ? `${k} and ${r} more` : `${k} times ${q}, and ${r} more`;
-}
-
-function tok(id: string, text: string | number, role: RowToken['role']): RowToken {
-  return { id, text: String(text), role };
-}
-
-function row(id: string, kind: DigitRow['kind'], of: string, by: number, tokens: RowToken[], extra: Partial<DigitRow> = {}): DigitRow {
-  return { id, kind, of, by, ...extra, tokens, text: tokens.map((t) => t.text).join(' ') };
-}
-
-/** "a + b + c = s" tokens for digits, each from its tile; the total is 'S'. */
-function sumTokens(values: number[], prefix = 'd'): RowToken[] {
-  const out: RowToken[] = [];
-  values.forEach((v, i) => {
-    if (i > 0) out.push(tok('p' + i, '+', 'op'));
-    out.push(tok(prefix + i, v, 'num'));
-  });
-  out.push(tok('eq', '=', 'op'), tok('S', values.reduce((t, v) => t + v, 0), 'num'));
-  return out;
-}
-
-/** "S = k × q + r" tokens, the S from `sFrom`. */
-function factTokens(s: number, k: number): RowToken[] {
-  const q = Math.floor(s / k);
-  const r = s % k;
-  const out = [tok('S', s, 'num'), tok('eq', '=', 'op'), tok('k', k, 'num'), tok('x', '×', 'op'), tok('q', q, 'num')];
-  if (r > 0) out.push(tok('pl', '+', 'op'), tok('r', r, 'num'));
-  return out;
 }
 
 /** The running sum, said: "7 plus 8 is 15, plus 3 is 18, plus 0 is still 18." */

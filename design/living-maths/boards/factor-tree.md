@@ -508,3 +508,41 @@ for a nudge, "What must we add to 6 to reach an ending of 0 or 5?". None of them
 two-rule counting (4P27Q, 4P8, 3P46Q), "all of these" keys, the rule for 7, the remainder trick (555 + ? by 12),
 multiples in a range and the three-number LCM stories (the tree needs an LCM line the lessons don't write), and
 everything about primes and counting factors. Squares stay deferred.
+
+## Third pass: divisibility (built, 27 Dec 2026)
+
+Two more digit-test shapes on the same board: **solve** (hidden digits worked out with the rules, not tried in
+order; `digitSolve.ts`) and **pairs** (factors found in pairs until they meet; `digitPairs.ts`). Their truth rules
+are in `digitSolveChecks.ts`, written apart from both generators: a plain search over every way of filling the
+hidden digits (and a plain divisor list) decides what is true, and every written row must agree with it.
+
+**Coverage: 22 of 59** `gr5_divisibility` questions with a lesson (was 13; all 13 still served; HCF/LCM unchanged
+at 223). By shape: which 8, digits tried in order 2, least to add 3, **solve 5**, **pairs 4**.
+
+| Shape | Questions | What plays |
+|---|---|---|
+| 11 with stars (56✻8, ✻5✻0) | 2 | The two totals in place colours; the known one is added, the other written with the star (`5 + ✻`); the digit that makes them equal, or 11 apart, is found; why the other way can't happen; the digit flies into the stars |
+| Two rules, count or P + Q (4P27Q, 4P8, 3P46Q) | 3 | Composite split into co-prime rules (`6 = 2 × 3`, `5 × 9 = 45`); the end-of-number rule first fixes Q (one case per digit); the digit sum or the totals for 11 fix P in each case; a digit that is certain flies into its tile; the numbers that fit are written, NOT crosses one off with its division, the count or `5 + 4 = 9` is ringed, each number is divided exactly |
+| Factor pairs (factors of 72, of 60; factors of 180 between 10 and 25; even factors of 120) | 4 | `1 × 72 = 72`, … two pairs to a line; numbers that don't divide are said; the pairs meet; `6 × 2 = 12`; the list of factors (each copied from its pair) is the check, or the factors in range are picked and one is divided, or the odd ones are taken from the total |
+
+**Key frames (in words):**
+1. *✻5✻0 by 11.* `5 + 0 = 5` in teal; `✻ + ✻` in indigo. "Can a digit doubled be 5? No: a double is always even."
+   `5 + 11 = 16`, then (after the turn "Which digit doubled makes 16?") `8 + 8 = 16`; `✻ = 8` is ringed as the 8
+   flies up into both stars; `8580 ÷ 11 = 780 ✓`.
+2. *4P8 divisible by 6, not by 9.* `6 = 2 × 3`; "ends in 8 even"; `4 + 8 = 12`; four tries two to a line, `P = 0, 3,
+   6 or 9`; `408, 438, 468, 498`; `468 ÷ 9 = 52` and 468 is struck through; `3 digits` ringed; three ticked
+   divisions by 6.
+
+**Truth (in short):** each `Q = 0 or 5` lists exactly the digits, of all ten, that pass that rule given what is
+fixed, and its case was allowed by an earlier row; rules are co-prime, multiply to the divisor and run end rules
+first; every sum, product and division written is exactly true; digits come from their tiles or the row that
+fixed them; the numbers written as fitting are exactly what the search finds; the answer is ringed and every
+number that fits ends divided and ticked. Pairs: exactly the factor pairs from 1 up, every number skipped really
+doesn't divide, the lists hold exactly the factors (or the even, odd or in-range ones), squares refused.
+
+**Still refused:** "all of these" keys (7✻14: four digits fit, the key is not a number), the rule for 7 (✻96),
+remainder puzzles (555 + ?, remainders 4 and 7, 59 from three remainders), multiples in a range (between 100 and
+200, 1 to 100, largest below 400), prime listing and testing (primes between 90 and 100, 1 to 50, reversed primes,
+is 97 prime, p, p + 2, p + 4), "always divisible" puzzles, and factor stories that ask something else (the most
+friends with more than 5 each, the smallest number with 6 factors, three squares with 3 factors). Square numbers
+in pairs scenes (one factor pairs with itself) are refused until a lesson counts them that way.

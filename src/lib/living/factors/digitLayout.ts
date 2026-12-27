@@ -10,6 +10,10 @@
  *   missing  the pattern's tiles across the top, the digits we can see added under them,
  *            then one line per digit tried (the sum on the left, the times table on the
  *            right), the answer, and the check
+ *   solve    the pattern's tiles across the top, then one row under another in the order
+ *            they are written; tries or totals written together sit two to a line
+ *   pairs    the number's tiles across the top, the factor pairs two to a line, then the
+ *            count, the answer and the lists one under another
  *
  * Pure and client-safe; the unit tests check nothing overlaps.
  */
@@ -105,6 +109,49 @@ export function digitLayout(scene: DigitScene): DigitLayout {
       y += ROW_H;
     }
     return { width: DIGIT_W, height: y + 22, tileSize, tiles, boxes, rows, times };
+  }
+
+  if (scene.mode === 'solve' || scene.mode === 'pairs') {
+    const n = scene.numbers[0];
+    tileSize[n.id] = TILE_BIG;
+    const w = n.digits.length * (TILE_BIG + GAP) - GAP;
+    const x0 = (DIGIT_W - w) / 2;
+    const tileY = y + TILE_BIG / 2;
+    n.digits.forEach((_, j) => { tiles[`d:${n.id}:${j}`] = { x: x0 + TILE_BIG / 2 + j * (TILE_BIG + GAP), y: tileY }; });
+    boxes[n.id] = { x: x0, y: tileY - TILE_BIG / 2, w, h: TILE_BIG };
+    y += TILE_BIG + 12;
+    const kinds = scene.rows.reduce<Record<string, string>>((m, r) => { m[r.id] = r.kind; return m; }, {});
+    /** Rows that may share a line, two to a line, when written in the same frame (or, for pairs, always). */
+    const twin = (k: string) => (scene.mode === 'pairs' ? k === 'pair' : k === 'try' || k === 'apart');
+    const order: string[][] = [];
+    for (const line of scene.lines) for (const f of line.frames) if (f.rows?.length) order.push(f.rows);
+    if (scene.mode === 'pairs') {
+      // All the pairs share one run of lines, whatever frame wrote them.
+      const pairs = order.flat().filter((id) => kinds[id] === 'pair');
+      const rest = order.map((g) => g.filter((id) => kinds[id] !== 'pair')).filter((g) => g.length);
+      order.splice(0, order.length, pairs, ...rest);
+    }
+    let prevKind = '';
+    for (const group of order) {
+      let i = 0;
+      while (i < group.length) {
+        const id = group[i];
+        const k = kinds[id];
+        if (k === 'check' && prevKind !== 'check') y += 6;
+        if ((k === 'result' || k === 'split' || k === 'known' || k === 'found') && prevKind) y += 4;
+        if (twin(k) && i + 1 < group.length && kinds[group[i + 1]] === k) {
+          rows[id] = { x: DIGIT_W * 0.27, y: y + ROW_H / 2, align: 'center' };
+          rows[group[i + 1]] = { x: DIGIT_W * 0.73, y: y + ROW_H / 2, align: 'center' };
+          i += 2;
+        } else {
+          rows[id] = { x: DIGIT_W / 2, y: y + ROW_H / 2, align: 'center' };
+          i += 1;
+        }
+        y += ROW_H;
+        prevKind = k;
+      }
+    }
+    return { width: DIGIT_W, height: y + 22, tileSize, tiles, boxes, rows };
   }
 
   // Missing digit.

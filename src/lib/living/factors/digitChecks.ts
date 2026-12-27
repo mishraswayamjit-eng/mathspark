@@ -24,12 +24,14 @@
  *   - every number comes from something really on the board; every row is written once;
  *   - at most two turns, each with one right choice; nothing said uses symbols or words a
  *     child must never hear from us.
+ * The 'solve' and 'pairs' scenes get the same walk, then their own rules (digitSolveChecks.ts).
  */
 
 import { cursorsOf } from '../scene';
 import type { RowToken } from './types';
 import { digitBoardAt } from './digitState';
 import { parseTileKey, parseTokenKey, STAR, type DigitFrame, type DigitRow, type DigitScene } from './digitTypes';
+import { pairsChecks, solveChecks } from './digitSolveChecks';
 
 const FORBIDDEN = /\b(wrong|incorrect|failed|error)\b/i;
 /** Spoken lines use words: no maths symbols. */
@@ -95,7 +97,10 @@ function expectedTests(D: number, digits: number[]): { rows: Expect[]; pass: boo
 function check(scene: DigitScene, bad: (msg: string) => void): void {
   if (scene.board !== 'factors' || scene.goal !== 'digits') bad('not a digit-test scene');
   const D = scene.divisor;
-  if (scene.mode === 'nudge' ? D !== 5 && D !== 10 : !DIVISORS.has(D)) { bad(`no digit rule for ${D}`); return; }
+  const own = scene.mode === 'solve' || scene.mode === 'pairs';
+  if (!own && (scene.mode === 'nudge' ? D !== 5 && D !== 10 : !DIVISORS.has(D))) { bad(`no digit rule for ${D}`); return; }
+  /** A hidden digit in a number: a star, or (solve) one of the scene's letters. */
+  const hidden = (c: string) => c === STAR || (scene.mode === 'solve' && (scene.holes ?? []).some((h) => h.name === c));
 
   const numbers = new Map(scene.numbers.map((n) => [n.id, n]));
   if (numbers.size !== scene.numbers.length) bad('a number id is used twice');
@@ -115,6 +120,10 @@ function check(scene: DigitScene, bad: (msg: string) => void): void {
   const shownNumbers = new Set<string>();
   const shownRows: string[] = [];
   const filled = new Map<string, number>();
+  /** solve: hidden digits shown in their tiles, 'n0:P' → the digit and the frame index. */
+  const setAt = new Map<string, { digit: number; at: number }>();
+  const rowAt = new Map<string, number>();
+  let frameNo = -1;
   const verdictAt = new Map<string, { pass: boolean; frame: DigitFrame }>();
   /** Each row's sources, as written. */
   const sources = new Map<string, Record<string, string[]>>();
@@ -126,6 +135,7 @@ function check(scene: DigitScene, bad: (msg: string) => void): void {
   scene.lines.forEach((line, l) => {
     if (line.frames.length === 0) bad(`line ${l}: no frames`);
     line.frames.forEach((frame, f) => {
+      frameNo++;
       const where = `line ${l} frame ${f}`;
       for (const said of [frame.say, frame.ask?.prompt, frame.ask?.ifNot, ...Object.values(frame.ask?.replies ?? {})]) {
         if (said === undefined) continue;
@@ -148,6 +158,8 @@ function check(scene: DigitScene, bad: (msg: string) => void): void {
         filled.set(frame.fill.of, frame.fill.digit);
         fills++;
       }
+      /** Is place j of number n known now (a digit, a filled star, a hidden digit shown)? */
+      const known = (nid: string, c: string) => !hidden(c) || filled.has(nid) || setAt.has(`${nid}:${c}`);
 
       /** A source really on the board now, for a token of row `rid`. */
       const sourceOk = (s: string, rid: string, inFrame: string[]): boolean => {
@@ -155,13 +167,13 @@ function check(scene: DigitScene, bad: (msg: string) => void): void {
         if (s.startsWith('try:')) return true;
         if (s.startsWith('n:')) {
           const n = numbers.get(s.slice(2));
-          return !!n && shownNumbers.has(n.id) && (!n.digits.includes(STAR) || filled.has(n.id));
+          return !!n && shownNumbers.has(n.id) && n.digits.every((c) => known(n.id, c));
         }
         const t = parseTileKey(s);
         if (t) {
           const n = numbers.get(t.num);
           if (!n || !shownNumbers.has(n.id) || t.index >= n.digits.length) return false;
-          return n.digits[t.index] !== STAR || filled.has(n.id);
+          return known(n.id, n.digits[t.index]);
         }
         const k = parseTokenKey(s);
         if (!k || !tokenAt(s)) return false;
@@ -185,12 +197,27 @@ function check(scene: DigitScene, bad: (msg: string) => void): void {
         }
         sources.set(rid, mine);
         rowFrame.set(rid, frame);
+        rowAt.set(rid, frameNo);
       }
       for (const key of Object.keys(frame.from ?? {})) {
         const k = parseTokenKey(key);
         if (!k || !writing.includes(k.row)) bad(`${where}: a source for ${key}, which is not written now`);
       }
       shownRows.push(...writing.filter((rid) => rows.has(rid)));
+      if (frame.set) {
+        const n = numbers.get(frame.set.of);
+        if (scene.mode !== 'solve' || !n || !n.digits.includes(frame.set.hole) || !hidden(frame.set.hole)) bad(`${where}: shows a hidden digit that is not there`);
+        if (!Number.isInteger(frame.set.digit) || frame.set.digit < 0 || frame.set.digit > 9) bad(`${where}: shows ${frame.set.digit} as a digit`);
+        if (n && n.digits[0] === frame.set.hole && frame.set.digit === 0) bad(`${where}: a leading zero`);
+        const key = `${frame.set.of}:${frame.set.hole}`;
+        if (setAt.has(key)) bad(`${where}: shows ${frame.set.hole} twice`);
+        setAt.set(key, { digit: frame.set.digit, at: frameNo });
+      }
+      if (frame.strike) {
+        const k = parseTokenKey(frame.strike);
+        if (scene.mode !== 'solve' || !k || !tokenAt(frame.strike) || !shownRows.includes(k.row)) bad(`${where}: crosses off ${frame.strike}, which is not there`);
+      }
+      if (frame.misses && scene.mode !== 'pairs') bad(`${where}: misses outside a pairs scene`);
 
       for (const s of frame.lift ?? []) {
         const t = parseTileKey(s);
@@ -257,6 +284,20 @@ function check(scene: DigitScene, bad: (msg: string) => void): void {
   };
   const lastFrame = frames[frames.length - 1];
   if (!lastFrame?.tick) bad('the scene does not end on a ticked check');
+  if (own) {
+    const seen = {
+      rows,
+      shownRows,
+      src,
+      rowAt,
+      frames,
+      setAt,
+      tokenAt,
+    };
+    if (scene.mode === 'solve') solveChecks(scene, seen, bad);
+    else pairsChecks(scene, seen, bad);
+    return;
+  }
   const checks = scene.rows.filter((r) => r.kind === 'check');
   if (checks.length !== 1) bad('not exactly one check');
 

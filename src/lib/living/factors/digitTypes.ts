@@ -16,6 +16,14 @@
  *            digit of the product comes from the last digits alone ("7 × 8 = 56"); count up
  *            (or down) to the next 0 or 5; the check works out the whole product, adds the
  *            number found, and divides exactly.
+ *   solve    "56✻8 is a multiple of 11", "4P27Q is divisible by 5 and by 9": the hidden digits
+ *            are worked out, not tried in order. A composite divisor is split into co-prime
+ *            rules (45 = 5 × 9); a last-digit rule goes first and fixes its digit (Q = 0 or 5,
+ *            one case each), then the digit sum or the two totals for 11 fix the other ("13 +
+ *            5 = 18"). Every number that fits is written and divided exactly. (digitSolve.ts)
+ *   pairs    "How many factors does 72 have?": factor pairs from 1 up until they meet, then
+ *            the count (or the factors between two numbers, or the even ones), and the list of
+ *            factors as the check. (digitPairs.ts)
  *
  * A scene is lines of frames like every Living scene. Rows are written lines of tokens;
  * every number on a row says where it came from (a digit tile, an earlier token), so the
@@ -62,7 +70,29 @@ export type DigitRowKind =
   /** "162316 + 4 = 162320": the product with the number found added or taken away (a nudge's check). */
   | 'adj'
   /** "7335 ÷ 9 = 815": the division, done exactly. */
-  | 'check';
+  | 'check'
+  /** "45 = 5 × 9": a composite divisor split into co-prime rules (solve). */
+  | 'split'
+  /** "Q = 0 or 5", "✻ = 9": the digits a rule allows for one hidden digit (solve). */
+  | 'options'
+  /** "5 + ✻": the total for 11 that holds the hidden digit, before it is known (solve). */
+  | 'expr'
+  /** "14 − 11 = 3", "5 + 11 = 16": a total 11 away from the other one (solve). */
+  | 'apart'
+  /** "45270": a number that fits every rule (solve). */
+  | 'found'
+  /** "468 ÷ 9 = 52": a number crossed off because the question says NOT (solve). */
+  | 'out'
+  /** "2 × 36 = 72": a factor pair (pairs). */
+  | 'pair'
+  /** "6 × 2 = 12": pairs, two factors in each (pairs). */
+  | 'double'
+  /** "1, 2, 3, 4, 6, 8": the factors in order, a part of the list per row (pairs). */
+  | 'list'
+  /** "12, 15, 18, 20", "1, 3, 5, 15": the factors picked out (pairs). */
+  | 'pick'
+  /** "16 − 4 = 12": all the factors less the odd ones (pairs). */
+  | 'less';
 
 export interface DigitRow {
   id: string;
@@ -75,6 +105,12 @@ export interface DigitRow {
   part?: 0 | 1;
   /** try, and the fact row after it: the digit tried. */
   digit?: number;
+  /** solve: the hidden digit this row works out (options, try, last). */
+  hole?: string;
+  /** solve: the hidden digits already fixed in this case ("Q = 0"), for options and the rows under it. */
+  given?: Record<string, number>;
+  /** list: which part of the list (0, 1, …). */
+  piece?: number;
   tokens: RowToken[];
   /** The tokens' texts joined by spaces. */
   text: string;
@@ -103,10 +139,16 @@ export interface DigitFrame extends BaseFrame {
   ringRow?: string;
   /** Tick this row: a check that worked. */
   tick?: string;
+  /** solve: a hidden digit is known now; it shows in its tiles. */
+  set?: { of: string; hole: string; digit: number };
+  /** solve: this row is crossed off (the question says NOT). */
+  strike?: string;
+  /** pairs: numbers tried now that don't divide exactly (said, not written). */
+  misses?: number[];
   ask?: StepAsk;
 }
 
-export type DigitLineKind = 'number' | 'try' | 'fill' | 'count' | 'result' | 'check';
+export type DigitLineKind = 'number' | 'try' | 'fill' | 'count' | 'result' | 'check' | 'rule' | 'case' | 'pairs';
 
 export interface DigitLine {
   kind: DigitLineKind;
@@ -118,7 +160,7 @@ export interface DigitLine {
 export interface DigitScene extends SceneBase {
   board: 'factors';
   goal: 'digits';
-  mode: 'which' | 'missing' | 'nudge';
+  mode: 'which' | 'missing' | 'nudge' | 'solve' | 'pairs';
   divisor: number;
   /** missing: which digit the question asks for. */
   pick?: 'smallest' | 'largest';
@@ -126,7 +168,19 @@ export interface DigitScene extends SceneBase {
   direction?: 'add' | 'take';
   numbers: DigitNum[];
   rows: DigitRow[];
-  /** The value the scene ends on: the number that passes (which), the digit in the stars (missing), the number to add or take away (nudge). */
+  /** solve: the hidden digits, each by its letter ('✻' when every star is one digit). */
+  holes?: Array<{ name: string; at: number[] }>;
+  /** solve: the rules, in the order they are used (45 → [5, 9]); co-prime, multiplying to the divisor. */
+  split?: number[];
+  /** solve: "but NOT by 9". */
+  not?: number;
+  /** solve: what is asked: the hidden digit, how many numbers fit, or P + Q. */
+  want?: 'digit' | 'count' | 'sum';
+  /** solve: every way of filling the hidden digits that fits, in the order written. */
+  solutions?: Array<Record<string, number>>;
+  /** pairs: what is asked about the factors. */
+  factorAsk?: { kind: 'count' } | { kind: 'between'; above: number; below: number } | { kind: 'even' };
+  /** The value the scene ends on: the number that passes (which), the digit in the stars (missing), the number to add or take away (nudge), the digit, count or sum (solve), the count (pairs). */
   answer: number;
   lines: DigitLine[];
 }

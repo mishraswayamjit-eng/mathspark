@@ -17,6 +17,11 @@
  *   - the lesson already teaches with the same digit rule (a digit sum written for 3 and 9,
  *     "last two digits" for 4, "last three digits" for 8, "1st and 3rd" for 11, even or odd
  *     for 2, 6 and 18);
+ *   - or it hides digits to work out, "56✻8 is a multiple of 11", "4P27Q is divisible by 5 and
+ *     by 9", "4P8: divisible by 6, NOT by 9" (digitSolve.ts), and asks for the digit, how many
+ *     fit, or "P plus Q"; or it counts factors in pairs, writing "1 × 72 = 72" (or "180 = 1 ×
+ *     180 = 2 × 90 …") and asking how many factors, how many in a range, or how many are even
+ *     (digitPairs.ts);
  *   - its working starts before its answer (a lesson that answers first gets no scene);
  *   - the scene's value is the keyed answer, exactly one number;
  *   - the scene passes every truth rule (digitProblems).
@@ -26,6 +31,8 @@
 import type { TeachBeat } from '@/lib/teach/types';
 import { answeredAt, assembleLesson, keyedIs, writesOf, type LivingLesson } from '../lessonParts';
 import { buildDigitScene, DIGIT_DIVISORS, MISSING_DIVISORS, NUDGE_DIVISORS, type DigitSceneInput } from './digitBuild';
+import type { PairsAsk } from './digitPairs';
+import { SOLVE_RULES, SOLVE_SPLIT } from './digitSolve';
 import { digitProblems } from './digitChecks';
 import { STAR, type DigitScene } from './digitTypes';
 
@@ -34,6 +41,45 @@ const NUDGE = /^(\d+) × (\d+) ([+−]) \? is divisible by (\d+)$/;
 const PATTERN = new RegExp(`^([0-9${STAR}]{3,6}) is (?:divisible by|a multiple of) (\\d+)\\b(.*)$`);
 /** A digit sum the lesson writes: "7 + 8 + 3 + 0 = 18", "12 + 3 + 3 = 18". */
 const DIGIT_SUM = /^\d+(?: \+ \d+)+ = \d+$/;
+/** Hidden digits as letters: "4P27Q is divisible by 5 and by 9". */
+const TWO_RULES = new RegExp(`^([0-9PQ${STAR}]{3,6}) is divisible by (\\d+) and by (\\d+)$`);
+/** "4P8: divisible by 6, NOT by 9". */
+const BUT_NOT = new RegExp(`^([0-9PQ${STAR}]{3,6}): divisible by (\\d+), NOT by (\\d+)$`);
+/** "more than 10, fewer than 25". */
+const BETWEEN = /\bmore than (\d+),? (?:but )?fewer than (\d+)\b/i;
+
+/** Does the lesson teach each rule the way the solve scene uses it? */
+function solveLessonUses(beats: TeachBeat[], before: number, rules: number[]): boolean {
+  const upTo = beats.slice(0, before + 1);
+  const said = upTo.map((b) => b.say).join(' ');
+  const sums = writesOf(upTo).some((w) => DIGIT_SUM.test(w.text.trim()));
+  return rules.every((r) => {
+    switch (r) {
+      case 2: return /\b(even|odd)\b/i.test(said);
+      case 5:
+      case 10: return /\blast digit\b/i.test(said);
+      case 4: return /\blast two digits\b/i.test(said);
+      case 8: return /\blast three digits\b/i.test(said);
+      case 3:
+      case 9: return sums;
+      case 11: return /\b1st(?:,| and) 3rd\b/i.test(said) || /\bevery other digit\b/i.test(said);
+      default: return false;
+    }
+  });
+}
+
+/** Is this written line a chain of factor pairs of one number ("1 × 72 = 72", "180 = 1 × 180 = 2 × 90")? Its number, or null. */
+function pairChain(text: string): number | null {
+  const parts = text.split(' = ').map((p) => p.trim());
+  const first = parts.findIndex((p) => /^1 × \d+$/.test(p));
+  if (first < 0 || parts.length < 2) return null;
+  const N = Number(parts[first].split(' × ')[1]);
+  for (const p of parts) {
+    const m = /^(\d+) × (\d+)$/.exec(p);
+    if (m ? Number(m[1]) * Number(m[2]) !== N : p !== String(N)) return null;
+  }
+  return N;
+}
 
 /** Does the lesson teach this divisor with the rule the scene uses? */
 function lessonUses(beats: TeachBeat[], before: number, divisor: number): boolean {
@@ -93,7 +139,6 @@ export function digitsFromLesson(questionId: string, beats: TeachBeat[], correct
     const pattern = PATTERN.exec(text);
     if (pattern) {
       const divisor = Number(pattern[2]);
-      if (!MISSING_DIVISORS.has(divisor)) return null;
       const stars = Array.from(pattern[1]).filter((c) => c === STAR).length;
       if (stars === 0) return null;
       // Several stars must be one digit, and the lesson must say so.
@@ -102,7 +147,16 @@ export function digitsFromLesson(questionId: string, beats: TeachBeat[], correct
       const words = [...upTo.map((b) => b.say), ...writesOf(upTo).map((x) => x.text)].join(' ');
       const small = /\bsmallest digit\b/i.test(words);
       const large = /\blargest digit\b/i.test(words);
-      if (small === large) return null;
+      if (!MISSING_DIVISORS.has(divisor) || small === large) {
+        // Not "try digits in order": work the one digit out with the rule (11, or one digit that fits).
+        if (small || large || !SOLVE_RULES.has(divisor)) return null;
+        if (!solveLessonUses(beats, answered, [divisor])) return null;
+        const next = beats.findIndex((b, k) => k > w.beat && k < answered);
+        if (next < 0) return null;
+        input = { id: questionId, mode: 'solve', pattern: pattern[1], rules: [divisor], want: 'digit' };
+        start = { beat: next, op: 0 };
+        break;
+      }
       if (!lessonUses(beats, answered, divisor)) return null;
       const next = writes.slice(i + 1).find((x) => x.beat > w.beat);
       if (!next) return null;
@@ -110,6 +164,12 @@ export function digitsFromLesson(questionId: string, beats: TeachBeat[], correct
       start = { beat: next.beat, op: next.op };
       break;
     }
+  }
+  if (!input) {
+    const found = solveOrPairs(questionId, beats, answered);
+    if (!found) return null;
+    input = found.input;
+    start = found.start;
   }
   if (!input || !start) return null;
   // A lesson that answers before it works gets no scene.
@@ -119,4 +179,53 @@ export function digitsFromLesson(questionId: string, beats: TeachBeat[], correct
   if (!keyedIs(correctOptionText, scene.answer)) return null;
   if (digitProblems(scene).length > 0) return null;
   return assembleLesson(beats, scene, start);
+}
+
+/** Hidden letters (4P27Q) or factor pairs: the input and where the scene starts, or null. */
+function solveOrPairs(questionId: string, beats: TeachBeat[], answered: number): { input: DigitSceneInput; start: { beat: number; op: number } } | null {
+  const writes = writesOf(beats).filter((w) => w.beat < answered);
+  const upTo = beats.slice(0, answered + 1);
+  const words = [...upTo.map((b) => b.say), ...writesOf(upTo).map((x) => x.text)].join(' ');
+  for (const w of writes) {
+    const text = w.text.trim();
+    const two = TWO_RULES.exec(text);
+    const butNot = BUT_NOT.exec(text);
+    if (two || butNot) {
+      const pattern = (two ?? butNot)![1];
+      if (!/\d/.test(pattern)) return null;
+      const holes = Array.from(new Set(Array.from(pattern).filter((c) => !/\d/.test(c))));
+      const sum = holes.length === 2 && new RegExp(`\\b${holes[0]} (?:plus|\\+) ${holes[1]}\\b`).test(words);
+      const count = /\bhow many\b/i.test(words);
+      if (sum === count) return null;
+      const want = sum ? 'sum' : 'count';
+      let input: DigitSceneInput;
+      let rules: number[];
+      if (two) {
+        rules = [Number(two[2]), Number(two[3])];
+        input = { id: questionId, mode: 'solve', pattern, rules, want };
+      } else {
+        const composite = Number(butNot![2]);
+        rules = SOLVE_SPLIT[composite] ?? [];
+        if (rules.length === 0) return null;
+        input = { id: questionId, mode: 'solve', pattern, rules: [], composite, not: Number(butNot![3]), want };
+      }
+      if (!solveLessonUses(beats, answered, rules)) return null;
+      const next = beats.findIndex((b, k) => k > w.beat && k < answered);
+      if (next < 0) return null;
+      return { input, start: { beat: next, op: 0 } };
+    }
+    const N = pairChain(text);
+    if (N !== null) {
+      if (!/\bpairs?\b/i.test(upTo.map((b) => b.say).join(' '))) return null;
+      const before = writes.filter((x) => x.beat < w.beat || (x.beat === w.beat && x.op < w.op)).map((x) => x.text);
+      const range = before.map((x) => BETWEEN.exec(x)).find((m) => m);
+      let ask: PairsAsk | null = null;
+      if (range) ask = { kind: 'between', above: Number(range[1]), below: Number(range[2]) };
+      else if (before.some((x) => /\bhow many are even\b/i.test(x))) ask = { kind: 'even' };
+      else if (writesOf(upTo).some((x) => new RegExp(`^${N} has \\d+ factors$`).test(x.text.trim()))) ask = { kind: 'count' };
+      if (!ask) return null;
+      return { input: { id: questionId, mode: 'pairs', n: N, ask }, start: { beat: w.beat, op: w.op } };
+    }
+  }
+  return null;
 }

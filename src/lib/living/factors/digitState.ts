@@ -18,6 +18,10 @@ export interface DigitBoardState {
   verdicts: Map<string, boolean>;
   /** Patterns whose stars hold the digit found. */
   filled: Map<string, number>;
+  /** solve: hidden digits shown in their tiles, keyed '<number>:<letter>'. */
+  set: Map<string, number>;
+  /** solve: row tokens crossed off ('r:<row>:<token>'). */
+  strikes: Set<string>;
   ringRows: Set<string>;
   ticks: Set<string>;
   /** Lit while the current phrase is said. */
@@ -32,6 +36,8 @@ export function digitBoardAt(scene: DigitScene, cursor: Cursor): DigitBoardState
     places: new Set(),
     verdicts: new Map(),
     filled: new Map(),
+    set: new Map(),
+    strikes: new Set(),
     ringRows: new Set(),
     ticks: new Set(),
     lifts: new Set(),
@@ -46,6 +52,8 @@ export function digitBoardAt(scene: DigitScene, cursor: Cursor): DigitBoardState
       for (const id of frame.rows ?? []) state.rows.add(id);
       if (frame.verdict) state.verdicts.set(frame.verdict.of, frame.verdict.pass);
       if (frame.fill) state.filled.set(frame.fill.of, frame.fill.digit);
+      if (frame.set) state.set.set(`${frame.set.of}:${frame.set.hole}`, frame.set.digit);
+      if (frame.strike) state.strikes.add(frame.strike);
       if (frame.ringRow) state.ringRows.add(frame.ringRow);
       if (frame.tick) state.ticks.add(frame.tick);
       if (l === cursor.line && f === last) state.lifts = new Set(frame.lift ?? []);
