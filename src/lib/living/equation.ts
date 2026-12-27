@@ -28,7 +28,7 @@ export function tokensToText(tokens: Token[]): string {
     const prev = i > 0 ? tokens[i - 1] : undefined;
     if (t.kind === 'term') out += signShown(prev, t.sign) + t.body;
     else if (t.kind === 'frac') out += signShown(prev, t.sign) + t.num + '/' + t.den;
-    else if (t.kind === 'open') out += '(';
+    else if (t.kind === 'open') out += (t.sign ? signShown(prev, t.sign) : '') + '(';
     else if (t.kind === 'close') out += ')';
     else out += ' = ';
   }

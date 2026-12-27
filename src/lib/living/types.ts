@@ -25,6 +25,8 @@ export interface TermToken {
 export interface MarkToken {
   kind: 'open' | 'close' | 'equals';
   id: string;
+  /** Only on a bracket with no number in front: the sign written before it, "x + (x + 5)". */
+  sign?: '+' | '−';
 }
 
 /** A fraction written with a bar: "7x over 7". Signs are not used inside. */

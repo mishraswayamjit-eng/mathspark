@@ -87,8 +87,10 @@ export interface FlowLine {
    * solve (the default): a step of the solution, true at the answer and only there.
    * check: the first line with the answer put in for the variable, worked out until both
    * sides are the same number.
+   * finish: what the question asks for once the answer is known ("4x + 1"), on the left,
+   * worked out on the right with the answer put in, until it is one number.
    */
-  kind?: 'solve' | 'check';
+  kind?: 'solve' | 'check' | 'finish';
   /** The line written out. The tests check it matches the tokens. */
   text: string;
   tokens: Token[];
@@ -99,6 +101,8 @@ export interface FlowScene {
   id: string;
   title: string;
   check: { variable: string; value: number };
+  /** When the question asks for more than the unknown: what it asks for, and what that comes to. */
+  finish?: { expression: string; value: number };
   lines: FlowLine[];
 }
 

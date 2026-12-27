@@ -140,7 +140,8 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
     const tokenEl = (line: number, id: string) => board.querySelector<HTMLElement>(`[data-k="${line}:${id}"]`);
     const zoneEl = (line: number, side: 'left' | 'right') => board.querySelector<HTMLElement>(`[data-zone="${line}:${side}"]`);
     const notes = notesRef.current;
-    const prev = prevRef.current;
+    // Mounted on the first move (after a story told on the ordinary board): play it from an empty board.
+    const prev = prevRef.current ?? (cursor.line === 0 && cursor.frame === 0 ? boardAt(scene, { line: 0, frame: -1 }) : null);
     // A re-run for the same move (the text was re-fitted) redraws without playing it again.
     const fresh = lastKeyRef.current !== cursorKey;
     lastKeyRef.current = cursorKey;
@@ -238,7 +239,8 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       })();
       if (!el) return null;
       const strikeOn = onNote ? el.dataset.line ?? '' : key.split(':')[0];
-      const b = boxOf(el);
+      // A bracket crossed out keeps the sign before it ("+ (" → "+"): cross out the bracket alone.
+      const b = boxOf(el.querySelector<HTMLElement>('[data-glyph]') ?? el);
       const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       l.setAttribute('x1', String(b.x - 3));
       l.setAttribute('y1', String(b.y + b.h * 0.62));
@@ -558,6 +560,15 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
           <>
             {sign.trim() && <span className={sign.startsWith(' ') ? 'mx-[0.2em]' : 'mr-[0.04em]'}>{sign.trim()}</span>}
             <span>{t.kind === 'term' ? body(t.body) : body(t.num + '/' + t.den)}</span>
+          </>
+        );
+      } else if (t.kind === 'open' && t.sign) {
+        // A bracket with no number in front keeps the sign before it: "x + (x + 5)".
+        const sign = signShown(prevTok, t.sign);
+        inner = (
+          <>
+            {sign.trim() && <span className={sign.startsWith(' ') ? 'mx-[0.2em]' : 'mr-[0.04em]'}>{sign.trim()}</span>}
+            <span data-glyph="">(</span>
           </>
         );
       } else {

@@ -24,7 +24,9 @@ import { registerVoiceSignatures } from '@/lib/speech/serverVoice';
  *
  * When the lesson comes with a Living Maths version (`living`), that plays
  * instead, through the same player: the working flows down the page and each
- * sentence has one move (src/components/living/FlowBoard.tsx).
+ * sentence has one move (src/components/living/FlowBoard.tsx). The lesson's
+ * own story before the equation, and its own ending when the question asks for
+ * more than the scene works out, play on the ordinary board (src/lib/living/beats.ts).
  *
  * Everything shown and said is pre-written, pre-checked content. The choices
  * a child taps here are part of the lesson only: nothing is recorded or scored.
@@ -249,8 +251,10 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
         ))}
       </div>
 
-      {/* The board. A new key draws it afresh (say it again, back a step, watch again). */}
-      {plan && living ? (
+      {/* The board. A new key draws it afresh (say it again, back a step, watch again).
+          A Living lesson's own intro and ending (story, figures, what is asked after
+          the unknown) draw on the ordinary board; the scene draws on the Living board. */}
+      {plan && living && plan.parts[Math.min(view.index, plan.parts.length - 1)] === 'scene' ? (
         <div className="space-y-2">
           {living.story.length > 0 && (
             <div className="rounded-control border-2 border-line bg-white px-4 py-2">

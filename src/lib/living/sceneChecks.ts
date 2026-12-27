@@ -15,6 +15,9 @@
  *   - every move points at something that is really there;
  *   - every token of a line is shown exactly once;
  *   - the answer line is "x = value" and is ringed;
+ *   - finish lines (what the question asks for, "4x + 1") come after the check, keep
+ *     the same left side, are worth it at the answer, and end ringed on the scene's
+ *     finish value;
  *   - nothing said uses words a child must never hear from us.
  */
 
@@ -66,6 +69,11 @@ function check(scene: FlowScene, bad: (msg: string) => void): void {
       if (line.text.includes(variable)) bad(`${where}: the unknown is still there`);
       if (!close(evaluate(left, variable, value), evaluate(firstLeft, variable, value))) bad(`${where}: left side is not worth the first line's left side`);
       if (!close(evaluate(right, variable, value), evaluate(firstRight, variable, value))) bad(`${where}: right side is not worth the first line's right side`);
+    } else if (line.kind === 'finish') {
+      if (!left.includes(variable)) bad(`${where}: what is asked for has no unknown`);
+      if (right.includes(variable)) bad(`${where}: the unknown is still on the right`);
+      if (scene.finish && left.trim() !== scene.finish.expression) bad(`${where}: the left side is not what is asked for`);
+      if (!close(evaluate(left, variable, value), evaluate(right, variable, value))) bad(`${where}: the right side is not worth what is asked for`);
     } else {
       if (!close(evaluate(left, variable, value), evaluate(right, variable, value))) bad(`${where}: not true at the answer`);
       const only = solveLinear(line.text, variable);
@@ -96,6 +104,8 @@ function check(scene: FlowScene, bad: (msg: string) => void): void {
         shown.push(id);
         const sources = frame.from?.[id];
         if (!sources && l > 0 && !above.has(id)) bad(`${where}: ${id} has no source and is not on the line above`);
+        // Written fresh, from nothing: only what the question asks for, on a finish line.
+        if (sources && sources.length === 0 && line.kind !== 'finish') bad(`${where}: ${id} is written from nothing`);
         for (const s of sources ?? []) if (!sourceOk(s, l, above)) bad(`${where}: ${id} comes from nothing (${s})`);
       }
       for (const s of frame.strike ?? []) {
@@ -124,17 +134,29 @@ function check(scene: FlowScene, bad: (msg: string) => void): void {
   const cursors = allCursors(scene);
   for (const c of cursors) boardAt(scene, c);
   const end = boardAt(scene, cursors[cursors.length - 1]);
-  const solveCount = scene.lines.findIndex((line) => line.kind === 'check');
-  const solving = solveCount < 0 ? scene.lines.length : solveCount;
-  if (scene.lines.slice(solving).some((line) => line.kind !== 'check')) bad('a solving line comes after the check');
+  // Solving lines, then check lines, then finish lines.
+  const kinds = scene.lines.map((line) => line.kind ?? 'solve');
+  const order = { solve: 0, check: 1, finish: 2 };
+  for (let i = 1; i < kinds.length; i++) if (order[kinds[i]] < order[kinds[i - 1]]) bad(`line ${i}: a ${kinds[i]} line comes after a ${kinds[i - 1]} line`);
+  const solving = kinds.filter((k) => k === 'solve').length;
+  const checkEnd = solving + kinds.filter((k) => k === 'check').length;
   const answer = scene.lines[solving - 1];
   if (!answer || answer.text !== `${variable} = ${formatValue(value)}`) bad('the last solving line is not the answer');
   if (!end.rings.has(solving - 1)) bad('the answer is not ringed');
-  if (solving < scene.lines.length) {
-    const last = scene.lines[scene.lines.length - 1];
+  if (checkEnd > solving) {
+    const last = scene.lines[checkEnd - 1];
     const [a, b] = last.text.split('=').map((side) => side.trim());
     if (a !== b) bad('the check does not end with the same number on both sides');
-    if (!end.ticks.has(scene.lines.length - 1)) bad('the check is not ticked');
+    if (!end.ticks.has(checkEnd - 1)) bad('the check is not ticked');
+  }
+  const finishing = scene.lines.length > checkEnd;
+  if (finishing !== !!scene.finish) bad('finish lines and the scene\'s finish do not agree');
+  if (finishing && scene.finish) {
+    if (checkEnd === solving) bad('the finish comes before the answer is checked');
+    const last = scene.lines[scene.lines.length - 1];
+    const result = last.text.split('=')[1].trim();
+    if (result !== formatValue(scene.finish.value)) bad('the finish does not end on its value');
+    if (!end.rings.has(scene.lines.length - 1)) bad('the finish is not ringed');
   }
   for (const { note } of Array.from(end.notes.values())) if (note.place === 'slot') bad(`working note ${note.id} is never used`);
 }

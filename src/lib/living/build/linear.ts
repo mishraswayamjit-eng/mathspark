@@ -3,17 +3,19 @@
  * teacher writes it down the page.
  *
  *   open brackets        4(3x − 5)  →  12x − 20       (the 4 follows into each term)
+ *                        x + (x + 5) →  x + x + 5     (nothing in front: the brackets go)
  *   collect like terms   12x − 2x   →  10x
  *   swap sides           when the right side has more of the unknown
  *   move the unknown     − 3x on both sides
  *   move the numbers     + 34 on both sides
  *   divide               both sides by 7
  *   ring the answer, then check it: put the answer back into the first line
+ *   finish               when the question asks for more ("4x + 1"), work that out
  *
  * Everything is worked out here, in exact fractions: no model is called, ever.
  * Narration comes from fixed sentence templates. When an equation does not fit
- * (two unknowns, x times x, a bracket with no number before it, an answer that
- * is not a tidy decimal, a line too long for a phone), `buildLinearScene`
+ * (two unknowns, x times x, a minus before a bracket, an answer that is not a
+ * tidy decimal, a line too long for a phone), `buildLinearScene`
  * returns null and the question keeps its ordinary lesson.
  *
  * Every scene it makes is checked by src/lib/__tests__/livingGenerate.test.ts
@@ -39,11 +41,13 @@ interface Term {
 
 interface Group {
   kind: 'group';
-  /** The id of the number in front of the bracket. */
+  /** The id of the number in front of the bracket (the bracket's own id when `bare`). */
   id: string;
   open: string;
   close: string;
   mult: Q;
+  /** No number in front, "x + (x + 5)": the brackets just go. `mult` is 1. */
+  bare: boolean;
   terms: Term[];
 }
 
@@ -72,7 +76,7 @@ function lexSide(src: string): Lex[] {
       i = j;
       continue;
     }
-    if (/[a-z]/.test(ch)) { out.push({ t: 'var', s: ch }); i++; continue; }
+    if (/[a-zA-Z]/.test(ch)) { out.push({ t: 'var', s: ch }); i++; continue; }
     if (ch === '−' || ch === '-') { out.push({ t: 'op', s: '−' }); i++; continue; }
     if (ch === '+' || ch === '(' || ch === ')') { out.push({ t: 'op', s: ch }); i++; continue; }
     refuse('character ' + ch);
@@ -137,7 +141,15 @@ function readSide(src: string, letter: { v: string }, newId: () => string): Item
     const negative = readSign(r, !first);
     first = false;
     const tok = r.peek();
-    if (tok && tok.t === 'op' && tok.s === '(') refuse('bracket with no number in front');
+    if (tok && tok.t === 'op' && tok.s === '(') {
+      // A bracket with nothing in front: "x + (x + 5)". After a minus every sign
+      // inside would turn over, which this generator does not teach.
+      if (negative) refuse('minus before a bracket');
+      r.next();
+      const open = newId();
+      items.push(readGroup(r, { kind: 'group', id: open, open, close: '', mult: R.ONE, bare: true, terms: [] }, letter, newId));
+      continue;
+    }
     if (tok && tok.t === 'num') {
       const t = r.next() as Lex;
       const n2 = r.peek();
@@ -146,21 +158,8 @@ function readSide(src: string, letter: { v: string }, newId: () => string): Item
         r.next();
         const mult = R.parseDecimal(t.s);
         if (R.isZero(mult)) refuse('zero multiplier');
-        const g: Group = { kind: 'group', id: newId(), open: newId(), close: '', mult: negative ? R.neg(mult) : mult, terms: [] };
-        let innerFirst = true;
-        for (;;) {
-          const p = r.peek();
-          if (!p) refuse('unclosed bracket');
-          if (p.t === 'op' && p.s === ')') { r.next(); break; }
-          const neg2 = readSign(r, !innerFirst);
-          innerFirst = false;
-          g.terms.push(readTerm(r, neg2, letter, newId));
-        }
-        if (g.terms.length < 2) refuse('bracket with one term');
-        g.close = newId();
-        const p = r.peek();
-        if (p && !(p.t === 'op' && (p.s === '+' || p.s === '−'))) refuse('something after a bracket');
-        items.push(g);
+        const g: Group = { kind: 'group', id: newId(), open: newId(), close: '', mult: negative ? R.neg(mult) : mult, bare: false, terms: [] };
+        items.push(readGroup(r, g, letter, newId));
         continue;
       }
       items.push(termFromNumber(t, r, negative, letter, newId));
@@ -173,6 +172,24 @@ function readSide(src: string, letter: { v: string }, newId: () => string): Item
   }
   if (items.length === 0) refuse('empty side');
   return items;
+}
+
+/** The terms of a bracket whose "(" has been read, up to and including ")". */
+function readGroup(r: Reader, g: Group, letter: { v: string }, newId: () => string): Group {
+  let innerFirst = true;
+  for (;;) {
+    const p = r.peek();
+    if (!p) refuse('unclosed bracket');
+    if (p.t === 'op' && p.s === ')') { r.next(); break; }
+    const neg2 = readSign(r, !innerFirst);
+    innerFirst = false;
+    g.terms.push(readTerm(r, neg2, letter, newId));
+  }
+  if (g.terms.length < 2) refuse('bracket with one term');
+  g.close = newId();
+  const p = r.peek();
+  if (p && !(p.t === 'op' && (p.s === '+' || p.s === '−'))) refuse('something after a bracket');
+  return g;
 }
 
 function termFromNumber(t: Lex, r: Reader, negative: boolean, letter: { v: string }, newId: () => string): Term {
@@ -264,8 +281,12 @@ function sideTokens(items: Item[], letter: string): Token[] {
     if (it.kind === 'term') {
       out.push(termToken(it.id, it.coef, it.x, letter));
     } else {
-      out.push(termToken(it.id, it.mult, false, letter));
-      out.push({ kind: 'open', id: it.open });
+      if (it.bare) {
+        out.push({ kind: 'open', id: it.open, sign: '+' });
+      } else {
+        out.push(termToken(it.id, it.mult, false, letter));
+        out.push({ kind: 'open', id: it.open });
+      }
       for (const t of it.terms) out.push(termToken(t.id, t.coef, t.x, letter));
       out.push({ kind: 'close', id: it.close });
     }
@@ -307,6 +328,11 @@ export interface LinearSceneInput {
   equation: string;
   /** What is said as the equation is written. Default: "Here is our equation…". */
   firstSay?: string;
+  /**
+   * What the question asks for, when it is more than the unknown: "4x + 1". After the
+   * check, it is worked out with the answer put in (finish lines).
+   */
+  target?: string;
 }
 
 /** Why the generator will not teach this equation, or null when it will. For coverage reports. */
@@ -330,7 +356,7 @@ export function buildLinearScene(input: LinearSceneInput): FlowScene | null {
   }
 }
 
-type Write = (tokens: Token[], frames: Frame[], kind?: 'check') => void;
+type Write = (tokens: Token[], frames: Frame[], kind?: 'check' | 'finish') => void;
 
 function build(input: LinearSceneInput): FlowScene {
   const parts = input.equation.split('=');
@@ -371,11 +397,24 @@ function build(input: LinearSceneInput): FlowScene {
       frames.push({ say: 'The parts with no brackets come straight down.', show: [...straight, 'eq'] });
       eqShown = true;
     }
+    // Brackets with nothing in front: the brackets are crossed out and what was inside comes down.
+    const bare = [...left, ...right].filter((it): it is Group => it.kind === 'group' && it.bare);
+    if (bare.length > 0) {
+      frames.push({
+        say: bare.length === 1
+          ? 'No number multiplies the bracket, so we can just take the brackets away. What was inside comes straight down.'
+          : 'No number multiplies these brackets, so we can just take the brackets away. What was inside comes straight down.',
+        strike: bare.flatMap((g) => [g.open, g.close]),
+        show: [...bare.flatMap((g) => g.terms.map((t) => t.id)), ...(eqShown ? [] : ['eq'])],
+      });
+      eqShown = true;
+    }
     let gi = 0;
     const expand = (items: Item[]): Term[] => {
       const out: Term[] = [];
       for (const it of items) {
         if (it.kind === 'term') { out.push(it); continue; }
+        if (it.bare) { out.push(...it.terms); continue; }
         const ink: Ink = gi++ % 2 === 0 ? 'a' : 'b';
         frames.push({
           say: `The ${sayNum(it.mult)} multiplies everything in its bracket.`,
@@ -653,6 +692,8 @@ function build(input: LinearSceneInput): FlowScene {
   }
   lines[lines.length - 1].frames.push({ say: `So ${letter} equals ${sayNum(value)}!`, ring: true });
 
+  const answerLine = lines.length - 1;
+
   // 7. Check: put the answer back into the first line ───────────────────────
   const total = buildCheck(first.left, first.right, value, valueId, letter, newId, newNote, write);
   lines[lines.length - 1].frames.push({
@@ -660,10 +701,172 @@ function build(input: LinearSceneInput): FlowScene {
     tick: true,
   });
 
+  // 8. Finish: what the question asks for, with the answer put in ────────────
+  let finish: FlowScene['finish'];
+  if (input.target !== undefined) {
+    const items = readSide(input.target, { v: letter }, newId);
+    if (items.some((it) => it.kind === 'group')) refuse('a bracket in what is asked for');
+    if (!items.some((it) => it.kind === 'term' && it.x)) refuse('what is asked for has no unknown');
+    const terms = items as Term[];
+    const result = buildFinish(terms, value, answerLine, valueId, letter, newId, newNote, write);
+    lines[lines.length - 1].frames.push({ say: cap(`So ${sayExpression(terms, letter)} is ${sayNum(result)}!`), ring: true });
+    finish = { expression: tokensToText(sideTokens(terms, letter)), value: R.toNumber(result) };
+  }
+
   // A last guard: the equation as written has exactly this answer.
   const solved = solveLinear(lines[0].text, letter);
   if (solved === null || Math.abs(solved - R.toNumber(value)) > 1e-9) refuse('answer does not check');
-  return { id: input.id, title: input.equation, check: { variable: letter, value: R.toNumber(value) }, lines };
+  return {
+    id: input.id,
+    title: input.equation,
+    check: { variable: letter, value: R.toNumber(value) },
+    ...(finish ? { finish } : {}),
+    lines,
+  };
+}
+
+/** "4 x plus 1", "12 x take away 14". */
+function sayExpression(terms: Term[], letter: string): string {
+  return sayWorking(terms.map((t) => ({ text: sayTerm(R.abs(t.coef), t.x, letter), negative: R.sign(t.coef) < 0 })));
+}
+
+/**
+ * Finish lines: what the question asks for ("4x + 1") on the left, and on the right
+ * the same with the answer put in, worked out until it is one number. The left side
+ * stays as it is on every line. Returns what it comes to.
+ */
+function buildFinish(
+  terms: Term[], value: Q, answerLine: number, valueId: string, letter: string,
+  newId: () => string, newNote: () => string, write: Write,
+): Q {
+  const k = (id: string) => 'f' + id;
+  const left = sideTokens(terms, letter);
+  const leftIds = left.map((t) => t.id);
+
+  // Line 1: what is asked for, then the answer put in.
+  const right1: Token[] = terms.map((t) => ({ kind: 'term', id: k(t.id), sign: tokenSign(t.coef), body: shownAt(t, value) }));
+  const from1: Record<string, string[]> = {};
+  for (const id of leftIds) from1[id] = [];
+  const from2: Record<string, string[]> = {};
+  for (const t of terms) from2[k(t.id)] = t.x ? ['L' + answerLine + ':' + valueId] : [];
+  write([...left, EQ, ...right1], [
+    { say: cap(`The question asks for ${sayExpression(terms, letter)}.`), show: [...leftIds, 'eq'], from: from1 },
+    {
+      say: `We know ${letter} is ${sayNum(value)}, so we put ${sayNum(value)} in place of ${letter}.`,
+      show: right1.map((t) => t.id),
+      from: from2,
+      focus: terms.filter((t) => t.x).map((t) => k(t.id)),
+    },
+  ], 'finish');
+
+  // Line 2: work out each "times".
+  type Part = { id: string; v: Q };
+  let parts: Part[] = terms.map((t) => ({ id: k(t.id), v: worthAt(t, value) }));
+  const needsWork = (t: Term) => t.x && !R.isOne(R.abs(t.coef));
+  if (terms.some(needsWork)) {
+    const frames: Frame[] = [];
+    const plain = terms.filter((t) => !needsWork(t)).map((t) => k(t.id));
+    frames.push({ say: plain.length > 0 ? 'The plain numbers come straight down. Now work out each part.' : 'Now work out each part.', show: [...leftIds, 'eq', ...plain] });
+    let ink: Ink = 'a';
+    parts = terms.map((t) => {
+      if (!needsWork(t)) return { id: k(t.id), v: worthAt(t, value) };
+      const id = newId();
+      const note = newNote();
+      const w = workOut(t, value, k);
+      frames.push({
+        say: cap(w.say), lift: w.lift, liftInk: ink,
+        notes: [{ id: note, text: w.text, place: 'slot', at: id, kind: 'value', ink, from: w.fromIds }],
+        show: [id], from: { [id]: ['note:' + note] }, focus: [id], focusInk: ink,
+      });
+      ink = ink === 'a' ? 'b' : 'a';
+      return { id, v: w.v };
+    });
+    write([...left, EQ, ...parts.map((p): Token => ({ kind: 'term', id: p.id, sign: tokenSign(p.v), body: num(p.v) }))], frames, 'finish');
+  }
+
+  // Line 3: add it up.
+  const total = parts.reduce((s, p) => R.add(s, p.v), R.ZERO);
+  if (parts.length > 1) {
+    const id = newId();
+    const note = newNote();
+    const words = sayWorking(parts.map((p) => ({ text: num(p.v), negative: R.sign(p.v) < 0 })));
+    write([...left, EQ, { kind: 'term', id, sign: tokenSign(total), body: num(total) }], [{
+      say: cap(`${words} is ${sayNum(total)}.`),
+      lift: parts.map((p) => p.id), liftInk: 'a',
+      notes: [{ id: note, text: joined(parts.map((p) => ({ coef: p.v, x: false })), 'x'), place: 'slot', at: id, kind: 'value', ink: 'a', from: parts.map((p) => p.id) }],
+      show: [...leftIds, 'eq', id], from: { [id]: ['note:' + note] }, focus: [id],
+    }], 'finish');
+  }
+  return total;
+}
+
+function tokenSign(a: Q): '+' | '−' {
+  return R.sign(a) < 0 ? '−' : '+';
+}
+
+/** A number as the check writes it: "7", "(−2)". */
+function valueText(value: Q): string {
+  return inBrackets(value);
+}
+
+/** What a term is worth with the answer put in. */
+function worthAt(t: Term, value: Q): Q {
+  return t.x ? R.mul(t.coef, value) : t.coef;
+}
+
+/** A term with the answer put in, without its sign: "3×7", "7", "(−2)", "15". */
+function shownAt(t: Term, value: Q): string {
+  if (!t.x) return num(t.coef);
+  const a = R.abs(t.coef);
+  return R.isOne(a) ? valueText(value) : num(a) + '×' + valueText(value);
+}
+
+/** The terms of a bracket with the answer put in, as a working note writes them: "3×7 + 5". */
+function shownInside(terms: Term[], value: Q): string {
+  return terms
+    .map((t, i) => (i === 0 ? (R.sign(t.coef) < 0 ? '−' : '') : (R.sign(t.coef) < 0 ? ' − ' : ' + ')) + shownAt(t, value))
+    .join('');
+}
+
+/**
+ * One part of a line with the answer put in, worked out to a number: a bracket
+ * ("4(3×7 − 5)" is 64), or a number of lots of the unknown ("3×7" is 21).
+ * `k` gives the id the part's tokens have on the line being worked from.
+ */
+function workOut(it: Item, value: Q, k: (id: string) => string): { v: Q; text: string; say: string; lift: string[]; fromIds: string[] } {
+  if (it.kind === 'term') {
+    const v = worthAt(it, value);
+    return {
+      v,
+      text: `${signed(it.coef, false, 'x')} × ${valueText(value)}`,
+      say: `${sayNum(it.coef)} times ${sayNum(value)} is ${sayNum(v)}.`,
+      lift: [k(it.id)],
+      fromIds: [k(it.id)],
+    };
+  }
+  const inner = it.terms.reduce((s, t) => R.add(s, worthAt(t, value)), R.ZERO);
+  const working = sayWorking(it.terms.map((t) => {
+    const a = R.abs(t.coef);
+    return { text: t.x ? (R.isOne(a) ? sayNum(value) : `${num(a)} times ${sayNum(value)}`) : num(a), negative: R.sign(t.coef) < 0 };
+  }));
+  const inside = it.terms.map((t) => k(t.id));
+  if (it.bare) {
+    return {
+      v: inner,
+      text: shownInside(it.terms, value),
+      say: `Inside the bracket, ${working} is ${sayNum(inner)}.`,
+      lift: [k(it.open), ...inside, k(it.close)],
+      fromIds: inside,
+    };
+  }
+  const v = R.mul(it.mult, inner);
+  return {
+    v,
+    text: `${signed(it.mult, false, 'x')} × ${inBrackets(inner)}`,
+    say: `Inside the bracket, ${working} is ${sayNum(inner)}, and ${sayNum(it.mult)} times ${sayNum(inner)} is ${sayNum(v)}.`,
+    lift: [k(it.id), k(it.open), ...inside, k(it.close)],
+    fromIds: [k(it.id), ...inside],
+  };
 }
 
 /**
@@ -676,16 +879,8 @@ function buildCheck(
   newId: () => string, newNote: () => string, write: Write,
 ): Q {
   const k = (id: string) => 'k' + id;
-  const valText = inBrackets(value);
-  const tokenSign = (a: Q): '+' | '−' => (R.sign(a) < 0 ? '−' : '+');
-  /** What a term is worth with the answer put in. */
-  const worth = (t: Term): Q => (t.x ? R.mul(t.coef, value) : t.coef);
-  /** A term as the check line writes it: "3×7", "7", "(−2)", "15". */
-  const shown = (t: Term): string => {
-    if (!t.x) return num(t.coef);
-    const a = R.abs(t.coef);
-    return R.isOne(a) ? valText : num(a) + '×' + valText;
-  };
+  const worth = (t: Term): Q => worthAt(t, value);
+  const shown = (t: Term): string => shownAt(t, value);
 
   // Line 1: the first line, with the answer flying into every unknown.
   const tokens1: Token[] = [];
@@ -699,9 +894,13 @@ function buildCheck(
   const addSide = (items: Item[]) => {
     for (const it of items) {
       if (it.kind === 'term') { addTerm(it); continue; }
-      tokens1.push({ kind: 'term', id: k(it.id), sign: tokenSign(it.mult), body: num(it.mult) });
-      from1[k(it.id)] = ['L0:' + it.id];
-      tokens1.push({ kind: 'open', id: k(it.open) });
+      if (it.bare) {
+        tokens1.push({ kind: 'open', id: k(it.open), sign: '+' });
+      } else {
+        tokens1.push({ kind: 'term', id: k(it.id), sign: tokenSign(it.mult), body: num(it.mult) });
+        from1[k(it.id)] = ['L0:' + it.id];
+        tokens1.push({ kind: 'open', id: k(it.open) });
+      }
       from1[k(it.open)] = ['L0:' + it.open];
       it.terms.forEach(addTerm);
       tokens1.push({ kind: 'close', id: k(it.close) });
@@ -739,29 +938,7 @@ function buildCheck(
         }
         const id = newId();
         const note = newNote();
-        let v: Q;
-        let text: string;
-        let say: string;
-        let lift: string[];
-        let fromIds: string[];
-        if (it.kind === 'group') {
-          const inner = it.terms.reduce((s, t) => R.add(s, worth(t)), R.ZERO);
-          v = R.mul(it.mult, inner);
-          text = `${signed(it.mult, false, 'x')} × ${inBrackets(inner)}`;
-          const working = sayWorking(it.terms.map((t) => {
-            const a = R.abs(t.coef);
-            return { text: t.x ? (R.isOne(a) ? sayNum(value) : `${num(a)} times ${sayNum(value)}`) : num(a), negative: R.sign(t.coef) < 0 };
-          }));
-          say = `Inside the bracket, ${working} is ${sayNum(inner)}, and ${sayNum(it.mult)} times ${sayNum(inner)} is ${sayNum(v)}.`;
-          lift = [k(it.id), k(it.open), ...it.terms.map((t) => k(t.id)), k(it.close)];
-          fromIds = [k(it.id), ...it.terms.map((t) => k(t.id))];
-        } else {
-          v = worth(it);
-          text = `${signed(it.coef, false, 'x')} × ${valText}`;
-          say = `${sayNum(it.coef)} times ${sayNum(value)} is ${sayNum(v)}.`;
-          lift = [k(it.id)];
-          fromIds = [k(it.id)];
-        }
+        const { v, text, say, lift, fromIds } = workOut(it, value, k);
         sides[si].push({ id, v, body: num(v), sign: tokenSign(v) });
         frames.push({
           say: cap(say), lift, liftInk: ink,

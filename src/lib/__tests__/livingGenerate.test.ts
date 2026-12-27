@@ -2,7 +2,7 @@ import { readFileSync } from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
 import { buildLinearScene } from '@/lib/living/build/linear';
-import { livingFromLesson, numbersIn } from '@/lib/living/fromLesson';
+import { livingFromLesson, numbersIn, tidyEquation } from '@/lib/living/fromLesson';
 import { sceneProblems } from '@/lib/living/sceneChecks';
 import { allCursors } from '@/lib/living/flow';
 import scripts from '@/data/teach/scripts.json';
@@ -27,6 +27,13 @@ const SHAPES: Array<[string, number]> = [
   ['2x + 10 = 4x', 5],
   ['0.5x + 3 = 8', 10],
   ['4a − 5 = 2a + 3', 4],
+  // Brackets with nothing in front.
+  ['x + (x + 5) = 25', 10],
+  ['(n − 1) + n + (n + 1) = 60', 20],
+  ['(3x + 5) + (2x + 7) = 62', 10],
+  ['50n + 25(84 − n) = 3150', 42],
+  // A capital letter.
+  ['70 = 10S', 7],
 ];
 
 describe('linear generator: common shapes', () => {
@@ -45,9 +52,33 @@ describe('linear generator: common shapes', () => {
   }
 
   it('refuses what it cannot teach', () => {
-    for (const equation of ['x + y = 5', '2x = 2x', 'x × x = 9', '(x + 3) + (2x − 1) = 20', '3x = 10', '5x + 4 × 3 = 47']) {
+    for (const equation of ['x + y = 5', '2x = 2x', 'x × x = 9', '20 − (x + 3) = 5', '3x = 10', '5x + 4 × 3 = 47']) {
       expect(buildLinearScene({ id: 'r', equation }), equation).toBeNull();
     }
+  });
+
+  it('works out what the question asks for, after the check', () => {
+    const scene = buildLinearScene({ id: 'finish', equation: '2x + 1 = 8', target: '4x + 1' });
+    expect(scene).not.toBeNull();
+    if (!scene) return;
+    expect(scene.check.value).toBe(3.5);
+    expect(scene.finish).toEqual({ expression: '4x + 1', value: 15 });
+    expect(sceneProblems(scene)).toEqual([]);
+    expect(scene.lines.filter((l) => l.kind === 'finish').map((l) => l.text)).toEqual(['4x + 1 = 4×3.5 + 1', '4x + 1 = 14 + 1', '4x + 1 = 15']);
+    // A finish that does not come to its value is caught.
+    const broken = { ...scene, finish: { expression: '4x + 1', value: 16 } };
+    expect(sceneProblems(broken).length).toBeGreaterThan(0);
+    // What is asked for must use the same letter, with no brackets.
+    expect(buildLinearScene({ id: 'f2', equation: '2x + 1 = 8', target: '4y + 1' })).toBeNull();
+    expect(buildLinearScene({ id: 'f3', equation: '2x + 1 = 8', target: '2(x + 1)' })).toBeNull();
+  });
+
+  it('writes a number times the letter the usual way', () => {
+    expect(tidyEquation('15 = 5 × c')).toBe('15 = 5c');
+    expect(tidyEquation('70 = S × 10')).toBe('70 = 10S');
+    expect(tidyEquation('y × 6 = 6')).toBe('6y = 6');
+    expect(tidyEquation('5x + 4 × 3 = 47')).toBe('5x + 4 × 3 = 47');
+    expect(tidyEquation('7 × 4x + 20 = 216')).toBe('7 × 4x + 20 = 216');
   });
 
   it('reads the numbers in an answer choice', () => {
@@ -78,6 +109,10 @@ function correctText(q: BankQuestion): string {
   return opt ? opt.text : '';
 }
 
+function opsOf(beats: TeachBeat[]) {
+  return beats.flatMap((b) => b.board ?? []);
+}
+
 describe('Grade 5 equations: every question with a lesson', () => {
   const questions = bank('grade5/gr5_equations.json');
   let made = 0;
@@ -89,9 +124,28 @@ describe('Grade 5 equations: every question with a lesson', () => {
     made++;
     it(q.id + ': ' + living.scene.title, () => {
       expect(sceneProblems(living.scene)).toEqual([]);
-      expect(numbersIn(correctText(q))).toEqual([living.scene.check.value]);
+      // The intro is the lesson's own opening, as written.
+      expect(living.intro).toEqual(lesson.beats.slice(0, living.intro.length));
+      if (living.after.length === 0) {
+        // The scene ends on the keyed answer: the unknown, or what the finish works out.
+        expect(numbersIn(correctText(q))).toEqual([living.scene.finish ? living.scene.finish.value : living.scene.check.value]);
+      } else {
+        // The lesson's own ending takes over, and its board is whole: every op the lesson draws,
+        // in order, so whatever an ending beat points at is there.
+        expect(living.after).toEqual(lesson.beats.slice(lesson.beats.length - living.after.length));
+        const plan = livingPlan(living);
+        expect(opsOf(plan.beats)).toEqual(opsOf(lesson.beats));
+        expect(plan.parts.filter((p) => p === 'after').length).toBe(living.after.length);
+      }
     });
   }
+
+  it('keeps out a lesson that answers before the algebra (the equation is only a side note)', () => {
+    const id = 'AIGEN_grade5_4b0b023c-00b6-4c17-aff8-a1633e5d53e6';
+    const q = questions.find((x) => x.id === id) as BankQuestion;
+    expect(q).toBeDefined();
+    expect(livingFromLesson(id, LESSONS[id].beats, correctText(q))).toBeNull();
+  });
 
   it('every showcase question makes a Living scene, from a past paper or worksheet', () => {
     for (const item of LIVING_SHOWCASE) {
@@ -110,7 +164,8 @@ describe('Grade 5 equations: every question with a lesson', () => {
     const living = livingFromLesson(q.id, LESSONS[q.id].beats, correctText(q));
     if (!living) throw new Error('no scene');
     const plan = livingPlan(living);
-    expect(plan.beats.length).toBe(living.intro.length + allCursors(living.scene).length);
+    expect(plan.beats.length).toBe(living.intro.length + allCursors(living.scene).length + living.after.length);
+    expect(plan.parts.slice(0, living.intro.length).every((p) => p === 'intro')).toBe(true);
     expect(plan.cursors.length).toBe(plan.beats.length);
     // Each Living turn sits on the beat before the move it asks about.
     plan.asks.forEach((ask, i) => {
@@ -123,7 +178,8 @@ describe('Grade 5 equations: every question with a lesson', () => {
   });
 
   it('covers most of the chapter', () => {
-    // 307 questions, 260 of them with an equation line in their lesson.
-    expect(made).toBeGreaterThanOrEqual(150);
+    // 307 questions. The rest are not one linear equation to solve: systems, puzzles,
+    // writing the equation from words, an unknown under a fraction bar.
+    expect(made).toBeGreaterThanOrEqual(280);
   });
 });

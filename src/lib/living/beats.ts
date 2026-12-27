@@ -3,28 +3,39 @@
  * (src/components/teach/player/useLessonPlayer.ts), so a Living scene gets the
  * same voice timing, controls and child's turns as every other lesson.
  *
- * One beat per frame: the frame's sentence is said while its move plays. A
- * frame that stops for the child's turn becomes a turn at the end of the beat
- * before it, so the question is asked with the board as it stands, and the
- * move it asks about plays next. The story beats before the equation (word
- * problems) come first, with the board still empty.
+ * Three parts, in order:
+ *   - intro: the lesson's own beats before the equation, as written (they draw on
+ *     the ordinary board);
+ *   - scene: one beat per frame of the Living scene. A frame that stops for the
+ *     child's turn becomes a turn at the end of the beat before it, so the question
+ *     is asked with the board as it stands, and the move it asks about plays next;
+ *   - after: the lesson's own beats from where it reaches the unknown's value, when
+ *     the question asks for more than the scene works out (ordinary board again).
+ *     The last scene beat carries the ordinary board's solving ops, never drawn
+ *     while the scene plays, so the ordinary board is whole when `after` begins.
  *
  * Used by the lesson route (to sign every line the voice will say) and by the
  * player (to play them), so both always agree. Client-safe: no server imports.
  */
 
-import type { TeachBeat } from '@/lib/teach/types';
+import type { BoardOp, TeachBeat } from '@/lib/teach/types';
 import { allCursors, type Cursor, type FlowAsk, type FlowScene } from './flow';
 
 export interface LivingLessonData {
   scene: FlowScene;
-  intro: Array<{ say: string; ask?: TeachBeat['ask'] }>;
+  intro: TeachBeat[];
   story: string[];
+  after?: TeachBeat[];
+  solvedOps?: BoardOp[];
 }
+
+export type LivingPart = 'intro' | 'scene' | 'after';
 
 export interface LivingPlan {
   beats: TeachBeat[];
-  /** The board after each beat. Story beats show the board before the equation is written. */
+  /** Which part each beat belongs to. */
+  parts: LivingPart[];
+  /** The Living board after each beat (intro beats: before the equation; after beats: the end). */
   cursors: Cursor[];
   /** The Living turn asked at the end of each beat, for what a one-sided choice would do. */
   asks: Array<FlowAsk | undefined>;
@@ -35,25 +46,38 @@ export const EMPTY_BOARD: Cursor = { line: 0, frame: -1 };
 
 export function livingPlan(lesson: LivingLessonData): LivingPlan {
   const beats: TeachBeat[] = [];
+  const parts: LivingPart[] = [];
   const cursors: Cursor[] = [];
   const asks: Array<FlowAsk | undefined> = [];
   for (const b of lesson.intro) {
-    beats.push(b.ask ? { say: b.say, ask: b.ask } : { say: b.say });
+    beats.push(b);
+    parts.push('intro');
     cursors.push(EMPTY_BOARD);
     asks.push(undefined);
   }
   const all = allCursors(lesson.scene);
+  const after = lesson.after ?? [];
   all.forEach((c, i) => {
     const frame = lesson.scene.lines[c.line].frames[c.frame];
     const nextCursor = all[i + 1];
     const next = nextCursor ? lesson.scene.lines[nextCursor.line].frames[nextCursor.frame].ask : undefined;
-    beats.push(next
+    const beat: TeachBeat = next
       ? { say: frame.say + ' ' + next.prompt, ask: { kind: 'choose', choices: next.choices, answer: next.answer, ifNot: next.ifNot } }
-      : { say: frame.say });
+      : { say: frame.say };
+    if (i === all.length - 1 && after.length > 0 && lesson.solvedOps && lesson.solvedOps.length > 0) beat.board = lesson.solvedOps;
+    beats.push(beat);
+    parts.push('scene');
     cursors.push(c);
     asks.push(next);
   });
-  return { beats, cursors, asks };
+  const end = all[all.length - 1] ?? EMPTY_BOARD;
+  for (const b of after) {
+    beats.push(b);
+    parts.push('after');
+    cursors.push(end);
+    asks.push(undefined);
+  }
+  return { beats, parts, cursors, asks };
 }
 
 /** Every line the voice may say in this lesson. */

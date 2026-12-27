@@ -56,9 +56,21 @@ existing `toSpeech`. No model is called when a scene plays or when it is built.
 can't say), the generator returns nothing and the question keeps its current lesson. It never shows a scene
 that might be wrong.
 
-**The answer must match the key:** if a question asks for something other than x (for example "how much did
-3 packets cost?"), the scene adds a last line that works it out from x. That line must equal the keyed answer,
-the same rule teach mode has today.
+**The answer must match the key:** if a question asks for something other than x, one of two things happens
+(built 27 Dec 2026):
+- when the lesson writes what is asked as maths (`4x + 1 = ?`), the scene adds **finish lines**: `4x + 1 = 4×3.5 + 1`,
+  then `14 + 1`, then `15`, ringed. That number must equal the keyed answer;
+- otherwise (word problems: "how much did 3 packets cost?"), the lesson's own beats take over on the ordinary
+  board from where the lesson writes `x = <the scene's answer>`. The lesson is checked offline to end on the
+  keyed answer, and the scene's answer must match the lesson's.
+
+A lesson that writes its answer before any equation (a trap question: "you never needed x") gets no scene.
+Animating the side calculation would teach the opposite of the lesson.
+
+**Coverage (27 Dec 2026):** 284 of the 307 Grade 5 equations questions. The other 23: 21 are not one linear
+equation to solve (systems such as `A + M = 400, M + O = 300`, number puzzles, writing the equation from words,
+rearranging a formula, an unknown under a fraction bar, fractions such as `m − 1/4 = 1/20`, a fraction answer),
+and 2 are trap questions. They keep their ordinary lesson; each kind needs its own generator (step E).
 
 ### Where the calculation runs
 
@@ -75,8 +87,8 @@ a diff, but it adds a build script and a regenerate step after every change.
 - **Where:** "Explain it to me" on a Grade 5 equations question plays the Living scene when one exists. When
   none exists, the existing lesson plays. Same button, same tutor voice, same place.
 - **Story first:** for word problems, the opening beats of the existing lesson (setting up the equation from
-  the story) play on a story card above the board. Those beats are already written and checked. Then the
-  board takes over.
+  the story, with any figure) play on the ordinary board, as written. Then the Living board takes over, with
+  the story's lines on a card above it.
 - **Feature flag `LIVING_MATHS`:**
   - `off`: the default and kill switch.
   - `preview`: only a browser that has the developer unlock cookie sees scenes. This is how the owner tries

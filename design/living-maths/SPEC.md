@@ -321,8 +321,9 @@ ends with both sides equal, a tick and a green equals sign.
 ### Grade 5 rollout (27 Dec 2026)
 
 Scenes are no longer written by hand. A generator (`src/lib/living/build/linear.ts`) turns a Grade 5 equations
-lesson's first equation into a full scene, and `sceneChecks.ts` refuses anything untrue. 227 of the 307
-`gr5_equations` questions get a scene. It plays inside "Explain it to me", with the voice, and from a
+lesson's equation into a full scene, and `sceneChecks.ts` refuses anything untrue. 284 of the 307
+`gr5_equations` questions get a scene (227 at first; brackets with nothing in front, finish lines such as
+`4x + 1`, and handing back to the lesson's own ending were added the same day). It plays inside "Explain it to me", with the voice, and from a
 "Living Maths" tile on the Learn page for Grade 5 children (`/learn/living`, six chosen equations). How this
 grows to other chapters and grades is in `SCALE-UP.md`.
 
