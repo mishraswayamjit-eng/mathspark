@@ -50,7 +50,13 @@ export function applyFrame(s: JourneyBoardState, f: JourneyFrame, scene: Journey
       if (i === s.driven) s.driven = i + 1;
     }
   }
-  if (f.replay) { s.replayed = true; s.driven = scene.legs.length; }
+  if (f.run && scene.pair) {
+    for (const id of f.run) {
+      const i = scene.pair.phases.findIndex((p) => p.id === id);
+      if (i === s.driven) s.driven = i + 1;
+    }
+  }
+  if (f.replay) { s.replayed = true; s.driven = scene.pair ? scene.pair.phases.length : scene.legs.length; }
   if (f.ring) s.rings.add(f.ring);
   if (f.tick) s.tick = s.ledger.length - 1;
   s.frame = f;
@@ -104,6 +110,22 @@ export const MIN_CLOCK_PX = 8;
 /** The narrowest piece of a stepped leg. */
 export const MIN_PIECE_PX = 28;
 
+/** The change-of-unit card: a row's height, a character's width (14 px extra bold), and the room for "pole". */
+export const CONV_ROW = 18;
+export const TOP_PAD = 6;
+export const CONV_CHAR_PX = 8;
+export const PAST_W = 40;
+
+/** The change-of-unit card's rows as they read on the board (before anything is worked out: "?"). */
+export function convLines(scene: JourneyScene, text: (slot: string) => string | undefined): string[] {
+  if (!scene.convert) return [];
+  const leg = scene.legs[0];
+  const from = text('conv:from') ?? '';
+  const to = leg ? text(`speed:${leg.id}`) ?? '?' : '?';
+  if (text('conv:mid') === undefined) return [`${from} = ${to}`];
+  return [`${from} = ${text('conv:mid')}`, `= ${to}`];
+}
+
 export function labelWidth(text: string): number {
   return Math.ceil(text.length * CHAR_PX) + 6;
 }
@@ -139,6 +161,9 @@ export interface JourneyLayout {
   timeRowY: number;
   clockBraceY: number | null;
   cardY: number | null;
+  /** The change-of-unit card ("36 km/hr = 36000 m in 1 h", "= 10 m/s"), and how many rows it has. */
+  convY: number | null;
+  convRows: 1 | 2;
   ledgerY: number;
   ledgerCols: 1 | 2;
   ledgerRows: number;
@@ -174,7 +199,7 @@ function widest(scene: JourneyScene): Map<string, string> {
 }
 
 /** Place labels centred on their pieces, on one of two levels, so none overlap. */
-function place(items: Array<{ slot: string; piece?: number; cx: number; w: number }>, problems: string[], row: string): PlacedLabel[] {
+export function place(items: Array<{ slot: string; piece?: number; cx: number; w: number }>, problems: string[], row: string): PlacedLabel[] {
   const out: PlacedLabel[] = [];
   const sorted = [...items].sort((a, b) => a.cx - b.cx);
   for (const it of sorted) {
@@ -197,12 +222,13 @@ export function journeyLayout(scene: JourneyScene): JourneyLayout {
   const problems: string[] = [];
   const legs = scene.legs;
   const D = legs.reduce((s, l) => R.add(s, l.dist), R.ZERO);
-  const T = legs.reduce((s, l) => R.add(s, l.time), R.ZERO);
+  // A stop left out of the time takes no room on the clock strip (a grey pin there instead).
+  const T = legs.reduce((s, l) => (l.excluded ? s : R.add(s, l.time)), R.ZERO);
   const road = new Map<string, Span>();
   const clock = new Map<string, Span>();
   if (R.sign(D) > 0 && R.sign(T) > 0) {
     spans(legs, (l) => l.dist, D).forEach((sp, i) => road.set(legs[i].id, sp));
-    spans(legs, (l) => l.time, T).forEach((sp, i) => clock.set(legs[i].id, sp));
+    spans(legs, (l) => (l.excluded ? R.ZERO : l.time), T).forEach((sp, i) => clock.set(legs[i].id, sp));
   } else problems.push('the trip has no distance or no time');
   const texts = widest(scene);
   const stepped: JourneyLeg | undefined = legs.find((l) => l.steps);
@@ -254,7 +280,8 @@ export function journeyLayout(scene: JourneyScene): JourneyLayout {
 
   const hasRoadBrace = texts.has('total:dist') || (!!stepped && texts.has(`dist:${stepped.id}`));
   const hasClockBrace = texts.has('total:time') || (!!stepped && texts.has(`time:${stepped.id}`));
-  let y = 0;
+  // A little room at the top, so a ring round the top row is not cut off.
+  let y = TOP_PAD;
   const roadBraceY = hasRoadBrace ? y : null;
   if (hasRoadBrace) y += BRACE_H;
   const distLevels = distLabels.some((p) => p.level === 1) ? 2 : distLabels.length > 0 ? 1 : 0;
@@ -269,8 +296,18 @@ export function journeyLayout(scene: JourneyScene): JourneyLayout {
   y += timeLevels * LABEL_ROW;
   const clockBraceY = hasClockBrace ? y : null;
   if (hasClockBrace) y += BRACE_H;
+  const convRows: 1 | 2 = texts.has('conv:mid') ? 2 : 1;
+  const convY = texts.has('conv:from') ? y + 4 : null;
+  if (convY !== null) {
+    y += convRows * CONV_ROW + 12;
+    for (const row of convLines(scene, (slot) => texts.get(slot))) {
+      if (Math.ceil(row.length * CONV_CHAR_PX) + 28 > BOARD_W) problems.push(`the unit card "${row}" is too long for a phone`);
+    }
+  }
   const cardY = texts.has('avg') ? y + 4 : null;
   if (cardY !== null) y += CARD_H + 4;
+  // A train: "pole" or "man" sits at the right end of the row over the road.
+  if (scene.train && distLabels.some((p) => p.x + p.w > BOARD_W - PAST_W - 10)) problems.push('over the road: no room for the pole');
   const lines = ledgerLines(scene);
   const cols: 1 | 2 = lines.every((l) => ledgerWidth(l) <= BOARD_W / 2 - 6) ? 2 : 1;
   const rows = Math.ceil(lines.length / cols);
@@ -281,11 +318,11 @@ export function journeyLayout(scene: JourneyScene): JourneyLayout {
     const r = road.get(l.id);
     const c = clock.get(l.id);
     if (l.kind === 'move' && r && r.w < MIN_ROAD_PX) problems.push(`leg ${l.id} is too short to see on the road (${r.w} px)`);
-    if (c && c.w < MIN_CLOCK_PX) problems.push(`leg ${l.id} is too short to see on the clock strip (${c.w} px)`);
+    if (c && c.w < MIN_CLOCK_PX && !l.excluded) problems.push(`leg ${l.id} is too short to see on the clock strip (${c.w} px)`);
   }
   return {
     road, clock, roadPieces, clockPieces, roadBraceY, distLabels, distRowY, roadY, clockY, timeLabels, timeRowY,
-    clockBraceY, cardY, ledgerY, ledgerCols: cols, ledgerRows: rows, height: ledgerY + rows * LEDGER_ROW + 6, speedFit, problems,
+    clockBraceY, cardY, convY, convRows, ledgerY, ledgerCols: cols, ledgerRows: rows, height: ledgerY + rows * LEDGER_ROW + 6, speedFit, problems,
   };
 }
 

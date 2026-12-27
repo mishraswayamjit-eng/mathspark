@@ -81,10 +81,17 @@ describe('reading a trip', () => {
     expect(back?.legs.map((l) => R.toNumber(l.time as R.Q))).toEqual([1 / 3, 0.5]);
   });
 
+  it('reads a stop the question leaves out, and the same route back', () => {
+    const trip = parseTrip(['Upstream: 6 km/hr for 2 hours', '1 hour of prayers (not counted)', 'Downstream, same route: 12 km/hr']);
+    expect(trip?.legs.map((l) => l.kind)).toEqual(['move', 'stop', 'move']);
+    expect(trip?.legs[1].excluded).toBe(true);
+    expect(trip?.legs.map((l) => R.toNumber(l.dist as R.Q))).toEqual([12, 0, 12]);
+  });
+
   it('refuses stories it cannot read truthfully', () => {
-    // Two movers, a time "not counted", a clock-to-clock span, a perimeter, a unit change.
+    // parseTrip alone refuses these: two movers, a clock-to-clock span, a perimeter, a unit change (the pair and unit
+    // readers take some of them up; see the second round tests).
     expect(parseTrip(['Deepa: 10 km/hr.  Arjun: 15 km/hr'])).toBeNull();
-    expect(parseTrip(['Upstream: 6 km/hr for 2 hours', '1 hour of prayers (not counted)', 'Downstream, same route: 12 km/hr'])).toBeNull();
     expect(parseTrip(['7:30 to 12:30: 60 km/hr for 2 hr, stop 30 min, 90 km/hr'])).toBeNull();
     expect(parseTrip(['Park 400 m by 200 m, speed 3 km/hr, time in minutes?'])).toBeNull();
     expect(parseTrip(['432 km at 24 m/s', 'Time = ?'])).toBeNull();
@@ -151,14 +158,79 @@ describe('journey truth rules', () => {
   });
 });
 
-// Coverage on 27 Dec 2026: 37 of 73 (multi-leg 24, one leg 13, of which 3 hand back to the lesson for a clock time). Refused by design: two movers (catching up, meeting, racing, "who is first"),
-// times "not counted" or breaks "excluded" from an average, clock-to-clock spans, trains passing poles, unit
-// conversions (m/s to km/hr, an answer in metres for a trip in km), perimeters, "None of these".
+// Coverage on 28 Dec 2026: 50 of 73 (was 37 on 27 Dec). Multi-leg 28 (4 of them with a stop the question leaves out),
+// one leg 13, two movers 2, unit changes 7 (3 trains, 2 plain km/hr to m/s), 3 hand back to the lesson for a clock time.
+// Refused by design: two separate trips compared, "who is first", a round track, "the same total time", "half the
+// time", an unknown distance, answers the lesson never writes down, perimeters, "None of these".
 // A drop below these floors means a reader or a builder broke.
-const FLOOR = { total: 37, multi: 24, single: 13, handBack: 3 };
+const FLOOR = { total: 50, multi: 28, single: 13, pair: 2, convert: 7, train: 3, excluded: 4, handBack: 3 };
+
+function served(id: string): JourneyScene {
+  const q = bank('grade5/gr5_speed.json').find((x) => x.id === id);
+  const lesson = LESSONS[id];
+  const living = q && lesson ? journeyFromLesson(id, lesson.beats, correctText(q)) : null;
+  if (!living) throw new Error(`${id} is not served`);
+  return living.scene;
+}
+
+function broken(scene: JourneyScene, mutate: (s: JourneyScene) => void): string[] {
+  const copy = JSON.parse(JSON.stringify(scene)) as JourneyScene;
+  mutate(copy);
+  return journeyProblems(copy);
+}
+
+describe('second round truth rules', () => {
+  it('two movers: closing speed, shared clock and meeting point must all be true', () => {
+    for (const id of ['AIGEN_grade5_f181bd86-5d01-4cda-bc40-12e4894d07ee', 'AIGEN_grade5_9fab80d7-4e4f-464f-bccd-3901d2bbe536']) {
+      const scene = served(id);
+      expect(scene.pair).toBeDefined();
+      expect(journeyProblems(scene)).toEqual([]);
+      // A mover whose speed is not the story's: distances no longer add (or differ) to the gap.
+      expect(broken(scene, (s) => { if (s.pair) s.pair.phases[s.pair.phases.length - 1].speed.A = R.q(7); }).length, `${id} speed`).toBeGreaterThan(0);
+      // A shared clock that runs too long.
+      expect(broken(scene, (s) => { if (s.pair) s.pair.phases[s.pair.phases.length - 1].time = R.q(1000); }).length, `${id} clock`).toBeGreaterThan(0);
+      // A closing speed written wrong.
+      expect(broken(scene, (s) => {
+        const f = framesOf(s).find((x) => x.write?.some((w) => w.at === 'close'));
+        if (f?.write) f.write = f.write.map((w) => (w.at === 'close' ? { ...w, value: R.q(99), text: '99 m each second' } : w));
+      }).length, `${id} closing`).toBeGreaterThan(0);
+      // A road that is not the story's gap.
+      expect(broken(scene, (s) => { if (s.pair) s.pair.road = R.add(s.pair.road, R.q(5)); }).length, `${id} road`).toBeGreaterThan(0);
+    }
+  });
+
+  it('a stop the question leaves out stays out of the total and the clock strip', () => {
+    for (const id of ['AIGEN_grade5_760c2d33-3b78-477f-901a-99386bad9471', 'AIGEN_grade5_a954701c-ebae-486b-be8d-2cf78ac8a526']) {
+      const scene = served(id);
+      const stop = scene.legs.findIndex((l) => l.excluded);
+      expect(stop).toBeGreaterThanOrEqual(0);
+      expect(journeyProblems(scene)).toEqual([]);
+      expect(scene.answer.at).toBe('avg');
+      // Counting the stop after all makes the written total and average untrue.
+      expect(broken(scene, (s) => { s.legs[stop].excluded = false; }).length).toBeGreaterThan(0);
+      // Leaving out a moving leg is never allowed.
+      expect(broken(scene, (s) => { const m = s.legs.findIndex((l) => l.kind === 'move'); s.legs[m].excluded = true; }).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('unit changes are exact, and a train covers its own length', () => {
+    const pure = served('EXT_G5_FP_2017_029');
+    expect(pure.convert?.pure).toBe(true);
+    expect(journeyProblems(pure)).toEqual([]);
+    expect(broken(pure, (s) => { if (s.convert) s.convert.from = R.add(s.convert.from, R.q(1)); }).length).toBeGreaterThan(0);
+    expect(broken(pure, (s) => {
+      const f = framesOf(s).find((x) => x.write?.some((w) => w.at === 'conv:mid' && w.value));
+      if (f?.write) f.write = f.write.map((w) => (w.at === 'conv:mid' && w.value ? { ...w, value: R.mul(w.value, R.q(10)) } : w));
+    }).length).toBeGreaterThan(0);
+    const train = served('EXT_G5_FP_2018_036');
+    expect(train.train).toBeDefined();
+    expect(journeyProblems(train)).toEqual([]);
+    expect(broken(train, (s) => { if (s.train) s.train.length = R.add(s.train.length, R.q(10)); }).length).toBeGreaterThan(0);
+  });
+});
 
 describe('Grade 5 speed: every question with a lesson', () => {
-  const counts = { lessons: 0, total: 0, multi: 0, single: 0, handBack: 0 };
+  const counts = { lessons: 0, total: 0, multi: 0, single: 0, pair: 0, convert: 0, train: 0, excluded: 0, handBack: 0 };
   const misses: string[] = [];
   for (const node of Array.from(JOURNEY_NODES)) {
     for (const q of bank(`grade5/${node}.json`)) {
@@ -172,8 +244,13 @@ describe('Grade 5 speed: every question with a lesson', () => {
         continue;
       }
       counts.total++;
-      if (living.scene.legs.length > 1) counts.multi++;
+      const sc = living.scene;
+      if (sc.pair) counts.pair++;
+      else if (sc.convert) counts.convert++;
+      else if (sc.legs.length > 1) counts.multi++;
       else counts.single++;
+      if (sc.train) counts.train++;
+      if (sc.legs.some((l) => l.excluded)) counts.excluded++;
       if (living.after.length > 0) counts.handBack++;
       it(`${q.id}: ${living.scene.title}`, () => {
         expect(journeyProblems(living.scene)).toEqual([]);
@@ -206,11 +283,15 @@ describe('Grade 5 speed: every question with a lesson', () => {
   }
 
   it('covers what it truthfully can', () => {
-    console.log(`journey board coverage: ${counts.total} of ${counts.lessons} (multi-leg ${counts.multi}, one leg ${counts.single}, hand-back ${counts.handBack})`);
+    console.log(`journey board coverage: ${counts.total} of ${counts.lessons} (multi-leg ${counts.multi}, of which ${counts.excluded} leave a stop out; one leg ${counts.single}; two movers ${counts.pair}; unit changes ${counts.convert}, of which ${counts.train} trains; hand-back ${counts.handBack})`);
     if (process.env.JOURNEY_DEBUG) console.log(misses.join('\n'));
     expect(counts.total).toBeGreaterThanOrEqual(FLOOR.total);
     expect(counts.multi).toBeGreaterThanOrEqual(FLOOR.multi);
     expect(counts.single).toBeGreaterThanOrEqual(FLOOR.single);
+    expect(counts.pair).toBeGreaterThanOrEqual(FLOOR.pair);
+    expect(counts.convert).toBeGreaterThanOrEqual(FLOOR.convert);
+    expect(counts.train).toBeGreaterThanOrEqual(FLOOR.train);
+    expect(counts.excluded).toBeGreaterThanOrEqual(FLOOR.excluded);
     expect(counts.handBack).toBeGreaterThanOrEqual(FLOOR.handBack);
   });
 });

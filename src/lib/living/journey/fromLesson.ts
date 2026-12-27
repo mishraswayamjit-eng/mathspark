@@ -16,9 +16,11 @@
  *   - the scene's ringed value is the keyed answer, in the keyed answer's own unit, or the
  *     lesson writes that value and its own (offline-checked) ending takes it to the answer;
  *   - the scene passes every truth rule (journeyProblems).
- * Otherwise null: the ordinary lesson plays. Two movers, trains, unit changes and "none
- * of these" keep their lessons for now. Nothing here grades, scores or saves, and nothing
- * calls a model.
+ * Otherwise null: the ordinary lesson plays. Since the second round (Dec 2026) the board
+ * also reads two movers (pair.ts), unit changes and trains (convert.ts) and a stop the
+ * question leaves out of an average; comparisons, "who is first", round tracks and "none
+ * of these" keep their lessons. Nothing here grades, scores or saves, and nothing calls a
+ * model.
  */
 
 import * as R from '../build/rational';
@@ -28,8 +30,13 @@ import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
 import { numbersIn, parseNum, timeForms } from './arith';
 import { buildJourney, type Target } from './build';
 import { journeyProblems } from './checks';
+import { journeyTimeLabel, parseConverted } from './convert';
+import { buildPair, pairOf, parsePair, positions, type PairTarget, type PairTrip } from './pair';
 import { parseTrip, type Trip } from './story';
-import type { JourneyScene, TimeUnit } from './types';
+import type { JourneyScene, JourneyUnits, TimeUnit } from './types';
+
+/** Words that say a stop is left out of the time. */
+const LEAVES_OUT = /\bnot counted\b|\bleft out\b|\bleav(?:e|es|ing)\b[^.]{0,30}?\bout\b|\bexclud(?:e|es|ed|ing)\b/i;
 
 /** Chapters (topic-tree nodes) the journey board serves: Grade 5 only for now. */
 export const JOURNEY_NODES: ReadonlySet<string> = new Set(['gr5_speed']);
@@ -150,7 +157,9 @@ interface Pick {
 function pickTarget(trip: Trip, keyed: Keyed): Pick | null {
   const legs = trip.legs;
   const single = legs.length === 1;
-  const T = legs.reduce((s, l) => R.add(s, l.time as Q), R.ZERO);
+  const T = legs.reduce((s, l) => (l.excluded ? s : R.add(s, l.time as Q)), R.ZERO);
+  // A stop left out of the time belongs only in an average.
+  if (legs.some((l) => l.excluded) && keyed.kind !== 'speed') return null;
   const D = legs.reduce((s, l) => R.add(s, l.dist as Q), R.ZERO);
   const avg = R.div(D, T);
   const u = trip.units;
@@ -188,6 +197,30 @@ function pickTarget(trip: Trip, keyed: Keyed): Pick | null {
   return null;
 }
 
+/** Two movers: the keyed answer as the meeting time, the whole time, or how far one went. */
+function pickPair(trip: PairTrip, keyed: Keyed): PairTarget | null {
+  const pair = pairOf(trip);
+  if (!pair) return null;
+  const u = trip.units;
+  const meet = pair.phases.find((p) => p.id === pair.meet);
+  if (!meet) return null;
+  const T = pair.phases.reduce((s, p) => R.add(s, p.time), R.ZERO);
+  if (keyed.kind === 'time') {
+    const v = R.div(keyed.seconds, R.q(SECONDS[u.time]));
+    if (pair.phases.length > 1 && R.eq(v, T)) return { kind: 'total-time' };
+    if (R.eq(v, meet.time)) return { kind: 'meet-time' };
+    return null;
+  }
+  if (keyed.kind === 'dist' && keyed.unit === u.dist) {
+    const mi = pair.phases.indexOf(meet);
+    const at = positions(pair)[mi + 1];
+    // Catching up: how far from the start they meet is how far the chaser went.
+    if (trip.kind === 'chase' && R.eq(keyed.v, at.B)) return { kind: 'dist', mover: 'B' };
+    if (trip.kind === 'towards' && R.eq(keyed.v, R.mul(meet.speed.A, meet.time))) return { kind: 'dist', mover: 'A' };
+  }
+  return null;
+}
+
 // ── Splicing ─────────────────────────────────────────────────────────────────
 
 export function journeyFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<JourneyScene> | null {
@@ -213,27 +246,60 @@ function attempt(
   const first = maths[0];
   const story = all.filter((w) => w.label && w.tone === 'given' && (w.beat < first.beat || (w.beat === first.beat && w.op < first.op)));
   if (story.length === 0) { why('no story lines'); return null; }
-  const trip = parseTrip(story.map((w) => w.text));
-  if (!trip) { why(`the story is not a trip this board reads: ${story.map((w) => w.text).join(' / ')}`); return null; }
+  const opening = [...beats.slice(0, first.beat + 1).map((b) => b.say), ...story.map((w) => w.text)].join(' ');
   const k0 = keyedOf(correctOptionText);
   const keyed = k0 && keyedWithUnit(k0, beats);
   if (!keyed) { why(`the keyed answer "${correctOptionText}" is not one this board reads`); return null; }
-  const pick = pickTarget(trip, keyed);
-  if (!pick) { why(`the keyed answer "${correctOptionText}" is not a value of this trip in its units`); return null; }
+
+  // What to build: one trip, or two movers on one road.
+  let units: JourneyUnits;
+  let handBack = false;
+  let build: (givens: number[]) => JourneyScene | null;
+  const labels = all.filter((w) => w.label && w.tone !== 'given');
+  // A speed in other units first ("6 km/hr for 3 minutes, distance in metres"); else an ordinary trip.
+  const converted = parseConverted(story.map((w) => w.text), labels.map((w) => w.text));
+  const trip = converted ?? parseTrip(story.map((w) => w.text));
+  const pairTrip = trip ? null : parsePair(story.map((w) => w.text), opening);
+  // A clock-to-clock trip takes its time from the lesson's own line: the scene must start after it.
+  const timeLabel = converted && /\barrives\b/i.test(story.map((w) => w.text).join(' ')) ? labels.find((w) => journeyTimeLabel(w.text)) : undefined;
+  if (converted && /\barrives\b/i.test(story.map((w) => w.text).join(' ')) && !timeLabel) { why('no journey time written by the lesson'); return null; }
+  if (trip) {
+    // "Leaving the break out", "not counted": the question leaves its one stop out of the time (owner default, Dec 2026).
+    if (LEAVES_OUT.test(opening)) {
+      const stops = trip.legs.filter((l) => l.kind === 'stop');
+      if (stops.length !== 1) { why('the lesson leaves some time out, but not one clear stop'); return null; }
+      stops[0].excluded = true;
+    } else if (trip.legs.some((l) => l.excluded) && trip.legs.filter((l) => l.kind === 'stop').length !== 1) {
+      why('more than one stop with one left out'); return null;
+    }
+    const pick = pickTarget(trip, keyed);
+    if (!pick) { why(`the keyed answer "${correctOptionText}" is not a value of this trip in its units`); return null; }
+    units = trip.units;
+    handBack = pick.handBack;
+    build = (givens) => buildJourney({ id: questionId, trip, target: pick.target, givens, minutes: pick.minutes });
+  } else if (pairTrip) {
+    const target = pickPair(pairTrip, keyed);
+    if (!target) { why(`the keyed answer "${correctOptionText}" is not a value of these two movers`); return null; }
+    units = pairTrip.units;
+    build = (givens) => buildPair(questionId, pairTrip, target, givens);
+  } else {
+    why(`the story is not a trip this board reads: ${story.map((w) => w.text).join(' / ')}`);
+    return null;
+  }
 
   // Build once with no givens to learn what the scene works out, then find where the lesson does that working.
-  const draft = buildJourney({ id: questionId, trip, target: pick.target, givens: [], minutes: pick.minutes });
+  const draft = build([]);
   if (!draft) { why('the scene could not be written tidily'); return null; }
   const computed: Array<{ slot: string; v: Q }> = [];
   for (const f of draft.lines.flatMap((l) => l.frames)) {
     for (const w of f.write ?? []) if (w.value && f.ledger && !f.tick) computed.push({ slot: w.at, v: w.value });
   }
-  const formsOf = (c: { slot: string; v: Q }) => (c.slot.startsWith('time:') || c.slot === 'total:time' ? timeForms(c.v, trip.units.time) : [c.v]);
+  const formsOf = (c: { slot: string; v: Q }) => (c.slot.startsWith('time:') || c.slot === 'total:time' ? timeForms(c.v, units.time) : [c.v]);
   // Every value the scene works out, the lesson writes too.
   const lessonNums = maths.flatMap((w) => numbersIn(w.text));
   const labelTimes = all.filter((w) => w.label && w.tone !== 'given').map((w) => normaliseTime(w.text));
   const inLabel = (c: { slot: string; v: Q }) => {
-    if (!(c.slot.startsWith('time:') || c.slot === 'total:time') || trip.units.time !== 'h') return false;
+    if (!(c.slot.startsWith('time:') || c.slot === 'total:time') || units.time !== 'h') return false;
     const hm = hoursMinutesText(c.v);
     return hm !== null && labelTimes.some((t) => new RegExp(`=\\s*${hm}\\s*$`).test(t));
   };
@@ -262,14 +328,20 @@ function attempt(
       break;
     }
   }
+  // A "which sum?" turn the lesson asks just before the working is asked again by the scene itself: take that
+  // beat over too, so the child is not asked the same thing twice. Any other question stays with the lesson.
+  while (start.op === 0 && start.beat > 1 && asksWhichSum(beats[start.beat - 1]) && !(beats[start.beat - 1].board ?? []).some((op) => op.op === 'write')) {
+    start = { beat: start.beat - 1, op: 0 };
+  }
   const answered = answeredAt(beats);
   if (answered >= 0 && answered < start.beat) { why('the lesson answers before its working'); return null; }
+  if (timeLabel && timeLabel.beat >= start.beat) { why('the scene would start before the lesson works out the journey time'); return null; }
 
-  const scene = buildJourney({ id: questionId, trip, target: pick.target, givens: givensBefore(beats, start), minutes: pick.minutes });
+  const scene = build(givensBefore(beats, start));
   if (!scene) { why('the scene could not be written tidily'); return null; }
 
   let lesson: LivingLesson<JourneyScene>;
-  if (!pick.handBack) {
+  if (!handBack) {
     lesson = assembleLesson(beats, scene, start);
   } else {
     // The lesson's own ending takes it from the total time to the clock time.
@@ -279,7 +351,7 @@ function attempt(
       if (w.beat < start.beat) return false;
       if (!w.label) {
         const r = resultOf(w.text);
-        return r !== null && timeForms(T, trip.units.time).slice(0, 2).some((v) => R.eq(v, r));
+        return r !== null && timeForms(T, units.time).slice(0, 2).some((v) => R.eq(v, r));
       }
       return hm !== null && new RegExp(`=\\s*${hm}\\s*$`).test(normaliseTime(w.text));
     });
@@ -309,4 +381,11 @@ function hoursMinutesText(v: Q): string | null {
   const h = Math.floor(mins.n / 60);
   const m = mins.n % 60;
   return m === 0 ? `${h} h` : h === 0 ? `${m} min` : `${h} h ${m} min`;
+}
+
+const BARE_SUM = /^\d+(\.\d+)? [×÷+−] \d+(\.\d+)?$/;
+
+/** A lesson turn whose choices are all bare sums ("12 + 3", "12 × 3", "12 ÷ 3"). */
+function asksWhichSum(beat: TeachBeat): boolean {
+  return beat.ask?.kind === 'choose' && beat.ask.choices.length > 0 && beat.ask.choices.every((c) => BARE_SUM.test(c.trim()));
 }

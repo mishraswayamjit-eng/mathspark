@@ -22,40 +22,13 @@ import gsap from 'gsap';
 import type { LivingBoardProps } from '../boardViews';
 import { cursorsOf } from '@/lib/living/scene';
 import {
-  BOARD_W, BRACE_H, CARD_H, CLOCK_H, LABEL_ROW, LEDGER_ROW, NAME_W, ROAD_H, TRACK_W, TRACK_X, clockX,
+  BOARD_W, BRACE_H, CARD_H, CLOCK_H, CONV_ROW, LABEL_ROW, LEDGER_ROW, NAME_W, PAST_W, ROAD_H, TRACK_W, TRACK_X, clockX,
   journeyBoardAt, journeyLayout, labelTop, labelWidth, ledgerLines, tokenX, type JourneyBoardState, type JourneyLayout,
   type PlacedLabel,
 } from '@/lib/living/journey/board';
 import type { JourneyLeg, JourneyScene } from '@/lib/living/journey/types';
-
-/** How long the token takes to drive one move, at most and at least. */
-const DRIVE_MIN_S = 1.2;
-const DRIVE_MAX_S = 2.6;
-const POP_S = 0.4;
-const TOKEN = 18;
-
-const FILL: Record<JourneyLeg['tone'], string> = {
-  a: 'var(--color-action)',
-  b: 'var(--color-strong)',
-  taken: 'var(--color-star)',
-};
-const PALE: Record<JourneyLeg['tone'], string> = {
-  a: 'color-mix(in srgb, var(--color-action) 14%, var(--color-card))',
-  b: 'var(--color-strong-soft)',
-  taken: 'color-mix(in srgb, var(--color-star) 30%, var(--color-card))',
-};
-const DONE: Record<JourneyLeg['tone'], string> = {
-  a: 'color-mix(in srgb, var(--color-action) 32%, var(--color-card))',
-  b: 'color-mix(in srgb, var(--color-strong) 30%, var(--color-card))',
-  taken: 'color-mix(in srgb, var(--color-star) 55%, var(--color-card))',
-};
-const INK: Record<JourneyLeg['tone'], string> = {
-  a: 'var(--color-action-dark)',
-  b: 'var(--color-strong)',
-  taken: 'var(--color-hint-ink)',
-};
-
-interface Box { x: number; y: number; w: number; h: number }
+import PairBoard from './PairBoard';
+import { Brace, DONE, DRIVE_MAX_S, DRIVE_MIN_S, FILL, INK, Label, PALE, POP_S, Ring, TOKEN, type Box } from './parts';
 
 /** Where each slot's label sits on the board (for rings). */
 function slotBoxes(scene: JourneyScene, layout: JourneyLayout): Map<string, Box> {
@@ -76,74 +49,13 @@ function slotBoxes(scene: JourneyScene, layout: JourneyLayout): Map<string, Box>
   return out;
 }
 
-function Brace({ x, w, y, text, under, ringed }: { x: number; w: number; y: number; text: string | undefined; under: boolean; ringed: boolean }) {
-  const label = text ?? '?';
-  const lw = labelWidth(label) + 4;
-  const lx = Math.max(-x, Math.min(BOARD_W - x - lw, w / 2 - lw / 2));
-  const path = `M1 1 Q1 6 ${w / 4} 6 L${w / 2 - 4} 6 Q${w / 2} 6 ${w / 2} 11 Q${w / 2} 6 ${w / 2 + 4} 6 L${(3 * w) / 4} 6 Q${w - 1} 6 ${w - 1} 1`;
-  const labelY = under ? 15 : 1;
-  return (
-    <div className="absolute" style={{ left: x, top: y, width: w, height: BRACE_H, visibility: text === undefined ? 'hidden' : 'visible' }}>
-      <svg
-        width={w}
-        height={12}
-        viewBox={`0 0 ${w} 12`}
-        aria-hidden="true"
-        className="absolute left-0"
-        style={{ top: under ? 1 : BRACE_H - 13, transform: under ? undefined : 'scaleY(-1)' }}
-      >
-        <path d={path} fill="none" stroke="var(--color-ink)" strokeWidth={2} strokeLinecap="round" />
-      </svg>
-      <div
-        data-label={under ? 'total:time' : 'total:dist'}
-        className="absolute text-center text-[13px] font-extrabold leading-none whitespace-nowrap"
-        style={{ left: lx, width: lw, top: labelY, color: label === '?' ? 'var(--color-ink-muted)' : 'var(--color-ink)' }}
-      >
-        {label}
-      </div>
-      {ringed && <Ring box={{ x: lx, y: labelY, w: lw, h: 13 }} />}
-    </div>
-  );
+
+/** One trip on a road, or two movers sharing one (PairBoard). */
+export default function JourneyBoard(props: LivingBoardProps<JourneyScene>) {
+  return props.scene.pair ? <PairBoard {...props} /> : <TripBoard {...props} />;
 }
 
-function Ring({ box }: { box: Box }) {
-  return (
-    <svg data-ring="" aria-hidden="true" className="absolute overflow-visible" style={{ left: box.x - 6, top: box.y - 5, width: box.w + 12, height: box.h + 10 }}>
-      <rect
-        x={1.5}
-        y={1.5}
-        width={box.w + 9}
-        height={box.h + 7}
-        rx={(box.h + 7) / 2}
-        fill="none"
-        stroke="var(--color-success)"
-        strokeWidth={3}
-        pathLength={1}
-        style={{ strokeDasharray: 1 }}
-      />
-    </svg>
-  );
-}
-
-function Label({ p, rowY, levels, above, text }: { p: PlacedLabel; rowY: number; levels: number; above: boolean; text: string | undefined }) {
-  return (
-    <div
-      data-label={p.piece === undefined ? p.slot : undefined}
-      className="absolute text-center text-[12px] font-extrabold leading-[15px] whitespace-nowrap"
-      style={{
-        left: p.x,
-        top: labelTop(rowY, p.level, levels, above),
-        width: p.w,
-        visibility: text === undefined ? 'hidden' : 'visible',
-        color: text === '?' ? 'var(--color-ink-muted)' : 'var(--color-ink)',
-      }}
-    >
-      {text ?? ''}
-    </div>
-  );
-}
-
-export default function JourneyBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingBoardProps<JourneyScene>) {
+function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingBoardProps<JourneyScene>) {
   const stageRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const prevRef = useRef<JourneyBoardState | null>(null);
@@ -189,6 +101,8 @@ export default function JourneyBoard({ scene, cursor, cursorKey, animate, reduce
       });
       const tok = q('[data-token]');
       if (tok) gsap.set(tok, { x: tokenX(layout, scene, driven) - TRACK_X });
+      const train = q('[data-train]');
+      if (train) gsap.set(train, { x: tokenX(layout, scene, driven) - TRACK_X });
       const now = q('[data-now]');
       if (now) gsap.set(now, { x: clockX(layout, scene, driven) - TRACK_X });
     };
@@ -234,8 +148,13 @@ export default function JourneyBoard({ scene, cursor, cursorKey, animate, reduce
         scene.legs.forEach((l) => gsap.set(qa(`[data-done="${l.id}"]`), { scaleX: 1 }));
         const tok = q('[data-token]');
         const now = q('[data-now]');
+        const train = q('[data-train]');
         if (tok) gsap.set(tok, { x: TRACK_W });
         if (now) gsap.set(now, { x: TRACK_W });
+        if (train) {
+          gsap.set(train, { x: TRACK_W });
+          track(gsap.to(train, { x: 0, duration: 0.3, delay: t }));
+        }
         track(gsap.to(qa('[data-done]'), { scaleX: 0, duration: 0.3, delay: t }));
         if (tok) track(gsap.to(tok, { x: 0, duration: 0.3, delay: t }));
         if (now) track(gsap.to(now, { x: 0, duration: 0.3, delay: t }));
@@ -266,6 +185,9 @@ export default function JourneyBoard({ scene, cursor, cursorKey, animate, reduce
           } else {
             track(gsap.fromTo(tok, { x: x0 }, { x: x1, duration: share, delay: at, ease: 'none' }));
           }
+          // A train: its back end is the token, and it slides on past the pole (out of sight).
+          const train = q('[data-train]');
+          if (train) track(gsap.fromTo(train, { x: x0 }, { x: x1, duration: share, delay: at, ease: 'none' }));
         }
         at += share;
       });
@@ -298,6 +220,7 @@ export default function JourneyBoard({ scene, cursor, cursorKey, animate, reduce
   const clockBraceRing = !!ring && (ring === 'total:time' || (!!stepped && ring === `time:${stepped.id}`));
   const avgText = state.text.get('avg');
   const timeName = scene.units.time;
+  const excludedSlots = new Set(scene.legs.filter((l) => l.excluded).map((l) => `time:${l.id}`));
 
   return (
     <div ref={stageRef} className="relative w-full overflow-hidden" style={{ height: layout.height * scale }}>
@@ -356,7 +279,7 @@ export default function JourneyBoard({ scene, cursor, cursorKey, animate, reduce
                 );
               })}
             </div>
-            {/* Stops: a pin on the road, where the token waits */}
+            {/* Stops: a pin on the road, where the token waits (grey when the question leaves the stop out) */}
             {scene.legs.map((l) => {
               const sp = layout.road.get(l.id);
               if (!sp || l.kind !== 'stop') return null;
@@ -365,7 +288,7 @@ export default function JourneyBoard({ scene, cursor, cursorKey, animate, reduce
                   key={'p' + l.id}
                   aria-hidden="true"
                   className="absolute rounded-full border-2 border-ink"
-                  style={{ left: sp.x - 5, top: layout.roadY - 7, width: 10, height: ROAD_H + 14, background: FILL.taken }}
+                  style={{ left: sp.x - 5, top: layout.roadY - 7, width: 10, height: ROAD_H + 14, background: l.excluded ? 'var(--color-line)' : FILL.taken }}
                 />
               );
             })}
@@ -376,6 +299,28 @@ export default function JourneyBoard({ scene, cursor, cursorKey, animate, reduce
             ))}
             {layout.roadBraceY !== null && (
               <Brace x={TRACK_X} w={TRACK_W} y={layout.roadBraceY} text={roadBraceText} under={false} ringed={roadBraceRing} />
+            )}
+            {/* A train: a bar from its back end (the token) up to the pole at the end of the road */}
+            {scene.train && (
+              <>
+                <div aria-hidden="true" className="absolute overflow-hidden" style={{ left: TRACK_X, top: layout.roadY + ROAD_H - 8, width: TRACK_W, height: 7 }}>
+                  <div
+                    data-train=""
+                    className="absolute left-0 top-0 rounded-[4px]"
+                    style={{
+                      width: TRACK_W, height: 7,
+                      background: 'repeating-linear-gradient(90deg, var(--color-ink) 0 22px, color-mix(in srgb, var(--color-ink) 45%, var(--color-card)) 22px 25px)',
+                    }}
+                  />
+                </div>
+                <div aria-hidden="true" className="absolute rounded-full bg-ink" style={{ left: TRACK_X + TRACK_W - 1, top: layout.roadY - 10, width: 3, height: ROAD_H + 16 }} />
+                <div
+                  className="absolute text-right text-[12px] font-extrabold leading-[15px] text-ink-muted"
+                  style={{ left: BOARD_W - PAST_W - 10, width: PAST_W, top: layout.distRowY }}
+                >
+                  {scene.train.past}
+                </div>
+              </>
             )}
             {/* The token */}
             <div
@@ -420,6 +365,19 @@ export default function JourneyBoard({ scene, cursor, cursorKey, animate, reduce
                 <div key={'c' + k} data-cut="" aria-hidden="true" className="absolute top-0" style={{ left: p.x - TRACK_X - 1, width: 2, height: CLOCK_H, background: 'var(--color-ink)', transformOrigin: '50% 0%' }} />
               ))}
             </div>
+            {/* A stop left out of the time: a grey pin on the clock strip, taking no room */}
+            {scene.legs.map((l) => {
+              const sp = layout.clock.get(l.id);
+              if (!sp || !l.excluded) return null;
+              return (
+                <div
+                  key={'x' + l.id}
+                  aria-hidden="true"
+                  className="absolute rounded-full border-2 border-ink"
+                  style={{ left: sp.x - 4, top: -3, width: 8, height: CLOCK_H + 14, background: 'var(--color-line)' }}
+                />
+              );
+            })}
             {/* "Now" on the clock */}
             <div
               data-now=""
@@ -436,6 +394,7 @@ export default function JourneyBoard({ scene, cursor, cursorKey, animate, reduce
                     levels={timeLevels}
                     above={false}
                     text={p.slot.startsWith('unit:') ? (state.cut.size > 0 ? `1 ${timeName}` : undefined) : state.text.get(p.slot)}
+                    struck={excludedSlots.has(p.slot)}
                   />
                 </div>
               ))}
@@ -450,6 +409,28 @@ export default function JourneyBoard({ scene, cursor, cursorKey, animate, reduce
                 >
                   Average speed = {avgText ?? ''}
                   {ring === 'avg' && <Ring box={{ x: 6, y: 2, w: labelWidth(`Average speed = ${avgText ?? ''}`) + 14, h: CARD_H - 14 }} />}
+                </div>
+              )}
+              {layout.convY !== null && scene.convert && (
+                <div
+                  className="absolute left-1/2 -translate-x-1/2 rounded-[12px] border-2 border-ink bg-card px-[12px] py-[4px] text-[14px] font-extrabold whitespace-nowrap"
+                  style={{ top: layout.convY, lineHeight: `${CONV_ROW}px` }}
+                >
+                  {(() => {
+                    const leg = scene.legs[0];
+                    const from = state.text.get('conv:from');
+                    const mid = state.text.get('conv:mid');
+                    const to = state.text.get(`speed:${leg.id}`);
+                    const muted = (t: string | undefined) => ({ color: t === '?' || t === undefined ? 'var(--color-ink-muted)' : 'var(--color-ink)' });
+                    return layout.convRows === 2 ? (
+                      <>
+                        <div><span>{from}</span> = <span data-label="conv:mid" style={muted(mid)}>{mid ?? '?'}</span></div>
+                        <div className="text-center">= <span data-label={`speed:${leg.id}`} style={muted(to)}>{to ?? '?'}</span></div>
+                      </>
+                    ) : (
+                      <div><span>{from}</span> = <span data-label={`speed:${leg.id}`} style={muted(to)}>{to ?? '?'}</span></div>
+                    );
+                  })()}
                 </div>
               )}
             </div>

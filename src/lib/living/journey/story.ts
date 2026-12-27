@@ -5,14 +5,15 @@
  * one set of base units. Then works out every leg exactly.
  *
  * It is strict on purpose: every clause must be one of the shapes below, or the whole
- * story is refused (null) and the ordinary lesson plays. Two named movers, a time that
- * is "not counted", a clock-to-clock span, a perimeter: all refused. Pure, client-safe.
+ * story is refused (null) and the ordinary lesson plays. Two named movers, a clock-to-clock
+ * span, a unit change, a perimeter: all refused here (pair.ts and convert.ts read some of
+ * them). A stop marked "(not counted)" is read and flagged excluded. Pure, client-safe.
  */
 
 import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import { parseNum } from './arith';
-import type { DistUnit, JourneyUnits, TimeUnit } from './types';
+import type { DistUnit, JourneyUnits, SpeedUnit, TimeUnit } from './types';
 
 /** How a leg's distance is known. */
 export type DistFrom = 'given' | 'half' | 'rest' | 'base' | 'previous' | 'computed';
@@ -27,6 +28,8 @@ export interface TripLeg {
   speedGiven: boolean;
   /** The time as the story wrote it, in minutes, when it wrote minutes (a base-hours trip). */
   givenMinutes?: Q;
+  /** A stop the question leaves out of the time ("not counted"). */
+  excluded?: boolean;
 }
 
 export interface Trip {
@@ -38,6 +41,12 @@ export interface Trip {
   base: Q | null;
   /** What the story's question clause asks, when it has one. */
   asks: 'time' | 'dist' | 'speed' | 'avg' | 'piece' | null;
+  /** The one leg's speed as the story gives it, in another unit (convert.ts). */
+  conv?: { from: Q; unit: SpeedUnit };
+  /** Only the unit changes: the leg is the speed followed for one hour. */
+  pure?: boolean;
+  /** A train passing a pole or a man. */
+  train?: { length: Q; past: 'pole' | 'man' };
 }
 
 // ── Normalising ──────────────────────────────────────────────────────────────
@@ -49,7 +58,7 @@ const SPEED = `${N} (km|m|cm|miles)/(hr|h|min|s)`;
 const TIME = `${N} ${TU}(?: ${N} (min|s))?`;
 const DIST = `${N} ${DU}`;
 
-function normalise(text: string): string {
+export function normalise(text: string): string {
   return ` ${text.toLowerCase()} `
     .replace(/[–—]/g, '-')
     .replace(/(\d),(\d{3})\b/g, '$1$2')
@@ -66,7 +75,8 @@ function normalise(text: string): string {
     .replace(/(\d)\s*(?:hours?|hrs?)\b/g, '$1 h')
     .replace(/(\d)\s*(?:minutes?|mins?)\b/g, '$1 min')
     .replace(/(\d)\s*(?:seconds?|secs?)\b/g, '$1 s')
-    .replace(/,?\s*(?:the )?same (?:route|way)\b/g, '')
+    // "Downstream, same route: 12 km/hr" comes back the way it went: kept as a mark.
+    .replace(/,?\s*(?:the )?same (?:route|way)\b/g, ' ~same')
     // A departure time plays no part in the trip.
     .replace(/\b(?:leaves|leaving|starts?)(?: at)? \d{1,2}:\d{2}(?: ?[ap]\.?m\.?)?:?/g, ',')
     // "450 km: 75 km/hr for 3 hr, ..." is the whole trip, then its parts.
@@ -134,6 +144,7 @@ interface RawLeg {
   /** "at 60" with no unit: a speed in the trip's own units. */
   bareSpeed: Q | null;
   time: Time | null;
+  excluded?: boolean;
 }
 
 /** Tags a clause may start with ("Out: 6 km/hr for 20 minutes"). A person's name means two movers: refused. */
@@ -157,7 +168,8 @@ export function parseTrip(storyLines: string[]): Trip | null {
   });
 
   for (const { text, question } of cs) {
-    let c = text;
+    const sameRoute = /~same/.test(text);
+    let c = text.replace(/\s*~same/g, '').trim();
     let tag: string | null = null;
     const tm = /^([a-z' ]+): (.+)$/.exec(c);
     if (tm) {
@@ -218,6 +230,11 @@ export function parseTrip(storyLines: string[]): Trip | null {
       legs.push({ kind: 'stop', dist: null, distFrom: 'given', speed: null, bareSpeed: null, time: timeOf(m, 1) });
       continue;
     }
+    // "1 h of prayers (not counted)", "30 min at the temple (not counted)": a stop the question leaves out.
+    if ((m = re(`${TIME} (?:of [a-z]+|at the [a-z]+)( \\(not counted\\))?`).exec(c))) {
+      legs.push({ kind: 'stop', dist: null, distFrom: 'given', speed: null, bareSpeed: null, time: timeOf(m, 1), excluded: !!m[5] || undefined });
+      continue;
+    }
     if ((m = re(`(?:the )?rest at ${SPEED}`).exec(c))) {
       legs.push(move({ distFrom: 'rest', speed: speedOf(m, 1) }));
       continue;
@@ -234,7 +251,8 @@ export function parseTrip(storyLines: string[]): Trip | null {
       legs.push(move({ distFrom: 'base', speed: speedOf(m, 1) }));
       continue;
     }
-    if ((m = re(`(?:[a-z]+ )?back at ${SPEED}`).exec(c)) || ((tag === 'back' || tag === 'return') && (m = re(SPEED).exec(c)))) {
+    if ((m = re(`(?:[a-z]+ )?back at ${SPEED}`).exec(c)) || ((tag === 'back' || tag === 'return') && (m = re(SPEED).exec(c)))
+      || (sameRoute && (tag === 'upstream' || tag === 'downstream') && legs.some((l) => l.kind === 'move') && (m = re(SPEED).exec(c)))) {
       legs.push(move({ distFrom: 'previous', speed: speedOf(m, 1) }));
       continue;
     }
@@ -286,6 +304,7 @@ function resolve(raw: RawLeg[], total: Dist | null, base: Dist | null, asks: Tri
     timeGiven: !!l.time,
     speedGiven: !!(l.speed || l.bareSpeed),
     givenMinutes: l.time && tu === 'h' && l.time.minutes && !(l.time.tu === 'h' && l.time.v.d === 1) ? l.time.minutes : undefined,
+    excluded: l.kind === 'stop' && l.excluded ? true : undefined,
   }));
   if (legs.some((l) => l.kind === 'stop' && (!l.time || R.sign(l.time) <= 0))) return null;
 

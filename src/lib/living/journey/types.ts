@@ -21,6 +21,12 @@ import type { StepAsk } from '../types';
 export type DistUnit = 'km' | 'm' | 'cm' | 'miles';
 export type TimeUnit = 'h' | 'min' | 's';
 
+/** A speed's unit: "km/hr" is { dist: 'km', time: 'h' }. */
+export interface SpeedUnit {
+  dist: DistUnit;
+  time: TimeUnit;
+}
+
 export interface JourneyUnits {
   dist: DistUnit;
   time: TimeUnit;
@@ -46,6 +52,12 @@ export interface JourneyLeg {
    * is exactly this many units. Only on a scene's only leg.
    */
   steps?: number;
+  /**
+   * A stop the question leaves out of the time ("excluding the break", "not counted"). It
+   * is drawn grey, takes no room on the clock strip and is not part of the total time.
+   * Only a stop, and only in an average-speed scene.
+   */
+  excluded?: boolean;
 }
 
 /**
@@ -76,6 +88,8 @@ export interface JourneyFrame extends BaseFrame {
   ledger?: string;
   /** Legs the token travels now, in order, from where it stands (the clock runs with it). */
   drive?: string[];
+  /** Two movers: the phases that run now, in order (both tokens move and the shared clock runs). */
+  run?: string[];
   /** The whole trip runs again from the start (the check). */
   replay?: boolean;
   /** Ring this slot: what the scene worked out. */
@@ -90,10 +104,66 @@ export interface JourneyStage {
   frames: JourneyFrame[];
 }
 
+// ── Two movers on one road (second round, Dec 2026) ─────────────────────────
+
+export type MoverId = 'A' | 'B';
+
+export interface PairMover {
+  id: MoverId;
+  /** As the story writes it ("Neha", "Grandfather"). */
+  name: string;
+  /** Lane colour: A indigo, B teal. */
+  tone: 'a' | 'b';
+}
+
+/**
+ * A stretch of time in which each mover runs at one steady speed, or stands. Positions
+ * are measured along the road from its left end, in the scene's distance unit.
+ */
+export interface PairPhase {
+  id: string;
+  time: Q;
+  /** +1 runs right, −1 runs left, 0 stands (or has finished its part). */
+  dir: Record<MoverId, 1 | 0 | -1>;
+  /** The speed in this phase (0 when standing). */
+  speed: Record<MoverId, Q>;
+}
+
+/**
+ * Two movers on one road, sharing one clock. 'towards': they start at the two ends and run at
+ * each other (the gap closes by the sum of the speeds). 'chase': both start at the left end,
+ * one first; the gap closes by the difference. They meet at the end of phase `meet`.
+ *
+ * Slots: speed:A, speed:B (the legend), speed:A:P2 (a new speed in a later phase), dist:A:P1
+ * (how far A runs in P1), time:P1, total:time, total:dist (the road, a brace), close (how much
+ * the gap closes in one time unit).
+ */
+export interface JourneyPair {
+  kind: 'towards' | 'chase';
+  movers: [PairMover, PairMover];
+  /** The road's length; both movers stay on it. */
+  road: Q;
+  /** Where each mover starts. */
+  start: Record<MoverId, Q>;
+  phases: PairPhase[];
+  meet: string;
+}
+
 export interface JourneyScene extends SceneBase {
   board: 'journey';
   units: JourneyUnits;
+  /** The trip's legs (empty for two movers: see `pair`). */
   legs: JourneyLeg[];
+  /** Two movers on one road, instead of one trip. */
+  pair?: JourneyPair;
+  /**
+   * The one leg's speed as the story gives it, in another unit; the scene changes it into its
+   * own units first (slots conv:from, conv:mid "36000 m in 1 h", then speed:L1). With `pure`,
+   * changing the unit is the whole question: the leg is the speed followed for one hour.
+   */
+  convert?: { from: Q; unit: SpeedUnit; pure?: boolean };
+  /** A train passing a pole or a man: the leg's distance is the train's own length. */
+  train?: { length: Q; past: 'pole' | 'man' };
   /** Numbers the lesson told the child before the scene: the only values a scene may write without working. */
   givens: number[];
   /** The ringed slot and its value. */

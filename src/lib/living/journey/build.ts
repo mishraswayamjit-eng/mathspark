@@ -11,6 +11,7 @@ import type { Q } from '../build/rational';
 import { distText, evalExpr, num, operand, speedText, timeText, totalTimeText } from './arith';
 import type { Trip } from './story';
 import { journeyLayout } from './board';
+import { convSteps, midText, midUnit, speedUnitText, type ConvStep } from './convert';
 import type { JourneyFrame, JourneyLeg, JourneyScene, JourneyStage, JourneyUnits, JourneyWrite, TimeUnit } from './types';
 
 export type Target =
@@ -43,11 +44,15 @@ const PER: Record<TimeUnit, string> = { h: 'an hour', min: 'a minute', s: 'a sec
 export function spoken(text: string, units: JourneyUnits): string {
   return text
     .replace(new RegExp(`\\b${units.speed.replace('/', '\\/')}\\b`), `${DIST_WORDS[units.dist]} ${PER[units.time]}`)
+    // Any other speed ("36 km/hr" on a board in metres and seconds).
+    .replace(/\b(km|m|cm|miles)\/(hr|h|min|s)\b/g, (_, d: string, t: string) => `${DIST_WORDS[d]} ${PER[t === 'hr' ? 'h' : (t as TimeUnit)]}`)
     .replace(/\b1 h\b/g, '1 hour')
     .replace(/(\d) h\b/g, '$1 hours')
     .replace(/\b1 min\b/g, '1 minute')
     .replace(/(\d) min\b/g, '$1 minutes')
+    .replace(/\b1 s\b/g, '1 second')
     .replace(/(\d) s\b/g, '$1 seconds')
+    .replace(/(^|[^\d.])1 (km|cm|m)\b/g, (_, pre: string, u: string) => `${pre}1 ${u === 'km' ? 'kilometre' : u === 'cm' ? 'centimetre' : 'metre'}`)
     .replace(/(\d) km\b/g, '$1 kilometres')
     .replace(/(\d) cm\b/g, '$1 centimetres')
     .replace(/(\d) m\b/g, '$1 metres');
@@ -63,7 +68,7 @@ function hash(s: string): number {
  * Two choices with the right one first or second (fixed per question, so replays agree).
  * When the other choice happens to work out the same (dividing by 1), it adds instead.
  */
-function choose(id: string, salt: string, right: string, other: string, plus: string): { choices: string[]; answer: number } {
+export function choose(id: string, salt: string, right: string, other: string, plus: string): { choices: string[]; answer: number } {
   const r = evalExpr(right);
   const o = evalExpr(other);
   const pick = r && o && R.eq(r, o) ? plus : other;
@@ -73,10 +78,11 @@ function choose(id: string, salt: string, right: string, other: string, plus: st
 const FRACTION_NAMES: Record<string, string> = {
   '1/2': 'one half', '1/3': 'one third', '2/3': 'two thirds', '1/4': 'one quarter', '3/4': 'three quarters',
   '1/5': 'one fifth', '2/5': 'two fifths', '3/5': 'three fifths', '4/5': 'four fifths', '1/6': 'one sixth', '5/6': 'five sixths',
+  '4/3': 'four thirds', '5/3': 'five thirds',
 };
 
 /** A number as a child hears it: decimals and whole numbers as written, small fractions by name. */
-function heard(v: Q): string | null {
+export function heard(v: Q): string | null {
   const t = num(v);
   if (t === null || t.indexOf('/') < 0) return t;
   return FRACTION_NAMES[t] ?? null;
@@ -97,7 +103,11 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
   const one = UNIT_ONE[u.time];
   let tone: 'a' | 'b' = 'b';
   const legs: JourneyLeg[] = trip.legs.map((l, i) => {
-    if (l.kind === 'stop') return { id: `L${i + 1}`, kind: 'stop', dist: R.ZERO, time: l.time as Q, speed: null, tone: 'taken' };
+    if (l.kind === 'stop') {
+      const stop: JourneyLeg = { id: `L${i + 1}`, kind: 'stop', dist: R.ZERO, time: l.time as Q, speed: null, tone: 'taken' };
+      if (l.excluded) stop.excluded = true;
+      return stop;
+    }
     tone = tone === 'a' ? 'b' : 'a';
     const d = l.dist as Q;
     const t = l.time as Q;
@@ -113,7 +123,9 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
 
   // A single steady leg of 2 to 8 whole time units is drawn as equal pieces, one per unit.
   const L0 = legs[0];
-  if (allowSteps && single && L0.time.d === 1 && L0.time.n >= 2 && L0.time.n <= 8) L0.steps = L0.time.n;
+  const conv = trip.conv;
+  if (conv && !single) return null;
+  if (allowSteps && !conv && single && L0.time.d === 1 && L0.time.n >= 2 && L0.time.n <= 8) L0.steps = L0.time.n;
   if (target.kind === 'piece' && !L0.steps) return null;
 
   // What each leg has to work out, from what the story gives.
@@ -125,7 +137,11 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
     const wantSpeed = (target.kind === 'leg-speed' || target.kind === 'piece') && target.leg === i;
     return wantSpeed && !tl[i].speedGiven ? 'speed' : null;
   });
-  const T = legs.reduce((s, l) => R.add(s, l.time), R.ZERO);
+  // A stop the question leaves out is not part of the time (only in an average).
+  const counted = legs.filter((l) => !l.excluded);
+  const excluded = legs.filter((l) => l.excluded);
+  if (excluded.length > 0 && target.kind !== 'avg') return null;
+  const T = counted.reduce((s, l) => R.add(s, l.time), R.ZERO);
   const D = legs.reduce((s, l) => R.add(s, l.dist), R.ZERO);
   const avg = R.div(D, T);
 
@@ -157,7 +173,7 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
     const known = tl[i].distFrom === 'given' || tl[i].distFrom === 'base';
     show.push(known ? { at: `dist:${l.id}`, value: l.dist, text: dT(l.dist) as string } : { at: `dist:${l.id}`, value: null, text: '?' });
     if (tl[i].speedGiven) show.push({ at: `speed:${l.id}`, value: l.speed, text: sT(l.speed as Q) as string });
-    else if (computes[i] === 'speed') show.push({ at: `speed:${l.id}`, value: null, text: '?' });
+    else if (computes[i] === 'speed' || conv) show.push({ at: `speed:${l.id}`, value: null, text: '?' });
     show.push(tl[i].timeGiven ? { at: `time:${l.id}`, value: l.time, text: tT(l.time) as string } : { at: `time:${l.id}`, value: null, text: '?' });
   });
   if (!single) {
@@ -166,13 +182,75 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
     if (target.kind === 'total-time' || target.kind === 'avg') show.push({ at: 'total:time', value: null, text: '?' });
     if (target.kind === 'avg') show.push({ at: 'avg', value: null, text: '?' });
   }
-  frames.push({
-    show: true,
-    write: show,
-    say: single
-      ? 'Here is the trip on a strip drawn to scale, with a clock strip under it for the time.'
-      : 'Here is the whole trip on one strip, drawn to scale. Each colour is one part, and the clock strip under it shows the time.',
-  });
+  let showSay = single
+    ? 'Here is the trip on a strip drawn to scale, with a clock strip under it for the time.'
+    : 'Here is the whole trip on one strip, drawn to scale. Each colour is one part, and the clock strip under it shows the time.';
+  let steps: ConvStep[] | null = null;
+  if (conv) {
+    steps = convSteps(conv.from, conv.unit, { dist: u.dist, time: u.time });
+    if (!steps || num(conv.from) === null) return null;
+    show.push({ at: 'conv:from', value: conv.from, text: `${num(conv.from)} ${speedUnitText(conv.unit)}` });
+    if (steps.length === 2) show.push({ at: 'conv:mid', value: null, text: '?' });
+    showSay = trip.train
+      ? tl[0].distFrom === 'given'
+        ? say(`The front of the train is at the ${trip.train.past}. To pass it, the back of the train must travel the train's whole length, ${dT(trip.train.length)}.`)
+        : say(`The front of the train is at the ${trip.train.past}. To pass it, the back of the train must travel the train's whole length: that is how far it goes in ${tT(L0.time)}.`)
+      : trip.pure
+        ? say(`${cap(spoken(u.speed, u))} means how far it goes in one hour. So let us follow it for one whole hour.`)
+        : `${showSay} The speed is in different units, so we change it first.`;
+  }
+  frames.push({ show: true, write: show, say: showSay });
+
+  // ── A speed in other units is changed into the trip's own, in two exact steps ──
+  if (conv && steps) {
+    const from = conv.unit;
+    const mid = midUnit(from, { dist: u.dist, time: u.time });
+    const fromText = `${num(conv.from)} ${speedUnitText(from)}`;
+    const DIST_ONE: Record<string, string> = { km: 'kilometre', m: 'metre', cm: 'centimetre' };
+    const TIME_ONE: Record<string, string> = { h: 'hour', min: 'minute', s: 'second' };
+    let prev = conv.from;
+    for (let k = 0; k < steps.length; k++) {
+      const st = steps[k];
+      const last = k === steps.length - 1;
+      const writes: JourneyWrite[] = last
+        ? [{ at: `speed:${L0.id}`, value: L0.speed, text: sT(L0.speed as Q) as string }]
+        : [{ at: 'conv:mid', value: st.value, text: midText(st.value, mid) as string }];
+      if (!last && writes[0].text === null) return null;
+      // The bigger unit is the halfway unit's time, or the distance unit being left (or reached).
+      const big = st.kind === 'dist' ? (st.op === '×' ? from.dist : u.dist) : mid.time;
+      const small = st.kind === 'dist' ? mid.dist : st.op === '×' ? from.time : u.time;
+      const fact = st.kind === 'dist'
+        ? `1 ${DIST_ONE[big]} is ${st.ratio.n} ${DIST_WORDS[small]}`
+        : `1 ${TIME_ONE[big]} is ${st.ratio.n} ${TIME_ONE[small]}s`;
+      const nowText = last ? (sT(L0.speed as Q) as string) : (midText(st.value, mid) as string);
+      let line: string;
+      if (st.kind === 'dist' && st.op === '×') line = `${fact}, so ${k === 0 ? fromText : 'that'} is ${nowText}.`;
+      else if (st.kind === 'time' && st.op === '×') line = `${fact}, so in 1 ${TIME_ONE[mid.time]} it goes ${n(prev)} times ${st.ratio.n}, which is ${nowText}.`;
+      else if (st.kind === 'time') line = `${fact}, so in each ${TIME_ONE[u.time]} it goes ${n(prev)} divided by ${st.ratio.n}: ${nowText}.`;
+      else line = `${st.ratio.n} ${DIST_WORDS[mid.dist]} make 1 ${DIST_ONE[u.dist]}, so ${n(prev)} ${DIST_WORDS[mid.dist]} in 1 ${TIME_ONE[mid.time]} is ${nowText}.`;
+      const f: JourneyFrame = { ledger: st.line, write: writes, say: say(line.replace(/ in 1 (h|min|s)\b/g, (_, t: string) => ` in 1 ${TIME_ONE[t]}`)) };
+      if (last && asks < 1) {
+        const lhs = st.line.split(' = ')[0];
+        const other = lhs.replace(st.op, st.op === '×' ? '÷' : '×');
+        f.ask = {
+          prompt: st.kind === 'time' && st.op === '÷' ? `How far in one ${TIME_ONE[u.time]}?` : st.kind === 'dist' && st.op === '÷' ? `How many ${DIST_WORDS[u.dist]} is that?` : `How far in one ${TIME_ONE[mid.time]}?`,
+          ...choose(id, 'u', lhs, other, ''),
+          ifNot: st.op === '÷'
+            ? `Not quite. ${cap(fact)}, so the number gets smaller: we divide.`
+            : `Not quite. ${cap(fact)}, so the number gets bigger: we multiply.`,
+        };
+        asks++;
+      }
+      if (last && trip.pure) {
+        // Followed for one hour: the road is the distance in that hour.
+        writes.push({ at: `dist:${L0.id}`, value: L0.dist, text: dT(L0.dist) as string });
+        f.drive = [L0.id];
+        if (target.kind === 'leg-speed') f.ring = `speed:${L0.id}`;
+      }
+      frames.push(f);
+      prev = st.value;
+    }
+  }
 
   // ── Halves of the way ──────────────────────────────────────────────────────
   const halves = legs.filter((_, i) => tl[i].distFrom === 'half');
@@ -202,8 +280,14 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
   let lastComputed = -1;
   let firstMove = true;
   legs.forEach((l, i) => {
+    if (trip.pure) return;
     if (l.kind === 'stop') {
-      frames.push({ drive: [l.id], say: say(`Then a stop of ${tT(l.time)}. We stay still, but the clock keeps running.`) });
+      frames.push({
+        drive: [l.id],
+        say: l.excluded
+          ? say(`Then a stop of ${tT(l.time)}. The question leaves this time out, so our clock strip skips it.`)
+          : say(`Then a stop of ${tT(l.time)}. We stay still, but the clock keeps running.`),
+      });
       return;
     }
     const ord = single ? 'the trip' : i === legs.length - 1 ? 'the last part' : firstMove ? 'the first part' : 'the next part';
@@ -247,7 +331,7 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
         ? say(`${n(l.time)} ${one}s of ${dT(s)} each: ${n(s)} times ${n(l.time)} is ${dT(l.dist)}.`)
         : mins && l.time.d !== 1
           ? say(`${n(mins)} minutes is ${heard(l.time) ?? n(l.time)} of an hour. Distance is speed times time: ${heard(l.time) ?? n(l.time)} of ${n(s)} is ${dT(l.dist)}.`)
-          : say(`Distance is speed times time: ${sT(s)} for ${tT(l.time)} covers ${dT(l.dist)}.`);
+          : say(`Distance is speed times time: ${sT(s)} for ${tT(l.time)} covers ${dT(l.dist)}.${trip.train ? ` So the train is ${dT(l.dist)} long.` : ''}`);
       if (asks < 1) {
         const other = mins && l.time.d !== 1 ? `${n(s)} × ${n(mins)}` : `${n(s)} ÷ ${operand(l.time, true)}`;
         f.ask = {
@@ -303,17 +387,33 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
       const inMinutes = (input.minutes || !hoursOk) && minsOk;
       if (!inMinutes && !hoursOk) return null;
       const form = (v: Q) => (inMinutes ? n(R.mul(v, R.q(60))) : n(v));
-      const line = `${legs.map((l) => form(l.time)).join(' + ')} = ${form(T)}`;
+      const line = `${counted.map((l) => form(l.time)).join(' + ')} = ${form(T)}`;
       if (line.length > MAX_LEDGER_CHARS) return null;
-      frames.push({
+      const stops = counted.some((l) => l.kind === 'stop') ? ', stops and all' : '';
+      const h = heard(T);
+      const inHours = (totalTimeText(T, u) !== timeText(T, u) || inMinutes) && h !== null && !R.eq(T, R.ONE)
+        ? `, that is ${h}${/[a-z]/.test(h) ? ' of an hour' : ' hours'}` : '';
+      const f: JourneyFrame = {
         ledger: line,
         write: [{ at: 'total:time', value: T, text: totalTimeText(T, u) as string }],
         ring: target.kind === 'total-time' ? 'total:time' : undefined,
         say: say(target.kind === 'total-time'
-          ? `Add up the clock strip${legs.some((l) => l.kind === 'stop') ? ', stops and all' : ''}: the whole trip takes ${totalTimeText(T, u)}.`
-          : `Add up the clock strip${legs.some((l) => l.kind === 'stop') ? ', stops and all' : ''}: ${totalTimeText(T, u)} in all${
-            (totalTimeText(T, u) !== timeText(T, u) || inMinutes) && heard(T) !== null && !R.eq(T, R.ONE) ? `, that is ${heard(T)} hours` : ''}.`),
-      });
+          ? `Add up the clock strip${stops}: the whole trip takes ${totalTimeText(T, u)}.`
+          : excluded.length > 0
+            ? `Add up only the time we are moving, leaving the stop out: ${totalTimeText(T, u)} in all${inHours}.`
+            : `Add up the clock strip${stops}: ${totalTimeText(T, u)} in all${inHours}.`),
+      };
+      if (excluded.length > 0 && asks < 2) {
+        // The point of the question: the stop is not added in.
+        const all = `${legs.map((l) => form(l.time)).join(' + ')}`;
+        f.ask = {
+          prompt: 'Which times do we add up?',
+          ...choose(id, 'x', line.split(' = ')[0], all, ''),
+          ifNot: 'Not quite. The question leaves the stop out, so we add only the times we are moving.',
+        };
+        asks++;
+      }
+      frames.push(f);
     }
     if (target.kind === 'avg') {
       const f: JourneyFrame = {
@@ -355,10 +455,17 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
     return null;
   };
   let check: { line: string; say: string } | null = null;
-  if (target.kind === 'avg') {
+  if (trip.pure && conv && steps) {
+    // Change it back: the inverse steps, in one line.
+    const back = [...steps].reverse().map((st) => `${st.op === '×' ? '÷' : '×'} ${st.ratio.n}`).join(' ');
+    check = {
+      line: `${n(L0.speed as Q)} ${back} = ${n(conv.from)}`,
+      say: say(`Let us check by changing it back: that gives the ${num(conv.from)} ${speedUnitText(conv.unit)} we started with.`),
+    };
+  } else if (target.kind === 'avg') {
     check = {
       line: `${n(avg)} × ${operand(T, false)} = ${n(D)}`,
-      say: say(`Let us run the trip again to check: ${sT(avg)} for the whole time gives back the whole ${dT(D)}.`),
+      say: say(`Let us run the trip again to check: ${sT(avg)} for the whole ${excluded.length > 0 ? 'moving ' : ''}time gives back the whole ${dT(D)}.`),
     };
   } else if (target.kind === 'total-time' && trip.total) {
     const line = `${moves.map((l) => `${n(l.speed as Q)} × ${operand(l.time, false)}`).join(' + ')} = ${n(D)}`;
@@ -380,9 +487,11 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
   const scene: JourneyScene = {
     board: 'journey',
     id,
-    title: single ? 'One steady trip' : `A trip in ${moves.length} parts`,
+    title: trip.train ? `A train passes a ${trip.train.past}` : trip.pure ? 'Follow it for one hour' : single ? 'One steady trip' : `A trip in ${moves.length} parts`,
     units: u,
     legs,
+    ...(conv ? { convert: { from: conv.from, unit: conv.unit, ...(trip.pure ? { pure: true } : {}) } } : {}),
+    ...(trip.train ? { train: trip.train } : {}),
     givens,
     answer,
     lines: [solve, checkStage],

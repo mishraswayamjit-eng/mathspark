@@ -5,7 +5,11 @@
  *
  * The trip: every moving leg has distance = speed × time exactly; a stop has no
  * distance and some time; legs start and end moving; a stepped leg is the only leg and
- * lasts exactly its number of steps.
+ * lasts exactly its number of steps. A stop the question leaves out (excluded) is only ever
+ * a stop, only in an average, and takes no room on the clock strip and no part of the total
+ * time. A unit change has one leg whose speed is the story's speed times the exact factor
+ * (a "pure" change follows it for one whole hour); a train's leg covers its own length (and
+ * the platform's, when there is one). Two movers have their own rules (pair.ts).
  * The drawing: road and clock strip to scale (each leg's share of the strip is its share
  * of the distance and of the time, within a pixel); no leg too short to see; labels fit
  * without overlapping; ladder lines fit the phone.
@@ -22,25 +26,22 @@
 
 import * as R from '../build/rational';
 import type { Q } from '../build/rational';
-import { distText, evalExpr, ledgerValue, numbersIn, speedText, timeForms, timeText, totalTimeText } from './arith';
-import { TRACK_W, TRACK_X, applyFrame, emptyState, framesOf, journeyLayout, type JourneyBoardState } from './board';
-import type { JourneyFrame, JourneyScene } from './types';
-
-const FORBIDDEN = /\b(wrong|incorrect|failed|fail|error)\b/i;
-
-/** Structural numbers a scene may use without writing them: halves, minutes in an hour, metres in a km. */
-const ALWAYS = [1, 2, 60, 100, 1000, 3600].map((n) => R.q(n));
-
-type Family = 'dist' | 'time' | 'speed';
+import { distText, num, speedText, timeText, totalTimeText } from './arith';
+import { TRACK_W, TRACK_X, framesOf, journeyLayout } from './board';
+import { midText, midUnit, speedFactor, speedUnitText } from './convert';
+import { frameProblems, type Family } from './frames';
+import { pairProblems } from './pair';
+import type { JourneyScene } from './types';
 
 function familyOf(slot: string): Family | null {
   if (slot.startsWith('dist:') || slot === 'total:dist') return 'dist';
   if (slot.startsWith('time:') || slot === 'total:time') return 'time';
-  if (slot.startsWith('speed:') || slot.startsWith('piece:') || slot === 'avg') return 'speed';
+  if (slot.startsWith('speed:') || slot.startsWith('piece:') || slot === 'avg' || slot.startsWith('conv:')) return 'speed';
   return null;
 }
 
 export function journeyProblems(scene: JourneyScene): string[] {
+  if (scene.pair) return pairProblems(scene);
   const out: string[] = [];
   if (scene.board !== 'journey') out.push('not a journey scene');
   const legs = scene.legs;
@@ -65,14 +66,29 @@ export function journeyProblems(scene: JourneyScene): string[] {
       if (i === 0 || i === legs.length - 1) out.push('a trip starts and ends moving');
       if (legs[i - 1]?.kind === 'stop') out.push('two stops in a row');
     }
+    if (l.excluded && l.kind !== 'stop') out.push(`leg ${l.id}: only a stop can be left out of the time`);
     if (l.steps !== undefined) {
       if (legs.length !== 1) out.push('only a trip of one leg is drawn in steps');
       if (!Number.isInteger(l.steps) || l.steps < 2 || l.steps > 8 || !R.eq(l.time, R.q(l.steps))) out.push(`leg ${l.id}: its steps are not its time`);
     }
   });
+  if (legs.some((l) => l.excluded) && scene.answer.at !== 'avg') out.push('a stop is left out of the time only in an average');
+  // A speed changed from another unit: one leg, and its speed is exactly the given one times the units' factor.
+  const cv = scene.convert;
+  if (cv) {
+    const f = speedFactor(cv.unit, { dist: u.dist, time: u.time });
+    if (legs.length !== 1 || !f || R.eq(f, R.ONE)) out.push('a change of unit belongs to one leg, between two different units');
+    else if (!legs[0].speed || !R.eq(legs[0].speed, R.mul(cv.from, f))) out.push('the changed speed is not the given speed in the trip\'s units');
+    if (cv.pure && (u.time !== 'h' || !R.eq(legs[0]?.time ?? R.ZERO, R.ONE))) out.push('changing the unit alone follows the speed for exactly one hour');
+  }
+  // A train passing a pole or a man travels its own length.
+  if (scene.train && (legs.length !== 1 || legs[0].kind !== 'move' || !R.eq(legs[0].dist, scene.train.length))) {
+    out.push('a train passing a pole or a man travels exactly its own length');
+  }
   if (out.length > 0) return out;
   const D = legs.reduce((s, l) => R.add(s, l.dist), R.ZERO);
-  const T = legs.reduce((s, l) => R.add(s, l.time), R.ZERO);
+  // A stop the question leaves out is in neither the total time nor the clock strip.
+  const T = legs.reduce((s, l) => (l.excluded ? s : R.add(s, l.time)), R.ZERO);
 
   // ── The drawing ────────────────────────────────────────────────────────────
   const layout = journeyLayout(scene);
@@ -81,13 +97,14 @@ export function journeyProblems(scene: JourneyScene): string[] {
   let runT = R.ZERO;
   for (const l of legs) {
     runD = R.add(runD, l.dist);
-    runT = R.add(runT, l.time);
+    if (!l.excluded) runT = R.add(runT, l.time);
     const r = layout.road.get(l.id);
     const c = layout.clock.get(l.id);
     if (!r || !c) continue;
     // To scale: each leg ends where its running share of the strip says, within a pixel.
     if (Math.abs(r.x + r.w - (TRACK_X + (R.toNumber(runD) / R.toNumber(D)) * TRACK_W)) > 1) out.push(`leg ${l.id} is not to scale on the road`);
     if (Math.abs(c.x + c.w - (TRACK_X + (R.toNumber(runT) / R.toNumber(T)) * TRACK_W)) > 1) out.push(`leg ${l.id} is not to scale on the clock strip`);
+    if (l.excluded && c.w !== 0) out.push(`stop ${l.id} is left out of the time but takes room on the clock strip`);
   }
   // A speed written inside a leg must be readable there.
   for (const f of framesOf(scene)) {
@@ -98,6 +115,11 @@ export function journeyProblems(scene: JourneyScene): string[] {
 
   // The truth each place holds.
   const truth = (slot: string): Q | null => {
+    if (slot === 'conv:from') return cv ? cv.from : null;
+    if (slot === 'conv:mid') {
+      const f = cv && speedFactor(cv.unit, midUnit(cv.unit, { dist: u.dist, time: u.time }));
+      return cv && f ? R.mul(cv.from, f) : null;
+    }
     if (slot === 'total:dist') return D;
     if (slot === 'total:time') return T;
     if (slot === 'avg') return R.div(D, T);
@@ -111,160 +133,34 @@ export function journeyProblems(scene: JourneyScene): string[] {
     return null;
   };
   const textOf = (slot: string, v: Q): string | null => {
+    if (slot === 'conv:from') return cv && num(v) !== null ? `${num(v)} ${speedUnitText(cv.unit)}` : null;
+    if (slot === 'conv:mid') return cv ? midText(v, midUnit(cv.unit, { dist: u.dist, time: u.time })) : null;
     if (slot === 'total:time') return totalTimeText(v, u);
     const f = familyOf(slot);
     if (slot.startsWith('piece:')) return distText(v, u);
     return f === 'dist' ? distText(v, u) : f === 'time' ? timeText(v, u) : f === 'speed' ? speedText(v, u) : null;
   };
-  /** The ways a child may read a value on this board. */
-  const forms = (slot: string, v: Q): Q[] => (familyOf(slot) === 'time' ? timeForms(v, u.time) : [v]);
-
-  // ── Moves ──────────────────────────────────────────────────────────────────
-  const s: JourneyBoardState = emptyState();
-  const givens = scene.givens.map((g) => {
-    try { return R.parseDecimal(String(g)); } catch { return null; }
-  }).filter((g): g is Q => !!g);
-  const isGiven = (v: Q) => givens.some((g) => R.eq(g, v));
-  const known: Q[] = [...givens, ...ALWAYS, R.q(legs.length), R.q(legs.filter((l) => l.kind === 'move').length)];
-  const isKnown = (v: Q) => known.some((k) => R.eq(k, v));
-  const onBoard = (fam: Family | null): Q[] => {
-    const vals: Q[] = [];
-    s.value.forEach((v, slot) => { if (v && (fam === null || familyOf(slot) === fam)) vals.push(...forms(slot, v)); });
-    return vals;
-  };
-  const frames: Array<{ f: JourneyFrame; stage: number }> = [];
-  scene.lines.forEach((line, stage) => line.frames.forEach((f) => frames.push({ f, stage })));
-  if (frames.length === 0) out.push('the scene has no moves');
-  let asks = 0;
-  let rung: string | null = null;
-  let ticked = false;
-  const ledgers: string[] = [];
-
-  frames.forEach(({ f, stage }, i) => {
-    const at = `move ${i + 1}`;
-    const check = scene.lines[stage].kind === 'check';
-    if (i === 0 && !f.show) out.push('the first move shows the road');
-    if (i > 0 && f.show) out.push(`${at}: the road is shown twice`);
-    if (f.cut) {
-      const l = legs.find((x) => x.id === f.cut);
-      if (!l?.steps) out.push(`${at}: leg ${f.cut} has no steps to cut`);
-      if (s.cut.has(f.cut)) out.push(`${at}: leg ${f.cut} is cut twice`);
-    }
-
-    // The ladder line: true, and every number in it on the board, given, or structural.
-    let result: Q | null = null;
-    if (f.ledger) {
-      result = ledgerValue(f.ledger);
-      if (!result) out.push(`${at}: the ladder line "${f.ledger}" is not true`);
-      const lhs = f.ledger.split('=')[0];
-      const avail = onBoard(null);
-      for (const v of numbersIn(lhs)) {
-        if (!isGiven(v) && !avail.some((w) => R.eq(w, v)) && !ALWAYS.some((w) => R.eq(w, v))) {
-          out.push(`${at}: the ladder uses ${v.n}/${v.d}, which is not on the board or in the lesson`);
-        }
-      }
-      if (ledgers.includes(f.ledger)) out.push(`${at}: the ladder line "${f.ledger}" is written twice`);
-      ledgers.push(f.ledger);
-      numbersIn(f.ledger).forEach((v) => known.push(v));
-    }
-
-    // Values written.
-    const writtenNow: Q[] = [];
-    for (const w of f.write ?? []) {
-      const fam = familyOf(w.at);
-      const want = truth(w.at);
-      if (!fam || !want) { out.push(`${at}: nothing to write at ${w.at}`); continue; }
-      if (w.at.startsWith('piece:') && !s.cut.has(w.at.slice(6)) && f.cut !== w.at.slice(6)) out.push(`${at}: ${w.at} is written before its leg is cut`);
-      if (!w.value) {
-        if (w.text !== '?') out.push(`${at}: ${w.at} has no value but says "${w.text}"`);
-        if (s.value.get(w.at)) out.push(`${at}: ${w.at} goes back to "?"`);
-        continue;
-      }
-      if (!R.eq(w.value, want)) out.push(`${at}: ${w.at} says ${w.text} but the trip makes it different`);
-      const t = textOf(w.at, w.value);
-      if (t === null || w.text !== t) out.push(`${at}: ${w.at} is written "${w.text}", not "${t}"`);
-      // Where it comes from: the lesson, this move's sum, or the board already.
-      const fromLesson = forms(w.at, w.value).some(isGiven);
-      const fromSum = !!result && forms(w.at, w.value).some((v) => R.eq(v, result as Q));
-      const copied = onBoard(fam).some((v) => R.eq(v, w.value as Q)) || (fam === 'speed' && onBoard('speed').some((v) => R.eq(v, w.value as Q)));
-      if (!fromLesson && !fromSum && !copied) out.push(`${at}: ${w.text} at ${w.at} appears with no working`);
-      writtenNow.push(w.value);
-    }
-    if (result && f.ledger && !f.tick && !writtenNow.some((v) => R.eq(v, result as Q) || timeForms(v, u.time).some((x) => R.eq(x, result as Q)))) {
-      out.push(`${at}: the ladder line "${f.ledger}" does not record this move`);
-    }
-
-    // The child's turn, asked before this move.
-    if (f.ask) {
-      asks++;
-      const a = f.ask;
-      if (a.choices.length < 2 || a.choices.length > 4) out.push(`${at}: a turn has two to four choices`);
-      if (!(a.answer >= 0 && a.answer < a.choices.length)) out.push(`${at}: the turn's answer is not a choice`);
-      if (new Set(a.choices).size !== a.choices.length) out.push(`${at}: two choices are the same`);
-      if (!a.ifNot.trim()) out.push(`${at}: a turn needs a kind line for a miss`);
-      const right = evalExpr(a.choices[a.answer] ?? '');
-      if (!right || !result || !R.eq(right, result)) out.push(`${at}: the turn's right choice is not what this move works out`);
-      a.choices.forEach((c, k) => {
-        if (k === a.answer) return;
-        const v = evalExpr(c);
-        if (v && result && R.eq(v, result)) out.push(`${at}: the other choice "${c}" works out the same`);
-      });
-    }
-
-    // The token travels legs in order, only legs whose distance and time are on the board.
-    const next = new Map(s.value);
-    for (const w of f.write ?? []) next.set(w.at, w.value);
-    if (f.drive) {
-      if (check) out.push(`${at}: the check replays the trip, it does not drive a leg`);
+  out.push(...frameProblems(scene, {
+    truth,
+    textOf,
+    family: familyOf,
+    extraKnown: [R.q(legs.length), R.q(legs.filter((l) => l.kind === 'move').length)],
+    motion: (f, s, next, at) => {
+      const p: string[] = [];
+      if (f.run) p.push(`${at}: a trip of one mover has no phases to run`);
+      if (!f.drive) return p;
       f.drive.forEach((id, k) => {
         const idx = legs.findIndex((l) => l.id === id);
-        if (idx !== s.driven + k) out.push(`${at}: the token drives ${id} out of order`);
+        if (idx !== s.driven + k) p.push(`${at}: the token drives ${id} out of order`);
         const l = legs[idx];
         if (!l) return;
         const timeShown = !!next.get(`time:${l.id}`);
         const distShown = l.kind === 'stop' || !!next.get(`dist:${l.id}`);
-        if (!timeShown || !distShown) out.push(`${at}: the token drives ${id} before its distance and time are on the board`);
+        if (!timeShown || !distShown) p.push(`${at}: the token drives ${id} before its distance and time are on the board`);
       });
-    }
-    if (f.replay) {
-      if (!check) out.push(`${at}: the trip runs again only in the check`);
-      if (s.driven !== legs.length) out.push(`${at}: the trip runs again before it has run once`);
-    }
-
-    // Words.
-    applyFrame(s, f, scene);
-    onBoard(null).forEach((v) => known.push(v));
-    const texts = [f.say, f.ask?.prompt, f.ask?.ifNot, ...Object.values(f.ask?.replies ?? {})];
-    for (const t of texts) if (t && FORBIDDEN.test(t)) out.push(`${at}: "${t}" uses a word we never say to a child`);
-    for (const v of numbersIn(f.say)) if (!isKnown(v)) out.push(`${at}: says ${v.n}/${v.d}, which is not on the board or in the lesson`);
-    if (f.say.trim().length === 0) out.push(`${at}: says nothing`);
-
-    // The ring and the tick.
-    if (f.ring) {
-      if (rung) out.push(`${at}: a second ring`);
-      rung = f.ring;
-      if (f.ring !== scene.answer.at) out.push(`${at}: the ring is not on the answer`);
-      const v = s.value.get(f.ring);
-      if (!v || !R.eq(v, scene.answer.value)) out.push(`${at}: the ring is on a place that does not show the answer`);
-      if (check) out.push(`${at}: the ring belongs before the check`);
-    }
-    if (f.tick) {
-      if (!f.ledger || !result) out.push(`${at}: a tick needs a true ladder line`);
-      else if (!isGiven(result) && !onBoard(null).some((v) => R.eq(v, result as Q))) {
-        out.push(`${at}: the check comes to a value that is neither given nor on the board`);
-      }
-      if (i !== frames.length - 1) out.push(`${at}: the tick must be the last move`);
-      if (!f.replay) out.push(`${at}: the check runs the trip again`);
-      ticked = true;
-    }
-  });
-
-  if (s.driven !== legs.length) out.push('the token never finishes the trip');
-  if (asks > 2) out.push(`${asks} turns: at most two`);
-  if (!rung) out.push('nothing is ringed');
-  if (!ticked) out.push('the scene does not end on a ticked check');
-  if (scene.lines[scene.lines.length - 1]?.kind !== 'check') out.push('the last stage must be the check');
-  const want = truth(scene.answer.at);
-  if (!want || !R.eq(want, scene.answer.value)) out.push('the answer is not what its place holds');
+      return p;
+    },
+    steps: legs.length,
+  }));
   return out;
 }

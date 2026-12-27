@@ -120,7 +120,7 @@ A leg is `{ id, kind: 'move' | 'stop', dist, time, speed, tone: 'a' | 'b' | 'tak
 
 ## 7. Coverage
 
-**37 of 73** (test floor): multi-leg 24, steady leg 13; 3 of these hand back for the arrival clock time.
+**37 of 73** (test floor): multi-leg 24, steady leg 13; 3 of these hand back for the arrival clock time. Now 50: see section 10.
 
 ## 8. Refused, and why
 
@@ -141,3 +141,47 @@ A leg is `{ id, kind: 'move' | 'stop', dist, time, speed, tone: 'a' | 'b' | 'tak
 3. **Unit conversions**: add a conversion rung (`54 km/hr = 54 × 1000 ÷ 3600 = 15 m/s`) to the ladder?
 4. The bar board still lists `gr5_speed`. It serves none of them, and removing it breaks a bar test, so I
    left it. Tidy that in the bar code later.
+
+## 10. Second round (28 Dec 2026): 37 → 50 of 73
+
+Nothing served before is lost (checked against the board at `3225f8a`, question by question). Coverage by shape:
+multi-leg 28 (was 24; 4 now leave a stop out), steady leg 13, two movers 2 (new), unit changes 7 (new; 3 trains,
+2 plain km/hr ↔ m/s), hand-back 3. One change to scenes already served: when the lesson asks "which sum?"
+(every choice a bare sum like `12 × 3`) just before the working, the scene now takes that beat over, because it
+asks the same thing itself; the child was being asked twice in a row (9 questions, `G5A_SPEED_001`–`009`).
+Any other question the lesson asks first stays with the lesson.
+
+**What was added**
+- **Two movers** (`pair.ts`, `PairBoard.tsx`): one road, two lanes (A indigo above, B teal below), one shared
+  clock strip, a yellow gap band that shrinks as they run. Towards each other: the gap closes by the sum of the
+  speeds; catching up: by the difference. Rules: each mover's distance = speed × the shared time; the distances
+  add (towards) or differ (catching up) to the gap; meeting time = gap ÷ closing speed; they meet exactly at the
+  end of the meeting phase and not before; the chase road ends where they meet; tokens, lanes and clock to scale
+  within a pixel. A "run back" after meeting is a third phase on the same clock.
+- **Unit changes** (`convert.ts`): a card under the road, `30 m/s = 108000 m in 1 h = 108 km/hr`, built in two
+  exact steps (via metres in one hour), each with one spoken fact ("1 hour is 3600 seconds, so…") and one turn
+  (× or ÷). The leg's speed must be the story's speed times the exact factor. A plain conversion follows the
+  mover for one whole hour; the check changes it back (`108 × 1000 ÷ 3600 = 30`).
+- **Trains**: the train's length is the distance (platform: train + platform). A striped train slides past a
+  pole at the road's end; the rule checks the leg's distance is the train length.
+- **A stop the question leaves out** (owner default): only when the lesson says so ("not counted", "excluded",
+  "left out", "leaving … out"), only for one stop and only for an average. The stop is drawn grey on the road,
+  takes no room on the clock strip, its time label is struck through, and the total time adds only moving
+  time. Counting it, or leaving out a moving leg, fails the rules.
+
+**Two key frames, in words**
+1. *Meeting then running back* (`9fab80d7`, 600 m track, Neha 5 m/s, Kavitha 3 m/s, Neha back at 4 m/s): both
+   tokens run toward the middle while the yellow gap shrinks to nothing at 375 m; the clock strip fills 75 s;
+   the card reads "Gap closes by 8 m each second". The child picked `5 + 3` for how fast the gap closes.
+2. *Leaving the stop out* (`760c2d33`): the stop sits grey on the road with its time struck through; the
+   teacher says "The question leaves this time out, so our clock strip skips it", and the turn asks which times
+   to add (moving only vs all). The average is moving distance ÷ moving time.
+
+**Still refused, and why**: two separate trips compared, "who is first", "faster by how much" (not one
+journey); a round track's third meeting (needs laps); "the same total time" averages and "half the time"
+(could come next: same strip, a different reader); an unknown distance; answers the lesson never writes down
+(1912500 ÷ 765, 200/9 m/s); "None of these"; a compound key (clock time plus distance).
+
+**Owner decisions**
+1. The "which sum?" fold above changes 9 lessons already live: one ask fewer. Keep?
+2. Excluded stops follow the owner default; anything unclear about the stop is refused.
