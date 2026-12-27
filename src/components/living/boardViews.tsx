@@ -70,6 +70,7 @@ export const BOARD_VIEWS: Readonly<Record<string, ComponentType<LivingBoardProps
   flow: boardView(FlowView),
   geometry: boardView(dynamic(() => import('./geometry/GeometryBoard'), { ssr: false })),
   bar: boardView(dynamic(() => import('./bar/BarBoard'), { ssr: false })),
+  fractions: boardView(dynamic(() => import('./fractions/FractionsBoard'), { ssr: false })),
 };
 
 /** The component for a scene's board, or null when this build does not know the board. */

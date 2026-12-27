@@ -20,6 +20,7 @@ import type { FlowScene } from './flow';
 import { FLOW_NODES, livingFromLesson } from './fromLesson';
 import { sceneProblems } from './sceneChecks';
 import { geometryLogic } from './geometry';
+import { fractionsLogic } from './fractions';
 import { barLogic } from './bar';
 
 export interface BoardLogic<S extends SceneBase = SceneBase> {
@@ -50,6 +51,7 @@ const flowLogic: BoardLogic<FlowScene> = {
 export const BOARDS: ReadonlyArray<BoardLogic> = [
   flowLogic,
   barLogic,
+  fractionsLogic,
   geometryLogic,
 ];
 

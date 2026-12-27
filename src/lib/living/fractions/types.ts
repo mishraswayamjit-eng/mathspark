@@ -1,0 +1,180 @@
+/**
+ * The fractions board ('fractions'): Living Maths as a fraction wall that grows down
+ * the page (design/living-maths/boards/fractions.md, option B).
+ *
+ * Each line is a row. A picture row has a symbol on the left (one fraction or one
+ * number) and a picture on the right: a bar cut into equal pieces, or a bar of
+ * counters shared into equal groups. Every whole is the same width and starts at
+ * the same left edge, so lining up IS the comparison. A new row is made from an
+ * earlier one by one move (copy down, cut, glue, gather pieces, take away, share
+ * into groups, pick groups); earlier rows stay on the board, faded. Symbol rows
+ * are written across the whole width ("3/4 of 36 = 27"), for the answer and the check.
+ *
+ * The maths is checked by src/lib/living/fractions/checks.ts (every picture worth
+ * what its symbol says, every move keeping the amount, every written line true,
+ * the answer ringed equal to the keyed answer). Client-safe: no server imports.
+ * Nothing here grades a child or touches XP or mastery.
+ */
+
+import type { BaseFrame, SceneBase } from '../scene';
+import type { StepAsk } from '../types';
+
+/** A fraction as written (not reduced). */
+export interface Frac {
+  n: number;
+  d: number;
+}
+
+/** One symbol of a written line. */
+export type SymToken =
+  | { kind: 'frac'; n: number; d: number }
+  | { kind: 'num'; v: number }
+  | { kind: 'op'; op: '+' | '−' | '=' | '>' | '×' | '÷' | 'of' };
+
+/** What a run of pieces stands for. Unshaded pieces have no run. */
+export type PieceInk =
+  | 'a'      // the part we want (action, indigo)
+  | 'b'      // the second fraction (strong, teal)
+  | 'taken'; // taken or given away (star, yellow)
+
+/** Shaded pieces (or, for counters, whole groups) with one identity, left to right. */
+export interface Run {
+  id: string;
+  count: number;
+  ink: PieceInk;
+}
+
+/** A bar of equal pieces. Runs fill pieces from the left, flowing into the second whole. */
+export interface BarPicture {
+  kind: 'bar';
+  /** Pieces in one whole, 1 to 48. */
+  parts: number;
+  /** One whole, or two stacked (a sum over 1). */
+  wholes: 1 | 2;
+  runs: Run[];
+}
+
+/** A bar of counters, as one long bar (groups 1) or shared into equal groups. */
+export interface GroupPicture {
+  kind: 'groups';
+  total: number;
+  /** 1 (one long bar) or the bottom number. Divides `total`. */
+  groups: number;
+  /** Groups shaded, counted in whole groups. */
+  runs: Run[];
+  /** counters: dots (total up to 60). numbers: each group shows how many it holds (big sets). */
+  show: 'counters' | 'numbers';
+  /** Under the first bar: "36", "24 marbles". */
+  brace?: string;
+  /**
+   * What the row's symbol counts: every counter ('all'), one group ('group'), the
+   * groups given away ('taken') or the shaded groups that are not given away ('shaded').
+   */
+  counts: 'all' | 'group' | 'taken' | 'shaded';
+}
+
+export type Picture = BarPicture | GroupPicture;
+
+/** How a row's picture came to be. Checked: every move keeps the amount it should. */
+export type Move =
+  /** A first row, drawn from the question. */
+  | { kind: 'draw' }
+  /** A copy of an earlier row's picture comes down unchanged. */
+  | { kind: 'down'; from: number }
+  /** An earlier row's bar, every piece cut into `by`. */
+  | { kind: 'cut'; from: number; by: number }
+  /** An earlier row's bar, every `by` pieces glued into one (the shading may become one colour). */
+  | { kind: 'join'; from: number; by: number }
+  /** Copies of runs on earlier rows fly into this row, after what it holds already. */
+  | { kind: 'gather'; from: Array<{ line: number; run: string }> }
+  /** On this row: the last `count` shaded pieces are taken away (turn yellow). */
+  | { kind: 'take'; count: number }
+  /** On this row: the taken pieces go. */
+  | { kind: 'drop' }
+  /** An earlier row's long bar of counters slides into equal groups. */
+  | { kind: 'group'; from: number; groups: number }
+  /** Groups are coloured: on this row's picture, or a copy of an earlier row's (`from`). */
+  | { kind: 'pick'; from?: number };
+
+/**
+ * A working note above a row's symbol: what it is worked out from. "2 + 6" over "10"
+ * is 8/10; "36 ÷ 4" is 9. Checked equal to the symbol, exactly.
+ */
+export interface Note {
+  top: string;
+  bottom?: string;
+}
+
+/** What a choice that doesn't work draws for a moment: a ghost bar beside a real row. */
+export interface Breakage {
+  /** The row it is compared with (the ghost's line up). */
+  against: number;
+  picture: BarPicture;
+  /** The ghost's symbol. */
+  sym: SymToken[];
+  /** How the ghost compares with `against`: checked. */
+  claim: 'shorter' | 'same' | 'longer';
+}
+
+export interface FracAsk extends StepAsk {
+  /** By choice index: what that choice would draw. */
+  breaks?: Record<number, Breakage>;
+}
+
+export interface FracFrame extends BaseFrame {
+  say: string;
+  ask?: FracAsk;
+  /** This row's picture after the frame (absent: unchanged). Comes with `move`. */
+  picture?: Picture;
+  move?: Move;
+  /** This row's symbol (or, for a symbol row, the whole line) is written now. */
+  showSym?: boolean;
+  /** This row's working note is written now (it stays, faded with its row). */
+  showNote?: boolean;
+  /** A plumb line from the end of the first row's shading down through the second. */
+  lineUp?: { rows: [number, number]; claim: 'same' | 'greater' };
+  /** Runs that light up while this is said: [line, run id]. */
+  glow?: Array<[number, string]>;
+  /** Ring the answer (an answer row). */
+  ring?: boolean;
+  /** Tick the check (a check row). */
+  tick?: boolean;
+}
+
+export interface FracLine {
+  /**
+   * picture: a symbol and a picture. statement: a true line written across the row
+   * ("6/8 > 2/8"). answer: the answer written out across the row, ringed. check: a
+   * line that checks it, ticked.
+   */
+  kind: 'picture' | 'statement' | 'answer' | 'check';
+  /** The symbol cell (picture row) or the whole line (answer, check). */
+  tokens: SymToken[];
+  /** The line written out, as the tests check it ("3/4 of 36 = 27"). */
+  text: string;
+  /** Picture row: the working note over the symbol. */
+  note?: Note;
+  /** Answer row: the token ringed, and whether only its top is ("5/7 = 25/35", key 25). */
+  ringAt?: { token: number; top?: boolean };
+  frames: FracFrame[];
+}
+
+export type FracShape = 'add' | 'subtract' | 'compare' | 'equivalent' | 'ofAmount' | 'setLeft';
+
+/** The question as the scene states it, so the checks can work the answer out again. */
+export type FracQuestion =
+  | { shape: 'add' | 'subtract'; x: Frac; y: Frac }
+  | { shape: 'compare'; x: Frac; y: Frac }
+  | { shape: 'equivalent'; x: Frac; d: number }
+  | { shape: 'ofAmount'; x: Frac; total: number }
+  | { shape: 'setLeft'; x: Frac; total: number; item: string; who: string };
+
+export interface FractionsScene extends SceneBase {
+  board: 'fractions';
+  id: string;
+  title: string;
+  question: FracQuestion;
+  /** The keyed option's text, as the ring must show it, and its value. */
+  answer: { keyed: string; value: Frac };
+  lines: FracLine[];
+}

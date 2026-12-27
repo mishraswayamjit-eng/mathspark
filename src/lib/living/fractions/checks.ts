@@ -1,0 +1,430 @@
+/**
+ * The fractions board's truth rules. A scene is shown only when this finds nothing
+ * (checked in the unit tests over every question, and again before serving).
+ *
+ *   Pictures: every whole the same, pieces equal and adding up to the whole, no
+ *   piece thinner than 1/48, counters in equal groups; every picture worth exactly
+ *   what its symbol says (as written: "6/8" is 6 of 8 pieces).
+ *   Moves: each new picture follows exactly from the one it came from (a cut keeps
+ *   the amount, glued pieces are never half shaded, copied pieces keep their size
+ *   and count, taking away takes exactly that many, counters keep their total).
+ *   Plumb lines: "same" only between equal amounts, "greater" only when it is.
+ *   Writing: every working note equals what it becomes; every written line is true.
+ *   Answer: worked out again from the question; it equals the keyed answer, and the
+ *   ringed token is written exactly as the key.
+ *   Turns and speech: at most two turns, each with a choice that works; no
+ *   forbidden words. Pure; client-safe.
+ */
+
+import * as R from '../build/rational';
+import type { Q } from '../build/rational';
+import { equalParts, tapeProblems } from '../tape/layout';
+import { barReach, finalPicture, pictureAt, pictureValue, runCount, tapeBarsOf, tokenText, tokensText, tokenValue } from './board';
+import { MAX_COUNTERS, MAX_GROUPS, MAX_PARTS } from './build';
+import type { BarPicture, FracLine, FractionsScene, GroupPicture, Note, Picture, Run, SymToken } from './types';
+
+const FORBIDDEN = /\b(wrong|incorrect|failed|fail|error)\b/i;
+
+function fracEq(t: SymToken, n: number, d: number): boolean {
+  return t.kind === 'frac' && t.n === n && t.d === d;
+}
+
+/** A sum or product written as "a op b" with whole numbers: "2 + 6", "36 ÷ 4", "3 × 2". */
+export function evalNote(text: string): Q | null {
+  const m = /^(\d+)\s*([+−×÷])\s*(\d+)$/.exec(text.trim());
+  if (m) {
+    const a = R.q(Number(m[1]));
+    const b = R.q(Number(m[3]));
+    switch (m[2]) {
+      case '+': return R.add(a, b);
+      case '−': return R.sub(a, b);
+      case '×': return R.mul(a, b);
+      case '÷': return R.isZero(b) ? null : R.div(a, b);
+    }
+  }
+  const n = /^(\d+)$/.exec(text.trim());
+  return n ? R.q(Number(n[1])) : null;
+}
+
+/** One side of a written line, worked out: × ÷ and "of" first, then + and −. */
+function evalSide(tokens: SymToken[]): Q | null {
+  if (tokens.length === 0 || tokens.length % 2 === 0) return null;
+  const terms: Q[] = [];
+  const signs: number[] = [1];
+  let cur = tokenValue(tokens[0]);
+  if (!cur) return null;
+  for (let i = 1; i < tokens.length; i += 2) {
+    const op = tokens[i];
+    const v = tokenValue(tokens[i + 1]);
+    if (op.kind !== 'op' || !v) return null;
+    if (op.op === '×' || op.op === 'of') cur = R.mul(cur, v);
+    else if (op.op === '÷') {
+      if (R.isZero(v)) return null;
+      cur = R.div(cur, v);
+    } else if (op.op === '+' || op.op === '−') {
+      terms.push(cur);
+      signs.push(op.op === '+' ? 1 : -1);
+      cur = v;
+    } else return null;
+  }
+  terms.push(cur);
+  return terms.reduce((s, t, i) => (signs[i] > 0 ? R.add(s, t) : R.sub(s, t)), R.ZERO);
+}
+
+/** Is a written line true? "2/10 + 6/10 = 4/5", "6/8 > 2/8". */
+export function lineTrue(tokens: SymToken[]): boolean {
+  const rel = tokens.map((t, i) => (t.kind === 'op' && (t.op === '=' || t.op === '>') ? i : -1)).filter((i) => i >= 0);
+  if (rel.length !== 1) return false;
+  const i = rel[0];
+  const left = evalSide(tokens.slice(0, i));
+  const right = evalSide(tokens.slice(i + 1));
+  if (!left || !right) return false;
+  const op = (tokens[i] as { op: string }).op;
+  return op === '=' ? R.eq(left, right) : R.cmp(left, right) > 0;
+}
+
+function runsOk(runs: Run[], where: string, out: string[]): void {
+  const ids = new Set<string>();
+  for (const r of runs) {
+    if (!Number.isInteger(r.count) || r.count <= 0) out.push(`${where}: run ${r.id} has no pieces`);
+    if (ids.has(r.id)) out.push(`${where}: run id ${r.id} is used twice`);
+    ids.add(r.id);
+  }
+}
+
+function pictureProblems(p: Picture, where: string): string[] {
+  const out: string[] = [];
+  runsOk(p.runs, where, out);
+  if (p.kind === 'bar') {
+    if (!Number.isInteger(p.parts) || p.parts < 1 || p.parts > MAX_PARTS) out.push(`${where}: ${p.parts} pieces is outside 1 to ${MAX_PARTS}`);
+    const shaded = runCount(p.runs, ['a', 'b', 'taken']);
+    const need = shaded > p.parts ? 2 : 1;
+    if (p.wholes !== need) out.push(`${where}: ${shaded} pieces of ${p.parts} needs ${need} whole(s), not ${p.wholes}`);
+    if (shaded > 2 * p.parts) out.push(`${where}: more than two wholes`);
+  } else {
+    if (!Number.isInteger(p.total) || p.total < 1) out.push(`${where}: no counters`);
+    if (!Number.isInteger(p.groups) || p.groups < 1 || p.groups > MAX_GROUPS || p.total % p.groups !== 0) out.push(`${where}: ${p.groups} equal groups do not fit ${p.total}`);
+    if (runCount(p.runs, ['a', 'b', 'taken']) > p.groups) out.push(`${where}: more groups shaded than there are`);
+    if (p.show === 'counters' && p.total > MAX_COUNTERS) out.push(`${where}: too many counters to draw`);
+  }
+  if (out.length > 0) return out;
+  // The shared tape's own rules: each whole is exactly 1, cut into equal parts.
+  for (const t of tapeBarsOf(p, 'chk')) {
+    out.push(...tapeProblems(t, R.ONE).map((m) => `${where}: ${m}`));
+    if (!equalParts(t)) out.push(`${where}: pieces are not equal`);
+  }
+  return out;
+}
+
+function sameRuns(a: Run[], b: Run[], scale = 1): boolean {
+  return a.length === b.length && a.every((r, i) => r.ink === b[i].ink && r.count * scale === b[i].count);
+}
+
+/** Does the picture match its symbol exactly, as written? */
+function symbolProblems(line: FracLine, p: Picture, where: string): string[] {
+  if (line.tokens.length !== 1) return [`${where}: a picture row has one symbol`];
+  const t = line.tokens[0];
+  const v = tokenValue(t);
+  if (!v) return [`${where}: the symbol has no value`];
+  if (!R.eq(v, pictureValue(p))) return [`${where}: the picture is not worth ${tokenText(t)}`];
+  if (p.kind === 'bar' && !fracEq(t, runCount(p.runs, ['a', 'b']), p.parts)) return [`${where}: the shading does not read ${tokenText(t)}`];
+  if (p.kind === 'groups' && t.kind !== 'num') return [`${where}: counters are counted with a number`];
+  return [];
+}
+
+function noteProblems(note: Note, t: SymToken, where: string): string[] {
+  const top = evalNote(note.top);
+  if (!top) return [`${where}: the note "${note.top}" does not work out`];
+  if (note.bottom !== undefined) {
+    const bottom = evalNote(note.bottom);
+    if (!bottom || t.kind !== 'frac' || !R.eq(top, R.q(t.n)) || !R.eq(bottom, R.q(t.d))) return [`${where}: the note does not make ${tokenText(t)}`];
+    return [];
+  }
+  if (t.kind !== 'num' || !R.eq(top, R.q(t.v))) return [`${where}: the note does not make ${tokenText(t)}`];
+  return [];
+}
+
+/** Does `next` follow from the picture(s) it came from by its move? */
+function moveProblems(scene: FractionsScene, l: number, f: number, initial: boolean, where: string): string[] {
+  const frame = scene.lines[l].frames[f];
+  const next = frame.picture as Picture;
+  const move = frame.move;
+  if (!move) return [`${where}: a picture change without a move`];
+  const before = f > 0 ? pictureAt(scene.lines[l], f - 1) : null;
+  const earlier = (from: number): Picture | null =>
+    from >= 0 && from < l && scene.lines[from].kind === 'picture' ? finalPicture(scene.lines[from]) : null;
+  const bar = (p: Picture | null): p is BarPicture => !!p && p.kind === 'bar';
+  const groups = (p: Picture | null): p is GroupPicture => !!p && p.kind === 'groups';
+
+  switch (move.kind) {
+    case 'draw':
+      return initial && f === 0 ? [] : [`${where}: only the first rows are drawn from the question`];
+    case 'down': {
+      const src = earlier(move.from);
+      if (before) return [`${where}: a copy comes down onto an empty row`];
+      return src && JSON.stringify(src) === JSON.stringify(next) ? [] : [`${where}: the copy is not the row it came from`];
+    }
+    case 'cut': {
+      const src = earlier(move.from);
+      if (before || !bar(src) || !bar(next)) return [`${where}: a cut needs a bar above and an empty row`];
+      if (!Number.isInteger(move.by) || move.by < 2) return [`${where}: cut into ${move.by}`];
+      if (next.parts !== src.parts * move.by || !sameRuns(src.runs, next.runs, move.by)) return [`${where}: the cut does not keep the amount`];
+      return [];
+    }
+    case 'join': {
+      const src = earlier(move.from);
+      if (before || !bar(src) || !bar(next)) return [`${where}: gluing needs a bar above and an empty row`];
+      const k = move.by;
+      if (!Number.isInteger(k) || k < 2 || src.parts % k !== 0 || next.parts !== src.parts / k) return [`${where}: pieces cannot be glued in ${k}s`];
+      if (runCount(src.runs, ['taken']) > 0) return [`${where}: glue only what is left`];
+      const shaded = runCount(src.runs, ['a', 'b']);
+      // The shading ends on a glue line, so no glued piece is half coloured.
+      if (shaded % k !== 0) return [`${where}: a glued piece would be half coloured`];
+      if (runCount(next.runs, ['taken']) > 0 || runCount(next.runs, ['a', 'b']) !== shaded / k) return [`${where}: gluing does not keep the amount`];
+      if (next.runs.length > 1 && !sameRuns(src.runs, next.runs.map((r) => ({ ...r, count: r.count * k })))) return [`${where}: glued runs do not match`];
+      return [];
+    }
+    case 'gather': {
+      if (!bar(next)) return [`${where}: pieces gather into a bar`];
+      const held = before ? (bar(before) ? before.runs : null) : [];
+      if (!held || (before && bar(before) && before.parts !== next.parts)) return [`${where}: pieces gather into a bar of the same pieces`];
+      const want: Run[] = [...held];
+      for (const s of move.from) {
+        const src = earlier(s.line);
+        if (!bar(src) || src.parts !== next.parts) return [`${where}: pieces only fly between bars of the same size of piece`];
+        const r = src.runs.find((x) => x.id === s.run);
+        if (!r) return [`${where}: no run ${s.run} on row ${s.line}`];
+        want.push(r);
+      }
+      return JSON.stringify(want) === JSON.stringify(next.runs) ? [] : [`${where}: the pieces that arrive are not the pieces that flew`];
+    }
+    case 'take': {
+      if (!bar(before) || !bar(next) || before.parts !== next.parts) return [`${where}: taking away happens on a bar already there`];
+      const have = runCount(before.runs, ['a', 'b']);
+      if (runCount(before.runs, ['taken']) > 0) return [`${where}: take away once`];
+      if (runCount(next.runs, ['taken']) !== move.count || runCount(next.runs, ['a', 'b']) !== have - move.count || move.count <= 0) {
+        return [`${where}: taking away ${move.count} does not leave the rest`];
+      }
+      const last = next.runs[next.runs.length - 1];
+      return last && last.ink === 'taken' ? [] : [`${where}: the pieces taken are the last ones`];
+    }
+    case 'drop': {
+      if (!bar(before) || !bar(next) || before.parts !== next.parts) return [`${where}: nothing to take away`];
+      const kept = before.runs.filter((r) => r.ink !== 'taken');
+      return runCount(before.runs, ['taken']) > 0 && JSON.stringify(kept) === JSON.stringify(next.runs) ? [] : [`${where}: only the taken pieces go`];
+    }
+    case 'group': {
+      const src = earlier(move.from);
+      if (before || !groups(src) || !groups(next)) return [`${where}: sharing needs counters above and an empty row`];
+      if (src.groups !== 1 || next.total !== src.total || next.groups !== move.groups || next.runs.length > 0) return [`${where}: sharing does not keep the counters`];
+      return [];
+    }
+    case 'pick': {
+      const src = move.from !== undefined ? (before ? null : earlier(move.from)) : before;
+      if (!groups(src) || !groups(next)) return [`${where}: groups are picked from counters`];
+      if (src.total !== next.total || src.groups !== next.groups || src.show !== next.show || src.groups < 2) return [`${where}: picking changes the counters`];
+      // What was coloured stays coloured, in its place.
+      const kept = next.runs.slice(0, src.runs.length);
+      return JSON.stringify(kept) === JSON.stringify(src.runs) ? [] : [`${where}: groups already picked change`];
+    }
+  }
+}
+
+/** The answer, worked out again from the question. */
+function expected(scene: FractionsScene): { value: Q; written?: string } | null {
+  const q = scene.question;
+  const fx = R.q(q.x.n, q.x.d);
+  switch (q.shape) {
+    case 'add':
+      return { value: R.add(fx, R.q(q.y.n, q.y.d)) };
+    case 'subtract':
+      return { value: R.sub(fx, R.q(q.y.n, q.y.d)) };
+    case 'compare': {
+      const c = R.cmp(fx, R.q(q.y.n, q.y.d));
+      if (c === 0) return null;
+      const g = c > 0 ? q.x : q.y;
+      return { value: R.q(g.n, g.d), written: g.n + '/' + g.d };
+    }
+    case 'equivalent': {
+      const top = R.mul(fx, R.q(q.d));
+      return top.d === 1 ? { value: top } : null;
+    }
+    case 'ofAmount':
+      return { value: R.mul(fx, R.q(q.total)) };
+    case 'setLeft':
+      return { value: R.sub(R.q(q.total), R.mul(fx, R.q(q.total))) };
+  }
+}
+
+/** The first rows, drawn from the question, must be the question. */
+function drawnProblems(scene: FractionsScene, drawn: Picture[]): string[] {
+  const q = scene.question;
+  const isBar = (p: Picture | undefined, n: number, d: number) =>
+    !!p && p.kind === 'bar' && p.parts === d && runCount(p.runs, ['a', 'b']) === n && runCount(p.runs, ['taken']) === 0;
+  switch (q.shape) {
+    case 'add':
+    case 'compare':
+      return drawn.length === 2 && isBar(drawn[0], q.x.n, q.x.d) && isBar(drawn[1], q.y.n, q.y.d) ? [] : ['the first rows are not the two fractions'];
+    case 'subtract':
+      if (q.x.d === q.y.d) return drawn.length === 1 && isBar(drawn[0], q.x.n, q.x.d) ? [] : ['the first row is not the fraction we start from'];
+      return drawn.length === 2 && isBar(drawn[0], q.x.n, q.x.d) && isBar(drawn[1], q.y.n, q.y.d) ? [] : ['the first rows are not the two fractions'];
+    case 'equivalent':
+      return drawn.length === 1 && isBar(drawn[0], q.x.n, q.x.d) ? [] : ['the first row is not the fraction'];
+    case 'ofAmount':
+    case 'setLeft': {
+      const p = drawn[0];
+      return drawn.length === 1 && p.kind === 'groups' && p.total === q.total && p.groups === 1 && p.runs.length === 0 ? [] : ['the first row is not the amount'];
+    }
+  }
+}
+
+export function fractionsProblems(scene: FractionsScene): string[] {
+  const out: string[] = [];
+  if (scene.board !== 'fractions') out.push('not a fractions scene');
+  if (scene.lines.length === 0) return [...out, 'no lines'];
+  const drawn: Picture[] = [];
+  let initial = true;
+  let asks = 0;
+  let answers = 0;
+
+  scene.lines.forEach((line, l) => {
+    const where = `line ${l + 1}`;
+    if (line.frames.length === 0) out.push(`${where}: no frames`);
+    if (line.text !== tokensText(line.tokens)) out.push(`${where}: text "${line.text}" does not match its symbols`);
+    if (!line.frames.some((f) => f.showSym)) out.push(`${where}: its symbols are never written`);
+    if (line.frames.filter((f) => f.showSym).length > 1) out.push(`${where}: written twice`);
+    const isPicture = line.kind === 'picture';
+    if (!isPicture && line.frames.some((f) => f.picture)) out.push(`${where}: only picture rows have pictures`);
+    if (line.note && !isPicture) out.push(`${where}: only picture rows have notes`);
+    if (line.note && !line.frames.some((f) => f.showNote)) out.push(`${where}: its note is never written`);
+    if (!line.note && line.frames.some((f) => f.showNote)) out.push(`${where}: writes a note it does not have`);
+    if (line.frames.some((f) => f.ring) && line.kind !== 'answer') out.push(`${where}: only the answer is ringed`);
+    if (line.frames.some((f) => f.tick) && line.kind !== 'check') out.push(`${where}: only a check is ticked`);
+
+    let sawPicture = false;
+    line.frames.forEach((frame, f) => {
+      const fw = `${where}, move ${f + 1}`;
+      if (!frame.say || !frame.say.trim()) out.push(`${fw}: says nothing`);
+      if (FORBIDDEN.test(frame.say)) out.push(`${fw}: says a word we never use`);
+      if (frame.picture) {
+        out.push(...pictureProblems(frame.picture, fw));
+        const draws = frame.move?.kind === 'draw';
+        if (!draws) initial = false;
+        if (draws && !initial) out.push(`${fw}: drawn after the working began`);
+        out.push(...moveProblems(scene, l, f, initial && draws, fw));
+        if (draws) drawn.push(frame.picture);
+        sawPicture = true;
+      } else if (frame.move) {
+        out.push(`${fw}: a move with no picture`);
+      }
+      if (isPicture && frame.showSym && !sawPicture) out.push(`${fw}: the symbol comes before its picture`);
+      if (frame.lineUp) {
+        const [r1, r2] = frame.lineUp.rows;
+        const p1 = r1 < l ? finalPicture(scene.lines[r1]) : r1 === l ? pictureAt(line, f) : null;
+        const p2 = r2 < l ? finalPicture(scene.lines[r2]) : r2 === l ? pictureAt(line, f) : null;
+        if (!p1 || !p2 || p1.kind !== 'bar' || p2.kind !== 'bar' || r1 === r2) out.push(`${fw}: a plumb line joins two bars already drawn`);
+        else {
+          const c = R.cmp(pictureValue(p1), pictureValue(p2));
+          if (frame.lineUp.claim === 'same' && c !== 0) out.push(`${fw}: the plumb line says "same" but they differ`);
+          if (frame.lineUp.claim === 'greater' && c <= 0) out.push(`${fw}: the plumb line says "greater" but it is not`);
+          if (runCount(p1.runs, ['taken']) + runCount(p2.runs, ['taken']) > 0 || !R.eq(barReach(p1), pictureValue(p1))) out.push(`${fw}: line up only what is left`);
+        }
+      }
+      for (const [gl, gr] of frame.glow ?? []) {
+        const p = gl < l ? finalPicture(scene.lines[gl]) : gl === l ? pictureAt(line, f) : null;
+        if (!p || !p.runs.some((r) => r.id === gr)) out.push(`${fw}: lights up run ${gr} on row ${gl + 1}, which is not there`);
+      }
+      if (frame.ask) {
+        asks++;
+        const a = frame.ask;
+        if (l === 0 && f === 0) out.push(`${fw}: a turn before anything is on the board`);
+        if (a.choices.length < 2 || a.choices.length > 4) out.push(`${fw}: a turn needs 2 to 4 choices`);
+        if (new Set(a.choices).size !== a.choices.length) out.push(`${fw}: two choices are the same`);
+        if (!Number.isInteger(a.answer) || a.answer < 0 || a.answer >= a.choices.length) out.push(`${fw}: no choice works`);
+        for (const text of [a.prompt, a.ifNot, ...a.choices, ...Object.values(a.replies ?? {})]) {
+          if (FORBIDDEN.test(text)) out.push(`${fw}: a turn uses a word we never use`);
+        }
+        for (const [k, br] of Object.entries(a.breaks ?? {})) {
+          const bw = `${fw}, breakage for choice ${Number(k) + 1}`;
+          if (Number(k) === a.answer || Number(k) < 0 || Number(k) >= a.choices.length) out.push(`${bw}: drawn for the choice that works`);
+          out.push(...pictureProblems(br.picture, bw));
+          const against = br.against <= l ? (br.against < l ? finalPicture(scene.lines[br.against]) : pictureAt(line, Math.max(0, f - 1))) : null;
+          if (!against || against.kind !== 'bar') { out.push(`${bw}: compared with a bar that is not there`); continue; }
+          const v = tokenValue(br.sym[0]);
+          if (br.sym.length !== 1 || !v || !R.eq(v, pictureValue(br.picture)) || !fracEq(br.sym[0], runCount(br.picture.runs, ['a', 'b']), br.picture.parts)) out.push(`${bw}: its symbol does not match it`);
+          const c = R.cmp(pictureValue(br.picture), pictureValue(against));
+          const claim = c < 0 ? 'shorter' : c === 0 ? 'same' : 'longer';
+          if (claim !== br.claim) out.push(`${bw}: it says ${br.claim} but it is ${claim}`);
+        }
+      }
+    });
+
+    if (isPicture) {
+      const p = finalPicture(line);
+      if (!p) out.push(`${where}: a picture row with no picture`);
+      else {
+        out.push(...symbolProblems(line, p, where));
+        if (line.note) out.push(...noteProblems(line.note, line.tokens[0], where));
+      }
+    } else {
+      if (!lineTrue(line.tokens)) out.push(`${where}: "${line.text}" is not true`);
+    }
+
+    if (line.kind === 'answer') {
+      answers++;
+      const r = line.ringAt;
+      const t = r ? line.tokens[r.token] : undefined;
+      if (!r || !t || t.kind === 'op') out.push(`${where}: the ring is on nothing`);
+      else {
+        const written = r.top ? (t.kind === 'frac' ? String(t.n) : '') : tokenText(t);
+        const value = r.top ? (t.kind === 'frac' ? R.q(t.n) : null) : tokenValue(t);
+        if (written !== scene.answer.keyed) out.push(`${where}: the ring shows ${written}, the key is ${scene.answer.keyed}`);
+        if (!value || !R.eq(value, R.q(scene.answer.value.n, scene.answer.value.d))) out.push(`${where}: the ringed value is not the answer`);
+      }
+      if (!line.frames.some((f) => f.ring)) out.push(`${where}: the answer is never ringed`);
+      out.push(...answerStatesQuestion(scene, line, where));
+    }
+  });
+
+  out.push(...drawnProblems(scene, drawn));
+  if (asks > 2) out.push(`${asks} turns; at most 2`);
+  if (answers !== 1) out.push('a scene has one answer row');
+  const last = scene.lines[scene.lines.length - 1];
+  if (last.kind !== 'check' || !last.frames[last.frames.length - 1]?.tick) out.push('the scene ends on a ticked check');
+
+  const want = expected(scene);
+  if (!want) out.push('the question has no single answer');
+  else {
+    if (!R.eq(want.value, R.q(scene.answer.value.n, scene.answer.value.d))) out.push('the answer is not what the question comes to');
+    if (want.written !== undefined && want.written !== scene.answer.keyed) out.push('the key is not the greater fraction as written');
+  }
+  if (FORBIDDEN.test(scene.title)) out.push('the title uses a word we never use');
+  return out;
+}
+
+/** The answer row starts from the question: "x + y = …", "3/4 of 36 = …", "24 − 4 = …". */
+function answerStatesQuestion(scene: FractionsScene, line: FracLine, where: string): string[] {
+  const q = scene.question;
+  const t = line.tokens;
+  const op = (i: number, o: string) => t[i]?.kind === 'op' && (t[i] as { op: string }).op === o;
+  let ok = false;
+  switch (q.shape) {
+    case 'add':
+    case 'subtract':
+      ok = fracEq(t[0], q.x.n, q.x.d) && op(1, q.shape === 'add' ? '+' : '−') && fracEq(t[2], q.y.n, q.y.d) && op(3, '=') && t.length === 5;
+      break;
+    case 'compare':
+      ok = t.length === 3 && op(1, '>') && ((fracEq(t[0], q.x.n, q.x.d) && fracEq(t[2], q.y.n, q.y.d)) || (fracEq(t[0], q.y.n, q.y.d) && fracEq(t[2], q.x.n, q.x.d)));
+      break;
+    case 'equivalent':
+      ok = t.length === 3 && fracEq(t[0], q.x.n, q.x.d) && op(1, '=') && t[2]?.kind === 'frac' && (t[2] as { d: number }).d === q.d;
+      break;
+    case 'ofAmount':
+      ok = t.length === 5 && fracEq(t[0], q.x.n, q.x.d) && op(1, 'of') && t[2]?.kind === 'num' && (t[2] as { v: number }).v === q.total && op(3, '=');
+      break;
+    case 'setLeft':
+      ok = t.length === 5 && t[0]?.kind === 'num' && (t[0] as { v: number }).v === q.total && op(1, '−') && op(3, '=');
+      break;
+  }
+  return ok ? [] : [`${where}: the answer row does not start from the question`];
+}
