@@ -6,6 +6,7 @@ import { earlierSource, type BoardState, type Ink, type Note } from '@/lib/livin
 import { exprBoardAt } from '@/lib/living/expr/state';
 import type { ExprAsk, ExprScene, ExprToken } from '@/lib/living/expr/types';
 import type { LivingBoardProps } from '../boardViews';
+import NumberStrip from './NumberStrip';
 
 /**
  * The expressions board: the equals ladder (Living Maths, design V1).
@@ -25,6 +26,8 @@ import type { LivingBoardProps } from '../boardViews';
  * After a choice that misses, its working note appears over the numbers it would
  * take, and the line it would make is written below after a red, shaking "≠"
  * (doing that part first changes what the whole thing is worth).
+ * Integer scenes (design V3) also have a number-line strip pinned under the ladder
+ * (./NumberStrip.tsx): the marker hops as each result drops in.
  * Only transform and opacity are animated. With reduced motion every move simply
  * appears in place.
  */
@@ -532,52 +535,71 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       );
     });
 
+  const strip = scene.numberLine;
+  const height = strip
+    ? size === 'compact' ? 'h-[18rem] sm:h-[22rem]' : 'h-[24rem] sm:h-[28rem]'
+    : size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]';
   return (
     <div
-      ref={stageRef}
-      className={`relative overflow-hidden ${size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]'}`}
+      className={`flex flex-col ${height}`}
       role="img"
-      aria-label={`Working out ${scene.title}, one step at a time`}
+      aria-label={strip ? `Working out ${scene.title}, one step at a time, with hops on a number line` : `Working out ${scene.title}, one step at a time`}
     >
-      <div ref={boardRef} className="relative mx-auto w-max px-2 pt-[1.4em] pb-[2.2em] font-display text-ink" style={{ fontSize: fontPx }}>
-        {scene.given && scene.given.length > 0 && (
-          <div className="flex justify-end mb-[0.5em]">
-            <span className="rounded-[0.4em] border-2 border-strong bg-strong-soft px-[0.4em] py-[0.05em] text-[0.55em] font-bold text-strong">
-              {scene.given.map((g, i) => (
-                <span key={g.letter}>{i > 0 ? ', ' : ''}<i className="font-serif">{g.letter}</i> = {g.value}</span>
-              ))}
-            </span>
+      <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
+        <div ref={boardRef} className="relative mx-auto w-max px-2 pt-[1.4em] pb-[2.2em] font-display text-ink" style={{ fontSize: fontPx }}>
+          {scene.given && scene.given.length > 0 && (
+            <div className="flex justify-end mb-[0.5em]">
+              <span className="rounded-[0.4em] border-2 border-strong bg-strong-soft px-[0.4em] py-[0.05em] text-[0.55em] font-bold text-strong">
+                {scene.given.map((g, i) => (
+                  <span key={g.letter}>{i > 0 ? ', ' : ''}<i className="font-serif">{g.letter}</i> = {g.value}</span>
+                ))}
+              </span>
+            </div>
+          )}
+          <div className="grid items-center" style={{ gridTemplateColumns: 'max-content max-content', columnGap: '0.3em', rowGap: '1.45em' }}>
+            {scene.lines.map((line, l) => {
+              const reached = l <= state.current;
+              const fade = l === state.current ? 1 : l === state.current - 1 ? 0.85 : 0.5;
+              const cell: CSSProperties = { visibility: reached ? 'visible' : 'hidden', opacity: reached ? fade : 0, transition: 'opacity 600ms' };
+              const check = kinds[l] === 'check';
+              return (
+                <div key={l} className="contents">
+                  <div
+                    data-gate={l}
+                    className="flex justify-end items-center min-w-[0.7em]"
+                    style={{ ...cell, color: state.ticks.has(l) ? 'var(--color-success)' : undefined, transition: 'opacity 600ms, color 400ms' }}
+                  >
+                    {marginOf(l)}
+                  </div>
+                  <div
+                    data-row={l}
+                    className="flex justify-start rounded-[0.3em] px-[0.3em] py-[0.04em]"
+                    style={{ ...cell, background: check ? CHECK_TINT : l === state.current ? TINT : 'transparent' }}
+                  >
+                    {lineView(line.tokens, l)}
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        )}
-        <div className="grid items-center" style={{ gridTemplateColumns: 'max-content max-content', columnGap: '0.3em', rowGap: '1.45em' }}>
-          {scene.lines.map((line, l) => {
-            const reached = l <= state.current;
-            const fade = l === state.current ? 1 : l === state.current - 1 ? 0.85 : 0.5;
-            const cell: CSSProperties = { visibility: reached ? 'visible' : 'hidden', opacity: reached ? fade : 0, transition: 'opacity 600ms' };
-            const check = kinds[l] === 'check';
-            return (
-              <div key={l} className="contents">
-                <div
-                  data-gate={l}
-                  className="flex justify-end items-center min-w-[0.7em]"
-                  style={{ ...cell, color: state.ticks.has(l) ? 'var(--color-success)' : undefined, transition: 'opacity 600ms, color 400ms' }}
-                >
-                  {marginOf(l)}
-                </div>
-                <div
-                  data-row={l}
-                  className="flex justify-start rounded-[0.3em] px-[0.3em] py-[0.04em]"
-                  style={{ ...cell, background: check ? CHECK_TINT : l === state.current ? TINT : 'transparent' }}
-                >
-                  {lineView(line.tokens, l)}
-                </div>
-              </div>
-            );
-          })}
+          <div ref={overlayRef} className="pointer-events-none absolute inset-0" />
+          <svg ref={svgRef} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" />
         </div>
-        <div ref={overlayRef} className="pointer-events-none absolute inset-0" />
-        <svg ref={svgRef} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" />
       </div>
+      {strip && (
+        <div className="shrink-0 border-t border-line px-1 pt-1">
+          <NumberStrip
+            scene={scene}
+            strip={strip}
+            cursor={cursor}
+            cursorKey={cursorKey}
+            animate={animate}
+            reducedMotion={reducedMotion}
+            miss={miss}
+            timing={{ delay: (EXPR_MOVE_MS * 0.3) / 1000, duration: (EXPR_NOTE_HOLD_MS + EXPR_MOVE_MS * 0.2) / 1000 }}
+          />
+        </div>
+      )}
     </div>
   );
 }

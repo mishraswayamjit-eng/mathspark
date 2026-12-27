@@ -189,10 +189,12 @@ describe('expressions board: every question with a lesson in its chapters', () =
           const plan = livingPlan(living);
           expect(opsOf(plan.beats)).toEqual(opsOf(lesson.beats));
         }
-        // Single sums in shared chapters are left to the place-value board.
+        // Single sums in shared chapters are left to the place-value board; in an integer
+        // scene (number-line strip, gr5_integers only) one move is fine.
         const first = living.scene.lines.find((l) => (l.kind ?? 'solve') === 'solve');
         expect(first).toBeDefined();
-        expect(solving(living.scene).length).toBeGreaterThanOrEqual(2);
+        if (living.scene.numberLine) expect(chapter).toBe('gr5_integers');
+        else expect(solving(living.scene).length).toBeGreaterThanOrEqual(2);
         const plan = livingPlan(living);
         expect(plan.parts.filter((p) => p === 'scene').length).toBe(cursorsOf(living.scene).length);
         for (const line of livingSpokenLines(plan)) expect(line).not.toMatch(/\b(wrong|incorrect|failed|error)\b/i);
@@ -206,5 +208,10 @@ describe('expressions board: every question with a lesson in its chapters', () =
     // eslint-disable-next-line no-console
     console.log('expressions board coverage', JSON.stringify(counts), `total ${total} of ${lessons}`);
     expect(total).toBeGreaterThanOrEqual(1);
+    // Floors: coverage in each chapter may grow, never quietly shrink.
+    const floors: Record<string, number> = {
+      gr5_bodmas: 178, gr5_algebra: 40, gr5_integers: 18, gr5_operations1: 3, gr5_operations2: 0, gr5_decimals: 3,
+    };
+    for (const [chapter, floor] of Object.entries(floors)) expect(counts[chapter]?.made ?? 0, chapter).toBeGreaterThanOrEqual(floor);
   });
 });

@@ -9,12 +9,18 @@
  * result inside a bracket, a single operation (that belongs to the place-value
  * board), lines too long for a phone, or more than eight jobs. Its scenes are
  * checked again by ./checks.ts before a child sees one.
+ *
+ * Integer scenes (`integers`, design V3) are plus and minus of whole numbers only.
+ * There a single operation and negative results are fine (they are the point), and
+ * every move is also a hop on a number-line strip under the ladder. A single move
+ * that crosses 0 is split first ("make zero": "(−6) + 9" → "(−6) + 6 + 3").
  */
 
 import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import type { Ink, Note } from '../flow';
-import type { ExprAsk, ExprFrame, ExprLine, ExprOp, ExprScene, ExprToken, ExprTrap, OpenGlyph } from './types';
+import type { ExprAsk, ExprFrame, ExprHop, ExprLine, ExprNumberLine, ExprOp, ExprScene, ExprToken, ExprTrap, OpenGlyph } from './types';
+import { MAX_TICKS, WAYS } from './types';
 import {
   ExprRefusal, OP_WORD, UNDO, apply, coefValue, evaluate, isMulDiv, lineText, numText, numValue, readExpression, refuse, sayValue,
 } from './tokens';
@@ -35,6 +41,13 @@ export interface ExprSceneInput {
   given?: Record<string, string>;
   /** What the lesson says as it writes the start line. */
   firstSay?: string;
+  /** Integer scenes (design V3): plus and minus of whole numbers, with a number-line strip. */
+  integers?: boolean;
+  /**
+   * The scene works out one step of a longer question (the lesson's own ending takes
+   * over), so the ring says where we have got to, never "the answer".
+   */
+  reach?: boolean;
 }
 
 export function buildExpressionScene(input: ExprSceneInput): ExprScene | null {
@@ -138,6 +151,78 @@ function opsIn(tokens: ExprToken[]): number {
   return tokens.filter((t) => t.kind === 'op').length;
 }
 
+// ── Integer scenes: hops on the number-line strip ────────────────────────────
+
+/** "+9", "−11": a signed number of steps. */
+export function signedText(v: Q): string {
+  return (R.sign(v) < 0 ? '−' : '+') + (R.decimalText(R.abs(v), 6) ?? '');
+}
+
+/** "1 step", "8 steps". */
+function steps(n: Q): string {
+  const t = R.decimalText(R.abs(n), 6) ?? '';
+  return R.isOne(R.abs(n)) ? `${t} step` : `${t} steps`;
+}
+
+/** The move "op b" in words: "plus 8", "minus 11", "taking away minus 2", "adding minus 4". */
+function sayMove(op: ExprOp, b: Q): string {
+  if (R.sign(b) < 0) return op === '−' ? `taking away ${sayValue(b)}` : `adding ${sayValue(b)}`;
+  return `${OP_WORD[op]} ${sayValue(b)}`;
+}
+
+/** How the move "op b" hops, in words: "8 steps to the right", with why when b is negative. */
+function sayHop(op: ExprOp, b: Q, effect: Q): string {
+  const way = `${steps(effect)} to the ${R.sign(effect) > 0 ? 'right' : 'left'}`;
+  if (R.sign(b) >= 0) return cap(way);
+  const size = R.decimalText(R.abs(b), 6) ?? '';
+  return op === '−'
+    ? `Taking away ${sayValue(b)} is the same as adding ${size}: ${way}`
+    : `Adding ${sayValue(b)} is the same as taking away ${size}: ${way}`;
+}
+
+/** When a hop passes 0: "3 of them take us to 0, and 5 more go past it." */
+function sayThroughZero(from: Q, to: Q): string {
+  if (R.isZero(from) || R.isZero(to) || R.sign(from) === R.sign(to)) return '';
+  const a = R.abs(from);
+  const b = R.abs(to);
+  const at = R.decimalText(a, 6) ?? '';
+  const past = R.decimalText(b, 6) ?? '';
+  return ` ${at} of them ${R.isOne(a) ? 'takes' : 'take'} us to 0, and ${past} more ${R.isOne(b) ? 'goes' : 'go'} past it.`;
+}
+
+/** Why a hop goes the way it does, said after a choice that goes the other way. Never "wrong". */
+function sayWhyWay(op: ExprOp, b: Q, effect: Q): string {
+  const n = steps(effect);
+  if (R.sign(b) < 0) {
+    return op === '−'
+      ? `Taking away a minus number takes us to the right: ${n} right.`
+      : `Adding a minus number takes us to the left: ${n} left.`;
+  }
+  return op === '+' ? `Plus takes us to the right: ${n} right.` : `Minus takes us to the left: ${n} left.`;
+}
+
+/** Plus and minus of whole numbers only, with no brackets or letters. */
+function integerShape(tokens: ExprToken[]): void {
+  for (const t of tokens) {
+    if (t.kind === 'op' && (t.op === '+' || t.op === '−')) continue;
+    if (t.kind === 'num' && numValue(t.text).d === 1) continue;
+    refuse('an integer scene is plus and minus of whole numbers only');
+  }
+}
+
+/**
+ * The strip: a tick for every whole number from one below the lowest place the marker
+ * visits (or 0) to one above the highest, at most 40 ticks, so every hop counts steps a
+ * child can see. Null when that is too long.
+ */
+export function stripFor(values: Q[]): ExprNumberLine | null {
+  const nums = values.map((v) => R.toNumber(v));
+  if (nums.some((v) => !Number.isInteger(v))) return null;
+  const min = Math.min(0, ...nums) - 1;
+  const max = Math.max(0, ...nums) + 1;
+  return max - min + 1 <= MAX_TICKS ? { min, max, step: 1 } : null;
+}
+
 // ── The generator ────────────────────────────────────────────────────────────
 
 function build(input: ExprSceneInput): ExprScene {
@@ -156,7 +241,9 @@ function build(input: ExprSceneInput): ExprScene {
   // 1. The start line, and the values put in for any letters ─────────────────
   let tokens: ExprToken[];
   let given: ExprScene['given'];
+  const ints = input.integers === true;
   if (input.letters !== undefined) {
+    if (ints) refuse('an integer scene with letters');
     const letters = readExpression(input.letters, newId);
     const values = new Map<string, string>();
     for (const [k, v] of Object.entries(input.given ?? {})) {
@@ -197,15 +284,46 @@ function build(input: ExprSceneInput): ExprScene {
     tokens = out;
   } else {
     tokens = readExpression(input.start, newId);
+    if (ints) integerShape(tokens);
     if (tokens.some((t) => t.kind === 'var')) return buildTerms(input, tokens, newId);
-    write(tokens, [{ say: input.firstSay ?? 'Here is the expression. Let us work it out, one step at a time.', show: tokens.map((t) => t.id) }], 'start');
+    const startFrames: ExprFrame[] = [{ say: input.firstSay ?? 'Here is the expression. Let us work it out, one step at a time.', show: tokens.map((t) => t.id) }];
+    // Integer scenes: the marker goes on the strip at the first number.
+    if (ints) startFrames.push({ say: `On the number line, we start at ${sayValue(valueOf(tokens[0]))}.`, marker: exact(valueOf(tokens[0])) });
+    write(tokens, startFrames, 'start');
   }
 
-  const negatives = tokens.some((t) => t.kind === 'num' && t.text.includes('−'));
-  if (opsIn(tokens) < 2) refuse('a single operation');
+  // In an integer scene negative numbers are the point; elsewhere only when the question has them.
+  const negatives = ints || tokens.some((t) => t.kind === 'num' && t.text.includes('−'));
+  if (opsIn(tokens) < (ints ? 1 : 2)) refuse('a single operation');
   if (opsIn(tokens) > MAX_JOBS) refuse('more than eight jobs');
-  const startTokens = tokens;
   const startValue = evaluate(tokens);
+
+  // Integer scenes: one move that crosses 0 is split so its first part makes zero.
+  if (ints && tokens.length === 3) {
+    const [a, o, b] = tokens;
+    const va = valueOf(a);
+    const vb = valueOf(b);
+    const op = opOf(o);
+    const p = op === '+' && R.sign(va) < 0 && R.sign(vb) > 0 && R.cmp(vb, R.neg(va)) > 0 ? R.neg(va)
+      : op === '−' && R.sign(va) > 0 && R.sign(vb) > 0 && R.cmp(vb, va) > 0 ? va
+        : null;
+    if (p) {
+      const rest = R.sub(vb, p);
+      const P: ExprToken = { kind: 'num', id: newId(), text: R.decimalText(p, 0) as string };
+      const O: ExprToken = { kind: 'op', id: newId(), op };
+      const Q2: ExprToken = { kind: 'num', id: newId(), text: R.decimalText(rest, 0) as string };
+      const next = [a, o, P, O, Q2];
+      write(next, [{
+        say: `To get to 0 first, we split ${sayValue(vb)} into ${sayValue(p)} and ${sayValue(rest)}: ${steps(p)} take${R.isOne(p) ? 's' : ''} us from ${sayValue(va)} to 0.`,
+        show: next.map((t) => t.id),
+        from: { [P.id]: [b.id], [O.id]: [b.id], [Q2.id]: [b.id] },
+        focus: [P.id, O.id, Q2.id],
+        focusInk: 'b',
+      }], 'split');
+      tokens = next;
+    }
+  }
+  const startTokens = tokens;
 
   // 2. The ladder: one job per line ───────────────────────────────────────────
   const said = { bracket: false, mulDiv: false, mdLeft: false, addSub: false };
@@ -230,6 +348,7 @@ function build(input: ExprSceneInput): ExprScene {
       if (!negatives) refuse('a negative result');
       if (bracketed) refuse('a negative result inside a bracket');
     }
+    if (ints && r.d !== 1) refuse('an integer scene with a result that is not a whole number');
     const fills = bracketed && group.open === k - 1 && group.close === k + 3;
     const at = fills ? group.open : k;
     const text = numText(r, at === 0);
@@ -272,6 +391,8 @@ function build(input: ExprSceneInput): ExprScene {
     } else {
       lead += onlyOne ? 'Last of all, ' : 'Next, ';
     }
+    // Integer scenes after a "make zero" split: the first job is the part that makes zero.
+    if (ints && done === 0 && lines.some((l) => l.kind === 'split')) lead = 'First, ';
     const job1 = sayJob(va, op, vb);
     const above = lines.length - 1;
     const lineFrames: ExprFrame[] = [
@@ -291,8 +412,14 @@ function build(input: ExprSceneInput): ExprScene {
       from: [a.id, o.id, b.id],
       ink,
     };
+    // Integer scenes: the marker hops from the running value to the result as it drops in.
+    const effect = R.sub(r, va);
+    const hop: ExprHop | undefined = ints ? { from: exact(va), to: exact(r), by: signedText(effect) } : undefined;
     lineFrames.push({
-      say: cap(`${job1} is ${sayValue(r)}.`) + (fills ? ` The ${GLYPH_NAME[glyph]} bracket has done its job, so it goes.` : ''),
+      say: ints
+        ? `${sayHop(op, vb, effect)}. ${cap(job1)} is ${sayValue(r)}.${sayThroughZero(va, r)}`
+        : cap(`${job1} is ${sayValue(r)}.`) + (fills ? ` The ${GLYPH_NAME[glyph]} bracket has done its job, so it goes.` : ''),
+      ...(hop ? { hop } : {}),
       notes: [note],
       show: [rt.id],
       from: { [rt.id]: ['note:' + note.id] },
@@ -308,7 +435,7 @@ function build(input: ExprSceneInput): ExprScene {
   const value = valueOf(tokens[0]);
   if (!R.eq(value, startValue)) refuse('the ladder does not keep the value');
   const answerLine = lines.length - 1;
-  lines[answerLine].frames.push({ say: `So the answer is ${sayValue(value)}!`, ring: true });
+  lines[answerLine].frames.push({ say: input.reach ? `So we are at ${sayValue(value)}.` : `So the answer is ${sayValue(value)}!`, ring: true });
 
   // 3. The child's turn: which job first? ─────────────────────────────────────
   const ask = orderTurn(startTokens, firstJob, value, seed);
@@ -339,14 +466,30 @@ function build(input: ExprSceneInput): ExprScene {
   const checkNote: Note = {
     id: newNote(), text: `${c1r.text} ${undo} ${bText}`, place: 'slot', at: c2.id, kind: 'value', from: [c1r.id, c1o.id, c1b.id], ink: 'a',
   };
+  const backBy = R.sub(va, value);
   write([c2], [{
-    say: `${cap(sayJob(value, undo, vb))} is ${sayValue(va)}. That is where we were, so ${sayValue(value)} is right!`,
+    say: (ints && !R.isZero(backBy) ? `Hop back: ${steps(backBy)} to the ${R.sign(backBy) > 0 ? 'right' : 'left'}. ` : '')
+      + `${cap(sayJob(value, undo, vb))} is ${sayValue(va)}. That is where we were, so ${sayValue(value)} is right!`,
     notes: [checkNote],
     show: [c2.id],
     from: { [c2.id]: ['note:' + checkNote.id] },
     focus: [c2.id],
     tick: true,
+    ...(ints ? { hop: { from: exact(value), to: exact(va), by: signedText(backBy) } } : {}),
   }], 'check');
+
+  // 5. Integer scenes: a "which way do we hop?" turn, and the strip ────────────
+  let numberLine: ExprNumberLine | undefined;
+  if (ints) {
+    const turn = wayTurn(lines, firstSolve, !!ask);
+    const visited: Q[] = [valueOf(startTokens[0])];
+    for (const l of lines) for (const f of l.frames) if (f.hop) visited.push(numValue(f.hop.to));
+    if (turn) visited.push(numValue(turn.ask.wrongWay?.to ?? '0'));
+    const strip = stripFor(visited);
+    if (!strip) refuse('a number line too long for the phone');
+    numberLine = strip;
+    if (turn) lines[turn.line].frames[1].ask = turn.ask;
+  }
 
   if (lines.filter((l) => (l.kind ?? 'solve') === 'solve').length > MAX_JOBS) refuse('more than eight jobs');
 
@@ -356,6 +499,7 @@ function build(input: ExprSceneInput): ExprScene {
     title: lines[0].text,
     value: exact(value),
     ...(negatives ? { negatives: true } : {}),
+    ...(numberLine ? { numberLine } : {}),
     ...(given ? { given } : {}),
     check: 'undo',
     lines,
@@ -373,6 +517,53 @@ function givenSay(given: NonNullable<ExprScene['given']>): string {
 function tidy(src: string): string {
   let n = 0;
   return lineText(readExpression(src, () => 'z' + ++n));
+}
+
+/**
+ * Integer scenes: "Which way do we hop for minus 11?", asked before a hop lands. On the
+ * move whose other-way landing stretches the strip least (so the ticks stay readable),
+ * then a minus move (the one children slip on), then the first; on a later line when the
+ * first line already has the order turn. None when no move fits.
+ */
+function wayTurn(lines: ExprLine[], firstSolve: number, orderAsked: boolean): { line: number; ask: ExprAsk } | null {
+  const moves: Array<{ line: number; op: ExprOp; b: Q; effect: Q; from: Q }> = [];
+  lines.forEach((line, l) => {
+    if ((line.kind ?? 'solve') !== 'solve' || l === 0) return;
+    const hop = line.frames[1]?.hop;
+    const above = lines[l - 1].tokens;
+    const lift = line.frames[0]?.lift ?? [];
+    const o = above.find((t) => t.id === lift[1]);
+    const b = above.find((t) => t.id === lift[2]);
+    if (!hop || !o || o.kind !== 'op' || !b || b.kind !== 'num') return;
+    const effect = R.sub(numValue(hop.to), numValue(hop.from));
+    if (R.isZero(effect)) return;
+    moves.push({ line: l, op: o.op, b: numValue(b.text), effect, from: numValue(hop.from) });
+  });
+  const open = moves.filter((m) => !(orderAsked && m.line === firstSolve));
+  if (open.length === 0) return null;
+  const reach: number[] = [0];
+  for (const l of lines) for (const f of l.frames) if (f.hop) reach.push(R.toNumber(numValue(f.hop.from)), R.toNumber(numValue(f.hop.to)));
+  const lo = Math.min(...reach);
+  const hi = Math.max(...reach);
+  const stretch = (m: (typeof moves)[number]) => {
+    const w = R.toNumber(R.sub(m.from, m.effect));
+    return Math.max(0, lo - w, w - hi);
+  };
+  const pick = open.reduce((best, m) => {
+    const d = stretch(m) - stretch(best);
+    if (d !== 0) return d < 0 ? m : best;
+    return R.sign(best.effect) > 0 && R.sign(m.effect) < 0 ? m : best;
+  });
+  return {
+    line: pick.line,
+    ask: {
+      prompt: `Which way do we hop for ${sayMove(pick.op, pick.b)}?`,
+      choices: [...WAYS],
+      answer: R.sign(pick.effect) > 0 ? 1 : 0,
+      ifNot: sayWhyWay(pick.op, pick.b, pick.effect),
+      wrongWay: { to: exact(R.sub(pick.from, pick.effect)) },
+    },
+  };
 }
 
 /**

@@ -26,13 +26,23 @@
  *  11. the check undoes the last step and ends, ticked, on the number the last step started from;
  *  12. phone budget: lines of at most 38 characters, at most 8 jobs, at most 8 tokens
  *      built at once.
+ *  13. integer scenes (a number-line strip, design V3): plus and minus of whole numbers
+ *      only; the marker starts on the start line's first number; every solving line
+ *      and the check make exactly one hop, as the result drops in, starting where the
+ *      last hop ended, its length and way matching the job (plus: right; minus: left;
+ *      taking away a negative: right), landing on the number the ladder writes; the
+ *      strip's ticks fit (at most 40, 0 among them) and every place the marker goes is
+ *      on a tick; a "make zero" split line splits the start's number so its first part
+ *      takes the start exactly to 0; a "which way?" turn has the two ways, the one that
+ *      works is the hop's, and the other lands where hopping the other way would.
+ *      Hops, markers, split lines and "which way?" turns appear only in integer scenes.
  */
 
 import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import { earlierSource } from '../flow';
 import { exprBoardAt, exprCursors } from './state';
-import type { ExprLine, ExprScene, ExprToken } from './types';
+import { MAX_TICKS, WAYS, type ExprHop, type ExprLine, type ExprScene, type ExprToken } from './types';
 import { UNDO, apply, coefValue, evaluate, evaluateText, isMulDiv, lineText, numText, numValue } from './tokens';
 import { MAX_JOBS, MAX_LINE_CHARS } from './build';
 
@@ -68,9 +78,13 @@ function check(scene: ExprScene, bad: (msg: string) => void): void {
   const firstSolve = kinds.indexOf('solve');
   const hasSubst = kinds[1] === 'subst';
   const hasRegroup = kinds[1] === 'regroup';
+  const hasSplit = kinds[1] === 'split';
+  const ints = !!scene.numberLine;
   if (hasRegroup && !terms) bad('a regroup line outside like terms');
   if (hasSubst && terms) bad('values put in for like terms');
-  if (firstSolve !== (hasSubst || hasRegroup ? 2 : 1)) bad('solving does not start right after the start');
+  if (hasSplit && !ints) bad('a split line outside an integer scene');
+  if (kinds.lastIndexOf('split') > 1) bad('a split line that is not right after the start');
+  if (firstSolve !== (hasSubst || hasRegroup || hasSplit ? 2 : 1)) bad('solving does not start right after the start');
   const checkAt = kinds.indexOf('check');
   const checkLines = terms ? 4 : 2;
   if (checkAt < 0 || checkAt !== scene.lines.length - checkLines || kinds.slice(checkAt).some((k) => k !== 'check')) bad(`the check is not the last ${checkLines} lines`);
@@ -111,6 +125,7 @@ function check(scene: ExprScene, bad: (msg: string) => void): void {
     if (!terms && l >= firstSolve && line.tokens.some((t) => t.kind === 'var')) bad(`${where}: a letter left in the working`);
     if (!same(worth(line.tokens), startWorth)) bad(`${where}: not worth the same as the start line`);
     if (line.kind === 'subst') checkSubst(scene.lines[l - 1], line, given, bad);
+    else if (line.kind === 'split') checkSplit(scene.lines[l - 1], line, bad, where);
     else if (line.kind === 'regroup') checkRegroup(scene.lines[l - 1], line, bad, where);
     else if (line.kind !== 'start') {
       if (terms) checkTermsJob(scene.lines[l - 1], line, bad, where);
@@ -145,6 +160,129 @@ function check(scene: ExprScene, bad: (msg: string) => void): void {
   for (const { note } of Array.from(end.notes.values())) if (note.place === 'slot') bad(`working note ${note.id} is never used`);
   const asks = scene.lines.flatMap((l) => l.frames).filter((f) => f.ask).length;
   if (asks > 2) bad('more than two turns');
+
+  // 13. The number-line strip.
+  if (ints) checkStrip(scene, firstSolve, checkAt, bad);
+  else if (scene.lines.some((l) => l.frames.some((f) => f.hop || f.marker !== undefined || f.ask?.wrongWay))) bad('hops on a scene with no number line');
+}
+
+/** 13 (split): "a ± b" → "a ± p ± q" with p + q = b, both whole and above 0, and a ± p exactly 0. */
+function checkSplit(above: ExprLine, line: ExprLine, bad: (msg: string) => void, where: string): void {
+  const [a, o, b] = above.tokens;
+  const [a2, o2, p, o3, q] = line.tokens;
+  if (above.tokens.length !== 3 || line.tokens.length !== 5) { bad(`${where}: a split line not made from one move`); return; }
+  if (a.kind !== 'num' || o.kind !== 'op' || b.kind !== 'num' || !p || p.kind !== 'num' || !q || q.kind !== 'num' || !o3 || o3.kind !== 'op') {
+    bad(`${where}: a split line not made from one move`);
+    return;
+  }
+  if (a2.id !== a.id || o2.id !== o.id) bad(`${where}: the start's first number and sign do not come down`);
+  if ([p.id, o3.id, q.id].some((id) => above.tokens.some((t) => t.id === id))) bad(`${where}: the split parts are not new`);
+  if (o3.op !== o.op || (o.op !== '+' && o.op !== '−')) bad(`${where}: the split does not keep the move's sign`);
+  const vp = numValue(p.text);
+  const vq = numValue(q.text);
+  if (vp.d !== 1 || vq.d !== 1 || R.sign(vp) <= 0 || R.sign(vq) <= 0) bad(`${where}: the split parts are not whole numbers above 0`);
+  if (!R.eq(R.add(vp, vq), numValue(b.text))) bad(`${where}: ${p.text} and ${q.text} do not make ${b.text}`);
+  if (!R.isZero(apply(numValue(a.text), o.op, vp))) bad(`${where}: the first part does not make zero`);
+  const split = line.frames.find((f) => (f.show ?? []).includes(p.id));
+  for (const id of [p.id, o3.id, q.id]) if (!split?.from?.[id]?.every((s) => s === b.id)) bad(`${where}: ${id} is not made from ${b.text}`);
+}
+
+/** 13: the strip, the marker and every hop. */
+function checkStrip(scene: ExprScene, firstSolve: number, checkAt: number, bad: (msg: string) => void): void {
+  const strip = scene.numberLine;
+  if (!strip) return;
+  const { min, max, step } = strip;
+  if (![min, max, step].every(Number.isInteger) || step <= 0 || min % step !== 0 || max % step !== 0) bad('the strip\'s ticks are not whole steps');
+  else if ((max - min) / step + 1 > MAX_TICKS) bad('more than 40 ticks on the strip');
+  if (!(min <= 0 && 0 <= max) || min >= max) bad('the strip does not show 0');
+  const onStrip = (v: Q, what: string) => {
+    if (v.d !== 1 || R.toNumber(v) < min || R.toNumber(v) > max || R.toNumber(v) % step !== 0) bad(`${what} (${R.toNumber(v)}) is not on a tick of the strip`);
+  };
+  if (scene.check !== 'undo' || scene.given || scene.test) bad('an integer scene that is not plain numbers checked by undoing');
+  // Plus and minus of whole numbers only.
+  scene.lines.forEach((line, l) => {
+    for (const t of line.tokens) {
+      const okOp = t.kind === 'op' && (t.op === '+' || t.op === '−');
+      const okNum = t.kind === 'num' && numValue(t.text).d === 1;
+      if (!okOp && !okNum) bad(`line ${l} (${line.text}): an integer scene is plus and minus of whole numbers only`);
+    }
+  });
+
+  // The marker: put down once, on the start line, at its first number.
+  const markers = scene.lines.flatMap((line, l) => line.frames.filter((f) => f.marker !== undefined).map((f) => ({ l, at: f.marker as string })));
+  const first = scene.lines[0].tokens[0];
+  if (markers.length !== 1 || markers[0].l !== 0) { bad('the marker is not put down once, on the start line'); return; }
+  if (!first || first.kind !== 'num' || !R.eq(numValue(markers[0].at), numValue(first.text))) bad('the marker does not start on the first number');
+  let at = numValue(markers[0].at);
+  onStrip(at, 'the marker');
+
+  // Every hop, in order: from where the marker is, the job's length and way, onto the ladder's number.
+  scene.lines.forEach((line, l) => {
+    const where = `line ${l} (${line.text})`;
+    const hops = line.frames.map((f, i) => ({ f, i })).filter(({ f }) => f.hop);
+    const kind = line.kind ?? 'solve';
+    const wantHop = (kind === 'solve' && l >= firstSolve) || l === checkAt + 1;
+    if (!wantHop) {
+      if (hops.length > 0) bad(`${where}: a hop on a line that makes no move`);
+      return;
+    }
+    if (hops.length !== 1) { bad(`${where}: not exactly one hop`); return; }
+    const { f, i } = hops[0];
+    const hop = f.hop as ExprHop;
+    const from = numValue(hop.from);
+    const to = numValue(hop.to);
+    if (!R.eq(from, at)) bad(`${where}: the hop does not start where the marker is`);
+    onStrip(to, `${where}: the hop's landing`);
+    if (hop.by !== signed(R.sub(to, from))) bad(`${where}: the hop is not labelled with its steps`);
+
+    // The move this line makes: the job of the line above (or, for the check, the check's own working).
+    const above = l === checkAt + 1 ? scene.lines[checkAt].tokens : scene.lines[l - 1].tokens;
+    const made = line.tokens.filter((t) => !above.some((s) => s.id === t.id));
+    const result = made.length === 1 && made[0].kind === 'num' ? made[0] : null;
+    if (!result) { bad(`${where}: the hop's line makes no one number`); return; }
+    // The result is shown by the hop's frame, so the marker lands as it drops in.
+    if (!(f.show ?? []).includes(result.id)) bad(`${where}: the hop does not land as the result drops in`);
+    if (!R.eq(numValue(result.text), to)) bad(`${where}: the hop lands on ${hop.to}, the ladder on ${result.text}`);
+    const lit = line.frames[0]?.lift;
+    const job = l === checkAt + 1 ? above : (lit ?? []).map((id) => above.find((t) => t.id === id));
+    const [x, o, y] = job;
+    if (!x || !o || !y || x.kind !== 'num' || o.kind !== 'op' || y.kind !== 'num' || job.length !== 3) {
+      bad(`${where}: the hop's move is not number, sign, number`);
+    } else {
+      if (!R.eq(numValue(x.text), from)) bad(`${where}: the move does not start from the marker`);
+      // Plus b hops b steps (right when b > 0); minus b hops −b steps (left, or right for a negative b).
+      const steps = o.op === '+' ? numValue(y.text) : o.op === '−' ? R.neg(numValue(y.text)) : null;
+      if (!steps || !R.eq(R.sub(to, from), steps)) bad(`${where}: the hop's length or way does not match ${lineText(job as ExprToken[])}`);
+    }
+    if (f.ask) {
+      if (i === 0) bad(`${where}: a turn before the job is lit`);
+      checkWayAsk(f.ask, from, to, onStrip, bad, where);
+    }
+    at = to;
+  });
+  // A "which way?" turn only before a hop.
+  scene.lines.forEach((line, l) => line.frames.forEach((f) => {
+    if (f.ask?.wrongWay && !f.hop) bad(`line ${l}: a "which way?" turn with no hop`);
+  }));
+}
+
+/** "+9", "−11". */
+function signed(v: Q): string {
+  return (R.sign(v) < 0 ? '−' : '+') + (R.decimalText(R.abs(v), 6) ?? '?');
+}
+
+/** 13 (turn): the two ways; the one that works is the hop's way; the other lands where hopping that way would. */
+function checkWayAsk(ask: NonNullable<ExprLine['frames'][number]['ask']>, from: Q, to: Q, onStrip: (v: Q, what: string) => void, bad: (msg: string) => void, where: string): void {
+  if (!ask.wrongWay) return;
+  if (ask.choices.length !== 2 || ask.choices[0] !== WAYS[0] || ask.choices[1] !== WAYS[1]) bad(`${where}: a "which way?" turn without the two ways`);
+  const right = R.sign(R.sub(to, from)) > 0;
+  if (R.isZero(R.sub(to, from))) bad(`${where}: a "which way?" turn on a hop of no steps`);
+  if (ask.answer !== (right ? 1 : 0)) bad(`${where}: the way that works is not the hop's way`);
+  const other = numValue(ask.wrongWay.to);
+  if (!R.eq(other, R.sub(from, R.sub(to, from)))) bad(`${where}: the other way does not land where it would`);
+  if (R.eq(other, to)) bad(`${where}: the other way lands on the same number`);
+  onStrip(other, `${where}: the other way's landing`);
+  if (ask.traps && Object.keys(ask.traps).length > 0) bad(`${where}: a "which way?" turn with order traps`);
 }
 
 /** 11 (undo): "answer, undo sign, the last step's number", landing on the number the last step started from. */
@@ -395,6 +533,11 @@ function checkAsk(scene: ExprScene, l: number, ask: NonNullable<ExprLine['frames
   }
   for (const c of Object.keys({ ...ask.replies, ...ask.traps }).map(Number)) {
     if (c === ask.answer || c >= ask.choices.length) bad(`${where}: a reply for the choice that works`);
+  }
+  // A "which way do we hop?" turn is checked with the strip (13).
+  if (ask.wrongWay) {
+    if (!scene.numberLine) bad(`${where}: a "which way?" turn with no number line`);
+    return;
   }
   // The choice that works is this line's job; every other choice is a trap that changes the value.
   const A = scene.lines[l - 1].tokens;

@@ -49,9 +49,45 @@ export interface ExprTrap {
 export interface ExprAsk extends StepAsk {
   /** By choice index: what each choice that doesn't work would take. */
   traps?: Record<number, ExprTrap>;
+  /**
+   * Integer scenes: a "which way do we hop?" turn, asked before a frame with a hop.
+   * The choices are WAYS (left, then right); this is where the marker would land
+   * hopping the other way, exactly ("19"). Never the ladder's value.
+   */
+  wrongWay?: { to: string };
 }
 
-export type ExprFrame = Omit<Frame, 'ask'> & { ask?: ExprAsk };
+/** The two choices of a "which way do we hop?" turn, in this order. */
+export const WAYS = ['To the left', 'To the right'] as const;
+
+/**
+ * Integer scenes (V3): one hop on the number-line strip, made as the result drops into
+ * the ladder. Values exact, as the board writes them: from "−6" to "3", by "+9".
+ */
+export interface ExprHop {
+  from: string;
+  to: string;
+  /** The signed number of steps: "+9" (right), "−11" (left). */
+  by: string;
+}
+
+export type ExprFrame = Omit<Frame, 'ask'> & {
+  ask?: ExprAsk;
+  /** Integer scenes: the marker hops along the strip. */
+  hop?: ExprHop;
+  /** Integer scenes, start line only: the marker is put on the strip at this value. */
+  marker?: string;
+};
+
+/** Integer scenes (V3): the number-line strip under the ladder, ticks from min to max every `step`. */
+export interface ExprNumberLine {
+  min: number;
+  max: number;
+  step: number;
+}
+
+/** At most this many ticks on the strip (as the numberLine figure). */
+export const MAX_TICKS = 40;
 
 export interface ExprLine {
   /**
@@ -59,10 +95,12 @@ export interface ExprLine {
    * subst: the start line with the given values put in for the letters.
    * solve (the default): one job done on the line above.
    * regroup: like terms: the same terms, letter terms brought together in front.
+   * split: integer scenes ("make zero"): the start's one number split in two so the first
+   *        part takes the running value exactly to 0: "(−6) + 9" → "(−6) + 6 + 3".
    * check: undo: undoing the last step, landing back on the line before the answer;
    *        testNumber: the start line and the answer with a test value put in, worked out.
    */
-  kind?: 'start' | 'subst' | 'regroup' | 'solve' | 'check';
+  kind?: 'start' | 'subst' | 'regroup' | 'split' | 'solve' | 'check';
   text: string;
   tokens: ExprToken[];
   frames: ExprFrame[];
@@ -76,6 +114,11 @@ export interface ExprScene {
   value: string;
   /** May results be negative? Only when the question itself has negative numbers. */
   negatives?: boolean;
+  /**
+   * Integer scenes only (V3): plus and minus of whole numbers, shown as hops on a
+   * number-line strip pinned under the ladder. Negative results are allowed anywhere.
+   */
+  numberLine?: ExprNumberLine;
   /** The values put in for the letters (the "x = 7" card). */
   given?: { letter: string; value: string }[];
   /**
