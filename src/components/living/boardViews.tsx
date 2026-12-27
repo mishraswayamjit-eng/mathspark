@@ -13,6 +13,7 @@
  */
 
 import type { ComponentType } from 'react';
+import dynamic from 'next/dynamic';
 import FlowBoard, { type Lopsided } from './FlowBoard';
 import { splitSides, type FlowAsk, type FlowScene } from '@/lib/living/flow';
 import type { BaseAsk, Cursor, SceneBase } from '@/lib/living/scene';
@@ -67,6 +68,7 @@ function lopsidedOf(scene: FlowScene, miss: LivingBoardProps['miss']): Lopsided 
 /** Every board's component, by the board's name. Add a board here. */
 export const BOARD_VIEWS: Readonly<Record<string, ComponentType<LivingBoardProps>>> = {
   flow: boardView(FlowView),
+  geometry: boardView(dynamic(() => import('./geometry/GeometryBoard'), { ssr: false })),
 };
 
 /** The component for a scene's board, or null when this build does not know the board. */

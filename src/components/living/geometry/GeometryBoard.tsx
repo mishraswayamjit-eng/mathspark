@@ -1,0 +1,605 @@
+'use client';
+
+/**
+ * The geometry board (Living Maths board 6): a "twin stage". The shape sits on a stage at
+ * the top and moves there (rows of squares slide in, a walker goes round the edge, the
+ * corners of a box turn over onto a triangle, an arm sweeps a protractor, the corners of a
+ * triangle are torn off onto a straight line). Underneath, one row of working per idea
+ * flows down. Numbers fly from the shape's labels into the working, and the result flies
+ * back up onto the shape.
+ *
+ * Everything drawn comes from the board state after the current move
+ * (src/lib/living/geometry/state.ts), so stepping back, pausing or reduced motion simply
+ * shows the finished picture. Moving forward, GSAP plays the move from the last state to
+ * this one, with transform and opacity (and SVG attributes for turning pieces). With
+ * reduced motion nothing moves: a piece that turned shows a faint outline of where it was.
+ */
+
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import gsap from 'gsap';
+import type { LivingBoardProps } from '../boardViews';
+import { geoStateAt, itemById, measureKnown, toPx, type GeoState } from '@/lib/living/geometry/state';
+import { numText, valueText } from '@/lib/living/geometry/numbers';
+import type { GeoAsk, GeoScene, MissDraw, Pt, WTok } from '@/lib/living/geometry/types';
+import {
+  TONE_FILL, TONE_INK, arcPath, armLength, deg, labelPlace, pointsAttr, polar, pxPts, sectorPath, textWidth, ticksPath,
+  type Meter, type Poly,
+} from './draw';
+
+const MOVE = 0.85;
+const LABEL_PX = 13;
+
+interface Box { x: number; y: number; w: number; h: number }
+
+export default function GeometryBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, size = 'tall' }: LivingBoardProps<GeoScene>) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const workRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const prevRef = useRef<GeoState | null>(null);
+  const lastKeyRef = useRef<number | null>(null);
+  const [fontPx, setFontPx] = useState(size === 'compact' ? 24 : 30);
+
+  const state = useMemo(() => geoStateAt(scene, cursor), [scene, cursor]);
+  const item = (id: string) => itemById(scene, id);
+  const compact = size === 'compact';
+  const stageH = compact ? 150 : 196;
+  const workH = compact ? 112 : 150;
+  const base = compact ? 24 : 30;
+
+  // ── Fit the widest row of working to the width, once and on resize ──
+  useLayoutEffect(() => {
+    const work = workRef.current;
+    const list = listRef.current;
+    if (!work || !list) return;
+    const fit = () => {
+      list.style.fontSize = base + 'px';
+      const widest = Math.max(1, ...Array.from(list.querySelectorAll<HTMLElement>('[data-rowbody]')).map((r) => r.scrollWidth));
+      const avail = work.clientWidth - 56;
+      const px = Math.max(15, Math.min(base, Math.floor((base * avail) / widest)));
+      list.style.fontSize = px + 'px';
+      setFontPx(px);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(work);
+    return () => ro.disconnect();
+  }, [scene, base]);
+
+  // ── The camera on the working: keep the line being worked on in view ──
+  useLayoutEffect(() => {
+    const work = workRef.current;
+    const list = listRef.current;
+    if (!work || !list) return;
+    const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-row]'));
+    const current = rows.filter((r) => Number(r.dataset.row) <= state.line).pop();
+    const bottom = current ? current.offsetTop + current.offsetHeight : 0;
+    const target = Math.min(0, work.clientHeight - bottom - 6);
+    const from = Number(list.dataset.camY ?? target);
+    list.dataset.camY = String(target);
+    // Fade the top edge when earlier rows are scrolled past, so a half-cut row reads as "above".
+    const mask = target < 0 ? 'linear-gradient(to bottom, transparent 0, #000 22px)' : 'none';
+    work.style.maskImage = mask;
+    work.style.webkitMaskImage = mask;
+    if (animate && !reducedMotion && from !== target) gsap.fromTo(list, { y: from }, { y: target, duration: 0.6, ease: 'power2.inOut' });
+    else gsap.set(list, { y: target });
+  }, [state.line, fontPx, animate, reducedMotion]);
+
+  // ── Moves ──
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const svg = svgRef.current;
+    const overlay = overlayRef.current;
+    if (!root || !svg || !overlay) return;
+    const prev = prevRef.current ?? (cursor.line === 0 && cursor.frame === 0 ? geoStateAt(scene, { line: 0, frame: -1 }) : null);
+    const fresh = lastKeyRef.current !== cursorKey;
+    lastKeyRef.current = cursorKey;
+    const frame = scene.lines[cursor.line]?.frames[cursor.frame];
+    const forward = animate && fresh && prev !== null && !reducedMotion && frame !== undefined;
+    prevRef.current = state;
+    overlay.innerHTML = '';
+    if (!forward || !prev) return undefined;
+
+    const tweens: gsap.core.Animation[] = [];
+    const track = <T extends gsap.core.Animation>(t: T) => { tweens.push(t); return t; };
+    const boxOf = (el: Element): Box => {
+      const o = root.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height };
+    };
+    const q = (sel: string) => root.querySelector(sel);
+    const ghost = (text: string, from: Box, color: string, px: number): HTMLElement => {
+      const g = document.createElement('div');
+      g.textContent = text;
+      g.setAttribute('aria-hidden', 'true');
+      Object.assign(g.style, {
+        position: 'absolute', left: from.x + from.w / 2 + 'px', top: from.y + from.h / 2 + 'px', transform: 'translate(-50%, -50%)',
+        whiteSpace: 'nowrap', fontWeight: '700', color, fontSize: px + 'px', lineHeight: '1', pointerEvents: 'none',
+        padding: '0.1em 0.3em', borderRadius: '0.4em', background: 'color-mix(in srgb, var(--color-action) 10%, var(--color-card))',
+      } as CSSProperties);
+      overlay.appendChild(g);
+      return g;
+    };
+    const fly = (text: string, from: Box, to: Box, delay: number, color = 'var(--color-action)', px = LABEL_PX + 2) => {
+      const g = ghost(text, from, color, px);
+      track(gsap.to(g, {
+        left: to.x + to.w / 2, top: to.y + to.h / 2, fontSize: fontPx * 0.8, duration: MOVE * 0.8, delay, ease: 'power2.inOut',
+        onComplete: () => { gsap.to(g, { opacity: 0, duration: 0.2, onComplete: () => g.remove() }); },
+      }));
+    };
+
+    // 1. Things that appear on the stage.
+    for (const id of Array.from(state.shown)) {
+      if (prev.shown.has(id)) continue;
+      const el = q(`[data-i="${id}"], [data-m="${id}"]`);
+      if (!el) continue;
+      const it = item(id);
+      if (it?.kind === 'meter') continue; // the arm draws it, below
+      if (it?.kind === 'grid') continue;  // rows slide in, below
+      track(gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: MOVE * 0.6, ease: 'power1.out' }));
+    }
+
+    // 2. The arm sweeps a protractor.
+    for (const op of frame.stage ?? []) {
+      if (op.op !== 'sweep') continue;
+      const m = item(op.meter);
+      if (m?.kind !== 'meter') continue;
+      const c = toPx(scene, m.at);
+      const arc = q(`[data-meter-arc="${m.id}"]`) as SVGPathElement | null;
+      const rest = q(`[data-meter-rest="${m.id}"]`);
+      const label = q(`[data-m="${m.measure}"]`);
+      const arm = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      arm.setAttribute('stroke', 'var(--color-action)');
+      arm.setAttribute('stroke-width', '3');
+      arm.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(arm);
+      const turn = { a: 0 };
+      const start = deg(m.start);
+      const total = deg(m.total);
+      const setArm = () => {
+        const p = polar(c, m.r, start + total - turn.a);
+        arm.setAttribute('x1', String(c[0]));
+        arm.setAttribute('y1', String(c[1]));
+        arm.setAttribute('x2', String(p[0]));
+        arm.setAttribute('y2', String(p[1]));
+      };
+      setArm();
+      // The arm turns from the far end of the line (or the upright arm) round to the other end.
+      track(gsap.to(turn, { a: total, duration: 1.2, ease: 'power1.inOut', onUpdate: setArm, onComplete: () => arm.remove() }));
+      if (arc) track(gsap.fromTo(arc, { strokeDashoffset: -1 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power1.inOut' }));
+      if (rest) track(gsap.fromTo(rest, { opacity: 0 }, { opacity: 1, duration: 0.4, delay: 1.1 }));
+      if (label) track(gsap.fromTo(label, { opacity: 0, scale: 0.6, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.4, delay: 1.1, ease: 'back.out(2)' }));
+    }
+
+    // 3. Rows of squares slide in.
+    for (const [gid, upTo] of Array.from(state.rows)) {
+      const was = prev.rows.get(gid) ?? 0;
+      if (upTo <= was) continue;
+      const rows: Element[] = [];
+      for (let r = was; r < upTo; r++) { const g = q(`[data-cellrow="${gid}:${r}"]`); if (g) rows.push(g); }
+      track(gsap.fromTo(rows, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: MOVE, stagger: Math.min(0.06, 0.6 / rows.length), ease: 'power2.out' }));
+    }
+
+    // 4. The walker goes round.
+    for (const [wid, edges] of Array.from(state.walked)) {
+      const before = prev.walked.get(wid)?.length ?? 0;
+      if (edges.length <= before) continue;
+      const wk = item(wid);
+      const poly = wk?.kind === 'walker' ? item(wk.poly) : undefined;
+      if (poly?.kind !== 'poly') continue;
+      const pts = pxPts(scene, poly.pts);
+      const dot = q(`[data-walker="${wid}"]`);
+      const fresh2 = edges.slice(before);
+      fresh2.forEach((e, k) => {
+        const line = q(`[data-walked="${wid}:${e}"]`);
+        if (line) track(gsap.fromTo(line, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, delay: k * 0.45, ease: 'none' }));
+      });
+      if (dot) {
+        const path = [edges[before], ...fresh2.map((e) => (e + 1) % pts.length)].map((i) => pts[i]);
+        const t = { v: 0 };
+        const set = () => {
+          const seg = Math.min(path.length - 2, Math.floor(t.v));
+          const f = t.v - seg;
+          const a = path[seg];
+          const b = path[seg + 1];
+          dot.setAttribute('cx', String(a[0] + (b[0] - a[0]) * f));
+          dot.setAttribute('cy', String(a[1] + (b[1] - a[1]) * f));
+        };
+        set();
+        track(gsap.to(t, { v: path.length - 1, duration: 0.45 * fresh2.length, ease: 'none', onUpdate: set }));
+      }
+    }
+
+    // 5. Pieces turn over.
+    for (const id of Array.from(state.turned)) {
+      if (prev.turned.has(id)) continue;
+      const p = item(id);
+      const el = q(`[data-i="${id}"]`);
+      if (p?.kind !== 'poly' || !p.turn || !el) continue;
+      const c = toPx(scene, p.turn.about);
+      const t = { a: 0 };
+      const set = () => el.setAttribute('transform', `rotate(${t.a} ${c[0]} ${c[1]})`);
+      set();
+      track(gsap.to(t, { a: 180, duration: 0.9, ease: 'power2.inOut', onUpdate: set }));
+    }
+
+    // 6. Corners torn off and laid on the protractor.
+    for (const id of Array.from(state.torn)) {
+      if (prev.torn.has(id)) continue;
+      const w = item(id);
+      const el = q(`[data-torn="${id}"]`);
+      if (w?.kind !== 'wedge' || !w.to || !el) continue;
+      const a = toPx(scene, w.at);
+      const b = toPx(scene, w.to.at);
+      const s0 = deg(w.start);
+      let s1 = deg(w.to.start);
+      while (s1 - s0 > 180) s1 -= 360;
+      while (s0 - s1 > 180) s1 += 360;
+      const t = { v: 0 };
+      const to = w.to;
+      const set = () => {
+        const c: Pt = [a[0] + (b[0] - a[0]) * t.v, a[1] + (b[1] - a[1]) * t.v];
+        el.setAttribute('d', sectorPath(c, w.r + (to.r - w.r) * t.v, s0 + (s1 - s0) * t.v, deg(w.sweep)));
+      };
+      set();
+      track(gsap.to(t, { v: 1, duration: 1.1, ease: 'power2.inOut', onUpdate: set }));
+    }
+
+    // 7. The check fills the protractor.
+    for (const id of Array.from(state.filled)) {
+      if (prev.filled.has(id)) continue;
+      const el = q(`[data-meter-fill="${id}"]`);
+      if (el) track(gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'power1.out' }));
+    }
+
+    // 8. New tokens in the working, flying from where they come from.
+    const line = cursor.line;
+    const was = prev.tokens[line] ?? new Set<string>();
+    const row = scene.lines[line]?.work;
+    let flew = false;
+    for (const id of Array.from(state.tokens[line] ?? [])) {
+      if (was.has(id)) continue;
+      const el = q(`[data-t="${line}:${id}"]`);
+      const tok = row?.tokens.find((t) => t.id === id);
+      if (!el || !tok) continue;
+      const sources = frame.from?.[id];
+      if (tok.t === 'num' && sources && sources.length > 0) {
+        const me = boxOf(el);
+        for (const s of sources) {
+          const src = s.startsWith('stage:') ? q(`[data-m="${s.slice(6)}"]`) : /^L\d+:/.test(s) ? q(`[data-t="${s.slice(1)}"]`) : null;
+          if (src) { fly(numText(tok.v, scene.fractions) ?? '', boxOf(src), me, 0); flew = true; }
+        }
+        track(gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: MOVE * 0.4, delay: MOVE * 0.7 }));
+      } else if (tok.t === 'num' && sources && sources.length === 0) {
+        track(gsap.fromTo(el, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: MOVE * 0.55, delay: MOVE * 0.25, ease: 'back.out(2)' }));
+      } else {
+        track(gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: MOVE * 0.5, delay: flew ? MOVE * 0.5 : 0 }));
+      }
+    }
+
+    // 9. A result flies up onto the stage.
+    for (const op of frame.stage ?? []) {
+      if (op.op !== 'reveal') continue;
+      const src = q(`[data-t="${op.from.slice(1)}"]`);
+      const label = q(`[data-m="${op.measure}"]`);
+      if (!label) continue;
+      const tok = scene.lines[Number(op.from.slice(1).split(':')[0])]?.work?.tokens.find((t) => t.id === op.from.split(':')[1]);
+      if (src && tok?.t === 'num') fly(numText(tok.v, scene.fractions) ?? '', boxOf(src), boxOf(label), 0, 'var(--color-success)', fontPx * 0.8);
+      track(gsap.fromTo(label, { opacity: 0, scale: 0.5, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.5, delay: MOVE * 0.75, ease: 'back.out(2.2)' }));
+    }
+
+    // 10. The ring and the tick.
+    if (frame.ring) {
+      const r = q(`[data-ring="${line}"]`);
+      if (r) track(gsap.fromTo(r, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.6, delay: MOVE * 0.6, ease: 'power2.out' }));
+    }
+    if (frame.tick) {
+      const t = q(`[data-tick="${line}"]`);
+      if (t) track(gsap.fromTo(t, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, delay: MOVE * 0.5, ease: 'back.out(2.5)' }));
+    }
+
+    return () => tweens.forEach((t) => t.progress(1).kill());
+    // One run per move; everything drawn is derived from the cursor.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cursorKey]);
+
+  // ── After a choice that misses: what that choice would draw ──
+  const missDraw: { draw: MissDraw; meter?: Meter } | null = useMemo(() => {
+    if (!miss) return null;
+    const d = (miss.ask as GeoAsk).miss?.[miss.choice];
+    if (!d) return null;
+    const next = scene.lines[miss.next.line]?.frames[miss.next.frame];
+    const sweep = next?.stage?.find((o) => o.op === 'sweep');
+    const meter = sweep && sweep.op === 'sweep' ? item(sweep.meter) : scene.stage.items.find((i) => i.kind === 'meter');
+    return { draw: d, meter: meter?.kind === 'meter' ? meter : undefined };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [miss, scene]);
+  const missRef = useRef<SVGGElement>(null);
+  useLayoutEffect(() => {
+    const g = missRef.current;
+    if (!g || !missDraw) return undefined;
+    if (reducedMotion) { gsap.set(g, { opacity: 1 }); return undefined; }
+    const t = gsap.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.45 });
+    return () => { t.kill(); };
+  }, [missDraw, reducedMotion]);
+
+  // ── Drawing ──
+  const lit = (id: string) => state.lights.has(id);
+  const missLit = (id: string) => missDraw?.draw.kind === 'light' && missDraw.draw.ids.includes(id);
+  const shown = (id: string) => state.shown.has(id);
+
+  const polys = scene.stage.items.filter((i): i is Poly => i.kind === 'poly');
+  const filledWedges = new Set<string>();
+  for (const ln of scene.lines) for (const f of ln.frames) for (const o of f.stage ?? []) if (o.op === 'fill' && state.filled.has(o.meter)) o.wedges.forEach((w) => filledWedges.add(w));
+  const figure = polys.find((p) => p.role === 'figure');
+
+  const stage: ReactNode[] = [];
+  // Unit squares, under everything.
+  for (const it of scene.stage.items) {
+    if (it.kind !== 'grid') continue;
+    const poly = item(it.poly);
+    if (poly?.kind !== 'poly') continue;
+    const [x0, y0] = toPx(scene, poly.pts[0]);
+    const cw = scene.stage.map.sx;
+    const ch = scene.stage.map.sy;
+    const filled = state.rows.get(it.id) ?? 0;
+    const byCols = state.columns.has(it.id);
+    const rows: ReactNode[] = [];
+    for (let r = 0; r < it.rows; r++) {
+      const cells: ReactNode[] = [];
+      for (let c = 0; c < it.cols; c++) {
+        const even = byCols ? c % 2 === 0 : r % 2 === 0;
+        const ink = byCols ? 'var(--color-strong)' : 'var(--color-action)';
+        cells.push(
+          <rect key={c} x={x0 + c * cw + 0.6} y={y0 + r * ch + 0.6} width={cw - 1.2} height={ch - 1.2} rx={1.5}
+            style={{ fill: `color-mix(in srgb, ${ink} ${even ? 20 : 34}%, var(--color-card))`, transition: 'fill 500ms' }} />,
+        );
+      }
+      rows.push(<g key={r} data-cellrow={`${it.id}:${r}`} style={{ visibility: r < filled ? 'visible' : 'hidden' }}>{cells}</g>);
+    }
+    stage.push(<g key={it.id} data-i={it.id}>{rows}</g>);
+  }
+
+  // Polygons: the box (dashed), the figure, then pieces on top.
+  const polyOrder = [...polys.filter((p) => p.role === 'box'), ...polys.filter((p) => p.role === 'figure'), ...polys.filter((p) => p.role === 'piece')];
+  for (const p of polyOrder) {
+    if (!shown(p.id)) continue;
+    const pts = pxPts(scene, p.pts);
+    const on = lit(p.id) || missLit(p.id);
+    const missInk = missLit(p.id) ? 'var(--color-retry)' : undefined;
+    if (p.role === 'box') {
+      stage.push(<polygon key={p.id} data-i={p.id} points={pointsAttr(pts)} fill="none" stroke="var(--color-ink-muted)" strokeWidth={1.6} strokeDasharray="5 4" />);
+      continue;
+    }
+    if (p.role === 'piece') {
+      const turned = state.turned.has(p.id);
+      const c = p.turn ? toPx(scene, p.turn.about) : [0, 0];
+      if (turned && reducedMotion) {
+        stage.push(<polygon key={p.id + '-was'} points={pointsAttr(pts)} fill="none" stroke="var(--color-hint-ink)" strokeWidth={1.2} strokeDasharray="3 3" opacity={0.6} />);
+      }
+      stage.push(
+        <polygon key={p.id} data-i={p.id} points={pointsAttr(pts)} transform={turned ? `rotate(180 ${c[0]} ${c[1]})` : undefined}
+          fill={TONE_FILL.c} fillOpacity={0.85} stroke={on ? 'var(--color-hint-ink)' : 'color-mix(in srgb, var(--color-hint-ink) 60%, transparent)'}
+          strokeWidth={on ? 2.4 : 1.4} style={{ transition: 'stroke-width 300ms' }} />,
+      );
+      continue;
+    }
+    const isTri = pts.length === 3;
+    const fillLit = (lit(p.id) && isTri) || (scene.kind === 'triArea' && state.revealed.has(scene.result.measure));
+    stage.push(
+      <polygon key={p.id} data-i={p.id} points={pointsAttr(pts)}
+        fill={fillLit ? TONE_FILL.a : scene.stage.items.some((i) => i.kind === 'grid' && state.rows.has(i.id)) ? 'none' : 'var(--color-card)'}
+        fillOpacity={fillLit ? 0.9 : 1}
+        stroke={missInk ?? (on ? 'var(--color-action)' : 'var(--color-ink)')} strokeWidth={on ? 3 : 2.2} strokeLinejoin="round"
+        style={{ transition: 'stroke 300ms, fill 400ms' }} />,
+    );
+    for (const ci of p.rightAngles ?? []) {
+      if (!isTri) continue;
+      const a = pts[ci];
+      const u = unitTo(a, pts[(ci + 1) % pts.length], 9);
+      const v = unitTo(a, pts[(ci + pts.length - 1) % pts.length], 9);
+      stage.push(<path key={p.id + '-ra' + ci} d={`M ${a[0] + u[0]} ${a[1] + u[1]} L ${a[0] + u[0] + v[0]} ${a[1] + u[1] + v[1]} L ${a[0] + v[0]} ${a[1] + v[1]}`} fill="none" stroke="var(--color-ink)" strokeWidth={1.4} />);
+    }
+  }
+
+  // Segments: the line angles stand on, the dashed height.
+  for (const it of scene.stage.items) {
+    if (it.kind !== 'seg' || !shown(it.id)) continue;
+    const a = toPx(scene, it.from);
+    const b = toPx(scene, it.to);
+    stage.push(<line key={it.id} data-i={it.id} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={it.dashed ? 'var(--color-ink-muted)' : 'var(--color-ink)'} strokeWidth={it.dashed ? 1.6 : 2.4} strokeDasharray={it.dashed ? '4 3' : undefined} strokeLinecap="round" />);
+  }
+
+  // Wedges: the angles, with their arms.
+  for (const it of scene.stage.items) {
+    if (it.kind !== 'wedge' || !shown(it.id)) continue;
+    const c = toPx(scene, it.at);
+    const start = deg(it.start);
+    const sweep = deg(it.sweep);
+    const on = lit(it.measure);
+    const filled = filledWedges.has(it.id);
+    stage.push(
+      <g key={it.id} data-i={it.id}>
+        <path d={sectorPath(c, it.r, start, sweep)} fill={TONE_FILL[it.tone]} stroke={on || filled ? TONE_INK[it.tone] : 'none'} strokeWidth={on || filled ? 2 : 0} style={{ transition: 'stroke 300ms' }} />
+        {it.arms && (
+          <>
+            <line x1={c[0]} y1={c[1]} x2={polar(c, armLength(scene, it), start)[0]} y2={polar(c, armLength(scene, it), start)[1]} stroke="var(--color-ink)" strokeWidth={2.2} strokeLinecap="round" />
+            <line x1={c[0]} y1={c[1]} x2={polar(c, armLength(scene, it), start + sweep)[0]} y2={polar(c, armLength(scene, it), start + sweep)[1]} stroke="var(--color-ink)" strokeWidth={2.2} strokeLinecap="round" />
+          </>
+        )}
+      </g>,
+    );
+  }
+
+  // Protractors, and corners torn off onto them.
+  for (const it of scene.stage.items) {
+    if (it.kind !== 'meter' || !shown(it.id)) continue;
+    const c = toPx(scene, it.at);
+    const start = deg(it.start);
+    const total = deg(it.total);
+    const full = state.filled.has(it.id);
+    stage.push(
+      <g key={it.id} data-i={it.id}>
+        <path data-meter-fill={it.id} d={sectorPath(c, it.r, start, total)} fill="var(--color-success-soft)" opacity={full ? 0.55 : 0} />
+        <path data-meter-arc={it.id} d={arcPath(c, it.r, start, total)} fill="none" stroke={full ? 'var(--color-success)' : 'var(--color-action)'} strokeWidth={2} pathLength={1} strokeDasharray="1" style={{ transition: 'stroke 400ms' }} />
+        <path data-meter-rest={it.id} d={ticksPath(c, it.r, start, total)} stroke={full ? 'var(--color-success)' : 'var(--color-action)'} strokeWidth={1.2} opacity={0.8} />
+      </g>,
+    );
+  }
+  // Once a protractor is filled, keep the parts' edges and arms visible on top of the fill.
+  if (state.filled.size > 0) {
+    for (const it of scene.stage.items) {
+      if (it.kind !== 'wedge' || !it.arms || !shown(it.id) || state.torn.has(it.id)) continue;
+      const c = toPx(scene, it.at);
+      const start = deg(it.start);
+      const sweep = deg(it.sweep);
+      const len = armLength(scene, it);
+      stage.push(
+        <g key={it.id + '-over'} aria-hidden="true">
+          <path d={sectorPath(c, it.r, start, sweep)} fill={TONE_FILL[it.tone]} fillOpacity={0.6} stroke={TONE_INK[it.tone]} strokeWidth={1.6} />
+          <line x1={c[0]} y1={c[1]} x2={polar(c, len, start)[0]} y2={polar(c, len, start)[1]} stroke="var(--color-ink)" strokeWidth={2.2} strokeLinecap="round" />
+          <line x1={c[0]} y1={c[1]} x2={polar(c, len, start + sweep)[0]} y2={polar(c, len, start + sweep)[1]} stroke="var(--color-ink)" strokeWidth={2.2} strokeLinecap="round" />
+        </g>,
+      );
+    }
+  }
+  for (const it of scene.stage.items) {
+    if (it.kind !== 'wedge' || !it.to || !state.torn.has(it.id)) continue;
+    const c = toPx(scene, it.to.at);
+    const full = Array.from(state.filled).length > 0;
+    stage.push(<path key={it.id + '-torn'} data-torn={it.id} d={sectorPath(c, it.to.r, deg(it.to.start), deg(it.sweep))} fill={TONE_FILL[it.tone]} stroke={TONE_INK[it.tone]} strokeWidth={full ? 2 : 1.2} />);
+  }
+
+  // The walk round the edge.
+  for (const it of scene.stage.items) {
+    if (it.kind !== 'walker' || !shown(it.id)) continue;
+    const poly = item(it.poly);
+    if (poly?.kind !== 'poly') continue;
+    const pts = pxPts(scene, poly.pts);
+    const edges = state.walked.get(it.id) ?? [];
+    edges.forEach((e) => {
+      const a = pts[e];
+      const b = pts[(e + 1) % pts.length];
+      stage.push(<line key={it.id + 'e' + e} data-walked={`${it.id}:${e}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="var(--color-action)" strokeWidth={5} strokeLinecap="round" opacity={0.75} pathLength={1} strokeDasharray="1" />);
+    });
+    const at = pts[edges.length > 0 ? (edges[edges.length - 1] + 1) % pts.length : 0];
+    stage.push(<circle key={it.id} data-walker={it.id} cx={at[0]} cy={at[1]} r={6} fill="var(--color-action)" stroke="var(--color-card)" strokeWidth={2} />);
+  }
+
+  // After a choice that misses.
+  let missLayer: ReactNode = null;
+  if (missDraw) {
+    const d = missDraw.draw;
+    if (d.kind === 'meter' && missDraw.meter) {
+      const m = missDraw.meter;
+      const c = toPx(scene, m.at);
+      const p = polar(c, m.r + 10, deg(m.start) + Math.min(d.total, 180) / 2);
+      missLayer = (
+        <g ref={missRef} aria-hidden="true">
+          <path d={sectorPath(c, m.r, deg(m.start), d.total)} fill="var(--color-retry-soft)" fillOpacity={0.55} stroke="var(--color-retry)" strokeWidth={2} strokeDasharray="5 4" />
+          <text x={Math.max(16, Math.min(scene.stage.w - 16, p[0]))} y={Math.max(14, p[1])} textAnchor="middle" fontSize={LABEL_PX} fontWeight={800} fill="var(--color-retry)">{d.total}°</text>
+        </g>
+      );
+    } else if (d.kind === 'spill') {
+      const box = polys.find((p) => p.role === 'box') ?? figure;
+      if (box) missLayer = <g ref={missRef} aria-hidden="true"><polygon points={pointsAttr(pxPts(scene, box.pts))} fill="var(--color-retry-soft)" fillOpacity={0.8} stroke="var(--color-retry)" strokeWidth={2} /></g>;
+    } else {
+      missLayer = <g ref={missRef} aria-hidden="true" />;
+    }
+  }
+
+  // Labels on top of everything.
+  const labels: ReactNode[] = [];
+  for (const m of scene.stage.measures) {
+    if (!shown(m.id)) continue;
+    const place = labelPlace(scene, m, item);
+    if (!place) continue;
+    const known = measureKnown(m, state);
+    const text = known ? (m.prefix ?? '') + (valueText(m.value, m.family, m.unit, scene.fractions) ?? '') : m.ask ?? '?';
+    const result = m.id === scene.result.measure && known;
+    const on = lit(m.id);
+    const color = missLit(m.id) ? 'var(--color-retry)' : result ? 'var(--color-success)' : on ? 'var(--color-action)' : known ? 'var(--color-ink)' : 'var(--color-hint-ink)';
+    const w = textWidth(text, LABEL_PX);
+    const x0 = place.anchor === 'start' ? place.x - 3 : place.anchor === 'end' ? place.x - w + 3 : place.x - w / 2;
+    labels.push(
+      <g key={m.id} data-m={m.id}>
+        {(!known || result) && (
+          <rect x={x0} y={place.y - LABEL_PX + 1} width={w} height={LABEL_PX + 5} rx={5}
+            fill={result ? 'var(--color-success-soft)' : 'var(--color-hint)'} />
+        )}
+        <text x={place.x} y={place.y} textAnchor={place.anchor} fontSize={LABEL_PX} fontWeight={on || result ? 800 : 700} fill={color}
+          stroke="var(--color-canvas)" strokeWidth={known && !result ? 3.5 : 0} paintOrder="stroke" style={{ transition: 'fill 300ms' }}>
+          {text}
+        </text>
+      </g>,
+    );
+  }
+
+  // The working.
+  const rows: ReactNode[] = [];
+  scene.lines.forEach((line, l) => {
+    if (!line.work) return;
+    const reached = l <= state.line;
+    const fade = l === state.line ? 1 : l === state.line - 1 ? 0.8 : 0.45;
+    const visible = state.tokens[l] ?? new Set<string>();
+    rows.push(
+      <div key={l} data-row={l} className="flex items-center gap-[0.35em] py-[0.12em]" style={{ visibility: reached ? 'visible' : 'hidden', opacity: reached ? fade : 0, transition: 'opacity 500ms' }}>
+        <span className="w-[2.3em] shrink-0 pr-[0.25em] text-right leading-none">
+          <span className="font-sans text-[0.42em] font-extrabold uppercase tracking-wide text-ink-muted">
+            {line.work.kind === 'check' ? 'Check' : ''}
+          </span>
+        </span>
+        <span className="relative inline-flex items-center" data-rowbody="">
+          {state.rings.has(l) && (
+            <span data-ring={l} aria-hidden="true" className="absolute -inset-x-[0.35em] -inset-y-[0.08em] rounded-full border-[3px] border-success" />
+          )}
+          {line.work.tokens.map((t, i, all) => tokenView(t, all[i - 1], l, visible.has(t.id), scene.fractions))}
+        </span>
+        {state.ticks.has(l) && <span data-tick={l} aria-hidden="true" className="font-extrabold text-success">✓</span>}
+      </div>,
+    );
+  });
+
+  // What a screen reader hears: the working written so far.
+  const said = scene.lines
+    .filter((ln, l) => ln.work && l <= state.line && (state.tokens[l]?.size ?? 0) === ln.work.tokens.length)
+    .map((ln) => ln.work!.text)
+    .join('; ');
+
+  return (
+    <div ref={rootRef} className="relative select-none">
+      <svg ref={svgRef} viewBox={`0 0 ${scene.stage.w} ${scene.stage.h}`} preserveAspectRatio="xMidYMid meet" className="block w-full" style={{ height: stageH }}
+        role="img" aria-label={scene.title}>
+        {stage}
+        {missLayer}
+        {labels}
+      </svg>
+      <div ref={workRef} className="relative overflow-hidden border-t-2 border-line bg-card" style={{ height: workH }} aria-label={said || undefined}>
+        <div ref={listRef} className="absolute inset-x-0 top-0 px-2 pt-1 font-display text-ink" style={{ fontSize: fontPx }}>
+          {rows}
+        </div>
+      </div>
+      <div ref={overlayRef} className="pointer-events-none absolute inset-0" aria-hidden="true" />
+    </div>
+  );
+}
+
+function tokenView(t: WTok, prev: WTok | undefined, line: number, shown: boolean, fractions: boolean): ReactNode {
+  const text = t.t === 'num' ? numText(t.v, fractions) ?? '' : t.t === 'op' ? t.s : t.t === 'open' ? '(' : ')';
+  // Written as by hand: "2 × (13 + 16)", no space inside the brackets.
+  const tight = !prev || t.t === 'close' || prev.t === 'open';
+  return (
+    <span key={t.id} data-t={`${line}:${t.id}`} className={tight ? '' : 'ml-[0.28em]'} style={{ visibility: shown ? 'visible' : 'hidden', display: 'inline-block' }}>
+      {text}
+    </span>
+  );
+}
+
+function unitTo(a: Pt, b: Pt, len: number): Pt {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const l = Math.hypot(dx, dy) || 1;
+  return [(dx / l) * len, (dy / l) * len];
+}
+

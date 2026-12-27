@@ -19,6 +19,7 @@ import type { LivingLesson } from './lessonParts';
 import type { FlowScene } from './flow';
 import { FLOW_NODES, livingFromLesson } from './fromLesson';
 import { sceneProblems } from './sceneChecks';
+import { geometryLogic } from './geometry';
 
 export interface BoardLogic<S extends SceneBase = SceneBase> {
   /** The board's name, as scenes carry it in `board` ('flow' when absent). */
@@ -47,6 +48,7 @@ const flowLogic: BoardLogic<FlowScene> = {
  */
 export const BOARDS: ReadonlyArray<BoardLogic> = [
   flowLogic,
+  geometryLogic,
 ];
 
 /** Every chapter some board serves. */
