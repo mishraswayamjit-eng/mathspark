@@ -1,6 +1,7 @@
 # Living Maths: experience spec (Phase 0)
 
-Status: Phase 0 draft, December 2026. Owner decisions so far: make immersive lessons the star feature;
+Status: Phase 0 draft, December 2026. Section 13 describes version 2 (down the page, two zones), built after the
+owner's feedback on version 1. Owner decisions so far: make immersive lessons the star feature;
 GSAP is approved (3.15.1, Standard "no charge" licence); no Blender; Rive later, only for a Sparky character
 made by a designer.
 
@@ -269,10 +270,54 @@ Other findings:
 - **Long first lines get small on phones.** `4(3x − 5) − 2(x + 7) = 3x + 15` fits a 390 px screen at about 28 px, which is readable but small. Longer lines would need a two-row layout or a panning camera (Phase 1).
 - **Local development was broken for every page,** not just this one. The site's content security policy blocked the `eval` that `next dev` needs, so no client code ran locally. `next.config.mjs` now allows `eval` only in development; production is unchanged.
 
+### Version 2: down the page (27 Dec 2026)
+
+The owner watched version 1 and found it hard to follow when the brackets opened, and was unsure the balance was
+the right picture for the two sides. Version 2 was built from the three options the owner chose. Version 1 stays on
+`/dev/living` behind a toggle so the two can be compared.
+
+**Why version 1 was hard to follow:** too much moved at once (a whole line morphed in one go); the
+multiplication `4 × 3x` was never shown, only its result; terms faded out and new ones faded in, which reads as
+a swap rather than a change; the motion ran ahead of the voice; and each line replaced the last, so there was
+no history to look back at.
+
+**What version 2 does instead:**
+
+| Choice | What it looks like |
+|---|---|
+| **Follow the 4** (opening brackets) | The 4 lights up and arcs reach over each term in its bracket. Copies of the 4 and the 3x fly into a small working note, `4 × 3x`, written just above where the answer will go. After a pause, the note drops into place as `12x`. One term per spoken phrase. |
+| **Two zones** (the two sides) | The left side sits in a light indigo zone and the right side in a light teal zone, labelled, with the equals sign between them. "Do the same to both sides" puts the same yellow sticky note (`− 3x`) into both zones. A choice that changes one side only puts the note on that side alone, and the equals sign turns into a red, shaking `≠`. This replaces the balance. |
+| **Flow down the page** (layout) | The solution is written line under line, like a teacher's board. Earlier lines stay, faded (the line just above at 85%, older ones at 40%), with their notes and crossings-out. The equals signs line up in one column. A gentle camera keeps the line being worked on just above the middle of the screen. |
+
+**Motion rules for version 2:**
+
+- One move per spoken phrase. A move is one of: a part comes straight down unchanged; a working note is built
+  from copies of the terms it uses and then becomes the new term; a sticky note is put on; a term is crossed
+  out; the answer is ringed.
+- Show the working, then the result: a working note stays up for 1.4 s before it drops in (`NOTE_HOLD_MS`); a
+  move takes 0.85 s (`FLOW_MOVE_MS`).
+- Colour carries identity: indigo for the first bracket's multiplier, teal for the second, yellow sticky notes
+  for "both sides". Terms that are about to be used light up in the same colour.
+- Nothing on the board shifts. Every line has its place from the start (lines not reached yet are invisible),
+  so each animation is a single journey from where something was to where it belongs.
+- Arcs belong to the line being built and go once it is done.
+- Reduced motion: each move appears in place with nothing flying, and the working note for that move stays on
+  show above the term it made.
+
+**Files:** `src/lib/living/flow.ts` (the scene format and `boardAt`, which works out the board after any move),
+`src/lib/living/scenes/referenceFlow.ts` (the reference equation as 6 lines and 22 moves),
+`src/components/living/FlowBoard.tsx` (drawing and motion), `src/components/living/FlowScene.tsx` (the player).
+`src/lib/__tests__/livingFlow.test.ts` (25 tests) checks that every line is true at x = 7 with no other
+solution, that every working note equals the term it becomes (checked at x = 0, 1, 2 and 7), that every
+reference points at something real, and that no line uses the forbidden words.
+
+**Status:** plays end to end in headless Edge at phone size, in normal and reduced motion, including the
+one-sided choice (`≠`). It still needs the owner to watch it and the budget-phone test.
+
 ## 14. Open questions for the owner
 
 - Sparky's pointer: a glowing dot for now, or Sparky's hand from the existing artwork?
 - How long should a scene be? The reference scene is about 12 steps, roughly 2 to 3 minutes with turns.
 - Which budget phone is the reference device?
-- Should the balance carry weights shaped like x-boxes and unit blocks, or stay a plain scale with the terms on the
-  pans?
+- Version 1 (morph in place, with the balance) or version 2 (down the page, two zones)? Or version 2 with a
+  small balance kept for the "both sides" moments only?
