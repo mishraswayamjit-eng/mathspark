@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import AvatarLink from '@/components/shell/AvatarLink';
 import { useStudent } from '@/components/shell/StudentProvider';
 import { resolveStudentId } from '@/components/shell/restoreStudentId';
@@ -20,6 +21,9 @@ interface LearnCard {
   label: string;
   sub: string;
 }
+
+/** Grade 5 only, for now: Living Maths covers the Grade 5 equations chapter. */
+const LIVING_MATHS: LearnCard = { href: '/learn/living', emoji: '✨', label: 'Living Maths', sub: 'Watch an equation solve itself, step by step' };
 
 const MORE_WAYS: LearnCard[] = [
   { href: '/learn/lessons',         emoji: '📖', label: 'Concept Lessons',  sub: 'Learn a new idea step by step' },
@@ -75,6 +79,21 @@ export default function LearnIndexPage() {
         <p className="text-label text-ink-muted">
           Tap a topic to find its lesson, practice, drill and more.
         </p>
+
+        {grade === 5 && (
+          <Link
+            href={LIVING_MATHS.href}
+            className="flex items-center gap-3 rounded-card border-2 border-action bg-white px-4 py-3 min-h-[76px] active:scale-[0.98] transition-transform"
+          >
+            <span className="text-[28px]" aria-hidden="true">{LIVING_MATHS.emoji}</span>
+            <span className="flex-1 min-w-0">
+              <span className="block text-[12px] font-extrabold uppercase tracking-wide text-action">New</span>
+              <span className="block font-display text-[19px] text-ink leading-tight">{LIVING_MATHS.label}</span>
+              <span className="block text-[13px] font-semibold text-ink-muted">{LIVING_MATHS.sub}</span>
+            </span>
+            <span className="text-ink-muted text-lg" aria-hidden="true">›</span>
+          </Link>
+        )}
 
         {/* The shared topic list. Until the grade is known (rare: just after
             sign-in) the same space is held by plain placeholder rows. */}

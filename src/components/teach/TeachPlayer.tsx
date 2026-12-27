@@ -1,8 +1,11 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Sparky from '@/components/Sparky';
 import WorkingBoard from '@/components/teach/WorkingBoard';
+import FlowBoard, { type Lopsided } from '@/components/living/FlowBoard';
+import { livingPlan, type LivingLessonData } from '@/lib/living/beats';
+import { splitSides } from '@/lib/living/flow';
 import type { TeachBeat } from '@/lib/teach/types';
 import LessonAsk from './player/LessonAsk';
 import LessonControls from './player/LessonControls';
@@ -18,6 +21,10 @@ import { registerVoiceSignatures } from '@/lib/speech/serverVoice';
  * time: the sentence is spoken and shown as a caption while the board is
  * written. It never starts talking before it is put on screen, and all speech
  * stops when it is taken off or given a different question.
+ *
+ * When the lesson comes with a Living Maths version (`living`), that plays
+ * instead, through the same player: the working flows down the page and each
+ * sentence has one move (src/components/living/FlowBoard.tsx).
  *
  * Everything shown and said is pre-written, pre-checked content. The choices
  * a child taps here are part of the lesson only: nothing is recorded or scored.
@@ -37,7 +44,7 @@ export interface TeachPlayerProps {
 
 type Load =
   | { status: 'loading' }
-  | { status: 'ready'; beats: TeachBeat[] }
+  | { status: 'ready'; beats: TeachBeat[]; living?: LivingLessonData }
   | { status: 'none' }
   | { status: 'held' }
   | { status: 'trouble' };
@@ -68,11 +75,12 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
           setLoad({ status: 'trouble' });
           return;
         }
-        const data = (await res.json()) as { beats?: TeachBeat[]; voiceSigs?: Record<string, string> };
+        const data = (await res.json()) as { beats?: TeachBeat[]; voiceSigs?: Record<string, string>; living?: LivingLessonData };
         if (!live) return;
         registerVoiceSignatures(data.voiceSigs);
         const beats = Array.isArray(data.beats) ? data.beats : [];
-        setLoad(beats.length > 0 ? { status: 'ready', beats } : { status: 'none' });
+        const living = data.living && data.living.scene && Array.isArray(data.living.scene.lines) ? data.living : undefined;
+        setLoad(beats.length > 0 ? { status: 'ready', beats, living } : { status: 'none' });
       } catch {
         if (live) setLoad({ status: 'trouble' });
       }
@@ -81,7 +89,19 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
   }, [questionId, attempt]);
 
   // With no beats the player below is idle and silent.
-  const beats = load.status === 'ready' ? load.beats : NO_BEATS;
+  // A Living Maths lesson plays as beats too: one per move (src/lib/living/beats.ts).
+  const living = load.status === 'ready' ? load.living : undefined;
+  const plan = useMemo(() => (living ? livingPlan(living) : null), [living]);
+  const beats = load.status === 'ready' ? (plan ? plan.beats : load.beats) : NO_BEATS;
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setReducedMotion(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
   const player = useLessonPlayer(beats);
   const { view, togglePause, back, forward } = player;
   const playing = load.status === 'ready';
@@ -230,7 +250,32 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
       </div>
 
       {/* The board. A new key draws it afresh (say it again, back a step, watch again). */}
-      <WorkingBoard key={view.boardRun} ops={player.ops} animateFrom={player.animateFrom} beatMs={view.beatMs} />
+      {plan && living ? (
+        <div className="space-y-2">
+          {living.story.length > 0 && (
+            <div className="rounded-control border-2 border-line bg-white px-4 py-2">
+              <p className="text-[12px] font-extrabold uppercase tracking-wide text-ink-muted">The story</p>
+              {living.story.map((line, i) => (
+                <p key={i} className="text-[15px] font-bold text-ink leading-snug [overflow-wrap:anywhere]">{line}</p>
+              ))}
+            </div>
+          )}
+          <div className="rounded-card border-2 border-line bg-canvas overflow-hidden">
+            <FlowBoard
+              key={view.boardRun}
+              scene={living.scene}
+              cursor={plan.cursors[Math.min(view.index, plan.cursors.length - 1)]}
+              cursorKey={view.index}
+              animate={view.animate}
+              reducedMotion={reducedMotion}
+              lopsided={lopsidedFor(plan, living, view.index, view.stage === 'reply' ? view.picked : null)}
+              size="compact"
+            />
+          </div>
+        </div>
+      ) : (
+        <WorkingBoard key={view.boardRun} ops={player.ops} animateFrom={player.animateFrom} beatMs={view.beatMs} />
+      )}
 
       {/* What the teacher is saying. Read out by a screen reader only when the voice is off. */}
       <div
@@ -290,4 +335,24 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
       />
     </section>
   );
+}
+
+/**
+ * After a one-sided choice in a Living lesson: the note that choice would add to
+ * one side only, so the board shows the sides stop being equal.
+ */
+function lopsidedFor(
+  plan: ReturnType<typeof livingPlan>,
+  living: LivingLessonData,
+  index: number,
+  picked: number | null,
+): Lopsided | null {
+  const ask = plan.asks[index];
+  if (!ask || picked === null || picked === ask.answer) return null;
+  const one = ask.lopsided ? ask.lopsided[picked] : undefined;
+  const next = plan.cursors[index + 1];
+  if (!one || !next || next.line < 1) return null;
+  const onLine = next.line - 1;
+  const first = splitSides(living.scene.lines[onLine].tokens)[one.side][0];
+  return first ? { line: onLine, at: first.id, text: one.text, key: index } : null;
 }

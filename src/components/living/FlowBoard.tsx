@@ -88,9 +88,11 @@ interface Props {
   animate: boolean;
   reducedMotion: boolean;
   lopsided: Lopsided | null;
+  /** compact: a shorter board, for inside a lesson where the child's choices must stay in view. */
+  size?: 'tall' | 'compact';
 }
 
-export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMotion, lopsided }: Props) {
+export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMotion, lopsided, size = 'tall' }: Props) {
   const stageRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -142,7 +144,9 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
     // A re-run for the same move (the text was re-fitted) redraws without playing it again.
     const fresh = lastKeyRef.current !== cursorKey;
     lastKeyRef.current = cursorKey;
-    const forward = animate && fresh && prev !== null && !reducedMotion;
+    // Story beats before the first line (frame −1) have no move to play.
+    const playing = scene.lines[cursor.line]?.frames[cursor.frame];
+    const forward = animate && fresh && prev !== null && !reducedMotion && playing !== undefined;
     const move = FLOW_MOVE_MS / 1000;
     const tweens: gsap.core.Animation[] = [];
     const track = <T extends gsap.core.Animation>(t: T) => { tweens.push(t); return t; };
@@ -567,7 +571,7 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
     });
 
   return (
-    <div ref={stageRef} className="relative h-[20rem] overflow-hidden sm:h-[24rem]">
+    <div ref={stageRef} className={`relative overflow-hidden ${size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]'}`}>
       <div ref={boardRef} className="relative mx-auto w-max px-2 pt-3 pb-[2.2em] font-display text-ink" style={{ fontSize: fontPx }}>
         <div className="grid items-center" style={{ gridTemplateColumns: 'max-content max-content max-content', columnGap: '0.25em', rowGap: '1.75em' }}>
           <div className="text-center text-[0.36em] font-sans font-bold uppercase tracking-wider text-action">Left side</div>

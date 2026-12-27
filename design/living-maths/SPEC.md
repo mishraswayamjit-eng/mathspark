@@ -314,6 +314,18 @@ reference points at something real, and that no line uses the forbidden words.
 **Status:** plays end to end in headless Edge at phone size, in normal and reduced motion, including the
 one-sided choice (`≠`). It still needs the owner to watch it and the budget-phone test.
 
+**The check (27 Dec 2026):** after the answer is ringed, the first line is written again with the answer in
+place of every x (the value flies down from the ringed answer), each side is worked out, and the last line
+ends with both sides equal, a tick and a green equals sign.
+
+### Grade 5 rollout (27 Dec 2026)
+
+Scenes are no longer written by hand. A generator (`src/lib/living/build/linear.ts`) turns a Grade 5 equations
+lesson's first equation into a full scene, and `sceneChecks.ts` refuses anything untrue. 227 of the 307
+`gr5_equations` questions get a scene. It plays inside "Explain it to me", with the voice, and from a
+"Living Maths" tile on the Learn page for Grade 5 children (`/learn/living`, six chosen equations). How this
+grows to other chapters and grades is in `SCALE-UP.md`.
+
 ## 14. Open questions for the owner
 
 - Sparky's pointer: a glowing dot for now, or Sparky's hand from the existing artwork?

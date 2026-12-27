@@ -5,6 +5,10 @@ import { logError } from '@/lib/logger';
 import { teachFor } from '@/lib/teach/lookup';
 import { isQuestionInOpenTest } from '@/lib/openTest';
 import { addSpeechSigs } from '@/lib/speech/voiceSign';
+import { prisma } from '@/lib/db';
+import { LIVING_NODES, livingFromLesson, livingMathsOn } from '@/lib/living/fromLesson';
+import { livingPlan, livingSpokenLines, type LivingLessonData } from '@/lib/living/beats';
+import type { TeachBeat } from '@/lib/teach/types';
 
 /**
  * GET /api/teach/[questionId]
@@ -21,9 +25,31 @@ import { addSpeechSigs } from '@/lib/speech/voiceSign';
  * `{ questionId, available }`, never the lesson itself. `available` is false
  * both when there is no lesson and when a test in progress holds it back.
  *
- * Lessons are written and checked offline. Nothing is generated here, and
- * nothing here touches grading, XP or mastery.
+ * Lessons are written and checked offline. For a question in a chapter that
+ * Living Maths covers (src/lib/living/fromLesson.ts), the response also carries
+ * `living`: the same lesson as a Living Maths scene, worked out by code from the
+ * lesson's own equation and re-checked against every truth rule before it is
+ * sent. When anything about it does not fit, `living` is left out and the
+ * ordinary lesson plays. Switch off with LIVING_MATHS=off. No model is called,
+ * and nothing here touches grading, XP or mastery.
  */
+
+const OPTION_COLUMN: Record<string, 'option1' | 'option2' | 'option3' | 'option4'> = {
+  A: 'option1', B: 'option2', C: 'option3', D: 'option4',
+};
+
+/** The Living Maths version of this lesson, when there is one. */
+async function livingFor(questionId: string, beats: TeachBeat[]): Promise<LivingLessonData | null> {
+  if (!livingMathsOn()) return null;
+  const q = await prisma.question.findUnique({
+    where: { id: questionId },
+    select: { nodeId: true, option1: true, option2: true, option3: true, option4: true, correctAnswer: true },
+  });
+  if (!q || !q.nodeId || !LIVING_NODES.has(q.nodeId)) return null;
+  const column = OPTION_COLUMN[q.correctAnswer];
+  if (!column) return null;
+  return livingFromLesson(questionId, beats, q[column]);
+}
 export async function GET(
   req: Request,
   { params }: { params: { questionId: string } },
@@ -67,8 +93,17 @@ export async function GET(
       spoken.push(b.say);
       if (b.ask && b.ask.kind === 'choose') spoken.push(b.ask.ifNot);
     }
+    // The Living Maths version, if this question has one. A problem making it
+    // is logged and the ordinary lesson is sent on its own.
+    let living: LivingLessonData | null = null;
+    try {
+      living = await livingFor(questionId, lesson.beats);
+    } catch (err) {
+      logError('[teach GET] living', err);
+    }
+    if (living) spoken.push(...livingSpokenLines(livingPlan(living)));
     const voiceSigs = addSpeechSigs({}, spoken);
-    return NextResponse.json({ questionId, beats: lesson.beats, voiceSigs });
+    return NextResponse.json({ questionId, beats: lesson.beats, voiceSigs, ...(living ? { living } : {}) });
   } catch (err) {
     logError('[teach GET]', err);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
