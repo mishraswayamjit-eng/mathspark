@@ -70,6 +70,7 @@ export const BOARD_VIEWS: Readonly<Record<string, ComponentType<LivingBoardProps
   flow: boardView(FlowView),
   geometry: boardView(dynamic(() => import('./geometry/GeometryBoard'), { ssr: false })),
   bar: boardView(dynamic(() => import('./bar/BarBoard'), { ssr: false })),
+  journey: boardView(dynamic(() => import('./journey/JourneyBoard'), { ssr: false })),
   fractions: boardView(dynamic(() => import('./fractions/FractionsBoard'), { ssr: false })),
   factors: boardView(dynamic(() => import('./factors/FactorBoard'), { ssr: false })),
   place: boardView(dynamic(() => import('./place/PlaceBoard'), { ssr: false })),
