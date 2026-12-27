@@ -8,6 +8,10 @@
  *   7x − 34 = 15
  *   7x = 49
  *   x = 7
+ * and then the check, with 7 put back in:
+ *   4(3×7 − 5) − 2(7 + 7) = 3×7 + 15
+ *   64 − 28 = 21 + 15
+ *   36 = 36
  *
  * Checked by src/lib/__tests__/livingFlow.test.ts: every line true at x = 7
  * with no other solution, every working note equal to the term it becomes.
@@ -224,10 +228,87 @@ export const REFERENCE_FLOW: FlowScene = {
           focus: ['v7'],
         },
         { say: 'So x equals seven!', ring: true },
+      ],
+    },
+    {
+      kind: 'check',
+      text: '4(3×7 − 5) − 2(7 + 7) = 3×7 + 15',
+      tokens: [
+        term('kc4', '+', '4'), open('ko1'), term('ka3x', '+', '3×7'), term('ka5', '−', '5'), close('kk1'),
+        term('kc2', '−', '2'), open('ko2'), term('kbx', '+', '7'), term('kb7', '+', '7'), close('kk2'),
+        eq, term('kr3x', '+', '3×7'), term('kr15', '+', '15'),
+      ],
+      frames: [
         {
-          say: 'Let us check. Put seven back in. The left side comes to sixty four take away twenty eight, which is thirty six. The right side is twenty one plus fifteen, also thirty six. Both sides match!',
-          ring: true,
+          say: 'Let us check. We write the first line again, and put seven in place of every x.',
+          lift: ['v7'],
+          show: ['kc4', 'ko1', 'ka3x', 'ka5', 'kk1', 'kc2', 'ko2', 'kbx', 'kb7', 'kk2', 'eq', 'kr3x', 'kr15'],
+          from: {
+            kc4: ['L0:c4'], ko1: ['L0:o1'], ka3x: ['L0:a3x', 'v7'], ka5: ['L0:a5'], kk1: ['L0:k1'],
+            kc2: ['L0:c2'], ko2: ['L0:o2'], kbx: ['L0:bx', 'v7'], kb7: ['L0:b7'], kk2: ['L0:k2'],
+            eq: ['L0:eq'], kr3x: ['L0:r3x', 'v7'], kr15: ['L0:r15'],
+          },
+          focus: ['ka3x', 'kbx', 'kr3x'],
         },
+      ],
+    },
+    {
+      kind: 'check',
+      text: '64 − 28 = 21 + 15',
+      tokens: [term('m64', '+', '64'), term('m28', '−', '28'), eq, term('m21', '+', '21'), term('kr15', '+', '15')],
+      frames: [
+        {
+          say: 'The left side first. Three times seven take away five is sixteen, and four times sixteen is sixty four.',
+          lift: ['kc4', 'ko1', 'ka3x', 'ka5', 'kk1'],
+          notes: [{ id: 'w9', text: '4 × 16', place: 'slot', at: 'm64', kind: 'value', from: ['kc4', 'ka3x', 'ka5'], ink: 'a' }],
+          show: ['m64'],
+          from: { m64: ['note:w9'] },
+          focus: ['m64'],
+        },
+        {
+          say: 'Seven plus seven is fourteen, and minus two times fourteen is minus twenty eight.',
+          lift: ['kc2', 'ko2', 'kbx', 'kb7', 'kk2'],
+          liftInk: 'b',
+          notes: [{ id: 'w10', text: '−2 × 14', place: 'slot', at: 'm28', kind: 'value', from: ['kc2', 'kbx', 'kb7'], ink: 'b' }],
+          show: ['m28'],
+          from: { m28: ['note:w10'] },
+          focus: ['m28'],
+          focusInk: 'b',
+        },
+        {
+          say: 'Now the right side. Three times seven is twenty one, and the fifteen comes down.',
+          lift: ['kr3x'],
+          notes: [{ id: 'w11', text: '3 × 7', place: 'slot', at: 'm21', kind: 'value', from: ['kr3x'], ink: 'a' }],
+          show: ['eq', 'm21', 'kr15'],
+          from: { m21: ['note:w11'] },
+          focus: ['m21'],
+        },
+      ],
+    },
+    {
+      kind: 'check',
+      text: '36 = 36',
+      tokens: [term('t36l', '+', '36'), eq, term('t36r', '+', '36')],
+      frames: [
+        {
+          say: 'Sixty four take away twenty eight is thirty six.',
+          lift: ['m64', 'm28'],
+          notes: [{ id: 'w12', text: '64 − 28', place: 'slot', at: 't36l', kind: 'value', from: ['m64', 'm28'], ink: 'a' }],
+          show: ['t36l', 'eq'],
+          from: { t36l: ['note:w12'] },
+          focus: ['t36l'],
+        },
+        {
+          say: 'Twenty one plus fifteen is thirty six too.',
+          lift: ['m21', 'kr15'],
+          liftInk: 'b',
+          notes: [{ id: 'w13', text: '21 + 15', place: 'slot', at: 't36r', kind: 'value', from: ['m21', 'kr15'], ink: 'b' }],
+          show: ['t36r'],
+          from: { t36r: ['note:w13'] },
+          focus: ['t36r'],
+          focusInk: 'b',
+        },
+        { say: 'Both sides come to thirty six. They match, so x equals seven is right!', tick: true },
       ],
     },
   ],

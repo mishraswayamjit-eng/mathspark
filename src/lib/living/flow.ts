@@ -10,6 +10,8 @@
  *     then drops into its place in the new line as the answer ("12x");
  *   - "do the same to both sides" puts the same note into both zones at once;
  *   - terms that cancel are crossed out.
+ * After the answer, check lines put the answer back into the first line and work
+ * each side out to the same number.
  *
  * Every line is checked offline by src/lib/__tests__/livingFlow.test.ts.
  * Nothing here grades a child or touches XP or mastery.
@@ -37,8 +39,8 @@ export interface Note {
   /** What a slot note works out ("4 × (−5)"): checked equal to the term it becomes. */
   kind: 'value' | 'op';
   /**
-   * What flies in to make this note: tokens on the line above (the 4 riding onto 3x) or
-   * other notes ('note:<id>').
+   * What flies in to make this note: tokens on the line above (the 4 riding onto 3x), tokens
+   * on an earlier line ('L<n>:<id>') or other notes ('note:<id>').
    */
   from?: string[];
   ink?: Ink;
@@ -55,9 +57,10 @@ export interface Frame {
   /** Tokens of the new line that appear now. */
   show?: string[];
   /**
-   * Where a newly shown token comes from: tokens on the line above (their ids) or notes
+   * Where a newly shown token comes from: tokens on the line above (their ids), tokens on an
+   * earlier line ('L<n>:<id>', used when a check line copies the first line) or notes
    * ('note:<id>'). Without an entry, a token with the same id on the line above comes
-   * straight down; any other token is written in.
+   * straight down.
    */
   from?: Record<string, string[]>;
   notes?: Note[];
@@ -71,13 +74,21 @@ export interface Frame {
   /** Tokens on the new line that light up while this phrase is said. */
   focus?: string[];
   focusInk?: Ink;
-  /** Ring the new line: the answer. */
+  /** Ring the new line: the answer. The ring stays. */
   ring?: boolean;
+  /** Tick the new line: the check worked out. The tick stays. */
+  tick?: boolean;
   /** Stop before this frame and let the child choose. */
   ask?: FlowAsk;
 }
 
 export interface FlowLine {
+  /**
+   * solve (the default): a step of the solution, true at the answer and only there.
+   * check: the first line with the answer put in for the variable, worked out until both
+   * sides are the same number.
+   */
+  kind?: 'solve' | 'check';
   /** The line written out. The tests check it matches the tokens. */
   text: string;
   tokens: Token[];
@@ -104,6 +115,12 @@ export function splitSides(tokens: Token[]): { left: Token[]; eq: Token | undefi
   return { left: tokens.slice(0, i), eq: tokens[i], right: tokens.slice(i + 1) };
 }
 
+/** A source on an earlier line: 'L<n>:<id>'. */
+export function earlierSource(source: string): { line: number; id: string } | null {
+  const m = /^L(\d+):(.+)$/.exec(source);
+  return m ? { line: Number(m[1]), id: m[2] } : null;
+}
+
 /** Which line a note is drawn on: a slot note on the line being built, the others on the line above. */
 export function noteLine(note: Note, line: number): number {
   return note.place === 'slot' ? line : line - 1;
@@ -123,7 +140,10 @@ export interface BoardState {
   liftInk: Ink;
   focus: Set<string>;
   focusInk: Ink;
-  ring: boolean;
+  /** Lines ringed so far (the answer). */
+  rings: Set<number>;
+  /** Lines ticked so far (the check). */
+  ticks: Set<number>;
 }
 
 /** The board after the frame at `cursor` has played. */
@@ -138,7 +158,8 @@ export function boardAt(scene: FlowScene, cursor: Cursor): BoardState {
     liftInk: 'a',
     focus: new Set(),
     focusInk: 'a',
-    ring: false,
+    rings: new Set(),
+    ticks: new Set(),
   };
   for (let l = 0; l <= cursor.line && l < scene.lines.length; l++) {
     const line = scene.lines[l];
@@ -158,13 +179,14 @@ export function boardAt(scene: FlowScene, cursor: Cursor): BoardState {
       for (const id of frame.show ?? []) state.visible[l].add(id);
       for (const s of frame.strike ?? []) state.strikes.add(s.startsWith('note:') ? s : l - 1 + ':' + s);
       (frame.arcs ?? []).forEach((a, i) => state.arcs.push({ key: l + ':' + f + ':' + i, line: l - 1, ...a }));
+      if (frame.ring) state.rings.add(l);
+      if (frame.tick) state.ticks.add(l);
       const isNow = l === cursor.line && f === last;
       if (isNow) {
         state.lifts = new Set((frame.lift ?? []).map((id) => l - 1 + ':' + id));
         state.liftInk = frame.liftInk ?? 'a';
         state.focus = new Set(frame.focus ?? []);
         state.focusInk = frame.focusInk ?? 'a';
-        state.ring = frame.ring ?? false;
       }
     }
     if (l < cursor.line) state.visible[l] = new Set(line.tokens.map((t) => t.id));

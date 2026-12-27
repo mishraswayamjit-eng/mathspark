@@ -3,7 +3,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { signShown } from '@/lib/living/equation';
-import { boardAt, splitSides, type BoardState, type Cursor, type FlowScene, type Ink, type Note } from '@/lib/living/flow';
+import { boardAt, earlierSource, splitSides, type BoardState, type Cursor, type FlowScene, type Ink, type Note } from '@/lib/living/flow';
 import type { Token } from '@/lib/living/types';
 
 /**
@@ -17,6 +17,8 @@ import type { Token } from '@/lib/living/types';
  *     flying in from the line above; then it drops into its slot as the answer.
  *   - "Do the same to both sides" puts the same sticky note into both zones.
  *   - Cancelled terms are crossed out; arcs and the answer ring are drawn on.
+ *   - The check copies the first line down with the answer flying into every x,
+ *     works each side out, and ticks the line where both sides match.
  * The left and right sides sit in two tinted zones with the equals sign between.
  * Only transform and opacity are animated. With reduced motion, each move simply
  * appears in place, with nothing flying.
@@ -276,9 +278,31 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       });
     };
 
-    const ringEl = (): SVGEllipseElement | null => {
-      const a = contentBox(state.current, 'left');
-      const b = contentBox(state.current, 'right');
+    /** Something that flies: a note, a token on an earlier line ('L<n>:<id>') or a token on the line above. */
+    const sourceEl = (s: string, above: number): HTMLElement | null | undefined => {
+      if (s.startsWith('note:')) return notes.get(s.slice(5));
+      const earlier = earlierSource(s);
+      return earlier ? tokenEl(earlier.line, earlier.id) : tokenEl(above, s);
+    };
+
+    const tickEl = (line: number): HTMLElement | null => {
+      const b = contentBox(line, 'right');
+      if (!b) return null;
+      const el = document.createElement('div');
+      el.textContent = '✓';
+      el.setAttribute('aria-hidden', 'true');
+      Object.assign(el.style, {
+        position: 'absolute', left: b.x + b.w + fontPx * 0.35 + 'px', top: b.y + 'px', height: b.h + 'px',
+        display: 'flex', alignItems: 'center', color: 'var(--color-success)', fontWeight: '800', fontSize: '1.1em',
+      } as CSSProperties);
+      el.dataset.tick = String(line);
+      overlay.appendChild(el);
+      return el;
+    };
+
+    const ringEl = (line: number): SVGEllipseElement | null => {
+      const a = contentBox(line, 'left');
+      const b = contentBox(line, 'right');
       if (!a || !b) return null;
       const x1 = Math.min(a.x, b.x);
       const x2 = Math.max(a.x + a.w, b.x + b.w);
@@ -295,6 +319,7 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       e.setAttribute('pathLength', '1');
       e.style.strokeDasharray = '1';
       e.dataset.ring = '1';
+      e.dataset.line = String(line);
       svg.appendChild(e);
       return e;
     };
@@ -331,7 +356,8 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       }
       state.strikes.forEach((k) => strikeLine(k));
       state.arcs.filter((a) => a.line === state.current - 1).forEach((a) => arcPaths(a));
-      if (state.ring) ringEl();
+      state.rings.forEach((l) => ringEl(l));
+      state.ticks.forEach((l) => tickEl(l));
       settle(false);
       prevRef.current = state;
       return () => tweens.forEach((t) => t.kill());
@@ -374,7 +400,7 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       notes.set(n.id, el);
       const target = boxOf(el);
       const sources = (n.from ?? [])
-        .map((s) => (s.startsWith('note:') ? notes.get(s.slice(5)) : tokenEl(above, s)))
+        .map((s) => sourceEl(s, above))
         .filter((e): e is HTMLElement => !!e);
       if (sources.length > 0) {
         sources.forEach((s) => flyInto(s, target, 0, false));
@@ -437,17 +463,23 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       }
       // Built from terms and notes on the line above: copies fly down and merge into it.
       sources.forEach((s) => {
-        const src = s.startsWith('note:') ? notes.get(s.slice(5)) : tokenEl(above, s);
+        const src = sourceEl(s, above);
         if (src) flyInto(src, me, 0, false);
       });
       track(gsap.fromTo(el, { opacity: 0, scale: 0.55, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: move * 0.55, delay: move * 0.55, ease: 'back.out(2)' }));
     }
 
-    // 4. The answer ring.
-    if (state.ring && !prev.ring) {
-      const e = ringEl();
+    // 4. The answer ring and the check's tick.
+    state.rings.forEach((l) => {
+      if (prev.rings.has(l)) return;
+      const e = ringEl(l);
       if (e) track(gsap.fromTo(e, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }));
-    }
+    });
+    state.ticks.forEach((l) => {
+      if (prev.ticks.has(l)) return;
+      const t = tickEl(l);
+      if (t) track(gsap.fromTo(t, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2.5)' }));
+    });
 
     settle(true);
     prevRef.current = state;
@@ -555,7 +587,11 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
                 <div data-zone={l + ':left'} className="flex justify-end rounded-[0.3em] px-[0.35em] py-[0.05em]" style={{ ...cell, background: TINT_LEFT }}>
                   {tokenView(left, l)}
                 </div>
-                <div data-gate={l} className="flex justify-center px-[0.1em]" style={cell}>
+                <div
+                  data-gate={l}
+                  className="flex justify-center px-[0.1em]"
+                  style={{ ...cell, color: state.ticks.has(l) ? 'var(--color-success)' : undefined, transition: 'opacity 600ms, color 400ms' }}
+                >
                   {eq ? tokenView([eq], l) : null}
                 </div>
                 <div data-zone={l + ':right'} className="flex justify-start rounded-[0.3em] px-[0.35em] py-[0.05em]" style={{ ...cell, background: TINT_RIGHT }}>
