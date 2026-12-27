@@ -68,7 +68,7 @@ function attempts(found: Found, beats: Parameters<(typeof BOARDS)[number]['fromL
   let living: LivingLessonData | null = null;
   for (const b of BOARDS) {
     if (!b.nodes.has(found.node)) continue;
-    const lesson = b.fromLesson(found.row.id, beats, keyedText(found.row));
+    const lesson = b.fromLesson(found.row.id, beats, keyedText(found.row), found.node);
     const problems = lesson ? b.problems(lesson.scene) : [];
     tries.push({ board: b.board, made: !!lesson, problems });
     if (lesson && problems.length === 0 && !living) living = lesson;
@@ -103,7 +103,7 @@ function coverage(): Array<{ board: string; withLesson: number; covered: number 
       const lesson = teachFor(f.row.id);
       if (!lesson) continue;
       withLesson++;
-      const made = b.fromLesson(f.row.id, lesson.beats, keyedText(f.row));
+      const made = b.fromLesson(f.row.id, lesson.beats, keyedText(f.row), f.node);
       if (made && b.problems(made.scene).length === 0) covered++;
     }
     return { board: b.board, withLesson, covered };

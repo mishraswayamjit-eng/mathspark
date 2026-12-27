@@ -159,8 +159,14 @@ export function exprFromLesson(
   questionId: string,
   beats: TeachBeat[],
   correctOptionText: string,
+  node?: string,
 ): LivingLesson<ExprScene> | null {
-  return ladderFromLesson(questionId, beats, correctOptionText) ?? integerFromLesson(questionId, beats, correctOptionText);
+  const ladder = ladderFromLesson(questionId, beats, correctOptionText);
+  if (ladder) return ladder;
+  // The number-line strip is for the integers chapter only (the registry always says which
+  // chapter; tests that leave it out see every scene the board can make).
+  if (node !== undefined && node !== 'gr5_integers') return null;
+  return integerFromLesson(questionId, beats, correctOptionText);
 }
 
 function ladderFromLesson(

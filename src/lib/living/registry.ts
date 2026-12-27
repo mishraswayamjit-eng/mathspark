@@ -32,8 +32,12 @@ export interface BoardLogic<S extends SceneBase = SceneBase> {
   board: string;
   /** Chapters (topic-tree nodes) it serves. */
   nodes: ReadonlySet<string>;
-  /** The Living lesson for this question, or null when the board cannot teach it truthfully. */
-  fromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<S> | null;
+  /**
+   * The Living lesson for this question, or null when the board cannot teach it truthfully.
+   * `node` is the question's chapter (always passed by livingLessonFor), for a board that
+   * teaches a chapter differently (the expressions board's number line is for integers only).
+   */
+  fromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<S> | null;
   /** Everything untrue or broken about a scene; empty means it may be shown. */
   problems(scene: S): string[];
   /** A few questions that show the board off, for the developer gallery (/dev/living/boards). */
@@ -81,7 +85,7 @@ export function livingLessonFor(
 ): LivingLesson | null {
   for (const b of BOARDS) {
     if (!b.nodes.has(node)) continue;
-    const lesson = b.fromLesson(questionId, beats, correctOptionText);
+    const lesson = b.fromLesson(questionId, beats, correctOptionText, node);
     if (!lesson) continue;
     // Every board checks its own scenes; this is the last word before a child sees one.
     if (b.problems(lesson.scene).length > 0) continue;
