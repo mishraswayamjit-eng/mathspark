@@ -19,12 +19,12 @@ import type { LivingLesson } from './lessonParts';
 import type { FlowScene } from './flow';
 import { FLOW_NODES, livingFromLesson } from './fromLesson';
 import { sceneProblems } from './sceneChecks';
+import { barLogic } from './bar';
+import { fractionsLogic } from './fractions';
+import { factorLogic } from './factors/logic';
+import { placeLogic } from './place';
 import { geometryLogic } from './geometry';
 import { exprLogic } from './expr/board';
-import { placeLogic } from './place';
-import { factorLogic } from './factors/logic';
-import { fractionsLogic } from './fractions';
-import { barLogic } from './bar';
 
 export interface BoardLogic<S extends SceneBase = SceneBase> {
   /** The board's name, as scenes carry it in `board` ('flow' when absent). */
