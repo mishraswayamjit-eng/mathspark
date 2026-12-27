@@ -1,0 +1,370 @@
+'use client';
+
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import gsap from 'gsap';
+import type { LivingBoardProps } from '../boardViews';
+import { digitBoardAt, type DigitBoardState } from '@/lib/living/factors/digitState';
+import { DIGIT_W, ROW_H, digitLayout, type DigitLayout } from '@/lib/living/factors/digitLayout';
+import { parseTileKey, STAR, type DigitRow, type DigitScene } from '@/lib/living/factors/digitTypes';
+
+/**
+ * The digit-test scene of the factor tree board (Living Maths): a divisibility rule worked
+ * visibly on a number's digits.
+ *
+ * Everything has its place from the start (digitLayout), so nothing on the board ever
+ * shifts: each animation is one journey to where a thing belongs.
+ *   - A number arrives as digit tiles. The digits a test looks at light up; for 11 the
+ *     tiles take their place colours (indigo for the 1st, 3rd, …; teal for the 2nd, 4th, …),
+ *     the same two colours the factor trees use for their two numbers.
+ *   - A row is built from copies of the tiles ("3 + 5 + 9 + 6 = 23") or of an earlier total
+ *     ("23 = 3 × 7 + 2"); a remainder shows in the retry colour.
+ *   - A number that passes gets a ring; one that doesn't fades back, with its rows.
+ *   - A missing digit: each try writes its sum and its times-table line side by side; the
+ *     digit that works flies up into the stars; the answer is ringed; the check is ticked.
+ * A camera keeps the move in view. Only transform and opacity are animated. With reduced
+ * motion, each move simply appears in place.
+ */
+
+/** How long one move takes. */
+export const MOVE_MS = 850;
+
+const PLACE_INK = ['var(--color-action)', 'var(--color-strong)'];
+const PLACE_TINT = ['color-mix(in srgb, var(--color-action) 10%, var(--color-card))', 'var(--color-strong-soft)'];
+
+interface Box { x: number; y: number; w: number; h: number }
+
+export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedMotion, size = 'tall' }: LivingBoardProps<DigitScene>) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const camRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const prevRef = useRef<DigitBoardState | null>(null);
+  const lastKeyRef = useRef<number | null>(null);
+  const [scale, setScale] = useState(1);
+  const [stageW, setStageW] = useState(DIGIT_W);
+
+  const lay = useMemo(() => digitLayout(scene), [scene]);
+  const state = useMemo(() => digitBoardAt(scene, cursor), [scene, cursor]);
+  /** The line each row is written on, and the digits tried that did not work. */
+  const rowLine = useMemo(() => {
+    const out = new Map<string, number>();
+    scene.lines.forEach((line, l) => line.frames.forEach((f) => (f.rows ?? []).forEach((id) => out.set(id, l))));
+    return out;
+  }, [scene]);
+  const missedDigits = useMemo(
+    () => new Set(scene.rows.filter((r) => r.kind === 'fact' && r.digit !== undefined && r.tokens.some((t) => t.id === 'r')).map((r) => r.digit)),
+    [scene],
+  );
+
+  // ── Fit the board's width to the screen ──────────────────────────────────
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const fit = () => {
+      const w = stage.clientWidth;
+      setStageW(w);
+      setScale(Math.min(1.3, Math.max(0.6, (w - 8) / DIGIT_W)));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, []);
+
+  // ── Moves ─────────────────────────────────────────────────────────────────
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const cam = camRef.current;
+    const overlay = overlayRef.current;
+    if (!stage || !cam || !overlay) return;
+
+    const boxOf = (el: Element): Box => {
+      // The scale is read off the camera itself, so a transform on a parent doesn't throw it out.
+      const o = cam.getBoundingClientRect();
+      const k = o.width / DIGIT_W || scale;
+      const r = el.getBoundingClientRect();
+      return { x: (r.left - o.left) / k, y: (r.top - o.top) / k, w: r.width / k, h: r.height / k };
+    };
+    const byKey = (k: string) => cam.querySelector<HTMLElement>(`[data-k="${k}"]`);
+    const prev = prevRef.current ?? (cursor.line === 0 && cursor.frame === 0 ? digitBoardAt(scene, { line: 0, frame: -1 }) : null);
+    const fresh = lastKeyRef.current !== cursorKey;
+    lastKeyRef.current = cursorKey;
+    const frame = scene.lines[cursor.line]?.frames[cursor.frame];
+    const forward = animate && fresh && prev !== null && !reducedMotion && frame !== undefined;
+    const move = MOVE_MS / 1000;
+    const tweens: gsap.core.Animation[] = [];
+    const track = <T extends gsap.core.Animation>(t: T) => { tweens.push(t); return t; };
+
+    // The camera keeps the move a little above the middle of the stage (board units).
+    const focus = focusY(scene, lay, cursor);
+    const stageH = stage.clientHeight / scale;
+    const target = Math.round(Math.max(Math.min(0, stageH - lay.height - 4), Math.min(0, stageH * 0.5 - focus)));
+    const from = Number(cam.dataset.camY ?? target);
+    cam.dataset.camY = String(target);
+    gsap.set(cam, { y: from });
+    if (forward && from !== target) track(gsap.to(cam, { y: target, duration: 0.6, ease: 'power2.inOut' }));
+    else gsap.set(cam, { y: target });
+
+    if (!forward) {
+      overlay.innerHTML = '';
+      prevRef.current = state;
+      return () => tweens.forEach((t) => t.kill());
+    }
+
+    const ghostOf = (el: HTMLElement): HTMLElement => {
+      const b = boxOf(el);
+      const g = el.cloneNode(true) as HTMLElement;
+      g.removeAttribute('data-k');
+      g.setAttribute('aria-hidden', 'true');
+      Object.assign(g.style, {
+        position: 'absolute', left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px',
+        margin: '0', visibility: 'visible', opacity: '1', transform: 'none', scale: '1',
+      } as CSSProperties);
+      overlay.appendChild(g);
+      return g;
+    };
+    const fly = (src: HTMLElement, to: Box, delay: number, fade: boolean) => {
+      const g = ghostOf(src);
+      const s = boxOf(g);
+      track(gsap.to(g, {
+        x: to.x + to.w / 2 - (s.x + s.w / 2), y: to.y + to.h / 2 - (s.y + s.h / 2),
+        opacity: fade ? 0.25 : 1, duration: move * 0.8, delay, ease: 'power2.inOut',
+        onComplete: () => g.remove(),
+      }));
+    };
+    const pop = (el: Element, delay: number) =>
+      track(gsap.fromTo(el, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: move * 0.5, delay, ease: 'back.out(2)' }));
+
+    // 1. A number arrives: its tiles pop in, left to right.
+    for (const id of frame.numbers ?? []) {
+      const n = scene.numbers.find((x) => x.id === id);
+      n?.digits.forEach((_, j) => {
+        const el = byKey(`d:${id}:${j}`);
+        if (el) pop(el, j * 0.06);
+      });
+    }
+
+    // 2. Rows, one after another: copies fly in from the tiles and earlier totals.
+    (frame.rows ?? []).forEach((rid, ri) => {
+      const r = scene.rows.find((x) => x.id === rid);
+      if (!r) return;
+      const base = ri * move * 0.9;
+      r.tokens.forEach((t) => {
+        const key = `r:${rid}:${t.id}`;
+        const el = byKey(key);
+        if (!el) return;
+        const sources = frame.from?.[key] ?? [];
+        const me = boxOf(el);
+        const els: HTMLElement[] = [];
+        for (const s of sources) {
+          if (s.startsWith('n:')) {
+            const n = scene.numbers.find((x) => x.id === s.slice(2));
+            n?.digits.forEach((_, j) => { const e = byKey(`d:${n.id}:${j}`); if (e) els.push(e); });
+          } else if (parseTileKey(s) || s.startsWith('r:')) {
+            const e = byKey(s);
+            if (e) els.push(e);
+          }
+        }
+        if (els.length === 0) {
+          track(gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: move * 0.5, delay: base + move * 0.45 }));
+          return;
+        }
+        els.forEach((e) => fly(e, me, base, true));
+        pop(el, base + move * 0.6);
+      });
+    });
+
+    // 3. The digit found flies up into the stars.
+    if (frame.fill) {
+      const fill = frame.fill;
+      const tryRow = scene.rows.find((x) => x.kind === 'try' && x.digit === fill.digit);
+      const src = tryRow ? byKey(`r:${tryRow.id}:g0`) : null;
+      scene.numbers.find((x) => x.id === fill.of)?.digits.forEach((c, j) => {
+        if (c !== STAR) return;
+        const el = byKey(`d:${fill.of}:${j}`);
+        if (!el) return;
+        if (src) fly(src, boxOf(el), j * 0.05, false);
+        track(gsap.fromTo(el, { scale: 1 }, { scale: 1.2, duration: 0.25, delay: move * 0.75, yoyo: true, repeat: 1 }));
+      });
+    }
+
+    // 4. A verdict that passes, the answer's ring, the check's tick.
+    if (frame.verdict?.pass) {
+      const ring = cam.querySelector<HTMLElement>(`[data-ring="${frame.verdict.of}"]`);
+      const delay = (frame.rows?.length ?? 0) * move * 0.9;
+      if (ring) track(gsap.fromTo(ring, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.6, delay, ease: 'power2.out' }));
+    }
+    if (frame.ringRow) {
+      const r = cam.querySelector<HTMLElement>(`[data-row-ring="${frame.ringRow}"]`);
+      if (r) track(gsap.fromTo(r, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.7, delay: move * 0.7, ease: 'power2.out' }));
+    }
+    if (frame.tick) {
+      const t = cam.querySelector<HTMLElement>(`[data-tick="${frame.tick}"]`);
+      if (t) pop(t, move * 1.1);
+    }
+
+    prevRef.current = state;
+    return () => tweens.forEach((t) => t.progress(1).kill());
+    // One run per move; the board state is derived from the cursor.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cursorKey, scale]);
+
+  // ── Drawing ───────────────────────────────────────────────────────────────
+  const lit = (k: string) => state.lifts.has(k);
+  const faded = (id: string) => state.verdicts.get(id) === false;
+  /** A digit tried that did not work fades once the next try begins. */
+  const spent = (r: DigitRow) =>
+    (r.kind === 'try' || r.kind === 'fact') && r.digit !== undefined && missedDigits.has(r.digit) && state.current > (rowLine.get(r.id) ?? Infinity);
+  const heightClass = size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]';
+  const label = scene.mode === 'which'
+    ? `Testing numbers with the rule for ${scene.divisor}`
+    : scene.mode === 'nudge'
+    ? `Finding the last digit of a product, to make ${scene.divisor} divide it`
+    : `Finding the hidden digit so that ${scene.divisor} divides the number`;
+
+  return (
+    <div ref={stageRef} className={`relative overflow-hidden ${heightClass}`} role="img" aria-label={label}>
+      <div
+        className="absolute top-0"
+        style={{ width: DIGIT_W, height: lay.height, left: Math.max(0, (stageW - DIGIT_W * scale) / 2), transform: `scale(${scale})`, transformOrigin: '0 0' }}
+      >
+        <div ref={camRef} className="relative font-display text-ink" style={{ width: DIGIT_W, height: lay.height }}>
+          {/* Numbers as digit tiles */}
+          {scene.numbers.map((n) => {
+            const shown = state.numbers.has(n.id);
+            const box = lay.boxes[n.id];
+            const placed = state.places.has(n.id);
+            const filled = state.filled.get(n.id);
+            const size = lay.tileSize[n.id];
+            return (
+              <div key={n.id} style={{ opacity: faded(n.id) ? 0.4 : 1, transition: 'opacity 600ms' }}>
+                {box && (
+                  <span
+                    data-ring={n.id}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute rounded-2xl"
+                    style={{
+                      left: box.x - 6, top: box.y - 6, width: box.w + 12, height: box.h + 12,
+                      border: '3px solid var(--color-success)', visibility: shown && state.verdicts.get(n.id) === true ? 'visible' : 'hidden',
+                    }}
+                  />
+                )}
+                {n.digits.map((c, j) => {
+                  const p = lay.tiles[`d:${n.id}:${j}`];
+                  if (!p) return null;
+                  const star = c === STAR;
+                  const on = lit(`d:${n.id}:${j}`);
+                  const ink = star ? (filled !== undefined ? 'var(--color-success)' : 'var(--color-ink-muted)') : placed ? PLACE_INK[j % 2] : 'var(--color-ink)';
+                  const bg = on ? 'var(--color-hint)' : star && filled !== undefined ? 'var(--color-success-soft)' : placed ? PLACE_TINT[j % 2] : 'var(--color-card)';
+                  const border = star && filled === undefined ? '2px dashed var(--color-ink-muted)' : `2px solid ${placed ? PLACE_INK[j % 2] : star ? 'var(--color-success)' : 'var(--color-line)'}`;
+                  return (
+                    <div
+                      key={j}
+                      data-k={`d:${n.id}:${j}`}
+                      className="absolute flex items-center justify-center rounded-lg font-extrabold tabular-nums"
+                      style={{
+                        left: p.x - size / 2, top: p.y - size / 2, width: size, height: size, fontSize: size > 32 ? 21 : 18,
+                        color: ink, background: bg, border, visibility: shown ? 'visible' : 'hidden',
+                        scale: on ? '1.1' : undefined, transition: 'background-color 300ms, color 300ms, border-color 300ms, scale 300ms',
+                      }}
+                    >
+                      {star ? (filled !== undefined ? filled : STAR) : c}
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
+
+          {lay.times && (
+            <div
+              aria-hidden="true"
+              className="absolute -translate-x-1/2 -translate-y-1/2 text-[22px] font-extrabold text-ink-muted"
+              style={{ left: lay.times.x, top: lay.times.y, visibility: scene.numbers.every((n) => state.numbers.has(n.id)) ? 'visible' : 'hidden' }}
+            >
+              ×
+            </div>
+          )}
+
+          {/* Written rows */}
+          {scene.rows.map((r) => {
+            const spot = lay.rows[r.id];
+            if (!spot) return null;
+            const shown = state.rows.has(r.id);
+            return (
+              <div
+                key={r.id}
+                className="absolute flex items-center"
+                style={{
+                  top: spot.y - ROW_H / 2, height: ROW_H, left: spot.x,
+                  transform: spot.align === 'center' ? 'translateX(-50%)' : undefined,
+                  opacity: faded(r.of) ? 0.4 : spent(r) ? 0.5 : 1, transition: 'opacity 600ms',
+                }}
+              >
+                <div className="relative flex items-center gap-[0.28em] whitespace-nowrap text-[18px] font-bold tabular-nums">
+                  {r.tokens.map((t) => (
+                    <span
+                      key={t.id}
+                      data-k={`r:${r.id}:${t.id}`}
+                      className={`inline-block ${t.role === 'label' ? 'text-[16px] font-extrabold' : ''}`}
+                      style={{ visibility: shown ? 'visible' : 'hidden', color: tokenInk(r, t.id, t.text), scale: lit(`r:${r.id}:${t.id}`) ? '1.15' : undefined, transition: 'scale 300ms' }}
+                    >
+                      {t.text}
+                    </span>
+                  ))}
+                  {r.kind === 'result' && (
+                    <span
+                      data-row-ring={r.id}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-x-4 -inset-y-1.5 rounded-[50%]"
+                      style={{ border: '3px solid var(--color-success)', visibility: state.ringRows.has(r.id) ? 'visible' : 'hidden' }}
+                    />
+                  )}
+                  {r.kind === 'check' && (
+                    <span
+                      data-tick={r.id}
+                      aria-hidden="true"
+                      className="absolute -right-7 font-extrabold"
+                      style={{ color: 'var(--color-success)', visibility: state.ticks.has(r.id) ? 'visible' : 'hidden' }}
+                    >
+                      ✓
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+
+          <div ref={overlayRef} className="pointer-events-none absolute inset-0" aria-hidden="true" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** The colour of a row token: place colours for 11, the retry colour for a remainder or "odd". */
+function tokenInk(r: DigitRow, id: string, text: string): string | undefined {
+  if (r.kind === 'alt' && r.part !== undefined) return PLACE_INK[r.part];
+  if ((r.kind === 'fact' || r.kind === 'last') && (id === 'r' || id === 'pl')) return 'var(--color-retry)';
+  if (r.kind === 'end' && id === 'k') return text === 'even' ? 'var(--color-success)' : 'var(--color-retry)';
+  if (r.kind === 'end' && id === 'w') return 'var(--color-ink-muted)';
+  if (r.kind === 'try' && id.startsWith('g')) return 'var(--color-action)';
+  if ((r.kind === 'result' && id === 'v') || (r.kind === 'check' && id === 'Q')) return 'var(--color-success)';
+  if (r.kind === 'result' && id === 'w') return 'var(--color-ink-muted)';
+  if ((r.kind === 'count' || r.kind === 'adj') && id === 'k') return 'var(--color-action)';
+  return undefined;
+}
+
+/** Where the camera looks for a move: the rows it writes, the number it shows, the stars it fills. */
+function focusY(scene: DigitScene, lay: DigitLayout, cursor: { line: number; frame: number }): number {
+  const frame = scene.lines[cursor.line]?.frames[cursor.frame];
+  const ys = (frame?.rows ?? []).map((id) => lay.rows[id]?.y).filter((y): y is number => y !== undefined);
+  if (ys.length > 0) return Math.max(...ys);
+  const shown = frame?.numbers?.[0] ?? frame?.fill?.of;
+  if (shown) {
+    const box = lay.boxes[shown];
+    if (box) return box.y + box.h / 2 + (scene.mode === 'which' ? 24 : 40);
+  }
+  const line = scene.lines[cursor.line];
+  const box = line?.of ? lay.boxes[line.of] : undefined;
+  return box ? box.y + box.h / 2 : 0;
+}

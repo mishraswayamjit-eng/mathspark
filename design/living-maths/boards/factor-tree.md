@@ -458,3 +458,53 @@ digit puzzles keep their ordinary lessons.
    worth building the aligned-rows layout in v2, or leave them?
 5. **The textbook ladder and digit tests:** do you want the common-division ladder as a second method (it fits the
    existing flow board), and a small digit-test scene for the about 15 divisibility questions? Neither is in v1.
+
+---
+
+## Second pass: divisibility (built, 27 Dec 2026)
+
+Answers open question 5 for the digit test (the ladder is still not built). The factor tree board now draws a
+second kind of scene, the **digit test** (`goal: 'digits'`, files `src/lib/living/factors/digit*.ts` and
+`src/components/living/factors/DigitBoard.tsx`). Trees are tried first; if they don't fit, the digit test is
+tried. Same visual language as the trees: numbers as tiles, every written number flies in from where it came from,
+indigo and teal as the two colours, success ring for the answer, a ticked check at the end.
+
+**Coverage: 13 of 59** `gr5_divisibility` questions with a lesson (HCF/LCM unchanged at 223 of 263).
+
+| Shape | Questions | What plays |
+|---|---|---|
+| Which number is divisible by D (D = 3, 4, 6, 8, 9, 11, 12, 18) | 8 | Each number's tiles, then its rule worked on them, stopping at the first test it doesn't pass |
+| Missing digit by digit sum (3, 9), smallest or largest | 2 | Digits we can see added; digits tried in order until the sum lands in the times table |
+| Least number to add or take away for 5 or 10 (`527 × 308 + ?`) | 3 | Last digits multiplied, count to the nearest 0 or 5, check with the whole product |
+
+Rules as tests: even (last digit), 4 (last two digits divided, or "odd" as a shortcut), 8 (last three, or
+odd), 3 and 9 (digit sum, then "23 = 3 × 7 + 2"), 11 (two totals of every other digit in the place colours,
+then "10 − 10 = 0"), 6 and 18 (even, then the digit sum), 12 (the test for 4, then the digit sum).
+
+**Truth (`digitChecks.ts`, written apart from the generator):** every digit is the number's digit in that
+place, copied from its tile; the tests are the rule for the divisor, in order; every sum, remainder and
+difference is right; each verdict follows from its rows and agrees with exact division; exactly one number
+passes and it is the keyed answer; tried digits run from the right end in order, each verdict right by exact
+division, and the one found is the smallest or largest of all ten digits that work; a nudge's count reaches the
+nearest ending and adding (or taking away) it makes the whole product divide while nothing smaller does; the
+scene ends on a ticked `N ÷ D = Q`.
+
+**Key frames (in words):**
+1. *Which number does 12 divide?* Four rows of tiles down the left. `3596`: the 9 and 6 light up and fly into
+   `96 = 4 × 24`; then every digit flies into `3 + 5 + 9 + 6 = 23`; the 23 drops into `23 = 3 × 7 + 2`, the
+   `+ 2` in the retry colour, and 3596 fades back. `1452` passes both and gets a green ring; the check
+   `1452 ÷ 12 = 121 ✓` is written right under it, so the end shows the ringed number and its division together.
+2. *7✻✻5 by 9, smallest digit.* Dashed star tiles. `7 + 5 = 12`, then one line per try, sum on the left and
+   times table on the right: `12 + 0 + 0 = 12 | 12 = 9 × 1 + 3` (fades as the next try starts) … `12 + 3 + 3 = 18
+   | 18 = 9 × 2`. The 3 flies up into both stars (green), `✻ = 3` is ringed, `7335 ÷ 9 = 815 ✓`.
+3. *527 × 308 + ?, by 5.* `527 × 308` as tiles; the 7 and 8 light up into `7 × 8 = 56`; the 6 drops into
+   `6 + 4 = 10`; `add 4` ringed; then `527 × 308 = 162316`, `162316 + 4 = 162320`, `162320 ÷ 5 = 32464 ✓`.
+
+Turns (at most two): a digit-sum prediction on the first sum, and "Is 18 in the 9 times table?" (or "Do the two
+totals pass the test for 11?") on the number that passes; for a missing digit, "Which digit do we try first?";
+for a nudge, "What must we add to 6 to reach an ending of 0 or 5?". None of them has a board miss-play yet.
+
+**Refused, on purpose:** 11 with stars (56✻8, ✻5✻0: a "solve for the digit" scene, not a try-in-order one),
+two-rule counting (4P27Q, 4P8, 3P46Q), "all of these" keys, the rule for 7, the remainder trick (555 + ? by 12),
+multiples in a range and the three-number LCM stories (the tree needs an LCM line the lessons don't write), and
+everything about primes and counting factors. Squares stay deferred.

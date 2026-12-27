@@ -6,6 +6,8 @@ import type { LivingBoardProps } from '../boardViews';
 import { factorBoardAt, type FactorBoardState } from '@/lib/living/factors/state';
 import { BOARD_W, factorLayout, middleSlots, type Ellipse, type Pt } from '@/lib/living/factors/layout';
 import { lineSource, type FactorAsk, type FactorMiss, type FactorScene, type Region, type Side } from '@/lib/living/factors/types';
+import { isDigitScene, type FactorBoardScene } from '@/lib/living/factors/digitTypes';
+import DigitBoard from './DigitBoard';
 
 /**
  * The factor tree and Venn board (Living Maths).
@@ -46,7 +48,14 @@ function regionInk(region: Region): string {
   return region === 'left' ? INK[0] : region === 'right' ? INK[1] : 'var(--color-ink)';
 }
 
-export default function FactorBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, size = 'tall' }: LivingBoardProps<FactorScene>) {
+/** The factor tree board draws two kinds of scene: trees and a Venn (HCF, LCM), or a digit test. */
+export default function FactorBoard(props: LivingBoardProps<FactorBoardScene>) {
+  const { scene } = props;
+  if (isDigitScene(scene)) return <DigitBoard {...props} scene={scene} />;
+  return <TreeBoard {...props} scene={scene} />;
+}
+
+function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, size = 'tall' }: LivingBoardProps<FactorScene>) {
   const uid = useId().replace(/:/g, '');
   const stageRef = useRef<HTMLDivElement>(null);
   const camRef = useRef<HTMLDivElement>(null);
