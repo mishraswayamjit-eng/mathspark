@@ -73,6 +73,7 @@ export const BOARD_VIEWS: Readonly<Record<string, ComponentType<LivingBoardProps
   fractions: boardView(dynamic(() => import('./fractions/FractionsBoard'), { ssr: false })),
   factors: boardView(dynamic(() => import('./factors/FactorBoard'), { ssr: false })),
   place: boardView(dynamic(() => import('./place/PlaceBoard'), { ssr: false })),
+  expr: boardView(dynamic(() => import('./expr/ExprBoard'), { ssr: false })),
 };
 
 /** The component for a scene's board, or null when this build does not know the board. */

@@ -1,0 +1,421 @@
+/**
+ * The expressions board's truth rules. Returns a list of problems; an empty list
+ * means the scene may be shown. The unit tests run it over every scene the board
+ * makes from the bank, and the registry runs it again before a child sees one.
+ *
+ * It reads the tokens on its own (a precedence parser, ./tokens.ts `evaluate`) and
+ * compares each line with the one above; it does not reuse the generator's ladder.
+ *
+ *   1. each line is written exactly as its tokens;
+ *   2. every solving line is worth exactly the scene's value, and so is the start
+ *      line (with the given values put in for any letters);
+ *   3. each solving line does exactly one job: one "number sign number" of the line
+ *      above replaced by its exact result, and nothing else changes, except that a
+ *      bracket holding only that job goes too;
+ *   4. the job is the one the order allows: inside an innermost bracket (or the whole
+ *      line, when there are no brackets), × and ÷ before + and −, leftmost first;
+ *   5. every working note is worth exactly the token it becomes; every move points at
+ *      something that is really there;
+ *   6. every token of a line is shown exactly once, and nothing lights up before it is shown;
+ *   7. the last solving line is one number, the scene's value, and it is ringed;
+ *   8. every result is a decimal with at most three places; a result is negative only
+ *      when the question has negative numbers, and never inside a bracket;
+ *   9. nothing said uses words a child must never hear from us;
+ *  10. a turn has exactly one choice that works, and each trap's line is worth
+ *      something other than the scene's value;
+ *  11. the check undoes the last step and ends, ticked, on the number the last step started from;
+ *  12. phone budget: lines of at most 38 characters, at most 8 jobs, at most 8 tokens
+ *      built at once.
+ */
+
+import * as R from '../build/rational';
+import type { Q } from '../build/rational';
+import { earlierSource } from '../flow';
+import { exprBoardAt, exprCursors } from './state';
+import type { ExprLine, ExprScene, ExprToken } from './types';
+import { UNDO, apply, coefValue, evaluate, evaluateText, isMulDiv, lineText, numText, numValue } from './tokens';
+import { MAX_JOBS, MAX_LINE_CHARS } from './build';
+
+const FORBIDDEN = /\b(wrong|incorrect|failed|error)\b/i;
+
+export function exprProblems(scene: ExprScene): string[] {
+  const problems: string[] = [];
+  const bad = (msg: string) => problems.push(msg);
+  try {
+    check(scene, bad);
+  } catch (e) {
+    bad('could not be checked: ' + (e instanceof Error ? e.message : String(e)));
+  }
+  return problems;
+}
+
+function parseValue(s: string): Q {
+  const m = /^(−?)(\d+)\/(\d+)$/.exec(s);
+  if (m) return R.q((m[1] ? -1 : 1) * Number(m[2]), Number(m[3]));
+  return numValue(s);
+}
+
+function check(scene: ExprScene, bad: (msg: string) => void): void {
+  if (scene.board !== 'expr') bad('not an expressions scene');
+  if (scene.check !== 'undo' && scene.check !== 'testNumber') bad('unknown check');
+  if (scene.lines.length < 3) { bad('too few lines'); return; }
+  const terms = scene.check === 'testNumber';
+  const given = new Map<string, Q>((scene.given ?? []).map((g) => [g.letter, R.parseDecimal(g.value)]));
+  const kinds = scene.lines.map((l) => l.kind ?? 'solve');
+
+  // Order of lines: start, then (subst or regroup), then solving lines, then the check lines.
+  if (kinds[0] !== 'start') bad('the first line is not the start');
+  const firstSolve = kinds.indexOf('solve');
+  const hasSubst = kinds[1] === 'subst';
+  const hasRegroup = kinds[1] === 'regroup';
+  if (hasRegroup && !terms) bad('a regroup line outside like terms');
+  if (hasSubst && terms) bad('values put in for like terms');
+  if (firstSolve !== (hasSubst || hasRegroup ? 2 : 1)) bad('solving does not start right after the start');
+  const checkAt = kinds.indexOf('check');
+  const checkLines = terms ? 4 : 2;
+  if (checkAt < 0 || checkAt !== scene.lines.length - checkLines || kinds.slice(checkAt).some((k) => k !== 'check')) bad(`the check is not the last ${checkLines} lines`);
+  for (let i = firstSolve; i < checkAt; i++) if (kinds[i] !== 'solve') bad(`line ${i}: not a solving line among the solving lines`);
+  if (hasSubst !== (given.size > 0)) bad('given values and the substitution line do not agree');
+  const answer = checkAt - 1;
+  const jobs = answer - firstSolve + 1;
+  if (firstSolve < 0 || jobs < 1) { bad('no solving lines'); return; }
+  if (jobs > MAX_JOBS) bad('more than eight jobs');
+
+  // What every line is worth: a number, or (like terms) the same in the letter at 0, 1 and 2.
+  const letter = terms ? scene.test?.letter ?? '' : '';
+  const points = terms ? [R.q(0), R.q(1), R.q(2)] : [];
+  const worth = (tokens: ExprToken[]): Q[] => (terms ? points.map((x) => evaluate(tokens, new Map([[letter, x]]))) : [evaluate(tokens, given)]);
+  const same = (a: Q[], b: Q[]) => a.length === b.length && a.every((v, i) => R.eq(v, b[i]));
+  const startWorth = worth(scene.lines[0].tokens);
+  const value = terms ? R.ZERO : parseValue(scene.value);
+  if (!terms && !R.eq(startWorth[0], value)) bad('the start line is not worth the scene\'s value');
+
+  scene.lines.forEach((line, l) => {
+    const where = `line ${l} (${line.text})`;
+    if (lineText(line.tokens) !== line.text) bad(`${where}: text does not match its tokens`);
+    if (line.text.length > MAX_LINE_CHARS) bad(`${where}: too long for the phone`);
+    const ids = line.tokens.map((t) => t.id);
+    if (new Set(ids).size !== ids.length) bad(`${where}: a token id is used twice`);
+    // Numbers are written the board's way: negative only as "−n" first, "(−n)" anywhere.
+    line.tokens.forEach((t, i) => {
+      if (t.kind !== 'num') return;
+      const v = numValue(t.text);
+      if (R.sign(v) < 0) {
+        if (!scene.negatives) bad(`${where}: a negative number in a question without them`);
+        const inBrackets = '(−' + R.decimalText(v, 6) + ')';
+        if (t.text !== inBrackets && !(i === 0 && t.text === '−' + R.decimalText(v, 6))) bad(`${where}: ${t.text} is not written the board's way`);
+      }
+    });
+    if (line.kind === 'check') return;
+    if (terms && line.tokens.some((t) => t.kind === 'var' && t.letter !== letter)) bad(`${where}: a letter other than ${letter}`);
+    if (!terms && l >= firstSolve && line.tokens.some((t) => t.kind === 'var')) bad(`${where}: a letter left in the working`);
+    if (!same(worth(line.tokens), startWorth)) bad(`${where}: not worth the same as the start line`);
+    if (line.kind === 'subst') checkSubst(scene.lines[l - 1], line, given, bad);
+    else if (line.kind === 'regroup') checkRegroup(scene.lines[l - 1], line, bad, where);
+    else if (line.kind !== 'start') {
+      if (terms) checkTermsJob(scene.lines[l - 1], line, bad, where);
+      else checkJob(scene, scene.lines[l - 1], line, bad, where);
+    }
+  });
+  if (terms && scene.lines[0].tokens.some((t) => t.kind === 'open' || (t.kind === 'op' && isMulDiv(t.op)))) bad('like terms with brackets, times or divide');
+
+  // 7. The answer line.
+  const ans = scene.lines[answer];
+  if (terms) {
+    const [v, o, n] = ans.tokens;
+    const simplest = (ans.tokens.length === 1 && v?.kind === 'var') || (ans.tokens.length === 3 && v?.kind === 'var' && o?.kind === 'op' && n?.kind === 'num');
+    if (!simplest) bad('the answer is not one letter term and one number');
+    if (ans.text !== scene.value) bad('the answer line is not the scene\'s value');
+    checkTest(scene, answer, checkAt, bad);
+  } else {
+    if (ans.tokens.length !== 1 || ans.tokens[0].kind !== 'num') bad('the last solving line is not one number');
+    else if (!R.eq(numValue(ans.tokens[0].text), value)) bad('the last solving line is not the scene\'s value');
+    checkUndo(scene, answer, checkAt, value, bad);
+  }
+
+  // 5, 6, 9, 10, 12: the moves.
+  const noteIds = new Set<string>();
+  scene.lines.forEach((line, l) => checkFrames(scene, line, l, noteIds, value, bad));
+
+  const cursors = exprCursors(scene);
+  for (const c of cursors) exprBoardAt(scene, c);
+  const end = exprBoardAt(scene, cursors[cursors.length - 1]);
+  if (!end.rings.has(answer)) bad('the answer is not ringed');
+  if (!end.ticks.has(scene.lines.length - 1)) bad('the check is not ticked');
+  for (const { note } of Array.from(end.notes.values())) if (note.place === 'slot') bad(`working note ${note.id} is never used`);
+  const asks = scene.lines.flatMap((l) => l.frames).filter((f) => f.ask).length;
+  if (asks > 2) bad('more than two turns');
+}
+
+/** 11 (undo): "answer, undo sign, the last step's number", landing on the number the last step started from. */
+function checkUndo(scene: ExprScene, answer: number, checkAt: number, value: Q, bad: (msg: string) => void): void {
+  const above = scene.lines[answer - 1];
+  const c1 = scene.lines[checkAt];
+  const c2 = scene.lines[checkAt + 1];
+  const opT = above.tokens.find((t) => t.kind === 'op');
+  if (above.tokens.filter((t) => t.kind === 'op').length !== 1 || !opT || opT.kind !== 'op') {
+    bad('the line before the answer is not one job');
+    return;
+  }
+  const nums = above.tokens.filter((t): t is Extract<ExprToken, { kind: 'num' }> => t.kind === 'num');
+  const [ct, co, cb] = c1.tokens;
+  if (c1.tokens.length !== 3 || ct.kind !== 'num' || co.kind !== 'op' || cb.kind !== 'num') {
+    bad('the check line is not "answer, sign, number"');
+    return;
+  }
+  if (!R.eq(numValue(ct.text), value)) bad('the check does not start from the answer');
+  if (co.op !== UNDO[opT.op]) bad('the check does not undo the last step');
+  if (nums.length !== 2 || !R.eq(numValue(cb.text), numValue(nums[1].text))) bad('the check does not undo with the last step\'s number');
+  if (c2.tokens.length !== 1 || c2.tokens[0].kind !== 'num') {
+    bad('the check does not end on one number');
+    return;
+  }
+  const landed = numValue(c2.tokens[0].text);
+  if (nums.length === 2 && !R.eq(landed, numValue(nums[0].text))) bad('the check does not land on where we were');
+  if (!R.eq(apply(numValue(ct.text), co.op, numValue(cb.text)), landed)) bad('the check\'s working is not worth where it lands');
+}
+
+/** The tokens with the test value put in for the letter: "6x" → "6 × 2", "x" → "2". */
+function withTest(tokens: ExprToken[], letter: string, value: string): string {
+  return lineText(tokens.flatMap((t): ExprToken[] => {
+    if (t.kind !== 'var') return [t];
+    if (t.letter !== letter) return [t];
+    return t.coef === '' ? [{ kind: 'num', id: '', text: value }] : [{ kind: 'num', id: '', text: t.coef }, { kind: 'op', id: '', op: '×' }, { kind: 'num', id: '', text: value }];
+  }));
+}
+
+/** 11 (testNumber): the start line and the answer with the test value put in come to the same number. */
+function checkTest(scene: ExprScene, answer: number, checkAt: number, bad: (msg: string) => void): void {
+  const test = scene.test;
+  if (!test || !/^\d+$/.test(test.value)) { bad('no test value'); return; }
+  const [c1, c2, c3, c4] = scene.lines.slice(checkAt);
+  if (c1.text !== withTest(scene.lines[0].tokens, test.letter, test.value)) bad('the first check line is not the start with the test value put in');
+  if (c3.text !== withTest(scene.lines[answer].tokens, test.letter, test.value)) bad('the third check line is not the answer with the test value put in');
+  for (const [line, from] of [[c2, c1], [c4, c3]] as const) {
+    if (line.tokens.length !== 1 || line.tokens[0].kind !== 'num') { bad('a check result is not one number'); continue; }
+    if (!R.eq(numValue(line.tokens[0].text), evaluate(from.tokens))) bad('a check result is not what its line comes to');
+  }
+  if (c2.text !== c4.text) bad('the two check results do not match');
+}
+
+/** The regroup line: the same signed terms, letter terms first, first term unchanged. */
+function checkRegroup(above: ExprLine, line: ExprLine, bad: (msg: string) => void, where: string): void {
+  const signed = (tokens: ExprToken[]) => tokens.map((t, i) => (i % 2 === 0 ? (i === 0 ? '+' : lineText([tokens[i - 1]])) + lineText([t]) + '#' + t.id : '')).filter(Boolean);
+  const a = signed(above.tokens);
+  const b = signed(line.tokens);
+  if ([...a].sort().join(' ') !== [...b].sort().join(' ')) bad(`${where}: the terms or their signs changed`);
+  if (above.tokens[0]?.id !== line.tokens[0]?.id) bad(`${where}: the first term moved`);
+  const order = line.tokens.filter((t) => t.kind === 'var' || t.kind === 'num').map((t) => t.kind);
+  if (order.lastIndexOf('var') > order.indexOf('num') && order.includes('num')) bad(`${where}: the letter terms are not together in front`);
+  if (above.tokens.map((t) => t.id).sort().join(' ') !== line.tokens.map((t) => t.id).sort().join(' ')) bad(`${where}: parts appeared or went`);
+}
+
+/** Like terms: one pair of letter terms added, or (once they are all added) one sum of plain numbers. */
+function checkTermsJob(above: ExprLine, line: ExprLine, bad: (msg: string) => void, where: string): void {
+  const A = above.tokens;
+  const B = line.tokens;
+  const aIds = new Set(A.map((t) => t.id));
+  const made = B.filter((t) => !aIds.has(t.id));
+  if (made.length !== 1) { bad(`${where}: not exactly one new part`); return; }
+  const r = made[0];
+  const at = B.indexOf(r);
+  const expect = [...A.slice(0, at).map((t) => t.id), r.id, ...A.slice(at + 3).map((t) => t.id)];
+  if (expect.join(' ') !== B.map((t) => t.id).join(' ')) { bad(`${where}: more than one job, or parts moved`); return; }
+  const [x, o, y] = A.slice(at, at + 3);
+  if (!x || !o || !y || o.kind !== 'op') { bad(`${where}: no job`); return; }
+  const varPairs = A.some((t, i) => t.kind === 'var' && A[i + 2]?.kind === 'var');
+  if (x.kind === 'var' && y.kind === 'var') {
+    if (r.kind !== 'var' || r.letter !== x.letter || y.letter !== x.letter) bad(`${where}: not like terms`);
+    else if (o.op !== '+' || !R.eq(coefValue(r.coef), R.add(coefValue(x.coef), coefValue(y.coef)))) bad(`${where}: ${lineText([x, o, y])} is not ${lineText([r])}`);
+    if (A.findIndex((t, i) => t.kind === 'var' && A[i + 2]?.kind === 'var') !== at) bad(`${where}: not the leftmost pair`);
+  } else if (x.kind === 'num' && y.kind === 'num') {
+    if (varPairs) bad(`${where}: plain numbers added while like terms wait`);
+    if (A[at - 1]?.kind !== 'op' || (A[at - 1] as { op: string }).op !== '+') bad(`${where}: the plain numbers do not start with a plus`);
+    if (A.findIndex((t) => t.kind === 'num') !== at) bad(`${where}: not the leftmost plain numbers`);
+    const v = apply(numValue(x.text), o.op, numValue(y.text));
+    if (r.kind !== 'num' || !R.eq(numValue(r.text), v)) bad(`${where}: ${lineText([x, o, y])} is not ${lineText([r])}`);
+    if (R.sign(v) <= 0) bad(`${where}: plain numbers that come to nothing or less`);
+    if (R.decimalText(v, 3) === null) bad(`${where}: a result that is not a short decimal`);
+  } else {
+    bad(`${where}: a letter term and a plain number joined`);
+  }
+}
+
+/** The substitution line: every letter term becomes "coef × value" (or the value); all else comes down. */
+function checkSubst(start: ExprLine, subst: ExprLine, given: Map<string, Q>, bad: (msg: string) => void): void {
+  const want: string[] = [];
+  for (const t of start.tokens) {
+    if (t.kind !== 'var') { want.push(t.id + '|' + lineText([t])); continue; }
+    const v = given.get(t.letter);
+    if (!v) { bad(`no value for ${t.letter}`); return; }
+    const vt = numText(v, false) ?? '?';
+    if (t.coef === '') want.push('*|' + vt);
+    else want.push('*|' + t.coef, '*|×', '*|' + vt);
+  }
+  const got = subst.tokens.map((t) => (start.tokens.some((s) => s.id === t.id) ? t.id : '*') + '|' + lineText([t]));
+  if (want.join(' ') !== got.join(' ')) bad('the substitution line is not the start with the values put in');
+}
+
+/** Rules 3, 4 and 8: one job, the one the order allows, with a clean result. */
+function checkJob(scene: ExprScene, above: ExprLine, line: ExprLine, bad: (msg: string) => void, where: string): void {
+  const A = above.tokens;
+  const B = line.tokens;
+  const aIds = new Set(A.map((t) => t.id));
+  const bIds = new Set(B.map((t) => t.id));
+  const made = B.filter((t) => !aIds.has(t.id));
+  const gone = A.map((t, i) => ({ t, i })).filter(({ t }) => !bIds.has(t.id));
+  if (made.length !== 1 || made[0].kind !== 'num') { bad(`${where}: not exactly one new number`); return; }
+  const r = made[0];
+  // The job: three tokens in a row on the line above, number sign number, that are gone.
+  const k = gone.findIndex(({ t, i }) => t.kind === 'num' && A[i + 1]?.kind === 'op' && A[i + 2]?.kind === 'num' && !bIds.has(A[i + 1].id) && !bIds.has(A[i + 2].id));
+  if (k < 0) { bad(`${where}: no "number sign number" was done`); return; }
+  const at = gone[k].i;
+  const [x, o, y] = [A[at], A[at + 1], A[at + 2]];
+  if (x.kind !== 'num' || o.kind !== 'op' || y.kind !== 'num') return;
+  const extra = gone.filter(({ i }) => i < at || i > at + 2);
+  const fills = A[at - 1]?.kind === 'open' && A[at + 3]?.kind === 'close';
+  if (extra.length > 0) {
+    if (!(fills && extra.length === 2 && extra[0].i === at - 1 && extra[1].i === at + 3)) bad(`${where}: more than one job on this line`);
+  } else if (fills) {
+    bad(`${where}: a bracket holding one number is kept`);
+  }
+  // Everything else is the same, in the same order, with the result where the job was.
+  const removed = new Set(gone.map(({ t }) => t.id));
+  const expect = A.flatMap((t, i) => (i === at ? [r.id] : removed.has(t.id) ? [] : [t.id]));
+  if (expect.join(' ') !== B.map((t) => t.id).join(' ')) bad(`${where}: other parts moved or changed`);
+  for (const t of B) {
+    const old = A.find((s) => s.id === t.id);
+    if (old && lineText([old]) !== lineText([t])) bad(`${where}: ${t.id} changed on its way down`);
+  }
+
+  // The result, exactly.
+  const v = apply(numValue(x.text), o.op, numValue(y.text));
+  if (!R.eq(numValue(r.text), v)) bad(`${where}: ${x.text} ${o.op} ${y.text} is not ${r.text}`);
+  if (R.decimalText(v, 3) === null) bad(`${where}: a result that is not a short decimal`);
+
+  // The order: an innermost group, × ÷ before + −, leftmost of its rank.
+  let open = -1;
+  let close = A.length;
+  for (let i = at - 1; i >= 0; i--) {
+    if (A[i].kind === 'close') { bad(`${where}: the job's group is not innermost`); return; }
+    if (A[i].kind === 'open') { open = i; break; }
+  }
+  for (let i = at + 3; i < A.length; i++) {
+    if (A[i].kind === 'open') { bad(`${where}: there is a bracket inside the job's group`); return; }
+    if (A[i].kind === 'close') { close = i; break; }
+  }
+  if (open < 0 && A.some((t) => t.kind === 'open')) bad(`${where}: a job outside the brackets while brackets remain`);
+  for (let i = open + 1; i < close; i++) if (A[i].kind === 'open' || A[i].kind === 'close') bad(`${where}: the job's group is not innermost`);
+  const ops = A.slice(open + 1, close).filter((t): t is Extract<ExprToken, { kind: 'op' }> => t.kind === 'op');
+  const rank = isMulDiv(o.op);
+  if (!rank && ops.some((t) => isMulDiv(t.op))) bad(`${where}: plus or minus done while times or divide wait`);
+  const firstOfRank = ops.find((t) => isMulDiv(t.op) === rank);
+  if (firstOfRank && firstOfRank.id !== o.id) bad(`${where}: not the leftmost job of its kind`);
+
+  if (R.sign(v) < 0) {
+    if (!scene.negatives) bad(`${where}: a negative result in a question without negative numbers`);
+    if (open >= 0) bad(`${where}: a negative result inside a bracket`);
+  }
+}
+
+function checkFrames(scene: ExprScene, line: ExprLine, l: number, noteIds: Set<string>, value: Q, bad: (msg: string) => void): void {
+  const where = `line ${l} (${line.text})`;
+  const ids = line.tokens.map((t) => t.id);
+  const above = l > 0 ? new Set(scene.lines[l - 1].tokens.map((t) => t.id)) : new Set<string>();
+  const sourceOk = (s: string): boolean => {
+    if (s.startsWith('note:')) return noteIds.has(s.slice(5));
+    const earlier = earlierSource(s);
+    if (earlier) return earlier.line < l && scene.lines[earlier.line].tokens.some((t) => t.id === earlier.id);
+    return above.has(s);
+  };
+  const sourceText = (s: string): string | null => {
+    const earlier = earlierSource(s);
+    const t = earlier ? scene.lines[earlier.line]?.tokens.find((x) => x.id === earlier.id) : scene.lines[l - 1]?.tokens.find((x) => x.id === s);
+    return t ? lineText([t]) : null;
+  };
+  const shown: string[] = [];
+  for (const frame of line.frames) {
+    if (FORBIDDEN.test(frame.say)) bad(`${where}: a forbidden word in "${frame.say}"`);
+    if (!frame.say.trim()) bad(`${where}: a frame with nothing said`);
+    let built = 0;
+    for (const note of frame.notes ?? []) {
+      if (noteIds.has(note.id)) bad(`${where}: note id ${note.id} used twice`);
+      noteIds.add(note.id);
+      if (note.place !== 'slot') bad(`${where}: note ${note.id} is not a working note`);
+      if (!ids.includes(note.at)) bad(`${where}: note ${note.id} is not over a token of this line`);
+      for (const s of note.from ?? []) if (!sourceOk(s)) bad(`${where}: note ${note.id} comes from nothing (${s})`);
+      const target = line.tokens.find((t) => t.id === note.at);
+      if (target && target.kind === 'var') {
+        // Like terms: the note and the term are the same at several values of the letter.
+        for (const x of [R.q(0), R.q(1), R.q(2)]) {
+          const m = new Map([[target.letter, x]]);
+          if (!R.eq(evaluateText(note.text, m), R.mul(coefValue(target.coef), x))) bad(`${where}: note "${note.text}" is not ${lineText([target])}`);
+        }
+        built++;
+        continue;
+      }
+      if (!target || target.kind !== 'num') { bad(`${where}: note ${note.id} does not become a number`); continue; }
+      if (!R.eq(evaluateText(note.text), numValue(target.text))) bad(`${where}: note "${note.text}" is not ${target.text}`);
+      built++;
+    }
+    for (const id of frame.show ?? []) {
+      if (!ids.includes(id)) bad(`${where}: shows ${id}, which is not on this line`);
+      if (shown.includes(id)) bad(`${where}: shows ${id} twice`);
+      shown.push(id);
+      const sources = frame.from?.[id];
+      if (!sources && l > 0 && !above.has(id)) bad(`${where}: ${id} has no source and is not on the line above`);
+      if (sources && sources.length === 0) bad(`${where}: ${id} is written from nothing`);
+      for (const s of sources ?? []) if (!sourceOk(s)) bad(`${where}: ${id} comes from nothing (${s})`);
+      // A plain copy (one source, written the same) glides like a part coming straight down;
+      // anything made from a note, from several parts or written differently is built.
+      if (sources && (sources.length > 1 || sources.some((src) => src.startsWith('note:') || sourceText(src) !== lineText([line.tokens.find((t) => t.id === id) as ExprToken])))) built++;
+    }
+    if (built > 8) bad(`${where}: more than eight things built at once`);
+    for (const s of frame.strike ?? []) {
+      if (s.startsWith('note:') ? !noteIds.has(s.slice(5)) : !above.has(s)) bad(`${where}: crosses out ${s}, which is not there`);
+      const t = scene.lines[l - 1]?.tokens.find((x) => x.id === s);
+      if (t && t.kind !== 'open' && t.kind !== 'close') bad(`${where}: crosses out something other than a bracket`);
+    }
+    for (const id of frame.lift ?? []) if (!above.has(id)) bad(`${where}: lights up ${id}, which is not on the line above`);
+    for (const id of frame.focus ?? []) if (!shown.includes(id)) bad(`${where}: lights up ${id} before it is shown`);
+    for (const a of frame.arcs ?? []) for (const id of [a.from, ...a.to]) if (!above.has(id)) bad(`${where}: arc touches ${id}, not on the line above`);
+    if (frame.ask) checkAsk(scene, l, frame.ask, value, bad, where);
+  }
+  const a = [...shown].sort();
+  const b = [...ids].sort();
+  if (a.length !== b.length || a.some((v, i) => v !== b[i])) bad(`${where}: not every token is shown exactly once`);
+}
+
+function checkAsk(scene: ExprScene, l: number, ask: NonNullable<ExprLine['frames'][number]['ask']>, value: Q, bad: (msg: string) => void, where: string): void {
+  if (ask.answer < 0 || ask.answer >= ask.choices.length) bad(`${where}: ask answer out of range`);
+  if (new Set(ask.choices).size !== ask.choices.length) bad(`${where}: two choices are the same`);
+  if (ask.choices.length < 2) bad(`${where}: a turn with one choice`);
+  for (const said of [ask.prompt, ask.ifNot, ...Object.values(ask.replies ?? {})]) {
+    if (FORBIDDEN.test(said)) bad(`${where}: a forbidden word in "${said}"`);
+  }
+  for (const c of Object.keys({ ...ask.replies, ...ask.traps }).map(Number)) {
+    if (c === ask.answer || c >= ask.choices.length) bad(`${where}: a reply for the choice that works`);
+  }
+  // The choice that works is this line's job; every other choice is a trap that changes the value.
+  const A = scene.lines[l - 1].tokens;
+  const job = A.filter((t) => !scene.lines[l].tokens.some((s) => s.id === t.id) && (t.kind === 'num' || t.kind === 'op'));
+  if (ask.choices[ask.answer] !== lineText(job)) bad(`${where}: the choice that works is not the job done`);
+  ask.choices.forEach((_, c) => {
+    if (c === ask.answer) return;
+    const trap = ask.traps?.[c];
+    if (!trap) { bad(`${where}: choice ${c} has no trap`); return; }
+    const at = A.findIndex((t) => t.id === trap.takes[0]);
+    if (at < 0 || A[at + 1]?.id !== trap.takes[1] || A[at + 2]?.id !== trap.takes[2]) { bad(`${where}: trap ${c} does not take three parts in a row`); return; }
+    if (lineText(A.slice(at, at + 3)) !== ask.choices[c]) bad(`${where}: trap ${c} is not the choice it stands for`);
+    // The board shows the trap's line after "≠", so it must be that line with the trap done first.
+    const [x, o, y] = A.slice(at, at + 3);
+    if (x.kind !== 'num' || o.kind !== 'op' || y.kind !== 'num') { bad(`${where}: trap ${c} is not number, sign, number`); return; }
+    const done = numText(apply(numValue(x.text), o.op, numValue(y.text)), at === 0);
+    if (done === null || trap.text !== lineText([...A.slice(0, at), { kind: 'num', id: 'trap', text: done }, ...A.slice(at + 3)])) {
+      bad(`${where}: trap ${c} does not show its line with that part done first`);
+    }
+    const worth = evaluateText(trap.text);
+    if (R.eq(worth, value)) bad(`${where}: trap ${c} comes to the same value, so it is not a trap`);
+    if (!R.eq(worth, parseValue(trap.value))) bad(`${where}: trap ${c} is not worth what it says`);
+  });
+}

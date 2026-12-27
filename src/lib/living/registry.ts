@@ -20,6 +20,7 @@ import type { FlowScene } from './flow';
 import { FLOW_NODES, livingFromLesson } from './fromLesson';
 import { sceneProblems } from './sceneChecks';
 import { geometryLogic } from './geometry';
+import { exprLogic } from './expr/board';
 import { placeLogic } from './place';
 import { factorLogic } from './factors/logic';
 import { fractionsLogic } from './fractions';
@@ -57,6 +58,7 @@ export const BOARDS: ReadonlyArray<BoardLogic> = [
   factorLogic,
   placeLogic,
   geometryLogic,
+  exprLogic,
 ];
 
 /** Every chapter some board serves. */
