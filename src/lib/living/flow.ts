@@ -18,6 +18,7 @@
  */
 
 import type { Token, StepAsk } from './types';
+import { cursorsOf, type Cursor } from './scene';
 
 /** The colour a move is drawn in, so a viewer can follow which term did what. */
 export type Ink = 'a' | 'b' | 'op';
@@ -98,6 +99,8 @@ export interface FlowLine {
 }
 
 export interface FlowScene {
+  /** The equations board (src/lib/living/registry.ts). Absent means 'flow' too. */
+  board?: 'flow';
   id: string;
   title: string;
   check: { variable: string; value: number };
@@ -106,11 +109,8 @@ export interface FlowScene {
   lines: FlowLine[];
 }
 
-/** A position in a scene: line `line`, after frame `frame` has played. */
-export interface Cursor {
-  line: number;
-  frame: number;
-}
+/** A position in a scene: line `line`, after frame `frame` has played. Shared by every board. */
+export type { Cursor } from './scene';
 
 /** The left side, the equals sign and the right side of a line's tokens. */
 export function splitSides(tokens: Token[]): { left: Token[]; eq: Token | undefined; right: Token[] } {
@@ -200,7 +200,5 @@ export function boardAt(scene: FlowScene, cursor: Cursor): BoardState {
 
 /** Every frame of a scene in order, for the player. */
 export function allCursors(scene: FlowScene): Cursor[] {
-  const out: Cursor[] = [];
-  scene.lines.forEach((line, l) => line.frames.forEach((_, f) => out.push({ line: l, frame: f })));
-  return out;
+  return cursorsOf(scene);
 }

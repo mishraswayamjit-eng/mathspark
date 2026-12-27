@@ -6,7 +6,8 @@ import { teachFor } from '@/lib/teach/lookup';
 import { isQuestionInOpenTest } from '@/lib/openTest';
 import { addSpeechSigs } from '@/lib/speech/voiceSign';
 import { prisma } from '@/lib/db';
-import { LIVING_NODES, livingFromLesson, livingMathsOn } from '@/lib/living/fromLesson';
+import { livingMathsOn } from '@/lib/living/fromLesson';
+import { LIVING_NODES, livingLessonFor } from '@/lib/living/registry';
 import { livingPlan, livingSpokenLines, type LivingLessonData } from '@/lib/living/beats';
 import type { TeachBeat } from '@/lib/teach/types';
 
@@ -25,11 +26,11 @@ import type { TeachBeat } from '@/lib/teach/types';
  * `{ questionId, available }`, never the lesson itself. `available` is false
  * both when there is no lesson and when a test in progress holds it back.
  *
- * Lessons are written and checked offline. For a question in a chapter that
- * Living Maths covers (src/lib/living/fromLesson.ts), the response also carries
+ * Lessons are written and checked offline. For a question in a chapter that a
+ * Living Maths board covers (src/lib/living/registry.ts), the response also carries
  * `living`: the same lesson as a Living Maths scene, worked out by code from the
- * lesson's own equation and re-checked against every truth rule before it is
- * sent. When anything about it does not fit, `living` is left out and the
+ * lesson's own working and re-checked against that board's truth rules before it
+ * is sent. When anything about it does not fit, `living` is left out and the
  * ordinary lesson plays. Switch off with LIVING_MATHS=off. No model is called,
  * and nothing here touches grading, XP or mastery.
  */
@@ -48,7 +49,7 @@ async function livingFor(questionId: string, beats: TeachBeat[]): Promise<Living
   if (!q || !q.nodeId || !LIVING_NODES.has(q.nodeId)) return null;
   const column = OPTION_COLUMN[q.correctAnswer];
   if (!column) return null;
-  return livingFromLesson(questionId, beats, q[column]);
+  return livingLessonFor(q.nodeId, questionId, beats, q[column]);
 }
 export async function GET(
   req: Request,

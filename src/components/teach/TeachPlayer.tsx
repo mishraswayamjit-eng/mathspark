@@ -3,9 +3,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Sparky from '@/components/Sparky';
 import WorkingBoard from '@/components/teach/WorkingBoard';
-import FlowBoard, { type Lopsided } from '@/components/living/FlowBoard';
+import { viewFor, type LivingBoardProps } from '@/components/living/boardViews';
 import { livingPlan, type LivingLessonData } from '@/lib/living/beats';
-import { splitSides } from '@/lib/living/flow';
 import type { TeachBeat } from '@/lib/teach/types';
 import LessonAsk from './player/LessonAsk';
 import LessonControls from './player/LessonControls';
@@ -42,6 +41,11 @@ export interface TeachPlayerProps {
   fallback?: ReactNode;
   /** Extra classes for the outer element. */
   className?: string;
+  /**
+   * The lesson already in hand (the developer gallery builds it on the server), so
+   * nothing is fetched. Children's screens leave this out.
+   */
+  initial?: { beats: TeachBeat[]; living?: LivingLessonData };
 }
 
 type Load =
@@ -53,11 +57,12 @@ type Load =
 
 const NO_BEATS: TeachBeat[] = [];
 
-export default function TeachPlayer({ questionId, onClose, closeLabel, fallback, className }: TeachPlayerProps) {
-  const [load, setLoad] = useState<Load>({ status: 'loading' });
+export default function TeachPlayer({ questionId, onClose, closeLabel, fallback, className, initial }: TeachPlayerProps) {
+  const [load, setLoad] = useState<Load>(initial ? { status: 'ready', beats: initial.beats, living: initial.living } : { status: 'loading' });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    if (initial) return undefined;
     let live = true;
     setLoad({ status: 'loading' });
     (async () => {
@@ -88,11 +93,15 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
       }
     })();
     return () => { live = false; };
+    // `initial` is fixed for a mounted player (the gallery remounts it per question).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionId, attempt]);
 
   // With no beats the player below is idle and silent.
   // A Living Maths lesson plays as beats too: one per move (src/lib/living/beats.ts).
-  const living = load.status === 'ready' ? load.living : undefined;
+  // A scene for a board this build cannot draw plays as the ordinary lesson.
+  const living = load.status === 'ready' && load.living && viewFor(load.living.scene) ? load.living : undefined;
+  const LivingView = living ? viewFor(living.scene) : null;
   const plan = useMemo(() => (living ? livingPlan(living) : null), [living]);
   const beats = load.status === 'ready' ? (plan ? plan.beats : load.beats) : NO_BEATS;
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -254,7 +263,7 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
       {/* The board. A new key draws it afresh (say it again, back a step, watch again).
           A Living lesson's own intro and ending (story, figures, what is asked after
           the unknown) draw on the ordinary board; the scene draws on the Living board. */}
-      {plan && living && plan.parts[Math.min(view.index, plan.parts.length - 1)] === 'scene' ? (
+      {plan && living && LivingView && plan.parts[Math.min(view.index, plan.parts.length - 1)] === 'scene' ? (
         <div className="space-y-2">
           {living.story.length > 0 && (
             <div className="rounded-control border-2 border-line bg-white px-4 py-2">
@@ -265,14 +274,14 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
             </div>
           )}
           <div className="rounded-card border-2 border-line bg-canvas overflow-hidden">
-            <FlowBoard
+            <LivingView
               key={view.boardRun}
               scene={living.scene}
               cursor={plan.cursors[Math.min(view.index, plan.cursors.length - 1)]}
               cursorKey={view.index}
               animate={view.animate}
               reducedMotion={reducedMotion}
-              lopsided={lopsidedFor(plan, living, view.index, view.stage === 'reply' ? view.picked : null)}
+              miss={missOf(plan, view.index, view.stage === 'reply' ? view.picked : null)}
               size="compact"
             />
           </div>
@@ -342,21 +351,12 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
 }
 
 /**
- * After a one-sided choice in a Living lesson: the note that choice would add to
- * one side only, so the board shows the sides stop being equal.
+ * After a child's choice that misses in a Living lesson: what the board needs to draw
+ * it (the turn, the choice, and the move the turn was about). Null otherwise.
  */
-function lopsidedFor(
-  plan: ReturnType<typeof livingPlan>,
-  living: LivingLessonData,
-  index: number,
-  picked: number | null,
-): Lopsided | null {
+function missOf(plan: ReturnType<typeof livingPlan>, index: number, picked: number | null): LivingBoardProps['miss'] {
   const ask = plan.asks[index];
-  if (!ask || picked === null || picked === ask.answer) return null;
-  const one = ask.lopsided ? ask.lopsided[picked] : undefined;
   const next = plan.cursors[index + 1];
-  if (!one || !next || next.line < 1) return null;
-  const onLine = next.line - 1;
-  const first = splitSides(living.scene.lines[onLine].tokens)[one.side][0];
-  return first ? { line: onLine, at: first.id, text: one.text, key: index } : null;
+  if (!ask || picked === null || picked === ask.answer || !next) return null;
+  return { ask, choice: picked, next, key: index };
 }

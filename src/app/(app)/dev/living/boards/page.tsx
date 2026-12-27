@@ -1,0 +1,215 @@
+import { readdirSync, readFileSync } from 'fs';
+import path from 'path';
+import Link from 'next/link';
+import TeachPlayer from '@/components/teach/TeachPlayer';
+import { teachFor } from '@/lib/teach/lookup';
+import { BOARDS } from '@/lib/living/registry';
+import type { LivingLessonData } from '@/lib/living/beats';
+import Tape, { TapeBrace } from '@/components/living/tape/Tape';
+import { partBoxes, scaleFor, type TapeBar } from '@/lib/living/tape/layout';
+import { q as rq } from '@/lib/living/build/rational';
+
+/**
+ * Developer gallery for the Living Maths boards: every board's sample questions, and
+ * any question by id (?q=<question id>), played through the real lesson player with
+ * the lesson built here on the server. No database, no sign-in, nothing saved.
+ * ?count=1 also counts how many questions with a lesson each board covers in its
+ * chapters. Closed in production unless unlocked (the /dev layout).
+ */
+
+interface BankRow {
+  id: string;
+  node?: string;
+  questionText: string;
+  options: Array<{ id: string; text: string }>;
+  correctAnswer: string;
+}
+
+interface Found {
+  row: BankRow;
+  node: string;
+  file: string;
+}
+
+let BANK: Map<string, Found> | null = null;
+
+/** Every question in data/bank/gradeN/*.json, by id. The chapter is the row's node, else the file name. */
+function bank(): Map<string, Found> {
+  if (BANK) return BANK;
+  const out = new Map<string, Found>();
+  const root = path.join(process.cwd(), 'data', 'bank');
+  for (const dir of readdirSync(root)) {
+    if (!/^grade\d+$/.test(dir)) continue;
+    for (const file of readdirSync(path.join(root, dir))) {
+      if (!file.endsWith('.json')) continue;
+      const rows = JSON.parse(readFileSync(path.join(root, dir, file), 'utf8')) as BankRow[];
+      if (!Array.isArray(rows)) continue;
+      for (const row of rows) out.set(row.id, { row, node: row.node ?? file.replace(/\.json$/, ''), file: dir + '/' + file });
+    }
+  }
+  BANK = out;
+  return out;
+}
+
+function keyedText(row: BankRow): string {
+  const opt = row.options.find((o) => o.id === row.correctAnswer) ?? row.options['ABCD'.indexOf(row.correctAnswer)];
+  return opt ? opt.text : '';
+}
+
+interface Attempt {
+  board: string;
+  made: boolean;
+  problems: string[];
+}
+
+/** Each board serving the chapter: did it make a lesson, and what is wrong with its scene. */
+function attempts(found: Found, beats: Parameters<(typeof BOARDS)[number]['fromLesson']>[1]): { tries: Attempt[]; living: LivingLessonData | null } {
+  const tries: Attempt[] = [];
+  let living: LivingLessonData | null = null;
+  for (const b of BOARDS) {
+    if (!b.nodes.has(found.node)) continue;
+    const lesson = b.fromLesson(found.row.id, beats, keyedText(found.row));
+    const problems = lesson ? b.problems(lesson.scene) : [];
+    tries.push({ board: b.board, made: !!lesson, problems });
+    if (lesson && problems.length === 0 && !living) living = lesson;
+  }
+  return { tries, living };
+}
+
+/** The shared tape with every tone, so a change to it can be seen at a glance. */
+const TAPE_SAMPLES: TapeBar[] = [
+  { id: 'arjun', name: 'Arjun', parts: [
+    { id: 'a1', units: rq(1), tone: 'a', label: '13' },
+    { id: 'a2', units: rq(1), tone: 'a', label: '13' },
+    { id: 'a3', units: rq(1), tone: 'a', label: '13' },
+  ] },
+  { id: 'riya', name: 'Riya', parts: [
+    { id: 'r1', units: rq(1), tone: 'b', label: '13' },
+    { id: 'r2', units: rq(1), tone: 'unknown', label: '?' },
+    { id: 'r3', units: rq(1), tone: 'taken', counters: 6 },
+    { id: 'r4', units: rq(1), tone: 'check', label: '✓' },
+    { id: 'r5', units: rq(1), tone: 'plain' },
+  ] },
+  { id: 'eighths', name: '3/8', parts: Array.from({ length: 8 }, (_, i) => ({ id: 'e' + i, units: rq(5, 8), tone: i < 3 ? ('a' as const) : ('plain' as const), label: '1/8' })) },
+];
+
+function coverage(): Array<{ board: string; withLesson: number; covered: number }> {
+  const all = Array.from(bank().values());
+  return BOARDS.map((b) => {
+    let withLesson = 0;
+    let covered = 0;
+    for (const f of all) {
+      if (!b.nodes.has(f.node)) continue;
+      const lesson = teachFor(f.row.id);
+      if (!lesson) continue;
+      withLesson++;
+      const made = b.fromLesson(f.row.id, lesson.beats, keyedText(f.row));
+      if (made && b.problems(made.scene).length === 0) covered++;
+    }
+    return { board: b.board, withLesson, covered };
+  });
+}
+
+export default function LivingBoardsGallery({ searchParams }: { searchParams: { q?: string; count?: string } }) {
+  const q = typeof searchParams.q === 'string' ? searchParams.q.trim() : '';
+  const found = q ? bank().get(q) : undefined;
+  const lesson = q ? teachFor(q) : undefined;
+  const result = found && lesson ? attempts(found, lesson.beats) : null;
+  const counts = searchParams.count === '1' ? coverage() : null;
+
+  return (
+    <main className="min-h-screen bg-canvas pb-24 animate-fade-in">
+      <header className="sticky top-0 z-10 bg-ink px-4 py-4 text-card">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-xs uppercase tracking-wide text-card/70">Living Maths · developer gallery</p>
+          <h1 className="font-display text-xl">Boards</h1>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-3xl px-4 pt-4 space-y-4">
+        <form className="flex gap-2" action="/dev/living/boards">
+          <input
+            name="q"
+            defaultValue={q}
+            aria-label="Question id"
+            placeholder="Question id"
+            className="min-h-[48px] flex-1 rounded-xl border border-line bg-card px-3 text-sm text-ink"
+          />
+          <button type="submit" className="ui-btn min-h-[48px] border-2 border-action bg-card px-4 text-sm text-ink">Play</button>
+        </form>
+
+        <section className="rounded-2xl border border-line bg-card p-4 text-sm text-ink" data-testid="boards">
+          {BOARDS.map((b) => (
+            <div key={b.board} className="py-1">
+              <span className="font-extrabold">{b.board}</span>{' '}
+              <span className="text-ink-muted">({Array.from(b.nodes).join(', ')})</span>
+              <div className="mt-1 flex flex-wrap gap-2">
+                {b.samples.map((id) => (
+                  <Link key={id} href={'/dev/living/boards?q=' + encodeURIComponent(id)} className="rounded-lg bg-soft px-2 py-1 text-xs">
+                    {id}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+          {counts && (
+            <ul className="mt-3 border-t border-line pt-3" data-testid="coverage">
+              {counts.map((c) => (
+                <li key={c.board}>
+                  {c.board}: {c.covered} of {c.withLesson} questions with a lesson
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className="rounded-2xl border border-line bg-card p-4 space-y-3" data-testid="tape">
+          <p className="text-sm font-extrabold text-ink">Shared tape</p>
+          {(() => {
+            const px = scaleFor(TAPE_SAMPLES, 260);
+            const riya = partBoxes(TAPE_SAMPLES[1], px);
+            return (
+              <>
+                {TAPE_SAMPLES.map((bar) => (
+                  <Tape key={bar.id} bar={bar} pxPerUnit={px} nameWidth={56} />
+                ))}
+                <div style={{ marginLeft: 56 + 2 }}>
+                  <TapeBrace x={riya[0].x} w={riya[2].x + riya[2].w - riya[0].x} label="104 marbles" />
+                </div>
+              </>
+            );
+          })()}
+        </section>
+
+        {q && (
+          <section className="rounded-2xl border border-line bg-card p-4 text-sm text-ink" data-testid="attempt">
+            {!found && <p>No question {q} in data/bank.</p>}
+            {found && (
+              <p>
+                <span className="font-extrabold">{found.node}</span> · {found.file} · keyed answer {keyedText(found.row)}
+              </p>
+            )}
+            {found && !lesson && <p>This question has no lesson in scripts.json.</p>}
+            {result && result.tries.length === 0 && <p>No board serves {found?.node}.</p>}
+            {result?.tries.map((t) => (
+              <p key={t.board}>
+                {t.board}: {t.made ? (t.problems.length === 0 ? 'scene made' : 'scene has problems: ' + t.problems.join('; ')) : 'no scene (the ordinary lesson plays)'}
+              </p>
+            ))}
+          </section>
+        )}
+
+        {found && lesson && (
+          <div className="rounded-2xl border border-line bg-card p-4">
+            <p className="mb-3 text-sm text-ink">{found.row.questionText}</p>
+            <TeachPlayer
+              key={q}
+              questionId={q}
+              initial={{ beats: lesson.beats, ...(result?.living ? { living: result.living } : {}) }}
+            />
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}

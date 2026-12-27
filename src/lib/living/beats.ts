@@ -19,10 +19,13 @@
  */
 
 import type { BoardOp, TeachBeat } from '@/lib/teach/types';
-import { allCursors, type Cursor, type FlowAsk, type FlowScene } from './flow';
+import { cursorsOf, EMPTY_BOARD, type BaseAsk, type Cursor, type SceneBase } from './scene';
 
-export interface LivingLessonData {
-  scene: FlowScene;
+export { EMPTY_BOARD };
+
+/** A Living lesson as the route sends it: any board's scene with the lesson's own beats around it. */
+export interface LivingLessonData<S extends SceneBase = SceneBase> {
+  scene: S;
   intro: TeachBeat[];
   story: string[];
   after?: TeachBeat[];
@@ -37,25 +40,22 @@ export interface LivingPlan {
   parts: LivingPart[];
   /** The Living board after each beat (intro beats: before the equation; after beats: the end). */
   cursors: Cursor[];
-  /** The Living turn asked at the end of each beat, for what a one-sided choice would do. */
-  asks: Array<FlowAsk | undefined>;
+  /** The Living turn asked at the end of each beat, so a board can draw what a choice that misses does. */
+  asks: Array<BaseAsk | undefined>;
 }
-
-/** Before the first line is written. */
-export const EMPTY_BOARD: Cursor = { line: 0, frame: -1 };
 
 export function livingPlan(lesson: LivingLessonData): LivingPlan {
   const beats: TeachBeat[] = [];
   const parts: LivingPart[] = [];
   const cursors: Cursor[] = [];
-  const asks: Array<FlowAsk | undefined> = [];
+  const asks: Array<BaseAsk | undefined> = [];
   for (const b of lesson.intro) {
     beats.push(b);
     parts.push('intro');
     cursors.push(EMPTY_BOARD);
     asks.push(undefined);
   }
-  const all = allCursors(lesson.scene);
+  const all = cursorsOf(lesson.scene);
   const after = lesson.after ?? [];
   all.forEach((c, i) => {
     const frame = lesson.scene.lines[c.line].frames[c.frame];

@@ -169,13 +169,17 @@ stays deterministic. Specifically:
   XP, mastery or grading. Kill switch: `AI_BOARD_COACH=off`. Not available during
   mock tests.
 - **Living Maths (owner decision, Dec 2026).** On "Explain it to me" for questions whose
-  `nodeId` is in `LIVING_NODES` (`src/lib/living/fromLesson.ts`; Grade 5 `gr5_equations`
-  first), the working is animated line by line, ending with a visual check. Scenes are
-  built by deterministic code (`src/lib/living/build/`, exact fractions), never by a
-  model. A scene is served only if `sceneProblems()` (`src/lib/living/sceneChecks.ts`)
-  finds nothing wrong, checked in the unit tests and again at runtime, and only if its
-  answer matches the keyed answer; otherwise the normal lesson plays. Kill switch:
-  `LIVING_MATHS=off`. Plan: `design/living-maths/SCALE-UP.md`.
+  `nodeId` is served by a board in `BOARDS` (`src/lib/living/registry.ts`; Grade 5
+  `gr5_equations` first), the working is animated line by line, ending with a visual check.
+  Scenes are built by deterministic code (`src/lib/living/build/`, exact fractions), never
+  by a model. A scene is served only if its board's `problems()` (for equations,
+  `sceneProblems()` in `src/lib/living/sceneChecks.ts`) finds nothing wrong, checked in the
+  unit tests and again at runtime, and only if its answer matches the keyed answer (or it
+  hands back to the lesson's own ending); otherwise the normal lesson plays. A new board is
+  new files plus one line in `BOARDS` and one in `BOARD_VIEWS`
+  (`src/components/living/boardViews.tsx`); designs in `design/living-maths/boards/`.
+  Developer gallery: `/dev/living/boards?q=<question id>`. Kill switch: `LIVING_MATHS=off`.
+  Plan: `design/living-maths/SCALE-UP.md`.
 
 All LLM usage goes through the single `src/lib/llm/` seam and degrades gracefully
 (static fallback) when `ANTHROPIC_API_KEY` is unset.
