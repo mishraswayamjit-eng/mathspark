@@ -17,46 +17,12 @@
 import { forwardRef, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import gsap from 'gsap';
 import type { LivingBoardProps } from '../boardViews';
-import { placeBoardAt, rowOfKey, type PlaceAsk, type PlaceBoardState, type PlaceFrame, type PlaceScene } from '@/lib/living/place/types';
+import { placeBoardAt, type PlaceAsk, type PlaceBoardState, type PlaceScene } from '@/lib/living/place/types';
 import { placeLayout } from '@/lib/living/place/layout';
+import { peekingRows, placeCamera, placeExtras, zoomOnRight, type ZoomBox } from '@/lib/living/place/stage';
 import { formatDec, parseDec, periodOf, placeShort, worthText } from '@/lib/living/place/num';
 
 const MOVE = 0.85;
-/** Width of the counters close-up. */
-const ZOOM_W = 150;
-
-/** The top and bottom row positions of every row a line works on, with the operands of what it writes. */
-function lineSpan(scene: PlaceScene, line: number, rowY: Map<string, number>): { top: number; bottom: number } | null {
-  const ids = new Set<string>();
-  const add = (key: string) => { if (!key.startsWith('mark:')) ids.add(rowOfKey(key)); };
-  for (const fr of (scene.lines[line]?.frames ?? []) as PlaceFrame[]) {
-    (fr.show ?? []).forEach(add);
-    Object.values(fr.from ?? {}).forEach((src) => src.forEach(add));
-    (fr.marks ?? []).forEach((m) => ids.add(m.row));
-    (fr.strike ?? []).forEach(add);
-    (fr.light?.cells ?? []).forEach(add);
-    if (fr.badge) ids.add(fr.badge.row);
-    if (fr.ring) ids.add(fr.ring);
-    if (fr.tick) ids.add(fr.tick);
-  }
-  // A sum, difference, product or slide written in this line brings the rows it came from.
-  for (const f of scene.facts) {
-    const tied = f.kind === 'sum' ? [...f.rows, f.result]
-      : f.kind === 'difference' || f.kind === 'product' ? [f.a, f.b, f.result]
-      : f.kind === 'slide' ? [f.from, f.to]
-      : [];
-    if (tied.length && ids.has(tied[tied.length - 1])) tied.forEach((r) => ids.add(r));
-  }
-  let top = Infinity;
-  let bottom = -Infinity;
-  Array.from(ids).forEach((id) => {
-    const y = rowY.get(id);
-    if (y === undefined) return;
-    top = Math.min(top, y);
-    bottom = Math.max(bottom, y);
-  });
-  return Number.isFinite(top) ? { top, bottom } : null;
-}
 
 function partText(v: string): string {
   const d = parseDec(v);
@@ -71,8 +37,9 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
   const prevRef = useRef<PlaceBoardState | null>(null);
   const lastKeyRef = useRef<number | null>(null);
   const camRef = useRef<number>(0);
-  const [avail, setAvail] = useState(358);
+  const [stageW, setStageW] = useState(366);
   const [stageH, setStageH] = useState(240);
+  const avail = Math.max(240, stageW - 8);
 
   const state = useMemo(() => placeBoardAt(scene, cursor), [scene, cursor]);
   const L = useMemo(() => placeLayout(scene, avail, Math.floor(stageH / 6.6)), [scene, avail, stageH]);
@@ -88,7 +55,7 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
     const stage = stageRef.current;
     if (!stage) return undefined;
     const fit = () => {
-      setAvail(Math.max(240, stage.clientWidth - 8));
+      setStageW(stage.clientWidth);
       setStageH(stage.clientHeight);
     };
     fit();
@@ -97,35 +64,20 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
     return () => ro.disconnect();
   }, []);
 
-  const expandH = state.expand ? Math.round(L.cw * 1.9) : 0;
-  const viewH = stageH - L.headerH;
-  const contentH = L.rowsH + expandH;
-
   /** The camera: keep the row being worked on in view (the expanded form when it shows). */
-  const camTarget = (() => {
-    if (contentH <= viewH) return 0;
-    const onExpand = !!state.expand && (!!cursorFrame(scene, cursor)?.expand || state.ticks.size > 0);
-    const focusY = onExpand
-      ? L.rowsH + expandH / 2
-      : (state.focusRow ? L.rowY.get(state.focusRow) ?? 0 : 0) + L.ch / 2;
-    let cam = viewH * 0.55 - focusY;
-    // Keep every row this line works on in view, with the marks above them (the top number of
-    // a sum stays visible while its columns are worked), when they fit.
-    const span = lineSpan(scene, cursor.line, L.rowY);
-    let top = span ? span.top - L.lane : Infinity;
-    let bottom = span ? span.bottom + L.ch : -Infinity;
-    if (onExpand) {
-      top = Math.min(top, L.rowsH);
-      bottom = L.rowsH + expandH;
-    }
-    if (Number.isFinite(top)) {
-      const lo = -top + 2;
-      const hi = viewH - bottom - 2;
-      // Scroll no further than needed, so the rows above stay in sight too.
-      if (lo <= hi) cam = Math.max(lo, Math.min(0, hi));
-    }
-    return Math.max(viewH - contentH, Math.min(0, cam));
-  })();
+  const baseCamera = useMemo(() => placeCamera(scene, state, cursor, L, stageH), [scene, state, cursor, L, stageH]);
+  const shift = Math.max(0, (avail - L.width) / 2);
+  // The counters close-up and the badge go where they cover nothing showing (the rows may
+  // scroll a little further for that move, keeping the line's rows in view).
+  const extras = useMemo(
+    () => placeExtras(scene, state, cursor, L, baseCamera, { left: shift + 4, stageW, stageH }, !!state.zoom && zoomOnRight(L, state.zoom.high, avail)),
+    [scene, state, cursor, L, baseCamera, shift, stageW, stageH, avail],
+  );
+  const camera = extras.camera;
+  const { expandH, contentH } = camera;
+  const camTarget = camera.cam;
+  /** Rows the window's edge would cut to a sliver: hidden, so nothing peeks in. */
+  const peek = useMemo(() => peekingRows(scene, state, L, camera), [scene, state, L, camera]);
 
   // ── Moves ──
   useLayoutEffect(() => {
@@ -271,9 +223,6 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
     if (!r) return 0;
     return L.x(Math.min(...r.cells.map((c) => c.place))) + cw + 4;
   };
-  const shift = Math.max(0, (avail - L.width) / 2);
-  // The counters close-up sits on the side with more room beside the two columns being regrouped.
-  const zoomRight = !!state.zoom && avail - (shift + 4 + L.x(state.zoom.high - 1) + cw) > shift + 4 + L.x(state.zoom.high);
 
   return (
     <div
@@ -325,7 +274,7 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
               const hasPoint = r.cells.some((c) => c.place < 0);
               const done = state.focusRow !== r.id && r.block < (rows.get(state.focusRow ?? '')?.block ?? 0);
               return (
-                <div key={r.id} style={{ opacity: done ? 0.5 : 1, transition: 'opacity 600ms' }}>
+                <div key={r.id} style={{ opacity: peek.has(r.id) ? 0 : done ? 0.5 : 1, transition: 'opacity 600ms' }}>
                   {r.op && state.visible.has('op:' + r.id) && (
                     <div data-deco={'op:' + r.id} className="absolute flex items-center justify-center font-bold text-ink" style={{ left: 0, top: y, width: L.gutter, height: ch, fontSize: font * 0.85 }}>
                       {r.op}
@@ -370,7 +319,7 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
               );
             })}
             {/* Marks: carries and borrows, in the lane above their row. */}
-            {Array.from(state.marks.values()).map((mk) => {
+            {Array.from(state.marks.values()).filter((mk) => !peek.has(mk.row)).map((mk) => {
               const y = (L.rowY.get(mk.row) ?? 0) - lane;
               return (
                 <div
@@ -414,19 +363,17 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
         })()}
       </div>
       {/* The badge: regrouping keeps the number's value. */}
-      {state.badge && (
-        <div data-badge="" className={`absolute ${zoomRight ? 'left-2' : 'right-2'} bottom-2 z-20 rounded-full border-2 border-success bg-success-soft px-2.5 py-0.5 font-sans text-[13px] font-extrabold text-success`}>
+      {state.badge && extras.badge && (
+        <div
+          data-badge=""
+          className="absolute z-30 flex items-center justify-center whitespace-nowrap rounded-full border-2 border-success bg-success-soft font-sans text-[12px] font-extrabold text-success"
+          style={{ left: extras.badge.x, top: extras.badge.y, width: extras.badge.w, height: extras.badge.h }}
+        >
           {state.badge.text} ✓
         </div>
       )}
-      {/* The counters close-up at the first regroup. */}
-      {state.zoom && (
-        <Zoom
-          ref={zoomRef}
-          zoom={state.zoom}
-          right={zoomRight}
-        />
-      )}
+      {/* The counters close-up at the first regroup, where it covers nothing showing. */}
+      {state.zoom && extras.zoom && <Zoom ref={zoomRef} zoom={state.zoom} box={extras.zoom} />}
     </div>
   );
 }
@@ -437,29 +384,31 @@ function cursorFrame(scene: PlaceScene, cursor: { line: number; frame: number })
 
 
 /** Two columns of counters: one counter of the higher column is ten of the lower. */
-const Zoom = forwardRef<HTMLDivElement, { zoom: NonNullable<PlaceBoardState['zoom']>; right: boolean }>(function Zoom({ zoom, right }, ref) {
+const Zoom = forwardRef<HTMLDivElement, { zoom: NonNullable<PlaceBoardState['zoom']>; box: ZoomBox }>(function Zoom({ zoom, box }, ref) {
   const high = worthText(zoom.high);
   const lowW = worthText(zoom.high - 1);
-  const disk = (label: string, big: boolean): CSSProperties => ({
-    width: big ? 32 : 17, height: big ? 32 : 17, fontSize: big ? (label.length > 3 ? 9 : 11) : (label.length > 2 ? 6 : 8),
-  });
+  const disk = (label: string, big: boolean): CSSProperties => {
+    const d = big ? box.big : box.small;
+    return { width: d, height: d, fontSize: Math.round((big ? (label.length > 3 ? 9 : 11) : (label.length > 2 ? 6 : 8)) * box.s) };
+  };
+  const tall = box.form === 'tall';
   return (
     <div
       ref={ref}
       aria-hidden="true"
-      className={`absolute ${right ? 'right-2' : 'left-2'} bottom-2 z-20 rounded-xl border-2 border-line bg-card px-1.5 py-1.5 shadow-sm`}
-      style={{ width: ZOOM_W }}
+      className="absolute z-20 overflow-hidden rounded-xl border-2 border-line bg-card p-1.5 shadow-sm"
+      style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
     >
-      <div className="mb-1 text-center font-sans text-[11px] font-bold text-ink-muted">
-        {zoom.kind === 'borrow' ? `1 of ${high} = 10 of ${lowW}` : `10 of ${lowW} = 1 of ${high}`}
+      <div className="text-center font-sans font-bold text-ink-muted whitespace-nowrap" style={{ fontSize: box.font, lineHeight: box.lineH + 'px', marginBottom: 4 }}>
+        {box.lines.map((l) => <div key={l}>{l}</div>)}
       </div>
-      <div className="flex items-center gap-1.5">
-        <div className="flex w-[34px] justify-center">
+      <div className={tall ? 'flex flex-col items-center gap-1' : 'flex items-center justify-center gap-1.5'}>
+        <div className="flex justify-center" style={{ width: box.big + 2 }}>
           <div data-big="" className="flex items-center justify-center rounded-full bg-action font-sans font-extrabold text-white" style={disk(high, true)}>
             {high}
           </div>
         </div>
-        <div className="grid grid-cols-5 gap-0.5">
+        <div className="grid" style={{ gridTemplateColumns: `repeat(${tall ? 2 : 5}, ${box.small}px)`, gap: box.gap }}>
           {Array.from({ length: 10 }, (_, i) => (
             <div key={i} data-small="" className="flex items-center justify-center rounded-full bg-strong font-sans font-extrabold text-white" style={disk(lowW, false)}>
               {lowW}
