@@ -18,6 +18,9 @@
  *   - a working note drops in above the symbol, then the symbol appears;
  *   - a plumb line drops from the end of one row's shading through another;
  *   - the answer is ringed, the check is ticked.
+ * When a written line compares rows too far apart to show with it (a check looking back
+ * at the first rows), the camera keeps those rows in view and the line is pinned at the
+ * foot of the board, so the child always sees the line being said.
  * After a choice that misses, a ghost row shows what that choice would draw (a bar
  * that comes up short) beside a plumb line, until the lesson moves on.
  * Only transform and opacity are animated. With reduced motion, each move simply
@@ -38,6 +41,8 @@ const SYM_W = 52;
 const GAP = 6;
 const PAD = 8;
 const TAPE_BORDER = 2;
+/** The strip a written line is pinned in at the foot of the board, when the camera cannot show it in place. */
+const PIN_H = 42;
 
 const INK = {
   a: 'var(--color-action)',
@@ -91,6 +96,7 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
   const boardRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
   const lastKeyRef = useRef<number | null>(null);
   const [wholePx, setWholePx] = useState(260);
 
@@ -218,15 +224,32 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       // Boxes are measured inside the board, so they do not depend on where the camera is.
       let top = Math.min(cur.y, ...look.map((b) => b.y));
       let bottom = cur.y + cur.h;
+      // Room at the foot of the board for a pinned line (none when nothing is pinned).
+      let foot = 0;
       if (bottom - top > stageH - 22 && look.length > 0) {
-        // Too tall to show it all: keep the rows being compared in view.
+        // Too tall to show it all: keep the rows being compared in view, and pin the line
+        // being said (a statement, the answer or the check) at the foot, so it is never lost.
         top = Math.min(...look.map((b) => b.y));
         bottom = Math.max(...look.map((b) => b.y + b.h));
+        if (pinnable && !ghost) foot = PIN_H - 2;
       }
-      let y = Math.min(0, stageH - 14 - bottom);
-      if (top + y < 8 && bottom - top <= stageH - 22) y = 8 - top;
+      let y = Math.min(0, stageH - 14 - foot - bottom);
+      if (top + y < 8 && bottom - top <= stageH - 22 - foot) y = 8 - top;
       y = Math.min(0, y);
+      // Pin only if the line really is out of view where the camera stops.
+      if (foot > 0 && cur.y + y >= 0 && cur.y + cur.h + y <= stageH) foot = 0;
       board.dataset.camY = String(y);
+      const pin = pinRef.current;
+      if (pin) {
+        pin.style.visibility = foot > 0 ? 'visible' : 'hidden';
+        if (foot > 0 && forward) {
+          track(gsap.fromTo(pin, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, delay: 0.3, ease: 'power2.out' }));
+          const tick = pin.querySelector('[data-tick]');
+          if (tick && frame?.tick) track(gsap.fromTo(tick, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, delay: 0.9, ease: 'back.out(2.5)' }));
+          const ring = pin.querySelector('[data-ellipse]');
+          if (ring && frame?.ring) track(gsap.fromTo(ring, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.6, delay: 0.9, ease: 'back.out(1.8)' }));
+        } else gsap.set(pin, { opacity: 1, y: 0 });
+      }
       if (forward && Math.abs(from - y) > 1) track(gsap.fromTo(board, { y: from }, { y, duration: 0.7, ease: 'power2.inOut' }));
       else gsap.set(board, { y });
     }
@@ -435,7 +458,8 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
     if (l === state.current) return 1;
     const looked = state.lineUps.some((lu) => lu.line === state.current && lu.rows.includes(l)) || (ghost?.br.against === l);
     if (looked) return 1;
-    return l >= state.current - 2 ? 0.85 : 0.5;
+    // Older rows fade, but never below 0.6, so their symbols and labels stay readable.
+    return l >= state.current - 2 ? 0.85 : 0.6;
   };
 
   const rowView = (line: FracLine, l: number): ReactNode => {
@@ -476,7 +500,6 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       );
     }
     // A written line across the row: a statement, the answer (ringed) or the check (ticked).
-    const ring = line.ringAt;
     return (
       <div key={l} data-row={l} style={style} aria-hidden={!s.reached}>
         <div
@@ -484,31 +507,48 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
           style={{ paddingLeft: SYM_W + GAP - 4, visibility: s.symShown ? 'visible' : 'hidden' }}
           aria-label={line.text}
         >
-          {line.kind === 'check' && <span className="text-[12px] font-extrabold uppercase tracking-wide text-ink-muted">Check</span>}
-          {line.tokens.map((t, i) => {
-            const ringed = ring && ring.token === i;
-            if (!ringed) return <SymView key={i} t={t} />;
-            return (
-              <span key={i} className="relative inline-flex items-center" data-ring={s.ringed ? l : undefined}>
-                <SymView t={t} />
-                {s.ringed && (
-                  <span
-                    data-ellipse=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute rounded-[50%] border-[3px] border-success"
-                    style={ring.top && t.kind === 'frac' ? { left: -9, right: -9, top: -5, height: 27 } : { left: -11, right: -11, top: -6, bottom: -6 }}
-                  />
-                )}
-              </span>
-            );
-          })}
-          {line.kind === 'check' && s.ticked && (
-            <span data-tick={l} aria-label="checked" className="text-[22px] text-success">✓</span>
-          )}
+          {writtenTokens(line, l)}
         </div>
       </div>
     );
   };
+
+  /** The tokens of a written line, with the "Check" label, the ring and the tick as they stand. */
+  const writtenTokens = (line: FracLine, l: number, size = 20): ReactNode => {
+    const s = state.lines[l];
+    const ring = line.ringAt;
+    return (
+      <>
+        {line.kind === 'check' && <span className="text-[12px] font-extrabold uppercase tracking-wide text-ink-muted">Check</span>}
+        {line.tokens.map((t, i) => {
+          const ringed = ring && ring.token === i;
+          if (!ringed) return <SymView key={i} t={t} size={size} />;
+          // Room either side, so the ring never touches the signs next to it.
+          return (
+            <span key={i} className="relative mx-[6px] inline-flex items-center" data-ring={s.ringed ? l : undefined}>
+              <SymView t={t} size={size} />
+              {s.ringed && (
+                <span
+                  data-ellipse=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute rounded-[50%] border-[3px] border-success"
+                  style={ring.top && t.kind === 'frac' ? { left: -9, right: -9, top: -5, height: 27 } : { left: -11, right: -11, top: -6, bottom: -6 }}
+                />
+              )}
+            </span>
+          );
+        })}
+        {line.kind === 'check' && s.ticked && (
+          <span data-tick={l} aria-label="checked" className="text-success" style={{ fontSize: size + 2 }}>✓</span>
+        )}
+      </>
+    );
+  };
+
+  // The line being said, when it is a written line: pinned to the foot of the board if the
+  // camera has to keep the rows it compares in view and the line itself would sit below them.
+  const pinLine = scene.lines[state.current];
+  const pinnable = !!pinLine && pinLine.kind !== 'picture' && state.lines[state.current]?.symShown;
 
   return (
     <div ref={stageRef} className={`relative overflow-hidden ${size === 'compact' ? 'h-[16.5rem] sm:h-[19rem]' : 'h-[20rem] sm:h-[24rem]'}`}>
@@ -519,6 +559,17 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
         <svg ref={svgRef} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" />
         <div ref={overlayRef} className="pointer-events-none absolute inset-0" aria-hidden="true" />
       </div>
+      {pinnable && pinLine && (
+        // On the board's own canvas, so nothing behind it shows round its edges.
+        <div ref={pinRef} data-pin="" aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-canvas pt-[6px]" style={{ visibility: 'hidden' }}>
+          <div
+            className={`flex items-center gap-[8px] rounded-[12px] border-2 px-[12px] font-display font-extrabold ${pinLine.kind === 'check' ? 'border-success/40 bg-success-soft text-success' : 'border-line bg-card text-ink'}`}
+            style={{ height: PIN_H }}
+          >
+            {writtenTokens(pinLine, state.current, 16)}
+          </div>
+        </div>
+      )}
       <span className="sr-only">{scene.lines.filter((_, i) => state.lines[i].reached).map((l) => l.text).join('. ')}</span>
     </div>
   );
