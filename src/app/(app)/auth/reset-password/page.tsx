@@ -1,8 +1,13 @@
 'use client';
 
 import { useState, Suspense } from 'react';
-import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import Button from '@/components/ui/Button';
+import LoadingState from '@/components/ui/LoadingState';
+import { logError } from '@/lib/logger';
+import AuthScreen from '../_parts/AuthScreen';
+import Field, { FormMessage } from '../_parts/Field';
+import { newPasswordProblem, resetPasswordMessage, TRY_AGAIN } from '../_parts/messages';
 
 function ResetForm() {
   const router       = useRouter();
@@ -17,21 +22,22 @@ function ResetForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (password !== confirm) { setError('Passwords do not match.'); return; }
+    const problem = newPasswordProblem(password, confirm);
+    if (problem) { setError(problem); return; }
     setLoading(true);
     setError('');
 
     try {
-      const res  = await fetch('/api/auth/reset-password', {
+      const res = await fetch('/api/auth/reset-password', {
         method:  'POST',
         headers: { 'content-type': 'application/json' },
         body:    JSON.stringify({ token, password }),
       });
-      const data = await res.json();
-      if (!res.ok) { setError(data.error ?? "We couldn't finish that. Please try again."); }
-      else          { setSuccess(true); setTimeout(() => router.push('/auth/login'), 2000); }
-    } catch {
-      setError("We couldn't finish that. Please try again.");
+      if (!res.ok) setError(resetPasswordMessage(res.status));
+      else { setSuccess(true); setTimeout(() => router.push('/auth/login'), 2000); }
+    } catch (err) {
+      logError('[auth/reset-password] request', err);
+      setError(TRY_AGAIN);
     } finally {
       setLoading(false);
     }
@@ -39,60 +45,63 @@ function ResetForm() {
 
   if (!token) {
     return (
-      <div className="text-center text-ink-muted text-sm">
-        Invalid reset link. <Link href="/auth/forgot-password" className="text-action font-semibold">Request a new one.</Link>
-      </div>
+      <AuthScreen
+        title="New password"
+        backHref="/auth/login"
+        backLabel="Back to parent sign in"
+        emoji="🔑"
+        heading="This link has run out"
+        line="Reset links only work once and for a short time."
+      >
+        <Button full href="/auth/forgot-password">Ask for a new link</Button>
+      </AuthScreen>
+    );
+  }
+
+  if (success) {
+    return (
+      <AuthScreen
+        title="New password"
+        backHref="/auth/login"
+        backLabel="Back to parent sign in"
+        emoji="✅"
+        heading="Password updated!"
+        line="Taking you to sign in…"
+      >
+        <Button full href="/auth/login">Sign in now</Button>
+      </AuthScreen>
     );
   }
 
   return (
-    <div className="w-full max-w-sm">
-      <div className="text-center mb-8">
-        <div className="text-5xl mb-3">🔒</div>
-        <h1 className="text-2xl font-extrabold text-ink">New password</h1>
-      </div>
-
-      {success ? (
-        <div className="text-center space-y-3">
-          <div className="text-4xl">✅</div>
-          <p className="text-ink font-semibold">Password updated!</p>
-          <p className="text-ink-muted text-sm">Redirecting to login…</p>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="password" placeholder="New password (8+ characters, a letter and a number)" required minLength={8} maxLength={128}
-            aria-label="New password (8+ characters, a letter and a number)"
-            value={password} onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-white border-2 border-line rounded-control px-4 py-3 text-ink placeholder:text-ink-muted outline-none focus:border-action focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-          />
-          <input
-            type="password" placeholder="Confirm new password" required
-            aria-label="Confirm new password"
-            value={confirm} onChange={(e) => setConfirm(e.target.value)}
-            className="w-full bg-white border-2 border-line rounded-control px-4 py-3 text-ink placeholder:text-ink-muted outline-none focus:border-action focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-          />
-
-          {error && <p className="text-retry bg-retry-soft border-2 border-retry rounded-control px-3 py-2 text-sm text-center font-semibold">{error}</p>}
-
-          <button
-            type="submit" disabled={loading}
-            className="w-full bg-action hover:bg-action-dark disabled:opacity-50 text-white font-extrabold py-4 rounded-control border-2 border-ink shadow-hard-sm text-lg transition-colors"
-          >
-            {loading ? 'Updating…' : 'Update Password →'}
-          </button>
-        </form>
-      )}
-    </div>
+    <AuthScreen
+      title="New password"
+      backHref="/auth/login"
+      backLabel="Back to parent sign in"
+      emoji="🔒"
+      heading="Choose a new password"
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <Field
+          id="new-password" type="password" label="New password" required minLength={8} maxLength={128}
+          autoComplete="new-password" help="8 or more characters, with a letter and a number."
+          value={password} onChange={(v) => { setPassword(v); setError(''); }}
+        />
+        <Field
+          id="confirm-password" type="password" label="Type it again" required maxLength={128}
+          autoComplete="new-password" value={confirm} onChange={(v) => { setConfirm(v); setError(''); }}
+        />
+        <FormMessage>{error}</FormMessage>
+        <Button type="submit" full loading={loading}>Update password</Button>
+      </form>
+    </AuthScreen>
   );
 }
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 py-12">
-      <Suspense fallback={<div className="text-ink-muted">Loading…</div>}>
-        <ResetForm />
-      </Suspense>
-    </div>
+    <Suspense fallback={<div className="min-h-screen bg-paper px-4 py-6"><LoadingState rows={3} /></div>}>
+      <ResetForm />
+    </Suspense>
   );
 }

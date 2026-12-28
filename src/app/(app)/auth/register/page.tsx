@@ -4,6 +4,11 @@ import { useState } from 'react';
 import { signIn } from 'next-auth/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import Button from '@/components/ui/Button';
+import { logError } from '@/lib/logger';
+import AuthScreen, { textLinkClass } from '../_parts/AuthScreen';
+import Field, { FormMessage } from '../_parts/Field';
+import { registerMessage, TRY_AGAIN } from '../_parts/messages';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -22,9 +27,13 @@ export default function RegisterPage() {
         headers: { 'content-type': 'application/json' },
         body:    JSON.stringify(form),
       });
-      const data = await res.json();
 
-      if (!res.ok) { setError(data.error ?? 'Registration failed.'); setLoading(false); return; }
+      if (!res.ok) {
+        // The server's own wording stays out of the page.
+        setError(registerMessage(res.status));
+        setLoading(false);
+        return;
+      }
 
       // Auto-login after registration
       const result = await signIn('credentials', {
@@ -34,75 +43,51 @@ export default function RegisterPage() {
       });
 
       if (result?.ok) router.push('/parent/dashboard');
-      else { setError('Account created! Please sign in.'); router.push('/auth/login'); }
-    } catch {
-      setError("We couldn't finish that. Please try again.");
+      else router.push('/auth/login');
+    } catch (err) {
+      logError('[auth/register] create account', err);
+      setError(TRY_AGAIN);
       setLoading(false);
     }
   }
 
   function field(k: keyof typeof form) {
-    return (e: React.ChangeEvent<HTMLInputElement>) =>
-      setForm((f) => ({ ...f, [k]: e.target.value }));
+    return (value: string) => setForm((f) => ({ ...f, [k]: value }));
   }
 
   return (
-    <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 py-12">
-      <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
-          <div className="text-5xl mb-3">🌱</div>
-          <h1 className="text-2xl font-extrabold text-ink">Create your account</h1>
-          <p className="text-ink-muted text-sm mt-1">Start your child's IPM journey today</p>
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="text" placeholder="Your name" required
-            aria-label="Your name"
-            value={form.name} onChange={field('name')}
-            className="w-full bg-white border-2 border-line rounded-control px-4 py-3 text-ink placeholder:text-ink-muted outline-none focus:border-action focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-          />
-          <input
-            type="email" name="email" id="email" placeholder="Email address" required autoComplete="username"
-            aria-label="Email address"
-            value={form.email} onChange={field('email')}
-            className="w-full bg-white border-2 border-line rounded-control px-4 py-3 text-ink placeholder:text-ink-muted outline-none focus:border-action focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-          />
-          <input
-            type="password" name="password" id="new-password" placeholder="Password (8+ characters, a letter and a number)" required minLength={8} maxLength={128} autoComplete="new-password"
-            aria-label="Password (8+ characters, a letter and a number)"
-            value={form.password} onChange={field('password')}
-            className="w-full bg-white border-2 border-line rounded-control px-4 py-3 text-ink placeholder:text-ink-muted outline-none focus:border-action focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-          />
-          <input
-            type="tel" placeholder="Phone number (optional)"
-            aria-label="Phone number (optional)"
-            value={form.phone} onChange={field('phone')}
-            className="w-full bg-white border-2 border-line rounded-control px-4 py-3 text-ink placeholder:text-ink-muted outline-none focus:border-action focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-          />
-
-          {error && <p className="text-retry bg-retry-soft border-2 border-retry rounded-control px-3 py-2 text-sm text-center font-semibold">{error}</p>}
-
-          <button
-            type="submit" disabled={loading}
-            className="w-full bg-action hover:bg-action-dark disabled:opacity-50 text-white font-extrabold py-4 rounded-control border-2 border-ink shadow-hard-sm text-lg transition-colors mt-2"
-          >
-            {loading ? 'Creating account…' : 'Create Account →'}
-          </button>
-        </form>
-
-        <p className="text-center text-ink-muted text-sm mt-6">
+    <AuthScreen
+      title="Parent account"
+      backHref="/auth/login"
+      backLabel="Back to parent sign in"
+      emoji="🌱"
+      heading="Create your account"
+      line="Follow your child's maths progress"
+      below={
+        <p className="text-center text-label text-ink-muted">
           Already have an account?{' '}
-          <Link href="/auth/login" className="text-action font-semibold hover:underline">
-            Sign in
-          </Link>
+          <Link href="/auth/login" className={textLinkClass}>Sign in</Link>
         </p>
-        <p className="text-center mt-4">
-          <Link href="/pricing" className="text-ink-muted text-xs hover:text-ink transition-colors">
-            View plans & pricing →
-          </Link>
-        </p>
-      </div>
-    </div>
+      }
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <Field id="parent-name" label="Your name" required autoComplete="name" value={form.name} onChange={field('name')} />
+        <Field
+          id="email" name="email" type="email" label="Email address" required autoComplete="username"
+          inputMode="email" value={form.email} onChange={field('email')}
+        />
+        <Field
+          id="new-password" name="password" type="password" label="Password" required minLength={8} maxLength={128}
+          autoComplete="new-password" help="8 or more characters, with a letter and a number."
+          value={form.password} onChange={field('password')}
+        />
+        <Field
+          id="phone" type="tel" label="Phone number (optional)" autoComplete="tel" inputMode="tel"
+          value={form.phone} onChange={field('phone')}
+        />
+        <FormMessage>{error}</FormMessage>
+        <Button type="submit" full loading={loading}>Create account</Button>
+      </form>
+    </AuthScreen>
   );
 }

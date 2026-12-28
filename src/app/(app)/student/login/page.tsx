@@ -1,7 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import Button from '@/components/ui/Button';
+import Card from '@/components/ui/Card';
+import { logError } from '@/lib/logger';
+import AuthScreen, { textLinkClass } from '../../auth/_parts/AuthScreen';
+import Field, { FormMessage, PinField } from '../../auth/_parts/Field';
+import { lookupMessage, studentSessionMessage, TRY_AGAIN } from '../../auth/_parts/messages';
 
 interface Child {
   id:   string;
@@ -24,17 +31,15 @@ export default function StudentLoginPage() {
 
     try {
       const res  = await fetch(`/api/student/lookup?email=${encodeURIComponent(email.trim().toLowerCase())}`);
-      const data = await res.json();
+      const data: { children?: Child[] } | null = await res.json().catch(() => null);
+      const found = !!data && Array.isArray(data.children) && data.children.length > 0;
+      const message = lookupMessage(res.status, found);
 
-      if (res.status === 429) {
-        setError('Too many tries. Please wait a minute and try again.');
-      } else if (!res.ok || !data.children?.length) {
-        setError("We couldn't find a profile for that email. Try the parent email you gave when you signed up.");
-      } else {
-        setChildren(data.children);
-      }
-    } catch {
-      setError("We couldn't finish that. Please try again.");
+      if (message || !data || !data.children) setError(message ?? TRY_AGAIN);
+      else setChildren(data.children);
+    } catch (err) {
+      logError('[student/login] lookup', err);
+      setError(TRY_AGAIN);
     } finally {
       setLoading(false);
     }
@@ -49,22 +54,18 @@ export default function StudentLoginPage() {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ studentId: child.id, ...(pinValue ? { pin: pinValue } : {}) }),
       });
-      const data = await res.json();
+      const data: { requiresPin?: boolean; requiresPinSetup?: boolean; grade?: number } | null =
+        await res.json().catch(() => null);
 
       if (!res.ok) {
         // If PIN is required, show PIN input
-        if (data.requiresPin) {
+        if (data && data.requiresPin) {
           setPinChild(child);
           setLoading(false);
           return;
         }
-        // Legacy account with no PIN — a parent must set one before login.
-        if (data.requiresPinSetup) {
-          setError('This account needs a PIN. Ask a parent to set one in the Parent dashboard.');
-          setLoading(false);
-          return;
-        }
-        setError(data.error || "We couldn't sign you in just now. Please try again.");
+        // (A legacy account with no PIN needs a parent to set one before login.)
+        setError(studentSessionMessage(res.status, { requiresPinSetup: !!(data && data.requiresPinSetup) }));
         setPin('');
         setLoading(false);
         return;
@@ -73,12 +74,13 @@ export default function StudentLoginPage() {
       localStorage.setItem('mathspark_student_id',   child.id);
       localStorage.setItem('mathspark_student_name', child.name);
       // Many screens read the grade from this device; without it they fall back to Grade 4.
-      if (typeof data.grade === 'number') {
+      if (data && typeof data.grade === 'number') {
         localStorage.setItem('mathspark_student_grade', String(data.grade));
       }
       router.push('/home');
-    } catch {
-      setError("We couldn't finish that. Please try again.");
+    } catch (err) {
+      logError('[student/login] sign in', err);
+      setError(TRY_AGAIN);
       setLoading(false);
     }
   }
@@ -89,93 +91,92 @@ export default function StudentLoginPage() {
     await selectChild(pinChild, pin);
   }
 
-  return (
-    <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 py-12">
-      <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
-          <div className="text-5xl mb-3">🌟</div>
-          <h1 className="text-2xl font-extrabold text-ink">Student login</h1>
-          <p className="text-ink-muted text-sm mt-1">Enter your parent's email to find your profile</p>
+  const below = (
+    <>
+      <Card>
+        <p className="text-label text-ink-muted text-center mb-3">New to MathSpark?</p>
+        <Button variant="secondary" full href="/start">Start here</Button>
+      </Card>
+      <p className="text-center text-label text-ink-muted">
+        Are you a parent?{' '}
+        <Link href="/auth/login" className={textLinkClass}>Parent sign in</Link>
+      </p>
+    </>
+  );
+
+  if (pinChild) {
+    return (
+      <AuthScreen
+        title="Student sign in"
+        backHref="/"
+        backLabel="Back to the front page"
+        emoji="🔒"
+        heading={`Hi ${pinChild.name}!`}
+        line="Type your 4-number PIN"
+        below={below}
+      >
+        <form onSubmit={handlePinSubmit} className="space-y-4">
+          <PinField
+            id="student-pin" label="Your PIN" autoFocus autoComplete="off"
+            value={pin} onChange={(v) => { setPin(v); setError(''); }}
+          />
+          <FormMessage>{error}</FormMessage>
+          <Button type="submit" full loading={loading} disabled={pin.length !== 4}>Let&apos;s go!</Button>
+          <Button variant="secondary" full onClick={() => { setPinChild(null); setPin(''); setError(''); }}>
+            Pick a different profile
+          </Button>
+        </form>
+      </AuthScreen>
+    );
+  }
+
+  if (children) {
+    return (
+      <AuthScreen
+        title="Student sign in"
+        backHref="/"
+        backLabel="Back to the front page"
+        emoji="👋"
+        heading="Who are you?"
+        line="Tap your name"
+        below={below}
+      >
+        <div className="space-y-3">
+          {children.map((child) => (
+            <Button key={child.id} variant="secondary" full disabled={loading} onClick={() => selectChild(child)}>
+              <span aria-hidden="true">🧑‍🎓</span> {child.name}
+            </Button>
+          ))}
+          <FormMessage>{error}</FormMessage>
+          <p className="text-center">
+            <button type="button" onClick={() => { setChildren(null); setError(''); }} className={textLinkClass}>
+              Use a different email
+            </button>
+          </p>
         </div>
+      </AuthScreen>
+    );
+  }
 
-        {pinChild ? (
-          <form onSubmit={handlePinSubmit} className="space-y-4">
-            <p className="text-ink-muted text-sm text-center mb-2">
-              Enter PIN for <span className="text-ink font-bold">{pinChild.name}</span>
-            </p>
-            <input
-              type="password"
-              inputMode="numeric"
-              maxLength={4}
-              autoFocus
-              value={pin}
-              onChange={(e) => { setPin(e.target.value.replace(/\D/g, '').slice(0, 4)); setError(''); }}
-              placeholder="••••"
-              aria-label="4-digit PIN"
-              className="w-full text-3xl font-bold text-center tracking-[0.5em] bg-white border-2 border-line rounded-control px-4 py-3 text-ink placeholder:text-ink-muted outline-none focus:border-action focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-            />
-            {error && <p className="text-retry bg-retry-soft border-2 border-retry rounded-control px-3 py-2 text-sm text-center font-semibold">{error}</p>}
-            <button
-              type="submit" disabled={loading || pin.length !== 4}
-              className="w-full bg-action hover:bg-action-dark disabled:opacity-50 text-white font-extrabold py-4 rounded-control border-2 border-ink shadow-hard-sm text-lg transition-colors"
-            >
-              {loading ? 'Verifying…' : 'Enter →'}
-            </button>
-            <button
-              type="button"
-              onClick={() => { setPinChild(null); setPin(''); setError(''); }}
-              className="w-full text-ink-muted text-sm py-2 hover:text-ink transition-colors"
-            >
-              ← Pick a different profile
-            </button>
-          </form>
-        ) : children ? (
-          <div className="space-y-3">
-            <p className="text-ink-muted text-sm text-center mb-4">Who are you?</p>
-            {children.map((child) => (
-              <button
-                key={child.id}
-                onClick={() => selectChild(child)}
-                disabled={loading}
-                className="w-full bg-white hover:bg-soft border-2 border-ink shadow-hard-sm rounded-control p-4 text-left flex items-center gap-4 transition-colors active:scale-[0.97]"
-              >
-                <span className="text-3xl">🧑‍🎓</span>
-                <span className="text-ink font-extrabold text-lg">{child.name}</span>
-                <span className="text-ink-muted ml-auto">→</span>
-              </button>
-            ))}
-            <button
-              onClick={() => setChildren(null)}
-              className="w-full text-ink-muted text-sm py-2 hover:text-ink transition-colors"
-            >
-              ← Use a different email
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleLookup} className="space-y-4">
-            <input
-              type="email" placeholder="Parent's email address" required autoComplete="email"
-              aria-label="Parent's email address"
-              value={email} onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-white border-2 border-line rounded-control px-4 py-3 text-ink placeholder:text-ink-muted outline-none focus:border-action focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-            />
-
-            {error && <p className="text-retry bg-retry-soft border-2 border-retry rounded-control px-3 py-2 text-sm text-center font-semibold">{error}</p>}
-
-            <button
-              type="submit" disabled={loading}
-              className="w-full bg-action hover:bg-action-dark disabled:opacity-50 text-white font-extrabold py-4 rounded-control border-2 border-ink shadow-hard-sm text-lg transition-colors"
-            >
-              {loading ? 'Finding…' : 'Find My Profile →'}
-            </button>
-          </form>
-        )}
-
-        <p className="text-center text-ink-muted text-xs mt-8">
-          Are you a parent?{' '}
-          <a href="/auth/login" className="text-action font-semibold">Sign in here →</a>
-        </p>
-      </div>
-    </div>
+  return (
+    <AuthScreen
+      title="Student sign in"
+      backHref="/"
+      backLabel="Back to the front page"
+      emoji="🌟"
+      heading="Welcome back!"
+      line="Type your parent's email to find your profile"
+      below={below}
+    >
+      <form onSubmit={handleLookup} className="space-y-4">
+        <Field
+          id="parent-email" type="email" label="Parent's email address" required autoComplete="email"
+          inputMode="email" value={email} onChange={(v) => { setEmail(v); setError(''); }}
+          help="The one a grown-up typed when you signed up."
+        />
+        <FormMessage>{error}</FormMessage>
+        <Button type="submit" full loading={loading}>Find my profile</Button>
+      </form>
+    </AuthScreen>
   );
 }
