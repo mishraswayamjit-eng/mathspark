@@ -25,11 +25,11 @@ export default function HeroDemo() {
   }, []);
 
   if (!q) return (
-    <div className="bg-white border-2 border-ink rounded-card p-5 space-y-3 animate-pulse shadow-hard-lg">
-      <div className="h-3 bg-gray-100 rounded w-1/2" />
-      <div className="h-4 bg-gray-100 rounded w-full" />
-      <div className="h-4 bg-gray-100 rounded w-4/5" />
-      {[0,1,2,3].map(i => <div key={i} className="h-11 bg-gray-100 rounded-control" />)}
+    <div className="bg-card border-2 border-ink rounded-card p-5 space-y-3 animate-pulse shadow-hard-lg">
+      <div className="h-3 bg-soft rounded w-1/2" />
+      <div className="h-4 bg-soft rounded w-full" />
+      <div className="h-4 bg-soft rounded w-4/5" />
+      {[0,1,2,3].map(i => <div key={i} className="h-11 bg-soft rounded-control" />)}
     </div>
   );
 
@@ -69,23 +69,23 @@ export default function HeroDemo() {
       {answered && (
         <>
           {isCorrect && (
-            <div className="absolute -top-3 right-3 bg-success text-white text-xs font-extrabold px-3 py-1.5 rounded-full border-2 border-ink z-10 animate-pop-in whitespace-nowrap">
+            <div className="absolute -top-3 right-3 bg-success text-white text-caption font-extrabold px-3 py-1.5 rounded-full border-2 border-ink z-10 animate-pop-in whitespace-nowrap">
               ✓ Correct!
             </div>
           )}
-          <div className="absolute -bottom-3 left-3 bg-star text-ink text-xs font-extrabold px-3 py-1.5 rounded-full border-2 border-ink z-10 animate-pop-in whitespace-nowrap">
+          <div className="absolute -bottom-3 left-3 bg-star text-ink text-caption font-extrabold px-3 py-1.5 rounded-full border-2 border-ink z-10 animate-pop-in whitespace-nowrap">
             <span aria-hidden="true">⭐ </span>+20 XP
           </div>
         </>
       )}
-      <div className="bg-white border-2 border-ink rounded-card p-5 shadow-hard-lg">
+      <div className="bg-card border-2 border-ink rounded-card p-5 shadow-hard-lg">
         <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-bold text-ink bg-soft border-2 border-line px-2 py-0.5 rounded-full">Real IPM Question</span>
+          <span className="ui-chip">Real IPM question</span>
           {!answered && (
-            <span className="text-xs font-bold text-ink-muted">Tap to answer</span>
+            <span className="text-caption font-bold text-ink-muted">Tap to answer</span>
           )}
         </div>
-        <p className="text-ink text-sm font-semibold leading-relaxed mb-4">{question.questionText}</p>
+        <p className="text-ink text-label font-semibold leading-relaxed mb-4">{question.questionText}</p>
         <div className="space-y-2">
           {opts.map((opt, i) => {
             const key     = OPT_KEYS[i];
@@ -98,7 +98,7 @@ export default function HeroDemo() {
                 disabled={answered || checking}
                 className={`flex items-center gap-3 border-2 rounded-control px-3 py-2.5 w-full text-left transition-colors duration-300 min-h-[48px] ${
                   !answered
-                    ? 'border-line bg-white text-ink hover:border-ink cursor-pointer active:scale-[0.98]'
+                    ? 'border-line bg-card text-ink hover:border-ink cursor-pointer active:scale-[0.98]'
                     : correct
                       ? 'border-success bg-success-soft text-ink'
                       : isSelected && !correct
@@ -106,14 +106,14 @@ export default function HeroDemo() {
                         : 'border-line text-ink opacity-40'
                 }`}
               >
-                <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                <span className={`w-6 h-6 rounded-full flex items-center justify-center text-caption font-bold shrink-0 ${
                   answered && correct ? 'bg-success text-white'
                   : answered && isSelected && !correct ? 'bg-retry text-white'
                   : 'bg-soft text-ink'
                 }`}>
                   {answered && correct ? '✓' : answered && isSelected && !correct ? '✗' : key}
                 </span>
-                <span className="text-sm">{opt}</span>
+                <span className="text-label">{opt}</span>
               </button>
             );
           })}
@@ -122,17 +122,17 @@ export default function HeroDemo() {
           <div className={`mt-3 flex items-center gap-2 border-2 rounded-control px-3 py-2 animate-fade-in ${
             isCorrect ? 'bg-success-soft border-success' : 'bg-retry-soft border-retry'
           }`}>
-            <span className={`text-[15px] font-extrabold ${isCorrect ? 'text-success' : 'text-retry'}`}>
-              {isCorrect ? 'Excellent thinking!' : 'Good try! The correct answer is shown above.'}
+            <span className={`text-label font-extrabold ${isCorrect ? 'text-success' : 'text-retry'}`}>
+              {isCorrect ? 'Excellent thinking!' : 'Good try! The answer is shown in green above.'}
             </span>
           </div>
         )}
         {showCta && (
           <Link
             href="/start"
-            className="mt-3 block w-full text-center bg-action text-white font-extrabold py-3 rounded-control border-2 border-ink shadow-hard-sm transition-colors hover:bg-action-dark animate-fade-in text-sm"
+            className="mt-3 flex items-center justify-center min-h-[48px] w-full text-center bg-action text-white font-extrabold py-3 rounded-control border-2 border-ink shadow-hard-sm transition-colors hover:bg-action-dark animate-fade-in text-label"
           >
-            Try More Questions — Free
+            Try more questions, free
           </Link>
         )}
       </div>
