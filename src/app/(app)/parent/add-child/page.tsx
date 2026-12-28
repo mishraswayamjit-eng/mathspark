@@ -4,6 +4,20 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
+import { logError } from '@/lib/logger';
+import PageHeader from '@/components/ui/PageHeader';
+import Card from '@/components/ui/Card';
+import Button from '@/components/ui/Button';
+import Field, { FormMessage, inputClass } from '../../auth/_parts/Field';
+import { TOO_MANY_TRIES, TRY_AGAIN } from '../../auth/_parts/messages';
+
+/** A plain message for each way adding a child can be turned down; the server's own text stays in the log. */
+function addChildMessage(status: number): string {
+  if (status === 429) return TOO_MANY_TRIES;
+  if (status === 400) return 'Please check the name and the grade. One parent account can have up to 5 children.';
+  if (status === 401) return 'Please sign in again to add a child.';
+  return TRY_AGAIN;
+}
 
 export default function AddChildPage() {
   const router         = useRouter();
@@ -29,71 +43,69 @@ export default function AddChildPage() {
         headers: { 'content-type': 'application/json' },
         body:    JSON.stringify({ name: name.trim(), grade: grade ?? 4 }),
       });
-      const data = await res.json();
 
-      if (!res.ok) { setError(data.error ?? "We couldn't finish that. Please try again."); setLoading(false); return; }
+      if (!res.ok) {
+        logError('[parent/add-child] add child', new Error(`HTTP ${res.status}`));
+        setError(addChildMessage(res.status));
+        setLoading(false);
+        return;
+      }
 
       router.push('/parent/dashboard');
-    } catch {
-      setError("We couldn't finish that. Please try again.");
+    } catch (err) {
+      logError('[parent/add-child] add child', err);
+      setError(TRY_AGAIN);
       setLoading(false);
     }
   }
 
+  function goBack(): void {
+    if (window.history.length > 1) router.back();
+    else router.push('/parent/dashboard');
+  }
+
   return (
-    <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 py-12">
-      <div className="w-full max-w-sm">
-        <button
-          onClick={() => window.history.length > 1 ? router.back() : router.push('/parent/dashboard')}
-          className="text-ink-muted text-sm font-semibold mb-6 flex items-center gap-1 hover:text-ink transition-colors"
-        >
-          ← Back
-        </button>
+    <div className="min-h-screen bg-paper animate-fade-in">
+      <PageHeader title="Add a child" onBack={goBack} backLabel="Back to the parent dashboard" />
+      <div className="max-w-lg mx-auto px-4 py-6 space-y-4">
+        <Card pop pad="lg">
+          <div className="text-center mb-5">
+            <div className="text-display mb-2" aria-hidden="true">👦</div>
+            <h2 className="font-display text-heading text-ink">Add a child</h2>
+            <p className="text-label text-ink-muted mt-1">Create your child&apos;s learning profile</p>
+          </div>
 
-        <div className="text-center mb-8">
-          <div className="text-5xl mb-3">👦</div>
-          <h1 className="text-2xl font-extrabold text-ink">Add a child</h1>
-          <p className="text-ink-muted text-sm mt-1">Create your child's learning profile</p>
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-ink-muted text-xs font-semibold mb-2">
-              Child's first name
-            </label>
-            <input
-              type="text" placeholder="e.g. Arjun" required
-              value={name} onChange={(e) => setName(e.target.value)}
-              className="w-full bg-white border-2 border-line rounded-control px-4 py-3 text-ink placeholder:text-ink-muted outline-none focus:border-action"
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <Field
+              id="child-name" name="name" label="Child's first name" placeholder="e.g. Arjun" required
+              autoComplete="off" value={name} onChange={setName}
             />
-          </div>
 
-          <div>
-            <label className="block text-ink-muted text-xs font-semibold mb-2">
-              Grade
-            </label>
-            <select
-              value={grade ?? ''} onChange={(e) => setGrade(Number(e.target.value))}
-              className="w-full bg-white border-2 border-line rounded-control px-4 py-3 text-ink outline-none focus:border-action"
-            >
-              <option value="" disabled className="bg-white">Select grade</option>
-              {[2, 3, 4, 5, 6, 7, 8, 9].map((g) => (
-                <option key={g} value={g} className="bg-white">Grade {g}</option>
-              ))}
-            </select>
-          </div>
+            <div>
+              <label htmlFor="child-grade" className="block text-label font-extrabold text-ink mb-1.5">
+                Grade
+              </label>
+              <select
+                id="child-grade"
+                value={grade ?? ''} onChange={(e) => setGrade(Number(e.target.value))}
+                className={inputClass}
+              >
+                <option value="" disabled>Select grade</option>
+                {[2, 3, 4, 5, 6, 7, 8, 9].map((g) => (
+                  <option key={g} value={g}>Grade {g}</option>
+                ))}
+              </select>
+            </div>
 
-          {error && <p className="text-retry bg-retry-soft border-2 border-retry rounded-control px-3 py-2 text-sm text-center font-semibold">{error}</p>}
+            <FormMessage>{error}</FormMessage>
 
-          <button
-            type="submit" disabled={loading || !grade}
-            className="w-full bg-action hover:bg-action-dark disabled:opacity-50 text-white font-extrabold py-4 rounded-control border-2 border-ink shadow-hard-sm text-lg transition-colors"
-          >
-            {loading ? 'Creating…' : 'Add Child →'}
-          </button>
-        </form>
+            <Button type="submit" full disabled={!grade} loading={loading}>
+              Add child
+            </Button>
+          </form>
+        </Card>
 
-        <p className="text-ink-muted text-xs text-center mt-4">
+        <p className="text-caption text-ink-muted text-center">
           {MONETIZATION_ENABLED
             ? 'After adding your child, subscribe to unlock full access.'
             : 'After adding your child, set a login PIN for them on your dashboard.'}
