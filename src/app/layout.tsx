@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     template: '%s | MathSpark',
   },
   description:
-    'Adaptive maths practice and IPM exam prep for children in Grades 2 to 9, with hints and step-by-step solutions. Free and child-safe.',
+    'Adaptive maths practice and IPM exam prep for children in Grades 4 and 5, with hints and step-by-step solutions. Free and child-safe.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'MathSpark — Maths Practice & IPM Prep',
-    description: 'Adaptive maths practice and IPM exam prep for Grades 2 to 9. Child-safe.',
+    description: 'Adaptive maths practice and IPM exam prep for Grades 4 and 5. Child-safe.',
     type: 'website',
     locale: 'en_IN',
   },

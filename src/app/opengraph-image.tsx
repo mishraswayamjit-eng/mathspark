@@ -44,7 +44,7 @@ export default function OgImage() {
             letterSpacing: 1,
           }}
         >
-          Grades 2 to 9 · IPM Exam Prep · India
+          Grades 4 and 5 · IPM Exam Prep · India
         </div>
         <div
           style={{
