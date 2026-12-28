@@ -1,13 +1,12 @@
+import PageHeader from '@/components/ui/PageHeader';
+import LoadingState from '@/components/ui/LoadingState';
+
 export default function LearnLoading() {
   return (
-    <div className="min-h-screen bg-paper pb-24 animate-pulse">
-      <div className="bg-ink px-4 py-4">
-        <div className="h-6 bg-white/20 rounded w-28" />
-      </div>
-      <div className="max-w-lg mx-auto px-4 pt-6 space-y-4">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="bg-white rounded-card p-5 border-2 border-line h-24" />
-        ))}
+    <div className="min-h-screen bg-paper pb-24">
+      <PageHeader title="Learn" subtitle="Pick a topic and see how far you are" />
+      <div className="max-w-lg mx-auto px-4 pt-5">
+        <LoadingState rows={6} label="Getting your topics ready" />
       </div>
     </div>
   );

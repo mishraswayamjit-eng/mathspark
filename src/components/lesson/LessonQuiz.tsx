@@ -2,12 +2,13 @@
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import KatexRenderer from '@/components/KatexRenderer';
+import Card from '@/components/ui/Card';
+import Button, { buttonClass } from '@/components/ui/Button';
 import type { QuizQuestion } from '@/types/lesson';
 import { answerFormatHint, isQuizAnswerRight } from './quizAnswer';
 
 interface LessonQuizProps {
   questions: QuizQuestion[];
-  accentColor: string;
   onComplete: (score: number, total: number) => void;
 }
 
@@ -103,18 +104,18 @@ export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
   return (
     <div className="animate-fade-in">
       {/* Header: score + streak + progress */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-3">
-          <span className="text-sm font-extrabold text-ink">
+          <span className="text-label font-extrabold text-ink">
             <span aria-hidden="true">⭐ </span>{score}/{questions.length}
           </span>
           {streak >= 2 && (
-            <span className="text-sm font-extrabold text-ink animate-pop-in">
+            <span className="text-label font-extrabold text-ink animate-pop-in">
               <span aria-hidden="true">🔥 </span>{streak} streak!
             </span>
           )}
         </div>
-        <p className="text-sm font-bold text-ink-muted">
+        <p className="text-label text-ink-muted">
           Q{qIndex + 1} of {questions.length}
         </p>
       </div>
@@ -133,21 +134,21 @@ export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
         {/* Story box for word problems */}
         {q.story && (
           <div className="bg-soft border-2 border-line rounded-control px-4 py-3 mb-4">
-            <p className="text-sm font-bold text-ink-muted mb-1">
+            <p className="text-caption text-ink-muted mb-1">
               <span aria-hidden="true">📖 </span>Story
             </p>
-            <p className="text-sm text-ink leading-relaxed">{q.story}</p>
+            <p className="text-body text-ink">{q.story}</p>
           </div>
         )}
 
         {/* Question */}
-        <div className="bg-white border-2 border-line rounded-card px-4 py-5 mb-4 text-center">
+        <Card pop className="px-4 py-5 mb-4 text-center">
           {hasLatex(q.question) ? (
-            <KatexRenderer latex={q.question} displayMode className="text-lg" />
+            <KatexRenderer latex={q.question} displayMode className="text-question" />
           ) : (
-            <p className="text-lg font-bold text-ink">{q.question}</p>
+            <p className="text-question text-ink">{q.question}</p>
           )}
-        </div>
+        </Card>
 
         {/* Input */}
         <div className="relative mb-4">
@@ -162,17 +163,17 @@ export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
             placeholder="Your answer..."
             aria-label="Your answer"
             aria-describedby={formatHint ? 'quiz-format-hint' : undefined}
-            className={`w-full px-4 py-3.5 rounded-control text-center text-lg font-bold border-2 outline-none transition-colors ${
+            className={`w-full min-h-[56px] px-4 py-3 rounded-control text-center text-question font-extrabold border-2 transition-colors placeholder:text-ink-muted placeholder:font-semibold ${
               feedback === 'correct'
                 ? 'border-success bg-success-soft text-success'
                 : feedback === 'miss'
                 ? 'border-retry bg-retry-soft text-ink'
-                : 'border-line bg-white text-ink focus:border-action'
+                : 'border-line bg-card text-ink focus:border-action'
             }`}
           />
           {/* How to write the answer, when it carries a unit. The numbers are left blank. */}
           {formatHint && !feedback && (
-            <p id="quiz-format-hint" className="text-sm font-semibold text-ink-muted text-center mt-2">
+            <p id="quiz-format-hint" className="text-label text-ink-muted text-center mt-2">
               Write it like this: {formatHint}
             </p>
           )}
@@ -182,17 +183,17 @@ export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
         <div aria-live="polite">
           {feedback === 'correct' && (
             <div className="text-center mb-4 animate-pop-in">
-              <p className="text-sm font-extrabold text-success">
+              <p className="text-body font-extrabold text-success">
                 <span aria-hidden="true">✅ </span>Great job!
               </p>
             </div>
           )}
           {feedback === 'miss' && (
-            <div className="bg-hint border-2 border-line rounded-control px-4 py-3 mb-4 text-center animate-fade-in">
-              <p className="text-sm font-bold text-ink">
+            <div className="ui-hint mb-4 text-center animate-fade-in">
+              <p className="text-label">
                 {MISS_LINES[qIndex % MISS_LINES.length]}
               </p>
-              <p className="text-base font-extrabold text-ink mt-1">
+              <p className="text-body font-extrabold mt-1">
                 The answer is {q.answer}
               </p>
             </div>
@@ -205,7 +206,7 @@ export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
             ref={continueRef}
             type="button"
             onClick={advance}
-            className="w-full ui-btn ui-btn-primary text-sm min-h-[48px]"
+            className={buttonClass({ full: true })}
           >
             {isLast ? 'Finish' : 'Next question'}
           </button>
@@ -213,14 +214,9 @@ export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
 
         {/* Check button */}
         {!feedback && (
-          <button
-            type="button"
-            onClick={check}
-            disabled={!input.trim()}
-            className="w-full ui-btn ui-btn-primary text-sm min-h-[48px]"
-          >
+          <Button onClick={check} disabled={!input.trim()} full>
             Check
-          </button>
+          </Button>
         )}
 
         {/* Hint toggle */}
@@ -228,15 +224,16 @@ export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
           <button
             type="button"
             onClick={() => setShowHint((h) => !h)}
-            className="w-full mt-3 min-h-[48px] text-sm font-bold text-action hover:text-action-dark transition-colors"
+            aria-expanded={showHint}
+            className="w-full mt-3 min-h-[48px] text-label font-extrabold text-action hover:text-action-dark transition-colors"
           >
             {showHint ? 'Hide hint' : 'Need a hint?'}
           </button>
         )}
 
         {showHint && !feedback && (
-          <div role="note" className="bg-hint border-2 border-dashed border-hint-ink rounded-control px-4 py-3 mt-2 animate-fade-in">
-            <p className="text-sm font-bold text-hint-ink">
+          <div role="note" className="ui-hint mt-2 animate-fade-in">
+            <p className="text-label">
               <span aria-hidden="true">💡 </span>{q.hint}
             </p>
           </div>

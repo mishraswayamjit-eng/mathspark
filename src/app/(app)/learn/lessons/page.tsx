@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useEffect, useState, useMemo } from 'react';
-import Link from 'next/link';
-import Sparky from '@/components/Sparky';
+import PageHeader from '@/components/ui/PageHeader';
+import LoadingState from '@/components/ui/LoadingState';
+import EmptyState from '@/components/ui/EmptyState';
+import { SparkyIntro } from '@/components/lesson/learnParts';
 import TopicGrid from '@/components/lesson/TopicGrid';
 import { LESSON_TOPICS } from '@/data/lessonTopics';
 import { gradeInRange } from '@/lib/sharedUtils';
@@ -54,43 +56,24 @@ export default function LessonsPage() {
 
   return (
     <div className="min-h-screen bg-paper pb-24">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        <Link
-          href="/learn"
-          className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center"
-          aria-label="Back"
-        >
-          &larr;
-        </Link>
-        <h1 className="text-white text-title">Concept Lessons</h1>
-      </div>
+      <PageHeader title="Concept Lessons" backHref="/learn" backLabel="Back" />
 
-      <div className="max-w-lg mx-auto px-4 pt-5">
-        {/* Intro box */}
-        <div className="bg-white rounded-card px-4 py-3 border-2 border-line mb-5 flex items-start gap-3">
-          <Sparky mood="happy" size={36} />
-          <div>
-            <p className="text-sm font-bold text-ink">
-              Learn new concepts step by step!
-            </p>
-            <p className="text-sm text-ink-muted mt-0.5">
-              Each topic has 5 levels with lessons and quizzes.
-            </p>
-          </div>
-        </div>
+      <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
+        <SparkyIntro
+          title="Learn new concepts step by step!"
+          line="Each topic has 5 levels with lessons and quizzes."
+        />
 
-        {/* Loading */}
-        {(loading || grade === null) && (
-          <div className="grid grid-cols-2 gap-3 animate-pulse">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="bg-white rounded-card p-4 border-2 border-line h-44" />
-            ))}
-          </div>
-        )}
-
-        {/* Topic grid */}
-        {!loading && grade !== null && (
+        {loading || grade === null ? (
+          <LoadingState rows={5} label="Getting your lessons ready" />
+        ) : visibleTopics.length === 0 ? (
+          <EmptyState
+            mood="thinking"
+            title="No lessons for your grade yet"
+            line="Your topics are ready for you!"
+            action={{ label: 'Go to my topics', href: '/learn' }}
+          />
+        ) : (
           <TopicGrid topics={visibleTopics} progress={topicProgress} />
         )}
       </div>
