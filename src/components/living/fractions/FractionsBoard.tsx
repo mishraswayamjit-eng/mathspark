@@ -43,6 +43,8 @@ const PAD = 8;
 const TAPE_BORDER = 2;
 /** The strip a written line is pinned in at the foot of the board, when the camera cannot show it in place. */
 const PIN_H = 42;
+/** Below the rows kept in view while a line is pinned: room for a plumb line's dot, then nothing. */
+const PIN_CLEAR = 9;
 
 const INK = {
   a: 'var(--color-action)',
@@ -238,6 +240,13 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       y = Math.min(0, y);
       // Pin only if the line really is out of view where the camera stops.
       if (foot > 0 && cur.y + y >= 0 && cur.y + cur.h + y <= stageH) foot = 0;
+      // While a line is pinned, nothing below the rows kept in view shows above the strip
+      // (a sliver of the answer's ring, the next row's note): the rows after them are hidden
+      // and the board stops just under them, so older plumb lines end there too.
+      const keep = Math.max(...(frame?.lineUp?.rows ?? [state.current]));
+      qa('[data-row]').forEach((el) => { el.style.clipPath = foot > 0 && Number(el.dataset.row) > keep ? 'inset(100%)' : ''; });
+      const clipAt = Math.round(bottom + PIN_CLEAR);
+      board.style.clipPath = foot > 0 ? `polygon(-100px -100px, calc(100% + 100px) -100px, calc(100% + 100px) ${clipAt}px, -100px ${clipAt}px)` : '';
       board.dataset.camY = String(y);
       const pin = pinRef.current;
       if (pin) {
