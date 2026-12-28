@@ -32,7 +32,7 @@ export function reframePlanReason(reason: string): string {
   if (reason.includes('Very low accuracy'))             return 'Great topic to build on!';
   if (reason.includes('Not practiced in'))              return "Time to refresh — it's been a while!";
   if (reason.includes('% of question types explored'))  return 'New question types to discover!';
-  if (reason.includes('High exam frequency'))           return 'Appears often in exams — high impact!';
+  if (reason.includes('High exam frequency'))           return 'Comes up a lot in exams!';
   if (reason.includes('You marked this as a focus'))    return 'Your focus area — keep going!';
   if (reason.includes('No mock test in'))               return 'Time for a fresh mock test';
   if (reason.includes('Very few question types'))       return 'New question types to discover!';
