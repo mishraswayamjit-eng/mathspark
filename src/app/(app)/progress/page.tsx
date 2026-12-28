@@ -1,16 +1,33 @@
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
+import type { ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Sparky from '@/components/Sparky';
-import AvatarLink from '@/components/shell/AvatarLink';
 import { useStudent } from '@/components/shell/StudentProvider';
 import { resolveStudentId } from '@/components/shell/restoreStudentId';
 import type { DashboardData } from '@/types';
+import type { HomeRecentActivity } from '@/lib/student/homeData';
 import { logError } from '@/lib/logger';
+import PageHeader from '@/components/ui/PageHeader';
+import Card from '@/components/ui/Card';
+import Button from '@/components/ui/Button';
+import ListRow from '@/components/ui/ListRow';
+import SectionTitle from '@/components/ui/SectionTitle';
+import EmptyState from '@/components/ui/EmptyState';
+import LoadingState from '@/components/ui/LoadingState';
+import { masteryBand } from '@/lib/masteryBand';
+import {
+  countInBand,
+  groupTopicsByBand,
+  progressHero,
+  readinessNote,
+  readinessScore,
+} from '@/lib/student/progressView';
+import type { ProgressTopic, TopicBandGroup } from '@/lib/student/progressView';
 
-// ── Mastery helpers ───────────────────────────────────────────────────────────
+// ── Data shapes ───────────────────────────────────────────────────────────────
 
 /**
  * One topic as GET /api/dashboard reports it for a keyed grade (Grade 5 and
@@ -36,16 +53,6 @@ type ProgressData = DashboardData & {
   nodeTopicsMastered?: number | null;
 };
 
-/** One topic on this page, whichever source it came from. */
-interface TopicEntry {
-  id: string;
-  name: string;
-  attempted: number;
-  correct: number;
-  /** Practice link that opens exactly this topic. */
-  href: string;
-}
-
 /** Sign-in is gone: forget this device's child and ask them to log in again. */
 function clearChildFromDevice(): void {
   try {
@@ -63,35 +70,80 @@ function clearChildFromDevice(): void {
   }
 }
 
-function accuracyPct(t: { attempted: number; correct: number }) {
-  return t.attempted > 0 ? Math.round((t.correct / t.attempted) * 100) : 0;
+// ── Pieces ────────────────────────────────────────────────────────────────────
+
+const RING_R = 46;
+const RING_LENGTH = 2 * Math.PI * RING_R;
+
+/** The ring in the hero: how much of the grade is mastered, with the count in the middle. */
+function MasteredRing({ mastered, total, pct }: { mastered: number; total: number; pct: number }) {
+  return (
+    <div
+      className="relative w-28 h-28 shrink-0"
+      role="img"
+      aria-label={`${mastered} of ${total} topics mastered`}
+    >
+      <svg width="112" height="112" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r={RING_R} strokeWidth="8" className="fill-none stroke-line" />
+        {pct > 0 && (
+          <circle
+            cx="50" cy="50" r={RING_R}
+            strokeWidth="8"
+            strokeDasharray={RING_LENGTH}
+            strokeDashoffset={RING_LENGTH * (1 - pct / 100)}
+            strokeLinecap="round"
+            transform="rotate(-90 50 50)"
+            className="fill-none stroke-success"
+          />
+        )}
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center" aria-hidden="true">
+        <span className="font-display text-display text-ink leading-none">{mastered}</span>
+        <span className="text-caption text-ink-muted">{`of ${total}`}</span>
+      </div>
+    </div>
+  );
 }
 
-function masteryLevel(pct: number) {
-  if (pct >= 90) return { label: 'Mastered', color: '#12805c', emoji: '✅', bg: '#dff6ea' };
-  if (pct >= 75) return { label: 'Strong',   color: '#0e7490', emoji: '💪', bg: '#dff3f8' };
-  if (pct >= 50) return { label: 'Developing',color: '#5a4300', emoji: '🔄', bg: '#fff1b8' };
-  return                 { label: 'Needs Practice', color: '#c62f3d', emoji: '🎯', bg: '#fde8ea' };
+function StatChip({ emoji, children }: { emoji: string; children: ReactNode }) {
+  return (
+    <div className="flex items-center gap-1.5 bg-card rounded-tile px-3 py-1.5 border-2 border-line min-h-[48px]">
+      <span className="text-label" aria-hidden="true">{emoji}</span>
+      <span className="text-label font-extrabold text-ink">{children}</span>
+    </div>
+  );
 }
 
-function readinessLabel(score: number) {
-  if (score >= 90) return { text: 'Exam Ready! Keep polishing.', emoji: '🏆' };
-  if (score >= 75) return { text: 'Almost there. Focus on weak spots.', emoji: '💪' };
-  if (score >= 60) return { text: 'Good foundation. Need more practice.', emoji: '🔄' };
-  if (score >= 40) return { text: 'Building up. Consistency is key.', emoji: '🎯' };
-  return { text: 'Early stages. Daily practice will make a big difference.', emoji: '🌱' };
-}
-
-// ── Mistake pattern type ──────────────────────────────────────────────────────
-
-interface MistakePattern {
-  id: string;
-  name: string;
-  emoji: string;
-  category: string;
-  description: string;
-  howToFix: string;
-  frequency: string;
+/** One mastery band: its name (which is also the key to the colours) and its topics. */
+function BandGroup({ group }: { group: TopicBandGroup }) {
+  const { band, topics } = group;
+  return (
+    <div>
+      <h3
+        className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-label font-extrabold ${band.soft} ${band.text} ${band.border}`}
+      >
+        <span aria-hidden="true">{band.emoji}</span>
+        {band.label}
+        <span className="sr-only">: </span>
+        <span>{topics.length}</span>
+      </h3>
+      <ul className="grid grid-cols-2 gap-2 mt-2">
+        {topics.map((t) => (
+          <li key={t.id}>
+            <Link
+              href={t.href}
+              className={`h-full min-h-[64px] rounded-tile border-2 px-3 py-2 flex flex-col justify-center hover:border-ink active:scale-[0.98] transition-[border-color,transform] ${band.soft} ${band.border}`}
+            >
+              <span className="text-label font-extrabold text-ink line-clamp-2 break-words">{t.name}</span>
+              <span className={`text-caption ${band.text}`}>
+                {t.attempted > 0 ? `${t.correct} of ${t.attempted} right` : 'Tap to start'}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -100,7 +152,10 @@ export default function ProgressPage() {
   const router = useRouter();
   const { student: shellStudent } = useStudent();
   const [data, setData] = useState<ProgressData | null>(null);
-  const [mistakes, setMistakes] = useState<MistakePattern[]>([]);
+  // "Lately" comes from the Home data, which names the topic inside a keyed
+  // grade ("Fractions", not "Grade 5"). It arrives on its own and the section
+  // simply stays away if it cannot be fetched.
+  const [lately, setLately] = useState<HomeRecentActivity[]>([]);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState(false);
 
@@ -113,56 +168,58 @@ export default function ProgressPage() {
       if (who.status === 'signed-out') { router.replace('/start'); return; }
       if (who.status === 'unknown') { setFetchError(true); setLoading(false); return; }
       loadProgress();
+      loadLately();
     });
 
     function loadProgress(): void {
-      // The sign-in has run out (or the account is gone). That is not a connection
-      // problem: send the child to log in again, and keep the loading screen up
-      // meanwhile instead of telling them to check their connection.
-      let signedOut = false;
-
-      Promise.all([
-        fetch('/api/dashboard', { cache: 'no-store' }).then((r) => {
+      fetch('/api/dashboard', { cache: 'no-store' })
+        .then((r) => {
+          // The sign-in has run out (or the account is gone). That is not a
+          // connection problem: send the child to log in again, and keep the
+          // loading screen up meanwhile.
           if (r.status === 401 || r.status === 404) {
-            signedOut = true;
-            throw new Error('Signed out');
+            if (!cancelled) {
+              clearChildFromDevice();
+              router.replace('/student/login');
+            }
+            return null;
           }
           if (!r.ok) throw new Error('Dashboard fetch failed');
           return r.json();
-        }),
-        fetch('/api/mistake-patterns').then((r) => r.ok ? r.json() : { patterns: [] }).catch((err) => { logError('[progress] fetch mistake-patterns', err); return { patterns: [] }; }),
-      ])
-        .then(([dashData, mistakeData]) => {
-          if (cancelled) return;
+        })
+        .then((dashData: ProgressData | null) => {
+          if (cancelled || !dashData) return;
           setData(dashData);
-          setMistakes(mistakeData.patterns ?? []);
           setLoading(false);
         })
         .catch((err) => {
           if (cancelled) return;
-          if (signedOut) {
-            clearChildFromDevice();
-            router.replace('/student/login');
-            return;
-          }
-          logError('[fetch]', err);
+          logError('[progress] fetch dashboard', err);
           setFetchError(true);
           setLoading(false);
         });
     }
 
+    function loadLately(): void {
+      fetch('/api/home', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((home: { recentActivity?: unknown } | null) => {
+          if (cancelled || !home || !Array.isArray(home.recentActivity)) return;
+          setLately(home.recentActivity as HomeRecentActivity[]);
+        })
+        .catch((err) => logError('[progress] fetch recent activity', err));
+    }
+
     return () => { cancelled = true; };
   }, []);  // eslint-disable-line react-hooks/exhaustive-deps
 
-  const topics = data?.topics ?? [];
-  const streakDays = data?.stats?.streakDays ?? 0;
+  const topics = data?.topics;
+  const nodeTopics = data?.nodeTopics;
 
   // The topics this page lists. A keyed grade (Grade 5 …) keeps all its
   // questions under ONE database topic, so `topics` is a single row for the
   // whole grade; its real topics come as `nodeTopics`, each with its own link.
-  const nodeTopics = data?.nodeTopics;
-  const hasNodeTopics = Array.isArray(nodeTopics) && nodeTopics.length > 0;
-  const topicRows: TopicEntry[] = useMemo(() => {
+  const topicRows: ProgressTopic[] = useMemo(() => {
     if (Array.isArray(nodeTopics) && nodeTopics.length > 0) {
       return nodeTopics.map((t) => ({
         id: t.id,
@@ -172,7 +229,7 @@ export default function ProgressPage() {
         href: t.href,
       }));
     }
-    return topics.map((t) => ({
+    return (topics ?? []).map((t) => ({
       id: t.id,
       name: t.name,
       attempted: t.attempted,
@@ -181,102 +238,28 @@ export default function ProgressPage() {
     }));
   }, [nodeTopics, topics]);
 
+  // The bands are worked out once and used for the hero AND the list, so the
+  // number at the top always matches what the child can count below.
+  const groups = useMemo(() => groupTopicsByBand(topicRows), [topicRows]);
+
+  const weeklyData = data?.weeklyData;
   const maxBar = useMemo(
-    () => Math.max(...(data?.weeklyData ?? []).map((d) => d.count), 1),
-    [data?.weeklyData],
+    () => Math.max(...(weeklyData ?? []).map((d) => d.count), 1),
+    [weeklyData],
   );
-
-  // Compute accuracy & readiness
-  const { totalAttempted, totalCorrect, overallAccuracy } = useMemo(() => {
-    const attempted = topics.reduce((s, t) => s + t.attempted, 0);
-    const correct = topics.reduce((s, t) => s + t.correct, 0);
-    const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
-    return { totalAttempted: attempted, totalCorrect: correct, overallAccuracy: accuracy };
-  }, [topics]);
-
-  const attemptedTopics = useMemo(
-    () => topicRows.filter((t) => t.attempted > 0),
-    [topicRows],
-  );
-
-  // Coverage: how many of the grade's topics the child has started.
-  const practiceConsistency = Math.min(100, Math.round((streakDays / 7) * 100));
-  const readinessScore = attemptedTopics.length > 0 && topicRows.length > 0
-    ? Math.round(overallAccuracy * 0.6 + practiceConsistency * 0.25 + Math.min(100, (attemptedTopics.length / topicRows.length) * 100) * 0.15)
-    : 0;
-  const readiness = readinessLabel(readinessScore);
-
-  // Strengths & weaknesses
-  const strengths = useMemo(
-    () => attemptedTopics
-      .filter((t) => t.attempted >= 5 && accuracyPct(t) >= 80)
-      .sort((a, b) => accuracyPct(b) - accuracyPct(a)),
-    [attemptedTopics],
-  );
-
-  const weakAreas = useMemo(
-    () => attemptedTopics
-      .filter((t) => t.attempted >= 3 && accuracyPct(t) < 60)
-      .sort((a, b) => accuracyPct(a) - accuracyPct(b)),
-    [attemptedTopics],
-  );
-
-  // Top 3 mistake patterns (most relevant — "Very High" frequency first)
-  const topMistakes = useMemo(() => {
-    const freqOrder: Record<string, number> = { 'Very High': 0, 'High': 1, 'Medium': 2, 'Low': 3 };
-    return [...mistakes]
-      .sort((a, b) => (freqOrder[a.frequency] ?? 4) - (freqOrder[b.frequency] ?? 4))
-      .slice(0, 3);
-  }, [mistakes]);
-
-  // Recommendations
-  const recommendations = useMemo(() => {
-    const recs: { emoji: string; text: string; link: string }[] = [];
-    if (topMistakes.length > 0) {
-      recs.push({
-        emoji: '🔍',
-        text: `Learn about the "${topMistakes[0].name}" mistake pattern — it's very common!`,
-        link: '/learn/mistakes',
-      });
-    }
-    if (weakAreas.length > 0) {
-      recs.push({
-        emoji: '🎯',
-        text: `Practice ${weakAreas[0].name} — you're at ${accuracyPct(weakAreas[0])}%. A few drills will help!`,
-        link: weakAreas[0].href,
-      });
-    }
-    if (strengths.length > 0) {
-      recs.push({
-        emoji: '⭐',
-        text: `Keep ${strengths[0].name} sharp with a quick review this week!`,
-        link: strengths[0].href,
-      });
-    }
-    if (recs.length < 3) {
-      recs.push({
-        emoji: '📝',
-        text: 'Try a test to see how ready you are for the exam!',
-        link: '/test',
-      });
-    }
-    return recs;
-  }, [topMistakes, weakAreas, strengths]);
-
-  // Readiness ring
-  const ringR = 46;
-  const ringCircumference = 2 * Math.PI * ringR;
-  const ringOffset = ringCircumference * (1 - readinessScore / 100);
-  const ringColor = readinessScore >= 75 ? '#12805c' : readinessScore >= 50 ? '#f5a400' : '#c62f3d';
 
   if (!loading && (fetchError || !data)) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-4 pb-24">
-        <p className="text-ink font-extrabold text-lg">Oops! Sparky tripped over a number</p>
-        <p className="text-ink-muted text-sm">Could not load progress data. Check your connection.</p>
-        <button onClick={() => window.location.reload()} className="min-h-[48px] bg-action text-white border-2 border-ink shadow-hard-sm font-extrabold px-6 py-2.5 rounded-control text-sm active:scale-95 transition-transform">
-          Retry
-        </button>
+      <div className="min-h-screen bg-paper pb-24">
+        <PageHeader title="My progress" avatar />
+        <div className="max-w-lg mx-auto px-4 pt-4">
+          <EmptyState
+            mood="thinking"
+            title="Sparky could not find your progress"
+            line="Check your connection and try again."
+            action={{ label: 'Try again', onClick: () => window.location.reload() }}
+          />
+        </div>
       </div>
     );
   }
@@ -284,43 +267,46 @@ export default function ProgressPage() {
   if (loading || !data) {
     return (
       <div className="min-h-screen bg-paper pb-24">
-        <div className="bg-ink px-4 py-4 flex items-center gap-3">
-          <div className="h-5 bg-white/20 rounded w-24 animate-pulse" />
-        </div>
-        <div className="max-w-lg mx-auto px-4 pt-5 space-y-4">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-white rounded-card p-4 border-2 border-line animate-pulse h-28" />
-          ))}
+        <PageHeader title="My progress" avatar />
+        <div className="max-w-lg mx-auto px-4 pt-4">
+          <LoadingState rows={4} shape="card" label="Getting your progress ready" />
         </div>
       </div>
     );
   }
 
-  const { student, stats, weeklyData } = data;
-  // Topics mastered. For a keyed grade the Progress table has one row for the
-  // whole grade, so the count comes from the per-topic rows instead.
-  const masteredCount = hasNodeTopics && typeof data.nodeTopicsMastered === 'number'
-    ? data.nodeTopicsMastered
-    : stats.topicsMastered;
+  const { student, stats } = data;
+  const week = Array.isArray(weeklyData) ? weeklyData : [];
+
+  const totalAttempted = data.topics.reduce((s, t) => s + t.attempted, 0);
+  const totalCorrect = data.topics.reduce((s, t) => s + t.correct, 0);
+  const overallRightPct = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+
+  const totalTopics = topicRows.length;
+  const startedCount = totalTopics - countInBand(groups, 'not_started');
+  const masteredCount = countInBand(groups, 'mastered');
+  const hero = progressHero(masteredCount, startedCount, totalTopics);
+  const hasPractised = startedCount > 0;
+
+  const readiness = readinessScore({
+    rightPct: overallRightPct,
+    streakDays: stats.streakDays,
+    topicsStarted: startedCount,
+    topicsTotal: totalTopics,
+  });
+  const readinessWords = readinessNote(readiness);
 
   return (
     <div className="min-h-screen bg-paper pb-24">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        <div className="flex-1 min-w-0">
-          <h1 className="text-white text-title">My Progress</h1>
-          <p className="text-white/70 text-[13px] font-semibold truncate">{student.name} &middot; Grade {student.grade}</p>
-        </div>
-        <AvatarLink />
-      </div>
+      <PageHeader title="My progress" subtitle={`${student.name} · Grade ${student.grade}`} avatar />
 
-      <div className="max-w-lg mx-auto px-4 pt-5 space-y-4">
+      <div className="max-w-lg mx-auto px-4 pt-4 space-y-4 animate-fade-in">
 
-        {/* ── MY PROGRESS | LEAGUE ─────────────────────────────────── */}
+        {/* ── My progress | League ─────────────────────────────────── */}
         <nav aria-label="Progress sections" className="flex gap-1 bg-soft border-2 border-line rounded-control p-1">
           <span
             aria-current="page"
-            className="flex-1 min-h-[48px] flex items-center justify-center rounded-note bg-white border-2 border-ink text-label font-extrabold text-ink"
+            className="flex-1 min-h-[48px] flex items-center justify-center rounded-note bg-card border-2 border-ink text-label font-extrabold text-ink"
           >
             My progress
           </span>
@@ -332,246 +318,135 @@ export default function ProgressPage() {
           </Link>
         </nav>
 
-        {/* ── AT A GLANCE ──────────────────────────────────────────── */}
-        <div className="bg-white rounded-card p-4 border-2 border-line">
-          <h2 className="text-title text-ink mb-3">At a Glance</h2>
-          <div className="grid grid-cols-4 gap-2">
-            {[
-              { value: stats.totalSolved, label: 'Solved', emoji: '✅', color: '#12805c' },
-              { value: `${overallAccuracy}%`, label: 'Accuracy', emoji: '🎯', color: overallAccuracy >= 70 ? '#12805c' : '#5a4300' },
-              { value: `${stats.streakDays}d`, label: 'Streak', emoji: '🔥', color: '#1d2a4d' },
-              { value: `${masteredCount}`, label: 'Mastered', emoji: '⭐', color: '#12805c' },
-            ].map((s) => (
-              <div key={s.label} className="text-center">
-                <span className="text-lg" aria-hidden="true">{s.emoji}</span>
-                <p className="text-lg font-extrabold" style={{ color: s.color }}>{s.value}</p>
-                <p className="text-xs font-bold text-ink-muted">{s.label}</p>
+        {/* ── 1. Hero: how many topics are mastered ────────────────── */}
+        <Card as="section" pop aria-label="Topics mastered">
+          <div className="flex items-center gap-4">
+            {hasPractised ? (
+              <MasteredRing mastered={masteredCount} total={totalTopics} pct={hero.pct} />
+            ) : (
+              <div className="shrink-0">
+                <Sparky mood="happy" size={88} />
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── EXAM READINESS ───────────────────────────────────────── */}
-        <div className="bg-white rounded-card p-4 border-2 border-line flex items-center gap-4">
-          <svg width="100" height="100" viewBox="0 0 100 100" className="shrink-0">
-            <circle cx="50" cy="50" r={ringR} stroke="#d3deee" strokeWidth="8" fill="none" />
-            <circle
-              cx="50" cy="50" r={ringR}
-              stroke={ringColor}
-              strokeWidth="8"
-              fill="none"
-              strokeDasharray={ringCircumference}
-              strokeDashoffset={ringOffset}
-              strokeLinecap="round"
-              transform="rotate(-90 50 50)"
-              style={{ transition: 'stroke-dashoffset 1s ease' }}
-            />
-            <text x="50" y="46" textAnchor="middle" fontSize="20" fontWeight="800" fill={ringColor}>{readinessScore}</text>
-            <text x="50" y="60" textAnchor="middle" fontSize="8" fill="#5d6b8c">/ 100</text>
-          </svg>
-          <div>
-            <p className="text-sm font-extrabold text-ink">Exam Readiness</p>
-            <p className="text-xs text-ink-muted font-medium mt-0.5">
-              <span aria-hidden="true">{readiness.emoji} </span>{readiness.text}
-            </p>
-          </div>
-        </div>
-
-        {/* ── WEEKLY ACTIVITY ──────────────────────────────────────── */}
-        <div className="bg-white rounded-card p-4 border-2 border-line">
-          <h2 className="text-title text-ink mb-3">This Week</h2>
-          <div className="flex items-end gap-1.5 h-24">
-            {weeklyData.map(({ date, count }) => (
-              <div key={date} className="flex-1 flex flex-col items-center gap-1">
-                <span className="text-xs text-ink-muted font-semibold min-h-[12px]">
-                  {count > 0 ? count : ''}
-                </span>
-                <div className="w-full relative bg-soft rounded-sm h-[56px]">
-                  <div
-                    className="absolute bottom-0 left-0 right-0 rounded-sm transition-[height] duration-500 bg-action"
-                    style={{
-                      height: count > 0 ? `${Math.max(4, Math.round((count / maxBar) * 56))}px` : '0px',
-                    }}
-                  />
-                </div>
-                <span className="text-xs text-ink-muted font-bold">{date}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── STRENGTHS ────────────────────────────────────────────── */}
-        {strengths.length > 0 && (
-          <div className="bg-white rounded-card p-4 border-2 border-line">
-            <h2 className="text-title text-ink mb-3">
-              <span aria-hidden="true">💪 </span>Strengths — What You&apos;re Great At
-            </h2>
-            <div className="space-y-2">
-              {strengths.slice(0, 4).map((t) => {
-                const pct = accuracyPct(t);
-                return (
-                  <div key={t.id} className="flex items-center gap-3 bg-success-soft rounded-control px-3 py-2.5 border-2 border-success">
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs font-extrabold text-ink truncate">{t.name}</p>
-                      <p className="text-xs text-ink-muted font-bold">{t.correct}/{t.attempted} correct</p>
-                    </div>
-                    <span className="text-label font-extrabold text-success shrink-0">{pct}%</span>
-                  </div>
-                );
-              })}
+            )}
+            <div className="flex-1 min-w-0">
+              <h2 className="font-display text-heading text-ink leading-tight">{hero.title}</h2>
+              <p className="text-label text-ink-muted mt-1">{hero.line}</p>
             </div>
           </div>
+          {hasPractised ? (
+            <div className="flex items-center gap-2 flex-wrap mt-3">
+              <StatChip emoji="✅">{`${stats.totalSolved} solved`}</StatChip>
+              <StatChip emoji="🔥">
+                {stats.streakDays > 0
+                  ? `${stats.streakDays} day streak`
+                  : 'No streak yet'}
+              </StatChip>
+              <StatChip emoji="🎯">{`${overallRightPct}% right`}</StatChip>
+            </div>
+          ) : (
+            <div className="mt-3">
+              <Button href="/practice" full>
+                Start practising <span aria-hidden="true">→</span>
+              </Button>
+            </div>
+          )}
+        </Card>
+
+        {/* ── 2. Topics, by how well the child knows them ──────────── */}
+        {groups.length > 0 && (
+          <section className="space-y-3">
+            <SectionTitle>My topics</SectionTitle>
+            <p className="text-label text-ink-muted">Tap a topic to practise it.</p>
+            {groups.map((group) => (
+              <BandGroup key={group.band.id} group={group} />
+            ))}
+          </section>
         )}
 
-        {/* ── AREAS TO STRENGTHEN ──────────────────────────────────── */}
-        {weakAreas.length > 0 && (
-          <div className="bg-white rounded-card p-4 border-2 border-line">
-            <h2 className="text-title text-ink mb-3">
-              <span aria-hidden="true">🎯 </span>Areas to Strengthen
-            </h2>
-            <div className="space-y-2">
-              {weakAreas.slice(0, 4).map((t) => {
-                const pct = accuracyPct(t);
+        {/* ── 3. Lately ────────────────────────────────────────────── */}
+        {lately.length > 0 && (
+          <Card as="section">
+            <SectionTitle>Lately</SectionTitle>
+            <ul className="space-y-3 mt-2">
+              {lately.slice(0, 3).map((act, i) => {
+                const band = masteryBand(act.pct);
                 return (
-                  <Link
-                    key={t.id}
-                    href={t.href}
-                    className="flex items-center gap-3 bg-hint rounded-control px-3 py-2.5 border-2 border-hint-ink active:bg-white transition-colors"
-                  >
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs font-extrabold text-ink truncate">{t.name}</p>
-                      <p className="text-xs text-hint-ink font-bold">{pct}% — keep practicing!</p>
-                    </div>
-                    <span className="text-xs font-extrabold text-action shrink-0">Practice →</span>
-                  </Link>
+                  <li key={i} className="flex items-center gap-3">
+                    <span className="w-12 h-12 rounded-tile bg-soft border-2 border-line flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
+                      📚
+                    </span>
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-label font-extrabold text-ink truncate">{act.topicName}</span>
+                      <span className="block text-caption text-ink-muted">{`${act.correct} of ${act.attempted} right · ${act.timeAgo}`}</span>
+                    </span>
+                    <span className={`text-label font-extrabold ${band.text}`}>{`${act.pct}%`}</span>
+                  </li>
                 );
               })}
-            </div>
-          </div>
+            </ul>
+          </Card>
         )}
 
-        {/* ── TOP 3 MISTAKE PATTERNS ───────────────────────────────── */}
-        {topMistakes.length > 0 && (
-          <div className="bg-white rounded-card p-4 border-2 border-line">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-title text-ink">
-                <span aria-hidden="true">🔍 </span>Mistakes to Watch For
-              </h2>
-              <Link href="/learn/mistakes" className="text-xs font-bold text-action">See all →</Link>
-            </div>
-            <div className="space-y-2.5">
-              {topMistakes.map((m) => (
-                <div key={m.id} className="bg-soft rounded-control p-3 border-2 border-line">
-                  <div className="flex items-start gap-2">
-                    <span className="text-lg shrink-0" aria-hidden="true">{m.emoji}</span>
-                    <div className="flex-1">
-                      <p className="text-xs font-extrabold text-ink">{m.name}</p>
-                      <p className="text-xs text-ink-muted font-medium mt-0.5 line-clamp-2">{m.description}</p>
-                      <p className="text-xs text-ink font-bold mt-1">Fix: {m.howToFix.slice(0, 80)}…</p>
-                    </div>
+        {/* ── 4. This week ─────────────────────────────────────────── */}
+        {week.length > 0 && (
+          <Card as="section">
+            <SectionTitle>This week</SectionTitle>
+            <p className="text-label text-ink-muted">Questions you answered each day</p>
+            <div className="flex items-end gap-1.5 mt-3">
+              {week.map(({ date, count }) => (
+                <div key={date} className="flex-1 flex flex-col items-center gap-1">
+                  <span className="text-caption text-ink-muted min-h-[18px]">
+                    {count > 0 ? count : ''}
+                  </span>
+                  <div className="w-full relative bg-soft rounded-sm h-14">
+                    <div
+                      className="absolute bottom-0 left-0 right-0 rounded-sm transition-[height] duration-500 bg-action"
+                      style={{
+                        height: count > 0 ? `${Math.max(4, Math.round((count / maxBar) * 56))}px` : '0px',
+                      }}
+                    />
                   </div>
+                  <span className="text-caption text-ink-muted">{date}</span>
                 </div>
               ))}
             </div>
-          </div>
+          </Card>
         )}
 
-        {/* ── TOPIC MASTERY HEATMAP ────────────────────────────────── */}
-        <div className="bg-white rounded-card p-4 border-2 border-line">
-          <h2 className="text-title text-ink mb-3">
-            <span aria-hidden="true">🗺️ </span>Topic Mastery Map
-          </h2>
-          {/* Legend */}
-          <div className="flex gap-2 mb-3 flex-wrap">
-            {[
-              { label: 'Mastered', color: '#12805c' },
-              { label: 'Strong', color: '#0e7490' },
-              { label: 'Developing', color: '#5a4300' },
-              { label: 'Keep practising', color: '#c62f3d' },
-              { label: 'Not Started', color: '#d3deee' },
-            ].map((l) => (
-              <div key={l.label} className="flex items-center gap-1">
-                <div className="w-3 h-3 rounded" style={{ backgroundColor: l.color }} />
-                <span className="text-xs font-bold text-ink-muted">{l.label}</span>
-              </div>
-            ))}
-          </div>
-          {/* Heatmap grid */}
-          <div className="grid grid-cols-4 gap-1.5">
-            {topicRows.map((t) => {
-              const pct = accuracyPct(t);
-              const level = t.attempted === 0
-                ? { color: '#d3deee', label: 'Not started', emoji: '—', bg: '#ffffff' }
-                : masteryLevel(pct);
-              return (
-                <Link
-                  key={t.id}
-                  href={t.href}
-                  className="rounded-tile p-2 text-center transition-transform active:scale-95"
-                  style={{ backgroundColor: level.bg, border: `1.5px solid ${level.color}` }}
-                >
-                  <span className="text-sm" aria-hidden="true">{level.emoji}</span>
-                  <span className="sr-only">{level.label}: </span>
-                  <p className="text-xs font-bold text-ink leading-tight mt-0.5 line-clamp-2 break-words">
-                    {t.name.length > 16 ? t.name.slice(0, 14) + '…' : t.name}
-                  </p>
-                  {t.attempted > 0 && (
-                    <p className="text-xs font-extrabold mt-0.5" style={{ color: level.color }}>{pct}%</p>
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* ── RECOMMENDATIONS ──────────────────────────────────────── */}
-        <div className="bg-white rounded-card p-4 border-2 border-line">
-          <h2 className="text-title text-ink mb-3">
-            <span aria-hidden="true">📋 </span>What to Do This Week
-          </h2>
-          <div className="space-y-2">
-            {recommendations.slice(0, 3).map((rec, i) => (
-              <Link
-                key={i}
-                href={rec.link}
-                className="flex items-center gap-3 bg-soft rounded-control px-3 py-3 border-2 border-line active:border-ink transition-colors"
-              >
-                <span className="text-lg shrink-0" aria-hidden="true">{rec.emoji}</span>
-                <p className="text-xs font-medium text-ink flex-1">{rec.text}</p>
-                <span className="text-xs text-action font-bold shrink-0">Go →</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* ── SPARKY ENCOURAGEMENT ─────────────────────────────────── */}
-        <div className="bg-white rounded-card p-4 border-2 border-line flex items-start gap-3">
-          <Sparky mood="celebrating" size={40} />
-          <div>
-            <p className="text-sm font-bold text-ink">
-              {overallAccuracy >= 80
-                ? "You're doing incredible! Keep pushing for the top!"
-                : overallAccuracy >= 50
-                ? "Great progress! Every practice session makes you stronger!"
-                : "Every expert was once a beginner. Keep going!"}
+        {/* ── 5. How ready am I for the exam? ──────────────────────── */}
+        {hasPractised && (
+          <Card as="section">
+            <SectionTitle>How ready am I for the exam?</SectionTitle>
+            <div
+              className="ui-meter h-4 mt-2"
+              role="img"
+              aria-label={`${readiness} out of 100`}
+            >
+              <div className="h-full bg-action" style={{ width: `${readiness}%` }} />
+            </div>
+            <p className="text-label text-ink mt-2">
+              <span className="font-extrabold">{`${readiness} out of 100. `}</span>
+              <span aria-hidden="true">{readinessWords.emoji} </span>
+              {readinessWords.text}
             </p>
-            <p className="text-xs text-ink-muted mt-0.5">
-              {stats.totalSolved > 0
-                ? `You've solved ${stats.totalSolved} questions so far. That's awesome!`
-                : 'Start practicing to track your progress!'}
-            </p>
-          </div>
-        </div>
+          </Card>
+        )}
 
-        {/* ── SHARE WITH PARENT ────────────────────────────────────── */}
-        <Link
-          href="/progress/report"
-          className="block bg-white rounded-control p-4 border-2 border-ink shadow-hard-sm text-center hover:bg-soft transition-colors"
-        >
-          <span className="text-2xl" aria-hidden="true">📨</span>
-          <p className="text-label font-extrabold text-ink mt-1">Share with parent</p>
-          <p className="text-[13px] text-ink-muted font-semibold">Make a report your parents can read, and send them the link.</p>
-        </Link>
+        {/* ── More ─────────────────────────────────────────────────── */}
+        <div className="space-y-3">
+          <ListRow
+            href="/learn/mistakes"
+            emoji="🔍"
+            title="Slips to watch for"
+            sub="Common slips and how to dodge them"
+          />
+          <ListRow
+            href="/progress/report"
+            emoji="📨"
+            title="Share with a parent"
+            sub="Make a report a grown-up can read"
+          />
+        </div>
       </div>
     </div>
   );

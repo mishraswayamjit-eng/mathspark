@@ -18,7 +18,7 @@ export default function HomeRetry() {
 
   return (
     <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-4 px-6 pb-24 text-center">
-      <p className="text-ink font-extrabold text-lg">Oops! Sparky tripped over a number</p>
+      <p className="font-display text-title text-ink">Oops! Sparky tripped over a number</p>
       <p className="text-ink-muted text-label">We could not load your home screen. Check your connection.</p>
       <div className="flex items-center gap-3">
         <button type="button" onClick={retry} disabled={trying} className="ui-btn ui-btn-primary">

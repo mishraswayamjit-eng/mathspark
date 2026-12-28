@@ -3,9 +3,14 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import type { NextAction } from '@/lib/brain/nextAction';
+import { ACTION_EMOJI } from '@/lib/student/thenList';
+import { buttonClass } from '@/components/ui/Button';
+import { cardClass } from '@/components/ui/Card';
 
 /**
- * "What to do next": the first action as one clear card, the next two as small rows.
+ * "What to do next": the first action as one clear card. On the session-end
+ * screen the next two follow as small rows; Home passes `primaryOnly` and shows
+ * the rest in its own "Then" list (`ThenList`).
  *
  * It records that the first action was shown (once per mount) and that an
  * action was taken (on tap). Neither request is waited for, so a tap always
@@ -15,6 +20,8 @@ import type { NextAction } from '@/lib/brain/nextAction';
 export interface NextActionCardProps {
   actions: NextAction[];
   surface: 'home' | 'session_end';
+  /** Show the first action alone, without the two small rows under it. */
+  primaryOnly?: boolean;
 }
 
 const BUTTON_LABEL: Record<string, string> = {
@@ -29,19 +36,15 @@ const BUTTON_LABEL: Record<string, string> = {
   practice: "Let's go",
 };
 
-const EMOJI: Record<string, string> = {
-  lesson: '📘',
-  hands_on: '✋',
-  explain: '💡',
-  review: '🔁',
-  flashcards: '🃏',
-  drill: '🎯',
-  strategy: '✨',
-  mock: '📝',
-  practice: '🚀',
-};
+/** What a recommendation record needs to know about the action. */
+export type RecordedAction = Pick<NextAction, 'actionType' | 'ruleId' | 'nodeId' | 'refId'>;
 
-function record(event: 'shown' | 'taken', action: NextAction, surface: 'home' | 'session_end'): void {
+/** Tells the server an action was shown or taken. Never waited for, never throws. */
+export function recordRecommendation(
+  event: 'shown' | 'taken',
+  action: RecordedAction,
+  surface: 'home' | 'session_end',
+): void {
   if (typeof window === 'undefined' || typeof fetch !== 'function') return;
   try {
     fetch('/api/recommendations', {
@@ -64,7 +67,7 @@ function record(event: 'shown' | 'taken', action: NextAction, surface: 'home' | 
   }
 }
 
-export default function NextActionCard({ actions, surface }: NextActionCardProps) {
+export default function NextActionCard({ actions, surface, primaryOnly = false }: NextActionCardProps) {
   const primary = actions.length > 0 ? actions[0] : null;
   const primaryId = primary ? primary.id : '';
   const shownFor = useRef<string | null>(null);
@@ -73,22 +76,22 @@ export default function NextActionCard({ actions, surface }: NextActionCardProps
   useEffect(() => {
     if (!primary || shownFor.current !== null) return;
     shownFor.current = primaryId;
-    record('shown', primary, surface);
+    recordRecommendation('shown', primary, surface);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [primaryId, surface]);
 
   if (!primary) return null;
 
-  const others = actions.slice(1, 3);
+  const others = primaryOnly ? [] : actions.slice(1, 3);
 
   return (
     <section className="w-full space-y-2" aria-label="What to do next">
-      <div className="bg-card border-2 border-ink rounded-card p-4 shadow-hard-sm">
+      <div className={cardClass({ pop: true })}>
         <p className="text-caption text-ink-muted">Next up for you</p>
         <div className="flex items-start gap-3 mt-1">
-          <span className="text-3xl flex-shrink-0" aria-hidden="true">{EMOJI[primary.actionType] || '⭐'}</span>
+          <span className="text-3xl shrink-0" aria-hidden="true">{ACTION_EMOJI[primary.actionType] || '⭐'}</span>
           <div className="flex-1 min-w-0">
-            <h2 className="text-title text-ink leading-tight">{primary.title}</h2>
+            <h2 className="font-display text-title text-ink leading-tight">{primary.title}</h2>
             <p className="text-body text-ink-muted leading-snug mt-1">{primary.reason}</p>
             {typeof primary.minutes === 'number' && primary.minutes > 0 && (
               <p className="text-label text-ink-muted mt-1">
@@ -99,8 +102,8 @@ export default function NextActionCard({ actions, surface }: NextActionCardProps
         </div>
         <Link
           href={primary.href}
-          onClick={() => record('taken', primary, surface)}
-          className="ui-btn ui-btn-primary w-full mt-3"
+          onClick={() => recordRecommendation('taken', primary, surface)}
+          className={buttonClass({ full: true, className: 'mt-3' })}
         >
           {BUTTON_LABEL[primary.actionType] || "Let's go"} <span aria-hidden="true">→</span>
         </Link>
@@ -110,15 +113,15 @@ export default function NextActionCard({ actions, surface }: NextActionCardProps
         <Link
           key={a.id}
           href={a.href}
-          onClick={() => record('taken', a, surface)}
+          onClick={() => recordRecommendation('taken', a, surface)}
           className="min-h-[48px] flex items-center gap-3 bg-card border-2 border-line rounded-card px-4 py-2 hover:border-ink transition-colors"
         >
-          <span className="text-xl flex-shrink-0" aria-hidden="true">{EMOJI[a.actionType] || '⭐'}</span>
+          <span className="text-xl shrink-0" aria-hidden="true">{ACTION_EMOJI[a.actionType] || '⭐'}</span>
           <span className="flex-1 min-w-0 text-body text-ink leading-snug">{a.title}</span>
           {typeof a.minutes === 'number' && a.minutes > 0 && (
-            <span className="text-label text-ink-muted flex-shrink-0">{a.minutes} min</span>
+            <span className="text-label text-ink-muted shrink-0">{a.minutes} min</span>
           )}
-          <span className="text-ink-muted font-bold flex-shrink-0" aria-hidden="true">→</span>
+          <span className="text-ink-muted font-bold shrink-0" aria-hidden="true">→</span>
         </Link>
       ))}
     </section>

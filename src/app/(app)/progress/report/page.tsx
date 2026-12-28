@@ -3,6 +3,17 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Sparky from '@/components/Sparky';
+import PageHeader from '@/components/ui/PageHeader';
+import Card from '@/components/ui/Card';
+import Button from '@/components/ui/Button';
+import SectionTitle from '@/components/ui/SectionTitle';
+import EmptyState from '@/components/ui/EmptyState';
+import LoadingState from '@/components/ui/LoadingState';
+import { StatusPill } from '@/components/ui/ListRow';
+import type { RowTone } from '@/components/ui/ListRow';
+import type { MasteryBandId } from '@/lib/masteryBand';
+import { countInBand, groupTopicsByBand, readinessNote, readinessScore, rightPct } from '@/lib/student/progressView';
+import type { ProgressTopic } from '@/lib/student/progressView';
 import type { DashboardData } from '@/types';
 import { logError } from '@/lib/logger';
 import { useStudent } from '@/components/shell/StudentProvider';
@@ -28,24 +39,14 @@ type ReportData = DashboardData & {
   nodeTopicsMastered?: number | null;
 };
 
-/** One topic in the report, whichever source it came from. */
-interface ReportTopic {
-  id: string;
-  name: string;
-  attempted: number;
-  correct: number;
-}
-
-function accuracyPct(t: { attempted: number; correct: number }) {
-  return t.attempted > 0 ? Math.round((t.correct / t.attempted) * 100) : 0;
-}
-
-function masteryColor(pct: number) {
-  if (pct >= 90) return { bg: '#dff6ea', border: '#12805c', text: '#1d2a4d', label: 'Mastered', emoji: '✅' };
-  if (pct >= 75) return { bg: '#dff3f8', border: '#0e7490', text: '#0e7490', label: 'Strong', emoji: '💪' };
-  if (pct >= 50) return { bg: '#fff1b8', border: '#5a4300', text: '#5a4300', label: 'Developing', emoji: '🔄' };
-  return                 { bg: '#fde8ea', border: '#c62f3d', text: '#c62f3d', label: 'Needs Practice', emoji: '🎯' };
-}
+/** The pill colour for each mastery band (the words come from masteryBand). */
+const BAND_TONE: Record<MasteryBandId, RowTone> = {
+  not_started: 'neutral',
+  keep_practising: 'retry',
+  getting_there: 'hint',
+  strong: 'strong',
+  mastered: 'success',
+};
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
@@ -85,27 +86,33 @@ export default function ParentReportPage() {
     return () => { cancelled = true; };
   }, []);  // eslint-disable-line react-hooks/exhaustive-deps
 
+  function goBack(): void {
+    if (window.history.length > 1) router.back();
+    else router.push('/progress');
+  }
+
   if (loadFailed) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-4 px-8 text-center">
-        <p className="text-ink font-extrabold text-lg">We couldn&apos;t make the report just now</p>
-        <p className="text-ink-muted text-sm">Check your connection and try again.</p>
-        <button
-          onClick={() => window.location.reload()}
-          className="min-h-[48px] bg-action text-white border-2 border-ink shadow-hard-sm font-extrabold px-6 rounded-control text-sm active:scale-95 transition-transform"
-        >
-          Try again
-        </button>
+      <div className="min-h-screen bg-paper pb-12">
+        <PageHeader title="Report for a parent" onBack={goBack} backLabel="Back to my progress" />
+        <div className="max-w-lg mx-auto px-4 pt-4">
+          <EmptyState
+            mood="thinking"
+            title="We could not make the report just now"
+            line="Check your connection and try again."
+            action={{ label: 'Try again', onClick: () => window.location.reload() }}
+          />
+        </div>
       </div>
     );
   }
 
   if (loading || !data) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-paper">
-        <div className="text-center">
-          <div className="text-5xl mb-4 animate-bounce" aria-hidden="true">📊</div>
-          <p className="text-ink-muted font-bold">Generating report…</p>
+      <div className="min-h-screen bg-paper pb-12">
+        <PageHeader title="Report for a parent" onBack={goBack} backLabel="Back to my progress" />
+        <div className="max-w-lg mx-auto px-4 pt-4">
+          <LoadingState rows={4} shape="card" label="Making the report" />
         </div>
       </div>
     );
@@ -114,41 +121,37 @@ export default function ParentReportPage() {
   const { student, stats, topics, weeklyData } = data;
   const totalAttempted = topics.reduce((s, t) => s + t.attempted, 0);
   const totalCorrect = topics.reduce((s, t) => s + t.correct, 0);
-  const overallAccuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+  const overallRightPct = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
   const maxBar = Math.max(...weeklyData.map((d) => d.count), 1);
 
   // The topics this report lists, the same way the Progress page picks them. A
   // keyed grade (Grade 5 …) keeps all its questions under ONE database topic,
   // so `topics` is a single "Grade N" row; its real topics come as `nodeTopics`.
   const nodeTopics = data.nodeTopics;
-  const hasNodeTopics = Array.isArray(nodeTopics) && nodeTopics.length > 0;
-  const topicRows: ReportTopic[] = Array.isArray(nodeTopics) && nodeTopics.length > 0
-    ? nodeTopics.map((t) => ({ id: t.id, name: t.name, attempted: t.attempted, correct: t.correct }))
-    : topics.map((t) => ({ id: t.id, name: t.name, attempted: t.attempted, correct: t.correct }));
-  // Topics mastered: for a keyed grade the count comes from the per-topic rows.
-  const masteredCount = hasNodeTopics && typeof data.nodeTopicsMastered === 'number'
-    ? data.nodeTopicsMastered
-    : stats.topicsMastered;
+  const topicRows: ProgressTopic[] = Array.isArray(nodeTopics) && nodeTopics.length > 0
+    ? nodeTopics.map((t) => ({ id: t.id, name: t.name, attempted: t.attempted, correct: t.correct, href: '' }))
+    : topics.map((t) => ({ id: t.id, name: t.name, attempted: t.attempted, correct: t.correct, href: '' }));
+
+  // Same bands, words and count as the child's own Progress page.
+  const groups = groupTopicsByBand(topicRows);
+  const masteredCount = countInBand(groups, 'mastered');
+  const startedCount = topicRows.length - countInBand(groups, 'not_started');
 
   const attemptedTopics = topicRows.filter((t) => t.attempted > 0);
   const strengths = attemptedTopics
-    .filter((t) => t.attempted >= 5 && accuracyPct(t) >= 80)
-    .sort((a, b) => accuracyPct(b) - accuracyPct(a));
-  const weakAreas = attemptedTopics
-    .filter((t) => t.attempted >= 3 && accuracyPct(t) < 60)
-    .sort((a, b) => accuracyPct(a) - accuracyPct(b));
+    .filter((t) => t.attempted >= 5 && rightPct(t) >= 80)
+    .sort((a, b) => rightPct(b) - rightPct(a));
+  const toPractise = attemptedTopics
+    .filter((t) => t.attempted >= 3 && rightPct(t) < 60)
+    .sort((a, b) => rightPct(a) - rightPct(b));
 
-  // Readiness
-  const practiceConsistency = Math.min(100, Math.round((stats.streakDays / 7) * 100));
-  const readinessScore = attemptedTopics.length > 0 && topicRows.length > 0
-    ? Math.round(overallAccuracy * 0.6 + practiceConsistency * 0.25 + Math.min(100, (attemptedTopics.length / topicRows.length) * 100) * 0.15)
-    : 0;
-
-  const readiness = readinessScore >= 90 ? { emoji: '🏆', text: 'Exam Ready!' }
-    : readinessScore >= 75 ? { emoji: '💪', text: 'Almost There' }
-    : readinessScore >= 60 ? { emoji: '🔄', text: 'Good Foundation' }
-    : readinessScore >= 40 ? { emoji: '🎯', text: 'Building Up' }
-    : { emoji: '🌱', text: 'Getting Started' };
+  const readiness = readinessScore({
+    rightPct: overallRightPct,
+    streakDays: stats.streakDays,
+    topicsStarted: startedCount,
+    topicsTotal: topicRows.length,
+  });
+  const readinessWords = readinessNote(readiness);
 
   // Share link
   const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/parent/${student.id}` : '';
@@ -156,250 +159,203 @@ export default function ParentReportPage() {
   const today = new Date();
   const dateStr = today.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
+  function copyLink(): void {
+    // The clipboard is missing on some older browsers and on plain http; then
+    // the link is shown so it can be copied by hand.
+    const done = () => {
+      setCopyFailed(false);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    };
+    try {
+      if (!navigator.clipboard) { setCopyFailed(true); return; }
+      navigator.clipboard.writeText(shareUrl).then(done, () => setCopyFailed(true));
+    } catch {
+      setCopyFailed(true);
+    }
+  }
+
+  const quickStats: Array<{ value: string; label: string; emoji: string }> = [
+    { value: String(stats.totalSolved), label: 'Solved', emoji: '✅' },
+    { value: `${overallRightPct}%`, label: 'Right', emoji: '🎯' },
+    { value: String(stats.streakDays), label: 'Day streak', emoji: '🔥' },
+    { value: String(masteredCount), label: 'Mastered', emoji: '⭐' },
+  ];
+
   return (
     <div className="min-h-screen bg-paper pb-12" id="parent-report">
+      <PageHeader
+        title={`${student.name}'s report`}
+        subtitle={`Grade ${student.grade} · ${dateStr}`}
+        onBack={goBack}
+        backLabel="Back to my progress"
+      />
 
-      {/* ── Header ──────────────────────────────────────────────── */}
-      <div style={{ background: 'linear-gradient(135deg, #1d2a4d, #1d2a4d)' }} className="px-6 pt-8 pb-6">
-        <div className="max-w-lg mx-auto">
-          <div className="flex items-center gap-3 mb-4">
-            <Sparky mood="happy" size={44} />
-            <div>
-              <p className="text-white/70 text-xs font-semibold">MathSpark Progress Report</p>
-              <p className="text-white/70 text-xs font-medium">{dateStr}</p>
+      <div className="max-w-lg mx-auto px-4 pt-4 space-y-4">
+
+        {/* ── At a glance ──────────────────────────────────────────── */}
+        <Card as="section" pop aria-label="At a glance">
+          <div className="flex items-start gap-3">
+            <div className="shrink-0">
+              <Sparky mood="happy" size={44} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-display text-title text-ink">
+                {overallRightPct >= 80
+                  ? `${student.name} is doing brilliantly.`
+                  : overallRightPct >= 50
+                  ? `${student.name} is making steady progress.`
+                  : `${student.name} is on the way. Every question helps.`}
+              </p>
+              <p className="text-caption text-ink-muted">From Sparky, {student.name}&apos;s maths buddy</p>
             </div>
           </div>
-          <h1 className="text-white text-heading">{student.name}&apos;s Report</h1>
-          <p className="text-white/70 text-sm font-medium">Grade {student.grade}</p>
-
-          {/* Quick stats */}
-          <div className="grid grid-cols-4 gap-2 mt-5">
-            {[
-              { value: stats.totalSolved, label: 'Solved', emoji: '✅' },
-              { value: `${overallAccuracy}%`, label: 'Accuracy', emoji: '🎯' },
-              { value: `${stats.streakDays}d`, label: 'Streak', emoji: '🔥' },
-              { value: `${masteredCount}`, label: 'Mastered', emoji: '⭐' },
-            ].map((s) => (
-              <div key={s.label} className="bg-white/10 rounded-tile p-2.5 text-center">
-                <span className="text-lg" aria-hidden="true">{s.emoji}</span>
-                <p className="text-white font-extrabold text-lg leading-none mt-0.5">{s.value}</p>
-                <p className="text-white/70 text-xs font-bold mt-0.5">{s.label}</p>
+          <div className="grid grid-cols-4 gap-2 mt-3">
+            {quickStats.map((s) => (
+              <div key={s.label} className="bg-soft border-2 border-line rounded-tile p-2 text-center">
+                <span className="text-title" aria-hidden="true">{s.emoji}</span>
+                <p className="font-display text-title text-ink leading-none mt-0.5">{s.value}</p>
+                <p className="text-caption text-ink-muted mt-0.5">{s.label}</p>
               </div>
             ))}
           </div>
-        </div>
-      </div>
+        </Card>
 
-      <div className="max-w-lg mx-auto px-4">
-
-        {/* ── Exam Readiness ───────────────────────────────────────── */}
-        <div className="bg-white rounded-card border-2 border-line p-5 mt-4 flex items-center gap-4">
-          <div
-            className="w-16 h-16 rounded-full flex items-center justify-center text-xl font-extrabold border-4 shrink-0"
-            style={{
-              borderColor: readinessScore >= 75 ? '#12805c' : readinessScore >= 50 ? '#f5a400' : '#c62f3d',
-              color: readinessScore >= 75 ? '#12805c' : readinessScore >= 50 ? '#5a4300' : '#c62f3d',
-            }}
-          >
-            {readinessScore}
+        {/* ── Exam readiness ───────────────────────────────────────── */}
+        <Card as="section">
+          <SectionTitle>Exam readiness</SectionTitle>
+          <div className="ui-meter h-4 mt-2" role="img" aria-label={`${readiness} out of 100`}>
+            <div className="h-full bg-action" style={{ width: `${readiness}%` }} />
           </div>
-          <div>
-            <p className="font-extrabold text-ink text-sm">Exam Readiness Score</p>
-            <p className="text-xs text-ink-muted font-medium mt-0.5">
-              <span aria-hidden="true">{readiness.emoji} </span>{readiness.text}
-            </p>
-          </div>
-        </div>
+          <p className="text-label text-ink mt-2">
+            <span className="font-extrabold">{`${readiness} out of 100. `}</span>
+            <span aria-hidden="true">{readinessWords.emoji} </span>
+            {readinessWords.text}
+          </p>
+        </Card>
 
-        {/* ── Strengths ────────────────────────────────────────────── */}
+        {/* ── Going well ───────────────────────────────────────────── */}
         {strengths.length > 0 && (
-          <div className="bg-white rounded-card border-2 border-line p-5 mt-3">
-            <h2 className="text-title text-ink mb-3">
-              <span aria-hidden="true">💪 </span>What {student.name} is Great At
-            </h2>
-            <div className="space-y-2">
+          <Card as="section" accent="success">
+            <SectionTitle>{`What ${student.name} is great at`}</SectionTitle>
+            <ul className="mt-2 space-y-2">
               {strengths.slice(0, 4).map((t) => (
-                <div key={t.id} className="bg-success-soft rounded-control px-3 py-2.5 border-2 border-success flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-bold text-ink">{t.name}</p>
-                    <p className="text-xs text-ink-muted font-medium">{t.correct}/{t.attempted} correct — brilliant!</p>
-                  </div>
-                  <span className="text-label font-extrabold text-success">{accuracyPct(t)}%</span>
-                </div>
+                <li key={t.id} className="flex items-center justify-between gap-3">
+                  <span className="min-w-0">
+                    <span className="block text-label font-extrabold text-ink truncate">{t.name}</span>
+                    <span className="block text-caption text-ink-muted">{`${t.correct} of ${t.attempted} right`}</span>
+                  </span>
+                  <span className="text-label font-extrabold text-success shrink-0">{`${rightPct(t)}%`}</span>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </Card>
         )}
 
-        {/* ── Areas to Strengthen ──────────────────────────────────── */}
-        {weakAreas.length > 0 && (
-          <div className="bg-white rounded-card border-2 border-line p-5 mt-3">
-            <h2 className="text-title text-ink mb-3">
-              <span aria-hidden="true">🎯 </span>Areas to Strengthen
-            </h2>
-            <p className="text-xs text-ink-muted font-medium mb-2">
-              These topics just need a bit more practice — totally fixable!
-            </p>
-            <div className="space-y-2">
-              {weakAreas.slice(0, 4).map((t) => (
-                <div key={t.id} className="bg-hint rounded-control px-3 py-2.5 border-2 border-hint-ink flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-bold text-ink">{t.name}</p>
-                    <p className="text-xs text-hint-ink font-medium">{accuracyPct(t)}% — more practice will help</p>
-                  </div>
-                </div>
+        {/* ── Worth a little more practice ─────────────────────────── */}
+        {toPractise.length > 0 && (
+          <Card as="section" accent="star">
+            <SectionTitle>Worth a little more practice</SectionTitle>
+            <p className="text-label text-ink-muted">A few short sessions on these will make a big difference.</p>
+            <ul className="mt-2 space-y-2">
+              {toPractise.slice(0, 4).map((t) => (
+                <li key={t.id} className="flex items-center justify-between gap-3">
+                  <span className="block text-label font-extrabold text-ink truncate">{t.name}</span>
+                  <span className="text-label text-ink-muted shrink-0">{`${rightPct(t)}% right`}</span>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </Card>
         )}
 
-        {/* ── Weekly Activity ──────────────────────────────────────── */}
-        <div className="bg-white rounded-card border-2 border-line p-5 mt-3">
-          <h2 className="text-title text-ink mb-3">This Week&apos;s Activity</h2>
-          <div className="flex items-end gap-1.5 h-16 mb-1">
+        {/* ── This week ────────────────────────────────────────────── */}
+        <Card as="section">
+          <SectionTitle>This week</SectionTitle>
+          <p className="text-label text-ink-muted">Questions answered each day</p>
+          <div className="flex items-end gap-1.5 mt-3">
             {weeklyData.map(({ date, count }) => (
               <div key={date} className="flex-1 flex flex-col items-center gap-1">
-                <div
-                  className="w-full rounded-t-sm transition-[height]"
-                  style={{
-                    background: count > 0 ? 'linear-gradient(to top,#4f46e5,#4f46e5)' : 'transparent',
-                    height: `${Math.max(count > 0 ? 4 : 0, Math.round((count / maxBar) * 48))}px`,
-                  }}
-                />
-                <span className="text-xs text-ink-muted font-bold">{date}</span>
+                <span className="text-caption text-ink-muted min-h-[18px]">{count > 0 ? count : ''}</span>
+                <div className="w-full relative bg-soft rounded-sm h-12">
+                  <div
+                    className="absolute bottom-0 left-0 right-0 rounded-sm bg-action"
+                    style={{ height: count > 0 ? `${Math.max(4, Math.round((count / maxBar) * 48))}px` : '0px' }}
+                  />
+                </div>
+                <span className="text-caption text-ink-muted">{date}</span>
               </div>
             ))}
           </div>
-          <p className="text-xs text-ink-muted text-center font-medium">Questions practiced per day</p>
-        </div>
+        </Card>
 
-        {/* ── Topic Mastery Map ─────────────────────────────────────── */}
-        <div className="bg-white rounded-card border-2 border-line p-5 mt-3">
-          <h2 className="text-title text-ink mb-3">
-            <span aria-hidden="true">🗺️ </span>Topic Mastery Map
-          </h2>
-          <div className="space-y-1.5">
-            {topicRows.map((t) => {
-              const pct = accuracyPct(t);
-              const level = t.attempted === 0
-                ? { bg: '#ffffff', border: '#d3deee', text: '#5d6b8c', label: 'Not started', emoji: '' }
-                : masteryColor(pct);
-              return (
-                <div
-                  key={t.id}
-                  className="flex items-center gap-3 rounded-control px-3 py-2"
-                  style={{ backgroundColor: level.bg, border: `1px solid ${level.border}` }}
-                >
-                  <p className="text-xs font-bold text-ink flex-1 truncate">{t.name}</p>
-                  {t.attempted > 0 && (
-                    <span className="text-xs font-extrabold shrink-0" style={{ color: level.text }}>{pct}%</span>
-                  )}
-                  <span className="text-xs font-bold shrink-0" style={{ color: level.text }}>
-                    {level.label}
-                    {level.emoji && <span aria-hidden="true"> {level.emoji}</span>}
-                  </span>
+        {/* ── Every topic, by band ─────────────────────────────────── */}
+        {groups.length > 0 && (
+          <Card as="section">
+            <SectionTitle>All topics</SectionTitle>
+            <div className="mt-2 space-y-4">
+              {groups.map((group) => (
+                <div key={group.band.id}>
+                  <StatusPill
+                    label={`${group.band.label}: ${group.topics.length}`}
+                    tone={BAND_TONE[group.band.id]}
+                  />
+                  <ul className="mt-1">
+                    {group.topics.map((t) => (
+                      <li key={t.id} className="flex items-center justify-between gap-3 py-1.5 border-b-2 border-line last:border-b-0">
+                        <span className="text-label text-ink min-w-0 truncate">{t.name}</span>
+                        {t.attempted > 0 && (
+                          <span className={`text-label font-extrabold shrink-0 ${group.band.text}`}>{`${t.pct}%`}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              );
-            })}
-          </div>
-        </div>
+              ))}
+            </div>
+          </Card>
+        )}
 
-        {/* ── Recommendations ──────────────────────────────────────── */}
-        <div className="bg-white rounded-card border-2 border-line p-5 mt-3">
-          <h2 className="text-title text-ink mb-3">
-            <span aria-hidden="true">📋 </span>What to Do This Week
-          </h2>
-          <div className="space-y-2.5">
-            {weakAreas.length > 0 && (
-              <div className="flex items-start gap-2">
-                <span className="text-sm shrink-0 mt-0.5" aria-hidden="true">1️⃣</span>
-                <p className="text-xs text-ink font-medium">
-                  Spend 10 minutes on <strong>{weakAreas[0].name}</strong> — {student.name} is at {accuracyPct(weakAreas[0])}%.
-                  A few focused practice sessions will make a big difference!
-                </p>
-              </div>
+        {/* ── What to do this week ─────────────────────────────────── */}
+        <Card as="section">
+          <SectionTitle>What to do this week</SectionTitle>
+          <ol className="mt-2 space-y-2 list-decimal pl-5 text-label text-ink">
+            {toPractise.length > 0 && (
+              <li>
+                Spend 10 minutes on <strong>{toPractise[0].name}</strong>. A few short sessions will make a big difference.
+              </li>
             )}
             {strengths.length > 0 && (
-              <div className="flex items-start gap-2">
-                <span className="text-sm shrink-0 mt-0.5" aria-hidden="true">2️⃣</span>
-                <p className="text-xs text-ink font-medium">
-                  Keep <strong>{strengths[0].name}</strong> sharp with a quick 5-minute review this week!
-                </p>
-              </div>
+              <li>
+                Keep <strong>{strengths[0].name}</strong> sharp with a quick 5-minute review.
+              </li>
             )}
-            <div className="flex items-start gap-2">
-              <span className="text-sm shrink-0 mt-0.5" aria-hidden="true">3️⃣</span>
-              <p className="text-xs text-ink font-medium">
-                Try a practice paper to test overall exam readiness. Even 15 minutes helps!
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* ── Sparky's Message ─────────────────────────────────────── */}
-        <div className="bg-white rounded-card p-4 mt-3 border-2 border-line flex items-start gap-3">
-          <Sparky mood="happy" size={36} />
-          <div>
-            <p className="text-sm font-bold text-ink">
-              {overallAccuracy >= 80
-                ? `${student.name} is doing amazing! Top-level performance!`
-                : overallAccuracy >= 50
-                ? `${student.name} is making great progress! Consistent practice is the key.`
-                : `${student.name} is on the right track! Every question makes them stronger.`}
-            </p>
-            <p className="text-xs text-ink-muted mt-0.5 italic">
-              — Sparky, your math buddy
-            </p>
-          </div>
-        </div>
+            <li>Try a practice paper together. Even 15 minutes helps.</li>
+          </ol>
+        </Card>
 
         {/* ── Share ────────────────────────────────────────────────── */}
-        <div className="mt-5 space-y-3">
-          <button
-            onClick={() => {
-              // The clipboard is missing on some older browsers and on plain
-              // http; then the link is shown so it can be copied by hand.
-              const done = () => {
-                setCopyFailed(false);
-                setCopied(true);
-                setTimeout(() => setCopied(false), 2000);
-              };
-              try {
-                if (!navigator.clipboard) { setCopyFailed(true); return; }
-                navigator.clipboard.writeText(shareUrl).then(done, () => setCopyFailed(true));
-              } catch {
-                setCopyFailed(true);
-              }
-            }}
-            className="w-full min-h-[48px] bg-action text-white border-2 border-ink shadow-hard-sm font-extrabold text-sm py-3 rounded-control hover:bg-action-dark transition-colors active:scale-[0.98]"
-          >
+        <div className="space-y-3">
+          <Button full onClick={copyLink}>
             {copied
-              ? <>✓ Link Copied!</>
-              : <><span aria-hidden="true">🔗 </span>Copy Link for Your Parent</>}
-          </button>
+              ? <><span aria-hidden="true">✓ </span>Link copied</>
+              : <><span aria-hidden="true">🔗 </span>Copy the link for your parent</>}
+          </Button>
           {copyFailed && (
-            <p className="text-xs text-ink font-semibold text-center break-all select-all bg-white border-2 border-line rounded-control px-3 py-2">
+            <p className="text-label text-ink text-center break-all select-all bg-card border-2 border-line rounded-control px-3 py-2">
               {shareUrl}
             </p>
           )}
-          <p className="text-xs text-ink-muted font-medium text-center">
+          <p className="text-caption text-ink-muted text-center">
             Your parent opens the link after signing in to their MathSpark parent account.
           </p>
-
-          <button
-            onClick={() => window.history.length > 1 ? router.back() : router.push('/progress')}
-            className="w-full min-h-[48px] text-action font-bold text-sm py-2"
-          >
-            ← Back to Progress
-          </button>
+          <Button variant="secondary" full onClick={goBack}>
+            Back to my progress
+          </Button>
         </div>
 
-        {/* ── Footer ───────────────────────────────────────────────── */}
-        <div className="mt-6 text-center pb-4">
-          <p className="text-xs text-ink-muted font-medium">
-            MathSpark · Generated {dateStr} · For parents of {student.name}
-          </p>
-        </div>
+        <p className="text-caption text-ink-muted text-center pb-4">
+          {`MathSpark · ${dateStr} · For the parents of ${student.name}`}
+        </p>
       </div>
     </div>
   );

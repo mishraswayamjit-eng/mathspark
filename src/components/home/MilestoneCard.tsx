@@ -56,7 +56,7 @@ export default function MilestoneCard({
           <Sparky mood="celebrating" size={52} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="font-display text-xl font-semibold text-ink">
+          <p className="font-display text-title text-ink">
             <span aria-hidden="true">{emoji} </span>{title}
           </p>
           <p className="text-label text-ink-muted">

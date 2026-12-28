@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import Sparky from '@/components/Sparky';
 import AvatarLink from '@/components/shell/AvatarLink';
-import TodayPlan from '@/components/home/TodayPlan';
-import type { PlanRow } from '@/components/home/TodayPlan';
+import ThenList from '@/components/home/ThenList';
 import MilestoneCard from '@/components/home/MilestoneCard';
 import HomeSignedOut from '@/components/home/HomeSignedOut';
 import HomeRetry from '@/components/home/HomeRetry';
@@ -19,18 +18,16 @@ import {
   isAppPath,
   isRecentWin,
   pickContinueTopic,
-  pickDisplayTopics,
   reframePlanReason,
 } from '@/lib/student/homeView';
 import type { ContinueTopic } from '@/lib/student/homeView';
+import { buildThenList } from '@/lib/student/thenList';
+import type { PlanRow, ThenPrimary } from '@/lib/student/thenList';
 import { STREAK_MILESTONES } from '@/lib/flashcardXP';
 import { logError } from '@/lib/logger';
-import type { TopicMasteryEntry } from '@/lib/brain/engine';
 import PageHeader from '@/components/ui/PageHeader';
 import Card, { cardClass } from '@/components/ui/Card';
-import SectionTitle from '@/components/ui/SectionTitle';
-import EmptyState from '@/components/ui/EmptyState';
-import { masteryBand } from '@/lib/masteryBand';
+import { buttonClass } from '@/components/ui/Button';
 
 // Home ("Today") is rendered on the server with the child's data in the first
 // response. It reads the session cookie, so it is per request and the response
@@ -45,7 +42,7 @@ const LEAGUE_EMOJI: Record<number, string> = { 1: '🥉', 2: '🥈', 3: '🥇', 
 // put away" choice live in localStorage, which the server cannot see; this
 // applies them to the server-rendered HTML so nothing visibly swaps when React
 // starts. On in-app navigation the client components do the same in a layout
-// effect. Keys match TodayPlan.tsx and MilestoneCard.tsx.
+// effect. Keys and `data-plan-*` attributes match ThenList.tsx and MilestoneCard.tsx.
 const RESTORE_SCRIPT = `(function(){try{
 var d=new Date().toDateString();
 var done=JSON.parse(localStorage.getItem('mathspark_plan_done_'+d)||'[]');
@@ -102,51 +99,38 @@ function StatsBar({ data }: { data: HomeData }) {
   );
 }
 
+// "Next up" when the rules have no suggestion: the topic to carry on with, or a
+// welcome for a child who has not practised yet. Same shape as NextActionCard.
 function HeroCard({ continueTopic }: { continueTopic: ContinueTopic | null }) {
-  if (continueTopic) {
-    return (
-      <Link href={continueTopic.url} className={`block ${cardClass({ pop: true, accent: 'action' })}`}>
-        <div className="flex items-center gap-3 min-h-[48px]">
-          <span className="text-2xl shrink-0" aria-hidden="true">{continueTopic.emoji}</span>
-          <div className="flex-1 min-w-0">
-            <p className="font-display text-title text-ink truncate">Continue: {continueTopic.topicName}</p>
-            <p className="text-label text-ink-muted truncate">{continueTopic.reason}</p>
+  return (
+    <section aria-label="What to do next" className={cardClass({ pop: true })}>
+      <p className="text-caption text-ink-muted">Next up for you</p>
+      <div className="flex items-start gap-3 mt-1">
+        {continueTopic ? (
+          <span className="text-3xl shrink-0" aria-hidden="true">{continueTopic.emoji}</span>
+        ) : (
+          <div className="shrink-0">
+            <Sparky mood="happy" size={48} />
           </div>
-          <span className="text-action font-extrabold text-label shrink-0">Go →</span>
-        </div>
-      </Link>
-    );
-  }
-
-  // Nothing practised yet: welcome.
-  return (
-    <Link href="/chapters" className={`block ${cardClass({ pop: true, accent: 'action' })}`}>
-      <div className="flex items-center gap-3 min-h-[48px]">
-        <div className="shrink-0">
-          <Sparky mood="happy" size={48} />
-        </div>
+        )}
         <div className="flex-1 min-w-0">
-          <p className="font-display text-title text-ink">Welcome to MathSpark!</p>
-          <p className="text-label text-ink-muted">Start your maths journey today</p>
+          <h2 className="font-display text-title text-ink leading-tight">
+            {continueTopic ? `Carry on with ${continueTopic.topicName}` : 'Welcome to MathSpark!'}
+          </h2>
+          <p className="text-body text-ink-muted leading-snug mt-1">
+            {continueTopic
+              ? continueTopic.reason || 'Pick up where you left off.'
+              : 'Pick a topic and try your first few questions.'}
+          </p>
         </div>
-        <span className="text-action font-extrabold text-label shrink-0">Start →</span>
       </div>
-    </Link>
-  );
-}
-
-function TopicBar({ entry }: { entry: TopicMasteryEntry }) {
-  const pct = Math.round(entry.mastery * 100);
-  const band = masteryBand(pct, pct > 0);
-  return (
-    <div className="flex items-center gap-3 py-2">
-      <span className="text-xl shrink-0 w-7 text-center" aria-hidden="true">{entry.emoji}</span>
-      <span className="text-label text-ink w-32 truncate">{entry.topicName}</span>
-      <div className="ui-meter flex-1 h-2.5">
-        <div className={`h-full ${band.bar}`} style={{ width: `${pct}%` }} />
-      </div>
-      <span className={`text-caption w-10 text-right ${band.text}`}>{`${pct}%`}</span>
-    </div>
+      <Link
+        href={continueTopic ? continueTopic.url : '/chapters'}
+        className={buttonClass({ full: true, className: 'mt-3' })}
+      >
+        {continueTopic ? "Let's go" : 'Start'} <span aria-hidden="true">→</span>
+      </Link>
+    </section>
   );
 }
 
@@ -174,7 +158,7 @@ export default async function HomePage() {
     // One after the other, on purpose. `loadHomeData` brings the stored
     // analytics up to date (the child may just have practised); the suggestion
     // reads those analytics, so it must not start before they are written.
-    // Side by side, the card was always one visit behind Today's Plan.
+    // Side by side, the card was always one visit behind the plan.
     data = await loadHomeData(studentId);
     if (data) {
       // The suggestion is an extra: if it cannot be worked out, Home still shows.
@@ -200,7 +184,6 @@ export default async function HomePage() {
       : null;
 
   const continueTopic = pickContinueTopic(data);
-  const displayTopics = pickDisplayTopics(data);
 
   // Only on the day the milestone is reached: the streak now carries over to the
   // next morning, and yesterday's milestone must not be cheered a second time.
@@ -208,25 +191,37 @@ export default async function HomePage() {
     ? STREAK_MILESTONES.find((m) => m.days === streak) ?? null
     : null;
 
+  // One cheer at a time: a milestone reached today comes before a recent win.
   const recentWin = recentActivity[0];
-  const showRecentWin = !!recentWin && recentWin.pct >= 85 && isRecentWin(recentWin.timeAgo);
+  const showRecentWin = !milestone && !!recentWin && recentWin.pct >= 85 && isRecentWin(recentWin.timeAgo);
 
-  // Today's plan: at most three items, with links that stay inside the app.
-  const planRows: PlanRow[] = (Array.isArray(data.dailyPlan) ? data.dailyPlan : [])
-    .slice(0, 3)
-    .map((item) => ({
+  // Today's plan, with links that stay inside the app.
+  const planRows: PlanRow[] = (Array.isArray(data.dailyPlan) ? data.dailyPlan : []).map((item) => {
+    const topicId = typeof item.topicId === 'string' && item.topicId ? item.topicId : undefined;
+    return {
       // What the row is ABOUT, not its place in the list: after practice the
       // plan is worked out again, and a tick must not move on to a new topic
       // that happens to take the same place.
-      id: typeof item.topicId === 'string' && item.topicId
-        ? `${String(item.type ?? 'practice')}:${item.topicId}`
-        : String(item.id),
+      id: topicId ? `${String(item.type ?? 'practice')}:${topicId}` : String(item.id),
       action: String(item.action ?? ''),
       type: String(item.type ?? 'practice'),
       targetUrl: isAppPath(item.targetUrl) ? item.targetUrl : '/chapters',
       reason: reframePlanReason(String(item.reason ?? '')),
       estimatedMins: Number(item.estimatedMins) || 0,
-    }));
+      topicId,
+    };
+  });
+
+  // One path: the "Next up" card is the first action (or, with no suggestion,
+  // the topic to continue), and "Then" is what is left of the other actions and
+  // the plan once anything the card already offers has been taken out.
+  const firstAction = actions.length > 0 ? actions[0] : null;
+  const primary: ThenPrimary | null = firstAction
+    ? { href: firstAction.href, topicId: firstAction.nodeId, kind: firstAction.actionType }
+    : continueTopic
+      ? { href: continueTopic.url, topicId: continueTopic.topicId, kind: 'practice' }
+      : null;
+  const thenItems = buildThenList(primary, actions.slice(1), planRows);
 
   return (
     <div className="min-h-screen bg-paper pb-24">
@@ -251,10 +246,12 @@ export default async function HomePage() {
 
       <div className="max-w-lg mx-auto px-4 pt-4 space-y-4">
 
-        {/* ── The one thing to do next, picked from the child's own practice ── */}
-        <NextActionCard actions={actions} surface="home" />
+        {/* ── 1. Next up: the one thing to do, picked from the child's own practice ── */}
+        {firstAction
+          ? <NextActionCard actions={actions} surface="home" primaryOnly />
+          : <HeroCard continueTopic={continueTopic} />}
 
-        {/* ── Narration + stats ───────────────────────────────────────── */}
+        {/* ── 2. Narration + stats ────────────────────────────────────── */}
         <section className="space-y-2.5">
           <p className="text-label text-ink-muted">
             {surfaceNarration
@@ -263,25 +260,7 @@ export default async function HomePage() {
           <StatsBar data={data} />
         </section>
 
-        {/* ── Trial banner (if active) ────────────────────────────────── */}
-        {student.trialActive && student.trialDaysLeft !== null && (
-          <div className="bg-hint border-2 border-hint-ink rounded-card px-4 py-2.5 flex items-center justify-between">
-            <div>
-              <p className="text-hint-ink font-extrabold text-label"><span aria-hidden="true">🎉 </span>Pro Trial Active</p>
-              <p className="text-hint-ink text-caption">
-                {`${student.trialDaysLeft} ${student.trialDaysLeft === 1 ? 'day' : 'days'} left`}
-              </p>
-            </div>
-            <Link
-              href="/pricing"
-              className="text-caption text-ink bg-card border-2 border-ink rounded-full px-3 min-h-[48px] flex items-center"
-            >
-              Upgrade →
-            </Link>
-          </div>
-        )}
-
-        {/* ── Streak milestone (only on the day it is reached) ────────── */}
+        {/* ── 3. One cheer: a streak milestone (the day it is reached) or a recent win ── */}
         {milestone && (
           <MilestoneCard
             emoji={milestone.emoji}
@@ -290,12 +269,6 @@ export default async function HomePage() {
             streak={streak}
           />
         )}
-
-        {/* ── Hero: continue where the child left off ─────────────────── */}
-        {/* Only when there is no suggestion above, so the child is never offered the same thing twice. */}
-        {actions.length === 0 && <HeroCard continueTopic={continueTopic} />}
-
-        {/* ── Recent win (85%+ in the last 12 hours) ──────────────────── */}
         {showRecentWin && (
           <Card accent="success">
             <div className="flex items-center gap-3">
@@ -314,57 +287,27 @@ export default async function HomePage() {
           </Card>
         )}
 
-        {/* ── Today's Plan (max 3) + Daily Challenge ──────────────────── */}
-        <TodayPlan items={planRows} />
+        {/* ── 4. Then: up to three more things, and the Daily Challenge last ── */}
+        <ThenList items={thenItems} />
 
-        {/* ── One gentle nudge at most ────────────────────────────────── */}
+        {/* ── 5. One gentle nudge at most ─────────────────────────────── */}
         <NudgeStrip nudges={Array.isArray(data.nudges) ? data.nudges : []} />
 
-        {/* ── Your Topics (3 bars + summary) ──────────────────────────── */}
-        <Card as="section">
-          <SectionTitle link={{ label: 'See all', href: '/progress' }}>Your topics</SectionTitle>
-
-          {displayTopics.length === 0 ? (
-            <EmptyState
-              bare
-              title="No practice yet"
-              line="Try a few questions and your topics will show up here."
-            />
-          ) : (
-            <>
-              {displayTopics.map((entry) => (
-                <TopicBar key={entry.topicId} entry={entry} />
-              ))}
-              <p className="text-caption text-ink-muted mt-2">
-                {`${data.topicsExploredCount} of ${data.totalTopics} topics explored`}
-                {data.topicsMasteredCount > 0 ? ` · ${data.topicsMasteredCount} mastered` : ''}
-              </p>
-            </>
-          )}
-        </Card>
-
-        {/* ── Recent Activity (3 items) ───────────────────────────────── */}
-        {recentActivity.length > 0 && (
-          <Card as="section">
-            <SectionTitle>Lately</SectionTitle>
-            <div className="space-y-3 mt-2">
-              {recentActivity.slice(0, 3).map((act, i) => {
-                const band = masteryBand(act.pct);
-                return (
-                  <div key={i} className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-tile bg-soft border-2 border-line flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
-                      📚
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-label font-extrabold text-ink truncate">{act.topicName}</p>
-                      <p className="text-caption text-ink-muted">{`${act.correct}/${act.attempted} correct · ${act.timeAgo}`}</p>
-                    </div>
-                    <p className={`text-label font-extrabold ${band.text}`}>{`${act.pct}%`}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </Card>
+        {/* ── Trial note (only while a trial is running): small, and last ── */}
+        {student.trialActive && student.trialDaysLeft !== null && (
+          <div className="bg-hint border-2 border-hint-ink rounded-card px-4 py-2 flex items-center justify-between gap-3">
+            <p className="text-hint-ink text-label">
+              <span aria-hidden="true">🎉 </span>
+              <span className="font-extrabold">Pro trial:</span>{' '}
+              {`${student.trialDaysLeft} ${student.trialDaysLeft === 1 ? 'day' : 'days'} left`}
+            </p>
+            <Link
+              href="/pricing"
+              className="text-caption text-ink bg-card border-2 border-ink rounded-full px-3 min-h-[48px] flex items-center shrink-0"
+            >
+              Upgrade <span aria-hidden="true">&nbsp;→</span>
+            </Link>
+          </div>
         )}
 
       </div>
