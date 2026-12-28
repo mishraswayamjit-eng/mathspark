@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useCallback } from 'react';
 import dynamic from 'next/dynamic';
-import { getTopicColor } from '@/data/topicColors';
 import type { FlashCard as FlashCardType } from '@/types';
 
 const KatexRenderer = dynamic(() => import('@/components/KatexRenderer'), { ssr: false });
@@ -25,10 +24,11 @@ interface FlashCardProps {
 
 const DifficultyDots = React.memo(function DifficultyDots({ level }: { level: number }) {
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-1" role="img" aria-label={`Difficulty ${level} of 3`}>
       {[1, 2, 3].map((i) => (
         <div
           key={i}
+          aria-hidden="true"
           className={`w-2 h-2 rounded-full ${
             i <= level ? 'bg-ink' : 'bg-line'
           }`}
@@ -64,7 +64,6 @@ export default function FlashCard({
   onSwipeRightRef.current = onSwipeRight;
   onSwipeLeftRef.current = onSwipeLeft;
 
-  const topicColor = getTopicColor(card.topicName);
   const SWIPE_THRESHOLD = 60;
 
   // ── Flip handler ─────────────────────────────────────────────────────────
@@ -210,7 +209,7 @@ export default function FlashCard({
       {/* ── Swipe indicators ──────────────────────────────────────────────── */}
       {isDragging && dragX > 20 && (
         <div
-          className="absolute top-8 left-8 z-50 px-4 py-2 rounded-control bg-success border-2 border-ink text-white font-bold text-lg rotate-[-12deg]"
+          className="absolute top-8 left-8 z-50 px-4 py-2 rounded-control bg-success border-2 border-ink text-white text-title rotate-[-12deg]"
           style={{ opacity: swipeIndicatorOpacity }}
         >
           Nailed it! 🎯
@@ -218,7 +217,7 @@ export default function FlashCard({
       )}
       {isDragging && dragX < -20 && (
         <div
-          className="absolute top-8 right-8 z-50 px-4 py-2 rounded-control bg-hint border-2 border-hint-ink text-hint-ink font-bold text-lg rotate-[12deg]"
+          className="absolute top-8 right-8 z-50 px-4 py-2 rounded-control bg-hint border-2 border-hint-ink text-hint-ink text-title rotate-[12deg]"
           style={{ opacity: swipeIndicatorOpacity }}
         >
           Still learning 📚
@@ -228,7 +227,7 @@ export default function FlashCard({
       {/* ── Main card container ───────────────────────────────────────────── */}
       <div
         ref={cardRef}
-        className="relative z-10 w-[85%] max-w-[400px] cursor-pointer select-none rounded-card focus:outline-none focus-visible:ring-4 focus-visible:ring-action"
+        className="relative z-10 w-[85%] max-w-[400px] cursor-pointer select-none rounded-card "
         style={{
           aspectRatio: '3/4',
           ...cardStyle,
@@ -259,16 +258,10 @@ export default function FlashCard({
         >
           {/* ── FRONT FACE ──────────────────────────────────────────────── */}
           <div
-            className="absolute inset-0 rounded-card flex flex-col overflow-hidden"
+            className="absolute inset-0 rounded-card flex flex-col overflow-hidden bg-card border-2 border-ink shadow-hard-lg"
             style={{
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
-              background: '#ffffff',
-              borderLeft: `10px solid ${topicColor}`,
-              border: `2px solid #1d2a4d`,
-              borderLeftWidth: '10px',
-              borderLeftColor: topicColor,
-              boxShadow: '5px 5px 0 #1d2a4d',
             }}
           >
             {/* Top bar */}
@@ -283,7 +276,7 @@ export default function FlashCard({
 
             {/* Center — question */}
             <div className="flex-1 flex flex-col items-center justify-center px-6 text-center gap-3">
-              <p className="text-ink text-xl sm:text-2xl font-bold leading-snug">
+              <p className="text-ink font-display text-heading">
                 {card.front}
               </p>
               {card.formula && (
@@ -291,7 +284,7 @@ export default function FlashCard({
                   <KatexRenderer
                     latex={card.formula}
                     displayMode
-                    className="text-ink text-2xl"
+                    className="text-ink text-heading"
                   />
                 </div>
               )}
@@ -299,7 +292,7 @@ export default function FlashCard({
 
             {/* Bottom — tap hint */}
             <div className="pb-5 text-center">
-              <p className="text-sm font-bold text-ink-muted animate-pulse">
+              <p className="text-label text-ink-muted animate-pulse">
                 Tap to reveal ✨
               </p>
             </div>
@@ -307,17 +300,11 @@ export default function FlashCard({
 
           {/* ── BACK FACE ───────────────────────────────────────────────── */}
           <div
-            className="absolute inset-0 rounded-card flex flex-col overflow-hidden"
+            className="absolute inset-0 rounded-card flex flex-col overflow-hidden bg-card border-2 border-ink shadow-hard-lg"
             style={{
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
               transform: 'rotateY(180deg)',
-              background: '#ffffff',
-              borderLeft: `10px solid ${topicColor}`,
-              border: `2px solid #1d2a4d`,
-              borderLeftWidth: '10px',
-              borderLeftColor: topicColor,
-              boxShadow: '5px 5px 0 #1d2a4d',
             }}
           >
             {/* Top — Answer label */}
@@ -329,7 +316,7 @@ export default function FlashCard({
 
             {/* Center — answer text */}
             <div className="flex-1 flex flex-col items-center justify-center px-6 text-center gap-3">
-              <p className="text-ink text-lg sm:text-xl font-bold leading-snug">
+              <p className="text-ink font-display text-heading">
                 {card.back}
               </p>
               {card.formula && (
@@ -337,7 +324,7 @@ export default function FlashCard({
                   <KatexRenderer
                     latex={card.formula}
                     displayMode
-                    className="text-ink text-2xl"
+                    className="text-ink text-heading"
                   />
                 </div>
               )}
@@ -348,7 +335,7 @@ export default function FlashCard({
               {showConfidenceSlot ? (
                 <div className="h-14" /> // Placeholder for external confidence buttons
               ) : (
-                <p className="text-center text-[13px] font-bold text-ink-muted">
+                <p className="text-center text-caption text-ink-muted">
                   Swipe right = Got it · Swipe left = Review again
                 </p>
               )}

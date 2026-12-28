@@ -14,7 +14,7 @@ export default function ProgressDots({ total, current, completed }: ProgressDots
   if (showCondensed) {
     return (
       <div className="flex items-center justify-center gap-2 py-2 px-3 bg-card rounded-control">
-        <span className="text-xs font-bold text-ink tabular-nums">
+        <span className="text-caption text-ink tabular-nums">
           {completed}
         </span>
         <div className="ui-meter w-32 h-3">
@@ -23,7 +23,7 @@ export default function ProgressDots({ total, current, completed }: ProgressDots
             style={{ width: `${total > 0 ? (completed / total) * 100 : 0}%` }}
           />
         </div>
-        <span className="text-xs font-bold text-ink-muted tabular-nums">
+        <span className="text-caption text-ink-muted tabular-nums">
           {total}
         </span>
       </div>
@@ -31,14 +31,14 @@ export default function ProgressDots({ total, current, completed }: ProgressDots
   }
 
   return (
-    <div className="flex items-center justify-center gap-1 py-2 px-3 flex-wrap bg-card rounded-control">
+    <div className="flex items-center justify-center gap-1 py-2 px-3 flex-wrap bg-card rounded-control" role="img" aria-label={`Card ${Math.min(current + 1, total)} of ${total}`}>
       {Array.from({ length: total }).map((_, i) => {
         const isDone = i < completed;
         const isCurrent = i === current;
         return (
           <div
             key={i}
-            className={`rounded-[4px] border-2 transition-[background-color,width,height] duration-300 ${
+            className={`rounded-note border-2 transition-[background-color,width,height] duration-300 ${
               isDone
                 ? 'w-3 h-3 bg-action border-action'
                 : isCurrent

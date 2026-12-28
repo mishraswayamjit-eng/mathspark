@@ -8,6 +8,10 @@ import TimerCircle from './TimerCircle';
 import ProgressDots from './ProgressDots';
 import Confetti from '@/components/Confetti';
 import Sparky from '@/components/Sparky';
+import Button from '@/components/ui/Button';
+import { cardClass } from '@/components/ui/Card';
+import LoadingState from '@/components/ui/LoadingState';
+import { StatusPill, type RowTone } from '@/components/ui/ListRow';
 import { useSounds } from '@/hooks/useSounds';
 import {
   generateQuizQuestions,
@@ -46,7 +50,8 @@ type Phase = 'loading' | 'playing' | 'feedback' | 'complete';
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D'];
 const BOX_NAMES = ['New', 'Rookie', 'Rising', 'Strong', 'Expert', 'Master'];
-const BOX_COLORS = ['#5d6b8c', '#5a4300', '#4f46e5', '#0e7490', '#3f37c9', '#12805c'];
+// One pill tone per Leitner box (New … Master), from the role tokens.
+const BOX_TONES: RowTone[] = ['neutral', 'hint', 'action', 'strong', 'strong', 'success'];
 
 // ── Quiz Complete Screen ─────────────────────────────────────────────────────
 
@@ -88,17 +93,17 @@ function QuizComplete({
       </div>
 
       <h1 className="text-display text-ink mt-3 mb-1">
-        {pct >= 80 ? 'Quiz Master!' : pct >= 60 ? 'Great Blitz!' : 'Good Try!'}
+        {pct >= 80 ? 'Quiz master!' : pct >= 60 ? 'Great blitz!' : 'Good try!'}
       </h1>
 
       {/* Score + XP */}
-      <p className="text-4xl font-black text-ink bg-star border-2 border-ink rounded-control px-5 py-1 tabular-nums mb-1">{score}</p>
-      <p className="text-[13px] font-bold text-ink-muted mb-1">points</p>
+      <p className="font-display text-display text-ink bg-star border-2 border-ink rounded-control px-5 py-1 tabular-nums mb-1">{score}</p>
+      <p className="text-caption font-bold text-ink-muted mb-1">points</p>
       {sessionXP && sessionXP.total > 0 && (
         <div className="flex items-center gap-1.5 mb-5">
-          <span className="text-sm font-black text-ink bg-star border-2 border-ink rounded-full px-3 py-0.5">+{sessionXP.total} XP</span>
+          <span className="text-label font-black text-ink bg-star border-2 border-ink rounded-full px-3 py-0.5">+{sessionXP.total} XP</span>
           {sessionXP.streakBonus > 0 && (
-            <span className="text-xs font-bold text-ink-muted">({sessionXP.streakMultiplier}x streak)</span>
+            <span className="text-caption font-bold text-ink-muted">({sessionXP.streakMultiplier}x streak)</span>
           )}
         </div>
       )}
@@ -106,23 +111,23 @@ function QuizComplete({
 
       {/* Stats grid */}
       <div className="grid grid-cols-4 gap-2 w-full max-w-sm mb-5">
-        <div className="bg-card border-2 border-line rounded-tile p-2.5 text-center">
-          <p className="text-lg font-black text-success tabular-nums">{pct}%</p>
-          <p className="text-xs font-bold text-ink-muted">Accuracy</p>
+        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
+          <p className="font-display text-title text-success tabular-nums">{pct}%</p>
+          <p className="text-caption font-bold text-ink-muted">Accuracy</p>
         </div>
-        <div className="bg-card border-2 border-line rounded-tile p-2.5 text-center">
-          <p className="text-lg font-black text-ink tabular-nums">{correctCount}/{totalQuestions}</p>
-          <p className="text-xs font-bold text-ink-muted">Correct</p>
+        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
+          <p className="font-display text-title text-ink tabular-nums">{correctCount}/{totalQuestions}</p>
+          <p className="text-caption font-bold text-ink-muted">Correct</p>
         </div>
-        <div className="bg-card border-2 border-line rounded-tile p-2.5 text-center">
-          <p className="text-lg font-black text-ink tabular-nums">🔥{maxCombo}</p>
-          <p className="text-xs font-bold text-ink-muted">Max Combo</p>
+        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
+          <p className="font-display text-title text-ink tabular-nums">🔥{maxCombo}</p>
+          <p className="text-caption font-bold text-ink-muted">Max combo</p>
         </div>
-        <div className="bg-card border-2 border-line rounded-tile p-2.5 text-center">
-          <p className="text-lg font-black text-ink tabular-nums">
+        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
+          <p className="font-display text-title text-ink tabular-nums">
             {mins > 0 ? `${mins}m` : `${secs}s`}
           </p>
-          <p className="text-xs font-bold text-ink-muted">Time</p>
+          <p className="text-caption font-bold text-ink-muted">Time</p>
         </div>
       </div>
 
@@ -130,24 +135,14 @@ function QuizComplete({
       {promoted.length > 0 && (
         <div className="w-full max-w-sm bg-success-soft border-2 border-success rounded-control px-3 py-2.5 mb-3">
           <p className="text-label text-success mb-1">
-            ⬆️ {promoted.length} card{promoted.length > 1 ? 's' : ''} leveled up
+            ⬆️ {promoted.length} card{promoted.length > 1 ? 's' : ''} levelled up
           </p>
           {promoted.slice(0, 4).map((t) => (
             <div key={t.cardId} className="flex items-center gap-2 py-0.5">
-              <span className="text-xs font-bold text-ink truncate flex-1">{t.cardFront}</span>
-              <span
-                className="text-xs font-bold px-1.5 py-0.5 rounded-full"
-                style={{ color: BOX_COLORS[t.oldBox], background: BOX_COLORS[t.oldBox] + '20' }}
-              >
-                {BOX_NAMES[t.oldBox]}
-              </span>
-              <span className="text-ink-muted text-xs">→</span>
-              <span
-                className="text-xs font-bold px-1.5 py-0.5 rounded-full"
-                style={{ color: BOX_COLORS[t.newBox], background: BOX_COLORS[t.newBox] + '20' }}
-              >
-                {BOX_NAMES[t.newBox]}
-              </span>
+              <span className="text-caption font-bold text-ink truncate flex-1">{t.cardFront}</span>
+              <StatusPill label={BOX_NAMES[t.oldBox] ?? 'New'} tone={BOX_TONES[t.oldBox]} />
+              <span className="text-ink-muted text-caption" aria-hidden="true">→</span>
+              <StatusPill label={BOX_NAMES[t.newBox] ?? 'New'} tone={BOX_TONES[t.newBox]} />
             </div>
           ))}
         </div>
@@ -155,21 +150,11 @@ function QuizComplete({
 
       {/* Buttons */}
       <div className="w-full max-w-sm space-y-3 pb-8">
-        <button
-          onClick={onPlayAgain}
-          className="ui-btn ui-btn-primary w-full"
-        >
-          Play Again ⚡
-        </button>
+        <Button full onClick={onPlayAgain}>Play again ⚡</Button>
         {suggestions && suggestions.length > 0 ? (
           <WhatsNextSheet suggestions={suggestions} />
         ) : (
-          <button
-            onClick={onDone}
-            className="ui-btn w-full"
-          >
-            Done
-          </button>
+          <Button variant="secondary" full onClick={onDone}>Done</Button>
         )}
       </div>
     </div>
@@ -461,9 +446,10 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
 
   if (phase === 'loading') {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center">
-        <div className="text-5xl animate-sparky-bounce mb-4">⚡</div>
-        <p className="text-ink-muted text-label">Preparing quiz...</p>
+      <div className="min-h-screen bg-paper">
+        <div className="max-w-lg mx-auto px-4 pt-6">
+          <LoadingState label="Getting your quiz ready" />
+        </div>
       </div>
     );
   }
@@ -513,14 +499,14 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
   return (
     <div className="min-h-screen bg-paper flex flex-col">
       {/* ── Top bar ────────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-30 bg-ink px-4 py-2.5">
+      <div className="sticky top-0 z-40 bg-ink px-4 py-2.5">
         <div className="flex items-center justify-between max-w-md mx-auto">
           <button
             onClick={() => {
               if (currentIndex > 0) saveSession();
               router.push('/flashcards');
             }}
-            aria-label="Close" className="w-12 h-12 -ml-3 -my-2 flex items-center justify-center text-white text-lg font-bold"
+            aria-label="Close" className="w-12 h-12 -ml-3 -my-1 rounded-tile flex items-center justify-center text-white text-title active:scale-95 transition-transform"
           >
             <span aria-hidden="true">✕</span>
           </button>
@@ -528,12 +514,12 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
           <div className="flex items-center gap-3">
             {/* Score */}
             <div className="flex items-center gap-1 relative">
-              <span className="text-xs font-bold text-star tabular-nums">{score} pts</span>
+              <span className="text-caption font-bold text-star tabular-nums">{score} pts</span>
               {/* Points popup */}
               {pointsPopup && (
                 <span
                   key={pointsPopup.key}
-                  className="absolute -top-5 left-1/2 -translate-x-1/2 text-xs font-black text-star animate-xp-float"
+                  className="absolute -top-5 left-1/2 -translate-x-1/2 text-caption font-black text-star animate-xp-float"
                 >
                   +{pointsPopup.points}
                 </span>
@@ -542,13 +528,13 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
 
             {/* Combo */}
             {combo >= 3 && (
-              <span className="text-xs font-black text-star animate-pulse tabular-nums">
+              <span className="text-caption font-black text-star animate-pulse tabular-nums">
                 🔥{combo} ({comboMult}x)
               </span>
             )}
           </div>
 
-          <span className="text-xs font-bold text-white/70 tabular-nums">
+          <span className="text-caption font-bold text-white/70 tabular-nums">
             {currentIndex + 1}/{questions.length}
           </span>
         </div>
@@ -585,7 +571,7 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
         </div>
 
         {/* Question text */}
-        <div className="w-full bg-card border-2 border-ink rounded-card shadow-hard-lg px-5 py-5 mb-5 text-center">
+        <div className={cardClass({ pop: true, pad: 'lg', className: 'w-full mb-5 text-center' })}>
           <p className="text-ink text-question leading-relaxed">
             {q.cardFront}
           </p>
@@ -594,7 +580,7 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
               <KatexRenderer
                 latex={q.cardFormula}
                 displayMode
-                className="text-ink text-xl"
+                className="text-ink text-title"
               />
             </div>
           )}
@@ -627,12 +613,12 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
                 key={opt.id}
                 onClick={() => handleAnswer(opt.id)}
                 disabled={isAnswered}
-                className={`w-full min-h-[52px] flex items-center gap-3 rounded-control px-4 py-3.5 border-2 transition-[colors,border-color,transform] ${bgClass} ${
+                className={`w-full min-h-[56px] flex items-center gap-3 rounded-control px-4 py-3 border-2 transition-[colors,border-color,transform] ${bgClass} ${
                   isAnswered ? 'cursor-default' : 'active:scale-[0.97]'
                 }`}
               >
                 <span
-                  className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-black ${labelBg} ${textClass}`}
+                  className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-label font-black ${labelBg} ${textClass}`}
                 >
                   {opt.id}
                 </span>
@@ -640,10 +626,10 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
                   {opt.text}
                 </span>
                 {isAnswered && opt.isCorrect && (
-                  <span className="text-success font-black flex-shrink-0">✓</span>
+                  <span className="text-success font-black flex-shrink-0" aria-hidden="true">✓</span>
                 )}
                 {isAnswered && selectedOption === opt.id && !opt.isCorrect && (
-                  <span className="text-retry font-black flex-shrink-0">✗</span>
+                  <span className="text-retry font-black flex-shrink-0" aria-hidden="true">✗</span>
                 )}
               </button>
             );
@@ -654,14 +640,14 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
         {isAnswered && selectedOption === null && (
           <div className="mt-4 text-center">
             <p className="text-label text-ink">
-              Time&apos;s up! Answer was: {correctOption?.text}
+              Time&apos;s up! The answer was: {correctOption?.text}
             </p>
           </div>
         )}
 
         {/* Keyboard hint (desktop) */}
-        <p className="mt-4 text-xs text-ink-muted hidden sm:block">
-          Press A, B, C, or D to answer
+        <p className="mt-4 text-caption text-ink-muted hidden sm:block">
+          Press A, B, C or D to answer
         </p>
       </div>
     </div>
