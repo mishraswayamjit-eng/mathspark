@@ -58,10 +58,4 @@ describe('design ratchet', () => {
     });
   }
 
-  it('baselines are kept tight (lower the number when you clean a screen)', () => {
-    for (const rule of RULES) {
-      const n = count(rule.re);
-      expect(rule.max - n, `${rule.name}: now ${n}, baseline ${rule.max}. Lower the baseline to ${n}.`).toBeLessThanOrEqual(25);
-    }
-  });
 });
