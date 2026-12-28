@@ -11,20 +11,19 @@ export function isAppChromeHidden(pathname: string): boolean {
   return (
     pathname === '/' ||
     pathname === '/start' ||
-    pathname === '/seed' ||
+    pathname === '/dev/seed' ||
     pathname === '/pricing' ||
     pathname.startsWith('/auth/') ||
     pathname.startsWith('/parent/') ||
     pathname.startsWith('/student/') ||
     pathname.startsWith('/profile/') ||    // public profiles (e.g. /profile/abc123)
     (pathname.startsWith('/test/') && pathname !== '/test/') ||
-    pathname.startsWith('/practice/papers/') ||  // hide during practice paper exams
     pathname.startsWith('/flashcards/session')   // hide during active flashcard sessions
   );
 }
 
 /** Screens that live directly under /practice/ but are not a practice session. */
-const PRACTICE_SECTIONS = ['daily', 'skill-drill', 'exam-tips', 'papers', 'tests', 'exam-papers'];
+const PRACTICE_SECTIONS = ['daily', 'skill-drill', 'exam-tips', 'exam-papers'];
 
 /**
  * True on a practice session screen, `/practice/<topicId>` (for example
