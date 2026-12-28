@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/db';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
-import { checkRateLimit } from '@/lib/rateLimit';
+import { checkRateLimit, rateLimitHits, recordRateLimitHit } from '@/lib/rateLimit';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
 import { parseUnknownArray } from '@/lib/jsonFields';
@@ -8,6 +8,8 @@ import { withVisual } from '@/lib/figures/lookup';
 import { isLlmConfigured } from '@/lib/llm/client';
 import { isBoardCoachEnabled } from '@/lib/llm/featureFlags';
 import { askBoardCoach, type BoardCoachQuestion } from '@/lib/llm/boardCoach';
+import { AI_REST_MESSAGE, aiBoardCoachDailyCap, decideDailyCap } from '@/lib/llm/dailyCaps';
+import { istDayNumber } from '@/lib/sharedUtils';
 import { isQuestionInOpenTest } from '@/lib/openTest';
 
 export const dynamic = 'force-dynamic';
@@ -24,14 +26,25 @@ export const maxDuration = 30;
  *   asked    true when the child pressed "Check my working"
  * Reply: { status, say, quiet }. When `quiet` is true the client says nothing.
  *
+ * Daily cap: `AI_BOARD_COACH_DAILY_CAP` looks per child per India-time day
+ * (default 20, see src/lib/llm/dailyCaps.ts). Past it no model is called. The
+ * child is told once, kindly (and again whenever they press "Check my
+ * working"); otherwise the reply is quiet. Both carry `capped: true`.
+ * LIMITATION: nothing in the database records a look (the picture is never
+ * stored, and there is no column for the count), so the count is kept in this
+ * server's memory. It starts again when the server restarts and is not shared
+ * between servers, so the cap is a good brake, not an exact one. An exact cap
+ * needs a counter column (a schema change).
+ *
  * Coaching only: nothing here reads or writes XP, mastery or grading, and the
  * picture is neither logged nor stored.
  */
 
 // Looks per student. The client asks at most once every 12 seconds and 6 times
-// a question; these are the server's own ceilings.
+// a question; these are the server's own ceilings. (The day's ceiling is the
+// daily cap, below.)
 const PER_MINUTE = 6;
-const PER_DAY = 150;
+const DAY_MS = 24 * 60 * 60_000;
 const PER_QUESTION = 10;
 const PER_QUESTION_WINDOW_MS = 30 * 60_000;
 
@@ -56,8 +69,7 @@ export async function POST(req: Request) {
     return quietJson(503, 'The board coach is not available.');
   }
 
-  if (!checkRateLimit(`coach-board:${studentId}`, PER_MINUTE, 60_000)
-    || !checkRateLimit(`coach-board-day:${studentId}`, PER_DAY, 24 * 60 * 60_000)) {
+  if (!checkRateLimit(`coach-board:${studentId}`, PER_MINUTE, 60_000)) {
     return quietJson(429, 'Sparky is resting for a moment.');
   }
 
@@ -98,6 +110,24 @@ export async function POST(req: Request) {
   if (!checkRateLimit(`coach-board-q:${studentId}:${questionId}`, PER_QUESTION, PER_QUESTION_WINDOW_MS)) {
     return quietJson(429, 'Sparky has had enough looks at this one.');
   }
+
+  // The day's looks. The key carries the India-time day, so the count starts
+  // again at midnight in India; a look is counted only once the request is a
+  // good one, just before the model would be called.
+  const day = istDayNumber(Date.now());
+  const dayKey = `coach-board-day:${studentId}:${day}`;
+  const cap = decideDailyCap(rateLimitHits(dayKey), aiBoardCoachDailyCap());
+  if (!cap.allowed) {
+    // Say so once a day, and whenever the child asks; otherwise stay quiet.
+    const toldKey = `coach-board-rest-told:${studentId}:${day}`;
+    const tell = asked || rateLimitHits(toldKey) === 0;
+    if (tell) recordRateLimitHit(toldKey, DAY_MS);
+    return Response.json(
+      { status: 'on_track', say: tell ? AI_REST_MESSAGE : '', quiet: !tell, capped: true },
+      { headers: { 'Cache-Control': 'no-store' } },
+    );
+  }
+  recordRateLimitHit(dayKey, DAY_MS);
 
   try {
     const [inTest, row, student] = await Promise.all([

@@ -10,6 +10,7 @@ import { buildTutorStablePrompt, buildTutorStudentPrompt, buildScreenNote } from
 import type { VerifiedScreenQuestion } from '@/lib/llm/tutorPrompt';
 import { streamChat } from '@/lib/llm/complete';
 import { checkAndIncrementUsage, refundUsage } from '@/lib/llm/usage';
+import { AI_REST_MESSAGE } from '@/lib/llm/dailyCaps';
 import type { LlmMessage } from '@/lib/llm/types';
 import { PHOTO_NOTE } from '@/lib/chatPhotoNote';
 import { withFixes } from '@/lib/questionFixes';
@@ -164,11 +165,12 @@ export async function POST(req: Request) {
     return Response.json({ error: 'AI tutor is not configured. Set ANTHROPIC_API_KEY in Vercel env vars.' }, { status: 503 });
   }
 
-  // Rate limit / usage check
+  // The day's messages (India-time day): the plan's limit or the daily cap,
+  // whichever is lower. Reaching it is not a fault: the child gets a kind line.
   const usage = await checkAndIncrementUsage(studentId, 'chat');
   if (!usage.allowed) {
     return Response.json(
-      { error: 'Sparky needs to recharge! Keep practicing questions and chat again tomorrow 🔋', reason: 'daily' },
+      { error: AI_REST_MESSAGE, reason: 'daily' },
       { status: 429 },
     );
   }

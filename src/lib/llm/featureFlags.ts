@@ -8,6 +8,12 @@
  * env vars without a redeploy of logic.
  *
  * All flags default to OFF (must be explicitly set to "true"/"1"/"on").
+ *
+ * Two more env settings live in `dailyCaps.ts`, because they are numbers and
+ * not switches: `AI_CHAT_DAILY_CAP` (Sparky chat messages per child per
+ * India-time day, default 30) and `AI_BOARD_COACH_DAILY_CAP` (board-coach
+ * looks per child per day, default 20). They apply whether or not
+ * monetisation is on.
  */
 
 function flag(name: string): boolean {
