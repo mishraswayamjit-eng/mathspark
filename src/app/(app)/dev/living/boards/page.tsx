@@ -145,7 +145,7 @@ export default function LivingBoardsGallery({ searchParams }: { searchParams: { 
               <span className="text-ink-muted">({Array.from(b.nodes).join(', ')})</span>
               <div className="mt-1 flex flex-wrap gap-2">
                 {b.samples.map((id) => (
-                  <Link key={id} href={'/dev/living/boards?q=' + encodeURIComponent(id)} className="rounded-lg bg-soft px-2 py-1 text-xs">
+                  <Link key={id} href={'/dev/living/boards?q=' + encodeURIComponent(id)} className="rounded-lg bg-soft px-2 py-1 text-xs break-all">
                     {id}
                   </Link>
                 ))}

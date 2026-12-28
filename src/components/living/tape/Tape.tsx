@@ -19,10 +19,13 @@ import { partBoxes, type TapeBar, type TapeTone } from '@/lib/living/tape/layout
 
 export const TAPE_HEIGHT_PX = 36;
 
+/** The cut between two parts: darker than the line colour, so cuts show on tinted parts too. */
+const CUT = 'color-mix(in srgb, var(--color-ink) 40%, transparent)';
+
 const FILL: Record<TapeTone, string> = {
   plain: 'var(--color-card)',
-  a: 'color-mix(in srgb, var(--color-action) 22%, var(--color-card))',
-  b: 'var(--color-strong-soft)',
+  a: 'color-mix(in srgb, var(--color-action) 38%, var(--color-card))',
+  b: 'color-mix(in srgb, var(--color-strong) 30%, var(--color-card))',
   taken: 'color-mix(in srgb, var(--color-star) 30%, var(--color-card))',
   unknown: 'var(--color-card)',
   check: 'var(--color-success-soft)',
@@ -74,7 +77,7 @@ export default function Tape({ bar, pxPerUnit, nameWidth = 0, className }: TapeP
           };
           return (
             <div key={p.id} data-part={p.id} className="absolute top-0 flex items-center justify-center overflow-hidden" style={style}>
-              {i > 0 && <span data-cut={p.id} aria-hidden="true" className="absolute left-0 top-0 h-full w-[2px] bg-line" />}
+              {i > 0 && <span data-cut={p.id} aria-hidden="true" className="absolute left-0 top-0 h-full w-[2px]" style={{ background: CUT }} />}
               {p.counters !== undefined && p.counters > 0 ? (
                 <span className="flex flex-wrap items-center justify-center gap-[2px] px-[2px]" aria-label={`${p.counters} counters`}>
                   {Array.from({ length: p.counters }, (_, k) => (
