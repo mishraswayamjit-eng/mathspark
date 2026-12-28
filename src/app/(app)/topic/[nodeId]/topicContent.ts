@@ -2,15 +2,18 @@
  * Everything a topic page can link to, for one topic-tree node.
  *
  * Server only: it reads the content files themselves (strategy bank, stories,
- * flashcards, hands-on lessons) so every row carries the content's real name.
- * Nothing is fetched and no model is called; this only points at content that
- * already exists. A section with nothing mapped is simply left out.
+ * flashcards, hands-on lessons) and the Living Maths boards, so every row carries
+ * the content's real name. Nothing is fetched and no model is called; this only
+ * points at content that already exists. A group with nothing mapped is left out.
  *
  * Where the mapping comes from:
  *   - a node listed in src/data/topicContentMap.ts (Grade 5 today) uses that
  *     map and nothing else;
  *   - any other node gets what src/data/conceptTopicMap.ts already links to
- *     exactly this node (flashcards and solved examples).
+ *     exactly this node (flashcards and solved examples);
+ *   - "Watch it move" comes from the Living Maths boards: a node in LIVING_NODES
+ *     (src/lib/living/registry.ts) gets the lessons picked for it in
+ *     src/lib/living/showcase.ts, or a way in to its kind of maths.
  */
 
 import type { TopicNode } from '@/data/topicTree';
@@ -23,21 +26,25 @@ import { getFlashcardsByTopic } from '@/data/flashcardData';
 import { getLesson } from '@/lib/handsOn/partition';
 import { gradeInRange } from '@/lib/sharedUtils';
 import { isExtraTopic } from '@/components/topics/TopicList';
+import { livingMathsOn } from '@/lib/living/fromLesson';
+import { BOARDS, LIVING_NODES } from '@/lib/living/registry';
+import { LIVING_GROUPS, livingLessonHref, livingLessonsForNode } from '@/lib/living/showcase';
 import strategyBank from '../../../../../data/strategy-bank.json';
 import storyBank from '../../../../../data/math-stories.json';
 
 export interface TopicLink {
+  /** What kind of thing it is: living | lesson | examples | stories | hands-on | trainer | drill | flashcards | trick. */
+  kind: string;
   href: string;
   emoji: string;
   title: string;
   sub: string;
 }
 
-export interface TopicSection {
-  /** Stable key, also used in tests: learn | drill | tricks | stories | flashcards | examples. */
-  key: string;
-  title: string;
-  links: TopicLink[];
+/** The two groups of a topic page. Practise is not in `do`: the page puts it first itself. */
+export interface TopicGroups {
+  watch: TopicLink[];
+  do: TopicLink[];
 }
 
 interface StrategyMeta {
@@ -113,6 +120,45 @@ function contentFor(node: TopicNode): { content: TopicContent; flashcardDecks: s
   return { content: {}, flashcardDecks: flashcardDecks.slice(0, 3), exampleTopics: exampleTopics.slice(0, 3) };
 }
 
+/** At most this many "Watch it move" lessons on one topic page; the rest are on the Living Maths home. */
+const MAX_LIVING_ROWS = 2;
+
+/**
+ * The "Watch it move" rows for a topic a Living Maths board serves. Nothing when
+ * no board serves it or Living Maths is switched off (LIVING_MATHS=off).
+ */
+function livingLinks(node: TopicNode): TopicLink[] {
+  if (!LIVING_NODES.has(node.id) || !livingMathsOn()) return [];
+
+  const lessons = livingLessonsForNode(node.id);
+  const links: TopicLink[] = [];
+  for (let i = 0; i < lessons.length && i < MAX_LIVING_ROWS; i++) {
+    links.push({
+      kind: 'living',
+      href: livingLessonHref(lessons[i].questionId, true),
+      emoji: '✨',
+      title: `Watch it move: ${lessons[i].title}`,
+      sub: lessons[i].label,
+    });
+  }
+  if (links.length > 0) return links;
+
+  // No lesson picked for this very topic: point at its kind of maths on the home.
+  for (let g = 0; g < LIVING_GROUPS.length; g++) {
+    const group = LIVING_GROUPS[g];
+    const board = BOARDS.find((b) => b.board === group.board);
+    if (!board || !board.nodes.has(node.id)) continue;
+    return [{
+      kind: 'living',
+      href: `/learn/living#${group.board}`,
+      emoji: '✨',
+      title: 'Watch it move',
+      sub: `${group.name}: ${group.blurb.charAt(0).toLowerCase()}${group.blurb.slice(1)}`,
+    }];
+  }
+  return [];
+}
+
 /** What the practice for this topic is, in one line. */
 export function practiceSummary(node: TopicNode): string {
   if (!node.subTopicKey) return 'Questions that start where you are and grow with you';
@@ -122,17 +168,31 @@ export function practiceSummary(node: TopicNode): string {
     : 'Warm-up → Build → Challenge → Real exam questions';
 }
 
-/** The sections of a topic page after Practise, in display order. Empty ones are left out. */
-export function buildTopicSections(node: TopicNode): TopicSection[] {
+/**
+ * Everything on a topic page besides the practice itself, in two groups:
+ *
+ *   Watch: Living Maths ("Watch it move", when a board serves this topic), the
+ *          concept lesson, solved examples, stories.
+ *   Do:    hands-on lessons, the concept trainer, the skill drill, flashcards, tricks.
+ *          (The page puts Practise at the head of this group itself.)
+ *
+ * A group with nothing in it is left out by the page.
+ */
+export function buildTopicGroups(node: TopicNode): TopicGroups {
   const { content, flashcardDecks, exampleTopics } = contentFor(node);
-  const sections: TopicSection[] = [];
+  const watch: TopicLink[] = [];
+  const todo: TopicLink[] = [];
 
-  // ── Learn it: concept lesson, hands-on lessons, concept trainer ──
-  const learn: TopicLink[] = [];
+  // ── Watch: Living Maths ──
+  const living = livingLinks(node);
+  for (let i = 0; i < living.length; i++) watch.push(living[i]);
+
+  // ── Watch: the concept lesson ──
   if (content.lessonSlug) {
     for (let i = 0; i < LESSON_TOPICS.length; i++) {
       if (LESSON_TOPICS[i].id !== content.lessonSlug) continue;
-      learn.push({
+      watch.push({
+        kind: 'lesson',
         href: `/learn/lessons/${LESSON_TOPICS[i].id}`,
         emoji: '📖',
         title: `Lesson: ${LESSON_TOPICS[i].topic}`,
@@ -141,64 +201,19 @@ export function buildTopicSections(node: TopicNode): TopicSection[] {
       break;
     }
   }
-  const handsOnIds = content.handsOnLessonIds || [];
-  for (let i = 0; i < handsOnIds.length; i++) {
-    const lesson = getLesson(handsOnIds[i]);
-    if (!lesson) continue;
-    learn.push({
-      href: `/learn/hands-on/${lesson.id}`,
-      emoji: '🖐️',
-      title: `Hands-on: ${lesson.title}`,
-      sub: lesson.blurb,
-    });
-  }
-  if (content.conceptTrainerSlug) {
-    for (let i = 0; i < CONCEPT_TRAINERS.length; i++) {
-      if (CONCEPT_TRAINERS[i].slug !== content.conceptTrainerSlug) continue;
-      learn.push({
-        href: `/learn/concept-trainer/${CONCEPT_TRAINERS[i].slug}`,
-        emoji: '🎯',
-        title: `Concept trainer: ${CONCEPT_TRAINERS[i].title}`,
-        sub: 'Think it through in three steps',
-      });
-      break;
-    }
-  }
-  if (learn.length > 0) sections.push({ key: 'learn', title: 'Learn it', links: learn });
 
-  // ── Drill ──
-  if (content.drillTopicId && content.drillLevelId) {
-    const level = content.drillLevelId.replace(/^L/, '');
-    sections.push({
-      key: 'drill',
-      title: 'Drill',
-      links: [{
-        href: `/practice/skill-drill/${content.drillTopicId}/${content.drillLevelId}`,
-        emoji: '⚡',
-        title: `Skill drill · Level ${level}`,
-        sub: 'Short, quick questions on one skill at a time',
-      }],
+  // ── Watch: solved examples ──
+  for (let i = 0; i < exampleTopics.length; i++) {
+    watch.push({
+      kind: 'examples',
+      href: `/learn/examples?topic=${encodeURIComponent(exampleTopics[i])}&grade=${node.grade}`,
+      emoji: '💡',
+      title: `Solved examples: ${exampleLabel(exampleTopics[i])}`,
+      sub: 'Watch Sparky solve a question, one step at a time',
     });
   }
 
-  // ── Tricks ──
-  const tricks: TopicLink[] = [];
-  const strategyIds = content.strategyIds || [];
-  for (let i = 0; i < strategyIds.length; i++) {
-    for (let k = 0; k < STRATEGIES.length; k++) {
-      if (STRATEGIES[k].id !== strategyIds[i]) continue;
-      tricks.push({
-        href: `/learn/strategies?open=${encodeURIComponent(STRATEGIES[k].id)}`,
-        emoji: '🧠',
-        title: STRATEGIES[k].name,
-        sub: STRATEGIES[k].description || 'A neat trick that makes this topic feel easier',
-      });
-      break;
-    }
-  }
-  if (tricks.length > 0) sections.push({ key: 'tricks', title: 'Tricks', links: tricks });
-
-  // ── Stories (the stories page has no link to one story, so this is one row) ──
+  // ── Watch: stories (the stories page has no link to one story, so this is one row) ──
   const storyTopicIds = content.storyTopicIds || [];
   const storyTitles: string[] = [];
   for (let i = 0; i < STORIES.length; i++) {
@@ -209,43 +224,84 @@ export function buildTopicSections(node: TopicNode): TopicSection[] {
   if (storyTitles.length > 0) {
     const shown = storyTitles.slice(0, 3).join(', ');
     const more = storyTitles.length > 3 ? ` and ${storyTitles.length - 3} more` : '';
-    sections.push({
-      key: 'stories',
-      title: 'Stories',
-      links: [{
-        href: '/learn/stories',
-        emoji: '📚',
-        title: storyTitles.length === 1 ? 'A maths story' : `${storyTitles.length} maths stories`,
-        sub: `Look for: ${shown}${more}`,
-      }],
+    watch.push({
+      kind: 'stories',
+      href: '/learn/stories',
+      emoji: '📚',
+      title: storyTitles.length === 1 ? 'A maths story' : `${storyTitles.length} maths stories`,
+      sub: `Look for: ${shown}${more}`,
     });
   }
 
-  // ── Flashcards ──
-  const cards: TopicLink[] = [];
+  // ── Do: hands-on lessons ──
+  const handsOnIds = content.handsOnLessonIds || [];
+  for (let i = 0; i < handsOnIds.length; i++) {
+    const lesson = getLesson(handsOnIds[i]);
+    if (!lesson) continue;
+    todo.push({
+      kind: 'hands-on',
+      href: `/learn/hands-on/${lesson.id}`,
+      emoji: '🖐️',
+      title: `Hands-on: ${lesson.title}`,
+      sub: lesson.blurb,
+    });
+  }
+
+  // ── Do: concept trainer ──
+  if (content.conceptTrainerSlug) {
+    for (let i = 0; i < CONCEPT_TRAINERS.length; i++) {
+      if (CONCEPT_TRAINERS[i].slug !== content.conceptTrainerSlug) continue;
+      todo.push({
+        kind: 'trainer',
+        href: `/learn/concept-trainer/${CONCEPT_TRAINERS[i].slug}`,
+        emoji: '🎯',
+        title: `Concept trainer: ${CONCEPT_TRAINERS[i].title}`,
+        sub: 'Think it through in three steps',
+      });
+      break;
+    }
+  }
+
+  // ── Do: skill drill ──
+  if (content.drillTopicId && content.drillLevelId) {
+    const level = content.drillLevelId.replace(/^L/, '');
+    todo.push({
+      kind: 'drill',
+      href: `/practice/skill-drill/${content.drillTopicId}/${content.drillLevelId}`,
+      emoji: '⚡',
+      title: `Skill drill · Level ${level}`,
+      sub: 'Short, quick questions on one skill at a time',
+    });
+  }
+
+  // ── Do: flashcards ──
   for (let i = 0; i < flashcardDecks.length; i++) {
     const deck = getFlashcardsByTopic(node.grade, flashcardDecks[i]);
     if (deck.length === 0) continue;
-    cards.push({
+    todo.push({
+      kind: 'flashcards',
       href: `/flashcards/session?deck=${encodeURIComponent(flashcardDecks[i])}&mode=classic&grade=${node.grade}`,
       emoji: '🃏',
       title: `Flashcards: ${deck[0].topicName}`,
       sub: 'Quick cards to flip and remember',
     });
   }
-  if (cards.length > 0) sections.push({ key: 'flashcards', title: 'Flashcards', links: cards });
 
-  // ── Solved examples ──
-  const examples: TopicLink[] = [];
-  for (let i = 0; i < exampleTopics.length; i++) {
-    examples.push({
-      href: `/learn/examples?topic=${encodeURIComponent(exampleTopics[i])}&grade=${node.grade}`,
-      emoji: '💡',
-      title: `Solved examples: ${exampleLabel(exampleTopics[i])}`,
-      sub: 'Watch Sparky solve a question, one step at a time',
-    });
+  // ── Do: tricks ──
+  const strategyIds = content.strategyIds || [];
+  for (let i = 0; i < strategyIds.length; i++) {
+    for (let k = 0; k < STRATEGIES.length; k++) {
+      if (STRATEGIES[k].id !== strategyIds[i]) continue;
+      todo.push({
+        kind: 'trick',
+        href: `/learn/strategies?open=${encodeURIComponent(STRATEGIES[k].id)}`,
+        emoji: '🧠',
+        title: `Trick: ${STRATEGIES[k].name}`,
+        sub: STRATEGIES[k].description || 'A neat trick that makes this topic feel easier',
+      });
+      break;
+    }
   }
-  if (examples.length > 0) sections.push({ key: 'examples', title: 'Solved examples', links: examples });
 
-  return sections;
+  return { watch, do: todo };
 }
