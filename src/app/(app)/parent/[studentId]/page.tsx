@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import type { DashboardData } from '@/types';
 import { TOPIC_ORDER } from '@/lib/sharedUtils';
 import { logError } from '@/lib/logger';
+import ExamGoalForm from './ExamGoalForm';
 
 // ─── Constants ─────────────────────────────────────────────────────────────────
 
@@ -232,6 +233,8 @@ export default function ParentDashboardPage() {
             })}
           </div>
         </div>
+
+        <ExamGoalForm studentId={studentId} childName={student.name} />
 
         {/* ── Encouragement messages ────────────────────────────────────── */}
         <div className="bg-white rounded-card border-2 border-line p-5 mt-3">
