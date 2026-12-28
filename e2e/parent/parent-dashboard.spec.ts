@@ -1,4 +1,4 @@
-import { test as publicTest, expect as publicExpect } from '@playwright/test';
+import { publicTest, publicExpect } from '../fixtures/auth';
 import { MONETIZATION_ENABLED } from '../../src/lib/monetization';
 
 publicTest.describe('Parent Dashboard — unauthenticated', () => {

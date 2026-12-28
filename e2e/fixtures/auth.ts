@@ -16,6 +16,22 @@ async function mintToken(studentId: string): Promise<string> {
     .sign(key);
 }
 
+/**
+ * Lessons and the tutor speak through the browser's system voice. Tests never
+ * need the sound, so every page gets a silent speechSynthesis.speak().
+ */
+function silenceVoice(): void {
+  try {
+    const synth = window.speechSynthesis;
+    if (synth) {
+      synth.cancel();
+      synth.speak = () => {};
+    }
+  } catch {
+    /* no speech synthesis in this browser */
+  }
+}
+
 /** Inject auth cookie + localStorage for a test student. */
 async function authenticateContext(
   context: BrowserContext,
@@ -60,8 +76,15 @@ type AuthFixtures = {
 export const test = base.extend<AuthFixtures>({
   studentProfile: [DEFAULT_STUDENT, { option: true }],
 
+  // The built-in page (signed-out tests), with the voice silenced.
+  page: async ({ page }, use) => {
+    await page.addInitScript(silenceVoice);
+    await use(page);
+  },
+
   authenticatedPage: async ({ browser, studentProfile }, use) => {
     const context = await browser.newContext();
+    await context.addInitScript(silenceVoice);
     await authenticateContext(context, studentProfile);
     const page = await context.newPage();
     await use(page);
@@ -70,3 +93,10 @@ export const test = base.extend<AuthFixtures>({
 });
 
 export { expect } from '@playwright/test';
+
+/**
+ * For signed-out tests. Import these instead of '@playwright/test' so the
+ * voice is silenced there too.
+ */
+export { test as publicTest };
+export { expect as publicExpect } from '@playwright/test';

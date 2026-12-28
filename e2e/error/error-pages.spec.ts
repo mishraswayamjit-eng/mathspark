@@ -1,5 +1,4 @@
-import { test as publicTest, expect as publicExpect } from '@playwright/test';
-import { test, expect } from '../fixtures/auth';
+import { test, expect, publicTest, publicExpect } from '../fixtures/auth';
 import { waitForDataLoad } from '../helpers/wait';
 
 /* ────────────────────────────────────────────────────────────────────────────
@@ -27,9 +26,8 @@ publicTest.describe('404 Page', () => {
 
     if (hasHome) {
       await homeBtn.click();
-      await page.waitForTimeout(2_000);
-      // Should navigate to / or /home
-      publicExpect(page.url()).toMatch(/\/(start|home|$|\?)/);
+      // Should navigate to /, /home or /start
+      await page.waitForURL(/\/(start|home|$|\?)/, { timeout: 20_000 });
     }
   });
 

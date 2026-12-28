@@ -1,5 +1,4 @@
-import { test, expect } from '../fixtures/auth';
-import { test as publicTest, expect as publicExpect } from '@playwright/test';
+import { test, expect, publicTest, publicExpect } from '../fixtures/auth';
 import { waitForDataLoad } from '../helpers/wait';
 import * as fs from 'fs';
 import * as path from 'path';

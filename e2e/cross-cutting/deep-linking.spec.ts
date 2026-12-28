@@ -1,5 +1,4 @@
-import { test, expect } from '../fixtures/auth';
-import { test as publicTest, expect as publicExpect } from '@playwright/test';
+import { test, expect, publicTest, publicExpect } from '../fixtures/auth';
 import { waitForDataLoad } from '../helpers/wait';
 import { MONETIZATION_ENABLED } from '../../src/lib/monetization';
 
@@ -112,8 +111,8 @@ publicTest.describe('Public Pages — no auth required', () => {
     { route: '/', heading: /mathspark|ipm|math/i },
     // /pricing exists only while monetization is on (see e2e/pricing)
     ...(MONETIZATION_ENABLED ? [{ route: '/pricing', heading: /starter|advanced|unlimited/i }] : []),
-    { route: '/start', heading: /math superpowers/i },
-    { route: '/student/login', heading: /student login/i },
+    { route: '/start', heading: /I'm Sparky/ },
+    { route: '/student/login', heading: /student sign in/i },
     { route: '/auth/login', heading: /parent sign in/i },
     { route: '/auth/register', heading: /create|register|get started/i },
   ];
@@ -149,19 +148,20 @@ publicTest.describe('Auth Protection — redirects', () => {
   for (const route of protectedRoutes) {
     publicTest(`${route} redirects or blocks without auth`, async ({ page }) => {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(3_000);
+      await page
+        .waitForURL(/\/start$|student\/login|auth\/login/, { timeout: 20_000 })
+        .catch(() => { /* judged below */ });
 
-      // Should NOT show the authenticated page content
-      // May redirect to /student/login or show auth prompt
       const url = page.url();
       const pageText = await page.textContent('body');
 
-      const redirected = /student\/login|auth\/login/.test(url);
-      const blockedContent = /login|sign in|welcome/i.test(pageText ?? '');
+      // A new visitor is sent to onboarding (or, on a device that has signed in
+      // before, to student sign in). The signed-in screen never shows.
+      const redirected = /\/start$|student\/login|auth\/login/.test(url);
       const hasGreeting = /good (morning|afternoon|evening)/i.test(pageText ?? '');
 
-      // Either redirected OR doesn't show authenticated content
-      publicExpect(redirected || blockedContent || !hasGreeting).toBeTruthy();
+      publicExpect(redirected).toBeTruthy();
+      publicExpect(hasGreeting).toBeFalsy();
     });
   }
 });

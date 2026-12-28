@@ -1,88 +1,51 @@
-import { test as publicTest, expect as publicExpect } from '@playwright/test';
+import { publicTest, publicExpect } from '../fixtures/auth';
 
-publicTest.describe('Parent Child View — /parent/[studentId]', () => {
-  // This is a public read-only page — no auth required
+// /parent/[studentId] is the report a child shares with a parent. It opens only
+// for the parent account the child was added to, so a signed-out visitor is
+// asked to sign in and sees nothing about the child.
+// (A signed-in parent needs a NextAuth session, which these tests do not have.)
+
+publicTest.describe('Parent Child View — /parent/[studentId], signed out', () => {
   const studentId = 'student_001';
 
-  publicTest('shows student name and grade', async ({ page }) => {
+  publicTest('asks the visitor to sign in', async ({ page }) => {
     await page.goto(`/parent/${studentId}`, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(3_000);
 
-    const pageText = await page.textContent('body');
-    // Should show student name or "report not found"
-    const hasContent = /aarav|progress report|not found|loading/i.test(pageText ?? '');
-    publicExpect(hasContent).toBeTruthy();
+    await publicExpect(
+      page.getByRole('heading', { name: 'Sign in to see this report' }),
+    ).toBeVisible({ timeout: 20_000 });
+    await publicExpect(page.getByRole('link', { name: /Parent sign in/ })).toHaveAttribute('href', '/auth/login');
   });
 
-  publicTest('shows quick stats grid (Solved, Streak, Mastered)', async ({ page }) => {
+  publicTest('shows nothing about the child', async ({ page }) => {
     await page.goto(`/parent/${studentId}`, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(5_000);
 
-    const pageText = await page.textContent('body');
-    // If report loads, should show stats
-    const isReport = /solved|streak|mastered|accuracy/i.test(pageText ?? '');
-    const isNotFound = /not found|error/i.test(pageText ?? '');
-
-    publicExpect(isReport || isNotFound).toBeTruthy();
+    await publicExpect(
+      page.getByRole('heading', { name: 'Sign in to see this report' }),
+    ).toBeVisible({ timeout: 20_000 });
+    await publicExpect(page.getByText(/aarav/i)).toHaveCount(0);
+    await publicExpect(page.getByText(/solved|streak|mastered/i)).toHaveCount(0);
   });
 
-  publicTest('shows weekly activity chart', async ({ page }) => {
-    await page.goto(`/parent/${studentId}`, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(5_000);
-
-    const pageText = await page.textContent('body');
-    const hasWeekly = /mon|tue|wed|thu|fri|sat|sun|weekly/i.test(pageText ?? '');
-    // If report loaded
-    if (!/not found|error/i.test(pageText ?? '')) {
-      publicExpect(hasWeekly).toBeTruthy();
-    }
+  publicTest('the report data needs a signed-in parent', async ({ request }) => {
+    const res = await request.get(`/api/parent/report/${studentId}`);
+    publicExpect(res.status()).toBe(401);
   });
 
-  publicTest('shows strongest & weakest topics', async ({ page }) => {
-    await page.goto(`/parent/${studentId}`, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(5_000);
-
-    const pageText = await page.textContent('body');
-    const hasTopics = /best at|focus on|strong|weak/i.test(pageText ?? '');
-    // Conditional — only if report loaded
-    if (!/not found|error/i.test(pageText ?? '')) {
-      publicExpect(hasTopics).toBeTruthy();
-    }
-  });
-
-  publicTest('shows encouragement messages section', async ({ page }) => {
-    await page.goto(`/parent/${studentId}`, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(5_000);
-
-    const pageText = await page.textContent('body');
-    const hasEncouragement = /encouragement|copy|message/i.test(pageText ?? '');
-    // Conditional
-    if (!/not found|error/i.test(pageText ?? '')) {
-      publicExpect(hasEncouragement).toBeTruthy();
-    }
-  });
-
-  publicTest('invalid student ID shows not-found state', async ({ page }) => {
+  publicTest('an unknown student id gets the same sign-in screen', async ({ page }) => {
     await page.goto('/parent/invalid-student-99999', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(5_000);
 
-    const pageText = await page.textContent('body');
-    const hasError = /not found|error|couldn.*t|loading/i.test(pageText ?? '');
-    publicExpect(hasError).toBeTruthy();
+    await publicExpect(
+      page.getByRole('heading', { name: 'Sign in to see this report' }),
+    ).toBeVisible({ timeout: 20_000 });
   });
 
-  publicTest('share link button visible', async ({ page }) => {
+  publicTest('the tab bar is not shown', async ({ page }) => {
     await page.goto(`/parent/${studentId}`, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(5_000);
 
-    const pageText = await page.textContent('body');
-    if (/not found|error/i.test(pageText ?? '')) {
-      publicTest.skip(true, 'Report not available');
-      return;
-    }
-
-    const shareBtn = page.locator('button, a').filter({ hasText: /copy|share|link/i }).first();
-    const hasShare = await shareBtn.isVisible({ timeout: 5_000 }).catch(() => false);
-    publicExpect(hasShare).toBeTruthy();
+    await publicExpect(
+      page.getByRole('heading', { name: 'Sign in to see this report' }),
+    ).toBeVisible({ timeout: 20_000 });
+    await publicExpect(page.locator('nav[aria-label="Main"]')).toHaveCount(0);
   });
 });

@@ -1,75 +1,21 @@
 import { test, expect } from '../fixtures/auth';
 import { waitForDataLoad } from '../helpers/wait';
 
-test.describe('Home Dashboard — core sections', () => {
-  test('shows greeting with student name', async ({ authenticatedPage: page }) => {
+// Home ("Today") is one path: a single "Next up for you" card, a line of stats,
+// then a short "Then" list that always ends with the Daily challenge.
+// "Your topics" and the recent activity list live on the Progress page now.
+
+test.describe('Home — header and stats', () => {
+  test('shows a greeting with the student name', async ({ authenticatedPage: page }) => {
     await page.goto('/home', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
     await expect(
-      page.locator('text=/good (morning|afternoon|evening)/i').first(),
+      page.getByRole('heading', { level: 1, name: /good (morning|afternoon|evening), aarav/i }),
     ).toBeVisible({ timeout: 15_000 });
-
-    await expect(page.getByText(/aarav/i).first()).toBeVisible({ timeout: 5_000 });
+    await expect(page.getByText(/^Grade 4/).first()).toBeVisible();
   });
 
-  test('Today\'s Plan section visible with items', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const hasPlan = await page
-      .getByText("Today's Plan")
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    // Plan section should render (either items or empty state)
-    expect(hasPlan).toBeTruthy();
-  });
-
-  test('Stats bar visible with XP pill', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // The home StatsBar always renders a "<n> XP" pill (shows "0 XP" when none).
-    const hasStats = await page
-      .getByText(/\d+\s*XP/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    expect(hasStats).toBeTruthy();
-  });
-
-  test('Your Topics section visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const hasTopics = await page
-      .getByText(/your topics/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    expect(hasTopics).toBeTruthy();
-  });
-
-  test('Recent Activity section visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const hasActivity = await page
-      .getByText(/recent activity/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    // May not show if no recent activity
-    expect(true).toBeTruthy();
-  });
-});
-
-// The Quick Access tile grid was removed when Home became the "Today" screen.
-test.describe('Home — Today screen', () => {
   test('header avatar links to the profile', async ({ authenticatedPage: page }) => {
     await page.goto('/home', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
@@ -79,49 +25,72 @@ test.describe('Home — Today screen', () => {
     await expect(avatar).toHaveAttribute('href', '/profile');
   });
 
-  test('offers one thing to do next, or continues a topic, or welcomes a new child', async ({
-    authenticatedPage: page,
-  }) => {
+  test('stats line shows today\'s XP and a link to the league', async ({ authenticatedPage: page }) => {
     await page.goto('/home', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(
-      page.getByText(/^Next up for you$|^Continue: |Welcome to MathSpark!/).first(),
-    ).toBeVisible({ timeout: 10_000 });
+    // The XP pill always shows ("0 XP" when there is none yet).
+    await expect(page.getByText(/^\d+ XP$/).first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('a[href="/leaderboard"]').first()).toBeVisible();
+  });
+});
+
+test.describe('Home — one path', () => {
+  test('has exactly one "Next up for you" card with one button', async ({ authenticatedPage: page }) => {
+    await page.goto('/home', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+
+    const nextUp = page.getByRole('region', { name: 'What to do next' });
+    await expect(nextUp).toHaveCount(1, { timeout: 10_000 });
+    await expect(nextUp.getByText('Next up for you')).toBeVisible();
+    await expect(nextUp.getByRole('heading', { level: 2 })).toBeVisible();
+    // One way forward: a single link that stays inside the app.
+    await expect(nextUp.getByRole('link')).toHaveCount(1);
+    await expect(nextUp.getByRole('link')).toHaveAttribute('href', /^\//);
   });
 
-  test('Daily Challenge sits in the plan and opens /practice/daily', async ({
-    authenticatedPage: page,
-  }) => {
+  test('"Then" list follows, ending with the Daily challenge', async ({ authenticatedPage: page }) => {
     await page.goto('/home', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const daily = page.locator('a[href="/practice/daily"]').first();
-    await expect(daily).toBeVisible({ timeout: 10_000 });
-    await expect(daily).toContainText('Daily Challenge');
+    const then = page.getByRole('region', { name: 'Then' });
+    await expect(then.getByRole('heading', { level: 2, name: 'Then' })).toBeVisible({ timeout: 10_000 });
+
+    const daily = then.locator('a[href="/practice/daily"]');
+    await expect(daily).toHaveCount(1);
+    await expect(daily).toContainText('Daily challenge');
+    // It is always the last row.
+    await expect(then.getByRole('link').last()).toHaveAttribute('href', '/practice/daily');
   });
 
-  test('Quick Access tiles are gone and there is one "See all" link', async ({
-    authenticatedPage: page,
-  }) => {
+  test('"Then" holds at most three rows before the Daily challenge', async ({ authenticatedPage: page }) => {
     await page.goto('/home', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(page.getByText("Today's Plan")).toBeVisible({ timeout: 10_000 });
+    const then = page.getByRole('region', { name: 'Then' });
+    await expect(then).toBeVisible({ timeout: 10_000 });
+    const rows = await then.locator('[data-plan-id]').count();
+    expect(rows).toBeLessThanOrEqual(3);
+  });
+
+  test('the old Home sections are gone', async ({ authenticatedPage: page }) => {
+    await page.goto('/home', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+
+    await expect(page.getByRole('region', { name: 'Then' })).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText("Today's Plan")).toHaveCount(0);
+    await expect(page.getByText(/^your topics$/i)).toHaveCount(0);
+    await expect(page.getByText(/^recent activity$/i)).toHaveCount(0);
     await expect(page.getByText('Quick Practice')).toHaveCount(0);
-    await expect(page.getByText('See all →')).toHaveCount(1);
-    await expect(page.getByText('View all →')).toHaveCount(0);
   });
 
-  test('a ticked plan item is still ticked after a reload', async ({
-    authenticatedPage: page,
-  }) => {
+  test('a ticked "Then" row is still ticked after a reload', async ({ authenticatedPage: page }) => {
     await page.goto('/home', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
     const firstRow = page.locator('[data-plan-id]').first();
-    const hasPlan = await firstRow.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasPlan) return; // no analytics yet for this student: nothing to tick
+    const hasRow = await firstRow.isVisible({ timeout: 10_000 }).catch(() => false);
+    test.skip(!hasRow, 'Nothing in "Then" besides the Daily challenge for this student');
 
     const id = await firstRow.getAttribute('data-plan-id');
     await page.evaluate((planId) => {
@@ -136,7 +105,7 @@ test.describe('Home — Today screen', () => {
   });
 });
 
-test.describe('Home Dashboard — no JS errors', () => {
+test.describe('Home — no JS errors', () => {
   test('page loads without JavaScript errors', async ({ authenticatedPage: page }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));

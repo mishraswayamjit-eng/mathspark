@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /**
  * Wait for skeleton loaders / loading spinners to disappear,
@@ -40,4 +40,19 @@ export async function carryOnIfOpen(page: Page): Promise<void> {
     .waitFor({ state: 'visible', timeout: 3_000 })
     .then(() => carryOn.click())
     .catch(() => { /* no test was open: the new one is starting */ });
+}
+
+/**
+ * Tap `target` until `result` shows. A page is on screen before React has
+ * attached its handlers, so a first tap straight after page.goto() can land on
+ * a button that does nothing yet. Tapping again once it is live is harmless
+ * here: use this only where the tap moves to another step or page.
+ */
+export async function tapUntilVisible(target: Locator, result: Locator, timeout = 30_000): Promise<void> {
+  await expect(async () => {
+    if (!(await result.isVisible())) {
+      await target.click({ timeout: 5_000 });
+    }
+    await expect(result).toBeVisible({ timeout: 3_000 });
+  }).toPass({ timeout });
 }

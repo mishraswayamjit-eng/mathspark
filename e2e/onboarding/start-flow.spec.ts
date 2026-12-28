@@ -1,149 +1,181 @@
-import { test as publicTest, expect as publicExpect } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { publicTest, publicExpect } from '../fixtures/auth';
+import { tapUntilVisible } from '../helpers/wait';
 
-publicTest.describe('Onboarding — Welcome screen', () => {
-  publicTest('welcome screen shows heading and Let\'s Go button', async ({ page }) => {
+// Onboarding (/start) is five steps: welcome → grade → quiz (5 questions) →
+// results → sign-up, then /home. The step order lives in src/app/(app)/start/flow.ts.
+//
+// These tests never press "Create my account" with a complete form, so they
+// never make an account.
+
+const QUIZ_LENGTH = 5;
+
+async function openGradeStep(page: Page): Promise<void> {
+  await page.goto('/start', { waitUntil: 'domcontentloaded' });
+  await tapUntilVisible(
+    page.getByRole('button', { name: "Let's go!" }),
+    page.getByRole('heading', { name: 'Which grade are you in?' }),
+  );
+}
+
+async function startQuiz(page: Page, grade = 4): Promise<void> {
+  await openGradeStep(page);
+  await page.getByRole('button', { name: `Grade ${grade}`, exact: true }).click();
+  await page.getByRole('button', { name: 'Start the quiz' }).click();
+}
+
+/** Tap the first answer of each question until the results show. */
+async function answerWholeQuiz(page: Page): Promise<void> {
+  for (let n = 1; n <= QUIZ_LENGTH; n++) {
+    await publicExpect(page.getByText(`Question ${n} of ${QUIZ_LENGTH}`)).toBeVisible({ timeout: 20_000 });
+    // The answer cards carry a letter badge; "A" is always there.
+    const firstOption = page.locator('main button, div.min-h-screen button').filter({ hasText: /^A/ }).first();
+    await publicExpect(firstOption).toBeEnabled({ timeout: 20_000 });
+    await firstOption.click();
+    // Once marked, the cards lock until the next question arrives.
+    if (n < QUIZ_LENGTH) {
+      await publicExpect(page.getByText(`Question ${n + 1} of ${QUIZ_LENGTH}`)).toBeVisible({ timeout: 20_000 });
+    }
+  }
+}
+
+publicTest.describe('Onboarding — Welcome', () => {
+  publicTest('welcome shows Sparky, the time it takes and both ways in', async ({ page }) => {
     await page.goto('/start', { waitUntil: 'domcontentloaded' });
 
-    await publicExpect(
-      page.getByText(/math superpowers/i).first(),
-    ).toBeVisible({ timeout: 10_000 });
-
-    await publicExpect(
-      page.locator('button').filter({ hasText: /let.*go/i }).first(),
-    ).toBeVisible({ timeout: 5_000 });
+    await publicExpect(page.getByRole('heading', { name: /I'm Sparky/ })).toBeVisible({ timeout: 10_000 });
+    await publicExpect(page.getByText(/find out what you already know/i).first()).toBeVisible();
+    await publicExpect(page.getByText(/Five quick questions, about 2 minutes/i)).toBeVisible();
+    await publicExpect(page.getByRole('button', { name: "Let's go!" })).toBeVisible();
+    await publicExpect(page.getByRole('link', { name: 'I already have an account' })).toBeVisible();
   });
 
-  publicTest('welcome screen shows time estimate', async ({ page }) => {
+  publicTest('"I already have an account" goes to student sign in', async ({ page }) => {
     await page.goto('/start', { waitUntil: 'domcontentloaded' });
 
-    const hasTime = await page
-      .getByText(/2 minutes/i)
-      .first()
-      .isVisible({ timeout: 5_000 })
-      .catch(() => false);
-
-    publicExpect(hasTime).toBeTruthy();
+    await page.getByRole('link', { name: 'I already have an account' }).click();
+    await page.waitForURL(/\/student\/login/, { timeout: 15_000 });
+    await publicExpect(page.getByRole('heading', { name: 'Welcome back!' })).toBeVisible({ timeout: 10_000 });
   });
 
-  publicTest('clicking Let\'s Go advances to grade selection', async ({ page }) => {
-    await page.goto('/start', { waitUntil: 'domcontentloaded' });
-
-    const letsGo = page.locator('button').filter({ hasText: /let.*go/i }).first();
-    await publicExpect(letsGo).toBeVisible({ timeout: 10_000 });
-    await letsGo.click();
-    await page.waitForTimeout(1_000);
-
-    // Should show grade selection
-    await publicExpect(
-      page.getByText(/which grade/i).first(),
-    ).toBeVisible({ timeout: 10_000 });
+  publicTest("Let's go! moves on to the grade step", async ({ page }) => {
+    await openGradeStep(page);
+    await publicExpect(page.getByRole('progressbar', { name: 'How far along you are' })).toBeVisible();
   });
 });
 
-publicTest.describe('Onboarding — Grade selection', () => {
+publicTest.describe('Onboarding — Grade', () => {
   publicTest.beforeEach(async ({ page }) => {
-    await page.goto('/start', { waitUntil: 'domcontentloaded' });
-    await page.locator('button').filter({ hasText: /let.*go/i }).first().click();
-    await page.waitForTimeout(1_000);
+    await openGradeStep(page);
   });
 
-  publicTest('grade selection shows 8 grade buttons (Gr 2-9)', async ({ page }) => {
-    await publicExpect(
-      page.getByText(/which grade/i).first(),
-    ).toBeVisible({ timeout: 10_000 });
-
-    // Should have buttons for grades 2 through 9
+  publicTest('shows a button for each of Grades 2 to 9', async ({ page }) => {
     for (const grade of [2, 3, 4, 5, 6, 7, 8, 9]) {
-      const gradeBtn = page.getByText(`Gr ${grade}`, { exact: false }).first();
-      await publicExpect(gradeBtn).toBeVisible({ timeout: 5_000 });
+      await publicExpect(page.getByRole('button', { name: `Grade ${grade}`, exact: true })).toBeVisible();
     }
   });
 
-  publicTest('selecting a grade highlights the button', async ({ page }) => {
-    await publicExpect(
-      page.getByText(/which grade/i).first(),
-    ).toBeVisible({ timeout: 10_000 });
+  publicTest('the quiz cannot start until a grade is chosen', async ({ page }) => {
+    const start = page.getByRole('button', { name: 'Start the quiz' });
+    await publicExpect(start).toBeDisabled();
 
-    // Click Grade 4
-    const gr4 = page.locator('button').filter({ hasText: /Gr\s*4/ }).first();
+    const gr4 = page.getByRole('button', { name: 'Grade 4', exact: true });
     await publicExpect(gr4).toHaveAttribute('aria-pressed', 'false');
     await gr4.click();
-
-    // The chosen grade is marked as pressed
     await publicExpect(gr4).toHaveAttribute('aria-pressed', 'true');
+    await publicExpect(start).toBeEnabled();
   });
 
-  publicTest('Next button enabled after grade selection', async ({ page }) => {
-    await publicExpect(
-      page.getByText(/which grade/i).first(),
-    ).toBeVisible({ timeout: 10_000 });
+  publicTest('a grade outside 4 and 5 is still welcome', async ({ page }) => {
+    await page.getByRole('button', { name: 'Grade 7', exact: true }).click();
+    await publicExpect(page.getByText(/still welcome to try it/i)).toBeVisible();
+    await publicExpect(page.getByRole('button', { name: 'Start the quiz' })).toBeEnabled();
+  });
 
-    // Select a grade
-    await page.getByText('Gr 4', { exact: false }).first().click();
-    await page.waitForTimeout(300);
-
-    // Next button should be enabled
-    const nextBtn = page.locator('button').filter({ hasText: /next|→/i }).first();
-    await publicExpect(nextBtn).toBeVisible({ timeout: 5_000 });
-    await publicExpect(nextBtn).toBeEnabled();
+  publicTest('the back arrow returns to the welcome', async ({ page }) => {
+    await page.getByRole('button', { name: 'Go back' }).click();
+    await publicExpect(page.getByRole('button', { name: "Let's go!" })).toBeVisible({ timeout: 5_000 });
   });
 });
 
-publicTest.describe('Onboarding — Goal selection', () => {
-  publicTest.beforeEach(async ({ page }) => {
-    await page.goto('/start', { waitUntil: 'domcontentloaded' });
-    // Welcome → Let's Go
-    await page.locator('button').filter({ hasText: /let.*go/i }).first().click();
-    await page.waitForTimeout(1_000);
-    // Grade selection → select Gr 4 → Next
-    await page.getByText('Gr 4', { exact: false }).first().click();
-    await page.waitForTimeout(300);
-    await page.locator('button').filter({ hasText: /next|→/i }).first().click();
-    await page.waitForTimeout(1_000);
+publicTest.describe('Onboarding — Quiz, results and sign-up', () => {
+  publicTest('five answers lead to the results, then to sign-up', async ({ page }) => {
+    publicTest.setTimeout(120_000);
+    await startQuiz(page, 4);
+    await answerWholeQuiz(page);
+
+    // Results: a score out of five and the one way forward.
+    await publicExpect(page.getByText(`out of ${QUIZ_LENGTH} right`)).toBeVisible({ timeout: 20_000 });
+    const save = page.getByRole('button', { name: 'Save my progress' });
+    await publicExpect(save).toBeVisible();
+
+    // The removed steps (goal, daily goal, practice time, league name) never show.
+    await publicExpect(page.getByText(/what are you preparing for/i)).toHaveCount(0);
+
+    await save.click();
+
+    // Sign-up: first name, a parent's email, a 4-number PIN.
+    await publicExpect(page.getByLabel('Your first name')).toBeVisible({ timeout: 10_000 });
+    await publicExpect(page.getByLabel("A parent's email")).toBeVisible();
+    await publicExpect(page.getByLabel('Choose a PIN with 4 numbers')).toBeVisible();
+    await publicExpect(page.getByRole('button', { name: 'Create my account' })).toBeVisible();
+
+    // The back arrow returns to the results.
+    await page.getByRole('button', { name: 'Go back' }).click();
+    await publicExpect(page.getByText(`out of ${QUIZ_LENGTH} right`)).toBeVisible({ timeout: 5_000 });
   });
 
-  publicTest('goal screen shows prompt and goal options', async ({ page }) => {
-    // After grade selection the flow asks what the student is preparing for.
-    await publicExpect(
-      page.getByText(/what are you preparing for/i).first(),
-    ).toBeVisible({ timeout: 10_000 });
+  publicTest('when a question cannot load, the quiz can be skipped to sign-up', async ({ page }) => {
+    // Only the question fetch (GET /api/diagnostic?...) is cut off.
+    await page.route(/\/api\/diagnostic\?/, (route) => route.abort());
+    await startQuiz(page, 5);
 
-    for (const goal of [/IPM Exam/i, /School Maths/i, /Just for Fun/i]) {
-      await publicExpect(page.getByText(goal).first()).toBeVisible({ timeout: 5_000 });
-    }
+    await publicExpect(page.getByText("Sparky couldn't fetch that question")).toBeVisible({ timeout: 20_000 });
+    await publicExpect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
+    await page.getByRole('button', { name: 'Skip the quiz' }).click();
+
+    await publicExpect(page.getByRole('heading', { name: 'Save my progress', level: 2 })).toBeVisible({ timeout: 10_000 });
   });
 
-  publicTest('selecting a goal advances past the goal screen', async ({ page }) => {
-    await publicExpect(
-      page.getByText(/what are you preparing for/i).first(),
-    ).toBeVisible({ timeout: 10_000 });
+  publicTest('sign-up asks for each missing thing in turn, kindly', async ({ page }) => {
+    await page.route(/\/api\/diagnostic\?/, (route) => route.abort());
+    // Nothing may reach the server from this test.
+    let accountRequests = 0;
+    await page.route('**/api/students', (route) => { accountRequests++; return route.abort(); });
 
-    await page.getByText(/IPM Exam/i).first().click();
-    // Goal selection auto-advances after a short Sparky message.
-    await page.waitForTimeout(1_500);
+    await startQuiz(page, 4);
+    await page.getByRole('button', { name: 'Skip the quiz' }).click();
 
-    const advanced = await page
-      .getByText(/what are you preparing for/i)
-      .first()
-      .isVisible({ timeout: 2_000 })
-      .catch(() => false);
+    const create = page.getByRole('button', { name: 'Create my account' });
+    const message = page.getByRole('alert').filter({ hasText: /please/i });
+    await publicExpect(create).toBeVisible({ timeout: 10_000 });
 
-    publicExpect(advanced).toBeFalsy();
+    await create.click();
+    await publicExpect(message).toHaveText('Please type your first name.');
+
+    await page.getByLabel('Your first name').fill('Testy');
+    await page.getByLabel("A parent's email").fill('not-an-email');
+    await create.click();
+    await publicExpect(message).toHaveText(/ask a grown-up to type their email/i);
+
+    await page.getByLabel("A parent's email").fill('parent@example.com');
+    await page.getByLabel('Choose a PIN with 4 numbers').fill('12');
+    await create.click();
+    await publicExpect(message).toHaveText('Please choose a PIN with 4 numbers.');
+
+    // The PIN box takes numbers only, four at most.
+    await page.getByLabel('Choose a PIN with 4 numbers').fill('');
+    await page.getByLabel('Choose a PIN with 4 numbers').pressSequentially('12ab345');
+    await publicExpect(page.getByLabel('Choose a PIN with 4 numbers')).toHaveValue('1234');
+
+    publicExpect(accountRequests).toBe(0);
   });
-});
 
-publicTest.describe('Onboarding — display name & avatar', () => {
-  publicTest('display name screen has League heading and color picker', async ({ page }) => {
-    // This screen appears after the diagnostic quiz completes.
-    // We can't easily run through the quiz in E2E, so test via direct URL param if supported,
-    // or verify the screen structure exists in the onboarding flow component.
-    await page.goto('/start', { waitUntil: 'domcontentloaded' });
+  publicTest('sign-up links to student sign in', async ({ page }) => {
+    await page.route(/\/api\/diagnostic\?/, (route) => route.abort());
+    await startQuiz(page, 4);
+    await page.getByRole('button', { name: 'Skip the quiz' }).click();
 
-    // Just verify the overall flow component renders without error
-    const pageText = await page.textContent('body');
-    publicExpect(pageText?.length).toBeGreaterThan(50);
-
-    // Note: Full display name screen test would require completing the diagnostic quiz.
-    // This test verifies the onboarding page loads without crash.
+    await publicExpect(page.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/student/login');
   });
 });

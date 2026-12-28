@@ -1,171 +1,311 @@
+import type { Locator, Page } from '@playwright/test';
 import { test, expect } from '../fixtures/auth';
 import { waitForDataLoad } from '../helpers/wait';
 
-test.describe('Practice Hub', () => {
-  test('practice hub shows heading and topic cards', async ({ authenticatedPage: page }) => {
+// ─── Practise hub ───────────────────────────────────────────────────────────
+// Three clear choices (Smart Practice, By topic, Tests), then one quieter
+// group, "More" (Daily challenge, Flashcards, Skill drills, Exam tips).
+
+test.describe('Practise hub — /practice', () => {
+  test('shows the heading and the three main choices, in order', async ({ authenticatedPage: page }) => {
     await page.goto('/practice', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(page.getByRole('heading', { name: 'Practise', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Practise', exact: true })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Pick how you want to practise')).toBeVisible();
 
-    // Topic cards should have /practice/ links
-    const topicLinks = page.locator('a[href*="/practice/"]');
-    await expect(topicLinks.first()).toBeVisible({ timeout: 10_000 });
-    const count = await topicLinks.count();
-    expect(count).toBeGreaterThan(0);
+    const choices = page.locator('[data-testid="practice-choices"] a');
+    await expect(choices).toHaveCount(3);
+    await expect(choices.nth(0)).toContainText('Smart Practice');
+    await expect(choices.nth(1)).toContainText('By topic');
+    await expect(choices.nth(2)).toContainText('Tests');
+
+    // Smart Practice opens the topic picked for the child, or the topic list.
+    await expect(choices.nth(0)).toHaveAttribute('href', /^\/(practice\/.+|chapters$)/);
+    await expect(choices.nth(1)).toHaveAttribute('href', '/chapters');
+    await expect(choices.nth(2)).toHaveAttribute('href', '/test');
   });
 
-  test('all topic cards link to /practice/ prefix', async ({ authenticatedPage: page }) => {
+  test('"More" holds Daily challenge, Flashcards, Skill drills and Exam tips', async ({
+    authenticatedPage: page,
+  }) => {
     await page.goto('/practice', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const topicLinks = page.locator('a[href*="/practice/"]');
-    const count = await topicLinks.count();
+    await expect(page.getByRole('heading', { name: 'More', exact: true })).toBeVisible({ timeout: 15_000 });
 
-    for (let i = 0; i < Math.min(count, 5); i++) {
-      const href = await topicLinks.nth(i).getAttribute('href');
-      expect(href).toMatch(/^\/practice\//);
+    const more = page.locator('[data-testid="practice-more"] a');
+    await expect(more).toHaveCount(4);
+    const expected = [
+      { title: 'Daily challenge', href: '/practice/daily' },
+      { title: 'Flashcards', href: '/flashcards' },
+      { title: 'Skill drills', href: '/practice/skill-drill' },
+      { title: 'Exam tips', href: '/practice/exam-tips' },
+    ];
+    for (let i = 0; i < expected.length; i++) {
+      await expect(more.nth(i)).toContainText(expected[i].title);
+      await expect(more.nth(i)).toHaveAttribute('href', expected[i].href);
     }
   });
 
-  test('daily challenge page renders', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/daily', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-    await expect(page.getByText('Daily Challenge')).toBeVisible();
-  });
-
-  test('skill drill page renders', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/skill-drill', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-    await expect(page.getByText('Skill Drills')).toBeVisible();
-  });
-
-  test('exam papers page renders', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/exam-papers', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(10);
-  });
-});
-
-test.describe('Topic Practice — navigation', () => {
-  test('navigate to a topic from practice hub', async ({ authenticatedPage: page }) => {
+  test('"By topic" opens the topic picker', async ({ authenticatedPage: page }) => {
     await page.goto('/practice', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const topicCard = page.locator('a[href*="/practice/"]').first();
-    await expect(topicCard).toBeVisible({ timeout: 10_000 });
-    await topicCard.click();
-
-    await page.waitForURL(/\/practice\/.+/, { timeout: 15_000 });
-    await waitForDataLoad(page);
-
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(0);
+    await page.locator('[data-testid="practice-choices"] a[href="/chapters"]').click();
+    await page.waitForURL(/\/chapters$/, { timeout: 15_000 });
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Pick a topic to practise' }),
+    ).toBeVisible({ timeout: 15_000 });
   });
 
-  test('practice topic page loads without crash', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/ch01-05', { waitUntil: 'domcontentloaded' });
+  test('the removed screens are not linked from the hub', async ({ authenticatedPage: page }) => {
+    await page.goto('/practice', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(10);
+    await expect(page.locator('[data-testid="practice-choices"]')).toBeVisible({ timeout: 15_000 });
+    for (const gone of ['/solve', '/practice/tests', '/practice/papers']) {
+      await expect(page.locator(`a[href="${gone}"]`)).toHaveCount(0);
+    }
+  });
+});
+
+// ─── A practice session — /practice/[topicId] ───────────────────────────────
+// No hearts. A first miss hides the answer and offers one more go ("Try again")
+// or "Show me". After a right answer the child presses "Next" (nothing moves on
+// by itself). One session-end screen.
+//
+// The practice screen marks each answer in the browser, so the question the
+// server sends carries its answer key; these tests read it from that response
+// to choose a right or a not-yet-right option on purpose.
+
+const SESSION_PATH = '/practice/ch01-05';
+const LETTERS = ['A', 'B', 'C', 'D'] as const;
+type Letter = (typeof LETTERS)[number];
+
+interface ServedQuestion {
+  id: string;
+  correctAnswer: Letter;
+  interactionType?: string | null;
+}
+
+/** Collects every question the server sends this page, in the order they arrive. */
+function watchQuestions(page: Page): ServedQuestion[] {
+  const served: ServedQuestion[] = [];
+  page.on('response', (res) => {
+    if (!/\/api\/questions\/next\?/.test(res.url()) || !res.ok()) return;
+    res
+      .json()
+      .then((q: ServedQuestion) => { if (q && typeof q.id === 'string') served.push(q); })
+      .catch(() => { /* the page moved on before the body was read */ });
+  });
+  return served;
+}
+
+/** An answer card, by the letter on its badge. */
+function option(page: Page, letter: Letter): Locator {
+  return page
+    .locator('button')
+    .filter({ has: page.locator('span', { hasText: new RegExp(`^${letter}$`) }) })
+    .first();
+}
+
+function otherThan(letter: Letter): Letter {
+  return LETTERS.find((l) => l !== letter) as Letter;
+}
+
+/** Open a session and get past its intro screen, to the first question. */
+async function openSession(page: Page): Promise<void> {
+  await page.goto(SESSION_PATH, { waitUntil: 'domcontentloaded' });
+
+  const inSession = page.getByRole('button', { name: 'Back to practice' });
+  // The intro either asks "Could you solve these right now?" or shows "Start".
+  const introButton = page
+    .getByRole('button', { name: /Maybe/ })
+    .or(page.getByRole('button', { name: 'Start', exact: true }));
+
+  await expect(async () => {
+    if (!(await inSession.isVisible())) {
+      // "Maybe" changes nothing about which questions come next.
+      await introButton.first().click({ timeout: 3_000 }).catch(() => { /* the intro has gone */ });
+    }
+    await expect(inSession).toBeVisible({ timeout: 3_000 });
+  }).toPass({ timeout: 45_000 });
+}
+
+const nextButton = (page: Page): Locator => page.getByRole('button', { name: /^Next/ });
+const showMeButton = (page: Page): Locator => page.getByRole('button', { name: 'Show me' });
+const TRY_AGAIN = 'Try again: tap a different answer.';
+
+test.describe('Practice session — the screen', () => {
+  test('opens with a question, a back arrow and no tab bar', async ({ authenticatedPage: page }) => {
+    await openSession(page);
+
+    // A session has its own back arrow and no bottom tab bar.
+    await expect(page.locator('nav[aria-label="Main"]')).toHaveCount(0);
+    // The session's progress, or the topic's ladder, is always on screen.
+    await expect(
+      page.getByRole('progressbar', { name: 'Session progress' })
+        .or(page.locator('[aria-label^="Your steps in "]'))
+        .first(),
+    ).toBeVisible({ timeout: 15_000 });
+  });
+
+  test('there are no hearts', async ({ authenticatedPage: page }) => {
+    await openSession(page);
+
+    await expect(page.getByText(/❤|♥|💔/)).toHaveCount(0);
+    await expect(page.getByText(/\bhearts?\b/i)).toHaveCount(0);
+  });
+
+  test('the back arrow returns to the Practise hub', async ({ authenticatedPage: page }) => {
+    await openSession(page);
+
+    await page.getByRole('button', { name: 'Back to practice' }).click();
+    await page.waitForURL(/\/practice$/, { timeout: 15_000 });
   });
 
   test('speed mode URL loads', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/ch01-05?mode=speed', { waitUntil: 'domcontentloaded' });
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.goto(`${SESSION_PATH}?mode=speed`, { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(10);
+    await expect(page.locator('body')).not.toBeEmpty();
+    expect(errors).toHaveLength(0);
   });
 });
 
-test.describe('Topic Practice — question interaction', () => {
-  test('clicking an option shows feedback panel', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/ch01-05', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+test.describe('Practice session — answering', () => {
+  test('a first miss hides the answer and offers "Try again" or "Show me"', async ({
+    authenticatedPage: page,
+  }) => {
+    const served = watchQuestions(page);
+    await openSession(page);
+    await expect.poll(() => served.length, { timeout: 15_000 }).toBeGreaterThan(0);
+    const first = served[0];
+    test.skip(!!first.interactionType, 'The first question is a tap or drag question: it has no second go');
 
-    // Wait for question content or status screen
-    await page.waitForTimeout(2_000);
-    const pageText = await page.textContent('body');
+    await option(page, otherThan(first.correctAnswer)).click();
 
-    // Skip if no question rendered (status screen, empty topic, etc.)
-    const hasQuestion = /option|A\)|B\)|answer/i.test(pageText ?? '');
-    if (!hasQuestion) {
-      test.skip(true, 'No question rendered on this topic');
-      return;
-    }
+    // A kind line, one more go, and a way to be shown instead.
+    const nudge = page.getByRole('status').filter({ hasText: TRY_AGAIN });
+    await expect(nudge).toBeVisible({ timeout: 10_000 });
+    await expect(nudge).toContainText(/not quite/i);
+    await expect(nudge).not.toContainText(/wrong|incorrect|failed|error/i);
+    await expect(showMeButton(page)).toBeVisible();
 
-    // Click the first option button
-    const optionBtn = page
-      .locator('button')
-      .filter({ hasText: /^[ABCD]$|^A\b/ })
-      .first();
-    const hasOption = await optionBtn.isVisible({ timeout: 5_000 }).catch(() => false);
-    if (!hasOption) {
-      const altOption = page.locator('button[class*="rounded"]').first();
-      await altOption.click().catch(() => {});
-    } else {
-      await optionBtn.click();
-    }
-
-    await page.waitForTimeout(1_500);
-
-    // Should show feedback — correct (green) or wrong (red)
-    const feedbackText = await page.textContent('body');
-    const hasFeedback =
-      /correct|nice|great|wrong|oops|not quite|explanation|hint|next/i.test(feedbackText ?? '');
-    expect(hasFeedback).toBeTruthy();
+    // The answer is not given away, and nothing moves on.
+    await expect(page.getByText(/The answer is [A-D]/)).toHaveCount(0);
+    await expect(nextButton(page)).toHaveCount(0);
+    // The options stay open for the second go.
+    await expect(option(page, first.correctAnswer)).toBeEnabled();
   });
 
-  test('hearts display is visible during practice', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/ch01-05', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+  test('"Show me" shows the answer and then "Next"', async ({ authenticatedPage: page }) => {
+    const served = watchQuestions(page);
+    await openSession(page);
+    await expect.poll(() => served.length, { timeout: 15_000 }).toBeGreaterThan(0);
+    const first = served[0];
+    test.skip(!!first.interactionType, 'The first question is a tap or drag question: it has no second go');
 
-    await page.waitForTimeout(2_000);
+    await option(page, otherThan(first.correctAnswer)).click();
+    await expect(showMeButton(page)).toBeVisible({ timeout: 10_000 });
+    await showMeButton(page).click();
 
-    const hasHearts = await page
-      .locator('text=/❤|♥|heart/i')
-      .first()
-      .isVisible({ timeout: 5_000 })
-      .catch(() => false);
-
-    // Hearts may not be on every page variant — pass if visible
-    if (hasHearts) {
-      expect(hasHearts).toBeTruthy();
-    }
+    await expect(page.getByText(`The answer is ${first.correctAnswer}`)).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText(TRY_AGAIN)).toHaveCount(0);
+    await expect(nextButton(page)).toBeVisible();
+    await expect(page.getByRole('button', { name: /More help/ })).toBeVisible();
   });
 
-  test('next button advances after feedback', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/ch01-05', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-    await page.waitForTimeout(2_000);
+  test('a right second go is cheered, and the answer is then shown', async ({ authenticatedPage: page }) => {
+    const served = watchQuestions(page);
+    await openSession(page);
+    await expect.poll(() => served.length, { timeout: 15_000 }).toBeGreaterThan(0);
+    const first = served[0];
+    test.skip(!!first.interactionType, 'The first question is a tap or drag question: it has no second go');
 
-    const pageText = await page.textContent('body');
-    const hasQuestion = /option|A\)|answer/i.test(pageText ?? '');
-    if (!hasQuestion) {
-      test.skip(true, 'No question rendered');
-      return;
+    await option(page, otherThan(first.correctAnswer)).click();
+    await expect(page.getByText(TRY_AGAIN)).toBeVisible({ timeout: 10_000 });
+    await option(page, first.correctAnswer).click();
+
+    await expect(page.getByText(/You got it this time!/).first()).toBeVisible({ timeout: 10_000 });
+    await expect(nextButton(page)).toBeVisible();
+  });
+
+  test('after a right answer there is a "Next" button and nothing moves on by itself', async ({
+    authenticatedPage: page,
+  }) => {
+    const served = watchQuestions(page);
+    await openSession(page);
+    await expect.poll(() => served.length, { timeout: 15_000 }).toBeGreaterThan(0);
+    const first = served[0];
+    test.skip(!!first.interactionType, 'The first question is a tap or drag question');
+
+    await option(page, first.correctAnswer).click();
+
+    const next = nextButton(page);
+    await expect(next).toBeVisible({ timeout: 10_000 });
+    // A right first answer never gets the "one more go" nudge.
+    await expect(page.getByText(TRY_AGAIN)).toHaveCount(0);
+    await expect(showMeButton(page)).toHaveCount(0);
+
+    // No auto-advance: the result stays until the child presses "Next".
+    await page.waitForTimeout(4_000);
+    await expect(next).toBeVisible();
+
+    await next.click();
+    // The result panel goes away with the old question.
+    await expect(next).toHaveCount(0, { timeout: 15_000 });
+    await expect(page.getByRole('button', { name: /More help/ })).toHaveCount(0);
+  });
+});
+
+test.describe('Practice session — the end', () => {
+  test('a finished lesson ends on one screen: "Lesson complete!"', async ({ authenticatedPage: page }) => {
+    test.setTimeout(240_000);
+    const served = watchQuestions(page);
+    await openSession(page);
+
+    const complete = page.getByRole('heading', { level: 1, name: 'Lesson complete!' });
+    const reviewStart = page.getByRole('button', { name: /^Start/ });
+    const anyOption = option(page, 'A').or(option(page, 'B'));
+
+    // Ten questions, then (only if any were missed) a short second look at those.
+    let asked = 0;
+    for (let step = 0; step < 30; step++) {
+      await expect(complete.or(reviewStart).or(anyOption).first()).toBeVisible({ timeout: 30_000 });
+      if (await complete.isVisible()) break;
+      if (await reviewStart.isVisible()) { await reviewStart.click(); continue; }
+
+      // The questions arrive one at a time, in the order they are asked.
+      const known = asked < served.length ? served[asked] : null;
+      asked++;
+      test.skip(!!known && !!known.interactionType, 'A tap or drag question came up: this walk-through answers by letter');
+      await option(page, known ? known.correctAnswer : 'A').click();
+
+      // Right: "Next". A miss: one more go is offered first, so ask to be shown.
+      await expect(nextButton(page).or(showMeButton(page)).first()).toBeVisible({ timeout: 15_000 });
+      if (await showMeButton(page).isVisible()) await showMeButton(page).click();
+      await nextButton(page).click();
     }
 
-    // Click first option
-    const optionBtn = page.locator('button[class*="rounded"]').nth(1);
-    await optionBtn.click().catch(() => {});
-    await page.waitForTimeout(1_500);
+    await expect(complete).toBeVisible({ timeout: 30_000 });
 
-    // Look for next/continue button
-    const nextBtn = page
-      .locator('button')
-      .filter({ hasText: /next|continue|→/i })
-      .first();
-    const hasNext = await nextBtn.isVisible({ timeout: 5_000 }).catch(() => false);
-    if (hasNext) {
-      await nextBtn.click();
-      await page.waitForTimeout(1_000);
-      const newText = await page.textContent('body');
-      expect(newText?.length).toBeGreaterThan(0);
-    }
+    // The score, then what to do next.
+    const score = page.getByLabel('How this lesson went');
+    await expect(score).toContainText(/\d+\/\d+/);
+    await expect(score).toContainText('right first time');
+    await expect(score).toContainText('XP earned');
+
+    await expect(page.getByRole('button', { name: 'Practise again' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', '/home');
+    await expect(page.getByRole('button', { name: /Share with Parents/ })).toBeVisible();
+
+    // No hearts, and no second "celebration" screen stacked on this one.
+    await expect(page.getByText(/❤|♥|💔/)).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   });
 });

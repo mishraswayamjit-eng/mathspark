@@ -1,5 +1,4 @@
-import { test, expect } from '../fixtures/auth';
-import { test as publicTest, expect as publicExpect } from '@playwright/test';
+import { test, expect, publicTest, publicExpect } from '../fixtures/auth';
 import { waitForDataLoad } from '../helpers/wait';
 import { MONETIZATION_ENABLED } from '../../src/lib/monetization';
 
@@ -61,11 +60,11 @@ publicTest.describe('Public pages', () => {
   });
 
   publicTest('/student/login', async ({ page }) => {
-    await expectNoJSErrors(page, '/student/login', 'Student login');
+    await expectNoJSErrors(page, '/student/login', 'Student sign in');
   });
 
   publicTest('/start — onboarding', async ({ page }) => {
-    await expectNoJSErrors(page, '/start', 'math superpowers');
+    await expectNoJSErrors(page, '/start', "I'm Sparky");
   });
 });
 
@@ -77,7 +76,7 @@ test.describe('Authenticated pages', () => {
   });
 
   test('/chapters', async ({ authenticatedPage: page }) => {
-    await expectNoJSErrors(page, '/chapters', /what shall we practice/i);
+    await expectNoJSErrors(page, '/chapters', 'Pick a topic to practise');
   });
 
   test('/practice', async ({ authenticatedPage: page }) => {
@@ -89,11 +88,11 @@ test.describe('Authenticated pages', () => {
   });
 
   test('/learn', async ({ authenticatedPage: page }) => {
-    await expectNoJSErrors(page, '/learn', 'Concept Lessons');
+    await expectNoJSErrors(page, '/learn', 'Pick a topic and see how far you are');
   });
 
   test('/topic/gr5_fractions', async ({ authenticatedPage: page }) => {
-    await expectNoJSErrors(page, '/topic/gr5_fractions', 'Start practising');
+    await expectNoJSErrors(page, '/topic/gr5_fractions', 'Fractions');
   });
 
   test('/practice/daily', async ({ authenticatedPage: page }) => {
@@ -105,7 +104,7 @@ test.describe('Authenticated pages', () => {
   });
 
   test('/progress', async ({ authenticatedPage: page }) => {
-    await expectNoJSErrors(page, '/progress', 'My Progress');
+    await expectNoJSErrors(page, '/progress', 'My progress');
   });
 
   test('/progress/report', async ({ authenticatedPage: page }) => {
@@ -117,7 +116,7 @@ test.describe('Authenticated pages', () => {
   });
 
   test('/profile', async ({ authenticatedPage: page }) => {
-    await expectNoJSErrors(page, '/profile', /aarav/i);
+    await expectNoJSErrors(page, '/profile', 'My profile');
   });
 
   test('/leaderboard', async ({ authenticatedPage: page }) => {
@@ -134,6 +133,10 @@ test.describe('Authenticated pages', () => {
 
   test('/chat', async ({ authenticatedPage: page }) => {
     await expectNoJSErrors(page, '/chat', 'Sparky');
+  });
+
+  test('/learn/living', async ({ authenticatedPage: page }) => {
+    await expectNoJSErrors(page, '/learn/living', 'Living Maths');
   });
 
   test('/learn/concept-map', async ({ authenticatedPage: page }) => {

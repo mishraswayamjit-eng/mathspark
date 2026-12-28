@@ -3,10 +3,12 @@ import { waitForDataLoad } from '../helpers/wait';
 
 /**
  * Topic page — /topic/[nodeId]
- * One page per topic: Practise first, then whatever else exists for the topic.
+ * One page per topic: a standing card (where the child is, and the one next
+ * step), then "Watch" (when the topic has something to watch) and "Do", which
+ * always starts with Practise.
  */
 test.describe('Topic page — /topic/gr5_fractions', () => {
-  test('shows the topic name and leads with Practise', async ({ authenticatedPage: page }) => {
+  test('shows the topic name, the standing card and one next step', async ({ authenticatedPage: page }) => {
     await page.goto('/topic/gr5_fractions', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
@@ -14,44 +16,71 @@ test.describe('Topic page — /topic/gr5_fractions', () => {
       timeout: 15_000,
     });
 
-    // Practise is the first section and says what the practice is
-    const firstHeading = page.locator('h2').first();
-    await expect(firstHeading).toHaveText('Practise');
-    await expect(page.getByText(/warm-up → build → challenge → real exam questions/i)).toBeVisible();
+    const card = page.getByRole('region', { name: 'Where you are in this topic' });
+    await expect(card).toBeVisible();
+    await expect(card.getByText('Grade 5', { exact: true })).toBeVisible();
 
-    // It goes to practice on this topic only (the sub-topic is in the link)
-    const practise = page.locator('[data-testid="topic-practise"]');
-    await expect(practise).toBeVisible();
-    await expect(practise).toHaveAttribute('href', /^\/practice\/grade5\?subTopic=fraction/);
+    // Once the child's progress has arrived: one line saying what is next, one button.
+    const nextStep = card.locator('[data-testid="topic-next-step"] a');
+    await expect(nextStep).toBeVisible({ timeout: 15_000 });
+    await expect(nextStep).toHaveText(/Watch now|Start practising|Keep practising|Practise again/);
+    await expect(card.getByText(/^Next step: |^You have mastered this!/)).toBeVisible();
   });
 
-  test('lists the lesson, drill, tricks, stories and solved examples for the topic', async ({
+  test('"Do" starts with Practise, on this topic only', async ({ authenticatedPage: page }) => {
+    await page.goto('/topic/gr5_fractions', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+
+    const doGroup = page.locator('[data-testid="topic-group-do"]');
+    await expect(doGroup.getByRole('heading', { level: 2, name: 'Do' })).toBeVisible({ timeout: 15_000 });
+
+    // Practise is the first row and says what the practice is
+    const firstRow = doGroup.locator('li').first();
+    await expect(firstRow).toHaveAttribute('data-testid', 'topic-practise');
+    await expect(firstRow).toContainText(/warm-up → build → challenge → real exam questions/i);
+
+    // It goes to practice on this topic only (the sub-topic is in the link)
+    await expect(firstRow.locator('a')).toHaveAttribute('href', /^\/practice\/grade5\?subTopic=fraction/);
+  });
+
+  test('"Watch" lists Living Maths, the lesson, solved examples and stories', async ({
     authenticatedPage: page,
   }) => {
     await page.goto('/topic/gr5_fractions', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    for (const title of ['Learn it', 'Drill', 'Tricks', 'Stories', 'Solved examples']) {
-      await expect(page.getByRole('heading', { level: 2, name: title, exact: true })).toBeVisible({
-        timeout: 10_000,
-      });
-    }
+    const watch = page.locator('[data-testid="topic-group-watch"]');
+    await expect(watch.getByRole('heading', { level: 2, name: 'Watch' })).toBeVisible({ timeout: 15_000 });
 
-    await expect(page.locator('a[href="/learn/lessons/fractions"]')).toBeVisible();
-    await expect(page.locator('a[href^="/learn/hands-on/"]').first()).toBeVisible();
-    await expect(page.locator('a[href="/learn/concept-trainer/fractions-g5"]')).toBeVisible();
-    await expect(page.locator('a[href^="/practice/skill-drill/fractions_decimals/"]')).toBeVisible();
-    await expect(page.locator('a[href^="/learn/strategies?open="]').first()).toBeVisible();
+    await expect(watch.locator('a[href^="/learn/living/"]').first()).toContainText('Watch it move');
+    await expect(watch.locator('a[href="/learn/lessons/fractions"]')).toBeVisible();
+    await expect(watch.locator('a[href^="/learn/examples?topic=fractions"]')).toBeVisible();
+    await expect(watch.locator('a[href="/learn/stories"]')).toBeVisible();
   });
 
-  test('a gap is simply absent: no Flashcards section when no deck is mapped', async ({
+  test('"Do" lists hands-on, the concept trainer, the skill drill and tricks', async ({
+    authenticatedPage: page,
+  }) => {
+    await page.goto('/topic/gr5_fractions', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+
+    const doGroup = page.locator('[data-testid="topic-group-do"]');
+    await expect(doGroup).toBeVisible({ timeout: 15_000 });
+
+    await expect(doGroup.locator('a[href^="/learn/hands-on/"]').first()).toBeVisible();
+    await expect(doGroup.locator('a[href="/learn/concept-trainer/fractions-g5"]')).toBeVisible();
+    await expect(doGroup.locator('a[href^="/practice/skill-drill/fractions_decimals/"]')).toBeVisible();
+    await expect(doGroup.locator('a[href^="/learn/strategies?open="]').first()).toBeVisible();
+  });
+
+  test('a gap is simply absent: no Flashcards row when no deck is mapped', async ({
     authenticatedPage: page,
   }) => {
     await page.goto('/topic/gr5_fractions', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
     await expect(page.locator('[data-testid="topic-practise"]')).toBeVisible({ timeout: 15_000 });
-    await expect(page.locator('[data-testid="topic-section-flashcards"]')).toHaveCount(0);
+    await expect(page.locator('[data-testid="topic-link-flashcards"]')).toHaveCount(0);
   });
 
   test('the bottom nav is shown', async ({ authenticatedPage: page }) => {
@@ -67,10 +96,10 @@ test.describe('Topic page — /topic/gr5_fractions', () => {
     authenticatedPage: page,
   }) => {
     await page.goto('/topic/gr5_fractions', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('a[aria-label="Back"]')).toHaveAttribute('href', '/chapters');
+    await expect(page.getByRole('link', { name: 'Back to the topics' })).toHaveAttribute('href', '/chapters');
 
     await page.goto('/topic/gr5_fractions?from=learn', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('a[aria-label="Back"]')).toHaveAttribute('href', '/learn');
+    await expect(page.getByRole('link', { name: 'Back to Learn' })).toHaveAttribute('href', '/learn');
   });
 });
 
@@ -79,19 +108,16 @@ test.describe('Topic page — other topics', () => {
     await page.goto('/topic/gr5_percentage', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(page.locator('[data-testid="topic-section-flashcards"]')).toBeVisible({
-      timeout: 15_000,
-    });
-    await expect(
-      page.locator('a[href^="/flashcards/session?deck=pct"]'),
-    ).toBeVisible();
+    const flashcards = page.locator('[data-testid="topic-link-flashcards"] a');
+    await expect(flashcards).toBeVisible({ timeout: 15_000 });
+    await expect(flashcards).toHaveAttribute('href', /^\/flashcards\/session\?deck=pct/);
   });
 
-  test('a Grade 4 chapter topic still leads with Practise', async ({ authenticatedPage: page }) => {
+  test('a Grade 4 chapter topic still starts "Do" with Practise', async ({ authenticatedPage: page }) => {
     await page.goto('/topic/gr4_fractions', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const practise = page.locator('[data-testid="topic-practise"]');
+    const practise = page.locator('[data-testid="topic-practise"] a');
     await expect(practise).toBeVisible({ timeout: 15_000 });
     await expect(practise).toHaveAttribute('href', '/practice/ch07-08');
   });

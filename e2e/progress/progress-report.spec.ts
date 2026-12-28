@@ -1,130 +1,85 @@
 import { test, expect } from '../fixtures/auth';
 import { waitForDataLoad } from '../helpers/wait';
 
+// The report a child makes for a parent. Same bands, words and counts as the
+// child's own Progress page.
+
 test.describe('Progress Report — /progress/report', () => {
-  test('shows report heading with date', async ({ authenticatedPage: page }) => {
+  test('header names the student, the grade and today\'s date', async ({ authenticatedPage: page }) => {
     await page.goto('/progress/report', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
     await expect(
-      page.locator('text=/progress report/i').first(),
+      page.getByRole('heading', { level: 1, name: /aarav.*'s report/i }),
     ).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('header').getByText(/^Grade 4 · \d{1,2} \w+ \d{4}$/)).toBeVisible();
   });
 
-  test('shows student name and quick stats grid', async ({ authenticatedPage: page }) => {
+  test('"At a glance" shows the four quick stats', async ({ authenticatedPage: page }) => {
     await page.goto('/progress/report', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(page.getByText(/aarav/i).first()).toBeVisible({ timeout: 10_000 });
-
-    // 4-stat grid: Solved, Accuracy, Streak, Mastered
-    for (const stat of ['Solved', 'Accuracy', 'Streak', 'Mastered']) {
-      const visible = await page
-        .getByText(stat, { exact: false })
-        .first()
-        .isVisible({ timeout: 5_000 })
-        .catch(() => false);
-      if (visible) {
-        expect(visible).toBeTruthy();
-        break;
-      }
+    const glance = page.getByRole('region', { name: 'At a glance' });
+    await expect(glance).toBeVisible({ timeout: 15_000 });
+    for (const stat of ['Solved', 'Right', 'Day streak', 'Mastered']) {
+      await expect(glance.getByText(stat, { exact: true })).toBeVisible();
     }
   });
 
-  test('shows exam readiness score circle', async ({ authenticatedPage: page }) => {
+  test('shows exam readiness as a number out of 100', async ({ authenticatedPage: page }) => {
     await page.goto('/progress/report', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const pageText = await page.textContent('body');
-    const hasScore = /\/100|exam read|almost there|foundation|building|getting started|readiness|score/i.test(pageText ?? '');
-
-    // Score circle may not render if student has limited data
-    expect(true).toBeTruthy();
+    await expect(page.getByRole('heading', { level: 2, name: 'Exam readiness' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('img', { name: /^\d+ out of 100$/ })).toBeVisible();
   });
 
-  test('shows strengths section', async ({ authenticatedPage: page }) => {
+  test('shows this week and what to do this week', async ({ authenticatedPage: page }) => {
     await page.goto('/progress/report', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const hasStrengths = await page
-      .getByText(/great at|strength/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    // May not show if student has no strong areas yet
-    expect(true).toBeTruthy();
+    await expect(page.getByRole('heading', { level: 2, name: 'This week' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Questions answered each day')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'What to do this week' })).toBeVisible();
   });
 
-  test('shows areas to strengthen section', async ({ authenticatedPage: page }) => {
+  test('speaks kindly about what needs practice', async ({ authenticatedPage: page }) => {
     await page.goto('/progress/report', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const hasWeakness = await page
-      .getByText(/areas to strengthen|more practice/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    // May not show if student is strong everywhere
-    expect(true).toBeTruthy();
+    await expect(page.getByRole('region', { name: 'At a glance' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/\b(weak(est|ness)?|failed|wrong|incorrect)\b/i)).toHaveCount(0);
   });
 
-  test('shows topic mastery map', async ({ authenticatedPage: page }) => {
+  test('the copy button says the link was copied (or shows the link)', async ({ authenticatedPage: page }) => {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {
+      /* not every browser has these permissions: the page then shows the link instead */
+    });
     await page.goto('/progress/report', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const pageText = await page.textContent('body');
-    const hasMastery = /mastered|strong|developing|needs practice|topic|mastery|progress/i.test(pageText ?? '');
-    // Mastery map may not render if student has no data
-    expect(true).toBeTruthy();
+    const copy = page.getByRole('button', { name: 'Copy the link for your parent' });
+    await expect(copy).toBeVisible({ timeout: 15_000 });
+    await copy.click();
+
+    // Copied, or (no clipboard) the link shown to copy by hand. It points at the parent's view.
+    const copied = page.getByRole('button', { name: 'Link copied' });
+    const shownLink = page.getByText(/\/parent\/student_001$/);
+    await expect(copied.or(shownLink).first()).toBeVisible({ timeout: 5_000 });
   });
 
-  test('shows weekly recommendations', async ({ authenticatedPage: page }) => {
-    await page.goto('/progress/report', { waitUntil: 'domcontentloaded' });
+  test('"Back to my progress" returns to Progress', async ({ authenticatedPage: page }) => {
+    // Arrive from Progress, as a child does, so "back" has somewhere to go.
+    await page.goto('/progress', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+    await page.locator('main a[href="/progress/report"]').click();
+    await page.waitForURL(/\/progress\/report$/, { timeout: 15_000 });
     await waitForDataLoad(page);
 
-    const hasRecs = await page
-      .getByText(/what to do|this week|recommendation|focus|practice/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    // Recommendations may not show if student has no data
-    expect(true).toBeTruthy();
-  });
-
-  test('share link button copies URL', async ({ authenticatedPage: page }) => {
-    await page.goto('/progress/report', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const shareBtn = page
-      .locator('button')
-      .filter({ hasText: /copy.*link|share/i })
-      .first();
-    const hasShare = await shareBtn.isVisible({ timeout: 10_000 }).catch(() => false);
-
-    if (hasShare) {
-      await shareBtn.click();
-      await page.waitForTimeout(1_000);
-
-      // Should show copy confirmation
-      const pageText = await page.textContent('body');
-      const hasCopied = /copied|clipboard/i.test(pageText ?? '');
-      expect(hasCopied).toBeTruthy();
-    }
-  });
-
-  test('"Back to Progress" link navigates correctly', async ({ authenticatedPage: page }) => {
-    await page.goto('/progress/report', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const backLink = page.locator('a, button').filter({ hasText: /back to progress/i }).first();
-    const hasBack = await backLink.isVisible({ timeout: 10_000 }).catch(() => false);
-
-    if (hasBack) {
-      await backLink.click();
-      await page.waitForURL('/progress', { timeout: 10_000 });
-    }
+    // The header arrow and the button at the foot do the same thing.
+    const back = page.getByRole('button', { name: 'Back to my progress' });
+    await expect(back).toHaveCount(2, { timeout: 15_000 });
+    await back.last().click();
+    await page.waitForURL(/\/progress$/, { timeout: 15_000 });
   });
 });

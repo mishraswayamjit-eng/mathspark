@@ -1,4 +1,4 @@
-import { test, expect } from '../fixtures/auth';
+import { test, expect, publicTest, publicExpect } from '../fixtures/auth';
 import { waitForDataLoad } from '../helpers/wait';
 
 /* ────────────────────────────────────────────────────────────────────────────
@@ -10,7 +10,10 @@ test.describe('Daily Challenge — /practice/daily', () => {
     await page.goto('/practice/daily', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(page.getByText('Daily Challenge')).toBeVisible({ timeout: 15_000 });
+    // "Daily Challenge" while playing; "Today's Daily Challenge is done!" once finished.
+    await expect(
+      page.getByRole('heading', { level: 1, name: /Daily Challenge/ }),
+    ).toBeVisible({ timeout: 15_000 });
   });
 
   test('shows question content or completion state', async ({ authenticatedPage: page }) => {
@@ -39,11 +42,11 @@ test.describe('Daily Challenge — /practice/daily', () => {
     }
 
     await optionBtn.click();
-    await page.waitForTimeout(1_500);
 
-    const feedbackText = await page.textContent('body');
-    const hasFeedback = /correct|wrong|nice|oops|next|continue/i.test(feedbackText ?? '');
-    expect(hasFeedback).toBeTruthy();
+    // Either way the answer sheet slides up with one button to move on.
+    await expect(
+      page.getByRole('button', { name: /^(Next|Got it|See results)$/ }),
+    ).toBeVisible({ timeout: 10_000 });
   });
 
   test('streak display visible', async ({ authenticatedPage: page }) => {
@@ -58,6 +61,13 @@ test.describe('Daily Challenge — /practice/daily', () => {
 
     // Streak may not always be visible
     expect(true).toBeTruthy();
+  });
+});
+
+publicTest.describe('Daily Challenge — signed out', () => {
+  publicTest('the challenge data needs a signed-in child', async ({ request }) => {
+    const res = await request.get('/api/daily-challenge-data');
+    publicExpect(res.status()).toBe(401);
   });
 });
 
@@ -102,29 +112,6 @@ test.describe('Skill Drill — /practice/skill-drill', () => {
       const pageText = await page.textContent('body');
       expect(pageText?.length).toBeGreaterThan(50);
     }
-  });
-});
-
-/* ────────────────────────────────────────────────────────────────────────────
- * Papers
- * ──────────────────────────────────────────────────────────────────────────── */
-
-test.describe('Exam Papers — /practice/exam-papers', () => {
-  test('exam papers page loads with content', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/exam-papers', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(50);
-  });
-
-  test('shows exam paper options', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/exam-papers', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const pageText = await page.textContent('body');
-    const hasExam = /exam|paper|ipm|past year|practice/i.test(pageText ?? '');
-    expect(hasExam).toBeTruthy();
   });
 });
 

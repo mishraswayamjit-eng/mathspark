@@ -1,10 +1,9 @@
-import { test, expect } from '../fixtures/auth';
-import { test as publicTest, expect as publicExpect } from '@playwright/test';
+import { test, expect, publicTest, publicExpect } from '../fixtures/auth';
 import { waitForDataLoad, carryOnIfOpen } from '../helpers/wait';
 
 const NAV_ITEMS = [
   { label: 'Today', href: '/home', heading: /good (morning|afternoon|evening)/i },
-  { label: 'Learn', href: '/learn', heading: /pick something new to learn/i },
+  { label: 'Learn', href: '/learn', heading: /pick a topic and see how far you are/i },
   { label: 'Practise', href: '/practice', heading: /pick how you want to practise/i },
   { label: 'Progress', href: '/progress', heading: /my progress/i },
 ] as const;
@@ -23,7 +22,12 @@ const TAB_FOR_ROUTE = [
   { route: '/practice/exam-tips', tab: '/practice' },
   { route: '/test', tab: '/practice' },
   { route: '/exam-prep/predictor', tab: '/practice' },
-  { route: '/learn/strategies', tab: '/practice' },
+  // Strategy Bank and Mistake Patterns are Learn pages, unless the link that
+  // opened them says they came from Practise
+  { route: '/learn/strategies', tab: '/learn' },
+  { route: '/learn/mistakes', tab: '/learn' },
+  { route: '/learn/strategies?from=practice', tab: '/practice' },
+  { route: '/learn/living', tab: '/learn' },
   { route: '/leaderboard', tab: '/progress' },
   { route: '/profile', tab: '/progress' },
 ] as const;

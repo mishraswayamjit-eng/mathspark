@@ -1,263 +1,229 @@
 import { test, expect } from '../fixtures/auth';
 import { waitForDataLoad } from '../helpers/wait';
 
-test.describe('Profile — identity header', () => {
-  test('shows student name and grade', async ({ authenticatedPage: page }) => {
+// "My profile": the child's own things first (me, my exam and goals, sound,
+// leaderboard, my topics), then everything a grown-up looks after under
+// "For parents" (parent email, change grade, log out). There is no WhatsApp field.
+//
+// These tests never save anything: they open and close things, and leave
+// choices that save by themselves (the goal pills, the toggles) alone.
+
+test.describe('Profile — me', () => {
+  test('header says "My profile" and has a back arrow', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(page.getByText(/aarav/i).first()).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByText(/grade 4/i).first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole('heading', { level: 1, name: 'My profile' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('button', { name: 'Go back' })).toBeVisible();
   });
 
-  test('shows avatar with initial', async ({ authenticatedPage: page }) => {
+  test('shows the student name, grade and league', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    // Avatar shows first letter of name
-    const avatar = page.getByText('A', { exact: true }).first();
-    await expect(avatar).toBeVisible({ timeout: 10_000 });
+    const me = page.getByRole('region', { name: 'Me', exact: true });
+    await expect(me).toBeVisible({ timeout: 15_000 });
+    await expect(me.getByText(/aarav/i).first()).toBeVisible();
+    await expect(me.getByText(/^Grade 4/)).toBeVisible();
+    await expect(me.getByText(/(Bronze|Silver|Gold|Diamond|Champion) league/i)).toBeVisible();
   });
 
-  test('shows league tier', async ({ authenticatedPage: page }) => {
+  test('shows when the child joined', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const hasTier = await page
-      .locator('text=/bronze|silver|gold|diamond|champion/i')
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    // League tier may not show if not yet placed
-    expect(true).toBeTruthy();
-  });
-
-  test('shows member since date', async ({ authenticatedPage: page }) => {
-    await page.goto('/profile', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const hasMemberSince = await page
-      .getByText(/member since/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    expect(hasMemberSince).toBeTruthy();
+    await expect(
+      page.getByRole('region', { name: 'Me', exact: true }).getByText(/^Here since /),
+    ).toBeVisible({ timeout: 15_000 });
   });
 });
 
-test.describe('Profile — edit name modal', () => {
-  test('edit name button opens modal', async ({ authenticatedPage: page }) => {
+test.describe('Profile — change my name', () => {
+  test('"Change my name" opens a dialog with the name filled in', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const editBtn = page.locator('button').filter({ hasText: /edit name|✏️/i }).first();
-    const hasEdit = await editBtn.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasEdit) {
-      test.skip(true, 'Edit name button not found');
-      return;
-    }
+    await page.getByRole('button', { name: 'Change my name' }).click();
 
-    await editBtn.click();
-    await page.waitForTimeout(500);
-
-    await expect(
-      page.getByText(/change your name/i).first(),
-    ).toBeVisible({ timeout: 5_000 });
+    const dialog = page.getByRole('dialog', { name: 'Change your name' });
+    await expect(dialog).toBeVisible({ timeout: 5_000 });
+    await expect(dialog.getByLabel('Your name')).not.toHaveValue('');
+    await expect(dialog.getByLabel('Leaderboard name')).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Save' })).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeVisible();
   });
 
-  test('modal has name input pre-filled and save/cancel buttons', async ({
+  test('Cancel closes the dialog without changes', async ({ authenticatedPage: page }) => {
+    await page.goto('/profile', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+
+    const nameBefore = await page.getByRole('region', { name: 'Me', exact: true }).locator('p').first().textContent();
+
+    await page.getByRole('button', { name: 'Change my name' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Change your name' });
+    await expect(dialog).toBeVisible({ timeout: 5_000 });
+    await dialog.getByLabel('Your name').fill('Someone Else');
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'Me', exact: true }).locator('p').first()).toHaveText(nameBefore ?? '');
+  });
+});
+
+test.describe('Profile — my exam and goals', () => {
+  test('My exam has a name, a date and a target score', async ({ authenticatedPage: page }) => {
+    await page.goto('/profile', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+
+    const exam = page.getByRole('region', { name: 'My exam', exact: true });
+    await expect(exam).toBeVisible({ timeout: 15_000 });
+    await expect(exam.getByLabel('Exam name')).toBeVisible();
+    await expect(exam.getByLabel('Exam date')).toBeVisible();
+
+    const scores = exam.getByRole('group', { name: 'My target score (out of 40)' });
+    for (const score of ['25', '30', '35', '38']) {
+      await expect(scores.getByRole('button', { name: score, exact: true })).toBeVisible();
+    }
+    await expect(exam.getByRole('button', { name: 'Save my exam' })).toBeVisible();
+  });
+
+  test('tapping a target score marks it as chosen', async ({ authenticatedPage: page }) => {
+    await page.goto('/profile', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+
+    // Not saved until "Save my exam" is pressed, which this test never does.
+    const pill35 = page.getByRole('button', { name: '35', exact: true });
+    await expect(pill35).toBeVisible({ timeout: 15_000 });
+    await pill35.click();
+    await expect(pill35).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('My goals offers the daily time, the session length and the best time', async ({
     authenticatedPage: page,
   }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const editBtn = page.locator('button').filter({ hasText: /edit name|✏️/i }).first();
-    const hasEdit = await editBtn.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasEdit) {
-      test.skip(true, 'Edit name button not found');
-      return;
+    const goals = page.getByRole('region', { name: 'My goals', exact: true });
+    await expect(goals).toBeVisible({ timeout: 15_000 });
+
+    const daily = goals.getByRole('group', { name: 'How long I practise each day' });
+    await expect(daily.getByRole('button')).toHaveCount(4);
+    await expect(daily.getByRole('button', { name: '20 min', exact: true })).toBeVisible();
+    // Exactly one choice is the current one.
+    await expect(daily.locator('button[aria-pressed="true"]')).toHaveCount(1);
+
+    await expect(goals.getByRole('group', { name: 'How long one practice lasts' }).getByRole('button')).toHaveCount(4);
+
+    const bestTime = goals.getByRole('group', { name: 'My best time to practise' });
+    for (const time of ['Morning', 'Afternoon', 'Evening']) {
+      await expect(bestTime.getByRole('button', { name: time })).toBeVisible();
     }
-
-    await editBtn.click();
-    await page.waitForTimeout(500);
-
-    // Name input should be pre-filled
-    const nameInput = page.locator('input').first();
-    const value = await nameInput.inputValue();
-    expect(value.length).toBeGreaterThan(0);
-
-    // Save and Cancel buttons
-    await expect(
-      page.locator('button').filter({ hasText: /save/i }).first(),
-    ).toBeVisible({ timeout: 3_000 });
-    await expect(
-      page.locator('button').filter({ hasText: /cancel/i }).first(),
-    ).toBeVisible({ timeout: 3_000 });
-  });
-
-  test('cancel closes modal without changes', async ({ authenticatedPage: page }) => {
-    await page.goto('/profile', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const editBtn = page.locator('button').filter({ hasText: /edit name|✏️/i }).first();
-    const hasEdit = await editBtn.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasEdit) {
-      test.skip(true, 'Edit name button not found');
-      return;
-    }
-
-    await editBtn.click();
-    await page.waitForTimeout(500);
-
-    await page.locator('button').filter({ hasText: /cancel/i }).first().click();
-    await page.waitForTimeout(500);
-
-    // Modal should be dismissed
-    await expect(
-      page.getByText(/change your name/i).first(),
-    ).toBeHidden({ timeout: 3_000 });
   });
 });
 
-test.describe('Profile — exam goals', () => {
-  test('My Exam card shows target score selector', async ({ authenticatedPage: page }) => {
+test.describe('Profile — sound, leaderboard and topics', () => {
+  test('the sound and voice section is there', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const hasExamCard = await page
-      .getByText(/my exam|target score|exam/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    if (!hasExamCard) {
-      test.skip(true, 'Exam card not visible');
-      return;
-    }
-
-    // Target score pills (25, 30, 35, 38)
-    for (const score of ['25', '30', '35', '38']) {
-      const pill = page.getByText(score, { exact: true }).first();
-      const visible = await pill.isVisible({ timeout: 3_000 }).catch(() => false);
-      if (visible) {
-        expect(visible).toBeTruthy();
-        break; // at least one should be visible
-      }
-    }
+    await expect(
+      page.getByRole('region', { name: "Sound and Sparky's voice" }),
+    ).toBeVisible({ timeout: 15_000 });
   });
 
-  test('clicking target score pill highlights it', async ({ authenticatedPage: page }) => {
+  test('the leaderboard section offers to hide the child', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const pill35 = page.getByRole('button', { name: '35', exact: true }).first();
-    const hasPill = await pill35.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasPill) {
-      test.skip(true, 'Target score pills not found');
-      return;
-    }
+    const board = page.getByRole('region', { name: 'Leaderboard', exact: true });
+    await expect(board).toBeVisible({ timeout: 15_000 });
+    await expect(board.getByText('Hide me from the leaderboard').first()).toBeVisible();
+    await expect(board.getByText(/can see your rank/)).toBeVisible();
+  });
 
-    await pill35.click();
+  test('the two topic pickers are there, closed', async ({ authenticatedPage: page }) => {
+    await page.goto('/profile', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
 
-    // The chosen target score is marked as pressed
-    await expect(pill35).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByText('Topics I find hard')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText("Topics I'm confident in")).toBeVisible();
+  });
+
+  test('"Chat with Sparky" opens /chat', async ({ authenticatedPage: page }) => {
+    await page.goto('/profile', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+
+    const chatLink = page.locator('main a[href="/chat"]').filter({ hasText: 'Chat with Sparky' });
+    await expect(chatLink).toBeVisible({ timeout: 15_000 });
+    await chatLink.click();
+    await page.waitForURL(/\/chat$/, { timeout: 15_000 });
   });
 });
 
-test.describe('Profile — preferences', () => {
-  test('My Goals card shows daily practice options', async ({ authenticatedPage: page }) => {
+test.describe('Profile — for parents', () => {
+  test('the parents\' things come last, together', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    // Daily practice goal pills
-    const hasGoals = await page
-      .getByText(/daily|practice|min/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
+    const forParents = page.getByRole('heading', { name: 'For parents' });
+    await expect(forParents).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Ask a grown-up to help with these.')).toBeVisible();
 
-    expect(hasGoals).toBeTruthy();
+    // "For parents" sits below the child's own sections.
+    const order = await page.evaluate(() => {
+      const headings = Array.from(document.querySelectorAll('main h2, main h3')).map((h) => (h.textContent || '').trim());
+      return { parents: headings.indexOf('For parents'), exam: headings.indexOf('My exam and goals') };
+    });
+    expect(order.exam).toBeGreaterThanOrEqual(0);
+    expect(order.parents).toBeGreaterThan(order.exam);
   });
 
-  test('best time preference buttons visible', async ({ authenticatedPage: page }) => {
+  test('parent email can be changed, and there is no WhatsApp field', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const times = ['Morning', 'Afternoon', 'Evening'];
-    let found = 0;
-    for (const time of times) {
-      const visible = await page
-        .getByText(time, { exact: false })
-        .first()
-        .isVisible({ timeout: 5_000 })
-        .catch(() => false);
-      if (visible) found++;
-    }
+    const card = page.getByRole('region', { name: 'Parent email' });
+    await expect(card).toBeVisible({ timeout: 15_000 });
+    await expect(card.getByLabel('Parent email')).toHaveAttribute('type', 'email');
+    await expect(card.getByRole('button', { name: 'Save email' })).toBeVisible();
 
-    expect(found).toBeGreaterThanOrEqual(2);
+    await expect(page.getByText(/whatsapp/i)).toHaveCount(0);
+    await expect(page.locator('input[type="tel"]')).toHaveCount(0);
   });
 
-  test('sound effects toggle visible', async ({ authenticatedPage: page }) => {
+  test('change grade shows Grades 2 to 9 with the child\'s own grade chosen', async ({
+    authenticatedPage: page,
+  }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const hasSound = await page
-      .getByText(/sound effect/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    expect(hasSound).toBeTruthy();
-  });
-});
-
-test.describe('Profile — account section', () => {
-  test('grade change buttons visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/profile', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Grade buttons Gr 2-9
-    const gr4 = page.getByText('Gr 4', { exact: false });
-    const hasGrade = await gr4.first().isVisible({ timeout: 10_000 }).catch(() => false);
-
-    expect(hasGrade).toBeTruthy();
+    const grades = page.getByRole('group', { name: 'Change grade' });
+    await expect(grades).toBeVisible({ timeout: 15_000 });
+    await expect(grades.getByRole('button')).toHaveCount(8);
+    await expect(grades.getByRole('button', { name: 'Grade 4', exact: true })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  // Payments are switched off (MONETIZATION_ENABLED = false), so the profile
-  // shows no plan or upgrade row. Re-enable this when the switch is turned on.
-  test.skip('subscription plan visible with upgrade link', async ({ authenticatedPage: page }) => {
+  test('changing grade asks first, and "Keep Grade 4" changes nothing', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const hasPlan = await page
-      .locator('text=/plan|subscription|upgrade|starter|advanced|unlimited/i')
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
+    const grades = page.getByRole('group', { name: 'Change grade' });
+    await expect(grades).toBeVisible({ timeout: 15_000 });
+    await grades.getByRole('button', { name: 'Grade 5', exact: true }).click();
 
-    expect(hasPlan).toBeTruthy();
+    const ask = page.getByRole('alertdialog', { name: 'Change grade' });
+    await expect(ask).toContainText('Change to Grade 5?');
+    await ask.getByRole('button', { name: 'Keep Grade 4' }).click();
+
+    await expect(ask).toHaveCount(0);
+    await expect(grades.getByRole('button', { name: 'Grade 4', exact: true })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('logout button visible and styled red', async ({ authenticatedPage: page }) => {
+  test('log out button is there', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const logoutBtn = page.locator('button').filter({ hasText: /log\s?out/i }).first();
-    await expect(logoutBtn).toBeVisible({ timeout: 10_000 });
-  });
-
-  test('Sparky Chat link navigates to /chat', async ({ authenticatedPage: page }) => {
-    await page.goto('/profile', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const chatLink = page.locator('a[href="/chat"]').first();
-    const hasChat = await chatLink.isVisible({ timeout: 10_000 }).catch(() => false);
-
-    if (hasChat) {
-      await chatLink.click();
-      await page.waitForURL('/chat', { timeout: 10_000 });
-    }
+    await expect(page.getByRole('button', { name: 'Log out' })).toBeVisible({ timeout: 15_000 });
   });
 });

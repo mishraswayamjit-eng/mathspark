@@ -1,125 +1,168 @@
-import { test as publicTest, expect as publicExpect } from '@playwright/test';
-import { test, expect } from '../fixtures/auth';
-import { waitForDataLoad } from '../helpers/wait';
+import { test, expect, publicTest, publicExpect } from '../fixtures/auth';
+import { waitForDataLoad, tapUntilVisible } from '../helpers/wait';
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Unauthenticated redirects
+ * Signed out: the app's screens send a new visitor to onboarding
  * ──────────────────────────────────────────────────────────────────────────── */
 
-publicTest.describe('Auth — unauthenticated redirects', () => {
-  publicTest('visiting /home without auth redirects to login', async ({ page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-    await page.waitForURL(/\/(student\/login|auth\/login|\?)/, { timeout: 10_000 }).catch(() => {});
+publicTest.describe('Auth — signed-out visitors', () => {
+  for (const route of ['/home', '/practice', '/progress']) {
+    publicTest(`${route} sends a new visitor to /start`, async ({ page }) => {
+      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      await page.waitForURL(/\/start$/, { timeout: 20_000 });
 
-    const hasGreeting = await page
-      .locator('text=/good (morning|afternoon|evening)/i')
-      .first()
-      .isVisible({ timeout: 3_000 })
-      .catch(() => false);
+      await publicExpect(page.getByRole('button', { name: "Let's go!" })).toBeVisible({ timeout: 10_000 });
+    });
+  }
+});
 
-    publicExpect(hasGreeting).toBeFalsy();
+/* ────────────────────────────────────────────────────────────────────────────
+ * Marketing page: two clear ways to sign in
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+publicTest.describe('Auth — sign-in choices on the front page', () => {
+  publicTest('"Sign in" opens a menu: I\'m a student / I\'m a parent', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+    const signIn = page.getByRole('navigation').getByRole('button', { name: 'Sign in' });
+    const menu = page.locator('#sign-in-choices');
+    await publicExpect(signIn).toHaveAttribute('aria-expanded', 'false', { timeout: 15_000 });
+    await tapUntilVisible(signIn, menu);
+
+    await publicExpect(signIn).toHaveAttribute('aria-expanded', 'true');
+    await publicExpect(menu.getByRole('link', { name: /I'm a student/ })).toHaveAttribute('href', '/student/login');
+    await publicExpect(menu.getByRole('link', { name: /I'm a parent/ })).toHaveAttribute('href', '/auth/login');
+
+    // Escape closes it again.
+    await page.keyboard.press('Escape');
+    await publicExpect(menu).toHaveCount(0);
   });
 
-  publicTest('visiting /practice without auth redirects', async ({ page }) => {
-    await page.goto('/practice', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(2_000);
+  publicTest('the menu\'s "I\'m a student" goes to student sign in', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-    const hasPracticeHub = await page
-      .getByText('Pick how you want to practise')
-      .isVisible({ timeout: 3_000 })
-      .catch(() => false);
+    const signIn = page.getByRole('navigation').getByRole('button', { name: 'Sign in' });
+    const menu = page.locator('#sign-in-choices');
+    await tapUntilVisible(signIn, menu);
+    await menu.getByRole('link', { name: /I'm a student/ }).click();
 
-    publicExpect(hasPracticeHub).toBeFalsy();
+    await page.waitForURL(/\/student\/login$/, { timeout: 20_000 });
+    await publicExpect(page.getByRole('heading', { level: 1, name: 'Student sign in' })).toBeVisible({ timeout: 10_000 });
   });
 
-  publicTest('visiting /progress without auth redirects', async ({ page }) => {
-    await page.goto('/progress', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(2_000);
+  publicTest('the front page offers the free start and both sign-in choices in the open', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-    const hasProgress = await page
-      .getByText('My Progress')
-      .isVisible({ timeout: 3_000 })
-      .catch(() => false);
+    await publicExpect(
+      page.getByRole('navigation').getByRole('link', { name: 'Try it free' }),
+    ).toHaveAttribute('href', '/start');
+    await publicExpect(page.getByRole('link', { name: 'Start practising, free' })).toHaveAttribute('href', '/start');
 
-    publicExpect(hasProgress).toBeFalsy();
+    await publicExpect(page.getByRole('heading', { name: 'Already have an account? Sign in' })).toBeVisible();
+    await publicExpect(page.locator('a[href="/student/login"]').first()).toBeVisible();
+    await publicExpect(page.locator('a[href="/auth/login"]').first()).toBeVisible();
   });
 });
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Student login UI flow
+ * Student sign in
  * ──────────────────────────────────────────────────────────────────────────── */
 
-publicTest.describe('Auth — student login UI', () => {
-  publicTest('student login page renders email form', async ({ page }) => {
+publicTest.describe('Auth — student sign in', () => {
+  publicTest('asks for the parent\'s email', async ({ page }) => {
     await page.goto('/student/login', { waitUntil: 'domcontentloaded' });
 
-    await publicExpect(page.getByText('Student login')).toBeVisible({ timeout: 10_000 });
-    await publicExpect(page.locator('input[placeholder="Parent\'s email address"]')).toBeVisible();
-    await publicExpect(
-      page.locator('button').filter({ hasText: /find my profile/i }),
-    ).toBeVisible();
+    await publicExpect(page.getByRole('heading', { level: 1, name: 'Student sign in' })).toBeVisible({ timeout: 10_000 });
+    await publicExpect(page.getByRole('heading', { level: 2, name: 'Welcome back!' })).toBeVisible();
+    await publicExpect(page.getByLabel("Parent's email address")).toBeVisible();
+    await publicExpect(page.getByRole('button', { name: 'Find my profile' })).toBeVisible();
   });
 
-  publicTest('student login shows error for invalid email', async ({ page }) => {
-    await page.goto('/student/login', { waitUntil: 'domcontentloaded' });
+  publicTest('an email with no profile gets a kind message', async ({ page }) => {
+    await page.goto('/student/login', { waitUntil: 'networkidle' });
 
-    const emailInput = page.locator('input[placeholder="Parent\'s email address"]');
-    await emailInput.fill('notreal@example.com');
-    await page.locator('button').filter({ hasText: /find my profile/i }).click();
+    const email = page.getByLabel("Parent's email address");
+    const message = page.getByRole('alert').filter({ hasText: /profile|tries|finish/i });
 
-    // Wait for API response — should show error or empty child list
-    await page.waitForTimeout(3_000);
-    const pageText = await page.textContent('body');
-    const hasError = /error|not found|no students|no children|try again/i.test(pageText ?? '');
-    const hasChildList = /who are you/i.test(pageText ?? '');
-    publicExpect(hasError || hasChildList).toBeTruthy();
+    // The form posts to the server only once the page is live, so try until it answers.
+    await publicExpect(async () => {
+      await email.fill('nobody-here@example.com');
+      await page.getByRole('button', { name: 'Find my profile' }).click();
+      await publicExpect(message).toBeVisible({ timeout: 8_000 });
+    }).toPass({ timeout: 40_000 });
+
+    await publicExpect(message).toHaveText(
+      "We couldn't find a profile for that email. Try the parent email you gave when you signed up.",
+    );
+    // Still on the email step: no list of children for an unknown email.
+    await publicExpect(page.getByRole('heading', { name: 'Who are you?' })).toHaveCount(0);
   });
 
-  publicTest('"Use a different email" goes back to email step', async ({ page }) => {
+  publicTest('has a back arrow to the front page and links to parent sign in and /start', async ({ page }) => {
     await page.goto('/student/login', { waitUntil: 'domcontentloaded' });
 
-    const emailInput = page.locator('input[placeholder="Parent\'s email address"]');
-    await emailInput.fill('test@example.com');
-    await page.locator('button').filter({ hasText: /find my profile/i }).click();
-    await page.waitForTimeout(2_000);
+    await publicExpect(page.getByRole('link', { name: 'Back to the front page' })).toHaveAttribute('href', '/');
+    await publicExpect(page.getByRole('link', { name: 'Parent sign in' })).toHaveAttribute('href', '/auth/login');
+    await publicExpect(page.getByRole('link', { name: 'Start here' })).toHaveAttribute('href', '/start');
+  });
+});
 
-    const backBtn = page.locator('button').filter({ hasText: /different email/i });
-    const hasBack = await backBtn.isVisible({ timeout: 5_000 }).catch(() => false);
-    if (hasBack) {
-      await backBtn.click();
-      await publicExpect(emailInput).toBeVisible({ timeout: 5_000 });
+/* ────────────────────────────────────────────────────────────────────────────
+ * Parent sign in and account screens
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+publicTest.describe('Auth — parent sign in', () => {
+  publicTest('has email and password boxes with labels', async ({ page }) => {
+    await page.goto('/auth/login', { waitUntil: 'domcontentloaded' });
+
+    await publicExpect(page.getByRole('heading', { level: 1, name: 'Parent sign in' })).toBeVisible({ timeout: 10_000 });
+    await publicExpect(page.getByLabel('Email address')).toBeVisible();
+    await publicExpect(page.getByLabel('Password')).toHaveAttribute('type', 'password');
+    await publicExpect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+  });
+
+  publicTest('links to forgot password, a new parent account and student sign in', async ({ page }) => {
+    await page.goto('/auth/login', { waitUntil: 'domcontentloaded' });
+
+    await publicExpect(page.getByRole('link', { name: 'Forgot your password?' })).toHaveAttribute('href', '/auth/forgot-password');
+    await publicExpect(page.getByRole('link', { name: 'Create a parent account' })).toHaveAttribute('href', '/auth/register');
+    await publicExpect(page.getByRole('link', { name: "I'm a student" })).toHaveAttribute('href', '/student/login');
+  });
+
+  publicTest('a sign-in that does not match gets a plain message', async ({ page }) => {
+    await page.goto('/auth/login', { waitUntil: 'networkidle' });
+
+    const message = page.getByRole('alert').filter({ hasText: /match|sign you in|finish/i });
+    await publicExpect(async () => {
+      await page.getByLabel('Email address').fill('nobody-here@example.com');
+      await page.getByLabel('Password').fill('not-the-password-1');
+      await page.getByRole('button', { name: 'Sign in' }).click();
+      await publicExpect(message).toBeVisible({ timeout: 10_000 });
+    }).toPass({ timeout: 45_000 });
+
+    await publicExpect(message).toHaveText("That email or password doesn't match. Please try again.");
+    publicExpect(new URL(page.url()).pathname).toBe('/auth/login');
+  });
+
+  publicTest('the parent account screen has its four boxes', async ({ page }) => {
+    await page.goto('/auth/register', { waitUntil: 'domcontentloaded' });
+
+    await publicExpect(page.getByRole('heading', { level: 1, name: 'Parent account' })).toBeVisible({ timeout: 10_000 });
+    await publicExpect(page.getByRole('heading', { level: 2, name: 'Create your account' })).toBeVisible();
+    for (const label of ['Your name', 'Email address', 'Password', 'Phone number (optional)']) {
+      await publicExpect(page.getByLabel(label, { exact: true })).toBeVisible();
     }
+    await publicExpect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
+    await publicExpect(page.getByRole('link', { name: 'Back to parent sign in' })).toHaveAttribute('href', '/auth/login');
   });
 
-  publicTest('student login has link to parent login', async ({ page }) => {
-    await page.goto('/student/login', { waitUntil: 'domcontentloaded' });
+  publicTest('the reset password screen asks for an email', async ({ page }) => {
+    await page.goto('/auth/forgot-password', { waitUntil: 'domcontentloaded' });
 
-    const parentLink = page.locator('a[href="/auth/login"]');
-    await publicExpect(parentLink).toBeVisible({ timeout: 10_000 });
-  });
-});
-
-/* ────────────────────────────────────────────────────────────────────────────
- * Parent login UI
- * ──────────────────────────────────────────────────────────────────────────── */
-
-publicTest.describe('Auth — parent login UI', () => {
-  publicTest('parent login page renders email + password inputs', async ({ page }) => {
-    await page.goto('/auth/login', { waitUntil: 'domcontentloaded' });
-
-    await publicExpect(page.getByText('Parent sign in')).toBeVisible({ timeout: 10_000 });
-    await publicExpect(page.locator('input[placeholder="Email address"]')).toBeVisible();
-    await publicExpect(page.locator('input[placeholder="Password"]')).toBeVisible();
-    await publicExpect(
-      page.locator('button').filter({ hasText: /sign in/i }),
-    ).toBeVisible();
-  });
-
-  publicTest('parent login has links to register and student login', async ({ page }) => {
-    await page.goto('/auth/login', { waitUntil: 'domcontentloaded' });
-
-    await publicExpect(page.locator('a[href="/auth/register"]')).toBeVisible({ timeout: 10_000 });
-    await publicExpect(page.locator('a[href="/student/login"]')).toBeVisible({ timeout: 10_000 });
+    await publicExpect(page.getByRole('heading', { level: 1, name: 'Reset password' })).toBeVisible({ timeout: 10_000 });
+    await publicExpect(page.getByLabel('Your email address')).toBeVisible();
+    await publicExpect(page.getByRole('button', { name: 'Send reset link' })).toBeVisible();
+    await publicExpect(page.getByRole('link', { name: 'Back to sign in' })).toHaveAttribute('href', '/auth/login');
   });
 });
 
@@ -133,7 +176,7 @@ test.describe('Auth — authenticated session', () => {
     await waitForDataLoad(page);
 
     await expect(
-      page.locator('text=/good (morning|afternoon|evening)/i').first(),
+      page.getByRole('heading', { level: 1, name: /good (morning|afternoon|evening)/i }),
     ).toBeVisible({ timeout: 15_000 });
   });
 
@@ -142,8 +185,13 @@ test.describe('Auth — authenticated session', () => {
     await waitForDataLoad(page);
 
     await expect(
-      page.locator('text=/what shall we practice/i').first(),
+      page.getByRole('heading', { level: 1, name: 'Pick a topic to practise' }),
     ).toBeVisible({ timeout: 15_000 });
+  });
+
+  test('a signed-in child is sent from /start to Home', async ({ authenticatedPage: page }) => {
+    await page.goto('/start', { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(/\/home$/, { timeout: 20_000 });
   });
 
   test('localStorage has student data after auth', async ({ authenticatedPage: page }) => {
@@ -180,38 +228,27 @@ test.describe('Auth — logout', () => {
     await waitForDataLoad(page);
 
     await expect(page.getByText(/aarav/i).first()).toBeVisible({ timeout: 10_000 });
-
-    const logoutBtn = page.locator('button, a').filter({ hasText: /log\s?out|sign\s?out/i });
-    await expect(logoutBtn.first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole('button', { name: 'Log out' })).toBeVisible({ timeout: 10_000 });
   });
 
-  test('clicking logout clears auth state', async ({ authenticatedPage: page }) => {
+  test('logging out ends the session and returns to /start', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const logoutBtn = page.locator('button').filter({ hasText: /log\s?out/i }).first();
-    const hasLogout = await logoutBtn.isVisible({ timeout: 10_000 }).catch(() => false);
-
-    if (!hasLogout) {
-      test.skip(true, 'No logout button found on profile');
-      return;
-    }
-
+    const logoutBtn = page.getByRole('button', { name: 'Log out' });
+    await expect(logoutBtn).toBeVisible({ timeout: 10_000 });
     await logoutBtn.click();
-    await page.waitForTimeout(3_000);
 
-    // Should redirect to login/start/landing or clear session
-    const url = page.url();
-    const redirectedAway = /student\/login|auth\/login|start|\/$/.test(url);
+    await page.waitForURL(/\/start$/, { timeout: 20_000 });
 
-    // If still on profile, check cookie was cleared
-    if (!redirectedAway) {
-      const cookies = await page.context().cookies();
-      const authCookie = cookies.find((c) => c.name === 'mathspark_student_token');
-      const hasValue = authCookie?.value && authCookie.value.length > 0;
-      expect(!authCookie || !hasValue).toBeTruthy();
-    } else {
-      expect(redirectedAway).toBeTruthy();
-    }
+    // The session cookie is gone, and so is this device's copy of the child.
+    const cookies = await page.context().cookies();
+    const authCookie = cookies.find((c) => c.name === 'mathspark_student_token');
+    expect(!authCookie || authCookie.value === '').toBeTruthy();
+
+    // The app's screens no longer open: Home sends the visitor to sign in again.
+    await page.goto('/home', { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(/\/(student\/login|start)$/, { timeout: 20_000 });
+    await expect(page.getByRole('heading', { name: /good (morning|afternoon|evening)/i })).toHaveCount(0);
   });
 });
