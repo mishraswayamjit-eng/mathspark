@@ -4,7 +4,9 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { logError } from '@/lib/logger';
-import DuoButton from '@/components/DuoButton';
+import PageHeader from '@/components/ui/PageHeader';
+import Button, { buttonClass } from '@/components/ui/Button';
+import Card, { cardClass } from '@/components/ui/Card';
 import { useStudent } from '@/components/shell/StudentProvider';
 
 // Three kinds of test, and no more:
@@ -158,91 +160,71 @@ export default function TestConfigPage() {
   const somePaperIsShort = !!pastPapers && pastPapers.some((p) => p.questions < p.fullSize);
 
   return (
-    <div className="min-h-screen bg-paper pb-28">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        <Link
-          href="/practice"
-          className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center"
-          aria-label="Back"
-        >
-          &larr;
-        </Link>
-        <div>
-          <h1 className="text-white text-title">Tests</h1>
-          <p className="text-white/70 text-xs font-bold">Timed · No hints · Your score at the end</p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-paper pb-24">
+      <PageHeader title="Tests" subtitle="Timed · No hints · Your score at the end" backHref="/practice" backLabel="Back" />
 
       <div className="max-w-lg mx-auto px-4 pt-5 space-y-4">
 
         {/* ── A test still open: carry on with it, or end it ───────────────── */}
         {openTest && (
-          <div className="bg-hint border-2 border-ink rounded-card p-4 space-y-3">
+          <Card accent="star" className="space-y-3">
             <div>
-              <p className="text-ink font-extrabold text-sm">You have a {testLabel(openTest.type)} open</p>
-              <p className="text-ink-muted text-xs font-semibold mt-0.5">
+              <p className="text-ink text-label font-extrabold">You have a {testLabel(openTest.type)} open</p>
+              <p className="text-ink-muted text-caption mt-0.5">
                 {`${openTest.answered} of ${openTest.totalQuestions} answered · the clock is still running`}
               </p>
             </div>
             <div className="flex gap-3">
-              <button
-                onClick={() => router.push(`/test/${openTest.testId}`)}
-                disabled={ending}
-                className="flex-1 min-h-[48px] rounded-control bg-action border-2 border-ink shadow-hard-sm font-extrabold text-white disabled:opacity-60"
-              >
+              <Button className="flex-1" onClick={() => router.push(`/test/${openTest.testId}`)} disabled={ending}>
                 Carry on
-              </button>
-              <button
-                onClick={() => { endOpenTest(); }}
-                disabled={ending}
-                className="flex-1 min-h-[48px] rounded-control bg-white border-2 border-ink font-extrabold text-ink disabled:opacity-60"
-              >
+              </Button>
+              <Button variant="secondary" className="flex-1" onClick={() => { endOpenTest(); }} disabled={ending}>
                 {ending ? 'Ending…' : 'End it'}
-              </button>
+              </Button>
             </div>
-          </div>
+          </Card>
         )}
 
-        {error && <p className="text-ink text-sm text-center font-semibold">{error}</p>}
+        {error && <p role="alert" className="text-ink text-label text-center">{error}</p>}
 
         {/* ── 1. Quick test ─────────────────────────────────────────────────── */}
-        <section className="bg-white border-2 border-line rounded-card p-4 space-y-3">
+        <Card as="section" className="space-y-3">
           <div className="flex items-start gap-3">
             <span className="text-2xl" aria-hidden="true">⚡</span>
             <div className="flex-1 min-w-0">
               <h2 className="text-title text-ink">Quick test</h2>
-              <p className="text-ink-muted text-sm font-bold">15 questions · 20 minutes</p>
-              <p className="text-ink-muted text-sm font-medium mt-1">One question each from 15 different topics.</p>
+              <p className="text-ink-muted text-label">15 questions · 20 minutes</p>
+              <p className="text-ink-muted text-label font-semibold mt-1">One question each from 15 different topics.</p>
             </div>
           </div>
-          <DuoButton variant="green" fullWidth loading={busy === 'quick'} onClick={() => start({ type: 'quick' })}>
+          {/* The one main button, unless a test is already open (then "Carry on" is). */}
+          <Button variant={openTest ? 'secondary' : 'primary'} full loading={busy === 'quick'} onClick={() => start({ type: 'quick' })}>
             Start quick test
-          </DuoButton>
-        </section>
+          </Button>
+        </Card>
 
         {/* ── 2. Full mock ──────────────────────────────────────────────────── */}
-        <section className="bg-white border-2 border-line rounded-card p-4 space-y-3">
+        <Card as="section" className="space-y-3">
           <div className="flex items-start gap-3">
             <span className="text-2xl" aria-hidden="true">🎯</span>
             <div className="flex-1 min-w-0">
               <h2 className="text-title text-ink">Full mock</h2>
-              <p className="text-ink-muted text-sm font-bold">40 questions · 60 minutes</p>
-              <p className="text-ink-muted text-sm font-medium mt-1">{mockPromise(grade)}</p>
+              <p className="text-ink-muted text-label">40 questions · 60 minutes</p>
+              <p className="text-ink-muted text-label font-semibold mt-1">{mockPromise(grade)}</p>
             </div>
           </div>
-          <DuoButton variant="blue" fullWidth loading={busy === 'ipm'} onClick={() => start({ type: 'ipm' })}>
+          <Button variant="secondary" full loading={busy === 'ipm'} onClick={() => start({ type: 'ipm' })}>
             Start full mock
-          </DuoButton>
-        </section>
+          </Button>
+        </Card>
 
         {/* ── 3. Past papers ────────────────────────────────────────────────── */}
-        <section className="bg-white border-2 border-line rounded-card p-4 space-y-3">
+        <Card as="section" className="space-y-3">
           <div className="flex items-start gap-3">
             <span className="text-2xl" aria-hidden="true">📜</span>
             <div className="flex-1 min-w-0">
               <h2 className="text-title text-ink">Past papers</h2>
-              <p className="text-ink-muted text-sm font-medium mt-1">
+              <p className="text-ink-muted text-label font-semibold mt-1">
                 {`The real questions from the actual IPM papers for Grade ${grade}, in the paper's own order.`}
               </p>
             </div>
@@ -251,11 +233,11 @@ export default function TestConfigPage() {
           {pastPapers === null ? (
             <div className="grid grid-cols-2 gap-3" aria-hidden="true">
               {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="h-[72px] rounded-control bg-soft border-2 border-line animate-pulse" />
+                <div key={i} className="h-[76px] rounded-control bg-soft border-2 border-line animate-pulse" />
               ))}
             </div>
           ) : pastPapers.length === 0 ? (
-            <p className="text-ink-muted text-sm font-semibold">
+            <p className="text-ink-muted text-label">
               {`We don't have past papers for Grade ${grade} yet.`}
             </p>
           ) : (
@@ -264,19 +246,20 @@ export default function TestConfigPage() {
                 {pastPapers.map((p) => (
                   <button
                     key={p.year}
+                    type="button"
                     onClick={() => start({ type: 'pyq', year: p.year })}
                     disabled={busy !== null}
-                    className="min-h-[72px] rounded-control bg-white border-2 border-ink shadow-hard-sm p-3 text-left active:scale-[0.97] transition-transform disabled:opacity-60"
+                    className={buttonClass({ variant: 'secondary', className: 'min-h-[76px] flex-col !items-stretch !justify-center !gap-1 text-left' })}
                   >
                     <span className="flex items-center justify-between">
-                      <span className="text-ink font-extrabold text-base">{`IPM ${p.year}`}</span>
+                      <span className="text-ink text-body font-extrabold">{`IPM ${p.year}`}</span>
                       {busy === p.year ? (
-                        <span className="inline-block w-4 h-4 border-2 border-line border-t-action rounded-full animate-spin" />
+                        <span className="inline-block w-4 h-4 border-2 border-line border-t-action rounded-full animate-spin" aria-hidden="true" />
                       ) : (
-                        <span className="text-action text-sm" aria-hidden="true">→</span>
+                        <span className="text-action text-label" aria-hidden="true">→</span>
                       )}
                     </span>
-                    <span className="block text-ink-muted text-xs font-semibold mt-1">
+                    <span className="block text-ink-muted text-caption">
                       {p.questions < p.fullSize
                         ? `${p.questions} of ${p.fullSize} questions · ${p.minutes} min`
                         : `${p.questions} questions · ${p.minutes} min`}
@@ -285,18 +268,18 @@ export default function TestConfigPage() {
                 ))}
               </div>
               {somePaperIsShort && (
-                <p className="text-ink-muted text-xs font-medium">
+                <p className="text-ink-muted text-caption">
                   Questions that need a picture are left out for now, so some papers are a little shorter than the real one.
                 </p>
               )}
             </>
           )}
-        </section>
+        </Card>
 
         {/* Past results */}
         <Link
           href="/test/history"
-          className="block w-full text-action text-sm font-extrabold text-center min-h-[48px] leading-[48px]"
+          className="flex w-full items-center justify-center text-action text-label font-extrabold min-h-[48px]"
         >
           See my past results →
         </Link>
@@ -304,27 +287,27 @@ export default function TestConfigPage() {
 
       {/* ── Starting a test while another is open ──────────────────────────── */}
       {pendingStart && openTest && (
-        <div className="fixed inset-0 z-[90] bg-black/60 flex items-center justify-center px-4">
-          <div className="bg-white rounded-card border-2 border-ink p-6 w-full max-w-sm space-y-4 shadow-hard-lg">
-            <h3 className="text-heading text-ink text-center">You already have a test open</h3>
-            <p className="text-ink-muted text-sm text-center">
+        <div className="fixed inset-0 z-[90] bg-ink/60 flex items-center justify-center px-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="open-test-title"
+            className={cardClass({ pad: 'lg', pop: true, className: 'w-full max-w-sm space-y-4' })}
+          >
+            <h3 id="open-test-title" className="text-heading text-ink text-center">You already have a test open</h3>
+            <p className="text-ink-muted text-label text-center">
               {`Your ${testLabel(openTest.type)} has ${openTest.answered} of ${openTest.totalQuestions} answered. Carry on with it, or end it (no score) and start the new one.`}
             </p>
-            <button
-              onClick={() => router.push(`/test/${openTest.testId}`)}
-              className="w-full min-h-[48px] rounded-control bg-action border-2 border-ink shadow-hard-sm font-extrabold text-white"
-            >
+            <Button full onClick={() => router.push(`/test/${openTest.testId}`)}>
               Carry on with it
-            </button>
-            <button
-              onClick={() => { endAndStartPending(); }}
-              className="w-full min-h-[48px] rounded-control bg-white border-2 border-ink font-extrabold text-ink"
-            >
+            </Button>
+            <Button variant="secondary" full onClick={() => { endAndStartPending(); }}>
               End it and start the new one
-            </button>
+            </Button>
             <button
+              type="button"
               onClick={() => setPendingStart(null)}
-              className="w-full min-h-[48px] font-extrabold text-ink-muted"
+              className="w-full min-h-[48px] rounded-control text-body font-extrabold text-ink-muted"
             >
               Cancel
             </button>
