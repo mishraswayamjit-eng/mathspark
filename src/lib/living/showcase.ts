@@ -1,10 +1,15 @@
 /**
- * The Grade 5 equations picked for the Living Maths page in Learn: one of each
- * kind, from past papers and worksheets (not AI-written or imported-textbook
- * questions, which have their own switches). Each plays through the ordinary
- * lesson route, so the same checks apply; a question that stops qualifying
- * simply plays its ordinary lesson. src/lib/__tests__/livingGenerate.test.ts
- * checks every one still makes a Living scene.
+ * The lessons picked for the Living Maths home in Learn (/learn/living): a few
+ * good questions for each board, grouped by kind of maths.
+ *
+ * Every one is a real Grade 5 question from a past paper, a worksheet or the
+ * authored bank (never an AI-written or imported-textbook question, which have
+ * their own switches). Each plays through the ordinary lesson route, so the same
+ * checks apply; a question that stops qualifying simply plays its ordinary lesson.
+ *
+ * Pure data: nothing is imported here, so a client screen can use it without
+ * pulling the boards' logic into the browser. src/lib/__tests__/livingShowcase.test.ts
+ * checks that every id still gets a scene from its board through the registry.
  */
 
 export interface ShowcaseItem {
@@ -14,6 +19,7 @@ export interface ShowcaseItem {
   sub: string;
 }
 
+/** The Grade 5 equations: one of each kind. (Also read by livingGenerate.test.ts.) */
 export const LIVING_SHOWCASE: ShowcaseItem[] = [
   { questionId: 'BOOST_EXT_G5_WS_B6_013_06', equation: '7x + 18 = 95', title: 'Clear the number, then divide', sub: 'Take the same away from both sides' },
   { questionId: 'BOOST_EXT_G5_WS_B6_013_07', equation: '5x − 3 = 47', title: 'Undo a minus', sub: 'Add the same to both sides' },
@@ -22,3 +28,193 @@ export const LIVING_SHOWCASE: ShowcaseItem[] = [
   { questionId: 'EXT_G5_FP_2018_026', equation: '4a − 5 = 2a + 3', title: 'Letters on both sides', sub: 'IPM 2018' },
   { questionId: 'EXT_G5_FP_2022_006', equation: '4(2x − 1) = 5(x + 2) + 4', title: 'Open the brackets', sub: 'IPM 2022: follow the number into the bracket' },
 ];
+
+/** One lesson on the Living Maths home. */
+export interface LivingLessonCard {
+  questionId: string;
+  /** The chapter (topic-tree node) the question is filed under. */
+  node: string;
+  /** What the lesson is about, in a few words. The title of its page. */
+  title: string;
+  /** The maths itself, as the row shows it. */
+  label: string;
+  /** True when `label` is an equation or a sum, to be drawn as maths. */
+  maths?: boolean;
+  /** Where the question comes from, when that is worth saying ("IPM 2022"). */
+  paper?: string;
+}
+
+/** One kind of maths: a board and its lessons. */
+export interface LivingGroup {
+  /** The board that plays these lessons (its name in src/lib/living/registry.ts). */
+  board: string;
+  /** What a child calls this kind of maths. */
+  name: string;
+  emoji: string;
+  /** One line on what moves. */
+  blurb: string;
+  lessons: LivingLessonCard[];
+}
+
+const EQUATION_PAPER: Record<string, string> = {
+  EXT_G5_FP_2024_014: 'IPM 2024',
+  EXT_G5_FP_2018_026: 'IPM 2018',
+  EXT_G5_FP_2022_006: 'IPM 2022',
+};
+
+function equationCard(item: ShowcaseItem): LivingLessonCard {
+  const card: LivingLessonCard = {
+    questionId: item.questionId,
+    node: 'gr5_equations',
+    title: item.title,
+    label: item.equation,
+    maths: true,
+  };
+  if (Object.prototype.hasOwnProperty.call(EQUATION_PAPER, item.questionId)) card.paper = EQUATION_PAPER[item.questionId];
+  return card;
+}
+
+/** Every board, in the order the home shows them. */
+export const LIVING_GROUPS: LivingGroup[] = [
+  {
+    board: 'flow',
+    name: 'Equations',
+    emoji: '⚖️',
+    blurb: 'The working flows down the page, one move at a time',
+    lessons: LIVING_SHOWCASE.map(equationCard),
+  },
+  {
+    board: 'bar',
+    name: 'Bar pictures',
+    emoji: '📊',
+    blurb: 'Percentages, ratios and interest drawn as bars',
+    lessons: [
+      { questionId: 'BOOST_EXT_G5_WS_B3_019_06', node: 'gr5_variation', title: 'Share in a ratio', label: '104 marbles in the ratio 3 : 5' },
+      { questionId: 'EXT_G5_FP_2018_030', node: 'gr5_percentage', title: 'Take off a discount', label: '20% off Rs.800', paper: 'IPM 2018' },
+      { questionId: 'EXT_G5_FP_2019_035', node: 'gr5_profitloss', title: 'Add a profit', label: 'A profit of 25% on Rs.40', paper: 'IPM 2019' },
+      { questionId: 'EXT_G5_FP_2017_009', node: 'gr5_interest', title: 'Simple interest', label: 'Rs.3000 at 12% for 5 years', paper: 'IPM 2017' },
+      { questionId: 'BOOST_EXT_G5_WS_B2_026_06', node: 'gr5_measurement', title: 'Kilograms into grams', label: '5 bags of 10 kg 750 g' },
+    ],
+  },
+  {
+    board: 'journey',
+    name: 'Journeys',
+    emoji: '🚄',
+    blurb: 'Speed, distance and time on a moving road',
+    lessons: [
+      { questionId: 'G5A_SPEED_001', node: 'gr5_speed', title: 'One steady trip', label: '12 km/hr for 3 hours' },
+      { questionId: 'EXT_G5_FP_2019_023', node: 'gr5_speed', title: 'How long does it take?', label: '18 km at 72 km/hr', paper: 'IPM 2019' },
+      { questionId: 'EXT_G5_FP_2018_036', node: 'gr5_speed', title: 'A train passes a man', label: 'A 100 m train at 36 km/hr', paper: 'IPM 2018' },
+      { questionId: 'EXT_G5_FP_2020_040', node: 'gr5_speed', title: 'Metres a second into km/hr', label: '10 m/sec in km/hr', paper: 'IPM 2020' },
+    ],
+  },
+  {
+    board: 'fractions',
+    name: 'Fractions',
+    emoji: '🍕',
+    blurb: 'Bars cut into equal parts that you can count',
+    lessons: [
+      { questionId: 'BOOST_EXT_G5_WS_B7_001_05', node: 'gr5_fractions', title: 'A fraction of a number', label: '3/4 of 36' },
+      { questionId: 'BOOST_EXT_G5_WS_B7_002_05', node: 'gr5_fractions', title: 'Add fractions', label: '2/10 + 6/10' },
+      { questionId: 'BOOST_EXT_G5_WS_B7_020_05', node: 'gr5_fractions', title: 'Which is greater?', label: '3/4 or 2/8' },
+      { questionId: 'BOOST_EXT_G5_WS_B7_001_07', node: 'gr5_fractions', title: 'Give some away', label: '24 marbles, give away 1/6' },
+    ],
+  },
+  {
+    board: 'factors',
+    name: 'Factors and multiples',
+    emoji: '🔑',
+    blurb: 'Factor trees grow, and digits are tested one by one',
+    lessons: [
+      { questionId: 'BOOST_EXT_G5_WS_B4_007_07', node: 'gr5_hcflcm', title: 'Highest common factor', label: 'HCF of 56 and 48' },
+      { questionId: 'BOOST_EXT_G5_WS_B4_013_05', node: 'gr5_hcflcm', title: 'Lowest common multiple', label: 'LCM of 18 and 8' },
+      { questionId: 'EXT_G5_WS_B4_009', node: 'gr5_divisibility', title: 'Find the missing digit', label: '7✻✻5 divides by 9' },
+      { questionId: 'VAR_EXT_G5_WS_B3_016_02', node: 'gr5_divisibility', title: 'Test for 12', label: 'Which number does 12 divide?' },
+    ],
+  },
+  {
+    board: 'place',
+    name: 'Place value and decimals',
+    emoji: '🔢',
+    blurb: 'Digits slide into their places, column by column',
+    lessons: [
+      { questionId: 'EXT_G5_FP_2016_019', node: 'gr5_placevalue', title: 'Build the smallest number', label: 'Digits 1, 8, 4, 0 and 7', paper: 'IPM 2016' },
+      { questionId: 'EXT_G5_FP_2023_001', node: 'gr5_operations1', title: 'Add in columns', label: '1234 + 2341 + 3412 + 4123', maths: true, paper: 'IPM 2023' },
+      { questionId: 'EXT_G5_WS_B3_005', node: 'gr5_operations2', title: 'Multiply in two parts', label: '1720 boxes a day in July' },
+      { questionId: 'G5A_DECIMALS_014', node: 'gr5_decimals', title: 'Times a hundred', label: '3.25 × 100', maths: true },
+    ],
+  },
+  {
+    board: 'geometry',
+    name: 'Shapes and angles',
+    emoji: '📐',
+    blurb: 'Squares fill a shape, and angles swing open',
+    lessons: [
+      { questionId: 'VAR_G5_vary_perimeter_area_V317', node: 'gr5_area', title: 'Area of a rectangle', label: '12 cm long, 7 cm wide' },
+      { questionId: 'VAR_G5_vary_perimeter_area_V301', node: 'gr5_area', title: 'Area of a triangle', label: 'Base 7 cm, height 12 cm' },
+      { questionId: 'VAR_G5_vary_angles_V03', node: 'gr5_angles', title: 'Angles on a straight line', label: 'The partner of 156°' },
+      { questionId: 'PH3_EXT_G5_WS_B6_022_02', node: 'gr5_angles', title: 'The angles of a triangle', label: '41° and 71°: find the third' },
+    ],
+  },
+  {
+    board: 'expr',
+    name: 'Order of operations and integers',
+    emoji: '🧮',
+    blurb: 'One part of the sum is worked out at a time',
+    lessons: [
+      { questionId: 'EXT_G5_FP_2019_026', node: 'gr5_bodmas', title: 'Brackets first', label: '{(4 + 2 × 6) ÷ 4} − 4', maths: true, paper: 'IPM 2019' },
+      { questionId: 'EXT_G5_FP_2016_023', node: 'gr5_bodmas', title: 'Divide and multiply before you add', label: '8 − 4.2 ÷ 6 + 0.3 × 0.4', maths: true, paper: 'IPM 2016' },
+      { questionId: 'VAR2_EXT_G5_WS_01_003_01', node: 'gr5_algebra', title: 'Collect like terms', label: '6x + 9 + 8x − 5', maths: true },
+      { questionId: 'G5A_INTEGERS_014', node: 'gr5_integers', title: 'Below zero and back', label: '(−6) + 9', maths: true },
+    ],
+  },
+];
+
+/** A lesson and the group it belongs to, by question id. Null when it is not on the home. */
+export function findLivingLesson(questionId: string): { group: LivingGroup; lesson: LivingLessonCard } | null {
+  for (let g = 0; g < LIVING_GROUPS.length; g++) {
+    const group = LIVING_GROUPS[g];
+    for (let i = 0; i < group.lessons.length; i++) {
+      if (group.lessons[i].questionId === questionId) return { group, lesson: group.lessons[i] };
+    }
+  }
+  return null;
+}
+
+/** The lessons filed under one chapter, in home order. */
+export function livingLessonsForNode(nodeId: string): LivingLessonCard[] {
+  const out: LivingLessonCard[] = [];
+  for (let g = 0; g < LIVING_GROUPS.length; g++) {
+    const lessons = LIVING_GROUPS[g].lessons;
+    for (let i = 0; i < lessons.length; i++) {
+      if (lessons[i].node === nodeId) out.push(lessons[i]);
+    }
+  }
+  return out;
+}
+
+/** The lesson after this one in its group (round to the first), for "Watch another". */
+export function nextLivingLesson(questionId: string): LivingLessonCard | null {
+  const found = findLivingLesson(questionId);
+  if (!found || found.group.lessons.length < 2) return null;
+  const at = found.group.lessons.indexOf(found.lesson);
+  return found.group.lessons[(at + 1) % found.group.lessons.length];
+}
+
+/** The link to one lesson's own page. */
+export function livingLessonHref(questionId: string, fromTopic?: boolean): string {
+  return `/learn/living/${encodeURIComponent(questionId)}${fromTopic ? '?from=topic' : ''}`;
+}
+
+/**
+ * A label written the way a child reads it ("3.25 × 100") as LaTeX for the
+ * maths renderer. Only signs and grouping are changed; no number is touched.
+ */
+export function labelAsLatex(label: string): string {
+  return label
+    .replace(/\{/g, '\\{')
+    .replace(/\}/g, '\\}')
+    .replace(/−/g, '-')
+    .replace(/×/g, '\\times ')
+    .replace(/÷/g, '\\div ');
+}
