@@ -89,9 +89,9 @@ export default function NextActionCard({ actions, surface }: NextActionCardProps
           <span className="text-3xl flex-shrink-0" aria-hidden="true">{EMOJI[primary.actionType] || '⭐'}</span>
           <div className="flex-1 min-w-0">
             <h2 className="text-title text-ink leading-tight">{primary.title}</h2>
-            <p className="text-[16px] font-semibold text-ink-muted leading-snug mt-1">{primary.reason}</p>
+            <p className="text-body text-ink-muted leading-snug mt-1">{primary.reason}</p>
             {typeof primary.minutes === 'number' && primary.minutes > 0 && (
-              <p className="text-[14px] font-bold text-ink-muted mt-1">
+              <p className="text-label text-ink-muted mt-1">
                 <span aria-hidden="true">⏱ </span>About {primary.minutes} min
               </p>
             )}
@@ -114,9 +114,9 @@ export default function NextActionCard({ actions, surface }: NextActionCardProps
           className="min-h-[48px] flex items-center gap-3 bg-card border-2 border-line rounded-card px-4 py-2 hover:border-ink transition-colors"
         >
           <span className="text-xl flex-shrink-0" aria-hidden="true">{EMOJI[a.actionType] || '⭐'}</span>
-          <span className="flex-1 min-w-0 text-[16px] font-bold text-ink leading-snug">{a.title}</span>
+          <span className="flex-1 min-w-0 text-body text-ink leading-snug">{a.title}</span>
           {typeof a.minutes === 'number' && a.minutes > 0 && (
-            <span className="text-[14px] font-bold text-ink-muted flex-shrink-0">{a.minutes} min</span>
+            <span className="text-label text-ink-muted flex-shrink-0">{a.minutes} min</span>
           )}
           <span className="text-ink-muted font-bold flex-shrink-0" aria-hidden="true">→</span>
         </Link>

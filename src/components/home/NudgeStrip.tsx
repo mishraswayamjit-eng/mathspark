@@ -92,7 +92,7 @@ export default function NudgeStrip({ nudges }: { nudges: Nudge[] }) {
         <p className="text-base font-bold leading-snug text-ink">{nudge.message}</p>
         <Link
           href={nudge.actionUrl}
-          className="mt-2 inline-flex items-center justify-center min-h-[48px] px-5 rounded-full border-2 border-ink bg-action text-white text-sm font-extrabold active:scale-[0.98] transition-transform"
+          className="mt-2 inline-flex items-center justify-center min-h-[48px] px-5 rounded-full border-2 border-ink bg-action text-white text-label font-extrabold active:scale-[0.98] transition-transform"
         >
           {nudge.actionLabel}
         </Link>

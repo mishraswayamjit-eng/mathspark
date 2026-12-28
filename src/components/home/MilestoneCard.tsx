@@ -59,7 +59,7 @@ export default function MilestoneCard({
           <p className="font-display text-xl font-semibold text-ink">
             <span aria-hidden="true">{emoji} </span>{title}
           </p>
-          <p className="text-sm text-ink-muted font-medium">
+          <p className="text-label text-ink-muted">
             <span aria-hidden="true">🔥 </span>{`${streak} day streak · ${description}`}
           </p>
         </div>

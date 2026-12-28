@@ -73,14 +73,14 @@ export default function TodayPlan({ items }: { items: PlanRow[] }) {
       <div className="flex items-center justify-between mb-1">
         <h2 className="text-title text-ink">Today&apos;s Plan</h2>
         {items.length > 0 && (
-          <span className="text-xs font-bold text-ink-muted" data-plan-count suppressHydrationWarning>
+          <span className="text-caption text-ink-muted" data-plan-count suppressHydrationWarning>
             {`${doneCount}/${items.length} done`}
           </span>
         )}
       </div>
 
       <p
-        className="text-success font-extrabold text-[15px] py-1"
+        className="text-success font-extrabold text-label py-1"
         data-plan-alldone
         hidden={!allDone}
         suppressHydrationWarning
@@ -89,8 +89,8 @@ export default function TodayPlan({ items }: { items: PlanRow[] }) {
       </p>
 
       {items.length === 0 && (
-        <p className="py-3 text-ink-muted text-sm font-medium">
-          Start practicing to build your plan!
+        <p className="py-3 text-ink-muted text-label">
+          Start practising to build your plan!
         </p>
       )}
 
@@ -106,19 +106,19 @@ export default function TodayPlan({ items }: { items: PlanRow[] }) {
             suppressHydrationWarning
             className="group flex items-center gap-3 py-3 min-h-[56px] border-b-2 border-line data-[done=true]:opacity-50"
           >
-            <span className="w-6 h-6 rounded-full border-2 border-line shrink-0 flex items-center justify-center text-xs text-white group-data-[done=true]:bg-success group-data-[done=true]:border-success">
+            <span className="w-6 h-6 rounded-full border-2 border-line shrink-0 flex items-center justify-center text-caption text-white group-data-[done=true]:bg-success group-data-[done=true]:border-success">
               <span className="hidden group-data-[done=true]:inline" aria-hidden="true">✓</span>
             </span>
             {/* The tick is a picture; this says it in words to a screen reader. */}
             <span className="sr-only hidden group-data-[done=true]:inline">Done: </span>
             <span className="text-lg shrink-0" aria-hidden="true">{iconFor(item.type)}</span>
             <span className="flex-1 min-w-0">
-              <span className="block text-sm font-bold text-ink truncate group-data-[done=true]:line-through">
+              <span className="block text-label text-ink truncate group-data-[done=true]:line-through">
                 {item.action}
               </span>
-              <span className="block text-xs text-ink-muted font-medium truncate">{item.reason}</span>
+              <span className="block text-caption text-ink-muted truncate">{item.reason}</span>
             </span>
-            <span className="text-xs font-extrabold text-ink-muted bg-soft rounded-full px-2 py-0.5 shrink-0">
+            <span className="text-caption font-extrabold text-ink-muted bg-soft rounded-full px-2 py-0.5 shrink-0">
               {`${item.estimatedMins}min`}
             </span>
           </Link>
@@ -129,10 +129,10 @@ export default function TodayPlan({ items }: { items: PlanRow[] }) {
       <Link href="/practice/daily" className="flex items-center gap-3 py-3 min-h-[56px]">
         <span className="w-6 shrink-0 text-center text-lg" aria-hidden="true">🎯</span>
         <span className="flex-1 min-w-0">
-          <span className="block text-sm font-bold text-ink truncate">Daily Challenge</span>
-          <span className="block text-xs text-ink-muted font-medium truncate">5 questions · Build your streak!</span>
+          <span className="block text-label text-ink truncate">Daily Challenge</span>
+          <span className="block text-caption text-ink-muted truncate">5 questions · Build your streak!</span>
         </span>
-        <span className="text-action font-extrabold text-sm shrink-0">Play →</span>
+        <span className="text-action font-extrabold text-label shrink-0">Play →</span>
       </Link>
     </section>
   );

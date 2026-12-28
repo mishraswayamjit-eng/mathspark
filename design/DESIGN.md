@@ -291,3 +291,24 @@ Example Component Prompts:
   </div>
 </div>
 ```
+
+## Shared screen parts (`src/components/ui`)
+
+Screens are built from these parts, not from hand-typed class strings. See them together at `/dev/ui`.
+
+| Part | Use it for |
+|---|---|
+| `PageHeader` | The header of every screen: title, optional subtitle, back arrow, right slot, avatar. One height (64px), one layer (`z-40`) |
+| `Card` (`cardClass`) | Any white box. `pop` is the one emphasised card on a screen; `accent` is a status edge |
+| `ListRow` (`StatusPill`) | Any tappable row: tile, title, one help line, optional progress meter and status pill |
+| `Button` (`buttonClass`) | Every button and button-looking link: `primary`, `secondary`, `good`, `reward`, `retry` |
+| `IconButton` | A 48px square button with one icon and a spoken name |
+| `SectionTitle` | The heading above a group, with an optional "See all" link |
+| `EmptyState` | Nothing to show yet: Sparky, one line, one action |
+| `LoadingState` | Placeholder blocks while data arrives |
+| `masteryBand()` (`src/lib/masteryBand.ts`) | The only source of mastery words and colours: Not started, Keep practising, Getting there, Strong, Mastered |
+
+Text uses the type tokens only: `text-caption` (13), `text-label` (15), `text-body` (17), `text-question` (19),
+`text-title` (18), `text-heading` (22), `text-display` (28). `text-xs`, `text-sm`, `text-[Npx]` and `uppercase`
+are not allowed in screen code; `src/lib/__tests__/designRatchet.test.ts` counts them and the counts may only
+go down. `DuoButton` and `TopicLinkRow` are old names that now render `Button` and `ListRow`.
