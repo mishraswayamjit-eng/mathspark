@@ -147,7 +147,7 @@ test.describe('Profile — sound, leaderboard and topics', () => {
     await waitForDataLoad(page);
 
     await expect(page.getByText('Topics I find hard').first()).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByText("Topics I'm confident in")).toBeVisible();
+    await expect(page.getByText("Topics I'm confident in").first()).toBeVisible();
   });
 
   test('"Chat with Sparky" opens /chat', async ({ authenticatedPage: page }) => {
