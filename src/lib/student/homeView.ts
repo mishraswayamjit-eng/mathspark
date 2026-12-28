@@ -3,7 +3,7 @@
 
 import { TOPIC_TREE } from '@/data/topicTree';
 import type { TopicNode } from '@/data/topicTree';
-import type { TopicMasteryEntry, TopicPriority } from '@/lib/brain/engine';
+import type { TopicPriority } from '@/lib/brain/engine';
 import type { HomeData } from '@/lib/student/homeData';
 
 /** A link is only used when it is a path inside this app. */
@@ -72,6 +72,8 @@ export function orderPriorities(data: HomeData): TopicPriority[] {
 }
 
 export interface ContinueTopic {
+  /** Topic-tree id, so the "Then" list does not offer the same topic again. */
+  topicId: string;
   topicName: string;
   emoji: string;
   reason: string;
@@ -85,35 +87,12 @@ export function pickContinueTopic(data: HomeData): ContinueTopic | null {
   // Prefer a URL the engine provides; otherwise build the sub-topic link here.
   const fromEngine = (top as TopicPriority & { targetUrl?: unknown }).targetUrl;
   return {
+    topicId: top.topicId,
     topicName: top.topicName,
     emoji: top.emoji,
     reason: reframePlanReason(top.reason || ''),
     url: isAppPath(fromEngine) ? fromEngine : practiceUrlForTopic(top.topicId, top.dbTopicId),
   };
-}
-
-/** Up to three topics for "Your Topics": most recently practised first, then strongest. */
-export function pickDisplayTopics(data: HomeData): TopicMasteryEntry[] {
-  const mastery = Array.isArray(data.topicMastery) ? data.topicMastery : [];
-  const picked: TopicMasteryEntry[] = [];
-  const has = (topicId: string) => picked.some((e) => e.topicId === topicId);
-
-  data.recentTopicIds.forEach((id) => {
-    if (picked.length >= 3 || has(id)) return;
-    for (let i = 0; i < mastery.length; i++) {
-      if (mastery[i].topicId === id) { picked.push(mastery[i]); break; }
-    }
-  });
-
-  if (picked.length < 3) {
-    const strongest = mastery
-      .filter((t) => t.attemptsCount > 0)
-      .sort((a, b) => b.mastery - a.mastery);
-    strongest.forEach((entry) => {
-      if (picked.length < 3 && !has(entry.topicId)) picked.push(entry);
-    });
-  }
-  return picked;
 }
 
 /** True when a "2h ago" style label is within the last 12 hours. */
