@@ -54,7 +54,7 @@ export default function GlobalError({
             cursor: 'pointer',
           }}
         >
-          Try Again
+          Try again
         </button>
       </body>
     </html>
