@@ -301,7 +301,7 @@ export default function DailyChallengePage() {
         <div className="text-center space-y-2">
           <div className="text-5xl" aria-hidden="true">✅</div>
           <h1 className="text-heading text-ink">
-            Today&apos;s challenge is done!
+            Today&apos;s Daily Challenge is done!
           </h1>
           {prevResult && (
             <p className="text-label font-bold text-ink-muted">
