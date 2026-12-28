@@ -3,6 +3,7 @@
  * label positions. Pure functions (no React), so the board stays readable.
  */
 
+import { valueText } from '@/lib/living/geometry/numbers';
 import { toPx } from '@/lib/living/geometry/state';
 import type { GeoScene, Measure, Pt, StageItem, Tone } from '@/lib/living/geometry/types';
 
@@ -160,7 +161,165 @@ export function armLength(scene: GeoScene, w: Wedge): number {
   return meter ? meter.r - 2 : w.r * 2.4;
 }
 
-/** Roughly how wide a label is, for the pill behind a mystery. */
+/** Roughly how wide a label is, for the pill behind a mystery (until the real width is measured). */
 export function textWidth(text: string, px: number): number {
-  return text.length * px * 0.56 + 4;
+  return text.length * px * 0.56 + 9;
+}
+
+// ── Labels that never cover each other ─────────────────────────────────────────
+
+export const LABEL_PX = 13;
+
+export interface Rect { x0: number; y0: number; x1: number; y1: number }
+export interface PlacedLabel extends LabelPlace { w: number }
+
+/** Everything a measure's label can say: its mystery text and its value. */
+export function labelTexts(scene: GeoScene, m: Measure): string[] {
+  const out = [(m.prefix ?? '') + (valueText(m.value, m.family, m.unit, scene.fractions) ?? '')];
+  if (m.unknown) out.push(m.ask ?? '?');
+  return out;
+}
+
+/** The box a label (and its pill) covers. */
+export function labelRect(p: LabelPlace, w: number): Rect {
+  const x0 = p.anchor === 'start' ? p.x - 4.5 : p.anchor === 'end' ? p.x - w + 4.5 : p.x - w / 2;
+  return { x0, y0: p.y - LABEL_PX + 1, x1: x0 + w, y1: p.y + 6 };
+}
+
+/** The straight lines drawn on the stage: the figure's and box's edges, segments, the arms of angles. */
+function stageLines(scene: GeoScene): Array<[Pt, Pt]> {
+  const out: Array<[Pt, Pt]> = [];
+  for (const it of scene.stage.items) {
+    if (it.kind === 'poly' && it.role !== 'piece') {
+      const pts = pxPts(scene, it.pts);
+      pts.forEach((p, i) => out.push([p, pts[(i + 1) % pts.length]]));
+    } else if (it.kind === 'seg') out.push([toPx(scene, it.from), toPx(scene, it.to)]);
+    else if (it.kind === 'wedge' && it.arms) {
+      const c = toPx(scene, it.at);
+      const len = armLength(scene, it);
+      out.push([c, polar(c, len, deg(it.start))], [c, polar(c, len, deg(it.start) + deg(it.sweep))]);
+    }
+  }
+  return out;
+}
+
+/** Is p inside a convex polygon (either winding)? */
+function insideConvex(p: Pt, poly: Pt[]): boolean {
+  let sign = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i];
+    const b = poly[(i + 1) % poly.length];
+    const s = Math.sign((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]));
+    if (s === 0) continue;
+    if (sign === 0) sign = s;
+    else if (s !== sign) return false;
+  }
+  return true;
+}
+
+function overlap(a: Rect, b: Rect): boolean {
+  return a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+}
+
+/** Does the segment a–b pass through (or within 2 px of, as lines have width) the rectangle? */
+function segHitsRect(a: Pt, b: Pt, r: Rect): boolean {
+  const x0 = r.x0 - 2;
+  const y0 = r.y0 - 2;
+  const x1 = r.x1 + 2;
+  const y1 = r.y1 + 2;
+  let t0 = 0;
+  let t1 = 1;
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const clip = (p: number, q0: number): boolean => {
+    if (Math.abs(p) < 1e-12) return q0 >= 0;
+    const t = q0 / p;
+    if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; }
+    return true;
+  };
+  return clip(-dx, a[0] - x0) && clip(dx, x1 - a[0]) && clip(-dy, a[1] - y0) && clip(dy, y1 - a[1]) && t0 <= t1;
+}
+
+/**
+ * Where every label goes, decided once for the whole scene (so a label never jumps when another
+ * appears) and from measured widths: each label keeps its own place unless that covers another
+ * label or a line, when it moves the smallest step that is clear. A mystery in the middle of a
+ * shape ("Area = ?") stays inside when it fits between the edges and the height, else it sits
+ * just beside the shape.
+ */
+/** A sketch says so, small, in the stage's bottom right corner (labels keep clear of it). */
+export function sketchNote(scene: GeoScene): { x: number; y: number; text: string; rect: Rect } | null {
+  if (scene.scale !== 'sketch') return null;
+  const x = scene.stage.w - 4;
+  const y = scene.stage.h - 4;
+  return { x, y, text: 'Not to scale', rect: { x0: x - 70, y0: y - 10, x1: x, y1: y + 3 } };
+}
+
+export function layoutLabels(
+  scene: GeoScene, itemOf: (id: string) => StageItem | undefined, widthOf: (text: string) => number,
+): Map<string, PlacedLabel> {
+  const out = new Map<string, PlacedLabel>();
+  const note = sketchNote(scene);
+  const placed: Rect[] = note ? [note.rect] : [];
+  const lines = stageLines(scene);
+  const { w: W, h: H } = scene.stage;
+  const crossings = (r: Rect) => lines.reduce((n, [a, b]) => n + (segHitsRect(a, b, r) ? 1 : 0), 0);
+  const offStage = (r: Rect) => Math.max(0, -r.x0) + Math.max(0, r.x1 - W) + Math.max(0, -r.y0) + Math.max(0, r.y1 - H);
+  const cost = (r: Rect) => 1000 * placed.filter((p) => overlap(p, r)).length + 300 * Math.min(1, offStage(r)) + 200 * crossings(r);
+  const order = [...scene.stage.measures.filter((m) => !('inside' in m.on)), ...scene.stage.measures.filter((m) => 'inside' in m.on)];
+  for (const m of order) {
+    const base = labelPlace(scene, m, itemOf);
+    if (!base) continue;
+    const w = Math.max(...labelTexts(scene, m).map(widthOf));
+    const cands: Array<{ p: LabelPlace; extra: number }> = [];
+    const it = itemOf(m.on.item);
+    if ('inside' in m.on && it?.kind === 'poly') {
+      // Inside: anywhere the pill fits, nearest the middle first.
+      const pts = pxPts(scene, it.pts);
+      const xs = pts.map((p) => p[0]);
+      const ys = pts.map((p) => p[1]);
+      const [bx0, bx1, by0, by1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+      for (let y = by0 + 10; y <= by1 - 4; y += 3) {
+        for (let x = bx0; x <= bx1; x += 3) cands.push({ p: { x, y, anchor: 'middle' }, extra: 0.6 * Math.hypot(x - base.x, y - base.y) });
+      }
+      // Beside: right, then left, then under or over the shape.
+      const my = (by0 + by1) / 2 + 4;
+      for (const dy of [0, 10, -10, 20, -20, 30, -30]) {
+        cands.push({ p: { x: bx1 + 9, y: my + dy, anchor: 'start' }, extra: 150 + Math.abs(dy) });
+        cands.push({ p: { x: bx0 - 9, y: my + dy, anchor: 'end' }, extra: 160 + Math.abs(dy) });
+      }
+      cands.push({ p: { x: (bx0 + bx1) / 2, y: by1 + 18, anchor: 'middle' }, extra: 190 });
+      cands.push({ p: { x: (bx0 + bx1) / 2, y: by0 - 8, anchor: 'middle' }, extra: 200 });
+    } else {
+      // A corner's label stays nearest its own corner (else it reads as another angle), inside the
+      // triangle when it fits, else just outside that corner.
+      const tri = 'corner' in m.on && it?.kind === 'poly' ? pxPts(scene, it.pts) : null;
+      const own = 'corner' in m.on ? m.on.corner : -1;
+      const away = (p: LabelPlace) => {
+        if (!tri) return 0;
+        const r = labelRect(p, w);
+        const c: Pt = [(r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2];
+        const d = tri.map((v) => Math.hypot(v[0] - c[0], v[1] - c[1]));
+        if (d.some((v, i) => i !== own && v < d[own] + 6)) return 400;
+        return insideConvex(c, tri) ? 0 : 60;
+      };
+      cands.push({ p: base, extra: away(base) });
+      for (let ring = 3; ring <= 48; ring += 3) {
+        for (let k = 0; k < 16; k++) {
+          const a = (k * Math.PI) / 8;
+          const p = { ...base, x: base.x + ring * Math.cos(a), y: base.y + ring * Math.sin(a) };
+          cands.push({ p, extra: ring + away(p) });
+        }
+      }
+    }
+    let best = cands[0];
+    let bestCost = Infinity;
+    for (const c of cands) {
+      const total = cost(labelRect(c.p, w)) + c.extra;
+      if (total < bestCost) { best = c; bestCost = total; }
+    }
+    out.set(m.id, { ...best.p, w });
+    placed.push(labelRect(best.p, w));
+  }
+  return out;
 }

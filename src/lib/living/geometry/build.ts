@@ -28,6 +28,9 @@ export interface GeoInput {
 
 const W = 340;
 const H = 150;
+/** Where a rectangle or a boxed triangle is drawn: the stage less room for a label on every side. */
+const RECT_BOX = { x: 50, y: 22, w: 240, h: 104 };
+const TRI_BOX = { x: 44, y: 22, w: 252, h: 104 };
 
 export function buildGeoScene(input: GeoInput): GeoScene | null {
   try {
@@ -328,7 +331,7 @@ function buildAngleSum(id: string, f: TriangleFigure): GeoScene | null {
   const minX = Math.min(...xs);
   const maxX = Math.max(...xs);
   const maxY = Math.max(...ys);
-  const box = { x: 18, y: 16, w: 166, h: 112 };
+  const box = { x: 16, y: 12, w: 170, h: 122 };
   const s = Math.min(box.w / (maxX - minX), box.h / maxY);
   const ox = box.x + (box.w - (maxX - minX) * s) / 2 - minX * s;
   const base = box.y + box.h;
@@ -432,15 +435,20 @@ function buildAngleSum(id: string, f: TriangleFigure): GeoScene | null {
 
 // ── Rectangles and squares: area and perimeter ───────────────────────────────
 
-/** Fit a shape of size (a × b) model units into a box, to scale when it can be seen, else a fair sketch. */
-function fit(a: Q, b: Q, box: { x: number; y: number; w: number; h: number }, minW: number, minH: number) {
+/**
+ * Fit a shape of size (a × b) model units into a box, to scale when it can be seen, else a fair sketch.
+ * The box uses the whole stage between the labels (one above, one below, one each side), and a very
+ * thin or very flat shape is widened (or heightened) to a sketch so its labels and pieces stay readable.
+ * `keepExact` keeps it to scale whatever its shape (rows of unit squares are only drawn to scale).
+ */
+function fit(a: Q, b: Q, box: { x: number; y: number; w: number; h: number }, minW: number, minH: number, keepExact = false) {
   const an = toNumber(a);
   const bn = toNumber(b);
   const s = Math.min(box.w / an, box.h / bn);
   let wpx = an * s;
   let hpx = bn * s;
   let exact = true;
-  if (wpx < minW || hpx < minH) {
+  if (!keepExact && (wpx < minW || hpx < minH)) {
     exact = false;
     wpx = Math.max(wpx, minW);
     hpx = Math.max(hpx, minH);
@@ -480,15 +488,18 @@ function buildRect(id: string, f: RectangleFigure, kind: 'rectArea' | 'rectPerim
   if (mul(result, q(100)).d !== 1) return null;
   w.t(result);
 
-  const box = { x: 56, y: 24, w: 228, h: 96 };
-  const placed = fit(lv, bv, box, 30, 22);
   const lw = toNumber(lv);
   const bh = toNumber(bv);
   const cx = exactCoord(lw);
   const cy = exactCoord(bh);
   if (!cx || !cy) return null;
+  // Rows of unit squares when, on the first stage layout (228 × 96, to scale only from 30 × 22 px), a square
+  // would be at least 8 px. The choice stays on that measure, so drawing bigger never changes which
+  // lessons count squares.
+  const s0 = Math.min(228 / lw, 96 / bh);
+  const grid = kind === 'rectArea' && Number.isInteger(lw) && Number.isInteger(bh) && lw <= 30 && bh <= 30 && s0 >= 8 && lw * s0 >= 30 && bh * s0 >= 22;
+  const placed = fit(lv, bv, RECT_BOX, 56, 34, grid);
   const items: StageItem[] = [{ id: 'rect', kind: 'poly', pts: [[0, 0], [lw, 0], [lw, bh], [0, bh]], role: 'figure', rightAngles: [0, 1, 2, 3] }];
-  const grid = kind === 'rectArea' && placed.exact && Number.isInteger(lw) && Number.isInteger(bh) && lw <= 30 && bh <= 30 && placed.s >= 8;
   if (grid) items.push({ id: 'grid', kind: 'grid', poly: 'rect', cols: lw, rows: bh });
   if (kind === 'rectPerimeter') items.push({ id: 'walker', kind: 'walker', poly: 'rect' });
   const fam: Family = 'length';
@@ -734,7 +745,7 @@ function buildTriArea(id: string, f: TriangleFigure): GeoScene | null {
     { id: 'boxArea', value: boxArea, family: 'area', unit, hidden: true, prefix: 'Box = ', on: { item: 'box', edge: 0 } },
     { id: 'res', value: area, family: 'area', unit, unknown: true, ask: 'Area = ?', on: { item: 'tri', inside: true } },
   );
-  const placed = fit(b, h, { x: 44, y: 24, w: 252, h: 94 }, 44, 34);
+  const placed = fit(b, h, TRI_BOX, 60, 40);
   const stage = { w: W, h: H, map: placed.map, items, measures };
 
   const u = unitSaid('length', unit);
@@ -834,7 +845,9 @@ function buildTriArea(id: string, f: TriangleFigure): GeoScene | null {
   w.frame(l3, {
     say: `${w.say(area)} and ${w.say(area)} make ${w.say(boxArea)}, the whole box.`,
     show: [e3, r3],
-    from: { [r3]: [`L${l1}:${r1}`] },
+    // From the box's own label, which is always in sight (its row of working may have scrolled up).
+    from: { [r3]: ['stage:boxArea'] },
+    stage: [{ op: 'light', ids: ['box', 'boxArea'] }],
     tick: true,
   });
 
