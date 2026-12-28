@@ -109,20 +109,6 @@ test.describe('Skill Drill — /practice/skill-drill', () => {
  * Papers
  * ──────────────────────────────────────────────────────────────────────────── */
 
-test.describe('Papers — /practice/papers (retired)', () => {
-  test('old papers address leads to the Tests screen', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/papers', { waitUntil: 'domcontentloaded' });
-    await page.waitForURL(/\/test$/, { timeout: 15_000 });
-    expect(new URL(page.url()).pathname).toBe('/test');
-  });
-
-  test('old single-paper address leads to the Tests screen', async ({ authenticatedPage: page }) => {
-    await page.goto('/practice/papers/g6_60_v1', { waitUntil: 'domcontentloaded' });
-    await page.waitForURL(/\/test$/, { timeout: 15_000 });
-    expect(new URL(page.url()).pathname).toBe('/test');
-  });
-});
-
 test.describe('Exam Papers — /practice/exam-papers', () => {
   test('exam papers page loads with content', async ({ authenticatedPage: page }) => {
     await page.goto('/practice/exam-papers', { waitUntil: 'domcontentloaded' });

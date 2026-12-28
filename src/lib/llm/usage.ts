@@ -25,7 +25,6 @@ const MONETIZATION_OFF_DAILY_LIMIT = 100;
  */
 const DB_DAILY_FEATURES: ReadonlySet<LlmFeature> = new Set<LlmFeature>([
   'chat',
-  'solve',
 ]);
 
 /** India is UTC+5:30 all year round. */

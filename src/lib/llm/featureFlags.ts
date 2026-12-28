@@ -3,7 +3,7 @@
  *
  * Delivery features (misconception nudge, narratives, lesson re-explain,
  * stuck-coach) are NOT gated here — they only re-express verified data and
- * degrade gracefully to static fallbacks. Generation features (solve, authored
+ * degrade gracefully to static fallbacks. Generation features (authored
  * questions, surfacing) ARE gated so they can be disabled instantly via Vercel
  * env vars without a redeploy of logic.
  *
@@ -21,11 +21,6 @@ function flag(name: string): boolean {
   if (!v) return false;
   const s = v.trim().toLowerCase();
   return s === 'true' || s === '1' || s === 'on' || s === 'yes';
-}
-
-/** Feature 5a: /solve endpoint (grounded + homework self-consistency). */
-export function isAiSolveEnabled(): boolean {
-  return flag('AI_SOLVE_ENABLED');
 }
 
 /** Feature 5b: allow the admin generation endpoint to author questions. */

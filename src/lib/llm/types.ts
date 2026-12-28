@@ -14,7 +14,6 @@ export type LlmFeature =
   | 'report-narrative'
   | 'lesson-reexplain'
   | 'stuck-coach'
-  | 'solve'
   | 'surface'
   | 'author';
 
