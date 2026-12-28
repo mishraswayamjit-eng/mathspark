@@ -79,6 +79,14 @@ describe('digit-test generator: shapes', () => {
     });
   }
 
+  it('keeps a run of tries that miss short, still saying each total', () => {
+    const scene = must({ id: 'missing-run', mode: 'missing', divisor: 9, pattern: '7✻✻5', pick: 'smallest' });
+    const said = scene.lines.filter((l) => l.kind === 'try').map((l) => l.frames[0].say);
+    expect(said[1]).toBe('Try 1: 12 plus 1 plus 1 is 14. That is 9 and 5 more, so not 1.');
+    expect(said[2]).toBe('Try 2: 16, which is 9 and 7 more. Not 2 either.');
+    expect(said[3]).toBe('Try 3: 12 plus 3 plus 3 is 18.');
+  });
+
   for (const [factors, direction, divisor, answer] of NUDGE) {
     it(`${factors.join(' × ')} ${direction} what for ${divisor}: ${answer}`, () => {
       const scene = must({ id: `nudge-${factors.join('x')}`, mode: 'nudge', divisor, factors, direction });

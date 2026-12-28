@@ -11,7 +11,7 @@ import { factorProblems } from '@/lib/living/factors/checks';
 import { factorsFromLesson, FACTOR_NODES } from '@/lib/living/factors/fromLesson';
 import { factorBoardAt } from '@/lib/living/factors/state';
 import { common, factorise, gcd, lcm, minus, smallestPrime } from '@/lib/living/factors/primes';
-import { factorLayout } from '@/lib/living/factors/layout';
+import { factorLayout, rowWidth } from '@/lib/living/factors/layout';
 import type { FactorScene } from '@/lib/living/factors/types';
 
 const clone = (s: FactorScene): FactorScene => JSON.parse(JSON.stringify(s)) as FactorScene;
@@ -201,5 +201,63 @@ describe('factor tree coverage', () => {
       { say: 'Here is why.', board: [{ op: 'write', id: 'p', text: '56 = 2 × 2 × 2 × 7' }] },
     ];
     expect(factorsFromLesson('trap', beats, '8')).toBeNull();
+  });
+});
+
+describe('factor tree board on a phone (polish)', () => {
+  /** The board's view on a 390px phone, in board units: a 224px stage, 320px wide, at 0.87 scale is 258; a little spare. */
+  const PHONE_VIEW = 252;
+  const scenes = bank('grade5/gr5_hcflcm.json').flatMap((q) => {
+    const lesson = LESSONS[q.id];
+    const living = lesson ? factorsFromLesson(q.id, lesson.beats, correctText(q)) : null;
+    return living ? [living.scene] : [];
+  });
+
+  it('puts two rows on a line only where they fit, never touching', () => {
+    expect(scenes.length).toBeGreaterThanOrEqual(223);
+    for (const scene of scenes) {
+      const lay = factorLayout(scene);
+      const spans = scene.lines.flatMap((line, l) => {
+        if (!line.tokens || lay.rows[l] === undefined) return [];
+        const w = rowWidth(line);
+        const x = lay.rowX[l] + (line.kind === 'check' ? 15 : 0);
+        return [{ l, y: lay.rows[l], a: x - w / 2, b: x + w / 2 }];
+      });
+      for (const r of spans) {
+        expect(r.a, scene.id).toBeGreaterThanOrEqual(0);
+        expect(r.b, scene.id).toBeLessThanOrEqual(lay.width);
+      }
+      for (let i = 0; i < spans.length; i++) for (let j = i + 1; j < spans.length; j++) {
+        const [p, q] = [spans[i], spans[j]];
+        if (Math.abs(p.y - q.y) < 30) expect(p.b <= q.a || q.b <= p.a, `${scene.id}: rows ${p.l} and ${q.l}`).toBe(true);
+      }
+    }
+  });
+
+  it('shows both prime lines with the Venn, and nearly always the Venn with every row under it', () => {
+    let all = 0;
+    for (const scene of scenes) {
+      const lay = factorLayout(scene);
+      const { left, labels } = lay.venn;
+      expect(left.cy + left.ry + 4 - (lay.rows[1] - 16), scene.id).toBeLessThanOrEqual(PHONE_VIEW);
+      if (lay.rows[scene.lines.length - 1] + 16 - (labels[0].y - 12) <= PHONE_VIEW) all++;
+    }
+    expect(all).toBeGreaterThanOrEqual(210);
+  });
+
+  it('says why a prime comes out once per run of splits, then keeps it short', () => {
+    const scene = buildFactorScene({ id: 'BOOST_EXT_G5_WS_B4_007_07', goal: 'hcf', numbers: [56, 48] });
+    if (!scene) throw new Error('no scene');
+    const said = scene.lines.flatMap((l) => l.frames.map((f) => f.say));
+    expect(said.filter((s) => /is even, so/.test(s)).length).toBe(2);
+    // Every split is still said.
+    for (const [n, rest] of [[56, 28], [28, 14], [14, 7], [48, 24], [24, 12], [12, 6], [6, 3]]) {
+      expect(said.some((s) => s.includes(`${n} is 2 times ${rest}`) || s.includes(`${n} is even too: 2 times ${rest}`)), String(n)).toBe(true);
+    }
+    const checks = scene.lines.filter((l) => l.kind === 'check').map((l) => l.frames[0].say);
+    expect(checks).toEqual([
+      "Check: 56's circle is the middle and the 7. 8 times 7 is 56.",
+      'And 48: the middle and 2 times 3, so 8 times 6 is 48.',
+    ]);
   });
 });

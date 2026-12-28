@@ -433,7 +433,10 @@ function buildMissing(input: { id: string; divisor: number; pattern: string; pic
     } else {
       tryFrame.rows = [tid, uid];
       tryFrame.from = { ...from, ...factFrom };
-      tryFrame.say = `${lead}: ${sum}. That is ${lotsAndMore(D, q, r)}, so not ${d}.`;
+      // From the third try on, a miss after a miss keeps to the total (the row shows the sum).
+      tryFrame.say = i >= 2
+        ? `${lead}: ${s}, which is ${lotsAndMore(D, q, r)}. Not ${d} either.`
+        : `${lead}: ${sum}. That is ${lotsAndMore(D, q, r)}, so not ${d}.`;
       lines.push({ kind: 'try', of: id, frames: [tryFrame] });
     }
   });

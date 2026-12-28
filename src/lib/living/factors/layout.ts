@@ -8,12 +8,14 @@
  *              down to the right)
  *   primes     the two prime lines, one under the other
  *   venn       two overlapping ellipses, chips in fixed slots
- *   rows       the answer line, the result and the checks, one under another
+ *   rows       the answer line, the result and the checks under the Venn: the product and
+ *              "HCF = 8" share a line when they fit, and so do the two checks, so the Venn,
+ *              the answer and both checks can all be seen at once on a phone
  *
  * Pure and client-safe; the unit tests check nothing overlaps.
  */
 
-import type { FactorScene, Region, Side } from './types';
+import type { FactorLine, FactorScene, Region, Side } from './types';
 
 export const BOARD_W = 360;
 /** Rows of a tree. */
@@ -21,6 +23,12 @@ const DY = 38;
 const TREE_TOP = 24;
 /** Height of a written row. */
 const ROW = 42;
+/** Height of a row under the Venn, and the extra room over a check that holds a working note. */
+const ROW_LOW = 36;
+const NOTE_ROOM = 14;
+/** Room between two rows sharing a line, and how wide a line may be. */
+const ROW_GAP = 26;
+const LINE_MAX = BOARD_W - 12;
 
 export interface Pt {
   x: number;
@@ -40,6 +48,8 @@ export interface FactorLayout {
   nodes: Record<string, Pt>;
   /** Centre line of each written row, by line index. */
   rows: Record<number, number>;
+  /** Centre of each written row's text, by line index (the board's middle unless two rows share a line). */
+  rowX: Record<number, number>;
   venn: {
     left: Ellipse;
     right: Ellipse;
@@ -109,8 +119,9 @@ export function factorLayout(scene: FactorScene): FactorLayout {
   lineY[1] = rows[1];
   lineY[3] = rows[3];
 
-  const labelY = rows[3] + ROW / 2 + 16;
-  const cy = labelY + 16 + VENN_RY;
+  // Tight enough that both prime lines and the whole Venn fit a phone's board together.
+  const labelY = rows[3] + ROW / 2 + 9;
+  const cy = labelY + 12 + VENN_RY;
   const left: Ellipse = { cx: CENTRES[0], cy, rx: VENN_RX, ry: VENN_RY };
   const right: Ellipse = { cx: CENTRES[1], cy, rx: VENN_RX, ry: VENN_RY };
   lineY[4] = cy - 10;
@@ -128,11 +139,38 @@ export function factorLayout(scene: FactorScene): FactorLayout {
     if (slot) chips[c.id] = { x: BOARD_W - slot[0], y: cy + slot[1] };
   });
 
-  let y = cy + VENN_RY + 16;
-  for (let l = 5; l < scene.lines.length; l++) {
-    rows[l] = y + ROW / 2;
-    lineY[l] = rows[l];
-    y += ROW;
+  const rowX: Record<number, number> = {};
+  for (const l of Object.keys(rows)) rowX[Number(l)] = BOARD_W / 2;
+  let y = cy + VENN_RY + 10;
+  let l = 5;
+  while (l < scene.lines.length) {
+    const line = scene.lines[l];
+    const next = scene.lines[l + 1];
+    // Two rows on one line: the product and its result, or two checks.
+    const pair = next !== undefined && (
+      (line.kind === 'product' && next.kind === 'result') || (line.kind === 'check' && next.kind === 'check')
+    );
+    const notes = [line, ...(pair ? [next] : [])].some((x) => x.frames.some((f) => (f.notes ?? []).length > 0));
+    const top = y + (notes ? NOTE_ROOM : 0);
+    const w = rowWidth(line);
+    const w2 = pair ? rowWidth(next) : 0;
+    if (pair && line.kind === 'check' ? Math.max(w, w2) <= LINE_MAX / 2 - ROW_GAP / 2 : pair && w + ROW_GAP + w2 <= LINE_MAX) {
+      // Checks: one to each half. The product and its result: side by side, centred together.
+      const [xa, xb] = line.kind === 'check'
+        ? [BOARD_W / 4, (BOARD_W * 3) / 4]
+        : [(BOARD_W - w - ROW_GAP - w2) / 2 + w / 2, (BOARD_W + w + ROW_GAP + w2) / 2 - w2 / 2];
+      rows[l] = rows[l + 1] = top + ROW_LOW / 2;
+      rowX[l] = xa + textShift(line);
+      rowX[l + 1] = xb + textShift(next);
+      lineY[l] = lineY[l + 1] = rows[l];
+      l += 2;
+    } else {
+      rows[l] = top + ROW_LOW / 2;
+      rowX[l] = BOARD_W / 2 + textShift(line);
+      lineY[l] = rows[l];
+      l += 1;
+    }
+    y = top + ROW_LOW;
   }
 
   return {
@@ -140,6 +178,7 @@ export function factorLayout(scene: FactorScene): FactorLayout {
     height: y + 24,
     nodes,
     rows,
+    rowX,
     venn: {
       left,
       right,
@@ -152,4 +191,23 @@ export function factorLayout(scene: FactorScene): FactorLayout {
     chips,
     lineY,
   };
+}
+
+/**
+ * How wide a written row is on the board (board units), worked out from its text: the
+ * numbers and signs at 19px, the words at 16px, the gaps between them, plus the ring round
+ * a result and the tick after a check. On the generous side, so two rows sharing a line
+ * never touch.
+ */
+export function rowWidth(line: FactorLine): number {
+  const tokens = line.tokens ?? [];
+  const text = tokens.reduce((w, t) => w + t.text.length * (t.role === 'label' ? 11.5 : 12.2), 0);
+  const gaps = Math.max(0, tokens.length - 1) * 5.4;
+  const extra = line.kind === 'result' ? 34 : line.kind === 'check' ? 30 : 0;
+  return Math.ceil(text + gaps + extra);
+}
+
+/** A check's tick hangs off its right end: the text sits a little left, so the two are centred. */
+function textShift(line: FactorLine): number {
+  return line.kind === 'check' ? -15 : 0;
 }

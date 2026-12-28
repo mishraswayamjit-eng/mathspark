@@ -106,9 +106,15 @@ function digitSum(n: number): number {
   return String(n).split('').reduce((t, d) => t + Number(d), 0);
 }
 
-/** How a split is said: why this prime comes out, and the split itself. */
-function splitSay(n: number, p: number, rest: number, v: number): string {
+/**
+ * How a split is said: why this prime comes out, and the split itself. `again` counts the
+ * splits by the same prime just before this one in the same tree: the reason is said once,
+ * then kept short ("24 is even too: 2 times 12.", then just "12 is 2 times 6.").
+ */
+function splitSay(n: number, p: number, rest: number, v: number, again = 0): string {
   const split = `${n} is ${p} times ${rest}.`;
+  if (again > 1) return split;
+  if (again === 1) return p === 2 ? `${n} is even too: 2 times ${rest}.` : `${p} goes in again: ${split}`;
   if (p === 2) return (v % 2 === 0 ? `${n} is even, so 2 comes out. ` : `${n} is even, so we take out a 2. `) + split;
   if (p === 3) return n < 10 ? split : `The digits of ${n} add up to ${digitSum(n)}, so 3 goes in. ` + split;
   if (p === 5) return `${n} ends in 5, so 5 comes out. ` + split;
@@ -209,7 +215,9 @@ function build(input: FactorSceneInput): FactorScene {
       firstRing = false;
     }
     tree.splits.forEach((sp, i) => {
-      let say = splitSay(sp.parent.value, sp.prime.value, sp.rest.value, v + i);
+      let again = 0;
+      while (again < i && tree.splits[i - 1 - again].prime.value === sp.prime.value) again++;
+      let say = splitSay(sp.parent.value, sp.prime.value, sp.rest.value, v + i, again);
       if (firstRing && sp.rest.prime) say += sp.rest.value === sp.prime.value ? ' Both are prime, so they get rings.' : ` ${sp.prime.value} and ${sp.rest.value} are prime, so they get rings.`;
       else if (firstRing) say += ` ${sp.prime.value} is prime, so it gets a ring.`;
       else if (sp.rest.prime) say += ` ${sp.rest.value} is prime too, so it gets a ring.`;
@@ -310,8 +318,12 @@ function build(input: FactorSceneInput): FactorScene {
       return `${count(k)}${more ? ' more' : ''} ${plural(p)}`;
     });
     const n = input.numbers[s];
+    // The second side, just after the first: the same reason, said short.
+    const second = s === 1 && onlyA.length > 0 && !(only.length === 1 && only[0] === n);
     const say = only.length === 1 && only[0] === n
       ? `${n} is not in ${input.numbers[s === 0 ? 1 : 0]}, so it stays on its own side.`
+      : second
+      ? `And ${listOf(parts)} ${only.length === 1 ? 'is' : 'are'} only in ${n}.`
       : only.length === 1
       ? `${cap(parts[0])} is only in ${n}, so it stays on its side.`
       : `${cap(listOf(parts))} are only in ${n}, so they stay on its side.`;
@@ -425,7 +437,9 @@ function build(input: FactorSceneInput): FactorScene {
       ];
       from = { h: [`L${resultLine}:v`], q: qFrom, n: [`L${L.primes[s]}:n`] };
       const rest = part.length === 1 ? `the ${q}` : times(part.map((c) => c.value));
-      say = `${lead}${n}'s circle is the middle and ${rest}. ${value} times ${q} is ${n}.`;
+      say = checks === 0
+        ? `${lead}${n}'s circle is the middle and ${rest}. ${value} times ${q} is ${n}.`
+        : `${lead}${n}: the middle and ${rest}, so ${value} times ${q} is ${n}.`;
     } else {
       tokens = [
         { id: 'n', text: String(n), role: 'num' }, { id: 'x', text: '×', role: 'op' }, { id: 'q', text: String(q), role: 'num' },
@@ -436,7 +450,14 @@ function build(input: FactorSceneInput): FactorScene {
       const kinds = Array.from(new Set(values));
       const phrase = kinds.length === 1 && values.length > 1 ? `${count(values.length)} ${plural(kinds[0])}` : times(values);
       const o = input.numbers[other];
-      say = q === o
+      // The second check follows the first one's pattern, so it is said short.
+      say = checks > 0
+        ? q === o
+          ? `${lead}${n} times ${o} is ${value} too.`
+          : part.length === 1
+          ? `${lead}${n} times the ${q} is ${value} too.`
+          : `${lead}${n} times the ${phrase}, ${n} times ${q}, is ${value} too.`
+        : q === o
         ? `${lead}${n} and ${o} share nothing, so ${n} times ${o} is ${value}.`
         : part.length === 1
         ? `${lead}${n} times the ${q} only in ${o} is ${value}.`

@@ -25,8 +25,11 @@ import { parseTileKey, STAR, type DigitRow, type DigitScene } from '@/lib/living
  *     a digit is certain it flies up into its tiles; a number crossed off for NOT is struck
  *     through; every number that fits is divided and ticked.
  *   - Factor pairs: two pairs to a line, then the count, the answer and the list of factors.
- * A camera keeps the move in view. Only transform and opacity are animated. With reduced
- * motion, each move simply appears in place.
+ * What flies is only the digit or number, never a copy of the whole tile.
+ * A camera keeps the move in view. When the number's tiles have scrolled up out of view (a
+ * long run of tries, say), a small copy of the number, with every digit found so far,
+ * stays pinned at the top of the board. Only transform and opacity are animated. With
+ * reduced motion, each move simply appears in place.
  */
 
 /** How long one move takes. */
@@ -40,6 +43,7 @@ interface Box { x: number; y: number; w: number; h: number }
 export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedMotion, size = 'tall' }: LivingBoardProps<DigitScene>) {
   const stageRef = useRef<HTMLDivElement>(null);
   const camRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const prevRef = useRef<DigitBoardState | null>(null);
   const lastKeyRef = useRef<number | null>(null);
@@ -121,6 +125,18 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
         if (view > top + 1 && view < bottom - 1) target = -bottom >= lowest ? -Math.ceil(bottom) : -Math.max(0, Math.floor(top));
       }
     }
+    // The pinned copy of the number: on once its tiles are mostly out of view at the top.
+    const pin = pinRef.current;
+    const pinOf = pinned(scene);
+    const pinBox = pinOf ? lay.boxes[pinOf] : undefined;
+    if (pin && pinBox) {
+      const on = -target > pinBox.y + pinBox.h * 0.5;
+      const was = pin.dataset.on === '1';
+      pin.dataset.on = on ? '1' : '0';
+      if (forward && on !== was) track(gsap.to(pin, { opacity: on ? 1 : 0, duration: 0.35, delay: on ? 0.3 : 0 }));
+      else gsap.set(pin, { opacity: on ? 1 : 0 });
+    }
+
     const from = Number(cam.dataset.camY ?? target);
     cam.dataset.camY = String(target);
     gsap.set(cam, { y: from });
@@ -133,16 +149,21 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
       return () => tweens.forEach((t) => t.kill());
     }
 
+    /** What flies: just the digit or number, in its own colour and size, over the middle of where it starts. */
     const ghostOf = (el: HTMLElement): HTMLElement => {
       const b = boxOf(el);
-      const g = el.cloneNode(true) as HTMLElement;
-      g.removeAttribute('data-k');
+      const cs = getComputedStyle(el);
+      const g = document.createElement('div');
+      g.textContent = (el.textContent ?? '').trim();
       g.setAttribute('aria-hidden', 'true');
       Object.assign(g.style, {
-        position: 'absolute', left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px',
-        margin: '0', visibility: 'visible', opacity: '1', transform: 'none', scale: '1',
+        position: 'absolute', whiteSpace: 'nowrap', lineHeight: '1', fontVariantNumeric: 'tabular-nums',
+        fontSize: cs.fontSize, fontWeight: '800', color: cs.color,
+        textShadow: '0 0 3px var(--color-card), 0 0 3px var(--color-card)',
       } as CSSProperties);
       overlay.appendChild(g);
+      g.style.left = b.x + b.w / 2 - g.offsetWidth / 2 + 'px';
+      g.style.top = b.y + b.h / 2 - g.offsetHeight / 2 + 'px';
       return g;
     };
     const fly = (src: HTMLElement, to: Box, delay: number, fade: boolean) => {
@@ -253,6 +274,8 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
   const spent = (r: DigitRow) =>
     (r.kind === 'try' || r.kind === 'fact') && r.digit !== undefined && missedDigits.has(r.digit) && state.current > (rowLine.get(r.id) ?? Infinity);
   const heightClass = size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]';
+  const pinId = pinned(scene);
+  const pinNum = pinId ? scene.numbers.find((n) => n.id === pinId) : undefined;
   const label = scene.mode === 'which'
     ? `Testing numbers with the rule for ${scene.divisor}`
     : scene.mode === 'nudge'
@@ -385,9 +408,43 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
 
           <div ref={overlayRef} className="pointer-events-none absolute inset-0" aria-hidden="true" />
         </div>
+        {pinNum && (
+          <div
+            ref={pinRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 top-0 flex justify-center pb-3 pt-1.5"
+            style={{ width: DIGIT_W, opacity: 0, background: 'linear-gradient(var(--color-canvas) 80%, transparent)' }}
+          >
+            <div className="flex gap-[3px] font-display tabular-nums">
+              {pinNum.digits.map((c, j) => {
+                const star = isHole(c);
+                const filled = scene.mode === 'solve' ? state.set.get(`${pinNum.id}:${c}`) : state.filled.get(pinNum.id);
+                const found = star && filled !== undefined;
+                return (
+                  <span
+                    key={j}
+                    className="flex h-[26px] w-[26px] items-center justify-center rounded-md text-[15px] font-extrabold"
+                    style={{
+                      color: found ? 'var(--color-success)' : star ? 'var(--color-ink-muted)' : 'var(--color-ink)',
+                      background: found ? 'var(--color-success-soft)' : 'var(--color-card)',
+                      border: star && !found ? '1.5px dashed var(--color-ink-muted)' : `1.5px solid ${found ? 'var(--color-success)' : 'var(--color-line)'}`,
+                    }}
+                  >
+                    {found ? filled : c}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
+}
+
+/** The number a long scene pins at the top once its tiles scroll away: one number with rows under it. */
+function pinned(scene: DigitScene): string | undefined {
+  return scene.mode === 'missing' || scene.mode === 'solve' || scene.mode === 'pairs' ? scene.numbers[0]?.id : undefined;
 }
 
 /** The colour of a row token: place colours for 11, the retry colour for a remainder or "odd". */

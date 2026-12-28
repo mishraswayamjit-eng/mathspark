@@ -4,7 +4,7 @@ import { useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties }
 import gsap from 'gsap';
 import type { LivingBoardProps } from '../boardViews';
 import { factorBoardAt, type FactorBoardState } from '@/lib/living/factors/state';
-import { BOARD_W, factorLayout, middleSlots, type Ellipse, type Pt } from '@/lib/living/factors/layout';
+import { BOARD_W, factorLayout, middleSlots, type Ellipse, type FactorLayout, type Pt } from '@/lib/living/factors/layout';
 import { lineSource, type FactorAsk, type FactorMiss, type FactorScene, type Region, type Side } from '@/lib/living/factors/types';
 import { isDigitScene, type FactorBoardScene } from '@/lib/living/factors/digitTypes';
 import DigitBoard from './DigitBoard';
@@ -22,8 +22,11 @@ import DigitBoard from './DigitBoard';
  *   - The answer: copies of the chips fly into "2 × 2 × 2", then "= 8" appears; the
  *     result is ringed. A check builds a small working note ("2 × 3") from the chips,
  *     holds it, then drops it in as one number, and ticks the line.
- * A camera keeps the move in view. Earlier stages fade a little. Only transform and
- * opacity are animated. With reduced motion, each move simply appears in place, and a
+ * What flies is only the number, never a copy of the whole node or chip.
+ * A camera keeps the move in view, with what the move needs beside it: both prime lines
+ * while the Venn fills, the Venn while the answer and the checks are written (they share
+ * lines under it, so on a phone all of it fits). Earlier stages fade a little. Only
+ * transform and opacity are animated. With reduced motion, each move simply appears in place, and a
  * working note stays on show above the number it made.
  */
 
@@ -111,11 +114,11 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
     const tweens: gsap.core.Animation[] = [];
     const track = <T extends gsap.core.Animation>(t: T) => { tweens.push(t); return t; };
 
-    // The camera: keep the move a little above the middle of the stage. In board units
-    // (the camera sits inside the scaled board), so stage pixels are divided by the scale.
-    const focus = focusY(scene, lay, cursor);
+    // The camera, in board units (the camera sits inside the scaled board, so stage pixels
+    // are divided by the scale): the first view of this move that fits the stage, centred;
+    // when none fits, the bottom of the last one (the newest row) stays in view.
     const stageH = stage.clientHeight / scale;
-    const target = Math.round(Math.max(Math.min(0, stageH - lay.height - 4), Math.min(0, stageH * 0.48 - focus)));
+    const target = Math.round(Math.max(Math.min(0, stageH - lay.height - 4), Math.min(0, cameraY(viewsOf(scene, lay, cursor), stageH))));
     const from = Number(cam.dataset.camY ?? target);
     cam.dataset.camY = String(target);
     gsap.set(cam, { y: from });
@@ -138,7 +141,7 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
       overlay.appendChild(el);
       const a = boxOf(anchor);
       el.style.left = a.x + a.w / 2 - el.offsetWidth / 2 + 'px';
-      el.style.top = a.y - el.offsetHeight - 4 + 'px';
+      el.style.top = a.y - el.offsetHeight - 2 + 'px';
       el.dataset.note = id;
       return el;
     };
@@ -165,16 +168,21 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
       return () => tweens.forEach((t) => t.kill());
     }
 
+    /** What flies: just the number, in its own colour and size, over the middle of where it starts. */
     const ghostOf = (el: HTMLElement): HTMLElement => {
       const b = boxOf(el);
-      const g = el.cloneNode(true) as HTMLElement;
-      g.removeAttribute('data-k');
+      const cs = getComputedStyle(el);
+      const g = document.createElement('div');
+      g.textContent = (el.textContent ?? '').trim();
       g.setAttribute('aria-hidden', 'true');
       Object.assign(g.style, {
-        position: 'absolute', left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px',
-        margin: '0', visibility: 'visible', opacity: '1', transform: 'none',
+        position: 'absolute', whiteSpace: 'nowrap', lineHeight: '1', fontVariantNumeric: 'tabular-nums',
+        fontSize: cs.fontSize, fontWeight: '800', color: cs.color,
+        textShadow: '0 0 3px var(--color-card), 0 0 3px var(--color-card)',
       } as CSSProperties);
       overlay.appendChild(g);
+      g.style.left = b.x + b.w / 2 - g.offsetWidth / 2 + 'px';
+      g.style.top = b.y + b.h / 2 - g.offsetHeight / 2 + 'px';
       return g;
     };
     const fly = (src: HTMLElement, to: Box, delay: number, fade: boolean) => {
@@ -349,7 +357,8 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
         left: m.cx - m.rx + 'px', top: m.cy - m.ry + 'px', width: m.rx * 2 + 'px', height: m.ry * 2 + 'px',
         borderRadius: '50%', border: '3px dashed var(--color-retry)',
       });
-      const tags = [label(lay.venn.below[0], `${scene.numbers[0]} doesn't fit`), label(lay.venn.below[1], `${scene.numbers[1]} doesn't fit`)];
+      // Over each circle's own number, so the tags stay in view with the Venn and clear of the ring.
+      const tags = ([0, 1] as Side[]).map((s) => label(lay.venn.labels[s], `${scene.numbers[s]} doesn't fit`));
       if (reducedMotion) tl.set([ring, ...tags], { opacity: 1 });
       else {
         tl.fromTo(ring, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' })
@@ -367,7 +376,7 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
 
   // ── Drawing ───────────────────────────────────────────────────────────────
   const lit = (k: string) => state.lifts.has(k);
-  const treeFade = state.current >= 4 ? 0.45 : 1;
+  const treeFade = state.current >= 4 ? 0.25 : 1;
   const primeFade = state.current >= 6 ? 0.6 : 1;
   const rowFade = (l: number) => (l >= state.current - 1 ? 1 : 0.7);
   const { left, right } = lay.venn;
@@ -509,8 +518,8 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
             return (
               <div
                 key={l}
-                className="absolute left-0 flex items-center justify-center"
-                style={{ top: lay.rows[l] - 18, width: BOARD_W, height: 36, opacity: reached ? fade : 0, transition: 'opacity 600ms' }}
+                className="absolute flex items-center justify-center"
+                style={{ top: lay.rows[l] - 18, left: (lay.rowX[l] ?? BOARD_W / 2) - BOARD_W / 2, width: BOARD_W, height: 36, opacity: reached ? fade : 0, transition: 'opacity 600ms' }}
               >
                 <div className="relative flex items-center gap-[0.28em] text-[19px] font-bold tabular-nums">
                   {line.tokens.map((t) => {
@@ -559,18 +568,45 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
   );
 }
 
-/** Where the camera looks for a move: the nodes it grows, the row it writes, the Venn. */
-function focusY(scene: FactorScene, lay: ReturnType<typeof factorLayout>, cursor: { line: number; frame: number }): number {
+type View = { focus: number } | { top: number; bottom: number };
+
+/**
+ * What the camera should show for a move, best first: a growing tree's newest split; a
+ * prime line with its tree; the Venn with both prime lines (its chips fly from them), else
+ * with the second; a row under the Venn with the whole Venn, else with its chips.
+ */
+function viewsOf(scene: FactorScene, lay: FactorLayout, cursor: { line: number; frame: number }): View[] {
   const line = scene.lines[cursor.line];
   const frame = line?.frames[cursor.frame];
-  if (line?.kind === 'tree') {
+  if (!line) return [{ focus: 0 }];
+  if (line.kind === 'tree') {
     const ys = (frame?.grow ?? []).map((id) => lay.nodes[id]?.y).filter((y): y is number => y !== undefined);
-    if (ys.length > 0) return Math.max(...ys) - 20;
+    if (ys.length > 0) return [{ focus: Math.max(...ys) - 20 }];
     const ringed = (frame?.ring ?? []).map((id) => lay.nodes[id]?.y).filter((y): y is number => y !== undefined);
-    if (ringed.length > 0) return ringed[0];
-    return lay.lineY[0] ?? 0;
+    if (ringed.length > 0) return [{ focus: ringed[0] }];
+    return [{ focus: lay.lineY[0] ?? 0 }];
   }
-  // A check looks at the Venn too: keep both in view when they fit.
-  if (line?.kind === 'check') return lay.rows[cursor.line] - 70;
-  return lay.lineY[cursor.line] ?? 0;
+  const row = lay.rows[cursor.line];
+  if (line.kind === 'primes' && row !== undefined) return [{ top: 0, bottom: row + 22 }];
+  const { left, labels } = lay.venn;
+  if (line.kind === 'venn') {
+    const bottom = left.cy + left.ry + 4;
+    return [{ top: (lay.rows[1] ?? 0) - 16, bottom }, { top: (lay.rows[3] ?? 0) - 16, bottom }];
+  }
+  if (row === undefined) return [{ focus: lay.lineY[cursor.line] ?? 0 }];
+  return [
+    { top: labels[0].y - 12, bottom: row + 16 },
+    { top: left.cy - left.ry + 10, bottom: row + 16 },
+  ];
+}
+
+/** The camera's offset for the first view that fits the stage (centred), else the last one's bottom. */
+function cameraY(views: View[], stageH: number): number {
+  for (const v of views) {
+    if ('focus' in v) return stageH * 0.48 - v.focus;
+    const h = v.bottom - v.top;
+    if (h <= stageH) return -(v.top - (stageH - h) / 2);
+  }
+  const last = views[views.length - 1];
+  return 'focus' in last ? stageH * 0.48 - last.focus : stageH - last.bottom;
 }
