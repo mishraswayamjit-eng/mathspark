@@ -2,7 +2,6 @@
 
 import React from 'react';
 import type { PartitionFigure } from '@/lib/handsOn/partition';
-import { C } from '@/components/visuals/parts';
 
 /** Text with fractions such as 3/4 set as a stacked fraction. */
 export function MathText({ text }: { text: string }) {
@@ -26,8 +25,8 @@ export function MathText({ text }: { text: string }) {
 interface PartitionShapeProps {
   figure: PartitionFigure;
   shaded: boolean[];
-  /** Fill for coloured pieces. */
-  fill: string;
+  /** Colour of the coloured pieces: `action` in a lesson, `strong` in the skill check. */
+  tone?: 'action' | 'strong';
   /** Given: pieces can be tapped. Omitted: a still picture. */
   onToggle?: (index: number) => void;
   /** Longest side of the drawing in pixels. */
@@ -39,7 +38,7 @@ interface PartitionShapeProps {
  * A shape cut into pieces. Each piece is a button when the figure is
  * interactive, so it works with touch, mouse and keyboard.
  */
-export default function PartitionShape({ figure, shaded, fill, onToggle, size = 240, label }: PartitionShapeProps) {
+export default function PartitionShape({ figure, shaded, tone = 'action', onToggle, size = 240, label }: PartitionShapeProps) {
   const unit = size / Math.max(figure.w, figure.h);
   const pad = 3;
   const width = figure.w * unit + pad * 2;
@@ -57,20 +56,20 @@ export default function PartitionShape({ figure, shaded, fill, onToggle, size = 
     >
       {figure.pieces.map((piece, i) => {
         const on = !!shaded[i];
+        // Colours come from the design tokens (Tailwind fill and stroke classes).
+        const paint = `stroke-ink ${on ? (tone === 'strong' ? 'fill-strong' : 'fill-action') : 'fill-card'}`;
         const common = {
           points: pts(piece),
-          fill: on ? fill : C.card,
-          stroke: C.ink,
           strokeWidth: 2.5,
           strokeLinejoin: 'round' as const,
           style: { transition: 'fill 0.15s ease-out' },
         };
-        if (!onToggle) return <polygon key={i} {...common} />;
+        if (!onToggle) return <polygon key={i} {...common} className={paint} />;
         return (
           <polygon
             key={i}
             {...common}
-            className={on ? 'cursor-pointer' : 'cursor-pointer hands-on-piece'}
+            className={`${paint} cursor-pointer ${on ? '' : 'hands-on-piece'}`}
             role="button"
             tabIndex={0}
             aria-pressed={on}

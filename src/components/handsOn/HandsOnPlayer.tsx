@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
 import Sparky from '@/components/Sparky';
 import { useReadAloud } from '@/hooks/useReadAloud';
 import { toSpeech } from '@/lib/speech/mathToSpeech';
 import { publishScreenContext, clearScreenContext, requestOpenSparky } from '@/lib/sparkyContext';
-import { C } from '@/components/visuals/parts';
+import Card from '@/components/ui/Card';
+import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
 import {
   HANDS_ON_TOPIC, getFigure, meetsTarget, colouredAmount, colouredFraction, solveTarget, nextLessonId,
   type HandsOnLesson, type LessonScreen,
@@ -82,7 +83,7 @@ export default function HandsOnPlayer({ lesson }: { lesson: HandsOnLesson }) {
   const figure = task ? getFigure(task.figure) : null;
   const isCheck = screen?.kind === 'check';
   // One colour for the lesson, another for the skill check.
-  const fill = isCheck ? '#0e7490' : C.action;
+  const tone = isCheck ? 'strong' : 'action';
 
   useEffect(() => {
     try { setSound(localStorage.getItem(SOUND_KEY) !== 'off'); } catch { /* keep the default */ }
@@ -188,20 +189,16 @@ export default function HandsOnPlayer({ lesson }: { lesson: HandsOnLesson }) {
 
   const anyColoured = shaded.some(Boolean);
   const resolved = status !== 'working';
-  const primary = 'min-h-[52px] px-6 rounded-control border-2 border-ink font-extrabold text-[16px] shadow-hard-sm transition-[transform,box-shadow] active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs disabled:opacity-40 disabled:shadow-none';
-  const quiet = 'min-h-[52px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-[15px] hover:border-ink transition-colors';
 
   return (
-    <div className="min-h-screen bg-paper pb-28">
-      <div className="max-w-xl mx-auto px-4 pt-4">
+    <div className="min-h-screen bg-paper pb-24">
+      <div className="max-w-lg mx-auto px-4 pt-4">
 
         {/* ── Top bar: close, progress, sound ── */}
         <div className="flex items-center gap-3 mb-4">
-          <Link href="/learn/hands-on" aria-label="Close the lesson" className="w-12 h-12 flex items-center justify-center rounded-control text-ink-muted hover:text-ink text-2xl font-bold flex-shrink-0">
-            <span aria-hidden="true">×</span>
-          </Link>
+          <IconButton href="/learn/hands-on" label="Close the lesson">×</IconButton>
           <div
-            className="flex-1 h-3 rounded-full bg-soft border-2 border-line overflow-hidden"
+            className="flex-1 h-3 ui-meter"
             role="progressbar"
             aria-label="Lesson progress"
             aria-valuemin={0}
@@ -210,34 +207,34 @@ export default function HandsOnPlayer({ lesson }: { lesson: HandsOnLesson }) {
           >
             <div className="h-full bg-success rounded-full transition-[width] duration-300" style={{ width: `${(teachDone / Math.max(1, teachCount)) * 100}%` }} />
           </div>
-          <div className="flex items-center gap-1.5 flex-shrink-0" aria-hidden="true">
+          <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
             {emptyShading(checkCount).map((_, i) => (
-              <span key={i} className={`w-3 h-3 rounded-full border-2 ${i < checksDone ? 'bg-success border-success' : 'bg-white border-line'}`} />
+              <span key={i} className={`w-3 h-3 rounded-full border-2 ${i < checksDone ? 'bg-success border-success' : 'bg-card border-line'}`} />
             ))}
           </div>
           {supported && (
-            <button
-              type="button"
+            <IconButton
               onClick={toggleSound}
-              aria-pressed={sound}
-              aria-label={sound ? 'Turn Sparky’s voice off' : 'Turn Sparky’s voice on'}
-              className="w-12 h-12 flex items-center justify-center rounded-control border-2 border-line bg-white text-lg flex-shrink-0 hover:border-ink"
+              pressed={sound}
+              label={sound ? 'Turn Sparky’s voice off' : 'Turn Sparky’s voice on'}
             >
-              <span aria-hidden="true">{sound ? '🔊' : '🔇'}</span>
-            </button>
+              {sound ? '🔊' : '🔇'}
+            </IconButton>
           )}
         </div>
 
         {/* ── Skill-check pause ── */}
         {step.type === 'checkIntro' && (
-          <div className="bg-white rounded-card border-2 border-line px-6 py-12 text-center">
+          <Card pad="lg" className="py-10 text-center">
             <div className="flex justify-center mb-4"><Sparky mood="encouraging" size={88} /></div>
             <p className="font-display text-display text-ink">Skill check</p>
             <p className="text-label text-ink-muted mt-2 max-w-[320px] mx-auto">
               {checkCount} questions on a new shape. Sparky stays quiet this time, so show what you know.
             </p>
-            <button type="button" onClick={next} className={`${primary} bg-action text-white mt-6`}>Start</button>
-          </div>
+            <div className="mt-6">
+              <Button onClick={next}>Start</Button>
+            </div>
+          </Card>
         )}
 
         {/* ── Finish ── */}
@@ -247,8 +244,8 @@ export default function HandsOnPlayer({ lesson }: { lesson: HandsOnLesson }) {
 
         {/* ── An explanation screen ── */}
         {screen && screen.kind === 'see' && (
-          <div className="bg-white rounded-card border-2 border-line px-5 py-6">
-            <p className="text-[18px] leading-snug font-bold text-ink"><MathText text={screen.text} /></p>
+          <Card pad="lg">
+            <p className="text-question text-ink"><MathText text={screen.text} /></p>
             <div className="flex flex-wrap items-end justify-center gap-x-6 gap-y-4 my-7">
               {screen.show.map((item, i) => {
                 const fig = getFigure(item.figure);
@@ -257,39 +254,39 @@ export default function HandsOnPlayer({ lesson }: { lesson: HandsOnLesson }) {
                 for (let k = 0; k < item.shaded.length; k++) marks[item.shaded[k]] = true;
                 return (
                   <div key={i} className="flex flex-col items-center gap-2">
-                    <PartitionShape figure={fig} shaded={marks} fill={fill} size={screen.show.length > 2 ? 104 : 132} label={`A shape with ${item.label} coloured`} />
-                    <p className="text-[17px] font-extrabold text-ink"><MathText text={item.label} /></p>
+                    <PartitionShape figure={fig} shaded={marks} tone={tone} size={screen.show.length > 2 ? 104 : 132} label={`A shape with ${item.label} coloured`} />
+                    <p className="text-body font-extrabold text-ink"><MathText text={item.label} /></p>
                   </div>
                 );
               })}
             </div>
             <SparkySays text={screen.say} />
             <div className="flex justify-end mt-5">
-              <button type="button" onClick={next} className={`${primary} bg-ink text-white`}>Continue</button>
+              <Button onClick={next}>Continue</Button>
             </div>
-          </div>
+          </Card>
         )}
 
         {/* ── A task: colour the shape ── */}
         {task && figure && (
           <div
-            className={`bg-white rounded-card border-2 px-5 py-6 transition-[border-color,box-shadow] duration-300 ${
-              status === 'right' ? 'border-success shadow-[0_0_0_6px_#dff6ea]' : 'border-line'
+            className={`ui-card p-6 transition-[border-color,box-shadow] duration-300 ${
+              status === 'right' ? 'border-success ring-[6px] ring-success-soft' : ''
             }`}
           >
-            <p className="text-[19px] leading-snug font-extrabold text-ink"><MathText text={task.prompt} /></p>
+            <p className="text-question font-extrabold text-ink"><MathText text={task.prompt} /></p>
 
             <div className="flex justify-center my-7">
               <PartitionShape
                 figure={figure}
                 shaded={shaded}
-                fill={fill}
+                tone={tone}
                 onToggle={resolved ? undefined : toggle}
                 label={`The shape to colour. It has ${figure.pieces.length} parts.`}
               />
             </div>
 
-            <div className="min-h-[28px] flex justify-end">
+            <div className="min-h-[48px] flex justify-end">
               {!resolved && anyColoured && (
                 <button type="button" onClick={() => { setShaded(emptyShading(figure.pieces.length)); setMessage(null); }} className="min-h-[48px] px-2 text-label text-ink-muted hover:text-ink">
                   <span aria-hidden="true">↺ </span>Start over
@@ -304,24 +301,24 @@ export default function HandsOnPlayer({ lesson }: { lesson: HandsOnLesson }) {
                 <SparkySays text={screen.say} />
               ) : null}
               {showWhy && (
-                <p className="mt-3 bg-soft rounded-control px-4 py-3 text-[15px] leading-relaxed font-semibold text-ink" role="note">
+                <p className="mt-3 bg-soft border-2 border-line rounded-control px-4 py-3 text-label text-ink" role="note">
                   <MathText text={task.why} />
                 </p>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-2 mt-5">
+            <div className="flex flex-wrap items-center justify-end gap-3 mt-5">
               {!resolved && (
                 <>
-                  <button type="button" onClick={requestOpenSparky} className={quiet}>Ask Sparky</button>
-                  <button type="button" onClick={showMe} className={quiet}>I don&apos;t know</button>
-                  <button type="button" onClick={check} disabled={!anyColoured} className={`${primary} bg-ink text-white`}>Check</button>
+                  <Button variant="secondary" onClick={requestOpenSparky}>Ask Sparky</Button>
+                  <Button variant="secondary" onClick={showMe}>I don&apos;t know</Button>
+                  <Button onClick={check} disabled={!anyColoured}>Check</Button>
                 </>
               )}
               {resolved && (
                 <>
-                  {!showWhy && <button type="button" onClick={() => setShowWhy(true)} className={quiet}>Why?</button>}
-                  <button type="button" onClick={next} className={`${primary} bg-success text-white`}>Continue</button>
+                  {!showWhy && <Button variant="secondary" onClick={() => setShowWhy(true)}>Why?</Button>}
+                  <Button variant="good" onClick={next}>Continue</Button>
                 </>
               )}
             </div>
@@ -335,8 +332,8 @@ export default function HandsOnPlayer({ lesson }: { lesson: HandsOnLesson }) {
 function SparkySays({ text, mood = 'happy' }: { text: string; mood?: 'happy' | 'encouraging' | 'celebrating' }) {
   return (
     <div className="flex items-end gap-2">
-      <div className="flex-shrink-0"><Sparky mood={mood} size={40} /></div>
-      <p className="bg-soft rounded-card rounded-bl-sm px-4 py-2.5 text-[15px] leading-relaxed font-semibold text-ink">
+      <div className="shrink-0"><Sparky mood={mood} size={40} /></div>
+      <p className="bg-soft border-2 border-line rounded-card rounded-bl-sm px-4 py-2.5 text-label text-ink">
         <MathText text={text} />
       </p>
     </div>
@@ -349,27 +346,23 @@ function LessonDone({ lesson, results, outOf }: { lesson: HandsOnLesson; results
   const nextId = nextLessonId(lesson.id);
   const all = score === outOf;
   return (
-    <div className="bg-white rounded-card border-2 border-line px-6 py-10 text-center">
+    <Card pad="lg" className="py-10 text-center">
       <div className="flex justify-center mb-4"><Sparky mood="celebrating" size={96} /></div>
       <p className="font-display text-display text-ink">Lesson complete!</p>
       <p className="text-label text-ink-muted mt-1">{lesson.title}</p>
-      <div className="inline-flex items-baseline gap-1 bg-soft rounded-tile px-6 py-4 mt-6">
+      <div className="inline-flex items-baseline gap-1 bg-soft border-2 border-line rounded-tile px-6 py-4 mt-6">
         <span className="font-display text-display text-ink">{score}</span>
         <span className="font-display text-heading text-ink-muted">/ {outOf}</span>
       </div>
       <p className="text-label text-ink-muted mt-2">
         {all ? 'Every skill-check question right on the first try.' : 'Skill-check questions right on the first try. Have another go any time.'}
       </p>
-      <div className="flex flex-col gap-2 mt-7 max-w-[320px] mx-auto">
+      <div className="flex flex-col gap-3 mt-7 max-w-[320px] mx-auto">
         {nextId && (
-          <Link href={`/learn/hands-on/${nextId}`} className="min-h-[52px] flex items-center justify-center rounded-control border-2 border-ink bg-action text-white font-extrabold shadow-hard-sm">
-            Next lesson
-          </Link>
+          <Button href={`/learn/hands-on/${nextId}`} full>Next lesson</Button>
         )}
-        <Link href="/learn/hands-on" className="min-h-[52px] flex items-center justify-center rounded-control border-2 border-line bg-white text-ink font-extrabold hover:border-ink">
-          All hands-on lessons
-        </Link>
+        <Button href="/learn/hands-on" variant={nextId ? 'secondary' : 'primary'} full>All hands-on lessons</Button>
       </div>
-    </div>
+    </Card>
   );
 }
