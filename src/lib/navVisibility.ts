@@ -57,3 +57,48 @@ export function isTopicPagePath(pathname: string): boolean {
 export function isBottomNavHidden(pathname: string): boolean {
   return isAppChromeHidden(pathname) || isPracticeSessionPath(pathname);
 }
+
+/** The four tabs of the bottom bar, by where each one goes. */
+export type TabHref = '/home' | '/learn' | '/practice' | '/progress';
+
+/** True when `pathname` is `base` itself or anything beneath it. */
+function under(pathname: string, base: string): boolean {
+  return pathname === base || pathname.startsWith(base + '/');
+}
+
+/**
+ * Which tab a route belongs to: the lit tab says where the child is. Routes
+ * with no tab (Sparky chat, homework helper) return null, so no tab is lit.
+ *
+ * `from` is the page's `?from=` hint, read on two kinds of page only:
+ *   - a topic page (/topic/<nodeId>) opened from the Learn tab keeps Learn lit;
+ *     otherwise Practise is (it is the "By topic" list's page);
+ *   - Strategy Bank and Mistake Patterns are Learn pages (/learn/…) and light
+ *     Learn, unless the link that opened them says `from=practice`.
+ */
+export function activeTab(pathname: string, from: string | null): TabHref | null {
+  if (under(pathname, '/home')) return '/home';
+
+  if (isTopicPagePath(pathname)) return from === 'learn' ? '/learn' : '/practice';
+
+  if (under(pathname, '/learn/strategies') || under(pathname, '/learn/mistakes')) {
+    return from === 'practice' ? '/practice' : '/learn';
+  }
+  if (under(pathname, '/learn')) return '/learn';
+
+  if (
+    under(pathname, '/practice') ||
+    under(pathname, '/chapters') ||
+    under(pathname, '/flashcards') ||
+    under(pathname, '/test') ||
+    under(pathname, '/exam-prep')
+  ) return '/practice';
+
+  if (
+    under(pathname, '/progress') ||
+    under(pathname, '/leaderboard') ||
+    under(pathname, '/profile')
+  ) return '/progress';
+
+  return null;
+}
