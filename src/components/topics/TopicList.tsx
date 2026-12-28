@@ -76,8 +76,14 @@ function TopicRow({
     <span className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
       <StatusPill label={standing.band.label} tone={bandTone(standing.band.id)} />
       <span>
-        {next ? <span className="text-action font-extrabold">{next === 'going' ? 'Keep going · ' : 'Start here · '}</span> : null}
-        {standingLine(standing)}
+        {next ? (
+          <span className="text-action font-extrabold">
+            {next === 'going' ? 'Keep going' : 'Start here'}
+            {standing.attempted > 0 ? ' · ' : ''}
+          </span>
+        ) : null}
+        {/* The pill already says "Not started": no need to say it twice. */}
+        {standing.attempted > 0 ? standingLine(standing) : null}
       </span>
     </span>
   ) : (

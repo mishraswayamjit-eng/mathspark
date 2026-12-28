@@ -25,6 +25,8 @@ import { buildThenList } from '@/lib/student/thenList';
 import type { PlanRow, ThenPrimary } from '@/lib/student/thenList';
 import { STREAK_MILESTONES } from '@/lib/flashcardXP';
 import { logError } from '@/lib/logger';
+import { prisma } from '@/lib/db';
+import { DAILY_CHALLENGE_KIND, dailyChallengeRefId } from '@/lib/dailyChallenge';
 import PageHeader from '@/components/ui/PageHeader';
 import Card, { cardClass } from '@/components/ui/Card';
 import { buttonClass } from '@/components/ui/Button';
@@ -43,19 +45,24 @@ const LEAGUE_EMOJI: Record<number, string> = { 1: '🥉', 2: '🥈', 3: '🥇', 
 // applies them to the server-rendered HTML so nothing visibly swaps when React
 // starts. On in-app navigation the client components do the same in a layout
 // effect. Keys and `data-plan-*` attributes match ThenList.tsx and MilestoneCard.tsx.
+// While the page is still arriving the same row can be in the document twice, so
+// rows are counted once per id.
 const RESTORE_SCRIPT = `(function(){try{
 var d=new Date().toDateString();
 var done=JSON.parse(localStorage.getItem('mathspark_plan_done_'+d)||'[]');
 if(!(done instanceof Array)){done=[];}
 var rows=document.querySelectorAll('[data-plan-id]');
-var n=0;
+var n=0,t=0,seen={};
 for(var i=0;i<rows.length;i++){
-if(done.indexOf(rows[i].getAttribute('data-plan-id'))!==-1){rows[i].setAttribute('data-done','true');n++;}
+var id=rows[i].getAttribute('data-plan-id');
+var isDone=done.indexOf(id)!==-1;
+if(isDone){rows[i].setAttribute('data-done','true');}
+if(!seen[id]){seen[id]=1;t++;if(isDone){n++;}}
 }
 var c=document.querySelector('[data-plan-count]');
-if(c&&rows.length){c.textContent=n+'/'+rows.length+' done';}
+if(c&&t){c.textContent=n+'/'+t+' done';}
 var a=document.querySelector('[data-plan-alldone]');
-if(a&&rows.length&&n>=rows.length){a.removeAttribute('hidden');}
+if(a&&t&&n>=t){a.removeAttribute('hidden');}
 if(localStorage.getItem('mathspark_milestone_'+d)==='true'){
 var m=document.querySelector('[data-milestone]');
 if(m){m.setAttribute('hidden','');}
@@ -172,6 +179,19 @@ export default async function HomePage() {
     loadFailed = true;
   }
   if (loadFailed) return <HomeRetry />;
+
+  // Has today's Daily Challenge been finished? Only changes what its row says,
+  // so if this cannot be read the row simply offers the challenge as usual.
+  const dailyDone = await prisma.contentView
+    .findFirst({
+      where: { studentId, kind: DAILY_CHALLENGE_KIND, refId: dailyChallengeRefId() },
+      select: { id: true },
+    })
+    .then((row) => row !== null)
+    .catch((err) => {
+      logError('[home] could not read the daily challenge state', err);
+      return false;
+    });
   // A valid cookie for a student who no longer exists: treat as signed out.
   if (!data) return <HomeSignedOut />;
 
@@ -288,7 +308,7 @@ export default async function HomePage() {
         )}
 
         {/* ── 4. Then: up to three more things, and the Daily Challenge last ── */}
-        <ThenList items={thenItems} />
+        <ThenList items={thenItems} dailyDone={dailyDone} />
 
         {/* ── 5. One gentle nudge at most ─────────────────────────────── */}
         <NudgeStrip nudges={Array.isArray(data.nudges) ? data.nudges : []} />

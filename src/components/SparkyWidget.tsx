@@ -62,7 +62,8 @@ export default function SparkyWidget() {
 
   // A practice session keeps the screen clear: no floating button there. The
   // widget itself stays, so the session's own "Ask Sparky" buttons still open the chat.
-  const noFloatingButton = isPracticeSessionPath(pathname);
+  // The same goes for a Living Maths lesson, where the button sat on top of the choices.
+  const noFloatingButton = isPracticeSessionPath(pathname) || /^\/learn\/living\/[^/]+/.test(pathname);
 
   // Auto-close the sheet whenever the student navigates to another page.
   useEffect(() => { setOpen(false); }, [pathname]);

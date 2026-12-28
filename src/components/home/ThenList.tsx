@@ -40,7 +40,7 @@ function readDone(): string[] {
 
 const ROW_CLASS = 'group flex items-center gap-3 py-2 min-h-[64px] border-t-2 border-line';
 
-export default function ThenList({ items }: { items: ThenItem[] }) {
+export default function ThenList({ items, dailyDone = false }: { items: ThenItem[]; dailyDone?: boolean }) {
   const [done, setDone] = useState<string[]>([]);
 
   useIsoLayoutEffect(() => {
@@ -130,11 +130,19 @@ export default function ThenList({ items }: { items: ThenItem[] }) {
         <span className="w-7 shrink-0 text-center text-2xl" aria-hidden="true">🎯</span>
         <span className="flex-1 min-w-0">
           <span className="block text-body font-extrabold text-ink leading-snug">Daily challenge</span>
-          <span className="block text-label text-ink-muted truncate">5 questions to build your streak</span>
+          <span className="block text-label text-ink-muted truncate">
+            {dailyDone ? 'Done for today. A fresh one comes tomorrow!' : '5 questions to build your streak'}
+          </span>
         </span>
-        <span className="text-action font-extrabold text-label shrink-0">
-          Play <span aria-hidden="true">→</span>
-        </span>
+        {dailyDone ? (
+          <span className="shrink-0 inline-flex items-center rounded-full border-2 border-success bg-success-soft text-success px-2.5 py-0.5 text-caption">
+            <span aria-hidden="true">✓&nbsp;</span>Done
+          </span>
+        ) : (
+          <span className="text-action font-extrabold text-label shrink-0">
+            Play <span aria-hidden="true">→</span>
+          </span>
+        )}
       </Link>
     </section>
   );
