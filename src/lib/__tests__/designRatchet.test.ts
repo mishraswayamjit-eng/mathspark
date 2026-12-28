@@ -44,11 +44,11 @@ const RULES: Array<{ name: string; re: RegExp; max: number; use: string }> = [
 ];
 
 // Baselines, measured when the rule was added (28 Dec 2026). Lower them as screens are cleaned.
-function MAX_XS(): number { return 470; }
-function MAX_SM(): number { return 542; }
-function MAX_PX(): number { return 237; }
-function MAX_UPPER(): number { return 19; }
-function MAX_DUO(): number { return 54; }
+function MAX_XS(): number { return 322; }
+function MAX_SM(): number { return 369; }
+function MAX_PX(): number { return 209; }
+function MAX_UPPER(): number { return 10; }
+function MAX_DUO(): number { return 17; }
 
 describe('design ratchet', () => {
   for (const rule of RULES) {
