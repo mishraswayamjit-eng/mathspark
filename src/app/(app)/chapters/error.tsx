@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { logError } from '@/lib/logger';
 import { useErrorRetry } from '@/components/shell/useErrorRetry';
+import EmptyState from '@/components/ui/EmptyState';
 
 export default function ChaptersError({
   error,
@@ -14,18 +15,15 @@ export default function ChaptersError({
   useEffect(() => logError('[chapters] error boundary', error), [error]);
   const retry = useErrorRetry(reset);
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-paper p-8 text-center">
-      <div className="text-6xl mb-4" aria-hidden="true">🧮</div>
-      <h2 className="text-heading text-ink mb-2">
-        Oops! Sparky tripped over a number!
-      </h2>
-      <p className="text-ink-muted text-sm mb-6">Your topics are safe. Let&apos;s try again!</p>
-      <button
-        onClick={retry}
-        className="min-h-[48px] bg-action hover:bg-action-dark text-white font-extrabold rounded-control border-2 border-ink shadow-hard-sm px-8 py-3"
-      >
-        Try Again
-      </button>
+    <div className="min-h-screen bg-paper px-4 pt-16 pb-24">
+      <div className="max-w-lg mx-auto">
+        <EmptyState
+          mood="thinking"
+          title="Oops! Sparky tripped over a number!"
+          line="Your topics are safe. Let's try again!"
+          action={{ label: 'Try again', onClick: retry }}
+        />
+      </div>
     </div>
   );
 }

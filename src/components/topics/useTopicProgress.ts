@@ -2,44 +2,38 @@
 
 import { useEffect, useState } from 'react';
 import { logError } from '@/lib/logger';
-import type { TopicProgress } from '@/components/topics/TopicList';
+import {
+  toProgressData,
+  type DashboardProgressSlice,
+  type TopicProgressData,
+} from '@/components/topics/topicStanding';
 
-// Progress for the topic list, from /api/dashboard (the same source, and the
-// same device copy, that Practise → By topic uses). The copy shows at once,
-// and the server is always asked as well, so mastery colours catch up straight
-// after a practice session instead of up to five minutes later.
+// Progress for the topic list and the topic page, from /api/dashboard. This
+// device's copy shows at once, and the server is always asked as well, so the
+// bands catch up straight after a practice session instead of up to five
+// minutes later. The reading of the answer is in ./topicStanding.ts.
+
+export { progressByTopicId } from '@/components/topics/topicStanding';
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
-interface ProgressRow {
-  id: string;
-  mastery: string;
-  attempted: number;
-  correct: number;
-}
-
-/** /api/dashboard `topics` → progress keyed by database topic id. */
-export function progressByTopicId(topics: ProgressRow[] | null | undefined): Record<string, TopicProgress> {
-  const out: Record<string, TopicProgress> = {};
-  if (!topics) return out;
-  for (let i = 0; i < topics.length; i++) {
-    const t = topics[i];
-    out[t.id] = { mastery: t.mastery, attempted: t.attempted, correct: t.correct };
-  }
-  return out;
-}
-
-interface DashboardSlice {
+interface DashboardSlice extends DashboardProgressSlice {
   student?: { id?: string };
-  topics?: ProgressRow[];
+  subscriptionTier?: number;
 }
 
-/**
- * The signed-in child's progress by database topic id. Null until it is known,
- * and it stays null if it cannot be loaded (the list then shows no numbers).
- */
-export function useTopicProgress(): Record<string, TopicProgress> | null {
-  const [progress, setProgress] = useState<Record<string, TopicProgress> | null>(null);
+export interface TopicProgressState {
+  /** Null until it is known, and it stays null if it cannot be loaded. */
+  progress: TopicProgressData | null;
+  /** True once the server has answered (or could not): nothing more will arrive. */
+  settled: boolean;
+  /** The child's plan as the dashboard reports it; null until known. */
+  subscriptionTier: number | null;
+}
+
+/** The signed-in child's progress, for looking topics up with `standingFor`. */
+export function useTopicProgress(): TopicProgressState {
+  const [state, setState] = useState<TopicProgressState>({ progress: null, settled: false, subscriptionTier: null });
 
   useEffect(() => {
     let cancelled = false;
@@ -54,7 +48,11 @@ export function useTopicProgress(): Record<string, TopicProgress> | null {
         if (cached) {
           const parsed = JSON.parse(cached) as { data?: DashboardSlice; ts?: number } | null;
           if (parsed && parsed.data && typeof parsed.ts === 'number' && Date.now() - parsed.ts < CACHE_TTL_MS) {
-            setProgress(progressByTopicId(parsed.data.topics));
+            setState({
+              progress: toProgressData(parsed.data),
+              settled: false,
+              subscriptionTier: typeof parsed.data.subscriptionTier === 'number' ? parsed.data.subscriptionTier : null,
+            });
           }
         }
       } catch { /* unreadable copy: the server answer below replaces it */ }
@@ -70,8 +68,16 @@ export function useTopicProgress(): Record<string, TopicProgress> | null {
         return r.json() as Promise<DashboardSlice>;
       })
       .then((data: DashboardSlice | null) => {
-        if (cancelled || !data) return;
-        setProgress(progressByTopicId(data.topics));
+        if (cancelled) return;
+        if (!data) {
+          setState((was) => ({ progress: was.progress, settled: true, subscriptionTier: was.subscriptionTier }));
+          return;
+        }
+        setState({
+          progress: toProgressData(data),
+          settled: true,
+          subscriptionTier: typeof data.subscriptionTier === 'number' ? data.subscriptionTier : null,
+        });
         const id = data.student && typeof data.student.id === 'string' ? data.student.id : studentId;
         if (!id) return;
         try {
@@ -81,10 +87,12 @@ export function useTopicProgress(): Record<string, TopicProgress> | null {
       .catch((err) => {
         // The list still works without numbers (or with the copy above).
         logError('[topics] progress', err);
+        if (cancelled) return;
+        setState((was) => ({ progress: was.progress, settled: true, subscriptionTier: was.subscriptionTier }));
       });
 
     return () => { cancelled = true; };
   }, []);
 
-  return progress;
+  return state;
 }
