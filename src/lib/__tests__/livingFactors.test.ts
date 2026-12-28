@@ -11,7 +11,7 @@ import { factorProblems } from '@/lib/living/factors/checks';
 import { factorsFromLesson, FACTOR_NODES } from '@/lib/living/factors/fromLesson';
 import { factorBoardAt } from '@/lib/living/factors/state';
 import { common, factorise, gcd, lcm, minus, smallestPrime } from '@/lib/living/factors/primes';
-import { factorLayout, rowWidth } from '@/lib/living/factors/layout';
+import { factorLayout, FIT_MAX, rowWidth } from '@/lib/living/factors/layout';
 import type { FactorScene } from '@/lib/living/factors/types';
 
 const clone = (s: FactorScene): FactorScene => JSON.parse(JSON.stringify(s)) as FactorScene;
@@ -243,6 +243,26 @@ describe('factor tree board on a phone (polish)', () => {
       if (lay.rows[scene.lines.length - 1] + 16 - (labels[0].y - 12) <= PHONE_VIEW) all++;
     }
     expect(all).toBeGreaterThanOrEqual(210);
+  });
+
+  it('keeps the circle labels in view at the end on phones from 360 to 480px wide', () => {
+    // The board is 224px tall on every phone; its width (the viewport less 70px) grows.
+    for (const viewport of [360, 390, 430, 480]) {
+      let all = 0;
+      for (const scene of scenes) {
+        const lay = factorLayout(scene);
+        const scale = Math.min(1.3, Math.max(0.6, Math.min((viewport - 70 - 8) / lay.width, 224 / lay.fit)));
+        const view = 224 / scale;
+        const { left, labels } = lay.venn;
+        const end = lay.rows[scene.lines.length - 1] + 16 - (labels[0].y - 12);
+        expect(left.cy + left.ry + 4 - (lay.rows[1] - 16), `${scene.id} at ${viewport}px`).toBeLessThanOrEqual(view);
+        if (end <= FIT_MAX) {
+          expect(end, `${scene.id} at ${viewport}px`).toBeLessThanOrEqual(view);
+          all++;
+        }
+      }
+      expect(all, `${viewport}px`).toBeGreaterThanOrEqual(210);
+    }
   });
 
   it('says why a prime comes out once per run of splits, then keeps it short', () => {

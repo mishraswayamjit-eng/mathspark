@@ -73,20 +73,23 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
   const state = useMemo(() => factorBoardAt(scene, cursor), [scene, cursor]);
   const nodes = useMemo(() => new Map(scene.nodes.map((n) => [n.id, n])), [scene]);
 
-  // ── Fit the board's width to the screen ──────────────────────────────────
+  // ── Fit the board to the screen: its width, and the height the Venn's end needs ──
+  // (a wide phone's board is wider but no taller, so going by width alone would cut the
+  // circle labels off while the answer and the checks are written).
   useLayoutEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
     const fit = () => {
       const w = stage.clientWidth;
+      const h = stage.clientHeight;
       setStageW(w);
-      setScale(Math.min(1.3, Math.max(0.6, (w - 8) / BOARD_W)));
+      setScale(Math.min(1.3, Math.max(0.6, Math.min((w - 8) / BOARD_W, h > 0 ? h / lay.fit : Infinity))));
     };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(stage);
     return () => ro.disconnect();
-  }, []);
+  }, [lay.fit]);
 
   // ── Moves ─────────────────────────────────────────────────────────────────
   useLayoutEffect(() => {
@@ -118,7 +121,7 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
     // are divided by the scale): the first view of this move that fits the stage, centred;
     // when none fits, the bottom of the last one (the newest row) stays in view.
     const stageH = stage.clientHeight / scale;
-    const target = Math.round(Math.max(Math.min(0, stageH - lay.height - 4), Math.min(0, cameraY(viewsOf(scene, lay, cursor), stageH))));
+    const target = Math.round(Math.max(Math.min(0, stageH - lay.height - 4), Math.min(0, cameraY(viewsOf(scene, lay, cursor), stageH, Object.values(lay.rows)))));
     const from = Number(cam.dataset.camY ?? target);
     cam.dataset.camY = String(target);
     gsap.set(cam, { y: from });
@@ -601,11 +604,22 @@ function viewsOf(scene: FactorScene, lay: FactorLayout, cursor: { line: number; 
 }
 
 /** The camera's offset for the first view that fits the stage (centred), else the last one's bottom. */
-function cameraY(views: View[], stageH: number): number {
+function cameraY(views: View[], stageH: number, rows: number[]): number {
   for (const v of views) {
     if ('focus' in v) return stageH * 0.48 - v.focus;
     const h = v.bottom - v.top;
-    if (h <= stageH) return -(v.top - (stageH - h) / 2);
+    if (h <= stageH) {
+      // Centred, but a written row is not cut in half at the top edge: hidden if the view
+      // still fits whole below it, else shown whole if the view's bottom stays in.
+      let top = v.top - (stageH - h) / 2;
+      for (const y of rows) {
+        const [a, b] = [y - 14, y + 14];
+        if (!(top > a + 1 && top < b - 1)) continue;
+        if (b <= v.top + 1 && v.bottom <= b + stageH) top = b;
+        else if (v.bottom <= a + stageH) top = a;
+      }
+      return -top;
+    }
   }
   const last = views[views.length - 1];
   return 'focus' in last ? stageH * 0.48 - last.focus : stageH - last.bottom;

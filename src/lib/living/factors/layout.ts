@@ -29,6 +29,12 @@ const NOTE_ROOM = 14;
 /** Room between two rows sharing a line, and how wide a line may be. */
 const ROW_GAP = 26;
 const LINE_MAX = BOARD_W - 12;
+/**
+ * The most board height the view promises to show at once: a phone's 224px board at the
+ * scale a 390px phone gives it. Taller ends (a long LCM line) keep the chips and the newest
+ * row in view instead of shrinking the board further.
+ */
+export const FIT_MAX = 258;
 
 export interface Pt {
   x: number;
@@ -65,6 +71,12 @@ export interface FactorLayout {
   chips: Record<string, Pt>;
   /** Where the camera looks for each line (its middle). */
   lineY: Record<number, number>;
+  /**
+   * How much height the board should show at once (up to FIT_MAX): both prime lines with
+   * the Venn, and the Venn's labels with every row under it. A wide phone's board grows
+   * wider but not taller, so the view scales the board down to fit this.
+   */
+  fit: number;
 }
 
 const VENN_RX = 100;
@@ -173,9 +185,15 @@ export function factorLayout(scene: FactorScene): FactorLayout {
     y = top + ROW_LOW;
   }
 
+  const last = scene.lines.length - 1;
+  const vennView = cy + VENN_RY + 4 - (rows[1] - 16);
+  const endView = (rows[last] ?? cy) + 16 - (labelY - 12);
+  const fit = Math.min(FIT_MAX, Math.max(vennView, endView));
+
   return {
     width: BOARD_W,
     height: y + 24,
+    fit,
     nodes,
     rows,
     rowX,
