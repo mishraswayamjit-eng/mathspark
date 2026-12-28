@@ -43,6 +43,13 @@ export function resetPasswordMessage(status: number): string {
   return TRY_AGAIN;
 }
 
+/** Using the one-time parent link (POST /api/auth/parent-link/complete). */
+export function parentLinkMessage(status: number): string {
+  if (status === 429) return TOO_MANY_TRIES;
+  if (status === 400) return 'This link has run out or was already used. Please ask for a new one.';
+  return TRY_AGAIN;
+}
+
 /** What is still to fix on a new password, or null when it is fine. Mirrors src/lib/passwordRules.ts. */
 export function newPasswordProblem(password: string, confirm: string): string | null {
   if (password.length < 8 || password.length > 128 || !/[a-zA-Z]/.test(password) || !/\d/.test(password)) {

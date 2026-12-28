@@ -5,6 +5,7 @@ import { validateBody, ValidationError } from '@/lib/validateBody';
 import { MS_PER_DAY } from '@/lib/timeConstants';
 import { logError } from '@/lib/logger';
 import bcrypt from 'bcryptjs';
+import { sendParentLink } from '@/lib/parentLink/invite';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -81,6 +82,13 @@ export async function POST(req: Request) {
         ...(cleanPracticeTime ? { preferredPracticeTime: cleanPracticeTime } : {}),
       },
     });
+
+    // Email the parent a one-time link to set up their parent account. It never
+    // throws: with email not set up, or any failure, sign-up still succeeds. The
+    // per-address limit stops sign-ups being used to fill someone's inbox.
+    if (checkRateLimit(`parent-link-email:${cleanEmail}`, 3, 60 * 60_000)) {
+      await sendParentLink(cleanEmail, 'students/sign-up');
+    }
 
     return NextResponse.json({
       id: student.id,

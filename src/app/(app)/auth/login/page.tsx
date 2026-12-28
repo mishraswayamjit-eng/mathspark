@@ -79,6 +79,9 @@ function LoginForm() {
             New here?{' '}
             <Link href="/auth/register" className={textLinkClass}>Create a parent account</Link>
           </p>
+          <p className="text-center text-label text-ink-muted">
+            <Link href="/auth/parent-link/request" className={textLinkClass}>My child already uses MathSpark</Link>
+          </p>
           <Card>
             <p className="text-label text-ink-muted text-center mb-3">Is your child signing in?</p>
             <Button variant="secondary" full href="/student/login">I&apos;m a student</Button>

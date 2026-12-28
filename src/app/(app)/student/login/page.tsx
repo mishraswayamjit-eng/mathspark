@@ -101,6 +101,9 @@ export default function StudentLoginPage() {
         Are you a parent?{' '}
         <Link href="/auth/login" className={textLinkClass}>Parent sign in</Link>
       </p>
+      <p className="text-center text-label text-ink-muted">
+        <Link href="/auth/parent-link/request" className={textLinkClass}>Get the parent link by email</Link>
+      </p>
     </>
   );
 
