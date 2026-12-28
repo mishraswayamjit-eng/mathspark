@@ -101,7 +101,7 @@ export default function VoiceSettingsButton({
         aria-label={triggerLabel}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={`w-12 h-12 flex-shrink-0 rounded-control border-2 text-xl flex items-center justify-center transition-colors ${triggerCls}`}
+        className={`w-12 h-12 flex-shrink-0 rounded-control border-2 text-title flex items-center justify-center transition-colors ${triggerCls}`}
       >
         <span aria-hidden="true">{voiceOff ? '🔇' : '🗣️'}</span>
       </button>
@@ -120,16 +120,16 @@ export default function VoiceSettingsButton({
           >
             <div className="flex items-start justify-between gap-3 mb-3">
               <div className="min-w-0">
-                <h2 id="voice-sheet-title" className="text-lg font-extrabold text-ink">
+                <h2 id="voice-sheet-title" className="text-title font-extrabold text-ink">
                   {knowsVoice ? <>Sparky&apos;s voice</> : <>Choose Sparky&apos;s voice</>}
                 </h2>
-                <p className="text-sm font-medium text-ink-muted">Tap Listen to hear each one, then pick your favourite.</p>
+                <p className="text-label font-medium text-ink-muted">Tap Listen to hear each one, then pick your favourite.</p>
               </div>
               <button
                 ref={closeRef}
                 type="button"
                 onClick={close}
-                className="flex-shrink-0 min-h-[48px] min-w-[72px] rounded-control border-2 border-ink bg-action px-4 text-sm font-extrabold text-white"
+                className="flex-shrink-0 min-h-[48px] min-w-[72px] rounded-control border-2 border-ink bg-action px-4 text-label font-extrabold text-white"
               >
                 Done
               </button>

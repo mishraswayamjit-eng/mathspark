@@ -272,7 +272,7 @@ export function QuadrilateralVisual({ spec }: { spec: Of<'quadrilateral'> }) {
       <Toggle options={[{ value: 'off', label: 'Sides and angles' }, { value: 'on', label: 'Show diagonals' }]} value={diagonals} onChange={setDiagonals} />
       <ul className="bg-soft rounded-control px-4 py-3 space-y-1">
         {q.facts.map((f) => (
-          <li key={f} className="text-[14px] font-bold text-ink flex gap-2"><span aria-hidden="true">•</span>{f}</li>
+          <li key={f} className="text-label font-bold text-ink flex gap-2"><span aria-hidden="true">•</span>{f}</li>
         ))}
       </ul>
       <Working>

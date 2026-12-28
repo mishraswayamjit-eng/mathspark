@@ -120,7 +120,7 @@ export default function FractionDiagram(props: Props) {
       {props.shape === 'circle' && <CirclePie {...props} />}
       {props.shape === 'triangle' && <TriangleFraction {...props} />}
       {props.label && (
-        <p className="text-center text-xs font-semibold text-gray-500 mt-1">{props.label}</p>
+        <p className="text-center text-caption font-semibold text-ink-muted mt-1">{props.label}</p>
       )}
     </div>
   );

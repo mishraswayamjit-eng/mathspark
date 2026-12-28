@@ -52,14 +52,14 @@ export function Stat({ label, value }: { label: string; value: ReactNode }) {
 /** The line of maths that the picture shows. */
 export function Working({ children }: { children: ReactNode }) {
   return (
-    <p className="bg-soft rounded-control px-4 py-3 text-[16px] leading-snug font-bold text-ink text-center" aria-live="polite">
+    <p className="bg-soft rounded-control px-4 py-3 text-body leading-snug font-bold text-ink text-center" aria-live="polite">
       {children}
     </p>
   );
 }
 
 const roundBtn =
-  'w-12 h-12 flex-shrink-0 rounded-control border-2 border-ink bg-white text-ink text-xl font-extrabold shadow-hard-sm disabled:opacity-40 active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs transition-[transform,box-shadow]';
+  'ui-btn w-12 px-0 flex-shrink-0 text-title';
 
 /** − value + control with 48px targets. */
 export function Stepper({ label, value, min, max, onChange }: {
@@ -115,7 +115,7 @@ export function Picker<T extends string>({ label, options, value, onChange }: {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="mt-1 w-full min-h-[48px] rounded-control border-2 border-line bg-white px-3 font-extrabold text-[15px] text-ink"
+        className="mt-1 w-full min-h-[48px] rounded-control border-2 border-line bg-white px-3 font-extrabold text-label text-ink"
       >
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
@@ -140,7 +140,7 @@ export function Toggle<T extends string>({ options, value, onChange }: {
           type="button"
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`flex-1 min-h-[48px] rounded-control border-2 font-extrabold text-[15px] transition-colors ${
+          className={`flex-1 min-h-[48px] rounded-control border-2 font-extrabold text-label transition-colors ${
             value === o.value ? 'bg-action border-ink text-white' : 'bg-white border-line text-ink hover:border-ink'
           }`}
         >

@@ -2,7 +2,7 @@
 
 import React, { useState, useCallback } from 'react';
 import type { TapToColorData } from '@/types';
-import DuoButton from '@/components/DuoButton';
+import Button from '@/components/ui/Button';
 
 interface Props {
   data: TapToColorData;
@@ -73,7 +73,7 @@ export default function TapToColorQuestion({ data, answered, onSubmit }: Props) 
     return (
       <div className="space-y-3">
         {data.label && (
-          <p className="text-sm font-bold text-ink-muted text-center">{data.label}</p>
+          <p className="text-label font-bold text-ink-muted text-center">{data.label}</p>
         )}
         <svg viewBox={`0 0 ${w} ${h}`} className="w-full max-w-[320px] mx-auto" role="img" aria-label="Tap to shade parts">
           {Array.from({ length: data.totalParts }, (_, i) => {
@@ -98,18 +98,17 @@ export default function TapToColorQuestion({ data, answered, onSubmit }: Props) 
             );
           })}
         </svg>
-        <p className="text-xs text-ink-muted text-center font-bold">
+        <p className="text-caption text-ink-muted text-center font-bold">
           {selected.size} / {data.correctCount} parts selected
         </p>
         {!answered && (
-          <DuoButton
-            variant="green"
-            fullWidth
+          <Button
+            full
             onClick={handleCheck}
             disabled={selected.size === 0}
           >
-            Check Answer
-          </DuoButton>
+            Check answer
+          </Button>
         )}
       </div>
     );
@@ -133,7 +132,7 @@ export default function TapToColorQuestion({ data, answered, onSubmit }: Props) 
   return (
     <div className="space-y-3">
       {data.label && (
-        <p className="text-sm font-bold text-ink-muted text-center">{data.label}</p>
+        <p className="text-label font-bold text-ink-muted text-center">{data.label}</p>
       )}
       <svg viewBox="0 0 160 160" className="w-40 h-40 mx-auto" role="img" aria-label="Tap to shade parts of circle">
         {Array.from({ length: data.totalParts }, (_, i) => (
@@ -150,18 +149,17 @@ export default function TapToColorQuestion({ data, answered, onSubmit }: Props) 
           />
         ))}
       </svg>
-      <p className="text-xs text-ink-muted text-center font-bold">
+      <p className="text-caption text-ink-muted text-center font-bold">
         {selected.size} / {data.correctCount} parts selected
       </p>
       {!answered && (
-        <DuoButton
-          variant="green"
-          fullWidth
+        <Button
+          full
           onClick={handleCheck}
           disabled={selected.size === 0}
         >
-          Check Answer
-        </DuoButton>
+          Check answer
+        </Button>
       )}
     </div>
   );

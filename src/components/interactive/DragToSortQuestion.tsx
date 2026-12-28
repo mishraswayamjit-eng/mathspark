@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useCallback } from 'react';
 import type { DragToSortData } from '@/types';
-import DuoButton from '@/components/DuoButton';
+import Button from '@/components/ui/Button';
 
 interface Props {
   data: DragToSortData;
@@ -82,7 +82,7 @@ export default function DragToSortQuestion({ data, answered, onSubmit }: Props) 
   return (
     <div className="space-y-3">
       {data.instruction && (
-        <p className="text-sm font-bold text-ink-muted text-center">{data.instruction}</p>
+        <p className="text-label font-bold text-ink-muted text-center">{data.instruction}</p>
       )}
 
       <div
@@ -95,7 +95,7 @@ export default function DragToSortQuestion({ data, answered, onSubmit }: Props) 
           return (
             <div
               key={itemIdx}
-              className={`flex items-center gap-2 rounded-control px-4 py-3 border-2 transition-colors ${getItemBg(pos)} ${
+              className={`flex items-center gap-2 rounded-control px-3 py-2 min-h-[64px] border-2 transition-colors ${getItemBg(pos)} ${
                 isDragging ? 'shadow-hard z-10 relative' : ''
               }`}
               style={{
@@ -105,35 +105,37 @@ export default function DragToSortQuestion({ data, answered, onSubmit }: Props) 
               onTouchStart={(e) => handleTouchStart(pos, e)}
             >
               {/* Position number */}
-              <span className="w-7 h-7 rounded-full bg-soft flex items-center justify-center text-xs font-extrabold text-ink flex-shrink-0">
+              <span className="w-7 h-7 rounded-full bg-soft flex items-center justify-center text-caption font-extrabold text-ink flex-shrink-0">
                 {pos + 1}
               </span>
 
               {/* Item text */}
-              <span className="flex-1 text-base font-bold text-ink">
+              <span className="flex-1 text-body font-bold text-ink">
                 {data.items[itemIdx]}
               </span>
 
               {/* Swap buttons (a11y fallback) */}
               {!answered && (
-                <div className="flex flex-col gap-0.5 flex-shrink-0">
+                <div className="flex gap-1 flex-shrink-0">
                   <button
                     onClick={() => swap(pos, pos - 1)}
                     disabled={pos === 0}
-                    className="w-7 h-7 rounded-lg bg-soft flex items-center justify-center text-ink-muted disabled:opacity-30 active:bg-line transition-colors min-h-0"
+                    type="button"
+                    className="ui-iconbtn flex-shrink-0 text-ink-muted hover:border-ink disabled:opacity-30 active:bg-soft transition-colors"
                     aria-label={`Move ${data.items[itemIdx]} up`}
                   >
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <svg width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                       <path d="M6 2L2 7h8L6 2z" fill="currentColor" />
                     </svg>
                   </button>
                   <button
                     onClick={() => swap(pos, pos + 1)}
                     disabled={pos === order.length - 1}
-                    className="w-7 h-7 rounded-lg bg-soft flex items-center justify-center text-ink-muted disabled:opacity-30 active:bg-line transition-colors min-h-0"
+                    type="button"
+                    className="ui-iconbtn flex-shrink-0 text-ink-muted hover:border-ink disabled:opacity-30 active:bg-soft transition-colors"
                     aria-label={`Move ${data.items[itemIdx]} down`}
                   >
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <svg width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                       <path d="M6 10L2 5h8L6 10z" fill="currentColor" />
                     </svg>
                   </button>
@@ -142,7 +144,7 @@ export default function DragToSortQuestion({ data, answered, onSubmit }: Props) 
 
               {/* Result indicator */}
               {result && (
-                <span className={`text-lg font-bold flex-shrink-0 ${result[pos] ? 'text-success' : 'text-retry'}`}>
+                <span className={`text-title font-bold flex-shrink-0 ${result[pos] ? 'text-success' : 'text-retry'}`}>
                   {result[pos] ? '✓' : '✗'}
                 </span>
               )}
@@ -154,7 +156,7 @@ export default function DragToSortQuestion({ data, answered, onSubmit }: Props) 
       {/* Show correct order on wrong answer */}
       {result && !result.every(Boolean) && (
         <div className="bg-success-soft border-2 border-success rounded-note px-3 py-2">
-          <p className="text-xs font-extrabold text-ink mb-1">Correct order:</p>
+          <p className="text-caption font-extrabold text-ink mb-1">Correct order:</p>
           <p className="text-label text-success">
             {data.correctOrder.map((idx) => data.items[idx]).join(' → ')}
           </p>
@@ -162,9 +164,9 @@ export default function DragToSortQuestion({ data, answered, onSubmit }: Props) 
       )}
 
       {!answered && (
-        <DuoButton variant="green" fullWidth onClick={handleCheck}>
-          Check Order
-        </DuoButton>
+        <Button full onClick={handleCheck}>
+          Check order
+        </Button>
       )}
     </div>
   );

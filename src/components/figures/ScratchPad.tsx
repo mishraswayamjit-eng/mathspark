@@ -258,7 +258,7 @@ export default function ScratchPad({ resetKey, coachFor, className }: ScratchPad
     coachReset();
   }
 
-  const tool = 'min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-[14px] flex items-center gap-2 hover:border-ink transition-colors disabled:opacity-40 disabled:hover:border-line';
+  const tool = 'min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-label flex items-center gap-2 hover:border-ink transition-colors disabled:opacity-40 disabled:hover:border-line';
 
   return (
     <div className={className ?? ''}>
@@ -278,14 +278,14 @@ export default function ScratchPad({ resetKey, coachFor, className }: ScratchPad
           aria-label="Pencil pad for rough working"
         />
         {strokeCount === 0 && (
-          <p className="absolute inset-0 flex items-center justify-center text-ink-muted text-[15px] font-bold pointer-events-none px-4 text-center">
+          <p className="absolute inset-0 flex items-center justify-center text-ink-muted text-label font-bold pointer-events-none px-4 text-center">
             Draw or work it out here
           </p>
         )}
         {coachActive && coach.thinking && (
           <p
             role="status"
-            className="absolute top-2 right-2 rounded-control border-2 border-line bg-soft px-3 py-1 text-[14px] font-bold text-ink-muted pointer-events-none"
+            className="absolute top-2 right-2 rounded-control border-2 border-line bg-soft px-3 py-1 text-label font-bold text-ink-muted pointer-events-none"
           >
             <span aria-hidden="true">👀 </span>Sparky is having a look
           </p>
@@ -294,7 +294,7 @@ export default function ScratchPad({ resetKey, coachFor, className }: ScratchPad
       {coachActive && coachRemark && (
         <p
           role="status"
-          className="mt-2 rounded-control border-2 border-line bg-hint px-4 py-3 text-[15px] leading-relaxed font-semibold text-ink"
+          className="mt-2 rounded-control border-2 border-line bg-hint px-4 py-3 text-label leading-relaxed font-semibold text-ink"
         >
           <span aria-hidden="true">💬 </span>{coachRemark.text}
         </p>
@@ -324,7 +324,7 @@ export default function ScratchPad({ resetKey, coachFor, className }: ScratchPad
             role="switch"
             aria-checked={coachOn}
             onClick={toggleCoach}
-            className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-bold text-[14px] flex items-center justify-between gap-2 hover:border-ink transition-colors"
+            className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-bold text-label flex items-center justify-between gap-2 hover:border-ink transition-colors"
           >
             <span>Sparky looks at my working</span>
             <span className={coachOn ? 'text-success font-extrabold' : 'text-ink-muted font-extrabold'}>
@@ -332,7 +332,7 @@ export default function ScratchPad({ resetKey, coachFor, className }: ScratchPad
             </span>
           </button>
           {coachOn && !alreadyTold && (
-            <p className="mt-2 text-[14px] leading-relaxed font-semibold text-ink-muted">
+            <p className="mt-2 text-label leading-relaxed font-semibold text-ink-muted">
               When you pause, a picture of what is written on this pad is sent to Sparky&apos;s AI helper, so Sparky can say what to try next. MathSpark does not keep the picture. You can turn this off with the switch above.
             </p>
           )}

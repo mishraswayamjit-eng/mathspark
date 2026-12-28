@@ -411,10 +411,10 @@ export function PlaceChartKind({ spec, className }: KindProps<PlaceChartFigure>)
           return (
             <div key={group.period} className="flex items-stretch min-w-0" style={{ flex: `${group.cells.length} 1 0%`, maxWidth: group.cells.length * 42 + (group.period === 'Decimals' ? 10 : 0) }}>
               {group.period === 'Decimals' && gi > 0 && (
-                <span className="self-end pb-1.5 w-[10px] flex-shrink-0 text-center font-display text-[22px] leading-none text-ink">.</span>
+                <span className="self-end pb-1.5 w-[10px] flex-shrink-0 text-center font-display text-heading leading-none text-ink">.</span>
               )}
               <div className="flex flex-col flex-1 min-w-0">
-                <span className="text-[10px] leading-4 font-extrabold text-ink-muted text-center whitespace-nowrap overflow-hidden">
+                <span className="text-caption leading-4 font-extrabold text-ink-muted text-center whitespace-nowrap overflow-hidden">
                   {group.cells.length === 1 ? group.brief : group.period}
                 </span>
                 <div className="flex">
@@ -425,8 +425,8 @@ export function PlaceChartKind({ spec, className }: KindProps<PlaceChartFigure>)
                         key={cell.index}
                         className={`flex-1 min-w-0 border-2 -ml-0.5 first:ml-0 flex flex-col items-center ${on ? 'bg-action border-ink text-white relative z-10' : `border-line text-ink ${shade ? 'bg-soft' : 'bg-white'}`}`}
                       >
-                        <span className="text-[10px] leading-4 font-extrabold pt-0.5">{cell.short}</span>
-                        <span className="font-display text-[20px] leading-7 pb-1">{cell.digit}</span>
+                        <span className="text-caption leading-4 font-extrabold pt-0.5">{cell.short}</span>
+                        <span className="font-display text-heading leading-7 pb-1">{cell.digit}</span>
                       </div>
                     );
                   })}

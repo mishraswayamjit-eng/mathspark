@@ -176,7 +176,7 @@ export function Frame({ label, note, className, children }: {
     <div role="img" aria-label={noteText ? `${label}. ${noteText}` : label} className={`w-full ${className === undefined ? '' : className}`}>
       {children}
       {noteText !== '' && (
-        <p className="mt-2 bg-soft rounded-control px-3 py-2 text-[14px] leading-snug font-bold text-ink text-center" aria-hidden="true">
+        <p className="mt-2 bg-soft rounded-control px-3 py-2 text-label leading-snug font-bold text-ink text-center" aria-hidden="true">
           {noteText}
         </p>
       )}

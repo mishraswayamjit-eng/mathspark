@@ -50,7 +50,7 @@ export function BalanceVisual({ spec }: { spec: Of<'balance'> }) {
   const solved = (s.lx === 1 && s.lu === 0 && s.rx === 0) || (s.rx === 1 && s.ru === 0 && s.lx === 0);
   const answer = s.lx === 1 ? s.ru : s.lu;
 
-  const btn = 'flex-1 min-h-[48px] rounded-control border-2 border-ink bg-white text-ink font-extrabold text-[14px] px-2 shadow-hard-sm disabled:opacity-40 disabled:shadow-none active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs transition-[transform,box-shadow]';
+  const btn = 'ui-btn flex-1 px-2 text-label';
 
   return (
     <div className="space-y-3">
@@ -225,7 +225,7 @@ export function AngleVisual({ spec }: { spec: Of<'angle'> }) {
         type="button"
         onClick={() => { setDeg(0); setSweeping(true); }}
         disabled={sweeping}
-        className="w-full min-h-[48px] rounded-control border-2 border-line bg-white text-ink font-extrabold text-[14px] hover:border-ink disabled:opacity-50 transition-colors"
+        className="w-full min-h-[48px] rounded-control border-2 border-line bg-white text-ink font-extrabold text-label hover:border-ink disabled:opacity-50 transition-colors"
       >
         <span aria-hidden="true">▶ </span>Watch it turn
       </button>

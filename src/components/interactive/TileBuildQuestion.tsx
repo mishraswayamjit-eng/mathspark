@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import type { TileBuildData } from '@/types';
-import DuoButton from '@/components/DuoButton';
+import Button from '@/components/ui/Button';
 import KatexRenderer from '@/components/KatexRenderer';
 import { isTileBuildCorrect } from '@/lib/interactiveGrading';
 
@@ -70,7 +70,7 @@ export default function TileBuildQuestion({ data, answered, onSubmit }: Props) {
 
   function blankCls(blankIdx: number): string {
     const base =
-      'inline-flex items-center justify-center min-w-[52px] min-h-[48px] px-3 rounded-control border-2 text-[17px] font-extrabold transition-colors';
+      'inline-flex items-center justify-center min-w-[52px] min-h-[48px] px-3 rounded-control border-2 text-body font-extrabold transition-colors';
     if (result) {
       return result[blankIdx]
         ? `${base} bg-success-soft border-success text-ink`
@@ -85,11 +85,11 @@ export default function TileBuildQuestion({ data, answered, onSubmit }: Props) {
   return (
     <div className="space-y-4">
       {data.instruction && (
-        <p className="text-sm font-bold text-ink-muted text-center">{data.instruction}</p>
+        <p className="text-label font-bold text-ink-muted text-center">{data.instruction}</p>
       )}
 
       {/* The line being built */}
-      <div className="ui-card flex flex-wrap items-center justify-center gap-2 text-[19px] font-bold text-ink">
+      <div className="ui-card flex flex-wrap items-center justify-center gap-2 text-question font-bold text-ink">
         {data.parts.map((part, i) => {
           if (part !== null) {
             return (
@@ -132,7 +132,7 @@ export default function TileBuildQuestion({ data, answered, onSubmit }: Props) {
                 onClick={() => placeTile(tileIdx)}
                 disabled={used}
                 aria-label={used ? `${tile}, already placed` : `Place ${tile}`}
-                className={`min-w-[52px] min-h-[48px] px-3 rounded-control border-2 text-[17px] font-extrabold transition-[transform,box-shadow,opacity] ${
+                className={`min-w-[52px] min-h-[48px] px-3 rounded-control border-2 text-body font-extrabold transition-[transform,box-shadow,opacity] ${
                   used
                     ? 'bg-soft border-line text-ink-muted opacity-40'
                     : 'bg-white border-ink text-ink shadow-hard-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs'
@@ -148,7 +148,7 @@ export default function TileBuildQuestion({ data, answered, onSubmit }: Props) {
       {/* Show the right build when it was not quite right */}
       {result && !result.every(Boolean) && (
         <div className="bg-success-soft border-2 border-success rounded-note px-3 py-2">
-          <p className="text-xs font-extrabold text-ink mb-1">Here is how it fits together:</p>
+          <p className="text-caption font-extrabold text-ink mb-1">Here is how it fits together:</p>
           <p className="text-label text-ink">
             {(() => {
               let b = 0;
@@ -168,9 +168,9 @@ export default function TileBuildQuestion({ data, answered, onSubmit }: Props) {
       )}
 
       {!locked && (
-        <DuoButton variant="green" fullWidth onClick={handleCheck} disabled={!allFull}>
+        <Button full onClick={handleCheck} disabled={!allFull}>
           Check
-        </DuoButton>
+        </Button>
       )}
     </div>
   );
