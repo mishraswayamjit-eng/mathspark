@@ -347,7 +347,7 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
               data-now=""
               aria-hidden="true"
               className="absolute rounded-full"
-              style={{ left: TRACK_X - 2, top: layout.clockY - 7, width: 4, height: CLOCK_H + 14, background: 'var(--color-action-dark)' }}
+              style={{ left: TRACK_X - 2, top: layout.clockY - 7, width: 4, height: CLOCK_H + 10, background: 'var(--color-action-dark)' }}
             />
             {layout.timeLabels.map((p) => (
               <Label key={p.slot} p={p} rowY={layout.timeRowY} levels={2} above={false} text={state.text.get(p.slot)} />

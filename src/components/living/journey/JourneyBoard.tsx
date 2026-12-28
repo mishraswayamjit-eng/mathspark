@@ -50,6 +50,24 @@ function slotBoxes(scene: JourneyScene, layout: JourneyLayout): Map<string, Box>
 }
 
 
+/**
+ * The room a speed label has inside its leg, clear of the token when the token stands at
+ * either end of the leg: the label moves over (or, failing that, shows the number only)
+ * so the dot never sits on it. Only where it is drawn changes, never what it says.
+ */
+function clearOfToken(sp: { x: number; w: number }, text: string, tokenAt: number): { x: number; w: number; text: string } {
+  const clear = TOKEN / 2 + 2;
+  const padL = Math.abs(tokenAt - sp.x) < 1 ? clear : 0;
+  const padR = Math.abs(tokenAt - (sp.x + sp.w)) < 1 ? clear : 0;
+  if (padL === 0 && padR === 0) return { x: sp.x, w: sp.w, text };
+  const inner = sp.w - padL - padR;
+  const textW = (t: string) => labelWidth(t) - 6;
+  if (textW(text) <= inner) return { x: sp.x + padL, w: inner, text };
+  const short = text.split(' ')[0];
+  if (short !== text && textW(short) <= inner) return { x: sp.x + padL, w: inner, text: short };
+  return { x: sp.x, w: sp.w, text };
+}
+
 /** One trip on a road, or two movers sharing one (PairBoard). */
 export default function JourneyBoard(props: LivingBoardProps<JourneyScene>) {
   return props.scene.pair ? <PairBoard {...props} /> : <TripBoard {...props} />;
@@ -61,6 +79,9 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
   const prevRef = useRef<JourneyBoardState | null>(null);
   const lastKeyRef = useRef<number | null>(null);
   const [scale, setScale] = useState(1);
+  const convRef = useRef<HTMLDivElement>(null);
+  /** The change-of-unit card shrinks to fit the board when its numbers are long. */
+  const [convScale, setConvScale] = useState(1);
 
   const layout = useMemo(() => journeyLayout(scene), [scene]);
   const ledger = useMemo(() => ledgerLines(scene), [scene]);
@@ -78,6 +99,14 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
     ro.observe(stage);
     return () => ro.disconnect();
   }, []);
+
+  const convText = scene.convert ? ['conv:from', 'conv:mid', `speed:${scene.legs[0]?.id}`].map((k) => state.text.get(k) ?? '').join('|') : '';
+  useLayoutEffect(() => {
+    const card = convRef.current;
+    if (!card) return;
+    const room = BOARD_W - 12;
+    setConvScale(card.offsetWidth > room ? room / card.offsetWidth : 1);
+  }, [convText]);
 
   // ── Moves ─────────────────────────────────────────────────────────────────
   useLayoutEffect(() => {
@@ -221,6 +250,8 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
   const avgText = state.text.get('avg');
   const timeName = scene.units.time;
   const excludedSlots = new Set(scene.legs.filter((l) => l.excluded).map((l) => `time:${l.id}`));
+  /** Where the token stands after this move: speed labels keep clear of it. */
+  const tokenAt = tokenX(layout, scene, state.driven);
 
   return (
     <div ref={stageRef} className="relative w-full overflow-hidden" style={{ height: layout.height * scale }}>
@@ -267,14 +298,15 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
                 const text = state.text.get(`speed:${l.id}`);
                 const fit = layout.speedFit.get(`speed:${l.id}`);
                 if (!sp || !text || fit === 'none') return null;
+                const room = clearOfToken(sp, fit === 'short' ? text.split(' ')[0] : text, tokenAt);
                 return (
                   <div
                     key={'s' + l.id}
                     data-label={`speed:${l.id}`}
                     className="absolute top-0 text-center text-[12px] font-extrabold whitespace-nowrap"
-                    style={{ left: sp.x - TRACK_X, width: sp.w, height: ROAD_H, lineHeight: `${ROAD_H}px`, color: text === '?' ? 'var(--color-ink-muted)' : INK[l.tone] }}
+                    style={{ left: room.x - TRACK_X, width: room.w, height: ROAD_H, lineHeight: `${ROAD_H}px`, color: text === '?' ? 'var(--color-ink-muted)' : INK[l.tone], transition: 'left 300ms, width 300ms' }}
                   >
-                    {fit === 'short' ? text.split(' ')[0] : text}
+                    {room.text}
                   </div>
                 );
               })}
@@ -315,8 +347,8 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
                 </div>
                 <div aria-hidden="true" className="absolute rounded-full bg-ink" style={{ left: TRACK_X + TRACK_W - 1, top: layout.roadY - 10, width: 3, height: ROAD_H + 16 }} />
                 <div
-                  className="absolute text-right text-[12px] font-extrabold leading-[15px] text-ink-muted"
-                  style={{ left: BOARD_W - PAST_W - 10, width: PAST_W, top: layout.distRowY }}
+                  className="absolute text-right text-[12px] font-extrabold leading-[15px] text-ink-muted whitespace-nowrap"
+                  style={{ left: TRACK_X + TRACK_W - 5 - PAST_W, width: PAST_W, top: layout.distRowY }}
                 >
                   {scene.train.past}
                 </div>
@@ -374,7 +406,7 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
                   key={'x' + l.id}
                   aria-hidden="true"
                   className="absolute rounded-full border-2 border-ink"
-                  style={{ left: sp.x - 4, top: -3, width: 8, height: CLOCK_H + 14, background: 'var(--color-line)' }}
+                  style={{ left: sp.x - 4, top: -3, width: 8, height: CLOCK_H + 10, background: 'var(--color-line)' }}
                 />
               );
             })}
@@ -383,7 +415,7 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
               data-now=""
               aria-hidden="true"
               className="absolute rounded-full"
-              style={{ left: TRACK_X - 2, top: -3, width: 4, height: CLOCK_H + 14, background: 'var(--color-action-dark)' }}
+              style={{ left: TRACK_X - 2, top: -3, width: 4, height: CLOCK_H + 10, background: 'var(--color-action-dark)' }}
             />
             <div className="absolute inset-0" style={{ top: -(layout.clockY - 4) }}>
               {layout.timeLabels.map((p, k) => (
@@ -413,8 +445,9 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
               )}
               {layout.convY !== null && scene.convert && (
                 <div
-                  className="absolute left-1/2 -translate-x-1/2 rounded-[12px] border-2 border-ink bg-card px-[12px] py-[4px] text-[14px] font-extrabold whitespace-nowrap"
-                  style={{ top: layout.convY, lineHeight: `${CONV_ROW}px` }}
+                  ref={convRef}
+                  className="absolute left-1/2 rounded-[12px] border-2 border-ink bg-card px-[12px] py-[2px] text-[14px] font-extrabold whitespace-nowrap"
+                  style={{ top: layout.convY, lineHeight: `${CONV_ROW}px`, transform: `translateX(-50%) scale(${convScale})`, transformOrigin: '50% 0%' }}
                 >
                   {(() => {
                     const leg = scene.legs[0];
