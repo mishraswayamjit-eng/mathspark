@@ -9,23 +9,23 @@ import StepByStep from '@/components/StepByStep';
 import AnimatedWalkthrough from '@/components/AnimatedWalkthrough';
 import Sparky from '@/components/Sparky';
 import Confetti from '@/components/Confetti';
-import DuoButton from '@/components/DuoButton';
+import Button from '@/components/ui/Button';
 import { useSounds } from '@/hooks/useSounds';
 import { useConceptSuggestions } from '@/hooks/useConceptSuggestions';
 import type { Question, AnswerKey } from '@/types';
 import { saveSessionData } from '@/lib/nudges';
 import { formatMinutes, isUnlimitedPlan } from '@/lib/usageLimits';
-import { isGradeAccessible, getTopicGrade } from '@/lib/gradeAccess';
-import { MONETIZATION_ENABLED, UNLIMITED_TIER } from '@/lib/monetization';
+import { MONETIZATION_ENABLED } from '@/lib/monetization';
 import {
-  LESSON_SIZE, HEARTS_MAX, XP_CORRECT, XP_REVIEW, AUTO_ADVANCE_MS,
+  LESSON_SIZE, XP_CORRECT, XP_REVIEW,
   SPEED_DRILL_MS, MAX_BONUS_PER_LESSON, MAX_BONUS_PER_ORIGIN,
   TOPIC_EMOJI,
-  type Phase, type TrialStatus, type BonusMode, type QuestionResult, type GradeUpCta,
+  type Phase, type TrialStatus, type BonusMode, type QuestionResult,
 } from '@/components/practice';
-import { HeartsBar, LessonProgressBar, XpFloat } from '@/components/practice';
-import { ReviewIntroScreen, NoHeartsScreen, LessonCompleteScreen, LessonIntro, CelebrationCascade, StreakCommitment } from '@/components/practice';
-import { CorrectPanel, WrongPanel } from '@/components/practice';
+import { LessonProgressBar, XpFloat } from '@/components/practice';
+import { ReviewIntroScreen, SessionEndScreen, NoQuestionsScreen, LoadTroubleScreen, LessonIntro } from '@/components/practice';
+import { RetryNudge, ResultPanel, HintNote, LESSON_LABEL } from '@/components/practice';
+import { retryAfterFirstAnswer, resultView, type RetryState } from '@/components/practice/helpLadder';
 import { logError } from '@/lib/logger';
 import { publishScreenContext, clearScreenContext, requestOpenSparky } from '@/lib/sparkyContext';
 import FigureView from '@/components/figures/FigureView';
@@ -40,8 +40,6 @@ import VoiceSettingsButton from '@/components/voice/VoiceSettingsButton';
 import type { LadderInfo } from '@/lib/practice/ladderTypes';
 import { ladderAfterAnswer } from '@/lib/practice/ladder';
 import { TOPIC_TREE } from '@/data/topicTree';
-import { buildPracticeUrl } from '@/lib/brain/practiceUrl';
-import { useStudent } from '@/components/shell/StudentProvider';
 
 /** How long an open question can sit untouched before the tutor says something, once. */
 const IDLE_SECONDS = 40;
@@ -68,21 +66,6 @@ function questionFetchFailure(why: string): Error {
 /** True when both ladders show the same place (step and count). */
 function sameLadderPlace(a: LadderInfo, b: LadderInfo): boolean {
   return a.current === b.current && a.got === b.got && a.needed === b.needed && a.complete === b.complete;
-}
-
-/**
- * The ids of the questions still missed: each id once, in the order first met,
- * kept only when the child's LATEST answer to it was a miss.
- */
-function stillMissedIds(all: QuestionResult[]): string[] {
-  const order: string[] = [];
-  const latest: Record<string, boolean> = Object.create(null);
-  for (let i = 0; i < all.length; i++) {
-    const id = all[i].questionId;
-    if (order.indexOf(id) === -1) order.push(id);
-    latest[id] = all[i].wasCorrect;
-  }
-  return order.filter((id) => !latest[id]);
 }
 
 /**
@@ -116,6 +99,20 @@ function optionText(q: Question, key: AnswerKey): string {
   return typeof text === 'string' ? text : '';
 }
 
+/**
+ * During the second go, the option chosen first is marked gently (a dashed
+ * outline, faded) and cannot be tapped again. The option list belongs to the
+ * shared QuestionCard, so the mark is put on from the outside: these classes
+ * go on a wrapper and reach the nth option button of the card's option grid.
+ * (Whole class names, spelled out, so Tailwind keeps them.)
+ */
+const FIRST_PICK_MARK: Record<AnswerKey, string> = {
+  A: '[&>div>.grid>button:nth-child(1)]:border-dashed [&>div>.grid>button:nth-child(1)]:border-retry [&>div>.grid>button:nth-child(1)]:bg-retry-soft [&>div>.grid>button:nth-child(1)]:opacity-60 [&>div>.grid>button:nth-child(1)]:pointer-events-none',
+  B: '[&>div>.grid>button:nth-child(2)]:border-dashed [&>div>.grid>button:nth-child(2)]:border-retry [&>div>.grid>button:nth-child(2)]:bg-retry-soft [&>div>.grid>button:nth-child(2)]:opacity-60 [&>div>.grid>button:nth-child(2)]:pointer-events-none',
+  C: '[&>div>.grid>button:nth-child(3)]:border-dashed [&>div>.grid>button:nth-child(3)]:border-retry [&>div>.grid>button:nth-child(3)]:bg-retry-soft [&>div>.grid>button:nth-child(3)]:opacity-60 [&>div>.grid>button:nth-child(3)]:pointer-events-none',
+  D: '[&>div>.grid>button:nth-child(4)]:border-dashed [&>div>.grid>button:nth-child(4)]:border-retry [&>div>.grid>button:nth-child(4)]:bg-retry-soft [&>div>.grid>button:nth-child(4)]:opacity-60 [&>div>.grid>button:nth-child(4)]:pointer-events-none',
+};
+
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function PracticePage() {
@@ -129,8 +126,6 @@ export default function PracticePage() {
   const conceptId     = searchParams.get('from') === 'concept' ? searchParams.get('conceptId') : null;
   const SAMPLE_LIMIT  = 5;
   const { playCorrect, playWrong, playStreak, muted, toggleMute } = useSounds();
-  // The signed-in child, as the app shell loaded it (the source of truth for the grade).
-  const { student: shellStudent } = useStudent();
 
   // The one topic being practised, when the link named one: the topic-tree node
   // the `subTopic` parameter points at. Every screen of the session names this
@@ -139,7 +134,6 @@ export default function PracticePage() {
   const focusNode = wantedKey
     ? TOPIC_TREE.filter((n) => n.dbTopicId === topicId && (n.subTopicKey ?? '').toLowerCase() === wantedKey)[0]
     : undefined;
-  const practiceHref = buildPracticeUrl(topicId, subTopicParam || null);
   // One topic of a keyed grade is served by the topic ladder, which sets the
   // difficulty itself: the "could you solve these?" question has no say there.
   const onLadderPath = focusNode !== undefined && /^grade\d+$/.test(topicId);
@@ -148,7 +142,7 @@ export default function PracticePage() {
   // ── Core state ─────────────────────────────────────────────────────────────
   const [studentId,   setStudentId]   = useState<string | null>(null);
   const [topicName,   setTopicName]   = useState('');
-  const [shareInfo,   setShareInfo]   = useState({ studentName: '', parentEmail: '', parentWhatsApp: '' });
+  const [studentName, setStudentName] = useState('');
   const [questions,   setQuestions]   = useState<Question[]>([]);
   const [phase,       setPhase]       = useState<Phase>('loading');
   // Where the child is on this topic's ladder: the latest one the server sent
@@ -170,8 +164,13 @@ export default function PracticePage() {
   const [hintLevel,   setHintLevel]   = useState(0);
   const [hintUsed,    setHintUsed]    = useState(false); // for this question
 
-  // Lives / XP / Streak
-  const [hearts,   setHearts]   = useState(HEARTS_MAX);
+  // The second go after a first miss (see components/practice/helpLadder.ts).
+  // It is for learning only: never sent to the server, no XP, no mastery.
+  const [retry,     setRetry]     = useState<RetryState>('none');
+  const [retryPick, setRetryPick] = useState<AnswerKey | null>(null);
+  const retryNudgeRef = useRef<HTMLDivElement | null>(null);
+
+  // XP / Streak
   const [xp,       setXp]       = useState(0);
   const [streak,   setStreak]   = useState(0);
   const [feedback, setFeedback] = useState('');
@@ -185,9 +184,7 @@ export default function PracticePage() {
 
   // Animations
   const [showXpFloat,      setShowXpFloat]      = useState(false);
-  const [showConfetti,     setShowConfetti]     = useState(false);
-  const [showMiniConfetti,     setShowMiniConfetti]     = useState(false);
-  const [showStreakCommitment, setShowStreakCommitment] = useState(false);
+  const [showMiniConfetti, setShowMiniConfetti] = useState(false);
 
   // Similar question (fetched on wrong answer for "Practice Similar" button)
   // similarQ removed — replaced by bonus question system
@@ -201,7 +198,6 @@ export default function PracticePage() {
   // Offline resilience
   const [isOnline, setIsOnline] = useState(true);
 
-  const advanceTimer    = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sessionSavedRef = useRef(false);
 
   // ── Adaptive fetching refs ──────────────────────────────────────────────────
@@ -230,7 +226,7 @@ export default function PracticePage() {
   // Fetch with 5s timeout + retry tracking
   const [fetchRetry, setFetchRetry] = useState(false);
   // The fetch that did not work was the first question of a restarted lesson
-  // ("Try again" after the hearts ran out): Retry starts that lesson again.
+  // ("Practise again"): Retry starts that lesson again.
   const retryRestartsRef = useRef(false);
   // The session could not be loaded at all (as opposed to: this topic has no questions).
   const [loadFailed, setLoadFailed] = useState(false);
@@ -245,7 +241,7 @@ export default function PracticePage() {
   const resultSheetRef = useRef<HTMLDivElement | null>(null);
   // Working space sheet (phones and tablets): hints and the pencil pad before answering
   const [showWork, setShowWork] = useState(false);
-  // "Explain it to me" sheet (phones and tablets, after answering; wide screens play the lesson in the side pane)
+  // The lesson sheet ("See it move"), opened from the result panel after answering
   const [showTeach, setShowTeach] = useState(false);
   const showTeachRef = useRef(false);
   showTeachRef.current = showTeach;
@@ -278,7 +274,7 @@ export default function PracticePage() {
   const tutorTurnRef      = useRef(0);
   const tutorNameRef      = useRef('');
   const tutorTopicRef     = useRef('');
-  tutorNameRef.current  = shareInfo.studentName;
+  tutorNameRef.current  = studentName;
   // The topic's name, not its id (the name falls back to the id when it is not found).
   tutorTopicRef.current = focusNode ? focusNode.name : topicName !== topicId ? topicName : '';
   const tutorFirstRef     = useRef(true);
@@ -722,7 +718,8 @@ export default function PracticePage() {
 
   // The working space sheet is for before answering: put it away for a new
   // question and as soon as this one is answered (a speed drill can time out under it).
-  const shownAnswered = bonusShown ? bonusMode === 'result' : phase === 'result';
+  // During the second go the main question is open again: its answer is not on screen yet.
+  const shownAnswered = bonusShown ? bonusMode === 'result' : phase === 'result' && retry !== 'open';
   useEffect(() => { setShowWork(false); }, [shownQuestionId, shownAnswered]);
 
   // Escape closes whichever sheet is open.
@@ -798,10 +795,10 @@ export default function PracticePage() {
     };
   }, [shownQuestionId, shownAnswered, lessonOpen, tutorReact]);
 
-  // The session ends (the lesson is finished, or the hearts have run out).
+  // The session ends (the lesson is finished).
   useEffect(() => {
     if (phase === 'answering' || phase === 'reviewing') sessionEndSaidRef.current = false;
-    if (phase !== 'complete' && phase !== 'no_hearts') return;
+    if (phase !== 'complete') return;
     if (sessionEndSaidRef.current) return;
     sessionEndSaidRef.current = true;
     const all = results.concat(reviewResults);
@@ -823,7 +820,15 @@ export default function PracticePage() {
     const el = resultSheetRef.current;
     if (!el || !window.matchMedia('(min-width: 1024px)').matches) return;
     el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }, [phase]);
+  }, [phase, retry]);
+
+  // The second go opens: bring the kind line and the hint into view, above the options.
+  useEffect(() => {
+    if (retry !== 'open') return;
+    const el = retryNudgeRef.current;
+    // To the top of the screen (under the header), so the options below it stay in view.
+    if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [retry]);
 
   // ── Boot ───────────────────────────────────────────────────────────────────
   // Fetch one adaptive question at a time. Questions are served by the adaptive
@@ -834,11 +839,7 @@ export default function PracticePage() {
     if (!sid) { router.replace('/start'); return; }
     setStudentId(sid);
     studentIdRef.current = sid;
-    setShareInfo({
-      studentName:    localStorage.getItem('mathspark_student_name')    ?? '',
-      parentEmail:    localStorage.getItem('mathspark_parent_email')    ?? '',
-      parentWhatsApp: localStorage.getItem('mathspark_parent_whatsapp') ?? '',
-    });
+    setStudentName(localStorage.getItem('mathspark_student_name') ?? '');
 
     // The `teach` link ("let me explain a question you missed") is used once. It
     // is taken out of the address straight away (no navigation, no reload), so a
@@ -951,9 +952,6 @@ export default function PracticePage() {
         setPhase('error');
       });
 
-    return () => {
-      if (advanceTimer.current) clearTimeout(advanceTimer.current);
-    };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topicId]);
 
@@ -961,7 +959,7 @@ export default function PracticePage() {
   // Questions are fetched one at a time from the adaptive engine.
   // We pre-fetch the next question as soon as the user answers, so the advance
   // is instant in the common case; a brief loading screen covers the rare miss.
-  const advance = useCallback((heartsNow: number) => {
+  const advance = useCallback(() => {
     // BUG 2 FIX: Prevent double-advance from two "Got it!" buttons, timer+tap, etc.
     if (isAdvancingRef.current) return;
     isAdvancingRef.current = true;
@@ -982,9 +980,10 @@ export default function PracticePage() {
       }
     }
 
-    if (advanceTimer.current) clearTimeout(advanceTimer.current);
     setSelected(null);
     setLastCorrect(false);
+    setRetry('none');
+    setRetryPick(null);
     setHintLevel(0);
     setHintUsed(false);
     setShowWalkthrough(false);
@@ -1000,24 +999,18 @@ export default function PracticePage() {
     if (isReviewing) {
       const nextRev = reviewIndex + 1;
       if (nextRev >= reviewQueueRef.current.length) {
-        setShowConfetti(true);
         setPhase('complete');
       } else {
         setReviewIndex(nextRev);
         setPhase('reviewing');
       }
     } else {
-      if (heartsNow <= 0) {
-        setPhase('no_hearts');
-        return;
-      }
       const nextIdx = qIndex + 1;
       if (nextIdx >= LESSON_SIZE) {
         // Lesson complete
         if (reviewQueueRef.current.length > 0) {
           setPhase('review_intro');
         } else {
-          setShowConfetti(true);
           setPhase('complete');
         }
       } else {
@@ -1041,7 +1034,6 @@ export default function PracticePage() {
               if (reviewQueueRef.current.length > 0) {
                 setPhase('review_intro');
               } else {
-                setShowConfetti(true);
                 setPhase('complete');
               }
               return;
@@ -1067,9 +1059,21 @@ export default function PracticePage() {
   // `timedOut` is set when a speed drill ran out of time and no option was really chosen.
   function handleAnswer(key: AnswerKey, correct: boolean, timedOut?: boolean) {
     if (!currentQuestion) return;
+    // The second go: handled apart, and never sent to the server.
+    if (phase === 'result') {
+      if (retry === 'open') handleRetryAnswer(key, correct);
+      return;
+    }
     setSelected(key);
     setLastCorrect(correct);
     setPhase('result');
+    // After a first miss the answer stays hidden and the child gets one more go.
+    setRetry(retryAfterFirstAnswer({
+      correct,
+      interactive: !!currentQuestion.interactionType,
+      timedOut: timedOut === true,
+    }));
+    setRetryPick(null);
 
     // Move the topic ladder on straight away, so the strip keeps up with the child.
     if (ladder && !isReviewing) {
@@ -1080,13 +1084,10 @@ export default function PracticePage() {
     }
 
     const newStreak   = correct ? streak + 1 : 0;
-    const heartLost   = !correct && !hintUsed;
-    const newHearts   = heartLost ? hearts - 1 : hearts;
 
     // The lesson's XP total is what the server credits (after the daily cap),
     // added when each answer's reply arrives: see submitAttempt below.
     setStreak(newStreak);
-    if (heartLost) setHearts(newHearts);
 
     // Feedback message
     const CORRECT_MSGS = ['Great job! ⭐', 'You got it! 🎯', 'Excellent! 🧠', 'Well done! 🌟', 'Awesome! 🎉'];
@@ -1095,7 +1096,7 @@ export default function PracticePage() {
       : "Not quite — let's think about this together! 💭";
     if (correct && newStreak === 3) msg = "You're on fire! 🔥";
     if (correct && newStreak === 5) msg = 'Unstoppable! ⚡';
-    if (correct && newStreak === 10) msg = 'Math wizard! 🧙';
+    if (correct && newStreak === 10) msg = 'Maths wizard! 🧙';
     setFeedback(msg);
 
     // Sounds + mini confetti
@@ -1198,18 +1199,32 @@ export default function PracticePage() {
     if (!isReviewing && qIndex + 1 < LESSON_SIZE) {
       prefetchAfter(saved);
     }
+    // No moving on by itself: the child presses "Next" when ready, so the
+    // lesson ("See it move") can be reached after a right answer too.
+  }
 
-    // Auto-advance for correct answers, on phones and tablets only. On wide screens
-    // the step-by-step pane is open beside the question, so the child moves on
-    // with Continue when they have finished reading it.
-    const wideScreen = typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
-    if (correct && !wideScreen) {
-      advanceTimer.current = setTimeout(() => advance(newHearts), AUTO_ADVANCE_MS);
+  // The second go after a first miss. For learning only: nothing is sent to
+  // /api/attempts, no XP is earned and mastery does not change. (The first
+  // answer has already been recorded.) Either way the answer is then shown.
+  function handleRetryAnswer(key: AnswerKey, correct: boolean) {
+    if (!currentQuestion || retry !== 'open') return;
+    // The option chosen first is not offered again.
+    if (key === selected) return;
+    setRetryPick(key);
+    setRetry(correct ? 'right' : 'missed');
+    if (correct) {
+      playCorrect();
+      setShowMiniConfetti(true);
     }
   }
 
+  // "Show me": the child would rather see the answer than try again.
+  function handleShowMe() {
+    if (retry === 'open') setRetry('skipped');
+  }
+
   function handleGotIt() {
-    advance(hearts);
+    advance();
   }
 
   // The topic has no more questions: the lesson ends here, with the review of
@@ -1218,7 +1233,6 @@ export default function PracticePage() {
     if (reviewQueueRef.current.length > 0) {
       setPhase('review_intro');
     } else {
-      setShowConfetti(true);
       setPhase('complete');
     }
   }
@@ -1257,7 +1271,7 @@ export default function PracticePage() {
 
   // "Explain it to me" taken before answering. The lesson shows the whole
   // solution, so it counts like "show me how": the hint is marked as used at
-  // the highest level (no heart is lost on a later miss). Nothing else changes
+  // the highest level. Nothing else changes
   // in what is sent to the server. The tutor says nothing: the lesson is about to talk.
   function tookLessonBeforeAnswer() {
     setHintLevel(3);
@@ -1269,15 +1283,6 @@ export default function PracticePage() {
     setBonusHintUsed(true);
   }
 
-  // Reading the steps or using the working space after a right answer: stay on
-  // this question until the child presses Continue.
-  function pauseAutoAdvance() {
-    if (advanceTimer.current) {
-      clearTimeout(advanceTimer.current);
-      advanceTimer.current = null;
-    }
-  }
-
   // ── Bonus "Repeat Similar" system ─────────────────────────────────────────
 
   function requestBonus(originQuestion: Question, wasOriginCorrect: boolean) {
@@ -1285,7 +1290,6 @@ export default function PracticePage() {
     if (originCount >= MAX_BONUS_PER_ORIGIN) return;
     if (bonusServedRef.current >= MAX_BONUS_PER_LESSON) return;
 
-    if (advanceTimer.current) clearTimeout(advanceTimer.current);
     bonusOriginRef.current       = originQuestion;
     bonusOriginCorrectRef.current = wasOriginCorrect;
     setBonusMode('searching');
@@ -1334,14 +1338,11 @@ export default function PracticePage() {
     if (!bonusQuestion) return;
     const correct   = key === bonusQuestion.correctAnswer;
     const newStreak = correct ? streak + 1 : 0;
-    const heartLost = !correct && !bonusHintUsed;
-    const newHearts = heartLost ? hearts - 1 : hearts;
 
     setBonusSelected(key);
     setBonusCorrect(correct);
     setBonusMode('result');
     setStreak(newStreak);
-    if (heartLost) setHearts(newHearts);
 
     const CORRECT_MSGS = ['Great job! ⭐', 'You got it! 🎯', 'Excellent! 🧠', 'Well done! 🌟', 'Awesome! 🎉'];
     let msg = correct
@@ -1396,7 +1397,7 @@ export default function PracticePage() {
     setBonusQuestion(null);
     setBonusSelected(null);
     bonusOriginRef.current = null;
-    advance(hearts);
+    advance();
   }
 
   function handleBonusOneMore() {
@@ -1413,11 +1414,12 @@ export default function PracticePage() {
   // ── Reset / retry ──────────────────────────────────────────────────────────
   function resetLesson() {
     setQIndex(0);
-    setHearts(HEARTS_MAX);
     setXp(0);
     setStreak(0);
     setSelected(null);
     setLastCorrect(false);
+    setRetry('none');
+    setRetryPick(null);
     setHintLevel(0);
     setHintUsed(false);
     setResults([]);
@@ -1426,7 +1428,6 @@ export default function PracticePage() {
     setReviewQueue([]);
     setReviewIndex(0);
     setInReview(false);
-    setShowConfetti(false);
     setShowWalkthrough(false);
     setWalkthroughClosed(false);
     setSparkyToast(false);
@@ -1451,7 +1452,8 @@ export default function PracticePage() {
     setFetchRetry(false);
     setPhase('loading');
     fetchOneAdaptive().then((q) => {
-      if (!q) { router.replace('/chapters'); return; }
+      // Nothing left to practise here: the friendly "no questions" screen, with a way out.
+      if (!q) { setLoadFailed(false); setPhase('error'); return; }
       setQuestions([q]);
       setPhase('answering');
       prefetchNext();
@@ -1467,36 +1469,10 @@ export default function PracticePage() {
   // ── Full-screen phases ─────────────────────────────────────────────────────
 
   if (phase === 'error') {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-screen px-6 gap-6 bg-paper pb-8">
-        <div className="animate-sparky-bounce">
-          <Sparky mood="thinking" size={120} />
-        </div>
-        {loadFailed ? (
-          <div className="text-center space-y-2">
-            <h2 className="text-heading text-ink">Your lesson didn&apos;t load</h2>
-            <p className="text-ink-muted font-semibold">
-              Check your internet, then let&apos;s try again.
-            </p>
-          </div>
-        ) : (
-          <div className="text-center space-y-2">
-            <h2 className="text-heading text-ink">📭 No questions available yet</h2>
-            <p className="text-ink-muted font-semibold">
-              This lesson doesn&apos;t have questions yet. Check back soon!
-            </p>
-          </div>
-        )}
-        {loadFailed && (
-          <DuoButton variant="blue" fullWidth onClick={() => window.location.reload()}>
-            Try again →
-          </DuoButton>
-        )}
-        <DuoButton variant="white" fullWidth onClick={() => router.push('/practice')}>
-          Back to Chapters →
-        </DuoButton>
-      </div>
-    );
+    // Either the lesson did not load, or this topic has nothing to practise yet.
+    return loadFailed
+      ? <LoadTroubleScreen onTryAgain={() => window.location.reload()} />
+      : <NoQuestionsScreen />;
   }
 
   if (phase === 'loading') {
@@ -1505,34 +1481,36 @@ export default function PracticePage() {
         {fetchRetry ? (
           <>
             <Sparky mood="encouraging" size={100} />
-            <p className="text-ink font-bold text-center">
-              The next question didn&apos;t load. Check your internet, then let&apos;s try again 🔄
+            <p className="text-body text-ink font-bold text-center">
+              The next question didn&apos;t load. Check your internet, then let&apos;s try again.
             </p>
-            <DuoButton variant="blue" onClick={() => {
-              setFetchRetry(false);
-              isAdvancingRef.current = false;
-              // The lesson was being started again: do that again, from the top.
-              if (retryRestartsRef.current) { resetLesson(); return; }
-              fetchOneAdaptive().then((q) => {
-                if (!q) { finishMainLesson(); return; }
-                setQuestions((prev) => [...prev, q]);
-                setQIndex((prev) => prev + 1);
-                setPhase('answering');
-              }).catch((err) => { logError('[practice] retry fetch adaptive', err); setFetchRetry(true); });
-            }}>
-              Retry →
-            </DuoButton>
-            {/* The tab bar is hidden during a session, so this screen needs its own way out. */}
-            <DuoButton variant="white" onClick={() => router.push('/practice')}>
-              Back to practice
-            </DuoButton>
+            <div className="w-full max-w-sm space-y-3">
+              <Button full onClick={() => {
+                setFetchRetry(false);
+                isAdvancingRef.current = false;
+                // The lesson was being started again: do that again, from the top.
+                if (retryRestartsRef.current) { resetLesson(); return; }
+                fetchOneAdaptive().then((q) => {
+                  if (!q) { finishMainLesson(); return; }
+                  setQuestions((prev) => [...prev, q]);
+                  setQIndex((prev) => prev + 1);
+                  setPhase('answering');
+                }).catch((err) => { logError('[practice] retry fetch adaptive', err); setFetchRetry(true); });
+              }}>
+                Try again
+              </Button>
+              {/* The tab bar is hidden during a session, so this screen needs its own way out. */}
+              <Button variant="secondary" full href="/practice">
+                Back to practice
+              </Button>
+            </div>
           </>
         ) : (
           <>
             <div className="animate-sparky-bounce">
               <Sparky mood="thinking" size={100} />
             </div>
-            <p className="text-ink-muted font-semibold">Loading your lesson…</p>
+            <p className="text-body text-ink-muted font-semibold">Loading your lesson…</p>
           </>
         )}
       </div>
@@ -1563,16 +1541,6 @@ export default function PracticePage() {
     );
   }
 
-  if (phase === 'no_hearts') {
-    return (
-      <NoHeartsScreen
-        results={results}
-        onRetry={resetLesson}
-        onHome={() => router.push('/practice')}
-      />
-    );
-  }
-
   if (phase === 'review_intro') {
     return (
       <ReviewIntroScreen
@@ -1583,96 +1551,15 @@ export default function PracticePage() {
   }
 
   if (phase === 'complete') {
-    if (showStreakCommitment) {
-      return (
-        <StreakCommitment
-          onDone={() => {
-            setShowStreakCommitment(false);
-            router.push(conceptId ? `/learn/concept-map?open=${conceptId}` : '/chapters');
-          }}
-        />
-      );
-    }
-
-    // Compute grade progression CTA
-    const allR         = [...results, ...reviewResults];
-    // The questions whose latest answer is still a miss, each once. There is
-    // something left to review only after a review round that left one behind.
-    const stillMissed       = stillMissedIds(allR);
-    const hasReviewMistakes = reviewResults.length > 0 && stillMissed.length > 0;
-    const correctCount = allR.filter((r) => r.wasCorrect).length;
-    const pctScore     = allR.length > 0 ? Math.round((correctCount / allR.length) * 100) : 100;
-    const topicGrade   = getTopicGrade(topicId);
-    // The child's grade: from the app shell (the server's word), then from the
-    // copy this device keeps, then Grade 4.
-    const storedGrade  = parseInt(
-      typeof window !== 'undefined' ? (localStorage.getItem('mathspark_student_grade') ?? '4') : '4',
-      10,
-    );
-    const studentGrade = shellStudent && shellStudent.grade >= 2 && shellStudent.grade <= 9
-      ? shellStudent.grade
-      : storedGrade;
-    const subTier = MONETIZATION_ENABLED
-      ? parseInt(
-          typeof window !== 'undefined' ? (localStorage.getItem('mathspark_subscription_tier') ?? '0') : '0',
-          10,
-        )
-      : UNLIMITED_TIER;
-
-    let gradeUpCta: GradeUpCta | undefined;
-    if (pctScore >= 80 && topicGrade < 9) {
-      const nextGrade = topicGrade + 1;
-      const access    = isGradeAccessible(nextGrade, studentGrade, subTier);
-      if (access.full) {
-        gradeUpCta = { grade: nextGrade, type: 'full', onPress: () => router.push(`/practice/grade${nextGrade}`) };
-      } else if (access.sample) {
-        gradeUpCta = { grade: nextGrade, type: 'sample', onPress: () => router.push(`/practice/grade${nextGrade}?sample=true`) };
-      } else {
-        gradeUpCta = { grade: nextGrade, type: 'locked', onPress: () => router.push('/pricing') };
-      }
-    }
-
+    // The one session-end screen: score, XP, best run, a kind line, what to do
+    // next, then "Practise again" or "Back to Home".
     return (
-      <CelebrationCascade
-        mainResults={results}
-        reviewResults={reviewResults}
+      <SessionEndScreen
+        results={results}
         totalXp={xp}
-        streak={streak}
-        hasReviewMistakes={hasReviewMistakes}
-        gradeUpCta={gradeUpCta}
-        topicId={topicId}
-        topicName={focusNode ? focusNode.name : topicName}
-        practiceHref={practiceHref}
-        onComplete={() => {
-          // Show streak commitment if not yet set
-          if (typeof window !== 'undefined' && !localStorage.getItem('mathspark_streakGoalSet')) {
-            setShowStreakCommitment(true);
-          } else {
-            router.push(conceptId ? `/learn/concept-map?open=${conceptId}` : '/chapters');
-          }
-        }}
+        topicName={focusNode ? focusNode.name : (topicName !== topicId ? topicName : undefined)}
         whatsNextSuggestions={whatsNextSuggestions}
-        shareData={studentId ? {
-          studentId,
-          studentName:    shareInfo.studentName,
-          topicName:      focusNode ? focusNode.name : topicName,
-          topicEmoji:     focusNode ? focusNode.emoji : (TOPIC_EMOJI[topicId] ?? '📚'),
-          parentEmail:    shareInfo.parentEmail,
-          parentWhatsApp: shareInfo.parentWhatsApp,
-        } : undefined}
-        onReviewMistakes={() => {
-          // Another review round, with only the questions still missed: each
-          // one once, and none that was put right in an earlier round. (The
-          // earlier review answers are kept, so "put right" stays known.)
-          const wrongQs = stillMissed
-            .map((id) => questions.find((q) => q.id === id) ?? reviewQueue.find((q) => q.id === id))
-            .filter(Boolean) as Question[];
-          reviewQueueRef.current = wrongQs;
-          setReviewQueue(wrongQs);
-          setReviewIndex(0);
-          setShowConfetti(false);
-          setPhase('review_intro');
-        }}
+        onPractiseAgain={resetLesson}
       />
     );
   }
@@ -1685,33 +1572,33 @@ export default function PracticePage() {
           <Sparky mood="encouraging" size={120} />
         </div>
         <div className="text-center space-y-3">
-          <h2 className="text-heading text-ink">
-            Daily practice limit reached! ⏰
+          <h2 className="font-display text-heading text-ink">
+            That&apos;s all for today! <span aria-hidden="true">⏰</span>
           </h2>
-          <p className="text-ink-muted font-semibold leading-relaxed">
-            You&apos;ve practiced for{' '}
+          <p className="text-body text-ink-muted font-semibold leading-relaxed">
+            You&apos;ve practised for{' '}
             <span className="font-extrabold text-ink">{formatMinutes(usageInfo.used)}</span>
             {!isUnlimitedPlan(tierLimit) && tierLimit > 0 && (
               <> out of <span className="font-extrabold text-ink">{formatMinutes(tierLimit)}</span></>
             )}{' '}
-            today. Come back tomorrow — every day you practice, you get stronger! 💪
+            today. Come back tomorrow: every day you practise, you get stronger! <span aria-hidden="true">💪</span>
           </p>
           {!isUnlimitedPlan(tierLimit) && (
             <div className="bg-hint border-2 border-hint-ink/30 rounded-card px-4 py-3 text-left">
               <p className="text-caption text-hint-ink mb-1">Want more practice time?</p>
-              <p className="text-sm font-semibold text-hint-ink">Upgrade your plan to unlock longer daily sessions and unlimited practice.</p>
+              <p className="text-label font-semibold text-hint-ink">A bigger plan gives you longer practice every day.</p>
             </div>
           )}
         </div>
         <div className="w-full max-w-sm space-y-3">
           {!isUnlimitedPlan(tierLimit) && (
-            <DuoButton variant="blue" fullWidth onClick={() => router.push('/pricing')}>
-              Upgrade Plan 🚀
-            </DuoButton>
+            <Button full href="/pricing">
+              See the plans
+            </Button>
           )}
-          <DuoButton variant="white" fullWidth onClick={() => router.push('/practice')}>
-            Back to chapters
-          </DuoButton>
+          <Button variant="secondary" full href="/home">
+            Back to Home
+          </Button>
         </div>
       </div>
     );
@@ -1726,33 +1613,35 @@ export default function PracticePage() {
           <Sparky mood="encouraging" size={120} />
         </div>
         <div className="text-center space-y-3">
-          <h2 className="text-heading text-ink">
-            {wasExhaustedAtBoot ? 'Come back tomorrow! ⏰' : 'Amazing start! 🎉'}
+          <h2 className="font-display text-heading text-ink">
+            {wasExhaustedAtBoot ? 'Come back tomorrow!' : 'Amazing start!'}{' '}
+            <span aria-hidden="true">{wasExhaustedAtBoot ? '⏰' : '🎉'}</span>
           </h2>
-          <p className="text-ink-muted font-semibold leading-relaxed">
+          <p className="text-body text-ink-muted font-semibold leading-relaxed">
             {wasExhaustedAtBoot
-              ? "You've used your free daily question. Subscribe to practice anytime!"
-              : `You've answered ${totalUsed} questions — your free trial is complete! Subscribe to keep your streak going.`
+              ? "You've had today's free question. There is a new one for you tomorrow."
+              : `You've answered ${totalUsed} questions, and that is all of your free trial. You still get one free question every day.`
             }
           </p>
           <div className="bg-hint border-2 border-hint-ink/30 rounded-card px-4 py-3 text-left">
-            <p className="text-caption text-hint-ink mb-2">Unlock with a subscription:</p>
-            <ul className="space-y-1.5 text-sm font-semibold text-hint-ink">
-              {['Unlimited daily practice', 'Hints + step-by-step solutions', 'Progress tracking & badges', 'Full IPM mock tests'].map((item) => (
+            <p className="text-caption text-hint-ink mb-2">With a plan you get:</p>
+            <ul className="space-y-1.5 text-label font-semibold text-hint-ink">
+              {['Practice any time, every day', 'Hints and step-by-step solutions', 'Progress and badges', 'Full IPM mock tests'].map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <span className="text-success">✅</span> {item}
+                  <span className="text-success" aria-hidden="true">✅</span> {item}
                 </li>
               ))}
             </ul>
           </div>
         </div>
         <div className="w-full max-w-sm space-y-3">
-          <DuoButton variant="blue" fullWidth onClick={() => router.push('/pricing')}>
-            Upgrade Now 🚀
-          </DuoButton>
-          <DuoButton variant="white" fullWidth onClick={() => router.push('/practice')}>
-            {wasExhaustedAtBoot ? 'Back to chapters' : 'Come back tomorrow for 1 free question'}
-          </DuoButton>
+          <Button full href="/pricing">
+            See the plans
+          </Button>
+          {/* This button only leaves the screen, so it says so; the line above says when to come back. */}
+          <Button variant="secondary" full href="/home">
+            Back to Home
+          </Button>
         </div>
       </div>
     );
@@ -1777,6 +1666,17 @@ export default function PracticePage() {
       bonusServedRef.current < MAX_BONUS_PER_LESSON
     : false;
 
+  // The help ladder for the main question (components/practice/helpLadder.ts).
+  // `retryOpen`: a first miss, the answer still hidden, one more go on offer.
+  // `revealed`: the answer is on screen, with the result panel.
+  const retryOpen = phase === 'result' && retry === 'open';
+  const revealed  = phase === 'result' && retry !== 'open';
+  const view = resultView(lastCorrect, retry, {
+    lesson: teachAvailable,
+    steps: hasSolutionSteps(currentQuestion),
+  });
+  const hasPictureSteps = !!(currentQuestion.visual && currentQuestion.visual.steps && currentQuestion.visual.steps.length > 0);
+
   // The second pane: the figure or working space, then the steps once answered.
   const mainFigure  = currentQuestion.visual && currentQuestion.visual.figure ? currentQuestion.visual.figure : null;
   const bonusFigure = bonusQuestion && bonusQuestion.visual && bonusQuestion.visual.figure ? bonusQuestion.visual.figure : null;
@@ -1793,7 +1693,7 @@ export default function PracticePage() {
         <Sparky mood={tutor.speaking ? 'happy' : 'thinking'} size={28} />
       </div>
       <p
-        className="flex-1 min-w-0 text-[15px] font-bold text-ink-muted leading-5 line-clamp-2 [overflow-wrap:anywhere]"
+        className="flex-1 min-w-0 text-label font-bold text-ink-muted leading-5 line-clamp-2 [overflow-wrap:anywhere]"
         aria-live="polite"
       >
         {tutorCaption}
@@ -1816,7 +1716,7 @@ export default function PracticePage() {
 
   // A run of right answers, shown small in the progress strip.
   const streakMark = streak >= 3 && !isReviewing ? (
-    <span className="flex-shrink-0 whitespace-nowrap text-[13px] font-extrabold text-ink">
+    <span className="flex-shrink-0 whitespace-nowrap text-caption font-extrabold text-ink">
       <span aria-hidden="true">🔥</span> {streak}<span className="sr-only"> right in a row</span>
     </span>
   ) : null;
@@ -1827,7 +1727,7 @@ export default function PracticePage() {
   const progressStrip = (
     <div className="bg-white border-b-2 border-line px-4 h-11 flex items-center gap-3 flex-shrink-0">
       {isReviewing ? (
-        <p className="flex-1 min-w-0 truncate text-sm font-extrabold text-ink">
+        <p className="flex-1 min-w-0 truncate text-label font-extrabold text-ink">
           <span aria-hidden="true">🔁</span> Review question {reviewIndex + 1} of {reviewQueue.length}
         </p>
       ) : ladder ? (
@@ -1837,7 +1737,7 @@ export default function PracticePage() {
         </>
       ) : (
         <>
-          <p className="flex-shrink-0 whitespace-nowrap text-sm font-extrabold text-ink">
+          <p className="flex-shrink-0 whitespace-nowrap text-label font-extrabold text-ink">
             {isSpeedMode && <span aria-hidden="true">⚡ </span>}
             Question {qIndex + 1} of {LESSON_SIZE}
           </p>
@@ -1859,27 +1759,24 @@ export default function PracticePage() {
     // the progress bar and the panels all share its edges.
     // No entry animation here: a page-level container must never start invisible.
     <div className="flex flex-col bg-paper min-h-screen lg:-mx-56 xl:-mx-80">
-      {/* Confetti (full — lesson complete) */}
-      {showConfetti && <Confetti onDone={() => setShowConfetti(false)} />}
       {/* Mini confetti — per correct answer */}
       {showMiniConfetti && <Confetti variant="mini" onDone={() => setShowMiniConfetti(false)} />}
 
       {/* XP Float */}
       {showXpFloat && <XpFloat amount={isReviewing ? XP_REVIEW : XP_CORRECT} />}
 
-      {/* ── Dark header: one row, 56px. Back, the topic, hearts, the one voice button ── */}
+      {/* ── Dark header: one row, 56px. Back, the topic, the one voice button ── */}
       <div className="bg-ink px-4 h-14 flex items-center gap-2 sticky top-0 z-30 flex-shrink-0">
         <button
           onClick={() => router.push('/practice')}
           className="text-white/70 hover:text-white font-bold text-xl min-h-[48px] min-w-[48px] flex items-center justify-center flex-shrink-0"
-          aria-label="Back"
+          aria-label="Back to practice"
         >
           ←
         </button>
         <div className="flex-1 min-w-0">
           <p className="text-white font-display font-semibold text-lg leading-tight truncate" title={barTitle}>{barTitle}</p>
         </div>
-        <HeartsBar hearts={hearts} compact />
         {voiceButton}
       </div>
 
@@ -1890,7 +1787,7 @@ export default function PracticePage() {
 
       {/* ── Offline banner ── */}
       {!isOnline && (
-        <div className="bg-hint border-b-2 border-hint-ink/30 px-4 py-2 text-xs font-bold text-hint-ink text-center">
+        <div className="bg-hint border-b-2 border-hint-ink/30 px-4 py-2 text-caption font-bold text-hint-ink text-center">
           📶 You&apos;re offline. Your answers are kept safe and sent when you&apos;re back online. New questions need the internet.
         </div>
       )}
@@ -1914,14 +1811,14 @@ export default function PracticePage() {
         const questionsLeft = Math.max(0, 10 - lifetimeNow);
         if (trialStatus.lifetimeQuestions >= 10) {
           return (
-            <div className="bg-soft border-b-2 border-line px-4 py-2 text-xs font-bold text-ink text-center flex items-center justify-center gap-2">
+            <div className="bg-soft border-b-2 border-line px-4 py-2 text-caption font-bold text-ink text-center flex items-center justify-center gap-2">
               🎁 Your free daily question — <button onClick={() => router.push('/pricing')} className="underline">Upgrade for unlimited</button>
             </div>
           );
         }
         if (questionsLeft <= 3 && questionsLeft > 0) {
           return (
-            <div className="bg-hint border-b-2 border-hint-ink/30 px-4 py-2 text-xs font-bold text-hint-ink text-center flex items-center justify-center gap-2">
+            <div className="bg-hint border-b-2 border-hint-ink/30 px-4 py-2 text-caption font-bold text-hint-ink text-center flex items-center justify-center gap-2">
               ⚡ {questionsLeft} free question{questionsLeft > 1 ? 's' : ''} left — <button onClick={() => router.push('/pricing')} className="underline">Upgrade to continue</button>
             </div>
           );
@@ -1940,7 +1837,7 @@ export default function PracticePage() {
           answering, phones keep room for the result sheet. ── */}
       <div
         className={`flex-1 overflow-y-auto px-4 pt-2 space-y-3 lg:flex-none lg:overflow-visible lg:px-0 lg:pt-0 lg:pb-0 ${
-          phase === 'result' ? 'pb-[72vh]' : 'pb-6'
+          revealed ? 'pb-[72vh]' : 'pb-6'
         }`}
       >
         {tutorRow}
@@ -1949,10 +1846,10 @@ export default function PracticePage() {
             The explained question stays below for a child who would rather answer it. */}
         {linked === 'after' && phase === 'answering' && (
           <div className="bg-hint border-2 border-ink rounded-card px-4 py-3 space-y-3" role="group" aria-label="Your turn">
-            <p className="text-[16px] font-extrabold text-ink leading-snug">
+            <p className="text-body font-extrabold text-ink leading-snug">
               <span aria-hidden="true">🌟</span> Now it&apos;s your turn!
             </p>
-            <p className="text-[15px] font-semibold text-ink leading-relaxed">
+            <p className="text-label font-semibold text-ink leading-relaxed">
               Try a question just like the one Sparky explained, or have a go at this one below.
             </p>
             <button
@@ -1964,10 +1861,10 @@ export default function PracticePage() {
               Try one like it <span aria-hidden="true">→</span>
             </button>
             <div className="flex flex-col sm:flex-row gap-2">
-              <button type="button" onClick={() => setLinked('lesson')} className="ui-btn flex-1 text-sm">
+              <button type="button" onClick={() => setLinked('lesson')} className="ui-btn flex-1 text-label">
                 <span aria-hidden="true">🎓</span> Watch it again
               </button>
-              <button type="button" onClick={handleGotIt} className="ui-btn flex-1 text-sm">
+              <button type="button" onClick={handleGotIt} className="ui-btn flex-1 text-label">
                 Next question <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -1978,118 +1875,108 @@ export default function PracticePage() {
             when the header already names that topic.
             On phones and tablets the question's figure sits between the question and the
             options; wide screens show it in the side pane. */}
-        <QuestionCard
-          question={currentQuestion}
-          answered={phase === 'result'}
-          selected={selected}
-          hideTopicChip={focusTitle !== ''}
-          onAnswer={handleAnswer}
-          onInteractiveAnswer={(answer) => { interactiveAnswerRef.current = answer; }}
-          figureSlot={mainFigure ? (
-            <div className="lg:hidden bg-white border-2 border-line rounded-card p-3">
-              <FigureView spec={mainFigure} />
-            </div>
-          ) : undefined}
-        />
+        {/* During the second go the option chosen first is marked gently and the
+            others stay open; the answer is not shown until that go is over. */}
+        <div className={retryOpen && selected ? FIRST_PICK_MARK[selected] : undefined}>
+          <QuestionCard
+            question={currentQuestion}
+            answered={revealed}
+            selected={retryPick ?? selected}
+            hideTopicChip={focusTitle !== ''}
+            onAnswer={handleAnswer}
+            onInteractiveAnswer={(answer) => { interactiveAnswerRef.current = answer; }}
+            figureSlot={mainFigure || retryOpen ? (
+              <>
+                {mainFigure && (
+                  <div className="lg:hidden bg-white border-2 border-line rounded-card p-3">
+                    <FigureView spec={mainFigure} />
+                  </div>
+                )}
+                {/* First miss: a kind line, the first hint, and one more go. No answer yet. */}
+                {retryOpen && (
+                  <div ref={retryNudgeRef} className="scroll-mt-20">
+                    <RetryNudge
+                      question={currentQuestion}
+                      line={view.line}
+                      firstPick={selected}
+                      onShowMe={handleShowMe}
+                    />
+                  </div>
+                )}
+              </>
+            ) : undefined}
+          />
+        </div>
 
-        {/* Hints and the pencil pad before answering (phones and tablets; wide screens have the side pane) */}
-        {phase !== 'result' && (
-          <button
-            type="button"
-            onClick={() => setShowWork(true)}
-            className="lg:hidden ui-btn w-full text-sm"
-          >
-            <span aria-hidden="true">✏️</span> Working space
-          </button>
+        {/* A hint before answering, in plain sight (phones and tablets; wide screens
+            have it in the side pane). Only the first, strategy hint: the later ones
+            work the question through, so they wait until after an answer. */}
+        {phase !== 'result' && currentQuestion.hint1 && (
+          hintLevel > 0 ? (
+            <div className="lg:hidden">
+              <HintNote text={currentQuestion.hint1} />
+            </div>
+          ) : (
+            <div className="lg:hidden">
+              <Button variant="secondary" full onClick={() => openHint(1)}>
+                <span aria-hidden="true">💡</span> Need a hint?
+              </Button>
+            </div>
+          )
         )}
-        {/* The floating Sparky button is hidden during a session: the chat is reached from here. */}
-        {phase !== 'result' && (
-          <button
-            type="button"
-            onClick={() => requestOpenSparky()}
-            className="lg:hidden w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink-muted font-extrabold text-sm hover:border-ink hover:text-ink transition-colors"
-          >
-            <span aria-hidden="true">💬</span> Ask Sparky
-          </button>
+        {/* The pencil pad, and the chat (the floating Sparky button is hidden during a session). */}
+        {!revealed && (
+          <div className="lg:hidden grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setShowWork(true)}
+              className="min-h-[48px] px-3 rounded-control border-2 border-line bg-white text-ink-muted font-extrabold text-label hover:border-ink hover:text-ink transition-colors"
+            >
+              <span aria-hidden="true">✏️</span> Working space
+            </button>
+            <button
+              type="button"
+              onClick={() => requestOpenSparky()}
+              className="min-h-[48px] px-3 rounded-control border-2 border-line bg-white text-ink-muted font-extrabold text-label hover:border-ink hover:text-ink transition-colors"
+            >
+              <span aria-hidden="true">💬</span> Ask Sparky
+            </button>
+          </div>
         )}
       </div>
 
       {/* ── Result panel: a sheet that slides up on phones and tablets; in the page under the options on wide screens ── */}
-      {phase === 'result' && (
+      {revealed && (
         <div
           ref={resultSheetRef}
-          // Any touch inside the result (reading "Why?", opening a hint) means
-          // the child is busy here: stay on this question until Continue.
-          onPointerDown={pauseAutoAdvance}
           className={`fixed bottom-0 left-0 right-0 max-w-lg mx-auto z-[60] max-h-[72vh] animate-slide-up overflow-y-auto rounded-t-card border-2 border-b-0 border-ink lg:static lg:z-auto lg:max-w-none lg:mx-0 lg:max-h-none lg:overflow-visible lg:rounded-card lg:border-b-2 lg:scroll-mb-6 ${
-            lastCorrect
-              ? 'bg-success-soft'
-              : 'bg-retry-soft'
+            view.tone === 'good' ? 'bg-success-soft' : 'bg-retry-soft'
           }`}
         >
-          {/* Phones and tablets: the steps open in a sheet. Wide screens have them in the side pane. */}
-          {/* "Explain it to me" sits beside it when this question has a lesson. */}
-          {(teachAvailable || hasSolutionSteps(currentQuestion)) && (
-            <div className="lg:hidden px-4 pt-4 flex gap-2">
-              {teachAvailable && (
-                <button
-                  type="button"
-                  onClick={() => { pauseAutoAdvance(); setShowTeach(true); }}
-                  className="ui-btn ui-btn-primary flex-1 text-sm"
-                >
-                  <span aria-hidden="true">🎓</span> Explain it to me
-                </button>
-              )}
-              {hasSolutionSteps(currentQuestion) && (
-                <button
-                  type="button"
-                  onClick={() => { pauseAutoAdvance(); setShowSteps(true); }}
-                  className="ui-btn flex-1 text-sm"
-                >
-                  <span aria-hidden="true">📖</span> See the steps
-                </button>
-              )}
-            </div>
-          )}
-          {lastCorrect ? (
-            <CorrectPanel
-              feedback={feedback}
-              streak={streak}
-              xpEarned={isReviewing ? XP_REVIEW : XP_CORRECT}
-              question={currentQuestion}
-              onContinue={() => {
-                if (advanceTimer.current) clearTimeout(advanceTimer.current);
-                advance(hearts);
-              }}
-              onWatchSolution={() => {
-                if (advanceTimer.current) clearTimeout(advanceTimer.current);
-                setShowWalkthrough(true);
-              }}
-              onTrySimilar={() => {
-                if (advanceTimer.current) clearTimeout(advanceTimer.current);
-                requestBonus(currentQuestion, true);
-              }}
-              canTrySimilar={bonusMode === 'off'}
-            />
-          ) : (
-            <WrongPanel
-              question={currentQuestion}
-              selected={selected}
-              onGotIt={handleGotIt}
-              hintLevel={hintLevel}
-              onHintLevelUp={openHint}
-              onWatchSolution={() => setShowWalkthrough(true)}
-              onTrySimilar={() => requestBonus(currentQuestion, false)}
-              canTrySimilar={bonusMode === 'off'}
-              showCoach={showCoach}
-            />
-          )}
+          <ResultPanel
+            view={view}
+            question={currentQuestion}
+            firstPick={selected}
+            praise={feedback}
+            streak={streak}
+            xpEarned={isReviewing ? XP_REVIEW : XP_CORRECT}
+            onNext={handleGotIt}
+            onLesson={() => setShowTeach(true)}
+            onPictureSteps={hasPictureSteps ? () => setShowSteps(true) : undefined}
+            onWatchSolution={() => setShowWalkthrough(true)}
+            onTrySimilar={() => requestBonus(currentQuestion, lastCorrect)}
+            canTrySimilar={bonusMode === 'off'}
+            onAskSparky={() => requestOpenSparky()}
+            hintLevel={hintLevel}
+            onHintLevelUp={openHint}
+            showCoach={showCoach}
+          />
         </div>
       )}
       </div>
 
       {/* ── Working pane (wide screens) ──
-          `active` goes false while a bonus question or the walkthrough covers it, so a lesson here stops.
+          `active` goes false while a bonus question, the walkthrough or the lesson sheet covers it, so a lesson here stops.
           While the question is open the pane is part of the page and scrolls with
           it (no scrollbar of its own). Once answered, the page grows a long
           result panel on the left, so the pane (now the solution) stays in view
@@ -2100,28 +1987,26 @@ export default function PracticePage() {
           When it sticks, it sits 16px under the 56px header. */}
       <aside
         className={`hidden lg:block lg:mt-[52px] bg-white border-2 border-line rounded-card p-4 ${
-          phase === 'result' ? 'lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-88px)] lg:overflow-y-auto' : ''
+          revealed ? 'lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-88px)] lg:overflow-y-auto' : ''
         }`}
-        onPointerDown={pauseAutoAdvance}
-        onKeyDown={pauseAutoAdvance}
       >
         <WorkPane
           key={currentQuestion.id}
           question={currentQuestion}
-          stage={phase === 'result' ? 'answered' : 'answering'}
+          stage={revealed ? 'answered' : 'answering'}
           mode="practice"
           hintLevel={hintLevel}
           onHintLevelUp={openHint}
           onLessonBeforeAnswer={tookLessonBeforeAnswer}
           onLessonChange={onPaneLesson}
-          active={bonusMode === 'off' && !showWalkthrough}
+          active={bonusMode === 'off' && !showWalkthrough && !showTeach}
         />
         {/* The floating Sparky button is hidden during a session, so wide screens
             reach the chat from here. (Phones have the bubble over the result sheet.) */}
         <button
           type="button"
           onClick={() => requestOpenSparky()}
-          className="mt-4 w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink-muted font-extrabold text-[15px] hover:border-ink hover:text-ink transition-colors"
+          className="mt-4 w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink-muted font-extrabold text-label hover:border-ink hover:text-ink transition-colors"
         >
           <span aria-hidden="true">💬</span> Ask Sparky
         </button>
@@ -2141,29 +2026,6 @@ export default function PracticePage() {
         />
       )}
 
-      {/* ── Sparky chat bubble (floating RHS, visible during result phase) ── */}
-      {phase === 'result' && (
-        <div
-          className="lg:hidden fixed right-3 z-[65] animate-slide-up"
-          style={{ bottom: 'calc(72vh + 12px)', animationDelay: '1.2s', animationFillMode: 'backwards' }}
-        >
-          <button
-            onClick={() => { pauseAutoAdvance(); requestOpenSparky(); }}
-            className="flex flex-col items-end gap-1"
-            aria-label="Ask Sparky"
-          >
-            <div className="bg-white rounded-control px-3 py-2 border-2 border-ink shadow-hard-sm max-w-[130px]">
-              <p className="text-xs font-bold text-ink text-center leading-snug">
-                {lastCorrect ? 'Keep it up! 🎉' : 'Need help? 💬'}
-              </p>
-            </div>
-            <div className={`rounded-full p-1.5 border-2 border-ink ${lastCorrect ? 'bg-success' : 'bg-action'}`}>
-              <Sparky mood={lastCorrect ? 'celebrating' : 'encouraging'} size={32} />
-            </div>
-          </button>
-        </div>
-      )}
-
       {/* ── Bonus "Repeat Similar" overlay ─────────────────────────────────── */}
       {bonusMode !== 'off' && (
         // Phones and tablets: a full-height column whose question area scrolls.
@@ -2178,14 +2040,13 @@ export default function PracticePage() {
             <div className="px-4 h-14 flex items-center gap-2 lg:w-full lg:max-w-[60rem] xl:max-w-[72rem] lg:mx-auto">
               <button
                 onClick={handleBonusGotIt}
-                className="text-white/70 hover:text-white font-bold text-sm whitespace-nowrap min-h-[48px] min-w-[48px] flex items-center gap-1 flex-shrink-0"
+                className="text-white/70 hover:text-white font-bold text-label whitespace-nowrap min-h-[48px] min-w-[48px] flex items-center gap-1 flex-shrink-0"
               >
                 ← Back
               </button>
               <div className="flex-1 min-w-0">
                 <p className="text-white font-display font-semibold text-lg leading-tight truncate" title={barTitle}>{barTitle}</p>
               </div>
-              <HeartsBar hearts={hearts} compact />
               {voiceButton}
             </div>
           </div>
@@ -2195,7 +2056,7 @@ export default function PracticePage() {
           {(bonusMode === 'answering' || bonusMode === 'result') && bonusQuestion && (
             <div className="bg-hint border-b-2 border-line flex-shrink-0">
               <div className="px-4 h-11 flex items-center lg:w-full lg:max-w-[60rem] xl:max-w-[72rem] lg:mx-auto">
-                <p className="flex-1 min-w-0 truncate text-[13px] font-extrabold text-hint-ink">
+                <p className="flex-1 min-w-0 truncate text-caption font-extrabold text-hint-ink">
                   <span aria-hidden="true">⭐ </span>Bonus question — same idea, new numbers
                 </p>
               </div>
@@ -2217,11 +2078,11 @@ export default function PracticePage() {
             <div className="flex-1 flex flex-col items-center justify-center gap-4 px-6">
               <Sparky mood="encouraging" size={80} />
               <p className="text-ink font-bold text-center text-lg leading-snug">
-                You&apos;ve practiced all similar questions!<br />Let&apos;s keep going 💪
+                You&apos;ve practised all the ones like it!<br />Let&apos;s keep going 💪
               </p>
-              <DuoButton variant="green" onClick={handleBonusGotIt}>
-                Next Question →
-              </DuoButton>
+              <Button variant="good" onClick={handleBonusGotIt}>
+                Next question <span aria-hidden="true">→</span>
+              </Button>
             </div>
           )}
 
@@ -2252,12 +2113,25 @@ export default function PracticePage() {
                   ) : undefined}
                 />
 
-                {/* Hints and the pencil pad before answering (phones and tablets) */}
+                {/* A hint in plain sight, then the pencil pad, before answering (phones and tablets) */}
+                {bonusMode === 'answering' && bonusQuestion.hint1 && (
+                  bonusHintLevel > 0 ? (
+                    <div className="lg:hidden">
+                      <HintNote text={bonusQuestion.hint1} />
+                    </div>
+                  ) : (
+                    <div className="lg:hidden">
+                      <Button variant="secondary" full onClick={() => openBonusHint(1)}>
+                        <span aria-hidden="true">💡</span> Need a hint?
+                      </Button>
+                    </div>
+                  )
+                )}
                 {bonusMode === 'answering' && (
                   <button
                     type="button"
                     onClick={() => setShowWork(true)}
-                    className="lg:hidden ui-btn w-full text-sm"
+                    className="lg:hidden w-full min-h-[48px] px-3 rounded-control border-2 border-line bg-white text-ink-muted font-extrabold text-label hover:border-ink hover:text-ink transition-colors"
                   >
                     <span aria-hidden="true">✏️</span> Working space
                   </button>
@@ -2269,7 +2143,7 @@ export default function PracticePage() {
                     {bonusMisconText && (
                       <div className="bg-soft border-2 border-line rounded-card px-4 py-3">
                         <p className="text-caption text-ink-muted mb-1">💡 Common mistake</p>
-                        <p className="text-sm text-ink font-semibold leading-snug">{bonusMisconText}</p>
+                        <p className="text-label text-ink font-semibold leading-snug">{bonusMisconText}</p>
                       </div>
                     )}
                     <HintSystem
@@ -2300,7 +2174,7 @@ export default function PracticePage() {
                       {bonusFeedback}
                     </p>
                     {bonusCorrect && (
-                      <p className="text-ink text-xs font-bold">
+                      <p className="text-ink text-caption font-bold">
                         ✅ {bonusQuestion.correctAnswer}: {bonusCorrectText}
                       </p>
                     )}
@@ -2308,16 +2182,16 @@ export default function PracticePage() {
                       <button
                         type="button"
                         onClick={() => setShowTeach(true)}
-                        className="lg:hidden w-full min-h-[48px] bg-action border-2 border-ink shadow-hard-sm text-white font-extrabold text-sm rounded-control flex items-center justify-center gap-2"
+                        className="lg:hidden w-full min-h-[48px] bg-action border-2 border-ink shadow-hard-sm text-white font-extrabold text-label rounded-control flex items-center justify-center gap-2"
                       >
-                        <span aria-hidden="true">🎓</span> Explain it to me
+                        <span aria-hidden="true">✨</span> {LESSON_LABEL}
                       </button>
                     )}
                     {hasSolutionSteps(bonusQuestion) && (
                       <button
                         type="button"
                         onClick={() => setShowSteps(true)}
-                        className="lg:hidden w-full min-h-[48px] bg-white border-2 border-ink shadow-hard-sm text-ink font-extrabold text-sm rounded-control flex items-center justify-center gap-2"
+                        className="lg:hidden w-full min-h-[48px] bg-white border-2 border-ink shadow-hard-sm text-ink font-extrabold text-label rounded-control flex items-center justify-center gap-2"
                       >
                         <span aria-hidden="true">📖</span> See the steps
                       </button>
@@ -2325,20 +2199,20 @@ export default function PracticePage() {
                     {!bonusCorrect && canOneMore && (
                       <button
                         onClick={handleBonusOneMore}
-                        className="w-full min-h-[48px] bg-white border-2 border-ink shadow-hard-sm text-ink font-extrabold text-sm rounded-control flex items-center justify-center gap-2"
+                        className="w-full min-h-[48px] bg-white border-2 border-ink shadow-hard-sm text-ink font-extrabold text-label rounded-control flex items-center justify-center gap-2"
                       >
-                        🔄 One More?
+                        <span aria-hidden="true">🔄</span> One more?
                       </button>
                     )}
                     <button
                       onClick={handleBonusGotIt}
-                      className={`w-full min-h-[48px] rounded-control border-2 border-ink shadow-hard-sm font-extrabold text-sm flex items-center justify-center gap-2 ${
+                      className={`w-full min-h-[48px] rounded-control border-2 border-ink shadow-hard-sm font-extrabold text-label flex items-center justify-center gap-2 ${
                         bonusCorrect
                           ? 'bg-success text-white'
                           : 'bg-action text-white'
                       }`}
                     >
-                      Back to Lesson →
+                      Back to the lesson <span aria-hidden="true">→</span>
                     </button>
                   </div>
                 </div>
@@ -2434,18 +2308,19 @@ export default function PracticePage() {
         </div>
       )}
 
-      {/* ── "Explain it to me" sheet (phones and tablets, after answering) ──
-          Full height, built like the steps sheet. The lesson only exists while the
-          sheet is open, so closing it stops the voice. */}
+      {/* ── The lesson sheet ("See it move", after answering; every screen size) ──
+          Opened from the result panel. Full height on phones, a centred box on
+          wide screens. The lesson only exists while the sheet is open, so closing
+          it stops the voice. */}
       {showTeach && shownQuestion && shownAnswered && (
         <div
-          className="lg:hidden fixed inset-0 z-[95] flex flex-col justify-end"
+          className="fixed inset-0 z-[95] flex flex-col justify-end lg:justify-center"
           role="dialog"
           aria-modal="true"
-          aria-label="Explain it to me"
+          aria-label={LESSON_LABEL}
         >
           <div className="absolute inset-0 bg-ink/60" onClick={() => setShowTeach(false)} aria-hidden="true" />
-          <div className="relative w-full max-w-lg mx-auto h-[94vh] overflow-y-auto bg-white rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up">
+          <div className="relative w-full max-w-lg mx-auto h-[94vh] overflow-y-auto bg-white rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up lg:max-w-2xl lg:h-auto lg:max-h-[92vh] lg:rounded-card lg:border-b-2">
             <TeachPlayer
               key={shownQuestion.id}
               questionId={shownQuestion.id}

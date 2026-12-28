@@ -3,10 +3,8 @@ import type { AnswerKey } from '@/types';
 // ── Constants ─────────────────────────────────────────────────────────────────
 
 export const LESSON_SIZE    = 10;
-export const HEARTS_MAX     = 5;
 export const XP_CORRECT     = 20;
 export const XP_REVIEW      = 10;
-export const AUTO_ADVANCE_MS = 2000;
 export const SPEED_DRILL_MS  = 90_000; // 90 seconds per question
 export const MAX_BONUS_PER_LESSON = 5;
 export const MAX_BONUS_PER_ORIGIN = 2;
@@ -18,7 +16,6 @@ export type Phase =
   | 'intro'
   | 'answering'
   | 'result'
-  | 'no_hearts'
   | 'review_intro'
   | 'reviewing'
   | 'complete'
