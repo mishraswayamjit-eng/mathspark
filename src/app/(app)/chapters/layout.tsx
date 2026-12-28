@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Chapters',
-  description: 'Browse math chapters and topics organized by grade.',
+  title: 'Pick a topic',
+  description: 'Pick a maths topic to practise.',
 };
 
 export default function ChaptersLayout({ children }: { children: React.ReactNode }) {

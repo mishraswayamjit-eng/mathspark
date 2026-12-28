@@ -1,33 +1,37 @@
-import Link from 'next/link';
 import { getTopicsForGrade, type TopicNode } from '@/data/topicTree';
-import { getTopicColor } from '@/data/topicColors';
+import ListRow, { StatusPill } from '@/components/ui/ListRow';
+import SectionTitle from '@/components/ui/SectionTitle';
+import EmptyState from '@/components/ui/EmptyState';
+import {
+  bandTone,
+  pickNextTopic,
+  standingFor,
+  standingLine,
+  type TopicProgressData,
+} from '@/components/topics/topicStanding';
 
 // ── The one topic list ───────────────────────────────────────────────────────
 // Learn and Practise → By topic both render this, from the topic tree, so the
 // two tabs can never show different topics. Every row opens that topic's page
-// (/topic/<nodeId>), which holds the lesson, practice, drill and the rest.
+// (/topic/<nodeId>), which holds what to watch and what to do for the topic.
 //
-// A row is the same height with or without progress numbers, so nothing moves
-// when they arrive late.
+// Each row says where the child is: a band ("Getting there"), a meter, and how
+// many answers so far. The one topic to do next is the emphasised row. A row is
+// the same height before and after the numbers arrive, so nothing moves.
+
+export type { TopicProgress } from '@/components/topics/topicStanding';
 
 /** Which tab the list is shown on. The topic page uses it for its back arrow. */
 export type TopicListOrigin = 'learn' | 'practice';
 
-/** Progress on one database topic, as /api/dashboard reports it. */
-export interface TopicProgress {
-  mastery: string;
-  attempted: number;
-  correct: number;
-}
-
 /** True for a topic that is extra practice, not part of the exam syllabus. */
 export function isExtraTopic(node: TopicNode): boolean {
-  return (node as unknown as { extra?: boolean }).extra === true;
+  return node.extra === true;
 }
 
 /**
  * The topics a child sees for a grade, in tree order. The whole-grade
- * past-paper pool (`…_ipm`) is not a topic: By topic shows it as its own card.
+ * past-paper pool (`…_ipm`) is not a topic: tests have their own screen.
  */
 export function getListedTopics(grade: number): TopicNode[] {
   return getTopicsForGrade(grade).filter((n) => n.id.slice(-4) !== '_ipm');
@@ -45,82 +49,51 @@ interface TopicListProps {
   grade: number;
   from: TopicListOrigin;
   /**
-   * Progress by database topic id, or null when it is not known (yet). Topics
-   * of a keyed grade share one database topic, so no numbers are shown for them.
+   * The child's progress (see useTopicProgress), or null when it is not known
+   * yet or belongs to another grade: the rows then show no band.
    */
-  progress?: Record<string, TopicProgress> | null;
+  progress?: TopicProgressData | null;
   /** Carry "sample" access through to the topic page's practice link. */
   sample?: boolean;
-}
-
-function percentRight(p: TopicProgress): number {
-  return p.attempted > 0 ? Math.round((p.correct / p.attempted) * 100) : 0;
 }
 
 function TopicRow({
   node,
   href,
   progress,
-  suggested,
+  next,
 }: {
   node: TopicNode;
   href: string;
-  progress: Record<string, TopicProgress> | null;
-  suggested: boolean;
+  progress: TopicProgressData | null;
+  next: 'going' | 'start' | null;
 }) {
-  // Sub-topics of a whole-grade pool share one progress record: its numbers
-  // describe the grade, not this topic, so they are not shown.
-  const sharesProgress = Boolean(node.subTopicKey);
-  const own: TopicProgress | null =
-    !sharesProgress && progress
-      ? (Object.prototype.hasOwnProperty.call(progress, node.dbTopicId) ? progress[node.dbTopicId] : null)
-      : null;
-  const mastered = own !== null && own.mastery === 'Mastered';
-  const pct = own ? percentRight(own) : 0;
-  const color = getTopicColor(node.name);
+  const standing = standingFor(node, progress);
 
-  let status = 'Tap to open';
-  if (!sharesProgress && progress) {
-    if (own && own.mastery === 'Mastered') status = `Mastered · ${pct}% right`;
-    else if (own && own.mastery === 'Practicing') status = `${own.correct} solved · ${pct}% right`;
-    else status = 'Not started yet';
-  }
+  // The band sits in the help line, not at the end of the row: beside a long
+  // topic name on a phone it would squeeze the name onto three lines.
+  const sub = standing ? (
+    <span className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
+      <StatusPill label={standing.band.label} tone={bandTone(standing.band.id)} />
+      <span>
+        {next ? <span className="text-action font-extrabold">{next === 'going' ? 'Keep going · ' : 'Start here · '}</span> : null}
+        {standingLine(standing)}
+      </span>
+    </span>
+  ) : (
+    // Holds the line's height until the numbers arrive.
+    <span className="block mt-1 min-h-[26px]" aria-hidden="true">&nbsp;</span>
+  );
 
   return (
-    <Link
+    <ListRow
       href={href}
-      className={`w-full bg-white rounded-card border-2 border-l-[10px] p-3 flex items-center gap-3 min-h-[76px] transition-transform active:scale-[0.98] ${
-        suggested ? 'border-ink shadow-hard-sm' : 'border-line hover:border-ink'
-      }`}
-      style={{ borderLeftColor: color }}
-    >
-      {/* Emoji tile, tinted with the topic colour */}
-      <span
-        className="w-11 h-11 rounded-tile flex items-center justify-center text-xl leading-none shrink-0 select-none"
-        style={{ backgroundColor: `${color}33` }}
-        aria-hidden="true"
-      >
-        {node.emoji}
-      </span>
-
-      <span className="flex-1 min-w-0">
-        <span className="block font-display text-title text-ink">{node.name}</span>
-        <span className="block text-[13px] font-bold text-ink-muted mt-0.5">
-          {suggested && <span className="text-action font-extrabold">Start here · </span>}
-          {status}
-        </span>
-        {!sharesProgress && (
-          <span className="block ui-meter h-2.5 mt-2">
-            <span
-              className={`block h-full rounded-full ${mastered ? 'bg-success' : 'bg-action'}`}
-              style={{ width: `${own && own.attempted > 0 ? Math.max(4, pct) : 0}%` }}
-            />
-          </span>
-        )}
-      </span>
-
-      <span className="text-2xl leading-none text-ink-muted shrink-0" aria-hidden="true">›</span>
-    </Link>
+      emoji={node.emoji}
+      title={node.name}
+      sub={sub}
+      progress={standing ? standing.pct : 0}
+      pop={next !== null}
+    />
   );
 }
 
@@ -135,25 +108,16 @@ export default function TopicList({ grade, from, progress, sample }: TopicListPr
 
   if (nodes.length === 0) {
     return (
-      <p className="text-center text-label text-ink-muted py-10">
-        No topics here yet for Grade {grade}. More are on the way!
-      </p>
+      <EmptyState
+        title={`No topics here yet for Grade ${grade}`}
+        line="More are on the way!"
+      />
     );
   }
 
-  // Every topic is open. Once progress is known, the first exam topic that is
-  // not mastered yet is suggested as the place to start.
-  // Not where the topics share one progress record (a keyed grade): that record
-  // describes the whole grade, so it cannot say which topic to start with, and
-  // the pin would sit on the first topic whatever the child had practised.
-  let suggestedId: string | null = null;
-  if (known) {
-    for (let i = 0; i < exam.length; i++) {
-      if (exam[i].subTopicKey) continue;
-      const p = Object.prototype.hasOwnProperty.call(known, exam[i].dbTopicId) ? known[exam[i].dbTopicId] : null;
-      if (!p || p.mastery !== 'Mastered') { suggestedId = exam[i].id; break; }
-    }
-  }
+  // Every topic is open. The one to do next comes from the exam topics only
+  // (extra practice is never "next"); see pickNextTopic for the rule.
+  const next = pickNextTopic(exam, known);
 
   const groups: { title: string; nodes: TopicNode[] }[] = [];
   if (exam.length > 0) groups.push({ title: 'Exam topics', nodes: exam });
@@ -163,15 +127,15 @@ export default function TopicList({ grade, from, progress, sample }: TopicListPr
     <div className="space-y-6">
       {groups.map((group) => (
         <section key={group.title}>
-          <h2 className="text-heading text-ink mb-3">{group.title}</h2>
-          <ul className="space-y-3">
+          <SectionTitle>{group.title}</SectionTitle>
+          <ul className="space-y-3 mt-3">
             {group.nodes.map((node) => (
               <li key={node.id}>
                 <TopicRow
                   node={node}
                   href={topicPageHref(node.id, from, sample)}
                   progress={known}
-                  suggested={node.id === suggestedId}
+                  next={next && next.node.id === node.id ? next.kind : null}
                 />
               </li>
             ))}

@@ -1,0 +1,82 @@
+import type { Metadata } from 'next';
+import { TOPIC_TREE } from '@/data/topicTree';
+import { practiceUrlForNodeId } from '@/lib/brain/practiceUrl';
+import PageHeader from '@/components/ui/PageHeader';
+import EmptyState from '@/components/ui/EmptyState';
+import { livingMathsOn } from '@/lib/living/fromLesson';
+import { findLivingLesson, livingLessonHref, nextLivingLesson } from '@/lib/living/showcase';
+import LivingLesson from './LivingLesson';
+
+/**
+ * One Living Maths lesson, on its own address so the back button and the page
+ * title are right. Only the lessons picked for the home (src/lib/living/showcase.ts)
+ * open here; the lesson itself is loaded and played by the ordinary lesson player.
+ */
+
+interface LessonPageProps {
+  params: { questionId: string };
+  searchParams?: Record<string, string | string[] | undefined>;
+}
+
+function decoded(raw: string): string {
+  try { return decodeURIComponent(raw); } catch { return raw; }
+}
+
+function firstValue(value: string | string[] | undefined): string {
+  if (Array.isArray(value)) return value.length > 0 ? value[0] : '';
+  return value || '';
+}
+
+function topicName(nodeId: string): string {
+  for (let i = 0; i < TOPIC_TREE.length; i++) {
+    if (TOPIC_TREE[i].id === nodeId) return TOPIC_TREE[i].name;
+  }
+  return '';
+}
+
+export function generateMetadata({ params }: LessonPageProps): Metadata {
+  const found = findLivingLesson(decoded(params.questionId));
+  return { title: found ? `${found.lesson.title} · Living Maths` : 'Living Maths' };
+}
+
+export default function LivingLessonPage({ params, searchParams }: LessonPageProps) {
+  const found = livingMathsOn() ? findLivingLesson(decoded(params.questionId)) : null;
+
+  if (!found) {
+    return (
+      <div className="min-h-screen bg-paper pb-24">
+        <PageHeader title="Living Maths" backHref="/learn/living" backLabel="Back to Living Maths" />
+        <div className="max-w-lg mx-auto px-4 pt-8">
+          <EmptyState
+            mood="thinking"
+            title="We couldn't find that lesson"
+            line="Let's pick one from the list instead."
+            action={{ label: 'See the lessons', href: '/learn/living' }}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  const { group, lesson } = found;
+  // Opened from a topic page: the back arrow returns there, not to the list.
+  const fromTopic = firstValue(searchParams ? searchParams.from : undefined) === 'topic';
+  const backHref = fromTopic ? `/topic/${encodeURIComponent(lesson.node)}` : '/learn/living';
+  const backLabel = fromTopic ? 'Back to the topic' : 'Back to Living Maths';
+  const next = nextLivingLesson(lesson.questionId);
+
+  return (
+    <div className="min-h-screen bg-paper pb-24">
+      <PageHeader title={lesson.title} subtitle={group.name} backHref={backHref} backLabel={backLabel} />
+      <div className="max-w-lg mx-auto px-4 pt-5">
+        <LivingLesson
+          key={lesson.questionId}
+          lesson={lesson}
+          topicName={topicName(lesson.node)}
+          practiceHref={practiceUrlForNodeId(lesson.node) || '/chapters'}
+          next={next ? { href: livingLessonHref(next.questionId, fromTopic), title: next.title } : null}
+        />
+      </div>
+    </div>
+  );
+}
