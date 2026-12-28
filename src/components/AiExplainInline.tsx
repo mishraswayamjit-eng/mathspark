@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Sparky from '@/components/Sparky';
+import Button from '@/components/ui/Button';
 
 interface AiExplainInlineProps {
   /** Streaming endpoint (POST, text/plain stream). */
@@ -76,12 +77,9 @@ export default function AiExplainInline({
 
   if (state === 'idle') {
     return (
-      <button
-        onClick={() => void run()}
-        className={`w-full min-h-[48px] rounded-control border-2 border-ink bg-white text-ink font-extrabold text-sm shadow-hard-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-transform ${className}`}
-      >
+      <Button variant="secondary" full onClick={() => void run()} className={className}>
         <span aria-hidden="true">💬</span> {buttonLabel}
-      </button>
+      </Button>
     );
   }
 
@@ -89,26 +87,22 @@ export default function AiExplainInline({
     <div className={`bg-soft border-2 border-line rounded-card px-4 py-3 ${className}`}>
       <div className="flex items-center gap-2 mb-1.5">
         <Sparky mood={state === 'loading' ? 'thinking' : 'encouraging'} size={28} />
-        <p className="text-caption text-ink">
+        <p className="text-caption font-extrabold text-ink">
           {heading ?? 'Sparky explains'}
         </p>
       </div>
 
       {state === 'error' ? (
         <>
-          <p className="text-sm text-ink font-semibold">
+          <p className="text-label text-ink font-semibold">
             I&apos;m having a little trouble right now! <span aria-hidden="true">🤔</span> Please try again in a moment.
           </p>
-          <button
-            type="button"
-            onClick={() => void run()}
-            className="mt-3 w-full min-h-[48px] rounded-control border-2 border-ink bg-white text-ink font-extrabold text-sm shadow-hard-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
-          >
+          <Button variant="secondary" full onClick={() => void run()} className="mt-3">
             <span aria-hidden="true">↺</span> Try again
-          </button>
+          </Button>
         </>
       ) : (
-        <p className="text-sm text-ink font-semibold leading-snug whitespace-pre-wrap">
+        <p className="text-label text-ink font-semibold leading-snug whitespace-pre-wrap" aria-live="polite">
           {text}
           {state === 'loading' && <span className="animate-pulse">▍</span>}
         </p>

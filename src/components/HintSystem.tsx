@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Sparky from './Sparky';
-import DuoButton from './DuoButton';
+import Button from '@/components/ui/Button';
 import KatexRenderer from './KatexRenderer';
 import ReadAloudButton from './ReadAloudButton';
 import { hintsToSpeech } from '@/lib/speech/mathToSpeech';
@@ -50,12 +50,12 @@ const HintSystem = React.memo(function HintSystem({ hint1, hint2, hint3, level, 
       {level >= 1 && hint1 && (
         <div className="animate-fade-in">
           <div className="flex items-center gap-2 mb-1">
-            <p className="text-sm font-extrabold">
-              💡 Hint
+            <p className="text-label font-extrabold">
+              <span aria-hidden="true">💡</span> Hint
             </p>
             <ReadAloudButton text={hintsToSpeech(visibleHints, visibleSpoken)} label="the hint" />
           </div>
-          <p className="text-[15px] leading-relaxed font-bold">
+          <p className="text-label leading-relaxed font-bold">
             <HintText text={hint1} />
           </p>
         </div>
@@ -64,10 +64,10 @@ const HintSystem = React.memo(function HintSystem({ hint1, hint2, hint3, level, 
       {/* Level 2 — procedural hint */}
       {level >= 2 && hint2 && (
         <div className="border-t-2 border-dashed border-hint-ink/40 pt-3 animate-fade-in">
-          <p className="text-sm font-extrabold mb-1">
-            📝 Step hint
+          <p className="text-label font-extrabold mb-1">
+            <span aria-hidden="true">📝</span> Step hint
           </p>
-          <p className="text-[15px] leading-relaxed font-bold">
+          <p className="text-label leading-relaxed font-bold">
             <HintText text={hint2} />
           </p>
         </div>
@@ -76,10 +76,10 @@ const HintSystem = React.memo(function HintSystem({ hint1, hint2, hint3, level, 
       {/* Level 3 — worked example */}
       {level >= 3 && hint3 && (
         <div className="border-t-2 border-dashed border-hint-ink/40 pt-3 animate-fade-in">
-          <p className="text-sm font-extrabold mb-1">
-            🔍 Worked example
+          <p className="text-label font-extrabold mb-1">
+            <span aria-hidden="true">🔍</span> Worked example
           </p>
-          <p className="text-[15px] leading-relaxed font-bold">
+          <p className="text-label leading-relaxed font-bold">
             <HintText text={hint3} />
           </p>
         </div>
@@ -87,14 +87,14 @@ const HintSystem = React.memo(function HintSystem({ hint1, hint2, hint3, level, 
 
       {/* Progressive reveal buttons */}
       {level === 1 && hint2 && (
-        <DuoButton variant="orange" fullWidth onClick={() => onLevelUp(2)}>
-          Need more help? 🤔
-        </DuoButton>
+        <Button variant="reward" full onClick={() => onLevelUp(2)}>
+          Need more help? <span aria-hidden="true">🤔</span>
+        </Button>
       )}
       {level === 2 && hint3 && (
-        <DuoButton variant="orange" fullWidth onClick={() => onLevelUp(3)}>
-          Show me how 📝
-        </DuoButton>
+        <Button variant="reward" full onClick={() => onLevelUp(3)}>
+          Show me how <span aria-hidden="true">📝</span>
+        </Button>
       )}
     </div>
   );

@@ -19,14 +19,14 @@ export default function ProgressBar({
 
   return (
     <div className="w-full">
-      <div className={`w-full ui-meter ${height}`}>
+      <div className={`w-full ui-meter ${height}`} role="img" aria-label={`${pct}% done`}>
         <div
           className={`${fillClass} h-full rounded-full transition-[width] duration-700`}
           style={{ width: `${pct}%` }}
         />
       </div>
       {showLabel && (
-        <p className="text-xs text-gray-500 mt-1 text-right font-semibold">{pct}%</p>
+        <p className="text-caption text-ink-muted mt-1 text-right font-semibold">{pct}%</p>
       )}
     </div>
   );

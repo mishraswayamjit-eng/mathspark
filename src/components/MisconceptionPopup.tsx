@@ -1,6 +1,7 @@
 'use client';
 
 import KatexRenderer from './KatexRenderer';
+import { cardClass } from '@/components/ui/Card';
 
 interface MisconceptionPopupProps {
   /** The misconception text for the selected wrong answer. */
@@ -29,13 +30,13 @@ export default function MisconceptionPopup({
   if (!text) return null;
 
   return (
-    <div className="bg-white border-2 border-line rounded-card px-4 py-3 space-y-2 animate-fade-in">
+    <div className={cardClass({ className: 'space-y-2 animate-fade-in' })}>
       {/* Correct answer callout */}
       <div className="flex items-center gap-2">
-        <span className="w-6 h-6 rounded-full bg-success text-white flex items-center justify-center text-xs font-extrabold flex-shrink-0">
+        <span className="w-7 h-7 rounded-full bg-success text-white flex items-center justify-center text-caption font-extrabold flex-shrink-0">
           {correctAnswer}
         </span>
-        <span className="text-sm font-bold text-ink">
+        <span className="text-label font-bold text-ink">
           {hasLatex(correctText) ? (
             <KatexRenderer latex={correctText} displayMode={false} />
           ) : (
@@ -47,9 +48,9 @@ export default function MisconceptionPopup({
       {/* Misconception explanation */}
       <div>
         <p className="text-caption text-ink-muted mb-1">
-          💡 Common mistake
+          <span aria-hidden="true">💡</span> Common mistake
         </p>
-        <p className="text-sm text-ink font-semibold leading-snug">
+        <p className="text-label text-ink font-semibold leading-snug">
           {hasLatex(text) ? (
             <KatexRenderer latex={text} displayMode={false} />
           ) : (

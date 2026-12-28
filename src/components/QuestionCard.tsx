@@ -64,9 +64,9 @@ const LEVEL_DOTS = [1, 2, 3];
  * large, a long word problem a step smaller with more room between lines.
  */
 const QUESTION_TEXT_CLS: Record<QuestionTextSize, string> = {
-  short: 'text-[22px] leading-[1.35]',
-  medium: 'text-[19px] leading-normal',
-  long: 'text-[17px] leading-[1.6]',
+  short: 'text-heading leading-[1.35]',
+  medium: 'text-question leading-normal',
+  long: 'text-body leading-[1.6]',
 };
 
 /** Options this short (numbers, one or two words) sit two to a row on wider screens. */
@@ -89,6 +89,12 @@ interface QuestionCardProps {
    * names the topic. Default false: the chip shows.
    */
   hideTopicChip?: boolean;
+  /**
+   * Draws the "first pick" look on this option while the question is still open:
+   * dashed, faded and not tappable. For a second go, where the option chosen
+   * first is marked gently and the others stay open. Ignored once `answered`.
+   */
+  markedKey?: AnswerKey;
 }
 
 const QuestionCard = React.memo(function QuestionCard({
@@ -99,6 +105,7 @@ const QuestionCard = React.memo(function QuestionCard({
   onInteractiveAnswer,
   figureSlot,
   hideTopicChip,
+  markedKey,
 }: QuestionCardProps) {
   // The server's signatures for this question's spoken lines (question, hints,
   // steps), so the voice can play the stored copy of each.
@@ -126,7 +133,7 @@ const QuestionCard = React.memo(function QuestionCard({
 
   function badgeCls(key: AnswerKey): string {
     const base =
-      'w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-[15px] font-extrabold transition-colors duration-200';
+      'w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-label font-extrabold transition-colors duration-200';
     if (!answered) return `${base} bg-soft text-ink`;
     if (key === question.correctAnswer)
       return `${base} bg-success text-white animate-pop-in`;
@@ -136,14 +143,16 @@ const QuestionCard = React.memo(function QuestionCard({
 
   function cardCls(key: AnswerKey): string {
     const base =
-      'w-full text-left rounded-[14px] px-3.5 py-3 min-h-[52px] border-2 flex items-center gap-3 transition-colors duration-200';
+      'w-full text-left rounded-control px-3.5 py-3 min-h-[52px] border-2 flex items-center gap-3 transition-colors duration-200';
+    if (!answered && key === markedKey)
+      return `${base} bg-retry-soft border-dashed border-retry text-ink opacity-60 pointer-events-none`;
     if (!answered)
-      return `${base} bg-white border-line text-ink hover:border-ink cursor-pointer`;
+      return `${base} bg-card border-line text-ink hover:border-ink cursor-pointer`;
     if (key === question.correctAnswer)
       return `${base} bg-success-soft border-success text-success`;
     if (key === selected)
       return `${base} bg-retry-soft border-retry text-retry`;
-    return `${base} bg-white border-line text-ink opacity-40`;
+    return `${base} bg-card border-line text-ink opacity-40`;
   }
 
   return (
@@ -159,7 +168,7 @@ const QuestionCard = React.memo(function QuestionCard({
                 <span className="truncate">{topicLabel}</span>
               </span>
             )}
-            <span className="ui-chip bg-white flex-shrink-0">
+            <span className="ui-chip bg-card flex-shrink-0">
               <span className="flex items-center gap-0.5" aria-hidden="true">
                 {LEVEL_DOTS.map((n) => (
                   <span key={n} className={`w-1.5 h-1.5 rounded-full ${n <= level ? 'bg-ink' : 'bg-line'}`} />
@@ -187,7 +196,7 @@ const QuestionCard = React.memo(function QuestionCard({
 
         {/* LaTeX expression below text (if present) */}
         {question.questionLatex && (
-          <div className="mt-3 overflow-x-auto p-3 bg-soft rounded-[10px] border-l-[6px] border-action">
+          <div className="mt-3 overflow-x-auto p-3 bg-soft rounded-note border-l-[6px] border-action">
             <KatexRenderer latex={question.questionLatex} displayMode className="block" />
           </div>
         )}
@@ -202,7 +211,7 @@ const QuestionCard = React.memo(function QuestionCard({
 
       {/* ── Interactive question or MCQ options ──────────────────────── */}
       {question.interactionType && question.interactionData ? (
-        <Suspense fallback={<div className="h-40 bg-gray-50 rounded-2xl animate-pulse" />}>
+        <Suspense fallback={<div className="h-40 bg-soft rounded-card animate-pulse" aria-hidden="true" />}>
           {question.interactionType === 'tapToColor' && (
             <TapToColorQuestion
               key={question.id}
@@ -266,7 +275,8 @@ const QuestionCard = React.memo(function QuestionCard({
         {options.map(({ key, text }) => (
           <button
             key={key}
-            disabled={answered}
+            type="button"
+            disabled={answered || key === markedKey}
             onClick={() => onAnswer(key, key === question.correctAnswer)}
             className={cardCls(key)}
           >
@@ -276,7 +286,7 @@ const QuestionCard = React.memo(function QuestionCard({
             </span>
 
             {/* Option text — KaTeX if LaTeX markers detected */}
-            <span className="flex-1 text-left text-[17px] font-bold leading-snug">
+            <span className="flex-1 text-left text-body font-bold leading-snug">
               {hasLatex(text) ? (
                 <KatexRenderer latex={text} displayMode={false} />
               ) : (
@@ -286,7 +296,7 @@ const QuestionCard = React.memo(function QuestionCard({
 
             {/* Wrong-answer indicator */}
             {answered && key === selected && key !== question.correctAnswer && (
-              <span className="ml-auto text-retry font-bold text-xl flex-shrink-0" aria-hidden="true">✗</span>
+              <span className="ml-auto text-retry font-bold text-title flex-shrink-0" aria-hidden="true">✗</span>
             )}
           </button>
         ))}
