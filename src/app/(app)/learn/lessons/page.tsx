@@ -56,7 +56,7 @@ export default function LessonsPage() {
 
   return (
     <div className="min-h-screen bg-paper pb-24">
-      <PageHeader title="Concept Lessons" backHref="/learn" backLabel="Back" />
+      <PageHeader title="Concept lessons" backHref="/learn" backLabel="Back" />
 
       <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
         <SparkyIntro

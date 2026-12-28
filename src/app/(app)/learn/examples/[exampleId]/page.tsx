@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import Link from 'next/link';
 import Sparky from '@/components/Sparky';
 import KatexRenderer from '@/components/KatexRenderer';
+import PageHeader from '@/components/ui/PageHeader';
+import Card from '@/components/ui/Card';
+import Button from '@/components/ui/Button';
+import EmptyState from '@/components/ui/EmptyState';
 import { logError } from '@/lib/logger';
 import ExampleSkeleton from './ExampleSkeleton';
 
@@ -58,12 +61,6 @@ interface WorkedExample {
 function hasLatex(text: string): boolean {
   return text.includes('\\');
 }
-
-const DIFF_COLORS: Record<string, string> = {
-  Easy: '#5d6b8c',
-  Medium: '#5d6b8c',
-  Hard: '#5d6b8c',
-};
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
@@ -150,50 +147,40 @@ export default function WorkedExampleDetailPage() {
 
   if (error || !example) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-4 px-6">
-        <Sparky mood="thinking" size={64} />
-        <p className="text-sm font-bold text-ink">{error || "We couldn't finish that. Let's try again!"}</p>
-        <button onClick={() => window.location.reload()} className="bg-action hover:bg-action-dark text-white font-extrabold rounded-control border-2 border-ink shadow-hard-sm px-6 py-2.5 text-sm active:scale-95 transition-transform">Retry</button>
-        <Link href="/learn/examples" className="text-sm text-ink-muted font-semibold">Back to Examples</Link>
+      <div className="min-h-screen bg-paper pb-24">
+        <PageHeader title="Sparky explains" backHref="/learn/examples" backLabel="Back to examples" />
+        <div className="max-w-lg mx-auto px-4 pt-5">
+          <EmptyState
+            mood="thinking"
+            title={error || "We couldn't finish that. Let's try again!"}
+            action={{ label: 'Try again', onClick: () => window.location.reload() }}
+          />
+        </div>
       </div>
     );
   }
 
   const correctIdx = ['A', 'B', 'C', 'D'].indexOf(example.correctAnswer);
   const hasStarted = showThinking || revealedSteps > 0;
+  const answerShown = showFinal || revealedSteps === example.stepByStep.length;
 
   return (
     <div className="min-h-screen bg-paper pb-24">
-      {/* Header */}
-      <div
-        className="sticky top-0 z-40 px-4 py-4 flex items-center gap-3"
-        style={{ backgroundColor: '#1d2a4d' }}
-      >
-        <Link href="/learn/examples" className="text-white/70 hover:text-white text-lg font-bold">&larr;</Link>
-        <div className="flex-1 min-w-0">
-          <h1 className="text-white text-title truncate">Sparky Explains</h1>
-          <p className="text-white/70 text-xs font-medium truncate">
-            {example.topic.replace(/_/g, ' ')} &middot; Grade {example.grade}
-          </p>
-        </div>
-        <span
-          className="text-xs font-extrabold px-2 py-0.5 rounded-full text-white"
-          style={{ backgroundColor: DIFF_COLORS[example.difficulty] ?? '#999' }}
-        >
-          {example.difficulty}
-        </span>
-      </div>
+      <PageHeader
+        title="Sparky explains"
+        subtitle={<><span className="capitalize">{example.topic.replace(/_/g, ' ')}</span> &middot; Grade {example.grade}</>}
+        backHref="/learn/examples"
+        backLabel="Back to examples"
+        right={<span className="shrink-0 text-caption text-white/70">{example.difficulty}</span>}
+      />
 
       <div className="max-w-lg mx-auto px-4 pt-5 space-y-4">
 
         {/* ── Question Card ───────────────────────────────────────────────── */}
-        <div className="bg-white rounded-card p-5 border-2 border-ink shadow-hard-lg">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-[13px] font-bold text-ink-muted">
-              Question
-            </span>
-            <span className="text-[13px] font-medium text-ink-muted">{example.subTopic}</span>
-          </div>
+        <Card pop pad="lg">
+          <p className="text-caption text-ink-muted mb-3">
+            Question{example.subTopic ? ` · ${example.subTopic}` : ''}
+          </p>
 
           <p className="text-question text-ink">
             {hasLatex(example.questionText) ? (
@@ -210,63 +197,56 @@ export default function WorkedExampleDetailPage() {
           )}
 
           {/* Options */}
-          <div className="mt-4 space-y-2">
-            {example.options.map((opt, i) => (
-              <div
-                key={opt.id}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-control border-2 ${
-                  i === correctIdx && (showFinal || revealedSteps === example.stepByStep.length)
-                    ? 'bg-success-soft border-success'
-                    : 'bg-white border-line'
-                }`}
-              >
-                <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2 ${
-                  i === correctIdx && (showFinal || revealedSteps === example.stepByStep.length)
-                    ? 'bg-success border-success text-white'
-                    : 'bg-soft border-line text-ink'
-                }`}>
-                  {i === correctIdx && showFinal ? '✓' : opt.id}
-                </span>
-                <span className="text-sm font-bold text-ink">
-                  {hasLatex(opt.text) ? <KatexRenderer latex={opt.text} displayMode={false} /> : opt.text}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+          <ul className="mt-4 space-y-2">
+            {example.options.map((opt, i) => {
+              const isAnswer = i === correctIdx && answerShown;
+              return (
+                <li
+                  key={opt.id}
+                  className={`flex items-center gap-3 px-3 py-2.5 min-h-[48px] rounded-control border-2 ${
+                    isAnswer ? 'bg-success-soft border-success' : 'bg-card border-line'
+                  }`}
+                >
+                  <span className={`w-8 h-8 rounded-full flex items-center justify-center text-caption border-2 shrink-0 ${
+                    isAnswer ? 'bg-success border-success text-white' : 'bg-soft border-line text-ink'
+                  }`}>
+                    {i === correctIdx && showFinal ? '✓' : opt.id}
+                  </span>
+                  <span className="text-body text-ink">
+                    {hasLatex(opt.text) ? <KatexRenderer latex={opt.text} displayMode={false} /> : opt.text}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
 
         {/* ── Start Button ────────────────────────────────────────────────── */}
         {!hasStarted && (
           <div className="flex gap-3">
-            <button
-              onClick={startAutoReveal}
-              className="flex-1 bg-action hover:bg-action-dark text-white font-extrabold py-3.5 rounded-control border-2 border-ink shadow-hard-sm transition-colors flex items-center justify-center gap-2"
-            >
+            <Button onClick={startAutoReveal} className="flex-1">
               <Sparky mood="happy" size={24} />
-              Watch Sparky Solve It
-            </button>
-            <button
-              onClick={revealAll}
-              className="bg-white text-ink font-bold px-4 py-3.5 rounded-control border-2 border-ink shadow-hard-sm transition-colors hover:bg-soft text-sm"
-            >
-              Show All
-            </button>
+              Watch Sparky solve it
+            </Button>
+            <Button variant="secondary" onClick={revealAll}>
+              Show all
+            </Button>
           </div>
         )}
 
         {/* ── Sparky's Thinking ───────────────────────────────────────────── */}
         {showThinking && example.sparkyThinking.length > 0 && (
-          <div className="bg-white rounded-card px-4 py-3 border-2 border-line animate-fade-in">
+          <Card className="animate-fade-in">
             <div className="flex items-start gap-3">
-              <Sparky mood="thinking" size={36} />
+              <div className="shrink-0"><Sparky mood="thinking" size={40} /></div>
               <div className="flex-1 space-y-2">
-                <p className="text-[13px] font-extrabold text-ink-muted">
-                  Sparky&apos;s Thinking...
+                <p className="text-caption text-ink-muted">
+                  Sparky&apos;s thinking...
                 </p>
                 {example.sparkyThinking.map((thought, i) => (
                   <p
                     key={i}
-                    className="text-sm text-ink font-medium leading-snug animate-fade-in"
+                    className="text-label text-ink animate-fade-in"
                     style={{ animationDelay: `${i * 300}ms`, animationFillMode: 'backwards' }}
                   >
                     {thought}
@@ -274,27 +254,27 @@ export default function WorkedExampleDetailPage() {
                 ))}
               </div>
             </div>
-          </div>
+          </Card>
         )}
 
         {/* ── Steps ───────────────────────────────────────────────────────── */}
         {revealedSteps > 0 && (
-          <div className="space-y-3">
+          <ol className="space-y-3">
             {example.stepByStep.slice(0, revealedSteps).map((step, i) => (
-              <div
+              <li
                 key={step.stepNumber}
-                className="bg-white rounded-card p-4 border-2 border-line animate-fade-in"
+                className="ui-card animate-fade-in"
                 style={{ animationDelay: `${i * 120}ms`, animationFillMode: 'backwards' }}
               >
                 <div className="flex items-start gap-3">
                   {/* Step number circle */}
-                  <div className="w-8 h-8 rounded-full bg-soft border-2 border-line flex items-center justify-center text-ink text-xs font-extrabold shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-soft border-2 border-line flex items-center justify-center text-ink text-caption shrink-0">
                     {step.stepNumber}
                   </div>
 
                   <div className="flex-1 min-w-0 space-y-2">
                     {/* Instruction */}
-                    <p className="text-sm font-semibold text-ink leading-snug">
+                    <p className="text-body text-ink">
                       {hasLatex(step.instruction) ? (
                         <KatexRenderer latex={step.instruction} displayMode={false} />
                       ) : (
@@ -312,29 +292,29 @@ export default function WorkedExampleDetailPage() {
                     {/* Sparky narration */}
                     {step.sparkyNarration && (
                       <div className="flex items-start gap-2 bg-soft rounded-note px-3 py-2">
-                        <span className="text-sm shrink-0">💬</span>
-                        <p className="text-[13px] font-medium text-ink-muted italic leading-snug">
+                        <span className="shrink-0" aria-hidden="true">💬</span>
+                        <p className="text-label text-ink-muted">
                           {step.sparkyNarration}
                         </p>
                       </div>
                     )}
                   </div>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         )}
 
         {/* ── Final Answer ────────────────────────────────────────────────── */}
         {showFinal && example.finalAnswer && (
           <div className="bg-success-soft rounded-card p-4 border-2 border-success animate-fade-in">
             <div className="flex items-start gap-3">
-              <Sparky mood="celebrating" size={40} />
+              <div className="shrink-0"><Sparky mood="celebrating" size={40} /></div>
               <div className="flex-1">
-                <p className="text-[15px] font-extrabold text-success mb-1">Answer: {example.correctAnswer}</p>
-                <p className="text-sm font-semibold text-ink">{example.finalAnswer.text}</p>
+                <p className="text-body font-extrabold text-success mb-1">Answer: {example.correctAnswer}</p>
+                <p className="text-body text-ink">{example.finalAnswer.text}</p>
                 {example.finalAnswer.sparkyReaction && (
-                  <p className="text-[13px] font-medium text-ink mt-1.5 italic">
+                  <p className="text-label text-ink mt-1.5">
                     {example.finalAnswer.sparkyReaction}
                   </p>
                 )}
@@ -347,14 +327,14 @@ export default function WorkedExampleDetailPage() {
         {showTrap && example.trapWarning?.exists && (
           <div className="bg-retry-soft rounded-card p-4 border-2 border-retry animate-fade-in">
             <div className="flex items-start gap-3">
-              <div className="text-2xl shrink-0">⚠️</div>
+              <div className="text-2xl shrink-0" aria-hidden="true">⚠️</div>
               <div className="flex-1">
-                <p className="text-sm font-extrabold text-retry mb-1">Trap Warning!</p>
-                <p className="text-sm font-medium text-ink">{example.trapWarning.text}</p>
+                <p className="text-body font-extrabold text-retry mb-1">Trap warning!</p>
+                <p className="text-label text-ink">{example.trapWarning.text}</p>
                 {example.trapWarning.sparkyWarning && (
-                  <div className="flex items-start gap-2 mt-2 bg-white rounded-note px-3 py-2 border-2 border-line">
-                    <Sparky mood="encouraging" size={24} />
-                    <p className="text-[13px] font-medium text-ink italic leading-snug">
+                  <div className="flex items-start gap-2 mt-2 bg-card rounded-note px-3 py-2 border-2 border-line">
+                    <div className="shrink-0"><Sparky mood="encouraging" size={24} /></div>
+                    <p className="text-label text-ink">
                       {example.trapWarning.sparkyWarning}
                     </p>
                   </div>
@@ -366,35 +346,29 @@ export default function WorkedExampleDetailPage() {
 
         {/* ── Hints ───────────────────────────────────────────────────────── */}
         {showFinal && example.hints && example.hints.length > 0 && (
-          <div className="bg-hint rounded-control p-4 border-2 border-dashed border-hint-ink">
-            <p className="text-[13px] font-extrabold text-hint-ink mb-2">
-              Quick Hints
+          <div className="ui-hint">
+            <p className="text-caption mb-2">
+              Quick hints
             </p>
-            <div className="space-y-1.5">
+            <ol className="space-y-1.5">
               {example.hints.map((hint, i) => (
-                <div key={i} className="flex items-start gap-2">
-                  <span className="text-[13px] font-bold text-hint-ink shrink-0">{i + 1}.</span>
-                  <p className="text-sm text-hint-ink font-bold">{hint}</p>
-                </div>
+                <li key={i} className="flex items-start gap-2 text-label">
+                  <span className="shrink-0">{i + 1}.</span>
+                  <span>{hint}</span>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         )}
 
         {/* ── Navigation ──────────────────────────────────────────────────── */}
         <div className="flex gap-3 pt-2">
-          <Link
-            href="/learn/examples"
-            className="flex-1 bg-action hover:bg-action-dark text-white font-extrabold py-3.5 rounded-control border-2 border-ink shadow-hard-sm text-center transition-colors"
-          >
-            More Examples →
-          </Link>
-          <Link
-            href="/chapters"
-            className="bg-white text-ink font-bold px-6 py-3.5 rounded-control border-2 border-ink shadow-hard-sm transition-colors hover:bg-soft text-sm"
-          >
+          <Button href="/learn/examples" variant={hasStarted ? 'primary' : 'secondary'} className="flex-1">
+            More examples <span aria-hidden="true">→</span>
+          </Button>
+          <Button href="/chapters" variant="secondary">
             Home
-          </Link>
+          </Button>
         </div>
       </div>
     </div>

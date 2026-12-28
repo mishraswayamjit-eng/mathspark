@@ -6,7 +6,7 @@ import LoadingState from '@/components/ui/LoadingState';
 export default function LessonLevelSkeleton({ backHref = '/learn/lessons' }: { backHref?: string }) {
   return (
     <div className="min-h-screen bg-paper pb-24">
-      <PageHeader title="Concept Lessons" backHref={backHref} backLabel="Back" />
+      <PageHeader title="Concept lessons" backHref={backHref} backLabel="Back" />
       <div className="max-w-lg mx-auto px-4 pt-5">
         <LoadingState rows={2} shape="card" label="Getting your lesson ready" />
       </div>

@@ -39,7 +39,7 @@ export default function ConceptTrainerRunner() {
   if (loading) {
     return (
       <div className="min-h-screen bg-paper pb-24">
-        <PageHeader title="Concept Trainer" backHref="/learn/concept-trainer" backLabel="Back" />
+        <PageHeader title="Concept trainer" backHref="/learn/concept-trainer" backLabel="Back" />
         <div className="max-w-lg mx-auto px-4 pt-5">
           <LoadingState rows={4} label="Getting the trainer ready" />
         </div>
@@ -50,7 +50,7 @@ export default function ConceptTrainerRunner() {
   if (notFound || !trainer) {
     return (
       <div className="min-h-screen bg-paper pb-24">
-        <PageHeader title="Concept Trainer" backHref="/learn/concept-trainer" backLabel="Back" />
+        <PageHeader title="Concept trainer" backHref="/learn/concept-trainer" backLabel="Back" />
         <div className="max-w-lg mx-auto px-4 pt-5">
           <EmptyState
             mood="thinking"

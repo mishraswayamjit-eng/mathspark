@@ -57,7 +57,7 @@ export default function TopicPage({
   if (error || !topic) {
     return (
       <div className="min-h-screen bg-paper pb-24">
-        <PageHeader title="Concept Lessons" backHref="/learn/lessons" backLabel="Back" />
+        <PageHeader title="Concept lessons" backHref="/learn/lessons" backLabel="Back" />
         <div className="max-w-lg mx-auto px-4 pt-5">
           <EmptyState
             mood="thinking"
