@@ -33,8 +33,8 @@ const FILL: Record<TapeTone, string> = {
 
 const TEXT: Record<TapeTone, string> = {
   plain: 'var(--color-ink)',
-  a: 'var(--color-action-dark)',
-  b: 'var(--color-strong)',
+  a: 'color-mix(in srgb, var(--color-action-dark) 60%, var(--color-ink))',
+  b: 'color-mix(in srgb, var(--color-strong) 60%, var(--color-ink))',
   taken: 'var(--color-hint-ink)',
   unknown: 'var(--color-ink-muted)',
   check: 'var(--color-success)',
