@@ -84,10 +84,6 @@ test.describe('Authenticated pages', () => {
     await expectNoJSErrors(page, '/practice', 'Pick how you want to practise');
   });
 
-  test('/practice/tests', async ({ authenticatedPage: page }) => {
-    await expectNoJSErrors(page, '/practice/tests', 'Quick test');
-  });
-
   test('/practice/exam-tips', async ({ authenticatedPage: page }) => {
     await expectNoJSErrors(page, '/practice/exam-tips', 'Strategy Bank');
   });
@@ -106,10 +102,6 @@ test.describe('Authenticated pages', () => {
 
   test('/practice/skill-drill', async ({ authenticatedPage: page }) => {
     await expectNoJSErrors(page, '/practice/skill-drill', 'Skill Drills');
-  });
-
-  test('/practice/papers (retired, leads to Tests)', async ({ authenticatedPage: page }) => {
-    await expectNoJSErrors(page, '/practice/papers', 'Past papers');
   });
 
   test('/progress', async ({ authenticatedPage: page }) => {

@@ -8,6 +8,7 @@
 import { prisma } from '@/lib/db';
 import { MS_PER_DAY } from '@/lib/timeConstants';
 import { computeStreak } from '@/lib/sharedUtils';
+import { DAILY_CHALLENGE_KIND, mergePracticeMoments } from '@/lib/dailyChallenge';
 
 /** How far back a streak is counted. A streak cannot be longer than this. */
 export const STREAK_LOOKBACK_DAYS = 366;
@@ -18,20 +19,33 @@ export const STREAK_LOOKBACK_DAYS = 366;
  */
 export const STREAK_MAX_ROWS = 6000;
 
-/** When the child answered, newest first: nothing but the time of each answer. */
-export function loadStreakAttempts(
+/**
+ * When the child practised, newest first: nothing but the time of each answer,
+ * plus the moment each Daily Challenge was finished (its questions are not in
+ * the question bank, so they leave no answer rows; finishing one is recorded as
+ * a `ContentView` row and counts as practising that day).
+ */
+export async function loadStreakAttempts(
   studentId: string,
   now: Date = new Date(),
 ): Promise<Array<{ createdAt: Date }>> {
-  return prisma.attempt.findMany({
-    where: {
-      studentId,
-      createdAt: { gte: new Date(now.getTime() - STREAK_LOOKBACK_DAYS * MS_PER_DAY) },
-    },
-    select: { createdAt: true },
-    orderBy: { createdAt: 'desc' },
-    take: STREAK_MAX_ROWS,
-  });
+  const since = new Date(now.getTime() - STREAK_LOOKBACK_DAYS * MS_PER_DAY);
+  const [attempts, challenges] = await Promise.all([
+    prisma.attempt.findMany({
+      where: { studentId, createdAt: { gte: since } },
+      select: { createdAt: true },
+      orderBy: { createdAt: 'desc' },
+      take: STREAK_MAX_ROWS,
+    }),
+    // At most one a day.
+    prisma.contentView.findMany({
+      where: { studentId, kind: DAILY_CHALLENGE_KIND, completedAt: { gte: since } },
+      select: { completedAt: true },
+      orderBy: { completedAt: 'desc' },
+      take: STREAK_LOOKBACK_DAYS + 1,
+    }),
+  ]);
+  return mergePracticeMoments(attempts, challenges);
 }
 
 /** Days practised in a row for one child (India-time days; see `computeStreak`). */

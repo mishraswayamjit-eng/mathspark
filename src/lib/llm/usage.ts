@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/db';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
 import { usageDayKey } from '@/lib/sharedUtils';
+import { aiChatDailyCap, effectiveChatLimit } from './dailyCaps';
 import type { LlmFeature } from './types';
 
 /** Daily message budget for a student with no active subscription. */
@@ -24,7 +25,6 @@ const MONETIZATION_OFF_DAILY_LIMIT = 100;
  */
 const DB_DAILY_FEATURES: ReadonlySet<LlmFeature> = new Set<LlmFeature>([
   'chat',
-  'solve',
 ]);
 
 /** India is UTC+5:30 all year round. */
@@ -54,7 +54,9 @@ export interface UsageResult {
  *
  * For features in {@link DB_DAILY_FEATURES} this counts one message against the
  * student's shared daily AI budget with a conditional update (only while the
- * count is under the limit). The day runs midnight to midnight in India. For all other
+ * count is under the limit). The limit is the plan's own, or the daily cap in
+ * `dailyCaps.ts` when that is lower. The count is kept in the database
+ * (`Student.aiChatMessagesUsedToday`), so it holds across servers and restarts. The day runs midnight to midnight in India. For all other
  * features it is a no-op that always allows (gating happens at the route level).
  */
 export async function checkAndIncrementUsage(
@@ -80,9 +82,12 @@ export async function checkAndIncrementUsage(
 
     if (!student) return { allowed: false, remaining: 0 };
 
-    const limit = MONETIZATION_ENABLED
+    const planLimit = MONETIZATION_ENABLED
       ? (student.subscription?.aiChatDailyLimit ?? FREE_DAILY_LIMIT)
       : MONETIZATION_OFF_DAILY_LIMIT;
+    // The daily cap (`AI_CHAT_DAILY_CAP`, default 30) applies whatever the plan
+    // and whether or not monetisation is on: the lower of the two is the limit.
+    const limit = effectiveChatLimit(planLimit, aiChatDailyCap());
     if (limit <= 0) return { allowed: false, remaining: 0 };
 
     // A new day in India starts the count again. Both writes below carry their

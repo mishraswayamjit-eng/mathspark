@@ -148,8 +148,8 @@ function extractKey(text: string): 'A' | 'B' | 'C' | 'D' | null {
 }
 
 /**
- * Decide the correct option for a textbook MCQ by self-consistency. Mirrors
- * `solveFresh` in solve.ts but constrained to pick one of the four options and to
+ * Decide the correct option for a textbook MCQ by self-consistency (several
+ * independent solves), constrained to pick one of the four options and to
  * return a key only when a genuine majority agrees — otherwise null so the import
  * route rejects the question rather than exposing a shaky answer to a child.
  */

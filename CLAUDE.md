@@ -119,7 +119,8 @@ stays deterministic. Specifically:
 - **Fresh/homework solving (5a) is permitted only behind self-consistency
   verification** (N-sample majority agreement) **and an explicit "double-check
   this yourself" disclaimer.** It is never fed into graded practice. Gated by
-  `AI_SOLVE_ENABLED`.
+  `AI_SOLVE_ENABLED`. (Not built at present: the unlinked `/solve` page, `/api/solve` and
+  `src/lib/llm/solve.ts` were removed in Dec 2026. If it is built again, this rule applies.)
 - **AI-authored questions (5b) are permitted only when tagged
   `source='ai_generated'`**, kill-switchable (`AI_QUESTIONS_SERVE`), excluded
   from mock tests entirely, and ranked last in adaptive selection. An optional
@@ -168,6 +169,11 @@ stays deterministic. Specifically:
   open question, never decides whether an answer is right, and feeds nothing into
   XP, mastery or grading. Kill switch: `AI_BOARD_COACH=off`. Not available during
   mock tests.
+- **Daily caps on chat and the board coach (owner decision, Dec 2026).** Independent of payments, per child
+  per India-time day: 30 Sparky chat messages (`AI_CHAT_DAILY_CAP`) and 20 board-coach looks
+  (`AI_BOARD_COACH_DAILY_CAP`). Both are Vercel env settings (a whole number; unset means the default) read
+  in `src/lib/llm/dailyCaps.ts`. Chat is counted in the database; board-coach looks are counted in server
+  memory only (no column for them yet). At the cap the child gets a kind line, never an error.
 - **Living Maths (owner decision, Dec 2026).** On "Explain it to me" for questions whose
   `nodeId` is served by a board in `BOARDS` (`src/lib/living/registry.ts`; Grade 5
   `gr5_equations` first), the working is animated line by line, ending with a visual check.

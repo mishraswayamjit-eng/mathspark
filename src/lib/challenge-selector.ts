@@ -2,8 +2,10 @@
 
 import { usageDayKey } from '@/lib/sharedUtils';
 
-// ── Daily Challenge Selector ─────────────────────────────────────────────────
-// Picks today's challenge from data/daily-challenges.json based on day-of-year
+// ── Daily Challenge: the browser's side ──────────────────────────────────────
+// Today's challenge comes from, and is finished through, /api/daily-challenge-data.
+// The server marks the answers, pays the XP and owns the streak; the browser
+// only remembers today's score so the "already done" screen can show it.
 
 export interface ChallengeQuestion {
   questionNumber: number;
@@ -38,22 +40,92 @@ export interface DailyChallengeData {
   challenges: Record<string, DailyChallenge[]>;
 }
 
-/** Response shape from /api/daily-challenge-data?grade=N */
+/** Response shape from GET /api/daily-challenge-data */
 export interface TodaysChallengeResponse {
   meta: DailyChallengeData['meta'];
   challenge: DailyChallenge;
   dayOfYear: number;
   index: number;
+  /** The signed-in child's grade (the server picks the challenge for it). */
+  grade: number;
+  /** Days practised in a row: the same streak Home shows. */
+  streak: number;
+  /** True when today's challenge has already been finished (on any device). */
+  completedToday: boolean;
 }
 
-/**
- * Fetch today's single challenge for the given grade from the server API.
- * Returns null when the API returns 404 (no data for that grade).
- */
-export async function loadTodaysChallenge(grade: number): Promise<TodaysChallengeResponse | null> {
-  const res = await fetch(`/api/daily-challenge-data?grade=${grade}`);
-  if (!res.ok) return null;
-  return (await res.json()) as TodaysChallengeResponse;
+export type TodaysChallengeLoad =
+  | { kind: 'ok'; data: TodaysChallengeResponse }
+  /** This grade has no challenges. */
+  | { kind: 'none'; grade: number | null }
+  /** Not signed in, offline, or the server could not answer. */
+  | { kind: 'unavailable' };
+
+/** Fetch today's challenge for the signed-in child. */
+export async function loadTodaysChallenge(): Promise<TodaysChallengeLoad> {
+  try {
+    const res = await fetch('/api/daily-challenge-data', { cache: 'no-store' });
+    if (res.status === 404) {
+      let grade: number | null = null;
+      try {
+        const body = await res.json();
+        if (body && typeof body.grade === 'number') grade = body.grade;
+      } catch { /* no body: grade stays unknown */ }
+      return { kind: 'none', grade };
+    }
+    if (!res.ok) return { kind: 'unavailable' };
+    return { kind: 'ok', data: (await res.json()) as TodaysChallengeResponse };
+  } catch {
+    return { kind: 'unavailable' };
+  }
+}
+
+/** What the server says about a finished challenge. */
+export interface ChallengeOutcome {
+  score: number;
+  total: number;
+  /** One entry per question, in order. */
+  results: boolean[];
+  /** XP paid for this finish (0 when it was already finished today, or the day's XP is used up). */
+  xpAwarded: number;
+  alreadyCompleted: boolean;
+  streak: number;
+}
+
+export type ChallengeSubmit =
+  | { kind: 'ok'; outcome: ChallengeOutcome }
+  /** The day changed while playing: this is no longer today's challenge. */
+  | { kind: 'stale' }
+  | { kind: 'unavailable' };
+
+/** Send the child's answers (one letter per question, in order) to be marked. */
+export async function submitDailyChallenge(challengeId: string, answers: string[]): Promise<ChallengeSubmit> {
+  try {
+    const res = await fetch('/api/daily-challenge-data', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ challengeId, answers }),
+    });
+    if (res.status === 409) return { kind: 'stale' };
+    if (!res.ok) return { kind: 'unavailable' };
+    const body = (await res.json()) as Partial<ChallengeOutcome>;
+    if (typeof body.score !== 'number' || typeof body.total !== 'number' || !Array.isArray(body.results)) {
+      return { kind: 'unavailable' };
+    }
+    return {
+      kind: 'ok',
+      outcome: {
+        score: body.score,
+        total: body.total,
+        results: body.results.map((r) => r === true),
+        xpAwarded: typeof body.xpAwarded === 'number' ? body.xpAwarded : 0,
+        alreadyCompleted: body.alreadyCompleted === true,
+        streak: typeof body.streak === 'number' ? body.streak : 0,
+      },
+    };
+  } catch {
+    return { kind: 'unavailable' };
+  }
 }
 
 export function getCurrentMonthTheme(meta: DailyChallengeData['meta']): string {
@@ -67,6 +139,7 @@ export function getCurrentMonthTheme(meta: DailyChallengeData['meta']): string {
 
 const LAST_CHALLENGE_KEY = 'mathspark_last_challenge';
 
+/** Today's score, kept on this device for the "already done" screen only. */
 export interface ChallengeResult {
   date: string;
   grade: number;

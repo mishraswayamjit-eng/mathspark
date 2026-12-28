@@ -48,6 +48,13 @@ export function isRateLimited(key: string, limit: number): boolean {
   return entry.count >= limit;
 }
 
+/** How many hits `key` has in its current window (0 when none is open). Does not count a hit. */
+export function rateLimitHits(key: string): number {
+  const entry = store.get(key);
+  if (!entry || Date.now() > entry.resetAt) return 0;
+  return entry.count;
+}
+
 /** Counts one hit (e.g. a failed attempt) against `key`, opening a window if none is open. */
 export function recordRateLimitHit(key: string, windowMs: number): void {
   const now = Date.now();

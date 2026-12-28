@@ -194,7 +194,7 @@ export default function DevPage() {
 
       {/* Footer links */}
       <div className="flex gap-4 text-sm text-center justify-center text-gray-500">
-        <a href="/seed" className="underline hover:text-gray-600">Seed page</a>
+        <a href="/dev/seed" className="underline hover:text-gray-600">Seed page</a>
         <span>·</span>
         <a href="/chapters" className="underline hover:text-gray-600">Chapters</a>
         <span>·</span>
