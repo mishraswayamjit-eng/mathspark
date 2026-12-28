@@ -45,6 +45,13 @@ const INK: Record<Ink, string> = {
 const TINT = 'color-mix(in srgb, var(--color-action) 6%, var(--color-card))';
 const CHECK_TINT = 'var(--color-success-soft)';
 const BASE_PX = 36;
+/**
+ * The smallest size a line is shrunk to before it wraps instead: a longer line breaks after
+ * a sign onto an indented continuation line, at READ_PX, so the working stays readable.
+ */
+const WRAP_BELOW_PX = 18;
+const READ_PX = 20;
+/** Only if a single piece between signs is still too wide does the board shrink further. */
 const MIN_PX = 15;
 /** Working notes are 0.62 of the line size, but never smaller than this on a phone. */
 const NOTE_MIN_PX = 14;
@@ -56,6 +63,26 @@ interface Box { x: number; y: number; w: number; h: number }
 function holdsNote(notes: Note[] | undefined, from: Record<string, string[]> | undefined): boolean {
   const made = new Set((notes ?? []).filter((n) => n.place === 'slot').map((n) => 'note:' + n.id));
   return Object.values(from ?? {}).some((sources) => sources.some((s) => made.has(s)));
+}
+
+/** How far a continuation line is indented, in em. */
+const CONT_EM = 1;
+
+/**
+ * A line in pieces that never break inside: each piece ends with a + or − outside the brackets
+ * or inside only the outermost one, so a long line wraps after a sign, keeps a run of × and ÷
+ * together, and keeps an inner bracket whole ("72 ÷ 6 × 3 − [15 −" / "{9 − (7 − 4)}]").
+ */
+function piecesOf(tokens: ExprToken[]): ExprToken[][] {
+  const out: ExprToken[][] = [[]];
+  let depth = 0;
+  tokens.forEach((t, i) => {
+    out[out.length - 1].push(t);
+    if (t.kind === 'open') depth++;
+    else if (t.kind === 'close') depth--;
+    else if (t.kind === 'op' && (t.op === '+' || t.op === '−') && depth <= 1 && i < tokens.length - 1) out.push([]);
+  });
+  return out;
 }
 
 /** A token's face: numbers as written, a letter in italic serif, signs with room around them. */
@@ -78,6 +105,8 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
   const lastKeyRef = useRef<number | null>(null);
   const notesRef = useRef<Map<string, HTMLElement>>(new Map());
   const [fontPx, setFontPx] = useState(BASE_PX);
+  /** The board's width when long lines wrap (null: every line on one line, the board as wide as its widest). */
+  const [wrapW, setWrapW] = useState<number | null>(null);
   /** The board's height when the last move measured it, and a nudge to measure again. */
   const measuredRef = useRef(0);
   const [layoutTick, setLayoutTick] = useState(0);
@@ -93,21 +122,34 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
     const board = boardRef.current;
     if (!stage || !board) return;
     const fit = () => {
+      board.style.width = '';
       board.style.fontSize = BASE_PX + 'px';
       const natural = board.scrollWidth;
       const avail = stage.clientWidth - 16;
-      let px = Math.max(MIN_PX, Math.min(BASE_PX, Math.floor((BASE_PX * avail) / Math.max(1, natural))));
-      board.style.fontSize = px + 'px';
-      // Labels with a smallest size (the given values) shrink less than the lines: make sure it all fits.
-      let width = board.scrollWidth;
-      while (px > MIN_PX && width > avail + 1) {
-        px -= 1;
+      /** Shrink from `px` until the board fits (labels with a smallest size shrink less than the lines). */
+      const shrink = (start: number): number => {
+        let px = start;
         board.style.fontSize = px + 'px';
-        const next = board.scrollWidth;
-        if (next >= width) break;
-        width = next;
+        let width = board.scrollWidth;
+        while (px > MIN_PX && width > avail + 1) {
+          px -= 1;
+          board.style.fontSize = px + 'px';
+          const next = board.scrollWidth;
+          if (next >= width) break;
+          width = next;
+        }
+        return px;
+      };
+      let px = shrink(Math.max(MIN_PX, Math.min(BASE_PX, Math.floor((BASE_PX * avail) / Math.max(1, natural)))));
+      // Too long for one readable line: the board takes the screen's width and long lines wrap
+      // after a sign, at a readable size.
+      const wrap = px < WRAP_BELOW_PX;
+      if (wrap) {
+        board.style.width = avail + 'px';
+        px = shrink(READ_PX);
       }
       setFontPx(px);
+      setWrapW(wrap ? avail : null);
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -434,7 +476,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
     return () => tweens.forEach((t) => t.progress(1).kill());
     // One run per move; the board state is derived from the cursor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cursorKey, fontPx, layoutTick]);
+  }, [cursorKey, fontPx, wrapW, layoutTick]);
 
   // ── A choice that misses: its working over the numbers it would take, and "≠ its line" ──
   useLayoutEffect(() => {
@@ -474,14 +516,16 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
     neq.setAttribute('aria-hidden', 'true');
     Object.assign(neq.style, {
       position: 'absolute', left: g.left - origin.left + 'px', top: r.top - origin.top + 'px',
-      height: r.height + 'px', display: 'flex', alignItems: 'center', gap: '0.35em', whiteSpace: 'nowrap',
+      minHeight: r.height + 'px', display: 'flex', alignItems: 'center', gap: '0.35em',
+      maxWidth: Math.max(0, board.clientWidth - (g.left - origin.left)) + 'px',
       color: 'var(--color-retry)', fontWeight: '700',
     } as CSSProperties);
     const sign = document.createElement('span');
     sign.textContent = '≠';
     Object.assign(sign.style, { background: 'var(--color-retry-soft)', borderRadius: '0.3em', padding: '0 0.12em' } as CSSProperties);
     const made = document.createElement('span');
-    made.textContent = trap.text;
+    // On a narrow board the line may wrap, but only after a sign, like the ladder's own lines.
+    made.textContent = trap.text.replace(/(?<![+−×÷]) /g, '\u00a0');
     Object.assign(made.style, { color: 'var(--color-ink)', opacity: '0.75', textDecoration: 'underline wavy var(--color-retry)', textUnderlineOffset: '0.18em' } as CSSProperties);
     neq.append(sign, made);
     overlay.appendChild(neq);
@@ -500,7 +544,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       note.remove();
       neq.remove();
     };
-  }, [miss, fontPx, layoutTick, reducedMotion]);
+  }, [miss, fontPx, wrapW, layoutTick, reducedMotion]);
 
   const marginOf = (l: number): ReactNode => {
     const kind = kinds[l];
@@ -522,30 +566,40 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
     return <span>=</span>;
   };
 
+  const tokenView = (t: ExprToken, l: number): ReactNode => {
+    const shown = state.visible[l]?.has(t.id) ?? false;
+    const lifted = state.lifts.has(l + ':' + t.id);
+    const lit = l === state.current && state.focus.has(t.id);
+    const style: CSSProperties = {
+      transition: 'color 300ms, transform 300ms',
+      color: lifted ? INK[state.liftInk] : lit ? INK[state.focusInk] : undefined,
+      transform: lifted ? 'scale(1.12)' : undefined,
+      display: 'inline-flex',
+      alignItems: 'center',
+      fontWeight: lifted || lit ? 700 : undefined,
+    };
+    return (
+      <span
+        key={t.id}
+        data-k={l + ':' + t.id}
+        className="inline-flex items-center"
+        style={{ visibility: shown ? 'visible' : 'hidden' }}
+      >
+        <span style={style}>{face(t)}</span>
+      </span>
+    );
+  };
+
+  /**
+   * A line in pieces that break only after a sign. The row is indented by CONT_EM and its first
+   * piece pulled back, so a line that wraps carries on indented under its start.
+   */
   const lineView = (tokens: ExprToken[], l: number): ReactNode =>
-    tokens.map((t) => {
-      const shown = state.visible[l]?.has(t.id) ?? false;
-      const lifted = state.lifts.has(l + ':' + t.id);
-      const lit = l === state.current && state.focus.has(t.id);
-      const style: CSSProperties = {
-        transition: 'color 300ms, transform 300ms',
-        color: lifted ? INK[state.liftInk] : lit ? INK[state.focusInk] : undefined,
-        transform: lifted ? 'scale(1.12)' : undefined,
-        display: 'inline-flex',
-        alignItems: 'center',
-        fontWeight: lifted || lit ? 700 : undefined,
-      };
-      return (
-        <span
-          key={t.id}
-          data-k={l + ':' + t.id}
-          className="inline-flex items-center"
-          style={{ visibility: shown ? 'visible' : 'hidden' }}
-        >
-          <span style={style}>{face(t)}</span>
-        </span>
-      );
-    });
+    piecesOf(tokens).map((piece, i) => (
+      <span key={i} className="inline-flex items-center whitespace-nowrap" style={i === 0 ? { marginLeft: `-${CONT_EM}em` } : undefined}>
+        {piece.map((t) => tokenView(t, l))}
+      </span>
+    ));
 
   const strip = scene.numberLine;
   const height = strip
@@ -558,7 +612,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       aria-label={strip ? `Working out ${scene.title}, one step at a time, with hops on a number line` : `Working out ${scene.title}, one step at a time`}
     >
       <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
-        <div ref={boardRef} className="relative mx-auto w-max px-2 pt-[1.4em] pb-[2.2em] font-display text-ink" style={{ fontSize: fontPx }}>
+        <div ref={boardRef} className="relative mx-auto w-max px-2 pt-[1.4em] pb-[2.2em] font-display text-ink" style={{ fontSize: fontPx, ...(wrapW !== null ? { width: wrapW } : {}) }}>
           {scene.given && scene.given.length > 0 && (
             <div className="flex justify-end mb-[0.5em]">
               <span className="rounded-[0.4em] border-2 border-strong bg-strong-soft px-[0.4em] py-[0.05em] font-bold text-strong" style={{ fontSize: `max(${NOTE_MIN_PX}px, 0.55em)` }}>
@@ -568,7 +622,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
               </span>
             </div>
           )}
-          <div className="grid items-center" style={{ gridTemplateColumns: 'max-content max-content', columnGap: '0.3em', rowGap: `max(1.45em, ${NOTE_MIN_PX * 1.1 + 12}px)` }}>
+          <div className="grid items-center" style={{ gridTemplateColumns: 'max-content minmax(0, max-content)', columnGap: '0.3em', rowGap: `max(1.45em, ${NOTE_MIN_PX * 1.1 + 12}px)` }}>
             {scene.lines.map((line, l) => {
               const reached = l <= state.current;
               const fade = l === state.current ? 1 : l === state.current - 1 ? 0.85 : 0.5;
@@ -578,15 +632,23 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
                 <div key={l} className="contents">
                   <div
                     data-gate={l}
-                    className="flex justify-end items-center min-w-[0.7em]"
+                    className="flex justify-end items-center self-start py-[0.04em] min-w-[0.7em]"
                     style={{ ...cell, color: state.ticks.has(l) ? 'var(--color-success)' : undefined, transition: 'opacity 600ms, color 400ms' }}
                   >
+                    {/* As tall as one line of working, so the margin sits beside a wrapped line's first line. */}
+                    <span aria-hidden="true" className="invisible inline-block w-0 overflow-hidden">0</span>
                     {marginOf(l)}
                   </div>
                   <div
                     data-row={l}
-                    className="flex justify-start rounded-[0.3em] px-[0.3em] py-[0.04em]"
-                    style={{ ...cell, background: check ? CHECK_TINT : l === state.current ? TINT : 'transparent' }}
+                    className="flex flex-wrap justify-start rounded-[0.3em] px-[0.3em] py-[0.04em]"
+                    style={{
+                      ...cell,
+                      background: check ? CHECK_TINT : l === state.current ? TINT : 'transparent',
+                      paddingLeft: `${0.3 + CONT_EM}em`,
+                      // Room for a working note over a number on the continuation line.
+                      rowGap: `${NOTE_MIN_PX * 1.1 + 10}px`,
+                    }}
                   >
                     {lineView(line.tokens, l)}
                   </div>
