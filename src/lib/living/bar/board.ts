@@ -7,7 +7,8 @@
 import * as R from '../build/rational';
 import { partBoxes, type TapeBar, type TapeTone } from '../tape/layout';
 import type { Cursor } from '../scene';
-import type { BarFrame, BarScene, BraceDef } from './types';
+import type { Q } from '../build/rational';
+import type { BarFrame, BarPart, BarScene, BraceDef } from './types';
 
 // ── State ────────────────────────────────────────────────────────────────────
 
@@ -93,7 +94,13 @@ const LABEL_PAD = 4;
 /** Where the bar's parts begin: the name column, then the bar's 2 px outline. */
 export const PARTS_X = NAME_W + 2;
 
-export interface PartGeom { id: string; x: number; w: number }
+export interface PartGeom {
+  id: string;
+  x: number;
+  w: number;
+  /** Drawn shorter than its size (BarPart.drawn): the board draws a break mark across it. */
+  short?: boolean;
+}
 export interface BraceGeom {
   id: string;
   x: number;
@@ -121,7 +128,31 @@ export interface BarLayout {
 
 export function tapeOf(scene: BarScene, barId: string): TapeBar | undefined {
   const b = scene.bars.find((x) => x.id === barId);
-  return b ? { id: b.id, name: b.name, parts: b.parts.map((p) => ({ id: p.id, units: p.units })) } : undefined;
+  return b ? { id: b.id, name: b.name, parts: b.parts.map((p) => ({ id: p.id, units: drawnUnits(p) })) } : undefined;
+}
+
+/** How long a part is drawn, in units of the scale: its size, or shorter when it is drawn short. */
+export function drawnUnits(p: BarPart): Q {
+  return p.drawn ?? p.units;
+}
+
+/** What a gap shows once its bar is cut: "20 more" when that fits, else "…". */
+export function gapLabel(p: BarPart, w: number): string {
+  const t = `${p.gap} more`;
+  return p.gap !== undefined && fitsPart(t, w) ? t : '…';
+}
+
+/** Room a break mark needs: its two strokes and a little space either side. */
+const BREAK_W = 14;
+
+/**
+ * Where the break mark across a part drawn short sits, in px from the part's left edge: just
+ * right of the part's label (centred), or null when the part has no room for both.
+ */
+export function breakMarkX(w: number, label: string | undefined): number | null {
+  const lw = label ? labelWidth(label) : 0;
+  const x = Math.round(w / 2 + lw / 2 + BREAK_W / 2 + 2);
+  return x + BREAK_W / 2 <= w - 2 ? x : null;
 }
 
 /** Every ledger line the scene writes, in order. */
@@ -131,15 +162,15 @@ export function ledgerLines(scene: BarScene): string[] {
 
 /** Where everything sits, in px from the board's top left. */
 export function barLayout(scene: BarScene): BarLayout {
-  const longest = scene.bars.reduce((m, b) => Math.max(m, R.toNumber(b.parts.reduce((s, p) => R.add(s, p.units), R.ZERO))), 0);
+  const longest = scene.bars.reduce((m, b) => Math.max(m, R.toNumber(b.parts.reduce((s, p) => R.add(s, drawnUnits(p)), R.ZERO))), 0);
   const px = longest > 0 ? BAR_W / longest : 0;
   const bars: BarGeom[] = [];
   const braces: BraceGeom[] = [];
   let y = STRIP_H;
   for (const b of scene.bars) {
     const mine = scene.braces.filter((br) => br.bar === b.id);
-    const boxes = partBoxes({ id: b.id, parts: b.parts.map((p) => ({ id: p.id, units: p.units })) }, px);
-    const parts = boxes.map((bx) => ({ id: bx.id, x: PARTS_X + bx.x, w: bx.w }));
+    const boxes = partBoxes({ id: b.id, parts: b.parts.map((p) => ({ id: p.id, units: drawnUnits(p) })) }, px);
+    const parts = boxes.map((bx, i): PartGeom => ({ id: bx.id, x: PARTS_X + bx.x, w: bx.w, ...(b.parts[i].drawn ? { short: true } : {}) }));
     const geomOf = (br: BraceDef, top: number): BraceGeom | null => {
       const ps = br.parts.map((id) => parts.find((p) => p.id === id)).filter((p): p is PartGeom => !!p);
       if (ps.length === 0) return null;

@@ -27,6 +27,14 @@ export interface BarPart {
    * stands for this many hidden parts (its size is that many parts), shows "…", and is never labelled.
    */
   gap?: number;
+  /**
+   * Drawing only: the part is drawn this long (on the scene's scale) instead of `units`, with a
+   * break mark across it. For a part far bigger than the others on a bar drawn alone (the
+   * principal next to a few years of interest, a gap of 20 parts), so the small parts stay
+   * readable. Never changes a value: every value still comes from `units`. Checked: shorter
+   * than `units`, still at least as long as the rest of its bar together.
+   */
+  drawn?: Q;
 }
 
 export interface BarDef {

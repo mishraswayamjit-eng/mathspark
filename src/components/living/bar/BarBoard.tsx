@@ -8,7 +8,9 @@
  * parts are shaded, values are written into parts and braces. A working note ("104 ÷ 8")
  * is built from copies of what it uses, held, then drops into the card, a brace or the
  * parts; the ledger under the bars keeps each finished sum, older lines faded. The check
- * ticks its ledger line. Only transform and opacity are animated. With reduced motion
+ * ticks its ledger line. A part far bigger than the rest (the principal beside a few years of
+ * interest, the gap of a long run) is drawn short with a break mark, so the small parts stay
+ * wide enough to hold their values. Only transform and opacity are animated. With reduced motion
  * every move simply appears, and the move's working note stays in view.
  *
  * The geometry comes from src/lib/living/bar/board.ts, the same numbers the truth rules
@@ -24,8 +26,8 @@ import * as R from '@/lib/living/build/rational';
 import { cursorsOf } from '@/lib/living/scene';
 import { withUnit } from '@/lib/living/bar/arith';
 import {
-  BOARD_W, BRACE_H, LEDGER_ROW, NAME_W, barBoardAt, barLayout, braceLabelX, labelWidth, ledgerLines,
-  type BarBoardState, type BraceGeom,
+  BAR_H, BOARD_W, BRACE_H, LEDGER_ROW, NAME_W, barBoardAt, barLayout, braceLabelX, breakMarkX, drawnUnits, gapLabel,
+  labelWidth, ledgerLines, type BarBoardState, type BarGeom, type BraceGeom,
 } from '@/lib/living/bar/board';
 import type { BarAsk, BarScene } from '@/lib/living/bar/types';
 
@@ -43,18 +45,60 @@ const NOTE_STYLE: Partial<CSSStyleDeclaration> = {
   border: '1.5px solid color-mix(in srgb, var(--color-action) 35%, transparent)',
 };
 
-function tapeFor(scene: BarScene, barId: string, state: BarBoardState): TapeBar {
+function tapeFor(scene: BarScene, barId: string, state: BarBoardState, geom: BarGeom | undefined): TapeBar {
   const bar = scene.bars.find((b) => b.id === barId);
   return {
     id: barId,
     name: bar?.name,
     parts: (bar?.parts ?? []).map((p) => ({
       id: p.id,
-      units: p.units,
+      units: drawnUnits(p),
       tone: (state.tones.get(p.id) ?? 'plain') as TapeTone,
-      label: p.gap !== undefined ? (state.cut.has(barId) ? '…' : undefined) : state.partText.get(p.id),
+      label: p.gap !== undefined
+        ? (state.cut.has(barId) ? gapLabel(p, geom?.parts.find((g) => g.id === p.id)?.w ?? 0) : undefined)
+        : state.partText.get(p.id),
     })),
   };
+}
+
+/**
+ * The break mark across a part drawn shorter than its size: two slanted strokes through the
+ * bar, the usual sign that a length is not to scale. Drawn once the bar is cut (when the part
+ * becomes a part), beside the part's final label.
+ */
+function BreakMarks({ scene, barId, geom, cut }: { scene: BarScene; barId: string; geom: BarGeom | undefined; cut: boolean }) {
+  const bar = scene.bars.find((b) => b.id === barId);
+  if (!bar || !geom || !cut) return null;
+  const end = barBoardAt(scene, { line: scene.lines.length - 1, frame: Number.MAX_SAFE_INTEGER });
+  return (
+    <>
+      {bar.parts.map((p) => {
+        const g = geom.parts.find((x) => x.id === p.id);
+        if (!p.drawn || !g?.short) return null;
+        const label = p.gap !== undefined ? gapLabel(p, g.w) : end.partText.get(p.id);
+        const bx = breakMarkX(g.w, label);
+        if (bx === null) return null;
+        return (
+          <svg
+            key={p.id}
+            data-break={p.id}
+            aria-hidden="true"
+            className="absolute overflow-visible"
+            width={16}
+            height={BAR_H + 10}
+            style={{ left: g.x + bx - 8, top: -5 }}
+          >
+            {[3, 10].map((dx) => (
+              <g key={dx}>
+                <line x1={dx - 2} y1={BAR_H + 9} x2={dx + 4} y2={1} stroke="var(--color-card)" strokeWidth={6} strokeLinecap="round" />
+                <line x1={dx - 2} y1={BAR_H + 9} x2={dx + 4} y2={1} stroke="var(--color-ink)" strokeWidth={2} strokeLinecap="round" />
+              </g>
+            ))}
+          </svg>
+        );
+      })}
+    </>
+  );
 }
 
 /** A brace: the curly line and its label, under the bar (or over it). */
@@ -227,6 +271,9 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
     for (const id of f.cut ?? []) {
       const cuts = qa(`[data-tape="${id}"] [data-cut]`);
       track(gsap.fromTo(cuts, { scaleY: 0, opacity: 1 }, { scaleY: 1, duration: 0.35, delay: t, stagger: Math.min(0.06, 0.6 / Math.max(1, cuts.length)), ease: 'power1.inOut' }));
+      // A part drawn short gets its break mark as the cuts finish.
+      const marks = qa(`[data-bar="${id}"] [data-break]`);
+      if (marks.length > 0) track(gsap.fromTo(marks, { opacity: 0 }, { opacity: 1, duration: 0.3, delay: t + 0.35 }));
       t += 0.5;
     }
     // 2. Shading.
@@ -338,7 +385,8 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
               className="absolute left-0"
               style={{ top: g?.y ?? 0, visibility: state.shown.has(bar.id) ? 'visible' : 'hidden' }}
             >
-              <Tape bar={tapeFor(scene, bar.id, state)} pxPerUnit={layout.pxPerUnit} nameWidth={NAME_W} />
+              <Tape bar={tapeFor(scene, bar.id, state, g)} pxPerUnit={layout.pxPerUnit} nameWidth={NAME_W} />
+              <BreakMarks scene={scene} barId={bar.id} geom={g} cut={state.cut.has(bar.id)} />
             </div>
           );
         })}

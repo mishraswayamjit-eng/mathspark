@@ -6,8 +6,8 @@ import type { TeachBeat } from '@/lib/teach/types';
 import { BAR_NODES, barFromLesson, whyNotBar } from '@/lib/living/bar/fromLesson';
 import { barProblems } from '@/lib/living/bar/checks';
 import { evalExpr, ledgerValue } from '@/lib/living/bar/arith';
-import { barBoardAt, framesOf } from '@/lib/living/bar/board';
-import { buildPercent, buildRatio, buildInterest, COUNT, RUPEES } from '@/lib/living/bar/recipes';
+import { barBoardAt, barLayout, framesOf } from '@/lib/living/bar/board';
+import { buildPercent, buildRatio, buildInterest, buildUnitCost, COUNT, RUPEES } from '@/lib/living/bar/recipes';
 import type { BarScene } from '@/lib/living/bar/types';
 import { livingPlan, livingSpokenLines } from '@/lib/living/beats';
 import { cursorsOf } from '@/lib/living/scene';
@@ -127,6 +127,48 @@ describe('bar recipes and truth rules', () => {
     expect(scenes[2]?.answer.value).toEqual(R.q(210));
     expect(scenes[3]?.answer.value).toEqual(R.q(255));
     expect(scenes[7]?.answer.value).toEqual(R.q(800));
+  });
+
+  it('draws a far bigger part short, so the small parts stay readable', () => {
+    // 2500 at 4% for 4 years: at true size each year would be about 9 px wide.
+    const amount = buildInterest({ id: 'a', givens: [2500, 4], principal: R.q(2500), rate: 4, years: 4, ask: 'amount' });
+    // 24 pens for 216: a run drawn short, with its gap drawn as long as the four parts.
+    const pens = buildUnitCost({ id: 'u', givens: [24, 216], total: R.q(216), count: 24, unit: RUPEES });
+    for (const s of [amount, pens]) {
+      expect(s, 'built').not.toBeNull();
+      if (!s) continue;
+      expect(barProblems(s), s.id).toEqual([]);
+      const layout = barLayout(s);
+      const short = layout.bars[0].parts.filter((p) => p.short);
+      expect(short.length).toBe(1);
+      // Every other part is wide enough to read, and has its value written in it.
+      const end = barBoardAt(s, { line: s.lines.length - 1, frame: 99 });
+      for (const p of layout.bars[0].parts) {
+        if (p.short) continue;
+        expect(p.w, p.id).toBeGreaterThanOrEqual(24);
+        expect(end.partText.get(p.id), p.id).toBeDefined();
+      }
+    }
+    // The values still come from the true sizes: the principal is 25 units of 100, the gap 20 parts of 9.
+    expect(amount?.bars[0].parts[0]).toMatchObject({ id: 'p', units: R.q(25), drawn: R.q(4) });
+    expect(pens?.bars[0].parts.find((p) => p.gap)).toMatchObject({ gap: 20, units: R.q(20), drawn: R.q(4) });
+    expect(barBoardAt(amount as BarScene, { line: 1, frame: 0 }).braceText.get('amt')).toBe('₹2900');
+  });
+
+  it('catches a part drawn short that would mislead', () => {
+    const amount = buildInterest({ id: 'a', givens: [2500, 4], principal: R.q(2500), rate: 4, years: 4, ask: 'amount' });
+    if (!amount) throw new Error('no scene');
+    const bad = (mutate: (s: BarScene) => void): string[] => {
+      const copy = JSON.parse(JSON.stringify(amount)) as BarScene;
+      mutate(copy);
+      return barProblems(copy);
+    };
+    // Drawn longer than it is.
+    expect(bad((s) => { s.bars[0].parts[0].drawn = R.q(30); }).join()).toMatch(/not shorter than it is/);
+    // Drawn so short it looks smaller than the interest.
+    expect(bad((s) => { s.bars[0].parts[0].drawn = R.q(3); }).join()).toMatch(/shorter than the rest of its bar/);
+    // Drawn short on a scene that compares bars.
+    expect(bad((s) => { s.bars.push({ id: 'X', name: 'Other', parts: [{ id: 'x0', units: R.q(4) }] }); }).join()).toMatch(/compares bars/);
   });
 
   it('refuses what it cannot draw truthfully', () => {

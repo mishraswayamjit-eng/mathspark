@@ -13,7 +13,8 @@ import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import type { TapeTone } from '../tape/layout';
 import { num, withUnit } from './arith';
-import { barLayout, fitsPart } from './board';
+import { MIN_PART_PX } from '../tape/layout';
+import { BAR_W, barLayout, breakMarkX, fitsPart, labelWidth } from './board';
 import type { BarAsk, BarCard, BarDef, BarFrame, BarPart, BarScene, BarUnit, BarWrite, BraceDef } from './types';
 
 export const RUPEES: BarUnit = { prefix: '₹', suffix: '' };
@@ -31,16 +32,39 @@ function hash(s: string): number {
   return h;
 }
 
-/** n equal parts of `size`, ids prefix0…; a run longer than MAX_DRAWN is drawn short. */
+/**
+ * n equal parts of `size`, ids prefix0…; a run longer than MAX_DRAWN is drawn short: three
+ * parts, a gap, the last. The gap is drawn as long as the four parts together (with a break
+ * mark), not at its full size, so the drawn parts stay wide enough to hold their values.
+ */
 export function run(prefix: string, n: number, size: Q): BarPart[] {
   if (n <= MAX_DRAWN) return Array.from({ length: n }, (_, i) => ({ id: prefix + i, units: size }));
   return [
     { id: prefix + 0, units: size },
     { id: prefix + 1, units: size },
     { id: prefix + 2, units: size },
-    { id: prefix + 'gap', units: R.mul(size, R.q(n - 4)), gap: n - 4 },
+    { id: prefix + 'gap', units: R.mul(size, R.q(n - 4)), gap: n - 4, drawn: R.mul(size, R.q(4)) },
     { id: prefix + (n - 1), units: size },
   ];
+}
+
+/** A year of interest narrower than this is hard to read on a phone, in px. */
+const READABLE_PX = 24;
+
+/**
+ * How long the principal is drawn next to `years` parts of one unit each (its true size is
+ * 100 ÷ rate units): its size when every year part is readable; otherwise shorter, with a break
+ * mark, so each year part is wide enough for its value, but never shorter than the years
+ * together. Undefined: drawn at its size.
+ */
+function principalDrawn(principalUnits: Q, years: number, yearText: string, principalText: string): Q | undefined {
+  const want = Math.max(READABLE_PX, labelWidth(yearText));
+  if (BAR_W / R.toNumber(R.add(principalUnits, R.q(years))) >= want) return undefined;
+  const d = Math.max(years, Math.floor(BAR_W / want) - years);
+  if (d >= R.toNumber(principalUnits)) return undefined;
+  // The principal keeps its value and a break mark beside it.
+  const w = Math.round((d * BAR_W) / (d + years));
+  return fitsPart(principalText, w) && breakMarkX(w, principalText) !== null ? R.q(d) : undefined;
 }
 
 /** A child's turn: the right choice first in `choices`, placed by the question id so it moves about. */
@@ -507,7 +531,11 @@ export function buildInterest(p: InterestParams): BarScene | null {
   const unit = RUPEES;
   const amountQ = p.ask === 'amount';
   const yearsParts = run('y', years, R.ONE);
-  const parts: BarPart[] = amountQ ? [{ id: 'p', units: R.div(R.q(100), R.q(rate)) }, ...yearsParts] : yearsParts;
+  const pUnits = R.div(R.q(100), R.q(rate));
+  // A year too thin to see even at true size is refused, as before: drawing short is for reading, not for reach.
+  if (amountQ && BAR_W / R.toNumber(R.add(pUnits, R.q(years))) < MIN_PART_PX) return null;
+  const pDrawn = principalDrawn(pUnits, years, y, P);
+  const parts: BarPart[] = amountQ ? [{ id: 'p', units: pUnits, ...(pDrawn ? { drawn: pDrawn } : {}) }, ...yearsParts] : yearsParts;
   const bars: BarDef[] = [{ id: 'I', name: amountQ ? 'Amount' : 'Interest', parts }];
   const braces: BraceDef[] = [{ id: 'int', bar: 'I', parts: yearsParts.map((x) => x.id), place: 'below' }];
   if (amountQ) braces.push({ id: 'amt', bar: 'I', parts: parts.map((x) => x.id), place: 'below2' });

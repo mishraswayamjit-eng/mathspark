@@ -4,8 +4,10 @@
  * a child sees a scene (src/lib/living/registry.ts).
  *
  * Geometry: one scale; parts positive and adding up; a run drawn short stands for
- * exactly its hidden parts; no part thinner than a phone can show; labels fit; braces
- * on one level never overlap; the note, card and ledger fit the board.
+ * exactly its hidden parts; every part drawn true to the scale, except a part drawn
+ * short (shorter than it is, on a bar drawn alone, still at least the rest of its bar,
+ * with room for its break mark); no part thinner than a phone can show; labels fit;
+ * braces on one level never overlap; the note, card and ledger fit the board.
  * Values: every part and brace value is its size times the scale's one value per unit;
  * the card likewise; every note works out exactly to what it becomes; every ledger line
  * is a true sum that records its move; everything that flies exists at that moment.
@@ -20,7 +22,7 @@ import type { Q } from '../build/rational';
 import { MIN_PART_PX, tapeProblems } from '../tape/layout';
 import { evalExpr, ledgerValue, num, numbersOf, withUnit } from './arith';
 import {
-  BOARD_W, applyFrame, barLayout, braceLabelX, emptyState, fitsPart, labelWidth, ledgerWidth, stripWidth,
+  BOARD_W, applyFrame, barLayout, braceLabelX, breakMarkX, drawnUnits, emptyState, fitsPart, gapLabel, labelWidth, ledgerWidth, stripWidth,
   type BarBoardState,
 } from './board';
 import type { BarFrame, BarScene } from './types';
@@ -79,6 +81,14 @@ export function barProblems(scene: BarScene): string[] {
         }
       }
     }
+    // A part drawn short: shorter than it is, on a bar drawn alone, and still the biggest thing on it.
+    for (const p of bar.parts) {
+      if (!p.drawn) continue;
+      if (R.sign(p.drawn) <= 0 || R.cmp(p.drawn, p.units) >= 0) out.push(`bar ${bar.id}: part ${p.id} is drawn short but not shorter than it is`);
+      if (scene.bars.length !== 1) out.push(`bar ${bar.id}: part ${p.id} is drawn short on a scene that compares bars`);
+      const rest = bar.parts.filter((x) => x !== p).reduce((t, x) => R.add(t, drawnUnits(x)), R.ZERO);
+      if (R.cmp(p.drawn, rest) < 0) out.push(`bar ${bar.id}: part ${p.id} is drawn shorter than the rest of its bar`);
+    }
   }
   for (const br of scene.braces) {
     seen('brace:' + br.id, 'brace');
@@ -95,6 +105,17 @@ export function barProblems(scene: BarScene): string[] {
     for (const p of bg.parts) if (p.w < MIN_PART_PX) out.push(`bar ${bg.id}: part ${p.id} is too thin to see (${p.w} px)`);
   }
   for (const l of layout.bars) for (const p of l.parts) if (p.x + p.w > BOARD_W) out.push(`part ${p.id} runs off the board`);
+  // Every part is drawn true to the one scale, except a part drawn short, which is drawn shorter.
+  for (const bar of scene.bars) {
+    const bg = layout.bars.find((b) => b.id === bar.id);
+    for (const p of bar.parts) {
+      const g = bg?.parts.find((x) => x.id === p.id);
+      if (!g) { out.push(`part ${p.id} has no place on the board`); continue; }
+      const truePx = R.toNumber(p.units) * layout.pxPerUnit;
+      if (!!p.drawn !== !!g.short) out.push(`part ${p.id}: drawn short or not, the layout disagrees`);
+      if (p.drawn ? g.w >= truePx : Math.abs(g.w - truePx) > 1) out.push(`part ${p.id} is not drawn to the scale`);
+    }
+  }
 
   // ── Moves ──────────────────────────────────────────────────────────────────
   const s: BarBoardState = emptyState();
@@ -316,6 +337,15 @@ export function barProblems(scene: BarScene): string[] {
   for (const [id, text] of Array.from(s.partText.entries())) {
     const g = layout.bars.flatMap((b) => b.parts).find((p) => p.id === id);
     if (g && !fitsPart(text, g.w)) out.push(`part ${id}: "${text}" does not fit`);
+  }
+  for (const bar of scene.bars) {
+    for (const p of bar.parts) {
+      const g = layout.bars.flatMap((b) => b.parts).find((x) => x.id === p.id);
+      if (!g) continue;
+      const label = p.gap !== undefined ? gapLabel(p, g.w) : s.partText.get(p.id);
+      if (p.gap !== undefined && !fitsPart(label as string, g.w)) out.push(`gap ${p.id}: "${label}" does not fit`);
+      if (p.drawn && breakMarkX(g.w, label) === null) out.push(`part ${p.id}: no room for its break mark beside "${label ?? ''}"`);
+    }
   }
   const placed = layout.braces.map((g) => ({ g, text: s.braceText.get(g.id) ?? '?' }));
   placed.forEach((a, i) => placed.slice(i + 1).forEach((b) => {
