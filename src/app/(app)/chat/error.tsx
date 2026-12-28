@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import Button from '@/components/ui/Button';
 import { logError } from '@/lib/logger';
 import { useErrorRetry } from '@/components/shell/useErrorRetry';
 
@@ -14,18 +15,11 @@ export default function PageError({
   useEffect(() => logError('[chat] error boundary', error), [error]);
   const retry = useErrorRetry(reset);
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-paper p-8 text-center">
-      <div className="text-6xl mb-4" aria-hidden="true">&#x1F4AC;</div>
-      <h2 className="text-xl font-extrabold text-ink mb-2">
-        The chat ran into trouble!
-      </h2>
-      <p className="text-ink-muted text-sm mb-6">Oops! Sparky tripped over a number. Let&apos;s try again!</p>
-      <button
-        onClick={retry}
-        className="min-h-[48px] bg-action text-white font-extrabold rounded-control border-2 border-ink shadow-hard-sm px-8 py-3"
-      >
-        Try Again
-      </button>
+    <div className="flex flex-col items-center justify-center min-h-screen bg-paper gap-4 p-8 text-center">
+      <p className="text-5xl" aria-hidden="true">&#x1F4AC;</p>
+      <h2 className="font-display text-heading text-ink">The chat ran into trouble!</h2>
+      <p className="text-ink-muted text-label">Oops! Sparky tripped over a number. Let&apos;s try again!</p>
+      <Button onClick={retry}>Try Again</Button>
     </div>
   );
 }

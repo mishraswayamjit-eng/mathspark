@@ -56,9 +56,9 @@ export default function MessageBubble({ msg, studentInitial, onShowVisual }: Mes
               className="rounded-note border-2 border-white/40 mb-2 max-h-56 w-auto"
             />
           )}
-          <p className="text-sm leading-relaxed font-medium whitespace-pre-wrap [overflow-wrap:anywhere]">{msg.content}</p>
+          <p className="text-label leading-relaxed font-medium whitespace-pre-wrap [overflow-wrap:anywhere]">{msg.content}</p>
         </div>
-        <div className="w-8 h-8 rounded-full bg-ink flex items-center justify-center text-white font-extrabold text-sm flex-shrink-0">
+        <div className="w-8 h-8 rounded-full bg-ink flex items-center justify-center text-white font-extrabold text-caption flex-shrink-0">
           {studentInitial}
         </div>
       </div>
@@ -73,20 +73,20 @@ export default function MessageBubble({ msg, studentInitial, onShowVisual }: Mes
       <div className="flex-shrink-0">
         <Sparky mood="happy" size={36} />
       </div>
-      <div className={`bg-white rounded-card rounded-bl-sm px-4 py-2.5 border-2 border-line ${visual ? 'w-[92%] lg:w-auto lg:max-w-[85%]' : 'max-w-[85%]'}`}>
+      <div className={`bg-card rounded-card rounded-bl-sm px-4 py-2.5 border-2 border-line ${visual ? 'w-[92%] lg:w-auto lg:max-w-[85%]' : 'max-w-[85%]'}`}>
         {visual && (
           <div className={`mb-3 pb-3 border-b-2 border-line ${onShowVisual ? 'lg:hidden' : ''}`}>
             <VisualBoard spec={visual} />
           </div>
         )}
         {text && (
-          <p className="text-[15px] leading-relaxed text-ink font-medium whitespace-pre-wrap [overflow-wrap:anywhere]">{plainReply(text)}</p>
+          <p className="text-label leading-relaxed text-ink font-medium whitespace-pre-wrap [overflow-wrap:anywhere]">{plainReply(text)}</p>
         )}
         {visual && onShowVisual && (
           <button
             type="button"
             onClick={() => onShowVisual(visual)}
-            className="hidden lg:inline-flex items-center gap-2 mt-2 min-h-[48px] px-3 rounded-control border-2 border-line bg-soft text-ink text-[13px] font-extrabold hover:border-ink transition-colors"
+            className="hidden lg:inline-flex items-center gap-2 mt-2 min-h-[48px] px-3 rounded-control border-2 border-line bg-soft text-ink text-caption font-extrabold hover:border-ink transition-colors"
           >
             <span aria-hidden="true">{VISUAL_LIBRARY[visual.type].emoji}</span>
             Show on the whiteboard

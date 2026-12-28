@@ -7,7 +7,7 @@ export default function TypingDots() {
       {[0, 1, 2].map((i) => (
         <div
           key={i}
-          className="w-2 h-2 rounded-full bg-gray-400"
+          className="w-2 h-2 rounded-full bg-ink-muted"
           style={{ animation: `bounce 1.2s ease-in-out ${i * 0.2}s infinite` }}
         />
       ))}

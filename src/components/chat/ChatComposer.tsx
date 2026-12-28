@@ -57,13 +57,13 @@ export default function ChatComposer({
       {voiceOn && (
         <div className="flex items-center gap-2 bg-soft border-2 border-line rounded-control px-3 py-2" aria-live="polite">
           <span className="w-2.5 h-2.5 rounded-full bg-action animate-pulse flex-shrink-0" aria-hidden="true" />
-          <p className="flex-1 min-w-0 text-[13px] font-bold text-ink truncate">
+          <p className="flex-1 min-w-0 text-caption font-bold text-ink truncate">
             {voiceState === 'listening' && voiceHeard ? voiceHeard : voiceLabel}
           </p>
         </div>
       )}
       {!voiceOn && voiceNotice && (
-        <p className="text-[13px] font-bold text-hint-ink bg-hint border-2 border-hint-ink rounded-control px-3 py-2">
+        <p className="text-caption font-bold text-hint-ink bg-hint border-2 border-hint-ink rounded-control px-3 py-2">
           {voiceNotice}
         </p>
       )}
@@ -77,19 +77,19 @@ export default function ChatComposer({
             alt="Photo you are about to send"
             className="w-14 h-14 rounded-tile object-cover border-2 border-line flex-shrink-0"
           />
-          <p className="flex-1 text-[13px] font-bold text-ink">Photo ready. Add a note or just press send.</p>
+          <p className="flex-1 text-caption font-bold text-ink">Photo ready. Add a note or just press send.</p>
           <button
             type="button"
             onClick={onClearAttachment}
             aria-label="Remove photo"
-            className={`${iconBtn} bg-white border-line text-ink hover:border-ink`}
+            className={`${iconBtn} bg-card border-line text-ink hover:border-ink`}
           >
             <span aria-hidden="true">✕</span>
           </button>
         </div>
       )}
       {attachmentNotice && (
-        <p className="text-[13px] font-bold text-hint-ink bg-hint border-2 border-hint-ink rounded-control px-3 py-2">
+        <p className="text-caption font-bold text-hint-ink bg-hint border-2 border-hint-ink rounded-control px-3 py-2">
           {attachmentNotice}
         </p>
       )}
@@ -112,7 +112,7 @@ export default function ChatComposer({
           onClick={() => fileRef.current?.click()}
           disabled={isLoading}
           aria-label="Add a photo of your working"
-          className={`${iconBtn} bg-white border-line text-ink hover:border-ink`}
+          className={`${iconBtn} bg-card border-line text-ink hover:border-ink`}
         >
           <span aria-hidden="true">📷</span>
         </button>
@@ -123,11 +123,11 @@ export default function ChatComposer({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (canSend) onSend(); } }}
-          placeholder="Ask Sparky anything math…"
+          placeholder="Ask Sparky anything maths…"
           aria-label="Message to Sparky"
           maxLength={MAX_CHAT_MESSAGE_CHARS}
           disabled={isLoading}
-          className="flex-1 min-w-0 bg-white border-2 border-line rounded-control px-4 py-2.5 text-sm text-ink outline-none focus:border-action font-medium placeholder-gray-400 min-h-[48px]"
+          className="flex-1 min-w-0 bg-card border-2 border-line rounded-control px-4 py-2.5 text-body text-ink focus:border-action font-medium placeholder:text-ink-muted min-h-[48px]"
         />
 
         {/* Voice conversation */}
@@ -138,7 +138,7 @@ export default function ChatComposer({
             disabled={!voiceOn && isLoading}
             aria-label={voiceOn ? 'Stop talking with Sparky' : 'Talk with Sparky'}
             aria-pressed={voiceOn}
-            className={`${iconBtn} ${voiceOn ? 'bg-action border-ink text-white' : 'bg-white border-line text-ink hover:border-ink'}`}
+            className={`${iconBtn} ${voiceOn ? 'bg-action border-ink text-white' : 'bg-card border-line text-ink hover:border-ink'}`}
           >
             <span aria-hidden="true">{voiceOn ? '⏹' : '🎤'}</span>
           </button>
@@ -148,13 +148,13 @@ export default function ChatComposer({
           type="button"
           onClick={onSend}
           disabled={!canSend}
-          className="w-12 h-12 rounded-tile bg-action border-2 border-ink disabled:bg-gray-300 disabled:border-gray-300 flex items-center justify-center transition-colors flex-shrink-0"
+          className="w-12 h-12 rounded-tile bg-action text-white border-2 border-ink disabled:opacity-45 flex items-center justify-center transition-colors flex-shrink-0"
           aria-label="Send"
         >
           {isLoading ? (
             <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
           ) : (
-            <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" strokeLinecap="round" strokeLinejoin="round">
               <line x1="22" y1="2" x2="11" y2="13" />
               <polygon points="22 2 15 22 11 13 2 9 22 2" />
             </svg>
