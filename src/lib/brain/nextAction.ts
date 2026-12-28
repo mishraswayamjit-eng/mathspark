@@ -63,6 +63,7 @@
 import { prisma } from '@/lib/db';
 import { MS_PER_DAY, MS_PER_HOUR } from '@/lib/timeConstants';
 import { matchesSubTopicKey } from '@/lib/sharedUtils';
+import { DAILY_CHALLENGE_KIND } from '@/lib/dailyChallenge';
 import { getTopicsForGrade } from '@/data/topicTree';
 import { getTopicContent } from '@/data/topicContentMap';
 import { LESSON_TOPICS } from '@/data/lessonTopics';
@@ -651,8 +652,13 @@ export async function getNextActions(
       take: 200,
     }),
     // Finished content, plus every strategy opened (a strategy is never "finished").
+    // Not the Daily Challenge rows (one a day): they are a streak record, not content.
     prisma.contentView.findMany({
-      where: { studentId, OR: [{ completedAt: { not: null } }, { kind: 'strategy' }] },
+      where: {
+        studentId,
+        kind: { not: DAILY_CHALLENGE_KIND },
+        OR: [{ completedAt: { not: null } }, { kind: 'strategy' }],
+      },
       select: { kind: true, refId: true, startedAt: true, completedAt: true },
       orderBy: { completedAt: 'desc' },
       take: 200,

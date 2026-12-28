@@ -1,30 +1,26 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
-import Link from 'next/link';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import QuestionCard from '@/components/QuestionCard';
 import HintSystem from '@/components/HintSystem';
 import StepByStep from '@/components/StepByStep';
-import MisconceptionPopup from '@/components/MisconceptionPopup';
 import Sparky from '@/components/Sparky';
 import Confetti from '@/components/Confetti';
-import DuoButton from '@/components/DuoButton';
+import Button from '@/components/ui/Button';
+import Card from '@/components/ui/Card';
 import StreakCounter from '@/components/progress/StreakCounter';
 import { useSounds } from '@/hooks/useSounds';
 import {
   loadTodaysChallenge,
+  submitDailyChallenge,
   getCurrentMonthTheme,
   saveChallengeResult,
   getTodaysChallengeResult,
   type DailyChallenge,
   type ChallengeResult,
+  type ChallengeOutcome,
 } from '@/lib/challenge-selector';
-import {
-  loadStreak,
-  completeChallenge as completeStreakChallenge,
-  getStreakMilestone,
-  type StreakData,
-} from '@/lib/streak';
+import { getStreakMilestone } from '@/lib/dailyChallenge';
 import type { Question, AnswerKey, StepItem } from '@/types';
 import { usageDayKey } from '@/lib/sharedUtils';
 import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
@@ -67,14 +63,24 @@ function adaptQuestion(
 
 // ── Score-based Sparky messages ──────────────────────────────────────────────
 
-function scoreMessage(score: number, total: number): { text: string; emotion: 'happy' | 'celebrating' | 'encouraging' } {
-  const pct = (score / total) * 100;
-  if (pct === 100) return { text: 'PERFECT! You nailed every single one! 🌟', emotion: 'celebrating' };
-  if (pct >= 80) return { text: 'Amazing work! You really know your stuff! 🎉', emotion: 'celebrating' };
-  if (pct >= 60) return { text: 'Nice effort! Keep it up and you\'ll master this! 💪', emotion: 'happy' };
-  if (pct >= 40) return { text: 'Good start! Every question you practice makes you stronger! 🌱', emotion: 'encouraging' };
-  return { text: 'Keep going! Practice makes progress. Try again tomorrow! 💪', emotion: 'encouraging' };
+function scoreMessage(score: number, total: number): { text: string; mood: 'happy' | 'celebrating' | 'encouraging' } {
+  const pct = total > 0 ? (score / total) * 100 : 0;
+  if (pct === 100) return { text: 'PERFECT! You nailed every single one! 🌟', mood: 'celebrating' };
+  if (pct >= 80) return { text: 'Amazing work! You really know your stuff! 🎉', mood: 'celebrating' };
+  if (pct >= 60) return { text: 'Nice effort! Keep it up and you\'ll master this! 💪', mood: 'happy' };
+  if (pct >= 40) return { text: 'Good start! Every question you practise makes you stronger! 🌱', mood: 'encouraging' };
+  return { text: 'Keep going! Practice makes progress. Come back tomorrow for a new one! 💪', mood: 'encouraging' };
 }
+
+/** The line under the score that says what the server paid. */
+function xpLine(outcome: ChallengeOutcome): string {
+  if (outcome.xpAwarded > 0) return `+${outcome.xpAwarded} XP`;
+  if (outcome.alreadyCompleted) return 'You had already finished today\'s challenge, so the XP was earned earlier.';
+  if (outcome.score > 0) return 'You have earned all of today\'s XP already. Brilliant work!';
+  return '';
+}
+
+const PRAISE = ['Great job! ⭐', 'You got it! 🎯', 'Excellent! 🧠', 'Well done! 🌟', 'Awesome! 🎉'];
 
 // ── Main Component ───────────────────────────────────────────────────────────
 
@@ -86,73 +92,53 @@ export default function DailyChallengePage() {
   const [error, setError] = useState('');
   const [challenge, setChallenge] = useState<DailyChallenge | null>(null);
   const [monthTheme, setMonthTheme] = useState('');
-  const [grade, setGrade] = useState(6);
-  const [dataLoaded, setDataLoaded] = useState(false);
+  const [grade, setGrade] = useState<number | null>(null);
 
   // Quiz state
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answered, setAnswered] = useState(false);
   const [selected, setSelected] = useState<AnswerKey | null>(null);
-  const [results, setResults] = useState<boolean[]>([]);
+  const [picks, setPicks] = useState<AnswerKey[]>([]);
   const [hintLevel, setHintLevel] = useState(0);
   const [isCorrect, setIsCorrect] = useState(false);
 
-  // Completion state
-  const [phase, setPhase] = useState<'quiz' | 'done' | 'already'>('quiz');
+  // Completion state. The streak, the score and the XP all come from the server.
+  const [phase, setPhase] = useState<'quiz' | 'saving' | 'saveFailed' | 'stale' | 'done' | 'already'>('quiz');
   const [prevResult, setPrevResult] = useState<ChallengeResult | null>(null);
-  const [streak, setStreak] = useState<StreakData | null>(null);
+  const [streakDays, setStreakDays] = useState<number | null>(null);
+  const [outcome, setOutcome] = useState<ChallengeOutcome | null>(null);
   const [showConfetti, setShowConfetti] = useState(false);
   const [showMiniConfetti, setShowMiniConfetti] = useState(false);
   const [newMilestone, setNewMilestone] = useState<string | null>(null);
+  const sendingRef = useRef(false);
 
   // ── Load data ──────────────────────────────────────────────────────────────
   useEffect(() => {
     let cancelled = false;
 
     async function init() {
-      // 1. Determine student grade
-      let studentGrade = 6;
-      try {
-        const res = await fetch('/api/student');
-        if (res.ok) {
-          const student = await res.json();
-          if (student.grade) studentGrade = student.grade;
-        }
-      } catch { /* use default grade */ }
-
+      const loaded = await loadTodaysChallenge();
       if (cancelled) return;
-      setGrade(studentGrade);
 
-      // 2. Check if already completed today
-      const existing = getTodaysChallengeResult();
-      if (existing && existing.grade === studentGrade) {
-        setPrevResult(existing);
-        setStreak(loadStreak());
-        setPhase('already');
-        setDataLoaded(true);
-        setLoading(false);
-        return;
-      }
-
-      // 3. Fetch today's single challenge from API
-      try {
-        const resp = await loadTodaysChallenge(studentGrade);
-        if (cancelled) return;
-        if (resp) {
-          setChallenge(resp.challenge);
-          setMonthTheme(getCurrentMonthTheme(resp.meta));
+      if (loaded.kind === 'unavailable') {
+        setError('We could not get today\'s challenge just now. Let\'s try again!');
+      } else if (loaded.kind === 'none') {
+        setGrade(loaded.grade);
+      } else {
+        const data = loaded.data;
+        setGrade(data.grade);
+        setStreakDays(data.streak);
+        setMonthTheme(getCurrentMonthTheme(data.meta));
+        if (data.completedToday) {
+          // The score is kept on this device only; the server keeps "done".
+          const local = getTodaysChallengeResult();
+          setPrevResult(local && local.challengeId === data.challenge.challengeId ? local : null);
+          setPhase('already');
         } else {
-          setError(`No daily challenge available for Grade ${studentGrade}.`);
+          setChallenge(data.challenge);
         }
-      } catch {
-        if (!cancelled) setError('Could not load daily challenges.');
       }
-
-      if (!cancelled) {
-        setStreak(loadStreak());
-        setDataLoaded(true);
-        setLoading(false);
-      }
+      setLoading(false);
     }
 
     init();
@@ -165,7 +151,7 @@ export default function DailyChallengePage() {
     setSelected(key);
     setAnswered(true);
     setIsCorrect(correct);
-    setResults((prev) => [...prev, correct]);
+    setPicks((prev) => [...prev, key]);
     if (correct) {
       playCorrect();
       setShowMiniConfetti(true);
@@ -175,42 +161,51 @@ export default function DailyChallengePage() {
     }
   }, [answered, playCorrect, playWrong]);
 
+  /** Send the answers to be marked; the server pays the XP and counts the day. */
+  const finish = useCallback(async (toSend: AnswerKey[]) => {
+    if (!challenge || sendingRef.current) return;
+    sendingRef.current = true;
+    setPhase('saving');
+    const sent = await submitDailyChallenge(challenge.challengeId, toSend);
+    sendingRef.current = false;
+
+    if (sent.kind === 'stale') {
+      setPhase('stale');
+      return;
+    }
+    if (sent.kind === 'unavailable') {
+      setPhase('saveFailed');
+      return;
+    }
+
+    const result = sent.outcome;
+    setOutcome(result);
+    setStreakDays(result.streak);
+    if (!result.alreadyCompleted) setNewMilestone(getStreakMilestone(result.streak));
+
+    saveChallengeResult({
+      date: usageDayKey().toISOString().slice(0, 10), // the India-time date
+      grade: grade ?? challenge.grade,
+      challengeId: challenge.challengeId,
+      score: result.score,
+      total: result.total,
+    });
+
+    if (result.score >= 4) {
+      setShowConfetti(true);
+      playLevelUp();
+    } else if (result.score >= 3) {
+      playStreak();
+    }
+    setPhase('done');
+  }, [challenge, grade, playLevelUp, playStreak]);
+
   const handleNext = useCallback(() => {
     if (!challenge) return;
     const nextIdx = currentIdx + 1;
 
     if (nextIdx >= challenge.questions.length) {
-      // All questions done — calculate score
-      const finalResults = results;
-      const score = finalResults.filter(Boolean).length;
-      const total = challenge.questions.length;
-
-      // Update streak
-      const updatedStreak = completeStreakChallenge();
-      setStreak(updatedStreak);
-
-      // Check milestone
-      const milestone = getStreakMilestone(updatedStreak.currentStreak);
-      if (milestone) setNewMilestone(milestone);
-
-      // Save result
-      saveChallengeResult({
-        date: usageDayKey().toISOString().slice(0, 10), // the India-time date
-        grade,
-        challengeId: challenge.challengeId,
-        score,
-        total,
-      });
-
-      // Celebration
-      if (score >= 4) {
-        setShowConfetti(true);
-        playLevelUp();
-      } else if (score >= 3) {
-        playStreak();
-      }
-
-      setPhase('done');
+      void finish(picks);
     } else {
       setCurrentIdx(nextIdx);
       setAnswered(false);
@@ -218,10 +213,7 @@ export default function DailyChallengePage() {
       setIsCorrect(false);
       setHintLevel(0);
     }
-  }, [challenge, currentIdx, results, grade, playLevelUp, playStreak]);
-
-  // (No XP here: the Daily Challenge is not scored for XP on the server, so
-  // none is shown.)
+  }, [challenge, currentIdx, picks, finish]);
 
   // ── Publish the question on screen for the Sparky widget ───────────────────
   // SAFETY: the question, the choices and (once answered) the child's pick and
@@ -250,75 +242,102 @@ export default function DailyChallengePage() {
   // Clear the context when leaving the page.
   useEffect(() => () => clearScreenContext(), []);
 
-  // ── Loading / Error states ─────────────────────────────────────────────────
+  // ── Loading and "could not load" states ────────────────────────────────────
   if (loading) {
     return <DailySkeleton />;
   }
 
-  if (error || (!challenge && dataLoaded && phase === 'quiz')) {
+  if (error) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4">
+      <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4 text-center">
         <Sparky mood="thinking" size={64} />
-        <p className="text-sm text-ink font-bold">{error || "We couldn't finish that. Please try again."}</p>
-        <button onClick={() => window.location.reload()} className="ui-btn ui-btn-primary px-6 text-sm">Retry</button>
-        <Link href="/home" className="text-sm text-ink-muted font-bold">Go Home</Link>
+        <p className="text-label text-ink font-bold">{error}</p>
+        <Button onClick={() => window.location.reload()}>Try again</Button>
+        <Button variant="secondary" href="/home">Back to Home</Button>
+      </div>
+    );
+  }
+
+  // ── Sending the answers ────────────────────────────────────────────────────
+  if (phase === 'saving') {
+    return (
+      <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4 text-center" role="status">
+        <Sparky mood="thinking" size={64} />
+        <p className="text-label font-bold text-ink-muted animate-pulse">Adding up your score...</p>
+      </div>
+    );
+  }
+
+  if (phase === 'saveFailed') {
+    return (
+      <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4 text-center">
+        <Sparky mood="encouraging" size={64} />
+        <p className="text-label text-ink font-bold">
+          We could not save your challenge just now. Your answers are safe here. Let&apos;s try again!
+        </p>
+        <Button onClick={() => void finish(picks)}>Try again</Button>
+        <Button variant="secondary" href="/home">Back to Home</Button>
+      </div>
+    );
+  }
+
+  if (phase === 'stale') {
+    return (
+      <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4 text-center">
+        <Sparky mood="happy" size={64} />
+        <p className="text-label text-ink font-bold">
+          A new day has begun, and a fresh challenge is ready for you!
+        </p>
+        <Button onClick={() => window.location.reload()}>Play today&apos;s challenge</Button>
+        <Button variant="secondary" href="/home">Back to Home</Button>
       </div>
     );
   }
 
   // ── Already completed today ────────────────────────────────────────────────
-  if (phase === 'already' && prevResult) {
+  if (phase === 'already') {
     return (
       <div className="min-h-screen flex flex-col items-center px-6 py-8 gap-6 max-w-lg mx-auto">
         <div className="text-center space-y-2">
-          <div className="text-5xl">✅</div>
+          <div className="text-5xl" aria-hidden="true">✅</div>
           <h1 className="text-heading text-ink">
-            Today&apos;s Challenge Complete!
+            Today&apos;s challenge is done!
           </h1>
-          <p className="text-sm font-bold text-ink-muted">
-            You scored <span className="font-extrabold text-success">{prevResult.score}/{prevResult.total}</span>
-          </p>
+          {prevResult && (
+            <p className="text-label font-bold text-ink-muted">
+              You scored <span className="font-extrabold text-success">{prevResult.score}/{prevResult.total}</span>
+            </p>
+          )}
         </div>
 
-        {streak && <StreakCounter streak={streak} />}
+        {streakDays !== null && <StreakCounter days={streakDays} />}
 
-        <div className="bg-white rounded-card px-4 py-3 flex items-start gap-3 border-2 border-line">
+        <Card className="flex items-start gap-3 w-full">
           <Sparky mood="happy" size={40} />
-          <p className="text-sm font-bold text-ink pt-1">
+          <p className="text-label font-bold text-ink pt-1">
             Come back tomorrow for a fresh challenge! 🌟
           </p>
-        </div>
+        </Card>
 
         {monthTheme && (
           <div className="bg-soft rounded-full px-4 py-1.5 border-2 border-line">
-            <span className="text-xs font-extrabold text-ink">{monthTheme}</span>
+            <span className="text-caption font-extrabold text-ink">{monthTheme}</span>
           </div>
         )}
 
         <div className="flex flex-col gap-3 w-full mt-2">
-          <Link
-            href="/home"
-            className="ui-btn ui-btn-primary w-full text-center"
-          >
-            Back to Home
-          </Link>
-          <Link
-            href="/practice"
-            className="ui-btn w-full text-center"
-          >
-            Practice More →
-          </Link>
+          <Button href="/home" full>Back to Home</Button>
+          <Button href="/practice" variant="secondary" full>Practise more</Button>
         </div>
       </div>
     );
   }
 
-  // ── Done screen (just completed) ──────────────────────────────────────────
-  if (phase === 'done') {
-    const score = results.filter(Boolean).length;
-    const total = challenge?.questions.length ?? 5;
-    const { text: sparkyText, emotion } = scoreMessage(score, total);
-    const totalXp = score * 20;
+  // ── Done screen (just completed): everything here is what the server said ──
+  if (phase === 'done' && outcome) {
+    const { score, total } = outcome;
+    const { text: sparkyText, mood } = scoreMessage(score, total);
+    const earned = xpLine(outcome);
 
     return (
       <div className="min-h-screen flex flex-col items-center px-6 py-8 gap-5 max-w-lg mx-auto animate-stage-crossfade">
@@ -326,66 +345,68 @@ export default function DailyChallengePage() {
 
         {/* Sparky celebrating */}
         <div className="animate-sparky-dance">
-          <Sparky mood={emotion === 'celebrating' ? 'celebrating' : emotion === 'happy' ? 'happy' : 'encouraging'} size={100} />
+          <Sparky mood={mood} size={100} />
         </div>
 
         {/* Score */}
         <div className="text-center space-y-2">
-          <div className="text-6xl font-extrabold" style={{ color: score >= 3 ? '#12805c' : '#1d2a4d' }}>
+          <div className={`text-6xl font-extrabold ${score >= 3 ? 'text-success' : 'text-ink'}`}>
             {score}/{total}
           </div>
-          <p className="text-sm font-bold text-ink-muted">
-            {score === total ? 'Perfect Score!' : `${score} correct`}
+          <p className="text-label font-bold text-ink-muted">
+            {score === total ? 'Perfect score!' : `${score} correct`}
           </p>
+          {earned && (
+            <p className={outcome.xpAwarded > 0 ? 'text-title font-extrabold text-ink' : 'text-label font-bold text-ink-muted'}>
+              {outcome.xpAwarded > 0 && <span aria-hidden="true">⭐ </span>}
+              {earned}
+            </p>
+          )}
         </div>
 
         {/* Milestone */}
         {newMilestone && (
           <div className="bg-star rounded-card px-5 py-3 border-2 border-ink text-center animate-pop-in">
-            <p className="text-lg font-extrabold text-ink">{newMilestone}</p>
-            <p className="text-xs font-extrabold text-ink mt-0.5">New Milestone Unlocked!</p>
+            <p className="text-title font-extrabold text-ink">{newMilestone}</p>
+            <p className="text-caption font-extrabold text-ink mt-0.5">New milestone unlocked!</p>
           </div>
         )}
 
         {/* Streak */}
-        {streak && <StreakCounter streak={streak} />}
+        <StreakCounter days={outcome.streak} />
 
         {/* Sparky message */}
-        <div className="bg-white rounded-card px-4 py-3 flex items-start gap-3 border-2 border-line w-full">
-          <Sparky mood={emotion === 'celebrating' ? 'celebrating' : emotion === 'happy' ? 'happy' : 'encouraging'} size={40} />
-          <p className="text-sm font-bold text-ink pt-1">{sparkyText}</p>
-        </div>
+        <Card className="flex items-start gap-3 w-full">
+          <Sparky mood={mood} size={40} />
+          <p className="text-label font-bold text-ink pt-1">{sparkyText}</p>
+        </Card>
 
         {/* Fun fact */}
         {challenge?.funFact && (
           <div className="bg-soft rounded-card px-4 py-3 border-2 border-line w-full">
-            <p className="text-xs font-extrabold text-ink-muted mb-1"><span aria-hidden="true">💡</span> Fun Fact</p>
-            <p className="text-sm font-semibold text-ink">{challenge.funFact}</p>
+            <p className="text-caption font-extrabold text-ink-muted mb-1"><span aria-hidden="true">💡</span> Fun fact</p>
+            <p className="text-label font-semibold text-ink">{challenge.funFact}</p>
           </div>
         )}
 
         {/* Result dots */}
-        <div className="flex gap-2 justify-center">
-          {results.map((correct, i) => (
-            <div
+        <ul className="flex gap-2 justify-center" aria-label="How each question went">
+          {outcome.results.map((correct, i) => (
+            <li
               key={i}
-              className={`w-8 h-8 rounded-full flex items-center justify-center border-2 font-extrabold text-base ${
+              aria-label={`Question ${i + 1}: ${correct ? 'got it' : 'not yet'}`}
+              className={`w-8 h-8 rounded-full flex items-center justify-center border-2 font-extrabold text-body ${
                 correct ? 'bg-success-soft border-success text-success' : 'bg-retry-soft border-retry text-retry'
               }`}
             >
-              {correct ? '✓' : '✗'}
-            </div>
+              <span aria-hidden="true">{correct ? '✓' : '·'}</span>
+            </li>
           ))}
-        </div>
+        </ul>
 
         {/* Actions */}
         <div className="flex flex-col gap-3 w-full mt-2">
-          <Link
-            href="/home"
-            className="ui-btn ui-btn-primary w-full text-center"
-          >
-            Back to Home
-          </Link>
+          <Button href="/home" full>Back to Home</Button>
         </div>
       </div>
     );
@@ -394,12 +415,14 @@ export default function DailyChallengePage() {
   // ── Quiz in progress ──────────────────────────────────────────────────────
   if (!challenge) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4">
+      <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4 text-center">
         <Sparky mood="thinking" size={64} />
-        <p className="text-sm text-ink-muted font-bold">
-          No challenge found for Grade {grade} today.
+        <p className="text-label text-ink-muted font-bold">
+          {grade !== null
+            ? `There is no daily challenge for Grade ${grade} today.`
+            : 'There is no daily challenge today.'}
         </p>
-        <Link href="/home" className="text-sm font-bold text-action underline">Go Home</Link>
+        <Button href="/home">Back to Home</Button>
       </div>
     );
   }
@@ -408,6 +431,7 @@ export default function DailyChallengePage() {
   const adaptedQuestion = adaptQuestion(currentQuestion, challenge.challengeId);
   const totalQ = challenge.questions.length;
   const progressPct = ((currentIdx + (answered ? 1 : 0)) / totalQ) * 100;
+  const isLast = currentIdx + 1 >= totalQ;
 
   return (
     <div className="min-h-screen flex flex-col px-4 py-6 max-w-lg mx-auto" style={{ paddingBottom: answered ? '50vh' : '80px' }}>
@@ -420,13 +444,13 @@ export default function DailyChallengePage() {
           <span className="text-xl" aria-hidden="true">🎯</span>
           <h1 className="text-title text-ink">Daily Challenge</h1>
         </div>
-        {streak && <StreakCounter streak={streak} compact />}
+        {streakDays !== null && <StreakCounter days={streakDays} compact />}
       </div>
 
       {/* Month theme */}
       {monthTheme && (
         <div className="bg-soft rounded-full px-3 py-1 border-2 border-line self-start mb-4">
-          <span className="text-xs font-extrabold text-ink">{monthTheme}</span>
+          <span className="text-caption font-extrabold text-ink">{monthTheme}</span>
         </div>
       )}
 
@@ -439,7 +463,7 @@ export default function DailyChallengePage() {
       </div>
 
       {/* Question counter */}
-      <p className="text-xs font-bold text-ink-muted mb-3 text-center">
+      <p className="text-caption font-bold text-ink-muted mb-3 text-center">
         Question {currentIdx + 1} of {totalQ}
       </p>
 
@@ -451,7 +475,7 @@ export default function DailyChallengePage() {
         onAnswer={handleAnswer}
       />
 
-      {/* ── Sliding bottom panel (Brilliant-style answer sheet) ── */}
+      {/* ── Sliding bottom panel (answer sheet) ── */}
       {answered && (
         <div
           className={`fixed bottom-0 left-0 right-0 max-w-lg mx-auto z-[60] animate-slide-up overflow-y-auto rounded-t-card border-t-2 border-ink ${
@@ -462,47 +486,28 @@ export default function DailyChallengePage() {
           <div className="px-4 pt-4 pb-6 space-y-3">
             {isCorrect ? (
               <>
-                {/* Correct feedback */}
                 <div className="flex items-center gap-3 border-l-4 border-success pl-3">
                   <div className="animate-sparky-dance flex-shrink-0">
                     <Sparky mood="celebrating" size={44} />
                   </div>
                   <div className="flex-1">
-                    <p className="text-base font-extrabold text-ink">
-                      {['Great job! ⭐', 'You got it! 🎯', 'Excellent! 🧠', 'Well done! 🌟', 'Awesome! 🎉'][currentIdx % 5]}
-                    </p>
+                    <p className="text-body font-extrabold text-ink">{PRAISE[currentIdx % PRAISE.length]}</p>
                   </div>
                 </div>
-                <DuoButton variant="green" fullWidth onClick={handleNext}>
-                  {currentIdx + 1 >= totalQ ? 'See Results →' : 'Next →'}
-                </DuoButton>
+                <Button variant="good" full onClick={handleNext}>
+                  {isLast ? 'See results' : 'Next'}
+                </Button>
               </>
             ) : (
               <>
-                {/* Wrong feedback */}
                 <div className="flex items-center gap-3 border-l-4 border-retry pl-3">
                   <div className="flex-shrink-0">
                     <Sparky mood="encouraging" size={44} />
                   </div>
-                  <p className="text-base font-extrabold text-retry">
-                    Not quite!
+                  <p className="text-body font-extrabold text-retry">
+                    Not quite! Let&apos;s think about this together.
                   </p>
                 </div>
-
-                {/* Misconception */}
-                {selected && selected !== adaptedQuestion.correctAnswer && (() => {
-                  const misconKey = `misconception${selected}` as keyof typeof adaptedQuestion;
-                  const misconText = adaptedQuestion[misconKey] as string;
-                  const correctIdx = ['A', 'B', 'C', 'D'].indexOf(adaptedQuestion.correctAnswer);
-                  const correctText = adaptedQuestion[`option${correctIdx + 1}` as keyof typeof adaptedQuestion] as string;
-                  return misconText ? (
-                    <MisconceptionPopup
-                      text={misconText}
-                      correctAnswer={adaptedQuestion.correctAnswer}
-                      correctText={correctText}
-                    />
-                  ) : null;
-                })()}
 
                 {/* Hints */}
                 {hintLevel > 0 && (
@@ -520,9 +525,9 @@ export default function DailyChallengePage() {
                   <StepByStep steps={adaptedQuestion.stepByStep} />
                 )}
 
-                <DuoButton variant="red" fullWidth onClick={handleNext}>
-                  {currentIdx + 1 >= totalQ ? 'See Results →' : 'Got it →'}
-                </DuoButton>
+                <Button variant="retry" full onClick={handleNext}>
+                  {isLast ? 'See results' : 'Got it'}
+                </Button>
               </>
             )}
           </div>
