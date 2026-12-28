@@ -1560,6 +1560,13 @@ export default function PracticePage() {
         topicName={focusNode ? focusNode.name : (topicName !== topicId ? topicName : undefined)}
         whatsNextSuggestions={whatsNextSuggestions}
         onPractiseAgain={resetLesson}
+        shareData={studentId ? {
+          studentId,
+          studentName,
+          topicName: focusNode ? focusNode.name : topicName,
+          topicEmoji: focusNode ? focusNode.emoji : (TOPIC_EMOJI[topicId] ?? '📚'),
+          parentEmail: typeof window !== 'undefined' ? (localStorage.getItem('mathspark_parent_email') ?? '') : '',
+        } : undefined}
       />
     );
   }

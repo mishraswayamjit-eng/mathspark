@@ -5,6 +5,7 @@ import Sparky from '@/components/Sparky';
 import Confetti from '@/components/Confetti';
 import WhatsNextSheet from '@/components/WhatsNextSheet';
 import NextActionCard from '@/components/home/NextActionCard';
+import ShareSheet from '@/components/ShareSheet';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import EmptyState from '@/components/ui/EmptyState';
@@ -63,6 +64,7 @@ export function SessionEndScreen({
   whatsNextSuggestions,
   onPractiseAgain,
   homeHref = '/home',
+  shareData,
 }: {
   /** The lesson's answers, in order (first answers only: the graded ones). */
   results: QuestionResult[];
@@ -73,7 +75,16 @@ export function SessionEndScreen({
   whatsNextSuggestions?: WhatsNextSuggestion[];
   onPractiseAgain: () => void;
   homeHref?: string;
+  /** Who and what to put on the card a child can send to a parent. Left out: no share button. */
+  shareData?: {
+    studentId: string;
+    studentName: string;
+    topicName: string;
+    topicEmoji: string;
+    parentEmail: string;
+  };
 }) {
+  const [showShare, setShowShare] = useState(false);
   const score = sessionScore(results);
   const line = sessionEndLine(score.correct, score.total);
   const onJourney = !!whatsNextSuggestions && whatsNextSuggestions.length > 0;
@@ -100,6 +111,23 @@ export function SessionEndScreen({
     <div className="flex flex-col items-center px-4 py-8 gap-5 bg-paper min-h-screen animate-fade-in">
       <Confetti />
 
+      {showShare && shareData && (
+        <ShareSheet
+          card={{ type: 'lesson', data: {
+            studentName: shareData.studentName,
+            topicName: shareData.topicName,
+            topicEmoji: shareData.topicEmoji,
+            correct: score.correct,
+            total: score.total,
+            xp: totalXp,
+            date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+          }}}
+          studentId={shareData.studentId}
+          parentEmail={shareData.parentEmail || undefined}
+          onClose={() => setShowShare(false)}
+        />
+      )}
+
       <div className="animate-sparky-dance">
         <Sparky mood="celebrating" size={112} />
       </div>
@@ -112,7 +140,7 @@ export function SessionEndScreen({
 
       <Card className="w-full" aria-label="How this lesson went">
         <div className="flex items-start divide-x-2 divide-line">
-          <Stat emoji="🎯" value={`${score.correct} of ${score.total}`} label="right first time" />
+          <Stat emoji="🎯" value={`${score.correct}/${score.total}`} label="right first time" />
           <Stat emoji="⭐" value={`+${totalXp}`} label="XP earned" />
           <Stat emoji="🔥" value={String(score.bestRun)} label="in a row" />
         </div>
@@ -137,6 +165,11 @@ export function SessionEndScreen({
         <Button variant="secondary" full href={homeHref}>
           Back to Home
         </Button>
+        {shareData ? (
+          <Button variant="secondary" full onClick={() => setShowShare(true)}>
+            <span aria-hidden="true">📤</span> Share with Parents
+          </Button>
+        ) : null}
       </div>
     </div>
   );
