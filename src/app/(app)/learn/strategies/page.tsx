@@ -1,8 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import Sparky from '@/components/Sparky';
+import PageHeader from '@/components/ui/PageHeader';
+import { cardClass } from '@/components/ui/Card';
+import SectionTitle from '@/components/ui/SectionTitle';
+import EmptyState from '@/components/ui/EmptyState';
+import LoadingState from '@/components/ui/LoadingState';
+import { SparkyIntro, FilterChip, FilterRow, Note, OpenChevron } from '@/components/lesson/learnParts';
 import { logError } from '@/lib/logger';
 import { logContentView } from '@/lib/contentView';
 import { useRouter } from 'next/navigation';
@@ -32,19 +36,19 @@ interface Strategy {
 
 // ── Category metadata ─────────────────────────────────────────────────────────
 
-const CATEGORY_META: Record<string, { emoji: string; label: string; color: string; description: string }> = {
-  time_management:    { emoji: '⏱️', label: 'Time Management',    color: '#3B82F6', description: 'Use your exam time wisely' },
-  elimination:        { emoji: '✂️', label: 'Elimination',         color: '#EF4444', description: 'Narrow down the options' },
-  estimation:         { emoji: '🎯', label: 'Estimation',          color: '#F59E0B', description: 'Quick approximate answers' },
-  pattern_recognition:{ emoji: '🔍', label: 'Pattern Recognition', color: '#8B5CF6', description: 'Spot the question type fast' },
-  negative_marking:   { emoji: '⚠️', label: 'Negative Marking',    color: '#DC2626', description: 'Protect your score' },
-  speed_tricks:       { emoji: '⚡', label: 'Speed Tricks',        color: '#F97316', description: 'Calculate faster' },
-  trap_avoidance:     { emoji: '🛡️', label: 'Trap Avoidance',      color: '#059669', description: 'Avoid common mistakes' },
-  stress_management:  { emoji: '🧘', label: 'Stress Management',   color: '#6366F1', description: 'Stay calm and focused' },
+const CATEGORY_META: Record<string, { emoji: string; label: string; description: string }> = {
+  time_management:    { emoji: '⏱️', label: 'Time management',    description: 'Use your exam time wisely' },
+  elimination:        { emoji: '✂️', label: 'Elimination',         description: 'Narrow down the options' },
+  estimation:         { emoji: '🎯', label: 'Estimation',          description: 'Quick approximate answers' },
+  pattern_recognition:{ emoji: '🔍', label: 'Pattern recognition', description: 'Spot the question type fast' },
+  negative_marking:   { emoji: '⚠️', label: 'Negative marking',    description: 'Protect your score' },
+  speed_tricks:       { emoji: '⚡', label: 'Speed tricks',        description: 'Calculate faster' },
+  trap_avoidance:     { emoji: '🛡️', label: 'Trap avoidance',      description: 'Avoid common mistakes' },
+  stress_management:  { emoji: '🧘', label: 'Stress management',   description: 'Stay calm and focused' },
 };
 
 function getCategoryMeta(cat: string) {
-  return CATEGORY_META[cat] ?? { emoji: '📘', label: cat.replace(/_/g, ' '), color: '#94A3B8', description: '' };
+  return CATEGORY_META[cat] ?? { emoji: '📘', label: cat.replace(/_/g, ' '), description: '' };
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -112,222 +116,143 @@ export default function StrategyBankPage() {
 
   const categories = Object.keys(CATEGORY_META);
 
+  // Opened by a link to one strategy: back goes to where the child came from.
+  const goBack = () => {
+    if (window.history.length > 1) router.back();
+    else router.push('/learn');
+  };
+
   return (
     <div className="min-h-screen bg-paper pb-24">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        {cameByLink ? (
-          <button
-            type="button"
-            onClick={() => {
-              if (window.history.length > 1) router.back();
-              else router.push('/learn');
-            }}
-            aria-label="Back"
-            className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center"
-          >
-            &larr;
-          </button>
-        ) : (
-          <Link href="/practice/exam-tips" aria-label="Back" className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center">&larr;</Link>
-        )}
-        <div className="flex-1">
-          <h1 className="text-white text-title">Strategy Bank</h1>
-          <p className="text-white/70 text-sm font-medium">{strategies.length} exam strategies &middot; Solve like a topper!</p>
-        </div>
-        <span className="text-2xl" aria-hidden="true">🧠</span>
-      </div>
+      <PageHeader
+        title="Strategy bank"
+        subtitle={<>{strategies.length} exam strategies &middot; Solve like a topper!</>}
+        onBack={cameByLink ? goBack : undefined}
+        backHref={cameByLink ? undefined : '/practice/exam-tips'}
+        backLabel="Back"
+      />
 
-      <div className="max-w-lg mx-auto px-4 pt-5">
-        {/* Intro */}
-        <div className="bg-white rounded-card px-4 py-3 border-2 border-line mb-5 flex items-start gap-3">
-          <Sparky mood="happy" size={36} />
-          <div>
-            <p className="text-sm font-bold text-ink">These aren&apos;t just math tricks...</p>
-            <p className="text-sm text-ink-muted mt-0.5">
-              They&apos;re exam strategies that toppers use. Each one can save you minutes!
-            </p>
-          </div>
-        </div>
+      <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
+        <SparkyIntro
+          title="These aren't just maths tricks..."
+          line="They're exam strategies that toppers use. Each one can save you minutes!"
+        />
 
         {/* Category filter */}
-        <div className="flex gap-1.5 mb-5 overflow-x-auto pb-1 flex-wrap">
-          <button
-            onClick={() => setSelectedCategory(null)}
-            className={`min-h-[48px] px-4 rounded-full text-sm font-bold border-2 shrink-0 transition-colors ${
-              selectedCategory === null
-                ? 'bg-action text-white border-ink'
-                : 'bg-white text-ink border-line'
-            }`}
-          >
+        <FilterRow label="Kind of strategy">
+          <FilterChip selected={selectedCategory === null} onClick={() => setSelectedCategory(null)}>
             All{selectedCategory === null && !loading ? ` (${strategies.length})` : ''}
-          </button>
+          </FilterChip>
           {categories.map((cat) => {
             const meta = getCategoryMeta(cat);
-            const isActive = selectedCategory === cat;
             return (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`min-h-[48px] px-4 rounded-full text-sm font-bold border-2 shrink-0 transition-colors flex items-center gap-1 ${
-                  isActive
-                    ? 'bg-action text-white border-ink'
-                    : 'bg-white text-ink border-line'
-                }`}
-              >
-                <span aria-hidden="true">{meta.emoji}</span>
-                <span>{meta.label}</span>
-              </button>
+              <FilterChip key={cat} selected={selectedCategory === cat} onClick={() => setSelectedCategory(cat)} emoji={meta.emoji}>
+                {meta.label}
+              </FilterChip>
             );
           })}
-        </div>
+        </FilterRow>
 
         {/* Loading */}
-        {loading && (
-          <div className="space-y-3">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="bg-white rounded-card p-4 border-2 border-line animate-pulse h-24" />
-            ))}
-          </div>
-        )}
+        {loading && <LoadingState rows={4} label="Getting the strategies ready" />}
 
         {/* Strategy cards grouped by category */}
-        {!loading && (
+        {!loading && strategies.length > 0 && (
           <div className="space-y-6">
             {Array.from(grouped.entries()).map(([category, categoryStrategies]) => {
               const meta = getCategoryMeta(category);
               return (
-                <div key={category}>
+                <section key={category}>
                   {/* Category header */}
                   {!selectedCategory && (
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="text-lg">{meta.emoji}</span>
-                      <div>
-                        <h2 className="text-title text-ink">{meta.label}</h2>
-                        <p className="text-sm text-ink-muted font-medium">{meta.description}</p>
-                      </div>
-                      <span className="ml-auto text-sm font-bold text-ink-muted bg-soft rounded-full px-2 py-0.5">
-                        {categoryStrategies.length}
-                      </span>
+                    <div className="mb-3">
+                      <SectionTitle>
+                        <span aria-hidden="true">{meta.emoji} </span>{meta.label}
+                      </SectionTitle>
+                      <p className="text-label text-ink-muted mt-1">
+                        {meta.description}{meta.description ? ' · ' : ''}{categoryStrategies.length} {categoryStrategies.length === 1 ? 'strategy' : 'strategies'}
+                      </p>
                     </div>
                   )}
 
                   {/* Strategy cards */}
-                  <div className="space-y-3">
+                  <ul className="space-y-3">
                     {categoryStrategies.map((s) => {
                       const isExpanded = expandedId === s.id;
                       return (
-                        <div
+                        <li
                           key={s.id}
                           id={`strategy-${s.id}`}
-                          className="bg-white rounded-card border-2 border-line border-l-[10px] overflow-hidden scroll-mt-24"
-                          style={{ borderLeftColor: meta.color }}
+                          className={cardClass({ pad: 'none', className: 'overflow-hidden scroll-mt-24' })}
                         >
                           {/* Collapsed header */}
                           <button
+                            type="button"
+                            aria-expanded={isExpanded}
                             onClick={() => {
                               if (!isExpanded) logContentView('strategy', s.id);
                               setExpandedId(isExpanded ? null : s.id);
                             }}
-                            className="w-full px-4 py-3.5 flex items-center gap-3 text-left active:bg-soft transition-colors"
+                            className="w-full px-4 py-3 min-h-[64px] flex items-center gap-3 text-left active:bg-soft transition-colors"
                           >
-                            <span className="text-xl shrink-0">{s.emoji}</span>
-                            <div className="flex-1 min-w-0">
-                              <p className="text-sm font-extrabold text-ink leading-tight">{s.name}</p>
-                              <p className="text-sm text-ink-muted font-medium mt-0.5 line-clamp-1">{s.description}</p>
-                            </div>
-                            <div className="flex items-center gap-2 shrink-0">
-                              {s.estimatedTimeSaved && (
-                                <span className="text-sm font-bold text-ink bg-soft px-2 py-0.5 rounded-full hidden sm:block">
-                                  {s.estimatedTimeSaved}
-                                </span>
-                              )}
-                              <span
-                                className="text-ink-muted transition-transform duration-200 text-sm"
-                                style={{ transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
-                              >
-                                ▾
-                              </span>
-                            </div>
+                            <span className="w-12 h-12 rounded-tile border-2 border-line bg-soft flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
+                              {s.emoji}
+                            </span>
+                            <span className="flex-1 min-w-0">
+                              <span className="block font-display text-title text-ink">{s.name}</span>
+                              <span className="block text-label text-ink-muted line-clamp-1">{s.description}</span>
+                            </span>
+                            <OpenChevron open={isExpanded} />
                           </button>
 
                           {/* Expanded detail */}
                           {isExpanded && (
-                            <div className="px-4 pb-4 space-y-3 animate-fade-in">
-                              {/* Divider */}
-                              <div className="border-t-2 border-line" />
-
-                              {/* When to use */}
-                              <div className="flex items-start gap-2">
-                                <span className="text-sm shrink-0 mt-0.5">🕐</span>
-                                <div>
-                                  <p className="text-sm font-extrabold text-ink-muted">When to Use</p>
-                                  <p className="text-sm text-ink font-medium mt-0.5">{s.whenToUse}</p>
-                                </div>
-                              </div>
-
-                              {/* How it works */}
-                              <div className="flex items-start gap-2">
-                                <span className="text-sm shrink-0 mt-0.5">⚙️</span>
-                                <div>
-                                  <p className="text-sm font-extrabold text-ink-muted">How It Works</p>
-                                  <p className="text-sm text-ink font-medium mt-0.5 leading-relaxed">{s.howItWorks}</p>
-                                </div>
-                              </div>
+                            <div className="px-4 pb-4 pt-3 space-y-3 border-t-2 border-line animate-fade-in">
+                              <Note label="When to use" tone="plain" emoji="🕐">{s.whenToUse}</Note>
+                              <Note label="How it works" tone="plain" emoji="⚙️">{s.howItWorks}</Note>
 
                               {/* Example scenario */}
                               {s.example && (
-                                <div className="bg-soft rounded-control p-3 border-2 border-line space-y-2">
-                                  <p className="text-sm font-extrabold text-ink-muted">Example</p>
-                                  <div className="space-y-1.5">
+                                <Note label="Example">
+                                  <dl className="space-y-1.5 mt-1">
                                     <div className="flex items-start gap-2">
-                                      <span className="text-sm text-ink-muted font-bold shrink-0 mt-0.5">Scenario:</span>
-                                      <p className="text-sm text-ink font-medium">{s.example.scenario}</p>
+                                      <dt className="text-ink-muted shrink-0">Scenario:</dt>
+                                      <dd>{s.example.scenario}</dd>
                                     </div>
                                     <div className="flex items-start gap-2">
-                                      <span className="text-sm text-ink-muted font-bold shrink-0 mt-0.5">Action:</span>
-                                      <p className="text-sm text-ink font-medium">{s.example.action}</p>
+                                      <dt className="text-ink-muted shrink-0">Action:</dt>
+                                      <dd>{s.example.action}</dd>
                                     </div>
                                     <div className="flex items-start gap-2">
-                                      <span className="text-sm text-ink-muted font-bold shrink-0 mt-0.5">Result:</span>
-                                      <p className="text-sm text-ink font-bold">{s.example.result}</p>
+                                      <dt className="text-ink-muted shrink-0">Result:</dt>
+                                      <dd className="font-extrabold">{s.example.result}</dd>
                                     </div>
-                                  </div>
-                                </div>
+                                  </dl>
+                                </Note>
                               )}
 
                               {/* Sparky tip */}
                               {s.sparkyTip && (
-                                <div className="bg-soft rounded-control p-3 border-2 border-line flex items-start gap-2">
-                                  <Sparky mood="happy" size={28} />
-                                  <div>
-                                    <p className="text-sm font-extrabold text-ink-muted">Sparky Says</p>
-                                    <p className="text-sm text-ink font-medium mt-0.5 italic leading-snug">{s.sparkyTip}</p>
-                                  </div>
-                                </div>
+                                <Note label="Sparky says" sparky="happy">{s.sparkyTip}</Note>
                               )}
 
                               {/* Footer: time saved + difficulty + grade range */}
                               <div className="flex items-center gap-2 flex-wrap pt-1">
                                 {s.estimatedTimeSaved && (
-                                  <span className="text-sm font-bold text-ink bg-soft px-2 py-0.5 rounded-full border-2 border-line">
-                                    Saves {s.estimatedTimeSaved}
-                                  </span>
+                                  <span className="ui-chip">Saves {s.estimatedTimeSaved}</span>
                                 )}
-                                <span className="text-sm font-bold text-ink-muted bg-soft px-2 py-0.5 rounded-full">
-                                  {s.difficulty === 1 ? 'Beginner' : 'Advanced'}
-                                </span>
-                                <span className="text-sm font-bold text-ink-muted">
+                                <span className="ui-chip">{s.difficulty === 1 ? 'Beginner' : 'Advanced'}</span>
+                                <span className="text-caption text-ink-muted">
                                   Grades {s.gradeRange[0]}–{s.gradeRange[1]}
                                 </span>
                               </div>
                             </div>
                           )}
-                        </div>
+                        </li>
                       );
                     })}
-                  </div>
-                </div>
+                  </ul>
+                </section>
               );
             })}
           </div>
@@ -335,16 +260,11 @@ export default function StrategyBankPage() {
 
         {/* Empty state */}
         {!loading && strategies.length === 0 && (
-          <div className="flex flex-col items-center gap-4 py-12">
-            <Sparky mood="thinking" size={64} />
-            <p className="text-sm font-bold text-ink-muted">No strategies found.</p>
-            <button
-              onClick={() => setSelectedCategory(null)}
-              className="min-h-[48px] px-4 text-sm text-action font-bold underline"
-            >
-              Show all
-            </button>
-          </div>
+          <EmptyState
+            mood="thinking"
+            title="No strategies found."
+            action={selectedCategory ? { label: 'Show all', onClick: () => setSelectedCategory(null) } : undefined}
+          />
         )}
       </div>
     </div>

@@ -1,7 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import PageHeader from '@/components/ui/PageHeader';
+import Card from '@/components/ui/Card';
+import EmptyState from '@/components/ui/EmptyState';
+import LoadingState from '@/components/ui/LoadingState';
+import { SparkyIntro, FilterChip, FilterRow, Note, OpenChevron } from '@/components/lesson/learnParts';
 import Sparky from '@/components/Sparky';
 import { logError } from '@/lib/logger';
 import { logContentView } from '@/lib/contentView';
@@ -25,33 +29,33 @@ interface Story {
 
 // ── Category metadata ─────────────────────────────────────────────────────────
 
-const CATEGORY_META: Record<string, { emoji: string; label: string; color: string }> = {
-  sports:     { emoji: '🏏', label: 'Sports',     color: '#EF4444' },
-  space:      { emoji: '🚀', label: 'Space',      color: '#8B5CF6' },
-  nature:     { emoji: '🌿', label: 'Nature',     color: '#58CC02' },
-  food:       { emoji: '🍕', label: 'Food',       color: '#F97316' },
-  money:      { emoji: '💰', label: 'Money',      color: '#EAB308' },
-  games:      { emoji: '🎮', label: 'Games',      color: '#3B82F6' },
-  geography:  { emoji: '🌍', label: 'Geography',  color: '#14B8A6' },
-  technology: { emoji: '💻', label: 'Technology',  color: '#6366F1' },
-  history:    { emoji: '📜', label: 'History',     color: '#78716C' },
-  culture:    { emoji: '🎭', label: 'Culture',     color: '#EC4899' },
-  education:  { emoji: '📚', label: 'Education',   color: '#0EA5E9' },
+const CATEGORY_META: Record<string, { emoji: string; label: string }> = {
+  sports:     { emoji: '🏏', label: 'Sports' },
+  space:      { emoji: '🚀', label: 'Space' },
+  nature:     { emoji: '🌿', label: 'Nature' },
+  food:       { emoji: '🍕', label: 'Food' },
+  money:      { emoji: '💰', label: 'Money' },
+  games:      { emoji: '🎮', label: 'Games' },
+  geography:  { emoji: '🌍', label: 'Geography' },
+  technology: { emoji: '💻', label: 'Technology' },
+  history:    { emoji: '📜', label: 'History' },
+  culture:    { emoji: '🎭', label: 'Culture' },
+  education:  { emoji: '📚', label: 'Education' },
 };
 
 function getCatMeta(cat: string) {
-  return CATEGORY_META[cat] ?? { emoji: '📘', label: cat, color: '#94A3B8' };
+  return CATEGORY_META[cat] ?? { emoji: '📘', label: cat };
 }
 
 // ── Fun factor stars ──────────────────────────────────────────────────────────
 
 function FunStars({ level }: { level: number }) {
   return (
-    <div className="flex gap-0.5">
+    <span className="inline-flex gap-0.5" role="img" aria-label={`Fun: ${level} out of 5`}>
       {[1, 2, 3, 4, 5].map((i) => (
-        <span key={i} className={`text-xs ${i <= level ? 'text-star' : 'text-line'}`}>★</span>
+        <span key={i} aria-hidden="true" className={`text-caption ${i <= level ? 'text-star' : 'text-line'}`}>★</span>
       ))}
-    </div>
+    </span>
   );
 }
 
@@ -104,115 +108,74 @@ export default function MathStoriesPage() {
 
   return (
     <div className="min-h-screen bg-paper pb-24">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        <Link href="/learn" aria-label="Back" className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center">&larr;</Link>
-        <div className="flex-1">
-          <h1 className="text-white text-title">Math Stories</h1>
-          <p className="text-white/70 text-sm font-medium">{stories.length} stories &middot; Math in the real world!</p>
-        </div>
-        <span className="text-2xl" aria-hidden="true">📖</span>
-      </div>
+      <PageHeader
+        title="Maths stories"
+        subtitle={<>{stories.length} stories &middot; Maths in the real world!</>}
+        backHref="/learn"
+        backLabel="Back"
+      />
 
-      <div className="max-w-lg mx-auto px-4 pt-5">
-        {/* Intro */}
-        <div className="bg-white rounded-card px-4 py-3 border-2 border-line mb-5 flex items-start gap-3">
-          <Sparky mood="happy" size={36} />
-          <div>
-            <p className="text-sm font-bold text-ink">Did you know math is everywhere?</p>
-            <p className="text-sm text-ink-muted mt-0.5">
-              Cricket, rockets, pizza, money — every story ends with a Sparky challenge!
-            </p>
-          </div>
-        </div>
+      <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
+        <SparkyIntro
+          title="Did you know maths is everywhere?"
+          line="Cricket, rockets, pizza, money — every story ends with a Sparky challenge!"
+        />
 
         {/* Category filter */}
-        <div className="flex gap-1.5 mb-5 overflow-x-auto pb-1 flex-wrap">
-          <button
-            onClick={() => setSelectedCategory(null)}
-            className={`min-h-[48px] px-4 rounded-full text-sm font-bold border-2 shrink-0 transition-colors ${
-              selectedCategory === null
-                ? 'bg-action text-white border-ink'
-                : 'bg-white text-ink border-line'
-            }`}
-          >
+        <FilterRow label="Kind of story">
+          <FilterChip selected={selectedCategory === null} onClick={() => setSelectedCategory(null)}>
             All
-          </button>
+          </FilterChip>
           {categories.map((cat) => {
             const meta = getCatMeta(cat);
-            const isActive = selectedCategory === cat;
             return (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`min-h-[48px] px-4 rounded-full text-sm font-bold border-2 shrink-0 transition-colors flex items-center gap-1 ${
-                  isActive
-                    ? 'bg-action text-white border-ink'
-                    : 'bg-white text-ink border-line'
-                }`}
-              >
-                <span aria-hidden="true">{meta.emoji}</span>
-                <span>{meta.label}</span>
-              </button>
+              <FilterChip key={cat} selected={selectedCategory === cat} onClick={() => setSelectedCategory(cat)} emoji={meta.emoji}>
+                {meta.label}
+              </FilterChip>
             );
           })}
-        </div>
+        </FilterRow>
 
         {/* Loading */}
-        {loading && (
-          <div className="space-y-3">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="bg-white rounded-card p-4 border-2 border-line animate-pulse h-32" />
-            ))}
-          </div>
-        )}
+        {loading && <LoadingState rows={4} shape="card" label="Getting the stories ready" />}
 
         {/* Story cards */}
-        {!loading && (
-          <div className="space-y-4">
+        {!loading && stories.length > 0 && (
+          <ul className="space-y-3">
             {stories.map((story) => {
               const catMeta = getCatMeta(story.contextCategory);
               const isExpanded = expandedId === story.id;
               const answerShown = showAnswer.has(story.id);
 
               return (
-                <div
-                  key={story.id}
-                  className="bg-white rounded-card border-2 border-line border-l-[10px] overflow-hidden"
-                  style={{ borderLeftColor: catMeta.color }}
-                >
+                <Card key={story.id} as="li" pad="none" className="overflow-hidden">
                   {/* Card header — always visible */}
                   <button
+                    type="button"
+                    aria-expanded={isExpanded}
                     onClick={() => {
                       if (!isExpanded) logContentView('story', story.id);
                       setExpandedId(isExpanded ? null : story.id);
                     }}
-                    className="w-full px-4 pt-4 pb-3 text-left active:bg-soft transition-colors"
+                    className="w-full p-4 text-left active:bg-soft transition-colors flex items-start gap-3"
                   >
-                    <div className="flex items-start gap-3">
-                      <span className="text-3xl shrink-0">{story.emoji}</span>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="ui-chip">
-                            {catMeta.label}
-                          </span>
-                          <span className="text-sm font-bold text-ink-muted capitalize">
-                            {story.topicId.replace(/_/g, ' ')}
-                          </span>
-                          <FunStars level={story.funFactor} />
-                        </div>
-                        <h3 className="text-title text-ink leading-tight">{story.title}</h3>
-                        {!isExpanded && (
-                          <p className="text-sm text-ink-muted font-medium mt-1 line-clamp-2">{story.storyText}</p>
-                        )}
-                      </div>
-                      <span
-                        className="text-ink-muted transition-transform duration-200 text-sm shrink-0 mt-1"
-                        style={{ transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
-                      >
-                        ▾
+                    <span className="w-12 h-12 rounded-tile border-2 border-line bg-soft flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
+                      {story.emoji}
+                    </span>
+                    <span className="flex-1 min-w-0">
+                      <span className="flex items-center gap-2 flex-wrap mb-1">
+                        <span className="ui-chip">{catMeta.label}</span>
+                        <span className="text-caption text-ink-muted capitalize">
+                          {story.topicId.replace(/_/g, ' ')}
+                        </span>
+                        <FunStars level={story.funFactor} />
                       </span>
-                    </div>
+                      <span className="block font-display text-title text-ink">{story.title}</span>
+                      {!isExpanded && (
+                        <span className="block text-label text-ink-muted mt-1 line-clamp-2">{story.storyText}</span>
+                      )}
+                    </span>
+                    <span className="mt-1"><OpenChevron open={isExpanded} /></span>
                   </button>
 
                   {/* Expanded content */}
@@ -220,44 +183,39 @@ export default function MathStoriesPage() {
                     <div className="px-4 pb-4 space-y-3 animate-fade-in">
                       {/* Story text */}
                       <div className="bg-soft rounded-control p-4 border-2 border-line">
-                        <p className="text-sm text-ink font-medium leading-relaxed">{story.storyText}</p>
+                        <p className="text-body text-ink">{story.storyText}</p>
                       </div>
 
-                      {/* Math connection */}
-                      <div className="bg-white rounded-control p-3 border-2 border-line flex items-start gap-2">
-                        <span className="text-sm shrink-0">🔗</span>
-                        <div>
-                          <p className="text-sm font-extrabold text-ink-muted">Math Connection</p>
-                          <p className="text-sm text-ink font-medium mt-0.5">{story.mathConnection}</p>
-                        </div>
-                      </div>
+                      <Note label="Maths connection" tone="plain" emoji="🔗">{story.mathConnection}</Note>
 
                       {/* Sparky's question */}
                       <div className="bg-soft rounded-control p-3 border-2 border-line">
-                        <div className="flex items-start gap-2">
-                          <Sparky mood="thinking" size={28} />
-                          <div className="flex-1">
-                            <p className="text-sm font-extrabold text-ink-muted">Sparky&apos;s Challenge</p>
-                            <p className="text-sm text-ink font-semibold mt-0.5">{story.sparkyQuestion}</p>
+                        <div className="flex items-start gap-2.5">
+                          <div className="shrink-0"><Sparky mood="thinking" size={32} /></div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-caption text-ink-muted">Sparky&apos;s challenge</p>
+                            <p className="text-label text-ink mt-0.5">{story.sparkyQuestion}</p>
                           </div>
                         </div>
 
                         {/* Think about it / show hint */}
                         <div className="mt-2 flex justify-end">
                           <button
+                            type="button"
+                            aria-expanded={answerShown}
                             onClick={(e) => { e.stopPropagation(); toggleAnswer(story.id); }}
-                            className="min-h-[48px] text-sm font-bold text-action bg-white border-2 border-line px-4 rounded-full hover:border-ink transition-colors"
+                            className="min-h-[48px] text-label font-extrabold text-action bg-card border-2 border-line px-4 rounded-full hover:border-ink transition-colors"
                           >
-                            {answerShown ? 'Hide hint' : 'Think about it... 🤔'}
+                            {answerShown ? 'Hide hint' : <>Think about it... <span aria-hidden="true">🤔</span></>}
                           </button>
                         </div>
 
                         {answerShown && (
-                          <div className="mt-2 bg-hint rounded-control px-3 py-2 border-2 border-dashed border-hint-ink animate-fade-in">
-                            <p className="text-sm text-hint-ink font-bold">
+                          <div className="ui-hint mt-2 animate-fade-in" role="note">
+                            <p className="text-label">
                               Try working it out! Re-read the story for the numbers you need.
                               {story.linkedConcepts.length > 0 && (
-                                <span className="block mt-1 text-hint-ink">
+                                <span className="block mt-1">
                                   Related: {story.linkedConcepts.join(', ')}
                                 </span>
                               )}
@@ -267,32 +225,33 @@ export default function MathStoriesPage() {
                       </div>
 
                       {/* Footer */}
-                      <div className="flex items-center gap-2 flex-wrap pt-1">
-                        <span className="text-sm font-bold text-ink-muted">
-                          Grades {story.gradeRange[0]}–{story.gradeRange[story.gradeRange.length - 1]}
-                        </span>
-                        <FunStars level={story.funFactor} />
-                      </div>
+                      <p className="text-caption text-ink-muted pt-1">
+                        Grades {story.gradeRange[0]}–{story.gradeRange[story.gradeRange.length - 1]}
+                      </p>
                     </div>
                   )}
-                </div>
+                </Card>
               );
             })}
-          </div>
+          </ul>
         )}
 
         {/* Empty state */}
         {!loading && stories.length === 0 && (
-          <div className="flex flex-col items-center gap-4 py-12">
-            <Sparky mood="thinking" size={64} />
-            <p className="text-sm font-bold text-ink-muted">No stories found for this category.</p>
-            <button
-              onClick={() => setSelectedCategory(null)}
-              className="min-h-[48px] px-4 text-sm text-action font-bold underline"
-            >
-              Show all
-            </button>
-          </div>
+          selectedCategory ? (
+            <EmptyState
+              mood="thinking"
+              title="No stories found for this category."
+              action={{ label: 'Show all', onClick: () => setSelectedCategory(null) }}
+            />
+          ) : (
+            <EmptyState
+              mood="thinking"
+              title="No stories for your grade yet"
+              line="Your topics are ready for you!"
+              action={{ label: 'Go to my topics', href: '/learn' }}
+            />
+          )
         )}
       </div>
     </div>
