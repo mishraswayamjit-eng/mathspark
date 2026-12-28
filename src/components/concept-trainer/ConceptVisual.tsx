@@ -17,7 +17,7 @@ export default function ConceptVisualView({ visual }: { visual: ConceptVisual })
           {Array.from({ length: total }, (_, i) => (
             <div
               key={i}
-              className={`flex-1 flex items-center justify-center text-xs font-bold ${
+              className={`flex-1 flex items-center justify-center text-caption ${
                 i < shaded ? 'bg-action text-white' : 'bg-soft text-ink-muted'
               } ${i > 0 ? 'border-l-2 border-line' : ''}`}
             >
@@ -25,7 +25,7 @@ export default function ConceptVisualView({ visual }: { visual: ConceptVisual })
             </div>
           ))}
         </div>
-        <p className="text-xs text-ink-muted font-semibold mt-1.5">
+        <p className="text-caption text-ink-muted mt-1.5">
           {visual.label ?? `${shaded}/${total} shaded`}
         </p>
       </div>
@@ -36,24 +36,24 @@ export default function ConceptVisualView({ visual }: { visual: ConceptVisual })
     const share = Math.max(0, Math.min(100, visual.share));
     return (
       <div>
-        <p className="text-xs font-bold text-ink-muted mb-1.5">{visual.whole}</p>
-        <div className="flex w-full h-10 rounded-note overflow-hidden border-2 border-line">
+        <p className="text-caption text-ink-muted mb-1.5">{visual.whole}</p>
+        <div className="flex w-full h-12 rounded-note overflow-hidden border-2 border-line">
           <div
-            className="flex items-center justify-center bg-action text-white text-[10px] font-bold px-1 text-center leading-tight"
+            className="flex items-center justify-center bg-action text-white text-caption overflow-hidden text-center"
             style={{ width: `${share}%` }}
           >
             {share}%
           </div>
           <div
-            className="flex items-center justify-center bg-soft text-ink text-[10px] font-bold px-1 text-center leading-tight"
+            className="flex items-center justify-center bg-soft text-ink text-caption overflow-hidden text-center"
             style={{ width: `${100 - share}%` }}
           >
             {100 - share}%
           </div>
         </div>
         <div className="flex justify-between mt-1.5 gap-2">
-          <p className="text-xs text-action font-semibold leading-tight">{visual.left}</p>
-          <p className="text-xs text-ink-muted font-semibold text-right leading-tight">{visual.right}</p>
+          <p className="text-caption text-action">{visual.left}</p>
+          <p className="text-caption text-ink-muted text-right">{visual.right}</p>
         </div>
       </div>
     );
@@ -61,7 +61,7 @@ export default function ConceptVisualView({ visual }: { visual: ConceptVisual })
 
   if (visual.type === 'mapping') {
     return (
-      <table className="w-full text-sm border-collapse">
+      <table className="w-full text-label border-collapse">
         <tbody>
           {visual.rows.map((row, i) => (
             <tr key={i} className={i === 0 ? 'bg-soft' : ''}>
@@ -77,15 +77,15 @@ export default function ConceptVisualView({ visual }: { visual: ConceptVisual })
   // groups
   return (
     <div>
-      <p className="text-xs font-bold text-ink mb-2">{visual.target}</p>
-      <div className="flex gap-1.5 flex-wrap">
+      <p className="text-label text-ink mb-2">{visual.target}</p>
+      <div className="flex gap-2 flex-wrap">
         {visual.caps.map((cap, i) => (
-          <div key={i} className="flex flex-col items-center gap-1">
-            <div className="w-12 h-12 rounded-tile border-2 border-line bg-soft flex items-center justify-center text-sm font-extrabold text-ink">
+          <div key={i} className="flex flex-col items-center gap-1 w-16">
+            <div className="w-12 h-12 rounded-tile border-2 border-line bg-soft flex items-center justify-center text-label font-extrabold text-ink">
               {cap}
             </div>
             {visual.labels[i] && (
-              <span className="text-[9px] text-ink-muted font-semibold text-center leading-tight max-w-[3.5rem]">
+              <span className="text-caption text-ink-muted text-center break-words w-full">
                 {visual.labels[i]}
               </span>
             )}
@@ -93,7 +93,7 @@ export default function ConceptVisualView({ visual }: { visual: ConceptVisual })
         ))}
       </div>
       {visual.capLabel && (
-        <p className="text-xs text-ink-muted font-semibold mt-1.5">{visual.capLabel}</p>
+        <p className="text-caption text-ink-muted mt-1.5">{visual.capLabel}</p>
       )}
     </div>
   );
