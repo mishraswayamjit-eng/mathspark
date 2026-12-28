@@ -52,7 +52,7 @@ test.describe('Practise hub — /practice', () => {
     await page.goto('/practice', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await page.locator('[data-testid="practice-choices"] a[href="/chapters"]').click();
+    await page.locator('[data-testid="practice-choices"] a[href="/chapters"]').first().click();
     await page.waitForURL(/\/chapters$/, { timeout: 15_000 });
     await expect(
       page.getByRole('heading', { level: 1, name: 'Pick a topic to practise' }),

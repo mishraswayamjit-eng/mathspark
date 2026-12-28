@@ -99,6 +99,9 @@ publicTest.describe('Onboarding — Grade', () => {
 });
 
 publicTest.describe('Onboarding — Quiz, results and sign-up', () => {
+  // The built app's service worker would answer the cut-off question fetch itself.
+  publicTest.use({ serviceWorkers: 'block' });
+
   publicTest('five answers lead to the results, then to sign-up', async ({ page }) => {
     publicTest.setTimeout(120_000);
     await startQuiz(page, 4);

@@ -38,7 +38,7 @@ test.describe('Progress Report — /progress/report', () => {
     await page.goto('/progress/report', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(page.getByRole('heading', { level: 2, name: 'This week' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('heading', { level: 2, name: 'This week', exact: true }).first()).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText('Questions answered each day')).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'What to do this week' })).toBeVisible();
   });
