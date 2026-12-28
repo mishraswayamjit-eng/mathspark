@@ -39,6 +39,11 @@ export interface ExprSceneInput {
   letters?: string;
   /** The values of the letters: { x: '7' }. */
   given?: Record<string, string>;
+  /**
+   * The lesson's intro has already said every letter's value ("We know that x is 6"), so
+   * the opening line does not say "Here x is 6" again: it says what goes where, shortly.
+   */
+  givenSaid?: boolean;
   /** What the lesson says as it writes the start line. */
   firstSay?: string;
   /** Integer scenes (design V3): plus and minus of whole numbers, with a number-line strip. */
@@ -254,7 +259,7 @@ function build(input: ExprSceneInput): ExprScene {
     if (used.length === 0) refuse('no letters to put values in');
     for (const l of used) if (!values.has(l)) refuse('a letter with no value');
     given = used.map((l) => ({ letter: l, value: values.get(l) as string }));
-    write(letters, [{ say: givenSay(given), show: letters.map((t) => t.id) }], 'start');
+    write(letters, [{ say: givenSay(given, input.givenSaid === true), show: letters.map((t) => t.id) }], 'start');
 
     // Each letter term becomes "coef × value" (or the value alone), one term per move;
     // everything else comes straight down with the first move.
@@ -279,7 +284,8 @@ function build(input: ExprSceneInput): ExprScene {
     }
     if (lineText(out) !== tidy(input.start)) refuse('the start line is not the letters with their values put in');
     const plain = out.filter((t) => letters.some((s) => s.id === t.id)).map((t) => t.id);
-    frames[0] = { ...frames[0], say: 'We put the values in. ' + frames[0].say, show: [...plain, ...(frames[0].show ?? [])] };
+    // (The opening has just said what goes in, when the intro said the values.)
+    frames[0] = { ...frames[0], say: (input.givenSaid ? '' : 'We put the values in. ') + frames[0].say, show: [...plain, ...(frames[0].show ?? [])] };
     write(out, frames, 'subst');
     tokens = out;
   } else {
@@ -506,11 +512,15 @@ function build(input: ExprSceneInput): ExprScene {
   };
 }
 
-/** "x is 7. Let us work out 2x + 2 − 3." in words a voice can say. */
-function givenSay(given: NonNullable<ExprScene['given']>): string {
-  const parts = given.map((g) => `${g.letter} is ${g.value}`);
-  const list = parts.length === 1 ? parts[0] : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
-  return `Here ${list}. Let us put ${given.length === 1 ? 'that value' : 'those values'} in and work it out.`;
+/**
+ * "Here x is 7. Let us put that value in and work it out." in words a voice can say; when
+ * the intro has just said the values, the shorter "Now we put 7 in place of x and work it out."
+ * (every value on the board is still said).
+ */
+function givenSay(given: NonNullable<ExprScene['given']>, said: boolean): string {
+  const join = (parts: string[]) => (parts.length === 1 ? parts[0] : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1]);
+  if (said) return `Now we put ${join(given.map((g) => `${g.value} in place of ${g.letter}`))}${given.length > 1 ? ',' : ''} and work it out.`;
+  return `Here ${join(given.map((g) => `${g.letter} is ${g.value}`))}. Let us put ${given.length === 1 ? 'that value' : 'those values'} in and work it out.`;
 }
 
 /** The start line as the generator writes it, for comparing with the lesson's line. */

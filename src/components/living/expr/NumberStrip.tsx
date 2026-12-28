@@ -52,17 +52,42 @@ function along(x1: number, x2: number, cx: number, cy: number, t: number): { x: 
   return { x: u * u * x1 + 2 * u * t * cx + t * t * x2, y: u * u * AXIS_Y + 2 * u * t * cy + t * t * AXIS_Y };
 }
 
-/** An arrowhead at the end of the arc, pointing the way it hops. */
-function headOf(x2: number, cx: number, cy: number): string {
-  const dx = x2 - cx;
-  const dy = AXIS_Y - cy;
-  const len = Math.hypot(dx, dy) || 1;
-  const ux = dx / len;
-  const uy = dy / len;
-  const s = 6;
-  const bx = x2 - ux * s * 1.4;
-  const by = AXIS_Y - uy * s * 1.4;
-  return `M ${x2} ${AXIS_Y} L ${bx - uy * s} ${by + ux * s} L ${bx + uy * s} ${by - ux * s} Z`;
+/** How far short of the landing point a hop's arrowhead stops, so the marker (r 7, a 2 px rim) never hides it. */
+const HEAD_GAP = 11;
+
+/**
+ * A hop drawn as far as its arrowhead: the arc from x1 stops HEAD_GAP short of where it
+ * lands (the marker sits there), and the arrowhead's tip is that stopping point, pointing
+ * along the arc.
+ */
+function hopShape(x1: number, x2: number): { d: string; head: string; cx: number; top: number } {
+  const { cx, cy, top } = arcOf(x1, x2);
+  // The last point on the arc at least HEAD_GAP from the landing point.
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 24; i++) {
+    const mid = (lo + hi) / 2;
+    const p = along(x1, x2, cx, cy, mid);
+    if (Math.hypot(p.x - x2, p.y - AXIS_Y) > HEAD_GAP) lo = mid;
+    else hi = mid;
+  }
+  const t = lo;
+  const end = along(x1, x2, cx, cy, t);
+  // The arc from 0 to t is itself a quadratic, with its control point part way to (cx, cy).
+  const qx = x1 + t * (cx - x1);
+  const qy = AXIS_Y + t * (cy - AXIS_Y);
+  const d = `M ${x1} ${AXIS_Y} Q ${qx} ${qy} ${end.x} ${end.y}`;
+  // The direction of travel at t.
+  const tx = 2 * (1 - t) * (cx - x1) + 2 * t * (x2 - cx);
+  const ty = 2 * (1 - t) * (cy - AXIS_Y) + 2 * t * (AXIS_Y - cy);
+  const len = Math.hypot(tx, ty) || 1;
+  const ux = tx / len;
+  const uy = ty / len;
+  const s = 5.5;
+  const bx = end.x - ux * s * 1.4;
+  const by = end.y - uy * s * 1.4;
+  const head = `M ${end.x} ${end.y} L ${bx - uy * s} ${by + ux * s} L ${bx + uy * s} ${by - ux * s} Z`;
+  return { d, head, cx, top };
 }
 
 export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, reducedMotion, miss, timing }: Props) {
@@ -174,12 +199,12 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
   const hopView = (h: { hop: ExprHop }, live: boolean, key: string) => {
     const x1 = x(stripNumber(h.hop.from));
     const x2 = x(stripNumber(h.hop.to));
-    const { d, cx, cy, top } = arcOf(x1, x2);
+    const { d, head, cx, top } = hopShape(x1, x2);
     const ink = live ? 'var(--color-action)' : 'var(--color-ink-muted)';
     return (
       <g key={key} ref={live ? hopRef : undefined} opacity={live ? 1 : 0.35}>
         <path data-arc="" d={d} fill="none" stroke={ink} strokeWidth={live ? 2.5 : 1.5} strokeLinecap="round" pathLength={1} strokeDasharray={1} />
-        <path data-after="" d={headOf(x2, cx, cy)} fill={ink} />
+        <path data-after="" d={head} fill={ink} strokeLinejoin="round" stroke={ink} strokeWidth={1} />
         {live && (
           <text data-after="" x={cx} y={top - 5} textAnchor="middle" fontSize={13} fontWeight={700} fill={ink}>
             {h.hop.by}

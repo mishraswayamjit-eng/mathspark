@@ -155,6 +155,15 @@ function substitutionOf(labels: string[]): { letters: string; given: Record<stri
   return { letters, given };
 }
 
+/** The intro's words already say every letter's value ("x is 6", "a is 1, b is 2 and c is 3"). */
+function valuesSaid(intro: TeachBeat[], given: Record<string, string>): boolean {
+  const said = intro.map((b) => b.say).join(' ');
+  return Object.entries(given).every(([letter, value]) => {
+    const v = value.replace('.', String.raw`\.`);
+    return new RegExp(String.raw`(^|[^A-Za-z])${letter} is ${v}(?![\d.]*\d)`).test(said);
+  });
+}
+
 export function exprFromLesson(
   questionId: string,
   beats: TeachBeat[],
@@ -188,7 +197,8 @@ function ladderFromLesson(
   const base: ExprSceneInput = { id: questionId, start, firstSay: beats[first.beat].say };
   const labels = writes.filter((w) => w.label && (w.beat < first.beat || (w.beat === first.beat && w.op < first.op))).map((w) => w.text);
   const sub = substitutionOf(labels);
-  const scene = (sub ? buildExpressionScene({ ...base, ...sub }) : null) ?? buildExpressionScene(base);
+  const givenSaid = !!sub && valuesSaid(beats.slice(0, first.beat), sub.given);
+  const scene = (sub ? buildExpressionScene({ ...base, ...sub, ...(givenSaid ? { givenSaid } : {}) }) : null) ?? buildExpressionScene(base);
   if (!scene) return null;
   if (exprProblems(scene).length > 0) return null;
 

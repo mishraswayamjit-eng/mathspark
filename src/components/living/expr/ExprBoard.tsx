@@ -46,6 +46,9 @@ const TINT = 'color-mix(in srgb, var(--color-action) 6%, var(--color-card))';
 const CHECK_TINT = 'var(--color-success-soft)';
 const BASE_PX = 36;
 const MIN_PX = 15;
+/** Working notes are 0.62 of the line size, but never smaller than this on a phone. */
+const NOTE_MIN_PX = 14;
+const notePx = (px: number) => Math.max(NOTE_MIN_PX, Math.round(px * 0.62));
 
 interface Box { x: number; y: number; w: number; h: number }
 
@@ -93,8 +96,17 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       board.style.fontSize = BASE_PX + 'px';
       const natural = board.scrollWidth;
       const avail = stage.clientWidth - 16;
-      const px = Math.max(MIN_PX, Math.min(BASE_PX, Math.floor((BASE_PX * avail) / Math.max(1, natural))));
+      let px = Math.max(MIN_PX, Math.min(BASE_PX, Math.floor((BASE_PX * avail) / Math.max(1, natural))));
       board.style.fontSize = px + 'px';
+      // Labels with a smallest size (the given values) shrink less than the lines: make sure it all fits.
+      let width = board.scrollWidth;
+      while (px > MIN_PX && width > avail + 1) {
+        px -= 1;
+        board.style.fontSize = px + 'px';
+        const next = board.scrollWidth;
+        if (next >= width) break;
+        width = next;
+      }
       setFontPx(px);
     };
     fit();
@@ -176,7 +188,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       el.textContent = note.text;
       Object.assign(el.style, {
         position: 'absolute', left: '0px', top: '0px', whiteSpace: 'nowrap', lineHeight: '1.1',
-        color: ink, fontWeight: '600', fontSize: '0.62em', padding: '0.05em 0.3em', borderRadius: '0.35em',
+        color: ink, fontWeight: '600', fontSize: notePx(fontPx) + 'px', padding: '0.05em 0.3em', borderRadius: '0.35em',
         background: note.ink === 'op' ? 'var(--color-hint)' : `color-mix(in srgb, ${ink} 10%, var(--color-card))`,
         border: `1.5px solid color-mix(in srgb, ${ink} 35%, transparent)`,
       } as CSSProperties);
@@ -446,7 +458,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
     note.textContent = miss.ask.choices[miss.choice];
     note.setAttribute('aria-hidden', 'true');
     Object.assign(note.style, {
-      position: 'absolute', whiteSpace: 'nowrap', fontSize: '0.6em', fontWeight: '700', padding: '0.05em 0.3em',
+      position: 'absolute', whiteSpace: 'nowrap', fontSize: notePx(fontPx) + 'px', fontWeight: '700', padding: '0.05em 0.3em',
       borderRadius: '0.35em', background: 'var(--color-hint)', color: 'var(--color-hint-ink)',
       border: '1.5px solid color-mix(in srgb, var(--color-retry) 45%, transparent)',
     } as CSSProperties);
@@ -499,12 +511,12 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
         // A letter keeps its case and its italic: "x = 2", never "X = 2".
         if (scene.check === 'testNumber' && scene.test) {
           return (
-            <span className="text-[0.5em] font-bold text-success whitespace-nowrap">
+            <span className="font-bold text-success whitespace-nowrap" style={{ fontSize: `max(${NOTE_MIN_PX}px, 0.5em)` }}>
               <i className="font-serif">{scene.test.letter}</i> = {scene.test.value}
             </span>
           );
         }
-        return <span className="text-[0.34em] font-sans font-bold uppercase tracking-wider text-success whitespace-nowrap">check</span>;
+        return <span className="font-sans font-bold uppercase tracking-wider text-success whitespace-nowrap" style={{ fontSize: 'max(11px, 0.34em)' }}>check</span>;
       }
     }
     return <span>=</span>;
@@ -549,14 +561,14 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
         <div ref={boardRef} className="relative mx-auto w-max px-2 pt-[1.4em] pb-[2.2em] font-display text-ink" style={{ fontSize: fontPx }}>
           {scene.given && scene.given.length > 0 && (
             <div className="flex justify-end mb-[0.5em]">
-              <span className="rounded-[0.4em] border-2 border-strong bg-strong-soft px-[0.4em] py-[0.05em] text-[0.55em] font-bold text-strong">
+              <span className="rounded-[0.4em] border-2 border-strong bg-strong-soft px-[0.4em] py-[0.05em] font-bold text-strong" style={{ fontSize: `max(${NOTE_MIN_PX}px, 0.55em)` }}>
                 {scene.given.map((g, i) => (
                   <span key={g.letter}>{i > 0 ? ', ' : ''}<i className="font-serif">{g.letter}</i> = {g.value}</span>
                 ))}
               </span>
             </div>
           )}
-          <div className="grid items-center" style={{ gridTemplateColumns: 'max-content max-content', columnGap: '0.3em', rowGap: '1.45em' }}>
+          <div className="grid items-center" style={{ gridTemplateColumns: 'max-content max-content', columnGap: '0.3em', rowGap: `max(1.45em, ${NOTE_MIN_PX * 1.1 + 12}px)` }}>
             {scene.lines.map((line, l) => {
               const reached = l <= state.current;
               const fade = l === state.current ? 1 : l === state.current - 1 ? 0.85 : 0.5;
