@@ -129,6 +129,23 @@ describe('bar recipes and truth rules', () => {
     expect(scenes[7]?.answer.value).toEqual(R.q(800));
   });
 
+  it('gives one cost part a brace of its own when the parts are too narrow for their values', () => {
+    // A profit of 40 per cent: 14 parts on the selling bar, too narrow for "15".
+    const s = buildPercent({ id: 'p3', givens: [150, 40], base: R.q(150), pct: 40, k: 10, unit: RUPEES, kind: 'profit' });
+    expect(s).not.toBeNull();
+    if (!s) return;
+    expect(barProblems(s)).toEqual([]);
+    expect(s.braces.find((b) => b.id === 'one')).toEqual({ id: 'one', bar: 'C', parts: ['c0'], place: 'below' });
+    const end = barBoardAt(s, { line: s.lines.length - 1, frame: s.lines[s.lines.length - 1].frames.length - 1 });
+    expect(end.braceText.get('one')).toBe('₹15');
+    // Parts wide enough for their values are written in, with no extra brace.
+    const wide = buildPercent({ id: 'p1', givens: [500, 20], base: R.q(500), pct: 20, k: 10, unit: COUNT, kind: 'of' });
+    expect(wide?.braces.some((b) => b.id === 'one')).toBe(false);
+    // A loss of one whole part already shows what a part is worth on its own brace.
+    const loss = buildPercent({ id: 'l1', givens: [1000, 10], base: R.q(1000), pct: 10, k: 10, unit: RUPEES, kind: 'loss' });
+    expect(loss?.braces.some((b) => b.id === 'one')).toBe(false);
+  });
+
   it('draws a far bigger part short, so the small parts stay readable', () => {
     // 2500 at 4% for 4 years: at true size each year would be about 9 px wide.
     const amount = buildInterest({ id: 'a', givens: [2500, 4], principal: R.q(2500), rate: 4, years: 4, ask: 'amount' });

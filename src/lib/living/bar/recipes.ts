@@ -15,6 +15,7 @@ import type { TapeTone } from '../tape/layout';
 import { num, withUnit } from './arith';
 import { MIN_PART_PX } from '../tape/layout';
 import { BAR_W, barLayout, breakMarkX, fitsPart, labelWidth } from './board';
+import { barProblems } from './checks';
 import type { BarAsk, BarCard, BarDef, BarFrame, BarPart, BarScene, BarUnit, BarWrite, BraceDef } from './types';
 
 export const RUPEES: BarUnit = { prefix: '₹', suffix: '' };
@@ -280,7 +281,19 @@ function pctWords(shape: PctShape): string {
   return half ? `${parts} and a half` : parts;
 }
 
+/**
+ * A per cent scene. When the cost bar's parts are too narrow for their values (a profit of
+ * 30 or 40 per cent puts 13 or 14 parts on the selling bar), one cost part gets a brace of its
+ * own with its value, so the child still sees what each part is worth; if that brace would
+ * not sit cleanly, the scene is built without it, as before.
+ */
 export function buildPercent(p: PercentParams): BarScene | null {
+  const withBrace = buildPercentWith(p, true);
+  if (withBrace && barProblems(withBrace).length === 0) return withBrace;
+  return buildPercentWith(p, false);
+}
+
+function buildPercentWith(p: PercentParams, onePart: boolean): BarScene | null {
   const shape = pctShape(p.pct, p.k);
   if (!shape) return null;
   if (p.kind === 'loss' && (shape.m >= p.k || (shape.m === p.k - 1 && shape.half))) return null;
@@ -440,6 +453,15 @@ export function buildPercent(p: PercentParams): BarScene | null {
     cardFrame('cost'),
   ];
   if (fills) solve.push({ say: `Every part is ${said(tenth, unit)}.`, write: fills });
+  else if (onePart && fullCost.length > 0 && !(takenIds.length === 1 && fullCost.includes(takenIds[0]))) {
+    // Too narrow to write in: the first cost part gets a brace of its own, under the bar
+    // (not when the loss is one whole part: its brace already shows what a part is worth).
+    const partW = braceWrite('one', tenth, unit, ['card']);
+    if (partW) {
+      braces.push({ id: 'one', bar: 'C', parts: [fullCost[0]], place: 'below' });
+      solve.push({ say: `Every part is ${said(tenth, unit)}.`, write: [partW] });
+    }
+  }
   if (halfCost) {
     const hf = halfFrame();
     if (!hf) return null;
