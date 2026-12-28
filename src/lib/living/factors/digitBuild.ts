@@ -126,6 +126,10 @@ function buildWhich(input: { id: string; divisor: number; numbers: number[] }): 
   const lines: DigitLine[] = [];
   let asks = 0;
   let passing = -1;
+  // Each rule is said in full the first time; later numbers get a shorter line for the same step.
+  let sumSaid = false;
+  let altSaid = false;
+  const oddSaid = new Set<number>();
 
   values.forEach((n, i) => {
     const id = 'n' + i;
@@ -150,7 +154,8 @@ function buildWhich(input: { id: string; divisor: number; numbers: number[] }): 
         const k = part === 'four' ? 4 : part === 'eight' ? 8 : 2;
         const say = even
           ? `${n} ends in ${last}, so it is even.`
-          : `${n} ends in ${last}, so it is odd. ${k} never goes into an odd number.`;
+          : `${n} ends in ${last}, so it is odd.` + (oddSaid.has(k) ? '' : ` ${k} never goes into an odd number.`);
+        if (!even) oddSaid.add(k);
         const frame: DigitFrame = { say, rows: [rid], from: { [tokenKey(rid, 'd')]: [tile(len - 1)] }, lift: [tile(len - 1)] };
         frames.push(frame);
         lastFrame = frame;
@@ -196,7 +201,7 @@ function buildWhich(input: { id: string; divisor: number; numbers: number[] }): 
         const from: Record<string, string[]> = {};
         ds.forEach((_, j) => { from[tokenKey(sid, 'd' + j)] = [tile(j)]; });
         const sumFrame: DigitFrame = {
-          say: (done > 0 ? `Now the test for ${k}: ` : '') + `${ds.join(' plus ')} makes ${s}.`,
+          say: sumSaid ? `Its digits add up to ${s}.` : (done > 0 ? `Now the test for ${k}: ` : '') + `${ds.join(' plus ')} makes ${s}.`,
           rows: [sid],
           from,
           lift: ds.map((_, j) => tile(j)),
@@ -221,6 +226,7 @@ function buildWhich(input: { id: string; divisor: number; numbers: number[] }): 
           lift: [tokenKey(sid, 'S')],
         };
         frames.push(sumFrame, factFrame);
+        sumSaid = true;
         lastFrame = factFrame;
         if (r === 0) fit = { frame: factFrame, ask: fitAsk(s, k, q, v) };
         if (r !== 0) { pass = false; break; }
@@ -238,7 +244,9 @@ function buildWhich(input: { id: string; divisor: number; numbers: number[] }): 
         g.forEach((j, k) => { from[tokenKey(ids[p], 'd' + k)] = [tile(j)]; });
         rows.push(row(ids[p], 'alt', id, 11, sumTokens(g.map((j) => ds[j])), { part: p as 0 | 1 }));
         const places = listOf(g.map((j) => ordinal(j + 1)));
-        const say = p === 0
+        const say = altSaid
+          ? `The ${places}: ${listOf(g.map((j) => ds[j]))} make ${totals[p]}.`
+          : p === 0
           ? `Add the ${places} digits: ${listOf(g.map((j) => ds[j]))} make ${totals[0]}.`
           : `And the ${places}: ${listOf(g.map((j) => ds[j]))} make ${totals[1]}.`;
         const frame: DigitFrame = { say, rows: [ids[p]], from, lift: g.map((j) => tile(j)) };
@@ -255,7 +263,10 @@ function buildWhich(input: { id: string; divisor: number; numbers: number[] }): 
         ? 'The two totals are equal.'
         : d % 11 === 0
         ? `The two totals are ${d} apart, ${d === 11 ? 'exactly 11' : 'a multiple of 11'}.`
+        : altSaid
+        ? `${A} and ${B} are ${d} apart.`
         : `${A} and ${B} are ${d} apart: not equal, and not 11 apart.`;
+      altSaid = true;
       const frame: DigitFrame = {
         say,
         rows: [xid],

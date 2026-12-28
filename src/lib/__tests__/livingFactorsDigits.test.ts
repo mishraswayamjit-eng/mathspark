@@ -87,6 +87,22 @@ describe('digit-test generator: shapes', () => {
     expect(said[3]).toBe('Try 3: 12 plus 3 plus 3 is 18.');
   });
 
+  it('says each rule once in a which scene, then shorter lines per number', () => {
+    const saysOf = (s: DigitScene) => s.lines.flatMap((l) => l.frames.map((f) => f.say));
+    const eighteen = saysOf(must({ id: 'which-18-1881', mode: 'which', divisor: 18, numbers: [1881, 3072, 6666, 3978] }));
+    expect(eighteen.filter((t) => t.includes('Now the test for 9')).length).toBe(1);
+    expect(eighteen).toContain('Its digits add up to 24.');
+    expect(eighteen).toContain('Its digits add up to 27.');
+    const twelve = saysOf(must({ id: 'which-12-3596', mode: 'which', divisor: 12, numbers: [3596, 1452, 8879, 1799] }));
+    expect(twelve.filter((t) => t.includes('never goes into an odd number')).length).toBe(1);
+    expect(twelve).toContain('1799 ends in 9, so it is odd. So 12 doesn\'t divide 1799 exactly.');
+    const eleven = saysOf(must({ id: 'which-11-5753', mode: 'which', divisor: 11, numbers: [5753, 9810, 2190, 9906] }));
+    expect(eleven.filter((t) => t.startsWith('Add the 1st and 3rd digits')).length).toBe(1);
+    expect(eleven.filter((t) => t.includes('not equal, and not 11 apart')).length).toBe(0);
+    expect(eleven).toContain('The 1st and 3rd: 9 and 1 make 10.');
+    expect(eleven).toContain('10 and 8 are 2 apart. So 11 doesn\'t divide 9810 exactly.');
+  });
+
   for (const [factors, direction, divisor, answer] of NUDGE) {
     it(`${factors.join(' × ')} ${direction} what for ${divisor}: ${answer}`, () => {
       const scene = must({ id: `nudge-${factors.join('x')}`, mode: 'nudge', divisor, factors, direction });
