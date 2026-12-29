@@ -19,6 +19,7 @@ import { givensBefore, startFor, storyText, type Line, type Match, type Recipe }
 import { isOp, opsOf, seek, type Op } from './ops';
 import { COUNT, RUPEES, buildInterest } from './recipes';
 import { buildPercentBack, buildPercentCard } from './recipesPercent';
+import { buildAgeRatio, buildAgeShift, buildAverage, buildSumGap } from './recipesMixed';
 import { buildInterestPrincipal, buildInterestRate, buildInterestTime, buildInterestTwo } from './recipesInterest';
 
 // ── Reading the story ────────────────────────────────────────────────────────
@@ -375,7 +376,170 @@ const percentCard: Recipe = (beats, lines, id, keyed) => {
   return out;
 };
 
+// ── Mixed stories: ages, averages, a sum with a gap ─────────────────────────
+
+/** "Diya is 39", "Nikhil is 20 years old": each name and age the question gives, in order. */
+function agesIn(question: string): Array<{ name: string; age: Q }> {
+  const out: Array<{ name: string; age: Q }> = [];
+  for (const m of Array.from(question.matchAll(/\b([A-Z][a-z]{1,10}) is (\d+)(?: years old)?\b/g))) {
+    const seen = out.find((x) => x.name === m[1]);
+    if (seen && !R.eq(seen.age, R.q(Number(m[2])))) return []; // one name, two ages: not sure which
+    if (!seen) out.push({ name: m[1], age: R.q(Number(m[2])) });
+  }
+  return out;
+}
+
+const ageShift: Recipe = (beats, lines, id, keyed) => {
+  const V = keyedOne(keyed);
+  if (V === null) return [];
+  const question = storyText(beats, 1);
+  const people = agesIn(question);
+  if (people.length !== 2 || people[0].name === people[1].name) return [];
+  const later = /\b(after|hence|later|will be|in \d+ years)\b/i.test(question);
+  const ago = /\bago\b/i.test(question);
+  if (later === ago) return [];
+  const ask: 'sum' | 'gap' = /\bsum\b/i.test(question) ? 'sum' : /\bdifference\b/i.test(question) ? 'gap' : (null as never);
+  if (!ask) return [];
+  const ops = opsOf(lines);
+  const out: Match[] = [];
+  const step = later ? '+' : '−';
+  for (const fin of ops.filter((o) => o.sym === (ask === 'sum' ? '+' : '−') && !o.pct && R.eq(o.c, q(V)))) {
+    // Each person moves by the same years, and the two new ages are the ones the last sum uses.
+    const movesOf = (age: Q) => ops.filter((o) => o.i < fin.i && isOp(o, step, age) && (R.eq(o.c, fin.a) || R.eq(o.c, fin.b)));
+    const byK = (o: Op, age: Q) => (step === '+' ? (R.eq(o.a, age) ? o.b : o.a) : o.b);
+    const pairs = movesOf(people[0].age).flatMap((x) => movesOf(people[1].age)
+      .filter((y) => R.eq(byK(x, people[0].age), byK(y, people[1].age)) && x.i !== y.i
+        && ((R.eq(x.c, fin.a) && R.eq(y.c, fin.b)) || (R.eq(x.c, fin.b) && R.eq(y.c, fin.a))))
+      .map((y) => [x, y] as [Op, Op]));
+    if (pairs.length !== 1) continue;
+    const [m0, m1] = pairs[0];
+    const k = byK(m0, people[0].age);
+    if (!new RegExp(`(^|[^\\d.])${R.toNumber(k)}\\s*years?`).test(question)) continue;
+    const first = firstOf([m0, m1]);
+    const start = startFor(beats, lines, first.line);
+    const scene = buildAgeShift({
+      id, givens: givensBefore(beats, start), names: [people[0].name, people[1].name], nows: [people[0].age, people[1].age],
+      shift: later ? k : R.neg(k), ask,
+    });
+    out.push(match(scene, first.line, fin.line, q(V)));
+  }
+  return out;
+};
+
+const ageRatio: Recipe = (beats, lines, id, keyed) => {
+  const V = keyedOne(keyed);
+  if (V === null) return [];
+  const question = storyText(beats, 1);
+  const rm = /\b([A-Z][a-z]{1,10}) : ([A-Z][a-z]{1,10}) = (\d+) : (\d+)/.exec(storyText(beats, 2));
+  if (!rm || !/ratio/i.test(question) || !/\bages?\b/i.test(question)) return [];
+  const names: [string, string] = [rm[1], rm[2]];
+  const ratio: [number, number] = [Number(rm[3]), Number(rm[4])];
+  const people = agesIn(question);
+  if (people.length !== 1) return [];
+  const known = names.indexOf(people[0].name);
+  if (known < 0) return [];
+  const ops = opsOf(lines);
+  const out: Match[] = [];
+  for (const end of ops.filter((o) => isOp(o, '×', R.q(ratio[1 - known]), undefined, q(V)))) {
+    const u = R.eq(end.a, R.q(ratio[1 - known])) ? end.b : end.a;
+    const div = ops.find((o) => o.i < end.i && isOp(o, '÷', people[0].age, R.q(ratio[known]), u));
+    if (!div) continue;
+    const start = startFor(beats, lines, div.line);
+    const scene = buildAgeRatio({ id, givens: givensBefore(beats, start), names, ratio, known: known as 0 | 1, age: people[0].age });
+    out.push(match(scene, div.line, end.line, q(V)));
+  }
+  return out;
+};
+
+/** "39 + 40 = 79", "20 + 59 + 77 = 156": a sum of two or more whole numbers. */
+function sumLine(text: string): { terms: Q[]; total: Q } | null {
+  const m = /^(\d+(?:\s*\+\s*\d+)+)\s*=\s*(\d+)$/.exec(text.trim());
+  if (!m) return null;
+  const terms = m[1].split('+').map((x) => R.q(Number(x.trim())));
+  const total = R.q(Number(m[2]));
+  return R.eq(terms.reduce((a, b) => R.add(a, b), R.ZERO), total) ? { terms, total } : null;
+}
+
+const average: Recipe = (beats, lines, id, keyed) => {
+  const V = keyedOne(keyed);
+  if (V === null || !Number.isInteger(V)) return [];
+  const question = storyText(beats, 1);
+  if (!/\baverage\b/i.test(question)) return [];
+  const ops = opsOf(lines);
+  const out: Match[] = [];
+  // Find the average: "Find the average of: 20, 59, 77".
+  const listM = /average of:?\s*((?:\d+,\s*)+\d+)/i.exec(question);
+  // The lesson's own labels: "Average of 5 numbers = 70" and "78, 74, 76, 75, ?".
+  const ofM = /average of (\d+) numbers\s*=\s*(\d+)/i.exec(question);
+  const gapM = /((?:\d+,\s*)+\d+),\s*\?/.exec(question);
+  const missM = ofM && gapM ? [ofM[0], ofM[1], ofM[2], String(gapM[1].split(',').length), gapM[1]] : null;
+  if (listM) {
+    const items = listM[1].split(',').map((x) => R.q(Number(x.trim())));
+    const total = items.reduce((a, b) => R.add(a, b), R.ZERO);
+    const div = ops.find((o) => isOp(o, '÷', total, R.q(items.length), R.q(V)));
+    const sums = lines.map((l, i) => ({ l, i, s: sumLine(l.text) })).filter((x) => x.s && (!div || x.i < div.i));
+    if (!div || sums.length === 0) return [];
+    const first = sums[0];
+    const start = startFor(beats, lines, first.l);
+    const scene = buildAverage({ id, givens: givensBefore(beats, start), items, count: items.length, mean: R.q(V), sums: sums.map((x) => x.s as { terms: Q[]; total: Q }), ask: 'mean' });
+    out.push(match(scene, first.l, div.line, R.q(V)));
+  } else if (missM) {
+    const count = Number(missM[1]);
+    const mean = R.q(Number(missM[2]));
+    const items = missM[4].split(',').map((x) => R.q(Number(x.trim())));
+    if (items.length !== Number(missM[3]) || items.length !== count - 1) return [];
+    const totOp = ops.find((o) => isOp(o, '×', R.q(count), mean));
+    const end = ops.find((o) => totOp && o.i > totOp.i && isOp(o, '−', totOp.c, undefined, R.q(V)));
+    if (!totOp || !end) return [];
+    const sums = lines.map((l, i) => ({ l, i, s: sumLine(l.text) })).filter((x) => x.s && x.i > totOp.i && x.i < end.i);
+    if (sums.length === 0) return [];
+    const start = startFor(beats, lines, totOp.line);
+    // The question's own numbers are on screen from the start.
+    const givens = Array.from(new Set([...givensBefore(beats, start), ...givensBefore(beats, { beat: 1, op: 0 })]));
+    const scene = buildAverage({ id, givens, items, count, mean, sums: sums.map((x) => x.s as { terms: Q[]; total: Q }), ask: 'missing' });
+    out.push(match(scene, totOp.line, end.line, R.q(V)));
+  }
+  return out;
+};
+
+const sumAndGap: Recipe = (beats, lines, id, keyed) => {
+  const V = keyedOne(keyed);
+  if (V === null) return [];
+  const question = storyText(beats, 1);
+  const ops = opsOf(lines);
+  const out: Match[] = [];
+  for (const sub of ops.filter((o) => isOp(o, '−'))) {
+    const half = ops.find((o) => o.i > sub.i && isOp(o, '÷', sub.c, R.q(2)));
+    if (!half) continue;
+    const S = sub.a;
+    const g = sub.b;
+    const x = half.c;
+    const big = ops.find((o) => o.i > half.i && isOp(o, '+', x, g, q(V)));
+    const ask: 'big' | 'small' | null = big ? 'big' : R.eq(x, q(V)) ? 'small' : null;
+    if (!ask) continue;
+    const story = storyBefore(beats, sub.line) + ' ' + storyText(beats, sub.line.beat + 1);
+    if (!told(story, S) || !told(question, g)) continue;
+    // The two shares' names: boys and girls, or two people whose ages add up ("Siya + Diya = 35").
+    let names: [string, string] | null = null;
+    let kind: 'count' | 'age' = 'count';
+    const fewer = /\b(boys?|girls?)\b[^.]*?\b(\d+) (?:less|fewer)(?: [a-z]+)? than (?:those won by )?(?:the )?(boys?|girls?)\b/i.exec(question);
+    if (fewer && R.eq(R.q(Number(fewer[2])), g)) names = [cap(fewer[3]), cap(fewer[1])];
+    const older = /\b([A-Z][a-z]{1,10}) will be (\d+) years older than ([A-Z][a-z]{1,10})\b/.exec(question);
+    if (older && R.eq(R.q(Number(older[2])), g)) { names = [older[1], older[3]]; kind = 'age'; }
+    if (!names) continue;
+    const start = startFor(beats, lines, sub.line);
+    const scene = buildSumGap({ id, givens: givensBefore(beats, start), names, total: S, gap: g, ask, kind });
+    out.push(match(scene, sub.line, (big ?? half).line, q(V)));
+  }
+  return out;
+};
+
+function cap(s: string): string {
+  const t = s.toLowerCase().replace(/s?$/, 's');
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
 /** Every newer recipe, in the order tried. */
-export const MORE_RECIPES: Recipe[] = [interestTime, interestRate, interestPrincipal, interestAmount, interestTwo, percentBack, percentCard];
+export const MORE_RECIPES: Recipe[] = [interestTime, interestRate, interestPrincipal, interestAmount, interestTwo, percentBack, percentCard, ageShift, ageRatio, average, sumAndGap];
 
 export { keyedIs };
