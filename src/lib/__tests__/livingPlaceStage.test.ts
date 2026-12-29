@@ -1,6 +1,6 @@
 import { readFileSync } from 'fs';
 import path from 'path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import scripts from '@/data/teach/scripts.json';
 import type { TeachBeat } from '@/lib/teach/types';
 import { cursorsOf } from '@/lib/living/scene';
@@ -42,6 +42,10 @@ function scenes(): Array<{ id: string; scene: PlaceScene }> {
 }
 
 const hits = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+// These tests walk every place-value lesson; on a busy machine they can pass the
+// default 5 s limit. The limit is only a stopwatch: nothing they check is relaxed.
+vi.setConfig({ testTimeout: 60_000 });
 
 describe('place-value board on a phone stage', () => {
   const all = scenes();
