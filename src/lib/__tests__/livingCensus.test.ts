@@ -1,0 +1,104 @@
+/**
+ * The Living Maths census for Grade 5 (planning for "Living Maths in every topic").
+ *
+ * For every Grade 5 topic: bank questions, questions with an ordinary lesson, and
+ * questions livingLessonFor serves, by board. A normal run asserts floors only: no topic
+ * may serve fewer questions than it did when the floors were set. Nothing is written.
+ *
+ *   CENSUS_WRITE=1  also rewrites the generated part of design/living-maths/G5-CENSUS.md
+ *                   (between its census markers; the hand-written text around them stays).
+ *   CENSUS_DUMP=<file>  also writes every question with its board and shape group as JSON,
+ *                   for reading the groups by eye (keep it outside the repo).
+ *
+ * The whole census (3,336 lessons through every board) takes about 3 seconds.
+ */
+
+import { existsSync, readFileSync, writeFileSync } from 'fs';
+import path from 'path';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { getTopicsForGrade } from '@/data/topicTree';
+import { censusQuestions, censusTable, type CensusQuestion, type TopicCensus } from '../../../scripts/living/census';
+import { classify, FAMILIES, groupsOf } from '../../../scripts/living/classify';
+import { BEGIN, END, censusMarkdown } from '../../../scripts/living/report';
+
+/** Served questions per topic on 29 Dec 2026 (branch notebook at 890a55c). Raise a floor when a board grows; never lower one. */
+const FLOORS: Record<string, number> = {
+  gr5_placevalue: 162,
+  gr5_operations1: 68,
+  gr5_operations2: 75,
+  gr5_divisibility: 22,
+  gr5_integers: 18,
+  gr5_bodmas: 178,
+  gr5_squares: 0,
+  gr5_hcflcm: 223,
+  gr5_algebra: 40,
+  gr5_equations: 284,
+  gr5_fractions: 220,
+  gr5_decimals: 50,
+  gr5_sequences: 0,
+  gr5_variation: 61,
+  gr5_percentage: 149,
+  gr5_profitloss: 13,
+  gr5_interest: 73,
+  gr5_speed: 50,
+  gr5_angles: 83,
+  gr5_triangles: 9,
+  gr5_area: 110,
+  gr5_counting: 0,
+  gr5_measurement: 31,
+  gr5_mixed: 0,
+};
+
+const DOC = path.join(process.cwd(), 'design', 'living-maths', 'G5-CENSUS.md');
+
+describe('Living Maths census, Grade 5', () => {
+  let qs: CensusQuestion[] = [];
+  let table: TopicCensus[] = [];
+
+  beforeAll(() => {
+    qs = censusQuestions(5);
+    table = censusTable(5, qs);
+  }, 120000);
+
+  it('covers every Grade 5 topic, each with a floor', () => {
+    const nodes = getTopicsForGrade(5).map((t) => t.id);
+    expect(table.map((t) => t.node)).toEqual(nodes);
+    expect(Object.keys(FLOORS).sort()).toEqual([...nodes].sort());
+    for (const t of table) expect(t.questions, t.node).toBeGreaterThan(0);
+  });
+
+  it('no topic serves fewer questions than its floor', () => {
+    for (const t of table) expect(t.served, `${t.node} served`).toBeGreaterThanOrEqual(FLOORS[t.node]);
+  });
+
+  it('a question is served only if it has a lesson, and by one board', () => {
+    for (const q of qs) if (q.board) expect(q.beats, q.id).not.toBeNull();
+    for (const t of table) expect(Object.values(t.byBoard).reduce((a, b) => a + b, 0)).toBe(t.served);
+  });
+
+  it('every unserved question falls in a group its chapter knows, and every family exists', () => {
+    const families = new Set(FAMILIES.map((f) => f.id));
+    for (const q of qs) {
+      if (q.board) continue;
+      const g = classify(q);
+      expect(groupsOf(q.node).map((x) => x.id), q.id).toContain(g.id);
+      if (g.family) expect(families.has(g.family), g.family).toBe(true);
+    }
+  });
+
+  it('writes the census document only when asked', () => {
+    const md = censusMarkdown(qs, table);
+    expect(md).toContain('## 1. Coverage today');
+    if (process.env.CENSUS_WRITE === '1') {
+      const block = `${BEGIN}\n\n${md}\n\n${END}`;
+      const old = existsSync(DOC) ? readFileSync(DOC, 'utf8') : '';
+      const i = old.indexOf(BEGIN);
+      const j = old.indexOf(END);
+      const next = i >= 0 && j > i ? old.slice(0, i) + block + old.slice(j + END.length) : `# Living Maths: Grade 5 census\n\n${block}\n`;
+      writeFileSync(DOC, next);
+    }
+    if (process.env.CENSUS_DUMP) {
+      writeFileSync(process.env.CENSUS_DUMP, JSON.stringify(qs.map((q) => ({ ...q, group: q.board ? null : classify(q).id }))));
+    }
+  });
+});
