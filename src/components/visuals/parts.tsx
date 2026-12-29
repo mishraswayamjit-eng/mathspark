@@ -5,13 +5,13 @@ import type { ReactNode } from 'react';
 /** Design-token colours (design/tokens.json) for SVG fills and strokes. */
 export const C = {
   ink: '#1d2a4d',
-  muted: '#5d6b8c',
+  muted: '#56648a',
   line: '#d3deee',
   soft: '#eef3fb',
   card: '#ffffff',
   action: '#4f46e5',
   actionSoft: '#e0e7ff',
-  success: '#12805c',
+  success: '#0e7653',
   successSoft: '#dff6ea',
   star: '#f5a400',
   hint: '#fff1b8',
