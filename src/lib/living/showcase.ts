@@ -97,6 +97,17 @@ export const LIVING_GROUPS: LivingGroup[] = [
     ],
   },
   {
+    board: 'ledger',
+    name: 'Money in, money out',
+    emoji: '🪙',
+    blurb: 'Profit, loss and discount as two money bars',
+    lessons: [
+      { questionId: 'EXT_G5_FP_2020_012', node: 'gr5_profitloss', title: 'Many deals, one profit', label: 'Bought and sold a saddle twice', paper: 'IPM 2020' },
+      { questionId: 'EXT_G5_FP_2022_011', node: 'gr5_profitloss', title: 'Loss as a per cent', label: 'Worth Rs.400, sold for Rs.324', paper: 'IPM 2022' },
+      { questionId: 'EXT_G5_FP_2016_032', node: 'gr5_percentage', title: 'Discount as a per cent', label: 'Rs.700 shirt sold for Rs.651', paper: 'IPM 2016' },
+    ],
+  },
+  {
     board: 'journey',
     name: 'Journeys',
     emoji: '🚄',
