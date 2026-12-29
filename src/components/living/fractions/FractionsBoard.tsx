@@ -795,7 +795,8 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       className={`relative overflow-hidden bg-paper ${PARTS.scope}`}
       style={{ width: '100%', height: 'var(--board-h)' }}
     >
-      <div ref={wallRef} className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: geo.wallW }}>
+      {/* Keyed, so it is never the column layout's wall element reused (with that element's camera clip still on it). */}
+      <div key="stage-wall" ref={wallRef} className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: geo.wallW }}>
         {/* The wall, laid out in board px and enlarged as a whole. */}
         <div className="absolute left-0 top-0" style={{ width: geo.designW, transform: `scale(${z})`, transformOrigin: '0 0' }}>
           {wall}
