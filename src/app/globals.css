@@ -61,7 +61,7 @@ button {
     color: var(--color-ink);
     font-weight: 800;
     box-shadow: var(--shadow-hard-sm);
-    transition: transform 0.08s, box-shadow 0.08s;
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
     user-select: none;
   }
   .ui-btn:active {
@@ -285,36 +285,55 @@ button {
       linear-gradient(90deg, var(--color-canvas-grid) 1px, transparent 1px);
     background-size: var(--spacing-24) var(--spacing-24);
   }
-  .animate-card-pop { animation: card-pop 0.35s ease-out; }
+}
+
+/* ── Motion (Notebook look) ──────────────────────────────────────────────────
+   One quiet language. Transform and opacity only; nothing a child must read
+   moves for longer than 600ms; the only endless loop is Sparky's idle wobble.
+
+   press        150ms   buttons sink 2px and the shadow shrinks (.ui-btn, Button,
+                        IconButton raised)
+   enter        250ms   .animate-fade-in: a page, a screen or a list item fades in
+                        and rises 6px
+   pop          250ms   .animate-card-pop (= .animate-pop-in, .animate-scale-in): a
+                        card, dialog, feedback panel or stamp settles in from 97%
+   sheet        300ms   .animate-slide-up: a bottom sheet slides up;
+                        .animate-slide-down: a toast drops in from the top
+   highlighter  300ms   .hl-wipe (below)
+   pencil path  600ms   animate-pencil-draw (tailwind.config.ts, PencilPath)
+   Sparky       3.2s    .animate-sparky-bounce and <Sparky idle>: the idle wobble
+                        (the one loop); .animate-sparky-dance: one cheer, 600ms
+   +XP          1.4s    .animate-xp-float rises for 280ms, holds, then fades
+
+   Under prefers-reduced-motion every animation and transition finishes at
+   once (the block at the end of this section): nothing waits on motion to
+   become visible, and the +XP chip simply stays where it is. */
+.animate-fade-in      { animation: fade-in 250ms ease-out; }
+.animate-card-pop,
+.animate-pop-in       { animation: card-pop 250ms ease-out; }
+.animate-scale-in     { animation: card-pop 250ms ease-out both; }
+.animate-stage-crossfade { animation: fade-in 250ms ease-out; }
+.animate-slide-up     { animation: slide-up 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.animate-slide-down   { animation: slide-down 250ms ease-out; }
+.animate-flashcard-slide-up { animation: flashcard-slide-up 250ms ease-out; }
+.animate-sparky-bounce {
+  animation: sparky-idle 3.2s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+.animate-sparky-dance { animation: sparky-cheer 600ms ease-out 1; }
+.animate-xp-float     { animation: xp-float 1.4s ease-out forwards; }
+.animate-combo-bounce { animation: combo-bounce 250ms ease-out; }
+/* The last seconds of a timed round: three slow pulses, then still. */
+.animate-timer-urgent { animation: timer-urgent 1s ease-in-out 3; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
 }
 
 @keyframes card-pop {
-  0%   { transform: scale(0.92); opacity: 0.4; }
-  60%  { transform: scale(1.03); }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-/* ── Duolingo-style animation keyframes ──────────────────────────────────── */
-
-@keyframes confetti-fall {
-  0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
-  100% { transform: translateY(90vh)  rotate(360deg); opacity: 0; }
-}
-
-@keyframes sparky-bounce {
-  0%, 100% { transform: translateY(0);    }
-  50%       { transform: translateY(-12px); }
-}
-
-@keyframes sparky-dance {
-  0%, 100% { transform: rotate(-15deg); }
-  50%       { transform: rotate(15deg);  }
-}
-
-@keyframes sparky-wave {
-  0%, 100% { transform: rotate(0);     }
-  25%       { transform: rotate(20deg); }
-  75%       { transform: rotate(-5deg); }
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1);    }
 }
 
 @keyframes slide-up {
@@ -322,24 +341,70 @@ button {
   to   { transform: translateY(0);    }
 }
 
+@keyframes slide-down {
+  from { transform: translateX(-50%) translateY(-12px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0);     opacity: 1; }
+}
+
+@keyframes flashcard-slide-up {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+
+/* Sparky's idle wobble: the same as <Sparky idle> (src/components/Sparky.tsx). */
+@keyframes sparky-idle {
+  0%, 100% { transform: rotate(-2deg);  }
+  50%      { transform: rotate(2.5deg); }
+}
+
+/* One cheer: two small hops. */
+@keyframes sparky-cheer {
+  0%, 50%, 100% { transform: translateY(0);    }
+  25%, 75%      { transform: translateY(-6px); }
+}
+
 @keyframes xp-float {
-  0%   { transform: translateY(0)     scale(1);   opacity: 1; }
-  60%  { transform: translateY(-60px) scale(1.3); opacity: 1; }
-  100% { transform: translateY(-90px) scale(1);   opacity: 0; }
+  0%   { transform: translateY(8px); opacity: 0; }
+  20%  { transform: translateY(0);   opacity: 1; }
+  80%  { transform: translateY(0);   opacity: 1; }
+  100% { transform: translateY(0);   opacity: 0; }
 }
 
-@keyframes count-up-pulse {
-  0%, 100% { transform: scale(1);    }
-  50%       { transform: scale(1.15); }
+@keyframes combo-bounce {
+  from { transform: scale(0.9); opacity: 0.6; }
+  to   { transform: scale(1);   opacity: 1;   }
 }
 
-.animate-xp-float   { animation: xp-float 1.4s ease-out forwards; }
-.animate-count-pulse { animation: count-up-pulse 0.15s ease-in-out; }
+@keyframes timer-urgent {
+  0%, 100% { opacity: 1;    }
+  50%      { opacity: 0.55; }
+}
 
-@keyframes pop-in {
-  0%   { transform: scale(0.5); }
-  80%  { transform: scale(1.1); }
-  100% { transform: scale(1);   }
+/* Confetti (src/components/Confetti.tsx): a short burst that fades halfway down. */
+@keyframes confetti-fall {
+  0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(45vh)  rotate(180deg); opacity: 0; }
+}
+
+/* Animated walkthrough (src/components/AnimatedWalkthrough.tsx). */
+@keyframes walkthrough-slide-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes step-crossfade {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes token-build {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+@keyframes answer-celebrate {
+  from { transform: scale(0.97); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
 }
 
 /* Hide scrollbar while keeping scroll functionality */
@@ -350,171 +415,6 @@ button {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
-
-@keyframes slide-down {
-  from { transform: translateX(-50%) translateY(-16px); opacity: 0; }
-  to   { transform: translateX(-50%) translateY(0);     opacity: 1; }
-}
-
-.animate-sparky-bounce  { animation: sparky-bounce 1s ease-in-out infinite; }
-.animate-sparky-dance   { animation: sparky-dance  0.5s ease-in-out infinite; }
-.animate-sparky-wave    { animation: sparky-wave   1s ease-in-out infinite; }
-.animate-slide-up       { animation: slide-up   0.3s  ease-out; }
-.animate-slide-down     { animation: slide-down 0.28s ease-out; }
-.animate-pop-in         { animation: pop-in     0.35s ease-out; }
-
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0);   }
-}
-.animate-fade-in { animation: fade-in 0.25s ease-out; }
-
-/* ── Landing page gradient mesh ──────────────────────────────────────────── */
-.gradient-mesh-hero {
-  background:
-    radial-gradient(circle at 10% 20%, rgba(88,204,2,0.08) 0%, transparent 50%),
-    radial-gradient(circle at 90% 10%, rgba(28,176,246,0.06) 0%, transparent 50%),
-    radial-gradient(circle at 50% 90%, rgba(88,204,2,0.05) 0%, transparent 50%);
-}
-
-/* ── Animated Walkthrough ──────────────────────────────────────────────────── */
-
-@keyframes walkthrough-slide-up {
-  from { transform: translateY(100%); opacity: 0; }
-  to   { transform: translateY(0);    opacity: 1; }
-}
-
-@keyframes step-crossfade {
-  from { opacity: 0; transform: translateX(32px); }
-  to   { opacity: 1; transform: translateX(0);    }
-}
-
-@keyframes token-build {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0);   }
-}
-
-@keyframes answer-celebrate {
-  0%   { transform: scale(0.9); opacity: 0; }
-  60%  { transform: scale(1.06); opacity: 1; }
-  80%  { transform: scale(0.97); }
-  100% { transform: scale(1); }
-}
-
-@keyframes sparkle-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
-  50%       { box-shadow: 0 0 14px 5px rgba(139, 92, 246, 0.35); }
-}
-
-@keyframes sparkle-icon {
-  0%, 100% { transform: scale(1)   rotate(0deg); }
-  25%       { transform: scale(1.3) rotate(-12deg); }
-  75%       { transform: scale(1.3) rotate(12deg); }
-}
-
-.btn-sparkle { animation: sparkle-glow 2.4s ease-in-out infinite; }
-.btn-sparkle .sparkle-icon { display: inline-block; animation: sparkle-icon 2.4s ease-in-out infinite; }
-
-@keyframes slide-from-right {
-  from { transform: translateX(48px); opacity: 0; }
-  to   { transform: translateX(0);    opacity: 1; }
-}
-.animate-slide-from-right { animation: slide-from-right 0.35s ease-out; }
-
-@keyframes spin-refresh {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-.animate-spin-refresh { display: inline-block; animation: spin-refresh 0.7s linear infinite; }
-
-/* ── Flashcard animations ────────────────────────────────────────────────── */
-
-@keyframes flashcard-breathe {
-  0%, 100% { box-shadow: 0 4px 24px rgba(52,211,153,0.05), 0 1px 4px rgba(0,0,0,0.3); }
-  50%      { box-shadow: 0 4px 24px rgba(52,211,153,0.12), 0 1px 4px rgba(0,0,0,0.3); }
-}
-.flashcard-breathe { animation: flashcard-breathe 3s ease-in-out infinite; }
-
-@keyframes flashcard-slide-up {
-  from { transform: scale(0.95) translateY(16px); opacity: 0; }
-  to   { transform: scale(1) translateY(0);       opacity: 1; }
-}
-.animate-flashcard-slide-up { animation: flashcard-slide-up 200ms ease-out; }
-
-/* ── Quiz Blitz animations ─────────────────────────────────────────────── */
-
-@keyframes quiz-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
-  50%      { box-shadow: 0 0 20px 4px rgba(139, 92, 246, 0.2); }
-}
-.animate-quiz-glow { animation: quiz-glow 3s ease-in-out infinite; }
-
-@keyframes quiz-icon {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  25%      { transform: scale(1.2) rotate(-8deg); }
-  75%      { transform: scale(1.2) rotate(8deg); }
-}
-.animate-quiz-icon { display: inline-block; animation: quiz-icon 2s ease-in-out infinite; }
-
-@keyframes combo-bounce {
-  0%       { transform: scale(1); }
-  30%      { transform: scale(1.25); }
-  60%      { transform: scale(0.95); }
-  100%     { transform: scale(1); }
-}
-.animate-combo-bounce { animation: combo-bounce 0.4s ease-out; }
-
-@keyframes timer-urgent {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.5; }
-}
-.animate-timer-urgent { animation: timer-urgent 0.5s ease-in-out infinite; }
-
-/* ── Pre-Exam Warm-Up animations ───────────────────────────────────────── */
-
-@keyframes warmup-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0); }
-  50%      { box-shadow: 0 0 16px 3px rgba(96, 165, 250, 0.15); }
-}
-.animate-warmup-glow { animation: warmup-glow 4s ease-in-out infinite; }
-
-
-/* ── Voice Recall animations ──────────────────────────────────────────────── */
-@keyframes voice-glow {
-  0%, 100% { box-shadow: 0 0 8px rgba(167,139,250,0.15); }
-  50%      { box-shadow: 0 0 18px rgba(167,139,250,0.35); }
-}
-.animate-voice-glow { animation: voice-glow 3s ease-in-out infinite; }
-
-@keyframes voice-pulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(167,139,250,0.3); }
-  50%      { transform: scale(1.08); box-shadow: 0 0 40px rgba(167,139,250,0.5); }
-}
-.animate-voice-pulse { animation: voice-pulse 1.5s ease-in-out infinite; }
-
-/* ── Brilliant-style answer sheet animations ──────────────────────────────── */
-
-@keyframes shake-gentle {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-3px); }
-  40% { transform: translateX(3px); }
-  60% { transform: translateX(-2px); }
-  80% { transform: translateX(2px); }
-}
-.animate-shake-gentle { animation: shake-gentle 0.4s ease-out; }
-
-@keyframes scale-in {
-  0% { transform: scale(0); opacity: 0; }
-  80% { transform: scale(1.1); opacity: 1; }
-  100% { transform: scale(1); }
-}
-.animate-scale-in { animation: scale-in 0.3s ease-out forwards; }
-
-@keyframes stage-crossfade {
-  0% { opacity: 0; transform: translateY(20px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-.animate-stage-crossfade { animation: stage-crossfade 0.5s ease-out; }
 
 /* Notebook highlighter wipe (opt-in with .hl-wipe). Motion only when the child
    has not asked for less. */
@@ -534,16 +434,23 @@ button {
   to   { background-size: 100% 100%; }
 }
 
-/* ── Accessibility: Reduced motion ─────────────────────────────────────────── */
+/* ── Accessibility: Reduced motion ─────────────────────────────────────────
+   Every CSS animation and transition finishes at once, with no delay, so the
+   final state is there on the first frame. GSAP boards check the same media
+   query themselves. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
+  /* It would end faded out: keep the +XP chip in view, still. */
+  .animate-xp-float { animation: none !important; }
 }
 
 /* Hands-on lessons: a piece tints under the pointer, and shows a clear focus ring for keyboards. */
