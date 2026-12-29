@@ -13,6 +13,15 @@
  * shows the finished picture. Moving forward, GSAP plays the move from the last state to
  * this one, with transform and opacity (and SVG attributes for turning pieces). With
  * reduced motion nothing moves: a piece that turned shows a faint outline of where it was.
+ *
+ * Two layouts (the board sizing contract, src/components/living/LivingScene.tsx):
+ *   - a box narrower than 560 px (a phone, the practice sheet, the developer gallery):
+ *     the shape on a fixed-height strip over the working, as it always was.
+ *   - the wide lesson stage: the board fills the box (`--board-h` high). The shape is drawn
+ *     as big as the room allows, in proportion (its labels from 17 to 30 px), on graph
+ *     paper, with the working under it, or beside it in a box wide enough for both
+ *     (stageLayout below). Everything on the shape is in the drawing's own units (its
+ *     viewBox), so it scales as one and nothing moves relative to anything else.
  */
 
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
@@ -27,6 +36,64 @@ import {
 } from './draw';
 
 const MOVE = 0.85;
+/** From this box width the board is drawn at stage size (BoardBox's TALL_FROM). */
+const STAGE_FROM = 560;
+/** Labels are LABEL_PX in the drawing's units: drawn from 17 to 30 px (text-stage) on the stage. */
+const MIN_LABEL = 17;
+const MAX_SCALE = 30 / LABEL_PX;
+/** The working's type on the stage: text-board, and the least it may shrink to before rows are dropped. */
+const WORK_PX = 44;
+const WORK_MIN_PX = 24;
+/** A row of working is about this many times its type size tall (the row's padding included). */
+const ROW_EM = 1.62;
+
+interface StageLayout {
+  side: boolean;
+  /** The drawing's scale (px per unit) and its size. */
+  k: number;
+  figW: number;
+  figH: number;
+  /** The working's area and its type size. */
+  workW: number;
+  workH: number;
+  font: number;
+}
+
+/**
+ * The stage layout for a box of w × h. Stacked: the shape over the working, the working
+ * tall enough for (up to) three rows. Side by side, when the box is wide enough that the
+ * shape at about half its width still draws its labels at 19 px or more: the shape on the
+ * left, the working on the right, full height.
+ */
+function stageLayout(w: number, h: number, sw: number, sh: number, rows: number): StageLayout {
+  const gap = 0;
+  const side = (() => {
+    if (w < 900) return null;
+    const figW = Math.round(w * 0.56);
+    const k = Math.min(figW / sw, (h - 16) / sh, MAX_SCALE);
+    if (k * LABEL_PX < 19) return null;
+    return { side: true, k, figW, figH: h, workW: w - figW, workH: h, font: WORK_PX };
+  })();
+  if (side) return side;
+  const want = Math.max(1, Math.min(rows, 3));
+  let best: StageLayout | null = null;
+  for (let n = want; n >= 1 && !best; n--) {
+    for (let font = WORK_PX; font >= WORK_MIN_PX; font -= 2) {
+      const workH = Math.round(n * ROW_EM * font + 16);
+      const room = h - workH - gap;
+      const k = Math.min((w - 16) / sw, (room - 12) / sh, MAX_SCALE);
+      if (k * LABEL_PX >= MIN_LABEL) {
+        best = { side: false, k, figW: w, figH: room, workW: w, workH, font };
+        break;
+      }
+    }
+  }
+  if (best) return best;
+  // A very short box: the smallest working, and the shape as big as what is left allows.
+  const workH = Math.round(ROW_EM * WORK_MIN_PX + 12);
+  const room = Math.max(0, h - workH);
+  return { side: false, k: Math.max(0.1, Math.min((w - 16) / sw, (room - 12) / sh, MAX_SCALE)), figW: w, figH: room, workW: w, workH, font: WORK_MIN_PX };
+}
 /** The corners of the box that turn over onto a triangle, and the marks they leave behind. */
 const PIECE_FILL = 'color-mix(in srgb, var(--color-star) 55%, var(--color-card))';
 const PIECE_GHOST = 'color-mix(in srgb, var(--color-star) 16%, var(--color-card))';
@@ -42,13 +109,35 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
   const prevRef = useRef<GeoState | null>(null);
   const lastKeyRef = useRef<number | null>(null);
   const [fontPx, setFontPx] = useState(size === 'compact' ? 24 : 30);
+  const [boxW, setBoxW] = useState(0);
+  const [boxH, setBoxH] = useState(0);
 
   const state = useMemo(() => geoStateAt(scene, cursor), [scene, cursor]);
   const item = (id: string) => itemById(scene, id);
   const compact = size === 'compact';
+  const onStage = boxW >= STAGE_FROM && boxH > 0;
+  const workRows = scene.lines.filter((ln) => ln.work).length;
+  const sl = useMemo(
+    () => (onStage ? stageLayout(boxW, boxH, scene.stage.w, scene.stage.h, workRows) : null),
+    [onStage, boxW, boxH, scene.stage.w, scene.stage.h, workRows],
+  );
   const stageH = compact ? 150 : 196;
-  const workH = compact ? 112 : 150;
-  const base = compact ? 24 : 30;
+  const workH = sl ? sl.workH : compact ? 112 : 150;
+  const base = sl ? sl.font : compact ? 24 : 30;
+
+  // ── The box: how much room the board has (the stage layout reads it) ──
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    const measure = () => {
+      setBoxW(root.clientWidth);
+      setBoxH(root.clientHeight);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, []);
 
   // ── Label widths, measured in the stage's own font (estimated until then) ──
   const [widths, setWidths] = useState<Map<string, number> | null>(null);
@@ -82,8 +171,11 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     const fit = () => {
       list.style.fontSize = base + 'px';
       const widest = Math.max(1, ...Array.from(list.querySelectorAll<HTMLElement>('[data-rowbody]')).map((r) => r.scrollWidth));
-      const avail = work.clientWidth - 56;
-      const px = Math.max(15, Math.min(base, Math.floor((base * avail) / widest)));
+      // On the stage the room beside a row's body (the "Check" column, the gaps, the tick)
+      // grows with the type, so solve for the size: body + 4 em fits the width.
+      const px = sl
+        ? Math.max(15, Math.min(base, Math.floor((work.clientWidth - 20) / (widest / base + 4))))
+        : Math.max(15, Math.min(base, Math.floor((base * (work.clientWidth - 56)) / widest)));
       list.style.fontSize = px + 'px';
       setFontPx(px);
     };
@@ -91,7 +183,7 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     const ro = new ResizeObserver(fit);
     ro.observe(work);
     return () => ro.disconnect();
-  }, [scene, base]);
+  }, [scene, base, sl]);
 
   // ── The camera on the working: keep the line being worked on in view ──
   useLayoutEffect(() => {
@@ -139,6 +231,9 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
       return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height };
     };
     const q = (sel: string) => root.querySelector(sel);
+    // The drawing's scale on screen: labels fly at their drawn size.
+    const sr = svg.getBoundingClientRect();
+    const drawn = sl ? Math.min(sr.width / scene.stage.w, sr.height / scene.stage.h) : 1;
     const ghost = (text: string, from: Box, color: string, px: number): HTMLElement => {
       const g = document.createElement('div');
       g.textContent = text;
@@ -151,7 +246,7 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
       overlay.appendChild(g);
       return g;
     };
-    const fly = (text: string, from: Box, to: Box, delay: number, color = 'var(--color-action)', px = LABEL_PX + 2) => {
+    const fly = (text: string, from: Box, to: Box, delay: number, color = 'var(--color-action)', px = (LABEL_PX + 2) * drawn) => {
       const g = ghost(text, from, color, px);
       track(gsap.to(g, {
         left: to.x + to.w / 2, top: to.y + to.h / 2, fontSize: fontPx * 0.8, duration: MOVE * 0.8, delay, ease: 'power2.inOut',
@@ -433,7 +528,7 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     const fillLit = (lit(p.id) && isTri) || (scene.kind === 'triArea' && state.revealed.has(scene.result.measure));
     stage.push(
       <polygon key={p.id} data-i={p.id} points={pointsAttr(pts)}
-        fill={fillLit ? TONE_FILL.a : scene.stage.items.some((i) => i.kind === 'grid' && state.rows.has(i.id)) ? 'none' : 'var(--color-card)'}
+        fill={fillLit ? TONE_FILL.a : scene.stage.items.some((i) => i.kind === 'grid' && state.rows.has(i.id)) ? 'none' : sl ? 'var(--color-topic-shape-wash)' : 'var(--color-card)'}
         fillOpacity={fillLit ? 0.9 : 1}
         stroke={missInk ?? (on ? 'var(--color-action)' : 'var(--color-ink)')} strokeWidth={on ? 3 : 2.2} strokeLinejoin="round"
         style={{ transition: 'stroke 300ms, fill 400ms' }} />,
@@ -585,6 +680,10 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
 
   const note = sketchNote(scene);
 
+  // What this move writes in the working: the mint highlighter, on the stage.
+  const frameNow = scene.lines[cursor.line]?.frames[cursor.frame];
+  const fresh = new Set<string>(sl && frameNow ? frameNow.show ?? [] : []);
+
   // The working.
   const rows: ReactNode[] = [];
   scene.lines.forEach((line, l) => {
@@ -603,7 +702,7 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
           {state.rings.has(l) && (
             <span data-ring={l} aria-hidden="true" className="absolute -inset-x-[0.35em] -inset-y-[0.08em] rounded-full border-[3px] border-success" />
           )}
-          {line.work.tokens.map((t, i, all) => tokenView(t, all[i - 1], l, visible.has(t.id), scene.fractions))}
+          {line.work.tokens.map((t, i, all) => tokenView(t, all[i - 1], l, visible.has(t.id), scene.fractions, l === cursor.line && fresh.has(t.id)))}
         </span>
         {state.ticks.has(l) && <span data-tick={l} aria-hidden="true" className="font-extrabold text-success">✓</span>}
       </div>,
@@ -616,33 +715,59 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     .map((ln) => ln.work!.text)
     .join('; ');
 
-  return (
-    <div ref={rootRef} className="relative select-none">
-      <svg ref={svgRef} viewBox={`0 0 ${scene.stage.w} ${scene.stage.h}`} preserveAspectRatio="xMidYMid meet" className="block w-full" style={{ height: stageH }}
-        role="img" aria-label={scene.title}>
-        {stage}
-        {missLayer}
-        {labels}
-        {note && (
-          <text x={note.x} y={note.y} textAnchor="end" fontSize={11} fontWeight={700} fontStyle="italic" fill="var(--color-ink-muted)">{note.text}</text>
-        )}
-      </svg>
-      <div ref={workRef} className="relative overflow-hidden border-t-2 border-line bg-card" style={{ height: workH }} aria-label={said || undefined}>
-        <div ref={listRef} className="absolute inset-x-0 top-0 px-2 pt-1 font-display text-ink" style={{ fontSize: fontPx }}>
-          {rows}
-        </div>
+  const svgEl = (
+    <svg ref={svgRef} viewBox={`0 0 ${scene.stage.w} ${scene.stage.h}`} preserveAspectRatio="xMidYMid meet"
+      className={sl ? 'block shrink-0' : 'block w-full'}
+      style={sl ? { width: scene.stage.w * sl.k, height: scene.stage.h * sl.k } : { height: stageH }}
+      role="img" aria-label={scene.title}>
+      {stage}
+      {missLayer}
+      {labels}
+      {note && (
+        <text x={note.x} y={note.y} textAnchor="end" fontSize={11} fontWeight={700} fontStyle="italic" fill="var(--color-ink-muted)">{note.text}</text>
+      )}
+    </svg>
+  );
+  const workEl = (
+    <div ref={workRef}
+      className={sl
+        ? `relative min-w-0 overflow-hidden bg-card ${sl.side ? 'flex-1 border-l-2 border-ink' : 'border-t-2 border-ink'}`
+        : 'relative overflow-hidden border-t-2 border-line bg-card'}
+      style={{ height: workH }} aria-label={said || undefined}>
+      <div ref={listRef} className={`absolute inset-x-0 top-0 font-display text-ink ${sl ? 'px-3 pt-1.5' : 'px-2 pt-1'}`} style={{ fontSize: fontPx }}>
+        {rows}
       </div>
+    </div>
+  );
+
+  return (
+    <div ref={rootRef} data-board-fit="stage"
+      className={sl ? `relative flex w-full select-none overflow-hidden bg-paper ${sl.side ? 'flex-row' : 'flex-col'}` : 'relative w-full select-none'}
+      style={sl || boxW >= STAGE_FROM ? { height: 'var(--board-h, 24rem)' } : undefined}>
+      {sl ? (
+        <>
+          <div className="flex min-h-0 min-w-0 items-center justify-center" style={sl.side ? { width: sl.figW } : { height: sl.figH }}>
+            {svgEl}
+          </div>
+          {workEl}
+        </>
+      ) : (
+        <>
+          {svgEl}
+          {workEl}
+        </>
+      )}
       <div ref={overlayRef} className="pointer-events-none absolute inset-0" aria-hidden="true" />
     </div>
   );
 }
 
-function tokenView(t: WTok, prev: WTok | undefined, line: number, shown: boolean, fractions: boolean): ReactNode {
+function tokenView(t: WTok, prev: WTok | undefined, line: number, shown: boolean, fractions: boolean, mint = false): ReactNode {
   const text = t.t === 'num' ? numText(t.v, fractions) ?? '' : t.t === 'op' ? t.s : t.t === 'open' ? '(' : ')';
   // Written as by hand: "2 × (13 + 16)", no space inside the brackets.
   const tight = !prev || t.t === 'close' || prev.t === 'open';
   return (
-    <span key={t.id} data-t={`${line}:${t.id}`} className={tight ? '' : 'ml-[0.28em]'} style={{ visibility: shown ? 'visible' : 'hidden', display: 'inline-block' }}>
+    <span key={t.id} data-t={`${line}:${t.id}`} className={`${tight ? '' : 'ml-[0.28em]'}${mint ? ' hl mint' : ''}`} style={{ visibility: shown ? 'visible' : 'hidden', display: 'inline-block' }}>
       {text}
     </span>
   );
