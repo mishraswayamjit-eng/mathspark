@@ -37,16 +37,16 @@ const FLOORS: Record<string, number> = {
   gr5_decimals: 50,
   gr5_sequences: 0,
   gr5_variation: 61,
-  gr5_percentage: 149,
-  gr5_profitloss: 13,
-  gr5_interest: 73,
+  gr5_percentage: 154,
+  gr5_profitloss: 15,
+  gr5_interest: 100,
   gr5_speed: 50,
   gr5_angles: 83,
   gr5_triangles: 9,
   gr5_area: 110,
   gr5_counting: 0,
   gr5_measurement: 31,
-  gr5_mixed: 0,
+  gr5_mixed: 20,
 };
 
 const DOC = path.join(process.cwd(), 'design', 'living-maths', 'G5-CENSUS.md');
