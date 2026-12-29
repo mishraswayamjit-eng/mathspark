@@ -2,8 +2,9 @@
  * Living Maths helpers: write a row of tokens out as text, and check the maths.
  *
  * The evaluator is a small recursive-descent parser for the notation the
- * scenes use: numbers, one letter, + − × ÷ /, brackets and implicit
- * multiplication ("4(3x − 5)", "7x/7"). It never calls eval. It is used by the
+ * scenes use: numbers, one letter, + − × ÷ /, brackets, implicit
+ * multiplication ("4(3x − 5)", "7x/7") and a square root of what follows it
+ * ("√x + 10", "√144"). It never calls eval. It is used by the
  * unit tests that guard every scene, not to grade anything a child does.
  */
 
@@ -56,7 +57,7 @@ function lex(src: string, variable: string): Tok[] {
     if (ch === '−' || ch === '-') { out.push({ t: 'op', v: '-' }); i++; continue; }
     if (ch === '×' || ch === '*') { out.push({ t: 'op', v: '*' }); i++; continue; }
     if (ch === '÷' || ch === '/') { out.push({ t: 'op', v: '/' }); i++; continue; }
-    if ('+()'.includes(ch)) { out.push({ t: 'op', v: ch }); i++; continue; }
+    if ('+()√'.includes(ch)) { out.push({ t: 'op', v: ch }); i++; continue; }
     throw new Error('Unexpected character "' + ch + '" in "' + src + '"');
   }
   return out;
@@ -68,8 +69,8 @@ export function evaluate(expr: string, variable: string, value: number): number 
   let pos = 0;
   const peek = (): Tok | undefined => toks[pos];
   const isOp = (tok: Tok | undefined, v: string) => tok !== undefined && tok.t === 'op' && tok.v === v;
-  /** Can this token start a factor (for implicit multiplication: "4(", "3x", ")(")? */
-  const startsFactor = (tok: Tok | undefined) => tok !== undefined && (tok.t !== 'op' || tok.v === '(');
+  /** Can this token start a factor (for implicit multiplication: "4(", "3x", ")(", "2√x")? */
+  const startsFactor = (tok: Tok | undefined) => tok !== undefined && (tok.t !== 'op' || tok.v === '(' || tok.v === '√');
 
   function expression(): number {
     let v = term();
@@ -97,6 +98,8 @@ export function evaluate(expr: string, variable: string, value: number): number 
   function unary(): number {
     if (isOp(peek(), '-')) { pos++; return -unary(); }
     if (isOp(peek(), '+')) { pos++; return unary(); }
+    // A square root of the number, letter or bracket straight after it. Of a negative: not a number.
+    if (isOp(peek(), '√')) { pos++; const v = primary(); return v < 0 ? NaN : Math.sqrt(v); }
     return primary();
   }
   function primary(): number {

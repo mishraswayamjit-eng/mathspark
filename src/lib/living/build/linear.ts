@@ -9,13 +9,15 @@
  *   move the unknown     − 3x on both sides
  *   move the numbers     + 34 on both sides
  *   divide               both sides by 7
+ *   square               "√x + 10 = 22": get √x alone, then square both sides (√x = 12 → x = 144)
  *   ring the answer, then check it: put the answer back into the first line
  *   finish               when the question asks for more ("4x + 1"), work that out
  *
  * Everything is worked out here, in exact fractions: no model is called, ever.
  * Narration comes from fixed sentence templates. When an equation does not fit
  * (two unknowns, x times x, a minus before a bracket, an answer that is not a
- * tidy decimal, a line too long for a phone), `buildLinearScene`
+ * tidy decimal, a line too long for a phone, a square root of anything but the
+ * unknown on its own), `buildLinearScene`
  * returns null and the question keeps its ordinary lesson.
  *
  * Every scene it makes is checked by src/lib/__tests__/livingGenerate.test.ts
@@ -358,8 +360,28 @@ export function buildLinearScene(input: LinearSceneInput): FlowScene | null {
 
 type Write = (tokens: Token[], frames: Frame[], kind?: 'check' | 'finish') => void;
 
+/**
+ * A square root of the unknown, "√x + 10 = 22": the letter, when the equation has one.
+ * The unknown must appear only under the root, once, on its own (no number times it, no
+ * bracket), so the steps are: get √x alone, then square both sides. Anything else with a
+ * root in it is refused.
+ */
+function rootOf(equation: string): string | null {
+  if (!equation.includes('√')) return null;
+  const m = /^[^√]*√\s*([a-zA-Z])(?![a-zA-Z0-9])[^√]*$/.exec(equation);
+  if (!m) refuse('root: not one square root of the unknown');
+  const letter = m[1];
+  if (equation.split(letter).length !== 2) refuse('root: the unknown outside its square root');
+  if (/[0-9.)]\s*√/.test(equation)) refuse('root: a number times the square root');
+  if (/[()]/.test(equation)) refuse('root: brackets');
+  return letter;
+}
+
 function build(input: LinearSceneInput): FlowScene {
-  const parts = input.equation.split('=');
+  const rootLetter = rootOf(input.equation);
+  // With a root, the generator works with √x as its unknown, then squares at the end.
+  const equation = rootLetter ? input.equation.replace(/√\s*/, '') : input.equation;
+  const parts = equation.split('=');
   if (parts.length !== 2) refuse('not one equals sign');
   let idN = 0;
   let noteN = 0;
@@ -368,8 +390,16 @@ function build(input: LinearSceneInput): FlowScene {
   const letterBox = { v: '' };
   let left: Item[] = readSide(parts[0], letterBox, newId);
   let right: Item[] = readSide(parts[1], letterBox, newId);
-  const letter = letterBox.v;
-  if (!letter) refuse('no unknown');
+  const variable = letterBox.v;
+  if (!variable) refuse('no unknown');
+  /** How the unknown is written on the board ("x", or "√x") and said ("x", or "the square root of x"). */
+  const letter = rootLetter ? '√' + variable : variable;
+  const spoken = rootLetter ? 'the square root of ' + variable : variable;
+  if (rootLetter) {
+    const xs = [...left, ...right].filter((it) => it.kind === 'term' && it.x) as Term[];
+    if (xs.length !== 1 || !R.isOne(xs[0].coef)) refuse('root: not √x on its own');
+    if (input.target !== undefined) refuse('root: a finish after a square root');
+  }
   const first = { left, right };
   const seed = hash(input.id);
 
@@ -382,7 +412,7 @@ function build(input: LinearSceneInput): FlowScene {
   const push = (l: Item[], r: Item[], frames: Frame[]) => write([...sideTokens(l, letter), EQ, ...sideTokens(r, letter)], frames);
 
   push(left, right, [{
-    say: input.firstSay ?? `Here is our equation. The two sides are equal. Let us find ${letter}.`,
+    say: input.firstSay ?? `Here is our equation. The two sides are equal. Let us find ${variable}.`,
     show: [...idsOf(left), 'eq', ...idsOf(right)],
   }]);
 
@@ -478,7 +508,7 @@ function build(input: LinearSceneInput): FlowScene {
         }
         const total = group.reduce((s, t) => R.add(s, t.coef), R.ZERO);
         const ink: Ink = isX ? 'a' : 'b';
-        const list = sayList(group.map((t) => sayTerm(t.coef, t.x, letter)));
+        const list = sayList(group.map((t) => sayTerm(t.coef, t.x, spoken)));
         if (R.isZero(total)) {
           frames.push({ say: cap(`On the ${name}, ${list} make nothing, so they cancel.`), lift: group.map((t) => t.id), liftInk: ink, strike: group.map((t) => t.id) });
           continue;
@@ -486,7 +516,7 @@ function build(input: LinearSceneInput): FlowScene {
         const made: Term = { kind: 'term', id: newId(), coef: total, x: isX };
         const note = newNote();
         frames.push({
-          say: cap(`On the ${name}, ${list} make ${sayTerm(total, isX, letter)}.`),
+          say: cap(`On the ${name}, ${list} make ${sayTerm(total, isX, spoken)}.`),
           lift: group.map((t) => t.id),
           liftInk: ink,
           notes: [{ id: note, place: 'slot', at: made.id, kind: 'value', ink, from: group.map((t) => t.id), text: joined(group, letter) }],
@@ -518,7 +548,7 @@ function build(input: LinearSceneInput): FlowScene {
     [L, Rt] = [Rt, L];
     push(L, Rt, [{
       say: R.isZero(a0)
-        ? `Let us swap the two sides, so the ${letter} is on the left. The two sides are still equal.`
+        ? `Let us swap the two sides, so ${rootLetter ? spoken : 'the ' + variable} is on the left. The two sides are still equal.`
         : `Let us swap the two sides, so the side with more ${letter} is on the left. The two sides are still equal.`,
       show: [...L.map((t) => t.id), 'eq', ...Rt.map((t) => t.id)],
     }]);
@@ -618,7 +648,7 @@ function build(input: LinearSceneInput): FlowScene {
     const sL = newNote();
     const sR = newNote();
     const ask = askedBothSides ? undefined : askBoth(
-      `We want ${sayTerm(lx.coef, true, letter)} on its own. What should we do?`, b, take,
+      `We want ${sayTerm(lx.coef, true, spoken)} on its own. What should we do?`, b, take,
       take
         ? `To clear the plus ${b}, we take ${b} away. We do it to both sides, so they stay equal.`
         : `To clear the minus ${b}, we add ${b}. We do it to both sides, so they stay equal.`,
@@ -638,7 +668,7 @@ function build(input: LinearSceneInput): FlowScene {
         ...(ask ? { ask } : {}),
       },
       {
-        say: `On the left, ${take ? 'plus' : 'minus'} ${b} and ${take ? 'minus' : 'plus'} ${b} cancel. ${cap(sayTerm(lx.coef, true, letter))} comes down.`,
+        say: `On the left, ${take ? 'plus' : 'minus'} ${b} and ${take ? 'minus' : 'plus'} ${b} cancel. ${cap(sayTerm(lx.coef, true, spoken))} comes down.`,
         strike: [lk.id, 'note:' + sL],
         show: [lx.id, 'eq'],
       },
@@ -658,8 +688,9 @@ function build(input: LinearSceneInput): FlowScene {
   if (L.length !== 1 || !L[0].x || Rt.length !== 1 || Rt[0].x) refuse('not down to ax = b');
   const X = L[0];
   const V = Rt[0];
-  const value = R.div(V.coef, X.coef);
-  num(value); // refuses an answer that is not a tidy decimal
+  /** What the unknown as written comes to: x, or √x when the equation has a square root. */
+  const u = R.div(V.coef, X.coef);
+  num(u); // refuses an answer that is not a tidy decimal
 
   // 6. Divide ─────────────────────────────────────────────────────────────────
   let valueId = V.id;
@@ -669,7 +700,7 @@ function build(input: LinearSceneInput): FlowScene {
     const d1 = newNote();
     const d2 = newNote();
     const vx: Term = { kind: 'term', id: newId(), coef: R.ONE, x: true };
-    const vv: Term = { kind: 'term', id: newId(), coef: value, x: false };
+    const vv: Term = { kind: 'term', id: newId(), coef: u, x: false };
     valueId = vv.id;
     const ask: FlowAsk = rotate({
       prompt: `${cap(sx)} means ${a} lots of ${letter}. How do we get to just one ${letter}?`,
@@ -687,39 +718,88 @@ function build(input: LinearSceneInput): FlowScene {
         ask,
       },
       { say: `${cap(sx)} divided by ${a} is ${letter}.`, lift: [X.id], show: [vx.id, 'eq'], from: { [vx.id]: [X.id, 'note:' + d1] }, focus: [vx.id] },
-      { say: `${cap(sayNum(V.coef))} divided by ${a} is ${sayNum(value)}.`, lift: [V.id], show: [vv.id], from: { [vv.id]: [V.id, 'note:' + d2] }, focus: [vv.id] },
+      { say: `${cap(sayNum(V.coef))} divided by ${a} is ${sayNum(u)}.`, lift: [V.id], show: [vv.id], from: { [vv.id]: [V.id, 'note:' + d2] }, focus: [vv.id] },
     ]);
   }
-  lines[lines.length - 1].frames.push({ say: `So ${letter} equals ${sayNum(value)}!`, ring: true });
+
+  // 6b. Square both sides, when it was the square root of the unknown ───────
+  let value = u;
+  if (rootLetter) {
+    if (R.sign(u) <= 0) refuse('root: the square root is not more than 0');
+    value = R.mul(u, u);
+    const un = num(u);
+    const vn = num(value);
+    const s1 = newNote();
+    const s2 = newNote();
+    const w1 = newNote();
+    const w2 = newNote();
+    const vx: Term = { kind: 'term', id: newId(), coef: R.ONE, x: true };
+    const vv: Term = { kind: 'term', id: newId(), coef: value, x: false };
+    const ask: FlowAsk = rotate({
+      prompt: `${cap(spoken)} is ${un}. How do we find ${variable} itself?`,
+      choices: ['Square both sides', 'Divide both sides by 2', 'Square the left side only'],
+      answer: 0,
+      ifNot: 'Squaring undoes a square root. We square both sides, so they stay equal.',
+    }, seed + 2);
+    write([termToken(vx.id, R.ONE, true, variable), EQ, termToken(vv.id, value, false, variable)], [
+      {
+        say: 'To undo a square root, we square both sides: we multiply each side by itself.',
+        notes: [
+          { id: s1, text: '× ' + letter, place: 'above', at: X.id, kind: 'op', ink: 'op' },
+          { id: s2, text: '× ' + un, place: 'above', at: valueId, kind: 'op', ink: 'op' },
+        ],
+        ask,
+      },
+      {
+        say: `${cap(spoken)} times ${spoken} is ${variable}.`,
+        lift: [X.id],
+        notes: [{ id: w1, text: `${letter} × ${letter}`, place: 'slot', at: vx.id, kind: 'value', ink: 'a', from: [X.id, 'note:' + s1] }],
+        show: [vx.id, 'eq'],
+        from: { [vx.id]: ['note:' + w1] },
+        focus: [vx.id],
+      },
+      {
+        say: `${un} times ${un} is ${vn}.`,
+        lift: [valueId],
+        notes: [{ id: w2, text: `${un} × ${un}`, place: 'slot', at: vv.id, kind: 'value', ink: 'a', from: [valueId, 'note:' + s2] }],
+        show: [vv.id],
+        from: { [vv.id]: ['note:' + w2] },
+        focus: [vv.id],
+      },
+    ]);
+    valueId = vv.id;
+  }
+  lines[lines.length - 1].frames.push({ say: `So ${variable} equals ${sayNum(value)}!`, ring: true });
 
   const answerLine = lines.length - 1;
 
   // 7. Check: put the answer back into the first line ───────────────────────
-  const total = buildCheck(first.left, first.right, value, valueId, letter, newId, newNote, write);
+  const total = buildCheck(first.left, first.right, value, rootLetter ? u : null, valueId, variable, newId, newNote, write);
   lines[lines.length - 1].frames.push({
-    say: `Both sides come to ${sayNum(total)}. They match, so ${letter} equals ${sayNum(value)} is right!`,
+    say: `Both sides come to ${sayNum(total)}. They match, so ${variable} equals ${sayNum(value)} is right!`,
     tick: true,
   });
 
   // 8. Finish: what the question asks for, with the answer put in ────────────
   let finish: FlowScene['finish'];
   if (input.target !== undefined) {
-    const items = readSide(input.target, { v: letter }, newId);
+    const items = readSide(input.target, { v: variable }, newId);
     if (items.some((it) => it.kind === 'group')) refuse('a bracket in what is asked for');
     if (!items.some((it) => it.kind === 'term' && it.x)) refuse('what is asked for has no unknown');
     const terms = items as Term[];
-    const result = buildFinish(terms, value, answerLine, valueId, letter, newId, newNote, write);
-    lines[lines.length - 1].frames.push({ say: cap(`So ${sayExpression(terms, letter)} is ${sayNum(result)}!`), ring: true });
-    finish = { expression: tokensToText(sideTokens(terms, letter)), value: R.toNumber(result) };
+    const result = buildFinish(terms, value, answerLine, valueId, variable, newId, newNote, write);
+    lines[lines.length - 1].frames.push({ say: cap(`So ${sayExpression(terms, variable)} is ${sayNum(result)}!`), ring: true });
+    finish = { expression: tokensToText(sideTokens(terms, variable)), value: R.toNumber(result) };
   }
 
   // A last guard: the equation as written has exactly this answer.
-  const solved = solveLinear(lines[0].text, letter);
-  if (solved === null || Math.abs(solved - R.toNumber(value)) > 1e-9) refuse('answer does not check');
+  // (With a square root: the first line, read with √x as its unknown, has exactly √x = u.)
+  const solved = solveLinear(rootLetter ? lines[0].text.replace(letter, variable) : lines[0].text, variable);
+  if (solved === null || Math.abs(solved - R.toNumber(u)) > 1e-9) refuse('answer does not check');
   return {
     id: input.id,
     title: input.equation,
-    check: { variable: letter, value: R.toNumber(value) },
+    check: { variable, value: R.toNumber(value) },
     ...(finish ? { finish } : {}),
     lines,
   };
@@ -875,12 +955,13 @@ function workOut(it: Item, value: Q, k: (id: string) => string): { v: Q; text: s
  * Returns the number both sides come to.
  */
 function buildCheck(
-  left0: Item[], right0: Item[], value: Q, valueId: string, letter: string,
+  left0: Item[], right0: Item[], value: Q, root: Q | null, valueId: string, letter: string,
   newId: () => string, newNote: () => string, write: Write,
 ): Q {
   const k = (id: string) => 'k' + id;
-  const worth = (t: Term): Q => worthAt(t, value);
-  const shown = (t: Term): string => shownAt(t, value);
+  // With a square root (√x = root, the unknown alone with no number times it): √value, worth root.
+  const worth = (t: Term): Q => (root && t.x ? root : worthAt(t, value));
+  const shown = (t: Term): string => (root && t.x ? '√' + num(value) : shownAt(t, value));
 
   // Line 1: the first line, with the answer flying into every unknown.
   const tokens1: Token[] = [];
@@ -922,7 +1003,7 @@ function buildCheck(
   // Line 2: work out each bracket and each "times".
   type Part = { id: string; v: Q; body: string; sign: '+' | '−' };
   const sides: Part[][] = [[], []];
-  const needsWork = (it: Item) => it.kind === 'group' || (it.x && !R.isOne(R.abs(it.coef)));
+  const needsWork = (it: Item) => it.kind === 'group' || (it.x && (root !== null || !R.isOne(R.abs(it.coef))));
   if ([...left0, ...right0].some(needsWork)) {
     const frames: Frame[] = [];
     const opening: Frame = { say: 'The plain numbers come straight down. Now work out each part.', show: ['eq'] };
@@ -938,7 +1019,9 @@ function buildCheck(
         }
         const id = newId();
         const note = newNote();
-        const { v, text, say, lift, fromIds } = workOut(it, value, k);
+        const { v, text, say, lift, fromIds } = root && it.kind === 'term'
+          ? { v: root, text: '√' + num(value), say: `the square root of ${num(value)} is ${num(root)}.`, lift: [k(it.id)], fromIds: [k(it.id)] }
+          : workOut(it, value, k);
         sides[si].push({ id, v, body: num(v), sign: tokenSign(v) });
         frames.push({
           say: cap(say), lift, liftInk: ink,

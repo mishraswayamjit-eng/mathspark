@@ -8,6 +8,11 @@
  *
  *   - each line is written exactly as its tokens;
  *   - each solving line is true at the answer, and the answer is its only solution;
+ *   - a solving line with the square root of the unknown ("√x + 10 = 22") has the unknown
+ *     nowhere else; read with √x as its unknown it is true at the square root of the answer
+ *     and only there (so the answer is its only solution: √ never gives one value twice),
+ *     and the answer is not negative;
+ *   - every square root of a number on the board ("√144") comes out whole or a tidy decimal;
  *   - each check line has no unknown left, and each side is worth what that side
  *     of the first line is at the answer; the last check line has the same number
  *     on both sides and is ticked;
@@ -74,11 +79,14 @@ function check(scene: FlowScene, bad: (msg: string) => void): void {
       if (right.includes(variable)) bad(`${where}: the unknown is still on the right`);
       if (scene.finish && left.trim() !== scene.finish.expression) bad(`${where}: the left side is not what is asked for`);
       if (!close(evaluate(left, variable, value), evaluate(right, variable, value))) bad(`${where}: the right side is not worth what is asked for`);
+    } else if (line.text.includes('√')) {
+      for (const p of rootLineProblems(line.text, variable, value)) bad(`${where}: ${p}`);
     } else {
       if (!close(evaluate(left, variable, value), evaluate(right, variable, value))) bad(`${where}: not true at the answer`);
       const only = solveLinear(line.text, variable);
       if (only === null || !close(only, value)) bad(`${where}: the answer is not its only solution`);
     }
+    for (const n of untidyRoots(line.text)) bad(`${where}: the square root of ${n} is not whole or a tidy decimal`);
 
     const shown: string[] = [];
     for (const frame of line.frames) {
@@ -90,6 +98,7 @@ function check(scene: FlowScene, bad: (msg: string) => void): void {
         if (note.place === 'above' && !above.has(note.at)) bad(`${where}: note ${note.id} is not over a token of the line above`);
         if (note.place === 'under' && note.at !== 'left' && note.at !== 'right') bad(`${where}: note ${note.id} is not under a side`);
         for (const s of note.from ?? []) if (!sourceOk(s, l, above)) bad(`${where}: note ${note.id} comes from nothing (${s})`);
+        for (const n of untidyRoots(note.text)) bad(`${where}: note ${note.id}: the square root of ${n} is not whole or a tidy decimal`);
         if (note.kind === 'value') {
           const target = line.tokens.find((t) => t.id === note.at);
           if (!target || target.kind !== 'term') { bad(`${where}: note ${note.id} does not become a term`); continue; }
@@ -159,6 +168,43 @@ function check(scene: FlowScene, bad: (msg: string) => void): void {
     if (!end.rings.has(scene.lines.length - 1)) bad('the finish is not ringed');
   }
   for (const { note } of Array.from(end.notes.values())) if (note.place === 'slot') bad(`working note ${note.id} is never used`);
+}
+
+/**
+ * A solving line with the square root of the unknown in it: what is untrue about it.
+ * Read with u = √x as the unknown, it must be linear in u, true at u = √answer and only
+ * there. Since √ takes each value only once (for x of 0 or more), that makes the answer
+ * the line's only solution.
+ */
+function rootLineProblems(text: string, variable: string, value: number): string[] {
+  const out: string[] = [];
+  const root = '√' + variable;
+  if (text.split(variable).length !== text.split(root).length) out.push('the unknown is not only under its square root');
+  if (!(value >= 0)) {
+    out.push('the answer is negative, so it has no square root');
+    return out;
+  }
+  const asU = text.split(root).join(variable);
+  if (asU.includes('√')) out.push('a square root of something other than the unknown');
+  const u = Math.sqrt(value);
+  const [l, r] = asU.split('=');
+  if (!close(evaluate(l, variable, u), evaluate(r, variable, u))) out.push('not true at the answer');
+  const only = solveLinear(asU, variable);
+  if (only === null || !close(only, u)) out.push('the answer is not its only solution');
+  return out;
+}
+
+/** The numbers under a square root ("√144") whose root is not whole or a decimal of at most 3 places. */
+function untidyRoots(text: string): string[] {
+  const out: string[] = [];
+  const re = /√\s*(\d+(?:\.\d+)?)/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    const n = Number(m[1]);
+    const r = Math.round(Math.sqrt(n) * 1000) / 1000;
+    if (!close(r * r, n)) out.push(m[1]);
+  }
+  return out;
 }
 
 /** The answer as the board writes it: "7", "0.5", "−3". */
