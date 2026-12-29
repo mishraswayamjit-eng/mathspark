@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect } from 'react';
-import Button from '@/components/ui/Button';
 import { logError } from '@/lib/logger';
 import { useErrorRetry } from '@/components/shell/useErrorRetry';
+import Card from '@/components/ui/Card';
+import EmptyState from '@/components/ui/EmptyState';
 
+// Kind and plain, in the Notebook look: Sparky (kind), one line, one way forward.
 export default function LeaderboardError({
   error,
   reset,
@@ -16,13 +18,18 @@ export default function LeaderboardError({
   useEffect(() => logError('[leaderboard] error boundary', error), [error]);
   const retry = useErrorRetry(reset);
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-paper gap-4 p-8 text-center">
-      <p className="text-5xl" aria-hidden="true">🏆</p>
-      <h2 className="font-display text-heading text-ink">The league is taking a short break</h2>
-      <p className="text-ink-muted text-label">
-        We couldn&apos;t load the leaderboard just now. Let&apos;s try again!
-      </p>
-      <Button onClick={retry}>Try Again</Button>
+    <div className="min-h-[80vh] flex flex-col items-center justify-center px-4 py-12">
+      <div className="w-full max-w-[460px]">
+        <Card pop pad="lg">
+          <EmptyState
+            bare
+            mood="kind"
+            title="The league is taking a short break"
+            line="We couldn&apos;t load the leaderboard just now. Let&apos;s try again!"
+            action={{ label: 'Try again', onClick: retry }}
+          />
+        </Card>
+      </div>
     </div>
   );
 }
