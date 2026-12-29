@@ -9,6 +9,9 @@ import ShareSheet from '@/components/ShareSheet';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import EmptyState from '@/components/ui/EmptyState';
+import Icon, { type IconName } from '@/components/ui/Icon';
+import TopicSticker from '@/components/ui/TopicSticker';
+import { WidePage } from '@/components/ui/PageColumn';
 import type { NextAction } from '@/lib/brain/nextAction';
 import type { WhatsNextSuggestion } from '@/lib/whatsNext';
 import type { QuestionResult } from './constants';
@@ -20,35 +23,36 @@ import { sessionEndLine, sessionScore } from './helpLadder';
 
 export function ReviewIntroScreen({ count, onStart }: { count: number; onStart: () => void }) {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen px-6 gap-6 text-center bg-paper">
-      <div className="animate-sparky-bounce">
-        <Sparky mood="encouraging" size={120} />
+    <WidePage className="min-h-screen flex items-center justify-center px-4 py-8 tab:px-0">
+      <div className="ui-card ui-card-pop w-full max-w-[600px] p-6 tab:p-10 flex flex-col items-center gap-6 text-center">
+        <div className="animate-sparky-bounce">
+          <Sparky mood="kind" size={120} />
+        </div>
+        <div className="space-y-2">
+          <h2 className="font-display text-heading tab:text-display text-ink">
+            Let&apos;s look at the tricky ones again!
+          </h2>
+          <p className="text-body text-ink-muted font-semibold">
+            {count} question{count !== 1 ? 's' : ''} to go over. You&apos;ve got this!
+          </p>
+        </div>
+        <div className="w-full max-w-sm">
+          <Button full iconEnd="arrow-right" onClick={onStart}>
+            Start
+          </Button>
+        </div>
       </div>
-      <div className="space-y-2">
-        <h2 className="font-display text-heading text-ink">
-          Let&apos;s look at the tricky ones again! <span aria-hidden="true">💪</span>
-        </h2>
-        <p className="text-body text-ink-muted font-semibold">
-          {count} question{count !== 1 ? 's' : ''} to go over. You&apos;ve got this!
-        </p>
-      </div>
-      <div className="w-full max-w-sm">
-        <Button full onClick={onStart}>
-          Start <span aria-hidden="true">→</span>
-        </Button>
-      </div>
-    </div>
+    </WidePage>
   );
 }
 
 /** One figure of the session-end card. */
-function Stat({ emoji, value, label }: { emoji: string; value: string; label: string }) {
+function Stat({ icon, value, label }: { icon: IconName; value: string; label: string }) {
   return (
-    <div className="flex-1 min-w-0 text-center px-1">
-      <p className="font-display text-heading text-ink leading-tight">
-        <span aria-hidden="true">{emoji} </span>{value}
-      </p>
-      <p className="text-caption text-ink-muted">{label}</p>
+    <div className="flex-1 min-w-0 text-center px-1 grid justify-items-center gap-1">
+      <Icon name={icon} size={30} tone={icon === 'star' ? 'star' : icon === 'streak' ? 'star' : 'action'} />
+      <p className="font-display text-heading tab:text-display text-ink leading-tight">{value}</p>
+      <p className="text-caption font-bold text-ink-muted">{label}</p>
     </div>
   );
 }
@@ -65,6 +69,7 @@ export function SessionEndScreen({
   onPractiseAgain,
   homeHref = '/home',
   shareData,
+  topicId,
 }: {
   /** The lesson's answers, in order (first answers only: the graded ones). */
   results: QuestionResult[];
@@ -83,6 +88,8 @@ export function SessionEndScreen({
     topicEmoji: string;
     parentEmail: string;
   };
+  /** The topic's id, for its sticker beside the title. */
+  topicId?: string;
 }) {
   const [showShare, setShowShare] = useState(false);
   const score = sessionScore(results);
@@ -107,8 +114,10 @@ export function SessionEndScreen({
 
   const hasNextCard = !onJourney && nextActions !== null && nextActions.length > 0;
 
+  // Phone: one column. From `tab`: the celebration on the left, what to do
+  // next and the ways on at the right.
   return (
-    <div className="flex flex-col items-center px-4 py-8 gap-5 bg-paper min-h-screen animate-fade-in">
+    <WidePage className="min-h-screen px-4 pt-6 pb-[calc(24px_+_var(--shell-bottom,0px))] tab:px-0 tab:py-8 animate-fade-in">
       <Confetti />
 
       {showShare && shareData && (
@@ -128,50 +137,59 @@ export function SessionEndScreen({
         />
       )}
 
-      <div className="animate-sparky-dance">
-        <Sparky mood="celebrating" size={112} />
-      </div>
+      <div className="mx-auto w-full max-w-[1180px] grid gap-5 tab:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] tab:gap-7 tab:items-start lap:gap-10">
+        <div className="ui-card ui-card-pop p-5 tab:p-8 grid justify-items-center gap-4 text-center">
+          <div className="flex items-end gap-4">
+            <div className="animate-sparky-dance">
+              <Sparky mood="cheering" size={112} />
+            </div>
+            {topicId ? <TopicSticker topic={topicId} size="md" tilt="right" className="mb-2" /> : null}
+          </div>
 
-      <div className="text-center space-y-1">
-        <h1 className="font-display text-display text-ink">Lesson complete!</h1>
-        {topicName ? <p className="text-label text-ink-muted">{topicName}</p> : null}
-        <p className="text-body font-bold text-ink">{line}</p>
-      </div>
+          <div className="space-y-1">
+            <h1 className="font-display text-display text-ink">Lesson complete!</h1>
+            {topicName ? <p className="text-label font-bold text-ink-muted">{topicName}</p> : null}
+            <p className="text-body font-bold text-ink">{line}</p>
+          </div>
 
-      <Card className="w-full" aria-label="How this lesson went">
-        <div className="flex items-start divide-x-2 divide-line">
-          <Stat emoji="🎯" value={`${score.correct}/${score.total}`} label="right first time" />
-          <Stat emoji="⭐" value={`+${totalXp}`} label="XP earned" />
-          <Stat emoji="🔥" value={String(score.bestRun)} label="in a row" />
+          <Card className="w-full" aria-label="How this lesson went">
+            <div className="flex items-start divide-x-2 divide-line">
+              <Stat icon="target" value={`${score.correct}/${score.total}`} label="right first time" />
+              <Stat icon="star" value={`+${totalXp}`} label="XP earned" />
+              <Stat icon="streak" value={String(score.bestRun)} label="in a row" />
+            </div>
+          </Card>
         </div>
-      </Card>
 
-      {/* What to do next: its space is held while it loads, so nothing below jumps */}
-      {onJourney ? (
-        <div className="w-full">
-          <WhatsNextSheet suggestions={whatsNextSuggestions} />
+        <div className="grid gap-5">
+          {/* What to do next: its space is held while it loads, so nothing below jumps */}
+          {onJourney ? (
+            <div className="w-full">
+              <WhatsNextSheet suggestions={whatsNextSuggestions} />
+            </div>
+          ) : nextActions === null ? (
+            <div className="w-full min-h-[190px] rounded-card border-2 border-line bg-soft animate-pulse" aria-hidden="true" />
+          ) : hasNextCard ? (
+            <NextActionCard actions={nextActions} surface="session_end" />
+          ) : null}
+
+          <div className="w-full grid gap-3">
+            {/* The next-step card carries the screen's one main button when it is there. */}
+            <Button variant={hasNextCard || onJourney ? 'secondary' : 'primary'} full icon="replay" onClick={onPractiseAgain}>
+              Practise again
+            </Button>
+            <Button variant="secondary" full icon="home" href={homeHref}>
+              Back to Home
+            </Button>
+            {shareData ? (
+              <Button variant="secondary" full icon="share" onClick={() => setShowShare(true)}>
+                Share with Parents
+              </Button>
+            ) : null}
+          </div>
         </div>
-      ) : nextActions === null ? (
-        <div className="w-full min-h-[190px] rounded-card border-2 border-line bg-soft animate-pulse" aria-hidden="true" />
-      ) : hasNextCard ? (
-        <NextActionCard actions={nextActions} surface="session_end" />
-      ) : null}
-
-      <div className="w-full space-y-3">
-        {/* The next-step card carries the screen's one main button when it is there. */}
-        <Button variant={hasNextCard || onJourney ? 'secondary' : 'primary'} full onClick={onPractiseAgain}>
-          Practise again
-        </Button>
-        <Button variant="secondary" full href={homeHref}>
-          Back to Home
-        </Button>
-        {shareData ? (
-          <Button variant="secondary" full onClick={() => setShowShare(true)}>
-            <span aria-hidden="true">📤</span> Share with Parents
-          </Button>
-        ) : null}
       </div>
-    </div>
+    </WidePage>
   );
 }
 

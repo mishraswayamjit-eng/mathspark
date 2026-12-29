@@ -1,5 +1,5 @@
 export * from './constants';
 export { LessonJourney, LessonProgressBar, XpFloat } from './ProgressUI';
 export { ReviewIntroScreen, SessionEndScreen, NoQuestionsScreen, LoadTroubleScreen } from './StatusScreens';
-export { RetryNudge, ResultPanel, HintNote, LESSON_LABEL } from './ResultPanels';
+export { RetryNudge, ResultPanel, ResultActions, HintNote, LESSON_LABEL } from './ResultPanels';
 export { default as LessonIntro } from './LessonIntro';

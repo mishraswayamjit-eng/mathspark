@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Icon from '@/components/ui/Icon';
 import type { LadderInfo } from '@/lib/practice/ladderTypes';
 
 interface TopicLadderProps {
@@ -122,7 +123,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
                     (justDone ? ' animate-pop-in' : '')
                   }
                 >
-                  {step.done ? '✓' : i + 1}
+                  {step.done ? <Icon name="check" size={14} tone="none" /> : i + 1}
                 </span>
                 {/* The names sit beside the markers only where the strip is wide (the two-panel layout). */}
                 <span
@@ -145,7 +146,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
         >
           {saying ? (
             <>
-              {cheer && <span aria-hidden="true">{'⭐ '}</span>}
+              {cheer && <Icon name="star" size={16} tone="star" className="inline-block align-[-3px] mr-1" />}
               {shortLine}
             </>
           ) : (
@@ -207,7 +208,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
                   (justDone ? ' animate-pop-in' : '')
                 }
               >
-                {step.done ? '✓' : i + 1}
+                {step.done ? <Icon name="check" size={14} tone="none" /> : i + 1}
               </span>
               <span
                 className={
@@ -223,7 +224,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
         })}
       </ol>
       <p aria-live="polite" className="mt-1.5 text-center text-label leading-snug text-ink">
-        {cheer && <span aria-hidden="true">{'⭐ '}</span>}
+        {cheer && <Icon name="star" size={16} tone="star" className="inline-block align-[-3px] mr-1" />}
         {line}
       </p>
     </div>

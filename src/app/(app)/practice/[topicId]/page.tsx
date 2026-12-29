@@ -10,6 +10,11 @@ import AnimatedWalkthrough from '@/components/AnimatedWalkthrough';
 import Sparky from '@/components/Sparky';
 import Confetti from '@/components/Confetti';
 import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
+import Icon from '@/components/ui/Icon';
+import Stage from '@/components/ui/Stage';
+import ActionBar from '@/components/ui/ActionBar';
+import { WidePage } from '@/components/ui/PageColumn';
 import { useSounds } from '@/hooks/useSounds';
 import { useConceptSuggestions } from '@/hooks/useConceptSuggestions';
 import type { Question, AnswerKey } from '@/types';
@@ -24,7 +29,8 @@ import {
 } from '@/components/practice';
 import { LessonProgressBar, XpFloat } from '@/components/practice';
 import { ReviewIntroScreen, SessionEndScreen, NoQuestionsScreen, LoadTroubleScreen, LessonIntro } from '@/components/practice';
-import { RetryNudge, ResultPanel, HintNote, LESSON_LABEL } from '@/components/practice';
+import { RetryNudge, ResultPanel, ResultActions, HintNote, LESSON_LABEL } from '@/components/practice';
+import { SessionTopBar, SparkySays, XpChip, SidePane, WorkPaneDock, PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
 import { retryAfterFirstAnswer, resultView, type RetryState } from '@/components/practice/helpLadder';
 import { logError } from '@/lib/logger';
 import { publishScreenContext, clearScreenContext, requestOpenSparky } from '@/lib/sparkyContext';
@@ -85,12 +91,6 @@ function ladderBehind(a: LadderInfo, b: LadderInfo): boolean {
 function ladderOf(q: PracticeQuestion | null): LadderInfo | null {
   return q && q.ladder && Array.isArray(q.ladder.steps) ? q.ladder : null;
 }
-
-/**
- * Wide screens: the question (left, a little wider) and the working pane
- * (right) share one centred workspace, the same width as the header content.
- */
-const WORKSPACE_COLS = 'lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-5';
 
 /** The words of one option (A to D) of a question. */
 function optionText(q: Question, key: AnswerKey): string {
@@ -800,11 +800,11 @@ export default function PracticePage() {
     if (lessonOpen) tutorRef.current.stop();
   }, [lessonOpen]);
 
-  // Wide screens: the result panel sits in the page under the options, so bring it into view.
+  // The result sits in the question card under the options (every screen size), so bring it into view.
   useEffect(() => {
     if (phase !== 'result') return;
     const el = resultSheetRef.current;
-    if (!el || !window.matchMedia('(min-width: 1024px)').matches) return;
+    if (!el) return;
     el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [phase, retry]);
 
@@ -1507,7 +1507,7 @@ export default function PracticePage() {
     return (
       <LessonIntro
         topicName={focusNode ? focusNode.name : topicName}
-        topicEmoji={focusNode ? focusNode.emoji : (TOPIC_EMOJI[topicId] ?? '📚')}
+        topic={focusNode ? focusNode.id : topicId}
         questionCount={LESSON_SIZE}
         onStart={() => setPhase('answering')}
         onConfidence={askConfidence ? (confidence) => {
@@ -1546,6 +1546,7 @@ export default function PracticePage() {
         topicName={focusNode ? focusNode.name : (topicName !== topicId ? topicName : undefined)}
         whatsNextSuggestions={whatsNextSuggestions}
         onPractiseAgain={resetLesson}
+        topicId={focusNode ? focusNode.id : topicId}
         shareData={studentId ? {
           studentId,
           studentName,
@@ -1560,13 +1561,13 @@ export default function PracticePage() {
   if (phase === 'usage_limit') {
     const tierLimit = usageInfo.limit;
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen px-6 gap-6 bg-paper pb-8">
+      <WidePage className="min-h-screen flex flex-col items-center justify-center px-6 gap-6 pb-8">
         <div className="animate-sparky-bounce">
           <Sparky mood="encouraging" size={120} />
         </div>
-        <div className="text-center space-y-3">
-          <h2 className="font-display text-heading text-ink">
-            That&apos;s all for today! <span aria-hidden="true">⏰</span>
+        <div className="text-center space-y-3 max-w-[560px]">
+          <h2 className="font-display text-heading text-ink inline-flex items-center gap-2">
+            That&apos;s all for today! <Icon name="clock" size={28} tone="star" />
           </h2>
           <p className="text-body text-ink-muted font-semibold leading-relaxed">
             You&apos;ve practised for{' '}
@@ -1574,7 +1575,7 @@ export default function PracticePage() {
             {!isUnlimitedPlan(tierLimit) && tierLimit > 0 && (
               <> out of <span className="font-extrabold text-ink">{formatMinutes(tierLimit)}</span></>
             )}{' '}
-            today. Come back tomorrow: every day you practise, you get stronger! <span aria-hidden="true">💪</span>
+            today. Come back tomorrow: every day you practise, you get stronger!
           </p>
           {!isUnlimitedPlan(tierLimit) && (
             <div className="bg-hint border-2 border-hint-ink/30 rounded-card px-4 py-3 text-left">
@@ -1593,7 +1594,7 @@ export default function PracticePage() {
             Back to Home
           </Button>
         </div>
-      </div>
+      </WidePage>
     );
   }
 
@@ -1601,14 +1602,14 @@ export default function PracticePage() {
     const wasExhaustedAtBoot = (trialStatus?.lifetimeQuestions ?? 0) >= 10;
     const totalUsed = (trialStatus?.lifetimeQuestions ?? 0) + sessionQuestionsAnswered;
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen px-6 gap-6 bg-paper pb-8">
+      <WidePage className="min-h-screen flex flex-col items-center justify-center px-6 gap-6 pb-8">
         <div className="animate-sparky-bounce">
           <Sparky mood="encouraging" size={120} />
         </div>
-        <div className="text-center space-y-3">
-          <h2 className="font-display text-heading text-ink">
-            {wasExhaustedAtBoot ? 'Come back tomorrow!' : 'Amazing start!'}{' '}
-            <span aria-hidden="true">{wasExhaustedAtBoot ? '⏰' : '🎉'}</span>
+        <div className="text-center space-y-3 max-w-[560px]">
+          <h2 className="font-display text-heading text-ink inline-flex items-center gap-2">
+            {wasExhaustedAtBoot ? 'Come back tomorrow!' : 'Amazing start!'}
+            <Icon name={wasExhaustedAtBoot ? 'clock' : 'sparkle'} size={28} tone="star" />
           </h2>
           <p className="text-body text-ink-muted font-semibold leading-relaxed">
             {wasExhaustedAtBoot
@@ -1621,7 +1622,7 @@ export default function PracticePage() {
             <ul className="space-y-1.5 text-label font-semibold text-hint-ink">
               {['Practice any time, every day', 'Hints and step-by-step solutions', 'Progress and badges', 'Full IPM mock tests'].map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <span className="text-success" aria-hidden="true">✅</span> {item}
+                  <Icon name="check" size={20} tone="success" className="text-success" /> {item}
                 </li>
               ))}
             </ul>
@@ -1636,7 +1637,7 @@ export default function PracticePage() {
             Back to Home
           </Button>
         </div>
-      </div>
+      </WidePage>
     );
   }
 
@@ -1674,32 +1675,17 @@ export default function PracticePage() {
   const mainFigure  = currentQuestion.visual && currentQuestion.visual.figure ? currentQuestion.visual.figure : null;
   const bonusFigure = bonusQuestion && bonusQuestion.visual && bonusQuestion.visual.figure ? bonusQuestion.visual.figure : null;
 
-  // The tutor's last line, as a slim caption beside a small Sparky: plain text,
-  // no box, so the question card below is the thing that stands out. The line
-  // shows whether or not the voice is on. The row always keeps the height of
-  // two lines (40px), so the card never moves when the line changes; a longer
-  // line is cut off after two. The paragraph is always there, empty when there
-  // is nothing to say, so a new line is announced to screen readers as before.
-  const tutorRow = (
-    <div className="flex items-center gap-2 min-h-[40px]">
-      <div className="flex-shrink-0" aria-hidden="true">
-        <Sparky mood={tutor.speaking ? 'happy' : 'thinking'} size={28} />
-      </div>
-      <p
-        className="flex-1 min-w-0 text-label font-bold text-ink-muted leading-5 line-clamp-2 [overflow-wrap:anywhere]"
-        aria-live="polite"
-      >
-        {tutorCaption}
-      </p>
-    </div>
-  );
+  // Sparky's last line (the tutor's reaction), in a speech bubble in the side
+  // pane: beside the question from 1180px, under it on phones and tablets held
+  // upright (practice.html). The line shows whether or not the voice is on.
+  const sparkySays = <SparkySays mood={tutor.speaking ? 'happy' : 'thinking'} caption={tutorCaption} />;
 
   // The one voice control, in the header: it opens the sheet that holds
   // "Sparky talks" (the tutor's voice on or off), "Sound effects" (the answer
   // sounds, which the header's speaker icon used to switch) and the choice of voice.
   const voiceButton = (
     <VoiceSettingsButton
-      tone="dark"
+      tone="light"
       voiceOn={tutor.enabled}
       onVoiceOnChange={tutor.setEnabled}
       soundsOn={!muted}
@@ -1707,87 +1693,82 @@ export default function PracticePage() {
     />
   );
 
-  // A run of right answers, shown small in the progress strip.
+  // A run of right answers, shown small beside the progress.
   const streakMark = streak >= 3 && !isReviewing ? (
-    <span className="flex-shrink-0 whitespace-nowrap text-caption font-extrabold text-ink">
-      <span aria-hidden="true">🔥</span> {streak}<span className="sr-only"> right in a row</span>
+    <span className="flex-shrink-0 inline-flex items-center gap-1 whitespace-nowrap text-caption font-extrabold text-ink">
+      <Icon name="streak" size={18} tone="star" /> {streak}<span className="sr-only"> right in a row</span>
     </span>
   ) : null;
 
-  // The one "where am I" strip under the header. On one topic: that topic's
-  // ladder, in a single row. Otherwise: which question this is, and the
-  // session's progress bar. In the review round: which review question.
-  const progressStrip = (
-    <div className="bg-white border-b-2 border-line px-4 h-11 flex items-center gap-3 flex-shrink-0">
-      {isReviewing ? (
-        <p className="flex-1 min-w-0 truncate text-label font-extrabold text-ink">
-          <span aria-hidden="true">🔁</span> Review question {reviewIndex + 1} of {reviewQueue.length}
+  // "Where am I". On one topic: that topic's ladder, in a single row.
+  // Otherwise: the session's track and which question this is. In the review
+  // round: which review question.
+  const progressStrip = isReviewing ? (
+    <p className="min-w-0 truncate text-label font-extrabold text-ink inline-flex items-center gap-1.5">
+      <Icon name="replay" size={20} tone="action" /> Review question {reviewIndex + 1} of {reviewQueue.length}
+    </p>
+  ) : ladder ? (
+    <div className="min-w-0 flex items-center gap-3">
+      <TopicLadder ladder={ladder} variant="compact" />
+      {streakMark && <span className="hidden lg:inline-flex flex-shrink-0">{streakMark}</span>}
+    </div>
+  ) : (
+    <div className="min-w-0">
+      <LessonProgressBar compact total={LESSON_SIZE} currentIdx={qIndex} results={results} />
+      <div className="mt-1 flex items-center gap-3">
+        <p className="whitespace-nowrap text-caption font-extrabold text-ink-muted inline-flex items-center gap-1">
+          {isSpeedMode && <Icon name="clock" size={16} tone="none" />}
+          Question {qIndex + 1} of {LESSON_SIZE}
         </p>
-      ) : ladder ? (
-        <>
-          <TopicLadder ladder={ladder} variant="compact" />
-          {streakMark && <span className="hidden lg:inline-flex flex-shrink-0">{streakMark}</span>}
-        </>
-      ) : (
-        <>
-          <p className="flex-shrink-0 whitespace-nowrap text-label font-extrabold text-ink">
-            {isSpeedMode && <span aria-hidden="true">⚡ </span>}
-            Question {qIndex + 1} of {LESSON_SIZE}
-          </p>
-          {streakMark}
-          <div className="flex-1 min-w-0 flex justify-end">
-            <div className="w-full max-w-[280px]">
-              <LessonProgressBar compact total={LESSON_SIZE} currentIdx={qIndex} results={results} />
-            </div>
-          </div>
-        </>
-      )}
+        {streakMark}
+      </div>
     </div>
   );
 
+  // The topic's sticker in the header (tablet and laptop): the one topic being
+  // practised when the link named one, otherwise the chapter or grade.
+  const stickerTopic = focusNode ? focusNode.id : topicId;
+  const subTitle = focusTitle && topicName && topicName !== topicId && topicName !== focusTitle ? topicName : '';
+
+  // The top of a question screen: back, where the child is, the progress, XP and voice.
+  const header = (
+    <SessionTopBar
+      onBack={() => router.push('/practice')}
+      topic={stickerTopic}
+      title={barTitle}
+      subtitle={subTitle}
+      progress={progressStrip}
+      right={<><XpChip xp={xp} />{voiceButton}</>}
+    />
+  );
+
   return (
-    // Phones and tablets: the usual single column. Wide screens: the question
-    // screen leaves the shell's 560px column (`data-wide`, see PageColumn) for one
-    // centred workspace of two panels: 60rem from 1024px, 72rem from 1280px. The
-    // header, the progress bar and the panels all share its edges.
-    // No entry animation here: a page-level container must never start invisible.
-    <div data-wide="" className="flex flex-col bg-paper min-h-screen w-full max-w-[560px] mx-auto lg:max-w-[60rem] xl:max-w-[72rem]">
+    // The question screen leaves the shell's 560px column (WidePage) for the
+    // practice stage: the question card on the stage, the help pane below it on
+    // phones and tablets held upright and beside it from 1180px, the moving-on
+    // buttons in an ActionBar (fixed at the bottom on a phone, under the stage
+    // from `tab`). No entry animation here: a page-level container must never
+    // start invisible.
+    <WidePage className="px-4 pt-4 pb-[calc(24px_+_var(--shell-bottom,0px))] tab:px-0 tab:pt-7 tab:pb-10">
+      <div className="mx-auto w-full max-w-[1320px]">
       {/* Mini confetti — per correct answer */}
       {showMiniConfetti && <Confetti variant="mini" onDone={() => setShowMiniConfetti(false)} />}
 
       {/* XP Float */}
       {showXpFloat && <XpFloat amount={isReviewing ? XP_REVIEW : XP_CORRECT} />}
 
-      {/* ── Dark header: one row, 56px. Back, the topic, the one voice button ── */}
-      <div className="bg-ink px-4 h-14 flex items-center gap-2 sticky top-0 z-30 flex-shrink-0">
-        <button
-          onClick={() => router.push('/practice')}
-          className="text-white/70 hover:text-white font-bold text-xl min-h-[48px] min-w-[48px] flex items-center justify-center flex-shrink-0"
-          aria-label="Back to practice"
-        >
-          ←
-        </button>
-        <div className="flex-1 min-w-0">
-          <p className="text-white font-display font-semibold text-lg leading-tight truncate" title={barTitle}>{barTitle}</p>
-        </div>
-        {voiceButton}
-      </div>
+      {header}
 
-      {/* ── The one progress strip: the topic's ladder, or the session's progress ──
-          Not repeated on the bonus question's own screen: a bonus question is a
-          side step, and neither the ladder nor the count moves while it is open. */}
-      {progressStrip}
-
-      {/* ── Offline banner ── */}
+      {/* ── Offline note ── */}
       {!isOnline && (
-        <div className="bg-hint border-b-2 border-hint-ink/30 px-4 py-2 text-caption font-bold text-hint-ink text-center">
-          📶 You&apos;re offline. Your answers are kept safe and sent when you&apos;re back online. New questions need the internet.
-        </div>
+        <p className="mb-4 rounded-tile border-2 border-dashed border-hint-ink/50 bg-hint px-4 py-2.5 text-label font-bold text-hint-ink">
+          You&apos;re offline. Your answers are kept safe and sent when you&apos;re back online. New questions need the internet.
+        </p>
       )}
 
       {/* Speed drill timer bar */}
       {isSpeedMode && phase === 'answering' && (
-        <div className="h-2 bg-soft relative">
+        <div className="h-3 ui-meter relative mb-4">
           <div
             className={`h-full transition-[width] duration-200 ${
               speedRemaining > 60_000 ? 'bg-action' :
@@ -1798,213 +1779,180 @@ export default function PracticePage() {
         </div>
       )}
 
-      {/* ── Trial banner ── */}
+      {/* ── Trial note ── */}
       {trialStatus && !trialStatus.isSubscribed && (() => {
         const lifetimeNow = trialStatus.lifetimeQuestions + sessionQuestionsAnswered;
         const questionsLeft = Math.max(0, 10 - lifetimeNow);
         if (trialStatus.lifetimeQuestions >= 10) {
           return (
-            <div className="bg-soft border-b-2 border-line px-4 py-2 text-caption font-bold text-ink text-center flex items-center justify-center gap-2">
-              🎁 Your free daily question — <button onClick={() => router.push('/pricing')} className="underline">Upgrade for unlimited</button>
+            <div className="mb-4 rounded-tile border-2 border-line bg-card px-4 py-2 text-label font-bold text-ink flex flex-wrap items-center justify-center gap-x-2">
+              <Icon name="star" size={20} tone="star" /> Your free daily question — <button onClick={() => router.push('/pricing')} className="underline min-h-[48px]">Upgrade for unlimited</button>
             </div>
           );
         }
         if (questionsLeft <= 3 && questionsLeft > 0) {
           return (
-            <div className="bg-hint border-b-2 border-hint-ink/30 px-4 py-2 text-caption font-bold text-hint-ink text-center flex items-center justify-center gap-2">
-              ⚡ {questionsLeft} free question{questionsLeft > 1 ? 's' : ''} left — <button onClick={() => router.push('/pricing')} className="underline">Upgrade to continue</button>
+            <div className="mb-4 rounded-tile border-2 border-dashed border-hint-ink/50 bg-hint px-4 py-2 text-label font-bold text-hint-ink flex flex-wrap items-center justify-center gap-x-2">
+              <Icon name="clock" size={20} tone="hint" /> {questionsLeft} free question{questionsLeft > 1 ? 's' : ''} left — <button onClick={() => router.push('/pricing')} className="underline min-h-[48px]">Upgrade to continue</button>
             </div>
           );
         }
         return null;
       })()}
 
-      {/* ── Two panels on wide screens: question (left), working pane (right) ──
-          The page itself scrolls; neither panel has a scrollbar of its own while
-          the question is open. */}
-      <div className={`flex-1 flex flex-col ${WORKSPACE_COLS} lg:px-4 lg:pt-3 lg:pb-8`}>
-      <div className="flex-1 flex flex-col min-w-0 lg:gap-4">
+      <Stage
+        className={PRACTICE_STAGE_CLS}
+        stage={
+          <div className="grid gap-4">
+            {/* After the lesson from a `teach` link: a similar question is offered first.
+                The explained question stays below for a child who would rather answer it. */}
+            {linked === 'after' && phase === 'answering' && (
+              <div className="bg-hint border-2 border-ink rounded-card p-4 grid gap-3" role="group" aria-label="Your turn">
+                <p className="text-body font-extrabold text-ink leading-snug inline-flex items-center gap-2">
+                  <Icon name="star" size={22} tone="star" /> Now it&apos;s your turn!
+                </p>
+                <p className="text-label font-semibold text-ink leading-relaxed">
+                  Try a question just like the one Sparky explained, or have a go at this one below.
+                </p>
+                <Button full iconEnd="arrow-right" onClick={() => requestBonus(currentQuestion, false)} disabled={bonusMode !== 'off'}>
+                  Try one like it
+                </Button>
+                <div className="flex flex-col tab:flex-row gap-2">
+                  <Button variant="secondary" icon="play" className="flex-1" onClick={() => setLinked('lesson')}>
+                    Watch it again
+                  </Button>
+                  <Button variant="secondary" iconEnd="arrow-right" className="flex-1" onClick={handleGotIt}>
+                    Next question
+                  </Button>
+                </div>
+              </div>
+            )}
 
-      {/* ── Question area: Sparky's caption, then the question card straight under it.
-          No room is kept for the tab bar: it is hidden during a session. After
-          answering, phones keep room for the result sheet. ── */}
-      <div
-        className={`flex-1 overflow-y-auto px-4 pt-2 space-y-3 lg:flex-none lg:overflow-visible lg:px-0 lg:pt-0 lg:pb-0 ${
-          revealed ? 'pb-[72vh]' : 'pb-6'
-        }`}
-      >
-        {tutorRow}
-
-        {/* After the lesson from a `teach` link: a similar question is offered first.
-            The explained question stays below for a child who would rather answer it. */}
-        {linked === 'after' && phase === 'answering' && (
-          <div className="bg-hint border-2 border-ink rounded-card px-4 py-3 space-y-3" role="group" aria-label="Your turn">
-            <p className="text-body font-extrabold text-ink leading-snug">
-              <span aria-hidden="true">🌟</span> Now it&apos;s your turn!
-            </p>
-            <p className="text-label font-semibold text-ink leading-relaxed">
-              Try a question just like the one Sparky explained, or have a go at this one below.
-            </p>
-            <button
-              type="button"
-              onClick={() => requestBonus(currentQuestion, false)}
-              disabled={bonusMode !== 'off'}
-              className="ui-btn ui-btn-primary w-full"
-            >
-              Try one like it <span aria-hidden="true">→</span>
-            </button>
-            <div className="flex flex-col sm:flex-row gap-2">
-              <button type="button" onClick={() => setLinked('lesson')} className="ui-btn flex-1 text-label">
-                <span aria-hidden="true">🎓</span> Watch it again
-              </button>
-              <button type="button" onClick={handleGotIt} className="ui-btn flex-1 text-label">
-                Next question <span aria-hidden="true">→</span>
-              </button>
-            </div>
+            {/* The question, its options and what happens after an answer share one card.
+                Its topic chip is left out when the header already names that topic.
+                Below 1180px the question's figure sits between the question and the
+                options; from 1180px it is in the working pane beside the stage. */}
+            {/* During the second go the option chosen first is marked gently and the
+                others stay open; the answer is not shown until that go is over. */}
+            <QuestionCard
+              stage
+              question={currentQuestion}
+              answered={revealed}
+              selected={retryPick ?? selected}
+              markedKey={retryOpen && selected ? selected : undefined}
+              hideTopicChip={focusTitle !== ''}
+              onAnswer={handleAnswer}
+              onInteractiveAnswer={(answer) => { interactiveAnswerRef.current = answer; }}
+              figureSlot={mainFigure || retryOpen ? (
+                <>
+                  {mainFigure && (
+                    <div className="min-[1180px]:hidden bg-card border-2 border-line rounded-card p-3">
+                      <FigureView spec={mainFigure} />
+                    </div>
+                  )}
+                  {/* First miss: a kind line, the first hint, and one more go. No answer yet. */}
+                  {retryOpen && (
+                    <div ref={retryNudgeRef} className="scroll-mt-4">
+                      <RetryNudge
+                        question={currentQuestion}
+                        line={view.line}
+                        firstPick={selected}
+                        onShowMe={handleShowMe}
+                      />
+                    </div>
+                  )}
+                </>
+              ) : undefined}
+              footerSlot={
+                (phase !== 'result' && currentQuestion.hint1 && hintLevel > 0) || revealed ? (
+                  <>
+                    {/* A hint before answering, in plain sight on a phone (from `tab` the
+                        working pane shows it). Only the first, strategy hint: the later ones
+                        work the question through, so they wait until after an answer. */}
+                    {phase !== 'result' && currentQuestion.hint1 && hintLevel > 0 && (
+                      <div className="tab:hidden">
+                        <HintNote text={currentQuestion.hint1} />
+                      </div>
+                    )}
+                    {/* The answer and what it means, in the card under the options. */}
+                    {revealed && (
+                      <div ref={resultSheetRef} className="scroll-mb-28 tab:scroll-mb-6">
+                        <ResultPanel
+                          view={view}
+                          question={currentQuestion}
+                          firstPick={selected}
+                          praise={feedback}
+                          streak={streak}
+                          xpEarned={isReviewing ? XP_REVIEW : XP_CORRECT}
+                          onPictureSteps={hasPictureSteps ? () => setShowSteps(true) : undefined}
+                          onWatchSolution={() => setShowWalkthrough(true)}
+                          onTrySimilar={() => requestBonus(currentQuestion, lastCorrect)}
+                          canTrySimilar={bonusMode === 'off'}
+                          onAskSparky={() => requestOpenSparky()}
+                          hintLevel={hintLevel}
+                          onHintLevelUp={openHint}
+                          showCoach={showCoach}
+                        />
+                      </div>
+                    )}
+                  </>
+                ) : undefined
+              }
+            />
           </div>
-        )}
-
-        {/* The question card, straight under the caption. Its topic chip is left out
-            when the header already names that topic.
-            On phones and tablets the question's figure sits between the question and the
-            options; wide screens show it in the side pane. */}
-        {/* During the second go the option chosen first is marked gently and the
-            others stay open; the answer is not shown until that go is over. */}
-        <div>
-          <QuestionCard
-            question={currentQuestion}
-            answered={revealed}
-            selected={retryPick ?? selected}
-            markedKey={retryOpen && selected ? selected : undefined}
-            hideTopicChip={focusTitle !== ''}
-            onAnswer={handleAnswer}
-            onInteractiveAnswer={(answer) => { interactiveAnswerRef.current = answer; }}
-            figureSlot={mainFigure || retryOpen ? (
+        }
+        footer={
+          <ActionBar aria-label="Question actions">
+            {revealed ? (
+              <ResultActions view={view} onNext={handleGotIt} onLesson={() => setShowTeach(true)} />
+            ) : (
               <>
-                {mainFigure && (
-                  <div className="lg:hidden bg-white border-2 border-line rounded-card p-3">
-                    <FigureView spec={mainFigure} />
-                  </div>
+                {/* Phones: a hint and the working space, before answering. From `tab`
+                    both are in the working pane. */}
+                {phase !== 'result' && currentQuestion.hint1 && hintLevel === 0 && (
+                  <Button variant="reward" icon="hint" className="flex-none w-14 px-0 tab:hidden" onClick={() => openHint(1)}>
+                    <span className="sr-only">Need a hint?</span>
+                  </Button>
                 )}
-                {/* First miss: a kind line, the first hint, and one more go. No answer yet. */}
-                {retryOpen && (
-                  <div ref={retryNudgeRef} className="scroll-mt-20">
-                    <RetryNudge
-                      question={currentQuestion}
-                      line={view.line}
-                      firstPick={selected}
-                      onShowMe={handleShowMe}
-                    />
-                  </div>
-                )}
+                <Button variant="secondary" icon="pencil-pad" className="flex-1 tab:hidden" onClick={() => setShowWork(true)}>
+                  Working space
+                </Button>
               </>
-            ) : undefined}
+            )}
+          </ActionBar>
+        }
+        side={
+          <SidePane
+            sparky={
+              <>
+                {sparkySays}
+                {/* The floating Sparky button is hidden during a session, so the chat is reached from here. */}
+                <Button variant="secondary" full icon="chat" onClick={() => requestOpenSparky()}>
+                  Ask Sparky
+                </Button>
+              </>
+            }
+            pane={
+              // ── Working pane (from `tab`) ──
+              // `active` goes false while a bonus question, the walkthrough or the lesson sheet covers it, so a lesson here stops.
+              // Once answered it stays in view beside the long result from 1180px.
+              <WorkPaneDock stick={revealed}>
+                <WorkPane
+                  key={currentQuestion.id}
+                  question={currentQuestion}
+                  stage={revealed ? 'answered' : 'answering'}
+                  mode="practice"
+                  hintLevel={hintLevel}
+                  onHintLevelUp={openHint}
+                  onLessonBeforeAnswer={tookLessonBeforeAnswer}
+                  onLessonChange={onPaneLesson}
+                  active={bonusMode === 'off' && !showWalkthrough && !showTeach}
+                />
+              </WorkPaneDock>
+            }
           />
-        </div>
-
-        {/* A hint before answering, in plain sight (phones and tablets; wide screens
-            have it in the side pane). Only the first, strategy hint: the later ones
-            work the question through, so they wait until after an answer. */}
-        {phase !== 'result' && currentQuestion.hint1 && (
-          hintLevel > 0 ? (
-            <div className="lg:hidden">
-              <HintNote text={currentQuestion.hint1} />
-            </div>
-          ) : (
-            <div className="lg:hidden">
-              <Button variant="secondary" full onClick={() => openHint(1)}>
-                <span aria-hidden="true">💡</span> Need a hint?
-              </Button>
-            </div>
-          )
-        )}
-        {/* The pencil pad, and the chat (the floating Sparky button is hidden during a session). */}
-        {!revealed && (
-          <div className="lg:hidden grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => setShowWork(true)}
-              className="min-h-[48px] px-3 rounded-control border-2 border-line bg-white text-ink-muted font-extrabold text-label hover:border-ink hover:text-ink transition-colors"
-            >
-              <span aria-hidden="true">✏️</span> Working space
-            </button>
-            <button
-              type="button"
-              onClick={() => requestOpenSparky()}
-              className="min-h-[48px] px-3 rounded-control border-2 border-line bg-white text-ink-muted font-extrabold text-label hover:border-ink hover:text-ink transition-colors"
-            >
-              <span aria-hidden="true">💬</span> Ask Sparky
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* ── Result panel: a sheet that slides up on phones and tablets; in the page under the options on wide screens ── */}
-      {revealed && (
-        <div
-          ref={resultSheetRef}
-          className={`fixed bottom-0 left-[var(--shell-left,0px)] right-0 max-w-lg mx-auto z-[60] max-h-[72vh] animate-slide-up overflow-y-auto rounded-t-card border-2 border-b-0 border-ink lg:static lg:z-auto lg:max-w-none lg:mx-0 lg:max-h-none lg:overflow-visible lg:rounded-card lg:border-b-2 lg:scroll-mb-6 ${
-            view.tone === 'good' ? 'bg-success-soft' : 'bg-retry-soft'
-          }`}
-        >
-          <ResultPanel
-            view={view}
-            question={currentQuestion}
-            firstPick={selected}
-            praise={feedback}
-            streak={streak}
-            xpEarned={isReviewing ? XP_REVIEW : XP_CORRECT}
-            onNext={handleGotIt}
-            onLesson={() => setShowTeach(true)}
-            onPictureSteps={hasPictureSteps ? () => setShowSteps(true) : undefined}
-            onWatchSolution={() => setShowWalkthrough(true)}
-            onTrySimilar={() => requestBonus(currentQuestion, lastCorrect)}
-            canTrySimilar={bonusMode === 'off'}
-            onAskSparky={() => requestOpenSparky()}
-            hintLevel={hintLevel}
-            onHintLevelUp={openHint}
-            showCoach={showCoach}
-          />
-        </div>
-      )}
-      </div>
-
-      {/* ── Working pane (wide screens) ──
-          `active` goes false while a bonus question, the walkthrough or the lesson sheet covers it, so a lesson here stops.
-          While the question is open the pane is part of the page and scrolls with
-          it (no scrollbar of its own). Once answered, the page grows a long
-          result panel on the left, so the pane (now the solution) stays in view
-          beside it, and only scrolls inside itself if it is taller than the window.
-          A plain card with a Line border, quieter than the question card. Its top
-          edge lines up with the question card, not with Sparky's caption: the
-          52px margin is the caption row (40px) plus the gap under it (12px).
-          When it sticks, it sits 16px under the 56px header. */}
-      <aside
-        className={`hidden lg:block lg:mt-[52px] bg-white border-2 border-line rounded-card p-4 ${
-          revealed ? 'lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-88px)] lg:overflow-y-auto' : ''
-        }`}
-      >
-        <WorkPane
-          key={currentQuestion.id}
-          question={currentQuestion}
-          stage={revealed ? 'answered' : 'answering'}
-          mode="practice"
-          hintLevel={hintLevel}
-          onHintLevelUp={openHint}
-          onLessonBeforeAnswer={tookLessonBeforeAnswer}
-          onLessonChange={onPaneLesson}
-          active={bonusMode === 'off' && !showWalkthrough && !showTeach}
-        />
-        {/* The floating Sparky button is hidden during a session, so wide screens
-            reach the chat from here. (Phones have the bubble over the result sheet.) */}
-        <button
-          type="button"
-          onClick={() => requestOpenSparky()}
-          className="mt-4 w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink-muted font-extrabold text-label hover:border-ink hover:text-ink transition-colors"
-        >
-          <span aria-hidden="true">💬</span> Ask Sparky
-        </button>
-      </aside>
+        }
+      />
       </div>
 
       {/* ── Animated Walkthrough overlay ── */}
@@ -2022,241 +1970,208 @@ export default function PracticePage() {
 
       {/* ── Bonus "Repeat Similar" overlay ─────────────────────────────────── */}
       {bonusMode !== 'off' && (
-        // Phones and tablets: a full-height column whose question area scrolls.
-        // Wide screens: the whole screen scrolls as one page (no panel has its own
-        // scrollbar while the question is open), under a header that stays put.
-        // No entry animation: a full-screen container must never start invisible.
-        <div
-          className="fixed inset-0 left-[var(--shell-inset,0px)] bg-paper z-[80] flex flex-col max-w-lg mx-auto lg:max-w-none lg:overflow-y-auto"
-        >
-          {/* Header: the bar runs the full width; what is in it lines up with the workspace below */}
-          <div className="bg-ink flex-shrink-0 lg:sticky lg:top-0 lg:z-10">
-            <div className="px-4 h-14 flex items-center gap-2 lg:w-full lg:max-w-[60rem] xl:max-w-[72rem] lg:mx-auto">
-              <button
-                onClick={handleBonusGotIt}
-                className="text-white/70 hover:text-white font-bold text-label whitespace-nowrap min-h-[48px] min-w-[48px] flex items-center gap-1 flex-shrink-0"
-              >
-                ← Back
-              </button>
-              <div className="flex-1 min-w-0">
-                <p className="text-white font-display font-semibold text-lg leading-tight truncate" title={barTitle}>{barTitle}</p>
-              </div>
-              {voiceButton}
-            </div>
+        // A full screen over the lesson, beside the rail: the same stage as the
+        // lesson, scrolling as one page. No entry animation: a full-screen
+        // container must never start invisible.
+        <div className="fixed inset-0 left-[var(--shell-left,0px)] bg-paper z-[80] overflow-y-auto">
+          <div className="mx-auto w-full max-w-[1320px] px-4 pt-4 pb-6 tab:pl-14 tab:pr-7 tab:pt-7 tab:pb-10 min-h-full flex flex-col">
+          {/* Header: back to the lesson, the topic, the voice button */}
+          <div className="flex items-center gap-3 mb-4 tab:mb-5">
+            <Button variant="secondary" icon="back" onClick={handleBonusGotIt}>
+              Back
+            </Button>
+            <p className="flex-1 min-w-0 font-display text-title text-ink leading-tight truncate" title={barTitle}>{barTitle}</p>
+            {voiceButton}
           </div>
 
-          {/* The strip under the header: the one bonus marker. It sits where the
-              ladder or "Question 3 of 10" sits in the lesson. */}
+          {/* The one bonus marker. It sits where the ladder or "Question 3 of 10" sits in the lesson. */}
           {(bonusMode === 'answering' || bonusMode === 'result') && bonusQuestion && (
-            <div className="bg-hint border-b-2 border-line flex-shrink-0">
-              <div className="px-4 h-11 flex items-center lg:w-full lg:max-w-[60rem] xl:max-w-[72rem] lg:mx-auto">
-                <p className="flex-1 min-w-0 truncate text-caption font-extrabold text-hint-ink">
-                  <span aria-hidden="true">⭐ </span>Bonus question — same idea, new numbers
-                </p>
-              </div>
-            </div>
+            <p className="mb-4 self-start inline-flex items-center gap-2 rounded-full border-2 border-dashed border-hint-ink/50 bg-hint px-3 py-1.5 text-label font-extrabold text-hint-ink">
+              <Icon name="star" size={20} tone="star" />
+              Bonus question — same idea, new numbers
+            </p>
           )}
 
           {/* Searching */}
           {bonusMode === 'searching' && (
-            <div className="flex-1 flex flex-col items-center justify-center gap-4 px-6">
+            <div className="flex-1 flex flex-col items-center justify-center gap-4 px-6 py-12">
               <div className="animate-sparky-bounce">
                 <Sparky mood="thinking" size={80} />
               </div>
-              <p className="text-ink-muted font-semibold text-center">Finding a similar question…</p>
+              <p className="text-body text-ink-muted font-semibold text-center">Finding a similar question…</p>
             </div>
           )}
 
           {/* Unavailable */}
           {bonusMode === 'unavailable' && (
-            <div className="flex-1 flex flex-col items-center justify-center gap-4 px-6">
-              <Sparky mood="encouraging" size={80} />
-              <p className="text-ink font-bold text-center text-lg leading-snug">
-                You&apos;ve practised all the ones like it!<br />Let&apos;s keep going 💪
+            <div className="flex-1 flex flex-col items-center justify-center gap-4 px-6 py-12">
+              <Sparky mood="kind" size={80} />
+              <p className="text-ink font-bold text-center text-title leading-snug">
+                You&apos;ve practised all the ones like it!<br />Let&apos;s keep going.
               </p>
-              <Button variant="good" onClick={handleBonusGotIt}>
-                Next question <span aria-hidden="true">→</span>
+              <Button variant="good" iconEnd="arrow-right" onClick={handleBonusGotIt}>
+                Next question
               </Button>
             </div>
           )}
 
-          {/* Bonus question screen. Wide screens: the question (left) and its working pane (right)
-              in the same centred workspace as the lesson, scrolling together with the page. */}
+          {/* Bonus question: the same stage as the lesson. */}
           {(bonusMode === 'answering' || bonusMode === 'result') && bonusQuestion && (
-            <div className={`flex-1 min-h-0 flex flex-col lg:flex-none ${WORKSPACE_COLS} lg:w-full lg:max-w-[60rem] xl:max-w-[72rem] lg:mx-auto lg:px-4 lg:pt-3 lg:pb-8`}>
-              <div className="flex-1 min-h-0 flex flex-col min-w-0 lg:gap-4">
-              <div
-                className={`flex-1 overflow-y-auto px-4 pt-2 space-y-3 lg:flex-none lg:overflow-visible lg:px-0 lg:pt-0 lg:pb-0 ${
-                  bonusMode === 'result' ? 'pb-[200px]' : 'pb-6'
-                }`}
-              >
-                {tutorRow}
-
-                {/* The question card, exactly as in the lesson. Its figure sits between the question
-                    and the options on phones and tablets; wide screens show it in the side pane. */}
+            <Stage
+              className={PRACTICE_STAGE_CLS}
+              stage={
                 <QuestionCard
+                  stage
                   question={bonusQuestion}
                   answered={bonusMode === 'result'}
                   selected={bonusSelected}
                   hideTopicChip={focusTitle !== ''}
                   onAnswer={(key) => handleBonusAnswer(key)}
                   figureSlot={bonusFigure ? (
-                    <div className="lg:hidden bg-white border-2 border-line rounded-card p-3">
+                    <div className="min-[1180px]:hidden bg-card border-2 border-line rounded-card p-3">
                       <FigureView spec={bonusFigure} />
                     </div>
                   ) : undefined}
+                  footerSlot={
+                    (bonusMode === 'answering' && bonusQuestion.hint1 && bonusHintLevel > 0) || bonusMode === 'result' ? (
+                      <>
+                        {/* A hint in plain sight before answering (phones) */}
+                        {bonusMode === 'answering' && bonusQuestion.hint1 && bonusHintLevel > 0 && (
+                          <div className="tab:hidden">
+                            <HintNote text={bonusQuestion.hint1} />
+                          </div>
+                        )}
+
+                        {bonusMode === 'result' && (
+                          <div
+                            className={`rounded-card border-2 p-4 tab:p-5 grid gap-3 animate-card-pop ${
+                              bonusCorrect ? 'bg-success-soft border-success/40' : 'bg-retry-soft border-retry/40'
+                            }`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className="flex-shrink-0" aria-hidden="true">
+                                <Sparky mood={bonusCorrect ? 'cheering' : 'kind'} size={52} />
+                              </div>
+                              <p className={`flex-1 min-w-0 font-display text-title tab:text-heading leading-tight ${bonusCorrect ? 'text-success' : 'text-retry'}`}>
+                                {bonusFeedback}
+                              </p>
+                            </div>
+                            {bonusCorrect && (
+                              <p className="text-ink text-label font-bold inline-flex items-center gap-1.5">
+                                <Icon name="check" size={20} tone="success" /> {bonusQuestion.correctAnswer}: {bonusCorrectText}
+                              </p>
+                            )}
+
+                            {/* Not quite: the common mistake, the hints and the solution */}
+                            {!bonusCorrect && (
+                              <>
+                                {bonusMisconText && (
+                                  <div className="bg-card border-2 border-line border-l-[6px] border-l-action rounded-tile px-3.5 py-3">
+                                    <p className="text-label font-extrabold text-ink mb-1 inline-flex items-center gap-2">
+                                      <Icon name="lightbulb" size={20} tone="action" /> Common mistake
+                                    </p>
+                                    <p className="text-body text-ink font-semibold leading-snug">{bonusMisconText}</p>
+                                  </div>
+                                )}
+                                <HintSystem
+                                  hint1={bonusQuestion.hint1}
+                                  hint2={bonusQuestion.hint2}
+                                  hint3={bonusQuestion.hint3}
+                                  level={bonusHintLevel}
+                                  onLevelUp={openBonusHint}
+                                  spoken={bonusQuestion.speech ? bonusQuestion.speech.hints : undefined}
+                                />
+                                <StepByStep steps={bonusQuestion.stepByStep} />
+                              </>
+                            )}
+
+                            {teachAvailable && (
+                              <Button full icon="play" className="tab:hidden" onClick={() => setShowTeach(true)}>
+                                {LESSON_LABEL}
+                              </Button>
+                            )}
+                            {hasSolutionSteps(bonusQuestion) && (
+                              <Button variant="secondary" full icon="book" className="tab:hidden" onClick={() => setShowSteps(true)}>
+                                See the steps
+                              </Button>
+                            )}
+                            {!bonusCorrect && canOneMore && (
+                              <Button variant="secondary" full icon="replay" onClick={handleBonusOneMore}>
+                                One more?
+                              </Button>
+                            )}
+                          </div>
+                        )}
+                      </>
+                    ) : undefined
+                  }
                 />
-
-                {/* A hint in plain sight, then the pencil pad, before answering (phones and tablets) */}
-                {bonusMode === 'answering' && bonusQuestion.hint1 && (
-                  bonusHintLevel > 0 ? (
-                    <div className="lg:hidden">
-                      <HintNote text={bonusQuestion.hint1} />
-                    </div>
-                  ) : (
-                    <div className="lg:hidden">
-                      <Button variant="secondary" full onClick={() => openBonusHint(1)}>
-                        <span aria-hidden="true">💡</span> Need a hint?
-                      </Button>
-                    </div>
-                  )
-                )}
-                {bonusMode === 'answering' && (
-                  <button
-                    type="button"
-                    onClick={() => setShowWork(true)}
-                    className="lg:hidden w-full min-h-[48px] px-3 rounded-control border-2 border-line bg-white text-ink-muted font-extrabold text-label hover:border-ink hover:text-ink transition-colors"
-                  >
-                    <span aria-hidden="true">✏️</span> Working space
-                  </button>
-                )}
-
-                {/* Wrong bonus: misconception + hints + solution */}
-                {bonusMode === 'result' && !bonusCorrect && (
-                  <>
-                    {bonusMisconText && (
-                      <div className="bg-soft border-2 border-line rounded-card px-4 py-3">
-                        <p className="text-caption text-ink-muted mb-1">💡 Common mistake</p>
-                        <p className="text-label text-ink font-semibold leading-snug">{bonusMisconText}</p>
-                      </div>
-                    )}
-                    <HintSystem
-                      hint1={bonusQuestion.hint1}
-                      hint2={bonusQuestion.hint2}
-                      hint3={bonusQuestion.hint3}
-                      level={bonusHintLevel}
-                      onLevelUp={openBonusHint}
-                      spoken={bonusQuestion.speech ? bonusQuestion.speech.hints : undefined}
-                    />
-                    <StepByStep steps={bonusQuestion.stepByStep} />
-                  </>
-                )}
-              </div>
-
-              {/* Bonus bottom panel */}
-              {bonusMode === 'result' && (
-                <div
-                  className={`fixed bottom-0 left-[var(--shell-left,0px)] right-0 max-w-lg mx-auto z-[90] animate-slide-up lg:static lg:z-auto lg:max-w-none lg:mx-0 lg:flex-shrink-0 lg:border-2 lg:rounded-card ${
-                    bonusCorrect
-                      ? 'bg-success-soft border-t-2 border-ink'
-                      : 'bg-retry-soft border-t-2 border-ink'
-                  }`}
-                  style={{ minHeight: '160px' }}
-                >
-                  <div className="px-4 pt-4 pb-6 space-y-3">
-                    <p className={`font-extrabold text-base ${bonusCorrect ? 'text-success' : 'text-retry'}`}>
-                      {bonusFeedback}
-                    </p>
-                    {bonusCorrect && (
-                      <p className="text-ink text-caption font-bold">
-                        ✅ {bonusQuestion.correctAnswer}: {bonusCorrectText}
-                      </p>
-                    )}
-                    {teachAvailable && (
-                      <button
-                        type="button"
-                        onClick={() => setShowTeach(true)}
-                        className="lg:hidden w-full min-h-[48px] bg-action border-2 border-ink shadow-hard-sm text-white font-extrabold text-label rounded-control flex items-center justify-center gap-2"
-                      >
-                        <span aria-hidden="true">✨</span> {LESSON_LABEL}
-                      </button>
-                    )}
-                    {hasSolutionSteps(bonusQuestion) && (
-                      <button
-                        type="button"
-                        onClick={() => setShowSteps(true)}
-                        className="lg:hidden w-full min-h-[48px] bg-white border-2 border-ink shadow-hard-sm text-ink font-extrabold text-label rounded-control flex items-center justify-center gap-2"
-                      >
-                        <span aria-hidden="true">📖</span> See the steps
-                      </button>
-                    )}
-                    {!bonusCorrect && canOneMore && (
-                      <button
-                        onClick={handleBonusOneMore}
-                        className="w-full min-h-[48px] bg-white border-2 border-ink shadow-hard-sm text-ink font-extrabold text-label rounded-control flex items-center justify-center gap-2"
-                      >
-                        <span aria-hidden="true">🔄</span> One more?
-                      </button>
-                    )}
-                    <button
+              }
+              footer={
+                <ActionBar aria-label="Bonus question actions">
+                  {bonusMode === 'result' ? (
+                    <Button
+                      variant={bonusCorrect ? 'good' : 'primary'}
+                      iconEnd="arrow-right"
+                      className="flex-1 tab:flex-none tab:min-w-[220px]"
                       onClick={handleBonusGotIt}
-                      className={`w-full min-h-[48px] rounded-control border-2 border-ink shadow-hard-sm font-extrabold text-label flex items-center justify-center gap-2 ${
-                        bonusCorrect
-                          ? 'bg-success text-white'
-                          : 'bg-action text-white'
-                      }`}
                     >
-                      Back to the lesson <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
-                </div>
-              )}
-              </div>
-
-              {/* Working pane for the bonus question (wide screens): part of the page while the
-                  question is open; once answered it stays in view beside the result, under the header. */}
-              {/* As in the lesson: its top edge lines up with the question card (caption 40px + 12px gap). */}
-              <aside
-                className={`hidden lg:block lg:mt-[52px] bg-white border-2 border-line rounded-card p-4 ${
-                  bonusMode === 'result' ? 'lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-88px)] lg:overflow-y-auto' : ''
-                }`}
-              >
-                <WorkPane
-                  key={bonusQuestion.id}
-                  question={bonusQuestion}
-                  stage={bonusMode === 'result' ? 'answered' : 'answering'}
-                  mode="practice"
-                  hintLevel={bonusHintLevel}
-                  onHintLevelUp={openBonusHint}
-                  onLessonBeforeAnswer={tookBonusLessonBeforeAnswer}
-                  onLessonChange={onPaneLesson}
+                      Back to the lesson
+                    </Button>
+                  ) : (
+                    <>
+                      {bonusQuestion.hint1 && bonusHintLevel === 0 && (
+                        <Button variant="reward" icon="hint" className="flex-none w-14 px-0 tab:hidden" onClick={() => openBonusHint(1)}>
+                          <span className="sr-only">Need a hint?</span>
+                        </Button>
+                      )}
+                      <Button variant="secondary" icon="pencil-pad" className="flex-1 tab:hidden" onClick={() => setShowWork(true)}>
+                        Working space
+                      </Button>
+                    </>
+                  )}
+                </ActionBar>
+              }
+              side={
+                <SidePane
+                  sparky={sparkySays}
+                  pane={
+                    // Working pane for the bonus question (from `tab`): once answered it
+                    // stays in view beside the result from 1180px.
+                    <WorkPaneDock stick={bonusMode === 'result'}>
+                      <WorkPane
+                        key={bonusQuestion.id}
+                        question={bonusQuestion}
+                        stage={bonusMode === 'result' ? 'answered' : 'answering'}
+                        mode="practice"
+                        hintLevel={bonusHintLevel}
+                        onHintLevelUp={openBonusHint}
+                        onLessonBeforeAnswer={tookBonusLessonBeforeAnswer}
+                        onLessonChange={onPaneLesson}
+                      />
+                    </WorkPaneDock>
+                  }
                 />
-              </aside>
-            </div>
+              }
+            />
           )}
+          </div>
         </div>
       )}
 
-      {/* ── Working space sheet (phones and tablets, before answering) ──
+      {/* ── Working space sheet (phones, before answering) ──
           Kept mounted while closed so pencil-pad working is still there when it opens again. */}
       {shownQuestion && !shownAnswered && (
         <div
-          className={`lg:hidden fixed inset-0 z-[95] ${showWork ? 'flex flex-col justify-end' : 'hidden'}`}
+          className={`tab:hidden fixed inset-0 z-[95] ${showWork ? 'flex flex-col justify-end' : 'hidden'}`}
           role="dialog"
           aria-modal="true"
           aria-label="Working space"
         >
           <div className="absolute inset-0 bg-ink/60" onClick={() => setShowWork(false)} aria-hidden="true" />
-          <div className="relative w-full max-w-lg mx-auto max-h-[88vh] overflow-y-auto bg-white rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up">
+          <div className="relative w-full max-h-[88vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up">
             <div className="flex justify-end mb-1">
-              <button
-                type="button"
-                onClick={() => setShowWork(false)}
-                aria-label="Close the working space"
-                className="w-12 h-12 flex-shrink-0 rounded-tile bg-white border-2 border-line flex items-center justify-center text-ink font-bold text-lg hover:border-ink"
-              >
-                <span aria-hidden="true">✕</span>
-              </button>
+              <IconButton label="Close the working space" icon="close" onClick={() => setShowWork(false)} />
             </div>
             <WorkPane
               key={shownQuestion.id}
@@ -2273,28 +2188,28 @@ export default function PracticePage() {
         </div>
       )}
 
-      {/* ── Step player sheet (phones and tablets) ── */}
+      {/* ── Step player sheet (phones) ── */}
       {showSteps && shownQuestion && (
         <div
-          className="lg:hidden fixed inset-0 z-[95] flex flex-col justify-end"
+          className="tab:hidden fixed inset-0 z-[95] flex flex-col justify-end"
           role="dialog"
           aria-modal="true"
           aria-label="Step by step solution"
         >
           <div className="absolute inset-0 bg-ink/60" onClick={() => setShowSteps(false)} aria-hidden="true" />
-          <div className="relative w-full max-w-lg mx-auto max-h-[88vh] overflow-y-auto bg-white rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up">
+          <div className="relative w-full max-h-[88vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up">
             <div className="flex items-center justify-between gap-3 mb-3">
-              <p className="font-display text-title text-ink">
-                <span aria-hidden="true">📖</span> Step by step
+              <p className="font-display text-title text-ink inline-flex items-center gap-2">
+                <Icon name="book" size={24} tone="action" /> Step by step
               </p>
               <button
                 type="button"
                 autoFocus
                 onClick={() => setShowSteps(false)}
                 aria-label="Close the steps"
-                className="w-12 h-12 flex-shrink-0 rounded-tile bg-white border-2 border-line flex items-center justify-center text-ink font-bold text-lg hover:border-ink"
+                className="ui-iconbtn shrink-0 rounded-control hover:border-ink [--icon-fill:transparent]"
               >
-                <span aria-hidden="true">✕</span>
+                <Icon name="close" size={24} />
               </button>
             </div>
             <StepPlayer key={shownQuestion.id} question={shownQuestion} />
@@ -2303,18 +2218,17 @@ export default function PracticePage() {
       )}
 
       {/* ── The lesson sheet ("See it move", after answering; every screen size) ──
-          Opened from the result panel. Full height on phones, a centred box on
-          wide screens. The lesson only exists while the sheet is open, so closing
-          it stops the voice. */}
+          Opened from the result. Full height on phones, a centred box from `tab`.
+          The lesson only exists while the sheet is open, so closing it stops the voice. */}
       {showTeach && shownQuestion && shownAnswered && (
         <div
-          className="fixed inset-0 z-[95] flex flex-col justify-end lg:justify-center"
+          className="fixed inset-0 z-[95] flex flex-col justify-end tab:justify-center tab:pl-[var(--shell-left,0px)]"
           role="dialog"
           aria-modal="true"
           aria-label={LESSON_LABEL}
         >
           <div className="absolute inset-0 bg-ink/60" onClick={() => setShowTeach(false)} aria-hidden="true" />
-          <div className="relative w-full max-w-lg mx-auto h-[94vh] overflow-y-auto bg-white rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up lg:max-w-2xl lg:h-auto lg:max-h-[92vh] lg:rounded-card lg:border-b-2">
+          <div className="relative w-full mx-auto h-[94vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up tab:max-w-2xl tab:h-auto tab:max-h-[92vh] tab:rounded-card tab:border-b-2">
             <TeachPlayer
               key={shownQuestion.id}
               questionId={shownQuestion.id}
@@ -2333,13 +2247,13 @@ export default function PracticePage() {
           lesson only exists while this is open, so closing it stops the voice. */}
       {linked === 'lesson' && phase === 'answering' && (
         <div
-          className="fixed inset-0 z-[95] flex flex-col justify-end lg:justify-center"
+          className="fixed inset-0 z-[95] flex flex-col justify-end tab:justify-center tab:pl-[var(--shell-left,0px)]"
           role="dialog"
           aria-modal="true"
           aria-label="Explain it to me"
         >
           <div className="absolute inset-0 bg-ink/60" aria-hidden="true" />
-          <div className="relative w-full max-w-lg mx-auto h-[94vh] overflow-y-auto bg-white rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up lg:max-w-2xl lg:h-auto lg:max-h-[92vh] lg:rounded-card lg:border-b-2">
+          <div className="relative w-full mx-auto h-[94vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up tab:max-w-2xl tab:h-auto tab:max-h-[92vh] tab:rounded-card tab:border-b-2">
             <TeachPlayer
               key={currentQuestion.id}
               questionId={currentQuestion.id}
@@ -2350,6 +2264,6 @@ export default function PracticePage() {
           </div>
         </div>
       )}
-    </div>
+    </WidePage>
   );
 }
