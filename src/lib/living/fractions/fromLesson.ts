@@ -27,7 +27,8 @@ import type { TeachBeat } from '@/lib/teach/types';
 import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
 import { buildFractionsScene } from './build';
 import { fractionsProblems } from './checks';
-import type { FracQuestion, FractionsScene } from './types';
+import { buildMoreScene } from './more';
+import type { FracQuestion, FractionsScene, NamedPart } from './types';
 
 /** Chapters (topic-tree nodes) whose questions get the fractions board. */
 export const FRACTIONS_NODES: ReadonlySet<string> = new Set(['gr5_fractions']);
@@ -59,6 +60,222 @@ export function parseGiven(text: string): FracQuestion | null {
   return null;
 }
 
+const FR = (n: string, d: string) => ({ n: Number(n), d: Number(d) });
+
+/**
+ * The further shapes (more.ts), read from the lesson's given lines, in order. `written` is
+ * every line the lesson writes (the options of "Which is equal to …?" are one of them) and
+ * `opening` what Sparky says first (where "How many went to the library?" is asked).
+ * Null for anything else.
+ */
+export function parseMoreGiven(givens: string[], written: string[], opening: string): FracQuestion | null {
+  const [a, b] = givens.map(tidy);
+  if (!a) return null;
+  let m = new RegExp(`^Which is equal to ${NUM}/${NUM}\\?$`).exec(a);
+  if (m && givens.length === 1) {
+    const list = written.map(tidy).find((t) => /^\d{1,3}\/\d{1,3}(, +\d{1,3}\/\d{1,3}){1,4}$/.test(t));
+    if (!list) return null;
+    const options = list.split(/, +/).map((o) => FR(o.split('/')[0], o.split('/')[1]));
+    return { shape: 'equalTo', x: FR(m[1], m[2]), options };
+  }
+  m = new RegExp(`^Lowest form of ${NUM}/${NUM} = \\?$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'lowest', x: FR(m[1], m[2]) };
+
+  // Missing numbers: "7/✻ + 2/✻ = 1", "3/□ + 5/□ + 6/□ = 2", "6 + □/8 = 7 3/8".
+  const BOX = '[✻□]';
+  m = new RegExp(`^${NUM}/${BOX} \\+ ${NUM}/${BOX}(?: \\+ ${NUM}/${BOX})? = ${NUM}$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'missingBottom', tops: [m[1], m[2], m[3]].filter((t) => t !== undefined).map(Number), total: Number(m[4]) };
+  m = new RegExp(`^${NUM} \\+ ${BOX}/${NUM} = ${NUM} ${NUM}/${NUM}$`).exec(a);
+  if (m && givens.length === 1 && m[2] === m[5]) return { shape: 'missingTop', whole: Number(m[1]), d: Number(m[2]), to: { whole: Number(m[3]), n: Number(m[4]) } };
+
+  // Lots of one fraction: "1/11 + 1/11 + 1/11 = ?/33".
+  m = new RegExp(`^(${NUM}/${NUM})((?: \\+ \\1){1,2}) = \\?/${NUM}$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'repeat', x: FR(m[2], m[3]), times: 1 + m[4].split('+').length - 1, d: Number(m[5]) };
+
+  // Between two fractions, with the choices the lesson writes; halfway between two points.
+  m = new RegExp(`^Greater than ${NUM}/${NUM} but less than ${NUM}/${NUM}\\?$`).exec(a);
+  if (m && givens.length === 1) {
+    const list = written.map(tidy).find((t) => /^\d{1,3}\/\d{1,3}(, +\d{1,3}\/\d{1,3}){1,4}$/.test(t));
+    if (!list) return null;
+    return { shape: 'between', lo: FR(m[1], m[2]), hi: FR(m[3], m[4]), options: list.split(/, +/).map((o) => FR(o.split('/')[0], o.split('/')[1])) };
+  }
+  m = new RegExp(`^A = ${NUM}/${NUM}, B = ${NUM}/${NUM}, ([A-Z]) is halfway\\. ([A-Z]) = \\?$`).exec(a);
+  if (m && givens.length === 1 && m[5] === m[6] && m[5] !== 'A' && m[5] !== 'B') return { shape: 'midpoint', a: FR(m[1], m[2]), b: FR(m[3], m[4]), name: m[5] };
+
+  // The greatest or the smallest of the choices: "Smallest? 11/12, 10/11, 21/22, 7/6".
+  m = new RegExp(`^(Greatest|Smallest)\\? (${NUM}/${NUM}(?:, ${NUM}/${NUM}){1,3})$`).exec(a);
+  if (m && givens.length === 1) {
+    const options = m[2].split(', ').map((o) => FR(o.split('/')[0], o.split('/')[1]));
+    return { shape: 'extreme', pick: m[1] === 'Greatest' ? 'greatest' : 'smallest', options };
+  }
+
+  // "3/4, 5/6, 4/5. Greatest − smallest = ?".
+  m = new RegExp(`^(${NUM}/${NUM}(?:, ${NUM}/${NUM}){1,3})\\. Greatest − smallest = \\?$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'spread', options: m[1].split(', ').map((o) => FR(o.split('/')[0], o.split('/')[1])) };
+
+  // Two unknown tops in a chain: "12/52 = y/13 = m/39", the opening asking for "m take away y".
+  m = new RegExp(`^${NUM}/${NUM} = ([a-z])/${NUM} = ([a-z])/${NUM}$`).exec(a);
+  if (m && givens.length === 1) {
+    const want = /We want ([a-z]) take away ([a-z])\./.exec(opening);
+    const names = [m[3], m[5]];
+    if (!want || m[3] === m[5] || !names.includes(want[1]) || !names.includes(want[2])) return null;
+    return { shape: 'chainPair', x: FR(m[1], m[2]), slots: [{ name: m[3], d: Number(m[4]) }, { name: m[5], d: Number(m[6]) }], ask: { minus: [want[1], want[2]] } };
+  }
+
+  // One number in every box: "15 7/17 + 10 □/17 + 7 □/17 + □/17 = 34".
+  m = new RegExp(`^(.+) = ${NUM}$`).exec(a);
+  if (m && givens.length === 1 && a.includes('□')) {
+    const parts: Array<{ whole: number; n: number | null }> = [];
+    let d = 0;
+    for (const bit of m[1].split(' + ')) {
+      const p = /^(?:(\d{1,3}) )?(\d{1,3}|□)\/(\d{1,3})$/.exec(bit);
+      if (!p || (d && Number(p[3]) !== d)) return null;
+      d = Number(p[3]);
+      parts.push({ whole: p[1] ? Number(p[1]) : 0, n: p[2] === '□' ? null : Number(p[2]) });
+    }
+    return parts.length >= 2 ? { shape: 'boxes', d, parts, total: Number(m[2]) } : null;
+  }
+
+  // An equal fraction from its top and bottom's total, asking for one of the two.
+  m = new RegExp(`^Equivalent to ${NUM}/${NUM}\\. Top \\+ bottom = ${NUM}$`).exec(a);
+  if (m && givens.length === 1) {
+    const asked = /What is its (denominator|numerator)\?$/.exec(opening.trim());
+    return asked ? { shape: 'partsTotal', x: FR(m[1], m[2]), total: Number(m[3]), ask: asked[1] === 'denominator' ? 'bottom' : 'top' } : null;
+  }
+
+  // A whole found from a part.
+  m = new RegExp(`^${NUM}/${NUM} of a number = ${NUM}\\. Half of it = \\?$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'whole', d: Number(m[2]), shown: [], known: { n: Number(m[1]), value: Number(m[3]), rest: false }, ask: { kind: 'divide', by: 2 } };
+  m = new RegExp(`^${NUM}/${NUM} full\\. ${NUM} litres more will fill it\\.$`).exec(a);
+  if (m && givens.length === 1) {
+    const n = Number(m[1]);
+    const d = Number(m[2]);
+    return n < d ? { shape: 'whole', d, shown: [{ label: 'full', n }], known: { n: d - n, value: Number(m[3]), rest: true }, ask: { kind: 'whole' } } : null;
+  }
+  m = new RegExp(`^${NUM}/${NUM} full = ${NUM} litres\\. ${NUM}/${NUM} full = \\?$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'whole', d: Number(m[2]), shown: [], known: { n: Number(m[1]), value: Number(m[3]), rest: false }, ask: { kind: 'of', f: FR(m[4], m[5]) } };
+
+  // Named parts of one whole, the rest a number: "Library 3/7, lab 2/7, playground 14".
+  const WORD = '([A-Za-z]{2,15})';
+  const parts = (text: string): { shown: NamedPart[]; d: number } | null => {
+    const bits = text.split(/, +/);
+    const shown: NamedPart[] = [];
+    let d = 0;
+    for (const bit of bits) {
+      const p = new RegExp(`^${WORD} ${NUM}/${NUM}$`).exec(bit);
+      if (!p) return null;
+      if (d && Number(p[3]) !== d) return null;
+      d = Number(p[3]);
+      shown.push({ label: p[1], n: Number(p[2]) });
+    }
+    return shown.length > 0 ? { shown, d } : null;
+  };
+  m = new RegExp(`^(.+), +${WORD} ${NUM}$`).exec(a);
+  if (m && givens.length === 1) {
+    const ps = parts(m[1]);
+    const asked = /How many went to the ([a-z]{2,15})\?$/.exec(opening.trim());
+    const at = ps && asked ? ps.shown.findIndex((p) => p.label.toLowerCase() === asked[1]) : -1;
+    if (!ps || at < 0) return null;
+    const sum = ps.shown.reduce((x, p) => x + p.n, 0);
+    return sum < ps.d ? { shape: 'whole', d: ps.d, shown: ps.shown, known: { n: ps.d - sum, value: Number(m[3]), rest: true }, ask: { kind: 'parts', of: [at] } } : null;
+  }
+  // "Roses 2/9, sunflowers 1/9, marigolds 4/9" then "Hibiscus = 30. Sunflowers + marigolds = ?".
+  const ps = parts(a);
+  if (ps && b && givens.length === 2) {
+    const sum = ps.shown.reduce((x, p) => x + p.n, 0);
+    const rest = new RegExp(`^${WORD} = ${NUM}\\. (.+) = \\?$`).exec(b);
+    if (rest && sum < ps.d) {
+      const names = rest[3].split(/ \+ /).map((t) => t.toLowerCase());
+      const of = names.map((t) => ps.shown.findIndex((p) => p.label.toLowerCase() === t));
+      if (of.every((i) => i >= 0) && new Set(of).size === of.length) {
+        return { shape: 'whole', d: ps.d, shown: ps.shown, known: { n: ps.d - sum, value: Number(rest[2]), rest: true }, ask: { kind: 'parts', of } };
+      }
+    }
+  }
+  // "Adults = 4/5 of visitors. Children = 120" then "Male adults = 3/8 of the adults = ?".
+  m = new RegExp(`^${WORD} = ${NUM}/${NUM} of ([a-z]{2,15})\\. ${WORD} = ${NUM}$`).exec(a);
+  const then = b ? new RegExp(`^(?:[A-Z][a-z]{1,15} )?([a-z]{2,15}) = ${NUM}/${NUM} of the ([a-z]{2,15}) = \\?$`).exec(b) : null;
+  if (m && then && givens.length === 2 && then[4] === m[1].toLowerCase() && then[1] === then[4]) {
+    const n = Number(m[2]);
+    const d = Number(m[3]);
+    if (n >= d) return null;
+    return { shape: 'whole', d, shown: [{ label: m[1], n }], known: { n: d - n, value: Number(m[6]), rest: true }, ask: { kind: 'ofParts', of: [0], f: FR(then[2], then[3]) } };
+  }
+  return null;
+}
+
+/**
+ * How many like pieces make one whole on a lesson's number line: its end, when the line
+ * runs 0 to one whole in those pieces (between); for halfway, the pieces the two points
+ * are counted in (the line need not reach a whole).
+ */
+function pieceCount(q: FracQuestion, max: number): number {
+  if (q.shape === 'midpoint') {
+    let L = (q.a.d * q.b.d) / gcdOf(q.a.d, q.b.d);
+    if (((q.a.n * L) / q.a.d + (q.b.n * L) / q.b.d) % 2 !== 0) L *= 2;
+    return L;
+  }
+  return max;
+}
+
+function gcdOf(a: number, b: number): number {
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+
+/** Does the lesson's first figure show one of the further shapes? (No figure: nothing to disagree with.) */
+export function moreFigureAgrees(q: FracQuestion, spec: FigureSpec | undefined): boolean {
+  if (!spec) return true;
+  switch (q.shape) {
+    case 'equalTo':
+    case 'lowest':
+      // Every bar the lesson draws is worth the fraction (2/3 beside 14/21).
+      return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts > 0 && b.shaded * q.x.d === q.x.n * b.parts);
+    case 'missingBottom': {
+      // Bars cut into the bottom the tops fill.
+      const S = q.tops.reduce((s, t) => s + t, 0);
+      return spec.kind === 'fractionBars' && q.total > 0 && S % q.total === 0 && spec.bars.every((b) => b.parts === S / q.total);
+    }
+    case 'missingTop':
+      return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.d);
+    case 'extreme':
+    case 'spread':
+      // Bars cut like the choices' own pieces (9/8 drawn as 8/8 and 1/8).
+      return spec.kind === 'fractionBars' && spec.bars.every((b) => q.options.some((o) => o.d === b.parts));
+    case 'repeat':
+      return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.x.d);
+    case 'between':
+    case 'midpoint': {
+      // A number line counting in like pieces, with the two ends marked where they are.
+      if (spec.kind !== 'numberLine') return false;
+      const [lo, hi] = q.shape === 'between' ? [q.lo, q.hi] : [q.a, q.b];
+      const labels = q.shape === 'between' ? [`${lo.n}/${lo.d}`, `${hi.n}/${hi.d}`] : ['A', 'B'];
+      const pts = spec.points ?? [];
+      return labels.every((lab, i) => {
+        const f = i === 0 ? lo : hi;
+        const p = pts.find((x) => x.label === lab);
+        return !!p && spec.min === 0 && p.at * f.d === f.n * pieceCount(q, spec.max);
+      });
+    }
+    case 'whole': {
+      if (spec.kind !== 'barModel' || spec.bars.length !== 1) return false;
+      const segs = spec.bars[0].segments;
+      if (segs.reduce((s, g) => s + g.units, 0) !== q.d || segs.some((g) => g.units !== 1)) return false;
+      if (!q.known.rest) return true;
+      // The named parts first, in order, then the rest.
+      let at = 0;
+      for (const p of q.shown) {
+        const run = segs.slice(at, at + p.n);
+        if (run.length !== p.n || run.some((g) => g.label !== run[0].label || g.label === '?')) return false;
+        at += p.n;
+      }
+      return segs.length - at === q.known.n;
+    }
+    default:
+      return figureAgrees(q, spec);
+  }
+}
+
 /** Does the lesson's first figure show the question? (No figure: nothing to disagree with.) */
 export function figureAgrees(q: FracQuestion, spec: FigureSpec | undefined): boolean {
   if (!spec) return true;
@@ -83,6 +300,8 @@ export function figureAgrees(q: FracQuestion, spec: FigureSpec | undefined): boo
         return !!b && b.segments.length === q.x.d && (b.brace ?? '').trim().split(' ')[0] === String(q.total);
       }
       return false;
+    default:
+      return false;
   }
 }
 
@@ -104,7 +323,16 @@ export function fractionsFromLesson(
     }
   }
   if (!g) return null;
-  const question = parseGiven(g.text);
+  const first = parseGiven(g.text);
+  // The further shapes read every given line of the opening, and what the lesson writes.
+  const givens: string[] = [];
+  const written: string[] = [];
+  beats.forEach((b, i) => (b.board ?? []).forEach((op) => {
+    if (op.op !== 'write') return;
+    written.push(op.text);
+    if (op.tone === 'given' && i === g!.beat) givens.push(op.text);
+  }));
+  const question = first ?? parseMoreGiven(givens, written, beats[0]?.say ?? '');
   if (!question) return null;
 
   // The opening (up to and including the given line) plays as written: no figure, no turn in it.
@@ -129,9 +357,12 @@ export function fractionsFromLesson(
       if (op.op === 'figure' && !figure && b > g.beat) figure = op.spec;
     }
   }
-  if (answerLine === null || !figureAgrees(question, figure)) return null;
+  if (answerLine === null || !(first ? figureAgrees(question, figure) : moreFigureAgrees(question, figure))) return null;
 
-  const scene = buildFractionsScene({ id: questionId, title: tidy(g.text), question, keyed: correctOptionText });
+  const title = tidy(g.text);
+  const brace = figure?.kind === 'barModel' ? figure.bars[0]?.brace : undefined;
+  const scene = buildFractionsScene({ id: questionId, title, question, keyed: correctOptionText })
+    ?? buildMoreScene({ id: questionId, title, question, keyed: correctOptionText, brace, lessonAnswer: answerLine });
   if (!scene) return null;
   const answerRow = scene.lines.find((l) => l.kind === 'answer');
   if (!answerRow || tidy(answerRow.text) !== tidy(answerLine)) return null;

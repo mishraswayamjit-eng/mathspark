@@ -146,6 +146,7 @@ function tokensEm(tokens: SymToken[]): number {
   for (const t of tokens) {
     if (t.kind === 'frac') em += Math.max(String(t.n).length, String(t.d).length) * 0.62 + 0.24;
     else if (t.kind === 'num') em += String(t.v).length * 0.62;
+    else if (t.kind === 'name') em += t.name.length * 0.62;
     else em += t.op === 'of' ? 1.05 : 0.8;
   }
   return em + Math.max(0, tokens.length - 1) * 0.4;
@@ -172,6 +173,7 @@ function Fraction({ n, d, size = 20, topRef }: { n: number | string; d: number |
 function SymView({ t, size = 20 }: { t: SymToken; size?: number }) {
   if (t.kind === 'frac') return <Fraction n={t.n} d={t.d} size={size} topRef />;
   if (t.kind === 'num') return <span style={{ fontSize: size }}>{t.v}</span>;
+  if (t.kind === 'name') return <span className="italic" style={{ fontSize: size }}>{t.name}</span>;
   return (
     <span className={t.op === 'of' ? 'italic font-bold text-ink-muted' : ''} style={{ fontSize: t.op === 'of' ? size * 0.8 : size }}>
       {t.op}
@@ -460,6 +462,7 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
           break;
         }
         case 'down':
+        case 'count':
           flyRowDown(move.from);
           break;
         case 'cut':
@@ -728,7 +731,9 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
                     borderWidth: Math.max(3, Math.round(3 * Math.min(g, 1.6))),
                     ...(ring.top && t.kind === 'frac'
                       ? { left: -9 * g, right: -9 * g, top: -5 * g, height: 27 * g }
-                      : { left: -11 * g, right: -11 * g, top: -6 * g, bottom: -6 * g }),
+                      : ring.bottom && t.kind === 'frac'
+                        ? { left: -9 * g, right: -9 * g, bottom: -5 * g, height: 27 * g }
+                        : { left: -11 * g, right: -11 * g, top: -6 * g, bottom: -6 * g }),
                   }}
                 />
               )}
@@ -790,7 +795,8 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       className={`relative overflow-hidden bg-paper ${PARTS.scope}`}
       style={{ width: '100%', height: 'var(--board-h)' }}
     >
-      <div ref={wallRef} className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: geo.wallW }}>
+      {/* Keyed, so it is never the column layout's wall element reused (with that element's camera clip still on it). */}
+      <div key="stage-wall" ref={wallRef} className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: geo.wallW }}>
         {/* The wall, laid out in board px and enlarged as a whole. */}
         <div className="absolute left-0 top-0" style={{ width: geo.designW, transform: `scale(${z})`, transformOrigin: '0 0' }}>
           {wall}

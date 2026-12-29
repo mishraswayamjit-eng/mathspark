@@ -14,6 +14,7 @@ import type { BarPicture, FracLine, FractionsScene, Picture, PieceInk, Run, SymT
 export function tokenText(t: SymToken): string {
   if (t.kind === 'frac') return t.n + '/' + t.d;
   if (t.kind === 'num') return String(t.v);
+  if (t.kind === 'name') return t.name;
   return t.op;
 }
 
@@ -22,10 +23,11 @@ export function tokensText(tokens: SymToken[]): string {
   return tokens.map(tokenText).join(' ');
 }
 
-/** A token's value, exactly (operators have none). */
-export function tokenValue(t: SymToken): Q | null {
+/** A token's value, exactly (operators have none; a name has the value the question gives it, in `names`). */
+export function tokenValue(t: SymToken, names?: Record<string, Q>): Q | null {
   if (t.kind === 'frac') return t.d > 0 ? R.q(t.n, t.d) : null;
   if (t.kind === 'num') return R.q(t.v);
+  if (t.kind === 'name') return names?.[t.name] ?? null;
   return null;
 }
 
@@ -57,6 +59,10 @@ export function pictureValue(p: Picture): Q {
       return R.q(runCount(p.runs, ['taken']) * per);
     case 'shaded':
       return R.q(runCount(p.runs, ['a', 'b']) * per);
+    case 'a':
+      return R.q(runCount(p.runs, ['a']) * per);
+    case 'b':
+      return R.q(runCount(p.runs, ['b']) * per);
   }
 }
 
@@ -68,7 +74,8 @@ export function barReach(p: BarPicture): Q {
 /**
  * A picture as the shared tape draws it (src/lib/living/tape/layout.ts): one tape per
  * whole, each a whole of 1 cut into equal parts. Bars: one part per piece. Counters:
- * one part per group, holding its counters (or its number, for a big set).
+ * one part per group, holding its counters (or its number, for a big set, or "?" while
+ * a whole found from a part is not worked out yet).
  */
 export function tapeBarsOf(p: Picture, id: string): TapeBar[] {
   if (p.kind === 'bar') {
@@ -91,7 +98,7 @@ export function tapeBarsOf(p: Picture, id: string): TapeBar[] {
         id: `${id}w0p${i}`,
         units: R.q(1, p.groups),
         tone: (r ? r.ink : 'plain') as TapeTone,
-        ...(p.show === 'counters' ? { counters: per } : { label: String(per) }),
+        ...(p.show === 'counters' ? { counters: per } : { label: p.hide ? '?' : String(per) }),
       };
     }),
   }];
