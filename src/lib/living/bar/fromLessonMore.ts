@@ -17,7 +17,8 @@ import { keyedIs, numbersIn } from '../lessonParts';
 import { numbersOf } from './arith';
 import { givensBefore, startFor, storyText, type Line, type Match, type Recipe } from './lesson';
 import { isOp, opsOf, seek, type Op } from './ops';
-import { buildInterest } from './recipes';
+import { COUNT, RUPEES, buildInterest } from './recipes';
+import { buildPercentBack, buildPercentCard } from './recipesPercent';
 import { buildInterestPrincipal, buildInterestRate, buildInterestTime, buildInterestTwo } from './recipesInterest';
 
 // ── Reading the story ────────────────────────────────────────────────────────
@@ -263,7 +264,118 @@ const interestTwo: Recipe = (beats, lines, id, keyed) => {
   return out;
 };
 
+// ── Back to 100 per cent ─────────────────────────────────────────────────────
+
+/** Every per cent a text states ("40%", "12.5 %"). */
+function pcts(text: string): Set<number> {
+  return new Set(Array.from(text.matchAll(/(^|[^\d.])(\d+(?:\.\d+)?)\s*%/g)).map((m) => Number(m[2])));
+}
+
+/** The lesson's label lines up to a beat (its own words for the picture: "Cost price = 100%"). */
+function labelsUpTo(beats: TeachBeat[], upto: number): string[] {
+  return beats.slice(0, upto + 1).flatMap((b) => (b.board ?? []).flatMap((op) => (op.op === 'write' && op.label ? [op.text] : [])));
+}
+
+/** The base the lesson names: "All the students = 100%", else the unknown "The bill = ?". */
+function baseOf(labels: string[]): string | null {
+  for (const l of labels) {
+    const m = /^\s*([A-Za-z][A-Za-z ]{1,28}?)\s*=\s*100\s*%\s*$/.exec(l);
+    if (m) return m[1];
+  }
+  for (const l of labels) {
+    const m = /^\s*([A-Za-z][A-Za-z ]{1,28}?)\s*=\s*\?\s*$/.exec(l);
+    if (m) return m[1];
+  }
+  for (const l of labels) {
+    const m = /^\s*\d+(?:\.\d+)?\s*%\s*of\s+([A-Za-z][A-Za-z ]{1,28}?)\s*=/.exec(l);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+const percentBack: Recipe = (beats, lines, id, keyed) => {
+  const W = keyedOne(keyed);
+  if (W === null) return [];
+  const ops = opsOf(lines);
+  const out: Match[] = [];
+  const question = storyText(beats, 1);
+  const unit = /₹|rs\.?|rupee/i.test(keyed) ? RUPEES : /^\s*\d[\d,]*(\.\d+)?\s*$/.test(keyed) ? COUNT : null;
+  if (!unit) return [];
+  for (const whole of ops.filter((o) => isOp(o, '×', undefined, undefined, q(W)))) {
+    for (const [n, u] of [[whole.a, whole.b], [whole.b, whole.a]] as Array<[Q, Q]>) {
+      if (n.d !== 1 || n.n < 2 || n.n > 12 || 100 % n.n !== 0) continue;
+      const div = [...ops].reverse().find((o) => o.i < whole.i && isOp(o, '÷', undefined, undefined, u) && o.b.d === 1 && o.b.n >= 1 && o.b.n <= 12);
+      if (!div) continue;
+      const m = div.b.n;
+      const V = div.a;
+      const piece = 100 / n.n;
+      const knownPct = m * piece;
+      const story = storyBefore(beats, div.line) + ' ' + storyText(beats, div.line.beat + 1);
+      if (!told(story, V) || !/%|per\s*cent/i.test(question)) continue;
+      const qp = pcts(question);
+      const sp = pcts(story);
+      const selling = /\b(sold|sells?|selling)\b/i.test(question);
+      const interestQ = /interest/i.test(question) && /amount|amounts? to/i.test(question);
+      const labels = labelsUpTo(beats, div.line.beat);
+      let params: Parameters<typeof buildPercentBack>[0] | null = null;
+      const common = { id, givens: [] as number[], unit, piece, knownPct, known: V };
+      if (selling && (knownPct > 100 ? qp.has(knownPct - 100) && /profit|gain/i.test(question) : qp.has(100 - knownPct) && /loss/i.test(question))) {
+        const profit = knownPct > 100;
+        params = { ...common, base: 'cost price', other: { name: 'Selling', words: 'the selling price', change: profit ? 'The profit' : 'The loss' } };
+      } else if (interestQ && knownPct > 100 && sp.has(knownPct - 100)) {
+        const base = baseOf(labels);
+        if (!base) continue;
+        params = { ...common, base, other: { name: 'Amount', words: 'the amount', change: 'The interest' } };
+      } else if (!selling && knownPct < 100) {
+        const base = baseOf(labels);
+        if (!base) continue;
+        if (qp.has(knownPct) || sp.has(knownPct) && !qp.has(100 - knownPct)) params = { ...common, base };
+        else if (qp.has(100 - knownPct)) params = { ...common, base, toldPct: 100 - knownPct };
+      }
+      if (!params) continue;
+      // Interest as a per cent of the deposit: "T × R% = p%" in the lesson.
+      const ip = ops.find((o) => o.i < div.i && o.pct && o.sym === '×' && R.eq(o.c, R.q(params.other ? knownPct - 100 : knownPct)));
+      if (ip && /interest/i.test(question)) {
+        const [T, rate] = ip.a.d === 1 && qp.has(R.toNumber(ip.b)) ? [ip.a, ip.b] : [ip.b, ip.a];
+        if (T.d === 1) params.interest = { rate, years: T.n };
+      }
+      const first = div;
+      const start = startFor(beats, lines, first.line);
+      params.givens = givensBefore(beats, start);
+      out.push(match(buildPercentBack(params), first.line, whole.line, q(W)));
+    }
+  }
+  return out;
+};
+
+/** "V ÷ p = c" (one per cent) then "n × c = W": a per cent that does not cut into tidy pieces. */
+const percentCard: Recipe = (beats, lines, id, keyed) => {
+  const W = keyedOne(keyed);
+  if (W === null) return [];
+  const unit = /₹|rs\.?|rupee/i.test(keyed) ? RUPEES : /^\s*\d[\d,]*(\.\d+)?\s*$/.test(keyed) ? COUNT : null;
+  if (!unit) return [];
+  const ops = opsOf(lines);
+  const question = storyText(beats, 1);
+  const qp = pcts(question);
+  const out: Match[] = [];
+  for (const whole of ops.filter((o) => isOp(o, '×', undefined, undefined, q(W)))) {
+    for (const [n, c] of [[whole.a, whole.b], [whole.b, whole.a]] as Array<[Q, Q]>) {
+      if (n.d !== 1 || !(n.n === 100 || qp.has(n.n))) continue;
+      const div = [...ops].reverse().find((o) => o.i < whole.i && isOp(o, '÷', undefined, undefined, c) && o.b.d === 1 && qp.has(o.b.n) && o.b.n < 100);
+      if (!div) continue;
+      const story = storyBefore(beats, div.line) + ' ' + storyText(beats, div.line.beat + 1);
+      if (!told(story, div.a) || /\b(sold|sells?|selling|interest)\b/i.test(question)) continue;
+      const base = baseOf(labelsUpTo(beats, div.line.beat));
+      if (!base) continue;
+      const start = startFor(beats, lines, div.line);
+      const scene = buildPercentCard({ id, givens: givensBefore(beats, start), unit, base, knownPct: div.b.n, known: div.a, wantPct: n.n });
+      out.push(match(scene, div.line, whole.line, q(W)));
+    }
+  }
+  return out;
+};
+
 /** Every newer recipe, in the order tried. */
-export const MORE_RECIPES: Recipe[] = [interestTime, interestRate, interestPrincipal, interestAmount, interestTwo];
+export const MORE_RECIPES: Recipe[] = [interestTime, interestRate, interestPrincipal, interestAmount, interestTwo, percentBack, percentCard];
 
 export { keyedIs };
