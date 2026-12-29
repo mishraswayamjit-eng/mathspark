@@ -82,6 +82,10 @@
   --color-margin-rgb: 242 169 180;
   --color-action-soft: #e8e7ff;
   --color-action-soft-rgb: 232 231 255;
+  --color-icon-action: #c9c6ff;
+  --color-icon-action-rgb: 201 198 255;
+  --color-icon-retry: #f6a9b1;
+  --color-icon-retry-rgb: 246 169 177;
 
   /* Typography — Scale */
   --text-caption: 13px;
@@ -194,4 +198,8 @@
   --color-margin-rgb: 242 169 180;
   --color-action-soft: #e8e7ff;
   --color-action-soft-rgb: 232 231 255;
+  --color-icon-action: #c9c6ff;
+  --color-icon-action-rgb: 201 198 255;
+  --color-icon-retry: #f6a9b1;
+  --color-icon-retry-rgb: 246 169 177;
 }
