@@ -115,15 +115,3 @@ export function categoryIcon(table: Readonly<Record<string, IconName>>, key: str
   return table[key] ?? fallback;
 }
 
-/**
- * What a family is called above its rows. The same words as FAMILY_TITLE in
- * src/components/topics/TopicList.tsx (copied, so these client pages do not pull
- * in the whole topic tree).
- */
-export const FAMILY_NAME: Readonly<Record<TopicFamily, string>> = {
-  number: 'Number',
-  algebra: 'Algebra',
-  parts: 'Parts and percentages',
-  comparing: 'Comparing',
-  shape: 'Shape and data',
-};
