@@ -60,7 +60,7 @@ export default function RegisterPage() {
       title="Parent account"
       backHref="/auth/login"
       backLabel="Back to parent sign in"
-      emoji="🌱"
+      icon="sparkle"
       heading="Create your account"
       line="Follow your child's maths progress"
       below={

@@ -91,7 +91,7 @@ function ParentLink() {
 
   if (state === 'trouble') {
     return (
-      <AuthScreen {...HEADER} emoji="🔄" heading="We couldn't open this just now" line="Please try again in a little while.">
+      <AuthScreen {...HEADER} icon="replay" heading="We couldn't open this just now" line="Please try again in a little while.">
         <Button full onClick={() => window.location.reload()}>Try again</Button>
       </AuthScreen>
     );
@@ -101,7 +101,7 @@ function ParentLink() {
     return (
       <AuthScreen
         {...HEADER}
-        emoji="🔑"
+        icon="clock"
         heading="This link has run out"
         line="Parent links work once and for three days. We can send you a new one."
       >
@@ -112,7 +112,7 @@ function ParentLink() {
 
   if (state === 'done') {
     return (
-      <AuthScreen {...HEADER} emoji="✅" heading="All set" line={`You can now see how ${who} is doing.`}>
+      <AuthScreen {...HEADER} icon="check" iconTone="success" heading="All set" line={`You can now see how ${who} is doing.`}>
         <Button full href="/parent/dashboard">Go to my dashboard</Button>
       </AuthScreen>
     );
@@ -123,7 +123,7 @@ function ParentLink() {
     return (
       <AuthScreen
         {...HEADER}
-        emoji="👋"
+        icon="parent"
         heading="You already have a parent account"
         line={`Sign in to add ${who} to it. If you have forgotten the password, you can reset it from the sign-in page and then open this link again.`}
       >
@@ -134,7 +134,7 @@ function ParentLink() {
 
   if (state === 'ready') {
     return (
-      <AuthScreen {...HEADER} emoji="👨‍👩‍👧" heading={`Add ${who} to your account?`} line="You'll see their progress on your dashboard.">
+      <AuthScreen {...HEADER} icon="child" heading={`Add ${who} to your account?`} line="You'll see their progress on your dashboard.">
         <div className="space-y-4">
           <FormMessage>{error}</FormMessage>
           <Button full loading={saving} onClick={() => void complete({ token })}>Yes, add {who}</Button>
@@ -146,7 +146,7 @@ function ParentLink() {
   return (
     <AuthScreen
       {...HEADER}
-      emoji="🌟"
+      icon="sparkle"
       heading="Set up your parent account"
       line={`Choose a password to see how ${who} is doing.`}
     >

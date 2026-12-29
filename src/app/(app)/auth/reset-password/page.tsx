@@ -49,7 +49,7 @@ function ResetForm() {
         title="New password"
         backHref="/auth/login"
         backLabel="Back to parent sign in"
-        emoji="🔑"
+        icon="clock"
         heading="This link has run out"
         line="Reset links only work once and for a short time."
       >
@@ -64,7 +64,8 @@ function ResetForm() {
         title="New password"
         backHref="/auth/login"
         backLabel="Back to parent sign in"
-        emoji="✅"
+        icon="check"
+        iconTone="success"
         heading="Password updated!"
         line="Taking you to sign in…"
       >
@@ -78,7 +79,7 @@ function ResetForm() {
       title="New password"
       backHref="/auth/login"
       backLabel="Back to parent sign in"
-      emoji="🔒"
+      icon="lock"
       heading="Choose a new password"
     >
       <form onSubmit={handleSubmit} className="space-y-4">

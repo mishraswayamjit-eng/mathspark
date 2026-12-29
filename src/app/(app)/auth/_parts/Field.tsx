@@ -5,8 +5,8 @@ import type { ChangeEvent, ReactNode } from 'react';
 // Shared by the sign-in, account and onboarding screens.
 
 export const inputClass =
-  'w-full min-h-[48px] bg-card border-2 border-line rounded-control px-4 py-3 text-body text-ink ' +
-  'placeholder:text-ink-muted focus:border-action transition-colors';
+  'w-full min-h-[52px] bg-card border-2 border-line rounded-control px-4 py-3 text-body text-ink ' +
+  'placeholder:text-ink-muted hover:border-ink focus:border-action transition-colors';
 
 export interface FieldProps {
   id: string;
@@ -66,9 +66,13 @@ export default function Field({
   );
 }
 
-/** A 4-digit PIN box: numbers only, large and spaced out. */
-export function PinField(props: Omit<FieldProps, 'type' | 'inputMode' | 'maxLength' | 'placeholder' | 'onChange'> & {
+/**
+ * A 4-digit PIN box: numbers only, large and spaced out. `large` makes it the
+ * big notebook PIN box of the front door (onboarding, child sign-in).
+ */
+export function PinField({ large = false, ...props }: Omit<FieldProps, 'type' | 'inputMode' | 'maxLength' | 'placeholder' | 'onChange'> & {
   onChange: (pin: string) => void;
+  large?: boolean;
 }) {
   return (
     <Field
@@ -78,7 +82,11 @@ export function PinField(props: Omit<FieldProps, 'type' | 'inputMode' | 'maxLeng
       maxLength={4}
       placeholder="••••"
       onChange={(v) => props.onChange(v.replace(/\D/g, '').slice(0, 4))}
-      inputClassName="text-heading font-extrabold text-center tracking-[0.5em]"
+      inputClassName={
+        large
+          ? 'min-h-[68px] text-display font-extrabold text-center tracking-[0.6em] pl-[calc(1rem_+_0.6em)] shadow-hard-sm'
+          : 'text-heading font-extrabold text-center tracking-[0.5em]'
+      }
     />
   );
 }

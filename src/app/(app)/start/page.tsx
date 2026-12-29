@@ -5,13 +5,17 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import QuestionCard from '@/components/QuestionCard';
-import ProgressBar from '@/components/ProgressBar';
-import Sparky from '@/components/Sparky';
+import Sparky, { type SparkyMood } from '@/components/Sparky';
 import Confetti from '@/components/Confetti';
 import PageHeader from '@/components/ui/PageHeader';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import EmptyState from '@/components/ui/EmptyState';
+import Highlight from '@/components/ui/Highlight';
+import Icon, { type IconName, type IconTone } from '@/components/ui/Icon';
+import Stamp, { type StampTone } from '@/components/ui/Stamp';
+import TopicSticker from '@/components/ui/TopicSticker';
+import { WidePage } from '@/components/ui/PageColumn';
 import type { Question, AnswerKey, DiagnosticAnswer } from '@/types';
 import { useStudent } from '@/components/shell/StudentProvider';
 import Field, { FormMessage, PinField } from '../auth/_parts/Field';
@@ -99,13 +103,86 @@ const HEADER_TITLE: Record<Step, string> = {
   signup:  'Save my progress',
 };
 
-const RESULT_ROW: Record<TopicStatus, { box: string; mark: string }> = {
-  Strong:   { box: 'bg-success-soft border-success', mark: '✅' },
-  Learning: { box: 'bg-hint border-hint-ink',        mark: '🟡' },
-  NotYet:   { box: 'bg-card border-line',            mark: '⬜' },
+/** Sparky's face on each step (a different one each time). */
+const STEP_MOOD: Record<Step, SparkyMood> = {
+  welcome: 'hello',
+  grade:   'thinking',
+  quiz:    'kind',
+  results: 'cheering',
+  signup:  'surprised',
 };
 
-// ── Page frame: the shared header, one progress bar, then the step ───────────
+const RESULT_MARK: Record<TopicStatus, { icon: IconName; tone: IconTone }> = {
+  Strong:   { icon: 'check',  tone: 'success' },
+  Learning: { icon: 'star',   tone: 'star' },
+  NotYet:   { icon: 'rocket', tone: 'sparky' },
+};
+
+/** The score on each topic row is a stamp: green for "you already know". */
+const RESULT_STAMP: Record<TopicStatus, StampTone> = {
+  Strong:   'success',
+  Learning: 'star',
+  NotYet:   'ink',
+};
+
+// ── The progress line: one dot for the grade, one per question, the results and
+// saving. Done dots are inked, the current one is the indigo pen, the rest are
+// still blank. The numbers for screen readers are unchanged (stepProgress).
+
+const PROGRESS_DOTS = 3 + QUIZ_LENGTH; // grade, the questions, results, save
+
+function currentDot(step: Step, answered: number): number {
+  switch (step) {
+    case 'welcome': return -1;
+    case 'grade':   return 0;
+    case 'quiz':    return 1 + Math.min(QUIZ_LENGTH - 1, Math.max(0, answered));
+    case 'results': return QUIZ_LENGTH + 1;
+    case 'signup':  return QUIZ_LENGTH + 2;
+  }
+}
+
+function ProgressDots({ step, answered }: { step: Step; answered: number }) {
+  const pct = stepProgress(step, answered);
+  const at = currentDot(step, answered);
+  const span = 100 - 100 / PROGRESS_DOTS; // from the first dot's centre to the last one's
+  const dots: number[] = [];
+  for (let i = 0; i < PROGRESS_DOTS; i++) dots.push(i);
+  return (
+    <div
+      className="px-4 pt-3 tab:pt-0"
+      role="progressbar"
+      aria-label="How far along you are"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={pct}
+    >
+      <div className="relative grid max-w-[440px] mx-auto tab:mx-0" style={{ gridTemplateColumns: `repeat(${PROGRESS_DOTS}, minmax(0, 1fr))` }} aria-hidden="true">
+        <span className="absolute top-1/2 -mt-px h-[2px] bg-line" style={{ left: `${50 / PROGRESS_DOTS}%`, right: `${50 / PROGRESS_DOTS}%` }} />
+        <span
+          className="absolute top-1/2 -mt-[1.5px] h-[3px] bg-ink rounded-full transition-[width] duration-500"
+          style={{ left: `${50 / PROGRESS_DOTS}%`, width: `${(Math.max(0, at) / (PROGRESS_DOTS - 1)) * span}%` }}
+        />
+        {dots.map((i) => {
+          const question = i >= 1 && i <= QUIZ_LENGTH;
+          const size = i === at ? 'w-5 h-5' : question ? 'w-3 h-3' : 'w-4 h-4';
+          const look =
+            i < at ? 'bg-ink border-ink'
+            : i === at ? 'bg-action border-ink shadow-hard-xs'
+            : 'bg-card border-line';
+          return (
+            <span key={i} className="relative h-6 grid place-items-center">
+              <span className={`${size} ${look} rounded-full border-2 transition-colors`} />
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ── Page frame: the shared header, the progress line, then the step ──────────
+// Chrome-free at every width. The column is wider from `tab` so each step can
+// put Sparky beside its card instead of stretching a phone column.
 
 function OnboardingFrame({ step, answered, subtitle, onBack, children }: {
   step: Step;
@@ -114,24 +191,41 @@ function OnboardingFrame({ step, answered, subtitle, onBack, children }: {
   onBack?: () => void;
   children: React.ReactNode;
 }) {
-  const pct = stepProgress(step, answered);
   return (
-    <div className="min-h-screen bg-paper flex flex-col">
-      <PageHeader title={HEADER_TITLE[step]} subtitle={subtitle} onBack={onBack} />
-      {step !== 'welcome' && (
-        <div
-          className="px-4 pt-3"
-          role="progressbar"
-          aria-label="How far along you are"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={pct}
-        >
-          <ProgressBar value={pct} height="h-3.5" />
+    <WidePage>
+      <div className="min-h-screen bg-paper flex flex-col">
+        <div className="mx-auto w-full flex-1 flex flex-col tab:max-w-[920px] lap:max-w-[1040px]">
+          <PageHeader title={HEADER_TITLE[step]} subtitle={subtitle} onBack={onBack} />
+          {step !== 'welcome' && <ProgressDots step={step} answered={answered} />}
+          <div className="flex-1 flex flex-col px-4 pt-5 pb-12 gap-4 animate-fade-in">{children}</div>
         </div>
-      )}
-      <div className="flex-1 flex flex-col px-4 py-5 gap-4 animate-fade-in">{children}</div>
+      </div>
+    </WidePage>
+  );
+}
+
+/**
+ * One step: a notebook card on the paper with Sparky as the host. On a phone
+ * the card fills the width (the step puts a small Sparky inside it); from `tab`
+ * Sparky stands beside a wider card.
+ */
+function StepLayout({ mood, idle = false, children }: { mood: SparkyMood; idle?: boolean; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col tab:grid tab:grid-cols-[170px_minmax(0,580px)] tab:justify-center tab:items-center tab:gap-x-10 tab:pt-6 lap:grid-cols-[210px_minmax(0,620px)] lap:pt-10">
+      <div className="hidden tab:flex justify-end" aria-hidden="true">
+        <Sparky mood={mood} size={168} idle={idle} />
+      </div>
+      <div className="min-w-0">{children}</div>
     </div>
+  );
+}
+
+/** The small Sparky at the top of a step's card, on a phone only. */
+function PhoneSparky({ mood, size = 88 }: { mood: SparkyMood; size?: number }) {
+  return (
+    <span className="flex justify-center tab:hidden" aria-hidden="true">
+      <Sparky mood={mood} size={size} />
+    </span>
   );
 }
 
@@ -395,22 +489,24 @@ export default function StartPage() {
   if (step === 'welcome') {
     return (
       <OnboardingFrame step="welcome" answered={0}>
-        <div className="flex-1 flex flex-col items-center justify-center text-center gap-6">
-          <div className="animate-sparky-dance">
-            <Sparky mood="celebrating" size={120} />
-          </div>
-          <div className="space-y-2">
-            <h2 className="font-display text-display text-ink">Hi! I&apos;m Sparky.</h2>
-            <p className="text-body text-ink">Let&apos;s find out what you already know! <span aria-hidden="true">🌟</span></p>
-            <p className="text-label text-ink-muted">
-              Maths practice for Grades 4 and 5. Five quick questions, about 2 minutes.
-            </p>
-          </div>
-          <div className="w-full space-y-3">
-            <Button full onClick={() => setStep('grade')}>Let&apos;s go!</Button>
-            <Button variant="secondary" full href="/student/login">I already have an account</Button>
-          </div>
-        </div>
+        <StepLayout mood={STEP_MOOD.welcome} idle>
+          <Card pop tape pad="lg" className="mt-3 text-center space-y-6 tab:px-10 tab:py-9">
+            <PhoneSparky mood={STEP_MOOD.welcome} size={112} />
+            <div className="space-y-2">
+              <h2 className="font-display text-display text-ink">Hi! I&apos;m Sparky.</h2>
+              <p className="text-body tab:text-question text-ink">
+                Let&apos;s find out <Highlight wrap>what you already know!</Highlight>&nbsp;<span aria-hidden="true">🌟</span>
+              </p>
+              <p className="text-label tab:text-body text-ink-muted">
+                Maths practice for Grades 4 and 5. Five quick questions, about 2 minutes.
+              </p>
+            </div>
+            <div className="space-y-3 tab:max-w-[380px] tab:mx-auto">
+              <Button full iconEnd="arrow-right" onClick={() => setStep('grade')}>Let&apos;s go!</Button>
+              <Button variant="secondary" full href="/student/login">I already have an account</Button>
+            </div>
+          </Card>
+        </StepLayout>
       </OnboardingFrame>
     );
   }
@@ -422,42 +518,45 @@ export default function StartPage() {
   if (step === 'grade') {
     return (
       <OnboardingFrame step="grade" answered={0} onBack={onBack}>
-        <Card pop pad="lg" className="space-y-5">
-          <div className="text-center space-y-1">
-            <h2 className="font-display text-heading text-ink">Which grade are you in?</h2>
-            <p className="text-label text-ink-muted">We&apos;ll pick questions that fit you</p>
-          </div>
+        <StepLayout mood={STEP_MOOD.grade}>
+          <Card pop tape pad="lg" className="mt-3 space-y-5 tab:px-8 tab:py-8">
+            <PhoneSparky mood={STEP_MOOD.grade} size={72} />
+            <div className="text-center space-y-1">
+              <h2 className="font-display text-heading tab:text-display text-ink">Which grade are you in?</h2>
+              <p className="text-label tab:text-body text-ink-muted">We&apos;ll pick questions that fit you</p>
+            </div>
 
-          <div className="grid grid-cols-4 gap-2" role="group" aria-label="Your grade">
-            {GRADE_CHOICES.map((g) => (
-              <button
-                key={g}
-                type="button"
-                onClick={() => setSelectedGrade(g)}
-                aria-pressed={selectedGrade === g}
-                aria-label={`Grade ${g}`}
-                className={`flex flex-col items-center justify-center min-h-[64px] rounded-control border-2 transition-[background-color,border-color,box-shadow,transform] active:scale-95 ${
-                  selectedGrade === g
-                    ? 'bg-action border-ink text-white shadow-hard-sm'
-                    : 'bg-card border-line text-ink hover:border-ink'
-                }`}
-              >
-                <span className="text-caption font-bold" aria-hidden="true">Grade</span>
-                <span className="font-display text-heading leading-none" aria-hidden="true">{g}</span>
-              </button>
-            ))}
-          </div>
+            <div className="grid grid-cols-4 gap-2.5 tab:gap-3" role="group" aria-label="Your grade">
+              {GRADE_CHOICES.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => setSelectedGrade(g)}
+                  aria-pressed={selectedGrade === g}
+                  aria-label={`Grade ${g}`}
+                  className={`flex flex-col items-center justify-center min-h-[72px] tab:min-h-[88px] rounded-tile border-2 transition-[background-color,border-color,box-shadow,transform] active:translate-y-0.5 active:shadow-hard-xs ${
+                    selectedGrade === g
+                      ? 'bg-action border-ink text-white shadow-hard-sm'
+                      : 'bg-card border-line text-ink hover:border-ink'
+                  }`}
+                >
+                  <span className="text-caption font-bold" aria-hidden="true">Grade</span>
+                  <span className="font-display text-display leading-none" aria-hidden="true">{g}</span>
+                </button>
+              ))}
+            </div>
 
-          {isOutsideSupportedGrades(selectedGrade) ? (
-            <p className="ui-hint text-label">
-              MathSpark is built for Grades 4 and 5 right now. You&apos;re still welcome to try it!
-            </p>
-          ) : (
-            <p className="text-caption text-ink-muted text-center">MathSpark is built for Grades 4 and 5 right now.</p>
-          )}
+            {isOutsideSupportedGrades(selectedGrade) ? (
+              <p className="ui-hint text-label">
+                MathSpark is built for Grades 4 and 5 right now. You&apos;re still welcome to try it!
+              </p>
+            ) : (
+              <p className="text-label text-ink-muted text-center">MathSpark is built for Grades 4 and 5 right now.</p>
+            )}
 
-          <Button full onClick={startQuiz} disabled={!selectedGrade}>Start the quiz</Button>
-        </Card>
+            <Button full iconEnd="arrow-right" onClick={startQuiz} disabled={!selectedGrade}>Start the quiz</Button>
+          </Card>
+        </StepLayout>
       </OnboardingFrame>
     );
   }
@@ -471,42 +570,56 @@ export default function StartPage() {
 
     return (
       <OnboardingFrame step="quiz" answered={answers.length} subtitle={`Question ${qNum} of ${TOTAL}`}>
-        <p className="text-label font-bold text-ink-muted text-center">
-          Let&apos;s find out what you already know! <span aria-hidden="true">🌟</span>
-        </p>
-
-        {loading ? (
-          <div className="flex-1 flex flex-col items-center justify-center gap-4" role="status" aria-live="polite">
-            <div className="animate-sparky-bounce">
-              <Sparky mood="thinking" size={100} />
-            </div>
-            <p className="text-label font-bold text-ink-muted">Getting your question ready…</p>
+        <div className="flex-1 flex flex-col gap-4 tab:grid tab:grid-cols-[190px_minmax(0,680px)] tab:justify-center tab:items-start tab:gap-x-8 lap:grid-cols-[210px_minmax(0,760px)]">
+          {/* Sparky beside the question from `tab`; on a phone only his line, above it. */}
+          <div className="flex flex-col items-center gap-4 tab:pt-4">
+            <span className="hidden tab:block" aria-hidden="true">
+              <Sparky mood={loading ? 'thinking' : STEP_MOOD.quiz} size={150} />
+            </span>
+            <p className="text-label font-bold text-ink-muted text-center tab:note tab:text-left tab:text-body tab:text-hint-ink tab:w-full">
+              Let&apos;s find out what you already know! <span aria-hidden="true">🌟</span>
+            </p>
           </div>
-        ) : question ? (
-          <QuestionCard
-            question={question}
-            answered={answered}
-            selected={selected}
-            onAnswer={handleAnswer}
-          />
-        ) : (
-          <EmptyState
-            mood="thinking"
-            title="Sparky couldn't fetch that question"
-            line="Check the internet and try again. Your answers so far are safe."
-            action={{
-              label: 'Try again',
-              onClick: () => {
-                const topic = activePlan[planIdx];
-                if (topic) fetchQuestion(topic.topicId, difficulty, seenIds);
-              },
-            }}
-          >
-            <button type="button" onClick={() => setStep(answers.length > 0 ? 'results' : 'signup')} className={textLinkClass}>
-              Skip the quiz
-            </button>
-          </EmptyState>
-        )}
+
+          <div className="min-w-0 flex-1 flex flex-col">
+            {loading ? (
+              <div
+                className="flex-1 flex flex-col items-center justify-center gap-4 min-h-[320px] bg-card rounded-card border-2 border-dashed border-ink-muted/40 px-4 py-8"
+                role="status"
+                aria-live="polite"
+              >
+                <span className="motion-safe:animate-sparky-bounce tab:hidden" aria-hidden="true">
+                  <Sparky mood="thinking" size={100} />
+                </span>
+                <p className="text-label font-bold text-ink-muted">Getting your question ready…</p>
+              </div>
+            ) : question ? (
+              <QuestionCard
+                question={question}
+                answered={answered}
+                selected={selected}
+                onAnswer={handleAnswer}
+              />
+            ) : (
+              <EmptyState
+                mood="thinking"
+                title="Sparky couldn't fetch that question"
+                line="Check the internet and try again. Your answers so far are safe."
+                action={{
+                  label: 'Try again',
+                  onClick: () => {
+                    const topic = activePlan[planIdx];
+                    if (topic) fetchQuestion(topic.topicId, difficulty, seenIds);
+                  },
+                }}
+              >
+                <button type="button" onClick={() => setStep(answers.length > 0 ? 'results' : 'signup')} className={textLinkClass}>
+                  Skip the quiz
+                </button>
+              </EmptyState>
+            )}
+          </div>
+        </div>
       </OnboardingFrame>
     );
   }
@@ -518,48 +631,48 @@ export default function StartPage() {
   if (step === 'signup') {
     return (
       <OnboardingFrame step="signup" answered={answers.length} onBack={onBack}>
-        <Card pop pad="lg">
-          <div className="text-center space-y-1 mb-5">
-            <div className="flex justify-center">
-              <Sparky mood="encouraging" size={64} />
+        <StepLayout mood={STEP_MOOD.signup}>
+          <Card pop tape pad="lg" className="mt-3 tab:px-8 tab:py-8">
+            <div className="text-center space-y-1 mb-6">
+              <PhoneSparky mood={STEP_MOOD.signup} size={64} />
+              <h2 className="font-display text-heading tab:text-display text-ink">Save my progress</h2>
+              <p className="text-label tab:text-body text-ink-muted">Three quick things, then we start. It&apos;s free.</p>
             </div>
-            <h2 className="font-display text-heading text-ink">Save my progress</h2>
-            <p className="text-label text-ink-muted">Three quick things, then we start. It&apos;s free.</p>
-          </div>
 
-          <form
-            className="space-y-4"
-            noValidate
-            onSubmit={(e) => { e.preventDefault(); handleSignUp(); }}
-          >
-            <Field
-              id="signup-name" label="Your first name" autoFocus autoComplete="given-name" maxLength={30}
-              value={name} invalid={errorField === 'name'}
-              onChange={(v) => { setName(v); setError(''); setErrorField(null); }}
-            />
-            <Field
-              id="signup-parent-email" type="email" label="A parent's email" inputMode="email" autoComplete="email"
-              maxLength={254} placeholder="parent@email.com"
-              value={parentEmail} invalid={errorField === 'parentEmail'}
-              onChange={(v) => { setParentEmail(v); setError(''); setErrorField(null); }}
-              help="Ask a grown-up to type this. You'll use it with your PIN to log in again."
-            />
-            <PinField
-              id="signup-pin" label="Choose a PIN with 4 numbers" autoComplete="off"
-              value={pin} invalid={errorField === 'pin'}
-              onChange={(v) => { setPin(v); setError(''); setErrorField(null); }}
-              help="You'll need this to log in, so keep it safe!"
-            />
+            <form
+              className="space-y-5"
+              noValidate
+              onSubmit={(e) => { e.preventDefault(); handleSignUp(); }}
+            >
+              <Field
+                id="signup-name" label="Your first name" autoFocus autoComplete="given-name" maxLength={30}
+                value={name} invalid={errorField === 'name'}
+                onChange={(v) => { setName(v); setError(''); setErrorField(null); }}
+              />
+              <Field
+                id="signup-parent-email" type="email" label="A parent's email" inputMode="email" autoComplete="email"
+                maxLength={254} placeholder="parent@email.com"
+                value={parentEmail} invalid={errorField === 'parentEmail'}
+                onChange={(v) => { setParentEmail(v); setError(''); setErrorField(null); }}
+                help="Ask a grown-up to type this. You'll use it with your PIN to log in again."
+              />
+              <PinField
+                id="signup-pin" label="Choose a PIN with 4 numbers" autoComplete="off" large
+                value={pin} invalid={errorField === 'pin'}
+                onChange={(v) => { setPin(v); setError(''); setErrorField(null); }}
+                help="You'll need this to log in, so keep it safe!"
+              />
 
-            <FormMessage>{error}</FormMessage>
+              <FormMessage>{error}</FormMessage>
 
-            <Button type="submit" full loading={loading}>Create my account</Button>
-          </form>
-        </Card>
-        <p className="text-center text-label text-ink-muted">
-          Already have an account?{' '}
-          <Link href="/student/login" className={textLinkClass}>Sign in</Link>
-        </p>
+              <Button type="submit" full loading={loading}>Create my account</Button>
+            </form>
+          </Card>
+          <p className="mt-4 text-center text-label text-ink-muted">
+            Already have an account?{' '}
+            <Link href="/student/login" className={textLinkClass}>Sign in</Link>
+          </p>
+        </StepLayout>
       </OnboardingFrame>
     );
   }
@@ -574,39 +687,55 @@ export default function StartPage() {
     <OnboardingFrame step="results" answered={answers.length}>
       {showConfetti && <Confetti onDone={() => setShowConfetti(false)} />}
 
-      <div className="text-center space-y-3">
-        <div className="flex justify-center animate-sparky-dance">
-          <Sparky mood="celebrating" size={104} />
-        </div>
-        <h2 className="font-display text-heading text-ink">{resultsHeadline(totalCorrect)}</h2>
-        <Card pop className="inline-flex items-baseline gap-2">
-          <span className="font-display text-display text-ink tabular-nums">{totalCorrect}</span>
-          <span className="text-body font-bold text-ink-muted">out of {TOTAL} right</span>
+      <div className="flex-1 flex flex-col gap-6 tab:grid tab:grid-cols-[minmax(0,330px)_minmax(0,540px)] tab:justify-center tab:items-start tab:gap-x-10 lap:grid-cols-[minmax(0,360px)_minmax(0,620px)]">
+        {/* The score, with Sparky cheering. */}
+        <Card pop tape pad="lg" className="mt-3 text-center space-y-3 tab:row-span-2">
+          <span className="flex justify-center" aria-hidden="true">
+            <Sparky mood={STEP_MOOD.results} size={104} />
+          </span>
+          <h2 className="font-display text-heading text-ink">{resultsHeadline(totalCorrect)}</h2>
+          <p className="inline-flex items-baseline gap-2">
+            <Highlight><span className="font-display text-display text-ink tabular-nums">{totalCorrect}</span></Highlight>
+            <span className="text-body font-bold text-ink-muted">out of {TOTAL} right</span>
+          </p>
+          <div className="hidden tab:block pt-3 space-y-2">
+            <Button full iconEnd="arrow-right" onClick={() => setStep('signup')}>Save my progress</Button>
+            <p className="text-caption text-ink-muted">Free. Takes one minute with a grown-up.</p>
+          </div>
         </Card>
-      </div>
 
-      {groups.map((group) => (
-        <section key={group.status} aria-label={group.title} className="space-y-2">
-          <h3 className="font-display text-title text-ink">
-            <span aria-hidden="true">{RESULT_ROW[group.status].mark} </span>{group.title}
-          </h3>
-          {group.rows.map((r) => (
-            <div
-              key={r.topicId}
-              className={`${RESULT_ROW[group.status].box} border-2 rounded-control px-4 py-3 flex justify-between items-center gap-3`}
-            >
-              <span className="text-body font-bold text-ink">{r.name}</span>
-              <span className="text-label font-extrabold text-ink tabular-nums shrink-0">
-                {r.total > 0 ? `${r.correct} of ${r.total}` : 'Not tried yet'}
-              </span>
-            </div>
+        {/* Strengths first, then what is on its way, then what is still new. */}
+        <div className="space-y-5 min-w-0">
+          {groups.map((group) => (
+            <section key={group.status} aria-label={group.title} className="space-y-2.5">
+              <h3 className="font-display text-title text-ink flex items-center gap-2">
+                <Icon name={RESULT_MARK[group.status].icon} tone={RESULT_MARK[group.status].tone} size={26} />
+                {group.title}
+              </h3>
+              <ul className="grid gap-2.5 lap:grid-cols-2">
+                {group.rows.map((r, i) => (
+                  <li key={r.topicId} className="ui-card px-3 py-3 flex items-center gap-3 min-h-[72px]">
+                    <TopicSticker topic={r.topicId} size="sm" tilt={i % 2 ? 'right' : 'left'} className="m-1" />
+                    <span className="flex-1 min-w-0 text-body font-bold text-ink">{r.name}</span>
+                    <Stamp
+                      tone={RESULT_STAMP[group.status]}
+                      tilt={group.status === 'Strong'}
+                      className="shrink-0 tabular-nums text-label"
+                    >
+                      {r.total > 0 ? `${r.correct} of ${r.total}` : 'Not tried yet'}
+                    </Stamp>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </section>
-      ))}
+        </div>
 
-      <div className="mt-auto pt-2 space-y-2">
-        <Button full onClick={() => setStep('signup')}>Save my progress</Button>
-        <p className="text-caption text-ink-muted text-center">Free. Takes one minute with a grown-up.</p>
+        {/* Phone: the one way forward, at the bottom. (From `tab` it is in the score card.) */}
+        <div className="mt-auto pt-2 space-y-2 tab:hidden">
+          <Button full iconEnd="arrow-right" onClick={() => setStep('signup')}>Save my progress</Button>
+          <p className="text-caption text-ink-muted text-center">Free. Takes one minute with a grown-up.</p>
+        </div>
       </div>
     </OnboardingFrame>
   );

@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { logError } from '@/lib/logger';
+import Icon from '@/components/ui/Icon';
+import { buttonClass } from '@/components/ui/Button';
 
 interface PreviewQ {
   id: string; questionText: string;
@@ -25,11 +27,11 @@ export default function HeroDemo() {
   }, []);
 
   if (!q) return (
-    <div className="bg-card border-2 border-ink rounded-card p-5 space-y-3 animate-pulse shadow-hard-lg">
+    <div className="bg-card border-2 border-ink rounded-card p-5 space-y-3 motion-safe:animate-pulse shadow-hard-lg" role="status" aria-label="Getting a question ready">
       <div className="h-3 bg-soft rounded w-1/2" />
       <div className="h-4 bg-soft rounded w-full" />
       <div className="h-4 bg-soft rounded w-4/5" />
-      {[0,1,2,3].map(i => <div key={i} className="h-11 bg-soft rounded-control" />)}
+      {[0,1,2,3].map(i => <div key={i} className="h-12 bg-soft rounded-control" />)}
     </div>
   );
 
@@ -65,28 +67,28 @@ export default function HeroDemo() {
   }
 
   return (
-    <div className="relative mt-6 lg:mt-0">
+    <div className="relative">
       {answered && (
         <>
           {isCorrect && (
-            <div className="absolute -top-3 right-3 bg-success text-white text-caption font-extrabold px-3 py-1.5 rounded-full border-2 border-ink z-10 animate-pop-in whitespace-nowrap">
-              ✓ Correct!
+            <div className="absolute -top-4 right-3 inline-flex items-center gap-1 bg-success text-white text-caption font-extrabold px-3 py-1.5 rounded-full border-2 border-ink z-10 motion-safe:animate-pop-in whitespace-nowrap">
+              <Icon name="check" size={16} tone="none" /> Correct!
             </div>
           )}
-          <div className="absolute -bottom-3 left-3 bg-star text-ink text-caption font-extrabold px-3 py-1.5 rounded-full border-2 border-ink z-10 animate-pop-in whitespace-nowrap">
-            <span aria-hidden="true">⭐ </span>+20 XP
+          <div className="absolute -bottom-4 left-3 inline-flex items-center gap-1 bg-star text-ink text-caption font-extrabold px-3 py-1.5 rounded-full border-2 border-ink z-10 motion-safe:animate-pop-in whitespace-nowrap">
+            <Icon name="star" size={16} tone="none" />+20 XP
           </div>
         </>
       )}
-      <div className="bg-card border-2 border-ink rounded-card p-5 shadow-hard-lg">
-        <div className="flex items-center justify-between mb-3">
+      <div className="tape bg-card border-2 border-ink rounded-card p-5 tab:p-6 shadow-hard-lg">
+        <div className="flex items-center justify-between gap-3 mb-3">
           <span className="ui-chip">Real IPM question</span>
           {!answered && (
             <span className="text-caption font-bold text-ink-muted">Tap to answer</span>
           )}
         </div>
-        <p className="text-ink text-label font-semibold leading-relaxed mb-4">{question.questionText}</p>
-        <div className="space-y-2">
+        <p className="text-ink text-body tab:text-question font-semibold leading-relaxed mb-4">{question.questionText}</p>
+        <div className="grid gap-2.5">
           {opts.map((opt, i) => {
             const key     = OPT_KEYS[i];
             const correct = key === correctAnswer;
@@ -94,26 +96,31 @@ export default function HeroDemo() {
             return (
               <button
                 key={key}
+                type="button"
                 onClick={() => handleSelect(key)}
                 disabled={answered || checking}
-                className={`flex items-center gap-3 border-2 rounded-control px-3 py-2.5 w-full text-left transition-colors duration-300 min-h-[48px] ${
+                className={`flex items-center gap-3 border-2 rounded-control px-3 py-2.5 w-full text-left transition-[background-color,border-color,box-shadow,transform] duration-200 min-h-[52px] ${
                   !answered
-                    ? 'border-line bg-card text-ink hover:border-ink cursor-pointer active:scale-[0.98]'
+                    ? 'border-ink bg-card text-ink shadow-hard-xs hover:bg-action-soft cursor-pointer active:translate-y-0.5 active:shadow-none'
                     : correct
                       ? 'border-success bg-success-soft text-ink'
                       : isSelected && !correct
                         ? 'border-retry bg-retry-soft text-ink'
-                        : 'border-line text-ink opacity-40'
+                        : 'border-line bg-card text-ink-muted'
                 }`}
               >
-                <span className={`w-6 h-6 rounded-full flex items-center justify-center text-caption font-bold shrink-0 ${
-                  answered && correct ? 'bg-success text-white'
-                  : answered && isSelected && !correct ? 'bg-retry text-white'
-                  : 'bg-soft text-ink'
+                <span className={`w-8 h-8 rounded-full border-2 flex items-center justify-center text-label font-extrabold shrink-0 ${
+                  answered && correct ? 'bg-success border-success text-white'
+                  : answered && isSelected && !correct ? 'bg-retry border-retry text-white'
+                  : 'bg-soft border-ink text-ink'
                 }`}>
-                  {answered && correct ? '✓' : answered && isSelected && !correct ? '✗' : key}
+                  {answered && correct
+                    ? <Icon name="check" size={18} tone="none" title="Right answer" />
+                    : answered && isSelected && !correct
+                      ? <Icon name="close" size={16} tone="none" title="Your answer" />
+                      : key}
                 </span>
-                <span className="text-label">{opt}</span>
+                <span className="text-body">{opt}</span>
               </button>
             );
           })}
@@ -130,7 +137,7 @@ export default function HeroDemo() {
         {showCta && (
           <Link
             href="/start"
-            className="mt-3 flex items-center justify-center min-h-[48px] w-full text-center bg-action text-white font-extrabold py-3 rounded-control border-2 border-ink shadow-hard-sm transition-colors hover:bg-action-dark animate-fade-in text-label"
+            className={buttonClass({ full: true, className: 'mt-3 animate-fade-in' })}
           >
             Try more questions, free
           </Link>

@@ -43,7 +43,7 @@ export default function RequestParentLinkPage() {
         title="Parent account"
         backHref="/auth/login"
         backLabel="Back to parent sign in"
-        emoji="📧"
+        icon="mail"
         heading="Check your email"
         line={
           <>
@@ -62,7 +62,7 @@ export default function RequestParentLinkPage() {
       title="Parent account"
       backHref="/auth/login"
       backLabel="Back to parent sign in"
-      emoji="👨‍👩‍👧"
+      icon="child"
       heading="My child already uses MathSpark"
       line="Type the parent email your child signed up with. We'll email you a link to set up your parent account."
     >

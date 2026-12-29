@@ -18,6 +18,8 @@ function useInView(threshold = 0.12) {
   return [ref, inView] as const;
 }
 
+// Fades a block in as it scrolls into view. Only when the visitor has not asked
+// for less motion: otherwise it is simply there from the start.
 export default function SectionFade({ children, delay = 0, className = '' }: {
   children: React.ReactNode; delay?: number; className?: string;
 }) {
@@ -26,7 +28,9 @@ export default function SectionFade({ children, delay = 0, className = '' }: {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-opacity transition-transform duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'} ${className}`}
+      className={`motion-safe:transition-[opacity,transform] motion-safe:duration-700 ${
+        inView ? 'opacity-100 translate-y-0' : 'motion-safe:opacity-0 motion-safe:translate-y-8'
+      } ${className}`}
     >
       {children}
     </div>
