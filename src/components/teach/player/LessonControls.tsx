@@ -21,7 +21,7 @@ interface LessonControlsProps {
   onToggleMute: () => void;
 }
 
-const ROUND = 'w-12 h-12 flex-shrink-0 rounded-tile border-2 border-line bg-white text-ink text-lg font-bold flex items-center justify-center hover:border-ink disabled:opacity-40 disabled:pointer-events-none';
+const ROUND = 'w-12 h-12 flex-shrink-0 rounded-tile border-2 border-line bg-white text-ink text-title font-bold flex items-center justify-center hover:border-ink disabled:opacity-40 disabled:pointer-events-none';
 
 export default function LessonControls(props: LessonControlsProps) {
   const { paused, canPause, canGoBack, atEnd, muted, slow } = props;
@@ -51,8 +51,8 @@ export default function LessonControls(props: LessonControlsProps) {
         onClick={props.onToggleSlow}
         aria-pressed={slow}
         aria-label={slow ? 'Slower speed is on. Go back to normal speed' : 'Go a bit slower'}
-        className={`min-h-[48px] px-3 flex-shrink-0 rounded-tile border-2 text-[14px] font-extrabold flex items-center gap-1 ${
-          slow ? 'bg-soft border-ink text-ink' : 'bg-white border-line text-ink hover:border-ink'
+        className={`min-h-[48px] px-3 flex-shrink-0 rounded-tile border-2 text-label font-extrabold flex items-center gap-1 ${
+          slow ? 'bg-soft border-ink text-ink' : 'bg-card border-line text-ink hover:border-ink'
         }`}
       >
         <span aria-hidden="true">🐢</span> {slow ? 'Slower' : 'Normal'}

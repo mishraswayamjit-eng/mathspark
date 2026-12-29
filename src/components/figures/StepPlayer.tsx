@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import FigureView from './FigureView';
+import Button from '@/components/ui/Button';
 import KatexRenderer from '@/components/KatexRenderer';
 import ReadAloudButton from '@/components/ReadAloudButton';
 import { stepToSpeech, toSpeech } from '@/lib/speech/mathToSpeech';
@@ -101,10 +102,10 @@ export default function StepPlayer({ question, className }: StepPlayerProps) {
   if (steps.length === 0) {
     return (
       <div className={`rounded-control border-2 border-line bg-soft px-4 py-5 text-center ${className ?? ''}`}>
-        <p className="text-[16px] font-bold text-ink leading-relaxed">
+        <p className="text-body font-bold text-ink leading-relaxed">
           <span aria-hidden="true">🌟</span> There are no written steps for this one yet.
         </p>
-        <p className="text-[15px] font-semibold text-ink-muted leading-relaxed mt-1">
+        <p className="text-label font-semibold text-ink-muted leading-relaxed mt-1">
           Ask Sparky if you would like it explained.
         </p>
       </div>
@@ -134,7 +135,7 @@ export default function StepPlayer({ question, className }: StepPlayerProps) {
       {/* Where we are */}
       <div className="flex items-center gap-3">
         <div className="flex-1 min-w-0">
-          <p className="text-[15px] font-extrabold text-ink">
+          <p className="text-label font-extrabold text-ink">
             Step {current + 1} of {steps.length}
           </p>
           <div className="flex items-center gap-1.5 mt-1.5" aria-hidden="true">
@@ -177,7 +178,7 @@ export default function StepPlayer({ question, className }: StepPlayerProps) {
       <div aria-live="polite">
         <div key={current} className="animate-fade-in">
           {step.text && (
-            <p className="text-[19px] font-bold text-ink leading-relaxed [overflow-wrap:anywhere]">
+            <p className="text-question font-bold text-ink leading-relaxed [overflow-wrap:anywhere]">
               {step.text.indexOf('\\') !== -1 ? (
                 <KatexRenderer latex={step.text} displayMode={false} />
               ) : (
@@ -195,31 +196,17 @@ export default function StepPlayer({ question, className }: StepPlayerProps) {
 
       {/* Back and Next */}
       <div className="flex items-center gap-3 pt-1">
-        <button
-          type="button"
-          onClick={() => go(current - 1)}
-          disabled={current === 0}
-          className="ui-btn flex-1"
-        >
+        <Button variant="secondary" className="flex-1" onClick={() => go(current - 1)} disabled={current === 0}>
           <span aria-hidden="true">←</span> Back
-        </button>
+        </Button>
         {isLast ? (
-          <button
-            type="button"
-            onClick={() => go(0)}
-            disabled={steps.length === 1}
-            className="ui-btn flex-1"
-          >
+          <Button variant="secondary" className="flex-1" onClick={() => go(0)} disabled={steps.length === 1}>
             <span aria-hidden="true">↺</span> Start again
-          </button>
+          </Button>
         ) : (
-          <button
-            type="button"
-            onClick={() => go(current + 1)}
-            className="ui-btn ui-btn-primary flex-1"
-          >
+          <Button className="flex-1" onClick={() => go(current + 1)}>
             Next <span aria-hidden="true">→</span>
-          </button>
+          </Button>
         )}
       </div>
     </div>

@@ -10,7 +10,8 @@ export default function OgImage() {
     (
       <div
         style={{
-          background: 'linear-gradient(135deg, #131F24 0%, #1a3040 50%, #58CC02 100%)',
+          // Token colours (design/tokens.json): ink background, canvas text, action pill.
+          background: '#1d2a4d',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -30,7 +31,6 @@ export default function OgImage() {
             textAlign: 'center',
             lineHeight: 1.1,
             marginBottom: 20,
-            textShadow: '0 4px 20px rgba(0,0,0,0.4)',
           }}
         >
           MathSpark
@@ -39,7 +39,7 @@ export default function OgImage() {
           style={{
             fontSize: 32,
             fontWeight: 700,
-            color: 'rgba(255,255,255,0.80)',
+            color: '#f2f7fc',
             textAlign: 'center',
             letterSpacing: 1,
           }}
@@ -49,13 +49,13 @@ export default function OgImage() {
         <div
           style={{
             marginTop: 40,
-            backgroundColor: 'rgba(88,204,2,0.20)',
-            border: '2px solid rgba(88,204,2,0.60)',
+            backgroundColor: '#4f46e5',
+            border: '2px solid #f2f7fc',
             borderRadius: 16,
             padding: '12px 32px',
             fontSize: 22,
             fontWeight: 700,
-            color: '#A8FF5A',
+            color: '#ffffff',
           }}
         >
           Hints · Step-by-step solutions · Child-safe

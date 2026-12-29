@@ -44,8 +44,8 @@ function SwitchRow({ label, note, on, onChange }: {
       className="w-full min-h-[56px] flex items-center justify-between gap-3 rounded-control border-2 border-line bg-white px-3 py-2 text-left transition-colors hover:border-ink"
     >
       <span className="min-w-0">
-        <span className="block text-base font-extrabold text-ink">{label}</span>
-        <span className="block text-sm font-medium text-ink-muted">{note}</span>
+        <span className="block text-body font-extrabold text-ink">{label}</span>
+        <span className="block text-label font-medium text-ink-muted">{note}</span>
       </span>
       <span
         aria-hidden="true"
@@ -137,15 +137,15 @@ export default function VoicePicker({ voiceOn, onVoiceOnChange, soundsOn, onSoun
               >
                 <span
                   aria-hidden="true"
-                  className={`w-6 h-6 flex-shrink-0 rounded-full border-2 flex items-center justify-center text-[13px] font-extrabold ${
+                  className={`w-6 h-6 flex-shrink-0 rounded-full border-2 flex items-center justify-center text-caption font-extrabold ${
                     selected ? 'border-ink bg-action text-white' : 'border-line bg-white text-transparent'
                   }`}
                 >
                   ✓
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-base font-extrabold text-ink">{profile.label}</span>
-                  <span className="block text-sm font-medium text-ink-muted">{profile.blurb}</span>
+                  <span className="block text-body font-extrabold text-ink">{profile.label}</span>
+                  <span className="block text-label font-medium text-ink-muted">{profile.blurb}</span>
                 </span>
               </button>
               <button
@@ -153,7 +153,7 @@ export default function VoicePicker({ voiceOn, onVoiceOnChange, soundsOn, onSoun
                 onClick={() => listen(profile.id)}
                 aria-label={playing ? `Stop the ${profile.label}` : `Listen to the ${profile.label}`}
                 aria-pressed={playing}
-                className={`flex-shrink-0 min-h-[56px] min-w-[84px] rounded-control border-2 px-3 text-sm font-extrabold transition-colors ${
+                className={`flex-shrink-0 min-h-[56px] min-w-[84px] rounded-control border-2 px-3 text-label font-extrabold transition-colors ${
                   playing ? 'border-ink bg-action text-white' : 'border-line bg-white text-ink hover:border-ink'
                 }`}
               >
@@ -166,7 +166,7 @@ export default function VoicePicker({ voiceOn, onVoiceOnChange, soundsOn, onSoun
       </div>
 
       <div>
-        <p id="voice-speed-label" className="text-sm font-extrabold text-ink mb-2">How fast should Sparky talk?</p>
+        <p id="voice-speed-label" className="text-label font-extrabold text-ink mb-2">How fast should Sparky talk?</p>
         <div role="radiogroup" aria-labelledby="voice-speed-label" className="flex gap-2">
           {VOICE_SPEEDS.map((speed) => {
             const selected = speed.id === speedId;
@@ -177,7 +177,7 @@ export default function VoicePicker({ voiceOn, onVoiceOnChange, soundsOn, onSoun
                 role="radio"
                 aria-checked={selected}
                 onClick={() => pickSpeed(speed.id)}
-                className={`flex-1 min-h-[48px] rounded-control border-2 px-2 text-sm font-extrabold transition-colors ${
+                className={`flex-1 min-h-[48px] rounded-control border-2 px-2 text-label font-extrabold transition-colors ${
                   selected ? 'border-ink bg-action text-white' : 'border-line bg-white text-ink hover:border-ink'
                 }`}
               >
@@ -189,7 +189,7 @@ export default function VoicePicker({ voiceOn, onVoiceOnChange, soundsOn, onSoun
       </div>
 
       {deviceOnly && (
-        <p className="text-sm font-medium text-ink-muted" role="status">
+        <p className="text-label font-medium text-ink-muted" role="status">
           Sparky is using this device&apos;s own voice right now, so the voices may sound alike.
         </p>
       )}

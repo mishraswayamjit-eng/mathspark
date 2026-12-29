@@ -32,7 +32,7 @@ export default function MultiFractionDiagram({ figures, highlightIndex }: Props)
             shadedParts={fig.shadedParts}
             columns={fig.columns}
           />
-          <p className="text-center text-xs font-bold text-ink-muted mt-1">
+          <p className="text-center text-caption font-bold text-ink-muted mt-1">
             {fig.label}
           </p>
         </div>

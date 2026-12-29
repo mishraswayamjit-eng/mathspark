@@ -6,7 +6,7 @@
 
 export default function HomeSkeleton() {
   return (
-    <div className="min-h-screen bg-paper pb-24" aria-busy="true" aria-label="Loading your home screen">
+    <div className="min-h-screen bg-paper pb-24" aria-busy="true" aria-label="Getting your home screen ready">
       {/* Header (same height as the real one: 48px avatar + 8px padding each side) */}
       <div className="sticky top-0 z-40 bg-ink px-4 min-h-[64px] py-2 flex items-center gap-3">
         <div className="flex-1 min-w-0 space-y-2">

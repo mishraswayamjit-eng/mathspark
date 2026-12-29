@@ -191,7 +191,7 @@ export function TableKind({ spec, className }: KindProps<TableFigure>) {
           <thead>
             <tr>
               {headers.map((h, i) => (
-                <th key={i} className="border-2 border-line bg-soft px-2 py-2 text-[13px] leading-snug font-extrabold text-ink break-words">{text(h)}</th>
+                <th key={i} className="border-2 border-line bg-soft px-2 py-2 text-caption leading-snug font-extrabold text-ink break-words">{text(h)}</th>
               ))}
             </tr>
           </thead>
@@ -204,7 +204,7 @@ export function TableKind({ spec, className }: KindProps<TableFigure>) {
                 {list(row).map((cell, c) => (
                   <td
                     key={c}
-                    className="border-2 border-line px-2 py-2 text-[14px] leading-snug text-ink break-words"
+                    className="border-2 border-line px-2 py-2 text-label leading-snug text-ink break-words"
                     style={on ? { backgroundColor: C.actionSoft, color: C.action, fontWeight: 800 } : { backgroundColor: C.card, fontWeight: 700 }}
                   >
                     {text(cell)}

@@ -122,7 +122,7 @@ export function TilingVisual({ spec }: { spec: Of<'tiling'> }) {
   const gap = 360 - total;
   const name = POLYGON_NAMES[n];
 
-  const btn = 'flex-1 min-h-[48px] rounded-control border-2 border-ink bg-white text-ink font-extrabold text-[14px] px-2 shadow-hard-sm disabled:opacity-40 disabled:shadow-none active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs transition-[transform,box-shadow]';
+  const btn = 'ui-btn flex-1 px-2 text-label';
 
   let message = `${count} × ${round1(each)}° = ${round1(total)}°`;
   if (count === 0) message = `Add a ${name}. Each of its angles is ${round1(each)}°`;
@@ -422,7 +422,7 @@ export function BarChartVisual({ spec }: { spec: Of<'barChart'> }) {
             onClick={() => setPicked(picked === i ? null : i)}
             aria-pressed={picked === i}
             aria-label={`${bar.label}: ${bar.value}${unit}`}
-            className={`flex-1 min-w-0 min-h-0 rounded-t-note border-2 border-b-0 border-ink transition-[height,opacity] duration-300 flex items-start justify-center pt-1 text-[13px] font-extrabold text-ink ${
+            className={`flex-1 min-w-0 min-h-0 rounded-t-note border-2 border-b-0 border-ink transition-[height,opacity] duration-300 flex items-start justify-center pt-1 text-caption font-extrabold text-ink ${
               picked !== null && picked !== i ? 'opacity-50' : ''
             }`}
             style={{ height: `${Math.max(4, (bar.value / scale) * 92)}%`, backgroundColor: C.star }}

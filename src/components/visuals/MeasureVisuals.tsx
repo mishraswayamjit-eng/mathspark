@@ -97,7 +97,7 @@ export function CalendarVisual({ spec }: { spec: Of<'calendar'> }) {
                 type="button"
                 onClick={() => setDay(d)}
                 aria-pressed={on}
-                className={`h-12 rounded-tile border-2 text-[14px] font-extrabold transition-colors ${on ? 'bg-action border-ink text-white' : 'bg-white border-line text-ink hover:border-ink'}`}
+                className={`h-12 rounded-tile border-2 text-label font-extrabold transition-colors ${on ? 'bg-action border-ink text-white' : 'bg-white border-line text-ink hover:border-ink'}`}
               >
                 {d}
               </button>
@@ -155,7 +155,7 @@ export function MoneyVisual({ spec }: { spec: Of<'money'> }) {
             type="button"
             onClick={() => setPile(pile.filter((_, k) => k !== i))}
             aria-label={`Remove ₹${v}`}
-            className={`min-h-[48px] border-2 border-ink font-extrabold text-[14px] text-ink shadow-hard-xs ${v >= 10 ? 'px-3 rounded-tile bg-success-soft' : 'w-12 rounded-full bg-hint'}`}
+            className={`min-h-[48px] border-2 border-ink font-extrabold text-label text-ink shadow-hard-xs ${v >= 10 ? 'px-3 rounded-tile bg-success-soft' : 'w-12 rounded-full bg-hint'}`}
           >
             ₹{v}
           </button>
@@ -169,7 +169,7 @@ export function MoneyVisual({ spec }: { spec: Of<'money'> }) {
             disabled={pile.length >= 24}
             onClick={() => setPile(pile.concat([v]))}
             aria-label={`Add ₹${v}`}
-            className="min-h-[48px] min-w-[48px] px-2 rounded-control border-2 border-line bg-white text-ink font-extrabold text-[13px] hover:border-ink disabled:opacity-40"
+            className="min-h-[48px] min-w-[48px] px-2 rounded-control border-2 border-line bg-white text-ink font-extrabold text-caption hover:border-ink disabled:opacity-40"
           >
             +₹{v}
           </button>
@@ -260,7 +260,7 @@ export function UnitLadderVisual({ spec }: { spec: Of<'unitLadder'> }) {
         {units.map((u, i) => (
           <React.Fragment key={u.name}>
             {i > 0 && (
-              <span className="flex flex-col items-center justify-center text-[11px] font-extrabold text-ink-muted px-1">
+              <span className="flex flex-col items-center justify-center text-caption font-extrabold text-ink-muted px-1">
                 <span>× {tidy(units[i - 1].size / u.size)} →</span>
                 <span>← ÷ {tidy(units[i - 1].size / u.size)}</span>
               </span>

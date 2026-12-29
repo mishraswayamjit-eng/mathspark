@@ -4,10 +4,14 @@ import Sparky from '@/components/Sparky';
 // while today's challenge loads, so both show the same thing.
 export default function DailySkeleton() {
   return (
-    <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4">
+    <div
+      className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4"
+      role="status"
+      aria-live="polite"
+    >
       <Sparky mood="thinking" size={64} />
-      <p className="text-label font-bold text-ink-muted animate-pulse">
-        Getting today&apos;s challenge ready...
+      <p className="text-body font-bold text-ink-muted animate-pulse">
+        Getting today&apos;s challenge ready…
       </p>
     </div>
   );

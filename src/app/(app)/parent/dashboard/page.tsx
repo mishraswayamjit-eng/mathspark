@@ -4,7 +4,15 @@ import { useEffect, useState } from 'react';
 import { logError } from '@/lib/logger';
 import { useSession, signOut } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
+import PageHeader from '@/components/ui/PageHeader';
+import Card from '@/components/ui/Card';
+import Button from '@/components/ui/Button';
+import SectionTitle from '@/components/ui/SectionTitle';
+import EmptyState from '@/components/ui/EmptyState';
+import LoadingState from '@/components/ui/LoadingState';
+import ListRow, { StatusPill } from '@/components/ui/ListRow';
+import { PinField, FormMessage } from '../../auth/_parts/Field';
+import { TOO_MANY_TRIES } from '../../auth/_parts/messages';
 import { isUnlimitedPlan } from '@/lib/usageLimits';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
 
@@ -22,16 +30,20 @@ interface Child {
 }
 
 function PlanBadge({ sub }: { sub: Child['subscription'] }) {
-  if (!sub) return <span className="text-xs bg-soft text-ink-muted border-2 border-line px-2 py-0.5 rounded-full font-semibold">No plan</span>;
-  const colors: Record<number, string> = {
-    1: 'bg-soft text-ink',
-    2: 'bg-soft text-ink',
-    3: 'bg-soft text-ink',
-    4: 'bg-soft text-ink',
-    5: 'bg-soft text-ink',
-  };
-  return <span className={`text-xs ${colors[sub.tier] ?? 'bg-soft text-ink-muted'} border-2 border-line px-2 py-0.5 rounded-full font-semibold`}>{sub.name}</span>;
+  return <StatusPill label={sub ? sub.name : 'No plan'} />;
 }
+
+/** A plain message for a request that did not go through; the server's own text stays in the log. */
+function plainMessage(status: number, fallback: string): string {
+  return status === 429 ? TOO_MANY_TRIES : fallback;
+}
+
+const REMOVE_MESSAGE = "We couldn't remove this child just now. Please try again.";
+const PIN_MESSAGE = "We couldn't save the PIN just now. Please try again.";
+
+/** A quiet text button that is still a 48px touch target. */
+const quietButtonClass =
+  'inline-flex items-center justify-center min-h-[48px] px-2 text-label font-extrabold text-ink-muted underline underline-offset-4 hover:text-ink disabled:opacity-50';
 
 export default function ParentDashboard() {
   const { data: session, status } = useSession();
@@ -63,8 +75,11 @@ export default function ParentDashboard() {
 
   if (status === 'loading' || loading) {
     return (
-      <div className="min-h-screen bg-paper flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-action border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-paper pb-16">
+        <PageHeader title="Parent dashboard" />
+        <div className="max-w-lg mx-auto px-4 pt-4">
+          <LoadingState rows={2} shape="card" label="Getting your children's details" />
+        </div>
       </div>
     );
   }
@@ -75,14 +90,15 @@ export default function ParentDashboard() {
     try {
       const res = await fetch(`/api/parent/children/${childId}`, { method: 'DELETE' });
       if (!res.ok) {
-        const data = await res.json().catch(() => null);
-        throw new Error(data?.error ?? 'Could not remove child. Please try again.');
+        logError('[parent/dashboard] remove child', new Error(`HTTP ${res.status}`));
+        setRemoveError(plainMessage(res.status, REMOVE_MESSAGE));
+        return;
       }
       setChildren((prev) => prev.filter((c) => c.id !== childId));
       setConfirmId(null);
     } catch (err) {
       logError('[parent/dashboard] remove child', err);
-      setRemoveError(err instanceof Error ? err.message : 'Could not remove child. Please try again.');
+      setRemoveError(REMOVE_MESSAGE);
     } finally {
       setBusyId(null);
     }
@@ -91,7 +107,7 @@ export default function ParentDashboard() {
   // Save a new 4-digit PIN for one child (also the way back in after a forgotten PIN).
   async function saveChildPin(childId: string) {
     if (!/^\d{4}$/.test(pinValue)) {
-      setPinMsg({ childId, ok: false, text: 'Enter exactly 4 digits.' });
+      setPinMsg({ childId, ok: false, text: 'Please enter exactly 4 digits.' });
       return;
     }
     setPinBusy(true);
@@ -103,8 +119,9 @@ export default function ParentDashboard() {
         body: JSON.stringify({ pin: pinValue }),
       });
       if (!res.ok) {
-        const data = await res.json().catch(() => null);
-        throw new Error(data?.error ?? 'Could not save the PIN. Please try again.');
+        logError('[parent/dashboard] set child PIN', new Error(`HTTP ${res.status}`));
+        setPinMsg({ childId, ok: false, text: plainMessage(res.status, PIN_MESSAGE) });
+        return;
       }
       setChildren((prev) => prev.map((c) => (c.id === childId ? { ...c, hasPin: true } : c)));
       setPinEditId(null);
@@ -112,11 +129,7 @@ export default function ParentDashboard() {
       setPinMsg({ childId, ok: true, text: 'PIN saved. Your child can now log in with it.' });
     } catch (err) {
       logError('[parent/dashboard] set child PIN', err);
-      setPinMsg({
-        childId,
-        ok: false,
-        text: err instanceof Error ? err.message : 'Could not save the PIN. Please try again.',
-      });
+      setPinMsg({ childId, ok: false, text: PIN_MESSAGE });
     } finally {
       setPinBusy(false);
     }
@@ -164,50 +177,25 @@ export default function ParentDashboard() {
     router.push('/home');
   }
 
-  return (
-    <div className="min-h-screen bg-paper pb-16">
-      {/* Header */}
-      <div className="px-4 pt-10 pb-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-ink-muted text-xs font-semibold">Parent Dashboard</p>
-            <h1 className="text-2xl font-extrabold text-ink mt-0.5">
-              Hi, {session?.user?.name?.split(' ')[0]} 👋
-            </h1>
-          </div>
-          <button
-            onClick={signOutEverywhere}
-            className="bg-white text-ink text-xs font-semibold hover:bg-soft transition-colors border-2 border-ink shadow-hard-sm rounded-control px-3 py-2 min-h-[48px]"
-          >
-            Sign out
-          </button>
-        </div>
-      </div>
+  const firstName = session?.user?.name?.split(' ')[0];
 
-      {/* Children */}
-      <div className="px-4 mt-2">
-        <div className="flex items-center justify-between mb-3">
-          <p className="text-xs font-extrabold text-ink-muted">Your children</p>
-          <Link
-            href="/parent/add-child"
-            className="text-action text-sm font-extrabold hover:text-action-dark transition-colors"
-          >
-            + Add child
-          </Link>
-        </div>
+  return (
+    <div className="min-h-screen bg-paper pb-16 animate-fade-in">
+      <PageHeader
+        title={firstName ? `Hi, ${firstName}` : 'Hi'}
+        subtitle="Parent dashboard"
+        right={<Button variant="secondary" onClick={signOutEverywhere}>Sign out</Button>}
+      />
+
+      <div className="max-w-lg mx-auto px-4 pt-4 space-y-3">
+        <SectionTitle link={{ label: 'Add child', href: '/parent/add-child' }}>Your children</SectionTitle>
 
         {children.length === 0 ? (
-          <div className="bg-white border-2 border-line rounded-card p-6 text-center">
-            <div className="text-4xl mb-3">👦</div>
-            <p className="text-ink font-semibold">No children yet</p>
-            <p className="text-ink-muted text-sm mt-1 mb-4">Add your child to get started</p>
-            <Link
-              href="/parent/add-child"
-              className="inline-block bg-action hover:bg-action-dark text-white font-extrabold px-6 py-3 rounded-control border-2 border-ink shadow-hard-sm transition-colors"
-            >
-              Add a child →
-            </Link>
-          </div>
+          <EmptyState
+            title="No children yet"
+            line="Add your child to get started"
+            action={{ label: 'Add a child', href: '/parent/add-child' }}
+          />
         ) : (
           <div className="space-y-3">
             {children.map((child) => {
@@ -217,183 +205,172 @@ export default function ParentDashboard() {
               const lastActive = child.lastActiveDate
                 ? new Date(child.lastActiveDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
                 : 'Never';
+              const usageLabel = unlimited ? 'Unlimited' : `${child.dailyUsageMinutes} / ${limit} min`;
 
               return (
-                <div key={child.id} className="bg-white border-2 border-line rounded-card p-4">
+                <Card key={child.id} as="section" aria-label={child.name}>
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-ink font-extrabold text-base">{child.name}</span>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center flex-wrap gap-2">
+                        <h3 className="font-display text-title text-ink">{child.name}</h3>
                         {MONETIZATION_ENABLED && <PlanBadge sub={child.subscription} />}
                       </div>
-                      <p className="text-ink-muted text-xs">Grade {child.grade} · Last active: {lastActive}</p>
-
-                      {/* Daily usage bar */}
-                      <div className="mt-3">
-                        <div className="flex justify-between text-xs text-ink-muted mb-1">
-                          <span>Today&apos;s usage</span>
-                          {unlimited
-                            ? <span className="text-success font-extrabold">Unlimited ♾️</span>
-                            : <span>{child.dailyUsageMinutes} / {limit} min</span>
-                          }
-                        </div>
-                        <div className="w-full bg-soft rounded-full h-1.5">
-                          <div
-                            className={`h-1.5 rounded-full transition-[width] ${unlimited ? 'bg-action' : usedPct >= 100 ? 'bg-retry' : usedPct >= 75 ? 'bg-star' : 'bg-action'}`}
-                            style={{ width: unlimited ? '100%' : `${usedPct}%` }}
-                          />
-                        </div>
-                      </div>
-
-                      {MONETIZATION_ENABLED && (
-                        <p className="text-ink-muted text-xs mt-2">
-                          AI chats today: {child.aiChatMessagesUsedToday} / {child.subscription?.aiChatDailyLimit ?? 5}
-                        </p>
-                      )}
+                      <p className="text-caption text-ink-muted">Grade {child.grade} · Last active: {lastActive}</p>
                     </div>
-
-                    <button
+                    <Button
                       onClick={() => loginAsChild(child.id, child.name, child.grade)}
                       disabled={busyId === child.id}
-                      className="bg-action hover:bg-action-dark text-white text-xs font-extrabold px-3 py-2 min-h-[48px] rounded-control border-2 border-ink shadow-hard-sm transition-colors whitespace-nowrap disabled:opacity-50"
+                      aria-label={`Practise as ${child.name}`}
                     >
-                      Practice →
-                    </button>
+                      Practise <span aria-hidden="true">→</span>
+                    </Button>
                   </div>
 
-                  {loginError === child.id && (
-                    <p className="text-retry text-xs font-semibold mt-2" role="alert">
-                      We couldn&apos;t open {child.name}&apos;s practice just now. Please try again.
+                  {/* Daily usage bar */}
+                  <div className="mt-3">
+                    <div className="flex justify-between gap-3 text-caption text-ink-muted mb-1">
+                      <span>Today&apos;s usage</span>
+                      {unlimited
+                        ? <span className="text-success font-extrabold">Unlimited</span>
+                        : <span>{usageLabel}</span>
+                      }
+                    </div>
+                    <div className="ui-meter h-2.5" role="img" aria-label={`Today's usage: ${usageLabel}`}>
+                      <div
+                        className={`h-full transition-[width] ${unlimited ? 'bg-action' : usedPct >= 100 ? 'bg-retry' : usedPct >= 75 ? 'bg-star' : 'bg-action'}`}
+                        style={{ width: unlimited ? '100%' : `${usedPct}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  {MONETIZATION_ENABLED && (
+                    <p className="text-caption text-ink-muted mt-2">
+                      AI chats today: {child.aiChatMessagesUsedToday} / {child.subscription?.aiChatDailyLimit ?? 5}
                     </p>
+                  )}
+
+                  {loginError === child.id && (
+                    <div className="mt-3">
+                      <FormMessage>
+                        {`We couldn't open ${child.name}'s practice just now. Please try again.`}
+                      </FormMessage>
+                    </div>
                   )}
 
                   {/* Login PIN: set one for a child added here, or replace a forgotten one */}
                   <div className="mt-3 border-t-2 border-line pt-3">
                     {pinEditId === child.id ? (
-                      <div className="space-y-2">
-                        <label htmlFor={`pin-${child.id}`} className="block text-ink-muted text-xs font-semibold">
-                          New 4-digit PIN for {child.name}
-                        </label>
-                        <div className="flex items-center gap-2">
-                          <input
-                            id={`pin-${child.id}`}
-                            type="password"
-                            inputMode="numeric"
-                            autoComplete="off"
-                            maxLength={4}
-                            value={pinValue}
-                            onChange={(e) => { setPinValue(e.target.value.replace(/\D/g, '').slice(0, 4)); setPinMsg(null); }}
-                            placeholder="••••"
-                            className="w-28 min-h-[48px] text-xl font-bold text-center tracking-[0.4em] bg-white border-2 border-line rounded-control px-3 text-ink placeholder:text-ink-muted outline-none focus:border-action"
-                          />
-                          <button
+                      <div className="space-y-3">
+                        <PinField
+                          id={`pin-${child.id}`}
+                          label={`New 4-digit PIN for ${child.name}`}
+                          autoComplete="off"
+                          value={pinValue}
+                          onChange={(pin) => { setPinValue(pin); setPinMsg(null); }}
+                        />
+                        <div className="flex items-center gap-3">
+                          <Button
+                            full
                             onClick={() => saveChildPin(child.id)}
-                            disabled={pinBusy || pinValue.length !== 4}
-                            className="min-h-[48px] bg-action hover:bg-action-dark text-white text-xs font-extrabold px-4 rounded-control border-2 border-ink shadow-hard-sm transition-colors disabled:opacity-50"
+                            disabled={pinValue.length !== 4}
+                            loading={pinBusy}
                           >
-                            {pinBusy ? 'Saving…' : 'Save PIN'}
-                          </button>
-                          <button
+                            Save PIN
+                          </Button>
+                          <Button
+                            variant="secondary"
                             onClick={() => { setPinEditId(null); setPinValue(''); setPinMsg(null); }}
                             disabled={pinBusy}
-                            className="min-h-[48px] text-ink-muted text-xs font-semibold px-3 rounded-control hover:text-ink transition-colors disabled:opacity-50"
                           >
                             Cancel
-                          </button>
+                          </Button>
                         </div>
                       </div>
                     ) : (
                       <div className="flex items-center justify-between gap-3">
-                        <p className="text-ink-muted text-xs">
+                        <p className="text-label text-ink-muted">
                           {child.hasPin
                             ? 'Login PIN is set.'
                             : `No login PIN yet. ${child.name} needs one to log in on their own.`}
                         </p>
-                        <button
+                        <Button
+                          variant="secondary"
+                          className="shrink-0 whitespace-nowrap"
                           onClick={() => { setPinEditId(child.id); setPinValue(''); setPinMsg(null); }}
-                          className="min-h-[48px] bg-white text-ink text-xs font-extrabold px-3 rounded-control border-2 border-ink shadow-hard-sm hover:bg-soft transition-colors whitespace-nowrap"
                         >
                           {child.hasPin ? 'Change PIN' : 'Set PIN'}
-                        </button>
+                        </Button>
                       </div>
                     )}
                     {pinMsg && pinMsg.childId === child.id && (
-                      <p
-                        className={`text-xs font-semibold mt-2 ${pinMsg.ok ? 'text-success' : 'text-retry'}`}
-                        role="status"
-                      >
-                        {pinMsg.text}
-                      </p>
+                      pinMsg.ok ? (
+                        <p className="text-label font-bold text-success mt-2" role="status">{pinMsg.text}</p>
+                      ) : (
+                        <div className="mt-2"><FormMessage>{pinMsg.text}</FormMessage></div>
+                      )
                     )}
                   </div>
 
                   {MONETIZATION_ENABLED && !child.subscriptionId && (
                     <div className="mt-3 border-t-2 border-line pt-3">
-                      <Link
-                        href="/pricing"
-                        className="block w-full text-center bg-hint border-2 border-hint-ink text-hint-ink text-xs font-extrabold py-2 rounded-control hover:border-ink transition-colors"
-                      >
-                        ⚡ Subscribe to unlock full access →
-                      </Link>
+                      <Button variant="reward" full href="/pricing">
+                        <span aria-hidden="true">⚡</span> Subscribe to unlock full access
+                      </Button>
                     </div>
                   )}
 
-                  <div className="mt-3 flex flex-col items-end gap-1">
+                  <div className="mt-3 border-t-2 border-line pt-2 flex flex-col items-end gap-2">
                     {confirmId === child.id ? (
-                      <div className="flex items-center gap-2">
-                        <span className="text-ink-muted text-xs">Remove {child.name}?</span>
-                        <button
+                      <div className="flex items-center flex-wrap justify-end gap-3">
+                        <span className="text-label text-ink">Remove {child.name}?</span>
+                        <Button
+                          variant="retry"
                           onClick={() => removeChild(child.id)}
-                          disabled={busyId === child.id}
+                          loading={busyId === child.id}
                           aria-label={`Confirm remove ${child.name}`}
-                          className="text-retry text-xs font-extrabold px-3 min-h-[48px] rounded-control hover:bg-retry-soft transition-colors disabled:opacity-50"
                         >
-                          {busyId === child.id ? 'Removing…' : 'Yes, remove'}
-                        </button>
-                        <button
+                          Yes, remove
+                        </Button>
+                        <Button
+                          variant="secondary"
                           onClick={() => { setConfirmId(null); setRemoveError(null); }}
                           disabled={busyId === child.id}
-                          className="text-ink-muted text-xs font-semibold px-3 min-h-[48px] rounded-control hover:text-ink transition-colors disabled:opacity-50"
                         >
                           Cancel
-                        </button>
+                        </Button>
                       </div>
                     ) : (
                       <button
+                        type="button"
                         onClick={() => { setConfirmId(child.id); setRemoveError(null); }}
                         aria-label={`Remove ${child.name}`}
-                        className="text-ink-muted text-xs font-semibold min-h-[48px] px-2 hover:text-retry transition-colors"
+                        className={quietButtonClass}
                       >
                         Remove
                       </button>
                     )}
                     {confirmId === child.id && removeError && (
-                      <p className="text-retry text-xs font-semibold">{removeError}</p>
+                      <div className="w-full"><FormMessage>{removeError}</FormMessage></div>
                     )}
                   </div>
-                </div>
+                </Card>
               );
             })}
           </div>
         )}
-      </div>
 
-      {/* Quick links */}
-      {MONETIZATION_ENABLED && (
-        <div className="px-4 mt-6 space-y-2">
-          <Link
-            href="/pricing"
-            className="block w-full bg-white border-2 border-line rounded-card p-4 flex items-center gap-3 hover:border-ink transition-colors"
-          >
-            <span className="text-2xl">💳</span>
-            <div>
-              <p className="text-ink font-extrabold text-sm">View Plans & Pricing</p>
-              <p className="text-ink-muted text-xs">Starter ₹500/mo · Advanced ₹1,500/mo · Unlimited ₹5,000/mo</p>
-            </div>
-            <span className="text-ink-muted ml-auto">→</span>
-          </Link>
-        </div>
-      )}
+        {/* Quick links */}
+        {MONETIZATION_ENABLED && (
+          <div className="pt-3">
+            <ListRow
+              href="/pricing"
+              emoji="💳"
+              title="View plans and pricing"
+              sub="Starter ₹500/mo · Advanced ₹1,500/mo · Unlimited ₹5,000/mo"
+            />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

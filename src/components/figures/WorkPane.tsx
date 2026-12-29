@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import FigureView from './FigureView';
+import Button from '@/components/ui/Button';
 import StepPlayer from './StepPlayer';
 import ScratchPad from './ScratchPad';
 import TeachPlayer from '@/components/teach/TeachPlayer';
@@ -137,20 +138,16 @@ export default function WorkPane({
             <h2 className="font-display text-title text-ink">
               <span aria-hidden="true">🎓</span> How was it solved?
             </h2>
-            <button
-              type="button"
-              onClick={() => setView('lesson')}
-              className="ui-btn ui-btn-primary w-full min-h-[60px] text-[18px]"
-            >
+            <Button full className="min-h-[60px]" onClick={() => setView('lesson')}>
               <span aria-hidden="true">🎓</span> Explain it to me
-            </button>
-            <p className="text-[15px] font-semibold text-ink-muted leading-relaxed">
+            </Button>
+            <p className="text-label font-semibold text-ink-muted leading-relaxed">
               Sparky talks you through it on the board, one move at a time.
             </p>
             <button
               type="button"
               onClick={() => setView('steps')}
-              className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-[15px] hover:border-ink transition-colors"
+              className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-label hover:border-ink transition-colors"
             >
               <span aria-hidden="true">📖</span> Read the steps
             </button>
@@ -169,7 +166,7 @@ export default function WorkPane({
               <button
                 type="button"
                 onClick={() => setView('lesson')}
-                className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-[15px] hover:border-ink transition-colors"
+                className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-label hover:border-ink transition-colors"
               >
                 <span aria-hidden="true">🎓</span> Explain it to me
               </button>
@@ -199,14 +196,14 @@ export default function WorkPane({
 
       {/* Hints: one at a time, only when asked for */}
       {showHints && level === 0 && (
-        <button type="button" onClick={() => levelUp(1)} className="ui-btn w-full">
+        <Button variant="secondary" full onClick={() => levelUp(1)}>
           <span aria-hidden="true">💡</span> Show a hint
-        </button>
+        </Button>
       )}
       {showHints && level > 0 && (
         // Only the first, strategy hint is offered before answering. The later
         // hints work the question through, so they wait until after an answer.
-        <p role="note" className="bg-hint rounded-control border-2 border-line px-4 py-3 text-[15px] leading-relaxed font-semibold text-ink">
+        <p role="note" className="bg-hint rounded-control border-2 border-line px-4 py-3 text-label leading-relaxed font-semibold text-ink">
           <span aria-hidden="true">💡 </span>{question.hint1}
         </p>
       )}
@@ -217,7 +214,7 @@ export default function WorkPane({
           type="button"
           onClick={() => setPadOpen(!padOpen)}
           aria-expanded={padOpen}
-          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-soft text-ink font-extrabold text-[15px] flex items-center justify-between gap-2 hover:border-ink transition-colors"
+          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-soft text-ink font-extrabold text-label flex items-center justify-between gap-2 hover:border-ink transition-colors"
         >
           <span><span aria-hidden="true">✏️</span> Pencil pad</span>
           <span aria-hidden="true">{padOpen ? '▲' : '▼'}</span>
@@ -240,24 +237,24 @@ export default function WorkPane({
         <button
           type="button"
           onClick={() => setConfirming(true)}
-          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-[15px] hover:border-ink transition-colors"
+          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-label hover:border-ink transition-colors"
         >
           <span aria-hidden="true">🎓</span> Explain it to me
         </button>
       )}
       {offerLessonFirst && confirming && (
         <div className="rounded-control border-2 border-ink bg-hint px-4 py-3 space-y-3" role="group" aria-label="Explain it to me">
-          <p className="text-[15px] font-bold text-ink leading-relaxed">
+          <p className="text-label font-bold text-ink leading-relaxed">
             <span aria-hidden="true">🎓</span> This shows the whole solution, from start to finish. It is fine to
             watch it, or you can have a go yourself first.
           </p>
           <div className="flex flex-col sm:flex-row gap-2">
-            <button type="button" onClick={startLessonBeforeAnswer} className="ui-btn ui-btn-primary flex-1">
+            <Button className="flex-1" onClick={startLessonBeforeAnswer}>
               Yes, explain it
-            </button>
-            <button type="button" onClick={() => setConfirming(false)} className="ui-btn flex-1">
+            </Button>
+            <Button variant="secondary" className="flex-1" onClick={() => setConfirming(false)}>
               I&apos;ll try first
-            </button>
+            </Button>
           </div>
         </div>
       )}

@@ -260,7 +260,7 @@ export function HundredChartVisual({ spec }: { spec: Of<'hundredChart'> }) {
           return (
             <span
               key={v}
-              className={`aspect-square flex items-center justify-center rounded-[5px] border text-[11px] font-extrabold ${hit(v) ? 'bg-action border-ink text-white' : 'bg-white border-line text-ink'}`}
+              className={`aspect-square flex items-center justify-center rounded-[5px] border text-caption font-extrabold ${hit(v) ? 'bg-action border-ink text-white' : 'bg-white border-line text-ink'}`}
             >
               {v}
             </span>
@@ -331,7 +331,7 @@ export function PlaceChartVisual({ spec }: { spec: Of<'placeChart'> }) {
               aria-label={`${c.digit} in the ${c.name.toLowerCase()} place`}
               className={`min-w-[38px] flex-1 max-w-[52px] border-2 -ml-0.5 first:ml-0 flex flex-col items-center ${chosen === c ? 'bg-action border-ink text-white z-10' : `border-line text-ink ${c.group === 'Lakhs' || c.group === 'Ones' ? 'bg-soft' : 'bg-white'}`}`}
             >
-              <span className="text-[11px] font-extrabold py-1">{c.short}</span>
+              <span className="text-caption font-extrabold py-1">{c.short}</span>
               <span className="font-display text-heading pb-2 min-h-[36px]">{c.digit}</span>
             </button>
           </React.Fragment>
@@ -443,7 +443,7 @@ export function CountersVisual({ spec }: { spec: Of<'counters'> }) {
         return (
           <span key={i} className="aspect-square rounded-[6px] border-2 border-line flex items-center justify-center">
             {filled && (
-              <span className={`w-[72%] h-[72%] rounded-full border-2 border-ink flex items-center justify-center text-[13px] font-extrabold text-ink ${isSecond ? (op === 'add' ? 'bg-star' : 'bg-white') : 'bg-action'}`}>
+              <span className={`w-[72%] h-[72%] rounded-full border-2 border-ink flex items-center justify-center text-caption font-extrabold text-ink ${isSecond ? (op === 'add' ? 'bg-star' : 'bg-white') : 'bg-action'}`}>
                 {op === 'subtract' && isSecond ? '×' : ''}
               </span>
             )}
@@ -483,7 +483,7 @@ export function MagicSquareVisual({ spec }: { spec: Of<'magicSquare'> }) {
   const sums = MAGIC_LINES.map((line) => cells[line[0]] + cells[line[1]] + cells[line[2]]);
   const full = cells.every((v) => v > 0);
   const magic = full && sums.every((s) => s === sums[0]);
-  const tag = 'text-[13px] font-extrabold text-ink-muted flex items-center justify-center';
+  const tag = 'text-caption font-extrabold text-ink-muted flex items-center justify-center';
 
   return (
     <div className="space-y-3">

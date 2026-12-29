@@ -333,7 +333,7 @@ export function BarModelVisual({ spec }: { spec: Of<'barModel'> }) {
                     type="button"
                     onClick={() => setPicked(picked === id ? null : id)}
                     aria-pressed={picked === id}
-                    className={`min-w-0 min-h-0 border-r-2 border-ink last:border-r-0 px-1 text-[13px] font-extrabold truncate transition-opacity ${tone} ${
+                    className={`min-w-0 min-h-0 border-r-2 border-ink last:border-r-0 px-1 text-caption font-extrabold truncate transition-opacity ${tone} ${
                       picked && picked !== id ? 'opacity-50' : ''
                     }`}
                     style={{ flexGrow: weightOf(bar, s), flexBasis: 0 }}

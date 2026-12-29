@@ -12,7 +12,8 @@ export default function Icon() {
           width: 192,
           height: 192,
           borderRadius: 40,
-          background: 'linear-gradient(135deg, #58CC02 0%, #46a302 100%)',
+          // The `action` token (design/tokens.json).
+          background: '#4f46e5',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',

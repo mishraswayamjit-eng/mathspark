@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Sparky from '@/components/Sparky';
+import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
 import WorkingBoard from '@/components/teach/WorkingBoard';
 import { viewFor, type LivingBoardProps } from '@/components/living/boardViews';
 import { livingPlan, type LivingLessonData } from '@/lib/living/beats';
@@ -35,6 +37,12 @@ export interface TeachPlayerProps {
   questionId: string;
   /** Close the lesson: back to the question, or on to the next one. */
   onClose?: () => void;
+  /**
+   * Told once when the lesson reaches its end (the last step has played, or the
+   * child skipped to the end). It is not told again if the child then watches
+   * the lesson again; a different `questionId` starts a fresh count.
+   */
+  onFinished?: () => void;
   /** Words for the button that closes the lesson at its end. */
   closeLabel?: string;
   /** Shown in place of the lesson when this question has none (the written steps, usually). */
@@ -57,7 +65,7 @@ type Load =
 
 const NO_BEATS: TeachBeat[] = [];
 
-export default function TeachPlayer({ questionId, onClose, closeLabel, fallback, className, initial }: TeachPlayerProps) {
+export default function TeachPlayer({ questionId, onClose, onFinished, closeLabel, fallback, className, initial }: TeachPlayerProps) {
   const [load, setLoad] = useState<Load>(initial ? { status: 'ready', beats: initial.beats, living: initial.living } : { status: 'loading' });
   const [attempt, setAttempt] = useState(0);
 
@@ -122,6 +130,18 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
   useEffect(() => { if (playing) logContentView('teach', questionId); }, [playing, questionId]);
   useEffect(() => { if (finished) logContentView('teach', questionId, true); }, [finished, questionId]);
 
+  // Tell the screen that holds the player, once per lesson. The latest callback is
+  // kept in a ref so a new function on every render does not tell it again.
+  const onFinishedRef = useRef(onFinished);
+  onFinishedRef.current = onFinished;
+  const toldFinishedRef = useRef(false);
+  useEffect(() => { toldFinishedRef.current = false; }, [questionId]);
+  useEffect(() => {
+    if (!finished || toldFinishedRef.current) return;
+    toldFinishedRef.current = true;
+    if (onFinishedRef.current) onFinishedRef.current();
+  }, [finished]);
+
   // Keyboard: Space pauses and carries on, the arrow keys step.
   useEffect(() => {
     if (!playing) return;
@@ -148,14 +168,7 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
   }, [playing, togglePause, back, forward]);
 
   const closeButton = onClose ? (
-    <button
-      type="button"
-      onClick={onClose}
-      aria-label="Close the lesson"
-      className="w-12 h-12 flex-shrink-0 rounded-tile bg-white border-2 border-line flex items-center justify-center text-ink font-bold text-lg hover:border-ink"
-    >
-      <span aria-hidden="true">✕</span>
-    </button>
+    <IconButton label="Close the lesson" onClick={onClose}>✕</IconButton>
   ) : null;
 
   const header = (
@@ -166,7 +179,7 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
       <div className="flex-1 min-w-0">
         <h2 className="font-display text-title text-ink leading-tight">Explain it to me</h2>
         {playing && view.stage !== 'ready' && (
-          <p className="text-[14px] font-extrabold text-ink-muted">
+          <p className="text-caption font-extrabold text-ink-muted">
             Part {view.index + 1} of {player.total}
           </p>
         )}
@@ -184,7 +197,7 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
       <section className={outer} aria-label="Explain it to me">
         {header}
         <div className="rounded-card border-2 border-line bg-soft px-4 py-8 text-center animate-pulse" role="status">
-          <p className="text-[16px] font-bold text-ink">Getting the board ready…</p>
+          <p className="text-body font-bold text-ink">Getting the board ready…</p>
         </div>
       </section>
     );
@@ -196,14 +209,14 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
         {header}
         {fallback ? (
           <>
-            <p className="text-[15px] font-semibold text-ink-muted leading-relaxed">
+            <p className="text-label font-semibold text-ink-muted leading-relaxed">
               Sparky has not made a lesson for this one yet. Here are the steps instead.
             </p>
             {fallback}
           </>
         ) : (
           <div className="rounded-control border-2 border-line bg-soft px-4 py-5 text-center">
-            <p className="text-[16px] font-bold text-ink leading-relaxed">
+            <p className="text-body font-bold text-ink leading-relaxed">
               <span aria-hidden="true">🌟</span> Sparky has not made a lesson for this one yet.
             </p>
           </div>
@@ -217,20 +230,20 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
       <section className={outer} aria-label="Explain it to me">
         {header}
         <div className="rounded-control border-2 border-line bg-soft px-4 py-5 text-center space-y-3">
-          <p className="text-[16px] font-bold text-ink leading-relaxed">
+          <p className="text-body font-bold text-ink leading-relaxed">
             {load.status === 'held'
               ? 'This question is in a test you are still doing. The lesson opens once the test is finished.'
               : 'The lesson did not open this time. Shall we try once more?'}
           </p>
           {load.status === 'trouble' && (
-            <button type="button" onClick={() => setAttempt(attempt + 1)} className="ui-btn ui-btn-primary w-full">
+            <Button full onClick={() => setAttempt(attempt + 1)}>
               <span aria-hidden="true">↺</span> Try again
-            </button>
+            </Button>
           )}
           {onClose && (
-            <button type="button" onClick={onClose} className="ui-btn w-full">
+            <Button variant="secondary" full onClick={onClose}>
               {closeLabel || 'Back to the question'}
-            </button>
+            </Button>
           )}
         </div>
       </section>
@@ -267,9 +280,9 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
         <div className="space-y-2">
           {living.story.length > 0 && (
             <div className="rounded-control border-2 border-line bg-white px-4 py-2">
-              <p className="text-[12px] font-extrabold uppercase tracking-wide text-ink-muted">The story</p>
+              <p className="text-caption font-extrabold text-ink-muted">The story</p>
               {living.story.map((line, i) => (
-                <p key={i} className="text-[15px] font-bold text-ink leading-snug [overflow-wrap:anywhere]">{line}</p>
+                <p key={i} className="text-label font-bold text-ink leading-snug [overflow-wrap:anywhere]">{line}</p>
               ))}
             </div>
           )}
@@ -295,13 +308,13 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
         className="rounded-control border-2 border-line bg-soft px-4 py-3 min-h-[76px] flex items-center"
         aria-live={player.muted ? 'polite' : 'off'}
       >
-        <p key={`${view.index}-${view.stage === 'reply' ? 'r' : 's'}`} className="animate-fade-in text-[17px] font-bold text-ink leading-relaxed [overflow-wrap:anywhere]">
+        <p key={`${view.index}-${view.stage === 'reply' ? 'r' : 's'}`} className="animate-fade-in text-body font-bold text-ink leading-relaxed [overflow-wrap:anywhere]">
           {view.caption}
         </p>
       </div>
 
       {player.voiceLost && (
-        <p className="text-[14px] font-semibold text-ink-muted leading-snug">
+        <p className="text-label font-semibold text-ink-muted leading-snug">
           The voice is having a rest, so read along with the words. Tap the speaker to try the voice again.
         </p>
       )}
@@ -321,13 +334,13 @@ export default function TeachPlayer({ questionId, onClose, closeLabel, fallback,
       {/* The end: the last beat stays up */}
       {done && (
         <div className="flex flex-col sm:flex-row gap-2">
-          <button type="button" onClick={player.restart} className="ui-btn flex-1">
+          <Button variant="secondary" className="flex-1" onClick={player.restart}>
             <span aria-hidden="true">↺</span> Watch again
-          </button>
+          </Button>
           {onClose && (
-            <button type="button" onClick={onClose} className="ui-btn ui-btn-primary flex-1">
+            <Button className="flex-1" onClick={onClose}>
               {closeLabel || 'Back to the question'} <span aria-hidden="true">→</span>
-            </button>
+            </Button>
           )}
         </div>
       )}

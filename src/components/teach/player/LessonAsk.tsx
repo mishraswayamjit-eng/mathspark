@@ -1,6 +1,7 @@
 'use client';
 
 import type { BeatAsk } from '@/lib/teach/types';
+import Button, { buttonClass } from '@/components/ui/Button';
 
 /**
  * The child's turn in a lesson.
@@ -22,18 +23,21 @@ interface LessonAskProps {
   onShowMe: () => void;
 }
 
+/** The quiet "Show me" way on: a text button that is still a 48px touch target. */
+const QUIET = 'w-full min-h-[48px] text-label font-extrabold text-ink-muted underline underline-offset-4';
+
 export default function LessonAsk({ ask, answered, picked, onChoose, onReady, onShowMe }: LessonAskProps) {
   if (ask.kind === 'think') {
     if (answered) return null;
     return (
       <div className="space-y-2">
-        <button type="button" onClick={onReady} className="ui-btn ui-btn-primary w-full min-h-[56px] text-[17px]">
+        <Button full onClick={onReady} className="min-h-[56px]">
           <span aria-hidden="true">💡</span> I&apos;ve got an idea
-        </button>
+        </Button>
         <button
           type="button"
           onClick={onShowMe}
-          className="w-full min-h-[48px] text-[15px] font-extrabold text-ink-muted underline underline-offset-4"
+          className={QUIET}
         >
           Show me
         </button>
@@ -58,7 +62,7 @@ export default function LessonAsk({ ask, answered, picked, onChoose, onReady, on
             type="button"
             onClick={answered ? undefined : () => onChoose(i)}
             aria-disabled={answered}
-            className={`ui-btn w-full min-h-[56px] text-[17px] text-left justify-between ${look}`}
+            className={buttonClass({ variant: 'secondary', full: true, className: `min-h-[56px] text-left justify-between ${answered ? 'pointer-events-none' : ''} ${look}` })}
           >
             <span className="[overflow-wrap:anywhere]">{choice}</span>
             {answered && isRight && <span aria-hidden="true">✓</span>}
@@ -69,7 +73,7 @@ export default function LessonAsk({ ask, answered, picked, onChoose, onReady, on
         <button
           type="button"
           onClick={onShowMe}
-          className="w-full min-h-[48px] text-[15px] font-extrabold text-ink-muted underline underline-offset-4"
+          className={QUIET}
         >
           Show me
         </button>

@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import type { NumberLineData } from '@/types';
-import DuoButton from '@/components/DuoButton';
+import Button from '@/components/ui/Button';
 import { isNumberLineCorrect } from '@/lib/interactiveGrading';
 
 interface Props {
@@ -105,7 +105,7 @@ export default function NumberLineQuestion({ data, answered, onSubmit }: Props) 
   return (
     <div className="space-y-3">
       {data.instruction && (
-        <p className="text-sm font-bold text-ink-muted text-center">{data.instruction}</p>
+        <p className="text-label font-bold text-ink-muted text-center">{data.instruction}</p>
       )}
 
       <div className="ui-card">
@@ -176,21 +176,21 @@ export default function NumberLineQuestion({ data, answered, onSubmit }: Props) 
             onClick={() => nudge(-1)}
             disabled={pos === 0}
             aria-label="Move the point one step left"
-            className="w-12 h-12 flex-shrink-0 rounded-control border-2 border-ink bg-white text-ink text-xl font-extrabold shadow-hard-sm disabled:opacity-40 active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs transition-[transform,box-shadow]"
+            className="ui-btn w-12 px-0 flex-shrink-0 text-title"
           >
             <span aria-hidden="true">◀</span>
           </button>
           <div className="flex-1">
-            <DuoButton variant="green" fullWidth onClick={handleCheck} disabled={!moved}>
+            <Button full onClick={handleCheck} disabled={!moved}>
               Check
-            </DuoButton>
+            </Button>
           </div>
           <button
             type="button"
             onClick={() => nudge(1)}
             disabled={pos === stepCount}
             aria-label="Move the point one step right"
-            className="w-12 h-12 flex-shrink-0 rounded-control border-2 border-ink bg-white text-ink text-xl font-extrabold shadow-hard-sm disabled:opacity-40 active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs transition-[transform,box-shadow]"
+            className="ui-btn w-12 px-0 flex-shrink-0 text-title"
           >
             <span aria-hidden="true">▶</span>
           </button>

@@ -299,7 +299,7 @@ export default function SketchPad({ active, resetKey, onSend, children }: Sketch
     drawBoard(ctx, wrap, flat.width / Math.max(1, wrap.clientWidth)).then(finish, finish);
   }
 
-  const tool = 'w-12 h-12 flex-shrink-0 rounded-tile border-2 flex items-center justify-center text-lg transition-colors disabled:opacity-40';
+  const tool = 'w-12 h-12 flex-shrink-0 rounded-tile border-2 flex items-center justify-center text-title transition-colors disabled:opacity-40';
 
   return (
     <div className="flex flex-col h-full min-h-0">
@@ -336,7 +336,7 @@ export default function SketchPad({ active, resetKey, onSend, children }: Sketch
             type="button"
             onClick={send}
             disabled={strokeCount === 0 || sending}
-            className="ml-auto flex-shrink-0 min-h-[48px] px-4 rounded-control border-2 border-ink bg-action text-white font-extrabold text-[14px] shadow-hard-sm disabled:opacity-40 disabled:shadow-none"
+            className="ui-btn ui-btn-primary ml-auto flex-shrink-0 text-label"
           >
             Show Sparky
           </button>

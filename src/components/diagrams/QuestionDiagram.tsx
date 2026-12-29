@@ -84,7 +84,7 @@ const QuestionDiagram = React.memo(function QuestionDiagram({
 
   return (
     <div className="mt-3 flex justify-center">
-      <div className="w-full max-w-[280px] rounded-xl border border-gray-100 bg-gray-50 p-3">
+      <div className="w-full max-w-[280px] rounded-control border-2 border-line bg-soft p-3">
         {renderDiagram(spec)}
       </div>
     </div>

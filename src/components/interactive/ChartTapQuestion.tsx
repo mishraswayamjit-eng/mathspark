@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import type { ChartTapData } from '@/types';
 import QuestionDiagram from '@/components/diagrams/QuestionDiagram';
-import DuoButton from '@/components/DuoButton';
+import Button from '@/components/ui/Button';
 
 interface Props {
   data: ChartTapData;
@@ -75,14 +75,14 @@ export default function ChartTapQuestion({ data, questionId, answered, onSubmit 
       <div className="flex flex-wrap gap-2 justify-center">
         {data.regions.map((region) => {
           const isSelected = selectedRegion === region.id;
-          let chipCls = 'px-3 py-1.5 rounded-full text-caption border-2 transition-colors min-h-[36px] ';
+          let chipCls = 'px-4 py-1.5 rounded-full text-label font-extrabold border-2 transition-colors min-h-[48px] ';
           if (result) {
             if (region.id === data.correctRegion) {
               chipCls += 'bg-success border-success text-white';
             } else if (region.id === selectedRegion) {
               chipCls += 'bg-retry-soft border-retry text-retry';
             } else {
-              chipCls += 'bg-soft border-line text-gray-400';
+              chipCls += 'bg-soft border-line text-ink-muted';
             }
           } else if (isSelected) {
             chipCls += 'bg-action border-action text-white';
@@ -104,14 +104,13 @@ export default function ChartTapQuestion({ data, questionId, answered, onSubmit 
       </div>
 
       {!answered && (
-        <DuoButton
-          variant="green"
-          fullWidth
+        <Button
+          full
           onClick={handleCheck}
           disabled={!selectedRegion}
         >
-          Check Answer
-        </DuoButton>
+          Check answer
+        </Button>
       )}
     </div>
   );

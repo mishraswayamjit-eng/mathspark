@@ -101,7 +101,7 @@ export function WhiteboardPanel({ visual, starters, onStarter, onSketch, disable
           type="button"
           onClick={() => setPencil(!pencil)}
           aria-pressed={pencil}
-          className={`min-h-[48px] px-4 rounded-control border-2 font-extrabold text-[14px] flex items-center gap-2 transition-colors ${
+          className={`min-h-[48px] px-4 rounded-control border-2 font-extrabold text-label flex items-center gap-2 transition-colors ${
             pencil ? 'bg-action border-ink text-white' : 'bg-white border-line text-ink hover:border-ink'
           }`}
         >
@@ -140,12 +140,12 @@ export function WhiteboardPanel({ visual, starters, onStarter, onSketch, disable
                       onClick={() => onStarter(s.prompt)}
                       className="w-full text-left bg-white rounded-card border-2 border-line hover:border-ink p-3 flex items-center gap-3 min-h-[72px] transition-colors disabled:opacity-50"
                     >
-                      <span className="w-11 h-11 rounded-tile bg-soft flex items-center justify-center text-xl flex-shrink-0" aria-hidden="true">
+                      <span className="w-11 h-11 rounded-tile bg-soft flex items-center justify-center text-title flex-shrink-0" aria-hidden="true">
                         {info.emoji}
                       </span>
                       <span className="flex-1 min-w-0">
                         <span className="block font-display text-title text-ink">{info.name}</span>
-                        <span className="block text-[13px] font-bold text-ink-muted">{s.prompt}</span>
+                        <span className="block text-caption font-bold text-ink-muted">{s.prompt}</span>
                       </span>
                       <span className="text-2xl leading-none text-ink-muted flex-shrink-0" aria-hidden="true">›</span>
                     </button>
@@ -169,8 +169,8 @@ export function WhiteboardPanel({ visual, starters, onStarter, onSketch, disable
                       title={v.blurb}
                       className="text-left bg-white rounded-tile border-2 border-line hover:border-ink px-2.5 min-h-[52px] flex items-center gap-2 transition-colors disabled:opacity-50"
                     >
-                      <span className="text-lg flex-shrink-0" aria-hidden="true">{v.emoji}</span>
-                      <span className="text-[13px] leading-tight font-extrabold text-ink">{v.name}</span>
+                      <span className="text-title flex-shrink-0" aria-hidden="true">{v.emoji}</span>
+                      <span className="text-caption leading-tight font-extrabold text-ink">{v.name}</span>
                     </button>
                   ))}
                 </div>
