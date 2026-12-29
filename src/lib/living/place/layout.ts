@@ -2,7 +2,9 @@
  * Where everything sits on the place-value board, in pixels, for a given width.
  * Every row has its place from the start, so nothing shifts as the board fills.
  *
- *   gutter | columns (highest place on the left) | tick room
+ *   gutter | columns (highest place on the left) | sum column (digit sums only) | tick room
+ *
+ * A scene that arranges digits keeps them in a tray under the rows (inside the rows area).
  *
  * A small gap sits between periods (where the commas go: Indian lakhs, thousands,
  * ones) and a narrow column for the point before the tenths. Each row has a lane
@@ -25,6 +27,11 @@ export interface PlaceLayout {
   periodGap: number;
   /** Room on the right for a tick. */
   right: number;
+  /** The sum column's width, right of the columns (0 when the scene has none). */
+  sumW: number;
+  /** The tray of digits under the rows: its top, and height (0 when the scene has none). */
+  trayY: number;
+  trayH: number;
   /** Header height (period names over place names). */
   headerH: number;
   /** Left edge of a column. */
@@ -52,12 +59,14 @@ export function placeLayout(scene: PlaceScene, avail: number, maxCell: number = 
   const boundaries = PERIOD_STARTS.filter((b) => b <= high && b - 1 >= low);
   const hasPoint = low < 0 && high >= 0;
   // First guess the cell from the width, then size the gaps from the cell.
-  const guess = Math.floor(avail / (n + 1.6 + boundaries.length * 0.22 + (hasPoint ? 0.3 : 0)));
+  const sumCols = scene.sumColumn ? 1.5 : 0;
+  const guess = Math.floor(avail / (n + 1.6 + sumCols + boundaries.length * 0.22 + (hasPoint ? 0.3 : 0)));
   const cw = Math.max(MIN_CELL, Math.min(MAX_CELL, maxCell, guess));
   const gutter = Math.round(cw * 0.8);
   const periodGap = Math.round(cw * 0.22);
   const pointW = hasPoint ? Math.round(cw * 0.3) : 0;
   const right = Math.round(cw * 0.8);
+  const sumW = Math.round(cw * sumCols);
   const x = (p: Place): number => {
     let left = gutter + (high - p) * cw;
     for (const b of boundaries) if (p < b) left += periodGap;
@@ -77,7 +86,10 @@ export function placeLayout(scene: PlaceScene, avail: number, maxCell: number = 
     rowY.set(r.id, y);
     y += ch;
   }
-  const width = x(low) + cw + right;
+  const trayY = y + Math.round(cw * 0.35);
+  const trayH = scene.tray ? Math.round(cw * 1.25) : 0;
+  if (trayH) y = trayY + trayH;
+  const width = x(low) + cw + sumW + right;
   return {
     cw,
     ch,
@@ -86,6 +98,9 @@ export function placeLayout(scene: PlaceScene, avail: number, maxCell: number = 
     pointW,
     periodGap,
     right,
+    sumW,
+    trayY,
+    trayH,
     headerH: Math.round(cw * 1.0),
     x,
     rowY,

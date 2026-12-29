@@ -43,12 +43,19 @@ export interface StageFit {
  * size (30 px digits) and the camera scrolls, as on a phone.
  */
 export function stageFit(scene: PlaceScene, stageW: number, stageH: number, onStage: boolean): StageFit {
-  const phone: StageFit = { k: 1, stageW, stageH, avail: Math.max(240, stageW - 8), maxCell: Math.floor(stageH / 6.6) };
+  // Options side by side are compared with each other, so on a phone they all stay in view
+  // (each row is its lane and cell, about 1.55 cells; the header and the foot about 1.35).
+  const options = scene.rows.filter((r) => r.role === 'option').length;
+  const phoneCell = options > 0
+    ? Math.min(Math.floor(stageH / 6.6), Math.floor((stageH - 4) / (1.35 + 1.55 * options)))
+    : Math.floor(stageH / 6.6);
+  const phone: StageFit = { k: 1, stageW, stageH, avail: Math.max(240, stageW - 8), maxCell: phoneCell };
   if (!onStage || stageW <= 0 || stageH <= 0) return phone;
   const L = placeLayout(scene, 1e6, MAX_CELL);
   const byWidth = (MAX_CELL * (stageW - 8)) / L.width;
   const tallest = tallestSum(scene, L);
-  const byHeight = (MAX_CELL * stageH) / (L.headerH + tallest + Math.round(MAX_CELL * 0.3));
+  // A tray of digits under the rows stays in view with them.
+  const byHeight = (MAX_CELL * stageH) / (L.headerH + tallest + (L.trayH ? Math.round(MAX_CELL * 0.35) + L.trayH : 0) + Math.round(MAX_CELL * 0.3));
   const cell = byHeight >= STAGE_MIN_CELL ? Math.min(byWidth, STAGE_MAX_CELL, byHeight) : Math.min(byWidth, MAX_CELL);
   const k = Math.round((cell / MAX_CELL) * 1000) / 1000;
   if (k === 1) return { k: 1, stageW, stageH, avail: Math.max(240, stageW - 8), maxCell: MAX_CELL };
@@ -67,7 +74,8 @@ function tallestSum(scene: PlaceScene, L: PlaceLayout): number {
     const ys = ids.map((id) => L.rowY.get(id)).filter((y): y is number => y !== undefined);
     return ys.length ? Math.max(...ys) + L.ch - (Math.min(...ys) - L.lane) : 0;
   };
-  let tallest = 0;
+  // Options side by side are compared with each other: they are seen whole too.
+  let tallest = spanOf(scene.rows.filter((r) => r.role === 'option').map((r) => r.id));
   for (const f of scene.facts) {
     if (f.kind === 'sum') tallest = Math.max(tallest, spanOf([...f.rows, f.result]));
     else if (f.kind === 'difference' || f.kind === 'product') tallest = Math.max(tallest, spanOf([f.a, f.b, f.result]));
@@ -93,6 +101,9 @@ export function scaleLayout(L: PlaceLayout, k: number): PlaceLayout {
     pointW: L.pointW * k,
     periodGap: L.periodGap * k,
     right: L.right * k,
+    sumW: L.sumW * k,
+    trayY: L.trayY * k,
+    trayH: L.trayH * k,
     headerH: L.headerH * k,
     x: (p) => L.x(p) * k,
     rowY,

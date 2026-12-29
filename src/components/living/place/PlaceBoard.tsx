@@ -9,6 +9,11 @@
  *   - Column sums: digits flow down into the answer row; a carry is written over the
  *     next column; a borrow crosses out the lender and writes its new digit above it,
  *     with a small counters close-up the first time (one counter bursting into ten).
+ *   - Short division: the divisor shares each place in turn; what is left over is written
+ *     small over the next place down, as a borrow is.
+ *   - Options side by side: a Sum column on the right takes each option's digit sum (its
+ *     digits fly into it), and an option that cannot be the one is crossed out.
+ *   - Arranging digits: they wait in a tray under the chart and fly up into their columns.
  * Rows are laid out from the start (src/lib/living/place/layout.ts), so nothing shifts:
  * every animation is one journey from where something was to where it belongs. Only
  * transform and opacity are animated. With reduced motion, each move simply appears.
@@ -193,6 +198,31 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
       const line = el(`[data-strike="${CSS.escape(s)}"]`);
       if (line) track(gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: 'power1.inOut', transformOrigin: '0% 50%' }));
     }
+    // Options crossed out: a line drawn across the row.
+    for (const r of frame.out ?? []) {
+      const line = el(`[data-out="${CSS.escape(r)}"]`);
+      if (line) track(gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: 'power1.inOut', transformOrigin: '0% 50%' }));
+    }
+    // A digit sum: the row's digits fly into the Sum column and the total lands there.
+    if (frame.tally) {
+      const target = el(`[data-tally="${CSS.escape(frame.tally.row)}"]`);
+      if (target) {
+        (frame.light?.cells ?? []).forEach((id, i) => {
+          const src = cellEl(id);
+          if (!src) return;
+          const ghost = src.cloneNode(true) as HTMLElement;
+          ghost.removeAttribute('data-cell');
+          box.appendChild(ghost);
+          const dx = target.offsetLeft + target.offsetWidth / 2 - (src.offsetLeft + src.offsetWidth / 2);
+          const dy = target.offsetTop + target.offsetHeight / 2 - (src.offsetTop + src.offsetHeight / 2);
+          track(gsap.fromTo(ghost, { x: 0, y: 0, opacity: 1 }, {
+            x: dx, y: dy, opacity: 0, scale: 0.6, duration: MOVE, delay: 0.12 * i, ease: 'power2.inOut', onComplete: () => ghost.remove(),
+          }));
+        });
+        const n = frame.light?.cells?.length ?? 0;
+        track(gsap.fromTo(target, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, delay: MOVE * 0.7 + 0.12 * n, ease: 'back.out(2)' }));
+      }
+    }
     // 3. New cells: fly from where they came from, or drop in.
     const shownNow = Array.from(state.visible).filter((k) => !prev.visible.has(k) && !k.includes(':'));
     shownNow.forEach((id, i) => {
@@ -302,9 +332,10 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
   const tickRow = (rowId: string) => {
     const r = rows.get(rowId);
     if (!r) return 0;
-    return L.x(Math.min(...r.cells.map((c) => c.place))) + cw + 4 * K;
+    return L.x(Math.min(...r.cells.map((c) => c.place))) + cw + L.sumW + 4 * K;
   };
   const lineW = Math.max(2.5, Math.round(2.5 * K * 2) / 2);
+  const sumX = L.x(scene.columns.low) + cw;
 
   // Column names. A phone keeps its short names (TTh, Th, H, T, O; t, h). On the stage the
   // full words show when every column's word fits its column at a readable size, else the
@@ -407,6 +438,14 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
                 </div>
               );
             })}
+            {scene.sumColumn && (
+              <div
+                className="absolute whitespace-nowrap text-center font-extrabold text-topic-number-deep"
+                style={{ left: sumX, width: L.sumW, bottom: Math.round(L.headerH * 0.08), fontSize: head.full ? head.fullPx : head.placePx, lineHeight: 1.15 }}
+              >
+                Sum
+              </div>
+            )}
           </div>
         ) : (
           <div ref={headRef} className="absolute left-0 right-0 top-0 z-10 bg-canvas/95 font-sans" style={{ height: L.headerH }} aria-hidden="true">
@@ -432,6 +471,14 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
                 </div>
               );
             })}
+            {scene.sumColumn && (
+              <div
+                className="absolute whitespace-nowrap text-center font-sans font-extrabold text-ink-muted"
+                style={{ left: sumX, width: L.sumW, top: Math.round(L.headerH * 0.45), fontSize: Math.round(cw * 0.36), lineHeight: 1.2 }}
+              >
+                Sum
+              </div>
+            )}
           </div>
         )}
         {/* The rows (moved by the camera). */}
@@ -467,7 +514,7 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
               const done = state.focusRow !== r.id && r.block < (rows.get(state.focusRow ?? '')?.block ?? 0);
               const dot = Math.max(5, Math.round(5 * K));
               return (
-                <div key={r.id} style={{ opacity: peek.has(r.id) ? 0 : done ? 0.5 : 1, transition: 'opacity 600ms' }}>
+                <div key={r.id} style={{ opacity: peek.has(r.id) ? 0 : state.outs.has(r.id) ? 0.45 : done ? 0.5 : 1, transition: 'opacity 600ms' }}>
                   {r.op && state.visible.has('op:' + r.id) && (
                     <div data-deco={'op:' + r.id} className="absolute flex items-center justify-center font-bold text-ink" style={{ left: 0, top: y, width: L.gutter, height: ch, fontSize: font * 0.85 }}>
                       {r.op}
@@ -508,6 +555,17 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
                       ✓
                     </div>
                   )}
+                  {state.tallies.has(r.id) && (
+                    <div data-tally={r.id} className="absolute flex items-center justify-center font-bold tabular-nums text-topic-number-deep" style={{ left: sumX, top: y, width: L.sumW, height: ch, fontSize: font }}>
+                      {state.tallies.get(r.id)}
+                    </div>
+                  )}
+                  {state.outs.has(r.id) && (() => {
+                    const ps = r.cells.map((c) => c.place);
+                    const x1 = L.x(Math.max(...ps)) - 2 * K;
+                    const x2 = L.x(Math.min(...ps)) + cw + 2 * K;
+                    return <div data-out={r.id} aria-hidden="true" className="absolute rounded-full bg-ink" style={{ left: x1, width: x2 - x1, top: y + ch / 2 - lineW / 2, height: lineW }} />;
+                  })()}
                 </div>
               );
             })}
@@ -522,6 +580,23 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
                   style={{ left: L.x(mk.place), top: y, width: cw, height: lane, fontSize: smallFont, lineHeight: 1 }}
                 >
                   {mk.text}
+                </div>
+              );
+            })}
+            {/* The tray: digits waiting to be placed (dim once used). */}
+            {scene.tray && L.trayH > 0 && scene.tray.map((d, i) => {
+              const n = scene.tray?.length ?? 0;
+              const step = Math.min(cw * 1.1, (L.width - 8 * K) / Math.max(1, n));
+              const left = Math.max(0, (gridLeft + gridRight) / 2 - (step * n) / 2) + i * step + (step - cw * 0.9) / 2;
+              const used = state.trayUsed.has(i);
+              return (
+                <div
+                  key={'tray' + i}
+                  data-cell={'tray:' + i}
+                  className="absolute flex items-center justify-center rounded-xl border-2 border-line bg-card font-bold tabular-nums text-ink"
+                  style={{ left, top: L.trayY, width: cw * 0.9, height: L.trayH, fontSize: font, opacity: used ? 0.3 : 1, transition: 'opacity 400ms' }}
+                >
+                  {d}
                 </div>
               );
             })}
