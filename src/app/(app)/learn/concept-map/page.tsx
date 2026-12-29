@@ -2,14 +2,17 @@
 
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
-import PageHeader from '@/components/ui/PageHeader';
 import Card from '@/components/ui/Card';
 import ListRow from '@/components/ui/ListRow';
 import IconButton from '@/components/ui/IconButton';
 import EmptyState from '@/components/ui/EmptyState';
 import LoadingState from '@/components/ui/LoadingState';
 import { masteryBand, type MasteryBand } from '@/lib/masteryBand';
-import { SparkyIntro, FilterChip, FilterRow, Note, OpenChevron } from '@/components/lesson/learnParts';
+import Note from '@/components/ui/Note';
+import TopicSticker from '@/components/ui/TopicSticker';
+import { topicFamilyClasses } from '@/data/topicColors';
+import { CardGrid, ExpandCard, FilterChip, FilterRow, LearnSubPage, SparkyIntro, TryNext } from '@/components/lesson/learnParts';
+import { domainLook } from '@/components/lesson/learnLooks';
 import { logError } from '@/lib/logger';
 import { useStudentGrade } from '@/components/lesson/useStudentGrade';
 
@@ -126,6 +129,98 @@ function ProgressRing({ accuracy, band, size = 64 }: { accuracy: number; band: M
   );
 }
 
+// ── Island map ────────────────────────────────────────────────────────────────
+
+/** Height of one row of islands on the map, in px (the drawn path uses the same number). */
+const MAP_ROW = 128;
+/** Where a sticker's centre sits in its row, in px from the row top. */
+const MAP_STOP_Y = 36;
+
+interface MapIsland {
+  domain: string;
+  name: string;
+}
+
+/**
+ * The islands as stops along a pencil path that snakes left to right, then right
+ * to left. A picture to jump from: the island cards below say the same in words,
+ * so the map is hidden from screen readers and its buttons are not in the tab
+ * order.
+ */
+function IslandMap({ islands, cols, onPick }: { islands: MapIsland[]; cols: number; onPick: (domain: string) => void }) {
+  const rows = Math.ceil(islands.length / cols);
+  const cell = (i: number) => {
+    const row = Math.floor(i / cols);
+    const step = i % cols;
+    const col = row % 2 === 0 ? step : cols - 1 - step;
+    return { row, col };
+  };
+  // The path through the sticker centres, in a viewBox that is 100 wide per column
+  // and MAP_ROW tall per row (stretched across, so the stroke does not scale).
+  let d = '';
+  islands.forEach((_, i) => {
+    const { row, col } = cell(i);
+    const x = col * 100 + 50;
+    const y = row * MAP_ROW + MAP_STOP_Y;
+    if (i === 0) { d = `M${x} ${y}`; return; }
+    const prev = cell(i - 1);
+    if (prev.row === row) d += ` L${x} ${y}`;
+    else {
+      // Round the end of the row: out to the side and down.
+      const side = prev.col === 0 ? -30 : 30;
+      const px = prev.col * 100 + 50;
+      const py = prev.row * MAP_ROW + MAP_STOP_Y;
+      d += ` C${px + side} ${py}, ${x + side} ${y}, ${x} ${y}`;
+    }
+  });
+  return (
+    <div className="relative" aria-hidden="true" style={{ height: rows * MAP_ROW }}>
+      <svg
+        className="absolute inset-0 w-full h-full text-ink-muted"
+        viewBox={`0 0 ${cols * 100} ${rows * MAP_ROW}`}
+        preserveAspectRatio="none"
+        fill="none"
+        focusable="false"
+      >
+        <path
+          d={d}
+          stroke="currentColor"
+          strokeWidth={2.5}
+          strokeDasharray="2 7"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <div
+        className="relative grid h-full"
+        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, ${MAP_ROW}px)` }}
+      >
+        {islands.map((island, i) => {
+          const { row, col } = cell(i);
+          const look = domainLook(island.domain);
+          return (
+            <button
+              key={island.domain}
+              type="button"
+              tabIndex={-1}
+              onClick={() => onPick(island.domain)}
+              style={{ gridRow: row + 1, gridColumn: col + 1 }}
+              className="group flex flex-col items-center gap-1.5 pt-2 px-1 text-center rounded-card"
+            >
+              <span className="transition-transform group-hover:-translate-y-0.5 motion-reduce:transition-none">
+                <TopicSticker family={look.family} icon={look.icon} size="md" />
+              </span>
+              <span className="text-caption font-extrabold text-ink leading-tight break-words max-w-full bg-card px-1 rounded-[4px]">
+                {island.name}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function ConceptMapPage() {
@@ -226,21 +321,41 @@ export default function ConceptMapPage() {
 
   const closeSheet = () => { setDetail(null); setDetailLoading(false); };
 
+  // Open an island from the map: its card below opens and comes into view.
+  const pickIsland = (domain: string) => {
+    setExpandedDomain(domain);
+    window.requestAnimationFrame(() => {
+      document.getElementById(`island-${domain}`)?.scrollIntoView({ block: 'start' });
+    });
+  };
+
+  const islands: MapIsland[] = Array.from(grouped.keys()).map((domain) => ({
+    domain,
+    name: domains[domain]?.island ?? domain,
+  }));
+
   return (
-    <div className="min-h-screen bg-paper pb-24">
-      <PageHeader
+    <>
+      <LearnSubPage
         title="Concept map"
         subtitle={<>{totalNodes} concepts &middot; {domainCount} domains &middot; {edges.length} connections</>}
         backHref="/learn"
         backLabel="Back"
-      />
-
-      <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
-        <SparkyIntro
-          title="Explore the maths universe!"
-          line="Each island is a maths domain. Tap to explore concepts and see how they connect!"
-        />
-
+        intro={
+          <SparkyIntro
+            title="Explore the maths universe!"
+            line="Each island is a maths domain. Tap to explore concepts and see how they connect!"
+          />
+        }
+        side={
+          <TryNext
+            items={[
+              { href: '/learn/lessons', icon: 'book', title: 'Concept lessons', sub: 'Learn a topic step by step' },
+              { href: '/learn/examples', icon: 'play', title: 'Sparky explains', sub: 'Worked examples' },
+            ]}
+          />
+        }
+      >
         {/* Grade filter */}
         <FilterRow label="Grade" scroll>
           <FilterChip selected={selectedGrade === null} onClick={() => setSelectedGrade(null)}>
@@ -256,68 +371,78 @@ export default function ConceptMapPage() {
         {/* Loading */}
         {loading && <LoadingState rows={4} shape="card" label="Getting the concept map ready" />}
 
+        {/* The map: islands along a drawn path (a picture; the cards below are the words) */}
+        {!loading && islands.length > 0 && (
+          <Card pop tape pad="lg">
+            <p className="font-display text-title text-ink mb-2" aria-hidden="true">Pick an island</p>
+            <div className="tab:hidden"><IslandMap islands={islands} cols={3} onPick={pickIsland} /></div>
+            <div className="hidden tab:block lap:hidden"><IslandMap islands={islands} cols={4} onPick={pickIsland} /></div>
+            <div className="hidden lap:block"><IslandMap islands={islands} cols={5} onPick={pickIsland} /></div>
+          </Card>
+        )}
+
         {/* Domain islands */}
         {!loading && grouped.size > 0 && (
-          <ul className="space-y-3">
+          <CardGrid>
             {Array.from(grouped.entries()).map(([domain, domainNodes]) => {
               const meta = domains[domain];
+              const look = domainLook(domain);
               const isExpanded = expandedDomain === domain;
               const connectionCount = domainNodes.reduce((sum, n) => sum + (edgeCounts.get(n.id) ?? 0), 0);
 
               return (
-                <Card key={domain} as="li" pad="none" className="overflow-hidden">
-                  {/* Island header */}
-                  <button
-                    type="button"
-                    aria-expanded={isExpanded}
-                    onClick={() => setExpandedDomain(isExpanded ? null : domain)}
-                    className="w-full px-4 py-3 min-h-[64px] flex items-center gap-3 text-left active:bg-soft transition-colors"
-                  >
-                    <span className="w-12 h-12 rounded-tile border-2 border-line bg-soft flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
-                      {meta?.name?.split(' ')[0] ?? '📘'}
-                    </span>
-                    <span className="flex-1 min-w-0">
-                      <span className="block font-display text-title text-ink">
-                        {meta?.island ?? domain}
+                <ExpandCard
+                  key={domain}
+                  id={`island-${domain}`}
+                  className="scroll-mt-24"
+                  open={isExpanded}
+                  onToggle={() => setExpandedDomain(isExpanded ? null : domain)}
+                  lead={<TopicSticker family={look.family} icon={look.icon} size="sm" />}
+                  title={meta?.island ?? domain}
+                  sub={meta?.description}
+                  foot={
+                    <>
+                      <span className="ui-chip">
+                        {isExpanded ? 'Hide concepts' : `Show ${domainNodes.length} concepts`}
                       </span>
-                      {meta?.description ? (
-                        <span className="block text-label text-ink-muted">{meta.description}</span>
-                      ) : null}
-                      <span className="flex items-center gap-2 flex-wrap mt-1.5">
-                        <span className="ui-chip">
-                          {isExpanded ? 'Hide concepts' : `Show ${domainNodes.length} concepts`}
-                        </span>
-                        <span className="text-caption text-ink-muted">
-                          {connectionCount} links
-                        </span>
+                      <span className="text-caption text-ink-muted">
+                        {connectionCount} links
                       </span>
-                    </span>
-                    <OpenChevron open={isExpanded} />
-                  </button>
-
-                  {/* Expanded: concept nodes */}
-                  {isExpanded && (
-                    <ul className="px-4 pb-4 pt-3 space-y-2 border-t-2 border-line animate-fade-in">
-                      {domainNodes
-                        .sort((a, b) => a.difficulty - b.difficulty || a.gradeRange[0] - b.gradeRange[0])
-                        .map((node) => (
-                          <li key={node.id}>
+                    </>
+                  }
+                >
+                  {meta?.description ? <p className="text-label text-ink-muted">{meta.description}</p> : null}
+                  {/* Expanded: the island's concepts, easiest first, as stops on a route */}
+                  <ol className={`relative space-y-2 ${topicFamilyClasses(look.family).scope}`}>
+                    <span aria-hidden="true" className="absolute left-[15px] top-6 bottom-6 border-l-2 border-dotted border-ink-muted" />
+                    {domainNodes
+                      .sort((a, b) => a.difficulty - b.difficulty || a.gradeRange[0] - b.gradeRange[0])
+                      .map((node, i) => (
+                        <li key={node.id} className="relative flex items-center gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="relative z-[1] w-8 h-8 shrink-0 rounded-full border-2 border-ink bg-card grid place-items-center text-caption font-extrabold text-ink"
+                          >
+                            {i + 1}
+                          </span>
+                          <div className="flex-1 min-w-0">
                             <ListRow
                               onClick={() => openDetail(node.id)}
-                              emoji={node.icon}
+                              family={look.family}
+                              icon={look.icon}
                               title={node.name}
                               sub={`${diffLabel(node.difficulty)} · Grade ${node.gradeRange[0]}-${node.gradeRange[node.gradeRange.length - 1]}${
                                 node.questionCount > 0 ? ` · ${node.questionCount} Qs` : ''
                               }`}
                             />
-                          </li>
-                        ))}
-                    </ul>
-                  )}
-                </Card>
+                          </div>
+                        </li>
+                      ))}
+                  </ol>
+                </ExpandCard>
               );
             })}
-          </ul>
+          </CardGrid>
         )}
 
         {/* Could not load */}
@@ -338,15 +463,20 @@ export default function ConceptMapPage() {
             action={{ label: 'Show all grades', onClick: () => setSelectedGrade(null) }}
           />
         )}
-      </div>
+      </LearnSubPage>
 
-      {/* ── Concept Detail Sheet ───────────────────────────────────────────── */}
+      {/* ── Concept Detail Sheet: from the bottom on phone, from the right on tablet and laptop ── */}
       {(detail || detailLoading) && (
-        <div className="fixed inset-0 z-[60] flex items-end justify-center" role="dialog" aria-modal="true" aria-label="Concept details">
+        <div
+          className="fixed inset-0 z-[60] flex items-end justify-center tab:items-stretch tab:justify-end"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Concept details"
+        >
           {/* Backdrop */}
           <div className="absolute inset-0 bg-ink/40" onClick={closeSheet} />
           {/* Sheet */}
-          <div className="relative w-full max-w-lg bg-card rounded-t-card border-2 border-b-0 border-ink max-h-[90vh] overflow-y-auto overscroll-contain animate-slide-up">
+          <div className="relative w-full max-w-[560px] tab:w-[460px] tab:max-w-[calc(100vw-2rem)] bg-card rounded-t-card tab:rounded-t-none tab:rounded-l-card border-2 border-b-0 tab:border-b-2 tab:border-r-0 border-ink max-h-[90vh] tab:max-h-none tab:h-full overflow-y-auto overscroll-contain animate-slide-up">
             {detailLoading && !detail ? (
               <div className="p-5">
                 <LoadingState rows={3} label="Getting the concept ready" />
@@ -357,7 +487,7 @@ export default function ConceptMapPage() {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }
 
@@ -376,19 +506,18 @@ function ConceptDetailSheet({
   // The one source of mastery words and colours.
   const band = progress ? masteryBand(progress.accuracy, progress.attempted > 0) : null;
   const bank = progress ? progress.difficultyBreakdown : null;
+  const look = domainLook(concept.domain);
 
   return (
     <div className="p-5 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] space-y-4">
       {/* Handle bar */}
-      <div className="flex justify-center -mt-1 mb-2" aria-hidden="true">
+      <div className="flex justify-center -mt-1 mb-2 tab:hidden" aria-hidden="true">
         <div className="w-10 h-1 rounded-full bg-line" />
       </div>
 
       {/* Header */}
       <div className="flex items-start gap-3">
-        <div className="w-14 h-14 rounded-tile border-2 border-line bg-soft flex items-center justify-center text-3xl shrink-0" aria-hidden="true">
-          {concept.icon}
-        </div>
+        <TopicSticker family={look.family} icon={look.icon} size="md" />
         <div className="flex-1 min-w-0">
           <h2 className="font-display text-heading text-ink">{concept.name}</h2>
           <p className="text-label text-ink-muted mt-0.5">{concept.domainIsland}</p>
@@ -404,7 +533,7 @@ function ConceptDetailSheet({
             )}
           </div>
         </div>
-        <IconButton label="Close concept details" onClick={onClose}>✕</IconButton>
+        <IconButton label="Close concept details" icon="close" onClick={onClose} />
       </div>
 
       {/* Description */}
@@ -421,7 +550,7 @@ function ConceptDetailSheet({
             <li>
               <ListRow
                 href={links.practice.url}
-                emoji="🎯"
+                icon="target"
                 tileClass="bg-star"
                 title="Practice questions"
                 sub={
@@ -437,7 +566,7 @@ function ConceptDetailSheet({
             <li>
               <ListRow
                 href={links.flashcard.url}
-                emoji="🃏"
+                icon="cards"
                 title="Study flashcards"
                 sub={
                   flashcardProgress && flashcardProgress.cardsSeen > 0
@@ -449,7 +578,7 @@ function ConceptDetailSheet({
           )}
           {links.example && (
             <li>
-              <ListRow href={links.example.url} emoji="💡" title="Watch examples" />
+              <ListRow href={links.example.url} icon="lightbulb" title="Watch examples" />
             </li>
           )}
         </ul>
@@ -495,7 +624,7 @@ function ConceptDetailSheet({
               <li key={p.id}>
                 <ListRow
                   onClick={() => onNavigate(p.id)}
-                  emoji={p.type === 'must_know' ? '🔒' : '🟡'}
+                  icon={p.type === 'must_know' ? 'flag' : 'lightbulb'}
                   title={p.name}
                   sub={p.type === 'must_know' ? 'Must know first' : 'Helpful to know'}
                 />
@@ -514,7 +643,7 @@ function ConceptDetailSheet({
               <li key={d.id}>
                 <ListRow
                   onClick={() => onNavigate(d.id)}
-                  emoji={d.type === 'must_know' ? '🟢' : '🟡'}
+                  icon={d.type === 'must_know' ? 'unlock' : 'sparkle'}
                   title={d.name}
                   sub={d.type === 'must_know' ? 'Requires this concept' : 'Benefits from this'}
                 />
@@ -525,7 +654,7 @@ function ConceptDetailSheet({
       )}
 
       {/* ── Smart Sparky Says ──────────────────────────────────────────────── */}
-      <Note label="Sparky says" sparky="happy">
+      <Note title="Sparky says" sparky="happy" sparkySize={48} under="var(--color-card)">
         {getSparkyMessage(progress, flashcardProgress, prerequisites, dependents)}
       </Note>
     </div>

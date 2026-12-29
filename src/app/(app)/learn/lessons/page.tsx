@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useEffect, useState, useMemo } from 'react';
-import PageHeader from '@/components/ui/PageHeader';
 import LoadingState from '@/components/ui/LoadingState';
 import EmptyState from '@/components/ui/EmptyState';
-import { SparkyIntro } from '@/components/lesson/learnParts';
+import { LearnSubPage, SparkyIntro, TryNext } from '@/components/lesson/learnParts';
 import TopicGrid from '@/components/lesson/TopicGrid';
 import { LESSON_TOPICS } from '@/data/lessonTopics';
 import { gradeInRange } from '@/lib/sharedUtils';
@@ -55,28 +54,38 @@ export default function LessonsPage() {
   }, [progress, visibleTopics]);
 
   return (
-    <div className="min-h-screen bg-paper pb-24">
-      <PageHeader title="Concept lessons" backHref="/learn" backLabel="Back" />
-
-      <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
+    <LearnSubPage
+      title="Concept lessons"
+      backHref="/learn"
+      backLabel="Back"
+      intro={
         <SparkyIntro
           title="Learn new concepts step by step!"
           line="Each topic has 5 levels with lessons and quizzes."
         />
-
-        {loading || grade === null ? (
-          <LoadingState rows={5} label="Getting your lessons ready" />
-        ) : visibleTopics.length === 0 ? (
-          <EmptyState
-            mood="thinking"
-            title="No lessons for your grade yet"
-            line="Your topics are ready for you!"
-            action={{ label: 'Go to my topics', href: '/learn' }}
-          />
-        ) : (
-          <TopicGrid topics={visibleTopics} progress={topicProgress} />
-        )}
-      </div>
-    </div>
+      }
+      side={
+        <TryNext
+          items={[
+            { href: '/learn/hands-on', icon: 'fractions', title: 'Hands-on lessons', sub: 'Colour and build the answer' },
+            { href: '/learn/concept-trainer', icon: 'lightbulb', title: 'Concept trainer', sub: 'Three thinking steps' },
+            { href: '/learn/examples', icon: 'play', title: 'Sparky explains', sub: 'Worked examples' },
+          ]}
+        />
+      }
+    >
+      {loading || grade === null ? (
+        <LoadingState rows={6} label="Getting your lessons ready" />
+      ) : visibleTopics.length === 0 ? (
+        <EmptyState
+          mood="thinking"
+          title="No lessons for your grade yet"
+          line="Your topics are ready for you!"
+          action={{ label: 'Go to my topics', href: '/learn' }}
+        />
+      ) : (
+        <TopicGrid topics={visibleTopics} progress={topicProgress} />
+      )}
+    </LearnSubPage>
   );
 }
