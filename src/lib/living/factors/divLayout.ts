@@ -94,6 +94,11 @@ export interface DivLayout {
   focus: Record<number, { top: number; bottom: number }>;
   /** How much height the board should show at once (up to DIV_FIT_MAX). */
   fit: number;
+  /**
+   * The tallest view a move needs: the picture part it works on with the row it writes. On the
+   * lesson stage the board is scaled to show this much when the box has room at full size.
+   */
+  stageView: number;
   strip?: StripLay;
   sieve?: SieveLay;
 }
@@ -148,7 +153,13 @@ export function divLayout(scene: DivScene): DivLayout {
     y += LINE_H;
   }
   const height = y + 14;
-  return { width: DIV_W, height, picBottom, rows, rowX, focus, fit: Math.min(DIV_FIT_MAX, height), strip, sieve };
+  let stageView = 0;
+  scene.lines.forEach((line, l) => {
+    const f = focus[l];
+    const v = line.tokens && rows[l] !== undefined ? rows[l] + 24 - Math.min(f.top, rows[l] - 22) : f.bottom - f.top + 6;
+    stageView = Math.max(stageView, v);
+  });
+  return { width: DIV_W, height, picBottom, rows, rowX, focus, fit: Math.min(DIV_FIT_MAX, height), stageView: Math.min(stageView, height), strip, sieve };
 }
 
 /** The last line that works on the tracks: the track rows, and the shortfall rows before them. */

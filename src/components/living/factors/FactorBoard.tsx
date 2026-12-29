@@ -9,7 +9,9 @@ import { factorBoardAt, type FactorBoardState } from '@/lib/living/factors/state
 import { BOARD_W, factorLayout, middleSlots, type Ellipse, type FactorLayout, type Pt } from '@/lib/living/factors/layout';
 import { lineSource, type FactorAsk, type FactorMiss, type FactorScene, type Region, type Side } from '@/lib/living/factors/types';
 import { isDigitScene, isRowsScene, type FactorBoardScene } from '@/lib/living/factors/digitTypes';
+import { isSieveScene, isStripScene } from '@/lib/living/factors/divTypes';
 import DigitBoard from './DigitBoard';
+import DivBoard from './DivBoard';
 import RowsBoard from './RowsBoard';
 
 /**
@@ -68,9 +70,10 @@ function regionInk(region: Region): string {
   return region === 'left' ? INK[0] : region === 'right' ? INK[1] : 'var(--color-ink)';
 }
 
-/** The factor tree board draws three kinds of scene: trees and a Venn (HCF, LCM), a digit test, or prime rows. */
+/** The factor tree board draws five kinds of scene: trees and a Venn (HCF, LCM), a digit test, prime rows, the multiples strip or the sieve. */
 export default function FactorBoard(props: LivingBoardProps<FactorBoardScene>) {
   const { scene } = props;
+  if (isStripScene(scene) || isSieveScene(scene)) return <DivBoard {...props} scene={scene} />;
   if (isDigitScene(scene)) return <DigitBoard {...props} scene={scene} />;
   if (isRowsScene(scene)) return <RowsBoard {...props} scene={scene} />;
   return <TreeBoard {...props} scene={scene} />;

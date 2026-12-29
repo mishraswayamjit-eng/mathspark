@@ -272,7 +272,8 @@ function servedNow(): Served[] {
 }
 
 const SERVED = servedNow();
-const NEW = SERVED.filter((s) => !(s.id in FIXTURE));
+// The multiples strip and the sieve came later, with their own tests (livingFactorsDiv.test.ts).
+const NEW = SERVED.filter((s) => !(s.id in FIXTURE) && !['strip', 'sieve'].includes((s.living.scene as unknown as { goal: string }).goal));
 const ROWS = SERVED.filter((s) => (s.living.scene as unknown as { goal: string }).goal === 'rows');
 
 /** Served after the extension (rows, plus two lessons the tree adapter now reads). */
