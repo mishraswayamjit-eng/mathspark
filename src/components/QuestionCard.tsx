@@ -8,6 +8,9 @@ import { questionToSpeech } from '@/lib/speech/mathToSpeech';
 import { narrationAudioSrc } from '@/hooks/useReadAloud';
 import { registerVoiceSignatures } from '@/lib/speech/serverVoice';
 import { tidyQuestionText, questionTextSize, topicChipLabel, type QuestionTextSize } from '@/lib/questionDisplay';
+import { topicClasses } from '@/data/topicColors';
+import Icon from './ui/Icon';
+import Stamp from './ui/Stamp';
 import type { AnswerKey, Difficulty, Question } from '@/types';
 
 // Lazy-load interactive components (only loaded when needed)
@@ -62,11 +65,18 @@ const LEVEL_DOTS = [1, 2, 3];
 /**
  * Question text scales with how much there is to read: a one-liner is set
  * large, a long word problem a step smaller with more room between lines.
+ * On the practice stage (`stage`) each size steps up again on a tablet and a
+ * laptop, where there is room for the maths to be the biggest thing on screen.
  */
 const QUESTION_TEXT_CLS: Record<QuestionTextSize, string> = {
   short: 'text-heading leading-[1.35]',
   medium: 'text-question leading-normal',
   long: 'text-body leading-[1.6]',
+};
+const STAGE_TEXT_CLS: Record<QuestionTextSize, string> = {
+  short: 'text-heading leading-[1.35] tab:text-display lap:text-stage',
+  medium: 'text-question leading-normal tab:text-heading lap:text-display',
+  long: 'text-body leading-[1.6] tab:text-question lap:text-heading',
 };
 
 /** Options this short (numbers, one or two words) sit two to a row on wider screens. */
@@ -91,10 +101,20 @@ interface QuestionCardProps {
   hideTopicChip?: boolean;
   /**
    * Draws the "first pick" look on this option while the question is still open:
-   * dashed, faded and not tappable. For a second go, where the option chosen
-   * first is marked gently and the others stay open. Ignored once `answered`.
+   * dashed, in the soft "not quite" colour, marked "Not this one" and not
+   * tappable. For a second go, where the option chosen first is marked gently
+   * and the others stay open. Ignored once `answered`.
    */
   markedKey?: AnswerKey;
+  /**
+   * The practice stage (practice.html): the question, its options and
+   * `footerSlot` share ONE emphasised card, and the question and short options
+   * are set larger on a tablet and a laptop. Default false: the question sits
+   * in its own card with the options under it, at the usual sizes.
+   */
+  stage?: boolean;
+  /** Shown under the options (inside the card on the stage): feedback, a hint, the result. */
+  footerSlot?: React.ReactNode;
 }
 
 const QuestionCard = React.memo(function QuestionCard({
@@ -106,6 +126,8 @@ const QuestionCard = React.memo(function QuestionCard({
   figureSlot,
   hideTopicChip,
   markedKey,
+  stage = false,
+  footerSlot,
 }: QuestionCardProps) {
   // The server's signatures for this question's spoken lines (question, hints,
   // steps), so the voice can play the stored copy of each.
@@ -120,188 +142,255 @@ const QuestionCard = React.memo(function QuestionCard({
 
   const level = difficultyLevel(question.difficulty);
   const topicLabel = topicChipLabel(question.subTopic);
+  const topicCls = topicClasses(question.topicId || '');
   // Display only: the stored text, the spoken text and the grading are untouched.
   const shownText = tidyQuestionText(question.questionText || '');
-  const textCls = QUESTION_TEXT_CLS[questionTextSize(shownText)];
+  const textCls = (stage ? STAGE_TEXT_CLS : QUESTION_TEXT_CLS)[questionTextSize(shownText)];
   let compactOptions = true;
   for (let i = 0; i < options.length; i++) {
     const t = options[i].text;
     if (typeof t !== 'string' || t.length > COMPACT_OPTION_MAX || hasLatex(t)) compactOptions = false;
   }
+  // Short options on the stage are set big in the display face and centred, as in the mock-up.
+  const bigOptions = stage && compactOptions;
 
   // ── Style builders ──────────────────────────────────────────────────────────
+  // Colour keeps its meaning: green is the right answer, soft red is "not
+  // quite" (always with kind words), ink is everything else. Topic colours
+  // never appear on an option.
 
   function badgeCls(key: AnswerKey): string {
     const base =
-      'w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-label font-extrabold transition-colors duration-200';
+      'w-9 h-9 rounded-full flex-shrink-0 flex items-center justify-center text-label font-extrabold font-sans transition-colors duration-200';
+    if (!answered && key === markedKey) return `${base} bg-card text-retry border-2 border-retry`;
     if (!answered) return `${base} bg-soft text-ink`;
     if (key === question.correctAnswer)
-      return `${base} bg-success text-white animate-pop-in`;
-    if (key === selected) return `${base} bg-retry text-white`;
+      return `${base} bg-success text-card animate-pop-in`;
+    if (key === selected) return `${base} bg-card text-retry border-2 border-retry`;
     return `${base} bg-soft text-ink-muted`;
   }
 
   function cardCls(key: AnswerKey): string {
+    const size = bigOptions
+      ? 'min-h-[72px] tab:min-h-[92px] lap:min-h-[104px] px-3 py-2.5 tab:px-4'
+      : 'min-h-[56px] px-3.5 py-3';
     const base =
-      'w-full text-left rounded-control px-3.5 py-3 min-h-[52px] border-2 flex items-center gap-3 transition-colors duration-200';
+      `relative w-full text-left rounded-card border-2 flex items-center gap-3 ${size} ` +
+      'transition-[transform,box-shadow,background-color,border-color] duration-150';
     if (!answered && key === markedKey)
-      return `${base} bg-retry-soft border-dashed border-retry text-ink opacity-60 pointer-events-none`;
+      return `${base} bg-retry-soft border-dashed border-retry text-retry cursor-default`;
     if (!answered)
-      return `${base} bg-card border-line text-ink hover:border-ink cursor-pointer`;
+      return `${base} bg-card border-ink text-ink shadow-hard-sm cursor-pointer hover:bg-action-soft ` +
+        'active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs';
     if (key === question.correctAnswer)
-      return `${base} bg-success-soft border-success text-success`;
+      return `${base} bg-success-soft border-success text-success shadow-[3px_3px_0_var(--color-success)]`;
     if (key === selected)
       return `${base} bg-retry-soft border-retry text-retry`;
-    return `${base} bg-card border-line text-ink opacity-40`;
+    return `${base} bg-card border-line text-ink-muted`;
+  }
+
+  // A small label on an option's top edge: kind words only.
+  function optionTag(key: AnswerKey): React.ReactNode {
+    if (answered && key === question.correctAnswer) {
+      return (
+        <span className="absolute -top-3 right-3 pointer-events-none">
+          <Stamp tone="success" className="bg-success-soft">Right answer</Stamp>
+        </span>
+      );
+    }
+    if ((answered && key === selected) || (!answered && key === markedKey)) {
+      return (
+        <span className="absolute -top-3 right-3 pointer-events-none">
+          <span className="inline-block rounded-full border-2 border-card bg-retry px-2.5 py-0.5 text-caption font-extrabold text-card">
+            Not this one
+          </span>
+        </span>
+      );
+    }
+    return null;
+  }
+
+  const meta = (
+    // Topic first, then difficulty; the read-aloud button at the right
+    <div className={`flex items-center gap-2 ${stage ? '' : 'mb-3'}`}>
+      <div className="flex items-center gap-2 flex-wrap flex-1 min-w-0">
+        {topicLabel && !hideTopicChip && (
+          <span
+            className={`inline-flex items-center min-w-0 max-w-full rounded-full px-2.5 py-1 text-caption font-extrabold ${topicCls.bgWash} ${topicCls.textDeep}`}
+            title={question.subTopic}
+          >
+            <span className="truncate">{topicLabel}</span>
+          </span>
+        )}
+        <span className="inline-flex items-center gap-1.5 flex-shrink-0 rounded-full bg-soft px-2.5 py-1 text-caption font-extrabold text-ink">
+          <span className="flex items-center gap-0.5" aria-hidden="true">
+            {LEVEL_DOTS.map((n) => (
+              <span key={n} className={`w-1.5 h-1.5 rounded-full ${n <= level ? 'bg-ink' : 'bg-line'}`} />
+            ))}
+          </span>
+          {question.difficulty}
+        </span>
+      </div>
+      <ReadAloudButton
+        text={questionToSpeech(question)}
+        audioSrc={narrationAudioSrc(question.id, 'question')}
+        label="the question"
+      />
+    </div>
+  );
+
+  // Question text (17px at the smallest). KaTeX when LaTeX markers are found;
+  // otherwise the wording, tidied for display.
+  const questionBody = (
+    <>
+      <div className={`font-bold text-ink [overflow-wrap:anywhere] ${textCls}`}>
+        {hasLatex(question.questionText) ? (
+          <KatexRenderer latex={question.questionText} displayMode={false} />
+        ) : (
+          shownText
+        )}
+      </div>
+
+      {/* LaTeX expression below text (if present) */}
+      {question.questionLatex && (
+        <div className={`${stage ? '' : 'mt-3'} overflow-x-auto p-3 bg-soft rounded-note border-l-[6px] border-action`}>
+          <KatexRenderer latex={question.questionLatex} displayMode className="block" />
+        </div>
+      )}
+
+      {/* Diagram (if this question has an associated figure) */}
+      {/* The older diagram set is used only where the question has no figure of its own. */}
+      {!(question.visual && question.visual.figure) && <QuestionDiagram questionId={question.id} />}
+    </>
+  );
+
+  // ── Interactive question or MCQ options ──────────────────────────────────
+  const answers = question.interactionType && question.interactionData ? (
+    <Suspense fallback={<div className="h-40 bg-soft rounded-card animate-pulse" aria-hidden="true" />}>
+      {question.interactionType === 'tapToColor' && (
+        <TapToColorQuestion
+          key={question.id}
+          data={question.interactionData as import('@/types').TapToColorData}
+          answered={answered}
+          onSubmit={(answer, isCorrect) => {
+            if (onInteractiveAnswer) onInteractiveAnswer(answer, isCorrect);
+            // Map to MCQ callback for compatibility
+            onAnswer(isCorrect ? question.correctAnswer : ('A' === question.correctAnswer ? 'B' : 'A'), isCorrect);
+          }}
+        />
+      )}
+      {question.interactionType === 'dragToSort' && (
+        <DragToSortQuestion
+          key={question.id}
+          data={question.interactionData as import('@/types').DragToSortData}
+          answered={answered}
+          onSubmit={(answer, isCorrect) => {
+            if (onInteractiveAnswer) onInteractiveAnswer(answer, isCorrect);
+            onAnswer(isCorrect ? question.correctAnswer : ('A' === question.correctAnswer ? 'B' : 'A'), isCorrect);
+          }}
+        />
+      )}
+      {question.interactionType === 'tileBuild' && (
+        <TileBuildQuestion
+          key={question.id}
+          data={question.interactionData as import('@/types').TileBuildData}
+          answered={answered}
+          onSubmit={(answer, isCorrect) => {
+            if (onInteractiveAnswer) onInteractiveAnswer(answer, isCorrect);
+            onAnswer(isCorrect ? question.correctAnswer : ('A' === question.correctAnswer ? 'B' : 'A'), isCorrect);
+          }}
+        />
+      )}
+      {question.interactionType === 'numberLine' && (
+        <NumberLineQuestion
+          key={question.id}
+          data={question.interactionData as import('@/types').NumberLineData}
+          answered={answered}
+          onSubmit={(answer, isCorrect) => {
+            if (onInteractiveAnswer) onInteractiveAnswer(answer, isCorrect);
+            onAnswer(isCorrect ? question.correctAnswer : ('A' === question.correctAnswer ? 'B' : 'A'), isCorrect);
+          }}
+        />
+      )}
+      {question.interactionType === 'chartTap' && (
+        <ChartTapQuestion
+          key={question.id}
+          data={question.interactionData as import('@/types').ChartTapData}
+          questionId={question.id}
+          answered={answered}
+          onSubmit={(answer, isCorrect) => {
+            if (onInteractiveAnswer) onInteractiveAnswer(answer, isCorrect);
+            onAnswer(isCorrect ? question.correctAnswer : ('A' === question.correctAnswer ? 'B' : 'A'), isCorrect);
+          }}
+        />
+      )}
+    </Suspense>
+  ) : (
+    <div
+      className={`grid ${bigOptions ? 'grid-cols-2 gap-3 tab:gap-4' : compactOptions ? 'gap-3 sm:grid-cols-2' : 'gap-3'} ${
+        stage ? 'pt-1' : ''
+      }`}
+    >
+      {options.map(({ key, text }) => (
+        <button
+          key={key}
+          type="button"
+          disabled={answered || key === markedKey}
+          onClick={() => onAnswer(key, key === question.correctAnswer)}
+          className={cardCls(key)}
+        >
+          {/* Letter badge (a tick on the right answer once answered) */}
+          <span className={badgeCls(key)}>
+            {answered && key === question.correctAnswer ? <Icon name="check" size={20} /> : key}
+          </span>
+
+          {/* Option text — KaTeX if LaTeX markers detected */}
+          <span
+            className={
+              bigOptions
+                ? 'flex-1 min-w-0 text-center pr-9 font-display font-semibold leading-tight text-heading tab:text-display lap:text-stage [overflow-wrap:anywhere]'
+                : `flex-1 min-w-0 text-left font-bold leading-snug [overflow-wrap:anywhere] ${!stage ? 'text-body' : hasLatex(text) ? 'text-question tab:text-heading lap:text-display' : 'text-body tab:text-question'}`
+            }
+          >
+            {hasLatex(text) ? (
+              <KatexRenderer latex={text} displayMode={false} />
+            ) : (
+              text
+            )}
+          </span>
+
+          {optionTag(key)}
+        </button>
+      ))}
+    </div>
+  );
+
+  if (stage) {
+    return (
+      <div className="ui-card ui-card-pop animate-card-pop p-4 tab:p-7 lap:px-10 lap:py-8 grid gap-4 tab:gap-5 lap:gap-6">
+        {meta}
+        <div className="grid gap-3">{questionBody}</div>
+        {figureSlot}
+        {answers}
+        {footerSlot}
+      </div>
+    );
   }
 
   return (
     <div className="space-y-4">
       {/* ── Question card ─────────────────────────────────────────────── */}
       <div className="ui-card ui-card-pop animate-card-pop">
-
-        {/* Topic first, then difficulty; the read-aloud button at the right */}
-        <div className="flex items-center gap-2 mb-3">
-          <div className="flex items-center gap-2 flex-wrap flex-1 min-w-0">
-            {topicLabel && !hideTopicChip && (
-              <span className="ui-chip min-w-0 max-w-full" title={question.subTopic}>
-                <span className="truncate">{topicLabel}</span>
-              </span>
-            )}
-            <span className="ui-chip bg-card flex-shrink-0">
-              <span className="flex items-center gap-0.5" aria-hidden="true">
-                {LEVEL_DOTS.map((n) => (
-                  <span key={n} className={`w-1.5 h-1.5 rounded-full ${n <= level ? 'bg-ink' : 'bg-line'}`} />
-                ))}
-              </span>
-              {question.difficulty}
-            </span>
-          </div>
-          <ReadAloudButton
-            text={questionToSpeech(question)}
-            audioSrc={narrationAudioSrc(question.id, 'question')}
-            label="the question"
-          />
-        </div>
-
-        {/* Question text (17px at the smallest). KaTeX when LaTeX markers are found;
-            otherwise the wording, tidied for display. */}
-        <div className={`font-bold text-ink [overflow-wrap:anywhere] ${textCls}`}>
-          {hasLatex(question.questionText) ? (
-            <KatexRenderer latex={question.questionText} displayMode={false} />
-          ) : (
-            shownText
-          )}
-        </div>
-
-        {/* LaTeX expression below text (if present) */}
-        {question.questionLatex && (
-          <div className="mt-3 overflow-x-auto p-3 bg-soft rounded-note border-l-[6px] border-action">
-            <KatexRenderer latex={question.questionLatex} displayMode className="block" />
-          </div>
-        )}
-
-        {/* Diagram (if this question has an associated figure) */}
-        {/* The older diagram set is used only where the question has no figure of its own. */}
-        {!(question.visual && question.visual.figure) && <QuestionDiagram questionId={question.id} />}
+        {meta}
+        {questionBody}
       </div>
 
       {/* ── Optional slot between the question and the options ───────── */}
       {figureSlot}
 
-      {/* ── Interactive question or MCQ options ──────────────────────── */}
-      {question.interactionType && question.interactionData ? (
-        <Suspense fallback={<div className="h-40 bg-soft rounded-card animate-pulse" aria-hidden="true" />}>
-          {question.interactionType === 'tapToColor' && (
-            <TapToColorQuestion
-              key={question.id}
-              data={question.interactionData as import('@/types').TapToColorData}
-              answered={answered}
-              onSubmit={(answer, isCorrect) => {
-                if (onInteractiveAnswer) onInteractiveAnswer(answer, isCorrect);
-                // Map to MCQ callback for compatibility
-                onAnswer(isCorrect ? question.correctAnswer : ('A' === question.correctAnswer ? 'B' : 'A'), isCorrect);
-              }}
-            />
-          )}
-          {question.interactionType === 'dragToSort' && (
-            <DragToSortQuestion
-              key={question.id}
-              data={question.interactionData as import('@/types').DragToSortData}
-              answered={answered}
-              onSubmit={(answer, isCorrect) => {
-                if (onInteractiveAnswer) onInteractiveAnswer(answer, isCorrect);
-                onAnswer(isCorrect ? question.correctAnswer : ('A' === question.correctAnswer ? 'B' : 'A'), isCorrect);
-              }}
-            />
-          )}
-          {question.interactionType === 'tileBuild' && (
-            <TileBuildQuestion
-              key={question.id}
-              data={question.interactionData as import('@/types').TileBuildData}
-              answered={answered}
-              onSubmit={(answer, isCorrect) => {
-                if (onInteractiveAnswer) onInteractiveAnswer(answer, isCorrect);
-                onAnswer(isCorrect ? question.correctAnswer : ('A' === question.correctAnswer ? 'B' : 'A'), isCorrect);
-              }}
-            />
-          )}
-          {question.interactionType === 'numberLine' && (
-            <NumberLineQuestion
-              key={question.id}
-              data={question.interactionData as import('@/types').NumberLineData}
-              answered={answered}
-              onSubmit={(answer, isCorrect) => {
-                if (onInteractiveAnswer) onInteractiveAnswer(answer, isCorrect);
-                onAnswer(isCorrect ? question.correctAnswer : ('A' === question.correctAnswer ? 'B' : 'A'), isCorrect);
-              }}
-            />
-          )}
-          {question.interactionType === 'chartTap' && (
-            <ChartTapQuestion
-              key={question.id}
-              data={question.interactionData as import('@/types').ChartTapData}
-              questionId={question.id}
-              answered={answered}
-              onSubmit={(answer, isCorrect) => {
-                if (onInteractiveAnswer) onInteractiveAnswer(answer, isCorrect);
-                onAnswer(isCorrect ? question.correctAnswer : ('A' === question.correctAnswer ? 'B' : 'A'), isCorrect);
-              }}
-            />
-          )}
-        </Suspense>
-      ) : (
-      <div className={`grid gap-2.5 ${compactOptions ? 'sm:grid-cols-2' : ''}`}>
-        {options.map(({ key, text }) => (
-          <button
-            key={key}
-            type="button"
-            disabled={answered || key === markedKey}
-            onClick={() => onAnswer(key, key === question.correctAnswer)}
-            className={cardCls(key)}
-          >
-            {/* Letter badge */}
-            <span className={badgeCls(key)}>
-              {answered && key === question.correctAnswer ? '✓' : key}
-            </span>
+      {answers}
 
-            {/* Option text — KaTeX if LaTeX markers detected */}
-            <span className="flex-1 text-left text-body font-bold leading-snug">
-              {hasLatex(text) ? (
-                <KatexRenderer latex={text} displayMode={false} />
-              ) : (
-                text
-              )}
-            </span>
-
-            {/* Wrong-answer indicator */}
-            {answered && key === selected && key !== question.correctAnswer && (
-              <span className="ml-auto text-retry font-bold text-title flex-shrink-0" aria-hidden="true">✗</span>
-            )}
-          </button>
-        ))}
-      </div>
-      )}
+      {footerSlot}
     </div>
   );
 });

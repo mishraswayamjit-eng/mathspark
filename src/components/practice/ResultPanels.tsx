@@ -7,6 +7,8 @@ import HintSystem from '@/components/HintSystem';
 import Sparky from '@/components/Sparky';
 import AiExplainInline from '@/components/AiExplainInline';
 import Button from '@/components/ui/Button';
+import Icon from '@/components/ui/Icon';
+import Stamp from '@/components/ui/Stamp';
 import type { ButtonVariant } from '@/components/ui/Button';
 import type { Question, AnswerKey } from '@/types';
 import type { ButtonRank, ResultView } from './helpLadder';
@@ -16,8 +18,13 @@ import type { ButtonRank, ResultView } from './helpLadder';
 //
 //   RetryNudge    first miss: a kind line, the first hint, "Show me". The
 //                 answer is not shown and the options stay open for one more go.
-//   ResultPanel   the answer, then one main action, the worked steps, and
-//                 everything else under "More help".
+//   ResultPanel   the answer, then the worked steps, and everything else
+//                 under "More help".
+//   ResultActions the moving-on buttons (Next, and the lesson on a phone). The
+//                 screen puts them in its ActionBar, so they stay in reach.
+//
+// Notebook look (practice.html): a right answer sits on the success wash, "not
+// quite" on the soft retry wash with kind words, help on the yellow note.
 
 /** The lesson button's words. One name everywhere on this screen. */
 export const LESSON_LABEL = 'See it move';
@@ -40,8 +47,11 @@ function variantOf(rank: ButtonRank): ButtonVariant {
 /** One hint, as a note. Used before answering and with the second go. */
 export function HintNote({ text }: { text: string }) {
   return (
-    <p role="note" className="bg-hint rounded-control border-2 border-line px-4 py-3 text-label font-semibold text-ink leading-relaxed [overflow-wrap:anywhere]">
-      <span aria-hidden="true">💡 </span>
+    <p
+      role="note"
+      className="ui-hint relative pl-[52px] text-body font-bold leading-relaxed [overflow-wrap:anywhere]"
+    >
+      <Icon name="hint" size={30} tone="hint" className="absolute left-3 top-3 text-hint-ink" />
       <span className="sr-only">Hint: </span>
       <MathText text={text} />
     </p>
@@ -65,12 +75,12 @@ export function RetryNudge({
   onShowMe: () => void;
 }) {
   return (
-    <div className="bg-retry-soft border-2 border-ink rounded-card px-4 py-3 space-y-3 animate-card-pop" role="status">
+    <div className="bg-retry-soft border-2 border-retry/40 rounded-card p-4 tab:p-5 grid gap-3 animate-card-pop" role="status">
       <div className="flex items-center gap-3">
         <div className="flex-shrink-0" aria-hidden="true">
-          <Sparky mood="encouraging" size={44} />
+          <Sparky mood="kind" size={52} />
         </div>
-        <p className="flex-1 min-w-0 font-display text-title text-ink leading-snug">{line}</p>
+        <p className="flex-1 min-w-0 font-display text-title tab:text-heading text-retry leading-snug">{line}</p>
       </div>
 
       {question.hint1 ? <HintNote text={question.hint1} /> : null}
@@ -117,9 +127,9 @@ function CommonMistake({ question, pick, note }: { question: Question; pick: Ans
   }, [question.id, pick]);
 
   return (
-    <div className="bg-white border-l-[6px] border-action rounded-note px-3 py-2">
-      <p className="text-label font-extrabold text-ink mb-1">
-        <span aria-hidden="true">🧠</span> A common mix-up
+    <div className="bg-card border-2 border-line border-l-[6px] border-l-action rounded-tile px-3.5 py-3">
+      <p className="text-label font-extrabold text-ink mb-1 flex items-center gap-2">
+        <Icon name="lightbulb" size={22} tone="action" /> A common mix-up
       </p>
       <p className="text-label text-ink font-semibold leading-snug">{aiNudge ?? note}</p>
     </div>
@@ -140,9 +150,6 @@ export interface ResultPanelProps {
   streak: number;
   /** XP shown on a right first answer. A second go never earns any. */
   xpEarned: number;
-  onNext: () => void;
-  /** Opens the lesson for this question ("See it move"). */
-  onLesson: () => void;
   /** Opens the steps with their pictures, when the question has those (phones). */
   onPictureSteps?: () => void;
   onWatchSolution: () => void;
@@ -155,6 +162,11 @@ export interface ResultPanelProps {
   showCoach: boolean;
 }
 
+/**
+ * The answer and what it means: Sparky and the line, the answer after a miss,
+ * the worked steps, and "More help". The buttons that move on are
+ * `ResultActions`, which the screen places in its ActionBar.
+ */
 export function ResultPanel({
   view,
   question,
@@ -162,8 +174,6 @@ export function ResultPanel({
   praise,
   streak,
   xpEarned,
-  onNext,
-  onLesson,
   onPictureSteps,
   onWatchSolution,
   onTrySimilar,
@@ -192,70 +202,52 @@ export function ResultPanel({
   const hasSteps = Array.isArray(question.stepByStep) && question.stepByStep.length > 0;
   const moreId = `more-help-${question.id}`;
 
-  const nextButton = view.next !== 'none' ? (
-    <Button variant={variantOf(view.next)} full onClick={onNext}>
-      Next <span aria-hidden="true">→</span>
-    </Button>
-  ) : null;
-
-  // Phones and tablets only: on wide screens the side pane beside the question
-  // already carries the lesson as its main button, and one is enough.
-  const lessonButton = view.lesson !== 'none' ? (
-    <div className="lg:hidden">
-      <Button variant={variantOf(view.lesson)} full onClick={onLesson}>
-        <span aria-hidden="true">✨</span> {LESSON_LABEL}
-      </Button>
-    </div>
-  ) : null;
-
   return (
-    <div className="px-4 pt-4 pb-6 space-y-3" role="status">
-      {/* The line, with Sparky */}
+    <div
+      className={`rounded-card border-2 p-4 tab:p-5 grid gap-3 ${
+        good ? 'bg-success-soft border-success/40' : 'bg-retry-soft border-retry/40'
+      }`}
+      role="status"
+    >
+      {/* The line, with Sparky (and the XP a right first answer earned) */}
       <div className="flex items-center gap-3">
         <div className={`flex-shrink-0 ${right ? 'animate-sparky-dance' : ''}`} aria-hidden="true">
-          <Sparky mood={good ? 'celebrating' : 'encouraging'} size={56} />
+          <Sparky mood={good ? 'cheering' : 'kind'} size={56} />
         </div>
         <div className="flex-1 min-w-0">
+          <h3 className={`font-display text-title tab:text-heading leading-tight ${good ? 'text-success' : 'text-retry'}`}>{line}</h3>
           {right && streak >= 3 && (
-            <p className="text-label font-extrabold text-success">
-              <span aria-hidden="true">🔥</span> {streak} in a row!
+            <p className="mt-0.5 text-label font-extrabold text-ink inline-flex items-center gap-1.5">
+              <Icon name="streak" size={20} tone="star" /> {streak} in a row!
             </p>
           )}
-          <h3 className={`font-display text-heading leading-tight ${good ? 'text-success' : 'text-ink'}`}>{line}</h3>
         </div>
         {right && xpEarned > 0 && (
-          <div className="animate-scale-in flex-shrink-0 bg-white border-2 border-line rounded-control px-3 py-1">
-            <span className="text-label font-extrabold text-ink whitespace-nowrap">
-              <span aria-hidden="true">⭐</span> +{xpEarned} XP
-            </span>
+          <div className="animate-scale-in flex-shrink-0">
+            <Stamp tone="star" icon="star" className="text-label">+{xpEarned} XP</Stamp>
           </div>
         )}
       </div>
 
       {/* The answer (after a miss: a right first answer already shows it in the options) */}
       {!right && correctText && (
-        <div className="bg-success-soft text-success rounded-note px-3 py-2 font-extrabold">
-          <p className="text-label">
-            <span aria-hidden="true">✅</span>{' '}
+        <div className="bg-card border-2 border-success rounded-tile px-3.5 py-3 text-success font-extrabold">
+          <p className="text-label inline-flex items-center gap-1.5">
+            <Icon name="check" size={20} tone="none" />
             {question.interactionType ? 'The answer' : `The answer is ${question.correctAnswer}`}
           </p>
-          <p className="text-body leading-snug [overflow-wrap:anywhere]">
+          <p className="text-body tab:text-question leading-snug text-ink [overflow-wrap:anywhere]">
             <MathText text={correctText} />
           </p>
         </div>
       )}
 
-      {/* Right answer: on to the next one first, the lesson beside it */}
-      {right && nextButton}
-      {right && lessonButton}
-
-      {/* After a miss: the lesson is the one main action, then the worked steps */}
-      {!right && lessonButton}
+      {/* After a miss: the worked steps, in the open */}
       {!right && view.steps === 'open' && hasSteps && <StepByStep steps={question.stepByStep} />}
       {!right && view.steps === 'open' && onPictureSteps && (
-        <div className="lg:hidden">
-          <Button variant="secondary" full onClick={onPictureSteps}>
-            <span aria-hidden="true">📖</span> See the steps with pictures
+        <div className="tab:hidden">
+          <Button variant="secondary" full icon="book" onClick={onPictureSteps}>
+            See the steps with pictures
           </Button>
         </div>
       )}
@@ -267,13 +259,13 @@ export function ResultPanel({
           onClick={() => setMoreOpen(!moreOpen)}
           aria-expanded={moreOpen}
           aria-controls={moreId}
-          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-label flex items-center justify-between gap-2 hover:border-ink transition-colors"
+          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-card text-ink font-extrabold text-body flex items-center justify-between gap-2 hover:border-ink transition-colors"
         >
-          <span><span aria-hidden="true">🧰</span> More help</span>
-          <span aria-hidden="true">{moreOpen ? '▲' : '▼'}</span>
+          <span className="inline-flex items-center gap-2"><Icon name="lightbulb" size={22} tone="hint" /> More help</span>
+          <Icon name="chevron-down" size={20} tone="none" className={`transition-transform duration-200 ${moreOpen ? 'rotate-180' : ''}`} />
         </button>
         {moreOpen && (
-          <div id={moreId} className="mt-3 space-y-3 animate-fade-in">
+          <div id={moreId} className="mt-3 grid gap-3 animate-fade-in">
             {mistakeNote && firstPick && (
               <CommonMistake question={question} pick={firstPick} note={mistakeNote} />
             )}
@@ -290,47 +282,73 @@ export function ResultPanel({
               />
             )}
 
-            {/* Room above for the little Sparky that sits on the hint box's top edge. */}
             {!right && question.hint1 && (
-              <div className="pt-4">
-                <HintSystem
-                  hint1={question.hint1}
-                  hint2={question.hint2}
-                  hint3={question.hint3}
-                  level={Math.max(1, hintLevel)}
-                  onLevelUp={onHintLevelUp}
-                  spoken={question.speech ? question.speech.hints : undefined}
-                />
-              </div>
+              <HintSystem
+                hint1={question.hint1}
+                hint2={question.hint2}
+                hint3={question.hint3}
+                level={Math.max(1, hintLevel)}
+                onLevelUp={onHintLevelUp}
+                spoken={question.speech ? question.speech.hints : undefined}
+              />
             )}
 
             {right && view.steps === 'more' && hasSteps && <StepByStep steps={question.stepByStep} />}
             {right && onPictureSteps && (
-              <div className="lg:hidden">
-                <Button variant="secondary" full onClick={onPictureSteps}>
-                  <span aria-hidden="true">📖</span> See the steps with pictures
+              <div className="tab:hidden">
+                <Button variant="secondary" full icon="book" onClick={onPictureSteps}>
+                  See the steps with pictures
                 </Button>
               </div>
             )}
 
             {hasSteps && (
-              <Button variant="secondary" full onClick={onWatchSolution}>
-                <span aria-hidden="true">🎬</span> Watch the solution
+              <Button variant="secondary" full icon="play" onClick={onWatchSolution}>
+                Watch the solution
               </Button>
             )}
             {canTrySimilar && (
-              <Button variant="secondary" full onClick={onTrySimilar}>
-                <span aria-hidden="true">🔄</span> Try one like it
+              <Button variant="secondary" full icon="replay" onClick={onTrySimilar}>
+                Try one like it
               </Button>
             )}
-            <Button variant="secondary" full onClick={onAskSparky}>
-              <span aria-hidden="true">💬</span> Ask Sparky
+            <Button variant="secondary" full icon="chat" onClick={onAskSparky}>
+              Ask Sparky
             </Button>
           </div>
         )}
       </div>
-
-      {!right && nextButton}
     </div>
   );
+}
+
+/**
+ * The buttons that move on from an answered question, for the screen's
+ * ActionBar (fixed at the bottom on a phone, under the stage from `tab`).
+ * After a right answer "Next" comes first; after a miss the lesson is the one
+ * main action when there is one. The lesson button shows on a phone only: from
+ * `tab` the docked working pane carries "Explain it to me", and one is enough.
+ */
+export function ResultActions({
+  view,
+  onNext,
+  onLesson,
+}: {
+  view: ResultView;
+  onNext: () => void;
+  /** Opens the lesson for this question ("See it move"). */
+  onLesson: () => void;
+}) {
+  const right = view.stage === 'right';
+  const next = view.next !== 'none' ? (
+    <Button variant={variantOf(view.next)} className="flex-1 tab:flex-none tab:min-w-[200px]" iconEnd="arrow-right" onClick={onNext}>
+      Next
+    </Button>
+  ) : null;
+  const lesson = view.lesson !== 'none' ? (
+    <Button variant={variantOf(view.lesson)} className="flex-1 tab:hidden" icon="play" onClick={onLesson}>
+      {LESSON_LABEL}
+    </Button>
+  ) : null;
+  return right ? <>{next}{lesson}</> : <>{lesson}{next}</>;
 }

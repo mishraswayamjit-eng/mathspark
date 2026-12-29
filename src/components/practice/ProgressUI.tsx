@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Icon from '@/components/ui/Icon';
 import type { QuestionResult } from './constants';
 
 export const LessonJourney = React.memo(function LessonJourney({
@@ -25,7 +26,7 @@ export const LessonJourney = React.memo(function LessonJourney({
             ? 'bg-success-soft border-success text-success'
             : 'bg-retry-soft border-retry text-retry'
           : isCurrent
-          ? 'bg-white border-ink text-ink shadow-[2px_2px_0_#1d2a4d]'
+          ? 'bg-white border-ink text-ink shadow-hard-xs'
           : 'bg-white border-line text-ink-muted';
 
         const lineCls = i < currentIdx || isDone ? 'bg-action' : 'bg-line';
@@ -47,6 +48,12 @@ export const LessonJourney = React.memo(function LessonJourney({
   );
 });
 
+/**
+ * The session's progress (practice.html "track"): one segment per question.
+ * Questions already answered are inked in indigo, the one on screen is a taller
+ * highlighter segment, the rest are blank. Done is never coloured right or
+ * wrong here: the track only says how far through the lesson the child is.
+ */
 export const LessonProgressBar = React.memo(function LessonProgressBar({
   total,
   currentIdx,
@@ -56,11 +63,9 @@ export const LessonProgressBar = React.memo(function LessonProgressBar({
   total: number;
   currentIdx: number;
   results: QuestionResult[];
-  /** No padding of its own and a slightly thinner bar, to sit inside a strip. */
+  /** No padding of its own, to sit inside a strip. */
   compact?: boolean;
 }) {
-  const pct = total > 0 ? (currentIdx / total) * 100 : 0;
-
   return (
     <div
       className={compact ? 'w-full' : 'px-4 py-3'}
@@ -70,25 +75,16 @@ export const LessonProgressBar = React.memo(function LessonProgressBar({
       aria-valuemax={total}
       aria-valuenow={Math.min(total, currentIdx)}
     >
-      <div className={`relative ${compact ? 'h-3' : 'h-3.5'} ui-meter`}>
-        {/* Fill */}
-        <div
-          className="absolute inset-y-0 left-0 bg-action rounded-full transition-[width] duration-700"
-          style={{ width: `${pct}%` }}
-        />
-        {/* Section dots */}
-        {Array.from({ length: total - 1 }, (_, i) => {
-          const dotPct = ((i + 1) / total) * 100;
-          const isDone = results[i] !== undefined;
-          return (
-            <div
-              key={i}
-              className={`absolute top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full ${
-                isDone ? 'bg-white/70' : 'bg-line'
-              }`}
-              style={{ left: `${dotPct}%`, marginLeft: '-3px' }}
-            />
-          );
+      <div className="grid items-center gap-1" style={{ gridTemplateColumns: `repeat(${Math.max(1, total)}, minmax(0, 1fr))` }}>
+        {Array.from({ length: total }, (_, i) => {
+          const done = i < currentIdx || results[i] !== undefined;
+          const current = i === currentIdx && !done;
+          const cls = current
+            ? 'h-[18px] border-[2.5px] border-ink bg-hl'
+            : done
+              ? 'h-3 border-2 border-ink bg-action'
+              : 'h-3 border-2 border-line bg-card';
+          return <span key={i} aria-hidden="true" className={`block rounded-full transition-colors duration-300 ${cls}`} />;
         })}
       </div>
     </div>
@@ -98,8 +94,8 @@ export const LessonProgressBar = React.memo(function LessonProgressBar({
 export function XpFloat({ amount }: { amount: number }) {
   return (
     <div className="fixed top-1/2 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 -translate-y-1/2 z-[70] pointer-events-none">
-      <span className="animate-xp-float font-display text-heading text-ink bg-star border-2 border-ink rounded-full px-4 py-1 whitespace-nowrap">
-        +{amount} XP ⭐
+      <span className="animate-xp-float inline-flex items-center gap-1.5 font-display text-heading text-ink bg-star border-2 border-ink shadow-hard-sm rounded-full px-4 py-1 whitespace-nowrap">
+        +{amount} XP <Icon name="star" size={26} tone="none" />
       </span>
     </div>
   );

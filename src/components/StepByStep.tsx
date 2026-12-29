@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import KatexRenderer from './KatexRenderer';
 import Button from '@/components/ui/Button';
+import Highlight from '@/components/ui/Highlight';
+import Icon from '@/components/ui/Icon';
 import type { StepItem } from '@/types';
 
 interface StepByStepProps {
@@ -13,65 +15,67 @@ interface StepByStepProps {
   onPracticeSimilar?: () => void;
 }
 
+// The worked solution, shown only after the question is answered
+// (practice.html "Answered right"): a header that opens it, then each step on
+// its own row, "Step 1", "Step 2" …, with the maths of that step under the
+// words. The maths is what changed at that step, so it sits on the mint
+// highlighter ("what changed"), never in topic colour.
 export default function StepByStep({ steps, onGotIt, onPracticeSimilar }: StepByStepProps) {
   const [open, setOpen] = useState(false);
 
   if (!steps || steps.length === 0) return null;
 
   return (
-    <div className="rounded-card border-2 border-ink overflow-hidden bg-card">
+    <div className="rounded-card border-2 border-ink bg-card overflow-hidden">
       {/* Toggle button */}
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="w-full min-h-[48px] flex items-center justify-between px-4 py-2 bg-ink text-white font-display text-title"
+        className="w-full min-h-[52px] flex items-center justify-between gap-3 px-4 py-2 bg-card text-ink font-display text-title hover:bg-soft transition-colors"
       >
-        <span><span aria-hidden="true">📖</span> Solved solution</span>
-        <span
-          className={`text-label transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
-          aria-hidden="true"
-        >
-          ▼
+        <span className="inline-flex items-center gap-2">
+          <Icon name="book" size={24} tone="action" />
+          Solved solution
         </span>
+        <Icon
+          name="chevron-down"
+          size={22}
+          tone="none"
+          className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
+        />
       </button>
 
       {open && (
-        <div className="bg-card">
+        <ol className="list-none m-0 grid gap-2.5 border-t-2 border-line bg-soft p-3">
           {steps.map((step, i) => (
-            <div
+            <li
               key={step.step ?? i}
-              className={`px-4 py-3 flex gap-3 opacity-0 animate-fade-in ${
-                i < steps.length - 1 ? 'border-b-2 border-soft' : ''
-              }`}
+              className="grid gap-2 rounded-tile border-2 border-line bg-card px-3.5 py-3 opacity-0 animate-fade-in"
               style={{ animationDelay: `${i * 120}ms`, animationFillMode: 'forwards' }}
             >
-              {/* Step number circle */}
-              <div className="w-7 h-7 rounded-full bg-soft text-ink flex items-center justify-center text-caption font-extrabold flex-shrink-0 mt-0.5">
-                {step.step ?? i + 1}
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <p className="text-ink text-label leading-relaxed font-semibold [overflow-wrap:anywhere]">{step.text}</p>
-                {/* LaTeX expression for this step (highlighted green — shows what changed) */}
-                {step.latex && (
-                  <div className="mt-2 p-3 bg-success-soft border-l-[6px] border-success rounded-note overflow-x-auto">
-                    <KatexRenderer latex={step.latex} displayMode />
-                  </div>
-                )}
-              </div>
-            </div>
+              <p className="text-caption font-extrabold text-ink-muted">Step {step.step ?? i + 1}</p>
+              <p className="text-ink text-body leading-relaxed font-semibold [overflow-wrap:anywhere]">{step.text}</p>
+              {/* The maths of this step: what changed, on the mint highlighter. */}
+              {step.latex && (
+                <div className="max-w-full overflow-x-auto px-2 py-1">
+                  <Highlight tone="mint" className="inline-block text-ink">
+                    <KatexRenderer latex={step.latex} displayMode className="inline-block" />
+                  </Highlight>
+                </div>
+              )}
+            </li>
           ))}
 
           {/* Action buttons */}
           {(onGotIt || onPracticeSimilar) && (
-            <div
-              className="px-4 py-4 bg-soft border-t-2 border-line space-y-2 opacity-0 animate-fade-in"
+            <li
+              className="grid gap-2 pt-1 opacity-0 animate-fade-in"
               style={{ animationDelay: `${steps.length * 120}ms`, animationFillMode: 'forwards' }}
             >
               {onPracticeSimilar && (
-                <Button variant="secondary" full onClick={onPracticeSimilar}>
-                  <span aria-hidden="true">🔁</span> Practise a similar question
+                <Button variant="secondary" full icon="replay" onClick={onPracticeSimilar}>
+                  Practise a similar question
                 </Button>
               )}
               {onGotIt && (
@@ -79,9 +83,9 @@ export default function StepByStep({ steps, onGotIt, onPracticeSimilar }: StepBy
                   Got it! Next Question →
                 </Button>
               )}
-            </div>
+            </li>
           )}
-        </div>
+        </ol>
       )}
     </div>
   );

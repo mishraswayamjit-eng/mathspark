@@ -8,9 +8,13 @@ import { resolveStudentId } from '@/components/shell/restoreStudentId';
 import PageHeader from '@/components/ui/PageHeader';
 import ListRow from '@/components/ui/ListRow';
 import SectionTitle from '@/components/ui/SectionTitle';
+import Panes from '@/components/ui/Panes';
+import { WidePage } from '@/components/ui/PageColumn';
+import type { IconName } from '@/components/ui/Icon';
 
 // The Practise tab: three clear choices (Smart Practice, By topic, Tests), then
-// one quieter group for the rest.
+// one quieter group for the rest. Notebook look: one column on a phone; from
+// `tab` the choices and "More" sit side by side.
 
 /** The part of the /api/dashboard response this page reads. */
 interface DashboardSlice {
@@ -25,13 +29,15 @@ interface DashboardSlice {
 interface SmartPick {
   href: string;
   label: string | null;
+  /** The topic picked, when the dashboard named one: its sticker starts the row. */
+  topicId: string | null;
 }
 
-const MORE = [
-  { href: '/practice/daily',       emoji: '📅', title: 'Daily challenge', sub: 'A few questions, new every day' },
-  { href: '/flashcards',           emoji: '🃏', title: 'Flashcards',      sub: 'Quick cards to remember' },
-  { href: '/practice/skill-drill', emoji: '🎯', title: 'Skill drills',    sub: 'One skill at a time' },
-  { href: '/practice/exam-tips',   emoji: '🧠', title: 'Exam tips',       sub: 'Tricks and traps' },
+const MORE: Array<{ href: string; icon: IconName; title: string; sub: string }> = [
+  { href: '/practice/daily',       icon: 'calendar',  title: 'Daily challenge', sub: 'A few questions, new every day' },
+  { href: '/flashcards',           icon: 'cards',     title: 'Flashcards',      sub: 'Quick cards to remember' },
+  { href: '/practice/skill-drill', icon: 'target',    title: 'Skill drills',    sub: 'One skill at a time' },
+  { href: '/practice/exam-tips',   icon: 'lightbulb', title: 'Exam tips',       sub: 'Tricks and traps' },
 ];
 
 export default function PracticeHubPage() {
@@ -55,7 +61,11 @@ export default function PracticeHubPage() {
           const href = data.weakestTopicHref
             || (data.weakestTopicId ? `/practice/${data.weakestTopicId}` : null);
           if (href) {
-            setSmart({ href, label: data.weakestTopicLabel || data.weakestTopicName || null });
+            setSmart({
+              href,
+              label: data.weakestTopicLabel || data.weakestTopicName || null,
+              topicId: data.weakestTopicId || null,
+            });
           }
         })
         // If this does not load, Smart Practice simply offers "pick a topic".
@@ -76,40 +86,47 @@ export default function PracticeHubPage() {
       : 'Pick a topic to begin';
 
   return (
-    <div className="min-h-screen bg-paper pb-24">
+    <WidePage className="min-h-screen pb-24 tab:pb-12">
       <PageHeader title="Practise" subtitle="Pick how you want to practise" avatar />
 
-      <div className="max-w-lg mx-auto px-4 pt-5 space-y-6">
-        <ul className="space-y-3" data-testid="practice-choices">
-          <li>
-            <ListRow
-              href={smartHref}
-              emoji="⚡"
-              tileClass="bg-star"
-              title="Smart Practice"
-              sub={<span className="block truncate">{smartSub}</span>}
-              pop
-            />
-          </li>
-          <li>
-            <ListRow href="/chapters" emoji="📚" title="By topic" sub="Choose the topic yourself" />
-          </li>
-          <li>
-            <ListRow href="/test" emoji="📝" title="Tests" sub="Quick test, full mock and past papers" />
-          </li>
-        </ul>
-
-        <section>
-          <SectionTitle>More</SectionTitle>
-          <ul className="space-y-3 mt-3" data-testid="practice-more">
-            {MORE.map((c) => (
-              <li key={c.href}>
-                <ListRow href={c.href} emoji={c.emoji} title={c.title} sub={c.sub} />
+      <Panes
+        className="px-4 pt-5 tab:px-0 tab:pt-2"
+        lap="minmax(0,1.2fr) minmax(0,1fr)"
+        main={
+          <section aria-label="Ways to practise">
+            <ul className="space-y-3" data-testid="practice-choices">
+              <li>
+                {/* The topic picked for the child carries its sticker; with no pick yet, a sparkle. */}
+                <ListRow
+                  href={smartHref}
+                  {...(smart && smart.topicId ? { topic: smart.topicId } : { icon: 'sparkle' as const, tileClass: 'bg-star' })}
+                  title="Smart Practice"
+                  sub={<span className="block truncate">{smartSub}</span>}
+                  pop
+                />
               </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-    </div>
+              <li>
+                <ListRow href="/chapters" icon="book" title="By topic" sub="Choose the topic yourself" />
+              </li>
+              <li>
+                <ListRow href="/test" icon="paper" title="Tests" sub="Quick test, full mock and past papers" />
+              </li>
+            </ul>
+          </section>
+        }
+        side={
+          <section>
+            <SectionTitle>More</SectionTitle>
+            <ul className="space-y-3 mt-3" data-testid="practice-more">
+              {MORE.map((c) => (
+                <li key={c.href}>
+                  <ListRow href={c.href} icon={c.icon} title={c.title} sub={c.sub} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        }
+      />
+    </WidePage>
   );
 }
