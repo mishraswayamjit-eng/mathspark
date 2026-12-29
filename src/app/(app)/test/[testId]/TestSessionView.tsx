@@ -520,6 +520,7 @@ export default function TestSessionView(props: TestSessionViewProps) {
         title={testTitle(type)}
         onBack={props.onExit}
         backLabel="Exit test"
+        column="max-w-[1320px]"
         right={
           <div className="flex items-center gap-3 shrink-0">
             {/* A count of answers given, not a score */}
@@ -563,7 +564,7 @@ export default function TestSessionView(props: TestSessionViewProps) {
           </div>
         )}
 
-        <Stage className={`${PRACTICE_STAGE_CLS} min-[1180px]:grid-rows-[auto_1fr]`} stage={stage} footer={footer} side={side} />
+        <Stage className={PRACTICE_STAGE_CLS} stage={stage} footer={footer} side={side} />
       </div>
 
       {showNavigator && (

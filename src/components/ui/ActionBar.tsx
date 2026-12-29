@@ -6,8 +6,8 @@ import type { ReactNode } from 'react';
 //     ink top edge. It sits on top of the bottom tabs when they show and on the
 //     screen's bottom edge when they are hidden (focus mode), clear of the
 //     iPhone home indicator either way: it reads the shell's --shell-bottom
-//     (see src/components/shell/AppShell.tsx). A spacer keeps the end of the page
-//     from hiding behind it.
+//     (see src/components/shell/AppShell.tsx). A spacer as tall as the bar plus
+//     the tabs under it keeps the end of the page from hiding behind them.
 //   Tablet and laptop (from `tab`): inline, where it is placed (under the stage).
 //
 // The children are the buttons, in reading order; on a phone they share one row
@@ -29,7 +29,7 @@ export interface ActionBarProps {
 export default function ActionBar({ children, className = '', ...rest }: ActionBarProps) {
   return (
     <>
-      <div aria-hidden="true" className="h-24 tab:hidden" />
+      <div aria-hidden="true" className="h-[calc(6rem_+_var(--shell-bottom,0px))] tab:hidden" />
       <div
         role="group"
         aria-label={rest['aria-label']}

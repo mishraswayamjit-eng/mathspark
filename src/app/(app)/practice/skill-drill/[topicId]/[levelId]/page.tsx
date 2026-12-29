@@ -668,7 +668,7 @@ export default function SkillDrillSessionPage() {
           />
 
           <Stage
-            className={`${PRACTICE_STAGE_CLS} min-[1180px]:grid-rows-[auto_1fr]`}
+            className={PRACTICE_STAGE_CLS}
             stage={
               <QuestionCard
                 stage

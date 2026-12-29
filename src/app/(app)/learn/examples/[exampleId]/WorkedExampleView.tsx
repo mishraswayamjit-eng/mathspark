@@ -150,7 +150,7 @@ export default function WorkedExampleView({ example, start = 'start' }: { exampl
   );
 
   return (
-    <div className="px-3 pt-5 tab:px-0 tab:pt-1 [&_[data-stage=footer]]:order-last tab:[&_[data-stage=footer]]:order-none">
+    <div className="px-3 pt-5 tab:px-0 tab:pt-1">
       <Stage
         stage={
           <div className="space-y-4">

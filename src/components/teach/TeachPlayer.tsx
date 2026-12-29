@@ -544,7 +544,7 @@ export default function TeachPlayer({
     ) : null;
 
   return (
-    <section className={`[&_[data-stage=footer]]:order-last tab:[&_[data-stage=footer]]:order-none ${className ?? ''}`} aria-label="Explain it to me">
+    <section className={className} aria-label="Explain it to me">
       <Stage
         sideWidth="narrow"
         stage={stageCard(
