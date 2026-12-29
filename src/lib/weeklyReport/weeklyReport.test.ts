@@ -13,29 +13,32 @@ const NOW = new Date('2026-12-27T12:30:00Z');
 const daysAgo = (n: number) => new Date(NOW.getTime() - n * DAY);
 
 describe('who gets the weekly email', () => {
-  const base = { weeklyReportOptOut: false, parentEmail: 'typed@example.com', parent: null };
+  const ok = { email: 'Account@Example.com', deletedAt: null, emailVerifiedAt: NOW };
+  const base = { weeklyReportOptOut: false, parent: ok };
 
-  it('goes to the linked parent account, not the typed address', () => {
-    expect(reportRecipient({ ...base, parent: { email: 'Account@Example.com', deletedAt: null } })).toBe('account@example.com');
+  it('goes to the linked parent account whose email was confirmed', () => {
+    expect(reportRecipient(base)).toBe('account@example.com');
   });
 
-  it('falls back to the typed parent email when there is no parent account', () => {
-    expect(reportRecipient(base)).toBe('typed@example.com');
+  it('sends nothing when there is no parent account (the typed address is never used)', () => {
+    expect(reportRecipient({ ...base, parent: null })).toBeNull();
+  });
+
+  it('sends nothing when the parent account has not confirmed its email', () => {
+    expect(reportRecipient({ ...base, parent: { ...ok, emailVerifiedAt: null } })).toBeNull();
   });
 
   it('sends nothing to a parent who unsubscribed', () => {
     expect(reportRecipient({ ...base, weeklyReportOptOut: true })).toBeNull();
-    expect(reportRecipient({ ...base, weeklyReportOptOut: true, parent: { email: 'a@b.in', deletedAt: null } })).toBeNull();
   });
 
-  it('sends nothing when the linked account was closed, even with a typed address', () => {
-    expect(reportRecipient({ ...base, parent: { email: 'a@b.in', deletedAt: NOW } })).toBeNull();
+  it('sends nothing when the linked account was closed', () => {
+    expect(reportRecipient({ ...base, parent: { ...ok, deletedAt: NOW } })).toBeNull();
   });
 
   it('sends nothing without a usable address', () => {
-    expect(reportRecipient({ ...base, parentEmail: null })).toBeNull();
-    expect(reportRecipient({ ...base, parentEmail: 'not-an-email' })).toBeNull();
-    expect(reportRecipient({ ...base, parentEmail: '  ' })).toBeNull();
+    expect(reportRecipient({ ...base, parent: { ...ok, email: 'not-an-email' } })).toBeNull();
+    expect(reportRecipient({ ...base, parent: { ...ok, email: '  ' } })).toBeNull();
   });
 });
 

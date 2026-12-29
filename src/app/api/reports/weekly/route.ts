@@ -98,7 +98,7 @@ export async function GET(req: Request) {
         weeklyReportOptOut: false,
         AND: [
           { OR: [{ lastReportSentAt: null }, { lastReportSentAt: { lt: cutoff } }] },
-          { OR: [{ parentId: { not: null } }, { parentEmail: { not: null } }] },
+          { parent: { is: { deletedAt: null, emailVerifiedAt: { not: null } } } },
         ],
         attempts: { some: { createdAt: { gte: twoWeeksAgo } } },
         ...(cursor ? { id: { gt: cursor } } : {}),
@@ -108,9 +108,9 @@ export async function GET(req: Request) {
         orderBy: { id: 'asc' },
         take: BATCH,
         select: {
-          id: true, name: true, grade: true, parentEmail: true, parentId: true,
+          id: true, name: true, grade: true, parentId: true,
           lastReportSentAt: true, weeklyReportOptOut: true,
-          parent: { select: { email: true, deletedAt: true } },
+          parent: { select: { email: true, deletedAt: true, emailVerifiedAt: true } },
         },
       });
       if (students.length === 0) break;

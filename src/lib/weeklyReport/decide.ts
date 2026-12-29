@@ -29,26 +29,22 @@ function cleanEmail(raw: string | null | undefined): string | null {
 
 export interface RecipientInput {
   weeklyReportOptOut: boolean;
-  /** Student.parentEmail: typed at sign-up, not verified. */
-  parentEmail: string | null;
   /** The linked parent account, if the child has one. */
-  parent: { email: string; deletedAt: Date | null } | null;
+  parent: { email: string; deletedAt: Date | null; emailVerifiedAt: Date | null } | null;
 }
 
 /**
  * The address the weekly email goes to, or null for "send nothing".
+ * Only a linked parent account whose email was confirmed through the parent
+ * link gets the email. The address typed at sign-up (Student.parentEmail) is
+ * never used: nobody has shown they can read it.
  *   - Unsubscribed: nothing.
- *   - Linked to a parent account: that account's email, and only that. If the
- *     account was closed, nothing (never fall back to the typed address).
- *   - Otherwise the parent email typed at sign-up.
+ *   - No linked parent account, a closed one, or an unconfirmed one: nothing.
  */
 export function reportRecipient(input: RecipientInput): string | null {
   if (input.weeklyReportOptOut) return null;
-  if (input.parent) {
-    if (input.parent.deletedAt) return null;
-    return cleanEmail(input.parent.email);
-  }
-  return cleanEmail(input.parentEmail);
+  if (!input.parent || input.parent.deletedAt || !input.parent.emailVerifiedAt) return null;
+  return cleanEmail(input.parent.email);
 }
 
 // ── Once a week ─────────────────────────────────────────────────────────────
