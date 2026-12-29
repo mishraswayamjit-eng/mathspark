@@ -72,10 +72,11 @@ const notePx = (px: number, stage = false) => Math.max(stage ? STAGE_MIN_PX : NO
 const WRAP_BELOW_STAGE_PX = 30;
 const READ_STAGE_PX = 32;
 
-/** The three rungs of the order of jobs, as the board's inks colour them. */
-type Rung = 'brackets' | 'muldiv' | 'addsub';
+/** The rungs of the order of jobs, as the board's inks colour them ("Squares" only when a line has one). */
+type Rung = 'brackets' | 'powers' | 'muldiv' | 'addsub';
 const RUNGS: { rung: Rung; label: string; ink: Ink }[] = [
   { rung: 'brackets', label: 'Brackets', ink: 'b' },
+  { rung: 'powers', label: 'Squares', ink: 'a' },
   { rung: 'muldiv', label: '× and ÷', ink: 'a' },
   { rung: 'addsub', label: '+ and −', ink: 'op' },
 ];
@@ -92,6 +93,7 @@ function jobOf(scene: ExprScene, line: number): Rung | null {
     for (const id of f.lift ?? []) {
       const i = above.tokens.findIndex((t) => t.id === id);
       const t = above.tokens[i];
+      if (t?.kind === 'sq') return 'powers';
       if (!t || t.kind !== 'op') continue;
       let depth = 0;
       for (let k = 0; k < i; k++) {
@@ -142,6 +144,7 @@ function face(t: ExprToken): ReactNode {
     case 'op': return <span className="mx-[0.22em]">{t.op}</span>;
     case 'open': return <span data-glyph="">{t.glyph}</span>;
     case 'close': return <span data-glyph="">{t.glyph}</span>;
+    case 'sq': return <span className="relative -top-[0.55em] pl-[0.04em] text-[0.72em] leading-none">2</span>;
   }
 }
 
@@ -174,7 +177,8 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
   const firstCheck = kinds.indexOf('check');
   /** The order of jobs is worth showing when some job is in a bracket or is × or ÷ (stage only). */
   const jobs = useMemo(() => scene.lines.map((_, l) => jobOf(scene, l)), [scene]);
-  const ladder = jobs.some((j) => j === 'brackets' || j === 'muldiv');
+  const ladder = jobs.some((j) => j === 'brackets' || j === 'muldiv' || j === 'powers');
+  const rungs = useMemo(() => RUNGS.filter((r) => r.rung !== 'powers' || jobs.includes('powers')), [jobs]);
 
   // ── Fit the widest line to the screen, once and on resize ─────────────────
   useLayoutEffect(() => {
@@ -382,7 +386,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
         if (t.kind !== 'op' || (t.op !== '×' && t.op !== '÷')) return;
         const a = toks[i - 1];
         const b = toks[i + 1];
-        if (!a || !b || a.kind !== 'num' || b.kind !== 'num') return;
+        if (!a || !b || a.kind !== 'num' || b.kind !== 'num' || toks[i + 2]?.kind === 'sq') return;
         const ea = tokenEl(line, a.id);
         const eb = tokenEl(line, b.id);
         if (!ea || !eb || ea.style.visibility === 'hidden') return;
@@ -781,7 +785,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
               >
                 <p className={`font-display text-title text-topic-algebra-deep ${band ? '' : 'mb-2'}`}>Which part first?</p>
                 <ol className={band ? 'flex flex-wrap items-center justify-center gap-1' : 'space-y-2'}>
-                  {RUNGS.map((r, i) => {
+                  {rungs.map((r, i) => {
                     const on = jobNow === r.rung;
                     return (
                       <li
