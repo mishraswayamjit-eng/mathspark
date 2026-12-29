@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import KatexRenderer from '@/components/KatexRenderer';
 import QuestionDiagram from '@/components/diagrams/QuestionDiagram';
 import FigureView from '@/components/figures/FigureView';
@@ -10,6 +11,7 @@ import Stage from '@/components/ui/Stage';
 import ActionBar from '@/components/ui/ActionBar';
 import { WidePage } from '@/components/ui/PageColumn';
 import { cardClass } from '@/components/ui/Card';
+import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import { PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
 import { tidyQuestionText, questionTextSize, type QuestionTextSize } from '@/lib/questionDisplay';
 import type { MockTestResponse, AnswerKey } from '@/types';
@@ -158,14 +160,18 @@ function NavigatorDialog({
   onJump: (n: number) => void;
   onClose: () => void;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useDialogFocus(ref, onClose);
   return (
-    // Tapping outside the sheet closes it; so do the close button and the Escape key (see the page).
+    // Tapping outside the sheet closes it; so do the close button and the Escape key.
     <div className="fixed inset-0 z-[80] bg-ink/60 flex items-end tab:items-center tab:justify-center tab:p-6" onClick={onClose}>
       <div
+        ref={ref}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="navigator-title"
-        className="w-full max-w-[560px] mx-auto bg-card rounded-t-card tab:rounded-card border-2 border-ink p-4 pb-8 tab:p-5 max-h-[70vh] overflow-y-auto grid gap-4"
+        className="w-full max-w-[560px] mx-auto bg-card rounded-t-card tab:rounded-card border-2 border-ink p-4 pb-8 tab:p-5 max-h-[70vh] overflow-y-auto grid gap-4 focus:outline-none animate-slide-up tab:animate-card-pop"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3">
@@ -198,14 +204,18 @@ function SubmitDialog({
   const answered = responses.filter((r) => r.selectedAnswer).length;
   const flagged = responses.filter((r) => r.flagged).length;
   const unanswered = responses.length - answered;
+  const ref = useRef<HTMLDivElement>(null);
+  useDialogFocus(ref, onCancel);
 
   return (
     <div className="fixed inset-0 z-[90] bg-ink/60 flex items-center justify-center px-4">
       <div
+        ref={ref}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="submit-title"
-        className={cardClass({ pad: 'lg', pop: true, className: 'w-full max-w-sm space-y-4' })}
+        className={cardClass({ pad: 'lg', pop: true, className: 'w-full max-w-sm space-y-4 focus:outline-none animate-card-pop' })}
       >
         <h3 id="submit-title" className="font-display text-heading text-ink text-center">Ready to submit?</h3>
         <p className="text-label text-ink-muted text-center -mt-2">Your answers will be graded after submission.</p>
@@ -258,13 +268,20 @@ function QuitDialog({
   onLeave: () => void;
   onEnd: () => void;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Escape is "Keep going", except while the test is being ended.
+  useDialogFocus(ref, () => {
+    if (!ending) onKeepGoing();
+  });
   return (
     <div className="fixed inset-0 z-[90] bg-ink/60 flex items-center justify-center px-4">
       <div
+        ref={ref}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="quit-title"
-        className={cardClass({ pad: 'lg', pop: true, className: 'w-full max-w-sm space-y-4' })}
+        className={cardClass({ pad: 'lg', pop: true, className: 'w-full max-w-sm space-y-4 focus:outline-none animate-card-pop' })}
       >
         <h3 id="quit-title" className="font-display text-heading text-ink text-center">Leave the test?</h3>
         <p className="text-ink-muted text-label text-center">

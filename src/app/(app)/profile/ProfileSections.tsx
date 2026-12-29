@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import PageHeader from '@/components/ui/PageHeader';
 import { WidePage } from '@/components/ui/PageColumn';
 import Panes from '@/components/ui/Panes';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
+import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import ListRow from '@/components/ui/ListRow';
 import SectionTitle from '@/components/ui/SectionTitle';
 import Icon, { type IconName, type IconTone } from '@/components/ui/Icon';
@@ -484,14 +485,18 @@ export function ParentsSection({
 // ── Overlays ──────────────────────────────────────────────────────────────────
 
 /** The short saved / not saved message, centred on the content (beside the rail or sidebar). */
+// The live region is always there (empty when there is no message), so screen
+// readers announce each new message.
 export function ProfileToast({ toast }: { toast: { msg: string; ok: boolean } | null }) {
-  if (!toast) return null;
   return (
-    <div
-      role="status"
-      className={`fixed top-4 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-[80] max-w-[calc(100vw_-_32px)] px-5 py-3 rounded-full border-2 border-ink shadow-hard-sm font-extrabold text-label text-white animate-pop-in pointer-events-none ${toast.ok ? 'bg-success' : 'bg-retry'}`}
-    >
-      {toast.msg}
+    <div role="status" aria-live="polite">
+      {toast ? (
+        <div
+          className={`fixed top-4 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-[80] max-w-[calc(100vw_-_32px)] px-5 py-3 rounded-full border-2 border-ink shadow-hard-sm font-extrabold text-label text-white animate-slide-down pointer-events-none ${toast.ok ? 'bg-success' : 'bg-retry'}`}
+        >
+          {toast.msg}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -506,13 +511,17 @@ export function NameDialog({
   onSave: () => void;
   onCancel: () => void;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useDialogFocus(ref, onCancel);
   return (
     <div className="fixed inset-0 bg-ink/60 z-[70] flex items-center justify-center p-4">
       <div
+        ref={ref}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="profile-name-title"
-        className="bg-card rounded-card border-2 border-ink p-6 w-full max-w-sm shadow-hard-lg animate-pop-in space-y-4"
+        className="bg-card rounded-card border-2 border-ink p-6 w-full max-w-sm shadow-hard-lg animate-pop-in space-y-4 focus:outline-none"
       >
         <h2 id="profile-name-title" className="font-display text-title text-ink">Change your name</h2>
         <div>

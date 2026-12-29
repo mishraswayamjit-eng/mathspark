@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useState, type ReactNode, type Ref } from 'react';
+import React, { useCallback, useRef, useState, type ReactNode, type Ref } from 'react';
 import Confetti from '@/components/Confetti';
 import Sparky from '@/components/Sparky';
 import PageHeader from '@/components/ui/PageHeader';
@@ -8,6 +8,7 @@ import { WidePage } from '@/components/ui/PageColumn';
 import Panes from '@/components/ui/Panes';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
+import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import IconButton from '@/components/ui/IconButton';
 import SectionTitle from '@/components/ui/SectionTitle';
 import EmptyState from '@/components/ui/EmptyState';
@@ -385,10 +386,14 @@ export function PromotionOverlay({
 }) {
   const [showConfetti, setShowConfetti] = useState(true);
   const toTier = Number(Object.keys(TIER_NAMES).find((k) => TIER_NAMES[Number(k)] === to) ?? 0);
+  const ref = useRef<HTMLDivElement>(null);
+  useDialogFocus(ref, onDismiss);
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/70 px-6"
+      ref={ref}
+      tabIndex={-1}
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/70 px-6 focus:outline-none"
       role="dialog"
       aria-modal="true"
       aria-labelledby="promotion-title"
