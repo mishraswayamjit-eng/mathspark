@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import PageHeader from '@/components/ui/PageHeader';
-import Card from '@/components/ui/Card';
 import EmptyState from '@/components/ui/EmptyState';
 import LoadingState from '@/components/ui/LoadingState';
-import { SparkyIntro, FilterChip, FilterRow, Note, OpenChevron } from '@/components/lesson/learnParts';
-import Sparky from '@/components/Sparky';
+import { CardGrid, ExpandCard, FilterChip, FilterRow, InfoBox, LearnSubPage, SparkyIntro, TryNext } from '@/components/lesson/learnParts';
+import { subjectLook } from '@/components/lesson/learnLooks';
+import Highlight from '@/components/ui/Highlight';
+import Note from '@/components/ui/Note';
+import TopicSticker from '@/components/ui/TopicSticker';
+import Icon, { type IconName } from '@/components/ui/Icon';
 import { logError } from '@/lib/logger';
 import { logContentView } from '@/lib/contentView';
 import { useStudentGrade } from '@/components/lesson/useStudentGrade';
@@ -29,22 +31,22 @@ interface Story {
 
 // ── Category metadata ─────────────────────────────────────────────────────────
 
-const CATEGORY_META: Record<string, { emoji: string; label: string }> = {
-  sports:     { emoji: '🏏', label: 'Sports' },
-  space:      { emoji: '🚀', label: 'Space' },
-  nature:     { emoji: '🌿', label: 'Nature' },
-  food:       { emoji: '🍕', label: 'Food' },
-  money:      { emoji: '💰', label: 'Money' },
-  games:      { emoji: '🎮', label: 'Games' },
-  geography:  { emoji: '🌍', label: 'Geography' },
-  technology: { emoji: '💻', label: 'Technology' },
-  history:    { emoji: '📜', label: 'History' },
-  culture:    { emoji: '🎭', label: 'Culture' },
-  education:  { emoji: '📚', label: 'Education' },
+const CATEGORY_META: Record<string, { icon: IconName; label: string }> = {
+  sports:     { icon: 'trophy', label: 'Sports' },
+  space:      { icon: 'rocket', label: 'Space' },
+  nature:     { icon: 'sparkle', label: 'Nature' },
+  food:       { icon: 'fractions', label: 'Food' },
+  money:      { icon: 'percentage', label: 'Money' },
+  games:      { icon: 'puzzle', label: 'Games' },
+  geography:  { icon: 'measure', label: 'Geography' },
+  technology: { icon: 'settings', label: 'Technology' },
+  history:    { icon: 'book', label: 'History' },
+  culture:    { icon: 'star', label: 'Culture' },
+  education:  { icon: 'learn', label: 'Education' },
 };
 
-function getCatMeta(cat: string) {
-  return CATEGORY_META[cat] ?? { emoji: '📘', label: cat };
+function getCatMeta(cat: string): { icon: IconName; label: string } {
+  return CATEGORY_META[cat] ?? { icon: 'book', label: cat };
 }
 
 // ── Fun factor stars ──────────────────────────────────────────────────────────
@@ -53,7 +55,7 @@ function FunStars({ level }: { level: number }) {
   return (
     <span className="inline-flex gap-0.5" role="img" aria-label={`Fun: ${level} out of 5`}>
       {[1, 2, 3, 4, 5].map((i) => (
-        <span key={i} aria-hidden="true" className={`text-caption ${i <= level ? 'text-star' : 'text-line'}`}>★</span>
+        <span key={i} aria-hidden="true" className={`text-label leading-none ${i <= level ? 'text-star' : 'text-ink-muted/40'}`}>★</span>
       ))}
     </span>
   );
@@ -107,153 +109,140 @@ export default function MathStoriesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-paper pb-24">
-      <PageHeader
-        title="Maths stories"
-        subtitle={<>{stories.length} stories &middot; Maths in the real world!</>}
-        backHref="/learn"
-        backLabel="Back"
-      />
-
-      <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
+    <LearnSubPage
+      title="Maths stories"
+      subtitle={<>{stories.length} stories &middot; Maths in the real world!</>}
+      backHref="/learn"
+      backLabel="Back"
+      intro={
         <SparkyIntro
           title="Did you know maths is everywhere?"
           line="Cricket, rockets, pizza, money — every story ends with a Sparky challenge!"
         />
+      }
+      side={
+        <TryNext
+          items={[
+            { href: '/learn/concept-map', icon: 'search', title: 'Concept map', sub: 'How the ideas join up' },
+            { href: '/learn/examples', icon: 'play', title: 'Sparky explains', sub: 'Worked examples' },
+          ]}
+        />
+      }
+    >
+      {/* Category filter */}
+      <FilterRow label="Kind of story">
+        <FilterChip selected={selectedCategory === null} onClick={() => setSelectedCategory(null)}>
+          All
+        </FilterChip>
+        {categories.map((cat) => {
+          const meta = getCatMeta(cat);
+          return (
+            <FilterChip key={cat} selected={selectedCategory === cat} onClick={() => setSelectedCategory(cat)} icon={meta.icon}>
+              {meta.label}
+            </FilterChip>
+          );
+        })}
+      </FilterRow>
 
-        {/* Category filter */}
-        <FilterRow label="Kind of story">
-          <FilterChip selected={selectedCategory === null} onClick={() => setSelectedCategory(null)}>
-            All
-          </FilterChip>
-          {categories.map((cat) => {
-            const meta = getCatMeta(cat);
+      {/* Loading */}
+      {loading && <LoadingState rows={4} shape="card" label="Getting the stories ready" />}
+
+      {/* Story cards */}
+      {!loading && stories.length > 0 && (
+        <CardGrid>
+          {stories.map((story) => {
+            const catMeta = getCatMeta(story.contextCategory);
+            const isExpanded = expandedId === story.id;
+            const answerShown = showAnswer.has(story.id);
+            const look = subjectLook(story.topicId);
+
             return (
-              <FilterChip key={cat} selected={selectedCategory === cat} onClick={() => setSelectedCategory(cat)} emoji={meta.emoji}>
-                {meta.label}
-              </FilterChip>
-            );
-          })}
-        </FilterRow>
-
-        {/* Loading */}
-        {loading && <LoadingState rows={4} shape="card" label="Getting the stories ready" />}
-
-        {/* Story cards */}
-        {!loading && stories.length > 0 && (
-          <ul className="space-y-3">
-            {stories.map((story) => {
-              const catMeta = getCatMeta(story.contextCategory);
-              const isExpanded = expandedId === story.id;
-              const answerShown = showAnswer.has(story.id);
-
-              return (
-                <Card key={story.id} as="li" pad="none" className="overflow-hidden">
-                  {/* Card header — always visible */}
-                  <button
-                    type="button"
-                    aria-expanded={isExpanded}
-                    onClick={() => {
-                      if (!isExpanded) logContentView('story', story.id);
-                      setExpandedId(isExpanded ? null : story.id);
-                    }}
-                    className="w-full p-4 text-left active:bg-soft transition-colors flex items-start gap-3"
-                  >
-                    <span className="w-12 h-12 rounded-tile border-2 border-line bg-soft flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
-                      {story.emoji}
+              <ExpandCard
+                key={story.id}
+                open={isExpanded}
+                onToggle={() => {
+                  if (!isExpanded) logContentView('story', story.id);
+                  setExpandedId(isExpanded ? null : story.id);
+                }}
+                lead={<TopicSticker family={look.family} icon={look.icon} size="sm" />}
+                meta={
+                  <>
+                    <span className="ui-chip">{catMeta.label}</span>
+                    <span className="text-caption text-ink-muted capitalize">
+                      {story.topicId.replace(/_/g, ' ')}
                     </span>
-                    <span className="flex-1 min-w-0">
-                      <span className="flex items-center gap-2 flex-wrap mb-1">
-                        <span className="ui-chip">{catMeta.label}</span>
-                        <span className="text-caption text-ink-muted capitalize">
-                          {story.topicId.replace(/_/g, ' ')}
-                        </span>
-                        <FunStars level={story.funFactor} />
-                      </span>
-                      <span className="block font-display text-title text-ink">{story.title}</span>
-                      {!isExpanded && (
-                        <span className="block text-label text-ink-muted mt-1 line-clamp-2">{story.storyText}</span>
-                      )}
-                    </span>
-                    <span className="mt-1"><OpenChevron open={isExpanded} /></span>
-                  </button>
+                    <FunStars level={story.funFactor} />
+                  </>
+                }
+                title={story.title}
+                sub={story.storyText}
+              >
+                {/* Story text: a reading measure on the page */}
+                <p className="text-body text-ink leading-relaxed">{story.storyText}</p>
 
-                  {/* Expanded content */}
-                  {isExpanded && (
-                    <div className="px-4 pb-4 space-y-3 animate-fade-in">
-                      {/* Story text */}
-                      <div className="bg-soft rounded-control p-4 border-2 border-line">
-                        <p className="text-body text-ink">{story.storyText}</p>
-                      </div>
+                <InfoBox label="Maths connection" tone="plain" icon="lightbulb">
+                  <Highlight wrap>{story.mathConnection}</Highlight>
+                </InfoBox>
 
-                      <Note label="Maths connection" tone="plain" emoji="🔗">{story.mathConnection}</Note>
+                {/* Sparky's question */}
+                <div className="space-y-2">
+                  <Note sparky="thinking" sparkySize={48} title="Sparky's challenge" under="var(--color-card)">
+                    {story.sparkyQuestion}
+                  </Note>
 
-                      {/* Sparky's question */}
-                      <div className="bg-soft rounded-control p-3 border-2 border-line">
-                        <div className="flex items-start gap-2.5">
-                          <div className="shrink-0"><Sparky mood="thinking" size={32} /></div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-caption text-ink-muted">Sparky&apos;s challenge</p>
-                            <p className="text-label text-ink mt-0.5">{story.sparkyQuestion}</p>
-                          </div>
-                        </div>
+                  {/* Think about it / show hint */}
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      aria-expanded={answerShown}
+                      onClick={(e) => { e.stopPropagation(); toggleAnswer(story.id); }}
+                      className="min-h-[48px] inline-flex items-center gap-1.5 text-label font-extrabold text-action bg-card border-2 border-line px-4 rounded-full hover:border-ink transition-colors [--icon-fill:transparent]"
+                    >
+                      {answerShown ? 'Hide hint' : <>Think about it... <Icon name="hint" size={20} /></>}
+                    </button>
+                  </div>
 
-                        {/* Think about it / show hint */}
-                        <div className="mt-2 flex justify-end">
-                          <button
-                            type="button"
-                            aria-expanded={answerShown}
-                            onClick={(e) => { e.stopPropagation(); toggleAnswer(story.id); }}
-                            className="min-h-[48px] text-label font-extrabold text-action bg-card border-2 border-line px-4 rounded-full hover:border-ink transition-colors"
-                          >
-                            {answerShown ? 'Hide hint' : <>Think about it... <span aria-hidden="true">🤔</span></>}
-                          </button>
-                        </div>
-
-                        {answerShown && (
-                          <div className="ui-hint mt-2 animate-fade-in" role="note">
-                            <p className="text-label">
-                              Try working it out! Re-read the story for the numbers you need.
-                              {story.linkedConcepts.length > 0 && (
-                                <span className="block mt-1">
-                                  Related: {story.linkedConcepts.join(', ')}
-                                </span>
-                              )}
-                            </p>
-                          </div>
+                  {answerShown && (
+                    <div className="ui-hint animate-fade-in" role="note">
+                      <p className="text-label">
+                        Try working it out! Re-read the story for the numbers you need.
+                        {story.linkedConcepts.length > 0 && (
+                          <span className="block mt-1">
+                            Related: {story.linkedConcepts.join(', ')}
+                          </span>
                         )}
-                      </div>
-
-                      {/* Footer */}
-                      <p className="text-caption text-ink-muted pt-1">
-                        Grades {story.gradeRange[0]}–{story.gradeRange[story.gradeRange.length - 1]}
                       </p>
                     </div>
                   )}
-                </Card>
-              );
-            })}
-          </ul>
-        )}
+                </div>
 
-        {/* Empty state */}
-        {!loading && stories.length === 0 && (
-          selectedCategory ? (
-            <EmptyState
-              mood="thinking"
-              title="No stories found for this category."
-              action={{ label: 'Show all', onClick: () => setSelectedCategory(null) }}
-            />
-          ) : (
-            <EmptyState
-              mood="thinking"
-              title="No stories for your grade yet"
-              line="Your topics are ready for you!"
-              action={{ label: 'Go to my topics', href: '/learn' }}
-            />
-          )
-        )}
-      </div>
-    </div>
+                {/* Footer */}
+                <p className="text-caption text-ink-muted pt-1">
+                  Grades {story.gradeRange[0]}–{story.gradeRange[story.gradeRange.length - 1]}
+                </p>
+              </ExpandCard>
+            );
+          })}
+        </CardGrid>
+      )}
+
+      {/* Empty state */}
+      {!loading && stories.length === 0 && (
+        selectedCategory ? (
+          <EmptyState
+            mood="thinking"
+            title="No stories found for this category."
+            action={{ label: 'Show all', onClick: () => setSelectedCategory(null) }}
+          />
+        ) : (
+          <EmptyState
+            mood="thinking"
+            title="No stories for your grade yet"
+            line="Your topics are ready for you!"
+            action={{ label: 'Go to my topics', href: '/learn' }}
+          />
+        )
+      )}
+    </LearnSubPage>
   );
 }

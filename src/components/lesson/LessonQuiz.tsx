@@ -4,6 +4,10 @@ import React, { useState, useCallback, useRef, useEffect } from 'react';
 import KatexRenderer from '@/components/KatexRenderer';
 import Card from '@/components/ui/Card';
 import Button, { buttonClass } from '@/components/ui/Button';
+import Stage from '@/components/ui/Stage';
+import ActionBar from '@/components/ui/ActionBar';
+import Icon from '@/components/ui/Icon';
+import Note from '@/components/ui/Note';
 import type { QuizQuestion } from '@/types/lesson';
 import { answerFormatHint, isQuizAnswerRight } from './quizAnswer';
 
@@ -101,144 +105,170 @@ export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
     [check, feedback],
   );
 
+  // The quiz on the lesson stage: the question large on the stage card, the
+  // buttons in an ActionBar (fixed to the bottom on a phone), Sparky beside it
+  // from 1180px. Grading, timing and saving are unchanged.
   return (
     <div className="animate-fade-in">
-      {/* Header: score + streak + progress */}
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-3">
-          <span className="text-label font-extrabold text-ink">
-            <span aria-hidden="true">⭐ </span>{score}/{questions.length}
-          </span>
-          {streak >= 2 && (
-            <span className="text-label font-extrabold text-ink animate-pop-in">
-              <span aria-hidden="true">🔥 </span>{streak} streak!
-            </span>
-          )}
-        </div>
-        <p className="text-label text-ink-muted">
-          Q{qIndex + 1} of {questions.length}
-        </p>
-      </div>
+      <Stage
+        sideWidth="narrow"
+        stage={
+          <Card pop tape pad="none" className="px-4 pt-6 pb-5 tab:px-8 tab:pt-8 tab:pb-7">
+            {/* Header: score + streak + progress */}
+            <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex items-center gap-1 text-label font-extrabold text-ink">
+                  <Icon name="star" tone="star" size={22} />
+                  {score}/{questions.length}
+                </span>
+                {streak >= 2 && (
+                  <span className="inline-flex items-center gap-1 text-label font-extrabold text-ink animate-pop-in">
+                    <Icon name="streak" tone="sparky" size={22} />
+                    {streak} streak!
+                  </span>
+                )}
+              </div>
+              <p className="text-label text-ink-muted">
+                Q{qIndex + 1} of {questions.length}
+              </p>
+            </div>
 
-      {/* Progress bar */}
-      <div className="w-full h-2.5 ui-meter mb-5">
-        <div
-          className="h-full rounded-full bg-action transition-[width] duration-500"
-          style={{
-            width: `${((qIndex + 1) / questions.length) * 100}%`,
-          }}
-        />
-      </div>
+            {/* Progress bar */}
+            <div className="w-full h-3 ui-meter mb-5">
+              <div
+                className="h-full rounded-full bg-[repeating-linear-gradient(135deg,var(--color-action)_0_3px,var(--color-action-dark)_3px_6px)] transition-[width] duration-500"
+                style={{
+                  width: `${((qIndex + 1) / questions.length) * 100}%`,
+                }}
+              />
+            </div>
 
-      <div key={qIndex} className="animate-fade-in">
-        {/* Story box for word problems */}
-        {q.story && (
-          <div className="bg-soft border-2 border-line rounded-control px-4 py-3 mb-4">
-            <p className="text-caption text-ink-muted mb-1">
-              <span aria-hidden="true">📖 </span>Story
-            </p>
-            <p className="text-body text-ink">{q.story}</p>
-          </div>
-        )}
+            <div key={qIndex} className="animate-fade-in mx-auto max-w-[640px]">
+              {/* Story box for word problems */}
+              {q.story && (
+                <div className="bg-soft border-2 border-line rounded-control px-4 py-3 mb-4">
+                  <p className="inline-flex items-center gap-1.5 text-caption font-extrabold text-ink-muted mb-1">
+                    <Icon name="book" size={18} className="[--icon-fill:transparent]" />Story
+                  </p>
+                  <p className="text-body tab:text-question text-ink">{q.story}</p>
+                </div>
+              )}
 
-        {/* Question */}
-        <Card pop className="px-4 py-5 mb-4 text-center">
-          {hasLatex(q.question) ? (
-            <KatexRenderer latex={q.question} displayMode className="text-question" />
-          ) : (
-            <p className="text-question text-ink">{q.question}</p>
-          )}
-        </Card>
+              {/* Question */}
+              <div className="px-2 py-4 tab:py-6 mb-4 text-center">
+                {hasLatex(q.question) ? (
+                  <KatexRenderer latex={q.question} displayMode className="text-question tab:text-stage" />
+                ) : (
+                  <p className="text-question tab:text-stage font-bold text-ink">{q.question}</p>
+                )}
+              </div>
 
-        {/* Input */}
-        <div className="relative mb-4">
-          <input
-            ref={inputRef}
-            type="text"
-            inputMode="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            disabled={!!feedback}
-            placeholder="Your answer..."
-            aria-label="Your answer"
-            aria-describedby={formatHint ? 'quiz-format-hint' : undefined}
-            className={`w-full min-h-[56px] px-4 py-3 rounded-control text-center text-question font-extrabold border-2 transition-colors placeholder:text-ink-muted placeholder:font-semibold ${
-              feedback === 'correct'
-                ? 'border-success bg-success-soft text-success'
+              {/* Input */}
+              <div className="relative mb-4 max-w-[480px] mx-auto">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  inputMode="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  disabled={!!feedback}
+                  placeholder="Your answer..."
+                  aria-label="Your answer"
+                  aria-describedby={formatHint ? 'quiz-format-hint' : undefined}
+                  className={`w-full min-h-[56px] tab:min-h-[64px] px-4 py-3 rounded-control text-center text-question tab:text-stage font-extrabold border-2 transition-colors placeholder:text-ink-muted placeholder:font-semibold ${
+                    feedback === 'correct'
+                      ? 'border-success bg-success-soft text-success'
+                      : feedback === 'miss'
+                      ? 'border-retry bg-retry-soft text-ink'
+                      : 'border-ink bg-card text-ink focus:border-action'
+                  }`}
+                />
+                {/* How to write the answer, when it carries a unit. The numbers are left blank. */}
+                {formatHint && !feedback && (
+                  <p id="quiz-format-hint" className="text-label text-ink-muted text-center mt-2">
+                    Write it like this: {formatHint}
+                  </p>
+                )}
+              </div>
+
+              {/* Feedback message */}
+              <div aria-live="polite">
+                {feedback === 'correct' && (
+                  <div className="text-center mb-2 animate-pop-in">
+                    <p className="inline-flex items-center gap-1.5 text-body font-extrabold text-success">
+                      <Icon name="check" tone="success" size={24} />Great job!
+                    </p>
+                  </div>
+                )}
+                {feedback === 'miss' && (
+                  <div className="ui-hint mb-2 text-center animate-fade-in">
+                    <p className="text-label">
+                      {MISS_LINES[qIndex % MISS_LINES.length]}
+                    </p>
+                    <p className="text-body font-extrabold mt-1">
+                      The answer is {q.answer}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {showHint && !feedback && (
+                <div role="note" className="ui-hint mt-2 animate-fade-in flex items-start gap-2">
+                  <Icon name="lightbulb" size={22} className="shrink-0 [--icon-fill:transparent]" />
+                  <p className="text-label">{q.hint}</p>
+                </div>
+              )}
+            </div>
+          </Card>
+        }
+        footer={
+          <ActionBar aria-label="Answer buttons" className="tab:justify-end">
+            {/* After a miss: the child goes on when they have read the answer */}
+            {feedback === 'miss' && (
+              <button
+                ref={continueRef}
+                type="button"
+                onClick={advance}
+                className={buttonClass({ className: 'flex-1 tab:flex-none tab:min-w-[220px]' })}
+              >
+                {isLast ? 'Finish' : 'Next question'}
+              </button>
+            )}
+
+            {/* Hint toggle */}
+            {!feedback && (
+              <button
+                type="button"
+                onClick={() => setShowHint((h) => !h)}
+                aria-expanded={showHint}
+                className={buttonClass({ variant: 'secondary', className: 'tab:min-w-[180px]' })}
+              >
+                <Icon name="hint" size={24} />
+                {showHint ? 'Hide hint' : 'Need a hint?'}
+              </button>
+            )}
+
+            {/* Check button (still there, resting, while a right answer moves on by itself) */}
+            {feedback !== 'miss' && (
+              <Button onClick={check} disabled={!input.trim() || feedback === 'correct'} className="flex-1 tab:flex-none tab:min-w-[220px]">
+                Check
+              </Button>
+            )}
+          </ActionBar>
+        }
+        side={
+          <div className="hidden min-[1180px]:block">
+            <Note sparky={feedback === 'correct' ? 'cheering' : feedback === 'miss' ? 'kind' : 'thinking'} sparkySize={64} title="Sparky says">
+              {feedback === 'correct'
+                ? 'Spot on. On to the next one!'
                 : feedback === 'miss'
-                ? 'border-retry bg-retry-soft text-ink'
-                : 'border-line bg-card text-ink focus:border-action'
-            }`}
-          />
-          {/* How to write the answer, when it carries a unit. The numbers are left blank. */}
-          {formatHint && !feedback && (
-            <p id="quiz-format-hint" className="text-label text-ink-muted text-center mt-2">
-              Write it like this: {formatHint}
-            </p>
-          )}
-        </div>
-
-        {/* Feedback message */}
-        <div aria-live="polite">
-          {feedback === 'correct' && (
-            <div className="text-center mb-4 animate-pop-in">
-              <p className="text-body font-extrabold text-success">
-                <span aria-hidden="true">✅ </span>Great job!
-              </p>
-            </div>
-          )}
-          {feedback === 'miss' && (
-            <div className="ui-hint mb-4 text-center animate-fade-in">
-              <p className="text-label">
-                {MISS_LINES[qIndex % MISS_LINES.length]}
-              </p>
-              <p className="text-body font-extrabold mt-1">
-                The answer is {q.answer}
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* After a miss: the child goes on when they have read the answer */}
-        {feedback === 'miss' && (
-          <button
-            ref={continueRef}
-            type="button"
-            onClick={advance}
-            className={buttonClass({ full: true })}
-          >
-            {isLast ? 'Finish' : 'Next question'}
-          </button>
-        )}
-
-        {/* Check button */}
-        {!feedback && (
-          <Button onClick={check} disabled={!input.trim()} full>
-            Check
-          </Button>
-        )}
-
-        {/* Hint toggle */}
-        {!feedback && (
-          <button
-            type="button"
-            onClick={() => setShowHint((h) => !h)}
-            aria-expanded={showHint}
-            className="w-full mt-3 min-h-[48px] text-label font-extrabold text-action hover:text-action-dark transition-colors"
-          >
-            {showHint ? 'Hide hint' : 'Need a hint?'}
-          </button>
-        )}
-
-        {showHint && !feedback && (
-          <div role="note" className="ui-hint mt-2 animate-fade-in">
-            <p className="text-label">
-              <span aria-hidden="true">💡 </span>{q.hint}
-            </p>
+                ? 'Read the answer, then tap to go on. You will get the next one!'
+                : 'Take your time. Type your answer, then press Check.'}
+            </Note>
           </div>
-        )}
-      </div>
+        }
+      />
     </div>
   );
 }

@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import PageHeader from '@/components/ui/PageHeader';
 import ListRow from '@/components/ui/ListRow';
 import EmptyState from '@/components/ui/EmptyState';
 import LoadingState from '@/components/ui/LoadingState';
-import { SparkyIntro, FilterChip, FilterRow } from '@/components/lesson/learnParts';
+import { LearnSubPage, SparkyIntro, FilterChip, FilterRow, TryNext } from '@/components/lesson/learnParts';
+import { subjectLook } from '@/components/lesson/learnLooks';
 import { logError } from '@/lib/logger';
 import { useStudentGrade } from '@/components/lesson/useStudentGrade';
 
@@ -25,38 +25,6 @@ interface ExampleListItem {
 interface TopicSummary {
   topic: string;
   count: number;
-}
-
-// ── Topic emojis ──────────────────────────────────────────────────────────────
-
-const TOPIC_EMOJI: Record<string, string> = {
-  algebra: '🔤',
-  geometry: '📐',
-  fractions: '🍕',
-  percentage: '💯',
-  speed: '🏎️',
-  ratio: '⚖️',
-  hcf_lcm: '🔢',
-  mensuration: '📏',
-  bodmas: '🧮',
-  patterns: '🔄',
-  average: '📊',
-  place_value: '🏗️',
-  squares: '⬛',
-  money: '💰',
-  age: '🎂',
-  counting: '🔢',
-  measurement: '📐',
-  integers: '➖',
-  time_calendar: '🕐',
-  roman: '🏛️',
-  sets: '🔵',
-  data: '📈',
-};
-
-function topicEmoji(topic: string): string {
-  const lower = topic.toLowerCase().replace(/[^a-z_]/g, '');
-  return TOPIC_EMOJI[lower] ?? '📘';
 }
 
 function topicLabel(topic: string): string {
@@ -126,82 +94,91 @@ export default function WorkedExamplesPage() {
   const grades = [2, 3, 4, 5, 6, 7, 8, 9];
 
   return (
-    <div className="min-h-screen bg-paper pb-24">
-      <PageHeader
-        title="Sparky explains"
-        subtitle={<>{loading ? 'Worked examples' : `${examples.length} worked examples`} with step-by-step solutions</>}
-        backHref="/learn"
-        backLabel="Back"
-      />
-
-      <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
+    <LearnSubPage
+      title="Sparky explains"
+      subtitle={<>{loading ? 'Worked examples' : `${examples.length} worked examples`} with step-by-step solutions</>}
+      backHref="/learn"
+      backLabel="Back"
+      intro={
         <SparkyIntro
           title="Watch me solve it step by step!"
           line="Tap any example to see how I think through the problem. Includes trap warnings!"
         />
-
-        <div className="space-y-3">
-          {/* Grade filter */}
-          <FilterRow label="Grade" scroll>
-            <FilterChip selected={selectedGrade === null} onClick={() => { setSelectedGrade(null); setLoading(true); }}>
-              All grades
+      }
+      side={
+        <TryNext
+          items={[
+            { href: '/learn/lessons', icon: 'book', title: 'Concept lessons', sub: 'Five levels for each topic' },
+            { href: '/learn/mistakes', icon: 'search', title: 'Mistake patterns', sub: 'Spot the common traps' },
+          ]}
+        />
+      }
+    >
+      <div className="space-y-3">
+        {/* Grade filter */}
+        <FilterRow label="Grade" scroll>
+          <FilterChip selected={selectedGrade === null} onClick={() => { setSelectedGrade(null); setLoading(true); }}>
+            All grades
+          </FilterChip>
+          {grades.map((g) => (
+            <FilterChip key={g} selected={selectedGrade === g} onClick={() => { setSelectedGrade(g); setLoading(true); }}>
+              G{g}
             </FilterChip>
-            {grades.map((g) => (
-              <FilterChip key={g} selected={selectedGrade === g} onClick={() => { setSelectedGrade(g); setLoading(true); }}>
-                G{g}
-              </FilterChip>
-            ))}
-          </FilterRow>
+          ))}
+        </FilterRow>
 
-          {/* Topic chips */}
-          <FilterRow label="Topic">
-            <FilterChip selected={selectedTopic === null} onClick={() => { setSelectedTopic(null); setLoading(true); }}>
-              All topics
+        {/* Topic chips */}
+        <FilterRow label="Topic">
+          <FilterChip selected={selectedTopic === null} onClick={() => { setSelectedTopic(null); setLoading(true); }}>
+            All topics
+          </FilterChip>
+          {topics.map((t) => (
+            <FilterChip
+              key={t.topic}
+              selected={selectedTopic === t.topic}
+              onClick={() => { setSelectedTopic(t.topic); setLoading(true); }}
+              icon={subjectLook(t.topic).icon}
+            >
+              {topicLabel(t.topic)} ({t.count})
             </FilterChip>
-            {topics.map((t) => (
-              <FilterChip
-                key={t.topic}
-                selected={selectedTopic === t.topic}
-                onClick={() => { setSelectedTopic(t.topic); setLoading(true); }}
-                emoji={topicEmoji(t.topic)}
-              >
-                {topicLabel(t.topic)} ({t.count})
-              </FilterChip>
-            ))}
-          </FilterRow>
-        </div>
+          ))}
+        </FilterRow>
+      </div>
 
-        {/* Loading */}
-        {loading && <LoadingState rows={5} label="Getting the examples ready" />}
+      {/* Loading */}
+      {loading && <LoadingState rows={6} label="Getting the examples ready" />}
 
-        {/* Examples list */}
-        {!loading && examples.length > 0 && (
-          <ul className="space-y-3">
-            {examples.map((ex) => (
-              <li key={ex.id}>
+      {/* Examples list */}
+      {!loading && examples.length > 0 && (
+        <ul className="grid grid-cols-1 gap-3 tab:grid-cols-2 tab:gap-4">
+          {examples.map((ex) => {
+            const look = subjectLook(ex.topic);
+            return (
+              <li key={ex.id} className="min-w-0 flex">
                 <ListRow
                   href={`/learn/examples/${ex.id}`}
-                  emoji={topicEmoji(ex.topic)}
+                  family={look.family}
+                  icon={look.icon}
                   title={<span className="line-clamp-2">{ex.questionText}</span>}
                   sub={`${ex.subTopic || topicLabel(ex.topic)} · Grade ${ex.grade} · ${ex.difficulty}`}
                 />
               </li>
-            ))}
-          </ul>
-        )}
+            );
+          })}
+        </ul>
+      )}
 
-        {/* Empty state */}
-        {!loading && examples.length === 0 && (
-          <EmptyState
-            mood="thinking"
-            title="No examples found for this filter."
-            action={{
-              label: 'Clear filters',
-              onClick: () => { setSelectedTopic(null); setSelectedGrade(null); setLoading(true); },
-            }}
-          />
-        )}
-      </div>
-    </div>
+      {/* Empty state */}
+      {!loading && examples.length === 0 && (
+        <EmptyState
+          mood="thinking"
+          title="No examples found for this filter."
+          action={{
+            label: 'Clear filters',
+            onClick: () => { setSelectedTopic(null); setSelectedGrade(null); setLoading(true); },
+          }}
+        />
+      )}
+    </LearnSubPage>
   );
 }

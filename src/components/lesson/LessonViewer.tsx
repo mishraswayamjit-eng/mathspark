@@ -5,7 +5,12 @@ import SlideRenderer from './SlideRenderer';
 import { toSlides } from '@/lib/lessonSlideAdapter';
 import AiExplainInline from '@/components/AiExplainInline';
 import Button from '@/components/ui/Button';
+import Card from '@/components/ui/Card';
+import Stage from '@/components/ui/Stage';
+import ActionBar from '@/components/ui/ActionBar';
+import Icon from '@/components/ui/Icon';
 import type { Lesson, Slide } from '@/types/lesson';
+import { lessonTopicLook } from './learnLooks';
 
 interface LessonViewerProps {
   lessons: Lesson[];
@@ -104,67 +109,112 @@ function SlideModeViewer({
       : 'Next Lesson'
     : 'Continue';
 
+  const look = topicSlug ? lessonTopicLook(topicSlug) : undefined;
+
+  // The lesson stage (src/components/ui/Stage.tsx): the slide large on the
+  // stage card, Back and Continue in an ActionBar (fixed to the bottom on a
+  // phone, under the card from `tab`), and beside it from 1180px the level's
+  // lessons and "explain it differently".
   return (
-    <div className="animate-fade-in flex flex-col min-h-[80vh]">
-      {/* ── Progress section ── */}
-      <div className="mb-2">
-        {/* Lesson dots */}
-        <div className="flex items-center justify-center gap-1.5 mb-2" aria-hidden="true">
-          {lessons.map((_, i) => (
+    <div className="animate-fade-in">
+      <Stage
+        sideWidth="narrow"
+        stage={
+          <Card pop tape pad="none" className="px-4 pt-6 pb-4 tab:px-7 tab:pt-8 tab:pb-6 flex flex-col gap-3 min-[1180px]:min-h-[calc(100dvh-260px)]">
+            {/* ── Progress section ── */}
+            <div>
+              {/* Lesson dots */}
+              <div className="flex items-center justify-center gap-1.5 mb-2" aria-hidden="true">
+                {lessons.map((_, i) => (
+                  <div
+                    key={i}
+                    className={`h-2.5 rounded-full border-2 transition-all duration-300 ${
+                      i === lessonIndex ? 'w-7 bg-action border-ink' : i < lessonIndex ? 'w-2.5 bg-ink border-ink' : 'w-2.5 bg-card border-line'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              {/* Slide progress bar */}
+              <div className="w-full h-3 ui-meter" role="progressbar" aria-label="Lesson progress">
+                <div
+                  className="h-full rounded-full bg-[repeating-linear-gradient(135deg,var(--color-action)_0_3px,var(--color-action-dark)_3px_6px)] transition-[width] duration-500"
+                  style={{
+                    width: `${((completedSlides + 1) / totalSlidesAllLessons) * 100}%`,
+                  }}
+                />
+              </div>
+              <p className="text-label font-extrabold text-ink-muted mt-2 text-center">{lesson.title}</p>
+            </div>
+
+            {/* ── Slide content ── */}
             <div
-              key={i}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                i === lessonIndex ? 'w-6 bg-action' : i < lessonIndex ? 'w-2 bg-action opacity-60' : 'w-2 bg-line'
-              }`}
-            />
-          ))}
-        </div>
+              key={`${lessonIndex}-${slideIndex}`}
+              className="flex-1 flex flex-col justify-center animate-fade-in"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
+              <SlideRenderer slide={slides[slideIndex]} look={look} />
+            </div>
+          </Card>
+        }
+        footer={
+          <ActionBar aria-label="Lesson buttons" className="tab:justify-end">
+            {(slideIndex > 0 || lessonIndex > 0) && (
+              <Button variant="secondary" onClick={prevSlide} icon="prev-step" className="flex-1 tab:flex-none tab:min-w-[160px]">
+                Back
+              </Button>
+            )}
+            <Button onClick={nextSlide} iconEnd="arrow-right" className="flex-1 tab:flex-none tab:min-w-[220px]">
+              {buttonLabel}
+            </Button>
+          </ActionBar>
+        }
+        side={
+          <div className="space-y-4">
+            {/* The level's lessons, the one being read lit (from `tab`). */}
+            <Card as="section" aria-label="The lessons in this level" className="hidden tab:block">
+              <h2 className="font-display text-title text-ink mb-2">In this level</h2>
+              <ol className="space-y-1.5">
+                {lessons.map((l, i) => {
+                  const isNow = i === lessonIndex;
+                  const isDone = i < lessonIndex;
+                  return (
+                    <li
+                      key={l.id}
+                      aria-current={isNow ? 'step' : undefined}
+                      className={`flex items-start gap-3 rounded-control border-2 px-2 py-2 ${isNow ? 'bg-action-soft border-ink' : 'border-transparent'}`}
+                    >
+                      <span
+                        className={`mt-0.5 w-8 h-8 shrink-0 rounded-full border-2 grid place-items-center text-label font-extrabold [--icon-fill:transparent] ${
+                          isNow ? 'bg-action border-ink text-white' : isDone ? 'bg-card border-ink text-ink' : 'bg-card border-dashed border-line text-ink-muted'
+                        }`}
+                        aria-hidden="true"
+                      >
+                        {isDone ? <Icon name="check" size={18} /> : i + 1}
+                      </span>
+                      <span className={`min-w-0 text-label leading-snug [overflow-wrap:anywhere] ${isNow ? 'font-extrabold text-ink' : isDone ? 'font-bold text-ink' : 'font-semibold text-ink-muted'}`}>
+                        {l.title}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </Card>
 
-        {/* Slide progress bar */}
-        <div className="w-full h-2.5 ui-meter" role="progressbar" aria-label="Lesson progress">
-          <div
-            className="h-full rounded-full bg-action transition-[width] duration-500"
-            style={{
-              width: `${((completedSlides + 1) / totalSlidesAllLessons) * 100}%`,
-            }}
-          />
-        </div>
-      </div>
-
-      {/* ── Slide content ── */}
-      <div
-        key={`${lessonIndex}-${slideIndex}`}
-        className="flex-1 animate-fade-in"
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
-        <SlideRenderer slide={slides[slideIndex]} />
-      </div>
-
-      {/* ── "I'm confused" AI re-explanation (Feature 3) ── */}
-      {topicSlug && levelId !== undefined && (
-        <div className="mt-4">
-          <AiExplainInline
-            key={lesson.id}
-            endpoint="/api/ai/lesson-reexplain"
-            body={{ topicSlug, levelId, lessonId: lesson.id }}
-            buttonLabel="I'm confused — explain it differently"
-            heading="Sparky explains it another way"
-          />
-        </div>
-      )}
-
-      {/* ── Navigation ── */}
-      <div className="flex gap-3 mt-4 pb-2">
-        {(slideIndex > 0 || lessonIndex > 0) && (
-          <Button variant="secondary" onClick={prevSlide} className="flex-1">
-            Back
-          </Button>
-        )}
-        <Button onClick={nextSlide} className="flex-1">
-          {buttonLabel}
-        </Button>
-      </div>
+            {/* ── "I'm confused" AI re-explanation (Feature 3) ── */}
+            {topicSlug && levelId !== undefined && (
+              <AiExplainInline
+                key={lesson.id}
+                endpoint="/api/ai/lesson-reexplain"
+                body={{ topicSlug, levelId, lessonId: lesson.id }}
+                buttonLabel="I'm confused — explain it differently"
+                heading="Sparky explains it another way"
+              />
+            )}
+          </div>
+        }
+      />
     </div>
   );
 }

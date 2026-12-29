@@ -3,11 +3,13 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import PageHeader from '@/components/ui/PageHeader';
-import Card from '@/components/ui/Card';
 import ListRow, { StatusPill } from '@/components/ui/ListRow';
+import TopicSticker from '@/components/ui/TopicSticker';
+import { WidePage } from '@/components/ui/PageColumn';
 import EmptyState from '@/components/ui/EmptyState';
 import LoadingState from '@/components/ui/LoadingState';
-import { Note, OpenChevron } from '@/components/lesson/learnParts';
+import { CardGrid, ExpandCard, InfoBox, LearnSubPage, SparkyIntro } from '@/components/lesson/learnParts';
+import { trainerLook } from '@/components/lesson/learnLooks';
 import ConceptItemView from '@/components/concept-trainer/ConceptItemView';
 import { logError } from '@/lib/logger';
 import type { ConceptTrainer } from '@/types/conceptTrainer';
@@ -38,27 +40,27 @@ export default function ConceptTrainerRunner() {
   // ── Loading / not-found ─────────────────────────────────────────────────
   if (loading) {
     return (
-      <div className="min-h-screen bg-paper pb-24">
+      <WidePage className="min-h-screen max-w-[1240px] pb-24 tab:pb-12">
         <PageHeader title="Concept trainer" backHref="/learn/concept-trainer" backLabel="Back" />
-        <div className="max-w-lg mx-auto px-4 pt-5">
+        <div className="px-4 pt-5 tab:pt-1 lap:max-w-[calc(100%-352px)]">
           <LoadingState rows={4} label="Getting the trainer ready" />
         </div>
-      </div>
+      </WidePage>
     );
   }
 
   if (notFound || !trainer) {
     return (
-      <div className="min-h-screen bg-paper pb-24">
+      <WidePage className="min-h-screen pb-24 tab:pb-12">
         <PageHeader title="Concept trainer" backHref="/learn/concept-trainer" backLabel="Back" />
-        <div className="max-w-lg mx-auto px-4 pt-5">
+        <div className="px-4 pt-5 tab:pt-1 max-w-[560px]">
           <EmptyState
             mood="thinking"
             title="This trainer isn't available yet."
             action={{ label: 'Back to trainers', href: '/learn/concept-trainer' }}
           />
         </div>
-      </div>
+      </WidePage>
     );
   }
 
@@ -69,7 +71,7 @@ export default function ConceptTrainerRunner() {
     const item = mod.items[ii];
     const hasNext = ii + 1 < mod.items.length;
     return (
-      <div className="min-h-screen bg-paper">
+      <WidePage className="min-h-screen pb-6 tab:pb-10">
         <PageHeader title={trainer.title} onBack={() => setActive(null)} backLabel="Back to list" />
         {/* Keyed so each item starts fresh: no picks or open hints carried over from the last one. */}
         <ConceptItemView
@@ -81,64 +83,60 @@ export default function ConceptTrainerRunner() {
           onBack={() => setActive(null)}
           onNext={hasNext ? () => { setActive([mi, ii + 1]); window.scrollTo(0, 0); } : null}
         />
-      </div>
+      </WidePage>
     );
   }
 
   // ── Module accordion (list) ─────────────────────────────────────────────
+  const look = trainerLook(slug);
   return (
-    <div className="min-h-screen bg-paper pb-24">
-      <PageHeader title={trainer.title} backHref="/learn/concept-trainer" backLabel="Back" />
-
-      <div className="max-w-lg mx-auto px-4 pt-5">
-        <p className="text-label text-ink-muted mb-4">
-          {trainer.modules.length} modules — each trains one way of thinking about{' '}
-          {trainer.concept.toLowerCase()}.
-        </p>
-
-        <div className="space-y-3">
-          {trainer.modules.map((mod, mi) => {
-            const isOpen = openModule === mi;
-            return (
-              <Card key={mod.code} pad="none" className="overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setOpenModule(isOpen ? null : mi)}
-                  aria-expanded={isOpen}
-                  className="w-full flex items-center gap-3 px-4 py-3 text-left min-h-[64px]"
-                >
-                  <span className="w-12 h-12 rounded-tile border-2 border-line bg-soft text-ink flex items-center justify-center font-display text-title shrink-0" aria-hidden="true">
+    <LearnSubPage
+      title={trainer.title}
+      backHref="/learn/concept-trainer"
+      backLabel="Back"
+      intro={
+        <SparkyIntro
+          mood="thinking"
+          title="Pick a module"
+          line={`${trainer.modules.length} modules — each trains one way of thinking about ${trainer.concept.toLowerCase()}.`}
+        />
+      }
+    >
+      <CardGrid>
+        {trainer.modules.map((mod, mi) => {
+          const isOpen = openModule === mi;
+          return (
+            <ExpandCard
+              key={mod.code}
+              open={isOpen}
+              onToggle={() => setOpenModule(isOpen ? null : mi)}
+              lead={
+                <span className="relative inline-grid">
+                  <TopicSticker family={look.family} icon={look.icon} size="sm" />
+                  <span className="absolute -bottom-1.5 -right-2 min-w-[26px] h-[26px] px-1 rounded-full bg-card border-2 border-ink grid place-items-center font-display text-label text-ink" aria-hidden="true">
                     {mod.number}
                   </span>
-                  <span className="flex-1 min-w-0">
-                    <span className="block font-display text-title text-ink">{mod.title}</span>
-                    {mod.skill && (
-                      <span className="block text-label text-ink-muted">{mod.skill}</span>
-                    )}
-                  </span>
-                  {mod.level && <StatusPill label={mod.level} />}
-                  <OpenChevron open={isOpen} />
-                </button>
-
-                {isOpen && (
-                  <div className="px-4 pb-4 border-t-2 border-line pt-3 space-y-3">
-                    {mod.rule && (
-                      <Note emoji="📏">{mod.rule}</Note>
-                    )}
-                    <ul className="space-y-2">
-                      {mod.items.map((item, ii) => (
-                        <li key={item.code}>
-                          <ListRow onClick={() => setActive([mi, ii])} title={`${ii + 1}. ${item.title}`} />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </Card>
-            );
-          })}
-        </div>
-      </div>
-    </div>
+                </span>
+              }
+              meta={mod.level ? <StatusPill label={mod.level} /> : undefined}
+              title={mod.title}
+              sub={mod.skill || undefined}
+            >
+              {mod.skill ? <p className="text-body text-ink-muted">{mod.skill}</p> : null}
+              {mod.rule && (
+                <InfoBox icon="measure" label="The rule">{mod.rule}</InfoBox>
+              )}
+              <ul className="space-y-2">
+                {mod.items.map((item, ii) => (
+                  <li key={item.code}>
+                    <ListRow onClick={() => setActive([mi, ii])} title={`${ii + 1}. ${item.title}`} />
+                  </li>
+                ))}
+              </ul>
+            </ExpandCard>
+          );
+        })}
+      </CardGrid>
+    </LearnSubPage>
   );
 }

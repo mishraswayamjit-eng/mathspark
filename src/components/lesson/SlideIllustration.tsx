@@ -68,8 +68,8 @@ function renderDiagram(illustration: SlideIllustrationT) {
 
 export default function SlideIllustration({ illustration }: Props) {
   return (
-    <div className="max-w-[280px] mx-auto my-4">
-      <div className="rounded-tile border-2 border-line bg-soft p-3">
+    <div className="w-full max-w-[280px] tab:max-w-[380px] mx-auto my-4">
+      <div className="rounded-tile border-2 border-line bg-card p-3 tab:p-4">
         {renderDiagram(illustration)}
       </div>
     </div>
