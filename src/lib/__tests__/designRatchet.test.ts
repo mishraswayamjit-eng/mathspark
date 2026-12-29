@@ -47,7 +47,7 @@ const RULES: Array<{ name: string; re: RegExp; max: number; use: string }> = [
 function MAX_XS(): number { return 2; }
 function MAX_SM(): number { return 1; }
 function MAX_PX(): number { return 36; }
-function MAX_UPPER(): number { return 6; }
+function MAX_UPPER(): number { return 5; }
 function MAX_DUO(): number { return 0; }
 
 describe('design ratchet', () => {
@@ -168,15 +168,16 @@ const NOTEBOOK_RULES: Array<{ name: string; re: RegExp; keep: (f: string) => boo
 ];
 
 // Notebook baselines (29 Dec 2026). Lower them as screens are rebuilt; aim for 0.
-// HEX 25: interactive question controls 10, Confetti 6, global-error (inline
-//   styles, no CSS) 6, profile 2, layout theme colour 1.
+// HEX 15 (was 25; Phase 3 R5 moved the interactive question controls to
+//   tokens): Confetti 6, global-error (inline styles, no CSS) 6, profile 2,
+//   layout theme colour 1.
 // EMOJI_SHELL 8: SparkyPanel chip labels 7, AvatarLink fallback 1.
-function MAX_HEX(): number { return 25; }
+function MAX_HEX(): number { return 15; }
 function MAX_EMOJI_UI(): number { return 0; }
 function MAX_EMOJI_SHELL(): number { return 8; }
 function MAX_HAND(): number { return 0; }
-function MAX_MAXW_LG(): number { return 95; }
-function MAX_EMOJI_PROP(): number { return 50; }
+function MAX_MAXW_LG(): number { return 66; }
+function MAX_EMOJI_PROP(): number { return 49; }
 
 describe('design ratchet: Notebook look', () => {
   for (const rule of NOTEBOOK_RULES) {
