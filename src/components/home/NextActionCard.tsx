@@ -3,9 +3,9 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import type { NextAction } from '@/lib/brain/nextAction';
-import { ACTION_EMOJI } from '@/lib/student/thenList';
-import { buttonClass } from '@/components/ui/Button';
-import { cardClass } from '@/components/ui/Card';
+import { actionIcon } from '@/lib/student/thenList';
+import Icon from '@/components/ui/Icon';
+import NextUpCard from '@/components/home/NextUpCard';
 
 /**
  * "What to do next": the first action as one clear card. On the session-end
@@ -22,6 +22,8 @@ export interface NextActionCardProps {
   surface: 'home' | 'session_end';
   /** Show the first action alone, without the two small rows under it. */
   primaryOnly?: boolean;
+  /** Home's hero: washi tape, and the wide layout from `lap`. */
+  hero?: boolean;
 }
 
 const BUTTON_LABEL: Record<string, string> = {
@@ -67,7 +69,7 @@ export function recordRecommendation(
   }
 }
 
-export default function NextActionCard({ actions, surface, primaryOnly = false }: NextActionCardProps) {
+export default function NextActionCard({ actions, surface, primaryOnly = false, hero = false }: NextActionCardProps) {
   const primary = actions.length > 0 ? actions[0] : null;
   const primaryId = primary ? primary.id : '';
   const shownFor = useRef<string | null>(null);
@@ -85,43 +87,35 @@ export default function NextActionCard({ actions, surface, primaryOnly = false }
   const others = primaryOnly ? [] : actions.slice(1, 3);
 
   return (
-    <section className="w-full space-y-2" aria-label="What to do next">
-      <div className={cardClass({ pop: true })}>
-        <p className="text-caption text-ink-muted">Next up for you</p>
-        <div className="flex items-start gap-3 mt-1">
-          <span className="text-3xl shrink-0" aria-hidden="true">{ACTION_EMOJI[primary.actionType] || '⭐'}</span>
-          <div className="flex-1 min-w-0">
-            <h2 className="font-display text-title text-ink leading-tight">{primary.title}</h2>
-            <p className="text-body text-ink-muted leading-snug mt-1">{primary.reason}</p>
-            {typeof primary.minutes === 'number' && primary.minutes > 0 && (
-              <p className="text-label text-ink-muted mt-1">
-                <span aria-hidden="true">⏱ </span>About {primary.minutes} min
-              </p>
-            )}
-          </div>
-        </div>
-        <Link
-          href={primary.href}
-          onClick={() => recordRecommendation('taken', primary, surface)}
-          className={buttonClass({ full: true, className: 'mt-3' })}
-        >
-          {BUTTON_LABEL[primary.actionType] || "Let's go"} <span aria-hidden="true">→</span>
-        </Link>
-      </div>
+    <section className="w-full space-y-3" aria-label="What to do next">
+      <NextUpCard
+        title={primary.title}
+        reason={primary.reason}
+        href={primary.href}
+        buttonLabel={BUTTON_LABEL[primary.actionType] || "Let's go"}
+        topicId={primary.nodeId}
+        icon={actionIcon(primary.actionType)}
+        minutes={primary.minutes}
+        tape={hero}
+        wide={hero}
+        onClick={() => recordRecommendation('taken', primary, surface)}
+      />
 
       {others.map((a) => (
         <Link
           key={a.id}
           href={a.href}
           onClick={() => recordRecommendation('taken', a, surface)}
-          className="min-h-[48px] flex items-center gap-3 bg-card border-2 border-line rounded-card px-4 py-2 hover:border-ink transition-colors"
+          className="min-h-[56px] flex items-center gap-3 bg-card border-2 border-line rounded-card px-4 py-2 hover:border-ink transition-colors [--icon-fill:var(--color-icon-action)]"
         >
-          <span className="text-xl shrink-0" aria-hidden="true">{ACTION_EMOJI[a.actionType] || '⭐'}</span>
-          <span className="flex-1 min-w-0 text-body text-ink leading-snug">{a.title}</span>
+          <span className="w-10 h-10 rounded-tile border-2 border-line bg-soft grid place-items-center shrink-0 text-ink" aria-hidden="true">
+            <Icon name={actionIcon(a.actionType)} size={24} />
+          </span>
+          <span className="flex-1 min-w-0 text-body font-bold text-ink leading-snug">{a.title}</span>
           {typeof a.minutes === 'number' && a.minutes > 0 && (
             <span className="text-label text-ink-muted shrink-0">{a.minutes} min</span>
           )}
-          <span className="text-ink-muted font-bold shrink-0" aria-hidden="true">→</span>
+          <Icon name="chevron-right" size={22} className="text-ink-muted shrink-0 [--icon-fill:transparent]" />
         </Link>
       ))}
     </section>

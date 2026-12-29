@@ -122,6 +122,17 @@ describe('buildThenList', () => {
     expect(items[1].record).toBeUndefined();
   });
 
+  it('carries layout data: a drawn icon per row and the topic it is about', () => {
+    const items = buildThenList(
+      null,
+      [action({ id: 'a1', actionType: 'drill', nodeId: 'gr5_time' }), action({ id: 'a2', actionType: 'mock', href: '/test' })],
+      [plan({ id: 'p1', type: 'explore', topicId: 'gr5_angles' }), plan({ id: 'p2', type: 'unknown', targetUrl: '/x' })],
+      4,
+    );
+    expect(items.map((i) => i.icon)).toEqual(['target', 'paper', 'search', 'rocket']);
+    expect(items.map((i) => i.topicId)).toEqual(['gr5_time', undefined, 'gr5_angles', undefined]);
+  });
+
   it('skips a plan row with no words, and drops a doubled id', () => {
     const items = buildThenList(
       null,

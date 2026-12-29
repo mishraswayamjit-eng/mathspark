@@ -2,9 +2,11 @@
 
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import Link from 'next/link';
-import { cardClass } from '@/components/ui/Card';
+import Icon from '@/components/ui/Icon';
+import TopicSticker from '@/components/ui/TopicSticker';
+import Stamp from '@/components/ui/Stamp';
 import { recordRecommendation } from '@/components/home/NextActionCard';
-import { DAILY_CHALLENGE_HREF } from '@/lib/student/thenList';
+import { DAILY_CHALLENGE_HREF, DAILY_CHALLENGE_ICON } from '@/lib/student/thenList';
 import type { ThenItem } from '@/lib/student/thenList';
 
 // "Then": the few things to do after the "Next up" card, with the Daily
@@ -20,6 +22,11 @@ import type { ThenItem } from '@/lib/student/thenList';
 //
 // The rows are not `ListRow`s: a row here carries the tick and the `data-*`
 // attributes the restore script looks for, which `ListRow` has no place for.
+//
+// Notebook look (home.html "Today's plan"): each row is its own white card with
+// a hand-drawn tick box, the topic's sticker (or a drawn icon), the title and
+// one line of why. A ticked row crosses its title out and shows a green tick.
+// The Daily Challenge closes the list as a card of its own.
 
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
@@ -38,7 +45,9 @@ function readDone(): string[] {
   }
 }
 
-const ROW_CLASS = 'group flex items-center gap-3 py-2 min-h-[64px] border-t-2 border-line';
+const ROW_CLASS =
+  'group grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-3 min-h-[72px] px-3.5 py-2.5 ' +
+  'bg-card border-2 border-line rounded-card hover:border-ink transition-[border-color,transform] duration-150 active:scale-[0.98]';
 
 export default function ThenList({ items, dailyDone = false }: { items: ThenItem[]; dailyDone?: boolean }) {
   const [done, setDone] = useState<string[]>([]);
@@ -67,83 +76,110 @@ export default function ThenList({ items, dailyDone = false }: { items: ThenItem
   const allDone = items.length > 0 && doneCount >= items.length;
 
   return (
-    <section className={cardClass({ className: 'pb-2' })} aria-label="Then">
-      <div className="flex items-center justify-between gap-3 pb-2">
+    <section aria-label="Then">
+      <div className="flex items-center justify-between gap-3 mb-3">
         <h2 className="font-display text-heading text-ink">Then</h2>
         {items.length > 0 && (
-          <span className="text-caption text-ink-muted" data-plan-count suppressHydrationWarning>
+          <span className="text-label font-bold text-ink-muted" data-plan-count suppressHydrationWarning>
             {`${doneCount}/${items.length} done`}
           </span>
         )}
       </div>
 
       <p
-        className="text-success font-extrabold text-label pb-2"
+        className="inline-flex [&[hidden]]:hidden items-center gap-1.5 text-success font-extrabold text-label mb-3"
         data-plan-alldone
         hidden={!allDone}
         suppressHydrationWarning
       >
-        <span aria-hidden="true">🌟 </span>All done today!
+        <Icon name="star" size={20} tone="star" />
+        All done today!
       </p>
 
-      {items.map((item) => {
-        const isDone = done.indexOf(item.id) !== -1;
-        const record = item.record;
-        return (
-          <Link
-            key={item.id}
-            href={item.href}
-            onClick={() => {
-              markDone(item.id);
-              if (record) recordRecommendation('taken', record, 'home');
-            }}
-            data-plan-id={item.id}
-            data-done={isDone ? 'true' : undefined}
-            suppressHydrationWarning
-            className={`${ROW_CLASS} data-[done=true]:opacity-60`}
-          >
-            <span className="w-7 h-7 rounded-full border-2 border-line shrink-0 flex items-center justify-center text-caption text-white group-data-[done=true]:bg-success group-data-[done=true]:border-success">
-              <span className="hidden group-data-[done=true]:inline" aria-hidden="true">✓</span>
-            </span>
-            {/* The tick is a picture; this says it in words to a screen reader. */}
-            <span className="sr-only hidden group-data-[done=true]:inline">Done: </span>
-            <span className="text-2xl shrink-0" aria-hidden="true">{item.emoji}</span>
-            <span className="flex-1 min-w-0">
-              <span className="block text-body font-extrabold text-ink leading-snug group-data-[done=true]:line-through">
-                {item.title}
+      <div className="flex flex-col gap-2.5">
+        {items.map((item) => {
+          const isDone = done.indexOf(item.id) !== -1;
+          const record = item.record;
+          return (
+            <Link
+              key={item.id}
+              href={item.href}
+              onClick={() => {
+                markDone(item.id);
+                if (record) recordRecommendation('taken', record, 'home');
+              }}
+              data-plan-id={item.id}
+              data-done={isDone ? 'true' : undefined}
+              suppressHydrationWarning
+              className={ROW_CLASS}
+            >
+              {/* The hand-drawn tick box. */}
+              <span
+                aria-hidden="true"
+                className="w-7 h-7 shrink-0 grid place-items-center bg-card border-[2.5px] border-ink rounded-[7px_9px_6px_10px] -rotate-3 text-success [--icon-fill:transparent]"
+              >
+                <Icon name="check" size={22} className="hidden group-data-[done=true]:block" />
               </span>
-              {item.reason ? (
-                <span className="block text-label text-ink-muted truncate">{item.reason}</span>
-              ) : null}
-            </span>
-            {item.minutes > 0 && (
-              <span className="text-caption text-ink-muted bg-soft border-2 border-line rounded-full px-2 py-0.5 shrink-0">
-                {`${item.minutes} min`}
+              {item.topicId ? (
+                <TopicSticker topic={item.topicId} size="sm" />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="w-11 h-11 shrink-0 grid place-items-center rounded-tile border-2 border-line bg-soft text-ink"
+                >
+                  <Icon name={item.icon} size={26} />
+                </span>
+              )}
+              <span className="min-w-0">
+                {/* The tick is a picture; this says it in words to a screen reader. */}
+                <span className="sr-only hidden group-data-[done=true]:inline">Done: </span>
+                <span className="block text-body font-extrabold text-ink leading-snug group-data-[done=true]:line-through group-data-[done=true]:decoration-2 group-data-[done=true]:text-ink-muted">
+                  {item.title}
+                </span>
+                {item.reason || item.minutes > 0 ? (
+                  <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    {item.reason ? (
+                      <span className="text-label font-bold text-ink-muted leading-snug">{item.reason}</span>
+                    ) : null}
+                    {item.minutes > 0 ? (
+                      <span className="text-caption font-extrabold text-ink-muted bg-soft border-2 border-line rounded-full px-2 py-0.5 whitespace-nowrap">
+                        {`${item.minutes} min`}
+                      </span>
+                    ) : null}
+                  </span>
+                ) : null}
               </span>
-            )}
-          </Link>
-        );
-      })}
+            </Link>
+          );
+        })}
 
-      {/* Daily Challenge: always on offer, always last. It is not ticked: its own page keeps score. */}
-      <Link href={DAILY_CHALLENGE_HREF} className={ROW_CLASS}>
-        <span className="w-7 shrink-0 text-center text-2xl" aria-hidden="true">🎯</span>
-        <span className="flex-1 min-w-0">
-          <span className="block text-body font-extrabold text-ink leading-snug">Daily challenge</span>
-          <span className="block text-label text-ink-muted truncate">
-            {dailyDone ? 'Done for today. A fresh one comes tomorrow!' : '5 questions to build your streak'}
+        {/* Daily Challenge: always on offer, always last. It is not ticked: its own page keeps score. */}
+        <Link
+          href={DAILY_CHALLENGE_HREF}
+          className="flex items-center gap-3.5 min-h-[72px] px-4 py-3 bg-action-soft border-2 border-ink rounded-card hover:bg-card transition-[background-color,transform] duration-150 active:scale-[0.98]"
+        >
+          <span
+            aria-hidden="true"
+            className="w-12 h-12 shrink-0 grid place-items-center rounded-tile border-2 border-ink bg-card text-ink"
+          >
+            <Icon name={DAILY_CHALLENGE_ICON} size={30} tone="star" />
           </span>
-        </span>
-        {dailyDone ? (
-          <span className="shrink-0 inline-flex items-center rounded-full border-2 border-success bg-success-soft text-success px-2.5 py-0.5 text-caption">
-            <span aria-hidden="true">✓&nbsp;</span>Done
+          <span className="flex-1 min-w-0">
+            <span className="block font-display text-title text-ink leading-snug">Daily challenge</span>
+            <span className="block text-label font-bold text-ink-muted leading-snug">
+              {dailyDone ? 'Done for today. A fresh one comes tomorrow!' : '5 questions to build your streak'}
+            </span>
           </span>
-        ) : (
-          <span className="text-action font-extrabold text-label shrink-0">
-            Play <span aria-hidden="true">→</span>
-          </span>
-        )}
-      </Link>
+          {dailyDone ? (
+            <Stamp tone="success" icon="check" className="shrink-0">Done</Stamp>
+          ) : (
+            <span className="shrink-0 inline-flex items-center gap-1 min-h-[44px] px-4 rounded-control border-2 border-ink bg-card shadow-hard-sm text-body font-extrabold text-ink [--icon-fill:transparent]">
+              Play
+              <Icon name="arrow-right" size={20} />
+            </span>
+          )}
+        </Link>
+      </div>
     </section>
   );
 }
