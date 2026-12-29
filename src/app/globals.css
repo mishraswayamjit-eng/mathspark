@@ -27,8 +27,11 @@ button {
     font-family: var(--font-fredoka), var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
     letter-spacing: 0.2px;
   }
+  /* The focus ring: indigo on paper and cards. An ink surface (the rail, the
+     phone header bar) sets --focus-ring to sunflower, which stays above 3:1
+     there; indigo on ink is only 2:1. */
   :focus-visible {
-    outline: 3px solid var(--color-action);
+    outline: 3px solid var(--focus-ring, var(--color-action));
     outline-offset: 2px;
   }
 }
