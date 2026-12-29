@@ -6,7 +6,7 @@
 // panel, which is also when `useSparkyChat` fetches the chat history. After
 // that it stays mounted (hidden while closed) so the conversation is kept.
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import Sparky from '@/components/Sparky';
 import Button from '@/components/ui/Button';
 import IconButton from '@/components/ui/IconButton';
@@ -114,10 +114,29 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
     return () => document.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
+  // Focus moves to the panel when it opens (not to the message box, so a phone's
+  // keyboard does not jump up), and back to whatever opened it when it closes,
+  // if focus was still in the panel. SparkyWidget focuses its round button when
+  // that was the opener (it is redrawn after the panel closes).
+  const frameRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const active = document.activeElement;
+    const opener = active instanceof HTMLElement ? active : null;
+    const frame = frameRef.current;
+    if (frame) frame.focus();
+    return () => {
+      const now = document.activeElement;
+      const wasInPanel = !now || now === document.body || (frame !== null && frame.contains(now));
+      if (wasInPanel && opener && document.contains(opener)) opener.focus();
+    };
+  }, [open]);
+
   if (!open) return null;
 
   return (
     <PanelFrame
+      frameRef={frameRef}
       tall={tall}
       header={
         <PanelHeader
@@ -212,6 +231,7 @@ export function PanelFrame({
   chips,
   composer,
   className = '',
+  frameRef,
 }: {
   tall: boolean;
   header: ReactNode;
@@ -221,14 +241,19 @@ export function PanelFrame({
   composer: ReactNode;
   /** Positioning override (the developer story draws it in place). */
   className?: string;
+  /** The panel element, so the live panel can move focus into it. */
+  frameRef?: Ref<HTMLDivElement>;
 }) {
   return (
     <div
+      ref={frameRef}
+      tabIndex={-1}
       className={
-        className ||
+        'focus:outline-none ' +
+        (className ||
         `fixed z-[70] flex flex-col bg-paper border-ink animate-slide-up bottom-0 left-[var(--shell-left,0px)] right-0 mx-auto rounded-t-card border-t-2 border-x-2 shadow-[0_-4px_0_rgb(var(--color-ink-rgb)/0.12)] tab:max-w-[640px] ${
           tall ? 'h-[88dvh]' : 'h-[56dvh]'
-        } lap:left-auto lap:right-4 lap:bottom-4 lap:mx-0 lap:w-[400px] lap:max-w-none lap:h-[min(78dvh,700px)] lap:rounded-card lap:border-2 lap:shadow-hard-lg`
+        } lap:left-auto lap:right-4 lap:bottom-4 lap:mx-0 lap:w-[400px] lap:max-w-none lap:h-[min(78dvh,700px)] lap:rounded-card lap:border-2 lap:shadow-hard-lg`)
       }
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       role="dialog"

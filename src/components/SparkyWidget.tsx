@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import Sparky from '@/components/Sparky';
@@ -90,6 +90,23 @@ export default function SparkyWidget() {
 
   const closePanel = useCallback(() => setOpen(false), []);
 
+  // The round button is gone while the panel is open. When the panel closes and
+  // focus has nowhere to go (it was in the panel, or on this button), put it on
+  // the button again so a keyboard child carries on from where they were.
+  const fabRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
+  useEffect(() => {
+    if (open) {
+      wasOpenRef.current = true;
+      return;
+    }
+    if (!wasOpenRef.current) return;
+    wasOpenRef.current = false;
+    const now = document.activeElement;
+    const lost = !now || now === document.body || (now instanceof HTMLElement && now.getClientRects().length === 0);
+    if (lost && fabRef.current) fabRef.current.focus();
+  }, [open]);
+
   // Let pages (e.g. the practice result bubble) open the widget.
   useEffect(() => {
     if (hidden) return undefined;
@@ -103,6 +120,7 @@ export default function SparkyWidget() {
       {/* ── Floating action button ── */}
       {!open && !noFloatingButton && (
         <button
+          ref={fabRef}
           type="button"
           onClick={openPanel}
           onPointerEnter={preloadSparkyPanel}
