@@ -210,6 +210,9 @@ export const ICONS = {
   'chevron-right': { l: 'm12 7 9 9-9 9', b: 1 },
   'chevron-left': { l: 'm20 7-9 9 9 9', b: 1 },
   'chevron-down': { l: 'm7 12 9 9 9-9', b: 1 },
+  'chevron-up': { l: 'm7 20 9-9 9 9', b: 1 },
+  expand: { l: 'M19 5h8v8M27 5l-9 9M13 27H5v-8M5 27l9-9', b: 1 },
+  edit: { f: 'M6 22 20 8l4 4-14 14H6z', l: 'M6 26v-4L20 8a2.8 2.8 0 0 1 4 4L10 26zM17 11l4 4M17 26h9' },
   hint: { f: BULB, l: BULB + 'M12.5 25h7M13.5 28h5' },
   'pencil-pad': {
     f: rr(4, 5, 17, 22, 3),

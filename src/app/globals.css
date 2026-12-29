@@ -68,8 +68,13 @@ button {
     transform: translate(2px, 2px);
     box-shadow: var(--shadow-hard-xs);
   }
+  /* Disabled is flat, not faded (design/DESIGN.md): a soft fill, muted label, no shadow. */
   .ui-btn:disabled {
-    opacity: 0.45;
+    opacity: 1;
+    background: var(--color-soft);
+    color: var(--color-ink-muted);
+    border-color: var(--color-line);
+    box-shadow: none;
     pointer-events: none;
   }
   .ui-btn-primary { background: var(--color-action); color: var(--color-card); }

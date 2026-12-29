@@ -267,37 +267,21 @@ export function PanelHeader({
         <p className="text-card font-display text-title truncate">Sparky</p>
         <p className="text-card/70 text-caption font-bold truncate">{subtitle}</p>
       </div>
-      <button
-        type="button"
-        onClick={onNewChat}
-        disabled={busy}
-        aria-label="New chat"
-        className="shrink-0 min-h-[48px] px-3 rounded-control border-2 border-card/70 text-card text-label font-extrabold active:scale-95 transition-transform disabled:opacity-45"
-      >
+      <Button variant="onInk" onClick={onNewChat} disabled={busy} aria-label="New chat" className="shrink-0">
         New
-      </button>
+      </Button>
       {/* Not while a reply is arriving: leaving now would lose the rest of it. */}
-      <IconButton label="Open full screen" icon="arrow-right" href="/chat" onDark disabled={busy} />
-      <span className="lap:hidden">
-        <IconButton
-          label={tall ? 'Make the chat smaller' : 'Make the chat taller'}
-          icon={<span className={`inline-flex transition-transform ${tall ? '' : 'rotate-180'}`}><SmallChevron /></span>}
-          pressed={tall}
-          onDark
-          onClick={onToggleTall}
-        />
-      </span>
+      <IconButton label="Open full screen" icon="expand" href="/chat" onDark disabled={busy} />
+      <IconButton
+        label={tall ? 'Make the chat smaller' : 'Make the chat taller'}
+        icon={tall ? 'chevron-down' : 'chevron-up'}
+        pressed={tall}
+        onDark
+        onClick={onToggleTall}
+        className="lap:hidden"
+      />
       <IconButton label="Close" icon="close" onDark onClick={onClose} />
     </div>
-  );
-}
-
-/** The chevron for "taller / smaller", as a drawn icon. */
-function SmallChevron() {
-  return (
-    <svg viewBox="0 0 32 32" width={26} height={26} fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M9 12l7 8 7-8" />
-    </svg>
   );
 }
 

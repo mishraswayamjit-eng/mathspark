@@ -161,7 +161,7 @@ export function MeCard({
         </div>
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <Button variant="secondary" onClick={onEditName}>Change my name</Button>
+        <Button variant="secondary" icon="edit" onClick={onEditName}>Change my name</Button>
         {memberSince && <p className="text-caption text-ink-muted">{`Here since ${memberSince}`}</p>}
       </div>
     </Card>
