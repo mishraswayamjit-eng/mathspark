@@ -38,6 +38,20 @@ const fredoka = localFont({
   preload: true,
 });
 
+// Handwriting face for margin notes and pad scribbles only (Tailwind `font-hand`;
+// licence: ./fonts/PatrickHand-OFL.txt). One weight; not preloaded, since few
+// screens use it and nothing a child must read depends on it.
+const hand = localFont({
+  src: './fonts/PatrickHand-Regular.ttf',
+  weight: '400',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-hand',
+  fallback: ['Nunito'],
+  adjustFontFallback: false,
+  preload: false,
+});
+
 export const viewport: Viewport = {
   themeColor: '#1d2a4d',
   viewportFit: 'cover',
@@ -71,7 +85,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${nunito.variable} ${fredoka.variable} bg-paper text-gray-800 min-h-screen font-sans`}>
+      <body className={`${nunito.variable} ${fredoka.variable} ${hand.variable} bg-paper text-gray-800 min-h-screen font-sans`}>
         <SessionProvider>
           {children}
           <Analytics />

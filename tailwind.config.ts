@@ -13,10 +13,27 @@ import tokens from './design/tokens.json';
 // new code.
 //
 // There is no separate dark theme: flashcards use this system too.
+//
+// Notebook look (design/NOTEBOOK-BUILD-PLAN.md section 5): the topic families
+// (`topic-<family>`, `-deep`, `-wash`) and the accents (`hl`, `hl-mint`,
+// `sparky`, `margin`, `action-soft`) read CSS variables from tokens.css, which
+// sets them on :root and again under [data-look="notebook"], so a later look
+// can swap them without touching pages. Topic mid is a fill only; text in a
+// topic colour uses `-deep`. Build class names with the helpers in
+// src/data/topicColors.ts, never by string concatenation.
 
 const color = (name: keyof typeof tokens.color): string => tokens.color[name].$value;
 const radius = (name: keyof typeof tokens.radius): string => tokens.radius[name].$value;
 const shadow = (name: keyof typeof tokens.shadow): string => tokens.shadow[name].$value;
+
+// A look-scoped colour: the CSS variable from tokens.css, with Tailwind's
+// opacity modifier (`bg-hl/60`) working through the `-rgb` channel twin.
+const lookColor = (name: string): string => `rgb(var(--color-${name}-rgb) / <alpha-value>)`;
+const topicFamily = (family: keyof typeof tokens.topic) => ({
+  DEFAULT: lookColor(`topic-${family}`),
+  deep: lookColor(`topic-${family}-deep`),
+  wash: lookColor(`topic-${family}-wash`),
+});
 
 type TypeStep = keyof typeof tokens.typography;
 const type = (name: TypeStep): [string, { lineHeight: string; fontWeight: string }] => {
@@ -32,9 +49,18 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // Layout breakpoints (Tailwind's defaults stay): tablet from 700px,
+      // laptop from 1360px. Use only these two for layout changes.
+      screens: {
+        tab: '700px',
+        lap: '1360px',
+      },
       fontFamily: {
         sans: ['var(--font-nunito)', 'Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['var(--font-fredoka)', 'var(--font-nunito)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Handwriting (Patrick Hand): margin notes and pad scribbles only,
+        // never anything a child must read to answer.
+        hand: ['var(--font-hand)', 'var(--font-nunito)', 'Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         caption:  type('caption'),
@@ -44,6 +70,10 @@ const config: Config = {
         title:    type('title'),
         heading:  type('heading'),
         display:  type('display'),
+        // Wide screens only (tablet and laptop)
+        stage:      type('stage'),
+        board:      type('board'),
+        'board-lg': type('board-lg'),
       },
       borderRadius: {
         note:    radius('note'),
@@ -64,12 +94,22 @@ const config: Config = {
         card:    color('card'),
         soft:    color('soft'),
         line:    color('line'),
-        action:  { DEFAULT: color('action'), dark: color('action-dark') },
+        action:  { DEFAULT: color('action'), dark: color('action-dark'), soft: lookColor('action-soft') },
         success: { DEFAULT: color('success'), soft: color('success-soft') },
         retry:   { DEFAULT: color('retry'), soft: color('retry-soft') },
         hint:    { DEFAULT: color('hint'), ink: color('hint-ink') },
         star:    color('star'),
         strong:  { DEFAULT: color('strong'), soft: color('strong-soft') },
+
+        // ── Notebook look (CSS variables; see the note at the top) ─────────
+        'topic-parts':     topicFamily('parts'),
+        'topic-algebra':   topicFamily('algebra'),
+        'topic-number':    topicFamily('number'),
+        'topic-comparing': topicFamily('comparing'),
+        'topic-shape':     topicFamily('shape'),
+        hl:      { DEFAULT: lookColor('hl'), mint: lookColor('hl-mint') },
+        sparky:  lookColor('sparky'),
+        margin:  lookColor('margin'),
 
         // ── Neutral ramp: Tailwind `gray` re-tinted to the ink/line family ──
         gray: {
