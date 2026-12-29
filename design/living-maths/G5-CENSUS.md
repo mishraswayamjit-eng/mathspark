@@ -44,10 +44,10 @@ How it was made:
 | Angles & Lines | `gr5_angles` | 156 | 156 | 83 | 53% | geometry 83 |
 | Triangles | `gr5_triangles` | 41 | 41 | 9 | 22% | geometry 9 |
 | Area & Perimeter | `gr5_area` | 187 | 187 | 110 | 59% | geometry 110 |
-| Counting & Number Formation | `gr5_counting` | 89 | 89 | 0 | 0% | — |
+| Counting & Number Formation | `gr5_counting` | 89 | 89 | 89 | 100% | counting 89 |
 | Measurement | `gr5_measurement` | 79 | 79 | 31 | 39% | bar 31 |
 | Mixed Problem Solving | `gr5_mixed` | 65 | 65 | 0 | 0% | — |
-| **All Grade 5** | | **3336** | **3336** | **1919** | **58%** | |
+| **All Grade 5** | | **3336** | **3336** | **2008** | **60%** | |
 
 ## 2. Served by an existing board if its chapter were opened
 
@@ -73,10 +73,9 @@ Each board refuses chapters outside its `nodes` set. Trying every board on every
 | Angles & Lines | 10 | flow 6, place 4 |
 | Triangles | 2 | flow 2 |
 | Area & Perimeter | 23 | place 22, flow 1 |
-| Counting & Number Formation | 14 | place 14 |
 | Measurement | 24 | place 24 |
 | Mixed Problem Solving | 22 | place 22 |
-| **All** | **381** | bar 1, place 359, flow 19, geometry 2 |
+| **All** | **367** | bar 1, place 345, flow 19, geometry 2 |
 
 ## 3. Why served topics still have gaps
 
@@ -415,17 +414,6 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Other area and perimeter questions (regular polygons, decimals) | 7 | 0 / 3 | yes | Area and perimeter, more recipes | `EXT_G5_FP_2018_009` The perimeter of a rectangle is 72 cm. The length and breadth of the…<br>`IPMTB_grade5_ch19_q013` Each side of an equilateral is 5.4 cm. Find its perimeter.<br>`IPMTB_grade5_ch20_q008` Which playground is bigger? (1) Rectangular shape having length 25 m.… | Side × count or ÷ count. |
 | Other | 7 | 0 / 3 | no | — | `EXT_G5_FP_2018_009` The perimeter of a rectangle is 72 cm. The length and breadth of the…<br>`IPMTB_grade5_ch19_q013` Each side of an equilateral is 5.4 cm. Find its perimeter.<br>`IPMTB_grade5_ch20_q008` Which playground is bigger? (1) Rectangular shape having length 25 m.… | No rule matched. |
 
-### Counting & Number Formation (`gr5_counting`): 89 not served
-
-| Group | Count | Figure | Regular | Family | Examples | Why |
-|---|---:|---|---|---|---|---|
-| Digits used to number the pages of a book | 8 | 0 / 8 | yes | Counting boxes | `PH3_EXT_G5_WS_01_001_02` A book has 50 pages. How many digits are used to number all the pages?<br>`PH3_EXT_G5_WS_01_012_02` A book has 150 pages. How many digits are used to number all the page…<br>`PH3_EXT_G5_WS_01_015_02` A book has 300 pages. How many digits are used to number all the page… | Three blocks (1-, 2-, 3-digit pages), count × digits, add: lessons are identical. |
-| How many odd or even numbers in a range | 28 | 0 / 28 | yes | Counting boxes | `PH3_EXT_G5_WS_01_014_03_b` How many odd numbers are there from 100 to 140?<br>`PH3_EXT_G5_WS_B2_024_02_b` How many odd numbers are there from 50 to 80?<br>`PH3_EXT_G5_WS_B4_019_02_b` How many even numbers are there from 1 to 31? | (last − first) ÷ 2 + 1 on a strip; one shape. |
-| How many numbers in a range are divisible by k | 32 | 0 / 31 | yes | Counting boxes | `EXT_G5_WS_B4_003` How many numbers between 60 and 100 are exactly divisible by 3?<br>`PH3_EXT_G5_WS_B2_004_01` How many numbers from 1 to 51 are divisible by 5?<br>`PH3_EXT_G5_WS_B4_003_03_b` How many numbers from 50 to 100 are divisible by 5? | Find the first and last multiple, then count the steps; one shape. |
-| How many n-digit numbers (all, odd, even) there are | 17 | 0 / 13 | yes | Counting boxes | `EXT_G5_WS_01_014` How many two-digit even numbers have an odd digit in the tens place?<br>`IPMTB_grade5_ch02_q041` How many two digited odd numbers are there in all.<br>`PH3_EXT_G5_WS_01_012_03` How many 2-digit even numbers are there? | Boxes for each place with 9, 10, 10, 5 choices: the counting-boxes picture. |
-| Arrangements of given digits (how many numbers can be formed) | 3 | 0 / 3 | partly | Counting boxes | `EXT_G5_WS_01_011` What is the successor of the greatest four-digit number formed by usi…<br>`EXT_G5_WS_01_012` Which digit is exactly in the middle of the greatest odd number forme…<br>`EXT_G5_WS_B4_020` Using all the one-digit prime numbers each only once, how many even n… | Boxes with choices multiplied, but zero and repeats change the first box each time. |
-| Other | 1 | 0 / 0 | no | — | `EXT_G5_WS_B4_018` In writing all the prime numbers from 1 to 100, how many times is the… | No rule matched. |
-
 ### Measurement (`gr5_measurement`): 48 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
@@ -461,19 +449,19 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 | 2 | Sequence strip | new board | 62 | 56 | 81 | 0 | 0 | placevalue: nth-odd-even 11; sequences: nth-term 21, story 16, growing 11, next-ap 15, sum 23, geometric 10, odd-one-out 4; mixed: queue 2, nth-odd-even 2, consecutive 3 | The terms sit in boxes on a strip with a jump arc (+d, ×r) between each pair; the nth term is the first box plus (n − 1) jumps, and a sum pairs the ends. | tape (boxes in a row); expr for the a + (n − 1)d line |
 | 3 | Money ledger | new board | 69 | 42 | 80 | 24 | 0 | operations1: pair-sums 2, ages 5; operations2: story 12; integers: ledger 9; decimals: story 11; profitloss: stall-ledger 27, story 7, simple 9; mixed: average 12, age-shift 17 | Two columns, money out and money in, filled line by line from the story, then totalled and compared (profit, loss, short by); signed amounts as gains and losses for integers. | bar board (two compared bars); place column sums for the totals |
 | 4 | Square and root | new board | 59 | 33 | 67 | 12 | 0 | squares: square-of 16, next-square 18, nearest-square 23, find-root 19, sum-odds 1, is-square 15 | An n × n square of dots or tiles that is split into tens and units to work out n², bracketed between two known squares to find a root, and grown by one border (2n + 1) to reach the next square. | geometry unit squares; place column × for n × n; tape for the 2n + 1 border |
-| 5 | Counting boxes | new board | 85 | 4 | 74 | 0 | 0 | placevalue: count-digits 1; counting: arrangements 3, n-digit-count 17, multiples-range 32, page-digits 8, odd-even-range 28 | One box per digit place with the number of choices written in it and multiplied; ranges of numbers as a strip counted in steps (odd, even, multiples); page digits by blocks of 1-, 2- and 3-digit numbers. | place chart (digit slots); tape for ranges |
-| 6 | Place board, digits | extend | 73 | 7 | 66 | 0 | 0 | placevalue: place-value 15, digit-sum 26, form-number 11; operations1: missing-digits 2; operations2: missing-digits 6, one-step 12, other 2; algebra: digits 3; decimals: concept 3 | Digits dropped into the place chart to make the greatest or smallest number, digit sums added under the chart, two digits swapped to show the change in place value, and missing digits found column by column. | place board (chart, column sums) |
-| 7 | Factor tree, more shapes | extend | 44 | 27 | 51 | 0 | 0 | operations2: remainder 9; divisibility: remainders 10, factor-count 3, nearest-multiple 5, missing-digit 3; hcflcm: remainder 12, bells 4, other 2, three-numbers 8, common-multiples 5, large-hcf 1, hcf-lcm-product 7; mixed: venn 2 | Three trees and a three-circle Venn for HCF or LCM of three numbers, the LCM carried on to a clock time or a count of multiples, and remainders added back. | factor board (tree, Venn, digit rules) |
-| 8 | Equations board, more shapes | extend | 43 | 19 | 46 | 0 | 0 | bodmas: equation 3; squares: root-equation 36; equations: other 15, system 4; fractions: fraction-equation 4 | The equations board with √x as the unknown (then square it), two equations at once (sum and difference), and equations written from words. | flow board (linear generator) |
-| 9 | Fraction wall, more shapes | extend | 41 | 21 | 45 | 0 | 0 | fractions: remaining 10, compare 20, equivalent 15, other 8, story 3, mixed-number 1, lowest-form 1, whole-from-part 4 | The fraction wall used to compare and order (common denominator rows), find a missing numerator, and take fractions of what is left in turn. | fractions board (fraction wall) |
-| 10 | Area and perimeter, more recipes | extend | 45 | 10 | 43 | 0 | 0 | area: inverse 31, composite 6, compare-shapes 7, other 7, cost-tiles 3, circle 1 | The rectangle stage run backwards (side from perimeter or area), with a path or border cut away (outer minus inner), and two shapes with the same perimeter side by side. | geometry board (rectangle stage, unit squares) |
-| 11 | Interest year strip | extend | 25 | 29 | 36 | 0 | 0 | interest: two-accounts 27, find-rate 8, find-time 11, find-principal 6, interest-or-amount 2 | One block of interest per year beside the principal, so rate, time or principal is found by dividing the blocks back out; two accounts side by side. | bar board (interest recipe, tape) |
-| 12 | Triangle facts on the geometry board | extend | 21 | 27 | 31 | 0 | 0 | angles: polygon 1; triangles: angle-sum 21, classify 10, sides 1; area: triangle-sides 15 | A triangle whose angles fill in from the 180° rule (ratios as one tape of parts, isosceles twins), sides tested against each other, and its type named from what was found. | geometry board; tape for angle ratios |
-| 13 | Per-cent bar, more recipes | extend | 25 | 17 | 30 | 0 | 0 | variation: ratio-change 2, ratio-other 1; percentage: whole-from-part 4, change 4, percent-of 7, what-percent 3; profitloss: profit-percent 8, discount 7, cp-from-sp 2; mixed: age-ratio 4 | The bar board's 100% tape, run backwards (whole from a part, cost price from selling price), as a fraction of the whole (what per cent), or twice in a row (successive changes, discounts). | bar board (tape, percent recipe) |
-| 14 | Ratio (unitary) table | new board | 35 | 7 | 33 | 0 | 61 | variation: three-part 7, unitary 28, inverse 7 | Two rows (quantity and cost, men and days) with ÷ and × arrows down to one unit and back up, or a kept product for inverse variation; three-part ratios as one tape. | bar board arithmetic and ledger; tape for three-part ratios |
-| 15 | Angle facts on the geometry board | extend | 20 | 21 | 28 | 0 | 0 | angles: crossing 17, comp-supp 20, parallel 1, other 3 | Crossing lines, straight angles, complements and supplements and parallel lines on the twin stage, with each angle filled in as it is found. | geometry board (angle stage, protractor check) |
-| 16 | Journey board, more shapes | extend | 9 | 11 | 13 | 0 | 0 | speed: two-travellers 9, average-speed 1, stream 2, legs 8 | Two travellers on one road (meeting, racing, who arrives first), a journey in legs with average speed as total distance over total time, and streams. | journey board (road and clock) |
-| 17 | Unit ladder | new board | 0 | 10 | 5 | 0 | 27 | measurement: time 10 | A ladder of units (km, m, cm, mm; kg, g; litre, ml; hours, minutes) where a quantity steps down or up by its factor, then is shared into containers with any remainder shown. | place board slide (× and ÷ by 10, 100, 1000); journey timeline for clock times |
+| 5 | Place board, digits | extend | 73 | 7 | 66 | 0 | 0 | placevalue: place-value 15, digit-sum 26, form-number 11; operations1: missing-digits 2; operations2: missing-digits 6, one-step 12, other 2; algebra: digits 3; decimals: concept 3 | Digits dropped into the place chart to make the greatest or smallest number, digit sums added under the chart, two digits swapped to show the change in place value, and missing digits found column by column. | place board (chart, column sums) |
+| 6 | Factor tree, more shapes | extend | 44 | 27 | 51 | 0 | 0 | operations2: remainder 9; divisibility: remainders 10, factor-count 3, nearest-multiple 5, missing-digit 3; hcflcm: remainder 12, bells 4, other 2, three-numbers 8, common-multiples 5, large-hcf 1, hcf-lcm-product 7; mixed: venn 2 | Three trees and a three-circle Venn for HCF or LCM of three numbers, the LCM carried on to a clock time or a count of multiples, and remainders added back. | factor board (tree, Venn, digit rules) |
+| 7 | Equations board, more shapes | extend | 43 | 19 | 46 | 0 | 0 | bodmas: equation 3; squares: root-equation 36; equations: other 15, system 4; fractions: fraction-equation 4 | The equations board with √x as the unknown (then square it), two equations at once (sum and difference), and equations written from words. | flow board (linear generator) |
+| 8 | Fraction wall, more shapes | extend | 41 | 21 | 45 | 0 | 0 | fractions: remaining 10, compare 20, equivalent 15, other 8, story 3, mixed-number 1, lowest-form 1, whole-from-part 4 | The fraction wall used to compare and order (common denominator rows), find a missing numerator, and take fractions of what is left in turn. | fractions board (fraction wall) |
+| 9 | Area and perimeter, more recipes | extend | 45 | 10 | 43 | 0 | 0 | area: inverse 31, composite 6, compare-shapes 7, other 7, cost-tiles 3, circle 1 | The rectangle stage run backwards (side from perimeter or area), with a path or border cut away (outer minus inner), and two shapes with the same perimeter side by side. | geometry board (rectangle stage, unit squares) |
+| 10 | Interest year strip | extend | 25 | 29 | 36 | 0 | 0 | interest: two-accounts 27, find-rate 8, find-time 11, find-principal 6, interest-or-amount 2 | One block of interest per year beside the principal, so rate, time or principal is found by dividing the blocks back out; two accounts side by side. | bar board (interest recipe, tape) |
+| 11 | Triangle facts on the geometry board | extend | 21 | 27 | 31 | 0 | 0 | angles: polygon 1; triangles: angle-sum 21, classify 10, sides 1; area: triangle-sides 15 | A triangle whose angles fill in from the 180° rule (ratios as one tape of parts, isosceles twins), sides tested against each other, and its type named from what was found. | geometry board; tape for angle ratios |
+| 12 | Per-cent bar, more recipes | extend | 25 | 17 | 30 | 0 | 0 | variation: ratio-change 2, ratio-other 1; percentage: whole-from-part 4, change 4, percent-of 7, what-percent 3; profitloss: profit-percent 8, discount 7, cp-from-sp 2; mixed: age-ratio 4 | The bar board's 100% tape, run backwards (whole from a part, cost price from selling price), as a fraction of the whole (what per cent), or twice in a row (successive changes, discounts). | bar board (tape, percent recipe) |
+| 13 | Ratio (unitary) table | new board | 35 | 7 | 33 | 0 | 61 | variation: three-part 7, unitary 28, inverse 7 | Two rows (quantity and cost, men and days) with ÷ and × arrows down to one unit and back up, or a kept product for inverse variation; three-part ratios as one tape. | bar board arithmetic and ledger; tape for three-part ratios |
+| 14 | Angle facts on the geometry board | extend | 20 | 21 | 28 | 0 | 0 | angles: crossing 17, comp-supp 20, parallel 1, other 3 | Crossing lines, straight angles, complements and supplements and parallel lines on the twin stage, with each angle filled in as it is found. | geometry board (angle stage, protractor check) |
+| 15 | Journey board, more shapes | extend | 9 | 11 | 13 | 0 | 0 | speed: two-travellers 9, average-speed 1, stream 2, legs 8 | Two travellers on one road (meeting, racing, who arrives first), a journey in legs with average speed as total distance over total time, and streams. | journey board (road and clock) |
+| 16 | Unit ladder | new board | 0 | 10 | 5 | 0 | 27 | measurement: time 10 | A ladder of units (km, m, cm, mm; kg, g; litre, ml; hours, minutes) where a quantity steps down or up by its factor, then is shared into containers with any remainder shown. | place board slide (× and ÷ by 10, 100, 1000); journey timeline for clock times |
+| 17 | Counting boxes | new board | 0 | 1 | 1 | 0 | 0 | placevalue: count-digits 1 | One box per digit place with the number of choices written in it and multiplied; ranges of numbers as a strip counted in steps (odd, even, multiples); page digits by blocks of 1-, 2- and 3-digit numbers. | place chart (digit slots); tape for ranges |
 
 ## 6. Coverage reachable if every family is built
 
@@ -502,10 +490,10 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 | Angles & Lines | 156 | 83 | 20 | 22 | 125 | 80% | 111 | 71% | 24 |
 | Triangles | 41 | 9 | 21 | 11 | 41 | 100% | 32 | 78% | 0 |
 | Area & Perimeter | 187 | 110 | 45 | 30 | 185 | 99% | 163 | 87% | 0 |
-| Counting & Number Formation | 89 | 0 | 85 | 3 | 88 | 99% | 74 | 83% | 0 |
+| Counting & Number Formation | 89 | 89 | 0 | 0 | 89 | 100% | 89 | 100% | 0 |
 | Measurement | 79 | 31 | 0 | 10 | 41 | 52% | 36 | 46% | 27 |
 | Mixed Problem Solving | 65 | 0 | 26 | 16 | 42 | 65% | 30 | 46% | 0 |
-| **All Grade 5** | **3336** | **1919** | **745** | **403** | **3067** | **92%** | **2753** | **83%** | **112** |
+| **All Grade 5** | **3336** | **2008** | **660** | **400** | **3068** | **92%** | **2768** | **83%** | **112** |
 
 Topics under 70% even on the likely count: `gr5_divisibility`, `gr5_squares`, `gr5_sequences`, `gr5_measurement`, `gr5_mixed`.
 
@@ -532,8 +520,8 @@ Groups with no family proposed (reasoning, words, one-off puzzles; they keep the
 | Group | Questions |
 |---|---:|
 | Key is "None of these", "All of these" or "data inadequate" | 23 |
-| Other | 14 |
 | Number puzzles (palindromes, reversed digits, clues) | 13 |
+| Other | 13 |
 | Measurement puzzles (overlaps, cuts, posts, leaks) | 11 |
 | Write an expression or equation from words (answer has letters) | 9 |
 | Which statement is true | 7 |
@@ -545,7 +533,7 @@ Groups with no family proposed (reasoning, words, one-off puzzles; they keep the
 | Long sums in a story, patterns and carry questions | 3 |
 | Form the equation from words (answer is an equation) | 3 |
 | Units digit of a product or sum | 2 |
-| **Total** | **110** |
+| **Total** | **109** |
 
 
 <!-- census:end -->

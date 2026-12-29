@@ -44,7 +44,7 @@ const FLOORS: Record<string, number> = {
   gr5_angles: 83,
   gr5_triangles: 9,
   gr5_area: 110,
-  gr5_counting: 0,
+  gr5_counting: 89,
   gr5_measurement: 31,
   gr5_mixed: 0,
 };
