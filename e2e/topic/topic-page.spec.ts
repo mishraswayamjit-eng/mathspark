@@ -32,7 +32,7 @@ test.describe('Topic page — /topic/gr5_fractions', () => {
     await waitForDataLoad(page);
 
     const doGroup = page.locator('[data-testid="topic-group-do"]');
-    await expect(doGroup.getByRole('heading', { level: 2, name: 'Do' })).toBeVisible({ timeout: 15_000 });
+    await expect(doGroup.getByRole('heading', { level: 2, name: 'Practise it' })).toBeVisible({ timeout: 15_000 });
 
     // Practise is the first row and says what the practice is
     const firstRow = doGroup.locator('li').first();
