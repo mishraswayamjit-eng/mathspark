@@ -249,6 +249,52 @@ export interface SumGapFact {
   total: Q;
 }
 
+/** One share given and how many more (or fewer) the other has; the chip says both together. */
+export interface MoreTotalFact {
+  /** The bigger share (its last part is the gap) and the smaller one. */
+  big: string;
+  small: string;
+  gap: Q;
+  /** Which share the story gives, and its size. */
+  known: 'big' | 'small';
+  value: Q;
+  /** The chip that rings both together. */
+  chip: string;
+}
+
+/**
+ * One tape that moves in equal steps (design/living-maths/boards/mixed-speed-round2.md): ages given
+ * only as a sum, so every one of `per` people moves by the same years; or a balance put right by
+ * the same amount twice. The tape is drawn at the larger total; its first part is the smaller
+ * total, then `per` equal pieces for each step.
+ */
+export interface StepsFact {
+  bar: string;
+  /** How many pieces each step adds or takes: the number of people (1 for a balance). */
+  per: number;
+  /** Who moves: one name per person (empty for a balance). */
+  names: string[];
+  /** Each step's size (years, rupees), in the order the story takes them from the known total. */
+  steps: Q[];
+  /** Later or more (+1), earlier or less (−1). */
+  dir: 1 | -1;
+  /** The total the story gives, and the one it asks for. */
+  known: Q;
+  asked: Q;
+}
+
+/** An average before and after a newcomer joins: two tapes of one length. */
+export interface AverageJoinFact {
+  /** The old level (count parts of the old average) with the newcomer on the end. */
+  before: string;
+  /** The new level: count + 1 equal parts of the new average. */
+  after: string;
+  count: number;
+  mean: Q;
+  added: Q;
+  newMean: Q;
+}
+
 /** Two accounts' interest put together: the chip says the first's interest plus (or less) the second's. */
 export interface CombineFact {
   chip: string;
@@ -262,4 +308,7 @@ export interface BarFacts {
   ages?: AgesFact;
   average?: AverageFact;
   sumGap?: SumGapFact;
+  steps?: StepsFact;
+  averageJoin?: AverageJoinFact;
+  moreTotal?: MoreTotalFact;
 }
