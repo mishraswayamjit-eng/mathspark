@@ -118,7 +118,7 @@ export default function LivingBoardsGallery({ searchParams }: { searchParams: { 
   const counts = searchParams.count === '1' ? coverage() : null;
 
   return (
-    <main className="min-h-screen bg-canvas pb-24 animate-fade-in">
+    <div className="min-h-screen bg-canvas pb-24 animate-fade-in">
       <header className="sticky top-0 z-10 bg-ink px-4 py-4 text-card">
         <div className="mx-auto max-w-3xl">
           <p className="text-xs uppercase tracking-wide text-card/70">Living Maths · developer gallery</p>
@@ -210,6 +210,6 @@ export default function LivingBoardsGallery({ searchParams }: { searchParams: { 
           </div>
         )}
       </div>
-    </main>
+    </div>
   );
 }

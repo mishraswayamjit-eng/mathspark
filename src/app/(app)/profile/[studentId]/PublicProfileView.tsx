@@ -27,7 +27,8 @@ function Frame({ title, onBack, children }: { title: string; onBack: () => void;
   return (
     <WidePage className="mx-auto max-w-[960px] min-h-screen pb-24 tab:px-8 tab:pb-12">
       <PageHeader title={title} onBack={onBack} backLabel="Back" />
-      <main className="px-4 pt-4 tab:pt-1">{children}</main>
+      {/* The shell's <main> already holds the page: one main per page. */}
+      <div className="px-4 pt-4 tab:pt-1">{children}</div>
     </WidePage>
   );
 }
