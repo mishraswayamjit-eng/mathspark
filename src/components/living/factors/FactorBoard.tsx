@@ -8,8 +8,9 @@ import { boxRoomOf, onStage } from './stage';
 import { factorBoardAt, type FactorBoardState } from '@/lib/living/factors/state';
 import { BOARD_W, factorLayout, middleSlots, type Ellipse, type FactorLayout, type Pt } from '@/lib/living/factors/layout';
 import { lineSource, type FactorAsk, type FactorMiss, type FactorScene, type Region, type Side } from '@/lib/living/factors/types';
-import { isDigitScene, type FactorBoardScene } from '@/lib/living/factors/digitTypes';
+import { isDigitScene, isRowsScene, type FactorBoardScene } from '@/lib/living/factors/digitTypes';
 import DigitBoard from './DigitBoard';
+import RowsBoard from './RowsBoard';
 
 /**
  * The factor tree and Venn board (Living Maths).
@@ -67,10 +68,11 @@ function regionInk(region: Region): string {
   return region === 'left' ? INK[0] : region === 'right' ? INK[1] : 'var(--color-ink)';
 }
 
-/** The factor tree board draws two kinds of scene: trees and a Venn (HCF, LCM), or a digit test. */
+/** The factor tree board draws three kinds of scene: trees and a Venn (HCF, LCM), a digit test, or prime rows. */
 export default function FactorBoard(props: LivingBoardProps<FactorBoardScene>) {
   const { scene } = props;
   if (isDigitScene(scene)) return <DigitBoard {...props} scene={scene} />;
+  if (isRowsScene(scene)) return <RowsBoard {...props} scene={scene} />;
   return <TreeBoard {...props} scene={scene} />;
 }
 
