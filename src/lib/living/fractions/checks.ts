@@ -105,7 +105,7 @@ function runsOk(runs: Run[], where: string, out: string[]): void {
   }
 }
 
-function pictureProblems(p: Picture, where: string): string[] {
+function pictureProblems(p: Picture, where: string, hiddenWhole = false): string[] {
   const out: string[] = [];
   runsOk(p.runs, where, out);
   if (p.kind === 'bar') {
@@ -120,7 +120,8 @@ function pictureProblems(p: Picture, where: string): string[] {
     if (runCount(p.runs, ['a', 'b', 'taken']) > p.groups) out.push(`${where}: more groups shaded than there are`);
     if (p.show === 'counters' && p.total > MAX_COUNTERS) out.push(`${where}: too many counters to draw`);
     // A whole not worked out yet shows "?" in its groups, and its symbol is only what the question gives.
-    if (p.hide && (p.show !== 'numbers' || p.counts !== 'b')) out.push(`${where}: hidden numbers only count the part the question gives`);
+    // (For a top and bottom found from their total, that total is what the question gives.)
+    if (p.hide && (p.show !== 'numbers' || p.counts !== (hiddenWhole ? 'all' : 'b'))) out.push(`${where}: hidden numbers only count the part the question gives`);
   }
   if (out.length > 0) return out;
   // The shared tape's own rules: each whole is exactly 1, cut into equal parts.
@@ -261,10 +262,27 @@ function expected(scene: FractionsScene): { value: Q; written?: string } | null 
     const w = wholeWorked(q);
     return w ? { value: w.answer } : null;
   }
-  if (q.shape === 'missingBottom' || q.shape === 'missingTop' || q.shape === 'midpoint') {
+  if (q.shape === 'chainPair') {
+    const v = namesOf(q);
+    const [a, b] = q.ask.minus;
+    return v && v[a] && v[b] ? { value: R.sub(v[a], v[b]) } : null;
+  }
+  if (q.shape === 'missingBottom' || q.shape === 'missingTop' || q.shape === 'midpoint' || q.shape === 'boxes') {
     const v = namesOf(q);
     const name = q.shape === 'midpoint' ? q.name : 'n';
     return v && v[name] ? { value: v[name] } : null;
+  }
+  if (q.shape === 'extreme') {
+    // The one choice beyond every other, exactly.
+    const vs = q.options.map((o) => R.q(o.n, o.d));
+    const best = q.options.filter((_, i) => vs.every((v, j) => j === i || R.cmp(vs[i], v) * (q.pick === 'greatest' ? 1 : -1) > 0));
+    return best.length === 1 ? { value: R.q(best[0].n, best[0].d), written: best[0].n + '/' + best[0].d } : null;
+  }
+  if (q.shape === 'spread') {
+    const vs = q.options.map((o) => R.q(o.n, o.d));
+    const top = vs.reduce((m, v) => (R.cmp(v, m) > 0 ? v : m));
+    const low = vs.reduce((m, v) => (R.cmp(v, m) < 0 ? v : m));
+    return R.cmp(top, low) > 0 ? { value: R.sub(top, low) } : null;
   }
   if (q.shape === 'between') {
     const lo = R.q(q.lo.n, q.lo.d);
@@ -298,6 +316,13 @@ function expected(scene: FractionsScene): { value: Q; written?: string } | null 
     }
     case 'lowest':
       return { value: fx, written: fx.n + '/' + fx.d };
+    case 'partsTotal': {
+      // Every equal fraction is the lowest form times one number; the top and bottom share the total.
+      const s = fx.n + fx.d;
+      if (q.total % s !== 0) return null;
+      const per = q.total / s;
+      return { value: R.q(per * (q.ask === 'top' ? fx.n : fx.d)) };
+    }
     case 'repeat': {
       const top = R.mul(R.mul(fx, R.q(q.times)), R.q(q.d));
       return top.d === 1 ? { value: top } : null;
@@ -323,6 +348,24 @@ export function namesOf(q: FractionsScene['question']): Record<string, Q> | null
     }
     case 'midpoint':
       return { [q.name]: R.div(R.add(R.q(q.a.n, q.a.d), R.q(q.b.n, q.b.d)), R.q(2)) };
+    case 'chainPair': {
+      // Each top is the fraction times its bottom.
+      const out: Record<string, Q> = {};
+      for (const s of q.slots) {
+        const top = R.mul(R.q(q.x.n, q.x.d), R.q(s.d));
+        if (top.d !== 1) return null;
+        out[s.name] = top;
+      }
+      return out;
+    }
+    case 'boxes': {
+      // The tops, known and boxed, make (total − the wholes) wholes of d pieces.
+      const wholes = q.parts.reduce((s, p) => s + p.whole, 0);
+      const known = q.parts.reduce((s, p) => s + (p.n ?? 0), 0);
+      const boxes = q.parts.filter((p) => p.n === null).length;
+      const n = R.div(R.q((q.total - wholes) * q.d - known), R.q(boxes || 1));
+      return boxes > 0 && n.d === 1 && n.n >= 0 ? { n } : null;
+    }
     default:
       return null;
   }
@@ -401,9 +444,13 @@ function drawnProblems(scene: FractionsScene, drawn: Picture[], rows: number[] =
       return drawn.length === 1 && !!n && p.kind === 'bar' && n.d === 1 && p.parts === n.n && runCount(p.runs, ['taken']) === 0 &&
         JSON.stringify(p.runs.map((r) => r.count)) === JSON.stringify(q.tops) ? [] : ['the first row is not the tops over the bottom we found'];
     }
-    case 'missingTop':
-      // The whole left over, as pieces, and the fraction part of the mixed number.
-      return drawn.length === 2 && isBar(drawn[0], (q.to.whole - q.whole) * q.d, q.d) && isBar(drawn[1], q.to.n, q.d) ? [] : ['the first rows are not what is left to make'];
+    case 'missingTop': {
+      // The whole left over, as pieces, and the fraction part of the mixed number; or, for
+      // more wholes than the wall holds, one whole in pieces (the rest is written).
+      const k = q.to.whole - q.whole;
+      if (k > 1) return drawn.length === 1 && isBar(drawn[0], q.d, q.d) ? [] : ['the first row is not one whole in pieces'];
+      return drawn.length === 2 && isBar(drawn[0], k * q.d, q.d) && isBar(drawn[1], q.to.n, q.d) ? [] : ['the first rows are not what is left to make'];
+    }
     case 'repeat':
       // Every lot drawn (then gathered), or one lot when the sum is too long to draw.
       return (drawn.length === q.times || drawn.length === 1) && drawn.every((p) => isBar(p, q.x.n, q.x.d)) ? [] : ['the first rows are not the lots we add'];
@@ -414,6 +461,24 @@ function drawnProblems(scene: FractionsScene, drawn: Picture[], rows: number[] =
     }
     case 'midpoint':
       return drawn.length === 2 && isBar(drawn[0], q.a.n, q.a.d) && isBar(drawn[1], q.b.n, q.b.d) ? [] : ['the first rows are not the two ends'];
+    case 'chainPair':
+      // The fraction, in its lowest form, as the first unknown's pieces.
+      return drawn.length === 1 && drawn[0].kind === 'bar' && drawn[0].parts === q.slots[0].d && drawnAsLowest(scene, drawn[0], rows[0], q.x) ? [] : ['the first row is not the fraction in its lowest form'];
+    case 'boxes': {
+      // What the fractions must make, in pieces: the tops known, then the boxes.
+      const wholes = q.parts.reduce((s, p) => s + p.whole, 0);
+      return drawn.length === 1 && isBar(drawn[0], (q.total - wholes) * q.d, q.d) ? [] : ['the first row is not what the fractions must make'];
+    }
+    case 'extreme':
+    case 'spread':
+      // Every choice, as given.
+      return drawn.length === q.options.length && q.options.every((o, i) => isBar(drawn[i], o.n, o.d)) ? [] : ['the first rows are not the choices'];
+    case 'partsTotal': {
+      // The total, hidden, in top-and-bottom parts: the top's parts, then the bottom's.
+      const p = drawn[0];
+      return drawn.length === 1 && rows[0] === 1 && p.kind === 'groups' && p.total === q.total && p.groups === q.x.n + q.x.d && p.hide && p.counts === 'all' &&
+        JSON.stringify(p.runs.map((r) => [r.ink, r.count])) === JSON.stringify([['a', q.x.n], ['b', q.x.d]]) ? [] : ['the first row is not the total in top and bottom parts'];
+    }
   }
 }
 
@@ -448,7 +513,7 @@ export function fractionsProblems(scene: FractionsScene): string[] {
       if (!frame.say || !frame.say.trim()) out.push(`${fw}: says nothing`);
       if (FORBIDDEN.test(frame.say)) out.push(`${fw}: says a word we never use`);
       if (frame.picture) {
-        out.push(...pictureProblems(frame.picture, fw));
+        out.push(...pictureProblems(frame.picture, fw, scene.question.shape === 'partsTotal'));
         const draws = frame.move?.kind === 'draw';
         if (!draws) initial = false;
         if (draws && !initial) out.push(`${fw}: drawn after the working began`);
@@ -491,7 +556,7 @@ export function fractionsProblems(scene: FractionsScene): string[] {
         for (const [k, br] of Object.entries(a.breaks ?? {})) {
           const bw = `${fw}, breakage for choice ${Number(k) + 1}`;
           if (Number(k) === a.answer || Number(k) < 0 || Number(k) >= a.choices.length) out.push(`${bw}: drawn for the choice that works`);
-          out.push(...pictureProblems(br.picture, bw));
+          out.push(...pictureProblems(br.picture, bw, scene.question.shape === 'partsTotal'));
           const against = br.against <= l ? (br.against < l ? finalPicture(scene.lines[br.against]) : pictureAt(line, Math.max(0, f - 1))) : null;
           if (!against || against.kind !== 'bar') { out.push(`${bw}: compared with a bar that is not there`); continue; }
           const v = tokenValue(br.sym[0]);
@@ -520,8 +585,9 @@ export function fractionsProblems(scene: FractionsScene): string[] {
       const t = r ? line.tokens[r.token] : undefined;
       if (!r || !t || t.kind === 'op') out.push(`${where}: the ring is on nothing`);
       else {
-        const written = r.top ? (t.kind === 'frac' ? String(t.n) : '') : tokenText(t);
-        const value = r.top ? (t.kind === 'frac' ? R.q(t.n) : null) : tokenValue(t);
+        const part = r.top ? 'n' : r.bottom ? 'd' : null;
+        const written = part ? (t.kind === 'frac' ? String(t[part]) : '') : tokenText(t);
+        const value = part ? (t.kind === 'frac' ? R.q(t[part]) : null) : tokenValue(t);
         if (written !== scene.answer.keyed) out.push(`${where}: the ring shows ${written}, the key is ${scene.answer.keyed}`);
         if (!value || !R.eq(value, R.q(scene.answer.value.n, scene.answer.value.d))) out.push(`${where}: the ringed value is not the answer`);
       }
@@ -578,6 +644,14 @@ function answerStatesQuestion(scene: FractionsScene, line: FracLine, where: stri
       // The working's last step, ending on the ringed answer.
       ok = t.length === 5 && op(3, '=') && line.ringAt?.token === 4;
       break;
+    case 'chainPair': {
+      // "m − y = 9 − 3 = 6", ringed on the end.
+      const [a, b] = q.ask.minus;
+      ok = t.length === 9 && t[0]?.kind === 'name' && t[0].name === a && op(1, '−') && t[2]?.kind === 'name' && t[2].name === b && op(3, '=') &&
+        t[4]?.kind === 'num' && op(5, '−') && t[6]?.kind === 'num' && op(7, '=') && line.ringAt?.token === 8;
+      break;
+    }
+    case 'boxes':
     case 'missingBottom':
     case 'missingTop':
     case 'midpoint': {
@@ -591,8 +665,127 @@ function answerStatesQuestion(scene: FractionsScene, line: FracLine, where: stri
     case 'between':
       ok = t.length === 5 && fracEq(t[0], q.lo.n, q.lo.d) && op(1, '<') && op(3, '<') && fracEq(t[4], q.hi.n, q.hi.d) && line.ringAt?.token === 2;
       break;
+    case 'spread': {
+      // The greatest take away the smallest, ringed on what is left.
+      const [G, S] = spreadEnds(q.options);
+      ok = t.length === 5 && fracEq(t[0], G.n, G.d) && op(1, '−') && fracEq(t[2], S.n, S.d) && op(3, '=') && line.ringAt?.token === 4;
+      break;
+    }
+    case 'extreme': {
+      // The winner first, then choices or a landmark, one sign throughout, the winner ringed.
+      const sign = q.pick === 'greatest' ? '>' : '<';
+      const known = (x: SymToken) => q.options.some((o) => fracEq(x, o.n, o.d)) || fracEq(x, 1, 2) || (x.kind === 'num' && x.v === 1);
+      ok = t.length >= 3 && t.length % 2 === 1 && t[0]?.kind === 'frac' && line.ringAt?.token === 0 &&
+        t.every((x, i) => (i % 2 === 1 ? op(i, sign) : known(x)));
+      break;
+    }
+    case 'partsTotal': {
+      // "3/5 = 27/45", ringed on the number asked for, the two numbers making the total.
+      const f = t[2];
+      ok = t.length === 3 && fracEq(t[0], q.x.n, q.x.d) && op(1, '=') && f?.kind === 'frac' && f.n + f.d === q.total &&
+        line.ringAt?.token === 2 && (q.ask === 'top' ? !!line.ringAt.top : !!line.ringAt.bottom);
+      break;
+    }
   }
   return ok ? [] : [`${where}: the answer row does not start from the question`];
+}
+
+/**
+ * A comparison anyone can see at a glance: the same bottom (compare the tops), the same top
+ * (compare the bottoms), or a fraction against 1 (its top against its bottom) or one half
+ * (twice its top against its bottom).
+ */
+function evident(a: SymToken, b: SymToken): boolean {
+  const one = (x: SymToken) => x.kind === 'num' && x.v === 1;
+  const half = (x: SymToken) => fracEq(x, 1, 2);
+  if (a.kind === 'frac' && b.kind === 'frac') return a.d === b.d || a.n === b.n || half(a) || half(b);
+  return (one(a) && b.kind === 'frac') || (one(b) && a.kind === 'frac');
+}
+
+/**
+ * Greatest or smallest: before the answer, the working shows the winner beyond every other
+ * choice, and shows every step the answer row states. A step is shown by a true line of
+ * evident comparisons ("7/6 > 1", "9/19 < 1/2", "1/11 > 1/12 > 1/22"), or follows from a gap
+ * written as "11/12 = 1 − 1/12": then the fraction is below 1, above one half when the gap is
+ * evidently under one half, and the bigger of two gaps leaves the smaller fraction. Steps chain.
+ */
+function shownOrder(scene: FractionsScene, answerAt: number): (a: string, b: string) => boolean {
+  if (answerAt < 0) return () => false;
+  const key = (t: SymToken) => {
+    const v = tokenValue(t);
+    return v ? `${v.n}/${v.d}` : '';
+  };
+  const less = new Map<string, Set<string>>();
+  const add = (a: string, b: string) => {
+    if (!a || !b) return;
+    if (!less.has(a)) less.set(a, new Set());
+    less.get(a)!.add(b);
+  };
+  const gaps: Array<{ x: string; g: string }> = [];
+  for (const l of scene.lines.slice(0, answerAt)) {
+    const t = l.tokens;
+    if (l.kind !== 'statement' || !lineTrue(t)) continue;
+    if (t.length === 5 && t[0].kind === 'frac' && t[1].kind === 'op' && t[1].op === '=' && t[2].kind === 'num' && t[2].v === 1 &&
+      t[3].kind === 'op' && t[3].op === '−' && t[4].kind === 'frac') {
+      gaps.push({ x: key(t[0]), g: key(t[4]) });
+      add(key(t[0]), '1/1');
+      if (2 * t[4].n < t[4].d) add('1/2', key(t[0]));
+      continue;
+    }
+    const signs = t.filter((_, i) => i % 2 === 1);
+    if (t.length < 3 || t.length % 2 === 0 || signs.some((s) => s.kind !== 'op' || (s.op !== '<' && s.op !== '>'))) continue;
+    if (t.some((x, i) => i % 2 === 0 && x.kind !== 'frac' && x.kind !== 'num')) continue;
+    for (let i = 0; i + 2 < t.length; i += 2) {
+      if (!evident(t[i], t[i + 2])) continue;
+      const up = (t[i + 1] as { op: string }).op === '<';
+      add(key(up ? t[i] : t[i + 2]), key(up ? t[i + 2] : t[i]));
+    }
+  }
+  // Chain the steps, and turn gaps the other way round.
+  for (let grew = true; grew;) {
+    grew = false;
+    const size = () => Array.from(less.values()).reduce((s, v) => s + v.size, 0);
+    const before = size();
+    for (const [a, bs] of Array.from(less)) for (const b of Array.from(bs)) for (const c of Array.from(less.get(b) ?? [])) add(a, c);
+    for (const p of gaps) for (const r of gaps) if (less.get(p.g)?.has(r.g)) add(r.x, p.x);
+    grew = size() > before;
+  }
+  return (a: string, b: string) => !!less.get(a)?.has(b);
+}
+
+/** The greatest and the smallest of the choices, worked out exactly. */
+function spreadEnds(options: Array<{ n: number; d: number }>): [{ n: number; d: number }, { n: number; d: number }] {
+  const c = (a: { n: number; d: number }, b: { n: number; d: number }) => R.cmp(R.q(a.n, a.d), R.q(b.n, b.d));
+  return [options.reduce((m, o) => (c(o, m) > 0 ? o : m)), options.reduce((m, o) => (c(o, m) < 0 ? o : m))];
+}
+
+function shownBeaten(scene: FractionsScene, answerAt: number): string[] {
+  const q = scene.question;
+  if (q.shape !== 'extreme' || answerAt < 0) return [];
+  const lt = shownOrder(scene, answerAt);
+  const key = (t: SymToken) => {
+    const v = tokenValue(t);
+    return v ? `${v.n}/${v.d}` : '';
+  };
+  const out: string[] = [];
+  const want = expected(scene);
+  const W = want ? `${want.value.n}/${want.value.d}` : '';
+  const big = q.pick === 'greatest';
+  for (const o of q.options) {
+    const k = key({ kind: 'frac', n: o.n, d: o.d });
+    if (k !== W && !(big ? lt(k, W) : lt(W, k))) {
+      out.push('a choice is not shown beaten before the answer');
+      break;
+    }
+  }
+  const t = scene.lines[answerAt].tokens;
+  for (let i = 0; i + 2 < t.length; i += 2) {
+    if (!(big ? lt(key(t[i + 2]), key(t[i])) : lt(key(t[i]), key(t[i + 2])))) {
+      out.push('the answer row says more than the working shows');
+      break;
+    }
+  }
+  return out;
 }
 
 /** The like-pieces renaming a comparison uses, written or drawn before it is used. */
@@ -681,6 +874,67 @@ export function workingProblems(scene: FractionsScene): string[] {
     const at = scene.lines.findIndex((l) => l.kind === 'statement' && JSON.stringify(l.tokens) === left);
     const drawAt = scene.lines.findIndex((l) => l.frames.some((f) => f.move?.kind === 'draw'));
     if (at < 0 || at > drawAt) out.push('the whole numbers are not taken away first');
+    const k = q.to.whole - q.whole;
+    if (k > 1) {
+      // The wholes left are written as pieces, then the extra pieces added, before the answer.
+      const seq = (...ts: unknown[]) => JSON.stringify(ts);
+      const row = (want: string) => scene.lines.findIndex((l) => l.kind === 'statement' && JSON.stringify(l.tokens) === want);
+      const timesAt = row(seq({ kind: 'num', v: k }, { kind: 'op', op: '×' }, { kind: 'num', v: q.d }, { kind: 'op', op: '=' }, { kind: 'num', v: k * q.d }));
+      const plusAt = row(seq({ kind: 'num', v: k * q.d }, { kind: 'op', op: '+' }, { kind: 'num', v: q.to.n }, { kind: 'op', op: '=' }, { kind: 'num', v: k * q.d + q.to.n }));
+      if (!(at < timesAt && timesAt < plusAt && plusAt < answerAt)) out.push('the wholes left are not counted in pieces before the answer');
+    }
+  }
+  if (q.shape === 'extreme') out.push(...shownBeaten(scene, answerAt));
+  if (q.shape === 'chainPair') {
+    // Each unknown is found ("y = 3") before the answer uses it, and the first is reached by
+    // dividing the top and the bottom by one number.
+    const v = namesOf(q);
+    const found = (name: string) => scene.lines.findIndex((l, i) => i < answerAt && l.kind === 'statement' && l.tokens.length === 3 &&
+      l.tokens[0].kind === 'name' && l.tokens[0].name === name && l.tokens[2].kind === 'num');
+    if (q.slots.some((s) => found(s.name) < 0)) out.push('an unknown is used before it is found');
+    const g = q.x.d / q.slots[0].d;
+    const first = v?.[q.slots[0].name];
+    const seq = (a: number, b: number, c: number) => JSON.stringify([{ kind: 'num', v: a }, { kind: 'op', op: '÷' }, { kind: 'num', v: b }, { kind: 'op', op: '=' }, { kind: 'num', v: c }]);
+    const row = (want: string) => scene.lines.findIndex((l) => l.kind === 'statement' && JSON.stringify(l.tokens) === want);
+    const bAt = Number.isInteger(g) ? row(seq(q.x.d, g, q.slots[0].d)) : -1;
+    const tAt = Number.isInteger(g) && first ? row(seq(q.x.n, g, first.n)) : -1;
+    if (bAt < 0 || tAt < 0 || tAt !== bAt + 1 || tAt > found(q.slots[0].name)) out.push('the top and the bottom are not divided by one number');
+  }
+  if (q.shape === 'boxes') {
+    // The wholes are added first, and what is left made into pieces.
+    const ws = q.parts.filter((p) => p.whole > 0).map((p) => p.whole);
+    const sum = ws.reduce((s, w) => s + w, 0);
+    const want = JSON.stringify([...ws.flatMap((w, i) => (i === 0 ? [{ kind: 'num', v: w }] : [{ kind: 'op', op: '+' }, { kind: 'num', v: w }])), { kind: 'op', op: '=' }, { kind: 'num', v: sum }]);
+    const addAt = scene.lines.findIndex((l) => l.kind === 'statement' && JSON.stringify(l.tokens) === want);
+    const drawAt = scene.lines.findIndex((l) => l.frames.some((f) => f.move?.kind === 'draw'));
+    if (addAt < 0 || addAt > drawAt) out.push('the whole numbers are not added first');
+  }
+  if (q.shape === 'spread') {
+    // The greatest and the smallest are shown, then taken away in like pieces shown before.
+    const [G, S] = spreadEnds(q.options);
+    const lt = shownOrder(scene, answerAt);
+    const k = (f: { n: number; d: number }) => { const v = R.q(f.n, f.d); return `${v.n}/${v.d}`; };
+    if (q.options.some((o) => (k(o) !== k(G) && !lt(k(o), k(G))) || (k(o) !== k(S) && !lt(k(S), k(o))))) out.push('the greatest and the smallest are not shown before the answer');
+    const at = scene.lines.findIndex((l, i) => {
+      const t = l.tokens;
+      return i < answerAt && l.kind === 'statement' && t.length === 5 && t[0].kind === 'frac' && t[2].kind === 'frac' && t[4].kind === 'frac' &&
+        t[1].kind === 'op' && t[1].op === '−' && t[0].d === t[2].d && t[2].d === t[4].d && k(t[0]) === k(G) && k(t[2]) === k(S);
+    });
+    if (at < 0) out.push('the take-away is not made with like pieces');
+    else if (!renamedBefore(scene, at, scene.lines[at].tokens[0]) || !renamedBefore(scene, at, scene.lines[at].tokens[2])) out.push('the like pieces are used before they are shown');
+  }
+  if (q.shape === 'partsTotal') {
+    // The parts are added, then the total shared over them, then the top and the bottom built from one part.
+    const per = (q.x.n + q.x.d) > 0 ? q.total / (q.x.n + q.x.d) : NaN;
+    const seq = (...ts: unknown[]) => JSON.stringify(ts);
+    const num = (v: number) => ({ kind: 'num', v });
+    const row = (want: string) => scene.lines.findIndex((l) => l.kind === 'statement' && JSON.stringify(l.tokens) === want);
+    const addAt = row(seq(num(q.x.n), { kind: 'op', op: '+' }, num(q.x.d), { kind: 'op', op: '=' }, num(q.x.n + q.x.d)));
+    const shareAt = scene.lines.findIndex((l) => l.frames.some((f) => f.move?.kind === 'count'));
+    if (addAt < 0 || shareAt < 0 || addAt > shareAt) out.push('the parts are not added before the total is shared');
+    const topAt = row(seq(num(q.x.n), { kind: 'op', op: '×' }, num(per), { kind: 'op', op: '=' }, num(q.x.n * per)));
+    const bottomAt = row(seq(num(q.x.d), { kind: 'op', op: '×' }, num(per), { kind: 'op', op: '=' }, num(q.x.d * per)));
+    if (topAt < shareAt || bottomAt < shareAt || topAt > answerAt || bottomAt > answerAt) out.push('the top and the bottom are not built from one part');
   }
   if (q.shape === 'whole' && q.known.rest) {
     const want = JSON.stringify([{ kind: 'frac', n: q.d, d: q.d }, ...q.shown.flatMap((p) => [{ kind: 'op', op: '−' }, { kind: 'frac', n: p.n, d: q.d }]), { kind: 'op', op: '=' }, { kind: 'frac', n: q.known.n, d: q.d }]);

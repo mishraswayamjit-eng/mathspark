@@ -102,6 +102,47 @@ export function parseMoreGiven(givens: string[], written: string[], opening: str
   m = new RegExp(`^A = ${NUM}/${NUM}, B = ${NUM}/${NUM}, ([A-Z]) is halfway\\. ([A-Z]) = \\?$`).exec(a);
   if (m && givens.length === 1 && m[5] === m[6] && m[5] !== 'A' && m[5] !== 'B') return { shape: 'midpoint', a: FR(m[1], m[2]), b: FR(m[3], m[4]), name: m[5] };
 
+  // The greatest or the smallest of the choices: "Smallest? 11/12, 10/11, 21/22, 7/6".
+  m = new RegExp(`^(Greatest|Smallest)\\? (${NUM}/${NUM}(?:, ${NUM}/${NUM}){1,3})$`).exec(a);
+  if (m && givens.length === 1) {
+    const options = m[2].split(', ').map((o) => FR(o.split('/')[0], o.split('/')[1]));
+    return { shape: 'extreme', pick: m[1] === 'Greatest' ? 'greatest' : 'smallest', options };
+  }
+
+  // "3/4, 5/6, 4/5. Greatest − smallest = ?".
+  m = new RegExp(`^(${NUM}/${NUM}(?:, ${NUM}/${NUM}){1,3})\\. Greatest − smallest = \\?$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'spread', options: m[1].split(', ').map((o) => FR(o.split('/')[0], o.split('/')[1])) };
+
+  // Two unknown tops in a chain: "12/52 = y/13 = m/39", the opening asking for "m take away y".
+  m = new RegExp(`^${NUM}/${NUM} = ([a-z])/${NUM} = ([a-z])/${NUM}$`).exec(a);
+  if (m && givens.length === 1) {
+    const want = /We want ([a-z]) take away ([a-z])\./.exec(opening);
+    const names = [m[3], m[5]];
+    if (!want || m[3] === m[5] || !names.includes(want[1]) || !names.includes(want[2])) return null;
+    return { shape: 'chainPair', x: FR(m[1], m[2]), slots: [{ name: m[3], d: Number(m[4]) }, { name: m[5], d: Number(m[6]) }], ask: { minus: [want[1], want[2]] } };
+  }
+
+  // One number in every box: "15 7/17 + 10 □/17 + 7 □/17 + □/17 = 34".
+  m = new RegExp(`^(.+) = ${NUM}$`).exec(a);
+  if (m && givens.length === 1 && a.includes('□')) {
+    const parts: Array<{ whole: number; n: number | null }> = [];
+    let d = 0;
+    for (const bit of m[1].split(' + ')) {
+      const p = /^(?:(\d{1,3}) )?(\d{1,3}|□)\/(\d{1,3})$/.exec(bit);
+      if (!p || (d && Number(p[3]) !== d)) return null;
+      d = Number(p[3]);
+      parts.push({ whole: p[1] ? Number(p[1]) : 0, n: p[2] === '□' ? null : Number(p[2]) });
+    }
+    return parts.length >= 2 ? { shape: 'boxes', d, parts, total: Number(m[2]) } : null;
+  }
+
+  // An equal fraction from its top and bottom's total, asking for one of the two.
+  m = new RegExp(`^Equivalent to ${NUM}/${NUM}\\. Top \\+ bottom = ${NUM}$`).exec(a);
+  if (m && givens.length === 1) {
+    const asked = /What is its (denominator|numerator)\?$/.exec(opening.trim());
+    return asked ? { shape: 'partsTotal', x: FR(m[1], m[2]), total: Number(m[3]), ask: asked[1] === 'denominator' ? 'bottom' : 'top' } : null;
+  }
+
   // A whole found from a part.
   m = new RegExp(`^${NUM}/${NUM} of a number = ${NUM}\\. Half of it = \\?$`).exec(a);
   if (m && givens.length === 1) return { shape: 'whole', d: Number(m[2]), shown: [], known: { n: Number(m[1]), value: Number(m[3]), rest: false }, ask: { kind: 'divide', by: 2 } };
@@ -197,6 +238,10 @@ export function moreFigureAgrees(q: FracQuestion, spec: FigureSpec | undefined):
     }
     case 'missingTop':
       return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.d);
+    case 'extreme':
+    case 'spread':
+      // Bars cut like the choices' own pieces (9/8 drawn as 8/8 and 1/8).
+      return spec.kind === 'fractionBars' && spec.bars.every((b) => q.options.some((o) => o.d === b.parts));
     case 'repeat':
       return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.x.d);
     case 'between':
@@ -317,7 +362,7 @@ export function fractionsFromLesson(
   const title = tidy(g.text);
   const brace = figure?.kind === 'barModel' ? figure.bars[0]?.brace : undefined;
   const scene = buildFractionsScene({ id: questionId, title, question, keyed: correctOptionText })
-    ?? buildMoreScene({ id: questionId, title, question, keyed: correctOptionText, brace });
+    ?? buildMoreScene({ id: questionId, title, question, keyed: correctOptionText, brace, lessonAnswer: answerLine });
   if (!scene) return null;
   const answerRow = scene.lines.find((l) => l.kind === 'answer');
   if (!answerRow || tidy(answerRow.text) !== tidy(answerLine)) return null;

@@ -168,7 +168,7 @@ export interface FracLine {
   /** Picture row: the working note over the symbol. */
   note?: Note;
   /** Answer row: the token ringed, and whether only its top is ("5/7 = 25/35", key 25). */
-  ringAt?: { token: number; top?: boolean };
+  ringAt?: { token: number; top?: boolean; bottom?: boolean };
   frames: FracFrame[];
 }
 
@@ -220,7 +220,17 @@ export type FracQuestion =
   /** "Greater than 1/3 but less than 7/8?": the one option between. */
   | { shape: 'between'; lo: Frac; hi: Frac; options: Frac[] }
   /** "A = 1/5, B = 1/3, C is halfway. C = ?": the fraction halfway, called `name`. */
-  | { shape: 'midpoint'; a: Frac; b: Frac; name: string };
+  | { shape: 'midpoint'; a: Frac; b: Frac; name: string }
+  /** "Equivalent to 3/5. Top + bottom = 72": the equal fraction whose top and bottom make `total`; `ask` names the number wanted. */
+  | { shape: 'partsTotal'; x: Frac; total: number; ask: 'top' | 'bottom' }
+  /** "Greatest? 19/21, 11/15, 23/32, 9/8": the greatest or smallest of the choices. */
+  | { shape: 'extreme'; pick: 'greatest' | 'smallest'; options: Frac[] }
+  /** "3/4, 5/6, 4/5. Greatest − smallest = ?". */
+  | { shape: 'spread'; options: Frac[] }
+  /** "12/52 = y/13 = m/39", then "m − y": two unknown tops in a chain of equal fractions. */
+  | { shape: 'chainPair'; x: Frac; slots: Array<{ name: string; d: number }>; ask: { minus: [string, string] } }
+  /** "15 7/17 + 10 □/17 + 7 □/17 + □/17 = 34": one number `n` in every box (null tops). */
+  | { shape: 'boxes'; d: number; parts: Array<{ whole: number; n: number | null }>; total: number };
 
 export interface FractionsScene extends SceneBase {
   board: 'fractions';

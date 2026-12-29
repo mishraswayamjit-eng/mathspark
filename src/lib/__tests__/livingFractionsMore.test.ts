@@ -94,10 +94,12 @@ function textTrue(text: string, names: Record<string, Fr> = {}): boolean {
 }
 
 const greater = (a: Fr, b: Fr): Fr => (more(a, b) ? a : b);
+const greatest = (xs: Fr[]): Fr => xs.reduce(greater);
+const smallest = (xs: Fr[]): Fr => xs.reduce((a, b) => (more(a, b) ? b : a));
 const missingTop = (a: Fr, d: number): number => (a[0] * d) / a[1];
 
 /** Each newly served question, worked out from its own numbers. */
-const EXPECTED: Record<string, { shape: string; answer: Fr }> = {
+const EXPECTED: Record<string, { shape: string; answer: Fr; names?: Record<string, Fr> }> = {
   BOOST_EXT_G5_WS_B7_004_06: { shape: 'compare', answer: greater([2, 8], [3, 7]) },
   BOOST_EXT_G5_WS_B7_016_05: { shape: 'compare', answer: greater([3, 8], [3, 7]) },
   BOOST_EXT_G5_WS_B7_017_05: { shape: 'compare', answer: greater([1, 7], [3, 8]) },
@@ -142,6 +144,25 @@ const EXPECTED: Record<string, { shape: string; answer: Fr }> = {
   EXT_G5_WS_B7_014: { shape: 'between', answer: ([[1, 6], [17, 24], [11, 12], [13, 24]] as Fr[]).filter((o) => more(o, [1, 3]) && more([5, 8], o))[0] },
   // Halfway between 1/5 and 1/3.
   EXT_G5_FP_2018_008: { shape: 'midpoint', answer: over(plus([1, 5], [1, 3]), fr(2)) },
+  // 8 + n/5 = 11 1/5: n is 5 times what is left.
+  EXT_G5_WS_B7_017: { shape: 'missingTop', answer: times(minus(plus(fr(11), [1, 5]), fr(8)), fr(5)) },
+  // Equal to 3/5, top and bottom making 72: the bottom.
+  G5A_FRACTIONS_009: { shape: 'partsTotal', answer: times(over(fr(72), fr(3 + 5)), fr(5)) },
+  // The greatest or the smallest of the choices.
+  EXT_G5_FP_2019_019: { shape: 'extreme', answer: smallest([[11, 12], [10, 11], [21, 22], [7, 6]]) },
+  EXT_G5_FP_2024_021: { shape: 'extreme', answer: greatest([[15, 17], [11, 13], [9, 19], [10, 21]]) },
+  EXT_G5_WS_B7_009: { shape: 'extreme', answer: greatest([[19, 21], [11, 15], [23, 32], [9, 8]]) },
+  EXT_G5_WS_B7_010: { shape: 'extreme', answer: smallest([[14, 29], [11, 15], [21, 32], [17, 28]]) },
+  // The greatest take away the smallest of 3/4, 5/6, 4/5.
+  EXT_G5_FP_2025_014: { shape: 'spread', answer: minus(greatest([[3, 4], [5, 6], [4, 5]]), smallest([[3, 4], [5, 6], [4, 5]])) },
+  // 12/52 = y/13 = m/39; m − y.
+  EXT_G5_FP_2025_018: {
+    shape: 'chainPair',
+    answer: minus(times([12, 52], fr(39)), times([12, 52], fr(13))),
+    names: { y: times([12, 52], fr(13)), m: times([12, 52], fr(39)) },
+  },
+  // 15 7/17 + 10 n/17 + 7 n/17 + n/17 = 34.
+  EXT_G5_FP_2022_013: { shape: 'boxes', answer: over(minus(times(minus(fr(34), fr(15 + 10 + 7)), fr(17)), fr(7)), fr(3)) },
 };
 
 /** Every question the board serves now and did not serve at 7ed11ed. */
@@ -177,11 +198,12 @@ describe('fraction wall, further shapes: what is newly served', () => {
       // The ring shows the key exactly as written.
       const ans = scene.lines.find((l) => l.kind === 'answer')!;
       const t = ans.tokens[ans.ringAt!.token];
-      const ringed = ans.ringAt!.top ? (t.kind === 'frac' ? String(t.n) : '') : t.kind === 'frac' ? `${t.n}/${t.d}` : t.kind === 'num' ? String(t.v) : '';
+      const ringed = ans.ringAt!.top ? (t.kind === 'frac' ? String(t.n) : '') : ans.ringAt!.bottom ? (t.kind === 'frac' ? String(t.d) : '')
+        : t.kind === 'frac' ? `${t.n}/${t.d}` : t.kind === 'num' ? String(t.v) : '';
       expect(ringed).toBe(key);
       // Every written line, read again as text, is true.
       // A letter on the board stands for the answer this file worked out itself.
-      const names: Record<string, Fr> = { n: EXPECTED[id].answer, C: EXPECTED[id].answer };
+      const names: Record<string, Fr> = EXPECTED[id].names ?? { n: EXPECTED[id].answer, C: EXPECTED[id].answer };
       for (const l of scene.lines) if (l.kind !== 'picture') expect(textTrue(l.text, names), l.text).toBe(true);
       // No fraction is drawn with pieces thinner than the wall allows; none is a decimal.
       for (const l of scene.lines) {
@@ -398,5 +420,122 @@ describe('fraction wall, further shapes: each new truth rule bites', () => {
     // Still true, but it does not take the named part from the whole.
     retext(s, at, [F(6, 7), op('='), F(6, 7)]);
     expect(has(s, 'the rest is not worked out before it is shared')).toBe(true);
+  });
+});
+
+describe('fraction wall, the last shapes: each new truth rule bites', () => {
+  const F = (n: number, d: number): SymToken => ({ kind: 'frac', n, d });
+  const N = (v: number): SymToken => ({ kind: 'num', v });
+  const NAME = (name: string): SymToken => ({ kind: 'name', name });
+  const op = (o: '=' | '>' | '<' | '×' | '÷' | '+' | '−'): SymToken => ({ kind: 'op', op: o });
+  const retext = (s: FractionsScene, l: number, tokens: SymToken[]) => {
+    s.lines[l].tokens = tokens;
+    s.lines[l].text = tokens.map((t) => (t.kind === 'frac' ? `${t.n}/${t.d}` : t.kind === 'num' ? String(t.v) : t.kind === 'name' ? t.name : t.op)).join(' ');
+  };
+  const at = (s: FractionsScene, text: string) => {
+    const i = s.lines.findIndex((l) => l.text === text);
+    if (i < 0) throw new Error('no line ' + text);
+    return i;
+  };
+  const has = (s: FractionsScene, text: string) => fractionsProblems(s).some((p) => p.includes(text));
+
+  it('missing top, more than one whole: the wholes left are counted in pieces before the answer', () => {
+    const s = sceneFor('EXT_G5_WS_B7_017');
+    // Still true, but not the wholes' pieces and then the extra.
+    retext(s, at(s, '15 + 1 = 16'), [N(1), op('+'), N(15), op('='), N(16)]);
+    expect(has(s, 'the wholes left are not counted in pieces')).toBe(true);
+    const t = sceneFor('EXT_G5_WS_B7_017');
+    const p = t.lines[1].frames[0].picture!;
+    if (p.kind === 'bar') p.runs = [{ id: 'a', count: 4, ink: 'a' }];
+    retext(t, 1, [F(4, 5)]);
+    expect(has(t, 'the first row is not one whole in pieces')).toBe(true);
+  });
+
+  it('top and bottom from their total: parts added first, then shared, then built from one part, ringed on what is asked', () => {
+    const s = sceneFor('G5A_FRACTIONS_009');
+    retext(s, 0, [N(5), op('+'), N(3), op('='), N(8)]);
+    expect(has(s, 'the parts are not added before the total is shared')).toBe(true);
+    const t = sceneFor('G5A_FRACTIONS_009');
+    retext(t, at(t, '3 × 9 = 27'), [N(9), op('×'), N(3), op('='), N(27)]);
+    expect(has(t, 'the top and the bottom are not built from one part')).toBe(true);
+    const u = sceneFor('G5A_FRACTIONS_009');
+    const ans = u.lines.find((l) => l.kind === 'answer')!;
+    ans.ringAt = { token: 2, top: true };
+    expect(has(u, 'the ring shows 27')).toBe(true);
+    expect(has(u, 'the answer row does not start from the question')).toBe(true);
+  });
+
+  it('a hidden total counts the whole only when the question gives the total', () => {
+    const s = sceneFor('EXT_G5_WS_B7_028');
+    const p = s.lines[0].frames[0].picture as GroupPicture;
+    p.counts = 'all';
+    expect(has(s, 'hidden numbers only count the part the question gives')).toBe(true);
+  });
+
+  it('greatest or smallest: every choice is shown beaten, by comparisons seen at a glance', () => {
+    const s = sceneFor('EXT_G5_FP_2024_021');
+    // True, but not evident: different tops and bottoms, no landmark.
+    retext(s, at(s, '10/21 < 1/2'), [F(10, 21), op('<'), F(15, 17)]);
+    expect(has(s, 'a choice is not shown beaten before the answer')).toBe(true);
+    const t = sceneFor('EXT_G5_FP_2024_021');
+    // The gap is no longer written as a gap.
+    retext(t, at(t, '15/17 = 1 − 2/17'), [F(15, 17), op('='), F(30, 34)]);
+    expect(has(t, 'a choice is not shown beaten before the answer')).toBe(true);
+  });
+
+  it('greatest or smallest: the answer row says no more than the working shows', () => {
+    const s = sceneFor('EXT_G5_FP_2019_019');
+    retext(s, at(s, '1/11 > 1/12 > 1/22'), [F(1, 11), op('>'), F(1, 22)]);
+    expect(has(s, 'the answer row says more than the working shows')).toBe(true);
+  });
+
+  it('greatest take away smallest: both ends shown, then taken away in like pieces', () => {
+    const s = sceneFor('EXT_G5_FP_2025_014');
+    retext(s, at(s, '1/4 > 1/5 > 1/6'), [F(1, 4), op('>'), F(1, 6)]);
+    expect(has(s, 'the greatest and the smallest are not shown before the answer')).toBe(true);
+    const t = sceneFor('EXT_G5_FP_2025_014');
+    retext(t, at(t, '10/12 − 9/12 = 1/12'), [F(5, 6), op('−'), F(3, 4), op('='), F(1, 12)]);
+    expect(has(t, 'the take-away is not made with like pieces')).toBe(true);
+  });
+
+  it('chain of equal fractions: one number for the top and the bottom, each unknown found before it is used', () => {
+    const s = sceneFor('EXT_G5_FP_2025_018');
+    retext(s, at(s, '12 ÷ 4 = 3'), [N(12), op('÷'), N(3), op('='), N(4)]);
+    expect(has(s, 'the top and the bottom are not divided by one number')).toBe(true);
+    const t = sceneFor('EXT_G5_FP_2025_018');
+    retext(t, at(t, 'y = 3'), [N(3), op('='), N(3)]);
+    expect(has(t, 'an unknown is used before it is found')).toBe(true);
+    const u = sceneFor('EXT_G5_FP_2025_018');
+    retext(u, at(u, 'm = 9'), [NAME('m'), op('='), N(8)]);
+    expect(has(u, '"m = 8" is not true')).toBe(true);
+  });
+
+  it('one number in every box: the whole numbers are added first, and the bar is what the fractions make', () => {
+    const s = sceneFor('EXT_G5_FP_2022_013');
+    retext(s, 0, [N(10), op('+'), N(15), op('+'), N(7), op('='), N(32)]);
+    expect(has(s, 'the whole numbers are not added first')).toBe(true);
+    const t = sceneFor('EXT_G5_FP_2022_013');
+    const p = t.lines[2].frames[0].picture!;
+    if (p.kind === 'bar') p.runs = [{ id: 'k', count: 7, ink: 'a' }, { id: 'x', count: 10, ink: 'b' }];
+    if (p.kind === 'bar') p.wholes = 1;
+    retext(t, 2, [F(17, 17)]);
+    expect(has(t, 'the first row is not what the fractions must make')).toBe(true);
+  });
+
+  it('reads the last shapes from the given lines', () => {
+    expect(parseMoreGiven(['Smallest?  11/12,  10/11,  21/22,  7/6'], [], '')).toEqual({
+      shape: 'extreme', pick: 'smallest', options: [{ n: 11, d: 12 }, { n: 10, d: 11 }, { n: 21, d: 22 }, { n: 7, d: 6 }],
+    });
+    expect(parseMoreGiven(['3/4,  5/6,  4/5.  Greatest − smallest = ?'], [], '')).toEqual({ shape: 'spread', options: [{ n: 3, d: 4 }, { n: 5, d: 6 }, { n: 4, d: 5 }] });
+    expect(parseMoreGiven(['Equivalent to 3/5. Top + bottom = 72'], [], 'What is its denominator?')).toEqual({ shape: 'partsTotal', x: { n: 3, d: 5 }, total: 72, ask: 'bottom' });
+    expect(parseMoreGiven(['Equivalent to 3/5. Top + bottom = 72'], [], 'What is it?')).toBeNull();
+    expect(parseMoreGiven(['12/52 = y/13 = m/39'], [], 'We want m take away y.')).toEqual({
+      shape: 'chainPair', x: { n: 12, d: 52 }, slots: [{ name: 'y', d: 13 }, { name: 'm', d: 39 }], ask: { minus: ['m', 'y'] },
+    });
+    expect(parseMoreGiven(['12/52 = y/13 = m/39'], [], 'We want m.')).toBeNull();
+    expect(parseMoreGiven(['15 7/17 + 10 □/17 + 7 □/17 + □/17 = 34'], [], '')).toEqual({
+      shape: 'boxes', d: 17, total: 34, parts: [{ whole: 15, n: 7 }, { whole: 10, n: null }, { whole: 7, n: null }, { whole: 0, n: null }],
+    });
+    expect(parseMoreGiven(['15 7/17 + 10 □/16 = 34'], [], '')).toBeNull();
   });
 });

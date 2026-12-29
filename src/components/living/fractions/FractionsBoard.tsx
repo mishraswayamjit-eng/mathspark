@@ -731,7 +731,9 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
                     borderWidth: Math.max(3, Math.round(3 * Math.min(g, 1.6))),
                     ...(ring.top && t.kind === 'frac'
                       ? { left: -9 * g, right: -9 * g, top: -5 * g, height: 27 * g }
-                      : { left: -11 * g, right: -11 * g, top: -6 * g, bottom: -6 * g }),
+                      : ring.bottom && t.kind === 'frac'
+                        ? { left: -9 * g, right: -9 * g, bottom: -5 * g, height: 27 * g }
+                        : { left: -11 * g, right: -11 * g, top: -6 * g, bottom: -6 * g }),
                   }}
                 />
               )}
