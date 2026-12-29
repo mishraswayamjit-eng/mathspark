@@ -45,9 +45,9 @@ const RULES: Array<{ name: string; re: RegExp; max: number; use: string }> = [
 
 // Baselines, measured when the rule was added (28 Dec 2026). Lower them as screens are cleaned.
 function MAX_XS(): number { return 2; }
-function MAX_SM(): number { return 1; }
+function MAX_SM(): number { return 0; }
 function MAX_PX(): number { return 36; }
-function MAX_UPPER(): number { return 6; }
+function MAX_UPPER(): number { return 5; }
 function MAX_DUO(): number { return 0; }
 
 describe('design ratchet', () => {
@@ -173,10 +173,10 @@ const NOTEBOOK_RULES: Array<{ name: string; re: RegExp; keep: (f: string) => boo
 // EMOJI_SHELL 8: SparkyPanel chip labels 7, AvatarLink fallback 1.
 function MAX_HEX(): number { return 25; }
 function MAX_EMOJI_UI(): number { return 0; }
-function MAX_EMOJI_SHELL(): number { return 8; }
+function MAX_EMOJI_SHELL(): number { return 1; }
 function MAX_HAND(): number { return 0; }
-function MAX_MAXW_LG(): number { return 95; }
-function MAX_EMOJI_PROP(): number { return 50; }
+function MAX_MAXW_LG(): number { return 80; }
+function MAX_EMOJI_PROP(): number { return 41; }
 
 describe('design ratchet: Notebook look', () => {
   for (const rule of NOTEBOOK_RULES) {
