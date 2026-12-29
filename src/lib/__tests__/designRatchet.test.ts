@@ -171,12 +171,12 @@ const NOTEBOOK_RULES: Array<{ name: string; re: RegExp; keep: (f: string) => boo
 // HEX 25: interactive question controls 10, Confetti 6, global-error (inline
 //   styles, no CSS) 6, profile 2, layout theme colour 1.
 // EMOJI_SHELL 8: SparkyPanel chip labels 7, AvatarLink fallback 1.
-function MAX_HEX(): number { return 25; }
+function MAX_HEX(): number { return 23; }
 function MAX_EMOJI_UI(): number { return 0; }
 function MAX_EMOJI_SHELL(): number { return 8; }
 function MAX_HAND(): number { return 0; }
-function MAX_MAXW_LG(): number { return 95; }
-function MAX_EMOJI_PROP(): number { return 50; }
+function MAX_MAXW_LG(): number { return 80; }
+function MAX_EMOJI_PROP(): number { return 37; }
 
 describe('design ratchet: Notebook look', () => {
   for (const rule of NOTEBOOK_RULES) {
