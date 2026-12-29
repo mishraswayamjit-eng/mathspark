@@ -15,6 +15,7 @@ import EmptyState from '@/components/ui/EmptyState';
 import LoadingState from '@/components/ui/LoadingState';
 import { StatusPill } from '@/components/ui/ListRow';
 import type { RowTone } from '@/components/ui/ListRow';
+import ExamGoalForm from './ExamGoalForm';
 
 // ─── Constants ─────────────────────────────────────────────────────────────────
 
@@ -242,6 +243,8 @@ export default function ParentDashboardPage() {
             })}
           </ul>
         </Card>
+
+        <ExamGoalForm studentId={studentId} childName={student.name} />
 
         {/* ── Encouragement messages ────────────────────────────────────── */}
         <Card as="section">

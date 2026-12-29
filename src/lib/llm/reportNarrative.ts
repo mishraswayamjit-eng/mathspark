@@ -21,7 +21,7 @@ export interface ReportNarrativeInput {
  * the email always has a warm closing even when the LLM is unavailable.
  */
 export function staticReportNarrative(studentName: string): string {
-  return `Keep encouraging ${studentName} — they're working hard and growing every day! Every question they practice builds math confidence for their future. 🚀`;
+  return `${studentName} put in real work this week. A word from you about it goes a long way.`;
 }
 
 /**
@@ -33,14 +33,14 @@ export async function generateReportNarrative(input: ReportNarrativeInput): Prom
   if (!isLlmConfigured()) return staticReportNarrative(input.studentName);
 
   try {
-    const system = `You are MathSpark writing a short, warm note to a PARENT about their child's week of math practice. Be specific and encouraging, celebrate effort and strengths first, and gently point to one area to keep practicing. 2–3 sentences. Address the parent (not the child). Do NOT invent any statistics — only reference what is provided.
+    const system = `You are MathSpark writing a short, warm note to a PARENT about their child's week of math practice. Be specific and encouraging, celebrate effort and strengths first, and gently point to one area to keep practicing. 2–3 sentences. Address the parent (not the child). Do NOT invent any statistics — only reference what is provided. Never say the child is weak, behind or failing: say where they are and what helps next. Use British spelling ("maths", "practise" as the verb).
 
 ${kidSafeRules(input.grade)}`;
 
     const context = [
       `Child's name: ${input.studentName}`,
       `Correct answers this week: ${input.weeklyCorrect}`,
-      `Overall accuracy: ${input.accuracy}%`,
+      `Accuracy this week: ${input.accuracy}%`,
       `Day streak: ${input.streakDays}`,
       `Topics mastered: ${input.topicsMastered}`,
       input.strongestTopics.length ? `Strongest topics: ${input.strongestTopics.join(', ')}` : '',
