@@ -12,7 +12,7 @@ import SectionTitle from '@/components/ui/SectionTitle';
 import Icon, { type IconName, type IconTone } from '@/components/ui/Icon';
 import TopicSticker from '@/components/ui/TopicSticker';
 import { chosenLabel, chosenNames, chosenTopics } from '@/lib/student/profileView';
-import { TierBadge } from '../leaderboard/LeagueParts';
+import { TierBadge, initialOnColour } from '../leaderboard/LeagueParts';
 
 // The pieces of "My profile" (Notebook look), without the data loading and
 // saving (page.tsx keeps all of that), so the dev story page can show them.
@@ -136,7 +136,7 @@ export function MeCard({
       <div className="flex items-center gap-4">
         {/* The avatar colour is the child's own (stored as a colour value), so it has to be set inline. */}
         <div
-          className="w-20 h-20 rounded-full flex items-center justify-center font-display text-display text-white border-2 border-ink shadow-hard-sm shrink-0 tab:w-24 tab:h-24"
+          className={`w-20 h-20 rounded-full flex items-center justify-center font-display text-display ${initialOnColour(avatarColor)} border-2 border-ink shadow-hard-sm shrink-0 tab:w-24 tab:h-24`}
           style={{ backgroundColor: avatarColor }}
           aria-hidden="true"
         >

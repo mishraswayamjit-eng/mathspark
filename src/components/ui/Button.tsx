@@ -73,6 +73,8 @@ const ICON_HIDE: Record<440 | 'tab', string> = {
 
 // Disabled looks flat, not faded: the label stays readable (muted ink on soft).
 const DISABLED = 'disabled:opacity-100 disabled:bg-soft disabled:text-ink-muted disabled:border-line disabled:shadow-none';
+// On the ink bar a soft box would glare: a dimmer outline and label, still 7:1.
+const DISABLED_ON_INK = 'disabled:opacity-100 disabled:bg-transparent disabled:text-card/70 disabled:border-card/40 disabled:shadow-none';
 
 export function buttonClass(opts: { variant?: ButtonVariant; full?: boolean; className?: string } = {}): string {
   const { variant = 'primary', full = false, className = '' } = opts;
@@ -80,7 +82,7 @@ export function buttonClass(opts: { variant?: ButtonVariant; full?: boolean; cla
     // Icons in a button are outline only, as in the mock-ups; pass <Icon tone="…"> for a fill.
     // The on-ink button sits in a header chip: label size and a tighter edge.
     `ui-btn ${variant === 'onInk' ? 'text-label px-3' : 'text-body'} font-extrabold [--icon-fill:transparent]`,
-    DISABLED,
+    variant === 'onInk' ? DISABLED_ON_INK : DISABLED,
     VARIANT[variant],
     full ? 'w-full' : '',
     className,
