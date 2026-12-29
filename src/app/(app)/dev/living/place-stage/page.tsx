@@ -76,7 +76,7 @@ export default function PlaceStagePage({ searchParams }: { searchParams: { q?: s
         {q}: {scene.title}, move {at} of {cursors.length - 1}
       </p>
       {boxes.map(([w, h]) => (
-        <section key={w + 'x' + h} className="space-y-1">
+        <section key={w + 'x' + h} className="max-w-full space-y-1 overflow-x-auto">
           <p className="text-caption font-bold text-ink-muted">Box {w} × {h}</p>
           <div
             data-board-box=""
