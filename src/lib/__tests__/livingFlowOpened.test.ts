@@ -42,16 +42,20 @@ function keyed(row: BankRow): string {
 
 type F = { n: bigint; d: bigint };
 
+// BigInt(…) rather than bigint literals: the project targets below ES2020.
+const B0 = BigInt(0);
+const B1 = BigInt(1);
+
 function gcd(a: bigint, b: bigint): bigint {
-  a = a < 0n ? -a : a;
-  b = b < 0n ? -b : b;
+  a = a < B0 ? -a : a;
+  b = b < B0 ? -b : b;
   while (b) [a, b] = [b, a % b];
   return a;
 }
-function fr(n: bigint, d: bigint = 1n): F {
-  if (d === 0n) throw new Error('divide by zero');
-  if (d < 0n) { n = -n; d = -d; }
-  const g = gcd(n, d) || 1n;
+function fr(n: bigint, d: bigint = B1): F {
+  if (d === B0) throw new Error('divide by zero');
+  if (d < B0) { n = -n; d = -d; }
+  const g = gcd(n, d) || B1;
   return { n: n / g, d: d / g };
 }
 const plus = (a: F, b: F) => fr(a.n * b.d + b.n * a.d, a.d * b.d);
@@ -61,10 +65,10 @@ const over = (a: F, b: F) => fr(a.n * b.d, a.d * b.n);
 const same = (a: F, b: F) => a.n === b.n && a.d === b.d;
 
 function isqrt(v: bigint): bigint | null {
-  if (v < 0n) return null;
+  if (v < B0) return null;
   let r = BigInt(Math.floor(Math.sqrt(Number(v))));
   while (r * r > v) r--;
-  while ((r + 1n) * (r + 1n) <= v) r++;
+  while ((r + B1) * (r + B1) <= v) r++;
   return r * r === v ? r : null;
 }
 function root(a: F): F {
@@ -77,7 +81,7 @@ function root(a: F): F {
 /** "12", "6.5", "0.25" as an exact fraction. */
 function decimal(s: string): F {
   const [w, f = ''] = s.split('.');
-  return fr(BigInt(w + f), 10n ** BigInt(f.length));
+  return fr(BigInt(w + f), BigInt('1' + '0'.repeat(f.length)));
 }
 
 /** A number of the board's (a JS number written to at most 3 places) as an exact fraction. */
@@ -118,7 +122,7 @@ function value(src: string, letters: Record<string, F>): F {
   };
   const factor = (): F => {
     const t = toks[i];
-    if (t === '−' || t === '-') { i++; return minus(fr(0n), factor()); }
+    if (t === '−' || t === '-') { i++; return minus(fr(B0), factor()); }
     if (t === '√') { i++; return root(primary()); }
     return primary();
   };
@@ -294,11 +298,11 @@ describe('equations board in more chapters', () => {
   });
 
   it('the independent reader checks itself', () => {
-    expect(holds('√x + 10 = 22', { x: fr(144n) })).toBe(true);
-    expect(holds('√x + 10 = 22', { x: fr(121n) })).toBe(false);
-    expect(holds('Z + 16% of 150 = 13% of 600', { Z: fr(54n) })).toBe(true);
-    expect(holds('6.5% of 800 = 8% of 250 + M', { M: fr(33n) })).toBe(false);
-    expect(holds('15 + 7/17 + 10 + n/17 + 7 + n/17 + n/17 = 34', { n: fr(9n) })).toBe(true);
+    expect(holds('√x + 10 = 22', { x: fr(BigInt(144)) })).toBe(true);
+    expect(holds('√x + 10 = 22', { x: fr(BigInt(121)) })).toBe(false);
+    expect(holds('Z + 16% of 150 = 13% of 600', { Z: fr(BigInt(54)) })).toBe(true);
+    expect(holds('6.5% of 800 = 8% of 250 + M', { M: fr(BigInt(33)) })).toBe(false);
+    expect(holds('15 + 7/17 + 10 + n/17 + 7 + n/17 + n/17 = 34', { n: fr(BigInt(9)) })).toBe(true);
     expect(() => value('√2', {})).toThrow();
     expect(keyedNumbers('x = 25°, smallest angle = 75°').map((f) => Number(f.n))).toEqual([25, 75]);
   });
