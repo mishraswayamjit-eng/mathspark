@@ -28,6 +28,15 @@ const SAMPLES = [
   'IPMTB_grade5_ch19_q003', // a breadth from the perimeter
   'VAR_G5_vary_perimeter_area_V317', // first kinds
   'VAR_G5_vary_angles_V03',
+  // Round 2: figures built from the numbers a lesson states.
+  'AIGEN_grade5_3a216919-51a0-4f8b-a087-88b3a93ee342', // angles of a triangle in equal parts and an extra
+  'AIGEN_grade5_6cb0fd51-b9ec-4af4-ae61-e10d51f80241', // three sides that cannot close up
+  'AIGEN_grade5_8b6664e9-c712-46b8-9b03-162ddfa6dd61', // three sides that close up
+  'G5A_TRIANGLES_009', // an exterior angle
+  'AIGEN_grade5_87ad8698-a1e0-45de-a77f-0ba953734090', // isosceles, a third side so much longer
+  'AIGEN_grade5_00efe1c8-40bf-4888-99b3-39621734633c', // half of the angle next door
+  'AIGEN_grade5_bd76f893-4f5e-4117-8742-9586a3e2c636', // the rest of a full turn
+  'G5A_ANGLES_006', // two lines crossing, three angles together
 ];
 
 interface BankRow {

@@ -26,6 +26,8 @@ export interface GeoState {
   torn: Set<string>;
   /** Protractors filled by the check. */
   filled: Set<string>;
+  /** Hinged sides that have swung to where they end. */
+  swung: Set<string>;
   /** Lit while this phrase is said. */
   lights: Set<string>;
   /** Per line, the tokens written. */
@@ -46,6 +48,7 @@ export function geoStateAt(scene: GeoScene, cursor: Cursor): GeoState {
     turned: new Set(),
     torn: new Set(),
     filled: new Set(),
+    swung: new Set(),
     lights: new Set(),
     tokens: [],
     rings: new Set(),
@@ -89,6 +92,7 @@ function applyFrame(scene: GeoScene, s: GeoState, frame: GeoFrame, line: number)
       case 'tear': op.ids.forEach((id) => s.torn.add(id)); break;
       case 'reveal': s.revealed.set(op.measure, op.from); s.shown.add(op.measure); break;
       case 'fill': s.filled.add(op.meter); break;
+      case 'swing': op.ids.forEach((id) => s.swung.add(id)); break;
     }
   }
   for (const id of frame.show ?? []) s.tokens[line].add(id);

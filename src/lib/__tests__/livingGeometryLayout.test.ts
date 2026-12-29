@@ -29,8 +29,8 @@ function allScenes(): GeoScene[] {
 }
 
 /** Scenes about angles (their figure is drawn by its angles, not its sides), and those of them that draw a triangle. */
-const ANGLE_KINDS = new Set<GeoScene['kind']>(['angles', 'angleSum', 'angleParts', 'crossing', 'isoBase']);
-const TRIANGLE_ANGLE_KINDS = new Set<GeoScene['kind']>(['angleSum', 'isoBase']);
+const ANGLE_KINDS = new Set<GeoScene['kind']>(['angles', 'angleSum', 'angleParts', 'crossing', 'isoBase', 'triParts', 'exterior', 'halfNext', 'turnRest', 'crossingThree']);
+const TRIANGLE_ANGLE_KINDS = new Set<GeoScene['kind']>(['angleSum', 'isoBase', 'triParts', 'exterior']);
 
 const overlap = (a: Rect, b: Rect) => a.x0 < b.x1 - 0.01 && b.x0 < a.x1 - 0.01 && a.y0 < b.y1 - 0.01 && b.y0 < a.y1 - 0.01;
 
@@ -67,6 +67,15 @@ describe('geometry stage layout', () => {
   it('draws a shape big enough to read, using the height of the stage', () => {
     for (const scene of scenes) {
       if (ANGLE_KINDS.has(scene.kind)) continue;
+      if (scene.kind === 'reach') {
+        // No polygon: the longest side lies flat, the two others stand on its ends.
+        const { sx } = scene.stage.map;
+        const base = scene.stage.items.find((i) => i.id === 'base');
+        const arms = scene.stage.items.filter((i) => i.kind === 'arm');
+        expect(base?.kind === 'seg' ? Math.abs(base.to[0] - base.from[0]) * sx : 0, scene.id).toBeGreaterThanOrEqual(100);
+        for (const a of arms) expect(a.kind === 'arm' ? a.len * sx : 0, scene.id).toBeGreaterThanOrEqual(34);
+        continue;
+      }
       const { w, h } = figureSize(scene);
       expect(Math.min(w, h), scene.id).toBeGreaterThanOrEqual(34);
       expect(Math.max(w, h), scene.id).toBeGreaterThanOrEqual(100);

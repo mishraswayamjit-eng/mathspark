@@ -7,6 +7,7 @@ import { q, type Q } from '@/lib/living/build/rational';
 import { buildAngleParts, buildCrossing, buildIsoBase, buildSideBack, buildTriPerimeter } from '@/lib/living/geometry/buildMore';
 import { geometryProblems } from '@/lib/living/geometry/checks';
 import { geometryFromLesson } from '@/lib/living/geometry/fromLesson';
+import { round2FromLesson } from '@/lib/living/geometry/fromLessonRound2';
 import type { GeoScene, StageItem } from '@/lib/living/geometry/types';
 
 /**
@@ -241,6 +242,9 @@ describe('geometry board, newer scenes: an independent check of every newly serv
       if (!lesson) continue;
       const keyed = row.options.find((o) => o.id === row.correctAnswer)?.text ?? '';
       const living = geometryFromLesson(row.id, lesson.beats, keyed);
+      // Scenes from the round 2 readers have their own independent check (livingGeometryRound2.test.ts).
+      const round2 = living ? round2FromLesson(row.id, lesson.beats, keyed) : null;
+      if (living && round2 && JSON.stringify(round2.scene) === JSON.stringify(living.scene)) continue;
       if (living) fresh.push({ row, scene: living.scene, after: living.after.length });
     }
   }

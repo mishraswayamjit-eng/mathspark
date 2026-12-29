@@ -32,6 +32,7 @@ import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
 import { buildGeoScene } from './build';
 import { geometryProblems } from './checks';
 import { moreFromLesson } from './fromLessonMore';
+import { round2FromLesson } from './fromLessonRound2';
 import { beatReaching, firstFigure, numbersOf, workStarts } from './lessonRead';
 import { keyedNumber } from './numbers';
 import type { GeoScene } from './types';
@@ -57,7 +58,9 @@ export function geometryFromLesson(
 ): LivingLesson<GeoScene> | null {
   // The first five kinds of scene come first, exactly as before; the newer kinds only take
   // questions those cannot serve.
-  return firstKinds(questionId, beats, correctOptionText) ?? moreFromLesson(questionId, beats, correctOptionText);
+  // Round 2 (./fromLessonRound2.ts) only takes what neither of those serves.
+  return firstKinds(questionId, beats, correctOptionText) ?? moreFromLesson(questionId, beats, correctOptionText)
+    ?? round2FromLesson(questionId, beats, correctOptionText);
 }
 
 function firstKinds(

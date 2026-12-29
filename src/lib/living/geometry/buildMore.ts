@@ -28,11 +28,11 @@ export interface IsoInput {
 }
 
 /** Where the triangle of an angle scene is drawn, and where its corners are torn off to. */
-const TRI_ANGLE_BOX = { x: 16, y: 12, w: 170, h: 122 };
-const TEAR_AT: Pt = [262, 128];
+export const TRI_ANGLE_BOX = { x: 16, y: 12, w: 170, h: 122 };
+export const TEAR_AT: Pt = [262, 128];
 
 /** A triangle drawn with these true angles (a top, b bottom left, c bottom right), in the box. */
-function triangleWithAngles(vals: Q[], box: { x: number; y: number; w: number; h: number }): Pt[] {
+export function triangleWithAngles(vals: Q[], box: { x: number; y: number; w: number; h: number }): Pt[] {
   const [alpha, beta, gamma] = vals.map(toNumber);
   const rad = Math.PI / 180;
   const ab = Math.sin(gamma * rad) / Math.sin(alpha * rad);
@@ -494,10 +494,10 @@ function buildCrossingUnsafe(input: CrossingInput): GeoScene | null {
 const SIDE_BOX = { x: 52, y: 24, w: 236, h: 100 };
 type Box = typeof SIDE_BOX;
 /** A side back from a perimeter: the shape sits left, leaving room on its right for "Perimeter = 23.1 cm". */
-const BACK_BOX: Box = { x: 56, y: 28, w: 124, h: 100 };
+export const BACK_BOX: Box = { x: 56, y: 28, w: 124, h: 100 };
 
 /** A triangle with these side lengths (ab, bc, ca), in pixels in the box, B bottom left. Null when the sides cannot meet. */
-function triangleWithSides(ab: number, bc: number, ca: number, box: Box = SIDE_BOX): { pts: Pt[]; exact: boolean } | null {
+export function triangleWithSides(ab: number, bc: number, ca: number, box: Box = SIDE_BOX): { pts: Pt[]; exact: boolean } | null {
   if (!(ab < bc + ca && bc < ab + ca && ca < ab + bc)) return null;
   const x = (ab * ab + bc * bc - ca * ca) / (2 * bc);
   const y = Math.sqrt(Math.max(0, ab * ab - x * x));

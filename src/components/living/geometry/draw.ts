@@ -23,6 +23,7 @@ export const TONE_INK: Record<Tone, string> = {
 export type Poly = Extract<StageItem, { kind: 'poly' }>;
 export type Wedge = Extract<StageItem, { kind: 'wedge' }>;
 export type Meter = Extract<StageItem, { kind: 'meter' }>;
+export type Arm = Extract<StageItem, { kind: 'arm' }>;
 
 export const deg = (v: { n: number; d: number }) => v.n / v.d;
 
@@ -130,11 +131,18 @@ export function labelPlace(scene: GeoScene, m: Measure, itemOf: (id: string) => 
     const b = toPx(scene, it.to);
     return clamp({ x: (a[0] + b[0]) / 2 + 6, y: (a[1] + b[1]) / 2 + 4, anchor: 'start' });
   }
+  if (it.kind === 'arm' && 'seg' in m.on) return clamp(armLabelAt(scene, it, it.from));
   if (it.kind === 'wedge') {
     const c = toPx(scene, it.at);
     const sweep = deg(it.sweep);
     const mid = deg(it.start) + sweep / 2;
     const meter = scene.stage.items.find((i): i is Meter => i.kind === 'meter' && i.at[0] === it.at[0] && i.at[1] === it.at[1]);
+    // A torn corner's extra slice sits flush with the corner's far side, which is a side of the
+    // triangle: its label goes just past that side, outside the shape, so it is not read as an angle.
+    if (scene.claims.some((cl) => cl.kind === 'tornParts' && cl.extras.some((e) => e.slice === it.id))) {
+      const q = polar(c, it.r + 12, deg(it.start) + sweep + 24);
+      return clamp({ x: q[0], y: q[1] + 4, anchor: 'middle' });
+    }
     const r = sweep >= 34 ? it.r + 20 : (meter ? meter.r : it.r * 2.6) + 14;
     const p = polar(c, r, mid);
     const cos = Math.cos((mid * Math.PI) / 180);
@@ -148,6 +156,42 @@ export function labelPlace(scene: GeoScene, m: Measure, itemOf: (id: string) => 
     return clamp({ x: p[0], y: p[1] + (total === 180 ? -1 : 2), anchor: total === 90 ? 'start' : 'middle' });
   }
   return null;
+}
+
+/** Where a hinged side's free end is, in pixels, when it points `angle` degrees. */
+export function armTip(scene: GeoScene, it: Arm, angle: number): Pt {
+  return polar(toPx(scene, it.at), it.len * scene.stage.map.sx, angle);
+}
+
+/**
+ * A hinged side's label, beside its middle on the outside, when it points `angle` degrees. The
+ * anchor is the one it has where it starts (`from`), so the label can slide when the side swings.
+ */
+function armLabelAt(scene: GeoScene, it: Arm, angle: number): LabelPlace {
+  const h = toPx(scene, it.at);
+  const t = armTip(scene, it, angle);
+  const mid: Pt = [(h[0] + t[0]) / 2, (h[1] + t[1]) / 2];
+  const d = unit([t[0] - h[0], t[1] - h[1]]);
+  let n: Pt = [d[1], -d[0]];
+  const centre = scene.stage.w / 2;
+  // Lying flat: the label goes above. Standing: on the side away from the middle of the stage.
+  if (Math.abs(d[0]) > 0.9) { if (n[1] > 0) n = [-n[0], -n[1]]; } else if (n[0] * (h[0] - centre) < 0) n = [-n[0], -n[1]];
+  const startN = (() => {
+    const t0 = armTip(scene, it, it.from);
+    const d0 = unit([t0[0] - h[0], t0[1] - h[1]]);
+    let m: Pt = [d0[1], -d0[0]];
+    if (Math.abs(d0[0]) > 0.9) { if (m[1] > 0) m = [-m[0], -m[1]]; } else if (m[0] * (h[0] - centre) < 0) m = [-m[0], -m[1]];
+    return m;
+  })();
+  const anchor = startN[0] > 0.5 ? 'start' : startN[0] < -0.5 ? 'end' : 'middle';
+  return { x: mid[0] + n[0] * 9, y: mid[1] + n[1] * 9 + 4, anchor };
+}
+
+/** How far a hinged side's label slides when the side swings from where it starts to where it ends. */
+export function armLabelShift(scene: GeoScene, it: Arm): Pt {
+  const a = armLabelAt(scene, it, it.from);
+  const b = armLabelAt(scene, it, it.to);
+  return [b.x - a.x, b.y - a.y];
 }
 
 function unit(v: Pt): Pt {
@@ -194,6 +238,7 @@ function stageLines(scene: GeoScene): Array<[Pt, Pt]> {
       const pts = pxPts(scene, it.pts);
       pts.forEach((p, i) => out.push([p, pts[(i + 1) % pts.length]]));
     } else if (it.kind === 'seg') out.push([toPx(scene, it.from), toPx(scene, it.to)]);
+    else if (it.kind === 'arm') out.push([toPx(scene, it.at), armTip(scene, it, it.from)]);
     else if (it.kind === 'wedge' && it.arms) {
       const c = toPx(scene, it.at);
       const len = armLength(scene, it);
