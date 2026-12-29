@@ -75,6 +75,7 @@ export const BOARD_VIEWS: Readonly<Record<string, ComponentType<LivingBoardProps
   fractions: boardView(dynamic(() => import('./fractions/FractionsBoard'), { ssr: false })),
   factors: boardView(dynamic(() => import('./factors/FactorBoard'), { ssr: false })),
   place: boardView(dynamic(() => import('./place/PlaceBoard'), { ssr: false })),
+  squares: boardView(dynamic(() => import('./squares/SquareBoard'), { ssr: false })),
   expr: boardView(dynamic(() => import('./expr/ExprBoard'), { ssr: false })),
   sequence: boardView(dynamic(() => import('./sequence/SequenceBoard'), { ssr: false })),
   ratio: boardView(dynamic(() => import('./ratio/RatioBoard'), { ssr: false })),

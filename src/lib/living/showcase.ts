@@ -168,6 +168,17 @@ export const LIVING_GROUPS: LivingGroup[] = [
     ],
   },
   {
+    board: 'squares',
+    name: 'Squares and square roots',
+    emoji: '🟩',
+    blurb: 'Tiles make a square, and roots are trapped between squares',
+    lessons: [
+      { questionId: 'EXT_G5_FP_2018_034', node: 'gr5_squares', title: 'The square of a big number', label: '125 × 125', maths: true, paper: 'IPM 2018' },
+      { questionId: 'VAR2_EXT_G5_WS_B5_001_01', node: 'gr5_squares', title: 'Find a square root', label: 'The square root of 484' },
+      { questionId: 'EXT_G5_FP_2019_034', node: 'gr5_squares', title: 'Add on to make a square', label: '1325 and the next square', paper: 'IPM 2019' },
+    ],
+  },
+  {
     board: 'expr',
     name: 'Order of operations and integers',
     emoji: '🧮',

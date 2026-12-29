@@ -26,6 +26,7 @@ import { fractionsLogic } from './fractions';
 import { factorLogic } from './factors/logic';
 import { placeLogic } from './place';
 import { geometryLogic } from './geometry';
+import { squaresLogic } from './squares/logic';
 import { exprLogic } from './expr/board';
 import { sequenceLogic } from './sequence/logic';
 import { ratioLogic } from './ratio';
@@ -69,6 +70,7 @@ export const BOARDS: ReadonlyArray<BoardLogic> = [
   factorLogic,
   placeLogic,
   geometryLogic,
+  squaresLogic,
   exprLogic,
   sequenceLogic,
   ratioLogic,

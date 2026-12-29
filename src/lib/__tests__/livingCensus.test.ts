@@ -29,7 +29,7 @@ const FLOORS: Record<string, number> = {
   gr5_divisibility: 22,
   gr5_integers: 18,
   gr5_bodmas: 178,
-  gr5_squares: 0,
+  gr5_squares: 112,
   gr5_hcflcm: 223,
   gr5_algebra: 40,
   gr5_equations: 284,
