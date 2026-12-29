@@ -23,7 +23,7 @@ export type { SparkyMood, SparkyFace, SparkyDetail } from './sparkyMoods';
 // fallback; everything else is only ever used inside this drawing. The app
 // icons and share image (ImageResponse, no CSS variables) use the literals.
 const SPARKY_COLOUR_TOKENS = {
-  body: { cssVar: '--sparky', literal: '#ffc83d' }, // sunflower
+  body: { cssVar: '--color-sparky', literal: '#ffc83d' }, // sunflower
   ink: { cssVar: '--color-ink', literal: '#1d2a4d' }, // outline, shadow, screen, limbs
   face: { cssVar: null, literal: '#ffffff' }, // eyes, mouth, spark, plain keys
   cheek: { cssVar: null, literal: '#ff9eb5' },
