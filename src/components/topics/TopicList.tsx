@@ -1,9 +1,10 @@
 import { getTopicsForGrade, type TopicNode } from '@/data/topicTree';
-import ListRow, { StatusPill } from '@/components/ui/ListRow';
+import ListRow from '@/components/ui/ListRow';
 import SectionTitle from '@/components/ui/SectionTitle';
 import EmptyState from '@/components/ui/EmptyState';
+import MasteryDots from '@/components/ui/MasteryDots';
+import { topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicColors';
 import {
-  bandTone,
   pickNextTopic,
   standingFor,
   standingLine,
@@ -15,9 +16,13 @@ import {
 // two tabs can never show different topics. Every row opens that topic's page
 // (/topic/<nodeId>), which holds what to watch and what to do for the topic.
 //
-// Each row says where the child is: a band ("Getting there"), a meter, and how
-// many answers so far. The one topic to do next is the emphasised row. A row is
-// the same height before and after the numbers arrive, so nothing moves.
+// Notebook look (learn.html): the exam topics are grouped by topic family (each
+// family's colour and sticker), one column on a phone and two from `tab`. Each
+// row says where the child is: mastery dots and the band word, a meter, and how
+// many answers so far. The one topic to do next is the emphasised (`pop`) row.
+// A row is the same height before and after the numbers arrive, so nothing moves.
+// The order is the topic tree's order within each family, and the families come
+// in the order their first topic appears in the tree.
 
 export type { TopicProgress } from '@/components/topics/topicStanding';
 
@@ -57,6 +62,30 @@ interface TopicListProps {
   sample?: boolean;
 }
 
+/** What a family is called above its topics. */
+export const FAMILY_TITLE: Readonly<Record<TopicFamily, string>> = {
+  number: 'Number',
+  algebra: 'Algebra',
+  parts: 'Parts and percentages',
+  comparing: 'Comparing',
+  shape: 'Shape and data',
+};
+
+/** Topics grouped by family, families in the order their first topic appears. */
+export function groupByFamily(nodes: TopicNode[]): { family: TopicFamily; nodes: TopicNode[] }[] {
+  const groups: { family: TopicFamily; nodes: TopicNode[] }[] = [];
+  for (let i = 0; i < nodes.length; i++) {
+    const family = topicFamily(nodes[i].id);
+    let group = groups.find((g) => g.family === family);
+    if (!group) {
+      group = { family, nodes: [] };
+      groups.push(group);
+    }
+    group.nodes.push(nodes[i]);
+  }
+  return groups;
+}
+
 function TopicRow({
   node,
   href,
@@ -73,18 +102,13 @@ function TopicRow({
   // The band sits in the help line, not at the end of the row: beside a long
   // topic name on a phone it would squeeze the name onto three lines.
   const sub = standing ? (
-    <span className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
-      <StatusPill label={standing.band.label} tone={bandTone(standing.band.id)} />
-      <span>
-        {next ? (
-          <span className="text-action font-extrabold">
-            {next === 'going' ? 'Keep going' : 'Start here'}
-            {standing.attempted > 0 ? ' · ' : ''}
-          </span>
-        ) : null}
-        {/* The pill already says "Not started": no need to say it twice. */}
-        {standing.attempted > 0 ? standingLine(standing) : null}
-      </span>
+    <span className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+      <MasteryDots pct={standing.pct} attempted={standing.attempted > 0} topic={node.id} />
+      {next ? (
+        <span className="text-action font-extrabold">{next === 'going' ? 'Keep going' : 'Start here'}</span>
+      ) : null}
+      {/* The dots already say "Not started": no need to say it twice. */}
+      {standing.attempted > 0 ? <span>{standingLine(standing)}</span> : null}
     </span>
   ) : (
     // Holds the line's height until the numbers arrive.
@@ -94,12 +118,41 @@ function TopicRow({
   return (
     <ListRow
       href={href}
-      emoji={node.emoji}
+      topic={node.id}
       title={node.name}
       sub={sub}
       progress={standing ? standing.pct : 0}
       pop={next !== null}
     />
+  );
+}
+
+function Rows({
+  nodes,
+  from,
+  sample,
+  progress,
+  next,
+}: {
+  nodes: TopicNode[];
+  from: TopicListOrigin;
+  sample?: boolean;
+  progress: TopicProgressData | null;
+  next: { node: TopicNode; kind: 'going' | 'start' } | null;
+}) {
+  return (
+    <ul className="grid grid-cols-1 gap-3 mt-3 tab:grid-cols-2 tab:gap-4">
+      {nodes.map((node) => (
+        <li key={node.id} className="min-w-0 flex">
+          <TopicRow
+            node={node}
+            href={topicPageHref(node.id, from, sample)}
+            progress={progress}
+            next={next && next.node.id === node.id ? next.kind : null}
+          />
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -125,29 +178,30 @@ export default function TopicList({ grade, from, progress, sample }: TopicListPr
   // (extra practice is never "next"); see pickNextTopic for the rule.
   const next = pickNextTopic(exam, known);
 
-  const groups: { title: string; nodes: TopicNode[] }[] = [];
-  if (exam.length > 0) groups.push({ title: 'Exam topics', nodes: exam });
-  if (extra.length > 0) groups.push({ title: 'Extra practice', nodes: extra });
-
   return (
-    <div className="space-y-6">
-      {groups.map((group) => (
-        <section key={group.title}>
-          <SectionTitle>{group.title}</SectionTitle>
-          <ul className="space-y-3 mt-3">
-            {group.nodes.map((node) => (
-              <li key={node.id}>
-                <TopicRow
-                  node={node}
-                  href={topicPageHref(node.id, from, sample)}
-                  progress={known}
-                  next={next && next.node.id === node.id ? next.kind : null}
-                />
-              </li>
+    <div className="space-y-8">
+      {exam.length > 0 ? (
+        <section aria-labelledby="topics-exam">
+          <div id="topics-exam"><SectionTitle>Exam topics</SectionTitle></div>
+          <div className="space-y-6 mt-2">
+            {groupByFamily(exam).map((group) => (
+              <div key={group.family} className={topicFamilyClasses(group.family).scope}>
+                <h3 className="flex items-center gap-2 font-display text-title text-ink">
+                  <span className={`w-3 h-3 rounded-full border-2 border-ink ${topicFamilyClasses(group.family).bg}`} aria-hidden="true" />
+                  {FAMILY_TITLE[group.family]}
+                </h3>
+                <Rows nodes={group.nodes} from={from} sample={sample} progress={known} next={next} />
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
-      ))}
+      ) : null}
+      {extra.length > 0 ? (
+        <section aria-labelledby="topics-extra">
+          <div id="topics-extra"><SectionTitle>Extra practice</SectionTitle></div>
+          <Rows nodes={extra} from={from} sample={sample} progress={known} next={next} />
+        </section>
+      ) : null}
     </div>
   );
 }

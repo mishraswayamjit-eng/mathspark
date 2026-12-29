@@ -17,6 +17,7 @@
  */
 
 import type { TopicNode } from '@/data/topicTree';
+import type { IconName } from '@/components/ui/Icon';
 import { TOPIC_CONTENT_MAP } from '@/data/topicContentMap';
 import type { TopicContent } from '@/data/topicContentMap';
 import { CONCEPT_TOPIC_MAP } from '@/data/conceptTopicMap';
@@ -36,7 +37,8 @@ export interface TopicLink {
   /** What kind of thing it is: living | lesson | examples | stories | hands-on | trainer | drill | flashcards | trick. */
   kind: string;
   href: string;
-  emoji: string;
+  /** The drawn icon for the row (src/components/ui/Icon.tsx). */
+  icon: IconName;
   title: string;
   sub: string;
 }
@@ -136,7 +138,7 @@ function livingLinks(node: TopicNode): TopicLink[] {
     links.push({
       kind: 'living',
       href: livingLessonHref(lessons[i].questionId, true),
-      emoji: '✨',
+      icon: 'sparkle',
       title: `Watch it move: ${lessons[i].title}`,
       sub: lessons[i].label,
     });
@@ -151,7 +153,7 @@ function livingLinks(node: TopicNode): TopicLink[] {
     return [{
       kind: 'living',
       href: `/learn/living#${group.board}`,
-      emoji: '✨',
+      icon: 'sparkle',
       title: 'Watch it move',
       sub: `${group.name}: ${group.blurb.charAt(0).toLowerCase()}${group.blurb.slice(1)}`,
     }];
@@ -194,7 +196,7 @@ export function buildTopicGroups(node: TopicNode): TopicGroups {
       watch.push({
         kind: 'lesson',
         href: `/learn/lessons/${LESSON_TOPICS[i].id}`,
-        emoji: '📖',
+        icon: 'book',
         title: `Lesson: ${LESSON_TOPICS[i].topic}`,
         sub: LESSON_TOPICS[i].description,
       });
@@ -207,7 +209,7 @@ export function buildTopicGroups(node: TopicNode): TopicGroups {
     watch.push({
       kind: 'examples',
       href: `/learn/examples?topic=${encodeURIComponent(exampleTopics[i])}&grade=${node.grade}`,
-      emoji: '💡',
+      icon: 'chat',
       title: `Solved examples: ${exampleLabel(exampleTopics[i])}`,
       sub: 'Watch Sparky solve a question, one step at a time',
     });
@@ -227,7 +229,7 @@ export function buildTopicGroups(node: TopicNode): TopicGroups {
     watch.push({
       kind: 'stories',
       href: '/learn/stories',
-      emoji: '📚',
+      icon: 'paper',
       title: storyTitles.length === 1 ? 'A maths story' : `${storyTitles.length} maths stories`,
       sub: `Look for: ${shown}${more}`,
     });
@@ -241,7 +243,7 @@ export function buildTopicGroups(node: TopicNode): TopicGroups {
     todo.push({
       kind: 'hands-on',
       href: `/learn/hands-on/${lesson.id}`,
-      emoji: '🖐️',
+      icon: 'pencil-pad',
       title: `Hands-on: ${lesson.title}`,
       sub: lesson.blurb,
     });
@@ -254,7 +256,7 @@ export function buildTopicGroups(node: TopicNode): TopicGroups {
       todo.push({
         kind: 'trainer',
         href: `/learn/concept-trainer/${CONCEPT_TRAINERS[i].slug}`,
-        emoji: '🎯',
+        icon: 'target',
         title: `Concept trainer: ${CONCEPT_TRAINERS[i].title}`,
         sub: 'Think it through in three steps',
       });
@@ -268,7 +270,7 @@ export function buildTopicGroups(node: TopicNode): TopicGroups {
     todo.push({
       kind: 'drill',
       href: `/practice/skill-drill/${content.drillTopicId}/${content.drillLevelId}`,
-      emoji: '⚡',
+      icon: 'rocket',
       title: `Skill drill · Level ${level}`,
       sub: 'Short, quick questions on one skill at a time',
     });
@@ -281,7 +283,7 @@ export function buildTopicGroups(node: TopicNode): TopicGroups {
     todo.push({
       kind: 'flashcards',
       href: `/flashcards/session?deck=${encodeURIComponent(flashcardDecks[i])}&mode=classic&grade=${node.grade}`,
-      emoji: '🃏',
+      icon: 'cards',
       title: `Flashcards: ${deck[0].topicName}`,
       sub: 'Quick cards to flip and remember',
     });
@@ -295,7 +297,7 @@ export function buildTopicGroups(node: TopicNode): TopicGroups {
       todo.push({
         kind: 'trick',
         href: `/learn/strategies?open=${encodeURIComponent(STRATEGIES[k].id)}`,
-        emoji: '🧠',
+        icon: 'lightbulb',
         title: `Trick: ${STRATEGIES[k].name}`,
         sub: STRATEGIES[k].description || 'A neat trick that makes this topic feel easier',
       });

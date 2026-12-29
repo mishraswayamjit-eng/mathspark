@@ -1,16 +1,17 @@
 import ListRow from '@/components/ui/ListRow';
+import type { GlyphValue } from '@/components/ui/Glyph';
 
-// One tappable row: emoji tile, title, one line of help, chevron. Used for the
-// content on a topic page and for the "More ways to learn" links on Learn.
-// It is the shared ListRow; kept under this name for the screens that already use it.
+// One tappable row: a drawn icon in a tile, title, one line of help, chevron.
+// It is the shared ListRow; kept under this name for any screen that uses it.
 
 export interface TopicLinkRowProps {
   href: string;
-  emoji: string;
+  /** A drawn icon name (src/components/ui/Icon.tsx) or an element. */
+  icon: GlyphValue;
   title: string;
   sub: string;
 }
 
-export default function TopicLinkRow({ href, emoji, title, sub }: TopicLinkRowProps) {
-  return <ListRow href={href} emoji={emoji} title={title} sub={sub} />;
+export default function TopicLinkRow({ href, icon, title, sub }: TopicLinkRowProps) {
+  return <ListRow href={href} icon={icon} title={title} sub={sub} />;
 }
