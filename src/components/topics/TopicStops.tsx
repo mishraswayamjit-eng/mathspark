@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import ListRow, { StatusPill } from '@/components/ui/ListRow';
 import Icon, { type IconName } from '@/components/ui/Icon';
 import PencilPath from '@/components/ui/PencilPath';
@@ -16,6 +17,10 @@ import { STOP_STATE_LABEL, type StopLink, type TopicStop } from '@/lib/learn/sto
 // From `tab` a short pencil line joins one stop's rows to the next stop's node,
 // beside the rows rather than across them, so it never gets in the way of reading.
 // It is pencil (drawn on once) after a stop that is done, a dotted trail otherwise.
+//
+// `chapters` ("Pick a chapter", Grade 5) goes in the Practise it stop, straight after
+// the Practise row and before the stop's other rows, so the main action stays first.
+// Without it the stop is drawn exactly as before (one list).
 
 export interface TopicStopLink extends StopLink {
   icon: IconName;
@@ -24,6 +29,8 @@ export interface TopicStopLink extends StopLink {
 interface TopicStopsProps {
   topicId: string;
   stops: TopicStop<TopicStopLink>[];
+  /** The "Pick a chapter" section, when the topic offers chapters. */
+  chapters?: ReactNode;
 }
 
 function StopNode({ stop, topicId }: { stop: TopicStop<TopicStopLink>; topicId: string }) {
@@ -69,15 +76,32 @@ function StopSection({
   topicId,
   testId,
   last,
+  after,
 }: {
   stop: TopicStop<TopicStopLink>;
   topicId: string;
   testId?: string;
   /** The last stop has no line running on below it. */
   last: boolean;
+  /** Drawn after the stop's first row, before the rest (the chapter list). */
+  after?: ReactNode;
 }) {
   const headingId = `stop-${stop.id}`;
   const tc = topicClasses(topicId);
+  const row = (link: TopicStopLink, i: number) => (
+    <li key={link.href} data-testid={link.kind === 'practise' ? 'topic-practise' : `topic-link-${link.kind}`}>
+      <ListRow
+        href={link.href}
+        icon={link.icon}
+        tileClass={tc.bgWash}
+        title={link.title}
+        sub={link.sub}
+        // "Start" says Practise is ready; when the row already has the indigo go square it is not repeated.
+        status={link.kind === 'practise' && !(stop.state === 'next' && i === 0) ? { label: 'Start', tone: 'action' } : undefined}
+        pop={stop.state === 'next' && i === 0}
+      />
+    </li>
+  );
   return (
     <section aria-labelledby={headingId} data-testid={testId} className="relative scroll-mt-6">
       {/* From `tab`: the route runs down the margin beside the rows, to the next stop. */}
@@ -98,22 +122,17 @@ function StopSection({
         <StopState stop={stop} topicId={topicId} />
       </div>
       <p className="text-label text-ink-muted mt-2 tab:pl-[60px]">{stop.line}</p>
-      <ul className="space-y-3 mt-3 tab:pl-[60px]">
-        {stop.links.map((link, i) => (
-          <li key={link.href} data-testid={link.kind === 'practise' ? 'topic-practise' : `topic-link-${link.kind}`}>
-            <ListRow
-              href={link.href}
-              icon={link.icon}
-              tileClass={tc.bgWash}
-              title={link.title}
-              sub={link.sub}
-              // "Start" says Practise is ready; when the row already has the indigo go square it is not repeated.
-              status={link.kind === 'practise' && !(stop.state === 'next' && i === 0) ? { label: 'Start', tone: 'action' } : undefined}
-              pop={stop.state === 'next' && i === 0}
-            />
-          </li>
-        ))}
-      </ul>
+      {after ? (
+        <>
+          <ul className="space-y-3 mt-3 tab:pl-[60px]">{stop.links.slice(0, 1).map(row)}</ul>
+          <div className="mt-6 tab:pl-[60px]">{after}</div>
+          {stop.links.length > 1 ? (
+            <ul className="space-y-3 mt-6 tab:pl-[60px]">{stop.links.slice(1).map((link, i) => row(link, i + 1))}</ul>
+          ) : null}
+        </>
+      ) : (
+        <ul className="space-y-3 mt-3 tab:pl-[60px]">{stop.links.map(row)}</ul>
+      )}
     </section>
   );
 }
@@ -134,7 +153,7 @@ function Joiner({ walked }: { walked: boolean }) {
   );
 }
 
-export default function TopicStops({ topicId, stops }: TopicStopsProps) {
+export default function TopicStops({ topicId, stops, chapters }: TopicStopsProps) {
   const watch = stops.find((s) => s.id === 'watch') || null;
   const rest = stops.filter((s) => s.id !== 'watch');
 
@@ -149,7 +168,12 @@ export default function TopicStops({ topicId, stops }: TopicStopsProps) {
       <div data-testid="topic-group-do" className="space-y-8 tab:space-y-0">
         {rest.map((stop, i) => (
           <div key={stop.id}>
-            <StopSection stop={stop} topicId={topicId} last={i === rest.length - 1} />
+            <StopSection
+              stop={stop}
+              topicId={topicId}
+              last={i === rest.length - 1}
+              after={stop.id === 'practise' ? chapters : undefined}
+            />
             {i < rest.length - 1 ? <Joiner walked={stop.state === 'done'} /> : null}
           </div>
         ))}
