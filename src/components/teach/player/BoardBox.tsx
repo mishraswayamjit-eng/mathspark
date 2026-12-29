@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 /**
  * The box a lesson board is drawn in (the board sizing contract; the summary is at
@@ -36,6 +36,9 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode }
  */
 
 export type BoardSize = 'tall' | 'compact';
+
+// The server has no layout to measure, and React warns about useLayoutEffect there.
+const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 export type BoardFit = 'native' | 'scale';
 
 /**
@@ -95,7 +98,7 @@ export default function BoardBox({ board, layout, reserveBelow = 0, children, cl
   const [fit, setFit] = useState<Fit>(START);
   const fitRef = useRef<Fit>(START);
 
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const box = boxRef.current;
     const inner = innerRef.current;
     if (!box || !inner) return undefined;

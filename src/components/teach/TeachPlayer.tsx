@@ -356,14 +356,14 @@ export default function TeachPlayer({
         </div>
       </div>
     ) : (
-      <BoardBox board={null} layout={stage ? 'stage' : 'column'} reserveBelow={STAGE_RESERVE_BELOW}>
+      <BoardBox board={null} layout={stage ? 'stage' : 'column'} reserveBelow={STAGE_RESERVE_BELOW} className={stage ? 'flex-1' : ''}>
         {() => (
           <WorkingBoard
             key={view.boardRun}
             ops={player.ops}
             animateFrom={player.animateFrom}
             beatMs={view.beatMs}
-            className={stage ? 'tab:min-h-[16rem] min-[1180px]:max-h-[var(--board-h)]' : undefined}
+            className={stage ? 'h-full tab:min-h-[16rem] min-[1180px]:max-h-[var(--board-h)]' : undefined}
           />
         )}
       </BoardBox>
