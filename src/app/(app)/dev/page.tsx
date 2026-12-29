@@ -30,6 +30,28 @@ const TIER_COLOR: Record<number, string> = {
 };
 
 // Multi-grade test students (student_test_grN)
+/** Every page under /dev. Add a line here when a new story page is made. */
+const DEV_PAGES: Array<{ href: string; title: string; sub: string }> = [
+  { href: '/dev/ui', title: 'UI parts', sub: 'The shared parts gallery' },
+  { href: '/dev/shell', title: 'Shell', sub: 'Shell and layout parts at every width' },
+  { href: '/dev/home-story', title: 'Home', sub: 'Today screen states' },
+  { href: '/dev/learn-story', title: 'Learn', sub: 'Learn hub states' },
+  { href: '/dev/learn-sub-story', title: 'Learn sub-pages', sub: 'Level map, lessons, hands-on, trainer, examples' },
+  { href: '/dev/lesson-story', title: 'Lesson player', sub: 'Explain it to me, board and steps' },
+  { href: '/dev/practice-story', title: 'Practice', sub: 'Question, hints, answers and the end screen' },
+  { href: '/dev/tests-story', title: 'Tests', sub: 'Hub, running test, results and history' },
+  { href: '/dev/cards-story', title: 'Cards and chat', sub: 'Flashcards, Sparky chat and share sheets' },
+  { href: '/dev/progress-story', title: 'Progress', sub: 'Progress, report, league and profile' },
+  { href: '/dev/parents-story', title: 'Parents and messages', sub: 'Parent area, pricing, skeletons and error screens' },
+  { href: '/dev/figures', title: 'Figures', sub: 'Question figures and diagrams' },
+  { href: '/dev/teach', title: 'Teach board', sub: 'Step through a lesson a beat at a time' },
+  { href: '/dev/living', title: 'Living Maths prototype', sub: 'The first Living Maths scene' },
+  { href: '/dev/living/boards', title: 'Living Maths boards', sub: 'Every board, by question id (?q=)' },
+  { href: '/dev/living/place-stage', title: 'Living Maths place stage', sub: 'Place-value and geometry boards at stage size' },
+  { href: '/dev/voice', title: 'Voice', sub: 'Try the read-aloud voices by ear' },
+  { href: '/dev/seed', title: 'Seed', sub: 'Load test data (not on the live site)' },
+];
+
 const GRADE_STUDENTS: TestStudent[] = [
   { id: 'student_test_gr2', name: 'Aarav',  grade: 2, tier: 0, color: '#EF4444', emoji: '🌱', note: 'Grade 2 pool only' },
   { id: 'student_test_gr3', name: 'Priya',  grade: 3, tier: 1, color: '#F97316', emoji: '🌿', note: 'Gr3 + Gr4 sample' },
@@ -163,14 +185,24 @@ export default function DevPage() {
           On the live site the developer pages are closed. To open them in a browser, visit{' '}
           <code className="bg-gray-100 px-1 rounded">/api/dev/unlock?key=YOUR_KEY&amp;next=/dev</code>{' '}
           once, where YOUR_KEY is the value of the DEV_PAGES_KEY environment variable in Vercel. They then stay
-          open in that browser for 4 hours. Other pages:{' '}
-          <a href="/dev/figures" className="underline">figures</a>,{' '}
-          <a href="/dev/voice" className="underline">voice</a>,{' '}
-          <a href="/dev/teach" className="underline">teach board</a>,{' '}
-          <a href="/dev/living" className="underline">Living Maths prototype</a>,{' '}
-          <a href="/dev/living/boards" className="underline">Living Maths boards</a>.
+          open in that browser for 4 hours. Every developer page is listed below.
         </p>
       </div>
+
+      {/* Every page under /dev (keep in step with src/app/(app)/dev/**) */}
+      <section className="mb-6" aria-labelledby="dev-pages">
+        <h2 id="dev-pages" className="text-label font-bold text-ink-muted mb-3">Developer pages</h2>
+        <ul className="grid grid-cols-1 gap-2 min-[440px]:grid-cols-2">
+          {DEV_PAGES.map((p) => (
+            <li key={p.href}>
+              <a href={p.href} className="flex flex-col min-h-[48px] justify-center rounded-control border-2 border-line bg-card px-3 py-2 hover:border-ink">
+                <span className="text-label font-bold text-ink">{p.title}</span>
+                <span className="text-caption text-ink-muted">{p.sub}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Multi-grade students */}
       <section className="mb-6">
