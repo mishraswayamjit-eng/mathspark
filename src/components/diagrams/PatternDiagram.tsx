@@ -47,7 +47,7 @@ function ShapePattern({ sequence }: Props) {
   const shapeMap: Record<string, (x: number, y: number) => React.ReactNode> = {
     '●': (x, y) => <circle cx={x} cy={y} r={8} fill={BLUE} />,
     '■': (x, y) => <rect x={x - 8} y={y - 8} width={16} height={16} rx={2} fill="#FF9600" />,
-    '▲': (x, y) => <polygon points={`${x},${y - 9} ${x - 9},${y + 7} ${x + 9},${y + 7}`} fill="#58CC02" />,
+    '▲': (x, y) => <polygon points={`${x},${y - 9} ${x - 9},${y + 7} ${x + 9},${y + 7}`} fill="var(--t, var(--color-success))" />,
     '◇': (x, y) => <polygon points={`${x},${y - 9} ${x + 8},${y} ${x},${y + 9} ${x - 8},${y}`} fill="#FF4B4B" />,
     '★': (x, y) => <text x={x} y={y + 5} textAnchor="middle" fontSize={18} fill="#FF4B4B">★</text>,
     '?': (x, y) => (
@@ -164,8 +164,8 @@ function BlockPattern({ sequence }: Props) {
                     width={blockSize - 1}
                     height={blockSize - 1}
                     rx={1}
-                    fill="#58CC02"
-                    stroke="#3ea802"
+                    fill="var(--t, var(--color-success))"
+                    stroke="var(--t-deep, var(--color-success))"
                     strokeWidth={0.5}
                   />
                 );

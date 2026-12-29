@@ -9,7 +9,7 @@ interface Props {
 const COLORS = {
   candle: { body: '#FF9600', flame: '#FF4B4B', wick: '#374151' },
   star: { fill: '#DAA520' },
-  apple: { fill: '#FF4B4B', stem: '#58CC02' },
+  apple: { fill: '#FF4B4B', stem: 'var(--t-deep, var(--color-success))' },
 };
 
 function Candle({ x, y }: { x: number; y: number }) {
