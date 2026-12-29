@@ -58,6 +58,8 @@ export default function IconButton({
         : 'hover:border-ink [--icon-fill:transparent]';
   const cls = [
     'ui-iconbtn shrink-0 rounded-control transition-[transform,box-shadow,border-color] duration-150',
+    // On ink the indigo focus ring is too faint: sunflower instead.
+    onDark ? '[--focus-ring:var(--color-sparky)]' : '',
     raised || onDark || pressed || disabled ? '' : 'active:scale-95',
     look,
     disabled ? 'pointer-events-none' : '',

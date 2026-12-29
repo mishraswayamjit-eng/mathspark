@@ -62,8 +62,9 @@ const VARIANT: Record<ButtonVariant, string> = {
   reward: 'bg-star text-ink',
   retry: 'bg-retry text-white',
   quiet: 'border-line shadow-none hover:border-ink active:shadow-none',
-  // On the ink header bar: a white outline and white label, no shadow.
-  onInk: 'bg-transparent border-card/70 text-card shadow-none hover:bg-card/10 active:shadow-none active:translate-x-0 active:translate-y-0 active:scale-95',
+  // On the ink header bar: a white outline and white label, no shadow, and the
+  // sunflower focus ring (indigo is too faint on ink).
+  onInk: '[--focus-ring:var(--color-sparky)] bg-transparent border-card/70 text-card shadow-none hover:bg-card/10 active:shadow-none active:translate-x-0 active:translate-y-0 active:scale-95',
 };
 
 const ICON_HIDE: Record<440 | 'tab', string> = {
