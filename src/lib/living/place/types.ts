@@ -38,9 +38,10 @@ export type RowRole =
   | 'face'     // a digit's face value (just the digit)
   | 'operand'  // a number in a column sum
   | 'result'   // the answer line of a column sum, or a slide's new row
-  | 'check';   // the check's working
+  | 'check'    // the check's working
+  | 'option';  // a number the question offers to choose from
 
-export type RowOp = '+' | '−' | '×';
+export type RowOp = '+' | '−' | '×' | '÷';
 
 export interface PlaceRow {
   id: string;
@@ -59,11 +60,13 @@ export interface PlaceRow {
 /**
  * A small mark written in the lane above a row: a carried digit over the next
  * column ('carry'), or a lender's or receiver's new value over a crossed-out digit
- * ('borrow'). A newer mark at the same row and place replaces the older one.
+ * ('borrow'), or what is left over in a short division, written before the next digit down
+ * ('rem': 1 ten left over is written as a small 1 by the ones, making 16). A newer mark
+ * at the same row and place replaces the older one.
  */
 export interface PlaceMark {
   id: string;
-  kind: 'carry' | 'borrow';
+  kind: 'carry' | 'borrow' | 'rem';
   row: string;
   place: Place;
   text: string;
@@ -114,6 +117,10 @@ export interface PlaceFrame extends BaseFrame {
   ring?: string;
   /** Tick a row: the check worked out (stays). */
   tick?: string;
+  /** An option's digit sum, written in the Sum column beside its row (stays). Its digits fly into it. */
+  tally?: { row: string; total: string };
+  /** Options crossed out: they miss what the question asks for (stays). */
+  out?: string[];
   ask?: PlaceAsk;
 }
 
@@ -134,13 +141,40 @@ export type PlaceFact =
   /** The check: the two rows are the same number. */
   | { kind: 'same'; a: string; b: string }
   /** The check for a sum of three or four: `row` is what the other numbers make together. */
-  | { kind: 'sumOf'; rows: string[]; row: string };
+  | { kind: 'sumOf'; rows: string[]; row: string }
+  /** A decimal `a` times the one digit of `b` is `result`, lined up on the point; carries are written on `a`. */
+  | { kind: 'decProduct'; a: string; b: string; result: string }
+  /** `a` shared by `b` is `result`, column by column from the top; what is left over is written on `a`. */
+  | { kind: 'quotient'; a: string; b: string; result: string }
+  /** `row` is the place value of a 0 in the chart: 0, whatever its column. */
+  | { kind: 'zero'; cell: string; row: string }
+  /** Of the options `rows`, `answer` is the one whose digits add up to `target`; the others are crossed out. */
+  | { kind: 'pick'; rows: string[]; target: string; answer: string }
+  /** The check for a pick: the answer's digits added again from the ones up make `total`. */
+  | { kind: 'recount'; row: string; total: string }
+  /** `row` is the greatest or smallest number the tray's digits make, each used once (odd or even when asked). */
+  | { kind: 'arrange'; row: string; goal: 'greatest' | 'smallest'; parity?: 'odd' | 'even' }
+  /** `row` is the smallest or greatest number with `digits` digits. */
+  | { kind: 'extreme'; row: string; goal: 'greatest' | 'smallest'; digits: number }
+  /** The check for an extreme: `row` is `of` with 1 taken off (smallest) or added (greatest), and has one digit fewer or more. */
+  | { kind: 'edge'; row: string; of: string }
+  /** Of the options `rows`, `answer` is the greatest or smallest, found column by column from the left; the others are crossed out. */
+  | { kind: 'most'; rows: string[]; goal: 'greatest' | 'smallest'; answer: string }
+  /** The check for a most: `diff` is `more` − `less`, more than 0. */
+  | { kind: 'ahead'; more: string; less: string; diff: string };
 
 export interface PlaceScene extends SceneBase {
   board: 'place';
   system: 'indian';
   /** Columns drawn, highest place first. */
   columns: { high: Place; low: Place };
+  /** A Sum column to the right of the chart, for the options' digit sums. */
+  sumColumn?: boolean;
+  /**
+   * The digits a question gives to make a number with, in its order, in a tray under the
+   * chart (from the first move). A cell flies from slot i with the source 'tray:i'.
+   */
+  tray?: number[];
   /** In order down the board. */
   rows: PlaceRow[];
   lines: Array<{ frames: PlaceFrame[] }>;
@@ -170,6 +204,12 @@ export interface PlaceBoardState {
   worth: Set<Place>;
   rings: Set<string>;
   ticks: Set<string>;
+  /** Digit sums written in the Sum column, by row. */
+  tallies: Map<string, string>;
+  /** Options crossed out. */
+  outs: Set<string>;
+  /** Tray digits (by index) that have flown into the chart. */
+  trayUsed: Set<number>;
   expand: PlaceExpand | null;
   /** This frame only. */
   light: { places: Set<Place>; cells: Set<string> };
@@ -208,12 +248,16 @@ export function placeBoardAt(scene: PlaceScene, cursor: Cursor): PlaceBoardState
     worth: new Set(),
     rings: new Set(),
     ticks: new Set(),
+    tallies: new Map(),
+    outs: new Set(),
+    trayUsed: new Set(),
     expand: null,
     light: { places: new Set(), cells: new Set() },
     zoom: null,
     badge: null,
     focusRow: null,
   };
+  const optionRows = scene.rows.some((r) => r.role === 'option');
   for (let l = 0; l < scene.lines.length; l++) {
     const frames = scene.lines[l].frames;
     for (let f = 0; f < frames.length; f++) {
@@ -234,8 +278,18 @@ export function placeBoardAt(scene: PlaceScene, cursor: Cursor): PlaceBoardState
       }
       for (const s of fr.strike ?? []) state.strikes.add(s);
       for (const p of fr.worth ?? []) state.worth.add(p);
-      if (fr.ring) state.rings.add(fr.ring);
+      if (fr.ring) {
+        state.rings.add(fr.ring);
+        // Among options, the eye goes to the one picked out (older scenes keep their focus as it was).
+        if (optionRows) state.focusRow = fr.ring;
+      }
       if (fr.tick) state.ticks.add(fr.tick);
+      if (fr.tally) {
+        state.tallies.set(fr.tally.row, fr.tally.total);
+        state.focusRow = fr.tally.row;
+      }
+      for (const r of fr.out ?? []) state.outs.add(r);
+      for (const src of Object.values(fr.from ?? {}).flat()) if (src.startsWith('tray:')) state.trayUsed.add(Number(src.slice(5)));
       if (fr.expand) state.expand = fr.expand;
       if (now) {
         state.light = { places: new Set(fr.light?.places ?? []), cells: new Set(fr.light?.cells ?? []) };

@@ -459,6 +459,7 @@ describe('expressions board: an independent check of every newly served scene', 
     }
     // eslint-disable-next-line no-console
     console.log(`expressions board, newly served: ${all.length}`, JSON.stringify(shapes));
-    expect(all.length).toBeGreaterThanOrEqual(74);
+    // 74 on its own; 72 once the place board (tried earlier) took two long-division questions.
+    expect(all.length).toBeGreaterThanOrEqual(72);
   }, 180000);
 });

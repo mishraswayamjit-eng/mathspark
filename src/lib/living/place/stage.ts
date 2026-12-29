@@ -48,6 +48,8 @@ export function lineRows(scene: PlaceScene, line: number): Set<string> {
     if (fr.badge) ids.add(fr.badge.row);
     if (fr.ring) ids.add(fr.ring);
     if (fr.tick) ids.add(fr.tick);
+    if (fr.tally) ids.add(fr.tally.row);
+    (fr.out ?? []).forEach((id) => ids.add(id));
   }
   for (const f of scene.facts) {
     const tied = f.kind === 'sum' ? [...f.rows, f.result]
@@ -174,8 +176,9 @@ export function placeObstacles(
       const x2 = L.x(Math.min(...ps)) + cw + 3;
       hard.push(box(x1, y - 2, x2 - x1, ch + 4));
     }
+    if (state.tallies.has(r.id)) hard.push(box(L.x(scene.columns.low) + cw, y, L.sumW, ch));
     if (state.ticks.has(r.id)) {
-      const tx = L.x(Math.min(...r.cells.map((c) => c.place))) + cw + 4;
+      const tx = L.x(Math.min(...r.cells.map((c) => c.place))) + cw + L.sumW + 4;
       hard.push(box(tx, y, Math.round(cw * 0.8), ch));
     }
   }
@@ -185,6 +188,7 @@ export function placeObstacles(
     hard.push(box(L.x(mk.place), y - lane, cw, lane));
   }
   if (state.expand) hard.push(box(0, L.rowsH + 4, L.width, camera.expandH));
+  if (L.trayH) hard.push(box(0, L.trayY, L.width, L.trayH));
   return { hard, soft };
 }
 

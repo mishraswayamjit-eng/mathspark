@@ -17,6 +17,23 @@
  *     board by then; every cell is shown exactly once; at most two turns, each with one
  *     answer; no forbidden words; every number spoken is on the board (or is a small
  *     column total); it fits a phone.
+ *  8. Shares are honest: a short division replays column by column from the top; each
+ *     quotient digit sits in (and flies from) the column it came from, a 0 in front is
+ *     not written, what is left over is written by the very next digit down and only
+ *     then, and nothing is left at the end.
+ *  9. Digit sums are honest: each option's tally is the sum of its own digits; exactly
+ *     one option makes the digit sum asked for, it is the answer, and every other option
+ *     is crossed out (only after its tally, never the answer); the check adds the
+ *     answer's digits again from the ones up.
+ * 10. A 0's place value is 0: the cell is a 0 of the number, the row is 0.
+ * 11. Arranging is honest: every tray digit flies into the number exactly once, as
+ *     itself; the number ends in the kind of digit asked for, does not start with 0, and
+ *     no other arrangement of the tray's digits (all are tried) is greater or smaller.
+ * 12. Extremes are honest: the smallest n-digit number is 1 and then 0s, the greatest is
+ *     all 9s; the check is 1 less (or more), with one digit fewer (or more).
+ * 13. Comparing is honest: the answer is the greatest (or smallest) option; each option is
+ *     crossed out in a move that lights one column, where it matches the answer in every
+ *     column to the left and is beaten in this one; the check's difference is more than 0.
  *
  * Client-safe: no server imports.
  */
@@ -42,6 +59,16 @@ interface Ctx {
   /** Flights into each cell. */
   flights: Map<string, string[]>;
   strikes: Set<string>;
+  /** Digit sums written beside rows, and the frame each was written in. */
+  tallies: Map<string, { total: string; at: number }>;
+  /** Rows crossed out, and when. */
+  outs: Map<string, number>;
+  /** When each row was ringed. */
+  ringAt: Map<string, number>;
+  /** Every frame, in order. */
+  frames: PlaceFrame[];
+  /** Tray slots used, by the cell they flew into. */
+  trayUsed: Map<number, string>;
 }
 
 function val(row: PlaceRow): Dec | null {
@@ -62,7 +89,11 @@ export function placeProblems(scene: PlaceScene): string[] {
   if (scene.rows.length > MAX_ROWS) bad('too many rows');
 
   // ── Rows and cells ──
-  const ctx: Ctx = { rows: new Map(), cells: new Map(), rowOfCell: new Map(), marks: [], flights: new Map(), strikes: new Set() };
+  const ctx: Ctx = {
+    rows: new Map(), cells: new Map(), rowOfCell: new Map(), marks: [], flights: new Map(), strikes: new Set(),
+    tallies: new Map(), outs: new Map(), ringAt: new Map(), frames: framesOf(scene), trayUsed: new Map(),
+  };
+  if (scene.tray && (scene.tray.length < 2 || scene.tray.length > 7 || scene.tray.some((d) => !Number.isInteger(d) || d < 0 || d > 9))) bad('the tray holds 2 to 7 digits');
   for (const r of scene.rows) {
     if (ctx.rows.has(r.id)) bad(`row ${r.id} used twice`);
     if (r.id.includes('.') || r.id.includes(':')) bad(`row id ${r.id} has a dot or colon`);
@@ -125,7 +156,16 @@ export function placeProblems(scene: PlaceScene): string[] {
     for (const [to, sources] of Object.entries(f.from ?? {})) {
       if (!now.includes(to)) bad(`${where}: ${to} flies in but is not shown now`);
       for (const s of sources) {
-        if (s.startsWith('mark:')) {
+        if (s.startsWith('tray:')) {
+          const k = Number(s.slice(5));
+          const cell = ctx.cells.get(to);
+          if (!scene.tray || !Number.isInteger(k) || k < 0 || k >= scene.tray.length) bad(`${where}: ${to} flies from ${s}, which is not in the tray`);
+          else if (ctx.trayUsed.has(k)) bad(`${where}: tray digit ${k} is used twice`);
+          else {
+            ctx.trayUsed.set(k, to);
+            if (!cell || cell.digit !== scene.tray[k]) bad(`${where}: ${to} is not the ${scene.tray[k]} that flies into it`);
+          }
+        } else if (s.startsWith('mark:')) {
           if (!marksBefore.has(s.slice(5))) bad(`${where}: ${to} flies from ${s}, not written yet`);
         } else if (!ctx.cells.has(s) || !before.has(s)) bad(`${where}: ${to} flies from ${s}, not on the board yet`);
       }
@@ -140,6 +180,7 @@ export function placeProblems(scene: PlaceScene): string[] {
       else if (!row.cells.some((c) => shown.has(c.id))) bad(`${where}: mark ${mk.id} on a row not shown yet`);
       if (mk.place > high || mk.place < low) bad(`${where}: mark ${mk.id} outside the chart`);
       if (!/^\d{1,2}$/.test(mk.text)) bad(`${where}: mark ${mk.id} text "${mk.text}"`);
+      if (mk.kind === 'rem' && !scene.facts.some((x) => x.kind === 'quotient' && x.a === mk.row)) bad(`${where}: a left-over mark on ${mk.row}, which is not being shared`);
     }
     for (const s of f.strike ?? []) {
       if (!ctx.cells.has(s) || !shown.has(s)) bad(`${where}: crosses out ${s}, not on the board`);
@@ -180,6 +221,31 @@ export function placeProblems(scene: PlaceScene): string[] {
       const row = ctx.rows.get(f.ring);
       if (!row || !row.cells.every((c) => shown.has(c.id))) bad(`${where}: rings ${f.ring}, not fully on the board`);
       ringed.push(f.ring);
+      ctx.ringAt.set(f.ring, i);
+    }
+    if (f.tally) {
+      const row = ctx.rows.get(f.tally.row);
+      if (!scene.sumColumn) bad(`${where}: a digit sum with no Sum column`);
+      if (!row) bad(`${where}: a digit sum beside missing row ${f.tally.row}`);
+      else {
+        if (row.role !== 'option') bad(`${where}: a digit sum beside ${row.id}, which is not an option`);
+        if (!row.cells.every((c) => shown.has(c.id))) bad(`${where}: a digit sum beside ${row.id}, not fully on the board`);
+        const total = row.cells.reduce((t, c) => t + c.digit, 0);
+        if (f.tally.total !== String(total)) bad(`${where}: the digits of ${row.value} add up to ${total}, not ${f.tally.total}`);
+        if (ctx.tallies.has(row.id)) bad(`${where}: a second digit sum beside ${row.id}`);
+        ctx.tallies.set(row.id, { total: f.tally.total, at: i });
+      }
+    }
+    for (const id of f.out ?? []) {
+      const row = ctx.rows.get(id);
+      if (!row) bad(`${where}: crosses out missing row ${id}`);
+      else {
+        if (row.role !== 'option') bad(`${where}: crosses out ${row.id}, which is not an option`);
+        if (!row.cells.every((c) => shown.has(c.id))) bad(`${where}: crosses out ${row.id}, not fully on the board`);
+        if (scene.sumColumn && !ctx.tallies.has(row.id)) bad(`${where}: crosses out ${row.id} before its digit sum is written`);
+        if (ctx.outs.has(row.id)) bad(`${where}: crosses out ${row.id} twice`);
+        ctx.outs.set(row.id, i);
+      }
     }
     if (f.tick) {
       const row = ctx.rows.get(f.tick);
@@ -204,6 +270,7 @@ export function placeProblems(scene: PlaceScene): string[] {
   });
   if (asks > MAX_ASKS) bad(`${asks} asks (at most ${MAX_ASKS})`);
   for (const r of scene.rows) {
+    if (r.op === '÷' && !scene.facts.some((x) => x.kind === 'quotient' && x.b === r.id)) bad(`the ÷ on ${r.id} shares nothing`);
     for (const c of r.cells) if (!shown.has(c.id)) bad(`cell ${c.id} is never shown`);
     if (r.op && !shown.has('op:' + r.id)) bad(`the sign on ${r.id} is never shown`);
     if (r.rule && !shown.has('rule:' + r.id)) bad(`the line on ${r.id} is never shown`);
@@ -211,6 +278,10 @@ export function placeProblems(scene: PlaceScene): string[] {
 
   // ── Facts ──
   for (const fact of scene.facts) out.push(...factProblems(fact, ctx, scene));
+  if (!!scene.sumColumn !== scene.facts.some((f) => f.kind === 'pick')) bad('a Sum column goes with a pick, and only with one');
+  if (!!scene.tray !== scene.facts.some((f) => f.kind === 'arrange')) bad('a tray goes with an arrange, and only with one');
+  if (scene.tray && ctx.trayUsed.size !== scene.tray.length) bad(`${scene.tray.length - ctx.trayUsed.size} tray digits are never used`);
+  Array.from(ctx.outs.keys()).forEach((r) => { if (ringed.includes(r)) bad(`${r} is crossed out and ringed`); });
 
   // ── The answer ──
   const ans = ctx.rows.get(scene.answer.row);
@@ -224,7 +295,8 @@ export function placeProblems(scene: PlaceScene): string[] {
     if (!lastFrame || !lastFrame.tick) bad('the last frame must tick the check');
     // The tick must close a check: a 'same' or 'sumOf' fact, or the expanded form of the ticked row.
     const t = ticked[0];
-    const closes = scene.facts.some((f) => (f.kind === 'same' && (f.a === t || f.b === t)) || (f.kind === 'sumOf' && f.row === t))
+    const closes = scene.facts.some((f) => (f.kind === 'same' && (f.a === t || f.b === t)) || (f.kind === 'sumOf' && f.row === t) || (f.kind === 'recount' && f.row === t)
+      || (f.kind === 'arrange' && f.row === t) || (f.kind === 'edge' && f.row === t) || (f.kind === 'ahead' && f.diff === t))
       || frames.some((f) => f.expand && f.expand.row === t);
     if (t && !closes) bad('the tick does not close a check');
   } else {
@@ -444,9 +516,227 @@ function factProblems(fact: PlaceFact, ctx: Ctx, scene: PlaceScene): string[] {
       if (!eq(total, val(r) as Dec)) out.push(`check: the others make ${decStr(total)}, not ${r.value}`);
       break;
     }
+    case 'quotient':
+      out.push(...quotientProblems(fact, ctx));
+      break;
+    case 'decProduct': {
+      const a = row(fact.a);
+      const b = row(fact.b);
+      const res = row(fact.result);
+      if (!a || !b || !res) break;
+      const av = val(a) as Dec;
+      const bv = val(b) as Dec;
+      if (b.cells.length !== 1 || bv.s !== 0 || bv.n < BigInt(2) || bv.n > BigInt(9)) out.push('decProduct: multiply by one digit from 2 to 9');
+      if (av.s === 0) out.push('decProduct: a whole number is a product, not a decProduct');
+      const p = mul(av, bv);
+      if (!eq(p, val(res) as Dec)) out.push(`decProduct: ${a.value} × ${b.value} is ${decStr(p)}, not ${res.value}`);
+      if (lowOf(res) !== lowOf(a)) out.push('decProduct: the answer is not lined up on the point');
+      const d = Number(bv.n);
+      out.push(...sameCarries(ctx, a.id, expectedCarries((q) => d * digitAt(a, q), lowOf(a), highOf(a))));
+      break;
+    }
+    case 'zero': {
+      const cell = ctx.cells.get(fact.cell);
+      const r = row(fact.row);
+      if (!cell) { out.push(`zero: missing cell ${fact.cell}`); break; }
+      if (!r) break;
+      if (cell.digit !== 0) out.push(`zero: ${fact.cell} is a ${cell.digit}, not a 0`);
+      if (r.value !== '0' || r.cells.length !== 1 || r.cells[0].place !== 0) out.push(`zero: the place value of a 0 is 0, not ${r.value}`);
+      const of = ctx.rows.get(ctx.rowOfCell.get(fact.cell) ?? '');
+      if (!of || of.role !== 'number') out.push('zero: the 0 is not in the number in the chart');
+      break;
+    }
+    case 'pick': {
+      const rows = fact.rows.map(row);
+      if (rows.some((x) => !x)) break;
+      const rs = rows as PlaceRow[];
+      if (rs.length < 2 || rs.length > 4) out.push('pick: two to four options');
+      if (rs.some((r) => r.role !== 'option')) out.push('pick: a row that is not an option');
+      if (new Set(rs.map((r) => r.value)).size !== rs.length) out.push('pick: two options the same');
+      if (!/^\d+$/.test(fact.target)) out.push(`pick: target "${fact.target}" is not a whole number`);
+      const sums = rs.map((r) => r.cells.reduce((t, c) => t + c.digit, 0));
+      const hits = rs.filter((_, i) => String(sums[i]) === fact.target);
+      if (hits.length !== 1) out.push(`pick: ${hits.length} options have a digit sum of ${fact.target}`);
+      else if (hits[0].id !== fact.answer) out.push(`pick: ${fact.answer} is not the option with a digit sum of ${fact.target}`);
+      if (scene.answer.row !== fact.answer) out.push('pick: the scene answers with another row');
+      for (const r of rs) {
+        if (!ctx.tallies.has(r.id)) out.push(`pick: ${r.id} is never added up`);
+        if (r.id === fact.answer && ctx.outs.has(r.id)) out.push('pick: the answer is crossed out');
+        if (r.id !== fact.answer && !ctx.outs.has(r.id)) out.push(`pick: ${r.id} misses but is never crossed out`);
+      }
+      break;
+    }
+    case 'arrange': {
+      const r = row(fact.row);
+      if (!r || !scene.tray) { if (!scene.tray) out.push('arrange: no tray'); break; }
+      const tray = scene.tray;
+      const ds = r.cells.slice().sort((a, b) => b.place - a.place).map((c) => c.digit);
+      if (ds.slice().sort().join('') !== tray.slice().sort().join('')) out.push(`arrange: ${r.value} does not use the tray's digits once each`);
+      for (const c of r.cells) {
+        const src = ctx.flights.get(c.id) ?? [];
+        if (src.length !== 1 || !src[0].startsWith('tray:')) out.push(`arrange: ${c.id} does not come from the tray`);
+      }
+      const fits = (d: number[]) => d[0] !== 0 && (!fact.parity || (fact.parity === 'odd') === (d[d.length - 1] % 2 === 1));
+      if (!fits(ds)) out.push(`arrange: ${r.value} is not ${fact.parity ?? 'a number'}`);
+      // Try every arrangement.
+      let best: bigint | null = null;
+      const walk = (left: number[], made: number[]) => {
+        if (left.length === 0) {
+          if (!fits(made)) return;
+          const v = BigInt(made.join(''));
+          if (best === null || (fact.goal === 'greatest' ? v > best : v < best)) best = v;
+          return;
+        }
+        left.forEach((d, i) => walk(left.slice(0, i).concat(left.slice(i + 1)), made.concat([d])));
+      };
+      walk(tray.slice(), []);
+      if (best === null || String(best) !== r.value) out.push(`arrange: the ${fact.goal} is ${best === null ? 'none' : String(best)}, not ${r.value}`);
+      break;
+    }
+    case 'extreme': {
+      const r = row(fact.row);
+      if (!r) break;
+      const want = fact.goal === 'smallest' ? '1' + '0'.repeat(fact.digits - 1) : '9'.repeat(fact.digits);
+      if (fact.digits < 1 || r.value !== want) out.push(`extreme: the ${fact.goal} ${fact.digits}-digit number is ${want}, not ${r.value}`);
+      break;
+    }
+    case 'edge': {
+      const r = row(fact.row);
+      const of = row(fact.of);
+      if (!r || !of) break;
+      const ex = scene.facts.find((x) => x.kind === 'extreme' && x.row === of.id);
+      if (!ex || ex.kind !== 'extreme') { out.push('edge: not the check of an extreme'); break; }
+      const step = ex.goal === 'smallest' ? sub(val(of) as Dec, fromInt(1)) : add(val(of) as Dec, fromInt(1));
+      if (!step || !eq(step, val(r) as Dec)) out.push(`edge: ${of.value} ${ex.goal === 'smallest' ? '−' : '+'} 1 is not ${r.value}`);
+      const n = r.cells.length;
+      if (n !== ex.digits + (ex.goal === 'smallest' ? -1 : 1)) out.push(`edge: ${r.value} has ${n} digits`);
+      break;
+    }
+    case 'most': {
+      const rows = fact.rows.map(row);
+      const ans = row(fact.answer);
+      if (rows.some((x) => !x) || !ans) break;
+      const rs = rows as PlaceRow[];
+      if (rs.length < 2 || rs.length > 4 || rs.some((r) => r.role !== 'option')) out.push('most: two to four options');
+      if (new Set(rs.map((r) => r.value)).size !== rs.length) out.push('most: two options the same');
+      const av = val(ans) as Dec;
+      for (const r of rs) {
+        if (r.id === ans.id) continue;
+        const c = cmp(val(r) as Dec, av);
+        if (fact.goal === 'greatest' ? c >= 0 : c <= 0) out.push(`most: ${r.value} is not ${fact.goal === 'greatest' ? 'less' : 'more'} than ${ans.value}`);
+        const at = ctx.outs.get(r.id);
+        if (at === undefined) { out.push(`most: ${r.id} is never crossed out`); continue; }
+        const lit = ctx.frames[at].light?.places ?? [];
+        if (lit.length !== 1) { out.push(`most: ${r.id} is crossed out without one column lit`); continue; }
+        const p = lit[0];
+        const d = (x: PlaceRow, q: number) => digitAt(x, q);
+        const hi = Math.max(highOf(r), highOf(ans));
+        for (let q = hi; q > p; q--) if (d(r, q) !== d(ans, q)) out.push(`most: ${r.id} is crossed out in place ${p}, but it differs from the answer before that`);
+        const beaten = fact.goal === 'greatest' ? d(r, p) < d(ans, p) : d(r, p) > d(ans, p);
+        if (!beaten) out.push(`most: ${r.id} is not beaten in place ${p}`);
+      }
+      if (ctx.outs.has(ans.id)) out.push('most: the answer is crossed out');
+      if (scene.answer.row !== ans.id) out.push('most: the scene answers with another row');
+      break;
+    }
+    case 'ahead': {
+      const more = row(fact.more);
+      const less = row(fact.less);
+      const diff = row(fact.diff);
+      if (!more || !less || !diff) break;
+      const d = sub(val(more) as Dec, val(less) as Dec);
+      if (!d || !eq(d, val(diff) as Dec) || cmp(d, fromInt(0)) <= 0) out.push(`ahead: ${more.value} − ${less.value} is not ${diff.value}, more than 0`);
+      if (!scene.facts.some((x) => x.kind === 'difference' && x.a === more.id && x.b === less.id && x.result === diff.id)) out.push('ahead: the difference is never worked');
+      const most = scene.facts.find((x) => x.kind === 'most');
+      const ans = most && most.kind === 'most' ? ctx.rows.get(most.answer) : undefined;
+      if (!most || most.kind !== 'most' || !ans) { out.push('ahead: not the check of a most'); break; }
+      const mine = most.goal === 'greatest' ? more : less;
+      if (!eq(val(mine) as Dec, val(ans) as Dec)) out.push('ahead: the check is not about the answer');
+      break;
+    }
+    case 'recount': {
+      const r = row(fact.row);
+      if (!r) break;
+      const total = r.cells.reduce((t, c) => t + c.digit, 0);
+      if (fact.total !== String(total)) out.push(`recount: the digits of ${r.value} add up to ${total}, not ${fact.total}`);
+      const pick = scene.facts.find((x) => x.kind === 'pick');
+      if (!pick || pick.kind !== 'pick' || pick.answer !== r.id || pick.target !== fact.total) out.push('recount: not the check of a pick');
+      // Added again from the ones up: a move after the ring lights its digits in that order.
+      const want = r.cells.slice().sort((a, b) => a.place - b.place).map((c) => c.id).join(' ');
+      const ring = ctx.ringAt.get(r.id) ?? Infinity;
+      const again = ctx.frames.some((f, i) => i > ring && (f.light?.cells ?? []).join(' ') === want);
+      if (!again) out.push('recount: the digits are never added again from the ones');
+      break;
+    }
   }
   void scene;
   return out;
+}
+
+/**
+ * A short division, replayed here on its own (it shares no code with the builder): from
+ * the top place down, the number in each column is what was left over (as tens of this
+ * place) plus the digit; the quotient digit is how many whole times the divisor goes into
+ * it, and what is left over is written by the next digit down.
+ */
+function quotientProblems(fact: Extract<PlaceFact, { kind: 'quotient' }>, ctx: Ctx): string[] {
+  const out: string[] = [];
+  const a = ctx.rows.get(fact.a);
+  const b = ctx.rows.get(fact.b);
+  const res = ctx.rows.get(fact.result);
+  if (!a || !b || !res) return ['quotient: a missing row'];
+  const av = val(a) as Dec;
+  const bv = val(b) as Dec;
+  const rv = val(res) as Dec;
+  const d = Number(bv.n);
+  if (bv.s !== 0 || d < 2 || d > 12 || d === 10) out.push('quotient: share by 2 to 12 (not 10, which is a slide)');
+  if (lowOf(res) !== lowOf(a)) out.push('quotient: the answer is not lined up with the number shared');
+  if (!eq(mul(bv, rv), av)) out.push(`quotient: ${b.value} × ${res.value} is not ${a.value}`);
+  if (b.op !== '÷') out.push('quotient: the divisor has no ÷');
+  if (out.length) return out;
+  const digits = a.cells.slice().sort((x, y) => y.place - x.place);
+  let left = 0;
+  let started = false;
+  const quotient = new Map<number, number>();
+  const leftAt = new Map<number, number>();
+  digits.forEach((c, i) => {
+    const n = left * 10 + c.digit;
+    const q = Math.floor(n / d);
+    left = n - q * d;
+    // A 0 in front is not written, except the 0 in the ones before a point.
+    if (q > 0 || c.place === 0) started = true;
+    if (started) quotient.set(c.place, q);
+    if (left > 0 && i < digits.length - 1) leftAt.set(c.place - 1, left);
+  });
+  if (left !== 0) out.push(`quotient: ${left} is left over at the end`);
+  const got = new Map(res.cells.map((c) => [c.place, c.digit]));
+  Array.from(quotient.keys()).forEach((p) => {
+    if (got.get(p) !== quotient.get(p)) out.push(`quotient: the ${placeLabel(p)} digit should be ${quotient.get(p)}`);
+  });
+  Array.from(got.keys()).forEach((p) => {
+    if (!quotient.has(p)) out.push(`quotient: a digit at place ${p}, where the share writes none`);
+  });
+  for (const c of res.cells) {
+    const src = ctx.flights.get(c.id) ?? [];
+    const from = a.cells.find((x) => x.place === c.place);
+    if (!from || !src.includes(from.id)) out.push(`quotient: ${c.id} does not come from the ${placeLabel(c.place)} of ${a.id}`);
+  }
+  const marks = marksOn(ctx, a.id, 'rem');
+  const seen = new Set<number>();
+  for (const m of marks) {
+    if (seen.has(m.place)) out.push(`quotient: two left-over marks over place ${m.place}`);
+    seen.add(m.place);
+    if (leftAt.get(m.place) !== Number(m.text)) out.push(`quotient: left-over mark ${m.text} over place ${m.place} is not what the column leaves`);
+  }
+  Array.from(leftAt.keys()).forEach((p) => {
+    if (!seen.has(p)) out.push(`quotient: what is left over by place ${p} is never written`);
+  });
+  if (marksOn(ctx, a.id, 'carry').length || marksOn(ctx, a.id, 'borrow').length) out.push('quotient: a carry or borrow on the number being shared');
+  return out;
+}
+
+function placeLabel(p: number): string {
+  return p === 0 ? 'ones' : `10^${p}`;
 }
 
 /** "4 + 5 = 9, not 1", "3.25 ÷ 100 = 0.0325, smaller": every sum true, every "not" really different. */
@@ -495,6 +785,7 @@ function knownNumbers(scene: PlaceScene): Set<string> {
   for (let p = scene.columns.low - 1; p <= scene.columns.high + 1; p++) known.add(decStr(shift(fromInt(1), p)));
   for (const f of framesOf(scene)) {
     for (const m of f.marks ?? []) addText(m.text);
+    if (f.tally) addText(f.tally.total);
     for (const p of f.expand?.parts ?? []) addText(p);
     for (const miss of Object.values(f.ask?.miss ?? {})) for (const n of spokenNumbers(miss.text)) known.add(decStr(n));
   }
