@@ -69,6 +69,7 @@ function lopsidedOf(scene: FlowScene, miss: LivingBoardProps['miss']): Lopsided 
 export const BOARD_VIEWS: Readonly<Record<string, ComponentType<LivingBoardProps>>> = {
   flow: boardView(FlowView),
   geometry: boardView(dynamic(() => import('./geometry/GeometryBoard'), { ssr: false })),
+  ledger: boardView(dynamic(() => import('./ledger/LedgerBoard'), { ssr: false })),
   bar: boardView(dynamic(() => import('./bar/BarBoard'), { ssr: false })),
   journey: boardView(dynamic(() => import('./journey/JourneyBoard'), { ssr: false })),
   fractions: boardView(dynamic(() => import('./fractions/FractionsBoard'), { ssr: false })),
