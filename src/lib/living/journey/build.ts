@@ -420,7 +420,9 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
         ledger: `${n(D)} ÷ ${operand(T, true)} = ${n(avg)}`,
         write: [{ at: 'avg', value: avg, text: sT(avg) as string }],
         ring: 'avg',
-        say: say(`Average speed is the whole distance divided by the whole time: ${sT(avg)}.`),
+        say: say(trip.twin
+          ? `Average speed is the whole distance divided by the whole time: ${sT(avg)}. ${cap(trip.twin.name)} covers the same ${dT(D)} in the same time at one steady speed, so that is ${trip.twin.name}'s speed.`
+          : `Average speed is the whole distance divided by the whole time: ${sT(avg)}.`),
       };
       const speeds = moves.map((l) => l.speed as Q);
       const naive = R.div(speeds.reduce((s, v) => R.add(s, v), R.ZERO), R.q(speeds.length));
@@ -492,6 +494,7 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
     legs,
     ...(conv ? { convert: { from: conv.from, unit: conv.unit, ...(trip.pure ? { pure: true } : {}) } } : {}),
     ...(trip.train ? { train: trip.train } : {}),
+    ...(trip.twin ? { twin: trip.twin } : {}),
     givens,
     answer,
     lines: [solve, checkStage],

@@ -47,6 +47,8 @@ export interface Trip {
   pure?: boolean;
   /** A train passing a pole or a man. */
   train?: { length: Q; past: 'pole' | 'man' };
+  /** Another mover: the whole distance in the same whole time at one steady speed (set by fromLesson.ts). */
+  twin?: { name: string; dist: Q };
 }
 
 // ── Normalising ──────────────────────────────────────────────────────────────
