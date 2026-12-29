@@ -86,8 +86,10 @@ export function AwardRow({ type, value }: { type: string; value: string }) {
 // ── Avatar ────────────────────────────────────────────────────────────────────
 
 /**
- * White on a stored avatar colour can be faint (orange, amber): below 4.5:1 the
- * initial is drawn in ink instead. Colours that are not #rrggbb keep white.
+ * White on a stored avatar colour can be faint (orange, amber): the initial is
+ * drawn in white or ink, whichever stands out more. The better of the two is
+ * always at least 3.7:1, so a large, bold initial (19px and up) passes AA.
+ * Colours that are not #rrggbb keep white.
  */
 export function initialOnColour(color: string): 'text-white' | 'text-ink' {
   const m = /^#([0-9a-f]{6})$/i.exec(color.trim());
@@ -98,7 +100,10 @@ export function initialOnColour(color: string): 'text-white' | 'text-ink' {
     return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   };
   const lum = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
-  return 1.05 / (lum + 0.05) >= 4.5 ? 'text-white' : 'text-ink';
+  // Ink is var(--color-ink), #1d2a4d: relative luminance 0.0237.
+  const onWhite = 1.05 / (lum + 0.05);
+  const onInk = (lum + 0.05) / (0.0237 + 0.05);
+  return onWhite >= onInk ? 'text-white' : 'text-ink';
 }
 
 export const Avatar = React.memo(function Avatar({ name, color, size = 40 }: { name: string; color: string; size?: number }) {
@@ -107,7 +112,7 @@ export const Avatar = React.memo(function Avatar({ name, color, size = 40 }: { n
     <span
       className={`rounded-full flex items-center justify-center font-extrabold ${initialOnColour(color)} border-2 border-ink shrink-0`}
       // The child's own stored avatar colour.
-      style={{ width: size, height: size, backgroundColor: color, fontSize: size * 0.4 }}
+      style={{ width: size, height: size, backgroundColor: color, fontSize: Math.max(19, size * 0.5) }}
       aria-hidden="true"
     >
       {initial}
