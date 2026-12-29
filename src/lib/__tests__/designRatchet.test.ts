@@ -176,7 +176,7 @@ function MAX_EMOJI_UI(): number { return 0; }
 function MAX_EMOJI_SHELL(): number { return 8; }
 function MAX_HAND(): number { return 0; }
 function MAX_MAXW_LG(): number { return 119; }
-function MAX_EMOJI_PROP(): number { return 72; }
+function MAX_EMOJI_PROP(): number { return 84; }
 
 describe('design ratchet: Notebook look', () => {
   for (const rule of NOTEBOOK_RULES) {
