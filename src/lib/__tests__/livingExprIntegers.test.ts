@@ -190,6 +190,9 @@ describe('integer scenes: every gr5_integers question with a lesson', () => {
     lessons++;
     const living = exprFromLesson(q.id, lesson.beats, correctText(q));
     if (!living) continue;
+    // A run of single steps ("20 × 5 = 100", "100 − 51 = 49") is a plain ladder, not a strip:
+    // its own tests are in livingExprMore.test.ts.
+    if (living.scene.run) continue;
     made++;
     it(`${q.id}: ${living.scene.title}`, () => {
       const scene = living.scene;

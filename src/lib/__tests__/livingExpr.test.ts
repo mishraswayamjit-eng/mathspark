@@ -169,7 +169,7 @@ describe('expressions board: every question with a lesson in its chapters', () =
       const lesson = LESSONS[q.id];
       if (!lesson) continue;
       counts[chapter].lessons++;
-      const living = exprFromLesson(q.id, lesson.beats, correctText(q));
+      const living = exprFromLesson(q.id, lesson.beats, correctText(q), chapter);
       if (!living) continue;
       counts[chapter].made++;
       it(`${chapter} ${q.id}: ${living.scene.title}`, () => {
@@ -180,6 +180,10 @@ describe('expressions board: every question with a lesson in its chapters', () =
           expect(living.after).toEqual([]);
           const key = correctText(q).replace(/\s+/g, '');
           expect(key).toBe(living.scene.value.replace(/\s+/g, ''));
+        } else if (living.scene.claim && living.after.length === 0) {
+          // The keyed answer names the line itself (an option, a statement, signs, brackets):
+          // rule 14 ties the claim to the keyed text, checked again in livingExprMore.test.ts.
+          expect(living.scene.claim.kind).toBeTruthy();
         } else if (living.after.length === 0) {
           // The scene ends on the keyed answer.
           expect(numbersIn(correctText(q))).toEqual([R.toNumber(numValue(living.scene.value))]);
@@ -202,7 +206,7 @@ describe('expressions board: every question with a lesson in its chapters', () =
     }
   }
 
-  it('covers a truthful share of the six chapters', () => {
+  it('covers a truthful share of its chapters', () => {
     const total = Object.values(counts).reduce((s, c) => s + c.made, 0);
     const lessons = Object.values(counts).reduce((s, c) => s + c.lessons, 0);
     // eslint-disable-next-line no-console
@@ -210,7 +214,7 @@ describe('expressions board: every question with a lesson in its chapters', () =
     expect(total).toBeGreaterThanOrEqual(1);
     // Floors: coverage in each chapter may grow, never quietly shrink.
     const floors: Record<string, number> = {
-      gr5_bodmas: 178, gr5_algebra: 40, gr5_integers: 18, gr5_operations1: 3, gr5_operations2: 0, gr5_decimals: 3,
+      gr5_bodmas: 206, gr5_algebra: 71, gr5_integers: 20, gr5_operations1: 3, gr5_operations2: 0, gr5_decimals: 3, gr5_squares: 5,
     };
     for (const [chapter, floor] of Object.entries(floors)) expect(counts[chapter]?.made ?? 0, chapter).toBeGreaterThanOrEqual(floor);
   });
