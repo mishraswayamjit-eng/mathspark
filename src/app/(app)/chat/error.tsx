@@ -1,34 +1,16 @@
 'use client';
 
-import { useEffect } from 'react';
-import { logError } from '@/lib/logger';
-import { useErrorRetry } from '@/components/shell/useErrorRetry';
-import Card from '@/components/ui/Card';
-import EmptyState from '@/components/ui/EmptyState';
+import ErrorScreen from '@/components/ui/ErrorScreen';
 
-// Kind and plain, in the Notebook look: Sparky (kind), one line, one way forward.
-export default function PageError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
-  useEffect(() => logError('[chat] error boundary', error), [error]);
-  const retry = useErrorRetry(reset);
+// Kind and plain: Sparky (kind), one line, one way forward (src/components/ui/ErrorScreen.tsx).
+export default function PageError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <div className="min-h-[80vh] flex flex-col items-center justify-center px-4 py-12">
-      <div className="w-full max-w-[460px]">
-        <Card pop pad="lg">
-          <EmptyState
-            bare
-            mood="kind"
-            title="The chat ran into trouble!"
-            line="Oops! Sparky tripped over a number. Let&apos;s try again!"
-            action={{ label: 'Try again', onClick: retry }}
-          />
-        </Card>
-      </div>
-    </div>
+    <ErrorScreen
+      error={error}
+      reset={reset}
+      logAs="[chat] error boundary"
+      title="The chat ran into trouble!"
+      line="Oops! Sparky tripped over a number. Let's try again!"
+    />
   );
 }
