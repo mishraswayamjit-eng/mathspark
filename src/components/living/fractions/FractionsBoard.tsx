@@ -352,7 +352,7 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
         .map((l) => rowBox(l)).filter((b): b is Box => b !== null);
       // The height the wall is shown in, in board px.
       const stageH = stage ? (wallRef.current?.clientHeight ?? root.clientHeight) / z : root.clientHeight;
-      const pinH = stage ? (STAGE_PIN_H + 8) / z : PIN_H;
+      const pinH = stage ? (STAGE_PIN_H + 14) / z : PIN_H;
       const from = Number(board.dataset.camY ?? 0);
       // Boxes are measured inside the board, so they do not depend on where the camera is.
       let top = Math.min(cur.y, ...look.map((b) => b.y));
