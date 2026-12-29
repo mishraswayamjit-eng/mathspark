@@ -61,7 +61,6 @@ const flowLogic: BoardLogic<FlowScene> = {
  * scene type; `problems` is a method, so a board for a narrower scene fits this list.)
  */
 export const BOARDS: ReadonlyArray<BoardLogic> = [
-  flowLogic,
   ledgerLogic,
   barLogic,
   journeyLogic,
@@ -73,6 +72,8 @@ export const BOARDS: ReadonlyArray<BoardLogic> = [
   sequenceLogic,
   ratioLogic,
   ladderLogic,
+  // Last: in chapters other than equations it serves only what no other board does.
+  flowLogic,
 ];
 
 /** Every chapter some board serves. */
