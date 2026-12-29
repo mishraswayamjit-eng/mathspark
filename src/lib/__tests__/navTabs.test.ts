@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { activeTab } from '@/lib/navVisibility';
+import {
+  activeTab,
+  isAppChromeHidden,
+  isBottomNavHidden,
+  isFocusPath,
+  isSparkyWidgetHidden,
+} from '@/lib/navVisibility';
 
 describe('which bottom tab is lit', () => {
   it('lights the tab the page lives under', () => {
@@ -36,5 +42,80 @@ describe('which bottom tab is lit', () => {
     expect(activeTab('/chat', null)).toBeNull();
     expect(activeTab('/learning', null)).toBeNull();
     expect(activeTab('/homework', null)).toBeNull();
+  });
+});
+
+describe('focus mode (the shell steps back while the child works)', () => {
+  it('is on for practice sessions, lessons being played, running tests and flashcard sessions', () => {
+    expect(isFocusPath('/practice/ch11')).toBe(true);
+    expect(isFocusPath('/practice/grade5')).toBe(true);
+    expect(isFocusPath('/learn/living/EXT_G5_FP_2022_006')).toBe(true);
+    expect(isFocusPath('/learn/hands-on/fractions-1')).toBe(true);
+    expect(isFocusPath('/learn/lessons/fractions/level-1')).toBe(true);
+    expect(isFocusPath('/test/abc123')).toBe(true);
+    expect(isFocusPath('/flashcards/session')).toBe(true);
+  });
+
+  it('is off on hubs, lists and the other screens under the same tabs', () => {
+    for (const path of [
+      '/home',
+      '/learn',
+      '/learn/living',
+      '/learn/living/',
+      '/learn/hands-on',
+      '/learn/lessons',
+      '/learn/lessons/fractions',
+      '/learn/examples/ex1',
+      '/learn/concept-trainer/fractions',
+      '/practice',
+      '/practice/daily',
+      '/practice/skill-drill',
+      '/practice/skill-drill/fractions/level-1',
+      '/practice/exam-tips',
+      '/test',
+      '/test/history',
+      '/test/abc123/results',
+      '/flashcards',
+      '/progress',
+      '/topic/gr5_fractions',
+      '/chat',
+    ]) {
+      expect(isFocusPath(path), path).toBe(false);
+    }
+  });
+
+  it('is not fooled by a shared prefix', () => {
+    expect(isFocusPath('/learn/livingroom/x')).toBe(false);
+    expect(isFocusPath('/tests/abc')).toBe(false);
+    expect(isFocusPath('/flashcards/sessions')).toBe(false);
+  });
+});
+
+describe('where the app chrome hides (unchanged by the responsive shell)', () => {
+  it('hides all chrome on the front door, sign-in, parent and engine screens', () => {
+    for (const path of [
+      '/', '/start', '/pricing', '/dev/seed', '/auth/login', '/parent/dashboard',
+      '/student/login', '/profile/abc123', '/test/abc123', '/test/history', '/flashcards/session',
+    ]) {
+      expect(isAppChromeHidden(path), path).toBe(true);
+    }
+    for (const path of ['/home', '/learn', '/practice', '/practice/ch11', '/progress', '/profile', '/test', '/chat']) {
+      expect(isAppChromeHidden(path), path).toBe(false);
+    }
+  });
+
+  it('hides the bottom tabs during a practice session as well', () => {
+    expect(isBottomNavHidden('/practice/ch11')).toBe(true);
+    expect(isBottomNavHidden('/practice/daily')).toBe(false);
+    expect(isBottomNavHidden('/home')).toBe(false);
+  });
+
+  it('offers Sparky everywhere with chrome, except on the chat page itself', () => {
+    expect(isSparkyWidgetHidden('/home')).toBe(false);
+    expect(isSparkyWidgetHidden('/practice/ch11')).toBe(false);
+    expect(isSparkyWidgetHidden('/chat')).toBe(true);
+    expect(isSparkyWidgetHidden('/chat/history')).toBe(true);
+    expect(isSparkyWidgetHidden('/start')).toBe(true);
+    expect(isSparkyWidgetHidden('/test/abc123')).toBe(true);
   });
 });
