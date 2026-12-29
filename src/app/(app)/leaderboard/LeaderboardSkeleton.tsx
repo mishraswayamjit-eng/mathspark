@@ -1,30 +1,29 @@
 // The one loading skeleton for /leaderboard.
 // - LeagueListLoading is the loader page.tsx shows in place of the list while
-//   this week's league loads.
-// - The default export is the whole page in its loading state (header, status
-//   card, list) and is what loading.tsx shows, so the route loader and the
-//   page's own loader look the same.
-import PageHeader from '@/components/ui/PageHeader';
+//   this week's league loads (it lives in LeagueParts and is re-exported here).
+// - The default export is the whole page in its loading state (header, the
+//   switch, the list and the league card in the real page's panes) and is what
+//   loading.tsx shows, so the route loader and the page's own loader look the same.
 import LoadingState from '@/components/ui/LoadingState';
+import { LeagueFrame, LeaguePanes, LeagueListLoading } from './LeagueParts';
 
-export function LeagueListLoading() {
-  return <LoadingState rows={6} label="Getting your league ready" />;
-}
+export { LeagueListLoading };
+
+const BLOCK = 'bg-soft motion-safe:animate-pulse';
 
 export default function LeaderboardSkeleton() {
   return (
-    <div className="min-h-screen bg-paper pb-24">
-      <PageHeader
-        title={<><span aria-hidden="true">🏆 </span>League</>}
-        subtitle="Earn XP and get promoted!"
-        backHref="/progress"
+    <LeagueFrame>
+      <div className={`h-[56px] w-full max-w-[420px] rounded-control ${BLOCK}`} aria-hidden="true" />
+      <LeaguePanes
+        list={
+          <div className="space-y-4" aria-hidden="true">
+            <div className={`h-[56px] rounded-control ${BLOCK}`} />
+            <LoadingState rows={6} />
+          </div>
+        }
+        side={<LoadingState rows={1} shape="card" label="Getting your league ready" />}
       />
-      <main className="max-w-lg mx-auto px-4 pt-4 space-y-4">
-        <LoadingState rows={1} shape="card" label="Getting your league ready" />
-        <div aria-hidden="true">
-          <LoadingState rows={6} />
-        </div>
-      </main>
-    </div>
+    </LeagueFrame>
   );
 }
