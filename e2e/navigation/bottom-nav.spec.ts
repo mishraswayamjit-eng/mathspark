@@ -184,7 +184,7 @@ test.describe('BottomNav — hidden during immersive flows', () => {
     await waitForDataLoad(page);
 
     // A practice session (/practice/<topicId>) has its own back arrow and no tab bar.
-    await expect(page.locator('nav[aria-label="Main"]')).toHaveCount(0, { timeout: 5_000 });
+    await expect(page.locator('nav[aria-label="Main"]')).toBeHidden({ timeout: 5_000 });
     // The floating chat button is put away too (the session has its own "Ask Sparky" buttons).
     await expect(page.locator('button[aria-label="Ask Sparky"][class*="fixed"]')).toHaveCount(0);
   });

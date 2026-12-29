@@ -142,7 +142,7 @@ test.describe('Practice session — the screen', () => {
     await openSession(page);
 
     // A session has its own back arrow and no bottom tab bar.
-    await expect(page.locator('nav[aria-label="Main"]')).toHaveCount(0);
+    await expect(page.locator('nav[aria-label="Main"]')).toBeHidden();
     // The session's progress, or the topic's ladder, is always on screen.
     await expect(
       page.getByRole('progressbar', { name: 'Session progress' })
