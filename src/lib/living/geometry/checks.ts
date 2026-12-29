@@ -34,6 +34,7 @@
 import { add, cmp, eq, isZero, mul, q, sub, type Q } from '../build/rational';
 import { cursorsOf } from '../scene';
 import { claimMore, NEEDS_MORE, totalParts } from './claimsMore';
+import { claimRound2, NEEDS_ROUND2, tornPartWedges } from './claimsRound2';
 import { exactCoord, numText, parseNumber } from './numbers';
 import { geoStateAt, itemById, measureById, measureKnown } from './state';
 import type { GeoScene, Measure, Pt, StageItem, WTok } from './types';
@@ -125,7 +126,7 @@ function check(scene: GeoScene, bad: (msg: string) => void): void {
             // How many equal parts: one wedge's (parts:<wedge>), or all of them together (parts), on show.
             const ids = s === 'parts' ? partWedges(scene) : [s.slice(6)];
             const ws = ids.map((id) => itemById(scene, id));
-            const count = s === 'parts' ? totalParts(scene) : (ws[0]?.kind === 'wedge' ? ws[0].parts : undefined);
+            const count = s === 'parts' ? partsTotal(scene) : (ws[0]?.kind === 'wedge' ? ws[0].parts : undefined);
             if (!count || ws.some((w) => w?.kind !== 'wedge')) bad(`${here}: comes from ${s}, which is not there`);
             else {
               if (!eq(q(count), tok.v)) bad(`${here}: ${numText(tok.v, scene.fractions)} is not the number of parts in ${s}`);
@@ -155,10 +156,11 @@ function check(scene: GeoScene, bad: (msg: string) => void): void {
       }
 
       for (const op of frame.stage ?? []) {
-        const ids = op.op === 'show' || op.op === 'light' || op.op === 'turn' || op.op === 'tear' ? op.ids : [];
+        const ids = op.op === 'show' || op.op === 'light' || op.op === 'turn' || op.op === 'tear' || op.op === 'swing' ? op.ids : [];
         for (const id of ids) if (!itemIds.includes(id) && !measureIds.includes(id)) bad(`${here}: ${op.op} ${id}, which is not there`);
         if (op.op === 'turn') for (const id of op.ids) { const it = itemById(scene, id); if (it?.kind !== 'poly' || !it.turn) bad(`${here}: ${id} cannot turn`); else if (!before?.shown.has(id) && !state.shown.has(id)) bad(`${here}: ${id} turns before it is shown`); }
         if (op.op === 'tear') for (const id of op.ids) { const it = itemById(scene, id); if (it?.kind !== 'wedge' || !it.to) bad(`${here}: ${id} cannot be torn off`); }
+        if (op.op === 'swing') for (const id of op.ids) { if (itemById(scene, id)?.kind !== 'arm') bad(`${here}: ${id} cannot swing`); else if (!before?.shown.has(id)) bad(`${here}: ${id} swings before it is shown`); else if (before.swung.has(id)) bad(`${here}: ${id} swings twice`); }
         if (op.op === 'sweep' && itemById(scene, op.meter)?.kind !== 'meter') bad(`${here}: sweeps ${op.meter}, not a protractor`);
         if (op.op === 'fill') {
           if (itemById(scene, op.meter)?.kind !== 'meter' || !before?.shown.has(op.meter)) bad(`${here}: fills a protractor that is not there`);
@@ -232,11 +234,12 @@ function check(scene: GeoScene, bad: (msg: string) => void): void {
     else if (c.kind === 'fits') claimFits(scene, c, bad);
     else if (c.kind === 'squares') claimSquares(scene, c, bad);
     else if (c.kind === 'walk') claimWalk(scene, c, bad);
-    else claimMore(scene, c, bad);
+    else if (!claimRound2(scene, c, bad)) claimMore(scene, c, bad);
   }
   const needs: Partial<Record<GeoScene['kind'], string[]>> = {
     angles: ['sum'], angleSum: ['angles', 'sum'], rectArea: ['sides'], rectPerimeter: ['sides', 'walk'], triArea: ['sides', 'half', 'fits'],
     ...NEEDS_MORE,
+    ...NEEDS_ROUND2,
   };
   const need = needs[scene.kind];
   if (!need) bad(`a scene of an unknown kind (${scene.kind})`);
@@ -556,14 +559,29 @@ function numbersOnBoard(scene: GeoScene, state: ReturnType<typeof geoStateAt>): 
   // Equal parts drawn: "1 part", "3 parts", and all of them together.
   const parts = partWedges(scene);
   for (const it of scene.stage.items) if (it.kind === 'wedge' && it.parts && parts.includes(it.id) && state.shown.has(it.id)) out.push(it.parts);
-  if (parts.length > 0 && parts.every((id) => state.shown.has(id))) { const n = totalParts(scene); if (n) out.push(n); }
+  if (parts.length > 0 && parts.every((id) => state.shown.has(id))) { const n = partsTotal(scene); if (n) out.push(n); }
   return out;
 }
 
-/** The wedges a 'parts' claim cuts into equal parts. */
+/** The wedges a 'parts' claim (or a round 2 'tornParts' claim) cuts into equal parts. */
 function partWedges(scene: GeoScene): string[] {
   const c = scene.claims.find((x) => x.kind === 'parts');
-  return c && c.kind === 'parts' ? c.wedges : [];
+  return [...(c && c.kind === 'parts' ? c.wedges : []), ...tornPartWedges(scene)];
+}
+
+/** All the parts together: of the 'parts' claim, else of the corners torn off as parts. */
+function partsTotal(scene: GeoScene): number | null {
+  const n = totalParts(scene);
+  if (n !== null) return n;
+  const ids = tornPartWedges(scene);
+  if (ids.length === 0) return null;
+  let sum = 0;
+  for (const id of ids) {
+    const w = itemById(scene, id);
+    if (w?.kind !== 'wedge' || !w.parts) return null;
+    sum += w.parts;
+  }
+  return sum;
 }
 
 /** Numbers in a sentence: "180 take away 156 is 24." → [180, 156, 24]. */

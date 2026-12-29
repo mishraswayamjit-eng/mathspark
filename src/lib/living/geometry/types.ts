@@ -36,7 +36,7 @@ export type Anchor =
   | { item: string; corner: number }    // inside corner i of a polygon
   | { item: string; inside: true }      // in the middle of a polygon
   | { item: string; wedge: true }       // in (or beside) a wedge
-  | { item: string; seg: true }         // beside a straight segment
+  | { item: string; seg: true }         // beside a straight segment (or a hinged side)
   | { item: string; meter: true };      // over a protractor
 
 /** A labelled value on the stage: a side, an angle, an area. `value` is the truth. */
@@ -71,7 +71,13 @@ export type StageItem =
   /** Unit squares filling a rectangle: `cols` along, `rows` down. Drawn only to scale. */
   | { id: string; kind: 'grid'; poly: string; cols: number; rows: number }
   /** A dot that walks round a polygon's edges. */
-  | { id: string; kind: 'walker'; poly: string };
+  | { id: string; kind: 'walker'; poly: string }
+  /**
+   * A side hinged at one end (`at`), `len` long in model units, pointing `from` degrees
+   * (anticlockwise from pointing right) until a swing turns it to `to` degrees. Labelled by
+   * `measure`. Two of them swing towards each other to show whether three sides close up.
+   */
+  | { id: string; kind: 'arm'; at: Pt; len: number; from: number; to: number; tone: Tone; measure: string };
 
 export type StageOp =
   /** Items or measures appear. */
@@ -93,7 +99,9 @@ export type StageOp =
   /** A mystery (or hidden) measure takes its value, flying up from a token of the working ('L<n>:<id>'). */
   | { op: 'reveal'; measure: string; from: string }
   /** The check: these wedges fill the protractor. */
-  | { op: 'fill'; meter: string; wedges: string[] };
+  | { op: 'fill'; meter: string; wedges: string[] }
+  /** These hinged sides swing from where they start to where they end. */
+  | { op: 'swing'; ids: string[] };
 
 /** What the stage shows after a choice that misses, until the turn is offered again. */
 export type MissDraw =
@@ -183,7 +191,34 @@ export type Claim =
   /** The labelled sides add up exactly to the perimeter measure. */
   | { kind: 'perimeter'; edges: string[]; total: string }
   /** A rectangle cut by dashed lines into `parts` equal pieces along its length, each piece as wide as the breadth. */
-  | { kind: 'blocks'; poly: string; cuts: string[]; length: string; breadth: string; parts: number };
+  | { kind: 'blocks'; poly: string; cuts: string[]; length: string; breadth: string; parts: number }
+  // ── Round 2 (./claimsRound2.ts) ──
+  /**
+   * Corners torn off and laid side by side fill `onto` (a protractor, or a wedge standing for a
+   * whole) exactly. Each corner is its number of equal parts of one unit, plus the extra slice
+   * named for it, if any: a known slice lying flush at the far end of its torn copy.
+   */
+  | { kind: 'tornParts'; onto: string; wedges: string[]; extras: Array<{ slice: string; of: string }> }
+  /**
+   * These wedges (at their torn place, if torn) lie side by side at the target's point and
+   * cover it exactly, and their labels add up to its label. With `equal`, they are all the same.
+   */
+  | { kind: 'together'; target: string; parts: string[]; equal?: boolean }
+  /** The wedge's two arms lie along these straight lines, which cross at its point. */
+  | { kind: 'between'; wedge: string; lines: [string, string] }
+  /**
+   * Can three sides close up? The base is the longest side, drawn as long as its label; the two
+   * arms are hinged at its ends, each as long as its label; the tally under the base is the two
+   * arms laid end to end (its label is their sum). After the swing the arms meet above the base
+   * exactly when the two together are longer than the base; otherwise they lie flat on it, just
+   * touching when equal and leaving exactly the difference as a gap when shorter.
+   */
+  | { kind: 'reach'; base: string; arms: [string, string]; tally: string }
+  /**
+   * A dashed dimension line beside one edge of the polygon, flush with the edge's end corner,
+   * marks the part of that edge that is `part` long: it is drawn as that share of the edge.
+   */
+  | { kind: 'extraSide'; poly: string; edge: number; seg: string; whole: string; part: string };
 
 export interface Stage {
   /** Size of the drawing, in pixels. */
@@ -205,7 +240,24 @@ export type GeoKind = 'angles' | 'angleSum' | 'rectArea' | 'rectPerimeter' | 'tr
   /** The perimeter of a triangle from its sides. */
   | 'triPerimeter'
   /** A side from the perimeter (and the other sides, or how they compare). */
-  | 'sideBack';
+  | 'sideBack'
+  // ── Round 2 (./buildRound2Triangles.ts, ./buildRound2Angles.ts) ──
+  /** The angles of a triangle are so many equal parts (and perhaps an extra) of 180. */
+  | 'triParts'
+  /** The third angle, when one angle is so many times another. */
+  | 'twiceSum'
+  /** Can three sides close up? The two shorter swing towards each other. */
+  | 'reach'
+  /** An exterior angle is the two far corners together. */
+  | 'exterior'
+  /** An isosceles triangle whose third side is the equal side and a bit more. */
+  | 'isoPlus'
+  /** The angle next door on a straight line, then cut in half. */
+  | 'halfNext'
+  /** The rest of a full turn round a point. */
+  | 'turnRest'
+  /** Two lines crossing, from three of the four angles together. */
+  | 'crossingThree';
 
 export interface GeoScene extends SceneBase {
   board: 'geometry';
