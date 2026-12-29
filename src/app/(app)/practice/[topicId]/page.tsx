@@ -1747,11 +1747,11 @@ export default function PracticePage() {
 
   return (
     // Phones and tablets: the usual single column. Wide screens: the question
-    // screen breaks out of the narrow app column (32rem) into one centred
-    // workspace of two panels: 60rem from 1024px, 72rem from 1280px. The header,
-    // the progress bar and the panels all share its edges.
+    // screen leaves the shell's 560px column (`data-wide`, see PageColumn) for one
+    // centred workspace of two panels: 60rem from 1024px, 72rem from 1280px. The
+    // header, the progress bar and the panels all share its edges.
     // No entry animation here: a page-level container must never start invisible.
-    <div className="flex flex-col bg-paper min-h-screen lg:-mx-56 xl:-mx-80">
+    <div data-wide="" className="flex flex-col bg-paper min-h-screen w-full max-w-[560px] mx-auto lg:max-w-[60rem] xl:max-w-[72rem]">
       {/* Mini confetti — per correct answer */}
       {showMiniConfetti && <Confetti variant="mini" onDone={() => setShowMiniConfetti(false)} />}
 
@@ -1943,7 +1943,7 @@ export default function PracticePage() {
       {revealed && (
         <div
           ref={resultSheetRef}
-          className={`fixed bottom-0 left-0 right-0 max-w-lg mx-auto z-[60] max-h-[72vh] animate-slide-up overflow-y-auto rounded-t-card border-2 border-b-0 border-ink lg:static lg:z-auto lg:max-w-none lg:mx-0 lg:max-h-none lg:overflow-visible lg:rounded-card lg:border-b-2 lg:scroll-mb-6 ${
+          className={`fixed bottom-0 left-[var(--shell-left,0px)] right-0 max-w-lg mx-auto z-[60] max-h-[72vh] animate-slide-up overflow-y-auto rounded-t-card border-2 border-b-0 border-ink lg:static lg:z-auto lg:max-w-none lg:mx-0 lg:max-h-none lg:overflow-visible lg:rounded-card lg:border-b-2 lg:scroll-mb-6 ${
             view.tone === 'good' ? 'bg-success-soft' : 'bg-retry-soft'
           }`}
         >
@@ -2027,7 +2027,7 @@ export default function PracticePage() {
         // scrollbar while the question is open), under a header that stays put.
         // No entry animation: a full-screen container must never start invisible.
         <div
-          className="fixed inset-0 bg-paper z-[80] flex flex-col max-w-lg mx-auto lg:max-w-none lg:overflow-y-auto"
+          className="fixed inset-0 left-[var(--shell-inset,0px)] bg-paper z-[80] flex flex-col max-w-lg mx-auto lg:max-w-none lg:overflow-y-auto"
         >
           {/* Header: the bar runs the full width; what is in it lines up with the workspace below */}
           <div className="bg-ink flex-shrink-0 lg:sticky lg:top-0 lg:z-10">
@@ -2156,7 +2156,7 @@ export default function PracticePage() {
               {/* Bonus bottom panel */}
               {bonusMode === 'result' && (
                 <div
-                  className={`fixed bottom-0 left-0 right-0 max-w-lg mx-auto z-[90] animate-slide-up lg:static lg:z-auto lg:max-w-none lg:mx-0 lg:flex-shrink-0 lg:border-2 lg:rounded-card ${
+                  className={`fixed bottom-0 left-[var(--shell-left,0px)] right-0 max-w-lg mx-auto z-[90] animate-slide-up lg:static lg:z-auto lg:max-w-none lg:mx-0 lg:flex-shrink-0 lg:border-2 lg:rounded-card ${
                     bonusCorrect
                       ? 'bg-success-soft border-t-2 border-ink'
                       : 'bg-retry-soft border-t-2 border-ink'

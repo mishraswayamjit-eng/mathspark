@@ -64,7 +64,7 @@ export default function AddToHomeScreen() {
   }
 
   return (
-    <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-lg">
+    <div className="fixed bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_16px)] left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-50 w-[calc(100%_-_var(--shell-left,0px)_-_2rem)] max-w-lg">
       <div className="bg-ink rounded-card border-2 border-white px-4 py-2 flex items-center gap-3">
         <span className="text-2xl" aria-hidden="true">🧮</span>
         <p className="flex-1 text-white text-caption font-bold">

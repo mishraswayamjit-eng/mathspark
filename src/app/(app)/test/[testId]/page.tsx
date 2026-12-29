@@ -466,9 +466,9 @@ export default function TestEnginePage() {
   const figure = currentQuestion.visual && currentQuestion.visual.figure ? currentQuestion.visual.figure : null;
 
   return (
-    // Phones and tablets: the usual single column. Wide screens: the test breaks
-    // out of the narrow app column (32rem) to 60rem, in two panels.
-    <div className="min-h-screen bg-paper flex flex-col max-w-lg mx-auto lg:max-w-none lg:-mx-56">
+    // Phones and tablets: the usual single column. Wide screens: the test leaves
+    // the shell's column (`data-wide`, see PageColumn) for 60rem, in two panels.
+    <div data-wide="" className="min-h-screen bg-paper flex flex-col max-w-lg mx-auto lg:max-w-[60rem]">
       {/* ── Top bar: leave, the kind of test, how many are done, the clock ── */}
       <PageHeader
         title={testTitle(test.type)}

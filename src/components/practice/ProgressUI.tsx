@@ -97,7 +97,7 @@ export const LessonProgressBar = React.memo(function LessonProgressBar({
 
 export function XpFloat({ amount }: { amount: number }) {
   return (
-    <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[70] pointer-events-none">
+    <div className="fixed top-1/2 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 -translate-y-1/2 z-[70] pointer-events-none">
       <span className="animate-xp-float font-display text-heading text-ink bg-star border-2 border-ink rounded-full px-4 py-1 whitespace-nowrap">
         +{amount} XP ⭐
       </span>
