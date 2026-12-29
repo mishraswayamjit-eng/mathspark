@@ -85,7 +85,8 @@ export function SessionEndScreen({
     studentId: string;
     studentName: string;
     topicName: string;
-    topicEmoji: string;
+    /** No longer drawn: the card shows the sticker for `topicId`. Kept so older callers still type-check. */
+    topicEmoji?: string;
     parentEmail: string;
   };
   /** The topic's id, for its sticker beside the title. */
@@ -125,7 +126,7 @@ export function SessionEndScreen({
           card={{ type: 'lesson', data: {
             studentName: shareData.studentName,
             topicName: shareData.topicName,
-            topicEmoji: shareData.topicEmoji,
+            topicId,
             correct: score.correct,
             total: score.total,
             xp: totalXp,
