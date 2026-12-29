@@ -108,7 +108,8 @@ const HEX_ALLOWED: RegExp[] = [
 
 // Emoji used as pictures. Extended_Pictographic covers emoji and most symbol
 // pictographs; it does not match arrows or the multiplication sign.
-const EMOJI = /\p{Extended_Pictographic}/gu;
+// (Built with RegExp: the `u` flag literal needs a newer tsconfig target.)
+const EMOJI = new RegExp('\\p{Extended_Pictographic}', 'gu');
 
 // The handwriting face. Allowed only where nothing has to be read to answer.
 const HAND = /(?<![\w-])font-hand\b/g;
