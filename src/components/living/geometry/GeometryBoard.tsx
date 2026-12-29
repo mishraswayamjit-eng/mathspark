@@ -540,6 +540,14 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
       const v = unitTo(a, pts[(ci + pts.length - 1) % pts.length], 9);
       stage.push(<path key={p.id + '-ra' + ci} d={`M ${a[0] + u[0]} ${a[1] + u[1]} L ${a[0] + u[0] + v[0]} ${a[1] + u[1] + v[1]} L ${a[0] + v[0]} ${a[1] + v[1]}`} fill="none" stroke="var(--color-ink)" strokeWidth={1.4} />);
     }
+    // Equal sides: a short mark across the middle of each.
+    for (const e of p.ticks ?? []) {
+      const a = pts[e];
+      const b = pts[(e + 1) % pts.length];
+      const m: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const n = unitTo(a, b, 6);
+      stage.push(<line key={p.id + '-tick' + e} data-tick={`${p.id}:${e}`} x1={m[0] - n[1]} y1={m[1] + n[0]} x2={m[0] + n[1]} y2={m[1] - n[0]} stroke="var(--color-ink)" strokeWidth={2} strokeLinecap="round" />);
+    }
   }
   stage.splice(ghostAt < 0 ? stage.length : ghostAt, 0, ...pieceGhosts);
   stage.push(...pieces);
@@ -563,6 +571,11 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     stage.push(
       <g key={it.id} data-i={it.id}>
         <path d={sectorPath(c, it.r, start, sweep)} fill={TONE_FILL[it.tone]} stroke={on || filled ? TONE_INK[it.tone] : 'none'} strokeWidth={on || filled ? 2 : 0} style={{ transition: 'stroke 300ms' }} />
+        {/* Equal parts: thin spokes cut the angle into its parts. */}
+        {(it.parts ?? 1) > 1 && Array.from({ length: (it.parts ?? 1) - 1 }, (_, k) => {
+          const e = polar(c, it.r, start + (sweep * (k + 1)) / (it.parts ?? 1));
+          return <line key={k} data-spoke={`${it.id}:${k}`} x1={c[0]} y1={c[1]} x2={e[0]} y2={e[1]} stroke={TONE_INK[it.tone]} strokeWidth={1.2} strokeDasharray="3 2" />;
+        })}
         {it.arms && (
           <>
             <line x1={c[0]} y1={c[1]} x2={polar(c, armLength(scene, it), start)[0]} y2={polar(c, armLength(scene, it), start)[1]} stroke="var(--color-ink)" strokeWidth={2.2} strokeLinecap="round" />

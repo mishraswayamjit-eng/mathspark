@@ -33,6 +33,7 @@
 
 import { add, cmp, eq, isZero, mul, q, sub, type Q } from '../build/rational';
 import { cursorsOf } from '../scene';
+import { claimMore, NEEDS_MORE, totalParts } from './claimsMore';
 import { exactCoord, numText, parseNumber } from './numbers';
 import { geoStateAt, itemById, measureById, measureKnown } from './state';
 import type { GeoScene, Measure, Pt, StageItem, WTok } from './types';
@@ -120,6 +121,16 @@ function check(scene: GeoScene, bad: (msg: string) => void): void {
         for (const s of sources) {
           if (s === 'rule') {
             if (!ruleOk(tok.v)) bad(`${here}: ${numText(tok.v, scene.fractions)} is not a constant of this rule`);
+          } else if (s === 'parts' || s.startsWith('parts:')) {
+            // How many equal parts: one wedge's (parts:<wedge>), or all of them together (parts), on show.
+            const ids = s === 'parts' ? partWedges(scene) : [s.slice(6)];
+            const ws = ids.map((id) => itemById(scene, id));
+            const count = s === 'parts' ? totalParts(scene) : (ws[0]?.kind === 'wedge' ? ws[0].parts : undefined);
+            if (!count || ws.some((w) => w?.kind !== 'wedge')) bad(`${here}: comes from ${s}, which is not there`);
+            else {
+              if (!eq(q(count), tok.v)) bad(`${here}: ${numText(tok.v, scene.fractions)} is not the number of parts in ${s}`);
+              if (ids.some((id) => !(before?.shown.has(id) || state.shown.has(id)))) bad(`${here}: ${s} is counted before it is shown`);
+            }
           } else if (s.startsWith('stage:')) {
             const m = measureById(scene, s.slice(6));
             if (!m) bad(`${here}: comes from ${s}, which is not there`);
@@ -221,11 +232,17 @@ function check(scene: GeoScene, bad: (msg: string) => void): void {
     else if (c.kind === 'fits') claimFits(scene, c, bad);
     else if (c.kind === 'squares') claimSquares(scene, c, bad);
     else if (c.kind === 'walk') claimWalk(scene, c, bad);
+    else claimMore(scene, c, bad);
   }
-  const needs: Record<GeoScene['kind'], string[]> = {
+  const needs: Partial<Record<GeoScene['kind'], string[]>> = {
     angles: ['sum'], angleSum: ['angles', 'sum'], rectArea: ['sides'], rectPerimeter: ['sides', 'walk'], triArea: ['sides', 'half', 'fits'],
+    ...NEEDS_MORE,
   };
-  for (const k of needs[scene.kind]) if (!scene.claims.some((c) => c.kind === k)) bad(`a ${scene.kind} scene must claim "${k}"`);
+  const need = needs[scene.kind];
+  if (!need) bad(`a scene of an unknown kind (${scene.kind})`);
+  for (const k of need ?? []) if (!scene.claims.some((c) => c.kind === k)) bad(`a ${scene.kind} scene must claim "${k}"`);
+  for (const it of scene.stage.items) if (it.kind === 'wedge' && it.parts !== undefined && !partWedges(scene).includes(it.id)) bad(`${it.id} is cut into parts without the parts claim`);
+  for (const it of scene.stage.items) if (it.kind === 'poly' && it.ticks && !scene.claims.some((c) => (c.kind === 'twins' || c.kind === 'shape') && c.poly === it.id)) bad(`${it.id} has equal-side marks without a claim that they are equal`);
   if (scene.stage.items.some((i) => i.kind === 'grid') && !scene.claims.some((c) => c.kind === 'squares')) bad('squares drawn without the squares claim');
   sketchHonest(scene, bad);
 }
@@ -536,7 +553,17 @@ function numbersOnBoard(scene: GeoScene, state: ReturnType<typeof geoStateAt>): 
   });
   // Rows and squares drawn: "12 squares in a row", "7 rows".
   for (const it of scene.stage.items) if (it.kind === 'grid' && state.rows.has(it.id)) out.push(it.cols, it.rows);
+  // Equal parts drawn: "1 part", "3 parts", and all of them together.
+  const parts = partWedges(scene);
+  for (const it of scene.stage.items) if (it.kind === 'wedge' && it.parts && parts.includes(it.id) && state.shown.has(it.id)) out.push(it.parts);
+  if (parts.length > 0 && parts.every((id) => state.shown.has(id))) { const n = totalParts(scene); if (n) out.push(n); }
   return out;
+}
+
+/** The wedges a 'parts' claim cuts into equal parts. */
+function partWedges(scene: GeoScene): string[] {
+  const c = scene.claims.find((x) => x.kind === 'parts');
+  return c && c.kind === 'parts' ? c.wedges : [];
 }
 
 /** Numbers in a sentence: "180 take away 156 is 24." → [180, 156, 24]. */
