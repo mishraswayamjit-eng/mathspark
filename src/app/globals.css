@@ -123,6 +123,154 @@ button {
   }
 }
 
+/* ── Notebook look: hand-made details ───────────────────────────────────────
+   Ported from design/looks/notebook (home.html, lesson.html). Colours come from
+   tokens.css only; the topic and accent colours are CSS variables scoped to
+   [data-look="notebook"] (with the same values on :root as the default).
+   Decoration is rationed: one taped card per pane, never tilt anything a child
+   must read to answer. The pencil filter is <RoughFilter /> (src/components/ui).
+
+   .t-<family>        topic scope: sets --t (mid), --t-deep, --t-wash, --t-rgb for
+                      .dots, .stamp and .tape.t2 inside it. Use topicFamilyClasses().
+   .hl / .hl.mint     highlighter blob behind a word or two (no wrapping)
+   .hlw / .hlw.mint   highlighter that wraps across lines (a phrase or sentence)
+   .hl-wipe           opt-in: the highlighter wipes in left to right, 300ms
+                      (only with prefers-reduced-motion: no-preference)
+   .tape / .tape.t2   washi tape strip over the top edge (sunflower, centred) /
+                      a second strip on the right in the topic colour (violet by
+                      default). The taped box must not clip overflow.
+   .stamp             inked label, topic-coloured inside a .t-<family> scope
+   .dots              mastery dots: children are dots, .on = pencil-shaded
+   .note              sticky note with one folded corner (bottom right). Set
+                      --note-under to the colour behind it if not the canvas. */
+@layer components {
+  .t-parts     { --t: var(--color-topic-parts);     --t-deep: var(--color-topic-parts-deep);     --t-wash: var(--color-topic-parts-wash);     --t-rgb: var(--color-topic-parts-rgb); }
+  .t-algebra   { --t: var(--color-topic-algebra);   --t-deep: var(--color-topic-algebra-deep);   --t-wash: var(--color-topic-algebra-wash);   --t-rgb: var(--color-topic-algebra-rgb); }
+  .t-number    { --t: var(--color-topic-number);    --t-deep: var(--color-topic-number-deep);    --t-wash: var(--color-topic-number-wash);    --t-rgb: var(--color-topic-number-rgb); }
+  .t-comparing { --t: var(--color-topic-comparing); --t-deep: var(--color-topic-comparing-deep); --t-wash: var(--color-topic-comparing-wash); --t-rgb: var(--color-topic-comparing-rgb); }
+  .t-shape     { --t: var(--color-topic-shape);     --t-deep: var(--color-topic-shape-deep);     --t-wash: var(--color-topic-shape-wash);     --t-rgb: var(--color-topic-shape-rgb); }
+
+  /* Highlighter blob */
+  .hl {
+    position: relative;
+    z-index: 0;
+    white-space: nowrap;
+  }
+  .hl::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -5px;
+    right: -5px;
+    top: 42%;
+    bottom: 2%;
+    background: var(--color-hl);
+    border-radius: 38% 62% 55% 45% / 60% 45% 55% 40%;
+    transform: rotate(-1.2deg);
+    pointer-events: none;
+  }
+  .hl.mint::before { background: var(--color-hl-mint); }
+
+  /* Wrapping highlighter */
+  .hlw {
+    background-image: linear-gradient(transparent 52%, var(--color-hl) 52%, var(--color-hl) 94%, transparent 94%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 3px;
+    border-radius: 4px;
+  }
+  .hlw.mint {
+    background-image: linear-gradient(transparent 52%, var(--color-hl-mint) 52%, var(--color-hl-mint) 94%, transparent 94%);
+  }
+
+  /* Washi tape */
+  .tape { position: relative; }
+  .tape::after {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    width: 104px;
+    height: 26px;
+    margin-left: -52px;
+    transform: rotate(-2.5deg);
+    background: repeating-linear-gradient(135deg,
+      rgb(var(--color-sparky-rgb) / 0.92) 0 8px,
+      rgb(var(--color-sparky-rgb) / 0.6) 8px 16px);
+    clip-path: polygon(0 0, 4% 18%, 0 36%, 4% 54%, 0 72%, 4% 90%, 0 100%, 100% 100%, 96% 82%, 100% 64%, 96% 46%, 100% 28%, 96% 10%, 100% 0);
+    pointer-events: none;
+  }
+  .tape.t2::after {
+    left: auto;
+    right: 28px;
+    margin: 0;
+    transform: rotate(3deg);
+    background: repeating-linear-gradient(135deg,
+      rgb(var(--t-rgb, var(--color-topic-algebra-rgb)) / 0.8) 0 8px,
+      rgb(var(--t-rgb, var(--color-topic-algebra-rgb)) / 0.5) 8px 16px);
+  }
+
+  /* Stamp. Sentence case (the mock-up's capitals are dropped: plan section 4). */
+  .stamp {
+    display: inline-block;
+    font-size: var(--text-caption);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--t-deep, var(--color-ink));
+    background: var(--t-wash, transparent);
+    border: var(--border-width) solid currentColor;
+    border-radius: 8px 10px 7px 11px;
+    padding: 5px 8px 4px;
+    transform: rotate(-2deg);
+  }
+
+  /* Pencil-shaded mastery dots */
+  .dots {
+    display: inline-flex;
+    gap: 5px;
+    vertical-align: middle;
+  }
+  .dots > * {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: var(--border-width) solid var(--color-ink);
+    background: var(--color-card);
+  }
+  .dots > .on {
+    background: repeating-linear-gradient(135deg,
+      var(--t-deep, var(--color-ink)) 0 1.5px,
+      var(--t, var(--color-ink-muted)) 1.5px 4px);
+  }
+
+  /* Sticky note with one folded corner */
+  .note {
+    position: relative;
+    background: var(--color-hint);
+    color: var(--color-hint-ink);
+    border-radius: 4px 4px 18px 4px;
+    padding: 20px 16px 16px;
+    box-shadow: 3px 4px 0 rgb(var(--color-ink-rgb) / 0.16);
+  }
+  .note::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 18px 0 16px 0;
+    background:
+      linear-gradient(135deg, rgb(var(--color-sparky-rgb) / 0.5) 50%, transparent 50%),
+      linear-gradient(135deg, var(--color-hint) 50%, var(--note-under, var(--color-canvas)) 50%);
+    pointer-events: none;
+  }
+}
+
 @layer utilities {
   /* Graph-paper page background */
   .bg-paper {
@@ -362,6 +510,24 @@ button {
   100% { opacity: 1; transform: translateY(0); }
 }
 .animate-stage-crossfade { animation: stage-crossfade 0.5s ease-out; }
+
+/* Notebook highlighter wipe (opt-in with .hl-wipe). Motion only when the child
+   has not asked for less. */
+@media (prefers-reduced-motion: no-preference) {
+  .hl.hl-wipe::before {
+    transform-origin: left center;
+    animation: hl-wipe 300ms ease-out both;
+  }
+  .hlw.hl-wipe { animation: hlw-wipe 300ms ease-out both; }
+}
+@keyframes hl-wipe {
+  from { transform: rotate(-1.2deg) scaleX(0); }
+  to   { transform: rotate(-1.2deg) scaleX(1); }
+}
+@keyframes hlw-wipe {
+  from { background-size: 0% 100%; }
+  to   { background-size: 100% 100%; }
+}
 
 /* ── Accessibility: Reduced motion ─────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
