@@ -142,13 +142,16 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
   // ── Label widths, measured in the stage's own font (estimated until then) ──
   const [widths, setWidths] = useState<Map<string, number> | null>(null);
   useLayoutEffect(() => {
-    const svg = svgRef.current;
-    if (!svg) return undefined;
+    if (!svgRef.current) return undefined;
     let live = true;
     const measure = () => {
+      // The svg on the page now: it is drawn again when the board moves onto the stage, and a
+      // detached one has no font (the canvas would quietly measure in its own 10 px default).
+      const svg = svgRef.current;
+      const family = svg?.isConnected ? getComputedStyle(svg).fontFamily : '';
       const ctx = document.createElement('canvas').getContext('2d');
-      if (!ctx || !live) return;
-      ctx.font = `800 ${LABEL_PX}px ${getComputedStyle(svg).fontFamily}`;
+      if (!ctx || !live || !family) return;
+      ctx.font = `800 ${LABEL_PX}px ${family}`;
       const next = new Map<string, number>();
       for (const m of scene.stage.measures) for (const t of labelTexts(scene, m)) next.set(t, Math.ceil(ctx.measureText(t).width) + 9);
       setWidths(next);
@@ -171,18 +174,19 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     const fit = () => {
       list.style.fontSize = base + 'px';
       const widest = Math.max(1, ...Array.from(list.querySelectorAll<HTMLElement>('[data-rowbody]')).map((r) => r.scrollWidth));
-      // On the stage the room beside a row's body (the "Check" column, the gaps, the tick)
-      // grows with the type, so solve for the size: body + 4 em fits the width.
-      const px = sl
-        ? Math.max(15, Math.min(base, Math.floor((work.clientWidth - 20) / (widest / base + 4))))
-        : Math.max(15, Math.min(base, Math.floor((base * (work.clientWidth - 56)) / widest)));
+      // The room beside a row's body (the "Check" column, the gaps, the tick) grows with the
+      // type, so solve for the size: body + 4 em fits the width.
+      const px = Math.max(15, Math.min(base, Math.floor((work.clientWidth - 20) / (widest / base + 4))));
       list.style.fontSize = px + 'px';
       setFontPx(px);
     };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(work);
-    return () => ro.disconnect();
+    // Measured again once the handwriting font has loaded (it is wider than the fallback).
+    let live = true;
+    document.fonts?.ready.then(() => { if (live) fit(); });
+    return () => { live = false; ro.disconnect(); };
   }, [scene, base, sl]);
 
   // ── The camera on the working: keep the line being worked on in view ──
@@ -546,7 +550,7 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
       const b = pts[(e + 1) % pts.length];
       const m: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
       const n = unitTo(a, b, 6);
-      stage.push(<line key={p.id + '-tick' + e} data-tick={`${p.id}:${e}`} x1={m[0] - n[1]} y1={m[1] + n[0]} x2={m[0] + n[1]} y2={m[1] - n[0]} stroke="var(--color-ink)" strokeWidth={2} strokeLinecap="round" />);
+      stage.push(<line key={p.id + '-tick' + e} data-equal={`${p.id}:${e}`} x1={m[0] - n[1]} y1={m[1] + n[0]} x2={m[0] + n[1]} y2={m[1] - n[0]} stroke="var(--color-ink)" strokeWidth={2} strokeLinecap="round" />);
     }
   }
   stage.splice(ghostAt < 0 ? stage.length : ghostAt, 0, ...pieceGhosts);
