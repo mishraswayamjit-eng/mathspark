@@ -16,7 +16,6 @@
     "src/app/api/cron/process-leagues/route.ts":          { "maxDuration": 60 }
   },
   "crons": [
-    { "path": "/api/cron/process-leagues", "schedule": "0 19 * * 0" },
-    { "path": "/api/reports/weekly", "schedule": "30 12 * * 0" }
+    { "path": "/api/cron/process-leagues", "schedule": "0 19 * * 0" }
   ]
 }
