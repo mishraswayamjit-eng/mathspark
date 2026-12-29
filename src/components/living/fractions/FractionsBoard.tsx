@@ -25,12 +25,29 @@
  * that comes up short) beside a plumb line, until the lesson moves on.
  * Only transform and opacity are animated. With reduced motion, each move simply
  * appears in place.
+ *
+ * Three layouts (the board sizing contract, src/components/living/LivingScene.tsx):
+ *   column  phones and the practice sheet (`size` compact): drawn at phone size, as it
+ *           always was.
+ *   stack   the lesson stage (`size` tall) on a box narrower than SIDE_FROM: the same
+ *           wall, laid out at about 420 board pixels wide and enlarged as a whole to fill
+ *           the box (so labels on the strips are 17px and more), the written lines in
+ *           text-board (44px) where they fit.
+ *   side    the lesson stage on a wide box: the wall on the left (symbols and strips),
+ *           the written working on the right (each row's working note and symbol, then
+ *           the statements, the answer and the check), the newest line largest.
+ * In every layout pieces are placed in the board's own coordinates: whatever is measured
+ * on screen is divided by the board's measured scale (`boxOf`), so moves land in the
+ * right place at any size and after a resize. The line just written is marked with the
+ * mint highlighter on the stage.
  */
 
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import gsap from 'gsap';
 import Tape, { TapeBrace, TAPE_HEIGHT_PX } from '@/components/living/tape/Tape';
 import type { LivingBoardProps } from '@/components/living/boardViews';
+import { cardClass } from '@/components/ui/Card';
+import { topicFamilyClasses } from '@/data/topicColors';
 import { fracBoardAt, pictureAt, pictureValue, pieceRuns, tapeBarsOf } from '@/lib/living/fractions/board';
 import type { BarPicture, Breakage, FracAsk, FracLine, FractionsScene, Picture, SymToken } from '@/lib/living/fractions/types';
 import { toNumber } from '@/lib/living/build/rational';
@@ -46,17 +63,107 @@ const PIN_H = 42;
 /** Below the rows kept in view while a line is pinned: room for a plumb line's dot, then nothing. */
 const PIN_CLEAR = 9;
 
+// ── The stage layouts (screen px unless said otherwise) ──────────────────────
+/** From this board width the written working sits beside the wall. */
+const SIDE_FROM = 610;
+/** The wall's width in board px on the stacked stage: wide enough for a long strip, enlarged to fill the box. */
+const STACK_DESIGN_W = 420;
+/** The wall's least width in board px beside the working. */
+const SIDE_DESIGN_W = 290;
+/** Enlargement of the wall on the stage: enough for 13px part labels to read at 17px, and never past this. */
+const MIN_Z = 1.32;
+const MAX_Z = 1.6;
+/** The pinned line's strip on the stage, and its type (text-stage). */
+const STAGE_PIN_H = 80;
+const STAGE_PIN_PX = 30;
+/** Written lines on the stage: text-board where they fit, never below this. */
+const BOARD_PX = 44;
+const STAGE_PX = 30;
+const LEAST_PX = 20;
+/** The working column beside the wall. */
+const COL_PAD = 14;
+const COL_GAP = 12;
+
 const INK = {
   a: 'var(--color-action)',
   b: 'var(--color-strong)',
   taken: 'var(--color-hint-ink)',
 } as const;
 
+const PARTS = topicFamilyClasses('parts');
+
+type Mode = 'column' | 'stack' | 'side';
+
+interface Geo {
+  mode: Mode;
+  /** The board's own size on screen. */
+  w: number;
+  h: number;
+  /** How much the wall is enlarged, and its width in board px. */
+  z: number;
+  designW: number;
+  /** On screen: the wall's width, and the working column's (side). */
+  wallW: number;
+  colW: number;
+  /** One whole, in board px (the same for every row). */
+  wholePx: number;
+}
+
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+
+/** Room in a row for the strip once the symbol and the gaps are taken off (board px). */
+const tapeRoom = (designW: number) => Math.floor(designW - 2 * PAD - SYM_W - GAP - 2 * TAPE_BORDER - 2);
+
+/** The height the box gives a board in column mode (BoardBox's compact height): never the stage. */
+const COLUMN_H = 288;
+
+/**
+ * Which layout, from the board's own width and the box's --board-h. Column mode (the
+ * practice sheet, the dev gallery) always gives a compact board 288px high; the lesson
+ * stage gives a tall board, or from 1180px a height cut to the screen.
+ */
+function geometry(w: number, h: number, size: 'tall' | 'compact', boardH: number): Geo {
+  const onStage = size === 'tall' || (boardH > 0 && Math.round(boardH) !== COLUMN_H);
+  if (!onStage || w < 480) {
+    // Phone size, as it always was: one whole as wide as the screen allows, up to 300px.
+    return { mode: 'column', w, h, z: 1, designW: w, wallW: w, colW: 0, wholePx: Math.max(160, Math.min(300, tapeRoom(w))) };
+  }
+  if (w < SIDE_FROM) {
+    const z = clamp(w / STACK_DESIGN_W, MIN_Z, MAX_Z);
+    const designW = w / z;
+    return { mode: 'stack', w, h, z, designW, wallW: w, colW: 0, wholePx: Math.max(160, tapeRoom(designW)) };
+  }
+  const colW = Math.round(clamp(w * 0.38, 236, 420));
+  const wallW = w - colW - COL_GAP - COL_PAD;
+  const z = clamp(wallW / SIDE_DESIGN_W, MIN_Z, MAX_Z);
+  const designW = wallW / z;
+  return { mode: 'side', w, h, z, designW, wallW, colW, wholePx: Math.max(150, tapeRoom(designW)) };
+}
+
+/** How wide a run of symbols is, in ems of its type (generous, so a line that is said to fit does). */
+function tokensEm(tokens: SymToken[]): number {
+  let em = 0;
+  for (const t of tokens) {
+    if (t.kind === 'frac') em += Math.max(String(t.n).length, String(t.d).length) * 0.62 + 0.24;
+    else if (t.kind === 'num') em += String(t.v).length * 0.62;
+    else em += t.op === 'of' ? 1.05 : 0.8;
+  }
+  return em + Math.max(0, tokens.length - 1) * 0.4;
+}
+
+/** Type for a line in `room` px: the largest step that fits, from text-board down, never below LEAST_PX. */
+function fitPx(em: number, room: number, most: number): number {
+  if (em <= 0) return most;
+  if (em * BOARD_PX <= room && most >= BOARD_PX) return BOARD_PX;
+  if (em * STAGE_PX <= room && most >= STAGE_PX) return STAGE_PX;
+  return Math.round(clamp(room / em, LEAST_PX, Math.min(most, STAGE_PX)));
+}
+
 function Fraction({ n, d, size = 20, topRef }: { n: number | string; d: number | string; size?: number; topRef?: boolean }) {
   return (
     <span className="inline-flex flex-col items-center leading-none align-middle" style={{ fontSize: size }} aria-label={`${n} over ${d}`}>
       <span data-top={topRef ? '' : undefined} className="px-[0.12em]">{n}</span>
-      <span aria-hidden="true" className="my-[0.08em] h-[2px] w-full rounded-full bg-current" />
+      <span aria-hidden="true" className="my-[0.08em] w-full rounded-full bg-current" style={{ height: Math.max(2, Math.round(size / 10)) }} />
       <span className="px-[0.12em]">{d}</span>
     </span>
   );
@@ -95,34 +202,49 @@ function ghostOf(scene: FractionsScene, current: number, miss: LivingBoardProps[
 
 export default function FractionsBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, size = 'tall' }: LivingBoardProps<FractionsScene>) {
   const stageRef = useRef<HTMLDivElement>(null);
+  const wallRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
+  const workRef = useRef<HTMLDivElement>(null);
   const lastKeyRef = useRef<number | null>(null);
-  const [wholePx, setWholePx] = useState(260);
+  const [room, setRoom] = useState({ w: 0, h: 0, boardH: 0 });
+  const fitRef = useRef<(() => void) | null>(null);
 
   const state = useMemo(() => fracBoardAt(scene, cursor), [scene, cursor]);
   const ghost = useMemo(() => ghostOf(scene, state.current, miss), [scene, state.current, miss]);
+  const geo = useMemo(() => geometry(room.w, room.h, size, room.boardH), [room.w, room.h, room.boardH, size]);
+  const { mode, z, wholePx } = geo;
+  const stage = mode !== 'column';
+  const side = mode === 'side';
 
-  // ── One whole as wide as the screen allows (the same for every row) ───────
+  // ── The board's own size (its box's width, and on the stage the box's height) ──
   useLayoutEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const fit = () => setWholePx(Math.max(160, Math.min(300, Math.floor(stage.clientWidth - 2 * PAD - SYM_W - GAP - 2 * TAPE_BORDER - 2))));
+    const el = stageRef.current;
+    if (!el) return;
+    const fit = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      const boardH = parseFloat(getComputedStyle(el).getPropertyValue('--board-h')) || 0;
+      setRoom((r) => (r.w === w && r.h === h && r.boardH === boardH ? r : { w, h, boardH }));
+    };
+    fitRef.current = fit;
     fit();
     const ro = new ResizeObserver(fit);
-    ro.observe(stage);
+    ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  // The box may change --board-h without changing the board's size (column mode): look again after every render.
+  useLayoutEffect(() => { fitRef.current?.(); });
 
   // ── Moves, plumb lines and the camera ─────────────────────────────────────
   useLayoutEffect(() => {
-    const stage = stageRef.current;
+    const root = stageRef.current;
     const board = boardRef.current;
     const overlay = overlayRef.current;
     const svg = svgRef.current;
-    if (!stage || !board || !overlay || !svg) return;
+    if (!root || !board || !overlay || !svg) return;
     const fresh = lastKeyRef.current !== cursorKey;
     lastKeyRef.current = cursorKey;
     const frame = scene.lines[cursor.line]?.frames[cursor.frame];
@@ -132,18 +254,25 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
     overlay.innerHTML = '';
     svg.innerHTML = '';
 
+    // Board coordinates: what the screen measures, divided by the board's own scale (it is
+    // enlarged as a whole on the stage, and a page entrance may scale a parent too).
+    const o0 = board.getBoundingClientRect();
+    const k = board.offsetWidth > 0 ? o0.width / board.offsetWidth || 1 : 1;
     const boxOf = (el: Element): Box => {
       const o = board.getBoundingClientRect();
       const r = el.getBoundingClientRect();
-      return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height };
+      return { x: (r.left - o.left) / k, y: (r.top - o.top) / k, w: r.width / k, h: r.height / k };
     };
     const q = <T extends Element = HTMLElement>(sel: string) => board.querySelector<T>(sel);
     const qa = (sel: string) => Array.from(board.querySelectorAll<HTMLElement>(sel));
+    // The written working beside the wall (side), else the wall itself.
+    const work = side ? workRef.current : null;
+    const qw = <T extends Element = HTMLElement>(sel: string) => (work ?? board).querySelector<T>(sel);
     const partEl = (row: number, piece: number, parts: number) =>
       q(`[data-part="L${row}w${Math.floor(piece / parts)}p${piece % parts}"]`);
     const svgEl = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>) => {
       const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
-      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+      for (const [key, v] of Object.entries(attrs)) e.setAttribute(key, String(v));
       svg.appendChild(e);
       return e;
     };
@@ -221,7 +350,9 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       // The rows this move looks back at: a plumb line's rows, a ghost's row.
       const look = [frame?.lineUp?.rows ?? [], ghost ? [ghost.br.against] : []].flat()
         .map((l) => rowBox(l)).filter((b): b is Box => b !== null);
-      const stageH = stage.clientHeight;
+      // The height the wall is shown in, in board px.
+      const stageH = stage ? (wallRef.current?.clientHeight ?? root.clientHeight) / z : root.clientHeight;
+      const pinH = stage ? (STAGE_PIN_H + 8) / z : PIN_H;
       const from = Number(board.dataset.camY ?? 0);
       // Boxes are measured inside the board, so they do not depend on where the camera is.
       let top = Math.min(cur.y, ...look.map((b) => b.y));
@@ -233,7 +364,7 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
         // being said (a statement, the answer or the check) at the foot, so it is never lost.
         top = Math.min(...look.map((b) => b.y));
         bottom = Math.max(...look.map((b) => b.y + b.h));
-        if (pinnable && !ghost) foot = PIN_H - 2;
+        if (pinnable && !ghost) foot = pinH - 2;
       }
       let y = Math.min(0, stageH - 14 - foot - bottom);
       if (top + y < 8 && bottom - top <= stageH - 22 - foot) y = 8 - top;
@@ -261,6 +392,18 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       }
       if (forward && Math.abs(from - y) > 1) track(gsap.fromTo(board, { y: from }, { y, duration: 0.7, ease: 'power2.inOut' }));
       else gsap.set(board, { y });
+    }
+
+    // The written working beside the wall: the newest line in view.
+    if (work) {
+      // Scrolled to the top of a whole line, so no line is cut in half at the top edge.
+      let to = 0;
+      if (work.scrollHeight > work.clientHeight) {
+        const tops = Array.from(work.querySelectorAll<HTMLElement>('[data-wentry]')).map((e) => Math.max(0, e.offsetTop - 4));
+        to = tops.find((t) => work.scrollHeight - t <= work.clientHeight) ?? Math.max(0, work.scrollHeight - work.clientHeight);
+      }
+      if (forward && Math.abs(work.scrollTop - to) > 1) track(gsap.to(work, { scrollTop: to, duration: 0.5, ease: 'power2.inOut' }));
+      else work.scrollTop = to;
     }
 
     // A missed choice's ghost: it slides in and the plumb line drops.
@@ -339,9 +482,9 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
             if (!srcPic || srcPic.kind !== 'bar') return;
             const srcIdx = pieceRuns(srcPic.runs).map((r, i) => (r.id === s.run ? i : -1)).filter((i) => i >= 0);
             const dstIdx = runs.map((r, i) => (r.id === s.run ? i : -1)).filter((i) => i >= 0);
-            srcIdx.forEach((si, k) => {
+            srcIdx.forEach((si, n) => {
               const se = partEl(s.line, si, srcPic.parts);
-              const de = partEl(l, dstIdx[k], pic.parts);
+              const de = partEl(l, dstIdx[n], pic.parts);
               if (!se || !de) return;
               const a = boxOf(se);
               const b = boxOf(de);
@@ -350,7 +493,7 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
               copy.querySelector('[data-cut]')?.remove();
               Object.assign(copy.style, { position: 'absolute', left: a.x + 'px', top: a.y + 'px', zIndex: '2', boxShadow: '0 2px 6px rgba(0,0,0,0.18)', borderRadius: '3px' } as CSSProperties);
               overlay.appendChild(copy);
-              const d = delay + k * Math.min(0.08, 0.5 / srcIdx.length);
+              const d = delay + n * Math.min(0.08, 0.5 / srcIdx.length);
               track(gsap.fromTo(de, { opacity: 0 }, { opacity: 1, duration: 0.15, delay: d + MOVE_S * 0.8 }));
               track(gsap.to(copy, { x: b.x - a.x, y: b.y - a.y, duration: MOVE_S * 0.8, delay: d, ease: 'power2.inOut', onComplete: () => copy.remove() }));
             });
@@ -419,15 +562,17 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       });
     }
 
-    // The working note drops in, then the symbol appears.
+    // The working note drops in, then the symbol appears (beside the wall too, on a wide stage).
     if (frame.showNote) {
-      const n = q(`[data-note="${l}"]`);
+      const n = side ? work?.querySelector<HTMLElement>(`[data-wnote="${l}"]`) : q(`[data-note="${l}"]`);
       if (n) track(gsap.fromTo(n, { opacity: 0, y: -12, rotation: -5 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, delay: t0, ease: 'back.out(1.6)' }));
       t0 += 0.6;
     }
     if (frame.showSym) {
       const s = q(`[data-sym="${l}"]`);
       if (s) track(gsap.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, delay: t0, ease: 'back.out(2)' }));
+      const ws = work?.querySelector<HTMLElement>(`[data-wsym="${l}"]`);
+      if (ws) track(gsap.fromTo(ws, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, delay: t0, ease: 'back.out(2)' }));
       t0 += 0.4;
     }
     for (const m of lineMarks) {
@@ -436,17 +581,17 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       t0 += 0.5;
     }
     if (frame.ring) {
-      const e = q(`[data-ring="${l}"] [data-ellipse]`);
+      const e = qw(`[data-ring="${l}"] [data-ellipse]`);
       if (e) track(gsap.fromTo(e, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.6, delay: t0, ease: 'back.out(1.8)' }));
     }
     if (frame.tick) {
-      const e = q(`[data-tick="${l}"]`);
+      const e = qw(`[data-tick="${l}"]`);
       if (e) track(gsap.fromTo(e, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, delay: t0, ease: 'back.out(2.5)' }));
     }
     return () => tweens.forEach((t) => t.progress(1).kill());
-    // One run per move (and when the ghost or the width changes); the board is derived from the cursor.
+    // One run per move (and when the ghost or the board's size changes); the board is derived from the cursor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cursorKey, wholePx, ghost]);
+  }, [cursorKey, wholePx, ghost, mode, z, room.h, geo.colW]);
 
   // ── Drawing ──────────────────────────────────────────────────────────────
   const pictureView = (p: Picture, l: number): ReactNode => {
@@ -471,6 +616,17 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
     return l >= state.current - 2 ? 0.85 : 0.6;
   };
 
+  /** On the stage, the line just written: marked with the mint highlighter. */
+  const isNew = (l: number) => stage && l === state.current && state.lines[l]?.symShown && !(ghost && ghost.slot === l);
+  const MINT = 'rounded-[8px] transition-colors duration-300 motion-reduce:transition-none';
+
+  /** A written line's type in the wall on the stacked stage (board px): text-board on screen where it fits. */
+  const wallWrittenPx = (line: FracLine): number => {
+    const extra = line.kind === 'check' ? 2.6 : line.ringAt ? 1 : 0;
+    const roomPx = (geo.designW - 2 * PAD - (SYM_W + GAP - 4) - 12) * z;
+    return fitPx(tokensEm(line.tokens) + extra, roomPx, BOARD_PX) / z;
+  };
+
   const rowView = (line: FracLine, l: number): ReactNode => {
     const s = state.lines[l];
     const showGhost = ghost && ghost.slot === l;
@@ -488,9 +644,10 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       );
     }
     if (line.kind === 'picture') {
+      const mint = isNew(l);
       return (
         <div key={l} data-row={l} style={style} aria-hidden={!s.reached}>
-          {line.note && (
+          {line.note && !side && (
             <div className="flex h-[28px] items-end pb-[2px]" style={{ width: SYM_W + GAP + wholePx }}>
               <div data-note={l} className="flex justify-end" style={{ width: SYM_W, visibility: s.noteShown ? 'visible' : 'hidden', opacity: l === state.current ? 1 : 0.75 }}>
                 <NoteView top={line.note.top} bottom={line.note.bottom} />
@@ -499,7 +656,13 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
           )}
           <div className="flex items-center" style={{ gap: GAP }}>
             <div data-sym={l} className="flex shrink-0 justify-end font-extrabold text-ink" style={{ width: SYM_W, visibility: s.symShown ? 'visible' : 'hidden' }}>
-              {line.tokens.map((t, i) => <SymView key={i} t={t} />)}
+              {stage ? (
+                <span className={`inline-flex px-[3px] ${MINT} ${mint ? 'bg-hl-mint' : ''}`}>
+                  {line.tokens.map((t, i) => <SymView key={i} t={t} />)}
+                </span>
+              ) : (
+                line.tokens.map((t, i) => <SymView key={i} t={t} />)
+              )}
             </div>
             <div data-pic={l} style={{ minHeight: TAPE_HEIGHT_PX + 4 }}>
               {s.picture && pictureView(s.picture, l)}
@@ -508,7 +671,12 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
         </div>
       );
     }
+    // Beside the wall (side), a written line is written in the working column: its row here keeps its place, empty.
+    if (side) {
+      return <div key={l} data-row={l} aria-hidden="true" style={{ height: 0, marginTop: -10, overflow: 'hidden' }} />;
+    }
     // A written line across the row: a statement, the answer (ringed) or the check (ticked).
+    const px = stage ? wallWrittenPx(line) : 20;
     return (
       <div key={l} data-row={l} style={style} aria-hidden={!s.reached}>
         <div
@@ -516,39 +684,54 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
           style={{ paddingLeft: SYM_W + GAP - 4, visibility: s.symShown ? 'visible' : 'hidden' }}
           aria-label={line.text}
         >
-          {writtenTokens(line, l)}
+          {stage ? (
+            <span className={`inline-flex items-center gap-[8px] px-[6px] py-[2px] ${MINT} ${isNew(l) ? 'bg-hl-mint' : ''}`}>
+              {writtenTokens(line, l, px)}
+            </span>
+          ) : (
+            writtenTokens(line, l)
+          )}
         </div>
       </div>
     );
   };
 
   /** The tokens of a written line, with the "Check" label, the ring and the tick as they stand. */
-  const writtenTokens = (line: FracLine, l: number, size = 20): ReactNode => {
+  const writtenTokens = (line: FracLine, l: number, px = 20): ReactNode => {
     const s = state.lines[l];
     const ring = line.ringAt;
+    // On the stage the ring and the label grow with the type; at phone size they are as they always were.
+    const g = stage ? px / 20 : 1;
     return (
       <>
-        {line.kind === 'check' && <span className="text-[12px] font-extrabold uppercase tracking-wide text-ink-muted">Check</span>}
+        {line.kind === 'check' && (stage
+          ? <span className="font-extrabold text-ink-muted" style={{ fontSize: Math.max(13, px * 0.5) }}>Check</span>
+          : <span className="text-[12px] font-extrabold uppercase tracking-wide text-ink-muted">Check</span>)}
         {line.tokens.map((t, i) => {
           const ringed = ring && ring.token === i;
-          if (!ringed) return <SymView key={i} t={t} size={size} />;
+          if (!ringed) return <SymView key={i} t={t} size={px} />;
           // Room either side, so the ring never touches the signs next to it.
           return (
-            <span key={i} className="relative mx-[6px] inline-flex items-center" data-ring={s.ringed ? l : undefined}>
-              <SymView t={t} size={size} />
+            <span key={i} className="relative inline-flex items-center" style={{ margin: `0 ${stage ? 11 * g : 6}px` }} data-ring={s.ringed ? l : undefined}>
+              <SymView t={t} size={px} />
               {s.ringed && (
                 <span
                   data-ellipse=""
                   aria-hidden="true"
-                  className="pointer-events-none absolute rounded-[50%] border-[3px] border-success"
-                  style={ring.top && t.kind === 'frac' ? { left: -9, right: -9, top: -5, height: 27 } : { left: -11, right: -11, top: -6, bottom: -6 }}
+                  className="pointer-events-none absolute rounded-[50%] border-success"
+                  style={{
+                    borderWidth: Math.max(3, Math.round(3 * Math.min(g, 1.6))),
+                    ...(ring.top && t.kind === 'frac'
+                      ? { left: -9 * g, right: -9 * g, top: -5 * g, height: 27 * g }
+                      : { left: -11 * g, right: -11 * g, top: -6 * g, bottom: -6 * g }),
+                  }}
                 />
               )}
             </span>
           );
         })}
         {line.kind === 'check' && s.ticked && (
-          <span data-tick={l} aria-label="checked" className="text-success" style={{ fontSize: size + 2 }}>✓</span>
+          <span data-tick={l} aria-label="checked" className="text-success" style={{ fontSize: px + 2 }}>✓</span>
         )}
       </>
     );
@@ -556,30 +739,127 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
 
   // The line being said, when it is a written line: pinned to the foot of the board if the
   // camera has to keep the rows it compares in view and the line itself would sit below them.
+  // Beside the wall (side) it is always in view in the working column, so nothing is pinned.
   const pinLine = scene.lines[state.current];
-  const pinnable = !!pinLine && pinLine.kind !== 'picture' && state.lines[state.current]?.symShown;
+  const pinnable = !side && !!pinLine && pinLine.kind !== 'picture' && state.lines[state.current]?.symShown;
 
-  return (
-    <div ref={stageRef} className={`relative overflow-hidden ${size === 'compact' ? 'h-[16.5rem] sm:h-[19rem]' : 'h-[20rem] sm:h-[24rem]'}`}>
-      <div ref={boardRef} className="relative font-display text-ink" style={{ padding: `12px ${PAD}px 28px` }}>
-        <div className="flex flex-col gap-[10px]">
-          {scene.lines.map((line, l) => rowView(line, l))}
-        </div>
-        <svg ref={svgRef} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" />
-        <div ref={overlayRef} className="pointer-events-none absolute inset-0" aria-hidden="true" />
+  const pin = pinnable && pinLine && (
+    // On the board's own canvas, so nothing behind it shows round its edges.
+    <div ref={pinRef} data-pin="" aria-hidden="true" className={`absolute inset-x-0 bottom-0 pt-[6px] ${stage ? 'bg-canvas px-[10px] pb-[8px]' : 'bg-canvas'}`} style={{ visibility: 'hidden' }}>
+      <div
+        className={`flex items-center gap-[8px] rounded-[12px] border-2 px-[12px] font-display font-extrabold ${pinLine.kind === 'check' ? 'border-success/40 bg-success-soft text-success' : 'border-line bg-card text-ink'}`}
+        style={{ height: stage ? STAGE_PIN_H : PIN_H }}
+      >
+        {writtenTokens(pinLine, state.current, stage ? fitPx(tokensEm(pinLine.tokens) + 2.6, geo.w - 60, STAGE_PIN_PX) : 16)}
       </div>
-      {pinnable && pinLine && (
-        // On the board's own canvas, so nothing behind it shows round its edges.
-        <div ref={pinRef} data-pin="" aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-canvas pt-[6px]" style={{ visibility: 'hidden' }}>
-          <div
-            className={`flex items-center gap-[8px] rounded-[12px] border-2 px-[12px] font-display font-extrabold ${pinLine.kind === 'check' ? 'border-success/40 bg-success-soft text-success' : 'border-line bg-card text-ink'}`}
-            style={{ height: PIN_H }}
-          >
-            {writtenTokens(pinLine, state.current, 16)}
-          </div>
-        </div>
-      )}
-      <span className="sr-only">{scene.lines.filter((_, i) => state.lines[i].reached).map((l) => l.text).join('. ')}</span>
     </div>
   );
+
+  const wall = (
+    <div ref={boardRef} className="relative font-display text-ink" style={{ padding: `12px ${PAD}px 28px` }}>
+      <div className="flex flex-col gap-[10px]">
+        {scene.lines.map((line, l) => rowView(line, l))}
+      </div>
+      <svg ref={svgRef} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" />
+      <div ref={overlayRef} className="pointer-events-none absolute inset-0" aria-hidden="true" />
+    </div>
+  );
+
+  const summary = <span className="sr-only">{scene.lines.filter((_, i) => state.lines[i].reached).map((l) => l.text).join('. ')}</span>;
+
+  if (!stage) {
+    return (
+      <div ref={stageRef} className={`relative overflow-hidden ${size === 'compact' ? 'h-[16.5rem] sm:h-[19rem]' : 'h-[20rem] sm:h-[24rem]'}`}>
+        {wall}
+        {pin}
+        {summary}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={stageRef}
+      data-board-fit="stage"
+      data-layout={mode}
+      className={`relative overflow-hidden bg-paper ${PARTS.scope}`}
+      style={{ width: '100%', height: 'var(--board-h)' }}
+    >
+      <div ref={wallRef} className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: geo.wallW }}>
+        {/* The wall, laid out in board px and enlarged as a whole. */}
+        <div className="absolute left-0 top-0" style={{ width: geo.designW, transform: `scale(${z})`, transformOrigin: '0 0' }}>
+          {wall}
+        </div>
+        {pin}
+      </div>
+      {side && (
+        <div
+          ref={workRef}
+          aria-hidden="true"
+          data-working=""
+          className={cardClass({ family: 'parts', pad: 'none', className: 'absolute overflow-hidden' })}
+          style={{ top: COL_PAD, bottom: COL_PAD, right: COL_PAD, width: geo.colW }}
+        >
+          {workingView()}
+        </div>
+      )}
+      {summary}
+    </div>
+  );
+
+  /** Beside the wall: each row's working note and symbol, then the written lines, the newest largest. */
+  function workingView(): ReactNode {
+    const inner = geo.colW - 2 * COL_PAD - 16;
+    return (
+      <div className="flex flex-col items-start gap-[10px] p-[14px] font-display font-extrabold text-ink">
+        {scene.lines.map((line, l) => {
+          const s = state.lines[l];
+          if (!s.reached) return null;
+          const current = l === state.current;
+          const most = current ? BOARD_PX : STAGE_PX;
+          const mint = isNew(l);
+          if (line.kind === 'picture') {
+            if (!s.symShown && !s.noteShown) return null;
+            const note = line.note;
+            const noteEm = note ? Math.max(note.top.length, (note.bottom ?? '').length) * 0.62 * (note.bottom !== undefined ? 0.72 : 0.8) + 1.6 : 0;
+            const px = fitPx(tokensEm(line.tokens) + noteEm, inner, most);
+            return (
+              <div
+                key={l}
+                data-wentry={l}
+                className={`flex items-center gap-[0.3em] px-[8px] py-[2px] ${MINT} ${mint ? 'bg-hl-mint' : ''}`}
+                style={{ fontSize: px, opacity: fade(l) }}
+              >
+                {note && (
+                  <>
+                    <span data-wnote={l} className="inline-flex items-center rounded-[8px] bg-hint px-[0.25em] py-[0.05em] font-bold text-hint-ink whitespace-nowrap" style={{ visibility: s.noteShown ? 'visible' : 'hidden' }}>
+                      {note.bottom !== undefined ? <Fraction n={note.top} d={note.bottom} size={px * 0.72} /> : <span style={{ fontSize: px * 0.8 }}>{note.top}</span>}
+                    </span>
+                    <span style={{ visibility: s.symShown ? 'visible' : 'hidden' }}>=</span>
+                  </>
+                )}
+                <span data-wsym={l} className="inline-flex items-center" style={{ visibility: s.symShown ? 'visible' : 'hidden' }}>
+                  {line.tokens.map((t, i) => <SymView key={i} t={t} size={px} />)}
+                </span>
+              </div>
+            );
+          }
+          if (!s.symShown) return null;
+          const extra = line.kind === 'check' ? 2.6 : line.ringAt ? 1 : 0;
+          const px = fitPx(tokensEm(line.tokens) + extra, inner, most);
+          return (
+            <div
+              key={l}
+              data-wentry={l}
+              data-wsym={l}
+              className={`flex items-center gap-[8px] px-[8px] py-[4px] ${line.kind === 'check' ? 'text-success' : 'text-ink'} ${MINT} ${mint ? 'bg-hl-mint' : ''}`}
+              style={{ opacity: fade(l) }}
+            >
+              {writtenTokens(line, l, px)}
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
 }
