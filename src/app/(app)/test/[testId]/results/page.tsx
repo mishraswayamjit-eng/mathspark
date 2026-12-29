@@ -330,14 +330,13 @@ export default function TestResultsPage() {
   const [showConfetti,  setShowConfetti] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('topics');
   const [showShare,     setShowShare]    = useState(false);
-  const [shareInfo,     setShareInfo]    = useState({ studentId: '', studentName: '', parentEmail: '', parentWhatsApp: '' });
+  const [shareInfo,     setShareInfo]    = useState({ studentId: '', studentName: '', parentEmail: '' });
 
   useEffect(() => {
     setShareInfo({
       studentId:      localStorage.getItem('mathspark_student_id')      ?? '',
       studentName:    localStorage.getItem('mathspark_student_name')    ?? '',
       parentEmail:    localStorage.getItem('mathspark_parent_email')    ?? '',
-      parentWhatsApp: localStorage.getItem('mathspark_parent_whatsapp') ?? '',
     });
 
     async function load() {
@@ -446,7 +445,6 @@ export default function TestResultsPage() {
           }}}
           studentId={shareInfo.studentId}
           parentEmail={shareInfo.parentEmail || undefined}
-          parentWhatsApp={shareInfo.parentWhatsApp || undefined}
           onClose={() => setShowShare(false)}
         />
       )}

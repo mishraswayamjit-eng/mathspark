@@ -61,11 +61,6 @@ interface ShareSheetProps {
   card:            ShareCardData;
   studentId:       string;
   parentEmail?:    string;
-  /**
-   * No longer used: the parent's WhatsApp number is not collected (owner
-   * decision). Still accepted so older callers compile; remove it there, then here.
-   */
-  parentWhatsApp?: string;
   onClose:         () => void;
 }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import TeachPlayer from '@/components/teach/TeachPlayer';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
@@ -14,13 +14,7 @@ import { markWatched, readWatched } from '../watched';
  * One Living Maths lesson: the ordinary lesson player, with what comes after it.
  * When the lesson has been watched to the end it is ticked on this device and
  * the child is offered a question of the same kind ("Now try one").
- *
- * The player does not say when a lesson ends, and it is not this screen's to
- * change, so the end is noticed from the page: the player shows its
- * "Watch again" button only once the last step has played.
  */
-
-const END_BUTTON_WORDS = 'Watch again';
 
 export interface LivingLessonProps {
   lesson: LivingLessonCard;
@@ -35,7 +29,6 @@ export interface LivingLessonProps {
 export default function LivingLesson({ lesson, topicName, practiceHref, next }: LivingLessonProps) {
   const { student } = useStudent();
   const studentId = student ? student.id : null;
-  const playerBox = useRef<HTMLDivElement>(null);
   const afterBox = useRef<HTMLDivElement>(null);
   const [finished, setFinished] = useState(false);
   const [seenBefore, setSeenBefore] = useState(false);
@@ -44,25 +37,10 @@ export default function LivingLesson({ lesson, topicName, practiceHref, next }: 
     setSeenBefore(readWatched(studentId).indexOf(lesson.questionId) !== -1);
   }, [studentId, lesson.questionId]);
 
-  // Notice the end of the lesson (see the note at the top).
-  useEffect(() => {
-    const box = playerBox.current;
-    if (!box || typeof MutationObserver === 'undefined') return undefined;
-    const atEnd = (): boolean => {
-      const buttons = box.querySelectorAll('button');
-      for (let i = 0; i < buttons.length; i++) {
-        if ((buttons[i].textContent || '').indexOf(END_BUTTON_WORDS) !== -1) return true;
-      }
-      return false;
-    };
-    const observer = new MutationObserver(() => {
-      if (!atEnd()) return;
-      observer.disconnect();
-      markWatched(studentId, lesson.questionId);
-      setFinished(true);
-    });
-    observer.observe(box, { childList: true, subtree: true });
-    return () => observer.disconnect();
+  // The player says when the last step has played (once per lesson).
+  const handleFinished = useCallback(() => {
+    markWatched(studentId, lesson.questionId);
+    setFinished(true);
   }, [studentId, lesson.questionId]);
 
   // Bring "Now try one" into view when it appears, without yanking the board away.
@@ -98,9 +76,7 @@ export default function LivingLesson({ lesson, topicName, practiceHref, next }: 
         </p>
       </div>
 
-      <div ref={playerBox}>
-        <TeachPlayer questionId={lesson.questionId} />
-      </div>
+      <TeachPlayer questionId={lesson.questionId} onFinished={handleFinished} />
 
       <div ref={afterBox}>
         {showAfter ? (

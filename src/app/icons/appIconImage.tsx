@@ -16,7 +16,7 @@ export function appIconResponse(size: number, maskable: boolean): ImageResponse 
           width: size,
           height: size,
           borderRadius: maskable ? 0 : Math.round(size * 0.21),
-          background: 'linear-gradient(135deg, #58CC02 0%, #46a302 100%)',
+          background: '#4f46e5',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',

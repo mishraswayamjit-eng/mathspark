@@ -99,20 +99,6 @@ function optionText(q: Question, key: AnswerKey): string {
   return typeof text === 'string' ? text : '';
 }
 
-/**
- * During the second go, the option chosen first is marked gently (a dashed
- * outline, faded) and cannot be tapped again. The option list belongs to the
- * shared QuestionCard, so the mark is put on from the outside: these classes
- * go on a wrapper and reach the nth option button of the card's option grid.
- * (Whole class names, spelled out, so Tailwind keeps them.)
- */
-const FIRST_PICK_MARK: Record<AnswerKey, string> = {
-  A: '[&>div>.grid>button:nth-child(1)]:border-dashed [&>div>.grid>button:nth-child(1)]:border-retry [&>div>.grid>button:nth-child(1)]:bg-retry-soft [&>div>.grid>button:nth-child(1)]:opacity-60 [&>div>.grid>button:nth-child(1)]:pointer-events-none',
-  B: '[&>div>.grid>button:nth-child(2)]:border-dashed [&>div>.grid>button:nth-child(2)]:border-retry [&>div>.grid>button:nth-child(2)]:bg-retry-soft [&>div>.grid>button:nth-child(2)]:opacity-60 [&>div>.grid>button:nth-child(2)]:pointer-events-none',
-  C: '[&>div>.grid>button:nth-child(3)]:border-dashed [&>div>.grid>button:nth-child(3)]:border-retry [&>div>.grid>button:nth-child(3)]:bg-retry-soft [&>div>.grid>button:nth-child(3)]:opacity-60 [&>div>.grid>button:nth-child(3)]:pointer-events-none',
-  D: '[&>div>.grid>button:nth-child(4)]:border-dashed [&>div>.grid>button:nth-child(4)]:border-retry [&>div>.grid>button:nth-child(4)]:bg-retry-soft [&>div>.grid>button:nth-child(4)]:opacity-60 [&>div>.grid>button:nth-child(4)]:pointer-events-none',
-};
-
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function PracticePage() {
@@ -1884,11 +1870,12 @@ export default function PracticePage() {
             options; wide screens show it in the side pane. */}
         {/* During the second go the option chosen first is marked gently and the
             others stay open; the answer is not shown until that go is over. */}
-        <div className={retryOpen && selected ? FIRST_PICK_MARK[selected] : undefined}>
+        <div>
           <QuestionCard
             question={currentQuestion}
             answered={revealed}
             selected={retryPick ?? selected}
+            markedKey={retryOpen && selected ? selected : undefined}
             hideTopicChip={focusTitle !== ''}
             onAnswer={handleAnswer}
             onInteractiveAnswer={(answer) => { interactiveAnswerRef.current = answer; }}
