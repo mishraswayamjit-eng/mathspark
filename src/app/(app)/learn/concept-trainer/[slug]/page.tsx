@@ -1,9 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import Sparky from '@/components/Sparky';
+import PageHeader from '@/components/ui/PageHeader';
+import Card from '@/components/ui/Card';
+import ListRow, { StatusPill } from '@/components/ui/ListRow';
+import EmptyState from '@/components/ui/EmptyState';
+import LoadingState from '@/components/ui/LoadingState';
+import { Note, OpenChevron } from '@/components/lesson/learnParts';
 import ConceptItemView from '@/components/concept-trainer/ConceptItemView';
 import { logError } from '@/lib/logger';
 import type { ConceptTrainer } from '@/types/conceptTrainer';
@@ -34,21 +38,26 @@ export default function ConceptTrainerRunner() {
   // ── Loading / not-found ─────────────────────────────────────────────────
   if (loading) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-3">
-        <div className="animate-sparky-bounce"><Sparky mood="thinking" size={64} /></div>
-        <p className="text-ink-muted font-semibold text-sm">Loading…</p>
+      <div className="min-h-screen bg-paper pb-24">
+        <PageHeader title="Concept trainer" backHref="/learn/concept-trainer" backLabel="Back" />
+        <div className="max-w-lg mx-auto px-4 pt-5">
+          <LoadingState rows={4} label="Getting the trainer ready" />
+        </div>
       </div>
     );
   }
 
   if (notFound || !trainer) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-3 px-6 text-center">
-        <Sparky mood="thinking" size={64} />
-        <p className="text-ink font-bold">This trainer isn&apos;t available yet.</p>
-        <Link href="/learn/concept-trainer" className="text-action font-bold text-sm min-h-[48px] flex items-center">
-          ← Back to trainers
-        </Link>
+      <div className="min-h-screen bg-paper pb-24">
+        <PageHeader title="Concept trainer" backHref="/learn/concept-trainer" backLabel="Back" />
+        <div className="max-w-lg mx-auto px-4 pt-5">
+          <EmptyState
+            mood="thinking"
+            title="This trainer isn't available yet."
+            action={{ label: 'Back to trainers', href: '/learn/concept-trainer' }}
+          />
+        </div>
       </div>
     );
   }
@@ -61,16 +70,7 @@ export default function ConceptTrainerRunner() {
     const hasNext = ii + 1 < mod.items.length;
     return (
       <div className="min-h-screen bg-paper">
-        <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-          <button
-            onClick={() => setActive(null)}
-            className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center"
-            aria-label="Back to list"
-          >
-            &larr;
-          </button>
-          <h1 className="text-white text-title truncate">{trainer.title}</h1>
-        </div>
+        <PageHeader title={trainer.title} onBack={() => setActive(null)} backLabel="Back to list" />
         {/* Keyed so each item starts fresh: no picks or open hints carried over from the last one. */}
         <ConceptItemView
           key={`${mod.code}:${item.code}`}
@@ -88,72 +88,53 @@ export default function ConceptTrainerRunner() {
   // ── Module accordion (list) ─────────────────────────────────────────────
   return (
     <div className="min-h-screen bg-paper pb-24">
-      <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        <Link
-          href="/learn/concept-trainer"
-          className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center"
-          aria-label="Back"
-        >
-          &larr;
-        </Link>
-        <h1 className="text-white text-title">{trainer.title}</h1>
-      </div>
+      <PageHeader title={trainer.title} backHref="/learn/concept-trainer" backLabel="Back" />
 
       <div className="max-w-lg mx-auto px-4 pt-5">
-        <p className="text-sm text-ink-muted font-medium mb-4">
+        <p className="text-label text-ink-muted mb-4">
           {trainer.modules.length} modules — each trains one way of thinking about{' '}
           {trainer.concept.toLowerCase()}.
         </p>
 
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           {trainer.modules.map((mod, mi) => {
             const isOpen = openModule === mi;
             return (
-              <div key={mod.code} className="bg-white rounded-card border-2 border-line overflow-hidden">
+              <Card key={mod.code} pad="none" className="overflow-hidden">
                 <button
+                  type="button"
                   onClick={() => setOpenModule(isOpen ? null : mi)}
-                  className="w-full flex items-center gap-3 px-4 py-3.5 text-left min-h-[56px]"
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center gap-3 px-4 py-3 text-left min-h-[64px]"
                 >
-                  <span className="w-8 h-8 rounded-full bg-soft text-ink flex items-center justify-center text-sm font-extrabold flex-shrink-0">
+                  <span className="w-12 h-12 rounded-tile border-2 border-line bg-soft text-ink flex items-center justify-center font-display text-title shrink-0" aria-hidden="true">
                     {mod.number}
                   </span>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-extrabold text-ink text-sm leading-tight">{mod.title}</p>
+                  <span className="flex-1 min-w-0">
+                    <span className="block font-display text-title text-ink">{mod.title}</span>
                     {mod.skill && (
-                      <p className="text-xs text-ink-muted mt-0.5 leading-snug">{mod.skill}</p>
+                      <span className="block text-label text-ink-muted">{mod.skill}</span>
                     )}
-                  </div>
-                  {mod.level && (
-                    <span className="text-xs font-bold text-ink-muted bg-soft px-2 py-0.5 rounded-full border-2 border-line flex-shrink-0">
-                      {mod.level}
-                    </span>
-                  )}
-                  <span className="text-ink-muted text-sm flex-shrink-0">{isOpen ? '▾' : '▸'}</span>
+                  </span>
+                  {mod.level && <StatusPill label={mod.level} />}
+                  <OpenChevron open={isOpen} />
                 </button>
 
                 {isOpen && (
-                  <div className="px-4 pb-4 border-t-2 border-line pt-3">
+                  <div className="px-4 pb-4 border-t-2 border-line pt-3 space-y-3">
                     {mod.rule && (
-                      <p className="text-[13px] text-ink bg-soft border-2 border-line rounded-note px-3 py-2 mb-3 font-medium leading-snug">
-                        📏 {mod.rule}
-                      </p>
+                      <Note emoji="📏">{mod.rule}</Note>
                     )}
-                    <div className="space-y-1.5">
+                    <ul className="space-y-2">
                       {mod.items.map((item, ii) => (
-                        <button
-                          key={item.code}
-                          onClick={() => setActive([mi, ii])}
-                          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-control border-2 border-line bg-white hover:border-ink text-left min-h-[48px] active:scale-[0.99] transition-transform"
-                        >
-                          <span className="text-xs font-bold text-ink-muted flex-shrink-0">{ii + 1}</span>
-                          <span className="text-sm text-ink font-semibold flex-1 leading-tight">{item.title}</span>
-                          <span className="text-ink-muted text-sm flex-shrink-0">→</span>
-                        </button>
+                        <li key={item.code}>
+                          <ListRow onClick={() => setActive([mi, ii])} title={`${ii + 1}. ${item.title}`} />
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 )}
-              </div>
+              </Card>
             );
           })}
         </div>

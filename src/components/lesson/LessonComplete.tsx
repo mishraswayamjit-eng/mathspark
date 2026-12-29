@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Sparky from '@/components/Sparky';
 import Confetti from '@/components/Confetti';
+import Card from '@/components/ui/Card';
+import Button from '@/components/ui/Button';
 
 interface XPBreakdown {
   total: number;
@@ -17,7 +19,6 @@ interface LessonCompleteProps {
   total: number;
   xp: XPBreakdown | null;
   isFirstTime: boolean;
-  accentColor: string;
   onBackToLevels: () => void;
   onReview: () => void;
 }
@@ -57,10 +58,10 @@ export default function LessonComplete({
 
       {/* Message */}
       <div className="text-center">
-        <h2 className="text-heading text-ink mb-1">
-          {isPerfect ? 'Perfect Score!' : passed ? 'Great Job!' : 'Keep Practicing!'}
+        <h2 className="font-display text-heading text-ink mb-1">
+          {isPerfect ? 'Perfect score!' : passed ? 'Great job!' : 'Keep practising!'}
         </h2>
-        <p className="text-sm text-ink-muted font-semibold">
+        <p className="text-label text-ink-muted">
           {passed
             ? 'You can move on to the next level!'
             : 'Review the lessons and try again.'}
@@ -70,8 +71,8 @@ export default function LessonComplete({
       {/* Score display */}
       <div className="w-full max-w-xs">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-bold text-ink-muted">Score</span>
-          <span className="text-sm font-extrabold text-ink">
+          <span className="text-label text-ink-muted">Score</span>
+          <span className="text-label font-extrabold text-ink">
             {score}/{total} ({pct}%)
           </span>
         </div>
@@ -82,7 +83,7 @@ export default function LessonComplete({
           />
         </div>
         {pct < 75 && (
-          <p className="text-xs text-ink-muted font-semibold mt-1 text-center">
+          <p className="text-caption text-ink-muted mt-1.5 text-center">
             75% needed to pass
           </p>
         )}
@@ -90,53 +91,47 @@ export default function LessonComplete({
 
       {/* XP breakdown */}
       {xp && xp.total > 0 && (
-        <div className="bg-white border-2 border-star rounded-card px-5 py-4 w-full max-w-xs">
-          <p className="text-sm font-extrabold text-ink mb-2 text-center">
+        <Card accent="star" className="w-full max-w-xs">
+          <p className="text-body font-extrabold text-ink mb-2 text-center">
             <span aria-hidden="true">⭐ </span>+{xp.total} XP earned!
           </p>
           <div className="space-y-1">
             {xp.base > 0 && (
-              <div className="flex justify-between text-xs text-ink-muted">
+              <div className="flex justify-between text-label text-ink-muted">
                 <span>Completion</span>
-                <span className="font-bold">+{xp.base}</span>
+                <span className="font-extrabold text-ink">+{xp.base}</span>
               </div>
             )}
             {xp.scoreBonus > 0 && (
-              <div className="flex justify-between text-xs text-ink-muted">
+              <div className="flex justify-between text-label text-ink-muted">
                 <span>Score bonus</span>
-                <span className="font-bold">+{xp.scoreBonus}</span>
+                <span className="font-extrabold text-ink">+{xp.scoreBonus}</span>
               </div>
             )}
             {xp.firstTimeBonus > 0 && (
-              <div className="flex justify-between text-xs text-ink-muted">
+              <div className="flex justify-between text-label text-ink-muted">
                 <span>First time!</span>
-                <span className="font-bold">+{xp.firstTimeBonus}</span>
+                <span className="font-extrabold text-ink">+{xp.firstTimeBonus}</span>
               </div>
             )}
             {xp.perfectBonus > 0 && (
-              <div className="flex justify-between text-xs text-ink-muted">
+              <div className="flex justify-between text-label text-ink-muted">
                 <span>Perfect score!</span>
-                <span className="font-bold">+{xp.perfectBonus}</span>
+                <span className="font-extrabold text-ink">+{xp.perfectBonus}</span>
               </div>
             )}
           </div>
-        </div>
+        </Card>
       )}
 
       {/* Action buttons */}
       <div className="flex gap-3 w-full max-w-xs">
-        <button
-          onClick={onReview}
-          className="flex-1 py-3 rounded-control text-sm font-extrabold border-2 border-ink bg-white text-ink shadow-hard-sm active:scale-95 transition-transform"
-        >
-          Review Lessons
-        </button>
-        <button
-          onClick={onBackToLevels}
-          className="flex-1 ui-btn ui-btn-primary text-sm"
-        >
-          Back to Levels
-        </button>
+        <Button variant="secondary" onClick={onReview} className="flex-1">
+          Review lessons
+        </Button>
+        <Button onClick={onBackToLevels} className="flex-1">
+          Back to levels
+        </Button>
       </div>
     </div>
   );

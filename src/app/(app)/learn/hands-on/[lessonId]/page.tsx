@@ -1,7 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import HandsOnPlayer from '@/components/handsOn/HandsOnPlayer';
+import PageHeader from '@/components/ui/PageHeader';
+import EmptyState from '@/components/ui/EmptyState';
 import { getLesson } from '@/lib/handsOn/partition';
 
 export default function HandsOnLessonPage({ params }: { params: { lessonId: string } }) {
@@ -9,11 +10,15 @@ export default function HandsOnLessonPage({ params }: { params: { lessonId: stri
 
   if (!lesson) {
     return (
-      <div className="min-h-screen bg-paper pb-24 px-4 pt-10 text-center">
-        <p className="font-display text-heading text-ink">We could not find that lesson.</p>
-        <Link href="/learn/hands-on" className="inline-flex items-center justify-center min-h-[48px] px-5 mt-4 rounded-control border-2 border-ink bg-white text-ink font-extrabold">
-          All hands-on lessons
-        </Link>
+      <div className="min-h-screen bg-paper pb-24">
+        <PageHeader title="Hands-on lessons" backHref="/learn/hands-on" backLabel="Back" />
+        <div className="max-w-lg mx-auto px-4 pt-5">
+          <EmptyState
+            mood="thinking"
+            title="We could not find that lesson."
+            action={{ label: 'All hands-on lessons', href: '/learn/hands-on' }}
+          />
+        </div>
       </div>
     );
   }

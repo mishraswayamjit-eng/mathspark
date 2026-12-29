@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import Sparky from '@/components/Sparky';
+import PageHeader from '@/components/ui/PageHeader';
+import EmptyState from '@/components/ui/EmptyState';
 import LessonViewer from '@/components/lesson/LessonViewer';
 import LessonQuiz from '@/components/lesson/LessonQuiz';
 import LessonComplete from '@/components/lesson/LessonComplete';
@@ -39,7 +39,6 @@ export default function LessonSessionPage({
   const [quizTotal, setQuizTotal] = useState(0);
   const [xp, setXP] = useState<XPBreakdown | null>(null);
   const [isFirstTime, setIsFirstTime] = useState(true);
-  const [accentColor, setAccentColor] = useState('#4f46e5');
   const startTimeRef = useRef(Date.now());
 
   useEffect(() => {
@@ -57,7 +56,6 @@ export default function LessonSessionPage({
           throw new Error('Level has no lessons or quiz');
         }
         setLevel(lvl);
-        setAccentColor(lvl.color || data.color || '#4f46e5');
       })
       .catch((err) => { logError('[lessons/level] fetch level data', err); setError(true); })
       .finally(() => setLoading(false));
@@ -119,49 +117,43 @@ export default function LessonSessionPage({
   // buttons are ordinary buttons, so Tab then Space or Enter still works.
 
   if (loading) {
-    return <LessonLevelSkeleton />;
+    return <LessonLevelSkeleton backHref={`/learn/lessons/${topicSlug}`} />;
   }
 
   if (error || !level) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-4 pb-24">
-        <Sparky mood="thinking" size={64} />
-        <p className="text-sm font-bold text-ink-muted">Level not found</p>
-        <button
-          onClick={() => router.push('/learn/lessons')}
-          className="bg-action hover:bg-action-dark text-white font-extrabold px-6 py-2.5 rounded-control border-2 border-ink shadow-hard-sm text-sm active:scale-95 transition-transform"
-        >
-          Back to Lessons
-        </button>
+      <div className="min-h-screen bg-paper pb-24">
+        <PageHeader title="Concept lessons" backHref="/learn/lessons" backLabel="Back" />
+        <div className="max-w-lg mx-auto px-4 pt-5">
+          <EmptyState
+            mood="thinking"
+            title="Level not found"
+            action={{ label: 'Back to Lessons', href: '/learn/lessons' }}
+          />
+        </div>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-paper pb-24">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        <Link
-          href={`/learn/lessons/${topicSlug}`}
-          className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center"
-          aria-label="Back"
-        >
-          &larr;
-        </Link>
-        <span className="text-lg" aria-hidden="true">{level.emoji}</span>
-        <h1 className="text-white text-title truncate">{level.label}</h1>
-        {phase !== 'complete' && (
-          <span className="ml-auto text-sm font-bold text-white/70 capitalize">
-            {phase === 'lessons' ? 'Learning' : 'Quiz'}
-          </span>
-        )}
-      </div>
+      <PageHeader
+        title={<><span aria-hidden="true">{level.emoji} </span>{level.label}</>}
+        backHref={`/learn/lessons/${topicSlug}`}
+        backLabel="Back"
+        right={
+          phase !== 'complete' ? (
+            <span className="shrink-0 text-caption text-white/70">
+              {phase === 'lessons' ? 'Learning' : 'Quiz'}
+            </span>
+          ) : undefined
+        }
+      />
 
       <div className="max-w-lg mx-auto px-4 pt-5">
         {phase === 'lessons' && (
           <LessonViewer
             lessons={level.lessons}
-            accentColor={accentColor}
             onDone={handleLessonsDone}
             topicSlug={topicSlug}
             levelId={levelId}
@@ -169,11 +161,7 @@ export default function LessonSessionPage({
         )}
 
         {phase === 'quiz' && (
-          <LessonQuiz
-            questions={level.quiz}
-            accentColor={accentColor}
-            onComplete={handleQuizComplete}
-          />
+          <LessonQuiz questions={level.quiz} onComplete={handleQuizComplete} />
         )}
 
         {phase === 'complete' && (
@@ -182,7 +170,6 @@ export default function LessonSessionPage({
             total={quizTotal}
             xp={xp}
             isFirstTime={isFirstTime}
-            accentColor={accentColor}
             onBackToLevels={handleBackToLevels}
             onReview={handleReview}
           />

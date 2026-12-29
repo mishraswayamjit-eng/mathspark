@@ -56,7 +56,7 @@ function renderDiagram(illustration: SlideIllustrationT) {
     case 'emoji':
       return (
         <div className="flex items-center justify-center">
-          <span className="text-[80px] leading-none" aria-hidden="true">
+          <span className="text-7xl leading-none" aria-hidden="true">
             {(p as { emoji?: string }).emoji || '📖'}
           </span>
         </div>

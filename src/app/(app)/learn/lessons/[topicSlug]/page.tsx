@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useEffect, useState, useMemo } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import Sparky from '@/components/Sparky';
+import PageHeader from '@/components/ui/PageHeader';
+import Card from '@/components/ui/Card';
+import EmptyState from '@/components/ui/EmptyState';
+import TopicLoading from './loading';
 import LevelMap from '@/components/lesson/LevelMap';
 import type { LessonTopic } from '@/types/lesson';
 import { logError } from '@/lib/logger';
@@ -19,7 +20,6 @@ export default function TopicPage({
 }: {
   params: { topicSlug: string };
 }) {
-  const router = useRouter();
   const { topicSlug } = params;
   const [topic, setTopic] = useState<LessonTopic | null>(null);
   const [progress, setProgress] = useState<ProgressRow[]>([]);
@@ -51,70 +51,42 @@ export default function TopicPage({
   }, [progress, topicSlug]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-paper pb-24 animate-pulse">
-        <div className="bg-ink px-4 py-4">
-          <div className="h-6 bg-white/20 rounded w-32" />
-        </div>
-        <div className="max-w-lg mx-auto px-4 pt-6 space-y-4">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="bg-white rounded-card p-4 border-2 border-line h-24" />
-          ))}
-        </div>
-      </div>
-    );
+    return <TopicLoading />;
   }
 
   if (error || !topic) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-4 pb-24">
-        <Sparky mood="thinking" size={64} />
-        <p className="text-sm font-bold text-ink-muted">Topic not found</p>
-        <button
-          onClick={() => router.push('/learn/lessons')}
-          className="bg-action hover:bg-action-dark text-white font-extrabold px-6 py-2.5 rounded-control border-2 border-ink shadow-hard-sm text-sm active:scale-95 transition-transform"
-        >
-          Back to Lessons
-        </button>
+      <div className="min-h-screen bg-paper pb-24">
+        <PageHeader title="Concept lessons" backHref="/learn/lessons" backLabel="Back" />
+        <div className="max-w-lg mx-auto px-4 pt-5">
+          <EmptyState
+            mood="thinking"
+            title="Topic not found"
+            action={{ label: 'Back to Lessons', href: '/learn/lessons' }}
+          />
+        </div>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-paper pb-24">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        <Link
-          href="/learn/lessons"
-          className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center"
-          aria-label="Back"
-        >
-          &larr;
-        </Link>
-        <span className="text-xl" aria-hidden="true">{topic.emoji}</span>
-        <h1 className="text-white text-title">{topic.topic}</h1>
-      </div>
+      <PageHeader
+        title={<><span aria-hidden="true">{topic.emoji} </span>{topic.topic}</>}
+        backHref="/learn/lessons"
+        backLabel="Back"
+      />
 
-      <div className="max-w-lg mx-auto px-4 pt-5">
+      <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
         {/* Topic description */}
-        <div
-          className="bg-white rounded-card px-4 py-3 mb-5 border-2 border-line border-l-[10px]"
-          style={{ borderLeftColor: topic.color }}
-        >
-          <p className="text-sm font-semibold text-ink">
-            {topic.description}
-          </p>
-          <p className="text-sm text-ink-muted mt-1">
+        <Card>
+          <p className="text-body text-ink">{topic.description}</p>
+          <p className="text-label text-ink-muted mt-1">
             Grades {topic.gradeRange[0]}–{topic.gradeRange[1]} &middot; 5 levels
           </p>
-        </div>
+        </Card>
 
-        {/* Level map */}
-        <LevelMap
-          topicSlug={topicSlug}
-          levels={topic.levels}
-          progress={levelProgress}
-        />
+        <LevelMap topicSlug={topicSlug} levels={topic.levels} progress={levelProgress} />
       </div>
     </div>
   );

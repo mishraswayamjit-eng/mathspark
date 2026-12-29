@@ -4,11 +4,11 @@ import React, { useState, useCallback, useMemo, useRef } from 'react';
 import SlideRenderer from './SlideRenderer';
 import { toSlides } from '@/lib/lessonSlideAdapter';
 import AiExplainInline from '@/components/AiExplainInline';
+import Button from '@/components/ui/Button';
 import type { Lesson, Slide } from '@/types/lesson';
 
 interface LessonViewerProps {
   lessons: Lesson[];
-  accentColor: string;
   onDone: () => void;
   /** Identify the lesson for the AI "explain differently" feature. */
   topicSlug?: string;
@@ -19,7 +19,6 @@ interface LessonViewerProps {
 
 function SlideModeViewer({
   lessons,
-  accentColor,
   onDone,
   topicSlug,
   levelId,
@@ -110,18 +109,13 @@ function SlideModeViewer({
       {/* ── Progress section ── */}
       <div className="mb-2">
         {/* Lesson dots */}
-        <div className="flex items-center justify-center gap-1.5 mb-2">
+        <div className="flex items-center justify-center gap-1.5 mb-2" aria-hidden="true">
           {lessons.map((_, i) => (
             <div
               key={i}
               className={`h-2 rounded-full transition-all duration-300 ${
-                i === lessonIndex
-                  ? 'w-6'
-                  : 'w-2'
-              } ${i <= lessonIndex ? 'bg-action' : 'bg-line'}`}
-              style={{
-                opacity: i === lessonIndex ? 1 : i < lessonIndex ? 0.6 : 0.3,
-              }}
+                i === lessonIndex ? 'w-6 bg-action' : i < lessonIndex ? 'w-2 bg-action opacity-60' : 'w-2 bg-line'
+              }`}
             />
           ))}
         </div>
@@ -144,7 +138,7 @@ function SlideModeViewer({
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        <SlideRenderer slide={slides[slideIndex]} accentColor={accentColor} />
+        <SlideRenderer slide={slides[slideIndex]} />
       </div>
 
       {/* ── "I'm confused" AI re-explanation (Feature 3) ── */}
@@ -163,19 +157,13 @@ function SlideModeViewer({
       {/* ── Navigation ── */}
       <div className="flex gap-3 mt-4 pb-2">
         {(slideIndex > 0 || lessonIndex > 0) && (
-          <button
-            onClick={prevSlide}
-            className="flex-1 py-3 rounded-control text-sm font-extrabold border-2 border-ink bg-white text-ink shadow-hard-sm active:scale-95 transition-transform"
-          >
+          <Button variant="secondary" onClick={prevSlide} className="flex-1">
             Back
-          </button>
+          </Button>
         )}
-        <button
-          onClick={nextSlide}
-          className="flex-1 ui-btn ui-btn-primary text-sm"
-        >
+        <Button onClick={nextSlide} className="flex-1">
           {buttonLabel}
-        </button>
+        </Button>
       </div>
     </div>
   );
