@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject, type TouchEvent } from 'react';
 import KatexRenderer from './KatexRenderer';
 import Button from '@/components/ui/Button';
 import IconButton from '@/components/ui/IconButton';
+import Icon from '@/components/ui/Icon';
 import type { Question, AnswerKey, StepItem } from '@/types';
 import { useReadAloud, narrationAudioSrc } from '@/hooks/useReadAloud';
 import { walkthroughStepSpeech } from '@/lib/speech/mathToSpeech';
@@ -41,54 +42,160 @@ function SimpleView({
   const misconText  = misconKey ? question[misconKey] as string : '';
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col justify-end">
-      <div className="absolute inset-0 bg-ink/60" onClick={onClose} aria-hidden="true" />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Solution"
-        className="relative bg-card rounded-t-card border-2 border-b-0 border-ink max-w-lg mx-auto w-full px-4 pt-4 pb-8"
-        style={{ animation: 'walkthrough-slide-up 0.4s ease-out' }}
-      >
+    <WalkthroughSheet label="Solution" onClose={onClose}>
+      <div className="px-4 pt-4 pb-8 tab:px-6 tab:pb-6">
         {/* Header */}
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between gap-3 mb-4">
           <h2 className="font-display text-title text-ink">Solution</h2>
-          <IconButton label="Close" onClick={onClose}>✕</IconButton>
+          <IconButton label="Close" icon="close" onClick={onClose} />
         </div>
 
         {/* Question (dimmed) */}
         <p className="text-label text-ink-muted font-semibold mb-4 leading-snug">{question.questionText}</p>
 
         {/* Correct answer */}
-        <div
-          className="bg-success-soft border-2 border-success rounded-card px-4 py-3 mb-3"
-          style={{ animation: 'answer-celebrate 0.6s ease-out' }}
-        >
-          <p className="text-caption text-ink mb-1"><span aria-hidden="true">✅</span> Correct answer</p>
-          <p className="text-body font-extrabold text-ink">{question.correctAnswer}: {correctText}</p>
-        </div>
+        <AnswerBox label="Correct answer" answer={`${question.correctAnswer}: ${correctText}`} celebrate="answer-celebrate 0.6s ease-out">
+          {wasWrong && studentAnswer ? (
+            <ChoiceNote chose={`${studentAnswer}: ${optionText(question, studentAnswer)}`} misconception={misconText} />
+          ) : null}
+        </AnswerBox>
 
-        {/* Wrong: student's answer + misconception */}
-        {wasWrong && studentAnswer && (
-          <div className="bg-retry-soft border-2 border-retry rounded-card px-4 py-3 mb-3">
-            <p className="text-caption font-bold text-retry mb-1">You chose {studentAnswer}: {optionText(question, studentAnswer)}</p>
-            {misconText && <p className="text-caption font-semibold text-ink"><span aria-hidden="true">💡</span> {misconText}</p>}
-          </div>
-        )}
-
-        <div className="space-y-3 mt-3">
+        <div className="space-y-3 mt-4">
           {onSimilar && (
-            <Button full onClick={() => { onClose(); onSimilar(); }}>
-              <span aria-hidden="true">🔄</span> Practise this concept again
+            <Button full icon="replay" onClick={() => { onClose(); onSimilar(); }}>
+              Practise this concept again
             </Button>
           )}
-          <Button full variant={onSimilar ? 'secondary' : 'primary'} onClick={onClose}>
-            Got it! <span aria-hidden="true">✓</span>
+          <Button full icon="check" variant={onSimilar ? 'secondary' : 'primary'} onClick={onClose}>
+            Got it!
           </Button>
+        </div>
+      </div>
+    </WalkthroughSheet>
+  );
+}
+
+// ── Shared pieces ─────────────────────────────────────────────────────────────
+
+/** The answer, in a green box with an ink outline (and what the child chose, under it). */
+function AnswerBox({
+  label, answer, celebrate, children,
+}: { label: string; answer: string; celebrate: string; children?: ReactNode }) {
+  return (
+    <div
+      className="bg-success-soft border-2 border-ink shadow-hard-sm rounded-card px-4 py-3"
+      style={{ animation: celebrate }}
+    >
+      <p className="text-caption font-extrabold text-ink mb-1 flex items-center gap-1.5">
+        <Icon name="check" size={20} tone="success" /> {label}
+      </p>
+      <p className="text-body font-extrabold text-ink [overflow-wrap:anywhere]">{answer}</p>
+      {children}
+    </div>
+  );
+}
+
+/** What the child chose and the common mistake behind it. */
+function ChoiceNote({ chose, misconception }: { chose: string; misconception: string }) {
+  return (
+    <div className="mt-3 pt-3 border-t-2 border-ink/15">
+      <p className="text-caption text-retry font-bold [overflow-wrap:anywhere]">You chose {chose}</p>
+      {misconception && (
+        <p className="text-label font-semibold text-ink mt-1 flex items-start gap-1.5 [overflow-wrap:anywhere]">
+          <span className="shrink-0 mt-0.5"><Icon name="lightbulb" size={20} tone="hint" /></span>
+          <span className="min-w-0">{misconception}</span>
+        </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The walkthrough's sheet (Notebook look). Phone: from the bottom. From a
+ * tablet: a card in the middle of the content area, beside the rail. Focus is
+ * kept inside it; Escape closes it; focus goes back to the opener.
+ */
+function WalkthroughSheet({
+  label, onClose, children, onTouchStart, onTouchEnd,
+}: {
+  label: string;
+  onClose: () => void;
+  children: ReactNode;
+  onTouchStart?: (e: TouchEvent) => void;
+  onTouchEnd?: (e: TouchEvent) => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useDialogFocus(ref, onClose);
+  return (
+    <div className="fixed inset-0 z-[100]">
+      <div className="absolute inset-0 bg-ink/60" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-y-0 right-0 left-[var(--shell-left,0px)] flex items-end tab:items-center tab:justify-center tab:p-6 pointer-events-none">
+        <div
+          ref={ref}
+          tabIndex={-1}
+          role="dialog"
+          aria-modal="true"
+          aria-label={label}
+          className="pointer-events-auto relative flex flex-col w-full max-h-[92dvh] overflow-hidden bg-card rounded-t-card border-2 border-b-0 border-ink focus:outline-none tab:max-w-[640px] tab:max-h-[88dvh] tab:rounded-card tab:border-b-2 tab:shadow-hard-lg"
+          style={{ animation: 'walkthrough-slide-up 0.4s ease-out' }}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+        >
+          {children}
         </div>
       </div>
     </div>
   );
+}
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Focus into the sheet, Tab and Shift+Tab stay inside, Escape closes, focus returns to the opener. */
+function useDialogFocus(ref: RefObject<HTMLElement>, onClose: () => void) {
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focusables = () =>
+      Array.from(node.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.getClientRects().length > 0);
+
+    (focusables()[0] ?? node).focus();
+
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !node) return;
+      const list = focusables();
+      if (list.length === 0) {
+        e.preventDefault();
+        node.focus();
+        return;
+      }
+      const first = list[0];
+      const last = list[list.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !node.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !node.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      if (opener && document.contains(opener)) opener.focus();
+    };
+  }, [ref]);
 }
 
 // ── Step slide ────────────────────────────────────────────────────────────────
@@ -111,23 +218,24 @@ function StepSlide({
 
   return (
     <div
-      className="px-4"
+      className="px-4 tab:px-6"
       style={{ animation: 'step-crossfade 0.4s ease-out' }}
     >
       {/* Step 1: show dimmed question text */}
       {isFirst && (
-        <p className="text-label text-ink-muted font-semibold mb-3 leading-snug">
-          <span aria-hidden="true">📋</span> {question.questionText}
+        <p className="text-label text-ink-muted font-semibold mb-3 leading-snug flex items-start gap-1.5">
+          <span className="shrink-0 mt-0.5"><Icon name="book" size={20} /></span>
+          <span className="min-w-0">{question.questionText}</span>
         </p>
       )}
 
       {/* Step label */}
-      <p className="text-caption text-ink-muted mb-2">
+      <p className="text-caption font-bold text-ink-muted mb-2">
         Step {stepIndex + 1} of {totalSteps}
       </p>
 
       {/* Step text — word-by-word stagger */}
-      <div className="text-question text-ink leading-relaxed mb-3 min-h-[56px]">
+      <div className="text-question tab:text-title text-ink font-semibold leading-relaxed mb-3 min-h-[56px]">
         {tokens.map((word, i) => (
           <span
             key={i}
@@ -146,7 +254,7 @@ function StepSlide({
       {/* LaTeX block — appears after text tokens */}
       {step.latex ? (
         <div
-          className="p-3 bg-success-soft border-l-[6px] border-success rounded-r-note overflow-x-auto"
+          className="p-3 bg-success-soft border-2 border-ink rounded-control overflow-x-auto"
           style={{
             opacity: 0,
             animation: 'token-build 0.35s ease forwards',
@@ -159,23 +267,12 @@ function StepSlide({
 
       {/* Final step: answer celebration */}
       {isLast && (
-        <div
-          className="mt-4 bg-success-soft border-2 border-success rounded-card px-4 py-3"
-          style={{ animation: 'answer-celebrate 0.6s ease-out 0.3s both' }}
-        >
-          <p className="text-caption text-ink mb-1"><span aria-hidden="true">✅</span> The answer is</p>
-          <p className="text-body font-extrabold text-ink">{question.correctAnswer}: {correctText}</p>
-
-          {wasWrong && studentAnswer && (
-            <div className="mt-2 pt-2 border-t-2 border-success/30">
-              <p className="text-caption text-retry font-bold">
-                You chose {studentAnswer}: {optionText(question, studentAnswer)}
-              </p>
-              {misconText && (
-                <p className="text-caption font-semibold text-ink mt-1"><span aria-hidden="true">💡</span> {misconText}</p>
-              )}
-            </div>
-          )}
+        <div className="mt-4">
+          <AnswerBox label="The answer is" answer={`${question.correctAnswer}: ${correctText}`} celebrate="answer-celebrate 0.6s ease-out 0.3s both">
+            {wasWrong && studentAnswer ? (
+              <ChoiceNote chose={`${studentAnswer}: ${optionText(question, studentAnswer)}`} misconception={misconText} />
+            ) : null}
+          </AnswerBox>
         </div>
       )}
     </div>
@@ -308,11 +405,11 @@ function WalkthroughPlayer({
   }
 
   // ── Touch swipe ─────────────────────────────────────────────────────────────
-  function handleTouchStart(e: React.TouchEvent) {
+  function handleTouchStart(e: TouchEvent) {
     touchStartX.current = e.touches[0].clientX;
   }
 
-  function handleTouchEnd(e: React.TouchEvent) {
+  function handleTouchEnd(e: TouchEvent) {
     if (touchStartX.current === null) return;
     const dx = e.changedTouches[0].clientX - touchStartX.current;
     touchStartX.current = null;
@@ -323,92 +420,80 @@ function WalkthroughPlayer({
   const pct = Math.round(((stepIndex + 1) / totalSteps) * 100);
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col justify-end">
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-ink/60" onClick={onClose} aria-hidden="true" />
-
-      {/* Card */}
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Watch solution"
-        className="relative bg-card rounded-t-card border-2 border-b-0 border-ink max-w-lg mx-auto w-full overflow-hidden"
-        style={{ animation: 'walkthrough-slide-up 0.4s ease-out', maxHeight: '92vh' }}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
-        {/* ── Header ── */}
-        <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
-          <div className="min-w-0">
-            <p className="text-caption font-extrabold text-ink-muted"><span aria-hidden="true">🎬</span> Watch Solution</p>
-            <p className="text-label font-bold text-ink mt-0.5 truncate">{question.subTopic}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            {supported && (
-              <IconButton
-                label={narrate ? 'Turn narration off' : 'Turn narration on'}
-                pressed={narrate}
-                onClick={toggleNarration}
-              >
-                {narrate ? '🔊' : '🔇'}
-              </IconButton>
-            )}
-            <IconButton label="Close walkthrough" onClick={onClose}>✕</IconButton>
-          </div>
+    <WalkthroughSheet label="Watch solution" onClose={onClose} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+      {/* ── Header ── */}
+      <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-2 tab:px-6 shrink-0">
+        <div className="min-w-0">
+          <p className="text-caption font-extrabold text-ink-muted flex items-center gap-1.5">
+            <Icon name="play" size={18} tone="action" /> Watch Solution
+          </p>
+          <p className="text-label font-bold text-ink mt-0.5 truncate">{question.subTopic}</p>
         </div>
-
-        {/* ── Progress bar ── */}
-        <div className="mx-4 mb-4 h-3 ui-meter" role="img" aria-label={`Step ${stepIndex + 1} of ${totalSteps}`}>
-          <div
-            className="h-full bg-action rounded-full transition-[width] duration-500 ease-out"
-            style={{ width: `${pct}%` }}
-          />
-        </div>
-
-        {/* ── Step content (scrollable) ── */}
-        <div className="overflow-y-auto" style={{ maxHeight: 'calc(92vh - 200px)' }}>
-          <div key={stepKey} className="pb-4">
-            <StepSlide
-              step={steps[stepIndex]}
-              stepIndex={stepIndex}
-              totalSteps={totalSteps}
-              question={question}
-              isFirst={isFirst}
-              isLast={isLast}
-              studentAnswer={studentAnswer}
+        <div className="flex items-center gap-2">
+          {supported && (
+            <IconButton
+              label={narrate ? 'Turn narration off' : 'Turn narration on'}
+              icon={narrate ? 'sound-on' : 'sound-off'}
+              pressed={narrate}
+              onClick={toggleNarration}
             />
-          </div>
-        </div>
-
-        {/* ── Controls ── */}
-        <div className="border-t-2 border-line px-4 pt-3 pb-4 bg-card space-y-3">
-          {/* "Practice Again" — prominent on last step if onSimilar provided */}
-          {isLast && onSimilar && (
-            <Button full onClick={() => { onClose(); onSimilar(); }}>
-              <span aria-hidden="true">🔄</span> Practise this concept again
-            </Button>
           )}
-
-          {/* Nav row */}
-          <div className="flex items-center gap-3">
-            <Button variant="secondary" onClick={goPrev} disabled={isFirst}>
-              <span aria-hidden="true">◀</span> Back
-            </Button>
-            <Button variant="secondary" onClick={() => setIsPaused((p) => !p)}>
-              {isPaused ? <><span aria-hidden="true">▶</span> Play</> : <><span aria-hidden="true">⏸</span> Pause</>}
-            </Button>
-            {isLast ? (
-              <Button className="flex-1" variant={onSimilar ? 'secondary' : 'primary'} onClick={onClose}>
-                Got it! <span aria-hidden="true">✓</span>
-              </Button>
-            ) : (
-              <Button className="flex-1" onClick={goNext}>
-                Next <span aria-hidden="true">▶</span>
-              </Button>
-            )}
-          </div>
+          <IconButton label="Close walkthrough" icon="close" onClick={onClose} />
         </div>
       </div>
-    </div>
+
+      {/* ── Progress bar ── */}
+      <div className="mx-4 mb-4 h-3 ui-meter shrink-0 tab:mx-6" role="img" aria-label={`Step ${stepIndex + 1} of ${totalSteps}`}>
+        <div
+          className="h-full bg-action rounded-full transition-[width] duration-500 ease-out"
+          style={{ width: `${pct}%` }}
+        />
+      </div>
+
+      {/* ── Step content (scrollable) ── */}
+      <div className="flex-1 min-h-0 overflow-y-auto">
+        <div key={stepKey} className="pb-4">
+          <StepSlide
+            step={steps[stepIndex]}
+            stepIndex={stepIndex}
+            totalSteps={totalSteps}
+            question={question}
+            isFirst={isFirst}
+            isLast={isLast}
+            studentAnswer={studentAnswer}
+          />
+        </div>
+      </div>
+
+      {/* ── Controls ── */}
+      <div className="border-t-2 border-ink px-4 pt-3 pb-4 bg-card space-y-3 shrink-0 tab:px-6">
+        {/* "Practice Again" — prominent on last step if onSimilar provided */}
+        {isLast && onSimilar && (
+          <Button full icon="replay" onClick={() => { onClose(); onSimilar(); }}>
+            Practise this concept again
+          </Button>
+        )}
+
+        {/* Nav row */}
+        <div className="flex items-center gap-2 min-[360px]:gap-3">
+          {/* Below 380px Back and Pause show only their icons (the words stay for screen readers). */}
+          <Button variant="secondary" icon="prev-step" className="max-[379px]:!px-3" onClick={goPrev} disabled={isFirst}>
+            <span className="max-[379px]:sr-only">Back</span>
+          </Button>
+          <Button variant="secondary" icon={isPaused ? 'play' : 'pause'} className="max-[379px]:!px-3" onClick={() => setIsPaused((p) => !p)}>
+            <span className="max-[379px]:sr-only">{isPaused ? 'Play' : 'Pause'}</span>
+          </Button>
+          {isLast ? (
+            <Button className="flex-1" icon="check" variant={onSimilar ? 'secondary' : 'primary'} onClick={onClose}>
+              Got it!
+            </Button>
+          ) : (
+            <Button className="flex-1" iconEnd="next-step" onClick={goNext}>
+              Next
+            </Button>
+          )}
+        </div>
+      </div>
+    </WalkthroughSheet>
   );
 }

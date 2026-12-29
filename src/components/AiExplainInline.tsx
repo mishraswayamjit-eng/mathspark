@@ -77,36 +77,58 @@ export default function AiExplainInline({
 
   if (state === 'idle') {
     return (
-      <Button variant="secondary" full onClick={() => void run()} className={className}>
-        <span aria-hidden="true">💬</span> {buttonLabel}
+      <Button variant="secondary" full icon="chat" onClick={() => void run()} className={className}>
+        {buttonLabel}
       </Button>
     );
   }
 
+  return <AiExplainBody state={state} text={text} heading={heading} onRetry={() => void run()} className={className} />;
+}
+
+/**
+ * The explanation once it has started (Notebook look: Sparky beside a note).
+ * Exported so the developer story can draw each state without a request.
+ */
+export function AiExplainBody({
+  state,
+  text,
+  heading,
+  onRetry,
+  className = '',
+}: {
+  state: 'loading' | 'done' | 'error';
+  text: string;
+  heading?: string;
+  onRetry: () => void;
+  className?: string;
+}) {
   return (
-    <div className={`bg-soft border-2 border-line rounded-card px-4 py-3 ${className}`}>
-      <div className="flex items-center gap-2 mb-1.5">
-        <Sparky mood={state === 'loading' ? 'thinking' : 'encouraging'} size={28} />
-        <p className="text-caption font-extrabold text-ink">
+    <div className={`flex items-start gap-2 ${className}`}>
+      <div className="shrink-0 pt-1">
+        <Sparky mood={state === 'loading' ? 'thinking' : 'kind'} size={40} />
+      </div>
+      <div className="note flex-1 min-w-0 !pt-3">
+        <p className="text-caption font-extrabold mb-1">
           {heading ?? 'Sparky explains'}
         </p>
-      </div>
 
-      {state === 'error' ? (
-        <>
-          <p className="text-label text-ink font-semibold">
-            I&apos;m having a little trouble right now! <span aria-hidden="true">🤔</span> Please try again in a moment.
+        {state === 'error' ? (
+          <>
+            <p className="text-body text-ink font-semibold">
+              I&apos;m having a little trouble right now! Please try again in a moment.
+            </p>
+            <Button variant="secondary" full icon="replay" onClick={onRetry} className="mt-3">
+              Try again
+            </Button>
+          </>
+        ) : (
+          <p className="text-body text-ink font-semibold leading-snug whitespace-pre-wrap [overflow-wrap:anywhere]" aria-live="polite">
+            {text}
+            {state === 'loading' && <span className="inline-block w-1 h-4 bg-action motion-safe:animate-pulse ml-0.5 rounded align-middle" aria-hidden="true" />}
           </p>
-          <Button variant="secondary" full onClick={() => void run()} className="mt-3">
-            <span aria-hidden="true">↺</span> Try again
-          </Button>
-        </>
-      ) : (
-        <p className="text-label text-ink font-semibold leading-snug whitespace-pre-wrap" aria-live="polite">
-          {text}
-          {state === 'loading' && <span className="animate-pulse">▍</span>}
-        </p>
-      )}
+        )}
+      </div>
     </div>
   );
 }

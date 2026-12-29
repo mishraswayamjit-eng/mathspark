@@ -4,12 +4,12 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFlashcardDeck } from '@/hooks/useFlashcardDeck';
 import dynamic from 'next/dynamic';
-import ProgressDots from './ProgressDots';
-import Confetti from '@/components/Confetti';
-import Sparky from '@/components/Sparky';
+import {
+  GameScreen, GameTopBar, GameLoading, CountChip, Meter, SessionEnd, StatTile,
+  XpEarned, BigNumber, GameOption, KeysHint,
+} from './GameParts';
 import Button from '@/components/ui/Button';
 import { cardClass } from '@/components/ui/Card';
-import LoadingState from '@/components/ui/LoadingState';
 import { useSounds } from '@/hooks/useSounds';
 import {
   generateQuizQuestions,
@@ -60,60 +60,41 @@ function SpeedComplete({
   const speed = (correctCount / 60).toFixed(1); // cards per second
 
   return (
-    <div className="fixed inset-0 z-50 bg-paper flex flex-col items-center justify-center px-6 animate-fade-in">
-      {correctCount >= 15 && <Confetti />}
-
-      <div className={correctCount >= 15 ? 'animate-sparky-dance' : 'animate-sparky-bounce'}>
-        <Sparky mood={correctCount >= 15 ? 'celebrating' : correctCount >= 8 ? 'happy' : 'encouraging'} size={80} />
-      </div>
-
-      <h1 className="text-display text-ink mt-3 mb-1">
-        {correctCount >= 20 ? 'Lightning fast!' : correctCount >= 12 ? 'Speed demon!' : correctCount >= 6 ? 'Quick thinker!' : 'Good effort!'}
-      </h1>
-
-      {/* Big number + XP */}
-      <p className="font-display text-display text-ink bg-star border-2 border-ink rounded-control px-5 py-1 tabular-nums mb-1">{correctCount}</p>
-      <p className="text-caption font-bold text-ink-muted mb-1">correct in 60s</p>
-      {sessionXP && sessionXP.total > 0 && (
-        <div className="flex items-center gap-1.5 mb-5">
-          <span className="text-label font-black text-ink bg-star border-2 border-ink rounded-full px-3 py-0.5">+{sessionXP.total} XP</span>
-          {sessionXP.streakBonus > 0 && (
-            <span className="text-caption font-bold text-ink-muted">({sessionXP.streakMultiplier}x streak)</span>
+    <SessionEnd
+      mood={correctCount >= 15 ? 'cheering' : correctCount >= 8 ? 'hello' : 'kind'}
+      dance={correctCount >= 15}
+      confetti={correctCount >= 15}
+      title={correctCount >= 20 ? 'Lightning fast!' : correctCount >= 12 ? 'Speed demon!' : correctCount >= 6 ? 'Quick thinker!' : 'Good effort!'}
+      big={
+        <div className="grid gap-2 justify-items-center">
+          <BigNumber value={correctCount} label="correct in 60s" />
+          {sessionXP && sessionXP.total > 0 ? (
+            <XpEarned
+              xp={sessionXP.total}
+              note={sessionXP.streakBonus > 0 ? `(${sessionXP.streakMultiplier}x streak)` : undefined}
+            />
+          ) : null}
+        </div>
+      }
+      stats={
+        <div className="grid grid-cols-2 lap:grid-cols-4 gap-2.5">
+          <StatTile icon="cards" value={answered} label="Answered" />
+          <StatTile icon="target" value={`${pct}%`} label="Accuracy" tone="text-success" />
+          <StatTile icon="streak" value={maxStreak} label="Streak" />
+          <StatTile icon="speed-dial" value={speed} label="/sec" />
+        </div>
+      }
+      actions={
+        <>
+          <Button full icon="replay" onClick={onPlayAgain}>Go again</Button>
+          {suggestions && suggestions.length > 0 ? (
+            <WhatsNextSheet suggestions={suggestions} />
+          ) : (
+            <Button variant="secondary" full onClick={onDone}>Done</Button>
           )}
-        </div>
-      )}
-      {(!sessionXP || sessionXP.total <= 0) && <div className="mb-5" />}
-
-      {/* Stats grid */}
-      <div className="grid grid-cols-4 gap-2 w-full max-w-sm mb-6">
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-title text-ink tabular-nums">{answered}</p>
-          <p className="text-caption font-bold text-ink-muted">Answered</p>
-        </div>
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-title text-success tabular-nums">{pct}%</p>
-          <p className="text-caption font-bold text-ink-muted">Accuracy</p>
-        </div>
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-title text-ink tabular-nums">🔥{maxStreak}</p>
-          <p className="text-caption font-bold text-ink-muted">Streak</p>
-        </div>
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-title text-ink tabular-nums">{speed}</p>
-          <p className="text-caption font-bold text-ink-muted">/sec</p>
-        </div>
-      </div>
-
-      {/* Buttons */}
-      <div className="w-full max-w-sm space-y-3">
-        <Button full onClick={onPlayAgain}>Go again 🔥</Button>
-        {suggestions && suggestions.length > 0 ? (
-          <WhatsNextSheet suggestions={suggestions} />
-        ) : (
-          <Button variant="secondary" full onClick={onDone}>Done</Button>
-        )}
-      </div>
-    </div>
+        </>
+      }
+    />
   );
 }
 
@@ -327,28 +308,24 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
   // ── Render: Loading ────────────────────────────────────────────────────────
 
   if (phase === 'loading') {
-    return (
-      <div className="min-h-screen bg-paper">
-        <div className="max-w-lg mx-auto px-4 pt-6">
-          <LoadingState label="Getting your speed round ready" />
-        </div>
-      </div>
-    );
+    return <GameLoading title="Speed Round" label="Getting your speed round ready" />;
   }
 
   // ── Render: Countdown ──────────────────────────────────────────────────────
 
   if (phase === 'countdown') {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center">
-        <p className="font-display text-title text-ink-muted mb-4">Get ready!</p>
-        <div className="animate-combo-bounce" key={countdownNum}>
-          <span className="text-8xl font-black text-ink tabular-nums">
-            {countdownNum > 0 ? countdownNum : 'Go!'}
-          </span>
+      <GameScreen className="flex flex-col">
+        <div className="min-h-[80vh] flex flex-col items-center justify-center text-center">
+          <p className="font-display text-heading text-ink-muted mb-4">Get ready!</p>
+          <div className="animate-combo-bounce" key={countdownNum}>
+            <span className="grid place-items-center w-40 h-40 rounded-full bg-card border-2 border-ink shadow-hard-lg font-display text-board-lg text-ink tabular-nums">
+              {countdownNum > 0 ? countdownNum : 'Go!'}
+            </span>
+          </div>
+          <p className="text-body font-bold text-ink-muted mt-6">60 seconds · answer as many as you can!</p>
         </div>
-        <p className="text-label text-ink-muted mt-6">60 seconds · answer as many as you can!</p>
-      </div>
+      </GameScreen>
     );
   }
 
@@ -389,8 +366,6 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
   if (!q) return null;
 
   const pct = timeRemaining / ROUND_DURATION_MS;
-  // Indigo while there is time; star yellow for the last fifth.
-  const barClass = pct > 0.2 ? 'bg-action' : 'bg-star';
   const seconds = Math.ceil(timeRemaining / 1000);
 
   // Screen flash overlay
@@ -401,90 +376,61 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
     : '';
 
   return (
-    <div className={`min-h-screen bg-paper flex flex-col transition-colors duration-150 ${flashOverlay}`}>
-      {/* ── Top bar ──────────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-2">
-        <div className="flex items-center justify-between max-w-md mx-auto mb-1.5">
-          <button
-            onClick={() => {
-              if (timerRef.current) clearInterval(timerRef.current);
-              setPhase('complete');
-            }}
-            aria-label="Close" className="w-12 h-12 -ml-3 -my-1 rounded-tile flex items-center justify-center text-white text-title active:scale-95 transition-transform"
-          >
-            <span aria-hidden="true">✕</span>
-          </button>
-
-          <div className="flex items-center gap-3">
-            {/* Timer number */}
-            <span className={`text-title tabular-nums ${seconds <= 10 ? 'text-star animate-timer-urgent' : 'text-white'}`}>
+    <GameScreen className={`transition-colors duration-150 ${flashOverlay}`}>
+      <GameTopBar
+        title="Speed Round"
+        icon="speed-dial"
+        sub="60 seconds"
+        onClose={() => {
+          if (timerRef.current) clearInterval(timerRef.current);
+          setPhase('complete');
+        }}
+        closeLabel="Close"
+        progress={<Meter pct={pct} low={pct <= 0.2} label={`${seconds} seconds left`} />}
+        right={
+          <>
+            <CountChip icon="clock" tone={seconds <= 10 ? 'urgent' : 'plain'} className={seconds <= 10 ? 'animate-timer-urgent' : ''}>
               {seconds}s
-            </span>
-
-            {/* Score */}
-            <span className="text-label font-bold text-star tabular-nums">
-              ✓ {correctCount}
-            </span>
-
-            {/* Streak */}
+            </CountChip>
+            <CountChip icon="check">{correctCount}</CountChip>
             {streak >= 3 && (
-              <span className="text-label font-black text-star animate-pulse tabular-nums">
-                🔥{streak}
-              </span>
+              <CountChip icon="streak" className="hidden min-[420px]:inline-flex">{streak}</CountChip>
             )}
-          </div>
+            <CountChip className="hidden tab:inline-flex">#{answered + 1}</CountChip>
+          </>
+        }
+      />
 
-          <span className="text-caption font-bold text-white/70 tabular-nums">
-            #{answered + 1}
-          </span>
-        </div>
-
-        {/* Timer bar */}
-        <div className="ui-meter max-w-md mx-auto h-3">
-          <div
-            className={`h-full rounded-full transition-[width] duration-100 ${barClass}`}
-            style={{ width: `${pct * 100}%` }}
-          />
-        </div>
-      </div>
-
-      {/* ── Question area ────────────────────────────────────────────────────── */}
-      <div className="flex-1 flex flex-col items-center px-4 py-3 max-w-md mx-auto w-full">
+      <div className="mx-auto w-full max-w-[880px] grid gap-4 tab:gap-5">
         {/* Question text */}
-        <div className={cardClass({ pop: true, className: 'w-full mb-4 text-center animate-flashcard-slide-up' })} key={currentIndex}>
-          <p className="text-ink text-question leading-relaxed">
+        <div className={cardClass({ pop: true, pad: 'lg', className: 'w-full text-center animate-flashcard-slide-up' })} key={currentIndex}>
+          <p className="text-ink font-display text-heading tab:text-stage leading-snug [overflow-wrap:anywhere]">
             {q.cardFront}
           </p>
           {q.cardFormula && (
-            <div className="mt-2">
+            <div className="mt-2 max-w-full overflow-x-auto">
               <KatexRenderer latex={q.cardFormula} displayMode className="text-ink" />
             </div>
           )}
         </div>
 
         {/* ── Options ─────────────────────────────────────────────────────────── */}
-        <div className="w-full grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2.5 tab:gap-3">
           {q.options.map((opt) => (
-            <button
+            <GameOption
               key={opt.id}
-              onClick={() => handleAnswer(opt.id)}
-              className="min-h-[56px] flex items-center gap-2 rounded-control px-3 py-3 border-2 border-line bg-card hover:border-ink active:scale-[0.95] transition-[transform,background-color,border-color]"
-            >
-              <span className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-caption font-black bg-soft text-ink">
-                {opt.id}
-              </span>
-              <span className="text-label font-bold text-ink text-left flex-1 leading-tight">
-                {opt.text}
-              </span>
-            </button>
+              id={opt.id}
+              text={opt.text}
+              state="open"
+              compact
+              disabled={false}
+              onPick={() => handleAnswer(opt.id)}
+            />
           ))}
         </div>
 
-        {/* Keyboard hint */}
-        <p className="mt-3 text-caption text-ink-muted hidden sm:block">
-          Press A, B, C or D · speed is everything!
-        </p>
+        <KeysHint>Press A, B, C or D · speed is everything!</KeysHint>
       </div>
-    </div>
+    </GameScreen>
   );
 }

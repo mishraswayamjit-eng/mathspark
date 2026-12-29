@@ -1,11 +1,12 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { track } from '@vercel/analytics';
 import { ShareCard } from './ShareCard';
 import type { ShareCardData } from './ShareCard';
 import IconButton from '@/components/ui/IconButton';
 import ListRow from '@/components/ui/ListRow';
+import Icon, { type IconName } from '@/components/ui/Icon';
 
 // ── WhatsApp message templates ────────────────────────────────────────────────
 
@@ -123,7 +124,7 @@ export default function ShareSheet({
       // the message; the grown-up chooses who to send it to there.
       if (blob) saveBlob(blob, 'mathspark-achievement.png');
       window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
-      showToast('Image saved! Choose a contact in WhatsApp and attach it 📎');
+      showToast('Image saved! Choose a contact in WhatsApp and attach it.');
       track('share_completed', { cardType: card.type, method: 'whatsapp_fallback' });
 
     } catch (err) {
@@ -139,7 +140,7 @@ export default function ShareSheet({
   // ── Email ──────────────────────────────────────────────────────────────────
   async function handleEmail() {
     if (!parentEmail) {
-      showToast("Add a parent email in Profile settings first! ⚙️");
+      showToast("Add a parent email in Profile settings first!");
       return;
     }
     setSharing('email');
@@ -153,14 +154,14 @@ export default function ShareSheet({
       });
       const json = await res.json() as { success?: boolean; sentTo?: string; error?: string };
       if (res.ok && json.success) {
-        showToast(`Sent to ${json.sentTo}! ✉️`);
+        showToast(`Sent to ${json.sentTo}!`);
         track('share_email_sent', { cardType: card.type });
         setTimeout(onClose, 2500);
       } else {
         showToast(json.error ?? 'Could not send. Try again.');
       }
     } catch {
-      showToast('Network error. Try again.');
+      showToast('Could not connect. Try again.');
     } finally {
       setSharing(null);
     }
@@ -174,7 +175,7 @@ export default function ShareSheet({
     const blob = await captureImage();
     if (blob) {
       saveBlob(blob, 'mathspark-achievement.png');
-      showToast('Saved! Share it anywhere you like 📸');
+      showToast('Saved! Share it anywhere you like.');
       track('share_completed', { cardType: card.type, method: 'gallery' });
     } else {
       showToast('Could not generate image. Please try again.');
@@ -182,76 +183,85 @@ export default function ShareSheet({
     setSharing(null);
   }
 
-  return (
-    <div className="fixed inset-0 z-[90] flex flex-col justify-end">
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-ink/70" onClick={onClose} aria-hidden="true" />
+  const sheetRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(sheetRef, onClose);
 
-      {/* Toast */}
+  // Phone: a sheet from the bottom. From a tablet: a card in the middle of the
+  // content area (beside the rail, offset by --shell-left).
+  return (
+    <div className="fixed inset-0 z-[90]">
+      {/* Backdrop */}
+      <div className="absolute inset-0 bg-ink/60" onClick={onClose} aria-hidden="true" />
+
+      {/* Toast: centred over the content area, not over the rail */}
       {toast && (
-        <div role="status" className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] bg-ink text-white border-2 border-white px-5 py-3 rounded-full text-label font-bold animate-pop-in pointer-events-none max-w-xs text-center">
+        <div role="status" className="fixed top-6 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-[100] bg-ink text-card border-2 border-card px-5 py-3 rounded-full text-label font-bold animate-pop-in pointer-events-none w-max max-w-[min(20rem,calc(100vw_-_2rem))] text-center">
           {toast}
         </div>
       )}
 
-      {/* Sheet */}
-      <div role="dialog" aria-modal="true" aria-label="Share with parents" className="relative bg-card rounded-t-card border-t-2 border-x-2 border-ink max-w-lg mx-auto w-full animate-slide-up">
-
-        {/* Header */}
-        <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
-          <div className="min-w-0">
-            <h2 className="font-display text-title text-ink">Share with Parents <span aria-hidden="true">📤</span></h2>
-            <p className="text-caption text-ink-muted">Choose how to share this achievement</p>
+      <div className="absolute inset-y-0 right-0 left-[var(--shell-left,0px)] flex items-end tab:items-center tab:justify-center tab:p-6 pointer-events-none">
+        {/* Sheet */}
+        <div
+          ref={sheetRef}
+          tabIndex={-1}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Share with parents"
+          className="pointer-events-auto relative w-full max-h-[92dvh] overflow-y-auto bg-card rounded-t-card border-t-2 border-x-2 border-ink animate-slide-up focus:outline-none tab:max-w-[560px] tab:rounded-card tab:border-2 tab:shadow-hard-lg"
+        >
+          {/* Header */}
+          <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3 tab:px-6 tab:pt-5">
+            <div className="min-w-0">
+              <h2 className="font-display text-title text-ink flex items-center gap-2">
+                Share with Parents <Icon name="share" size={26} tone="action" />
+              </h2>
+              <p className="text-caption font-bold text-ink-muted">Choose how to share this achievement</p>
+            </div>
+            <IconButton label="Close" icon="close" onClick={onClose} />
           </div>
-          <IconButton label="Close" onClick={onClose}>✕</IconButton>
-        </div>
 
-        {/* Card preview (scaled to fit) */}
-        <div className="mx-4 mb-4 overflow-hidden rounded-card bg-soft border-2 border-line"
-          style={{ height: 200, position: 'relative' }}>
-          <div style={{
-            position: 'absolute', top: 0, left: '50%',
-            transform: 'translateX(-50%) scale(0.37)',
-            transformOrigin: 'top center',
-            width: 540,
-          }}>
-            <ShareCard card={card} />
+          {/* Card preview (scaled to fit) */}
+          <div className="relative mx-4 mb-4 h-[208px] overflow-hidden rounded-card bg-paper border-2 border-ink tab:mx-6 tab:h-[290px]">
+            <div className="absolute top-2 left-1/2 w-[540px] origin-top -translate-x-1/2 scale-[0.37] tab:scale-[0.51]">
+              <ShareCard card={card} />
+            </div>
           </div>
-        </div>
 
-        {/* Hidden full-size card used for PNG export */}
-        <div style={{ position: 'fixed', left: -9999, top: 0, pointerEvents: 'none', zIndex: -1 }}>
-          <ShareCard ref={exportRef} card={card} />
-        </div>
+          {/* Hidden full-size card used for PNG export */}
+          <div aria-hidden="true" style={{ position: 'fixed', left: -9999, top: 0, pointerEvents: 'none', zIndex: -1 }}>
+            <ShareCard ref={exportRef} card={card} />
+          </div>
 
-        {/* Share options */}
-        <div className="px-4 pb-8 space-y-3">
-          <ShareOption
-            emoji="📱"
-            title="Send via WhatsApp"
-            subtitle="Choose a contact · image + message"
-            tileClass="bg-success-soft"
-            loading={sharing === 'whatsapp'}
-            onClick={handleWhatsApp}
-          />
-          <ShareOption
-            emoji="📧"
-            title="Send via Email"
-            subtitle={parentEmail
-              ? `To ${parentEmail}`
-              : 'Add parent email in Profile first'}
-            tileClass="bg-soft"
-            loading={sharing === 'email'}
-            onClick={handleEmail}
-          />
-          <ShareOption
-            emoji="📸"
-            title="Save to Gallery"
-            subtitle="Download as image · share anywhere"
-            tileClass="bg-hint"
-            loading={sharing === 'gallery'}
-            onClick={handleGallery}
-          />
+          {/* Share options */}
+          <div className="px-4 pb-8 space-y-3 tab:px-6 tab:pb-6">
+            <ShareOption
+              icon="chat"
+              title="Send via WhatsApp"
+              subtitle="Choose a contact · image + message"
+              tileClass="bg-success-soft"
+              loading={sharing === 'whatsapp'}
+              onClick={handleWhatsApp}
+            />
+            <ShareOption
+              icon="mail"
+              title="Send via Email"
+              subtitle={parentEmail
+                ? `To ${parentEmail}`
+                : 'Add parent email in Profile first'}
+              tileClass="bg-action-soft"
+              loading={sharing === 'email'}
+              onClick={handleEmail}
+            />
+            <ShareOption
+              icon="camera"
+              title="Save to Gallery"
+              subtitle="Download as image · share anywhere"
+              tileClass="bg-hint"
+              loading={sharing === 'gallery'}
+              onClick={handleGallery}
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -261,14 +271,14 @@ export default function ShareSheet({
 // ── ShareOption row ───────────────────────────────────────────────────────────
 
 function ShareOption({
-  emoji, title, subtitle, tileClass, loading, onClick,
+  icon, title, subtitle, tileClass, loading, onClick,
 }: {
-  emoji: string; title: string; subtitle: string;
+  icon: IconName; title: string; subtitle: string;
   tileClass: string; loading: boolean; onClick: () => void;
 }) {
   return (
     <ListRow
-      emoji={loading ? '⏳' : emoji}
+      icon={loading ? 'clock' : icon}
       tileClass={tileClass}
       title={title}
       sub={loading ? 'One moment…' : subtitle}
@@ -276,4 +286,58 @@ function ShareOption({
       disabled={loading}
     />
   );
+}
+
+// ── Dialog focus ──────────────────────────────────────────────────────────────
+// There is no shared dialog part yet, so this sheet keeps its own: focus moves
+// into the sheet, Tab and Shift+Tab stay inside it, Escape closes it, and focus
+// goes back to the button that opened it.
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function useDialogFocus(ref: RefObject<HTMLElement>, onClose: () => void) {
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focusables = () =>
+      Array.from(node.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.getClientRects().length > 0);
+
+    (focusables()[0] ?? node).focus();
+
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !node) return;
+      const list = focusables();
+      if (list.length === 0) {
+        e.preventDefault();
+        node.focus();
+        return;
+      }
+      const first = list[0];
+      const last = list[list.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !node.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !node.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      if (opener && document.contains(opener)) opener.focus();
+    };
+  }, [ref]);
 }

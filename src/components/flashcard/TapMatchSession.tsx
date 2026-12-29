@@ -4,11 +4,9 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFlashcardDeck } from '@/hooks/useFlashcardDeck';
 import dynamic from 'next/dynamic';
-import Confetti from '@/components/Confetti';
-import Sparky from '@/components/Sparky';
+import { GameScreen, GameTopBar, GameLoading, CountChip, Meter, SessionEnd, StatTile } from './GameParts';
 import Button from '@/components/ui/Button';
-import { cardClass } from '@/components/ui/Card';
-import LoadingState from '@/components/ui/LoadingState';
+import Icon from '@/components/ui/Icon';
 import { useSounds } from '@/hooks/useSounds';
 import { useConceptSuggestions } from '@/hooks/useConceptSuggestions';
 import WhatsNextSheet from '@/components/WhatsNextSheet';
@@ -68,57 +66,39 @@ function MatchComplete({
   const secs = timeSeconds % 60;
 
   return (
-    <div className="fixed inset-0 z-50 bg-paper flex flex-col items-center justify-center px-6 animate-fade-in">
-      {stars >= 3 && <Confetti />}
-
-      <div className={stars >= 3 ? 'animate-sparky-dance' : 'animate-sparky-bounce'}>
-        <Sparky mood={stars >= 3 ? 'celebrating' : stars >= 2 ? 'happy' : 'encouraging'} size={80} />
-      </div>
-
-      <h1 className="text-display text-ink mt-3 mb-1">
-        {stars >= 3 ? 'Perfect memory!' : stars >= 2 ? 'Great matching!' : 'Keep practising!'}
-      </h1>
-
-      {/* Stars */}
-      <div className="flex gap-2 mb-4" role="img" aria-label={`${stars} of 3 stars`}>
-        {[1, 2, 3].map((s) => (
-          <span key={s} aria-hidden="true" className={`text-3xl ${s <= stars ? '' : 'opacity-20'}`}>
-            ⭐
-          </span>
-        ))}
-      </div>
-
-      {/* Stats */}
-      <div className="grid grid-cols-3 gap-2 w-full max-w-xs mb-6">
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-title text-ink tabular-nums">{pairs}</p>
-          <p className="text-caption font-bold text-ink-muted">Pairs</p>
+    <SessionEnd
+      mood={stars >= 3 ? 'cheering' : stars >= 2 ? 'hello' : 'kind'}
+      dance={stars >= 3}
+      confetti={stars >= 3}
+      title={stars >= 3 ? 'Perfect memory!' : stars >= 2 ? 'Great matching!' : 'Keep practising!'}
+      big={
+        <div className="flex gap-2" role="img" aria-label={`${stars} of 3 stars`}>
+          {[1, 2, 3].map((n) => (
+            <Icon key={n} name="star" size={44} tone={n <= stars ? 'star' : 'none'} className={n <= stars ? 'text-ink' : 'text-line'} />
+          ))}
         </div>
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-title text-ink tabular-nums">{moves}</p>
-          <p className="text-caption font-bold text-ink-muted">Moves</p>
+      }
+      stats={
+        <div className="grid grid-cols-3 gap-2.5">
+          <StatTile icon="puzzle" value={pairs} label="Pairs" />
+          <StatTile icon="target" value={moves} label="Moves" />
+          <StatTile icon="clock" value={mins > 0 ? `${mins}m${secs}s` : `${secs}s`} label="Time" />
         </div>
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-title text-ink tabular-nums">
-            {mins > 0 ? `${mins}m${secs}s` : `${secs}s`}
-          </p>
-          <p className="text-caption font-bold text-ink-muted">Time</p>
-        </div>
-      </div>
-
-      {/* Buttons */}
-      <div className="w-full max-w-xs space-y-3">
-        {onNextLevel && (
-          <Button full onClick={onNextLevel}>Next level ({PAIR_COUNTS[level + 1]} pairs) 🚀</Button>
-        )}
-        <Button variant="secondary" full onClick={onPlayAgain}>Play again</Button>
-        {suggestions && suggestions.length > 0 ? (
-          <WhatsNextSheet suggestions={suggestions} />
-        ) : (
-          <Button variant="secondary" full onClick={onDone}>Done</Button>
-        )}
-      </div>
-    </div>
+      }
+      actions={
+        <>
+          {onNextLevel && (
+            <Button full iconEnd="arrow-right" onClick={onNextLevel}>Next level ({PAIR_COUNTS[level + 1]} pairs)</Button>
+          )}
+          <Button variant={onNextLevel ? 'secondary' : 'primary'} full icon="replay" onClick={onPlayAgain}>Play again</Button>
+          {suggestions && suggestions.length > 0 ? (
+            <WhatsNextSheet suggestions={suggestions} />
+          ) : (
+            <Button variant="secondary" full onClick={onDone}>Done</Button>
+          )}
+        </>
+      }
+    />
   );
 }
 
@@ -345,18 +325,14 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
   // ── Compute grid columns ───────────────────────────────────────────────────
 
   const tileCount = tiles.length;
-  const gridCols = tileCount <= 12 ? 3 : 4;
+  // Full class names so Tailwind keeps them. Phone: 3 or 4 columns; from `tab`
+  // the tiles turn landscape and there is room for more.
+  const gridCols = tileCount <= 12 ? 'grid-cols-3 tab:grid-cols-4' : 'grid-cols-4 tab:grid-cols-5';
 
   // ── Render: Loading ────────────────────────────────────────────────────────
 
   if (phase === 'loading') {
-    return (
-      <div className="min-h-screen bg-paper">
-        <div className="max-w-lg mx-auto px-4 pt-6">
-          <LoadingState label="Getting your match game ready" />
-        </div>
-      </div>
-    );
+    return <GameLoading title="Tap Match" label="Getting your match game ready" />;
   }
 
   // ── Render: Complete ───────────────────────────────────────────────────────
@@ -391,114 +367,90 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
   const secs = elapsed % 60;
 
   return (
-    <div className="min-h-screen bg-paper flex flex-col">
-      {/* ── Top bar ──────────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-2.5">
-        <div className="flex items-center justify-between max-w-md mx-auto">
-          <button
-            onClick={() => router.push('/flashcards')}
-            aria-label="Close" className="w-12 h-12 -ml-3 -my-1 rounded-tile flex items-center justify-center text-white text-title active:scale-95 transition-transform"
-          >
-            <span aria-hidden="true">✕</span>
-          </button>
-
-          <div className="flex items-center gap-3">
-            {isMemorize && (
-              <span className="text-caption font-bold text-star animate-pulse">
-                <span aria-hidden="true">👀</span> Memorise!
-              </span>
-            )}
+    <GameScreen>
+      <GameTopBar
+        title="Tap Match"
+        icon="puzzle"
+        sub={`Level ${level + 1} · ${totalPairs} pairs`}
+        onClose={() => router.push('/flashcards')}
+        closeLabel="Close"
+        progress={
+          !isMemorize && totalPairs > 0 ? (
+            <Meter pct={matchedPairIds.size / totalPairs} />
+          ) : (
+            <p className="text-label font-extrabold text-hint-ink inline-flex items-center gap-1.5" role="status">
+              <Icon name="search" size={20} tone="hint" /> Memorise!
+            </p>
+          )
+        }
+        right={
+          <>
             {!isMemorize && (
               <>
-                <span className="text-caption font-bold text-white tabular-nums">
-                  {matchedPairIds.size}/{totalPairs} pairs
-                </span>
-                <span className="text-caption font-bold text-white/70 tabular-nums">
-                  {moves} moves
-                </span>
+                <CountChip icon="puzzle">{matchedPairIds.size}/{totalPairs} pairs</CountChip>
+                <CountChip className="hidden min-[480px]:inline-flex">{moves} moves</CountChip>
               </>
             )}
-          </div>
+            <CountChip icon="clock">{mins > 0 ? `${mins}:${secs.toString().padStart(2, '0')}` : `${secs}s`}</CountChip>
+          </>
+        }
+      />
 
-          <span className="text-caption font-bold text-white tabular-nums">
-            {mins > 0 ? `${mins}:${secs.toString().padStart(2, '0')}` : `${secs}s`}
-          </span>
-        </div>
-
-        {/* Progress bar */}
-        {!isMemorize && totalPairs > 0 && (
-          <div className="ui-meter max-w-md mx-auto mt-1.5 h-3">
-            <div
-              className="h-full bg-action rounded-full transition-[width] duration-300"
-              style={{ width: `${(matchedPairIds.size / totalPairs) * 100}%` }}
-            />
-          </div>
-        )}
-      </div>
-
-      {/* Level label */}
-      <div className="text-center pt-3 pb-2">
+      {/* Level label (phone; the top bar carries it from tab) */}
+      <div className="text-center pb-3 tab:hidden">
         <span className="ui-chip">
           Level {level + 1} · {totalPairs} pairs
         </span>
       </div>
 
       {/* ── Tile grid ────────────────────────────────────────────────────────── */}
-      <div className="flex-1 flex items-start justify-center px-3 pb-6">
-        <div
-          className="grid gap-2 w-full max-w-md"
-          style={{
-            gridTemplateColumns: `repeat(${gridCols}, 1fr)`,
-          }}
-        >
-          {tiles.map((tile) => {
-            const isMatched = matchedPairIds.has(tile.pairId);
-            const isFlipped = isMemorize || flippedIds.includes(tile.id) || isMatched;
+      <div className={`mx-auto w-full max-w-[960px] grid gap-2 tab:gap-3 ${gridCols}`}>
+        {tiles.map((tile) => {
+          const isMatched = matchedPairIds.has(tile.pairId);
+          const isFlipped = isMemorize || flippedIds.includes(tile.id) || isMatched;
 
-            return (
-              <button
-                key={tile.id}
-                onClick={() => handleTap(tile.id)}
-                disabled={isMemorize || isMatched}
-                className={`
-                  relative rounded-control transition-[transform,background-color,border-color,opacity] duration-300 aspect-[3/4]
-                  flex items-center justify-center p-2 text-center overflow-hidden min-h-[48px]
-                  ${isMatched
-                    ? 'bg-success-soft border-2 border-success scale-95'
-                    : isFlipped
-                    ? 'bg-card border-2 border-ink shadow-hard-xs'
-                    : 'bg-soft border-2 border-line active:scale-95'
-                  }
-                `}
-              >
-                {isFlipped ? (
-                  <div className="animate-fade-in">
-                    {/* Type badge */}
-                    <span className={`absolute top-1 right-1.5 text-caption font-extrabold rounded-full px-1.5 ${
-                      tile.type === 'front' ? 'text-ink bg-soft' : 'text-white bg-ink'
-                    }`}>
-                      {tile.type === 'front' ? 'Q' : 'A'}
-                    </span>
+          return (
+            <button
+              key={tile.id}
+              type="button"
+              onClick={() => handleTap(tile.id)}
+              disabled={isMemorize || isMatched}
+              className={`relative rounded-tile border-2 transition-[transform,background-color,border-color,box-shadow] duration-300 aspect-[3/4] tab:aspect-[4/3] flex items-center justify-center p-2 tab:p-3 text-center overflow-hidden min-h-[48px] ${
+                isMatched
+                  ? 'bg-success-soft border-success scale-95'
+                  : isFlipped
+                  ? 'bg-card border-ink shadow-hard-sm'
+                  : 'bg-action-soft border-ink/50 hover:border-ink active:scale-95'
+              }`}
+            >
+              {isFlipped ? (
+                <div className="animate-fade-in min-w-0">
+                  {/* Type badge */}
+                  <span className={`absolute top-1 right-1.5 text-caption font-extrabold rounded-full px-1.5 border ${
+                    tile.type === 'front' ? 'text-ink bg-soft border-line' : 'text-card bg-ink border-ink'
+                  }`}>
+                    {tile.type === 'front' ? 'Q' : 'A'}
+                  </span>
 
-                    {tile.formula ? (
-                      <KatexRenderer latex={tile.formula} displayMode={false} className="text-ink text-caption" />
-                    ) : (
-                      <p className="text-caption font-bold leading-tight text-ink">
-                        {tile.text.length > 60 ? tile.text.slice(0, 57) + '...' : tile.text}
-                      </p>
-                    )}
-                  </div>
-                ) : (
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="text-2xl" aria-hidden="true">🃏</span>
-                    <span className="text-caption text-ink-muted font-bold">Tap</span>
-                  </div>
-                )}
-              </button>
-            );
-          })}
-        </div>
+                  {tile.formula ? (
+                    <KatexRenderer latex={tile.formula} displayMode={false} className="text-ink text-caption tab:text-label" />
+                  ) : (
+                    <p className="text-caption tab:text-label font-bold leading-tight text-ink [overflow-wrap:anywhere]">
+                      {tile.text.length > 60 ? tile.text.slice(0, 57) + '...' : tile.text}
+                    </p>
+                  )}
+                  {isMatched ? <span className="sr-only"> (matched)</span> : null}
+                </div>
+              ) : (
+                <div className="flex flex-col items-center gap-1">
+                  <Icon name="cards" size={28} tone="action" className="text-ink" />
+                  <span className="text-caption text-ink font-bold">Tap</span>
+                </div>
+              )}
+            </button>
+          );
+        })}
       </div>
-    </div>
+    </GameScreen>
   );
 }

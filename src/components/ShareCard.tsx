@@ -2,6 +2,8 @@
 
 import React from 'react';
 import { SITE_URL } from '@/lib/siteUrl';
+import Sparky from '@/components/Sparky';
+import Icon, { type IconName } from '@/components/ui/Icon';
 
 const SITE_HOST = SITE_URL.replace(/^https?:\/\//, '');
 
@@ -61,14 +63,15 @@ export type ShareCardData =
   | { type: 'mastered'; data: MasteredCardData  };
 
 // ── Look ──────────────────────────────────────────────────────────────────────
-// Colours come from the design tokens (Tailwind role classes); the PNG export
-// copies the computed styles, so classes export as reliably as inline styles.
-// Sizes stay inline: the card is a fixed 540 x 540 picture, not a screen, so the
-// screen type scale does not apply to it.
+// The Notebook look: graph paper, an ink outline, the sunflower Sparky and drawn
+// icons. Colours come from the design tokens (Tailwind role classes); the PNG
+// export copies the computed styles, so classes export as reliably as inline
+// styles. Sizes stay inline: the card is a fixed 540 x 540 picture, not a
+// screen, so the screen type scale does not apply to it.
 
 const CARD_FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif';
 
-const CARD_CLASS = 'bg-card text-ink';
+const CARD_CLASS = 'bg-paper text-ink border-[3px] border-ink';
 const CARD: React.CSSProperties = {
   width: 540, height: 540,
   borderRadius: 24,
@@ -78,8 +81,13 @@ const CARD: React.CSSProperties = {
   position: 'relative',
   overflow: 'hidden',
   fontFamily: CARD_FONT,
+  // The outer wrapper sets line-height 0 (no gap under the picture); text inside needs its own.
+  lineHeight: 1.3,
   boxSizing: 'border-box',
 };
+
+/** A white panel on the paper: ink outline and a hard shadow. */
+const PANEL_CLASS = 'bg-card border-2 border-ink shadow-hard-sm';
 
 // ── Shared sub-components ─────────────────────────────────────────────────────
 
@@ -87,8 +95,8 @@ const CARD: React.CSSProperties = {
 function Strip({ tone }: { tone: 'success' | 'star' }) {
   return (
     <div
-      className={tone === 'star' ? 'bg-star' : 'bg-success'}
-      style={{ width: '100%', height: 8, flexShrink: 0 }}
+      className={`${tone === 'star' ? 'bg-star' : 'bg-success'} border-b-[3px] border-ink`}
+      style={{ width: '100%', height: 12, flexShrink: 0 }}
     />
   );
 }
@@ -102,7 +110,7 @@ function Watermark() {
         paddingBottom: 20, paddingTop: 8,
       }}
     >
-      <span style={{ fontSize: 13 }}>✨</span>
+      <Icon name="sparkle" size={16} tone="star" />
       <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.5 }}>
         MathSpark · {SITE_HOST}
       </span>
@@ -118,6 +126,16 @@ function Label({ text, className = 'text-ink-muted' }: { text: string; className
   );
 }
 
+/** A heading with a drawn icon after it. */
+function Heading({ text, icon, size = 24 }: { text: string; icon: IconName; size?: number }) {
+  return (
+    <div style={{ fontSize: size, fontWeight: 900, lineHeight: 1.2, display: 'flex', alignItems: 'center', gap: 8 }}>
+      <span>{text}</span>
+      <Icon name={icon} size={size + 6} tone="star" />
+    </div>
+  );
+}
+
 function ScoreRing({ pct, topLabel, bottomLabel, size = 140 }: {
   pct: number; topLabel: string; bottomLabel: string; size?: number;
 }) {
@@ -129,6 +147,7 @@ function ScoreRing({ pct, topLabel, bottomLabel, size = 140 }: {
   const ring = pct >= 70 ? 'stroke-success' : pct >= 50 ? 'stroke-star' : 'stroke-action';
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+      <circle className="fill-card stroke-ink" cx={cx} cy={cx} r={r + 7} strokeWidth="2.5" />
       <circle className="stroke-soft" cx={cx} cy={cx} r={r} fill="none" strokeWidth="12" />
       <circle className={ring} cx={cx} cy={cx} r={r} fill="none" strokeWidth="12"
         strokeDasharray={`${dash} ${circ}`} strokeLinecap="round"
@@ -146,26 +165,24 @@ function LessonCard({ data }: { data: LessonCardData }) {
   return (
     <div className={CARD_CLASS} style={CARD}>
       <Strip tone="success" />
-      <div style={{ padding: '28px 36px 0', flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <div style={{ padding: '24px 36px 0', flex: 1, display: 'flex', flexDirection: 'column' }}>
         {/* Header */}
-        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 6 }}>
           <div>
             <Label text="MathSpark achievement" className="text-success" />
-            <div style={{ fontSize: 24, fontWeight: 900, lineHeight: 1.2 }}>
-              Lesson Complete! 🏆
-            </div>
+            <Heading text="Lesson Complete!" icon="trophy" />
           </div>
-          <span style={{ fontSize: 36 }}>✨</span>
+          <Sparky mood="cheering" size={72} />
         </div>
 
         {/* Student name */}
-        <div className="text-ink-muted" style={{ fontSize: 15, fontWeight: 600, marginBottom: 16 }}>
+        <div className="text-ink-muted" style={{ fontSize: 15, fontWeight: 600, marginBottom: 14 }}>
           {data.studentName} just completed
         </div>
 
         {/* Topic pill */}
         <div
-          className="bg-success-soft border-2 border-success"
+          className="bg-success-soft border-2 border-ink shadow-hard-sm"
           style={{
             borderRadius: 14, padding: '10px 16px', marginBottom: 20,
             display: 'flex', alignItems: 'center', gap: 10,
@@ -185,7 +202,9 @@ function LessonCard({ data }: { data: LessonCardData }) {
             </div>
             <div>
               <Label text="XP earned" />
-              <div style={{ fontSize: 26, fontWeight: 900 }}>+{data.xp} ⭐</div>
+              <div style={{ fontSize: 26, fontWeight: 900, display: 'flex', alignItems: 'center', gap: 6 }}>
+                +{data.xp} <Icon name="star" size={28} tone="star" />
+              </div>
             </div>
           </div>
         </div>
@@ -197,37 +216,43 @@ function LessonCard({ data }: { data: LessonCardData }) {
 
 // ── Card B: Mock Test Score ───────────────────────────────────────────────────
 
+/** The drawn mark beside the grade: a star when strong, a tick in the middle, a rocket to keep going. */
+function gradeIcon(pct: number): IconName {
+  return pct >= 70 ? 'star' : pct >= 50 ? 'check' : 'rocket';
+}
+
 function MockTestCard({ data }: { data: MockTestCardData }) {
   const timeMin  = Math.round(data.timeUsedMs  / 60_000);
   const limitMin = Math.round(data.timeLimitMs / 60_000);
   return (
     <div className={CARD_CLASS} style={CARD}>
       <Strip tone="success" />
-      <div style={{ padding: '24px 36px 0', flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <div style={{ padding: '20px 36px 0', flex: 1, display: 'flex', flexDirection: 'column' }}>
         {/* Label row */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-          <Label text="MathSpark · IPM Mock Test" className="text-action" />
-          <span style={{ fontSize: 24 }}>📝</span>
-        </div>
-
-        {/* Student name */}
-        <div style={{ fontSize: 22, fontWeight: 900, marginBottom: 20 }}>
-          {data.studentName}
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 4 }}>
+          <div>
+            <Label text="MathSpark · IPM Mock Test" className="text-action" />
+            {/* Student name */}
+            <div style={{ fontSize: 22, fontWeight: 900 }}>
+              {data.studentName}
+            </div>
+          </div>
+          <Sparky mood="cheering" size={64} />
         </div>
 
         {/* Score ring + grade + time */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 24, marginBottom: 24 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 24, marginBottom: 22, marginTop: 6 }}>
           <ScoreRing pct={data.pct} topLabel={`${data.score}/${data.totalQ}`} bottomLabel={`${data.pct}%`} size={140} />
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 22, fontWeight: 900, marginBottom: 6 }}>
-              {data.gradeLabel} {data.pct >= 70 ? '⭐' : data.pct >= 50 ? '👍' : '💪'}
+            <div style={{ fontSize: 22, fontWeight: 900, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
+              {data.gradeLabel} <Icon name={gradeIcon(data.pct)} size={28} tone="star" />
             </div>
             <div
-              className="bg-soft text-ink-muted"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, borderRadius: 8, padding: '5px 12px' }}
+              className={`${PANEL_CLASS} text-ink`}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, borderRadius: 10, padding: '5px 12px' }}
             >
-              <span style={{ fontSize: 14 }}>⏱</span>
-              <span style={{ fontSize: 14, fontWeight: 600 }}>
+              <Icon name="clock" size={18} />
+              <span style={{ fontSize: 14, fontWeight: 700 }}>
                 {timeMin} / {limitMin} min
               </span>
             </div>
@@ -235,30 +260,30 @@ function MockTestCard({ data }: { data: MockTestCardData }) {
         </div>
 
         {/* Two stat cards */}
-        <div style={{ display: 'flex', gap: 12, flex: 1 }}>
+        <div style={{ display: 'flex', gap: 12, flex: 1, paddingBottom: 6 }}>
           <div
-            className="bg-success-soft border-2 border-success"
+            className="bg-success-soft border-2 border-ink shadow-hard-sm"
             style={{
               flex: 1, borderRadius: 14, padding: '12px 14px',
               display: 'flex', flexDirection: 'column', justifyContent: 'center',
             }}
           >
-            <div className="text-success" style={{ fontSize: 13, fontWeight: 800, marginBottom: 6 }}>
-              ✅ Strongest
+            <div className="text-success" style={{ fontSize: 13, fontWeight: 800, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <Icon name="check" size={18} tone="success" /> Strongest
             </div>
             <div style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.3 }}>
               {data.strongTopic}
             </div>
           </div>
           <div
-            className="bg-hint border-2 border-hint-ink"
+            className="bg-hint border-2 border-ink shadow-hard-sm"
             style={{
               flex: 1, borderRadius: 14, padding: '12px 14px',
               display: 'flex', flexDirection: 'column', justifyContent: 'center',
             }}
           >
-            <div className="text-hint-ink" style={{ fontSize: 13, fontWeight: 800, marginBottom: 6 }}>
-              🎯 Focus on
+            <div className="text-hint-ink" style={{ fontSize: 13, fontWeight: 800, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <Icon name="target" size={18} tone="hint" /> Focus on
             </div>
             <div style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.3 }}>
               {data.weakTopic}
@@ -277,12 +302,18 @@ function BadgeCard({ data }: { data: BadgeCardData }) {
   return (
     <div className={CARD_CLASS} style={CARD}>
       <Strip tone="success" />
+      <div style={{ position: 'absolute', top: 28, right: 28 }}>
+        <Sparky mood="cheering" size={64} />
+      </div>
       <div style={{
         padding: '0 36px', flex: 1, display: 'flex', flexDirection: 'column',
         alignItems: 'center', justifyContent: 'center', gap: 12,
       }}>
         <Label text="Badge earned!" />
-        <div style={{ fontSize: 88, lineHeight: 1.1 }}>
+        <div
+          className={PANEL_CLASS}
+          style={{ fontSize: 80, lineHeight: 1.1, borderRadius: 999, width: 136, height: 136, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        >
           {data.badgeEmoji}
         </div>
         <div style={{ fontSize: 28, fontWeight: 900, textAlign: 'center' }}>
@@ -291,7 +322,7 @@ function BadgeCard({ data }: { data: BadgeCardData }) {
         <div className="text-ink-muted" style={{ fontSize: 15, fontWeight: 600, textAlign: 'center', maxWidth: 360, lineHeight: 1.5 }}>
           {data.badgeDesc}
         </div>
-        <div className="bg-soft" style={{ marginTop: 8, borderRadius: 10, padding: '8px 20px' }}>
+        <div className={PANEL_CLASS} style={{ marginTop: 8, borderRadius: 10, padding: '8px 20px' }}>
           <span style={{ fontSize: 14, fontWeight: 700 }}>
             {data.studentName}
           </span>
@@ -308,12 +339,15 @@ function StreakCard({ data }: { data: StreakCardData }) {
   return (
     <div className={CARD_CLASS} style={CARD}>
       <Strip tone="star" />
+      <div style={{ position: 'absolute', top: 28, right: 28 }}>
+        <Sparky mood="cheering" size={64} />
+      </div>
       <div style={{
         padding: '0 36px', flex: 1, display: 'flex', flexDirection: 'column',
         alignItems: 'center', justifyContent: 'center', gap: 14,
       }}>
         <div style={{ fontSize: 80, fontWeight: 900, display: 'flex', alignItems: 'center', gap: 8, lineHeight: 1 }}>
-          🔥 {data.streakDays}
+          <Icon name="streak" size={84} tone="star" /> {data.streakDays}
         </div>
         <div style={{ fontSize: 28, fontWeight: 900 }}>
           {data.streakDays}-Day Streak!
@@ -323,7 +357,7 @@ function StreakCard({ data }: { data: StreakCardData }) {
           <span className="text-ink" style={{ fontWeight: 800 }}>{data.streakDays} days</span> in a row!
         </div>
         <div
-          className="bg-hint border-2 border-hint-ink text-hint-ink"
+          className="bg-hint border-2 border-ink shadow-hard-sm text-hint-ink"
           style={{ marginTop: 4, borderRadius: 10, padding: '8px 20px' }}
         >
           <span style={{ fontSize: 14, fontWeight: 700 }}>
@@ -347,15 +381,16 @@ function MasteredCard({ data }: { data: MasteredCardData }) {
   return (
     <div className={CARD_CLASS} style={CARD}>
       <Strip tone="success" />
-      <div style={{ padding: '24px 36px 0', flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <div style={{ padding: '20px 36px 0', flex: 1, display: 'flex', flexDirection: 'column' }}>
         {/* Header */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-          <div style={{ fontSize: 22, fontWeight: 900 }}>Topic Mastered 🏆</div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
+          <Heading text="Topic Mastered" icon="trophy" size={22} />
+          <Sparky mood="cheering" size={64} />
         </div>
 
         {/* Centered content */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 12 }}>
-          <div style={{ fontSize: 64 }}>
+          <div style={{ fontSize: 64, lineHeight: 1.1 }}>
             {data.topicEmoji}
           </div>
           <div style={{ fontSize: 26, fontWeight: 900, textAlign: 'center' }}>
@@ -367,7 +402,7 @@ function MasteredCard({ data }: { data: MasteredCardData }) {
 
           {/* 3 stat columns */}
           <div
-            className="bg-soft"
+            className={PANEL_CLASS}
             style={{ display: 'flex', justifyContent: 'center', gap: 24, marginTop: 8, borderRadius: 16, padding: '16px 32px' }}
           >
             {stats.map(({ val, label, className }) => (

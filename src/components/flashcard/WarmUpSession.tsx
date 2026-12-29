@@ -10,10 +10,11 @@ import { useSounds } from '@/hooks/useSounds';
 import { shuffle } from '@/lib/shuffle';
 import type { FlashCard } from '@/types';
 import { logError } from '@/lib/logger';
-import PageHeader from '@/components/ui/PageHeader';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
-import LoadingState from '@/components/ui/LoadingState';
+import ActionBar from '@/components/ui/ActionBar';
+import Icon, { type IconName } from '@/components/ui/Icon';
+import { GameScreen, GameTopBar, GameLoading, CountChip, Meter } from './GameParts';
 
 const KatexRenderer = dynamic(() => import('@/components/KatexRenderer'), { ssr: false });
 
@@ -37,30 +38,34 @@ type WarmUpPhase =
 interface PhaseConfig {
   phase: WarmUpPhase;
   label: string;
-  emoji: string;
+  icon: IconName;
 }
 
 const PHASE_ORDER: PhaseConfig[] = [
-  { phase: 'breathe',    label: 'Calm Your Mind',   emoji: '🧘' },
-  { phase: 'quickfire',  label: 'Quick Fire',       emoji: '⚡' },
-  { phase: 'formulas',   label: 'Formula Flash',    emoji: '📐' },
-  { phase: 'confidence', label: 'You Know This!',   emoji: '💪' },
-  { phase: 'ready',      label: 'Ready!',           emoji: '🚀' },
+  { phase: 'breathe',    label: 'Calm Your Mind',   icon: 'sparkle' },
+  { phase: 'quickfire',  label: 'Quick Fire',       icon: 'speed-dial' },
+  { phase: 'formulas',   label: 'Formula Flash',    icon: 'book' },
+  { phase: 'confidence', label: 'You Know This!',   icon: 'badge' },
+  { phase: 'ready',      label: 'Ready!',           icon: 'rocket' },
 ];
 
 // Where the child is in the warm-up: done (indigo), now (ink, larger), still to come (line).
 function PhaseDots({ phaseIndex, allDone = false }: { phaseIndex: number; allDone?: boolean }) {
   return (
     <div
-      className="flex justify-center gap-2"
+      className="flex justify-center items-center gap-2"
       role="img"
       aria-label={allDone ? 'All parts done' : `Part ${phaseIndex + 1} of ${PHASE_ORDER.length}`}
     >
       {PHASE_ORDER.map((p, i) => (
-        <div
+        <span
           key={p.phase}
-          className={`w-2.5 h-2.5 rounded-full transition-[background-color,transform] ${
-            allDone || i < phaseIndex ? 'bg-action' : i === phaseIndex ? 'bg-ink scale-125' : 'bg-line'
+          className={`rounded-full border-2 transition-[background-color,transform] ${
+            allDone || i < phaseIndex
+              ? 'w-3.5 h-3.5 bg-action border-ink'
+              : i === phaseIndex
+                ? 'w-4 h-4 bg-hl border-ink'
+                : 'w-3.5 h-3.5 bg-card border-line'
           }`}
         />
       ))}
@@ -85,15 +90,13 @@ function BreathingCircle({
   const duration = breathState === 'inhale' ? 'duration-[4000ms]' : breathState === 'hold' ? 'duration-[2000ms]' : 'duration-[4000ms]';
 
   return (
-    <div className="flex flex-col items-center gap-6">
+    <div className="flex flex-col items-center gap-8">
       <div
-        className={`w-32 h-32 rounded-full bg-soft transition-transform ease-in-out ${scale} ${duration}`}
+        className={`w-40 h-40 tab:w-48 tab:h-48 rounded-full bg-action-soft border-2 border-ink shadow-hard grid place-items-center transition-transform ease-in-out ${scale} ${duration}`}
       >
-        <div className="w-full h-full rounded-full flex items-center justify-center border-2 border-ink">
-          <span className="text-4xl" aria-hidden="true">🧘</span>
-        </div>
+        <Sparky mood={breathState === 'exhale' ? 'sleepy' : 'hello'} size={88} />
       </div>
-      <p className="font-display text-heading text-ink animate-pulse">{label}</p>
+      <p className="font-display text-heading tab:text-display text-ink" aria-live="polite">{label}</p>
     </div>
   );
 }
@@ -104,51 +107,40 @@ function CardReveal({
   card,
   showBack,
   label,
-  onReveal,
-  onNext,
 }: {
   card: CardWithProgress;
   showBack: boolean;
   label?: string;
-  onReveal: () => void;
-  onNext: () => void;
 }) {
   return (
-    <div className="w-full max-w-sm mx-auto animate-flashcard-slide-up">
+    <div className="w-full max-w-[760px] mx-auto animate-flashcard-slide-up">
       {label && (
-        <p className="text-center text-caption text-ink-muted mb-3">
-          {label}
+        <p className="text-center mb-3">
+          <span className="ui-chip">{label}</span>
         </p>
       )}
 
-      <Card pop pad="lg" className="mb-4">
+      <Card pop pad="lg" className="text-center">
         {/* Front */}
-        <p className="text-ink text-question leading-relaxed">
+        <p className="text-ink font-display text-heading tab:text-stage leading-snug [overflow-wrap:anywhere]">
           {card.front}
         </p>
 
         {card.formula && (
-          <div className="mt-3">
+          <div className="mt-3 max-w-full overflow-x-auto">
             <KatexRenderer latex={card.formula} displayMode className="text-ink" />
           </div>
         )}
 
         {/* Back (revealed) */}
         {showBack && (
-          <div className="mt-4 pt-3 border-t-2 border-line animate-fade-in">
-            <p className="text-body text-ink bg-soft rounded-note px-3 py-2 font-bold leading-relaxed">
+          <div className="mt-4 pt-4 border-t-2 border-dashed border-line animate-fade-in">
+            <p className="text-body tab:text-question text-ink bg-hl-mint/60 rounded-note px-3 py-2 font-bold leading-relaxed [overflow-wrap:anywhere]">
               {card.back}
             </p>
           </div>
         )}
       </Card>
-
-      {/* Action buttons */}
-      {!showBack ? (
-        <Button full onClick={onReveal}>Show Answer</Button>
-      ) : (
-        <Button full onClick={onNext}>Next →</Button>
-      )}
     </div>
   );
 }
@@ -165,26 +157,30 @@ function PhaseTransition({
   onStart: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 bg-paper flex flex-col items-center justify-center px-6 animate-fade-in">
-      {/* Progress dots */}
-      <div className="mb-8">
-        <PhaseDots phaseIndex={phaseIndex} />
+    <GameScreen className="animate-fade-in">
+      <div className="min-h-[80vh] flex flex-col items-center justify-center text-center">
+        {/* Progress dots */}
+        <div className="mb-8">
+          <PhaseDots phaseIndex={phaseIndex} />
+        </div>
+
+        <span className="w-[72px] h-[72px] rounded-[30%] bg-hint border-2 border-ink shadow-hard grid place-items-center mb-4" aria-hidden="true">
+          <Icon name={config.icon} size={42} tone="sparky" />
+        </span>
+        <h2 className="font-display text-heading tab:text-display text-ink mb-2">{config.label}</h2>
+        <p className="text-body font-bold text-ink-muted mb-8 max-w-[34ch]">
+          {config.phase === 'breathe' && 'Take 3 deep breaths to clear your mind'}
+          {config.phase === 'quickfire' && 'Quick mental math — just tap to reveal!'}
+          {config.phase === 'formulas' && 'Review key formulas before the exam'}
+          {config.phase === 'confidence' && 'Cards you\'ve already mastered — you got this!'}
+          {config.phase === 'ready' && 'You\'re prepared. Time to shine!'}
+        </p>
+
+        <Button onClick={onStart} className="px-8" iconEnd={config.phase === 'ready' ? undefined : 'arrow-right'}>
+          {config.phase === 'ready' ? 'Finish Warm-Up' : 'Start'}
+        </Button>
       </div>
-
-      <span className="text-5xl mb-4" aria-hidden="true">{config.emoji}</span>
-      <h2 className="text-heading text-ink mb-2">{config.label}</h2>
-      <p className="text-label text-ink-muted mb-8 text-center max-w-xs">
-        {config.phase === 'breathe' && 'Take 3 deep breaths to clear your mind'}
-        {config.phase === 'quickfire' && 'Quick mental math — just tap to reveal!'}
-        {config.phase === 'formulas' && 'Review key formulas before the exam'}
-        {config.phase === 'confidence' && 'Cards you\'ve already mastered — you got this!'}
-        {config.phase === 'ready' && 'You\'re prepared. Time to shine!'}
-      </p>
-
-      <Button onClick={onStart} className="px-8">
-        {config.phase === 'ready' ? 'Finish Warm-Up' : 'Start →'}
-      </Button>
-    </div>
+    </GameScreen>
   );
 }
 
@@ -372,14 +368,7 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
   // ── Render: Loading ────────────────────────────────────────────────────────
 
   if (currentPhase === 'loading') {
-    return (
-      <div className="min-h-screen bg-paper">
-        <PageHeader title="Pre-Exam Warm-Up" backHref="/flashcards" />
-        <div className="max-w-lg mx-auto px-4 pt-4">
-          <LoadingState rows={3} shape="card" label="Preparing warm-up" />
-        </div>
-      </div>
-    );
+    return <GameLoading title="Pre-Exam Warm-Up" closeLabel="Go back" label="Preparing warm-up" />;
   }
 
   // ── Render: Phase transition screen ────────────────────────────────────────
@@ -390,48 +379,50 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
     if (config.phase === 'ready') {
       // Final "Ready!" screen
       return (
-        <div className="fixed inset-0 z-50 bg-paper flex flex-col items-center justify-center px-6 animate-fade-in">
+        <GameScreen className="animate-fade-in">
           <Confetti />
+          <div className="min-h-[80vh] flex flex-col items-center justify-center text-center">
+            <div className="mb-6">
+              <PhaseDots phaseIndex={PHASE_ORDER.length} allDone />
+            </div>
 
-          <div className="mb-6">
-            <PhaseDots phaseIndex={PHASE_ORDER.length} allDone />
+            <div className="animate-sparky-dance">
+              <Sparky mood="cheering" size={112} />
+            </div>
+
+            <h1 className="font-display text-display text-ink mt-4 mb-2">
+              You&apos;re Ready!
+            </h1>
+            <p className="text-body font-bold text-ink-muted mb-2 max-w-[34ch]">
+              Mind is calm, formulas fresh, confidence high.
+            </p>
+            <p className="font-display text-title text-ink mb-8">Go crush it!</p>
+
+            <div className="w-full max-w-[360px] grid gap-3">
+              <Button
+                full
+                icon="rocket"
+                onClick={() => {
+                  saveSession();
+                  playMastery();
+                  router.push('/test');
+                }}
+              >
+                Start My Exam
+              </Button>
+              <Button
+                full
+                variant="secondary"
+                onClick={() => {
+                  saveSession();
+                  router.push(conceptId ? `/learn/concept-map?open=${conceptId}` : '/flashcards');
+                }}
+              >
+                {conceptId ? 'Back to Concept Map' : 'Back to Cards'}
+              </Button>
+            </div>
           </div>
-
-          <div className="animate-sparky-dance">
-            <Sparky mood="celebrating" size={100} />
-          </div>
-
-          <h1 className="text-display text-ink mt-4 mb-2">
-            You&apos;re Ready!
-          </h1>
-          <p className="text-label text-ink-muted mb-2 text-center max-w-xs">
-            Mind is calm, formulas fresh, confidence high.
-          </p>
-          <p className="font-display text-title text-ink mb-8">Go crush it! 🌟</p>
-
-          <div className="w-full max-w-xs space-y-3">
-            <Button
-              full
-              onClick={() => {
-                saveSession();
-                playMastery();
-                router.push('/test');
-              }}
-            >
-              Start My Exam 🚀
-            </Button>
-            <Button
-              full
-              variant="secondary"
-              onClick={() => {
-                saveSession();
-                router.push(conceptId ? `/learn/concept-map?open=${conceptId}` : '/flashcards');
-              }}
-            >
-              {conceptId ? 'Back to Concept Map' : 'Back to Cards'}
-            </Button>
-          </div>
-        </div>
+        </GameScreen>
       );
     }
 
@@ -448,26 +439,28 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
 
   if (currentPhase === 'breathe') {
     return (
-      <div className="min-h-screen bg-paper flex flex-col">
-        <PageHeader
+      <GameScreen>
+        <GameTopBar
           title="Calm Your Mind"
-          onBack={() => router.push('/flashcards')}
-          backLabel="Close"
+          icon="sparkle"
+          sub="Pre-Exam Warm-Up"
+          onClose={() => router.push('/flashcards')}
+          closeLabel="Close"
           right={
-            <span className="text-caption text-white/70 tabular-nums shrink-0">
+            <CountChip>
               {Math.min(breathCycle + 1, BREATH_CYCLES)}/{BREATH_CYCLES}
-            </span>
+            </CountChip>
           }
         />
 
-        <div className="flex-1 flex flex-col items-center justify-center px-6">
+        <div className="min-h-[65vh] flex flex-col items-center justify-center text-center">
           <BreathingCircle breathState={breathState} />
 
-          <p className="text-caption text-ink-muted mt-8">
+          <p className="text-label font-bold text-ink-muted mt-8">
             Breath {Math.min(breathCycle + 1, BREATH_CYCLES)} of {BREATH_CYCLES}
           </p>
         </div>
-      </div>
+      </GameScreen>
     );
   }
 
@@ -479,48 +472,37 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
 
   if (!currentCard || !phaseConfig) return null;
 
-  const phaseLabels: Record<string, string> = {
-    quickfire: 'Quick Fire — Tap to reveal!',
-    formulas: 'Key Formulas',
-    confidence: 'You\'ve Mastered This!',
-  };
-
   return (
-    <div className="min-h-screen bg-paper flex flex-col">
-      <PageHeader
+    <GameScreen>
+      <GameTopBar
         title={phaseConfig.label}
-        onBack={() => {
+        icon={phaseConfig.icon}
+        sub="Pre-Exam Warm-Up"
+        onClose={() => {
           saveSession();
           router.push('/flashcards');
         }}
-        backLabel="Close"
+        closeLabel="Close"
+        progress={
+          <div className="grid gap-2">
+            <Meter pct={(currentCardIndex + 1) / cards.length} />
+            <PhaseDots phaseIndex={phaseIndex} />
+          </div>
+        }
         right={
-          <span className="text-caption text-white/70 tabular-nums shrink-0">
+          <CountChip>
             {currentCardIndex + 1}/{cards.length}
-          </span>
+          </CountChip>
         }
       />
 
-      {/* Progress through this part, then through the whole warm-up */}
-      <div className="max-w-lg mx-auto w-full px-4 pt-3 space-y-2">
-        <div className="ui-meter h-3">
-          <div
-            className="h-full bg-action rounded-full transition-[width] duration-300"
-            style={{
-              width: `${((currentCardIndex + 1) / cards.length) * 100}%`,
-            }}
-          />
-        </div>
-        <PhaseDots phaseIndex={phaseIndex} />
-      </div>
-
       {/* Card area */}
-      <div className="flex-1 flex flex-col items-center justify-center px-4 py-6" key={`${currentPhase}-${currentCardIndex}`}>
+      <div className="flex flex-col items-center gap-4 pt-2 tab:pt-4" key={`${currentPhase}-${currentCardIndex}`}>
         {/* Confidence boost: show mastery badge */}
         {currentPhase === 'confidence' && (
-          <div className="flex items-center gap-2 mb-4 bg-success-soft border-2 border-success rounded-full px-3 py-1">
-            <span className="text-label" aria-hidden="true">💪</span>
-            <span className="text-label text-success">
+          <div className="flex items-center gap-2 bg-success-soft border-2 border-success rounded-full px-3 py-1">
+            <Icon name="badge" size={20} tone="success" className="text-ink" />
+            <span className="text-label font-extrabold text-success">
               Box {currentCard.leitnerBox} — You know this!
             </span>
           </div>
@@ -529,22 +511,29 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
         <CardReveal
           card={currentCard}
           showBack={showBack}
-          label={currentPhase === 'quickfire' ? `${currentCard.topicName}` : currentCard.topicName}
-          onReveal={handleReveal}
-          onNext={handleNext}
+          label={currentCard.topicName}
         />
 
-        {/* Skip phase */}
-        <button
-          onClick={() => {
-            playLevelUp();
-            advanceToNextPhase();
-          }}
-          className="mt-4 min-h-[48px] px-4 rounded-control text-label font-extrabold text-action"
-        >
-          Skip to next phase →
-        </button>
+        <div className="w-full max-w-[760px]">
+          <ActionBar aria-label="Warm-up card" className="tab:justify-center">
+            <Button
+              variant="quiet"
+              className="min-w-0 shrink !px-3 !text-label leading-tight"
+              onClick={() => {
+                playLevelUp();
+                advanceToNextPhase();
+              }}
+            >
+              Skip to next phase
+            </Button>
+            {!showBack ? (
+              <Button className="flex-1 min-w-[8.5rem] whitespace-nowrap tab:flex-none tab:min-w-[220px]" onClick={handleReveal}>Show Answer</Button>
+            ) : (
+              <Button className="flex-1 min-w-[8.5rem] tab:flex-none tab:min-w-[220px]" iconEnd="arrow-right" onClick={handleNext}>Next</Button>
+            )}
+          </ActionBar>
+        </div>
       </div>
-    </div>
+    </GameScreen>
   );
 }

@@ -4,13 +4,15 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFlashcardDeck } from '@/hooks/useFlashcardDeck';
 import dynamic from 'next/dynamic';
-import Confetti from '@/components/Confetti';
-import Sparky from '@/components/Sparky';
 import Button from '@/components/ui/Button';
 import { cardClass } from '@/components/ui/Card';
-import LoadingState from '@/components/ui/LoadingState';
-import { StatusPill, type RowTone } from '@/components/ui/ListRow';
+import ActionBar from '@/components/ui/ActionBar';
+import Icon from '@/components/ui/Icon';
 import { XPPopup } from '@/components/flashcard/StreakMilestone';
+import {
+  GameScreen, GameTopBar, GameLoading, CountChip, Meter, PowerLevel, PowerUpToast, SessionEnd,
+  StatTile, LevelledUpList, XpEarned, KeysHint, type BoxTransition,
+} from './GameParts';
 import { useSounds } from '@/hooks/useSounds';
 import { useConceptSuggestions } from '@/hooks/useConceptSuggestions';
 import WhatsNextSheet from '@/components/WhatsNextSheet';
@@ -29,23 +31,8 @@ interface CardWithProgress extends FlashCard {
   streakOnCard: number;
 }
 
-interface BoxTransition {
-  cardId: string;
-  cardFront: string;
-  oldBox: number;
-  newBox: number;
-  leveledUp: boolean;
-  reachedMastery: boolean;
-}
-
 type Phase = 'loading' | 'prompt' | 'recording' | 'reveal' | 'complete';
 
-const BOX_NAMES = ['New', 'Rookie', 'Rising', 'Strong', 'Expert', 'Master'];
-// One pill tone per Leitner box (New … Master), from the role tokens.
-const BOX_TONES: RowTone[] = ['neutral', 'hint', 'action', 'strong', 'strong', 'success'];
-// The same six steps as text and as bar colours (full class names so Tailwind keeps them).
-const BOX_TEXT = ['text-ink-muted', 'text-hint-ink', 'text-action', 'text-strong', 'text-strong', 'text-success'];
-const BOX_BAR = ['bg-ink-muted', 'bg-hint-ink', 'bg-action', 'bg-strong', 'bg-strong', 'bg-success'];
 const THINK_TIME_MS = 15_000; // 15 seconds to think + speak
 const PULSE_BARS = 12; // number of bars in the voice visualizer
 
@@ -107,79 +94,51 @@ function VoiceComplete({
   const mastered = transitions.filter((t) => t.reachedMastery);
 
   return (
-    <div className="fixed inset-0 z-50 bg-paper flex flex-col items-center justify-center px-6 animate-fade-in overflow-y-auto">
-      {mastered.length > 0 && <Confetti />}
-
-      <div className={pct >= 70 ? 'animate-sparky-dance' : 'animate-sparky-bounce'}>
-        <Sparky mood={pct >= 70 ? 'celebrating' : pct >= 40 ? 'happy' : 'encouraging'} size={80} />
-      </div>
-
-      <h1 className="text-display text-ink mt-3 mb-1">
-        {pct >= 80 ? 'Voice master!' : pct >= 60 ? 'Great recall!' : pct >= 40 ? 'Good practice!' : 'Keep speaking!'}
-      </h1>
-      <p className="text-label text-ink-muted mb-4 text-center">
-        {pct >= 80
+    <SessionEnd
+      mood={pct >= 70 ? 'cheering' : pct >= 40 ? 'hello' : 'kind'}
+      dance={pct >= 70}
+      confetti={mastered.length > 0}
+      title={pct >= 80 ? 'Voice master!' : pct >= 60 ? 'Great recall!' : pct >= 40 ? 'Good practice!' : 'Keep speaking!'}
+      line={
+        pct >= 80
           ? 'Speaking answers out loud really works!'
           : pct >= 50
           ? 'Active recall is the best way to learn!'
-          : 'The more you say it, the better you remember!'}
-      </p>
-
-      {/* XP */}
-      {sessionXP && sessionXP.total > 0 && (
-        <div className="flex items-center gap-1.5 mb-4 animate-pop-in">
-          <span className="text-title text-ink bg-star border-2 border-ink rounded-full px-3 py-0.5">+{sessionXP.total} XP</span>
-          {sessionXP.streakBonus > 0 && (
-            <span className="text-caption font-bold text-ink-muted">({sessionXP.streakMultiplier}x streak)</span>
+          : 'The more you say it, the better you remember!'
+      }
+      big={
+        sessionXP && sessionXP.total > 0 ? (
+          <XpEarned
+            xp={sessionXP.total}
+            note={sessionXP.streakBonus > 0 ? `(${sessionXP.streakMultiplier}x streak)` : undefined}
+          />
+        ) : null
+      }
+      stats={
+        <div className="grid grid-cols-3 gap-2.5">
+          <StatTile icon="cards" value={cardsReviewed} label="Cards" />
+          <StatTile icon="mic" value={`${pct}%`} label="Recalled" tone="text-success" />
+          <StatTile icon="clock" value={mins > 0 ? `${mins}m` : `${secs}s`} label="Time" />
+        </div>
+      }
+      details={
+        <LevelledUpList
+          promoted={promoted}
+          limit={4}
+          heading={`${promoted.length} card${promoted.length > 1 ? 's' : ''} levelled up`}
+        />
+      }
+      actions={
+        <>
+          <Button full icon="mic" onClick={onPlayAgain}>Practise again</Button>
+          {suggestions && suggestions.length > 0 ? (
+            <WhatsNextSheet suggestions={suggestions} />
+          ) : (
+            <Button variant="secondary" full onClick={onDone}>Done</Button>
           )}
-        </div>
-      )}
-
-      {/* Stats grid */}
-      <div className="grid grid-cols-3 gap-3 w-full max-w-xs mb-5">
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-heading text-ink tabular-nums">{cardsReviewed}</p>
-          <p className="text-caption font-bold text-ink-muted mt-0.5">Cards</p>
-        </div>
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-heading text-success tabular-nums">{pct}%</p>
-          <p className="text-caption font-bold text-ink-muted mt-0.5">Recalled</p>
-        </div>
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-heading text-ink tabular-nums">
-            {mins > 0 ? `${mins}m` : `${secs}s`}
-          </p>
-          <p className="text-caption font-bold text-ink-muted mt-0.5">Time</p>
-        </div>
-      </div>
-
-      {/* Transitions */}
-      {promoted.length > 0 && (
-        <div className="w-full max-w-xs bg-success-soft border-2 border-success rounded-control px-3 py-2.5 mb-4">
-          <p className="text-label text-success mb-1">
-            ⬆️ {promoted.length} card{promoted.length > 1 ? 's' : ''} levelled up
-          </p>
-          {promoted.slice(0, 4).map((t) => (
-            <div key={t.cardId} className="flex items-center gap-2 py-0.5">
-              <span className="text-caption font-bold text-ink truncate flex-1">{t.cardFront}</span>
-              <StatusPill label={BOX_NAMES[t.oldBox] ?? 'New'} tone={BOX_TONES[t.oldBox]} />
-              <span className="text-ink-muted text-caption" aria-hidden="true">→</span>
-              <StatusPill label={BOX_NAMES[t.newBox] ?? 'New'} tone={BOX_TONES[t.newBox]} />
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Buttons */}
-      <div className="w-full max-w-xs space-y-3 pb-8">
-        <Button full onClick={onPlayAgain}>Practise again 🎙️</Button>
-        {suggestions && suggestions.length > 0 ? (
-          <WhatsNextSheet suggestions={suggestions} />
-        ) : (
-          <Button variant="secondary" full onClick={onDone}>Done</Button>
-        )}
-      </div>
-    </div>
+        </>
+      }
+    />
   );
 }
 
@@ -491,13 +450,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
   // ── Render: Loading ──────────────────────────────────────────────────────
 
   if (phase === 'loading') {
-    return (
-      <div className="min-h-screen bg-paper">
-        <div className="max-w-lg mx-auto px-4 pt-6">
-          <LoadingState label="Getting your cards ready" />
-        </div>
-      </div>
-    );
+    return <GameLoading title="Voice Recall" label="Getting your cards ready" />;
   }
 
   // ── Render: Complete ─────────────────────────────────────────────────────
@@ -537,100 +490,50 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
 
   const thinkPct = thinkTimer / THINK_TIME_MS;
   const thinkSecs = Math.ceil(thinkTimer / 1000);
-  // Indigo while there is time; star yellow for the last fifth.
-  const timerClass = thinkPct > 0.2 ? 'bg-action' : 'bg-star';
 
   return (
-    <div className="min-h-screen bg-paper flex flex-col">
+    <GameScreen>
       {/* ── Power-Up Toast ────────────────────────────────────────────────── */}
-      {showToast && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[60] animate-slide-down">
-          <div
-            role="status"
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-control shadow-hard-sm border-2 border-ink ${
-              toastIsMastery ? 'bg-success' : 'bg-ink'
-            }`}
-          >
-            <span className="text-2xl animate-sparky-bounce" aria-hidden="true">
-              {toastIsMastery ? '🏅' : '⚡'}
-            </span>
-            <div>
-              <p className="text-white text-label font-black">
-                {toastIsMastery ? 'Mastered!' : 'Power up!'}
-              </p>
-              <p className="text-white text-caption font-bold">
-                {toastIsMastery ? 'Card reached Master level!' : `→ ${BOX_NAMES[toastBox]}`}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+      <PowerUpToast show={showToast} newBox={toastBox} isMastery={toastIsMastery} />
 
-      {/* ── Top bar ───────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-3">
-        <div className="flex items-center justify-between max-w-md mx-auto">
-          <button
-            onClick={() => {
-              stopListening();
-              if (completed > 0) saveSession();
-              router.push('/flashcards');
-            }}
-            aria-label="Close" className="w-12 h-12 -ml-3 -my-1 rounded-tile flex items-center justify-center text-white text-title active:scale-95 transition-transform"
-          >
-            <span aria-hidden="true">✕</span>
-          </button>
-          <h2 className="text-white text-title truncate max-w-[180px]">
-            🎙️ {deckName}
-          </h2>
-          <div className="flex items-center gap-2">
+      <GameTopBar
+        title={deckName}
+        icon="mic"
+        sub="Voice Recall"
+        onClose={() => {
+          stopListening();
+          if (completed > 0) saveSession();
+          router.push('/flashcards');
+        }}
+        closeLabel="Close"
+        progress={<Meter pct={(currentIndex + (phase === 'reveal' ? 0.5 : 0)) / cards.length} />}
+        right={
+          <>
             {accumulatedXP > 0 && (
-              <span className="text-caption font-extrabold text-ink bg-star rounded-full px-2 py-0.5 tabular-nums relative">
+              <CountChip icon="star" tone="star">
                 {accumulatedXP} XP
                 <XPPopup xp={lastXP} triggerKey={xpTrigger} />
-              </span>
+              </CountChip>
             )}
-            <span className="text-caption font-bold text-white/70 tabular-nums">
+            <CountChip>
               {currentIndex + 1}/{cards.length}
-            </span>
-          </div>
-        </div>
-
-        {/* Progress bar */}
-        <div className="ui-meter max-w-md mx-auto mt-1.5 h-3">
-          <div
-            className="h-full bg-action rounded-full transition-[width] duration-300"
-            style={{ width: `${((currentIndex + (phase === 'reveal' ? 0.5 : 0)) / cards.length) * 100}%` }}
-          />
-        </div>
-      </div>
+            </CountChip>
+          </>
+        }
+      />
 
       {/* ── Card area ─────────────────────────────────────────────────────── */}
-      <div className="flex-1 flex flex-col items-center px-4 py-6 max-w-md mx-auto w-full">
-        {/* Power Level */}
-        <div className="mb-3 flex items-center gap-2">
-          <span className={`text-caption font-bold ${BOX_TEXT[card.leitnerBox || 0] ?? 'text-ink-muted'}`}>
-            {BOX_NAMES[card.leitnerBox || 0]}
-          </span>
-          <div className="flex gap-0.5">
-            {[1, 2, 3, 4, 5].map((lvl) => (
-              <div
-                key={lvl}
-                className={`w-5 h-1.5 rounded-full transition-[background-color] duration-300 ${
-                  lvl <= (card.leitnerBox || 0) ? (BOX_BAR[card.leitnerBox || 0] ?? 'bg-ink-muted') : 'bg-line'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
+      <div className="mx-auto w-full max-w-[760px] flex flex-col items-center gap-4 tab:gap-5">
+        <PowerLevel box={card.leitnerBox} />
 
         {/* Question card (front) */}
         <div
-          className={cardClass({ pop: true, pad: 'lg', className: 'w-full mb-5 text-center animate-flashcard-slide-up' })}
+          className={cardClass({ pop: true, pad: 'lg', className: 'w-full text-center animate-flashcard-slide-up' })}
           key={`${card.id}-front`}
         >
-          <p className="text-ink text-question leading-relaxed">{card.front}</p>
+          <p className="text-ink font-display text-heading tab:text-stage leading-snug [overflow-wrap:anywhere]">{card.front}</p>
           {card.formula && (
-            <div className="mt-3">
+            <div className="mt-3 max-w-full overflow-x-auto">
               <KatexRenderer latex={card.formula} displayMode className="text-ink text-title" />
             </div>
           )}
@@ -638,8 +541,8 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
 
         {/* ── Phase: Prompt ────────────────────────────────────────────────── */}
         {phase === 'prompt' && (
-          <div className="flex flex-col items-center gap-4 animate-fade-in">
-            <p className="text-label text-ink-muted text-center">
+          <div className="flex flex-col items-center gap-4 animate-fade-in text-center">
+            <p className="text-body font-bold text-ink-muted">
               Think about the answer, then say it out loud!
             </p>
 
@@ -647,12 +550,12 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
               type="button"
               onClick={startRecording}
               aria-label="Start speaking"
-              className="w-20 h-20 rounded-full flex items-center justify-center bg-action border-2 border-ink shadow-hard-sm transition-transform active:scale-95"
+              className="w-20 h-20 rounded-full grid place-items-center bg-action text-card border-2 border-ink shadow-hard-sm transition-[transform,box-shadow] active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs [--icon-fill:transparent]"
             >
-              <span className="text-3xl" aria-hidden="true">🎙️</span>
+              <Icon name="mic" size={40} />
             </button>
 
-            <p className="text-caption font-bold text-ink-muted">
+            <p className="text-label font-bold text-ink-muted">
               Tap to start · {speechSupported ? 'Voice capture on' : 'Self-check mode'}
             </p>
           </div>
@@ -662,20 +565,14 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
         {phase === 'recording' && (
           <div className="flex flex-col items-center gap-4 w-full animate-fade-in">
             {/* Timer bar */}
-            <div className="ui-meter w-full h-3">
-              <div
-                className={`h-full rounded-full transition-[width] duration-100 ${timerClass}`}
-                style={{ width: `${thinkPct * 100}%` }}
-              />
-            </div>
-            <span className="text-caption font-bold text-ink tabular-nums">
+            <Meter pct={thinkPct} low={thinkPct <= 0.2} label={`${thinkSecs} seconds left`} />
+            <span className="text-label font-extrabold text-ink tabular-nums">
               {thinkSecs}s
             </span>
 
             {/* Mic visualizer */}
-            <div className="w-20 h-20 rounded-full flex items-center justify-center bg-action border-2 border-ink animate-pulse"
-            >
-              <span className="text-3xl" aria-hidden="true">{isListening ? '🔊' : '🎙️'}</span>
+            <div className="w-20 h-20 rounded-full grid place-items-center bg-action text-card border-2 border-ink motion-safe:animate-pulse [--icon-fill:transparent]">
+              <Icon name={isListening ? 'sound-on' : 'mic'} size={40} />
             </div>
 
             <MicVisualizer active={isListening || thinkTimer > 0} />
@@ -684,22 +581,20 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
             {transcript && (
               <div className={cardClass({ pad: 'sm', className: 'w-full' })}>
                 <p className="text-caption font-bold text-ink-muted mb-0.5">You said:</p>
-                <p className="text-label text-ink italic">&ldquo;{transcript}&rdquo;</p>
+                <p className="text-body text-ink italic">&ldquo;{transcript}&rdquo;</p>
               </div>
             )}
 
             {!speechSupported && (
-              <p className="text-caption font-bold text-ink-muted text-center">
+              <p className="text-label font-bold text-ink-muted text-center">
                 Say your answer out loud — speaking helps you remember!
               </p>
             )}
 
             {/* Ready button */}
-            <Button onClick={revealAnswer}>Show answer ✨</Button>
+            <Button onClick={revealAnswer} icon="check">Show answer</Button>
 
-            <p className="text-caption text-ink-muted hidden sm:block">
-              Press Space to reveal
-            </p>
+            <KeysHint>Press Space to reveal</KeysHint>
           </div>
         )}
 
@@ -707,11 +602,11 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
         {phase === 'reveal' && (
           <div className="flex flex-col items-center gap-4 w-full animate-fade-in">
             {/* Answer card (back) */}
-            <div className={cardClass({ pad: 'lg', className: 'w-full bg-soft text-center animate-pop-in' })}>
-              <p className="text-caption text-ink-muted mb-1.5 font-bold">Answer</p>
-              <p className="text-ink text-question leading-relaxed">{card.back}</p>
+            <div className={cardClass({ pad: 'lg', className: 'w-full text-center animate-pop-in' })}>
+              <p className="mb-2"><span className="ui-chip bg-success-soft border-success text-success">Answer</span></p>
+              <p className="text-ink font-display text-heading tab:text-stage leading-snug [overflow-wrap:anywhere]">{card.back}</p>
               {card.formula && (
-                <div className="mt-2">
+                <div className="mt-2 max-w-full overflow-x-auto">
                   <KatexRenderer latex={card.formula} displayMode className="text-ink" />
                 </div>
               )}
@@ -721,24 +616,24 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
             {transcript && (
               <div className={cardClass({ pad: 'sm', className: 'w-full' })}>
                 <p className="text-caption font-bold text-ink-muted mb-0.5">You said:</p>
-                <p className="text-label text-ink italic">&ldquo;{transcript}&rdquo;</p>
+                <p className="text-body text-ink italic">&ldquo;{transcript}&rdquo;</p>
               </div>
             )}
 
-            <p className="text-label text-ink">Did you get it right?</p>
+            <p className="text-body font-extrabold text-ink">Did you get it right?</p>
 
             {/* Self-evaluation buttons */}
-            <div className="flex items-center gap-3 w-full max-w-[400px]">
-              <Button variant="secondary" className="flex-1" onClick={() => handleEvaluate(false)}>Not yet 📚</Button>
-              <Button variant="good" className="flex-1" onClick={() => handleEvaluate(true)}>Got it! 🎯</Button>
+            <div className="w-full">
+              <ActionBar aria-label="Did you get it right?" className="tab:justify-center">
+                <Button variant="secondary" icon="book" className="flex-1 tab:flex-none tab:min-w-[200px]" onClick={() => handleEvaluate(false)}>Not yet</Button>
+                <Button variant="good" icon="check" className="flex-1 tab:flex-none tab:min-w-[200px]" onClick={() => handleEvaluate(true)}>Got it!</Button>
+              </ActionBar>
             </div>
 
-            <p className="text-caption text-ink-muted hidden sm:block">
-              ← A = Not yet &nbsp;·&nbsp; D → = Got it
-            </p>
+            <KeysHint>A or left arrow = Not yet · D or right arrow = Got it</KeysHint>
           </div>
         )}
       </div>
-    </div>
+    </GameScreen>
   );
 }

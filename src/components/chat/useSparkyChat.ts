@@ -7,6 +7,7 @@ import type { ScreenContext } from '@/lib/sparkyContext';
 import { PHOTO_NOTE } from '@/lib/chatPhotoNote';
 import { extractVisual } from '@/lib/visuals/spec';
 import { useStudent } from '@/components/shell/StudentProvider';
+import type { IconName } from '@/components/ui/Icon';
 
 // Shared across the full /chat page AND the floating Sparky widget so both
 // surfaces drive one conversation (persisted session id below).
@@ -65,22 +66,26 @@ async function toAttachment(file: File): Promise<ChatAttachment> {
 }
 
 // ── Quick reply chips — grade-aware ───────────────────────────────────────────
+// Each chip is a drawn icon and its words; `message` is what is sent to Sparky.
 
-export const QUICK_REPLIES_BASE = [
-  { label: 'Quiz me! 🎯',                message: 'Quiz me on something from my recent topics!' },
-  { label: 'Help with homework 📝',       message: "I'm stuck on my homework. Can you help me?" },
-  { label: 'What should I practice? 🤔', message: 'What topic should I practice next?' },
+/** A suggestion chip: the words on it, its drawn icon, and the message it sends. */
+export interface ChatChip { label: string; message: string; icon: IconName }
+
+export const QUICK_REPLIES_BASE: ChatChip[] = [
+  { label: 'Quiz me!',                message: 'Quiz me on something from my recent topics!', icon: 'target' },
+  { label: 'Help with homework',      message: "I'm stuck on my homework. Can you help me?", icon: 'pencil-pad' },
+  { label: 'What should I practise?', message: 'What topic should I practice next?', icon: 'lightbulb' },
 ];
 
-export const QUICK_REPLIES_BY_GRADE: Record<number, Array<{ label: string; message: string }>> = {
-  2: [{ label: 'Counting 🔢', message: 'Help me understand counting and numbers!' }, { label: 'Addition ➕', message: 'Can you explain addition with examples?' }],
-  3: [{ label: 'Multiplication ✖️', message: 'Help me with multiplication tables!' }, { label: 'Fractions 🍕', message: 'Help me understand fractions!' }],
-  4: [{ label: 'Decimals 📊', message: 'Can you explain decimals to me in a simple way?' }, { label: 'BODMAS 🧮', message: 'Can you explain BODMAS with an example?' }],
-  5: [{ label: 'Percentages %', message: 'Help me understand percentages!' }, { label: 'Algebra 🔤', message: 'Can you explain algebra basics?' }],
-  6: [{ label: 'Ratios ⚖️', message: 'Help me understand ratios and proportions!' }, { label: 'Geometry 📐', message: 'Can you explain geometry concepts?' }],
-  7: [{ label: 'Linear equations 📝', message: 'Help me solve linear equations!' }, { label: 'Integers 🔢', message: 'Can you explain integers?' }],
-  8: [{ label: 'Quadratics ²', message: 'Help me understand quadratic equations!' }, { label: 'Statistics 📊', message: 'Can you explain statistics?' }],
-  9: [{ label: 'Trigonometry 📐', message: 'Help me understand trigonometry!' }, { label: 'Polynomials 🔤', message: 'Can you explain polynomials?' }],
+export const QUICK_REPLIES_BY_GRADE: Record<number, ChatChip[]> = {
+  2: [{ label: 'Counting', message: 'Help me understand counting and numbers!', icon: 'counting' }, { label: 'Addition', message: 'Can you explain addition with examples?', icon: 'add-subtract' }],
+  3: [{ label: 'Multiplication', message: 'Help me with multiplication tables!', icon: 'multiply-divide' }, { label: 'Fractions', message: 'Help me understand fractions!', icon: 'fractions' }],
+  4: [{ label: 'Decimals', message: 'Can you explain decimals to me in a simple way?', icon: 'decimals' }, { label: 'BODMAS', message: 'Can you explain BODMAS with an example?', icon: 'bodmas' }],
+  5: [{ label: 'Percentages', message: 'Help me understand percentages!', icon: 'percentage' }, { label: 'Algebra', message: 'Can you explain algebra basics?', icon: 'algebra' }],
+  6: [{ label: 'Ratios', message: 'Help me understand ratios and proportions!', icon: 'ratio' }, { label: 'Geometry', message: 'Can you explain geometry concepts?', icon: 'geometry' }],
+  7: [{ label: 'Linear equations', message: 'Help me solve linear equations!', icon: 'equations' }, { label: 'Integers', message: 'Can you explain integers?', icon: 'integers' }],
+  8: [{ label: 'Quadratics', message: 'Help me understand quadratic equations!', icon: 'algebra' }, { label: 'Statistics', message: 'Can you explain statistics?', icon: 'data' }],
+  9: [{ label: 'Trigonometry', message: 'Help me understand trigonometry!', icon: 'triangles' }, { label: 'Polynomials', message: 'Can you explain polynomials?', icon: 'algebra' }],
 };
 
 export function getQuickReplies(grade: number) {

@@ -6,44 +6,40 @@
 // panel, which is also when `useSparkyChat` fetches the chat history. After
 // that it stays mounted (hidden while closed) so the conversation is kept.
 
-import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Sparky from '@/components/Sparky';
-import { buttonClass } from '@/components/ui/Button';
-import MessageBubble, { plainReply } from '@/components/chat/MessageBubble';
-import TypingDots from '@/components/chat/TypingDots';
+import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
+import MessageBubble from '@/components/chat/MessageBubble';
 import ChatComposer from '@/components/chat/ChatComposer';
-import { useSparkyChat, getQuickReplies } from '@/components/chat/useSparkyChat';
+import {
+  StreamingReply, TypingReply, ChatGettingReady, SuggestionChips, DailyCapNote, RemainingNote,
+} from '@/components/chat/ChatParts';
+import { useSparkyChat, getQuickReplies, type ChatChip } from '@/components/chat/useSparkyChat';
 import { useVoiceLoop } from '@/components/chat/useVoiceLoop';
-import VisualBoard from '@/components/visuals/VisualBoard';
 import { extractVisual } from '@/lib/visuals/spec';
 import { useScreenContext, type ScreenContext } from '@/lib/sparkyContext';
 
 // ── Per-screen suggestion chips ───────────────────────────────────────────────
+// A drawn icon and the words; `message` is what is sent to Sparky.
 
-interface Suggestion { label: string; message: string }
-
-function getSuggestions(ctx: ScreenContext | null, grade: number): Suggestion[] {
+function getSuggestions(ctx: ScreenContext | null, grade: number): ChatChip[] {
   if (ctx?.screen === 'practice' && ctx.questionText) {
     return [
-      { label: 'Give me a hint 💡', message: 'Can you give me a hint for the question on my screen?' },
-      { label: "I'm stuck 😅",     message: "I'm stuck on the question on my screen. Can you guide me?" },
-      { label: 'Show me a similar one 📘', message: 'Can you show me a worked example of a similar question?' },
+      { label: 'Give me a hint', message: 'Can you give me a hint for the question on my screen?', icon: 'hint' },
+      { label: "I'm stuck", message: "I'm stuck on the question on my screen. Can you guide me?", icon: 'lightbulb' },
+      { label: 'Show me a similar one', message: 'Can you show me a worked example of a similar question?', icon: 'book' },
     ];
   }
   if (ctx?.screen === 'lesson' || ctx?.screen === 'learn') {
     return [
-      { label: 'Explain simply ✨',   message: 'Can you explain this topic to me simply?' },
-      { label: 'Give an example 📘',  message: 'Can you give me an example for this topic?' },
+      { label: 'Explain simply', message: 'Can you explain this topic to me simply?', icon: 'sparkle' },
+      { label: 'Give an example', message: 'Can you give me an example for this topic?', icon: 'book' },
     ];
   }
   // Fallback: existing grade-aware quick replies.
   return getQuickReplies(grade);
 }
-
-// A 48px icon button on the ink bar (the same shape as PageHeader's back arrow).
-const HEADER_BTN =
-  'shrink-0 w-12 h-12 rounded-tile flex items-center justify-center text-white text-xl active:scale-95 transition-transform';
 
 export interface SparkyPanelProps {
   open: boolean;
@@ -108,157 +104,72 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
       });
   }
 
+  // Escape closes the panel (it is not modal: the page behind stays usable).
+  useEffect(() => {
+    if (!open) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') onClose();
+    }
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
-  // No backdrop: the page stays visible and usable behind it.
-  // Phones and tablets: a sheet over the lower half of the screen (the
-  // question stays in view above it), stretchable with the header button.
-  // Wide screens: a panel docked at the right, beside the page.
   return (
-    <div
-      className={`fixed z-[70] flex flex-col bg-paper border-ink animate-slide-up bottom-0 left-[var(--shell-left,0px)] right-0 max-w-lg mx-auto rounded-t-card border-t-2 border-x-2 ${
-        tall ? 'h-[88dvh]' : 'h-[56dvh]'
-      } min-[1360px]:left-auto min-[1360px]:right-4 min-[1360px]:bottom-4 min-[1360px]:mx-0 min-[1360px]:w-[400px] min-[1360px]:max-w-none min-[1360px]:h-[min(78dvh,700px)] min-[1360px]:rounded-card min-[1360px]:border-2 min-[1360px]:shadow-hard`}
-      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
-      role="dialog"
-      aria-label="Sparky chat"
-    >
-      {/* Header */}
-      {/* A compact bar, not PageHeader: this is a sheet over a page that has its own header. */}
-      <div className="bg-ink pl-4 pr-2 min-h-[64px] py-2 flex items-center gap-1 flex-shrink-0 rounded-t-card">
-        <Sparky mood="happy" size={32} />
-        <div className="flex-1 min-w-0 ml-1">
-          <p className="text-white font-display text-title truncate">Sparky</p>
-          <p className="text-white/70 text-caption truncate">
-            {ctx?.topicName ? `Helping with ${ctx.topicName}` : 'Maths tutor · Online'}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={startNewChat}
-          disabled={isLoading}
-          aria-label="New chat"
-          className="shrink-0 min-h-[48px] px-3 rounded-control border-2 border-white/70 text-white text-label font-extrabold active:scale-95 transition-transform disabled:opacity-45"
-        >
-          New
-        </button>
-        {/* Not while a reply is arriving: leaving now would lose the rest of it. */}
-        {isLoading ? (
-          <button type="button" disabled aria-label="Open full screen" className={`${HEADER_BTN} opacity-45`}>
-            <span aria-hidden="true">⤢</span>
-          </button>
-        ) : (
-          <Link href="/chat" aria-label="Open full screen" title="Open full screen" className={HEADER_BTN}>
-            <span aria-hidden="true">⤢</span>
-          </Link>
-        )}
-        <button
-          type="button"
-          onClick={() => setTall((t) => !t)}
-          aria-label={tall ? 'Make the chat smaller' : 'Make the chat taller'}
-          aria-pressed={tall}
-          className={`min-[1360px]:hidden ${HEADER_BTN}`}
-        >
-          <span aria-hidden="true">{tall ? '▾' : '▴'}</span>
-        </button>
-        <button type="button" onClick={onClose} aria-label="Close" className={HEADER_BTN}>
-          <span aria-hidden="true">✕</span>
-        </button>
-      </div>
+    <PanelFrame
+      tall={tall}
+      header={
+        <PanelHeader
+          subtitle={ctx?.topicName ? `Helping with ${ctx.topicName}` : 'Maths tutor · Online'}
+          busy={isLoading}
+          tall={tall}
+          onNewChat={startNewChat}
+          onToggleTall={() => setTall((t) => !t)}
+          onClose={onClose}
+        />
+      }
+      question={
+        screenQuestion ? (
+          <ScreenQuestion
+            question={screenQuestion}
+            offer={canOfferHelp && !rateLimited}
+            busy={isLoading}
+            onHelp={helpWithScreenQuestion}
+          />
+        ) : null
+      }
+      messages={
+        <>
+          {!initialized && <ChatGettingReady size={64} />}
 
-      {/* The question on screen, with the default action */}
-      {screenQuestion && (
-        <div className="bg-card border-b-2 border-line px-4 py-3 flex-shrink-0">
-          <p className="text-caption text-ink-muted">The question on your screen</p>
-          <p className="text-label text-ink mt-0.5 line-clamp-2">{screenQuestion}</p>
-          {canOfferHelp && !rateLimited && (
-            <button
-              type="button"
-              onClick={helpWithScreenQuestion}
-              disabled={isLoading}
-              className={buttonClass({ full: true, className: 'mt-2' })}
-            >
-              Help me with this question
-            </button>
-          )}
-        </div>
-      )}
+          {initialized && messages.map((msg) => (
+            <MessageBubble key={msg.id} msg={msg} studentInitial={studentInitial} />
+          ))}
 
-      {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-4 py-4">
-        {!initialized && (
-          <div className="flex flex-col items-center justify-center h-full gap-3">
-            <div className="animate-sparky-bounce">
-              <Sparky mood="thinking" size={64} />
-            </div>
-            <p className="text-ink-muted text-label" role="status">Getting ready…</p>
-          </div>
-        )}
+          {live.text && <StreamingReply text={live.text} visual={live.visual} />}
 
-        {initialized && messages.map((msg) => (
-          <MessageBubble key={msg.id} msg={msg} studentInitial={studentInitial} />
-        ))}
+          {isLoading && !live.text && <TypingReply />}
 
-        {live.text && (
-          <div className="flex items-end gap-2 mb-3">
-            <div className="flex-shrink-0">
-              <Sparky mood="thinking" size={36} />
-            </div>
-            <div className={`bg-card rounded-card rounded-bl-sm px-4 py-2.5 border-2 border-line ${live.visual ? 'w-[92%]' : 'max-w-[85%]'}`}>
-              {live.visual && (
-                <div className="mb-3 pb-3 border-b-2 border-line">
-                  <VisualBoard spec={live.visual} />
-                </div>
-              )}
-              <p className="text-label leading-relaxed text-ink font-medium whitespace-pre-wrap [overflow-wrap:anywhere]">{plainReply(live.text)}</p>
-              <span className="inline-block w-1 h-4 bg-action animate-pulse ml-0.5 rounded" />
-            </div>
-          </div>
-        )}
-
-        {isLoading && !live.text && (
-          <div className="flex items-end gap-2 mb-3">
-            <Sparky mood="thinking" size={36} />
-            <div className="bg-card rounded-card rounded-bl-sm border-2 border-line">
-              <TypingDots />
-            </div>
-          </div>
-        )}
-
-        <div ref={messagesEndRef} />
-      </div>
-
-      {/* Suggestion chips */}
-      {!isLoading && !rateLimited && (
-        <div className="px-4 pb-2 flex-shrink-0">
-          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
-            {suggestions.map((s) => (
-              <button
-                key={s.label}
-                onClick={() => sendMessage(s.message, ctx, { usePhoto: false })}
-                disabled={isLoading}
-                className="flex-shrink-0 bg-card border-2 border-line text-ink text-caption font-bold rounded-full px-3.5 hover:border-ink transition-colors whitespace-nowrap min-h-[48px]"
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Input */}
-      <div className="bg-card px-4 py-3 flex-shrink-0 border-t-2 border-line">
-        {rateLimited ? (
-          <p className="text-center text-ink-muted text-label py-2">
-            Daily limit reached 🌟 See you tomorrow!
-          </p>
+          <div ref={messagesEndRef} />
+        </>
+      }
+      chips={
+        !isLoading && !rateLimited ? (
+          <SuggestionChips
+            chips={suggestions}
+            onPick={(s) => sendMessage(s.message, ctx, { usePhoto: false })}
+            disabled={isLoading}
+            wrap={false}
+          />
+        ) : null
+      }
+      composer={
+        rateLimited ? (
+          <DailyCapNote />
         ) : (
           <>
-            {remaining !== null && remaining <= 5 && (
-              <p className="text-center text-hint-ink text-caption mb-2">
-                ⚡ {remaining} {remaining === 1 ? 'chat' : 'chats'} left today
-              </p>
-            )}
+            {remaining !== null && remaining <= 5 && <RemainingNote remaining={remaining} />}
             <ChatComposer
               input={input}
               setInput={setInput}
@@ -277,8 +188,142 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
               onVoiceStop={voice.stop}
             />
           </>
-        )}
+        )
+      }
+    />
+  );
+}
+
+// ── The panel's frame and header (also drawn by the developer story) ─────────
+
+/**
+ * The panel (Notebook look). No backdrop: the page stays visible and usable
+ * behind it.
+ *   Phones and tablets: a sheet over the lower half of the screen (the
+ *     question stays in view above it), stretchable with the header button;
+ *     beside the rail on a tablet, at most 640px wide.
+ *   From 1360px: a panel docked at the bottom right, beside the page.
+ */
+export function PanelFrame({
+  tall,
+  header,
+  question,
+  messages,
+  chips,
+  composer,
+  className = '',
+}: {
+  tall: boolean;
+  header: ReactNode;
+  question?: ReactNode;
+  messages: ReactNode;
+  chips?: ReactNode;
+  composer: ReactNode;
+  /** Positioning override (the developer story draws it in place). */
+  className?: string;
+}) {
+  return (
+    <div
+      className={
+        className ||
+        `fixed z-[70] flex flex-col bg-paper border-ink animate-slide-up bottom-0 left-[var(--shell-left,0px)] right-0 mx-auto rounded-t-card border-t-2 border-x-2 shadow-[0_-4px_0_rgb(var(--color-ink-rgb)/0.12)] tab:max-w-[640px] ${
+          tall ? 'h-[88dvh]' : 'h-[56dvh]'
+        } lap:left-auto lap:right-4 lap:bottom-4 lap:mx-0 lap:w-[400px] lap:max-w-none lap:h-[min(78dvh,700px)] lap:rounded-card lap:border-2 lap:shadow-hard-lg`
+      }
+      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      role="dialog"
+      aria-label="Sparky chat"
+    >
+      {header}
+      {question}
+      <div className="flex-1 min-h-0 overflow-y-auto px-4 py-4">{messages}</div>
+      {chips ? <div className="px-4 pb-1 flex-shrink-0">{chips}</div> : null}
+      <div className="bg-card px-4 py-3 flex-shrink-0 border-t-2 border-ink">{composer}</div>
+    </div>
+  );
+}
+
+/** The panel's ink bar: Sparky, who he is helping, New, full screen, taller, close. */
+export function PanelHeader({
+  subtitle,
+  busy,
+  tall,
+  onNewChat,
+  onToggleTall,
+  onClose,
+}: {
+  subtitle: string;
+  busy: boolean;
+  tall: boolean;
+  onNewChat: () => void;
+  onToggleTall: () => void;
+  onClose: () => void;
+}) {
+  // A compact bar, not PageHeader: this is a sheet over a page that has its own header.
+  return (
+    <div className="bg-ink pl-4 pr-2 min-h-[64px] py-2 flex items-center gap-1 flex-shrink-0 rounded-t-card [--sparky-line:white]">
+      <Sparky mood="hello" size={32} />
+      <div className="flex-1 min-w-0 ml-1">
+        <p className="text-card font-display text-title truncate">Sparky</p>
+        <p className="text-card/70 text-caption font-bold truncate">{subtitle}</p>
       </div>
+      <button
+        type="button"
+        onClick={onNewChat}
+        disabled={busy}
+        aria-label="New chat"
+        className="shrink-0 min-h-[48px] px-3 rounded-control border-2 border-card/70 text-card text-label font-extrabold active:scale-95 transition-transform disabled:opacity-45"
+      >
+        New
+      </button>
+      {/* Not while a reply is arriving: leaving now would lose the rest of it. */}
+      <IconButton label="Open full screen" icon="arrow-right" href="/chat" onDark disabled={busy} />
+      <span className="lap:hidden">
+        <IconButton
+          label={tall ? 'Make the chat smaller' : 'Make the chat taller'}
+          icon={<span className={`inline-flex transition-transform ${tall ? '' : 'rotate-180'}`}><SmallChevron /></span>}
+          pressed={tall}
+          onDark
+          onClick={onToggleTall}
+        />
+      </span>
+      <IconButton label="Close" icon="close" onDark onClick={onClose} />
+    </div>
+  );
+}
+
+/** The chevron for "taller / smaller", as a drawn icon. */
+function SmallChevron() {
+  return (
+    <svg viewBox="0 0 32 32" width={26} height={26} fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 12l7 8 7-8" />
+    </svg>
+  );
+}
+
+/** The practice question on screen, with "Help me with this question". */
+export function ScreenQuestion({
+  question,
+  offer,
+  busy,
+  onHelp,
+}: {
+  question: string;
+  offer: boolean;
+  busy: boolean;
+  onHelp: () => void;
+}) {
+  return (
+    <div className="bg-card border-b-2 border-ink px-4 py-3 flex-shrink-0">
+      <p className="text-caption font-bold text-ink-muted">The question on your screen</p>
+      <p className="text-label font-semibold text-ink mt-0.5 line-clamp-2">{question}</p>
+      {offer && (
+        <div className="mt-2">
+          <Button full icon="hint" onClick={onHelp} disabled={busy}>
+            Help me with this question
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
