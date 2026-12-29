@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import Confetti from '@/components/Confetti';
-import DuoButton from '@/components/DuoButton';
 import KatexRenderer from '@/components/KatexRenderer';
 import ShareSheet from '@/components/ShareSheet';
 import FigureView from '@/components/figures/FigureView';
@@ -11,6 +11,15 @@ import StepPlayer, { hasSolutionSteps } from '@/components/figures/StepPlayer';
 import { TOPIC_TREE } from '@/data/topicTree';
 import type { TopicNode } from '@/data/topicTree';
 import { matchesSubTopicKey } from '@/lib/sharedUtils';
+import PageHeader from '@/components/ui/PageHeader';
+import Button from '@/components/ui/Button';
+import Card from '@/components/ui/Card';
+import SectionTitle from '@/components/ui/SectionTitle';
+import { StatusPill } from '@/components/ui/ListRow';
+import type { RowTone } from '@/components/ui/ListRow';
+import { masteryBand } from '@/lib/masteryBand';
+import type { MasteryBandId } from '@/lib/masteryBand';
+import TestResultsLoading from './loading';
 import type { MockTestDetail, MockTestResponse, TopicResult, Recommendation } from '@/types';
 
 // ── Topic metadata ────────────────────────────────────────────────────────────
@@ -62,13 +71,33 @@ function formatTime(ms: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
-function getGradeBand(pct: number): { label: string; color: string } {
-  if (pct >= 90) return { label: 'Outstanding! 🏆', color: 'text-success' };
-  if (pct >= 80) return { label: 'Excellent! ⭐',   color: 'text-success' };
-  if (pct >= 70) return { label: 'Good work! 👍',   color: 'text-ink' };
-  if (pct >= 60) return { label: 'Keep going! 💪',  color: 'text-hint-ink' };
-  return { label: 'More practice needed 📚', color: 'text-retry' };
+/** The headline for the score. Always kind: it cheers the effort, never judges the child. */
+function getGradeBand(pct: number): { label: string } {
+  if (pct >= 90) return { label: 'Outstanding! 🏆' };
+  if (pct >= 80) return { label: 'Excellent! ⭐' };
+  if (pct >= 70) return { label: 'Good work! 👍' };
+  if (pct >= 60) return { label: 'Keep going! 💪' };
+  return { label: 'Good effort! 🌱' };
 }
+
+/** The kind of test, in the words the Tests screen uses. */
+function typeLabel(type: string): string {
+  if (type === 'quick') return 'Quick test';
+  if (type === 'half') return 'Half paper';
+  if (type === 'ipm') return 'Full mock';
+  if (type === 'pyq') return 'Past paper';
+  if (type === 'mega') return 'Mega final';
+  return 'Full paper';
+}
+
+/** The pill colour for each mastery band (the words and colours come from masteryBand()). */
+const BAND_TONE: Record<MasteryBandId, RowTone> = {
+  not_started: 'neutral',
+  keep_practising: 'retry',
+  getting_there: 'hint',
+  strong: 'strong',
+  mastered: 'success',
+};
 
 // ── Topic of a question ───────────────────────────────────────────────────────
 
@@ -162,24 +191,33 @@ function ScoreRing({ pct, score, total }: { pct: number; score: number; total: n
   const r = 54;
   const circ = 2 * Math.PI * r;
   const dash = circ * (pct / 100);
-  const color = pct >= 70 ? '#12805c' : pct >= 40 ? '#f5a400' : '#c62f3d';
-  const trackColor = pct >= 70 ? '#dff6ea' : pct >= 40 ? '#fff1b8' : '#fde8ea';
+  // The ring takes its colour from the mastery band (drawn in the current text colour).
+  const band = masteryBand(pct);
 
   return (
-    <div className="relative inline-flex items-center justify-center">
-      <svg width="140" height="140" className="-rotate-90">
-        <circle cx="70" cy="70" r={r} fill="none" stroke={trackColor} strokeWidth="12" />
+    <div className="relative inline-flex items-center justify-center" role="img" aria-label={`${score} out of ${total}`}>
+      <svg width="140" height="140" className={`-rotate-90 ${band.text}`} aria-hidden="true">
+        <circle cx="70" cy="70" r={r} fill="none" className="stroke-line" strokeWidth="12" />
         <circle
-          cx="70" cy="70" r={r} fill="none" stroke={color} strokeWidth="12"
+          cx="70" cy="70" r={r} fill="none" stroke="currentColor" strokeWidth="12"
           strokeDasharray={`${dash} ${circ}`}
           strokeLinecap="round"
           style={{ transition: 'stroke-dasharray 1.2s ease-out' }}
         />
       </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-3xl font-extrabold text-ink">{score}</span>
-        <span className="text-ink-muted text-sm font-bold">/{total}</span>
+      <div className="absolute inset-0 flex flex-col items-center justify-center" aria-hidden="true">
+        <span className="font-display text-display text-ink">{score}</span>
+        <span className="text-ink-muted text-label">/{total}</span>
       </div>
+    </div>
+  );
+}
+
+/** A thin bar for "how much of this was right", coloured by the mastery band. */
+function BandMeter({ fraction, barClass }: { fraction: number; barClass: string }) {
+  return (
+    <div className="ui-meter h-2.5" aria-hidden="true">
+      <div className={`h-full transition-[width] ${barClass}`} style={{ width: `${fraction * 100}%` }} />
     </div>
   );
 }
@@ -188,7 +226,6 @@ function ScoreRing({ pct, score, total }: { pct: number; score: number; total: n
 
 function QuestionAccordion({ r, idx }: { r: MockTestResponse; idx: number }) {
   const [open, setOpen] = useState(false);
-  const router = useRouter();
   if (!r.question) return null;
 
   const q = r.question;
@@ -203,22 +240,33 @@ function QuestionAccordion({ r, idx }: { r: MockTestResponse; idx: number }) {
     r.selectedAnswer === 'C' ? q.misconceptionC :
     r.selectedAnswer === 'D' ? q.misconceptionD : '';
 
+  const mark = r.isCorrect
+    ? { icon: '✅', word: 'Right' }
+    : r.selectedAnswer
+      ? { icon: '🟡', word: 'Not yet' }
+      : { icon: '⬜', word: 'Skipped' };
+
   return (
-    <div className="bg-white border-2 border-line rounded-card overflow-hidden">
+    <Card pad="none" className="overflow-hidden">
       <button
+        type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-soft transition-colors"
+        aria-expanded={open}
+        className="w-full min-h-[56px] text-left px-4 py-3 flex items-center gap-3 hover:bg-soft transition-colors"
       >
-        <span className="text-xs font-extrabold text-ink-muted w-8 flex-shrink-0">Q{idx + 1}</span>
-        <span className="flex-1 text-sm font-semibold text-ink line-clamp-1">{q.questionText}</span>
-        <span className="text-xs text-ink-muted flex-shrink-0">{r.timeTakenMs ? formatMs(r.timeTakenMs) : '—'}</span>
-        <span className="text-lg flex-shrink-0">{r.isCorrect ? '✅' : r.selectedAnswer ? '❌' : '⬜'}</span>
-        <span className="text-ink-muted text-sm">{open ? '▲' : '▼'}</span>
+        <span className="text-caption text-ink-muted w-8 flex-shrink-0">Q{idx + 1}</span>
+        <span className="flex-1 min-w-0 text-label text-ink line-clamp-1">{q.questionText}</span>
+        <span className="text-caption text-ink-muted flex-shrink-0">{r.timeTakenMs ? formatMs(r.timeTakenMs) : '—'}</span>
+        <span className="text-title flex-shrink-0">
+          <span aria-hidden="true">{mark.icon}</span>
+          <span className="sr-only">{mark.word}</span>
+        </span>
+        <span className="text-ink-muted text-caption flex-shrink-0" aria-hidden="true">{open ? '▲' : '▼'}</span>
       </button>
 
       {open && (
         <div className="px-4 pb-4 border-t-2 border-line pt-3 space-y-3">
-          <p className="text-ink text-sm font-medium">{q.questionText}</p>
+          <p className="text-ink text-body">{q.questionText}</p>
           {q.questionLatex && <KatexRenderer latex={q.questionLatex} />}
           {q.visual && q.visual.figure && <FigureView spec={q.visual.figure} />}
 
@@ -228,45 +276,46 @@ function QuestionAccordion({ r, idx }: { r: MockTestResponse; idx: number }) {
               const isCorrect  = q.correctAnswer === key;
               const cls =
                 isCorrect  ? 'bg-success-soft border-success text-ink' :
-                isSelected ? 'bg-retry-soft border-retry text-retry' :
-                             'bg-white border-line text-ink-muted';
+                isSelected ? 'bg-retry-soft border-retry text-ink' :
+                             'bg-card border-line text-ink-muted';
               return (
-                <div key={key} className={`flex items-center gap-2 px-3 py-2 rounded-control border-2 text-sm font-bold ${cls}`}>
+                <div key={key} className={`flex items-center gap-2 px-3 py-2 min-h-[48px] rounded-control border-2 text-label ${cls}`}>
                   <span className="font-extrabold w-5 flex-shrink-0">{key}</span>
-                  <span>{text}</span>
-                  {isCorrect && <span className="ml-auto text-success">✓</span>}
-                  {isSelected && !isCorrect && <span className="ml-auto text-retry">✗</span>}
+                  <span className="flex-1 min-w-0">{text}</span>
+                  {isCorrect && (
+                    <span className="flex-shrink-0 text-caption text-success">
+                      ✓ {isSelected ? 'Your answer' : 'Right answer'}
+                    </span>
+                  )}
+                  {isSelected && !isCorrect && <span className="flex-shrink-0 text-caption text-retry">Your answer</span>}
                 </div>
               );
             })}
           </div>
 
           {!r.isCorrect && misconception && (
-            <div className="bg-hint border-2 border-dashed border-hint-ink rounded-control px-3 py-2">
-              <p className="text-xs font-extrabold text-hint-ink mb-0.5">💡 Common mistake</p>
-              <p className="text-xs text-hint-ink font-medium">{misconception}</p>
+            <div className="ui-hint">
+              <p className="text-caption mb-0.5"><span aria-hidden="true">💡</span> Common mistake</p>
+              <p className="text-label">{misconception}</p>
             </div>
           )}
 
           {/* The solution, one step at a time, with the figure for each step */}
           {hasSolutionSteps(q) && (
-            <div className="bg-white border-2 border-line rounded-control p-3">
-              <p className="text-sm font-extrabold text-ink mb-3">
+            <div className="bg-card border-2 border-line rounded-control p-3">
+              <p className="text-label font-extrabold text-ink mb-3">
                 <span aria-hidden="true">📖</span> Step by step
               </p>
               <StepPlayer question={q} />
             </div>
           )}
 
-          <button
-            onClick={() => router.push(topicBucketFor(q).href)}
-            className="w-full min-h-[40px] rounded-control bg-white border-2 border-ink shadow-hard-sm text-ink font-bold text-sm hover:bg-soft transition-colors"
-          >
-            Practice similar →
-          </button>
+          <Button variant="secondary" full href={topicBucketFor(q).href}>
+            Practise similar →
+          </Button>
         </div>
       )}
-    </div>
+    </Card>
   );
 }
 
@@ -315,11 +364,7 @@ export default function TestResultsPage() {
   }, [testId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (loading || !test) {
-    return (
-      <div className="min-h-screen bg-paper flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-line border-t-action rounded-full animate-spin" />
-      </div>
-    );
+    return <TestResultsLoading />;
   }
 
   const score    = test.score ?? 0;
@@ -341,20 +386,45 @@ export default function TestResultsPage() {
     ? new Date(test.completedAt).getTime() - new Date(test.startedAt).getTime()
     : null;
 
-  // Slowest questions for time analysis
+  // The questions that took the longest, for the time section
   const slowest = [...test.responses]
     .filter((r) => r.timeTakenMs > 0)
     .sort((a, b) => b.timeTakenMs - a.timeTakenMs)
     .slice(0, 10);
   const avgTimeMs = test.responses.reduce((s, r) => s + (r.timeTakenMs ?? 0), 0) / total;
 
+  // topicResults runs from the topic that needs most practice to the strongest.
+  const strongestTopic = topicResults.length > 0 ? topicResults[topicResults.length - 1] : null;
+  // The one next step: the topic where practice helps most (none when every topic was all right).
+  const nextTopic = topicResults.length > 0 && topicResults[0].accuracy < 1 ? topicResults[0] : null;
+  // Shown strongest first, so the list opens with what went well.
+  const topicsStrongestFirst = [...topicResults].reverse();
+
+  // What went well: always at least one true, kind line.
+  const hardRight = diffBreakdown[2].correct;
+  const wentWell: string[] = [];
+  wentWell.push(score > 0
+    ? `You got ${score} of ${total} right.`
+    : 'You sat a whole test. That takes courage!');
+  // Not when that topic is also the one to practise next: the two lines would pull against each other.
+  if (strongestTopic && strongestTopic.correct > 0 && strongestTopic !== nextTopic) {
+    wentWell.push(`Your best topic was ${strongestTopic.topicName}: ${strongestTopic.correct} of ${strongestTopic.total} right.`);
+  }
+  if (hardRight > 0) {
+    wentWell.push(`You cracked ${hardRight} hard question${hardRight !== 1 ? 's' : ''}.`);
+  }
+
   const SECTIONS = [
     { id: 'topics',    label: '📊 Topics'    },
     { id: 'difficulty',label: '📈 Difficulty' },
     { id: 'time',      label: '⏱ Time'       },
     { id: 'playback',  label: '📋 All Qs'    },
-    { id: 'plan',      label: '🗺 Study Plan' },
+    { id: 'plan',      label: '🗺 Study plan' },
   ];
+
+  const priorityRecs = recommendations.filter((r) => r.type === 'priority');
+  const speedRecs    = recommendations.filter((r) => r.type === 'speed');
+  const strengthRecs = recommendations.filter((r) => r.type === 'strength');
 
   return (
     <div className="min-h-screen bg-paper pb-8">
@@ -381,247 +451,262 @@ export default function TestResultsPage() {
         />
       )}
 
-      {/* ── Score header ─────────────────────────────────────────────────── */}
-      <div className="bg-white border-b-2 border-ink px-4 pt-8 pb-6 text-center">
-        <ScoreRing pct={pct} score={score} total={total} />
-        <h1 className={`text-display mt-3 ${grade.color}`}>{grade.label}</h1>
-        <p className="text-ink-muted text-sm font-semibold mt-1">
-          {pct}% accuracy
-          {timeUsedMs != null && ` · ${formatTime(timeUsedMs)} used`}
-        </p>
-        <div className="mt-2 flex items-center justify-center gap-2">
-          <span className="inline-block bg-soft text-ink border-2 border-line text-xs font-extrabold px-3 py-1 rounded-full">
-            {test.type === 'quick' ? 'Quick Test' : test.type === 'half' ? 'Half Paper' : test.type === 'ipm' ? 'IPM Blueprint' : test.type === 'pyq' ? 'Past Year Paper' : test.type === 'mega' ? 'Mega Final' : 'Full Paper'}
-          </span>
-          <button
-            onClick={() => setShowShare(true)}
-            style={{ minHeight: 0 }}
-            className="bg-white hover:bg-soft text-ink border-2 border-ink text-xs font-extrabold px-3 py-1 rounded-full transition-colors"
-          >
-            📤 Share
-          </button>
-        </div>
-      </div>
+      <PageHeader title="Your results" subtitle={typeLabel(test.type)} backHref="/test" backLabel="Back to tests" />
 
-      {/* ── Section tabs ─────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-40 bg-white border-b-2 border-line overflow-x-auto">
-        <div className="flex px-2 py-2 gap-1 min-w-max">
-          {SECTIONS.map((s) => (
-            <button
-              key={s.id}
-              onClick={() => setActiveSection(s.id)}
-              className={`px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition-colors ${
-                activeSection === s.id
-                  ? 'bg-action text-white'
-                  : 'text-ink-muted hover:text-ink hover:bg-soft'
-              }`}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      <div className="max-w-lg mx-auto px-4 pt-5 space-y-6">
 
-      <div className="px-4 pt-4 space-y-4">
+        {/* ── The score, and what went well ────────────────────────────────── */}
+        <Card pop pad="lg" className="text-center">
+          <ScoreRing pct={pct} score={score} total={total} />
+          <h2 className="text-display text-ink mt-3">{grade.label}</h2>
+          <p className="text-ink-muted text-label mt-1">
+            {pct}% accuracy
+            {timeUsedMs != null && ` · ${formatTime(timeUsedMs)} used`}
+          </p>
+          <div className="mt-4 pt-4 border-t-2 border-line text-left">
+            <h3 className="text-title text-ink"><span aria-hidden="true">🌟</span> What went well</h3>
+            <ul className="mt-2 space-y-1">
+              {wentWell.map((line) => (
+                <li key={line} className="text-body text-ink flex items-start gap-2">
+                  <span className="text-success" aria-hidden="true">✓</span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Card>
 
-        {/* ── Topics section ────────────────────────────────────────────── */}
-        {activeSection === 'topics' && (
-          <div className="space-y-3">
-            <h2 className="text-title text-ink">Topic Performance</h2>
-            {topicResults.map((t) => (
-              <div key={t.topicId} className="bg-white border-2 border-line rounded-card p-4">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xl" aria-hidden="true">{t.emoji}</span>
-                    <div>
-                      <p className="font-extrabold text-gray-800 text-sm">{t.topicName}</p>
-                      <p className="text-xs text-gray-500 font-semibold">{t.correct}/{t.total} correct · avg {formatMs(t.avgTimeMs)}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {t.accuracy < 0.5 && (
-                      <span className="text-xs font-extrabold px-2 py-0.5 bg-retry-soft text-retry rounded-full">Focus 🎯</span>
-                    )}
-                    <span className={`text-sm font-extrabold ${
-                      t.accuracy >= 0.8 ? 'text-success' :
-                      t.accuracy >= 0.5 ? 'text-hint-ink' : 'text-retry'
-                    }`}>
-                      {Math.round(t.accuracy * 100)}%
-                    </span>
-                  </div>
-                </div>
-                <div className="w-full h-2 bg-soft rounded-full overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-[width] ${
-                      t.accuracy >= 0.8 ? 'bg-success' :
-                      t.accuracy >= 0.5 ? 'bg-star' : 'bg-retry'
-                    }`}
-                    style={{ width: `${t.accuracy * 100}%` }}
-                  />
-                </div>
-              </div>
+        {/* ── The one next step ────────────────────────────────────────────── */}
+        <section className="space-y-3">
+          <SectionTitle>Next step</SectionTitle>
+          {nextTopic ? (
+            <>
+              <p className="text-body text-ink">
+                <span aria-hidden="true">{nextTopic.emoji} </span>
+                A little practice on {nextTopic.topicName} will help you most.
+              </p>
+              <Button full href={nextTopic.href}>
+                Practise {nextTopic.topicName}
+              </Button>
+            </>
+          ) : (
+            <>
+              <p className="text-body text-ink">You got every topic right! Try another test when you are ready.</p>
+              <Button full href="/test">
+                Take another test <span aria-hidden="true">📝</span>
+              </Button>
+            </>
+          )}
+        </section>
+
+        {/* ── A closer look: five views of the same test ───────────────────── */}
+        <section className="space-y-4">
+          <SectionTitle>A closer look</SectionTitle>
+          <div className="flex flex-wrap gap-2">
+            {SECTIONS.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setActiveSection(s.id)}
+                aria-pressed={activeSection === s.id}
+                className={`min-h-[48px] px-4 rounded-full border-2 text-label font-extrabold whitespace-nowrap transition-colors ${
+                  activeSection === s.id
+                    ? 'bg-action text-card border-ink'
+                    : 'bg-card text-ink border-line hover:border-ink'
+                }`}
+              >
+                {s.label}
+              </button>
             ))}
           </div>
-        )}
 
-        {/* ── Difficulty section ────────────────────────────────────────── */}
-        {activeSection === 'difficulty' && (
-          <div className="space-y-3">
-            <h2 className="text-title text-ink">Difficulty Breakdown</h2>
-            {diffBreakdown.map(({ diff, correct, total: t }) => {
-              const pct = t > 0 ? correct / t : 0;
-              const insight =
-                pct >= 0.8 ? 'Excellent!' :
-                pct >= 0.6 ? 'Good'       :
-                pct >= 0.4 ? 'Needs work' : 'Focus here';
-              const color =
-                diff === 'Easy'   ? 'bg-action' :
-                diff === 'Medium' ? 'bg-action' : 'bg-action';
-              return (
-                <div key={diff} className="bg-white border-2 border-line rounded-card p-4">
-                  <div className="flex justify-between items-center mb-2">
-                    <span className="font-extrabold text-gray-800">{diff}</span>
-                    <span className="text-sm font-bold text-gray-500">{correct}/{t} · {insight}</span>
-                  </div>
-                  <div className="w-full h-3 ui-meter">
-                    <div className={`h-full rounded-full transition-[width] ${color}`} style={{ width: `${pct * 100}%` }} />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+          {/* ── Topics section ────────────────────────────────────────────── */}
+          {activeSection === 'topics' && (
+            <div className="space-y-3">
+              <h3 className="text-title text-ink">How each topic went</h3>
+              {topicsStrongestFirst.map((t) => {
+                const band = masteryBand(t.accuracy * 100);
+                return (
+                  <Card key={t.topicId}>
+                    <div className="flex items-center gap-3 mb-2">
+                      <span className="text-2xl" aria-hidden="true">{t.emoji}</span>
+                      <p className="flex-1 min-w-0 text-label font-extrabold text-ink">{t.topicName}</p>
+                      <span className={`text-label font-extrabold flex-shrink-0 ${band.text}`}>
+                        {Math.round(t.accuracy * 100)}%
+                      </span>
+                    </div>
+                    <BandMeter fraction={t.accuracy} barClass={band.bar} />
+                    <div className="flex items-center justify-between gap-2 mt-2">
+                      <p className="text-caption text-ink-muted">{t.correct}/{t.total} correct · avg {formatMs(t.avgTimeMs)}</p>
+                      <StatusPill label={band.label} tone={BAND_TONE[band.id]} />
+                    </div>
+                  </Card>
+                );
+              })}
+            </div>
+          )}
 
-        {/* ── Time section ─────────────────────────────────────────────── */}
-        {activeSection === 'time' && (
-          <div className="space-y-4">
-            <h2 className="text-title text-ink">Time Analysis</h2>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="bg-white border-2 border-line rounded-card p-4 text-center">
-                <p className="text-2xl font-extrabold text-gray-800">{formatMs(avgTimeMs)}</p>
-                <p className="text-xs text-gray-500 font-semibold mt-1">avg per question</p>
+          {/* ── Difficulty section ────────────────────────────────────────── */}
+          {activeSection === 'difficulty' && (
+            <div className="space-y-3">
+              <h3 className="text-title text-ink">Easy, medium and hard</h3>
+              {diffBreakdown.map(({ diff, correct, total: t }) => {
+                const fraction = t > 0 ? correct / t : 0;
+                const band = masteryBand(fraction * 100, t > 0);
+                return (
+                  <Card key={diff}>
+                    <div className="flex justify-between items-center gap-2 mb-2">
+                      <span className="text-label font-extrabold text-ink">{diff}</span>
+                      <span className="text-label text-ink-muted">
+                        {t > 0 ? `${correct}/${t} · ${band.label}` : 'None in this test'}
+                      </span>
+                    </div>
+                    <BandMeter fraction={fraction} barClass={band.bar} />
+                  </Card>
+                );
+              })}
+            </div>
+          )}
+
+          {/* ── Time section ─────────────────────────────────────────────── */}
+          {activeSection === 'time' && (
+            <div className="space-y-4">
+              <h3 className="text-title text-ink">Your time</h3>
+              <div className="grid grid-cols-2 gap-3">
+                <Card className="text-center">
+                  <p className="font-display text-heading text-ink">{formatMs(avgTimeMs)}</p>
+                  <p className="text-caption text-ink-muted mt-1">avg per question</p>
+                </Card>
+                {timeUsedMs != null && (
+                  <Card className="text-center">
+                    <p className="font-display text-heading text-ink">{formatTime(timeUsedMs)}</p>
+                    <p className="text-caption text-ink-muted mt-1">total time used</p>
+                  </Card>
+                )}
               </div>
-              {timeUsedMs != null && (
-                <div className="bg-white border-2 border-line rounded-card p-4 text-center">
-                  <p className="text-2xl font-extrabold text-gray-800">{formatTime(timeUsedMs)}</p>
-                  <p className="text-xs text-gray-500 font-semibold mt-1">total time used</p>
-                </div>
+
+              {slowest.length > 0 && (
+                <Card>
+                  <p className="text-label font-extrabold text-ink">Questions that took a while</p>
+                  <p className="text-caption text-ink-muted mb-2">Taking your time on a tricky one is fine.</p>
+                  <ul>
+                    {slowest.map((r) => (
+                      <li key={r.id} className="flex items-center gap-3 py-2 border-t-2 border-line">
+                        <span className="text-caption text-ink-muted w-8 flex-shrink-0">Q{r.questionNumber}</span>
+                        <p className="flex-1 min-w-0 text-label text-ink line-clamp-1">{r.question?.questionText}</p>
+                        <span className="text-caption text-ink flex-shrink-0">{formatMs(r.timeTakenMs)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
               )}
             </div>
+          )}
 
-            {slowest.length > 0 && (
-              <div>
-                <p className="font-extrabold text-gray-700 text-sm mb-2">Slowest questions</p>
-                <div className="space-y-2">
-                  {slowest.map((r) => (
-                    <div key={r.id} className="flex items-center gap-3 py-2 border-b border-line">
-                      <span className="text-xs font-extrabold text-gray-500 w-8 flex-shrink-0">Q{r.questionNumber}</span>
-                      <p className="flex-1 text-xs text-gray-600 line-clamp-1">{r.question?.questionText}</p>
-                      <span className="text-xs font-extrabold text-hint-ink flex-shrink-0">{formatMs(r.timeTakenMs)}</span>
-                    </div>
-                  ))}
+          {/* ── Question playback ─────────────────────────────────────────── */}
+          {activeSection === 'playback' && (
+            <div className="space-y-2">
+              <h3 className="text-title text-ink mb-3">All questions</h3>
+              {test.responses.map((r, idx) => (
+                <QuestionAccordion key={r.id} r={r} idx={idx} />
+              ))}
+            </div>
+          )}
+
+          {/* ── Study plan ───────────────────────────────────────────────── */}
+          {activeSection === 'plan' && (
+            <div className="space-y-4">
+              <h3 className="text-title text-ink">Your study plan</h3>
+
+              {strengthRecs.length > 0 && (
+                <div>
+                  <p className="text-label font-extrabold text-ink mb-2"><span aria-hidden="true">🌟</span> Your strengths. Keep it up!</p>
+                  <div className="space-y-2">
+                    {strengthRecs.map((rec) => (
+                      <Card key={rec.topicId} accent="success">
+                        <p className="text-label font-extrabold text-ink">{rec.topicName}</p>
+                        <p className="text-caption text-ink-muted">{rec.reason}</p>
+                      </Card>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
-        )}
+              )}
 
-        {/* ── Question playback ─────────────────────────────────────────── */}
-        {activeSection === 'playback' && (
-          <div className="space-y-2">
-            <h2 className="text-title text-ink mb-3">All Questions</h2>
-            {test.responses.map((r, idx) => (
-              <QuestionAccordion key={r.id} r={r} idx={idx} />
-            ))}
-          </div>
-        )}
-
-        {/* ── Study plan ───────────────────────────────────────────────── */}
-        {activeSection === 'plan' && (
-          <div className="space-y-3">
-            <h2 className="text-title text-ink">Personalised Study Plan</h2>
-
-            {recommendations.filter((r) => r.type === 'priority').length > 0 && (
-              <div>
-                <p className="text-caption text-retry mb-2">🔴 Priority — Practice These First</p>
-                <div className="space-y-2">
-                  {recommendations.filter((r) => r.type === 'priority').map((rec) => (
-                    <div key={rec.topicId} className="bg-retry-soft border-2 border-retry rounded-card p-4 flex items-center gap-3">
-                      <div className="flex-1">
-                        <p className="font-extrabold text-gray-800 text-sm">{rec.topicName}</p>
-                        <p className="text-xs text-gray-500 font-medium">{rec.reason}</p>
-                      </div>
-                      <DuoButton variant="red" onClick={() => router.push(rec.href)}>
-                        Practice →
-                      </DuoButton>
-                    </div>
-                  ))}
+              {priorityRecs.length > 0 && (
+                <div>
+                  <p className="text-label font-extrabold text-ink mb-2"><span aria-hidden="true">🎯</span> Practise these first</p>
+                  <div className="space-y-2">
+                    {priorityRecs.map((rec) => (
+                      <Card key={rec.topicId} accent="action" className="flex items-center gap-3">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-label font-extrabold text-ink">{rec.topicName}</p>
+                          <p className="text-caption text-ink-muted">{rec.reason}</p>
+                        </div>
+                        <Button variant="secondary" href={rec.href} aria-label={`Practise ${rec.topicName}`}>
+                          Practise →
+                        </Button>
+                      </Card>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {recommendations.filter((r) => r.type === 'speed').length > 0 && (
-              <div>
-                <p className="text-caption text-hint-ink mb-2">🟡 Speed Up — You Know This But Need To Be Faster</p>
-                <div className="space-y-2">
-                  {recommendations.filter((r) => r.type === 'speed').map((rec) => (
-                    <div key={rec.topicId} className="bg-hint border-2 border-hint-ink rounded-card p-4 flex items-center gap-3">
-                      <div className="flex-1">
-                        <p className="font-extrabold text-ink text-sm">{rec.topicName}</p>
-                        <p className="text-xs text-hint-ink font-medium">{rec.reason}</p>
-                      </div>
-                      <DuoButton variant="orange" onClick={() => router.push(`${rec.href}${rec.href.indexOf('?') === -1 ? '?' : '&'}mode=speed`)}>
-                        ⚡ Speed
-                      </DuoButton>
-                    </div>
-                  ))}
+              {speedRecs.length > 0 && (
+                <div>
+                  <p className="text-label font-extrabold text-ink mb-2"><span aria-hidden="true">⚡</span> You know these. Now get quicker</p>
+                  <div className="space-y-2">
+                    {speedRecs.map((rec) => (
+                      <Card key={rec.topicId} accent="star" className="flex items-center gap-3">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-label font-extrabold text-ink">{rec.topicName}</p>
+                          <p className="text-caption text-ink-muted">{rec.reason}</p>
+                        </div>
+                        <Button
+                          variant="secondary"
+                          href={`${rec.href}${rec.href.indexOf('?') === -1 ? '?' : '&'}mode=speed`}
+                          aria-label={`Speed practice for ${rec.topicName}`}
+                        >
+                          ⚡ Speed
+                        </Button>
+                      </Card>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {recommendations.filter((r) => r.type === 'strength').length > 0 && (
-              <div>
-                <p className="text-caption text-success mb-2">🟢 Strengths — Keep It Up!</p>
-                <div className="space-y-2">
-                  {recommendations.filter((r) => r.type === 'strength').map((rec) => (
-                    <div key={rec.topicId} className="bg-success-soft border-2 border-success rounded-card p-4">
-                      <p className="font-extrabold text-gray-800 text-sm">{rec.topicName}</p>
-                      <p className="text-xs text-gray-500 font-medium">{rec.reason}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+              {recommendations.length === 0 && (
+                <Card accent="success" className="text-center">
+                  <p className="text-2xl mb-2" aria-hidden="true">🎉</p>
+                  <p className="text-label font-extrabold text-ink">Everything looks balanced!</p>
+                  <p className="text-label text-ink-muted mt-1">Keep practising to stay this sharp.</p>
+                </Card>
+              )}
+            </div>
+          )}
+        </section>
 
-            {recommendations.length === 0 && (
-              <div className="bg-success-soft border-2 border-success rounded-card p-6 text-center">
-                <p className="text-2xl mb-2">🎉</p>
-                <p className="font-extrabold text-gray-800">Everything looks balanced!</p>
-                <p className="text-sm text-gray-500 mt-1">Keep practicing to maintain your performance.</p>
-              </div>
-            )}
-          </div>
-        )}
-
-      </div>
-
-      {/* ── Footer actions ────────────────────────────────────────────────── */}
-      <div className="px-4 mt-8 space-y-3">
-        <DuoButton variant="green" fullWidth onClick={() => router.push('/test')}>
-          Take Another Test 📝
-        </DuoButton>
-        <button
-          onClick={() => router.push('/test/history')}
-          className="w-full min-h-[48px] rounded-control border-2 border-ink bg-white shadow-hard-sm font-extrabold text-ink text-sm hover:bg-soft transition-colors"
-        >
-          View All Tests
-        </button>
-        <button
-          onClick={() => router.push('/chapters')}
-          className="w-full text-action text-sm font-semibold text-center py-2 hover:text-action-dark transition-colors"
-        >
-          Back to Learning 📚
-        </button>
+        {/* ── Other ways on ─────────────────────────────────────────────────── */}
+        <div className="space-y-3">
+          {nextTopic && (
+            <Button variant="secondary" full href="/test">
+              Take another test <span aria-hidden="true">📝</span>
+            </Button>
+          )}
+          <Button variant="secondary" full href="/test/history">
+            View all tests
+          </Button>
+          {shareInfo.studentId && (
+            <Button variant="secondary" full onClick={() => setShowShare(true)}>
+              <span aria-hidden="true">📤</span> Share with parents
+            </Button>
+          )}
+          <Link
+            href="/chapters"
+            className="flex w-full items-center justify-center min-h-[48px] text-action text-label font-extrabold"
+          >
+            Back to learning <span aria-hidden="true">&nbsp;📚</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

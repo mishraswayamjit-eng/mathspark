@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import Sparky from '@/components/Sparky';
 import { logError } from '@/lib/logger';
 import {
@@ -12,6 +11,10 @@ import {
 } from '@/lib/drillUnlock';
 import SkillDrillTopicsSkeleton from './SkillDrillTopicsSkeleton';
 import { useStudent } from '@/components/shell/StudentProvider';
+import PageHeader from '@/components/ui/PageHeader';
+import Card from '@/components/ui/Card';
+import ListRow from '@/components/ui/ListRow';
+import EmptyState from '@/components/ui/EmptyState';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -81,6 +84,30 @@ function getLevelStatus(
   return 'available';
 }
 
+// ── How a level looks in a topic row ──────────────────────────────────────────
+
+const LEVELS = ['L1', 'L2', 'L3', 'L4', 'L5'];
+
+type LevelStatus = ReturnType<typeof getLevelStatus>;
+
+const DOT = 'w-6 h-6 rounded-full flex items-center justify-center text-caption border-2 shrink-0';
+
+const DOT_TONE: Record<LevelStatus, string> = {
+  mastered: 'bg-star border-ink text-ink',
+  passed: 'bg-success-soft border-success text-success',
+  started: 'bg-hint border-hint-ink text-hint-ink',
+  available: 'bg-card border-line text-ink-muted',
+  locked: 'bg-soft border-line text-ink-muted',
+};
+
+const STATUS_WORD: Record<LevelStatus, string> = {
+  mastered: 'mastered',
+  passed: 'passed',
+  started: 'started',
+  available: 'ready to start',
+  locked: 'locked',
+};
+
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function SkillDrillTopicsPage() {
@@ -113,10 +140,16 @@ export default function SkillDrillTopicsPage() {
 
   if (!topics || !meta) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-4 px-6">
-        <Sparky mood="thinking" size={64} />
-        <p className="text-sm font-bold text-ink-muted">Skill drills not available yet.</p>
-        <Link href="/home" className="text-sm font-bold text-action underline">Go Home</Link>
+      <div className="min-h-screen bg-paper pb-24">
+        <PageHeader title="Skill drills" backHref="/practice" backLabel="Back to Practise" />
+        <div className="max-w-lg mx-auto px-4 pt-5">
+          <EmptyState
+            mood="thinking"
+            title="Skill drills aren't ready yet"
+            line="Sparky is still setting them up. Let's do something else for now!"
+            action={{ label: 'Go home', href: '/home' }}
+          />
+        </div>
       </div>
     );
   }
@@ -126,120 +159,101 @@ export default function SkillDrillTopicsPage() {
 
   return (
     <div className="min-h-screen bg-paper pb-24">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        <Link href="/practice" className="text-white/70 hover:text-white text-lg font-bold">&larr;</Link>
-        <div className="flex-1">
-          <h1 className="text-white text-title">Skill Drills</h1>
-          <p className="text-white/70 text-xs font-medium">{topicList.length} topics &middot; master step by step</p>
-        </div>
-        <span className="text-2xl">🎯</span>
-      </div>
+      <PageHeader
+        title="Skill drills"
+        subtitle={`${topicList.length} topics · master step by step`}
+        backHref="/practice"
+        backLabel="Back to Practise"
+      />
 
-      {/* Intro */}
-      <div className="max-w-lg mx-auto px-4 pt-5">
-        <div className="bg-soft rounded-card px-4 py-3 border-2 border-line mb-5 flex items-start gap-3">
-          <Sparky mood="happy" size={36} />
+      <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
+        {/* Intro */}
+        <Card className="flex items-start gap-3">
+          <Sparky mood="happy" size={40} />
           <div>
-            <p className="text-sm font-bold text-ink">Master any topic, step by step!</p>
-            <p className="text-xs font-semibold text-ink-muted mt-0.5">
+            <p className="text-label font-extrabold text-ink">Master any topic, step by step!</p>
+            <p className="text-caption text-ink-muted mt-0.5">
               Each topic has 5 levels. Score 8/10 to unlock the next level. Score 9/10 for mastery!
             </p>
           </div>
-        </div>
+        </Card>
 
         {/* Level legend */}
-        <div className="flex gap-1.5 mb-5 overflow-x-auto pb-1">
-          {['L1', 'L2', 'L3', 'L4', 'L5'].map((lvl) => {
+        <ul className="flex flex-wrap gap-1.5" aria-label="The five levels">
+          {LEVELS.map((lvl) => {
             const ll = levelLabels[lvl];
             return (
-              <div key={lvl} className="flex items-center gap-1 bg-white rounded-full px-2.5 py-1 border-2 border-line shrink-0">
-                <span className="text-xs">{ll?.emoji}</span>
-                <span className="text-xs font-bold text-ink-muted">{ll?.label}</span>
-              </div>
+              <li key={lvl} className="ui-chip">
+                <span aria-hidden="true">{ll?.emoji}</span>
+                {ll?.label}
+              </li>
             );
           })}
-        </div>
+        </ul>
 
-        {/* Topic cards */}
-        <div className="space-y-3">
+        {/* Topic rows */}
+        <ul className="space-y-3">
           {topicList.map((topic) => {
             const tp = getTopicProgress(progress, topic.topicId);
             // The levels this child is shown. The lowest of them is always open.
             const available = availableDrillLevels(topic.levels);
             const highestLevel = highestOpenDrillLevel(available, tp);
-            const levels = ['L1', 'L2', 'L3', 'L4', 'L5'];
 
             // Count mastered and started levels
-            const masteredCount = levels.filter((l) => getLevelStatus(tp, l, available) === 'mastered').length;
-            const passedCount = levels.filter((l) => {
-              const s = getLevelStatus(tp, l, available);
-              return s === 'passed' || s === 'mastered';
+            const masteredCount = LEVELS.filter((l) => getLevelStatus(tp, l, available) === 'mastered').length;
+            const passedCount = LEVELS.filter((l) => {
+              const st = getLevelStatus(tp, l, available);
+              return st === 'passed' || st === 'mastered';
             }).length;
 
             return (
-              <Link
-                key={topic.topicId}
-                href={`/practice/skill-drill/${topic.topicId}/${highestLevel}`}
-                className="block bg-white rounded-card p-4 border-2 border-line hover:border-ink transition-[border-color,transform] active:scale-[0.98]"
-              >
-                <div className="flex items-start gap-3">
-                  {/* Icon */}
-                  <div className="text-3xl shrink-0 mt-0.5">{topic.icon}</div>
+              <li key={topic.topicId}>
+                <ListRow
+                  href={`/practice/skill-drill/${topic.topicId}/${highestLevel}`}
+                  emoji={topic.icon}
+                  title={topic.displayName}
+                  sub={
+                    <>
+                      <span className="block truncate">{topic.description}</span>
+                      {/* Level dots */}
+                      <span className="flex items-center gap-1.5 mt-2">
+                        {LEVELS.map((lvl) => {
+                          const levelInfo = topic.levels[lvl];
+                          const ll = levelLabels[lvl];
+                          if (!levelInfo || levelInfo.sessionsAvailable === 0) {
+                            return (
+                              <span key={lvl} className={`${DOT} bg-soft border-line text-ink-muted`}>
+                                <span aria-hidden="true">-</span>
+                                <span className="sr-only">{`${ll?.label ?? lvl}: not for your grade`}</span>
+                              </span>
+                            );
+                          }
 
-                  <div className="flex-1 min-w-0">
-                    {/* Title + description */}
-                    <h3 className="font-extrabold text-ink text-sm leading-tight">{topic.displayName}</h3>
-                    <p className="text-xs text-ink-muted font-medium mt-0.5 line-clamp-1">{topic.description}</p>
-
-                    {/* Level dots */}
-                    <div className="flex items-center gap-1.5 mt-2.5">
-                      {levels.map((lvl) => {
-                        const levelInfo = topic.levels[lvl];
-                        if (!levelInfo || levelInfo.sessionsAvailable === 0) {
+                          const status = getLevelStatus(tp, lvl, available);
                           return (
-                            <div key={lvl} className="w-6 h-6 rounded-full bg-soft border-2 border-line flex items-center justify-center">
-                              <span className="text-xs text-gray-300">-</span>
-                            </div>
+                            <span key={lvl} className={`${DOT} ${DOT_TONE[status]}`}>
+                              <span aria-hidden="true">
+                                {status === 'mastered' ? '★' : status === 'passed' ? '✓' : ll?.emoji?.slice(0, 2) ?? lvl.slice(1)}
+                              </span>
+                              <span className="sr-only">{`${ll?.label ?? lvl}: ${STATUS_WORD[status]}`}</span>
+                            </span>
                           );
-                        }
+                        })}
 
-                        const status = getLevelStatus(tp, lvl, available);
-                        const ll = levelLabels[lvl];
-
-                        let dotCls = 'w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold border-2 ';
-                        if (status === 'mastered') {
-                          dotCls += 'bg-star border-ink text-ink';
-                        } else if (status === 'passed') {
-                          dotCls += 'bg-success-soft border-success text-success';
-                        } else if (status === 'started') {
-                          dotCls += 'bg-hint border-hint-ink/40 text-hint-ink';
-                        } else if (status === 'available') {
-                          dotCls += 'bg-white border-line text-ink-muted';
-                        } else {
-                          dotCls += 'bg-soft border-line text-gray-300';
-                        }
-
-                        return (
-                          <div key={lvl} className={dotCls} title={`${ll?.label}: ${status}`}>
-                            {status === 'mastered' ? '★' : status === 'passed' ? '✓' : ll?.emoji?.slice(0, 2) ?? lvl.slice(1)}
-                          </div>
-                        );
-                      })}
-
-                      {/* Progress summary */}
-                      <span className="ml-auto text-xs font-bold text-ink-muted shrink-0">
-                        {masteredCount > 0 && <span className="text-hint-ink">{masteredCount}★</span>}
-                        {passedCount > masteredCount && <span className="text-success ml-1">{passedCount - masteredCount}✓</span>}
-                        {passedCount === 0 && masteredCount === 0 && 'Start →'}
+                        {/* Progress summary */}
+                        <span className="ml-auto text-caption text-ink-muted shrink-0">
+                          {masteredCount > 0 && <span className="text-hint-ink">{masteredCount}★</span>}
+                          {passedCount > masteredCount && <span className="text-success ml-1">{passedCount - masteredCount}✓</span>}
+                          {passedCount === 0 && masteredCount === 0 && 'Start'}
+                        </span>
                       </span>
-                    </div>
-                  </div>
-                </div>
-              </Link>
+                    </>
+                  }
+                />
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </div>
   );

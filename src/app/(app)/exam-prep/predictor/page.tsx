@@ -1,9 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import Sparky from '@/components/Sparky';
 import { logError } from '@/lib/logger';
+import PageHeader from '@/components/ui/PageHeader';
+import Card from '@/components/ui/Card';
+import ListRow from '@/components/ui/ListRow';
+import LoadingState from '@/components/ui/LoadingState';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -41,30 +44,53 @@ interface GradeSummary {
   focusAreaCount: number;
 }
 
-// ── Topic bar colors ──────────────────────────────────────────────────────────
+// ── Small parts ───────────────────────────────────────────────────────────────
 
-const TOPIC_COLORS: Record<string, string> = {
-  'Number Sense':        '#3B82F6',
-  'Fractions':           '#F97316',
-  'Geometry & Angles':   '#06B6D4',
-  'Algebra & Equations': '#8B5CF6',
-  'Factors & Multiples': '#58CC02',
-  'Squares & Roots':     '#EAB308',
-  'Mensuration':         '#14B8A6',
-  'Time & Calendar':     '#EC4899',
-  'Arithmetic':          '#EF4444',
-  'Roman Numerals':      '#78716C',
-  'Speed & Distance':    '#F59E0B',
-  'Patterns':            '#6366F1',
-  'Money & Measurement': '#0EA5E9',
-  'Age Problems':        '#A855F7',
-  'Ratio & Proportion':  '#059669',
-  'Percentage & Profit': '#DC2626',
-  'Other':               '#94A3B8',
-};
+/** One figure of the grade overview. */
+function Stat({ value, label }: { value: string | number; label: string }) {
+  return (
+    <div className="bg-soft rounded-tile p-2.5 text-center border-2 border-line">
+      <p className="font-display text-heading text-ink">{value}</p>
+      <p className="text-caption text-ink-muted">{label}</p>
+    </div>
+  );
+}
 
-function topicColor(topic: string) {
-  return TOPIC_COLORS[topic] ?? '#6B7280';
+/** One row of the "how often does this topic come up" chart. */
+function FrequencyRow({ name, percentage, count, quiet = false }: { name: string; percentage: number; count: number; quiet?: boolean }) {
+  return (
+    <li>
+      <div className="flex items-baseline justify-between gap-2">
+        <span className={`text-label truncate ${quiet ? 'text-ink-muted' : 'text-ink'}`}>{name}</span>
+        <span className="text-caption text-ink-muted shrink-0">
+          {percentage}% · {count}
+          <span className="sr-only"> questions</span>
+        </span>
+      </div>
+      <div className="ui-meter h-3 mt-1" aria-hidden="true">
+        <div
+          className={`h-full transition-[width] duration-700 ${quiet ? 'bg-line' : 'bg-action'}`}
+          style={{ width: `${Math.max(percentage, 3)}%` }}
+        />
+      </div>
+    </li>
+  );
+}
+
+/** A group of topic chips under a small heading. */
+function TopicChips({ emoji, heading, topics }: { emoji: string; heading: string; topics: string[] }) {
+  return (
+    <div>
+      <p className="text-label font-extrabold text-ink mb-2">
+        <span aria-hidden="true">{emoji} </span>{heading}
+      </p>
+      <ul className="flex flex-wrap gap-1.5">
+        {topics.map((t) => (
+          <li key={t} className="ui-chip">{t}</li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -102,48 +128,49 @@ export default function IPMPredictorPage() {
 
   const grades = [2, 3, 4, 5, 6, 7, 8, 9];
 
+  const other = prediction ? prediction.topicFrequency.find((t) => t.topic === 'Other') : undefined;
+
   return (
     <div className="min-h-screen bg-paper pb-24">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        <Link href="/practice/exam-tips" className="text-white/70 hover:text-white text-lg font-bold">&larr;</Link>
-        <div className="flex-1">
-          <h1 className="text-white text-title">IPM Exam Predictor</h1>
-          <p className="text-white/70 text-xs font-medium">1,980 questions analyzed &middot; 10+ years of data</p>
-        </div>
-        <span className="text-2xl">🔮</span>
-      </div>
+      <PageHeader
+        title="IPM exam predictor"
+        subtitle="1,980 questions analysed · 10+ years of data"
+        backHref="/practice/exam-tips"
+        backLabel="Back to exam tips"
+      />
 
-      <div className="max-w-lg mx-auto px-4 pt-5">
+      <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
         {/* Intro */}
-        <div className="bg-white rounded-card px-4 py-3 border-2 border-line mb-5 flex items-start gap-3">
-          <Sparky mood="happy" size={36} />
+        <Card className="flex items-start gap-3">
+          <Sparky mood="happy" size={40} />
           <div>
-            <p className="text-sm font-bold text-ink">Know what&apos;s coming before the exam!</p>
-            <p className="text-xs text-ink-muted mt-0.5">
-              We analyzed 10+ years of IPM Mega Finals to predict which topics appear most. Focus smart!
+            <p className="text-label font-extrabold text-ink">Know what&apos;s coming before the exam!</p>
+            <p className="text-caption text-ink-muted mt-0.5">
+              We analysed 10+ years of IPM Mega Finals to predict which topics appear most. Focus smart!
             </p>
           </div>
-        </div>
+        </Card>
 
         {/* Grade selector */}
-        <div className="flex gap-1.5 mb-5 overflow-x-auto pb-1">
+        <div className="grid grid-cols-4 gap-2" role="group" aria-label="Pick a grade">
           {grades.map((g) => {
-            const summary = gradeSummaries.find((s) => s.grade === g);
+            const summary = gradeSummaries.find((gs) => gs.grade === g);
             const isActive = selectedGrade === g;
             return (
               <button
                 key={g}
+                type="button"
                 onClick={() => setSelectedGrade(isActive ? null : g)}
-                className={`flex flex-col items-center px-3.5 py-2.5 rounded-control border-2 shrink-0 transition-colors min-w-[72px] ${
+                aria-pressed={isActive}
+                className={`min-h-[56px] flex flex-col items-center justify-center px-1 py-1.5 rounded-control border-2 transition-colors ${
                   isActive
-                    ? 'bg-action text-white border-ink'
-                    : 'bg-white text-ink border-line'
+                    ? 'bg-action text-card border-ink'
+                    : 'bg-card text-ink border-line hover:border-ink'
                 }`}
               >
-                <span className="text-xs font-extrabold">Grade {g}</span>
+                <span className="text-label font-extrabold">Grade {g}</span>
                 {summary && (
-                  <span className={`text-xs font-bold mt-0.5 ${isActive ? 'text-white/70' : 'text-ink-muted'}`}>
+                  <span className={`text-caption ${isActive ? 'text-card' : 'text-ink-muted'}`}>
                     {summary.totalQuestionsAnalyzed} Qs
                   </span>
                 )}
@@ -153,268 +180,156 @@ export default function IPMPredictorPage() {
         </div>
 
         {/* Loading */}
-        {(loading || detailLoading) && (
-          <div className="space-y-3">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="bg-white rounded-card p-4 border-2 border-line animate-pulse h-24" />
-            ))}
-          </div>
-        )}
+        {(loading || detailLoading) && <LoadingState rows={3} shape="card" label="Getting the predictions ready" />}
 
         {/* ── Grade Prediction Detail ────────────────────────────────── */}
         {!detailLoading && prediction && (
           <div className="space-y-4 animate-fade-in">
             {/* Overview card */}
-            <div className="bg-white rounded-card p-4 border-2 border-line">
-              <div className="flex items-center justify-between mb-3">
+            <Card as="section">
+              <div className="flex items-center justify-between gap-2 mb-3">
                 <h2 className="text-title text-ink">
-                  Grade {prediction.grade} Analysis
+                  Grade {prediction.grade} analysis
                 </h2>
                 {prediction.yearRange !== '?-?' && (
-                  <span className="text-xs font-bold text-ink-muted bg-soft rounded-full px-2 py-0.5">
-                    {prediction.yearRange}
-                  </span>
+                  <span className="ui-chip shrink-0">{prediction.yearRange}</span>
                 )}
               </div>
               <div className="grid grid-cols-3 gap-2">
-                <div className="bg-soft rounded-tile p-2.5 text-center border-2 border-line">
-                  <p className="text-lg font-extrabold text-ink">{prediction.totalQuestionsAnalyzed}</p>
-                  <p className="text-xs font-bold text-ink-muted">Questions</p>
-                </div>
-                <div className="bg-soft rounded-tile p-2.5 text-center border-2 border-line">
-                  <p className="text-lg font-extrabold text-ink">{prediction.yearsAnalyzed || '—'}</p>
-                  <p className="text-xs font-bold text-ink-muted">Years</p>
-                </div>
-                <div className="bg-soft rounded-tile p-2.5 text-center border-2 border-line">
-                  <p className="text-lg font-extrabold text-ink">
-                    {prediction.topicFrequency.filter((t) => t.topic !== 'Other').length}
-                  </p>
-                  <p className="text-xs font-bold text-ink-muted">Topics</p>
-                </div>
+                <Stat value={prediction.totalQuestionsAnalyzed} label="Questions" />
+                <Stat value={prediction.yearsAnalyzed || '—'} label="Years" />
+                <Stat value={prediction.topicFrequency.filter((t) => t.topic !== 'Other').length} label="Topics" />
               </div>
-            </div>
+            </Card>
+
+            {/* Predicted focus areas: the one emphasised card */}
+            {prediction.predictedFocusAreas.length > 0 && (
+              <Card as="section" pop>
+                <h3 className="text-title text-ink mb-3">
+                  <span aria-hidden="true">🎯 </span>Focus on these topics
+                </h3>
+                <ol className="space-y-2 list-none m-0 p-0">
+                  {prediction.predictedFocusAreas.filter((t) => t !== 'Other').map((topic, i) => (
+                    <li key={topic} className="flex items-center gap-2.5">
+                      <span className="w-7 h-7 rounded-full flex items-center justify-center text-caption bg-soft text-ink border-2 border-line shrink-0" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      <span className="text-body font-bold text-ink">{topic}</span>
+                    </li>
+                  ))}
+                </ol>
+              </Card>
+            )}
 
             {/* Topic frequency chart */}
-            <div className="bg-white rounded-card p-4 border-2 border-line">
-              <h3 className="text-title text-ink mb-3">Topic Frequency</h3>
-              <div className="space-y-2.5">
+            <Card as="section">
+              <h3 className="text-title text-ink mb-3">Topic frequency</h3>
+              <ul className="space-y-3">
                 {prediction.topicFrequency
                   .filter((t) => t.topic !== 'Other')
-                  .map((t) => {
-                    return (
-                      <div key={t.topic} className="flex items-center gap-2">
-                        <span className="text-xs font-semibold text-ink w-32 truncate shrink-0">{t.topic}</span>
-                        <div className="flex-1 h-5 bg-soft rounded-full overflow-hidden relative">
-                          <div
-                            className="h-full rounded-full bg-action transition-[width] duration-700"
-                            style={{ width: `${Math.max(t.percentage, 3)}%` }}
-                          />
-                          <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-extrabold text-ink-muted">
-                            {t.percentage}%
-                          </span>
-                        </div>
-                        <span className="text-xs font-bold text-ink-muted w-8 text-right shrink-0">{t.count}</span>
-                      </div>
-                    );
-                  })}
-                {/* Show "Other" separately */}
-                {prediction.topicFrequency.find((t) => t.topic === 'Other') && (
-                  <div className="flex items-center gap-2 opacity-50">
-                    <span className="text-xs font-semibold text-gray-500 w-32 truncate shrink-0">Other / Mixed</span>
-                    <div className="flex-1 h-5 bg-soft rounded-full overflow-hidden relative">
-                      <div
-                        className="h-full rounded-full bg-gray-300"
-                        style={{
-                          width: `${Math.max(prediction.topicFrequency.find((t) => t.topic === 'Other')!.percentage, 3)}%`,
-                        }}
-                      />
-                      <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-extrabold text-ink-muted">
-                        {prediction.topicFrequency.find((t) => t.topic === 'Other')!.percentage}%
-                      </span>
-                    </div>
-                    <span className="text-xs font-bold text-ink-muted w-8 text-right shrink-0">
-                      {prediction.topicFrequency.find((t) => t.topic === 'Other')!.count}
-                    </span>
-                  </div>
-                )}
-              </div>
-            </div>
+                  .map((t) => (
+                    <FrequencyRow key={t.topic} name={t.topic} percentage={t.percentage} count={t.count} />
+                  ))}
+                {/* "Other" is shown last and quieter */}
+                {other && <FrequencyRow name="Other / Mixed" percentage={other.percentage} count={other.count} quiet />}
+              </ul>
+            </Card>
 
             {/* Always / Frequently / Rarely appears */}
             {prediction.alwaysAppears.length > 0 && (
-              <div className="bg-white rounded-card p-4 border-2 border-line space-y-3">
-                {prediction.alwaysAppears.length > 0 && (
-                  <div>
-                    <div className="flex items-center gap-1.5 mb-2">
-                      <span className="text-sm">🔴</span>
-                      <p className="text-caption text-ink">Always Appears</p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {prediction.alwaysAppears.filter((t) => t !== 'Other').map((t) => (
-                        <span key={t} className="ui-chip">
-                          <span
-                            className="w-2.5 h-2.5 rounded-full shrink-0"
-                            style={{ backgroundColor: topicColor(t) }}
-                            aria-hidden="true"
-                          />
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
+              <Card as="section" className="space-y-4">
+                <TopicChips emoji="🔴" heading="Always appears" topics={prediction.alwaysAppears.filter((t) => t !== 'Other')} />
                 {prediction.frequentlyAppears.length > 0 && (
-                  <div>
-                    <div className="flex items-center gap-1.5 mb-2">
-                      <span className="text-sm">🟡</span>
-                      <p className="text-caption text-ink">Frequently Appears</p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {prediction.frequentlyAppears.map((t) => (
-                        <span key={t} className="ui-chip">
-                          <span
-                            className="w-2.5 h-2.5 rounded-full shrink-0"
-                            style={{ backgroundColor: topicColor(t) }}
-                            aria-hidden="true"
-                          />
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                  <TopicChips emoji="🟡" heading="Frequently appears" topics={prediction.frequentlyAppears} />
                 )}
-
                 {prediction.rarelyAppears.length > 0 && (
-                  <div>
-                    <div className="flex items-center gap-1.5 mb-2">
-                      <span className="text-sm">⚪</span>
-                      <p className="text-caption text-ink-muted">Rarely Appears</p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {prediction.rarelyAppears.map((t) => (
-                        <span key={t} className="text-xs font-bold text-ink-muted bg-soft border-2 border-line px-2 py-1 rounded-full">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                  <TopicChips emoji="⚪" heading="Rarely appears" topics={prediction.rarelyAppears} />
                 )}
-              </div>
-            )}
-
-            {/* Predicted focus areas */}
-            {prediction.predictedFocusAreas.length > 0 && (
-              <div className="bg-white rounded-card p-4 border-2 border-ink shadow-hard-lg">
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="text-lg">🎯</span>
-                  <h3 className="text-title text-ink">Focus These Topics</h3>
-                </div>
-                <div className="space-y-2">
-                  {prediction.predictedFocusAreas.filter((t) => t !== 'Other').map((topic, i) => (
-                    <div key={topic} className="flex items-center gap-2.5">
-                      <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold bg-soft text-ink border-2 border-line shrink-0">
-                        {i + 1}
-                      </span>
-                      <span className="text-sm font-bold text-ink">{topic}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              </Card>
             )}
           </div>
         )}
 
         {/* ── Overview (no grade selected) ───────────────────────────── */}
         {!loading && !selectedGrade && !detailLoading && (
-          <div className="space-y-4">
-            {/* Grade cards */}
-            <div className="space-y-2.5">
-              {gradeSummaries.map((s) => (
-                <button
-                  key={s.grade}
-                  onClick={() => setSelectedGrade(s.grade)}
-                  className="w-full bg-white rounded-card p-4 border-2 border-line flex items-center gap-3 text-left active:bg-soft transition-colors"
-                >
-                  <div className="w-12 h-12 rounded-tile bg-soft border-2 border-line flex items-center justify-center shrink-0">
-                    <span className="text-lg font-extrabold text-ink">G{s.grade}</span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-extrabold text-ink">Grade {s.grade} Prediction</p>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-xs font-bold text-ink-muted">{s.totalQuestionsAnalyzed} Qs analyzed</span>
-                      {s.yearsAnalyzed > 0 && (
-                        <span className="text-xs font-bold text-ink-muted">&middot; {s.yearsAnalyzed} years</span>
-                      )}
-                    </div>
-                    {s.topTopics.length > 0 && (
-                      <div className="flex gap-1 mt-1 flex-wrap">
-                        {s.topTopics.map((t) => (
-                          <span key={t} className="ui-chip">
-                            <span
-                              className="w-2.5 h-2.5 rounded-full shrink-0"
-                              style={{ backgroundColor: topicColor(t) }}
-                              aria-hidden="true"
-                            />
-                            {t}
+          <div className="space-y-5">
+            {/* Grade rows */}
+            {gradeSummaries.length > 0 && (
+              <ul className="space-y-3">
+                {gradeSummaries.map((gs) => (
+                  <li key={gs.grade}>
+                    <ListRow
+                      onClick={() => setSelectedGrade(gs.grade)}
+                      emoji={`G${gs.grade}`}
+                      title={`Grade ${gs.grade} prediction`}
+                      sub={
+                        <>
+                          <span className="block">
+                            {gs.totalQuestionsAnalyzed} Qs analysed
+                            {gs.yearsAnalyzed > 0 && ` · ${gs.yearsAnalyzed} years`}
                           </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <span className="text-ink-muted text-sm shrink-0">→</span>
-                </button>
-              ))}
-            </div>
+                          {gs.topTopics.length > 0 && (
+                            <span className="flex gap-1 mt-1 flex-wrap">
+                              {gs.topTopics.map((t) => (
+                                <span key={t} className="ui-chip">{t}</span>
+                              ))}
+                            </span>
+                          )}
+                        </>
+                      }
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
 
             {/* Strategic insights */}
             {insights && (
-              <div className="bg-white rounded-card p-4 border-2 border-line space-y-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-lg">💡</span>
-                  <h3 className="text-title text-ink">Strategic Insights</h3>
-                </div>
+              <Card as="section" className="space-y-3">
+                <h3 className="text-title text-ink">
+                  <span aria-hidden="true">💡 </span>Strategic insights
+                </h3>
 
                 {insights.topicsThatAlwaysAppear && (
                   <div className="bg-soft rounded-control p-3 border-2 border-line">
-                    <p className="text-caption text-ink-muted mb-1">Key Finding</p>
-                    <p className="text-xs text-ink font-medium leading-relaxed">{insights.topicsThatAlwaysAppear}</p>
+                    <p className="text-caption text-ink-muted mb-1">Key finding</p>
+                    <p className="text-label text-ink">{insights.topicsThatAlwaysAppear}</p>
                   </div>
                 )}
 
                 {insights.difficultyTrend && (
                   <div className="bg-soft rounded-control p-3 border-2 border-line">
-                    <p className="text-caption text-ink-muted mb-1">Difficulty Trend</p>
-                    <p className="text-xs text-ink font-medium leading-relaxed">{insights.difficultyTrend}</p>
+                    <p className="text-caption text-ink-muted mb-1">Difficulty trend</p>
+                    <p className="text-label text-ink">{insights.difficultyTrend}</p>
                   </div>
                 )}
 
                 {insights.topStrategicAdvice && insights.topStrategicAdvice.length > 0 && (
                   <div>
-                    <p className="text-caption text-ink-muted mb-2">Top Tips</p>
-                    <div className="space-y-2">
+                    <p className="text-caption text-ink-muted mb-2">Top tips</p>
+                    <ul className="space-y-2">
                       {insights.topStrategicAdvice.map((tip, i) => (
-                        <div key={i} className="flex items-start gap-2">
-                          <span className="text-sm shrink-0 mt-0.5">💎</span>
-                          <p className="text-xs text-ink font-medium leading-relaxed">{tip}</p>
-                        </div>
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="shrink-0" aria-hidden="true">💎</span>
+                          <p className="text-label text-ink">{tip}</p>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 )}
-              </div>
+              </Card>
             )}
 
             {/* Sparky encouragement */}
-            <div className="bg-white rounded-card p-4 border-2 border-line flex items-start gap-3">
-              <Sparky mood="happy" size={36} />
+            <Card className="flex items-start gap-3">
+              <Sparky mood="happy" size={40} />
               <div>
-                <p className="text-sm font-bold text-ink">Smart preparation = better scores!</p>
-                <p className="text-xs text-ink-muted mt-0.5">
+                <p className="text-label font-extrabold text-ink">Smart preparation = better scores!</p>
+                <p className="text-caption text-ink-muted mt-0.5">
                   Tap any grade above to see exactly which topics appear most. Focus on what matters!
                 </p>
               </div>
-            </div>
+            </Card>
           </div>
         )}
       </div>

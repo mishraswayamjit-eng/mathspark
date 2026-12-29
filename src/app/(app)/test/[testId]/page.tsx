@@ -7,6 +7,11 @@ import KatexRenderer from '@/components/KatexRenderer';
 import QuestionDiagram from '@/components/diagrams/QuestionDiagram';
 import FigureView from '@/components/figures/FigureView';
 import WorkPane from '@/components/figures/WorkPane';
+import PageHeader from '@/components/ui/PageHeader';
+import Button from '@/components/ui/Button';
+import Card, { cardClass } from '@/components/ui/Card';
+import IconButton from '@/components/ui/IconButton';
+import TestSessionLoading from './loading';
 import type { MockTestDetail, MockTestResponse, AnswerKey } from '@/types';
 
 // ── Timer hook ────────────────────────────────────────────────────────────────
@@ -59,24 +64,28 @@ function QuestionNavigator({
   onClose: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-[80] bg-black/60 flex items-end" onClick={onClose}>
+    // Tapping outside the sheet closes it; so do the × button and the Escape key (see the page).
+    <div className="fixed inset-0 z-[80] bg-ink/60 flex items-end" onClick={onClose}>
       <div
-        className="w-full bg-white rounded-t-card border-t-2 border-ink p-6 pb-8 max-h-[70vh] overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="navigator-title"
+        className="w-full max-w-lg mx-auto bg-card rounded-t-card border-t-2 border-ink p-4 pb-8 max-h-[70vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-title text-ink">Question Navigator</h3>
-          <button onClick={onClose} className="text-ink-muted text-2xl leading-none min-w-[44px] min-h-[44px] flex items-center justify-center">×</button>
+        <div className="flex items-center justify-between mb-3">
+          <h3 id="navigator-title" className="text-title text-ink">Question Navigator</h3>
+          <IconButton label="Close the question navigator" onClick={onClose}>×</IconButton>
         </div>
 
         {/* Legend */}
-        <div className="flex gap-3 mb-4 text-xs font-bold text-ink">
-          <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-action inline-block" /> Answered</span>
-          <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-hint border-2 border-hint-ink inline-block" /> Flagged</span>
-          <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-white border-2 border-line inline-block" /> Unanswered</span>
+        <div className="flex flex-wrap gap-x-3 gap-y-1 mb-4 text-caption text-ink">
+          <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-action inline-block" aria-hidden="true" /> Answered</span>
+          <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-hint border-2 border-hint-ink inline-block" aria-hidden="true" /> Flagged</span>
+          <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-card border-2 border-line inline-block" aria-hidden="true" /> Unanswered</span>
         </div>
 
-        <div className="grid grid-cols-6 gap-2">
+        <div className="grid grid-cols-6 gap-2 justify-items-center">
           {responses.map((r) => {
             const n = r.questionNumber;
             const isAnswered = !!r.selectedAnswer;
@@ -84,18 +93,22 @@ function QuestionNavigator({
             const isCurrent  = n === current;
 
             const circleCls = isCurrent
-              ? 'bg-white text-ink border-2 border-ink shadow-hard-xs scale-110'
+              ? 'bg-card text-ink border-2 border-ink shadow-hard-xs scale-110'
               : isFlagged
               ? 'bg-hint text-hint-ink border-2 border-hint-ink'
               : isAnswered
-              ? 'bg-action text-white border-2 border-action'
-              : 'bg-white text-ink-muted border-2 border-line';
+              ? 'bg-action text-card border-2 border-action'
+              : 'bg-card text-ink-muted border-2 border-line';
+            const state = isFlagged ? 'flagged' : isAnswered ? 'answered' : 'unanswered';
 
             return (
               <button
                 key={n}
+                type="button"
                 onClick={() => { onJump(n); onClose(); }}
-                className={`w-11 h-11 rounded-full flex items-center justify-center text-xs font-extrabold transition-colors ${circleCls}`}
+                aria-label={`Question ${n}, ${state}`}
+                aria-current={isCurrent ? 'true' : undefined}
+                className={`w-12 h-12 rounded-full flex items-center justify-center text-label font-extrabold transition-colors ${circleCls}`}
               >
                 {n}
               </button>
@@ -103,7 +116,7 @@ function QuestionNavigator({
           })}
         </div>
 
-        <div className="mt-4 pt-4 border-t-2 border-line flex gap-3 text-xs text-ink-muted font-semibold">
+        <div className="mt-4 pt-4 border-t-2 border-line flex flex-wrap gap-x-3 gap-y-1 text-caption text-ink-muted">
           <span>Answered: {responses.filter((r) => r.selectedAnswer).length}/{responses.length}</span>
           <span>Flagged: {responses.filter((r) => r.flagged).length}</span>
           <span>Unanswered: {responses.filter((r) => !r.selectedAnswer).length}</span>
@@ -131,52 +144,56 @@ function SubmitModal({
   const unanswered = responses.length - answered;
 
   return (
-    <div className="fixed inset-0 z-[90] bg-black/60 flex items-center justify-center px-4">
-      <div className="bg-white rounded-card border-2 border-ink p-6 w-full max-w-sm space-y-4 shadow-hard-lg">
-        <h3 className="text-heading text-ink text-center">Ready to submit?</h3>
-        <p className="text-xs text-ink-muted text-center -mt-2">Your answers will be graded after submission.</p>
+    <div className="fixed inset-0 z-[90] bg-ink/60 flex items-center justify-center px-4">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="submit-title"
+        className={cardClass({ pad: 'lg', pop: true, className: 'w-full max-w-sm space-y-4' })}
+      >
+        <h3 id="submit-title" className="text-heading text-ink text-center">Ready to submit?</h3>
+        <p className="text-caption text-ink-muted text-center -mt-2">Your answers will be graded after submission.</p>
 
         <div className="bg-soft rounded-control p-4 space-y-2">
-          <div className="flex justify-between text-sm font-bold">
+          <div className="flex justify-between text-label">
             <span className="text-ink-muted">Questions attempted</span>
             <span className="text-action">{answered}/{responses.length}</span>
           </div>
-          <div className="flex justify-between text-sm font-bold">
+          <div className="flex justify-between text-label">
             <span className="text-ink-muted">Flagged for review</span>
             <span className="text-hint-ink">{flagged}</span>
           </div>
-          <div className="flex justify-between text-sm font-bold">
+          <div className="flex justify-between text-label">
             <span className="text-ink-muted">Unanswered</span>
             <span className="text-ink">{unanswered}</span>
           </div>
         </div>
 
         {unanswered > 0 && (
-          <p className="text-hint-ink text-xs font-semibold text-center">
-            ⚠️ You have {unanswered} unanswered question{unanswered !== 1 ? 's' : ''}.
+          <p className="text-hint-ink text-caption text-center">
+            <span aria-hidden="true">⚠️ </span>You have {unanswered} unanswered question{unanswered !== 1 ? 's' : ''}.
           </p>
         )}
 
         <div className="flex gap-3">
-          <button
-            onClick={onCancel}
-            className="flex-1 min-h-[48px] rounded-control border-2 border-ink bg-white shadow-hard-sm font-extrabold text-ink hover:bg-soft transition-colors"
-          >
+          <Button variant="secondary" className="flex-1" onClick={onCancel}>
             Cancel
-          </button>
-          <button
-            onClick={onConfirm}
-            disabled={submitting}
-            className="flex-1 min-h-[48px] rounded-control bg-action border-2 border-ink shadow-hard-sm font-extrabold text-white disabled:opacity-50 flex items-center justify-center gap-2"
-          >
-            {submitting ? (
-              <span className="inline-block w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-            ) : 'Submit Test ✓'}
-          </button>
+          </Button>
+          <Button className="flex-1 !px-2" onClick={onConfirm} loading={submitting}>
+            Submit test ✓
+          </Button>
         </div>
       </div>
     </div>
   );
+}
+
+/** The kind of test, for the header (the words the Tests screen uses). */
+function testTitle(type: string): string {
+  if (type === 'quick') return 'Quick test';
+  if (type === 'ipm') return 'Full mock';
+  if (type === 'pyq') return 'Past paper';
+  return 'Test';
 }
 
 // ── Main engine ────────────────────────────────────────────────────────────────
@@ -408,15 +425,21 @@ export default function TestEnginePage() {
     }
   }
 
+  // Escape closes whichever dialog is open (the same as its own close or cancel button).
+  useEffect(() => {
+    if (!showNavigator && !showSubmitModal && !showQuitModal) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== 'Escape') return;
+      if (showNavigator) setShowNavigator(false);
+      else if (showSubmitModal) setShowSubmitModal(false);
+      else if (!ending) setShowQuitModal(false);
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showNavigator, showSubmitModal, showQuitModal, ending]);
+
   if (loading || !test) {
-    return (
-      <div className="min-h-screen bg-paper flex items-center justify-center">
-        <div className="text-center space-y-3">
-          <div className="w-12 h-12 border-4 border-line border-t-action rounded-full animate-spin mx-auto" />
-          <p className="text-ink-muted font-semibold">Loading your test…</p>
-        </div>
-      </div>
-    );
+    return <TestSessionLoading />;
   }
 
   const currentResponse = responses.find((r) => r.questionNumber === currentNum);
@@ -426,12 +449,10 @@ export default function TestEnginePage() {
   const answered   = responses.filter((r) => r.selectedAnswer).length;
   const totalQ     = test.totalQuestions;
 
-  // Timer color: red < 1 min, amber 1–5 min, orange 5–10 min, gray otherwise
-  const timerColor =
-    remaining !== null && remaining <= 60_000   ? 'text-hint-ink bg-hint rounded-full px-2 py-0.5' :
-    remaining !== null && remaining <= 300_000  ? 'text-hint-ink bg-hint rounded-full px-2 py-0.5' :
-    remaining !== null && remaining <= 600_000  ? 'text-hint-ink bg-hint rounded-full px-2 py-0.5' :
-    'text-ink';
+  // Timer: a yellow chip for the last 10 minutes, pulsing in the last minute.
+  const timerColor = remaining !== null && remaining <= 600_000
+    ? 'text-hint-ink bg-hint rounded-full px-2 py-0.5'
+    : 'text-white';
   const timerPulse = remaining !== null && remaining <= 60_000 ? 'animate-pulse' : '';
 
   const options: Array<{ key: AnswerKey; text: string }> = [
@@ -448,56 +469,52 @@ export default function TestEnginePage() {
     // Phones and tablets: the usual single column. Wide screens: the test breaks
     // out of the narrow app column (32rem) to 60rem, in two panels.
     <div className="min-h-screen bg-paper flex flex-col max-w-lg mx-auto lg:max-w-none lg:-mx-56">
-      {/* ── Top bar ─────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-50 bg-white border-b-2 border-ink px-4 py-3 flex items-center gap-3">
-        {/* Exit test */}
-        <button
-          onClick={() => setShowQuitModal(true)}
-          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-tile bg-soft border-2 border-line hover:border-ink transition-colors flex-shrink-0"
-          aria-label="Exit test"
-        >
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="text-ink">
-            <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" />
-          </svg>
-        </button>
-
-        {/* Progress bar */}
-        <div className="flex-1 h-3 ui-meter">
-          <div
-            className="h-full bg-action rounded-full transition-[width] duration-500"
-            style={{ width: `${(answered / totalQ) * 100}%` }}
-          />
-        </div>
-
-        {/* Q counter — show as "done" count to avoid confusion with score */}
-        <span className="text-xs font-extrabold text-ink-muted flex-shrink-0">✎ {answered}/{totalQ}</span>
-
-        {/* Timer */}
-        {remaining !== null && (
-          <div className={`flex items-center gap-1 font-extrabold text-sm flex-shrink-0 ${timerColor} ${timerPulse}`}>
-            ⏱ {formatTime(remaining)}
+      {/* ── Top bar: leave, the kind of test, how many are done, the clock ── */}
+      <PageHeader
+        title={testTitle(test.type)}
+        onBack={() => setShowQuitModal(true)}
+        backLabel="Exit test"
+        right={
+          <div className="flex items-center gap-3 shrink-0">
+            {/* A count of answers given, not a score */}
+            <span className="text-caption text-white/70">
+              <span aria-hidden="true">✎ </span>
+              <span className="sr-only">Answered </span>
+              {answered}/{totalQ}
+            </span>
+            {remaining !== null && (
+              <span role="timer" className={`text-label font-extrabold tabular-nums ${timerColor} ${timerPulse}`}>
+                <span aria-hidden="true">⏱ </span>
+                <span className="sr-only">Time left </span>
+                {formatTime(remaining)}
+              </span>
+            )}
           </div>
-        )}
+        }
+      />
+
+      {/* How much of the test is answered */}
+      <div className="h-2 bg-soft border-b-2 border-line flex-shrink-0" aria-hidden="true">
+        <div
+          className="h-full bg-action transition-[width] duration-500"
+          style={{ width: `${(answered / totalQ) * 100}%` }}
+        />
       </div>
 
       {/* Offline banner */}
       {isOffline && (
-        <div className="bg-hint text-hint-ink text-xs font-extrabold text-center py-1.5 px-4 flex-shrink-0">
-          ⚠️ No internet — answers queued, will sync on reconnect
+        <div role="status" className="bg-hint text-hint-ink text-caption text-center py-2 px-4 flex-shrink-0">
+          <span aria-hidden="true">⚠️ </span>No internet — answers queued, will sync on reconnect
         </div>
       )}
 
-      {/* Submit error banner */}
+      {/* Submit trouble banner */}
       {submitError && (
-        <div className="bg-retry-soft text-retry text-xs font-extrabold text-center py-1.5 px-4 flex-shrink-0 flex items-center justify-center gap-3">
+        <div role="alert" className="bg-hint text-hint-ink text-caption py-2 px-4 flex-shrink-0 flex items-center justify-center gap-3">
           <span>{submitError}</span>
-          <button
-            onClick={() => { handleSubmit(); }}
-            disabled={submitting}
-            className="min-h-[48px] px-4 rounded-control bg-white border-2 border-retry font-extrabold text-retry flex-shrink-0 disabled:opacity-60"
-          >
+          <Button variant="secondary" className="flex-shrink-0" onClick={() => { handleSubmit(); }} disabled={submitting}>
             Try again
-          </button>
+          </Button>
         </div>
       )}
 
@@ -505,28 +522,28 @@ export default function TestEnginePage() {
       {/* Wide screens: question and options (left), figure and pencil pad (right) */}
       <div className="flex-1 px-4 pt-4 pb-24 overflow-y-auto lg:overflow-visible lg:grid lg:grid-cols-2 lg:gap-5 lg:items-start lg:px-5 lg:pt-5">
         <div className="min-w-0">
-        {/* Q# + topic + flag */}
+        {/* Q# + difficulty + flag */}
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-extrabold text-ink bg-soft border-2 border-line rounded-full px-3 py-1">
-              Q{currentNum}
-            </span>
-            <span className="text-xs text-ink-muted font-semibold">{currentQuestion.difficulty}</span>
+            <span className="ui-chip">Q{currentNum}</span>
+            <span className="text-caption text-ink-muted">{currentQuestion.difficulty}</span>
           </div>
           <button
+            type="button"
             onClick={() => toggleFlag(currentNum)}
-            className={`flex items-center gap-1 text-xs font-extrabold px-3 py-1 rounded-full border-2 transition-colors ${
+            aria-pressed={currentResponse.flagged}
+            className={`min-h-[48px] flex items-center gap-1 text-label font-extrabold px-4 rounded-full border-2 transition-colors ${
               currentResponse.flagged
                 ? 'bg-hint border-hint-ink text-hint-ink'
-                : 'bg-white border-line text-ink-muted hover:border-hint-ink hover:text-hint-ink'
+                : 'bg-card border-line text-ink-muted hover:border-hint-ink hover:text-hint-ink'
             }`}
           >
-            🚩 {currentResponse.flagged ? 'Flagged' : 'Flag'}
+            <span aria-hidden="true">🚩</span> {currentResponse.flagged ? 'Flagged' : 'Flag'}
           </button>
         </div>
 
         {/* Question text */}
-        <div className="bg-white border-2 border-ink shadow-hard-lg rounded-card p-4 mb-4">
+        <Card pop className="mb-4">
           <p className="text-ink text-question">
             {currentQuestion.questionText}
           </p>
@@ -537,14 +554,14 @@ export default function TestEnginePage() {
           )}
           {/* Diagram (if this question has an associated figure) */}
           {!(currentQuestion.visual && currentQuestion.visual.figure) && <QuestionDiagram questionId={currentQuestion.id} />}
-        </div>
+        </Card>
 
         {/* The question's figure (phones and tablets; wide screens show it in the side pane).
             Nothing is shown here for a question with no figure. */}
         {figure && (
-          <div className="lg:hidden bg-white border-2 border-line rounded-card p-3 mb-4">
+          <Card pad="sm" className="lg:hidden mb-4">
             <FigureView spec={figure} />
-          </div>
+          </Card>
         )}
 
         {/* Options */}
@@ -554,17 +571,18 @@ export default function TestEnginePage() {
             return (
               <button
                 key={key}
+                type="button"
                 onClick={() => selectAnswer(currentNum, key)}
                 aria-pressed={isSelected}
-                className={`w-full text-left rounded-control p-4 border-2 font-bold text-base transition-[colors,border-color,transform] duration-150 active:scale-[0.98] min-h-[56px] flex items-center gap-3 ${
+                className={`w-full text-left rounded-control p-4 border-2 text-body font-bold transition-[colors,border-color,transform] duration-150 active:scale-[0.98] min-h-[56px] flex items-center gap-3 ${
                   isSelected
                     ? 'bg-soft border-action text-ink'
-                    : 'bg-white border-line text-ink hover:border-ink'
+                    : 'bg-card border-line text-ink hover:border-ink'
                 }`}
               >
-                <span className={`w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-sm font-extrabold border-2 ${
+                <span className={`w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-label font-extrabold border-2 ${
                   isSelected
-                    ? 'bg-action border-action text-white'
+                    ? 'bg-action border-action text-card'
                     : 'bg-soft border-line text-ink'
                 }`}>
                   {key}
@@ -577,7 +595,7 @@ export default function TestEnginePage() {
         </div>
 
         {/* ── Side pane (wide screens): the figure and a pencil pad. A test never shows hints or steps. ── */}
-        <aside className="hidden lg:block lg:sticky lg:top-[84px] lg:max-h-[calc(100vh-164px)] lg:overflow-y-auto bg-white border-2 border-line rounded-card p-4">
+        <aside className={cardClass({ className: 'hidden lg:block lg:sticky lg:top-[92px] lg:max-h-[calc(100vh-172px)] lg:overflow-y-auto' })}>
           <WorkPane
             key={currentQuestion.id}
             question={currentQuestion}
@@ -588,37 +606,29 @@ export default function TestEnginePage() {
       </div>
 
       {/* ── Bottom navigation bar ────────────────────────────────────────── */}
-      <div className="fixed bottom-0 left-0 right-0 z-[60] bg-white border-t-2 border-ink pb-[env(safe-area-inset-bottom)]">
+      <div className="fixed bottom-0 left-0 right-0 z-[60] bg-card border-t-2 border-ink pb-[env(safe-area-inset-bottom)]">
       <div className="max-w-lg mx-auto px-4 py-3 flex gap-3 lg:max-w-[60rem] lg:px-5">
-        <button
+        <Button
+          variant="secondary"
           onClick={() => navigateTo(currentNum - 1)}
           disabled={currentNum === 1}
-          className="min-h-[48px] px-4 rounded-control border-2 border-ink bg-white shadow-hard-sm font-extrabold text-ink disabled:opacity-30 hover:bg-soft transition-colors"
+          aria-label="Previous question"
         >
           ←
-        </button>
+        </Button>
 
-        <button
-          onClick={() => setShowNavigator(true)}
-          className="flex-1 min-h-[48px] rounded-control border-2 border-ink bg-white shadow-hard-sm font-bold text-ink hover:bg-soft transition-colors text-sm"
-        >
+        <Button variant="secondary" className="flex-1 min-w-0 !px-2 !text-label" onClick={() => setShowNavigator(true)}>
           Q{currentNum}/{totalQ} · {answered} answered
-        </button>
+        </Button>
 
         {currentNum === totalQ ? (
-          <button
-            onClick={() => setShowSubmitModal(true)}
-            className="min-h-[48px] px-4 rounded-control bg-action border-2 border-ink shadow-hard-sm font-extrabold text-white text-sm"
-          >
+          <Button onClick={() => setShowSubmitModal(true)}>
             Submit ✓
-          </button>
+          </Button>
         ) : (
-          <button
-            onClick={() => navigateTo(currentNum + 1)}
-            className="min-h-[48px] px-5 rounded-control bg-action border-2 border-ink shadow-hard-sm font-extrabold text-white text-sm"
-          >
+          <Button onClick={() => navigateTo(currentNum + 1)}>
             Next →
-          </button>
+          </Button>
         )}
       </div>
       </div>
@@ -645,45 +655,44 @@ export default function TestEnginePage() {
 
       {/* Quit confirmation modal */}
       {showQuitModal && (
-        <div className="fixed inset-0 z-[90] bg-black/60 flex items-center justify-center px-4">
-          <div className="bg-white rounded-card border-2 border-ink p-6 w-full max-w-sm space-y-4 shadow-hard-lg">
-            <h3 className="text-heading text-ink text-center">Leave the test?</h3>
-            <p className="text-ink-muted text-sm text-center">
+        <div className="fixed inset-0 z-[90] bg-ink/60 flex items-center justify-center px-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="quit-title"
+            className={cardClass({ pad: 'lg', pop: true, className: 'w-full max-w-sm space-y-4' })}
+          >
+            <h3 id="quit-title" className="text-heading text-ink text-center">Leave the test?</h3>
+            <p className="text-ink-muted text-label text-center">
               You can come back and finish it later (the clock keeps running), or end it now.
             </p>
             <div className="flex gap-3">
-              <button
-                onClick={() => setShowQuitModal(false)}
-                className="flex-1 min-h-[48px] rounded-control border-2 border-ink bg-white shadow-hard-sm font-extrabold text-ink hover:bg-soft transition-colors"
-              >
+              <Button className="flex-1 !px-2" onClick={() => setShowQuitModal(false)}>
                 Keep going
-              </button>
-              <button
-                onClick={() => router.push('/test')}
-                disabled={ending}
-                className="flex-1 min-h-[48px] rounded-control bg-ink border-2 border-ink font-extrabold text-white hover:bg-gray-700 transition-colors disabled:opacity-60"
-              >
+              </Button>
+              <Button variant="secondary" className="flex-1 !px-2" onClick={() => router.push('/test')} disabled={ending}>
                 Leave for now
-              </button>
+              </Button>
             </div>
             <button
+              type="button"
               onClick={handleEndTest}
               disabled={ending}
-              className="w-full min-h-[48px] rounded-control border-2 border-line bg-white font-extrabold text-ink-muted hover:border-ink hover:text-ink transition-colors disabled:opacity-60"
+              className="w-full min-h-[48px] rounded-control border-2 border-line bg-card text-body font-extrabold text-ink-muted hover:border-ink hover:text-ink transition-colors disabled:opacity-60"
             >
               {ending ? 'Ending…' : 'End this test (no score)'}
             </button>
-            {endError && <p className="text-ink-muted text-sm text-center font-semibold">{endError}</p>}
+            {endError && <p role="alert" className="text-ink-muted text-label text-center">{endError}</p>}
           </div>
         </div>
       )}
 
       {/* Submitting overlay */}
       {submitting && (
-        <div className="fixed inset-0 z-[100] bg-white/90 flex items-center justify-center">
+        <div role="status" className="fixed inset-0 z-[100] bg-card/90 flex items-center justify-center">
           <div className="text-center space-y-3">
-            <div className="w-12 h-12 border-4 border-line border-t-action rounded-full animate-spin mx-auto" />
-            <p className="font-extrabold text-ink">Grading your test…</p>
+            <div className="w-12 h-12 border-4 border-line border-t-action rounded-full animate-spin mx-auto" aria-hidden="true" />
+            <p className="text-body font-extrabold text-ink">Grading your test…</p>
           </div>
         </div>
       )}

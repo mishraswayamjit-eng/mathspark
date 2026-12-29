@@ -1,11 +1,14 @@
-// Same loader as the one inside test/[testId]/page.tsx, so the child does not
-// see the /test menu skeleton first. Keep the two in step.
+import LoadingState from '@/components/ui/LoadingState';
+
+// The one placeholder for a running test: test/[testId]/page.tsx shows this same
+// component while the test loads, so the child never sees the /test menu first.
+// The top bar is as tall as the test's own bar.
 export default function TestSessionLoading() {
   return (
-    <div className="min-h-screen bg-paper flex items-center justify-center">
-      <div className="text-center space-y-3">
-        <div className="w-12 h-12 border-4 border-line border-t-action rounded-full animate-spin mx-auto" />
-        <p className="text-ink-muted font-semibold">Loading your test…</p>
+    <div className="min-h-screen bg-paper">
+      <div className="h-16 bg-ink" aria-hidden="true" />
+      <div className="max-w-lg mx-auto px-4 pt-4">
+        <LoadingState rows={5} label="Getting your test ready" />
       </div>
     </div>
   );

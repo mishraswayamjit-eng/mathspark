@@ -117,7 +117,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
                 <span
                   aria-hidden="true"
                   className={
-                    'flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border-2 text-xs font-extrabold leading-none ' +
+                    'flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border-2 text-caption leading-none ' +
                     dot +
                     (justDone ? ' animate-pop-in' : '')
                   }
@@ -127,7 +127,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
                 {/* The names sit beside the markers only where the strip is wide (the two-panel layout). */}
                 <span
                   className={
-                    'sr-only lg:not-sr-only lg:whitespace-nowrap lg:text-[13px] lg:leading-none ' +
+                    'sr-only lg:not-sr-only lg:whitespace-nowrap lg:text-caption lg:leading-none ' +
                     (isCurrent ? 'lg:font-extrabold lg:text-ink' : 'lg:font-bold lg:text-ink-muted')
                   }
                 >
@@ -141,7 +141,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
         <p
           aria-live="polite"
           title={saying ? shortLine : undefined}
-          className="flex-1 min-w-0 truncate text-right text-[13px] font-extrabold leading-tight text-ink"
+          className="flex-1 min-w-0 truncate text-right text-caption leading-tight text-ink"
         >
           {saying ? (
             <>
@@ -202,7 +202,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
               <span
                 aria-hidden="true"
                 className={
-                  'relative z-10 flex h-6 w-6 items-center justify-center rounded-full border-2 text-xs font-extrabold leading-none ' +
+                  'relative z-10 flex h-6 w-6 items-center justify-center rounded-full border-2 text-caption leading-none ' +
                   dot +
                   (justDone ? ' animate-pop-in' : '')
                 }
@@ -211,7 +211,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
               </span>
               <span
                 className={
-                  'mt-1 block w-full truncate px-0.5 text-center text-[11px] leading-tight ' +
+                  'mt-1 block w-full truncate px-0.5 text-center text-caption leading-tight ' +
                   (isCurrent ? 'font-extrabold text-ink' : 'font-bold text-ink-muted')
                 }
               >
@@ -222,7 +222,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
           );
         })}
       </ol>
-      <p aria-live="polite" className="mt-1.5 text-center text-sm font-bold leading-snug text-ink">
+      <p aria-live="polite" className="mt-1.5 text-center text-label leading-snug text-ink">
         {cheer && <span aria-hidden="true">{'⭐ '}</span>}
         {line}
       </p>

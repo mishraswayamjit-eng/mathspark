@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Sparky from '@/components/Sparky';
-import DuoButton from '@/components/DuoButton';
+import Button, { buttonClass } from '@/components/ui/Button';
 
 /** How ready the child feels for this topic, before the first question. */
 export type Confidence = 'low' | 'medium' | 'high';
@@ -49,11 +49,11 @@ export default function LessonIntro({ topicName, topicEmoji, questionCount, onSt
         {topicEmoji}
       </div>
 
-      <h1 className="text-2xl font-extrabold text-gray-800">
+      <h1 className="text-display text-ink">
         {topicName}
       </h1>
 
-      <p className="text-sm text-gray-500 font-semibold">
+      <p className="text-label text-ink-muted">
         {questionCount} questions · Earn up to {questionCount * 20} XP
       </p>
 
@@ -66,22 +66,22 @@ export default function LessonIntro({ topicName, topicEmoji, questionCount, onSt
                 key={c.value}
                 type="button"
                 onClick={() => { onConfidence(c.value); onStart(); }}
-                className="min-h-[72px] rounded-control border-2 border-ink bg-white text-ink shadow-hard-sm flex flex-col items-center justify-center gap-1 font-extrabold text-[15px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs transition-[transform,box-shadow]"
+                className={buttonClass({ variant: 'secondary', className: 'min-h-[72px] flex-col !gap-1 !px-1 !text-label' })}
               >
                 <span className="text-2xl leading-none" aria-hidden="true">{c.emoji}</span>
                 {c.label}
               </button>
             ))}
           </div>
-          <p className="text-[13px] font-semibold text-ink-muted">
+          <p className="text-caption text-ink-muted">
             Any answer is fine. It just helps Sparky pick your first questions.
           </p>
         </div>
       ) : (
         <div className="w-full max-w-xs mt-2">
-          <DuoButton variant="green" fullWidth onClick={onStart}>
+          <Button full onClick={onStart}>
             Start
-          </DuoButton>
+          </Button>
         </div>
       )}
     </div>
