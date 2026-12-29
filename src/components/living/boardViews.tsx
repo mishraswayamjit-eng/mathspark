@@ -80,6 +80,7 @@ export const BOARD_VIEWS: Readonly<Record<string, ComponentType<LivingBoardProps
   sequence: boardView(dynamic(() => import('./sequence/SequenceBoard'), { ssr: false })),
   ratio: boardView(dynamic(() => import('./ratio/RatioBoard'), { ssr: false })),
   ladder: boardView(dynamic(() => import('./ladder/LadderBoard'), { ssr: false })),
+  counting: boardView(dynamic(() => import('./counting/CountingBoard'), { ssr: false })),
 };
 
 /** The component for a scene's board, or null when this build does not know the board. */

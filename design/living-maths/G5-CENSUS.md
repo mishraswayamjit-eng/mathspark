@@ -24,30 +24,30 @@ How it was made:
 | Topic | Node | Questions | With lesson | Served | % | Boards |
 |---|---|---:|---:|---:|---:|---|
 | Numbers & Place Value | `gr5_placevalue` | 246 | 246 | 162 | 66% | place 162 |
-| Addition & Subtraction | `gr5_operations1` | 82 | 82 | 68 | 83% | place 67, expr 1 |
-| Multiplication & Division | `gr5_operations2` | 117 | 117 | 75 | 64% | place 75 |
+| Addition & Subtraction | `gr5_operations1` | 82 | 82 | 70 | 85% | place 67, expr 3 |
+| Multiplication & Division | `gr5_operations2` | 117 | 117 | 81 | 69% | place 75, expr 6 |
 | Divisibility, Factors & Primes | `gr5_divisibility` | 59 | 59 | 22 | 37% | factors 22 |
-| Integers | `gr5_integers` | 46 | 46 | 18 | 39% | expr 18 |
-| BODMAS & Order of Operations | `gr5_bodmas` | 226 | 226 | 178 | 79% | expr 178 |
-| Square Numbers & Roots | `gr5_squares` | 170 | 170 | 112 | 66% | squares 112 |
-| HCF & LCM | `gr5_hcflcm` | 263 | 263 | 223 | 85% | factors 223 |
-| Algebraic Expressions | `gr5_algebra` | 105 | 105 | 40 | 38% | expr 40 |
+| Integers | `gr5_integers` | 46 | 46 | 20 | 43% | expr 20 |
+| BODMAS & Order of Operations | `gr5_bodmas` | 226 | 226 | 209 | 92% | expr 206, flow 3 |
+| Square Numbers & Roots | `gr5_squares` | 170 | 170 | 118 | 69% | squares 112, expr 5, flow 1 |
+| HCF & LCM | `gr5_hcflcm` | 263 | 263 | 244 | 93% | factors 244 |
+| Algebraic Expressions | `gr5_algebra` | 105 | 105 | 74 | 70% | expr 71, flow 3 |
 | Equations | `gr5_equations` | 307 | 307 | 284 | 93% | flow 284 |
-| Fractions | `gr5_fractions` | 296 | 296 | 220 | 74% | fractions 220 |
+| Fractions | `gr5_fractions` | 296 | 296 | 260 | 88% | fractions 260 |
 | Decimal Fractions | `gr5_decimals` | 74 | 74 | 50 | 68% | place 50 |
 | Sequences & Series | `gr5_sequences` | 114 | 114 | 81 | 71% | sequence 81 |
 | Ratio, Proportion & Variation | `gr5_variation` | 107 | 107 | 93 | 87% | bar 61, ratio 32 |
-| Percentage & Money | `gr5_percentage` | 231 | 231 | 211 | 91% | bar 149, ratio 61, ledger 1 |
-| Profit & Loss | `gr5_profitloss` | 75 | 75 | 57 | 76% | ledger 51, bar 6 |
-| Simple Interest | `gr5_interest` | 128 | 128 | 73 | 57% | bar 73 |
+| Percentage & Money | `gr5_percentage` | 231 | 231 | 218 | 94% | bar 154, ratio 61, flow 2, ledger 1 |
+| Profit & Loss | `gr5_profitloss` | 75 | 75 | 59 | 79% | ledger 51, bar 8 |
+| Simple Interest | `gr5_interest` | 128 | 128 | 100 | 78% | bar 100 |
 | Time, Distance & Speed | `gr5_speed` | 73 | 73 | 50 | 68% | journey 50 |
-| Angles & Lines | `gr5_angles` | 156 | 156 | 83 | 53% | geometry 83 |
+| Angles & Lines | `gr5_angles` | 156 | 156 | 89 | 57% | geometry 83, flow 6 |
 | Triangles | `gr5_triangles` | 41 | 41 | 9 | 22% | geometry 9 |
-| Area & Perimeter | `gr5_area` | 187 | 187 | 110 | 59% | geometry 110 |
-| Counting & Number Formation | `gr5_counting` | 89 | 89 | 0 | 0% | — |
+| Area & Perimeter | `gr5_area` | 187 | 187 | 111 | 59% | geometry 110, flow 1 |
+| Counting & Number Formation | `gr5_counting` | 89 | 89 | 89 | 100% | counting 89 |
 | Measurement | `gr5_measurement` | 79 | 79 | 64 | 81% | ladder 33, bar 31 |
-| Mixed Problem Solving | `gr5_mixed` | 65 | 65 | 0 | 0% | — |
-| **All Grade 5** | | **3336** | **3336** | **2283** | **68%** | |
+| Mixed Problem Solving | `gr5_mixed` | 65 | 65 | 20 | 31% | bar 20 |
+| **All Grade 5** | | **3336** | **3336** | **2577** | **77%** | |
 
 ## 2. Served by an existing board if its chapter were opened
 
@@ -55,28 +55,28 @@ Each board refuses chapters outside its `nodes` set. Trying every board on every
 
 | Topic | Would be served | By board |
 |---|---:|---|
-| Multiplication & Division | 1 | bar 1 |
-| Divisibility, Factors & Primes | 6 | place 6 |
+| Numbers & Place Value | 6 | expr 6 |
+| Addition & Subtraction | 2 | bar 2 |
+| Divisibility, Factors & Primes | 10 | place 6, expr 4 |
 | Integers | 1 | place 1 |
-| BODMAS & Order of Operations | 9 | place 6, flow 3 |
-| Square Numbers & Roots | 17 | place 16, flow 1 |
-| HCF & LCM | 14 | place 14 |
-| Algebraic Expressions | 15 | place 11, flow 3, squares 1 |
+| BODMAS & Order of Operations | 4 | place 4 |
+| Square Numbers & Roots | 15 | place 15 |
+| HCF & LCM | 8 | place 7, expr 1 |
+| Algebraic Expressions | 1 | place 1 |
 | Equations | 5 | place 5 |
-| Fractions | 10 | place 9, flow 1 |
-| Sequences & Series | 5 | place 4, squares 1 |
+| Fractions | 5 | place 5 |
+| Sequences & Series | 7 | place 4, expr 2, squares 1 |
 | Ratio, Proportion & Variation | 6 | place 6 |
-| Percentage & Money | 12 | place 10, flow 2 |
-| Profit & Loss | 9 | place 8, ratio 1 |
-| Simple Interest | 35 | place 35 |
-| Time, Distance & Speed | 9 | place 9 |
-| Angles & Lines | 10 | flow 6, place 4 |
-| Triangles | 2 | flow 2 |
-| Area & Perimeter | 29 | place 22, squares 6, flow 1 |
-| Counting & Number Formation | 15 | place 14, squares 1 |
-| Measurement | 1 | place 1 |
-| Mixed Problem Solving | 26 | place 22, ratio 4 |
-| **All** | **237** | bar 1, place 203, flow 19, squares 9, ratio 5 |
+| Percentage & Money | 7 | place 6, expr 1 |
+| Profit & Loss | 7 | place 6, ratio 1 |
+| Simple Interest | 18 | place 17, expr 1 |
+| Time, Distance & Speed | 10 | place 9, expr 1 |
+| Angles & Lines | 8 | expr 4, place 4 |
+| Triangles | 6 | expr 4, flow 2 |
+| Area & Perimeter | 38 | place 22, expr 10, squares 6 |
+| Measurement | 3 | expr 2, place 1 |
+| Mixed Problem Solving | 26 | place 17, expr 7, ratio 2 |
+| **All** | **193** | expr 43, bar 2, place 136, squares 7, ratio 3, flow 2 |
 
 ## 3. Why served topics still have gaps
 
@@ -85,35 +85,35 @@ For the bar and journey chapters the reasons come from the boards' own refusal p
 **Numbers & Place Value** (84 not served of 246).
 Shapes: 26 × Which option has a given digit sum; 15 × Place value, face value, expanded form, interchanging digits; 13 × Number puzzles (palindromes, reversed digits, clues); 11 × The nth odd or even number before or after a number (often with a letter).
 
-**Addition & Subtraction** (14 not served of 82).
-Shapes: 5 × Ages later or earlier; 3 × Long sums in a story, patterns and carry questions; 2 × Three bags: totals of pairs given; 2 × Missing digits in a column sum (letters, boxes, stars).
+**Addition & Subtraction** (12 not served of 82).
+Shapes: 4 × Ages later or earlier; 3 × Long sums in a story, patterns and carry questions; 2 × Three bags: totals of pairs given; 2 × Key is "None of these", "All of these" or "data inadequate".
 
-**Multiplication & Division** (42 not served of 117).
-Shapes: 12 × Multi-step multiplication and division stories (boxes, batches, crates); 12 × One-step × or ÷ the place board refuses (short division, times tables); 9 × Remainders (of sums, products, numbers); 6 × Which option could be the product of numbers with hidden digits.
+**Multiplication & Division** (36 not served of 117).
+Shapes: 11 × One-step × or ÷ the place board refuses (short division, times tables); 10 × Multi-step multiplication and division stories (boxes, batches, crates); 6 × Remainders (of sums, products, numbers); 6 × Which option could be the product of numbers with hidden digits.
 
 **Divisibility, Factors & Primes** (37 not served of 59).
 Shapes: 10 × Remainder puzzles (left over when grouped, remainders of sums); 7 × Which statement is true; 7 × Prime number questions; 5 × Greatest or smallest number divisible by k, or least number to add or subtract.
 
-**Integers** (28 not served of 46).
-Shapes: 10 × Number line moves (floors, temperatures, heights); 9 × Profit and loss, earnings and spending as signed numbers; 8 × Other integer questions (powers of −1, games); 1 × No working: the lesson has no line of maths.
+**Integers** (26 not served of 46).
+Shapes: 9 × Number line moves (floors, temperatures, heights); 8 × Profit and loss, earnings and spending as signed numbers; 8 × Other integer questions (powers of −1, games); 1 × No working: the lesson has no line of maths.
 
-**BODMAS & Order of Operations** (48 not served of 226).
-Shapes: 13 × Which expression has the greatest or least value, or equals a number; 11 × Expressions with "of" and fractions; 10 × Insert brackets or signs to make it true; 5 × Nested brackets (often a negative middle result: owner default is to refuse these for now).
+**BODMAS & Order of Operations** (17 not served of 226).
+Shapes: 5 × Which expression has the greatest or least value, or equals a number; 4 × Expressions with "of" and fractions; 4 × Expressions the board refuses (negative middle results, long lines); 2 × Nested brackets (often a negative middle result: owner default is to refuse these for now).
 
-**Square Numbers & Roots** (58 not served of 170).
-Shapes: 13 × Expressions with squares: x² − y², (x + y)², sums of squares, numbers between two squares; 11 × Least number to add or subtract to reach a perfect square (or how many are left over); 9 × Which option is a perfect square (or not a square); 8 × Next perfect square: add a border (2n + 1) or step to a bigger square.
+**Square Numbers & Roots** (52 not served of 170).
+Shapes: 11 × Least number to add or subtract to reach a perfect square (or how many are left over); 9 × Which option is a perfect square (or not a square); 9 × Expressions with squares: x² − y², (x + y)², sums of squares, numbers between two squares; 7 × Next perfect square: add a border (2n + 1) or step to a bigger square.
 
-**HCF & LCM** (40 not served of 263).
-Shapes: 12 × LCM or HCF with a remainder; 8 × HCF or LCM of three numbers (often then how many each); 7 × HCF × LCM = product of the two numbers; 5 × How many numbers are divisible by both (LCM, then count).
+**HCF & LCM** (19 not served of 263).
+Shapes: 6 × HCF × LCM = product of the two numbers; 4 × HCF or LCM of three numbers (often then how many each); 4 × How many numbers are divisible by both (LCM, then count); 1 × LCM or HCF with a remainder.
 
-**Algebraic Expressions** (65 not served of 105).
-Shapes: 16 × Put in the values and compare the options; 13 × Think of a number: a chain of operations; 9 × Value of an expression when the letters are given; 9 × Write an expression or equation from words (answer has letters).
+**Algebraic Expressions** (31 not served of 105).
+Shapes: 9 × Write an expression or equation from words (answer has letters); 7 × Expression stories with a number answer; 7 × Simplify, expand or divide expressions (answer has letters); 4 × Put in the values and compare the options.
 
 **Equations** (23 not served of 307).
 Shapes: 15 × Equations the generator refuses (fractions, unknown under a bar, negatives, traps); 4 × Two or more unknowns (sums and differences, pairs of totals); 3 × Form the equation from words (answer is an equation); 1 × Which equation is true for a given value.
 
-**Fractions** (76 not served of 296).
-Shapes: 20 × Compare or order fractions (which is greater, smallest, between two); 15 × Missing number in equivalent fractions; 10 × Fractions of what is left, in turn (find the whole); 9 × Long fraction expressions (brackets, several operations).
+**Fractions** (36 not served of 296).
+Shapes: 8 × Fractions of what is left, in turn (find the whole); 7 × Long fraction expressions (brackets, several operations); 6 × Other fraction questions; 5 × Compare or order fractions (which is greater, smallest, between two).
 
 **Decimal Fractions** (24 not served of 74).
 Shapes: 11 × Decimal stories with several steps (litres, metres, money); 5 × Decimal reasoning (calculator slips, ÷ 0.25); 4 × No working: the lesson has no line of maths; 3 × Decimal place value, comparing, writing tenths.
@@ -125,34 +125,38 @@ Shapes: 9 × The nth term of an arithmetic sequence: first + (n − 1) × differ
 Board reasons: 14 × bar no recipe matches the lesson.
 Shapes: 7 × Unitary method: cost or amount for a new quantity (direct); 2 × Three people in a ratio, or two ratios joined; 2 × A ratio that changes after more is added; 1 × Key is "None of these", "All of these" or "data inadequate".
 
-**Percentage & Money** (20 not served of 231).
-Board reasons: 11 × bar no recipe matches the lesson; 5 × bar percent: the recipe refused (untidy value or no room); 4 × bar percent: the lesson answers first.
-Shapes: 7 × p% of n where the bar recipe refused (decimals, untidy per cents); 4 × Find the whole from a part (p% of what is n; pass marks; fails by); 3 × Increase or decrease by p% (new price, discount, tax); 3 × Money and per cent stories with several steps.
+**Percentage & Money** (13 not served of 231).
+Board reasons: 7 × bar no recipe matches the lesson; 4 × bar percent: the lesson answers first; 2 × bar percent: the recipe refused (untidy value or no room).
+Shapes: 3 × Increase or decrease by p% (new price, discount, tax); 3 × Money and per cent stories with several steps; 3 × What per cent is a of b (or by what per cent more or less); 2 × Find the whole from a part (p% of what is n; pass marks; fails by).
 
-**Profit & Loss** (18 not served of 75).
-Board reasons: 13 × bar no recipe matches the lesson; 2 × bar percent: the lesson answers first; 1 × bar percent: move N: N is written before any working, but the lesson never gave it; 1 × bar percent: bar W: part wN is too thin to see (N px).
-Shapes: 6 × Profit stories that mix per cent with several costs; 3 × Profit or loss per cent from cost and selling price; 2 × Stall stories: several costs and takings, then the profit (no per cent); 2 × Cost price from selling price and profit or loss per cent.
+**Profit & Loss** (16 not served of 75).
+Board reasons: 12 × bar no recipe matches the lesson; 1 × bar percent: move N: N is written before any working, but the lesson never gave it; 1 × bar percent: the lesson answers first; 1 × bar percent: bar W: part wN is too thin to see (N px).
+Shapes: 6 × Profit stories that mix per cent with several costs; 3 × Profit or loss per cent from cost and selling price; 2 × Stall stories: several costs and takings, then the profit (no per cent); 2 × Key is "None of these", "All of these" or "data inadequate".
 
-**Simple Interest** (55 not served of 128).
-Board reasons: 44 × bar no recipe matches the lesson; 7 × bar percent: the recipe refused (untidy value or no room); 2 × bar interest: N is not the keyed answer and the lesson does not carry on from it; 2 × bar percent: the lesson answers first.
-Shapes: 27 × Two banks or two parts of the money; 11 × Find the time in years; 8 × Find the rate; 6 × Find the principal (sum) from interest or amount.
+**Simple Interest** (28 not served of 128).
+Board reasons: 22 × bar no recipe matches the lesson; 6 × bar percent: the recipe refused (untidy value or no room).
+Shapes: 19 × Two banks or two parts of the money; 3 × Find the time in years; 2 × Interest or amount where the bar recipe refused (per-100 working, decimals, then spends); 2 × Find the rate.
 
 **Time, Distance & Speed** (23 not served of 73).
 Board reasons: 12 × journey the story is not a trip this board reads; 9 × journey the keyed answer "…" is not one this board reads; 1 × journey the keyed answer "…" is not a value of this trip in its units; 1 × journey the scene works out conv:mid = N/N, which the lesson never writes.
 Shapes: 9 × Two travellers (who arrives first, meeting, opposite directions); 8 × Journeys in legs (distance or time for each part); 3 × Key is "None of these", "All of these" or "data inadequate"; 2 × Upstream and downstream.
 
-**Angles & Lines** (73 not served of 156).
-Shapes: 20 × Complements and supplements (including with letters); 17 × Crossing lines and straight angles (vertically opposite, linear pairs, angles round a point); 15 × Turning to face a direction (compass); 9 × Clock hands.
+**Angles & Lines** (67 not served of 156).
+Shapes: 17 × Complements and supplements (including with letters); 15 × Crossing lines and straight angles (vertically opposite, linear pairs, angles round a point); 15 × Turning to face a direction (compass); 9 × Clock hands.
 
 **Triangles** (32 not served of 41).
 Shapes: 21 × Angles from the 180° rule (ratios, isosceles, exterior); 10 × Name the type of triangle (answer in words); 1 × Sides: can these make a triangle, possible third side, Pythagoras.
 
-**Area & Perimeter** (77 not served of 187).
+**Area & Perimeter** (76 not served of 187).
 Shapes: 31 × Side from perimeter or area (then the other measure); 15 × Triangles inside area questions (half a rectangle, a missing side, possible perimeters); 7 × Two shapes with equal perimeter or area; 7 × Other area and perimeter questions (regular polygons, decimals).
 
 **Measurement** (15 not served of 79).
 Board reasons: 15 × bar no recipe matches the lesson.
 Shapes: 9 × Clock times, durations, calendars; 6 × Measurement puzzles (overlaps, cuts, posts, leaks).
+
+**Mixed Problem Solving** (45 not served of 65).
+Board reasons: 41 × bar no recipe matches the lesson; 2 × bar ageRatio: the recipe refused (untidy value or no room); 1 × bar ageShift: the recipe refused (untidy value or no room); 1 × bar average: move N: "…" does not fit in part iN.
+Shapes: 20 × Multi-step money and quantity word problems; 6 × Averages; 6 × Ages years ago or later (each person moves by the same years); 3 × Consecutive numbers from their sum.
 
 ## 4. What the unserved questions are, topic by topic
 
@@ -172,25 +176,25 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Counting digits or numbers (how many times a digit is written, how many numbers) | 1 | 0 / 0 | partly | Counting boxes | `G5A_PLACEVALUE_008` Anaya writes every whole number from 1 to 200. How many times does sh… | Counting boxes by blocks. |
 | Number puzzles (palindromes, reversed digits, clues) | 13 | 0 / 2 | no | — | `EXT_G5_FP_2021_004` Which of the following numbers is divisible by 11?<br>`G5A_PLACEVALUE_007` Kabir and Zoya count their marbles. Rounded to the nearest ten, Kabir…<br>`G5A_PLACEVALUE_014` A 2-digit number is 27 more than the number made by writing its digit… | Trial and reasoning, each its own. |
 
-### Addition & Subtraction (`gr5_operations1`): 14 not served
+### Addition & Subtraction (`gr5_operations1`): 12 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | Key is "None of these", "All of these" or "data inadequate" | 2 | 0 / 2 | partly | — | `IPMTB_grade5_ch05_q037` A triangular ground has sides 230 m, 402 m, and 270 m. Find its perim…<br>`IPMTB_grade5_ch05_q038` 17 years ago Mahesh was 17 years old, What will be his age after 17 y… | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
-| Missing digits in a column sum (letters, boxes, stars) | 2 | 0 / 1 | partly | Place board, digits | `EXT_G5_WS_B2_001` In the given sum of addition, find the digits in place of A, B and C.…<br>`G5A_OPERATIONS1_008` In this addition each letter stands for a digit, and different letter… | Column by column with carries on the place board; letter puzzles (different letters, different digits) need trial. |
+| Missing digits in a column sum (letters, boxes, stars) | 1 | 0 / 1 | partly | Place board, digits | `EXT_G5_WS_B2_001` In the given sum of addition, find the digits in place of A, B and C.… | Column by column with carries on the place board; letter puzzles (different letters, different digits) need trial. |
 | Three bags: totals of pairs given | 2 | 0 / 1 | yes | Money ledger | `EXT_G5_FP_2016_002` Three bags contain a total of 24 apples. The first and the second bag…<br>`EXT_G5_WS_B2_021` Three bags contain a total of 27 oranges. The first and the second ba… | Total − pair gives the third: a two-bar picture. |
-| Ages later or earlier | 5 | 0 / 1 | yes | Money ledger | `IPMTB_grade5_ch05_q010` Present ages of Pawan & Akash are 14 yrs. & 10 yrs. respectively. Wha…<br>`IPMTB_grade5_ch05_q011` Sujata is 7 years older than Madhuri. The sum of their ages after 10…<br>`IPMTB_grade5_ch05_q015` 10 years ago, Manisha was 19 yrs. old. What will be her age after 10… | Each age moves by the same years. |
+| Ages later or earlier | 4 | 0 / 0 | yes | Money ledger | `IPMTB_grade5_ch05_q010` Present ages of Pawan & Akash are 14 yrs. & 10 yrs. respectively. Wha…<br>`IPMTB_grade5_ch05_q011` Sujata is 7 years older than Madhuri. The sum of their ages after 10…<br>`IPMTB_grade5_ch05_q033` Present age of Rajesh and Rakesh are 15 years and 9 years respectivel… | Each age moves by the same years. |
 | Long sums in a story, patterns and carry questions | 3 | 0 / 0 | no | — | `AIGEN_…78342d` During Diwali, four shopkeepers on MG Road in Pune collected donation…<br>`EXT_G5_WS_B2_008` What is the maximum carry over when 5 two-digit numbers are added?<br>`G5A_OPERATIONS1_010` Work out: 100 − 99 + 98 − 97 + 96 − 95 + … + 4 − 3 + 2 − 1. The patte… | Each its own. |
 
-### Multiplication & Division (`gr5_operations2`): 42 not served
+### Multiplication & Division (`gr5_operations2`): 36 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | Key is "None of these", "All of these" or "data inadequate" | 1 | 0 / 0 | partly | — | `IPMTB_grade5_ch06_q031` What is the least number must be added to 3600 so that it will be exa… | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
 | Which option could be the product of numbers with hidden digits | 6 | 0 / 0 | yes | Place board, digits | `EXT_G5_FP_2017_025` A two-digit number ♣9 is multiplied by a three-digit number ♣♣3. The…<br>`EXT_G5_FP_2022_023` A two-digit number (♣8) is multiplied by a three-digit number (♣♣6).…<br>`EXT_G5_WS_B3_008` Which of the following could be the product of ✻✻6 and ✻9 if the aste… | Units digit, then smallest and largest products: the same three checks each time. |
-| Remainders (of sums, products, numbers) | 9 | 0 / 0 | partly | Factor tree, more shapes | `AIGEN_…8e2037` Riya's grandmother makes special laddoos for Diwali. She packs them i…<br>`EXT_G5_FP_2025_004` What will be the remainder when the product of all one-digit odd numb…<br>`EXT_G5_WS_B3_015` When 3000 is divided by a certain number, the quotient obtained is 76… | Write each as a multiple plus remainder; reasoning rather than a column sum. |
-| Multi-step multiplication and division stories (boxes, batches, crates) | 12 | 0 / 0 | partly | Money ledger | `AIGEN_…b113ad` Ravi's father runs a sweet shop in Jaipur. During Diwali, he prepared…<br>`AIGEN_…a99c0d` Priya's father runs a chai stall near a railway station. Every mornin…<br>`AIGEN_…4efaa6` Priya is making gift bags for Diwali. She buys 48 packets of sparkler… | Two to five operations in the story's order; each step is a place-board column sum, so a board could chain them. |
-| One-step × or ÷ the place board refuses (short division, times tables) | 12 | 0 / 0 | yes | Place board, digits | `EXT_G5_FP_2018_021` How many weeks are there in 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 minutes?<br>`G5A_OPERATIONS2_004` Dadi shares 45 laddoos equally among 5 children. How many laddoos doe…<br>`G5A_OPERATIONS2_008` One dozen is 12. A fruit seller has 60 bananas. How many dozens of ba… | One operation; the place board does × by one digit and slides, not short division or splitting. |
+| Remainders (of sums, products, numbers) | 6 | 0 / 0 | partly | Factor tree, more shapes | `AIGEN_…b32398` During a school cricket tournament, Arjun scored runs in 5 matches. H…<br>`EXT_G5_FP_2025_004` What will be the remainder when the product of all one-digit odd numb…<br>`EXT_G5_WS_B3_015` When 3000 is divided by a certain number, the quotient obtained is 76… | Write each as a multiple plus remainder; reasoning rather than a column sum. |
+| Multi-step multiplication and division stories (boxes, batches, crates) | 10 | 0 / 0 | partly | Money ledger | `AIGEN_…b113ad` Ravi's father runs a sweet shop in Jaipur. During Diwali, he prepared…<br>`AIGEN_…a99c0d` Priya's father runs a chai stall near a railway station. Every mornin…<br>`AIGEN_…b6564e` During Diwali, Meera's family buys gift boxes of sweets to distribute… | Two to five operations in the story's order; each step is a place-board column sum, so a board could chain them. |
+| One-step × or ÷ the place board refuses (short division, times tables) | 11 | 0 / 0 | yes | Place board, digits | `EXT_G5_FP_2018_021` How many weeks are there in 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 minutes?<br>`G5A_OPERATIONS2_004` Dadi shares 45 laddoos equally among 5 children. How many laddoos doe…<br>`G5A_OPERATIONS2_007` Which number, when multiplied by 9, gives 108? | One operation; the place board does × by one digit and slides, not short division or splitting. |
 | Other multiplication and division questions | 2 | 0 / 1 | partly | Place board, digits | `EXT_G5_FP_2023_005` What is the value of: (1 × 2 × 3 × 4 × 5 × 6 × 7)/(1 + 2 + 3 + 4 + 5…<br>`EXT_G5_WS_B3_024` When a number is multiplied by 35 instead of 53, the product obtained… | Long multiplication or division the place board does not do yet. |
 | Other | 2 | 0 / 1 | no | — | `EXT_G5_FP_2023_005` What is the value of: (1 × 2 × 3 × 4 × 5 × 6 × 7)/(1 + 2 + 3 + 4 + 5…<br>`EXT_G5_WS_B3_024` When a number is multiplied by 35 instead of 53, the product obtained… | No rule matched. |
 
@@ -207,69 +211,68 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Prime number questions | 7 | 0 / 0 | no | — | `G5A_DIVISIBILITY_005` p, p + 2 and p + 4 are all prime numbers. What is the sum of these th…<br>`G5A_DIVISIBILITY_014` How many prime numbers between 50 and 100 are still prime numbers whe…<br>`IPMTB_grade5_ch01_q036` How many prime numbers are there between 1 and 50. | Reasoning about primes, often by elimination. |
 | Which statement is true | 7 | 0 / 0 | no | — | `AIGEN_…8b5cd5` Arjun is organizing a cricket tournament and needs to assign jersey n…<br>`G5A_DIVISIBILITY_009` The sum of any four consecutive whole numbers is always divisible by…<br>`G5A_DIVISIBILITY_015` How many whole numbers between 100 and 200 are divisible by 3 but NOT… | Reasoning about rules. |
 
-### Integers (`gr5_integers`): 28 not served
+### Integers (`gr5_integers`): 26 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | No working: the lesson has no line of maths | 1 | 0 / 0 | no | never: words only | `G5A_INTEGERS_011` Which of these integers is the greatest: −9, −4, −6 or −12? | Nothing to animate: the lesson explains in words only. |
-| Profit and loss, earnings and spending as signed numbers | 9 | 0 / 0 | yes | Money ledger | `AIGEN_…29f177` Ankit's family runs a small kite shop in Ahmedabad during Uttarayan.…<br>`AIGEN_…1ba190` Rahul is tracking the daily profit or loss of his father's samosa sta…<br>`AIGEN_…17d191` Priya's family runs a mango orchard near Ratnagiri. They track their… | Gains in one column, losses in the other, then the difference: the money ledger with signs. |
-| Number line moves (floors, temperatures, heights) | 10 | 0 / 1 | partly | Expressions board, more shapes | `AIGEN_…0c6447` Neha is growing sunflowers for a school science project in Pune. She…<br>`G5A_INTEGERS_005` In Rahul's office building there is no floor numbered 0: the floor ju…<br>`G5A_INTEGERS_010` A frog sits at the bottom of a well, 10 m below ground level. We can… | The expressions board's integer number line; the stories add floor-zero gaps and two-way choices. |
+| Profit and loss, earnings and spending as signed numbers | 8 | 0 / 0 | yes | Money ledger | `AIGEN_…29f177` Ankit's family runs a small kite shop in Ahmedabad during Uttarayan.…<br>`AIGEN_…8aaabe` Vikram runs a small chai stall near Shimla. He tracks his daily profi…<br>`AIGEN_…191955` Vikram is a tea plantation manager in Munnar, Kerala. He tracks the d… | Gains in one column, losses in the other, then the difference: the money ledger with signs. |
+| Number line moves (floors, temperatures, heights) | 9 | 0 / 1 | partly | Expressions board, more shapes | `AIGEN_…0c6447` Neha is growing sunflowers for a school science project in Pune. She…<br>`G5A_INTEGERS_005` In Rahul's office building there is no floor numbered 0: the floor ju…<br>`G5A_INTEGERS_012` A thermometer in Kargil shows 5 degrees below zero. How is this tempe… | The expressions board's integer number line; the stories add floor-zero gaps and two-way choices. |
 | Other integer questions (powers of −1, games) | 8 | 0 / 0 | partly | Expressions board, more shapes | `AIGEN_…35d178` Meera and her brother Sahil are playing a card game during Pongal. Ea…<br>`AIGEN_…9a7e47` Meera and her friends are playing a card game during Pongal. Each pla…<br>`G5A_INTEGERS_002` The product of two integers is positive, and their sum is −12. Which… | Sign rules with patterns. |
 | Other | 8 | 0 / 0 | no | — | `AIGEN_…35d178` Meera and her brother Sahil are playing a card game during Pongal. Ea…<br>`AIGEN_…9a7e47` Meera and her friends are playing a card game during Pongal. Each pla…<br>`G5A_INTEGERS_002` The product of two integers is positive, and their sum is −12. Which… | No rule matched. |
 
-### BODMAS & Order of Operations (`gr5_bodmas`): 48 not served
+### BODMAS & Order of Operations (`gr5_bodmas`): 17 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | Key is "None of these", "All of these" or "data inadequate" | 1 | 0 / 0 | partly | — | `EXT_G5_WS_B4_030` Evaluate: 6 × 6 + 6 ÷ 2 − {(6 + 6 − 3) × 2} | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
-| Linear equations filed under BODMAS | 3 | 0 / 0 | yes | Equations board, more shapes | `BOOST_EXT_G5_WS_B4_031_06` Solve: 2x + 5 = 17<br>`BOOST_EXT_G5_WS_B4_031_07` Solve: 8x + 20 = 100<br>`BOOST_EXT_G5_WS_B4_031_08` Solve: 2x − 6 = 10 | The equations board already solves these; the chapter just is not opened to it. |
-| Which expression has the greatest or least value, or equals a number | 13 | 0 / 0 | yes | Expressions board, more shapes | `EXT_G5_FP_2016_031` Of the given expressions, which expression has the least value?<br>`EXT_G5_WS_B4_023` Which of the following sets of symbols should be placed in the blanks…<br>`G5A_BODMAS_007` Meena says, 'Putting brackets round the last two numbers of an expres… | Each option on the equals ladder; four short ladders. |
-| Insert brackets or signs to make it true | 10 | 0 / 0 | partly | Expressions board, more shapes | `EXT_G5_FP_2018_037` Insert the bracket ( ) in the correct place, so that the equation wil…<br>`EXT_G5_FP_2023_037` Where should the brackets ( ) be inserted in the given equation to ma…<br>`EXT_G5_WS_B4_025` Insert round brackets to make true: 45 ÷ 7 + 2 × 4 = 20 | Trial of the options; the board would ladder the right one only. |
-| Expressions with "of" and fractions | 11 | 0 / 0 | yes | Expressions board, more shapes | `AIGEN_…e36f61` Priya is organizing a Diwali party! She has ₹100 to spend. She buys 6…<br>`EXT_G5_FP_2022_017` Solve: 5/6 of 72 − 2 [2/5 of 40 + 1/9 of 27]<br>`G5A_BODMAS_006` Exactly one of these statements is true. Which one? | "of" as ×, fractions exact: the ladder with fraction terms. |
-| Nested brackets (often a negative middle result: owner default is to refuse these for now) | 5 | 0 / 0 | yes | Expressions board, more shapes | `EXT_G5_FP_2017_015` Simplify: 8 + 6 ÷ 2 − [2 × 3 − {2 − (3 + 2)}]<br>`EXT_G5_WS_B4_029` Simplify: 8[2 + 3 × 7 − {2(5 + 7) − 28}]<br>`EXT_G5_WS_B4_032` 4 + [5 − {6 − (6 + 3 × 2)}] = ? | The equals ladder already does brackets; these need negative middle values or [ ] and { } on a phone line. |
-| Expressions the board refuses (negative middle results, long lines) | 5 | 0 / 1 | partly | Expressions board, more shapes | `EXT_G5_FP_2024_003` Solve using BODMAS rule: 21 ÷ 84 × 16 − 7 × 3 + 306 ÷ 17.<br>`EXT_G5_WS_B4_028` Of the given expressions, which one has the least value?<br>`G5A_BODMAS_004` The digits 2, 3 and 4 are written in the three boxes, each digit used… | Owner default: negatives refused in nested brackets for now. |
-| Other | 5 | 0 / 1 | no | — | `EXT_G5_FP_2024_003` Solve using BODMAS rule: 21 ÷ 84 × 16 − 7 × 3 + 306 ÷ 17.<br>`EXT_G5_WS_B4_028` Of the given expressions, which one has the least value?<br>`G5A_BODMAS_004` The digits 2, 3 and 4 are written in the three boxes, each digit used… | No rule matched. |
+| Which expression has the greatest or least value, or equals a number | 5 | 0 / 0 | yes | Expressions board, more shapes | `EXT_G5_WS_B4_026` Which number must replace the blank? 10 + 10 × 2(10 ÷ 10) = 100 − ___<br>`G5A_BODMAS_005` Which number goes in the box to make this true? 6 + 4 × (□ − 3) ÷ 2 =…<br>`G5A_BODMAS_009` Which of these expressions has the greatest value? Try to decide by r… | Each option on the equals ladder; four short ladders. |
+| Insert brackets or signs to make it true | 1 | 0 / 0 | partly | Expressions board, more shapes | `G5A_BODMAS_010` In 24 □ 8 □ 2 □ 5 = 25, each box holds one of the signs +, −, × and ÷… | Trial of the options; the board would ladder the right one only. |
+| Expressions with "of" and fractions | 4 | 0 / 0 | yes | Expressions board, more shapes | `EXT_G5_FP_2020_026` Simplify using BODMAS: 778 − [5 + 3 of (25 − 2 × 10)]<br>`EXT_G5_FP_2023_015` Simplify using BODMAS rule: (9 + 3/5 of 25 − 7/13 of 39) ÷ 4/3<br>`EXT_G5_WS_B7_026` Simplify: 2/7 ÷ 5/14 + 3/4 × 1/5 − 2/9 of 27/20 | "of" as ×, fractions exact: the ladder with fraction terms. |
+| Nested brackets (often a negative middle result: owner default is to refuse these for now) | 2 | 0 / 0 | yes | Expressions board, more shapes | `EXT_G5_WS_B4_029` Simplify: 8[2 + 3 × 7 − {2(5 + 7) − 28}]<br>`EXT_G5_WS_B4_032` 4 + [5 − {6 − (6 + 3 × 2)}] = ? | The equals ladder already does brackets; these need negative middle values or [ ] and { } on a phone line. |
+| Expressions the board refuses (negative middle results, long lines) | 4 | 0 / 1 | partly | Expressions board, more shapes | `EXT_G5_FP_2024_003` Solve using BODMAS rule: 21 ÷ 84 × 16 − 7 × 3 + 306 ÷ 17.<br>`EXT_G5_WS_B4_028` Of the given expressions, which one has the least value?<br>`VAR_EXT_G5_WS_B4_025_02` Simplify: 35 − 5 × 8 + 5 | Owner default: negatives refused in nested brackets for now. |
+| Other | 4 | 0 / 1 | no | — | `EXT_G5_FP_2024_003` Solve using BODMAS rule: 21 ÷ 84 × 16 − 7 × 3 + 306 ÷ 17.<br>`EXT_G5_WS_B4_028` Of the given expressions, which one has the least value?<br>`VAR_EXT_G5_WS_B4_025_02` Simplify: 35 − 5 × 8 + 5 | No rule matched. |
 
-### Square Numbers & Roots (`gr5_squares`): 58 not served
+### Square Numbers & Roots (`gr5_squares`): 52 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | No working: the lesson has no line of maths | 1 | 0 / 0 | no | never: words only | `IPMTB_grade5_ch04_q007` Which of the following digits can not be in unit's place of a square… | Nothing to animate: the lesson explains in words only. |
 | Key is "None of these", "All of these" or "data inadequate" | 1 | 0 / 0 | partly | — | `IPMTB_grade5_ch04_q025` The square of which number is equal to the sum of square of 3 and squ… | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
 | Least number to add or subtract to reach a perfect square (or how many are left over) | 11 | 0 / 4 | yes | Square and root | `AIGEN_…9a965d` During a cricket practice session, Coach Sharma asks 64 players to st…<br>`EXT_G5_FP_2022_003` What should be subtracted from 1015 to get the greatest three-digit s…<br>`EXT_G5_WS_B5_004` What is the remainder when the smallest four-digit square number is d… | Bracket the number between two consecutive squares, then subtract: the same three steps every time. |
-| Next perfect square: add a border (2n + 1) or step to a bigger square | 8 | 0 / 1 | partly | Square and root | `AIGEN_…4545cd` Arjun has 196 players at a cricket tournament, standing in a perfect…<br>`AIGEN_…b04c27` Meena is making two square photo frames for her parents' anniversary.…<br>`AIGEN_…ff29df` Meera is making a square rangoli for Diwali. She uses small tiles to… | The idea is regular (n² to (n + 1)²), but the stories ask for different things (the old square, the new one, the gap). |
+| Next perfect square: add a border (2n + 1) or step to a bigger square | 7 | 0 / 1 | partly | Square and root | `AIGEN_…4545cd` Arjun has 196 players at a cricket tournament, standing in a perfect…<br>`AIGEN_…47fb12` During a school mela, Rohan sets up a stall selling samosas. He arran…<br>`AIGEN_…9144d9` Aman is helping his father tile their square courtyard. Each side of… | The idea is regular (n² to (n + 1)²), but the stories ask for different things (the old square, the new one, the gap). |
 | Which option is a perfect square (or not a square) | 9 | 0 / 2 | partly | Square and root | `AIGEN_…e0c371` During a school cricket tournament, the coach arranges cricket balls…<br>`EXT_G5_WS_B5_010` The difference of the squares of which two numbers will result in a s…<br>`EXT_G5_WS_B5_021` How many even three-digit square numbers are there in all? | Each option is bracketed or factor-paired; the board would test four numbers in turn. |
 | Sum of the first n odd numbers is n² | 1 | 0 / 0 | yes | Square and root | `AIGEN_…bfb233` Ravi is designing a square rangoli pattern for Diwali. He notices tha… | The L-shaped layers of a square; one picture, one rule. |
 | Square root of a number (or the side of a square from its count or area) | 2 | 0 / 0 | yes | Square and root | `IPMTB_grade5_ch04_q026` A number added to the same number their addition is 4 and when multip…<br>`VAR2_EXT_G5_WS_B5_003_01` Find the square root of 900. | Bracket between tens (10 × 10, 20 × 20), try the units digit, check: lessons follow this exactly. |
-| Expressions with squares: x² − y², (x + y)², sums of squares, numbers between two squares | 13 | 0 / 5 | yes | Expressions board, more shapes | `AIGEN_…a16e08` During a school mela, Meena sells samosas packed in square boxes. Eac…<br>`EXT_G5_WS_B5_008` What is the sum of the squares of all the one-digit prime numbers?<br>`IPMTB_grade5_ch04_q014` If x = 2 and y = 1 Find the value of x^2 + y^2 | An equals ladder with powers worked first: the expressions board with one more operation. |
+| Expressions with squares: x² − y², (x + y)², sums of squares, numbers between two squares | 9 | 0 / 5 | yes | Expressions board, more shapes | `EXT_G5_FP_2016_003` The number of whole numbers that lie between 4² and 4³ is:<br>`EXT_G5_WS_B5_008` What is the sum of the squares of all the one-digit prime numbers?<br>`EXT_G5_WS_B5_022` How many natural numbers lie between 4² and 6²? | An equals ladder with powers worked first: the expressions board with one more operation. |
 | Square story with several steps (trays, rangoli, gardens, money) | 6 | 0 / 0 | no | Square and root | `AIGEN_…e16586` During a school math fair, Meera and Arjun play a number game. Meera…<br>`AIGEN_…068800` During a school cricket tournament, Coach Sharma wants to arrange all…<br>`AIGEN_…0da88f` Raju's grandfather has a square garden where he grows tulsi plants. H… | Each story chains a square or root with other operations in its own order; a board could only animate the square step. |
-| Other | 6 | 0 / 2 | no | — | `EXT_G5_FP_2024_030` Which of the following is true?<br>`EXT_G5_WS_B5_001` In writing all the two-digit perfect squares, which digit is used the…<br>`IPMTB_grade5_ch04_q008` The square of which number is equal to the sum of square of 3 and squ… | No rule matched. |
+| Other | 5 | 0 / 2 | no | — | `EXT_G5_FP_2024_030` Which of the following is true?<br>`EXT_G5_WS_B5_001` In writing all the two-digit perfect squares, which digit is used the…<br>`EXT_G5_WS_B5_013` Twice the sum of two consecutive natural numbers is 18. What is the s… | No rule matched. |
 
-### HCF & LCM (`gr5_hcflcm`): 40 not served
+### HCF & LCM (`gr5_hcflcm`): 19 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | Key is "None of these", "All of these" or "data inadequate" | 1 | 0 / 1 | partly | — | `EXT_G5_WS_B6_011` The product of two numbers is 600 and their HCF is 5. Find the greate… | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
-| Bells, lights or dogs together again: LCM, then a clock time | 4 | 0 / 1 | yes | Factor tree, more shapes | `AIGEN_…e95db7` Priya is preparing goodie bags for her birthday party. She has 132 to…<br>`AIGEN_…3f6100` During Diwali, Priya's family runs a fireworks shop. They buy rockets…<br>`EXT_G5_FP_2017_027` Dog A barks every 5 minutes, Dog B barks every 8 minutes and Dog C ba… | LCM from trees, then add minutes to a start time: a fixed two-part shape. |
-| How many numbers are divisible by both (LCM, then count) | 5 | 0 / 0 | yes | Factor tree, more shapes | `EXT_G5_FP_2016_016` How many natural numbers below 2009 are divisible by both 4 and 6?<br>`EXT_G5_FP_2017_013` How many two-digit numbers are there which are divisible by 2, 3 and…<br>`EXT_G5_FP_2019_017` How many three-digit numbers are there which are divisible by 4, 5 an… | LCM, then count multiples in the range. |
-| LCM or HCF with a remainder | 12 | 0 / 9 | yes | Factor tree, more shapes | `AIGEN_…c058c6` Riya is making gift bags for a Diwali party. She has 180 chocolates,…<br>`AIGEN_…67a546` Priya's grandmother is making rangoli decorations for Pongal. She has…<br>`AIGEN_…0f66ce` Ananya is decorating her school corridor for Republic Day. She has th… | LCM + r or HCF of (n − r): one extra step. |
-| HCF or LCM of three numbers (often then how many each) | 8 | 0 / 3 | yes | Factor tree, more shapes | `AIGEN_…b4866d` Meera is planning a rangoli competition for her school's annual day.…<br>`EXT_G5_FP_2016_011` Which of the following is the H.C.F. of 18, 24 and 36?<br>`EXT_G5_FP_2020_029` The H.C.F. of 513, 1134 and 1215 is: | Three trees and a three-circle Venn; then each number ÷ HCF. Answers often have two parts ("60 bags, 12 each"). |
-| HCF × LCM = product of the two numbers | 7 | 0 / 1 | yes | Factor tree, more shapes | `EXT_G5_FP_2022_019` The HCF and LCM of two numbers are 13 and 1989 respectively. If one o…<br>`EXT_G5_FP_2024_032` LCM and HCF of two numbers are 168 and 7 respectively. One of the num…<br>`EXT_G5_WS_B6_004` If the numbers are 45 and 54, find the value of: LCM − 13 times HCF. | One identity, then a division: the lessons write it the same way. |
+| Bells, lights or dogs together again: LCM, then a clock time | 1 | 0 / 0 | yes | Factor tree, more shapes | `EXT_G5_FP_2020_017` Three electronic bells beep after every 2, 5 and 8 minutes. If they a… | LCM from trees, then add minutes to a start time: a fixed two-part shape. |
+| How many numbers are divisible by both (LCM, then count) | 4 | 0 / 0 | yes | Factor tree, more shapes | `EXT_G5_FP_2016_016` How many natural numbers below 2009 are divisible by both 4 and 6?<br>`EXT_G5_FP_2017_013` How many two-digit numbers are there which are divisible by 2, 3 and…<br>`EXT_G5_FP_2024_013` How many natural numbers less than 3009 are divisible by 6 and 9 both? | LCM, then count multiples in the range. |
+| LCM or HCF with a remainder | 1 | 0 / 0 | yes | Factor tree, more shapes | `AIGEN_…65c8f4` Arjun is organizing a cricket tournament and wants to give equal priz… | LCM + r or HCF of (n − r): one extra step. |
+| HCF or LCM of three numbers (often then how many each) | 4 | 0 / 0 | yes | Factor tree, more shapes | `AIGEN_…e8f31e` Arjun is organizing a cricket tournament for his school's Sports Day.…<br>`EXT_G5_FP_2020_029` The H.C.F. of 513, 1134 and 1215 is:<br>`EXT_G5_WS_B6_002` The HCF of 56 and 1✻9 is 7. Which digit can replace the asterisk? | Three trees and a three-circle Venn; then each number ÷ HCF. Answers often have two parts ("60 bags, 12 each"). |
+| HCF × LCM = product of the two numbers | 6 | 0 / 0 | yes | Factor tree, more shapes | `EXT_G5_FP_2022_019` The HCF and LCM of two numbers are 13 and 1989 respectively. If one o…<br>`EXT_G5_FP_2024_032` LCM and HCF of two numbers are 168 and 7 respectively. One of the num…<br>`EXT_G5_WS_B6_009` If the product of two numbers is 640 and their LCM is 80, find their… | One identity, then a division: the lessons write it the same way. |
 | HCF of large numbers by differences or division, and HCF or LCM of two numbers the tree refuses | 1 | 0 / 0 | partly | Factor tree, more shapes | `EXT_G5_FP_2019_033` The H.C.F. of 513 and 456 is? | Difference or long-division method rather than trees. |
-| Other HCF and LCM stories | 2 | 0 / 1 | partly | Factor tree, more shapes | `AIGEN_…0cf2d3` Vikram is tiling the floor of a rectangular prayer hall for a temple…<br>`EXT_G5_WS_B6_010` The GCD and LCM of two numbers are 12 and 240. If one number is 48, f… | Two-number stories with a second step. |
-| Other | 2 | 0 / 1 | no | — | `AIGEN_…0cf2d3` Vikram is tiling the floor of a rectangular prayer hall for a temple…<br>`EXT_G5_WS_B6_010` The GCD and LCM of two numbers are 12 and 240. If one number is 48, f… | No rule matched. |
+| Other HCF and LCM stories | 1 | 0 / 0 | partly | Factor tree, more shapes | `EXT_G5_WS_B6_010` The GCD and LCM of two numbers are 12 and 240. If one number is 48, f… | Two-number stories with a second step. |
+| Other | 1 | 0 / 0 | no | — | `EXT_G5_WS_B6_010` The GCD and LCM of two numbers are 12 and 240. If one number is 48, f… | No rule matched. |
 
-### Algebraic Expressions (`gr5_algebra`): 65 not served
+### Algebraic Expressions (`gr5_algebra`): 31 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
-| Think of a number: a chain of operations | 13 | 0 / 0 | yes | Expressions board, more shapes | `G5A_ALGEBRA_016` A number machine takes a whole number n, doubles it, adds 6, halves t…<br>`VAR2_EXT_G5_WS_01_008_03` Think of a number 14. Multiply it by 4 and add 5. What do you get?<br>`VAR2_EXT_G5_WS_B2_002_03` Think of a number 7. Multiply it by 4 and add 5. What do you get? | Each instruction is one line of the equals ladder. |
-| Put in the values and compare the options | 16 | 0 / 0 | yes | Expressions board, more shapes | `EXT_G5_FP_2019_005` If a = 3, b = 5 and c = b − a, then which of the following expression…<br>`G5A_ALGEBRA_010` If p = 2q and q = 3r, which expression is equal to p + q + r?<br>`IPMTB_grade5_ch09_q016` If g = 2 & h = 3 then which of the following expression has the value… | Each option is an expression worked out with the values: the equals ladder four times. |
-| Value of an expression when the letters are given | 9 | 0 / 0 | yes | Expressions board, more shapes | `AIGEN_…c064ae` During a school mela, Ananya and Bhavesh run a game stall together. T…<br>`EXT_G5_FP_2020_022` If a/b = 2, what is the value of 4b/a?<br>`G5A_ALGEBRA_005` If x − y = 4, what is the value of (x + 7) − (y − 3)? | Replace the letters, then the equals ladder. |
+| Think of a number: a chain of operations | 1 | 0 / 0 | yes | Expressions board, more shapes | `G5A_ALGEBRA_016` A number machine takes a whole number n, doubles it, adds 6, halves t… | Each instruction is one line of the equals ladder. |
+| Put in the values and compare the options | 4 | 0 / 0 | yes | Expressions board, more shapes | `G5A_ALGEBRA_010` If p = 2q and q = 3r, which expression is equal to p + q + r?<br>`IPMTB_grade5_ch09_q011` If a = 2, b = 4 & c = 1 then which of the following expression has th…<br>`IPMTB_grade5_ch09_q021` If l = 2, m = -3, n = -1 then which of the following expressing has t… | Each option is an expression worked out with the values: the equals ladder four times. |
+| Value of an expression when the letters are given | 2 | 0 / 0 | yes | Expressions board, more shapes | `EXT_G5_FP_2020_022` If a/b = 2, what is the value of 4b/a?<br>`IPMTB_grade5_ch09_q004` If x = 3 & y = 2 find the value of 3x - 5y + 7 | Replace the letters, then the equals ladder. |
 | Simplify, expand or divide expressions (answer has letters) | 7 | 0 / 0 | partly | Expressions board, more shapes | `EXT_G5_FP_2017_037` What will be the quotient when 12xy + 8y is divided by 4y?<br>`EXT_G5_FP_2019_007` The sum of two consecutive odd numbers is 16. Which equation from the…<br>`G5A_ALGEBRA_012` Arjun is y years old now. His father's age is 4 years more than 3 tim… | Like terms and the distributive law with letters; the lessons check with a number instead of moving terms. |
 | Write an expression or equation from words (answer has letters) | 9 | 0 / 0 | no | — | `EXT_G5_FP_2020_002` On Saturday afternoon Arnav sent 'm' text messages each hour for 5 ho…<br>`EXT_G5_WS_B2_005` For any natural number X, the number '2X + 11' is never<br>`G5A_ALGEBRA_014` Which of these expressions gives an odd number for EVERY whole number… | Translation from words; the lessons try numbers, there is no working to animate. |
-| Digit puzzles with letters or stars | 3 | 0 / 0 | partly | Place board, digits | `EXT_G5_WS_01_008` 7**19 is a five-digit number. The asterisks denote the same digit and…<br>`EXT_G5_WS_01_009` In the five-digit number 3*8*2, the digits in place of the asterisks…<br>`EXT_G5_WS_01_010` In the five-digit number 6*8*4, the symbol * represents the same digi… | Place-value differences. |
-| Expression stories with a number answer | 8 | 0 / 0 | partly | Expressions board, more shapes | `EXT_G5_FP_2016_022` What is the sum of: a + b − 1, b − a + 1 and 1 − 2b?<br>`G5A_ALGEBRA_002` A rectangular sheet of card is 4p cm long and 3p cm wide. A square of…<br>`G5A_ALGEBRA_007` On day n of an experiment, plant A is (3n + 2) cm tall and plant B is… | Build the expression, then evaluate. |
+| Digit puzzles with letters or stars | 1 | 0 / 0 | partly | Place board, digits | `EXT_G5_WS_01_010` In the five-digit number 6*8*4, the symbol * represents the same digi… | Place-value differences. |
+| Expression stories with a number answer | 7 | 0 / 0 | partly | Expressions board, more shapes | `EXT_G5_FP_2016_022` What is the sum of: a + b − 1, b − a + 1 and 1 − 2b?<br>`G5A_ALGEBRA_002` A rectangular sheet of card is 4p cm long and 3p cm wide. A square of…<br>`G5A_ALGEBRA_008` Asha works out 3(n + 4) and Bala works out 3n + 4 for the same whole… | Build the expression, then evaluate. |
 
 ### Equations (`gr5_equations`): 23 not served
 
@@ -281,22 +284,21 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Equations the generator refuses (fractions, unknown under a bar, negatives, traps) | 15 | 0 / 0 | partly | Equations board, more shapes | `AIGEN_…5d53e6` Priya and her brother Arjun are saving money in their piggy banks. Pr…<br>`EXT_G5_FP_2020_014` Find the value of 'x' in the equation 3x + 7 = 1 − 2x<br>`EXT_G5_WS_B7_025` Find the value of m if m − 1/4 = 13/20 − 3/5. | Listed in SCALE-UP: each needs its own generator step. |
 | Other | 15 | 0 / 0 | no | — | `AIGEN_…5d53e6` Priya and her brother Arjun are saving money in their piggy banks. Pr…<br>`EXT_G5_FP_2020_014` Find the value of 'x' in the equation 3x + 7 = 1 − 2x<br>`EXT_G5_WS_B7_025` Find the value of m if m − 1/4 = 13/20 − 3/5. | No rule matched. |
 
-### Fractions (`gr5_fractions`): 76 not served
+### Fractions (`gr5_fractions`): 36 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | Needs the printed figure (the question points at a picture) | 1 | 1 / 1 | no | never: figure-dependent | `EXT_G5_WS_B7_001` Represent the unshaded portion of the figure in fractional form. | The numbers live in a figure the lesson cannot read back; a board would have to redraw it exactly. |
-| Compare or order fractions (which is greater, smallest, between two) | 20 | 0 / 18 | yes | Fraction wall, more shapes | `BOOST_EXT_G5_WS_B7_004_06` Which is greater: 2/8 or 3/7?<br>`EXT_G5_FP_2018_008` On a number line, point A is at 1/5 and point B is at 1/3. Point C is…<br>`EXT_G5_WS_B7_012` If A = B = C = D, then which of the following fractions is the smalle… | Common denominator rows on the wall, then compare: one method. |
-| Missing number in equivalent fractions | 15 | 0 / 9 | yes | Fraction wall, more shapes | `BOOST_EXT_G5_WS_B7_030_07` Find the missing number: 3/8 = ?/48<br>`EXT_G5_FP_2024_031` If the given two fractions are equivalent then what number should rep…<br>`EXT_G5_WS_B7_018` If 7/✻ and 2/✻ add up to 1, which number should replace the asterisk? | Find the scale factor, apply it to the top: identical lessons. |
-| Fractions of what is left, in turn (find the whole) | 10 | 0 / 5 | partly | Fraction wall, more shapes | `AIGEN_…10698d` During Diwali, Priya made a big batch of ladoos. She gave 1/3 of them…<br>`EXT_G5_WS_B7_032` In a class, 3/7 of the students went to the library, two-sevenths wen…<br>`G5A_FRACTIONS_001` Arjun went to a mela. At the first stall he spent half of his money a… | Bars for each step backwards; the stories differ in order. |
-| Find the whole from a fraction of it (tank is 4/7 full, 3/5 of a number is 24) | 4 | 0 / 4 | yes | Fraction wall, more shapes | `EXT_G5_WS_B7_028` Four-ninths of a number is 24. What is half of the same number?<br>`EXT_G5_WS_B7_030` When a water tank is 4/7 th full, 120 litres of water are needed to c…<br>`EXT_G5_WS_B7_031` Ajay withdrew Rs. 2700 which is three-fifths of the total amount he h… | One part = given ÷ numerator, whole = parts × denominator: the bar model with fraction parts. |
-| Lowest form (simplify a fraction) | 1 | 0 / 0 | yes | Fraction wall, more shapes | `EXT_G5_WS_B7_003` Which of the following is the lowest form of 187/136? | Divide top and bottom by the HCF. |
+| Compare or order fractions (which is greater, smallest, between two) | 5 | 0 / 4 | yes | Fraction wall, more shapes | `EXT_G5_FP_2016_004` A watch keeps exact time, but it has only the hour hand. When the hou…<br>`EXT_G5_WS_B7_012` If A = B = C = D, then which of the following fractions is the smalle…<br>`EXT_G5_WS_B7_013` Which fraction will be in the middle if the given fractions are arran… | Common denominator rows on the wall, then compare: one method. |
+| Missing number in equivalent fractions | 1 | 0 / 0 | yes | Fraction wall, more shapes | `EXT_G5_WS_B7_005` Which numbers should replace ✻ and △ respectively: ✻/96 = 3/16 = 12/△? | Find the scale factor, apply it to the top: identical lessons. |
+| Fractions of what is left, in turn (find the whole) | 8 | 0 / 3 | partly | Fraction wall, more shapes | `AIGEN_…10698d` During Diwali, Priya made a big batch of ladoos. She gave 1/3 of them…<br>`AIGEN_…8044d0` During a school cricket tournament, Arjun collected donation money fr…<br>`G5A_FRACTIONS_001` Arjun went to a mela. At the first stall he spent half of his money a… | Bars for each step backwards; the stories differ in order. |
+| Find the whole from a fraction of it (tank is 4/7 full, 3/5 of a number is 24) | 1 | 0 / 1 | yes | Fraction wall, more shapes | `EXT_G5_WS_B7_031` Ajay withdrew Rs. 2700 which is three-fifths of the total amount he h… | One part = given ÷ numerator, whole = parts × denominator: the bar model with fraction parts. |
 | Fraction equations (what must be added, y − 3/4 = ...) | 4 | 0 / 1 | yes | Equations board, more shapes | `EXT_G5_FP_2022_010` Which of the following fractions should be added to 2/5 to get 5/2?<br>`EXT_G5_FP_2023_002` What is the value of y in: y − 3/4 = 5/12 − 1/3<br>`EXT_G5_FP_2023_008` What should be multiplied by the sum of 4/3 and 5/12, to get the fina… | The equations board with exact fractions (SCALE-UP step E). |
-| Long fraction expressions (brackets, several operations) | 9 | 0 / 6 | partly | Expressions board, more shapes | `EXT_G5_FP_2016_029` Simplify: 1/2 − 1/4 − 1/3 + 1/6<br>`EXT_G5_FP_2021_035` Solve: [1/2 − 1/4 + 1/5 − 1/6] ÷ [2/5 − 5/9 + 3/5 − 7/18]<br>`EXT_G5_WS_B7_024` Find the value of x − y + z if x = 11/12, y = 2/3 and z = 1/4. | The equals ladder with fractions; long lines on a phone. |
+| Long fraction expressions (brackets, several operations) | 7 | 0 / 4 | partly | Expressions board, more shapes | `EXT_G5_FP_2016_029` Simplify: 1/2 − 1/4 − 1/3 + 1/6<br>`EXT_G5_FP_2018_023` Simplify: 1 + 1/2 + 1/4 + 1/7 + 1/14 + 1/28 = ?<br>`EXT_G5_FP_2024_009` {3/4 ÷ 9/4} × A = 9/4. Find the fraction in place of A. | The equals ladder with fractions; long lines on a phone. |
 | Mixed numbers and improper fractions | 1 | 0 / 1 | yes | Fraction wall, more shapes | `EXT_G5_WS_B7_002` The numerator of a fraction is 21 and the denominator is 16 less than… | Divide, the remainder over the divisor. |
-| Fraction word problems | 3 | 0 / 2 | partly | Fraction wall, more shapes | `EXT_G5_FP_2020_019` If 5/8 of the teachers of a coaching class play chess, 3/8 of the tea…<br>`EXT_G5_WS_B7_035` Yesterday at a zoo, 3/5 of the visitors were adults. 120 children vis…<br>`G5A_FRACTIONS_008` On picnic day, 2/3 of the boys and 3/4 of the girls of Class 5 went o… | Fraction of a quantity with an extra step. |
-| Other fraction questions | 8 | 0 / 4 | partly | Fraction wall, more shapes | `EXT_G5_FP_2017_002` A water tank is 5/6 full. When 30 litres of water are removed from th…<br>`EXT_G5_FP_2025_018` If 12/52 = y/13 = m/39. Find the value of m − y.<br>`EXT_G5_WS_B7_008` A line segment from 0 to 2 is divided into 5 equal parts. What fracti… | Mixed. |
-| Other | 8 | 0 / 4 | no | — | `EXT_G5_FP_2017_002` A water tank is 5/6 full. When 30 litres of water are removed from th…<br>`EXT_G5_FP_2025_018` If 12/52 = y/13 = m/39. Find the value of m − y.<br>`EXT_G5_WS_B7_008` A line segment from 0 to 2 is divided into 5 equal parts. What fracti… | No rule matched. |
+| Fraction word problems | 2 | 0 / 1 | partly | Fraction wall, more shapes | `EXT_G5_FP_2020_019` If 5/8 of the teachers of a coaching class play chess, 3/8 of the tea…<br>`G5A_FRACTIONS_008` On picnic day, 2/3 of the boys and 3/4 of the girls of Class 5 went o… | Fraction of a quantity with an extra step. |
+| Other fraction questions | 6 | 0 / 3 | partly | Fraction wall, more shapes | `EXT_G5_FP_2017_002` A water tank is 5/6 full. When 30 litres of water are removed from th…<br>`EXT_G5_WS_B7_008` A line segment from 0 to 2 is divided into 5 equal parts. What fracti…<br>`G5A_FRACTIONS_003` Which of these fractions is closest to 1/2? | Mixed. |
+| Other | 6 | 0 / 3 | no | — | `EXT_G5_FP_2017_002` A water tank is 5/6 full. When 30 litres of water are removed from th…<br>`EXT_G5_WS_B7_008` A line segment from 0 to 2 is divided into 5 equal parts. What fracti…<br>`G5A_FRACTIONS_003` Which of these fractions is closest to 1/2? | No rule matched. |
 
 ### Decimal Fractions (`gr5_decimals`): 24 not served
 
@@ -334,37 +336,36 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Unitary method: cost or amount for a new quantity (direct) | 7 | 0 / 1 | yes | Ratio (unitary) table | `EXT_G5_FP_2016_007` A worker is paid Rs.3 per hour up to 40 hours. Overtime is twice the…<br>`G5A_VARIATION_001` Asha and Bina collect stickers. The numbers of stickers they have are…<br>`G5A_VARIATION_006` Half of Kavi's savings is equal to one-third of Lata's savings. Toget… | Divide to one, multiply up; the bar recipe refuses decimal unit values and dozens, the table would not. |
 | Other ratio questions | 1 | 0 / 0 | partly | Per-cent bar, more recipes | `G5A_VARIATION_013` The ages of a mother and her daughter Riya are in the ratio 7 : 2. In… | Bar model ratio with an untidy step. |
 
-### Percentage & Money (`gr5_percentage`): 20 not served
+### Percentage & Money (`gr5_percentage`): 13 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
-| Find the whole from a part (p% of what is n; pass marks; fails by) | 4 | 0 / 2 | yes | Per-cent bar, more recipes | `EXT_G5_FP_2016_005` The number 36 is 12% of which number?<br>`EXT_G5_FP_2022_015` An 'MBA' student has to secure 40% marks to pass. He scores 94 marks…<br>`G5A_PERCENTAGE_005` Meera spent 40% of her money on a school bag. Then she spent 25% of t… | The 100% bar run backwards: part ÷ p gives 1%, × 100. Lessons follow it. |
+| Find the whole from a part (p% of what is n; pass marks; fails by) | 2 | 0 / 0 | yes | Per-cent bar, more recipes | `G5A_PERCENTAGE_005` Meera spent 40% of her money on a school bag. Then she spent 25% of t…<br>`G5A_PERCENTAGE_008` A restaurant bill of ₹1,155 already includes a 5% tax on the price of… | The 100% bar run backwards: part ÷ p gives 1%, × 100. Lessons follow it. |
 | What per cent is a of b (or by what per cent more or less) | 3 | 0 / 0 | yes | Per-cent bar, more recipes | `G5A_PERCENTAGE_003` Anil's weight is 25% more than Binu's weight. By what percent is Binu…<br>`G5A_PERCENTAGE_011` Each side of a square playground is made 50% longer. By what percent…<br>`G5A_PERCENTAGE_015` A shop has an offer on notebooks: 'Buy 4, get 1 more free.' Riya take… | a/b written over 100; a fixed two-line shape. |
 | Increase or decrease by p% (new price, discount, tax) | 3 | 0 / 1 | yes | Per-cent bar, more recipes | `EXT_G5_FP_2018_012` After playing 500 games, Sachin's success rate at Spider Solitaire is…<br>`G5A_PERCENTAGE_002` The fare for a bus trip was raised by 20%. Later the new fare was red…<br>`G5A_PERCENTAGE_006` In a test, Asha scored 30% of the total marks and was 15 marks short… | One bar with a p% piece added or cut off. |
-| p% of n where the bar recipe refused (decimals, untidy per cents) | 7 | 0 / 5 | partly | Per-cent bar, more recipes | `EXT_G5_FP_2019_016` If 40% of the students passed the exam, and the number of unsuccessfu…<br>`EXT_G5_FP_2023_007` Z + 16% of 150 = 13% of 600. Find the value of Z.<br>`EXT_G5_FP_2025_020` 6.5% of 800 = 8% of 250 + M. Find the value of M. | The bar board already does p% of n; these miss its tidy-number rules or the lesson works by 1% or 10% chunks. |
+| p% of n where the bar recipe refused (decimals, untidy per cents) | 2 | 0 / 0 | partly | Per-cent bar, more recipes | `G5A_PERCENTAGE_013` In a school election there were only two candidates, and every vote w…<br>`G5A_PERCENTAGE_014` Exactly 35% of the children in a class are girls. What is the smalles… | The bar board already does p% of n; these miss its tidy-number rules or the lesson works by 1% or 10% chunks. |
 | Money and per cent stories with several steps | 3 | 0 / 2 | no | Money ledger | `EXT_G5_FP_2019_025` A student scored 72% on a test of 25 questions. How many of his answe…<br>`EXT_G5_FP_2024_026` Mishti scored 44 out of 50 in Science, 50 out of 50 in Mathematics, 4…<br>`G5A_PERCENTAGE_004` Farida has ₹400 and Gopal has ₹500. Which one of these statements is… | Mixed chains (spend, save, share); only some steps are per cent. |
 
-### Profit & Loss (`gr5_profitloss`): 18 not served
+### Profit & Loss (`gr5_profitloss`): 16 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | Key is "None of these", "All of these" or "data inadequate" | 2 | 0 / 2 | partly | — | `EXT_G5_FP_2023_023` If an article is sold for Rs.336, the loss is Rs.84. Find the profit…<br>`EXT_G5_FP_2023_032` An article is sold for 12% loss. If the loss is Rs.60, find the profi… | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
 | Profit or loss per cent from cost and selling price | 3 | 0 / 3 | yes | Per-cent bar, more recipes | `EXT_G5_FP_2017_003` A wholesaler allows a discount of 20% on the list price to a retailer…<br>`EXT_G5_FP_2024_002` If an article is sold at Rs.440, the profit percent is 10%. At what p…<br>`EXT_G5_FP_2024_024` A dealer bought 26 cricket bats at Rs.1250 per bat. He sold 14 of the… | Profit ÷ cost over 100: one shape, the bar board's profit recipe turned around. |
-| Cost price from selling price and profit or loss per cent | 2 | 0 / 2 | yes | Per-cent bar, more recipes | `EXT_G5_FP_2019_002` When an article was sold for Rs.407 the shopkeeper makes a profit of…<br>`EXT_G5_FP_2020_034` A shopkeeper sold a bat for Rs.600 making a profit of 20%. What was t… | SP is 100% ± p%: the 100% bar run backwards. |
 | Discounts and marked or list prices | 1 | 0 / 0 | partly | Per-cent bar, more recipes | `AIGEN_…135cf4` Meera runs a small stall at a Diwali mela. She buys 40 boxes of spark… | Two bars (discount then profit); the stories stack steps differently. |
 | Profit or loss in one step (selling price minus cost price, or back) | 2 | 0 / 1 | yes | Money ledger | `EXT_G5_FP_2025_006` An article is sold at a loss of Rs.80. If the article was sold at Rs.…<br>`G5A_PROFITLOSS_010` A fruit seller paid ₹200 for a box of apples. Which of these selling… | One subtraction or addition; a two-bar compare. |
 | Stall stories: several costs and takings, then the profit (no per cent) | 2 | 0 / 0 | yes | Money ledger | `AIGEN_…7f95e8` Priya's father owns a small sweet shop near a temple. For Diwali, he…<br>`AIGEN_…24e6a6` Deepa's family runs a small flower stall near a temple during Navratr… | Costs added, takings added, one subtraction: the same ledger every time, just longer or shorter. |
 | Profit stories that mix per cent with several costs | 6 | 0 / 3 | partly | Money ledger | `AIGEN_…bd7938` Sneha runs a small chai stall during her school's annual fair. She bu…<br>`EXT_G5_FP_2022_031` A man buys a mobile phone for Rs.18000. He wants to make a profit of…<br>`G5A_PROFITLOSS_007` A shopkeeper sells a toy for MORE money than he paid for it. What doe… | A ledger first, then a per cent step. |
 
-### Simple Interest (`gr5_interest`): 55 not served
+### Simple Interest (`gr5_interest`): 28 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | Key is "None of these", "All of these" or "data inadequate" | 1 | 0 / 1 | partly | — | `EXT_G5_FP_2023_009` If Rs.6420 amounts to Rs.10,272 in 4 years at SI, then what is the ra… | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
-| Two banks or two parts of the money | 27 | 0 / 1 | partly | Interest year strip | `AIGEN_…b12eb2` Ravi saved ₹3,000 from selling rangoli colours during Diwali and depo…<br>`AIGEN_…f5aedf` Meena and her brother Ravi both received ₹5,000 each as a Diwali gift…<br>`AIGEN_…b3d3c8` Ravi's father deposited some money in a bank at simple interest. Afte… | Two interest strips side by side; some ask for a missing rate or part, which adds a reverse step. |
-| Find the rate | 8 | 0 / 7 | yes | Interest year strip | `AIGEN_…60bd62` Ravi's grandfather gave him ₹12,000 on his 8th birthday and deposited…<br>`EXT_G5_FP_2020_030` Kedar borrowed Rs.12000 from his friend at simple interest. He return…<br>`EXT_G5_FP_2024_017` Medha borrowed Rs.3500 from a friend at simple interest. After 3 year… | Interest ÷ years ÷ (principal ÷ 100): lessons follow this order exactly. |
-| Find the time in years | 11 | 0 / 2 | yes | Interest year strip | `AIGEN_…08666b` Rohan's father deposited ₹3,500 in a bank that pays simple interest a…<br>`AIGEN_…23d882` Riya deposited ₹2,500 in a bank that gives simple interest at a rate…<br>`AIGEN_…ea6dd2` Ravi's grandmother gifted him ₹4,500 on his birthday. He deposited th… | Interest ÷ one year's interest: count the blocks. |
-| Find the principal (sum) from interest or amount | 6 | 0 / 4 | yes | Interest year strip | `AIGEN_…ba89a4` Arjun saved ₹4,000 from selling lemonade at his school's Diwali mela…<br>`EXT_G5_FP_2016_039` At the rate of 10% p.a. S.I., what sum of money will amount to Rs.450…<br>`EXT_G5_FP_2022_005` The simple interest earned on a certain principal at 8% p.a. in 5 yea… | One year's interest, then scale to 100%: the year strip backwards. |
+| Two banks or two parts of the money | 19 | 0 / 0 | partly | Interest year strip | `AIGEN_…5230a8` Ravi's grandmother gave him ₹12,000 as a birthday gift. He split the…<br>`AIGEN_…4f372e` Priya and Rohan both received ₹10,000 each as birthday gifts. Priya d…<br>`AIGEN_…aff5da` Ananya received ₹30,000 as a prize in a math competition. She decided… | Two interest strips side by side; some ask for a missing rate or part, which adds a reverse step. |
+| Find the rate | 2 | 0 / 2 | yes | Interest year strip | `EXT_G5_FP_2024_038` Calculate Simple Interest on Rs.4250 for 5 years at 8% p.a. rate of i…<br>`EXT_G5_FP_2025_026` What amount will you have to invest to earn SI of Rs.280 per month at… | Interest ÷ years ÷ (principal ÷ 100): lessons follow this order exactly. |
+| Find the time in years | 3 | 0 / 1 | yes | Interest year strip | `AIGEN_…43a4c5` Ravi's grandfather gave him ₹4,500 as a birthday gift. Ravi deposited…<br>`AIGEN_…ea6dd2` Ravi's grandmother gifted him ₹4,500 on his birthday. He deposited th…<br>`EXT_G5_FP_2020_018` In what time will Rs.25 become Rs.37 at 16% p.a. simple interest? | Interest ÷ one year's interest: count the blocks. |
+| Find the principal (sum) from interest or amount | 1 | 0 / 1 | yes | Interest year strip | `EXT_G5_FP_2023_019` What principal amount will earn an interest of Rs.2205 in 12 months a… | One year's interest, then scale to 100%: the year strip backwards. |
 | Interest or amount where the bar recipe refused (per-100 working, decimals, then spends) | 2 | 0 / 2 | partly | Interest year strip | `EXT_G5_FP_2023_024` In how much time will Rs.450 become four times of itself at 24% p.a.…<br>`EXT_G5_FP_2025_040` Find SI if Rs.16000 is invested for 18 months at 8% p.a. | The bar board serves P × R × T ÷ 100; these lessons work P ÷ 100 first, use months or decimals, or go on to spend the money. |
 
 ### Time, Distance & Speed (`gr5_speed`): 23 not served
@@ -377,7 +378,7 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Two travellers (who arrives first, meeting, opposite directions) | 9 | 0 / 1 | partly | Journey board, more shapes | `AIGEN_…59d91a` Deepa and her brother Arjun start cycling from their home to their gr…<br>`AIGEN_…aebd1b` Suresh and Priya live in the same colony in Bangalore. Every morning,…<br>`AIGEN_…11c0d8` Priya is traveling by train from Chennai to Bengaluru for a cricket m… | Two roads on the journey board; the questions ask different things. |
 | Journeys in legs (distance or time for each part) | 8 | 0 / 4 | yes | Journey board, more shapes | `AIGEN_…09cb03` Meera walks from her house to the market at 4 km/hr and takes an auto…<br>`EXT_G5_FP_2017_038` A train 200 m long passes a pole in 9 seconds. The speed of the train…<br>`EXT_G5_FP_2020_020` An ant moves 15 feet per minute. How many feet does it travel in 24 m… | The journey board leg by leg. |
 
-### Angles & Lines (`gr5_angles`): 73 not served
+### Angles & Lines (`gr5_angles`): 67 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
@@ -385,10 +386,9 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Key is "None of these", "All of these" or "data inadequate" | 1 | 0 / 0 | partly | — | `IPMTB_grade5_ch18_q010` Which of the following pairs of angles is supplementary? | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
 | Turning to face a direction (compass) | 15 | 0 / 10 | no | — | `AIGEN_…6cb0d7` Ravi is making a rangoli design using straight lines on the floor. Tw…<br>`EXT_G5_FP_2023_010` A clock is showing 12:45 pm now. When the hour hand has turned throug…<br>`G5A_ANGLES_015` Asha faces North-East. She turns through 3 right angles clockwise and… | Owner decision: compass questions keep the ordinary lesson. |
 | Clock hands | 9 | 0 / 6 | no | — | `AIGEN_…3abd60` During a cricket match, Rohit notices something cool about the stadiu…<br>`G5A_ANGLES_001` At which of these times is the smaller angle between the hour hand an…<br>`IPMTB_grade5_ch18_q001` What is the measure of angle between hour hand & minute hand at 9 O'C… | Owner decision: clock questions keep the ordinary lesson. |
-| Complements and supplements (including with letters) | 20 | 0 / 12 | yes | Angle facts on the geometry board | `EXT_G5_FP_2016_037` Three times the measure of an angle is the measure of its supplement.…<br>`EXT_G5_FP_2023_040` Which of the two angles given below are supplementary to each other?<br>`G5A_ANGLES_018` Two angles are supplementary. Which of these statements is true for e… | 90 − a or 180 − a; letter answers need the board to carry a letter. |
-| Crossing lines and straight angles (vertically opposite, linear pairs, angles round a point) | 17 | 0 / 14 | partly | Angle facts on the geometry board | `AIGEN_…34633c` Riya is designing a rangoli pattern using straight lines. Two straigh…<br>`AIGEN_…cc97fd` Meera is drawing a big star pattern for a Diwali rangoli. She draws t…<br>`AIGEN_…ff33c9` Arjun is designing a kite for Makar Sankranti. The kite has two diago… | Fixed facts, but the stories add halving and ratio steps in their own order. |
+| Complements and supplements (including with letters) | 17 | 0 / 9 | yes | Angle facts on the geometry board | `EXT_G5_FP_2018_014` The measure of an angle is (38 − x)°. What will be the measure of the…<br>`EXT_G5_FP_2023_040` Which of the two angles given below are supplementary to each other?<br>`G5A_ANGLES_010` Two angles are complementary. Measured in whole degrees, one of them… | 90 − a or 180 − a; letter answers need the board to carry a letter. |
+| Crossing lines and straight angles (vertically opposite, linear pairs, angles round a point) | 15 | 0 / 12 | partly | Angle facts on the geometry board | `AIGEN_…34633c` Riya is designing a rangoli pattern using straight lines. Two straigh…<br>`AIGEN_…e9f44e` Ananya is decorating her classroom door for Diwali. She pins three ri…<br>`AIGEN_…0856fb` Kavya is making a paper fan for a school craft project. She folds a s… | Fixed facts, but the stories add halving and ratio steps in their own order. |
 | Parallel lines and a transversal | 1 | 0 / 0 | partly | Angle facts on the geometry board | `G5A_ANGLES_013` Two parallel lines are drawn, one above the other. P is a point on th… | Alternate and co-interior pairs. |
-| Angles in triangles and polygons | 1 | 0 / 1 | partly | Triangle facts on the geometry board | `EXT_G5_FP_2019_028` The three angles of a triangle are x°, (x + 10)° and (2x − 6)°. Which… | Angle sums. |
 | Answer is a name or a statement (what kind of angle, which statement is true) | 5 | 0 / 5 | no | — | `EXT_G5_FP_2018_007` Which of the following statements is true?<br>`IPMTB_grade5_ch18_q007` One of the angles forming a linear pair is an acute angle. What kind…<br>`IPMTB_grade5_ch18_q015` If sum of two angles is 180 degrees then they are called as | The key is words; the working is a check, not a calculation. |
 | Other angle questions (ratios, rays round a point, rangoli stories) | 3 | 0 / 0 | partly | Angle facts on the geometry board | `G5A_ANGLES_017` Four rays OA, OB, OC and OD start from the same point O. Going round…<br>`G5A_ANGLES_019` Angle AOB is 70° and angle BOC is 50°. The two angles share the arm O…<br>`G5A_ANGLES_020` A wheel has 9 spokes, equally spaced and numbered 1 to 9 in order rou… | Mixed. |
 | Other | 3 | 0 / 0 | no | — | `G5A_ANGLES_017` Four rays OA, OB, OC and OD start from the same point O. Going round…<br>`G5A_ANGLES_019` Angle AOB is 70° and angle BOC is 50°. The two angles share the arm O…<br>`G5A_ANGLES_020` A wheel has 9 spokes, equally spaced and numbered 1 to 9 in order rou… | No rule matched. |
@@ -401,12 +401,12 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Angles from the 180° rule (ratios, isosceles, exterior) | 21 | 0 / 9 | yes | Triangle facts on the geometry board | `AIGEN_…11127e` Priya is designing a triangular garden patch in her backyard in Pune.…<br>`AIGEN_…1fd14d` Tanvi is designing a triangular pennant flag for her school's Republi…<br>`G5A_TRIANGLES_006` An isosceles triangle has sides that are whole numbers of centimetres… | 180 − the known angles, or 180 ÷ the ratio parts: fixed shapes. |
 | Sides: can these make a triangle, possible third side, Pythagoras | 1 | 0 / 0 | partly | Triangle facts on the geometry board | `G5A_TRIANGLES_004` Three villages P, Q and R do not lie in one straight line. Straight r… | Sum and difference of two sides; the right-angle checks square the sides. |
 
-### Area & Perimeter (`gr5_area`): 77 not served
+### Area & Perimeter (`gr5_area`): 76 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | Key is "None of these", "All of these" or "data inadequate" | 2 | 0 / 2 | partly | — | `EXT_G5_FP_2023_004` The perimeter of a square is equal to the perimeter of a rectangle wi…<br>`EXT_G5_FP_2024_001` The area of a square and a rectangle are equal. If the side of the sq… | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
-| Sides written with letters (perimeter as an expression) | 5 | 0 / 5 | partly | Expressions board, more shapes | `EXT_G5_FP_2016_038` The three sides of a triangle are (2a + 6) cm, (3a + 5) cm and (a + 7…<br>`EXT_G5_FP_2017_030` The length of a rectangle is (4a + 3b) and the breadth is (3a − b). F…<br>`EXT_G5_FP_2018_018` The two sides of a square are (3a − 7) cm and (2a − 1) cm. Which of t… | Add the sides as expressions, then substitute. |
+| Sides written with letters (perimeter as an expression) | 4 | 0 / 4 | partly | Expressions board, more shapes | `EXT_G5_FP_2016_038` The three sides of a triangle are (2a + 6) cm, (3a + 5) cm and (a + 7…<br>`EXT_G5_FP_2017_030` The length of a rectangle is (4a + 3b) and the breadth is (3a − b). F…<br>`EXT_G5_FP_2018_029` The perimeter of an equilateral triangle is (16a + 7b). If a = 2 and… | Add the sides as expressions, then substitute. |
 | Two shapes with equal perimeter or area | 7 | 0 / 5 | yes | Area and perimeter, more recipes | `EXT_G5_FP_2017_018` The perimeter of a square and an equilateral triangle are the same. I…<br>`EXT_G5_FP_2023_017` The area of a right-angled triangle is equal to 18 times the base of…<br>`EXT_G5_FP_2025_002` The circumference of a circle is equal to the perimeter of a square.… | Work out one shape, carry the number to the other. |
 | Triangles inside area questions (half a rectangle, a missing side, possible perimeters) | 15 | 0 / 13 | partly | Triangle facts on the geometry board | `AIGEN_…b7436e` Ananya is making a beautiful rangoli on a rectangular courtyard that…<br>`EXT_G5_FP_2020_011` A right-angled triangle has sides measuring 7 cm, 24 cm and 25 cm. Wh…<br>`IPMTB_grade5_ch19_q021` The perimeter of an equilateral triangle is 29.1 cm. Find the length… | Triangle inequality or a missing side; small. |
 | Side from perimeter or area (then the other measure) | 31 | 0 / 18 | yes | Area and perimeter, more recipes | `AIGEN_…a824bd` Vikram is laying a beautiful rangoli border around a square courtyard…<br>`IPMTB_grade5_ch19_q003` If the perimeter of a rectangle is 40 cm. and its length is 12 cm. Fi…<br>`IPMTB_grade5_ch19_q017` If the perimeter of the square is 36 cm. Find its area. | Half the perimeter minus the length, or area ÷ length: two fixed steps, then often area or perimeter. |
@@ -416,17 +416,6 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Other area and perimeter questions (regular polygons, decimals) | 7 | 0 / 3 | yes | Area and perimeter, more recipes | `EXT_G5_FP_2018_009` The perimeter of a rectangle is 72 cm. The length and breadth of the…<br>`IPMTB_grade5_ch19_q013` Each side of an equilateral is 5.4 cm. Find its perimeter.<br>`IPMTB_grade5_ch20_q008` Which playground is bigger? (1) Rectangular shape having length 25 m.… | Side × count or ÷ count. |
 | Other | 7 | 0 / 3 | no | — | `EXT_G5_FP_2018_009` The perimeter of a rectangle is 72 cm. The length and breadth of the…<br>`IPMTB_grade5_ch19_q013` Each side of an equilateral is 5.4 cm. Find its perimeter.<br>`IPMTB_grade5_ch20_q008` Which playground is bigger? (1) Rectangular shape having length 25 m.… | No rule matched. |
 
-### Counting & Number Formation (`gr5_counting`): 89 not served
-
-| Group | Count | Figure | Regular | Family | Examples | Why |
-|---|---:|---|---|---|---|---|
-| Digits used to number the pages of a book | 8 | 0 / 8 | yes | Counting boxes | `PH3_EXT_G5_WS_01_001_02` A book has 50 pages. How many digits are used to number all the pages?<br>`PH3_EXT_G5_WS_01_012_02` A book has 150 pages. How many digits are used to number all the page…<br>`PH3_EXT_G5_WS_01_015_02` A book has 300 pages. How many digits are used to number all the page… | Three blocks (1-, 2-, 3-digit pages), count × digits, add: lessons are identical. |
-| How many odd or even numbers in a range | 28 | 0 / 28 | yes | Counting boxes | `PH3_EXT_G5_WS_01_014_03_b` How many odd numbers are there from 100 to 140?<br>`PH3_EXT_G5_WS_B2_024_02_b` How many odd numbers are there from 50 to 80?<br>`PH3_EXT_G5_WS_B4_019_02_b` How many even numbers are there from 1 to 31? | (last − first) ÷ 2 + 1 on a strip; one shape. |
-| How many numbers in a range are divisible by k | 32 | 0 / 31 | yes | Counting boxes | `EXT_G5_WS_B4_003` How many numbers between 60 and 100 are exactly divisible by 3?<br>`PH3_EXT_G5_WS_B2_004_01` How many numbers from 1 to 51 are divisible by 5?<br>`PH3_EXT_G5_WS_B4_003_03_b` How many numbers from 50 to 100 are divisible by 5? | Find the first and last multiple, then count the steps; one shape. |
-| How many n-digit numbers (all, odd, even) there are | 17 | 0 / 13 | yes | Counting boxes | `EXT_G5_WS_01_014` How many two-digit even numbers have an odd digit in the tens place?<br>`IPMTB_grade5_ch02_q041` How many two digited odd numbers are there in all.<br>`PH3_EXT_G5_WS_01_012_03` How many 2-digit even numbers are there? | Boxes for each place with 9, 10, 10, 5 choices: the counting-boxes picture. |
-| Arrangements of given digits (how many numbers can be formed) | 3 | 0 / 3 | partly | Counting boxes | `EXT_G5_WS_01_011` What is the successor of the greatest four-digit number formed by usi…<br>`EXT_G5_WS_01_012` Which digit is exactly in the middle of the greatest odd number forme…<br>`EXT_G5_WS_B4_020` Using all the one-digit prime numbers each only once, how many even n… | Boxes with choices multiplied, but zero and repeats change the first box each time. |
-| Other | 1 | 0 / 0 | no | — | `EXT_G5_WS_B4_018` In writing all the prime numbers from 1 to 100, how many times is the… | No rule matched. |
-
 ### Measurement (`gr5_measurement`): 15 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
@@ -434,19 +423,19 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Clock times, durations, calendars | 9 | 0 / 0 | partly | Unit ladder | `G5A_MEASUREMENT_006` A plane leaves Mumbai when the clocks in Mumbai show 11:40 p.m. It la…<br>`G5A_MEASUREMENT_013` A candle 24 cm tall burns down by 3 mm every 5 minutes. It is lit at…<br>`G5A_MEASUREMENT_019` A sports camp runs every day from 25 January 2024 to 5 March 2024, co… | A timeline in hours and minutes; the puzzles add gains, losses and time zones. |
 | Measurement puzzles (overlaps, cuts, posts, leaks) | 6 | 0 / 0 | no | — | `G5A_MEASUREMENT_003` A rectangular garden is 12 m long and 7 m 50 cm wide. Posts are put a…<br>`G5A_MEASUREMENT_009` A model of a tower is made so that 1 cm on the model stands for 6 m o…<br>`G5A_MEASUREMENT_015` Kiran drank half of the juice in a jug and then 150 ml more. Later hi… | Each puzzle has its own trick (fence posts, overlaps, one more cut); nothing shared to generate. |
 
-### Mixed Problem Solving (`gr5_mixed`): 65 not served
+### Mixed Problem Solving (`gr5_mixed`): 45 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
-| Ages in a ratio, one age given (bar model ratio) | 4 | 0 / 4 | yes | Per-cent bar, more recipes | `BOOST_EXT_G5_WS_B2_015_05` The ages of Kavya and Karan are in the ratio 4:7. If Karan is 56 year…<br>`VAR2_EXT_G5_WS_B2_012_02` The ages of Meera and Aditya are in the ratio 3:4. If Aditya is 28 ye…<br>`VAR2_EXT_G5_WS_B2_013_02` The ages of Isha and Siddharth are in the ratio 2:5. If Siddharth is… | The bar board's ratio recipe: one part = given ÷ its share, then × the other share. Needs the chapter opened to the bar board and the age wording. |
-| Ages years ago or later (each person moves by the same years) | 17 | 0 / 17 | yes | Money ledger | `BOOST_EXT_G5_WS_B2_015_06` Diya is 39 years old and Nikhil is 20 years old. What will be the sum…<br>`EXT_G5_WS_B2_018` 4 years from now the ages of Vijay and Vinay will add up to 67 years.…<br>`VAR2_EXT_G5_WS_B2_012_04_p2b` Kavya is 9 years old and Siddharth is 24 years old. What will be the… | Add or take the years from each person, or 2 × years from the sum: one fixed move. |
+| Ages in a ratio, one age given (bar model ratio) | 2 | 0 / 2 | yes | Per-cent bar, more recipes | `VAR2_EXT_G5_WS_B2_013_02` The ages of Isha and Siddharth are in the ratio 2:5. If Siddharth is…<br>`VAR2_EXT_G5_WS_B2_015_02` The ages of Siddharth and Kavya are in the ratio 3:5. If Kavya is 10… | The bar board's ratio recipe: one part = given ÷ its share, then × the other share. Needs the chapter opened to the bar board and the age wording. |
+| Ages years ago or later (each person moves by the same years) | 6 | 0 / 6 | yes | Money ledger | `EXT_G5_WS_B2_015` 6 years hence, Sumit will be 17 years old. What was his age 8 years a…<br>`EXT_G5_WS_B2_017` In 2020, the sum of the ages of Mr. Joshi, his wife and his son was 1…<br>`EXT_G5_WS_B2_019` The sum of the ages of Aman and Suman in the year 2015 was 87 years.… | Add or take the years from each person, or 2 × years from the sum: one fixed move. |
 | Consecutive numbers from their sum | 3 | 0 / 2 | yes | Sequence strip | `EXT_G5_WS_B2_014` Five consecutive even numbers add up to 80. Which is the fourth numbe…<br>`EXT_G5_WS_B3_026` Find the smaller of the two consecutive odd numbers that add up to 12…<br>`EXT_G5_WS_B3_027` The sum of two consecutive multiples of 9 is 153. Which of the follow… | Sum ÷ count gives the middle, then step out: one picture on the sequence strip. |
 | The nth odd or even number before or after a number | 2 | 0 / 2 | yes | Sequence strip | `EXT_G5_WS_01_018` Which of the following is the 23rd even number prior to 105?<br>`EXT_G5_WS_01_020` If 'K' is an even number, which is the 12th odd number before it? | n − 1 jumps of 2 on the strip. |
 | Two overlapping groups (at least one, both, neither) | 2 | 0 / 2 | partly | Factor tree, more shapes | `EXT_G5_WS_B2_026` In a class of 40 students, exactly 18 have been to Delhi and exactly…<br>`EXT_G5_WS_B2_027` In a class, there are 30 students in all. Every student speaks at lea… | The factor board's Venn could hold counts instead of primes. |
 | Positions in a queue or row | 2 | 0 / 2 | partly | Sequence strip | `EXT_G5_WS_01_017` In a queue, Anay is 10th from the beginning and Vinay is 8th from the…<br>`EXT_G5_WS_B3_035` In a queue, Nisha's position is 19th from the front and 11th from the… | A strip of people; front + back − 1. Small and varied. |
 | Units digit of a product or sum | 2 | 0 / 0 | no | — | `EXT_G5_WS_B2_004` Which digit cannot be in the units place of the sum of two odd number…<br>`EXT_G5_WS_B3_003` Find the digit in the units place of the product of the odd numbers f… | A reasoning shortcut, not a calculation to animate. |
-| Averages | 12 | 0 / 7 | partly | Money ledger | `AIGEN_…85e7b2` During a school cricket tournament, Arjun scored runs in 5 innings. H…<br>`VAR_EXT_G5_WS_B2_012_04` Find the average of: 20, 59, 77, 59, 65, 62<br>`VAR_EXT_G5_WS_B2_013_02` The average of 6 numbers is 35. When a new number 56 is added, what i… | Total = average × count, then take away; varied stories. |
-| Multi-step money and quantity word problems | 21 | 0 / 13 | no | Money ledger | `EXT_G5_WS_01_019` What is the difference between the even numbers coming serially befor…<br>`EXT_G5_WS_B2_025` In an account statement, an income of Rs. 600 was written as expendit…<br>`EXT_G5_WS_B3_030` At a sports meet, there were 14 events and in each event, gold, silve… | Each story has its own chain of 3 to 8 operations. |
+| Averages | 6 | 0 / 1 | partly | Money ledger | `AIGEN_…85e7b2` During a school cricket tournament, Arjun scored runs in 5 innings. H…<br>`VAR_EXT_G5_WS_B2_012_02` The average of 6 numbers is 48. When a new number 76 is added, what i…<br>`VAR_EXT_G5_WS_B2_013_02` The average of 6 numbers is 35. When a new number 56 is added, what i… | Total = average × count, then take away; varied stories. |
+| Multi-step money and quantity word problems | 20 | 0 / 12 | no | Money ledger | `EXT_G5_WS_01_019` What is the difference between the even numbers coming serially befor…<br>`EXT_G5_WS_B2_024` In an account statement, an expenditure of Rs. 600 was considered as…<br>`EXT_G5_WS_B3_006` 4 cups are required to fill one bottle. A jug has the same capacity a… | Each story has its own chain of 3 to 8 operations. |
 
 ## 5. What new boards would unlock (generated ranking)
 
@@ -456,23 +445,23 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 
 | # | Family | Kind | Regular | Partly | Likely | Stretch | Owner-held | Topics and groups | Draws | Reuses |
 |---:|---|---|---:|---:|---:|---:|---:|---|---|---|
-| 1 | Expressions board, more shapes | extend | 81 | 62 | 100 | 0 | 0 | integers: other 8, number-line 10; bodmas: fraction-of 11, compare-options 13, nested 5, insert 10, other 5; squares: square-expression 13; algebra: evaluate 9, story 8, simplify 7, substitute-compare 16, number-machine 13; equations: verify 1; fractions: expression 9; area: algebra 5 | The equals ladder with powers (5², 2³), fraction-of terms, negative middle results, letters replaced by their values, and several option expressions worked out side by side. | expr board (equals ladder) |
-| 2 | Counting boxes | new board | 85 | 4 | 74 | 0 | 0 | placevalue: count-digits 1; counting: arrangements 3, n-digit-count 17, multiples-range 32, page-digits 8, odd-even-range 28 | One box per digit place with the number of choices written in it and multiplied; ranges of numbers as a strip counted in steps (odd, even, multiples); page digits by blocks of 1-, 2- and 3-digit numbers. | place chart (digit slots); tape for ranges |
-| 3 | Place board, digits | extend | 73 | 7 | 66 | 0 | 0 | placevalue: place-value 15, digit-sum 26, form-number 11; operations1: missing-digits 2; operations2: missing-digits 6, one-step 12, other 2; algebra: digits 3; decimals: concept 3 | Digits dropped into the place chart to make the greatest or smallest number, digit sums added under the chart, two digits swapped to show the change in place value, and missing digits found column by column. | place board (chart, column sums) |
-| 4 | Money ledger | new board | 37 | 41 | 52 | 24 | 0 | operations1: pair-sums 2, ages 5; operations2: story 12; integers: ledger 9; decimals: story 11; profitloss: stall-ledger 2, story 6, simple 2; mixed: average 12, age-shift 17 | Two columns, money out and money in, filled line by line from the story, then totalled and compared (profit, loss, short by); signed amounts as gains and losses for integers. | bar board (two compared bars); place column sums for the totals |
-| 5 | Factor tree, more shapes | extend | 44 | 27 | 51 | 0 | 0 | operations2: remainder 9; divisibility: remainders 10, factor-count 3, nearest-multiple 5, missing-digit 3; hcflcm: remainder 12, bells 4, other 2, three-numbers 8, common-multiples 5, large-hcf 1, hcf-lcm-product 7; mixed: venn 2 | Three trees and a three-circle Venn for HCF or LCM of three numbers, the LCM carried on to a clock time or a count of multiples, and remainders added back. | factor board (tree, Venn, digit rules) |
-| 6 | Fraction wall, more shapes | extend | 41 | 21 | 45 | 0 | 0 | fractions: remaining 10, compare 20, equivalent 15, other 8, story 3, mixed-number 1, lowest-form 1, whole-from-part 4 | The fraction wall used to compare and order (common denominator rows), find a missing numerator, and take fractions of what is left in turn. | fractions board (fraction wall) |
-| 7 | Area and perimeter, more recipes | extend | 45 | 10 | 43 | 0 | 0 | area: inverse 31, composite 6, compare-shapes 7, other 7, cost-tiles 3, circle 1 | The rectangle stage run backwards (side from perimeter or area), with a path or border cut away (outer minus inner), and two shapes with the same perimeter side by side. | geometry board (rectangle stage, unit squares) |
-| 8 | Interest year strip | extend | 25 | 29 | 36 | 0 | 0 | interest: two-accounts 27, find-rate 8, find-time 11, find-principal 6, interest-or-amount 2 | One block of interest per year beside the principal, so rate, time or principal is found by dividing the blocks back out; two accounts side by side. | bar board (interest recipe, tape) |
-| 9 | Triangle facts on the geometry board | extend | 21 | 27 | 31 | 0 | 0 | angles: polygon 1; triangles: angle-sum 21, classify 10, sides 1; area: triangle-sides 15 | A triangle whose angles fill in from the 180° rule (ratios as one tape of parts, isosceles twins), sides tested against each other, and its type named from what was found. | geometry board; tape for angle ratios |
-| 10 | Sequence strip | new board | 23 | 18 | 29 | 0 | 0 | placevalue: nth-odd-even 11; sequences: story 3, growing 6, nth-term 9, next-ap 3, sum 2; mixed: queue 2, nth-odd-even 2, consecutive 3 | The terms sit in boxes on a strip with a jump arc (+d, ×r) between each pair; the nth term is the first box plus (n − 1) jumps, and a sum pairs the ends. | tape (boxes in a row); expr for the a + (n − 1)d line |
-| 11 | Angle facts on the geometry board | extend | 20 | 21 | 28 | 0 | 0 | angles: crossing 17, comp-supp 20, parallel 1, other 3 | Crossing lines, straight angles, complements and supplements and parallel lines on the twin stage, with each angle filled in as it is found. | geometry board (angle stage, protractor check) |
-| 12 | Square and root | new board | 14 | 17 | 20 | 6 | 0 | squares: next-square 8, sum-odds 1, is-square 9, nearest-square 11, find-root 2 | An n × n square of dots or tiles that is split into tens and units to work out n², bracketed between two known squares to find a root, and grown by one border (2n + 1) to reach the next square. | geometry unit squares; place column × for n × n; tape for the 2n + 1 border |
-| 13 | Per-cent bar, more recipes | extend | 19 | 11 | 22 | 0 | 0 | variation: ratio-change 2, ratio-other 1; percentage: whole-from-part 4, change 3, percent-of 7, what-percent 3; profitloss: discount 1, profit-percent 3, cp-from-sp 2; mixed: age-ratio 4 | The bar board's 100% tape, run backwards (whole from a part, cost price from selling price), as a fraction of the whole (what per cent), or twice in a row (successive changes, discounts). | bar board (tape, percent recipe) |
-| 14 | Equations board, more shapes | extend | 7 | 19 | 15 | 0 | 0 | bodmas: equation 3; equations: other 15, system 4; fractions: fraction-equation 4 | The equations board with √x as the unknown (then square it), two equations at once (sum and difference), and equations written from words. | flow board (linear generator) |
-| 15 | Journey board, more shapes | extend | 9 | 11 | 13 | 0 | 0 | speed: two-travellers 9, average-speed 1, stream 2, legs 8 | Two travellers on one road (meeting, racing, who arrives first), a journey in legs with average speed as total distance over total time, and streams. | journey board (road and clock) |
-| 16 | Ratio (unitary) table | new board | 8 | 2 | 8 | 0 | 0 | variation: three-part 2, unitary 7, inverse 1 | Two rows (quantity and cost, men and days) with ÷ and × arrows down to one unit and back up, or a kept product for inverse variation; three-part ratios as one tape. | bar board arithmetic and ledger; tape for three-part ratios |
-| 17 | Unit ladder | new board | 0 | 9 | 5 | 0 | 0 | measurement: time 9 | A ladder of units (km, m, cm, mm; kg, g; litre, ml; hours, minutes) where a quantity steps down or up by its factor, then is shared into containers with any remainder shown. | place board slide (× and ÷ by 10, 100, 1000); journey timeline for clock times |
+| 1 | Place board, digits | extend | 72 | 4 | 63 | 0 | 0 | placevalue: place-value 15, digit-sum 26, form-number 11; operations1: missing-digits 1; operations2: missing-digits 6, one-step 11, other 2; algebra: digits 1; decimals: concept 3 | Digits dropped into the place chart to make the greatest or smallest number, digit sums added under the chart, two digits swapped to show the change in place value, and missing digits found column by column. | place board (chart, column sums) |
+| 2 | Expressions board, more shapes | extend | 28 | 47 | 47 | 0 | 0 | integers: other 8, number-line 9; bodmas: fraction-of 4, other 4, compare-options 5, nested 2, insert 1; squares: square-expression 9; algebra: story 7, simplify 7, evaluate 2, substitute-compare 4, number-machine 1; equations: verify 1; fractions: expression 7; area: algebra 4 | The equals ladder with powers (5², 2³), fraction-of terms, negative middle results, letters replaced by their values, and several option expressions worked out side by side. | expr board (equals ladder) |
+| 3 | Money ledger | new board | 24 | 33 | 37 | 23 | 0 | operations1: pair-sums 2, ages 4; operations2: story 10; integers: ledger 8; decimals: story 11; profitloss: stall-ledger 2, story 6, simple 2; mixed: average 6, age-shift 6 | Two columns, money out and money in, filled line by line from the story, then totalled and compared (profit, loss, short by); signed amounts as gains and losses for integers. | bar board (two compared bars); place column sums for the totals |
+| 4 | Area and perimeter, more recipes | extend | 45 | 10 | 43 | 0 | 0 | area: inverse 31, composite 6, compare-shapes 7, other 7, cost-tiles 3, circle 1 | The rectangle stage run backwards (side from perimeter or area), with a path or border cut away (outer minus inner), and two shapes with the same perimeter side by side. | geometry board (rectangle stage, unit squares) |
+| 5 | Triangle facts on the geometry board | extend | 21 | 26 | 31 | 0 | 0 | triangles: angle-sum 21, classify 10, sides 1; area: triangle-sides 15 | A triangle whose angles fill in from the 180° rule (ratios as one tape of parts, isosceles twins), sides tested against each other, and its type named from what was found. | geometry board; tape for angle ratios |
+| 6 | Factor tree, more shapes | extend | 24 | 23 | 32 | 0 | 0 | operations2: remainder 6; divisibility: remainders 10, factor-count 3, nearest-multiple 5, missing-digit 3; hcflcm: three-numbers 4, remainder 1, common-multiples 4, large-hcf 1, bells 1, hcf-lcm-product 6, other 1; mixed: venn 2 | Three trees and a three-circle Venn for HCF or LCM of three numbers, the LCM carried on to a clock time or a count of multiples, and remainders added back. | factor board (tree, Venn, digit rules) |
+| 7 | Sequence strip | new board | 23 | 18 | 29 | 0 | 0 | placevalue: nth-odd-even 11; sequences: story 3, growing 6, nth-term 9, next-ap 3, sum 2; mixed: queue 2, nth-odd-even 2, consecutive 3 | The terms sit in boxes on a strip with a jump arc (+d, ×r) between each pair; the nth term is the first box plus (n − 1) jumps, and a sum pairs the ends. | tape (boxes in a row); expr for the a + (n − 1)d line |
+| 8 | Angle facts on the geometry board | extend | 17 | 19 | 24 | 0 | 0 | angles: crossing 15, comp-supp 17, parallel 1, other 3 | Crossing lines, straight angles, complements and supplements and parallel lines on the twin stage, with each angle filled in as it is found. | geometry board (angle stage, protractor check) |
+| 9 | Square and root | new board | 14 | 16 | 20 | 6 | 0 | squares: next-square 7, sum-odds 1, is-square 9, nearest-square 11, find-root 2 | An n × n square of dots or tiles that is split into tens and units to work out n², bracketed between two known squares to find a root, and grown by one border (2n + 1) to reach the next square. | geometry unit squares; place column × for n × n; tape for the 2n + 1 border |
+| 10 | Interest year strip | extend | 6 | 21 | 16 | 0 | 0 | interest: two-accounts 19, find-time 3, find-principal 1, interest-or-amount 2, find-rate 2 | One block of interest per year beside the principal, so rate, time or principal is found by dividing the blocks back out; two accounts side by side. | bar board (interest recipe, tape) |
+| 11 | Fraction wall, more shapes | extend | 8 | 16 | 15 | 0 | 0 | fractions: remaining 8, compare 5, other 6, story 2, mixed-number 1, equivalent 1, whole-from-part 1 | The fraction wall used to compare and order (common denominator rows), find a missing numerator, and take fractions of what is left in turn. | fractions board (fraction wall) |
+| 12 | Equations board, more shapes | extend | 4 | 19 | 13 | 0 | 0 | equations: other 15, system 4; fractions: fraction-equation 4 | The equations board with √x as the unknown (then square it), two equations at once (sum and difference), and equations written from words. | flow board (linear generator) |
+| 13 | Journey board, more shapes | extend | 9 | 11 | 13 | 0 | 0 | speed: two-travellers 9, average-speed 1, stream 2, legs 8 | Two travellers on one road (meeting, racing, who arrives first), a journey in legs with average speed as total distance over total time, and streams. | journey board (road and clock) |
+| 14 | Per-cent bar, more recipes | extend | 13 | 6 | 14 | 0 | 0 | variation: ratio-change 2, ratio-other 1; percentage: change 3, what-percent 3, whole-from-part 2, percent-of 2; profitloss: discount 1, profit-percent 3; mixed: age-ratio 2 | The bar board's 100% tape, run backwards (whole from a part, cost price from selling price), as a fraction of the whole (what per cent), or twice in a row (successive changes, discounts). | bar board (tape, percent recipe) |
+| 15 | Ratio (unitary) table | new board | 8 | 2 | 8 | 0 | 0 | variation: three-part 2, unitary 7, inverse 1 | Two rows (quantity and cost, men and days) with ÷ and × arrows down to one unit and back up, or a kept product for inverse variation; three-part ratios as one tape. | bar board arithmetic and ledger; tape for three-part ratios |
+| 16 | Unit ladder | new board | 0 | 9 | 5 | 0 | 0 | measurement: time 9 | A ladder of units (km, m, cm, mm; kg, g; litre, ml; hours, minutes) where a quantity steps down or up by its factor, then is shared into containers with any remainder shown. | place board slide (× and ÷ by 10, 100, 1000); journey timeline for clock times |
+| 17 | Counting boxes | new board | 0 | 1 | 1 | 0 | 0 | placevalue: count-digits 1 | One box per digit place with the number of choices written in it and multiplied; ranges of numbers as a strip counted in steps (odd, even, multiples); page digits by blocks of 1-, 2- and 3-digit numbers. | place chart (digit slots); tape for ranges |
 
 ## 6. Coverage reachable if every family is built
 
@@ -481,30 +470,30 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 | Topic | Questions | Served now | + regular | + partly | Upper bound | % | Likely | % | Owner-held |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Numbers & Place Value | 246 | 162 | 52 | 12 | 226 | 92% | 212 | 86% | 0 |
-| Addition & Subtraction | 82 | 68 | 7 | 2 | 77 | 94% | 75 | 91% | 0 |
-| Multiplication & Division | 117 | 75 | 18 | 23 | 116 | 99% | 102 | 87% | 0 |
+| Addition & Subtraction | 82 | 70 | 6 | 1 | 77 | 94% | 76 | 93% | 0 |
+| Multiplication & Division | 117 | 81 | 17 | 18 | 116 | 99% | 104 | 89% | 0 |
 | Divisibility, Factors & Primes | 59 | 22 | 8 | 13 | 43 | 73% | 35 | 59% | 0 |
-| Integers | 46 | 18 | 9 | 18 | 45 | 98% | 35 | 76% | 0 |
-| BODMAS & Order of Operations | 226 | 178 | 32 | 15 | 225 | 100% | 213 | 94% | 0 |
-| Square Numbers & Roots | 170 | 112 | 27 | 17 | 156 | 92% | 143 | 84% | 0 |
-| HCF & LCM | 263 | 223 | 36 | 3 | 262 | 100% | 255 | 97% | 0 |
-| Algebraic Expressions | 105 | 40 | 38 | 18 | 96 | 91% | 81 | 77% | 0 |
+| Integers | 46 | 20 | 8 | 17 | 45 | 98% | 35 | 76% | 0 |
+| BODMAS & Order of Operations | 226 | 209 | 11 | 5 | 225 | 100% | 221 | 98% | 0 |
+| Square Numbers & Roots | 170 | 118 | 23 | 16 | 157 | 92% | 146 | 86% | 0 |
+| HCF & LCM | 263 | 244 | 16 | 2 | 262 | 100% | 259 | 98% | 0 |
+| Algebraic Expressions | 105 | 74 | 7 | 15 | 96 | 91% | 87 | 83% | 0 |
 | Equations | 307 | 284 | 1 | 19 | 304 | 99% | 294 | 96% | 0 |
-| Fractions | 296 | 220 | 45 | 30 | 295 | 100% | 273 | 92% | 0 |
+| Fractions | 296 | 260 | 12 | 23 | 295 | 100% | 282 | 95% | 0 |
 | Decimal Fractions | 74 | 50 | 3 | 11 | 64 | 86% | 58 | 78% | 0 |
 | Sequences & Series | 114 | 81 | 18 | 5 | 104 | 91% | 99 | 87% | 0 |
 | Ratio, Proportion & Variation | 107 | 93 | 8 | 5 | 106 | 99% | 102 | 95% | 0 |
-| Percentage & Money | 231 | 211 | 10 | 7 | 228 | 99% | 223 | 97% | 0 |
-| Profit & Loss | 75 | 57 | 9 | 7 | 73 | 97% | 68 | 91% | 0 |
-| Simple Interest | 128 | 73 | 25 | 29 | 127 | 99% | 109 | 85% | 0 |
+| Percentage & Money | 231 | 218 | 8 | 2 | 228 | 99% | 226 | 98% | 0 |
+| Profit & Loss | 75 | 59 | 7 | 7 | 73 | 97% | 68 | 91% | 0 |
+| Simple Interest | 128 | 100 | 6 | 21 | 127 | 99% | 116 | 91% | 0 |
 | Time, Distance & Speed | 73 | 50 | 9 | 11 | 70 | 96% | 63 | 86% | 0 |
-| Angles & Lines | 156 | 83 | 20 | 22 | 125 | 80% | 111 | 71% | 24 |
+| Angles & Lines | 156 | 89 | 17 | 19 | 125 | 80% | 113 | 72% | 24 |
 | Triangles | 41 | 9 | 21 | 11 | 41 | 100% | 32 | 78% | 0 |
-| Area & Perimeter | 187 | 110 | 45 | 30 | 185 | 99% | 163 | 87% | 0 |
-| Counting & Number Formation | 89 | 0 | 85 | 3 | 88 | 99% | 74 | 83% | 0 |
+| Area & Perimeter | 187 | 111 | 45 | 29 | 185 | 99% | 164 | 88% | 0 |
+| Counting & Number Formation | 89 | 89 | 0 | 0 | 89 | 100% | 89 | 100% | 0 |
 | Measurement | 79 | 64 | 0 | 9 | 73 | 92% | 69 | 87% | 0 |
-| Mixed Problem Solving | 65 | 0 | 26 | 16 | 42 | 65% | 30 | 46% | 0 |
-| **All Grade 5** | **3336** | **2283** | **552** | **336** | **3171** | **95%** | **2919** | **88%** | **24** |
+| Mixed Problem Solving | 65 | 20 | 13 | 10 | 43 | 66% | 36 | 55% | 0 |
+| **All Grade 5** | **3336** | **2577** | **316** | **281** | **3174** | **95%** | **2986** | **90%** | **24** |
 
 Topics under 70% even on the likely count: `gr5_divisibility`, `gr5_mixed`.
 
@@ -530,10 +519,10 @@ Groups with no family proposed (reasoning, words, one-off puzzles; they keep the
 |---|---:|
 | Key is "None of these", "All of these" or "data inadequate" | 23 |
 | Number puzzles (palindromes, reversed digits, clues) | 13 |
-| Other | 9 |
 | Write an expression or equation from words (answer has letters) | 9 |
 | Which statement is true | 7 |
 | Prime number questions | 7 |
+| Other | 7 |
 | Measurement puzzles (overlaps, cuts, posts, leaks) | 6 |
 | Decimal reasoning (calculator slips, ÷ 0.25) | 5 |
 | Answer is a name or a statement (what kind of angle, which statement is true) | 5 |
@@ -542,7 +531,7 @@ Groups with no family proposed (reasoning, words, one-off puzzles; they keep the
 | Long sums in a story, patterns and carry questions | 3 |
 | Form the equation from words (answer is an equation) | 3 |
 | Units digit of a product or sum | 2 |
-| **Total** | **100** |
+| **Total** | **98** |
 
 
 <!-- census:end -->
