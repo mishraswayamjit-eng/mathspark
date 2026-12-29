@@ -297,7 +297,8 @@ button {
                         and rises 6px
    pop          250ms   .animate-card-pop (= .animate-pop-in, .animate-scale-in): a
                         card, dialog, feedback panel or stamp settles in from 97%
-   sheet        300ms   .animate-slide-up: a bottom sheet slides up;
+   sheet        300ms   .animate-slide-up: a bottom sheet slides up (a side sheet
+                        from `tab`: .animate-slide-left);
                         .animate-slide-down: a toast drops in from the top
    highlighter  300ms   .hl-wipe (below)
    pencil path  600ms   animate-pencil-draw (tailwind.config.ts, PencilPath)
@@ -308,23 +309,26 @@ button {
    Under prefers-reduced-motion every animation and transition finishes at
    once (the block at the end of this section): nothing waits on motion to
    become visible, and the +XP chip simply stays where it is. */
-.animate-fade-in      { animation: fade-in 250ms ease-out; }
-.animate-card-pop,
-.animate-pop-in       { animation: card-pop 250ms ease-out; }
-.animate-scale-in     { animation: card-pop 250ms ease-out both; }
-.animate-stage-crossfade { animation: fade-in 250ms ease-out; }
-.animate-slide-up     { animation: slide-up 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-.animate-slide-down   { animation: slide-down 250ms ease-out; }
-.animate-flashcard-slide-up { animation: flashcard-slide-up 250ms ease-out; }
-.animate-sparky-bounce {
-  animation: sparky-idle 3.2s ease-in-out infinite;
-  transform-origin: 50% 90%;
+@layer utilities {
+  .animate-fade-in      { animation: fade-in 250ms ease-out; }
+  .animate-card-pop,
+  .animate-pop-in       { animation: card-pop 250ms ease-out; }
+  .animate-scale-in     { animation: card-pop 250ms ease-out both; }
+  .animate-stage-crossfade { animation: fade-in 250ms ease-out; }
+  .animate-slide-up     { animation: slide-up 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .animate-slide-down   { animation: slide-down 250ms ease-out; }
+  .animate-slide-left   { animation: slide-left 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .animate-flashcard-slide-up { animation: flashcard-slide-up 250ms ease-out; }
+  .animate-sparky-bounce {
+    animation: sparky-idle 3.2s ease-in-out infinite;
+    transform-origin: 50% 90%;
+  }
+  .animate-sparky-dance { animation: sparky-cheer 600ms ease-out 1; }
+  .animate-xp-float     { animation: xp-float 1.4s ease-out forwards; }
+  .animate-combo-bounce { animation: combo-bounce 250ms ease-out; }
+  /* The last seconds of a timed round: three slow pulses, then still. */
+  .animate-timer-urgent { animation: timer-urgent 1s ease-in-out 3; }
 }
-.animate-sparky-dance { animation: sparky-cheer 600ms ease-out 1; }
-.animate-xp-float     { animation: xp-float 1.4s ease-out forwards; }
-.animate-combo-bounce { animation: combo-bounce 250ms ease-out; }
-/* The last seconds of a timed round: three slow pulses, then still. */
-.animate-timer-urgent { animation: timer-urgent 1s ease-in-out 3; }
 
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(6px); }
@@ -339,6 +343,11 @@ button {
 @keyframes slide-up {
   from { transform: translateY(100%); }
   to   { transform: translateY(0);    }
+}
+
+@keyframes slide-left {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0);    }
 }
 
 @keyframes slide-down {
