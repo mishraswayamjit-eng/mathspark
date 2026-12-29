@@ -220,11 +220,11 @@ export function StatusCard({ league, isLoading }: { league: LeagueData | null; i
 
   return (
     <Card pop tape>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <span className="w-14 h-14 rounded-tile border-2 border-ink bg-soft grid place-items-center text-ink shrink-0" aria-hidden="true">
           <TierBadge tier={tier} size={34} />
         </span>
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-[8.5rem]">
           <p className="font-display text-title text-ink">{league.leagueName} League</p>
           <p className="text-label text-ink-muted">
             #{league.myRank} of {league.totalMembers} · {league.myWeeklyXP.toLocaleString()} XP this week
