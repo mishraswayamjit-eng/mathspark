@@ -116,7 +116,6 @@ export default function ListRow({
         icon={isIconName(icon) ? icon : undefined}
         size="sm"
         tilt={pop ? 'right' : 'left'}
-        quiet={!pop}
         className="mr-1"
       />
     );

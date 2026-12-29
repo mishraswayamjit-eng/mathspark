@@ -6,15 +6,17 @@ import type { CSSProperties } from 'react';
 //
 //   <PencilPath viewBox="0 0 400 120" d="M20 100C120 10 260 120 380 20" done={0.6} />
 //   <PencilPath viewBox="0 0 200 60" d="M10 30H190" tone="topic" className="t-algebra" />
-//   <PencilPath viewBox="…" d="…" draw={false} />      no animation; drawn with the pencil filter
+//   <PencilPath viewBox="…" d="…" draw={false} rough />  still, with the pencil filter
 //
 // Motion: the line draws on in 600ms when it first appears (CSS
 // stroke-dashoffset, no JavaScript). Under prefers-reduced-motion it is drawn
 // at once. To draw it again (a stop was just completed), give it a new `key`.
 //
-// The pencil filter (`#rough`, from <RoughFilter />) is never put on a moving
-// element, so by default it is on only when `draw` is false. Stops, labels and
-// the current-stop marker are the page's own markup on top of this.
+// The pencil filter (`#rough`, from <RoughFilter />) is opt-in (`rough`) and is
+// never put on a moving element, so it only applies when `draw` is false. It
+// suits a path drawn at full size or larger: shrunk below about 1:1 the line
+// starts to break up. Stops, labels and the current-stop marker are the page's
+// own markup on top of this.
 
 export interface PencilPathProps {
   /** SVG path data, in viewBox units. */
@@ -30,7 +32,7 @@ export interface PencilPathProps {
   tone?: 'ink' | 'action' | 'topic';
   /** Line width in viewBox units. Default 3.5. */
   strokeWidth?: number;
-  /** The pencil filter. Default: on only when `draw` is false. */
+  /** The pencil filter (only when `draw` is false). Default false. */
   rough?: boolean;
   width?: number | string;
   height?: number | string;
@@ -54,7 +56,7 @@ export default function PencilPath({
   draw = true,
   tone = 'ink',
   strokeWidth = 3.5,
-  rough,
+  rough = false,
   width = '100%',
   height,
   preserveAspectRatio,
@@ -62,7 +64,7 @@ export default function PencilPath({
   title,
 }: PencilPathProps) {
   const part = Math.max(0, Math.min(1, Number.isFinite(done) ? done : 0));
-  const useRough = rough ?? !draw;
+  const useRough = rough && !draw;
   const a11y = title ? { role: 'img' as const, 'aria-label': title } : { 'aria-hidden': true as const, focusable: 'false' as const };
   // pathLength=1 makes the dash pattern a fraction of the whole path: a dash of
   // `part` and a gap longer than the path shows exactly that share of it.

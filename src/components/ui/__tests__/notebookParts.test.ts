@@ -124,10 +124,11 @@ describe('PencilPath', () => {
     expect(out).not.toContain('url(#rough)');
   });
 
-  it('puts the pencil filter on only when it does not move', () => {
-    const out = html(PencilPath, { d: 'M0 0H100', viewBox: '0 0 100 10', draw: false });
-    expect(out).toContain('url(#rough)');
-    expect(out).not.toContain('animate-pencil-draw');
+  it('puts the pencil filter on only when asked and when it does not move', () => {
+    const still = html(PencilPath, { d: 'M0 0H100', viewBox: '0 0 100 10', draw: false, rough: true });
+    expect(still).toContain('url(#rough)');
+    expect(still).not.toContain('animate-pencil-draw');
+    expect(html(PencilPath, { d: 'M0 0H100', viewBox: '0 0 100 10', rough: true })).not.toContain('url(#rough)');
   });
 });
 
