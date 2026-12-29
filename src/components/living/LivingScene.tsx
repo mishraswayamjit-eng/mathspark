@@ -6,7 +6,39 @@ import BalanceScale, { type ScaleMotion } from './BalanceScale';
 import { useTutorVoice } from '@/hooks/useTutorVoice';
 import { toSpeech } from '@/lib/speech/mathToSpeech';
 import { GAP_MS, praiseLine, sayMs } from '@/components/teach/player/timing';
+import BoardBox from '@/components/teach/player/BoardBox';
 import type { Scene } from '@/lib/living/types';
+
+/*
+ * ── The board sizing contract (Living Maths boards on the lesson stage) ──────────
+ *
+ * Every board view (BOARD_VIEWS in ./boardViews.tsx) is drawn inside a BoardBox
+ * (src/components/teach/player/BoardBox.tsx): by the lesson player
+ * (src/components/teach/TeachPlayer.tsx), and by the two prototype players here and
+ * in ./FlowScene.tsx. The box is the board's whole room, and says how big it is in
+ * one way only: CSS variables on the box element,
+ *
+ *   --board-w   the width the board may fill (px)
+ *   --board-h   the height the board may fill (px). On the lesson stage from 1180px:
+ *               the screen's height less the header, the question and the controls.
+ *               Elsewhere 288px (compact) or 384px (tall).
+ *
+ * plus the board view's existing `size` prop ('compact' on phones and in the practice
+ * sheet; 'tall' on the wider stage when the height allows).
+ *
+ * Today's boards were drawn about 340 to 360px wide. On the stage:
+ *   - place, journey and factors (their moves are measured in their own units) are
+ *     laid out at that width and enlarged as a whole with CSS `zoom` (text is laid
+ *     out again at the larger size, so it stays sharp): data-board-fit="scale";
+ *   - every other board gets the whole box unscaled and fits itself, as before
+ *     (their moves measure the screen and place pieces in board pixels, so a scaled
+ *     board would send them to the wrong place): data-board-fit="native".
+ *
+ * A board redrawn at stage size (Phase 2) opts out of the scaling, and into the whole
+ * box, by putting `data-board-fit="stage"` on its own root element and sizing itself
+ * from the variables, e.g. `style={{ width: '100%', height: 'var(--board-h)' }}`.
+ * Nothing else changes: not BoardBox, not boardViews.tsx.
+ */
 
 /**
  * Plays a Living Maths scene: Sparky says each step while the equation moves
@@ -160,20 +192,26 @@ export default function LivingScene({ scene, reducedMotion }: { scene: Scene; re
   return (
     <div className="flex flex-col gap-4">
       <div className="ui-card overflow-hidden p-0">
-        <div className="bg-canvas px-2">
-          <LivingEquation
-            tokens={step.tokens}
-            stepKey={view.key}
-            links={view.links}
-            focus={phase === 'ready' ? undefined : step.focus}
-            arc={arc}
-            ring={step.ring}
-            reducedMotion={reducedMotion}
-          />
-        </div>
-        <div className="border-t border-line bg-card px-4 pt-3 pb-2">
-          <BalanceScale left={left} right={right} motion={scale.motion} motionKey={scale.key} reducedMotion={reducedMotion} />
-        </div>
+        <BoardBox board={null} layout="column">
+          {() => (
+            <>
+              <div className="bg-canvas px-2">
+                <LivingEquation
+                  tokens={step.tokens}
+                  stepKey={view.key}
+                  links={view.links}
+                  focus={phase === 'ready' ? undefined : step.focus}
+                  arc={arc}
+                  ring={step.ring}
+                  reducedMotion={reducedMotion}
+                />
+              </div>
+              <div className="border-t border-line bg-card px-4 pt-3 pb-2">
+                <BalanceScale left={left} right={right} motion={scale.motion} motionKey={scale.key} reducedMotion={reducedMotion} />
+              </div>
+            </>
+          )}
+        </BoardBox>
       </div>
 
       <p className="min-h-[3.5rem] rounded-2xl bg-soft px-4 py-3 text-ink text-base leading-snug" aria-live="polite">
