@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { SparkyArt, SPARKY_LITERAL_PALETTE } from '@/components/Sparky';
 
 export const runtime = 'edge';
 export const alt = 'MathSpark — Maths Practice & IPM Prep';
@@ -11,6 +12,7 @@ export default function OgImage() {
       <div
         style={{
           // Token colours (design/tokens.json): ink background, canvas text, action pill.
+          // Sparky waves hello in sunflower, with canvas-coloured arms and an indigo shadow.
           background: '#1d2a4d',
           width: '100%',
           height: '100%',
@@ -22,7 +24,17 @@ export default function OgImage() {
           padding: '60px',
         }}
       >
-        <div style={{ fontSize: 96, marginBottom: 24 }}>🧮</div>
+        <div style={{ display: 'flex', marginBottom: 16 }}>
+          <svg width={200} height={200} viewBox="-4 0 132 132">
+            {SparkyArt({
+              face: 'hello',
+              detail: 'full',
+              palette: { ...SPARKY_LITERAL_PALETTE, line: '#f2f7fc', shadow: '#4f46e5' },
+              outline: 3.4,
+              faceStroke: 3.2,
+            })}
+          </svg>
+        </div>
         <div
           style={{
             fontSize: 72,

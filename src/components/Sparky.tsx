@@ -1,93 +1,373 @@
-// Sparky — inline SVG calculator mascot with 4 moods
+// Sparky: the calculator mascot, drawn inline as SVG in the Notebook look
+// (design/looks/notebook): a sunflower body with an ink outline and a hard ink
+// shadow, a dark screen that is his face, keypad keys, an antenna with a spark.
+//
+// Same props as before (mood, size, className); `idle` is new and optional.
+// The mood names and the face each one draws live in ./sparkyMoods.ts.
 
-export type SparkyMood = 'happy' | 'thinking' | 'encouraging' | 'celebrating';
+import type { CSSProperties } from 'react';
+import {
+  sparkyDetail,
+  sparkyFace,
+  sparkyOutlinePx,
+  type SparkyDetail,
+  type SparkyFace,
+  type SparkyMood,
+} from './sparkyMoods';
+
+export type { SparkyMood, SparkyFace, SparkyDetail } from './sparkyMoods';
+
+// ── The mascot's drawing colours ────────────────────────────────────────────
+// Figure-internal drawing colours (allowed by the design rules). The sunflower
+// body and the ink read the theme's CSS variables, with the literal value as a
+// fallback; everything else is only ever used inside this drawing. The app
+// icons and share image (ImageResponse, no CSS variables) use the literals.
+const SPARKY_COLOUR_TOKENS = {
+  body: { cssVar: '--sparky', literal: '#ffc83d' }, // sunflower
+  ink: { cssVar: '--color-ink', literal: '#1d2a4d' }, // outline, shadow, screen, limbs
+  face: { cssVar: null, literal: '#ffffff' }, // eyes, mouth, spark, plain keys
+  cheek: { cssVar: null, literal: '#ff9eb5' },
+  keyA: { cssVar: '--color-action', literal: '#4f46e5' }, // the indigo key
+  keyB: { cssVar: null, literal: '#ff8a3d' }, // the orange key
+  heart: { cssVar: null, literal: '#f0628f' },
+} as const;
+
+type ColourRole = keyof typeof SPARKY_COLOUR_TOKENS;
+
+/** Colours for one drawing. `line` (limbs, antenna, thought dots) and `shadow` default to ink. */
+export type SparkyPalette = Record<ColourRole, string> & { line: string; shadow: string };
+
+function palette(useVars: boolean): SparkyPalette {
+  const out = {} as Record<ColourRole, string>;
+  for (const role of Object.keys(SPARKY_COLOUR_TOKENS) as ColourRole[]) {
+    const { cssVar, literal } = SPARKY_COLOUR_TOKENS[role];
+    out[role] = useVars && cssVar ? `var(${cssVar}, ${literal})` : literal;
+  }
+  // Limbs, antenna and thought marks sit outside the body, on whatever is behind
+  // Sparky. On an ink background a caller can set `--sparky-line` (for example
+  // `[--sparky-line:white]` on a parent) so they stay visible.
+  const line = useVars ? `var(--sparky-line, ${out.ink})` : out.ink;
+  return { ...out, line, shadow: out.ink };
+}
+
+/** Theme-aware colours, for the component. */
+const THEME_PALETTE = palette(true);
+/** Plain hex colours, for ImageResponse (app icons, share image). */
+export const SPARKY_LITERAL_PALETTE: SparkyPalette = palette(false);
+
+/**
+ * Colour props for one element. A CSS variable goes in `style` (presentation
+ * attributes do not reliably accept var()); a plain colour stays an attribute,
+ * which is what ImageResponse needs.
+ */
+function paint(fill?: string, stroke?: string): { fill?: string; stroke?: string; style?: CSSProperties } {
+  const isVar = (c?: string) => c !== undefined && c.startsWith('var(');
+  return isVar(fill) || isVar(stroke) ? { style: { fill, stroke } } : { fill, stroke };
+}
+
+// ── Geometry ─────────────────────────────────────────────────────────────────
+// Drawn on a 132-unit square (viewBox -4 0 132 132). The body is 76 x 84 at (22, 26).
+const VIEWBOX_FULL = { x: -4, y: 0, w: 132 };
+const VIEWBOX_TINY = { x: 12, y: 21, w: 102 }; // the body and its shadow only
+
+export interface SparkyArtOptions {
+  face: SparkyFace;
+  detail: SparkyDetail;
+  palette: SparkyPalette;
+  /** Ink outline width, in drawing units. */
+  outline: number;
+  /** Width of the white lines on the screen (mouth, closed eyes), in drawing units. */
+  faceStroke: number;
+  /** Draw arms, legs and the mood's extras (default: not when tiny). */
+  limbs?: boolean;
+  /** Draw the antenna and spark (default: not when tiny). */
+  antenna?: boolean;
+}
+
+/**
+ * Sparky's drawing as SVG elements, without the outer <svg>. Exported for the
+ * app icons and share image, which frame him themselves and call it as a plain
+ * function. It uses only plain SVG elements and attributes (no classes, no
+ * fragments, no nested components) so ImageResponse can render it.
+ */
+export function SparkyArt({
+  face,
+  detail,
+  palette: p,
+  outline: sw,
+  faceStroke: fs,
+  limbs = detail !== 'tiny',
+  antenna = detail !== 'tiny',
+}: SparkyArtOptions) {
+  // Below the full size the keypad shrinks to three dots and the screen (his face) grows.
+  const compact = detail !== 'full';
+  const shadow = sw * 1.15;
+  const screenH = compact ? 46 : 42;
+  const cy = 34 + screenH / 2; // centre of the face
+  const keySw = sw * 0.6;
+
+  return (
+    <g strokeLinecap="round" strokeLinejoin="round">
+      {limbs ? sparkyLimbs({ face, p, sw }) : null}
+      {antenna ? (
+        <g {...paint('none', p.line)} strokeWidth={sw}>
+          <path d="M60 26c0-8 7-9 5-16" />
+          <path
+            d="m65 1.5 2.4 5.3 5.3 2.4-5.3 2.4-2.4 5.3-2.4-5.3-5.3-2.4 5.3-2.4z"
+            {...paint(p.face, p.line)}
+            strokeWidth={sw * 0.75}
+          />
+        </g>
+      ) : null}
+      {/* Hard shadow, then the sunflower body */}
+      <rect x={22 + shadow} y={26 + shadow} width="76" height="84" rx="18" {...paint(p.shadow, p.shadow)} strokeWidth={sw} />
+      <rect x="22" y="26" width="76" height="84" rx="18" {...paint(p.body, p.ink)} strokeWidth={sw} />
+      {/* Screen: the face */}
+      <rect x="30" y="34" width="60" height={screenH} rx="11" {...paint(p.ink)} />
+      {/* Keypad */}
+      {compact ? (
+        <g>
+          <circle cx="43" cy="96" r="4.6" fill={p.face} />
+          <circle cx="60" cy="96" r="4.6" fill={p.face} />
+          <circle cx="77" cy="96" r="4.6" {...paint(p.keyA)} />
+        </g>
+      ) : (
+        <g {...paint(undefined, p.ink)} strokeWidth={keySw}>
+          <rect x="32.5" y="84" width="13" height="8" rx="3.5" fill={p.face} />
+          <rect x="53.5" y="84" width="13" height="8" rx="3.5" fill={p.face} />
+          <rect x="74.5" y="84" width="13" height="8" rx="3.5" {...paint(p.keyA)} />
+          <rect x="32.5" y="96" width="13" height="8" rx="3.5" fill={p.face} />
+          <rect x="53.5" y="96" width="13" height="8" rx="3.5" fill={p.face} />
+          <rect x="74.5" y="96" width="13" height="8" rx="3.5" fill={p.keyB} />
+        </g>
+      )}
+      {sparkyFaceArt({ face, cy, p, fs, dots: detail !== 'full' })}
+    </g>
+  );
+}
+
+/** Arms (with round sunflower hands), legs and the mood's extras outside the body. */
+function sparkyLimbs({ face, p, sw }: { face: SparkyFace; p: SparkyPalette; sw: number }) {
+  const hand = (cx: number, cy: number, k: string) => (
+    <circle key={k} cx={cx} cy={cy} r="4.8" {...paint(p.body, p.line)} strokeWidth={sw * 0.85} />
+  );
+  const thin = sw * 0.75;
+  let arms: JSX.Element;
+  let extras: JSX.Element | null = null;
+  switch (face) {
+    case 'hello': // waving
+      arms = (
+        <g>
+          <path d="M22 72c-9 2-12 10-9 17" />
+          <path d="M98 68c9-3 12-12 8-20" />
+          {hand(13, 90, 'l')}
+          {hand(106, 46, 'r')}
+        </g>
+      );
+      extras = <path d="M114 34l5-3M116 44h6" strokeWidth={thin} />;
+      break;
+    case 'thinking': // hand to the side of his face, thought dots rising
+      arms = (
+        <g>
+          <path d="M22 72c-9 2-12 10-9 17" />
+          <path d="M98 80c10-1 11-11 3-14" />
+          {hand(13, 90, 'l')}
+          {hand(99, 66, 'r')}
+        </g>
+      );
+      extras = (
+        <g {...paint(p.line, 'none')}>
+          <circle cx="104" cy="30" r="2.6" />
+          <circle cx="112" cy="21" r="3.5" />
+          <circle cx="121" cy="10" r="4.6" />
+        </g>
+      );
+      break;
+    case 'kind': // arms open, a little heart
+      arms = (
+        <g>
+          <path d="M22 72c-9 2-12 10-9 17" />
+          <path d="M98 72c9 2 12 10 9 17" />
+          {hand(13, 90, 'l')}
+          {hand(107, 90, 'r')}
+        </g>
+      );
+      extras = (
+        <path
+          d="M108 33c-6-4-11-8-11-13 0-3.4 2.6-5.6 5.5-5.6 2.2 0 4.2 1.3 5.5 3.3 1.3-2 3.3-3.3 5.5-3.3 2.9 0 5.5 2.2 5.5 5.6 0 5-5 9-11 13z"
+          {...paint(p.heart, p.line)}
+          strokeWidth={sw * 0.8}
+        />
+      );
+      break;
+    case 'cheering': // both arms up, sparkles
+      arms = (
+        <g>
+          <path d="M22 66C12 62 9 52 12 44" />
+          <path d="M98 66c10-4 13-14 10-22" />
+          {hand(12, 42, 'l')}
+          {hand(108, 42, 'r')}
+        </g>
+      );
+      extras = <path d="M4 20v9M-0.5 24.5h9M116 14v9M111.5 18.5h9M24 6v7M20.5 9.5h7M98 4v6M95 7h6" strokeWidth={thin} />;
+      break;
+    case 'surprised': // arms flung out, little shock lines
+      arms = (
+        <g>
+          <path d="M22 70c-8-1-13-5-15-11" />
+          <path d="M98 70c8-1 13-5 15-11" />
+          {hand(7, 57, 'l')}
+          {hand(113, 57, 'r')}
+        </g>
+      );
+      extras = <path d="M30 18l-5-7M20 26l-8-3M90 18l5-7M100 26l8-3" strokeWidth={thin} />;
+      break;
+    case 'sleepy': // arms resting, two Zs
+      arms = (
+        <g>
+          <path d="M22 78c-6 3-8 8-6 13" />
+          <path d="M98 78c6 3 8 8 6 13" />
+          {hand(16, 93, 'l')}
+          {hand(104, 93, 'r')}
+        </g>
+      );
+      extras = (
+        <g strokeWidth={thin}>
+          <path d="M96 24h10l-10 10h10" />
+          <path d="M112 8h7l-7 7h7" />
+        </g>
+      );
+      break;
+  }
+  return (
+    <g {...paint('none', p.line)} strokeWidth={sw}>
+      <path d="M46 110v11h-8M74 110v11h8" />
+      {arms}
+      {extras}
+    </g>
+  );
+}
+
+/**
+ * The face on the screen, white on ink. `dots`: eyes are solid white dots with
+ * bolder lines (small sizes); otherwise the eyes have pupils.
+ */
+function sparkyFaceArt({
+  face,
+  cy,
+  p,
+  fs,
+  dots,
+}: {
+  face: SparkyFace;
+  cy: number;
+  p: SparkyPalette;
+  fs: number;
+  dots: boolean;
+}) {
+  const ey = cy - 4; // eye line
+  const my = cy + 8; // mouth line
+  const L = 48; // left eye x
+  const R = 72; // right eye x
+  const line = { fill: 'none', stroke: p.face, strokeWidth: fs } as const;
+
+  // An open eye looking in direction (dx, dy).
+  const eye = (x: number, dx: number, dy: number, r = 6.2, k = '') =>
+    dots ? (
+      <circle key={k} cx={x + dx * 0.5} cy={ey + dy * 0.5} r={r * 0.92} fill={p.face} />
+    ) : (
+      <g key={k}>
+        <circle cx={x} cy={ey} r={r} fill={p.face} />
+        <circle cx={x + dx} cy={ey + dy} r={r * 0.44} {...paint(p.ink)} />
+      </g>
+    );
+
+  let eyes: JSX.Element;
+  let mouth: JSX.Element;
+  let brows: JSX.Element | null = null;
+  switch (face) {
+    case 'hello':
+      eyes = <g>{eye(L, 0.8, 1, 6.2, 'l')}{eye(R, 0.8, 1, 6.2, 'r')}</g>;
+      mouth = <path d={`M51 ${my - 1}q9 8 18 0`} {...line} />;
+      break;
+    case 'thinking':
+      eyes = <g>{eye(L, 2, -2.2, 6.2, 'l')}{eye(R, 2, -2.2, 6.2, 'r')}</g>;
+      brows = <path d={`M66 ${ey - 11}q6-4 12-1`} {...line} />;
+      mouth = <path d={`M54 ${my + 1}h12`} {...line} />;
+      break;
+    case 'kind':
+      eyes = <g>{eye(L, 0, 1.8, 6.2, 'l')}{eye(R, 0, 1.8, 6.2, 'r')}</g>;
+      brows = <path d={`M41 ${ey - 9}l11-3M79 ${ey - 9}l-11-3`} {...line} />;
+      mouth = <path d={`M53 ${my - 1}q7 6 14 0`} {...line} />;
+      break;
+    case 'cheering':
+      eyes = <path d={`M42 ${ey + 3}q6-9 12 0M66 ${ey + 3}q6-9 12 0`} {...line} />;
+      mouth = <path d={`M49 ${my - 3}q11 14 22 0z`} fill={p.face} stroke={p.face} strokeWidth={fs * 0.6} />;
+      break;
+    case 'surprised':
+      eyes = <g>{eye(L, 0, 0, 7.4, 'l')}{eye(R, 0, 0, 7.4, 'r')}</g>;
+      brows = <path d={`M42 ${ey - 12}q6-4 12 0M66 ${ey - 12}q6-4 12 0`} {...line} />;
+      mouth = <ellipse cx="60" cy={my + 1} rx="3.6" ry="4.4" {...line} />;
+      break;
+    case 'sleepy':
+      eyes = <path d={`M42 ${ey}q6 5 12 0M66 ${ey}q6 5 12 0`} {...line} />;
+      mouth = <ellipse cx="60" cy={my + 1} rx="2.6" ry="2.2" fill={p.face} />;
+      break;
+  }
+  return (
+    <g strokeLinecap="round">
+      {eyes}
+      {brows}
+      {mouth}
+      <circle cx="38" cy={my - 1} r="3.3" fill={p.cheek} />
+      <circle cx="82" cy={my - 1} r="3.3" fill={p.cheek} />
+    </g>
+  );
+}
+
+// ── The component ────────────────────────────────────────────────────────────
+
+// Idle wobble (3.2s). Kept here, not in globals.css, so the component owns its
+// motion; nothing moves under prefers-reduced-motion.
+const IDLE_CSS =
+  '@media (prefers-reduced-motion: no-preference){' +
+  '.sparky-idle{animation:sparky-wob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}' +
+  '@keyframes sparky-wob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}}';
 
 interface SparkyProps {
   mood?: SparkyMood;
   size?: number;
   className?: string;
+  /** A gentle idle wobble. Off by default; never under prefers-reduced-motion. */
+  idle?: boolean;
 }
 
-export default function Sparky({ mood = 'happy', size = 120, className = '' }: SparkyProps) {
-  // Mouth path per mood
-  const mouth = {
-    happy:       <path d="M 38 72 Q 50 84 62 72" stroke="#1a1a1a" strokeWidth="3" fill="none" strokeLinecap="round" />,
-    thinking:    <path d="M 38 74 Q 45 70 50 74 Q 55 78 62 74" stroke="#1a1a1a" strokeWidth="3" fill="none" strokeLinecap="round" />,
-    encouraging: <path d="M 40 72 Q 50 82 60 72" stroke="#1a1a1a" strokeWidth="3" fill="none" strokeLinecap="round" />,
-    celebrating: <path d="M 34 70 Q 50 86 66 70" stroke="#1a1a1a" strokeWidth="3" fill="none" strokeLinecap="round" />,
-  }[mood];
-
-  // Brow overrides for thinking
-  const leftBrow  = mood === 'thinking'
-    ? <path d="M 33 45 Q 40 40 47 44" stroke="#1a1a1a" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-    : <path d="M 33 46 Q 40 43 47 46" stroke="#1a1a1a" strokeWidth="2"   fill="none" strokeLinecap="round" />;
-  const rightBrow = mood === 'thinking'
-    ? <path d="M 53 44 Q 60 42 67 46" stroke="#1a1a1a" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-    : <path d="M 53 46 Q 60 43 67 46" stroke="#1a1a1a" strokeWidth="2"   fill="none" strokeLinecap="round" />;
-
-  // Extras per mood
-  const extras = {
-    happy: null,
-    thinking: (
-      <text x="66" y="30" fontSize="14" textAnchor="middle">💭</text>
-    ),
-    encouraging: (
-      <text x="68" y="28" fontSize="12" textAnchor="middle">❤️</text>
-    ),
-    celebrating: (
-      <>
-        {/* Arms up */}
-        <path d="M 18 60 Q 8 40 15 30"  stroke="#FF9600" strokeWidth="4" fill="none" strokeLinecap="round" />
-        <path d="M 82 60 Q 92 40 85 30" stroke="#FF9600" strokeWidth="4" fill="none" strokeLinecap="round" />
-        {/* Stars */}
-        <text x="8"  y="28" fontSize="11">⭐</text>
-        <text x="80" y="26" fontSize="11">⭐</text>
-      </>
-    ),
-  }[mood];
+export default function Sparky({ mood = 'happy', size = 120, className = '', idle = false }: SparkyProps) {
+  const detail = sparkyDetail(size);
+  const vb = detail === 'tiny' ? VIEWBOX_TINY : VIEWBOX_FULL;
+  const unitsPerPx = vb.w / size;
+  const outline = sparkyOutlinePx(size) * unitsPerPx;
+  const faceStroke = Math.max(3.2, 1.6 * unitsPerPx);
 
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 100 100"
+      viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.w}`}
       className={className}
       role="img"
       aria-label={`Sparky ${mood}`}
     >
-      {/* Body — rounded calculator */}
-      <rect x="12" y="20" width="76" height="72" rx="16" ry="16" fill="#58CC02" />
-      {/* Screen area */}
-      <rect x="20" y="28" width="60" height="26" rx="8" ry="8" fill="#1e7a00" />
-      {/* Screen shine */}
-      <rect x="24" y="31" width="18" height="5" rx="3" ry="3" fill="rgba(255,255,255,0.25)" />
-      {/* Buttons row */}
-      {[0,1,2].map((col) => [0,1,2].map((row) => (
-        <rect
-          key={`${col}-${row}`}
-          x={22 + col * 20}
-          y={62 + row * 8}
-          width="14"
-          height="5"
-          rx="2"
-          fill="rgba(255,255,255,0.35)"
+      {idle ? <style>{IDLE_CSS}</style> : null}
+      <g className={idle ? 'sparky-idle' : undefined}>
+        <SparkyArt
+          face={sparkyFace(mood)}
+          detail={detail}
+          palette={THEME_PALETTE}
+          outline={outline}
+          faceStroke={faceStroke}
         />
-      )))}
-      {/* Eyes */}
-      <circle cx="40" cy="52" r="6" fill="white" />
-      <circle cx="60" cy="52" r="6" fill="white" />
-      <circle cx="41" cy="53" r="3" fill="#1a1a1a" />
-      <circle cx="61" cy="53" r="3" fill="#1a1a1a" />
-      {/* Eye shine */}
-      <circle cx="42.5" cy="51.5" r="1.2" fill="white" />
-      <circle cx="62.5" cy="51.5" r="1.2" fill="white" />
-      {/* Brows */}
-      {leftBrow}
-      {rightBrow}
-      {/* Mouth */}
-      {mouth}
-      {/* Extras */}
-      {extras}
+      </g>
     </svg>
   );
 }
