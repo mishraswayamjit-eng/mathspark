@@ -295,6 +295,78 @@ export function factProblems(scene: BarScene): string[] {
     }
   }
 
+  // ── A queue or a staircase: two counts from the two ends on one tape ───────
+  const lf = f.line;
+  if (lf) {
+    const bar = barOf(scene, lf.bar);
+    const braceParts = (id: string) => scene.braces.find((b) => b.id === id && b.bar === lf.bar)?.parts.join(',') ?? '';
+    const whole = (x: number | undefined) => x !== undefined && Number.isInteger(x) && x >= 1;
+    if (!whole(lf.front) || !whole(lf.back) || (lf.kind === 'between' && !(lf.between !== undefined && Number.isInteger(lf.between) && lf.between >= 0))) {
+      out.push('line: a place in a line is a whole number from 1');
+    }
+    if (!bar || bar.parts.length !== 3) out.push('line: the tape must be three stretches');
+    else {
+      const pu = perUnitOf(scene, bar.id);
+      const [a, m, b] = bar.parts.map((p) => R.toNumber(R.mul(p.units, pu)));
+      const ids = bar.parts.map((p) => p.id);
+      if (lf.kind === 'between') {
+        if (a !== lf.front || m !== lf.between || b !== lf.back) out.push('line: the stretches are not the front count, the people between and the back count');
+        if (braceParts(lf.frontBrace) !== ids[0] || braceParts(lf.backBrace) !== ids[2]) out.push('line: a count from one end does not cover its own stretch');
+      } else {
+        if (m !== 1) out.push('line: the person counted from both ends is one place');
+        if (a + m !== lf.front || m + b !== lf.back) out.push('line: the two counts do not both include the person');
+        if (braceParts(lf.frontBrace) !== ids.slice(0, 2).join(',') || braceParts(lf.backBrace) !== ids.slice(1).join(',')) out.push('line: a count from one end does not reach the person');
+      }
+      if (braceParts(lf.allBrace) !== ids.join(',')) out.push('line: the whole line brace does not cover every stretch');
+      const total = lf.kind === 'between' ? lf.front + (lf.between ?? 0) + lf.back : lf.front + lf.back - 1;
+      if (R.toNumber(value(scene, bar)) !== total) out.push('line: the tape is not the whole line');
+      const all = frames.flatMap((fr) => fr.write ?? []).filter((w) => w.at === 'brace:' + lf.allBrace).pop();
+      if (!all?.value || R.toNumber(all.value) !== total) out.push(`line: the whole line is not ${total}`);
+    }
+  }
+
+  // ── Two groups that overlap, on one tape of everyone ──────────────────────
+  const tf = f.sets;
+  if (tf) {
+    const bar = barOf(scene, tf.bar);
+    const braceParts = (id: string | undefined) => scene.braces.find((b) => b.id === id && b.bar === tf.bar)?.parts.join(',') ?? '';
+    const P = tf.parts;
+    const order = [P.onlyFirst, P.both, P.onlySecond, P.neither].filter((x): x is string => x !== undefined);
+    if (!bar || bar.parts.map((p) => p.id).join(',') !== order.join(',')) out.push('sets: the tape must be only the first, both, then only the second and neither');
+    else {
+      const pu = perUnitOf(scene, bar.id);
+      const v = (id: string | undefined) => {
+        const part = bar.parts.find((p) => p.id === id);
+        return part ? R.mul(part.units, pu) : R.ZERO;
+      };
+      if ([tf.total, tf.first, tf.both, ...(tf.second ? [tf.second] : [])].some((x) => x.d !== 1 || R.sign(x) < 0)) out.push('sets: every count is a whole number');
+      if (!R.eq(v(P.both), tf.both)) out.push('sets: the overlap is not the number in both');
+      if (!R.eq(R.add(v(P.onlyFirst), v(P.both)), tf.first)) out.push('sets: only the first and both do not make the first group');
+      if (braceParts(tf.firstBrace) !== [P.onlyFirst, P.both].join(',')) out.push('sets: the first brace does not cover only the first and both');
+      if (tf.second !== undefined) {
+        if (!P.onlySecond || !R.eq(R.add(v(P.both), v(P.onlySecond)), tf.second)) out.push('sets: both and only the second do not make the second group');
+        if (braceParts(tf.secondBrace) !== [P.both, P.onlySecond].join(',')) out.push('sets: the second brace does not cover both and only the second');
+      }
+      if (!R.eq(value(scene, bar), tf.total)) out.push('sets: the tape is not everyone');
+      const chip = frames.filter((fr) => fr.chip?.id === tf.chip).pop()?.chip;
+      if (!chip || !R.eq(chip.value, tf.total)) out.push('sets: the chip does not say everyone');
+    }
+  }
+
+  // ── Two neighbours: the bigger is one step more ───────────────────────────
+  const cf = f.consecutive;
+  if (cf) {
+    const g = f.sumGap;
+    if (!g) out.push('neighbours: two neighbours are a sum with a gap');
+    else {
+      const small = R.div(R.sub(g.total, g.gap), R.q(2));
+      const big = R.add(small, g.gap);
+      const fits = (x: Q) => x.d === 1 && (cf.kind === 'multiple' ? x.n % cf.step === 0 : Math.abs(x.n % 2) === (cf.kind === 'odd' ? 1 : 0));
+      if (!R.eq(g.gap, R.q(cf.step)) || (cf.kind !== 'multiple' && cf.step !== 2)) out.push(`neighbours: the gap between two neighbours is ${cf.kind === 'multiple' ? cf.step : 2}`);
+      if (!fits(small) || !fits(big)) out.push(`neighbours: ${R.toNumber(small)} and ${R.toNumber(big)} are not both ${cf.kind === 'multiple' ? `multiples of ${cf.step}` : `${cf.kind} numbers`}`);
+    }
+  }
+
   // Every number the facts claim that a child hears is one the scene can say (checked in barProblems);
   // here only that no fact contradicts a ledger line it names.
   for (const fr of frames) if (fr.ledger && numbersOf(fr.ledger).length === 0) out.push(`the ledger line "${fr.ledger}" has no numbers`);

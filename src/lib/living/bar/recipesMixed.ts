@@ -343,6 +343,8 @@ export interface SumGapParams extends Base {
   ask: 'big' | 'small';
   /** Things counted (medals), or two ages (the gap between ages never changes). */
   kind: 'count' | 'age';
+  /** The first thing said, when the story is neither (two neighbouring numbers). */
+  opening?: string;
 }
 
 export function buildSumGap(p: SumGapParams): BarScene | null {
@@ -374,9 +376,9 @@ export function buildSumGap(p: SumGapParams): BarScene | null {
   if (!c || !smallW || !bigW) return null;
   const solve: BarFrame[] = [
     {
-      say: p.kind === 'age'
+      say: p.opening ?? (p.kind === 'age'
         ? `${p.names[0]} is ${gs} years older than ${p.names[1]}, now as later: the gap between two ages never changes. Together they make ${ts} now.`
-        : `${p.names[0]} won ${gs} more than ${p.names[1]}. Together they make ${ts}.`,
+        : `${p.names[0]} won ${gs} more than ${p.names[1]}. Together they make ${ts}.`),
       show: ['G', 'S'], cut: ['G'], shade: [{ parts: ['g1'], tone: 'b' }], write: [partWrite('g1', p.gap), unknown(ans.brace)],
     },
     {

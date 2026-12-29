@@ -263,6 +263,49 @@ export interface MoreTotalFact {
 }
 
 /**
+ * A queue or a staircase on one tape: a place counted from the front (or bottom) and one from
+ * the back (or top). 'between': [front count | people between | back count]. 'overlap': one
+ * person counted from both ends, [below | the person | above], so the whole is front + back - 1.
+ */
+export interface LineFact {
+  bar: string;
+  kind: 'between' | 'overlap';
+  front: number;
+  back: number;
+  /** People between the two ('between' only). */
+  between?: number;
+  /** The braces that say the two counts, and the whole. */
+  frontBrace: string;
+  backBrace: string;
+  allBrace: string;
+}
+
+/**
+ * Two groups that overlap, on one tape of everyone: [only the first | both | only the second |
+ * neither]; a missing stretch is left off. The first group's brace covers its only-part and both,
+ * the second's (when drawn) both and its only-part; the chip says everyone.
+ */
+export interface SetsFact {
+  bar: string;
+  total: Q;
+  first: Q;
+  second?: Q;
+  both: Q;
+  /** The parts in order: only the first, both, then only the second and neither when drawn. */
+  parts: { onlyFirst: string; both: string; onlySecond?: string; neither?: string };
+  firstBrace: string;
+  secondBrace?: string;
+  chip: string;
+}
+
+/** Two neighbouring odd numbers, even numbers or multiples: the bigger is one step more. */
+export interface ConsecutiveFact {
+  /** 2 for odd or even numbers, the number itself for its multiples. */
+  step: number;
+  kind: 'odd' | 'even' | 'multiple';
+}
+
+/**
  * One tape that moves in equal steps (design/living-maths/boards/mixed-speed-round2.md): ages given
  * only as a sum, so every one of `per` people moves by the same years; or a balance put right by
  * the same amount twice. The tape is drawn at the larger total; its first part is the smaller
@@ -311,4 +354,7 @@ export interface BarFacts {
   steps?: StepsFact;
   averageJoin?: AverageJoinFact;
   moreTotal?: MoreTotalFact;
+  line?: LineFact;
+  sets?: SetsFact;
+  consecutive?: ConsecutiveFact;
 }

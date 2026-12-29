@@ -18,6 +18,8 @@ import { numbersOf } from './arith';
 import { givensBefore, startFor, storyText, type Match, type Recipe } from './lesson';
 import { isOp, opsOf, type Op } from './ops';
 import { buildAverageJoin, buildMoreTotal, buildSteps } from './recipesMixed2';
+import { buildSumGap } from './recipesMixed';
+import { buildLine, buildSets } from './recipesMixed3';
 
 function keyedOne(keyed: string): number | null {
   const ns = numbersIn(keyed);
@@ -240,6 +242,127 @@ const moreTotal: Recipe = (beats, lines, id, keyed) => {
   return out;
 };
 
+// ── A queue or a staircase counted from both ends ───────────────────────────
+
+const LINE_FRONT = /\b([A-Z][a-z]+) is (\d+)(?:st|nd|rd|th) from the (front|beginning|start)\b/;
+const LINE_BACK = /\b([A-Z][a-z]+) is (\d+)(?:st|nd|rd|th) from the (end|back)\b/;
+const LINE_MID = /\b(\d+) people (?:are )?(?:stand|standing) between\b/;
+const LINE_BOTH = /\b([A-Z][a-z]+) (?:stands on the|is) (\d+)(?:st|nd|rd|th)( step)? from the (bottom|front)\b[^.]*?\b(\d+)(?:st|nd|rd|th) from the (top|back)\b/;
+
+const line: Recipe = (beats, lines, id, keyed) => {
+  const question = storyText(beats, 1);
+  const fr = LINE_FRONT.exec(question);
+  const bk = LINE_BACK.exec(question);
+  const mid = LINE_MID.exec(question);
+  if (fr && bk && mid && fr[1] !== bk[1] && /\b(?:how long is the whole queue|how many people are there in all)\b/i.test(question)) {
+    const V = keyedOne(keyed);
+    const [a, m, b] = [Number(fr[2]), Number(mid[1]), Number(bk[2])];
+    if (V === null || a + m + b !== V) return [];
+    const total = lines.find((l) => l.text === `${a} + ${m} + ${b} = ${V}`);
+    const first = lines.find((l) => total && (l.beat < total.beat || (l.beat === total.beat && l.op <= total.op)) && l.text.startsWith(`${a} + ${m}`));
+    if (!total || !first) return [];
+    const start = startFor(beats, lines, first);
+    const asked = beats.slice(0, start.beat).some((bt) => bt.ask?.kind === 'choose' && bt.ask.choices.includes(`${a} + ${m} + ${b}`));
+    const scene = buildLine({
+      id, givens: givensBefore(beats, start), kind: 'between', stairs: false, frontName: fr[1], backName: bk[1],
+      front: a, back: b, between: m, frontEnd: fr[3], backEnd: bk[3], ask: !asked,
+    });
+    return [{ scene, line: first, reached: total, value: R.q(V) }];
+  }
+  const ov = LINE_BOTH.exec(question);
+  if (!ov) return [];
+  const stairs = ov[3] !== undefined || /\bstair|\bsteps?\b/i.test(question);
+  if (stairs !== (ov[4] === 'bottom')) return [];
+  const [a, b] = [Number(ov[2]), Number(ov[5])];
+  const t = a + b - 1;
+  const total = lines.find((l) => l.text === `${a} + ${b} − 1 = ${t}`);
+  if (!total) return [];
+  const start = startFor(beats, lines, total);
+  const scene = buildLine({
+    id, givens: givensBefore(beats, start), kind: 'overlap', stairs, frontName: ov[1], backName: ov[1],
+    front: a, back: b, frontEnd: ov[4], backEnd: ov[6], ask: !askedJustBefore(beats, start),
+  });
+  // The whole line, then the lesson finds the middle itself.
+  return [{ scene, line: total, reached: total, value: R.q(t) }];
+};
+
+// ── Two groups that overlap ─────────────────────────────────────────────────
+
+const sets: Recipe = (beats, lines, id, keyed) => {
+  const V = keyedOne(keyed);
+  if (V === null) return [];
+  const question = storyText(beats, 1);
+  const tm = /\bclass (?:of|has) (\d+)\b/.exec(question);
+  const bm = /\b(\d+)(?: students)? (?:have been to|speak) both\b/.exec(question);
+  if (!tm || !bm) return [];
+  const groups = Array.from(question.matchAll(/\b(\d+)(?: students)? (have been to|speak) ([A-Z][a-z]+)\b/g));
+  const N = R.q(Number(tm[1]));
+  const both = R.q(Number(bm[1]));
+  const ops = opsOf(lines);
+  const verb = groups[0]?.[2];
+  if (!verb || groups.some((g) => g[2] !== verb)) return [];
+  const only = /\bonly ([A-Z][a-z]+)\b/.exec(question);
+  if (/\bneither\b/i.test(question) && groups.length === 2) {
+    const [A, B] = groups.map((g) => R.q(Number(g[1])));
+    const add = ops.find((o) => isOp(o, '+', A, B));
+    const less = ops.find((o) => add && o.i > add.i && isOp(o, '−', add.c, both));
+    const fin = ops.find((o) => less && o.i > less.i && isOp(o, '−', N, less.c, R.q(V)));
+    if (!add || !less || !fin) return [];
+    const start = startFor(beats, lines, add.line);
+    const askTurn = beats.slice(start.beat, fin.line.beat + 1).some((bt) => bt.ask?.kind === 'choose');
+    const scene = buildSets({
+      id, givens: givensBefore(beats, start), total: N, names: [groups[0][3], groups[1][3]], verb,
+      first: A, second: B, both, ask: 'neither', askTurn,
+    });
+    return [{ scene, line: add.line, reached: fin.line, value: R.q(V) }];
+  }
+  if (only && groups.length === 1 && only[1] !== groups[0][3] && /\bevery (?:one|student)\b/i.test(question)
+    && new RegExp(`\\b${groups[0][3]} or ${only[1]}\\b|\\b${only[1]} or ${groups[0][3]}\\b`).test(question)) {
+    const A = R.q(Number(groups[0][1]));
+    const fin = ops.find((o) => isOp(o, '−', N, A, R.q(V)));
+    if (!fin) return [];
+    const start = startFor(beats, lines, fin.line);
+    const scene = buildSets({
+      id, givens: givensBefore(beats, start), total: N, names: [groups[0][3], only[1]], verb,
+      first: A, both, ask: 'onlySecond', askTurn: !askedJustBefore(beats, start),
+    });
+    return [{ scene, line: fin.line, reached: fin.line, value: R.q(V) }];
+  }
+  return [];
+};
+
+// ── Two neighbours that add up to a total ───────────────────────────────────
+
+const neighbours: Recipe = (beats, lines, id, keyed) => {
+  const V = keyedOne(keyed);
+  if (V === null) return [];
+  const question = storyText(beats, 1);
+  const story = storyText(beats, 2);
+  const mult = /\bmultiples of (\d+)\b/.exec(question);
+  const oddEven = /\bconsecutive (odd|even) numbers\b/.exec(question);
+  const sumM = /\badd up to (\d+)\b/.exec(question);
+  const which = /\b(larger|smaller)\b/.exec(question);
+  if (!sumM || !which || !(mult || oddEven) || !/\b(?:consecutive|neighbou?rs?|next-door)\b/i.test(story)) return [];
+  const step = mult ? Number(mult[1]) : 2;
+  const S = R.q(Number(sumM[1]));
+  const g = R.q(step);
+  const ops = opsOf(lines);
+  const sub = ops.find((o) => isOp(o, '−', S, g));
+  const half = ops.find((o) => sub && o.i > sub.i && isOp(o, '÷', sub.c, R.q(2)));
+  if (!sub || !half) return [];
+  const big = ops.find((o) => o.i > half.i && isOp(o, '+', half.c, g, R.q(V)));
+  const ask: 'big' | 'small' | null = which[1] === 'larger' ? (big ? 'big' : null) : R.eq(half.c, R.q(V)) ? 'small' : null;
+  if (!ask) return [];
+  const start = startFor(beats, lines, sub.line);
+  const what = mult ? `multiples of ${step}` : `${oddEven?.[1]} numbers`;
+  const scene = buildSumGap({
+    id, givens: givensBefore(beats, start), names: ['Larger', 'Smaller'], total: S, gap: g, ask, kind: 'count',
+    opening: `Two neighbouring ${what} are ${step} apart: the larger is the smaller and ${step} more. Together they make ${R.toNumber(S)}.`,
+  });
+  if (scene) scene.facts = { ...scene.facts, consecutive: { step, kind: mult ? 'multiple' : (oddEven?.[1] as 'odd' | 'even') } };
+  return [{ scene, line: sub.line, reached: (big ?? half).line, value: R.q(V) }];
+};
+
 /** The second round's mixed recipes, tried in gr5_mixed only, after every other recipe. */
-export const MIXED_RECIPES: Recipe[] = [steps, averageJoin, moreTotal];
+export const MIXED_RECIPES: Recipe[] = [steps, averageJoin, moreTotal, line, sets, neighbours];
 
