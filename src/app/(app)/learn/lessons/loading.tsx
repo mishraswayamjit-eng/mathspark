@@ -1,25 +1,32 @@
-import PageHeader from '@/components/ui/PageHeader';
 import LoadingState from '@/components/ui/LoadingState';
-import Panes from '@/components/ui/Panes';
-import { WidePage } from '@/components/ui/PageColumn';
+import { LearnSubPage, SparkyIntro, TryNext } from '@/components/lesson/learnParts';
 
-// A generic placeholder in the Notebook look while this screen is being rebuilt:
-// the real header (ink bar on a phone, the title on the paper from `tab`), then
-// cards, with a list beside them from `tab`. The pulse stops under reduced motion.
+// While the route loads: the Concept lessons page as page.tsx draws it while its
+// progress arrives (the same LearnSubPage, Sparky's note and "Try next"), with
+// placeholder rows where the topics will be. Keep the two in step.
 export default function LessonsLoading() {
   return (
-    <WidePage className="pb-24 tab:pb-12">
-      <PageHeader title="Concept lessons" backHref="/learn" backLabel="Back" />
-      <div className="px-4 pt-4 tab:px-0 tab:pt-2 max-w-[1240px]">
-        <Panes
-          main={<LoadingState rows={3} shape="row" label="Getting your lessons ready" />}
-          side={
-            <div className="hidden tab:block" aria-hidden="true">
-              <LoadingState rows={3} />
-            </div>
-          }
+    <LearnSubPage
+      title="Concept lessons"
+      backHref="/learn"
+      backLabel="Back"
+      intro={
+        <SparkyIntro
+          title="Learn new concepts step by step!"
+          line="Each topic has 5 levels with lessons and quizzes."
         />
-      </div>
-    </WidePage>
+      }
+      side={
+        <TryNext
+          items={[
+            { href: '/learn/hands-on', icon: 'fractions', title: 'Hands-on lessons', sub: 'Colour and build the answer' },
+            { href: '/learn/concept-trainer', icon: 'lightbulb', title: 'Concept trainer', sub: 'Three thinking steps' },
+            { href: '/learn/examples', icon: 'play', title: 'Sparky explains', sub: 'Worked examples' },
+          ]}
+        />
+      }
+    >
+      <LoadingState rows={6} label="Getting your lessons ready" />
+    </LearnSubPage>
   );
 }
