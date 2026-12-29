@@ -3,11 +3,15 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Sparky from '@/components/Sparky';
 import Button from '@/components/ui/Button';
+import Card from '@/components/ui/Card';
+import Icon from '@/components/ui/Icon';
 import IconButton from '@/components/ui/IconButton';
+import Stage from '@/components/ui/Stage';
 import WorkingBoard from '@/components/teach/WorkingBoard';
 import { viewFor, type LivingBoardProps } from '@/components/living/boardViews';
 import { livingPlan, type LivingLessonData } from '@/lib/living/beats';
 import type { TeachBeat } from '@/lib/teach/types';
+import BoardBox from './player/BoardBox';
 import LessonAsk from './player/LessonAsk';
 import LessonControls from './player/LessonControls';
 import { useLessonPlayer } from './player/useLessonPlayer';
@@ -54,6 +58,18 @@ export interface TeachPlayerProps {
    * nothing is fetched. Children's screens leave this out.
    */
   initial?: { beats: TeachBeat[]; living?: LivingLessonData };
+  /**
+   * 'column' (default): one narrow column, for the practice sheet and other small
+   * places. 'stage': the lesson page's stage (src/components/ui/Stage.tsx): a big
+   * board with the step dots, the controls in an ActionBar under it, and Sparky,
+   * the narration and the steps in a side pane beside it from 1180px (below it on
+   * phones and upright tablets). Put it inside a <WidePage>.
+   */
+  layout?: 'column' | 'stage';
+  /** Stage only: shown at the top of the board card (the question). */
+  lead?: ReactNode;
+  /** Stage only: shown in the side pane under the narration (what to do next). */
+  aside?: ReactNode;
 }
 
 type Load =
@@ -65,7 +81,18 @@ type Load =
 
 const NO_BEATS: TeachBeat[] = [];
 
-export default function TeachPlayer({ questionId, onClose, onFinished, closeLabel, fallback, className, initial }: TeachPlayerProps) {
+export default function TeachPlayer({
+  questionId,
+  onClose,
+  onFinished,
+  closeLabel,
+  fallback,
+  className,
+  initial,
+  layout = 'column',
+  lead,
+  aside,
+}: TeachPlayerProps) {
   const [load, setLoad] = useState<Load>(initial ? { status: 'ready', beats: initial.beats, living: initial.living } : { status: 'loading' });
   const [attempt, setAttempt] = useState(0);
 
@@ -167,22 +194,38 @@ export default function TeachPlayer({ questionId, onClose, onFinished, closeLabe
     return () => window.removeEventListener('keydown', onKey);
   }, [playing, togglePause, back, forward]);
 
-  const closeButton = onClose ? (
-    <IconButton label="Close the lesson" onClick={onClose}>✕</IconButton>
+  // The steps list (stage, from 1180px) scrolls inside itself to keep the step being
+  // played in view; it never scrolls the page.
+  const stepsListRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const list = stepsListRef.current;
+    if (!list) return;
+    const now = list.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!now) return;
+    const top = now.offsetTop; // the list is `relative`, so this is measured from its top
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (top + now.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top + now.offsetHeight - list.clientHeight;
+  }, [view.index, view.stage]);
+
+  const stage = layout === 'stage';
+  const sparkyMood = view.stage === 'done' ? 'celebrating' : view.stage === 'asking' ? 'thinking' : 'happy';
+
+  const closeButton = onClose ? <IconButton label="Close the lesson" icon="close" onClick={onClose} /> : null;
+
+  const partLine = playing && view.stage !== 'ready' ? (
+    <p className="text-caption font-extrabold text-ink-muted">
+      Part {view.index + 1} of {player.total}
+    </p>
   ) : null;
 
   const header = (
     <div className="flex items-center gap-3">
       <div className="flex-shrink-0" aria-hidden="true">
-        <Sparky mood={view.stage === 'done' ? 'celebrating' : view.stage === 'asking' ? 'thinking' : 'happy'} size={44} />
+        <Sparky mood={sparkyMood} size={44} />
       </div>
       <div className="flex-1 min-w-0">
         <h2 className="font-display text-title text-ink leading-tight">Explain it to me</h2>
-        {playing && view.stage !== 'ready' && (
-          <p className="text-caption font-extrabold text-ink-muted">
-            Part {view.index + 1} of {player.total}
-          </p>
-        )}
+        {partLine}
       </div>
       {closeButton}
     </div>
@@ -190,63 +233,85 @@ export default function TeachPlayer({ questionId, onClose, onFinished, closeLabe
 
   const outer = `space-y-3 ${className ?? ''}`;
 
+  /** The stage's board card: the question, then whatever is in the board's place. */
+  const stageCard = (body: ReactNode, dots?: ReactNode) => (
+    <Card
+      pop
+      tape
+      pad="none"
+      className="px-2 py-3 tab:p-5 flex flex-col gap-3 tab:gap-4 min-[1180px]:min-h-[calc(100dvh-224px)]"
+    >
+      {lead ? <div className="min-w-0 px-1 tab:px-0">{lead}</div> : null}
+      <div className="flex-1 min-h-0 flex flex-col">{body}</div>
+      {dots ? <div className="px-1 tab:px-0">{dots}</div> : null}
+    </Card>
+  );
+
+  /** Before there is a lesson to play, and when there is none: the message, on the stage or in the column. */
+  const message = (body: ReactNode) => {
+    if (!stage) {
+      return (
+        <section className={outer} aria-label="Explain it to me">
+          {header}
+          {body}
+        </section>
+      );
+    }
+    return (
+      <section className={className} aria-label="Explain it to me">
+        <Stage stage={stageCard(body)} side={<div className="space-y-4">{header}{aside}</div>} />
+      </section>
+    );
+  };
+
   // ── Before there is a lesson to play ────────────────────────────────────────
 
   if (load.status === 'loading' || (playing && view.stage === 'ready')) {
-    return (
-      <section className={outer} aria-label="Explain it to me">
-        {header}
-        <div className="rounded-card border-2 border-line bg-soft px-4 py-8 text-center animate-pulse" role="status">
-          <p className="text-body font-bold text-ink">Getting the board ready…</p>
-        </div>
-      </section>
+    return message(
+      <div className="rounded-card border-2 border-line bg-soft px-4 py-8 text-center animate-pulse" role="status">
+        <p className="text-body font-bold text-ink">Getting the board ready…</p>
+      </div>,
     );
   }
 
   if (load.status === 'none') {
-    return (
-      <section className={outer} aria-label="Explain it to me">
-        {header}
-        {fallback ? (
-          <>
-            <p className="text-label font-semibold text-ink-muted leading-relaxed">
-              Sparky has not made a lesson for this one yet. Here are the steps instead.
-            </p>
-            {fallback}
-          </>
-        ) : (
-          <div className="rounded-control border-2 border-line bg-soft px-4 py-5 text-center">
-            <p className="text-body font-bold text-ink leading-relaxed">
-              <span aria-hidden="true">🌟</span> Sparky has not made a lesson for this one yet.
-            </p>
-          </div>
-        )}
-      </section>
+    return message(
+      fallback ? (
+        <>
+          <p className="text-label font-semibold text-ink-muted leading-relaxed">
+            Sparky has not made a lesson for this one yet. Here are the steps instead.
+          </p>
+          {fallback}
+        </>
+      ) : (
+        <div className="rounded-control border-2 border-line bg-soft px-4 py-5 text-center">
+          <p className="text-body font-bold text-ink leading-relaxed">
+            Sparky has not made a lesson for this one yet.
+          </p>
+        </div>
+      ),
     );
   }
 
   if (load.status === 'held' || load.status === 'trouble') {
-    return (
-      <section className={outer} aria-label="Explain it to me">
-        {header}
-        <div className="rounded-control border-2 border-line bg-soft px-4 py-5 text-center space-y-3">
-          <p className="text-body font-bold text-ink leading-relaxed">
-            {load.status === 'held'
-              ? 'This question is in a test you are still doing. The lesson opens once the test is finished.'
-              : 'The lesson did not open this time. Shall we try once more?'}
-          </p>
-          {load.status === 'trouble' && (
-            <Button full onClick={() => setAttempt(attempt + 1)}>
-              <span aria-hidden="true">↺</span> Try again
-            </Button>
-          )}
-          {onClose && (
-            <Button variant="secondary" full onClick={onClose}>
-              {closeLabel || 'Back to the question'}
-            </Button>
-          )}
-        </div>
-      </section>
+    return message(
+      <div className="rounded-control border-2 border-line bg-soft px-4 py-5 text-center space-y-3">
+        <p className="text-body font-bold text-ink leading-relaxed">
+          {load.status === 'held'
+            ? 'This question is in a test you are still doing. The lesson opens once the test is finished.'
+            : 'The lesson did not open this time. Shall we try once more?'}
+        </p>
+        {load.status === 'trouble' && (
+          <Button full icon="replay" onClick={() => setAttempt(attempt + 1)}>
+            Try again
+          </Button>
+        )}
+        {onClose && (
+          <Button variant="secondary" full onClick={onClose}>
+            {closeLabel || 'Back to the question'}
+          </Button>
+        )}
+      </div>,
     );
   }
 
@@ -256,111 +321,293 @@ export default function TeachPlayer({ questionId, onClose, onFinished, closeLabe
   const ask = beat.ask;
   const done = view.stage === 'done';
   const showAsk = !!ask && (view.stage === 'asking' || (view.stage === 'reply' && ask.kind === 'choose'));
+  const onScene = !!(plan && living && LivingView && plan.parts[Math.min(view.index, plan.parts.length - 1)] === 'scene');
+
+  // The board. A new key draws it afresh (say it again, back a step, watch again).
+  // A Living lesson's own intro and ending (story, figures, what is asked after
+  // the unknown) draw on the ordinary board; the scene draws on the Living board.
+  // Either way it sits in a BoardBox, which tells it how much room it has.
+  const board =
+    onScene && plan && living && LivingView ? (
+      <div className="flex-1 flex flex-col gap-2">
+        {living.story.length > 0 && (
+          <div className="rounded-control border-2 border-line bg-white px-4 py-2">
+            <p className="text-caption font-extrabold text-ink-muted">The story</p>
+            {living.story.map((line, i) => (
+              <p key={i} className="text-label font-bold text-ink leading-snug [overflow-wrap:anywhere]">{line}</p>
+            ))}
+          </div>
+        )}
+        <div className="flex-1 flex flex-col justify-center rounded-card border-2 border-line bg-canvas overflow-hidden">
+          <BoardBox board={living.scene.board ?? 'flow'} layout={stage ? 'stage' : 'column'} reserveBelow={STAGE_RESERVE_BELOW}>
+            {(size) => (
+              <LivingView
+                key={view.boardRun}
+                scene={living.scene}
+                cursor={plan.cursors[Math.min(view.index, plan.cursors.length - 1)]}
+                cursorKey={view.index}
+                animate={view.animate}
+                reducedMotion={reducedMotion}
+                miss={missOf(plan, view.index, view.stage === 'reply' ? view.picked : null)}
+                size={size}
+              />
+            )}
+          </BoardBox>
+        </div>
+      </div>
+    ) : (
+      <BoardBox board={null} layout={stage ? 'stage' : 'column'} reserveBelow={STAGE_RESERVE_BELOW} className={stage ? 'flex-1' : ''}>
+        {() => (
+          <WorkingBoard
+            key={view.boardRun}
+            ops={player.ops}
+            animateFrom={player.animateFrom}
+            beatMs={view.beatMs}
+            className={stage ? 'h-full tab:min-h-[16rem] min-[1180px]:max-h-[var(--board-h)]' : undefined}
+          />
+        )}
+      </BoardBox>
+    );
+
+  // Where we are in the lesson: one dot per part, done / now / still to come.
+  const dots = (
+    <div className="flex items-center gap-1.5" aria-hidden="true">
+      {beats.map((_, i) => (
+        <span
+          key={i}
+          className={`h-2 flex-1 rounded-full border-2 ${
+            i < view.index || done
+              ? 'bg-ink border-ink'
+              : i === view.index
+                ? stage ? 'h-3 bg-hl border-ink' : 'bg-action border-ink'
+                : 'bg-white border-line'
+          }`}
+        />
+      ))}
+    </div>
+  );
+
+  // What the teacher is saying. Read out by a screen reader only when the voice is off.
+  const caption = (
+    <p
+      key={`${view.index}-${view.stage === 'reply' ? 'r' : 's'}`}
+      className={`animate-fade-in font-bold text-ink leading-relaxed [overflow-wrap:anywhere] ${
+        stage ? 'text-body min-[1180px]:text-question' : 'text-body'
+      }`}
+    >
+      {view.caption}
+    </p>
+  );
+
+  const voiceNote = player.voiceLost ? (
+    <p className="text-label font-semibold text-ink-muted leading-snug">
+      The voice is having a rest, so read along with the words. Tap the speaker to try the voice again.
+    </p>
+  ) : null;
+
+  // The child's turn
+  const turn =
+    showAsk && ask ? (
+      <LessonAsk
+        ask={ask}
+        answered={view.stage === 'reply'}
+        picked={view.picked}
+        onChoose={player.choose}
+        onReady={player.moveOn}
+        onShowMe={player.moveOn}
+      />
+    ) : null;
+
+  // The end: the last beat stays up
+  const ending = done ? (
+    <div className={`flex flex-col gap-2 ${stage ? 'tab:flex-row min-[1180px]:flex-col' : 'sm:flex-row'}`}>
+      <Button variant="secondary" className="flex-1" icon="replay" onClick={player.restart}>
+        Watch again
+      </Button>
+      {onClose && (
+        <Button className="flex-1" iconEnd="arrow-right" onClick={onClose}>
+          {closeLabel || 'Back to the question'}
+        </Button>
+      )}
+    </div>
+  ) : null;
+
+  const controls = (
+    <LessonControls
+      layout={stage ? 'bar' : 'row'}
+      paused={view.paused}
+      canPause={view.stage === 'saying' || view.stage === 'reply'}
+      canGoBack={view.index > 0}
+      atEnd={done}
+      muted={player.muted}
+      slow={player.slow}
+      onTogglePause={togglePause}
+      onReplay={player.replay}
+      onBack={back}
+      onForward={forward}
+      onToggleSlow={player.toggleSlow}
+      onToggleMute={player.toggleMute}
+    />
+  );
+
+  if (!stage) {
+    return (
+      <section className={outer} aria-label="Explain it to me">
+        {header}
+        {dots}
+        {board}
+        <div
+          className="rounded-control border-2 border-line bg-soft px-4 py-3 min-h-[76px] flex items-center"
+          aria-live={player.muted ? 'polite' : 'off'}
+        >
+          {caption}
+        </div>
+        {voiceNote}
+        {turn}
+        {ending}
+        {controls}
+      </section>
+    );
+  }
+
+  // ── The stage ───────────────────────────────────────────────────────────────
+
+  // Earlier lines, dimmed above the one being said (from 1180px, where there is room).
+  const earlier: string[] = [];
+  for (let i = Math.max(0, view.index - EARLIER_LINES); i < view.index; i++) earlier.push(beats[i].say);
+  const steps = stepGroups(beats, plan);
+  const nowStep = steps.findIndex((s) => view.index >= s.first && view.index <= s.last);
+
+  const narration = (
+    <div className="flex items-end gap-3">
+      <div className="shrink-0 hidden min-[1180px]:block" aria-hidden="true">
+        <Sparky mood={sparkyMood} size={64} idle={!reducedMotion && view.stage === 'saying' && !view.paused} />
+      </div>
+      <div className={`flex-1 min-w-0 rounded-card rounded-bl-note border-2 border-ink bg-card px-4 py-3 ${done ? '' : 'shadow-hard'}`}>
+        {earlier.length > 0 ? (
+          <div className="hidden min-[1180px]:block mb-2 space-y-1" aria-hidden="true">
+            {earlier.map((line, i) => (
+              <p key={view.index - earlier.length + i} className="text-label font-semibold text-ink-muted leading-snug line-clamp-2 [overflow-wrap:anywhere]">
+                {line}
+              </p>
+            ))}
+          </div>
+        ) : null}
+        <div className="min-h-[52px] flex items-center" aria-live={player.muted ? 'polite' : 'off'}>
+          {caption}
+        </div>
+      </div>
+    </div>
+  );
+
+  // At the child's turn the steps make way for the choices, and at the end for what
+  // comes next (the screen's `aside`), so the controls stay on screen at 1180x820.
+  const stepsCard =
+    steps.length > 1 && !done && !showAsk ? (
+      <Card as="section" aria-label="All the steps" className="hidden min-[1180px]:block">
+        <h3 className="font-display text-title text-ink mb-2">The whole story</h3>
+        <ol ref={stepsListRef} className="relative space-y-1.5 max-h-[28dvh] overflow-y-auto">
+          {steps.map((s, i) => {
+            const isDone = done || i < nowStep;
+            const isNow = !done && i === nowStep;
+            return (
+              <li
+                key={s.first}
+                aria-current={isNow ? 'step' : undefined}
+                className={`flex items-start gap-3 rounded-control border-2 px-2 py-2 ${
+                  isNow ? 'bg-action-soft border-ink' : 'border-transparent'
+                }`}
+              >
+                <span
+                  className={`mt-0.5 w-8 h-8 shrink-0 rounded-full border-2 grid place-items-center text-label font-extrabold ${
+                    isNow
+                      ? 'bg-action border-ink text-white'
+                      : isDone
+                        ? 'bg-card border-ink text-success'
+                        : 'bg-card border-dashed border-line text-ink-muted'
+                  }`}
+                >
+                  {isDone ? <Icon name="check" size={18} /> : i + 1}
+                </span>
+                <span
+                  className={`min-w-0 text-label leading-snug line-clamp-2 [overflow-wrap:anywhere] ${
+                    isNow ? 'font-extrabold text-ink' : isDone ? 'font-bold text-ink' : 'font-semibold text-ink-muted'
+                  }`}
+                >
+                  {s.label}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </Card>
+    ) : null;
 
   return (
-    <section className={outer} aria-label="Explain it to me">
-      {header}
-
-      {/* Where we are in the lesson */}
-      <div className="flex items-center gap-1.5" aria-hidden="true">
-        {beats.map((_, i) => (
-          <span
-            key={i}
-            className={`h-2 flex-1 rounded-full border-2 ${
-              i < view.index || done ? 'bg-ink border-ink' : i === view.index ? 'bg-action border-ink' : 'bg-white border-line'
-            }`}
-          />
-        ))}
-      </div>
-
-      {/* The board. A new key draws it afresh (say it again, back a step, watch again).
-          A Living lesson's own intro and ending (story, figures, what is asked after
-          the unknown) draw on the ordinary board; the scene draws on the Living board. */}
-      {plan && living && LivingView && plan.parts[Math.min(view.index, plan.parts.length - 1)] === 'scene' ? (
-        <div className="space-y-2">
-          {living.story.length > 0 && (
-            <div className="rounded-control border-2 border-line bg-white px-4 py-2">
-              <p className="text-caption font-extrabold text-ink-muted">The story</p>
-              {living.story.map((line, i) => (
-                <p key={i} className="text-label font-bold text-ink leading-snug [overflow-wrap:anywhere]">{line}</p>
-              ))}
+    <section className={`[&_[data-stage=footer]]:order-last tab:[&_[data-stage=footer]]:order-none ${className ?? ''}`} aria-label="Explain it to me">
+      <Stage
+        stage={stageCard(
+          board,
+          <div className="flex items-center gap-3">
+            <div className="flex-1 min-w-0">{dots}</div>
+            <div className="shrink-0">{partLine}</div>
+          </div>,
+        )}
+        footer={controls}
+        side={
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="shrink-0 min-[1180px]:hidden" aria-hidden="true">
+                <Sparky mood={sparkyMood} size={44} />
+              </div>
+              <h2 className="flex-1 min-w-0 font-display text-title text-ink leading-tight">Explain it to me</h2>
+              {closeButton}
             </div>
-          )}
-          <div className="rounded-card border-2 border-line bg-canvas overflow-hidden">
-            <LivingView
-              key={view.boardRun}
-              scene={living.scene}
-              cursor={plan.cursors[Math.min(view.index, plan.cursors.length - 1)]}
-              cursorKey={view.index}
-              animate={view.animate}
-              reducedMotion={reducedMotion}
-              miss={missOf(plan, view.index, view.stage === 'reply' ? view.picked : null)}
-              size="compact"
-            />
+            {narration}
+            {voiceNote}
+            {turn}
+            {ending}
+            {aside}
+            {stepsCard}
           </div>
-        </div>
-      ) : (
-        <WorkingBoard key={view.boardRun} ops={player.ops} animateFrom={player.animateFrom} beatMs={view.beatMs} />
-      )}
-
-      {/* What the teacher is saying. Read out by a screen reader only when the voice is off. */}
-      <div
-        className="rounded-control border-2 border-line bg-soft px-4 py-3 min-h-[76px] flex items-center"
-        aria-live={player.muted ? 'polite' : 'off'}
-      >
-        <p key={`${view.index}-${view.stage === 'reply' ? 'r' : 's'}`} className="animate-fade-in text-body font-bold text-ink leading-relaxed [overflow-wrap:anywhere]">
-          {view.caption}
-        </p>
-      </div>
-
-      {player.voiceLost && (
-        <p className="text-label font-semibold text-ink-muted leading-snug">
-          The voice is having a rest, so read along with the words. Tap the speaker to try the voice again.
-        </p>
-      )}
-
-      {/* The child's turn */}
-      {showAsk && ask && (
-        <LessonAsk
-          ask={ask}
-          answered={view.stage === 'reply'}
-          picked={view.picked}
-          onChoose={player.choose}
-          onReady={player.moveOn}
-          onShowMe={player.moveOn}
-        />
-      )}
-
-      {/* The end: the last beat stays up */}
-      {done && (
-        <div className="flex flex-col sm:flex-row gap-2">
-          <Button variant="secondary" className="flex-1" onClick={player.restart}>
-            <span aria-hidden="true">↺</span> Watch again
-          </Button>
-          {onClose && (
-            <Button className="flex-1" onClick={onClose}>
-              {closeLabel || 'Back to the question'} <span aria-hidden="true">→</span>
-            </Button>
-          )}
-        </div>
-      )}
-
-      <LessonControls
-        paused={view.paused}
-        canPause={view.stage === 'saying' || view.stage === 'reply'}
-        canGoBack={view.index > 0}
-        atEnd={done}
-        muted={player.muted}
-        slow={player.slow}
-        onTogglePause={togglePause}
-        onReplay={player.replay}
-        onBack={back}
-        onSkipToEnd={player.skipToEnd}
-        onToggleSlow={player.toggleSlow}
-        onToggleMute={player.toggleMute}
+        }
       />
     </section>
   );
+}
+
+/** On the stage from 1180px: what stays visible under the board (dots, the card's padding, the controls). */
+const STAGE_RESERVE_BELOW = 176;
+
+/** How many earlier lines of the narration stay up, dimmed, above the one being said. */
+const EARLIER_LINES = 2;
+
+interface StepGroup {
+  /** The first and last beat of the step. */
+  first: number;
+  last: number;
+  /** What the step is about: the first thing the teacher says in it. */
+  label: string;
+}
+
+/**
+ * The lesson in steps, for the steps list: a Living lesson's intro is one step,
+ * each line of its scene one step, its ending one step; an ordinary lesson's
+ * beats are a step each.
+ */
+function stepGroups(beats: TeachBeat[], plan: ReturnType<typeof livingPlan> | null): StepGroup[] {
+  const out: StepGroup[] = [];
+  let key = '';
+  for (let i = 0; i < beats.length; i++) {
+    const k = plan ? (plan.parts[i] === 'scene' ? 'scene:' + plan.cursors[i].line : plan.parts[i]) : String(i);
+    if (out.length > 0 && k === key) {
+      out[out.length - 1].last = i;
+    } else {
+      out.push({ first: i, last: i, label: beats[i].say });
+      key = k;
+    }
+  }
+  return out;
 }
 
 /**

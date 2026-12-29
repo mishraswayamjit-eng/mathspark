@@ -1,8 +1,16 @@
 'use client';
 
+import IconButton from '@/components/ui/IconButton';
+import ActionBar from '@/components/ui/ActionBar';
+
 /**
- * The lesson's controls. Every button is at least 48px in both directions.
- * Keyboard (handled by the player): Space pauses, the arrow keys step.
+ * The lesson's controls: say this step again, back a step, pause or carry on, on a
+ * step, slower speed, voice on or off. Each is a 48px IconButton with a drawn icon
+ * and a spoken name. Keyboard (handled by the player): Space pauses, the arrow keys step.
+ *
+ *   layout 'row'  a plain row (the practice sheet and other narrow players)
+ *   layout 'bar'  the lesson stage: an ActionBar, fixed to the bottom on a phone,
+ *                 inline under the board from `tab`
  */
 
 interface LessonControlsProps {
@@ -16,56 +24,60 @@ interface LessonControlsProps {
   onTogglePause: () => void;
   onReplay: () => void;
   onBack: () => void;
-  onSkipToEnd: () => void;
+  /** On one step (at the last step: to the end). */
+  onForward: () => void;
   onToggleSlow: () => void;
   onToggleMute: () => void;
+  layout?: 'row' | 'bar';
 }
 
-const ROUND = 'w-12 h-12 flex-shrink-0 rounded-tile border-2 border-line bg-white text-ink text-title font-bold flex items-center justify-center hover:border-ink disabled:opacity-40 disabled:pointer-events-none';
-
 export default function LessonControls(props: LessonControlsProps) {
-  const { paused, canPause, canGoBack, atEnd, muted, slow } = props;
+  const { paused, canPause, canGoBack, atEnd, muted, slow, layout = 'row' } = props;
+  // Tight enough that all six fit on one row in a 320px screen or a narrow side pane.
+  const group = `flex items-center ${layout === 'bar' ? 'gap-0 min-[360px]:gap-2 tab:gap-3' : 'gap-1'}`;
+
+  const buttons = (
+    <>
+      <IconButton label="Say this step again" icon="replay" onClick={props.onReplay} />
+      <span className={group}>
+        <IconButton label="Back one step" icon="prev-step" raised onClick={props.onBack} disabled={!canGoBack} />
+        <IconButton
+          label={paused ? 'Carry on' : 'Pause'}
+          icon={paused ? 'play' : 'pause'}
+          raised
+          onClick={props.onTogglePause}
+          disabled={!canPause}
+        />
+        <IconButton label="Next step" icon="next-step" raised onClick={props.onForward} disabled={atEnd} />
+      </span>
+      <span className={group}>
+        <IconButton
+          label={slow ? 'Slower speed is on. Go back to normal speed' : 'Go a bit slower'}
+          icon="speed-dial"
+          pressed={slow}
+          onClick={props.onToggleSlow}
+        />
+        <IconButton
+          label={muted ? 'Turn the voice on' : 'Turn the voice off'}
+          icon={muted ? 'sound-off' : 'sound-on'}
+          pressed={muted}
+          onClick={props.onToggleMute}
+        />
+      </span>
+    </>
+  );
+
+  if (layout === 'bar') {
+    return (
+      <ActionBar aria-label="Lesson controls">
+        <div className="flex w-full items-center justify-between tab:justify-center tab:gap-6">{buttons}</div>
+      </ActionBar>
+    );
+  }
+
   return (
-    <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Lesson controls">
-      <button type="button" onClick={props.onBack} disabled={!canGoBack} aria-label="Back one step" className={ROUND}>
-        <span aria-hidden="true">⏮</span>
-      </button>
-      <button
-        type="button"
-        onClick={props.onTogglePause}
-        disabled={!canPause}
-        aria-label={paused ? 'Carry on' : 'Pause'}
-        className={`${ROUND} ${paused ? 'bg-action text-white border-ink' : ''}`}
-      >
-        <span aria-hidden="true">{paused ? '▶' : '⏸'}</span>
-      </button>
-      <button type="button" onClick={props.onReplay} aria-label="Say this step again" className={ROUND}>
-        <span aria-hidden="true">↺</span>
-      </button>
-      <button type="button" onClick={props.onSkipToEnd} disabled={atEnd} aria-label="Skip to the end" className={ROUND}>
-        <span aria-hidden="true">⏭</span>
-      </button>
-      <span className="flex-1" />
-      <button
-        type="button"
-        onClick={props.onToggleSlow}
-        aria-pressed={slow}
-        aria-label={slow ? 'Slower speed is on. Go back to normal speed' : 'Go a bit slower'}
-        className={`min-h-[48px] px-3 flex-shrink-0 rounded-tile border-2 text-label font-extrabold flex items-center gap-1 ${
-          slow ? 'bg-soft border-ink text-ink' : 'bg-card border-line text-ink hover:border-ink'
-        }`}
-      >
-        <span aria-hidden="true">🐢</span> {slow ? 'Slower' : 'Normal'}
-      </button>
-      <button
-        type="button"
-        onClick={props.onToggleMute}
-        aria-pressed={muted}
-        aria-label={muted ? 'Turn the voice on' : 'Turn the voice off'}
-        className={ROUND}
-      >
-        <span aria-hidden="true">{muted ? '🔇' : '🔊'}</span>
-      </button>
+    <div className="flex flex-wrap items-center justify-between gap-2" role="group" aria-label="Lesson controls">
+      {buttons}
     </div>
   );
 }

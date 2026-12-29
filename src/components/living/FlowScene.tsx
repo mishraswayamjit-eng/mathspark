@@ -5,6 +5,7 @@ import FlowBoard, { frameMs, type Lopsided } from './FlowBoard';
 import { useTutorVoice } from '@/hooks/useTutorVoice';
 import { toSpeech } from '@/lib/speech/mathToSpeech';
 import { GAP_MS, praiseLine, sayMs } from '@/components/teach/player/timing';
+import BoardBox from '@/components/teach/player/BoardBox';
 import { allCursors, splitSides, type FlowScene as Scene } from '@/lib/living/flow';
 
 /**
@@ -13,6 +14,8 @@ import { allCursors, splitSides, type FlowScene as Scene } from '@/lib/living/fl
  * a tap. A choice that changes only one side shows what it would do (a note on
  * that side, and the equals sign turning into ≠), then a gentle line, then the
  * scene carries on. Nothing here is graded or saved.
+ *
+ * The board sits in a BoardBox; the sizing contract is at the top of ./LivingScene.tsx.
  */
 
 type Phase = 'ready' | 'playing' | 'asking' | 'reply' | 'paused' | 'done';
@@ -147,14 +150,18 @@ export default function FlowScene({ scene, reducedMotion }: { scene: Scene; redu
   return (
     <div className="flex flex-col gap-4">
       <div className="ui-card overflow-hidden bg-canvas p-0">
-        <FlowBoard
-          scene={scene}
-          cursor={cursors[view.index]}
-          cursorKey={view.key}
-          animate={view.animate}
-          reducedMotion={reducedMotion}
-          lopsided={lopsided}
-        />
+        <BoardBox board="flow" layout="column">
+          {() => (
+            <FlowBoard
+              scene={scene}
+              cursor={cursors[view.index]}
+              cursorKey={view.key}
+              animate={view.animate}
+              reducedMotion={reducedMotion}
+              lopsided={lopsided}
+            />
+          )}
+        </BoardBox>
       </div>
 
       <p className="min-h-[3.5rem] rounded-2xl bg-soft px-4 py-3 text-ink text-base leading-snug" aria-live="polite">
