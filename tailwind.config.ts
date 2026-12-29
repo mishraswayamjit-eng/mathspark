@@ -46,6 +46,11 @@ const config: Config = {
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    // The two files that hand out whole class names for screens to use
+    // (topicFamilyClasses, masteryBand). Without them Tailwind never sees
+    // `bg-topic-parts` and friends and does not generate them.
+    './src/data/topicColors.ts',
+    './src/lib/masteryBand.ts',
   ],
   theme: {
     extend: {
