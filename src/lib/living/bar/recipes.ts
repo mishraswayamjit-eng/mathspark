@@ -14,7 +14,7 @@ import type { Q } from '../build/rational';
 import type { TapeTone } from '../tape/layout';
 import { num, withUnit } from './arith';
 import { MIN_PART_PX } from '../tape/layout';
-import { BAR_W, barLayout, breakMarkX, fitsPart, labelWidth } from './board';
+import { BAR_W, FIRST_TYPE, barLayout, breakMarkXIn, fitsPartIn, labelWidthIn, typeOf, type BarType } from './board';
 import { barProblems } from './checks';
 import type { BarAsk, BarCard, BarDef, BarFrame, BarPart, BarScene, BarUnit, BarWrite, BraceDef } from './types';
 
@@ -27,7 +27,7 @@ export const MAX_DRAWN = 12;
 
 // ── Small helpers ────────────────────────────────────────────────────────────
 
-function hash(s: string): number {
+export function hash(s: string): number {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
   return h;
@@ -58,18 +58,18 @@ const READABLE_PX = 24;
  * mark, so each year part is wide enough for its value, but never shorter than the years
  * together. Undefined: drawn at its size.
  */
-function principalDrawn(principalUnits: Q, years: number, yearText: string, principalText: string): Q | undefined {
-  const want = Math.max(READABLE_PX, labelWidth(yearText));
+function principalDrawn(principalUnits: Q, years: number, yearText: string, principalText: string, t: BarType = FIRST_TYPE): Q | undefined {
+  const want = Math.max(READABLE_PX, labelWidthIn(yearText, t));
   if (BAR_W / R.toNumber(R.add(principalUnits, R.q(years))) >= want) return undefined;
   const d = Math.max(years, Math.floor(BAR_W / want) - years);
   if (d >= R.toNumber(principalUnits)) return undefined;
   // The principal keeps its value and a break mark beside it.
   const w = Math.round((d * BAR_W) / (d + years));
-  return fitsPart(principalText, w) && breakMarkX(w, principalText) !== null ? R.q(d) : undefined;
+  return fitsPartIn(principalText, w, t) && breakMarkXIn(w, principalText, t) !== null ? R.q(d) : undefined;
 }
 
 /** A child's turn: the right choice first in `choices`, placed by the question id so it moves about. */
-function turn(qid: string, prompt: string, choices: string[], ifNot: string, lopsided?: Record<number, { brace: string; perUnit: Q }>): BarAsk {
+export function turn(qid: string, prompt: string, choices: string[], ifNot: string, lopsided?: Record<number, { brace: string; perUnit: Q }>): BarAsk {
   const shift = hash(qid + prompt) % choices.length;
   const order = choices.map((_, i) => (i + shift) % choices.length);
   const placed = order.map((i) => choices[i]);
@@ -83,26 +83,26 @@ function turn(qid: string, prompt: string, choices: string[], ifNot: string, lop
 }
 
 /** A lopsided entry only when the broken value can be written. */
-function lop(brace: string, perUnit: Q | null): { brace: string; perUnit: Q } | undefined {
+export function lop(brace: string, perUnit: Q | null): { brace: string; perUnit: Q } | undefined {
   return perUnit && num(perUnit) !== null ? { brace, perUnit } : undefined;
 }
 
-function card(label: string, units: Q, perUnit: Q, unit: BarUnit, from?: string[]): BarCard | null {
+export function card(label: string, units: Q, perUnit: Q, unit: BarUnit, from?: string[]): BarCard | null {
   const value = R.mul(units, perUnit);
   const v = withUnit(value, unit);
   if (v === null) return null;
   return { label, units, value, text: label + ' = ' + v, from };
 }
 
-function braceWrite(id: string, value: Q, unit: BarUnit, from?: string[]): BarWrite | null {
+export function braceWrite(id: string, value: Q, unit: BarUnit, from?: string[]): BarWrite | null {
   const t = withUnit(value, unit);
   return t === null ? null : { at: 'brace:' + id, value, text: t, from };
 }
 
-const unknown = (id: string): BarWrite => ({ at: 'brace:' + id, text: '?' });
+export const unknown = (id: string): BarWrite => ({ at: 'brace:' + id, text: '?' });
 
 /** How a value is said: "15 rupees", "10750 grams", "13". */
-function said(v: Q, unit: BarUnit): string {
+export function said(v: Q, unit: BarUnit): string {
   const n = num(v) ?? '';
   if (unit.prefix === '₹') return n + ' rupees';
   if (unit.suffix === ' g') return n + ' grams';
@@ -110,8 +110,9 @@ function said(v: Q, unit: BarUnit): string {
 }
 
 /** Labels for these parts with their values, from the card; null when any would not fit. */
-function fill(skeleton: BarScene, ids: string[]): BarWrite[] | null {
+export function fill(skeleton: BarScene, ids: string[]): BarWrite[] | null {
   const layout = barLayout(skeleton);
+  const tier = typeOf(skeleton);
   const writes: BarWrite[] = [];
   for (const id of ids) {
     const p = skeleton.bars.flatMap((b) => b.parts).find((x) => x.id === id);
@@ -119,19 +120,23 @@ function fill(skeleton: BarScene, ids: string[]): BarWrite[] | null {
     if (!p || !g || p.gap !== undefined) continue;
     const v = R.mul(p.units, skeleton.perUnit);
     const t = num(v);
-    if (t === null || !fitsPart(t, g.w)) return null;
+    if (t === null || !fitsPartIn(t, g.w, tier)) return null;
     writes.push({ at: 'part:' + id, value: v, text: t, from: ['card'] });
   }
   return writes.length > 0 ? writes : null;
 }
 
-interface Base {
+export interface Base {
   id: string;
   givens: number[];
+  /** Large type on a phone (the money and mixed recipes): every number a child reads at least 20px. */
+  large?: boolean;
 }
 
 function scene(b: Base, title: string, unit: BarUnit, perUnit: Q, bars: BarDef[], braces: BraceDef[], answer: { brace: string; value: Q }): BarScene {
-  return { board: 'bar', id: b.id, title, unit, perUnit, bars, braces, givens: b.givens, answer, lines: [] };
+  const sc: BarScene = { board: 'bar', id: b.id, title, unit, perUnit, bars, braces, givens: b.givens, answer, lines: [] };
+  if (b.large) sc.large = true;
+  return sc;
 }
 
 // ── Ratio share: T in the ratio a : b ────────────────────────────────────────
@@ -556,7 +561,7 @@ export function buildInterest(p: InterestParams): BarScene | null {
   const pUnits = R.div(R.q(100), R.q(rate));
   // A year too thin to see even at true size is refused, as before: drawing short is for reading, not for reach.
   if (amountQ && BAR_W / R.toNumber(R.add(pUnits, R.q(years))) < MIN_PART_PX) return null;
-  const pDrawn = principalDrawn(pUnits, years, y, P);
+  const pDrawn = principalDrawn(pUnits, years, y, P, p.large ? typeOf({ large: true } as BarScene) : FIRST_TYPE);
   const parts: BarPart[] = amountQ ? [{ id: 'p', units: pUnits, ...(pDrawn ? { drawn: pDrawn } : {}) }, ...yearsParts] : yearsParts;
   const bars: BarDef[] = [{ id: 'I', name: amountQ ? 'Amount' : 'Interest', parts }];
   const braces: BraceDef[] = [{ id: 'int', bar: 'I', parts: yearsParts.map((x) => x.id), place: 'below' }];
