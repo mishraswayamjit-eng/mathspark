@@ -190,6 +190,31 @@ export const LIVING_GROUPS: LivingGroup[] = [
       { questionId: 'PH3_EXT_G5_WS_B3_026_03_b', node: 'gr5_sequences', title: 'Add them in pairs', label: 'The first 20 natural numbers' },
     ],
   },
+  {
+    board: 'ratio',
+    name: 'Ratio tables: one, then many',
+    emoji: '🧾',
+    blurb: 'Find one first, then as many as you need',
+    lessons: [
+      { questionId: 'EXT_G5_FP_2017_031', node: 'gr5_variation', title: 'A dozen pencils', label: '12 pencils cost ₹18', paper: 'IPM 2017' },
+      { questionId: 'EXT_G5_FP_2016_034', node: 'gr5_variation', title: 'Buckets of water', label: '12 buckets hold 108 litres', paper: 'IPM 2016' },
+      { questionId: 'EXT_G5_FP_2017_008', node: 'gr5_variation', title: 'More men, fewer hours', label: '72 men take 40 hours', paper: 'IPM 2017' },
+      { questionId: 'EXT_G5_FP_2019_009', node: 'gr5_variation', title: 'Rice for a week', label: '5 people eat 1 kg a day', paper: 'IPM 2019' },
+      { questionId: 'BOOST_EXT_G5_WS_B2_006_05', node: 'gr5_percentage', title: 'The total cost', label: '6 pencils at ₹3 each' },
+    ],
+  },
+  {
+    board: 'ladder',
+    name: 'Changing units',
+    emoji: '📏',
+    blurb: 'Climb the ladder of units, one step at a time',
+    lessons: [
+      { questionId: 'VAR2_EXT_G5_WS_B3_006_04', node: 'gr5_measurement', title: 'Centimetres into metres', label: '1400 cm = ? m' },
+      { questionId: 'VAR2_EXT_G5_WS_B6_006_04_p2b', node: 'gr5_measurement', title: 'Glasses from a bucket', label: '20 litres, glasses of 250 ml' },
+      { questionId: 'VAR2_EXT_G5_WS_B2_026_02', node: 'gr5_measurement', title: 'Some water left over', label: '20 litres, glasses of 300 ml' },
+      { questionId: 'G5A_MEASUREMENT_005', node: 'gr5_measurement', title: 'A bottle of juice', label: '1 kg 350 g' },
+    ],
+  },
 ];
 
 /** A lesson and the group it belongs to, by question id. Null when it is not on the home. */

@@ -36,8 +36,8 @@ const FLOORS: Record<string, number> = {
   gr5_fractions: 220,
   gr5_decimals: 50,
   gr5_sequences: 81,
-  gr5_variation: 61,
-  gr5_percentage: 150,
+  gr5_variation: 93,
+  gr5_percentage: 211,
   gr5_profitloss: 57,
   gr5_interest: 73,
   gr5_speed: 50,
@@ -45,7 +45,7 @@ const FLOORS: Record<string, number> = {
   gr5_triangles: 9,
   gr5_area: 110,
   gr5_counting: 0,
-  gr5_measurement: 31,
+  gr5_measurement: 64,
   gr5_mixed: 0,
 };
 
