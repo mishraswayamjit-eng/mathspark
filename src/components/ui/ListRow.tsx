@@ -1,21 +1,39 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import Glyph, { isIconName, type GlyphValue } from './Glyph';
+import Icon from './Icon';
+import TopicSticker from './TopicSticker';
+import { topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicColors';
 
-// The one tappable row: tile, title, one line of help, something at the end.
-// Used for topics, lessons, "ways to learn", settings links. A row is at least
-// 64px tall. No hooks, so server and client components can both render it.
+// The one tappable row (Notebook look, home.html "Today's plan"): a picture at
+// the start, a title, one line of help, something at the end. Used for topics,
+// lessons, "ways to learn", settings links. At least 64px tall. No hooks, so
+// server and client components can both render it.
 //
-//   <ListRow href="/topic/gr5_fractions" emoji="🍕" title="Fractions" sub="3 of 8 done" />
-//   <ListRow href="…" emoji="✨" title="…" sub="…" status={{ label: 'Watched', tone: 'success' }} />
-//   <ListRow onClick={open} emoji="🔊" title="Sound" end={<Toggle />} />      (client pages only)
+//   <ListRow href="/topic/gr5_fractions" topic="gr5_fractions" title="Fractions" sub="3 of 8 done" />
+//   <ListRow href="…" icon="play" title="Watch it move" sub="…" status={{ label: 'New', tone: 'action' }} />
+//   <ListRow href="…" icon="lock" title="Not open yet" disabled />
+//   <ListRow onClick={open} icon="sound-on" title="Sound" end={<Toggle />} />      (client pages only)
+//   <ListRow href="…" emoji="🍕" title="…" />      legacy: still works until Phase 3 ends; use `icon`
+//
+// Picture: `topic` draws the topic's sticker (its icon on the family colour);
+// otherwise `icon` (a drawn icon name or an element) or `emoji` sits in a tile.
+// `pop` is the one emphasised row on a screen (ink outline, hard shadow, and an
+// indigo "go" square instead of the chevron).
 
-export type RowTone = 'neutral' | 'success' | 'strong' | 'hint' | 'retry' | 'action';
+export type RowTone = 'neutral' | 'success' | 'strong' | 'hint' | 'retry' | 'action' | 'topic';
 
 export interface ListRowProps {
   title: ReactNode;
   sub?: ReactNode;
-  /** Picture for the tile at the start (an emoji). Leave out for a plain row. */
+  /** Legacy picture for the tile (an emoji). Use `icon` or `topic` in new code. */
   emoji?: string;
+  /** Picture for the tile: a drawn icon name (`"lock"`) or an element. Wins over `emoji`. */
+  icon?: GlyphValue;
+  /** A topic id: the row starts with that topic's sticker, and its progress is in the topic colour. */
+  topic?: string;
+  /** The family, when there is no topic id (with `icon` for the sticker). */
+  family?: TopicFamily;
   /** Tile background: a soft colour class such as `bg-success-soft`. */
   tileClass?: string;
   href?: string;
@@ -37,12 +55,23 @@ const TONE: Record<RowTone, string> = {
   strong: 'bg-strong-soft text-strong border-strong',
   hint: 'bg-hint text-hint-ink border-hint-ink',
   retry: 'bg-retry-soft text-retry border-retry',
-  action: 'bg-card text-action border-action',
+  action: 'bg-action-soft text-action border-action',
+  // The family colours of the nearest .t-<family> (a topic Card or row); ink outside one.
+  topic:
+    'bg-[color:var(--t-wash,var(--color-soft))] text-[color:var(--t-deep,var(--color-ink))] border-[color:var(--t-deep,var(--color-line))]',
 };
 
-export function StatusPill({ label, tone = 'neutral' }: { label: string; tone?: RowTone }) {
+/**
+ * A small label in a pill: "Watched", "New", "Mastered". 13px, weight 800,
+ * sentence case. Tones keep their meaning (success = done right, hint = help,
+ * retry = not quite); `topic` takes the family colour it sits in.
+ */
+export function StatusPill({ label, tone = 'neutral', icon }: { label: string; tone?: RowTone; icon?: GlyphValue }) {
   return (
-    <span className={`shrink-0 inline-flex items-center rounded-full border-2 px-2.5 py-0.5 text-caption ${TONE[tone]}`}>
+    <span
+      className={`shrink-0 inline-flex items-center gap-1 rounded-full border-2 px-2.5 py-0.5 text-caption font-extrabold whitespace-nowrap [--icon-fill:transparent] ${TONE[tone]}`}
+    >
+      {icon ? <Glyph value={icon} size={16} /> : null}
       {label}
     </span>
   );
@@ -52,6 +81,9 @@ export default function ListRow({
   title,
   sub,
   emoji,
+  icon,
+  topic,
+  family,
   tileClass = 'bg-soft',
   href,
   onClick,
@@ -62,10 +94,12 @@ export default function ListRow({
   disabled = false,
 }: ListRowProps) {
   const tappable = !disabled && (href !== undefined || onClick !== undefined);
+  const fam: TopicFamily | null = family ?? (topic !== undefined ? topicFamily(topic) : null);
   const frame = [
     'w-full text-left flex items-center gap-3 bg-card rounded-card border-2 px-4 py-3 min-h-[64px]',
-    pop ? 'border-ink shadow-hard-sm' : 'border-line',
-    tappable ? 'hover:border-ink transition-[border-color,transform] active:scale-[0.98]' : '',
+    fam ? topicFamilyClasses(fam).scope : '',
+    pop ? 'border-ink shadow-hard' : 'border-line',
+    tappable ? 'hover:border-ink transition-[border-color,transform] duration-150 active:scale-[0.98]' : '',
     disabled ? 'opacity-60' : '',
   ]
     .filter(Boolean)
@@ -73,32 +107,54 @@ export default function ListRow({
 
   const pct = typeof progress === 'number' ? Math.max(0, Math.min(100, Math.round(progress))) : null;
 
+  let lead: ReactNode = null;
+  if (fam) {
+    lead = (
+      <TopicSticker
+        topic={topic}
+        family={fam}
+        icon={isIconName(icon) ? icon : undefined}
+        size="sm"
+        tilt={pop ? 'right' : 'left'}
+        quiet={!pop}
+        className="mr-1"
+      />
+    );
+  } else if (icon || emoji) {
+    lead = (
+      <span
+        className={`w-12 h-12 rounded-tile border-2 border-line flex items-center justify-center shrink-0 text-ink ${tileClass}`}
+        aria-hidden="true"
+      >
+        <Glyph value={icon || emoji} size={28} />
+      </span>
+    );
+  }
+
   const inner = (
     <>
-      {emoji ? (
-        <span
-          className={`w-12 h-12 rounded-tile border-2 border-line flex items-center justify-center text-2xl shrink-0 ${tileClass}`}
-          aria-hidden="true"
-        >
-          {emoji}
-        </span>
-      ) : null}
+      {lead}
       <span className="flex-1 min-w-0">
         <span className="block font-display text-title text-ink">{title}</span>
         {sub ? <span className="block text-label text-ink-muted">{sub}</span> : null}
         {pct !== null ? (
-          <span className="ui-meter block h-2.5 mt-1.5" role="img" aria-label={`${pct}% done`}>
-            <span className="block h-full bg-success" style={{ width: `${pct}%` }} />
+          <span className="ui-meter block h-3 mt-1.5" role="img" aria-label={`${pct}% done`}>
+            <span
+              className="block h-full bg-[repeating-linear-gradient(135deg,var(--t-deep,var(--color-action))_0_3px,var(--t,var(--color-action-dark))_3px_6px)]"
+              style={{ width: `${pct}%` }}
+            />
           </span>
         ) : null}
       </span>
       {status ? <StatusPill label={status.label} tone={status.tone} /> : null}
       {end !== undefined ? (
         end
+      ) : tappable && pop ? (
+        <span className="shrink-0 w-11 h-11 rounded-tile bg-action text-white border-2 border-ink grid place-items-center [--icon-fill:transparent]">
+          <Icon name="arrow-right" size={22} />
+        </span>
       ) : tappable ? (
-        <svg className="shrink-0 text-ink-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <Icon name="chevron-right" size={22} className="text-ink-muted [--icon-fill:transparent]" />
       ) : null}
     </>
   );
