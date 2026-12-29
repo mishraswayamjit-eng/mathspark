@@ -85,7 +85,11 @@ export default function AuthScreen({
           <PageHeader title={title} backHref={backHref} backLabel={backLabel} />
           <div className="px-4 pt-6 pb-16 tab:pt-4">
             {child ? (
-              <div className="grid gap-5 tab:grid-cols-[150px_minmax(0,520px)] tab:justify-center tab:gap-x-8 lap:grid-cols-[170px_minmax(0,520px)_minmax(0,300px)] lap:items-start">
+              <div
+                className={`grid gap-5 tab:grid-cols-[150px_minmax(0,520px)] tab:justify-center tab:gap-x-8 ${
+                  below ? 'lap:grid-cols-[170px_minmax(0,520px)_minmax(0,300px)] lap:items-start' : ''
+                }`}
+              >
                 <div className="hidden tab:flex justify-end pt-24" aria-hidden="true">
                   <Sparky mood={sparky} size={140} idle />
                 </div>
@@ -93,7 +97,11 @@ export default function AuthScreen({
                 {below ? <div className="min-w-0 space-y-4 tab:col-start-2 lap:col-start-3 lap:pt-4">{below}</div> : null}
               </div>
             ) : (
-              <div className="grid gap-5 mx-auto w-full max-w-[520px] lap:max-w-none lap:grid-cols-[minmax(0,520px)_minmax(0,320px)] lap:justify-center lap:gap-x-8 lap:items-start">
+              <div
+                className={`grid gap-5 mx-auto w-full max-w-[520px] ${
+                  below ? 'lap:max-w-none lap:grid-cols-[minmax(0,520px)_minmax(0,320px)] lap:justify-center lap:gap-x-8 lap:items-start' : ''
+                }`}
+              >
                 <div className="min-w-0">{card}</div>
                 {below ? <div className="min-w-0 space-y-4">{below}</div> : null}
               </div>
