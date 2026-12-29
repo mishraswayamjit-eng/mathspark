@@ -4,7 +4,10 @@ import { useEffect } from 'react';
 import { logError } from '@/lib/logger';
 import { useErrorRetry } from '@/components/shell/useErrorRetry';
 import EmptyState from '@/components/ui/EmptyState';
+import ParentFrame from './_parts/ParentFrame';
 
+// The parent area's error screen: calm, for a grown-up (a drawn icon, no
+// Sparky), in the parent frame. One way forward: try again.
 export default function PageError({
   error,
   reset,
@@ -15,14 +18,15 @@ export default function PageError({
   useEffect(() => logError('[parent] error boundary', error), [error]);
   const retry = useErrorRetry(reset);
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-paper p-8">
-      <EmptyState
-        bare
-        mood="thinking"
-        title="The parent dashboard hit a bump"
-        line="Nothing is lost. Please try again."
-        action={{ label: 'Try again', onClick: retry }}
-      />
-    </div>
+    <ParentFrame header={{ title: 'Parent dashboard' }} width="narrow">
+      <div className="pt-2 tab:pt-6">
+        <EmptyState
+          icon="parent"
+          title="The parent dashboard hit a bump"
+          line="Nothing is lost. Please try again."
+          action={{ label: 'Try again', onClick: retry }}
+        />
+      </div>
+    </ParentFrame>
   );
 }

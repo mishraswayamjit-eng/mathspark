@@ -4,34 +4,13 @@ import { useEffect, useState } from 'react';
 import { logError } from '@/lib/logger';
 import { useSession, signOut } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import PageHeader from '@/components/ui/PageHeader';
-import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import SectionTitle from '@/components/ui/SectionTitle';
 import EmptyState from '@/components/ui/EmptyState';
-import LoadingState from '@/components/ui/LoadingState';
-import ListRow, { StatusPill } from '@/components/ui/ListRow';
-import { PinField, FormMessage } from '../../auth/_parts/Field';
 import { TOO_MANY_TRIES } from '../../auth/_parts/messages';
-import { isUnlimitedPlan } from '@/lib/usageLimits';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
-
-interface Child {
-  id:                      string;
-  name:                    string;
-  grade:                   number;
-  /** Whether a login PIN has been set (the PIN itself never reaches the browser). */
-  hasPin?:                 boolean;
-  subscriptionId:          string | null;
-  dailyUsageMinutes:       number;
-  lastActiveDate:          string | null;
-  aiChatMessagesUsedToday: number;
-  subscription:            { name: string; tier: number; dailyLimitMinutes: number; aiChatDailyLimit: number } | null;
-}
-
-function PlanBadge({ sub }: { sub: Child['subscription'] }) {
-  return <StatusPill label={sub ? sub.name : 'No plan'} />;
-}
+import ParentFrame from '../_parts/ParentFrame';
+import { ChildCard, ChildGrid, DashboardLayout, DashboardSide, DashboardSkeleton, type Child } from './parts';
 
 /** A plain message for a request that did not go through; the server's own text stays in the log. */
 function plainMessage(status: number, fallback: string): string {
@@ -40,10 +19,6 @@ function plainMessage(status: number, fallback: string): string {
 
 const REMOVE_MESSAGE = "We couldn't remove this child just now. Please try again.";
 const PIN_MESSAGE = "We couldn't save the PIN just now. Please try again.";
-
-/** A quiet text button that is still a 48px touch target. */
-const quietButtonClass =
-  'inline-flex items-center justify-center min-h-[48px] px-2 text-label font-extrabold text-ink-muted underline underline-offset-4 hover:text-ink disabled:opacity-50';
 
 export default function ParentDashboard() {
   const { data: session, status } = useSession();
@@ -74,14 +49,7 @@ export default function ParentDashboard() {
   }, [status]);
 
   if (status === 'loading' || loading) {
-    return (
-      <div className="min-h-screen bg-paper pb-16">
-        <PageHeader title="Parent dashboard" />
-        <div className="max-w-lg mx-auto px-4 pt-4">
-          <LoadingState rows={2} shape="card" label="Getting your children's details" />
-        </div>
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   async function removeChild(childId: string) {
@@ -180,197 +148,56 @@ export default function ParentDashboard() {
   const firstName = session?.user?.name?.split(' ')[0];
 
   return (
-    <div className="min-h-screen bg-paper pb-16 animate-fade-in">
-      <PageHeader
-        title={firstName ? `Hi, ${firstName}` : 'Hi'}
-        subtitle="Parent dashboard"
-        right={<Button variant="secondary" onClick={signOutEverywhere}>Sign out</Button>}
-      />
-
-      <div className="max-w-lg mx-auto px-4 pt-4 space-y-3">
-        <SectionTitle link={{ label: 'Add child', href: '/parent/add-child' }}>Your children</SectionTitle>
-
-        {children.length === 0 ? (
-          <EmptyState
-            title="No children yet"
-            line="Add your child to get started"
-            action={{ label: 'Add a child', href: '/parent/add-child' }}
-          />
-        ) : (
+    <ParentFrame
+      header={{
+        title: firstName ? `Hi, ${firstName}` : 'Hi',
+        subtitle: 'Parent dashboard',
+        right: <Button variant="secondary" onClick={signOutEverywhere}>Sign out</Button>,
+      }}
+    >
+      <DashboardLayout
+        main={
           <div className="space-y-3">
-            {children.map((child) => {
-              const limit      = child.subscription?.dailyLimitMinutes ?? 60;
-              const unlimited  = !MONETIZATION_ENABLED || isUnlimitedPlan(limit);
-              const usedPct    = unlimited ? 100 : Math.min(100, Math.round((child.dailyUsageMinutes / limit) * 100));
-              const lastActive = child.lastActiveDate
-                ? new Date(child.lastActiveDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
-                : 'Never';
-              const usageLabel = unlimited ? 'Unlimited' : `${child.dailyUsageMinutes} / ${limit} min`;
+            <SectionTitle link={{ label: 'Add child', href: '/parent/add-child' }}>Your children</SectionTitle>
 
-              return (
-                <Card key={child.id} as="section" aria-label={child.name}>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center flex-wrap gap-2">
-                        <h3 className="font-display text-title text-ink">{child.name}</h3>
-                        {MONETIZATION_ENABLED && <PlanBadge sub={child.subscription} />}
-                      </div>
-                      <p className="text-caption text-ink-muted">Grade {child.grade} · Last active: {lastActive}</p>
-                    </div>
-                    <Button
-                      onClick={() => loginAsChild(child.id, child.name, child.grade)}
-                      disabled={busyId === child.id}
-                      aria-label={`Practise as ${child.name}`}
-                    >
-                      Practise <span aria-hidden="true">→</span>
-                    </Button>
-                  </div>
-
-                  {/* Daily usage bar */}
-                  <div className="mt-3">
-                    <div className="flex justify-between gap-3 text-caption text-ink-muted mb-1">
-                      <span>Today&apos;s usage</span>
-                      {unlimited
-                        ? <span className="text-success font-extrabold">Unlimited</span>
-                        : <span>{usageLabel}</span>
-                      }
-                    </div>
-                    <div className="ui-meter h-2.5" role="img" aria-label={`Today's usage: ${usageLabel}`}>
-                      <div
-                        className={`h-full transition-[width] ${unlimited ? 'bg-action' : usedPct >= 100 ? 'bg-retry' : usedPct >= 75 ? 'bg-star' : 'bg-action'}`}
-                        style={{ width: unlimited ? '100%' : `${usedPct}%` }}
-                      />
-                    </div>
-                  </div>
-
-                  {MONETIZATION_ENABLED && (
-                    <p className="text-caption text-ink-muted mt-2">
-                      AI chats today: {child.aiChatMessagesUsedToday} / {child.subscription?.aiChatDailyLimit ?? 5}
-                    </p>
-                  )}
-
-                  {loginError === child.id && (
-                    <div className="mt-3">
-                      <FormMessage>
-                        {`We couldn't open ${child.name}'s practice just now. Please try again.`}
-                      </FormMessage>
-                    </div>
-                  )}
-
-                  {/* Login PIN: set one for a child added here, or replace a forgotten one */}
-                  <div className="mt-3 border-t-2 border-line pt-3">
-                    {pinEditId === child.id ? (
-                      <div className="space-y-3">
-                        <PinField
-                          id={`pin-${child.id}`}
-                          label={`New 4-digit PIN for ${child.name}`}
-                          autoComplete="off"
-                          value={pinValue}
-                          onChange={(pin) => { setPinValue(pin); setPinMsg(null); }}
-                        />
-                        <div className="flex items-center gap-3">
-                          <Button
-                            full
-                            onClick={() => saveChildPin(child.id)}
-                            disabled={pinValue.length !== 4}
-                            loading={pinBusy}
-                          >
-                            Save PIN
-                          </Button>
-                          <Button
-                            variant="secondary"
-                            onClick={() => { setPinEditId(null); setPinValue(''); setPinMsg(null); }}
-                            disabled={pinBusy}
-                          >
-                            Cancel
-                          </Button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex items-center justify-between gap-3">
-                        <p className="text-label text-ink-muted">
-                          {child.hasPin
-                            ? 'Login PIN is set.'
-                            : `No login PIN yet. ${child.name} needs one to log in on their own.`}
-                        </p>
-                        <Button
-                          variant="secondary"
-                          className="shrink-0 whitespace-nowrap"
-                          onClick={() => { setPinEditId(child.id); setPinValue(''); setPinMsg(null); }}
-                        >
-                          {child.hasPin ? 'Change PIN' : 'Set PIN'}
-                        </Button>
-                      </div>
-                    )}
-                    {pinMsg && pinMsg.childId === child.id && (
-                      pinMsg.ok ? (
-                        <p className="text-label font-bold text-success mt-2" role="status">{pinMsg.text}</p>
-                      ) : (
-                        <div className="mt-2"><FormMessage>{pinMsg.text}</FormMessage></div>
-                      )
-                    )}
-                  </div>
-
-                  {MONETIZATION_ENABLED && !child.subscriptionId && (
-                    <div className="mt-3 border-t-2 border-line pt-3">
-                      <Button variant="reward" full href="/pricing">
-                        <span aria-hidden="true">⚡</span> Subscribe to unlock full access
-                      </Button>
-                    </div>
-                  )}
-
-                  <div className="mt-3 border-t-2 border-line pt-2 flex flex-col items-end gap-2">
-                    {confirmId === child.id ? (
-                      <div className="flex items-center flex-wrap justify-end gap-3">
-                        <span className="text-label text-ink">Remove {child.name}?</span>
-                        <Button
-                          variant="retry"
-                          onClick={() => removeChild(child.id)}
-                          loading={busyId === child.id}
-                          aria-label={`Confirm remove ${child.name}`}
-                        >
-                          Yes, remove
-                        </Button>
-                        <Button
-                          variant="secondary"
-                          onClick={() => { setConfirmId(null); setRemoveError(null); }}
-                          disabled={busyId === child.id}
-                        >
-                          Cancel
-                        </Button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => { setConfirmId(child.id); setRemoveError(null); }}
-                        aria-label={`Remove ${child.name}`}
-                        className={quietButtonClass}
-                      >
-                        Remove
-                      </button>
-                    )}
-                    {confirmId === child.id && removeError && (
-                      <div className="w-full"><FormMessage>{removeError}</FormMessage></div>
-                    )}
-                  </div>
-                </Card>
-              );
-            })}
+            {children.length === 0 ? (
+              <EmptyState
+                icon="child"
+                title="No children yet"
+                line="Add your child to get started"
+                action={{ label: 'Add a child', href: '/parent/add-child' }}
+              />
+            ) : (
+              <ChildGrid>
+                {children.map((child) => (
+                  <ChildCard
+                    key={child.id}
+                    child={child}
+                    monetized={MONETIZATION_ENABLED}
+                    busy={busyId === child.id}
+                    confirming={confirmId === child.id}
+                    removeError={confirmId === child.id ? removeError : null}
+                    pinEditing={pinEditId === child.id}
+                    pinValue={pinValue}
+                    pinBusy={pinBusy}
+                    pinMsg={pinMsg && pinMsg.childId === child.id ? pinMsg : null}
+                    loginFailed={loginError === child.id}
+                    onPractise={() => loginAsChild(child.id, child.name, child.grade)}
+                    onOpenPin={() => { setPinEditId(child.id); setPinValue(''); setPinMsg(null); }}
+                    onPinChange={(pin) => { setPinValue(pin); setPinMsg(null); }}
+                    onSavePin={() => saveChildPin(child.id)}
+                    onCancelPin={() => { setPinEditId(null); setPinValue(''); setPinMsg(null); }}
+                    onAskRemove={() => { setConfirmId(child.id); setRemoveError(null); }}
+                    onConfirmRemove={() => removeChild(child.id)}
+                    onCancelRemove={() => { setConfirmId(null); setRemoveError(null); }}
+                  />
+                ))}
+              </ChildGrid>
+            )}
           </div>
-        )}
-
-        {/* Quick links */}
-        {MONETIZATION_ENABLED && (
-          <div className="pt-3">
-            <ListRow
-              href="/pricing"
-              emoji="💳"
-              title="View plans and pricing"
-              sub="Starter ₹500/mo · Advanced ₹1,500/mo · Unlimited ₹5,000/mo"
-            />
-          </div>
-        )}
-      </div>
-    </div>
+        }
+        side={<DashboardSide monetized={MONETIZATION_ENABLED} showAdd={children.length > 0} />}
+      />
+    </ParentFrame>
   );
 }

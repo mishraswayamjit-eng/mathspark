@@ -5,11 +5,12 @@ import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
 import { logError } from '@/lib/logger';
-import PageHeader from '@/components/ui/PageHeader';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import Field, { FormMessage, inputClass } from '../../auth/_parts/Field';
 import { TOO_MANY_TRIES, TRY_AGAIN } from '../../auth/_parts/messages';
+import ParentFrame from '../_parts/ParentFrame';
+import IconDisc from '../_parts/IconDisc';
 
 /** A plain message for each way adding a child can be turned down; the server's own text stays in the log. */
 function addChildMessage(status: number): string {
@@ -65,14 +66,16 @@ export default function AddChildPage() {
   }
 
   return (
-    <div className="min-h-screen bg-paper animate-fade-in">
-      <PageHeader title="Add a child" onBack={goBack} backLabel="Back to the parent dashboard" />
-      <div className="max-w-lg mx-auto px-4 py-6 space-y-4">
+    <ParentFrame
+      header={{ title: 'Add a child', onBack: goBack, backLabel: 'Back to the parent dashboard' }}
+      width="narrow"
+    >
+      <div className="space-y-4 pt-2 tab:pt-4">
         <Card pop pad="lg">
-          <div className="text-center mb-5">
-            <div className="text-display mb-2" aria-hidden="true">👦</div>
-            <h2 className="font-display text-heading text-ink">Add a child</h2>
-            <p className="text-label text-ink-muted mt-1">Create your child&apos;s learning profile</p>
+          <div className="text-center mb-6">
+            <IconDisc name="child" size="lg" className="mx-auto mb-3" />
+            <h2 className="font-display text-heading tab:text-display text-ink">Add a child</h2>
+            <p className="text-body text-ink-muted mt-1.5">Create your child&apos;s learning profile</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -105,12 +108,12 @@ export default function AddChildPage() {
           </form>
         </Card>
 
-        <p className="text-caption text-ink-muted text-center">
+        <p className="text-label text-ink-muted text-center">
           {MONETIZATION_ENABLED
             ? 'After adding your child, subscribe to unlock full access.'
             : 'After adding your child, set a login PIN for them on your dashboard.'}
         </p>
       </div>
-    </div>
+    </ParentFrame>
   );
 }
