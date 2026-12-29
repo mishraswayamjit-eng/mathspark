@@ -69,9 +69,10 @@ export default function AddToHomeScreen() {
 
   // A sticky note above the phone tabs (centred on the content beside the rail
   // or sidebar on wider screens): the app mark (Sparky on his ink tile, as on
-  // the home screen icon), one line, Install, and a close button.
+  // the home screen icon), one line, Install, and a close button. `data-sticky-bar`
+  // lifts the floating Sparky button above it (see SparkyWidget).
   return (
-    <div className="fixed bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_16px)] left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-50 w-[calc(100%_-_var(--shell-left,0px)_-_2rem)] max-w-[560px]">
+    <div data-sticky-bar="" className="fixed bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_16px)] left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-50 w-[calc(100%_-_var(--shell-left,0px)_-_2rem)] max-w-[560px]">
       <Note as="aside" aria-label="Install MathSpark" className="shadow-hard-sm">
         <div className="flex items-center gap-3">
           <span className="w-12 h-12 shrink-0 rounded-tile bg-ink border-2 border-ink grid place-items-center [--sparky-line:white]" aria-hidden="true">

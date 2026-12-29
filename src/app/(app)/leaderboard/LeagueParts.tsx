@@ -354,12 +354,13 @@ export function FreeGate({ rank }: { rank: number }) {
 // ── Sticky my-rank bar ────────────────────────────────────────────────────────
 // Fixed above the phone tabs (--shell-bottom), beside the rail or sidebar
 // (--shell-left), and inset by the same padding as the content, so on a tablet
-// or laptop it sits under the list, inside the content area.
+// or laptop it sits under the list, inside the content area. `data-sticky-bar`
+// lifts the floating Sparky button above it (see SparkyWidget).
 
 export function StickyMyRankBar({ member, visible }: { member: LeagueMember | null; visible: boolean }) {
   if (!member || !visible) return null;
   return (
-    <div className="fixed z-30 left-[var(--shell-left,0px)] right-0 bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_8px)] px-4 tab:pl-[72px] tab:pr-11 lap:pl-[108px] lap:pr-[60px] pointer-events-none">
+    <div data-sticky-bar="" className="fixed z-30 left-[var(--shell-left,0px)] right-0 bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_8px)] px-4 tab:pl-[72px] tab:pr-11 lap:pl-[108px] lap:pr-[60px] pointer-events-none">
       <div className="w-full tab:max-w-[520px] lap:max-w-[640px] pointer-events-auto">
         <div className="flex items-center gap-3 bg-card rounded-card shadow-hard border-2 border-ink px-4 py-2.5">
           <Avatar name={member.displayName} color={member.avatarColor} size={32} />

@@ -547,7 +547,7 @@ export default function DailyChallengePage() {
           />
         }
         footer={answered ? (
-          <ActionBar aria-label="Question actions" className="pr-16 tab:pr-0">
+          <ActionBar aria-label="Question actions">
             <Button
               variant={isCorrect ? 'good' : 'primary'}
               iconEnd="arrow-right"

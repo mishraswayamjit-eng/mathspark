@@ -17,6 +17,11 @@ import { useStudent } from '@/components/shell/StudentProvider';
 // same panel through requestOpenSparky(), the channel pages already use.
 // Fixed positions read the shell's CSS variables (see AppShell): --shell-left
 // (rail or sidebar width) and --shell-bottom (height of the phone tabs, or 0).
+//
+// A bar fixed to the bottom of the screen (ActionBar on a phone, the leaderboard's
+// "my rank" bar) carries `data-sticky-bar`. While one is on the page the button
+// lifts above it (112px: the tallest, the install note with its 48px buttons, plus
+// a gap), so it never covers the bar's buttons or text.
 
 /** What shows for the moment between the tap and the panel's code arriving. */
 function PanelLoading() {
@@ -104,8 +109,7 @@ export default function SparkyWidget() {
           onTouchStart={preloadSparkyPanel}
           onFocus={preloadSparkyPanel}
           aria-label="Ask Sparky"
-          className="fixed right-4 z-[55] bg-card border-2 border-ink rounded-full p-1.5 shadow-hard-sm active:scale-95 transition-transform tab:hidden"
-          style={{ bottom: 'calc(max(var(--shell-bottom, 0px), env(safe-area-inset-bottom, 0px)) + 12px)' }}
+          className="fixed right-4 z-[55] bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_12px)] [[data-look]:has([data-sticky-bar])_&]:bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_112px)] bg-card border-2 border-ink rounded-full p-1.5 shadow-hard-sm active:scale-95 transition-transform tab:hidden"
         >
           <Sparky mood="happy" size={44} />
           <span className="absolute -top-1 -right-1 w-5 h-5 bg-action rounded-full border-2 border-card flex items-center justify-center">
