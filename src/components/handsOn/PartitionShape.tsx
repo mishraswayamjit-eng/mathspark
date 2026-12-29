@@ -32,13 +32,18 @@ interface PartitionShapeProps {
   /** Longest side of the drawing in pixels. */
   size?: number;
   label: string;
+  /**
+   * Fill the width of its box instead of drawing at `size` pixels (the lesson
+   * stage sets the box's width per layout, so the figure scales with the stage).
+   */
+  fluid?: boolean;
 }
 
 /**
  * A shape cut into pieces. Each piece is a button when the figure is
  * interactive, so it works with touch, mouse and keyboard.
  */
-export default function PartitionShape({ figure, shaded, tone = 'action', onToggle, size = 240, label }: PartitionShapeProps) {
+export default function PartitionShape({ figure, shaded, tone = 'action', onToggle, size = 240, label, fluid = false }: PartitionShapeProps) {
   const unit = size / Math.max(figure.w, figure.h);
   const pad = 3;
   const width = figure.w * unit + pad * 2;
@@ -48,9 +53,9 @@ export default function PartitionShape({ figure, shaded, tone = 'action', onTogg
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      width={width}
-      height={height}
-      className="max-w-full h-auto select-none hands-on-shape"
+      width={fluid ? undefined : width}
+      height={fluid ? undefined : height}
+      className={`${fluid ? 'w-full' : 'max-w-full'} h-auto select-none hands-on-shape`}
       role="group"
       aria-label={label}
     >
@@ -61,6 +66,8 @@ export default function PartitionShape({ figure, shaded, tone = 'action', onTogg
         const common = {
           points: pts(piece),
           strokeWidth: 2.5,
+          // Fluid figures keep a 2.5px outline whatever size they are drawn at.
+          vectorEffect: fluid ? ('non-scaling-stroke' as const) : undefined,
           strokeLinejoin: 'round' as const,
           style: { transition: 'fill 0.15s ease-out' },
         };
