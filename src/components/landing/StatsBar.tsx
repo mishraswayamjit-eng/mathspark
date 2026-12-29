@@ -42,10 +42,10 @@ function StatCard({ prefix = '', target, suffix = '', label, color, inView }: {
   const count = useCountUp(target, inView);
   return (
     <div className="text-center py-5 px-2 overflow-hidden">
-      <div className={`text-heading sm:text-display font-extrabold ${color} tabular-nums leading-none truncate`}>
+      <div className={`font-display text-heading tab:text-display lap:text-stage ${color} tabular-nums leading-none truncate`}>
         {prefix}{target === 0 ? '0' : count.toLocaleString('en-IN')}{suffix}
       </div>
-      <div className="text-ink-muted text-caption sm:text-label mt-1.5 leading-tight">{label}</div>
+      <div className="text-ink-muted text-caption tab:text-label mt-1.5 leading-tight">{label}</div>
     </div>
   );
 }
@@ -53,15 +53,15 @@ function StatCard({ prefix = '', target, suffix = '', label, color, inView }: {
 export default function StatsBar() {
   const [ref, inView] = useInView(0.25);
   return (
-    <section className="py-10 px-4 sm:px-6">
-      <div className="max-w-4xl mx-auto">
-        <div ref={ref} className="grid grid-cols-2 sm:grid-cols-4 divide-x-2 divide-line bg-card border-2 border-line rounded-card">
+    <section className="py-8 px-4 tab:px-8">
+      <div className="max-w-[960px] mx-auto">
+        <div ref={ref} className="grid grid-cols-2 tab:grid-cols-4 bg-card border-2 border-ink rounded-card shadow-hard [&>*]:border-line [&>*:nth-child(odd)]:border-r-2 [&>*:nth-child(-n+2)]:border-b-2 tab:[&>*]:border-b-0 tab:[&>*]:border-r-2 tab:[&>*:last-child]:border-r-0">
           <StatCard target={100000} suffix="+" label="Richly Researched Questions" color="text-ink" inView={inView} />
           <StatCard target={4}      suffix=" Yrs" label="of Real IPM Papers"       color="text-ink"  inView={inView} />
           <StatCard target={0}                    label="Hallucinated Answers"      color="text-ink"  inView={inView} />
           <StatCard target={2}      suffix="×"    label="Faster Learning (cited)"   color="text-ink" inView={inView} />
         </div>
-        <p className="text-center text-ink-muted text-caption mt-2 italic">
+        <p className="text-center text-ink-muted text-caption mt-3 italic">
           Muralidharan, Singh &amp; Ganimian — American Economic Review, 2019
         </p>
       </div>
