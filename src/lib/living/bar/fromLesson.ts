@@ -31,6 +31,7 @@ import {
 } from './lesson';
 import { barProblems } from './checks';
 import { MORE_RECIPES } from './fromLessonMore';
+import { MIXED_RECIPES } from './fromLessonMixed';
 import { buildBags, buildInterest, buildPercent, buildProportion, buildRatio, buildUnitCost, COUNT, RUPEES } from './recipes';
 import type { BarScene, BarUnit } from './types';
 
@@ -258,6 +259,8 @@ const RECIPES: Recipe[] = [interest, bags, proportion, unitCost, percent, ratio]
  * every scene served before stays exactly as it was.
  */
 function recipesFor(node: string | undefined): Recipe[] {
+  // The second round of mixed stories (fromLessonMixed.ts) is tried in gr5_mixed only, after the rest.
+  if (node === 'gr5_mixed') return [...MORE_RECIPES, ...MIXED_RECIPES];
   return node !== undefined && !FIRST_NODES.has(node) ? MORE_RECIPES : [...RECIPES, ...MORE_RECIPES];
 }
 

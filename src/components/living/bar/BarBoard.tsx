@@ -35,7 +35,7 @@ import * as R from '@/lib/living/build/rational';
 import { cursorsOf } from '@/lib/living/scene';
 import { withUnit } from '@/lib/living/bar/arith';
 import {
-  BAR_H, BOARD_W, BRACE_H, LEDGER_ROW, NAME_W, barBoardAt, barLayout, braceLabelX, braceLabelXIn, breakMarkX, breakMarkXIn,
+  BAR_H, BOARD_W, BRACE_H, LEDGER_ROW, NAME_W, barBoardAt, namePxOf, barLayout, braceLabelX, braceLabelXIn, breakMarkX, breakMarkXIn,
   drawnUnits, fitsPartIn, gapLabel, gapLabelIn, labelWidth, labelWidthIn, ledgerLines, tagSpots, typeOf,
   type BarBoardState, type BarGeom, type BarLayout, type BarType, type BraceGeom,
 } from '@/lib/living/bar/board';
@@ -456,6 +456,7 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
                 pxPerUnit={T ? (g?.pxPerUnit ?? layout.pxPerUnit) : layout.pxPerUnit}
                 nameWidth={NAME_W}
                 labelPx={T?.label}
+                namePx={T ? namePxOf(bar.name) : undefined}
               />
               <BreakMarks scene={scene} barId={bar.id} geom={g} cut={state.cut.has(bar.id)} t={T} />
             </div>
@@ -651,6 +652,7 @@ function StageBoard({ st, scene, state, ledger, lop, refs }: StageBoardProps) {
                   nameWidth={NAME_W}
                   line={line}
                   labelPx={T?.label}
+                  namePx={T ? namePxOf(bar.name) : undefined}
                 />
                 <BreakMarks scene={scene} barId={bar.id} geom={g} cut={state.cut.has(bar.id)} t={T} />
               </div>

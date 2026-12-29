@@ -283,8 +283,9 @@ describe('refusals', () => {
     expect(buildPercentBack({ ...base, unit: COUNT, base: 'the whole', piece: 5, knownPct: 15, known: R.q(42) })).toBeNull();
     // A known per cent that is the whole.
     expect(buildPercentCard({ ...base, unit: COUNT, base: 'x', knownPct: 100, known: R.q(5), wantPct: 50 })).toBeNull();
-    // A name too long for a phone, an age before birth, an untidy part.
-    expect(buildAgeShift({ ...base, names: ['Siddharth', 'Kavya'], nows: [R.q(24), R.q(9)], shift: R.q(4), ask: 'sum' })).toBeNull();
+    // A name too long for a phone even at the long-name size ("Siddharth" fits since 30 Dec 2026), an
+    // age before birth, an untidy part.
+    expect(buildAgeShift({ ...base, names: ['Chandrasekhar', 'Kavya'], nows: [R.q(24), R.q(9)], shift: R.q(4), ask: 'sum' })).toBeNull();
     expect(buildAgeShift({ ...base, names: ['Dev', 'Tara'], nows: [R.q(5), R.q(3)], shift: R.q(-8), ask: 'gap' })).toBeNull();
     expect(buildAgeRatio({ ...base, names: ['A', 'B'], ratio: [3, 4], known: 1, age: R.q(30) })).toBeNull();
     // A sum and gap that do not halve.
