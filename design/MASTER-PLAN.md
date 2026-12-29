@@ -8,12 +8,17 @@ plans: `NOTEBOOK-BUILD-PLAN.md`, `PLAYFUL-WORLD-BUILD-PLAN.md` and `living-maths
 | # | Outcome | Done means |
 |---|---------|------------|
 | 1 | The whole app in the Notebook look | Every route in three real layouts (phone, tablet, laptop); full end-to-end tests green; live |
-| 2 | Finer choice of what to practise | "Pick a chapter" on every Grade 4 and 5 topic page; practice can be limited to a chapter |
+| 2 | Finer choice of what to practise | "Pick a chapter" on every Grade 5 topic page; practice can be limited to a chapter |
 | 3 | Living Maths for all of Grade 5 | All 24 Grade 5 topics have Living lessons. At least 85% of the 3,336 Grade 5 questions play one, and no topic is under 70%. The rest fall back to the ordinary lesson, as today. Every scene passes its truth checks and ends on the keyed answer |
 | 4 | A second look the child chooses | "Notebook" or "Adventure", chosen at sign-up and changeable any time; every screen and every Living Maths board correct in both |
 
 Where we start: Notebook Phases 0-2 are merged and Phase 3 is running. Living Maths has 8 boards and
 serves about 1,920 of 3,336 Grade 5 questions (58%). The Adventure look exists as five mock-up screens.
+
+**Grade 5 only (owner, 29 Dec 2026).** No work goes into Grade 4 or any other grade until Grade 5 is
+right. Other grades keep working as they do today and get the new look for free, but nothing is built,
+tuned or tested for them: Pick a chapter, Living Maths, lesson reading passes and play-throughs are all
+Grade 5. The Grade 4 chapter map already written stays in the code, switched off.
 
 ## 2. Three tracks and how they fit together
 
