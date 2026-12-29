@@ -7,7 +7,10 @@ import { MONETIZATION_ENABLED, UNLIMITED_TIER } from '@/lib/monetization';
 import { useStudent } from '@/components/shell/StudentProvider';
 import { resolveStudentId } from '@/components/shell/restoreStudentId';
 import PageHeader from '@/components/ui/PageHeader';
+import { WidePage } from '@/components/ui/PageColumn';
+import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
+import Icon from '@/components/ui/Icon';
 import TopicList from '@/components/topics/TopicList';
 import { useTopicProgress } from '@/components/topics/useTopicProgress';
 import ChaptersSkeleton from './ChaptersSkeleton';
@@ -16,6 +19,9 @@ import ChaptersSkeleton from './ChaptersSkeleton';
 // the Learn tab (src/components/topics/TopicList.tsx) and nothing else: Today is
 // the home screen, tests live under Practise → Tests, and the streak, XP and
 // "what next" cards are on Today and Progress.
+//
+// Notebook look: the same grid as Learn (one column on a phone, two from `tab`,
+// grouped by topic family), under the grade picker.
 //
 // The one extra is the grade picker: a child may practise the grades their plan
 // opens (src/lib/gradeAccess.ts). A locked grade offers the plans page.
@@ -71,7 +77,7 @@ export default function ChaptersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-paper pb-24">
+    <WidePage className="max-w-[1240px] min-h-screen pb-24 tab:pb-12">
       <PageHeader
         title="Pick a topic to practise"
         subtitle={`Grade ${grade}`}
@@ -79,22 +85,27 @@ export default function ChaptersPage() {
         backLabel="Back to Practise"
       />
 
-      <div className="max-w-lg mx-auto px-4 pt-5 space-y-6">
-        <label className="flex items-center justify-between gap-3">
-          <span className="text-label text-ink-muted">Practise another grade</span>
-          <select
-            value={grade}
-            onChange={(e) => chooseGrade(Number(e.target.value))}
-            data-testid="chapters-grade"
-            className="min-h-[48px] rounded-control border-2 border-line bg-card px-3 text-label font-extrabold text-ink"
-          >
-            {GRADES.map((g) => {
-              const access = isGradeAccessible(g, studentGrade, tier);
-              const note = g === studentGrade ? ' (my grade)' : access.locked ? ' (locked)' : access.sample ? ' (sample)' : '';
-              return <option key={g} value={g}>{`Grade ${g}${note}`}</option>;
-            })}
-          </select>
-        </label>
+      <div className="px-4 pt-5 tab:pt-1 space-y-6">
+        <Card pad="sm" className="tab:max-w-[480px]">
+          <label className="flex items-center justify-between gap-3 pl-1">
+            <span className="flex items-center gap-2 text-label font-bold text-ink-muted">
+              <Icon name="paper" size={24} className="text-ink" />
+              Practise another grade
+            </span>
+            <select
+              value={grade}
+              onChange={(e) => chooseGrade(Number(e.target.value))}
+              data-testid="chapters-grade"
+              className="min-h-[48px] rounded-control border-2 border-ink bg-card px-3 text-label font-extrabold text-ink shadow-hard-xs"
+            >
+              {GRADES.map((g) => {
+                const access = isGradeAccessible(g, studentGrade, tier);
+                const note = g === studentGrade ? ' (my grade)' : access.locked ? ' (locked)' : access.sample ? ' (sample)' : '';
+                return <option key={g} value={g}>{`Grade ${g}${note}`}</option>;
+              })}
+            </select>
+          </label>
+        </Card>
 
         {/* The same list as the Learn tab. The dashboard reports the child's
             own grade only, so another grade shows no bands. */}
@@ -108,7 +119,7 @@ export default function ChaptersPage() {
 
       {/* A grade the child's plan does not open. */}
       {lockedGrade !== null && (
-        <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-[100] flex items-end tab:items-center justify-center bg-ink/50 p-4">
           <div
             role="dialog"
             aria-modal="true"
@@ -116,7 +127,12 @@ export default function ChaptersPage() {
             className="ui-card ui-card-pop p-6 w-full max-w-sm space-y-4 animate-slide-up"
           >
             <div className="text-center">
-              <span className="text-5xl" aria-hidden="true">🔒</span>
+              <span
+                className="mx-auto w-[72px] h-[72px] rounded-full bg-soft border-2 border-ink grid place-items-center text-ink [--icon-fill:var(--color-sparky)]"
+                aria-hidden="true"
+              >
+                <Icon name="lock" size={40} />
+              </span>
               <h2 id="chapters-locked-title" className="font-display text-heading text-ink mt-2">
                 Grade {lockedGrade} is locked
               </h2>
@@ -133,6 +149,6 @@ export default function ChaptersPage() {
           </div>
         </div>
       )}
-    </div>
+    </WidePage>
   );
 }
