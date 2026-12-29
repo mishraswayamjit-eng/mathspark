@@ -67,7 +67,7 @@ export default function ConceptItemView({ module, item, index, total, onBack, on
   // (under the card on a phone and tablet, beside it from 1180px); Back to list
   // and Next item in an ActionBar once every step is done.
   return (
-    <div className="px-3 pt-5 tab:px-0 tab:pt-1 animate-fade-in [&_[data-stage=footer]]:order-last tab:[&_[data-stage=footer]]:order-none">
+    <div className="px-3 pt-5 tab:px-0 tab:pt-1 animate-fade-in">
       <Stage
         sideWidth="narrow"
         stage={

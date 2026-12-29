@@ -74,7 +74,7 @@ export interface ChatChip { label: string; message: string; icon: IconName }
 export const QUICK_REPLIES_BASE: ChatChip[] = [
   { label: 'Quiz me!',                message: 'Quiz me on something from my recent topics!', icon: 'target' },
   { label: 'Help with homework',      message: "I'm stuck on my homework. Can you help me?", icon: 'pencil-pad' },
-  { label: 'What should I practise?', message: 'What topic should I practice next?', icon: 'lightbulb' },
+  { label: 'What should I practise?', message: 'What topic should I practise next?', icon: 'lightbulb' },
 ];
 
 export const QUICK_REPLIES_BY_GRADE: Record<number, ChatChip[]> = {
@@ -99,15 +99,15 @@ function getOpeningMessage(name: string, grade: number, lastPracticeDate: string
   const yesterday = new Date(Date.now() - MS_PER_DAY).toDateString();
 
   if (!lastPracticeDate) {
-    return `Hi ${name}! 🌟 I'm Sparky, your math buddy! I love helping with Grade ${grade} math. What would you like to explore today?`;
+    return `Hi ${name}! 🌟 I'm Sparky, your maths buddy! I love helping with Grade ${grade} maths. What would you like to explore today?`;
   }
   if (lastPracticeDate !== today && lastPracticeDate !== yesterday) {
-    return `Hey ${name}! I missed you! 🔥 Want to keep your streak going? Let's solve some math together!`;
+    return `Hey ${name}! I missed you! 🔥 Want to keep your streak going? Let's solve some maths together!`;
   }
   if (streakDays >= 3) {
-    return `Hi ${name}! 🔥 You're on a ${streakDays}-day streak — amazing! Ready for some more math magic?`;
+    return `Hi ${name}! 🔥 You're on a ${streakDays}-day streak — amazing! Ready for some more maths magic?`;
   }
-  return `Hi ${name}! 🌟 Ready for some math magic today? Ask me anything or I can quiz you!`;
+  return `Hi ${name}! 🌟 Ready for some maths magic today? Ask me anything or I can quiz you!`;
 }
 
 /** The current streak, from the object the streak tracker keeps in localStorage. */
@@ -364,7 +364,7 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
         } catch { /* keep defaults */ }
         if (reason === 'daily') {
           setRateLimited(true);
-          if (!content) content = "You've been chatting a lot today — great work! 🌟 Come back tomorrow for more math adventures!";
+          if (!content) content = "You've been chatting a lot today — great work! 🌟 Come back tomorrow for more maths adventures!";
         } else {
           putDraftBack();
           if (!content) content = "Let's slow down a little! 🐢 Try again in a moment.";
@@ -462,7 +462,7 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
     setMessages([{
       id: `new-${Date.now()}`,
       role: 'assistant',
-      content: `Starting fresh! 🌟 What math topic shall we explore today, ${studentName || 'friend'}?`,
+      content: `Starting fresh! 🌟 What maths topic shall we explore today, ${studentName || 'friend'}?`,
     }]);
   }, [studentName, persistSession, isLoading]);
 

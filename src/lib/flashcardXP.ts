@@ -1,6 +1,8 @@
 // ── Flashcard XP Economy ─────────────────────────────────────────────────────
 // Drives the reward loop: earn XP per card, bonus for streaks & milestones.
 
+import type { IconName } from '@/components/ui/icons/paths';
+
 // ── Constants ────────────────────────────────────────────────────────────────
 
 const BASE_CARD_XP = 5;       // XP for a correct card answer
@@ -13,18 +15,19 @@ const ANTI_SPAM_MS = 1000;    // ignore answers faster than 1s
 
 export interface StreakMilestone {
   days: number;
-  emoji: string;
+  /** The drawn picture for the celebration (src/components/ui/icons/paths.ts). */
+  icon: IconName;
   title: string;
   description: string;
   xpBonus: number;            // one-time XP bonus when milestone is hit
 }
 
 export const STREAK_MILESTONES: StreakMilestone[] = [
-  { days: 3,  emoji: '🔥',  title: '3-Day Streak!',    description: 'Great start — keep going!',    xpBonus: 15 },
-  { days: 7,  emoji: '🌟',  title: 'Weekly Champion!',  description: 'A whole week of practice!',    xpBonus: 35 },
-  { days: 14, emoji: '💎',  title: '2-Week Legend!',     description: 'Consistency is your superpower', xpBonus: 75 },
-  { days: 21, emoji: '🏆',  title: '3-Week Master!',    description: 'You\'re unstoppable!',         xpBonus: 100 },
-  { days: 30, emoji: '👑',  title: 'Monthly Champion!',  description: '30 days of dedication!',      xpBonus: 200 },
+  { days: 3,  icon: 'streak',  title: '3-Day Streak!',    description: 'Great start — keep going!',    xpBonus: 15 },
+  { days: 7,  icon: 'star',    title: 'Weekly Champion!',  description: 'A whole week of practice!',    xpBonus: 35 },
+  { days: 14, icon: 'badge',   title: '2-Week Legend!',     description: 'Consistency is your superpower', xpBonus: 75 },
+  { days: 21, icon: 'trophy',  title: '3-Week Master!',    description: 'You\'re unstoppable!',         xpBonus: 100 },
+  { days: 30, icon: 'league',  title: 'Monthly Champion!',  description: '30 days of dedication!',      xpBonus: 200 },
 ];
 
 // ── Daily streak multiplier ──────────────────────────────────────────────────

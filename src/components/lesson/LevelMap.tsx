@@ -1,6 +1,6 @@
 import React from 'react';
 import ListRow, { StatusPill } from '@/components/ui/ListRow';
-import Icon from '@/components/ui/Icon';
+import StopMark, { type StopState } from '@/components/ui/StopMark';
 import Stamp from '@/components/ui/Stamp';
 import { topicFamilyClasses, type TopicFamily } from '@/data/topicColors';
 import type { LessonLevel } from '@/types/lesson';
@@ -21,40 +21,9 @@ interface LevelMapProps {
 /** A level whose best quiz score is 75% or more is passed (the same rule as the lessons list). */
 export const PASS_SCORE = 75;
 
-type LevelState = 'done' | 'next' | 'later';
+type LevelState = StopState;
 
 const STATE_WORD: Record<LevelState, string> = { done: 'Done', next: 'Next', later: 'Later' };
-
-function StopNode({ state, number, family }: { state: LevelState; number: number; family: TopicFamily }) {
-  if (state === 'done') {
-    return (
-      <span
-        className={`w-12 h-12 shrink-0 rounded-full grid place-items-center border-[3px] border-card text-ink shadow-[0_0_0_2px_var(--color-ink),3px_4px_0_2px_var(--color-ink)] [--icon-fill:transparent] ${topicFamilyClasses(family).bg}`}
-        aria-hidden="true"
-      >
-        <Icon name="check" size={24} />
-      </span>
-    );
-  }
-  if (state === 'next') {
-    return (
-      <span
-        className="w-12 h-12 shrink-0 rounded-full grid place-items-center border-[3px] border-card bg-action text-white shadow-[0_0_0_2px_var(--color-ink),3px_4px_0_2px_var(--color-ink),0_0_0_8px_var(--color-action-soft)] [--icon-fill:transparent]"
-        aria-hidden="true"
-      >
-        <Icon name="play" size={22} />
-      </span>
-    );
-  }
-  return (
-    <span
-      className="w-12 h-12 shrink-0 rounded-full grid place-items-center bg-card border-2 border-dashed border-ink-muted font-display text-title text-ink-muted"
-      aria-hidden="true"
-    >
-      {number}
-    </span>
-  );
-}
 
 /**
  * The levels of one lesson topic as stops along a route (the same language as
@@ -91,7 +60,7 @@ export default function LevelMap({ topicSlug, levels, progress, family = 'number
               />
             ) : null}
             <div className="flex items-start gap-3">
-              <div className="pt-2"><StopNode state={state} number={i + 1} family={family} /></div>
+              <div className="pt-2"><StopMark state={state} number={i + 1} family={family} /></div>
               <div className="flex-1 min-w-0">
                 <p className="flex items-center gap-2 min-h-[28px] mb-1.5">
                   <span className="text-caption font-extrabold text-ink-muted">Level {i + 1}</span>

@@ -75,7 +75,7 @@ const STATS: FlashcardStats = {
     current: 4,
     target: 7,
     progress: 4 / 7,
-    nextMilestone: { days: 7, emoji: '🔥', title: 'Week warrior', description: 'Seven days in a row', xpBonus: 50 },
+    nextMilestone: { days: 7, icon: 'star', title: 'Week warrior', description: 'Seven days in a row', xpBonus: 50 },
   },
 };
 
@@ -150,7 +150,7 @@ const QUESTION: Question = {
 
 const SHARE_LESSON: ShareCardData = {
   type: 'lesson',
-  data: { studentName: 'Asha', topicName: 'Equal fractions', topicEmoji: '🍕', correct: 8, total: 10, xp: 40, date: '29 Dec 2026' },
+  data: { studentName: 'Asha', topicName: 'Equal fractions', topicId: 'gr5_fractions', correct: 8, total: 10, xp: 40, date: '29 Dec 2026' },
 };
 const SHARE_MOCK: ShareCardData = {
   type: 'mocktest',
@@ -162,10 +162,10 @@ const SHARE_STREAK: ShareCardData = {
 };
 
 const NEXT: WhatsNextSuggestion[] = [
-  { label: 'Practise Equal fractions', sublabel: '10 questions at your level', icon: '📝', url: '/dev/cards-story?state=help', color: '' },
-  { label: 'Watch an example', sublabel: 'See it worked out step by step', icon: '👁️', url: '/dev/cards-story?state=help', color: '' },
-  { label: 'Flip the Fractions cards', sublabel: '5 cards due today', icon: '🃏', url: '/dev/cards-story?state=help', color: '' },
-  { label: 'Next up: Decimals', sublabel: 'You are ready for it', icon: '🚀', url: '/dev/cards-story?state=help', color: '' },
+  { label: 'Practise Equal fractions', sublabel: '10 questions at your level', icon: 'practise', url: '/dev/cards-story?state=help' },
+  { label: 'Watch an example', sublabel: 'See it worked out step by step', icon: 'play', url: '/dev/cards-story?state=help' },
+  { label: 'Flip the Fractions cards', sublabel: '5 cards due today', icon: 'cards', url: '/dev/cards-story?state=help' },
+  { label: 'Next up: Decimals', sublabel: 'You are ready for it', icon: 'rocket', url: '/dev/cards-story?state=help' },
 ];
 
 // ── Page ─────────────────────────────────────────────────────────────────────

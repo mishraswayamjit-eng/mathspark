@@ -12,7 +12,7 @@ const BLOCK = 'bg-soft motion-safe:animate-pulse';
 export default function ResultsSkeleton() {
   return (
     <WidePage className="min-h-screen bg-paper pb-10">
-      <PageHeader title="Your results" backHref="/test" backLabel="Back to tests" />
+      <PageHeader title="Your results" backHref="/test" backLabel="Back to tests" column="max-w-[1240px]" />
       <div className="px-4 pt-5 tab:px-8 tab:pt-3 lap:px-12">
         <div className="mx-auto w-full max-w-[1240px]">
           <Panes

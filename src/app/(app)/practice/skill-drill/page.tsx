@@ -17,7 +17,7 @@ import Note from '@/components/ui/Note';
 import Icon from '@/components/ui/Icon';
 import SectionTitle from '@/components/ui/SectionTitle';
 import { WidePage } from '@/components/ui/PageColumn';
-import { FAMILY_TITLE } from '@/components/topics/TopicList';
+import { FAMILY_TITLE } from '@/data/topicColors';
 import type { TopicFamily } from '@/data/topicColors';
 import { drillTopicLook, LevelIcon } from './drillLook';
 

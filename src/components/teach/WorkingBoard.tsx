@@ -29,6 +29,18 @@ export interface WorkingBoardProps {
 // The server render has no layout to measure, and React warns about useLayoutEffect there.
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
+/**
+ * The height the board may fill when it is on the lesson stage: the --board-h of
+ * the BoardBox round it when that box says `data-board-mode="stage"`, else
+ * undefined (a column board keeps its phone sizes, exactly as before).
+ */
+function stageHeightOf(el: HTMLElement): number | undefined {
+  const box = el.closest('[data-board-mode="stage"]');
+  if (!box) return undefined;
+  const h = parseFloat(window.getComputedStyle(box).getPropertyValue('--board-h'));
+  return h > 0 ? h : undefined;
+}
+
 /** Font size used until the board has been measured (and on the server). */
 const FALLBACK_FONT = 24;
 
@@ -114,14 +126,17 @@ export default function WorkingBoard({ ops, animateFrom, beatMs, className }: Wo
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const widthRef = useRef(0);
+  const stageHRef = useRef<number | undefined>(undefined);
   const [layout, setLayout] = useState<BoardLayout | null>(null);
 
   const measure = useCallback(() => {
     const root = contentRef.current;
     if (!root) return;
-    const next = measureBoard(root, modelRef.current);
+    const stageH = stageHeightOf(root);
+    const next = measureBoard(root, modelRef.current, stageH);
     if (!next) return;
     widthRef.current = next.width;
+    stageHRef.current = stageH;
     setLayout(next);
   }, []);
 
@@ -137,7 +152,7 @@ export default function WorkingBoard({ ops, animateFrom, beatMs, className }: Wo
     let alive = true;
     let frame = 0;
     const onResize = () => {
-      if (root.clientWidth === widthRef.current) return;
+      if (root.clientWidth === widthRef.current && stageHeightOf(root) === stageHRef.current) return;
       window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(measure);
     };
@@ -150,6 +165,14 @@ export default function WorkingBoard({ ops, animateFrom, beatMs, className }: Wo
       observer.observe(root);
     }
     window.addEventListener('resize', onResize);
+    // The stage box hands its height over in a CSS variable (--board-h) that it
+    // sets after measuring itself: measure again when it changes.
+    let boxWatch: MutationObserver | null = null;
+    const box = root.closest('[data-board-mode="stage"]');
+    if (box && typeof MutationObserver !== 'undefined') {
+      boxWatch = new MutationObserver(onResize);
+      boxWatch.observe(box, { attributes: true, attributeFilter: ['style'] });
+    }
     const fonts = document.fonts;
     if (fonts && fonts.ready) fonts.ready.then(onFonts);
     if (fonts && typeof fonts.addEventListener === 'function') fonts.addEventListener('loadingdone', onFonts);
@@ -157,6 +180,7 @@ export default function WorkingBoard({ ops, animateFrom, beatMs, className }: Wo
       alive = false;
       window.cancelAnimationFrame(frame);
       if (observer) observer.disconnect();
+      if (boxWatch) boxWatch.disconnect();
       window.removeEventListener('resize', onResize);
       if (fonts && typeof fonts.removeEventListener === 'function') fonts.removeEventListener('loadingdone', onFonts);
     };
@@ -207,7 +231,7 @@ export default function WorkingBoard({ ops, animateFrom, beatMs, className }: Wo
       ref={scrollerRef}
       role="img"
       aria-label={model.spoken ? 'The working so far. ' + model.spoken : 'The board is empty'}
-      className={`relative min-h-[120px] overflow-y-auto overflow-x-hidden rounded-card border-2 border-line bg-white px-4 py-3 ${className ?? ''}`}
+      className={`relative min-h-[120px] overflow-y-auto overflow-x-hidden rounded-card border-2 border-line bg-card px-4 py-3 ${className ?? ''}`}
     >
       <style>{BOARD_CSS}</style>
       <div ref={contentRef} className="relative">
@@ -221,7 +245,7 @@ export default function WorkingBoard({ ops, animateFrom, beatMs, className }: Wo
                 className={'flex justify-center py-3' + (t ? ' wb-anim' : '')}
                 style={animation('wb-fade', t)}
               >
-                <div className="w-full max-w-[300px]">
+                <div className="w-full max-w-[300px] [[data-board-mode=stage]_&]:max-w-[440px]">
                   <FigureView spec={row.spec} />
                 </div>
               </div>

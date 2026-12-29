@@ -676,7 +676,7 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
         />
       )}
 
-      <PageHeader title="Your results" subtitle={typeLabel(test.type)} backHref="/test" backLabel="Back to tests" />
+      <PageHeader title="Your results" subtitle={typeLabel(test.type)} backHref="/test" backLabel="Back to tests" column="max-w-[1240px]" />
 
       <div className="px-4 pt-5 tab:px-8 tab:pt-3 lap:px-12">
         <div className="mx-auto w-full max-w-[1240px]">

@@ -344,11 +344,14 @@ const QuestionCard = React.memo(function QuestionCard({
             {answered && key === question.correctAnswer ? <Icon name="check" size={20} /> : key}
           </span>
 
-          {/* Option text — KaTeX if LaTeX markers detected */}
+          {/* Option text — KaTeX if LaTeX markers detected. A big option keeps the
+              text centred by padding the right as wide as the letter badge, except
+              on the narrowest phones, where that room is needed so a short answer
+              such as "400" stays on one line. */}
           <span
             className={
               bigOptions
-                ? 'flex-1 min-w-0 text-center pr-9 font-display font-semibold leading-tight text-heading tab:text-display lap:text-stage [overflow-wrap:anywhere]'
+                ? 'flex-1 min-w-0 text-center pr-0 min-[400px]:pr-9 font-display font-semibold leading-tight text-heading tab:text-display lap:text-stage [overflow-wrap:anywhere]'
                 : `flex-1 min-w-0 text-left font-bold leading-snug [overflow-wrap:anywhere] ${!stage ? 'text-body' : hasLatex(text) ? 'text-question tab:text-heading lap:text-display' : 'text-body tab:text-question'}`
             }
           >

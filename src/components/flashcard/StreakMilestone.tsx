@@ -3,17 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Confetti from '@/components/Confetti';
 import Sparky from '@/components/Sparky';
-import Icon, { type IconName } from '@/components/ui/Icon';
+import Icon from '@/components/ui/Icon';
 import type { StreakMilestone as StreakMilestoneType } from '@/lib/flashcardXP';
-
-/** A drawn picture for each streak milestone (the data keeps its own emoji). */
-function milestoneIcon(days: number): IconName {
-  if (days >= 30) return 'league';
-  if (days >= 21) return 'trophy';
-  if (days >= 14) return 'badge';
-  if (days >= 7) return 'star';
-  return 'streak';
-}
 
 // ── Streak Milestone Celebration ─────────────────────────────────────────────
 // Full-screen overlay when a student hits a streak milestone (3/7/14/21/30 days).
@@ -54,7 +45,7 @@ export function StreakMilestoneCelebration({
         </div>
         {/* Milestone badge */}
         <span className="mb-2 w-[72px] h-[72px] rounded-[30%] bg-hint border-2 border-ink shadow-hard grid place-items-center animate-pop-in" aria-hidden="true">
-          <Icon name={milestoneIcon(milestone.days)} size={44} tone="sparky" />
+          <Icon name={milestone.icon} size={44} tone="sparky" />
         </span>
       </div>
 

@@ -5,7 +5,7 @@ import type { DashboardData } from '@/types';
 import { TOPIC_ORDER } from '@/lib/sharedUtils';
 import { logError } from '@/lib/logger';
 import { masteryBand } from '@/lib/masteryBand';
-import { topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicColors';
+import { FAMILY_TITLE, topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicColors';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import Icon, { type IconName, type IconTone } from '@/components/ui/Icon';
@@ -51,16 +51,6 @@ const ENCOURAGEMENTS = [
   "You're getting better every single day! 📈",
   "Nothing can stop a kid who loves learning! 🏆",
 ];
-
-// The same words as FAMILY_TITLE in src/components/topics/TopicList.tsx (copied,
-// not imported, so this page does not load the whole topic tree).
-const FAMILY_TITLE: Record<TopicFamily, string> = {
-  number: 'Number',
-  algebra: 'Algebra',
-  parts: 'Parts and percentages',
-  comparing: 'Comparing',
-  shape: 'Shape and data',
-};
 
 /** Right answers as a whole percentage; 0 when nothing has been tried. */
 function rightPct(t: { attempted: number; correct: number }): number {

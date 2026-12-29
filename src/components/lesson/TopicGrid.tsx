@@ -2,7 +2,8 @@ import React from 'react';
 import ListRow from '@/components/ui/ListRow';
 import { topicFamilyClasses, type TopicFamily } from '@/data/topicColors';
 import type { LessonTopicMeta } from '@/types/lesson';
-import { FAMILY_NAME, lessonTopicLook } from './learnLooks';
+import { lessonTopicLook } from './learnLooks';
+import { FAMILY_TITLE } from '@/data/topicColors';
 
 interface TopicProgress {
   topicSlug: string;
@@ -41,7 +42,7 @@ export default function TopicGrid({ topics, progress }: TopicGridProps) {
         <section key={group.family} className={topicFamilyClasses(group.family).scope} aria-labelledby={`lesson-family-${group.family}`}>
           <h2 id={`lesson-family-${group.family}`} className="flex items-center gap-2 font-display text-title text-ink">
             <span className={`w-3 h-3 rounded-full border-2 border-ink ${topicFamilyClasses(group.family).bg}`} aria-hidden="true" />
-            {FAMILY_NAME[group.family]}
+            {FAMILY_TITLE[group.family]}
           </h2>
           <ul className="grid grid-cols-1 gap-3 mt-3 tab:grid-cols-2 tab:gap-4">
             {group.topics.map((topic) => {
