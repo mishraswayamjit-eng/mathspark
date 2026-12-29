@@ -51,16 +51,17 @@ export default function ChartTapQuestion({ data, questionId, answered, onSubmit 
           {data.regions.map((region) => (
             <button
               key={region.id}
+              type="button"
               disabled={answered}
               onClick={() => !answered && setSelectedRegion(region.id)}
-              className={`absolute rounded-lg transition-colors ${getRegionStyle(region.id)}`}
+              className={`absolute rounded-tile transition-colors ${getRegionStyle(region.id)}`}
               style={{
                 left: `${region.x}%`,
                 top: `${region.y}%`,
                 width: `${region.width}%`,
                 height: `${region.height}%`,
-                minWidth: '44px',
-                minHeight: '44px',
+                minWidth: '48px',
+                minHeight: '48px',
               }}
               aria-label={`Select ${region.label}`}
             >
@@ -75,26 +76,28 @@ export default function ChartTapQuestion({ data, questionId, answered, onSubmit 
       <div className="flex flex-wrap gap-2 justify-center">
         {data.regions.map((region) => {
           const isSelected = selectedRegion === region.id;
-          let chipCls = 'px-4 py-1.5 rounded-full text-label font-extrabold border-2 transition-colors min-h-[48px] ';
+          let chipCls = 'px-4 py-1.5 rounded-control text-label font-extrabold border-2 transition-colors min-h-[48px] ';
           if (result) {
             if (region.id === data.correctRegion) {
-              chipCls += 'bg-success border-success text-white';
+              chipCls += 'bg-success border-ink text-white';
             } else if (region.id === selectedRegion) {
               chipCls += 'bg-retry-soft border-retry text-retry';
             } else {
               chipCls += 'bg-soft border-line text-ink-muted';
             }
           } else if (isSelected) {
-            chipCls += 'bg-action border-action text-white';
+            chipCls += 'bg-action border-ink text-white';
           } else {
-            chipCls += 'bg-white border-line text-ink hover:border-ink';
+            chipCls += 'bg-card border-line text-ink hover:border-ink';
           }
 
           return (
             <button
               key={region.id}
+              type="button"
               disabled={answered}
               onClick={() => !answered && setSelectedRegion(region.id)}
+              aria-pressed={isSelected}
               className={chipCls}
             >
               {region.label}

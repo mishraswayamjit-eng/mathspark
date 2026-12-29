@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import FigureView from './FigureView';
 import Button from '@/components/ui/Button';
+import Icon from '@/components/ui/Icon';
 import StepPlayer from './StepPlayer';
 import ScratchPad from './ScratchPad';
 import TeachPlayer from '@/components/teach/TeachPlayer';
@@ -135,22 +136,18 @@ export default function WorkPane({
         {lesson}
         {!lessonOpen && offerLesson && view === 'choice' && (
           <>
-            <h2 className="font-display text-title text-ink">
-              <span aria-hidden="true">🎓</span> How was it solved?
+            <h2 className="font-display text-title text-ink flex items-center gap-2">
+              <Icon name="play" size={26} tone="action" />How was it solved?
             </h2>
-            <Button full className="min-h-[60px]" onClick={() => setView('lesson')}>
-              <span aria-hidden="true">🎓</span> Explain it to me
+            <Button full className="min-h-[60px]" onClick={() => setView('lesson')} icon="play">
+              Explain it to me
             </Button>
             <p className="text-label font-semibold text-ink-muted leading-relaxed">
               Sparky talks you through it on the board, one move at a time.
             </p>
-            <button
-              type="button"
-              onClick={() => setView('steps')}
-              className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-label hover:border-ink transition-colors"
-            >
-              <span aria-hidden="true">📖</span> Read the steps
-            </button>
+            <Button variant="quiet" full onClick={() => setView('steps')} icon="book">
+              Read the steps
+            </Button>
           </>
         )}
         {!lessonOpen && checking && (
@@ -158,18 +155,14 @@ export default function WorkPane({
         )}
         {!lessonOpen && !checking && (!offerLesson || view === 'steps') && (
           <>
-            <h2 className="font-display text-title text-ink">
-              <span aria-hidden="true">📖</span> Step by step
+            <h2 className="font-display text-title text-ink flex items-center gap-2">
+              <Icon name="book" size={26} tone="action" />Step by step
             </h2>
             <StepPlayer question={question} />
             {offerLesson && (
-              <button
-                type="button"
-                onClick={() => setView('lesson')}
-                className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-label hover:border-ink transition-colors"
-              >
-                <span aria-hidden="true">🎓</span> Explain it to me
-              </button>
+              <Button variant="quiet" full onClick={() => setView('lesson')} icon="play">
+                Explain it to me
+              </Button>
             )}
           </>
         )}
@@ -184,11 +177,11 @@ export default function WorkPane({
       {lesson}
       {/* Hidden, not removed, while a lesson plays: the pencil-pad working is kept. */}
       <div className={lessonOpen ? 'hidden' : 'space-y-4'}>
-      <h2 className="font-display text-title text-ink">
+      <h2 className="font-display text-title text-ink flex items-center gap-2">
         {hasFigure ? (
-          <><span aria-hidden="true">🔎</span> Look at the picture</>
+          <><Icon name="search" size={26} tone="action" />Look at the picture</>
         ) : (
-          <><span aria-hidden="true">✏️</span> Working space</>
+          <><Icon name="pencil-pad" size={26} tone="action" />Working space</>
         )}
       </h2>
 
@@ -196,15 +189,15 @@ export default function WorkPane({
 
       {/* Hints: one at a time, only when asked for */}
       {showHints && level === 0 && (
-        <Button variant="secondary" full onClick={() => levelUp(1)}>
-          <span aria-hidden="true">💡</span> Show a hint
+        <Button variant="secondary" full onClick={() => levelUp(1)} icon="hint">
+          Show a hint
         </Button>
       )}
       {showHints && level > 0 && (
         // Only the first, strategy hint is offered before answering. The later
         // hints work the question through, so they wait until after an answer.
-        <p role="note" className="bg-hint rounded-control border-2 border-line px-4 py-3 text-label leading-relaxed font-semibold text-ink">
-          <span aria-hidden="true">💡 </span>{question.hint1}
+        <p role="note" className="bg-hint rounded-control border-2 border-hint-ink/30 px-4 py-3 text-label leading-relaxed font-semibold text-ink flex items-start gap-2">
+          <Icon name="hint" size={22} tone="star" className="shrink-0 mt-0.5" /><span>{question.hint1}</span>
         </p>
       )}
 
@@ -214,10 +207,10 @@ export default function WorkPane({
           type="button"
           onClick={() => setPadOpen(!padOpen)}
           aria-expanded={padOpen}
-          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-soft text-ink font-extrabold text-label flex items-center justify-between gap-2 hover:border-ink transition-colors"
+          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-soft text-ink font-extrabold text-label flex items-center justify-between gap-2 hover:border-ink transition-colors [--icon-fill:var(--color-hint)]"
         >
-          <span><span aria-hidden="true">✏️</span> Pencil pad</span>
-          <span aria-hidden="true">{padOpen ? '▲' : '▼'}</span>
+          <span className="inline-flex items-center gap-2"><Icon name="pencil-pad" size={24} />Pencil pad</span>
+          <Icon name="chevron-down" size={22} className={`[--icon-fill:transparent] motion-safe:transition-transform ${padOpen ? 'rotate-180' : ''}`} />
         </button>
         {/* Kept mounted while closed so the working is still there when it opens again. */}
         <div className={padOpen ? 'mt-2' : 'hidden'}>
@@ -234,18 +227,14 @@ export default function WorkPane({
       {/* Explain it to me, before answering: offered quietly, and only after a clear
           line that it shows the whole solution. */}
       {offerLessonFirst && !confirming && (
-        <button
-          type="button"
-          onClick={() => setConfirming(true)}
-          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-label hover:border-ink transition-colors"
-        >
-          <span aria-hidden="true">🎓</span> Explain it to me
-        </button>
+        <Button variant="quiet" full onClick={() => setConfirming(true)} icon="play">
+          Explain it to me
+        </Button>
       )}
       {offerLessonFirst && confirming && (
         <div className="rounded-control border-2 border-ink bg-hint px-4 py-3 space-y-3" role="group" aria-label="Explain it to me">
           <p className="text-label font-bold text-ink leading-relaxed">
-            <span aria-hidden="true">🎓</span> This shows the whole solution, from start to finish. It is fine to
+            <Icon name="play" size={20} className="inline-block align-[-4px] mr-1 [--icon-fill:transparent]" />This shows the whole solution, from start to finish. It is fine to
             watch it, or you can have a go yourself first.
           </p>
           <div className="flex flex-col sm:flex-row gap-2">

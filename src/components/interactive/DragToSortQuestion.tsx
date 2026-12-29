@@ -3,6 +3,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import type { DragToSortData } from '@/types';
 import Button from '@/components/ui/Button';
+import Icon from '@/components/ui/Icon';
 
 interface Props {
   data: DragToSortData;
@@ -13,7 +14,7 @@ interface Props {
 // ── Colors ───────────────────────────────────────────────────────────────────
 const CORRECT_BG = 'bg-success-soft border-success';
 const WRONG_BG   = 'bg-retry-soft border-retry';
-const NEUTRAL_BG = 'bg-white border-line';
+const NEUTRAL_BG = 'bg-card border-line';
 
 export default function DragToSortQuestion({ data, answered, onSubmit }: Props) {
   // order[i] = index into data.items
@@ -121,7 +122,7 @@ export default function DragToSortQuestion({ data, answered, onSubmit }: Props) 
                     onClick={() => swap(pos, pos - 1)}
                     disabled={pos === 0}
                     type="button"
-                    className="ui-iconbtn flex-shrink-0 text-ink-muted hover:border-ink disabled:opacity-30 active:bg-soft transition-colors"
+                    className="ui-iconbtn flex-shrink-0 text-ink hover:border-ink active:bg-soft transition-colors disabled:bg-soft disabled:text-ink-muted/40 disabled:border-line"
                     aria-label={`Move ${data.items[itemIdx]} up`}
                   >
                     <svg width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -132,7 +133,7 @@ export default function DragToSortQuestion({ data, answered, onSubmit }: Props) 
                     onClick={() => swap(pos, pos + 1)}
                     disabled={pos === order.length - 1}
                     type="button"
-                    className="ui-iconbtn flex-shrink-0 text-ink-muted hover:border-ink disabled:opacity-30 active:bg-soft transition-colors"
+                    className="ui-iconbtn flex-shrink-0 text-ink hover:border-ink active:bg-soft transition-colors disabled:bg-soft disabled:text-ink-muted/40 disabled:border-line"
                     aria-label={`Move ${data.items[itemIdx]} down`}
                   >
                     <svg width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -144,8 +145,13 @@ export default function DragToSortQuestion({ data, answered, onSubmit }: Props) 
 
               {/* Result indicator */}
               {result && (
-                <span className={`text-title font-bold flex-shrink-0 ${result[pos] ? 'text-success' : 'text-retry'}`}>
-                  {result[pos] ? '✓' : '✗'}
+                <span className={`flex-shrink-0 ${result[pos] ? 'text-success' : 'text-retry'}`}>
+                  <Icon
+                    name={result[pos] ? 'check' : 'close'}
+                    size={28}
+                    tone="none"
+                    title={result[pos] ? 'In the right place' : 'Not in this place'}
+                  />
                 </span>
               )}
             </div>

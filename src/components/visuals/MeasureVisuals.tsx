@@ -97,7 +97,7 @@ export function CalendarVisual({ spec }: { spec: Of<'calendar'> }) {
                 type="button"
                 onClick={() => setDay(d)}
                 aria-pressed={on}
-                className={`h-12 rounded-tile border-2 text-label font-extrabold transition-colors ${on ? 'bg-action border-ink text-white' : 'bg-white border-line text-ink hover:border-ink'}`}
+                className={`h-12 rounded-tile border-2 text-label font-extrabold transition-colors ${on ? 'bg-action border-ink text-white' : 'bg-card border-line text-ink hover:border-ink'}`}
               >
                 {d}
               </button>
@@ -169,7 +169,7 @@ export function MoneyVisual({ spec }: { spec: Of<'money'> }) {
             disabled={pile.length >= 24}
             onClick={() => setPile(pile.concat([v]))}
             aria-label={`Add ₹${v}`}
-            className="min-h-[48px] min-w-[48px] px-2 rounded-control border-2 border-line bg-white text-ink font-extrabold text-caption hover:border-ink disabled:opacity-40"
+            className="min-h-[48px] min-w-[48px] px-2 rounded-control border-2 border-line bg-card text-ink font-extrabold text-caption hover:border-ink disabled:bg-soft disabled:text-ink-muted disabled:hover:border-line"
           >
             +₹{v}
           </button>
@@ -288,7 +288,7 @@ export function UnitLadderVisual({ spec }: { spec: Of<'unitLadder'> }) {
           value={value}
           min={0}
           onChange={(e) => setValue(Math.max(0, Math.min(1000000, Number(e.target.value) || 0)))}
-          className="mt-1 w-full min-h-[48px] rounded-control border-2 border-line bg-white px-3 font-extrabold text-ink"
+          className="mt-1 w-full min-h-[48px] rounded-control border-2 border-line bg-card px-3 font-extrabold text-ink hover:border-ink focus:border-action transition-colors"
         />
       </label>
       <Working>

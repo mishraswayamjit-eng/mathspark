@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import FigureView from './FigureView';
 import Button from '@/components/ui/Button';
+import Icon from '@/components/ui/Icon';
 import KatexRenderer from '@/components/KatexRenderer';
 import ReadAloudButton from '@/components/ReadAloudButton';
 import { stepToSpeech, toSpeech } from '@/lib/speech/mathToSpeech';
@@ -103,7 +104,7 @@ export default function StepPlayer({ question, className }: StepPlayerProps) {
     return (
       <div className={`rounded-control border-2 border-line bg-soft px-4 py-5 text-center ${className ?? ''}`}>
         <p className="text-body font-bold text-ink leading-relaxed">
-          <span aria-hidden="true">🌟</span> There are no written steps for this one yet.
+          <Icon name="star" size={24} tone="star" className="inline-block align-[-5px] mr-1" />There are no written steps for this one yet.
         </p>
         <p className="text-label font-semibold text-ink-muted leading-relaxed mt-1">
           Ask Sparky if you would like it explained.
@@ -142,12 +143,12 @@ export default function StepPlayer({ question, className }: StepPlayerProps) {
             {steps.map((_, i) => (
               <span
                 key={i}
-                className={`h-2.5 rounded-full border-2 transition-all duration-200 ${
+                className={`h-2.5 rounded-full border-2 motion-safe:transition-all motion-safe:duration-200 ${
                   i === current
                     ? 'w-6 bg-action border-ink'
                     : i < current
                     ? 'w-2.5 bg-ink border-ink'
-                    : 'w-2.5 bg-white border-line'
+                    : 'w-2.5 bg-card border-line'
                 }`}
               />
             ))}
@@ -187,7 +188,7 @@ export default function StepPlayer({ question, className }: StepPlayerProps) {
             </p>
           )}
           {step.latex && (
-            <div className="mt-2 p-3 bg-success-soft border-l-[6px] border-success rounded-[10px] overflow-x-auto">
+            <div className="mt-2 p-3 bg-success-soft border-l-[6px] border-success rounded-note overflow-x-auto">
               <KatexRenderer latex={step.latex} displayMode />
             </div>
           )}
@@ -196,16 +197,16 @@ export default function StepPlayer({ question, className }: StepPlayerProps) {
 
       {/* Back and Next */}
       <div className="flex items-center gap-3 pt-1">
-        <Button variant="secondary" className="flex-1" onClick={() => go(current - 1)} disabled={current === 0}>
-          <span aria-hidden="true">←</span> Back
+        <Button variant="secondary" className="flex-1" onClick={() => go(current - 1)} disabled={current === 0} icon="back">
+          Back
         </Button>
         {isLast ? (
-          <Button variant="secondary" className="flex-1" onClick={() => go(0)} disabled={steps.length === 1}>
-            <span aria-hidden="true">↺</span> Start again
+          <Button variant="secondary" className="flex-1" onClick={() => go(0)} disabled={steps.length === 1} icon="replay">
+            Start again
           </Button>
         ) : (
-          <Button className="flex-1" onClick={() => go(current + 1)}>
-            Next <span aria-hidden="true">→</span>
+          <Button className="flex-1" onClick={() => go(current + 1)} iconEnd="arrow-right">
+            Next
           </Button>
         )}
       </div>

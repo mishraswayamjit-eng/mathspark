@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react';
 import type { NumberLineData } from '@/types';
 import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
 import { isNumberLineCorrect } from '@/lib/interactiveGrading';
 
 interface Props {
@@ -19,11 +20,12 @@ const LINE_Y  = 44;
 const TRACK_W = VIEW_W - PAD_X * 2;
 
 // Token colours (design/tokens.json) for SVG fills and strokes
-const INK     = '#1d2a4d';
-const MUTED   = '#5d6b8c';
-const ACTION  = '#4f46e5';
-const SUCCESS = '#12805c';
-const RETRY   = '#c62f3d';
+const INK     = 'var(--color-ink)';
+const MUTED   = 'var(--color-ink-muted)';
+const ACTION  = 'var(--color-action)';
+const SUCCESS = 'var(--color-success)';
+const RETRY   = 'var(--color-retry)';
+const SUCCESS_SOFT = 'var(--color-success-soft)';
 
 function decimalsOf(step: number): number {
   const text = String(step);
@@ -147,7 +149,7 @@ export default function NumberLineQuestion({ data, answered, onSubmit }: Props) 
 
           {/* Where it should have gone (only after a not-quite answer) */}
           {result === false && (
-            <circle cx={xAt(correctPos)} cy={LINE_Y} r={11} fill="#dff6ea" stroke={SUCCESS} strokeWidth={3} />
+            <circle cx={xAt(correctPos)} cy={LINE_Y} r={11} fill={SUCCESS_SOFT} stroke={SUCCESS} strokeWidth={3} />
           )}
 
           {/* The student's point */}
@@ -171,29 +173,25 @@ export default function NumberLineQuestion({ data, answered, onSubmit }: Props) 
 
       {!locked && (
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
+          <IconButton
+            raised
+            icon="chevron-left"
             onClick={() => nudge(-1)}
             disabled={pos === 0}
-            aria-label="Move the point one step left"
-            className="ui-btn w-12 px-0 flex-shrink-0 text-title"
-          >
-            <span aria-hidden="true">◀</span>
-          </button>
+            label="Move the point one step left"
+          />
           <div className="flex-1">
             <Button full onClick={handleCheck} disabled={!moved}>
               Check
             </Button>
           </div>
-          <button
-            type="button"
+          <IconButton
+            raised
+            icon="chevron-right"
             onClick={() => nudge(1)}
             disabled={pos === stepCount}
-            aria-label="Move the point one step right"
-            className="ui-btn w-12 px-0 flex-shrink-0 text-title"
-          >
-            <span aria-hidden="true">▶</span>
-          </button>
+            label="Move the point one step right"
+          />
         </div>
       )}
     </div>

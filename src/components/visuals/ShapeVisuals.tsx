@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { VisualSpec } from '@/lib/visuals/spec';
 import { C, range, gcd, fmt, Stat, Working, Slider, Toggle } from './parts';
+import Icon from '@/components/ui/Icon';
 
 type Of<K extends VisualSpec['type']> = Extract<VisualSpec, { type: K }>;
 
@@ -225,9 +226,9 @@ export function AngleVisual({ spec }: { spec: Of<'angle'> }) {
         type="button"
         onClick={() => { setDeg(0); setSweeping(true); }}
         disabled={sweeping}
-        className="w-full min-h-[48px] rounded-control border-2 border-line bg-white text-ink font-extrabold text-label hover:border-ink disabled:opacity-50 transition-colors"
+        className="w-full min-h-[48px] rounded-control border-2 border-line bg-card text-ink font-extrabold text-label inline-flex items-center justify-center gap-2 [--icon-fill:transparent] hover:border-ink transition-colors disabled:bg-soft disabled:text-ink-muted disabled:hover:border-line"
       >
-        <span aria-hidden="true">▶ </span>Watch it turn
+        <Icon name="play" size={20} />Watch it turn
       </button>
       <Working>{deg}° is {angleKind(deg)}</Working>
     </div>

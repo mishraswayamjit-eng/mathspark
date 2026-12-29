@@ -4,6 +4,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { C } from '@/components/visuals/parts';
 import { useBoardCoach } from '@/hooks/useBoardCoach';
 import { useTutorVoice } from '@/hooks/useTutorVoice';
+import Button from '@/components/ui/Button';
+import Icon from '@/components/ui/Icon';
 
 /**
  * A small pencil pad for rough working.
@@ -258,13 +260,11 @@ export default function ScratchPad({ resetKey, coachFor, className }: ScratchPad
     coachReset();
   }
 
-  const tool = 'min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-extrabold text-label flex items-center gap-2 hover:border-ink transition-colors disabled:opacity-40 disabled:hover:border-line';
-
   return (
     <div className={className ?? ''}>
       <div
         ref={wrapRef}
-        className="relative h-56 rounded-control border-2 border-line bg-white overflow-hidden"
+        className="relative h-56 rounded-control border-2 border-line bg-card overflow-hidden"
       >
         <canvas
           ref={canvasRef}
@@ -285,36 +285,36 @@ export default function ScratchPad({ resetKey, coachFor, className }: ScratchPad
         {coachActive && coach.thinking && (
           <p
             role="status"
-            className="absolute top-2 right-2 rounded-control border-2 border-line bg-soft px-3 py-1 text-label font-bold text-ink-muted pointer-events-none"
+            className="absolute top-2 right-2 rounded-control border-2 border-line bg-soft px-3 py-1 text-label font-bold text-ink-muted pointer-events-none inline-flex items-center gap-1.5 [--icon-fill:transparent]"
           >
-            <span aria-hidden="true">👀 </span>Sparky is having a look
+            <Icon name="search" size={18} />Sparky is having a look
           </p>
         )}
       </div>
       {coachActive && coachRemark && (
         <p
           role="status"
-          className="mt-2 rounded-control border-2 border-line bg-hint px-4 py-3 text-label leading-relaxed font-semibold text-ink"
+          className="mt-2 rounded-control border-2 border-hint-ink/30 bg-hint px-4 py-3 text-label leading-relaxed font-semibold text-ink flex items-start gap-2 [--icon-fill:transparent]"
         >
-          <span aria-hidden="true">💬 </span>{coachRemark.text}
+          <Icon name="chat" size={20} className="shrink-0 mt-0.5" /><span>{coachRemark.text}</span>
         </p>
       )}
       <div className="flex flex-wrap items-center gap-2 mt-2">
-        <button type="button" onClick={undo} disabled={strokeCount === 0} className={tool}>
-          <span aria-hidden="true">↩</span> Undo
-        </button>
-        <button type="button" onClick={clear} disabled={strokeCount === 0} className={tool}>
-          <span aria-hidden="true">🗑</span> Clear
-        </button>
+        <Button variant="quiet" icon="replay" onClick={undo} disabled={strokeCount === 0}>
+          Undo
+        </Button>
+        <Button variant="quiet" icon="close" onClick={clear} disabled={strokeCount === 0}>
+          Clear
+        </Button>
         {coachActive && (
-          <button
-            type="button"
+          <Button
+            variant="quiet"
+            icon="search"
             onClick={coach.askNow}
             disabled={strokeCount === 0 || coach.thinking || coach.looksLeft <= 0}
-            className={tool}
           >
-            <span aria-hidden="true">🔎</span> Check my working
-          </button>
+            Check my working
+          </Button>
         )}
       </div>
       {hasCoach && coach.available && (
@@ -324,11 +324,21 @@ export default function ScratchPad({ resetKey, coachFor, className }: ScratchPad
             role="switch"
             aria-checked={coachOn}
             onClick={toggleCoach}
-            className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-white text-ink font-bold text-label flex items-center justify-between gap-2 hover:border-ink transition-colors"
+            className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-card text-ink font-bold text-label flex items-center justify-between gap-2 hover:border-ink transition-colors"
           >
             <span>Sparky looks at my working</span>
-            <span className={coachOn ? 'text-success font-extrabold' : 'text-ink-muted font-extrabold'}>
-              {coachOn ? 'On' : 'Off'}
+            <span className="inline-flex items-center gap-2">
+              <span className={coachOn ? 'text-success font-extrabold' : 'text-ink-muted font-extrabold'}>
+                {coachOn ? 'On' : 'Off'}
+              </span>
+              <span
+                aria-hidden="true"
+                className={`relative w-11 h-7 rounded-full border-2 border-ink ${coachOn ? 'bg-success' : 'bg-soft'}`}
+              >
+                <span
+                  className={`absolute top-[2px] w-5 h-5 rounded-full bg-card border-2 border-ink motion-safe:transition-[left] ${coachOn ? 'left-[18px]' : 'left-[2px]'}`}
+                />
+              </span>
             </span>
           </button>
           {coachOn && !alreadyTold && (
