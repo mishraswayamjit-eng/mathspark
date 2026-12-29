@@ -23,9 +23,9 @@ import { BEGIN, END, censusMarkdown } from '../../../scripts/living/report';
 
 /** Served questions per topic on 29 Dec 2026 (branch notebook at 890a55c). Raise a floor when a board grows; never lower one. */
 const FLOORS: Record<string, number> = {
-  gr5_placevalue: 162,
+  gr5_placevalue: 203,
   gr5_operations1: 68,
-  gr5_operations2: 75,
+  gr5_operations2: 86,
   gr5_divisibility: 22,
   gr5_integers: 18,
   gr5_bodmas: 178,
@@ -34,7 +34,7 @@ const FLOORS: Record<string, number> = {
   gr5_algebra: 40,
   gr5_equations: 284,
   gr5_fractions: 220,
-  gr5_decimals: 50,
+  gr5_decimals: 54,
   gr5_sequences: 81,
   gr5_variation: 61,
   gr5_percentage: 150,
