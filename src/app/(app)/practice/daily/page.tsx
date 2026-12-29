@@ -478,7 +478,7 @@ export default function DailyChallengePage() {
       {/* ── Sliding bottom panel (answer sheet) ── */}
       {answered && (
         <div
-          className={`fixed bottom-0 left-0 right-0 max-w-lg mx-auto z-[60] animate-slide-up overflow-y-auto rounded-t-card border-t-2 border-ink ${
+          className={`fixed bottom-0 left-[var(--shell-left,0px)] right-0 max-w-lg mx-auto z-[60] animate-slide-up overflow-y-auto rounded-t-card border-t-2 border-ink ${
             isCorrect ? 'bg-success-soft' : 'bg-retry-soft'
           }`}
           style={{ maxHeight: '50vh' }}

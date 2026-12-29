@@ -69,7 +69,7 @@ export default function ChatPage() {
   return (
     // Phones: the usual single column. Wide screens: the page breaks out of the
     // narrow app column into two panels, conversation and whiteboard.
-    <div className="bg-paper h-[calc(100dvh-64px)] lg:fixed lg:inset-x-0 lg:top-0 lg:bottom-16 lg:h-auto lg:z-10">
+    <div className="bg-paper h-[calc(100dvh_-_var(--shell-bottom,0px))] lg:fixed lg:left-[var(--shell-inset,0px)] lg:right-0 lg:top-0 lg:bottom-0 lg:h-auto lg:z-10">
       <div className="h-full mx-auto lg:max-w-6xl lg:grid lg:grid-cols-2 lg:gap-5 lg:p-5">
 
         {/* ══ Conversation ══ */}

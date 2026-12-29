@@ -509,7 +509,7 @@ export default function ProfilePage() {
       {toast && (
         <div
           role="status"
-          className={`fixed top-4 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-full border-2 border-ink shadow-hard-sm font-extrabold text-label text-white animate-pop-in pointer-events-none ${toast.ok ? 'bg-success' : 'bg-retry'}`}
+          className={`fixed top-4 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-[80] px-5 py-3 rounded-full border-2 border-ink shadow-hard-sm font-extrabold text-label text-white animate-pop-in pointer-events-none ${toast.ok ? 'bg-success' : 'bg-retry'}`}
         >
           {toast.msg}
         </div>

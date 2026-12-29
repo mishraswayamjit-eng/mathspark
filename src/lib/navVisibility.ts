@@ -57,6 +57,59 @@ export function isBottomNavHidden(pathname: string): boolean {
   return isAppChromeHidden(pathname) || isPracticeSessionPath(pathname);
 }
 
+/** Number of non-empty path segments after `base` (`/a/b/` under `/a/` is 1). */
+function segmentsAfter(pathname: string, base: string): string[] | null {
+  if (pathname.indexOf(base) !== 0) return null;
+  return pathname.slice(base.length).split('/').filter((p) => p !== '');
+}
+
+/**
+ * Focus mode: screens where the child is doing the maths, so the shell steps
+ * back (see src/components/shell/AppShell.tsx). On a phone the bottom tabs
+ * hide; on a laptop the sidebar collapses to the tablet rail so the work gets
+ * the width. The rail itself stays on tablets and laptops.
+ *
+ *   - a practice session, `/practice/<topicId>` (see isPracticeSessionPath)
+ *   - a Living Maths lesson, `/learn/living/<questionId>`
+ *   - a hands-on lesson, `/learn/hands-on/<lessonId>`
+ *   - a lesson level being played, `/learn/lessons/<topicSlug>/<levelId>`
+ *   - a running test, `/test/<testId>` (not its results, not the history)
+ *   - a flashcard session or game, `/flashcards/session`
+ *
+ * Hubs and lists (`/practice`, `/learn/living`, `/test`, `/flashcards`, the
+ * daily challenge, skill drills, worked examples) are not focus screens.
+ * Where the app chrome is hidden entirely (isAppChromeHidden: running tests and
+ * flashcard sessions among them) the shell shows no navigation at any width;
+ * this helper only says the screen is a focus screen.
+ */
+export function isFocusPath(pathname: string): boolean {
+  if (isPracticeSessionPath(pathname)) return true;
+
+  const living = segmentsAfter(pathname, '/learn/living/');
+  if (living && living.length === 1) return true;
+
+  const handsOn = segmentsAfter(pathname, '/learn/hands-on/');
+  if (handsOn && handsOn.length === 1) return true;
+
+  const lesson = segmentsAfter(pathname, '/learn/lessons/');
+  if (lesson && lesson.length === 2) return true;
+
+  const test = segmentsAfter(pathname, '/test/');
+  if (test && test.length === 1 && test[0] !== 'history') return true;
+
+  return pathname === '/flashcards/session' || pathname.indexOf('/flashcards/session/') === 0;
+}
+
+/**
+ * Where the Sparky chat widget (its floating button on phones, and the
+ * "Ask Sparky" item in the tablet rail and laptop sidebar) is not offered:
+ * wherever the app chrome is hidden, and on the full chat page itself.
+ * The widget also needs a signed-in child; that check stays with the caller.
+ */
+export function isSparkyWidgetHidden(pathname: string): boolean {
+  return isAppChromeHidden(pathname) || pathname === '/chat' || pathname.startsWith('/chat/');
+}
+
 /** The four tabs of the bottom bar, by where each one goes. */
 export type TabHref = '/home' | '/learn' | '/practice' | '/progress';
 
