@@ -142,13 +142,16 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
   // ── Label widths, measured in the stage's own font (estimated until then) ──
   const [widths, setWidths] = useState<Map<string, number> | null>(null);
   useLayoutEffect(() => {
-    const svg = svgRef.current;
-    if (!svg) return undefined;
+    if (!svgRef.current) return undefined;
     let live = true;
     const measure = () => {
+      // The svg on the page now: it is drawn again when the board moves onto the stage, and a
+      // detached one has no font (the canvas would quietly measure in its own 10 px default).
+      const svg = svgRef.current;
+      const family = svg?.isConnected ? getComputedStyle(svg).fontFamily : '';
       const ctx = document.createElement('canvas').getContext('2d');
-      if (!ctx || !live) return;
-      ctx.font = `800 ${LABEL_PX}px ${getComputedStyle(svg).fontFamily}`;
+      if (!ctx || !live || !family) return;
+      ctx.font = `800 ${LABEL_PX}px ${family}`;
       const next = new Map<string, number>();
       for (const m of scene.stage.measures) for (const t of labelTexts(scene, m)) next.set(t, Math.ceil(ctx.measureText(t).width) + 9);
       setWidths(next);
@@ -171,18 +174,19 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     const fit = () => {
       list.style.fontSize = base + 'px';
       const widest = Math.max(1, ...Array.from(list.querySelectorAll<HTMLElement>('[data-rowbody]')).map((r) => r.scrollWidth));
-      // On the stage the room beside a row's body (the "Check" column, the gaps, the tick)
-      // grows with the type, so solve for the size: body + 4 em fits the width.
-      const px = sl
-        ? Math.max(15, Math.min(base, Math.floor((work.clientWidth - 20) / (widest / base + 4))))
-        : Math.max(15, Math.min(base, Math.floor((base * (work.clientWidth - 56)) / widest)));
+      // The room beside a row's body (the "Check" column, the gaps, the tick) grows with the
+      // type, so solve for the size: body + 4 em fits the width.
+      const px = Math.max(15, Math.min(base, Math.floor((work.clientWidth - 20) / (widest / base + 4))));
       list.style.fontSize = px + 'px';
       setFontPx(px);
     };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(work);
-    return () => ro.disconnect();
+    // Measured again once the handwriting font has loaded (it is wider than the fallback).
+    let live = true;
+    document.fonts?.ready.then(() => { if (live) fit(); });
+    return () => { live = false; ro.disconnect(); };
   }, [scene, base, sl]);
 
   // ── The camera on the working: keep the line being worked on in view ──
@@ -540,6 +544,14 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
       const v = unitTo(a, pts[(ci + pts.length - 1) % pts.length], 9);
       stage.push(<path key={p.id + '-ra' + ci} d={`M ${a[0] + u[0]} ${a[1] + u[1]} L ${a[0] + u[0] + v[0]} ${a[1] + u[1] + v[1]} L ${a[0] + v[0]} ${a[1] + v[1]}`} fill="none" stroke="var(--color-ink)" strokeWidth={1.4} />);
     }
+    // Equal sides: a short mark across the middle of each.
+    for (const e of p.ticks ?? []) {
+      const a = pts[e];
+      const b = pts[(e + 1) % pts.length];
+      const m: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const n = unitTo(a, b, 6);
+      stage.push(<line key={p.id + '-tick' + e} data-equal={`${p.id}:${e}`} x1={m[0] - n[1]} y1={m[1] + n[0]} x2={m[0] + n[1]} y2={m[1] - n[0]} stroke="var(--color-ink)" strokeWidth={2} strokeLinecap="round" />);
+    }
   }
   stage.splice(ghostAt < 0 ? stage.length : ghostAt, 0, ...pieceGhosts);
   stage.push(...pieces);
@@ -563,6 +575,11 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     stage.push(
       <g key={it.id} data-i={it.id}>
         <path d={sectorPath(c, it.r, start, sweep)} fill={TONE_FILL[it.tone]} stroke={on || filled ? TONE_INK[it.tone] : 'none'} strokeWidth={on || filled ? 2 : 0} style={{ transition: 'stroke 300ms' }} />
+        {/* Equal parts: thin spokes cut the angle into its parts. */}
+        {(it.parts ?? 1) > 1 && Array.from({ length: (it.parts ?? 1) - 1 }, (_, k) => {
+          const e = polar(c, it.r, start + (sweep * (k + 1)) / (it.parts ?? 1));
+          return <line key={k} data-spoke={`${it.id}:${k}`} x1={c[0]} y1={c[1]} x2={e[0]} y2={e[1]} stroke={TONE_INK[it.tone]} strokeWidth={1.2} strokeDasharray="3 2" />;
+        })}
         {it.arms && (
           <>
             <line x1={c[0]} y1={c[1]} x2={polar(c, armLength(scene, it), start)[0]} y2={polar(c, armLength(scene, it), start)[1]} stroke="var(--color-ink)" strokeWidth={2.2} strokeLinecap="round" />

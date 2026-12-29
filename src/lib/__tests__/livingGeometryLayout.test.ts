@@ -28,6 +28,10 @@ function allScenes(): GeoScene[] {
   return out;
 }
 
+/** Scenes about angles (their figure is drawn by its angles, not its sides), and those of them that draw a triangle. */
+const ANGLE_KINDS = new Set<GeoScene['kind']>(['angles', 'angleSum', 'angleParts', 'crossing', 'isoBase']);
+const TRIANGLE_ANGLE_KINDS = new Set<GeoScene['kind']>(['angleSum', 'isoBase']);
+
 const overlap = (a: Rect, b: Rect) => a.x0 < b.x1 - 0.01 && b.x0 < a.x1 - 0.01 && a.y0 < b.y1 - 0.01 && b.y0 < a.y1 - 0.01;
 
 function figureSize(scene: GeoScene): { w: number; h: number } {
@@ -62,7 +66,7 @@ describe('geometry stage layout', () => {
 
   it('draws a shape big enough to read, using the height of the stage', () => {
     for (const scene of scenes) {
-      if (scene.kind.startsWith('angle')) continue;
+      if (ANGLE_KINDS.has(scene.kind)) continue;
       const { w, h } = figureSize(scene);
       expect(Math.min(w, h), scene.id).toBeGreaterThanOrEqual(34);
       expect(Math.max(w, h), scene.id).toBeGreaterThanOrEqual(100);
@@ -91,7 +95,7 @@ describe('geometry stage layout', () => {
 
   it('writes each angle of a triangle at its own corner', () => {
     for (const scene of scenes) {
-      if (scene.kind !== 'angleSum') continue;
+      if (!TRIANGLE_ANGLE_KINDS.has(scene.kind)) continue;
       const tri = itemById(scene, 'tri');
       if (tri?.kind !== 'poly') continue;
       const px = tri.pts.map((p): Pt => [scene.stage.map.ox + p[0] * scene.stage.map.sx, scene.stage.map.oy + p[1] * scene.stage.map.sy]);
@@ -108,7 +112,7 @@ describe('geometry stage layout', () => {
 
   it('draws the angles of a triangle within a twentieth of a degree of their labels', () => {
     for (const scene of scenes) {
-      if (scene.kind !== 'angleSum') continue;
+      if (!TRIANGLE_ANGLE_KINDS.has(scene.kind)) continue;
       const tri = itemById(scene, 'tri');
       if (tri?.kind !== 'poly') continue;
       ['a', 'b', 'c'].forEach((id, i) => {

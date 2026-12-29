@@ -57,7 +57,7 @@ export interface Measure {
 
 export type StageItem =
   /** A polygon. A piece may turn over (180° about a point) and land somewhere else. */
-  | { id: string; kind: 'poly'; pts: Pt[]; role: 'figure' | 'box' | 'piece'; turn?: { about: Pt }; rightAngles?: number[] }
+  | { id: string; kind: 'poly'; pts: Pt[]; role: 'figure' | 'box' | 'piece'; turn?: { about: Pt }; rightAngles?: number[]; ticks?: number[] }
   /** A straight segment: a line to stand angles on, the dashed height of a triangle. */
   | { id: string; kind: 'seg'; from: Pt; to: Pt; dashed?: boolean }
   /**
@@ -65,7 +65,7 @@ export type StageItem =
    * degrees, both exact. Its label is `measure`. A corner of a triangle may be torn off and
    * laid at `to` (on a protractor).
    */
-  | { id: string; kind: 'wedge'; at: Pt; start: Q; sweep: Q; r: number; tone: Tone; measure: string; arms?: boolean; to?: { at: Pt; start: Q; r: number } }
+  | { id: string; kind: 'wedge'; at: Pt; start: Q; sweep: Q; r: number; tone: Tone; measure: string; arms?: boolean; to?: { at: Pt; start: Q; r: number }; parts?: number }
   /** A protractor: a quarter turn (90), a half turn (180) or a full turn (360), labelled by `measure`. */
   | { id: string; kind: 'meter'; at: Pt; start: Q; total: Q; r: number; measure: string }
   /** Unit squares filling a rectangle: `cols` along, `rows` down. Drawn only to scale. */
@@ -112,7 +112,8 @@ export interface GeoFrame extends BaseFrame {
   show?: string[];
   /**
    * Where a newly shown number comes from: a measure on the stage ('stage:<id>'), a token
-   * of the working ('L<n>:<id>'), or a constant the scene's rule declares ('rule'). The
+   * of the working ('L<n>:<id>'), a constant the scene's rule declares ('rule'), or how many
+   * equal parts a wedge on show is cut into ('parts:<wedge>', or 'parts' for all of them). The
    * number after "=" on a working line may be worked out (an empty list).
    */
   from?: Record<string, string[]>;
@@ -157,7 +158,32 @@ export type Claim =
   /** The walk goes round every edge once and each edge carries its measure. */
   | { kind: 'walk'; walker: string; poly: string; edges: string[] }
   /** The shape's sides are its labels: the drawn sides are exactly the labelled lengths. */
-  | { kind: 'sides'; poly: string; edges: Array<string | null> };
+  | { kind: 'sides'; poly: string; edges: Array<string | null> }
+  /**
+   * Isosceles: the two ticked edges are drawn equal, and the two corners at the ends of the
+   * third edge carry equal angles (the corners facing the equal sides).
+   */
+  | { kind: 'twins'; poly: string; edges: [number, number]; corners: [string, string] }
+  /**
+   * Equal parts: each wedge is cut into its number of equal parts, every part in every wedge
+   * is the same size, and that size is the protractor's total shared by all the parts.
+   */
+  | { kind: 'parts'; meter: string; wedges: string[] }
+  /**
+   * Two straight lines crossing at the protractor's centre: four wedges round it, each
+   * between the arms of the two lines, opposite wedges equal and next-door wedges making 180.
+   */
+  | { kind: 'crossing'; meter: string; lines: [string, string]; wedges: [string, string, string, string] }
+  /**
+   * Every side of the polygon is drawn in proportion to its label (one scale, to within
+   * `tol` as a fraction), the labels can make the shape (each side shorter than the rest
+   * together), and equal labels are drawn equal.
+   */
+  | { kind: 'shape'; poly: string; edges: string[]; tol: number }
+  /** The labelled sides add up exactly to the perimeter measure. */
+  | { kind: 'perimeter'; edges: string[]; total: string }
+  /** A rectangle cut by dashed lines into `parts` equal pieces along its length, each piece as wide as the breadth. */
+  | { kind: 'blocks'; poly: string; cuts: string[]; length: string; breadth: string; parts: number };
 
 export interface Stage {
   /** Size of the drawing, in pixels. */
@@ -169,7 +195,17 @@ export interface Stage {
   measures: Measure[];
 }
 
-export type GeoKind = 'angles' | 'angleSum' | 'rectArea' | 'rectPerimeter' | 'triArea';
+export type GeoKind = 'angles' | 'angleSum' | 'rectArea' | 'rectPerimeter' | 'triArea'
+  /** The two equal angles of an isosceles triangle, from the third. */
+  | 'isoBase'
+  /** Angles on a line or in a right angle that are so many equal parts. */
+  | 'angleParts'
+  /** Two lines crossing: next-door angles make 180, opposite angles are equal. */
+  | 'crossing'
+  /** The perimeter of a triangle from its sides. */
+  | 'triPerimeter'
+  /** A side from the perimeter (and the other sides, or how they compare). */
+  | 'sideBack';
 
 export interface GeoScene extends SceneBase {
   board: 'geometry';
