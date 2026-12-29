@@ -11,6 +11,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Sparky from '@/components/Sparky';
+import IconButton from '@/components/ui/IconButton';
+import { buttonClass } from '@/components/ui/Button';
 import type { Nudge } from '@/lib/brain/engine';
 import { pickTopNudge } from '@/lib/brain/rules';
 
@@ -82,30 +84,20 @@ export default function NudgeStrip({ nudges }: { nudges: Nudge[] }) {
   return (
     <section
       aria-label="A note from Sparky"
-      className="bg-card rounded-card border-2 border-line p-3 flex items-start gap-3 animate-fade-in"
+      className="ui-card p-3 flex items-start gap-3 animate-fade-in"
     >
       <div className="shrink-0 pt-1" aria-hidden="true">
         <Sparky mood={nudge.sparkyEmotion} size={44} />
       </div>
 
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0 pt-1">
         <p className="text-body font-extrabold leading-snug text-ink">{nudge.message}</p>
-        <Link
-          href={nudge.actionUrl}
-          className="mt-2 inline-flex items-center justify-center min-h-[48px] px-5 rounded-full border-2 border-ink bg-action text-white text-label font-extrabold active:scale-[0.98] transition-transform"
-        >
+        <Link href={nudge.actionUrl} className={buttonClass({ variant: 'secondary', className: 'mt-2.5 px-5' })}>
           {nudge.actionLabel}
         </Link>
       </div>
 
-      <button
-        type="button"
-        onClick={dismiss}
-        aria-label="Not now"
-        className="shrink-0 min-h-[48px] min-w-[48px] flex items-center justify-center rounded-full text-xl font-bold leading-none text-ink-muted active:scale-[0.98] transition-transform"
-      >
-        <span aria-hidden="true">×</span>
-      </button>
+      <IconButton label="Not now" icon="close" onClick={dismiss} />
     </section>
   );
 }
