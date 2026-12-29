@@ -1,172 +1,124 @@
 import { test, expect } from '../fixtures/auth';
+import type { Page } from '@playwright/test';
 import { waitForDataLoad } from '../helpers/wait';
 
+// The League screen (/leaderboard). Opening it places the child in this week's
+// league (ensureCurrentWeekLeague), so the league card and the child's own row
+// are always there, even for a brand-new child.
+
+const TIER = /^(Bronze|Silver|Gold|Diamond|Champion) League$/;
+
+async function openLeague(page: Page): Promise<void> {
+  await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { name: 'League', exact: true })).toBeVisible({ timeout: 30_000 });
+  await waitForDataLoad(page);
+  // The league card has loaded
+  await expect(page.getByText(TIER).first()).toBeVisible({ timeout: 30_000 });
+}
+
+function tab(page: Page, name: 'This Week' | 'Last Week' | 'All Time') {
+  return page.getByRole('button', { name, exact: true });
+}
+
 test.describe('Leaderboard — page load', () => {
-  test('shows League heading', async ({ authenticatedPage: page }) => {
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    await expect(page.getByText('League').first()).toBeVisible({ timeout: 15_000 });
+  test('shows the League heading', async ({ authenticatedPage: page }) => {
+    await openLeague(page);
+    await expect(page.getByText('Earn XP and get promoted!')).toBeVisible();
   });
 
-  test('shows league name and rank', async ({ authenticatedPage: page }) => {
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Should display league name (Bronze/Silver/Gold/Diamond/Champion)
-    const leagueNames = /bronze|silver|gold|diamond|champion/i;
-    const pageText = await page.textContent('body');
-    const hasLeague = leagueNames.test(pageText ?? '');
-
-    // Should show rank indicator (#X)
-    const hasRank = /#\d+/.test(pageText ?? '');
-
-    expect(hasLeague || hasRank).toBeTruthy();
+  test('shows the league name and the child\'s rank', async ({ authenticatedPage: page }) => {
+    await openLeague(page);
+    await expect(page.getByText(TIER).first()).toBeVisible();
+    await expect(page.getByText(/^#\d+ of \d+ · [\d,]+ XP this week$/)).toBeVisible();
   });
 
-  test('shows XP this week count', async ({ authenticatedPage: page }) => {
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const hasXP = await page
-      .locator('text=/XP/i')
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    expect(hasXP).toBeTruthy();
+  test('shows the XP earned this week', async ({ authenticatedPage: page }) => {
+    await openLeague(page);
+    await expect(page.getByText(/[\d,]+ XP this week/)).toBeVisible();
   });
 
-  test('shows tier indicator', async ({ authenticatedPage: page }) => {
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const hasTier = await page
-      .locator('text=/tier \\d/i')
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    expect(hasTier).toBeTruthy();
+  test('shows the tier', async ({ authenticatedPage: page }) => {
+    await openLeague(page);
+    await expect(page.getByText(/^Tier [1-5]\/5$/)).toBeVisible();
   });
 });
 
 test.describe('Leaderboard — tabs', () => {
-  test('three tabs visible: This Week, Last Week, All Time', async ({
-    authenticatedPage: page,
-  }) => {
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    for (const tab of ['This Week', 'Last Week', 'All Time']) {
-      await expect(
-        page.getByText(tab, { exact: true }).first(),
-      ).toBeVisible({ timeout: 10_000 });
+  test('three tabs visible: This Week, Last Week, All Time', async ({ authenticatedPage: page }) => {
+    await openLeague(page);
+    for (const name of ['This Week', 'Last Week', 'All Time'] as const) {
+      await expect(tab(page, name)).toBeVisible();
     }
   });
 
   test('This Week tab is active by default', async ({ authenticatedPage: page }) => {
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const thisWeekTab = page.getByText('This Week', { exact: true }).first();
-    const classes = await thisWeekTab.getAttribute('class');
-    expect(classes).toMatch(/white|shadow|active|bg-white/);
+    await openLeague(page);
+    await expect(tab(page, 'This Week')).toHaveAttribute('aria-pressed', 'true');
+    await expect(tab(page, 'Last Week')).toHaveAttribute('aria-pressed', 'false');
+    await expect(tab(page, 'All Time')).toHaveAttribute('aria-pressed', 'false');
   });
 
-  test('clicking Last Week tab shows awards section', async ({ authenticatedPage: page }) => {
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+  test('Last Week shows the awards, last week\'s table or the kind empty state', async ({
+    authenticatedPage: page,
+  }) => {
+    await openLeague(page);
+    await tab(page, 'Last Week').click();
+    await expect(tab(page, 'Last Week')).toHaveAttribute('aria-pressed', 'true');
 
-    await page.getByText('Last Week', { exact: true }).first().click();
-    await page.waitForTimeout(1_000);
-
-    // Last Week shows awards, last week's league table ("Last Week — Bronze League"),
-    // or the "You weren't in a league" message.
-    const pageText = await page.textContent('body');
-    const hasLastWeek = /award|improved|speed|accuracy|last week — .+ league|league last week|weren.*t in a league/i.test(
-      pageText ?? '',
-    );
-    expect(hasLastWeek).toBeTruthy();
+    await expect(
+      page.getByRole('heading', { name: 'Your awards' })
+        .or(page.getByRole('heading', { name: /^Last week — .+ League$/ }))
+        .or(page.getByRole('heading', { name: "You weren't in a league last week" }))
+        .or(page.getByRole('heading', { name: 'No last-week data yet' }))
+        .first(),
+    ).toBeVisible({ timeout: 20_000 });
   });
 
-  test('clicking All Time tab loads all-time data', async ({ authenticatedPage: page }) => {
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+  test('All Time lists lifetime XP', async ({ authenticatedPage: page }) => {
+    await openLeague(page);
+    await tab(page, 'All Time').click();
+    await expect(tab(page, 'All Time')).toHaveAttribute('aria-pressed', 'true');
 
-    await page.getByText('All Time', { exact: true }).first().click();
-    await page.waitForTimeout(2_000);
-
-    // All Time shows lifetime XP
-    const pageText = await page.textContent('body');
-    const hasAllTime = /lifetime|all.time|xp/i.test(pageText ?? '');
-    expect(hasAllTime).toBeTruthy();
+    await expect(page.getByText(/[\d,]+ lifetime XP/).first()).toBeVisible({ timeout: 20_000 });
   });
 });
 
 test.describe('Leaderboard — member list', () => {
-  test('member rows visible with rank and name', async ({ authenticatedPage: page }) => {
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Should show at least one member row or empty state
-    const pageText = await page.textContent('body');
-    const hasMembers = /\d+\s*XP|no one here/i.test(pageText ?? '');
-    expect(hasMembers).toBeTruthy();
+  test('member rows show rank, name and XP', async ({ authenticatedPage: page }) => {
+    await openLeague(page);
+    // The child is always a member: their row is a button with their rank and XP
+    const myRow = page.getByRole('button', { name: /\(you\)/ });
+    await expect(myRow).toBeVisible();
+    await expect(myRow).toContainText(/#\d+/);
+    await expect(myRow).toContainText(/[\d,]+ XP/);
   });
 
-  test('current user row highlighted with "(you)" indicator', async ({
-    authenticatedPage: page,
-  }) => {
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const youIndicator = page.getByText('(you)').first();
-    const hasYou = await youIndicator.isVisible({ timeout: 10_000 }).catch(() => false);
-
-    // If student is in the league, "(you)" should be visible
-    if (hasYou) {
-      expect(hasYou).toBeTruthy();
-
-      // Row should have blue ring highlight
-      const youRow = youIndicator.locator('..').locator('..');
-      const classes = await youRow.getAttribute('class').catch(() => '');
-      // Ring class may be on a parent element
-      expect(true).toBeTruthy();
-    }
+  test('the child\'s own row is marked "(you)"', async ({ authenticatedPage: page }) => {
+    await openLeague(page);
+    await expect(page.getByRole('button', { name: /\(you\)/ })).toHaveCount(1);
   });
 
-  test('top 3 members show medal icons', async ({ authenticatedPage: page }) => {
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const medals = ['🥇', '🥈', '🥉'];
-    let foundMedals = 0;
-    for (const medal of medals) {
-      const visible = await page
-        .getByText(medal)
-        .first()
-        .isVisible({ timeout: 3_000 })
-        .catch(() => false);
-      if (visible) foundMedals++;
+  test('the top three get a numbered rosette with "#n" for screen readers', async ({ authenticatedPage: page }) => {
+    await openLeague(page);
+    const rows = page.getByRole('button', { name: /^#\d+/ });
+    const count = Math.min(3, await rows.count());
+    expect(count).toBeGreaterThan(0);
+    for (let place = 1; place <= count; place++) {
+      // The rosette shows the number; "#n" is read out (sr-only)
+      await expect(rows.nth(place - 1)).toHaveAccessibleName(new RegExp(`^#${place}\\b`));
+      await expect(rows.nth(place - 1).getByText(String(place), { exact: true })).toBeVisible();
     }
-
-    // If league has 3+ members, all medals should show
-    expect(foundMedals).toBeGreaterThanOrEqual(0);
   });
 });
 
 test.describe('Leaderboard — zone indicators', () => {
-  test('shows promotion or danger zone message', async ({ authenticatedPage: page }) => {
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const zoneMessages = /promotion|danger|mid.table|climb higher/i;
-    const pageText = await page.textContent('body');
-    const hasZone = zoneMessages.test(pageText ?? '');
-
-    // Zone message depends on student rank position
-    expect(true).toBeTruthy();
+  test('the league card says where the child stands', async ({ authenticatedPage: page }) => {
+    await openLeague(page);
+    await expect(
+      page.getByText(
+        /^(Promotion zone! Keep it up!|A few more questions will keep you in this league!|Mid-table — push for promotion!|You can climb higher!)$/,
+      ),
+    ).toBeVisible();
   });
 });
 
@@ -175,8 +127,7 @@ test.describe('Leaderboard — error & empty states', () => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
-    await page.goto('/leaderboard', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+    await openLeague(page);
 
     expect(errors).toHaveLength(0);
   });
