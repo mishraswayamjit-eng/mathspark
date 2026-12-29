@@ -202,7 +202,7 @@ describe('mutation: each new rule catches a broken scene', () => {
     const long = ratio.bars.find((b) => b.name.length > 8);
     expect(long).toBeDefined();
     expect(brokenBar(ratio, (s) => { s.bars.find((b) => b.name === long!.name)!.name = 'Chandrasekhar'; })).toMatch(/too long for a phone/);
-    expect(brokenBar(ratio, (s) => { s.large = false; })).toMatch(/too long for a phone/);
+    expect(brokenBar(ratio, (s) => { delete s.large; })).toMatch(/too long for a phone/);
   });
   it('steps: every person moves by the step, and the asked total follows', () => {
     expect(brokenBar(sum, (s) => { s.facts!.steps!.known = Q(26); })).toMatch(/total asked is not the known total moved/);
