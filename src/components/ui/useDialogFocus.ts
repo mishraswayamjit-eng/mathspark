@@ -10,10 +10,16 @@ import { useEffect, useRef, type RefObject } from 'react';
 //   - Escape calls `onClose`;
 //   - when it closes, focus goes back to whatever opened it.
 // Mount the dialog when it opens (the hook runs once per mount).
+// Dialogs can open over dialogs (the voice sheet over a lesson): only the one
+// opened last answers Tab and Escape, and its Escape does not reach the page's
+// own key handlers.
 //
 //   const ref = useRef<HTMLDivElement>(null);
 //   useDialogFocus(ref, onClose);
 //   return <div ref={ref} role="dialog" aria-modal="true" tabIndex={-1}>…</div>;
+
+/** Open dialogs, oldest first. Only the last one handles keys. */
+const openDialogs: HTMLElement[] = [];
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -29,11 +35,14 @@ export function useDialogFocus(ref: RefObject<HTMLElement>, onClose: () => void)
     const focusables = () =>
       Array.from(node.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.getClientRects().length > 0);
 
+    openDialogs.push(node);
     (focusables()[0] ?? node).focus();
 
     function onKey(e: KeyboardEvent) {
+      if (openDialogs[openDialogs.length - 1] !== node) return;
       if (e.key === 'Escape') {
         e.preventDefault();
+        e.stopPropagation();
         closeRef.current();
         return;
       }
@@ -59,6 +68,8 @@ export function useDialogFocus(ref: RefObject<HTMLElement>, onClose: () => void)
     document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('keydown', onKey);
+      const at = openDialogs.lastIndexOf(node);
+      if (at >= 0) openDialogs.splice(at, 1);
       if (opener && document.contains(opener)) opener.focus();
     };
   }, [ref]);

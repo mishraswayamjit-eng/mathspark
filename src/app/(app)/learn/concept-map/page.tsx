@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback, useRef, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Card from '@/components/ui/Card';
 import ListRow from '@/components/ui/ListRow';
 import IconButton from '@/components/ui/IconButton';
+import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import EmptyState from '@/components/ui/EmptyState';
 import LoadingState from '@/components/ui/LoadingState';
 import { masteryBand, type MasteryBand } from '@/lib/masteryBand';
@@ -467,27 +468,40 @@ export default function ConceptMapPage() {
 
       {/* ── Concept Detail Sheet: from the bottom on phone, from the right on tablet and laptop ── */}
       {(detail || detailLoading) && (
-        <div
-          className="fixed inset-0 z-[60] flex items-end justify-center tab:items-stretch tab:justify-end"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Concept details"
-        >
-          {/* Backdrop */}
-          <div className="absolute inset-0 bg-ink/40" onClick={closeSheet} />
-          {/* Sheet */}
-          <div className="relative w-full max-w-[560px] tab:w-[460px] tab:max-w-[calc(100vw-2rem)] bg-card rounded-t-card tab:rounded-t-none tab:rounded-l-card border-2 border-b-0 tab:border-b-2 tab:border-r-0 border-ink max-h-[90vh] tab:max-h-none tab:h-full overflow-y-auto overscroll-contain animate-slide-up">
-            {detailLoading && !detail ? (
-              <div className="p-5">
-                <LoadingState rows={3} label="Getting the concept ready" />
-              </div>
-            ) : detail ? (
-              <ConceptDetailSheet detail={detail} onClose={() => setDetail(null)} onNavigate={openDetail} />
-            ) : null}
-          </div>
-        </div>
+        <ConceptSheetFrame onClose={closeSheet}>
+          {detailLoading && !detail ? (
+            <div className="p-5">
+              <LoadingState rows={3} label="Getting the concept ready" />
+            </div>
+          ) : detail ? (
+            <ConceptDetailSheet detail={detail} onClose={() => setDetail(null)} onNavigate={openDetail} />
+          ) : null}
+        </ConceptSheetFrame>
       )}
     </>
+  );
+}
+
+/** The sheet's frame: a modal dialog (focus inside, Escape closes, focus back to the concept tapped). */
+function ConceptSheetFrame({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useDialogFocus(ref, onClose);
+  return (
+    <div
+      ref={ref}
+      tabIndex={-1}
+      className="fixed inset-0 z-[60] flex items-end justify-center tab:items-stretch tab:justify-end focus:outline-none"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Concept details"
+    >
+      {/* Backdrop */}
+      <div className="absolute inset-0 bg-ink/40" onClick={onClose} aria-hidden="true" />
+      {/* Sheet */}
+      <div className="relative w-full max-w-[560px] tab:w-[460px] tab:max-w-[calc(100vw-2rem)] bg-card rounded-t-card tab:rounded-t-none tab:rounded-l-card border-2 border-b-0 tab:border-b-2 tab:border-r-0 border-ink max-h-[90vh] tab:max-h-none tab:h-full overflow-y-auto overscroll-contain animate-slide-up tab:animate-slide-left">
+        {children}
+      </div>
+    </div>
   );
 }
 

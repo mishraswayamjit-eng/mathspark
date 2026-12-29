@@ -58,7 +58,8 @@ export function SessionTopBar({
           <TopicSticker topic={topic} size="sm" />
         </span>
         <div className="min-w-0">
-          <p className="font-display text-title text-ink leading-tight truncate" title={title}>{title}</p>
+          {/* The screen's one top-level heading (where the child is). */}
+          <h1 className="font-display text-title text-ink leading-tight truncate" title={title}>{title}</h1>
           {chapterName ? (
             <p className="text-caption font-bold text-ink-muted truncate" title={chapterName} data-testid="practice-chapter">
               {chapterName}

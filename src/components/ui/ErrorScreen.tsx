@@ -74,7 +74,9 @@ export default function ErrorScreen({
   const card = (
     <div className={`w-full max-w-[460px] ${children ? 'space-y-3' : ''}`}>
       <Card pop pad="lg">
-        <EmptyState bare icon={icon} mood={mood} title={title} line={line} action={act} />
+        {/* With the page's own header above it, the title is a section heading;
+            alone on the screen it is the page's heading. */}
+        <EmptyState bare icon={icon} mood={mood} title={title} line={line} action={act} titleAs={header ? 'h2' : 'h1'} />
       </Card>
       {children}
     </div>

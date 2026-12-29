@@ -73,7 +73,7 @@ export default function PageHeader({
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-ink px-4 min-h-[64px] py-2 flex items-center tab:min-h-0 ${
+      className={`sticky top-0 z-40 bg-ink [--focus-ring:var(--color-sparky)] tab:[--focus-ring:var(--color-action)] px-4 min-h-[64px] py-2 flex items-center tab:min-h-0 ${
         column ? 'tab:px-8 lap:px-12' : ''
       } ${
         pinned
@@ -102,7 +102,7 @@ export default function PageHeader({
         ) : null}
       </div>
       {pinned ? (
-        <div className="shrink-0 flex items-center tab:bg-ink tab:rounded-control tab:min-h-[48px] tab:px-3 tab:py-1.5">
+        <div className="shrink-0 flex items-center tab:bg-ink tab:[--focus-ring:var(--color-sparky)] tab:rounded-control tab:min-h-[48px] tab:px-3 tab:py-1.5">
           {right}
         </div>
       ) : null}

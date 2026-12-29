@@ -18,5 +18,10 @@ export default function PricingPage() {
   }, [router]);
   if (!MONETIZATION_ENABLED) return null;
 
-  return <PricingView />;
+  // The front-door pages sit outside the app shell, so the page gives its own <main>.
+  return (
+    <main id="main-content">
+      <PricingView />
+    </main>
+  );
 }

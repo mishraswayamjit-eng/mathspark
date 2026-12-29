@@ -23,8 +23,9 @@ interface Particle {
 }
 
 const VARIANT_CONFIG = {
-  full: { count: 30, minSize: 6, maxSize: 12, duration: 1800, baseDur: 1.2, durRange: 0.6, delayRange: 0.4 },
-  mini: { count: 12, minSize: 4, maxSize: 8,  duration: 1000, baseDur: 0.7, durRange: 0.3, delayRange: 0.2 },
+  // A short burst (design/DESIGN.md, Motion): every piece has landed within 600ms.
+  full: { count: 30, minSize: 6, maxSize: 12, duration: 600, baseDur: 0.4, durRange: 0.1, delayRange: 0.1 },
+  mini: { count: 12, minSize: 4, maxSize: 8,  duration: 500, baseDur: 0.35, durRange: 0.05, delayRange: 0.1 },
 } as const;
 
 function makeParticles(variant: 'full' | 'mini'): Particle[] {

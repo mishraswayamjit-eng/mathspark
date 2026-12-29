@@ -11,7 +11,7 @@ import Glyph, { type GlyphValue } from './Glyph';
 //   <EmptyState title="No practice yet" line="Try a few questions." action={{ label: 'Start practising', href: '/practice' }} />
 //   <EmptyState title="Nothing saved" icon="book" bare />
 //
-// The title is always an <h2>.
+// The title is an <h2>; `titleAs="h1"` when it is the page's only heading (a full-page error).
 
 export interface EmptyStateProps {
   title: string;
@@ -24,9 +24,12 @@ export interface EmptyStateProps {
   /** Inside a card that already has a border. */
   bare?: boolean;
   children?: ReactNode;
+  /** The title's heading level. Default h2; h1 when nothing else on the page is a heading. */
+  titleAs?: 'h1' | 'h2';
 }
 
-export default function EmptyState({ title, line, mood = 'encouraging', icon, action, bare = false, children }: EmptyStateProps) {
+export default function EmptyState({ title, line, mood = 'encouraging', icon, action, bare = false, children, titleAs = 'h2' }: EmptyStateProps) {
+  const Title = titleAs;
   return (
     <div
       className={`flex flex-col items-center text-center gap-2 ${
@@ -43,7 +46,7 @@ export default function EmptyState({ title, line, mood = 'encouraging', icon, ac
       ) : (
         <Sparky mood={mood} size={72} />
       )}
-      <h2 className="font-display text-title text-ink">{title}</h2>
+      <Title className="font-display text-title text-ink">{title}</Title>
       {line ? <p className="text-label text-ink-muted max-w-[32ch]">{line}</p> : null}
       {children}
       {action ? (

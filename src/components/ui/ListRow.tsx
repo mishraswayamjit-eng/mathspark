@@ -104,11 +104,12 @@ export default function ListRow({
   const tappable = !disabled && (href !== undefined || onClick !== undefined);
   const fam: TopicFamily | null = family ?? (topic !== undefined ? topicFamily(topic) : null);
   const frame = [
-    'w-full text-left flex items-center gap-3 bg-card rounded-card border-2 px-4 py-3 min-h-[64px]',
+    'w-full text-left flex items-center gap-3 rounded-card border-2 px-4 py-3 min-h-[64px]',
     fam ? topicFamilyClasses(fam).scope : '',
-    pop ? 'border-ink shadow-hard' : 'border-line',
+    // Disabled is flat, not faded (as Button): a soft fill and the dashed
+    // "not yet" outline, with the words at full strength so they stay readable.
+    disabled ? 'bg-soft border-dashed border-line' : pop ? 'bg-card border-ink shadow-hard' : 'bg-card border-line',
     tappable ? 'hover:border-ink transition-[border-color,transform] duration-150 active:scale-[0.98]' : '',
-    disabled ? 'opacity-60' : '',
     className,
   ]
     .filter(Boolean)

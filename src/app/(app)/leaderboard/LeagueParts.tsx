@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useState, type ReactNode, type Ref } from 'react';
+import React, { useCallback, useRef, useState, type ReactNode, type Ref } from 'react';
 import Confetti from '@/components/Confetti';
 import Sparky from '@/components/Sparky';
 import PageHeader from '@/components/ui/PageHeader';
@@ -8,6 +8,7 @@ import { WidePage } from '@/components/ui/PageColumn';
 import Panes from '@/components/ui/Panes';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
+import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import IconButton from '@/components/ui/IconButton';
 import SectionTitle from '@/components/ui/SectionTitle';
 import EmptyState from '@/components/ui/EmptyState';
@@ -84,13 +85,34 @@ export function AwardRow({ type, value }: { type: string; value: string }) {
 
 // ── Avatar ────────────────────────────────────────────────────────────────────
 
+/**
+ * White on a stored avatar colour can be faint (orange, amber): the initial is
+ * drawn in white or ink, whichever stands out more. The better of the two is
+ * always at least 3.7:1, so a large, bold initial (19px and up) passes AA.
+ * Colours that are not #rrggbb keep white.
+ */
+export function initialOnColour(color: string): 'text-white' | 'text-ink' {
+  const m = /^#([0-9a-f]{6})$/i.exec(color.trim());
+  if (!m) return 'text-white';
+  const n = parseInt(m[1], 16);
+  const lin = (v: number) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  };
+  const lum = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  // Ink is var(--color-ink), #1d2a4d: relative luminance 0.0237.
+  const onWhite = 1.05 / (lum + 0.05);
+  const onInk = (lum + 0.05) / (0.0237 + 0.05);
+  return onWhite >= onInk ? 'text-white' : 'text-ink';
+}
+
 export const Avatar = React.memo(function Avatar({ name, color, size = 40 }: { name: string; color: string; size?: number }) {
   const initial = name ? name[0].toUpperCase() : '?';
   return (
     <span
-      className="rounded-full flex items-center justify-center font-extrabold text-white border-2 border-ink shrink-0"
+      className={`rounded-full flex items-center justify-center font-extrabold ${initialOnColour(color)} border-2 border-ink shrink-0`}
       // The child's own stored avatar colour.
-      style={{ width: size, height: size, backgroundColor: color, fontSize: size * 0.4 }}
+      style={{ width: size, height: size, backgroundColor: color, fontSize: Math.max(19, size * 0.5) }}
       aria-hidden="true"
     >
       {initial}
@@ -385,16 +407,20 @@ export function PromotionOverlay({
 }) {
   const [showConfetti, setShowConfetti] = useState(true);
   const toTier = Number(Object.keys(TIER_NAMES).find((k) => TIER_NAMES[Number(k)] === to) ?? 0);
+  const ref = useRef<HTMLDivElement>(null);
+  useDialogFocus(ref, onDismiss);
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/70 px-6"
+      ref={ref}
+      tabIndex={-1}
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/70 px-6 focus:outline-none"
       role="dialog"
       aria-modal="true"
       aria-labelledby="promotion-title"
     >
       {showConfetti && <Confetti onDone={() => setShowConfetti(false)} />}
-      <Card pop pad="lg" className="w-full max-w-sm text-center animate-pop-in">
+      <Card pop pad="lg" className="w-full max-w-sm text-center animate-card-pop">
         <div className="flex justify-center mb-2">
           <Sparky mood="cheering" size={96} />
         </div>

@@ -76,7 +76,7 @@ function FrequencyRow({ name, percentage, count, quiet = false }: { name: string
       </div>
       <div className="h-4 mt-1 rounded-full border-2 border-ink bg-card overflow-hidden" aria-hidden="true">
         <div
-          className={`h-full rounded-full transition-[width] duration-700 ${quiet ? 'bg-line' : 'bg-action'}`}
+          className={`h-full rounded-full transition-[width] duration-500 ${quiet ? 'bg-line' : 'bg-action'}`}
           style={{ width: `${Math.max(percentage, 3)}%` }}
         />
       </div>
