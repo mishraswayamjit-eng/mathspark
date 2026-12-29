@@ -46,6 +46,11 @@ const config: Config = {
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    // The two files that hand out whole class names for screens to use
+    // (topicFamilyClasses, masteryBand). Without them Tailwind never sees
+    // `bg-topic-parts` and friends and does not generate them.
+    './src/data/topicColors.ts',
+    './src/lib/masteryBand.ts',
   ],
   theme: {
     extend: {
@@ -80,6 +85,18 @@ const config: Config = {
         tile:    radius('tile'),
         control: radius('control'),
         card:    radius('card'),
+      },
+      // PencilPath (src/components/ui/PencilPath.tsx): the pencil line draws on
+      // once. The start offset is the element's --pp-from (the share drawn).
+      // Use as `motion-safe:animate-pencil-draw` only.
+      keyframes: {
+        'pencil-draw': {
+          from: { strokeDashoffset: 'var(--pp-from, 1)' },
+          to: { strokeDashoffset: '0' },
+        },
+      },
+      animation: {
+        'pencil-draw': 'pencil-draw 600ms ease-out both',
       },
       boxShadow: {
         'hard-xs': shadow('hard-xs'),
