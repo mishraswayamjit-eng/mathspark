@@ -3,6 +3,8 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import gsap from 'gsap';
 import type { LivingBoardProps } from '../boardViews';
+import { topicFamilyClasses } from '@/data/topicColors';
+import { boxRoomOf, onStage } from './stage';
 import { factorBoardAt, type FactorBoardState } from '@/lib/living/factors/state';
 import { BOARD_W, factorLayout, middleSlots, type Ellipse, type FactorLayout, type Pt } from '@/lib/living/factors/layout';
 import { lineSource, type FactorAsk, type FactorMiss, type FactorScene, type Region, type Side } from '@/lib/living/factors/types';
@@ -28,6 +30,16 @@ import DigitBoard from './DigitBoard';
  * lines under it, so on a phone all of it fits). Earlier stages fade a little. Only
  * transform and opacity are animated. With reduced motion, each move simply appears in place, and a
  * working note stays on show above the number it made.
+ *
+ * Everything is placed in board units (factorLayout, BOARD_W wide) and the board is scaled as a
+ * whole to its box, so moves land in the right place at any size. On the lesson stage (the board
+ * sizing contract, src/components/living/LivingScene.tsx) the board fills the box: it is as wide
+ * as the box allows and tall enough to show what each move needs (lay.fit), up to STAGE_MAX_SCALE,
+ * on graph paper with the comparing family's colours, and the row being written is marked with
+ * the mint highlighter. In a column (phones, the practice sheet) it is drawn at phone size as before.
+ * The trees, the Venn and the rows under it stay one picture: side by side they would have to be
+ * drawn smaller than this in every stage box (about 630px wide from 1180px), so the camera keeps
+ * stepping down the one column instead.
  */
 
 /** How long one move takes, and how long a working note is held before it drops in. */
@@ -40,6 +52,10 @@ const TINT: Record<Side, string> = {
   1: 'var(--color-strong-soft)',
 };
 const BOTH_FILL = 'linear-gradient(90deg, color-mix(in srgb, var(--color-action) 16%, var(--color-card)) 50%, var(--color-strong-soft) 50%)';
+/** The tree board's largest scale on the stage. */
+const STAGE_MAX_SCALE = 2.4;
+const COMPARING = topicFamilyClasses('comparing');
+
 const PRIME_D = 30;
 const COMPOSITE_W = 46;
 const NODE_H = 26;
@@ -68,6 +84,10 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
   const notesRef = useRef<Map<string, HTMLElement>>(new Map());
   const [scale, setScale] = useState(1);
   const [stageW, setStageW] = useState(BOARD_W);
+  const [stage, setStage] = useState(false);
+  const fitRef = useRef<(() => void) | null>(null);
+  const stageOnRef = useRef(false);
+  const boxWRef = useRef(0);
 
   const lay = useMemo(() => factorLayout(scene), [scene]);
   const state = useMemo(() => factorBoardAt(scene, cursor), [scene, cursor]);
@@ -82,14 +102,26 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
     const fit = () => {
       const w = stage.clientWidth;
       const h = stage.clientHeight;
+      const room = boxRoomOf(stage);
+      const big = onStage(room, size, stageOnRef.current && room.boardW === boxWRef.current);
+      stageOnRef.current = big;
+      boxWRef.current = room.boardW;
+      setStage(big);
       setStageW(w);
-      setScale(Math.min(1.3, Math.max(0.6, Math.min((w - 8) / BOARD_W, h > 0 ? h / lay.fit : Infinity))));
+      // On the stage: as wide as the box allows and tall enough for what a move needs.
+      // At phone size: as it always was.
+      setScale(big
+        ? Math.max(0.6, Math.min(STAGE_MAX_SCALE, (w - 16) / BOARD_W, h > 0 ? h / lay.fit : Infinity))
+        : Math.min(1.3, Math.max(0.6, Math.min((w - 8) / BOARD_W, h > 0 ? h / lay.fit : Infinity))));
     };
+    fitRef.current = fit;
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(stage);
     return () => ro.disconnect();
-  }, [lay.fit]);
+  }, [lay.fit, size]);
+  // The box may change --board-h without changing the board's size: look again after every render.
+  useLayoutEffect(() => { fitRef.current?.(); });
 
   // ── Moves ─────────────────────────────────────────────────────────────────
   useLayoutEffect(() => {
@@ -308,7 +340,7 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
     return () => tweens.forEach((t) => t.progress(1).kill());
     // One run per move; the board state is derived from the cursor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cursorKey, scale]);
+  }, [cursorKey, scale, stage]);
 
   // ── A choice that doesn't work, played out ────────────────────────────────
   useLayoutEffect(() => {
@@ -375,7 +407,7 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
     };
     // Drawn over the board as it stands when the choice is made.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [miss, lay, scene, reducedMotion]);
+  }, [miss, lay, scene, reducedMotion, scale, stage]);
 
   // ── Drawing ───────────────────────────────────────────────────────────────
   const lit = (k: string) => state.lifts.has(k);
@@ -388,11 +420,16 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
   const sideOf = (s: Side) => (s === 0 ? left : right);
   const labelFor = (l: number) => scene.lines[l];
   const heightClass = size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]';
+  /** On the stage: the row being written, marked with the mint highlighter. */
+  const writing = (l: number) => stage && l === state.current && (state.visible.get(l)?.size ?? 0) > 0;
 
   return (
     <div
       ref={stageRef}
-      className={`relative overflow-hidden ${heightClass}`}
+      className={stage ? `relative overflow-hidden bg-paper ${COMPARING.scope}` : `relative overflow-hidden ${heightClass}`}
+      style={stage ? { width: '100%', height: 'var(--board-h)' } : undefined}
+      data-board-fit={stage ? 'stage' : undefined}
+      data-layout={stage ? 'stage' : undefined}
       role="img"
       aria-label={`Factor trees and a Venn diagram for ${scene.numbers[0]} and ${scene.numbers[1]}`}
     >
@@ -423,7 +460,7 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
                     data-branch={n.id}
                     x1={a.x + (b.x - a.x) * k1} y1={a.y + (b.y - a.y) * k1}
                     x2={b.x - (b.x - a.x) * k2} y2={b.y - (b.y - a.y) * k2}
-                    stroke="var(--color-ink-muted)" strokeWidth={2} strokeLinecap="round"
+                    stroke={stage ? 'var(--t-deep)' : 'var(--color-ink-muted)'} strokeWidth={2} strokeLinecap="round"
                     pathLength={1} strokeDasharray="1"
                     style={{ visibility: state.grown.has(n.id) ? 'visible' : 'hidden' }}
                   />
@@ -459,7 +496,8 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
                     visibility: state.grown.has(n.id) ? 'visible' : 'hidden',
                     color: n.prime ? INK[n.of] : 'var(--color-ink)',
                     borderRadius: 999,
-                    background: n.prime ? 'var(--color-card)' : 'var(--color-soft)',
+                    background: n.prime ? 'var(--color-card)' : stage ? 'var(--t-wash)' : 'var(--color-soft)',
+                    boxShadow: !n.prime && stage ? 'inset 0 0 0 1.5px var(--t-deep)' : undefined,
                     scale: on ? '1.12' : undefined,
                   }}
                 >
@@ -535,7 +573,12 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
                         key={t.id}
                         data-k={`L${l}:${t.id}`}
                         className={`inline-block ${t.role === 'label' ? 'text-[16px] font-extrabold' : ''}`}
-                        style={{ visibility: shown ? 'visible' : 'hidden', color, scale: on ? '1.15' : undefined, transition: 'scale 300ms' }}
+                        style={{
+                          visibility: shown ? 'visible' : 'hidden', color, scale: on ? '1.15' : undefined, transition: 'scale 300ms',
+                          // On the stage the tokens written so far on the row being written sit on the
+                          // mint highlighter (padding into the gaps, so the band is unbroken).
+                          ...(stage ? { padding: '0 0.14em', margin: '0 -0.14em', background: writing(l) && shown ? 'var(--color-hl-mint)' : undefined } : {}),
+                        }}
                       >
                         {t.text}
                       </span>

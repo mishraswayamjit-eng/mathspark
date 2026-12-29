@@ -6,6 +6,8 @@ import type { LivingBoardProps } from '../boardViews';
 import { digitBoardAt, type DigitBoardState } from '@/lib/living/factors/digitState';
 import { DIGIT_W, ROW_H, digitLayout, type DigitLayout } from '@/lib/living/factors/digitLayout';
 import { parseTileKey, STAR, type DigitRow, type DigitScene } from '@/lib/living/factors/digitTypes';
+import { topicFamilyClasses } from '@/data/topicColors';
+import { boxRoomOf, onStage } from './stage';
 
 /**
  * The digit-test scene of the factor tree board (Living Maths): a divisibility rule worked
@@ -30,12 +32,23 @@ import { parseTileKey, STAR, type DigitRow, type DigitScene } from '@/lib/living
  * long run of tries, say), a small copy of the number, with every digit found so far,
  * stays pinned at the top of the board. Only transform and opacity are animated. With
  * reduced motion, each move simply appears in place.
+ *
+ * Everything is placed in board units (digitLayout, DIGIT_W wide) and the board is scaled as a
+ * whole, so moves land in the right place at any size. On the lesson stage (the board sizing
+ * contract, src/components/living/LivingScene.tsx) the board fills its box: as wide as the box
+ * allows while still showing STAGE_VIEW board units of height (about what a phone shows), on
+ * graph paper in the comparing family's colours, and the rows just written are marked with the
+ * mint highlighter. In a column (phones, the practice sheet) it is drawn at phone size as before.
  */
 
 /** How long one move takes. */
 export const MOVE_MS = 850;
 
 const PLACE_INK = ['var(--color-action)', 'var(--color-strong)'];
+/** On the stage: the least board height kept in view (board units), and the largest scale. */
+const STAGE_VIEW = 240;
+const STAGE_MAX_SCALE = 2.2;
+const COMPARING = topicFamilyClasses('comparing');
 const PLACE_TINT = ['color-mix(in srgb, var(--color-action) 10%, var(--color-card))', 'var(--color-strong-soft)'];
 
 interface Box { x: number; y: number; w: number; h: number }
@@ -49,6 +62,10 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
   const lastKeyRef = useRef<number | null>(null);
   const [scale, setScale] = useState(1);
   const [stageW, setStageW] = useState(DIGIT_W);
+  const [stage, setStage] = useState(false);
+  const fitRef = useRef<(() => void) | null>(null);
+  const stageOnRef = useRef(false);
+  const boxWRef = useRef(0);
 
   const lay = useMemo(() => digitLayout(scene), [scene]);
   /** Is this character a hidden digit (a star, or a solve scene's letter)? */
@@ -71,14 +88,27 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
     if (!stage) return;
     const fit = () => {
       const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      const room = boxRoomOf(stage);
+      const big = onStage(room, size, stageOnRef.current && room.boardW === boxWRef.current);
+      stageOnRef.current = big;
+      boxWRef.current = room.boardW;
+      setStage(big);
       setStageW(w);
-      setScale(Math.min(1.3, Math.max(0.6, (w - 8) / DIGIT_W)));
+      // On the stage: as wide as the box allows, still showing STAGE_VIEW units of height.
+      // At phone size: as it always was.
+      setScale(big
+        ? Math.max(0.6, Math.min(STAGE_MAX_SCALE, (w - 16) / DIGIT_W, h > 0 ? h / STAGE_VIEW : Infinity))
+        : Math.min(1.3, Math.max(0.6, (w - 8) / DIGIT_W)));
     };
+    fitRef.current = fit;
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(stage);
     return () => ro.disconnect();
-  }, []);
+  }, [size]);
+  // The box may change --board-h without changing the board's size: look again after every render.
+  useLayoutEffect(() => { fitRef.current?.(); });
 
   // ── Moves ─────────────────────────────────────────────────────────────────
   useLayoutEffect(() => {
@@ -265,7 +295,7 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
     return () => tweens.forEach((t) => t.progress(1).kill());
     // One run per move; the board state is derived from the cursor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cursorKey, scale]);
+  }, [cursorKey, scale, stage]);
 
   // ── Drawing ───────────────────────────────────────────────────────────────
   const lit = (k: string) => state.lifts.has(k);
@@ -286,8 +316,20 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
     ? `Working out the hidden digits so that ${scene.divisor} divides the number`
     : `Finding the hidden digit so that ${scene.divisor} divides the number`;
 
+  /** On the stage: the rows written by this move, marked with the mint highlighter. */
+  const curFrame = scene.lines[cursor.line]?.frames[cursor.frame];
+  const fresh = new Set(stage ? curFrame?.rows ?? [] : []);
+
   return (
-    <div ref={stageRef} className={`relative overflow-hidden ${heightClass}`} role="img" aria-label={label}>
+    <div
+      ref={stageRef}
+      className={stage ? `relative overflow-hidden bg-paper ${COMPARING.scope}` : `relative overflow-hidden ${heightClass}`}
+      style={stage ? { width: '100%', height: 'var(--board-h)' } : undefined}
+      data-board-fit={stage ? 'stage' : undefined}
+      data-layout={stage ? 'stage' : undefined}
+      role="img"
+      aria-label={label}
+    >
       <div
         className="absolute top-0"
         style={{ width: DIGIT_W, height: lay.height, left: Math.max(0, (stageW - DIGIT_W * scale) / 2), transform: `scale(${scale})`, transformOrigin: '0 0' }}
@@ -365,7 +407,14 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
                   opacity: faded(r.of) ? 0.4 : spent(r) ? 0.5 : 1, transition: 'opacity 600ms',
                 }}
               >
-                <div className="relative flex items-center gap-[0.28em] whitespace-nowrap text-[18px] font-bold tabular-nums">
+                <div className={`relative flex items-center gap-[0.28em] whitespace-nowrap text-[18px] font-bold tabular-nums ${stage ? 'isolate' : ''}`}>
+                  {stage && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-x-2 -inset-y-0.5 rounded-[6px] bg-hl-mint transition-opacity duration-300 motion-reduce:transition-none"
+                      style={{ opacity: shown && fresh.has(r.id) ? 1 : 0, zIndex: -1 }}
+                    />
+                  )}
                   {r.tokens.map((t) => {
                     const struck = state.strikes.has(`r:${r.id}:${t.id}`);
                     return (
