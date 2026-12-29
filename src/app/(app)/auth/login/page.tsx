@@ -70,7 +70,7 @@ function LoginForm() {
       title="Parent sign in"
       backHref="/"
       backLabel="Back to the front page"
-      emoji="⚡"
+      icon="parent"
       heading="Welcome back"
       line="Sign in to see how your child is doing"
       below={

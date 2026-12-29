@@ -113,14 +113,14 @@ export default function StudentLoginPage() {
         title="Student sign in"
         backHref="/"
         backLabel="Back to the front page"
-        emoji="🔒"
+        sparky="kind"
         heading={`Hi ${pinChild.name}!`}
         line="Type your 4-number PIN"
         below={below}
       >
         <form onSubmit={handlePinSubmit} className="space-y-4">
           <PinField
-            id="student-pin" label="Your PIN" autoFocus autoComplete="off"
+            id="student-pin" label="Your PIN" autoFocus autoComplete="off" large
             value={pin} onChange={(v) => { setPin(v); setError(''); }}
           />
           <FormMessage>{error}</FormMessage>
@@ -139,15 +139,15 @@ export default function StudentLoginPage() {
         title="Student sign in"
         backHref="/"
         backLabel="Back to the front page"
-        emoji="👋"
+        sparky="cheering"
         heading="Who are you?"
         line="Tap your name"
         below={below}
       >
         <div className="space-y-3">
           {children.map((child) => (
-            <Button key={child.id} variant="secondary" full disabled={loading} onClick={() => selectChild(child)}>
-              <span aria-hidden="true">🧑‍🎓</span> {child.name}
+            <Button key={child.id} variant="secondary" full icon="child" disabled={loading} onClick={() => selectChild(child)}>
+              {child.name}
             </Button>
           ))}
           <FormMessage>{error}</FormMessage>
@@ -166,7 +166,7 @@ export default function StudentLoginPage() {
       title="Student sign in"
       backHref="/"
       backLabel="Back to the front page"
-      emoji="🌟"
+      sparky="hello"
       heading="Welcome back!"
       line="Type your parent's email to find your profile"
       below={below}

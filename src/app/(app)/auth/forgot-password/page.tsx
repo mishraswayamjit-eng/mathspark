@@ -41,7 +41,7 @@ export default function ForgotPasswordPage() {
         title="Reset password"
         backHref="/auth/login"
         backLabel="Back to parent sign in"
-        emoji="📧"
+        icon="mail"
         heading="Check your email"
         line={
           <>
@@ -59,7 +59,7 @@ export default function ForgotPasswordPage() {
       title="Reset password"
       backHref="/auth/login"
       backLabel="Back to parent sign in"
-      emoji="🔑"
+      icon="lock"
       heading="Forgot your password?"
       line="We'll email you a link to choose a new one"
     >

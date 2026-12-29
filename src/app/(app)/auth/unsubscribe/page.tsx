@@ -56,7 +56,7 @@ function Unsubscribe() {
     return (
       <AuthScreen
         {...HEADER}
-        emoji="✉️"
+        icon="mail"
         heading="This link didn't work"
         line="Please use the unsubscribe link in your most recent MathSpark email."
       >
@@ -67,7 +67,7 @@ function Unsubscribe() {
 
   if (view === 'trouble') {
     return (
-      <AuthScreen {...HEADER} emoji="🔄" heading="We couldn't finish that">
+      <AuthScreen {...HEADER} icon="replay" heading="We couldn't finish that">
         <div className="space-y-4">
           <FormMessage>{TRY_AGAIN}</FormMessage>
           <Button full loading={busy} onClick={() => void change(false)}>Try again</Button>
@@ -80,7 +80,7 @@ function Unsubscribe() {
     return (
       <AuthScreen
         {...HEADER}
-        emoji="📬"
+        icon="mail"
         heading="The weekly email is back on"
         line="You'll hear from us after a week with some practice in it."
       >
@@ -92,7 +92,8 @@ function Unsubscribe() {
   return (
     <AuthScreen
       {...HEADER}
-      emoji="✅"
+      icon="check"
+      iconTone="success"
       heading="You're unsubscribed"
       line="We won't send the weekly email any more. Your child's practice is not affected."
     >
