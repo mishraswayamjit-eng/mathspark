@@ -86,8 +86,9 @@ export interface SparkyArtOptions {
 
 /**
  * Sparky's drawing as SVG elements, without the outer <svg>. Exported for the
- * app icons and share image, which frame him themselves. Uses only plain SVG
- * attributes (no classes, no fragments) so ImageResponse can render it.
+ * app icons and share image, which frame him themselves and call it as a plain
+ * function. It uses only plain SVG elements and attributes (no classes, no
+ * fragments, no nested components) so ImageResponse can render it.
  */
 export function SparkyArt({
   face,
@@ -107,7 +108,7 @@ export function SparkyArt({
 
   return (
     <g strokeLinecap="round" strokeLinejoin="round">
-      {limbs ? <SparkyLimbs face={face} p={p} sw={sw} /> : null}
+      {limbs ? sparkyLimbs({ face, p, sw }) : null}
       {antenna ? (
         <g {...paint('none', p.line)} strokeWidth={sw}>
           <path d="M60 26c0-8 7-9 5-16" />
@@ -140,13 +141,13 @@ export function SparkyArt({
           <rect x="74.5" y="96" width="13" height="8" rx="3.5" fill={p.keyB} />
         </g>
       )}
-      <SparkyFaceArt face={face} cy={cy} p={p} fs={fs} dots={detail !== 'full'} />
+      {sparkyFaceArt({ face, cy, p, fs, dots: detail !== 'full' })}
     </g>
   );
 }
 
 /** Arms (with round sunflower hands), legs and the mood's extras outside the body. */
-function SparkyLimbs({ face, p, sw }: { face: SparkyFace; p: SparkyPalette; sw: number }) {
+function sparkyLimbs({ face, p, sw }: { face: SparkyFace; p: SparkyPalette; sw: number }) {
   const hand = (cx: number, cy: number, k: string) => (
     <circle key={k} cx={cx} cy={cy} r="4.8" {...paint(p.body, p.line)} strokeWidth={sw * 0.85} />
   );
@@ -251,7 +252,7 @@ function SparkyLimbs({ face, p, sw }: { face: SparkyFace; p: SparkyPalette; sw: 
  * The face on the screen, white on ink. `dots`: eyes are solid white dots with
  * bolder lines (small sizes); otherwise the eyes have pupils.
  */
-function SparkyFaceArt({
+function sparkyFaceArt({
   face,
   cy,
   p,
