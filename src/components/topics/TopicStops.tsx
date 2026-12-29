@@ -1,0 +1,159 @@
+import ListRow, { StatusPill } from '@/components/ui/ListRow';
+import Icon, { type IconName } from '@/components/ui/Icon';
+import PencilPath from '@/components/ui/PencilPath';
+import Stamp from '@/components/ui/Stamp';
+import { topicClasses } from '@/data/topicColors';
+import { STOP_STATE_LABEL, type StopLink, type TopicStop } from '@/lib/learn/stops';
+
+// The stops of a topic page, in order (src/lib/learn/stops.ts decides them and
+// their state): each stop is a numbered node, its name, its state, and its rows.
+//
+// The end-to-end tests look for two groups by test id: "topic-group-watch" (the
+// Watch and learn stop, whose heading contains "Watch") and "topic-group-do"
+// (Practise it and Check it), whose first row is always Practise
+// (data-testid="topic-practise"). Every other row keeps "topic-link-<kind>".
+//
+// From `tab` a short pencil line joins one stop's rows to the next stop's node,
+// beside the rows rather than across them, so it never gets in the way of reading.
+// It is pencil (drawn on once) after a stop that is done, a dotted trail otherwise.
+
+export interface TopicStopLink extends StopLink {
+  icon: IconName;
+}
+
+interface TopicStopsProps {
+  topicId: string;
+  stops: TopicStop<TopicStopLink>[];
+}
+
+function StopNode({ stop, topicId }: { stop: TopicStop<TopicStopLink>; topicId: string }) {
+  const tc = topicClasses(topicId);
+  if (stop.state === 'done') {
+    return (
+      <span
+        className={`w-12 h-12 shrink-0 rounded-full grid place-items-center border-[3px] border-card text-ink shadow-[0_0_0_2px_var(--color-ink),3px_4px_0_2px_var(--color-ink)] [--icon-fill:transparent] ${tc.bg}`}
+        aria-hidden="true"
+      >
+        <Icon name="check" size={24} />
+      </span>
+    );
+  }
+  if (stop.state === 'next') {
+    return (
+      <span
+        className="w-12 h-12 shrink-0 rounded-full grid place-items-center border-[3px] border-card bg-action text-white shadow-[0_0_0_2px_var(--color-ink),3px_4px_0_2px_var(--color-ink),0_0_0_8px_var(--color-action-soft)] [--icon-fill:transparent]"
+        aria-hidden="true"
+      >
+        <Icon name="play" size={22} />
+      </span>
+    );
+  }
+  return (
+    <span
+      className="w-12 h-12 shrink-0 rounded-full grid place-items-center bg-card border-2 border-dashed border-ink-muted font-display text-title text-ink-muted"
+      aria-hidden="true"
+    >
+      {stop.number}
+    </span>
+  );
+}
+
+function StopState({ stop, topicId }: { stop: TopicStop<TopicStopLink>; topicId: string }) {
+  if (stop.state === 'done') return <Stamp topic={topicId}>{STOP_STATE_LABEL.done}</Stamp>;
+  if (stop.state === 'next') return <StatusPill label={STOP_STATE_LABEL.next} tone="action" />;
+  return <StatusPill label={STOP_STATE_LABEL.later} />;
+}
+
+function StopSection({
+  stop,
+  topicId,
+  testId,
+  last,
+}: {
+  stop: TopicStop<TopicStopLink>;
+  topicId: string;
+  testId?: string;
+  /** The last stop has no line running on below it. */
+  last: boolean;
+}) {
+  const headingId = `stop-${stop.id}`;
+  const tc = topicClasses(topicId);
+  return (
+    <section aria-labelledby={headingId} data-testid={testId} className="relative scroll-mt-6">
+      {/* From `tab`: the route runs down the margin beside the rows, to the next stop. */}
+      {!last ? (
+        <span
+          aria-hidden="true"
+          className={`hidden tab:block absolute left-[23px] top-[60px] bottom-0 border-l-2 ${
+            stop.state === 'done' ? 'border-ink' : 'border-dotted border-ink-muted/50'
+          }`}
+        />
+      ) : null}
+      <div className="flex items-center gap-3">
+        <StopNode stop={stop} topicId={topicId} />
+        <div className="flex-1 min-w-0">
+          <p className="text-caption font-extrabold text-ink-muted">Stop {stop.number}</p>
+          <h2 id={headingId} className="font-display text-heading text-ink">{stop.title}</h2>
+        </div>
+        <StopState stop={stop} topicId={topicId} />
+      </div>
+      <p className="text-label text-ink-muted mt-2 tab:pl-[60px]">{stop.line}</p>
+      <ul className="space-y-3 mt-3 tab:pl-[60px]">
+        {stop.links.map((link, i) => (
+          <li key={link.href} data-testid={link.kind === 'practise' ? 'topic-practise' : `topic-link-${link.kind}`}>
+            <ListRow
+              href={link.href}
+              icon={link.icon}
+              tileClass={tc.bgWash}
+              title={link.title}
+              sub={link.sub}
+              // "Start" says Practise is ready; when the row already has the indigo go square it is not repeated.
+              status={link.kind === 'practise' && !(stop.state === 'next' && i === 0) ? { label: 'Start', tone: 'action' } : undefined}
+              pop={stop.state === 'next' && i === 0}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** The pencil line from one stop down to the next (from `tab`; decoration). */
+function Joiner({ walked }: { walked: boolean }) {
+  return (
+    <div className="hidden tab:block h-14 pl-3" aria-hidden="true">
+      <PencilPath
+        viewBox="0 0 24 56"
+        d="M12 0C3 14 21 34 12 56"
+        done={walked ? 1 : 0}
+        width={24}
+        height={56}
+        strokeWidth={3}
+      />
+    </div>
+  );
+}
+
+export default function TopicStops({ topicId, stops }: TopicStopsProps) {
+  const watch = stops.find((s) => s.id === 'watch') || null;
+  const rest = stops.filter((s) => s.id !== 'watch');
+
+  return (
+    <div className="space-y-8 tab:space-y-0">
+      {watch ? (
+        <>
+          <StopSection stop={watch} topicId={topicId} testId="topic-group-watch" last={rest.length === 0} />
+          <Joiner walked={watch.state === 'done'} />
+        </>
+      ) : null}
+      <div data-testid="topic-group-do" className="space-y-8 tab:space-y-0">
+        {rest.map((stop, i) => (
+          <div key={stop.id}>
+            <StopSection stop={stop} topicId={topicId} last={i === rest.length - 1} />
+            {i < rest.length - 1 ? <Joiner walked={stop.state === 'done'} /> : null}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

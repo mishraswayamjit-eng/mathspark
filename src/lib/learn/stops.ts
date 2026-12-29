@@ -44,7 +44,7 @@ export interface StopLink {
   sub: string;
 }
 
-export interface TopicStop {
+export interface TopicStop<L extends StopLink = StopLink> {
   id: StopId;
   /** 1-based position among the stops that are shown. */
   number: number;
@@ -54,17 +54,18 @@ export interface TopicStop {
   /** Where the stop itself leads: its first link. */
   href: string;
   state: StopState;
-  /** The stop's links, in order. The practise stop starts with the practice link (kind `practise`). */
-  links: StopLink[];
+  /** The stop's links, in order. The practise stop starts with the practice link. */
+  links: L[];
 }
 
-export interface StopsInput {
+/** `L` is the page's own link type; the stops hand the very same objects back. */
+export interface StopsInput<L extends StopLink = StopLink> {
   /** The page's "Watch" links, in order. */
-  watch: StopLink[];
+  watch: L[];
   /** The page's "Do" links, in order (without Practise). */
-  do: StopLink[];
-  /** The practice for this topic. */
-  practice: { href: string; line: string };
+  do: L[];
+  /** The practice link for this topic (kind `practise`): always the first link of the practise stop. */
+  practice: L;
   /** The child's standing in the topic, or null when it is not known. */
   standing: TopicStanding | null;
   /** True while the child's progress is still arriving. */
@@ -94,18 +95,18 @@ export const STOP_STATE_LABEL: Readonly<Record<StopState, string>> = {
 };
 
 /** The ordered stops for one topic (see the top of this file for the rules). */
-export function buildStops(input: StopsInput): TopicStop[] {
+export function buildStops<L extends StopLink>(input: StopsInput<L>): TopicStop<L>[] {
   const { watch, practice, standing, pending = false } = input;
 
-  const practiseLinks: StopLink[] = [{ kind: 'practise', href: practice.href, title: 'Practise', sub: practice.line }];
-  const checkLinks: StopLink[] = [];
+  const practiseLinks: L[] = [practice];
+  const checkLinks: L[] = [];
   for (let i = 0; i < input.do.length; i++) {
     const link = input.do[i];
     if (CHECK_KINDS.indexOf(link.kind) !== -1) checkLinks.push(link);
     else practiseLinks.push(link);
   }
 
-  const groups: Array<{ id: StopId; links: StopLink[] }> = [];
+  const groups: Array<{ id: StopId; links: L[] }> = [];
   if (watch.length > 0) groups.push({ id: 'watch', links: watch.slice() });
   groups.push({ id: 'practise', links: practiseLinks });
   if (checkLinks.length > 0) groups.push({ id: 'check', links: checkLinks });
@@ -131,7 +132,7 @@ export function buildStops(input: StopsInput): TopicStop[] {
 }
 
 /** The stop that is "next", or null. */
-export function nextStop(stops: TopicStop[]): TopicStop | null {
+export function nextStop<L extends StopLink>(stops: TopicStop<L>[]): TopicStop<L> | null {
   for (let i = 0; i < stops.length; i++) if (stops[i].state === 'next') return stops[i];
   return null;
 }

@@ -11,7 +11,7 @@ const standing = (attempted: number, pct: number): TopicStanding => ({
   band: masteryBand(pct, attempted > 0),
 });
 
-const PRACTICE = { href: '/practice/grade5?subTopic=fraction', line: 'Warm-up → Build → Challenge' };
+const PRACTICE: StopLink = { kind: 'practise', href: '/practice/grade5?subTopic=fraction', title: 'Practise', sub: 'Warm-up → Build → Challenge' };
 
 const FULL: StopsInput = {
   watch: [link('living', '/learn/living/q1?from=topic'), link('lesson'), link('examples'), link('stories')],
@@ -42,7 +42,7 @@ describe('the stops on a topic page', () => {
     const stops = buildStops(FULL);
     expect(stops[0].href).toBe('/learn/living/q1?from=topic');
     expect(stops[1].href).toBe(PRACTICE.href);
-    expect(stops[1].links[0]).toEqual({ kind: 'practise', href: PRACTICE.href, title: 'Practise', sub: PRACTICE.line });
+    expect(stops[1].links[0]).toBe(PRACTICE);
     expect(stops[2].href).toBe('/drill');
     expect(stops[0].links).toEqual(FULL.watch);
   });

@@ -1,0 +1,75 @@
+import Panes from '@/components/ui/Panes';
+import { buildStops } from '@/lib/learn/stops';
+import TopicStandingCard from '@/components/topics/TopicStandingCard';
+import TopicStops, { type TopicStopLink } from '@/components/topics/TopicStops';
+import { standingFor, type StandingNode, type TopicProgressData } from '@/components/topics/topicStanding';
+
+// The body of a topic page, as a page of the notebook (learn.html):
+//
+//   Phone: the standing card (sticker, mastery dots, the one next step), then
+//     the stops stacked.
+//   Tablet and laptop: the stops on the left, the standing card beside them on
+//     the right, staying in view while the stops scroll.
+//
+// No hooks: TopicPageBody hands it the child's progress, and the dev story page
+// (/dev/learn-story) hands it sample progress.
+
+export interface TopicPageViewProps {
+  node: StandingNode;
+  grade: number;
+  extra: boolean;
+  /** The page's "Watch" links and "Do" links (src/app/(app)/topic/[nodeId]/topicContent.ts). */
+  watch: TopicStopLink[];
+  doLinks: TopicStopLink[];
+  practiceHref: string;
+  practiceLine: string;
+  progress: TopicProgressData | null;
+  /** True once the server has answered about the child's progress. */
+  settled: boolean;
+}
+
+export default function TopicPageView({
+  node,
+  grade,
+  extra,
+  watch,
+  doLinks,
+  practiceHref,
+  practiceLine,
+  progress,
+  settled,
+}: TopicPageViewProps) {
+  const standing = standingFor(node, progress);
+  const waiting = !standing && !settled;
+  const stops = buildStops<TopicStopLink>({
+    watch,
+    do: doLinks,
+    practice: { kind: 'practise', href: practiceHref, title: 'Practise', sub: practiceLine, icon: 'practise' },
+    standing,
+    pending: waiting,
+  });
+  const watchFirst = watch.length > 0 ? { href: watch[0].href, title: watch[0].title } : null;
+
+  return (
+    <Panes
+      main={<TopicStops topicId={node.id} stops={stops} />}
+      side={
+        <div className="tab:sticky tab:top-6">
+          <TopicStandingCard
+            topicId={node.id}
+            grade={grade}
+            extra={extra}
+            standing={standing}
+            waiting={waiting}
+            practiceHref={practiceHref}
+            practiceLine={practiceLine}
+            watchFirst={watchFirst}
+          />
+        </div>
+      }
+      tab="minmax(0,1.5fr) minmax(0,1fr)"
+      lap="minmax(0,1fr) 380px"
+      phoneOrder={['side', 'main']}
+    />
+  );
+}

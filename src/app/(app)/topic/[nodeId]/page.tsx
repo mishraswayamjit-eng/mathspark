@@ -2,21 +2,23 @@ import type { Metadata } from 'next';
 import { TOPIC_TREE, type TopicNode } from '@/data/topicTree';
 import { practiceUrlForNode } from '@/lib/brain/practiceUrl';
 import PageHeader from '@/components/ui/PageHeader';
-import ListRow from '@/components/ui/ListRow';
-import SectionTitle from '@/components/ui/SectionTitle';
+import { WidePage } from '@/components/ui/PageColumn';
 import EmptyState from '@/components/ui/EmptyState';
 import { isExtraTopic } from '@/components/topics/TopicList';
-import TopicStandingCard from '@/components/topics/TopicStandingCard';
-import { buildTopicGroups, practiceSummary, type TopicLink } from './topicContent';
+import TopicPageBody from '@/components/topics/TopicPageBody';
+import { buildTopicGroups, practiceSummary } from './topicContent';
 
-// One page per topic: the home of everything for it.
+// One page per topic: the home of everything for it, laid out as a page of the
+// notebook (design/looks/notebook/learn.html).
 //
-//   top    where the child is in the topic (band and meter) and the one next step
-//   Watch  Living Maths ("Watch it move"), the lesson, solved examples, stories
-//   Do     Practise first, then hands-on, concept trainer, skill drill, flashcards, tricks
+//   head   the topic's sticker, where the child is (mastery dots) and the one next step
+//   stops  Watch and learn → Practise it → Check it (src/lib/learn/stops.ts), each
+//          with its rows: Living Maths, the lesson, examples, stories; Practise
+//          first, then hands-on, the concept trainer and tricks; the skill drill
+//          and flashcards
 //
 // The topic tree and the content map are static, so this is a server component.
-// Only the child's own progress (the card at the top) arrives in the browser.
+// Only the child's own progress arrives in the browser (TopicPageBody).
 
 interface TopicPageProps {
   params: { nodeId: string };
@@ -42,18 +44,6 @@ export function generateMetadata({ params }: TopicPageProps): Metadata {
   return { title: node ? node.name : 'Topic' };
 }
 
-function LinkRows({ links }: { links: TopicLink[] }) {
-  return (
-    <>
-      {links.map((link) => (
-        <li key={link.href} data-testid={`topic-link-${link.kind}`}>
-          <ListRow href={link.href} emoji={link.emoji} title={link.title} sub={link.sub} />
-        </li>
-      ))}
-    </>
-  );
-}
-
 export default function TopicPage({ params, searchParams }: TopicPageProps) {
   const node = findNode(params.nodeId);
   const fromLearn = firstValue(searchParams ? searchParams.from : undefined) === 'learn';
@@ -65,7 +55,7 @@ export default function TopicPage({ params, searchParams }: TopicPageProps) {
     return (
       <div className="min-h-screen bg-paper pb-24">
         <PageHeader title="Topic" backHref={backHref} backLabel={backLabel} />
-        <div className="max-w-lg mx-auto px-4 pt-8">
+        <div className="px-4 pt-8">
           <EmptyState
             mood="thinking"
             title="We couldn't find that topic"
@@ -82,53 +72,21 @@ export default function TopicPage({ params, searchParams }: TopicPageProps) {
     ? `${basePracticeHref}${basePracticeHref.indexOf('?') === -1 ? '?' : '&'}sample=true`
     : basePracticeHref;
   const groups = buildTopicGroups(node);
-  const watchFirst = groups.watch.length > 0 ? { href: groups.watch[0].href, title: groups.watch[0].title } : null;
 
   return (
-    <div className="min-h-screen bg-paper pb-24">
-      <PageHeader
-        title={<><span aria-hidden="true">{node.emoji} </span>{node.name}</>}
-        backHref={backHref}
-        backLabel={backLabel}
-      />
-
-      <div className="max-w-lg mx-auto px-4 pt-5 space-y-6">
-        <TopicStandingCard
+    <WidePage className="max-w-[1240px] min-h-screen pb-24 tab:pb-12">
+      <PageHeader title={node.name} backHref={backHref} backLabel={backLabel} />
+      <div className="px-4 pt-5 tab:pt-1">
+        <TopicPageBody
           node={{ id: node.id, dbTopicId: node.dbTopicId, subTopicKey: node.subTopicKey }}
           grade={node.grade}
           extra={isExtraTopic(node)}
+          watch={groups.watch}
+          doLinks={groups.do}
           practiceHref={practiceHref}
           practiceLine={practiceSummary(node)}
-          watchFirst={watchFirst}
         />
-
-        {groups.watch.length > 0 && (
-          <section aria-labelledby="topic-watch" data-testid="topic-group-watch">
-            <div id="topic-watch"><SectionTitle>Watch</SectionTitle></div>
-            <ul className="space-y-3 mt-3">
-              <LinkRows links={groups.watch} />
-            </ul>
-          </section>
-        )}
-
-        {/* Practise is always here and always first. */}
-        <section aria-labelledby="topic-do" data-testid="topic-group-do">
-          <div id="topic-do"><SectionTitle>Do</SectionTitle></div>
-          <ul className="space-y-3 mt-3">
-            <li data-testid="topic-practise">
-              <ListRow
-                href={practiceHref}
-                emoji="⚡"
-                tileClass="bg-star"
-                title="Practise"
-                sub={practiceSummary(node)}
-                status={{ label: 'Start', tone: 'action' }}
-              />
-            </li>
-            <LinkRows links={groups.do} />
-          </ul>
-        </section>
       </div>
-    </div>
+    </WidePage>
   );
 }
