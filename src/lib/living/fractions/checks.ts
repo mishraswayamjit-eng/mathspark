@@ -47,15 +47,15 @@ export function evalNote(text: string): Q | null {
 }
 
 /** One side of a written line, worked out: × ÷ and "of" first, then + and −. */
-function evalSide(tokens: SymToken[]): Q | null {
+function evalSide(tokens: SymToken[], names?: Record<string, Q>): Q | null {
   if (tokens.length === 0 || tokens.length % 2 === 0) return null;
   const terms: Q[] = [];
   const signs: number[] = [1];
-  let cur = tokenValue(tokens[0]);
+  let cur = tokenValue(tokens[0], names);
   if (!cur) return null;
   for (let i = 1; i < tokens.length; i += 2) {
     const op = tokens[i];
-    const v = tokenValue(tokens[i + 1]);
+    const v = tokenValue(tokens[i + 1], names);
     if (op.kind !== 'op' || !v) return null;
     if (op.op === '×' || op.op === 'of') cur = R.mul(cur, v);
     else if (op.op === '÷') {
@@ -71,16 +71,29 @@ function evalSide(tokens: SymToken[]): Q | null {
   return terms.reduce((s, t, i) => (signs[i] > 0 ? R.add(s, t) : R.sub(s, t)), R.ZERO);
 }
 
-/** Is a written line true? "2/10 + 6/10 = 4/5", "6/8 > 2/8", "1/3 < 3/7". */
-export function lineTrue(tokens: SymToken[]): boolean {
+/**
+ * Is a written line true? "2/10 + 6/10 = 4/5", "6/8 > 2/8", "1/3 < 3/7". A chain
+ * ("8/24 < 17/24 < 21/24", "m − y = 9 − 3 = 6") uses one sign throughout and every step
+ * holds. A name ("n") has the value the question gives it (`names`), else the line is not true.
+ */
+export function lineTrue(tokens: SymToken[], names?: Record<string, Q>): boolean {
   const rel = tokens.map((t, i) => (t.kind === 'op' && (t.op === '=' || t.op === '>' || t.op === '<') ? i : -1)).filter((i) => i >= 0);
-  if (rel.length !== 1) return false;
-  const i = rel[0];
-  const left = evalSide(tokens.slice(0, i));
-  const right = evalSide(tokens.slice(i + 1));
-  if (!left || !right) return false;
-  const op = (tokens[i] as { op: string }).op;
-  return op === '=' ? R.eq(left, right) : op === '>' ? R.cmp(left, right) > 0 : R.cmp(left, right) < 0;
+  if (rel.length === 0) return false;
+  const op = (tokens[rel[0]] as { op: string }).op;
+  if (rel.some((i) => (tokens[i] as { op: string }).op !== op)) return false;
+  const sides: Q[] = [];
+  let from = 0;
+  for (const i of [...rel, tokens.length]) {
+    const v = evalSide(tokens.slice(from, i), names);
+    if (!v) return false;
+    sides.push(v);
+    from = i + 1;
+  }
+  for (let k = 1; k < sides.length; k++) {
+    const c = R.cmp(sides[k - 1], sides[k]);
+    if (op === '=' ? c !== 0 : op === '>' ? c <= 0 : c >= 0) return false;
+  }
+  return true;
 }
 
 function runsOk(runs: Run[], where: string, out: string[]): void {
@@ -248,6 +261,17 @@ function expected(scene: FractionsScene): { value: Q; written?: string } | null 
     const w = wholeWorked(q);
     return w ? { value: w.answer } : null;
   }
+  if (q.shape === 'missingBottom' || q.shape === 'missingTop' || q.shape === 'midpoint') {
+    const v = namesOf(q);
+    const name = q.shape === 'midpoint' ? q.name : 'n';
+    return v && v[name] ? { value: v[name] } : null;
+  }
+  if (q.shape === 'between') {
+    const lo = R.q(q.lo.n, q.lo.d);
+    const hi = R.q(q.hi.n, q.hi.d);
+    const inside = q.options.filter((o) => o.d > 0 && R.cmp(R.q(o.n, o.d), lo) > 0 && R.cmp(R.q(o.n, o.d), hi) < 0);
+    return inside.length === 1 ? { value: R.q(inside[0].n, inside[0].d), written: inside[0].n + '/' + inside[0].d } : null;
+  }
   const fx = R.q(q.x.n, q.x.d);
   switch (q.shape) {
     case 'add':
@@ -274,6 +298,33 @@ function expected(scene: FractionsScene): { value: Q; written?: string } | null 
     }
     case 'lowest':
       return { value: fx, written: fx.n + '/' + fx.d };
+    case 'repeat': {
+      const top = R.mul(R.mul(fx, R.q(q.times)), R.q(q.d));
+      return top.d === 1 ? { value: top } : null;
+    }
+  }
+}
+
+/**
+ * The value of the question's unknown, worked out again here: the bottom that makes the tops
+ * add up to the wholes, the top that makes the mixed number, the fraction halfway.
+ */
+export function namesOf(q: FractionsScene['question']): Record<string, Q> | null {
+  switch (q.shape) {
+    case 'missingBottom': {
+      const tops = q.tops.reduce((s, t) => s + t, 0);
+      if (q.total < 1 || tops % q.total !== 0) return null;
+      return { n: R.q(tops / q.total) };
+    }
+    case 'missingTop': {
+      // whole + n/d = to.whole + to.n/d, so n/d = (to.whole − whole) + to.n/d.
+      const top = R.mul(R.add(R.q(q.to.whole - q.whole), R.q(q.to.n, q.d)), R.q(q.d));
+      return top.d === 1 && top.n > 0 ? { n: top } : null;
+    }
+    case 'midpoint':
+      return { [q.name]: R.div(R.add(R.q(q.a.n, q.a.d), R.q(q.b.n, q.b.d)), R.q(2)) };
+    default:
+      return null;
   }
 }
 
@@ -343,6 +394,26 @@ function drawnProblems(scene: FractionsScene, drawn: Picture[], rows: number[] =
       const p = drawn[0];
       return drawn.length === 1 && p.kind === 'groups' && p.total === q.total && p.groups === 1 && p.runs.length === 0 ? [] : ['the first row is not the amount'];
     }
+    case 'missingBottom': {
+      // One bar cut into the unknown's pieces, coloured with each top in turn.
+      const n = namesOf(q)?.n;
+      const p = drawn[0];
+      return drawn.length === 1 && !!n && p.kind === 'bar' && n.d === 1 && p.parts === n.n && runCount(p.runs, ['taken']) === 0 &&
+        JSON.stringify(p.runs.map((r) => r.count)) === JSON.stringify(q.tops) ? [] : ['the first row is not the tops over the bottom we found'];
+    }
+    case 'missingTop':
+      // The whole left over, as pieces, and the fraction part of the mixed number.
+      return drawn.length === 2 && isBar(drawn[0], (q.to.whole - q.whole) * q.d, q.d) && isBar(drawn[1], q.to.n, q.d) ? [] : ['the first rows are not what is left to make'];
+    case 'repeat':
+      // Every lot drawn (then gathered), or one lot when the sum is too long to draw.
+      return (drawn.length === q.times || drawn.length === 1) && drawn.every((p) => isBar(p, q.x.n, q.x.d)) ? [] : ['the first rows are not the lots we add'];
+    case 'between': {
+      const want = expected(scene);
+      const k = want?.written?.split('/').map(Number);
+      return drawn.length === 3 && !!k && isBar(drawn[0], q.lo.n, q.lo.d) && isBar(drawn[1], q.hi.n, q.hi.d) && isBar(drawn[2], k[0], k[1]) ? [] : ['the first rows are not the two ends and the fraction between'];
+    }
+    case 'midpoint':
+      return drawn.length === 2 && isBar(drawn[0], q.a.n, q.a.d) && isBar(drawn[1], q.b.n, q.b.d) ? [] : ['the first rows are not the two ends'];
   }
 }
 
@@ -352,6 +423,7 @@ export function fractionsProblems(scene: FractionsScene): string[] {
   if (scene.lines.length === 0) return [...out, 'no lines'];
   const drawn: Picture[] = [];
   const drawnRows: number[] = [];
+  const names = namesOf(scene.question) ?? undefined;
   let initial = true;
   let asks = 0;
   let answers = 0;
@@ -439,7 +511,7 @@ export function fractionsProblems(scene: FractionsScene): string[] {
         if (line.note) out.push(...noteProblems(line.note, line.tokens[0], where));
       }
     } else {
-      if (!lineTrue(line.tokens)) out.push(`${where}: "${line.text}" is not true`);
+      if (!lineTrue(line.tokens, names)) out.push(`${where}: "${line.text}" is not true`);
     }
 
     if (line.kind === 'answer') {
@@ -506,6 +578,19 @@ function answerStatesQuestion(scene: FractionsScene, line: FracLine, where: stri
       // The working's last step, ending on the ringed answer.
       ok = t.length === 5 && op(3, '=') && line.ringAt?.token === 4;
       break;
+    case 'missingBottom':
+    case 'missingTop':
+    case 'midpoint': {
+      const name = q.shape === 'midpoint' ? q.name : 'n';
+      ok = t.length === 3 && t[0]?.kind === 'name' && t[0].name === name && op(1, '=') && line.ringAt?.token === 2;
+      break;
+    }
+    case 'repeat':
+      ok = t.length === 3 && fracEq(t[0], q.x.n * q.times, q.x.d) && op(1, '=') && t[2]?.kind === 'frac' && (t[2] as { d: number }).d === q.d;
+      break;
+    case 'between':
+      ok = t.length === 5 && fracEq(t[0], q.lo.n, q.lo.d) && op(1, '<') && op(3, '<') && fracEq(t[4], q.hi.n, q.hi.d) && line.ringAt?.token === 2;
+      break;
   }
   return ok ? [] : [`${where}: the answer row does not start from the question`];
 }
@@ -546,7 +631,7 @@ export function workingProblems(scene: FractionsScene): string[] {
     if (at < 0) out.push('the comparison is not made with like pieces of the two fractions');
     else if (!renamedBefore(scene, at, scene.lines[at].tokens[0]) || !renamedBefore(scene, at, scene.lines[at].tokens[2])) out.push('the like pieces are used before they are shown');
   }
-  if (q.shape === 'equivalent' || q.shape === 'equalTo' || q.shape === 'lowest') {
+  if (q.shape === 'equivalent' || q.shape === 'equalTo' || q.shape === 'lowest' || q.shape === 'repeat') {
     const times = scene.lines
       .map((l, i) => ({ l, i }))
       .filter(({ l }) => l.kind === 'statement' && l.tokens.length === 5 && l.tokens[1].kind === 'op' && (l.tokens[1] as { op: string }).op === '×');
@@ -554,14 +639,48 @@ export function workingProblems(scene: FractionsScene): string[] {
       const ans = answerAt >= 0 ? scene.lines[answerAt].tokens[2] : undefined;
       const num = (t: SymToken | undefined) => (t && t.kind === 'num' ? t.v : NaN);
       const [b, tp] = times;
-      const above = b ? scene.lines.slice(0, b.i).filter((l) => l.kind === 'picture').pop() : undefined;
-      const from = above?.tokens[0];
+      // The fraction it starts from: the nearest line above that ends on one (a picture's symbol, a statement's result).
+      const above = b ? scene.lines.slice(0, b.i).filter((l) => l.kind === 'picture' || l.kind === 'statement').pop() : undefined;
+      const from = above?.tokens[above.tokens.length - 1];
       const ok = times.length === 2 && tp.i === b.i + 1 && !!ans && ans.kind === 'frac' && !!from && from.kind === 'frac' &&
         num(b.l.tokens[0]) === from.d && num(tp.l.tokens[0]) === from.n &&
         num(b.l.tokens[2]) === num(tp.l.tokens[2]) &&
         num(b.l.tokens[4]) === ans.d && num(tp.l.tokens[4]) === ans.n;
       if (!ok) out.push('the written multiplying does not use one number for the top and the bottom of the fraction above');
     }
+  }
+  if (q.shape === 'between' || q.shape === 'midpoint') {
+    // Like pieces, in order, before the answer: "8/24 < 17/24 < 21/24".
+    const ends = q.shape === 'between' ? [q.lo, q.hi] : [q.a, q.b];
+    const want = expected(scene);
+    const at = scene.lines.findIndex((l, i) => {
+      const t = l.tokens;
+      if (l.kind !== 'statement' || i > answerAt || t.length !== 5 || !want) return false;
+      const fs = [t[0], t[2], t[4]];
+      if (fs.some((f) => f.kind !== 'frac') || !(t[1].kind === 'op' && t[1].op === '<' && t[3].kind === 'op' && t[3].op === '<')) return false;
+      const [a, m, b] = fs as Array<{ n: number; d: number }>;
+      return a.d === m.d && m.d === b.d && R.eq(R.q(a.n, a.d), R.q(ends[0].n, ends[0].d)) && R.eq(R.q(m.n, m.d), want.value) && R.eq(R.q(b.n, b.d), R.q(ends[1].n, ends[1].d));
+    });
+    if (at < 0) out.push('the ends and the answer are not lined up in like pieces');
+    else {
+      const t = scene.lines[at].tokens;
+      const middleShown = q.shape === 'midpoint' || renamedBefore(scene, at, t[2]);
+      if (!renamedBefore(scene, at, t[0]) || !renamedBefore(scene, at, t[4]) || !middleShown) out.push('the like pieces are used before they are shown');
+    }
+  }
+  if (q.shape === 'missingBottom') {
+    // The tops are added (and shared over the wholes) before the bottom is drawn.
+    const sum = q.tops.reduce((s, t) => s + t, 0);
+    const added = JSON.stringify([...q.tops.flatMap((t, i) => (i === 0 ? [{ kind: 'num', v: t }] : [{ kind: 'op', op: '+' }, { kind: 'num', v: t }])), { kind: 'op', op: '=' }, { kind: 'num', v: sum }]);
+    const addAt = scene.lines.findIndex((l) => l.kind === 'statement' && JSON.stringify(l.tokens) === added);
+    const drawAt = scene.lines.findIndex((l) => l.frames.some((f) => f.move?.kind === 'draw'));
+    if (addAt < 0 || addAt > drawAt) out.push('the tops are not added before the bottom is found');
+  }
+  if (q.shape === 'missingTop') {
+    const left = JSON.stringify([{ kind: 'num', v: q.to.whole }, { kind: 'op', op: '−' }, { kind: 'num', v: q.whole }, { kind: 'op', op: '=' }, { kind: 'num', v: q.to.whole - q.whole }]);
+    const at = scene.lines.findIndex((l) => l.kind === 'statement' && JSON.stringify(l.tokens) === left);
+    const drawAt = scene.lines.findIndex((l) => l.frames.some((f) => f.move?.kind === 'draw'));
+    if (at < 0 || at > drawAt) out.push('the whole numbers are not taken away first');
   }
   if (q.shape === 'whole' && q.known.rest) {
     const want = JSON.stringify([{ kind: 'frac', n: q.d, d: q.d }, ...q.shown.flatMap((p) => [{ kind: 'op', op: '−' }, { kind: 'frac', n: p.n, d: q.d }]), { kind: 'op', op: '=' }, { kind: 'frac', n: q.known.n, d: q.d }]);

@@ -57,10 +57,11 @@ const same = (a: Fr, b: Fr) => a[0] * b[1] === b[0] * a[1];
 const more = (a: Fr, b: Fr) => a[0] * b[1] > b[0] * a[1];
 
 /** A written line, read again from its text: "3/4 of 36 = 27", "7/7 − 4/7 = 3/7", "3 × 8 > 2 × 7". */
-function textTrue(text: string): boolean {
+function textTrue(text: string, names: Record<string, Fr> = {}): boolean {
   const parts = text.split(' ');
-  const rel = parts.findIndex((p) => p === '=' || p === '>' || p === '<');
-  if (rel < 0 || parts.slice(rel + 1).some((p) => p === '=' || p === '>' || p === '<')) return false;
+  const rels = parts.map((p, i) => (p === '=' || p === '>' || p === '<' ? i : -1)).filter((i) => i >= 0);
+  // One relation, or a chain that keeps one sign throughout.
+  if (rels.length === 0 || rels.some((i) => parts[i] !== parts[rels[0]])) return false;
   const side = (ws: string[]): Fr => {
     // × ÷ and "of" before + and −.
     const terms: Array<{ sign: number; v: Fr }> = [];
@@ -74,7 +75,7 @@ function textTrue(text: string): boolean {
         cur = null;
       } else if (w === '×' || w === '÷' || w === 'of') op = w;
       else {
-        const [n, d] = w.includes('/') ? w.split('/').map(Number) : [Number(w), 1];
+        const [n, d] = w in names ? names[w] : w.includes('/') ? w.split('/').map(Number) : [Number(w), 1];
         const v = fr(n, d);
         cur = cur === null ? v : op === '÷' ? over(cur, v) : times(cur, v);
       }
@@ -82,9 +83,14 @@ function textTrue(text: string): boolean {
     terms.push({ sign, v: cur as Fr });
     return terms.reduce<Fr>((s, t) => (t.sign > 0 ? plus(s, t.v) : minus(s, t.v)), fr(0));
   };
-  const l = side(parts.slice(0, rel));
-  const r = side(parts.slice(rel + 1));
-  return parts[rel] === '=' ? same(l, r) : parts[rel] === '>' ? more(l, r) : more(r, l);
+  const bounds = [-1, ...rels, parts.length];
+  const values = bounds.slice(1).map((b, k) => side(parts.slice(bounds[k] + 1, b)));
+  for (let k = 0; k + 1 < values.length; k++) {
+    const [l, r] = [values[k], values[k + 1]];
+    const ok = parts[rels[0]] === '=' ? same(l, r) : parts[rels[0]] === '>' ? more(l, r) : more(r, l);
+    if (!ok) return false;
+  }
+  return true;
 }
 
 const greater = (a: Fr, b: Fr): Fr => (more(a, b) ? a : b);
@@ -123,6 +129,19 @@ const EXPECTED: Record<string, { shape: string; answer: Fr }> = {
   EXT_G5_FP_2018_013: { shape: 'whole', answer: times(times(over(fr(120), [1, 5]), [4, 5]), [3, 8]) },
   // Adults 3/5 of visitors, 120 children; 5/9 of the adults.
   EXT_G5_WS_B7_035: { shape: 'whole', answer: times(times(over(fr(120), [2, 5]), [3, 5]), [5, 9]) },
+  // 7/n + 2/n = 1, and 3/n + 5/n + 6/n = 2: the bottom n.
+  EXT_G5_WS_B7_018: { shape: 'missingBottom', answer: over(fr(7 + 2), fr(1)) },
+  EXT_G5_WS_B7_022: { shape: 'missingBottom', answer: over(fr(3 + 5 + 6), fr(2)) },
+  // 6 + n/8 = 7 3/8: the top n.
+  EXT_G5_WS_B7_016: { shape: 'missingTop', answer: times(minus(plus(fr(7), [3, 8]), fr(6)), fr(8)) },
+  // 1/11 + 1/11 + 1/11 = ?/33, and 5/4 + 5/4 + 5/4 = ?/12.
+  EXT_G5_WS_B7_019: { shape: 'repeat', answer: times(plus(plus([1, 11], [1, 11]), [1, 11]), fr(33)) },
+  EXT_G5_WS_B7_020: { shape: 'repeat', answer: times(plus(plus([5, 4], [5, 4]), [5, 4]), fr(12)) },
+  // The one choice greater than the first and less than the second.
+  EXT_G5_FP_2016_012: { shape: 'between', answer: ([[1, 4], [23, 24], [11, 12], [17, 24]] as Fr[]).filter((o) => more(o, [1, 3]) && more([7, 8], o))[0] },
+  EXT_G5_WS_B7_014: { shape: 'between', answer: ([[1, 6], [17, 24], [11, 12], [13, 24]] as Fr[]).filter((o) => more(o, [1, 3]) && more([5, 8], o))[0] },
+  // Halfway between 1/5 and 1/3.
+  EXT_G5_FP_2018_008: { shape: 'midpoint', answer: over(plus([1, 5], [1, 3]), fr(2)) },
 };
 
 /** Every question the board serves now and did not serve at 7ed11ed. */
@@ -161,7 +180,9 @@ describe('fraction wall, further shapes: what is newly served', () => {
       const ringed = ans.ringAt!.top ? (t.kind === 'frac' ? String(t.n) : '') : t.kind === 'frac' ? `${t.n}/${t.d}` : t.kind === 'num' ? String(t.v) : '';
       expect(ringed).toBe(key);
       // Every written line, read again as text, is true.
-      for (const l of scene.lines) if (l.kind !== 'picture') expect(textTrue(l.text), l.text).toBe(true);
+      // A letter on the board stands for the answer this file worked out itself.
+      const names: Record<string, Fr> = { n: EXPECTED[id].answer, C: EXPECTED[id].answer };
+      for (const l of scene.lines) if (l.kind !== 'picture') expect(textTrue(l.text, names), l.text).toBe(true);
       // No fraction is drawn with pieces thinner than the wall allows; none is a decimal.
       for (const l of scene.lines) {
         expect(l.text).not.toMatch(/\d\.\d/);
@@ -206,12 +227,80 @@ describe('fraction wall, further shapes: reading the given lines', () => {
 });
 
 describe('fraction wall, further shapes: each new truth rule bites', () => {
+  it('a name stands for the question\'s own unknown, and a chain holds at every step', () => {
+    const s = sceneFor('EXT_G5_WS_B7_018');
+    const at = s.lines.findIndex((l) => l.kind === 'answer');
+    s.lines[at].tokens = [{ kind: 'name', name: 'n' }, { kind: 'op', op: '=' }, { kind: 'num', v: 8 }];
+    s.lines[at].text = 'n = 8';
+    s.answer = { keyed: '8', value: { n: 8, d: 1 } };
+    expect(fractionsProblems(s).some((p) => p.includes('"n = 8" is not true'))).toBe(true);
+    const F = (n: number, d: number): SymToken => ({ kind: 'frac', n, d });
+    const lt: SymToken = { kind: 'op', op: '<' };
+    expect(lineTrue([F(8, 24), lt, F(17, 24), lt, F(21, 24)])).toBe(true);
+    expect(lineTrue([F(8, 24), lt, F(22, 24), lt, F(21, 24)])).toBe(false);
+    expect(lineTrue([F(8, 24), lt, F(17, 24), { kind: 'op', op: '>' }, F(1, 24)])).toBe(false);
+  });
+
+  it('missing bottom: the tops are added before the bottom is found', () => {
+    const s = sceneFor('EXT_G5_WS_B7_018');
+    s.lines[0].tokens = [{ kind: 'num', v: 9 }, { kind: 'op', op: '=' }, { kind: 'num', v: 9 }];
+    s.lines[0].text = '9 = 9';
+    expect(fractionsProblems(s).some((p) => p.includes('the tops are not added'))).toBe(true);
+  });
+
+  it('missing top: the whole numbers are taken away first', () => {
+    const s = sceneFor('EXT_G5_WS_B7_016');
+    s.lines[0].tokens = [{ kind: 'num', v: 8 }, { kind: 'op', op: '−' }, { kind: 'num', v: 7 }, { kind: 'op', op: '=' }, { kind: 'num', v: 1 }];
+    s.lines[0].text = '8 − 7 = 1';
+    expect(fractionsProblems(s).some((p) => p.includes('the whole numbers are not taken away first'))).toBe(true);
+  });
+
+  it('missing bottom: the bar drawn is the tops over the bottom found', () => {
+    const s = sceneFor('EXT_G5_WS_B7_022');
+    const at = s.lines.findIndex((l) => l.kind === 'picture');
+    const p = s.lines[at].frames[0].picture!;
+    if (p.kind === 'bar') p.runs = [{ id: 't0', count: 4, ink: 'a' }, { id: 't1', count: 4, ink: 'b' }, { id: 't2', count: 6, ink: 'a' }];
+    expect(fractionsProblems(s).some((p) => p.includes('the tops over the bottom we found'))).toBe(true);
+  });
+
+  it('between and halfway: the ends and the answer are lined up in like pieces', () => {
+    const s = sceneFor('EXT_G5_FP_2016_012');
+    const at = s.lines.findIndex((l) => l.text === '8/24 < 17/24 < 21/24');
+    // Still a true chain, but not the ends in like pieces.
+    s.lines[at].tokens = [{ kind: 'frac', n: 1, d: 3 }, { kind: 'op', op: '<' }, { kind: 'frac', n: 17, d: 24 }, { kind: 'op', op: '<' }, { kind: 'frac', n: 7, d: 8 }];
+    s.lines[at].text = '1/3 < 17/24 < 7/8';
+    expect(fractionsProblems(s).some((p) => p.includes('not lined up in like pieces'))).toBe(true);
+    const m = sceneFor('EXT_G5_FP_2018_008');
+    const k = m.lines.findIndex((l) => l.text === '3/15 < 4/15 < 5/15');
+    // Halfway written in thirtieths, which were never shown.
+    m.lines[k].tokens = [{ kind: 'frac', n: 6, d: 30 }, { kind: 'op', op: '<' }, { kind: 'frac', n: 8, d: 30 }, { kind: 'op', op: '<' }, { kind: 'frac', n: 10, d: 30 }];
+    m.lines[k].text = '6/30 < 8/30 < 10/30';
+    expect(fractionsProblems(m).some((p) => p.includes('used before they are shown'))).toBe(true);
+  });
+
+  it('between: the choice tested is the one between, drawn after the two ends', () => {
+    const s = sceneFor('EXT_G5_FP_2016_012');
+    if (s.question.shape !== 'between') throw new Error('shape');
+    // 11/12 is a choice, but not between: the rows drawn are no longer the ends and the answer.
+    s.question.options = [{ n: 1, d: 4 }, { n: 23, d: 24 }, { n: 5, d: 12 }, { n: 17, d: 24 }];
+    expect(fractionsProblems(s).some((p) => p.includes('no single answer'))).toBe(true);
+  });
+
+  it('repeat: the rows drawn are the lots we add', () => {
+    const s = sceneFor('EXT_G5_WS_B7_019');
+    const p = s.lines[1].frames[0].picture!;
+    if (p.kind === 'bar') p.runs = [{ id: 'r1', count: 2, ink: 'b' }];
+    s.lines[1].tokens = [{ kind: 'frac', n: 2, d: 11 }];
+    s.lines[1].text = '2/11';
+    expect(fractionsProblems(s).some((p) => p.includes('the lots we add'))).toBe(true);
+  });
+
   const F = (n: number, d: number): SymToken => ({ kind: 'frac', n, d });
   const N = (v: number): SymToken => ({ kind: 'num', v });
   const op = (o: '=' | '>' | '×'): SymToken => ({ kind: 'op', op: o });
   const retext = (s: FractionsScene, l: number, tokens: SymToken[]) => {
     s.lines[l].tokens = tokens;
-    s.lines[l].text = tokens.map((t) => (t.kind === 'frac' ? `${t.n}/${t.d}` : t.kind === 'num' ? String(t.v) : t.op)).join(' ');
+    s.lines[l].text = tokens.map((t) => (t.kind === 'frac' ? `${t.n}/${t.d}` : t.kind === 'num' ? String(t.v) : t.kind === 'name' ? t.name : t.op)).join(' ');
   };
   const has = (s: FractionsScene, text: string) => fractionsProblems(s).some((p) => p.includes(text));
 

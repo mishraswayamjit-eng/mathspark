@@ -444,6 +444,242 @@ function wholeLines(id: string, q: Q<'whole'>, keyed: SymToken, brace?: string):
   return lines;
 }
 
+// ── Missing numbers: a bottom the tops fill, a top that makes the mixed number ──
+
+const NAME = (name: string): SymToken => ({ kind: 'name', name });
+
+/** Runs for tops in turn, the colours taking turns so each top shows. */
+function topRuns(tops: number[]): Run[] {
+  return tops.map((t, i) => run('t' + i, t, i % 2 === 0 ? 'a' : 'b'));
+}
+
+function missingBottomLines(id: string, q: Q<'missingBottom'>, keyed: SymToken): FracLine[] | null {
+  const S = q.tops.reduce((s, t) => s + t, 0);
+  if (q.total < 1 || q.total > 2 || S % q.total !== 0 || q.tops.some((t) => t < 1)) return null;
+  const n = S / q.total;
+  if (keyed.kind !== 'num' || keyed.v !== n || !drawable({ n: S, d: n }) && S !== 2 * n) return null;
+  if (n > MAX_PARTS || n < 2) return null;
+  const pn = piecesName(n);
+  if (!pn) return null;
+  const wholes = q.total === 1 ? 'one whole' : `${q.total} wholes`;
+  const lines: FracLine[] = [];
+  lines.push(line('statement', [...q.tops.flatMap((t, i) => (i === 0 ? [N(t)] : [O('+'), N(t)])), O('='), N(S)], [{
+    say: `Every fraction has the same bottom, so all the pieces are the same size. Add the tops: ${q.tops.join(' plus ')} is ${S} pieces.`, showSym: true,
+  }]));
+  const howMany = chooseNumbers(id + ':bottom', n, [S, q.tops[0], n + 1], {
+    prompt: q.total === 1 ? `${S} pieces make one whole. How many pieces is the whole cut into?` : `${S} pieces make ${wholes}. How many pieces are in one whole?`,
+    ifNot: q.total === 1 ? `When ${S} equal pieces fill one whole exactly, the whole is cut into ${S} pieces.` : `${S} pieces fill ${q.total} wholes, so each whole has ${S} divided by ${q.total}, which is ${n}.`,
+  });
+  if (!howMany) return null;
+  if (q.total > 1) {
+    lines.push(line('statement', [N(S), O('÷'), N(q.total), O('='), N(n)], [{
+      say: `${S} pieces fill ${wholes}, so one whole is ${S} divided by ${q.total}: ${n} pieces.`, ask: howMany, showSym: true,
+    }]));
+  }
+  lines.push(line('picture', [F(S, n)], [
+    { say: `Here are the pieces: ${pn}, ${q.tops.join(' and ')} of them.`, ...(q.total === 1 ? { ask: howMany } : {}), picture: bar(n, topRuns(q.tops)), move: { kind: 'draw' } },
+    { say: `They fill ${wholes} exactly: ${said(S, n)}.`, showSym: true },
+  ]));
+  lines.push(line('answer', [NAME('n'), O('='), N(n)], [{ say: `So the missing number is ${n}.`, showSym: true, ring: true }], { ringAt: { token: 2 } }));
+  lines.push(line('check', [...q.tops.flatMap((t, i) => (i === 0 ? [F(t, n)] : [O('+'), F(t, n)])), O('='), N(q.total)], [{
+    say: `Check: ${q.tops.map((t) => said(t, n)).join(' and ')} make ${wholes}.`, showSym: true, tick: true,
+  }]));
+  return lines;
+}
+
+function missingTopLines(id: string, q: Q<'missingTop'>, keyed: SymToken): FracLine[] | null {
+  const { whole, d, to } = q;
+  const k = to.whole - whole;
+  // One whole left over, then a fraction of one: it fits two wholes on the wall.
+  if (k !== 1 || to.n < 1 || to.n >= d || d > MAX_PARTS || d < 2) return null;
+  const n = k * d + to.n;
+  if (keyed.kind !== 'num' || keyed.v !== n) return null;
+  const nameD = said(d, d);
+  const nameR = fracName(to.n, d);
+  const pn = piecesName(d);
+  if (!nameR || !pn) return null;
+  const ask = chooseNumbers(id + ':top', n, [to.n, d, n + 1], {
+    prompt: `How many ${pn} is that altogether?`,
+    ifNot: `One whole is ${d} pieces, and ${to.n} more make ${n}.`,
+  });
+  if (!ask) return null;
+  return [
+    line('statement', [N(to.whole), O('−'), N(whole), O('='), N(k)], [{
+      say: `${whole} is already there. ${to.whole} take away ${whole} is ${k}, so the box must make 1 whole and ${nameR}.`, showSym: true,
+    }]),
+    line('picture', [F(d, d)], [{ say: `One whole, cut into ${pn}: ${nameD}.`, picture: bar(d, [run('a', d, 'a')]), move: { kind: 'draw' }, showSym: true }]),
+    line('picture', [F(to.n, d)], [{ say: `And ${nameR}.`, picture: bar(d, [run('b', to.n, 'b')]), move: { kind: 'draw' }, showSym: true }]),
+    line('picture', [F(n, d)], [
+      { say: 'Put them together.', ask, picture: bar(d, [run('a', d, 'a'), run('b', to.n, 'b')]), move: { kind: 'gather', from: [{ line: 1, run: 'a' }, { line: 2, run: 'b' }] }, glow: [[1, 'a'], [2, 'b']] },
+      { say: `${d} pieces and ${to.n} more make ${n}: ${said(n, d)}.`, showSym: true, showNote: true },
+    ], { note: { top: `${d} + ${to.n}`, bottom: String(d) } }),
+    line('answer', [NAME('n'), O('='), N(n)], [{ say: `So the missing number is ${n}.`, showSym: true, ring: true }], { ringAt: { token: 2 } }),
+    line('check', [N(whole), O('+'), F(n, d), O('='), N(to.whole), O('+'), F(to.n, d)], [{
+      say: `Check: ${whole} and ${said(n, d)} make ${to.whole} and ${nameR}.`, showSym: true, tick: true,
+    }]),
+  ];
+}
+
+// ── Lots of one fraction, then renamed ───────────────────────────────────────
+
+function repeatLines(id: string, q: Q<'repeat'>, keyed: SymToken): FracLine[] | null {
+  const { x, times, d } = q;
+  if (times < 2 || times > 3 || !drawable(x) || x.n < 1) return null;
+  const S = x.n * times;
+  if (d % x.d !== 0) return null;
+  const k = d / x.d;
+  const top = S * k;
+  if (keyed.kind !== 'num' || keyed.v !== top || k < 2) return null;
+  const nameX = fracName(x.n, x.d);
+  const nameS = fracName(S, x.d);
+  const one = pieceName(x.d);
+  if (!nameX || !one) return null;
+  const lots = times === 2 ? 'Two lots' : 'Three lots';
+  const lines: FracLine[] = [];
+  const sum: SymToken[] = [...Array.from({ length: times }, (_, i) => (i === 0 ? [F(x.n, x.d)] : [O('+'), F(x.n, x.d)])).flat(), O('='), F(S, x.d)];
+  if (drawable({ n: S, d: x.d }) && d <= MAX_PARTS) {
+    const runs = Array.from({ length: times }, (_, i) => run('r' + i, x.n, i % 2 === 0 ? 'a' : 'b'));
+    runs.forEach((r, i) => lines.push(line('picture', [F(x.n, x.d)], [{
+      say: i === 0 ? `${lots} of ${nameX}. Here is the first.` : i === times - 1 ? 'And the last.' : 'And another.',
+      picture: bar(x.d, [r]), move: { kind: 'draw' }, showSym: true,
+    }])));
+    const count = chooseNumbers(id + ':count', S, [x.n, S + 1, times], {
+      prompt: `How many ${piecesName(x.d)} are there altogether?`,
+      ifNot: `${times} lots of ${x.n} ${x.n === 1 ? 'piece' : 'pieces'} make ${S}.`,
+    });
+    const cutAsk = chooseNumbers(id + ':times', k, [d - x.d, k + 1, d], {
+      prompt: `We want ${piecesName(d)}. ${x.d} times what makes ${d}?`,
+      ifNot: `${x.d} times ${k} is ${d}, so every piece is cut into ${k}.`,
+    });
+    if (!count || !cutAsk || !nameS) return null;
+    const sumRow = times;
+    lines.push(line('picture', [F(S, x.d)], [
+      { say: 'They all come down onto one bar.', ask: count, picture: bar(x.d, runs), move: { kind: 'gather', from: runs.map((r, i) => ({ line: i, run: r.id })) } },
+      { say: `${S} ${x.n * times === 1 ? 'piece' : 'pieces'}: ${nameS}.`, showSym: true },
+    ]));
+    const T = F(top, d);
+    lines.push(line('picture', [T], [
+      { say: `Cut every ${one} into ${k} pieces.`, ask: cutAsk, picture: bar(d, runs.map((r) => ({ ...r, count: r.count * k }))), move: { kind: 'cut', from: sumRow, by: k } },
+      { say: `${S} pieces became ${top} pieces: ${said(top, d)}.`, showSym: true, showNote: true },
+    ], { note: { top: `${S} × ${k}`, bottom: `${x.d} × ${k}` } }));
+    lines.push(line('answer', [F(S, x.d), O('='), T], [{ say: `So ${nameS} is ${said(top, d)}. The missing number is ${top}.`, showSym: true, ring: true }], { ringAt: { token: 2, top: true } }));
+    lines.push(line('check', [T, O('='), F(S, x.d)], [{ say: `Check: ${said(top, d)} reaches exactly as far as ${nameS}.`, showSym: true, lineUp: { rows: [sumRow, sumRow + 1], claim: 'same' }, tick: true }]));
+    return lines;
+  }
+  // The sum is too long to draw: one lot is drawn, the rest is written.
+  const ask = chooseNumbers(id + ':times', k, [d - x.d, k + 1, d], {
+    prompt: `${x.d} times what makes ${d}?`,
+    ifNot: `${x.d} times ${k} is ${d}.`,
+  });
+  if (!ask) return null;
+  lines.push(line('picture', [F(x.n, x.d)], [{ say: `One lot of ${nameX}: a bar cut into ${x.d}, with ${x.n} coloured.`, picture: bar(x.d, [run('a', x.n, 'a')]), move: { kind: 'draw' }, showSym: true }]));
+  lines.push(line('statement', sum, [{ say: `${lots} of it: ${Array(times).fill(x.n).join(' plus ')} is ${S} ${piecesName(x.d)}. That is too long to draw, so we write it.`, showSym: true }]));
+  lines.push(line('statement', [N(x.d), O('×'), N(k), O('='), N(d)], [{ say: `We want ${piecesName(d) ?? 'smaller pieces'}: cut every ${one} into ${k}. ${x.d} times ${k} is ${d}.`, ask, showSym: true }]));
+  lines.push(line('statement', [N(S), O('×'), N(k), O('='), N(top)], [{ say: `Every coloured piece becomes ${k} pieces too: ${S} times ${k} is ${top}.`, showSym: true }]));
+  lines.push(line('answer', [F(S, x.d), O('='), F(top, d)], [{ say: `So ${said(S, x.d)} is ${said(top, d)}. The missing number is ${top}.`, showSym: true, ring: true }], { ringAt: { token: 2, top: true } }));
+  lines.push(line('check', [F(top, d), O('='), F(S, x.d)], [{ say: `Check: share ${top} and ${d} by ${k}, and we are back at ${said(S, x.d)}.`, showSym: true, tick: true }]));
+  return lines;
+}
+
+// ── Between two fractions, and halfway ───────────────────────────────────────
+
+function betweenLines(id: string, q: Q<'between'>, keyed: SymToken): FracLine[] | null {
+  const { lo, hi } = q;
+  if (keyed.kind !== 'frac') return null;
+  const K = { n: keyed.n, d: keyed.d };
+  const v = (f: Frac) => f.n / f.d;
+  // The key is the one option strictly between (worked out again in the checks, exactly).
+  const inside = q.options.filter((o) => o.n * lo.d > lo.n * o.d && o.n * hi.d < hi.n * o.d);
+  if (inside.length !== 1 || inside[0].n !== K.n || inside[0].d !== K.d) return null;
+  if (!drawable(lo) || !drawable(hi) || !drawable(K) || lo.n > lo.d || hi.n > hi.d || v(lo) >= v(hi)) return null;
+  const L = K.d;
+  if (L % lo.d !== 0 || L % hi.d !== 0) return null;
+  const kl = L / lo.d;
+  const kh = L / hi.d;
+  if (kl < 2 || kh < 2) return null;
+  const nl = lo.n * kl;
+  const nh = hi.n * kh;
+  const nameLo = fracName(lo.n, lo.d);
+  const nameHi = fracName(hi.n, hi.d);
+  const nameK = fracName(K.n, K.d);
+  const many = piecesName(L);
+  if (!nameLo || !nameHi || !nameK || !many) return null;
+  const ask1 = chooseNumbers(id + ':cut', kl, [L - lo.d, kl + 1, L], {
+    prompt: `To line them up with ${many}, ${lo.d} times what makes ${L}?`,
+    ifNot: `${lo.d} times ${kl} is ${L}, so every ${pieceName(lo.d)} is cut into ${kl}.`,
+  });
+  const ask2 = choose(id + ':between', 'Yes, it is between them', [K.n < nl ? 'No, it is too small' : 'No, it is too big'], {
+    prompt: `${nl}, ${K.n} and ${nh} ${many}. Is ${nameK} between the other two?`,
+    ifNot: `${K.n} is more than ${nl} and less than ${nh}, so ${nameK} sits between them.`,
+  }, true);
+  if (!ask1 || !ask2) return null;
+  return [
+    line('picture', [F(lo.n, lo.d)], [{ say: `${cap(nameLo)}: a bar cut into ${lo.d}, with ${lo.n} coloured.`, picture: bar(lo.d, [run('a', lo.n, 'a')]), move: { kind: 'draw' }, showSym: true }]),
+    line('picture', [F(hi.n, hi.d)], [{ say: `${cap(nameHi)}: a bar just as long, cut into ${hi.d}.`, picture: bar(hi.d, [run('a', hi.n, 'a')]), move: { kind: 'draw' }, showSym: true }]),
+    line('picture', [F(K.n, K.d)], [{ say: `And the choice to test, ${nameK}.`, picture: bar(K.d, [run('b', K.n, 'b')]), move: { kind: 'draw' }, showSym: true }]),
+    line('picture', [F(nl, L)], [
+      { say: `Make all the pieces ${many}. Cut every ${pieceName(lo.d)} into ${kl}.`, ask: ask1, picture: bar(L, [run('a', nl, 'a')]), move: { kind: 'cut', from: 0, by: kl } },
+      { say: `${cap(nameLo)} is ${said(nl, L)}.`, showSym: true, showNote: true },
+    ], { note: { top: `${lo.n} × ${kl}`, bottom: `${lo.d} × ${kl}` } }),
+    line('picture', [F(nh, L)], [
+      { say: `Cut every ${pieceName(hi.d)} into ${kh}.`, picture: bar(L, [run('a', nh, 'a')]), move: { kind: 'cut', from: 1, by: kh } },
+      { say: `${cap(nameHi)} is ${said(nh, L)}.`, showSym: true, showNote: true },
+    ], { note: { top: `${hi.n} × ${kh}`, bottom: `${hi.d} × ${kh}` } }),
+    line('statement', [F(nl, L), O('<'), F(K.n, L), O('<'), F(nh, L)], [
+      { say: `${cap(nameK)} reaches past ${said(nl, L)}.`, ask: ask2, lineUp: { rows: [2, 3], claim: 'greater' } },
+      { say: `And it stops before ${said(nh, L)}.`, showSym: true, lineUp: { rows: [4, 2], claim: 'greater' } },
+    ]),
+    line('answer', [F(lo.n, lo.d), O('<'), F(K.n, K.d), O('<'), F(hi.n, hi.d)], [{ say: `So ${nameK} is greater than ${nameLo} and less than ${nameHi}.`, showSym: true, ring: true }], { ringAt: { token: 2 } }),
+    line('check', [F(lo.n, lo.d), O('='), F(nl, L)], [{ say: `Check: ${nameLo} reaches exactly as far as ${said(nl, L)}.`, showSym: true, lineUp: { rows: [0, 3], claim: 'same' }, tick: true }]),
+  ];
+}
+
+function midpointLines(id: string, q: Q<'midpoint'>, keyed: SymToken): FracLine[] | null {
+  const { a, b, name } = q;
+  if (keyed.kind !== 'frac' || !drawable(a) || !drawable(b) || a.n > a.d || b.n > b.d || a.n * b.d >= b.n * a.d) return null;
+  let L = lcm(a.d, b.d);
+  if (((a.n * L) / a.d + (b.n * L) / b.d) % 2 !== 0) L *= 2;
+  if (L > MAX_PARTS || keyed.d !== L) return null;
+  const ka = L / a.d;
+  const kb = L / b.d;
+  const na = a.n * ka;
+  const nb = b.n * kb;
+  const m = (na + nb) / 2;
+  if (keyed.n !== m || ka < 2 || kb < 2) return null;
+  const nameA = fracName(a.n, a.d);
+  const nameB = fracName(b.n, b.d);
+  const many = piecesName(L);
+  if (!nameA || !nameB || !many) return null;
+  const ask1 = chooseNumbers(id + ':cut', ka, [L - a.d, ka + 1, L], {
+    prompt: `To count in ${many}, ${a.d} times what makes ${L}?`,
+    ifNot: `${a.d} times ${ka} is ${L}, so every ${pieceName(a.d)} is cut into ${ka}.`,
+  });
+  const ask2 = chooseNumbers(id + ':half', m, [m + 1, nb + 1, na - 1 > 0 ? na - 1 : nb + 2], {
+    prompt: `Halfway between ${na} and ${nb} ${many} is how many ${many}?`,
+    ifNot: `${na} and ${nb} are ${nb - na} apart. Half of that is ${(nb - na) / 2}, and ${na} + ${(nb - na) / 2} is ${m}.`,
+  });
+  if (!ask1 || !ask2) return null;
+  return [
+    line('picture', [F(a.n, a.d)], [{ say: `${cap(nameA)}: a bar cut into ${a.d}, with ${a.n} coloured.`, picture: bar(a.d, [run('a', a.n, 'a')]), move: { kind: 'draw' }, showSym: true }]),
+    line('picture', [F(b.n, b.d)], [{ say: `And ${nameB}: a bar just as long, cut into ${b.d}.`, picture: bar(b.d, [run('b', b.n, 'b')]), move: { kind: 'draw' }, showSym: true }]),
+    line('picture', [F(na, L)], [
+      { say: `To find the middle, count in ${many}. Cut every ${pieceName(a.d)} into ${ka}.`, ask: ask1, picture: bar(L, [run('a', na, 'a')]), move: { kind: 'cut', from: 0, by: ka } },
+      { say: `${cap(nameA)} is ${said(na, L)}.`, showSym: true, showNote: true },
+    ], { note: { top: `${a.n} × ${ka}`, bottom: `${a.d} × ${ka}` } }),
+    line('picture', [F(nb, L)], [
+      { say: `Cut every ${pieceName(b.d)} into ${kb}.`, picture: bar(L, [run('b', nb, 'b')]), move: { kind: 'cut', from: 1, by: kb } },
+      { say: `${cap(nameB)} is ${said(nb, L)}.`, showSym: true, showNote: true },
+    ], { note: { top: `${b.n} × ${kb}`, bottom: `${b.d} × ${kb}` } }),
+    line('statement', [F(na, L), O('<'), F(m, L), O('<'), F(nb, L)], [{
+      say: `${na} and ${nb} are ${nb - na} apart, so the middle is ${m}: ${said(m, L)}.`, ask: ask2, showSym: true, lineUp: { rows: [3, 2], claim: 'greater' },
+    }]),
+    line('answer', [NAME(name), O('='), F(m, L)], [{ say: `So ${name} is ${said(m, L)}.`, showSym: true, ring: true }], { ringAt: { token: 2 } }),
+    line('check', [F(m, L), O('−'), F(na, L), O('='), F(nb, L), O('−'), F(m, L)], [{
+      say: `Check: ${name} is ${said((nb - na) / 2, L)} past ${said(na, L)}, and ${said((nb - na) / 2, L)} before ${said(nb, L)}. Exactly halfway.`, showSym: true, tick: true,
+    }]),
+  ];
+}
+
 // ── The scene ────────────────────────────────────────────────────────────────
 
 export interface MoreSceneInput {
@@ -480,6 +716,21 @@ export function buildMoreScene(input: MoreSceneInput): FractionsScene | null {
         break;
       case 'whole':
         lines = wholeLines(input.id, q, keyed, input.brace);
+        break;
+      case 'missingBottom':
+        lines = missingBottomLines(input.id, q, keyed);
+        break;
+      case 'missingTop':
+        lines = missingTopLines(input.id, q, keyed);
+        break;
+      case 'repeat':
+        lines = repeatLines(input.id, q, keyed);
+        break;
+      case 'between':
+        lines = betweenLines(input.id, q, keyed);
+        break;
+      case 'midpoint':
+        lines = midpointLines(input.id, q, keyed);
         break;
       default:
         lines = null;

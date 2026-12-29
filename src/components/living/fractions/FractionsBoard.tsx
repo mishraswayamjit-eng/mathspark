@@ -146,6 +146,7 @@ function tokensEm(tokens: SymToken[]): number {
   for (const t of tokens) {
     if (t.kind === 'frac') em += Math.max(String(t.n).length, String(t.d).length) * 0.62 + 0.24;
     else if (t.kind === 'num') em += String(t.v).length * 0.62;
+    else if (t.kind === 'name') em += t.name.length * 0.62;
     else em += t.op === 'of' ? 1.05 : 0.8;
   }
   return em + Math.max(0, tokens.length - 1) * 0.4;
@@ -172,6 +173,7 @@ function Fraction({ n, d, size = 20, topRef }: { n: number | string; d: number |
 function SymView({ t, size = 20 }: { t: SymToken; size?: number }) {
   if (t.kind === 'frac') return <Fraction n={t.n} d={t.d} size={size} topRef />;
   if (t.kind === 'num') return <span style={{ fontSize: size }}>{t.v}</span>;
+  if (t.kind === 'name') return <span className="italic" style={{ fontSize: size }}>{t.name}</span>;
   return (
     <span className={t.op === 'of' ? 'italic font-bold text-ink-muted' : ''} style={{ fontSize: t.op === 'of' ? size * 0.8 : size }}>
       {t.op}

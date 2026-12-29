@@ -29,7 +29,9 @@ export interface Frac {
 export type SymToken =
   | { kind: 'frac'; n: number; d: number }
   | { kind: 'num'; v: number }
-  | { kind: 'op'; op: '+' | '−' | '=' | '>' | '<' | '×' | '÷' | 'of' };
+  | { kind: 'op'; op: '+' | '−' | '=' | '>' | '<' | '×' | '÷' | 'of' }
+  /** The question's own unknown, written as it names it ("n", "C"): its value comes from the question. */
+  | { kind: 'name'; name: string };
 
 /** What a run of pieces stands for. Unshaded pieces have no run. */
 export type PieceInk =
@@ -170,7 +172,9 @@ export interface FracLine {
   frames: FracFrame[];
 }
 
-export type FracShape = 'add' | 'subtract' | 'compare' | 'equivalent' | 'ofAmount' | 'setLeft' | 'equalTo' | 'lowest' | 'whole';
+export type FracShape =
+  | 'add' | 'subtract' | 'compare' | 'equivalent' | 'ofAmount' | 'setLeft'
+  | 'equalTo' | 'lowest' | 'whole' | 'missingBottom' | 'missingTop' | 'repeat' | 'between' | 'midpoint';
 
 /** A part of a whole the question names: "Library 3/7" is { label: 'Library', n: 3 } of 7. */
 export interface NamedPart {
@@ -206,7 +210,17 @@ export type FracQuestion =
    * A whole cut into `d` equal parts, some named (`shown`); `known` parts together are worth
    * `value` (the rest when `rest`, else the named fraction itself). Then `ask`.
    */
-  | { shape: 'whole'; d: number; shown: NamedPart[]; known: { n: number; value: number; rest: boolean }; ask: WholeAsk };
+  | { shape: 'whole'; d: number; shown: NamedPart[]; known: { n: number; value: number; rest: boolean }; ask: WholeAsk }
+  /** "7/n + 2/n = 1": tops over one unknown bottom `n`, adding up to `total` wholes. */
+  | { shape: 'missingBottom'; tops: number[]; total: number }
+  /** "6 + n/8 = 7 3/8": `whole` and n/`d` make the mixed number `to`. */
+  | { shape: 'missingTop'; whole: number; d: number; to: { whole: number; n: number } }
+  /** "1/11 + 1/11 + 1/11 = ?/33": `times` lots of x, as a top over `d`. */
+  | { shape: 'repeat'; x: Frac; times: number; d: number }
+  /** "Greater than 1/3 but less than 7/8?": the one option between. */
+  | { shape: 'between'; lo: Frac; hi: Frac; options: Frac[] }
+  /** "A = 1/5, B = 1/3, C is halfway. C = ?": the fraction halfway, called `name`. */
+  | { shape: 'midpoint'; a: Frac; b: Frac; name: string };
 
 export interface FractionsScene extends SceneBase {
   board: 'fractions';

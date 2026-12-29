@@ -81,6 +81,27 @@ export function parseMoreGiven(givens: string[], written: string[], opening: str
   m = new RegExp(`^Lowest form of ${NUM}/${NUM} = \\?$`).exec(a);
   if (m && givens.length === 1) return { shape: 'lowest', x: FR(m[1], m[2]) };
 
+  // Missing numbers: "7/✻ + 2/✻ = 1", "3/□ + 5/□ + 6/□ = 2", "6 + □/8 = 7 3/8".
+  const BOX = '[✻□]';
+  m = new RegExp(`^${NUM}/${BOX} \\+ ${NUM}/${BOX}(?: \\+ ${NUM}/${BOX})? = ${NUM}$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'missingBottom', tops: [m[1], m[2], m[3]].filter((t) => t !== undefined).map(Number), total: Number(m[4]) };
+  m = new RegExp(`^${NUM} \\+ ${BOX}/${NUM} = ${NUM} ${NUM}/${NUM}$`).exec(a);
+  if (m && givens.length === 1 && m[2] === m[5]) return { shape: 'missingTop', whole: Number(m[1]), d: Number(m[2]), to: { whole: Number(m[3]), n: Number(m[4]) } };
+
+  // Lots of one fraction: "1/11 + 1/11 + 1/11 = ?/33".
+  m = new RegExp(`^(${NUM}/${NUM})((?: \\+ \\1){1,2}) = \\?/${NUM}$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'repeat', x: FR(m[2], m[3]), times: 1 + m[4].split('+').length - 1, d: Number(m[5]) };
+
+  // Between two fractions, with the choices the lesson writes; halfway between two points.
+  m = new RegExp(`^Greater than ${NUM}/${NUM} but less than ${NUM}/${NUM}\\?$`).exec(a);
+  if (m && givens.length === 1) {
+    const list = written.map(tidy).find((t) => /^\d{1,3}\/\d{1,3}(, +\d{1,3}\/\d{1,3}){1,4}$/.test(t));
+    if (!list) return null;
+    return { shape: 'between', lo: FR(m[1], m[2]), hi: FR(m[3], m[4]), options: list.split(/, +/).map((o) => FR(o.split('/')[0], o.split('/')[1])) };
+  }
+  m = new RegExp(`^A = ${NUM}/${NUM}, B = ${NUM}/${NUM}, ([A-Z]) is halfway\\. ([A-Z]) = \\?$`).exec(a);
+  if (m && givens.length === 1 && m[5] === m[6] && m[5] !== 'A' && m[5] !== 'B') return { shape: 'midpoint', a: FR(m[1], m[2]), b: FR(m[3], m[4]), name: m[5] };
+
   // A whole found from a part.
   m = new RegExp(`^${NUM}/${NUM} of a number = ${NUM}\\. Half of it = \\?$`).exec(a);
   if (m && givens.length === 1) return { shape: 'whole', d: Number(m[2]), shown: [], known: { n: Number(m[1]), value: Number(m[3]), rest: false }, ask: { kind: 'divide', by: 2 } };
@@ -142,6 +163,25 @@ export function parseMoreGiven(givens: string[], written: string[], opening: str
   return null;
 }
 
+/**
+ * How many like pieces make one whole on a lesson's number line: its end, when the line
+ * runs 0 to one whole in those pieces (between); for halfway, the pieces the two points
+ * are counted in (the line need not reach a whole).
+ */
+function pieceCount(q: FracQuestion, max: number): number {
+  if (q.shape === 'midpoint') {
+    let L = (q.a.d * q.b.d) / gcdOf(q.a.d, q.b.d);
+    if (((q.a.n * L) / q.a.d + (q.b.n * L) / q.b.d) % 2 !== 0) L *= 2;
+    return L;
+  }
+  return max;
+}
+
+function gcdOf(a: number, b: number): number {
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+
 /** Does the lesson's first figure show one of the further shapes? (No figure: nothing to disagree with.) */
 export function moreFigureAgrees(q: FracQuestion, spec: FigureSpec | undefined): boolean {
   if (!spec) return true;
@@ -150,6 +190,28 @@ export function moreFigureAgrees(q: FracQuestion, spec: FigureSpec | undefined):
     case 'lowest':
       // Every bar the lesson draws is worth the fraction (2/3 beside 14/21).
       return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts > 0 && b.shaded * q.x.d === q.x.n * b.parts);
+    case 'missingBottom': {
+      // Bars cut into the bottom the tops fill.
+      const S = q.tops.reduce((s, t) => s + t, 0);
+      return spec.kind === 'fractionBars' && q.total > 0 && S % q.total === 0 && spec.bars.every((b) => b.parts === S / q.total);
+    }
+    case 'missingTop':
+      return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.d);
+    case 'repeat':
+      return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.x.d);
+    case 'between':
+    case 'midpoint': {
+      // A number line counting in like pieces, with the two ends marked where they are.
+      if (spec.kind !== 'numberLine') return false;
+      const [lo, hi] = q.shape === 'between' ? [q.lo, q.hi] : [q.a, q.b];
+      const labels = q.shape === 'between' ? [`${lo.n}/${lo.d}`, `${hi.n}/${hi.d}`] : ['A', 'B'];
+      const pts = spec.points ?? [];
+      return labels.every((lab, i) => {
+        const f = i === 0 ? lo : hi;
+        const p = pts.find((x) => x.label === lab);
+        return !!p && spec.min === 0 && p.at * f.d === f.n * pieceCount(q, spec.max);
+      });
+    }
     case 'whole': {
       if (spec.kind !== 'barModel' || spec.bars.length !== 1) return false;
       const segs = spec.bars[0].segments;
