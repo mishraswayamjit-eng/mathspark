@@ -1,10 +1,11 @@
 'use client';
 
-import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { signShown } from '@/lib/living/equation';
 import { boardAt, earlierSource, splitSides, type BoardState, type Cursor, type FlowScene, type Ink, type Note } from '@/lib/living/flow';
 import type { Token } from '@/lib/living/types';
+import BalanceScale, { type ScaleMotion } from './BalanceScale';
 
 /**
  * The flow-down board (Living Maths, version 2).
@@ -22,6 +23,14 @@ import type { Token } from '@/lib/living/types';
  * The left and right sides sit in two tinted zones with the equals sign between.
  * Only transform and opacity are animated. With reduced motion, each move simply
  * appears in place, with nothing flying.
+ *
+ * On the lesson stage (the board sizing contract: src/components/living/LivingScene.tsx)
+ * the board draws itself at stage size once its box is wide enough (STAGE_CSS below):
+ * it fills the box's height (--board-h), the balance scale stands beside the working,
+ * the maths is up to text-board (44px) or text-board-lg (60px), lines two or more back
+ * shrink a little (never under 17px), and what the move just made is marked in mint.
+ * In a narrow box, and in a player that is not the stage (practice, the gallery), it is
+ * the phone board, exactly as before.
  */
 
 /** How long one move takes. */
@@ -38,6 +47,167 @@ const TINT_LEFT = 'color-mix(in srgb, var(--color-action) 8%, var(--color-card))
 const TINT_RIGHT = 'var(--color-strong-soft)';
 const BASE_PX = 40;
 const MIN_PX = 15;
+
+// ── Stage size (shared with the expressions board, ./expr/ExprBoard.tsx) ──────────
+
+/** The maths on the stage: text-board, or text-board-lg when the lines are short and the box is tall. */
+export const STAGE_PX = 44;
+export const STAGE_LG_PX = 60;
+/** A stage box at least this tall may use STAGE_LG_PX. */
+export const STAGE_LG_FROM_H = 420;
+/** Nothing a child reads on the stage is smaller than this. */
+export const STAGE_MIN_PX = 17;
+/** Lines two or more back are drawn at this share of the line size (but never under STAGE_MIN_PX). */
+const EARLIER_SHARE = 0.74;
+
+/**
+ * Stage layout, decided by CSS alone. The board's root is an inline-size container; on
+ * the lesson stage ([data-stage="stage"], src/components/ui/Stage.tsx) and from 480px
+ * of board width, the frame fills the box's height and sets --lm-stage: 1, which the
+ * board reads to size its maths. From 560px the picture stands beside the working;
+ * between 480 and 560 it sits above it (.lm-band: a short band above, as tall as it
+ * needs). Anywhere else (a narrow box, the practice sheet,
+ * the gallery) none of this applies and the phone board is drawn as before.
+ */
+export const STAGE_CSS = `
+.lm-board{container-type:inline-size;width:100%}
+.lm-pic{display:none}
+@container (min-width:480px){
+  [data-stage="stage"] .lm-frame{--lm-stage:1;height:var(--board-h);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px;padding:12px}
+  [data-stage="stage"] .lm-frame.lm-has-pic{grid-template-rows:minmax(0,36fr) minmax(0,64fr)}
+  [data-stage="stage"] .lm-pic{display:flex}
+}
+@container (min-width:560px){
+  [data-stage="stage"] .lm-frame.lm-has-pic{grid-template-columns:minmax(0,37fr) minmax(0,63fr);grid-template-rows:minmax(0,1fr);gap:16px;padding:16px}
+  [data-stage="stage"] .lm-frame.lm-has-pic.lm-stack{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,33fr) minmax(0,67fr);gap:12px}
+}
+@container (min-width:480px){
+  [data-stage="stage"] .lm-frame.lm-has-pic.lm-band{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px}
+  [data-stage="stage"] .lm-frame.lm-has-pic.lm-nopic{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  [data-stage="stage"] .lm-frame.lm-nopic .lm-pic{display:none}
+}
+.lm-measure,.lm-measure *{transition:none!important}
+.lm-mint{position:relative;isolation:isolate}
+.lm-mint::before{content:"";position:absolute;z-index:-1;left:-0.12em;right:-0.12em;top:14%;bottom:4%;background:var(--color-hl-mint);border-radius:36% 64% 52% 48%/58% 44% 56% 42%;transform:rotate(-1.5deg)}
+@media (prefers-reduced-motion:no-preference){
+  .lm-mint::before{transform-origin:left center;animation:lm-wipe 300ms ease-out both;animation-delay:var(--lm-wipe-delay,0ms)}
+}
+@keyframes lm-wipe{from{transform:rotate(-1.5deg) scaleX(0)}to{transform:rotate(-1.5deg) scaleX(1)}}
+`;
+
+/** The working fades out at its top edge on the stage, so a line the camera has moved past is never cut in half. */
+export const STAGE_FADE = 'linear-gradient(to bottom, transparent 0, black 22px)';
+
+/** Is the stage layout on? STAGE_CSS sets --lm-stage on the frame. */
+export function stageIsOn(frame: HTMLElement | null): boolean {
+  return !!frame && getComputedStyle(frame).getPropertyValue('--lm-stage').trim() === '1';
+}
+
+/** Below this, lines beside the picture are too small: the picture goes above instead (when that helps enough). */
+const SIDE_MIN_PX = 30;
+
+/** A frame at least this tall has room for the picture above the working. */
+const STACK_FROM_H = 460;
+
+/**
+ * Where the picture goes: beside the working (from 560px), or, when the widest line
+ * (`natural` px wide at text-board) would be under `sideMin` beside it and a fifth
+ * bigger or more across the whole width, above it in a tall frame and left out in a
+ * short one (the working is what must be read). Read from the frame's size and the lines
+ * alone, so it never flips back and forth.
+ */
+export function pictureFor(frame: HTMLElement | null, natural: number, sideMin = SIDE_MIN_PX): 'side' | 'above' | 'none' {
+  if (!frame || frame.clientWidth < 560) return 'side';
+  const full = frame.clientWidth - 32 - 4 - 16;
+  const side = (frame.clientWidth - 32 - 16) * 0.63 - 4 - 16;
+  const pxSide = (STAGE_PX * side) / Math.max(1, natural);
+  const pxFull = (STAGE_PX * full) / Math.max(1, natural);
+  if (pxSide >= sideMin || pxFull < pxSide * 1.2) return 'side';
+  return frame.clientHeight >= STACK_FROM_H ? 'above' : 'none';
+}
+
+/** The size lines two or more back are drawn at, as a share of the line size. */
+export function earlierShare(fontPx: number): number {
+  return Math.min(1, Math.max(EARLIER_SHARE, STAGE_MIN_PX / Math.max(1, fontPx)));
+}
+
+interface Pt { x: number; y: number }
+
+/**
+ * Lines two or more back, smaller: each such line (its cells and every mark drawn on
+ * it) is scaled about one point of that line, so nothing on the board moves in layout
+ * and nothing drawn on a line leaves it. Board coordinates throughout.
+ *
+ * `rows(line)` gives the line's cells, `pivot(line)` the point it shrinks towards (both
+ * measured with the cells unscaled), `marks(line)` the HTML and SVG marks drawn on it.
+ * Call `clear()` before measuring anything, and `apply()` once everything is placed.
+ */
+export function earlierRows(opts: {
+  board: HTMLElement;
+  lines: number;
+  rows: (line: number) => HTMLElement[];
+  pivot: (line: number) => Pt | null;
+  marks: (line: number) => Element[];
+}) {
+  const origin = () => opts.board.getBoundingClientRect();
+  const topLeft = (el: Element, o: DOMRect): Pt => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left - o.left, y: r.top - o.top };
+  };
+  const all = () => {
+    const out: HTMLElement[] = [];
+    for (let l = 0; l < opts.lines; l++) out.push(...opts.rows(l));
+    return out;
+  };
+  return {
+    clear() {
+      const cells = all();
+      if (cells.length) gsap.set(cells, { clearProps: 'transform' });
+    },
+    /** Scale each line to `share(line)`, tweening from `was(line)` when `track` is given. */
+    apply(share: (line: number) => number, was: (line: number) => number, track?: (t: gsap.core.Animation) => void) {
+      const o = origin();
+      for (let l = 0; l < opts.lines; l++) {
+        const s1 = share(l);
+        const s0 = was(l);
+        if (s1 === 1 && s0 === 1) continue;
+        const p = opts.pivot(l);
+        if (!p) continue;
+        const htmlAt = (el: HTMLElement, s: number, at: Pt) => ({ x: (1 - s) * (p.x - at.x), y: (1 - s) * (p.y - at.y), scale: s, transformOrigin: '0 0' });
+        for (const cell of opts.rows(l)) {
+          const at = topLeft(cell, o);
+          if (track && s0 !== s1) track(gsap.fromTo(cell, htmlAt(cell, s0, at), { ...htmlAt(cell, s1, at), duration: 0.6, ease: 'power2.inOut' }));
+          else gsap.set(cell, htmlAt(cell, s1, at));
+        }
+        for (const m of opts.marks(l)) {
+          if (m instanceof SVGElement) {
+            const to = { scale: s1, svgOrigin: `${p.x} ${p.y}` };
+            if (track && s0 !== s1) track(gsap.to(m, { ...to, duration: 0.6, ease: 'power2.inOut' }));
+            else gsap.set(m, to);
+          } else if (m instanceof HTMLElement) {
+            // Placed with left/top in board coordinates.
+            const at = { x: parseFloat(m.style.left) || 0, y: parseFloat(m.style.top) || 0 };
+            if (track && s0 !== s1) track(gsap.to(m, { ...htmlAt(m, s1, at), duration: 0.6, ease: 'power2.inOut' }));
+            else gsap.set(m, htmlAt(m, s1, at));
+          }
+        }
+      }
+    },
+  };
+}
+
+/** Where a box on a line shrunk by `s` about `p` is seen. */
+export function seenBox(b: { x: number; y: number; w: number; h: number }, p: Pt, s: number) {
+  return { x: p.x + s * (b.x - p.x), y: p.y + s * (b.y - p.y), w: b.w * s, h: b.h * s };
+}
+
+/** The ids of the tokens this frame makes (built from others, not come straight down), for the mint highlighter. */
+export function madeNow(frame: { show?: string[]; from?: Record<string, string[]> } | undefined): Set<string> {
+  const out = new Set<string>();
+  if (!frame?.from) return out;
+  for (const id of frame.show ?? []) if (frame.from[id]) out.add(id);
+  return out;
+}
 
 /** How long the move for this frame takes, so the player can wait for it. */
 export function frameMs(scene: FlowScene, cursor: Cursor): number {
@@ -101,6 +271,17 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
   const lastKeyRef = useRef<number | null>(null);
   const notesRef = useRef<Map<string, HTMLElement>>(new Map());
   const [fontPx, setFontPx] = useState(BASE_PX);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const picRef = useRef<HTMLDivElement>(null);
+  /** The stage layout is on (STAGE_CSS decides; the board reads it when it fits itself). */
+  const [stageOn, setStageOn] = useState(false);
+  const stageOnRef = useRef(false);
+  /** Stage: where the balance scale goes (lines too long to share the width put it above, or leave it out). */
+  const [picture, setPicture] = useState<'side' | 'above' | 'none'>('side');
+  /** The room the balance scale has beside the working, in px (stage only). */
+  const [picBox, setPicBox] = useState<{ w: number; h: number } | null>(null);
+  /** The line each line was drawn at, as a share of the line size, when the last move ran. */
+  const sharesRef = useRef<number[]>([]);
 
   const state = useMemo(() => boardAt(scene, cursor), [scene, cursor]);
 
@@ -110,11 +291,31 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
     const board = boardRef.current;
     if (!stage || !board) return;
     const fit = () => {
-      board.style.fontSize = BASE_PX + 'px';
+      const on = stageIsOn(frameRef.current);
+      stageOnRef.current = on;
+      setStageOn(on);
+      // On the stage: up to text-board-lg when the lines are short and the box is tall, else text-board.
+      const top = on ? (stage.clientHeight >= STAGE_LG_FROM_H ? STAGE_LG_PX : STAGE_PX) : BASE_PX;
+      const least = on ? STAGE_MIN_PX : MIN_PX;
+      // Measure at once: with reduced motion the app gives every element a tiny transition,
+      // which would hand back the old size (stage only; the phone board is left as it was).
+      if (on) board.classList.add('lm-measure');
+      board.style.fontSize = top + 'px';
       const natural = board.scrollWidth;
+      if (on) setPicture(pictureFor(frameRef.current, (natural * STAGE_PX) / top));
       const avail = stage.clientWidth - 16;
-      const px = Math.max(MIN_PX, Math.min(BASE_PX, Math.floor((BASE_PX * avail) / Math.max(1, natural))));
+      let px = Math.max(least, Math.min(top, Math.floor((top * avail) / Math.max(1, natural))));
+      // text-board-lg only when the whole solution fits at it; otherwise text-board at most.
+      if (on && top === STAGE_LG_PX && px < STAGE_LG_PX) px = Math.min(px, STAGE_PX);
       board.style.fontSize = px + 'px';
+      if (on) {
+        // The side headers keep their size, so check the width and step down until it fits.
+        while (px > least && board.scrollWidth > avail + 1) {
+          px -= 1;
+          board.style.fontSize = px + 'px';
+        }
+        board.classList.remove('lm-measure');
+      }
       setFontPx(px);
     };
     fit();
@@ -122,6 +323,21 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
     ro.observe(stage);
     return () => ro.disconnect();
   }, [scene]);
+
+  // ── The picture's room (stage only) ───────────────────────────────────────
+  useLayoutEffect(() => {
+    const pic = picRef.current;
+    if (!pic) return;
+    const measure = () => {
+      const w = pic.clientWidth;
+      const h = pic.clientHeight;
+      setPicBox((b) => (w <= 0 || h <= 0 ? null : b && b.w === w && b.h === h ? b : { w, h }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(pic);
+    return () => ro.disconnect();
+  }, []);
 
   // ── Moves ─────────────────────────────────────────────────────────────────
   useLayoutEffect(() => {
@@ -151,6 +367,37 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
     const move = FLOW_MOVE_MS / 1000;
     const tweens: gsap.core.Animation[] = [];
     const track = <T extends gsap.core.Animation>(t: T) => { tweens.push(t); return t; };
+
+    // On the stage, lines two or more back are smaller. Everything below is measured with
+    // every line at full size; the lines are shrunk again at the end of this move.
+    const onStage = stageOnRef.current;
+    const share = earlierShare(fontPx);
+    const shareOf = (l: number, current: number) => (onStage && l <= current - 2 ? share : 1);
+    const wasShares = sharesRef.current;
+    const pivotOf = (l: number): Pt | null => {
+      const gate = board.querySelector<HTMLElement>(`[data-gate="${l}"]`);
+      if (!gate) return null;
+      const b = boxOf(gate);
+      return { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+    };
+    const rows = earlierRows({
+      board,
+      lines: scene.lines.length,
+      rows: (l) => Array.from(board.querySelectorAll<HTMLElement>(`[data-zone="${l}:left"], [data-gate="${l}"], [data-zone="${l}:right"]`)),
+      pivot: pivotOf,
+      marks: (l) => [
+        ...Array.from(overlay.querySelectorAll(`[data-line="${l}"], [data-tick="${l}"]`)),
+        ...Array.from(svg.querySelectorAll(`[data-line="${l}"]`)),
+      ],
+    });
+    const scaling = onStage || wasShares.some((s) => s !== 1);
+    if (scaling) rows.clear();
+    const finishRows = (smooth: boolean) => {
+      if (!scaling) { sharesRef.current = []; return; }
+      const now = scene.lines.map((_, l) => shareOf(l, state.current));
+      rows.apply((l) => now[l], (l) => wasShares[l] ?? 1, smooth ? track : undefined);
+      sharesRef.current = now;
+    };
 
     /** The box around the terms showing on one side of a line (not the whole zone). */
     const contentBox = (line: number, side: 'left' | 'right'): Box | null => {
@@ -336,7 +583,23 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       const rb = boxOf(row);
       const stageH = stage.clientHeight;
       const boardH = board.offsetHeight;
-      const target = Math.max(Math.min(0, stageH - boardH - 8), Math.min(0, stageH * 0.55 - (rb.y + rb.h / 2)));
+      // On the stage the line being worked on sits near the middle from the start, so the
+      // working never huddles at the top of a tall box.
+      let target = onStage
+        ? Math.min(stageH * 0.3, Math.max(stageH - boardH - 8, stageH * 0.5 - (rb.y + rb.h / 2)))
+        : Math.max(Math.min(0, stageH - boardH - 8), Math.min(0, stageH * 0.55 - (rb.y + rb.h / 2)));
+      if (onStage) {
+        // Everything shown so far, or else the line before, is kept whole under the top fade;
+        // the line being worked on always is.
+        const bottom = rb.y + rb.h;
+        const before = zoneEl(state.current - 1, 'left');
+        for (const el of [board.firstElementChild, before]) {
+          if (!el) continue;
+          const top = boxOf(el).y;
+          if (bottom - top <= stageH - 40) { target = Math.max(target, 24 - top); break; }
+        }
+        target = Math.max(target, 24 - rb.y);
+      }
       const from = Number(board.dataset.camY ?? target);
       board.dataset.camY = String(target);
       gsap.set(board, { y: from });
@@ -365,6 +628,7 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       state.rings.forEach((l) => ringEl(l));
       state.ticks.forEach((l) => tickEl(l));
       settle(false);
+      finishRows(false);
       prevRef.current = state;
       return () => tweens.forEach((t) => t.kill());
     }
@@ -376,15 +640,22 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
 
     /** A copy of an element, left where it is, ready to fly. */
     const ghostOf = (el: HTMLElement): HTMLElement => {
-      const b = boxOf(el);
+      let b = boxOf(el);
+      // A term on a line drawn smaller (stage) starts from where it is seen, at its size.
+      const onLine = Number((el.dataset.k ?? el.dataset.line ?? '').split(':')[0]);
+      const seen = Number.isFinite(onLine) ? wasShares[onLine] ?? 1 : 1;
+      const p = seen !== 1 ? pivotOf(onLine) : null;
+      if (p) b = seenBox(b, p, seen);
       const g = el.cloneNode(true) as HTMLElement;
       g.removeAttribute('data-k');
       g.removeAttribute('data-note');
       g.removeAttribute('data-line');
+      g.classList.remove('lm-mint');
       Object.assign(g.style, {
         position: 'absolute', left: b.x + 'px', top: b.y + 'px', margin: '0', visibility: 'visible', opacity: '1',
       } as CSSProperties);
       overlay.appendChild(g);
+      if (p) gsap.set(g, { scale: seen, transformOrigin: '0 0' });
       return g;
     };
     const flyInto = (srcEl: HTMLElement, target: Box, delay: number, removeSource: boolean) => {
@@ -488,11 +759,12 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
     });
 
     settle(true);
+    finishRows(true);
     prevRef.current = state;
     return () => tweens.forEach((t) => t.progress(1).kill());
     // One run per move; the board state is derived from the cursor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cursorKey, fontPx]);
+  }, [cursorKey, fontPx, stageOn]);
 
   // ── A move that changes one side only: the sides stop being equal ─────────
   useLayoutEffect(() => {
@@ -540,6 +812,52 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
     };
   }, [lopsided, fontPx, reducedMotion]);
 
+  // ── The balance scale beside the working (stage only) ────────────────────
+  // It holds the last line written out in full: it settles when a new line arrives, and
+  // tips when a choice changes one side only (the side that gains goes down).
+  const scaleLine = (() => {
+    const now = scene.lines[state.current];
+    const full = now && (state.visible[state.current]?.size ?? 0) === now.tokens.length;
+    return full ? state.current : Math.max(0, state.current - 1);
+  })();
+  const [scaleLeft, scaleRight] = (() => {
+    const [l, r] = (scene.lines[scaleLine]?.text ?? '').split('=');
+    return [(l ?? '').trim(), (r ?? '').trim()];
+  })();
+  const [scaleMotion, setScaleMotion] = useState<{ motion: ScaleMotion; key: number }>({ motion: { kind: 'still' }, key: 0 });
+  const scaleSeen = useRef<{ line: number; lop: number | null }>({ line: scaleLine, lop: null });
+  useEffect(() => {
+    const seen = scaleSeen.current;
+    const lop = lopsided ? lopsided.key : null;
+    let motion: ScaleMotion | null = null;
+    if (lopsided && lop !== seen.lop) {
+      const side = splitSides(scene.lines[lopsided.line]?.tokens ?? []).left.some((t) => t.id === lopsided.at) ? 'left' : 'right';
+      // Taking away or sharing makes that side lighter; adding or multiplying makes it heavier.
+      const lighter = /^[\s]*[−\-÷/]/.test(lopsided.text);
+      motion = { kind: 'tip', drops: lighter ? (side === 'left' ? 'right' : 'left') : side };
+    } else if (!lopsided && seen.lop !== null) {
+      motion = { kind: 'level' };
+    } else if (scaleLine > seen.line && animate) {
+      motion = { kind: 'settle' };
+    } else if (scaleLine !== seen.line) {
+      motion = { kind: 'level' };
+    }
+    scaleSeen.current = { line: scaleLine, lop };
+    if (motion) {
+      const m = motion;
+      setScaleMotion((s) => ({ motion: m, key: s.key + 1 }));
+    }
+    // Reacts to the line on the scale and to a one-sided choice.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scaleLine, lopsided?.key ?? null]);
+
+  // What this move made, in mint (stage only, for the line being built).
+  const mint = stageOn ? madeNow(scene.lines[cursor.line]?.frames[cursor.frame]) : new Set<string>();
+  const nowFrame = scene.lines[cursor.line]?.frames[cursor.frame];
+  const wipeDelay = animate && !reducedMotion && nowFrame
+    ? Math.round((holdsNote(nowFrame.notes, nowFrame.from) ? NOTE_HOLD_MS : 0) + FLOW_MOVE_MS * 0.9)
+    : 0;
+
   const tokenView = (tokens: Token[], l: number): ReactNode =>
     tokens.map((t, i) => {
       const prevTok = i > 0 ? tokens[i - 1] : undefined;
@@ -574,50 +892,90 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       } else {
         inner = t.kind === 'open' ? '(' : t.kind === 'close' ? ')' : '=';
       }
+      const minted = l === state.current && cursor.line === l && mint.has(t.id);
       return (
-        <span key={t.id} data-k={l + ':' + t.id} className="inline-flex items-center" style={{ visibility: shown ? 'visible' : 'hidden' }}>
+        <span
+          key={t.id}
+          data-k={l + ':' + t.id}
+          className={minted ? 'lm-mint inline-flex items-center' : 'inline-flex items-center'}
+          style={minted ? ({ visibility: shown ? 'visible' : 'hidden', '--lm-wipe-delay': wipeDelay + 'ms' } as CSSProperties) : { visibility: shown ? 'visible' : 'hidden' }}
+        >
           <span style={style}>{inner}</span>
         </span>
       );
     });
 
+  const sideHead = (text: string, tone: string) =>
+    stageOn ? (
+      <div className={`text-center font-sans text-body font-bold ${tone}`}>{text}</div>
+    ) : (
+      <div className={`text-center text-[0.36em] font-sans font-bold uppercase tracking-wider ${tone}`}>{text}</div>
+    );
+
   return (
-    <div ref={stageRef} className={`relative overflow-hidden ${size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]'}`}>
-      <div ref={boardRef} className="relative mx-auto w-max px-2 pt-3 pb-[2.2em] font-display text-ink" style={{ fontSize: fontPx }}>
-        <div className="grid items-center" style={{ gridTemplateColumns: 'max-content max-content max-content', columnGap: '0.25em', rowGap: '1.75em' }}>
-          <div className="text-center text-[0.36em] font-sans font-bold uppercase tracking-wider text-action">Left side</div>
-          <div />
-          <div className="text-center text-[0.36em] font-sans font-bold uppercase tracking-wider text-strong">Right side</div>
-          {scene.lines.map((line, l) => {
-            const { left, eq, right } = splitSides(line.tokens);
-            const reached = l <= state.current;
-            const fade = l === state.current ? 1 : l === state.current - 1 ? 0.85 : 0.45;
-            const cell: CSSProperties = {
-              visibility: reached ? 'visible' : 'hidden',
-              opacity: reached ? fade : 0,
-              transition: 'opacity 600ms',
-            };
-            return (
-              <div key={l} className="contents">
-                <div data-zone={l + ':left'} className="flex justify-end rounded-[0.3em] px-[0.35em] py-[0.05em]" style={{ ...cell, background: TINT_LEFT }}>
-                  {tokenView(left, l)}
-                </div>
-                <div
-                  data-gate={l}
-                  className="flex justify-center px-[0.1em]"
-                  style={{ ...cell, color: state.ticks.has(l) ? 'var(--color-success)' : undefined, transition: 'opacity 600ms, color 400ms' }}
-                >
-                  {eq ? tokenView([eq], l) : null}
-                </div>
-                <div data-zone={l + ':right'} className="flex justify-start rounded-[0.3em] px-[0.35em] py-[0.05em]" style={{ ...cell, background: TINT_RIGHT }}>
-                  {tokenView(right, l)}
-                </div>
-              </div>
-            );
-          })}
+    <div className="lm-board" data-board-fit="stage">
+      <style>{STAGE_CSS}</style>
+      <div
+        ref={frameRef}
+        className={`lm-frame lm-has-pic ${picture === 'above' ? 'lm-stack' : picture === 'none' ? 'lm-nopic' : ''} relative ${size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]'} ${stageOn ? 'bg-paper' : ''}`}
+      >
+        <div ref={picRef} className="lm-pic min-h-0 min-w-0 items-center justify-center overflow-hidden">
+          {stageOn && picBox && picture !== 'none' && (
+            <div className="rounded-card border-2 border-topic-algebra-deep bg-topic-algebra-wash px-3 pt-3 pb-2">
+              <BalanceScale
+                left={scaleLeft}
+                right={scaleRight}
+                motion={scaleMotion.motion}
+                motionKey={scaleMotion.key}
+                reducedMotion={reducedMotion}
+                box={{ w: picBox.w - 28, h: picBox.h - 26 }}
+                tints={{ left: TINT_LEFT, right: TINT_RIGHT }}
+              />
+            </div>
+          )}
         </div>
-        <div ref={overlayRef} className="pointer-events-none absolute inset-0" />
-        <svg ref={svgRef} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" />
+        <div
+          ref={stageRef}
+          className={`relative h-full min-h-0 min-w-0 overflow-hidden ${stageOn ? 'rounded-card border-2 border-ink bg-card shadow-[4px_4px_0_var(--color-topic-algebra)]' : ''}`}
+          style={stageOn ? { maskImage: STAGE_FADE, WebkitMaskImage: STAGE_FADE } : undefined}
+        >
+          <div ref={boardRef} className={`relative mx-auto w-max pt-3 pb-[2.2em] font-display text-ink ${stageOn ? 'px-[1em]' : 'px-2'}`} style={{ fontSize: fontPx }}>
+            <div className="grid items-center" style={{ gridTemplateColumns: 'max-content max-content max-content', columnGap: '0.25em', rowGap: '1.75em' }}>
+              {sideHead('Left side', 'text-action')}
+              <div />
+              {sideHead('Right side', 'text-strong')}
+              {scene.lines.map((line, l) => {
+                const { left, eq, right } = splitSides(line.tokens);
+                const reached = l <= state.current;
+                const fade = l === state.current ? 1 : l === state.current - 1 ? 0.85 : 0.45;
+                const cell: CSSProperties = {
+                  visibility: reached ? 'visible' : 'hidden',
+                  opacity: reached ? fade : 0,
+                  transition: 'opacity 600ms',
+                };
+                return (
+                  <div key={l} className="contents">
+                    <div data-zone={l + ':left'} className="flex justify-end rounded-[0.3em] px-[0.35em] py-[0.05em]" style={{ ...cell, background: TINT_LEFT }}>
+                      {tokenView(left, l)}
+                    </div>
+                    <div
+                      data-gate={l}
+                      className="flex justify-center px-[0.1em]"
+                      style={{ ...cell, color: state.ticks.has(l) ? 'var(--color-success)' : undefined, transition: 'opacity 600ms, color 400ms' }}
+                    >
+                      {eq ? tokenView([eq], l) : null}
+                    </div>
+                    <div data-zone={l + ':right'} className="flex justify-start rounded-[0.3em] px-[0.35em] py-[0.05em]" style={{ ...cell, background: TINT_RIGHT }}>
+                      {tokenView(right, l)}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div ref={overlayRef} className="pointer-events-none absolute inset-0" />
+            <svg ref={svgRef} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" />
+          </div>
+        </div>
       </div>
     </div>
   );
