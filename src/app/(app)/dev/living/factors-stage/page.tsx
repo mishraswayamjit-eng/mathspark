@@ -7,8 +7,9 @@ import FactorStory from '@/components/living/factors/FactorStory';
 
 /**
  * Developer story page for the factor board, with no database and no player: a question's
- * factor scene (trees and Venn, digit tests or prime rows) drawn at the three stage sizes,
- * stepped with Back and Next. The links are the prime-rows lessons.
+ * factor scene (trees and Venn, digit tests, prime rows, the multiples strip or the sieve)
+ * drawn at the three stage sizes, stepped with Back and Next. The links are the prime-rows,
+ * strip and sieve lessons.
  *
  *   /dev/living/factors-stage?q=<question id>&at=<move>&box=340x300,600x400,830x530
  *
@@ -40,9 +41,14 @@ function livingFor(row: BankRow | undefined) {
   return living && factorBoardProblems(living.scene).length === 0 ? living : null;
 }
 
+const LINKED = new Set(['rows', 'strip', 'sieve']);
 let ROWS_IDS: string[] | null = null;
 function rowsIds(): string[] {
-  if (!ROWS_IDS) ROWS_IDS = bank().filter((r) => livingFor(r)?.scene.goal === 'rows').map((r) => r.id);
+  if (!ROWS_IDS) {
+    const order = ['rows', 'strip', 'sieve'];
+    const goals = bank().map((r) => ({ id: r.id, goal: livingFor(r)?.scene.goal ?? '' })).filter((g) => LINKED.has(g.goal));
+    ROWS_IDS = goals.sort((a, b) => order.indexOf(a.goal) - order.indexOf(b.goal)).map((g) => g.id);
+  }
   return ROWS_IDS;
 }
 
