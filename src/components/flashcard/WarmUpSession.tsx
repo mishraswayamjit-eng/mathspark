@@ -518,7 +518,7 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
           <ActionBar aria-label="Warm-up card" className="tab:justify-center">
             <Button
               variant="quiet"
-              className="shrink-0"
+              className="min-w-0 shrink !px-3 !text-label leading-tight"
               onClick={() => {
                 playLevelUp();
                 advanceToNextPhase();
@@ -527,9 +527,9 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
               Skip to next phase
             </Button>
             {!showBack ? (
-              <Button className="flex-1 tab:flex-none tab:min-w-[220px]" onClick={handleReveal}>Show Answer</Button>
+              <Button className="flex-1 min-w-[8.5rem] whitespace-nowrap tab:flex-none tab:min-w-[220px]" onClick={handleReveal}>Show Answer</Button>
             ) : (
-              <Button className="flex-1 tab:flex-none tab:min-w-[220px]" iconEnd="arrow-right" onClick={handleNext}>Next</Button>
+              <Button className="flex-1 min-w-[8.5rem] tab:flex-none tab:min-w-[220px]" iconEnd="arrow-right" onClick={handleNext}>Next</Button>
             )}
           </ActionBar>
         </div>

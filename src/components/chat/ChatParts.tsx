@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import Sparky, { type SparkyMood } from '@/components/Sparky';
 import Icon from '@/components/ui/Icon';
 import { WidePage } from '@/components/ui/PageColumn';
+import PageHeader from '@/components/ui/PageHeader';
 import VisualBoard from '@/components/visuals/VisualBoard';
 import type { VisualSpec } from '@/lib/visuals/spec';
 import TypingDots from './TypingDots';
@@ -219,5 +220,33 @@ export function ChatFrame({
         <div className="hidden min-[1180px]:block min-h-0">{board}</div>
       </div>
     </WidePage>
+  );
+}
+
+/** The chat page's header: Sparky, "Maths tutor · Online", back, and New chat. */
+export function ChatHeader({ onNewChat, busy }: { onNewChat: () => void; busy: boolean }) {
+  return (
+    <PageHeader
+      title={
+        <span className="flex items-center gap-2 [--sparky-line:white] tab:[--sparky-line:var(--color-ink)]">
+          <Sparky mood="hello" size={32} />
+          Sparky
+        </span>
+      }
+      subtitle="Maths tutor · Online"
+      backHref="/home"
+      backLabel="Back"
+      right={
+        // Built here: the shared Button has no on-ink look.
+        <button
+          type="button"
+          onClick={onNewChat}
+          disabled={busy}
+          className="shrink-0 min-h-[48px] px-3 rounded-control border-2 border-card/70 text-card text-label font-extrabold active:scale-95 transition-transform disabled:opacity-45"
+        >
+          New chat
+        </button>
+      }
+    />
   );
 }

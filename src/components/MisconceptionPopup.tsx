@@ -37,7 +37,7 @@ export default function MisconceptionPopup({
         <span className="w-9 h-9 rounded-full bg-success text-card border-2 border-ink flex items-center justify-center text-label font-extrabold flex-shrink-0">
           {correctAnswer}
         </span>
-        <span className="text-body font-bold text-ink min-w-0 [overflow-wrap:anywhere]">
+        <span className="text-body font-bold text-ink min-w-0 max-w-full overflow-x-auto [overflow-wrap:anywhere]">
           {hasLatex(correctText) ? (
             <KatexRenderer latex={correctText} displayMode={false} />
           ) : (
@@ -51,7 +51,7 @@ export default function MisconceptionPopup({
         <p className="text-caption font-extrabold mb-1 flex items-center gap-1.5">
           <Icon name="lightbulb" size={20} tone="hint" /> Common mistake
         </p>
-        <p className="text-body text-ink font-semibold leading-snug [overflow-wrap:anywhere]">
+        <p className="text-body text-ink font-semibold leading-snug max-w-full overflow-x-auto [overflow-wrap:anywhere]">
           {hasLatex(text) ? (
             <KatexRenderer latex={text} displayMode={false} />
           ) : (

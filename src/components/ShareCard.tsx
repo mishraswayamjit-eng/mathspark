@@ -81,6 +81,8 @@ const CARD: React.CSSProperties = {
   position: 'relative',
   overflow: 'hidden',
   fontFamily: CARD_FONT,
+  // The outer wrapper sets line-height 0 (no gap under the picture); text inside needs its own.
+  lineHeight: 1.3,
   boxSizing: 'border-box',
 };
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useState, useCallback, useRef, type ReactNode } from 'react';
+import { Suspense, useEffect, useState, useCallback, useRef } from 'react';
 import { logError } from '@/lib/logger';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useStudent } from '@/components/shell/StudentProvider';
@@ -13,8 +13,9 @@ import TapMatchSession from '@/components/flashcard/TapMatchSession';
 import WarmUpSession from '@/components/flashcard/WarmUpSession';
 import VoiceRecallSession from '@/components/flashcard/VoiceRecallSession';
 import ClassicComplete from '@/components/flashcard/ClassicComplete';
+import ClassicStage from '@/components/flashcard/ClassicStage';
 import {
-  GameScreen, GameTopBar, GameLoading, CountChip, PowerLevel, PowerUpToast, KeysHint,
+  GameScreen, GameTopBar, GameLoading, CountChip, PowerLevel, PowerUpToast,
   type BoxTransition,
 } from '@/components/flashcard/GameParts';
 import { XPPopup, StreakMilestoneCelebration } from '@/components/flashcard/StreakMilestone';
@@ -22,10 +23,6 @@ import { useSounds } from '@/hooks/useSounds';
 import { useConceptSuggestions } from '@/hooks/useConceptSuggestions';
 import type { FlashCard } from '@/types';
 import type { StreakMilestone } from '@/lib/flashcardXP';
-import Button from '@/components/ui/Button';
-import Stage from '@/components/ui/Stage';
-import ActionBar from '@/components/ui/ActionBar';
-import Note from '@/components/ui/Note';
 import EmptyState from '@/components/ui/EmptyState';
 
 // Flashcard sessions (Notebook look). The classic flip session lives here; the
@@ -465,51 +462,5 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
         onNailedIt={handleNailedIt}
       />
     </GameScreen>
-  );
-}
-
-// ── The classic stage: the card, the two answers, how it works ──────────────
-
-function ClassicStage({
-  card,
-  onStillLearning,
-  onNailedIt,
-}: {
-  card: ReactNode;
-  onStillLearning: () => void;
-  onNailedIt: () => void;
-}) {
-  return (
-    <Stage
-      stage={<div className="pt-1 pb-2 tab:pb-4">{card}</div>}
-      footer={
-        <div className="grid gap-3">
-          <ActionBar aria-label="How did that card go?" className="tab:justify-center">
-            <Button variant="secondary" icon="book" className="flex-1 tab:flex-none tab:min-w-[220px]" onClick={onStillLearning}>
-              Still learning
-            </Button>
-            <Button variant="good" icon="check" className="flex-1 tab:flex-none tab:min-w-[220px]" onClick={onNailedIt}>
-              Nailed it!
-            </Button>
-          </ActionBar>
-          <KeysHint>
-            A or left arrow = Still learning · D or right arrow = Nailed it · Tap the card to flip it
-          </KeysHint>
-        </div>
-      }
-      side={
-        <div className="hidden min-[1180px]:grid gap-4">
-          <Note sparky="hello" sparkySize={64} title="How it works">
-            Read the card and say the answer in your head. Tap the card to check, then tell me how it went.
-          </Note>
-          <div className="bg-card border-2 border-line rounded-card p-4 grid gap-2">
-            <p className="font-display text-title text-ink">Power levels</p>
-            <p className="text-label text-ink-muted">
-              Nailed it moves a card up a level, so you see it less often. Still learning brings it back soon.
-            </p>
-          </div>
-        </div>
-      }
-    />
   );
 }

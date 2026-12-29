@@ -2,11 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Sparky from '@/components/Sparky';
-import PageHeader from '@/components/ui/PageHeader';
 import MessageBubble from '@/components/chat/MessageBubble';
 import ChatComposer from '@/components/chat/ChatComposer';
 import {
+  ChatHeader,
   ChatFrame, StreamingReply, TypingReply, ChatGettingReady, SuggestionChips, DailyCapNote,
 } from '@/components/chat/ChatParts';
 import { useSparkyChat, getQuickReplies } from '@/components/chat/useSparkyChat';
@@ -71,28 +70,7 @@ export default function ChatPage() {
   return (
     <ChatFrame
       header={
-        <PageHeader
-          title={
-            <span className="flex items-center gap-2 [--sparky-line:white] tab:[--sparky-line:var(--color-ink)]">
-              <Sparky mood="hello" size={32} />
-              Sparky
-            </span>
-          }
-          subtitle="Maths tutor · Online"
-          backHref="/home"
-          backLabel="Back"
-          right={
-            // Built here: the shared Button has no on-ink look.
-            <button
-              type="button"
-              onClick={startNewChat}
-              disabled={isLoading}
-              className="shrink-0 min-h-[48px] px-3 rounded-control border-2 border-white/70 text-white text-label font-extrabold active:scale-95 transition-transform disabled:opacity-45"
-            >
-              New chat
-            </button>
-          }
-        />
+        <ChatHeader onNewChat={startNewChat} busy={isLoading} />
       }
       messages={
         <>

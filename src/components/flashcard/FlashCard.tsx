@@ -20,6 +20,8 @@ interface FlashCardProps {
   deckSize?: number;
   /** Whether confidence buttons are rendered externally (back face bottom left empty) */
   showConfidenceSlot?: boolean;
+  /** Start showing the back (the developer story only). */
+  startFlipped?: boolean;
 }
 
 // ── Difficulty dots ──────────────────────────────────────────────────────────
@@ -62,8 +64,9 @@ export default function FlashCard({
   onSwipeLeft,
   deckSize = 0,
   showConfidenceSlot = false,
+  startFlipped = false,
 }: FlashCardProps) {
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [isFlipped, setIsFlipped] = useState(startFlipped);
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [flyOff, setFlyOff] = useState<'left' | 'right' | null>(null);

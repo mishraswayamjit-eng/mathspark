@@ -476,11 +476,12 @@ function WalkthroughPlayer({
 
         {/* Nav row */}
         <div className="flex items-center gap-2 min-[360px]:gap-3">
-          <Button variant="secondary" icon="prev-step" onClick={goPrev} disabled={isFirst}>
-            Back
+          {/* Below 380px Back and Pause show only their icons (the words stay for screen readers). */}
+          <Button variant="secondary" icon="prev-step" className="max-[379px]:!px-3" onClick={goPrev} disabled={isFirst}>
+            <span className="max-[379px]:sr-only">Back</span>
           </Button>
-          <Button variant="secondary" icon={isPaused ? 'play' : 'pause'} onClick={() => setIsPaused((p) => !p)}>
-            {isPaused ? 'Play' : 'Pause'}
+          <Button variant="secondary" icon={isPaused ? 'play' : 'pause'} className="max-[379px]:!px-3" onClick={() => setIsPaused((p) => !p)}>
+            <span className="max-[379px]:sr-only">{isPaused ? 'Play' : 'Pause'}</span>
           </Button>
           {isLast ? (
             <Button className="flex-1" icon="check" variant={onSimilar ? 'secondary' : 'primary'} onClick={onClose}>
