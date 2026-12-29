@@ -5,24 +5,30 @@ import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import Sparky from '@/components/Sparky';
 import { subscribeOpenSparky } from '@/lib/sparkyContext';
-import { isAppChromeHidden, isPracticeSessionPath } from '@/lib/navVisibility';
+import { isPracticeSessionPath, isSparkyWidgetHidden } from '@/lib/navVisibility';
 import { useStudent } from '@/components/shell/StudentProvider';
 
 // Only this button is in the app shell's eager bundle. The chat panel (and with
 // it the message list, VisualBoard, SketchPad and voice) is a separate chunk,
 // fetched when the child first reaches for Sparky.
+//
+// Phones: the floating button opens the panel. From `tab` (700px) the button is
+// hidden and the "Ask Sparky" item in the rail or sidebar (BottomNav) opens the
+// same panel through requestOpenSparky(), the channel pages already use.
+// Fixed positions read the shell's CSS variables (see AppShell): --shell-left
+// (rail or sidebar width) and --shell-bottom (height of the phone tabs, or 0).
 
 /** What shows for the moment between the tap and the panel's code arriving. */
 function PanelLoading() {
   return (
     <div
-      className="fixed z-[70] flex flex-col items-center justify-center gap-3 bg-paper border-ink bottom-0 left-0 right-0 max-w-lg mx-auto rounded-t-card border-t-2 border-x-2 h-[56dvh] min-[1360px]:left-auto min-[1360px]:right-4 min-[1360px]:bottom-[84px] min-[1360px]:mx-0 min-[1360px]:w-[400px] min-[1360px]:max-w-none min-[1360px]:h-[min(78dvh,700px)] min-[1360px]:rounded-card min-[1360px]:border-2 min-[1360px]:shadow-hard"
+      className="fixed z-[70] flex flex-col items-center justify-center gap-3 bg-paper border-ink bottom-0 left-[var(--shell-left,0px)] right-0 max-w-lg mx-auto rounded-t-card border-t-2 border-x-2 h-[56dvh] min-[1360px]:left-auto min-[1360px]:right-4 min-[1360px]:bottom-4 min-[1360px]:mx-0 min-[1360px]:w-[400px] min-[1360px]:max-w-none min-[1360px]:h-[min(78dvh,700px)] min-[1360px]:rounded-card min-[1360px]:border-2 min-[1360px]:shadow-hard"
       role="dialog"
       aria-label="Sparky chat"
       aria-busy="true"
     >
       <Sparky mood="thinking" size={64} />
-      <p className="text-ink-muted font-semibold text-sm">Loading…</p>
+      <p className="text-ink-muted font-semibold text-label">Loading…</p>
     </div>
   );
 }
@@ -33,7 +39,7 @@ const SparkyPanel = dynamic(() => import('@/components/shell/SparkyPanel'), {
 });
 
 /** Start fetching the panel's code early (finger down / pointer over the button). */
-function preloadPanel() {
+export function preloadSparkyPanel() {
   import('@/components/shell/SparkyPanel').catch(() => {
     // Offline: the real open will try again and show the loading sheet meanwhile.
   });
@@ -54,11 +60,7 @@ export default function SparkyWidget() {
 
   // Hide on the same routes as the bottom nav, plus the full /chat page itself,
   // and whenever no child is signed in.
-  const hidden =
-    !student ||
-    isAppChromeHidden(pathname) ||
-    pathname === '/chat' ||
-    pathname.startsWith('/chat/');
+  const hidden = !student || isSparkyWidgetHidden(pathname);
 
   // A practice session keeps the screen clear: no floating button there. The
   // widget itself stays, so the session's own "Ask Sparky" buttons still open the chat.
@@ -98,12 +100,12 @@ export default function SparkyWidget() {
         <button
           type="button"
           onClick={openPanel}
-          onPointerEnter={preloadPanel}
-          onTouchStart={preloadPanel}
-          onFocus={preloadPanel}
+          onPointerEnter={preloadSparkyPanel}
+          onTouchStart={preloadSparkyPanel}
+          onFocus={preloadSparkyPanel}
           aria-label="Ask Sparky"
-          className="fixed right-4 z-[55] bg-white border-2 border-ink rounded-full p-1.5 shadow-hard-sm active:scale-95 transition-transform"
-          style={{ bottom: 'calc(64px + env(safe-area-inset-bottom, 0px) + 12px)' }}
+          className="fixed right-4 z-[55] bg-white border-2 border-ink rounded-full p-1.5 shadow-hard-sm active:scale-95 transition-transform tab:hidden"
+          style={{ bottom: 'calc(max(var(--shell-bottom, 0px), env(safe-area-inset-bottom, 0px)) + 12px)' }}
         >
           <Sparky mood="happy" size={44} />
           <span className="absolute -top-1 -right-1 w-4 h-4 bg-action rounded-full border-2 border-white flex items-center justify-center">

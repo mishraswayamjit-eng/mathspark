@@ -1,4 +1,4 @@
-import BottomNav from '@/components/BottomNav';
+import AppShell from '@/components/shell/AppShell';
 import SparkyWidget from '@/components/SparkyWidget';
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar';
 import AddToHomeScreen from '@/components/AddToHomeScreen';
@@ -38,13 +38,19 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <StudentProvider initialStudent={student}>
-      <main className="bg-paper max-w-lg mx-auto min-h-screen">
+      {/* The responsive shell: bottom tabs, tablet rail or laptop sidebar, and the
+          legacy page column (see src/components/shell/AppShell.tsx). */}
+      <AppShell
+        overlays={
+          <>
+            <SparkyWidget />
+            <AddToHomeScreen />
+            <ServiceWorkerRegistrar />
+          </>
+        }
+      >
         {children}
-      </main>
-      <BottomNav />
-      <SparkyWidget />
-      <AddToHomeScreen />
-      <ServiceWorkerRegistrar />
+      </AppShell>
     </StudentProvider>
   );
 }

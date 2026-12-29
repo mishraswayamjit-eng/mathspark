@@ -116,9 +116,9 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
   // Wide screens: a panel docked at the right, beside the page.
   return (
     <div
-      className={`fixed z-[70] flex flex-col bg-paper border-ink animate-slide-up bottom-0 left-0 right-0 max-w-lg mx-auto rounded-t-card border-t-2 border-x-2 ${
+      className={`fixed z-[70] flex flex-col bg-paper border-ink animate-slide-up bottom-0 left-[var(--shell-left,0px)] right-0 max-w-lg mx-auto rounded-t-card border-t-2 border-x-2 ${
         tall ? 'h-[88dvh]' : 'h-[56dvh]'
-      } min-[1360px]:left-auto min-[1360px]:right-4 min-[1360px]:bottom-[84px] min-[1360px]:mx-0 min-[1360px]:w-[400px] min-[1360px]:max-w-none min-[1360px]:h-[min(78dvh,700px)] min-[1360px]:rounded-card min-[1360px]:border-2 min-[1360px]:shadow-hard`}
+      } min-[1360px]:left-auto min-[1360px]:right-4 min-[1360px]:bottom-4 min-[1360px]:mx-0 min-[1360px]:w-[400px] min-[1360px]:max-w-none min-[1360px]:h-[min(78dvh,700px)] min-[1360px]:rounded-card min-[1360px]:border-2 min-[1360px]:shadow-hard`}
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       role="dialog"
       aria-label="Sparky chat"
