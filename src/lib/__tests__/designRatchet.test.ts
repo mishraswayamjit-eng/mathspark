@@ -59,3 +59,138 @@ describe('design ratchet', () => {
   }
 
 });
+
+// ── Notebook look guards (design/NOTEBOOK-BUILD-PLAN.md 5.9) ─────────────────
+// Same idea: each count may only go DOWN. Baselines measured 29 Dec 2026 when
+// the guards were added (Phase 0). When a phase removes debt, lower the number.
+// These walk every .tsx under src (not only app and components), with their
+// own allow-lists, and ignore comments.
+
+const ALL_TSX = files(path.join(process.cwd(), 'src')).map((f) => ({
+  file: f.split(path.sep).join('/'),
+  text: stripComments(readFileSync(f, 'utf8')),
+}));
+
+function stripComments(src: string): string {
+  return src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:\w'"`])\/\/.*$/gm, '$1');
+}
+
+function countIn(re: RegExp, keep: (file: string) => boolean): { n: number; where: string[] } {
+  let n = 0;
+  const where: string[] = [];
+  for (const { file, text } of ALL_TSX) {
+    if (!keep(file)) continue;
+    const m = text.match(re);
+    if (m) {
+      n += m.length;
+      where.push(`${file.slice(file.indexOf('/src/') + 1)} (${m.length})`);
+    }
+  }
+  return { n, where };
+}
+
+// A colour literal: #rgb, #rgba, #rrggbb or #rrggbbaa, not part of a word or an entity.
+const HEX = /(?<![\w&#])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
+// Where hex colours are allowed: drawing code whose colours belong to a figure,
+// the mascot, the app icons and share images (no CSS variables there), and the
+// developer pages.
+const HEX_ALLOWED: RegExp[] = [
+  /\/src\/components\/diagrams\//, // question diagrams
+  /\/src\/components\/figures\//, // question figures, the scratch pad
+  /\/src\/components\/visuals\//, // interactive textbook visuals
+  /\/src\/components\/living\//, // Living Maths board drawings
+  /\/src\/components\/teach\/board\//, // the teach-mode board
+  /\/src\/components\/Sparky\.tsx$/, // the mascot's own drawing colours
+  /\/src\/app\/icons\//, // app icon drawing (ImageResponse)
+  /\/src\/app\/(?:.*\/)?(?:icon|apple-icon|opengraph-image|twitter-image)\.tsx$/, // image routes
+  /\/dev\//, // developer pages
+];
+
+// Emoji used as pictures. Extended_Pictographic covers emoji and most symbol
+// pictographs; it does not match arrows or the multiplication sign.
+const EMOJI = /\p{Extended_Pictographic}/gu;
+
+// The handwriting face. Allowed only where nothing has to be read to answer.
+const HAND = /(?<![\w-])font-hand\b/g;
+const HAND_ALLOWED: RegExp[] = [
+  /\/src\/components\/ui\/Note\.tsx$/, // sticky notes, margin notes
+  /\/src\/components\/ui\/Stamp\.tsx$/, // the stamp (may use it later)
+  /\/dev\/ui\/page\.tsx$/, // the gallery shows it
+  /\/src\/components\/figures\/ScratchPad\.tsx$/, // working-pad scribbles
+  /\/src\/components\/visuals\/SketchPad\.tsx$/, // working-pad scribbles
+  /\/src\/components\/living\//, // margin notes beside a board line ("- 18 both sides")
+];
+
+const NOTEBOOK_RULES: Array<{ name: string; re: RegExp; keep: (f: string) => boolean; max: number; use: string }> = [
+  {
+    name: 'hex colour literals in .tsx outside drawing code',
+    re: HEX,
+    keep: (f) => !HEX_ALLOWED.some((a) => a.test(f)),
+    max: MAX_HEX(),
+    use: 'a token class (bg-ink, text-topic-parts-deep) or var(--color-…)',
+  },
+  {
+    name: 'emoji as pictures in src/components/ui',
+    re: EMOJI,
+    keep: (f) => /\/src\/components\/ui\//.test(f),
+    max: MAX_EMOJI_UI(),
+    use: '<Icon name="…"> (a part may still accept an emoji from its caller)',
+  },
+  {
+    name: 'emoji as pictures in src/components/shell',
+    re: EMOJI,
+    keep: (f) => /\/src\/components\/shell\//.test(f),
+    max: MAX_EMOJI_SHELL(),
+    use: '<Icon name="…">',
+  },
+  {
+    name: 'font-hand outside notes, stamps, the working pad and board margins',
+    re: HAND,
+    keep: (f) => !HAND_ALLOWED.some((a) => a.test(f)),
+    max: MAX_HAND(),
+    use: '<Note hand> (handwriting is for margin notes only)',
+  },
+  {
+    name: 'max-w-lg (the old phone column) outside PageColumn',
+    re: /\bmax-w-lg\b/g,
+    keep: (f) => !/\/dev\//.test(f) && !/\/src\/components\/ui\/PageColumn\.tsx$/.test(f),
+    max: MAX_MAXW_LG(),
+    use: 'nothing (the shell wraps pages in PageColumn) or <WidePage> with Panes/Stage',
+  },
+  {
+    name: 'emoji= props (ListRow and friends)',
+    re: /\bemoji=["{]/g,
+    keep: (f) => !/\/dev\//.test(f),
+    max: MAX_EMOJI_PROP(),
+    use: 'icon="…" or topic="…" on ListRow; icon on EmptyState and Button',
+  },
+];
+
+// Notebook baselines (29 Dec 2026). Lower them as screens are rebuilt; aim for 0.
+// HEX 25: interactive question controls 10, Confetti 6, global-error (inline
+//   styles, no CSS) 6, profile 2, layout theme colour 1.
+// EMOJI_SHELL 8: SparkyPanel chip labels 7, AvatarLink fallback 1.
+function MAX_HEX(): number { return 25; }
+function MAX_EMOJI_UI(): number { return 0; }
+function MAX_EMOJI_SHELL(): number { return 8; }
+function MAX_HAND(): number { return 0; }
+function MAX_MAXW_LG(): number { return 119; }
+function MAX_EMOJI_PROP(): number { return 72; }
+
+describe('design ratchet: Notebook look', () => {
+  for (const rule of NOTEBOOK_RULES) {
+    it(`no new ${rule.name}`, () => {
+      const { n, where } = countIn(rule.re, rule.keep);
+      expect(
+        n,
+        `${rule.name}: found ${n}, allowed ${rule.max}. Use ${rule.use} instead.\n  ${where.join('\n  ')}`,
+      ).toBeLessThanOrEqual(rule.max);
+    });
+  }
+
+  it('the hex check sees colour literals and skips anchors and entities', () => {
+    const probe = (s: string) => (s.match(HEX) || []).length;
+    expect(probe(`fill="#1d2a4d" stroke='#fff' bg-[#c9c6ff80]`)).toBe(3);
+    expect(probe(`href="#main-content" &#123; a#bad`)).toBe(0);
+  });
+});
