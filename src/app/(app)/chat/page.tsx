@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Sparky from '@/components/Sparky';
+import PageHeader from '@/components/ui/PageHeader';
 import MessageBubble, { plainReply } from '@/components/chat/MessageBubble';
 import TypingDots from '@/components/chat/TypingDots';
 import ChatComposer from '@/components/chat/ChatComposer';
@@ -72,35 +73,31 @@ export default function ChatPage() {
       <div className="h-full mx-auto lg:max-w-6xl lg:grid lg:grid-cols-2 lg:gap-5 lg:p-5">
 
         {/* ══ Conversation ══ */}
-        <div className="h-full min-h-0 flex flex-col bg-paper lg:bg-white lg:border-2 lg:border-ink lg:rounded-card lg:shadow-hard lg:overflow-hidden">
+        <div className="h-full min-h-0 flex flex-col bg-paper lg:bg-card lg:border-2 lg:border-ink lg:rounded-card lg:shadow-hard lg:overflow-hidden">
 
           {/* ── Header ── */}
-          <div className="bg-ink px-4 py-3 flex items-center gap-3 flex-shrink-0">
-            <button
-              onClick={() => router.push('/home')}
-              className="text-white/70 hover:text-white font-bold text-xl min-h-[48px] min-w-[48px] flex items-center justify-center"
-              aria-label="Back"
-            >
-              ←
-            </button>
-            <div className="flex items-center gap-2 flex-1">
-              <Sparky mood="happy" size={40} />
-              <div>
-                <p className="font-display text-title text-white leading-tight">Sparky</p>
-                <div className="flex items-center gap-1.5">
-                  <div className="w-1.5 h-1.5 rounded-full bg-success-soft" />
-                  <p className="text-white/70 text-xs">Maths tutor · Online</p>
-                </div>
-              </div>
-            </div>
-            <button
-              onClick={startNewChat}
-              disabled={isLoading}
-              className="text-white/70 hover:text-white text-xs font-bold px-3 rounded-full border-2 border-white/30 hover:border-white/60 transition-colors min-h-[48px] disabled:opacity-40"
-            >
-              New chat
-            </button>
-          </div>
+          <PageHeader
+            title={
+              <span className="flex items-center gap-2">
+                <Sparky mood="happy" size={32} />
+                Sparky
+              </span>
+            }
+            subtitle="Maths tutor · Online"
+            backHref="/home"
+            backLabel="Back"
+            right={
+              // Built here: the shared Button has no on-ink look.
+              <button
+                type="button"
+                onClick={startNewChat}
+                disabled={isLoading}
+                className="shrink-0 min-h-[48px] px-3 rounded-control border-2 border-white/70 text-white text-label font-extrabold active:scale-95 transition-transform disabled:opacity-45"
+              >
+                New chat
+              </button>
+            }
+          />
 
           {/* ── Messages area ── */}
           <div className="flex-1 min-h-0 overflow-y-auto px-4 py-4 lg:bg-paper">
@@ -109,7 +106,7 @@ export default function ChatPage() {
                 <div className="animate-sparky-bounce">
                   <Sparky mood="thinking" size={80} />
                 </div>
-                <p className="text-ink-muted font-semibold">Loading…</p>
+                <p className="text-ink-muted text-label" role="status">Getting ready…</p>
               </div>
             )}
 
@@ -124,17 +121,17 @@ export default function ChatPage() {
                   <Sparky mood="thinking" size={36} />
                 </div>
                 {live.text ? (
-                  <div className="max-w-[85%] bg-white rounded-card rounded-bl-sm px-4 py-2.5 border-2 border-line">
+                  <div className="max-w-[85%] bg-card rounded-card rounded-bl-sm px-4 py-2.5 border-2 border-line">
                     {live.visual && (
                       <div className="lg:hidden mb-3 pb-3 border-b-2 border-line">
                         <VisualBoard spec={live.visual} />
                       </div>
                     )}
-                    <p className="text-[15px] leading-relaxed text-ink font-medium whitespace-pre-wrap [overflow-wrap:anywhere]">{plainReply(live.text)}</p>
+                    <p className="text-label leading-relaxed text-ink font-medium whitespace-pre-wrap [overflow-wrap:anywhere]">{plainReply(live.text)}</p>
                     <span className="inline-block w-1 h-4 bg-action animate-pulse ml-0.5 rounded" />
                   </div>
                 ) : (
-                  <div className="bg-white rounded-card rounded-bl-sm border-2 border-line">
+                  <div className="bg-card rounded-card rounded-bl-sm border-2 border-line">
                     <TypingDots />
                   </div>
                 )}
@@ -153,7 +150,7 @@ export default function ChatPage() {
                     key={qr.label}
                     onClick={() => sendMessage(qr.message, null, { usePhoto: false })}
                     disabled={isLoading}
-                    className="flex-shrink-0 bg-white border-2 border-line text-ink text-[13px] font-bold rounded-full px-3.5 hover:border-ink transition-colors whitespace-nowrap min-h-[48px]"
+                    className="flex-shrink-0 bg-card border-2 border-line text-ink text-caption font-bold rounded-full px-3.5 hover:border-ink transition-colors whitespace-nowrap min-h-[48px]"
                   >
                     {qr.label}
                   </button>
@@ -163,9 +160,9 @@ export default function ChatPage() {
           )}
 
           {/* ── Input area ── */}
-          <div className="bg-white px-4 py-3 flex-shrink-0 border-t-2 border-line pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
+          <div className="bg-card px-4 py-3 flex-shrink-0 border-t-2 border-line pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
             {rateLimited ? (
-              <p className="text-center text-ink-muted text-sm font-medium py-2">
+              <p className="text-center text-ink-muted text-label py-2">
                 Daily limit reached 🌟 See you tomorrow!
               </p>
             ) : (

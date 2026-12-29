@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import DuoButton from '@/components/DuoButton';
+import Button from '@/components/ui/Button';
 import { logError } from '@/lib/logger';
 import { useErrorRetry } from '@/components/shell/useErrorRetry';
 
@@ -18,11 +18,11 @@ export default function LeaderboardError({
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-paper gap-4 p-8 text-center">
       <p className="text-5xl" aria-hidden="true">🏆</p>
-      <h2 className="text-heading text-ink">The league is taking a short break</h2>
-      <p className="text-ink-muted text-sm font-medium">
+      <h2 className="font-display text-heading text-ink">The league is taking a short break</h2>
+      <p className="text-ink-muted text-label">
         We couldn&apos;t load the leaderboard just now. Let&apos;s try again!
       </p>
-      <DuoButton variant="blue" onClick={retry}>Try Again</DuoButton>
+      <Button onClick={retry}>Try Again</Button>
     </div>
   );
 }

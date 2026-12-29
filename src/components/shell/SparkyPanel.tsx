@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Sparky from '@/components/Sparky';
+import { buttonClass } from '@/components/ui/Button';
 import MessageBubble, { plainReply } from '@/components/chat/MessageBubble';
 import TypingDots from '@/components/chat/TypingDots';
 import ChatComposer from '@/components/chat/ChatComposer';
@@ -39,6 +40,10 @@ function getSuggestions(ctx: ScreenContext | null, grade: number): Suggestion[] 
   // Fallback: existing grade-aware quick replies.
   return getQuickReplies(grade);
 }
+
+// A 48px icon button on the ink bar (the same shape as PageHeader's back arrow).
+const HEADER_BTN =
+  'shrink-0 w-12 h-12 rounded-tile flex items-center justify-center text-white text-xl active:scale-95 transition-transform';
 
 export interface SparkyPanelProps {
   open: boolean;
@@ -119,64 +124,51 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
       aria-label="Sparky chat"
     >
       {/* Header */}
-      <div className="bg-ink px-4 py-3 flex items-center gap-2 flex-shrink-0 rounded-t-2xl">
-        <Sparky mood="happy" size={34} />
-        <div className="flex-1 min-w-0">
-          <p className="text-white font-extrabold text-sm leading-tight">Sparky</p>
-          <div className="flex items-center gap-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-success-soft" />
-            <p className="text-white/70 text-xs truncate">
-              {ctx?.topicName ? `Helping with ${ctx.topicName}` : 'Math Tutor · Online'}
-            </p>
-          </div>
+      {/* A compact bar, not PageHeader: this is a sheet over a page that has its own header. */}
+      <div className="bg-ink pl-4 pr-2 min-h-[64px] py-2 flex items-center gap-1 flex-shrink-0 rounded-t-card">
+        <Sparky mood="happy" size={32} />
+        <div className="flex-1 min-w-0 ml-1">
+          <p className="text-white font-display text-title truncate">Sparky</p>
+          <p className="text-white/70 text-caption truncate">
+            {ctx?.topicName ? `Helping with ${ctx.topicName}` : 'Maths tutor · Online'}
+          </p>
         </div>
         <button
+          type="button"
           onClick={startNewChat}
           disabled={isLoading}
-          className="text-white/70 hover:text-white text-xs font-bold px-2.5 py-1.5 rounded-full border-2 border-white/30 hover:border-white/60 transition-colors min-h-[36px] disabled:opacity-40"
+          aria-label="New chat"
+          className="shrink-0 min-h-[48px] px-3 rounded-control border-2 border-white/70 text-white text-label font-extrabold active:scale-95 transition-transform disabled:opacity-45"
         >
           New
         </button>
         {/* Not while a reply is arriving: leaving now would lose the rest of it. */}
         {isLoading ? (
-          <button
-            type="button"
-            disabled
-            aria-label="Open full screen"
-            className="text-white/70 text-xl font-bold min-h-[48px] min-w-[40px] flex items-center justify-center opacity-40"
-          >
+          <button type="button" disabled aria-label="Open full screen" className={`${HEADER_BTN} opacity-45`}>
             <span aria-hidden="true">⤢</span>
           </button>
         ) : (
-          <Link
-            href="/chat"
-            aria-label="Open full screen"
-            title="Open full screen"
-            className="text-white/70 hover:text-white text-xl font-bold min-h-[48px] min-w-[40px] flex items-center justify-center"
-          >
+          <Link href="/chat" aria-label="Open full screen" title="Open full screen" className={HEADER_BTN}>
             <span aria-hidden="true">⤢</span>
           </Link>
         )}
         <button
+          type="button"
           onClick={() => setTall((t) => !t)}
           aria-label={tall ? 'Make the chat smaller' : 'Make the chat taller'}
           aria-pressed={tall}
-          className="min-[1360px]:hidden text-white/70 hover:text-white text-xl font-bold min-h-[48px] min-w-[40px] flex items-center justify-center"
+          className={`min-[1360px]:hidden ${HEADER_BTN}`}
         >
           <span aria-hidden="true">{tall ? '▾' : '▴'}</span>
         </button>
-        <button
-          onClick={onClose}
-          aria-label="Close"
-          className="text-white/70 hover:text-white text-xl font-bold min-h-[48px] min-w-[48px] flex items-center justify-center"
-        >
-          ✕
+        <button type="button" onClick={onClose} aria-label="Close" className={HEADER_BTN}>
+          <span aria-hidden="true">✕</span>
         </button>
       </div>
 
       {/* The question on screen, with the default action */}
       {screenQuestion && (
-        <div className="bg-white border-b-2 border-line px-4 py-3 flex-shrink-0">
+        <div className="bg-card border-b-2 border-line px-4 py-3 flex-shrink-0">
           <p className="text-caption text-ink-muted">The question on your screen</p>
           <p className="text-label text-ink mt-0.5 line-clamp-2">{screenQuestion}</p>
           {canOfferHelp && !rateLimited && (
@@ -184,7 +176,7 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
               type="button"
               onClick={helpWithScreenQuestion}
               disabled={isLoading}
-              className="ui-btn ui-btn-primary w-full mt-2"
+              className={buttonClass({ full: true, className: 'mt-2' })}
             >
               Help me with this question
             </button>
@@ -199,7 +191,7 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
             <div className="animate-sparky-bounce">
               <Sparky mood="thinking" size={64} />
             </div>
-            <p className="text-ink-muted font-semibold text-sm">Loading…</p>
+            <p className="text-ink-muted text-label" role="status">Getting ready…</p>
           </div>
         )}
 
@@ -212,13 +204,13 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
             <div className="flex-shrink-0">
               <Sparky mood="thinking" size={36} />
             </div>
-            <div className={`bg-white rounded-card rounded-bl-sm px-4 py-2.5 border-2 border-line ${live.visual ? 'w-[92%]' : 'max-w-[85%]'}`}>
+            <div className={`bg-card rounded-card rounded-bl-sm px-4 py-2.5 border-2 border-line ${live.visual ? 'w-[92%]' : 'max-w-[85%]'}`}>
               {live.visual && (
                 <div className="mb-3 pb-3 border-b-2 border-line">
                   <VisualBoard spec={live.visual} />
                 </div>
               )}
-              <p className="text-[15px] leading-relaxed text-ink font-medium whitespace-pre-wrap [overflow-wrap:anywhere]">{plainReply(live.text)}</p>
+              <p className="text-label leading-relaxed text-ink font-medium whitespace-pre-wrap [overflow-wrap:anywhere]">{plainReply(live.text)}</p>
               <span className="inline-block w-1 h-4 bg-action animate-pulse ml-0.5 rounded" />
             </div>
           </div>
@@ -227,7 +219,7 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
         {isLoading && !live.text && (
           <div className="flex items-end gap-2 mb-3">
             <Sparky mood="thinking" size={36} />
-            <div className="bg-white rounded-card rounded-bl-sm border-2 border-line">
+            <div className="bg-card rounded-card rounded-bl-sm border-2 border-line">
               <TypingDots />
             </div>
           </div>
@@ -245,7 +237,7 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
                 key={s.label}
                 onClick={() => sendMessage(s.message, ctx, { usePhoto: false })}
                 disabled={isLoading}
-                className="flex-shrink-0 bg-white border-2 border-line text-ink text-xs font-bold rounded-full px-3 py-2 hover:border-ink transition-colors whitespace-nowrap min-h-[36px]"
+                className="flex-shrink-0 bg-card border-2 border-line text-ink text-caption font-bold rounded-full px-3.5 hover:border-ink transition-colors whitespace-nowrap min-h-[48px]"
               >
                 {s.label}
               </button>
@@ -255,15 +247,15 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
       )}
 
       {/* Input */}
-      <div className="bg-white px-4 py-3 flex-shrink-0 border-t-2 border-line">
+      <div className="bg-card px-4 py-3 flex-shrink-0 border-t-2 border-line">
         {rateLimited ? (
-          <p className="text-center text-ink-muted text-sm font-medium py-2">
+          <p className="text-center text-ink-muted text-label py-2">
             Daily limit reached 🌟 See you tomorrow!
           </p>
         ) : (
           <>
             {remaining !== null && remaining <= 5 && (
-              <p className="text-center text-hint-ink text-xs font-bold mb-2">
+              <p className="text-center text-hint-ink text-caption mb-2">
                 ⚡ {remaining} {remaining === 1 ? 'chat' : 'chats'} left today
               </p>
             )}

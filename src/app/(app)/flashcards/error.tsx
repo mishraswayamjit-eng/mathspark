@@ -3,6 +3,8 @@
 import { useEffect } from 'react';
 import { logError } from '@/lib/logger';
 import { useErrorRetry } from '@/components/shell/useErrorRetry';
+import PageHeader from '@/components/ui/PageHeader';
+import EmptyState from '@/components/ui/EmptyState';
 
 export default function PageError({
   error,
@@ -14,18 +16,15 @@ export default function PageError({
   useEffect(() => logError('[flashcards] error boundary', error), [error]);
   const retry = useErrorRetry(reset);
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-paper p-8 text-center">
-      <div className="text-6xl mb-4" aria-hidden="true">&#x1F0CF;</div>
-      <h2 className="text-heading text-ink mb-2">
-        Oops! The flashcards got in a muddle!
-      </h2>
-      <p className="text-ink-muted text-label mb-6">Sparky tripped over a card. Let&apos;s try again!</p>
-      <button
-        onClick={retry}
-        className="ui-btn ui-btn-primary px-8"
-      >
-        Try Again
-      </button>
+    <div className="min-h-screen bg-paper pb-24">
+      <PageHeader title="Sparky's Cards" backHref="/practice" />
+      <div className="max-w-lg mx-auto px-4 pt-6">
+        <EmptyState
+          title="Oops! The flashcards got in a muddle!"
+          line="Sparky tripped over a card. Let's try again!"
+          action={{ label: 'Try Again', onClick: retry }}
+        />
+      </div>
     </div>
   );
 }

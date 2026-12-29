@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import KatexRenderer from './KatexRenderer';
+import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
 import type { Question, AnswerKey, StepItem } from '@/types';
 import { useReadAloud, narrationAudioSrc } from '@/hooks/useReadAloud';
 import { walkthroughStepSpeech } from '@/lib/speech/mathToSpeech';
@@ -12,7 +14,7 @@ interface AnimatedWalkthroughProps {
   question:      Question;
   studentAnswer: AnswerKey | null;
   onClose:       () => void;
-  onSimilar?:    () => void;  // "Practice This Concept Again"
+  onSimilar?:    () => void;  // "Practise this concept again"
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -40,58 +42,50 @@ function SimpleView({
 
   return (
     <div className="fixed inset-0 z-[100] flex flex-col justify-end">
-      <div className="absolute inset-0 bg-ink/60" onClick={onClose} />
+      <div className="absolute inset-0 bg-ink/60" onClick={onClose} aria-hidden="true" />
       <div
-        className="relative bg-white rounded-t-card border-2 border-b-0 border-ink max-w-lg mx-auto w-full px-5 pt-5 pb-8"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Solution"
+        className="relative bg-card rounded-t-card border-2 border-b-0 border-ink max-w-lg mx-auto w-full px-4 pt-4 pb-8"
         style={{ animation: 'walkthrough-slide-up 0.4s ease-out' }}
       >
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
-          <p className="font-display text-title text-ink">Solution</p>
-          <button
-            onClick={onClose}
-            className="w-10 h-10 rounded-tile bg-white border-2 border-line flex items-center justify-center text-ink font-bold text-lg"
-          >
-            ✕
-          </button>
+          <h2 className="font-display text-title text-ink">Solution</h2>
+          <IconButton label="Close" onClick={onClose}>✕</IconButton>
         </div>
 
         {/* Question (dimmed) */}
-        <p className="text-sm text-ink-muted font-semibold mb-4 leading-snug">{question.questionText}</p>
+        <p className="text-label text-ink-muted font-semibold mb-4 leading-snug">{question.questionText}</p>
 
         {/* Correct answer */}
         <div
           className="bg-success-soft border-2 border-success rounded-card px-4 py-3 mb-3"
           style={{ animation: 'answer-celebrate 0.6s ease-out' }}
         >
-          <p className="text-caption text-ink mb-1">✅ Correct answer</p>
-          <p className="font-extrabold text-ink">{question.correctAnswer}: {correctText}</p>
+          <p className="text-caption text-ink mb-1"><span aria-hidden="true">✅</span> Correct answer</p>
+          <p className="text-body font-extrabold text-ink">{question.correctAnswer}: {correctText}</p>
         </div>
 
         {/* Wrong: student's answer + misconception */}
         {wasWrong && studentAnswer && (
           <div className="bg-retry-soft border-2 border-retry rounded-card px-4 py-3 mb-3">
-            <p className="text-xs font-bold text-retry mb-1">You chose {studentAnswer}: {optionText(question, studentAnswer)}</p>
-            {misconText && <p className="text-xs font-semibold text-ink">💡 {misconText}</p>}
+            <p className="text-caption font-bold text-retry mb-1">You chose {studentAnswer}: {optionText(question, studentAnswer)}</p>
+            {misconText && <p className="text-caption font-semibold text-ink"><span aria-hidden="true">💡</span> {misconText}</p>}
           </div>
         )}
 
-        {onSimilar && (
-          <button
-            onClick={() => { onClose(); onSimilar(); }}
-            className="w-full min-h-[52px] rounded-control border-2 border-ink shadow-hard-sm bg-action hover:bg-action-dark text-white font-extrabold text-sm mt-2 flex items-center justify-center gap-2"
-          >
-            🔄 Practice This Concept Again
-          </button>
-        )}
-        <button
-          onClick={onClose}
-          className={`w-full min-h-[48px] rounded-control border-2 border-ink shadow-hard-sm font-extrabold text-base mt-2 ${
-            onSimilar ? 'bg-white text-ink' : 'bg-action text-white'
-          }`}
-        >
-          Got it! ✓
-        </button>
+        <div className="space-y-3 mt-3">
+          {onSimilar && (
+            <Button full onClick={() => { onClose(); onSimilar(); }}>
+              <span aria-hidden="true">🔄</span> Practise this concept again
+            </Button>
+          )}
+          <Button full variant={onSimilar ? 'secondary' : 'primary'} onClick={onClose}>
+            Got it! <span aria-hidden="true">✓</span>
+          </Button>
+        </div>
       </div>
     </div>
   );
@@ -117,13 +111,13 @@ function StepSlide({
 
   return (
     <div
-      className="px-5"
+      className="px-4"
       style={{ animation: 'step-crossfade 0.4s ease-out' }}
     >
       {/* Step 1: show dimmed question text */}
       {isFirst && (
-        <p className="text-sm text-ink-muted font-semibold mb-3 leading-snug" style={{ opacity: 0.65 }}>
-          📋 {question.questionText}
+        <p className="text-label text-ink-muted font-semibold mb-3 leading-snug">
+          <span aria-hidden="true">📋</span> {question.questionText}
         </p>
       )}
 
@@ -169,16 +163,16 @@ function StepSlide({
           className="mt-4 bg-success-soft border-2 border-success rounded-card px-4 py-3"
           style={{ animation: 'answer-celebrate 0.6s ease-out 0.3s both' }}
         >
-          <p className="text-caption text-ink mb-1">✅ The answer is</p>
-          <p className="font-extrabold text-ink text-base">{question.correctAnswer}: {correctText}</p>
+          <p className="text-caption text-ink mb-1"><span aria-hidden="true">✅</span> The answer is</p>
+          <p className="text-body font-extrabold text-ink">{question.correctAnswer}: {correctText}</p>
 
           {wasWrong && studentAnswer && (
             <div className="mt-2 pt-2 border-t-2 border-success/30">
-              <p className="text-xs text-retry font-bold">
+              <p className="text-caption text-retry font-bold">
                 You chose {studentAnswer}: {optionText(question, studentAnswer)}
               </p>
               {misconText && (
-                <p className="text-xs font-semibold text-ink mt-1">💡 {misconText}</p>
+                <p className="text-caption font-semibold text-ink mt-1"><span aria-hidden="true">💡</span> {misconText}</p>
               )}
             </div>
           )}
@@ -331,46 +325,40 @@ function WalkthroughPlayer({
   return (
     <div className="fixed inset-0 z-[100] flex flex-col justify-end">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-ink/60" onClick={onClose} />
+      <div className="absolute inset-0 bg-ink/60" onClick={onClose} aria-hidden="true" />
 
       {/* Card */}
       <div
-        className="relative bg-white rounded-t-card border-2 border-b-0 border-ink max-w-lg mx-auto w-full overflow-hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Watch solution"
+        className="relative bg-card rounded-t-card border-2 border-b-0 border-ink max-w-lg mx-auto w-full overflow-hidden"
         style={{ animation: 'walkthrough-slide-up 0.4s ease-out', maxHeight: '92vh' }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
         {/* ── Header ── */}
-        <div className="flex items-center justify-between px-5 pt-5 pb-2">
-          <div>
-            <p className="text-xs font-extrabold text-ink-muted">🎬 Watch Solution</p>
-            <p className="text-sm font-bold text-ink mt-0.5">{question.subTopic}</p>
+        <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
+          <div className="min-w-0">
+            <p className="text-caption font-extrabold text-ink-muted"><span aria-hidden="true">🎬</span> Watch Solution</p>
+            <p className="text-label font-bold text-ink mt-0.5 truncate">{question.subTopic}</p>
           </div>
           <div className="flex items-center gap-2">
             {supported && (
-              <button
+              <IconButton
+                label={narrate ? 'Turn narration off' : 'Turn narration on'}
+                pressed={narrate}
                 onClick={toggleNarration}
-                className={`w-12 h-12 rounded-tile border-2 flex items-center justify-center text-lg transition-colors ${
-                  narrate ? 'bg-action border-ink text-white' : 'bg-white border-line text-ink hover:border-ink'
-                }`}
-                aria-label={narrate ? 'Turn narration off' : 'Turn narration on'}
-                aria-pressed={narrate}
               >
-                <span aria-hidden="true">{narrate ? '🔊' : '🔇'}</span>
-              </button>
+                {narrate ? '🔊' : '🔇'}
+              </IconButton>
             )}
-            <button
-              onClick={onClose}
-              className="w-12 h-12 rounded-tile bg-white border-2 border-line flex items-center justify-center text-ink font-bold text-lg hover:border-ink transition-colors"
-              aria-label="Close walkthrough"
-            >
-              ✕
-            </button>
+            <IconButton label="Close walkthrough" onClick={onClose}>✕</IconButton>
           </div>
         </div>
 
         {/* ── Progress bar ── */}
-        <div className="mx-5 mb-4 h-3 ui-meter">
+        <div className="mx-4 mb-4 h-3 ui-meter" role="img" aria-label={`Step ${stepIndex + 1} of ${totalSteps}`}>
           <div
             className="h-full bg-action rounded-full transition-[width] duration-500 ease-out"
             style={{ width: `${pct}%` }}
@@ -393,50 +381,30 @@ function WalkthroughPlayer({
         </div>
 
         {/* ── Controls ── */}
-        <div className="border-t-2 border-line px-5 pt-3 pb-4 bg-white space-y-2">
+        <div className="border-t-2 border-line px-4 pt-3 pb-4 bg-card space-y-3">
           {/* "Practice Again" — prominent on last step if onSimilar provided */}
           {isLast && onSimilar && (
-            <button
-              onClick={() => { onClose(); onSimilar(); }}
-              className="w-full min-h-[52px] rounded-control border-2 border-ink shadow-hard-sm bg-action hover:bg-action-dark text-white font-extrabold text-sm flex items-center justify-center gap-2 transition-colors"
-            >
-              🔄 Practice This Concept Again
-            </button>
+            <Button full onClick={() => { onClose(); onSimilar(); }}>
+              <span aria-hidden="true">🔄</span> Practise this concept again
+            </Button>
           )}
 
           {/* Nav row */}
           <div className="flex items-center gap-3">
-            <button
-              onClick={goPrev}
-              disabled={isFirst}
-              className="min-h-[48px] px-4 rounded-control border-2 border-line bg-white font-bold text-ink disabled:opacity-30 flex items-center gap-1 hover:border-ink transition-colors"
-            >
-              ◀ Back
-            </button>
-            <button
-              onClick={() => setIsPaused((p) => !p)}
-              className="min-h-[48px] px-4 rounded-control border-2 border-line bg-white font-bold text-ink flex items-center gap-1 hover:border-ink transition-colors"
-            >
-              {isPaused ? '▶ Play' : '⏸ Pause'}
-            </button>
+            <Button variant="secondary" onClick={goPrev} disabled={isFirst}>
+              <span aria-hidden="true">◀</span> Back
+            </Button>
+            <Button variant="secondary" onClick={() => setIsPaused((p) => !p)}>
+              {isPaused ? <><span aria-hidden="true">▶</span> Play</> : <><span aria-hidden="true">⏸</span> Pause</>}
+            </Button>
             {isLast ? (
-              <button
-                onClick={onClose}
-                className={`flex-1 min-h-[48px] rounded-control border-2 border-ink shadow-hard-sm font-extrabold text-base flex items-center justify-center gap-1 transition-colors ${
-                  onSimilar
-                    ? 'bg-white text-ink hover:bg-soft'
-                    : 'bg-action hover:bg-action-dark text-white'
-                }`}
-              >
-                Got it! ✓
-              </button>
+              <Button className="flex-1" variant={onSimilar ? 'secondary' : 'primary'} onClick={onClose}>
+                Got it! <span aria-hidden="true">✓</span>
+              </Button>
             ) : (
-              <button
-                onClick={goNext}
-                className="flex-1 min-h-[48px] rounded-control border-2 border-ink shadow-hard-sm bg-action hover:bg-action-dark text-white font-extrabold text-base flex items-center justify-center gap-1 transition-colors"
-              >
-                Next ▶
-              </button>
+              <Button className="flex-1" onClick={goNext}>
+                Next <span aria-hidden="true">▶</span>
+              </Button>
             )}
           </div>
         </div>

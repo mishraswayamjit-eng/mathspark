@@ -6,6 +6,10 @@ import { useFlashcardDeck } from '@/hooks/useFlashcardDeck';
 import dynamic from 'next/dynamic';
 import Confetti from '@/components/Confetti';
 import Sparky from '@/components/Sparky';
+import Button from '@/components/ui/Button';
+import { cardClass } from '@/components/ui/Card';
+import LoadingState from '@/components/ui/LoadingState';
+import { StatusPill, type RowTone } from '@/components/ui/ListRow';
 import { XPPopup } from '@/components/flashcard/StreakMilestone';
 import { useSounds } from '@/hooks/useSounds';
 import { useConceptSuggestions } from '@/hooks/useConceptSuggestions';
@@ -37,7 +41,11 @@ interface BoxTransition {
 type Phase = 'loading' | 'prompt' | 'recording' | 'reveal' | 'complete';
 
 const BOX_NAMES = ['New', 'Rookie', 'Rising', 'Strong', 'Expert', 'Master'];
-const BOX_COLORS = ['#5d6b8c', '#5a4300', '#4f46e5', '#0e7490', '#3f37c9', '#12805c'];
+// One pill tone per Leitner box (New … Master), from the role tokens.
+const BOX_TONES: RowTone[] = ['neutral', 'hint', 'action', 'strong', 'strong', 'success'];
+// The same six steps as text and as bar colours (full class names so Tailwind keeps them).
+const BOX_TEXT = ['text-ink-muted', 'text-hint-ink', 'text-action', 'text-strong', 'text-strong', 'text-success'];
+const BOX_BAR = ['bg-ink-muted', 'bg-hint-ink', 'bg-action', 'bg-strong', 'bg-strong', 'bg-success'];
 const THINK_TIME_MS = 15_000; // 15 seconds to think + speak
 const PULSE_BARS = 12; // number of bars in the voice visualizer
 
@@ -53,19 +61,17 @@ function MicVisualizer({ active }: { active: boolean }) {
   }, [active]);
 
   return (
-    <div className="flex items-center justify-center gap-[3px] h-10">
+    <div className="flex items-center justify-center gap-[3px] h-10" aria-hidden="true">
       {Array.from({ length: PULSE_BARS }).map((_, i) => {
         // Deterministic pseudo-random from tick + index
         const h = active ? 12 + ((tick * 7 + i * 13) % 21) : 4;
-        const l = active ? 55 + ((tick * 3 + i * 11) % 16) : 30;
+        // The bars shimmer by opacity; the colour is always the action token.
+        const o = active ? 0.6 + ((tick * 3 + i * 11) % 5) / 10 : 1;
         return (
           <div
             key={i}
-            className="w-1 rounded-full transition-[height,background-color] duration-150"
-            style={{
-              height: `${h}px`,
-              background: active ? `hsl(243, 75%, ${l}%)` : '#d3deee',
-            }}
+            className={`w-1 rounded-full transition-[height,opacity] duration-150 ${active ? 'bg-action' : 'bg-line'}`}
+            style={{ height: `${h}px`, opacity: o }}
           />
         );
       })}
@@ -109,7 +115,7 @@ function VoiceComplete({
       </div>
 
       <h1 className="text-display text-ink mt-3 mb-1">
-        {pct >= 80 ? 'Voice Master!' : pct >= 60 ? 'Great Recall!' : pct >= 40 ? 'Good Practice!' : 'Keep Speaking!'}
+        {pct >= 80 ? 'Voice master!' : pct >= 60 ? 'Great recall!' : pct >= 40 ? 'Good practice!' : 'Keep speaking!'}
       </h1>
       <p className="text-label text-ink-muted mb-4 text-center">
         {pct >= 80
@@ -122,28 +128,28 @@ function VoiceComplete({
       {/* XP */}
       {sessionXP && sessionXP.total > 0 && (
         <div className="flex items-center gap-1.5 mb-4 animate-pop-in">
-          <span className="text-lg font-black text-ink bg-star border-2 border-ink rounded-full px-3 py-0.5">+{sessionXP.total} XP</span>
+          <span className="text-title text-ink bg-star border-2 border-ink rounded-full px-3 py-0.5">+{sessionXP.total} XP</span>
           {sessionXP.streakBonus > 0 && (
-            <span className="text-xs font-bold text-ink-muted">({sessionXP.streakMultiplier}x streak)</span>
+            <span className="text-caption font-bold text-ink-muted">({sessionXP.streakMultiplier}x streak)</span>
           )}
         </div>
       )}
 
       {/* Stats grid */}
       <div className="grid grid-cols-3 gap-3 w-full max-w-xs mb-5">
-        <div className="bg-card border-2 border-line rounded-card p-3 text-center">
-          <p className="text-2xl font-black text-ink tabular-nums">{cardsReviewed}</p>
-          <p className="text-[13px] font-bold text-ink-muted mt-0.5">Cards</p>
+        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
+          <p className="font-display text-heading text-ink tabular-nums">{cardsReviewed}</p>
+          <p className="text-caption font-bold text-ink-muted mt-0.5">Cards</p>
         </div>
-        <div className="bg-card border-2 border-line rounded-card p-3 text-center">
-          <p className="text-2xl font-black text-success tabular-nums">{pct}%</p>
-          <p className="text-[13px] font-bold text-ink-muted mt-0.5">Recalled</p>
+        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
+          <p className="font-display text-heading text-success tabular-nums">{pct}%</p>
+          <p className="text-caption font-bold text-ink-muted mt-0.5">Recalled</p>
         </div>
-        <div className="bg-card border-2 border-line rounded-card p-3 text-center">
-          <p className="text-2xl font-black text-ink tabular-nums">
+        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
+          <p className="font-display text-heading text-ink tabular-nums">
             {mins > 0 ? `${mins}m` : `${secs}s`}
           </p>
-          <p className="text-[13px] font-bold text-ink-muted mt-0.5">Time</p>
+          <p className="text-caption font-bold text-ink-muted mt-0.5">Time</p>
         </div>
       </div>
 
@@ -151,24 +157,14 @@ function VoiceComplete({
       {promoted.length > 0 && (
         <div className="w-full max-w-xs bg-success-soft border-2 border-success rounded-control px-3 py-2.5 mb-4">
           <p className="text-label text-success mb-1">
-            ⬆️ {promoted.length} card{promoted.length > 1 ? 's' : ''} leveled up
+            ⬆️ {promoted.length} card{promoted.length > 1 ? 's' : ''} levelled up
           </p>
           {promoted.slice(0, 4).map((t) => (
             <div key={t.cardId} className="flex items-center gap-2 py-0.5">
-              <span className="text-xs font-bold text-ink truncate flex-1">{t.cardFront}</span>
-              <span
-                className="text-xs font-bold px-1.5 py-0.5 rounded-full"
-                style={{ color: BOX_COLORS[t.oldBox], background: BOX_COLORS[t.oldBox] + '20' }}
-              >
-                {BOX_NAMES[t.oldBox]}
-              </span>
-              <span className="text-ink-muted text-xs">→</span>
-              <span
-                className="text-xs font-bold px-1.5 py-0.5 rounded-full"
-                style={{ color: BOX_COLORS[t.newBox], background: BOX_COLORS[t.newBox] + '20' }}
-              >
-                {BOX_NAMES[t.newBox]}
-              </span>
+              <span className="text-caption font-bold text-ink truncate flex-1">{t.cardFront}</span>
+              <StatusPill label={BOX_NAMES[t.oldBox] ?? 'New'} tone={BOX_TONES[t.oldBox]} />
+              <span className="text-ink-muted text-caption" aria-hidden="true">→</span>
+              <StatusPill label={BOX_NAMES[t.newBox] ?? 'New'} tone={BOX_TONES[t.newBox]} />
             </div>
           ))}
         </div>
@@ -176,21 +172,11 @@ function VoiceComplete({
 
       {/* Buttons */}
       <div className="w-full max-w-xs space-y-3 pb-8">
-        <button
-          onClick={onPlayAgain}
-          className="ui-btn ui-btn-primary w-full"
-        >
-          Practice Again 🎙️
-        </button>
+        <Button full onClick={onPlayAgain}>Practise again 🎙️</Button>
         {suggestions && suggestions.length > 0 ? (
           <WhatsNextSheet suggestions={suggestions} />
         ) : (
-          <button
-            onClick={onDone}
-            className="ui-btn w-full"
-          >
-            Done
-          </button>
+          <Button variant="secondary" full onClick={onDone}>Done</Button>
         )}
       </div>
     </div>
@@ -506,9 +492,10 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
 
   if (phase === 'loading') {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center">
-        <div className="text-5xl animate-sparky-bounce mb-4">🎙️</div>
-        <p className="text-ink-muted text-label">Preparing voice recall...</p>
+      <div className="min-h-screen bg-paper">
+        <div className="max-w-lg mx-auto px-4 pt-6">
+          <LoadingState label="Getting your cards ready" />
+        </div>
       </div>
     );
   }
@@ -550,7 +537,8 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
 
   const thinkPct = thinkTimer / THINK_TIME_MS;
   const thinkSecs = Math.ceil(thinkTimer / 1000);
-  const timerColor = thinkPct > 0.5 ? '#4f46e5' : thinkPct > 0.2 ? '#4f46e5' : '#f5a400';
+  // Indigo while there is time; star yellow for the last fifth.
+  const timerClass = thinkPct > 0.2 ? 'bg-action' : 'bg-star';
 
   return (
     <div className="min-h-screen bg-paper flex flex-col">
@@ -558,22 +546,19 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
       {showToast && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[60] animate-slide-down">
           <div
-            className="flex items-center gap-2 px-4 py-2.5 rounded-control shadow-hard-sm border-2"
-            style={{
-              background: toastIsMastery
-                ? '#12805c'
-                : '#1d2a4d',
-              borderColor: '#1d2a4d',
-            }}
+            role="status"
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-control shadow-hard-sm border-2 border-ink ${
+              toastIsMastery ? 'bg-success' : 'bg-ink'
+            }`}
           >
-            <span className="text-xl animate-sparky-bounce">
+            <span className="text-2xl animate-sparky-bounce" aria-hidden="true">
               {toastIsMastery ? '🏅' : '⚡'}
             </span>
             <div>
-              <p className="text-white font-black text-sm">
-                {toastIsMastery ? 'MASTERED!' : 'Power Up!'}
+              <p className="text-white text-label font-black">
+                {toastIsMastery ? 'Mastered!' : 'Power up!'}
               </p>
-              <p className="text-white text-xs font-bold">
+              <p className="text-white text-caption font-bold">
                 {toastIsMastery ? 'Card reached Master level!' : `→ ${BOX_NAMES[toastBox]}`}
               </p>
             </div>
@@ -582,7 +567,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
       )}
 
       {/* ── Top bar ───────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-30 bg-ink px-4 py-3">
+      <div className="sticky top-0 z-40 bg-ink px-4 py-3">
         <div className="flex items-center justify-between max-w-md mx-auto">
           <button
             onClick={() => {
@@ -590,7 +575,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
               if (completed > 0) saveSession();
               router.push('/flashcards');
             }}
-            aria-label="Close" className="w-12 h-12 -ml-3 -my-2 flex items-center justify-center text-white text-lg font-bold"
+            aria-label="Close" className="w-12 h-12 -ml-3 -my-1 rounded-tile flex items-center justify-center text-white text-title active:scale-95 transition-transform"
           >
             <span aria-hidden="true">✕</span>
           </button>
@@ -599,12 +584,12 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
           </h2>
           <div className="flex items-center gap-2">
             {accumulatedXP > 0 && (
-              <span className="text-xs font-extrabold text-ink bg-star rounded-full px-2 py-0.5 tabular-nums relative">
+              <span className="text-caption font-extrabold text-ink bg-star rounded-full px-2 py-0.5 tabular-nums relative">
                 {accumulatedXP} XP
                 <XPPopup xp={lastXP} triggerKey={xpTrigger} />
               </span>
             )}
-            <span className="text-xs font-bold text-white/70 tabular-nums">
+            <span className="text-caption font-bold text-white/70 tabular-nums">
               {currentIndex + 1}/{cards.length}
             </span>
           </div>
@@ -623,19 +608,16 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
       <div className="flex-1 flex flex-col items-center px-4 py-6 max-w-md mx-auto w-full">
         {/* Power Level */}
         <div className="mb-3 flex items-center gap-2">
-          <span className="text-xs font-bold" style={{ color: BOX_COLORS[card.leitnerBox || 0] }}>
+          <span className={`text-caption font-bold ${BOX_TEXT[card.leitnerBox || 0] ?? 'text-ink-muted'}`}>
             {BOX_NAMES[card.leitnerBox || 0]}
           </span>
           <div className="flex gap-0.5">
             {[1, 2, 3, 4, 5].map((lvl) => (
               <div
                 key={lvl}
-                className="w-5 h-1.5 rounded-full transition-[background-color] duration-300"
-                style={{
-                  background: lvl <= (card.leitnerBox || 0)
-                    ? BOX_COLORS[card.leitnerBox || 0]
-                    : '#d3deee',
-                }}
+                className={`w-5 h-1.5 rounded-full transition-[background-color] duration-300 ${
+                  lvl <= (card.leitnerBox || 0) ? (BOX_BAR[card.leitnerBox || 0] ?? 'bg-ink-muted') : 'bg-line'
+                }`}
               />
             ))}
           </div>
@@ -643,13 +625,13 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
 
         {/* Question card (front) */}
         <div
-          className="w-full bg-card border-2 border-ink rounded-card shadow-hard-lg px-5 py-6 mb-5 text-center animate-flashcard-slide-up"
+          className={cardClass({ pop: true, pad: 'lg', className: 'w-full mb-5 text-center animate-flashcard-slide-up' })}
           key={`${card.id}-front`}
         >
           <p className="text-ink text-question leading-relaxed">{card.front}</p>
           {card.formula && (
             <div className="mt-3">
-              <KatexRenderer latex={card.formula} displayMode className="text-ink text-xl" />
+              <KatexRenderer latex={card.formula} displayMode className="text-ink text-title" />
             </div>
           )}
         </div>
@@ -662,13 +644,15 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
             </p>
 
             <button
+              type="button"
               onClick={startRecording}
+              aria-label="Start speaking"
               className="w-20 h-20 rounded-full flex items-center justify-center bg-action border-2 border-ink shadow-hard-sm transition-transform active:scale-95"
             >
-              <span className="text-3xl">🎙️</span>
+              <span className="text-3xl" aria-hidden="true">🎙️</span>
             </button>
 
-            <p className="text-[13px] font-bold text-ink-muted">
+            <p className="text-caption font-bold text-ink-muted">
               Tap to start · {speechSupported ? 'Voice capture on' : 'Self-check mode'}
             </p>
           </div>
@@ -680,45 +664,40 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
             {/* Timer bar */}
             <div className="ui-meter w-full h-3">
               <div
-                className="h-full rounded-full transition-[width] duration-100"
-                style={{ width: `${thinkPct * 100}%`, background: timerColor }}
+                className={`h-full rounded-full transition-[width] duration-100 ${timerClass}`}
+                style={{ width: `${thinkPct * 100}%` }}
               />
             </div>
-            <span className="text-[13px] font-bold text-ink tabular-nums">
+            <span className="text-caption font-bold text-ink tabular-nums">
               {thinkSecs}s
             </span>
 
             {/* Mic visualizer */}
             <div className="w-20 h-20 rounded-full flex items-center justify-center bg-action border-2 border-ink animate-pulse"
             >
-              <span className="text-3xl">{isListening ? '🔊' : '🎙️'}</span>
+              <span className="text-3xl" aria-hidden="true">{isListening ? '🔊' : '🎙️'}</span>
             </div>
 
             <MicVisualizer active={isListening || thinkTimer > 0} />
 
             {/* Transcript */}
             {transcript && (
-              <div className="w-full bg-card rounded-control px-4 py-2.5 border-2 border-line">
-                <p className="text-xs font-bold text-ink-muted mb-0.5">You said:</p>
-                <p className="text-sm text-ink font-bold italic">&ldquo;{transcript}&rdquo;</p>
+              <div className={cardClass({ pad: 'sm', className: 'w-full' })}>
+                <p className="text-caption font-bold text-ink-muted mb-0.5">You said:</p>
+                <p className="text-label text-ink italic">&ldquo;{transcript}&rdquo;</p>
               </div>
             )}
 
             {!speechSupported && (
-              <p className="text-[13px] font-bold text-ink-muted text-center">
+              <p className="text-caption font-bold text-ink-muted text-center">
                 Say your answer out loud — speaking helps you remember!
               </p>
             )}
 
             {/* Ready button */}
-            <button
-              onClick={revealAnswer}
-              className="px-6 py-3 rounded-control font-extrabold text-sm text-white bg-action border-2 border-ink shadow-hard-sm active:scale-[0.97] transition-transform"
-            >
-              Show Answer ✨
-            </button>
+            <Button onClick={revealAnswer}>Show answer ✨</Button>
 
-            <p className="text-xs text-ink-muted hidden sm:block">
+            <p className="text-caption text-ink-muted hidden sm:block">
               Press Space to reveal
             </p>
           </div>
@@ -728,10 +707,8 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
         {phase === 'reveal' && (
           <div className="flex flex-col items-center gap-4 w-full animate-fade-in">
             {/* Answer card (back) */}
-            <div
-              className="w-full bg-soft rounded-card px-5 py-5 text-center border-2 border-line animate-pop-in"
-            >
-              <p className="text-[13px] text-ink-muted mb-1.5 font-bold">Answer</p>
+            <div className={cardClass({ pad: 'lg', className: 'w-full bg-soft text-center animate-pop-in' })}>
+              <p className="text-caption text-ink-muted mb-1.5 font-bold">Answer</p>
               <p className="text-ink text-question leading-relaxed">{card.back}</p>
               {card.formula && (
                 <div className="mt-2">
@@ -742,9 +719,9 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
 
             {/* Transcript comparison (if available) */}
             {transcript && (
-              <div className="w-full bg-card rounded-control px-4 py-2 border-2 border-line">
-                <p className="text-xs font-bold text-ink-muted mb-0.5">You said:</p>
-                <p className="text-sm text-ink italic">&ldquo;{transcript}&rdquo;</p>
+              <div className={cardClass({ pad: 'sm', className: 'w-full' })}>
+                <p className="text-caption font-bold text-ink-muted mb-0.5">You said:</p>
+                <p className="text-label text-ink italic">&ldquo;{transcript}&rdquo;</p>
               </div>
             )}
 
@@ -752,21 +729,11 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
 
             {/* Self-evaluation buttons */}
             <div className="flex items-center gap-3 w-full max-w-[400px]">
-              <button
-                onClick={() => handleEvaluate(false)}
-                className="flex-1 py-3.5 rounded-control font-extrabold text-sm text-hint-ink bg-hint border-2 border-ink shadow-hard-sm active:scale-[0.97] transition-[transform,background-color,border-color]"
-              >
-                Not yet 📚
-              </button>
-              <button
-                onClick={() => handleEvaluate(true)}
-                className="flex-1 py-3.5 rounded-control font-extrabold text-sm text-white bg-success border-2 border-ink shadow-hard-sm active:scale-[0.97] transition-[transform,background-color,border-color]"
-              >
-                Got it! 🎯
-              </button>
+              <Button variant="secondary" className="flex-1" onClick={() => handleEvaluate(false)}>Not yet 📚</Button>
+              <Button variant="good" className="flex-1" onClick={() => handleEvaluate(true)}>Got it! 🎯</Button>
             </div>
 
-            <p className="text-xs text-ink-muted hidden sm:block">
+            <p className="text-caption text-ink-muted hidden sm:block">
               ← A = Not yet &nbsp;·&nbsp; D → = Got it
             </p>
           </div>

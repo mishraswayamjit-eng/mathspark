@@ -6,6 +6,9 @@ import { useFlashcardDeck } from '@/hooks/useFlashcardDeck';
 import dynamic from 'next/dynamic';
 import Confetti from '@/components/Confetti';
 import Sparky from '@/components/Sparky';
+import Button from '@/components/ui/Button';
+import { cardClass } from '@/components/ui/Card';
+import LoadingState from '@/components/ui/LoadingState';
 import { useSounds } from '@/hooks/useSounds';
 import { useConceptSuggestions } from '@/hooks/useConceptSuggestions';
 import WhatsNextSheet from '@/components/WhatsNextSheet';
@@ -73,13 +76,13 @@ function MatchComplete({
       </div>
 
       <h1 className="text-display text-ink mt-3 mb-1">
-        {stars >= 3 ? 'Perfect Memory!' : stars >= 2 ? 'Great Matching!' : 'Keep Practicing!'}
+        {stars >= 3 ? 'Perfect memory!' : stars >= 2 ? 'Great matching!' : 'Keep practising!'}
       </h1>
 
       {/* Stars */}
-      <div className="flex gap-2 mb-4">
+      <div className="flex gap-2 mb-4" role="img" aria-label={`${stars} of 3 stars`}>
         {[1, 2, 3].map((s) => (
-          <span key={s} className={`text-3xl ${s <= stars ? '' : 'opacity-20'}`}>
+          <span key={s} aria-hidden="true" className={`text-3xl ${s <= stars ? '' : 'opacity-20'}`}>
             ⭐
           </span>
         ))}
@@ -87,47 +90,32 @@ function MatchComplete({
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-2 w-full max-w-xs mb-6">
-        <div className="bg-card border-2 border-line rounded-tile p-2.5 text-center">
-          <p className="text-lg font-black text-ink tabular-nums">{pairs}</p>
-          <p className="text-xs font-bold text-ink-muted">Pairs</p>
+        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
+          <p className="font-display text-title text-ink tabular-nums">{pairs}</p>
+          <p className="text-caption font-bold text-ink-muted">Pairs</p>
         </div>
-        <div className="bg-card border-2 border-line rounded-tile p-2.5 text-center">
-          <p className="text-lg font-black text-ink tabular-nums">{moves}</p>
-          <p className="text-xs font-bold text-ink-muted">Moves</p>
+        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
+          <p className="font-display text-title text-ink tabular-nums">{moves}</p>
+          <p className="text-caption font-bold text-ink-muted">Moves</p>
         </div>
-        <div className="bg-card border-2 border-line rounded-tile p-2.5 text-center">
-          <p className="text-lg font-black text-ink tabular-nums">
+        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
+          <p className="font-display text-title text-ink tabular-nums">
             {mins > 0 ? `${mins}m${secs}s` : `${secs}s`}
           </p>
-          <p className="text-xs font-bold text-ink-muted">Time</p>
+          <p className="text-caption font-bold text-ink-muted">Time</p>
         </div>
       </div>
 
       {/* Buttons */}
       <div className="w-full max-w-xs space-y-3">
         {onNextLevel && (
-          <button
-            onClick={onNextLevel}
-            className="ui-btn ui-btn-primary w-full"
-          >
-            Next Level ({PAIR_COUNTS[level + 1]} pairs) 🚀
-          </button>
+          <Button full onClick={onNextLevel}>Next level ({PAIR_COUNTS[level + 1]} pairs) 🚀</Button>
         )}
-        <button
-          onClick={onPlayAgain}
-          className="ui-btn w-full"
-        >
-          Play Again
-        </button>
+        <Button variant="secondary" full onClick={onPlayAgain}>Play again</Button>
         {suggestions && suggestions.length > 0 ? (
           <WhatsNextSheet suggestions={suggestions} />
         ) : (
-          <button
-            onClick={onDone}
-            className="w-full py-3.5 rounded-control font-extrabold text-ink-muted text-sm bg-transparent"
-          >
-            Done
-          </button>
+          <Button variant="secondary" full onClick={onDone}>Done</Button>
         )}
       </div>
     </div>
@@ -363,9 +351,10 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
 
   if (phase === 'loading') {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center">
-        <div className="text-5xl animate-sparky-bounce mb-4">🧩</div>
-        <p className="text-ink-muted text-label">Preparing match game...</p>
+      <div className="min-h-screen bg-paper">
+        <div className="max-w-lg mx-auto px-4 pt-6">
+          <LoadingState label="Getting your match game ready" />
+        </div>
       </div>
     );
   }
@@ -404,34 +393,34 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
   return (
     <div className="min-h-screen bg-paper flex flex-col">
       {/* ── Top bar ──────────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-30 bg-ink px-4 py-2.5">
+      <div className="sticky top-0 z-40 bg-ink px-4 py-2.5">
         <div className="flex items-center justify-between max-w-md mx-auto">
           <button
             onClick={() => router.push('/flashcards')}
-            aria-label="Close" className="w-12 h-12 -ml-3 -my-2 flex items-center justify-center text-white text-lg font-bold"
+            aria-label="Close" className="w-12 h-12 -ml-3 -my-1 rounded-tile flex items-center justify-center text-white text-title active:scale-95 transition-transform"
           >
             <span aria-hidden="true">✕</span>
           </button>
 
           <div className="flex items-center gap-3">
             {isMemorize && (
-              <span className="text-xs font-bold text-star animate-pulse">
-                👀 Memorize!
+              <span className="text-caption font-bold text-star animate-pulse">
+                <span aria-hidden="true">👀</span> Memorise!
               </span>
             )}
             {!isMemorize && (
               <>
-                <span className="text-xs font-bold text-white tabular-nums">
+                <span className="text-caption font-bold text-white tabular-nums">
                   {matchedPairIds.size}/{totalPairs} pairs
                 </span>
-                <span className="text-xs font-bold text-white/70 tabular-nums">
+                <span className="text-caption font-bold text-white/70 tabular-nums">
                   {moves} moves
                 </span>
               </>
             )}
           </div>
 
-          <span className="text-xs font-bold text-white tabular-nums">
+          <span className="text-caption font-bold text-white tabular-nums">
             {mins > 0 ? `${mins}:${secs.toString().padStart(2, '0')}` : `${secs}s`}
           </span>
         </div>
@@ -473,7 +462,7 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
                 disabled={isMemorize || isMatched}
                 className={`
                   relative rounded-control transition-[transform,background-color,border-color,opacity] duration-300 aspect-[3/4]
-                  flex items-center justify-center p-2 text-center overflow-hidden min-h-0
+                  flex items-center justify-center p-2 text-center overflow-hidden min-h-[48px]
                   ${isMatched
                     ? 'bg-success-soft border-2 border-success scale-95'
                     : isFlipped
@@ -485,26 +474,24 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
                 {isFlipped ? (
                   <div className="animate-fade-in">
                     {/* Type badge */}
-                    <span className={`absolute top-1 right-1.5 text-xs font-extrabold rounded-full px-1.5 ${
+                    <span className={`absolute top-1 right-1.5 text-caption font-extrabold rounded-full px-1.5 ${
                       tile.type === 'front' ? 'text-ink bg-soft' : 'text-white bg-ink'
                     }`}>
                       {tile.type === 'front' ? 'Q' : 'A'}
                     </span>
 
                     {tile.formula ? (
-                      <KatexRenderer latex={tile.formula} displayMode={false} className="text-ink text-xs" />
+                      <KatexRenderer latex={tile.formula} displayMode={false} className="text-ink text-caption" />
                     ) : (
-                      <p className={`text-xs font-bold leading-tight ${
-                        isMatched ? 'text-ink' : 'text-ink'
-                      }`}>
+                      <p className="text-caption font-bold leading-tight text-ink">
                         {tile.text.length > 60 ? tile.text.slice(0, 57) + '...' : tile.text}
                       </p>
                     )}
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1">
-                    <span className="text-2xl">🃏</span>
-                    <span className="text-xs text-ink-muted font-bold">TAP</span>
+                    <span className="text-2xl" aria-hidden="true">🃏</span>
+                    <span className="text-caption text-ink-muted font-bold">Tap</span>
                   </div>
                 )}
               </button>

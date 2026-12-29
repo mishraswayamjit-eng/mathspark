@@ -43,7 +43,7 @@ export function StreakMilestoneCelebration({
 
       {/* Milestone badge */}
       <div className="mt-4 mb-2 animate-pop-in">
-        <span className="text-6xl">{milestone.emoji}</span>
+        <span className="text-6xl" aria-hidden="true">{milestone.emoji}</span>
       </div>
 
       <h1 className="text-display text-ink mb-1 animate-pop-in">
@@ -56,21 +56,21 @@ export function StreakMilestoneCelebration({
 
       {/* Streak count */}
       <div className="flex items-center gap-2 bg-star border-2 border-ink rounded-full px-4 py-2 mb-3">
-        <span className="text-lg">🔥</span>
-        <span className="text-lg font-black text-ink tabular-nums">{streak}</span>
-        <span className="text-[13px] font-bold text-ink">day streak</span>
+        <span className="text-title" aria-hidden="true">🔥</span>
+        <span className="font-display text-title text-ink tabular-nums">{streak}</span>
+        <span className="text-caption text-ink">day streak</span>
       </div>
 
       {/* XP bonus */}
       {milestone.xpBonus > 0 && (
         <div className="animate-xp-float">
-          <span className="text-sm font-black text-ink bg-star border-2 border-ink rounded-full px-3 py-1">
+          <span className="text-label font-extrabold text-ink bg-star border-2 border-ink rounded-full px-3 py-1">
             +{milestone.xpBonus} XP Bonus!
           </span>
         </div>
       )}
 
-      <p className="text-[13px] font-bold text-ink-muted mt-6">Tap anywhere to continue</p>
+      <p className="text-caption text-ink-muted mt-6">Tap anywhere to continue</p>
     </div>
   );
 }
@@ -89,7 +89,7 @@ export function XPPopup({ xp, triggerKey }: XPPopupProps) {
   return (
     <span
       key={triggerKey}
-      className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-black text-star animate-xp-float whitespace-nowrap pointer-events-none"
+      className="absolute -top-6 left-1/2 -translate-x-1/2 text-caption font-extrabold text-star animate-xp-float whitespace-nowrap pointer-events-none"
     >
       +{xp} XP
     </span>
@@ -111,17 +111,17 @@ export function StreakProgress({ streak, nextMilestone, progress }: StreakProgre
   return (
     <div className="flex items-center gap-3 bg-card border-2 border-line rounded-control px-3 py-2">
       <div className="flex items-center gap-1.5 flex-shrink-0">
-        <span className="text-sm">🔥</span>
-        <span className="text-sm font-black text-ink tabular-nums">{streak}</span>
+        <span className="text-label" aria-hidden="true">🔥</span>
+        <span className="text-label font-extrabold text-ink tabular-nums">{streak}</span>
       </div>
 
       {nextMilestone ? (
         <div className="flex-1">
           <div className="flex items-center justify-between mb-0.5">
-            <span className="text-xs font-bold text-ink-muted">
+            <span className="text-caption text-ink-muted">
               Next: {nextMilestone.emoji} {nextMilestone.title.replace('!', '')}
             </span>
-            <span className="text-xs font-bold text-ink-muted tabular-nums">
+            <span className="text-caption text-ink-muted tabular-nums">
               {streak}/{nextMilestone.days}
             </span>
           </div>
@@ -133,7 +133,7 @@ export function StreakProgress({ streak, nextMilestone, progress }: StreakProgre
           </div>
         </div>
       ) : (
-        <span className="text-xs text-ink font-bold">
+        <span className="text-caption text-ink">
           👑 All milestones achieved!
         </span>
       )}

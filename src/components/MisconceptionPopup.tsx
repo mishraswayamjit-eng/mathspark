@@ -33,10 +33,10 @@ export default function MisconceptionPopup({
     <div className={cardClass({ className: 'space-y-2 animate-fade-in' })}>
       {/* Correct answer callout */}
       <div className="flex items-center gap-2">
-        <span className="w-7 h-7 rounded-full bg-success text-card flex items-center justify-center text-caption flex-shrink-0">
+        <span className="w-7 h-7 rounded-full bg-success text-white flex items-center justify-center text-caption font-extrabold flex-shrink-0">
           {correctAnswer}
         </span>
-        <span className="text-label text-ink">
+        <span className="text-label font-bold text-ink">
           {hasLatex(correctText) ? (
             <KatexRenderer latex={correctText} displayMode={false} />
           ) : (
@@ -50,7 +50,7 @@ export default function MisconceptionPopup({
         <p className="text-caption text-ink-muted mb-1">
           <span aria-hidden="true">💡</span> Common mistake
         </p>
-        <p className="text-label text-ink leading-snug">
+        <p className="text-label text-ink font-semibold leading-snug">
           {hasLatex(text) ? (
             <KatexRenderer latex={text} displayMode={false} />
           ) : (

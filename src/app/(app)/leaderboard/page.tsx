@@ -1,34 +1,135 @@
 'use client';
 
-import React, { useEffect, useState, useRef, useCallback, useMemo, type Ref } from 'react';
+import React, { useEffect, useState, useRef, useCallback, useMemo, type ReactNode, type Ref } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Confetti from '@/components/Confetti';
+import PageHeader from '@/components/ui/PageHeader';
+import Card from '@/components/ui/Card';
+import type { CardAccent } from '@/components/ui/Card';
+import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
+import SectionTitle from '@/components/ui/SectionTitle';
+import EmptyState from '@/components/ui/EmptyState';
+import LoadingState from '@/components/ui/LoadingState';
+import { StatusPill } from '@/components/ui/ListRow';
+import type { RowTone } from '@/components/ui/ListRow';
 import type { LeagueData, LeagueMember, LastWeekResult } from '@/types';
 import { logError } from '@/lib/logger';
 import { LeagueListLoading } from './LeaderboardSkeleton';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
 
 // ── Tier metadata ─────────────────────────────────────────────────────────────
+// The tier is told apart by its emoji and name; colour comes from the role tokens.
 
-const TIER_COLORS: Record<number, { bg: string; text: string; border: string; badge: string }> = {
-  1: { bg: '#CD7F32', text: '#7B4D1E', border: '#CD7F32', badge: '🥉' },
-  2: { bg: '#C0C0C0', text: '#4a4a4a', border: '#C0C0C0', badge: '🥈' },
-  3: { bg: '#FFD700', text: '#7B5800', border: '#FFD700', badge: '🥇' },
-  4: { bg: '#b9f2ff', text: '#005f7a', border: '#00BCD4', badge: '💎' },
-  5: { bg: '#e8d5ff', text: '#5B00A0', border: '#9B59B6', badge: '👑' },
+const TIER_META: Record<number, { badge: string; tone: RowTone; accent?: CardAccent }> = {
+  1: { badge: '🥉', tone: 'neutral' },
+  2: { badge: '🥈', tone: 'neutral' },
+  3: { badge: '🥇', tone: 'hint', accent: 'star' },
+  4: { badge: '💎', tone: 'strong', accent: 'strong' },
+  5: { badge: '👑', tone: 'strong', accent: 'strong' },
 };
+
+const TIER_BADGE_BY_NAME: Record<string, string> = {
+  Bronze: '🥉', Silver: '🥈', Gold: '🥇', Diamond: '💎', Champion: '👑',
+};
+
+const MEDALS = ['🥇', '🥈', '🥉'];
 
 // ── Avatar ────────────────────────────────────────────────────────────────────
 
 const Avatar = React.memo(function Avatar({ name, color, size = 40 }: { name: string; color: string; size?: number }) {
   const initial = name ? name[0].toUpperCase() : '?';
   return (
-    <div
-      className="rounded-full flex items-center justify-center font-extrabold text-white flex-shrink-0"
+    <span
+      className="rounded-full flex items-center justify-center font-extrabold text-white shrink-0"
+      // The child's own stored avatar colour.
       style={{ width: size, height: size, backgroundColor: color, fontSize: size * 0.4 }}
+      aria-hidden="true"
     >
       {initial}
+    </span>
+  );
+});
+
+// ── Rank row ──────────────────────────────────────────────────────────────────
+// Built here, not with ListRow: a league row needs an avatar, a rank mark, a ref
+// (for the "my rank" bar) and the blurred state, which ListRow does not have.
+
+type RowLook = 'plain' | 'promo' | 'keep';
+
+const RankRow = React.memo(function RankRow({
+  rank,
+  name,
+  avatarColor,
+  isMe,
+  nameExtra,
+  sub,
+  end,
+  look = 'plain',
+  blurred = false,
+  onClick,
+  rowRef,
+}: {
+  rank: number;
+  name: string;
+  avatarColor: string;
+  isMe: boolean;
+  nameExtra?: ReactNode;
+  sub: ReactNode;
+  end?: ReactNode;
+  look?: RowLook;
+  blurred?: boolean;
+  onClick?: () => void;
+  rowRef?: Ref<HTMLDivElement>;
+}) {
+  const isTop3 = rank <= 3;
+  const frame = [
+    'w-full text-left flex items-center gap-3 rounded-card border-2 px-4 py-3 min-h-[64px]',
+    isMe ? 'border-action' : isTop3 ? 'border-star' : 'border-line',
+    look === 'keep' ? 'bg-hint' : look === 'promo' ? 'bg-soft' : 'bg-card',
+    onClick ? 'hover:border-ink transition-[border-color,transform] active:scale-[0.98]' : '',
+  ].filter(Boolean).join(' ');
+  const subColour = look === 'keep' ? 'text-hint-ink' : 'text-ink-muted';
+
+  const inner = (
+    <>
+      <span className="w-8 text-center shrink-0">
+        {isTop3 ? (
+          <>
+            <span className="text-2xl" aria-hidden="true">{MEDALS[rank - 1]}</span>
+            <span className="sr-only">#{rank}</span>
+          </>
+        ) : (
+          <span className="text-label font-extrabold text-ink-muted">#{rank}</span>
+        )}
+      </span>
+      <Avatar name={name} color={avatarColor} size={isTop3 ? 44 : 36} />
+      <span className="flex-1 min-w-0">
+        <span className={`block font-extrabold truncate ${isMe ? 'text-action' : 'text-ink'} ${isTop3 ? 'text-body' : 'text-label'}`}>
+          {name} {isMe && <span className="text-caption">(you)</span>}
+          {nameExtra}
+        </span>
+        <span className={`block text-caption ${subColour}`}>{sub}</span>
+      </span>
+      {end}
+    </>
+  );
+
+  return (
+    <div
+      ref={rowRef}
+      // A free plan hides the lower rows: not readable, not tappable, not spoken.
+      className={blurred ? 'blur-sm select-none pointer-events-none' : undefined}
+      aria-hidden={blurred || undefined}
+    >
+      {onClick ? (
+        <button type="button" onClick={onClick} disabled={blurred} className={frame}>
+          {inner}
+        </button>
+      ) : (
+        <div className={frame}>{inner}</div>
+      )}
     </div>
   );
 });
@@ -43,14 +144,12 @@ function StatusCard({
   isLoading: boolean;
 }) {
   if (isLoading) {
-    return (
-      <div className="mx-4 rounded-card bg-soft animate-pulse h-28" />
-    );
+    return <LoadingState rows={1} shape="card" label="Getting your league ready" />;
   }
   if (!league) return null;
 
   const tier    = league.tier;
-  const colors  = TIER_COLORS[tier] ?? TIER_COLORS[1];
+  const meta    = TIER_META[tier] ?? TIER_META[1];
   const total   = league.totalMembers;
   const promo   = league.promoteCount;
   const demote  = league.demoteCount;
@@ -63,31 +162,28 @@ function StatusCard({
                                      '💪 You can climb higher!';
 
   return (
-    <div
-      className="mx-4 rounded-card p-4 border-2"
-      style={{ borderColor: colors.border, background: `${colors.bg}22` }}
-    >
+    <Card pop accent={meta.accent}>
       <div className="flex items-center gap-3">
-        <div className="text-4xl" aria-hidden="true">{colors.badge}</div>
-        <div className="flex-1">
-          <p className="font-extrabold text-lg text-ink">{league.leagueName} League</p>
-          <p className="text-sm font-semibold text-ink-muted">
+        <span
+          className="w-12 h-12 rounded-tile border-2 border-line bg-soft flex items-center justify-center text-2xl shrink-0"
+          aria-hidden="true"
+        >
+          {meta.badge}
+        </span>
+        <div className="flex-1 min-w-0">
+          <p className="font-display text-title text-ink">{league.leagueName} League</p>
+          <p className="text-label text-ink-muted">
             #{myRank} of {total} · {league.myWeeklyXP.toLocaleString()} XP this week
           </p>
         </div>
-        <div
-          className="rounded-full px-3 py-1 text-xs font-extrabold"
-          style={{ backgroundColor: `${colors.border}33`, color: colors.text }}
-        >
-          Tier {tier}/5
-        </div>
+        <StatusPill label={`Tier ${tier}/5`} tone={meta.tone} />
       </div>
-      <p className="mt-2 text-sm font-semibold text-ink">{zoneMsg}</p>
-    </div>
+      <p className="mt-3 text-label text-ink">{zoneMsg}</p>
+    </Card>
   );
 }
 
-// ── Member row ────────────────────────────────────────────────────────────────
+// ── Member row (this week) ────────────────────────────────────────────────────
 
 const MemberRow = React.memo(function MemberRow({
   member,
@@ -96,7 +192,7 @@ const MemberRow = React.memo(function MemberRow({
   promoteCount,
   demoteCount,
   isFree,
-  onClick,
+  onOpen,
   rowRef,
 }: {
   member: LeagueMember;
@@ -105,86 +201,55 @@ const MemberRow = React.memo(function MemberRow({
   promoteCount: number;
   demoteCount: number;
   isFree: boolean;
-  onClick: () => void;
+  onOpen: (studentId: string) => void;
   rowRef?: Ref<HTMLDivElement>;
 }) {
-  const isTop3      = rank <= 3;
-  const isPromoZone = rank <= promoteCount;
+  const isTop3       = rank <= 3;
+  const isPromoZone  = rank <= promoteCount;
   const isDangerZone = !isPromoZone && rank > total - demoteCount;
   // Only a child on the free plan (and only while payments are switched on)
   // has the lower rows hidden. Their own row is always readable.
-  const blurred     = isFree && rank > 5 && !member.isMe;
-
-  const medals = ['🥇', '🥈', '🥉'];
-  const bg     = isTop3 ? `${['#FFD70020','#C0C0C020','#CD7F3220'][rank - 1]}` :
-                 isPromoZone ? '#eef3fb' :
-                 isDangerZone ? '#fff1b8' : 'white';
+  const blurred      = isFree && rank > 5 && !member.isMe;
+  const open = useCallback(() => onOpen(member.studentId), [onOpen, member.studentId]);
 
   return (
-    <div
-      ref={rowRef}
-      className={`relative flex items-center gap-3 px-4 py-3 border-b border-line cursor-pointer transition-colors hover:bg-soft ${
-        member.isMe ? 'ring-2 ring-inset ring-action' : ''
-      } ${blurred ? 'select-none' : ''}`}
-      style={{
-        minHeight: isTop3 ? 72 : 56,
-        backgroundColor: bg,
-        filter: blurred ? 'blur(4px)' : undefined,
-        pointerEvents: blurred ? 'none' : undefined,
-      }}
-      onClick={onClick}
-    >
-      {/* Rank / medal */}
-      <div className="w-8 text-center flex-shrink-0">
-        {isTop3 ? (
-          <span className="text-xl">{medals[rank - 1]}</span>
-        ) : (
-          <span className="text-sm font-extrabold text-ink-muted">#{rank}</span>
-        )}
-      </div>
-
-      {/* Avatar */}
-      <Avatar name={member.displayName} color={member.avatarColor} size={isTop3 ? 44 : 36} />
-
-      {/* Name + zone indicator */}
-      <div className="flex-1 min-w-0">
-        <p className={`font-extrabold truncate ${member.isMe ? 'text-action' : 'text-ink'} ${isTop3 ? 'text-base' : 'text-sm'}`}>
-          {member.displayName} {member.isMe && <span className="text-xs font-bold">(you)</span>}
-        </p>
-        <p className="text-xs text-gray-500 font-semibold">
+    <RankRow
+      rowRef={rowRef}
+      rank={rank}
+      name={member.displayName}
+      avatarColor={member.avatarColor}
+      isMe={member.isMe}
+      look={isDangerZone ? 'keep' : isPromoZone ? 'promo' : 'plain'}
+      blurred={blurred}
+      onClick={open}
+      sub={
+        <>
           {isPromoZone && !isTop3 && '⬆️ Promotion zone ·'}
           {isDangerZone && '💪 Keep practising ·'}{' '}
           {member.weeklyXP.toLocaleString()} XP
-        </p>
-      </div>
-
-      {/* XP badge for top 3 */}
-      {isTop3 && (
-        <div className="bg-star text-ink rounded-full px-2 py-0.5 text-xs font-extrabold flex-shrink-0">
+        </>
+      }
+      end={isTop3 ? (
+        <span className="shrink-0 rounded-full bg-star text-ink border-2 border-ink px-2.5 py-0.5 text-caption">
           {member.weeklyXP.toLocaleString()} XP
-        </div>
-      )}
-    </div>
+        </span>
+      ) : undefined}
+    />
   );
 });
 
-// ── Free gate overlay ─────────────────────────────────────────────────────────
+// ── Free gate ─────────────────────────────────────────────────────────────────
 
 function FreeGate({ rank }: { rank: number }) {
   return (
-    <div className="mx-4 my-2 rounded-card border-2 border-star bg-white p-4 text-center">
+    <Card accent="star" className="text-center">
       <p className="text-2xl mb-1" aria-hidden="true">🔒</p>
-      <p className="font-extrabold text-ink text-sm">You&apos;re #{rank} — see your full rank!</p>
-      <p className="text-xs text-ink-muted font-medium mt-1 mb-3">
+      <p className="font-display text-title text-ink">You&apos;re #{rank} — see your full rank!</p>
+      <p className="text-label text-ink-muted mt-1 mb-3">
         Upgrade to see all {rank > 5 ? rank - 5 : 0}+ members below you and track your league position.
       </p>
-      <Link
-        href="/pricing"
-        className="inline-flex items-center min-h-[48px] bg-star text-ink border-2 border-ink shadow-hard-sm font-extrabold text-sm rounded-control px-5 py-2 active:scale-95 transition-transform"
-      >
-        Upgrade to Pro 🚀
-      </Link>
-    </div>
+      <Button variant="reward" href="/pricing">Upgrade to Pro 🚀</Button>
+    </Card>
   );
 }
 
@@ -193,15 +258,13 @@ function FreeGate({ rank }: { rank: number }) {
 function StickyMyRankBar({ member, visible }: { member: LeagueMember | null; visible: boolean }) {
   if (!member || !visible) return null;
   return (
-    <div className="fixed bottom-[72px] left-0 right-0 z-40 px-4">
+    <div className="fixed bottom-[72px] left-0 right-0 z-30 px-4">
       <div className="max-w-lg mx-auto">
-        <div
-          className="flex items-center gap-3 bg-white rounded-control shadow-hard border-2 border-ink px-4 py-2.5"
-        >
+        <div className="flex items-center gap-3 bg-card rounded-card shadow-hard border-2 border-ink px-4 py-2.5">
           <Avatar name={member.displayName} color={member.avatarColor} size={32} />
-          <div className="flex-1">
-            <p className="text-sm font-extrabold text-action">{member.displayName} (you)</p>
-            <p className="text-xs text-gray-500 font-semibold">#{member.rank} · {member.weeklyXP.toLocaleString()} XP</p>
+          <div className="flex-1 min-w-0">
+            <p className="text-label font-extrabold text-action truncate">{member.displayName} (you)</p>
+            <p className="text-caption text-ink-muted">#{member.rank} · {member.weeklyXP.toLocaleString()} XP</p>
           </div>
         </div>
       </div>
@@ -218,34 +281,26 @@ function PromotionOverlay({
 }) {
   const [showConfetti, setShowConfetti] = useState(true);
 
-  const tierColors: Record<string, string> = {
-    Silver: '#C0C0C0', Gold: '#FFD700', Diamond: '#00BCD4', Champion: '#9B59B6',
-  };
-  const color = tierColors[to] ?? '#f5a400';
-
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 px-6">
+    <div
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/70 px-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="promotion-title"
+    >
       {showConfetti && <Confetti onDone={() => setShowConfetti(false)} />}
-      <div className="bg-white rounded-card border-2 border-ink p-8 w-full max-w-sm text-center shadow-hard-lg animate-pop-in">
+      <Card pop pad="lg" className="w-full max-w-sm text-center animate-pop-in">
         <div className="text-6xl mb-3" aria-hidden="true">🎉</div>
-        <h2 className="text-heading text-ink mb-1">You&apos;ve been promoted!</h2>
+        <h2 id="promotion-title" className="font-display text-heading text-ink mb-1">You&apos;ve been promoted!</h2>
         {myRank && (
-          <p className="text-ink-muted font-semibold text-sm mb-2">Finished #{myRank} in {from} League</p>
+          <p className="text-label text-ink-muted mb-2">Finished #{myRank} in {from} League</p>
         )}
-        <div
-          className="inline-flex items-center gap-2 rounded-control px-5 py-3 mb-5 font-extrabold text-lg"
-          style={{ backgroundColor: `${color}22`, color }}
-        >
+        <p className="inline-flex items-center gap-2 rounded-control border-2 border-star bg-hint text-hint-ink px-4 py-3 mb-5 font-display text-title">
+          {TIER_BADGE_BY_NAME[to] ? <span aria-hidden="true">{TIER_BADGE_BY_NAME[to]}</span> : null}
           Welcome to {to} League!
-        </div>
-        <button
-          onClick={onDismiss}
-          className="w-full bg-action text-white border-2 border-ink shadow-hard-sm font-extrabold rounded-control py-3.5 text-base active:scale-95 transition-transform"
-          style={{ minHeight: 56 }}
-        >
-          Continue →
-        </button>
-      </div>
+        </p>
+        <Button full onClick={onDismiss}>Continue →</Button>
+      </Card>
     </div>
   );
 }
@@ -255,98 +310,80 @@ function PromotionOverlay({
 function DemotionBanner({ tier, onDismiss }: { tier: number; onDismiss: () => void }) {
   const tierName = { 1: 'Bronze', 2: 'Silver', 3: 'Gold', 4: 'Diamond', 5: 'Champion' }[tier] ?? 'Bronze';
   return (
-    <div className="bg-hint border-b-2 border-hint-ink px-4 py-3 flex items-center gap-3">
-      <span className="text-lg" aria-hidden="true">⬇️</span>
-      <p className="flex-1 text-sm font-bold text-hint-ink">
+    <div className="ui-hint flex items-center gap-3">
+      <span className="text-2xl" aria-hidden="true">⬇️</span>
+      <p className="flex-1 text-label">
         You&apos;re in {tierName} League this week. Keep practising and you&apos;ll climb back up!
       </p>
-      <button
-        onClick={onDismiss}
-        aria-label="Close this message"
-        className="text-hint-ink font-extrabold text-lg leading-none min-h-[48px] min-w-[48px] flex items-center justify-center"
-      >
-        ✕
-      </button>
+      <IconButton label="Close this message" onClick={onDismiss}>✕</IconButton>
     </div>
   );
 }
 
 // ── Last-week tab ─────────────────────────────────────────────────────────────
 
+const AWARD_ICONS: Record<string, string> = {
+  most_improved: '📈', speed_demon: '⚡', accuracy_king: '🎯', explorer: '🗺️',
+};
+const AWARD_NAMES: Record<string, string> = {
+  most_improved: 'Most Improved', speed_demon: 'Speed Demon',
+  accuracy_king: 'Accuracy King', explorer: 'Explorer',
+};
+
 function LastWeekTab({ data }: { data: LastWeekResult | null }) {
   if (!data) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 gap-3 text-center px-8">
-        <p className="text-5xl" aria-hidden="true">📊</p>
-        <p className="font-extrabold text-ink">No last-week data yet</p>
-        <p className="text-sm text-ink-muted font-medium">Keep playing and check back after Sunday!</p>
-      </div>
+      <EmptyState
+        title="No last-week data yet"
+        line="Keep playing and check back after Sunday!"
+      />
     );
   }
 
   const { league, awards } = data;
 
   return (
-    <div className="pb-6">
+    <div className="space-y-4">
       {awards.length > 0 && (
-        <div className="mx-4 mt-4 mb-2">
-          <p className="text-caption text-ink-muted mb-2">Your Awards</p>
-          <div className="space-y-2">
-            {awards.map((a, i) => {
-              const icons: Record<string, string> = {
-                most_improved: '📈', speed_demon: '⚡', accuracy_king: '🎯', explorer: '🗺️',
-              };
-              const names: Record<string, string> = {
-                most_improved: 'Most Improved', speed_demon: 'Speed Demon',
-                accuracy_king: 'Accuracy King', explorer: 'Explorer',
-              };
-              return (
-                <div key={i} className="bg-white border-2 border-star rounded-card px-4 py-3 flex items-center gap-3">
-                  <span className="text-2xl" aria-hidden="true">{icons[a.awardType] ?? '🏅'}</span>
-                  <div>
-                    <p className="font-extrabold text-gray-800 text-sm">{names[a.awardType] ?? a.awardType}</p>
-                    <p className="text-xs text-gray-500 font-medium">{a.value}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <section className="space-y-2">
+          <SectionTitle>Your Awards</SectionTitle>
+          {awards.map((a, i) => (
+            <Card key={i} accent="star" pad="sm" className="flex items-center gap-3">
+              <span className="text-2xl" aria-hidden="true">{AWARD_ICONS[a.awardType] ?? '🏅'}</span>
+              <div className="min-w-0">
+                <p className="text-label font-extrabold text-ink">{AWARD_NAMES[a.awardType] ?? a.awardType}</p>
+                <p className="text-caption text-ink-muted">{a.value}</p>
+              </div>
+            </Card>
+          ))}
+        </section>
       )}
 
       {league ? (
-        <div className="mt-4">
-          <p className="text-caption text-ink-muted mx-4 mb-2">
-            Last Week — {league.leagueName} League
-          </p>
+        <section className="space-y-2">
+          <SectionTitle>Last Week — {league.leagueName} League</SectionTitle>
           {league.members.map((m, i) => (
-            <div
+            <RankRow
               key={m.studentId}
-              className={`flex items-center gap-3 px-4 py-3 border-b border-line min-h-[56px] ${m.isMe ? 'ring-2 ring-inset ring-action' : ''}`}
-            >
-              <div className="w-8 text-center">
-                {m.rank && m.rank <= 3 ? (
-                  <span className="text-xl">{['🥇', '🥈', '🥉'][m.rank - 1]}</span>
-                ) : (
-                  <span className="text-sm font-extrabold text-gray-500">#{m.rank ?? i + 1}</span>
-                )}
-              </div>
-              <Avatar name={m.displayName} color={m.avatarColor} size={36} />
-              <div className="flex-1 min-w-0">
-                <p className={`font-extrabold text-sm truncate ${m.isMe ? 'text-action' : 'text-ink'}`}>
-                  {m.displayName} {m.isMe && '(you)'}
-                  {m.promoted && <span className="ml-1 text-ink-muted text-xs">⬆️ Promoted</span>}
-                  {m.demoted  && <span className="ml-1 text-hint-ink text-xs">⬇️ Moved down</span>}
-                </p>
-                <p className="text-xs text-gray-500 font-semibold">{m.weeklyXP.toLocaleString()} XP</p>
-              </div>
-            </div>
+              rank={m.rank ?? i + 1}
+              name={m.displayName}
+              avatarColor={m.avatarColor}
+              isMe={m.isMe}
+              nameExtra={
+                <>
+                  {m.promoted && <span className="ml-1 text-caption text-ink-muted">⬆️ Promoted</span>}
+                  {m.demoted  && <span className="ml-1 text-caption text-hint-ink">⬇️ Moved down</span>}
+                </>
+              }
+              sub={<>{m.weeklyXP.toLocaleString()} XP</>}
+            />
           ))}
-        </div>
+        </section>
       ) : (
-        <p className="text-center text-gray-500 text-sm font-medium py-8 px-4">
-          You weren&apos;t in a league last week. Keep playing this week!
-        </p>
+        <EmptyState
+          title="You weren't in a league last week"
+          line="Keep playing this week!"
+        />
       )}
     </div>
   );
@@ -374,58 +411,42 @@ function AllTimeTab({
   myRank: number;
 }) {
   if (!data) {
-    return <div className="flex items-center justify-center py-20 text-gray-500 font-semibold">Loading…</div>;
+    return <LoadingState rows={6} label="Getting the all-time list ready" />;
   }
 
   const { members, myEntry } = data;
 
   return (
-    <div className="pb-6">
-      {members.map((m) => {
-        const blurred = isFree && m.rank > 5;
-        const tierBadge = TIER_COLORS[m.tier]?.badge ?? '🥉';
-        return (
-          <div
-            key={m.studentId}
-            className={`flex items-center gap-3 px-4 py-3 border-b border-line min-h-[56px] ${m.isMe ? 'ring-2 ring-inset ring-action' : ''}`}
-            style={{ filter: blurred ? 'blur(4px)' : undefined }}
-          >
-            <div className="w-8 text-center">
-              {m.rank <= 3 ? (
-                <span className="text-xl">{['🥇', '🥈', '🥉'][m.rank - 1]}</span>
-              ) : (
-                <span className="text-sm font-extrabold text-gray-500">#{m.rank}</span>
-              )}
-            </div>
-            <Avatar name={m.displayName} color={m.avatarColor} size={36} />
-            <div className="flex-1 min-w-0">
-              <p className={`font-extrabold text-sm truncate ${m.isMe ? 'text-action' : 'text-ink'}`}>
-                {m.displayName} {m.isMe && '(you)'} <span className="opacity-60">{tierBadge}</span>
-              </p>
-              <p className="text-xs text-gray-500 font-semibold">{m.totalXP.toLocaleString()} lifetime XP</p>
-            </div>
-          </div>
-        );
-      })}
+    <div className="space-y-2">
+      {members.map((m) => (
+        <RankRow
+          key={m.studentId}
+          rank={m.rank}
+          name={m.displayName}
+          avatarColor={m.avatarColor}
+          isMe={m.isMe}
+          blurred={isFree && m.rank > 5}
+          nameExtra={<span className="ml-1" aria-hidden="true">{TIER_META[m.tier]?.badge ?? '🥉'}</span>}
+          sub={<>{m.totalXP.toLocaleString()} lifetime XP</>}
+        />
+      ))}
 
       {isFree && myRank > 5 && (
         <FreeGate rank={myRank} />
       )}
 
       {myEntry && !members.find((m) => m.isMe) && (
-        <div className="mx-4 mt-4">
-          <p className="text-caption text-ink-muted mb-2">Your Position</p>
-          <div className="flex items-center gap-3 px-4 py-3 rounded-control ring-2 ring-action bg-soft">
-            <div className="w-8 text-center">
-              <span className="text-sm font-extrabold text-action">#{myEntry.rank}</span>
-            </div>
-            <Avatar name={myEntry.displayName} color={myEntry.avatarColor} size={36} />
-            <div className="flex-1">
-              <p className="font-extrabold text-sm text-action">{myEntry.displayName} (you)</p>
-              <p className="text-xs text-gray-500 font-semibold">{myEntry.totalXP.toLocaleString()} lifetime XP</p>
-            </div>
-          </div>
-        </div>
+        <section className="pt-2 space-y-2">
+          <SectionTitle>Your Position</SectionTitle>
+          <RankRow
+            rank={myEntry.rank}
+            name={myEntry.displayName}
+            avatarColor={myEntry.avatarColor}
+            isMe
+            look="promo"
+            sub={<>{myEntry.totalXP.toLocaleString()} lifetime XP</>}
+          />
+        </section>
       )}
     </div>
   );
@@ -550,6 +571,9 @@ export default function LeaderboardPage() {
     [leagueData?.members],
   );
 
+  const openProfile = useCallback((id: string) => router.push(`/profile/${id}`), [router]);
+  const setMyRow = useCallback((el: HTMLDivElement | null) => { myRowRef.current = el; }, []);
+
   return (
     <div className="min-h-screen bg-paper pb-24">
 
@@ -563,127 +587,109 @@ export default function LeaderboardPage() {
         />
       )}
 
-      {/* ── Demotion banner ────────────────────────────────────────────── */}
-      {showDemote && leagueData && (
-        <DemotionBanner tier={leagueData.tier} onDismiss={dismissDemote} />
-      )}
+      <PageHeader
+        title={<><span aria-hidden="true">🏆 </span>League</>}
+        subtitle="Earn XP and get promoted!"
+        backHref="/progress"
+      />
 
-      {/* ── Header ─────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-4 flex items-center gap-3">
-        <Link
-          href="/progress"
-          className="text-white/70 hover:text-white text-lg font-bold min-h-[48px] min-w-[48px] flex items-center justify-center"
-          aria-label="Back"
-        >
-          &larr;
-        </Link>
-        <div className="flex-1 min-w-0">
-          <h1 className="text-title text-white"><span aria-hidden="true">🏆 </span>League</h1>
-          <p className="text-white/70 text-[13px] font-semibold mt-0.5">
-            Compete with students around you — earn XP, get promoted!
-          </p>
-        </div>
-      </div>
+      <main className="max-w-lg mx-auto px-4 pt-4 space-y-4">
 
-      {/* ── My progress | League ───────────────────────────────────────── */}
-      <nav aria-label="Progress sections" className="mx-4 mt-4 flex gap-1 bg-soft border-2 border-line rounded-control p-1">
-        <Link
-          href="/progress"
-          className="flex-1 min-h-[48px] flex items-center justify-center rounded-note border-2 border-transparent text-label font-extrabold text-ink-muted hover:text-ink transition-colors"
-        >
-          My progress
-        </Link>
-        <span
-          aria-current="page"
-          className="flex-1 min-h-[48px] flex items-center justify-center rounded-note bg-white border-2 border-ink text-label font-extrabold text-ink"
-        >
-          <span aria-hidden="true">🏆&nbsp;</span>League
-        </span>
-      </nav>
+        {/* ── Demotion banner ──────────────────────────────────────────── */}
+        {showDemote && leagueData && (
+          <DemotionBanner tier={leagueData.tier} onDismiss={dismissDemote} />
+        )}
 
-      {/* ── Status card ────────────────────────────────────────────────── */}
-      <div className="mt-4 mb-4">
-        <StatusCard league={leagueData} isLoading={weekLoading} />
-      </div>
-
-      {/* ── Tab bar ────────────────────────────────────────────────────── */}
-      <div className="flex mx-4 gap-1 bg-soft border-2 border-line rounded-control p-1 mb-2">
-        {([
-          { id: 'week', label: 'This Week' },
-          { id: 'last', label: 'Last Week' },
-          { id: 'all',  label: 'All Time'  },
-        ] as const).map(({ id, label }) => (
-          <button
-            key={id}
-            onClick={() => {
-              setTab(id);
-              if (id === 'all') loadAllTime();
-            }}
-            className={`flex-1 rounded-note py-2 text-xs font-extrabold transition-colors min-h-0 ${
-              tab === id
-                ? 'bg-action text-white'
-                : 'text-ink-muted hover:text-ink'
-            }`}
+        {/* ── My progress | League ─────────────────────────────────────── */}
+        <nav aria-label="Progress sections" className="flex gap-1 bg-soft border-2 border-line rounded-control p-1">
+          <Link
+            href="/progress"
+            className="flex-1 min-h-[48px] flex items-center justify-center rounded-note border-2 border-transparent text-label font-extrabold text-ink-muted hover:text-ink transition-colors"
           >
-            {label}
-          </button>
-        ))}
-      </div>
+            My progress
+          </Link>
+          <span
+            aria-current="page"
+            className="flex-1 min-h-[48px] flex items-center justify-center rounded-note bg-card border-2 border-ink text-label font-extrabold text-ink"
+          >
+            <span aria-hidden="true">🏆&nbsp;</span>League
+          </span>
+        </nav>
 
-      {/* ── Tab content ────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-t-card border-t-2 border-line overflow-hidden">
+        {/* ── Status card ──────────────────────────────────────────────── */}
+        <StatusCard league={leagueData} isLoading={weekLoading} />
+
+        {/* ── Tab bar ──────────────────────────────────────────────────── */}
+        <div className="flex gap-1 bg-soft border-2 border-line rounded-control p-1">
+          {([
+            { id: 'week', label: 'This Week' },
+            { id: 'last', label: 'Last Week' },
+            { id: 'all',  label: 'All Time'  },
+          ] as const).map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={tab === id}
+              onClick={() => {
+                setTab(id);
+                if (id === 'all') loadAllTime();
+              }}
+              className={`flex-1 min-h-[48px] rounded-note border-2 text-label font-extrabold transition-colors ${
+                tab === id
+                  ? 'bg-action border-ink text-white'
+                  : 'border-transparent text-ink-muted hover:text-ink'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {/* ── Tab content ──────────────────────────────────────────────── */}
 
         {/* This Week */}
         {tab === 'week' && (
-          <>
-            {weekLoading ? (
-              <LeagueListLoading />
-            ) : !leagueData ? (
-              <div className="py-20 text-center px-8">
-                <p className="text-4xl mb-3" aria-hidden="true">😕</p>
-                <p className="font-extrabold text-gray-700">Couldn&apos;t load league</p>
-                <p className="text-sm text-gray-500 mt-1">Check your connection and try again.</p>
-                <button
-                  onClick={() => window.location.reload()}
-                  className="mt-4 bg-action text-white border-2 border-ink shadow-hard-sm font-extrabold rounded-control px-6 py-2.5 text-sm active:scale-95 transition-transform"
-                >
-                  Retry
-                </button>
-              </div>
-            ) : (
-              <>
-                {leagueData.members.length === 0 ? (
-                  <div className="py-20 text-center px-8">
-                    <p className="text-4xl mb-3">🏟️</p>
-                    <p className="font-extrabold text-gray-700">No one here yet</p>
-                    <p className="text-sm text-gray-500 mt-1">Practice some questions to join the league!</p>
-                  </div>
-                ) : null}
-                {leagueData.members.map((m, idx) => (
-                  <MemberRow
-                    key={m.studentId}
-                    member={m}
-                    rank={m.rank}
-                    total={leagueData.totalMembers}
-                    promoteCount={leagueData.promoteCount}
-                    demoteCount={leagueData.demoteCount}
-                    isFree={isFree}
-                    onClick={() => router.push(`/profile/${m.studentId}`)}
-                    rowRef={m.isMe ? ((el) => { myRowRef.current = el; }) : undefined}
-                  />
-                ))}
-                {isFree && leagueData.myRank > 5 && (
-                  <FreeGate rank={leagueData.myRank} />
-                )}
-              </>
-            )}
-          </>
+          weekLoading ? (
+            <LeagueListLoading />
+          ) : !leagueData ? (
+            <EmptyState
+              title="Couldn't load league"
+              line="Check your connection and try again."
+              action={{ label: 'Retry', onClick: () => window.location.reload() }}
+            />
+          ) : (
+            <div className="space-y-2">
+              {leagueData.members.length === 0 ? (
+                <EmptyState
+                  title="No one here yet"
+                  line="Practise some questions to join the league!"
+                  action={{ label: 'Practise now', href: '/practice' }}
+                />
+              ) : null}
+              {leagueData.members.map((m) => (
+                <MemberRow
+                  key={m.studentId}
+                  member={m}
+                  rank={m.rank}
+                  total={leagueData.totalMembers}
+                  promoteCount={leagueData.promoteCount}
+                  demoteCount={leagueData.demoteCount}
+                  isFree={isFree}
+                  onOpen={openProfile}
+                  rowRef={m.isMe ? setMyRow : undefined}
+                />
+              ))}
+              {isFree && leagueData.myRank > 5 && (
+                <FreeGate rank={leagueData.myRank} />
+              )}
+            </div>
+          )
         )}
 
         {/* Last Week */}
         {tab === 'last' && (
           !lastWeekLoaded
-            ? <div className="py-20 flex items-center justify-center"><div className="w-8 h-8 rounded-full border-4 border-action border-t-transparent animate-spin" /></div>
+            ? <LoadingState rows={6} label="Getting last week ready" />
             : <LastWeekTab data={lastWeekData} />
         )}
 
@@ -691,7 +697,7 @@ export default function LeaderboardPage() {
         {tab === 'all' && (
           <AllTimeTab data={allTimeData} isFree={isFree} myRank={leagueData?.myRank ?? 99} />
         )}
-      </div>
+      </main>
 
       {/* ── Sticky my-rank bar ─────────────────────────────────────────── */}
       {tab === 'week' && (

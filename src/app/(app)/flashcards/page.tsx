@@ -7,31 +7,38 @@ import { useRouter } from 'next/navigation';
 import { StreakProgress } from '@/components/flashcard/StreakMilestone';
 import type { FlashcardDeck, FlashcardStats } from '@/types';
 import { FlashcardsBodySkeleton } from './FlashcardsSkeleton';
+import PageHeader from '@/components/ui/PageHeader';
+import Card from '@/components/ui/Card';
+import ListRow from '@/components/ui/ListRow';
+import Button from '@/components/ui/Button';
+import SectionTitle from '@/components/ui/SectionTitle';
+import EmptyState from '@/components/ui/EmptyState';
 
 // ── Mastery ring SVG ─────────────────────────────────────────────────────────
 
-function MasteryRing({ mastered, total, size = 36 }: { mastered: number; total: number; size?: number }) {
+function MasteryRing({ mastered, total, size = 40 }: { mastered: number; total: number; size?: number }) {
   const pct = total > 0 ? mastered / total : 0;
   const r = (size - 6) / 2;
   const circumference = 2 * Math.PI * r;
   const offset = circumference * (1 - pct);
-  const color = pct >= 0.7 ? '#12805c' : pct >= 0.3 ? '#f5a400' : '#5d6b8c';
+  const ringClass = pct >= 0.7 ? 'text-success' : pct >= 0.3 ? 'text-star' : 'text-ink-muted';
   return (
-    <svg width={size} height={size} className="flex-shrink-0">
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#d3deee" strokeWidth={4} />
+    <svg width={size} height={size} className="flex-shrink-0" role="img" aria-label={`${Math.round(pct * 100)}% mastered`}>
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="currentColor" strokeWidth={4} className="text-line" />
       <circle
         cx={size / 2} cy={size / 2} r={r}
-        fill="none" stroke={color} strokeWidth={4}
+        fill="none" stroke="currentColor" strokeWidth={4}
         strokeDasharray={circumference}
         strokeDashoffset={offset}
         strokeLinecap="round"
         transform={`rotate(-90 ${size / 2} ${size / 2})`}
-        className="transition-[stroke-dashoffset] duration-700"
+        className={`transition-[stroke-dashoffset] duration-700 ${ringClass}`}
       />
       <text
         x={size / 2} y={size / 2}
         textAnchor="middle" dominantBaseline="central"
-        fill="#1d2a4d" fontSize={size * 0.28} fontWeight="bold"
+        fill="currentColor" fontSize={size * 0.28} fontWeight="bold"
+        className="text-ink"
       >
         {Math.round(pct * 100)}%
       </text>
@@ -41,22 +48,20 @@ function MasteryRing({ mastered, total, size = 36 }: { mastered: number; total: 
 
 // ── Power bar (mini stacked box distribution) ────────────────────────────────
 
-const BOX_BAR_COLORS = ['#5d6b8c', '#5a4300', '#4f46e5', '#0e7490', '#3f37c9', '#12805c'];
+// One colour per power level (New … Master), from the role tokens.
+const BOX_FILL = ['bg-ink-muted', 'bg-hint-ink', 'bg-action', 'bg-strong', 'bg-action-dark', 'bg-success'];
 
 function PowerBar({ distribution, total }: { distribution: number[]; total: number }) {
   if (total === 0) return null;
   return (
-    <div className="ui-meter w-full flex h-3 mt-1.5">
+    <div className="ui-meter w-full flex h-3" aria-hidden="true">
       {distribution.map((count, i) => {
         if (count === 0) return null;
         return (
           <div
             key={i}
-            className="h-full transition-[width] duration-500"
-            style={{
-              width: `${(count / total) * 100}%`,
-              background: BOX_BAR_COLORS[i],
-            }}
+            className={`h-full transition-[width] duration-500 ${BOX_FILL[i] ?? 'bg-ink-muted'}`}
+            style={{ width: `${(count / total) * 100}%` }}
           />
         );
       })}
@@ -76,17 +81,16 @@ const DeckCard = React.memo(function DeckCard({
   const isSpecial = ['due', 'quick', 'mental_math'].includes(deck.id);
   const emoji = deck.id === 'due' ? '🔥' : deck.id === 'quick' ? '⚡' : deck.id === 'mental_math' ? '🧠' : '📁';
   return (
-    <div
-      className="w-full flex flex-col bg-card border-2 border-line rounded-card px-4 py-3.5 transition-colors"
-      style={{
-        borderLeft: `10px solid ${deck.topicColor}`,
-      }}
-    >
-      <button onClick={onClick} className="flex items-center gap-3 w-full active:scale-[0.98] transition-transform">
-        <span className="w-11 h-11 rounded-tile bg-soft text-xl text-center leading-[44px] flex-shrink-0" aria-hidden="true">{emoji}</span>
+    <Card pad="none" className="px-4 py-3">
+      <button
+        type="button"
+        onClick={onClick}
+        className="flex items-center gap-3 w-full min-h-[48px] rounded-tile active:scale-[0.98] transition-transform"
+      >
+        <span className="w-12 h-12 rounded-tile border-2 border-line bg-soft text-2xl flex items-center justify-center flex-shrink-0" aria-hidden="true">{emoji}</span>
         <div className="flex-1 text-left min-w-0">
           <p className="font-display text-title text-ink truncate">{deck.name}</p>
-          <p className="text-[13px] font-bold text-ink-muted">
+          <p className="text-label text-ink-muted">
             {deck.cardCount} card{deck.cardCount !== 1 ? 's' : ''}
             {deck.dueCount > 0 && !isSpecial && (
               <span className="ml-1 text-hint-ink">· {deck.dueCount} due</span>
@@ -97,32 +101,39 @@ const DeckCard = React.memo(function DeckCard({
           <MasteryRing mastered={deck.mastered} total={deck.total} />
         )}
         {isSpecial && deck.dueCount > 0 && (
-          <span className="bg-star text-ink border-2 border-ink text-xs font-extrabold px-2 py-0.5 rounded-full tabular-nums">
+          <span className="bg-star text-ink border-2 border-ink text-caption font-extrabold px-2 py-0.5 rounded-full tabular-nums">
             {deck.dueCount}
           </span>
         )}
       </button>
       {/* Power distribution bar + quiz button for topic decks */}
       {!isSpecial && (
-        <div className="flex items-center gap-2 mt-1.5">
+        <div className="flex items-center gap-3 mt-2">
           <div className="flex-1">
             {deck.boxDistribution && (
               <PowerBar distribution={deck.boxDistribution} total={deck.total} />
             )}
           </div>
           {onQuiz && deck.cardCount >= 4 && (
-            <button
-              onClick={(e) => { e.stopPropagation(); onQuiz(); }}
-              className="text-xs font-extrabold text-ink bg-card border-2 border-ink px-2.5 py-0.5 rounded-full hover:bg-soft transition-colors whitespace-nowrap min-h-0"
-            >
-              <span aria-hidden="true">⚡ </span>Quiz
-            </button>
+            <Button variant="secondary" onClick={onQuiz} className="shrink-0" aria-label={`Quiz on ${deck.name}`}>
+              <span aria-hidden="true">⚡</span>Quiz
+            </Button>
           )}
         </div>
       )}
-    </div>
+    </Card>
   );
 });
+
+// One number in the stats strip.
+function Stat({ value, label, tone = 'text-ink' }: { value: React.ReactNode; label: string; tone?: string }) {
+  return (
+    <div className="text-center flex-1">
+      <p className={`font-display text-title tabular-nums ${tone}`}>{value}</p>
+      <p className="text-caption text-ink-muted">{label}</p>
+    </div>
+  );
+}
 
 // ── Page ─────────────────────────────────────────────────────────────────────
 
@@ -176,67 +187,41 @@ export default function FlashcardsPage() {
 
   return (
     <div className="min-h-screen bg-paper pb-24">
-      {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-30 bg-ink px-4 py-3">
-        <div className="flex items-center justify-between max-w-md mx-auto">
-          <button onClick={() => window.history.length > 1 ? router.back() : router.push('/practice')} className="text-white text-sm font-bold">
-            ← Back
-          </button>
-          <h1 className="text-white text-title"><span aria-hidden="true">🃏 </span>Sparky&apos;s Cards</h1>
-          <div className="w-12" />
-        </div>
-      </div>
+      <PageHeader
+        title="Sparky's Cards"
+        onBack={() => (window.history.length > 1 ? router.back() : router.push('/practice'))}
+      />
 
-      <div className="max-w-md mx-auto px-4 pt-4 space-y-6">
+      <div className="max-w-lg mx-auto px-4 pt-4 space-y-6">
         {/* ── Stats bar ───────────────────────────────────────────────────── */}
         {stats && !loading && (
           <div className="space-y-3">
-            <div className="flex items-center justify-around bg-card border-2 border-ink rounded-card shadow-hard-lg px-4 py-3">
-              <div className="text-center">
-                <p className="text-lg font-bold text-ink tabular-nums">{stats.totalCards}</p>
-                <p className="text-xs font-bold text-ink-muted">Total</p>
-              </div>
-              <div className="w-0.5 h-8 bg-line" />
-              <div className="text-center">
-                <p className="text-lg font-bold text-ink tabular-nums">{stats.totalSeen}</p>
-                <p className="text-xs font-bold text-ink-muted">Seen</p>
-              </div>
-              <div className="w-0.5 h-8 bg-line" />
-              <div className="text-center">
-                <p className="text-lg font-bold text-success tabular-nums">{stats.totalMastered}</p>
-                <p className="text-xs font-bold text-ink-muted">Mastered</p>
-              </div>
-              <div className="w-0.5 h-8 bg-line" />
-              <div className="text-center">
-                <p className="text-lg font-bold text-ink tabular-nums">
-                  {stats.studyStreak > 0 ? `🔥${stats.studyStreak}` : '—'}
-                </p>
-                <p className="text-xs font-bold text-ink-muted">Streak</p>
-              </div>
-            </div>
+            <Card pop pad="none" className="flex items-center px-2 py-3 divide-x-2 divide-line">
+              <Stat value={stats.totalCards} label="Total" />
+              <Stat value={stats.totalSeen} label="Seen" />
+              <Stat value={stats.totalMastered} label="Mastered" tone="text-success" />
+              <Stat value={stats.studyStreak > 0 ? `🔥${stats.studyStreak}` : '—'} label="Streak" />
+            </Card>
 
             {/* Daily new card counter */}
-            <div className="flex items-center justify-between bg-card border-2 border-line rounded-control px-3 py-2">
-              <span className="text-[13px] font-bold text-ink-muted">
-                New cards today
-              </span>
-              <div className="flex items-center gap-1.5">
-                <div className="flex gap-0.5">
+            <Card pad="none" className="flex items-center justify-between gap-3 px-4 py-3">
+              <span className="text-label text-ink-muted">New cards today</span>
+              <div className="flex items-center gap-2">
+                <div className="flex gap-0.5" aria-hidden="true">
                   {Array.from({ length: stats.maxNewPerDay }).map((_, i) => (
                     <div
                       key={i}
-                      className="w-3 h-1.5 rounded-full transition-[background-color]"
-                      style={{
-                        background: i < stats.newCardsToday ? '#4f46e5' : '#d3deee',
-                      }}
+                      className={`w-3 h-1.5 rounded-full transition-[background-color] ${
+                        i < stats.newCardsToday ? 'bg-action' : 'bg-line'
+                      }`}
                     />
                   ))}
                 </div>
-                <span className="text-xs font-bold text-ink-muted tabular-nums">
+                <span className="text-caption text-ink-muted tabular-nums">
                   {stats.newCardsToday}/{stats.maxNewPerDay}
                 </span>
               </div>
-            </div>
+            </Card>
 
             {/* Streak progress toward next milestone */}
             {stats.studyStreak > 0 && stats.milestoneProgress && (
@@ -249,10 +234,10 @@ export default function FlashcardsPage() {
 
             {/* Streak multiplier badge */}
             {stats.streakMultiplier > 1 && (
-              <div className="flex items-center justify-center gap-1.5 bg-star border-2 border-ink rounded-control px-3 py-1.5">
-                <span className="text-xs" aria-hidden="true">🔥</span>
-                <span className="text-[13px] font-extrabold text-ink">
-                  {stats.streakMultiplier}x XP Multiplier Active
+              <div className="flex items-center justify-center gap-1.5 bg-star border-2 border-ink rounded-control px-3 py-2">
+                <span className="text-label" aria-hidden="true">🔥</span>
+                <span className="text-label font-extrabold text-ink">
+                  {stats.streakMultiplier}x XP multiplier active
                 </span>
               </div>
             )}
@@ -260,109 +245,63 @@ export default function FlashcardsPage() {
         )}
 
         {/* ── Loading skeleton ────────────────────────────────────────────── */}
-        {loading && <FlashcardsBodySkeleton />}
-
-        {/* ── Special decks ───────────────────────────────────────────────── */}
-        {!loading && specialDecks.length > 0 && (
-          <div className="space-y-2">
-            <h2 className="text-title text-ink px-1">
-              Quick Start
-            </h2>
-            {specialDecks.map((d) => (
-              <DeckCard key={d.id} deck={d} onClick={() => openDeck(d.id)} />
-            ))}
+        {loading && (
+          <div className="space-y-6" role="status" aria-live="polite">
+            <span className="sr-only">Getting your cards ready</span>
+            <FlashcardsBodySkeleton />
           </div>
         )}
 
+        {/* ── Special decks ───────────────────────────────────────────────── */}
+        {!loading && specialDecks.length > 0 && (
+          <section className="space-y-3">
+            <SectionTitle>Quick Start</SectionTitle>
+            {specialDecks.map((d) => (
+              <DeckCard key={d.id} deck={d} onClick={() => openDeck(d.id)} />
+            ))}
+          </section>
+        )}
+
         {/* ── Game Modes ───────────────────────────────────────────────────── */}
+        {/* Voice Recall is not ready yet, so it is not listed (it used to sit here greyed out). */}
         {!loading && decks.length > 0 && (
-          <div className="space-y-2">
-            <h2 className="text-title text-ink px-1">
-              Game Modes
-            </h2>
-
-            {/* Quiz Blitz */}
-            <button
+          <section className="space-y-3">
+            <SectionTitle>Game Modes</SectionTitle>
+            <ListRow
               onClick={() => openDeck('quick', 'quiz')}
-              className="w-full bg-card border-2 border-line rounded-card p-3.5 text-left transition-[transform] active:scale-[0.98]"
-            >
-              <div className="flex items-center gap-3">
-                <span className="w-11 h-11 rounded-tile bg-soft text-2xl text-center leading-[44px] flex-shrink-0 animate-quiz-icon" aria-hidden="true">⚡</span>
-                <div className="flex-1">
-                  <p className="font-display text-title text-ink">Quiz Blitz</p>
-                  <p className="text-[13px] font-bold text-ink-muted">MCQ · Combos · 12s per card</p>
-                </div>
-                <span className="ui-chip" style={{ minHeight: 'auto' }}>GO</span>
-              </div>
-            </button>
-
-            {/* Speed Round */}
-            <button
+              emoji="⚡"
+              title="Quiz Blitz"
+              sub="MCQ · Combos · 12s per card"
+              status={{ label: 'Go', tone: 'action' }}
+            />
+            <ListRow
               onClick={() => openDeck('quick', 'speed')}
-              className="w-full bg-card border-2 border-line rounded-card p-3.5 text-left transition-[transform] active:scale-[0.98]"
-            >
-              <div className="flex items-center gap-3">
-                <span className="w-11 h-11 rounded-tile bg-soft text-2xl text-center leading-[44px] flex-shrink-0" aria-hidden="true">🔥</span>
-                <div className="flex-1">
-                  <p className="font-display text-title text-ink">Speed Round</p>
-                  <p className="text-[13px] font-bold text-ink-muted">60 seconds · Answer as many as you can!</p>
-                </div>
-                <span className="ui-chip" style={{ minHeight: 'auto' }}>60s</span>
-              </div>
-            </button>
-
-            {/* Tap Match */}
-            <button
+              emoji="🔥"
+              title="Speed Round"
+              sub="60 seconds · Answer as many as you can!"
+              status={{ label: '60s' }}
+            />
+            <ListRow
               onClick={() => openDeck('quick', 'match')}
-              className="w-full bg-card border-2 border-line rounded-card p-3.5 text-left transition-[transform] active:scale-[0.98]"
-            >
-              <div className="flex items-center gap-3">
-                <span className="w-11 h-11 rounded-tile bg-soft text-2xl text-center leading-[44px] flex-shrink-0" aria-hidden="true">🧩</span>
-                <div className="flex-1">
-                  <p className="font-display text-title text-ink">Tap Match</p>
-                  <p className="text-[13px] font-bold text-ink-muted">Match fronts to backs · Memory game</p>
-                </div>
-                <span className="ui-chip" style={{ minHeight: 'auto' }}>NEW</span>
-              </div>
-            </button>
-
-            {/* Pre-Exam Warm-Up */}
-            <button
+              emoji="🧩"
+              title="Tap Match"
+              sub="Match fronts to backs · Memory game"
+              status={{ label: 'New', tone: 'strong' }}
+            />
+            <ListRow
               onClick={() => openDeck('warmup', 'warmup')}
-              className="w-full bg-card border-2 border-line rounded-card p-3.5 text-left transition-[transform] active:scale-[0.98]"
-            >
-              <div className="flex items-center gap-3">
-                <span className="w-11 h-11 rounded-tile bg-soft text-2xl text-center leading-[44px] flex-shrink-0" aria-hidden="true">🧘</span>
-                <div className="flex-1">
-                  <p className="font-display text-title text-ink">Pre-Exam Warm-Up</p>
-                  <p className="text-[13px] font-bold text-ink-muted">Breathe · Formulas · Confidence boost</p>
-                </div>
-                <span className="ui-chip" style={{ minHeight: 'auto' }}>ZEN</span>
-              </div>
-            </button>
-
-            {/* Voice Recall */}
-            <div
-              className="w-full bg-card border-2 border-line rounded-card p-3.5 text-left opacity-60 cursor-not-allowed"
-            >
-              <div className="flex items-center gap-3">
-                <span className="w-11 h-11 rounded-tile bg-soft text-2xl text-center leading-[44px] flex-shrink-0" aria-hidden="true">🎙️</span>
-                <div className="flex-1">
-                  <p className="font-display text-title text-ink">Voice Recall</p>
-                  <p className="text-[13px] font-bold text-ink-muted">Say it out loud · Active recall</p>
-                </div>
-                <span className="ui-chip" style={{ minHeight: 'auto' }}>COMING SOON</span>
-              </div>
-            </div>
-          </div>
+              emoji="🧘"
+              title="Pre-Exam Warm-Up"
+              sub="Breathe · Formulas · Confidence boost"
+              status={{ label: 'Zen' }}
+            />
+          </section>
         )}
 
         {/* ── Topic decks ─────────────────────────────────────────────────── */}
         {!loading && topicDecks.length > 0 && (
-          <div className="space-y-2">
-            <h2 className="text-title text-ink px-1">
-              By Topic
-            </h2>
+          <section className="space-y-3">
+            <SectionTitle>By Topic</SectionTitle>
             {topicDecks.map((d) => (
               <DeckCard
                 key={d.id}
@@ -371,28 +310,25 @@ export default function FlashcardsPage() {
                 onQuiz={() => openDeck(d.id, 'quiz')}
               />
             ))}
-          </div>
+          </section>
         )}
 
-        {/* ── Error state ─────────────────────────────────────────────────── */}
+        {/* ── Could not load ──────────────────────────────────────────────── */}
         {!loading && fetchError && (
-          <div className="text-center pt-16 space-y-4">
-            <p className="text-4xl" aria-hidden="true">😵</p>
-            <p className="text-ink-muted text-label">Could not load flashcards. Check your connection.</p>
-            <button onClick={() => window.location.reload()} className="bg-action text-white font-extrabold px-6 py-2.5 rounded-control border-2 border-ink shadow-hard-sm text-sm active:scale-95 transition-transform">
-              Retry
-            </button>
-          </div>
+          <EmptyState
+            title="Could not load flashcards."
+            line="Check your connection."
+            action={{ label: 'Retry', onClick: () => window.location.reload() }}
+          />
         )}
 
         {/* ── Empty state ─────────────────────────────────────────────────── */}
         {!loading && !fetchError && decks.length === 0 && (
-          <div className="text-center pt-16 space-y-4">
-            <p className="text-4xl" aria-hidden="true">🃏</p>
-            <p className="text-ink-muted text-label">
-              No flashcards available for your grade yet.
-            </p>
-          </div>
+          <EmptyState
+            title="No flashcards yet"
+            line="No flashcards available for your grade yet."
+            action={{ label: 'Go to Practise', href: '/practice' }}
+          />
         )}
       </div>
     </div>

@@ -67,7 +67,7 @@ export default function AddToHomeScreen() {
     <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-lg">
       <div className="bg-ink rounded-card border-2 border-white px-4 py-2 flex items-center gap-3">
         <span className="text-2xl" aria-hidden="true">🧮</span>
-        <p className="flex-1 text-white text-xs font-bold">
+        <p className="flex-1 text-white text-caption font-bold">
           {isIOS
             ? <>Tap Share, then Add to Home Screen <span aria-hidden="true">📱</span></>
             : <>Install MathSpark for quick access! <span aria-hidden="true">📱</span></>}
@@ -76,7 +76,7 @@ export default function AddToHomeScreen() {
           <button
             type="button"
             onClick={install}
-            className="min-h-[48px] bg-action text-white border-2 border-white text-xs font-extrabold rounded-full px-4"
+            className="min-h-[48px] bg-action text-white border-2 border-white text-label font-extrabold rounded-full px-4"
           >
             Install
           </button>
@@ -84,7 +84,7 @@ export default function AddToHomeScreen() {
         <button
           type="button"
           onClick={dismiss}
-          className="min-h-[48px] min-w-[48px] flex items-center justify-center text-white/70 text-lg leading-none"
+          className="min-h-[48px] min-w-[48px] flex items-center justify-center text-white/70 text-title leading-none"
           aria-label="Dismiss"
         >
           <span aria-hidden="true">×</span>

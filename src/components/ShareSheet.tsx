@@ -4,6 +4,8 @@ import { useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
 import { ShareCard } from './ShareCard';
 import type { ShareCardData } from './ShareCard';
+import IconButton from '@/components/ui/IconButton';
+import ListRow from '@/components/ui/ListRow';
 
 // ── WhatsApp message templates ────────────────────────────────────────────────
 
@@ -11,7 +13,7 @@ function buildWhatsAppMessage(card: ShareCardData): string {
   if (card.type === 'lesson') {
     const { studentName, topicName, correct, total, xp } = card.data;
     return (
-      `🌟 ${studentName} just completed a math lesson on MathSpark!\n` +
+      `🌟 ${studentName} just completed a maths lesson on MathSpark!\n` +
       `📐 Topic: ${topicName}\n` +
       `🎯 Score: ${correct}/${total} correct\n` +
       `⭐ Earned ${xp} XP\n` +
@@ -33,13 +35,13 @@ function buildWhatsAppMessage(card: ShareCardData): string {
     return (
       `🏅 ${studentName} just earned the ${badgeName} badge on MathSpark!\n` +
       `${badgeDesc}\n` +
-      `So proud of their math journey! 🌟`
+      `So proud of their maths journey! 🌟`
     );
   }
   if (card.type === 'streak') {
     const { studentName, streakDays } = card.data;
     return (
-      `🔥 ${studentName} has practiced math for ${streakDays} days in a row on MathSpark!\n` +
+      `🔥 ${studentName} has practised maths for ${streakDays} days in a row on MathSpark!\n` +
       `That's incredible dedication! Keep cheering them on 💪`
     );
   }
@@ -59,6 +61,10 @@ interface ShareSheetProps {
   card:            ShareCardData;
   studentId:       string;
   parentEmail?:    string;
+  /**
+   * No longer used: the parent's WhatsApp number is not collected (owner
+   * decision). Still accepted so older callers compile; remove it there, then here.
+   */
   parentWhatsApp?: string;
   onClose:         () => void;
 }
@@ -66,7 +72,7 @@ interface ShareSheetProps {
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export default function ShareSheet({
-  card, studentId, parentEmail, parentWhatsApp, onClose,
+  card, parentEmail, onClose,
 }: ShareSheetProps) {
   const [sharing, setSharing] = useState<'whatsapp' | 'email' | 'gallery' | null>(null);
   const [toast,   setToast]   = useState<string | null>(null);
@@ -118,15 +124,11 @@ export default function ShareSheet({
         }
       }
 
-      // Fallback: save image + open WhatsApp URL with text
+      // Fallback: save the image and open WhatsApp's ordinary share link with
+      // the message; the grown-up chooses who to send it to there.
       if (blob) saveBlob(blob, 'mathspark-achievement.png');
-      const cleanNumber = (parentWhatsApp ?? '').replace(/\D/g, '');
-      if (cleanNumber) {
-        window.open(`https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`, '_blank');
-        showToast('Image saved! Open WhatsApp and attach it 📎');
-      } else {
-        showToast('Image saved! Open WhatsApp and share it 📱');
-      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
+      showToast('Image saved! Choose a contact in WhatsApp and attach it 📎');
       track('share_completed', { cardType: card.type, method: 'whatsapp_fallback' });
 
     } catch (err) {
@@ -188,34 +190,29 @@ export default function ShareSheet({
   return (
     <div className="fixed inset-0 z-[90] flex flex-col justify-end">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/70" onClick={onClose} />
+      <div className="absolute inset-0 bg-ink/70" onClick={onClose} aria-hidden="true" />
 
       {/* Toast */}
       {toast && (
-        <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] bg-ink text-white border-2 border-white px-5 py-3 rounded-full text-sm font-bold animate-pop-in pointer-events-none max-w-xs text-center">
+        <div role="status" className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] bg-ink text-white border-2 border-white px-5 py-3 rounded-full text-label font-bold animate-pop-in pointer-events-none max-w-xs text-center">
           {toast}
         </div>
       )}
 
       {/* Sheet */}
-      <div className="relative bg-white rounded-t-card border-t-2 border-x-2 border-ink max-w-lg mx-auto w-full animate-slide-up">
+      <div role="dialog" aria-modal="true" aria-label="Share with parents" className="relative bg-card rounded-t-card border-t-2 border-x-2 border-ink max-w-lg mx-auto w-full animate-slide-up">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 pt-5 pb-3">
-          <div>
-            <p className="font-extrabold text-ink text-base">Share with Parents 📤</p>
-            <p className="text-xs text-ink-muted font-medium">Choose how to share this achievement</p>
+        <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
+          <div className="min-w-0">
+            <h2 className="font-display text-title text-ink">Share with Parents <span aria-hidden="true">📤</span></h2>
+            <p className="text-caption text-ink-muted">Choose how to share this achievement</p>
           </div>
-          <button
-            onClick={onClose}
-            className="w-11 h-11 rounded-tile bg-white border-2 border-line flex items-center justify-center text-ink font-bold text-lg"
-          >
-            ✕
-          </button>
+          <IconButton label="Close" onClick={onClose}>✕</IconButton>
         </div>
 
         {/* Card preview (scaled to fit) */}
-        <div className="mx-5 mb-4 overflow-hidden rounded-card bg-soft border-2 border-line"
+        <div className="mx-4 mb-4 overflow-hidden rounded-card bg-soft border-2 border-line"
           style={{ height: 200, position: 'relative' }}>
           <div style={{
             position: 'absolute', top: 0, left: '50%',
@@ -233,14 +230,12 @@ export default function ShareSheet({
         </div>
 
         {/* Share options */}
-        <div className="px-5 pb-8 space-y-3">
+        <div className="px-4 pb-8 space-y-3">
           <ShareOption
             emoji="📱"
             title="Send via WhatsApp"
-            subtitle={parentWhatsApp
-              ? `To ${parentWhatsApp}`
-              : 'Shares image + message to parent'}
-            color="#25D366"
+            subtitle="Choose a contact · image + message"
+            tileClass="bg-success-soft"
             loading={sharing === 'whatsapp'}
             onClick={handleWhatsApp}
           />
@@ -250,7 +245,7 @@ export default function ShareSheet({
             subtitle={parentEmail
               ? `To ${parentEmail}`
               : 'Add parent email in Profile first'}
-            color="#4f46e5"
+            tileClass="bg-soft"
             loading={sharing === 'email'}
             onClick={handleEmail}
           />
@@ -258,7 +253,7 @@ export default function ShareSheet({
             emoji="📸"
             title="Save to Gallery"
             subtitle="Download as image · share anywhere"
-            color="#f5a400"
+            tileClass="bg-hint"
             loading={sharing === 'gallery'}
             onClick={handleGallery}
           />
@@ -268,33 +263,22 @@ export default function ShareSheet({
   );
 }
 
-// ── ShareOption button ────────────────────────────────────────────────────────
+// ── ShareOption row ───────────────────────────────────────────────────────────
 
 function ShareOption({
-  emoji, title, subtitle, color, loading, onClick,
+  emoji, title, subtitle, tileClass, loading, onClick,
 }: {
   emoji: string; title: string; subtitle: string;
-  color: string; loading: boolean; onClick: () => void;
+  tileClass: string; loading: boolean; onClick: () => void;
 }) {
   return (
-    <button
+    <ListRow
+      emoji={loading ? '⏳' : emoji}
+      tileClass={tileClass}
+      title={title}
+      sub={loading ? 'One moment…' : subtitle}
       onClick={onClick}
       disabled={loading}
-      className="w-full flex items-center gap-4 px-4 py-3.5 rounded-control bg-white border-2 border-line hover:border-ink active:bg-soft transition-colors disabled:opacity-60"
-    >
-      <div
-        className="w-12 h-12 rounded-tile flex items-center justify-center text-2xl flex-shrink-0"
-        style={{ backgroundColor: `${color}20`, border: `2px solid ${color}40` }}
-      >
-        {loading
-          ? <span className="animate-spin-refresh text-base font-bold">↻</span>
-          : emoji}
-      </div>
-      <div className="text-left flex-1">
-        <p className="font-extrabold text-ink text-sm">{title}</p>
-        <p className="text-xs text-ink-muted font-medium">{subtitle}</p>
-      </div>
-      <span className="text-ink-muted text-xl">›</span>
-    </button>
+    />
   );
 }
