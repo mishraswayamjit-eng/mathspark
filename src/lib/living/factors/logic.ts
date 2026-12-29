@@ -3,9 +3,10 @@
  * its chapters, how it turns a lesson into a Living lesson, its truth rules and a few
  * questions for the developer gallery. Pure: no React, no database.
  *
- * Two kinds of scene share the board: factor trees and a Venn for HCF and LCM, and the
- * digit-test scene for divisibility rules, hidden digits worked out and factor pairs
- * (digitTypes.ts). Trees are tried first.
+ * Three kinds of scene share the board: factor trees and a Venn for the HCF and LCM of two
+ * numbers; the digit-test scene for divisibility rules, hidden digits worked out and factor
+ * pairs (digitTypes.ts); and prime rows for the HCF and LCM of three or four numbers, or of
+ * two the Venn cannot hold (rowsTypes.ts). Trees are tried first, prime rows last.
  */
 
 import type { TeachBeat } from '@/lib/teach/types';
@@ -14,16 +15,20 @@ import type { BoardLogic } from '../registry';
 import { factorProblems } from './checks';
 import { digitProblems } from './digitChecks';
 import { digitsFromLesson } from './digitFromLesson';
-import { isDigitScene, type FactorBoardScene } from './digitTypes';
+import { isDigitScene, isRowsScene, type FactorBoardScene } from './digitTypes';
 import { FACTOR_NODES, factorsFromLesson } from './fromLesson';
+import { rowsProblems } from './rowsChecks';
+import { rowsFromLesson } from './rowsFromLesson';
 
-/** The Living lesson for this question: factor trees if they fit, else a digit test. */
+/** The Living lesson for this question: factor trees if they fit, else a digit test, else prime rows. */
 export function factorBoardFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<FactorBoardScene> | null {
-  return factorsFromLesson(questionId, beats, correctOptionText) ?? digitsFromLesson(questionId, beats, correctOptionText);
+  return factorsFromLesson(questionId, beats, correctOptionText)
+    ?? digitsFromLesson(questionId, beats, correctOptionText)
+    ?? rowsFromLesson(questionId, beats, correctOptionText);
 }
 
 export function factorBoardProblems(scene: FactorBoardScene): string[] {
-  return isDigitScene(scene) ? digitProblems(scene) : factorProblems(scene);
+  return isDigitScene(scene) ? digitProblems(scene) : isRowsScene(scene) ? rowsProblems(scene) : factorProblems(scene);
 }
 
 export const factorLogic: BoardLogic<FactorBoardScene> = {

@@ -21,6 +21,8 @@ import { factorLayout } from '@/lib/living/factors/layout';
 import { digitLayout } from '@/lib/living/factors/digitLayout';
 import type { FactorScene } from '@/lib/living/factors/types';
 import type { DigitScene } from '@/lib/living/factors/digitTypes';
+import { rowsLayout } from '@/lib/living/factors/rowsLayout';
+import type { RowsScene } from '@/lib/living/factors/rowsTypes';
 
 const FIXTURE = path.join(process.cwd(), 'src', 'lib', '__tests__', 'fixtures', 'livingFactorsServed.json');
 
@@ -48,8 +50,9 @@ function servedByFactors(): Record<string, string> {
       if (!lesson) continue;
       const living = livingLessonFor(row.node ?? topic.id, row.id, lesson.beats, keyedText(row));
       if (!living || living.scene.board !== 'factors') continue;
-      const scene = living.scene as unknown as FactorScene | DigitScene;
-      const layout = scene.goal === 'digits' ? digitLayout(scene as DigitScene) : factorLayout(scene as FactorScene);
+      const scene = living.scene as unknown as FactorScene | DigitScene | RowsScene;
+      // Prime rows came after the fixture: none of them is in it.
+      const layout = scene.goal === 'digits' ? digitLayout(scene as DigitScene) : scene.goal === 'rows' ? rowsLayout(scene as RowsScene) : factorLayout(scene as FactorScene);
       out[row.id] = createHash('sha256').update(JSON.stringify({ living, layout })).digest('hex').slice(0, 24);
     }
   }

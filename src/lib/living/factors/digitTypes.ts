@@ -34,6 +34,7 @@
 import type { BaseFrame, SceneBase } from '../scene';
 import type { StepAsk } from '../types';
 import type { FactorScene, RowToken } from './types';
+import type { RowsScene } from './rowsTypes';
 
 /** A number on the board as digit tiles. */
 export interface DigitNum {
@@ -186,10 +187,15 @@ export interface DigitScene extends SceneBase {
 }
 
 /** Any scene the factor tree board draws. */
-export type FactorBoardScene = FactorScene | DigitScene;
+export type FactorBoardScene = FactorScene | DigitScene | RowsScene;
 
 export function isDigitScene(scene: FactorBoardScene): scene is DigitScene {
   return scene.goal === 'digits';
+}
+
+/** The prime-rows scene: three or four numbers, or two too big for the Venn (rowsTypes.ts). */
+export function isRowsScene(scene: FactorBoardScene): scene is RowsScene {
+  return scene.goal === 'rows';
 }
 
 /** The hidden digit in a pattern. */
