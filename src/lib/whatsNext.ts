@@ -1,13 +1,15 @@
 // Pure "What's Next" suggestion engine for concept journey post-completion flow.
 
+import type { IconName } from '@/components/ui/icons/paths';
+
 // ── Types ────────────────────────────────────────────────────────────────────
 
 export interface WhatsNextSuggestion {
   label: string;
   sublabel: string;
-  icon: string;
+  /** A drawn icon from the app's set (src/components/ui/icons/paths.ts). */
+  icon: IconName;
   url: string;
-  color: string; // Tailwind bg class
 }
 
 export interface ConceptContext {
@@ -60,11 +62,10 @@ export function computeWhatsNext(ctx: ConceptContext): WhatsNextSuggestion[] {
     if (!hasPracticed && links?.practice) {
       suggestions.push({
         type: 'practice',
-        label: 'Practice Questions',
+        label: 'Practice questions',
         sublabel: 'Test what you just learned',
-        icon: '📝',
+        icon: 'practise',
         url: links.practice.url,
-        color: 'bg-white',
         priority: 10,
       });
     }
@@ -72,11 +73,10 @@ export function computeWhatsNext(ctx: ConceptContext): WhatsNextSuggestion[] {
     if (hasPracticed && acc < 70 && links?.example) {
       suggestions.push({
         type: 'examples',
-        label: 'Watch Examples',
+        label: 'Watch examples',
         sublabel: 'See step-by-step solutions',
-        icon: '👁️',
+        icon: 'play',
         url: links.example.url,
-        color: 'bg-white',
         priority: 9,
       });
     }
@@ -84,11 +84,10 @@ export function computeWhatsNext(ctx: ConceptContext): WhatsNextSuggestion[] {
     if (hasPracticed && !isMastered && links?.practice) {
       suggestions.push({
         type: 'practice',
-        label: 'Practice Questions',
+        label: 'Practice questions',
         sublabel: `${acc}% accuracy — keep going!`,
-        icon: '📝',
+        icon: 'practise',
         url: links.practice.url,
-        color: 'bg-white',
         priority: 7,
       });
     }
@@ -99,9 +98,8 @@ export function computeWhatsNext(ctx: ConceptContext): WhatsNextSuggestion[] {
         type: 'next_concept',
         label: `Next: ${next.name}`,
         sublabel: 'You unlocked this!',
-        icon: '🚀',
+        icon: 'rocket',
         url: `/learn/concept-map?open=${next.id}`,
-        color: 'bg-white',
         priority: 10,
       });
     }
@@ -112,11 +110,10 @@ export function computeWhatsNext(ctx: ConceptContext): WhatsNextSuggestion[] {
     if (acc < 60 && links?.flashcard) {
       suggestions.push({
         type: 'flashcards',
-        label: 'Review Flashcards',
+        label: 'Review flashcards',
         sublabel: 'Strengthen the basics',
-        icon: '🃏',
+        icon: 'cards',
         url: links.flashcard.url,
-        color: 'bg-white',
         priority: 10,
       });
     }
@@ -124,11 +121,10 @@ export function computeWhatsNext(ctx: ConceptContext): WhatsNextSuggestion[] {
     if (acc < 70 && acc >= 60 && links?.example) {
       suggestions.push({
         type: 'examples',
-        label: 'Watch Examples',
+        label: 'Watch examples',
         sublabel: 'See how experts solve these',
-        icon: '👁️',
+        icon: 'play',
         url: links.example.url,
-        color: 'bg-white',
         priority: 9,
       });
     }
@@ -137,11 +133,10 @@ export function computeWhatsNext(ctx: ConceptContext): WhatsNextSuggestion[] {
       const needed = Math.max(0, 85 - acc);
       suggestions.push({
         type: 'practice',
-        label: 'Keep Practicing',
+        label: 'Keep practising',
         sublabel: `${needed}% more for mastery!`,
-        icon: '💪',
+        icon: 'target',
         url: links.practice.url,
-        color: 'bg-white',
         priority: 8,
       });
     }
@@ -149,11 +144,10 @@ export function computeWhatsNext(ctx: ConceptContext): WhatsNextSuggestion[] {
     if (acc >= 85 && links?.practice) {
       suggestions.push({
         type: 'practice_hard',
-        label: 'Hard Challenge',
+        label: 'Hard challenge',
         sublabel: "You're ready for tough ones!",
-        icon: '🔥',
+        icon: 'streak',
         url: links.practice.url + (links.practice.url.includes('?') ? '&difficulty=hard' : '?difficulty=hard'),
-        color: 'bg-white',
         priority: 9,
       });
     }
@@ -164,9 +158,8 @@ export function computeWhatsNext(ctx: ConceptContext): WhatsNextSuggestion[] {
         type: 'next_concept',
         label: `Next: ${next.name}`,
         sublabel: "Explore what's next",
-        icon: '🚀',
+        icon: 'rocket',
         url: `/learn/concept-map?open=${next.id}`,
-        color: 'bg-white',
         priority: 10,
       });
     }
@@ -177,22 +170,20 @@ export function computeWhatsNext(ctx: ConceptContext): WhatsNextSuggestion[] {
     if (links?.practice) {
       suggestions.push({
         type: 'practice',
-        label: 'Practice Questions',
+        label: 'Practice questions',
         sublabel: 'Put it into action',
-        icon: '📝',
+        icon: 'practise',
         url: links.practice.url,
-        color: 'bg-white',
         priority: 10,
       });
     }
     if (links?.flashcard) {
       suggestions.push({
         type: 'flashcards',
-        label: 'Study Flashcards',
-        sublabel: 'Memorize key concepts',
-        icon: '🃏',
+        label: 'Study flashcards',
+        sublabel: 'Memorise key concepts',
+        icon: 'cards',
         url: links.flashcard.url,
-        color: 'bg-white',
         priority: 7,
       });
     }
@@ -201,11 +192,10 @@ export function computeWhatsNext(ctx: ConceptContext): WhatsNextSuggestion[] {
   // ── Always-present fallback ────────────────────────────────────────────────
   suggestions.push({
     type: 'concept_map',
-    label: 'Back to Concept Map',
+    label: 'Back to the concept map',
     sublabel: 'Explore more concepts',
-    icon: '🗺️',
+    icon: 'learn',
     url: `/learn/concept-map?open=${conceptId}`,
-    color: 'bg-slate-600',
     priority: 1,
   });
 

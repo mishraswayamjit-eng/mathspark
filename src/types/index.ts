@@ -1,3 +1,5 @@
+import type { StreakMilestone } from '@/lib/flashcardXP';
+
 export type Difficulty = 'Easy' | 'Medium' | 'Hard';
 export type MasteryLevel = 'NotStarted' | 'Practicing' | 'Mastered';
 export type AnswerKey = 'A' | 'B' | 'C' | 'D';
@@ -408,12 +410,6 @@ export interface FlashcardStats {
     current: number;          // current streak days
     target: number;           // next milestone target days
     progress: number;         // 0–1 toward next milestone
-    nextMilestone: {
-      days: number;
-      emoji: string;
-      title: string;
-      description: string;
-      xpBonus: number;
-    } | null;
+    nextMilestone: StreakMilestone | null;
   } | null;
 }
