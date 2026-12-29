@@ -35,8 +35,9 @@ import * as R from '@/lib/living/build/rational';
 import { cursorsOf } from '@/lib/living/scene';
 import { withUnit } from '@/lib/living/bar/arith';
 import {
-  BAR_H, BOARD_W, BRACE_H, LEDGER_ROW, NAME_W, barBoardAt, barLayout, braceLabelX, breakMarkX, drawnUnits, gapLabel,
-  labelWidth, ledgerLines, type BarBoardState, type BarGeom, type BraceGeom,
+  BAR_H, BOARD_W, BRACE_H, LEDGER_ROW, NAME_W, barBoardAt, barLayout, braceLabelX, braceLabelXIn, breakMarkX, breakMarkXIn,
+  drawnUnits, fitsPartIn, gapLabel, gapLabelIn, labelWidth, labelWidthIn, ledgerLines, tagSpots, typeOf,
+  type BarBoardState, type BarGeom, type BarLayout, type BarType, type BraceGeom,
 } from '@/lib/living/bar/board';
 import type { BarAsk, BarScene } from '@/lib/living/bar/types';
 
@@ -54,7 +55,12 @@ const NOTE_STYLE: Partial<CSSStyleDeclaration> = {
   border: '1.5px solid color-mix(in srgb, var(--color-action) 35%, transparent)',
 };
 
-function tapeFor(scene: BarScene, barId: string, state: BarBoardState, geom: BarGeom | undefined): TapeBar {
+/** Large type (the newer scenes): every number at least 20px on a phone. Absent: the first board's type. */
+function largeOf(scene: BarScene): BarType | undefined {
+  return scene.large || scene.scales ? typeOf(scene) : undefined;
+}
+
+function tapeFor(scene: BarScene, barId: string, state: BarBoardState, geom: BarGeom | undefined, t?: BarType): TapeBar {
   const bar = scene.bars.find((b) => b.id === barId);
   return {
     id: barId,
@@ -64,8 +70,8 @@ function tapeFor(scene: BarScene, barId: string, state: BarBoardState, geom: Bar
       units: drawnUnits(p),
       tone: (state.tones.get(p.id) ?? 'plain') as TapeTone,
       label: p.gap !== undefined
-        ? (state.cut.has(barId) ? gapLabel(p, geom?.parts.find((g) => g.id === p.id)?.w ?? 0) : undefined)
-        : state.partText.get(p.id),
+        ? (state.cut.has(barId) ? (t ? gapLabelIn(p, geom?.parts.find((g) => g.id === p.id)?.w ?? 0, t) : gapLabel(p, geom?.parts.find((g) => g.id === p.id)?.w ?? 0)) : undefined)
+        : state.partText.get(p.id) ?? (t && p.name !== undefined && state.cut.has(barId) && fitsPartIn(p.name, geom?.parts.find((g) => g.id === p.id)?.w ?? 0, t) ? p.name : undefined),
     })),
   };
 }
@@ -75,7 +81,7 @@ function tapeFor(scene: BarScene, barId: string, state: BarBoardState, geom: Bar
  * bar, the usual sign that a length is not to scale. Drawn once the bar is cut (when the part
  * becomes a part), beside the part's final label.
  */
-function BreakMarks({ scene, barId, geom, cut }: { scene: BarScene; barId: string; geom: BarGeom | undefined; cut: boolean }) {
+function BreakMarks({ scene, barId, geom, cut, t }: { scene: BarScene; barId: string; geom: BarGeom | undefined; cut: boolean; t?: BarType }) {
   const bar = scene.bars.find((b) => b.id === barId);
   if (!bar || !geom || !cut) return null;
   const end = barBoardAt(scene, { line: scene.lines.length - 1, frame: Number.MAX_SAFE_INTEGER });
@@ -84,8 +90,8 @@ function BreakMarks({ scene, barId, geom, cut }: { scene: BarScene; barId: strin
       {bar.parts.map((p) => {
         const g = geom.parts.find((x) => x.id === p.id);
         if (!p.drawn || !g?.short) return null;
-        const label = p.gap !== undefined ? gapLabel(p, g.w) : end.partText.get(p.id);
-        const bx = breakMarkX(g.w, label);
+        const label = p.gap !== undefined ? (t ? gapLabelIn(p, g.w, t) : gapLabel(p, g.w)) : end.partText.get(p.id);
+        const bx = t ? breakMarkXIn(g.w, label, t) : breakMarkX(g.w, label);
         if (bx === null) return null;
         return (
           <svg
@@ -115,20 +121,23 @@ function BreakMarks({ scene, barId, geom, cut }: { scene: BarScene; barId: strin
  * label is kept inside (the phone board's, or the stage picture's). `stroke`: the line's width.
  * `fresh`: written by this move (the stage marks it with the mint highlighter).
  */
-function Brace({ g, text, ringed, boardW = BOARD_W, stroke = 2, fresh = false }: {
-  g: BraceGeom; text: string | undefined; ringed: boolean; boardW?: number; stroke?: number; fresh?: boolean;
+function Brace({ g, text, ringed, boardW = BOARD_W, stroke = 2, fresh = false, t }: {
+  g: BraceGeom; text: string | undefined; ringed: boolean; boardW?: number; stroke?: number; fresh?: boolean; t?: BarType;
 }) {
   const over = g.place === 'above';
   const label = text ?? '?';
-  const lx = (boardW === BOARD_W ? braceLabelX(g, label) : Math.max(0, Math.min(boardW - labelWidth(label), g.x + g.w / 2 - labelWidth(label) / 2))) - g.x;
-  const lw = labelWidth(label);
+  const lx = (t ? braceLabelXIn(g, label, t, boardW) : boardW === BOARD_W ? braceLabelX(g, label) : Math.max(0, Math.min(boardW - labelWidth(label), g.x + g.w / 2 - labelWidth(label) / 2))) - g.x;
+  const lw = t ? labelWidthIn(label, t) : labelWidth(label);
+  // Large type: a taller brace row and a 20px label.
+  const ly = over ? 2 : t ? 14 : 15;
+  const lh = t ? t.label + 2 : 13;
   const w = Math.max(g.w, 4);
   const path = `M1 1 Q1 6 ${w / 4} 6 L${w / 2 - 4} 6 Q${w / 2} 6 ${w / 2} 11 Q${w / 2} 6 ${w / 2 + 4} 6 L${(3 * w) / 4} 6 Q${w - 1} 6 ${w - 1} 1`;
   return (
     <div
       data-brace={g.id}
       className="absolute"
-      style={{ left: g.x, top: g.y, width: w, height: BRACE_H, visibility: text === undefined ? 'hidden' : 'visible' }}
+      style={{ left: g.x, top: g.y, width: w, height: t ? t.braceH : BRACE_H, visibility: text === undefined ? 'hidden' : 'visible' }}
     >
       <svg
         width={w}
@@ -136,14 +145,14 @@ function Brace({ g, text, ringed, boardW = BOARD_W, stroke = 2, fresh = false }:
         viewBox={`0 0 ${w} 12`}
         aria-hidden="true"
         className="absolute left-0"
-        style={{ top: over ? BRACE_H - 13 : 1, transform: over ? 'scaleY(-1)' : undefined }}
+        style={{ top: over ? (t ? t.braceH : BRACE_H) - 13 : 1, transform: over ? 'scaleY(-1)' : undefined }}
       >
         <path d={path} fill="none" stroke="var(--color-ink)" strokeWidth={stroke} strokeLinecap="round" />
       </svg>
       <div
         data-brace-label={g.id}
         className="absolute text-center text-[13px] font-extrabold leading-none whitespace-nowrap"
-        style={{ left: lx, width: lw, top: over ? 2 : 15, color: label === '?' ? 'var(--color-ink-muted)' : 'var(--color-ink)' }}
+        style={{ left: lx, width: lw, top: ly, color: label === '?' ? 'var(--color-ink-muted)' : 'var(--color-ink)', ...(t ? { fontSize: t.label } : {}) }}
       >
         {fresh ? <span className="hlw mint">{label}</span> : label}
       </div>
@@ -152,13 +161,13 @@ function Brace({ g, text, ringed, boardW = BOARD_W, stroke = 2, fresh = false }:
           data-ring={g.id}
           aria-hidden="true"
           className="absolute overflow-visible"
-          style={{ left: lx - 7, top: (over ? 2 : 15) - 5, width: lw + 14, height: 23 }}
+          style={{ left: lx - 7, top: ly - 5, width: lw + 14, height: lh + 10 }}
         >
           <rect
             x={1.5}
             y={1.5}
             width={lw + 11}
-            height={20}
+            height={lh + 7}
             rx={10}
             fill="none"
             stroke="var(--color-success)"
@@ -182,6 +191,7 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
   const [scale, setScale] = useState(1);
 
   const layout = useMemo(() => barLayout(scene), [scene]);
+  const T = useMemo(() => largeOf(scene), [scene]);
   const ledger = useMemo(() => ledgerLines(scene), [scene]);
   const state = useMemo(() => barBoardAt(scene, cursor), [scene, cursor]);
   const all = useMemo(() => cursorsOf(scene), [scene]);
@@ -247,6 +257,8 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
         return el;
       }
       Object.assign(el.style, NOTE_STYLE);
+      // Large type: the note at 20px, on its own row under the card when the two do not fit side by side.
+      if (T) Object.assign(el.style, { fontSize: T.strip + 'px', top: (layout.noteY ?? 0) + 7 + 'px' } as Partial<CSSStyleDeclaration>);
       overlay.appendChild(el);
       return el;
     };
@@ -269,6 +281,7 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
       if (ref === 'card') return q<HTMLElement>('[data-card]');
       if (ref.startsWith('part:')) return q<HTMLElement>(`[data-part="${ref.slice(5)}"]`);
       if (ref.startsWith('brace:')) return q<HTMLElement>(`[data-brace-label="${ref.slice(6)}"]`);
+      if (ref.startsWith('chip:')) return q<HTMLElement>(`[data-chip="${ref.slice(5)}"]`);
       return null;
     };
     const ghost = (el: HTMLElement, text?: string): HTMLElement => {
@@ -278,7 +291,7 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
       Object.assign(g.style, {
         position: 'absolute', left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px',
         display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'nowrap',
-        fontSize: st ? Math.round(13 * st.k) + 'px' : '13px', fontWeight: '800', color: 'var(--color-action-dark)',
+        fontSize: st ? Math.round((T ? T.label : 13) * st.k) + 'px' : (T ? T.label : 13) + 'px', fontWeight: '800', color: 'var(--color-action-dark)',
       } as Partial<CSSStyleDeclaration>);
       overlay.appendChild(g);
       return g;
@@ -325,6 +338,12 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
       const el = refEl(w.at);
       if (el && !(w.at.startsWith('brace:') && before.braceText.get(w.at.slice(6)) === w.text)) targets.push(el);
     }
+    // A chip written by this move, and earn tags shown by it, arrive like a value.
+    if (f.chip && before.chipText.get(f.chip.id) !== f.chip.text) {
+      const el = q<HTMLElement>(`[data-chip="${f.chip.id}"]`);
+      if (el) targets.push(el);
+    }
+    for (const id of f.tags ?? []) qa(`[data-tags="${id}"]`).forEach((el) => targets.push(el));
     const cardEl = q<HTMLElement>('[data-card]');
     const cardChanged = !!f.card && before.card !== f.card.text;
     targets.forEach((el) => gsap.set(el, { opacity: 0 }));
@@ -405,7 +424,7 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
       className={st ? 'relative w-full overflow-hidden bg-paper font-sans text-ink' : 'relative w-full overflow-hidden'}
       style={{ height: st ? st.height : layout.height * scale }}
       role={st ? 'img' : undefined}
-      aria-label={st ? scene.title : undefined}
+      aria-label={st ? stepLabel(scene, state, T) : undefined}
     >
       {st ? <StageBoard st={st} scene={scene} state={state} ledger={ledger} lop={lop} refs={{ overlayRef, noteSlotRef }} /> : (
       <div
@@ -413,12 +432,12 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
         className="relative mx-auto font-sans text-ink"
         style={{ width: BOARD_W, height: layout.height, transform: `scale(${scale})`, transformOrigin: 'top left' }}
         role="img"
-        aria-label={scene.title}
+        aria-label={stepLabel(scene, state, T)}
       >
         <div
           data-card=""
           className="absolute right-[6px] top-[6px] rounded-[10px] border-2 border-ink bg-card px-[10px] py-[3px] text-[15px] font-extrabold leading-[1.25] whitespace-nowrap"
-          style={{ visibility: state.card ? 'visible' : 'hidden' }}
+          style={T ? { visibility: state.card ? 'visible' : 'hidden', fontSize: T.strip } : { visibility: state.card ? 'visible' : 'hidden' }}
         >
           {state.card ?? ''}
         </div>
@@ -432,15 +451,22 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
               className="absolute left-0"
               style={{ top: g?.y ?? 0, visibility: state.shown.has(bar.id) ? 'visible' : 'hidden' }}
             >
-              <Tape bar={tapeFor(scene, bar.id, state, g)} pxPerUnit={layout.pxPerUnit} nameWidth={NAME_W} />
-              <BreakMarks scene={scene} barId={bar.id} geom={g} cut={state.cut.has(bar.id)} />
+              <Tape
+                bar={tapeFor(scene, bar.id, state, g, T)}
+                pxPerUnit={T ? (g?.pxPerUnit ?? layout.pxPerUnit) : layout.pxPerUnit}
+                nameWidth={NAME_W}
+                labelPx={T?.label}
+              />
+              <BreakMarks scene={scene} barId={bar.id} geom={g} cut={state.cut.has(bar.id)} t={T} />
             </div>
           );
         })}
 
         {layout.braces.map((g) => (
-          <Brace key={g.id} g={g} text={state.braceText.get(g.id)} ringed={state.rings.has(g.id)} />
+          <Brace key={g.id} g={g} text={state.braceText.get(g.id)} ringed={state.rings.has(g.id)} t={T} />
         ))}
+
+        {T && <GroupedExtras scene={scene} layout={layout} state={state} t={T} boardW={BOARD_W} top={0} />}
 
         {ledger.map((line, i) => {
           const shown = i < state.ledger.length;
@@ -452,8 +478,9 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
               className="absolute flex items-center gap-1 text-[13px] font-bold leading-none whitespace-nowrap"
               style={{
                 left: (i % layout.ledgerCols) * colW + 6,
-                top: layout.ledgerY + Math.floor(i / layout.ledgerCols) * LEDGER_ROW,
-                height: LEDGER_ROW - 4,
+                top: layout.ledgerY + Math.floor(i / layout.ledgerCols) * (T ? T.ledgerRow : LEDGER_ROW),
+                height: (T ? T.ledgerRow : LEDGER_ROW) - 4,
+                ...(T ? { fontSize: T.ledger } : {}),
                 visibility: shown ? 'visible' : 'hidden',
                 opacity: shown ? (latest || state.tick === i ? 1 : 0.6) : 0,
                 color: state.tick === i ? 'var(--color-success)' : 'var(--color-ink)',
@@ -472,6 +499,87 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
       </div>
       )}
     </div>
+  );
+}
+
+/**
+ * What the board shows at this step, in words, for a screen reader: the newer scenes add the
+ * step's own sentence and its sum to the title. The first scenes keep their title.
+ */
+function stepLabel(scene: BarScene, state: BarBoardState, t: BarType | undefined): string {
+  if (!t) return scene.title;
+  const f = state.frame;
+  return [scene.title, f?.say, f?.ledger].filter((x): x is string => !!x).join('. ');
+}
+
+/**
+ * The newer scenes' extras (large type, scale groups): the rule between scale groups, the earn
+ * tags over the hundreds ("+₹4"), and the chips ("80 hundreds", "5 years") with their ring.
+ * Positions come from the layout the truth rules check; `top` shifts them on the stage picture.
+ */
+function GroupedExtras({ scene, layout, state, t, boardW, top }: {
+  scene: BarScene; layout: BarLayout; state: BarBoardState; t: BarType; boardW: number; top: number;
+}) {
+  return (
+    <>
+      {(layout.rules ?? []).map((y, i) => (
+        <div
+          key={'rule' + i}
+          aria-hidden="true"
+          className="absolute border-t-2 border-dashed border-line"
+          style={{ left: 6, width: boardW - 12, top: y - top }}
+        />
+      ))}
+      {scene.bars.map((bar) => {
+        const g = layout.bars.find((x) => x.id === bar.id);
+        if (!bar.tags || g?.tagsY === undefined || !state.tagged.has(bar.id)) return null;
+        return tagSpots(scene, layout, bar.id, boardW).map((sp) => (
+          <div
+            key={bar.id + sp.part}
+            data-tags={bar.id}
+            className="absolute text-center font-extrabold leading-none whitespace-nowrap"
+            style={{ left: sp.x, width: sp.w, top: (g.tagsY as number) - top + 2, fontSize: t.label, color: 'var(--color-action-dark)' }}
+          >
+            {bar.tags?.text}
+          </div>
+        ));
+      })}
+      {(layout.chips ?? []).map((c) => {
+        const text = state.chipText.get(c.id);
+        const ringed = state.rings.has('chip:' + c.id);
+        return (
+          <div
+            key={c.id}
+            className="absolute"
+            style={{ left: c.x, top: c.y - top + 4, width: c.w, height: t.chipH - 8, visibility: text === undefined ? 'hidden' : 'visible' }}
+          >
+            <div
+              data-chip={c.id}
+              className="flex h-full items-center justify-center rounded-full border-2 border-ink bg-soft font-extrabold leading-none whitespace-nowrap"
+              style={{ fontSize: t.label }}
+            >
+              {text ?? ''}
+            </div>
+            {ringed && (
+              <svg data-ring={'chip:' + c.id} aria-hidden="true" className="absolute overflow-visible" style={{ left: -5, top: -5, width: c.w + 10, height: t.chipH + 2 }}>
+                <rect
+                  x={1.5}
+                  y={1.5}
+                  width={c.w + 7}
+                  height={t.chipH - 1}
+                  rx={(t.chipH - 1) / 2}
+                  fill="none"
+                  stroke="var(--color-success)"
+                  strokeWidth={3}
+                  pathLength={1}
+                  style={{ strokeDasharray: 1 }}
+                />
+              </svg>
+            )}
+          </div>
+        );
+      })}
+    </>
   );
 }
 
@@ -512,6 +620,7 @@ interface StageBoardProps {
  * phone board, so the moves above drive both.
  */
 function StageBoard({ st, scene, state, ledger, lop, refs }: StageBoardProps) {
+  const T = largeOf(scene);
   const f = state.frame;
   // What this move wrote: marked with the mint highlighter.
   const freshBraces = new Set((f?.write ?? []).filter((w) => w.at.startsWith('brace:')).map((w) => w.at.slice(6)));
@@ -536,8 +645,14 @@ function StageBoard({ st, scene, state, ledger, lop, refs }: StageBoardProps) {
                 className="absolute left-0"
                 style={{ top: (g?.y ?? 0) - st.top, visibility: state.shown.has(bar.id) ? 'visible' : 'hidden' }}
               >
-                <Tape bar={tapeFor(scene, bar.id, state, g)} pxPerUnit={st.px} nameWidth={NAME_W} line={line} />
-                <BreakMarks scene={scene} barId={bar.id} geom={g} cut={state.cut.has(bar.id)} />
+                <Tape
+                  bar={tapeFor(scene, bar.id, state, g, T)}
+                  pxPerUnit={T ? (g?.pxPerUnit ?? st.px) : st.px}
+                  nameWidth={NAME_W}
+                  line={line}
+                  labelPx={T?.label}
+                />
+                <BreakMarks scene={scene} barId={bar.id} geom={g} cut={state.cut.has(bar.id)} t={T} />
               </div>
             );
           })}
@@ -550,8 +665,10 @@ function StageBoard({ st, scene, state, ledger, lop, refs }: StageBoardProps) {
               boardW={st.picW}
               stroke={line}
               fresh={freshBraces.has(g.id)}
+              t={T}
             />
           ))}
+          {T && st.layout && <GroupedExtras scene={scene} layout={st.layout} state={state} t={T} boardW={st.picW} top={st.top} />}
           {lop && <LopLabel key={lop.key} lop={lop} boardW={st.picW} top={st.top} />}
         </div>
       </div>

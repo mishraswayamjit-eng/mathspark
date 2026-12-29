@@ -51,10 +51,15 @@ export interface TapeProps {
    * the lesson stage) passes a thinner one, so the outline stays a pen line when enlarged.
    */
   line?: number;
+  /**
+   * The part labels' size in px (default 13). The bar board's newer scenes write every number
+   * a child reads at least 20px on a phone.
+   */
+  labelPx?: number;
   className?: string;
 }
 
-export default function Tape({ bar, pxPerUnit, nameWidth = 0, line, className }: TapeProps) {
+export default function Tape({ bar, pxPerUnit, nameWidth = 0, line, labelPx, className }: TapeProps) {
   const boxes = partBoxes(bar, pxPerUnit);
   const total = boxes.length > 0 ? boxes[boxes.length - 1].x + boxes[boxes.length - 1].w : 0;
   const edge = line ?? 2;
@@ -92,7 +97,7 @@ export default function Tape({ bar, pxPerUnit, nameWidth = 0, line, className }:
                 </span>
               ) : (
                 p.label !== undefined && box.w >= 18 && (
-                  <span className="text-[13px] font-extrabold leading-none whitespace-nowrap">{p.label}</span>
+                  <span className="text-[13px] font-extrabold leading-none whitespace-nowrap" style={labelPx !== undefined ? { fontSize: labelPx } : undefined}>{p.label}</span>
                 )
               )}
             </div>

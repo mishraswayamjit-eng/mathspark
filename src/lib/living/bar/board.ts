@@ -489,7 +489,7 @@ export function noteBesideCard(scene: BarScene, t: BarType): boolean {
  * Where a bar's earn tags sit: one over each drawn part (not the gap of a run drawn short),
  * centred; when they would touch, one only, over the first part. Empty for a bar without tags.
  */
-export function tagSpots(scene: BarScene, layout: BarLayout, barId: string): Array<{ part: string; x: number; w: number }> {
+export function tagSpots(scene: BarScene, layout: BarLayout, barId: string, boardW = BOARD_W): Array<{ part: string; x: number; w: number }> {
   const bar = scene.bars.find((b) => b.id === barId);
   const g = layout.bars.find((b) => b.id === barId);
   if (!bar?.tags || !g) return [];
@@ -501,5 +501,5 @@ export function tagSpots(scene: BarScene, layout: BarLayout, barId: string): Arr
   });
   const touch = spots.some((a, i) => i > 0 && spots[i - 1].x + spots[i - 1].w + 2 > a.x);
   const out = touch ? spots.slice(0, 1) : spots;
-  return out.map((s) => ({ ...s, x: Math.max(0, Math.min(BOARD_W - s.w, s.x)) }));
+  return out.map((s) => ({ ...s, x: Math.max(0, Math.min(boardW - s.w, s.x)) }));
 }
