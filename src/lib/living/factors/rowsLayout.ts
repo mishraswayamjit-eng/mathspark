@@ -28,12 +28,14 @@ const COL_GAP = 8;
 const SLOT_MAX = 38;
 /** Height of a written row, and the extra room over a check that holds a working note. */
 const LINE_H = 40;
-const NOTE_ROOM = 16;
+const NOTE_ROOM = 22;
 const ROW_GAP = 26;
 const LINE_MAX = ROWS_W - 8;
 /** The written rows' type size (board units) and the tree board's measure of its width. */
 export const ROW_FONT = 22;
 export const LABEL_FONT = 22;
+/** The column headers' type size ("2s" over the 2s column). */
+export const HEAD_FONT = 20;
 /** The most board height the view promises to show at once. */
 export const ROWS_FIT_MAX = 300;
 
@@ -51,11 +53,12 @@ export interface RowsLayout {
   rowY: number[];
   /** Each tile's centre. */
   tiles: Record<string, Pt>;
-  /** Tile diameter and the size of its digits. */
+  /** Tile diameter and the size of its digits: one digit (2, 3, 5, 7), two digits (11, 13). */
   tile: number;
+  tileFont1: number;
   tileFont: number;
-  /** Each column: its header's centre, and its left and right edges. */
-  columns: Array<{ prime: number; header: Pt; left: number; right: number }>;
+  /** Each column: its header ("2s", or just "2" when the column is too narrow) and its edges. */
+  columns: Array<{ prime: number; header: Pt; label: string; left: number; right: number }>;
   /** Top and bottom of the tile rows. */
   rowsTop: number;
   rowsBottom: number;
@@ -64,6 +67,8 @@ export interface RowsLayout {
   rowX: Record<number, number>;
   /** How much height the board should show at once (up to ROWS_FIT_MAX). */
   fit: number;
+  /** The tallest check view: a number's tile row down to its check (the note is built from those tiles). */
+  checkView: number;
 }
 
 export function rowsLayout(scene: RowsScene): RowsLayout {
@@ -71,8 +76,9 @@ export function rowsLayout(scene: RowsScene): RowsLayout {
   const slots = scene.columns.reduce((t, c) => t + c.slots, 0);
   const gaps = Math.max(0, scene.columns.length - 1) * COL_GAP;
   const slot = Math.min(SLOT_MAX, (ROWS_W - 4 - TILES_X - gaps) / Math.max(1, slots));
-  const tile = Math.floor(slot - 4);
-  const tileFont = Math.min(20, Math.floor(tile * 0.62));
+  const tile = Math.floor(slot - 3);
+  const tileFont1 = Math.min(22, Math.floor(tile * 0.88));
+  const tileFont = Math.min(20, Math.floor(tile * 0.8));
   const used = slots * slot + gaps;
   // The tiles sit centred in the room right of the labels.
   const x0 = TILES_X + Math.max(0, (ROWS_W - 4 - TILES_X - used) / 2);
@@ -90,7 +96,9 @@ export function rowsLayout(scene: RowsScene): RowsLayout {
   const columns = scene.columns.map((c) => {
     const left = slotX(c.first) - slot / 2;
     const right = slotX(c.first + c.slots - 1) + slot / 2;
-    return { prime: c.prime, header: { x: (left + right) / 2, y: HEAD / 2 + 2 }, left, right };
+    const room = right - left + COL_GAP - 2;
+    const label = room >= headWidth(`${c.prime}s`) ? `${c.prime}s` : String(c.prime);
+    return { prime: c.prime, header: { x: (left + right) / 2, y: HEAD / 2 + 2 }, label, left, right };
   });
 
   const rows: Record<number, number> = {};
@@ -122,7 +130,11 @@ export function rowsLayout(scene: RowsScene): RowsLayout {
   const result = scene.lines.findIndex((x) => x.kind === 'result');
   const answerView = (rows[result] ?? rowsBottom) + LINE_H / 2 + 4;
   const fit = Math.min(ROWS_FIT_MAX, answerView);
-  return { width: ROWS_W, height: y + 16, labels, rowY, tiles, tile, tileFont, columns, rowsTop, rowsBottom, rows, rowX, fit };
+  let checkView = 0;
+  scene.lines.forEach((x, l) => {
+    if (x.kind === 'check' && x.of !== undefined && rows[l] !== undefined) checkView = Math.max(checkView, rows[l] + LINE_H / 2 + 2 - (rowY[x.of] - ROW_H / 2 - 2));
+  });
+  return { width: ROWS_W, height: y + 16, labels, rowY, tiles, tile, tileFont1, tileFont, columns, rowsTop, rowsBottom, rows, rowX, fit, checkView };
 }
 
 /**
@@ -137,6 +149,11 @@ export function rowsRowWidth(line: RowsLine): number {
   const gaps = Math.max(0, tokens.length - 1) * em * 0.28;
   const extra = line.kind === 'result' ? 36 : line.kind === 'check' ? 30 : 0;
   return Math.ceil(text + gaps + extra);
+}
+
+/** How wide a column header is at HEAD_FONT (digits and the s at about 0.6em). */
+export function headWidth(text: string): number {
+  return Math.ceil(text.length * 0.6 * HEAD_FONT);
 }
 
 /** A check's tick hangs off its right end: the text sits a little left, so the two are centred. */

@@ -6,7 +6,7 @@ import type { LivingBoardProps } from '../boardViews';
 import { topicFamilyClasses } from '@/data/topicColors';
 import { boxRoomOf, onStage } from './stage';
 import { rowsBoardAt, type RowsBoardState } from '@/lib/living/factors/rowsState';
-import { ROWS_W, ROW_FONT, LABEL_FONT, rowsLayout, type RowsLayout } from '@/lib/living/factors/rowsLayout';
+import { ROWS_W, ROW_FONT, LABEL_FONT, HEAD_FONT, ROW_H, rowsLayout, type RowsLayout } from '@/lib/living/factors/rowsLayout';
 import { lineSource } from '@/lib/living/factors/types';
 import { tileSource, type RowsScene } from '@/lib/living/factors/rowsTypes';
 
@@ -39,6 +39,8 @@ export const NOTE_HOLD_MS = 1400;
 /** Each number's colour, by its row. */
 const INK = ['var(--color-action)', 'var(--color-strong)', 'var(--color-topic-shape-deep)', 'var(--color-topic-parts-deep)'];
 const STAGE_MAX_SCALE = 2.4;
+/** The smallest scale at which the stage shows the whole board at once (its rows then read at 20px). */
+const WHOLE_FROM = 0.9;
 const COMPARING = topicFamilyClasses('comparing');
 
 interface Box { x: number; y: number; w: number; h: number }
@@ -74,8 +76,11 @@ export default function RowsBoard({ scene, cursor, cursorKey, animate, reducedMo
       boxWRef.current = room.boardW;
       setStage(big);
       setStageW(w);
+      // On the stage the whole board is shown at once when it fits at nearly full size or more
+      // (the camera then never moves); else the rows and the answer, and the camera follows.
+      const whole = h > 0 ? h / lay.height : 0;
       setScale(big
-        ? Math.max(0.6, Math.min(STAGE_MAX_SCALE, (w - 16) / ROWS_W, h > 0 ? h / lay.fit : Infinity))
+        ? Math.max(0.6, Math.min(STAGE_MAX_SCALE, (w - 16) / ROWS_W, whole >= WHOLE_FROM ? whole : h > 0 ? h / Math.max(lay.fit, lay.checkView) : Infinity))
         : Math.min(1.3, Math.max(0.6, Math.min((w - 8) / ROWS_W, h > 0 ? h / lay.fit : Infinity))));
     };
     fitRef.current = fit;
@@ -83,7 +88,7 @@ export default function RowsBoard({ scene, cursor, cursorKey, animate, reducedMo
     const ro = new ResizeObserver(fit);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [lay.fit, size]);
+  }, [lay.fit, lay.height, lay.checkView, size]);
   useLayoutEffect(() => { fitRef.current?.(); });
 
   // ── Moves ─────────────────────────────────────────────────────────────────
@@ -112,7 +117,7 @@ export default function RowsBoard({ scene, cursor, cursorKey, animate, reducedMo
 
     // The camera: the tile rows and the move, centred when they fit, else the newest row in view.
     const stageH = el.clientHeight / scale;
-    const target = Math.round(Math.max(Math.min(0, stageH - lay.height - 4), Math.min(0, cameraY(scene, lay, cursor, stageH))));
+    const target = Math.round(Math.min(0, cameraY(scene, lay, cursor, stageH)));
     const from = Number(cam.dataset.camY ?? target);
     cam.dataset.camY = String(target);
     gsap.set(cam, { y: from });
@@ -126,7 +131,7 @@ export default function RowsBoard({ scene, cursor, cursorKey, animate, reducedMo
       n.textContent = text;
       n.setAttribute('aria-hidden', 'true');
       Object.assign(n.style, {
-        position: 'absolute', whiteSpace: 'nowrap', fontSize: '16px', fontWeight: '700', lineHeight: '1.2',
+        position: 'absolute', whiteSpace: 'nowrap', fontSize: '20px', fontWeight: '700', lineHeight: '1.2',
         padding: '1px 7px', borderRadius: '8px', color: 'var(--color-ink)',
         background: 'color-mix(in srgb, var(--color-action) 8%, var(--color-card))',
         border: '1.5px solid color-mix(in srgb, var(--color-action) 35%, transparent)',
@@ -334,9 +339,9 @@ export default function RowsBoard({ scene, cursor, cursorKey, animate, reducedMo
               />
               <div
                 className="absolute -translate-x-1/2 -translate-y-1/2 font-bold tabular-nums text-ink-muted"
-                style={{ left: c.header.x, top: c.header.y, fontSize: 15, visibility: state.snapped.size > 0 ? 'visible' : 'hidden' }}
+                style={{ left: c.header.x, top: c.header.y, fontSize: HEAD_FONT, lineHeight: 1, visibility: state.snapped.size > 0 ? 'visible' : 'hidden' }}
               >
-                {c.prime}s
+                {c.label}
               </div>
             </div>
           ))}
@@ -381,7 +386,7 @@ export default function RowsBoard({ scene, cursor, cursorKey, animate, reducedMo
                 data-k={'t:' + t.id}
                 className="absolute flex items-center justify-center rounded-full font-extrabold tabular-nums"
                 style={{
-                  left: p.x - half, top: p.y - half, width: lay.tile, height: lay.tile, fontSize: lay.tileFont,
+                  left: p.x - half, top: p.y - half, width: lay.tile, height: lay.tile, fontSize: t.value < 10 ? lay.tileFont1 : lay.tileFont,
                   visibility: state.snapped.has(t.id) ? 'visible' : 'hidden',
                   color: INK[t.of], background: 'var(--color-card)',
                   border: `2.5px solid ${on ? 'var(--color-ink)' : INK[t.of]}`,
@@ -468,12 +473,43 @@ function cameraY(scene: RowsScene, lay: RowsLayout, cursor: { line: number; fram
     if (line.kind === 'check' && line.of !== undefined) views.push({ top: lay.rowY[line.of] - ROW_HALF, bottom: row + 22 });
     views.push({ top: row - 22 - 24, bottom: row + 22 });
   }
-  for (const v of views) {
+  let top = NaN;
+  let bottom = 0;
+  views.some((v, k) => {
     const h = v.bottom - v.top;
-    if (h <= stageH) return -(v.top - (stageH - h) / 2);
+    if (h > stageH) return false;
+    // The whole top part is centred; a part further down starts at the top edge, on a row's
+    // own edge, so nothing above it is cut in half.
+    top = k === 0 ? v.top - (stageH - h) / 2 : v.top;
+    bottom = v.bottom;
+    return true;
+  });
+  if (Number.isNaN(top)) { bottom = views[views.length - 1].bottom; top = bottom - stageH; }
+  // Never past the end of the board (a little room under it is fine).
+  const maxTop = Math.max(0, lay.height + 4 + ROW_H - stageH);
+  return -snapTop(lay, Math.min(top, maxTop), bottom, stageH, maxTop);
+}
+
+/**
+ * Never cut a tile row or a written row in half at the top of the view: when the view's
+ * top edge falls inside one, move the view down past it (the row leaves the view whole)
+ * if the move's own row (and a note over it) stays in view, else up to show it whole if
+ * the move's own row still fits at the bottom.
+ */
+function snapTop(lay: RowsLayout, top: number, bottom: number, stageH: number, maxTop: number): number {
+  if (top <= 0) return top;
+  const spans: Array<[number, number]> = [[0, lay.rowsTop]];
+  for (let i = 0; i < lay.rowY.length; i++) spans.push([lay.rowsTop + i * ROW_H, lay.rowsTop + (i + 1) * ROW_H]);
+  for (const y of Object.values(lay.rows)) spans.push([y - 20, y + 20]);
+  let t = top;
+  for (let k = 0; k < 3; k++) {
+    const cut = spans.find(([a, b]) => t > a + 0.5 && t < b - 0.5);
+    if (!cut) break;
+    if (cut[1] <= bottom - 68 && cut[1] <= maxTop) t = cut[1];
+    else if (cut[0] + stageH >= bottom) t = cut[0];
+    else break;
   }
-  const last = views[views.length - 1];
-  return stageH - last.bottom;
+  return t;
 }
 
 const ROW_HALF = 24;

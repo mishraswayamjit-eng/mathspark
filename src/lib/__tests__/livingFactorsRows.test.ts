@@ -16,7 +16,7 @@ import { livingLessonFor } from '@/lib/living/registry';
 import { buildRowsScene, whyNotRows, type RowsSceneInput } from '@/lib/living/factors/rowsBuild';
 import { rowsProblems } from '@/lib/living/factors/rowsChecks';
 import { rowsFromLesson } from '@/lib/living/factors/rowsFromLesson';
-import { rowsLayout, rowsRowWidth, LABEL_FONT, ROWS_FIT_MAX, ROWS_W } from '@/lib/living/factors/rowsLayout';
+import { headWidth, rowsLayout, rowsRowWidth, LABEL_FONT, ROWS_FIT_MAX, ROWS_W } from '@/lib/living/factors/rowsLayout';
 import type { RowsScene } from '@/lib/living/factors/rowsTypes';
 import { factorLogic } from '@/lib/living/factors/logic';
 
@@ -361,6 +361,13 @@ describe('prime rows: layout', () => {
         for (let k = 1; k < xs.length; k++) expect(xs[k] - xs[k - 1], where).toBeGreaterThanOrEqual(L.tile);
       }
       for (const c of L.columns) expect(c.right, where).toBeLessThanOrEqual(ROWS_W);
+      // Column headers never meet, and the tile digits stay large.
+      for (let k = 1; k < L.columns.length; k++) {
+        const a = L.columns[k - 1];
+        const b = L.columns[k];
+        expect(b.header.x - headWidth(b.label) / 2, where).toBeGreaterThan(a.header.x + headWidth(a.label) / 2);
+      }
+      expect(L.tileFont1, where).toBeGreaterThanOrEqual(19);
       // Written rows inside the board, and two rows on one line never meet.
       const byY = new Map<number, number[]>();
       for (const [l, y] of Object.entries(L.rows)) byY.set(y, [...(byY.get(y) ?? []), Number(l)]);
