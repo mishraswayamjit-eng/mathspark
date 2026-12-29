@@ -2,23 +2,86 @@
 :root {
   /* Colors */
   --color-ink: #1d2a4d;
+  --color-ink-rgb: 29 42 77;
   --color-ink-muted: #5d6b8c;
+  --color-ink-muted-rgb: 93 107 140;
   --color-canvas: #f2f7fc;
+  --color-canvas-rgb: 242 247 252;
   --color-canvas-grid: #dce8f4;
+  --color-canvas-grid-rgb: 220 232 244;
   --color-card: #ffffff;
+  --color-card-rgb: 255 255 255;
   --color-soft: #eef3fb;
+  --color-soft-rgb: 238 243 251;
   --color-line: #d3deee;
+  --color-line-rgb: 211 222 238;
   --color-action: #4f46e5;
+  --color-action-rgb: 79 70 229;
   --color-action-dark: #3f37c9;
+  --color-action-dark-rgb: 63 55 201;
   --color-success: #12805c;
+  --color-success-rgb: 18 128 92;
   --color-success-soft: #dff6ea;
+  --color-success-soft-rgb: 223 246 234;
   --color-retry: #c62f3d;
+  --color-retry-rgb: 198 47 61;
   --color-retry-soft: #fde8ea;
+  --color-retry-soft-rgb: 253 232 234;
   --color-hint: #fff1b8;
+  --color-hint-rgb: 255 241 184;
   --color-hint-ink: #5a4300;
+  --color-hint-ink-rgb: 90 67 0;
   --color-star: #f5a400;
+  --color-star-rgb: 245 164 0;
   --color-strong: #0e7490;
+  --color-strong-rgb: 14 116 144;
   --color-strong-soft: #dff3f8;
+  --color-strong-soft-rgb: 223 243 248;
+
+  /* Notebook look: default values (also set under [data-look] below) */
+  /* Topic families: mid (fill only), deep (text), wash (background) */
+  --color-topic-parts: #ff8a3d;
+  --color-topic-parts-rgb: 255 138 61;
+  --color-topic-parts-deep: #9a3f06;
+  --color-topic-parts-deep-rgb: 154 63 6;
+  --color-topic-parts-wash: #ffe9d8;
+  --color-topic-parts-wash-rgb: 255 233 216;
+  --color-topic-algebra: #9b6bf2;
+  --color-topic-algebra-rgb: 155 107 242;
+  --color-topic-algebra-deep: #5b2bbf;
+  --color-topic-algebra-deep-rgb: 91 43 191;
+  --color-topic-algebra-wash: #eee6ff;
+  --color-topic-algebra-wash-rgb: 238 230 255;
+  --color-topic-number: #19b3a6;
+  --color-topic-number-rgb: 25 179 166;
+  --color-topic-number-deep: #0a6b63;
+  --color-topic-number-deep-rgb: 10 107 99;
+  --color-topic-number-wash: #d8f5f1;
+  --color-topic-number-wash-rgb: 216 245 241;
+  --color-topic-comparing: #f0628f;
+  --color-topic-comparing-rgb: 240 98 143;
+  --color-topic-comparing-deep: #a3264f;
+  --color-topic-comparing-deep-rgb: 163 38 79;
+  --color-topic-comparing-wash: #fde4ec;
+  --color-topic-comparing-wash-rgb: 253 228 236;
+  --color-topic-shape: #3d9be9;
+  --color-topic-shape-rgb: 61 155 233;
+  --color-topic-shape-deep: #1a5a9c;
+  --color-topic-shape-deep-rgb: 26 90 156;
+  --color-topic-shape-wash: #dcedfc;
+  --color-topic-shape-wash-rgb: 220 237 252;
+
+  /* Accents */
+  --color-hl: #ffe36e;
+  --color-hl-rgb: 255 227 110;
+  --color-hl-mint: #b5efd2;
+  --color-hl-mint-rgb: 181 239 210;
+  --color-sparky: #ffc83d;
+  --color-sparky-rgb: 255 200 61;
+  --color-margin: #f2a9b4;
+  --color-margin-rgb: 242 169 180;
+  --color-action-soft: #e8e7ff;
+  --color-action-soft-rgb: 232 231 255;
 
   /* Typography — Scale */
   --text-caption: 13px;
@@ -42,6 +105,15 @@
   --text-display: 28px;
   --leading-display: 1.15;
   --weight-display: 600;
+  --text-stage: 30px;
+  --leading-stage: 1.35;
+  --weight-stage: 700;
+  --text-board: 44px;
+  --leading-board: 1.2;
+  --weight-board: 600;
+  --text-board-lg: 60px;
+  --leading-board-lg: 1.15;
+  --weight-board-lg: 600;
 
   /* Spacing */
   --spacing-unit: 4px;
@@ -75,4 +147,51 @@
   --surface-card: #ffffff;
   --surface-soft: #eef3fb;
   --surface-ink: #1d2a4d;
+}
+
+/* Notebook look. The app shell sets data-look="notebook" on the app root. */
+[data-look="notebook"] {
+  /* Topic families: mid (fill only), deep (text), wash (background) */
+  --color-topic-parts: #ff8a3d;
+  --color-topic-parts-rgb: 255 138 61;
+  --color-topic-parts-deep: #9a3f06;
+  --color-topic-parts-deep-rgb: 154 63 6;
+  --color-topic-parts-wash: #ffe9d8;
+  --color-topic-parts-wash-rgb: 255 233 216;
+  --color-topic-algebra: #9b6bf2;
+  --color-topic-algebra-rgb: 155 107 242;
+  --color-topic-algebra-deep: #5b2bbf;
+  --color-topic-algebra-deep-rgb: 91 43 191;
+  --color-topic-algebra-wash: #eee6ff;
+  --color-topic-algebra-wash-rgb: 238 230 255;
+  --color-topic-number: #19b3a6;
+  --color-topic-number-rgb: 25 179 166;
+  --color-topic-number-deep: #0a6b63;
+  --color-topic-number-deep-rgb: 10 107 99;
+  --color-topic-number-wash: #d8f5f1;
+  --color-topic-number-wash-rgb: 216 245 241;
+  --color-topic-comparing: #f0628f;
+  --color-topic-comparing-rgb: 240 98 143;
+  --color-topic-comparing-deep: #a3264f;
+  --color-topic-comparing-deep-rgb: 163 38 79;
+  --color-topic-comparing-wash: #fde4ec;
+  --color-topic-comparing-wash-rgb: 253 228 236;
+  --color-topic-shape: #3d9be9;
+  --color-topic-shape-rgb: 61 155 233;
+  --color-topic-shape-deep: #1a5a9c;
+  --color-topic-shape-deep-rgb: 26 90 156;
+  --color-topic-shape-wash: #dcedfc;
+  --color-topic-shape-wash-rgb: 220 237 252;
+
+  /* Accents */
+  --color-hl: #ffe36e;
+  --color-hl-rgb: 255 227 110;
+  --color-hl-mint: #b5efd2;
+  --color-hl-mint-rgb: 181 239 210;
+  --color-sparky: #ffc83d;
+  --color-sparky-rgb: 255 200 61;
+  --color-margin: #f2a9b4;
+  --color-margin-rgb: 242 169 180;
+  --color-action-soft: #e8e7ff;
+  --color-action-soft-rgb: 232 231 255;
 }
