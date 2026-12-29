@@ -31,7 +31,7 @@ import { geoStateAt, itemById, measureKnown, toPx, type GeoState } from '@/lib/l
 import { numText, valueText } from '@/lib/living/geometry/numbers';
 import type { GeoAsk, GeoScene, MissDraw, Pt, WTok } from '@/lib/living/geometry/types';
 import {
-  LABEL_PX, TONE_FILL, TONE_INK, arcPath, armLength, deg, labelRect, labelTexts, layoutLabels, pointsAttr, polar, pxPts, sectorPath,
+  LABEL_PX, TONE_FILL, TONE_INK, arcPath, armLabelShift, armLength, armTip, deg, labelRect, labelTexts, layoutLabels, pointsAttr, polar, pxPts, sectorPath,
   sketchNote, textWidth, ticksPath, type Meter, type Poly,
 } from './draw';
 
@@ -379,6 +379,27 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
       };
       set();
       track(gsap.to(t, { v: 1, duration: 1.1, ease: 'power2.inOut', onUpdate: set }));
+      const spokes = q(`[data-torn-parts="${id}"]`);
+      if (spokes) track(gsap.fromTo(spokes, { opacity: 0 }, { opacity: 1, duration: 0.4, delay: 1.0 }));
+    }
+
+    // 6b. Hinged sides swing towards each other (their labels slide along with them).
+    for (const id of Array.from(state.swung)) {
+      if (prev.swung.has(id)) continue;
+      const it = item(id);
+      const el = q(`[data-arm="${id}"]`);
+      if (it?.kind !== 'arm' || !el) continue;
+      const lab = q(`[data-m="${it.measure}"]`);
+      const [dx, dy] = armLabelShift(scene, it);
+      const t = { v: 0 };
+      const set = () => {
+        const p = armTip(scene, it, it.from + (it.to - it.from) * t.v);
+        el.setAttribute('x2', String(p[0]));
+        el.setAttribute('y2', String(p[1]));
+        lab?.setAttribute('transform', `translate(${dx * t.v} ${dy * t.v})`);
+      };
+      set();
+      track(gsap.to(t, { v: 1, duration: 1.4, ease: 'power2.inOut', onUpdate: set }));
     }
 
     // 7. The check fills the protractor.
@@ -564,6 +585,20 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     stage.push(<line key={it.id} data-i={it.id} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={it.dashed ? 'var(--color-ink-muted)' : 'var(--color-ink)'} strokeWidth={it.dashed ? 1.6 : 2.4} strokeDasharray={it.dashed ? '4 3' : undefined} strokeLinecap="round" />);
   }
 
+  // Hinged sides: they stand where they start until a swing turns them.
+  for (const it of scene.stage.items) {
+    if (it.kind !== 'arm' || !shown(it.id)) continue;
+    const h = toPx(scene, it.at);
+    const tip = armTip(scene, it, state.swung.has(it.id) ? it.to : it.from);
+    const on = lit(it.measure);
+    stage.push(
+      <g key={it.id} data-i={it.id}>
+        <line data-arm={it.id} x1={h[0]} y1={h[1]} x2={tip[0]} y2={tip[1]} stroke={TONE_INK[it.tone]} strokeWidth={on ? 5 : 4} strokeLinecap="round" style={{ transition: 'stroke-width 300ms' }} />
+        <circle cx={h[0]} cy={h[1]} r={3.5} fill={TONE_INK[it.tone]} />
+      </g>,
+    );
+  }
+
   // Wedges: the angles, with their arms.
   for (const it of scene.stage.items) {
     if (it.kind !== 'wedge' || !shown(it.id)) continue;
@@ -627,6 +662,19 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     const c = toPx(scene, it.to.at);
     const full = Array.from(state.filled).length > 0;
     stage.push(<path key={it.id + '-torn'} data-torn={it.id} d={sectorPath(c, it.to.r, deg(it.to.start), deg(it.sweep))} fill={TONE_FILL[it.tone]} stroke={TONE_INK[it.tone]} strokeWidth={full ? 2 : 1.2} />);
+    // A torn corner cut into equal parts shows its parts once it lands.
+    const tornParts = it.parts ?? 1;
+    if (tornParts > 1) {
+      const to = it.to;
+      stage.push(
+        <g key={it.id + '-torn-parts'} data-torn-parts={it.id} aria-hidden="true">
+          {Array.from({ length: tornParts - 1 }, (_, k) => {
+            const e = polar(c, to.r, deg(to.start) + (deg(it.sweep) * (k + 1)) / tornParts);
+            return <line key={k} x1={c[0]} y1={c[1]} x2={e[0]} y2={e[1]} stroke={TONE_INK[it.tone]} strokeWidth={1.2} strokeDasharray="3 2" />;
+          })}
+        </g>,
+      );
+    }
   }
 
   // The walk round the edge.
@@ -681,8 +729,11 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     // The pill fits this text; its place was chosen for the widest text the label will show.
     const w = widths?.get(text) ?? textWidth(text, LABEL_PX);
     const r = labelRect(place, w);
+    // A hinged side's label has slid along with it once it has swung.
+    const armOf = item(m.on.item);
+    const slid = armOf?.kind === 'arm' && state.swung.has(armOf.id) ? armLabelShift(scene, armOf) : null;
     labels.push(
-      <g key={m.id} data-m={m.id}>
+      <g key={m.id} data-m={m.id} transform={slid ? `translate(${slid[0]} ${slid[1]})` : undefined}>
         {(!known || result) && (
           <rect x={r.x0} y={r.y0} width={w} height={r.y1 - r.y0} rx={5}
             fill={result ? 'var(--color-success-soft)' : 'var(--color-hint)'} />
