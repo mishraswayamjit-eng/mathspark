@@ -26,6 +26,7 @@ import { factorLogic } from './factors/logic';
 import { placeLogic } from './place';
 import { geometryLogic } from './geometry';
 import { exprLogic } from './expr/board';
+import { sequenceLogic } from './sequence/logic';
 
 export interface BoardLogic<S extends SceneBase = SceneBase> {
   /** The board's name, as scenes carry it in `board` ('flow' when absent). */
@@ -65,6 +66,7 @@ export const BOARDS: ReadonlyArray<BoardLogic> = [
   placeLogic,
   geometryLogic,
   exprLogic,
+  sequenceLogic,
 ];
 
 /** Every chapter some board serves. */
