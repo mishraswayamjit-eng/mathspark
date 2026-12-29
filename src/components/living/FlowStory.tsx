@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { allCursors, type FlowScene } from '@/lib/living/flow';
 import FlowBoard from './FlowBoard';
 
@@ -9,13 +9,17 @@ import FlowBoard from './FlowBoard';
  * boxes of three stage sizes at once, stepped with Back and Next, or every move at once.
  * Each box sets --board-w and --board-h as the lesson player's BoardBox does, inside
  * data-stage="stage" as on the lesson page (src/components/ui/Stage.tsx). No database, no
- * player, no speech.
+ * player, no speech. Drawn only in the browser, as the player draws the board (its own
+ * <style> text does not survive server rendering unchanged).
  */
 export default function FlowStory({ scene, start, boxes, every }: { scene: FlowScene; start: number; boxes: Array<[number, number]>; every?: boolean }) {
   const cursors = allCursors(scene);
   const [at, setAt] = useState(Math.max(0, Math.min(cursors.length - 1, start)));
   const [key, setKey] = useState(0);
   const [animate, setAnimate] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
   const box = (w: number, h: number, i: number, still: boolean) => (
     <div key={w + 'x' + h} data-board-box="" data-size={`${w}x${h}`} className="rounded-card border-2 border-line bg-canvas"
       style={{ width: w, '--board-w': w + 'px', '--board-h': h + 'px' } as CSSProperties}>
