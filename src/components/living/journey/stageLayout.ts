@@ -58,8 +58,9 @@ export function journeyStageLayout(picH: number, cards: string[], cardRows: numb
   for (const f of steps) {
     const { cols, height: ledgerH, spans } = ledgerBlock(ledger, f.px, innerW);
     const cardType = fitType(card, innerW - 40, f.px);
-    const cardsH = cardRows > 0 ? cardRows * Math.round(cardType.px * 1.3) + 18 + GAP : 0;
-    const bandH = Math.ceil(cardsH + 12 + ledgerH);
+    // The rule and its padding, the cards (leading-snug, padded, outlined), the gap, the ladder.
+    const cardsH = cardRows > 0 ? cardRows * Math.round(cardType.px * 1.375) + 12 + Math.round(f.px * 0.5) : 0;
+    const bandH = Math.ceil(14 + cardsH + ledgerH);
     const kW = innerW / BOARD_W;
     const k = room.capped ? Math.min(K_MAX, kW, (innerH - bandH - GAP) / picH) : Math.min(K_MAX, kW);
     const score = Math.min(12 * k, f.px);
@@ -74,7 +75,7 @@ export function journeyStageLayout(picH: number, cards: string[], cardRows: numb
     const f = steps.find((t) => workWidth(longest, t.px) + t.px + 16 <= colIn) ?? steps[steps.length - 1];
     const lineRows = ledger.reduce((n, l) => n + Math.max(1, Math.ceil((workWidth(l, f.px) + f.px + 16) / colIn)), 0);
     const cardType = fitType(card, colIn - 30, f.px);
-    const cardsH = cardRows > 0 ? cardRows * Math.round(cardType.px * 1.3) + 18 + GAP : 0;
+    const cardsH = cardRows > 0 ? cardRows * Math.round(cardType.px * 1.375) + 12 + Math.round(f.px * 0.5) : 0;
     const colH = cardsH + lineRows * Math.round(f.px * 1.5);
     const k = Math.min(K_MAX, (room.w - colW - 3 * PAD) / BOARD_W, innerH / picH);
     if (colH <= innerH) side = { k, f, cols: 1, spans: new Set<number>(), bandH: colH, cardType, score: Math.min(12 * k, f.px), colW };

@@ -111,8 +111,9 @@ export function barStageLayout(scene: BarScene, layout: BarLayout, ledger: strin
     const { cols, height: ledgerH, spans } = ledgerBlock(ledger, f.px, innerW);
     const cardW = card ? workWidth(card, f.px) + 40 : 0;
     const noteType = fitType(note, innerW - cardW - 24, 44);
-    const row1 = card || note ? Math.max(card ? f.px * 1.3 + 16 : 0, note ? noteType.px * 1.3 + 12 : 0) : 0;
-    const bandH = Math.ceil(row1 + 12 + ledgerH);
+    // The rule and its padding, the card and note row (the note slot is noteType × 1.3 + 12), the gap, the ladder.
+    const row1 = card || note ? Math.max(card ? f.px * 1.25 + 12 : 0, note ? noteType.px * 1.3 + 12 : 0) + Math.round(f.px * 0.5) : 0;
+    const bandH = Math.ceil(14 + row1 + ledgerH);
     const kW = innerW / BOARD_W;
     const k = room.capped ? Math.min(K_MAX, kW, (innerH - bandH - GAP) / picH) : Math.min(K_MAX, kW);
     const score = Math.min(13 * k, f.px);
