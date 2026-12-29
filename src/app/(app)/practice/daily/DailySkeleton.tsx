@@ -10,7 +10,7 @@ export default function DailySkeleton() {
       aria-live="polite"
     >
       <Sparky mood="thinking" size={64} />
-      <p className="text-body font-bold text-ink-muted animate-pulse">
+      <p className="text-body font-bold text-ink-muted motion-safe:animate-pulse">
         Getting today&apos;s challenge ready…
       </p>
     </div>

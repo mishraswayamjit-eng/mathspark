@@ -22,15 +22,15 @@ export interface ParentFrameProps {
 }
 
 export default function ParentFrame({ header, children, width = 'wide' }: ParentFrameProps) {
-  const max = width === 'narrow' ? 'tab:max-w-[624px]' : 'max-w-[1240px] tab:max-w-[1304px] lap:max-w-[1336px]';
+  const max = width === 'narrow' ? 'tab:max-w-[624px]' : 'tab:max-w-[1304px] lap:max-w-[1336px]';
+  // The header is a direct child of the tall column so it stays sticky; the
+  // column's padding plus the header's own 16px lines its title up with the content.
   return (
     <WidePage>
       <div className="min-h-screen bg-paper animate-fade-in">
-        <div className={`mx-auto w-full ${max}`}>
-          <div className="tab:px-4 lap:px-8">
-            <PageHeader {...header} />
-          </div>
-          <div className="px-4 pt-4 pb-16 tab:px-8 tab:pt-2 lap:px-12">{children}</div>
+        <div className={`mx-auto w-full tab:px-4 lap:px-8 ${max}`}>
+          <PageHeader {...header} />
+          <div className="px-4 pt-4 pb-16 tab:pt-2">{children}</div>
         </div>
       </div>
     </WidePage>
