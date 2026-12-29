@@ -23,7 +23,7 @@
 import type { BaseFrame, SceneBase } from '../scene';
 import type { StepAsk } from '../types';
 
-export type SquareGoal = 'square' | 'root' | 'nearest' | 'boundary' | 'grow' | 'which' | 'rootEquation' | 'layers';
+export type SquareGoal = 'square' | 'root' | 'nearest' | 'boundary' | 'grow' | 'which' | 'rootEquation' | 'layers' | 'twoSquares' | 'rootOfSum';
 
 /** A piece of a written row: "22", "×", "=", "or", "x". */
 export interface SquareToken {
@@ -65,10 +65,17 @@ export type Picture =
   | { id: string; kind: 'digits'; lastDigit: number; rows: Array<{ digit: number; square: number }> }
   | { id: string; kind: 'grow'; from: number; to: number; how: GrowHow; tiles: boolean }
   | { id: string; kind: 'layers'; side: number }
-  | { id: string; kind: 'options'; values: number[] };
+  | { id: string; kind: 'options'; values: number[] }
+  /**
+   * A tens square (20 × 20 up to 90 × 90) cut into blocks of 10 by 10, each worth 100:
+   * side ÷ 10 rows of side ÷ 10 blocks. `unknown`: the side reads "?" until a 'side' move
+   * names it (a tens root).
+   */
+  | { id: string; kind: 'blocks'; side: number; unknown?: boolean };
 
 export type GrowPiece = 'row' | 'column' | 'corner' | 'border' | 'sides';
-export type Verdict = 'lands' | 'gap' | 'lastDigit';
+/** lastTwo: ends in 5 but not in 25 (a square ending in 5 always ends in 25). */
+export type Verdict = 'lands' | 'gap' | 'lastDigit' | 'lastTwo';
 
 /** What a frame does to the pictures. */
 export type StageOp =
@@ -77,9 +84,9 @@ export type StageOp =
    * top. `from`: where the picture's own number comes from (a square's side, a fence's pin).
    */
   | { op: 'show'; picture: string; from?: string[] }
-  /** Tiles fill row by row up to `rows`. */
+  /** Tiles (or blocks of 100) fill row by row up to `rows`. */
   | { op: 'fill'; picture: string; rows: number }
-  /** The count lands on a card over the tiles. */
+  /** The count lands on a card over the tiles (for blocks: how many blocks of 100). */
   | { op: 'count'; picture: string; text: string }
   /** The split lines are drawn. */
   | { op: 'cut'; picture: string }
@@ -135,7 +142,9 @@ export interface SquareFrame extends BaseFrame {
    * Where a shown token comes from:
    *   'g:<key>'                 the question's own number (scene.given), already on the story card
    *   'p:<picture>.<part>'      a label on a picture: side, part<i>, label<i>, total, count, whole,
-   *                             wide, extra, pin, hop, new, row<i>.digit, row<i>.square, opt<i>, layer<i>
+   *                             wide, extra, pin, hop, new, row<i>.digit, row<i>.square, opt<i>,
+   *                             last<i>, two<i>, root<i>, layer<i>; blocks: blocks (along a side),
+   *                             unit (10, a block's side), block (100, one block)
    *   'm:<picture>.<mark>.side' / '.square'   a fence mark
    *   'k:<n>'                   a constant the rule in use declares (1 for the corner, 2, 4, 10 ...)
    *   'L<line>:<token>'         a token on an earlier row (or already shown on this one)
@@ -187,6 +196,16 @@ export interface SquareGiven {
   S?: number;
   /** Grow, gap backwards: the answer is the bigger square. */
   bigger?: boolean;
+  /**
+   * Two squares: the second side (the first is n), and the difference (true) or the sum.
+   * A number from its square: n² + m² (or m² − n² with minus), or k + n² when k is given.
+   */
+  m?: number;
+  minus?: boolean;
+  /** Two squares, a sum: the side whose square the lesson writes first in its answer. */
+  sumFirst?: number;
+  /** Boundary: the digits the square must use (a digit puzzle). */
+  uses?: number[];
   options?: number[];
 }
 

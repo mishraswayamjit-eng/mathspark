@@ -15,8 +15,11 @@
 import type { GrowHow, Picture, SquareAsk, SquareFrame, SquareGiven, SquareGoal, SquareLine, SquareScene, SquareToken, StageOp, Verdict } from './types';
 import { refuse, Refuse, W, hash } from './words';
 
-/** How the lesson works out a square: tables, split the second number, or round up and take back. */
-export type Method = { kind: 'table' } | { kind: 'split'; parts: number[] } | { kind: 'roundUp'; m: number };
+/**
+ * How the lesson works out a square: tables, split the second number, round up and take
+ * back, or (a tens square, 20 × 20 up to 90 × 90) blocks of 10 by 10: 2 × 2 = 4, so 20 × 20 = 400.
+ */
+export type Method = { kind: 'table' } | { kind: 'split'; parts: number[] } | { kind: 'roundUp'; m: number } | { kind: 'tens' };
 
 /** How the lesson settles one option of a "which is a square" question. */
 export interface Settle {
@@ -58,6 +61,9 @@ export function isqrt(n: number): number {
 
 const whole = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n);
 
+/** A number's digits in order, smallest first: 1024 → "0,1,2,4". */
+const digitsOf = (n: number): string => String(n).split('').map(Number).sort((x, y) => x - y).join();
+
 /** The way a square of this side is worked out when the lesson does not say: tables, then tens and units. */
 export function defaultMethod(s: number): Method | null {
   if (s >= 2 && s <= 10) return { kind: 'table' };
@@ -70,10 +76,16 @@ export function defaultMethod(s: number): Method | null {
   return null;
 }
 
+/** A tens square, 20 × 20 up to 90 × 90, is worked out with blocks of 10 by 10. */
+export function isTens(s: number): boolean {
+  return whole(s) && s % 10 === 0 && s >= 20 && s <= 90;
+}
+
 /** A method that draws truthfully for this side, or null. */
 function usable(s: number, m: Method | undefined): Method | null {
   if (!m) return null;
   if (m.kind === 'table') return s >= 2 && s <= 10 ? m : null;
+  if (m.kind === 'tens') return isTens(s) ? m : null;
   if (m.kind === 'split') {
     const { parts } = m;
     if (parts.length < 2 || parts.length > 3 || parts.some((p) => !whole(p) || p <= 0)) return null;
@@ -86,7 +98,7 @@ function usable(s: number, m: Method | undefined): Method | null {
 }
 
 function methodFor(input: SquareSceneInput, s: number): Method {
-  const m = usable(s, input.methods?.[s]) ?? defaultMethod(s);
+  const m = usable(s, input.methods?.[s]) ?? defaultMethod(s) ?? (isTens(s) ? { kind: 'tens' } : null);
   if (!m) refuse(`no way to work out ${s} × ${s} on the board`);
   return m;
 }
@@ -208,11 +220,13 @@ function workSquare(b: Builder, s: number, method: Method, o: WorkOpts): Worked 
   const v = s * s;
   const tiles = method.kind === 'table' || (method.kind === 'split' && s <= TILE_CAP);
   const pid = o.pic ?? b.pic(
-    tiles
-      ? { kind: 'tiles', side: s, cutAfter: method.kind === 'split' ? method.parts[0] : undefined }
-      : method.kind === 'roundUp'
-        ? { kind: 'strips', side: s, parts: [s], roundUp: method.m }
-        : { kind: 'strips', side: s, parts: (method as { parts: number[] }).parts },
+    method.kind === 'tens'
+      ? { kind: 'blocks', side: s }
+      : tiles
+        ? { kind: 'tiles', side: s, cutAfter: method.kind === 'split' ? method.parts[0] : undefined }
+        : method.kind === 'roundUp'
+          ? { kind: 'strips', side: s, parts: [s], roundUp: method.m }
+          : { kind: 'strips', side: s, parts: (method as { parts: number[] }).parts },
   );
   const side = `p:${pid}.side`;
   let pending: StageOp[] = [...(o.preStage ?? []), ...(o.pic ? [] : [{ op: 'show', picture: pid, from: o.sideFrom } as StageOp])];
@@ -236,7 +250,7 @@ function workSquare(b: Builder, s: number, method: Method, o: WorkOpts): Worked 
 
   if (o.meaning) {
     const l = b.row('work', [['a', s], '²', '=', ['b', s], '×', ['c', s]]);
-    b.frame(l, { say: say(tiles ? W.tiles(b.id, s) : W.strips(s)), ask: ask(), stage: take(), show: b.ids(l), from: { a: o.sideFrom, b: [side], c: [side] } });
+    b.frame(l, { say: say(method.kind === 'tens' ? W.blocks(s) : tiles ? W.tiles(b.id, s) : W.strips(s)), ask: ask(), stage: take(), show: b.ids(l), from: { a: o.sideFrom, b: [side], c: [side] } });
     b.frame(l, { say: W.meaning(s), lift: [`pic:${pid}`] });
     meaningRef = b.ref(l, 'a');
   }
@@ -251,6 +265,29 @@ function workSquare(b: Builder, s: number, method: Method, o: WorkOpts): Worked 
       from: { a: [side], b: [side], v: [`p:${pid}.count`] },
     });
     return { pic: pid, value: v, valueRef: b.ref(l, 'v'), meaningRef };
+  }
+
+  if (method.kind === 'tens') {
+    // 2 × 2 = 4 blocks, each 10 × 10 = 100: so 20 × 20 = 400.
+    const d = s / 10;
+    const l1 = b.row('work', [['a', d], '×', ['b', d], '=', ['c', d * d]]);
+    b.frame(l1, {
+      say: say(W.tensBlocks(s, d)),
+      ask: ask(),
+      stage: [...take(), { op: 'fill', picture: pid, rows: d }, { op: 'count', picture: pid, text: String(d * d) }],
+      show: b.ids(l1),
+      from: { a: [`p:${pid}.blocks`], b: [`p:${pid}.blocks`], c: [`p:${pid}.count`] },
+    });
+    const l2 = b.row('work', [['s0', s], '×', ['s1', s], '=', ['v', v]]);
+    const nid = `n${l2}`;
+    b.frame(l2, {
+      say: W.tensTotal(d * d, v),
+      notes: [{ id: nid, text: `${d * d} × 100`, op: '×', at: 'v', from: [b.ref(l1, 'c'), `p:${pid}.block`] }],
+      stage: [{ op: 'total', picture: pid, text: String(v) }, ...(o.onTotal ?? [])],
+      show: b.ids(l2),
+      from: { s0: [side], s1: [side], v: [`note:${nid}`] },
+    });
+    return { pic: pid, value: v, valueRef: b.ref(l2, 'v'), meaningRef };
   }
 
   if (method.kind === 'split') {
@@ -339,12 +376,13 @@ function squareOf(b: Builder, input: SquareSceneInput): number {
   return v;
 }
 
-function rootOf(b: Builder, input: SquareSceneInput): number {
-  const N = input.given.N;
+/** `N` and where it comes from: the question's number, or (a square found from a sum) a row worked out before. */
+function rootOf(b: Builder, input: SquareSceneInput, N: unknown = input.given.N, src = 'g:N'): number {
   if (!whole(N) || N < 4) refuse('no number to root');
   const r = isqrt(N);
   if (r * r !== N) refuse(`${N} is not a square`);
-  if (r <= 10) return walkUp(b, N, r);
+  if (r <= 10) return walkUp(b, N, r, src);
+  if (isTens(r)) return tensRoot(b, N, r, src);
   if (r % 10 === 0) refuse('a tens square sits on a fence');
   const a = r - (r % 10);
   const c = a + 10;
@@ -362,7 +400,7 @@ function rootOf(b: Builder, input: SquareSceneInput): number {
   const D = b.pic({ kind: 'digits', lastDigit: e, rows: digits.map((d) => ({ digit: d, square: d * d })) });
 
   const l0 = b.row('work', [['a0', a], '×', ['a1', a], '=', ['s', A]]);
-  b.frame(l0, { say: W.fence1(a, A), stage: [{ op: 'show', picture: F, from: ['g:N'] }, { op: 'pin', picture: F }, { op: 'mark', picture: F, mark: 'fa' }], show: b.ids(l0), from: { a0: [`m:${F}.fa.side`], a1: [`m:${F}.fa.side`], s: [`m:${F}.fa.square`] } });
+  b.frame(l0, { say: W.fence1(a, A), stage: [{ op: 'show', picture: F, from: [src] }, { op: 'pin', picture: F }, { op: 'mark', picture: F, mark: 'fa' }], show: b.ids(l0), from: { a0: [`m:${F}.fa.side`], a1: [`m:${F}.fa.side`], s: [`m:${F}.fa.square`] } });
   const l1 = b.row('work', [['b0', c], '×', ['b1', c], '=', ['s', B]]);
   b.frame(l1, { say: W.fence2(c, B, N), stage: [{ op: 'mark', picture: F, mark: 'fb' }], show: b.ids(l1), from: { b0: [`m:${F}.fb.side`], b1: [`m:${F}.fb.side`], s: [`m:${F}.fb.square`] } });
   const l2 = b.row('work', ['side', 'between', ['lo', a], 'and', ['hi', c]]);
@@ -426,20 +464,56 @@ function rootOf(b: Builder, input: SquareSceneInput): number {
   return r;
 }
 
+/**
+ * A tens root (√900): the number is so many hundreds, the blocks of 100 make a square,
+ * 3 × 3 = 9, and each block is 10 on a side, so the side is 30.
+ */
+function tensRoot(b: Builder, N: number, r: number, src: string): number {
+  const d = r / 10;
+  const B = b.pic({ kind: 'blocks', side: r, unknown: true });
+  const l0 = b.row('work', [['N', N], '=', ['c', d * d], '×', ['h', 100]]);
+  b.frame(l0, {
+    say: W.tensHundreds(N, d * d),
+    stage: [{ op: 'show', picture: B, from: [src] }, { op: 'fill', picture: B, rows: d }, { op: 'count', picture: B, text: String(d * d) }],
+    show: b.ids(l0),
+    from: { N: [src], c: [`p:${B}.count`], h: [`p:${B}.block`] },
+  });
+  const l1 = b.row('work', [['a', d], '×', ['b', d], '=', ['c', d * d]]);
+  b.frame(l1, { say: W.tensRootSquare(d, d * d), show: b.ids(l1), from: { a: [`p:${B}.blocks`], b: [`p:${B}.blocks`], c: [b.ref(l0, 'c')] }, lift: [`pic:${B}`] });
+  const lr = b.row('result', ['√', ['N', N], '=', ['r', r]]);
+  b.frame(lr, {
+    say: W.tensRootSide(d, r),
+    stage: [{ op: 'side', picture: B, text: String(r) }],
+    notes: [{ id: 'nr', text: `${d} × 10`, op: '×', at: 'r', from: [b.ref(l1, 'a'), `p:${B}.unit`] }],
+    show: b.ids(lr),
+    from: { N: [b.ref(l0, 'N')], r: ['note:nr'] },
+    ringRow: true,
+  });
+  const lk = b.row('check', [['r0', r], '×', ['r1', r], '=', ['N', N]]);
+  b.frame(lk, {
+    say: W.rootCheck(r, N),
+    stage: [{ op: 'total', picture: B, text: String(N) }],
+    show: b.ids(lk),
+    from: { r0: [b.ref(lr, 'r')], r1: [b.ref(lr, 'r')], N: [`p:${B}.total`] },
+    tick: true,
+  });
+  return r;
+}
+
 /** A root up to 10: one square too small, then a row, a column and a corner. */
-function walkUp(b: Builder, N: number, r: number): number {
+function walkUp(b: Builder, N: number, r: number, src: string): number {
   if (r < 2) refuse('nothing to walk up from');
   const k = r - 1;
   const s = k * k;
   const G = b.pic({ kind: 'grow', from: k, to: r, how: 'rowColumn', tiles: true });
   const l0 = b.row('work', [['a', k], '×', ['b', k], '=', ['s', s]]);
-  b.frame(l0, { say: W.walkLow(k, s), stage: [{ op: 'show', picture: G, from: ['g:N'] }], show: b.ids(l0), from: { a: [`p:${G}.side`], b: [`p:${G}.side`], s: [`p:${G}.old`] } });
+  b.frame(l0, { say: W.walkLow(k, s), stage: [{ op: 'show', picture: G, from: [src] }], show: b.ids(l0), from: { a: [`p:${G}.side`], b: [`p:${G}.side`], s: [`p:${G}.old`] } });
   const l1 = b.row('work', [['a', r], '×', ['b', r], '=', ['N', N]]);
   b.frame(l1, {
     say: W.walkUp(r, N),
     stage: [{ op: 'grow', picture: G, piece: 'row' }, { op: 'grow', picture: G, piece: 'column' }, { op: 'grow', picture: G, piece: 'corner' }],
     show: b.ids(l1),
-    from: { a: [`p:${G}.new`], b: [`p:${G}.new`], N: ['g:N'] },
+    from: { a: [`p:${G}.new`], b: [`p:${G}.new`], N: [src] },
   });
   const lr = b.row('result', ['√', ['N', N], '=', ['r', r]]);
   b.frame(lr, { say: W.rootResult(N, r), show: b.ids(lr), from: { N: [b.ref(l1, 'N')], r: [b.ref(l1, 'a')] }, ringRow: true });
@@ -463,11 +537,13 @@ function rootEquation(b: Builder, input: SquareSceneInput): number {
   const method = methodFor(input, r);
   const tiles = method.kind === 'table' || (method.kind === 'split' && r <= TILE_CAP);
   const S = b.pic(
-    tiles
-      ? { kind: 'tiles', side: r, cutAfter: method.kind === 'split' ? method.parts[0] : undefined, unknown: true }
-      : method.kind === 'roundUp'
-        ? { kind: 'strips', side: r, parts: [r], roundUp: method.m, unknown: true }
-        : { kind: 'strips', side: r, parts: (method as { parts: number[] }).parts, unknown: true },
+    method.kind === 'tens'
+      ? { kind: 'blocks', side: r, unknown: true }
+      : tiles
+        ? { kind: 'tiles', side: r, cutAfter: method.kind === 'split' ? method.parts[0] : undefined, unknown: true }
+        : method.kind === 'roundUp'
+          ? { kind: 'strips', side: r, parts: [r], roundUp: method.m, unknown: true }
+          : { kind: 'strips', side: r, parts: (method as { parts: number[] }).parts, unknown: true },
   );
   const l0 = b.row('work', ['√', ['x', 'x'], '=', ['b', bb], '−', ['a', a]]);
   b.frame(l0, { say: W.eqUndo(a, bb), show: b.ids(l0), from: { b: ['g:b'], a: ['g:a'] } });
@@ -503,14 +579,20 @@ function nearest(b: Builder, input: SquareSceneInput): number {
   const T = t * t;
   const O = o * o;
   const d = Math.abs(T - N);
+  // "1015 − ? = the greatest three-digit square": the square just below must be it.
+  const digits = input.given.digits;
+  if (digits !== undefined) {
+    if (!whole(digits) || add || left) refuse('the greatest square with so many digits is only reached by taking away');
+    if (String(T).length !== digits || String(O).length === digits) refuse(`the square just below ${N} is not the greatest with ${digits} digits`);
+  }
   const F = b.pic({ kind: 'fence', pin: N, marks: [
     { id: 'mo', side: o, square: O, role: 'neighbour' },
     { id: 'mt', side: t, square: T, role: 'target' },
   ] });
   const l0 = b.stage();
-  b.frame(l0, { say: add ? W.wayUp(b.id, N) : W.wayDown(b.id, N, left), stage: [{ op: 'show', picture: F, from: ['g:N'] }, { op: 'pin', picture: F }] });
+  b.frame(l0, { say: digits !== undefined ? W.boundaryDown(N, digits) : add ? W.wayUp(b.id, N) : W.wayDown(b.id, N, left), stage: [{ op: 'show', picture: F, from: ['g:N'] }, { op: 'pin', picture: F }] });
   const l1 = b.row('work', [['o0', o], '×', ['o1', o], '=', ['s', O]]);
-  b.frame(l1, { say: W.other(o, O, N, !add), stage: [{ op: 'mark', picture: F, mark: 'mo' }], show: b.ids(l1), from: { o0: [`m:${F}.mo.side`], o1: [`m:${F}.mo.side`], s: [`m:${F}.mo.square`] } });
+  b.frame(l1, { say: digits !== undefined ? W.boundaryOtherBig(o, O, digits + 1) : W.other(o, O, N, !add), stage: [{ op: 'mark', picture: F, mark: 'mo' }], show: b.ids(l1), from: { o0: [`m:${F}.mo.side`], o1: [`m:${F}.mo.side`], s: [`m:${F}.mo.square`] } });
   const step = add ? 1 : -1;
   const ch = arrange(b.id, 'next', `${t} × ${t}`, [`${t + step} × ${t + step}`, `${t + 2 * step} × ${t + 2 * step}`]);
   const w = workSquare(b, t, methodFor(input, t), {
@@ -539,12 +621,19 @@ function boundary(b: Builder, input: SquareSceneInput): number {
   const o = greatest ? k + 1 : k;
   const T = t * t;
   const O = o * o;
+  const uses = input.given.uses;
+  if (uses !== undefined) {
+    if (!Array.isArray(uses) || uses.length !== digits || uses.some((x) => !whole(x) || x < 0 || x > 9)) refuse('not one digit for each place');
+    if (digitsOf(T) !== [...uses].sort((x, y) => x - y).join()) refuse(`${T} does not use the digits ${uses.join(', ')}`);
+  }
   const F = b.pic({ kind: 'fence', pin: P, marks: [
     { id: 'mo', side: o, square: O, role: 'neighbour' },
     { id: 'mt', side: t, square: T, role: 'target' },
   ] });
   const l0 = b.stage();
-  b.frame(l0, { say: W.boundaryPin(P, digits, !!greatest), stage: [{ op: 'show', picture: F, from: ['g:N'] }, { op: 'pin', picture: F }] });
+  // A digit puzzle names only the number of digits: the pin is worked out from it (1000, or 10000 take away 1).
+  const pinFrom = uses === undefined ? ['g:N'] : greatest ? [`k:${10 ** digits}`, 'k:1'] : [`k:${10 ** (digits - 1)}`];
+  b.frame(l0, { say: W.boundaryPin(P, digits, !!greatest), stage: [{ op: 'show', picture: F, from: pinFrom }, { op: 'pin', picture: F }] });
   const l1 = b.row('work', [['o0', o], '×', ['o1', o], '=', ['s', O]]);
   b.frame(l1, {
     say: greatest ? W.boundaryOtherBig(o, O, digits + 1) : W.boundaryOther(o, O, digits - 1),
@@ -557,7 +646,8 @@ function boundary(b: Builder, input: SquareSceneInput): number {
   b.frame(lr, { say: W.boundaryResult(T, digits, !!greatest), stage: [{ op: 'show', picture: F }, { op: 'mark', picture: F, mark: 'mt' }], show: b.ids(lr), from: { t0: [`p:${w.pic}.side`], t1: [`p:${w.pic}.side`], T: [w.valueRef] }, ringRow: true });
   const [lo, hi] = greatest ? ['mt', 'mo'] : ['mo', 'mt'];
   const lc = b.row('check', [['lo', greatest ? T : O], '<', ['p', P], '<', ['hi', greatest ? O : T]]);
-  b.frame(lc, { say: W.boundaryCheck(P, greatest ? T : O, greatest ? O : T), show: b.ids(lc), from: { lo: [`m:${F}.${lo}.square`], p: [`p:${F}.pin`], hi: [`m:${F}.${hi}.square`] }, tick: true });
+  const checkSay = W.boundaryCheck(P, greatest ? T : O, greatest ? O : T);
+  b.frame(lc, { say: uses ? `${checkSay} ${W.usesDigits(T, uses)}` : checkSay, show: b.ids(lc), from: { lo: [`m:${F}.${lo}.square`], p: [`p:${F}.pin`], hi: [`m:${F}.${hi}.square`] }, tick: true });
   return T;
 }
 
@@ -637,6 +727,88 @@ function gapBack(b: Builder, input: SquareSceneInput): number {
   return V;
 }
 
+/**
+ * A number found from its square: "?² = 3² + 4²", "6² + Z² = 10²", "?² − 15² = 64". The
+ * squares the question gives are worked out first, then what the unknown square must be
+ * (9 + 16 = 25), then its root as on the root shape; the last check puts the number back.
+ */
+function rootOfSum(b: Builder, input: SquareSceneInput): number {
+  const { n, m, k } = input.given;
+  const minus = !!input.given.minus;
+  if (!whole(n) || n < 2 || n > 999) refuse('no square to start from');
+  if (m === undefined ? !whole(k) || k < 1 : !whole(m) || m < 2 || m > 999 || m === n || (minus && m < n)) refuse('not two squares, or a square and a number');
+  const w1 = workSquare(b, n, methodFor(input, n), { sideFrom: ['g:n'], prefix: W.twoFirst(n) });
+  const w2 = m === undefined ? null : workSquare(b, m, methodFor(input, m), { sideFrom: ['g:m'], prefix: W.twoSecond(m) });
+  let T: number;
+  let lt: number;
+  if (w2) {
+    T = minus ? w2.value - w1.value : w1.value + w2.value;
+    const [x, y] = minus ? [w2, w1] : [w1, w2];
+    lt = b.row('work', [['A', x.value], minus ? '−' : '+', ['B', y.value], '=', ['T', T]]);
+    b.frame(lt, {
+      say: minus ? W.sumMinus(x.value, y.value, T) : W.sumPlus(x.value, y.value, T),
+      notes: [{ id: 'nt', text: `${x.value} ${minus ? '−' : '+'} ${y.value}`, op: minus ? '−' : '+', at: 'T', from: [x.valueRef, y.valueRef] }],
+      show: b.ids(lt),
+      from: { A: [x.valueRef], B: [y.valueRef], T: ['note:nt'] },
+    });
+  } else {
+    T = (k as number) + w1.value;
+    lt = b.row('work', [['K', k as number], '+', ['A', w1.value], '=', ['T', T]]);
+    b.frame(lt, {
+      say: W.sumPlus(k as number, w1.value, T),
+      notes: [{ id: 'nt', text: `${k} + ${w1.value}`, op: '+', at: 'T', from: ['g:k', w1.valueRef] }],
+      show: b.ids(lt),
+      from: { K: ['g:k'], A: [w1.valueRef], T: ['note:nt'] },
+    });
+  }
+  const r = rootOf(b, input, T, b.ref(lt, 'T'));
+  const lr = b.lines.findIndex((l) => l.kind === 'result');
+  const rRef = b.ref(lr, 'r');
+  // The number back in the question: 3² + 4² = 5², 6² + 8² = 10², 17² − 15² = 64.
+  const parts: Part[] = !w2
+    ? [['x', r], '²', '−', ['n', n], '²', '=', ['k', k as number]]
+    : minus ? [['n', n], '²', '+', ['x', r], '²', '=', ['m', m as number], '²'] : [['n', n], '²', '+', ['m', m as number], '²', '=', ['x', r], '²'];
+  const lq = b.row('check', parts);
+  const from: Record<string, string[]> = { n: [`p:${w1.pic}.side`], x: [rRef] };
+  if (w2) from.m = [`p:${w2.pic}.side`];
+  else from.k = ['g:k'];
+  b.frame(lq, { say: !w2 ? W.sumBackK(r, n, k as number) : minus ? W.sumBackMinus(n, r, m as number) : W.sumBackPlus(n, m as number, r), show: b.ids(lq), from, tick: true });
+  return r;
+}
+
+/**
+ * Two squares, each worked out on its own picture in the lesson's order, then their
+ * difference (bigger take away smaller) or their sum, in the order the lesson writes it.
+ */
+function twoSquares(b: Builder, input: SquareSceneInput): number {
+  const { n, m } = input.given;
+  const minus = !!input.given.minus;
+  if (!whole(n) || !whole(m) || n < 2 || m < 2 || n > 999 || m > 999 || n === m) refuse('not two different sides');
+  const w1 = workSquare(b, n, methodFor(input, n), { sideFrom: ['g:n'], prefix: W.twoFirst(n) });
+  const w2 = workSquare(b, m, methodFor(input, m), { sideFrom: ['g:m'], prefix: W.twoSecond(m) });
+  // The answer row: the bigger square first for a difference; for a sum, the lesson's order.
+  const [x, y] = minus ? (n > m ? [w1, w2] : [w2, w1]) : input.given.sumFirst === m ? [w2, w1] : [w1, w2];
+  const sx = x === w1 ? n : m;
+  const sy = y === w1 ? n : m;
+  const value = minus ? x.value - y.value : x.value + y.value;
+  const lr = b.row('result', [['A', x.value], minus ? '−' : '+', ['B', y.value], '=', ['v', value]]);
+  b.frame(lr, {
+    say: minus ? W.twoMinus(x.value, y.value, value) : W.twoPlus(x.value, y.value, value),
+    notes: [{ id: 'nv', text: `${x.value} ${minus ? '−' : '+'} ${y.value}`, op: minus ? '−' : '+', at: 'v', from: [x.valueRef, y.valueRef] }],
+    show: b.ids(lr),
+    from: { A: [x.valueRef], B: [y.valueRef], v: ['note:nv'] },
+    ringRow: true,
+  });
+  const lc = b.row('check', [['x', sx], '²', minus ? '−' : '+', ['y', sy], '²', '=', ['v', value]]);
+  b.frame(lc, {
+    say: minus ? W.twoCheckMinus(sx, sy, value) : W.twoCheckPlus(sx, sy, value),
+    show: b.ids(lc),
+    from: { x: [`p:${x.pic}.side`], y: [`p:${y.pic}.side`], v: [b.ref(lr, 'v')] },
+    tick: true,
+  });
+  return value;
+}
+
 /** Which option is (not) a square: each option settled in the lesson's order. */
 function whichOption(b: Builder, input: SquareSceneInput): number {
   const { options, not } = input.given;
@@ -668,6 +840,19 @@ function whichOption(b: Builder, input: SquareSceneInput): number {
         from: oneZero ? { o: [optRef] } : { o: [optRef], e: [`p:${O}.last${s.option}`] },
       });
       if (not && s === fits[0]) refuse('a last-digit verdict cannot be the answer row');
+      continue;
+    }
+    if (s.as === 'lastTwo') {
+      const t = o % 100;
+      if (o % 10 !== 5 || t === 25 || t < 10) refuse('a last-two-digits verdict for a number that does not end in 5 without 25');
+      const l = b.row('work', [['o', o], 'ends', 'in', ['t', t]]);
+      b.frame(l, {
+        say: W.whichFive(o, t),
+        stage: [...showO(), { op: 'verdict', picture: O, option: s.option, as: 'lastTwo' }],
+        show: b.ids(l),
+        from: { o: [optRef], t: [`p:${O}.two${s.option}`] },
+      });
+      if (not && s === fits[0]) refuse('a last-two-digits verdict cannot be the answer row');
       continue;
     }
     if (s.as === 'gap') {
@@ -738,6 +923,8 @@ const TITLES: Record<SquareGoal, string> = {
   which: 'Which is a square?',
   rootEquation: 'Root equation',
   layers: 'Odd numbers make a square',
+  twoSquares: 'Two squares',
+  rootOfSum: 'A number from its square',
 };
 
 /** Why this input makes no scene, or null when it makes one. */
@@ -778,6 +965,8 @@ function make(input: SquareSceneInput): SquareScene {
       value = input.how === 'gap' ? gapBack(b, input) : grow(b, input, input.how);
       break;
     case 'which': value = whichOption(b, input); break;
+    case 'twoSquares': value = twoSquares(b, input); break;
+    case 'rootOfSum': value = rootOfSum(b, input); break;
     default: refuse('not on this board yet');
   }
   return {

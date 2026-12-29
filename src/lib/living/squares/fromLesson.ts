@@ -285,6 +285,8 @@ interface Candidate {
   /** Given numbers that must be on the story card. */
   onCard: number[];
   handBack?: boolean;
+  /** Where the lesson's own ending takes over from the scene's value (a root found inside a story). */
+  reach?: (value: number) => number | string;
 }
 
 /** Build, place and check one candidate scene: the lesson, or why not. */
@@ -299,10 +301,16 @@ function finish(r: Read, c: Candidate): LivingLesson<SquareScene> | string {
   const value = scene.expect.value;
   // (A list of squares read off, or the value worked out already. The options of a "which"
   // question, and the a and b of √x + a = b, are the question's own numbers, not a list.)
-  if (scene.goal !== 'which' && scene.goal !== 'rootEquation' && story.has(value)) return `the story card already holds ${value}`;
+  // (A digit puzzle's options are the question's own numbers too.)
+  const options = scene.goal === 'boundary' && scene.given.uses !== undefined;
+  if (scene.goal !== 'which' && scene.goal !== 'rootEquation' && !options && story.has(value)) return `the story card already holds ${value}`;
   let lesson: LivingLesson<SquareScene>;
   if (keyedIs(r.correct, value)) {
     lesson = assembleLesson(r.beats, scene, c.start);
+  } else if (c.reach) {
+    const reached = c.reach(value);
+    if (typeof reached === 'string') return reached;
+    lesson = assembleLesson(r.beats, scene, c.start, reached);
   } else {
     if (!c.handBack) return `the scene's ${value} is not the key`;
     const reached = handBackAt(r, c.start, value, scene.given.n as number);
@@ -374,7 +382,12 @@ function rootEquation(r: Read): Candidate | null {
 const WHICH = /^Which (?:one )?is (NOT )?a (?:perfect )?square(?: number)?\??$/i;
 const PERFECT = /^Perfect square: (.+)\?$/i;
 
-function whichOption(r: Read): Candidate | null {
+/**
+ * `loose` (tried only when the board's first reading refuses): an option ending in 5 but
+ * not in 25 may be knocked out by its last two digits, and the options may come from a
+ * label of the numbers alone when the lesson ends by writing the keyed one as r × r.
+ */
+function whichOption(r: Read, loose = false): Candidate | null {
   let not = false;
   let options: number[] | null = null;
   const labels = r.lines.filter((l) => l.label && !after(l, r.answer));
@@ -388,6 +401,12 @@ function whichOption(r: Read): Candidate | null {
     }
     const p = PERFECT.exec(labels[i].text);
     if (p && /^[\d, ]+(?: or \d+)$/.test(p[1])) { options = numbersIn(p[1]); break; }
+  }
+  if (!options && loose) {
+    // "729, 1440, 1028, 616", and the lesson's answer "729 = 27 × 27".
+    const fm = R.factRev.exec(r.answer.text);
+    const list = labels.find((l) => /^\d+(?:,? +\d+){2,3}$/.test(l.text));
+    if (fm && fm[2] === fm[3] && list && keyedIs(r.correct, +fm[1]) && numbersIn(list.text).includes(+fm[1])) options = numbersIn(list.text);
   }
   if (!options || options.length < 2 || new Set(options).size !== options.length) return null;
   const opts = options;
@@ -419,6 +438,10 @@ function whichOption(r: Read): Candidate | null {
     const e = o % 10;
     if ([2, 3, 7, 8].includes(e) || (e === 0 && o % 100 !== 0)) {
       settle.push({ option: i, as: 'lastDigit', at: -1 });
+      continue;
+    }
+    if (loose && e === 5 && o % 100 !== 25 && o % 100 >= 10) {
+      settle.push({ option: i, as: 'lastTwo', at: -1 });
       continue;
     }
     return null;
@@ -511,14 +534,23 @@ function nearIdea(r: Read, i: number, k: number): boolean {
 }
 
 const NEAREST = /^(\d+) ([+−]) \? = (?:a |the )?(?:perfect )?square(?: number)?$/i;
+const NEAREST_GREATEST = /^(\d+) − \? = the greatest (two|three|four|five|\d)-digit square$/i;
+const DIGIT_WORDS: Record<string, number> = { two: 2, three: 3, four: 4, five: 5 };
 const LEFT_OVER = /^(\d+) [a-z]+: [a-z ]+ = number of [a-z]+$/i;
 
-function nearest(r: Read): Candidate | null {
+/** `loose` (tried only when the board's first reading refuses): "1015 − ? = the greatest three-digit square". */
+function nearest(r: Read, loose = false): Candidate | null {
   let N = 0;
   let sign: '+' | '−' | null = null;
   let found = false;
+  let digits: number | undefined;
   for (const l of r.lines) {
     if (!l.label || after(l, r.answer)) continue;
+    if (loose) {
+      const g = NEAREST_GREATEST.exec(l.text);
+      if (g) { N = +g[1]; sign = '−'; digits = DIGIT_WORDS[g[2].toLowerCase()] ?? +g[2]; found = true; break; }
+      continue;
+    }
     const m = NEAREST.exec(l.text);
     if (m) { N = +m[1]; sign = m[2] as '+' | '−'; found = true; break; }
     const lo = LEFT_OVER.exec(l.text);
@@ -544,6 +576,7 @@ function nearest(r: Read): Candidate | null {
   if (method) methods[t] = method;
   const given: SquareGiven = { N, add };
   if (sign === null) given.left = true;
+  if (digits !== undefined) given.digits = digits;
   return {
     input: { id: r.id, goal: 'nearest', given, methods, lessonSquares: squaresOf(r.lines, r.ideas) },
     start: first.line,
@@ -552,11 +585,14 @@ function nearest(r: Read): Candidate | null {
 }
 
 const BOUNDARY = /^(Least|Smallest|Largest|Greatest) (\d)-digit number that is a perfect square\??$/i;
+const BOUNDARY_USES = /^(Least|Smallest|Largest|Greatest) (\d)-digit square using the digits (\d(?:, \d)+)$/i;
 
-function boundary(r: Read): Candidate | null {
-  const l = r.lines.find((x) => x.label && BOUNDARY.test(x.text));
+/** `loose` (tried only when the board's first reading refuses): "Smallest 4-digit square using the digits 2, 4, 0, 1". */
+function boundary(r: Read, loose = false): Candidate | null {
+  const shape = loose ? BOUNDARY_USES : BOUNDARY;
+  const l = r.lines.find((x) => x.label && shape.test(x.text));
   if (!l) return null;
-  const m = BOUNDARY.exec(l.text)!;
+  const m = shape.exec(l.text)!;
   const greatest = /largest|greatest/i.test(m[1]);
   const digits = +m[2];
   const P = greatest ? 10 ** digits - 1 : 10 ** (digits - 1);
@@ -567,10 +603,13 @@ function boundary(r: Read): Candidate | null {
   const methods: Record<number, Method> = {};
   const method = methodOf(r.lines, r.ideas, t);
   if (method) methods[t] = method;
+  const given: SquareGiven = { N: P, digits, greatest };
+  if (loose) given.uses = numbersIn(m[3]);
   return {
-    input: { id: r.id, goal: 'boundary', given: { N: P, digits, greatest }, methods, lessonSquares: squaresOf(r.lines, r.ideas) },
+    input: { id: r.id, goal: 'boundary', given, methods, lessonSquares: squaresOf(r.lines, r.ideas) },
     start: first.line,
-    onCard: [P],
+    // A digit puzzle names the number of digits, not the boundary number: the board works it out.
+    onCard: loose ? [digits] : [P],
   };
 }
 
@@ -645,7 +684,150 @@ function squareOfN(r: Read): Candidate | null {
   };
 }
 
+// ── Second readings, tried only when the first refuses or none reads ────────
+
+/**
+ * A root found inside a story ("196 players in a square", "area 576 sq m"): the lesson
+ * traps the side between its two tens squares, then tests it (r × r = N). The scene finds
+ * the root; when the question asks for more (the rows that sit down, the side before it
+ * grew), the lesson's own ending takes over from its test line.
+ */
+function rootFromStory(r: Read): Candidate | null {
+  const ai = r.lines.indexOf(r.answer);
+  for (let i = 0; i < ai; i++) {
+    const idea = r.ideas[i];
+    if (!idea || idea.kind !== 'fact' || idea.v === undefined || r.lines[i].label) continue;
+    const root = idea.n;
+    const N = idea.v;
+    if (root <= 10 || root % 10 === 0 || root > 99 || root * root !== N) continue;
+    const a = root - (root % 10);
+    const fence = (side: number) => r.ideas.findIndex((x, j) => j < i && !r.lines[j].label && x?.kind === 'fact' && x.n === side && x.v === side * side);
+    const fa = fence(a);
+    const fb = fence(a + 10);
+    if (fa < 0 || fb < 0) return null;
+    // Nothing else is squared before the answer: only the two fences, the test and its strips.
+    for (let j = 0; j < ai; j++) {
+      const x = r.ideas[j];
+      if (x && x.kind !== 'question' && x.n !== a && x.n !== a + 10 && x.n !== root) return null;
+    }
+    const methods: Record<number, Method> = {};
+    const method = methodOf(r.lines, r.ideas, root);
+    if (method) methods[root] = method;
+    return {
+      input: { id: r.id, goal: 'root', given: { N }, methods, lessonSquares: squaresOf(r.lines, r.ideas) },
+      start: r.lines[Math.min(fa, fb)],
+      onCard: [N],
+      reach: keyedIs(r.correct, root) ? undefined : (v) => rootHandBack(r, i, v),
+    };
+  }
+  return null;
+}
+
+/**
+ * Where the lesson's own ending takes over from a root found at its test line (index
+ * `at`): the test is the last line of its beat, the answer comes in a later beat after at
+ * most two lines of working (no square, root or list), and something after uses the root.
+ */
+function rootHandBack(r: Read, at: number, v: number): number | string {
+  const ai = r.lines.indexOf(r.answer);
+  const test = r.lines[at];
+  if (r.lines.some((l) => l.beat === test.beat && l.op > test.op)) return 'more working in the beat that tests the root';
+  if (r.answer.beat <= test.beat) return 'the answer is in the beat that tests the root';
+  const between = r.lines.slice(at + 1, ai);
+  if (between.length > 2) return `${between.length} more lines of working before the answer`;
+  if (between.some((l, k) => isSquareWork(l.text, r.ideas[at + 1 + k]) || isList(l.text))) return 'a square, root or list after the root';
+  if (isSquareWork(r.answer.text, r.ideas[ai]) || isList(r.answer.text)) return 'the answer line is square work';
+  return [...between, r.answer].some((l) => numbersIn(l.text).includes(v)) ? test.beat : `nothing after the root uses ${v}`;
+}
+
+/**
+ * Two squares, then their difference or their sum: "225 − 81 = 144", "16 + 25 = 41". Both
+ * sides are on the story card, the lesson works out both squares before its answer, and
+ * nothing else is squared on the way.
+ */
+function twoSquaresShape(r: Read): Candidate | null {
+  const dm = R.diff.exec(r.answer.text);
+  const pm = dm ? null : R.plus.exec(r.answer.text);
+  const am = dm ?? pm;
+  if (!am) return null;
+  const minus = !!dm;
+  const [A, B, res] = [+am[1], +am[2], +am[3]];
+  const a = isqrt(A);
+  const b = isqrt(B);
+  if (a * a !== A || b * b !== B || a < 2 || b < 2 || a === b) return null;
+  if (minus ? !(A > B && res === A - B) : res !== A + B) return null;
+  const ai = r.lines.indexOf(r.answer);
+  const worked = (side: number) => r.ideas.findIndex((x, j) => j < ai && !r.lines[j].label && !!x && x.n === side && x.kind !== 'question' && x.kind !== 'root');
+  const ia = worked(a);
+  const ib = worked(b);
+  if (ia < 0 || ib < 0) return null;
+  for (let j = 0; j < ai; j++) {
+    const x = r.ideas[j];
+    if (x && x.kind !== 'question' && x.n !== a && x.n !== b && x.n >= 2) return null;
+  }
+  const [first, second] = ia < ib ? [a, b] : [b, a];
+  const methods: Record<number, Method> = {};
+  for (const side of [a, b]) {
+    const method = methodOf(r.lines, r.ideas, side);
+    if (method) methods[side] = method;
+  }
+  const given: SquareGiven = { n: first, m: second, minus };
+  if (!minus) given.sumFirst = a;
+  return {
+    input: { id: r.id, goal: 'twoSquares', given, methods, lessonSquares: squaresOf(r.lines, r.ideas) },
+    start: r.lines[Math.min(ia, ib)],
+    onCard: [first, second],
+  };
+}
+
+const SUM_OF_TWO = /^\?² = (\d+)² \+ (\d+)²$/;
+const LEG = /^(\d+)² \+ (?:[A-Z]|\?)² = (\d+)²$/;
+const LESS_ONE = /^\?² − (\d+)² = (\d+)$/;
+
+/**
+ * A number found from its square, when the question says so in one line: "?² = 3² + 4²",
+ * "6² + Z² = 10²", "?² − 15² = 64". The lesson works out the squares it gives, then the
+ * root of what is left; the key is that root.
+ */
+function rootOfSumShape(r: Read): Candidate | null {
+  let given: SquareGiven | null = null;
+  for (const l of r.lines) {
+    if (!atOrAfter(r.answer, l)) break;
+    let m: RegExpExecArray | null;
+    if ((m = SUM_OF_TWO.exec(l.text))) given = { n: +m[1], m: +m[2], minus: false };
+    else if ((m = LEG.exec(l.text))) given = { n: +m[1], m: +m[2], minus: true };
+    else if ((m = LESS_ONE.exec(l.text))) given = { n: +m[1], k: +m[2] };
+    if (given) break;
+  }
+  if (!given) return null;
+  const n = given.n as number;
+  const m = given.m;
+  const T = m === undefined ? (given.k as number) + n * n : given.minus ? m * m - n * n : n * n + m * m;
+  const root = isqrt(T);
+  if (T < 4 || root * root !== T || !keyedIs(r.correct, root)) return null;
+  const ai = r.lines.indexOf(r.answer);
+  const sides = m === undefined ? [n] : [n, m];
+  const worked = sides.map((side) => r.ideas.findIndex((x, j) => j < ai && !r.lines[j].label && !!x && x.n === side && x.kind !== 'question' && x.kind !== 'root'));
+  if (worked.some((w) => w < 0)) return null;
+  const methods: Record<number, Method> = {};
+  for (const side of [...sides, root]) {
+    const method = methodOf(r.lines, r.ideas, side);
+    if (method) methods[side] = method;
+  }
+  return {
+    input: { id: r.id, goal: 'rootOfSum', given, methods, lessonSquares: squaresOf(r.lines, r.ideas) },
+    start: r.lines[Math.min(...worked)],
+    onCard: m === undefined ? [n, given.k as number] : [n, m],
+  };
+}
+
+const whichLoose = (r: Read) => whichOption(r, true);
+const boundaryDigits = (r: Read) => boundary(r, true);
+const nearestGreatest = (r: Read) => nearest(r, true);
+
 const SHAPES = [rootEquation, whichOption, gapBackwards, growSquare, nearest, boundary, rootOfN, squareOfN];
+/** Tried in turn when every shape above refuses (or none reads): the first that serves is used. */
+const SECOND = [rootFromStory, twoSquaresShape, rootOfSumShape, whichLoose, boundaryDigits, nearestGreatest];
 
 /** How the board reads a lesson: the shape that read it, and the Living lesson or why it was refused. */
 export function squaresReading(questionId: string, beats: TeachBeat[], correctOptionText: string): { shape: string | null; lesson: LivingLesson<SquareScene> | null; why: string } {
@@ -654,16 +836,32 @@ export function squaresReading(questionId: string, beats: TeachBeat[], correctOp
   const lines = linesOf(beats);
   const answer = lines.find((l) => l.answer);
   if (!answer) return { shape: null, lesson: null, why: 'the lesson marks no answer' };
-  if (lines.some((l) => !after(l, answer) && severalSquares(l.text))) return { shape: null, lesson: null, why: 'several squares or roots in one line, or a cube' };
+  const several = lines.filter((l) => !after(l, answer) && severalSquares(l.text));
   const r: Read = { beats, lines, ideas: ideasOf(lines), answer, key: keyNums[0], correct: correctOptionText, id: questionId };
-  for (const shape of SHAPES) {
+  let first: { shape: string | null; lesson: null; why: string } = { shape: null, lesson: null, why: 'no square or root shape reads this lesson' };
+  if (several.length > 0) first = { shape: null, lesson: null, why: 'several squares or roots in one line, or a cube' };
+  else {
+    for (const shape of SHAPES) {
+      const c = shape(r);
+      if (!c) continue;
+      // The first shape that reads the lesson decides; when it refuses, the second readings may still serve.
+      const out = finish(r, c);
+      if (typeof out !== 'string') return { shape: shape.name, lesson: out, why: '' };
+      first = { shape: shape.name, lesson: null, why: out };
+      break;
+    }
+  }
+  for (const shape of SECOND) {
     const c = shape(r);
     if (!c) continue;
-    // The first shape that reads the lesson decides; a refusal there is final.
+    // Several squares in one line only in the story before a scene that works with two squares (the question
+    // itself, "11² + 97²"), or, for a number found from its square, in the answer line the scene replaces.
+    const allowed = (l: Line) => after(c.start, l) || (shape === rootOfSumShape && l === answer);
+    if (several.length > 0 && !((shape === twoSquaresShape || shape === rootOfSumShape) && several.every(allowed))) continue;
     const out = finish(r, c);
-    return typeof out === 'string' ? { shape: shape.name, lesson: null, why: out } : { shape: shape.name, lesson: out, why: '' };
+    if (typeof out !== 'string') return { shape: shape.name, lesson: out, why: '' };
   }
-  return { shape: null, lesson: null, why: 'no square or root shape reads this lesson' };
+  return first;
 }
 
 export function squaresFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SquareScene> | null {

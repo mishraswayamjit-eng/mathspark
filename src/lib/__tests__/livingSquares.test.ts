@@ -184,15 +184,92 @@ describe('gr5_squares: the answer, worked out again from the question', () => {
   });
 });
 
-/** Served per shape, on 29 Dec 2026. Raise when the board grows; never lower. */
+// ── The questions served from 30 Dec 2026, each worked out again from its own words ──
+
+/** Every number in the question text, commas in thousands removed. */
+const nums = (t: string): number[] => (t.replace(/(\d),(?=\d{3})/g, '$1').match(/\d+/g) ?? []).map(Number);
+const sq = (n: number) => n * n;
+function primesBetween(lo: number, hi: number): number[] {
+  const out: number[] = [];
+  for (let n = lo; n <= hi; n++) {
+    let p = n > 1;
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) { p = false; break; }
+    if (p) out.push(n);
+  }
+  return out;
+}
+/** Every four-digit number made from exactly these digits (no leading 0) that is a square. */
+function squaresFromDigits(ds: number[]): number[] {
+  const out = new Set<number>();
+  const go = (left: number[], acc: string) => {
+    if (left.length === 0) { if (acc[0] !== '0' && !Number.isNaN(root(Number(acc)))) out.add(Number(acc)); return; }
+    left.forEach((d, i) => go([...left.slice(0, i), ...left.slice(i + 1)], acc + d));
+  };
+  go(ds, '');
+  return Array.from(out).sort((a, b) => a - b);
+}
+
+/**
+ * For each question first served on 30 Dec 2026: [the scene's own value, the keyed answer],
+ * worked out from the question text alone. For a hand-back the scene's value is the root
+ * the board finds and the key is what the lesson's own ending reaches from it.
+ */
+const NEW_SERVED: Record<string, (t: string, q: BankQuestion) => [number, number]> = {
+  VAR2_EXT_G5_WS_B5_003_01: (t) => { const r = root(nums(t)[0]); return [r, r]; },
+  // 100 flowers a basket, 4 baskets: temples × temples = 400.
+  IPMTB_grade5_ch04_q013: (t) => { const [per, baskets] = nums(t); const r = root(per * baskets); return [r, r]; },
+  // A border of 76 tiles on a square of side s is 4s − 4, so s = (76 + 4) ÷ 4.
+  'AIGEN_grade5_d1258e2b-ee26-4aa6-96dd-b95e249144d9': (t) => { const s = (nums(t)[0] + 4) / 4; return [sq(s), sq(s)]; },
+  'AIGEN_grade5_afcda5cb-5f01-4e9b-ad14-6f127bff29df': (t) => { const [a, b] = nums(t); return [sq(a) - sq(b), sq(a) - sq(b)]; },
+  'AIGEN_grade5_e419e561-ff8c-4daf-bae2-02021e8fdf47': (t) => { const [, a, b] = nums(t); return [sq(b) - sq(a), sq(b) - sq(a)]; },
+  // Twice the sum of two consecutive numbers is 18: a + (a + 1) = 9.
+  EXT_G5_WS_B5_013: (t) => { const a = (nums(t)[0] / 2 - 1) / 2; return [sq(a) + sq(a + 1), sq(a) + sq(a + 1)]; },
+  EXT_G5_FP_2022_007: () => { const ps = primesBetween(10, 99); const v = sq(ps[ps.length - 1]) + sq(ps[0]); return [v, v]; },
+  EXT_G5_WS_B5_011: (t) => { const [m, n] = nums(t); return [sq(m) + sq(n), sq(m) + sq(n)]; },
+  // 196 in a square, the last 2 rows sit: (r − 2) rows of r stand.
+  'AIGEN_grade5_7a3ad5fa-f41b-4ebd-b11c-0258d8068800': (t) => { const [N, k] = nums(t); const r = root(N); return [r, (r - k) * r]; },
+  // 5 metres added to each side gives 576: the old side is √576 − 5.
+  'AIGEN_grade5_c6ab10b2-4525-4d4d-a7bd-2b183f0da88f': (t) => { const [k, N] = nums(t); const r = root(N); return [r, r - k]; },
+  // Which option is a square: the one option with a whole root.
+  EXT_G5_WS_B5_002: (_t, q) => { const fit = q.options.map((o) => Number(o.text)).filter((o) => !Number.isNaN(root(o))); return [fit.length === 1 ? fit[0] : NaN, fit[0]]; },
+  // As many pencils in a box as there are boxes: the total is a square.
+  EXT_G5_WS_B5_024: (_t, q) => { const fit = q.options.map((o) => Number(o.text)).filter((o) => !Number.isNaN(root(o))); return [fit.length === 1 ? fit[0] : NaN, fit[0]]; },
+  IPMTB_grade5_ch04_q030: (t) => { const v = squaresFromDigits(nums(t))[0]; return [v, v]; },
+  IPMTB_grade5_ch04_q031: (t) => { const all = squaresFromDigits(nums(t)); const v = all[all.length - 1]; return [v, v]; },
+  // From 1015 down to the greatest three-digit square.
+  EXT_G5_FP_2022_003: (t) => { let k = 1; while (sq(k + 1) < 1000) k++; const v = nums(t)[0] - sq(k); return [v, v]; },
+  // x² − 15² = 64.
+  'AIGEN_grade5_11c4b58f-95a7-4b0c-b7d5-90d81de16586': (t) => { const [n, k] = nums(t); const r = root(k + sq(n)); return [r, r]; },
+  IPMTB_grade5_ch04_q008: (t) => { const [a, b] = nums(t); const r = root(sq(a) + sq(b)); return [r, r]; },
+  // 6² + Z² = 10².
+  EXT_G5_WS_B5_012: (t) => { const [a, c] = nums(t); const r = root(sq(c) - sq(a)); return [r, r]; },
+};
+
+describe('gr5_squares: the questions served from 30 Dec 2026, worked out again', () => {
+  for (const [id, work] of Object.entries(NEW_SERVED)) {
+    it(id, () => {
+      const q = QUESTIONS.find((x) => x.id === id)!;
+      const r = ROWS.find((x) => x.id === id)!;
+      expect(r.served, r.why).toBe(true);
+      const [value, key] = work(q.questionText ?? '', q);
+      expect(numbersIn(correctText(q))).toEqual([key]);
+      expect(r.scene!.expect.value).toBe(value);
+      expect(r.handBack).toBe(value !== key);
+    });
+  }
+});
+
+/** Served per shape, on 30 Dec 2026. Raise when the board grows; never lower. */
 const SHAPE_FLOORS: Record<string, number> = {
   rootEquation: 36,
-  root: 21,
-  square: 32,
-  nearest: 8,
-  boundary: 2,
+  root: 25,
+  square: 33,
+  nearest: 9,
+  boundary: 4,
   grow: 8,
-  which: 5,
+  which: 7,
+  twoSquares: 5,
+  rootOfSum: 3,
 };
 
 describe('gr5_squares coverage', () => {
@@ -204,10 +281,12 @@ describe('gr5_squares coverage', () => {
     for (const [shape, floor] of Object.entries(SHAPE_FLOORS)) expect(by[shape] ?? 0, shape).toBeGreaterThanOrEqual(floor);
   });
 
-  it('serves 112 of the 170, three of them handing back to the lesson', () => {
+  it('serves 130 of the 170, five of them handing back to the lesson', () => {
     expect(ROWS.length).toBe(170);
-    expect(ROWS.filter((r) => r.served).length).toBeGreaterThanOrEqual(112);
+    expect(ROWS.filter((r) => r.served).length).toBeGreaterThanOrEqual(130);
     expect(ROWS.filter((r) => r.handBack).map((r) => r.id).sort()).toEqual([
+      'AIGEN_grade5_7a3ad5fa-f41b-4ebd-b11c-0258d8068800', // √196 = 14, then 14 × 12 = 168 still standing
+      'AIGEN_grade5_c6ab10b2-4525-4d4d-a7bd-2b183f0da88f', // √576 = 24, then 24 − 5 = 19
       'AIGEN_grade5_d6446615-ea54-4e31-8414-3703da1e62f2', // 23 × 23 = 529, then 529 − 45 = 484
       'EXT_G5_WS_B5_003', // 11² = 121, then its successor 122
       'EXT_G5_WS_B5_006', // 97² = 9409, then the place chart: hundreds digit 4
@@ -253,6 +332,22 @@ const SHAPE_CASES: Array<[string, SquareSceneInput, number]> = [
   ['which, knocked out by last digits', { id: 'w3', goal: 'which', given: { options: [1440, 1028, 616, 729], not: false }, settle: [
     { option: 0, as: 'lastDigit' }, { option: 1, as: 'lastDigit' }, { option: 2, as: 'gap', k: 24 }, { option: 3, as: 'lands', r: 27, work: true },
   ] }, 729],
+  ['which, knocked out by its last two digits', { id: 'w4', goal: 'which', given: { options: [4628, 5665, 6241, 4003], not: false }, settle: [
+    { option: 0, as: 'lastDigit' }, { option: 1, as: 'lastTwo' }, { option: 2, as: 'lands', r: 79 }, { option: 3, as: 'lastDigit' },
+  ] }, 6241],
+  ['square, a tens square in blocks of 100', { id: 's30', goal: 'square', given: { n: 30 } }, 900],
+  ['root, a tens root read off blocks of 100', { id: 'r900', goal: 'root', given: { N: 900 } }, 30],
+  ['root, a tens root of 8100', { id: 'r8100', goal: 'root', given: { N: 8100 } }, 90],
+  ['two squares, bigger take away smaller', { id: 't1', goal: 'twoSquares', given: { n: 15, m: 9, minus: true } }, 144],
+  ['two squares, smaller first, take away', { id: 't2', goal: 'twoSquares', given: { n: 8, m: 11, minus: true } }, 57],
+  ['two squares added', { id: 't3', goal: 'twoSquares', given: { n: 4, m: 5 } }, 41],
+  ['two squares added, the lesson\'s order', { id: 't4', goal: 'twoSquares', given: { n: 97, m: 11, sumFirst: 11 }, methods: { 97: { kind: 'roundUp', m: 3 } } }, 9530],
+  ['a number from a sum of two squares', { id: 'q1', goal: 'rootOfSum', given: { n: 3, m: 4 } }, 5],
+  ['a number from a difference of two squares', { id: 'q2', goal: 'rootOfSum', given: { n: 6, m: 10, minus: true } }, 8],
+  ['a number whose square less a square is given', { id: 'q3', goal: 'rootOfSum', given: { n: 15, k: 64 } }, 17],
+  ['taken away to reach the greatest three-digit square', { id: 'n4', goal: 'nearest', given: { N: 1015, add: false, digits: 3 } }, 54],
+  ['least four-digit square from given digits', { id: 'b3', goal: 'boundary', given: { N: 1000, digits: 4, greatest: false, uses: [2, 4, 0, 1] } }, 1024],
+  ['greatest four-digit square from given digits', { id: 'b4', goal: 'boundary', given: { N: 9999, digits: 4, greatest: true, uses: [1, 8, 9, 0] }, methods: { 99: { kind: 'roundUp', m: 1 } } }, 9801],
 ];
 
 describe('square and root generator: shapes', () => {
@@ -291,8 +386,15 @@ describe('square and root generator: shapes', () => {
 describe('square and root generator: what it refuses', () => {
   const REFUSE: Array<[string, SquareSceneInput, RegExp]> = [
     ['a number that is not a square', { id: 'x1', goal: 'root', given: { N: 50 } }, /not a square/],
-    ['a tens root (it sits on a fence)', { id: 'x2', goal: 'root', given: { N: 900 } }, /fence/],
-    ['a square of a multiple of ten above 10', { id: 'x3', goal: 'square', given: { n: 20 } }, /no way/],
+    ['a tens root above 90 (it sits on a fence)', { id: 'x2', goal: 'root', given: { N: 10000 } }, /fence/],
+    ['a square of 100 (no blocks above 90)', { id: 'x3', goal: 'square', given: { n: 100 } }, /no way/],
+    ['two squares with the same side', { id: 'x14', goal: 'twoSquares', given: { n: 4, m: 4 } }, /two different sides/],
+    ['a sum of two squares that is not a square', { id: 'x15', goal: 'rootOfSum', given: { n: 3, m: 5 } }, /34 is not a square/],
+    ['a digit puzzle whose square does not use the digits', { id: 'x16', goal: 'boundary', given: { N: 1000, digits: 4, greatest: false, uses: [2, 4, 0, 3] } }, /does not use the digits/],
+    ['the greatest three-digit square reached by adding', { id: 'x17', goal: 'nearest', given: { N: 1015, add: true, digits: 3 } }, /only reached by taking away/],
+    ['a last-two-digits knock-out on a number ending in 25', { id: 'x18', goal: 'which', given: { options: [4628, 5625, 6241, 4003], not: false }, settle: [
+      { option: 0, as: 'lastDigit' }, { option: 1, as: 'lastTwo' }, { option: 2, as: 'lands', r: 79 }, { option: 3, as: 'lastDigit' },
+    ] }, /last-two-digits/],
     ['a lesson square that is not ours', { id: 'x4', goal: 'square', given: { n: 12 }, lessonSquares: { 12: 154 } }, /not ours/],
     ['a root equation with root 1', { id: 'x5', goal: 'rootEquation', given: { a: 5, b: 6 } }, /side we can draw/],
     ['nearest to a square itself', { id: 'x6', goal: 'nearest', given: { N: 400, add: true } }, /already a square/],
@@ -323,13 +425,13 @@ describe('square and root generator: what it refuses', () => {
   }
 
   const LESSON_REFUSALS: Array<[string, string, RegExp]> = [
-    ['EXT_G5_WS_B5_011', 'm² + n²: several squares in one sum', /several squares/],
+    ['EXT_G5_FP_2016_003', 'several squares in one line', /several squares/],
     ['EXT_G5_FP_2018_017', '"8 and 15": the key is not one number', /not one whole number/],
     ['AIGEN_grade5_e344c1e4-4633-4147-9ff3-d5e942eae3be', 'the story lists the squares and reads 49 off', /already holds 49/],
-    ['VAR2_EXT_G5_WS_B5_003_01', '√900: a tens root', /fence/],
-    ['EXT_G5_WS_B5_013', '4² + 5²: another square first', /another square/],
+    ['EXT_G5_FP_2023_035', 'more than two squares: another square first', /another square \(11\)/],
+    ['EXT_G5_WS_B5_008', 'more than two squares: another square first', /another square \(2\)/],
     ['EXT_G5_WS_B5_017', 'prime pairing: the side 14 is never on the story card', /story card/],
-    ['IPMTB_grade5_ch04_q031', 'a digit puzzle whose options hold the answer', /already holds 9801/],
+    ['EXT_G5_FP_2025_021', 'the story card already holds the answer', /already holds 1024/],
     ['AIGEN_grade5_4795774d-0053-45e7-9bed-8a0ea96b6b46', 'a list of squares before the answer', /list/],
     ['IPMTB_grade5_ch04_q025', '"None of these"', /not one whole number/],
   ];
@@ -454,6 +556,52 @@ const MUTATIONS: Mutation[] = [
   ['14: a root equation whose root is not b − a', { id: 'm14', goal: 'rootEquation', given: { a: 10, b: 22 } }, (s) => {
     s.given.b = 23;
   }, /answer is|rule 14/],
+  ['4b: a block count that is not tens × tens', { id: 'm4c', goal: 'square', given: { n: 30 } }, (s) => {
+    const op = stageOps(s).find((o) => o.op === 'count')! as { text: string };
+    op.text = '8';
+  }, /count 8 is not the blocks'/],
+  ['4b: blocks counted before every row is there', { id: 'm4d', goal: 'square', given: { n: 30 } }, (s) => {
+    const op = stageOps(s).find((o) => o.op === 'fill')! as { rows: number };
+    op.rows = 2;
+  }, /counted before they are all there/],
+  ['4b: a row of blocks that is not there', { id: 'm4e', goal: 'square', given: { n: 30 } }, (s) => {
+    const op = stageOps(s).find((o) => o.op === 'fill')! as { rows: number };
+    op.rows = 4;
+  }, /fills rows of blocks that are not there/],
+  ['4b: blocks of 100 for a side that is not 20 to 90', { id: 'm4f', goal: 'square', given: { n: 30 } }, (s) => {
+    const p = s.pictures.find((x) => x.kind === 'blocks')! as { side: number };
+    p.side = 35;
+  }, /blocks of 10 only for a tens square/],
+  ['6b: tens-root blocks that are not the number', { id: 'm6b', goal: 'root', given: { N: 900 } }, (s) => {
+    const p = s.pictures.find((x) => x.kind === 'blocks')! as { side: number };
+    p.side = 40;
+  }, /rule 6b/],
+  ['10b: a digit puzzle whose square uses other digits', { id: 'm10b', goal: 'boundary', given: { N: 1000, digits: 4, greatest: false, uses: [2, 4, 0, 1] } }, (s) => {
+    s.given.uses = [2, 4, 0, 3];
+  }, /rule 10b/],
+  ['10c: a target that is not the greatest square with so many digits', { id: 'm10c', goal: 'nearest', given: { N: 1015, add: false, digits: 3 } }, (s) => {
+    s.given.digits = 4;
+  }, /rule 10c/],
+  ['13b: a last-two-digits knock-out on a number ending in 25', { id: 'm13c', goal: 'which', given: { options: [4628, 5665, 6241, 4003], not: false }, settle: [
+    { option: 0, as: 'lastDigit' }, { option: 1, as: 'lastTwo' }, { option: 2, as: 'lands', r: 79 }, { option: 3, as: 'lastDigit' },
+  ] }, (s) => {
+    // 3625 ends in 25 and is not a square either, so the answer stands; only the reason fails.
+    s.given.options = [4628, 3625, 6241, 4003];
+    (s.pictures.find((p) => p.kind === 'options') as { values: number[] }).values = [4628, 3625, 6241, 4003];
+  }, /3625's last two digits do not settle it/],
+  ['15b: two squares drawn that are not the two sides', { id: 'm15b', goal: 'twoSquares', given: { n: 15, m: 9, minus: true } }, (s) => {
+    s.given.m = 10;
+  }, /rule 15b/],
+  ['15b: a two-squares answer that is not the difference', { id: 'm15d', goal: 'twoSquares', given: { n: 15, m: 9, minus: true } }, (s) => {
+    s.expect.value = 145;
+  }, /answer is 144, not 145/],
+  ['15c: a square the question gives that is not drawn', { id: 'm15c', goal: 'rootOfSum', given: { n: 15, k: 64 } }, (s) => {
+    // 64 + 6 × 6 = 100 is still a square, but no square of side 6 is on the board.
+    s.given.n = 6;
+  }, /rule 15c/],
+  ['15c: a number from a sum of squares that is not its root', { id: 'm15e', goal: 'rootOfSum', given: { n: 3, m: 4 } }, (s) => {
+    s.expect.value = 6;
+  }, /answer is 5, not 6/],
   ['16: the answer not ringed', { id: 'm16', goal: 'square', given: { n: 14 } }, (s) => {
     for (const f of frames(s)) delete f.ringRow;
   }, /not ringed/],

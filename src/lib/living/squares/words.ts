@@ -115,4 +115,32 @@ export const W = {
   whichIs: (o: number) => `So ${o} is the square.`,
   whichCheckIs: (o: number, r: number) => `Check. The square root of ${o} is ${r}.`,
   whichCheckNot: (o: number, k: number) => `Check. ${o} sits between ${k} times ${k} and ${k + 1} times ${k + 1}.`,
+  whichFive: (o: number, t: number) => `${o} ends in ${t}. A square that ends in 5 always ends in 25, so ${o} is not a square.`,
+
+  // Tens squares: blocks of 10 by 10, each worth 100.
+  blocks: (s: number) => `A square ${s} on each side. Too many tiles to draw one by one, so we draw blocks of 10 by 10.`,
+  tensBlocks: (s: number, d: number) => `${s} is ${d} tens, so the square is ${d} rows of ${d} blocks. ${d} times ${d} is ${d * d}.`,
+  tensTotal: (c: number, v: number) => `Each block is 10 times 10, which is 100. ${c} blocks of 100 make ${v}.`,
+  tensHundreds: (n: number, c: number) => `${n} ends in two zeros: it is ${c} hundreds. Each block of 10 by 10 is 100.`,
+  tensRootSquare: (d: number, c: number) => `${c} blocks make a square: ${d} rows of ${d}. ${d} times ${d} is ${c}.`,
+  tensRootSide: (d: number, r: number) => `Each block is 10 on a side, so the side is ${d} tens: ${r}.`,
+
+  // Two squares, then their difference or their sum.
+  twoFirst: (n: number) => `First the square with ${n} on each side.`,
+  twoSecond: (m: number) => `Now the square with ${m} on each side.`,
+  twoMinus: (big: number, small: number, d: number) => `The difference is ${big} take away ${small}, which is ${d}.`,
+  twoPlus: (a: number, b: number, s: number) => `Together, ${a} plus ${b} is ${s}.`,
+  twoCheckMinus: (x: number, y: number, d: number) => `Check. ${x} squared take away ${y} squared is ${d}.`,
+  twoCheckPlus: (x: number, y: number, s: number) => `Check. ${x} squared plus ${y} squared is ${s}.`,
+
+  // A number found from its square.
+  sumPlus: (a: number, b: number, t: number) => `${a} plus ${b} is ${t}. So our number times itself is ${t}.`,
+  sumMinus: (a: number, b: number, t: number) => `${a} take away ${b} is ${t}. So our number times itself is ${t}.`,
+  sumBackPlus: (n: number, m: number, r: number) => `Check. ${n} squared plus ${m} squared is ${r} squared.`,
+  sumBackMinus: (n: number, r: number, m: number) => `Check. ${n} squared plus ${r} squared is ${m} squared.`,
+  sumBackK: (r: number, n: number, k: number) => `Check. ${r} squared take away ${n} squared is ${k}.`,
+
+  // The greatest square with so many digits, below a number.
+  boundaryDown: (n: number, digits: number) => `We want the greatest square with ${digits} digits, and it is below ${n}.`,
+  usesDigits: (v: number, digits: number[]) => `And ${v} uses just the digits ${digits.slice(0, -1).join(', ')} and ${digits[digits.length - 1]}.`,
 };
