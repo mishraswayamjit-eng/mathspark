@@ -10,11 +10,16 @@
  * yellow band between the tokens is the gap: it closes by the sum of the speeds when they come
  * towards each other, and by the difference when one catches up. Only transform and opacity
  * are animated; with reduced motion every move simply appears, finished.
+ *
+ * On the lesson stage the picture is enlarged as a whole and the working (the gap card and
+ * the ladder) sits beside or under it in the board type steps (./stageLayout.ts), as on the
+ * one-trip board.
  */
 
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import type { LivingBoardProps } from '../boardViews';
+import { useStageRoom } from '../tape/room';
 import { cursorsOf } from '@/lib/living/scene';
 import {
   BOARD_W, CARD_H, CLOCK_H, LABEL_ROW, LEDGER_ROW, NAME_W, TRACK_W, TRACK_X, journeyBoardAt, labelTop, labelWidth, ledgerLines,
@@ -24,7 +29,8 @@ import {
   LANE_H, LEGEND_ROW, closeLabel, legendText, pairClockX, pairLayout, pairTokenX, positions, roadX, type PairLayout,
 } from '@/lib/living/journey/pair';
 import type { JourneyPair, JourneyScene, MoverId } from '@/lib/living/journey/types';
-import { Brace, DONE, DRIVE_MAX_S, DRIVE_MIN_S, FILL, Label, PALE, POP_S, Ring, type Box } from './parts';
+import { Brace, DONE, DRIVE_MAX_S, DRIVE_MIN_S, FILL, Label, PALE, POP_S, Ring, StageCard, StageWork, TOPIC, freshSlots, widestTexts, type Box } from './parts';
+import { journeyStageLayout } from './stageLayout';
 
 const PAIR_TOKEN = 14;
 /** The back run is drawn darker, over the way out. */
@@ -56,7 +62,7 @@ function slotBoxes(layout: PairLayout): Map<string, Box> {
   return out;
 }
 
-export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingBoardProps<JourneyScene>) {
+export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMotion, size }: LivingBoardProps<JourneyScene>) {
   const pair = scene.pair as JourneyPair;
   const stageRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -70,6 +76,16 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
   const state = useMemo(() => journeyBoardAt(scene, cursor), [scene, cursor]);
   const all = useMemo(() => cursorsOf(scene), [scene]);
 
+  // ── The room: the stage layout on a wide lesson stage, the phone board elsewhere ──
+  const room = useStageRoom(stageRef, size);
+  const st = useMemo(() => {
+    if (!room) return null;
+    const picH = layout.cardY !== null ? layout.cardY - 4 : layout.ledgerY - 6;
+    const cards = layout.cardY !== null ? [`${closeLabel(pair)} ${widestTexts(scene).get('close') ?? '?'}`] : [];
+    return journeyStageLayout(picH, cards, cards.length, ledger, room);
+  }, [room, layout, scene, ledger, pair]);
+  const stKey = st ? `${st.mode}:${st.k}:${st.pic.x}:${st.pic.y}` : room === undefined ? 'unmeasured' : 'phone';
+
   useLayoutEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -82,7 +98,9 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
 
   // ── Moves ─────────────────────────────────────────────────────────────────
   useLayoutEffect(() => {
-    const board = boardRef.current;
+    // Not measured yet: the layout is about to change, so the move waits for it.
+    if (room === undefined) return;
+    const board = st ? stageRef.current : boardRef.current;
     if (!board) return;
     const q = (sel: string) => board.querySelector<HTMLElement>(sel);
     const qa = (sel: string) => Array.from(board.querySelectorAll<HTMLElement>(sel));
@@ -204,9 +222,9 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
     }
     prevRef.current = state;
     return () => tweens.forEach((tw) => tw.progress(1).kill());
-    // One run per move; the board state is derived from the cursor.
+    // One run per move (and again, still, when the layout changes); the board state is derived from the cursor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cursorKey, scale]);
+  }, [cursorKey, scale, stKey]);
 
   const colW = BOARD_W / layout.ledgerCols;
   const ring = Array.from(state.rings)[0];
@@ -219,16 +237,10 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
     ? { x: 4, y: layout.legendY + (who === 'B' ? LEGEND_ROW : 0) }
     : { x: 4 + legendW('A') + 12, y: layout.legendY });
   const pos = positions(pair);
+  const fresh = st ? freshSlots(state) : new Set<string>();
+  const unitName = st ? `absolute text-center text-[12px] font-extrabold ${TOPIC.textDeep}` : 'absolute text-center text-[12px] font-extrabold text-ink-muted';
 
-  return (
-    <div ref={stageRef} className="relative w-full overflow-hidden" style={{ height: layout.height * scale }}>
-      <div
-        ref={boardRef}
-        className="relative mx-auto font-sans text-ink"
-        style={{ width: BOARD_W, height: layout.height, transform: `scale(${scale})`, transformOrigin: 'top left' }}
-        role="img"
-        aria-label={scene.title}
-      >
+  const picture = (
         <div style={{ visibility: state.shown ? 'visible' : 'hidden' }}>
           {/* Who is who */}
           <div data-strip="" className="absolute inset-0">
@@ -237,7 +249,7 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
               return (
                 <div key={m.id} className="absolute flex items-center gap-[6px] text-[12px] font-extrabold whitespace-nowrap" style={{ left: p.x, top: p.y, height: LEGEND_ROW }}>
                   <span aria-hidden="true" className="inline-block rounded-full border-2 border-card" style={{ width: 12, height: 12, background: FILL[m.tone] }} />
-                  <span data-label={`speed:${m.id}`}>{legend(m.id)}</span>
+                  <span data-label={`speed:${m.id}`} className={fresh.has(`speed:${m.id}`) ? 'hlw mint' : undefined}>{legend(m.id)}</span>
                 </div>
               );
             })}
@@ -246,7 +258,7 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
           {/* The road: one lane each */}
           <div data-strip="" className="absolute inset-0">
             <div
-              className="absolute text-center text-[12px] font-extrabold text-ink-muted"
+              className={unitName}
               style={{ left: 0, top: layout.roadY, width: NAME_W, height: 2 * LANE_H, lineHeight: `${2 * LANE_H}px` }}
               aria-hidden="true"
             >
@@ -309,20 +321,20 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
               />
             ))}
             {layout.aLabels.map((p) => (
-              <Label key={p.slot} p={p} rowY={layout.aRowY} levels={layout.aLevels} above text={state.text.get(p.slot)} />
+              <Label key={p.slot} p={p} rowY={layout.aRowY} levels={layout.aLevels} above text={state.text.get(p.slot)} fresh={fresh.has(p.slot)} />
             ))}
             {layout.bLabels.map((p) => (
-              <Label key={p.slot} p={p} rowY={layout.bRowY} levels={2} above={false} text={state.text.get(p.slot)} />
+              <Label key={p.slot} p={p} rowY={layout.bRowY} levels={2} above={false} text={state.text.get(p.slot)} fresh={fresh.has(p.slot)} />
             ))}
             {layout.roadBraceY !== null && (
-              <Brace x={TRACK_X} w={TRACK_W} y={layout.roadBraceY} text={state.text.get('total:dist')} under={false} ringed={ring === 'total:dist'} />
+              <Brace x={TRACK_X} w={TRACK_W} y={layout.roadBraceY} text={state.text.get('total:dist')} under={false} ringed={ring === 'total:dist'} fresh={fresh.has('total:dist')} />
             )}
           </div>
 
           {/* The shared clock strip */}
           <div data-strip="" className="absolute inset-0">
             <div
-              className="absolute text-center text-[12px] font-extrabold text-ink-muted"
+              className={unitName}
               style={{ left: 0, top: layout.clockY, width: NAME_W, height: CLOCK_H, lineHeight: `${CLOCK_H}px` }}
               aria-hidden="true"
             >
@@ -350,12 +362,12 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
               style={{ left: TRACK_X - 2, top: layout.clockY - 7, width: 4, height: CLOCK_H + 10, background: 'var(--color-action-dark)' }}
             />
             {layout.timeLabels.map((p) => (
-              <Label key={p.slot} p={p} rowY={layout.timeRowY} levels={2} above={false} text={state.text.get(p.slot)} />
+              <Label key={p.slot} p={p} rowY={layout.timeRowY} levels={2} above={false} text={state.text.get(p.slot)} fresh={fresh.has(p.slot)} />
             ))}
             {layout.clockBraceY !== null && (
-              <Brace x={TRACK_X} w={TRACK_W} y={layout.clockBraceY} text={state.text.get('total:time')} under ringed={ring === 'total:time'} />
+              <Brace x={TRACK_X} w={TRACK_W} y={layout.clockBraceY} text={state.text.get('total:time')} under ringed={ring === 'total:time'} fresh={fresh.has('total:time')} />
             )}
-            {layout.cardY !== null && (
+            {!st && layout.cardY !== null && (
               <div
                 data-label="close"
                 className="absolute left-1/2 -translate-x-1/2 rounded-[12px] border-2 border-ink bg-card px-[12px] text-[14px] font-extrabold whitespace-nowrap"
@@ -369,6 +381,40 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
 
           {ringBox && <div className="absolute" style={{ left: 0, top: 0 }}><Ring box={ringBox} /></div>}
         </div>
+  );
+
+  return (
+    <div
+      ref={stageRef}
+      data-board-fit="stage"
+      data-board-layout={st ? st.mode : undefined}
+      className={st ? 'relative w-full overflow-hidden bg-paper font-sans text-ink' : 'relative w-full overflow-hidden'}
+      style={{ height: st ? st.height : layout.height * scale }}
+      role={st ? 'img' : undefined}
+      aria-label={st ? scene.title : undefined}
+    >
+      {st ? (
+        <>
+          <div className="absolute" style={{ left: st.pic.x, top: st.pic.y, width: BOARD_W * st.k, height: st.picH * st.k }}>
+            <div className="relative" style={{ width: BOARD_W, height: st.picH, zoom: st.k }}>{picture}</div>
+          </div>
+          <StageWork st={st} ledger={ledger} state={state}>
+            {layout.cardY !== null && (
+              <StageCard st={st} label="close" hidden={!closeText} muted={closeText === '?'} ring={ring === 'close'}>
+                {label} <span className={fresh.has('close') && closeText !== '?' ? 'hlw mint' : undefined}>{closeText ?? ''}</span>
+              </StageCard>
+            )}
+          </StageWork>
+        </>
+      ) : (
+      <div
+        ref={boardRef}
+        className="relative mx-auto font-sans text-ink"
+        style={{ width: BOARD_W, height: layout.height, transform: `scale(${scale})`, transformOrigin: 'top left' }}
+        role="img"
+        aria-label={scene.title}
+      >
+        {picture}
 
         {ledger.map((line, i) => {
           const shown = i < state.ledger.length;
@@ -394,6 +440,7 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
           );
         })}
       </div>
+      )}
     </div>
   );
 }
