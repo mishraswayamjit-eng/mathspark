@@ -46,6 +46,7 @@ import VoiceSettingsButton from '@/components/voice/VoiceSettingsButton';
 import type { LadderInfo } from '@/lib/practice/ladderTypes';
 import { ladderAfterAnswer } from '@/lib/practice/ladder';
 import { TOPIC_TREE } from '@/data/topicTree';
+import { chapterForPractice } from '@/lib/chapters/offer';
 
 /** How long an open question can sit untouched before the tutor says something, once. */
 const IDLE_SECONDS = 40;
@@ -123,6 +124,14 @@ export default function PracticePage() {
   // One topic of a keyed grade is served by the topic ladder, which sets the
   // difficulty itself: the "could you solve these?" question has no say there.
   const onLadderPath = focusNode !== undefined && /^grade\d+$/.test(topicId);
+  // "Pick a chapter": the chapter this session keeps to, from the link (`chapter=<id>`).
+  // Only a chapter of this very topic, in a grade that offers chapters, counts; anything
+  // else is ignored and the whole topic is practised, as before. It lives in the address
+  // only, so "Practise again" and a reload keep it. The server checks it again.
+  const chapterParam = searchParams.get('chapter') ?? '';
+  const chapter = chapterParam ? chapterForPractice(topicId, subTopicParam, chapterParam) : null;
+  const chapterId = chapter ? chapter.id : '';
+  const chapterEncoded = chapterId ? `&chapter=${encodeURIComponent(chapterId)}` : '';
   const confidenceKey = `mathspark_confidence_${topicId}${wantedKey ? `_${wantedKey}` : ''}`;
 
   // ── Core state ─────────────────────────────────────────────────────────────
@@ -337,7 +346,7 @@ export default function PracticePage() {
     const subTopicEncoded = subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : '';
     const confidence = confidenceRef.current;
     const confidenceEncoded = confidence === 'low' || confidence === 'high' ? `&confidence=${confidence}` : '';
-    const url = `/api/questions/next?topicId=${topicId}${subTopicEncoded}${confidenceEncoded}${excludeParam ? `&exclude=${excludeParam}` : ''}`;
+    const url = `/api/questions/next?topicId=${topicId}${subTopicEncoded}${chapterEncoded}${confidenceEncoded}${excludeParam ? `&exclude=${excludeParam}` : ''}`;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
     let res: Response;
@@ -377,7 +386,7 @@ export default function PracticePage() {
     // Client-side duplicate guard: reject if we've already shown this question
     if (seenQuestionIdsRef.current.has(q.id)) return null;
     return q;
-  }, [topicId, subTopicParam, router]);
+  }, [topicId, subTopicParam, chapterEncoded, router]);
 
   // Ask the confidence question at most once per topic per day, and never on
   // the topic ladder (it would change nothing there).
@@ -853,7 +862,7 @@ export default function PracticePage() {
     // questions; anything else that is not OK means it could not be loaded.
     let topicIsEmpty = false;
     const fetchFirst = (): Promise<PracticeQuestion> =>
-      fetch(`/api/questions/next?topicId=${topicId}${subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : ''}`)
+      fetch(`/api/questions/next?topicId=${topicId}${subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : ''}${chapterEncoded}`)
         .then((r) => {
           if (r.status === 404) topicIsEmpty = true;
           // Signed out: the child signs in again and comes back.
@@ -1547,6 +1556,8 @@ export default function PracticePage() {
         whatsNextSuggestions={whatsNextSuggestions}
         onPractiseAgain={resetLesson}
         topicId={focusNode ? focusNode.id : topicId}
+        chapterName={chapter ? chapter.name : undefined}
+        anotherChapterHref={chapter && focusNode ? `/topic/${encodeURIComponent(focusNode.id)}#pick-a-chapter` : undefined}
         shareData={studentId ? {
           studentId,
           studentName,
@@ -1737,6 +1748,7 @@ export default function PracticePage() {
       topic={stickerTopic}
       title={barTitle}
       subtitle={subTitle}
+      chapterName={chapter ? chapter.name : undefined}
       progress={progressStrip}
       right={<><XpChip xp={xp} />{voiceButton}</>}
     />

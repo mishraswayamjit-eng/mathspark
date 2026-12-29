@@ -1,8 +1,9 @@
 /**
  * Chapters: the finer pieces a child could pick inside a topic (Grades 4 and 5).
  *
- * Content foundation only. Nothing in the app calls this yet; see
- * design/next-level/pick-a-chapter.md for how practice could use it.
+ * Used by "Pick a chapter" (design/next-level/pick-a-chapter.md): which grades offer
+ * chapters and the check on practice's `chapter` parameter are in ./offer.ts, the topic
+ * page's counts in ./counts.ts, and the pool filter in src/lib/adaptive.ts.
  *
  * Everything here is pure and deterministic: no database, no model, no network.
  * The question bank (data/bank) is not bundled with the app's routes, so question

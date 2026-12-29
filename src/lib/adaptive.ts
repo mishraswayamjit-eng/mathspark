@@ -3,6 +3,7 @@ import { isEqualSurfacingEnabled } from './llm/featureFlags';
 import { matchesSubTopicKey } from './sharedUtils';
 import { shuffle } from './shuffle';
 import { getTopicsForGrade } from '@/data/topicTree';
+import { chapterFor, type Chapter, type ChapterQuestion } from './chapters';
 import type { Difficulty } from '@/types';
 import {
   LADDER_WINDOW_DAYS,
@@ -144,6 +145,16 @@ export async function getNextQuestion(
  * the child meets Easy, then Medium, then Hard, then real exam questions. In
  * every other case `ladder` is null and the pick is exactly the one described
  * above. Set `TOPIC_LADDER=off` to switch the ladder off everywhere.
+ *
+ * `chapter` ("Pick a chapter"): the caller has already checked it belongs to this
+ * topic (`chapterForPractice` in src/lib/chapters/offer.ts). It limits the topic's
+ * pool to the questions `chapterFor` puts in that chapter, before anything else is
+ * decided, so every rule above holds inside the chapter (seen window, usable rows,
+ * source kill-switches and ranking, the ladder). On the ladder, the child's place is
+ * worked out from their answers in the chapter. Only on this path does the light read
+ * also take `questionText` and `questionLatex` (the classifier reads them). Without
+ * `chapter` nothing changes. It is used only for focused practice on one topic (with
+ * `subTopicKey`), never for whole-grade practice.
  */
 export async function getNextQuestionWithLadder(
   studentId: string,
@@ -151,7 +162,17 @@ export async function getNextQuestionWithLadder(
   clientExcludeIds: string[] = [],
   subTopicKey: string = '',
   confidence?: 'low' | 'high',
+  chapter: Chapter | null = null,
 ) {
+  // The chapter to keep to: only with a topic key, as the caller checked.
+  const inChapter: ((q: ChapterQuestion) => boolean) | null =
+    chapter && subTopicKey
+      ? (q) => {
+          const c = chapterFor(q);
+          return c !== null && c.id === chapter.id;
+        }
+      : null;
+
   // Session window: midnight today → midnight tomorrow (drives streak/difficulty).
   // "Today" is the child's day in India, not the server's (which runs in UTC).
   const todayStart = indiaDayStart(new Date());
@@ -196,11 +217,18 @@ export async function getNextQuestionWithLadder(
     // Parallel DB reads. The topic is read whole but light (three short
     // columns), so a topic of any size is reached; full rows are fetched below
     // only for the questions that can be served now.
+    const lightWhere = { topicId, ...inKey, ...USABLE_QUESTION_FILTER, ...aiSourceFilter() };
     const [lightPool, sessionAttempts, progress, misconceptionAttempts] = await Promise.all([
-      prisma.question.findMany({
-        where: { topicId, ...inKey, ...USABLE_QUESTION_FILTER, ...aiSourceFilter() },
-        select: { id: true, subTopic: true, nodeId: true },
-      }),
+      // On the chapter path the read also takes the two text columns the classifier needs.
+      inChapter
+        ? prisma.question.findMany({
+            where: lightWhere,
+            select: { id: true, subTopic: true, nodeId: true, questionText: true, questionLatex: true },
+          })
+        : prisma.question.findMany({
+            where: lightWhere,
+            select: { id: true, subTopic: true, nodeId: true },
+          }),
 
       prisma.attempt.findMany({
         where: {
@@ -231,7 +259,8 @@ export async function getNextQuestionWithLadder(
     // and not in this lesson, or, when every question has been seen, the ones
     // not in this lesson (the absolute fallback below serves from those).
     const FULL_READ = 200;
-    const poolIds = lightPool.filter(belongs).map((q) => q.id);
+    const inPool = lightPool.filter(belongs);
+    const poolIds = (inChapter ? inPool.filter(inChapter) : inPool).map((q) => q.id);
     const seenBefore = new Set<string>(clientExcludeIds);
     for (const a of sessionAttempts) seenBefore.add(a.questionId);
     let candidateIds = poolIds.filter((id) => !seenBefore.has(id));
@@ -429,13 +458,23 @@ export async function getNextQuestionWithLadder(
 
     const ladderWindowStart = new Date(todayStart.getTime() - LADDER_WINDOW_DAYS * DAY_MS);
 
+    const lightWhere = { ...inTopic, ...USABLE_QUESTION_FILTER, ...aiSourceFilter() };
     const [lightPool, windowAttempts] = await Promise.all([
       // The whole topic, light columns only: the ladder needs every band's size,
-      // and `take: 200` on full rows would cut large topics short.
-      prisma.question.findMany({
-        where: { ...inTopic, ...USABLE_QUESTION_FILTER, ...aiSourceFilter() },
-        select: { id: true, subTopic: true, difficulty: true, source: true, nodeId: true },
-      }),
+      // and `take: 200` on full rows would cut large topics short. On the chapter
+      // path the read also takes the two text columns the classifier needs.
+      inChapter
+        ? prisma.question.findMany({
+            where: lightWhere,
+            select: {
+              id: true, subTopic: true, difficulty: true, source: true, nodeId: true,
+              questionText: true, questionLatex: true,
+            },
+          })
+        : prisma.question.findMany({
+            where: lightWhere,
+            select: { id: true, subTopic: true, difficulty: true, source: true, nodeId: true },
+          }),
       prisma.attempt.findMany({
         where: {
           studentId,
@@ -452,9 +491,14 @@ export async function getNextQuestionWithLadder(
       }),
     ]);
 
-    const pool = lightPool.filter((q) => belongs(q.id, q.subTopic, q.nodeId));
+    const inTopicPool = lightPool.filter((q) => belongs(q.id, q.subTopic, q.nodeId));
+    const pool = inChapter ? inTopicPool.filter(inChapter) : inTopicPool;
     if (pool.length === 0) return null;
-    const topicAttempts = windowAttempts.filter((a) => belongs(a.questionId, a.question.subTopic, a.question.nodeId));
+    // In a chapter, only the answers to the chapter's questions place the child on its ladder.
+    const chapterIds = inChapter ? new Set<string>(pool.map((q) => q.id)) : null;
+    const topicAttempts = windowAttempts.filter(
+      (a) => belongs(a.questionId, a.question.subTopic, a.question.nodeId) && (!chapterIds || chapterIds.has(a.questionId)),
+    );
 
     // "Already doing well": the child's last 10 answers in this grade before
     // they began this topic (or up to now, if they have not begun). Fixed once
