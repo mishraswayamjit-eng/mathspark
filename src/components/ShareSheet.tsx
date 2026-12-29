@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
 import { ShareCard } from './ShareCard';
 import type { ShareCardData } from './ShareCard';
 import IconButton from '@/components/ui/IconButton';
+import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import ListRow from '@/components/ui/ListRow';
 import Icon, { type IconName } from '@/components/ui/Icon';
 
@@ -288,56 +289,3 @@ function ShareOption({
   );
 }
 
-// ── Dialog focus ──────────────────────────────────────────────────────────────
-// There is no shared dialog part yet, so this sheet keeps its own: focus moves
-// into the sheet, Tab and Shift+Tab stay inside it, Escape closes it, and focus
-// goes back to the button that opened it.
-
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-function useDialogFocus(ref: RefObject<HTMLElement>, onClose: () => void) {
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const focusables = () =>
-      Array.from(node.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.getClientRects().length > 0);
-
-    (focusables()[0] ?? node).focus();
-
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeRef.current();
-        return;
-      }
-      if (e.key !== 'Tab' || !node) return;
-      const list = focusables();
-      if (list.length === 0) {
-        e.preventDefault();
-        node.focus();
-        return;
-      }
-      const first = list[0];
-      const last = list[list.length - 1];
-      const active = document.activeElement;
-      if (e.shiftKey && (active === first || !node.contains(active))) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && (active === last || !node.contains(active))) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      if (opener && document.contains(opener)) opener.focus();
-    };
-  }, [ref]);
-}
