@@ -22,7 +22,7 @@ import { useStudent } from '@/components/shell/StudentProvider';
 function PanelLoading() {
   return (
     <div
-      className="fixed z-[70] flex flex-col items-center justify-center gap-3 bg-paper border-ink bottom-0 left-[var(--shell-left,0px)] right-0 max-w-lg mx-auto rounded-t-card border-t-2 border-x-2 h-[56dvh] min-[1360px]:left-auto min-[1360px]:right-4 min-[1360px]:bottom-4 min-[1360px]:mx-0 min-[1360px]:w-[400px] min-[1360px]:max-w-none min-[1360px]:h-[min(78dvh,700px)] min-[1360px]:rounded-card min-[1360px]:border-2 min-[1360px]:shadow-hard"
+      className="fixed z-[70] flex flex-col items-center justify-center gap-3 bg-paper border-ink bottom-0 left-[var(--shell-left,0px)] right-0 max-w-[512px] mx-auto rounded-t-card border-t-2 border-x-2 h-[56dvh] min-[1360px]:left-auto min-[1360px]:right-4 min-[1360px]:bottom-4 min-[1360px]:mx-0 min-[1360px]:w-[400px] min-[1360px]:max-w-none min-[1360px]:h-[min(78dvh,700px)] min-[1360px]:rounded-card min-[1360px]:border-2 min-[1360px]:shadow-hard"
       role="dialog"
       aria-label="Sparky chat"
       aria-busy="true"
@@ -104,12 +104,12 @@ export default function SparkyWidget() {
           onTouchStart={preloadSparkyPanel}
           onFocus={preloadSparkyPanel}
           aria-label="Ask Sparky"
-          className="fixed right-4 z-[55] bg-white border-2 border-ink rounded-full p-1.5 shadow-hard-sm active:scale-95 transition-transform tab:hidden"
+          className="fixed right-4 z-[55] bg-card border-2 border-ink rounded-full p-1.5 shadow-hard-sm active:scale-95 transition-transform tab:hidden"
           style={{ bottom: 'calc(max(var(--shell-bottom, 0px), env(safe-area-inset-bottom, 0px)) + 12px)' }}
         >
           <Sparky mood="happy" size={44} />
-          <span className="absolute -top-1 -right-1 w-4 h-4 bg-action rounded-full border-2 border-white flex items-center justify-center">
-            <span className="text-white text-[9px] font-extrabold" aria-hidden="true">?</span>
+          <span className="absolute -top-1 -right-1 w-5 h-5 bg-action rounded-full border-2 border-card flex items-center justify-center">
+            <span className="text-white text-caption leading-none font-extrabold" aria-hidden="true">?</span>
           </span>
         </button>
       )}

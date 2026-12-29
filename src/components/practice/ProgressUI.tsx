@@ -26,8 +26,8 @@ export const LessonJourney = React.memo(function LessonJourney({
             ? 'bg-success-soft border-success text-success'
             : 'bg-retry-soft border-retry text-retry'
           : isCurrent
-          ? 'bg-white border-ink text-ink shadow-hard-xs'
-          : 'bg-white border-line text-ink-muted';
+          ? 'bg-card border-ink text-ink shadow-hard-xs'
+          : 'bg-card border-line text-ink-muted';
 
         const lineCls = i < currentIdx || isDone ? 'bg-action' : 'bg-line';
 

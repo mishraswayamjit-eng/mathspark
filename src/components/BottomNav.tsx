@@ -111,7 +111,7 @@ function RailFoot({ focus }: { focus: boolean }) {
       }`}
     >
       {wide && (
-        <p className="hidden lap:block bg-white/10 rounded-control p-3 text-label text-white/90">
+        <p className="hidden lap:block bg-card/10 rounded-control p-3 text-label text-white/90">
           <span className="block font-display text-body text-sparky">Sparky&apos;s tip</span>
           Little and often wins. Ten minutes today keeps your streak glowing.
         </p>

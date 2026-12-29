@@ -524,8 +524,8 @@ export default function TestSessionView(props: TestSessionViewProps) {
         right={
           <div className="flex items-center gap-3 shrink-0">
             {/* A count of answers given, not a score */}
-            <span className="text-caption font-bold text-white/70">
-              <span aria-hidden="true">✎ </span>
+            <span className="inline-flex items-center gap-1 text-caption font-bold text-white/70">
+              <Icon name="edit" size={16} tone="none" />
               <span className="sr-only">Answered </span>
               {answered}/{totalQ}
             </span>

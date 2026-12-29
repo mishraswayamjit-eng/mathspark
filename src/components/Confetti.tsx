@@ -2,7 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const COLORS = ['#58CC02', '#1CB0F6', '#FF9600', '#FF4B4B', '#FFC800', '#CE82FF'];
+// Design-token colours (src/app/tokens.css), used as inline backgrounds.
+const COLORS = [
+  'var(--color-success)',
+  'var(--color-action)',
+  'var(--color-topic-parts)',
+  'var(--color-retry)',
+  'var(--color-star)',
+  'var(--color-topic-algebra)',
+];
 
 interface Particle {
   id: number;
