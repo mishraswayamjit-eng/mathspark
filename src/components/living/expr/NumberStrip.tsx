@@ -19,11 +19,16 @@ import type { LivingBoardProps } from '../boardViews';
  * After a "which way?" choice that goes the other way, a dashed hop goes that way, a
  * ghost marker lands where it would, and a "≠" shakes over it. Only transform, opacity
  * and stroke offsets animate; with reduced motion everything simply appears.
+ *
+ * `big` (the lesson stage): the same strip drawn half as big again, so its numbers are
+ * 17px or more. Every length below is multiplied by K.
  */
 
-const PAD = 16;
-const AXIS_Y = 52;
-const HEIGHT = 76;
+const PAD_1 = 16;
+const AXIS_Y_1 = 52;
+const HEIGHT_1 = 76;
+/** How much bigger the stage strip is. */
+const BIG_K = 1.55;
 
 interface Props {
   scene: ExprScene;
@@ -35,44 +40,56 @@ interface Props {
   miss: LivingBoardProps['miss'];
   /** When the hop should start, and how long it takes, in seconds (to land with the ladder's result). */
   timing: { delay: number; duration: number };
+  /** The lesson stage: drawn BIG_K times bigger. */
+  big?: boolean;
 }
 
+/** The drawing's scale: k (1, or BIG_K on the stage) and the axis's height. */
+interface Geo { k: number; axisY: number }
+const geoOf = (big: boolean): Geo => {
+  const k = big ? BIG_K : 1;
+  return { k, axisY: AXIS_Y_1 * k };
+};
+
 /** The arc of a hop: from x1 to x2, rising higher for longer hops. */
-function arcOf(x1: number, x2: number): { d: string; cx: number; cy: number; top: number } {
+function arcOf(x1: number, x2: number, g: Geo): { d: string; cx: number; cy: number; top: number } {
+  const AXIS_Y = g.axisY;
   const span = Math.abs(x2 - x1);
-  const h = Math.max(12, Math.min(30, span * 0.45));
+  const h = Math.max(12 * g.k, Math.min(30 * g.k, span * 0.45));
   const cx = (x1 + x2) / 2;
   const cy = AXIS_Y - 2 * h;
   return { d: `M ${x1} ${AXIS_Y} Q ${cx} ${cy} ${x2} ${AXIS_Y}`, cx, cy, top: AXIS_Y - h };
 }
 
 /** A point on the arc at t (0 to 1). */
-function along(x1: number, x2: number, cx: number, cy: number, t: number): { x: number; y: number } {
+function along(x1: number, x2: number, cx: number, cy: number, t: number, g: Geo): { x: number; y: number } {
+  const AXIS_Y = g.axisY;
   const u = 1 - t;
   return { x: u * u * x1 + 2 * u * t * cx + t * t * x2, y: u * u * AXIS_Y + 2 * u * t * cy + t * t * AXIS_Y };
 }
 
 /** How far short of the landing point a hop's arrowhead stops, so the marker (r 7, a 2 px rim) never hides it. */
-const HEAD_GAP = 11;
+const HEAD_GAP_1 = 11;
 
 /**
  * A hop drawn as far as its arrowhead: the arc from x1 stops HEAD_GAP short of where it
  * lands (the marker sits there), and the arrowhead's tip is that stopping point, pointing
  * along the arc.
  */
-function hopShape(x1: number, x2: number): { d: string; head: string; cx: number; top: number } {
-  const { cx, cy, top } = arcOf(x1, x2);
+function hopShape(x1: number, x2: number, g: Geo): { d: string; head: string; cx: number; top: number } {
+  const AXIS_Y = g.axisY;
+  const { cx, cy, top } = arcOf(x1, x2, g);
   // The last point on the arc at least HEAD_GAP from the landing point.
   let lo = 0;
   let hi = 1;
   for (let i = 0; i < 24; i++) {
     const mid = (lo + hi) / 2;
-    const p = along(x1, x2, cx, cy, mid);
-    if (Math.hypot(p.x - x2, p.y - AXIS_Y) > HEAD_GAP) lo = mid;
+    const p = along(x1, x2, cx, cy, mid, g);
+    if (Math.hypot(p.x - x2, p.y - AXIS_Y) > HEAD_GAP_1 * g.k) lo = mid;
     else hi = mid;
   }
   const t = lo;
-  const end = along(x1, x2, cx, cy, t);
+  const end = along(x1, x2, cx, cy, t, g);
   // The arc from 0 to t is itself a quadratic, with its control point part way to (cx, cy).
   const qx = x1 + t * (cx - x1);
   const qy = AXIS_Y + t * (cy - AXIS_Y);
@@ -83,14 +100,19 @@ function hopShape(x1: number, x2: number): { d: string; head: string; cx: number
   const len = Math.hypot(tx, ty) || 1;
   const ux = tx / len;
   const uy = ty / len;
-  const s = 5.5;
+  const s = 5.5 * g.k;
   const bx = end.x - ux * s * 1.4;
   const by = end.y - uy * s * 1.4;
   const head = `M ${end.x} ${end.y} L ${bx - uy * s} ${by + ux * s} L ${bx + uy * s} ${by - ux * s} Z`;
   return { d, head, cx, top };
 }
 
-export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, reducedMotion, miss, timing }: Props) {
+export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, reducedMotion, miss, timing, big = false }: Props) {
+  const geo = geoOf(big);
+  const K = geo.k;
+  const AXIS_Y = geo.axisY;
+  const PAD = PAD_1 * K;
+  const HEIGHT = HEIGHT_1 * K;
   const wrapRef = useRef<HTMLDivElement>(null);
   const markerRef = useRef<SVGGElement>(null);
   const markerLabelRef = useRef<SVGTextElement>(null);
@@ -117,7 +139,7 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
   for (let v = min; v <= max; v += step) ticks.push(v);
   // Number the ticks that fit (always 0), leaving room round the marker's own label.
   const gap = ticks.length > 1 ? (width - 2 * PAD) / (ticks.length - 1) : width;
-  const every = [1, 2, 5, 10].find((k) => gap * k >= 22) ?? 10;
+  const every = [1, 2, 5, 10].find((k) => gap * k >= 22 * K) ?? 10;
   const playing = scene.lines[cursor.line]?.frames[cursor.frame];
   const current = state.hops.length > 0 && playing?.hop === state.hops[state.hops.length - 1].hop ? state.hops[state.hops.length - 1] : null;
 
@@ -139,7 +161,7 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
       const to = stripNumber(current.hop.to);
       const x1 = x(from);
       const x2 = x(to);
-      const { cx, cy } = arcOf(x1, x2);
+      const { cx, cy } = arcOf(x1, x2, geo);
       const path = hopG.querySelector<SVGPathElement>('[data-arc]');
       const rest = Array.from(hopG.querySelectorAll<SVGElement>('[data-after]'));
       if (path) tweens.push(gsap.fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: timing.duration, delay: timing.delay, ease: 'power1.inOut' }));
@@ -150,7 +172,7 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
       tweens.push(gsap.to(p, {
         t: 1, duration: timing.duration, delay: timing.delay, ease: 'power1.inOut',
         onUpdate: () => {
-          const pt = along(x1, x2, cx, cy, p.t);
+          const pt = along(x1, x2, cx, cy, p.t, geo);
           gsap.set(marker, { x: pt.x - x2, y: pt.y - AXIS_Y });
         },
       }));
@@ -199,14 +221,14 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
   const hopView = (h: { hop: ExprHop }, live: boolean, key: string) => {
     const x1 = x(stripNumber(h.hop.from));
     const x2 = x(stripNumber(h.hop.to));
-    const { d, head, cx, top } = hopShape(x1, x2);
+    const { d, head, cx, top } = hopShape(x1, x2, geo);
     const ink = live ? 'var(--color-action)' : 'var(--color-ink-muted)';
     return (
       <g key={key} ref={live ? hopRef : undefined} opacity={live ? 1 : 0.35}>
-        <path data-arc="" d={d} fill="none" stroke={ink} strokeWidth={live ? 2.5 : 1.5} strokeLinecap="round" pathLength={1} strokeDasharray={1} />
+        <path data-arc="" d={d} fill="none" stroke={ink} strokeWidth={(live ? 2.5 : 1.5) * K} strokeLinecap="round" pathLength={1} strokeDasharray={1} />
         <path data-after="" d={head} fill={ink} strokeLinejoin="round" stroke={ink} strokeWidth={1} />
         {live && (
-          <text data-after="" x={cx} y={top - 5} textAnchor="middle" fontSize={13} fontWeight={700} fill={ink}>
+          <text data-after="" x={cx} y={top - 5 * K} textAnchor="middle" fontSize={13 * K} fontWeight={700} fill={ink}>
             {h.hop.by}
           </text>
         )}
@@ -218,17 +240,17 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
     <div ref={wrapRef} className="relative w-full" style={{ height: HEIGHT }} aria-hidden="true">
       {width > 0 && (
         <svg width={width} height={HEIGHT} className="block overflow-visible font-display">
-          <line x1={PAD - 6} y1={AXIS_Y} x2={width - PAD + 6} y2={AXIS_Y} stroke="var(--color-line)" strokeWidth={2} strokeLinecap="round" />
+          <line x1={PAD - 6 * K} y1={AXIS_Y} x2={width - PAD + 6 * K} y2={AXIS_Y} stroke="var(--color-line)" strokeWidth={2 * K} strokeLinecap="round" />
           {ticks.map((v) => {
             const zero = v === 0;
             // The marker's own label (and a ghost's) stands in for the tick labels close by.
             const busy = [markerAt, wrongTo].filter((b): b is number => b !== null);
-            const labelled = (v / step) % every === 0 && busy.every((b) => Math.abs(x(v) - x(b)) >= 24);
+            const labelled = (v / step) % every === 0 && busy.every((b) => Math.abs(x(v) - x(b)) >= 24 * K);
             return (
               <g key={v}>
-                <line x1={x(v)} x2={x(v)} y1={AXIS_Y - (zero ? 7 : 4)} y2={AXIS_Y + (zero ? 7 : 4)} stroke={zero ? 'var(--color-ink)' : 'var(--color-ink-muted)'} strokeWidth={zero ? 2 : 1} />
+                <line x1={x(v)} x2={x(v)} y1={AXIS_Y - (zero ? 7 : 4) * K} y2={AXIS_Y + (zero ? 7 : 4) * K} stroke={zero ? 'var(--color-ink)' : 'var(--color-ink-muted)'} strokeWidth={(zero ? 2 : 1) * K} />
                 {labelled && (
-                  <text x={x(v)} y={AXIS_Y + 19} textAnchor="middle" fontSize={11} fill={zero ? 'var(--color-ink)' : 'var(--color-ink-muted)'} fontWeight={zero ? 700 : 400}>
+                  <text x={x(v)} y={AXIS_Y + 19 * K} textAnchor="middle" fontSize={11 * K} fill={zero ? 'var(--color-ink)' : 'var(--color-ink-muted)'} fontWeight={zero ? 700 : 400}>
                     {v < 0 ? '−' + Math.abs(v) : v}
                   </text>
                 )}
@@ -239,25 +261,25 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
           {current && hopView(current, true, 'live')}
           {wrong && (
             <g ref={missRef} key={wrong.key} opacity={0}>
-              <path data-arc="" d={arcOf(x(wrong.from), x(wrong.to)).d} fill="none" stroke="var(--color-retry)" strokeWidth={2} strokeDasharray="0.04 0.03" pathLength={1} />
+              <path data-arc="" d={arcOf(x(wrong.from), x(wrong.to), geo).d} fill="none" stroke="var(--color-retry)" strokeWidth={2 * K} strokeDasharray="0.04 0.03" pathLength={1} />
               <g data-dot="">
-                <circle cx={x(wrong.to)} cy={AXIS_Y} r={6} fill="var(--color-retry-soft)" stroke="var(--color-retry)" strokeWidth={2} />
-                <text x={x(wrong.to)} y={AXIS_Y + 19} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--color-retry)">
+                <circle cx={x(wrong.to)} cy={AXIS_Y} r={6 * K} fill="var(--color-retry-soft)" stroke="var(--color-retry)" strokeWidth={2 * K} />
+                <text x={x(wrong.to)} y={AXIS_Y + 19 * K} textAnchor="middle" fontSize={12 * K} fontWeight={700} fill="var(--color-retry)">
                   {wrong.to < 0 ? '−' + Math.abs(wrong.to) : wrong.to}
                 </text>
               </g>
               <g data-neq="">
-                <rect x={x(wrong.to) - 9} y={AXIS_Y - 30} width={18} height={18} rx={5} fill="var(--color-retry-soft)" />
-                <text x={x(wrong.to)} y={AXIS_Y - 16} textAnchor="middle" fontSize={15} fontWeight={800} fill="var(--color-retry)">≠</text>
+                <rect x={x(wrong.to) - 9 * K} y={AXIS_Y - 30 * K} width={18 * K} height={18 * K} rx={5 * K} fill="var(--color-retry-soft)" />
+                <text x={x(wrong.to)} y={AXIS_Y - 16 * K} textAnchor="middle" fontSize={15 * K} fontWeight={800} fill="var(--color-retry)">≠</text>
               </g>
             </g>
           )}
           {markerAt !== null && (
             <g transform={`translate(${x(markerAt)} 0)`}>
               <g ref={markerRef}>
-                <circle cx={0} cy={AXIS_Y} r={7} fill="var(--color-action)" stroke="var(--color-card)" strokeWidth={2} />
+                <circle cx={0} cy={AXIS_Y} r={7 * K} fill="var(--color-action)" stroke="var(--color-card)" strokeWidth={2 * K} />
               </g>
-              <text ref={markerLabelRef} x={0} y={AXIS_Y + 19} textAnchor="middle" fontSize={13} fontWeight={800} fill="var(--color-action)">
+              <text ref={markerLabelRef} x={0} y={AXIS_Y + 19 * K} textAnchor="middle" fontSize={13 * K} fontWeight={800} fill="var(--color-action)">
                 {markerAt < 0 ? '−' + Math.abs(markerAt) : markerAt}
               </text>
             </g>
