@@ -20,205 +20,258 @@ const TOPIC_SHORT: Record<string, string> = {
   'dh': 'Data Handling',
 };
 
-export interface ReportTopic {
-  id: string;
+/** The short name a parent sees for a topic. */
+export function reportTopicName(topicId: string, fullName: string | undefined): string {
+  return TOPIC_SHORT[topicId] ?? fullName ?? 'Maths';
+}
+
+// ─── Weekly report ───────────────────────────────────────────────────────────
+// The words follow two rules. The numbers are small and exactly what was
+// counted: questions answered, days practised, streak. And nothing says the
+// child is weak or failed: the email says where they are and what helps next.
+
+export interface ReportWeekTopic {
   name: string;
-  mastery: string;
-  attempted: number;
+  answered: number;
   correct: number;
 }
 
+export interface ReportProof {
+  topicName: string;
+  /** India-time weekday names, e.g. "Monday". */
+  missedDay: string;
+  missedText: string;
+  solvedDay: string;
+  solvedText: string;
+}
+
 export interface ReportInput {
-  studentId: string;
   studentName: string;
-  weeklyCorrect: number;  // correct answers in last 7 days
-  totalSolved: number;    // all-time correct
-  totalAttempted: number; // all-time attempted
+  /** Answers given in the last 7 days, and how many of them were right. */
+  questionsAnswered: number;
+  questionsCorrect: number;
+  /** Different days with at least one answer in the last 7 days. */
+  daysPractised: number;
   streakDays: number;
-  topicsMastered: number;
-  topics: ReportTopic[];
-  appUrl: string;         // e.g. https://mathspark-five.vercel.app
+  /** Topics practised this week, most answered first (the first three are shown). */
+  topics: ReportWeekTopic[];
+  /** Topics that moved up a band this week (labels from src/lib/masteryBand.ts). */
+  bandMoves: Array<{ name: string; from: string; to: string }>;
+  /** The one topic a little more practice would help most, or null. */
+  helpsNext: string | null;
+  /** One missed-then-solved pair from the child's own week, or null. */
+  proof: ReportProof | null;
   /**
-   * Optional AI-generated encouragement narrative (Feature 4b). Plain text —
-   * it is HTML-escaped before rendering. When omitted, a static warm default
-   * is used so the email always has a closing note.
+   * Optional closing note (Feature 4b narrative). Plain text: it is
+   * HTML-escaped before rendering. When omitted, a static warm default is used.
    */
   encouragement?: string;
+  /** The button at the end. */
+  ctaUrl: string;
+  ctaLabel: string;
+  /** One-click unsubscribe page for this child's weekly email. */
+  unsubscribeUrl: string;
+  /** For the date line (tests pass a fixed date). */
+  now?: Date;
 }
 
-function topicName(t: ReportTopic): string {
-  return escapeHtml(TOPIC_SHORT[t.id] ?? t.name);
-}
-function topicPct(t: ReportTopic): number {
-  return t.attempted > 0 ? Math.round((t.correct / t.attempted) * 100) : 0;
+function plural(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`;
 }
 
-export function buildReportEmail(input: ReportInput): { subject: string; html: string } {
-  const {
-    studentId, weeklyCorrect, totalSolved, totalAttempted,
-    streakDays, topicsMastered, topics, appUrl,
-  } = input;
-  const studentName = escapeHtml(input.studentName);
-
-  // Encouragement: AI narrative when provided (escaped), else a static default.
-  const encouragementHtml = input.encouragement
-    ? escapeHtml(input.encouragement)
-    : `Keep encouraging <strong>${studentName}</strong> — they're working hard and growing every day!
-                Every question they practice builds math confidence for their future. 🚀`;
-
-  const accuracy = totalAttempted > 0
-    ? Math.round((totalSolved / totalAttempted) * 100) : 0;
-
-  const attempted = topics.filter((t) => t.attempted > 0);
-  const topTopics = [...attempted]
-    .sort((a, b) => topicPct(b) - topicPct(a))
-    .slice(0, 3);
-  const bottomTopics = [...attempted]
-    .filter((t) => t.mastery !== 'Mastered')
-    .sort((a, b) => topicPct(a) - topicPct(b))
-    .slice(0, 3);
-
-  const reportDate = new Date().toLocaleDateString('en-IN', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+function dateLine(now: Date): string {
+  return now.toLocaleDateString('en-GB', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
   });
-  const parentLink = `${appUrl}/parent/${studentId}`;
+}
 
-  const subject = `🌟 ${studentName}'s MathSpark Weekly Report`;
+const INK = '#1d2a4d';
+const MUTED = '#5d6b8c';
+const LINE = '#d3deee';
 
-  const topicRow = (t: ReportTopic, i: number, color: string) => `
-    <tr>
-      <td style="padding:9px 14px;background:${i % 2 === 0 ? (color === 'green' ? '#f4fbef' : '#fffbf2') : '#ffffff'};border-radius:8px;">
-        <span style="font-size:14px;color:#333;font-weight:600;">${topicName(t)}</span>
-      </td>
-      <td style="padding:9px 14px;background:${i % 2 === 0 ? (color === 'green' ? '#f4fbef' : '#fffbf2') : '#ffffff'};border-radius:8px;text-align:right;">
-        <span style="font-size:14px;font-weight:900;color:${color === 'green' ? '#46a302' : '#cc7800'};">${topicPct(t)}%</span>
-      </td>
-    </tr>`;
-
-  const html = `<!DOCTYPE html>
+function shell(title: string, date: string, rows: string, footer: string): string {
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>${subject}</title>
+  <title>${title}</title>
 </head>
-<body style="margin:0;padding:0;background:#eef2f7;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;">
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#eef2f7;padding:28px 0;">
+<body style="margin:0;padding:0;background:#eef3fb;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#eef3fb;padding:28px 0;">
   <tr>
     <td align="center">
-      <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.10);">
-
-        <!-- HEADER -->
+      <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border:2px solid ${INK};border-radius:16px;overflow:hidden;">
         <tr>
-          <td style="background:linear-gradient(135deg,#58CC02 0%,#46a302 100%);padding:36px 28px 28px;text-align:center;">
-            <div style="font-size:44px;line-height:1;margin-bottom:10px;">🌟</div>
-            <h1 style="color:#ffffff;font-size:26px;font-weight:900;margin:0 0 6px;letter-spacing:-0.5px;">MathSpark Report</h1>
-            <p style="color:rgba(255,255,255,0.80);font-size:13px;margin:0;">${reportDate}</p>
+          <td style="background:${INK};padding:26px 28px;">
+            <h1 style="color:#ffffff;font-size:22px;margin:0 0 4px;">${title}</h1>
+            <p style="color:#d3deee;font-size:14px;margin:0;">${date}</p>
           </td>
         </tr>
-
-        <!-- GREETING -->
+        ${rows}
+        <tr><td style="height:1px;background:${LINE};"></td></tr>
         <tr>
-          <td style="padding:26px 28px 0;">
-            <p style="font-size:16px;color:#1a1a2e;margin:0;line-height:1.7;">
-              Hi! Here's how <strong style="color:#46a302;">${studentName}</strong> did this week on MathSpark:
-            </p>
+          <td style="padding:18px 28px;">
+            ${footer}
           </td>
         </tr>
-
-        <!-- STATS 2×2 GRID -->
-        <tr>
-          <td style="padding:20px 28px 0;">
-            <table width="100%" cellpadding="0" cellspacing="0">
-              <tr>
-                <td width="48%" style="background:#f4fbef;border:2px solid #c3eaaa;border-radius:14px;padding:18px 14px;text-align:center;">
-                  <div style="font-size:32px;font-weight:900;color:#46a302;line-height:1;">${weeklyCorrect}</div>
-                  <div style="font-size:12px;color:#555;font-weight:700;margin-top:5px;">📊 Correct this week</div>
-                </td>
-                <td width="4%"></td>
-                <td width="48%" style="background:#fff8ee;border:2px solid #ffd48a;border-radius:14px;padding:18px 14px;text-align:center;">
-                  <div style="font-size:32px;font-weight:900;color:#cc7800;line-height:1;">${accuracy}%</div>
-                  <div style="font-size:12px;color:#555;font-weight:700;margin-top:5px;">✅ Overall accuracy</div>
-                </td>
-              </tr>
-              <tr><td colspan="3" style="height:12px;"></td></tr>
-              <tr>
-                <td width="48%" style="background:#fff2f2;border:2px solid #ffbbbb;border-radius:14px;padding:18px 14px;text-align:center;">
-                  <div style="font-size:32px;font-weight:900;color:#cc3333;line-height:1;">${streakDays}</div>
-                  <div style="font-size:12px;color:#555;font-weight:700;margin-top:5px;">🔥 Day streak</div>
-                </td>
-                <td width="4%"></td>
-                <td width="48%" style="background:#f0f0ff;border:2px solid #c0c0f0;border-radius:14px;padding:18px 14px;text-align:center;">
-                  <div style="font-size:32px;font-weight:900;color:#5551e8;line-height:1;">${topicsMastered}<span style="font-size:18px;color:#aaa;font-weight:700;">/16</span></div>
-                  <div style="font-size:12px;color:#555;font-weight:700;margin-top:5px;">⭐ Topics mastered</div>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-
-        ${topTopics.length > 0 ? `
-        <!-- STRONGEST TOPICS -->
-        <tr>
-          <td style="padding:22px 28px 0;">
-            <h3 style="font-size:13px;font-weight:900;color:#46a302;text-transform:uppercase;letter-spacing:0.8px;margin:0 0 10px;">💪 Strongest Topics</h3>
-            <table width="100%" cellpadding="0" cellspacing="4">
-              ${topTopics.map((t, i) => topicRow(t, i, 'green')).join('')}
-            </table>
-          </td>
-        </tr>` : ''}
-
-        ${bottomTopics.length > 0 ? `
-        <!-- NEEDS PRACTICE -->
-        <tr>
-          <td style="padding:18px 28px 0;">
-            <h3 style="font-size:13px;font-weight:900;color:#cc7800;text-transform:uppercase;letter-spacing:0.8px;margin:0 0 10px;">📈 Needs More Practice</h3>
-            <table width="100%" cellpadding="0" cellspacing="4">
-              ${bottomTopics.map((t, i) => topicRow(t, i, 'amber')).join('')}
-            </table>
-          </td>
-        </tr>` : ''}
-
-        <!-- ENCOURAGEMENT -->
-        <tr>
-          <td style="padding:22px 28px 0;">
-            <div style="background:#f4fbef;border-left:5px solid #58CC02;border-radius:0 12px 12px 0;padding:16px 18px;">
-              <p style="font-size:15px;color:#2d4a1e;margin:0;line-height:1.7;">
-                ${encouragementHtml}
-              </p>
-            </div>
-          </td>
-        </tr>
-
-        <!-- CTA BUTTON -->
-        <tr>
-          <td style="padding:24px 28px;text-align:center;">
-            <a href="${parentLink}"
-               style="display:inline-block;background:#58CC02;color:#ffffff;font-size:15px;font-weight:900;text-decoration:none;padding:15px 36px;border-radius:100px;border-bottom:4px solid #46a302;letter-spacing:0.3px;">
-              View Full Progress →
-            </a>
-          </td>
-        </tr>
-
-        <!-- DIVIDER -->
-        <tr><td style="height:1px;background:#f0f0f0;"></td></tr>
-
-        <!-- FOOTER -->
-        <tr>
-          <td style="padding:18px 28px;text-align:center;">
-            <p style="font-size:12px;color:#aaa;margin:0 0 4px;">MathSpark · Grade 4 Math · India</p>
-            <p style="font-size:11px;color:#ccc;margin:0;">
-              You're receiving this because a parent email was added to ${studentName}'s MathSpark account.
-            </p>
-          </td>
-        </tr>
-
       </table>
     </td>
   </tr>
 </table>
 </body>
 </html>`.trim();
+}
 
+function footerHtml(studentName: string, unsubscribeUrl: string): string {
+  return `<p style="font-size:13px;line-height:1.6;color:${MUTED};margin:0 0 6px;">
+              You're getting this because this address was given as the parent email for ${studentName}'s MathSpark account.
+            </p>
+            <p style="font-size:13px;line-height:1.6;color:${MUTED};margin:0;">
+              Don't want the weekly email? <a href="${unsubscribeUrl}" style="color:${MUTED};text-decoration:underline;">Unsubscribe with one click</a>.
+            </p>`;
+}
+
+function button(url: string, label: string): string {
+  return `<a href="${url}" style="display:inline-block;background:#4f46e5;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none;padding:14px 28px;border-radius:12px;">${label}</a>`;
+}
+
+export function buildReportEmail(input: ReportInput): { subject: string; html: string } {
+  const studentName = escapeHtml(input.studentName);
+  const now = input.now ?? new Date();
+  const ctaUrl = escapeHtml(input.ctaUrl);
+  const unsubscribeUrl = escapeHtml(input.unsubscribeUrl);
+
+  const subject = `${input.studentName}'s week on MathSpark`;
+
+  const stat = (value: number, label: string) => `
+                <td width="32%" style="background:#eef3fb;border:1px solid ${LINE};border-radius:12px;padding:16px 8px;text-align:center;">
+                  <div style="font-size:28px;font-weight:bold;color:${INK};line-height:1;">${value}</div>
+                  <div style="font-size:13px;color:${MUTED};margin-top:6px;">${label}</div>
+                </td>`;
+
+  const heading = (text: string) =>
+    `<h2 style="font-size:16px;color:${INK};margin:0 0 10px;">${text}</h2>`;
+
+  const topics = input.topics.filter((t) => t.answered > 0).slice(0, 3);
+  const topicRows = topics.map((t) => `
+              <tr>
+                <td style="padding:8px 0;border-bottom:1px solid ${LINE};font-size:15px;color:${INK};font-weight:bold;">${escapeHtml(t.name)}</td>
+                <td style="padding:8px 0;border-bottom:1px solid ${LINE};font-size:15px;color:${MUTED};text-align:right;">${plural(t.answered, 'question', 'questions')}, ${t.correct} right</td>
+              </tr>`).join('');
+
+  const moves = input.bandMoves.slice(0, 3);
+  const movesHtml = moves.length > 0 ? `
+        <tr>
+          <td style="padding:22px 28px 0;">
+            ${heading('Moved up this week')}
+            ${moves.map((m) => `<p style="font-size:15px;line-height:1.6;color:${INK};margin:0 0 4px;"><strong>${escapeHtml(m.name)}</strong>: from "${escapeHtml(m.from)}" to "${escapeHtml(m.to)}"</p>`).join('')}
+          </td>
+        </tr>` : '';
+
+  const proof = input.proof;
+  const quote = (text: string) =>
+    `<p style="font-size:15px;line-height:1.6;color:${INK};margin:6px 0 14px;padding:10px 14px;background:#eef3fb;border-left:4px solid ${INK};border-radius:0 8px 8px 0;">${escapeHtml(text)}</p>`;
+  const proofHtml = proof ? `
+        <tr>
+          <td style="padding:22px 28px 0;">
+            ${heading(`Learning you can see: ${escapeHtml(proof.topicName)}`)}
+            <p style="font-size:15px;line-height:1.6;color:${INK};margin:0;">On ${escapeHtml(proof.missedDay)}, ${studentName} found this one tricky:</p>
+            ${quote(proof.missedText)}
+            <p style="font-size:15px;line-height:1.6;color:${INK};margin:0;">By ${escapeHtml(proof.solvedDay)}, ${studentName} got this one right on the first try, with no hints:</p>
+            ${quote(proof.solvedText)}
+          </td>
+        </tr>` : '';
+
+  const nextHtml = input.helpsNext ? `
+        <tr>
+          <td style="padding:22px 28px 0;">
+            ${heading('What helps next')}
+            <p style="font-size:15px;line-height:1.6;color:${INK};margin:0;">A few more questions on <strong>${escapeHtml(input.helpsNext)}</strong> will help ${studentName} most this week. Ten minutes a day is plenty.</p>
+          </td>
+        </tr>` : '';
+
+  const encouragementHtml = input.encouragement
+    ? escapeHtml(input.encouragement)
+    : `${studentName} put in real work this week. A word from you about it goes a long way.`;
+
+  const rows = `
+        <tr>
+          <td style="padding:24px 28px 0;">
+            <p style="font-size:16px;color:${INK};margin:0;line-height:1.6;">
+              Here is ${studentName}'s week of maths practice.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:18px 28px 0;">
+            <table width="100%" cellpadding="0" cellspacing="0">
+              <tr>${stat(input.questionsAnswered, input.questionsAnswered === 1 ? 'question answered' : 'questions answered')}
+                <td width="2%"></td>${stat(input.daysPractised, input.daysPractised === 1 ? 'day practised' : 'days practised')}
+                <td width="2%"></td>${stat(input.streakDays, 'day streak')}
+              </tr>
+            </table>
+            <p style="font-size:14px;color:${MUTED};margin:10px 0 0;">${input.questionsCorrect} of the ${plural(input.questionsAnswered, 'answer was', 'answers were')} right.</p>
+          </td>
+        </tr>
+        ${topics.length > 0 ? `
+        <tr>
+          <td style="padding:22px 28px 0;">
+            ${heading('Practised this week')}
+            <table width="100%" cellpadding="0" cellspacing="0">${topicRows}
+            </table>
+          </td>
+        </tr>` : ''}
+        ${movesHtml}
+        ${proofHtml}
+        ${nextHtml}
+        <tr>
+          <td style="padding:22px 28px 0;">
+            <p style="font-size:15px;color:${INK};margin:0;line-height:1.6;padding:14px 16px;background:#dff6ea;border-radius:12px;">
+              ${encouragementHtml}
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:24px 28px;text-align:center;">
+            ${button(ctaUrl, escapeHtml(input.ctaLabel))}
+          </td>
+        </tr>`;
+
+  const html = shell(`${studentName}'s week on MathSpark`, dateLine(now), rows, footerHtml(studentName, unsubscribeUrl));
+  return { subject, html };
+}
+
+// ─── "We missed you" note ───────────────────────────────────────────────────
+// Sent at most once, after the first week with no practice. Short and kind.
+
+export interface QuietWeekInput {
+  studentName: string;
+  ctaUrl: string;
+  unsubscribeUrl: string;
+  now?: Date;
+}
+
+export function buildQuietWeekEmail(input: QuietWeekInput): { subject: string; html: string } {
+  const studentName = escapeHtml(input.studentName);
+  const now = input.now ?? new Date();
+  const subject = `We missed ${input.studentName} this week`;
+  const rows = `
+        <tr>
+          <td style="padding:24px 28px 0;">
+            <p style="font-size:16px;color:${INK};margin:0 0 12px;line-height:1.6;">
+              ${studentName} didn't practise on MathSpark this week, and that's fine. Weeks get busy.
+            </p>
+            <p style="font-size:16px;color:${INK};margin:0;line-height:1.6;">
+              When there's a spare ten minutes, a short session is an easy way back in. We'll only write again once ${studentName} is practising.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:24px 28px;text-align:center;">
+            ${button(escapeHtml(input.ctaUrl), 'Open MathSpark')}
+          </td>
+        </tr>`;
+  const html = shell(`We missed ${studentName} this week`, dateLine(now), rows, footerHtml(studentName, escapeHtml(input.unsubscribeUrl)));
   return { subject, html };
 }

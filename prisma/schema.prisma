@@ -18,6 +18,9 @@ model Parent {
   phone            String?
   resetToken       String?
   resetTokenExpiry DateTime?
+  // Set when the parent proves the address is theirs by opening a one-time
+  // link that was emailed to it (see ParentInvite). Null = never proved.
+  emailVerifiedAt  DateTime?
   // Soft-delete marker. When set, the account is treated as removed
   // (login blocked, child lookup hidden) but the row + its children are
   // kept so accidental deletions can be reversed and so order/audit history
@@ -29,6 +32,23 @@ model Parent {
   updatedAt        DateTime  @updatedAt
 
   @@index([deletedAt])
+}
+
+// ── Parent link (one-time, emailed) ────────────────────────────────────────
+// A child who signs up at /start gives a parent email. This row is the
+// one-time link emailed to that address so the parent can make (or sign in
+// to) a parent account and see the child. Only the SHA-256 of the token is
+// stored; the link works once and stops working at expiresAt.
+
+model ParentInvite {
+  id        String    @id @default(cuid())
+  email     String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([email, createdAt])
 }
 
 // ── Subscription plans ─────────────────────────────────────────────────────
@@ -58,7 +78,8 @@ model Student {
   // Soft-delete marker. See Parent.deletedAt for rationale.
   deletedAt               DateTime?
   parentEmail             String?                         // legacy — for weekly email reports
-  lastReportSentAt        DateTime?                       // rate-limit on-demand sends
+  lastReportSentAt        DateTime?                       // when the last weekly email went out (once-a-week guard)
+  weeklyReportOptOut      Boolean       @default(false)   // true = the parent unsubscribed from the weekly email
   // ── New parent/subscription fields ──
   parentId                String?
   parent                  Parent?       @relation(fields: [parentId], references: [id])

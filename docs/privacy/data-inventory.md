@@ -14,7 +14,7 @@ Where something cannot be known from the code (account settings, contracts, plan
 |---|---|---|
 | **Child** (the learner, Grades 2 to 9, about 7 to 15 years old) | `Student` row and everything linked to it | Every `Student` is a child under the DPDP Act (under 18). There is no age check; grade is self-declared. |
 | **Parent who has a parent account** | `Parent` row | Created at `/auth/register`. Links to children through `Student.parentId`. |
-| **Parent who only gave an email** | `Student.parentEmail` (plain text) | A child who signs up at `/start` must type a parent's email. No `Parent` row is created and the child is not linked to any parent account. The email is never verified. |
+| **Parent who only gave an email** | `Student.parentEmail` (plain text) | A child who signs up at `/start` must type a parent's email. Since Wave 3 (branch `wave3-parent`) a one-time link is emailed to that address (`ParentInvite`, section 3.5). Until the parent opens it, no `Parent` row exists, the child is not linked to any parent account and the address is unverified. Opening it and choosing a password creates the `Parent` row, links the child and records `Parent.emailVerifiedAt`. |
 
 ## 2. Who receives the data (processors and other recipients)
 
@@ -24,7 +24,7 @@ Where something cannot be known from the code (account settings, contracts, plan
 | **Neon** (Postgres) | The database (`DATABASE_URL`) | Everything stored in section 3 | Region **[CONFIRM]** (not visible in code; probably AWS Singapore to sit beside `sin1`) |
 | **Anthropic** (Claude API, `@anthropic-ai/sdk`, `src/lib/llm/`) | Sparky chat; board coach; report and session narratives; home-screen surfacing; homework solve; stuck coach, misconception nudges and lesson re-explanation | Child's **first name**, grade, practice record (topic names, accuracy), chat messages, **photos of working** sent in chat, **pencil-pad images** (board coach), on-screen question, homework problem text | United States (Anthropic API) **[CONFIRM in Anthropic terms]** |
 | **Sarvam AI** (`api.sarvam.ai`) | Speech-to-text (`/api/voice/stt`, only when `SARVAM_STT_ENABLED=on`) and text-to-speech (`/api/voice/tts`, `/api/voice/say`) | **Recordings of the child's voice** (up to about 25 seconds per turn); text to be spoken, including Sparky's replies and lines with the child's name | India (Sarvam is a Bengaluru company) **[CONFIRM data location and retention]** |
-| **Resend** (`resend` package) | Sends email from `noreply@mathspark.app` | Parent email address, parent name (password reset), child's first name, grade, weekly accuracy, streak, strongest and weakest topics, achievement details | United States by default **[CONFIRM sending region]** |
+| **Resend** (`resend` package) | Sends email from `noreply@mathspark.app` | Parent email address, parent name (password reset), child's first name, grade, weekly counts (questions answered and right, days practised, streak), topic names, up to two question texts from the child's week, achievement details; the one-time parent link (Wave 3) | United States by default **[CONFIRM sending region]** |
 | **Razorpay** | Payments | Order notes with `studentId`, `parentId`, `subscriptionId` (`src/app/api/payment/create-order/route.ts`); whatever the parent types into Razorpay checkout | India. **Payments are switched off** (`MONETIZATION_ENABLED = false` in `src/lib/monetization.ts`) |
 | **The browser's own speech services** (Google in Chrome, Apple in Safari) | Fallback speech recognition when Sarvam listening is off (`useVoiceLoop.ts`, `VoiceRecallSession.tsx`, `useTutorVoice.ts`, `useReadAloud.ts`) | The child's voice, sent by the browser, not by MathSpark | Decided by the browser vendor. MathSpark has no contract with them |
 | **WhatsApp, the phone's share sheet** | Child-started sharing of achievement cards (`src/components/ShareSheet.tsx`) | Child's first name, score, badge, streak, topic, sent to the number or app the child picks | Off-platform; the child or parent chooses |
@@ -48,6 +48,7 @@ delete their own account at all. "Neon" = stored in the Neon database.
 | `name` (plain text) | Parent | Greeting in reset email and dashboard | Resend | Forever | No |
 | `phone` (optional) | Parent | Asked at registration ("optional"); **not used anywhere in the code** | No | Forever | No |
 | `resetToken` (SHA-256 of token), `resetTokenExpiry` | Parent | Password reset | No | Overwritten on next reset; never cleared when it expires | No |
+| `emailVerifiedAt` (added in Wave 3) | Parent | The moment the parent proved the address is theirs by using the one-time parent link. Null for accounts made at `/auth/register`, which are still unverified | No | Forever | No |
 | `deletedAt` | Parent | Soft delete marker. No route sets it for parents | No | n/a | No |
 | `createdAt`, `updatedAt` | Parent | Housekeeping | No | Forever | No |
 
@@ -67,7 +68,9 @@ delete their own account at all. "Neon" = stored in the Neon database.
 | `city` | Settable only through `PATCH /api/student`; no input field in the app; shown on the child's own profile | No | Forever | No. Note: the repo's `CLAUDE.md` says location is not collected |
 | `currentStreak`, `longestStreak`, `totalDaysPracticed`, `badges`, `totalLifetimeXP`, `currentLeagueTier` | Gamification | No | Forever | Yes (leaderboards, public profile, share cards) |
 | `hiddenFromLeaderboard` (default **false**) | Child's own opt-out toggle in profile | No | Forever | Controls the above |
-| `subscriptionId`, `trialExpiresAt`, `dailyUsageMinutes`, `aiChatMessagesUsedToday`, `lastActiveDate`, `lastReportSentAt` | Plans and limits | No | Forever | No |
+| `subscriptionId`, `trialExpiresAt`, `dailyUsageMinutes`, `aiChatMessagesUsedToday`, `lastActiveDate` | Plans and limits | No | Forever | No |
+| `lastReportSentAt` | When the last weekly email about this child was sent; stops a second email in the same week | No | Overwritten each week | No |
+| `weeklyReportOptOut` (added in Wave 3, default false) | True when the parent used the unsubscribe link in a weekly email. Set for every child whose email goes to the same parent | No | Forever | No |
 | `deletedAt` | Soft delete by parent | No | Row kept forever | No |
 | `createdAt` | Housekeeping | No | Forever | Public profile shows "joined" date |
 
@@ -95,6 +98,24 @@ delete their own account at all. "Neon" = stored in the Neon database.
 | `ChatMessage.content` | **Everything the child types to Sparky** (up to 6,000 characters) and every reply. A photo is stored only as the note "[Sent a photo of their working]" (`src/lib/chatPhotoNote.ts`) | Anthropic: the last 40 messages are resent on every turn | Forever | Free text from a child can contain anything (full name, school, feelings). Plain text in Neon |
 | `AiSolveLog` | Child id, homework problem text (up to 1,000 chars) or question id, AI answer, agreement | Anthropic (at solve time) | Forever. **Has no relation to `Student`, so it is not deleted with the child** | Only when `AI_SOLVE_ENABLED` is on |
 | `AiExplanation` | Cached misconception explanations keyed by question, option and grade | n/a | Forever | No child data found in what is cached (only `/api/ai/misconception` uses the cache) |
+
+### 3.5 Parent link (`model ParentInvite`, added in Wave 3)
+
+| Field | Belongs to | Why collected | Sent to | Kept today | Shown to others |
+|---|---|---|---|---|---|
+| `email` (plain text, lower case) | Parent | The address a one-time parent link was emailed to. It is the same address as `Student.parentEmail`; no new kind of data | Resend (the link email, with the child's first name) | Forever: used and expired rows are not deleted. **[CONFIRM]** a clean-up rule (for example delete 30 days after expiry) | No |
+| `tokenHash` (SHA-256 of the link token) | Parent | Recognises the link when it is opened. The token itself is only in the email | No | As above | No |
+| `expiresAt`, `usedAt`, `createdAt` | Parent | The link works once and for three days; `createdAt` also caps links at 3 per address per day | No | As above | No |
+
+The weekly email's unsubscribe link holds the child's id and a signature (no name, no email). Nothing is stored for
+it except `Student.weeklyReportOptOut`.
+
+**Weekly email (Wave 3).** `GET /api/reports/weekly` now runs every Sunday (Vercel Cron). Through Resend it sends the
+parent: the child's first name, how many questions were answered and how many were right, days practised, streak,
+topic names with counts, topics that moved up a band, and at most two question texts from the child's own week (one
+missed, one solved later). When `ANTHROPIC_API_KEY` is set, the closing note is written by Anthropic from the first
+name, grade and those counts (as before). It goes to the linked parent account's email, otherwise to
+`Student.parentEmail`, **which may still be unverified**; every email has a one-click unsubscribe link.
 
 ## 4. Personal data that passes through but is not stored by MathSpark
 
