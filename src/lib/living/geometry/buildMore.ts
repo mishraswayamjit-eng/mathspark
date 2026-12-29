@@ -492,34 +492,37 @@ function buildCrossingUnsafe(input: CrossingInput): GeoScene | null {
 // ── Perimeters: round a triangle, and a side back from the perimeter ─────────
 
 const SIDE_BOX = { x: 52, y: 24, w: 236, h: 100 };
+type Box = typeof SIDE_BOX;
+/** A side back from a perimeter: the shape sits left, leaving room on its right for "Perimeter = 23.1 cm". */
+const BACK_BOX: Box = { x: 56, y: 28, w: 124, h: 100 };
 
 /** A triangle with these side lengths (ab, bc, ca), in pixels in the box, B bottom left. Null when the sides cannot meet. */
-function triangleWithSides(ab: number, bc: number, ca: number): { pts: Pt[]; exact: boolean } | null {
+function triangleWithSides(ab: number, bc: number, ca: number, box: Box = SIDE_BOX): { pts: Pt[]; exact: boolean } | null {
   if (!(ab < bc + ca && bc < ab + ca && ca < ab + bc)) return null;
   const x = (ab * ab + bc * bc - ca * ca) / (2 * bc);
   const y = Math.sqrt(Math.max(0, ab * ab - x * x));
   const xs = [x, 0, bc];
   const minX = Math.min(...xs);
   const maxX = Math.max(...xs);
-  const s = Math.min(SIDE_BOX.w / (maxX - minX), SIDE_BOX.h / y);
+  const s = Math.min(box.w / (maxX - minX), box.h / y);
   let sy = s;
   let exact = true;
   if (y * s < 44) { sy = 44 / y; exact = false; }
-  const ox = SIDE_BOX.x + (SIDE_BOX.w - (maxX - minX) * s) / 2 - minX * s;
-  const base = SIDE_BOX.y + (SIDE_BOX.h + y * sy) / 2;
+  const ox = box.x + (box.w - (maxX - minX) * s) / 2 - minX * s;
+  const base = box.y + (box.h + y * sy) / 2;
   const P = (px: number, py: number): Pt => [round3(ox + px * s), round3(base - py * sy)];
   return { pts: [P(x, y), P(0, 0), P(bc, 0)], exact };
 }
 
 /** A rectangle l by b, in pixels in the box (to scale unless it would be too thin to read). */
-function rectangleOf(l: number, b: number): { pts: Pt[]; exact: boolean } {
-  const s = Math.min(SIDE_BOX.w / l, SIDE_BOX.h / b);
+function rectangleOf(l: number, b: number, box: Box = SIDE_BOX): { pts: Pt[]; exact: boolean } {
+  const s = Math.min(box.w / l, box.h / b);
   let w = l * s;
   let h = b * s;
   let exact = true;
   if (w < 56 || h < 36) { exact = false; w = Math.max(w, 56); h = Math.max(h, 36); }
-  const x0 = round3(SIDE_BOX.x + (SIDE_BOX.w - w) / 2);
-  const y0 = round3(SIDE_BOX.y + (SIDE_BOX.h - h) / 2);
+  const x0 = round3(box.x + (box.w - w) / 2);
+  const y0 = round3(box.y + (box.h - h) / 2);
   const x1 = round3(x0 + w);
   const y1 = round3(y0 + h);
   return { pts: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], exact };
@@ -629,10 +632,12 @@ export type SideBackInput = { id: string; unit: Unit; fraction: boolean; per: Q 
 
 /** A rectangle k breadths long, drawn exactly (whole pixels), with the cuts between its k squares. */
 function blocksOf(k: number): { pts: Pt[]; cuts: Pt[][] } {
-  const b = Math.min(96, Math.floor(SIDE_BOX.w / k));
+  const b = Math.min(62, Math.max(34, Math.floor(BACK_BOX.w / k)));
   const l = b * k;
-  const x0 = Math.round(SIDE_BOX.x + (SIDE_BOX.w - l) / 2);
-  const y0 = Math.round(SIDE_BOX.y + (SIDE_BOX.h - b) / 2);
+  // Short enough: left, with the perimeter beside it. Longer: in the middle, the perimeter under it.
+  const box = l <= BACK_BOX.w ? BACK_BOX : SIDE_BOX;
+  const x0 = Math.round(box.x + (box.w - l) / 2);
+  const y0 = Math.round(box.y + (box.h - b) / 2);
   const cuts: Pt[][] = [];
   for (let i = 1; i < k; i++) cuts.push([[x0 + i * b, y0], [x0 + i * b, y0 + b]]);
   return { pts: [[x0, y0], [x0 + l, y0], [x0 + l, y0 + b], [x0, y0 + b]], cuts };
@@ -652,7 +657,7 @@ function buildSideBackUnsafe(input: SideBackInput): GeoScene | null {
     const s = div(P, q(n));
     w.t(s);
     if (mul(s, q(100)).d !== 1) return null;
-    const drawn = n === 3 ? triangleWithSides(toNumber(s), toNumber(s), toNumber(s)) : rectangleOf(toNumber(s), toNumber(s));
+    const drawn = n === 3 ? triangleWithSides(toNumber(s), toNumber(s), toNumber(s), BACK_BOX) : rectangleOf(toNumber(s), toNumber(s), BACK_BOX);
     if (!drawn) return null;
     const poly = n === 3 ? 'tri' : 'sq';
     const ids = Array.from({ length: n }, (_, e) => 's' + e);
@@ -697,7 +702,7 @@ function buildSideBackUnsafe(input: SideBackInput): GeoScene | null {
     const b = sub(P, two);
     if (b.n <= 0 || cmp(b, two) >= 0) return null; // the base must be shorter than the two equal sides together
     for (const v of [e, two, b]) w.t(v);
-    const tri = triangleWithSides(toNumber(e), toNumber(b), toNumber(e));
+    const tri = triangleWithSides(toNumber(e), toNumber(b), toNumber(e), BACK_BOX);
     if (!tri) return null;
     const items: StageItem[] = [{ id: 'tri', kind: 'poly', pts: tri.pts, role: 'figure', ticks: [0, 2] }];
     const measures: Measure[] = [
@@ -762,7 +767,7 @@ function buildSideBackUnsafe(input: SideBackInput): GeoScene | null {
   }
   for (const v of [L, B]) { w.t(v); if (mul(v, q(100)).d !== 1) return null; }
   const blocks = k > 0 ? blocksOf(k) : null;
-  const drawn = blocks ? { pts: blocks.pts, exact: true } : rectangleOf(toNumber(L), toNumber(B));
+  const drawn = blocks ? { pts: blocks.pts, exact: true } : rectangleOf(toNumber(L), toNumber(B), BACK_BOX);
   const items: StageItem[] = [{ id: 'rect', kind: 'poly', pts: drawn.pts, role: 'figure', rightAngles: [0, 1, 2, 3] }];
   if (blocks) blocks.cuts.forEach((c, i) => items.push({ id: 'cut' + i, kind: 'seg', from: c[0], to: c[1], dashed: true }));
   const findL = input.shape === 'rectangle' ? input.knownIs === 'breadth' : true;
