@@ -35,6 +35,22 @@ export interface BarPart {
    * than `units`, still at least as long as the rest of its bar together.
    */
   drawn?: Q;
+  /**
+   * A quiet name drawn in the part while no value is written in it: "yr 1", "12%", "free".
+   * Never a value of the scene's scale (a per cent name is checked against the part's size).
+   */
+  name?: string;
+}
+
+/**
+ * An earn tag over each drawn part of a bar ("+₹4" over each hundred of a deposit): what
+ * every one of those parts earns in a year. Shown from the frame that lists the bar in `tags`.
+ */
+export interface BarTags {
+  /** The tag's value (the rate: rupees a year on each hundred). */
+  value: Q;
+  /** As written: "+₹4". */
+  text: string;
 }
 
 export interface BarDef {
@@ -42,6 +58,34 @@ export interface BarDef {
   /** Written to the left of the bar: "Cost", "Amount". Short. */
   name: string;
   parts: BarPart[];
+  /** The scale group the bar is drawn on (BarScene.scales). Absent: the scene's one scale. */
+  scale?: string;
+  tags?: BarTags;
+}
+
+/**
+ * A scale group: bars drawn to one scale, apart from bars on another (the deposit and its
+ * interest are never drawn to one scale). A rule is drawn between groups, and nothing joins
+ * bars in different groups. Groups are listed in the order they are drawn, top to bottom.
+ */
+export interface BarScale {
+  id: string;
+  /** The value of one unit of size on this scale. */
+  perUnit: Q;
+  /** How values on this scale are written, when not the scene's unit. */
+  unit?: BarUnit;
+}
+
+/**
+ * A count chip ("5 years", "40 hundreds", "5%"): a number in a pill under the bars. Its value is
+ * written by a frame (`chip`); `count` there names the parts it counts, which must be drawn.
+ */
+export interface BarChip {
+  id: string;
+  /** Written before the value: "₹", "". */
+  prefix: string;
+  /** Written after the value: " years", "%", " hundreds". */
+  suffix: string;
 }
 
 /** Where a brace sits: over the bar, just under it, or one level further down. */
@@ -81,6 +125,8 @@ export interface BarCard {
   value: Q;
   text: string;
   from?: string[];
+  /** The scale group whose units it counts (scenes with `scales`). */
+  scale?: string;
 }
 
 /** A working note ("104 ÷ 8"), built from copies of `from`, held, then dropped into the frame's writes and card. */
@@ -108,7 +154,14 @@ export interface BarFrame extends BaseFrame {
   write?: BarWrite[];
   /** The finished sum, written in the ledger: "104 ÷ 8 = 13". */
   ledger?: string;
-  /** Ring this brace: what the scene worked out. */
+  /** Bars whose earn tags appear now. */
+  tags?: string[];
+  /**
+   * A count chip's value written now. `count`: the parts of one bar it counts one by one (a
+   * one-year block slides along them), so the value is how many there are.
+   */
+  chip?: { id: string; value: Q; text: string; from?: string[]; count?: string[] };
+  /** Ring this brace (its id), or a chip ('chip:<id>'): what the scene worked out. */
   ring?: string;
   /** Tick the ledger line this frame writes: the check came out. */
   tick?: boolean;
@@ -129,7 +182,84 @@ export interface BarScene extends SceneBase {
   braces: BraceDef[];
   /** Numbers the lesson told the child before the scene: the only values a scene may write without working. */
   givens: number[];
-  /** The ringed brace and its value. */
+  /** The ringed brace (or 'chip:<id>') and its value. */
   answer: { brace: string; value: Q };
   lines: BarStage[];
+  /**
+   * Large type on a phone: every number a child reads at least 20px (the money and mixed
+   * recipes, design/living-maths/boards/money.md). Absent: the board's first type, as before.
+   */
+  large?: true;
+  /** Scale groups (absent: one scale, `perUnit`, exactly as before). */
+  scales?: BarScale[];
+  chips?: BarChip[];
+  /** What the picture claims, for the truth rules of the money and mixed recipes (./facts.ts). */
+  facts?: BarFacts;
+}
+
+/** One account of simple interest as a scene draws it. */
+export interface InterestFact {
+  deposit: Q;
+  /** Rupees a year on each ₹100. */
+  rate: Q;
+  years?: number;
+  interest?: Q;
+  amount?: Q;
+  /** The deposit drawn as hundreds (each part one hundred, tagged with the rate). */
+  hundreds?: string;
+  /** The interest drawn as equal year blocks. */
+  strip?: string;
+}
+
+/** Bars drawn as per cents of a stated base ("cost price", "all the students"). */
+export interface PercentFact {
+  /** The per cent one unit of size stands for, on the per-cent scale. */
+  per: Q;
+  /** The scale group (absent: the scene's one scale). */
+  scale?: string;
+  /** Every bar on that scale: what it is a per cent of, and how many per cent it is. */
+  bars: Array<{ bar: string; base: string; pct: Q }>;
+  /** A chip saying a per cent: its value must be the per cent of these parts of the base. */
+  chip?: { id: string; parts: string[]; bar: string };
+  /** Interest as a per cent of the deposit: rate × years per cent. */
+  interest?: { rate: Q; years: number; pct: Q };
+}
+
+export interface AgesFact {
+  /** Each person's bar: their age now (the first part) and the years added or taken. */
+  people: Array<{ bar: string; now: Q }>;
+  /** Years later (positive) or earlier (negative). */
+  shift: Q;
+}
+
+export interface AverageFact {
+  /** The tape of equal parts, each the average. */
+  level: string;
+  /** The tape of the numbers end to end (the same length). */
+  items: string;
+  count: number;
+  mean: Q;
+}
+
+export interface SumGapFact {
+  /** The bigger share (its last part is the gap) and the smaller one. */
+  big: string;
+  small: string;
+  gap: Q;
+  total: Q;
+}
+
+/** Two accounts' interest put together: the chip says the first's interest plus (or less) the second's. */
+export interface CombineFact {
+  chip: string;
+  sym: '+' | '−';
+}
+
+export interface BarFacts {
+  interest?: InterestFact[];
+  combine?: CombineFact;
+  percent?: PercentFact;
+  ages?: AgesFact;
+  average?: AverageFact;
+  sumGap?: SumGapFact;
 }

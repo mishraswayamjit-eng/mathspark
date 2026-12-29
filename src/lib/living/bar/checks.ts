@@ -22,9 +22,11 @@ import type { Q } from '../build/rational';
 import { MIN_PART_PX, tapeProblems } from '../tape/layout';
 import { evalExpr, ledgerValue, num, numbersOf, withUnit } from './arith';
 import {
-  BOARD_W, applyFrame, barLayout, braceLabelX, breakMarkX, drawnUnits, emptyState, fitsPart, gapLabel, labelWidth, ledgerWidth, stripWidth,
+  BOARD_W, FIRST_TYPE, STRIP_PAD, applyFrame, barLayout, braceLabelXIn, breakMarkXIn, cardPerUnit, drawnUnits, emptyState, fitsPartIn, gapLabelIn, labelWidthIn,
+  ledgerWidthIn, noteBesideCard, perUnitOf, stripWidthIn, tagSpots, typeOf, unitOf,
   type BarBoardState,
 } from './board';
+import { factProblems } from './facts';
 import type { BarFrame, BarScene } from './types';
 
 const FORBIDDEN = /\b(wrong|incorrect|failed|fail|error)\b/i;
@@ -55,9 +57,11 @@ function partOf(scene: BarScene, id: string) {
 
 export function barProblems(scene: BarScene): string[] {
   const out: string[] = [];
+  const t = typeOf(scene);
   if (scene.board !== 'bar') out.push('not a bar scene');
   if (scene.bars.length === 0 || scene.bars.length > 3) out.push('a bar scene has one to three bars');
   if (R.sign(scene.perUnit) <= 0) out.push('the value per unit must be positive');
+  out.push(...scaleProblems(scene));
 
   // ── Geometry ───────────────────────────────────────────────────────────────
   const ids = new Set<string>();
@@ -85,7 +89,8 @@ export function barProblems(scene: BarScene): string[] {
     for (const p of bar.parts) {
       if (!p.drawn) continue;
       if (R.sign(p.drawn) <= 0 || R.cmp(p.drawn, p.units) >= 0) out.push(`bar ${bar.id}: part ${p.id} is drawn short but not shorter than it is`);
-      if (scene.bars.length !== 1) out.push(`bar ${bar.id}: part ${p.id} is drawn short on a scene that compares bars`);
+      // Alone on its scale: a bar in another scale group is never compared with it.
+      if (scene.bars.filter((b) => (b.scale ?? '') === (bar.scale ?? '')).length !== 1) out.push(`bar ${bar.id}: part ${p.id} is drawn short on a scene that compares bars`);
       const rest = bar.parts.filter((x) => x !== p).reduce((t, x) => R.add(t, drawnUnits(x)), R.ZERO);
       if (R.cmp(p.drawn, rest) < 0) out.push(`bar ${bar.id}: part ${p.id} is drawn shorter than the rest of its bar`);
     }
@@ -111,7 +116,7 @@ export function barProblems(scene: BarScene): string[] {
     for (const p of bar.parts) {
       const g = bg?.parts.find((x) => x.id === p.id);
       if (!g) { out.push(`part ${p.id} has no place on the board`); continue; }
-      const truePx = R.toNumber(p.units) * layout.pxPerUnit;
+      const truePx = R.toNumber(p.units) * (bg?.pxPerUnit ?? layout.pxPerUnit);
       if (!!p.drawn !== !!g.short) out.push(`part ${p.id}: drawn short or not, the layout disagrees`);
       if (p.drawn ? g.w >= truePx : Math.abs(g.w - truePx) > 1) out.push(`part ${p.id} is not drawn to the scale`);
     }
@@ -133,12 +138,13 @@ export function barProblems(scene: BarScene): string[] {
   scene.lines.forEach((line, stage) => line.frames.forEach((f) => frames.push({ f, stage })));
   if (frames.length === 0) out.push('the scene has no moves');
 
-  frames.forEach(({ f }, i) => {
+  frames.forEach(({ f, stage }, i) => {
     const at = `move ${i + 1}`;
     const onBoard = (ref: string): boolean => {
       if (ref === 'card') return s.card !== null;
       if (ref.startsWith('part:')) return s.partText.has(ref.slice(5));
       if (ref.startsWith('brace:')) return s.braceText.has(ref.slice(6));
+      if (ref.startsWith('chip:')) return s.chipText.has(ref.slice(5));
       return false;
     };
     // What flies must already be on the board.
@@ -183,11 +189,11 @@ export function barProblems(scene: BarScene): string[] {
         if (found.bar.parts.length > 1 && !cutNow.has(found.bar.id)) out.push(`${at}: ${w.at} is written before its bar is cut`);
         if (found.part.gap !== undefined) out.push(`${at}: a gap is never labelled`);
         if (!w.value) { out.push(`${at}: a part is labelled with no value`); continue; }
-        const want = R.mul(found.part.units, scene.perUnit);
+        const want = R.mul(found.part.units, perUnitOf(scene, found.bar.id));
         if (!R.eq(w.value, want)) out.push(`${at}: ${w.at} says ${num(w.value)} but its size makes ${num(want)}`);
         if (w.text !== num(w.value)) out.push(`${at}: ${w.at} is written "${w.text}", not ${num(w.value)}`);
         const g = layout.bars.flatMap((b) => b.parts).find((p) => p.id === found.part.id);
-        if (g && !fitsPart(w.text, g.w)) out.push(`${at}: "${w.text}" does not fit in part ${found.part.id}`);
+        if (g && !fitsPartIn(w.text, g.w, t)) out.push(`${at}: "${w.text}" does not fit in part ${found.part.id}`);
         values.set(w.at, w.value);
         written.push(w.value);
       } else if (w.at.startsWith('brace:')) {
@@ -204,9 +210,9 @@ export function barProblems(scene: BarScene): string[] {
           if (values.has(w.at)) out.push(`${at}: brace ${id} goes back to "?"`);
           continue;
         }
-        const want = R.mul(units, scene.perUnit);
+        const want = R.mul(units, br ? perUnitOf(scene, br.bar) : scene.perUnit);
         if (!R.eq(w.value, want)) out.push(`${at}: brace ${id} says ${num(w.value)} but its parts make ${num(want)}`);
-        if (w.text !== withUnit(w.value, scene.unit)) out.push(`${at}: brace ${id} is written "${w.text}"`);
+        if (w.text !== withUnit(w.value, br ? unitOf(scene, br.bar) : scene.unit)) out.push(`${at}: brace ${id} is written "${w.text}"`);
         values.set(w.at, w.value);
         written.push(w.value);
       } else {
@@ -217,17 +223,50 @@ export function barProblems(scene: BarScene): string[] {
       }
     }
     if (f.card) {
-      const want = R.mul(f.card.units, scene.perUnit);
+      if (f.card.scale !== undefined && !scene.scales?.some((g) => g.id === f.card?.scale)) out.push(`${at}: the card is on no scale group ${f.card.scale}`);
+      const want = R.mul(f.card.units, cardPerUnit(scene, f.card.scale));
       if (!R.eq(f.card.value, want)) out.push(`${at}: the card says ${num(f.card.value)} but ${f.card.label} makes ${num(want)}`);
-      const v = withUnit(f.card.value, scene.unit);
+      const cardUnit = (f.card.scale !== undefined ? scene.scales?.find((g) => g.id === f.card?.scale)?.unit : undefined) ?? scene.unit;
+      const v = withUnit(f.card.value, cardUnit);
       if (f.card.text !== f.card.label + ' = ' + v) out.push(`${at}: the card is written "${f.card.text}"`);
-      if (stripWidth(f.card.text) > BOARD_W / 2 - 6) out.push(`${at}: the card is too wide`);
+      if (stripWidthIn(f.card.text, t) > (t === FIRST_TYPE ? BOARD_W / 2 - 6 : BOARD_W - 2 * STRIP_PAD)) out.push(`${at}: the card is too wide`);
       if (!noteSeen && !f.note && !f.card.from?.length && !scene.givens.some((g) => g === R.toNumber(f.card?.value as Q))) {
         out.push(`${at}: the card shows ${num(f.card.value)} before any working, but the lesson never gave it`);
       }
       written.push(f.card.value);
       known.add(R.toNumber(f.card.units));
       numbersOf(f.card.label).forEach((n) => known.add(n));
+    }
+    if (f.chip) {
+      const c = f.chip;
+      const def = scene.chips?.find((x) => x.id === c.id);
+      if (!def) out.push(`${at}: no chip ${c.id}`);
+      else {
+        const v = num(c.value);
+        if (v === null || c.text !== def.prefix + v + def.suffix) out.push(`${at}: chip ${c.id} is written "${c.text}"`);
+      }
+      if (c.count) {
+        const bars = new Set(c.count.map((id) => partOf(scene, id)?.bar.id));
+        if (bars.size !== 1 || bars.has(undefined)) out.push(`${at}: chip ${c.id} counts parts that are not on one bar`);
+        const barId = Array.from(bars)[0];
+        if (barId && (!shownNow.has(barId) || !cutNow.has(barId))) out.push(`${at}: chip ${c.id} counts parts of a bar not shown and cut`);
+        if (c.count.some((id) => partOf(scene, id)?.part.gap !== undefined)) out.push(`${at}: chip ${c.id} counts a gap`);
+        if (!R.eq(c.value, R.q(c.count.length))) out.push(`${at}: chip ${c.id} says ${num(c.value)} but counts ${c.count.length} parts`);
+        // Counting them one by one: 1, 2, 3, …
+        for (let k = 1; k <= c.count.length; k++) known.add(k);
+      }
+      if (!noteSeen && !f.note && !c.from?.length && !c.count && !scene.givens.some((g) => g === R.toNumber(c.value))) {
+        out.push(`${at}: chip ${c.id} shows ${num(c.value)} before any working, but the lesson never gave it`);
+      }
+      written.push(c.value);
+      values.set('chip:' + c.id, c.value);
+    }
+    for (const id of f.tags ?? []) {
+      const bar = scene.bars.find((b) => b.id === id);
+      if (!bar?.tags) { out.push(`${at}: bar ${id} has no tags to show`); continue; }
+      if (!shownNow.has(id) || (bar.parts.length > 1 && !cutNow.has(id))) out.push(`${at}: the tags of bar ${id} show before it is shown and cut`);
+      if (s.tagged.has(id)) out.push(`${at}: the tags of bar ${id} show twice`);
+      known.add(R.toNumber(bar.tags.value));
     }
     if (f.note) {
       noteSeen = true;
@@ -237,13 +276,14 @@ export function barProblems(scene: BarScene): string[] {
         if (written.length === 0) out.push(`${at}: the note "${f.note.text}" becomes nothing`);
         for (const w of written) if (!R.eq(w, v)) out.push(`${at}: the note "${f.note.text}" is ${num(v)}, not ${num(w)}`);
       }
-      if (stripWidth(f.note.text) > BOARD_W / 2 - 6) out.push(`${at}: the note is too wide`);
+      if (stripWidthIn(f.note.text, t) > (t === FIRST_TYPE ? BOARD_W / 2 - 6 : BOARD_W - 2 * STRIP_PAD)) out.push(`${at}: the note is too wide`);
       numbersOf(f.note.text).forEach((n) => known.add(n));
     }
     if (f.ledger) {
       const v = ledgerValue(f.ledger);
       if (!v) out.push(`${at}: the ledger line "${f.ledger}" is not true`);
-      else if (f.tick) {
+      // The tick, and any check line before it once the answer is ringed, comes back to a value the child knows.
+      else if (f.tick || (scene.lines[stage].kind === 'check' && rung !== null)) {
         const onBoardValues = Array.from(values.values());
         const comesBack = scene.givens.some((g) => g === R.toNumber(v)) || onBoardValues.some((w) => R.eq(w, v));
         if (!comesBack) out.push(`${at}: the check comes to ${num(v)}, which is neither given nor on the board`);
@@ -255,7 +295,7 @@ export function barProblems(scene: BarScene): string[] {
         if (lhs !== f.note.text.trim()) out.push(`${at}: the ledger line does not match the note`);
       }
       if (ledgers.includes(f.ledger)) out.push(`${at}: the ledger line "${f.ledger}" is written twice`);
-      if (ledgerWidth(f.ledger) > BOARD_W - 8) out.push(`${at}: the ledger line is too long`);
+      if (ledgerWidthIn(f.ledger, t) > BOARD_W - 8) out.push(`${at}: the ledger line is too long`);
       ledgers.push(f.ledger);
       numbersOf(f.ledger).forEach((n) => known.add(n));
     }
@@ -312,8 +352,9 @@ export function barProblems(scene: BarScene): string[] {
     if (f.ring) {
       if (rung) out.push(`${at}: a second ring`);
       rung = f.ring;
-      const v = values.get('brace:' + f.ring);
-      if (!v && !(f.write ?? []).some((w) => w.at === 'brace:' + f.ring)) out.push(`${at}: the ring is on a brace with no value`);
+      const key = f.ring.startsWith('chip:') ? f.ring : 'brace:' + f.ring;
+      const v = values.get(key);
+      if (!v && !(f.write ?? []).some((w) => w.at === key)) out.push(`${at}: the ring is on a brace with no value`);
       if (f.ring !== scene.answer.brace) out.push(`${at}: the ring is not on the answer`);
       if (v && !R.eq(v, scene.answer.value)) out.push(`${at}: the ring shows ${num(v)}, not the answer ${num(scene.answer.value)}`);
     }
@@ -329,32 +370,82 @@ export function barProblems(scene: BarScene): string[] {
   if (!rung) out.push('nothing is ringed');
   if (!ticked) out.push('the scene does not end on a ticked check');
   if (scene.lines[scene.lines.length - 1]?.kind !== 'check') out.push('the last stage must be the check');
-  const answerValue = values.get('brace:' + scene.answer.brace);
+  const answerValue = values.get(scene.answer.brace.startsWith('chip:') ? scene.answer.brace : 'brace:' + scene.answer.brace);
   if (!answerValue || !R.eq(answerValue, scene.answer.value)) out.push('the answer brace does not show the answer');
   if (num(scene.answer.value) === null) out.push('the answer is not a tidy number');
 
   // Labels that end up on the board fit and do not collide.
   for (const [id, text] of Array.from(s.partText.entries())) {
     const g = layout.bars.flatMap((b) => b.parts).find((p) => p.id === id);
-    if (g && !fitsPart(text, g.w)) out.push(`part ${id}: "${text}" does not fit`);
+    if (g && !fitsPartIn(text, g.w, t)) out.push(`part ${id}: "${text}" does not fit`);
   }
   for (const bar of scene.bars) {
     for (const p of bar.parts) {
       const g = layout.bars.flatMap((b) => b.parts).find((x) => x.id === p.id);
       if (!g) continue;
-      const label = p.gap !== undefined ? gapLabel(p, g.w) : s.partText.get(p.id);
-      if (p.gap !== undefined && !fitsPart(label as string, g.w)) out.push(`gap ${p.id}: "${label}" does not fit`);
-      if (p.drawn && breakMarkX(g.w, label) === null) out.push(`part ${p.id}: no room for its break mark beside "${label ?? ''}"`);
+      const label = p.gap !== undefined ? gapLabelIn(p, g.w, t) : s.partText.get(p.id);
+      if (p.gap !== undefined && !fitsPartIn(label as string, g.w, t)) out.push(`gap ${p.id}: "${label}" does not fit`);
+      if (p.drawn && breakMarkXIn(g.w, label, t) === null) out.push(`part ${p.id}: no room for its break mark beside "${label ?? ''}"`);
     }
   }
   const placed = layout.braces.map((g) => ({ g, text: s.braceText.get(g.id) ?? '?' }));
   placed.forEach((a, i) => placed.slice(i + 1).forEach((b) => {
     if (a.g.y !== b.g.y) return;
-    const ax = braceLabelX(a.g, a.text);
-    const bx = braceLabelX(b.g, b.text);
-    const overlapLabels = ax < bx + labelWidth(b.text) + 4 && bx < ax + labelWidth(a.text) + 4;
+    const ax = braceLabelXIn(a.g, a.text, t);
+    const bx = braceLabelXIn(b.g, b.text, t);
+    const overlapLabels = ax < bx + labelWidthIn(b.text, t) + 4 && bx < ax + labelWidthIn(a.text, t) + 4;
     const overlapBraces = a.g.x < b.g.x + b.g.w && b.g.x < a.g.x + a.g.w;
     if (overlapLabels || overlapBraces) out.push(`braces ${a.g.id} and ${b.g.id} collide`);
   }));
+  if (scene.large || scene.scales) out.push(...groupedLayoutProblems(scene, s));
+  if (scene.facts) out.push(...factProblems(scene));
+  return out;
+}
+
+/** Scale groups: every bar on one that exists, groups drawn together and in their order. */
+function scaleProblems(scene: BarScene): string[] {
+  const out: string[] = [];
+  if (!scene.scales) {
+    if (scene.bars.some((b) => b.scale !== undefined)) out.push('a bar names a scale group, but the scene has none');
+    return out;
+  }
+  const ids = scene.scales.map((g) => g.id);
+  if (new Set(ids).size !== ids.length) out.push('two scale groups share an id');
+  for (const g of scene.scales) if (R.sign(g.perUnit) <= 0) out.push(`scale ${g.id}: the value per unit must be positive`);
+  const order: string[] = [];
+  for (const b of scene.bars) {
+    if (b.scale === undefined || !ids.includes(b.scale)) { out.push(`bar ${b.id} is on no scale group`); continue; }
+    if (order[order.length - 1] !== b.scale) {
+      if (order.includes(b.scale)) out.push(`scale ${b.scale}: its bars are not drawn together`);
+      order.push(b.scale);
+    }
+  }
+  if (order.some((g, i) => i > 0 && ids.indexOf(g) < ids.indexOf(order[i - 1]))) out.push('scale groups are drawn out of order');
+  return out;
+}
+
+/** Where the large type and the scale groups put things: tags, chips and the rules fit the board. */
+function groupedLayoutProblems(scene: BarScene, end: BarBoardState): string[] {
+  const out: string[] = [];
+  const t = typeOf(scene);
+  const layout = barLayout(scene);
+  if (layout.noteY === undefined && !noteBesideCard(scene, t)) out.push('a note and the card share one row but do not fit side by side');
+  for (const b of scene.bars) {
+    if (!b.tags) continue;
+    if (b.tags.text !== '+' + (withUnit(b.tags.value, scene.unit) ?? '?')) out.push(`bar ${b.id}: its tag is written "${b.tags.text}"`);
+    const spots = tagSpots(scene, layout, b.id);
+    if (spots.length === 0) out.push(`bar ${b.id}: no room for its tags`);
+    spots.forEach((a, i) => {
+      if (a.x < 0 || a.x + a.w > BOARD_W) out.push(`bar ${b.id}: a tag runs off the board`);
+      const next = spots[i + 1];
+      if (next && a.x + a.w + 2 > next.x) out.push(`bar ${b.id}: two tags collide`);
+    });
+  }
+  for (const c of layout.chips ?? []) if (c.x + c.w > BOARD_W) out.push(`chip ${c.id} runs off the board`);
+  // Every chip that is written is drawn; every chip drawn is written.
+  for (const c of scene.chips ?? []) if (!end.chipText.has(c.id)) out.push(`chip ${c.id} is never written`);
+  // Nothing joins two scale groups: braces belong to one bar, and a ring or count to one bar's parts.
+  if (scene.scales && (layout.rules ?? []).length !== new Set(scene.bars.map((b) => b.scale)).size - 1) out.push('a rule must sit between every two scale groups');
+  void t;
   return out;
 }

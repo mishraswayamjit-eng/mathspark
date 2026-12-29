@@ -94,6 +94,9 @@ export const LIVING_GROUPS: LivingGroup[] = [
       { questionId: 'EXT_G5_FP_2019_035', node: 'gr5_profitloss', title: 'Add a profit', label: 'A profit of 25% on Rs.40', paper: 'IPM 2019' },
       { questionId: 'EXT_G5_FP_2017_009', node: 'gr5_interest', title: 'Simple interest', label: 'Rs.3000 at 12% for 5 years', paper: 'IPM 2017' },
       { questionId: 'BOOST_EXT_G5_WS_B2_026_06', node: 'gr5_measurement', title: 'Kilograms into grams', label: '5 bags of 10 kg 750 g' },
+      { questionId: 'EXT_G5_FP_2019_031', node: 'gr5_interest', title: 'Find the rate', label: 'Rs.3200 grows to Rs.3680', paper: 'IPM 2019' },
+      { questionId: 'EXT_G5_FP_2019_016', node: 'gr5_percentage', title: 'Back to 100%', label: '40% passed, 420 did not', paper: 'IPM 2019' },
+      { questionId: 'VAR_EXT_G5_WS_B2_012_01', node: 'gr5_mixed', title: 'The missing number', label: 'An average of 52 for 5 numbers' },
     ],
   },
   {

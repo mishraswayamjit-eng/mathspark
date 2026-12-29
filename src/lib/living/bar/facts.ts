@@ -1,0 +1,231 @@
+/**
+ * Truth rules for what a money or mixed scene claims (BarScene.facts): the interest year strip,
+ * per-cent bars on a stated base, ages that move together, two average tapes, a sum with a gap
+ * (design/living-maths/boards/money.md B4 and C4; counting-boxes.md part 2). They run inside
+ * barProblems, after the board's own rules (values, notes, ledger, words, ring, check), so every
+ * value written is already its size times its scale; these check that the picture says what
+ * the maths says. Empty means fine. Pure, client-safe.
+ */
+
+import * as R from '../build/rational';
+import type { Q } from '../build/rational';
+import { ledgerValue, numbersOf } from './arith';
+import { framesOf, perUnitOf } from './board';
+import type { BarDef, BarScene } from './types';
+
+function barOf(scene: BarScene, id: string | undefined): BarDef | undefined {
+  return id === undefined ? undefined : scene.bars.find((b) => b.id === id);
+}
+
+/** How many parts a bar stands for (a gap counts as the parts it hides). */
+function partCount(bar: BarDef): number {
+  return bar.parts.reduce((n, p) => n + (p.gap ?? 1), 0);
+}
+
+function units(bar: BarDef): Q {
+  return bar.parts.reduce((s, p) => R.add(s, p.units), R.ZERO);
+}
+
+function value(scene: BarScene, bar: BarDef): Q {
+  return R.mul(units(bar), perUnitOf(scene, bar.id));
+}
+
+/** All the plain parts (not gaps) of a bar are the same size. */
+function equalParts(bar: BarDef): boolean {
+  const plain = bar.parts.filter((p) => p.gap === undefined);
+  return plain.every((p) => R.eq(p.units, plain[0].units));
+}
+
+const FORMULA = /^\s*([\d.]+)\s*×\s*([\d.]+)\s*×\s*([\d.]+)\s*÷\s*100\s*=\s*([\d.]+)\s*$/;
+
+export function factProblems(scene: BarScene): string[] {
+  const out: string[] = [];
+  const f = scene.facts;
+  if (!f) return out;
+  const frames = framesOf(scene);
+
+  // ── Simple interest ────────────────────────────────────────────────────────
+  (f.interest ?? []).forEach((acc, i) => {
+    const at = `account ${i + 1}`;
+    const year = R.div(R.mul(acc.deposit, acc.rate), R.q(100));
+    if (R.sign(acc.deposit) <= 0 || R.sign(acc.rate) <= 0) out.push(`${at}: a deposit and a rate must be positive`);
+    if (acc.years !== undefined && acc.interest !== undefined) {
+      if (!Number.isInteger(acc.years) || acc.years < 1) out.push(`${at}: the years must be a whole number`);
+      if (!R.eq(R.mul(year, R.q(acc.years)), acc.interest)) out.push(`${at}: ${acc.years} years of one year's interest is not the interest`);
+    }
+    if (acc.amount !== undefined && (acc.interest === undefined || !R.eq(acc.amount, R.add(acc.deposit, acc.interest)))) {
+      out.push(`${at}: the amount is not the deposit and the interest together`);
+    }
+    const hb = barOf(scene, acc.hundreds);
+    if (acc.hundreds !== undefined) {
+      if (!hb) out.push(`${at}: no bar ${acc.hundreds} for the hundreds`);
+      else {
+        const h = partCount(hb);
+        if (!R.eq(perUnitOf(scene, hb.id), R.q(100)) || !hb.parts.every((p) => R.eq(p.units, R.q(p.gap ?? 1)))) {
+          out.push(`${at}: every part of the deposit must be one hundred rupees`);
+        }
+        if (!R.eq(R.q(h * 100), acc.deposit)) out.push(`${at}: ${h} hundreds is not the deposit`);
+        if (!hb.tags) out.push(`${at}: the hundreds carry no earn tags`);
+        else if (!R.eq(hb.tags.value, acc.rate)) out.push(`${at}: each hundred must earn the rate, not ${R.toNumber(hb.tags.value)}`);
+        // Hundreds × the rate = one year's interest.
+        if (!R.eq(R.mul(R.q(h), acc.rate), year)) out.push(`${at}: the hundreds and the rate do not make one year's interest`);
+      }
+    }
+    const sb = barOf(scene, acc.strip);
+    if (acc.strip !== undefined) {
+      if (!sb) out.push(`${at}: no bar ${acc.strip} for the years`);
+      else {
+        // Every block is one year; a run drawn short stands for that many whole blocks.
+        const size = sb.parts.find((p) => p.gap === undefined)?.units ?? R.ZERO;
+        const blocks = sb.parts.every((p) => p.gap === undefined || (Number.isInteger(p.gap) && R.eq(p.units, R.mul(size, R.q(p.gap)))));
+        if (!equalParts(sb) || !blocks) out.push(`${at}: the year blocks are not equal`);
+        const one = R.mul(size, perUnitOf(scene, sb.id));
+        if (!R.eq(one, year)) out.push(`${at}: a year block is not one year's interest`);
+        if (acc.years !== undefined && partCount(sb) !== acc.years) out.push(`${at}: ${partCount(sb)} year blocks for ${acc.years} years`);
+        if (acc.interest !== undefined && !R.eq(value(scene, sb), acc.interest)) out.push(`${at}: the year blocks do not make the interest`);
+      }
+    }
+  });
+  if (f.interest) {
+    // The rule P × R × T ÷ 100 is a check, never working: only in the check stage, and true.
+    scene.lines.forEach((line, l) => line.frames.forEach((fr) => {
+      const m = fr.ledger ? FORMULA.exec(fr.ledger) : null;
+      if (!m) return;
+      if (line.kind !== 'check') out.push(`the rule "${fr.ledger}" is written as working, not as the check`);
+      const fits = (f.interest ?? []).some((a) => a.years !== undefined && a.interest !== undefined
+        && Number(m[1]) === R.toNumber(a.deposit) && Number(m[2]) === R.toNumber(a.rate) && Number(m[3]) === a.years
+        && Number(m[4]) === R.toNumber(a.interest));
+      if (!fits || !ledgerValue(fr.ledger as string)) out.push(`the rule "${fr.ledger}" does not match the account`);
+      void l;
+    }));
+    // A rate answer is what each hundred earns, said as "each 100 … a year".
+    if (scene.answer.brace.startsWith('chip:')) {
+      const chip = scene.chips?.find((c) => 'chip:' + c.id === scene.answer.brace);
+      if (chip?.suffix.trim().startsWith('%')) {
+        if (!(f.interest ?? []).some((a) => R.eq(a.rate, scene.answer.value))) out.push('the rate ringed is not what each hundred earns');
+        const ring = frames.find((fr) => fr.ring === scene.answer.brace);
+        if (!ring || !/\beach\b/i.test(ring.say) || !/\b100\b/.test(ring.say) || !/a year/i.test(ring.say)) {
+          out.push('the rate must be said as what each 100 rupees earns a year');
+        }
+      }
+    }
+  }
+
+  // ── Two accounts put together ──────────────────────────────────────────────
+  if (f.combine) {
+    const [a, b] = f.interest ?? [];
+    const chip = frames.filter((fr) => fr.chip?.id === f.combine?.chip).pop()?.chip;
+    if (!a?.interest || !b?.interest || (f.interest ?? []).length !== 2) out.push('putting accounts together needs two accounts with their interest');
+    else if (!chip) out.push(`the chip ${f.combine.chip} for the two accounts is never written`);
+    else {
+      const want = f.combine.sym === '+' ? R.add(a.interest, b.interest) : R.sub(a.interest, b.interest);
+      if (R.sign(want) <= 0 || !R.eq(chip.value, want)) out.push(`the two accounts make ${R.toNumber(want)}, not ${R.toNumber(chip.value)}`);
+    }
+  }
+
+  // ── Per cents of a stated base ─────────────────────────────────────────────
+  const pf = f.percent;
+  if (pf) {
+    if (R.sign(pf.per) <= 0) out.push('a per cent per unit must be positive');
+    const bases = new Set(pf.bars.map((b) => b.base));
+    if (bases.size !== 1) out.push('bars drawn with the same pieces must be per cents of the same base');
+    for (const pb of pf.bars) {
+      const bar = barOf(scene, pb.bar);
+      if (!bar) { out.push(`per cent: no bar ${pb.bar}`); continue; }
+      if ((bar.scale ?? undefined) !== pf.scale) out.push(`bar ${bar.id} is not on the per-cent scale`);
+      if (!pb.base.trim()) out.push(`bar ${bar.id}: a per cent with no base`);
+      if (!R.eq(R.mul(units(bar), pf.per), pb.pct)) out.push(`bar ${bar.id}: its pieces do not make ${R.toNumber(pb.pct)} per cent`);
+      // Pieces with no name are equal; a named per cent is its size.
+      const plain = bar.parts.filter((p) => p.name === undefined && p.gap === undefined);
+      if (plain.some((p) => !R.eq(p.units, plain[0].units))) out.push(`bar ${bar.id}: its pieces are not equal`);
+      for (const p of bar.parts) {
+        const m = p.name ? /(\d+(?:\.\d+)?)%/.exec(p.name) : null;
+        if (m && !R.eq(R.mul(p.units, pf.per), R.parseDecimal(m[1]))) out.push(`part ${p.id}: named ${p.name} but it is ${R.toNumber(R.mul(p.units, pf.per))} per cent`);
+      }
+      // The base is said by the time the bar is shown.
+      const shownAt = frames.findIndex((fr) => (fr.show ?? []).includes(bar.id));
+      const said = frames.slice(0, shownAt + 1).map((fr) => fr.say.toLowerCase()).join(' ');
+      if (shownAt < 0 || !said.includes(pb.base.toLowerCase())) out.push(`bar ${bar.id}: its base, "${pb.base}", is never said`);
+    }
+    // A per-cent card ("1% = ₹3", "10% = 37") is that many per cent of the base.
+    for (const fr of frames) {
+      const m = fr.card ? /^(\d+(?:\.\d+)?)%$/.exec(fr.card.label) : null;
+      if (m && fr.card && fr.card.scale === pf.scale && !R.eq(R.mul(fr.card.units, pf.per), R.parseDecimal(m[1]))) {
+        out.push(`the card "${fr.card.text}" is not ${m[1]} per cent`);
+      }
+    }
+    if (pf.chip) {
+      const bar = barOf(scene, pf.chip.bar);
+      const c = frames.find((fr) => fr.chip?.id === pf.chip?.id)?.chip;
+      const parts = (bar?.parts ?? []).filter((p) => pf.chip?.parts.includes(p.id));
+      if (!bar || !c || parts.length !== pf.chip.parts.length) out.push('the per cent chip points at nothing');
+      else {
+        const whole = pf.bars.find((b) => b.bar === bar.id);
+        const pct = R.div(R.mul(parts.reduce((s, p) => R.add(s, p.units), R.ZERO), whole?.pct ?? R.ZERO), units(bar));
+        if (!R.eq(pct, c.value)) out.push(`the chip says ${R.toNumber(c.value)}% but its parts are ${R.toNumber(pct)}% of the bar`);
+      }
+    }
+    if (pf.interest && !R.eq(R.mul(pf.interest.rate, R.q(pf.interest.years)), pf.interest.pct)) {
+      out.push('the interest per cent is not the rate times the years');
+    }
+  }
+
+  // ── Ages: everyone moves by the same years, so the gap stays ──────────────
+  const af = f.ages;
+  if (af) {
+    if (af.people.length < 2 && af.people.length !== 0) {
+      // One bar standing for the sum is allowed (only the sum is given): checked below like the others.
+    }
+    const n = R.abs(af.shift);
+    const nows: Q[] = [];
+    const thens: Q[] = [];
+    for (const person of af.people) {
+      const bar = barOf(scene, person.bar);
+      if (!bar || bar.parts.length !== 2) { out.push(`ages: bar ${person.bar} must be an age and a piece of years`); continue; }
+      const pu = perUnitOf(scene, bar.id);
+      const [a, b] = bar.parts.map((p) => R.mul(p.units, pu));
+      if (!R.eq(b, n)) out.push(`ages: bar ${bar.id} does not move by ${R.toNumber(n)} years`);
+      const now = R.sign(af.shift) >= 0 ? a : R.add(a, b);
+      if (!R.eq(now, person.now)) out.push(`ages: bar ${bar.id} does not start at the age now`);
+      nows.push(person.now);
+      thens.push(R.add(person.now, af.shift));
+    }
+    if (thens.some((v) => R.sign(v) < 0)) out.push('ages: an age before birth');
+    if (nows.length === 2 && !R.eq(R.sub(nows[0], nows[1]), R.sub(thens[0], thens[1]))) out.push('ages: the gap between the ages changed');
+  }
+
+  // ── Averages: two tapes of one length ─────────────────────────────────────
+  const vf = f.average;
+  if (vf) {
+    const level = barOf(scene, vf.level);
+    const items = barOf(scene, vf.items);
+    if (!level || !items) out.push('average: a tape is missing');
+    else {
+      if (!R.eq(units(level), units(items))) out.push('average: the two tapes are not the same length');
+      if (partCount(level) !== vf.count || !equalParts(level)) out.push(`average: the levelled tape is not ${vf.count} equal parts`);
+      const each = R.mul(level.parts[0]?.units ?? R.ZERO, perUnitOf(scene, level.id));
+      if (!R.eq(each, vf.mean)) out.push('average: a levelled part is not the average');
+      if (!R.eq(value(scene, level), R.mul(vf.mean, R.q(vf.count)))) out.push('average: the levelled parts do not make the total');
+      if (!R.eq(value(scene, items), value(scene, level))) out.push('average: the numbers do not add to the same total');
+    }
+  }
+
+  // ── Sum and gap ────────────────────────────────────────────────────────────
+  const gf = f.sumGap;
+  if (gf) {
+    const big = barOf(scene, gf.big);
+    const small = barOf(scene, gf.small);
+    if (!big || !small || big.parts.length !== 2 || small.parts.length !== 1) out.push('sum and gap: the bars must be a share with the gap, and a share');
+    else {
+      const pu = perUnitOf(scene, big.id);
+      if (!R.eq(big.parts[0].units, small.parts[0].units)) out.push('sum and gap: the two shares are not the same');
+      if (!R.eq(R.mul(big.parts[1].units, pu), gf.gap)) out.push('sum and gap: the extra piece is not the gap');
+      if (!R.eq(R.add(value(scene, big), value(scene, small)), gf.total)) out.push('sum and gap: the bars do not make the total');
+    }
+  }
+
+  // Every number the facts claim that a child hears is one the scene can say (checked in barProblems);
+  // here only that no fact contradicts a ledger line it names.
+  for (const fr of frames) if (fr.ledger && numbersOf(fr.ledger).length === 0) out.push(`the ledger line "${fr.ledger}" has no numbers`);
+  return out;
+}
