@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, type ReactNode } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import QuestionCard from '@/components/QuestionCard';
@@ -23,6 +23,19 @@ import Card from '@/components/ui/Card';
 import ListRow from '@/components/ui/ListRow';
 import EmptyState from '@/components/ui/EmptyState';
 import LoadingState from '@/components/ui/LoadingState';
+import IconButton from '@/components/ui/IconButton';
+import Icon, { type IconName } from '@/components/ui/Icon';
+import Note from '@/components/ui/Note';
+import Panes from '@/components/ui/Panes';
+import Stage from '@/components/ui/Stage';
+import ActionBar from '@/components/ui/ActionBar';
+import TopicSticker from '@/components/ui/TopicSticker';
+import { WidePage } from '@/components/ui/PageColumn';
+import { PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
+import ScoreStamp from '@/components/tests/ScoreStamp';
+import { masteryBand } from '@/lib/masteryBand';
+import type { TopicFamily } from '@/data/topicColors';
+import { drillTopicLook, LevelIcon } from '../../drillLook';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -171,21 +184,108 @@ function adaptQuestion(q: DrillQuestion, sessionId: string): Question {
 
 /** The headline for a finished session. `tone` is a text colour from the role tokens. */
 function getVerdict(score: number, total: number, passing: number, mastery: number, unlock: number) {
-  if (score >= mastery) return { label: 'Mastered!', tone: 'text-success', emoji: '🏆', mood: 'celebrating' as const };
-  if (score >= unlock) return { label: 'Level unlocked!', tone: 'text-success', emoji: '🔓', mood: 'celebrating' as const };
-  if (score >= passing) return { label: 'Passed!', tone: 'text-success', emoji: '✅', mood: 'happy' as const };
-  if (score >= total / 2) return { label: 'Almost there!', tone: 'text-hint-ink', emoji: '💪', mood: 'encouraging' as const };
-  return { label: 'Keep practising!', tone: 'text-ink', emoji: '🌱', mood: 'encouraging' as const };
+  if (score >= mastery) return { label: 'Mastered!', tone: 'text-success', icon: 'trophy' as IconName, mood: 'celebrating' as const };
+  if (score >= unlock) return { label: 'Level unlocked!', tone: 'text-success', icon: 'unlock' as IconName, mood: 'celebrating' as const };
+  if (score >= passing) return { label: 'Passed!', tone: 'text-success', icon: 'check' as IconName, mood: 'happy' as const };
+  if (score >= total / 2) return { label: 'Almost there!', tone: 'text-hint-ink', icon: 'target' as IconName, mood: 'encouraging' as const };
+  return { label: 'Keep practising!', tone: 'text-ink', icon: 'rocket' as IconName, mood: 'encouraging' as const };
 }
 
 /** One line of the "what this score reached" card. */
-function GoalRow({ goal, reached, done, need }: { goal: string; reached: boolean; done: string; need: number }) {
+function GoalRow({ goal, reached, done, icon, need }: { goal: string; reached: boolean; done: string; icon: IconName; need: number }) {
   return (
-    <div className="flex items-center justify-between gap-3 text-label">
+    <div className="flex items-center justify-between gap-3 text-label font-bold min-h-[32px]">
       <span className="text-ink-muted">{goal}</span>
-      <span className={`font-extrabold ${reached ? 'text-success' : 'text-ink-muted'}`}>
-        {reached ? done : `Need ${need} more`}
-      </span>
+      {reached ? (
+        <span className="inline-flex items-center gap-1 font-extrabold text-success [--icon-fill:transparent]">
+          <Icon name={icon} size={18} /> {done}
+        </span>
+      ) : (
+        <span className="font-extrabold text-ink-muted">{`Need ${need} more`}</span>
+      )}
+    </div>
+  );
+}
+
+/** One square per question of the session, in order: a tick when right, a dot when not yet. */
+function AnswerDots({ results }: { results: boolean[] }) {
+  return (
+    <ol className="flex gap-2 flex-wrap list-none m-0 p-0" aria-label="Your answers, in order">
+      {results.map((correct, i) => (
+        <li
+          key={i}
+          className={`w-9 h-9 rounded-[10px] flex items-center justify-center border-2 [--icon-fill:transparent] ${
+            correct ? 'bg-success-soft border-success text-success' : 'bg-hint border-hint-ink text-hint-ink'
+          }`}
+        >
+          <span aria-hidden="true" className="grid place-items-center">
+            {correct ? <Icon name="check" size={18} /> : <span className="w-2 h-2 rounded-full bg-hint-ink" />}
+          </span>
+          <span className="sr-only">{correct ? 'Right' : 'Not yet'}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/**
+ * The top of a drill question (the practice session's top bar): back, the
+ * topic, how far through, and the count of right answers.
+ */
+function DrillTopBar({
+  onBack, family, icon, title, subtitle, progress, right,
+}: {
+  onBack: () => void;
+  family: TopicFamily;
+  icon: IconName;
+  title: string;
+  subtitle: string;
+  progress: ReactNode;
+  right: ReactNode;
+}) {
+  return (
+    <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 mb-4 tab:grid-cols-[auto_minmax(0,auto)_minmax(0,1fr)_auto] tab:gap-x-4 tab:mb-5">
+      <IconButton label="Quit this drill" icon="back" onClick={onBack} />
+      <div className="min-w-0 flex items-center gap-3 tab:max-w-[320px]">
+        <span className="hidden tab:block flex-shrink-0">
+          <TopicSticker family={family} icon={icon} size="sm" />
+        </span>
+        <div className="min-w-0">
+          <h1 className="font-display text-title text-ink leading-tight truncate" title={title}>{title}</h1>
+          <p className="text-caption font-bold text-ink-muted truncate">{subtitle}</p>
+        </div>
+      </div>
+      <div className="col-span-3 row-start-2 min-w-0 tab:col-span-1 tab:row-start-1 tab:col-start-3">
+        {progress}
+      </div>
+      <div className="col-start-3 row-start-1 flex items-center gap-2 tab:col-start-4">
+        {right}
+      </div>
+    </header>
+  );
+}
+
+/** The session's track: questions done in indigo, the one on screen in highlighter, the rest blank. */
+function DrillTrack({ total, currentIdx, answered }: { total: number; currentIdx: number; answered: boolean }) {
+  const done = currentIdx + (answered ? 1 : 0);
+  return (
+    <div
+      role="progressbar"
+      aria-label="Session progress"
+      aria-valuemin={0}
+      aria-valuemax={total}
+      aria-valuenow={done}
+      className="grid items-center gap-1"
+      style={{ gridTemplateColumns: `repeat(${Math.max(1, total)}, minmax(0, 1fr))` }}
+    >
+      {Array.from({ length: total }, (_, i) => {
+        const cls = i < done
+          ? 'h-3 border-2 border-ink bg-action'
+          : i === currentIdx
+            ? 'h-[18px] border-[2.5px] border-ink bg-hl'
+            : 'h-3 border-2 border-line bg-card';
+        return <span key={i} aria-hidden="true" className={`block rounded-full transition-colors duration-300 ${cls}`} />;
+      })}
     </div>
   );
 }
@@ -352,7 +452,7 @@ export default function SkillDrillSessionPage() {
   const levelInfo = topicInfo?.levels?.[levelId];
   const ll = levelMeta[levelId];
   const topicName = topicInfo?.displayName ?? topicId;
-  const topicIcon = topicInfo?.icon ?? '📘';
+  const look = drillTopicLook(topicId);
 
   // Loading
   if (loading && phase === 'sessions') {
@@ -362,9 +462,9 @@ export default function SkillDrillSessionPage() {
   // The drill or session did not load
   if (error) {
     return (
-      <div className="min-h-screen bg-paper pb-24">
+      <WidePage className="min-h-screen pb-24 tab:pb-12">
         <PageHeader title={topicName} backHref="/practice/skill-drill" backLabel="Back to skill drills" />
-        <div className="max-w-lg mx-auto px-4 pt-5">
+        <div className="px-4 pt-5 tab:px-0 tab:pt-2 max-w-[560px]">
           <EmptyState
             mood="thinking"
             title="That didn't load"
@@ -372,11 +472,11 @@ export default function SkillDrillSessionPage() {
             action={{ label: 'Back to topics', href: '/practice/skill-drill' }}
           />
         </div>
-      </div>
+      </WidePage>
     );
   }
 
-  const levelLine = `${ll?.emoji ?? ''} ${ll?.label ?? levelId}`.trim();
+  const levelLine = ll?.label ?? levelId;
 
   // ── RESULTS PHASE ────────────────────────────────────────────────────────────
   if (phase === 'results' && activeSession) {
@@ -384,109 +484,85 @@ export default function SkillDrillSessionPage() {
     const total = activeSession.totalQuestions;
     const verdict = getVerdict(score, total, activeSession.passingScore, activeSession.masteryScore, activeSession.unlockNextLevel);
     const pct = Math.round((score / total) * 100);
-    const ringLength = 2 * Math.PI * 58;
     const canGoUp = score >= 8 && !!nextLevel;
     const offersRetry = score < activeSession.masteryScore;
 
     return (
-      <div className="min-h-screen bg-paper pb-24">
+      <WidePage className="min-h-screen pb-24 tab:pb-12">
         {showConfetti && <Confetti onDone={() => setShowConfetti(false)} />}
         <PageHeader title={topicName} subtitle={`${levelLine} · Session ${activeSession.sessionNumber}`} />
 
-        <div className="max-w-lg mx-auto px-4 pt-5 flex flex-col items-center gap-5">
-          {/* Score circle (drawn in the verdict's text colour) */}
-          <div
-            className={`relative inline-flex items-center justify-center ${verdict.tone}`}
-            role="img"
-            aria-label={`${score} out of ${total}`}
-          >
-            <svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true">
-              <circle cx="70" cy="70" r="58" className="stroke-line" strokeWidth="10" fill="none" />
-              <circle
-                cx="70" cy="70" r="58"
-                stroke="currentColor"
-                strokeWidth="10"
-                fill="none"
-                strokeDasharray={ringLength}
-                strokeDashoffset={ringLength * (1 - pct / 100)}
-                strokeLinecap="round"
-                transform="rotate(-90 70 70)"
-                style={{ transition: 'stroke-dashoffset 1s ease' }}
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center" aria-hidden="true">
-              <span className="font-display text-display">{score}/{total}</span>
-              <span className="text-caption text-ink-muted">{pct}%</span>
-            </div>
-          </div>
+        <div className="px-4 pt-5 tab:px-0 tab:pt-2">
+          <div className="max-w-[1100px]">
+            <Panes
+              main={
+                <div className="grid gap-5">
+                  {/* The score and what it means */}
+                  <section aria-label="Your score" className="ui-card ui-card-pop p-6 grid justify-items-center gap-3 text-center">
+                    <ScoreStamp band={masteryBand(pct).id} label={`${score} out of ${total}`}>
+                      {score}/{total}
+                    </ScoreStamp>
+                    <p className="text-label font-bold text-ink-muted">{pct}%</p>
+                    <h2 className={`font-display text-heading inline-flex items-center gap-2 ${verdict.tone}`}>
+                      <Icon name={verdict.icon} size={30} tone="star" />
+                      {verdict.label}
+                    </h2>
+                  </section>
 
-          {/* Verdict */}
-          <div className="text-center space-y-1">
-            <p className="text-3xl" aria-hidden="true">{verdict.emoji}</p>
-            <h2 className={`text-heading ${verdict.tone}`}>{verdict.label}</h2>
-          </div>
+                  {/* What this score reached */}
+                  <Card className="w-full space-y-2">
+                    <GoalRow goal="Pass (7/10)" reached={score >= 7} done="Achieved" icon="check" need={7 - score} />
+                    <GoalRow goal="Unlock next (8/10)" reached={score >= 8} done="Unlocked!" icon="unlock" need={8 - score} />
+                    <GoalRow goal="Mastery (9/10)" reached={score >= 9} done="Mastered!" icon="trophy" need={9 - score} />
+                  </Card>
+                </div>
+              }
+              side={
+                <div className="grid gap-5">
+                  <Card className="grid gap-3">
+                    <p className="font-display text-title text-ink">Your answers</p>
+                    <AnswerDots results={results} />
+                  </Card>
 
-          {/* What this score reached */}
-          <Card className="w-full space-y-2">
-            <GoalRow goal="Pass (7/10)" reached={score >= 7} done="✓ Achieved" need={7 - score} />
-            <GoalRow goal="Unlock next (8/10)" reached={score >= 8} done="🔓 Unlocked!" need={8 - score} />
-            <GoalRow goal="Mastery (9/10)" reached={score >= 9} done="🏆 Mastered!" need={9 - score} />
-          </Card>
+                  <Note sparky={verdict.mood} sparkySize={56}>
+                    {score >= 9
+                      ? 'Amazing! You truly mastered this level!'
+                      : score >= 8
+                      ? 'Great work! You unlocked the next level!'
+                      : score >= 7
+                      ? 'Nice job! Try again to unlock the next level!'
+                      : 'Keep practising! Every attempt makes you stronger!'}
+                  </Note>
 
-          {/* One dot per question, in order */}
-          <ol className="flex gap-2 justify-center flex-wrap list-none m-0 p-0" aria-label="Your answers, in order">
-            {results.map((correct, i) => (
-              <li
-                key={i}
-                className={`w-8 h-8 rounded-full flex items-center justify-center border-2 text-label font-extrabold ${
-                  correct ? 'bg-success-soft border-success text-success' : 'bg-hint border-hint-ink text-hint-ink'
-                }`}
-              >
-                <span aria-hidden="true">{correct ? '✓' : '·'}</span>
-                <span className="sr-only">{correct ? 'Right' : 'Not yet'}</span>
-              </li>
-            ))}
-          </ol>
-
-          {/* Sparky */}
-          <Card className="w-full flex items-start gap-3">
-            <Sparky mood={verdict.mood} size={40} />
-            <p className="text-label font-extrabold text-ink pt-1">
-              {score >= 9
-                ? 'Amazing! You truly mastered this level!'
-                : score >= 8
-                ? 'Great work! You unlocked the next level!'
-                : score >= 7
-                ? 'Nice job! Try again to unlock the next level!'
-                : 'Keep practising! Every attempt makes you stronger!'}
-            </p>
-          </Card>
-
-          {/* Actions: one main button (the next level once it is open, otherwise another go) */}
-          <div className="flex flex-col gap-3 w-full">
-            {canGoUp && nextLevel && (
-              <Button full href={`/practice/skill-drill/${topicId}/${nextLevel}`}>
-                <span aria-hidden="true">{levelMeta[nextLevel]?.emoji}</span> Next level →
-              </Button>
-            )}
-            {offersRetry && (
-              <Button variant={canGoUp ? 'secondary' : 'primary'} full onClick={() => startSession(activeSession.sessionNumber)}>
-                Retry session →
-              </Button>
-            )}
-            <Button
-              variant="secondary"
-              full
-              onClick={() => {
-                setPhase('sessions');
-                setActiveSession(null);
-              }}
-            >
-              Back to sessions
-            </Button>
+                  {/* Actions: one main button (the next level once it is open, otherwise another go) */}
+                  <div className="flex flex-col gap-3 w-full">
+                    {canGoUp && nextLevel && (
+                      <Button full icon={<LevelIcon levelId={nextLevel} size={24} />} iconEnd="arrow-right" href={`/practice/skill-drill/${topicId}/${nextLevel}`}>
+                        Next level
+                      </Button>
+                    )}
+                    {offersRetry && (
+                      <Button variant={canGoUp ? 'secondary' : 'primary'} full icon="replay" onClick={() => startSession(activeSession.sessionNumber)}>
+                        Retry session
+                      </Button>
+                    )}
+                    <Button
+                      variant="secondary"
+                      full
+                      onClick={() => {
+                        setPhase('sessions');
+                        setActiveSession(null);
+                      }}
+                    >
+                      Back to sessions
+                    </Button>
+                  </div>
+                </div>
+              }
+            />
           </div>
         </div>
-      </div>
+      </WidePage>
     );
   }
 
@@ -496,117 +572,144 @@ export default function SkillDrillSessionPage() {
 
     if (loading) {
       return (
-        <div className="min-h-screen bg-paper pb-24">
+        <WidePage className="min-h-screen pb-24 tab:pb-12">
           <PageHeader title={topicName} subtitle={drillSubtitle} />
-          <div className="max-w-lg mx-auto px-4 pt-5">
+          <div className="px-4 pt-5 tab:px-0 tab:pt-2 max-w-[760px]">
             <LoadingState rows={5} label="Getting your drill ready" />
           </div>
-        </div>
+        </WidePage>
       );
     }
 
     const q = activeSession.questions[currentIdx];
     const adapted = adaptQuestion(q, activeSession.sessionId);
     const totalQ = activeSession.questions.length;
-    const progressPct = ((currentIdx + (answered ? 1 : 0)) / totalQ) * 100;
     const correctSoFar = results.filter(Boolean).length;
     const gotItRight = selected === adapted.correctAnswer;
 
-    return (
-      <div className="min-h-screen bg-paper pb-24">
-        <PageHeader
-          title={topicName}
-          subtitle={drillSubtitle}
-          onBack={() => {
-            if (confirm('Quit this drill? Your progress for this session won\'t be saved.')) {
-              setPhase('sessions');
-              setActiveSession(null);
-            }
-          }}
-          backLabel="Quit this drill"
-          right={
-            <span className="shrink-0 rounded-full bg-success text-card text-caption px-2.5 py-1">
-              {correctSoFar}<span aria-hidden="true">✓</span>
-              <span className="sr-only"> right so far</span>
-            </span>
-          }
-        />
+    const quit = () => {
+      if (confirm('Quit this drill? Your progress for this session won\'t be saved.')) {
+        setPhase('sessions');
+        setActiveSession(null);
+      }
+    };
 
-        <div className="max-w-lg mx-auto px-4 pt-4 flex flex-col">
-          {/* Progress bar */}
-          <div className="w-full ui-meter h-3 mb-2" aria-hidden="true">
-            <div
-              className="h-full rounded-full bg-action transition-[width] duration-500 ease-out"
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
-
-          {/* Question counter */}
-          <p className="text-caption text-ink-muted mb-3 text-center">
-            Question {currentIdx + 1} of {totalQ}
+    // After an answer: Sparky's line, the common mistake, the hints and the steps, in the question's card.
+    const afterAnswer = answered ? (
+      <div className="grid gap-3">
+        <div className={`rounded-card px-4 py-3 flex items-center gap-3 border-2 ${
+          gotItRight ? 'bg-success-soft border-success' : 'bg-retry-soft border-retry'
+        }`}>
+          <Sparky mood={gotItRight ? 'celebrating' : 'encouraging'} size={48} />
+          <p className={`text-body font-extrabold ${gotItRight ? 'text-success' : 'text-retry'}`}>
+            {gotItRight
+              ? ['Great job!', 'You got it!', 'Excellent!', 'Well done!', 'Awesome!'][currentIdx % 5]
+              : "Not quite — let's look at the solution!"}
           </p>
+        </div>
 
-          {/* Question card */}
-          <QuestionCard
-            question={adapted}
-            answered={answered}
-            selected={selected}
-            onAnswer={handleAnswer}
+        {/* Misconception */}
+        {selected && selected !== adapted.correctAnswer && (() => {
+          const misconKey = `misconception${selected}` as keyof typeof adapted;
+          const misconText = adapted[misconKey] as string;
+          const correctIdx = ['A', 'B', 'C', 'D'].indexOf(adapted.correctAnswer);
+          const correctText = adapted[`option${correctIdx + 1}` as keyof typeof adapted] as string;
+          return misconText ? (
+            <MisconceptionPopup
+              text={misconText}
+              correctAnswer={adapted.correctAnswer}
+              correctText={correctText}
+            />
+          ) : null;
+        })()}
+
+        {/* Hints */}
+        {hintLevel > 0 && (
+          <HintSystem
+            hint1={adapted.hint1}
+            hint2={adapted.hint2}
+            hint3={adapted.hint3}
+            level={hintLevel}
+            onLevelUp={setHintLevel}
           />
+        )}
 
-          {/* Feedback */}
-          {answered && (
-            <div className="mt-4 space-y-3">
-              <div className={`rounded-card px-4 py-3 flex items-start gap-3 border-2 ${
-                gotItRight ? 'bg-success-soft border-success' : 'bg-retry-soft border-retry'
-              }`}>
-                <Sparky mood={gotItRight ? 'celebrating' : 'encouraging'} size={40} />
-                <p className={`text-label pt-1 ${gotItRight ? 'text-success' : 'text-retry'}`}>
-                  {gotItRight
-                    ? ['Great job!', 'You got it!', 'Excellent!', 'Well done!', 'Awesome!'][currentIdx % 5]
-                    : "Not quite — let's look at the solution!"}
+        {/* Steps */}
+        {adapted.stepByStep.length > 0 && (
+          <StepByStep steps={adapted.stepByStep} />
+        )}
+      </div>
+    ) : undefined;
+
+    return (
+      <WidePage className="min-h-screen px-4 pt-4 pb-[calc(24px_+_var(--shell-bottom,0px))] tab:px-0 tab:pt-7 tab:pb-10">
+        <div className="mx-auto w-full max-w-[1320px]">
+          <DrillTopBar
+            onBack={quit}
+            family={look.family}
+            icon={look.icon}
+            title={topicName}
+            subtitle={drillSubtitle}
+            progress={
+              <div className="min-w-0">
+                <DrillTrack total={totalQ} currentIdx={currentIdx} answered={answered} />
+                <p className="mt-1 whitespace-nowrap text-caption font-extrabold text-ink-muted">
+                  Question {currentIdx + 1} of {totalQ}
                 </p>
               </div>
+            }
+            right={
+              <span className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-control border-2 border-line bg-card text-label font-extrabold text-ink whitespace-nowrap">
+                <Icon name="check" size={20} tone="success" />
+                {correctSoFar}
+                <span className="sr-only"> right so far</span>
+              </span>
+            }
+          />
 
-              {/* Misconception */}
-              {selected && selected !== adapted.correctAnswer && (() => {
-                const misconKey = `misconception${selected}` as keyof typeof adapted;
-                const misconText = adapted[misconKey] as string;
-                const correctIdx = ['A', 'B', 'C', 'D'].indexOf(adapted.correctAnswer);
-                const correctText = adapted[`option${correctIdx + 1}` as keyof typeof adapted] as string;
-                return misconText ? (
-                  <MisconceptionPopup
-                    text={misconText}
-                    correctAnswer={adapted.correctAnswer}
-                    correctText={correctText}
-                  />
-                ) : null;
-              })()}
-
-              {/* Hints */}
-              {hintLevel > 0 && (
-                <HintSystem
-                  hint1={adapted.hint1}
-                  hint2={adapted.hint2}
-                  hint3={adapted.hint3}
-                  level={hintLevel}
-                  onLevelUp={setHintLevel}
-                />
-              )}
-
-              {/* Steps */}
-              {adapted.stepByStep.length > 0 && (
-                <StepByStep steps={adapted.stepByStep} />
-              )}
-
-              {/* Next button */}
-              <Button variant={gotItRight ? 'good' : 'primary'} full onClick={handleNext}>
-                {currentIdx + 1 >= totalQ ? 'See results →' : 'Next →'}
-              </Button>
-            </div>
-          )}
+          <Stage
+            className={`${PRACTICE_STAGE_CLS} min-[1180px]:grid-rows-[auto_1fr]`}
+            stage={
+              <QuestionCard
+                stage
+                question={adapted}
+                answered={answered}
+                selected={selected}
+                onAnswer={handleAnswer}
+                hideTopicChip
+                footerSlot={afterAnswer}
+              />
+            }
+            footer={answered ? (
+              <ActionBar aria-label="Drill actions">
+                <Button variant={gotItRight ? 'good' : 'primary'} className="flex-1 tab:flex-none tab:min-w-[220px]" iconEnd="arrow-right" onClick={handleNext}>
+                  {currentIdx + 1 >= totalQ ? 'See results' : 'Next'}
+                </Button>
+              </ActionBar>
+            ) : undefined}
+            side={
+              <div className="grid gap-4 content-start tab:grid-cols-2 tab:items-start min-[1180px]:grid-cols-1">
+                {ll?.description ? (
+                  <Note sparky={answered ? (gotItRight ? 'cheering' : 'kind') : 'thinking'} sparkySize={56}>
+                    {ll.description}
+                  </Note>
+                ) : null}
+                <section aria-label="This session" className="bg-card border-2 border-line rounded-card p-4 grid gap-3">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="font-display text-title text-ink">Session {activeSession.sessionNumber}</p>
+                    <p className="text-caption font-bold text-ink-muted">Score 7+ to pass</p>
+                  </div>
+                  {results.length > 0 ? (
+                    <AnswerDots results={results} />
+                  ) : (
+                    <p className="text-label font-bold text-ink-muted">{totalQ} questions</p>
+                  )}
+                </section>
+              </div>
+            }
+          />
         </div>
-      </div>
+      </WidePage>
     );
   }
 
@@ -616,112 +719,122 @@ export default function SkillDrillSessionPage() {
   const isUnlocked = isDrillLevelOpen(levelId, availableLevels, topicProgress);
 
   return (
-    <div className="min-h-screen bg-paper pb-24">
+    <WidePage className="min-h-screen pb-24 tab:pb-12">
       <PageHeader
-        title={<><span aria-hidden="true">{topicIcon} </span>{topicName}</>}
+        title={topicName}
         subtitle={`${levelLine} · ${levelInfo?.name ?? levelId}`}
         backHref="/practice/skill-drill"
         backLabel="Back to skill drills"
       />
 
-      <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
-        {/* Level tabs */}
-        <nav aria-label="Levels" className="flex flex-wrap gap-2">
-          {allLevels.map((lvl) => {
-            const li = topicInfo?.levels?.[lvl];
-            if (!li || li.sessionsAvailable === 0) return null;
-            const lm = levelMeta[lvl];
-            const isActive = lvl === levelId;
-            const unlocked = isDrillLevelOpen(lvl, availableLevels, topicProgress);
-
-            return (
-              <Link
-                key={lvl}
-                href={unlocked ? `/practice/skill-drill/${topicId}/${lvl}` : '#'}
-                aria-current={isActive ? 'page' : undefined}
-                aria-disabled={unlocked ? undefined : true}
-                className={`min-h-[48px] flex items-center gap-1.5 px-4 rounded-full border-2 shrink-0 text-label transition-colors ${
-                  isActive
-                    ? 'bg-action text-card font-extrabold border-ink'
-                    : unlocked
-                    ? 'bg-card text-ink border-line hover:border-ink'
-                    : 'bg-soft text-ink-muted border-line cursor-not-allowed'
-                }`}
-                onClick={(e) => { if (!unlocked) e.preventDefault(); }}
-              >
-                <span aria-hidden="true">{lm?.emoji}</span>
-                <span>{lm?.label}</span>
-                {!unlocked && (
-                  <>
-                    <span aria-hidden="true">🔒</span>
-                    <span className="sr-only">(locked)</span>
-                  </>
-                )}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Locked state */}
-        {!isUnlocked && (
-          <EmptyState
-            mood="encouraging"
-            title="This level is locked"
-            line={`Score 8/10 or higher on the previous level to unlock ${ll?.label ?? 'this one'}!`}
-            action={prevLevel
-              ? { label: `Go to ${levelMeta[prevLevel]?.label ?? 'the level before'} →`, href: `/practice/skill-drill/${topicId}/${prevLevel}` }
-              : undefined}
-          />
-        )}
-
-        {/* Sessions */}
-        {isUnlocked && (
-          <>
-            {/* Level description */}
-            <Card className="flex items-start gap-3">
-              <Sparky mood="happy" size={40} />
-              <div>
-                <p className="text-label font-extrabold text-ink">{ll?.description}</p>
-                <p className="text-caption text-ink-muted mt-1">
-                  {sessions.length} sessions &middot; 10 questions each &middot; Score 7+ to pass
-                </p>
-              </div>
-            </Card>
-
-            <ul className="space-y-3">
-              {sessions.map((s) => {
-                const sessionBest = levelProgress?.sessions?.[String(s.sessionNumber)] ?? 0;
-                const attempted = sessionBest > 0;
-                const passed = sessionBest >= s.passingScore;
-                const mastered = sessionBest >= s.masteryScore;
+      <div className="px-4 pt-5 tab:px-0 tab:pt-2">
+        <div className="max-w-[1240px] grid gap-6">
+          {/* The topic, and its levels */}
+          <div className="flex flex-wrap items-center gap-4">
+            <TopicSticker family={look.family} icon={look.icon} size="md" className="hidden tab:inline-grid" />
+            <nav aria-label="Levels" className="flex flex-wrap gap-2 min-w-0">
+              {allLevels.map((lvl) => {
+                const li = topicInfo?.levels?.[lvl];
+                if (!li || li.sessionsAvailable === 0) return null;
+                const lm = levelMeta[lvl];
+                const isActive = lvl === levelId;
+                const unlocked = isDrillLevelOpen(lvl, availableLevels, topicProgress);
 
                 return (
-                  <li key={s.sessionId}>
-                    <ListRow
-                      onClick={() => startSession(s.sessionNumber)}
-                      emoji={mastered ? '★' : passed ? '✓' : String(s.sessionNumber)}
-                      tileClass={
-                        mastered ? 'bg-star text-ink'
-                        : passed ? 'bg-success-soft text-success'
-                        : attempted ? 'bg-hint text-hint-ink'
-                        : 'bg-soft text-ink-muted'
-                      }
-                      title={`Session ${s.sessionNumber}`}
-                      sub={`${s.totalQuestions} questions · ${attempted ? `Best: ${sessionBest}/${s.totalQuestions}` : 'Not tried yet'}`}
-                      status={
-                        mastered ? { label: 'Mastered', tone: 'success' }
-                        : passed ? { label: 'Passed', tone: 'strong' }
-                        : attempted ? { label: 'Retry', tone: 'hint' }
-                        : { label: 'Start', tone: 'action' }
-                      }
-                    />
-                  </li>
+                  <Link
+                    key={lvl}
+                    href={unlocked ? `/practice/skill-drill/${topicId}/${lvl}` : '#'}
+                    aria-current={isActive ? 'page' : undefined}
+                    aria-disabled={unlocked ? undefined : true}
+                    className={`min-h-[48px] flex items-center gap-1.5 px-4 rounded-full border-2 shrink-0 text-label font-extrabold transition-colors ${
+                      isActive
+                        ? 'bg-action text-card border-ink shadow-hard-xs [--icon-fill:transparent]'
+                        : unlocked
+                        ? 'bg-card text-ink border-line hover:border-ink'
+                        : 'bg-soft text-ink-muted border-line border-dashed cursor-not-allowed [--icon-fill:transparent]'
+                    }`}
+                    onClick={(e) => { if (!unlocked) e.preventDefault(); }}
+                  >
+                    <LevelIcon levelId={lvl} />
+                    <span>{lm?.label}</span>
+                    {!unlocked && (
+                      <>
+                        <Icon name="lock" size={16} />
+                        <span className="sr-only">(locked)</span>
+                      </>
+                    )}
+                  </Link>
                 );
               })}
-            </ul>
-          </>
-        )}
+            </nav>
+          </div>
+
+          {/* Locked state */}
+          {!isUnlocked && (
+            <div className="max-w-[560px]">
+              <EmptyState
+                icon="lock"
+                title="This level is locked"
+                line={`Score 8/10 or higher on the previous level to unlock ${ll?.label ?? 'this one'}!`}
+                action={prevLevel
+                  ? { label: `Go to ${levelMeta[prevLevel]?.label ?? 'the level before'}`, href: `/practice/skill-drill/${topicId}/${prevLevel}` }
+                  : undefined}
+              />
+            </div>
+          )}
+
+          {/* Sessions */}
+          {isUnlocked && (
+            <div className="grid gap-6 lap:grid-cols-[minmax(0,1fr)_340px] lap:items-start lap:gap-8">
+              {/* What this level is (beside the sessions on a laptop) */}
+              <div className="lap:col-start-2 lap:row-start-1 tab:max-w-[560px] lap:max-w-none">
+                <Note sparky="hello" sparkySize={56}>
+                  {ll?.description}
+                  <span className="block mt-1 text-label font-bold">
+                    {sessions.length} sessions &middot; 10 questions each &middot; Score 7+ to pass
+                  </span>
+                </Note>
+              </div>
+
+              <ul className="grid grid-cols-1 gap-3 tab:grid-cols-2 tab:gap-4 lap:grid-cols-1 lap:max-w-[720px] lap:col-start-1 lap:row-start-1">
+                {sessions.map((s) => {
+                  const sessionBest = levelProgress?.sessions?.[String(s.sessionNumber)] ?? 0;
+                  const attempted = sessionBest > 0;
+                  const passed = sessionBest >= s.passingScore;
+                  const mastered = sessionBest >= s.masteryScore;
+
+                  return (
+                    <li key={s.sessionId} className="min-w-0 flex [&>*]:flex-1">
+                      <ListRow
+                        onClick={() => startSession(s.sessionNumber)}
+                        icon={
+                          mastered ? 'star'
+                          : passed ? 'check'
+                          : <span className="font-display text-title leading-none">{s.sessionNumber}</span>
+                        }
+                        tileClass={
+                          mastered ? 'bg-star text-ink'
+                          : passed ? 'bg-success-soft text-success'
+                          : attempted ? 'bg-hint text-hint-ink'
+                          : 'bg-soft text-ink'
+                        }
+                        title={`Session ${s.sessionNumber}`}
+                        sub={`${s.totalQuestions} questions · ${attempted ? `Best: ${sessionBest}/${s.totalQuestions}` : 'Not tried yet'}`}
+                        status={
+                          mastered ? { label: 'Mastered', tone: 'success' }
+                          : passed ? { label: 'Passed', tone: 'strong' }
+                          : attempted ? { label: 'Retry', tone: 'hint' }
+                          : { label: 'Start', tone: 'action' }
+                        }
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </WidePage>
   );
 }
