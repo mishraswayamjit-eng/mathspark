@@ -6,6 +6,7 @@ import { WidePage } from '@/components/ui/PageColumn';
 import EmptyState from '@/components/ui/EmptyState';
 import { isExtraTopic } from '@/components/topics/TopicList';
 import TopicPageBody from '@/components/topics/TopicPageBody';
+import { chapterChoicesForNode } from '@/lib/chapters/counts';
 import { buildTopicGroups, practiceSummary } from './topicContent';
 
 // One page per topic: the home of everything for it, laid out as a page of the
@@ -19,6 +20,10 @@ import { buildTopicGroups, practiceSummary } from './topicContent';
 //
 // The topic tree and the content map are static, so this is a server component.
 // Only the child's own progress arrives in the browser (TopicPageBody).
+//
+//   chapters  "Pick a chapter" (Grade 5 only, CHAPTER_GRADES in src/lib/chapters/offer.ts):
+//          per-chapter question counts from one light read per topic, cached in server
+//          memory (src/lib/chapters/counts.ts). Absent for other grades or on a failed read.
 
 interface TopicPageProps {
   params: { nodeId: string };
@@ -44,7 +49,7 @@ export function generateMetadata({ params }: TopicPageProps): Metadata {
   return { title: node ? node.name : 'Topic' };
 }
 
-export default function TopicPage({ params, searchParams }: TopicPageProps) {
+export default async function TopicPage({ params, searchParams }: TopicPageProps) {
   const node = findNode(params.nodeId);
   const fromLearn = firstValue(searchParams ? searchParams.from : undefined) === 'learn';
   const sample = firstValue(searchParams ? searchParams.sample : undefined) === 'true';
@@ -72,6 +77,7 @@ export default function TopicPage({ params, searchParams }: TopicPageProps) {
     ? `${basePracticeHref}${basePracticeHref.indexOf('?') === -1 ? '?' : '&'}sample=true`
     : basePracticeHref;
   const groups = buildTopicGroups(node);
+  const chapters = await chapterChoicesForNode(node.id);
 
   return (
     <WidePage className="max-w-[1240px] min-h-screen pb-24 tab:pb-12">
@@ -85,6 +91,8 @@ export default function TopicPage({ params, searchParams }: TopicPageProps) {
           doLinks={groups.do}
           practiceHref={practiceHref}
           practiceLine={practiceSummary(node)}
+          topicName={node.name}
+          chapters={chapters}
         />
       </div>
     </WidePage>

@@ -170,7 +170,7 @@ function PhaseTransition({
         <h2 className="font-display text-heading tab:text-display text-ink mb-2">{config.label}</h2>
         <p className="text-body font-bold text-ink-muted mb-8 max-w-[34ch]">
           {config.phase === 'breathe' && 'Take 3 deep breaths to clear your mind'}
-          {config.phase === 'quickfire' && 'Quick mental math — just tap to reveal!'}
+          {config.phase === 'quickfire' && 'Quick mental maths — just tap to reveal!'}
           {config.phase === 'formulas' && 'Review key formulas before the exam'}
           {config.phase === 'confidence' && 'Cards you\'ve already mastered — you got this!'}
           {config.phase === 'ready' && 'You\'re prepared. Time to shine!'}

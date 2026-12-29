@@ -61,7 +61,7 @@ export default function PlaceStagePage({ searchParams }: { searchParams: { q?: s
   }
   const scene = living?.scene;
   if (!scene || (scene.board !== 'place' && scene.board !== 'geometry')) {
-    return <main className="p-6 text-body text-ink">No place-value or geometry scene for {q}.</main>;
+    return <div className="p-6 text-body text-ink">No place-value or geometry scene for {q}.</div>;
   }
   const cursors = cursorsOf(scene);
   const at = Math.max(0, Math.min(cursors.length - 1, searchParams.at ? Number(searchParams.at) : cursors.length - 1));
@@ -71,7 +71,7 @@ export default function PlaceStagePage({ searchParams }: { searchParams: { q?: s
     .filter(([w, h]) => w > 0 && h > 0);
 
   return (
-    <main className="space-y-6 p-4 text-ink">
+    <div className="space-y-6 p-4 text-ink">
       <p className="text-body font-bold">
         {q}: {scene.title}, move {at} of {cursors.length - 1}
       </p>
@@ -91,6 +91,6 @@ export default function PlaceStagePage({ searchParams }: { searchParams: { q?: s
           </div>
         </section>
       ))}
-    </main>
+    </div>
   );
 }

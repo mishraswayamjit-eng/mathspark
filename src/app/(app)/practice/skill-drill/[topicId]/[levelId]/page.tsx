@@ -601,7 +601,7 @@ export default function SkillDrillSessionPage() {
           gotItRight ? 'bg-success-soft border-success' : 'bg-retry-soft border-retry'
         }`}>
           <Sparky mood={gotItRight ? 'celebrating' : 'encouraging'} size={48} />
-          <p className={`text-body font-extrabold ${gotItRight ? 'text-success' : 'text-retry'}`}>
+          <p role="status" className={`text-body font-extrabold ${gotItRight ? 'text-success' : 'text-retry'}`}>
             {gotItRight
               ? ['Great job!', 'You got it!', 'Excellent!', 'Well done!', 'Awesome!'][currentIdx % 5]
               : "Not quite — let's look at the solution!"}
@@ -668,7 +668,7 @@ export default function SkillDrillSessionPage() {
           />
 
           <Stage
-            className={`${PRACTICE_STAGE_CLS} min-[1180px]:grid-rows-[auto_1fr]`}
+            className={PRACTICE_STAGE_CLS}
             stage={
               <QuestionCard
                 stage
@@ -783,8 +783,20 @@ export default function SkillDrillSessionPage() {
             </div>
           )}
 
+          {/* No sessions yet for this level */}
+          {isUnlocked && sessions.length === 0 && (
+            <div className="max-w-[560px]">
+              <EmptyState
+                mood="thinking"
+                title="No sessions here yet"
+                line="Sparky is still writing the questions for this level. Pick another drill for now!"
+                action={{ label: 'Back to skill drills', href: '/practice/skill-drill' }}
+              />
+            </div>
+          )}
+
           {/* Sessions */}
-          {isUnlocked && (
+          {isUnlocked && sessions.length > 0 && (
             <div className="grid gap-6 lap:grid-cols-[minmax(0,1fr)_340px] lap:items-start lap:gap-8">
               {/* What this level is (beside the sessions on a laptop) */}
               <div className="lap:col-start-2 lap:row-start-1 tab:max-w-[560px] lap:max-w-none">

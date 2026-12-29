@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import FigureView from './FigureView';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
+import SectionTitle from '@/components/ui/SectionTitle';
 import StepPlayer from './StepPlayer';
 import ScratchPad from './ScratchPad';
 import TeachPlayer from '@/components/teach/TeachPlayer';
@@ -136,9 +137,7 @@ export default function WorkPane({
         {lesson}
         {!lessonOpen && offerLesson && view === 'choice' && (
           <>
-            <h2 className="font-display text-title text-ink flex items-center gap-2">
-              <Icon name="play" size={26} tone="action" />How was it solved?
-            </h2>
+            <SectionTitle size="title" icon="play">How was it solved?</SectionTitle>
             <Button full className="min-h-[60px]" onClick={() => setView('lesson')} icon="play">
               Explain it to me
             </Button>
@@ -155,9 +154,7 @@ export default function WorkPane({
         )}
         {!lessonOpen && !checking && (!offerLesson || view === 'steps') && (
           <>
-            <h2 className="font-display text-title text-ink flex items-center gap-2">
-              <Icon name="book" size={26} tone="action" />Step by step
-            </h2>
+            <SectionTitle size="title" icon="book">Step by step</SectionTitle>
             <StepPlayer question={question} />
             {offerLesson && (
               <Button variant="quiet" full onClick={() => setView('lesson')} icon="play">
@@ -177,13 +174,9 @@ export default function WorkPane({
       {lesson}
       {/* Hidden, not removed, while a lesson plays: the pencil-pad working is kept. */}
       <div className={lessonOpen ? 'hidden' : 'space-y-4'}>
-      <h2 className="font-display text-title text-ink flex items-center gap-2">
-        {hasFigure ? (
-          <><Icon name="search" size={26} tone="action" />Look at the picture</>
-        ) : (
-          <><Icon name="pencil-pad" size={26} tone="action" />Working space</>
-        )}
-      </h2>
+      <SectionTitle size="title" icon={hasFigure ? 'search' : 'pencil-pad'}>
+        {hasFigure ? 'Look at the picture' : 'Working space'}
+      </SectionTitle>
 
       {figure && <FigureView spec={figure} />}
 

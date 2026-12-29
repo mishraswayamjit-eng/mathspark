@@ -85,7 +85,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${nunito.variable} ${fredoka.variable} ${hand.variable} bg-paper text-gray-800 min-h-screen font-sans`}>
+      <body className={`${nunito.variable} ${fredoka.variable} ${hand.variable} bg-paper text-ink min-h-screen font-sans`}>
         <SessionProvider>
           {children}
           <Analytics />

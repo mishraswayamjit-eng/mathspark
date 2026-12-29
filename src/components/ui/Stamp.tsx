@@ -11,17 +11,20 @@ import { topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicC
 //   <Stamp>Done</Stamp>                                ink
 //   <Stamp topic="gr5_fractions">Mastered</Stamp>      fractions' deep orange on its wash
 //   <Stamp tone="success" icon="check">Done</Stamp>
+//   <Stamp tone="strong">Strong</Stamp>                the strong mastery band
 //   <Stamp tilt={false}>Strong</Stamp>                 upright
 //
 // A stamp is a label, not a button. Keep it short (one or two words).
 
-export type StampTone = 'ink' | 'success' | 'action' | 'star';
+export type StampTone = 'ink' | 'success' | 'action' | 'star' | 'strong';
 
 const TONE: Record<StampTone, string> = {
   ink: '[--t-deep:var(--color-ink)] [--t-wash:var(--color-card)]',
   success: '[--t-deep:var(--color-success)] [--t-wash:var(--color-success-soft)]',
   action: '[--t-deep:var(--color-action)] [--t-wash:var(--color-action-soft)]',
   star: '[--t-deep:var(--color-hint-ink)] [--t-wash:var(--color-hint)]',
+  // The "strong" mastery band (scores, reports), never feedback.
+  strong: '[--t-deep:var(--color-strong)] [--t-wash:var(--color-strong-soft)]',
 };
 
 export interface StampProps {

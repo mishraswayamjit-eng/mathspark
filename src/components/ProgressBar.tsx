@@ -21,7 +21,7 @@ export default function ProgressBar({
     <div className="w-full">
       <div className={`w-full ui-meter ${height}`} role="img" aria-label={`${pct}% done`}>
         <div
-          className={`${fillClass} h-full rounded-full transition-[width] duration-700`}
+          className={`${fillClass} h-full rounded-full transition-[width] duration-500`}
           style={{ width: `${pct}%` }}
         />
       </div>

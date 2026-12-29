@@ -70,6 +70,8 @@ export function SessionEndScreen({
   homeHref = '/home',
   shareData,
   topicId,
+  chapterName,
+  anotherChapterHref,
 }: {
   /** The lesson's answers, in order (first answers only: the graded ones). */
   results: QuestionResult[];
@@ -85,11 +87,16 @@ export function SessionEndScreen({
     studentId: string;
     studentName: string;
     topicName: string;
-    topicEmoji: string;
+    /** No longer drawn: the card shows the sticker for `topicId`. Kept so older callers still type-check. */
+    topicEmoji?: string;
     parentEmail: string;
   };
   /** The topic's id, for its sticker beside the title. */
   topicId?: string;
+  /** The chapter the lesson kept to, when the child picked one ("Pick a chapter"). */
+  chapterName?: string;
+  /** Back to the topic page's chapter list. Left out: no "Another chapter" button. */
+  anotherChapterHref?: string;
 }) {
   const [showShare, setShowShare] = useState(false);
   const score = sessionScore(results);
@@ -125,7 +132,7 @@ export function SessionEndScreen({
           card={{ type: 'lesson', data: {
             studentName: shareData.studentName,
             topicName: shareData.topicName,
-            topicEmoji: shareData.topicEmoji,
+            topicId,
             correct: score.correct,
             total: score.total,
             xp: totalXp,
@@ -149,6 +156,7 @@ export function SessionEndScreen({
           <div className="space-y-1">
             <h1 className="font-display text-display text-ink">Lesson complete!</h1>
             {topicName ? <p className="text-label font-bold text-ink-muted">{topicName}</p> : null}
+            {chapterName ? <p className="text-label font-bold text-ink-muted" data-testid="session-end-chapter">{chapterName}</p> : null}
             <p className="text-body font-bold text-ink">{line}</p>
           </div>
 
@@ -178,6 +186,11 @@ export function SessionEndScreen({
             <Button variant={hasNextCard || onJourney ? 'secondary' : 'primary'} full icon="replay" onClick={onPractiseAgain}>
               Practise again
             </Button>
+            {anotherChapterHref ? (
+              <Button variant="secondary" full icon="book" href={anotherChapterHref}>
+                Another chapter
+              </Button>
+            ) : null}
             <Button variant="secondary" full icon="home" href={homeHref}>
               Back to Home
             </Button>

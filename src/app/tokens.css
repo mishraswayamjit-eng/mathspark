@@ -3,8 +3,8 @@
   /* Colors */
   --color-ink: #1d2a4d;
   --color-ink-rgb: 29 42 77;
-  --color-ink-muted: #5d6b8c;
-  --color-ink-muted-rgb: 93 107 140;
+  --color-ink-muted: #56648a;
+  --color-ink-muted-rgb: 86 100 138;
   --color-canvas: #f2f7fc;
   --color-canvas-rgb: 242 247 252;
   --color-canvas-grid: #dce8f4;
@@ -19,8 +19,8 @@
   --color-action-rgb: 79 70 229;
   --color-action-dark: #3f37c9;
   --color-action-dark-rgb: 63 55 201;
-  --color-success: #12805c;
-  --color-success-rgb: 18 128 92;
+  --color-success: #0e7653;
+  --color-success-rgb: 14 118 83;
   --color-success-soft: #dff6ea;
   --color-success-soft-rgb: 223 246 234;
   --color-retry: #c62f3d;

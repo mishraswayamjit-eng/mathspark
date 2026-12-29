@@ -44,9 +44,15 @@ const RULES: Array<{ name: string; re: RegExp; max: number; use: string }> = [
 ];
 
 // Baselines, measured when the rule was added (28 Dec 2026). Lower them as screens are cleaned.
+// What is left (29 Dec 2026, Phase 4 sweep) is all Living Maths board drawing code
+// (src/components/living), which scales its type with the board (em sizes and a few
+// px labels) and is owned by the Living Maths build:
+// XS 2: FlowScene and LivingScene captions. PX 35: board labels (BarBoard 5,
+//   DigitBoard 4, FactorBoard 4, FractionsBoard 2, JourneyBoard 8, PairBoard 6,
+//   journey/parts 2, PlaceBoard 1, Tape 3). UPPER 5: board check labels.
 function MAX_XS(): number { return 2; }
 function MAX_SM(): number { return 0; }
-function MAX_PX(): number { return 36; }
+function MAX_PX(): number { return 35; }
 function MAX_UPPER(): number { return 5; }
 function MAX_DUO(): number { return 0; }
 
@@ -168,15 +174,17 @@ const NOTEBOOK_RULES: Array<{ name: string; re: RegExp; keep: (f: string) => boo
 ];
 
 // Notebook baselines (29 Dec 2026). Lower them as screens are rebuilt; aim for 0.
-// HEX 13 (was 25; Phase 3 moved the interactive question controls and the
-//   profile to tokens): Confetti 6, global-error (inline styles, no CSS) 6,
-//   layout theme colour 1.
-// EMOJI_SHELL 1: AvatarLink fallback.
-function MAX_HEX(): number { return 13; }
+// HEX 7 (was 25; Phase 3 moved the interactive question controls and the
+//   profile to tokens, Phase 4 the confetti): global-error 6 (it replaces the
+//   root layout, so no stylesheet or CSS variables reach it), layout theme
+//   colour 1 (the browser's theme-color metadata takes a literal colour).
+// EMOJI_SHELL 0 (Phase 4: AvatarLink draws the child icon). MAXW_LG 0 (Phase 4:
+//   the Sparky loading sheet).
+function MAX_HEX(): number { return 7; }
 function MAX_EMOJI_UI(): number { return 0; }
-function MAX_EMOJI_SHELL(): number { return 1; }
+function MAX_EMOJI_SHELL(): number { return 0; }
 function MAX_HAND(): number { return 0; }
-function MAX_MAXW_LG(): number { return 1; }
+function MAX_MAXW_LG(): number { return 0; }
 function MAX_EMOJI_PROP(): number { return 0; }
 
 describe('design ratchet: Notebook look', () => {

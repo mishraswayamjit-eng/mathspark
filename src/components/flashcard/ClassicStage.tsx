@@ -3,7 +3,6 @@ import Button from '@/components/ui/Button';
 import Stage from '@/components/ui/Stage';
 import ActionBar from '@/components/ui/ActionBar';
 import Note from '@/components/ui/Note';
-import Icon, { type IconName } from '@/components/ui/Icon';
 import { KeysHint } from './GameParts';
 
 // ── The classic stage: the card, the two answers, how it works ──────────────
@@ -23,10 +22,10 @@ export default function ClassicStage({
       footer={
         <div className="grid gap-3">
           <ActionBar aria-label="How did that card go?" className="tab:justify-center">
-            <Button variant="secondary" icon={<NarrowHidden name="book" />} className="flex-1 tab:flex-none tab:min-w-[220px]" onClick={onStillLearning}>
+            <Button variant="secondary" icon="book" hideIconUnder={440} className="flex-1 tab:flex-none tab:min-w-[220px]" onClick={onStillLearning}>
               Still learning
             </Button>
-            <Button variant="good" icon={<NarrowHidden name="check" />} className="flex-1 tab:flex-none tab:min-w-[220px]" onClick={onNailedIt}>
+            <Button variant="good" icon="check" hideIconUnder={440} className="flex-1 tab:flex-none tab:min-w-[220px]" onClick={onNailedIt}>
               Nailed it!
             </Button>
           </ActionBar>
@@ -49,14 +48,5 @@ export default function ClassicStage({
         </div>
       }
     />
-  );
-}
-
-/** The button's icon, left out on narrow phones so both labels fit on one line. */
-function NarrowHidden({ name }: { name: IconName }) {
-  return (
-    <span className="hidden min-[440px]:inline-flex">
-      <Icon name={name} size={24} />
-    </span>
   );
 }

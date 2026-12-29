@@ -201,9 +201,6 @@ export default function HandsOnPlayer({ lesson, startAt = 0 }: HandsOnPlayerProp
   const anyColoured = shaded.some(Boolean);
   const resolved = status !== 'working';
 
-  // On a phone the actions come last in the grid (after Sparky's line), so the
-  // explanation sits right under the figure and the fixed bar's spacer ends the page.
-  const stageOrder = '[&_[data-stage=footer]]:order-last tab:[&_[data-stage=footer]]:order-none';
   // The figure's box: at least 240px on a phone (every piece is then 48px or more
   // across), growing with the stage on wider screens.
   const figureBox = 'w-[240px] tab:w-[320px] min-[1180px]:w-[340px] lap:w-[400px] max-w-full';
@@ -266,7 +263,7 @@ export default function HandsOnPlayer({ lesson, startAt = 0 }: HandsOnPlayerProp
 
         {/* ── An explanation screen ── */}
         {screen && screen.kind === 'see' && (
-          <div className={stageOrder}>
+          <div>
             <Stage
               sideWidth="narrow"
               stage={
@@ -303,7 +300,7 @@ export default function HandsOnPlayer({ lesson, startAt = 0 }: HandsOnPlayerProp
 
         {/* ── A task: colour the shape ── */}
         {task && figure && (
-          <div className={stageOrder}>
+          <div>
             <Stage
               sideWidth="narrow"
               stage={
@@ -351,11 +348,8 @@ export default function HandsOnPlayer({ lesson, startAt = 0 }: HandsOnPlayerProp
                 <ActionBar aria-label="Lesson buttons" className="gap-2 tab:gap-3 tab:justify-end">
                   {!resolved && (
                     <>
-                      {/* On a phone "Ask Sparky" is an icon button, so the three fit on one row at 320px. */}
-                      <span className="tab:hidden">
-                        <IconButton label="Ask Sparky" icon="chat" onClick={requestOpenSparky} />
-                      </span>
-                      <Button variant="secondary" icon="chat" onClick={requestOpenSparky} className="hidden tab:inline-flex">Ask Sparky</Button>
+                      {/* On a phone "Ask Sparky" shows its icon only, so the three fit on one row at 320px. */}
+                      <Button variant="secondary" icon="chat" hideLabelUnder="tab" onClick={requestOpenSparky} className="shrink-0 px-3 tab:px-4">Ask Sparky</Button>
                       <Button variant="secondary" onClick={showMe} className="whitespace-nowrap">I don&apos;t know</Button>
                       <Button onClick={check} disabled={!anyColoured} className="flex-1 tab:flex-none tab:min-w-[180px]">Check</Button>
                     </>

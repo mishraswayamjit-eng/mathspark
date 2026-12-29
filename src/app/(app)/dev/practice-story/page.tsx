@@ -147,7 +147,7 @@ function Story() {
         topicName="Fractions"
         topicId="gr5_fractions"
         onPractiseAgain={() => {}}
-        shareData={{ studentId: 'story', studentName: 'Aanya', topicName: 'Fractions', topicEmoji: '', parentEmail: '' }}
+        shareData={{ studentId: 'story', studentName: 'Aanya', topicName: 'Fractions', parentEmail: '' }}
       />
     );
   }

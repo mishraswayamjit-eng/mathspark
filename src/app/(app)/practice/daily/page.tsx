@@ -512,7 +512,7 @@ export default function DailyChallengePage() {
                     <div className="animate-sparky-dance flex-shrink-0">
                       <Sparky mood="celebrating" size={52} />
                     </div>
-                    <p className="flex-1 font-display text-title tab:text-heading text-success">{PRAISE[currentIdx % PRAISE.length]}</p>
+                    <p role="status" className="flex-1 font-display text-title tab:text-heading text-success">{PRAISE[currentIdx % PRAISE.length]}</p>
                   </div>
                 ) : (
                   <>
@@ -520,7 +520,7 @@ export default function DailyChallengePage() {
                       <div className="flex-shrink-0">
                         <Sparky mood="encouraging" size={52} />
                       </div>
-                      <p className="flex-1 font-display text-title tab:text-heading text-retry">
+                      <p role="status" className="flex-1 font-display text-title tab:text-heading text-retry">
                         Not quite! Let&apos;s think about this together.
                       </p>
                     </div>
@@ -547,7 +547,7 @@ export default function DailyChallengePage() {
           />
         }
         footer={answered ? (
-          <ActionBar aria-label="Question actions" className="pr-16 tab:pr-0">
+          <ActionBar aria-label="Question actions">
             <Button
               variant={isCorrect ? 'good' : 'primary'}
               iconEnd="arrow-right"

@@ -5,8 +5,9 @@ import { parseUnknownArray } from '@/lib/jsonFields';
 import { logError } from '@/lib/logger';
 import { withVisual } from '@/lib/figures/lookup';
 import { checkPracticeAccess, practiceBlockBody } from '@/lib/tierGate';
+import { chapterForPractice } from '@/lib/chapters/offer';
 
-// GET /api/questions/next?topicId=&subTopic=&exclude=&confidence=
+// GET /api/questions/next?topicId=&subTopic=&exclude=&confidence=&chapter=
 export async function GET(req: Request) {
   try {
     const studentId = await getAuthenticatedStudentId();
@@ -21,6 +22,9 @@ export async function GET(req: Request) {
     // Anything other than the two known values is ignored.
     const confidenceParam = searchParams.get('confidence');
     const confidence = confidenceParam === 'low' || confidenceParam === 'high' ? confidenceParam : undefined;
+    // "Pick a chapter": honoured only for a known chapter of this very topic, in a grade
+    // that offers chapters (src/lib/chapters/offer.ts). Anything else is ignored, never an error.
+    const chapterParam = searchParams.get('chapter');
 
     if (!topicId) {
       return NextResponse.json({ error: 'topicId required' }, { status: 400 });
@@ -31,7 +35,10 @@ export async function GET(req: Request) {
     const blocked = await checkPracticeAccess(studentId, topicId);
     if (blocked) return NextResponse.json(practiceBlockBody(blocked), { status: 403 });
 
-    const { question: q, ladder } = await getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence);
+    const chapter = chapterParam ? chapterForPractice(topicId, subTopic, chapterParam) : null;
+    const { question: q, ladder } = chapter
+      ? await getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence, chapter)
+      : await getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence);
 
     if (!q) {
       return NextResponse.json({ error: 'No more questions available' }, { status: 404 });

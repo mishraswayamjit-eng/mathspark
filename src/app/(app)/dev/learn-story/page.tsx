@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'fs';
+import path from 'path';
 import Link from 'next/link';
 import { TOPIC_TREE } from '@/data/topicTree';
 import { practiceUrlForNode } from '@/lib/brain/practiceUrl';
@@ -9,6 +11,8 @@ import TopicListSkeleton from '@/components/topics/TopicListSkeleton';
 import TopicPageView from '@/components/topics/TopicPageView';
 import { toProgressData, type TopicProgressData } from '@/components/topics/topicStanding';
 import { buildTopicGroups, practiceSummary } from '../../topic/[nodeId]/topicContent';
+import { chapterCounts, type ChapterQuestion } from '@/lib/chapters';
+import { chapterChoicesFrom, type ChapterChoice } from '@/lib/chapters/offer';
 
 /**
  * Story page for the Learn hub, the topic page and the topic list, with fixed
@@ -22,7 +26,34 @@ import { buildTopicGroups, practiceSummary } from '../../topic/[nodeId]/topicCon
  *                                            a topic page; a = answers, m = mastery 0 to 1,
  *                                            wait=1 for the placeholder
  *   /dev/learn-story?view=chapters           the topic list as Practise → By topic shows it
+ *
+ * A topic page shows "Pick a chapter" with counts from the bank JSON (data/bank, read
+ * here on the server; the real page counts the database). Try gr5_fractions (5
+ * chapters), gr5_divisibility (2), gr5_triangles (1: no section) and gr4_fractions
+ * (Grade 4: no section in this release).
  */
+
+/** The bank's questions for one grade, read once (developer page only). */
+const bankCache = new Map<number, ChapterQuestion[]>();
+function bankRows(grade: number): ChapterQuestion[] {
+  const hit = bankCache.get(grade);
+  if (hit) return hit;
+  const rows: ChapterQuestion[] = [];
+  try {
+    const dir = path.join(process.cwd(), 'data', 'bank', `grade${grade}`);
+    for (const file of readdirSync(dir)) {
+      if (file.endsWith('.json')) rows.push(...(JSON.parse(readFileSync(path.join(dir, file), 'utf8')) as ChapterQuestion[]));
+    }
+  } catch {
+    // No bank on this machine: the topic story simply shows no chapter list.
+  }
+  bankCache.set(grade, rows);
+  return rows;
+}
+
+function storyChapters(nodeId: string, grade: number): ChapterChoice[] | null {
+  return chapterChoicesFrom(nodeId, chapterCounts(nodeId, bankRows(grade)));
+}
 
 const SAMPLE: TopicProgressData = toProgressData({
   topics: [],
@@ -55,6 +86,8 @@ function StoryNav() {
     ['/dev/learn-story?view=topic&node=gr5_fractions&a=12&m=0.6', 'Topic: under way'],
     ['/dev/learn-story?view=topic&node=gr5_angles&a=15&m=0.95', 'Topic: mastered'],
     ['/dev/learn-story?view=topic&node=gr4_fractions&a=0&m=0&wait=1', 'Topic: waiting'],
+    ['/dev/learn-story?view=topic&node=gr5_divisibility&a=9&m=0.35', 'Topic: 2 chapters'],
+    ['/dev/learn-story?view=topic&node=gr5_triangles&a=0&m=0', 'Topic: 1 chapter'],
     ['/dev/learn-story?view=chapters', 'Chapters list'],
   ];
   return (
@@ -101,6 +134,8 @@ export default function LearnStoryPage({ searchParams }: StoryProps) {
               practiceLine={practiceSummary(node)}
               progress={progress}
               settled={!waiting}
+              topicName={node.name}
+              chapters={storyChapters(node.id, node.grade)}
             />
           </div>
         </WidePage>

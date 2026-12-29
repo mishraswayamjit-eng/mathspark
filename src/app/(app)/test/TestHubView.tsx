@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import PageHeader from '@/components/ui/PageHeader';
 import Button from '@/components/ui/Button';
 import Card, { cardClass } from '@/components/ui/Card';
@@ -6,6 +6,7 @@ import Icon, { type IconName } from '@/components/ui/Icon';
 import ListRow from '@/components/ui/ListRow';
 import Stamp from '@/components/ui/Stamp';
 import { WidePage } from '@/components/ui/PageColumn';
+import { useDialogFocus } from '@/components/ui/useDialogFocus';
 
 // The Tests screen, drawn (Notebook look). The page (test/page.tsx) loads the
 // grade, the past papers and any open test, and starts or ends tests; this
@@ -217,29 +218,55 @@ export default function TestHubView({
 
       {/* ── Starting a test while another is open ── */}
       {pendingStart && openTest && (
-        <div className="fixed inset-0 z-[90] bg-ink/60 flex items-center justify-center px-4">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="open-test-title"
-            className={cardClass({ pad: 'lg', pop: true, className: 'w-full max-w-sm space-y-4' })}
-          >
-            <h3 id="open-test-title" className="font-display text-heading text-ink text-center">You already have a test open</h3>
-            <p className="text-ink-muted text-label text-center">
-              {`Your ${testLabel(openTest.type)} has ${openTest.answered} of ${openTest.totalQuestions} answered. Carry on with it, or end it (no score) and start the new one.`}
-            </p>
-            <Button full onClick={() => onCarryOn(openTest.testId)}>
-              Carry on with it
-            </Button>
-            <Button variant="secondary" full onClick={onEndAndStartPending}>
-              End it and start the new one
-            </Button>
-            <Button variant="quiet" full onClick={onCancelPending} className="text-ink-muted">
-              Cancel
-            </Button>
-          </div>
-        </div>
+        <OpenTestDialog
+          openTest={openTest}
+          onCarryOn={onCarryOn}
+          onEndAndStartPending={onEndAndStartPending}
+          onCancelPending={onCancelPending}
+        />
       )}
     </WidePage>
+  );
+}
+
+/** Starting a test while another is open: carry on, end it, or cancel (Escape). */
+function OpenTestDialog({
+  openTest,
+  onCarryOn,
+  onEndAndStartPending,
+  onCancelPending,
+}: {
+  openTest: OpenTest;
+  onCarryOn: (testId: string) => void;
+  onEndAndStartPending: () => void;
+  onCancelPending: () => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useDialogFocus(ref, onCancelPending);
+  return (
+    <div className="fixed inset-0 z-[90] bg-ink/60 flex items-center justify-center px-4">
+      <div
+        ref={ref}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="open-test-title"
+        className={cardClass({ pad: 'lg', pop: true, className: 'w-full max-w-sm space-y-4 focus:outline-none animate-card-pop' })}
+      >
+        <h3 id="open-test-title" className="font-display text-heading text-ink text-center">You already have a test open</h3>
+        <p className="text-ink-muted text-label text-center">
+          {`Your ${testLabel(openTest.type)} has ${openTest.answered} of ${openTest.totalQuestions} answered. Carry on with it, or end it (no score) and start the new one.`}
+        </p>
+        <Button full onClick={() => onCarryOn(openTest.testId)}>
+          Carry on with it
+        </Button>
+        <Button variant="secondary" full onClick={onEndAndStartPending}>
+          End it and start the new one
+        </Button>
+        <Button variant="quiet" full onClick={onCancelPending} className="text-ink-muted">
+          Cancel
+        </Button>
+      </div>
+    </div>
   );
 }

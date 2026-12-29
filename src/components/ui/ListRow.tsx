@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Glyph, { isIconName, type GlyphValue } from './Glyph';
 import Icon from './Icon';
 import TopicSticker from './TopicSticker';
+import StopMark, { type StopState } from './StopMark';
 import { topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicColors';
 
 // The one tappable row (Notebook look, home.html "Today's plan"): a picture at
@@ -14,6 +15,7 @@ import { topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicC
 //   <ListRow href="…" icon="play" title="Watch it move" sub="…" status={{ label: 'New', tone: 'action' }} />
 //   <ListRow href="…" icon="lock" title="Not open yet" disabled />
 //   <ListRow onClick={open} icon="sound-on" title="Sound" end={<Toggle />} />      (client pages only)
+//   <ListRow href="…" stop={{ number: 2, state: 'next' }} title="Level 2" />   a numbered stop (StopMark)
 //   <ListRow href="…" emoji="🍕" title="…" />      legacy: still works until Phase 3 ends; use `icon`
 //
 // Picture: `topic` draws the topic's sticker (its icon on the family colour);
@@ -47,6 +49,10 @@ export interface ListRowProps {
   /** The one emphasised row on a screen. */
   pop?: boolean;
   disabled?: boolean;
+  /** Starts the row with a numbered stop (a level, a session) in its state. Wins over `topic`, `icon` and `emoji`. */
+  stop?: { number: number; state: StopState };
+  /** Extra classes for the row's frame. */
+  className?: string;
 }
 
 const TONE: Record<RowTone, string> = {
@@ -92,15 +98,19 @@ export default function ListRow({
   end,
   pop = false,
   disabled = false,
+  stop,
+  className = '',
 }: ListRowProps) {
   const tappable = !disabled && (href !== undefined || onClick !== undefined);
   const fam: TopicFamily | null = family ?? (topic !== undefined ? topicFamily(topic) : null);
   const frame = [
-    'w-full text-left flex items-center gap-3 bg-card rounded-card border-2 px-4 py-3 min-h-[64px]',
+    'w-full text-left flex items-center gap-3 rounded-card border-2 px-4 py-3 min-h-[64px]',
     fam ? topicFamilyClasses(fam).scope : '',
-    pop ? 'border-ink shadow-hard' : 'border-line',
+    // Disabled is flat, not faded (as Button): a soft fill and the dashed
+    // "not yet" outline, with the words at full strength so they stay readable.
+    disabled ? 'bg-soft border-dashed border-line' : pop ? 'bg-card border-ink shadow-hard' : 'bg-card border-line',
     tappable ? 'hover:border-ink transition-[border-color,transform] duration-150 active:scale-[0.98]' : '',
-    disabled ? 'opacity-60' : '',
+    className,
   ]
     .filter(Boolean)
     .join(' ');
@@ -108,7 +118,9 @@ export default function ListRow({
   const pct = typeof progress === 'number' ? Math.max(0, Math.min(100, Math.round(progress))) : null;
 
   let lead: ReactNode = null;
-  if (fam) {
+  if (stop) {
+    lead = <StopMark number={stop.number} state={stop.state} family={fam ?? undefined} />;
+  } else if (fam) {
     lead = (
       <TopicSticker
         topic={topic}

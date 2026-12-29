@@ -143,6 +143,7 @@ export default function TestHistoryView({ tests, onBack }: { tests: TestSummary[
         subtitle={`${completed.length} test${completed.length !== 1 ? 's' : ''} completed`}
         onBack={onBack}
         backLabel="Back"
+        column="max-w-[1100px]"
       />
 
       <div className="px-4 pt-5 tab:px-8 tab:pt-3 lap:px-12">

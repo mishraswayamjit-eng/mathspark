@@ -4,6 +4,7 @@ import React from 'react';
 import { SITE_URL } from '@/lib/siteUrl';
 import Sparky from '@/components/Sparky';
 import Icon, { type IconName } from '@/components/ui/Icon';
+import TopicSticker from '@/components/ui/TopicSticker';
 
 const SITE_HOST = SITE_URL.replace(/^https?:\/\//, '');
 
@@ -12,7 +13,8 @@ const SITE_HOST = SITE_URL.replace(/^https?:\/\//, '');
 export interface LessonCardData {
   studentName: string;
   topicName:   string;
-  topicEmoji:  string;
+  /** The topic's id, for its sticker. Left out: a plain book sticker. */
+  topicId?:    string;
   correct:     number;
   total:       number;
   xp:          number;
@@ -33,7 +35,8 @@ export interface MockTestCardData {
 
 export interface BadgeCardData {
   studentName: string;
-  badgeEmoji:  string;
+  /** The drawn badge picture. Default `badge`. */
+  badgeIcon?:  IconName;
   badgeName:   string;
   badgeDesc:   string;
   date:        string;
@@ -48,7 +51,8 @@ export interface StreakCardData {
 export interface MasteredCardData {
   studentName:    string;
   topicName:      string;
-  topicEmoji:     string;
+  /** The topic's id, for its sticker. Left out: a plain book sticker. */
+  topicId?:       string;
   questionsTotal: number;
   accuracy:       number;
   daysPracticed:  number;
@@ -188,7 +192,7 @@ function LessonCard({ data }: { data: LessonCardData }) {
             display: 'flex', alignItems: 'center', gap: 10,
           }}
         >
-          <span style={{ fontSize: 26 }}>{data.topicEmoji}</span>
+          <TopicSticker topic={data.topicId} size="sm" tilt="none" />
           <span style={{ fontSize: 17, fontWeight: 800 }}>{data.topicName}</span>
         </div>
 
@@ -312,9 +316,9 @@ function BadgeCard({ data }: { data: BadgeCardData }) {
         <Label text="Badge earned!" />
         <div
           className={PANEL_CLASS}
-          style={{ fontSize: 80, lineHeight: 1.1, borderRadius: 999, width: 136, height: 136, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          style={{ borderRadius: 999, width: 136, height: 136, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
         >
-          {data.badgeEmoji}
+          <Icon name={data.badgeIcon ?? 'badge'} size={88} tone="star" />
         </div>
         <div style={{ fontSize: 28, fontWeight: 900, textAlign: 'center' }}>
           {data.badgeName}
@@ -390,9 +394,7 @@ function MasteredCard({ data }: { data: MasteredCardData }) {
 
         {/* Centered content */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 12 }}>
-          <div style={{ fontSize: 64, lineHeight: 1.1 }}>
-            {data.topicEmoji}
-          </div>
+          <TopicSticker topic={data.topicId} size="lg" />
           <div style={{ fontSize: 26, fontWeight: 900, textAlign: 'center' }}>
             {data.topicName}
           </div>

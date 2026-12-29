@@ -111,12 +111,12 @@ describe('getAchievedMilestone', () => {
     const m = getAchievedMilestone(3);
     expect(m).not.toBeNull();
     expect(m!.days).toBe(3);
-    expect(m!.emoji).toBe('🔥');
+    expect(m!.icon).toBe('streak');
   });
   it('30 → crown milestone', () => {
     const m = getAchievedMilestone(30);
     expect(m).not.toBeNull();
-    expect(m!.emoji).toBe('👑');
+    expect(m!.icon).toBe('league');
   });
   it('4 → null (not an exact milestone)', () => {
     expect(getAchievedMilestone(4)).toBeNull();

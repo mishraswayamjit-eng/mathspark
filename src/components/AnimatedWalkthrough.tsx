@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode, type RefObject, type TouchEvent } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import KatexRenderer from './KatexRenderer';
 import Button from '@/components/ui/Button';
 import IconButton from '@/components/ui/IconButton';
+import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import Icon from '@/components/ui/Icon';
 import type { Question, AnswerKey, StepItem } from '@/types';
 import { useReadAloud, narrationAudioSrc } from '@/hooks/useReadAloud';
@@ -54,7 +55,7 @@ function SimpleView({
         <p className="text-label text-ink-muted font-semibold mb-4 leading-snug">{question.questionText}</p>
 
         {/* Correct answer */}
-        <AnswerBox label="Correct answer" answer={`${question.correctAnswer}: ${correctText}`} celebrate="answer-celebrate 0.6s ease-out">
+        <AnswerBox label="Correct answer" answer={`${question.correctAnswer}: ${correctText}`} celebrate="answer-celebrate 250ms ease-out">
           {wasWrong && studentAnswer ? (
             <ChoiceNote chose={`${studentAnswer}: ${optionText(question, studentAnswer)}`} misconception={misconText} />
           ) : null}
@@ -137,7 +138,7 @@ function WalkthroughSheet({
           aria-modal="true"
           aria-label={label}
           className="pointer-events-auto relative flex flex-col w-full max-h-[92dvh] overflow-hidden bg-card rounded-t-card border-2 border-b-0 border-ink focus:outline-none tab:max-w-[640px] tab:max-h-[88dvh] tab:rounded-card tab:border-b-2 tab:shadow-hard-lg"
-          style={{ animation: 'walkthrough-slide-up 0.4s ease-out' }}
+          style={{ animation: 'walkthrough-slide-up 300ms cubic-bezier(0.2, 0.8, 0.2, 1)' }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
@@ -146,56 +147,6 @@ function WalkthroughSheet({
       </div>
     </div>
   );
-}
-
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-/** Focus into the sheet, Tab and Shift+Tab stay inside, Escape closes, focus returns to the opener. */
-function useDialogFocus(ref: RefObject<HTMLElement>, onClose: () => void) {
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const focusables = () =>
-      Array.from(node.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.getClientRects().length > 0);
-
-    (focusables()[0] ?? node).focus();
-
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeRef.current();
-        return;
-      }
-      if (e.key !== 'Tab' || !node) return;
-      const list = focusables();
-      if (list.length === 0) {
-        e.preventDefault();
-        node.focus();
-        return;
-      }
-      const first = list[0];
-      const last = list[list.length - 1];
-      const active = document.activeElement;
-      if (e.shiftKey && (active === first || !node.contains(active))) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && (active === last || !node.contains(active))) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      if (opener && document.contains(opener)) opener.focus();
-    };
-  }, [ref]);
 }
 
 // ── Step slide ────────────────────────────────────────────────────────────────
@@ -213,13 +164,16 @@ function StepSlide({
   const wasWrong     = studentAnswer && studentAnswer !== question.correctAnswer;
   const misconKey    = studentAnswer ? `misconception${studentAnswer}` as keyof Question : null;
   const misconText   = misconKey ? question[misconKey] as string : '';
-  // Delay after which the LaTeX block fades in (after all word tokens have appeared)
-  const latexDelayMs = Math.min(tokens.length * 150 + 100, 1000);
+  // The words build in one after another, all within about 450ms (design/DESIGN.md,
+  // Motion); the LaTeX block follows. Each starts visible-at-rest (fill
+  // `backwards`), so nothing waits on the animation to be readable.
+  const tokenStepMs  = Math.min(150, Math.floor(450 / Math.max(1, tokens.length)));
+  const latexDelayMs = Math.min(tokens.length * tokenStepMs + 100, 600);
 
   return (
     <div
       className="px-4 tab:px-6"
-      style={{ animation: 'step-crossfade 0.4s ease-out' }}
+      style={{ animation: 'step-crossfade 250ms ease-out' }}
     >
       {/* Step 1: show dimmed question text */}
       {isFirst && (
@@ -241,9 +195,8 @@ function StepSlide({
             key={i}
             className="inline-block mr-[0.3em]"
             style={{
-              opacity: 0,
-              animation: 'token-build 0.25s ease forwards',
-              animationDelay: `${i * 150}ms`,
+              animation: 'token-build 250ms ease-out backwards',
+              animationDelay: `${i * tokenStepMs}ms`,
             }}
           >
             {word}
@@ -256,8 +209,7 @@ function StepSlide({
         <div
           className="p-3 bg-success-soft border-2 border-ink rounded-control overflow-x-auto"
           style={{
-            opacity: 0,
-            animation: 'token-build 0.35s ease forwards',
+            animation: 'token-build 250ms ease-out backwards',
             animationDelay: `${latexDelayMs}ms`,
           }}
         >
@@ -268,7 +220,7 @@ function StepSlide({
       {/* Final step: answer celebration */}
       {isLast && (
         <div className="mt-4">
-          <AnswerBox label="The answer is" answer={`${question.correctAnswer}: ${correctText}`} celebrate="answer-celebrate 0.6s ease-out 0.3s both">
+          <AnswerBox label="The answer is" answer={`${question.correctAnswer}: ${correctText}`} celebrate="answer-celebrate 250ms ease-out 300ms both">
             {wasWrong && studentAnswer ? (
               <ChoiceNote chose={`${studentAnswer}: ${optionText(question, studentAnswer)}`} misconception={misconText} />
             ) : null}

@@ -143,6 +143,10 @@ export default function LandingPage() {
     <div className="min-h-screen bg-paper text-ink overflow-x-clip">
       <AuthRedirect />
 
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:inline-flex focus:items-center focus:min-h-[48px] focus:px-4 focus:rounded-control focus:bg-card focus:text-ink focus:border-2 focus:border-ink focus:shadow-hard-sm focus:text-label focus:font-extrabold">
+        Skip to content
+      </a>
+
       {/* ── NAV ─────────────────────────────────────────────────────────────── */}
       <nav className="sticky top-0 z-50 bg-canvas border-b-2 border-line">
         <div className={`${WRAP} min-h-[68px] py-2 flex items-center justify-between gap-2`}>
@@ -162,6 +166,7 @@ export default function LandingPage() {
         </div>
       </nav>
 
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
       {/* ── HERO ────────────────────────────────────────────────────────────── */}
       <section className="relative">
         <Doodles />
@@ -509,9 +514,10 @@ export default function LandingPage() {
           </Card>
         </SectionFade>
       </section>
+      </main>
 
       {/* ── FOOTER ────────────────────────────────────────────────────────────── */}
-      <footer className="bg-ink px-4 tab:px-8 py-10 text-center">
+      <footer className="bg-ink [--focus-ring:var(--color-sparky)] px-4 tab:px-8 py-10 text-center">
         <div className="flex items-center justify-center gap-2 mb-3 [--sparky-line:white]">
           <span aria-hidden="true"><Sparky size={30} mood="hello" /></span>
           <span className="text-white font-display text-title">MathSpark</span>

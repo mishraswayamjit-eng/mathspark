@@ -4,7 +4,7 @@ import { WidePage } from '@/components/ui/PageColumn';
 // The one loading skeleton for a skill-drill level (the list of sessions).
 // Used by loading.tsx and by [levelId]/page.tsx while the sessions load, so
 // both show the same placeholder, in the level page's layout: the level chips,
-// then the sessions (two to a row from `tab`) with the level's note beside
+// then the sessions (two to a row on a tablet, one column on a laptop) with the level's note beside
 // them on a laptop.
 
 const BLOCK = 'bg-soft motion-safe:animate-pulse';
@@ -21,7 +21,7 @@ export default function SkillDrillLevelSkeleton() {
           </div>
           <div className="grid gap-6 lap:grid-cols-[minmax(0,1fr)_340px] lap:items-start lap:gap-8">
             <div className={`h-24 rounded-card tab:max-w-[560px] lap:max-w-none lap:col-start-2 lap:row-start-1 ${BLOCK}`} />
-            <div className="grid gap-3 tab:grid-cols-2 tab:gap-4 lap:col-start-1 lap:row-start-1">
+            <div className="grid grid-cols-1 gap-3 tab:grid-cols-2 tab:gap-4 lap:grid-cols-1 lap:max-w-[720px] lap:col-start-1 lap:row-start-1">
               {[0, 1, 2, 3].map((i) => (
                 <div key={i} className="h-16 rounded-card border-2 border-line bg-card px-4 flex items-center gap-3">
                   <div className={`w-12 h-12 rounded-tile shrink-0 ${BLOCK}`} />

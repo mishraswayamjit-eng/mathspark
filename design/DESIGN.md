@@ -95,8 +95,22 @@ Shadows are hard ink offsets with no blur: `shadow-hard-xs` (pressed), `shadow-h
 
 ### Motion
 
-Buttons press in 150ms (move 2px, shadow shrinks). The highlighter wipes in 300ms (`Highlight wipe`). The pencil
-path draws on once in 600ms. Sparky may wobble (`idle`). Everything is off under `prefers-reduced-motion`.
+One quiet set, listed at the top of the motion section of `src/app/globals.css`. Transform and opacity only; nothing a
+child must read moves for longer than 600ms; the only endless loop is Sparky's idle wobble.
+
+| Moment | Time | Use |
+|---|---|---|
+| Press | 150ms | Buttons move 2px and the shadow shrinks (`ui-btn`, `Button`, `IconButton raised`); flat controls (no shadow) dip slightly, 95 to 98% |
+| Enter | 250ms | `animate-fade-in`: a page, screen or list item fades in and rises 6px. A list may stagger, at most 400ms in all |
+| Pop | 250ms | `animate-card-pop`: a new card, dialog or feedback panel fades in from 97%. `animate-pop-in`: something already shown (the right answer, a stop just done) swells from 96%, no fade |
+| Sheet | 300ms | `animate-slide-up` (bottom sheet), `animate-slide-left` (side sheet from `tab`), `animate-slide-down` (toast) |
+| Highlighter | 300ms | `Highlight wipe` |
+| Pencil path | 600ms | `PencilPath`, once when a stop is completed |
+| Sparky | 3.2s loop | `<Sparky idle>` or a wrapper with `animate-sparky-bounce` (the same wobble); `animate-sparky-dance` is one 600ms cheer |
+
+Under `prefers-reduced-motion` every animation and transition finishes on the first frame, with no delay, and the
+GSAP boards check the same setting. Never hide content until an animation ends: give a staggered item
+`animation-fill-mode: backwards` rather than `opacity-0` plus `forwards`.
 
 ## 4. Topic families
 
@@ -129,7 +143,8 @@ text class (`text-ink`, `text-action`). Set the fill with `tone` (`action`, `suc
 `sparky`, the five family keys, or `none`), or let a parent set `--icon-fill` for all its icons. Icons are
 decorative; give `title` only when the icon alone carries the meaning.
 
-`topicIconName(topicId)` (`src/components/ui/topicIcon.ts`) picks a topic's icon. Unknown ids get the book.
+`topicIconName(topicId)` (`src/components/ui/topicIcon.ts`) picks a topic's icon (skill-drill topic ids too). Unknown ids get the book.
+Family display names are `FAMILY_TITLE` in `src/data/topicColors.ts`.
 
 **To add an icon:** add an entry to `ICONS` in `src/components/ui/icons/paths.ts` with `l` (outline path), and
 optionally `f` (fill, drawn in outline coordinates, shifted by the component), `fi` (fill in place), `s` (solid ink
@@ -155,14 +170,16 @@ the Notebook look; every older prop still works.
 | Part | Props | Use it for |
 |---|---|---|
 | `Card` (`cardClass()`) | `pad` (`none` `sm` `md` `lg`), `pop`, `accent`, `as`, new: `tape` (`true` or `'topic'`), `topic`, `family` | Any white box. `pop`: the one main card in a pane. `topic`: a topic's card (ink outline, topic-colour shadow, family scope). `tape`: washi tape (one per pane; no `overflow-hidden`) |
-| `ListRow` | `title`, `sub`, `href`/`onClick`, `status`, `progress`, `end`, `pop`, `disabled`, `tileClass`, `emoji` (legacy), new: `icon`, `topic`, `family` | Any tappable row. `topic` starts it with the topic's sticker and colours the meter; `icon` puts a drawn icon in the tile. `pop` adds the indigo "go" square |
+| `ListRow` | `title`, `sub`, `href`/`onClick`, `status`, `progress`, `end`, `pop`, `disabled`, `tileClass`, `emoji` (legacy), new: `icon`, `topic`, `family`, `stop` (`{ number, state }`), `className` | Any tappable row. `topic` starts it with the topic's sticker and colours the meter; `icon` puts a drawn icon in the tile; `stop` starts it with a numbered `StopMark`. `pop` adds the indigo "go" square |
 | `StatusPill` | `label`, `tone` (`neutral` `action` `success` `strong` `hint` `retry`, new: `topic`), new: `icon` | A short label: New, Watched, Mastered |
-| `Button` (`buttonClass()`) | `variant` (`primary` `secondary` `good` `reward` `retry`, new: `quiet`), `full`, `href`, `onClick`, `type`, `disabled`, `loading`, new: `icon`, `iconEnd` | Every button and button-looking link. One primary per screen. Disabled is flat (soft fill, muted text), not faded |
-| `IconButton` | `label` (spoken name, required), `children` (legacy), `href`, `onClick`, `onDark`, `disabled`, `pressed`, new: `icon`, `raised` | A 48px square with one icon. `pressed` for toggles (the pad), `raised` for player controls |
-| `SectionTitle` | `children`, `link`, new: `aside`, `as` (`h2`/`h3`), `size` (`heading`/`title`) | The heading above a group, with "See all" or a short note |
+| `Button` (`buttonClass()`) | `variant` (`primary` `secondary` `good` `reward` `retry`, new: `quiet`, `onInk`), `full`, `href`, `onClick`, `type`, `disabled`, `loading`, new: `icon`, `iconEnd`, `hideIconUnder` (`440`/`tab`), `hideLabelUnder` (`tab`), `ref`, `aria-expanded`/`aria-controls`/`aria-pressed`/`aria-haspopup`/`aria-describedby` | Every button and button-looking link. One primary per screen. `onInk` is for the ink header bar (white outline, label size). Disabled is flat (soft fill, muted text), not faded; so is a raw `.ui-btn` |
+| `IconButton` | `label` (spoken name, required), `children` (legacy), `href`, `onClick`, `onDark`, `disabled`, `pressed`, new: `icon`, `raised`, `className` | A 48px square with one icon. `pressed` for toggles (the pad), `raised` for player controls. Disabled is flat |
+| `SectionTitle` | `children`, `link`, new: `aside`, `as` (`h2`/`h3`), `size` (`heading`/`title`), `icon` | The heading above a group, with "See all" or a short note; `icon` draws an icon before the words |
 | `EmptyState` | `title` (an `<h2>`), `line`, `mood`, `action`, `bare`, `children`, new: `icon` | Nothing to show yet: Sparky (or a drawn icon), one line, one action |
-| `LoadingState` | `rows`, `shape` (`row`/`card`), `label` | Placeholders while data arrives |
-| `PageHeader` | `title`, `subtitle`, `backHref`/`onBack`, `backLabel`, `right`, `avatar` | The header of every screen. Ink bar on a phone; a title on the paper from `tab` (pinned when it has a `right` slot) |
+| `LoadingState` | `rows`, `shape` (`row`/`card`, new: `wide`, `panes`), `label` | Placeholders while data arrives. `wide`: a stage-sized block; `panes`: cards with rows beside them from `tab` |
+| `ErrorScreen` | `title`, `line`, `mood`, `icon`, `error` + `logAs` (logged, never shown), `reset` ("Try again"), `action`, `layout` (`shell`/`screen`/`inline`), `header`, `children` | Every `error.tsx` and `not-found.tsx` (not `global-error.tsx`, which stays self-contained) |
+| `useDialogFocus(ref, onClose)` | a hook | Any dialog or sheet: focus in, Tab kept inside, Escape closes, focus back to the opener |
+| `PageHeader` | `title`, `subtitle`, `backHref`/`onBack`, `backLabel`, `right`, `avatar`, new: `column` | The header of every screen. Ink bar on a phone; a title on the paper from `tab` (pinned when it has a `right` slot). On a chrome-free page with its own centred column, `column` (its max-width class) lines the header up with it |
 | `Icon` | `name`, `size`, `tone`, `className`, `title` | Every picture (see section 5) |
 | `Glyph` | `value` (icon name, element or legacy emoji), `size` | The picture slot inside parts; rarely used directly |
 
@@ -172,8 +189,9 @@ the Notebook look; every older prop still works.
 |---|---|---|
 | `TopicSticker` | `topic` or `family`, `icon`, `size` (`sm` 44, `md` 56, `lg` 72), `tilt` (`left` `right` `none`), `quiet`, `title` | A topic's badge: its icon on the family colour, slightly crooked. Keep 6px clear around it; no `overflow-hidden` |
 | `MasteryDots` | `pct` + `attempted`, or `band`; `topic` or `family`; `label` | Five pencil-shaded dots plus the word from `masteryBand()` (0, 2, 3, 4, 5 dots). Never pick thresholds on a screen |
-| `Note` | `children`, `title`, `tape`, `hand`, `sparky` (a mood), `sparkySize`, `under`, `as` | Sticky note for tips and Sparky's lines. `hand` is the only sanctioned use of `font-hand` in screens |
-| `Stamp` | `children`, `topic` or `family`, `tone` (`ink` `success` `action` `star`), `icon`, `tilt` | The rubber stamp for Done, Mastered, +XP. Words as written (no CSS capitals) |
+| `Note` | `children`, `title`, `tape`, `hand`, `sparky` (a mood), `sparkySize` (px, default 64), `under`, `as`, `actions` | Sticky note for tips and Sparky's lines; `actions` puts buttons under the words. `hand` is the only sanctioned use of `font-hand` in screens |
+| `Stamp` | `children`, `topic` or `family`, `tone` (`ink` `success` `action` `star` `strong`), `icon`, `tilt` | The rubber stamp for Done, Mastered, +XP, a score. Words as written (no CSS capitals) |
+| `StopMark` | `number`, `state` (`done` `next` `later`), `family` | A numbered stop on a route (a lesson topic's level map, `ListRow stop`) |
 | `Highlight` | `children`, `tone` (`yellow`/`mint`), `wrap`, `wipe` | A highlighter stroke behind a word or number; mint for what changed |
 | `PencilPath` | `d`, `viewBox`, `done` (0 to 1), `trail`, `draw`, `tone` (`ink` `action` `topic`), `strokeWidth`, `rough`, `width`, `height` | A pencil line along a route that draws itself once; a dotted trail for the rest. Stops are the page's own markup on top. New `key` to draw again |
 
@@ -184,8 +202,8 @@ the Notebook look; every older prop still works.
 | `PageColumn` | `children`, `className` | The default: the shell wraps every page in it (560px column). Pages do not use it directly |
 | `WidePage` | `children`, `className` | A page that has its own wide layout. Wrap the page in it to leave the column |
 | `Panes` | `main`, `side`, `aside`, `tab`, `lap` (grid templates), `asideOnTab` (`below`/`column`), `phoneOrder` | Browsing pages: stacked on a phone, two columns from `tab`, two or three from `lap` |
-| `Stage` | `stage`, `side`, `footer` | Practice, lessons, tests: the big maths area, help below or beside (from 1180), actions under it |
-| `ActionBar` | `children`, `aria-label`, `className` | A focus screen's buttons: fixed to the bottom on a phone, inline from `tab` |
+| `Stage` | `stage`, `side`, `footer`, `sideWidth` | Practice, lessons, tests: the big maths area, help below or beside (from 1180), actions under it. On a phone the footer comes last (after the help); from 1180 it stays right under the stage card however tall the side is |
+| `ActionBar` | `children`, `aria-label`, `className` | A focus screen's buttons: fixed to the bottom on a phone (above the tabs when they show; its spacer allows for both), inline from `tab` |
 
 CSS utilities in `src/app/globals.css` (use through the parts where one exists): `.hl`, `.hlw`, `.tape`, `.stamp`,
 `.dots`, `.note`, `.t-<family>`, `bg-paper`, `ui-card`, `ui-btn`, `ui-chip`, `ui-hint`, `ui-meter`. The pencil
@@ -203,6 +221,11 @@ Getting there, Strong, Mastered.
   removed in Phase 4).
 - **48px touch targets**, a visible focus ring (the global `:focus-visible` outline), `aria-label` on icon-only
   buttons, `aria-hidden` on decorative SVG. Body text 16px or more; 13px only for captions and chips. WCAG AA.
+- **Focus ring on ink.** The ring is indigo; on an ink surface set `[--focus-ring:var(--color-sparky)]` on the
+  surface (the rail and the phone header bar do; `Button onInk` and `IconButton onDark` carry it themselves).
+- **Dialogs and sheets** use `useDialogFocus` (focus in, Tab kept inside, Escape closes, focus back to the opener).
+  Mount the dialog when it opens. Answer feedback and toasts sit in a live region (`role="status"`), ideally one that
+  is always present and gets the new words.
 - **No emoji as icons.** Use `Icon`, `TopicSticker` or a part's `icon` prop.
 - **Topic colour is never feedback.** Not on answer options, hints or results.
 - **Decoration ration:** one pop or taped card per pane; doodles on laptop only; never tilt what must be read to

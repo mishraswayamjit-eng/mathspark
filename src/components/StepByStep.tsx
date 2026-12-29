@@ -51,8 +51,8 @@ export default function StepByStep({ steps, onGotIt, onPracticeSimilar }: StepBy
           {steps.map((step, i) => (
             <li
               key={step.step ?? i}
-              className="grid gap-2 rounded-tile border-2 border-line bg-card px-3.5 py-3 opacity-0 animate-fade-in"
-              style={{ animationDelay: `${i * 120}ms`, animationFillMode: 'forwards' }}
+              className="grid gap-2 rounded-tile border-2 border-line bg-card px-3.5 py-3 animate-fade-in"
+              style={{ animationDelay: `${Math.min(i * 80, 400)}ms`, animationFillMode: 'backwards' }}
             >
               <p className="text-caption font-extrabold text-ink-muted">Step {step.step ?? i + 1}</p>
               <p className="text-ink text-body leading-relaxed font-semibold [overflow-wrap:anywhere]">{step.text}</p>
@@ -70,8 +70,8 @@ export default function StepByStep({ steps, onGotIt, onPracticeSimilar }: StepBy
           {/* Action buttons */}
           {(onGotIt || onPracticeSimilar) && (
             <li
-              className="grid gap-2 pt-1 opacity-0 animate-fade-in"
-              style={{ animationDelay: `${steps.length * 120}ms`, animationFillMode: 'forwards' }}
+              className="grid gap-2 pt-1 animate-fade-in"
+              style={{ animationDelay: `${Math.min(steps.length * 80, 400)}ms`, animationFillMode: 'backwards' }}
             >
               {onPracticeSimilar && (
                 <Button variant="secondary" full icon="replay" onClick={onPracticeSimilar}>

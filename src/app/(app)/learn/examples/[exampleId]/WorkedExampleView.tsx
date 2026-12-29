@@ -150,7 +150,7 @@ export default function WorkedExampleView({ example, start = 'start' }: { exampl
   );
 
   return (
-    <div className="px-3 pt-5 tab:px-0 tab:pt-1 [&_[data-stage=footer]]:order-last tab:[&_[data-stage=footer]]:order-none">
+    <div className="px-3 pt-5 tab:px-0 tab:pt-1">
       <Stage
         stage={
           <div className="space-y-4">
@@ -209,7 +209,7 @@ export default function WorkedExampleView({ example, start = 'start' }: { exampl
                   <li
                     key={step.stepNumber}
                     className="ui-card animate-fade-in tab:px-6 tab:py-5"
-                    style={{ animationDelay: `${i * 120}ms`, animationFillMode: 'backwards' }}
+                    style={{ animationDelay: `${Math.min(i * 80, 400)}ms`, animationFillMode: 'backwards' }}
                   >
                     <div className="flex items-start gap-3">
                       {/* Step number circle */}
@@ -295,7 +295,7 @@ export default function WorkedExampleView({ example, start = 'start' }: { exampl
                       <p
                         key={i}
                         className="text-label text-ink animate-fade-in"
-                        style={{ animationDelay: `${i * 300}ms`, animationFillMode: 'backwards' }}
+                        style={{ animationDelay: `${Math.min(i * 120, 400)}ms`, animationFillMode: 'backwards' }}
                       >
                         {thought}
                       </p>

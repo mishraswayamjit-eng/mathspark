@@ -13,6 +13,7 @@ import Glyph, { type GlyphValue } from './Glyph';
 // Plain: white with a line outline. `raised`: ink outline and the button's hard
 // shadow, pressing down like a Button. `pressed`: lit (action wash, ink outline),
 // announced as a toggle. `onDark` is for the ink header bar on a phone.
+// Disabled: flat (soft fill, muted icon), never see-through.
 
 export interface IconButtonProps {
   label: string;
@@ -27,6 +28,8 @@ export interface IconButtonProps {
   pressed?: boolean;
   /** Ink outline and hard shadow, like a Button. */
   raised?: boolean;
+  /** Extra classes (placement, a breakpoint that hides it: `lap:hidden`). */
+  className?: string;
 }
 
 export default function IconButton({
@@ -39,8 +42,14 @@ export default function IconButton({
   disabled = false,
   pressed,
   raised = false,
+  className = '',
 }: IconButtonProps) {
-  const look = onDark
+  // Disabled is flat, not faded (as Button): a soft fill, muted icon, no shadow.
+  const look = disabled
+    ? onDark
+      ? 'bg-transparent border-white/40 text-white/60 [--icon-fill:transparent]'
+      : 'bg-soft border-line text-ink-muted [--icon-fill:transparent]'
+    : onDark
     ? 'bg-transparent border-white/70 text-white [--icon-fill:transparent]'
     : pressed
       ? 'bg-action-soft border-ink [--icon-fill:var(--color-icon-action)]'
@@ -49,9 +58,12 @@ export default function IconButton({
         : 'hover:border-ink [--icon-fill:transparent]';
   const cls = [
     'ui-iconbtn shrink-0 rounded-control transition-[transform,box-shadow,border-color] duration-150',
-    raised || onDark || pressed ? '' : 'active:scale-95',
+    // On ink the indigo focus ring is too faint: sunflower instead.
+    onDark ? '[--focus-ring:var(--color-sparky)]' : '',
+    raised || onDark || pressed || disabled ? '' : 'active:scale-95',
     look,
-    disabled ? 'opacity-45 pointer-events-none' : '',
+    disabled ? 'pointer-events-none' : '',
+    className,
   ]
     .filter(Boolean)
     .join(' ');
