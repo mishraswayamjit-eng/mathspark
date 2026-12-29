@@ -5,6 +5,8 @@ import type { RefObject } from 'react';
 import type { ChatAttachment } from '@/components/chat/useSparkyChat';
 import { MAX_CHAT_MESSAGE_CHARS } from '@/components/chat/useSparkyChat';
 import type { VoiceState } from '@/components/chat/useVoiceLoop';
+import IconButton from '@/components/ui/IconButton';
+import Button from '@/components/ui/Button';
 
 interface ChatComposerProps {
   input: string;
@@ -48,50 +50,36 @@ export default function ChatComposer({
   const voiceLabel = voiceState === 'off' ? '' : VOICE_LABEL[voiceState];
   const canSend = !isLoading && (input.trim().length > 0 || attachment !== null);
 
-  const iconBtn =
-    'w-12 h-12 flex-shrink-0 rounded-tile border-2 flex items-center justify-center text-xl transition-colors disabled:opacity-40';
-
   return (
     <div className="space-y-2">
       {/* Voice status */}
       {voiceOn && (
-        <div className="flex items-center gap-2 bg-soft border-2 border-line rounded-control px-3 py-2" aria-live="polite">
-          <span className="w-2.5 h-2.5 rounded-full bg-action animate-pulse flex-shrink-0" aria-hidden="true" />
-          <p className="flex-1 min-w-0 text-caption font-bold text-ink truncate">
+        <div className="flex items-center gap-2 bg-action-soft border-2 border-ink rounded-control px-3 py-2" aria-live="polite">
+          <span className="w-3 h-3 rounded-full bg-action border-2 border-ink motion-safe:animate-pulse flex-shrink-0" aria-hidden="true" />
+          <p className="flex-1 min-w-0 text-label font-bold text-ink truncate">
             {voiceState === 'listening' && voiceHeard ? voiceHeard : voiceLabel}
           </p>
         </div>
       )}
       {!voiceOn && voiceNotice && (
-        <p className="text-caption font-bold text-hint-ink bg-hint border-2 border-hint-ink rounded-control px-3 py-2">
-          {voiceNotice}
-        </p>
+        <p className="ui-hint text-label font-bold !py-2">{voiceNotice}</p>
       )}
 
       {/* Photo waiting to be sent */}
       {attachment && (
-        <div className="flex items-center gap-3 bg-soft border-2 border-line rounded-control p-2">
+        <div className="flex items-center gap-3 bg-card border-2 border-ink rounded-control p-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={attachment.previewUrl}
             alt="Photo you are about to send"
             className="w-14 h-14 rounded-tile object-cover border-2 border-line flex-shrink-0"
           />
-          <p className="flex-1 text-caption font-bold text-ink">Photo ready. Add a note or just press send.</p>
-          <button
-            type="button"
-            onClick={onClearAttachment}
-            aria-label="Remove photo"
-            className={`${iconBtn} bg-card border-line text-ink hover:border-ink`}
-          >
-            <span aria-hidden="true">✕</span>
-          </button>
+          <p className="flex-1 min-w-0 text-label font-bold text-ink">Photo ready. Add a note or just press send.</p>
+          <IconButton label="Remove photo" icon="close" onClick={onClearAttachment} />
         </div>
       )}
       {attachmentNotice && (
-        <p className="text-caption font-bold text-hint-ink bg-hint border-2 border-hint-ink rounded-control px-3 py-2">
-          {attachmentNotice}
-        </p>
+        <p className="ui-hint text-label font-bold !py-2">{attachmentNotice}</p>
       )}
 
       <div className="flex items-center gap-2">
@@ -107,15 +95,12 @@ export default function ChatComposer({
             e.target.value = '';   // allow picking the same photo again
           }}
         />
-        <button
-          type="button"
+        <IconButton
+          label="Add a photo of your working"
+          icon="camera"
           onClick={() => fileRef.current?.click()}
           disabled={isLoading}
-          aria-label="Add a photo of your working"
-          className={`${iconBtn} bg-card border-line text-ink hover:border-ink`}
-        >
-          <span aria-hidden="true">📷</span>
-        </button>
+        />
 
         <input
           ref={inputRef}
@@ -127,39 +112,30 @@ export default function ChatComposer({
           aria-label="Message to Sparky"
           maxLength={MAX_CHAT_MESSAGE_CHARS}
           disabled={isLoading}
-          className="flex-1 min-w-0 bg-card border-2 border-line rounded-control px-4 py-2.5 text-body text-ink focus:border-action font-medium placeholder:text-ink-muted min-h-[48px]"
+          className="flex-1 min-w-0 bg-card border-2 border-ink rounded-control px-4 py-2.5 text-body text-ink font-semibold placeholder:text-ink-muted placeholder:font-medium min-h-[48px] disabled:bg-soft"
         />
 
         {/* Voice conversation */}
         {voiceSupported && (
-          <button
-            type="button"
+          <IconButton
+            label={voiceOn ? 'Stop talking with Sparky' : 'Talk with Sparky'}
+            icon="mic"
+            pressed={voiceOn}
             onClick={voiceOn ? onVoiceStop : onVoiceStart}
             disabled={!voiceOn && isLoading}
-            aria-label={voiceOn ? 'Stop talking with Sparky' : 'Talk with Sparky'}
-            aria-pressed={voiceOn}
-            className={`${iconBtn} ${voiceOn ? 'bg-action border-ink text-white' : 'bg-card border-line text-ink hover:border-ink'}`}
-          >
-            <span aria-hidden="true">{voiceOn ? '⏹' : '🎤'}</span>
-          </button>
+          />
         )}
 
-        <button
-          type="button"
-          onClick={onSend}
-          disabled={!canSend}
-          className="w-12 h-12 rounded-tile bg-action text-white border-2 border-ink disabled:opacity-45 flex items-center justify-center transition-colors flex-shrink-0"
+        <Button
           aria-label="Send"
+          icon={isLoading ? undefined : 'send'}
+          loading={isLoading}
+          disabled={!canSend}
+          onClick={onSend}
+          className="!w-12 !px-0 shrink-0"
         >
-          {isLoading ? (
-            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-          ) : (
-            <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="22" y1="2" x2="11" y2="13" />
-              <polygon points="22 2 15 22 11 13 2 9 22 2" />
-            </svg>
-          )}
-        </button>
+          {null}
+        </Button>
       </div>
     </div>
   );
