@@ -25,6 +25,7 @@ import { fractionsLogic } from './fractions';
 import { factorLogic } from './factors/logic';
 import { placeLogic } from './place';
 import { geometryLogic } from './geometry';
+import { squaresLogic } from './squares/logic';
 import { exprLogic } from './expr/board';
 
 export interface BoardLogic<S extends SceneBase = SceneBase> {
@@ -64,6 +65,7 @@ export const BOARDS: ReadonlyArray<BoardLogic> = [
   factorLogic,
   placeLogic,
   geometryLogic,
+  squaresLogic,
   exprLogic,
 ];
 
