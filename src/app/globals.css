@@ -298,8 +298,10 @@ button {
                         IconButton raised)
    enter        250ms   .animate-fade-in: a page, a screen or a list item fades in
                         and rises 6px
-   pop          250ms   .animate-card-pop (= .animate-pop-in, .animate-scale-in): a
-                        card, dialog, feedback panel or stamp settles in from 97%
+   pop          250ms   .animate-card-pop / .animate-scale-in: a new card, dialog,
+                        feedback panel or stamp fades in from 97%;
+                        .animate-pop-in: something already on screen (the right
+                        answer, a stop just done) swells from 96%, no fade
    sheet        300ms   .animate-slide-up: a bottom sheet slides up (a side sheet
                         from `tab`: .animate-slide-left);
                         .animate-slide-down: a toast drops in from the top
@@ -314,8 +316,8 @@ button {
    become visible, and the +XP chip simply stays where it is. */
 @layer utilities {
   .animate-fade-in      { animation: fade-in 250ms ease-out; }
-  .animate-card-pop,
-  .animate-pop-in       { animation: card-pop 250ms ease-out; }
+  .animate-card-pop     { animation: card-pop 250ms ease-out; }
+  .animate-pop-in       { animation: pop 250ms ease-out; }
   .animate-scale-in     { animation: card-pop 250ms ease-out both; }
   .animate-stage-crossfade { animation: fade-in 250ms ease-out; }
   .animate-slide-up     { animation: slide-up 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -341,6 +343,11 @@ button {
 @keyframes card-pop {
   from { opacity: 0; transform: scale(0.97); }
   to   { opacity: 1; transform: scale(1);    }
+}
+
+@keyframes pop {
+  from { transform: scale(0.96); }
+  to   { transform: scale(1);    }
 }
 
 @keyframes slide-up {

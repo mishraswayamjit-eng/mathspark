@@ -415,7 +415,7 @@ export function PromotionOverlay({
       aria-labelledby="promotion-title"
     >
       {showConfetti && <Confetti onDone={() => setShowConfetti(false)} />}
-      <Card pop pad="lg" className="w-full max-w-sm text-center animate-pop-in">
+      <Card pop pad="lg" className="w-full max-w-sm text-center animate-card-pop">
         <div className="flex justify-center mb-2">
           <Sparky mood="cheering" size={96} />
         </div>
