@@ -25,10 +25,12 @@ export interface StageProps {
   side?: ReactNode;
   /** Actions under the stage (an ActionBar, or plain buttons). */
   footer?: ReactNode;
+  /** `narrow`: a slimmer side pane (300px from 1180, 360px from 1360), for stages that need the width (lesson boards). */
+  sideWidth?: 'default' | 'narrow';
   className?: string;
 }
 
-export default function Stage({ stage, side, footer, className = '' }: StageProps) {
+export default function Stage({ stage, side, footer, sideWidth = 'default', className = '' }: StageProps) {
   const hasSide = side !== undefined && side !== null;
   const hasFooter = footer !== undefined && footer !== null;
 
@@ -36,7 +38,9 @@ export default function Stage({ stage, side, footer, className = '' }: StageProp
     <div
       className={`mx-auto w-full max-w-[1320px] grid grid-cols-1 gap-[18px] tab:gap-5 ${
         hasSide
-          ? 'min-[1180px]:grid-cols-[minmax(0,1fr)_360px] min-[1180px]:gap-[26px] min-[1180px]:items-start lap:grid-cols-[minmax(0,1fr)_420px] lap:gap-8'
+          ? sideWidth === 'narrow'
+            ? 'min-[1180px]:grid-cols-[minmax(0,1fr)_300px] min-[1180px]:gap-5 min-[1180px]:items-start lap:grid-cols-[minmax(0,1fr)_360px] lap:gap-6'
+            : 'min-[1180px]:grid-cols-[minmax(0,1fr)_360px] min-[1180px]:gap-[26px] min-[1180px]:items-start lap:grid-cols-[minmax(0,1fr)_420px] lap:gap-8'
           : ''
       } ${className}`}
     >

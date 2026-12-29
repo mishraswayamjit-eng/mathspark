@@ -259,7 +259,7 @@ export default function TeachPlayer({
     }
     return (
       <section className={className} aria-label="Explain it to me">
-        <Stage stage={stageCard(body)} side={<div className="space-y-4">{header}{aside}</div>} />
+        <Stage sideWidth="narrow" stage={stageCard(body)} side={<div className="space-y-4">{header}{aside}</div>} />
       </section>
     );
   };
@@ -546,6 +546,7 @@ export default function TeachPlayer({
   return (
     <section className={`[&_[data-stage=footer]]:order-last tab:[&_[data-stage=footer]]:order-none ${className ?? ''}`} aria-label="Explain it to me">
       <Stage
+        sideWidth="narrow"
         stage={stageCard(
           board,
           <div className="flex items-center gap-3">
