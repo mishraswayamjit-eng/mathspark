@@ -473,7 +473,7 @@ export default function TestSessionView(props: TestSessionViewProps) {
       </Button>
 
       <Button variant="secondary" className="flex-1 min-w-0 !px-2 !text-label" onClick={props.onOpenNavigator}>
-        <span className="truncate">Q{currentNum}/{totalQ} · {answered} answered</span>
+        <span className="truncate">Q{currentNum}/{totalQ}<span className="max-[379px]:sr-only"> · {answered} answered</span></span>
       </Button>
 
       {currentNum === totalQ ? (
@@ -563,7 +563,7 @@ export default function TestSessionView(props: TestSessionViewProps) {
           </div>
         )}
 
-        <Stage className={PRACTICE_STAGE_CLS} stage={stage} footer={footer} side={side} />
+        <Stage className={`${PRACTICE_STAGE_CLS} min-[1180px]:grid-rows-[auto_1fr]`} stage={stage} footer={footer} side={side} />
       </div>
 
       {showNavigator && (

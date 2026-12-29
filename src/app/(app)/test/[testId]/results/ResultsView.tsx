@@ -372,7 +372,7 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
   // ── Left pane: the score, what went well, the next step ──
   const scoreCard = (
     <Card pop pad="lg" as="section" aria-label="Your score" className="grid gap-5">
-      <div className="flex flex-col items-center text-center gap-3 tab:flex-row tab:text-left tab:items-center tab:gap-5">
+      <div className="flex flex-col items-center text-center gap-3 lap:flex-row lap:text-left lap:items-center lap:gap-5">
         <div className="py-1 shrink-0">
           <ScoreStamp band={masteryBand(pct).id} label={`${score} out of ${total}`}>
             {score}/{total}

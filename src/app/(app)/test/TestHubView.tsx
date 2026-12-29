@@ -113,10 +113,10 @@ export default function TestHubView({
                 </div>
               </div>
               <div className="flex gap-3">
-                <Button className="flex-1" iconEnd="arrow-right" onClick={() => onCarryOn(openTest.testId)} disabled={ending}>
+                <Button className="flex-1 whitespace-nowrap" iconEnd="arrow-right" onClick={() => onCarryOn(openTest.testId)} disabled={ending}>
                   Carry on
                 </Button>
-                <Button variant="secondary" className="flex-1" onClick={onEndOpenTest} disabled={ending}>
+                <Button variant="secondary" className="flex-1 whitespace-nowrap" onClick={onEndOpenTest} disabled={ending}>
                   {ending ? 'Ending…' : 'End it'}
                 </Button>
               </div>
@@ -158,7 +158,7 @@ export default function TestHubView({
               </KindHeading>
 
               {pastPapers === null ? (
-                <div className="grid grid-cols-1 min-[400px]:grid-cols-2 tab:grid-cols-3 lap:grid-cols-2 gap-3" aria-hidden="true">
+                <div className="grid grid-cols-1 min-[400px]:grid-cols-2 tab:grid-cols-3 lap:grid-cols-1 gap-3" aria-hidden="true">
                   {[0, 1, 2, 3].map((i) => (
                     <div key={i} className="h-[76px] rounded-card bg-soft border-2 border-line motion-safe:animate-pulse" />
                   ))}
@@ -169,7 +169,7 @@ export default function TestHubView({
                 </p>
               ) : (
                 <>
-                  <ul className="grid grid-cols-1 min-[400px]:grid-cols-2 tab:grid-cols-3 lap:grid-cols-2 gap-3">
+                  <ul className="grid grid-cols-1 min-[400px]:grid-cols-2 tab:grid-cols-3 lap:grid-cols-1 gap-3">
                     {pastPapers.map((p) => (
                       <li key={p.year} className="min-w-0">
                         <button

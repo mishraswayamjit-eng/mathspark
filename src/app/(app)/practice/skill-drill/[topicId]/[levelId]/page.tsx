@@ -668,7 +668,7 @@ export default function SkillDrillSessionPage() {
           />
 
           <Stage
-            className={PRACTICE_STAGE_CLS}
+            className={`${PRACTICE_STAGE_CLS} min-[1180px]:grid-rows-[auto_1fr]`}
             stage={
               <QuestionCard
                 stage
@@ -796,7 +796,7 @@ export default function SkillDrillSessionPage() {
                 </Note>
               </div>
 
-              <ul className="grid grid-cols-1 gap-3 tab:grid-cols-2 tab:gap-4 lap:col-start-1 lap:row-start-1">
+              <ul className="grid grid-cols-1 gap-3 tab:grid-cols-2 tab:gap-4 lap:grid-cols-1 lap:max-w-[720px] lap:col-start-1 lap:row-start-1">
                 {sessions.map((s) => {
                   const sessionBest = levelProgress?.sessions?.[String(s.sessionNumber)] ?? 0;
                   const attempted = sessionBest > 0;
