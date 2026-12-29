@@ -1,6 +1,3 @@
-import Link from 'next/link';
-import Sparky from '@/components/Sparky';
-import AvatarLink from '@/components/shell/AvatarLink';
 import ThenList from '@/components/home/ThenList';
 import MilestoneCard from '@/components/home/MilestoneCard';
 import HomeSignedOut from '@/components/home/HomeSignedOut';
@@ -8,6 +5,16 @@ import HomeRetry from '@/components/home/HomeRetry';
 import NextActionCard from '@/components/home/NextActionCard';
 import NudgeStrip from '@/components/home/NudgeStrip';
 import HomeRefresher from '@/components/home/HomeRefresher';
+import { HomeGrid, HomeDoodle } from '@/components/home/HomeLayout';
+import {
+  Greeting,
+  HeroCard,
+  RecentWinCard,
+  SparkyNote,
+  StatsChips,
+  TrialNote,
+  dateForIndia,
+} from '@/components/home/HomeParts';
 import { getNextActions } from '@/lib/brain/nextAction';
 import type { NextAction } from '@/lib/brain/nextAction';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
@@ -20,16 +27,13 @@ import {
   pickContinueTopic,
   reframePlanReason,
 } from '@/lib/student/homeView';
-import type { ContinueTopic } from '@/lib/student/homeView';
 import { buildThenList } from '@/lib/student/thenList';
 import type { PlanRow, ThenPrimary } from '@/lib/student/thenList';
 import { STREAK_MILESTONES } from '@/lib/flashcardXP';
 import { logError } from '@/lib/logger';
 import { prisma } from '@/lib/db';
 import { DAILY_CHALLENGE_KIND, dailyChallengeRefId } from '@/lib/dailyChallenge';
-import PageHeader from '@/components/ui/PageHeader';
-import Card, { cardClass } from '@/components/ui/Card';
-import { buttonClass } from '@/components/ui/Button';
+import { WidePage } from '@/components/ui/PageColumn';
 
 // Home ("Today") is rendered on the server with the child's data in the first
 // response. It reads the session cookie, so it is per request and the response
@@ -37,8 +41,6 @@ import { buttonClass } from '@/components/ui/Button';
 export const dynamic = 'force-dynamic';
 // NOTE: maxDuration is ignored on Vercel Hobby (10s hard limit). Only effective on Pro+.
 export const maxDuration = 30;
-
-const LEAGUE_EMOJI: Record<number, string> = { 1: '🥉', 2: '🥈', 3: '🥇', 4: '💎', 5: '👑' };
 
 // Runs before first paint on a full page load. Plan ticks and the "milestone
 // put away" choice live in localStorage, which the server cannot see; this
@@ -68,78 +70,6 @@ var m=document.querySelector('[data-milestone]');
 if(m){m.setAttribute('hidden','');}
 }
 }catch(e){}})();`;
-
-// ── Server-rendered pieces ────────────────────────────────────────────────────
-
-function StatsBar({ data }: { data: HomeData }) {
-  const leagueEmoji = LEAGUE_EMOJI[data.leagueTier] ?? '🥉';
-  return (
-    <div className="flex items-center gap-2 flex-wrap">
-      <div className="flex items-center gap-1.5 bg-card rounded-tile px-3 py-1.5 border-2 border-line min-h-[48px]">
-        <span className="text-label" aria-hidden="true">🔥</span>
-        {data.streak > 0 ? (
-          <span className="text-label font-extrabold text-ink">
-            {data.streak}
-            <span className="sr-only">{data.streak === 1 ? ' day streak' : ' days streak'}</span>
-          </span>
-        ) : (
-          <span className="text-label font-extrabold text-ink">
-            <span aria-hidden="true">—</span>
-            <span className="sr-only">No streak yet</span>
-          </span>
-        )}
-      </div>
-      <div className="flex items-center gap-1.5 bg-card rounded-tile px-3 py-1.5 border-2 border-line min-h-[48px]">
-        <span className="text-label" aria-hidden="true">⭐</span>
-        <span className="text-label font-extrabold text-ink">{`${data.todayXP} XP`}</span>
-      </div>
-      <Link
-        href="/leaderboard"
-        className="flex items-center gap-1.5 bg-card rounded-tile px-3 py-1.5 border-2 border-line min-h-[48px]"
-      >
-        <span className="text-label" aria-hidden="true">{leagueEmoji}</span>
-        <span className="text-label font-extrabold text-ink">
-          {`${data.leagueName}${data.leagueRank ? ` #${data.leagueRank}` : ''}`}
-        </span>
-      </Link>
-    </div>
-  );
-}
-
-// "Next up" when the rules have no suggestion: the topic to carry on with, or a
-// welcome for a child who has not practised yet. Same shape as NextActionCard.
-function HeroCard({ continueTopic }: { continueTopic: ContinueTopic | null }) {
-  return (
-    <section aria-label="What to do next" className={cardClass({ pop: true })}>
-      <p className="text-caption text-ink-muted">Next up for you</p>
-      <div className="flex items-start gap-3 mt-1">
-        {continueTopic ? (
-          <span className="text-3xl shrink-0" aria-hidden="true">{continueTopic.emoji}</span>
-        ) : (
-          <div className="shrink-0">
-            <Sparky mood="happy" size={48} />
-          </div>
-        )}
-        <div className="flex-1 min-w-0">
-          <h2 className="font-display text-title text-ink leading-tight">
-            {continueTopic ? `Carry on with ${continueTopic.topicName}` : 'Welcome to MathSpark!'}
-          </h2>
-          <p className="text-body text-ink-muted leading-snug mt-1">
-            {continueTopic
-              ? continueTopic.reason || 'Pick up where you left off.'
-              : 'Pick a topic and try your first few questions.'}
-          </p>
-        </div>
-      </div>
-      <Link
-        href={continueTopic ? continueTopic.url : '/chapters'}
-        className={buttonClass({ full: true, className: 'mt-3' })}
-      >
-        {continueTopic ? "Let's go" : 'Start'} <span aria-hidden="true">→</span>
-      </Link>
-    </section>
-  );
-}
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
@@ -243,100 +173,78 @@ export default async function HomePage() {
       : null;
   const thenItems = buildThenList(primary, actions.slice(1), planRows);
 
-  return (
-    <div className="min-h-screen bg-paper pb-24">
+  const sparkyLine =
+    surfaceNarration ?? `${todayCorrect > 0 ? `${todayCorrect} correct today · ` : ''}Ready to practise?`;
 
-      {/* ── Header: greeting + avatar ─────────────────────────────────── */}
-      <PageHeader
-        title={<>{greeting}, {student.name}! <span aria-hidden="true">🌟</span></>}
-        subtitle={
+  return (
+    <WidePage>
+      <HomeGrid
+        doodle={<HomeDoodle />}
+        greeting={
+          <Greeting
+            greeting={greeting}
+            name={student.name}
+            grade={student.grade}
+            date={dateForIndia(new Date())}
+          />
+        }
+        next={
+          /* ── Next up: the one thing to do, picked from the child's own practice ── */
+          firstAction
+            ? <NextActionCard actions={actions} surface="home" primaryOnly hero />
+            : <HeroCard continueTopic={continueTopic} />
+        }
+        stats={
           <>
-            {`Grade ${student.grade}`}
-            {streak > 0 && (
-              <>
-                {' · '}
-                <span aria-hidden="true">🔥 </span>
-                {`${streak} day streak`}
-              </>
+            <StatsChips
+              streak={data.streak}
+              todayXP={data.todayXP}
+              leagueName={data.leagueName}
+              leagueRank={data.leagueRank}
+            />
+
+            {/* ── One cheer: a streak milestone (the day it is reached) or a recent win ── */}
+            {milestone && (
+              <MilestoneCard
+                title={milestone.title}
+                description={milestone.description}
+                streak={streak}
+              />
+            )}
+            {showRecentWin && (
+              <RecentWinCard
+                topicName={recentWin.topicName}
+                correct={recentWin.correct}
+                attempted={recentWin.attempted}
+                pct={recentWin.pct}
+              />
             )}
           </>
         }
-        avatar
+        then={
+          /* ── Then: up to three more things, and the Daily Challenge last ── */
+          <ThenList items={thenItems} dailyDone={dailyDone} />
+        }
+        sparky={
+          <>
+            <SparkyNote text={sparkyLine} />
+
+            {/* ── One gentle nudge at most ── */}
+            <NudgeStrip nudges={Array.isArray(data.nudges) ? data.nudges : []} />
+
+            {/* ── Trial note (only while a trial is running): small, and last ── */}
+            {student.trialActive && student.trialDaysLeft !== null && (
+              <TrialNote daysLeft={student.trialDaysLeft} />
+            )}
+          </>
+        }
       />
-
-      <div className="max-w-lg mx-auto px-4 pt-4 space-y-4">
-
-        {/* ── 1. Next up: the one thing to do, picked from the child's own practice ── */}
-        {firstAction
-          ? <NextActionCard actions={actions} surface="home" primaryOnly />
-          : <HeroCard continueTopic={continueTopic} />}
-
-        {/* ── 2. Narration + stats ────────────────────────────────────── */}
-        <section className="space-y-2.5">
-          <p className="text-label text-ink-muted">
-            {surfaceNarration
-              ?? `${todayCorrect > 0 ? `${todayCorrect} correct today · ` : ''}Ready to practise?`}
-          </p>
-          <StatsBar data={data} />
-        </section>
-
-        {/* ── 3. One cheer: a streak milestone (the day it is reached) or a recent win ── */}
-        {milestone && (
-          <MilestoneCard
-            emoji={milestone.emoji}
-            title={milestone.title}
-            description={milestone.description}
-            streak={streak}
-          />
-        )}
-        {showRecentWin && (
-          <Card accent="success">
-            <div className="flex items-center gap-3">
-              <div className="shrink-0">
-                <Sparky mood="happy" size={44} />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-display text-title text-ink">
-                  You aced {recentWin.topicName}! <span aria-hidden="true">🎉</span>
-                </p>
-                <p className="text-label text-ink-muted">
-                  {`${recentWin.correct}/${recentWin.attempted} correct · ${recentWin.pct}%`}
-                </p>
-              </div>
-            </div>
-          </Card>
-        )}
-
-        {/* ── 4. Then: up to three more things, and the Daily Challenge last ── */}
-        <ThenList items={thenItems} dailyDone={dailyDone} />
-
-        {/* ── 5. One gentle nudge at most ─────────────────────────────── */}
-        <NudgeStrip nudges={Array.isArray(data.nudges) ? data.nudges : []} />
-
-        {/* ── Trial note (only while a trial is running): small, and last ── */}
-        {student.trialActive && student.trialDaysLeft !== null && (
-          <div className="bg-hint border-2 border-hint-ink rounded-card px-4 py-2 flex items-center justify-between gap-3">
-            <p className="text-hint-ink text-label">
-              <span aria-hidden="true">🎉 </span>
-              <span className="font-extrabold">Pro trial:</span>{' '}
-              {`${student.trialDaysLeft} ${student.trialDaysLeft === 1 ? 'day' : 'days'} left`}
-            </p>
-            <Link
-              href="/pricing"
-              className="text-caption text-ink bg-card border-2 border-ink rounded-full px-3 min-h-[48px] flex items-center shrink-0"
-            >
-              Upgrade <span aria-hidden="true">&nbsp;→</span>
-            </Link>
-          </div>
-        )}
-
-      </div>
 
       {/* Asks the server for this page again when the child comes back to an old copy of it. */}
       <HomeRefresher token={String(Date.now())} />
 
       {/* Restores localStorage-only state (plan ticks, milestone) before first paint. */}
       <script dangerouslySetInnerHTML={{ __html: RESTORE_SCRIPT }} />
-    </div>
+    </WidePage>
   );
 }

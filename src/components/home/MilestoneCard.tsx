@@ -2,6 +2,8 @@
 
 import { useEffect, useLayoutEffect, useState } from 'react';
 import Sparky from '@/components/Sparky';
+import Icon from '@/components/ui/Icon';
+import IconButton from '@/components/ui/IconButton';
 
 // Shown on the day a streak milestone is reached. The child can put it away;
 // that choice is remembered for the day in localStorage. Like the plan ticks,
@@ -15,12 +17,10 @@ function milestoneKey(): string {
 }
 
 export default function MilestoneCard({
-  emoji,
   title,
   description,
   streak,
 }: {
-  emoji: string;
   title: string;
   description: string;
   streak: number;
@@ -46,31 +46,25 @@ export default function MilestoneCard({
 
   return (
     <div
-      className="ui-card border-l-[10px] border-l-star"
+      className="ui-card relative border-l-[10px] border-l-star pr-14"
       data-milestone
       hidden={dismissed}
       suppressHydrationWarning
     >
       <div className="flex items-center gap-3">
         <div className="shrink-0">
-          <Sparky mood="celebrating" size={52} />
+          <Sparky mood="celebrating" size={48} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="font-display text-title text-ink">
-            <span aria-hidden="true">{emoji} </span>{title}
-          </p>
-          <p className="text-label text-ink-muted">
-            <span aria-hidden="true">🔥 </span>{`${streak} day streak · ${description}`}
+          <p className="font-display text-title text-ink">{title}</p>
+          <p className="flex items-start gap-1.5 text-label text-ink-muted">
+            <Icon name="streak" size={20} tone="sparky" className="mt-0.5 text-ink" />
+            <span>{`${streak} day streak · ${description}`}</span>
           </p>
         </div>
-        <button
-          type="button"
-          onClick={dismiss}
-          aria-label="Hide this message"
-          className="shrink-0 min-h-[48px] min-w-[48px] flex items-center justify-center text-ink-muted hover:text-ink text-xl leading-none"
-        >
-          <span aria-hidden="true">×</span>
-        </button>
+      </div>
+      <div className="absolute top-1.5 right-1.5">
+        <IconButton label="Hide this message" icon="close" onClick={dismiss} />
       </div>
     </div>
   );
