@@ -1,80 +1,139 @@
 import { test, expect } from '../fixtures/auth';
+import type { Page } from '@playwright/test';
 import { waitForDataLoad } from '../helpers/wait';
+
+// Concept lessons: the hub (/learn/lessons, the topics for the child's grade),
+// a topic's level map (/learn/lessons/<slug>, five levels, every one open), and
+// a level (/learn/lessons/<slug>/<level>): slides ("Continue", "Next Lesson",
+// "Start Quiz!"), then a typed-answer quiz, then the result. The lesson content
+// is static (data/lessons/*.json) and the page reads it from /api/lessons/<slug>,
+// so these tests read the same response to know the quiz answers.
+
+const TOPIC = 'fractions';
+const LEVEL_PATH = `/learn/lessons/${TOPIC}/1`;
+
+interface LessonLevelData {
+  id: number;
+  label: string;
+  subtitle: string;
+  lessons: { title: string }[];
+  quiz: { question: string; answer: string; hint: string }[];
+}
+
+async function fetchLevelOne(page: Page): Promise<LessonLevelData> {
+  const res = await page.request.get(`/api/lessons/${TOPIC}`);
+  expect(res.ok()).toBe(true);
+  const data = (await res.json()) as { levels: LessonLevelData[] };
+  const level = data.levels.find((l) => l.id === 1);
+  expect(level).toBeTruthy();
+  return level!;
+}
+
+/** The lesson's primary button: "Continue", "Next Lesson" or "Start Quiz!". */
+function lessonNext(page: Page) {
+  return page
+    .getByRole('group', { name: 'Lesson buttons' })
+    .getByRole('button', { name: /^(Continue|Next Lesson|Start Quiz!)$/ });
+}
+
+function answerInput(page: Page) {
+  return page.getByRole('textbox', { name: 'Your answer' });
+}
+
+function checkButton(page: Page) {
+  return page.getByRole('group', { name: 'Answer buttons' }).getByRole('button', { name: 'Check', exact: true });
+}
+
+async function openLevel(page: Page): Promise<void> {
+  await page.goto(LEVEL_PATH, { waitUntil: 'domcontentloaded' });
+  await expect(lessonNext(page)).toBeVisible({ timeout: 20_000 });
+}
+
+/** Read through every slide to the quiz. Fails if the quiz is not reached. */
+async function advanceToQuiz(page: Page): Promise<void> {
+  await openLevel(page);
+  const input = answerInput(page);
+  for (let i = 0; i < 120 && !(await input.isVisible()); i++) {
+    await lessonNext(page).click();
+  }
+  await expect(input).toBeVisible({ timeout: 10_000 });
+}
+
+/** Answer every question (all with "1", so mostly misses) and reach the result screen. */
+async function completeQuiz(page: Page, total: number): Promise<void> {
+  await advanceToQuiz(page);
+  const goOn = page.getByRole('button', { name: /^(Next question|Finish)$/ });
+  for (let q = 0; q < total; q++) {
+    await expect(page.getByText(`Q${q + 1} of ${total}`, { exact: true })).toBeVisible({ timeout: 10_000 });
+    await answerInput(page).fill('1');
+    await checkButton(page).click();
+    // A miss waits for "Next question" / "Finish"; a right answer moves on by itself
+    await expect(async () => {
+      if (await goOn.isVisible()) await goOn.click();
+      const moved = q === total - 1
+        ? await resultHeading(page).isVisible()
+        : await page.getByText(`Q${q + 2} of ${total}`, { exact: true }).isVisible();
+      expect(moved).toBe(true);
+    }).toPass({ timeout: 30_000 });
+  }
+  await expect(resultHeading(page)).toBeVisible();
+}
+
+function resultHeading(page: Page) {
+  return page.getByRole('heading', { level: 2, name: /^(Perfect score!|Great job!|Keep practising!)$/ });
+}
 
 /* ────────────────────────────────────────────────────────────────────────────
  * Lessons Hub — /learn/lessons
  * ──────────────────────────────────────────────────────────────────────────── */
 
 test.describe('Lessons Hub — /learn/lessons', () => {
+  /** Topic rows: links to /learn/lessons/<slug>. */
+  const topicLinks = (page: Page) => page.locator('a[href^="/learn/lessons/"]');
+
+  async function openHub(page: Page): Promise<void> {
+    await page.goto('/learn/lessons', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { level: 1, name: 'Concept lessons' })).toBeVisible({ timeout: 30_000 });
+    await waitForDataLoad(page);
+    await expect(topicLinks(page).first()).toBeVisible({ timeout: 30_000 });
+  }
+
   test('shows heading and Sparky intro', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/lessons', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    await expect(page.getByText('Concept Lessons')).toBeVisible({ timeout: 10_000 });
-
-    // Sparky intro box
-    await expect(
-      page.getByText(/learn new concepts step by step/i).first(),
-    ).toBeVisible({ timeout: 5_000 });
+    await openHub(page);
+    await expect(page.getByText('Learn new concepts step by step!')).toBeVisible();
   });
 
-  test('renders topic grid with cards', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/lessons', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Topic cards link to /learn/lessons/{slug}
-    const topicLinks = page.locator('a[href*="/learn/lessons/"]');
-    const count = await topicLinks.count();
-    expect(count).toBeGreaterThanOrEqual(6);
+  test('renders the topics for the child\'s grade', async ({ authenticatedPage: page }) => {
+    await openHub(page);
+    // Grade 4 has 14 lesson topics; at least six for any grade the tests use
+    expect(await topicLinks(page).count()).toBeGreaterThanOrEqual(6);
+    await expect(page.locator('a[href="/learn/lessons/fractions"]')).toContainText('Fractions');
   });
 
-  test('topic cards show name, grade range, and description', async ({
-    authenticatedPage: page,
-  }) => {
-    await page.goto('/learn/lessons', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const pageText = await page.textContent('body');
-
-    // At least one known topic name should appear
-    const hasTopicName = /fractions|geometry|equations|ratios/i.test(pageText ?? '');
-    expect(hasTopicName).toBeTruthy();
-
-    // Grade ranges should be visible (e.g., "Grades 2–6")
-    const hasGradeRange = /grades?\s*\d/i.test(pageText ?? '');
-    expect(hasGradeRange).toBeTruthy();
+  test('topic cards show name, grade range, and description', async ({ authenticatedPage: page }) => {
+    await openHub(page);
+    const fractions = page.locator('a[href="/learn/lessons/fractions"]');
+    await expect(fractions).toContainText('Fractions');
+    await expect(fractions).toContainText(/Grades \d–\d · \S+/);
   });
 
   test('each topic card shows a progress bar', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/lessons', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Progress bars inside topic cards
-    const progressBars = page.locator('a[href*="/learn/lessons/"] [role="img"][aria-label$="% done"]');
-    const count = await progressBars.count();
-    expect(count).toBeGreaterThan(0);
+    await openHub(page);
+    const n = await topicLinks(page).count();
+    await expect(page.locator('a[href^="/learn/lessons/"] [role="img"][aria-label$="% done"]')).toHaveCount(n);
   });
 
-  test('clicking a topic card navigates to level map', async ({
-    authenticatedPage: page,
-  }) => {
-    await page.goto('/learn/lessons', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const firstCard = page.locator('a[href*="/learn/lessons/"]').first();
-    await firstCard.click();
-
-    await page.waitForURL(/\/learn\/lessons\/.+/, { timeout: 15_000 });
-    expect(page.url()).toMatch(/\/learn\/lessons\/[a-z-]+/);
+  test('clicking a topic card navigates to its level map', async ({ authenticatedPage: page }) => {
+    await openHub(page);
+    await page.locator('a[href="/learn/lessons/fractions"]').click();
+    await page.waitForURL(/\/learn\/lessons\/fractions$/, { timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 1, name: 'Fractions' })).toBeVisible({ timeout: 30_000 });
   });
 
   test('back button links to /learn', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/lessons', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
+    await openHub(page);
     // The Learn tab also links to /learn, so pick out the header's back arrow
-    const backLink = page.locator('a[href="/learn"][aria-label="Back"]');
-    await expect(backLink).toBeVisible({ timeout: 5_000 });
+    await expect(page.getByRole('link', { name: 'Back', exact: true })).toHaveAttribute('href', '/learn');
   });
 });
 
@@ -83,154 +142,103 @@ test.describe('Lessons Hub — /learn/lessons', () => {
  * ──────────────────────────────────────────────────────────────────────────── */
 
 test.describe('Topic Level Map — /learn/lessons/fractions', () => {
-  test('shows topic name and description', async ({ authenticatedPage: page }) => {
+  const levelLinks = (page: Page) => page.locator('a[href^="/learn/lessons/fractions/"]');
+
+  async function openMap(page: Page): Promise<void> {
     await page.goto('/learn/lessons/fractions', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+    await expect(page.getByRole('heading', { level: 1, name: 'Fractions' })).toBeVisible({ timeout: 30_000 });
+    await expect(levelLinks(page).first()).toBeVisible({ timeout: 30_000 });
+  }
 
-    await expect(page.getByText('Fractions').first()).toBeVisible({ timeout: 10_000 });
-
-    // Description and grade range
-    const pageText = await page.textContent('body');
-    const hasDescription = /pizza slices|mixed numbers|grades?\s*2/i.test(pageText ?? '');
-    expect(hasDescription).toBeTruthy();
+  test('shows topic name, description and grade range', async ({ authenticatedPage: page }) => {
+    await openMap(page);
+    const about = page.getByRole('region', { name: 'About this topic' });
+    await expect(about).toContainText('From pizza slices to mixed numbers');
+    await expect(about).toContainText('Grades 2–6 · 5 levels');
+    await expect(about).toContainText(/\d of 5 levels passed/);
   });
 
   test('renders 5 level cards', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/lessons/fractions', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Level links to /learn/lessons/fractions/{1-5}
-    const levelLinks = page.locator('a[href*="/learn/lessons/fractions/"]');
-    const count = await levelLinks.count();
-    expect(count).toBe(5);
+    await openMap(page);
+    await expect(levelLinks(page)).toHaveCount(5);
+    for (let i = 1; i <= 5; i++) {
+      await expect(page.getByText(`Level ${i}`, { exact: true })).toBeVisible();
+    }
   });
 
   test('level cards show label and subtitle', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/lessons/fractions', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // First level label
-    await expect(
-      page.getByText('Fair Shares').first(),
-    ).toBeVisible({ timeout: 5_000 });
+    await openMap(page);
+    const first = page.locator('a[href="/learn/lessons/fractions/1"]');
+    await expect(first).toContainText('Fair Shares');
+    await expect(first).toContainText('What is a fraction?');
   });
 
   test('level cards have progress bars', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/lessons/fractions', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const progressBars = page.locator(
-      'a[href*="/learn/lessons/fractions/"] [role="img"][aria-label$="% done"]',
-    );
-    const count = await progressBars.count();
-    expect(count).toBeGreaterThan(0);
+    await openMap(page);
+    await expect(page.locator('a[href^="/learn/lessons/fractions/"] [role="img"][aria-label$="% done"]')).toHaveCount(5);
   });
 
-  test('clicking a level navigates to lesson session', async ({
-    authenticatedPage: page,
-  }) => {
-    await page.goto('/learn/lessons/fractions', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const firstLevel = page.locator('a[href*="/learn/lessons/fractions/"]').first();
-    await firstLevel.click();
-
-    await page.waitForURL(/\/learn\/lessons\/fractions\/\d+/, { timeout: 15_000 });
-    expect(page.url()).toMatch(/\/learn\/lessons\/fractions\/\d+/);
+  test('clicking a level navigates to lesson session', async ({ authenticatedPage: page }) => {
+    await openMap(page);
+    await page.locator('a[href="/learn/lessons/fractions/1"]').click();
+    await page.waitForURL(/\/learn\/lessons\/fractions\/1$/, { timeout: 30_000 });
+    await expect(lessonNext(page)).toBeVisible({ timeout: 20_000 });
   });
 
   test('back button links to /learn/lessons', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/lessons/fractions', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const backLink = page.locator('a[href="/learn/lessons"]');
-    await expect(backLink).toBeVisible({ timeout: 5_000 });
+    await openMap(page);
+    await expect(page.getByRole('link', { name: 'Back', exact: true })).toHaveAttribute('href', '/learn/lessons');
   });
 });
 
 test.describe('Topic Level Map — error handling', () => {
   test('invalid topic slug shows not-found state', async ({ authenticatedPage: page }) => {
     await page.goto('/learn/lessons/invalid-slug-xyz', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(3_000);
-
-    const pageText = await page.textContent('body');
-    const hasError = /not found|back to lessons/i.test(pageText ?? '');
-    expect(hasError).toBeTruthy();
+    await expect(page.getByRole('heading', { name: 'Topic not found' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('link', { name: 'Back to Lessons' })).toHaveAttribute('href', '/learn/lessons');
   });
 });
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Lesson Session — /learn/lessons/[topicSlug]/[levelId]
- * Phase 1: Slides (LessonViewer)
+ * Lesson Session — slides
  * ──────────────────────────────────────────────────────────────────────────── */
 
 test.describe('Lesson Session — slide viewer', () => {
-  test('shows level name and "Learning" phase label', async ({
-    authenticatedPage: page,
-  }) => {
-    await page.goto('/learn/lessons/fractions/1', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Header shows level label
-    await expect(page.getByText('Fair Shares').first()).toBeVisible({ timeout: 10_000 });
-
-    // Phase indicator
-    await expect(page.getByText('Learning')).toBeVisible({ timeout: 5_000 });
+  test('shows level name and "Learning" phase label', async ({ authenticatedPage: page }) => {
+    await openLevel(page);
+    await expect(page.getByRole('heading', { level: 1, name: 'Fair Shares' })).toBeVisible();
+    await expect(page.getByText('Learning', { exact: true })).toBeVisible();
   });
 
-  test('shows slide content and Continue button', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/lessons/fractions/1', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Slide content should be present
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(100);
-
-    // Continue or navigation button
-    const continueBtn = page
-      .locator('button')
-      .filter({ hasText: /continue|next lesson|start quiz/i })
-      .first();
-    await expect(continueBtn).toBeVisible({ timeout: 10_000 });
+  test('shows the first slide with Continue and no Back', async ({ authenticatedPage: page }) => {
+    await openLevel(page);
+    const buttons = page.getByRole('group', { name: 'Lesson buttons' });
+    await expect(buttons.getByRole('button', { name: 'Continue' })).toBeVisible();
+    await expect(buttons.getByRole('button', { name: 'Back', exact: true })).toHaveCount(0);
   });
 
-  test('clicking Continue advances slides', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/lessons/fractions/1', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const continueBtn = page
-      .locator('button')
-      .filter({ hasText: /continue|next lesson|start quiz/i })
-      .first();
-    await expect(continueBtn).toBeVisible({ timeout: 10_000 });
-
-    const textBefore = await page.textContent('body');
-    await continueBtn.click();
-    await page.waitForTimeout(500);
-
-    // Content or button label should change
-    const textAfter = await page.textContent('body');
-    expect(textAfter).toBeDefined();
-    // Page should not be empty after advancing
-    expect(textAfter?.length).toBeGreaterThan(100);
+  test('clicking Continue advances the slides, and Back goes back', async ({ authenticatedPage: page }) => {
+    await openLevel(page);
+    const buttons = page.getByRole('group', { name: 'Lesson buttons' });
+    await lessonNext(page).click();
+    // Off the first slide, Back appears
+    const back = buttons.getByRole('button', { name: 'Back', exact: true });
+    await expect(back).toBeVisible();
+    await back.click();
+    await expect(back).toHaveCount(0);
   });
 
   test('progress bar is visible during slides', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/lessons/fractions/1', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Progress bar for the lesson
-    const progressBar = page.getByRole('progressbar', { name: /lesson progress/i }).first();
-    await expect(progressBar).toBeVisible({ timeout: 5_000 });
+    await openLevel(page);
+    await expect(page.getByRole('progressbar', { name: 'Lesson progress' })).toBeVisible();
   });
 
-  test('lesson dots indicator is visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/lessons/fractions/1', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Lesson dots container (flex with gap-1.5)
-    const dots = page.locator('div[class*="gap-1"]').first();
-    await expect(dots).toBeVisible({ timeout: 5_000 });
+  test('shows which lesson of the level is being read', async ({ authenticatedPage: page }) => {
+    const level = await fetchLevelOne(page);
+    await openLevel(page);
+    // The current lesson's title sits straight under the progress bar
+    const title = page.getByRole('progressbar', { name: 'Lesson progress' }).locator('xpath=following-sibling::p[1]');
+    await expect(title).toHaveText(level.lessons[0].title);
   });
 });
 
@@ -238,160 +246,73 @@ test.describe('Lesson Session — slide viewer', () => {
  * Lesson Session — Quiz phase
  * ──────────────────────────────────────────────────────────────────────────── */
 
-/**
- * Advance through all slides to reach the quiz phase.
- * Returns true if the quiz was reached.
- */
-async function advanceToQuiz(page: import('@playwright/test').Page): Promise<boolean> {
-  await page.goto('/learn/lessons/fractions/1', { waitUntil: 'domcontentloaded' });
-  await waitForDataLoad(page);
-
-  // Click Continue/Next repeatedly until we see "Start Quiz!" or the quiz phase
-  for (let i = 0; i < 40; i++) {
-    const quizBtn = page.locator('button').filter({ hasText: /start quiz/i }).first();
-    const hasQuizBtn = await quizBtn.isVisible({ timeout: 1_000 }).catch(() => false);
-
-    if (hasQuizBtn) {
-      await quizBtn.click();
-      await page.waitForTimeout(500);
-      return true;
-    }
-
-    // Check if we already reached quiz phase (input field visible)
-    const input = page.locator('input[aria-label="Your answer"]');
-    const hasInput = await input.isVisible({ timeout: 500 }).catch(() => false);
-    if (hasInput) return true;
-
-    // Click Continue or Next Lesson
-    const nextBtn = page
-      .locator('button')
-      .filter({ hasText: /continue|next lesson/i })
-      .first();
-    const hasNext = await nextBtn.isVisible({ timeout: 1_000 }).catch(() => false);
-    if (!hasNext) break;
-
-    await nextBtn.click();
-    await page.waitForTimeout(300);
-  }
-
-  // Final check for quiz
-  const input = page.locator('input[aria-label="Your answer"]');
-  return input.isVisible({ timeout: 3_000 }).catch(() => false);
-}
-
 test.describe('Lesson Session — quiz phase', () => {
-  test('reaching quiz shows input field and question counter', async ({
-    authenticatedPage: page,
-  }) => {
-    const reachedQuiz = await advanceToQuiz(page);
-    if (!reachedQuiz) {
-      test.skip(true, 'Could not advance to quiz phase');
-      return;
-    }
+  test('reaching quiz shows the input and the question counter', async ({ authenticatedPage: page }) => {
+    const level = await fetchLevelOne(page);
+    await advanceToQuiz(page);
 
-    // Phase label should switch to "Quiz"
-    await expect(page.getByText('Quiz')).toBeVisible({ timeout: 5_000 });
-
-    // Answer input
-    const input = page.locator('input[aria-label="Your answer"]');
-    await expect(input).toBeVisible({ timeout: 5_000 });
-
-    // Question counter (e.g., "Q1 of 5")
-    const pageText = await page.textContent('body');
-    const hasCounter = /Q\d+\s*of\s*\d+/i.test(pageText ?? '');
-    expect(hasCounter).toBeTruthy();
+    await expect(page.getByText('Quiz', { exact: true })).toBeVisible();
+    await expect(answerInput(page)).toBeVisible();
+    await expect(page.getByText(`Q1 of ${level.quiz.length}`, { exact: true })).toBeVisible();
   });
 
-  test('submitting a blank answer keeps Check button disabled', async ({
-    authenticatedPage: page,
-  }) => {
-    const reachedQuiz = await advanceToQuiz(page);
-    if (!reachedQuiz) {
-      test.skip(true, 'Could not advance to quiz phase');
-      return;
-    }
-
-    const checkBtn = page
-      .locator('button')
-      .filter({ hasText: /check/i })
-      .first();
-
-    // Button should be disabled when input is empty
-    await expect(checkBtn).toBeDisabled({ timeout: 5_000 });
+  test('a blank answer keeps Check disabled', async ({ authenticatedPage: page }) => {
+    await advanceToQuiz(page);
+    await expect(answerInput(page)).toHaveValue('');
+    await expect(checkButton(page)).toBeDisabled();
   });
 
-  test('typing an answer enables Check button', async ({ authenticatedPage: page }) => {
-    const reachedQuiz = await advanceToQuiz(page);
-    if (!reachedQuiz) {
-      test.skip(true, 'Could not advance to quiz phase');
-      return;
-    }
-
-    const input = page.locator('input[aria-label="Your answer"]');
-    await input.fill('42');
-
-    const checkBtn = page
-      .locator('button')
-      .filter({ hasText: /check/i })
-      .first();
-    await expect(checkBtn).toBeEnabled({ timeout: 5_000 });
+  test('typing an answer enables Check', async ({ authenticatedPage: page }) => {
+    await advanceToQuiz(page);
+    await answerInput(page).fill('42');
+    await expect(checkButton(page)).toBeEnabled();
   });
 
-  test('submitting an answer shows correct or wrong feedback', async ({
-    authenticatedPage: page,
-  }) => {
-    const reachedQuiz = await advanceToQuiz(page);
-    if (!reachedQuiz) {
-      test.skip(true, 'Could not advance to quiz phase');
-      return;
-    }
+  test('a right answer says "Great job!" and moves on by itself', async ({ authenticatedPage: page }) => {
+    const level = await fetchLevelOne(page);
+    await advanceToQuiz(page);
+    await answerInput(page).fill(level.quiz[0].answer);
+    await checkButton(page).click();
 
-    const input = page.locator('input[aria-label="Your answer"]');
-    await input.fill('3/8');
-
-    const checkBtn = page
-      .locator('button')
-      .filter({ hasText: /check/i })
-      .first();
-    await checkBtn.click();
-    await page.waitForTimeout(500);
-
-    const pageText = await page.textContent('body');
-    const hasFeedback = /correct|the answer is/i.test(pageText ?? '');
-    expect(hasFeedback).toBeTruthy();
+    await expect(page.getByText('Great job!', { exact: true })).toBeVisible();
+    await expect(page.getByText(`1/${level.quiz.length}`, { exact: true })).toBeVisible();
+    await expect(page.getByText(`Q2 of ${level.quiz.length}`, { exact: true })).toBeVisible({ timeout: 10_000 });
   });
 
-  test('hint button reveals hint text', async ({ authenticatedPage: page }) => {
-    const reachedQuiz = await advanceToQuiz(page);
-    if (!reachedQuiz) {
-      test.skip(true, 'Could not advance to quiz phase');
-      return;
-    }
+  test('a miss shows the answer kindly and waits for "Next question"', async ({ authenticatedPage: page }) => {
+    const level = await fetchLevelOne(page);
+    await advanceToQuiz(page);
+    await answerInput(page).fill('not the answer');
+    await checkButton(page).click();
 
-    const hintBtn = page.locator('button').filter({ hasText: /need a hint/i }).first();
-    const hasHint = await hintBtn.isVisible({ timeout: 5_000 }).catch(() => false);
+    await expect(page.getByText(`The answer is ${level.quiz[0].answer}`, { exact: true })).toBeVisible();
+    await expect(page.getByText(/wrong|incorrect/i)).toHaveCount(0);
+    const next = page.getByRole('button', { name: 'Next question' });
+    await expect(next).toBeVisible();
+    // It does not move on by itself
+    await page.waitForTimeout(2_000);
+    await expect(page.getByText(`Q1 of ${level.quiz.length}`, { exact: true })).toBeVisible();
+    await next.click();
+    await expect(page.getByText(`Q2 of ${level.quiz.length}`, { exact: true })).toBeVisible();
+  });
 
-    if (hasHint) {
-      await hintBtn.click();
-      await page.waitForTimeout(500);
+  test('"Need a hint?" reveals the hint', async ({ authenticatedPage: page }) => {
+    const level = await fetchLevelOne(page);
+    await advanceToQuiz(page);
+    const hintBtn = page.getByRole('button', { name: 'Need a hint?' });
+    await expect(hintBtn).toHaveAttribute('aria-expanded', 'false');
+    await hintBtn.click();
 
-      // Hint box should appear
-      const hintBox = page.getByRole('note');
-      await expect(hintBox.first()).toBeVisible({ timeout: 5_000 });
-    }
+    const hint = page.getByRole('note').filter({ hasText: level.quiz[0].hint });
+    await expect(hint).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Hide hint' })).toHaveAttribute('aria-expanded', 'true');
   });
 
   test('score tracker visible during quiz', async ({ authenticatedPage: page }) => {
-    const reachedQuiz = await advanceToQuiz(page);
-    if (!reachedQuiz) {
-      test.skip(true, 'Could not advance to quiz phase');
-      return;
-    }
-
-    // Score display (⭐ 0/N)
-    const pageText = await page.textContent('body');
-    const hasScore = /⭐\s*\d+\/\d+/i.test(pageText ?? '');
-    expect(hasScore).toBeTruthy();
+    const level = await fetchLevelOne(page);
+    await advanceToQuiz(page);
+    // The star is a drawn icon now; the score is "0/8" beside it
+    await expect(page.getByText(`0/${level.quiz.length}`, { exact: true })).toBeVisible();
   });
 });
 
@@ -399,129 +320,58 @@ test.describe('Lesson Session — quiz phase', () => {
  * Lesson Session — Complete phase
  * ──────────────────────────────────────────────────────────────────────────── */
 
-/**
- * Complete all quiz questions by typing arbitrary answers.
- * Returns true if the complete screen was reached.
- */
-async function completeQuiz(page: import('@playwright/test').Page): Promise<boolean> {
-  const reachedQuiz = await advanceToQuiz(page);
-  if (!reachedQuiz) return false;
-
-  // Answer all questions
-  for (let q = 0; q < 20; q++) {
-    const input = page.locator('input[aria-label="Your answer"]');
-    const hasInput = await input.isVisible({ timeout: 2_000 }).catch(() => false);
-    if (!hasInput) break;
-
-    await input.fill('1');
-
-    const checkBtn = page
-      .locator('button')
-      .filter({ hasText: /check/i })
-      .first();
-    const hasCheck = await checkBtn.isVisible({ timeout: 2_000 }).catch(() => false);
-    if (!hasCheck) break;
-
-    await checkBtn.click();
-
-    // A right answer moves on by itself; after a miss the child taps
-    // "Next question" (or "Finish" on the last one).
-    await page.waitForTimeout(600);
-    const nextBtn = page
-      .locator('button')
-      .filter({ hasText: /^(next question|finish)$/i })
-      .first();
-    if (await nextBtn.isVisible({ timeout: 1_500 }).catch(() => false)) {
-      await nextBtn.click();
-    }
-    await page.waitForTimeout(1_500);
-
-    // Check if we reached the complete screen
-    const completeText = page.getByText(/great job|keep practicing|perfect score/i).first();
-    const isComplete = await completeText.isVisible({ timeout: 500 }).catch(() => false);
-    if (isComplete) return true;
-  }
-
-  // Final check
-  const completeText = page.getByText(/great job|keep practicing|perfect score/i).first();
-  return completeText.isVisible({ timeout: 5_000 }).catch(() => false);
-}
-
 test.describe('Lesson Session — completion screen', () => {
-  test('completing quiz shows score and Sparky', async ({ authenticatedPage: page }) => {
-    const reached = await completeQuiz(page);
-    if (!reached) {
-      test.skip(true, 'Could not complete quiz to reach completion screen');
-      return;
-    }
+  test('completing the quiz shows the score and the result', async ({ authenticatedPage: page }) => {
+    test.setTimeout(180_000);
+    const level = await fetchLevelOne(page);
+    await completeQuiz(page, level.quiz.length);
 
-    const pageText = await page.textContent('body');
-
-    // Score display (e.g., "3/5 (60%)")
-    const hasScore = /\d+\/\d+.*\d+%/i.test(pageText ?? '');
-    expect(hasScore).toBeTruthy();
+    await expect(page.getByText(new RegExp(`^\\d+/${level.quiz.length} \\(\\d+%\\)$`))).toBeVisible();
+    // The phase label goes once the quiz is over
+    await expect(page.getByText('Quiz', { exact: true })).toHaveCount(0);
   });
 
-  test('shows XP breakdown if earned', async ({ authenticatedPage: page }) => {
-    const reached = await completeQuiz(page);
-    if (!reached) {
-      test.skip(true, 'Could not complete quiz');
-      return;
-    }
+  test('shows the XP breakdown when the save earned XP', async ({ authenticatedPage: page }) => {
+    test.setTimeout(180_000);
+    const level = await fetchLevelOne(page);
+    const saved = page.waitForResponse(
+      (r) => r.url().endsWith('/api/lessons/progress') && r.request().method() === 'POST',
+      { timeout: 170_000 },
+    );
+    await completeQuiz(page, level.quiz.length);
 
-    // XP section may or may not appear depending on auth
-    const pageText = await page.textContent('body');
-    const hasXPOrButtons = /XP earned|review lessons|back to levels/i.test(pageText ?? '');
-    expect(hasXPOrButtons).toBeTruthy();
+    const res = await saved;
+    expect(res.ok()).toBe(true);
+    const body = (await res.json()) as { xp?: { total: number } };
+    const earned = page.getByText(/^\+\d+ XP earned!$/);
+    // A level pays once (the first time it is finished): later runs earn nothing and show no card
+    if ((body.xp?.total ?? 0) > 0) {
+      await expect(earned).toHaveText(`+${body.xp!.total} XP earned!`);
+    } else {
+      await expect(earned).toHaveCount(0);
+    }
+    await expect(page.getByRole('button', { name: 'Review lessons' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Back to levels' })).toBeVisible();
   });
 
-  test('"Review Lessons" button resets to slide phase', async ({
-    authenticatedPage: page,
-  }) => {
-    const reached = await completeQuiz(page);
-    if (!reached) {
-      test.skip(true, 'Could not complete quiz');
-      return;
-    }
+  test('"Review lessons" goes back to the slides', async ({ authenticatedPage: page }) => {
+    test.setTimeout(180_000);
+    const level = await fetchLevelOne(page);
+    await completeQuiz(page, level.quiz.length);
 
-    const reviewBtn = page
-      .locator('button')
-      .filter({ hasText: /review lessons/i })
-      .first();
-    const hasReview = await reviewBtn.isVisible({ timeout: 5_000 }).catch(() => false);
-    if (!hasReview) {
-      test.skip(true, 'Review button not visible');
-      return;
-    }
-
-    await reviewBtn.click();
-    await page.waitForTimeout(1_000);
-
-    // Should be back in Learning phase
-    await expect(page.getByText('Learning')).toBeVisible({ timeout: 5_000 });
+    await page.getByRole('button', { name: 'Review lessons' }).click();
+    await expect(page.getByText('Learning', { exact: true })).toBeVisible({ timeout: 10_000 });
+    await expect(lessonNext(page)).toBeVisible();
   });
 
-  test('"Back to Levels" button navigates to topic page', async ({
-    authenticatedPage: page,
-  }) => {
-    const reached = await completeQuiz(page);
-    if (!reached) {
-      test.skip(true, 'Could not complete quiz');
-      return;
-    }
+  test('"Back to levels" goes to the topic\'s level map', async ({ authenticatedPage: page }) => {
+    test.setTimeout(180_000);
+    const level = await fetchLevelOne(page);
+    await completeQuiz(page, level.quiz.length);
 
-    const backBtn = page
-      .locator('button')
-      .filter({ hasText: /back to levels/i })
-      .first();
-    const hasBack = await backBtn.isVisible({ timeout: 5_000 }).catch(() => false);
-    if (!hasBack) {
-      test.skip(true, 'Back to Levels button not visible');
-      return;
-    }
-
-    await backBtn.click();
-    await page.waitForURL(/\/learn\/lessons\/fractions$/, { timeout: 15_000 });
+    await page.getByRole('button', { name: 'Back to levels' }).click();
+    await page.waitForURL(/\/learn\/lessons\/fractions$/, { timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 1, name: 'Fractions' })).toBeVisible({ timeout: 30_000 });
   });
 });
 
@@ -532,20 +382,13 @@ test.describe('Lesson Session — completion screen', () => {
 test.describe('Lesson Session — error handling', () => {
   test('invalid level ID shows not-found state', async ({ authenticatedPage: page }) => {
     await page.goto('/learn/lessons/fractions/99', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(3_000);
-
-    const pageText = await page.textContent('body');
-    const hasError = /not found|back to lessons/i.test(pageText ?? '');
-    expect(hasError).toBeTruthy();
+    await expect(page.getByRole('heading', { name: 'Level not found' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('link', { name: 'Back to Lessons' })).toHaveAttribute('href', '/learn/lessons');
   });
 
   test('invalid slug + level shows not-found state', async ({ authenticatedPage: page }) => {
     await page.goto('/learn/lessons/nonexistent-topic/1', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(3_000);
-
-    const pageText = await page.textContent('body');
-    const hasError = /not found|back to lessons/i.test(pageText ?? '');
-    expect(hasError).toBeTruthy();
+    await expect(page.getByRole('heading', { name: 'Level not found' })).toBeVisible({ timeout: 30_000 });
   });
 });
 
@@ -559,7 +402,7 @@ test.describe('Lessons — no JS errors', () => {
     page.on('pageerror', (err) => errors.push(err.message));
 
     await page.goto('/learn/lessons', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+    await expect(page.locator('a[href^="/learn/lessons/"]').first()).toBeVisible({ timeout: 30_000 });
 
     expect(errors).toHaveLength(0);
   });
@@ -569,7 +412,7 @@ test.describe('Lessons — no JS errors', () => {
     page.on('pageerror', (err) => errors.push(err.message));
 
     await page.goto('/learn/lessons/fractions', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+    await expect(page.locator('a[href^="/learn/lessons/fractions/"]').first()).toBeVisible({ timeout: 30_000 });
 
     expect(errors).toHaveLength(0);
   });
@@ -578,8 +421,7 @@ test.describe('Lessons — no JS errors', () => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
-    await page.goto('/learn/lessons/fractions/1', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+    await openLevel(page);
 
     expect(errors).toHaveLength(0);
   });
