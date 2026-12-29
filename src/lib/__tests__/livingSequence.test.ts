@@ -12,6 +12,7 @@ import { findRun, keyedTerms, SEQUENCE_NODES, sequenceFromLesson, whyNotSequence
 import { sequenceBoardAt } from '@/lib/living/sequence/state';
 import { q as rq } from '@/lib/living/build/rational';
 import type { SequenceScene } from '@/lib/living/sequence/types';
+import { sequenceLayout } from '@/lib/living/sequence/layout';
 
 /**
  * The sequence strip (design/living-maths/boards/sequence-strip.md). Every Grade 5
@@ -608,4 +609,24 @@ describe('sequence strip truth rules bite', () => {
     fr0.arcs = w.arcs.map((a) => a.id).concat(w.arcs.map((a) => a.id));
     bites('too many movers', w);
   });
+});
+
+// ── The board fits every stage ────────────────────────────────────────────────
+
+describe('sequence strip on the stage', () => {
+  const STAGES: Array<[string, number, number]> = [['phone', 340, 300], ['phone column', 340, 288], ['tablet', 600, 400], ['laptop', 830, 530]];
+  for (const [name, w, h] of STAGES) {
+    it(`fits every served scene on a ${name} stage (${w} × ${h}) with child text at 20px or more`, () => {
+      const bad: string[] = [];
+      for (const [id, scene] of Object.entries(SERVED)) {
+        const lay = sequenceLayout(scene, w, h);
+        if (!lay.fits) bad.push(`${id} (${scene.mode}) font ${lay.boxFont} rowsW ${lay.rowsW} rowsTop ${lay.rowsTop}`);
+        expect(lay.boxFont).toBeGreaterThanOrEqual(20);
+        expect(lay.labelFont).toBeGreaterThanOrEqual(20);
+        expect(lay.rowFont).toBeGreaterThanOrEqual(20);
+        if (Object.values(lay.boxes).some((b) => b.x < 0 || b.x + b.w > w)) bad.push(`${id}: a box off the board`);
+      }
+      expect(bad).toEqual([]);
+    });
+  }
 });
