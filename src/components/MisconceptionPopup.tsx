@@ -2,6 +2,7 @@
 
 import KatexRenderer from './KatexRenderer';
 import { cardClass } from '@/components/ui/Card';
+import Icon from '@/components/ui/Icon';
 
 interface MisconceptionPopupProps {
   /** The misconception text for the selected wrong answer. */
@@ -30,13 +31,13 @@ export default function MisconceptionPopup({
   if (!text) return null;
 
   return (
-    <div className={cardClass({ className: 'space-y-2 animate-fade-in' })}>
+    <div className={cardClass({ className: 'space-y-3 animate-fade-in' })}>
       {/* Correct answer callout */}
-      <div className="flex items-center gap-2">
-        <span className="w-7 h-7 rounded-full bg-success text-white flex items-center justify-center text-caption font-extrabold flex-shrink-0">
+      <div className="flex items-center gap-3">
+        <span className="w-9 h-9 rounded-full bg-success text-card border-2 border-ink flex items-center justify-center text-label font-extrabold flex-shrink-0">
           {correctAnswer}
         </span>
-        <span className="text-label font-bold text-ink">
+        <span className="text-body font-bold text-ink min-w-0 [overflow-wrap:anywhere]">
           {hasLatex(correctText) ? (
             <KatexRenderer latex={correctText} displayMode={false} />
           ) : (
@@ -46,11 +47,11 @@ export default function MisconceptionPopup({
       </div>
 
       {/* Misconception explanation */}
-      <div>
-        <p className="text-caption text-ink-muted mb-1">
-          <span aria-hidden="true">💡</span> Common mistake
+      <div className="note [--note-under:var(--color-card)]">
+        <p className="text-caption font-extrabold mb-1 flex items-center gap-1.5">
+          <Icon name="lightbulb" size={20} tone="hint" /> Common mistake
         </p>
-        <p className="text-label text-ink font-semibold leading-snug">
+        <p className="text-body text-ink font-semibold leading-snug [overflow-wrap:anywhere]">
           {hasLatex(text) ? (
             <KatexRenderer latex={text} displayMode={false} />
           ) : (
