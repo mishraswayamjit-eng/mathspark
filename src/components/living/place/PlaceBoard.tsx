@@ -119,14 +119,23 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
   }, []);
 
   /** The camera: keep the row being worked on in view (the expanded form when it shows). */
-  const baseCamera = useMemo(() => placeCamera(scene, state, cursor, Ld, fit.stageH), [scene, state, cursor, Ld, fit.stageH]);
+  // A board shorter than the stage sits in the middle of it (always at the same height
+  // through the lesson, so nothing jumps), with the stage rules working in that band.
+  const dropD = useMemo(() => {
+    if (!onStage) return 0;
+    const expands = scene.lines.some((ln) => ln.frames.some((f) => f.expand));
+    const tallest = Ld.headerH + Ld.rowsH + (expands ? Math.round(Ld.cw * 1.9) : 0) + 4;
+    return Math.max(0, Math.min((fit.stageH - tallest) / 2, fit.stageH * 0.22));
+  }, [onStage, scene, Ld, fit.stageH]);
+  const bandH = fit.stageH - 2 * dropD;
+  const baseCamera = useMemo(() => placeCamera(scene, state, cursor, Ld, bandH), [scene, state, cursor, Ld, bandH]);
   const shiftD = Math.max(0, (avail - Ld.width) / 2);
   const leftD = shiftD + 4 / K;
   // The counters close-up and the badge go where they cover nothing showing (the rows may
   // scroll a little further for that move, keeping the line's rows in view).
   const extras = useMemo(
-    () => placeExtras(scene, state, cursor, Ld, baseCamera, { left: leftD, stageW: fit.stageW, stageH: fit.stageH }, !!state.zoom && zoomOnRight(Ld, state.zoom.high, avail)),
-    [scene, state, cursor, Ld, baseCamera, leftD, fit.stageW, fit.stageH, avail],
+    () => placeExtras(scene, state, cursor, Ld, baseCamera, { left: leftD, stageW: fit.stageW, stageH: bandH }, !!state.zoom && zoomOnRight(Ld, state.zoom.high, avail)),
+    [scene, state, cursor, Ld, baseCamera, leftD, fit.stageW, bandH, avail],
   );
   /** Rows the window's edge would cut to a sliver: hidden, so nothing peeks in. */
   const peek = useMemo(() => peekingRows(scene, state, Ld, extras.camera), [scene, state, Ld, extras.camera]);
@@ -341,6 +350,7 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
       role="img"
       aria-label={`Place value chart: ${scene.title}`}
     >
+      <div className="absolute inset-x-0" style={{ top: dropD * K, height: bandH * K }}>
       <div className="absolute top-0 bottom-0" style={{ left: leftD * K, width: L.width }}>
         {/* Column tints for the lit columns (under everything). */}
         {places.filter((p) => lit.has(p)).map((p) => (
@@ -557,6 +567,7 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
       )}
       {/* The counters close-up at the first regroup, where it covers nothing showing. */}
       {state.zoom && zoomBox && <Zoom ref={zoomRef} zoom={state.zoom} box={zoomBox} grow={K} />}
+      </div>
     </div>
   );
 }
