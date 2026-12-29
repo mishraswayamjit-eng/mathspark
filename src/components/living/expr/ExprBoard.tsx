@@ -6,6 +6,10 @@ import { earlierSource, type BoardState, type Ink, type Note } from '@/lib/livin
 import { exprBoardAt } from '@/lib/living/expr/state';
 import type { ExprAsk, ExprScene, ExprToken } from '@/lib/living/expr/types';
 import type { LivingBoardProps } from '../boardViews';
+import {
+  STAGE_CSS, STAGE_FADE, STAGE_LG_FROM_H, STAGE_LG_PX, STAGE_MIN_PX, STAGE_PX,
+  earlierRows, earlierShare, madeNow, pictureFor, seenBox, stageIsOn,
+} from '../FlowBoard';
 import NumberStrip from './NumberStrip';
 
 /**
@@ -30,6 +34,14 @@ import NumberStrip from './NumberStrip';
  * (./NumberStrip.tsx): the marker hops as each result drops in.
  * Only transform and opacity are animated. With reduced motion every move simply
  * appears in place.
+ *
+ * On the lesson stage, once its box is wide enough (STAGE_CSS in ../FlowBoard.tsx), the
+ * board draws itself at stage size: it fills the box's height, the maths is up to
+ * text-board (44px), long lines wrap after a sign at 30px or more, lines two or more
+ * back shrink a little (never under 17px), and what the move made is marked in mint.
+ * A scene with brackets or × and ÷ has the order of jobs beside the working, with the
+ * current job's rung lit; an integer scene's number line is drawn bigger under it.
+ * In a narrow box, and outside the stage, it is the phone board as before.
  */
 
 /** How long one move takes. */
@@ -55,7 +67,44 @@ const READ_PX = 20;
 const MIN_PX = 15;
 /** Working notes are 0.62 of the line size, but never smaller than this on a phone. */
 const NOTE_MIN_PX = 14;
-const notePx = (px: number) => Math.max(NOTE_MIN_PX, Math.round(px * 0.62));
+const notePx = (px: number, stage = false) => Math.max(stage ? STAGE_MIN_PX : NOTE_MIN_PX, Math.round(px * 0.62));
+/** On the stage a long line wraps (after a sign) rather than going under this, and wraps at READ_STAGE_PX. */
+const WRAP_BELOW_STAGE_PX = 30;
+const READ_STAGE_PX = 32;
+
+/** The three rungs of the order of jobs, as the board's inks colour them. */
+type Rung = 'brackets' | 'muldiv' | 'addsub';
+const RUNGS: { rung: Rung; label: string; ink: Ink }[] = [
+  { rung: 'brackets', label: 'Brackets', ink: 'b' },
+  { rung: 'muldiv', label: '× and ÷', ink: 'a' },
+  { rung: 'addsub', label: '+ and −', ink: 'op' },
+];
+
+/**
+ * The job a solve line does: the sign it works out on the line above (lit as the move
+ * starts), on the rung for where that sign stands (inside a bracket, or not) and what it is.
+ */
+function jobOf(scene: ExprScene, line: number): Rung | null {
+  const l = scene.lines[line];
+  const above = scene.lines[line - 1];
+  if (!l || !above || (l.kind ?? 'solve') !== 'solve') return null;
+  for (const f of l.frames) {
+    for (const id of f.lift ?? []) {
+      const i = above.tokens.findIndex((t) => t.id === id);
+      const t = above.tokens[i];
+      if (!t || t.kind !== 'op') continue;
+      let depth = 0;
+      for (let k = 0; k < i; k++) {
+        const u = above.tokens[k];
+        if (u.kind === 'open') depth++;
+        else if (u.kind === 'close') depth--;
+      }
+      if (depth > 0) return 'brackets';
+      return t.op === '×' || t.op === '÷' ? 'muldiv' : 'addsub';
+    }
+  }
+  return null;
+}
 
 interface Box { x: number; y: number; w: number; h: number }
 
@@ -110,11 +159,22 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
   /** The board's height when the last move measured it, and a nudge to measure again. */
   const measuredRef = useRef(0);
   const [layoutTick, setLayoutTick] = useState(0);
+  const frameRef = useRef<HTMLDivElement>(null);
+  /** The stage layout is on (STAGE_CSS decides; the board reads it when it fits itself). */
+  const [stageOn, setStageOn] = useState(false);
+  /** Stage: the order-of-jobs ladder in a band above the working (when lines need the width) rather than beside it. */
+  const [band, setBand] = useState(false);
+  const stageOnRef = useRef(false);
+  /** Each line's size, as a share of the line size, when the last move ran (stage). */
+  const sharesRef = useRef<number[]>([]);
 
   const state = useMemo(() => exprBoardAt(scene, cursor), [scene, cursor]);
   const kinds = useMemo(() => scene.lines.map((l) => l.kind ?? 'solve'), [scene]);
   const firstSolve = kinds.indexOf('solve');
   const firstCheck = kinds.indexOf('check');
+  /** The order of jobs is worth showing when some job is in a bracket or is × or ÷ (stage only). */
+  const jobs = useMemo(() => scene.lines.map((_, l) => jobOf(scene, l)), [scene]);
+  const ladder = jobs.some((j) => j === 'brackets' || j === 'muldiv');
 
   // ── Fit the widest line to the screen, once and on resize ─────────────────
   useLayoutEffect(() => {
@@ -122,16 +182,30 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
     const board = boardRef.current;
     if (!stage || !board) return;
     const fit = () => {
+      const on = stageIsOn(frameRef.current);
+      stageOnRef.current = on;
+      setStageOn(on);
+      // On the stage: text-board (text-board-lg when everything fits at it in a tall box); long
+      // lines wrap after a sign at 30px or more; nothing under 17px.
+      const top = on ? (stage.clientHeight >= STAGE_LG_FROM_H ? STAGE_LG_PX : STAGE_PX) : BASE_PX;
+      const least = on ? STAGE_MIN_PX : MIN_PX;
+      const wrapBelow = on ? WRAP_BELOW_STAGE_PX : WRAP_BELOW_PX;
+      const read = on ? READ_STAGE_PX : READ_PX;
+      // Measure at once (see FlowBoard: reduced motion's tiny transitions hand back old sizes).
+      if (on) board.classList.add('lm-measure');
       board.style.width = '';
-      board.style.fontSize = BASE_PX + 'px';
+      board.style.fontSize = top + 'px';
       const natural = board.scrollWidth;
+      // Beside the working the ladder would make long lines small: it goes in a band above.
+      const frame = frameRef.current;
+      if (on && frame) setBand(frame.clientWidth < 560 || pictureFor(frame, (natural * STAGE_PX) / top, READ_STAGE_PX + 2) !== 'side');
       const avail = stage.clientWidth - 16;
       /** Shrink from `px` until the board fits (labels with a smallest size shrink less than the lines). */
       const shrink = (start: number): number => {
         let px = start;
         board.style.fontSize = px + 'px';
         let width = board.scrollWidth;
-        while (px > MIN_PX && width > avail + 1) {
+        while (px > least && width > avail + 1) {
           px -= 1;
           board.style.fontSize = px + 'px';
           const next = board.scrollWidth;
@@ -140,14 +214,17 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
         }
         return px;
       };
-      let px = shrink(Math.max(MIN_PX, Math.min(BASE_PX, Math.floor((BASE_PX * avail) / Math.max(1, natural)))));
+      let px = shrink(Math.max(least, Math.min(top, Math.floor((top * avail) / Math.max(1, natural)))));
+      // text-board-lg only when the whole ladder fits at it; otherwise text-board at most.
+      if (on && top === STAGE_LG_PX && px < STAGE_LG_PX) px = shrink(Math.min(px, STAGE_PX));
       // Too long for one readable line: the board takes the screen's width and long lines wrap
       // after a sign, at a readable size.
-      const wrap = px < WRAP_BELOW_PX;
+      const wrap = px < wrapBelow;
       if (wrap) {
         board.style.width = avail + 'px';
-        px = shrink(READ_PX);
+        px = shrink(read);
       }
+      board.classList.remove('lm-measure');
       setFontPx(px);
       setWrapW(wrap ? avail : null);
     };
@@ -192,6 +269,38 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
     const tweens: gsap.core.Animation[] = [];
     const track = <T extends gsap.core.Animation>(t: T) => { tweens.push(t); return t; };
 
+    // On the stage, lines two or more back are smaller (see earlierRows in ../FlowBoard.tsx):
+    // everything is measured with every line at full size, then the lines are shrunk again.
+    const onStage = stageOnRef.current;
+    const share = earlierShare(fontPx);
+    const shareOf = (l: number, current: number) => (onStage && l <= current - 2 ? share : 1);
+    const wasShares = sharesRef.current;
+    // A line shrinks towards the "=" in its margin.
+    const pivotOf = (l: number) => {
+      const gate = board.querySelector<HTMLElement>(`[data-gate="${l}"]`);
+      if (!gate) return null;
+      const b = boxOf(gate);
+      return { x: b.x + b.w, y: b.y + b.h / 2 };
+    };
+    const rows = earlierRows({
+      board,
+      lines: scene.lines.length,
+      rows: (l) => Array.from(board.querySelectorAll<HTMLElement>(`[data-gate="${l}"], [data-row="${l}"]`)),
+      pivot: pivotOf,
+      marks: (l) => [
+        ...Array.from(overlay.querySelectorAll(`[data-line="${l}"], [data-tick="${l}"]`)),
+        ...Array.from(svg.querySelectorAll(`[data-line="${l}"], [data-ring="${l}"]`)),
+      ],
+    });
+    const scaling = onStage || wasShares.some((v) => v !== 1);
+    if (scaling) rows.clear();
+    const finishRows = (smooth: boolean) => {
+      if (!scaling) { sharesRef.current = []; return; }
+      const now = scene.lines.map((_, l) => shareOf(l, state.current));
+      rows.apply((l) => now[l], (l) => wasShares[l] ?? 1, smooth ? track : undefined);
+      sharesRef.current = now;
+    };
+
     /** The box around the tokens showing on a line. */
     const contentBox = (line: number): Box | null => {
       const row = rowEl(line);
@@ -230,7 +339,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       el.textContent = note.text;
       Object.assign(el.style, {
         position: 'absolute', left: '0px', top: '0px', whiteSpace: 'nowrap', lineHeight: '1.1',
-        color: ink, fontWeight: '600', fontSize: notePx(fontPx) + 'px', padding: '0.05em 0.3em', borderRadius: '0.35em',
+        color: ink, fontWeight: '600', fontSize: notePx(fontPx, onStage) + 'px', padding: '0.05em 0.3em', borderRadius: '0.35em',
         background: note.ink === 'op' ? 'var(--color-hint)' : `color-mix(in srgb, ${ink} 10%, var(--color-card))`,
         border: `1.5px solid color-mix(in srgb, ${ink} 35%, transparent)`,
       } as CSSProperties);
@@ -328,7 +437,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       e.setAttribute('stroke-width', String(Math.max(3, fontPx * 0.09)));
       e.setAttribute('pathLength', '1');
       e.style.strokeDasharray = '1';
-      e.dataset.ring = '1';
+      e.dataset.ring = String(line);
       svg.appendChild(e);
       return e;
     };
@@ -340,7 +449,31 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       const rb = boxOf(row);
       const stageH = stage.clientHeight;
       const boardH = board.offsetHeight;
-      const target = Math.max(Math.min(0, stageH - boardH - 8), Math.min(0, stageH * 0.66 - (rb.y + rb.h / 2)));
+      // On the stage the line being worked on sits a little below the middle from the start,
+      // so the ladder never huddles at the top of a tall box.
+      let target = onStage
+        ? Math.min(stageH * 0.25, Math.max(stageH - boardH - 8, stageH * 0.55 - (rb.y + rb.h / 2)))
+        : Math.max(Math.min(0, stageH - boardH - 8), Math.min(0, stageH * 0.66 - (rb.y + rb.h / 2)));
+      if (onStage) {
+        // The next line's place stays in view too: a missed answer is drawn there.
+        const next = rowEl(state.current + 1);
+        const nb = next ? boxOf(next) : null;
+        const bottom = nb ? nb.y + nb.h : rb.y + rb.h;
+        // A working note over the line being worked on is kept clear of the top fade...
+        target = Math.max(target, 24 + notePx(fontPx, true) * 1.3 + 8 - rb.y);
+        // ...unless that would hide the next line's place.
+        if (nb) target = Math.min(target, stageH - 8 - bottom);
+        // Everything shown so far, or else the line before, is kept whole under the top fade.
+        const first = board.firstElementChild;
+        const before = rowEl(state.current - 1);
+        for (const el of [first, before]) {
+          if (!el) continue;
+          const top = boxOf(el).y;
+          if (bottom - top <= stageH - 40) { target = Math.max(target, 24 - top); break; }
+        }
+        // The line being worked on is always clear of the fade.
+        target = Math.max(target, 24 - rb.y);
+      }
       const from = Number(board.dataset.camY ?? target);
       board.dataset.camY = String(target);
       gsap.set(board, { y: from });
@@ -366,6 +499,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       state.ticks.forEach((l) => tickEl(l));
       glue();
       settle(false);
+      finishRows(false);
       prevRef.current = state;
       return () => tweens.forEach((t) => t.kill());
     }
@@ -380,13 +514,20 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
     if (line < firstSolve || (line === firstSolve && cursor.frame === 0)) glue();
 
     const ghostOf = (el: HTMLElement): HTMLElement => {
-      const b = boxOf(el);
+      let b = boxOf(el);
+      // A number on a line drawn smaller (stage) starts from where it is seen, at its size.
+      const onLine = Number((el.dataset.k ?? el.dataset.line ?? '').split(':')[0]);
+      const seen = Number.isFinite(onLine) ? wasShares[onLine] ?? 1 : 1;
+      const p = seen !== 1 ? pivotOf(onLine) : null;
+      if (p) b = seenBox(b, p, seen);
       const g = el.cloneNode(true) as HTMLElement;
       g.removeAttribute('data-k');
       g.removeAttribute('data-note');
       g.removeAttribute('data-line');
+      g.classList.remove('lm-mint');
       Object.assign(g.style, { position: 'absolute', left: b.x + 'px', top: b.y + 'px', margin: '0', visibility: 'visible', opacity: '1' } as CSSProperties);
       overlay.appendChild(g);
+      if (p) gsap.set(g, { scale: seen, transformOrigin: '0 0' });
       return g;
     };
     const flyInto = (srcEl: HTMLElement, target: Box, delay: number) => {
@@ -472,11 +613,12 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
     });
 
     settle(true);
+    finishRows(true);
     prevRef.current = state;
     return () => tweens.forEach((t) => t.progress(1).kill());
     // One run per move; the board state is derived from the cursor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cursorKey, fontPx, wrapW, layoutTick]);
+  }, [cursorKey, fontPx, wrapW, layoutTick, stageOn]);
 
   // ── A choice that misses: its working over the numbers it would take, and "≠ its line" ──
   useLayoutEffect(() => {
@@ -500,7 +642,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
     note.textContent = miss.ask.choices[miss.choice];
     note.setAttribute('aria-hidden', 'true');
     Object.assign(note.style, {
-      position: 'absolute', whiteSpace: 'nowrap', fontSize: notePx(fontPx) + 'px', fontWeight: '700', padding: '0.05em 0.3em',
+      position: 'absolute', whiteSpace: 'nowrap', fontSize: notePx(fontPx, stageOnRef.current) + 'px', fontWeight: '700', padding: '0.05em 0.3em',
       borderRadius: '0.35em', background: 'var(--color-hint)', color: 'var(--color-hint-ink)',
       border: '1.5px solid color-mix(in srgb, var(--color-retry) 45%, transparent)',
     } as CSSProperties);
@@ -544,7 +686,15 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       note.remove();
       neq.remove();
     };
-  }, [miss, fontPx, wrapW, layoutTick, reducedMotion]);
+  }, [miss, fontPx, wrapW, layoutTick, reducedMotion, stageOn]);
+
+  // What this move made, in mint (stage only, on the line being built).
+  const nowFrame = scene.lines[cursor.line]?.frames[cursor.frame];
+  const mint = stageOn ? madeNow(nowFrame) : new Set<string>();
+  const wipeDelay = animate && !reducedMotion && nowFrame
+    ? Math.round((holdsNote(nowFrame.notes, nowFrame.from) ? EXPR_NOTE_HOLD_MS : 0) + EXPR_MOVE_MS * 0.9)
+    : 0;
+  const noteMin = stageOn ? STAGE_MIN_PX : NOTE_MIN_PX;
 
   const marginOf = (l: number): ReactNode => {
     const kind = kinds[l];
@@ -555,10 +705,13 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
         // A letter keeps its case and its italic: "x = 2", never "X = 2".
         if (scene.check === 'testNumber' && scene.test) {
           return (
-            <span className="font-bold text-success whitespace-nowrap" style={{ fontSize: `max(${NOTE_MIN_PX}px, 0.5em)` }}>
+            <span className="font-bold text-success whitespace-nowrap" style={{ fontSize: `max(${noteMin}px, 0.5em)` }}>
               <i className="font-serif">{scene.test.letter}</i> = {scene.test.value}
             </span>
           );
+        }
+        if (stageOn) {
+          return <span className="font-sans font-bold text-success whitespace-nowrap" style={{ fontSize: `max(${STAGE_MIN_PX}px, 0.4em)` }}>check</span>;
         }
         return <span className="font-sans font-bold uppercase tracking-wider text-success whitespace-nowrap" style={{ fontSize: 'max(11px, 0.34em)' }}>check</span>;
       }
@@ -578,12 +731,13 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       alignItems: 'center',
       fontWeight: lifted || lit ? 700 : undefined,
     };
+    const minted = l === state.current && l === cursor.line && mint.has(t.id);
     return (
       <span
         key={t.id}
         data-k={l + ':' + t.id}
-        className="inline-flex items-center"
-        style={{ visibility: shown ? 'visible' : 'hidden' }}
+        className={minted ? 'lm-mint inline-flex items-center' : 'inline-flex items-center'}
+        style={minted ? ({ visibility: shown ? 'visible' : 'hidden', '--lm-wipe-delay': wipeDelay + 'ms' } as CSSProperties) : { visibility: shown ? 'visible' : 'hidden' }}
       >
         <span style={style}>{face(t)}</span>
       </span>
@@ -601,79 +755,131 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       </span>
     ));
 
+  // The job being done now, for the order of jobs beside the working (stage only).
+  const jobNow = jobs[state.current] ?? null;
+
   const strip = scene.numberLine;
   const height = strip
     ? size === 'compact' ? 'h-[18rem] sm:h-[22rem]' : 'h-[24rem] sm:h-[28rem]'
     : size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]';
   return (
-    <div
-      className={`flex flex-col ${height}`}
-      role="img"
-      aria-label={strip ? `Working out ${scene.title}, one step at a time, with hops on a number line` : `Working out ${scene.title}, one step at a time`}
-    >
-      <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
-        <div ref={boardRef} className="relative mx-auto w-max px-2 pt-[1.4em] pb-[2.2em] font-display text-ink" style={{ fontSize: fontPx, ...(wrapW !== null ? { width: wrapW } : {}) }}>
-          {scene.given && scene.given.length > 0 && (
-            <div className="flex justify-end mb-[0.5em]">
-              <span className="rounded-[0.4em] border-2 border-strong bg-strong-soft px-[0.4em] py-[0.05em] font-bold text-strong" style={{ fontSize: `max(${NOTE_MIN_PX}px, 0.55em)` }}>
-                {scene.given.map((g, i) => (
-                  <span key={g.letter}>{i > 0 ? ', ' : ''}<i className="font-serif">{g.letter}</i> = {g.value}</span>
-                ))}
-              </span>
+    <div className="lm-board" data-board-fit="stage">
+      <style>{STAGE_CSS}</style>
+      <div
+        ref={frameRef}
+        className={`lm-frame ${ladder ? `lm-has-pic ${band ? 'lm-band' : ''}` : ''} flex flex-col ${height} ${stageOn ? 'bg-paper' : ''}`}
+        role="img"
+        aria-label={strip ? `Working out ${scene.title}, one step at a time, with hops on a number line` : `Working out ${scene.title}, one step at a time`}
+      >
+        {ladder && (
+          <div className="lm-pic min-h-0 min-w-0 items-center justify-center overflow-hidden" aria-hidden="true">
+            {stageOn && (
+              <div
+                className={`rounded-card border-2 border-topic-algebra-deep bg-topic-algebra-wash ${
+                  band ? 'flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 px-3 py-2' : 'w-full max-w-[17rem] p-3'
+                }`}
+              >
+                <p className={`font-display text-title text-topic-algebra-deep ${band ? '' : 'mb-2'}`}>Which part first?</p>
+                <ol className={band ? 'flex flex-wrap items-center justify-center gap-1' : 'space-y-2'}>
+                  {RUNGS.map((r, i) => {
+                    const on = jobNow === r.rung;
+                    return (
+                      <li
+                        key={r.rung}
+                        className={`flex min-h-[48px] items-center rounded-control border-2 px-2 transition-colors duration-300 ${band ? 'gap-2' : 'gap-3'} ${
+                          on ? 'border-ink bg-card' : 'border-transparent'
+                        }`}
+                      >
+                        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 font-sans text-body font-extrabold ${on ? 'border-ink bg-ink text-white' : 'border-line bg-card text-ink-muted'}`}>
+                          {i + 1}
+                        </span>
+                        <span
+                          className={`font-display ${band ? 'text-title' : 'text-heading'} ${on ? 'hl mint hl-wipe' : 'text-ink-muted'}`}
+                          style={on ? { color: INK[r.ink] } : undefined}
+                        >
+                          {r.label}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            )}
+          </div>
+        )}
+        <div
+          className={`flex min-h-0 min-w-0 flex-1 flex-col ${stageOn ? 'overflow-hidden rounded-card border-2 border-ink bg-card shadow-[4px_4px_0_var(--color-topic-algebra)]' : ''}`}
+        >
+          <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden" style={stageOn ? { maskImage: STAGE_FADE, WebkitMaskImage: STAGE_FADE } : undefined}>
+            <div
+              ref={boardRef}
+              className={`relative mx-auto w-max pt-[1.4em] pb-[2.2em] font-display text-ink ${stageOn ? 'px-[0.8em]' : 'px-2'}`}
+              style={{ fontSize: fontPx, ...(wrapW !== null ? { width: wrapW } : {}) }}
+            >
+              {scene.given && scene.given.length > 0 && (
+                <div className="flex justify-end mb-[0.5em]">
+                  <span className="rounded-[0.4em] border-2 border-strong bg-strong-soft px-[0.4em] py-[0.05em] font-bold text-strong" style={{ fontSize: `max(${noteMin}px, 0.55em)` }}>
+                    {scene.given.map((g, i) => (
+                      <span key={g.letter}>{i > 0 ? ', ' : ''}<i className="font-serif">{g.letter}</i> = {g.value}</span>
+                    ))}
+                  </span>
+                </div>
+              )}
+              <div className="grid items-center" style={{ gridTemplateColumns: 'max-content minmax(0, max-content)', columnGap: '0.3em', rowGap: `max(1.45em, ${noteMin * 1.1 + 12}px)` }}>
+                {scene.lines.map((line, l) => {
+                  const reached = l <= state.current;
+                  const fade = l === state.current ? 1 : l === state.current - 1 ? 0.85 : 0.5;
+                  const cell: CSSProperties = { visibility: reached ? 'visible' : 'hidden', opacity: reached ? fade : 0, transition: 'opacity 600ms' };
+                  const check = kinds[l] === 'check';
+                  return (
+                    <div key={l} className="contents">
+                      <div
+                        data-gate={l}
+                        className="flex justify-end items-center self-start py-[0.04em] min-w-[0.7em]"
+                        style={{ ...cell, color: state.ticks.has(l) ? 'var(--color-success)' : undefined, transition: 'opacity 600ms, color 400ms' }}
+                      >
+                        {/* As tall as one line of working, so the margin sits beside a wrapped line's first line. */}
+                        <span aria-hidden="true" className="invisible inline-block w-0 overflow-hidden">0</span>
+                        {marginOf(l)}
+                      </div>
+                      <div
+                        data-row={l}
+                        className="flex flex-wrap justify-start rounded-[0.3em] px-[0.3em] py-[0.04em]"
+                        style={{
+                          ...cell,
+                          background: check ? CHECK_TINT : l === state.current ? TINT : 'transparent',
+                          paddingLeft: `${0.3 + CONT_EM}em`,
+                          // Room for a working note over a number on the continuation line.
+                          rowGap: `${noteMin * 1.1 + 10}px`,
+                        }}
+                      >
+                        {lineView(line.tokens, l)}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              <div ref={overlayRef} className="pointer-events-none absolute inset-0" />
+              <svg ref={svgRef} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" />
+            </div>
+          </div>
+          {strip && (
+            <div className={`shrink-0 border-t border-line ${stageOn ? 'px-3 pt-2 pb-1' : 'px-1 pt-1'}`}>
+              <NumberStrip
+                scene={scene}
+                strip={strip}
+                cursor={cursor}
+                cursorKey={cursorKey}
+                animate={animate}
+                reducedMotion={reducedMotion}
+                miss={miss}
+                timing={{ delay: (EXPR_MOVE_MS * 0.3) / 1000, duration: (EXPR_NOTE_HOLD_MS + EXPR_MOVE_MS * 0.2) / 1000 }}
+                big={stageOn}
+              />
             </div>
           )}
-          <div className="grid items-center" style={{ gridTemplateColumns: 'max-content minmax(0, max-content)', columnGap: '0.3em', rowGap: `max(1.45em, ${NOTE_MIN_PX * 1.1 + 12}px)` }}>
-            {scene.lines.map((line, l) => {
-              const reached = l <= state.current;
-              const fade = l === state.current ? 1 : l === state.current - 1 ? 0.85 : 0.5;
-              const cell: CSSProperties = { visibility: reached ? 'visible' : 'hidden', opacity: reached ? fade : 0, transition: 'opacity 600ms' };
-              const check = kinds[l] === 'check';
-              return (
-                <div key={l} className="contents">
-                  <div
-                    data-gate={l}
-                    className="flex justify-end items-center self-start py-[0.04em] min-w-[0.7em]"
-                    style={{ ...cell, color: state.ticks.has(l) ? 'var(--color-success)' : undefined, transition: 'opacity 600ms, color 400ms' }}
-                  >
-                    {/* As tall as one line of working, so the margin sits beside a wrapped line's first line. */}
-                    <span aria-hidden="true" className="invisible inline-block w-0 overflow-hidden">0</span>
-                    {marginOf(l)}
-                  </div>
-                  <div
-                    data-row={l}
-                    className="flex flex-wrap justify-start rounded-[0.3em] px-[0.3em] py-[0.04em]"
-                    style={{
-                      ...cell,
-                      background: check ? CHECK_TINT : l === state.current ? TINT : 'transparent',
-                      paddingLeft: `${0.3 + CONT_EM}em`,
-                      // Room for a working note over a number on the continuation line.
-                      rowGap: `${NOTE_MIN_PX * 1.1 + 10}px`,
-                    }}
-                  >
-                    {lineView(line.tokens, l)}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <div ref={overlayRef} className="pointer-events-none absolute inset-0" />
-          <svg ref={svgRef} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" />
         </div>
       </div>
-      {strip && (
-        <div className="shrink-0 border-t border-line px-1 pt-1">
-          <NumberStrip
-            scene={scene}
-            strip={strip}
-            cursor={cursor}
-            cursorKey={cursorKey}
-            animate={animate}
-            reducedMotion={reducedMotion}
-            miss={miss}
-            timing={{ delay: (EXPR_MOVE_MS * 0.3) / 1000, duration: (EXPR_NOTE_HOLD_MS + EXPR_MOVE_MS * 0.2) / 1000 }}
-          />
-        </div>
-      )}
     </div>
   );
 }
