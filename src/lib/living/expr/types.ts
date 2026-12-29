@@ -34,7 +34,9 @@ export type ExprToken =
   | { kind: 'var'; id: string; coef: string; letter: string }
   | { kind: 'op'; id: string; op: ExprOp }
   | { kind: 'open'; id: string; glyph: OpenGlyph }
-  | { kind: 'close'; id: string; glyph: CloseGlyph };
+  | { kind: 'close'; id: string; glyph: CloseGlyph }
+  /** "Squared", written ² after a number, a bare letter or a closing bracket: "5²", "x²", "(3 + 2)²". */
+  | { kind: 'sq'; id: string };
 
 /** What a choice that doesn't work would do on the board. */
 export interface ExprTrap {
@@ -106,10 +108,43 @@ export interface ExprLine {
   frames: ExprFrame[];
 }
 
+/**
+ * What the keyed answer says the scene's start line is (checked by ./checks.ts, rule 14):
+ *   option     the keyed option is this expression ("9 − 3 × 3", "(a + c) × b"); the
+ *              lesson says which option that makes (least, greatest, equals 100);
+ *   statement  the keyed option is "expression = number" and the scene shows it true;
+ *   signs      the keyed signs ("+ × −") go into the boxes of `template`, in order
+ *              ("10 □ 6 □ 4 □ 6 = 28"); a sign "=" takes the place of the template's "=";
+ *   brackets   one pair of round brackets goes round `inner` (the keyed "(25 − 13)")
+ *              in `plain` ("3 × 25 − 13 + 4");
+ *   values     the keyed values (the scene's `given`) go into `equation` ("2x − 2y = 2")
+ *              and make it true;
+ *   side       the keyed option is an equation with letters ("5Z + 6 = 7Z − 8"); the start
+ *              line is its left side, and the lesson's own ending does the right side.
+ * `target`, when there is one, is the number the start line must come to.
+ */
+export type ExprClaim =
+  | { kind: 'option'; text: string }
+  | { kind: 'statement'; text: string }
+  | { kind: 'signs'; template: string; signs: string[]; target?: string }
+  | { kind: 'brackets'; plain: string; inner: string; target?: string }
+  | { kind: 'values'; equation: string }
+  | { kind: 'side'; text: string };
+
 export interface ExprScene {
   board: 'expr';
   id: string;
   title: string;
+  /** The keyed answer names the start line (rule 14). */
+  claim?: ExprClaim;
+  /**
+   * The lesson wrote a run of single steps ("8 × 2 = 16", "16 + 9 = 25") that the scene
+   * writes as one line and works out: these are the lesson's lines, in order, and each
+   * solving line does exactly one of them (rule 15).
+   */
+  run?: string[];
+  /** Letters whose values come from the others: { letter: 'c', expr: 'b − a' } (rule 16). */
+  derived?: { letter: string; expr: string }[];
   /** What the expression comes to, exactly, as written on the answer line: "7.42", "13". */
   value: string;
   /** May results be negative? Only when the question itself has negative numbers. */

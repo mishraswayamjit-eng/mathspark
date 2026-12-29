@@ -36,14 +36,27 @@
  *      takes the start exactly to 0; a "which way?" turn has the two ways, the one that
  *      works is the hop's, and the other lands where hopping the other way would.
  *      Hops, markers, split lines and "which way?" turns appear only in integer scenes.
+ *  14. a claim (what the keyed answer says the start line is) holds: an option is the start
+ *      line as written; a statement's left side is the start line and its number the value;
+ *      signs filled into the template's boxes, in order, give the start line (and the number
+ *      after "=", when there is one, is the value); a bracket pair put round `inner` in
+ *      `plain` gives the start line; values for the letters, put into the equation's left
+ *      side, come to its right side; an equation's left side (with values put in for its
+ *      letters) is the start line. The ring says the value.
+ *  15. a run: each of the lesson's lines is true and starts from the one before; the ladder
+ *      does exactly those steps, one per solving line, in order, with the same numbers.
+ *  16. derived letters: each one's value is its expression worked out from the others.
+ *  17. squares ("5²", "(3 + 2)²"): a square job replaces "n²" by n × n exactly, in an innermost
+ *      group, the leftmost square there, before any sign in that group; no sign takes a number
+ *      away from its "²"; a last step that is a square is checked by dividing by its number.
  */
 
 import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import { earlierSource } from '../flow';
 import { exprBoardAt, exprCursors } from './state';
-import { MAX_TICKS, WAYS, type ExprHop, type ExprLine, type ExprScene, type ExprToken } from './types';
-import { UNDO, apply, coefValue, evaluate, evaluateText, isMulDiv, lineText, numText, numValue } from './tokens';
+import { MAX_TICKS, WAYS, type ExprHop, type ExprLine, type ExprOp, type ExprScene, type ExprToken } from './types';
+import { UNDO, apply, coefValue, evaluate, evaluateText, isMulDiv, lineText, numText, numValue, readExpression, sayValue } from './tokens';
 import { MAX_JOBS, MAX_LINE_CHARS } from './build';
 
 const FORBIDDEN = /\b(wrong|incorrect|failed|error)\b/i;
@@ -132,7 +145,7 @@ function check(scene: ExprScene, bad: (msg: string) => void): void {
       else checkJob(scene, scene.lines[l - 1], line, bad, where);
     }
   });
-  if (terms && scene.lines[0].tokens.some((t) => t.kind === 'open' || (t.kind === 'op' && isMulDiv(t.op)))) bad('like terms with brackets, times or divide');
+  if (terms && scene.lines[0].tokens.some((t) => t.kind === 'open' || t.kind === 'sq' || (t.kind === 'op' && isMulDiv(t.op)))) bad('like terms with brackets, times, divide or squares');
 
   // 7. The answer line.
   const ans = scene.lines[answer];
@@ -160,6 +173,11 @@ function check(scene: ExprScene, bad: (msg: string) => void): void {
   for (const { note } of Array.from(end.notes.values())) if (note.place === 'slot') bad(`working note ${note.id} is never used`);
   const asks = scene.lines.flatMap((l) => l.frames).filter((f) => f.ask).length;
   if (asks > 2) bad('more than two turns');
+
+  // 14-16. Claims, runs and derived letters.
+  if (scene.claim) checkClaim(scene, answer, bad);
+  if (scene.run) checkRun(scene, firstSolve, answer, bad);
+  if (scene.derived) checkDerived(scene, given, bad);
 
   // 13. The number-line strip.
   if (ints) checkStrip(scene, firstSolve, checkAt, bad);
@@ -290,6 +308,17 @@ function checkUndo(scene: ExprScene, answer: number, checkAt: number, value: Q, 
   const above = scene.lines[answer - 1];
   const c1 = scene.lines[checkAt];
   const c2 = scene.lines[checkAt + 1];
+  // The last step was a square ("5²" → 25): undone by dividing by the number squared.
+  if (above.tokens.length === 2 && above.tokens[0].kind === 'num' && above.tokens[1].kind === 'sq') {
+    const base = numValue(above.tokens[0].text);
+    const [ct, co, cb] = c1.tokens;
+    if (c1.tokens.length !== 3 || ct.kind !== 'num' || co.kind !== 'op' || cb.kind !== 'num') { bad('the check line is not "answer, sign, number"'); return; }
+    if (!R.eq(numValue(ct.text), value)) bad('the check does not start from the answer');
+    if (co.op !== '÷' || !R.eq(numValue(cb.text), base)) bad('the check does not undo the square by dividing by its number');
+    if (c2.tokens.length !== 1 || c2.tokens[0].kind !== 'num' || !R.eq(numValue(c2.tokens[0].text), base)) bad('the check does not land on the number squared');
+    else if (!R.eq(apply(value, '÷', base), base)) bad('the check working is not worth where it lands');
+    return;
+  }
   const opT = above.tokens.find((t) => t.kind === 'op');
   if (above.tokens.filter((t) => t.kind === 'op').length !== 1 || !opT || opT.kind !== 'op') {
     bad('the line before the answer is not one job');
@@ -404,6 +433,11 @@ function checkJob(scene: ExprScene, above: ExprLine, line: ExprLine, bad: (msg: 
   const gone = A.map((t, i) => ({ t, i })).filter(({ t }) => !bIds.has(t.id));
   if (made.length !== 1 || made[0].kind !== 'num') { bad(`${where}: not exactly one new number`); return; }
   const r = made[0];
+  // 17. A square: "n²" replaced by n × n, the leftmost square of an innermost group.
+  if (gone.length === 2 && gone[0].t.kind === 'num' && gone[1].t.kind === 'sq' && gone[1].i === gone[0].i + 1) {
+    checkSquareJob(A, B, gone[0].i, r, bad, where);
+    return;
+  }
   // The job: three tokens in a row on the line above, number sign number, that are gone.
   const k = gone.findIndex(({ t, i }) => t.kind === 'num' && A[i + 1]?.kind === 'op' && A[i + 2]?.kind === 'num' && !bIds.has(A[i + 1].id) && !bIds.has(A[i + 2].id));
   if (k < 0) { bad(`${where}: no "number sign number" was done`); return; }
@@ -445,6 +479,8 @@ function checkJob(scene: ExprScene, above: ExprLine, line: ExprLine, bad: (msg: 
   if (open < 0 && A.some((t) => t.kind === 'open')) bad(`${where}: a job outside the brackets while brackets remain`);
   for (let i = open + 1; i < close; i++) if (A[i].kind === 'open' || A[i].kind === 'close') bad(`${where}: the job's group is not innermost`);
   const ops = A.slice(open + 1, close).filter((t): t is Extract<ExprToken, { kind: 'op' }> => t.kind === 'op');
+  if (A.slice(open + 1, close).some((t) => t.kind === 'sq')) bad(`${where}: a sign done while a square waits`);
+  if (A[at + 3]?.kind === 'sq' && !fills) bad(`${where}: a number taken away from its square`);
   const rank = isMulDiv(o.op);
   if (!rank && ops.some((t) => isMulDiv(t.op))) bad(`${where}: plus or minus done while times or divide wait`);
   const firstOfRank = ops.find((t) => isMulDiv(t.op) === rank);
@@ -561,4 +597,167 @@ function checkAsk(scene: ExprScene, l: number, ask: NonNullable<ExprLine['frames
     if (R.eq(worth, value)) bad(`${where}: trap ${c} comes to the same value, so it is not a trap`);
     if (!R.eq(worth, parseValue(trap.value))) bad(`${where}: trap ${c} is not worth what it says`);
   });
+}
+
+/** The line as the board writes it ("3 × 25 − 13 + 4"), or null when it is not one the board reads. */
+function tidyText(src: string): string | null {
+  try {
+    let n = 0;
+    return lineText(readExpression(src, () => 'c' + ++n));
+  } catch {
+    return null;
+  }
+}
+
+/** "expression = number": the two sides, or null. */
+function sides(text: string): { left: string; right: Q } | null {
+  const i = text.lastIndexOf('=');
+  if (i < 0 || text.indexOf('=') !== i) return null;
+  try {
+    return { left: text.slice(0, i).trim(), right: numValue(text.slice(i + 1).trim().replace(/^-/, '−')) };
+  } catch {
+    return null;
+  }
+}
+
+/** The boxes a template leaves for signs: "□", "[box]" or a run of underscores. */
+const BOX = /□|\[box\]|_{2,}/g;
+
+/** 14: the start line is what the keyed answer says it is. */
+function checkClaim(scene: ExprScene, answer: number, bad: (msg: string) => void): void {
+  const claim = scene.claim;
+  if (!claim) return;
+  const start = scene.lines[0].text;
+  const value = parseValue(scene.value);
+  const ring = scene.lines[answer].frames.find((f) => f.ring);
+  if (!ring || !ring.say.includes(sayValue(value))) bad('claim: the ring does not say the value');
+  if (scene.numberLine) bad('claim: on an integer scene');
+  switch (claim.kind) {
+    case 'option': {
+      if (tidyText(claim.text) !== start) bad('claim: the start line is not the keyed option');
+      break;
+    }
+    case 'statement': {
+      const s = sides(claim.text);
+      if (!s) { bad('claim: the statement is not "expression = number"'); break; }
+      if (tidyText(s.left) !== start) bad('claim: the start line is not the statement\'s left side');
+      if (!R.eq(s.right, value)) bad('claim: the statement\'s number is not the value');
+      break;
+    }
+    case 'signs': {
+      const boxes = claim.template.match(BOX) ?? [];
+      if (boxes.length < 2 || boxes.length !== claim.signs.length) { bad('claim: the signs do not fill the boxes'); break; }
+      if (claim.signs.some((g) => !['+', '−', '×', '÷', '='].includes(g))) bad('claim: a sign the board does not know');
+      let k = 0;
+      const filled = claim.template.replace(BOX, () => claim.signs[k++]);
+      const eq = filled.split('=');
+      if (eq.length > 2) { bad('claim: more than one "=" once the signs are in'); break; }
+      if (tidyText(eq[0]) !== start) bad('claim: the signs in the boxes do not give the start line');
+      if (eq.length === 2) {
+        let target: Q | null = null;
+        try { target = numValue(eq[1].trim()); } catch { target = null; }
+        if (!target || !R.eq(target, value)) bad('claim: the template\'s number is not the value');
+      }
+      break;
+    }
+    case 'brackets': {
+      const plain = tidyText(claim.plain);
+      const inner = tidyText(claim.inner);
+      if (!plain || !inner) { bad('claim: the template or the brackets do not read'); break; }
+      if (!/[+−×÷]/.test(inner)) bad('claim: brackets round a single number');
+      const toks = scene.lines[0].tokens;
+      const pairs: Array<[number, number]> = [];
+      const stack: number[] = [];
+      toks.forEach((t, i) => {
+        if (t.kind === 'open') stack.push(i);
+        if (t.kind === 'close') { const o = stack.pop(); if (o !== undefined && toks[o].kind === 'open' && (toks[o] as { glyph: string }).glyph === '(') pairs.push([o, i]); }
+      });
+      const fits = pairs.filter(([o, c]) => lineText(toks.filter((_, i) => i !== o && i !== c)) === plain && lineText(toks.slice(o + 1, c)) === inner);
+      if (fits.length !== 1) bad('claim: the start line is not the template with one pair of brackets round the keyed part');
+      if (claim.target !== undefined && !R.eq(parseValue(claim.target), value)) bad('claim: the brackets do not make the target');
+      break;
+    }
+    case 'side': {
+      const parts = claim.text.split('=');
+      if (parts.length !== 2 || !tidyText(parts[1])) { bad('claim: the equation does not read'); break; }
+      if (tidyText(parts[0]) !== start) bad('claim: the start line is not the equation\'s left side');
+      if (!scene.given || scene.given.length === 0) bad('claim: an equation side with no values for its letters');
+      break;
+    }
+    case 'values': {
+      const s = sides(claim.equation);
+      if (!s) { bad('claim: the equation is not "expression = number"'); break; }
+      if (tidyText(s.left) !== start) bad('claim: the start line is not the equation\'s left side');
+      if (!R.eq(s.right, value)) bad('claim: the values do not make the equation true');
+      const letters = new Set(scene.lines[0].tokens.flatMap((t) => (t.kind === 'var' ? [t.letter] : [])));
+      const given = new Set((scene.given ?? []).map((g) => g.letter));
+      if (letters.size === 0 || letters.size !== given.size || Array.from(letters).some((l) => !given.has(l))) bad('claim: the values are not one for each letter');
+      break;
+    }
+  }
+}
+
+const RUN_LINE = /^(\d+(?:\.\d+)?) ([+−×÷]) (\d+(?:\.\d+)?) = (\d+(?:\.\d+)?)$/;
+
+/** 15: the ladder does the lesson's run of single steps, one per solving line, in order. */
+function checkRun(scene: ExprScene, firstSolve: number, answer: number, bad: (msg: string) => void): void {
+  const run = scene.run ?? [];
+  if (run.length < 2) bad('run: fewer than two steps');
+  if (scene.given || scene.numberLine || scene.check !== 'undo') bad('run: not a plain ladder');
+  const solving = scene.lines.slice(firstSolve, answer + 1);
+  if (solving.length !== run.length) { bad('run: the ladder does not have one line per step'); return; }
+  let before: Q | null = null;
+  run.forEach((text, i) => {
+    const m = RUN_LINE.exec(text);
+    if (!m) { bad(`run: step ${i} (${text}) is not "number sign number = number"`); before = null; return; }
+    const a = numValue(m[1]);
+    const b = numValue(m[3]);
+    const c = numValue(m[4]);
+    if (!R.eq(apply(a, m[2] as ExprOp, b), c)) bad(`run: step ${i} (${text}) is not true`);
+    if (i > 0 && before && !R.eq(a, before) && !R.eq(b, before)) bad(`run: step ${i} (${text}) does not start from the step before`);
+    before = c;
+    const line = solving[i];
+    const note = line.frames.flatMap((f) => f.notes ?? []).find((n) => n.place === 'slot');
+    if (!note || note.text !== `${m[1]} ${m[2]} ${m[3]}`) bad(`run: line ${firstSolve + i} does not do step ${i} (${text})`);
+    const made = note ? line.tokens.find((t) => t.id === note.at) : undefined;
+    if (!made || made.kind !== 'num' || !R.eq(numValue(made.text), c)) bad(`run: line ${firstSolve + i} does not make ${m[4]}`);
+  });
+}
+
+/** 16: each derived letter's value is its expression worked out from the others. */
+function checkDerived(scene: ExprScene, given: Map<string, Q>, bad: (msg: string) => void): void {
+  for (const d of scene.derived ?? []) {
+    const v = given.get(d.letter);
+    if (!v) { bad(`derived: ${d.letter} has no value`); continue; }
+    if (new RegExp(`(^|[^a-zA-Z])${d.letter}([^a-zA-Z]|$)`).test(d.expr)) bad(`derived: ${d.letter} comes from itself`);
+    try {
+      if (!R.eq(evaluateText(d.expr, given), v)) bad(`derived: ${d.letter} = ${d.expr} is not ${R.toNumber(v)}`);
+    } catch {
+      bad(`derived: ${d.expr} cannot be worked out`);
+    }
+  }
+}
+
+/** 17: a square job: "n²" becomes n × n, inside an innermost group, leftmost, before any sign there. */
+function checkSquareJob(A: ExprToken[], B: ExprToken[], at: number, r: ExprToken, bad: (msg: string) => void, where: string): void {
+  const n = A[at];
+  if (n.kind !== 'num' || r.kind !== 'num') return;
+  const v = numValue(n.text);
+  if (R.sign(v) < 0) bad(`${where}: a negative number squared`);
+  if (!R.eq(numValue(r.text), R.mul(v, v))) bad(`${where}: ${n.text}² is not ${r.text}`);
+  const expect = [...A.slice(0, at).map((t) => t.id), r.id, ...A.slice(at + 2).map((t) => t.id)];
+  if (expect.join(' ') !== B.map((t) => t.id).join(' ')) bad(`${where}: other parts moved or changed`);
+  let open = -1;
+  let close = A.length;
+  for (let i = at - 1; i >= 0; i--) {
+    if (A[i].kind === 'close') { bad(`${where}: the square's group is not innermost`); return; }
+    if (A[i].kind === 'open') { open = i; break; }
+  }
+  for (let i = at + 2; i < A.length; i++) {
+    if (A[i].kind === 'open') { bad(`${where}: there is a bracket inside the square's group`); return; }
+    if (A[i].kind === 'close') { close = i; break; }
+  }
+  if (open < 0 && A.some((t) => t.kind === 'open')) bad(`${where}: a square outside the brackets while brackets remain`);
+  const firstSq = A.findIndex((t, i) => i > open && i < close && t.kind === 'num' && A[i + 1]?.kind === 'sq');
+  if (firstSq !== at) bad(`${where}: not the leftmost square`);
 }

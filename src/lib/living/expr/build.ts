@@ -53,6 +53,14 @@ export interface ExprSceneInput {
    * over), so the ring says where we have got to, never "the answer".
    */
   reach?: boolean;
+  /** What the ring says, when the scene's value is not simply "the answer" (an option, a statement). */
+  ringSay?: (value: string) => string;
+  /** Carried onto the scene for its truth rules: what the keyed answer says the start line is. */
+  claim?: ExprScene['claim'];
+  /** Carried onto the scene: the lesson's run of single steps that the start line writes as one. */
+  run?: string[];
+  /** Carried onto the scene: letters whose values come from the others. */
+  derived?: ExprScene['derived'];
 }
 
 export function buildExpressionScene(input: ExprSceneInput): ExprScene | null {
@@ -113,8 +121,10 @@ function innermost(tokens: ExprToken[]): Array<{ open: number; close: number }> 
 }
 
 interface Job {
-  /** Index of the left operand. */
+  /** Index of the left operand (for a square, of the number squared). */
   k: number;
+  /** A square: the number at k with "²" after it. */
+  pow?: boolean;
   /** The group it sits in (open −1: the whole line). */
   group: { open: number; close: number };
   /** Ops in that group, by index. */
@@ -126,6 +136,10 @@ function nextJob(tokens: ExprToken[]): Job {
   const group = innermost(tokens)[0];
   const ops: number[] = [];
   for (let i = group.open + 1; i < group.close; i++) if (tokens[i].kind === 'op') ops.push(i);
+  // Squares come before × and ÷: the leftmost number with "²" after it.
+  for (let i = group.open + 1; i < group.close; i++) {
+    if (tokens[i].kind === 'num' && tokens[i + 1]?.kind === 'sq') return { k: i, group, ops, pow: true };
+  }
   if (ops.length === 0) refuse('brackets around a single number');
   const md = ops.filter((i) => { const t = tokens[i]; return t.kind === 'op' && isMulDiv(t.op); });
   const at = md.length > 0 ? md[0] : ops[0];
@@ -154,6 +168,11 @@ function inkOf(bracketed: boolean, op: ExprOp): Ink {
 
 function opsIn(tokens: ExprToken[]): number {
   return tokens.filter((t) => t.kind === 'op').length;
+}
+
+/** Jobs a line holds: its signs and its squares. */
+function jobsIn(tokens: ExprToken[]): number {
+  return opsIn(tokens) + tokens.filter((t) => t.kind === 'sq').length;
 }
 
 // ── Integer scenes: hops on the number-line strip ────────────────────────────
@@ -300,8 +319,9 @@ function build(input: ExprSceneInput): ExprScene {
 
   // In an integer scene negative numbers are the point; elsewhere only when the question has them.
   const negatives = ints || tokens.some((t) => t.kind === 'num' && t.text.includes('−'));
-  if (opsIn(tokens) < (ints ? 1 : 2)) refuse('a single operation');
-  if (opsIn(tokens) > MAX_JOBS) refuse('more than eight jobs');
+  if (jobsIn(tokens) < (ints ? 1 : 2)) refuse('a single operation');
+  if (jobsIn(tokens) > MAX_JOBS) refuse('more than eight jobs');
+  if (ints && tokens.some((t) => t.kind === 'sq')) refuse('an integer scene with a square');
   const startValue = evaluate(tokens);
 
   // Integer scenes: one move that crosses 0 is split so its first part makes zero.
@@ -335,13 +355,47 @@ function build(input: ExprSceneInput): ExprScene {
   const said = { bracket: false, mulDiv: false, mdLeft: false, addSub: false };
   const hadBrackets = tokens.some((t) => t.kind === 'open');
   const nested = innermost(tokens)[0].open >= 0 && tokens.filter((t) => t.kind === 'open').length > innermost(tokens).length;
-  let last: { a: ExprToken; op: ExprToken; b: ExprToken; r: ExprToken; above: number } | null = null;
+  let last: { a: ExprToken; op: ExprToken; b: ExprToken; r: ExprToken; above: number; pow?: boolean } | null = null;
   let firstJob: Job | null = null;
+  let saidSquares = false;
 
   while (tokens.length > 1) {
     const job = nextJob(tokens);
     if (!firstJob) firstJob = job;
     const { k, group } = job;
+    if (job.pow) {
+      // A square: "5²" becomes "25", as a note "5 × 5" dropping into its place.
+      const a = tokens[k];
+      const sq = tokens[k + 1];
+      const va = valueOf(a);
+      if (R.sign(va) < 0) refuse('a negative number squared');
+      const r = R.mul(va, va);
+      const text = numText(r, k === 0);
+      if (text === null) refuse('a result that is not a short decimal');
+      const rt: ExprToken = { kind: 'num', id: newId(), text };
+      const next = [...tokens.slice(0, k), rt, ...tokens.slice(k + 2)];
+      const bracketed = group.open >= 0;
+      const done = lines.filter((l) => (l.kind ?? 'solve') === 'solve').length;
+      let lead = '';
+      if (bracketed && !said.bracket) {
+        lead += nested ? 'Brackets inside brackets: we start with the innermost one. ' : 'Brackets come first. ';
+        said.bracket = true;
+      }
+      if (!saidSquares) {
+        lead += bracketed ? 'Inside the bracket, squares go first. ' : hadBrackets ? 'The brackets are done. Squares come next, before times and divide. ' : 'Squares come first, before times and divide. ';
+        saidSquares = true;
+      } else if (done > 0) lead += 'Next, ';
+      const base = sayValue(va);
+      const above = lines.length - 1;
+      const note: Note = { id: newNote(), text: `${(a as { text: string }).text} × ${(a as { text: string }).text}`, place: 'slot', at: rt.id, kind: 'value', from: [a.id, sq.id], ink: 'a' };
+      write(next, [
+        { say: cap(`${lead}${base} squared means ${base} times ${base}.`), lift: [a.id, sq.id], liftInk: 'a', show: next.filter((t) => t.id !== rt.id).map((t) => t.id) },
+        { say: cap(`${base} times ${base} is ${sayValue(r)}.`), notes: [note], show: [rt.id], from: { [rt.id]: ['note:' + note.id] }, focus: [rt.id], focusInk: 'a' },
+      ]);
+      last = { a, op: sq, b: a, r: rt, above, pow: true };
+      tokens = next;
+      continue;
+    }
     const a = tokens[k];
     const o = tokens[k + 1];
     const b = tokens[k + 2];
@@ -441,14 +495,52 @@ function build(input: ExprSceneInput): ExprScene {
   const value = valueOf(tokens[0]);
   if (!R.eq(value, startValue)) refuse('the ladder does not keep the value');
   const answerLine = lines.length - 1;
-  lines[answerLine].frames.push({ say: input.reach ? `So we are at ${sayValue(value)}.` : `So the answer is ${sayValue(value)}!`, ring: true });
+  const ringSay = input.ringSay ? input.ringSay(sayValue(value)) : input.reach ? `So we are at ${sayValue(value)}.` : `So the answer is ${sayValue(value)}!`;
+  lines[answerLine].frames.push({ say: ringSay, ring: true });
 
   // 3. The child's turn: which job first? ─────────────────────────────────────
-  const ask = orderTurn(startTokens, firstJob, value, seed);
+  const ask = firstJob.pow ? undefined : orderTurn(startTokens, firstJob, value, seed);
   const firstSolve = lines.findIndex((l) => (l.kind ?? 'solve') === 'solve');
   if (ask && firstSolve > 0) lines[firstSolve].frames[0].ask = ask;
 
   // 4. The check: undo the last step and land on the line before ─────────────
+  if (last.pow) {
+    // A square undone: n² is n × n, so dividing by n lands back on n.
+    const base = valueOf(last.a);
+    if (R.isZero(base)) refuse('a last step that cannot be undone');
+    const baseText = numText(base, false);
+    if (baseText === null) refuse('a number that cannot be written');
+    const s1: ExprToken = { kind: 'num', id: newId(), text: (tokens[0] as { text: string }).text };
+    const s2: ExprToken = { kind: 'op', id: newId(), op: '÷' };
+    const s3: ExprToken = { kind: 'num', id: newId(), text: baseText };
+    write([s1, s2, s3], [{
+      say: `Let us check by undoing the last step. ${cap(sayValue(base))} squared is ${sayValue(base)} times ${sayValue(base)}, so we divide by ${sayValue(base)}: ${sayJob(value, '÷', base)}.`,
+      show: [s1.id, s2.id, s3.id],
+      from: { [s1.id]: [tokens[0].id], [s2.id]: [`L${last.above}:${last.op.id}`], [s3.id]: [`L${last.above}:${last.a.id}`] },
+    }], 'check');
+    const back = numText(base, true);
+    if (back === null) refuse('a number that cannot be written');
+    const s4: ExprToken = { kind: 'num', id: newId(), text: back };
+    const n4: Note = { id: newNote(), text: `${s1.text} ÷ ${baseText}`, place: 'slot', at: s4.id, kind: 'value', from: [s1.id, s2.id, s3.id], ink: 'a' };
+    write([s4], [{
+      say: `${cap(sayJob(value, '÷', base))} is ${sayValue(base)}. That is where we were, so ${sayValue(value)} is right!`,
+      notes: [n4], show: [s4.id], from: { [s4.id]: ['note:' + n4.id] }, focus: [s4.id], tick: true,
+    }], 'check');
+    if (lines.filter((l) => (l.kind ?? 'solve') === 'solve').length > MAX_JOBS) refuse('more than eight jobs');
+    return {
+      board: 'expr',
+      id: 'expr-' + input.id,
+      title: lines[0].text,
+      value: exact(value),
+      ...(negatives ? { negatives: true } : {}),
+      ...(given ? { given } : {}),
+      check: 'undo',
+      lines,
+      ...(input.claim ? { claim: input.claim } : {}),
+      ...(input.run ? { run: input.run } : {}),
+      ...(input.derived && input.derived.length > 0 ? { derived: input.derived } : {}),
+    };
+  }
   const lop = opOf(last.op);
   const undo = UNDO[lop];
   const vb = valueOf(last.b);
@@ -509,6 +601,9 @@ function build(input: ExprSceneInput): ExprScene {
     ...(given ? { given } : {}),
     check: 'undo',
     lines,
+    ...(input.claim ? { claim: input.claim } : {}),
+    ...(input.run ? { run: input.run } : {}),
+    ...(input.derived && input.derived.length > 0 ? { derived: input.derived } : {}),
   };
 }
 
@@ -661,7 +756,7 @@ function buildTerms(input: ExprSceneInput, start: ExprToken[], newId: () => stri
   const letters = new Set(start.filter((t) => t.kind === 'var').map((t) => (t.kind === 'var' ? t.letter : '')));
   if (letters.size !== 1) refuse('more than one letter');
   const letter = Array.from(letters)[0];
-  if (start.some((t) => t.kind === 'open' || (t.kind === 'op' && isMulDiv(t.op)))) refuse('like terms with brackets, times or divide');
+  if (start.some((t) => t.kind === 'open' || t.kind === 'sq' || (t.kind === 'op' && isMulDiv(t.op)))) refuse('like terms with brackets, times, divide or squares');
   if (start.some((t) => t.kind === 'num' && t.text.includes('−'))) refuse('a negative number among like terms');
   if (start[0].kind !== 'var') refuse('like terms that do not start with a letter term');
 
