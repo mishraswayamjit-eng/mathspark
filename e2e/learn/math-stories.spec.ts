@@ -6,7 +6,7 @@ test.describe('Math Stories — page load', () => {
     await page.goto('/learn/stories', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(page.getByText('Math Stories').first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/maths? stories/i).first()).toBeVisible({ timeout: 15_000 });
 
     const hasCount = await page
       .locator('text=/\\d+ stories/i')

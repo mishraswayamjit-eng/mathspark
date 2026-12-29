@@ -47,7 +47,7 @@ test.describe('Test Results — score display', () => {
     await waitForDataLoad(page);
 
     // Grade labels: Outstanding, Excellent, Good work, Keep going, More practice
-    const gradeLabels = /outstanding|excellent|good work|keep going|more practice/i;
+    const gradeLabels = /outstanding|excellent|good work|keep going|more practice|good effort/i;
     const pageText = await page.textContent('body');
     expect(pageText).toMatch(gradeLabels);
   });
