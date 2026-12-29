@@ -6,20 +6,33 @@ import Card from '@/components/ui/Card';
 import { logError } from '@/lib/logger';
 import { TARGET_SCORE_MAX } from '@/lib/parentLink/examGoal';
 import Field, { inputClass } from '../../auth/_parts/Field';
+import IconDisc from '../_parts/IconDisc';
 
 // The parent sets their child's exam date and target score. Shown on the
 // parent's page for one child; saves to POST /api/parent/children/[id]/goal.
 
 type Note = { kind: 'saved' | 'problem'; text: string } | null;
 
-export default function ExamGoalForm({ studentId, childName }: { studentId: string; childName: string }) {
-  const [ready, setReady] = useState(false);
-  const [examDate, setExamDate] = useState('');
-  const [target, setTarget] = useState('');
+export interface ExamGoalFormProps {
+  studentId: string;
+  childName: string;
+  /**
+   * Developer stories only (no database): start from this goal instead of
+   * loading it. Saving still goes to the API as usual.
+   */
+  preview?: { examDate: string; targetScore: number | null };
+}
+
+export default function ExamGoalForm({ studentId, childName, preview }: ExamGoalFormProps) {
+  const [ready, setReady] = useState(preview !== undefined);
+  const [examDate, setExamDate] = useState(preview?.examDate ?? '');
+  const [target, setTarget] = useState(preview?.targetScore ? String(preview.targetScore) : '');
   const [saving, setSaving] = useState(false);
   const [note, setNote] = useState<Note>(null);
 
+  const previewing = preview !== undefined;
   useEffect(() => {
+    if (previewing) return;
     let live = true;
     fetch(`/api/parent/children/${encodeURIComponent(studentId)}/goal`)
       .then(async (res) => {
@@ -31,7 +44,7 @@ export default function ExamGoalForm({ studentId, childName }: { studentId: stri
       })
       .catch((err) => logError('[parent/goal] load', err));
     return () => { live = false; };
-  }, [studentId]);
+  }, [studentId, previewing]);
 
   // Nothing is shown until the goal has loaded for a parent who may change it.
   if (!ready) return null;
@@ -65,11 +78,16 @@ export default function ExamGoalForm({ studentId, childName }: { studentId: stri
   }
 
   return (
-    <Card as="section" className="mt-3" aria-label="Exam goal">
-      <h2 className="text-title text-ink mb-1">Exam goal</h2>
-      <p className="text-label text-ink-muted mb-4">
-        Set the exam date and a target score, and {childName}&apos;s plan will work towards them.
-      </p>
+    <Card as="section" pad="lg" aria-label="Exam goal">
+      <div className="flex items-start gap-3 mb-4">
+        <IconDisc name="target" tone="sparky" size="sm" />
+        <div className="min-w-0">
+          <h2 className="font-display text-title text-ink">Exam goal</h2>
+          <p className="text-label text-ink-muted">
+            Set the exam date and a target score, and {childName}&apos;s plan will work towards them.
+          </p>
+        </div>
+      </div>
       <form onSubmit={save} className="space-y-4">
         <div>
           <label htmlFor="goal-exam-date" className="block text-label font-extrabold text-ink mb-1.5">Exam date</label>

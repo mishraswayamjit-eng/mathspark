@@ -5,6 +5,7 @@ import { useReadAloud } from '@/hooks/useReadAloud';
 import { serverVoiceMayBeAvailable } from '@/lib/speech/serverVoice';
 import { VOICE_PROFILES, VOICE_SAMPLE_TEXT, VOICE_SPEEDS } from '@/lib/speech/voices';
 import { useVoicePrefs } from './useVoicePrefs';
+import Icon from '@/components/ui/Icon';
 
 /**
  * The list of voices Sparky can speak in, and how fast.
@@ -41,7 +42,7 @@ function SwitchRow({ label, note, on, onChange }: {
       role="switch"
       aria-checked={on}
       onClick={() => onChange(!on)}
-      className="w-full min-h-[56px] flex items-center justify-between gap-3 rounded-control border-2 border-line bg-white px-3 py-2 text-left transition-colors hover:border-ink"
+      className="w-full min-h-[56px] flex items-center justify-between gap-3 rounded-control border-2 border-line bg-card px-3 py-2 text-left transition-colors hover:border-ink"
     >
       <span className="min-w-0">
         <span className="block text-body font-extrabold text-ink">{label}</span>
@@ -49,10 +50,10 @@ function SwitchRow({ label, note, on, onChange }: {
       </span>
       <span
         aria-hidden="true"
-        className={`relative flex-shrink-0 w-12 h-7 rounded-full border-2 border-ink transition-colors ${on ? 'bg-action' : 'bg-soft'}`}
+        className={`relative flex-shrink-0 w-12 h-7 rounded-full border-2 border-ink motion-safe:transition-colors ${on ? 'bg-action' : 'bg-soft'}`}
       >
         <span
-          className={`absolute left-0 top-0.5 w-5 h-5 rounded-full bg-white border-2 border-ink transition-transform ${
+          className={`absolute left-0 top-0.5 w-5 h-5 rounded-full bg-card border-2 border-ink motion-safe:transition-transform ${
             on ? 'translate-x-[22px]' : 'translate-x-0.5'
           }`}
         />
@@ -132,16 +133,16 @@ export default function VoicePicker({ voiceOn, onVoiceOnChange, soundsOn, onSoun
                 aria-checked={selected}
                 onClick={() => chooseVoice(profile.id)}
                 className={`flex-1 min-w-0 min-h-[56px] flex items-center gap-3 rounded-control border-2 px-3 py-2 text-left transition-colors ${
-                  selected ? 'border-ink bg-soft' : 'border-line bg-white hover:border-ink'
+                  selected ? 'border-ink bg-action-soft' : 'border-line bg-card hover:border-ink'
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`w-6 h-6 flex-shrink-0 rounded-full border-2 flex items-center justify-center text-caption font-extrabold ${
-                    selected ? 'border-ink bg-action text-white' : 'border-line bg-white text-transparent'
+                  className={`w-7 h-7 flex-shrink-0 rounded-full border-2 flex items-center justify-center [--icon-fill:transparent] ${
+                    selected ? 'border-ink bg-action text-white' : 'border-line bg-card text-transparent'
                   }`}
                 >
-                  ✓
+                  <Icon name="check" size={18} />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-body font-extrabold text-ink">{profile.label}</span>
@@ -153,11 +154,11 @@ export default function VoicePicker({ voiceOn, onVoiceOnChange, soundsOn, onSoun
                 onClick={() => listen(profile.id)}
                 aria-label={playing ? `Stop the ${profile.label}` : `Listen to the ${profile.label}`}
                 aria-pressed={playing}
-                className={`flex-shrink-0 min-h-[56px] min-w-[84px] rounded-control border-2 px-3 text-label font-extrabold transition-colors ${
-                  playing ? 'border-ink bg-action text-white' : 'border-line bg-white text-ink hover:border-ink'
+                className={`flex-shrink-0 min-h-[56px] min-w-[84px] rounded-control border-2 px-3 text-label font-extrabold transition-colors inline-flex items-center justify-center gap-1.5 [--icon-fill:transparent] ${
+                  playing ? 'border-ink bg-action text-white' : 'border-line bg-card text-ink hover:border-ink'
                 }`}
               >
-                <span aria-hidden="true">{playing ? '⏹ ' : '▶ '}</span>
+                <Icon name={playing ? 'pause' : 'play'} size={20} />
                 {playing ? 'Stop' : 'Listen'}
               </button>
             </div>
@@ -178,7 +179,7 @@ export default function VoicePicker({ voiceOn, onVoiceOnChange, soundsOn, onSoun
                 aria-checked={selected}
                 onClick={() => pickSpeed(speed.id)}
                 className={`flex-1 min-h-[48px] rounded-control border-2 px-2 text-label font-extrabold transition-colors ${
-                  selected ? 'border-ink bg-action text-white' : 'border-line bg-white text-ink hover:border-ink'
+                  selected ? 'border-ink bg-action text-white' : 'border-line bg-card text-ink hover:border-ink'
                 }`}
               >
                 {speed.label}

@@ -44,7 +44,7 @@ export default function CurrencyDiagram({ items }: Props) {
             ) : (
               <>
                 <rect x={cx - 24} y={cy - 12} width={48} height={24} rx={3}
-                  fill="#4CAF50" stroke="#388E3C" strokeWidth={1.5} />
+                  fill="var(--t-deep, var(--color-success))" stroke="var(--color-ink)" strokeWidth={1.5} />
                 <text x={cx} y={cy + 4} textAnchor="middle" fontSize={9} fontWeight={700} fill="white">
                   {item.value}
                 </text>

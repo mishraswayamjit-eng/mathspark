@@ -3,8 +3,10 @@
 import { useEffect } from 'react';
 import { logError } from '@/lib/logger';
 import { useErrorRetry } from '@/components/shell/useErrorRetry';
+import Card from '@/components/ui/Card';
 import EmptyState from '@/components/ui/EmptyState';
 
+// Kind and plain, in the Notebook look: Sparky (kind), one line, one way forward.
 export default function PageError({
   error,
   reset,
@@ -15,14 +17,18 @@ export default function PageError({
   useEffect(() => logError('[progress] error boundary', error), [error]);
   const retry = useErrorRetry(reset);
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-paper p-8">
-      <EmptyState
-        bare
-        mood="thinking"
-        title="The progress page hit a bump"
-        line="Sparky tripped over a number. Let&apos;s try again!"
-        action={{ label: 'Try again', onClick: retry }}
-      />
+    <div className="min-h-[80vh] flex flex-col items-center justify-center px-4 py-12">
+      <div className="w-full max-w-[460px]">
+        <Card pop pad="lg">
+          <EmptyState
+            bare
+            mood="kind"
+            title="The progress page hit a bump"
+            line="Sparky tripped over a number. Let&apos;s try again!"
+            action={{ label: 'Try again', onClick: retry }}
+          />
+        </Card>
+      </div>
     </div>
   );
 }

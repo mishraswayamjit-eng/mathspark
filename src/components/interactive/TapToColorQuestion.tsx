@@ -11,11 +11,13 @@ interface Props {
 }
 
 // ── SVG colors ───────────────────────────────────────────────────────────────
-const SELECTED = 'rgba(79, 70, 229, 0.35)';   // action translucent
-const CORRECT  = 'rgba(18, 128, 92, 0.5)';
-const WRONG    = 'rgba(198, 47, 61, 0.4)';
-const UNSHADED = '#eef3fb';
-const STROKE   = '#5d6b8c';
+// Design tokens (src/app/tokens.css), so the shading follows the look.
+const SELECTED = 'rgb(var(--color-action-rgb) / 0.35)';   // action translucent
+const CORRECT  = 'rgb(var(--color-success-rgb) / 0.5)';
+const WRONG    = 'rgb(var(--color-retry-rgb) / 0.4)';
+const UNSHADED = 'var(--color-soft)';
+const STROKE   = 'var(--color-ink-muted)';
+const PICKED   = 'var(--color-action)';
 
 export default function TapToColorQuestion({ data, answered, onSubmit }: Props) {
   const [selected, setSelected] = useState<Set<number>>(new Set());
@@ -88,7 +90,7 @@ export default function TapToColorQuestion({ data, answered, onSubmit }: Props) 
                 height={cellH - 2}
                 rx={4}
                 fill={getFill(i)}
-                stroke={selected.has(i) && !result ? '#4f46e5' : STROKE}
+                stroke={selected.has(i) && !result ? PICKED : STROKE}
                 strokeWidth={selected.has(i) && !result ? 2 : 1.5}
                 className="cursor-pointer"
                 onClick={() => toggle(i)}
@@ -140,7 +142,7 @@ export default function TapToColorQuestion({ data, answered, onSubmit }: Props) 
             key={i}
             d={slicePath(i)}
             fill={getFill(i)}
-            stroke={selected.has(i) && !result ? '#4f46e5' : STROKE}
+            stroke={selected.has(i) && !result ? PICKED : STROKE}
             strokeWidth={selected.has(i) && !result ? 2 : 1}
             className="cursor-pointer"
             onClick={() => toggle(i)}

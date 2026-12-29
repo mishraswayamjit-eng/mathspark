@@ -1,15 +1,25 @@
 import PageHeader from '@/components/ui/PageHeader';
 import LoadingState from '@/components/ui/LoadingState';
+import Panes from '@/components/ui/Panes';
+import { WidePage } from '@/components/ui/PageColumn';
 
-// Same as the loading state inside progress/page.tsx, so the route loader and
-// the page's own loader are one placeholder. Keep the two in step.
+// A generic placeholder in the Notebook look while this screen is being rebuilt:
+// the real header (ink bar on a phone, the title on the paper from `tab`), then
+// cards, with a list beside them from `tab`. The pulse stops under reduced motion.
 export default function ProgressLoading() {
   return (
-    <div className="min-h-screen bg-paper pb-24">
+    <WidePage className="pb-24 tab:pb-12">
       <PageHeader title="My progress" avatar />
-      <div className="max-w-lg mx-auto px-4 pt-4">
-        <LoadingState rows={4} shape="card" label="Getting your progress ready" />
+      <div className="px-4 pt-4 tab:px-0 tab:pt-2 max-w-[1240px]">
+        <Panes
+          main={<LoadingState rows={2} shape="card" label="Getting your progress ready" />}
+          side={
+            <div className="hidden tab:block" aria-hidden="true">
+              <LoadingState rows={4} />
+            </div>
+          }
+        />
       </div>
-    </div>
+    </WidePage>
   );
 }

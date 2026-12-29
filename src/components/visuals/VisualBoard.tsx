@@ -13,6 +13,19 @@ import {
 } from './NumberToolVisuals';
 import { SymmetryVisual, CuboidVisual, CoordinateGridVisual, QuadrilateralVisual, ParallelLinesVisual } from './SpaceVisuals';
 import SketchPad from './SketchPad';
+import Icon, { type IconName } from '@/components/ui/Icon';
+
+/** The drawn icon for each picture in the library (the library's own emoji stay in its data). */
+const VISUAL_ICON: Readonly<Record<VisualSpec['type'], IconName>> = {
+  fraction: 'fractions', numberLine: 'measure', placeValue: 'place-value', array: 'multiply-divide',
+  barModel: 'algebra', balance: 'equations', rectangle: 'area', angle: 'angles', percentGrid: 'percentage',
+  container: 'measure', polygon: 'geometry', tiling: 'geometry', triangle: 'triangles', rightTriangle: 'triangles',
+  circle: 'circle', barChart: 'data', clock: 'clock', calendar: 'calendar', money: 'profit-loss', journey: 'speed',
+  unitLadder: 'measure', profitLoss: 'profit-loss', simpleInterest: 'interest', mixedNumber: 'fractions',
+  fractionSet: 'fractions', factorTree: 'factors', venn: 'hcf-lcm', hundredChart: 'counting', placeChart: 'place-value',
+  figurate: 'squares', areaModel: 'multiply-divide', counters: 'counting', magicSquare: 'puzzle', pictograph: 'data',
+  symmetry: 'geometry', cuboid: 'cube', coordinateGrid: 'target', quadrilateral: 'quadrilaterals', parallelLines: 'angles',
+};
 
 function renderVisual(spec: VisualSpec) {
   switch (spec.type) {
@@ -93,7 +106,7 @@ export function WhiteboardPanel({ visual, starters, onStarter, onSketch, disable
   const [pencil, setPencil] = useState(false);
 
   return (
-    <div className="h-full flex flex-col bg-white border-2 border-line rounded-card overflow-hidden">
+    <div className="h-full flex flex-col bg-card border-2 border-line rounded-card overflow-hidden">
       {/* A quiet title row: the board itself is the focus. */}
       <div className="px-5 py-3 flex items-center gap-3 flex-shrink-0 border-b-2 border-line">
         <p className="font-display text-title text-ink flex-1">Whiteboard</p>
@@ -101,11 +114,11 @@ export function WhiteboardPanel({ visual, starters, onStarter, onSketch, disable
           type="button"
           onClick={() => setPencil(!pencil)}
           aria-pressed={pencil}
-          className={`min-h-[48px] px-4 rounded-control border-2 font-extrabold text-label flex items-center gap-2 transition-colors ${
-            pencil ? 'bg-action border-ink text-white' : 'bg-white border-line text-ink hover:border-ink'
+          className={`min-h-[48px] px-4 rounded-control border-2 font-extrabold text-label flex items-center gap-2 transition-colors [--icon-fill:transparent] ${
+            pencil ? 'bg-action border-ink text-white' : 'bg-card border-line text-ink hover:border-ink'
           }`}
         >
-          <span aria-hidden="true">✏️</span>
+          <Icon name="pencil-pad" size={22} />
           {pencil ? 'Pencil on' : 'Sketch'}
         </button>
       </div>
@@ -138,16 +151,16 @@ export function WhiteboardPanel({ visual, starters, onStarter, onSketch, disable
                       type="button"
                       disabled={disabled}
                       onClick={() => onStarter(s.prompt)}
-                      className="w-full text-left bg-white rounded-card border-2 border-line hover:border-ink p-3 flex items-center gap-3 min-h-[72px] transition-colors disabled:opacity-50"
+                      className="w-full text-left bg-card rounded-card border-2 border-line hover:border-ink p-3 flex items-center gap-3 min-h-[72px] transition-colors disabled:bg-soft disabled:hover:border-line"
                     >
-                      <span className="w-11 h-11 rounded-tile bg-soft flex items-center justify-center text-title flex-shrink-0" aria-hidden="true">
-                        {info.emoji}
+                      <span className="w-12 h-12 rounded-tile border-2 border-line bg-soft flex items-center justify-center text-ink flex-shrink-0" aria-hidden="true">
+                        <Icon name={VISUAL_ICON[s.kind]} size={28} />
                       </span>
                       <span className="flex-1 min-w-0">
                         <span className="block font-display text-title text-ink">{info.name}</span>
                         <span className="block text-caption font-bold text-ink-muted">{s.prompt}</span>
                       </span>
-                      <span className="text-2xl leading-none text-ink-muted flex-shrink-0" aria-hidden="true">›</span>
+                      <Icon name="chevron-right" size={22} className="text-ink-muted flex-shrink-0 [--icon-fill:transparent]" />
                     </button>
                   );
                 })}
@@ -167,9 +180,9 @@ export function WhiteboardPanel({ visual, starters, onStarter, onSketch, disable
                       disabled={disabled}
                       onClick={() => onStarter(v.try)}
                       title={v.blurb}
-                      className="text-left bg-white rounded-tile border-2 border-line hover:border-ink px-2.5 min-h-[52px] flex items-center gap-2 transition-colors disabled:opacity-50"
+                      className="text-left bg-card rounded-tile border-2 border-line hover:border-ink px-2.5 min-h-[52px] flex items-center gap-2 text-ink transition-colors disabled:bg-soft disabled:hover:border-line"
                     >
-                      <span className="text-title flex-shrink-0" aria-hidden="true">{v.emoji}</span>
+                      <Icon name={VISUAL_ICON[v.kind]} size={24} className="flex-shrink-0" />
                       <span className="text-caption leading-tight font-extrabold text-ink">{v.name}</span>
                     </button>
                   ))}

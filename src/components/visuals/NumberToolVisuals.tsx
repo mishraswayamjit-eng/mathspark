@@ -78,7 +78,7 @@ export function FractionSetVisual({ spec }: { spec: Of<'fractionSet'> }) {
             type="button"
             onClick={() => setN(g + 1 === n ? g : g + 1)}
             aria-label={`Take ${g + 1} group${g === 0 ? '' : 's'}`}
-            className={`min-h-[48px] min-w-[48px] p-2 rounded-tile border-2 grid gap-1 ${g < n ? 'border-ink bg-soft' : 'border-line bg-white'}`}
+            className={`min-h-[48px] min-w-[48px] p-2 rounded-tile border-2 grid gap-1 ${g < n ? 'border-ink bg-soft' : 'border-line bg-card'}`}
             style={{ gridTemplateColumns: `repeat(${Math.min(each, 3)}, 12px)` }}
           >
             {range(each).map((i) => (
@@ -503,7 +503,7 @@ export function MagicSquareVisual({ spec }: { spec: Of<'magicSquare'> }) {
                   next[i] = Math.max(0, Math.min(99, Math.round(Number(e.target.value) || 0)));
                   setCells(next);
                 }}
-                className="aspect-square w-full rounded-tile border-2 border-action bg-white text-center font-display text-heading text-ink"
+                className="aspect-square w-full rounded-tile border-2 border-action bg-card text-center font-display text-heading text-ink"
               />
             )}
             {i % 3 === 2 && <span className={tag}>= {sums[Math.floor(i / 3)]}</span>}
@@ -558,7 +558,7 @@ export function PictographVisual({ spec }: { spec: Of<'pictograph'> }) {
             onClick={() => setPick(i)}
             aria-pressed={pick === i}
             aria-label={`${r.label}: ${r.value} ${unit}`}
-            className={`w-full min-h-[48px] px-3 py-2 rounded-tile border-2 flex items-center gap-3 text-left ${pick === i ? 'border-ink bg-soft' : 'border-line bg-white hover:border-ink'}`}
+            className={`w-full min-h-[48px] px-3 py-2 rounded-tile border-2 flex items-center gap-3 text-left ${pick === i ? 'border-ink bg-soft' : 'border-line bg-card hover:border-ink'}`}
           >
             <span className="w-20 flex-shrink-0 text-label text-ink">{r.label}</span>
             {symbols(r.value)}

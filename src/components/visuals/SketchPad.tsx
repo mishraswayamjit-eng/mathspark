@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { C } from './parts';
+import IconButton from '@/components/ui/IconButton';
 
 /**
  * A pencil layer over the whiteboard.
@@ -299,7 +300,7 @@ export default function SketchPad({ active, resetKey, onSend, children }: Sketch
     drawBoard(ctx, wrap, flat.width / Math.max(1, wrap.clientWidth)).then(finish, finish);
   }
 
-  const tool = 'w-12 h-12 flex-shrink-0 rounded-tile border-2 flex items-center justify-center text-title transition-colors disabled:opacity-40';
+  const tool = 'w-12 h-12 flex-shrink-0 rounded-tile border-2 flex items-center justify-center transition-colors';
 
   return (
     <div className="flex flex-col h-full min-h-0">
@@ -312,26 +313,14 @@ export default function SketchPad({ active, resetKey, onSend, children }: Sketch
               onClick={() => { setInk(c.value); setErasing(false); }}
               aria-label={`${c.name} pencil`}
               aria-pressed={!erasing && ink === c.value}
-              className={`${tool} bg-white ${!erasing && ink === c.value ? 'border-ink shadow-hard-xs' : 'border-line'}`}
+              className={`${tool} bg-card ${!erasing && ink === c.value ? 'border-ink shadow-hard-xs' : 'border-line'}`}
             >
               <span className="w-6 h-6 rounded-full border-2 border-ink" style={{ backgroundColor: c.value }} aria-hidden="true" />
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => setErasing(!erasing)}
-            aria-label="Rubber"
-            aria-pressed={erasing}
-            className={`${tool} ${erasing ? 'bg-action border-ink text-white' : 'bg-white border-line text-ink'}`}
-          >
-            <span aria-hidden="true">🧽</span>
-          </button>
-          <button type="button" onClick={undo} disabled={strokeCount === 0} aria-label="Undo the last line" className={`${tool} bg-white border-line text-ink`}>
-            <span aria-hidden="true">↩</span>
-          </button>
-          <button type="button" onClick={clear} disabled={strokeCount === 0} aria-label="Clear the sketch" className={`${tool} bg-white border-line text-ink`}>
-            <span aria-hidden="true">🗑</span>
-          </button>
+          <IconButton label="Rubber" icon="eraser" pressed={erasing} onClick={() => setErasing(!erasing)} />
+          <IconButton label="Undo the last line" icon="replay" onClick={undo} disabled={strokeCount === 0} />
+          <IconButton label="Clear the sketch" icon="close" onClick={clear} disabled={strokeCount === 0} />
           <button
             type="button"
             onClick={send}

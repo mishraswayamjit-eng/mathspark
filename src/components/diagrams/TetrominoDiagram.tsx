@@ -9,7 +9,8 @@ interface Props {
   figures: Figure[];
 }
 
-const GREEN = '#58CC02';
+// The topic colour it sits in (success outside a topic); was the old green.
+const GREEN = 'var(--t, var(--color-success))';
 const GRAY = '#374151';
 
 export default function TetrominoDiagram({ figures }: Props) {

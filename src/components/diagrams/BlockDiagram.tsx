@@ -5,8 +5,11 @@ interface Props {
   answer: number;
 }
 
-const GREEN = '#58CC02';
-const GREEN_DARK = '#3ea802';
+// The blocks take the topic colour they sit in (success outside a topic):
+// wash on top, mid on the left face, deep on the right face.
+const GREEN = 'var(--t, var(--color-success))';
+const GREEN_DARK = 'var(--t-deep, var(--color-success))';
+const GREEN_LIGHT = 'var(--t-wash, var(--color-success-soft))';
 const GRAY = '#374151';
 
 export default function BlockDiagram({ layers, answer }: Props) {
@@ -59,9 +62,9 @@ export default function BlockDiagram({ layers, answer }: Props) {
 
     return (
       <g>
-        <polygon points={topPoints} fill="#7CDB3C" stroke={GREEN_DARK} strokeWidth={0.5} />
+        <polygon points={topPoints} fill={GREEN_LIGHT} stroke={GREEN_DARK} strokeWidth={0.5} />
         <polygon points={leftPoints} fill={GREEN} stroke={GREEN_DARK} strokeWidth={0.5} />
-        <polygon points={rightPoints} fill="#4CAF00" stroke={GREEN_DARK} strokeWidth={0.5} />
+        <polygon points={rightPoints} fill={GREEN_DARK} stroke={GREEN_DARK} strokeWidth={0.5} />
       </g>
     );
   }

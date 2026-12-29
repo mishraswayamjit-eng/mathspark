@@ -77,7 +77,7 @@ export default function TileBuildQuestion({ data, answered, onSubmit }: Props) {
         : `${base} bg-retry-soft border-retry text-ink`;
     }
     if (filled[blankIdx] === null) return `${base} bg-soft border-dashed border-ink-muted text-ink-muted`;
-    return `${base} bg-white border-ink text-ink shadow-hard-xs`;
+    return `${base} bg-card border-ink text-ink shadow-hard-xs`;
   }
 
   let blankCursor = 0;
@@ -132,10 +132,10 @@ export default function TileBuildQuestion({ data, answered, onSubmit }: Props) {
                 onClick={() => placeTile(tileIdx)}
                 disabled={used}
                 aria-label={used ? `${tile}, already placed` : `Place ${tile}`}
-                className={`min-w-[52px] min-h-[48px] px-3 rounded-control border-2 text-body font-extrabold transition-[transform,box-shadow,opacity] ${
+                className={`min-w-[52px] min-h-[48px] px-3 rounded-control border-2 text-body font-extrabold motion-safe:transition-[transform,box-shadow] ${
                   used
-                    ? 'bg-soft border-line text-ink-muted opacity-40'
-                    : 'bg-white border-ink text-ink shadow-hard-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs'
+                    ? 'bg-soft border-dashed border-line text-ink-muted'
+                    : 'bg-card border-ink text-ink shadow-hard-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs'
                 }`}
               >
                 <Piece text={tile} />

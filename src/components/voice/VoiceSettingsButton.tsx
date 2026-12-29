@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import VoicePicker from './VoicePicker';
+import Icon from '@/components/ui/Icon';
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -42,8 +43,8 @@ export default function VoiceSettingsButton({
       ? "Sparky's voice is off. Open voice settings"
       : "Sparky's voice is on. Open voice settings";
   const triggerCls = tone === 'dark'
-    ? 'border-white/40 bg-white/10 text-white hover:border-white'
-    : 'border-line bg-white text-ink hover:border-ink';
+    ? 'border-white/70 bg-transparent text-white hover:border-white [--icon-fill:transparent]'
+    : 'border-line bg-card text-ink hover:border-ink [--icon-fill:transparent]';
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const sheetRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -101,26 +102,26 @@ export default function VoiceSettingsButton({
         aria-label={triggerLabel}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={`w-12 h-12 flex-shrink-0 rounded-control border-2 text-title flex items-center justify-center transition-colors ${triggerCls}`}
+        className={`w-12 h-12 flex-shrink-0 rounded-control border-2 flex items-center justify-center transition-colors ${triggerCls}`}
       >
-        <span aria-hidden="true">{voiceOff ? '🔇' : '🗣️'}</span>
+        <Icon name={voiceOff ? 'sound-off' : 'sound-on'} size={26} />
       </button>
 
       {open && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 z-[110] flex items-end justify-center">
           {/* The backdrop. Not a button: Escape and "Done" are the keyboard ways out. */}
-          <div className="absolute inset-0 bg-black/60" onClick={close} aria-hidden="true" />
+          <div className="absolute inset-0 bg-ink/60" onClick={close} aria-hidden="true" />
           <div
             ref={sheetRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="voice-sheet-title"
-            className="relative w-full max-w-lg max-h-[88dvh] overflow-y-auto bg-white border-2 border-b-0 border-ink rounded-t-card px-4 pt-4 animate-slide-up"
+            className="relative w-full max-w-[560px] max-h-[88dvh] overflow-y-auto bg-card border-2 border-b-0 border-ink rounded-t-card px-4 pt-4 motion-safe:animate-slide-up"
             style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 16px)' }}
           >
             <div className="flex items-start justify-between gap-3 mb-3">
               <div className="min-w-0">
-                <h2 id="voice-sheet-title" className="text-title font-extrabold text-ink">
+                <h2 id="voice-sheet-title" className="font-display text-title text-ink">
                   {knowsVoice ? <>Sparky&apos;s voice</> : <>Choose Sparky&apos;s voice</>}
                 </h2>
                 <p className="text-label font-medium text-ink-muted">Tap Listen to hear each one, then pick your favourite.</p>
@@ -129,7 +130,7 @@ export default function VoiceSettingsButton({
                 ref={closeRef}
                 type="button"
                 onClick={close}
-                className="flex-shrink-0 min-h-[48px] min-w-[72px] rounded-control border-2 border-ink bg-action px-4 text-label font-extrabold text-white"
+                className="ui-btn ui-btn-primary hover:bg-action-dark flex-shrink-0 min-w-[72px] px-4 text-label"
               >
                 Done
               </button>

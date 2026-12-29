@@ -18,7 +18,8 @@ interface Props {
 const COLORS = {
   circle: '#1CB0F6',
   triangle: '#FF9600',
-  square: '#58CC02',
+  // Was the old green; now the topic colour it sits in (success outside a topic).
+  square: 'var(--t, var(--color-success))',
   star: '#FF4B4B',
 };
 
