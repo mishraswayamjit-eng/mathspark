@@ -172,7 +172,7 @@ export function ChildCard({
             aria-label={`${child.name}'s progress report`}
             className="flex-1 min-w-[140px]"
           >
-            Progress report
+            Report
           </Button>
         </div>
         {loginFailed && (

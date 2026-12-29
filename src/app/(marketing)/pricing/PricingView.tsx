@@ -19,7 +19,8 @@ import { WidePage } from '@/components/ui/PageColumn';
 //   Tablet    the three plans side by side; questions and the last call side by side
 //   Laptop    the same, wider, in a centred 1240px page
 //
-// The popular plan is the one emphasised card (pop + tape). Ticks are drawn.
+// The popular plan is the one emphasised card (pop, with its badge on the top
+// edge; no tape, so the badge has the edge to itself). Ticks are drawn.
 
 interface Plan {
   id: string;
@@ -229,13 +230,12 @@ export default function PricingView() {
                   as="section"
                   pad="none"
                   pop={plan.popular}
-                  tape={plan.popular}
-                  className="flex flex-col"
+                  className="relative flex flex-col"
                   aria-label={`${plan.name} plan`}
                 >
                   <div className="p-4 tab:p-5 lap:p-6 flex flex-col flex-1">
                     {plan.popular && (
-                      <p className="self-start mb-3 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-star px-3 py-0.5 text-caption font-extrabold text-ink">
+                      <p className="absolute -top-3.5 left-4 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-star px-3 py-0.5 text-caption font-extrabold text-ink">
                         <Icon name="star" size={16} tone="none" />
                         Most popular
                       </p>
