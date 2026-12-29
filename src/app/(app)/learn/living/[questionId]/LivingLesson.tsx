@@ -1,19 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import TeachPlayer from '@/components/teach/TeachPlayer';
+import TeachPlayer, { type TeachPlayerProps } from '@/components/teach/TeachPlayer';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import EmptyState from '@/components/ui/EmptyState';
+import Icon from '@/components/ui/Icon';
 import { useStudent } from '@/components/shell/StudentProvider';
 import type { LivingLessonCard } from '@/lib/living/showcase';
 import { MathsLabel } from '../LivingHome';
 import { markWatched, readWatched } from '../watched';
 
 /**
- * One Living Maths lesson: the ordinary lesson player, with what comes after it.
- * When the lesson has been watched to the end it is ticked on this device and
- * the child is offered a question of the same kind ("Now try one").
+ * One Living Maths lesson: the ordinary lesson player on its stage (a big board,
+ * the controls under it, Sparky and the narration beside it from 1180px), with
+ * what comes after it. When the lesson has been watched to the end it is ticked
+ * on this device and the child is offered a question of the same kind ("Now try one").
  */
 
 export interface LivingLessonProps {
@@ -24,9 +26,11 @@ export interface LivingLessonProps {
   practiceHref: string;
   /** Another lesson of the same kind. */
   next: { href: string; title: string } | null;
+  /** The lesson already in hand (the developer story page only); children's screens leave this out. */
+  initial?: TeachPlayerProps['initial'];
 }
 
-export default function LivingLesson({ lesson, topicName, practiceHref, next }: LivingLessonProps) {
+export default function LivingLesson({ lesson, topicName, practiceHref, next, initial }: LivingLessonProps) {
   const { student } = useStudent();
   const studentId = student ? student.id : null;
   const afterBox = useRef<HTMLDivElement>(null);
@@ -65,40 +69,59 @@ export default function LivingLesson({ lesson, topicName, practiceHref, next }: 
 
   const showAfter = finished || seenBefore;
 
-  return (
-    <div className="space-y-4">
-      <div>
-        <p className="font-display text-heading text-ink [overflow-wrap:anywhere]">
-          {lesson.maths ? <MathsLabel label={lesson.label} /> : lesson.label}
-        </p>
-        <p className="text-label text-ink-muted mt-1">
-          <span aria-hidden="true">🔊 </span>Sparky talks you through it, so turn your sound on. The speaker button below switches the voice off.
-        </p>
-      </div>
+  // Turn the sound on: under the question, or from 1180px (where the board needs the
+  // height) in the side pane. Only one of the two is ever shown.
+  const soundLine = (where: string) => (
+    <p className={`text-label text-ink-muted items-start gap-1.5 ${where}`}>
+      <Icon name="sound-on" size={20} className="shrink-0 mt-0.5 text-ink-muted" />
+      <span>Sparky talks you through it, so turn your sound on. The speaker button below switches the voice off.</span>
+    </p>
+  );
 
-      <TeachPlayer questionId={lesson.questionId} onFinished={handleFinished} />
-
-      <div ref={afterBox}>
-        {showAfter ? (
-          <Card as="section" pop={finished} aria-label="What to do next">
-            <p className="font-display text-title text-ink">
-              {finished ? 'You watched it all the way!' : 'You have watched this one'}
-              <span aria-hidden="true"> ⭐</span>
-            </p>
-            <p className="text-label text-ink-muted mt-1">
-              {topicName ? `Your turn: try a question from ${topicName}.` : 'Your turn: try a question like this.'}
-            </p>
-            <div className="flex flex-col gap-3 mt-3" data-testid="living-after">
-              <Button href={practiceHref} full>
-                Now try one <span aria-hidden="true">→</span>
-              </Button>
-              <Button href={next ? next.href : '/learn/living'} variant="secondary" full>
-                {next ? 'Watch another' : 'Pick another lesson'}
-              </Button>
-            </div>
-          </Card>
-        ) : null}
-      </div>
+  // The question, at the top of the board card.
+  const question = (
+    <div>
+      <p className="font-display text-heading lap:text-display text-ink [overflow-wrap:anywhere]">
+        {lesson.maths ? <MathsLabel label={lesson.label} /> : lesson.label}
+      </p>
+      {soundLine('mt-1 flex min-[1180px]:hidden')}
     </div>
+  );
+
+  // What to do next: in the side pane, under the narration.
+  const after = (
+    <div ref={afterBox} className="scroll-mb-28 tab:scroll-mb-4 min-[1180px]:space-y-4">
+      {soundLine('hidden min-[1180px]:flex')}
+      {showAfter ? (
+        <Card as="section" pop={finished} aria-label="What to do next">
+          <p className="font-display text-title text-ink flex items-center gap-2">
+            <span>{finished ? 'You watched it all the way!' : 'You have watched this one'}</span>
+            <Icon name="star" tone="star" size={26} className="shrink-0" />
+          </p>
+          <p className="text-label text-ink-muted mt-1">
+            {topicName ? `Your turn: try a question from ${topicName}.` : 'Your turn: try a question like this.'}
+          </p>
+          <div className="flex flex-col gap-3 mt-3" data-testid="living-after">
+            <Button href={practiceHref} full iconEnd="arrow-right">
+              Now try one
+            </Button>
+            <Button href={next ? next.href : '/learn/living'} variant="secondary" full>
+              {next ? 'Watch another' : 'Pick another lesson'}
+            </Button>
+          </div>
+        </Card>
+      ) : null}
+    </div>
+  );
+
+  return (
+    <TeachPlayer
+      layout="stage"
+      questionId={lesson.questionId}
+      onFinished={handleFinished}
+      lead={question}
+      aside={after}
+      initial={initial}
+    />
   );
 }

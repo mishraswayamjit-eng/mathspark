@@ -3,6 +3,7 @@ import { TOPIC_TREE } from '@/data/topicTree';
 import { practiceUrlForNodeId } from '@/lib/brain/practiceUrl';
 import PageHeader from '@/components/ui/PageHeader';
 import EmptyState from '@/components/ui/EmptyState';
+import { WidePage } from '@/components/ui/PageColumn';
 import { livingMathsOn } from '@/lib/living/fromLesson';
 import { findLivingLesson, livingLessonHref, nextLivingLesson } from '@/lib/living/showcase';
 import LivingLesson from './LivingLesson';
@@ -44,9 +45,9 @@ export default function LivingLessonPage({ params, searchParams }: LessonPagePro
 
   if (!found) {
     return (
-      <div className="min-h-screen bg-paper pb-24">
+      <div className="pb-24">
         <PageHeader title="Living Maths" backHref="/learn/living" backLabel="Back to Living Maths" />
-        <div className="max-w-lg mx-auto px-4 pt-8">
+        <div className="px-4 pt-8 tab:px-0 tab:pt-4">
           <EmptyState
             mood="thinking"
             title="We couldn't find that lesson"
@@ -66,9 +67,10 @@ export default function LivingLessonPage({ params, searchParams }: LessonPagePro
   const next = nextLivingLesson(lesson.questionId);
 
   return (
-    <div className="min-h-screen bg-paper pb-24">
+    <WidePage className="pb-6 tab:pb-8">
       <PageHeader title={lesson.title} subtitle={group.name} backHref={backHref} backLabel={backLabel} />
-      <div className="max-w-lg mx-auto px-4 pt-5">
+      {/* The lesson's stage: board and controls, with Sparky beside them from 1180px. */}
+      <div className="px-3 pt-5 tab:px-0 tab:pt-1">
         <LivingLesson
           key={lesson.questionId}
           lesson={lesson}
@@ -77,6 +79,6 @@ export default function LivingLessonPage({ params, searchParams }: LessonPagePro
           next={next ? { href: livingLessonHref(next.questionId, fromTopic), title: next.title } : null}
         />
       </div>
-    </div>
+    </WidePage>
   );
 }
