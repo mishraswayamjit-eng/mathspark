@@ -57,6 +57,10 @@ export function pictureValue(p: Picture): Q {
       return R.q(runCount(p.runs, ['taken']) * per);
     case 'shaded':
       return R.q(runCount(p.runs, ['a', 'b']) * per);
+    case 'a':
+      return R.q(runCount(p.runs, ['a']) * per);
+    case 'b':
+      return R.q(runCount(p.runs, ['b']) * per);
   }
 }
 
@@ -68,7 +72,8 @@ export function barReach(p: BarPicture): Q {
 /**
  * A picture as the shared tape draws it (src/lib/living/tape/layout.ts): one tape per
  * whole, each a whole of 1 cut into equal parts. Bars: one part per piece. Counters:
- * one part per group, holding its counters (or its number, for a big set).
+ * one part per group, holding its counters (or its number, for a big set, or "?" while
+ * a whole found from a part is not worked out yet).
  */
 export function tapeBarsOf(p: Picture, id: string): TapeBar[] {
   if (p.kind === 'bar') {
@@ -91,7 +96,7 @@ export function tapeBarsOf(p: Picture, id: string): TapeBar[] {
         id: `${id}w0p${i}`,
         units: R.q(1, p.groups),
         tone: (r ? r.ink : 'plain') as TapeTone,
-        ...(p.show === 'counters' ? { counters: per } : { label: String(per) }),
+        ...(p.show === 'counters' ? { counters: per } : { label: p.hide ? '?' : String(per) }),
       };
     }),
   }];

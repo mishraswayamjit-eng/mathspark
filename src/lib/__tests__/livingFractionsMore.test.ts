@@ -1,0 +1,313 @@
+/**
+ * The fraction wall's further shapes (src/lib/living/fractions/more.ts): every newly served
+ * question, its truth rules (each with a mutation that proves it bites), and an independent
+ * check: this file's own fraction arithmetic (sharing no code with the board) works every
+ * newly served question out again from numbers typed in from the question, and re-reads
+ * every written line of every newly served scene as text.
+ */
+
+import { readFileSync } from 'fs';
+import path from 'path';
+import { describe, expect, it } from 'vitest';
+import scripts from '@/data/teach/scripts.json';
+import type { TeachBeat } from '@/lib/teach/types';
+import { livingPlan, livingSpokenLines } from '@/lib/living/beats';
+import { cursorsOf } from '@/lib/living/scene';
+import { fracBoardAt } from '@/lib/living/fractions/board';
+import { MAX_PARTS } from '@/lib/living/fractions/build';
+import { fractionsProblems, lineTrue } from '@/lib/living/fractions/checks';
+import { fractionsFromLesson, parseMoreGiven } from '@/lib/living/fractions/fromLesson';
+import type { FractionsScene, GroupPicture, SymToken } from '@/lib/living/fractions/types';
+
+interface BankQuestion {
+  id: string;
+  options: Array<{ id: string; text: string }>;
+  correctAnswer: string;
+}
+
+const LESSONS = scripts as unknown as Record<string, { beats: TeachBeat[] }>;
+const QUESTIONS = JSON.parse(readFileSync(path.join(process.cwd(), 'data', 'bank', 'grade5', 'gr5_fractions.json'), 'utf8')) as BankQuestion[];
+const BEFORE = JSON.parse(readFileSync(path.join(process.cwd(), 'src', 'lib', '__tests__', 'fixtures', 'fractionsServed.json'), 'utf8')) as Record<string, string>;
+
+function keyedText(id: string): string {
+  const q = QUESTIONS.find((x) => x.id === id) as BankQuestion;
+  const opt = q.options.find((o) => o.id === q.correctAnswer) ?? q.options['ABCD'.indexOf(q.correctAnswer)];
+  return opt ? opt.text : '';
+}
+
+function sceneFor(id: string): FractionsScene {
+  const living = fractionsFromLesson(id, LESSONS[id].beats, keyedText(id));
+  if (!living) throw new Error('no scene for ' + id);
+  return living.scene;
+}
+
+// ── This file's own fraction arithmetic (no board code) ─────────────────────
+
+type Fr = [number, number];
+const g = (a: number, b: number): number => (b === 0 ? Math.abs(a) : g(b, a % b));
+const fr = (n: number, d = 1): Fr => {
+  const k = g(n, d) || 1;
+  return d < 0 ? [-n / k, -d / k] : [n / k, d / k];
+};
+const plus = (a: Fr, b: Fr): Fr => fr(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
+const minus = (a: Fr, b: Fr): Fr => fr(a[0] * b[1] - b[0] * a[1], a[1] * b[1]);
+const times = (a: Fr, b: Fr): Fr => fr(a[0] * b[0], a[1] * b[1]);
+const over = (a: Fr, b: Fr): Fr => fr(a[0] * b[1], a[1] * b[0]);
+const same = (a: Fr, b: Fr) => a[0] * b[1] === b[0] * a[1];
+const more = (a: Fr, b: Fr) => a[0] * b[1] > b[0] * a[1];
+
+/** A written line, read again from its text: "3/4 of 36 = 27", "7/7 − 4/7 = 3/7", "3 × 8 > 2 × 7". */
+function textTrue(text: string): boolean {
+  const parts = text.split(' ');
+  const rel = parts.findIndex((p) => p === '=' || p === '>' || p === '<');
+  if (rel < 0 || parts.slice(rel + 1).some((p) => p === '=' || p === '>' || p === '<')) return false;
+  const side = (ws: string[]): Fr => {
+    // × ÷ and "of" before + and −.
+    const terms: Array<{ sign: number; v: Fr }> = [];
+    let sign = 1;
+    let cur: Fr | null = null;
+    let op = '';
+    for (const w of ws) {
+      if (w === '+' || w === '−') {
+        terms.push({ sign, v: cur as Fr });
+        sign = w === '+' ? 1 : -1;
+        cur = null;
+      } else if (w === '×' || w === '÷' || w === 'of') op = w;
+      else {
+        const [n, d] = w.includes('/') ? w.split('/').map(Number) : [Number(w), 1];
+        const v = fr(n, d);
+        cur = cur === null ? v : op === '÷' ? over(cur, v) : times(cur, v);
+      }
+    }
+    terms.push({ sign, v: cur as Fr });
+    return terms.reduce<Fr>((s, t) => (t.sign > 0 ? plus(s, t.v) : minus(s, t.v)), fr(0));
+  };
+  const l = side(parts.slice(0, rel));
+  const r = side(parts.slice(rel + 1));
+  return parts[rel] === '=' ? same(l, r) : parts[rel] === '>' ? more(l, r) : more(r, l);
+}
+
+const greater = (a: Fr, b: Fr): Fr => (more(a, b) ? a : b);
+const missingTop = (a: Fr, d: number): number => (a[0] * d) / a[1];
+
+/** Each newly served question, worked out from its own numbers. */
+const EXPECTED: Record<string, { shape: string; answer: Fr }> = {
+  BOOST_EXT_G5_WS_B7_004_06: { shape: 'compare', answer: greater([2, 8], [3, 7]) },
+  BOOST_EXT_G5_WS_B7_016_05: { shape: 'compare', answer: greater([3, 8], [3, 7]) },
+  BOOST_EXT_G5_WS_B7_017_05: { shape: 'compare', answer: greater([1, 7], [3, 8]) },
+  BOOST_EXT_G5_WS_B7_029_05: { shape: 'compare', answer: greater([5, 6], [6, 7]) },
+  VAR2_EXT_G5_WS_B7_028_01: { shape: 'compare', answer: greater([5, 8], [5, 7]) },
+  VAR2_EXT_G5_WS_B7_030_01: { shape: 'compare', answer: greater([4, 6], [5, 7]) },
+  VAR2_EXT_G5_WS_B7_036_01: { shape: 'compare', answer: greater([4, 7], [5, 6]) },
+  BOOST_EXT_G5_WS_B7_030_07: { shape: 'equivalent', answer: fr(missingTop([3, 8], 48)) },
+  BOOST_EXT_G5_WS_B7_032_07: { shape: 'equivalent', answer: fr(missingTop([3, 7], 42)) },
+  VAR2_EXT_G5_WS_B7_025_04: { shape: 'equivalent', answer: fr(missingTop([7, 8], 48)) },
+  EXT_G5_FP_2024_031: { shape: 'equivalent', answer: fr(missingTop([52, 68], 153)) },
+  EXT_G5_WS_B7_006: { shape: 'equivalent', answer: fr(missingTop([45, 36], 32)) },
+  // The one option worth the same as the question's fraction.
+  EXT_G5_FP_2019_011: { shape: 'equalTo', answer: ([[14, 21], [15, 24], [6, 14], [7, 18]] as Fr[]).filter((o) => same(o, [36, 54]))[0] },
+  EXT_G5_FP_2023_031: { shape: 'equalTo', answer: ([[148, 222], [55, 77], [77, 99], [56, 108]] as Fr[]).filter((o) => same(o, [259, 333]))[0] },
+  EXT_G5_WS_B7_003: { shape: 'lowest', answer: fr(187, 136) },
+  VAR_G5_vary_fraction_arithmetic_V400: { shape: 'subtract', answer: minus([14, 15], [14, 15]) },
+  // 4/9 of a number is 24; half of the number.
+  EXT_G5_WS_B7_028: { shape: 'whole', answer: times(over(fr(24), [4, 9]), [1, 2]) },
+  // 4/7 full; 120 litres fill the rest.
+  EXT_G5_WS_B7_030: { shape: 'whole', answer: over(fr(120), minus(fr(1), [4, 7])) },
+  // 5/8 full is 120 litres; 2/3 full.
+  EXT_G5_WS_B7_034: { shape: 'whole', answer: times(over(fr(120), [5, 8]), [2, 3]) },
+  // Library 3/7, lab 2/7, the other 14 the playground; how many went to the library.
+  EXT_G5_WS_B7_032: { shape: 'whole', answer: times(over(fr(14), minus(minus(fr(1), [3, 7]), [2, 7])), [3, 7]) },
+  // Roses 2/9, sunflowers 1/9, marigolds 4/9, the other 30 hibiscus; sunflowers and marigolds.
+  EXT_G5_WS_B7_033: { shape: 'whole', answer: times(over(fr(30), minus(fr(1), [7, 9])), plus([1, 9], [4, 9])) },
+  // Adults 4/5 of visitors, 120 children; 3/8 of the adults.
+  EXT_G5_FP_2018_013: { shape: 'whole', answer: times(times(over(fr(120), [1, 5]), [4, 5]), [3, 8]) },
+  // Adults 3/5 of visitors, 120 children; 5/9 of the adults.
+  EXT_G5_WS_B7_035: { shape: 'whole', answer: times(times(over(fr(120), [2, 5]), [3, 5]), [5, 9]) },
+};
+
+/** Every question the board serves now and did not serve at 7ed11ed. */
+function newlyServed(): string[] {
+  const out: string[] = [];
+  for (const q of QUESTIONS) {
+    if (BEFORE[q.id] || !LESSONS[q.id]) continue;
+    if (fractionsFromLesson(q.id, LESSONS[q.id].beats, keyedText(q.id))) out.push(q.id);
+  }
+  return out;
+}
+
+describe('fraction wall, further shapes: what is newly served', () => {
+  const ids = newlyServed();
+
+  it('serves exactly the questions this file works out again', () => {
+    expect(ids.sort()).toEqual(Object.keys(EXPECTED).sort());
+  });
+
+  for (const id of Object.keys(EXPECTED)) {
+    it(`${id}: sound, ends on the key, agrees with the independent working`, () => {
+      const living = fractionsFromLesson(id, LESSONS[id].beats, keyedText(id));
+      expect(living).not.toBeNull();
+      const scene = living!.scene;
+      expect(fractionsProblems(scene)).toEqual([]);
+      expect(scene.question.shape).toBe(EXPECTED[id].shape);
+      // The independent answer, the scene's answer and the key agree.
+      const want = EXPECTED[id].answer;
+      expect(same([scene.answer.value.n, scene.answer.value.d], want)).toBe(true);
+      const key = keyedText(id).trim();
+      const keyVal: Fr = key.includes('/') ? fr(Number(key.split('/')[0]), Number(key.split('/')[1])) : fr(Number(key));
+      expect(same(keyVal, want)).toBe(true);
+      // The ring shows the key exactly as written.
+      const ans = scene.lines.find((l) => l.kind === 'answer')!;
+      const t = ans.tokens[ans.ringAt!.token];
+      const ringed = ans.ringAt!.top ? (t.kind === 'frac' ? String(t.n) : '') : t.kind === 'frac' ? `${t.n}/${t.d}` : t.kind === 'num' ? String(t.v) : '';
+      expect(ringed).toBe(key);
+      // Every written line, read again as text, is true.
+      for (const l of scene.lines) if (l.kind !== 'picture') expect(textTrue(l.text), l.text).toBe(true);
+      // No fraction is drawn with pieces thinner than the wall allows; none is a decimal.
+      for (const l of scene.lines) {
+        expect(l.text).not.toMatch(/\d\.\d/);
+        for (const f of l.frames) if (f.picture?.kind === 'bar') expect(f.picture.parts).toBeLessThanOrEqual(MAX_PARTS);
+      }
+      // It plays: the lesson's opening as written, every frame drawable, at most two turns, no words we never use.
+      expect(living!.intro).toEqual(LESSONS[id].beats.slice(0, living!.intro.length));
+      expect(living!.after).toEqual([]);
+      const plan = livingPlan(living!);
+      expect(plan.parts.filter((p) => p === 'scene').length).toBe(cursorsOf(scene).length);
+      for (const s of livingSpokenLines(plan)) expect(s).not.toMatch(/\b(wrong|incorrect|failed|error)\b/i);
+      for (const c of cursorsOf(scene)) expect(fracBoardAt(scene, c).lines[c.line].reached).toBe(true);
+      expect(scene.lines.flatMap((l) => l.frames).filter((f) => f.ask).length).toBeLessThanOrEqual(2);
+    });
+  }
+});
+
+describe('fraction wall, further shapes: reading the given lines', () => {
+  it('reads "Which is equal to", "Lowest form" and the whole-from-a-part stories', () => {
+    expect(parseMoreGiven(['Which is equal to 36/54?'], ['Which is equal to 36/54?', '14/21,  15/24,  6/14,  7/18'], '')).toEqual({
+      shape: 'equalTo', x: { n: 36, d: 54 }, options: [{ n: 14, d: 21 }, { n: 15, d: 24 }, { n: 6, d: 14 }, { n: 7, d: 18 }],
+    });
+    expect(parseMoreGiven(['Lowest form of 187/136 = ?'], [], '')).toEqual({ shape: 'lowest', x: { n: 187, d: 136 } });
+    expect(parseMoreGiven(['4/9 of a number = 24.  Half of it = ?'], [], '')).toEqual({
+      shape: 'whole', d: 9, shown: [], known: { n: 4, value: 24, rest: false }, ask: { kind: 'divide', by: 2 },
+    });
+    expect(parseMoreGiven(['Library 3/7,  lab 2/7,  playground 14'], [], 'In a class … How many went to the library?')).toEqual({
+      shape: 'whole', d: 7, shown: [{ label: 'Library', n: 3 }, { label: 'lab', n: 2 }], known: { n: 2, value: 14, rest: true }, ask: { kind: 'parts', of: [0] },
+    });
+    // Without the question being asked, or with parts that do not fit one whole: nothing.
+    expect(parseMoreGiven(['Library 3/7,  lab 2/7,  playground 14'], [], 'How many are there?')).toBeNull();
+    expect(parseMoreGiven(['Library 3/7,  lab 2/8,  playground 14'], [], 'How many went to the library?')).toBeNull();
+    expect(parseMoreGiven(['Adults = 4/5 of visitors.  Children = 120', 'Male adults = 3/8 of the children = ?'], [], '')).toBeNull();
+  });
+
+  it('reads "<" lines', () => {
+    const F = (n: number, d: number): SymToken => ({ kind: 'frac', n, d });
+    expect(lineTrue([F(1, 3), { kind: 'op', op: '<' }, F(3, 7)])).toBe(true);
+    expect(lineTrue([F(3, 7), { kind: 'op', op: '<' }, F(1, 3)])).toBe(false);
+    expect(lineTrue([F(3, 7), { kind: 'op', op: '<' }, F(3, 7)])).toBe(false);
+  });
+});
+
+describe('fraction wall, further shapes: each new truth rule bites', () => {
+  const F = (n: number, d: number): SymToken => ({ kind: 'frac', n, d });
+  const N = (v: number): SymToken => ({ kind: 'num', v });
+  const op = (o: '=' | '>' | '×'): SymToken => ({ kind: 'op', op: o });
+  const retext = (s: FractionsScene, l: number, tokens: SymToken[]) => {
+    s.lines[l].tokens = tokens;
+    s.lines[l].text = tokens.map((t) => (t.kind === 'frac' ? `${t.n}/${t.d}` : t.kind === 'num' ? String(t.v) : t.op)).join(' ');
+  };
+  const has = (s: FractionsScene, text: string) => fractionsProblems(s).some((p) => p.includes(text));
+
+  it('compare: the comparison is made with like pieces of the two fractions', () => {
+    const s = sceneFor('BOOST_EXT_G5_WS_B7_004_06');
+    const at = s.lines.findIndex((l) => l.text === '24/56 > 14/56');
+    // Still true, but unlike pieces: nothing was compared fairly.
+    retext(s, at, [F(3, 7), op('>'), F(2, 8)]);
+    expect(has(s, 'like pieces of the two fractions')).toBe(true);
+    // True and like pieces, but 13/56 is not 2/8.
+    const t = sceneFor('BOOST_EXT_G5_WS_B7_004_06');
+    retext(t, at, [F(24, 56), op('>'), F(13, 56)]);
+    expect(has(t, 'like pieces of the two fractions')).toBe(true);
+  });
+
+  it('compare: the like pieces are shown before they are used', () => {
+    const s = sceneFor('BOOST_EXT_G5_WS_B7_004_06');
+    const at = s.lines.findIndex((l) => l.text === '3/7 = 24/56');
+    // Still true, but 24/56 is never written now.
+    retext(s, at, [F(3, 7), op('='), F(48, 112)]);
+    expect(has(s, 'used before they are shown')).toBe(true);
+  });
+
+  it('renaming: written multiplying uses one number for the top and the bottom', () => {
+    const s = sceneFor('BOOST_EXT_G5_WS_B7_030_07');
+    const at = s.lines.findIndex((l) => l.text === '3 × 6 = 18');
+    // Still a true line, but the top is multiplied by 7 and the bottom by 6.
+    retext(s, at, [N(3), op('×'), N(7), op('='), N(21)]);
+    expect(has(s, 'one number for the top and the bottom')).toBe(true);
+  });
+
+  it('renaming: a fraction drawn in its lowest form carries the sharing of the question\'s own numbers', () => {
+    const s = sceneFor('EXT_G5_FP_2024_031');
+    expect(s.lines[0].note).toEqual({ top: '52 ÷ 4', bottom: '68 ÷ 4' });
+    // 26 ÷ 2 over 34 ÷ 2 is still 13/17, but it is not 52/68 shared.
+    s.lines[0].note = { top: '26 ÷ 2', bottom: '34 ÷ 2' };
+    expect(has(s, 'the first row is not the fraction')).toBe(true);
+  });
+
+  it('equalTo: the key is the one option worth the same', () => {
+    const s = sceneFor('EXT_G5_FP_2019_011');
+    if (s.question.shape !== 'equalTo') throw new Error('shape');
+    s.question.options.push({ n: 4, d: 6 });
+    expect(has(s, 'no single answer')).toBe(true);
+  });
+
+  it('lowest: the key is the lowest form as written', () => {
+    const s = sceneFor('EXT_G5_WS_B7_003');
+    s.answer.keyed = '22/16';
+    expect(fractionsProblems(s).length).toBeGreaterThan(0);
+  });
+
+  it('nothing left: an empty bar is written as nothing', () => {
+    const s = sceneFor('VAR_G5_vary_fraction_arithmetic_V400');
+    retext(s, 1, [F(1, 15)]);
+    s.lines[1].note = undefined;
+    s.lines[1].frames.forEach((f) => { delete f.showNote; });
+    expect(fractionsProblems(s).length).toBeGreaterThan(0);
+  });
+
+  it('whole: hidden numbers only count the part the question gives', () => {
+    const s = sceneFor('EXT_G5_WS_B7_028');
+    const p = s.lines[1].frames[0].picture as GroupPicture;
+    p.hide = true;
+    expect(has(s, 'hidden numbers only count the part the question gives')).toBe(true);
+  });
+
+  it('whole: counting again keeps the counters, and numbers never hide again', () => {
+    const s = sceneFor('EXT_G5_WS_B7_028');
+    const p = s.lines[1].frames[0].picture as GroupPicture;
+    p.runs = [{ id: 'k', count: 5, ink: 'b' }];
+    expect(has(s, 'counting again changes the counters')).toBe(true);
+    const t = sceneFor('EXT_G5_WS_B7_028');
+    const all = t.lines[2].frames[0].picture as GroupPicture;
+    // Counted as the part we know (allowed hidden), but its numbers were already out.
+    all.counts = 'b';
+    all.hide = true;
+    t.lines[2].tokens = [N(24)];
+    t.lines[2].text = '24';
+    t.lines[2].note = { top: '4 × 6' };
+    expect(has(t, 'hides numbers already shown')).toBe(true);
+  });
+
+  it('whole: the first row is the whole, its named parts and the part we know', () => {
+    const s = sceneFor('EXT_G5_WS_B7_032');
+    const p = s.lines[0].frames[0].picture as GroupPicture;
+    // Library drawn as 2 parts and lab as 3: still 7 groups, the known part unchanged.
+    p.runs = [{ id: 'p0', count: 2, ink: 'a' }, { id: 'p1', count: 3, ink: 'a' }, { id: 'k', count: 2, ink: 'b' }];
+    expect(has(s, 'its named parts and the part we know')).toBe(true);
+  });
+
+  it('whole: the rest is worked out before it is shared', () => {
+    const s = sceneFor('EXT_G5_WS_B7_030');
+    const at = s.lines.findIndex((l) => l.text === '7/7 − 4/7 = 3/7');
+    // Still true, but it does not take the named part from the whole.
+    retext(s, at, [F(6, 7), op('='), F(6, 7)]);
+    expect(has(s, 'the rest is not worked out before it is shared')).toBe(true);
+  });
+});

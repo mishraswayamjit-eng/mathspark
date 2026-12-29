@@ -460,6 +460,7 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
           break;
         }
         case 'down':
+        case 'count':
           flyRowDown(move.from);
           break;
         case 'cut':

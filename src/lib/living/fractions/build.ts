@@ -29,16 +29,16 @@ export const MAX_GROUPS = 10;
 
 // ── Small builders ───────────────────────────────────────────────────────────
 
-const F = (n: number, d: number): SymToken => ({ kind: 'frac', n, d });
-const N = (v: number): SymToken => ({ kind: 'num', v });
-const O = (op: '+' | '−' | '=' | '>' | '×' | '÷' | 'of'): SymToken => ({ kind: 'op', op });
+export const F = (n: number, d: number): SymToken => ({ kind: 'frac', n, d });
+export const N = (v: number): SymToken => ({ kind: 'num', v });
+export const O = (op: '+' | '−' | '=' | '>' | '<' | '×' | '÷' | 'of'): SymToken => ({ kind: 'op', op });
 
-function run(id: string, count: number, ink: Run['ink']): Run {
+export function run(id: string, count: number, ink: Run['ink']): Run {
   return { id, count, ink };
 }
 
 /** A bar of `parts` pieces per whole with these runs; two wholes when the runs need them. */
-function bar(parts: number, runs: Run[]): BarPicture {
+export function bar(parts: number, runs: Run[]): BarPicture {
   const shaded = runs.reduce((s, r) => s + r.count, 0);
   return { kind: 'bar', parts, wholes: shaded > parts ? 2 : 1, runs: runs.filter((r) => r.count > 0) };
 }
@@ -55,7 +55,7 @@ function groupsPic(total: number, groups: number, runs: Run[], counts: GroupPict
   };
 }
 
-function line(kind: FracLine['kind'], tokens: SymToken[], frames: FracFrame[], extra: Partial<FracLine> = {}): FracLine {
+export function line(kind: FracLine['kind'], tokens: SymToken[], frames: FracFrame[], extra: Partial<FracLine> = {}): FracLine {
   return { kind, tokens, text: tokensText(tokens), frames, ...extra };
 }
 
@@ -70,7 +70,7 @@ function hash(s: string): number {
  * A turn's choices: the right one and the others, all different, with the right one
  * placed by the question id. Null when fewer than two different choices are left.
  */
-function choose(seed: string, right: string, others: string[], ask: Omit<FracAsk, 'choices' | 'answer'>, keepOrder = false): FracAsk | null {
+export function choose(seed: string, right: string, others: string[], ask: Omit<FracAsk, 'choices' | 'answer'>, keepOrder = false): FracAsk | null {
   const rest: string[] = [];
   for (const o of others) if (o !== right && !rest.includes(o) && o.trim() !== '') rest.push(o);
   if (rest.length === 0) return null;
@@ -82,11 +82,11 @@ function choose(seed: string, right: string, others: string[], ask: Omit<FracAsk
 }
 
 /** Numbers as choices: the right one, then the others that are whole and not negative. */
-function chooseNumbers(seed: string, right: number, others: number[], ask: Omit<FracAsk, 'choices' | 'answer'>): FracAsk | null {
+export function chooseNumbers(seed: string, right: number, others: number[], ask: Omit<FracAsk, 'choices' | 'answer'>): FracAsk | null {
   return choose(seed, String(right), others.filter((n) => Number.isInteger(n) && n >= 0).map(String), ask);
 }
 
-function gcd(a: number, b: number): number {
+export function gcd(a: number, b: number): number {
   while (b) [a, b] = [b, a % b];
   return Math.abs(a);
 }
@@ -101,7 +101,7 @@ export function parseKeyed(text: string): SymToken | null {
 }
 
 /** "So two tenths and six tenths make ..." : how Sparky says a value that may be over one whole. */
-function valueName(t: SymToken): string | null {
+export function valueName(t: SymToken): string | null {
   if (t.kind === 'num') return t.v === 1 ? 'one whole' : numberName(t.v);
   if (t.kind !== 'frac') return null;
   const name = fracName(t.n, t.d);
@@ -315,7 +315,7 @@ function buildUnlikeSubtract(id: string, q: Extract<FracQuestion, { shape: 'add'
 
 // ── Compare ──────────────────────────────────────────────────────────────────
 
-function lcm(a: number, b: number): number {
+export function lcm(a: number, b: number): number {
   return (a / gcd(a, b)) * b;
 }
 
