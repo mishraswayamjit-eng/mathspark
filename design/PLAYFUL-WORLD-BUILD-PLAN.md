@@ -159,11 +159,14 @@ parts, icons and three-layout screens already exist.
 | Illustration quality | Scenes are simple flat SVG built from each topic's own shapes; the owner reviews the five scenes at Gate W1 before they spread through the app |
 | Boards on warm paper lose contrast | W2-b measures every board colour pair; boards may keep a white card inside the frame |
 
-## 9. Decisions needed from the owner before W0 starts
+## 9. Owner decisions (29 Dec 2026)
 
-1. Light boards in the first release (recommended), or dark boards from the start?
-2. Store the choice on the device first (recommended), or add the field on the child's record now?
-3. Default look for today's Grades 4-5: Notebook (recommended), or ask every child to choose?
-4. Names: "Notebook" and "Playful world" as shown to children, or friendlier names (for example
-   "Notebook" and "Adventure")?
-5. Who does the likeness check?
+1. **Boards:** light boards in the first release. Dark boards are a later, separate piece of work.
+2. **Storage:** the choice is kept on the device (cookie). No database change now.
+3. **Every child chooses.** New children pick at sign-up, with nothing pre-selected. Existing children are
+   shown the chooser once on Home; until they pick, they stay on Notebook. This replaces the pre-selected
+   default in sections 4 and 5.
+4. **Names shown to children:** "Notebook" and "Adventure". In code the look stays `world`.
+5. **Likeness check:** not needed yet. To be revisited before the chooser is switched on for everyone.
+
+The build starts after the Notebook release, without a further go-ahead.
