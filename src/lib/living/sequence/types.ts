@@ -1,0 +1,223 @@
+/**
+ * The sequence strip board ('sequence'): Living Maths for number patterns
+ * (design/living-maths/boards/sequence-strip.md).
+ *
+ * The terms sit in boxes on one strip, left to right. Between two neighbours an arc
+ * carries the rule ("+4", "−42", "×2", "÷10"). A term we do not know is a dashed "?"
+ * box. For a far-away term the strip is squeezed: the boxes we can see, a dotted run,
+ * the target box, and one long arc over the run ("11 jumps of +4"). For a sum, rainbows
+ * join the first and last boxes, then the second and second last. Under the strip the
+ * working is written down the page, and every number in it says where it came from (a
+ * box, an arc, a tag, the run, a rainbow, an earlier row), so the board can fly copies
+ * and the truth checks (checks.ts) can follow every number back.
+ *
+ * Six modes:
+ *   fill     next or missing terms (add or multiply rule)
+ *   growing  the jumps grow (or shrink) by the same step: a jumps row under the strip
+ *   far      a far-away term of an add rule: squeezed strip, count the jumps
+ *   sum      the total of an add sequence (or the first n natural, even or odd numbers):
+ *            pair the ends
+ *   odd      the one number that spoils the pattern
+ *   middle   consecutive numbers from their average (odd count): the middle box first
+ *
+ * Client-safe: no server imports.
+ */
+
+import type { BaseFrame, SceneBase } from '../scene';
+import type { StepAsk } from '../types';
+import type { Q } from '../build/rational';
+
+export type SeqMode = 'fill' | 'growing' | 'far' | 'sum' | 'odd' | 'middle';
+export type SeqOp = '+' | '−' | '×' | '÷';
+
+export interface SeqRule {
+  kind: 'add' | 'multiply' | 'growing';
+  /** add: the jump d (signed); multiply: the ratio r; growing: the first jump (signed). */
+  step: Q;
+  /** growing only: how much each jump changes by (signed, never 0). */
+  second?: Q;
+}
+
+/** One box on the strip. */
+export interface SeqBox {
+  id: string;
+  /** Its place in the sequence (12 for "the 12th term"). */
+  pos: number;
+  value: Q;
+  /** As printed: a given box keeps the question's print ("2/4", "0.001"); a filled box is printed by the board. */
+  text: string;
+  /** False: a dashed "?" box that the scene fills. */
+  given: boolean;
+  role?: 'answer' | 'odd' | 'middle';
+}
+
+/** An arc between two neighbouring boxes (tier 1), or between two jumps-row chips (tier 2). */
+export interface SeqArc {
+  id: string;
+  from: string;
+  to: string;
+  op: SeqOp;
+  /** The amount, always positive: the op carries the direction. */
+  by: Q;
+  /** "+4", "−42", "×2", "÷10", "+1/2". */
+  text: string;
+  tier: 1 | 2;
+  /** Odd mode: false for an arc that breaks the rule (drawn in the retry tone). */
+  fits: boolean;
+  /** Odd mode: the arc joins the fixed value written above the struck box, not the box's own number. */
+  fixed?: boolean;
+}
+
+/** A jumps-row chip (growing): a copy of a tier-1 arc's amount, or the next jump worked out from the one before. */
+export interface SeqChip {
+  id: string;
+  /** The tier-1 arc it copies. */
+  arc?: string;
+  /** The chip before it, when it is worked out (its tier-2 arc joins the two). */
+  prev?: string;
+  value: Q;
+  text: string;
+}
+
+/** The squeezed part of a strip: a dotted run and one long arc over it. */
+export interface SeqRun {
+  id: string;
+  /** The box we count from. */
+  from: string;
+  /** The target box. */
+  to: string;
+  jumps: number;
+  /** One jump, as its arc says it: "+4", "−42". */
+  each: string;
+  /** The long arc's label once the jumps are multiplied out: "+44". */
+  total: string;
+}
+
+/** A rainbow joining two boxes for a sum. */
+export interface SeqPair {
+  id: string;
+  a: string;
+  b: string;
+  sum: Q;
+  text: string;
+}
+
+/**
+ * A piece of a written row.
+ *   num    a number: it comes from something on the board (or, after "=", from the row itself);
+ *   op     a sign or a bracket;
+ *   const  a fixed number of the method, 1 or 2 (the 1 in "n − 1", the 2 in "÷ 2"); comes from nothing.
+ */
+export interface RowToken {
+  id: string;
+  text: string;
+  role: 'num' | 'op' | 'const';
+}
+
+/** What a choice that does not work plays out on the board, before the turn is offered again. */
+export type SeqMiss =
+  /** A jump that misses: from a box, "+15" lands on 49, and 49 is not the next box. */
+  | { kind: 'ghostJump'; from: string; next: string; text: string; lands: string }
+  /** One jump too many: from the start box, k jumps lands on a further place. */
+  | { kind: 'overshoot'; jumps: number; tag: string; value: string };
+
+export interface SeqAsk extends StepAsk {
+  shows?: Record<number, SeqMiss>;
+}
+
+export interface SeqFrame extends BaseFrame {
+  /** Boxes that appear now (the strip's first frame: the given boxes and the dashed "?" boxes). */
+  boxes?: string[];
+  /** Tags under boxes ("1st", "12th") that appear now. */
+  tags?: string[];
+  /** Arcs drawn now (a pen stroke), with their labels. */
+  arcs?: string[];
+  /** Where an arc's label comes from ('L<line>:<token>' or 'q:jump'); without one it is read off its two boxes. */
+  arcFrom?: Record<string, string[]>;
+  /** Jumps-row chips that drop now. */
+  chips?: string[];
+  /** The squeezed run opens (dotted run, the long arc labelled "? jumps"). */
+  run?: boolean;
+  /** The long arc's label becomes "k jumps of +d", or its total "+44". */
+  runLabel?: 'count' | 'total';
+  /** "?" boxes get their numbers, flying from these sources. */
+  fill?: Array<{ box: string; from: string[] }>;
+  /** Rainbows drawn now. */
+  pairs?: string[];
+  /** Faint rainbows for "and so on, working inwards" appear. */
+  faint?: boolean;
+  /** Odd mode: the box struck through now. */
+  strike?: string;
+  /** Odd mode: the rule's value written above the struck box. */
+  fix?: { box: string; text: string; from: string[] };
+  /** Tokens of this line's row that appear now. */
+  show?: string[];
+  /** Where each shown number comes from (see SOURCES in checks.ts). */
+  from?: Record<string, string[]>;
+  /** Lit while said: 'b:<box>', 'a:<arc>', 'c:<chip>', 'p:<pair>', 'run', 'tag:<box>', 'L<line>:<token>'. */
+  lift?: string[];
+  /** Boxes that get the answer ring now. */
+  ringBoxes?: string[];
+  /** Ring this line's row: the answer. */
+  ringRow?: boolean;
+  /** Tick this line's row (or, on a growing scene's check, the jumps row). */
+  tick?: boolean;
+  ask?: SeqAsk;
+}
+
+export type SeqLineKind =
+  | 'strip'     // the strip appears
+  | 'rule'      // arcs (and, growing, chips) drawn, no row
+  | 'diff'      // "51 − 34 = 17", "1 × 3 = 3"
+  | 'count'     // "12 − 1 = 11", "50 − 5 = 45", "45 ÷ 3 = 15", "15 + 1 = 16", "(15 − 1) ÷ 2 = 7"
+  | 'multiply'  // "11 × 4 = 44", "7 × 52 = 364"
+  | 'fill'      // a row that fills a box: "68 + 17 = 85", "15 + 44 = 59"
+  | 'pair'      // "5 + 47 = 52", with its rainbow
+  | 'middle'    // "52 ÷ 2 = 26"
+  | 'result'    // the answer, ringed
+  | 'mark'      // a move with no row: the odd box struck, the answer boxes ringed
+  | 'check';    // ticked
+
+export interface SeqLine {
+  kind: SeqLineKind;
+  /** A row's text, its tokens joined by spaces. Absent on lines with no row. */
+  text?: string;
+  tokens?: RowToken[];
+  frames: SeqFrame[];
+}
+
+export interface SequenceScene extends SceneBase {
+  board: 'sequence';
+  mode: SeqMode;
+  rule: SeqRule;
+  /** Every term the question prints, by place, exactly as printed. */
+  given: Array<{ pos: number; text: string }>;
+  /** A jump or an average stated in words by the question ('q:jump', 'q:average'). */
+  stated?: { jump?: Q; average?: Q };
+  /** Fraction or decimal print for the boxes the board fills. */
+  print: 'whole' | 'frac' | 'dec';
+  boxes: SeqBox[];
+  arcs: SeqArc[];
+  chips: SeqChip[];
+  run?: SeqRun;
+  pairs: SeqPair[];
+  /** Box ids for the tags shown at some point ("1st", "12th"). */
+  tagged: string[];
+  /** sum: how many terms; middle: how many consecutive numbers. */
+  count?: number;
+  /** sum of the first n natural, even or odd numbers. */
+  firstN?: 'natural' | 'even' | 'odd';
+  /** middle: which end is asked. */
+  pick?: 'smallest' | 'largest';
+  /** By the independent route (closed form, or adding every term), never from the frames. */
+  expect: { values: Q[]; printed: string[] };
+  /** What the question asks: the boxes in order, a total, the odd box, an end. */
+  goal: { kind: 'terms' | 'sum' | 'odd' | 'end'; boxes: string[] };
+  lines: SeqLine[];
+}
+
+/** A source on a line: 'L<n>:<token>'. */
+export function lineSource(s: string): { line: number; id: string } | null {
+  const m = /^L(\d+):(.+)$/.exec(s);
+  return m ? { line: Number(m[1]), id: m[2] } : null;
+}

@@ -168,6 +168,17 @@ export const LIVING_GROUPS: LivingGroup[] = [
       { questionId: 'G5A_INTEGERS_014', node: 'gr5_integers', title: 'Below zero and back', label: '(−6) + 9', maths: true },
     ],
   },
+  {
+    board: 'sequence',
+    name: 'Number patterns',
+    emoji: '👣',
+    blurb: 'Jumps arc from box to box along a strip',
+    lessons: [
+      { questionId: 'EXT_G5_FP_2021_005', node: 'gr5_sequences', title: 'A term far along', label: '12th term of 15, 19, 23, 27, …', paper: 'IPM 2021' },
+      { questionId: 'EXT_G5_FP_2016_008', node: 'gr5_sequences', title: 'Jumps that grow', label: '2, 7, 14, 23, 34, …', paper: 'IPM 2016' },
+      { questionId: 'PH3_EXT_G5_WS_B3_026_03_b', node: 'gr5_sequences', title: 'Add them in pairs', label: 'The first 20 natural numbers' },
+    ],
+  },
 ];
 
 /** A lesson and the group it belongs to, by question id. Null when it is not on the home. */
