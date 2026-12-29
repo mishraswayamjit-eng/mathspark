@@ -15,20 +15,29 @@
  *
  * The geometry comes from src/lib/living/journey/board.ts, the same numbers the truth
  * rules check.
+ *
+ * On the lesson stage (a wide board box, src/components/living/tape/room.ts) both journey
+ * views draw their stage layout (./stageLayout.ts): the picture enlarged as a whole with CSS
+ * zoom (every move is in the picture's own units, so nothing is measured on screen) and the
+ * working (cards and ladder) in the board type steps beside or under it. Anywhere else
+ * (phone, practice sheet, developer gallery) the board is drawn exactly as before.
  */
 
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import type { LivingBoardProps } from '../boardViews';
+import { useStageRoom } from '../tape/room';
 import { cursorsOf } from '@/lib/living/scene';
 import {
   BOARD_W, BRACE_H, CARD_H, CLOCK_H, CONV_ROW, LABEL_ROW, LEDGER_ROW, NAME_W, PAST_W, ROAD_H, TRACK_W, TRACK_X, clockX,
-  journeyBoardAt, journeyLayout, labelTop, labelWidth, ledgerLines, tokenX, type JourneyBoardState, type JourneyLayout,
-  type PlacedLabel,
+  convLines, journeyBoardAt, journeyLayout, labelTop, labelWidth, ledgerLines, tokenX, type JourneyBoardState,
+  type JourneyLayout, type PlacedLabel,
 } from '@/lib/living/journey/board';
 import type { JourneyLeg, JourneyScene } from '@/lib/living/journey/types';
 import PairBoard from './PairBoard';
-import { Brace, DONE, DRIVE_MAX_S, DRIVE_MIN_S, FILL, INK, Label, PALE, POP_S, Ring, TOKEN, type Box } from './parts';
+import { Brace, DONE, DRIVE_MAX_S, DRIVE_MIN_S, FILL, INK, Label, PALE, POP_S, Ring, StageCard, StageWork, TOKEN, TOPIC, freshSlots, widestTexts, type Box } from './parts';
+import { journeyStageLayout } from './stageLayout';
+
 
 /** Where each slot's label sits on the board (for rings). */
 function slotBoxes(scene: JourneyScene, layout: JourneyLayout): Map<string, Box> {
@@ -73,7 +82,7 @@ export default function JourneyBoard(props: LivingBoardProps<JourneyScene>) {
   return props.scene.pair ? <PairBoard {...props} /> : <TripBoard {...props} />;
 }
 
-function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingBoardProps<JourneyScene>) {
+function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion, size }: LivingBoardProps<JourneyScene>) {
   const stageRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const prevRef = useRef<JourneyBoardState | null>(null);
@@ -90,6 +99,21 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
   const all = useMemo(() => cursorsOf(scene), [scene]);
   const stepped = scene.legs.find((l) => l.steps);
 
+  // ── The room: the stage layout on a wide lesson stage, the phone board elsewhere ──
+  const room = useStageRoom(stageRef, size);
+  const st = useMemo(() => {
+    if (!room) return null;
+    const ends = [layout.convY, layout.cardY].filter((y): y is number => y !== null).map((y) => y - 4);
+    const picH = Math.min(layout.ledgerY - 6, ...ends);
+    const texts = widestTexts(scene);
+    const cards = [
+      ...convLines(scene, (slot) => texts.get(slot)),
+      ...(layout.cardY !== null ? [`Average speed = ${texts.get('avg') ?? '?'}`] : []),
+    ];
+    return journeyStageLayout(picH, cards, cards.length, ledger, room);
+  }, [room, layout, scene, ledger]);
+  const stKey = st ? `${st.mode}:${st.k}:${st.pic.x}:${st.pic.y}` : room === undefined ? 'unmeasured' : 'phone';
+
   useLayoutEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -103,14 +127,16 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
   const convText = scene.convert ? ['conv:from', 'conv:mid', `speed:${scene.legs[0]?.id}`].map((k) => state.text.get(k) ?? '').join('|') : '';
   useLayoutEffect(() => {
     const card = convRef.current;
-    if (!card) return;
+    if (!card || st) return;
     const room = BOARD_W - 12;
     setConvScale(card.offsetWidth > room ? room / card.offsetWidth : 1);
-  }, [convText]);
+  }, [convText, st]);
 
   // ── Moves ─────────────────────────────────────────────────────────────────
   useLayoutEffect(() => {
-    const board = boardRef.current;
+    // Not measured yet: the layout is about to change, so the move waits for it.
+    if (room === undefined) return;
+    const board = st ? stageRef.current : boardRef.current;
     if (!board) return;
     const q = (sel: string) => board.querySelector<HTMLElement>(sel);
     const qa = (sel: string) => Array.from(board.querySelectorAll<HTMLElement>(sel));
@@ -232,9 +258,9 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
     }
     prevRef.current = state;
     return () => tweens.forEach((tw) => tw.progress(1).kill());
-    // One run per move; the board state is derived from the cursor.
+    // One run per move (and again, still, when the layout changes); the board state is derived from the cursor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cursorKey, scale]);
+  }, [cursorKey, scale, stKey]);
 
   const distLevels = layout.distLabels.some((p) => p.level === 1) ? 2 : 1;
   const timeLevels = layout.timeLabels.some((p) => p.level === 1) ? 2 : 1;
@@ -252,21 +278,15 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
   const excludedSlots = new Set(scene.legs.filter((l) => l.excluded).map((l) => `time:${l.id}`));
   /** Where the token stands after this move: speed labels keep clear of it. */
   const tokenAt = tokenX(layout, scene, state.driven);
+  const fresh = st ? freshSlots(state) : new Set<string>();
+  const unitName = st ? `absolute text-center text-[12px] font-extrabold ${TOPIC.textDeep}` : 'absolute text-center text-[12px] font-extrabold text-ink-muted';
 
-  return (
-    <div ref={stageRef} className="relative w-full overflow-hidden" style={{ height: layout.height * scale }}>
-      <div
-        ref={boardRef}
-        className="relative mx-auto font-sans text-ink"
-        style={{ width: BOARD_W, height: layout.height, transform: `scale(${scale})`, transformOrigin: 'top left' }}
-        role="img"
-        aria-label={scene.title}
-      >
+  const picture = (
         <div style={{ visibility: state.shown ? 'visible' : 'hidden' }}>
           {/* The road */}
           <div data-strip="" className="absolute" style={{ left: 0, top: 0, width: BOARD_W, height: layout.clockY - 4 }}>
             <div
-              className="absolute text-center text-[12px] font-extrabold text-ink-muted"
+              className={unitName}
               style={{ left: 0, top: layout.roadY, width: NAME_W, height: ROAD_H, lineHeight: `${ROAD_H}px` }}
               aria-hidden="true"
             >
@@ -326,11 +346,11 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
             })}
             {layout.distLabels.map((p, k) => (
               <div key={'d' + k} data-piece-label={p.piece !== undefined ? p.slot : undefined}>
-                <Label p={p} rowY={layout.distRowY} levels={distLevels} above text={state.text.get(p.slot)} />
+                <Label p={p} rowY={layout.distRowY} levels={distLevels} above text={state.text.get(p.slot)} fresh={fresh.has(p.slot)} />
               </div>
             ))}
             {layout.roadBraceY !== null && (
-              <Brace x={TRACK_X} w={TRACK_W} y={layout.roadBraceY} text={roadBraceText} under={false} ringed={roadBraceRing} />
+              <Brace x={TRACK_X} w={TRACK_W} y={layout.roadBraceY} text={roadBraceText} under={false} ringed={roadBraceRing} fresh={fresh.has(stepped ? `dist:${stepped.id}` : 'total:dist')} />
             )}
             {/* A train: a bar from its back end (the token) up to the pole at the end of the road */}
             {scene.train && (
@@ -369,7 +389,7 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
           {/* The clock strip */}
           <div data-strip="" className="absolute" style={{ left: 0, top: layout.clockY - 4, width: BOARD_W, height: layout.ledgerY - layout.clockY }}>
             <div
-              className="absolute text-center text-[12px] font-extrabold text-ink-muted"
+              className={unitName}
               style={{ left: 0, top: 4, width: NAME_W, height: CLOCK_H, lineHeight: `${CLOCK_H}px` }}
               aria-hidden="true"
             >
@@ -427,13 +447,14 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
                     above={false}
                     text={p.slot.startsWith('unit:') ? (state.cut.size > 0 ? `1 ${timeName}` : undefined) : state.text.get(p.slot)}
                     struck={excludedSlots.has(p.slot)}
+                    fresh={fresh.has(p.slot)}
                   />
                 </div>
               ))}
               {layout.clockBraceY !== null && (
-                <Brace x={TRACK_X} w={TRACK_W} y={layout.clockBraceY} text={clockBraceText} under ringed={clockBraceRing} />
+                <Brace x={TRACK_X} w={TRACK_W} y={layout.clockBraceY} text={clockBraceText} under ringed={clockBraceRing} fresh={fresh.has(stepped ? `time:${stepped.id}` : 'total:time')} />
               )}
-              {layout.cardY !== null && (
+              {!st && layout.cardY !== null && (
                 <div
                   data-label="avg"
                   className="absolute left-1/2 -translate-x-1/2 rounded-[12px] border-2 border-ink bg-card px-[12px] text-[14px] font-extrabold whitespace-nowrap"
@@ -443,7 +464,7 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
                   {ring === 'avg' && <Ring box={{ x: 6, y: 2, w: labelWidth(`Average speed = ${avgText ?? ''}`) + 14, h: CARD_H - 14 }} />}
                 </div>
               )}
-              {layout.convY !== null && scene.convert && (
+              {!st && layout.convY !== null && scene.convert && (
                 <div
                   ref={convRef}
                   className="absolute left-1/2 rounded-[12px] border-2 border-ink bg-card px-[12px] py-[2px] text-[14px] font-extrabold whitespace-nowrap"
@@ -471,6 +492,67 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
 
           {ringBox && <div className="absolute" style={{ left: 0, top: 0 }}><Ring box={ringBox} /></div>}
         </div>
+  );
+
+  // The cards under the picture on the stage: the change of unit, the average speed.
+  const muted = (t: string | undefined) => t === '?' || t === undefined;
+  const leg0 = scene.legs[0];
+  const stageCards = st && (
+    <>
+      {layout.convY !== null && scene.convert && leg0 && (() => {
+        const from = state.text.get('conv:from');
+        const mid = state.text.get('conv:mid');
+        const to = state.text.get(`speed:${leg0.id}`);
+        const mark = (slot: string, t: string | undefined) => (
+          <span data-label={slot} className={fresh.has(slot) && !muted(t) ? 'hlw mint' : undefined} style={{ color: muted(t) ? 'var(--color-ink-muted)' : undefined }}>{t ?? '?'}</span>
+        );
+        return (
+          <StageCard st={st}>
+            {layout.convRows === 2 ? (
+              <>
+                <div><span>{from}</span> = {mark('conv:mid', mid)}</div>
+                <div>= {mark(`speed:${leg0.id}`, to)}</div>
+              </>
+            ) : (
+              <div><span>{from}</span> = {mark(`speed:${leg0.id}`, to)}</div>
+            )}
+          </StageCard>
+        );
+      })()}
+      {layout.cardY !== null && (
+        <StageCard st={st} label="avg" hidden={!avgText} muted={avgText === '?'} ring={ring === 'avg'}>
+          Average speed = <span className={fresh.has('avg') && avgText !== '?' ? 'hlw mint' : undefined}>{avgText ?? ''}</span>
+        </StageCard>
+      )}
+    </>
+  );
+
+  return (
+    <div
+      ref={stageRef}
+      data-board-fit="stage"
+      data-board-layout={st ? st.mode : undefined}
+      className={st ? 'relative w-full overflow-hidden bg-paper font-sans text-ink' : 'relative w-full overflow-hidden'}
+      style={{ height: st ? st.height : layout.height * scale }}
+      role={st ? 'img' : undefined}
+      aria-label={st ? scene.title : undefined}
+    >
+      {st ? (
+        <>
+          <div className="absolute" style={{ left: st.pic.x, top: st.pic.y, width: BOARD_W * st.k, height: st.picH * st.k }}>
+            <div className="relative" style={{ width: BOARD_W, height: st.picH, zoom: st.k }}>{picture}</div>
+          </div>
+          <StageWork st={st} ledger={ledger} state={state}>{stageCards}</StageWork>
+        </>
+      ) : (
+      <div
+        ref={boardRef}
+        className="relative mx-auto font-sans text-ink"
+        style={{ width: BOARD_W, height: layout.height, transform: `scale(${scale})`, transformOrigin: 'top left' }}
+        role="img"
+        aria-label={scene.title}
+      >
+        {picture}
 
         {ledger.map((line, i) => {
           const shown = i < state.ledger.length;
@@ -496,6 +578,7 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion }: LivingB
           );
         })}
       </div>
+      )}
     </div>
   );
 }

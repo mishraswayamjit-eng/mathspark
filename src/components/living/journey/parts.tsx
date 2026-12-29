@@ -2,11 +2,18 @@
 
 /**
  * Pieces both journey views draw (one trip: JourneyBoard; two movers: PairBoard): the
- * colours, a brace with its total, a ring round a worked-out value, and a label.
+ * colours, a brace with its total, a ring round a worked-out value, and a label; and, for the
+ * lesson stage, the working band (the cards and the ladder in the board type steps).
  */
 
-import { BOARD_W, BRACE_H, LABEL_ROW, labelTop, labelWidth, type PlacedLabel } from '@/lib/living/journey/board';
-import type { JourneyLeg } from '@/lib/living/journey/types';
+import type { ReactNode } from 'react';
+import { BOARD_W, BRACE_H, LABEL_ROW, framesOf, labelTop, labelWidth, type JourneyBoardState, type PlacedLabel } from '@/lib/living/journey/board';
+import type { JourneyLeg, JourneyScene } from '@/lib/living/journey/types';
+import { topicFamilyClasses } from '@/data/topicColors';
+import type { JourneyStage } from './stageLayout';
+
+/** Speed, distance and time are a "comparing" topic: the board's topic colour. */
+export const TOPIC = topicFamilyClasses('comparing');
 
 /** How long the token takes to drive one move, at most and at least. */
 export const DRIVE_MIN_S = 1.2;
@@ -37,7 +44,7 @@ export const INK: Record<JourneyLeg['tone'], string> = {
 
 export interface Box { x: number; y: number; w: number; h: number }
 
-export function Brace({ x, w, y, text, under, ringed }: { x: number; w: number; y: number; text: string | undefined; under: boolean; ringed: boolean }) {
+export function Brace({ x, w, y, text, under, ringed, fresh = false }: { x: number; w: number; y: number; text: string | undefined; under: boolean; ringed: boolean; fresh?: boolean }) {
   const label = text ?? '?';
   const lw = labelWidth(label) + 4;
   const lx = Math.max(-x, Math.min(BOARD_W - x - lw, w / 2 - lw / 2));
@@ -60,7 +67,7 @@ export function Brace({ x, w, y, text, under, ringed }: { x: number; w: number; 
         className="absolute text-center text-[13px] font-extrabold leading-none whitespace-nowrap"
         style={{ left: lx, width: lw, top: labelY, color: label === '?' ? 'var(--color-ink-muted)' : 'var(--color-ink)' }}
       >
-        {label}
+        {fresh ? <span className="hlw mint">{label}</span> : label}
       </div>
       {ringed && <Ring box={{ x: lx, y: labelY, w: lw, h: 13 }} />}
     </div>
@@ -86,7 +93,9 @@ export function Ring({ box }: { box: Box }) {
   );
 }
 
-export function Label({ p, rowY, levels, above, text, struck }: { p: PlacedLabel; rowY: number; levels: number; above: boolean; text: string | undefined; struck?: boolean }) {
+export function Label({ p, rowY, levels, above, text, struck, fresh = false }: {
+  p: PlacedLabel; rowY: number; levels: number; above: boolean; text: string | undefined; struck?: boolean; fresh?: boolean;
+}) {
   return (
     <div
       data-label={p.piece === undefined ? p.slot : undefined}
@@ -100,7 +109,107 @@ export function Label({ p, rowY, levels, above, text, struck }: { p: PlacedLabel
         textDecoration: struck ? 'line-through' : undefined,
       }}
     >
-      {text ?? ''}
+      {fresh && text ? <span className="hlw mint">{text}</span> : text ?? ''}
     </div>
   );
+}
+
+/** A ring drawn round the whole of its parent (a card in the stage's working band). */
+export function StageRing() {
+  return (
+    <svg
+      data-ring=""
+      aria-hidden="true"
+      className="pointer-events-none absolute overflow-visible"
+      style={{ left: -9, top: -7, width: 'calc(100% + 18px)', height: 'calc(100% + 14px)' }}
+    >
+      <rect
+        x={2}
+        y={2}
+        rx={22}
+        fill="none"
+        stroke="var(--color-success)"
+        strokeWidth={4}
+        pathLength={1}
+        style={{ width: 'calc(100% - 4px)', height: 'calc(100% - 4px)', strokeDasharray: 1 }}
+      />
+    </svg>
+  );
+}
+
+/**
+ * The working on the lesson stage: the cards (children), then the ladder of finished sums,
+ * in a band under the picture or a column beside it. Each ladder line keeps its place from
+ * the start (nothing shifts); the line this move wrote is marked with the mint highlighter.
+ */
+export function StageWork({ st, ledger, state, children }: { st: JourneyStage; ledger: string[]; state: JourneyBoardState; children?: ReactNode }) {
+  const side = st.mode === 'side';
+  const fresh = state.frame?.ledger ? state.ledger.length - 1 : -1;
+  return (
+    <div
+      className={`absolute flex flex-col ${TOPIC.border} ${side ? 'border-l-2 pl-4' : 'border-t-2 pt-3'}`}
+      style={{ left: st.work.x, top: st.work.y, width: st.work.w, gap: Math.round(st.ledgerType.px * 0.5), ...(side ? { bottom: PAD_BOTTOM } : {}) }}
+    >
+      {children && <div className={`flex flex-wrap gap-4 ${side ? 'flex-col items-start' : 'items-center'}`}>{children}</div>}
+      <div className="grid" style={{ gridTemplateColumns: `repeat(${st.cols}, minmax(0, 1fr))`, columnGap: 28, rowGap: Math.round(st.ledgerType.px * 0.2) }}>
+        {ledger.map((line, i) => {
+          const shown = i < state.ledger.length;
+          const latest = i === state.ledger.length - 1;
+          const ticked = state.tick === i;
+          return (
+            <div
+              key={i}
+              data-ledger={i}
+              className={`${st.ledgerType.cls} flex flex-wrap items-center gap-x-2 font-extrabold leading-snug [overflow-wrap:anywhere]`}
+              style={{
+                visibility: shown ? 'visible' : 'hidden',
+                opacity: shown ? (latest || ticked ? 1 : 0.6) : 0,
+                color: ticked ? 'var(--color-success)' : 'var(--color-ink)',
+                transition: 'opacity 500ms',
+                ...(st.spans.has(i) ? { gridColumn: '1 / -1' } : {}),
+              }}
+            >
+              <span className={i === fresh && !ticked ? 'hlw mint' : undefined}>{line}</span>
+              {ticked && <span data-tick="" aria-hidden="true">✓</span>}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+const PAD_BOTTOM = 16;
+
+/** A card in the stage's working band ("Average speed = 40 km/h"), in the band's card type. */
+export function StageCard({ st, label, hidden, muted, ring, children }: {
+  st: JourneyStage; label?: string; hidden?: boolean; muted?: boolean; ring?: boolean; children: ReactNode;
+}) {
+  return (
+    <div
+      data-label={label}
+      className={`${st.cardType.cls} relative rounded-control border-2 border-ink bg-card px-4 py-1 font-extrabold leading-snug [overflow-wrap:anywhere]`}
+      style={{ visibility: hidden ? 'hidden' : 'visible', color: muted ? 'var(--color-ink-muted)' : 'var(--color-ink)', maxWidth: '100%' }}
+    >
+      {children}
+      {ring && <StageRing />}
+    </div>
+  );
+}
+
+/** The longest text each slot ever shows. */
+export function widestTexts(scene: JourneyScene): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const f of framesOf(scene)) {
+    for (const w of f.write ?? []) {
+      const prev = out.get(w.at);
+      if (!prev || w.text.length > prev.length) out.set(w.at, w.text);
+    }
+  }
+  return out;
+}
+
+/** The slots this move writes: marked with the mint highlighter on the stage. */
+export function freshSlots(state: JourneyBoardState): Set<string> {
+  return new Set((state.frame?.write ?? []).map((w) => w.at));
 }
