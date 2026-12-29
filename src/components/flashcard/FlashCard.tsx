@@ -3,6 +3,8 @@
 import React, { useState, useRef, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import type { FlashCard as FlashCardType } from '@/types';
+import Icon from '@/components/ui/Icon';
+import Stamp from '@/components/ui/Stamp';
 
 const KatexRenderer = dynamic(() => import('@/components/KatexRenderer'), { ssr: false });
 
@@ -29,14 +31,28 @@ const DifficultyDots = React.memo(function DifficultyDots({ level }: { level: nu
         <div
           key={i}
           aria-hidden="true"
-          className={`w-2 h-2 rounded-full ${
-            i <= level ? 'bg-ink' : 'bg-line'
+          className={`w-2.5 h-2.5 rounded-full border-2 ${
+            i <= level ? 'bg-ink border-ink' : 'bg-card border-line'
           }`}
         />
       ))}
     </div>
   );
 });
+
+// ── The index card's paper ───────────────────────────────────────────────────
+
+// Ruled lines in pale indigo under a pink header line, like a real index card.
+// Decoration only; the words sit on top.
+const RULED: React.CSSProperties = {
+  backgroundImage:
+    'repeating-linear-gradient(to bottom, transparent 0 35px, rgb(var(--color-action-rgb) / 0.13) 35px 37px)',
+  backgroundPosition: '0 58px',
+};
+
+// The face of the card: white, ink outline, hard shadow, ruled. Phone: a tall
+// card; from `tab` a wide index card. Both faces and the cards behind share it.
+const SIZE = 'w-full max-w-[420px] aspect-[4/5] max-h-[62vh] tab:max-w-[680px] tab:aspect-[8/5] tab:max-h-none';
 
 // ── Main component ───────────────────────────────────────────────────────────
 
@@ -178,60 +194,45 @@ export default function FlashCard({
 
   const swipeIndicatorOpacity = Math.min(Math.abs(dragX) / SWIPE_THRESHOLD, 1);
 
+  // Both faces: the index card. The words are large, and larger on wide screens.
+  const face =
+    'absolute inset-0 rounded-card flex flex-col overflow-hidden bg-card border-2 border-ink shadow-hard-lg';
+
   return (
-    <div className="relative w-full flex justify-center" style={{ perspective: '1000px' }}>
+    <div className="relative w-full flex justify-center" style={{ perspective: '1200px' }}>
       {/* ── Stacked deck cards behind ──────────────────────────────────────── */}
       {deckSize >= 2 && (
         <div
-          className="absolute rounded-card bg-card border-2 border-line"
-          style={{
-            width: '85%',
-            maxWidth: 400,
-            aspectRatio: '3/4',
-            transform: 'scale(0.9) translateY(16px)',
-            zIndex: 0,
-          }}
+          aria-hidden="true"
+          className={`absolute rounded-card bg-card border-2 border-ink/40 ${SIZE}`}
+          style={{ transform: 'translate(10px, 12px)', zIndex: 0 }}
         />
       )}
       {deckSize >= 1 && (
         <div
-          className="absolute rounded-card bg-card border-2 border-line"
-          style={{
-            width: '85%',
-            maxWidth: 400,
-            aspectRatio: '3/4',
-            transform: 'scale(0.95) translateY(8px)',
-            zIndex: 1,
-          }}
+          aria-hidden="true"
+          className={`absolute rounded-card bg-card border-2 border-ink/60 ${SIZE}`}
+          style={{ transform: 'translate(5px, 6px)', zIndex: 1 }}
         />
       )}
 
-      {/* ── Swipe indicators ──────────────────────────────────────────────── */}
+      {/* ── Swipe indicators (stamps) ─────────────────────────────────────── */}
       {isDragging && dragX > 20 && (
-        <div
-          className="absolute top-8 left-8 z-50 px-4 py-2 rounded-control bg-success border-2 border-ink text-white text-title rotate-[-12deg]"
-          style={{ opacity: swipeIndicatorOpacity }}
-        >
-          Nailed it! 🎯
+        <div className="absolute top-6 left-6 z-50 pointer-events-none" style={{ opacity: swipeIndicatorOpacity }} aria-hidden="true">
+          <Stamp tone="success" icon="check" className="text-title">Nailed it!</Stamp>
         </div>
       )}
       {isDragging && dragX < -20 && (
-        <div
-          className="absolute top-8 right-8 z-50 px-4 py-2 rounded-control bg-hint border-2 border-hint-ink text-hint-ink text-title rotate-[12deg]"
-          style={{ opacity: swipeIndicatorOpacity }}
-        >
-          Still learning 📚
+        <div className="absolute top-6 right-6 z-50 pointer-events-none" style={{ opacity: swipeIndicatorOpacity }} aria-hidden="true">
+          <Stamp tone="star" icon="book" className="text-title">Still learning</Stamp>
         </div>
       )}
 
       {/* ── Main card container ───────────────────────────────────────────── */}
       <div
         ref={cardRef}
-        className="relative z-10 w-[85%] max-w-[400px] cursor-pointer select-none rounded-card "
-        style={{
-          aspectRatio: '3/4',
-          ...cardStyle,
-        }}
+        className={`relative z-10 cursor-pointer select-none rounded-card ${SIZE}`}
+        style={cardStyle}
         role="button"
         tabIndex={0}
         aria-pressed={isFlipped}
@@ -245,97 +246,79 @@ export default function FlashCard({
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
       >
-        {/* ── Flip container ────────────────────────────────────────────── */}
+        {/* ── Flip container: a simple 3D turn (instant under reduced motion) ── */}
         <div
           className="w-full h-full relative"
           style={{
             transformStyle: 'preserve-3d',
-            transform: isFlipped
-              ? 'rotateY(180deg) translateZ(40px)'
-              : 'rotateY(0deg)',
-            transition: 'transform 500ms cubic-bezier(0.4, 0.0, 0.2, 1)',
+            transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+            transition: 'transform 450ms cubic-bezier(0.4, 0.0, 0.2, 1)',
           }}
         >
           {/* ── FRONT FACE ──────────────────────────────────────────────── */}
           <div
-            className="absolute inset-0 rounded-card flex flex-col overflow-hidden bg-card border-2 border-ink shadow-hard-lg"
-            style={{
-              backfaceVisibility: 'hidden',
-              WebkitBackfaceVisibility: 'hidden',
-            }}
+            className={face}
+            style={{ ...RULED, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+            aria-hidden={isFlipped}
           >
-            {/* Top bar */}
-            <div className="flex items-center justify-between px-4 pt-4 pb-2">
-              <span
-                className="ui-chip"
-              >
-                {card.topicName}
-              </span>
+            {/* Header: the topic and how hard, over the pink line */}
+            <div className="flex items-center justify-between gap-3 px-4 tab:px-6 min-h-[58px] border-b-2 border-margin bg-card">
+              <span className="ui-chip min-w-0 truncate">{card.topicName}</span>
               <DifficultyDots level={card.difficulty} />
             </div>
 
-            {/* Center — question */}
-            <div className="flex-1 flex flex-col items-center justify-center px-6 text-center gap-3">
-              <p className="text-ink font-display text-heading">
+            {/* The question */}
+            <div className="flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-center px-5 tab:px-10 py-4 text-center gap-3">
+              <p className="text-ink font-display text-heading tab:text-stage leading-snug [overflow-wrap:anywhere]">
                 {card.front}
               </p>
               {card.formula && (
-                <div className="mt-2">
-                  <KatexRenderer
-                    latex={card.formula}
-                    displayMode
-                    className="text-ink text-heading"
-                  />
+                <div className="mt-1 max-w-full overflow-x-auto">
+                  <KatexRenderer latex={card.formula} displayMode className="text-ink text-heading" />
                 </div>
               )}
             </div>
 
-            {/* Bottom — tap hint */}
-            <div className="pb-5 text-center">
-              <p className="text-label text-ink-muted animate-pulse">
-                Tap to reveal ✨
+            {/* Tap hint */}
+            <div className="pb-4 text-center">
+              <p className="inline-flex items-center gap-1.5 text-label font-bold text-ink-muted">
+                <Icon name="replay" size={18} tone="none" />
+                Tap to reveal
               </p>
             </div>
           </div>
 
           {/* ── BACK FACE ───────────────────────────────────────────────── */}
           <div
-            className="absolute inset-0 rounded-card flex flex-col overflow-hidden bg-card border-2 border-ink shadow-hard-lg"
-            style={{
-              backfaceVisibility: 'hidden',
-              WebkitBackfaceVisibility: 'hidden',
-              transform: 'rotateY(180deg)',
-            }}
+            className={face}
+            style={{ ...RULED, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+            aria-hidden={!isFlipped}
           >
-            {/* Top — Answer label */}
-            <div className="px-4 pt-4 pb-2">
-              <span className="ui-chip">
+            <div className="flex items-center gap-3 px-4 tab:px-6 min-h-[58px] border-b-2 border-margin bg-card">
+              <span className="ui-chip bg-success-soft border-success text-success">
+                <Icon name="check" size={16} tone="none" />
                 Answer
               </span>
             </div>
 
-            {/* Center — answer text */}
-            <div className="flex-1 flex flex-col items-center justify-center px-6 text-center gap-3">
-              <p className="text-ink font-display text-heading">
+            {/* The answer */}
+            <div className="flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-center px-5 tab:px-10 py-4 text-center gap-3">
+              <p className="text-ink font-display text-heading tab:text-stage leading-snug [overflow-wrap:anywhere]">
                 {card.back}
               </p>
               {card.formula && (
-                <div className="mt-2 bg-soft rounded-note px-3 py-2">
-                  <KatexRenderer
-                    latex={card.formula}
-                    displayMode
-                    className="text-ink text-heading"
-                  />
+                <div className="mt-1 max-w-full overflow-x-auto bg-hl-mint/50 rounded-note px-3 py-2">
+                  <KatexRenderer latex={card.formula} displayMode className="text-ink text-heading" />
                 </div>
               )}
             </div>
 
-            {/* Bottom — confidence buttons slot or empty */}
-            <div className="pb-5 px-4">
+            {/* Bottom: room for the buttons below, or the swipe line */}
+            <div className="pb-4 px-4">
               {showConfidenceSlot ? (
-                <div className="h-14" /> // Placeholder for external confidence buttons
+                <div className="h-2" />
               ) : (
-                <p className="text-center text-caption text-ink-muted">
+                <p className="text-center text-caption font-bold text-ink-muted">
                   Swipe right = Got it · Swipe left = Review again
                 </p>
               )}

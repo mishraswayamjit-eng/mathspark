@@ -6,19 +6,18 @@ import { useFlashcardDeck } from '@/hooks/useFlashcardDeck';
 import dynamic from 'next/dynamic';
 import TimerCircle from './TimerCircle';
 import ProgressDots from './ProgressDots';
-import Confetti from '@/components/Confetti';
-import Sparky from '@/components/Sparky';
+import {
+  GameScreen, GameTopBar, GameLoading, CountChip, SessionEnd, StatTile, LevelledUpList,
+  XpEarned, BigNumber, GameOption, KeysHint, type BoxTransition, type OptionState,
+} from './GameParts';
 import Button from '@/components/ui/Button';
 import { cardClass } from '@/components/ui/Card';
-import LoadingState from '@/components/ui/LoadingState';
-import { StatusPill, type RowTone } from '@/components/ui/ListRow';
 import { useSounds } from '@/hooks/useSounds';
 import {
   generateQuizQuestions,
   calculatePoints,
   getComboMultiplier,
   type QuizQuestion,
-  type QuizOption,
 } from '@/lib/quizBlitz';
 import { useConceptSuggestions } from '@/hooks/useConceptSuggestions';
 import WhatsNextSheet from '@/components/WhatsNextSheet';
@@ -37,21 +36,9 @@ interface CardWithProgress extends FlashCard {
   streakOnCard: number;
 }
 
-interface BoxTransition {
-  cardId: string;
-  cardFront: string;
-  oldBox: number;
-  newBox: number;
-  leveledUp: boolean;
-  reachedMastery: boolean;
-}
-
 type Phase = 'loading' | 'playing' | 'feedback' | 'complete';
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D'];
-const BOX_NAMES = ['New', 'Rookie', 'Rising', 'Strong', 'Expert', 'Master'];
-// One pill tone per Leitner box (New … Master), from the role tokens.
-const BOX_TONES: RowTone[] = ['neutral', 'hint', 'action', 'strong', 'strong', 'success'];
 
 // ── Quiz Complete Screen ─────────────────────────────────────────────────────
 
@@ -82,82 +69,50 @@ function QuizComplete({
   const mins = Math.floor(duration / 60);
   const secs = duration % 60;
   const promoted = transitions.filter((t) => t.leveledUp);
-  const mastered = transitions.filter((t) => t.reachedMastery);
 
   return (
-    <div className="fixed inset-0 z-50 bg-paper flex flex-col items-center justify-center px-6 animate-fade-in overflow-y-auto">
-      {pct >= 80 && <Confetti />}
-
-      <div className={pct >= 70 ? 'animate-sparky-dance' : 'animate-sparky-bounce'}>
-        <Sparky mood={pct >= 70 ? 'celebrating' : pct >= 40 ? 'happy' : 'encouraging'} size={80} />
-      </div>
-
-      <h1 className="text-display text-ink mt-3 mb-1">
-        {pct >= 80 ? 'Quiz master!' : pct >= 60 ? 'Great blitz!' : 'Good try!'}
-      </h1>
-
-      {/* Score + XP */}
-      <p className="font-display text-display text-ink bg-star border-2 border-ink rounded-control px-5 py-1 tabular-nums mb-1">{score}</p>
-      <p className="text-caption font-bold text-ink-muted mb-1">points</p>
-      {sessionXP && sessionXP.total > 0 && (
-        <div className="flex items-center gap-1.5 mb-5">
-          <span className="text-label font-black text-ink bg-star border-2 border-ink rounded-full px-3 py-0.5">+{sessionXP.total} XP</span>
-          {sessionXP.streakBonus > 0 && (
-            <span className="text-caption font-bold text-ink-muted">({sessionXP.streakMultiplier}x streak)</span>
+    <SessionEnd
+      mood={pct >= 70 ? 'cheering' : pct >= 40 ? 'hello' : 'kind'}
+      dance={pct >= 70}
+      confetti={pct >= 80}
+      title={pct >= 80 ? 'Quiz master!' : pct >= 60 ? 'Great blitz!' : 'Good try!'}
+      big={
+        <div className="grid gap-2 justify-items-center">
+          <BigNumber value={score} label="points" />
+          {sessionXP && sessionXP.total > 0 ? (
+            <XpEarned
+              xp={sessionXP.total}
+              note={sessionXP.streakBonus > 0 ? `(${sessionXP.streakMultiplier}x streak)` : undefined}
+            />
+          ) : null}
+        </div>
+      }
+      stats={
+        <div className="grid grid-cols-2 lap:grid-cols-4 gap-2.5">
+          <StatTile icon="target" value={`${pct}%`} label="Accuracy" tone="text-success" />
+          <StatTile icon="check" value={`${correctCount}/${totalQuestions}`} label="Correct" />
+          <StatTile icon="streak" value={maxCombo} label="Max combo" />
+          <StatTile icon="clock" value={mins > 0 ? `${mins}m` : `${secs}s`} label="Time" />
+        </div>
+      }
+      details={
+        <LevelledUpList
+          promoted={promoted}
+          limit={4}
+          heading={`${promoted.length} card${promoted.length > 1 ? 's' : ''} levelled up`}
+        />
+      }
+      actions={
+        <>
+          <Button full icon="replay" onClick={onPlayAgain}>Play again</Button>
+          {suggestions && suggestions.length > 0 ? (
+            <WhatsNextSheet suggestions={suggestions} />
+          ) : (
+            <Button variant="secondary" full onClick={onDone}>Done</Button>
           )}
-        </div>
-      )}
-      {(!sessionXP || sessionXP.total <= 0) && <div className="mb-5" />}
-
-      {/* Stats grid */}
-      <div className="grid grid-cols-4 gap-2 w-full max-w-sm mb-5">
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-title text-success tabular-nums">{pct}%</p>
-          <p className="text-caption font-bold text-ink-muted">Accuracy</p>
-        </div>
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-title text-ink tabular-nums">{correctCount}/{totalQuestions}</p>
-          <p className="text-caption font-bold text-ink-muted">Correct</p>
-        </div>
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-title text-ink tabular-nums">🔥{maxCombo}</p>
-          <p className="text-caption font-bold text-ink-muted">Max combo</p>
-        </div>
-        <div className={cardClass({ pad: 'sm', className: 'text-center' })}>
-          <p className="font-display text-title text-ink tabular-nums">
-            {mins > 0 ? `${mins}m` : `${secs}s`}
-          </p>
-          <p className="text-caption font-bold text-ink-muted">Time</p>
-        </div>
-      </div>
-
-      {/* Transitions */}
-      {promoted.length > 0 && (
-        <div className="w-full max-w-sm bg-success-soft border-2 border-success rounded-control px-3 py-2.5 mb-3">
-          <p className="text-label text-success mb-1">
-            ⬆️ {promoted.length} card{promoted.length > 1 ? 's' : ''} levelled up
-          </p>
-          {promoted.slice(0, 4).map((t) => (
-            <div key={t.cardId} className="flex items-center gap-2 py-0.5">
-              <span className="text-caption font-bold text-ink truncate flex-1">{t.cardFront}</span>
-              <StatusPill label={BOX_NAMES[t.oldBox] ?? 'New'} tone={BOX_TONES[t.oldBox]} />
-              <span className="text-ink-muted text-caption" aria-hidden="true">→</span>
-              <StatusPill label={BOX_NAMES[t.newBox] ?? 'New'} tone={BOX_TONES[t.newBox]} />
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Buttons */}
-      <div className="w-full max-w-sm space-y-3 pb-8">
-        <Button full onClick={onPlayAgain}>Play again ⚡</Button>
-        {suggestions && suggestions.length > 0 ? (
-          <WhatsNextSheet suggestions={suggestions} />
-        ) : (
-          <Button variant="secondary" full onClick={onDone}>Done</Button>
-        )}
-      </div>
-    </div>
+        </>
+      }
+    />
   );
 }
 
@@ -445,13 +400,7 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
   // ── Render: Loading ────────────────────────────────────────────────────────
 
   if (phase === 'loading') {
-    return (
-      <div className="min-h-screen bg-paper">
-        <div className="max-w-lg mx-auto px-4 pt-6">
-          <LoadingState label="Getting your quiz ready" />
-        </div>
-      </div>
-    );
+    return <GameLoading title="Quiz Blitz" label="Getting your quiz ready" />;
   }
 
   // ── Render: Complete ───────────────────────────────────────────────────────
@@ -496,160 +445,101 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
   const correctOption = q.options.find((o) => o.isCorrect);
   const comboMult = getComboMultiplier(combo);
 
-  return (
-    <div className="min-h-screen bg-paper flex flex-col">
-      {/* ── Top bar ────────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-40 bg-ink px-4 py-2.5">
-        <div className="flex items-center justify-between max-w-md mx-auto">
-          <button
-            onClick={() => {
-              if (currentIndex > 0) saveSession();
-              router.push('/flashcards');
-            }}
-            aria-label="Close" className="w-12 h-12 -ml-3 -my-1 rounded-tile flex items-center justify-center text-white text-title active:scale-95 transition-transform"
-          >
-            <span aria-hidden="true">✕</span>
-          </button>
+  const optionState = (id: string, isCorrect: boolean): OptionState => {
+    if (!isAnswered) return 'open';
+    if (isCorrect) return 'right';
+    if (selectedOption === id) return 'picked';
+    return 'faded';
+  };
 
-          <div className="flex items-center gap-3">
-            {/* Score */}
-            <div className="flex items-center gap-1 relative">
-              <span className="text-caption font-bold text-star tabular-nums">{score} pts</span>
-              {/* Points popup */}
+  return (
+    <GameScreen>
+      <GameTopBar
+        title={deckName}
+        icon="target"
+        sub="Quiz Blitz"
+        onClose={() => {
+          if (currentIndex > 0) saveSession();
+          router.push('/flashcards');
+        }}
+        closeLabel="Close"
+        progress={<ProgressDots total={questions.length} current={currentIndex} completed={currentIndex} />}
+        right={
+          <>
+            {/* Score, with the points just won floating up */}
+            <CountChip icon="star" tone="star">
+              {score} pts
               {pointsPopup && (
                 <span
                   key={pointsPopup.key}
-                  className="absolute -top-5 left-1/2 -translate-x-1/2 text-caption font-black text-star animate-xp-float"
+                  aria-hidden="true"
+                  className="absolute -top-5 left-1/2 -translate-x-1/2 text-caption font-black text-ink bg-star border-2 border-ink rounded-full px-1.5 animate-xp-float"
                 >
                   +{pointsPopup.points}
                 </span>
               )}
-            </div>
-
-            {/* Combo */}
+            </CountChip>
             {combo >= 3 && (
-              <span className="text-caption font-black text-star animate-pulse tabular-nums">
-                🔥{combo} ({comboMult}x)
-              </span>
+              <CountChip icon="streak" className="hidden min-[420px]:inline-flex">
+                {combo} ({comboMult}x)
+              </CountChip>
             )}
+            <CountChip>
+              {currentIndex + 1}/{questions.length}
+            </CountChip>
+          </>
+        }
+      />
+
+      <div className="mx-auto w-full max-w-[880px] grid gap-4 tab:gap-5">
+        {/* The question, with its timer */}
+        <div className={cardClass({ pop: true, pad: 'lg', className: 'w-full text-center grid justify-items-center gap-3' })}>
+          <div className="flex items-center justify-center gap-3 flex-wrap">
+            <TimerCircle totalMs={q.timeLimitMs} remainingMs={timeRemaining} size={56} />
+            <span className="ui-chip">{q.topicName}</span>
+            <div className="flex gap-1" role="img" aria-label={`Difficulty ${q.difficulty} of 3`}>
+              {[1, 2, 3].map((d) => (
+                <span
+                  key={d}
+                  aria-hidden="true"
+                  className={`w-2.5 h-2.5 rounded-full border-2 ${d <= q.difficulty ? 'bg-ink border-ink' : 'bg-card border-line'}`}
+                />
+              ))}
+            </div>
           </div>
-
-          <span className="text-caption font-bold text-white/70 tabular-nums">
-            {currentIndex + 1}/{questions.length}
-          </span>
-        </div>
-
-        <div className="max-w-md mx-auto mt-2">
-          <ProgressDots total={questions.length} current={currentIndex} completed={currentIndex} />
-        </div>
-      </div>
-
-      {/* ── Question area ──────────────────────────────────────────────────── */}
-      <div className="flex-1 flex flex-col items-center px-4 py-4 max-w-md mx-auto w-full">
-        {/* Timer */}
-        <div className="mb-4">
-          <TimerCircle
-            totalMs={q.timeLimitMs}
-            remainingMs={timeRemaining}
-            size={52}
-          />
-        </div>
-
-        {/* Topic + difficulty */}
-        <div className="flex items-center gap-2 mb-3">
-          <span className="ui-chip">
-            {q.topicName}
-          </span>
-          <div className="flex gap-0.5">
-            {[1, 2, 3].map((d) => (
-              <div
-                key={d}
-                className={`w-1.5 h-1.5 rounded-full ${d <= q.difficulty ? 'bg-ink' : 'bg-line'}`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Question text */}
-        <div className={cardClass({ pop: true, pad: 'lg', className: 'w-full mb-5 text-center' })}>
-          <p className="text-ink text-question leading-relaxed">
+          <p className="text-ink font-display text-heading tab:text-stage leading-snug [overflow-wrap:anywhere]">
             {q.cardFront}
           </p>
           {q.cardFormula && (
-            <div className="mt-3">
-              <KatexRenderer
-                latex={q.cardFormula}
-                displayMode
-                className="text-ink text-title"
-              />
+            <div className="max-w-full overflow-x-auto">
+              <KatexRenderer latex={q.cardFormula} displayMode className="text-ink text-title" />
             </div>
           )}
         </div>
 
         {/* ── Options ───────────────────────────────────────────────────────── */}
-        <div className="w-full space-y-2.5">
-          {q.options.map((opt) => {
-            let bgClass = 'bg-card border-line';
-            let textClass = 'text-ink';
-            let labelBg = 'bg-soft';
-
-            if (isAnswered) {
-              if (opt.isCorrect) {
-                bgClass = 'bg-success-soft border-success';
-                textClass = 'text-success';
-                labelBg = 'bg-card';
-              } else if (selectedOption === opt.id && !opt.isCorrect) {
-                bgClass = 'bg-retry-soft border-retry';
-                textClass = 'text-retry';
-                labelBg = 'bg-card';
-              } else {
-                bgClass = 'bg-card border-line opacity-40';
-                textClass = 'text-ink';
-              }
-            }
-
-            return (
-              <button
-                key={opt.id}
-                onClick={() => handleAnswer(opt.id)}
-                disabled={isAnswered}
-                className={`w-full min-h-[56px] flex items-center gap-3 rounded-control px-4 py-3 border-2 transition-[colors,border-color,transform] ${bgClass} ${
-                  isAnswered ? 'cursor-default' : 'active:scale-[0.97]'
-                }`}
-              >
-                <span
-                  className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-label font-black ${labelBg} ${textClass}`}
-                >
-                  {opt.id}
-                </span>
-                <span className={`text-body font-bold text-left flex-1 ${textClass}`}>
-                  {opt.text}
-                </span>
-                {isAnswered && opt.isCorrect && (
-                  <span className="text-success font-black flex-shrink-0" aria-hidden="true">✓</span>
-                )}
-                {isAnswered && selectedOption === opt.id && !opt.isCorrect && (
-                  <span className="text-retry font-black flex-shrink-0" aria-hidden="true">✗</span>
-                )}
-              </button>
-            );
-          })}
+        <div className="grid gap-2.5 tab:grid-cols-2 tab:gap-3">
+          {q.options.map((opt) => (
+            <GameOption
+              key={opt.id}
+              id={opt.id}
+              text={opt.text}
+              state={optionState(opt.id, opt.isCorrect)}
+              disabled={isAnswered}
+              onPick={() => handleAnswer(opt.id)}
+            />
+          ))}
         </div>
 
         {/* Timeout message */}
         {isAnswered && selectedOption === null && (
-          <div className="mt-4 text-center">
-            <p className="text-label text-ink">
-              Time&apos;s up! The answer was: {correctOption?.text}
-            </p>
-          </div>
+          <p role="status" className="ui-hint text-body font-bold text-center">
+            Time&apos;s up! The answer was: {correctOption?.text}
+          </p>
         )}
 
-        {/* Keyboard hint (desktop) */}
-        <p className="mt-4 text-caption text-ink-muted hidden sm:block">
-          Press A, B, C or D to answer
-        </p>
+        <KeysHint>Press A, B, C or D to answer</KeysHint>
       </div>
-    </div>
+    </GameScreen>
   );
 }

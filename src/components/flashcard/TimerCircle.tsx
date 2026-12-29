@@ -6,11 +6,14 @@ interface TimerCircleProps {
   size?: number;
 }
 
+// The question timer in Quiz Blitz: an ink-rimmed dial that empties. Indigo
+// while there is time, sunflower yellow when it is low (never red). The pulse
+// in the last seconds is off under reduced motion.
 export default function TimerCircle({ totalMs, remainingMs, size = 56 }: TimerCircleProps) {
   const pct = totalMs > 0 ? Math.max(0, remainingMs / totalMs) : 0;
   const seconds = Math.ceil(remainingMs / 1000);
 
-  const r = (size - 8) / 2;
+  const r = (size - 10) / 2;
   const circumference = 2 * Math.PI * r;
   const offset = circumference * (1 - pct);
 
@@ -21,8 +24,10 @@ export default function TimerCircle({ totalMs, remainingMs, size = 56 }: TimerCi
   const pulse = seconds <= 3 && seconds > 0;
 
   return (
-    <div className={`relative flex-shrink-0 ${pulse ? 'animate-pulse' : ''}`}>
+    <div className={`relative flex-shrink-0 rounded-full bg-card ${pulse ? 'motion-safe:animate-pulse' : ''}`}>
       <svg width={size} height={size} role="img" aria-label={`${seconds} seconds left`}>
+        {/* Ink rim */}
+        <circle cx={size / 2} cy={size / 2} r={size / 2 - 1} fill="none" stroke="currentColor" strokeWidth={2} className="text-ink" />
         {/* Background ring */}
         <circle
           cx={size / 2}
@@ -56,7 +61,7 @@ export default function TimerCircle({ totalMs, remainingMs, size = 56 }: TimerCi
           fill="currentColor"
           fontSize={size * 0.36}
           fontWeight="900"
-          className="tabular-nums text-ink"
+          className="tabular-nums text-ink font-display"
         >
           {seconds}
         </text>
