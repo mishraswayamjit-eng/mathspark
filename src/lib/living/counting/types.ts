@@ -203,8 +203,8 @@ export type CountMiss =
   | { kind: 'boundCounted'; at: number }
   /** A 0 in the first box: "0739" is really "739". */
   | { kind: 'zeroLeads'; shown: string }
-  /** Page 10 in the one-digit band, or the band edge taken wrongly. */
-  | { kind: 'bandEdge'; page: number }
+  /** Page 10 put in the one-digit band (band 'b1'), or left out of the two-digit band ('b2'). */
+  | { kind: 'bandEdge'; page: number; band: string }
   /** The counts added, not multiplied. */
   | { kind: 'added'; sum: number };
 

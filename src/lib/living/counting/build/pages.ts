@@ -56,7 +56,7 @@ export function buildPages(input: PagesInput): CountScene {
     choices: r1.choices,
     answer: r1.answer,
     ifNot: 'Page 10 already needs two digits, a 1 and a 0. And there is no page 0. So the one-digit pages are 1 to 9.',
-    lopsided: { [r1.choices.indexOf('pages 1 to 10')]: { kind: 'bandEdge', page: 10 } },
+    lopsided: { [r1.choices.indexOf('pages 1 to 10')]: { kind: 'bandEdge', page: 10, band: 'b1' } },
   };
   const b1Row = add(row('b1', 'band', binary(b1.pages, '×', 1, b1.total)));
   frames.push({
@@ -80,7 +80,7 @@ export function buildPages(input: PagesInput): CountScene {
       choices: r2.choices,
       answer: r2.answer,
       ifNot: `Take away the 9 pages before page 10, not 10 of them: ${b2.hi} take away 9 leaves ${b2.pages}.`,
-      lopsided: { [r2.choices.indexOf(String(b2.pages - 1))]: { kind: 'bandEdge', page: 10 } },
+      lopsided: { [r2.choices.indexOf(String(b2.pages - 1))]: { kind: 'bandEdge', page: 10, band: 'b2' } },
     },
   });
   frames.push({
