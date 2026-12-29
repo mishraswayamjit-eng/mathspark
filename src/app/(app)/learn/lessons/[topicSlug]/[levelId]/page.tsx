@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import PageHeader from '@/components/ui/PageHeader';
 import EmptyState from '@/components/ui/EmptyState';
+import { WidePage } from '@/components/ui/PageColumn';
 import LessonViewer from '@/components/lesson/LessonViewer';
 import LessonQuiz from '@/components/lesson/LessonQuiz';
 import LessonComplete from '@/components/lesson/LessonComplete';
@@ -122,35 +123,36 @@ export default function LessonSessionPage({
 
   if (error || !level) {
     return (
-      <div className="min-h-screen bg-paper pb-24">
+      <WidePage className="min-h-screen pb-24 tab:pb-12">
         <PageHeader title="Concept lessons" backHref="/learn/lessons" backLabel="Back" />
-        <div className="max-w-lg mx-auto px-4 pt-5">
+        <div className="px-4 pt-5 tab:pt-1 max-w-[560px]">
           <EmptyState
             mood="thinking"
             title="Level not found"
             action={{ label: 'Back to Lessons', href: '/learn/lessons' }}
           />
         </div>
-      </div>
+      </WidePage>
     );
   }
 
   return (
-    <div className="min-h-screen bg-paper pb-24">
+    <WidePage className="min-h-screen pb-6 tab:pb-10">
       <PageHeader
-        title={<><span aria-hidden="true">{level.emoji} </span>{level.label}</>}
+        title={level.label}
         backHref={`/learn/lessons/${topicSlug}`}
         backLabel="Back"
         right={
           phase !== 'complete' ? (
-            <span className="shrink-0 text-caption text-white/70">
+            <span className="shrink-0 text-caption font-extrabold text-white">
               {phase === 'lessons' ? 'Learning' : 'Quiz'}
             </span>
           ) : undefined
         }
       />
 
-      <div className="max-w-lg mx-auto px-4 pt-5">
+      {/* The lesson stage: the slide or question large, Back / Continue / Check under it. */}
+      <div className="px-3 pt-5 tab:px-0 tab:pt-1">
         {phase === 'lessons' && (
           <LessonViewer
             lessons={level.lessons}
@@ -175,6 +177,6 @@ export default function LessonSessionPage({
           />
         )}
       </div>
-    </div>
+    </WidePage>
   );
 }
