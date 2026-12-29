@@ -7,7 +7,13 @@ import StepByStep from '@/components/StepByStep';
 import Sparky from '@/components/Sparky';
 import Confetti from '@/components/Confetti';
 import Button from '@/components/ui/Button';
-import Card from '@/components/ui/Card';
+import IconButton from '@/components/ui/IconButton';
+import Icon from '@/components/ui/Icon';
+import Note from '@/components/ui/Note';
+import Stamp from '@/components/ui/Stamp';
+import Stage from '@/components/ui/Stage';
+import ActionBar from '@/components/ui/ActionBar';
+import { WidePage } from '@/components/ui/PageColumn';
 import StreakCounter from '@/components/progress/StreakCounter';
 import { useSounds } from '@/hooks/useSounds';
 import {
@@ -25,6 +31,7 @@ import type { Question, AnswerKey, StepItem } from '@/types';
 import { usageDayKey } from '@/lib/sharedUtils';
 import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
 import DailySkeleton from './DailySkeleton';
+import { PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
 
 // ── Adapt JSON question → QuestionCard's Question type ───────────────────────
 
@@ -249,87 +256,90 @@ export default function DailyChallengePage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4 text-center">
-        <Sparky mood="thinking" size={64} />
-        <p className="text-label text-ink font-bold">{error}</p>
-        <Button onClick={() => window.location.reload()}>Try again</Button>
-        <Button variant="secondary" href="/home">Back to Home</Button>
-      </div>
+      <CenteredMoment mood="thinking">
+        <p className="text-body text-ink font-bold">{error}</p>
+        <div className="grid gap-3 w-full max-w-sm">
+          <Button full onClick={() => window.location.reload()}>Try again</Button>
+          <Button variant="secondary" full href="/home">Back to Home</Button>
+        </div>
+      </CenteredMoment>
     );
   }
 
   // ── Sending the answers ────────────────────────────────────────────────────
   if (phase === 'saving') {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4 text-center" role="status">
-        <Sparky mood="thinking" size={64} />
-        <p className="text-label font-bold text-ink-muted animate-pulse">Adding up your score...</p>
-      </div>
+      <CenteredMoment mood="thinking" status>
+        <p className="text-body font-bold text-ink-muted animate-pulse">Adding up your score...</p>
+      </CenteredMoment>
     );
   }
 
   if (phase === 'saveFailed') {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4 text-center">
-        <Sparky mood="encouraging" size={64} />
-        <p className="text-label text-ink font-bold">
+      <CenteredMoment mood="encouraging">
+        <p className="text-body text-ink font-bold">
           We could not save your challenge just now. Your answers are safe here. Let&apos;s try again!
         </p>
-        <Button onClick={() => void finish(picks)}>Try again</Button>
-        <Button variant="secondary" href="/home">Back to Home</Button>
-      </div>
+        <div className="grid gap-3 w-full max-w-sm">
+          <Button full onClick={() => void finish(picks)}>Try again</Button>
+          <Button variant="secondary" full href="/home">Back to Home</Button>
+        </div>
+      </CenteredMoment>
     );
   }
 
   if (phase === 'stale') {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4 text-center">
-        <Sparky mood="happy" size={64} />
-        <p className="text-label text-ink font-bold">
+      <CenteredMoment mood="happy">
+        <p className="text-body text-ink font-bold">
           A new day has begun, and a fresh challenge is ready for you!
         </p>
-        <Button onClick={() => window.location.reload()}>Play today&apos;s challenge</Button>
-        <Button variant="secondary" href="/home">Back to Home</Button>
-      </div>
+        <div className="grid gap-3 w-full max-w-sm">
+          <Button full onClick={() => window.location.reload()}>Play today&apos;s challenge</Button>
+          <Button variant="secondary" full href="/home">Back to Home</Button>
+        </div>
+      </CenteredMoment>
     );
   }
 
   // ── Already completed today ────────────────────────────────────────────────
   if (phase === 'already') {
     return (
-      <div className="min-h-screen flex flex-col items-center px-6 py-8 gap-6 max-w-lg mx-auto">
-        <div className="text-center space-y-2">
-          <div className="text-5xl" aria-hidden="true">✅</div>
-          <h1 className="text-heading text-ink">
-            Today&apos;s Daily Challenge is done!
-          </h1>
-          {prevResult && (
-            <p className="text-label font-bold text-ink-muted">
-              You scored <span className="font-extrabold text-success">{prevResult.score}/{prevResult.total}</span>
-            </p>
-          )}
-        </div>
-
-        {streakDays !== null && <StreakCounter days={streakDays} />}
-
-        <Card className="flex items-start gap-3 w-full">
-          <Sparky mood="happy" size={40} />
-          <p className="text-label font-bold text-ink pt-1">
-            Come back tomorrow for a fresh challenge! 🌟
-          </p>
-        </Card>
-
-        {monthTheme && (
-          <div className="bg-soft rounded-full px-4 py-1.5 border-2 border-line">
-            <span className="text-caption font-extrabold text-ink">{monthTheme}</span>
+      <WidePage className="min-h-screen px-4 pt-8 pb-[calc(32px_+_var(--shell-bottom,0px))] tab:px-0 tab:pb-8">
+        <div className="mx-auto w-full max-w-[1100px] grid gap-5 tab:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] tab:gap-7 tab:items-start">
+          <div className="ui-card ui-card-pop p-6 tab:p-8 grid justify-items-center gap-3 text-center">
+            <Stamp tone="success" icon="check">Done</Stamp>
+            <h1 className="font-display text-heading tab:text-display text-ink">
+              Today&apos;s Daily Challenge is done!
+            </h1>
+            {prevResult && (
+              <p className="text-body font-bold text-ink-muted">
+                You scored <span className="font-extrabold text-success">{prevResult.score}/{prevResult.total}</span>
+              </p>
+            )}
           </div>
-        )}
 
-        <div className="flex flex-col gap-3 w-full mt-2">
-          <Button href="/home" full>Back to Home</Button>
-          <Button href="/practice" variant="secondary" full>Practise more</Button>
+          <div className="grid gap-4">
+            {streakDays !== null && <StreakCounter days={streakDays} />}
+
+            <Note sparky="happy" sparkySize={56}>
+              Come back tomorrow for a fresh challenge!
+            </Note>
+
+            {monthTheme && (
+              <span className="justify-self-start rounded-full bg-soft px-4 py-1.5 border-2 border-line text-caption font-extrabold text-ink">
+                {monthTheme}
+              </span>
+            )}
+
+            <div className="grid gap-3 w-full mt-1">
+              <Button href="/home" full icon="home">Back to Home</Button>
+              <Button href="/practice" variant="secondary" full icon="practise">Practise more</Button>
+            </div>
+          </div>
         </div>
-      </div>
+      </WidePage>
     );
   }
 
@@ -340,199 +350,260 @@ export default function DailyChallengePage() {
     const earned = xpLine(outcome);
 
     return (
-      <div className="min-h-screen flex flex-col items-center px-6 py-8 gap-5 max-w-lg mx-auto animate-stage-crossfade">
+      <WidePage className="min-h-screen px-4 pt-8 pb-[calc(32px_+_var(--shell-bottom,0px))] tab:px-0 tab:pb-8 animate-stage-crossfade">
         {showConfetti && <Confetti onDone={() => setShowConfetti(false)} />}
 
-        {/* Sparky celebrating */}
-        <div className="animate-sparky-dance">
-          <Sparky mood={mood} size={100} />
-        </div>
+        <div className="mx-auto w-full max-w-[1100px] grid gap-5 tab:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] tab:gap-7 tab:items-start">
+          <div className="ui-card ui-card-pop p-6 tab:p-8 grid justify-items-center gap-4 text-center">
+            {/* Sparky celebrating */}
+            <div className="animate-sparky-dance">
+              <Sparky mood={mood} size={100} />
+            </div>
 
-        {/* Score */}
-        <div className="text-center space-y-2">
-          <div className={`text-6xl font-extrabold ${score >= 3 ? 'text-success' : 'text-ink'}`}>
-            {score}/{total}
+            {/* Score */}
+            <div className="space-y-2">
+              <div className={`font-display text-board leading-none ${score >= 3 ? 'text-success' : 'text-ink'}`}>
+                {score}/{total}
+              </div>
+              <p className="text-body font-bold text-ink-muted">
+                {score === total ? 'Perfect score!' : `${score} correct`}
+              </p>
+              {earned && (
+                outcome.xpAwarded > 0 ? (
+                  <Stamp tone="star" icon="star" className="text-label">{earned}</Stamp>
+                ) : (
+                  <p className="text-label font-bold text-ink-muted">{earned}</p>
+                )
+              )}
+            </div>
+
+            {/* Result dots */}
+            <ul className="flex gap-2 justify-center" aria-label="How each question went">
+              {outcome.results.map((correct, i) => (
+                <li
+                  key={i}
+                  aria-label={`Question ${i + 1}: ${correct ? 'got it' : 'not yet'}`}
+                  className={`w-9 h-9 rounded-full flex items-center justify-center border-2 font-extrabold text-body ${
+                    correct ? 'bg-success-soft border-success text-success' : 'bg-retry-soft border-retry text-retry'
+                  }`}
+                >
+                  {correct ? <Icon name="check" size={18} tone="none" /> : <span aria-hidden="true">·</span>}
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="text-label font-bold text-ink-muted">
-            {score === total ? 'Perfect score!' : `${score} correct`}
-          </p>
-          {earned && (
-            <p className={outcome.xpAwarded > 0 ? 'text-title font-extrabold text-ink' : 'text-label font-bold text-ink-muted'}>
-              {outcome.xpAwarded > 0 && <span aria-hidden="true">⭐ </span>}
-              {earned}
-            </p>
-          )}
-        </div>
 
-        {/* Milestone */}
-        {newMilestone && (
-          <div className="bg-star rounded-card px-5 py-3 border-2 border-ink text-center animate-pop-in">
-            <p className="text-title font-extrabold text-ink">{newMilestone}</p>
-            <p className="text-caption font-extrabold text-ink mt-0.5">New milestone unlocked!</p>
+          <div className="grid gap-4">
+            {/* Milestone */}
+            {newMilestone && (
+              <div className="bg-star rounded-card px-5 py-3 border-2 border-ink shadow-hard-sm text-center animate-pop-in">
+                <p className="text-title font-extrabold text-ink">{newMilestone}</p>
+                <p className="text-caption font-extrabold text-ink mt-0.5">New milestone unlocked!</p>
+              </div>
+            )}
+
+            {/* Streak */}
+            <StreakCounter days={outcome.streak} />
+
+            {/* Sparky message */}
+            <Note sparky={mood} sparkySize={56}>{sparkyText}</Note>
+
+            {/* Fun fact */}
+            {challenge?.funFact && (
+              <div className="bg-card rounded-card px-4 py-3 border-2 border-line w-full">
+                <p className="text-label font-extrabold text-ink-muted mb-1 inline-flex items-center gap-1.5">
+                  <Icon name="lightbulb" size={20} tone="hint" /> Fun fact
+                </p>
+                <p className="text-body font-semibold text-ink">{challenge.funFact}</p>
+              </div>
+            )}
+
+            {/* Actions */}
+            <div className="grid gap-3 w-full mt-1">
+              <Button href="/home" full icon="home">Back to Home</Button>
+            </div>
           </div>
-        )}
-
-        {/* Streak */}
-        <StreakCounter days={outcome.streak} />
-
-        {/* Sparky message */}
-        <Card className="flex items-start gap-3 w-full">
-          <Sparky mood={mood} size={40} />
-          <p className="text-label font-bold text-ink pt-1">{sparkyText}</p>
-        </Card>
-
-        {/* Fun fact */}
-        {challenge?.funFact && (
-          <div className="bg-soft rounded-card px-4 py-3 border-2 border-line w-full">
-            <p className="text-caption font-extrabold text-ink-muted mb-1"><span aria-hidden="true">💡</span> Fun fact</p>
-            <p className="text-label font-semibold text-ink">{challenge.funFact}</p>
-          </div>
-        )}
-
-        {/* Result dots */}
-        <ul className="flex gap-2 justify-center" aria-label="How each question went">
-          {outcome.results.map((correct, i) => (
-            <li
-              key={i}
-              aria-label={`Question ${i + 1}: ${correct ? 'got it' : 'not yet'}`}
-              className={`w-8 h-8 rounded-full flex items-center justify-center border-2 font-extrabold text-body ${
-                correct ? 'bg-success-soft border-success text-success' : 'bg-retry-soft border-retry text-retry'
-              }`}
-            >
-              <span aria-hidden="true">{correct ? '✓' : '·'}</span>
-            </li>
-          ))}
-        </ul>
-
-        {/* Actions */}
-        <div className="flex flex-col gap-3 w-full mt-2">
-          <Button href="/home" full>Back to Home</Button>
         </div>
-      </div>
+      </WidePage>
     );
   }
 
   // ── Quiz in progress ──────────────────────────────────────────────────────
   if (!challenge) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center px-6 gap-4 text-center">
-        <Sparky mood="thinking" size={64} />
-        <p className="text-label text-ink-muted font-bold">
+      <CenteredMoment mood="thinking">
+        <p className="text-body text-ink-muted font-bold">
           {grade !== null
             ? `There is no daily challenge for Grade ${grade} today.`
             : 'There is no daily challenge today.'}
         </p>
         <Button href="/home">Back to Home</Button>
-      </div>
+      </CenteredMoment>
     );
   }
 
   const currentQuestion = challenge.questions[currentIdx];
   const adaptedQuestion = adaptQuestion(currentQuestion, challenge.challengeId);
   const totalQ = challenge.questions.length;
-  const progressPct = ((currentIdx + (answered ? 1 : 0)) / totalQ) * 100;
+  const doneCount = currentIdx + (answered ? 1 : 0);
   const isLast = currentIdx + 1 >= totalQ;
 
+  // The same stage as a practice session (practice.html): the question card on
+  // the stage, the answer panel inside it once answered, the one button that
+  // moves on in an ActionBar (fixed at the bottom on a phone, under the stage
+  // from `tab`), and Sparky's note, the streak and the month's theme in the side pane.
   return (
-    <div className="min-h-screen flex flex-col px-4 py-6 max-w-lg mx-auto" style={{ paddingBottom: answered ? '50vh' : '80px' }}>
+    <WidePage className="min-h-screen px-4 pt-4 pb-[calc(24px_+_var(--shell-bottom,0px))] tab:px-0 tab:pt-7 tab:pb-10">
+      <div className="mx-auto w-full max-w-[1320px]">
       {/* Mini confetti on correct */}
       {showMiniConfetti && <Confetti variant="mini" onDone={() => setShowMiniConfetti(false)} />}
 
-      {/* Header */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <span className="text-xl" aria-hidden="true">🎯</span>
-          <h1 className="text-title text-ink">Daily Challenge</h1>
+      {/* Header: back, the title, the progress */}
+      <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 mb-4 tab:grid-cols-[auto_minmax(0,auto)_minmax(0,1fr)] tab:gap-x-4 tab:mb-5">
+        <IconButton label="Back to practice" icon="back" href="/practice" />
+        <div className="min-w-0 flex items-center gap-2">
+          <Icon name="calendar" size={28} tone="star" className="hidden tab:block" />
+          <h1 className="font-display text-title tab:text-heading text-ink truncate">Daily Challenge</h1>
         </div>
-        {streakDays !== null && <StreakCounter days={streakDays} compact />}
-      </div>
-
-      {/* Month theme */}
-      {monthTheme && (
-        <div className="bg-soft rounded-full px-3 py-1 border-2 border-line self-start mb-4">
-          <span className="text-caption font-extrabold text-ink">{monthTheme}</span>
-        </div>
-      )}
-
-      {/* Progress bar */}
-      <div className="w-full ui-meter h-3 mb-5">
-        <div
-          className="bg-action h-full rounded-full transition-[width] duration-500 ease-out"
-          style={{ width: `${progressPct}%` }}
-        />
-      </div>
-
-      {/* Question counter */}
-      <p className="text-caption font-bold text-ink-muted mb-3 text-center">
-        Question {currentIdx + 1} of {totalQ}
-      </p>
-
-      {/* Question card */}
-      <QuestionCard
-        question={adaptedQuestion}
-        answered={answered}
-        selected={selected}
-        onAnswer={handleAnswer}
-      />
-
-      {/* ── Sliding bottom panel (answer sheet) ── */}
-      {answered && (
-        <div
-          className={`fixed bottom-0 left-[var(--shell-left,0px)] right-0 max-w-lg mx-auto z-[60] animate-slide-up overflow-y-auto rounded-t-card border-t-2 border-ink ${
-            isCorrect ? 'bg-success-soft' : 'bg-retry-soft'
-          }`}
-          style={{ maxHeight: '50vh' }}
-        >
-          <div className="px-4 pt-4 pb-6 space-y-3">
-            {isCorrect ? (
-              <>
-                <div className="flex items-center gap-3 border-l-4 border-success pl-3">
-                  <div className="animate-sparky-dance flex-shrink-0">
-                    <Sparky mood="celebrating" size={44} />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-body font-extrabold text-ink">{PRAISE[currentIdx % PRAISE.length]}</p>
-                  </div>
-                </div>
-                <Button variant="good" full onClick={handleNext}>
-                  {isLast ? 'See results' : 'Next'}
-                </Button>
-              </>
-            ) : (
-              <>
-                <div className="flex items-center gap-3 border-l-4 border-retry pl-3">
-                  <div className="flex-shrink-0">
-                    <Sparky mood="encouraging" size={44} />
-                  </div>
-                  <p className="text-body font-extrabold text-retry">
-                    Not quite! Let&apos;s think about this together.
-                  </p>
-                </div>
-
-                {/* Hints */}
-                {hintLevel > 0 && (
-                  <HintSystem
-                    hint1={adaptedQuestion.hint1}
-                    hint2={adaptedQuestion.hint2}
-                    hint3={adaptedQuestion.hint3}
-                    level={hintLevel}
-                    onLevelUp={setHintLevel}
-                  />
-                )}
-
-                {/* Step by step */}
-                {adaptedQuestion.stepByStep.length > 0 && (
-                  <StepByStep steps={adaptedQuestion.stepByStep} />
-                )}
-
-                <Button variant="retry" full onClick={handleNext}>
-                  {isLast ? 'See results' : 'Got it'}
-                </Button>
-              </>
-            )}
+        {streakDays !== null && (
+          <div className="col-start-3 row-start-1 tab:hidden">
+            <StreakCounter days={streakDays} compact />
           </div>
+        )}
+        <div className="col-span-3 row-start-2 min-w-0 tab:col-span-1 tab:row-start-1 tab:col-start-3">
+          {/* The progress: one segment per question */}
+          <div className="grid items-center gap-1" style={{ gridTemplateColumns: `repeat(${Math.max(1, totalQ)}, minmax(0, 1fr))` }} aria-hidden="true">
+            {Array.from({ length: totalQ }, (_, i) => (
+              <span
+                key={i}
+                className={`block rounded-full ${
+                  i < doneCount
+                    ? 'h-3 border-2 border-ink bg-action'
+                    : i === currentIdx
+                      ? 'h-[18px] border-[2.5px] border-ink bg-hl'
+                      : 'h-3 border-2 border-line bg-card'
+                }`}
+              />
+            ))}
+          </div>
+          <p className="mt-1 text-caption font-extrabold text-ink-muted">
+            Question {currentIdx + 1} of {totalQ}
+          </p>
         </div>
-      )}
-    </div>
+      </header>
+
+      <Stage
+        className={PRACTICE_STAGE_CLS}
+        stage={
+          <QuestionCard
+            stage
+            question={adaptedQuestion}
+            answered={answered}
+            selected={selected}
+            onAnswer={handleAnswer}
+            footerSlot={answered ? (
+              <div
+                className={`rounded-card border-2 p-4 tab:p-5 grid gap-3 animate-card-pop ${
+                  isCorrect ? 'bg-success-soft border-success/40' : 'bg-retry-soft border-retry/40'
+                }`}
+              >
+                {isCorrect ? (
+                  <div className="flex items-center gap-3">
+                    <div className="animate-sparky-dance flex-shrink-0">
+                      <Sparky mood="celebrating" size={52} />
+                    </div>
+                    <p className="flex-1 font-display text-title tab:text-heading text-success">{PRAISE[currentIdx % PRAISE.length]}</p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="flex items-center gap-3">
+                      <div className="flex-shrink-0">
+                        <Sparky mood="encouraging" size={52} />
+                      </div>
+                      <p className="flex-1 font-display text-title tab:text-heading text-retry">
+                        Not quite! Let&apos;s think about this together.
+                      </p>
+                    </div>
+
+                    {/* Hints */}
+                    {hintLevel > 0 && (
+                      <HintSystem
+                        hint1={adaptedQuestion.hint1}
+                        hint2={adaptedQuestion.hint2}
+                        hint3={adaptedQuestion.hint3}
+                        level={hintLevel}
+                        onLevelUp={setHintLevel}
+                      />
+                    )}
+
+                    {/* Step by step */}
+                    {adaptedQuestion.stepByStep.length > 0 && (
+                      <StepByStep steps={adaptedQuestion.stepByStep} />
+                    )}
+                  </>
+                )}
+              </div>
+            ) : undefined}
+          />
+        }
+        footer={answered ? (
+          <ActionBar aria-label="Question actions" className="pr-16 tab:pr-0">
+            <Button
+              variant={isCorrect ? 'good' : 'primary'}
+              iconEnd="arrow-right"
+              className="flex-1 tab:flex-none tab:min-w-[200px]"
+              onClick={handleNext}
+            >
+              {isCorrect ? (isLast ? 'See results' : 'Next') : (isLast ? 'See results' : 'Got it')}
+            </Button>
+          </ActionBar>
+        ) : undefined}
+        side={
+          <div className="grid gap-4 tab:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] tab:items-start min-[1180px]:grid-cols-1">
+            <Note sparky="hello" sparkySize={56}>
+              {totalQ} questions, new every day. Take your time with each one.
+            </Note>
+            <div className="grid gap-3 content-start">
+              {streakDays !== null && (
+                <div className="hidden tab:block">
+                  <StreakCounter days={streakDays} />
+                </div>
+              )}
+              {/* Month theme */}
+              {monthTheme && (
+                <span className="justify-self-start rounded-full bg-soft px-3 py-1 border-2 border-line text-caption font-extrabold text-ink">
+                  {monthTheme}
+                </span>
+              )}
+            </div>
+          </div>
+        }
+      />
+      </div>
+    </WidePage>
+  );
+}
+
+/** A screen with one thing to say: Sparky, the words and the buttons, on a card in the middle. */
+function CenteredMoment({
+  mood,
+  status = false,
+  children,
+}: {
+  mood: 'happy' | 'thinking' | 'encouraging';
+  /** Announce the words as a status (a wait). */
+  status?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <WidePage className="min-h-screen flex items-center justify-center px-4 py-8 tab:px-0">
+      <div
+        className="ui-card ui-card-pop w-full max-w-[560px] p-6 tab:p-8 flex flex-col items-center gap-4 text-center"
+        role={status ? 'status' : undefined}
+      >
+        <Sparky mood={mood} size={72} />
+        {children}
+      </div>
+    </WidePage>
   );
 }
