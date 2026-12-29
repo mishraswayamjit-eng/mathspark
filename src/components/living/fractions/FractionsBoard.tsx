@@ -396,11 +396,16 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
 
     // The written working beside the wall: the newest line in view.
     if (work) {
-      // Scrolled to the top of a whole line, so no line is cut in half at the top edge.
+      // Scrolled to the top of a whole line, so no line is cut in half at the top edge: room
+      // under the last line lets the scroll stop there.
+      const spacer = work.querySelector<HTMLElement>('[data-wspacer]');
+      if (spacer) spacer.style.height = '0px';
+      const max = work.scrollHeight - work.clientHeight;
       let to = 0;
-      if (work.scrollHeight > work.clientHeight) {
-        const tops = Array.from(work.querySelectorAll<HTMLElement>('[data-wentry]')).map((e) => Math.max(0, e.offsetTop - 4));
-        to = tops.find((t) => work.scrollHeight - t <= work.clientHeight) ?? Math.max(0, work.scrollHeight - work.clientHeight);
+      if (max > 0) {
+        const tops = Array.from(work.querySelectorAll<HTMLElement>('[data-wentry]')).map((e) => Math.max(0, e.offsetTop - 6));
+        to = tops.find((t) => t >= max) ?? max;
+        if (spacer) spacer.style.height = Math.ceil(to - max) + 'px';
       }
       if (forward && Math.abs(work.scrollTop - to) > 1) track(gsap.to(work, { scrollTop: to, duration: 0.5, ease: 'power2.inOut' }));
       else work.scrollTop = to;
@@ -859,6 +864,7 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
             </div>
           );
         })}
+        <div data-wspacer="" aria-hidden="true" className="shrink-0" />
       </div>
     );
   }
