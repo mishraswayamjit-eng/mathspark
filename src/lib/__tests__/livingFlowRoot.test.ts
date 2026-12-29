@@ -81,10 +81,11 @@ describe('linear generator: the square root of the unknown', () => {
       '√x + 10 = 22', '√x = 12', 'x = 144', '√144 + 10 = 22', '12 + 10 = 22', '22 = 22',
     ]);
     const s = scene('√x + 10 = 22');
-    // √x is squared to x and 12 to 144, each from its own working note.
+    // √x is squared to x and 12 to 144, each from its own working note (no letter beside a
+    // × sign: in the board's font the two look alike).
     const square = s.lines[2];
     expect(square.frames[0].ask?.choices[square.frames[0].ask.answer]).toBe('Square both sides');
-    expect(square.frames.flatMap((f) => f.notes ?? []).filter((n) => n.kind === 'value').map((n) => n.text)).toEqual(['√x × √x', '12 × 12']);
+    expect(square.frames.flatMap((f) => f.notes ?? []).filter((n) => n.kind === 'value').map((n) => n.text)).toEqual(['(√x)(√x)', '12 × 12']);
     expect(square.frames[square.frames.length - 1].ring).toBe(true);
     expect(s.lines[1].frames.some((f) => f.ring)).toBe(false);
   });
@@ -158,9 +159,9 @@ describe('truth rules for the square-root shape bite', () => {
     expect(sceneProblems(bad)).toContain('line 3 (√121 + 10 = 22): left side is not worth the first line\'s left side');
     // A squaring note that does not come to x.
     const note = JSON.parse(JSON.stringify(base)) as FlowScene;
-    const n = note.lines[2].frames.flatMap((f) => f.notes ?? []).find((x) => x.text === '√x × √x');
-    n!.text = '√x × 2';
-    expect(sceneProblems(note).some((p) => p.includes('note "√x × 2" is not +x'))).toBe(true);
+    const n = note.lines[2].frames.flatMap((f) => f.notes ?? []).find((x) => x.text === '(√x)(√x)');
+    n!.text = '(√x)(2)';
+    expect(sceneProblems(note).some((p) => p.includes('note "(√x)(2)" is not +x'))).toBe(true);
   });
 
   it('the scene must end on the squared answer, ringed', () => {

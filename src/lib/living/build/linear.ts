@@ -745,15 +745,16 @@ function build(input: LinearSceneInput): FlowScene {
       {
         say: 'To undo a square root, we square both sides: we multiply each side by itself.',
         notes: [
-          { id: s1, text: '× ' + letter, place: 'above', at: X.id, kind: 'op', ink: 'op' },
-          { id: s2, text: '× ' + un, place: 'above', at: valueId, kind: 'op', ink: 'op' },
+          // "( )²": square what is here. (A letter beside a × sign reads as two × signs in the board's font.)
+          { id: s1, text: '( )²', place: 'above', at: X.id, kind: 'op', ink: 'op' },
+          { id: s2, text: '( )²', place: 'above', at: valueId, kind: 'op', ink: 'op' },
         ],
         ask,
       },
       {
         say: `${cap(spoken)} times ${spoken} is ${variable}.`,
         lift: [X.id],
-        notes: [{ id: w1, text: `${letter} × ${letter}`, place: 'slot', at: vx.id, kind: 'value', ink: 'a', from: [X.id, 'note:' + s1] }],
+        notes: [{ id: w1, text: `(${letter})(${letter})`, place: 'slot', at: vx.id, kind: 'value', ink: 'a', from: [X.id, 'note:' + s1] }],
         show: [vx.id, 'eq'],
         from: { [vx.id]: ['note:' + w1] },
         focus: [vx.id],
