@@ -1,318 +1,202 @@
 import { test, expect } from '../fixtures/auth';
+import type { Page } from '@playwright/test';
 import { waitForDataLoad, carryOnIfOpen } from '../helpers/wait';
-import { createMockTest } from '../helpers/api';
+import { freshOpenQuickTestId } from '../helpers/api';
+
+// Starting a test is limited to 5 per child per 10 minutes, and the API hands
+// back the open test instead of starting another. So the tests below share one
+// open quick test with time left (the one already open, or a new one started
+// through the API), and leave it open.
+let openTestId: string | null = null;
+
+async function openSharedTest(page: Page): Promise<void> {
+  if (!openTestId) openTestId = await freshOpenQuickTestId(page);
+  await page.goto(`/test/${openTestId}`, { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('button', { name: 'Exit test' })).toBeVisible({ timeout: 60_000 });
+  await waitForDataLoad(page);
+}
+
+/** The answer buttons (A to D) of the question on screen. */
+function answerButton(page: Page, key: 'A' | 'B' | 'C' | 'D') {
+  return page.locator('button[aria-pressed]').filter({ has: page.getByText(key, { exact: true }) }).first();
+}
+
+/** The counter button in the action bar ("Q3/15 · 2 answered") that opens the navigator. */
+function counterButton(page: Page) {
+  return page.getByRole('button', { name: /^Q\d+\/\d+/ });
+}
 
 test.describe('Test Hub', () => {
-  test('test hub shows test type options', async ({ authenticatedPage: page }) => {
+  test('test hub shows the heading and the quick test', async ({ authenticatedPage: page }) => {
     await page.goto('/test', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
     await expect(page.getByRole('heading', { name: 'Tests', exact: true })).toBeVisible();
-    await expect(page.getByText(/Quick test/i).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Quick test', exact: true })).toBeVisible();
   });
 
   test('test hub shows all test types', async ({ authenticatedPage: page }) => {
     await page.goto('/test', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const testTypes = ['Quick test', 'Full mock', 'Past papers'];
-    for (const type of testTypes) {
-      const visible = await page
-        .getByText(type, { exact: false })
-        .first()
-        .isVisible({ timeout: 5_000 })
-        .catch(() => false);
-      expect(visible).toBeTruthy();
+    for (const type of ['Quick test', 'Full mock', 'Past papers']) {
+      await expect(page.getByRole('heading', { name: type, exact: true })).toBeVisible();
     }
+    await expect(page.getByRole('button', { name: /start quick test/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /start full mock/i })).toBeVisible();
   });
 
   test('test history page loads', async ({ authenticatedPage: page }) => {
     await page.goto('/test/history', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
-    await expect(page.getByText('Test History')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Test history' })).toBeVisible();
   });
 });
 
 test.describe('Test Creation & UI', () => {
-  test('create a test and see test page', async ({ authenticatedPage: page }) => {
+  test('"Start quick test" opens a test', async ({ authenticatedPage: page }) => {
     await page.goto('/test', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const startButton = page.locator('button').filter({ hasText: /start/i }).first();
+    const startButton = page.getByRole('button', { name: /start quick test/i });
     await expect(startButton).toBeVisible({ timeout: 10_000 });
     await startButton.click();
     await carryOnIfOpen(page);
 
-    await page.waitForURL(/\/test\//, { timeout: 20_000 });
-    await waitForDataLoad(page);
-
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(10);
+    await page.waitForURL(/\/test\/[^/]+$/, { timeout: 90_000 });
+    await expect(page.getByRole('button', { name: 'Exit test' })).toBeVisible({ timeout: 60_000 });
+    await expect(answerButton(page, 'A')).toBeVisible();
   });
 
   test('timer visible on test page', async ({ authenticatedPage: page }) => {
-    await page.goto('/test', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    await page.locator('button').filter({ hasText: /start/i }).first().click();
-    await carryOnIfOpen(page);
-    await page.waitForURL(/\/test\//, { timeout: 20_000 });
-    await waitForDataLoad(page);
-
-    const timer = page.locator('text=/⏱|\\d+:\\d+/');
-    await expect(timer.first()).toBeVisible({ timeout: 10_000 });
+    await openSharedTest(page);
+    await expect(page.getByRole('timer')).toHaveText(/\d+:\d{2}/);
   });
 
   test('question counter visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/test', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    await page.locator('button').filter({ hasText: /start/i }).first().click();
-    await carryOnIfOpen(page);
-    await page.waitForURL(/\/test\//, { timeout: 20_000 });
-    await waitForDataLoad(page);
-
-    const counter = page.locator('text=/✎\\s*(Answered\\s*)?\\d+\\/\\d+/');
-    await expect(counter.first()).toBeVisible({ timeout: 10_000 });
+    await openSharedTest(page);
+    // "✎ 0/15" in the header: the pencil is decorative, "Answered" is for screen readers
+    await expect(page.getByText(/Answered\s*\d+\/\d+/).first()).toBeVisible();
+    await expect(counterButton(page)).toBeVisible();
   });
 });
 
 test.describe('Test — answer selection', () => {
   test('click option A selects it', async ({ authenticatedPage: page }) => {
-    await page.goto('/test', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    await page.locator('button').filter({ hasText: /start/i }).first().click();
-    await carryOnIfOpen(page);
-    await page.waitForURL(/\/test\//, { timeout: 20_000 });
-    await waitForDataLoad(page);
-
-    const optionA = page.locator('button').filter({ has: page.locator('text=/^A$/') }).first();
-    const hasOption = await optionA.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasOption) {
-      test.skip(true, 'Option A button not found');
-      return;
-    }
+    await openSharedTest(page);
+    const optionA = answerButton(page, 'A');
+    if ((await optionA.getAttribute('aria-pressed')) === 'true') await optionA.click();
+    await expect(optionA).toHaveAttribute('aria-pressed', 'false');
 
     await optionA.click();
-
     await expect(optionA).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('clicking same option deselects it', async ({ authenticatedPage: page }) => {
-    // Use API to create test directly (avoids slow UI click + navigation)
-    const testId = await createMockTest(page).catch(() => null);
-    if (!testId) { test.skip(true, 'Could not create test via API'); return; }
+    await openSharedTest(page);
+    const optionB = answerButton(page, 'B');
+    if ((await optionB.getAttribute('aria-pressed')) !== 'true') await optionB.click();
+    await expect(optionB).toHaveAttribute('aria-pressed', 'true');
 
-    await page.goto(`/test/${testId}`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const optionA = page.locator('button').filter({ has: page.locator('text=/^A$/') }).first();
-    const hasOption = await optionA.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasOption) {
-      test.skip(true, 'Option A button not found');
-      return;
-    }
-
-    // Select
-    await optionA.click();
-    await page.waitForTimeout(300);
-
-    // Deselect
-    await optionA.click();
-    await page.waitForTimeout(300);
-
-    await expect(optionA).toHaveAttribute('aria-pressed', 'false');
+    await optionB.click();
+    await expect(optionB).toHaveAttribute('aria-pressed', 'false');
   });
 });
 
 test.describe('Test — flag & navigator', () => {
   test('flag button toggles between Flag and Flagged', async ({ authenticatedPage: page }) => {
-    const testId = await createMockTest(page).catch(() => null);
-    if (!testId) { test.skip(true, 'Could not create test via API'); return; }
+    await openSharedTest(page);
+    const flagBtn = page.getByRole('button', { name: /^(Flag|Flagged)$/ });
+    if ((await flagBtn.getAttribute('aria-pressed')) === 'true') await flagBtn.click();
+    await expect(flagBtn).toHaveText('Flag');
 
-    await page.goto(`/test/${testId}`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const flagBtn = page.locator('button').filter({ hasText: /flag/i }).first();
-    const hasFlag = await flagBtn.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasFlag) {
-      test.skip(true, 'Flag button not found');
-      return;
-    }
-
-    // Click to flag
     await flagBtn.click();
-    await page.waitForTimeout(300);
-    await expect(page.getByText(/flagged/i).first()).toBeVisible({ timeout: 3_000 });
+    await expect(flagBtn).toHaveText('Flagged');
+    await expect(flagBtn).toHaveAttribute('aria-pressed', 'true');
 
-    // Click again to unflag
-    const flaggedBtn = page.locator('button').filter({ hasText: /flagged/i }).first();
-    await flaggedBtn.click();
-    await page.waitForTimeout(300);
-    await expect(page.getByText('Flag').first()).toBeVisible({ timeout: 3_000 });
+    await flagBtn.click();
+    await expect(flagBtn).toHaveText('Flag');
+    await expect(flagBtn).toHaveAttribute('aria-pressed', 'false');
   });
 
-  test('navigator button opens Question Navigator modal', async ({ authenticatedPage: page }) => {
-    const testId = await createMockTest(page).catch(() => null);
-    if (!testId) { test.skip(true, 'Could not create test via API'); return; }
-
-    await page.goto(`/test/${testId}`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const navButton = page.locator('button').filter({ hasText: /Q\d+/i }).first();
-    const hasNav = await navButton.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasNav) {
-      test.skip(true, 'Navigator button not found');
-      return;
-    }
-
-    await navButton.click();
-    await expect(page.getByText('Question Navigator')).toBeVisible({ timeout: 5_000 });
+  test('the counter button opens the question navigator', async ({ authenticatedPage: page }) => {
+    await openSharedTest(page);
+    await counterButton(page).click();
+    const dialog = page.getByRole('dialog', { name: 'Question navigator' });
+    await expect(dialog).toBeVisible({ timeout: 5_000 });
+    await dialog.getByRole('button', { name: 'Close the question navigator' }).click();
+    await expect(dialog).toBeHidden();
   });
 
-  test('navigator shows answered/flagged/unanswered counts', async ({
-    authenticatedPage: page,
-  }) => {
-    const testId = await createMockTest(page).catch(() => null);
-    if (!testId) { test.skip(true, 'Could not create test via API'); return; }
-
-    await page.goto(`/test/${testId}`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const navButton = page.locator('button').filter({ hasText: /Q\d+/i }).first();
-    const hasNav = await navButton.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasNav) {
-      test.skip(true, 'Navigator button not found');
-      return;
-    }
-
-    await navButton.click();
-    await page.waitForTimeout(500);
-
-    await expect(page.getByText(/answered/i).first()).toBeVisible({ timeout: 5_000 });
-    await expect(page.getByText(/unanswered/i).first()).toBeVisible({ timeout: 5_000 });
+  test('navigator shows answered and flagged counts and the colour key', async ({ authenticatedPage: page }) => {
+    await openSharedTest(page);
+    await counterButton(page).click();
+    const dialog = page.getByRole('dialog', { name: 'Question navigator' });
+    await expect(dialog).toBeVisible({ timeout: 5_000 });
+    await expect(dialog.getByText(/^Answered: \d+\/\d+$/)).toBeVisible();
+    await expect(dialog.getByText(/^Flagged: \d+$/)).toBeVisible();
+    await expect(dialog.getByRole('list', { name: 'What the colours mean' })).toBeVisible();
   });
 
-  test('clicking Q number in navigator jumps to that question', async ({
-    authenticatedPage: page,
-  }) => {
-    const testId = await createMockTest(page).catch(() => null);
-    if (!testId) { test.skip(true, 'Could not create test via API'); return; }
+  test('tapping a question number in the navigator jumps to it', async ({ authenticatedPage: page }) => {
+    await openSharedTest(page);
+    await counterButton(page).click();
+    const dialog = page.getByRole('dialog', { name: 'Question navigator' });
+    await expect(dialog).toBeVisible({ timeout: 5_000 });
 
-    await page.goto(`/test/${testId}`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const navButton = page.locator('button').filter({ hasText: /Q\d+/i }).first();
-    const hasNav = await navButton.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasNav) {
-      test.skip(true, 'Navigator not found');
-      return;
-    }
-
-    await navButton.click();
-    await page.waitForTimeout(500);
-
-    // Click question 2 in the grid
-    const q2 = page.getByText('2', { exact: true }).last();
-    await q2.click().catch(() => {});
-    await page.waitForTimeout(500);
-
-    const pageText = await page.textContent('body');
-    expect(pageText).toBeTruthy();
+    await dialog.getByRole('button', { name: /^Question 2,/ }).click();
+    await expect(dialog).toBeHidden();
+    await expect(counterButton(page)).toHaveText(/^Q2\//);
   });
 });
 
 test.describe('Test — submit & quit', () => {
-  test('submit shows confirmation modal with counts', async ({ authenticatedPage: page }) => {
-    const testId = await createMockTest(page).catch(() => null);
-    if (!testId) { test.skip(true, 'Could not create test via API'); return; }
+  test('Next reaches the last question, where Submit opens the confirmation with counts', async ({ authenticatedPage: page }) => {
+    await openSharedTest(page);
 
-    await page.goto(`/test/${testId}`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+    const counterText = (await counterButton(page).textContent()) ?? '';
+    const total = Number(/^Q\d+\/(\d+)/.exec(counterText)?.[1]);
+    expect(total).toBeGreaterThan(1);
 
-    // Navigate to last Q with → button repeatedly
-    const nextBtn = page.locator('button').filter({ hasText: /→/ }).first();
-    for (let i = 0; i < 20; i++) {
-      const hasNext = await nextBtn.isVisible({ timeout: 1_000 }).catch(() => false);
-      if (!hasNext) break;
-      const text = await nextBtn.textContent();
-      if (/submit/i.test(text ?? '')) break;
+    const nextBtn = page.getByRole('button', { name: /^next$/i });
+    const submitBtn = page.getByRole('button', { name: /^submit$/i });
+    for (let i = 0; i < total && (await nextBtn.isVisible()); i++) {
       await nextBtn.click();
-      await page.waitForTimeout(200);
     }
+    await expect(counterButton(page)).toHaveText(new RegExp(`^Q${total}/${total}`));
+    await expect(nextBtn).toBeHidden();
+    await expect(submitBtn).toBeVisible();
 
-    const submitBtn = page.locator('button').filter({ hasText: /submit/i }).first();
-    const hasSubmit = await submitBtn.isVisible({ timeout: 3_000 }).catch(() => false);
-    if (hasSubmit) {
-      await submitBtn.click();
-      await page.waitForTimeout(500);
+    await submitBtn.click();
+    const dialog = page.getByRole('dialog', { name: 'Ready to submit?' });
+    await expect(dialog).toBeVisible({ timeout: 5_000 });
+    await expect(dialog.getByText('Questions attempted')).toBeVisible();
+    await expect(dialog.getByText('Unanswered', { exact: true })).toBeVisible();
+    await expect(dialog.getByRole('button', { name: /submit test/i })).toBeVisible();
 
-      await expect(
-        page.getByText(/ready to submit/i).first(),
-      ).toBeVisible({ timeout: 5_000 });
-
-      const modalText = await page.textContent('body');
-      expect(modalText).toMatch(/attempted|unanswered/i);
-    }
+    // Leave the shared test open for the tests that follow
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+    await expect(dialog).toBeHidden();
   });
 
-  test('quit button shows leave confirmation', async ({ authenticatedPage: page }) => {
-    const testId = await createMockTest(page).catch(() => null);
-    if (!testId) { test.skip(true, 'Could not create test via API'); return; }
+  test('"Exit test" asks before leaving', async ({ authenticatedPage: page }) => {
+    await openSharedTest(page);
+    await page.getByRole('button', { name: 'Exit test' }).click();
 
-    await page.goto(`/test/${testId}`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const backBtn = page.locator('button').filter({ hasText: /←/ }).first();
-    const hasBack = await backBtn.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasBack) {
-      test.skip(true, 'Back button not found');
-      return;
-    }
-
-    await backBtn.click();
-    await page.waitForTimeout(500);
-
-    await expect(
-      page.getByText(/leave the test/i).first(),
-    ).toBeVisible({ timeout: 5_000 });
-
-    await expect(
-      page.locator('button').filter({ hasText: /keep going/i }).first(),
-    ).toBeVisible({ timeout: 3_000 });
-    await expect(
-      page.locator('button').filter({ hasText: /leave/i }).first(),
-    ).toBeVisible({ timeout: 3_000 });
+    const dialog = page.getByRole('dialog', { name: 'Leave the test?' });
+    await expect(dialog).toBeVisible({ timeout: 5_000 });
+    await expect(dialog.getByRole('button', { name: 'Keep going' })).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Leave for now' })).toBeVisible();
   });
 
-  test('keep going dismisses quit modal', async ({ authenticatedPage: page }) => {
-    const testId = await createMockTest(page).catch(() => null);
-    if (!testId) { test.skip(true, 'Could not create test via API'); return; }
+  test('"Keep going" closes the leave question', async ({ authenticatedPage: page }) => {
+    await openSharedTest(page);
+    await page.getByRole('button', { name: 'Exit test' }).click();
 
-    await page.goto(`/test/${testId}`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const backBtn = page.locator('button').filter({ hasText: /←/ }).first();
-    const hasBack = await backBtn.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasBack) {
-      test.skip(true, 'Back button not found');
-      return;
-    }
-
-    await backBtn.click();
-    await page.waitForTimeout(500);
-
-    const keepGoing = page.locator('button').filter({ hasText: /keep going/i }).first();
-    const hasModal = await keepGoing.isVisible({ timeout: 5_000 }).catch(() => false);
-    if (!hasModal) {
-      test.skip(true, 'Quit modal did not appear');
-      return;
-    }
-
-    await keepGoing.click();
-    await page.waitForTimeout(500);
-
-    await expect(page.getByText(/leave the test/i).first()).toBeHidden({ timeout: 3_000 });
+    const dialog = page.getByRole('dialog', { name: 'Leave the test?' });
+    await expect(dialog).toBeVisible({ timeout: 5_000 });
+    await dialog.getByRole('button', { name: 'Keep going' }).click();
+    await expect(dialog).toBeHidden({ timeout: 3_000 });
+    await expect(page).toHaveURL(new RegExp(`/test/${openTestId}$`));
   });
 });
