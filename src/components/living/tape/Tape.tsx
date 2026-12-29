@@ -46,12 +46,18 @@ export interface TapeProps {
   pxPerUnit: number;
   /** Width kept for the bar's name on the left, so bars drawn together start in one column. */
   nameWidth?: number;
+  /**
+   * The outline's width in px (default 2). A board drawn larger as a whole (the bar board on
+   * the lesson stage) passes a thinner one, so the outline stays a pen line when enlarged.
+   */
+  line?: number;
   className?: string;
 }
 
-export default function Tape({ bar, pxPerUnit, nameWidth = 0, className }: TapeProps) {
+export default function Tape({ bar, pxPerUnit, nameWidth = 0, line, className }: TapeProps) {
   const boxes = partBoxes(bar, pxPerUnit);
   const total = boxes.length > 0 ? boxes[boxes.length - 1].x + boxes[boxes.length - 1].w : 0;
+  const edge = line ?? 2;
   return (
     <div className={`flex items-center ${className ?? ''}`} data-tape={bar.id}>
       {nameWidth > 0 && (
@@ -61,7 +67,7 @@ export default function Tape({ bar, pxPerUnit, nameWidth = 0, className }: TapeP
       )}
       <div
         className="relative shrink-0 rounded-[8px] border-2 border-ink overflow-hidden bg-card"
-        style={{ width: total + 4, height: TAPE_HEIGHT_PX + 4 }}
+        style={{ width: total + 2 * edge, height: TAPE_HEIGHT_PX + 2 * edge, ...(line !== undefined ? { borderWidth: line } : {}) }}
       >
         {bar.parts.map((p, i) => {
           const box = boxes[i];
