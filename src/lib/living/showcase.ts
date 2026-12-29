@@ -168,6 +168,18 @@ export const LIVING_GROUPS: LivingGroup[] = [
       { questionId: 'G5A_INTEGERS_014', node: 'gr5_integers', title: 'Below zero and back', label: '(−6) + 9', maths: true },
     ],
   },
+  {
+    board: 'counting',
+    name: 'Counting',
+    emoji: '🔢',
+    blurb: 'Count the jumps, fill the boxes, then check it another way',
+    lessons: [
+      { questionId: 'PH3_EXT_G5_WS_01_014_03_b', node: 'gr5_counting', title: 'One more than the jumps', label: 'Odd numbers from 100 to 140' },
+      { questionId: 'EXT_G5_WS_B4_003', node: 'gr5_counting', title: 'When the ends do not count', label: 'Threes between 60 and 100' },
+      { questionId: 'EXT_G5_WS_01_015', node: 'gr5_counting', title: 'Zero cannot go first', label: '7, 0, 3 and 9, each used once' },
+      { questionId: 'PH3_EXT_G5_WS_01_012_02', node: 'gr5_counting', title: 'Digits in a book', label: 'A book of 150 pages' },
+    ],
+  },
 ];
 
 /** A lesson and the group it belongs to, by question id. Null when it is not on the home. */
