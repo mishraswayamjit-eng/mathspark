@@ -68,7 +68,7 @@ function Label({ x, y, text, px, src, k, lit, color = C.ink, anchor = 'middle', 
   return (
     <g data-k={k} data-src={src}>
       {lit && <rect x={left - 4} y={y - px * 0.82} width={w + 8} height={px * 1.08} rx={px * 0.3} style={{ fill: C.hl }} />}
-      <text x={x} y={y} textAnchor={anchor} style={{ fontSize: px, fontWeight: weight, fill: color }} className="tabular-nums">
+      <text x={x} y={y} textAnchor={anchor} style={{ fontSize: px, fontWeight: weight, fill: color }}>
         {text}
       </text>
     </g>
@@ -82,19 +82,37 @@ function CountCard({ cx, cy, text, px, src, k, lit, measure }: { cx: number; cy:
   return (
     <g data-k={k} data-src={src}>
       <rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={h * 0.3} style={{ fill: lit ? C.hl : C.card, stroke: C.ink, strokeWidth: 2 }} />
-      <text x={cx} y={cy + px * 0.36} textAnchor="middle" style={{ fontSize: px, fontWeight: 800, fill: C.ink }} className="tabular-nums">{text}</text>
+      <text x={cx} y={cy + px * 0.36} textAnchor="middle" style={{ fontSize: px, fontWeight: 800, fill: C.ink }}>{text}</text>
     </g>
   );
 }
 
 const lit = (lifts: ReadonlySet<string>, s: string) => lifts.has(s);
 
+/**
+ * Centres for labels in a row, moved apart just enough that none touches the next
+ * (at least 6px between), kept inside [lo, hi]. Labels already clear stay put.
+ */
+export function spread(items: Array<{ x: number; w: number }>, lo: number, hi: number): number[] {
+  const xs = items.map((it) => it.x);
+  for (let i = 1; i < xs.length; i++) {
+    const min = xs[i - 1] + items[i - 1].w / 2 + 6 + items[i].w / 2;
+    if (xs[i] < min) xs[i] = min;
+  }
+  for (let i = xs.length - 1; i >= 0; i--) {
+    const max = i === xs.length - 1 ? hi - items[i].w / 2 : xs[i + 1] - items[i + 1].w / 2 - 6 - items[i].w / 2;
+    if (xs[i] > max) xs[i] = max;
+  }
+  if (xs.length > 0) xs[0] = Math.max(xs[0], lo + items[0].w / 2);
+  return xs;
+}
+
 // ── Tiles ───────────────────────────────────────────────────────────────────
 
 function Tiles({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Picture, { kind: 'tiles' }> }) {
   const n = pic.side;
-  const room = sz.num * 1.5;
-  const below = sz.num * 1.35;
+  const room = Math.max(sz.num * 1.5, Math.max(measure(String(pic.side), sz.num), measure('√x', sz.num)) + sz.num * 0.35 + 6);
+  const below = sz.num * 1.65;
   const avail = Math.min(box.w - room - 8, box.h - room - below - 4);
   const t = Math.max(4, Math.floor(avail / n));
   const S = t * n;
@@ -148,7 +166,7 @@ function Tiles({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pictu
       out.push(<Label key={'lab' + i} k={`label:${id}:${i}`} x={cx} y={inside ? y0 + S / 2 + sz.num * 0.35 : y0 + S + sz.num * 1.1} text={text} px={sz.num} color={C.tDeep} src={`p:${id}.label${i}`} lit={lit(lifts, `p:${id}.label${i}`)} measure={measure} />);
     });
   }
-  if (pic.unknown && !ps.count && !ps.total) out.push(<Label key="x" k={`x:${id}`} x={x0 + S / 2} y={y0 + S / 2 + sz.num * 0.4} text="x" px={sz.num * 1.2} color={C.tDeep} measure={measure} />);
+  if (pic.unknown && !ps.count && !ps.total && Object.keys(ps.labels).length === 0) out.push(<Label key="x" k={`x:${id}`} x={x0 + S / 2} y={y0 + S / 2 + sz.num * 0.4} text="x" px={sz.num * 1.2} color={C.tDeep} measure={measure} />);
   const total = ps.total ?? ps.count;
   if (total !== undefined) out.push(<CountCard key="count" k={`count:${id}:${total}`} cx={x0 + S / 2} cy={y0 + S / 2} text={total} px={sz.num} src={ps.total ? `p:${id}.total` : `p:${id}.count`} lit={lit(lifts, `p:${id}.total`) || lit(lifts, `p:${id}.count`)} measure={measure} />);
   return <>{out}</>;
@@ -158,8 +176,8 @@ function Tiles({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pictu
 
 function Strips({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Picture, { kind: 'strips' }> }) {
   const id = pic.id;
-  const room = sz.num * 1.5;
-  const below = sz.num * 1.4;
+  const room = Math.max(sz.num * 1.5, Math.max(measure(String(pic.side), sz.num), measure('√x', sz.num)) + sz.num * 0.35 + 6);
+  const below = sz.num * 1.65;
   const known = !pic.unknown || ps.side !== undefined;
   const sideText = known ? String(pic.side) : '√x';
   const out: ReactNode[] = [];
@@ -202,28 +220,28 @@ function Strips({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pict
   out.push(<rect key="sq" x={x0} y={y0} width={S} height={S} style={{ fill: C.tWash, stroke: C.ink, strokeWidth: 2 }} />);
   if (ps.cut) {
     xs.slice(1).forEach((x, i) => out.push(<line key={'cut' + i} data-k={`cut:${id}:${i}`} x1={x} y1={y0 - 6} x2={x} y2={y0 + S + 6} style={{ stroke: C.ink, strokeWidth: 2.5, strokeDasharray: '6 4' }} />));
-    pic.parts.forEach((p, i) => out.push(<Label key={'part' + i} k={`part:${id}:${i}`} x={xs[i] + ws[i] / 2} y={y0 - sz.num * 0.45} text={String(p)} px={sz.num} src={`p:${id}.part${i}`} lit={lit(lifts, `p:${id}.part${i}`)} measure={measure} />));
+    const at = spread(pic.parts.map((p, i) => ({ x: xs[i] + ws[i] / 2, w: measure(String(p), sz.num) })), 4, box.w - 4);
+    pic.parts.forEach((p, i) => out.push(<Label key={'part' + i} k={`part:${id}:${i}`} x={at[i]} y={y0 - sz.num * 0.45} text={String(p)} px={sz.num} src={`p:${id}.part${i}`} lit={lit(lifts, `p:${id}.part${i}`)} measure={measure} />));
   } else {
     out.push(<Label key="top" k={`top:${id}:${sideText}`} x={x0 + S / 2} y={y0 - sz.num * 0.45} text={sideText} px={sz.num} src={`p:${id}.side`} lit={lit(lifts, `p:${id}.side`)} measure={measure} />);
   }
   out.push(<Label key="left" k={`left:${id}:${sideText}`} x={x0 - sz.num * 0.35} y={y0 + S / 2 + sz.num * 0.35} text={sideText} px={sz.num} anchor="end" src={ps.cut ? `p:${id}.side` : undefined} lit={lit(lifts, `p:${id}.side`)} measure={measure} />);
   if (!ps.total) {
-    let belowRight = -Infinity;
+    // What each strip holds: inside when it fits, else under the square, spread so none touch.
+    const under: Array<{ i: number; text: string; x: number; w: number }> = [];
     pic.parts.forEach((_, i) => {
       const text = ps.labels[i];
       if (text === undefined) return;
       const tw = measure(text, sz.num);
-      const inside = tw + 8 <= ws[i];
-      let cx = xs[i] + ws[i] / 2;
-      if (!inside) {
-        // Under the square, never on top of the label before it.
-        cx = Math.max(cx, belowRight + tw / 2 + 6);
-        belowRight = cx + tw / 2;
-      }
-      out.push(<Label key={'lab' + i} k={`label:${id}:${i}`} x={cx} y={inside ? y0 + S / 2 + sz.num * 0.35 : y0 + S + sz.num * 1.1} text={text} px={sz.num} color={C.tDeep} src={`p:${id}.label${i}`} lit={lit(lifts, `p:${id}.label${i}`)} measure={measure} />);
+      const cx = xs[i] + ws[i] / 2;
+      if (tw + 8 <= ws[i]) {
+        out.push(<Label key={'lab' + i} k={`label:${id}:${i}`} x={cx} y={y0 + S / 2 + sz.num * 0.35} text={text} px={sz.num} color={C.tDeep} src={`p:${id}.label${i}`} lit={lit(lifts, `p:${id}.label${i}`)} measure={measure} />);
+      } else under.push({ i, text, x: cx, w: tw });
     });
+    const at = spread(under, 4, box.w - 4);
+    under.forEach((u, j) => out.push(<Label key={'lab' + u.i} k={`label:${id}:${u.i}`} x={at[j]} y={y0 + S + sz.num * 1.1} text={u.text} px={sz.num} color={C.tDeep} src={`p:${id}.label${u.i}`} lit={lit(lifts, `p:${id}.label${u.i}`)} measure={measure} />));
   }
-  if (pic.unknown && !ps.total) out.push(<Label key="x" k={`x:${id}`} x={x0 + S / 2} y={y0 + S / 2 + sz.num * 0.4} text="x" px={sz.num * 1.2} color={C.tDeep} measure={measure} />);
+  if (pic.unknown && !ps.total && Object.keys(ps.labels).length === 0) out.push(<Label key="x" k={`x:${id}`} x={x0 + S / 2} y={y0 + S / 2 + sz.num * 0.4} text="x" px={sz.num * 1.2} color={C.tDeep} measure={measure} />);
   if (ps.total) out.push(<CountCard key="total" k={`total:${id}`} cx={x0 + S / 2} cy={y0 + S / 2} text={ps.total} px={sz.num} src={`p:${id}.total`} lit={lit(lifts, `p:${id}.total`)} measure={measure} />);
   return <>{out}</>;
 }
@@ -241,11 +259,16 @@ function fenceGeometry(pic: Extract<Picture, { kind: 'fence' }>, ps: PictureStat
 
 function Fence({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Picture, { kind: 'fence' }> }) {
   const id = pic.id;
-  const longest = Math.max(...pic.marks.map((m) => measure(String(m.square), sz.num)), measure(String(pic.pin), sz.num));
-  const { marks, places } = fenceGeometry(pic, ps, box.w, Math.max(30, longest / 2 + 6));
-  const capY = Math.max(sz.quiet * 1.2, box.h / 2 - sz.num * 2.1);
+  // Captions carry numbers too, so never under 20px.
+  const capPx = Math.max(20, Math.round(sz.num * 0.8));
+  const longest = Math.max(
+    ...pic.marks.map((m) => Math.max(measure(String(m.square), sz.num), measure(`${m.side} × ${m.side}`, capPx))),
+    measure(String(pic.pin), sz.num),
+  );
+  const { marks, places } = fenceGeometry(pic, ps, box.w, Math.max(30, longest / 2 + 4));
+  const capY = Math.max(capPx * 1.05, box.h / 2 - sz.num * 2.1);
   const valY = capY + sz.num * 1.35;
-  const lineY = valY + sz.num * 0.75;
+  const lineY = valY + Math.max(sz.num * 0.75, 18);
   const out: ReactNode[] = [];
   const xs = Array.from(places.values());
   const left = Math.min(...xs, box.w / 2) - 24;
@@ -258,7 +281,7 @@ function Fence({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pictu
       <g key={m.id} data-k={`mark:${id}:${m.id}`}>
         <line x1={x} y1={lineY - 9} x2={x} y2={lineY + 9} style={{ stroke: C.ink, strokeWidth: 2.5 }} />
         <Label x={x} y={valY} text={String(m.square)} px={sz.num} color={target ? C.tDeep : C.ink} src={`m:${id}.${m.id}.square`} lit={lit(lifts, `m:${id}.${m.id}.square`)} measure={measure} />
-        <Label x={x} y={capY} text={`${m.side} × ${m.side}`} px={sz.quiet} weight={600} color={C.muted} src={`m:${id}.${m.id}.side`} lit={lit(lifts, `m:${id}.${m.id}.side`)} measure={measure} />
+        <Label x={x} y={capY} text={`${m.side} × ${m.side}`} px={capPx} weight={700} color={C.muted} src={`m:${id}.${m.id}.side`} lit={lit(lifts, `m:${id}.${m.id}.side`)} measure={measure} />
       </g>,
     );
   }
@@ -270,7 +293,7 @@ function Fence({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pictu
     out.push(
       <g key="pin" data-k={`pin:${id}:${ps.landed ? 'landed' : 'up'}`} transform={`translate(${x - x0} 0)`}>
         <path d={`M ${x0 - 9} ${lineY - 16} L ${x0 + 9} ${lineY - 16} L ${x0} ${lineY - 2} Z`} style={{ fill: C.action }} />
-        <Label x={x0} y={valY - sz.num * 0.05 - 8} text={String(pic.pin)} px={sz.num} color={C.action} src={`p:${id}.pin`} lit={lit(lifts, `p:${id}.pin`)} measure={measure} />
+        {!ps.landed && <Label x={x0} y={valY - sz.num * 0.05 - 8} text={String(pic.pin)} px={sz.num} color={C.action} src={`p:${id}.pin`} lit={lit(lifts, `p:${id}.pin`)} measure={measure} />}
       </g>,
     );
     if (tested) {
@@ -296,17 +319,17 @@ function Fence({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pictu
 
 /** A fence that has done its work: a faded thin strip above the picture. */
 export function FenceStrip({ pic, ps, box, sz, measure }: Omit<Draw, 'lifts'> & { pic: Extract<Picture, { kind: 'fence' }> }) {
-  const longest = Math.max(...pic.marks.map((m) => measure(String(m.square), sz.quiet)), measure(String(pic.pin), sz.quiet));
+  const longest = Math.max(...pic.marks.map((m) => measure(String(m.square), sz.num)), measure(String(pic.pin), sz.num));
   const { marks, places } = fenceGeometry(pic, ps, box.w, Math.max(26, longest / 2 + 6));
-  const y = box.h * 0.55;
+  const y = box.h * 0.7;
   return (
-    <g style={{ opacity: 0.55 }}>
+    <g style={{ opacity: 0.7 }}>
       <line x1={8} y1={y + 6} x2={box.w - 8} y2={y + 6} style={{ stroke: C.muted, strokeWidth: 1.5, strokeDasharray: '2 5' }} />
       {marks.map((m: FenceMark) => (
-        <text key={m.id} data-src={`m:${pic.id}.${m.id}.square`} x={places.get(m.square)} y={y} textAnchor="middle" style={{ fontSize: sz.quiet, fontWeight: 700, fill: C.ink }} className="tabular-nums">{m.square}</text>
+        <text key={m.id} data-src={`m:${pic.id}.${m.id}.square`} x={places.get(m.square)} y={y} textAnchor="middle" style={{ fontSize: sz.num, fontWeight: 700, fill: C.ink }}>{m.square}</text>
       ))}
       {ps.pinned && (
-        <text data-src={`p:${pic.id}.pin`} x={places.get(pic.pin)} y={y} textAnchor="middle" style={{ fontSize: sz.quiet, fontWeight: 800, fill: C.action }} className="tabular-nums">{pic.pin}</text>
+        <text data-src={`p:${pic.id}.pin`} x={places.get(pic.pin)} y={y} textAnchor="middle" style={{ fontSize: sz.num, fontWeight: 800, fill: C.action }}>{pic.pin}</text>
       )}
     </g>
   );
@@ -316,7 +339,8 @@ export function FenceStrip({ pic, ps, box, sz, measure }: Omit<Draw, 'lifts'> & 
 
 function Digits({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Picture, { kind: 'digits' }> }) {
   const id = pic.id;
-  const lh = sz.num * 1.55;
+  // Rows close up (never under 1.3 lines) so the card fits the space it has.
+  const lh = Math.max(sz.num * 1.3, Math.min(sz.num * 1.55, (box.h - sz.num * 0.6 - 8) / (1 + pic.rows.length)));
   const rows = pic.rows.map((r, i) => ({ ...r, i })).filter((r) => ps.digits.includes(r.i));
   const widest = Math.max(measure('ends in 0', sz.num), ...pic.rows.map((r) => measure(`${r.digit} × ${r.digit} = ${r.square}`, sz.num)));
   const cw = Math.min(box.w - 16, widest + sz.num * 2);
@@ -331,17 +355,15 @@ function Digits({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pict
   out.push(<Label key="last" k={`last:${id}`} x={box.w / 2 + hw / 2} y={y0 + lh * 0.85} text={String(pic.lastDigit)} px={sz.num} anchor="end" color={ps.last ? C.tDeep : C.muted} src={`p:${id}.last`} lit={lit(lifts, `p:${id}.last`) || ps.last} measure={measure} />);
   rows.forEach((r) => {
     const y = y0 + lh * (r.i + 1.85);
-    const head2 = `${r.digit} × ${r.digit} = `;
-    const w = measure(head2 + r.square, sz.num);
-    const x = box.w / 2 - w / 2;
     const sq = String(r.square);
+    const xr = box.w / 2 + widest / 2;
     const lastW = measure(sq.slice(-1), sz.num);
     out.push(
       <g key={'row' + r.i} data-k={`digit:${id}:${r.i}`}>
-        <text x={x} y={y} style={{ fontSize: sz.num, fontWeight: 800, fill: C.ink }} className="tabular-nums">
-          <tspan data-src={`p:${id}.row${r.i}.digit`}>{r.digit}</tspan>{` × ${r.digit} = `}<tspan data-src={`p:${id}.row${r.i}.square`}>{sq}</tspan>
+        <text x={xr} y={y} textAnchor="end" style={{ fontSize: sz.num, fontWeight: 800, fill: C.ink }}>
+          <tspan data-src={`p:${id}.row${r.i}.digit`}>{r.digit}</tspan>{` × ${r.digit} = `}<tspan data-src={`p:${id}.row${r.i}.square`}>{sq.slice(0, -1)}<tspan style={{ fill: C.tDeep }}>{sq.slice(-1)}</tspan></tspan>
         </text>
-        <circle cx={x + w - lastW / 2 - 1} cy={y - sz.num * 0.35} r={sz.num * 0.62} style={{ fill: 'none', stroke: C.t, strokeWidth: 2 }} />
+        <rect x={xr - lastW + 1} y={y + sz.num * 0.14} width={lastW - 2} height={Math.max(3, sz.num * 0.14)} rx={1.5} style={{ fill: C.t }} />
       </g>,
     );
   });
@@ -355,7 +377,7 @@ function Grow({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pictur
   const out: ReactNode[] = [];
   const room = sz.num * 1.5;
   const right = sz.num * 2.2;
-  const below = sz.num * 1.6;
+  const below = sz.num * 1.9;
   const S = Math.max(60, Math.min(box.w - room - right - 8, box.h - room - below - 4));
   const x0 = room + Math.max(0, (box.w - room - right - S) / 2);
   const y0 = room + Math.max(0, (box.h - room - below - S) / 2);
@@ -392,7 +414,7 @@ function Grow({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pictur
       out.push(<g key="armA" data-k={`armA:${id}`}>{piece('a', lx, y1, len, u, true)}<Label x={lx + len + sz.num * 0.4} y={y1 + u / 2 + sz.num * 0.35} text={String(h)} px={sz.num} anchor="start" src={`p:${id}.row`} lit={lit(lifts, `p:${id}.row`) || lit(lifts, `p:${id}.side`)} measure={measure} /></g>);
       out.push(<g key="armB" data-k={`armB:${id}`}>{piece('b', lx, y2, len, u, true)}<Label x={lx + len + sz.num * 0.4} y={y2 + u / 2 + sz.num * 0.35} text={String(h)} px={sz.num} anchor="start" src={`p:${id}.side`} lit={lit(lifts, `p:${id}.side`)} measure={measure} /></g>);
       out.push(<g key="corner1" data-src={`p:${id}.corner`}>{piece('c', lx, y2 + u * 2, u, u, true, C.hint)}</g>);
-      out.push(<Label key="new" k={`gnew:${id}`} x={lx + u * 1.6} y={y2 + u * 2.75 + sz.num * 0.2} text={`${h + 1} on a side`} px={sz.quiet} anchor="start" weight={600} color={C.muted} src={`p:${id}.new`} lit={lit(lifts, `p:${id}.new`)} measure={measure} />);
+      out.push(<Label key="new" k={`gnew:${id}`} x={lx + u * 1.6} y={y2 + u * 2.75 + sz.num * 0.2} text={`${h + 1} on a side`} px={sz.num} anchor="start" weight={600} color={C.muted} src={`p:${id}.new`} lit={lit(lifts, `p:${id}.new`)} measure={measure} />);
     }
     return <>{out}</>;
   }
@@ -499,25 +521,29 @@ export function OptionsRow({ pic, ps, box, sz, lifts, measure, answer }: Draw & 
   if (pic.kind !== 'options') return null;
   const n = pic.values.length;
   const gap = 8;
-  const cw = (box.w - gap * (n + 1)) / n;
+  const cw = chipWidth(n, box.w);
   const chipH = sz.num * 1.5;
-  const words: Record<string, (o: number) => string> = {
-    lands: () => 'a square',
-    gap: () => 'in a gap',
-    lastDigit: (o) => (o % 10 === 0 ? 'one zero' : `ends in ${o % 10}`),
-  };
+  const words = VERDICT_WORDS;
   return (
     <>
       {pic.values.map((o, i) => {
         const v = ps.verdicts[i];
         const x = gap + i * (cw + gap);
         const knocked = v === 'gap' || v === 'lastDigit';
-        const px = Math.min(sz.num, Math.max(13, ((cw - 10) / Math.max(1, String(o).length)) / 0.62));
+        const fit = (sz.num * (cw - 12)) / Math.max(1, measure(String(o), sz.num));
+        const px = Math.max(Math.min(sz.num, 20), Math.min(sz.num, fit));
         return (
           <g key={i} data-k={v ? `verdict:${pic.id}:${i}:${v}` : `chip:${pic.id}:${i}`}>
             <rect x={x} y={4} width={cw} height={chipH} rx={chipH / 2} style={{ fill: lifts.has(`p:${pic.id}.opt${i}`) ? C.hl : C.card, stroke: v === 'lands' ? C.ink : C.line, strokeWidth: v === 'lands' ? 2.5 : 1.5, strokeDasharray: knocked ? '5 4' : undefined }} />
             <Label x={x + cw / 2} y={4 + chipH / 2 + px * 0.36} text={String(o)} px={px} color={knocked ? C.muted : C.ink} src={`p:${pic.id}.opt${i}`} measure={measure} />
-            {v && <text x={x + cw / 2} y={4 + chipH + sz.quiet * 1.1} textAnchor="middle" style={{ fontSize: sz.quiet, fontWeight: 600, fill: C.muted }}>{words[v](o)}</text>}
+            {v && (() => {
+              const fit = verdictFit(words[v](o), cw, sz, measure);
+              return (
+                <text x={x + cw / 2} y={4 + chipH + fit.px * 1.05} textAnchor="middle" style={{ fontSize: fit.px, fontWeight: 700, fill: C.muted }}>
+                  {fit.lines.map((ln, j) => <tspan key={j} x={x + cw / 2} dy={j === 0 ? 0 : fit.px * 1.1}>{ln}</tspan>)}
+                </text>
+              );
+            })()}
             {v === 'lands' && answer && <rect x={x - 3} y={1} width={cw + 6} height={chipH + 6} rx={(chipH + 6) / 2} style={{ fill: 'none', stroke: 'var(--color-success)', strokeWidth: 2.5 }} />}
             <g data-src={`p:${pic.id}.last${i}`} />
           </g>
@@ -527,9 +553,41 @@ export function OptionsRow({ pic, ps, box, sz, lifts, measure, answer }: Draw & 
   );
 }
 
-/** How tall the options row is. */
-export function optionsHeight(sz: Sizes): number {
-  return sz.num * 1.5 + sz.quiet * 1.5 + 8;
+const VERDICT_WORDS: Record<string, (o: number) => string> = {
+  lands: () => 'a square',
+  gap: () => 'in a gap',
+  lastDigit: (o) => (o % 10 === 0 ? 'one zero' : `ends in ${o % 10}`),
+};
+
+/** The width of one option chip. */
+function chipWidth(n: number, width: number): number {
+  return (width - 8 * (n + 1)) / n;
+}
+
+/**
+ * How the words under an option fit its chip: words with a number ("ends in 7") stay
+ * at 20px or more and break onto two lines when they must; words without one shrink
+ * (to 13px at least) before they would break.
+ */
+function verdictFit(text: string, cw: number, sz: Sizes, measure: Measure): { px: number; lines: string[] } {
+  const base = Math.max(20, sz.quiet);
+  if (measure(text, base) <= cw - 2) return { px: base, lines: [text] };
+  if (!/\d/.test(text)) {
+    const px = Math.floor((base * (cw - 2)) / measure(text, base));
+    if (px >= 13) return { px, lines: [text] };
+  }
+  const cut = text.lastIndexOf(' ');
+  return { px: base, lines: cut > 0 ? [text.slice(0, cut), text.slice(cut + 1)] : [text] };
+}
+
+/** How tall the options row is: the chips, then one or two lines of words under them. */
+export function optionsHeight(sz: Sizes, pic: Picture, width: number, measure: Measure, verdicts: ReadonlySet<string>): number {
+  const base = Math.max(20, sz.quiet);
+  if (pic.kind !== 'options') return sz.num * 1.5 + base * 1.35 + 8;
+  const cw = chipWidth(pic.values.length, width);
+  const kinds = Object.keys(VERDICT_WORDS).filter((k) => verdicts.has(k));
+  const lines = Math.max(1, ...pic.values.flatMap((o) => kinds.map((k) => verdictFit(VERDICT_WORDS[k](o), cw, sz, measure).lines.length)));
+  return sz.num * 1.5 + base * (0.35 + lines * 1.1) + 8;
 }
 
 /** A sentence describing a picture as it stands, for the text alternative. */

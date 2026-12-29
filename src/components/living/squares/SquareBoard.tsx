@@ -72,7 +72,7 @@ const TERMS = new Set(['+', '−']);
 /** A row's tokens broken into lines that fit `width` at `px` (before "=", then before "+" or "−"). */
 export function wrapRow(tokens: SquareToken[], width: number, px: number, measure: Measure): SquareToken[][] {
   const gap = px * 0.28;
-  const w = (ts: SquareToken[]) => ts.reduce((a, t) => a + measure(t.text, px), 0) + gap * Math.max(0, ts.length - 1);
+  const w = (ts: SquareToken[]) => ts.reduce((a, t, i) => a + measure(t.text, px) + 4 + (i > 0 && !tight(ts[i - 1], t) ? gap : 0), 0);
   const split = (ts: SquareToken[], at: Set<string>) => {
     const out: SquareToken[][] = [];
     for (const t of ts) {
@@ -83,8 +83,11 @@ export function wrapRow(tokens: SquareToken[], width: number, px: number, measur
   };
   const pieces: SquareToken[][] = [];
   for (const seg of split(tokens, BREAKS)) {
-    if (w(seg) <= width) pieces.push(seg);
-    else pieces.push(...split(seg, TERMS));
+    if (w(seg) <= width) { pieces.push(seg); continue; }
+    for (const term of split(seg, TERMS)) {
+      if (w(term) <= width) pieces.push(term);
+      else term.forEach((t, i) => (i > 0 && tight(term[i - 1], t) ? pieces[pieces.length - 1].push(t) : pieces.push([t])));
+    }
   }
   const lines: SquareToken[][] = [];
   for (const p of pieces) {
@@ -93,6 +96,11 @@ export function wrapRow(tokens: SquareToken[], width: number, px: number, measur
     else lines.push([...p]);
   }
   return lines;
+}
+
+/** A square sign hugs the number before it, a root sign the number after it. */
+export function tight(prev: SquareToken | undefined, t: SquareToken): boolean {
+  return t.text.startsWith('²') || t.text === ')' || prev?.text === '√' || prev?.text === '(';
 }
 
 interface RowView {
@@ -129,23 +137,41 @@ export default function SquareBoard({ scene, cursor, cursorKey, animate, reduced
   const side = box.w >= SIDE_BY_SIDE_FROM;
   const pad = side ? 14 : 8;
   const lh = Math.round(sz.num * 1.42);
+  const notePx = Math.max(20, Math.round(sz.num * 0.9));
+  const noteLh = Math.round(notePx * 1.3);
   const frame = frameAt(scene, cursor);
 
   // ── Where things go ──
+  // On a phone the working gets the room its rows need by the end of the scene (between
+  // 38% and 50% of the height, the same at every move), the picture the rest.
+  const endRowsH = useMemo(() => {
+    const w = box.w - 2 * pad - sz.num * 1.6;
+    return scene.lines.reduce((a, ln) => a + (ln.tokens ? wrapRow(ln.tokens, w, sz.num, measure).length * lh + 6 : 0), 0);
+  }, [scene, box.w, pad, sz.num, lh, measure]);
+  const inner = box.h - 2 * pad - 6;
+  const crowded = scene.pictures.some((p) => p.kind === 'options');
+  const phonePicH = Math.round(inner - Math.min(inner * (crowded ? 0.32 : 0.5), Math.max(inner * (crowded ? 0.3 : 0.38), endRowsH)));
   const picArea = side
     ? { x: pad, y: pad, w: Math.round(box.w * 0.55) - pad, h: box.h - 2 * pad }
-    : { x: pad, y: pad, w: box.w - 2 * pad, h: Math.round((box.h - 2 * pad) * 0.55) };
+    : { x: pad, y: pad, w: box.w - 2 * pad, h: phonePicH };
   const col = side
     ? { x: picArea.x + picArea.w + 12, y: pad, w: box.w - (picArea.x + picArea.w + 12) - pad, h: box.h - 2 * pad }
     : { x: pad, y: picArea.y + picArea.h + 6, w: box.w - 2 * pad, h: box.h - (picArea.y + picArea.h + 6) - pad };
   const band = state.band ? pics.get(state.band) : undefined;
-  const strip = state.strip ? pics.get(state.strip) : undefined;
-  const bandH = band ? optionsHeight(sz) : 0;
-  const stripH = strip ? Math.round(sz.quiet * 2.2) : 0;
+  const verdicts = useMemo(
+    () => new Set(scene.lines.flatMap((ln) => ln.frames.flatMap((f) => (f.stage ?? []).flatMap((op) => (op.op === 'verdict' ? [op.as as string] : []))))),
+    [scene],
+  );
+  const bandH = band ? optionsHeight(sz, band, picArea.w, measure, verdicts) : 0;
+  // The faded fence strip is a reminder only: it gives way when the picture would be cramped.
+  const stripWanted = state.strip ? Math.round(sz.num * 1.6) : 0;
+  const strip = state.strip && picArea.h - bandH - stripWanted >= sz.num * 6 ? pics.get(state.strip) : undefined;
+  const stripH = strip ? stripWanted : 0;
   const main = state.main ? pics.get(state.main) : undefined;
   const mainBox = { w: picArea.w, h: Math.max(60, picArea.h - bandH - stripH) };
 
   // ── The working column: the newest rows that fit, whole ──
+  const noteW = Math.max(60, col.w - sz.num * 0.6 - 4);
   const usedNow = new Set<string>();
   for (const sources of Object.values(frame?.from ?? {})) for (const s of sources) if (s.startsWith('note:')) usedNow.add(s.slice(5));
   const leaving: Array<{ line: number; note: SquareNote }> = [];
@@ -160,13 +186,19 @@ export default function SquareBoard({ scene, cursor, cursorKey, animate, reduced
     const notes = [...Array.from(state.notes.values()), ...leaving].filter((n) => n.line === l).map((n) => n.note);
     if ((!vis || vis.size === 0) && notes.length === 0) continue;
     const lines = wrapRow(line.tokens, col.w - sz.num * 1.6, sz.num, measure);
-    const h = lines.length * lh + (notes.length ? lh : 0) + 6;
+    const h = lines.length * lh + notesHeight(notes) + 6;
     rows.push({ l, line, lines, notes, h });
   }
+  function notesHeight(notes: SquareNote[]): number {
+    return notes.reduce((a, n) => a + Math.ceil((measure(n.text, notePx) + 12) / noteW) * noteLh + 4, 0);
+  }
+  // A choice that misses shows what it would do in a line of its own under the rows.
+  const missShow = miss ? (miss.ask as SquareAsk).shows?.[miss.choice] : undefined;
+  const missH = missShow ? Math.round(sz.num * 1.6) + 6 : 0;
   const shown: RowView[] = [];
   let used = 0;
   for (let i = rows.length - 1; i >= 0; i--) {
-    if (used + rows[i].h > col.h && shown.length > 0) break;
+    if (used + rows[i].h > col.h - missH && shown.length > 0) break;
     shown.unshift(rows[i]);
     used += rows[i].h;
   }
@@ -235,11 +267,12 @@ export default function SquareBoard({ scene, cursor, cursorKey, animate, reduced
           ghost.textContent = target.textContent;
           ghost.setAttribute('aria-hidden', 'true');
           Object.assign(ghost.style, {
-            position: 'absolute', left: `${sr.left - rootRect.left + sr.width / 2}px`, top: `${sr.top - rootRect.top + sr.height / 2}px`,
-            transform: 'translate(-50%, -50%)', fontSize: `${sz.num}px`, fontWeight: '800', color: 'var(--t-deep, var(--color-ink))',
-            pointerEvents: 'none', zIndex: '30', whiteSpace: 'nowrap',
+            position: 'absolute', left: '0px', top: '0px', fontSize: `${sz.num}px`, fontWeight: '800', lineHeight: '1',
+            color: 'var(--t-deep, var(--color-ink))', pointerEvents: 'none', zIndex: '30', whiteSpace: 'nowrap',
           } as CSSProperties);
           root.appendChild(ghost);
+          ghost.style.left = `${sr.left - rootRect.left + sr.width / 2 - ghost.offsetWidth / 2}px`;
+          ghost.style.top = `${sr.top - rootRect.top + sr.height / 2 - ghost.offsetHeight / 2}px`;
           const dx = tr.left + tr.width / 2 - (sr.left + sr.width / 2);
           const dy = tr.top + tr.height / 2 - (sr.top + sr.height / 2);
           track(gsap.fromTo(ghost, { x: 0, y: 0 }, { x: dx, y: dy, opacity: single ? 1 : 0, duration: 0.75, delay, ease: 'power2.inOut', onComplete: () => ghost.remove() }));
@@ -261,7 +294,6 @@ export default function SquareBoard({ scene, cursor, cursorKey, animate, reduced
   }, [cursorKey, box.w, box.h]);
 
   // ── A choice that misses: what it would do ──
-  const missShow = miss ? (miss.ask as SquareAsk).shows?.[miss.choice] : undefined;
   const missRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = missRef.current;
@@ -317,20 +349,20 @@ export default function SquareBoard({ scene, cursor, cursorKey, animate, reduced
             <PictureView pic={main as Picture} ps={state.pics[main.id]} box={mainBox} sz={sz} lifts={state.lifts} measure={measure} />
           </svg>
         )}
-        {missShow && (
-          <div
-            ref={missRef}
-            key={miss?.key}
-            className="absolute right-1 z-20 whitespace-nowrap rounded-lg border-2 border-retry bg-retry-soft px-2 font-bold text-retry tabular-nums"
-            style={{ top: bandH + stripH + 2, fontSize: sz.num }}
-          >
-            {missText}
-          </div>
-        )}
       </div>
       {/* The working column. */}
       <div className="absolute" style={{ left: col.x, top: col.y, width: col.w, height: col.h }}>
         {side && <div aria-hidden="true" className="absolute bottom-0 top-0 bg-line" style={{ left: -7, width: 1.5 }} />}
+        {missShow && (
+          <div
+            ref={missRef}
+            key={miss?.key}
+            className="absolute left-0 z-20 whitespace-nowrap rounded-lg border-2 border-retry bg-retry-soft px-2 font-bold text-retry"
+            style={{ top: Math.min(used, col.h - missH) + 4, fontSize: sz.num, lineHeight: 1.35 }}
+          >
+            {missText}
+          </div>
+        )}
         {shown.map((r, i) => {
           const top = shown.slice(0, i).reduce((a, x) => a + x.h, 0);
           const vis = state.visible.get(r.l) ?? new Set<string>();
@@ -338,17 +370,18 @@ export default function SquareBoard({ scene, cursor, cursorKey, animate, reduced
           const ticked = state.ticks.has(r.l);
           const current = r.l === state.current;
           const freshNow = new Set(current ? frame?.show ?? [] : []);
+          const firstOn = (r.line.tokens ?? []).findIndex((t) => vis.has(t.id));
           return (
             <div key={r.l} className="absolute left-0" style={{ top, width: col.w }}>
               {r.notes.length > 0 && (
-                <div className="flex gap-2" style={{ height: lh, paddingLeft: sz.num * 0.6 }}>
+                <div className="flex flex-col items-start" style={{ paddingLeft: sz.num * 0.6, gap: 4, marginBottom: 4 }}>
                   {r.notes.map((n) => (
                     <span
                       key={n.id}
                       data-note={n.id}
                       data-leaving={state.notes.has(n.id) ? undefined : ''}
-                      className="self-center whitespace-nowrap rounded-md bg-hint px-1.5 font-bold text-hint-ink tabular-nums"
-                      style={{ fontSize: sz.num * 0.9, lineHeight: 1.25 }}
+                      className="rounded-md bg-hint px-1.5 font-bold text-hint-ink"
+                      style={{ fontSize: notePx, lineHeight: `${noteLh}px`, maxWidth: noteW }}
                     >
                       {n.text}
                     </span>
@@ -362,17 +395,24 @@ export default function SquareBoard({ scene, cursor, cursorKey, animate, reduced
               >
                 {current && !ringed && <span aria-hidden="true" className="absolute rounded-full" style={{ left: -6, top: lh * 0.2, width: 3, height: lh * r.lines.length - lh * 0.4, background: 'var(--t)' }} />}
                 {r.lines.map((ln, j) => (
-                  <div key={j} className="flex items-center whitespace-nowrap font-extrabold tabular-nums" style={{ height: lh, fontSize: sz.num, gap: sz.num * 0.28, paddingLeft: j > 0 ? sz.num * 0.9 : 0 }}>
-                    {ln.map((t) => {
+                  <div key={j} className="flex items-center whitespace-nowrap font-extrabold" style={{ height: lh, fontSize: sz.num, paddingLeft: j > 0 ? sz.num * 0.9 : 0 }}>
+                    {ln.map((t, ti) => {
                       const ref = `L${r.l}:${t.id}`;
                       const on = vis.has(t.id);
+                      // A part still to come shows as an empty slot, so a half-built row never reads as a finished (untrue) one.
+                      const slot = !on && firstOn >= 0 && r.line.tokens!.indexOf(t) > firstOn;
                       const lifted = state.lifts.has(ref);
                       return (
                         <span
                           key={t.id}
                           data-tok={ref}
                           className={`rounded-md ${lifted ? 'bg-hl' : freshNow.has(t.id) && t.role === 'num' ? 'bg-hl-mint' : ''} ${t.role === 'op' ? 'text-ink-muted' : t.role === 'label' && t.text !== 'x' ? 'font-bold text-ink-muted' : ''}`}
-                          style={{ opacity: on ? 1 : 0, padding: '0 2px' }}
+                          style={{
+                            opacity: on || slot ? 1 : 0,
+                            padding: '0 2px',
+                            marginLeft: ti === 0 || tight(ln[ti - 1], t) ? 0 : sz.num * 0.28,
+                            ...(slot ? { color: 'transparent', outline: '2px dashed var(--color-line)', outlineOffset: -3 } : {}),
+                          }}
                         >
                           {t.text}
                         </span>
