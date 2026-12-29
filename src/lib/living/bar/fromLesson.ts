@@ -30,11 +30,20 @@ import {
   barNames, givensBefore, mathsLines, moneyIn, N, q, re, startFor, storyText, type Line, type Match, type Recipe,
 } from './lesson';
 import { barProblems } from './checks';
+import { MORE_RECIPES } from './fromLessonMore';
 import { buildBags, buildInterest, buildPercent, buildProportion, buildRatio, buildUnitCost, COUNT, RUPEES } from './recipes';
 import type { BarScene, BarUnit } from './types';
 
 /** Chapters (topic-tree nodes) the bar board serves: Grade 5 only for now. */
 export const BAR_NODES: ReadonlySet<string> = new Set([
+  'gr5_percentage', 'gr5_variation', 'gr5_measurement', 'gr5_interest', 'gr5_profitloss', 'gr5_speed', 'gr5_mixed',
+]);
+
+/**
+ * The chapters the first recipes serve. In a chapter added later (gr5_mixed) only the newer
+ * recipes are tried, so every scene there is drawn in the large phone type.
+ */
+const FIRST_NODES: ReadonlySet<string> = new Set([
   'gr5_percentage', 'gr5_variation', 'gr5_measurement', 'gr5_interest', 'gr5_profitloss', 'gr5_speed',
 ]);
 
@@ -243,16 +252,25 @@ const proportion: Recipe = (beats, lines, id) => {
 
 const RECIPES: Recipe[] = [interest, bags, proportion, unitCost, percent, ratio];
 
+/**
+ * Every recipe in the order tried: the first ones, then the money and mixed ones
+ * (fromLessonMore.ts). A newer recipe only ever sees a lesson no first recipe could teach, so
+ * every scene served before stays exactly as it was.
+ */
+function recipesFor(node: string | undefined): Recipe[] {
+  return node !== undefined && !FIRST_NODES.has(node) ? MORE_RECIPES : [...RECIPES, ...MORE_RECIPES];
+}
+
 // ── Splicing ─────────────────────────────────────────────────────────────────
 
-export function barFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<BarScene> | null {
-  return attempt(questionId, beats, correctOptionText, () => undefined);
+export function barFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<BarScene> | null {
+  return attempt(questionId, beats, correctOptionText, () => undefined, node);
 }
 
 /** Why the board made no scene for this lesson (for coverage reports and the tests), or null when it made one. */
-export function whyNotBar(questionId: string, beats: TeachBeat[], correctOptionText: string): string | null {
+export function whyNotBar(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): string | null {
   const reasons: string[] = [];
-  const lesson = attempt(questionId, beats, correctOptionText, (r) => reasons.push(r));
+  const lesson = attempt(questionId, beats, correctOptionText, (r) => reasons.push(r), node);
   return lesson ? null : reasons.length > 0 ? reasons.join(' | ') : 'no recipe matches the lesson';
 }
 
@@ -261,12 +279,13 @@ function attempt(
   beats: TeachBeat[],
   correctOptionText: string,
   why: (reason: string) => void,
+  node?: string,
 ): LivingLesson<BarScene> | null {
   const lines = mathsLines(beats);
   if (lines.length === 0) return null;
   const answered = answeredAt(beats);
   const answers = numbersIn(correctOptionText);
-  for (const recipe of RECIPES) {
+  for (const recipe of recipesFor(node)) {
     for (const m of recipe(beats, lines, questionId, correctOptionText)) {
       const name = `${recipe.name} at "${m.line.text}"`;
       if (!m.scene) { why(`${name}: the recipe refused (untidy value or no room)`); continue; }

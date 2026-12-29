@@ -14,7 +14,7 @@ import type { Q } from '../build/rational';
 import type { TapeTone } from '../tape/layout';
 import { num, withUnit } from './arith';
 import { MIN_PART_PX } from '../tape/layout';
-import { BAR_W, FIRST_TYPE, barLayout, breakMarkXIn, fitsPartIn, labelWidthIn, typeOf, type BarType } from './board';
+import { BAR_W, FIRST_TYPE, barLayout, breakMarkXIn, fitsPartIn, labelWidthIn, perUnitOf, typeOf, type BarType } from './board';
 import { barProblems } from './checks';
 import type { BarAsk, BarCard, BarDef, BarFrame, BarPart, BarScene, BarUnit, BarWrite, BraceDef } from './types';
 
@@ -115,10 +115,11 @@ export function fill(skeleton: BarScene, ids: string[]): BarWrite[] | null {
   const tier = typeOf(skeleton);
   const writes: BarWrite[] = [];
   for (const id of ids) {
-    const p = skeleton.bars.flatMap((b) => b.parts).find((x) => x.id === id);
+    const bar = skeleton.bars.find((b) => b.parts.some((x) => x.id === id));
+    const p = bar?.parts.find((x) => x.id === id);
     const g = layout.bars.flatMap((b) => b.parts).find((x) => x.id === id);
-    if (!p || !g || p.gap !== undefined) continue;
-    const v = R.mul(p.units, skeleton.perUnit);
+    if (!bar || !p || !g || p.gap !== undefined) continue;
+    const v = R.mul(p.units, perUnitOf(skeleton, bar.id));
     const t = num(v);
     if (t === null || !fitsPartIn(t, g.w, tier)) return null;
     writes.push({ at: 'part:' + id, value: v, text: t, from: ['card'] });

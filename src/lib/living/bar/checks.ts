@@ -22,8 +22,8 @@ import type { Q } from '../build/rational';
 import { MIN_PART_PX, tapeProblems } from '../tape/layout';
 import { evalExpr, ledgerValue, num, numbersOf, withUnit } from './arith';
 import {
-  BOARD_W, applyFrame, barLayout, braceLabelXIn, breakMarkXIn, cardPerUnit, drawnUnits, emptyState, fitsPartIn, gapLabelIn, labelWidthIn,
-  ledgerWidthIn, perUnitOf, stripWidthIn, tagSpots, typeOf, unitOf,
+  BOARD_W, FIRST_TYPE, STRIP_PAD, applyFrame, barLayout, braceLabelXIn, breakMarkXIn, cardPerUnit, drawnUnits, emptyState, fitsPartIn, gapLabelIn, labelWidthIn,
+  ledgerWidthIn, noteBesideCard, perUnitOf, stripWidthIn, tagSpots, typeOf, unitOf,
   type BarBoardState,
 } from './board';
 import { factProblems } from './facts';
@@ -144,6 +144,7 @@ export function barProblems(scene: BarScene): string[] {
       if (ref === 'card') return s.card !== null;
       if (ref.startsWith('part:')) return s.partText.has(ref.slice(5));
       if (ref.startsWith('brace:')) return s.braceText.has(ref.slice(6));
+      if (ref.startsWith('chip:')) return s.chipText.has(ref.slice(5));
       return false;
     };
     // What flies must already be on the board.
@@ -228,7 +229,7 @@ export function barProblems(scene: BarScene): string[] {
       const cardUnit = (f.card.scale !== undefined ? scene.scales?.find((g) => g.id === f.card?.scale)?.unit : undefined) ?? scene.unit;
       const v = withUnit(f.card.value, cardUnit);
       if (f.card.text !== f.card.label + ' = ' + v) out.push(`${at}: the card is written "${f.card.text}"`);
-      if (stripWidthIn(f.card.text, t) > BOARD_W / 2 - 6) out.push(`${at}: the card is too wide`);
+      if (stripWidthIn(f.card.text, t) > (t === FIRST_TYPE ? BOARD_W / 2 - 6 : BOARD_W - 2 * STRIP_PAD)) out.push(`${at}: the card is too wide`);
       if (!noteSeen && !f.note && !f.card.from?.length && !scene.givens.some((g) => g === R.toNumber(f.card?.value as Q))) {
         out.push(`${at}: the card shows ${num(f.card.value)} before any working, but the lesson never gave it`);
       }
@@ -251,7 +252,8 @@ export function barProblems(scene: BarScene): string[] {
         if (barId && (!shownNow.has(barId) || !cutNow.has(barId))) out.push(`${at}: chip ${c.id} counts parts of a bar not shown and cut`);
         if (c.count.some((id) => partOf(scene, id)?.part.gap !== undefined)) out.push(`${at}: chip ${c.id} counts a gap`);
         if (!R.eq(c.value, R.q(c.count.length))) out.push(`${at}: chip ${c.id} says ${num(c.value)} but counts ${c.count.length} parts`);
-        known.add(c.count.length);
+        // Counting them one by one: 1, 2, 3, …
+        for (let k = 1; k <= c.count.length; k++) known.add(k);
       }
       if (!noteSeen && !f.note && !c.from?.length && !c.count && !scene.givens.some((g) => g === R.toNumber(c.value))) {
         out.push(`${at}: chip ${c.id} shows ${num(c.value)} before any working, but the lesson never gave it`);
@@ -274,7 +276,7 @@ export function barProblems(scene: BarScene): string[] {
         if (written.length === 0) out.push(`${at}: the note "${f.note.text}" becomes nothing`);
         for (const w of written) if (!R.eq(w, v)) out.push(`${at}: the note "${f.note.text}" is ${num(v)}, not ${num(w)}`);
       }
-      if (stripWidthIn(f.note.text, t) > BOARD_W / 2 - 6) out.push(`${at}: the note is too wide`);
+      if (stripWidthIn(f.note.text, t) > (t === FIRST_TYPE ? BOARD_W / 2 - 6 : BOARD_W - 2 * STRIP_PAD)) out.push(`${at}: the note is too wide`);
       numbersOf(f.note.text).forEach((n) => known.add(n));
     }
     if (f.ledger) {
@@ -426,6 +428,7 @@ function groupedLayoutProblems(scene: BarScene, end: BarBoardState): string[] {
   const out: string[] = [];
   const t = typeOf(scene);
   const layout = barLayout(scene);
+  if (layout.noteY === undefined && !noteBesideCard(scene, t)) out.push('a note and the card share one row but do not fit side by side');
   for (const b of scene.bars) {
     if (!b.tags) continue;
     if (b.tags.text !== '+' + (withUnit(b.tags.value, scene.unit) ?? '?')) out.push(`bar ${b.id}: its tag is written "${b.tags.text}"`);

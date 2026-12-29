@@ -75,8 +75,11 @@ export function factProblems(scene: BarScene): string[] {
     if (acc.strip !== undefined) {
       if (!sb) out.push(`${at}: no bar ${acc.strip} for the years`);
       else {
-        if (!equalParts(sb) || sb.parts.some((p) => p.gap !== undefined)) out.push(`${at}: the year blocks are not equal`);
-        const one = R.mul(sb.parts[0]?.units ?? R.ZERO, perUnitOf(scene, sb.id));
+        // Every block is one year; a run drawn short stands for that many whole blocks.
+        const size = sb.parts.find((p) => p.gap === undefined)?.units ?? R.ZERO;
+        const blocks = sb.parts.every((p) => p.gap === undefined || (Number.isInteger(p.gap) && R.eq(p.units, R.mul(size, R.q(p.gap)))));
+        if (!equalParts(sb) || !blocks) out.push(`${at}: the year blocks are not equal`);
+        const one = R.mul(size, perUnitOf(scene, sb.id));
         if (!R.eq(one, year)) out.push(`${at}: a year block is not one year's interest`);
         if (acc.years !== undefined && partCount(sb) !== acc.years) out.push(`${at}: ${partCount(sb)} year blocks for ${acc.years} years`);
         if (acc.interest !== undefined && !R.eq(value(scene, sb), acc.interest)) out.push(`${at}: the year blocks do not make the interest`);

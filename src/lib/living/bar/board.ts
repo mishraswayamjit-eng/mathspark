@@ -142,6 +142,11 @@ export interface BarLayout {
   /** Rules drawn between scale groups (their y). */
   rules?: number[];
   chips?: ChipGeom[];
+  /**
+   * Large type only: the top of a second strip row for the working note, when some note and the
+   * card it sits beside are too wide to share one row (the card keeps the first, on the right).
+   */
+  noteY?: number;
 }
 
 export function tapeOf(scene: BarScene, barId: string): TapeBar | undefined {
@@ -322,7 +327,9 @@ export function stripWidthIn(text: string, t: BarType): number {
 export function gapLabelIn(p: BarPart, w: number, t: BarType): string {
   if (t === FIRST_TYPE) return gapLabel(p, w);
   const text = `${p.gap} more`;
-  return p.gap !== undefined && fitsPartIn(text, w, t) ? text : '…';
+  // A run drawn short keeps room for its break mark beside the words, else it shows "…".
+  const fits = p.gap !== undefined && fitsPartIn(text, w, t) && (!p.drawn || breakMarkXIn(w, text, t) !== null);
+  return fits ? text : '…';
 }
 
 /** Where a break mark goes beside a label in this type (as breakMarkX). */
@@ -394,7 +401,8 @@ function groupedLayout(scene: BarScene): BarLayout {
   const bars: BarGeom[] = [];
   const braces: BraceGeom[] = [];
   const rules: number[] = [];
-  let y = t.stripH;
+  const twoRows = !noteBesideCard(scene, t);
+  let y = t.stripH * (twoRows ? 2 : 1);
   let prev: string | null = null;
   for (const b of scene.bars) {
     const g = b.scale ?? '';
@@ -456,7 +464,25 @@ function groupedLayout(scene: BarScene): BarLayout {
   return {
     bars, braces, ledgerY, ledgerCols: cols, ledgerRows: rows, height: ledgerY + rows * t.ledgerRow + 8, pxPerUnit: first,
     ...(rules.length > 0 ? { rules } : {}), ...(chips.length > 0 ? { chips } : {}),
+    ...(twoRows ? { noteY: t.stripH } : {}),
   };
+}
+
+/** Room left and right of the strip, and between a note and the card. */
+export const STRIP_PAD = 6;
+
+/** Every working note fits on the strip row beside the card showing when it is written. */
+export function noteBesideCard(scene: BarScene, t: BarType): boolean {
+  let card: string | undefined;
+  for (const l of scene.lines) {
+    for (const f of l.frames) {
+      if (f.card) card = f.card.text;
+      if (!f.note) continue;
+      const cw = card ? stripWidthIn(card, t) : 0;
+      if (stripWidthIn(f.note.text, t) + cw + STRIP_PAD * (card ? 3 : 2) > BOARD_W) return false;
+    }
+  }
+  return true;
 }
 
 /**
