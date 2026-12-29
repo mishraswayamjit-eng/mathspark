@@ -68,6 +68,9 @@ function make(questionId: string, beats: TeachBeat[], correctOptionText: string)
   const { input, start } = readSequence(questionId, beats);
   const answered = answeredAt(beats);
   if (answered <= start.beat) refuse('the lesson answers before it works');
+  // Its own working (a row or a note) comes between the sequence line and the answer.
+  const working = beats.slice(start.beat, answered).some((b, i) => (b.board ?? []).some((op, k) => (i > 0 || k > start.op) && (op.op === 'write' || op.op === 'note')));
+  if (!working) refuse('the lesson answers before it works');
   const scene = buildSequenceScene(input);
   if (!scene) refuse('the generator refused');
   const problems = sequenceProblems(scene);
