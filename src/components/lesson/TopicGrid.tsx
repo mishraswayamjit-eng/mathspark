@@ -36,7 +36,7 @@ export default function TopicGrid({ topics, progress }: TopicGridProps) {
                   ? { label: `${completed}/${total}`, tone: completed >= total ? 'success' : 'neutral' }
                   : undefined
               }
-              progress={completed > 0 ? (completed / total) * 100 : undefined}
+              progress={total > 0 ? (completed / total) * 100 : 0}
             />
           </li>
         );

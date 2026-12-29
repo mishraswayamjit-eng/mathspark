@@ -21,7 +21,7 @@ export default function EmptyState({ title, line, mood = 'encouraging', action, 
   return (
     <div className={`flex flex-col items-center text-center gap-2 ${bare ? 'py-4' : 'ui-card py-6'}`}>
       <Sparky mood={mood} size={72} />
-      <p className="font-display text-title text-ink">{title}</p>
+      <h2 className="font-display text-title text-ink">{title}</h2>
       {line ? <p className="text-label text-ink-muted max-w-[32ch]">{line}</p> : null}
       {children}
       {action ? (

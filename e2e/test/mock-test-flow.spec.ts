@@ -72,7 +72,7 @@ test.describe('Test Creation & UI', () => {
     await page.waitForURL(/\/test\//, { timeout: 20_000 });
     await waitForDataLoad(page);
 
-    const counter = page.locator('text=/✎\\s*\\d+\\/\\d+/');
+    const counter = page.locator('text=/✎\\s*(Answered\\s*)?\\d+\\/\\d+/');
     await expect(counter.first()).toBeVisible({ timeout: 10_000 });
   });
 });

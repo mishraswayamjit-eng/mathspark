@@ -50,7 +50,7 @@ test.describe('Lessons Hub — /learn/lessons', () => {
     await waitForDataLoad(page);
 
     // Progress bars inside topic cards
-    const progressBars = page.locator('a[href*="/learn/lessons/"] div[class*="rounded-full"]');
+    const progressBars = page.locator('a[href*="/learn/lessons/"] [role="img"][aria-label$="% done"]');
     const count = await progressBars.count();
     expect(count).toBeGreaterThan(0);
   });
@@ -120,7 +120,7 @@ test.describe('Topic Level Map — /learn/lessons/fractions', () => {
     await waitForDataLoad(page);
 
     const progressBars = page.locator(
-      'a[href*="/learn/lessons/fractions/"] div[class*="rounded-full"]',
+      'a[href*="/learn/lessons/fractions/"] [role="img"][aria-label$="% done"]',
     );
     const count = await progressBars.count();
     expect(count).toBeGreaterThan(0);

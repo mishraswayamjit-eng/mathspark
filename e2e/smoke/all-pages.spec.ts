@@ -148,7 +148,7 @@ test.describe('Authenticated pages', () => {
   });
 
   test('/learn/stories', async ({ authenticatedPage: page }) => {
-    await expectNoJSErrors(page, '/learn/stories', 'Math Stories');
+    await expectNoJSErrors(page, '/learn/stories', 'Maths stories');
   });
 
   test('/learn/mistakes', async ({ authenticatedPage: page }) => {

@@ -33,7 +33,7 @@ export default function LevelMap({ topicSlug, levels, progress }: LevelMapProps)
               title={level.label}
               sub={level.subtitle}
               status={hasScore ? { label: `${score}%`, tone: passed ? 'success' : 'hint' } : undefined}
-              progress={hasScore ? score : undefined}
+              progress={hasScore ? score : 0}
             />
           </li>
         );
