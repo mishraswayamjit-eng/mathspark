@@ -177,7 +177,7 @@ export const BASE = {
   ledger: 20,
   label: 20,
   strip: 20,
-  more: 15,
+  more: 20,
 } as const;
 
 export type Fonts = { -readonly [K in keyof typeof BASE]: number };
