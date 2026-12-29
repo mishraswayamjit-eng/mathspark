@@ -298,5 +298,89 @@ export function buildInterestPrincipal(p: InterestPrincipalParams): BarScene | n
   return sc;
 }
 
+// ── Two accounts: total or how much more ─────────────────────────────────────
+
+export interface InterestTwoParams extends Base {
+  /** In the story's order: each account's name ("Bank A"), deposit and rate. */
+  accounts: [{ name: string; principal: Q; rate: Q }, { name: string; principal: Q; rate: Q }];
+  years: number;
+  /** Both interests together, or how much more the first earns. */
+  sym: '+' | '−';
+}
+
+/**
+ * Each account's interest on its own strip of equal years, on a scale of its own (the rule
+ * between them: they are never added as lengths), then the two put together in a chip.
+ */
+export function buildInterestTwo(p: InterestTwoParams): BarScene | null {
+  const accs = p.accounts.map((x) => account(x.principal, x.rate, p.years));
+  if (accs.some((a) => !a)) return null;
+  const [a, b] = accs as [Account, Account];
+  const total = p.sym === '+' ? R.add(a.I, b.I) : R.sub(a.I, b.I);
+  if (R.sign(total) <= 0 || num(total) === null) return null;
+  const ids = ['A', 'B'] as const;
+  const braceIds = ['ia', 'ib'] as const;
+  const scales: BarScale[] = [{ id: 'a', perUnit: a.Y }, { id: 'b', perUnit: b.Y }];
+  const bars: BarDef[] = [
+    { id: 'A', name: p.accounts[0].name, scale: 'a', parts: run('a', a.T, R.ONE) },
+    { id: 'B', name: p.accounts[1].name, scale: 'b', parts: run('b', b.T, R.ONE) },
+  ];
+  const braces: BraceDef[] = bars.map((bar, i) => ({ id: braceIds[i], bar: bar.id, parts: bar.parts.map((x) => x.id), place: 'below' as const }));
+  const TOTAL: BarChip = { id: 't', prefix: '₹', suffix: p.sym === '+' ? ' in all' : ' more' };
+  const sc: BarScene = {
+    board: 'bar', id: p.id,
+    title: p.sym === '+' ? `Interest from two accounts in ${yearsWord(a.T)}, together` : `How much more one account earns in ${yearsWord(a.T)}`,
+    unit: RUPEES, perUnit: a.Y, bars, braces, givens: p.givens, answer: { brace: 'chip:t', value: total }, lines: [],
+    large: true, scales, chips: [TOTAL],
+    facts: {
+      interest: [
+        { deposit: a.P, rate: a.R, years: a.T, interest: a.I, strip: 'A' },
+        { deposit: b.P, rate: b.R, years: b.T, interest: b.I, strip: 'B' },
+      ],
+      combine: { chip: 't', sym: p.sym },
+    },
+  };
+  const solve: BarFrame[] = [];
+  [a, b].forEach((acc, i) => {
+    const s = strings(acc);
+    const name = p.accounts[i].name;
+    const first = i === 0 ? `${name} first: ${s.P} rupees at ${s.Rt} per cent.` : `Now ${name}: ${s.P} rupees at ${s.Rt} per cent.`;
+    solve.push({
+      say: `${first} ${s.P} rupees is ${s.H} hundreds, so one year brings ${s.H} times ${s.Rt}: ${s.Y} rupees.`,
+      show: [ids[i]], write: [unknown(braceIds[i])],
+      note: { text: `${s.H} × ${s.Rt}` },
+      card: { label: `${name}, 1 year`, units: R.ONE, value: acc.Y, text: `${name}, 1 year = ${withUnit(acc.Y, RUPEES)}`, scale: scales[i].id },
+      ledger: `${s.H} × ${s.Rt} = ${s.Y}`,
+    });
+    const ids2 = sc.bars[i].parts.filter((x) => x.gap === undefined).map((x) => x.id);
+    const fills = fill(sc, ids2) ?? [];
+    if (acc.T > 1) solve.push({ say: `The interest comes the same every year: ${s.Y} rupees each year.`, cut: [ids[i]], ...(fills.length ? { write: fills } : {}) });
+    const w = braceWrite(braceIds[i], acc.I, RUPEES);
+    if (!w) return;
+    solve.push({
+      say: acc.T > 1 ? `${yearsWord(acc.T)} of ${s.Y} rupees: ${s.I} rupees from ${name}.` : `${s.Y} rupees from ${name} in the year.`,
+      ...(acc.T > 1 ? { note: { text: `${s.Y} × ${acc.T}`, from: ['card'] }, ledger: `${s.Y} × ${acc.T} = ${s.I}` } : {}),
+      write: [w],
+    });
+  });
+  if (solve.filter((f) => f.write?.some((w) => w.at === 'brace:ia' || w.at === 'brace:ib') && f.write.some((w) => w.value)).length !== 2) return null;
+  const sa = strings(a);
+  const sb = strings(b);
+  const tt = num(total) as string;
+  solve.push({
+    say: p.sym === '+'
+      ? `Put the two together: ${sa.I} and ${sb.I} make ${tt} rupees of interest.`
+      : `${p.accounts[0].name} earns ${sa.I} and ${p.accounts[1].name} earns ${sb.I}. ${sa.I} take away ${sb.I} is ${tt} rupees more.`,
+    note: { text: `${sa.I} ${p.sym} ${sb.I}`, from: ['brace:ia', 'brace:ib'] },
+    chip: { id: 't', value: total, text: chipText(TOTAL, total) },
+    ledger: `${sa.I} ${p.sym} ${sb.I} = ${tt}`,
+    ring: 'chip:t',
+  });
+  const firstCheck = checkFrame(a);
+  delete firstCheck.tick;
+  sc.lines = [{ kind: 'solve', frames: solve }, { kind: 'check', frames: [firstCheck, checkFrame(b)] }];
+  return sc;
+}
+
 export const INTEREST_CHIPS = { HUNDREDS, YEARS, RATE };
 export { said };

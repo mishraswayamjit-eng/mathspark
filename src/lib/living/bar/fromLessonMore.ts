@@ -18,7 +18,7 @@ import { numbersOf } from './arith';
 import { givensBefore, startFor, storyText, type Line, type Match, type Recipe } from './lesson';
 import { isOp, opsOf, seek, type Op } from './ops';
 import { buildInterest } from './recipes';
-import { buildInterestPrincipal, buildInterestRate, buildInterestTime } from './recipesInterest';
+import { buildInterestPrincipal, buildInterestRate, buildInterestTime, buildInterestTwo } from './recipesInterest';
 
 // ── Reading the story ────────────────────────────────────────────────────────
 
@@ -194,7 +194,76 @@ const interestAmount: Recipe = (beats, lines, id, keyed) => {
   return out;
 };
 
+// ── Simple interest, two accounts ────────────────────────────────────────────
+
+/** The bank ("Bank A") the story names last before it first states this per cent, within a short clause. */
+function bankBefore(story: string, v: Q): string | null {
+  const t = String(R.toNumber(v)).replace('.', '\\.');
+  const m = new RegExp(`(^|[^\\d.])${t}\\s*%`).exec(story);
+  if (!m) return null;
+  const clause = story.slice(Math.max(0, m.index - 40), m.index + 1);
+  const banks = Array.from(clause.matchAll(/Bank\s+([A-Z])\b/g));
+  return banks.length > 0 ? `Bank ${banks[banks.length - 1][1]}` : null;
+}
+
+interface Earned { yOp: Op; iOp: Op; hOp?: Op; P: Q; rate: Q; T: Q }
+
+/** "H × R = Y" then "Y × T = I": one account's interest, read back from I. */
+function earned(ops: Op[], I: Q, before: number, story: (o: Op) => string): Earned[] {
+  const out: Earned[] = [];
+  for (const iOp of ops.filter((o) => o.i < before && isOp(o, '×', undefined, undefined, I))) {
+    for (const [Y, T] of [[iOp.a, iOp.b], [iOp.b, iOp.a]] as Array<[Q, Q]>) {
+      if (T.d !== 1) continue;
+      const yOp = [...ops].reverse().find((o) => o.i < iOp.i && isOp(o, '×', undefined, undefined, Y));
+      if (!yOp) continue;
+      for (const [H, rate] of [[yOp.a, yOp.b], [yOp.b, yOp.a]] as Array<[Q, Q]>) {
+        if (H.d !== 1) continue;
+        const P = R.mul(H, R.q(100));
+        const st = story(yOp);
+        if (!told(st, P) || !toldPct(st, rate)) continue;
+        const hOp = ops.find((o) => o.i < yOp.i && isOp(o, '÷', P, R.q(100), H));
+        out.push({ yOp, iOp, ...(hOp ? { hOp } : {}), P, rate, T });
+      }
+    }
+  }
+  return out;
+}
+
+const interestTwo: Recipe = (beats, lines, id, keyed) => {
+  const V = keyedOne(keyed);
+  if (V === null) return [];
+  const ops = opsOf(lines);
+  const out: Match[] = [];
+  const storyAt = (o: Op) => storyBefore(beats, o.line) + ' ' + storyText(beats, o.line.beat + 1);
+  for (const fin of ops.filter((o) => (o.sym === '+' || o.sym === '−') && !o.pct && R.eq(o.c, q(V)))) {
+    const sym = fin.sym as '+' | '−';
+    const As = earned(ops, fin.a, fin.i, storyAt);
+    const Bs = earned(ops, fin.b, fin.i, storyAt);
+    if (As.length !== 1 || Bs.length !== 1) continue;
+    const [A, B] = [As[0], Bs[0]];
+    if (!R.eq(A.T, B.T) || A.yOp.i === B.yOp.i) continue;
+    const first = firstOf([A.hOp, A.yOp, B.hOp, B.yOp, A.iOp, B.iOp]);
+    const whole = storyText(beats, beats.length);
+    if (!/interest/i.test(whole) || !/Bank\s+A\b/.test(whole) || !/Bank\s+B\b/.test(whole)) continue;
+    // Each account's bank is the one the story names just before its rate ("Bank A at 4%").
+    const nameA = bankBefore(whole, A.rate);
+    const nameB = bankBefore(whole, B.rate);
+    if (!nameA || !nameB || nameA === nameB) continue;
+    if (!told(storyAt(first), A.T)) continue;
+    const start = startFor(beats, lines, first.line);
+    const accounts = [
+      { name: nameA, principal: A.P, rate: A.rate },
+      { name: nameB, principal: B.P, rate: B.rate },
+    ] as [{ name: string; principal: Q; rate: Q }, { name: string; principal: Q; rate: Q }];
+    // A total shows Bank A on top; a difference keeps the larger first, as the sum is written.
+    if (sym === '+' && nameA > nameB) accounts.reverse();
+    const scene = buildInterestTwo({ id, givens: givensBefore(beats, start), accounts, years: A.T.n, sym });
+    out.push(match(scene, first.line, fin.line, q(V)));
+  }
+  return out;
+};
+
 /** Every newer recipe, in the order tried. */
-export const MORE_RECIPES: Recipe[] = [interestTime, interestRate, interestPrincipal, interestAmount];
+export const MORE_RECIPES: Recipe[] = [interestTime, interestRate, interestPrincipal, interestAmount, interestTwo];
 
 export { keyedIs };

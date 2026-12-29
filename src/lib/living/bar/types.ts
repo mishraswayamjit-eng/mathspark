@@ -249,8 +249,15 @@ export interface SumGapFact {
   total: Q;
 }
 
+/** Two accounts' interest put together: the chip says the first's interest plus (or less) the second's. */
+export interface CombineFact {
+  chip: string;
+  sym: '+' | '−';
+}
+
 export interface BarFacts {
   interest?: InterestFact[];
+  combine?: CombineFact;
   percent?: PercentFact;
   ages?: AgesFact;
   average?: AverageFact;

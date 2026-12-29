@@ -138,7 +138,7 @@ export function barProblems(scene: BarScene): string[] {
   scene.lines.forEach((line, stage) => line.frames.forEach((f) => frames.push({ f, stage })));
   if (frames.length === 0) out.push('the scene has no moves');
 
-  frames.forEach(({ f }, i) => {
+  frames.forEach(({ f, stage }, i) => {
     const at = `move ${i + 1}`;
     const onBoard = (ref: string): boolean => {
       if (ref === 'card') return s.card !== null;
@@ -282,7 +282,8 @@ export function barProblems(scene: BarScene): string[] {
     if (f.ledger) {
       const v = ledgerValue(f.ledger);
       if (!v) out.push(`${at}: the ledger line "${f.ledger}" is not true`);
-      else if (f.tick) {
+      // The tick, and any check line before it once the answer is ringed, comes back to a value the child knows.
+      else if (f.tick || (scene.lines[stage].kind === 'check' && rung !== null)) {
         const onBoardValues = Array.from(values.values());
         const comesBack = scene.givens.some((g) => g === R.toNumber(v)) || onBoardValues.some((w) => R.eq(w, v));
         if (!comesBack) out.push(`${at}: the check comes to ${num(v)}, which is neither given nor on the board`);

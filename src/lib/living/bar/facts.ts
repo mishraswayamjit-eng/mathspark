@@ -111,6 +111,18 @@ export function factProblems(scene: BarScene): string[] {
     }
   }
 
+  // ── Two accounts put together ──────────────────────────────────────────────
+  if (f.combine) {
+    const [a, b] = f.interest ?? [];
+    const chip = frames.filter((fr) => fr.chip?.id === f.combine?.chip).pop()?.chip;
+    if (!a?.interest || !b?.interest || (f.interest ?? []).length !== 2) out.push('putting accounts together needs two accounts with their interest');
+    else if (!chip) out.push(`the chip ${f.combine.chip} for the two accounts is never written`);
+    else {
+      const want = f.combine.sym === '+' ? R.add(a.interest, b.interest) : R.sub(a.interest, b.interest);
+      if (R.sign(want) <= 0 || !R.eq(chip.value, want)) out.push(`the two accounts make ${R.toNumber(want)}, not ${R.toNumber(chip.value)}`);
+    }
+  }
+
   // ── Per cents of a stated base ─────────────────────────────────────────────
   const pf = f.percent;
   if (pf) {
