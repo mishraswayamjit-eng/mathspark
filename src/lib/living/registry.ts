@@ -19,6 +19,7 @@ import type { LivingLesson } from './lessonParts';
 import type { FlowScene } from './flow';
 import { FLOW_NODES, livingFromLesson } from './fromLesson';
 import { sceneProblems } from './sceneChecks';
+import { ledgerLogic } from './ledger';
 import { barLogic } from './bar';
 import { journeyLogic } from './journey';
 import { fractionsLogic } from './fractions';
@@ -58,6 +59,7 @@ const flowLogic: BoardLogic<FlowScene> = {
  */
 export const BOARDS: ReadonlyArray<BoardLogic> = [
   flowLogic,
+  ledgerLogic,
   barLogic,
   journeyLogic,
   fractionsLogic,
