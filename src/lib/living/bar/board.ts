@@ -303,6 +303,26 @@ export function textPx(text: string, px: number): number {
   return Math.ceil(em * px);
 }
 
+/**
+ * A bar name longer than 8 letters ("Siddharth") is drawn at this size in large type, using the
+ * name column's padding too, so the whole name fits. Never shortened: a name that does not fit
+ * even so is refused (checks.ts).
+ */
+export const LONG_NAME_PX = 12;
+/** Room kept between a long name and the bar's outline, px. */
+const LONG_NAME_PAD = 4;
+
+/** The size a bar's name is drawn at, when not the column's own 14px. */
+export function namePxOf(name: string): number | undefined {
+  return name.length > 8 ? LONG_NAME_PX : undefined;
+}
+
+/** Does a bar's name fit its column: 8 letters or fewer, or (large type only) a longer name at LONG_NAME_PX. */
+export function nameFits(scene: BarScene, name: string): boolean {
+  if (name.length <= 8) return true;
+  return !!scene.large && textPx(name, LONG_NAME_PX) <= NAME_W - LONG_NAME_PAD;
+}
+
 /** Width of a label in this type: in a part, on a brace, a tag or a chip. */
 export function labelWidthIn(text: string, t: BarType): number {
   return t === FIRST_TYPE ? labelWidth(text) : textPx(text, t.label) + 6;

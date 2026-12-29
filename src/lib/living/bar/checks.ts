@@ -23,7 +23,7 @@ import { MIN_PART_PX, tapeProblems } from '../tape/layout';
 import { evalExpr, ledgerValue, num, numbersOf, withUnit } from './arith';
 import {
   BOARD_W, FIRST_TYPE, STRIP_PAD, applyFrame, barLayout, braceLabelXIn, breakMarkXIn, cardPerUnit, drawnUnits, emptyState, fitsPartIn, gapLabelIn, labelWidthIn,
-  ledgerWidthIn, noteBesideCard, perUnitOf, stripWidthIn, tagSpots, typeOf, unitOf,
+  ledgerWidthIn, nameFits, noteBesideCard, perUnitOf, stripWidthIn, tagSpots, typeOf, unitOf,
   type BarBoardState,
 } from './board';
 import { factProblems } from './facts';
@@ -73,7 +73,7 @@ export function barProblems(scene: BarScene): string[] {
     seen('bar:' + bar.id, 'bar');
     for (const p of bar.parts) seen('part:' + p.id, 'part');
     out.push(...tapeProblems({ id: bar.id, parts: bar.parts.map((p) => ({ id: p.id, units: p.units })) }));
-    if (bar.name.length > 8) out.push(`bar ${bar.id}: its name is too long for a phone`);
+    if (!nameFits(scene, bar.name)) out.push(`bar ${bar.id}: its name is too long for a phone`);
     const gaps = bar.parts.filter((p) => p.gap !== undefined);
     if (gaps.length > 0) {
       const plain = bar.parts.filter((p) => p.gap === undefined);

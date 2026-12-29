@@ -10,6 +10,7 @@
 import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import { num } from './arith';
+import { LONG_NAME_PX, NAME_W, textPx } from './board';
 import { COUNT, MAX_DRAWN, braceWrite, card, fill, turn, unknown, type Base } from './recipes';
 import type { BarChip, BarDef, BarFrame, BarScene, BraceDef } from './types';
 
@@ -25,6 +26,14 @@ function partWrite(id: string, v: Q) {
 
 function chipOf(c: BarChip, v: Q) {
   return { id: c.id, value: v, text: c.prefix + n(v) + c.suffix };
+}
+
+/**
+ * A name these large-type scenes can draw whole: 8 letters, or a longer one at the long-name
+ * size (board.ts nameFits, which barProblems checks again on the scene).
+ */
+function fitsName(x: string): boolean {
+  return x.length >= 1 && (x.length <= 8 || textPx(x, LONG_NAME_PX) <= NAME_W - 4);
 }
 
 function whole(v: Q): boolean {
@@ -45,7 +54,7 @@ export interface AgeShiftParams extends Base {
 export function buildAgeShift(p: AgeShiftParams): BarScene | null {
   const s = p.shift;
   const k = R.abs(s);
-  if (![...p.nows, k].every(whole) || R.sign(s) === 0 || p.names.some((x) => x.length > 8)) return null;
+  if (![...p.nows, k].every(whole) || R.sign(s) === 0 || p.names.some((x) => !fitsName(x))) return null;
   const later = R.sign(s) > 0;
   const thens = p.nows.map((a) => R.add(a, s)) as [Q, Q];
   if (thens.some((v) => R.sign(v) <= 0)) return null;
@@ -152,7 +161,7 @@ export interface AgeRatioParams extends Base {
 
 export function buildAgeRatio(p: AgeRatioParams): BarScene | null {
   const [ra, rb] = p.ratio;
-  if (![ra, rb].every((x) => Number.isInteger(x) && x >= 1 && x <= MAX_DRAWN) || p.names.some((x) => x.length > 8)) return null;
+  if (![ra, rb].every((x) => Number.isInteger(x) && x >= 1 && x <= MAX_DRAWN) || p.names.some((x) => !fitsName(x))) return null;
   const kr = p.ratio[p.known];
   const or = p.ratio[1 - p.known];
   const u = R.div(p.age, R.q(kr));
@@ -339,7 +348,7 @@ export interface SumGapParams extends Base {
 export function buildSumGap(p: SumGapParams): BarScene | null {
   const twice = R.sub(p.total, p.gap);
   const x = R.div(twice, R.q(2));
-  if (![p.total, p.gap, twice, x].every(whole) || R.sign(x) <= 0 || p.names.some((s) => s.length > 8)) return null;
+  if (![p.total, p.gap, twice, x].every(whole) || R.sign(x) <= 0 || p.names.some((nm) => !fitsName(nm))) return null;
   const big = R.add(x, p.gap);
   const bars: BarDef[] = [
     { id: 'G', name: p.names[0], parts: [{ id: 'g0', units: x }, { id: 'g1', units: p.gap }] },
