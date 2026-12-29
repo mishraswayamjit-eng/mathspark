@@ -207,10 +207,11 @@ export function ResultPanel({
       className={`rounded-card border-2 p-4 tab:p-5 grid gap-3 ${
         good ? 'bg-success-soft border-success/40' : 'bg-retry-soft border-retry/40'
       }`}
-      role="status"
     >
-      {/* The line, with Sparky (and the XP a right first answer earned) */}
-      <div className="flex items-center gap-3">
+      {/* The line, with Sparky (and the XP a right first answer earned). The live
+          region is this row only, so a screen reader says the line, not every
+          button and step in the panel. */}
+      <div className="flex items-center gap-3" role="status">
         <div className={`flex-shrink-0 ${right ? 'animate-sparky-dance' : ''}`} aria-hidden="true">
           <Sparky mood={good ? 'cheering' : 'kind'} size={56} />
         </div>

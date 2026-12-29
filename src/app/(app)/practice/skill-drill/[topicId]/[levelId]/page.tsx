@@ -601,7 +601,7 @@ export default function SkillDrillSessionPage() {
           gotItRight ? 'bg-success-soft border-success' : 'bg-retry-soft border-retry'
         }`}>
           <Sparky mood={gotItRight ? 'celebrating' : 'encouraging'} size={48} />
-          <p className={`text-body font-extrabold ${gotItRight ? 'text-success' : 'text-retry'}`}>
+          <p role="status" className={`text-body font-extrabold ${gotItRight ? 'text-success' : 'text-retry'}`}>
             {gotItRight
               ? ['Great job!', 'You got it!', 'Excellent!', 'Well done!', 'Awesome!'][currentIdx % 5]
               : "Not quite — let's look at the solution!"}
