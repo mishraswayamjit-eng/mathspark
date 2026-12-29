@@ -12,25 +12,71 @@
  * Rows are laid out from the start (src/lib/living/place/layout.ts), so nothing shifts:
  * every animation is one journey from where something was to where it belongs. Only
  * transform and opacity are animated. With reduced motion, each move simply appears.
+ *
+ * Two layouts (the board sizing contract, src/components/living/LivingScene.tsx):
+ *   - a box narrower than 560 px (a phone, the practice sheet, the developer gallery):
+ *     drawn as it always was, at its `size`.
+ *   - the wide lesson stage: the board fills the box (`--board-h` high) on graph
+ *     paper, digits up to 60 px, column names in full words where they fit, the topic's
+ *     colour on the chart, and what each move wrote marked with the mint highlighter.
+ *     The stage rules lay it out in design pixels and it is drawn k times bigger
+ *     (./stageFit.ts), so every piece lands where the rules put it, at any size and
+ *     after a resize.
  */
 
-import { forwardRef, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { forwardRef, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import gsap from 'gsap';
 import type { LivingBoardProps } from '../boardViews';
-import { placeBoardAt, type PlaceAsk, type PlaceBoardState, type PlaceScene } from '@/lib/living/place/types';
+import { expandShow, placeBoardAt, type PlaceAsk, type PlaceBoardState, type PlaceScene } from '@/lib/living/place/types';
 import { placeLayout } from '@/lib/living/place/layout';
 import { peekingRows, placeCamera, placeExtras, zoomOnRight, type ZoomBox } from '@/lib/living/place/stage';
-import { formatDec, parseDec, periodOf, placeShort, worthText } from '@/lib/living/place/num';
+import { formatDec, parseDec, periodOf, placeName, placeShort, worthText } from '@/lib/living/place/num';
+import { estimate, fitSize, scaleCamera, scaleLayout, scaleRect, scaleZoom, sentence, stageFit, type Measure } from './stageFit';
 
 const MOVE = 0.85;
+/** From this box width the board is drawn at stage size (BoardBox's TALL_FROM). */
+const STAGE_FROM = 560;
+/** The mint highlighter blob behind what a move wrote (as `.hl.mint` in globals.css). */
+const BLOB = '38% 62% 55% 45% / 60% 45% 55% 40%';
 
 function partText(v: string): string {
   const d = parseDec(v);
   return d ? formatDec(d) : v;
 }
 
+/** Text widths in the board's own font, once the page can measure (an estimate until then). */
+function useMeasure(ref: RefObject<HTMLElement>, weight: number): Measure {
+  const [measure, setMeasure] = useState<Measure>(() => estimate);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let live = true;
+    const make = () => {
+      if (!live) return;
+      const ctx = document.createElement('canvas').getContext('2d');
+      if (!ctx) return;
+      const family = getComputedStyle(el).fontFamily;
+      const cache = new Map<string, number>();
+      setMeasure(() => (text: string, px: number) => {
+        const key = px + '|' + text;
+        const hit = cache.get(key);
+        if (hit !== undefined) return hit;
+        ctx.font = `${weight} ${px}px ${family}`;
+        const w = Math.ceil(ctx.measureText(text).width) + 2;
+        cache.set(key, w);
+        return w;
+      });
+    };
+    make();
+    document.fonts?.ready.then(make).catch(() => undefined);
+    return () => { live = false; };
+  }, [ref, weight]);
+  return measure;
+}
+
 export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, size = 'tall' }: LivingBoardProps<PlaceScene>) {
   const stageRef = useRef<HTMLDivElement>(null);
+  const headRef = useRef<HTMLDivElement>(null);
   const rowsRef = useRef<HTMLDivElement>(null);
   const zoomRef = useRef<HTMLDivElement>(null);
   const missRef = useRef<HTMLDivElement>(null);
@@ -39,10 +85,19 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
   const camRef = useRef<number>(0);
   const [stageW, setStageW] = useState(366);
   const [stageH, setStageH] = useState(240);
-  const avail = Math.max(240, stageW - 8);
+  // The stage layout: a box at least this wide (the lesson stage from a tablet up). The
+  // practice sheet and the developer gallery are narrower, and keep the phone board.
+  const onStage = stageW >= STAGE_FROM;
+  const measure = useMeasure(headRef, 800);
+
+  // ── Fit to the stage (design pixels; k real pixels to one) ──
+  const fit = useMemo(() => stageFit(scene, stageW, stageH, onStage), [scene, stageW, stageH, onStage]);
+  const K = fit.k;
+  const avail = fit.avail;
 
   const state = useMemo(() => placeBoardAt(scene, cursor), [scene, cursor]);
-  const L = useMemo(() => placeLayout(scene, avail, Math.floor(stageH / 6.6)), [scene, avail, stageH]);
+  const Ld = useMemo(() => placeLayout(scene, avail, fit.maxCell), [scene, avail, fit.maxCell]);
+  const L = useMemo(() => scaleLayout(Ld, K), [Ld, K]);
   const rows = useMemo(() => new Map(scene.rows.map((r) => [r.id, r])), [scene]);
   const places = useMemo(() => {
     const out: number[] = [];
@@ -50,51 +105,73 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
     return out;
   }, [scene]);
 
-  // ── Fit to the stage ──
   useLayoutEffect(() => {
     const stage = stageRef.current;
     if (!stage) return undefined;
-    const fit = () => {
+    const measureStage = () => {
       setStageW(stage.clientWidth);
       setStageH(stage.clientHeight);
     };
-    fit();
-    const ro = new ResizeObserver(fit);
+    measureStage();
+    const ro = new ResizeObserver(measureStage);
     ro.observe(stage);
     return () => ro.disconnect();
   }, []);
 
   /** The camera: keep the row being worked on in view (the expanded form when it shows). */
-  const baseCamera = useMemo(() => placeCamera(scene, state, cursor, L, stageH), [scene, state, cursor, L, stageH]);
-  const shift = Math.max(0, (avail - L.width) / 2);
+  // A board shorter than the stage sits in the middle of it (always at the same height
+  // through the lesson, so nothing jumps), with the stage rules working in that band.
+  const dropD = useMemo(() => {
+    if (!onStage) return 0;
+    const expands = scene.lines.some((ln) => ln.frames.some((f) => f.expand));
+    const tallest = Ld.headerH + Ld.rowsH + (expands ? Math.round(Ld.cw * 1.9) : 0) + 4;
+    return Math.max(0, Math.min((fit.stageH - tallest) / 2, fit.stageH * 0.22));
+  }, [onStage, scene, Ld, fit.stageH]);
+  const bandH = fit.stageH - 2 * dropD;
+  const baseCamera = useMemo(() => placeCamera(scene, state, cursor, Ld, bandH), [scene, state, cursor, Ld, bandH]);
+  const shiftD = Math.max(0, (avail - Ld.width) / 2);
+  const leftD = shiftD + 4 / K;
   // The counters close-up and the badge go where they cover nothing showing (the rows may
   // scroll a little further for that move, keeping the line's rows in view).
   const extras = useMemo(
-    () => placeExtras(scene, state, cursor, L, baseCamera, { left: shift + 4, stageW, stageH }, !!state.zoom && zoomOnRight(L, state.zoom.high, avail)),
-    [scene, state, cursor, L, baseCamera, shift, stageW, stageH, avail],
+    () => placeExtras(scene, state, cursor, Ld, baseCamera, { left: leftD, stageW: fit.stageW, stageH: bandH }, !!state.zoom && zoomOnRight(Ld, state.zoom.high, avail)),
+    [scene, state, cursor, Ld, baseCamera, leftD, fit.stageW, bandH, avail],
   );
-  const camera = extras.camera;
-  const { expandH, contentH } = camera;
-  const camTarget = camera.cam;
   /** Rows the window's edge would cut to a sliver: hidden, so nothing peeks in. */
-  const peek = useMemo(() => peekingRows(scene, state, L, camera), [scene, state, L, camera]);
+  const peek = useMemo(() => peekingRows(scene, state, Ld, extras.camera), [scene, state, Ld, extras.camera]);
+  const camera = scaleCamera(extras.camera, K);
+  const { contentH } = camera;
+  const camTarget = camera.cam;
+  const zoomBox = extras.zoom ? scaleZoom(extras.zoom, K) : null;
+  const badgeBox = extras.badge ? scaleRect(extras.badge, K) : null;
+
+  /** What this move writes: marked with the mint highlighter on the stage. */
+  const frameNow = cursorFrame(scene, cursor);
+  const fresh = useMemo(() => {
+    const cells = new Set<string>();
+    const marks = new Set<string>();
+    if (!onStage || !frameNow) return { cells, marks };
+    for (const id of frameNow.show ?? []) for (const key of expandShow(scene, id)) if (!key.includes(':')) cells.add(key);
+    for (const m of frameNow.marks ?? []) marks.add(m.id);
+    return { cells, marks };
+  }, [onStage, frameNow, scene]);
 
   // ── Moves ──
   useLayoutEffect(() => {
     const box = rowsRef.current;
     if (!box) return undefined;
     const prev = prevRef.current ?? (cursor.line === 0 && cursor.frame === 0 ? placeBoardAt(scene, { line: 0, frame: -1 }) : null);
-    const fresh = lastKeyRef.current !== cursorKey;
+    const isNew = lastKeyRef.current !== cursorKey;
     lastKeyRef.current = cursorKey;
     const frame = cursorFrame(scene, cursor);
-    const forward = animate && fresh && prev !== null && !reducedMotion && frame !== undefined;
+    const forward = animate && isNew && prev !== null && !reducedMotion && frame !== undefined;
     const tweens: gsap.core.Animation[] = [];
     const track = <T extends gsap.core.Animation>(t: T) => { tweens.push(t); return t; };
 
     // Camera.
     const from = camRef.current;
     camRef.current = camTarget;
-    if (forward && from !== camTarget) track(gsap.fromTo(box, { y: from }, { y: camTarget, duration: 0.7, ease: 'power2.inOut' }));
+    if (forward && isNew && from !== camTarget) track(gsap.fromTo(box, { y: from }, { y: camTarget, duration: 0.7, ease: 'power2.inOut' }));
     else gsap.set(box, { y: camTarget });
 
     if (!forward || !prev || !frame) {
@@ -109,7 +186,7 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
     // 1. Marks: written like a pen.
     for (const mk of frame.marks ?? []) {
       const m = markEl(mk.id);
-      if (m) track(gsap.fromTo(m, { opacity: 0, scale: 0.3, y: -6 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, delay: 0.15, ease: 'back.out(2)' }));
+      if (m) track(gsap.fromTo(m, { opacity: 0, scale: 0.3, y: -6 * K }, { opacity: 1, scale: 1, y: 0, duration: 0.45, delay: 0.15, ease: 'back.out(2)' }));
     }
     // 2. Crossings-out.
     for (const s of frame.strike ?? []) {
@@ -145,6 +222,9 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
         track(gsap.fromTo(target, { opacity: 0, y: -L.ch * 0.45 }, { opacity: 1, y: 0, duration: 0.5, delay: 0.05 * i + (shownNow.length > 1 ? 0.3 : 0), ease: 'back.out(1.6)' }));
       }
     });
+    // The mint highlighter goes on once what it marks has landed.
+    const blobs = box.querySelectorAll<HTMLElement>('[data-mint]');
+    if (blobs.length > 0) track(gsap.fromTo(blobs, { opacity: 0 }, { opacity: 1, duration: 0.3, delay: MOVE }));
     // 4. Decorations: signs and answer lines.
     Array.from(state.visible).filter((k) => !prev.visible.has(k) && k.includes(':')).forEach((k) => {
       const d = el(`[data-deco="${CSS.escape(k)}"]`);
@@ -161,10 +241,10 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
     });
     if (frame.expand) {
       const parts = box.querySelectorAll<HTMLElement>('[data-part]');
-      track(gsap.fromTo(parts, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12 }));
+      track(gsap.fromTo(parts, { opacity: 0, y: -10 * K }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12 }));
     }
     const badge = stageRef.current?.querySelector<HTMLElement>('[data-badge]');
-    if (badge && frame.badge) track(gsap.fromTo(badge, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.4, delay: 0.5 }));
+    if (badge && frame.badge) track(gsap.fromTo(badge, { opacity: 0, y: -6 * K }, { opacity: 1, y: 0, duration: 0.4, delay: 0.5 }));
     // 6. The counters close-up: one counter bursts into ten, or ten join into one.
     const zoom = zoomRef.current;
     if (zoom && frame.zoom) {
@@ -175,17 +255,18 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
           .fromTo(zoom, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3 })
           .fromTo(big, { opacity: 1, scale: 1 }, { scale: 1.25, duration: 0.25 })
           .to(big, { opacity: 0.25, scale: 0.8, duration: 0.25 })
-          .fromTo(smalls, { opacity: 0, x: -40, scale: 0.4 }, { opacity: 1, x: 0, scale: 1, duration: 0.45, stagger: 0.04, ease: 'back.out(1.6)' }, '<'));
+          .fromTo(smalls, { opacity: 0, x: -40 * K, scale: 0.4 }, { opacity: 1, x: 0, scale: 1, duration: 0.45, stagger: 0.04, ease: 'back.out(1.6)' }, '<'));
       } else if (big) {
         track(gsap.timeline()
           .fromTo(zoom, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3 })
-          .fromTo(smalls, { opacity: 1, x: 0 }, { opacity: 0.2, x: -40, scale: 0.4, duration: 0.45, stagger: 0.04, ease: 'power2.in' })
+          .fromTo(smalls, { opacity: 1, x: 0 }, { opacity: 0.2, x: -40 * K, scale: 0.4, duration: 0.45, stagger: 0.04, ease: 'power2.in' })
           .fromTo(big, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }));
       }
     }
     prevRef.current = state;
     return () => tweens.forEach((t) => t.progress(1).kill());
-    // One run per move; everything else is derived from the cursor.
+    // One run per move (and again at a new size, to put the camera right); everything
+    // else is derived from the cursor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cursorKey, L.cw]);
 
@@ -221,58 +302,170 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
   const tickRow = (rowId: string) => {
     const r = rows.get(rowId);
     if (!r) return 0;
-    return L.x(Math.min(...r.cells.map((c) => c.place))) + cw + 4;
+    return L.x(Math.min(...r.cells.map((c) => c.place))) + cw + 4 * K;
   };
+  const lineW = Math.max(2.5, Math.round(2.5 * K * 2) / 2);
+
+  // Column names. A phone keeps its short names (TTh, Th, H, T, O; t, h). On the stage the
+  // full words show when every column's word fits its column at a readable size, else the
+  // short names; either way the full word is the heading's title.
+  const head = useMemo(() => {
+    const periodPx = onStage ? Math.max(13, Math.round(cw * 0.24)) : Math.max(9, Math.round(cw * 0.27));
+    const periodSize = new Map<string, number>();
+    for (const g of periods) {
+      const room = L.x(g.to) + cw - L.x(g.from) - 4;
+      // On the stage a period's name never goes below 13 px: one that is wider than its
+      // columns (Thousands over one column) spills into the band's margin instead.
+      periodSize.set(g.name, onStage ? fitSize(g.name, periodPx, 13, room, measure) ?? 13 : fitSize(g.name.toUpperCase(), periodPx, 8, room, measure) ?? 8);
+    }
+    const placePx = Math.round(cw * (onStage ? 0.3 : 0.36));
+    let full = onStage;
+    let fullPx = Math.min(placePx, 26);
+    if (onStage) {
+      for (const p of places) {
+        const s = fitSize(sentence(placeName(p)), fullPx, 15, cw - 6, measure);
+        if (s === null) { full = false; break; }
+        fullPx = Math.min(fullPx, s);
+      }
+    }
+    const worthSize = new Map<number, number>();
+    for (const p of places) {
+      const want = onStage ? placePx : Math.max(9, Math.round(cw * (worthText(p).length > 5 ? 0.24 : 0.32)));
+      worthSize.set(p, fitSize(worthText(p), want, 8, cw - 2, measure) ?? 8);
+    }
+    return { periodSize, full, fullPx, placePx, worthSize };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onStage, cw, measure, scene]);
+
+  const missText = missNote ? missNote.text : '';
+  const missPx = onStage ? Math.min(30, Math.max(17, Math.round(14 * K))) : 14;
+  const missW = Math.min(L.width, measure(missText, missPx) + 24 * K);
 
   return (
     <div
       ref={stageRef}
-      className={`relative overflow-hidden select-none font-display text-ink ${size === 'compact' ? 'h-[15rem] sm:h-[18rem]' : 'h-[21rem] sm:h-[24rem]'}`}
+      data-board-fit="stage"
+      className={`relative w-full overflow-hidden select-none font-display text-ink ${onStage ? 'bg-paper' : size === 'compact' ? 'h-[15rem] sm:h-[18rem]' : 'h-[21rem] sm:h-[24rem]'}`}
+      style={onStage ? { width: '100%', height: 'var(--board-h, 24rem)' } : undefined}
       role="img"
       aria-label={`Place value chart: ${scene.title}`}
     >
-      <div className="absolute top-0 bottom-0" style={{ left: shift + 4, width: L.width }}>
+      <div className="absolute inset-x-0" style={{ top: dropD * K, height: bandH * K }}>
+      <div className="absolute top-0 bottom-0" style={{ left: leftD * K, width: L.width }}>
         {/* Column tints for the lit columns (under everything). */}
         {places.filter((p) => lit.has(p)).map((p) => (
           <div
             key={'tint' + p}
             aria-hidden="true"
             className="absolute top-0 bottom-0 rounded-md"
-            style={{ left: L.x(p), width: cw, background: 'color-mix(in srgb, var(--color-action) 11%, transparent)', transition: 'opacity 300ms' }}
+            style={{
+              left: L.x(p), width: cw, transition: 'opacity 300ms',
+              background: onStage ? 'rgb(var(--color-topic-number-rgb) / 0.2)' : 'color-mix(in srgb, var(--color-action) 11%, transparent)',
+            }}
           />
         ))}
         {/* Header: periods, then places (or what one in the column is worth). */}
-        <div className="absolute left-0 right-0 top-0 z-10 bg-canvas/95" style={{ height: L.headerH }} aria-hidden="true">
-          {periods.map((g) => (
-            <div
-              key={g.name}
-              className="absolute text-center font-sans font-bold uppercase tracking-wide text-ink-muted border-b border-line"
-              style={{ left: L.x(g.from), width: L.x(g.to) + cw - L.x(g.from), top: 2, fontSize: Math.max(9, Math.round(cw * 0.27)), lineHeight: 1.3 }}
-            >
-              {g.name}
-            </div>
-          ))}
-          {places.map((p) => {
-            const worth = state.worth.has(p);
-            return (
+        {onStage ? (
+          <div
+            ref={headRef}
+            className="absolute left-0 right-0 top-0 z-10 border-b-2 border-ink bg-topic-number-wash font-sans"
+            style={{ height: L.headerH }}
+            aria-hidden="true"
+          >
+            {periods.map((g) => {
+              const x0 = L.x(g.from);
+              const span = L.x(g.to) + cw - x0;
+              const px = head.periodSize.get(g.name) ?? 13;
+              const w = measure(g.name, px);
+              const left = Math.max(2, Math.min(L.width - w - 2, x0 + span / 2 - w / 2));
+              return (
+                <div key={g.name}>
+                  <div
+                    className="absolute whitespace-nowrap font-bold text-topic-number-deep"
+                    style={{ left, width: w, top: Math.round(L.headerH * 0.06), fontSize: px, lineHeight: 1.25, textAlign: 'center' }}
+                  >
+                    {g.name}
+                  </div>
+                  <div
+                    className="absolute border-b-2 border-topic-number"
+                    style={{ left: x0 + span * 0.12, width: span * 0.76, top: Math.round(L.headerH * 0.06) + px * 1.25 }}
+                  />
+                </div>
+              );
+            })}
+            {places.map((p) => {
+              const worth = state.worth.has(p);
+              const px = worth ? head.worthSize.get(p) : head.full ? head.fullPx : head.placePx;
+              return (
+                <div
+                  key={'h' + p}
+                  title={sentence(placeName(p))}
+                  className={`absolute whitespace-nowrap text-center font-extrabold ${lit.has(p) ? 'text-topic-number-deep' : 'text-ink'}`}
+                  style={{ left: L.x(p), width: cw, bottom: Math.round(L.headerH * 0.08), fontSize: px, lineHeight: 1.15, transition: 'color 300ms' }}
+                >
+                  {worth ? worthText(p) : head.full ? sentence(placeName(p)) : placeShort(p)}
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div ref={headRef} className="absolute left-0 right-0 top-0 z-10 bg-canvas/95 font-sans" style={{ height: L.headerH }} aria-hidden="true">
+            {periods.map((g) => (
               <div
-                key={'h' + p}
-                className={`absolute text-center font-sans font-extrabold ${lit.has(p) ? 'text-action' : 'text-ink-muted'}`}
-                style={{ left: L.x(p), width: cw, top: Math.round(L.headerH * 0.45), fontSize: worth ? Math.max(9, Math.round(cw * (worthText(p).length > 5 ? 0.24 : 0.32))) : Math.round(cw * 0.36), lineHeight: 1.2, transition: 'color 300ms' }}
+                key={g.name}
+                className="absolute whitespace-nowrap text-center font-sans font-bold uppercase tracking-wide text-ink-muted border-b border-line"
+                style={{ left: L.x(g.from), width: L.x(g.to) + cw - L.x(g.from), top: 2, fontSize: head.periodSize.get(g.name), lineHeight: 1.3 }}
               >
-                {worth ? worthText(p) : placeShort(p)}
+                {g.name}
               </div>
-            );
-          })}
-        </div>
+            ))}
+            {places.map((p) => {
+              const worth = state.worth.has(p);
+              return (
+                <div
+                  key={'h' + p}
+                  title={sentence(placeName(p))}
+                  className={`absolute whitespace-nowrap text-center font-sans font-extrabold ${lit.has(p) ? 'text-action' : 'text-ink-muted'}`}
+                  style={{ left: L.x(p), width: cw, top: Math.round(L.headerH * 0.45), fontSize: worth ? head.worthSize.get(p) : Math.round(cw * 0.36), lineHeight: 1.2, transition: 'color 300ms' }}
+                >
+                  {worth ? worthText(p) : placeShort(p)}
+                </div>
+              );
+            })}
+          </div>
+        )}
         {/* The rows (moved by the camera). */}
         <div className="absolute left-0 right-0 overflow-hidden" style={{ top: L.headerH, bottom: 0 }}>
           <div ref={rowsRef} className="absolute left-0 top-0" style={{ width: L.width, height: contentH }}>
+            {/* The mint highlighter under what this move wrote. */}
+            {onStage && scene.rows.map((r) => {
+              if (peek.has(r.id)) return null;
+              const y = L.rowY.get(r.id) ?? 0;
+              return r.cells.filter((c) => fresh.cells.has(c.id) && state.visible.has(c.id)).map((c) => (
+                <div
+                  key={'mint' + c.id}
+                  data-mint=""
+                  aria-hidden="true"
+                  className="absolute bg-hl-mint"
+                  style={{ left: L.x(c.place) + cw * 0.1, top: y + ch * 0.18, width: cw * 0.8, height: ch * 0.74, borderRadius: BLOB }}
+                />
+              ));
+            })}
+            {onStage && Array.from(state.marks.values()).filter((mk) => fresh.marks.has(mk.id) && !peek.has(mk.row)).map((mk) => (
+              <div
+                key={'mint' + mk.id}
+                data-mint=""
+                aria-hidden="true"
+                className="absolute bg-hl-mint"
+                style={{ left: L.x(mk.place) + cw * 0.22, top: (L.rowY.get(mk.row) ?? 0) - lane * 0.95, width: cw * 0.56, height: lane * 0.9, borderRadius: BLOB }}
+              />
+            ))}
             {scene.rows.map((r) => {
               const y = L.rowY.get(r.id) ?? 0;
               const anyShown = r.cells.some((c) => state.visible.has(c.id));
               const hasPoint = r.cells.some((c) => c.place < 0);
               const done = state.focusRow !== r.id && r.block < (rows.get(state.focusRow ?? '')?.block ?? 0);
+              const dot = Math.max(5, Math.round(5 * K));
               return (
                 <div key={r.id} style={{ opacity: peek.has(r.id) ? 0 : done ? 0.5 : 1, transition: 'opacity 600ms' }}>
                   {r.op && state.visible.has('op:' + r.id) && (
@@ -281,17 +474,17 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
                     </div>
                   )}
                   {r.rule && state.visible.has('rule:' + r.id) && (
-                    <div data-deco={'rule:' + r.id} aria-hidden="true" className="absolute rounded-full bg-ink" style={{ left: gridLeft - 2, width: gridRight - gridLeft + 4, top: y - Math.round(lane * 0.25), height: 2.5 }} />
+                    <div data-deco={'rule:' + r.id} aria-hidden="true" className="absolute rounded-full bg-ink" style={{ left: gridLeft - 2 * K, width: gridRight - gridLeft + 4 * K, top: y - Math.round(lane * 0.25), height: lineW }} />
                   )}
                   {hasPoint && anyShown && L.pointX !== null && (
-                    <div aria-hidden="true" className="absolute rounded-full bg-ink" style={{ left: L.pointX - 2.5, top: y + ch * 0.72, width: 5, height: 5 }} />
+                    <div aria-hidden="true" className="absolute rounded-full bg-ink" style={{ left: L.pointX - dot / 2, top: y + ch * 0.72, width: dot, height: dot }} />
                   )}
                   {r.cells.filter((c) => state.visible.has(c.id)).map((c) => {
                     const isLit = state.light.cells.has(c.id);
                     const struck = state.strikes.has(c.id);
                     const style: CSSProperties = {
                       left: L.x(c.place), top: y, width: cw, height: ch, fontSize: font,
-                      color: struck ? 'var(--color-ink-muted)' : isLit ? 'var(--color-action)' : undefined,
+                      color: struck ? 'var(--color-ink-muted)' : isLit ? (onStage ? 'var(--color-topic-number-deep)' : 'var(--color-action)') : undefined,
                       transform: isLit ? 'scale(1.12)' : undefined,
                       transition: 'color 300ms, transform 300ms',
                     };
@@ -299,16 +492,16 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
                       <div key={c.id} data-cell={c.id} className="absolute flex items-center justify-center font-bold tabular-nums" style={style}>
                         {c.digit}
                         {struck && (
-                          <div data-strike={c.id} aria-hidden="true" className="absolute bg-ink" style={{ left: '18%', right: '18%', top: '50%', height: 2.5, transform: 'rotate(-28deg)', borderRadius: 2 }} />
+                          <div data-strike={c.id} aria-hidden="true" className="absolute bg-ink" style={{ left: '18%', right: '18%', top: '50%', height: lineW, transform: 'rotate(-28deg)', borderRadius: 2 }} />
                         )}
                       </div>
                     );
                   })}
                   {state.rings.has(r.id) && (() => {
                     const ps = r.cells.map((c) => c.place);
-                    const x1 = L.x(Math.max(...ps)) - 3;
-                    const x2 = L.x(Math.min(...ps)) + cw + 3;
-                    return <div data-ring={r.id} aria-hidden="true" className="absolute rounded-[999px] border-[3px] border-success" style={{ left: x1, top: y - 2, width: x2 - x1, height: ch + 4 }} />;
+                    const x1 = L.x(Math.max(...ps)) - 3 * K;
+                    const x2 = L.x(Math.min(...ps)) + cw + 3 * K;
+                    return <div data-ring={r.id} aria-hidden="true" className="absolute rounded-[999px] border-success" style={{ left: x1, top: y - 2 * K, width: x2 - x1, height: ch + 4 * K, borderWidth: Math.max(3, Math.round(3 * K)) }} />;
                   })()}
                   {state.ticks.has(r.id) && (
                     <div data-tick={r.id} aria-hidden="true" className="absolute flex items-center font-extrabold text-success" style={{ left: tickRow(r.id), top: y, height: ch, fontSize: font }}>
@@ -334,10 +527,10 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
             })}
             {/* The expanded form, under the grid. */}
             {state.expand && (
-              <div className="absolute left-0 flex flex-wrap items-center gap-x-1 gap-y-0.5 font-bold" style={{ top: L.rowsH + 4, width: L.width, fontSize: Math.max(13, Math.round(cw * 0.46)) }}>
+              <div className="absolute left-0 flex flex-wrap items-center font-bold" style={{ top: L.rowsH + 4 * K, width: L.width, fontSize: Math.max(13, Math.round(cw * 0.46)), columnGap: 4 * K, rowGap: 2 * K }}>
                 <span data-part="" className="text-ink">{state.expand.lead}</span>
                 {state.expand.parts.map((p, i) => (
-                  <span key={i} data-part="" className="flex items-center gap-1">
+                  <span key={i} data-part="" className="flex items-center" style={{ gap: 4 * K }}>
                     {i > 0 && <span className="text-ink-muted">+</span>}
                     <span className={state.expand?.lit === i ? 'rounded-full border-2 border-success px-1.5 text-success' : 'text-ink'}>{partText(p)}</span>
                   </span>
@@ -349,13 +542,13 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
         {/* What a choice that misses would do: a note over the column. */}
         {missNote && (() => {
           const y = L.headerH + (L.rowY.get(missNote.row) ?? 0) + camTarget - lane * 1.6;
-          const left = Math.max(0, Math.min(L.width - 150, L.x(missNote.place) - 40));
+          const left = Math.max(0, Math.min(L.width - (onStage ? missW : 150), L.x(missNote.place) - 40 * K));
           return (
             <div
               ref={missRef}
               key={miss?.key}
               className="absolute z-20 whitespace-nowrap rounded-lg border-2 border-retry bg-retry-soft px-2 py-0.5 font-sans font-bold text-retry"
-              style={{ left, top: Math.max(L.headerH, y), fontSize: 14 }}
+              style={{ left, top: Math.max(L.headerH, y), fontSize: missPx }}
             >
               {missNote.text}
             </div>
@@ -363,17 +556,18 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
         })()}
       </div>
       {/* The badge: regrouping keeps the number's value. */}
-      {state.badge && extras.badge && (
+      {state.badge && badgeBox && (
         <div
           data-badge=""
           className="absolute z-30 flex items-center justify-center whitespace-nowrap rounded-full border-2 border-success bg-success-soft font-sans text-[12px] font-extrabold text-success"
-          style={{ left: extras.badge.x, top: extras.badge.y, width: extras.badge.w, height: extras.badge.h }}
+          style={{ left: badgeBox.x, top: badgeBox.y, width: badgeBox.w, height: badgeBox.h, fontSize: K === 1 ? undefined : Math.round(12 * K) }}
         >
           {state.badge.text} ✓
         </div>
       )}
       {/* The counters close-up at the first regroup, where it covers nothing showing. */}
-      {state.zoom && extras.zoom && <Zoom ref={zoomRef} zoom={state.zoom} box={extras.zoom} />}
+      {state.zoom && zoomBox && <Zoom ref={zoomRef} zoom={state.zoom} box={zoomBox} grow={K} />}
+      </div>
     </div>
   );
 }
@@ -384,7 +578,8 @@ function cursorFrame(scene: PlaceScene, cursor: { line: number; frame: number })
 
 
 /** Two columns of counters: one counter of the higher column is ten of the lower. */
-const Zoom = forwardRef<HTMLDivElement, { zoom: NonNullable<PlaceBoardState['zoom']>; box: ZoomBox }>(function Zoom({ zoom, box }, ref) {
+/** `grow`: how many times bigger than on a phone (the stage's k). */
+const Zoom = forwardRef<HTMLDivElement, { zoom: NonNullable<PlaceBoardState['zoom']>; box: ZoomBox; grow: number }>(function Zoom({ zoom, box, grow }, ref) {
   const high = worthText(zoom.high);
   const lowW = worthText(zoom.high - 1);
   const disk = (label: string, big: boolean): CSSProperties => {
@@ -397,9 +592,9 @@ const Zoom = forwardRef<HTMLDivElement, { zoom: NonNullable<PlaceBoardState['zoo
       ref={ref}
       aria-hidden="true"
       className="absolute z-20 overflow-hidden rounded-xl border-2 border-line bg-card p-1.5 shadow-sm"
-      style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
+      style={{ left: box.x, top: box.y, width: box.w, height: box.h, padding: grow === 1 ? undefined : 6 * grow }}
     >
-      <div className="text-center font-sans font-bold text-ink-muted whitespace-nowrap" style={{ fontSize: box.font, lineHeight: box.lineH + 'px', marginBottom: 4 }}>
+      <div className="text-center font-sans font-bold text-ink-muted whitespace-nowrap" style={{ fontSize: box.font, lineHeight: box.lineH + 'px', marginBottom: 4 * grow }}>
         {box.lines.map((l) => <div key={l}>{l}</div>)}
       </div>
       <div className={tall ? 'flex flex-col items-center gap-1' : 'flex items-center justify-center gap-1.5'}>
