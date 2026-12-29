@@ -783,8 +783,20 @@ export default function SkillDrillSessionPage() {
             </div>
           )}
 
+          {/* No sessions yet for this level */}
+          {isUnlocked && sessions.length === 0 && (
+            <div className="max-w-[560px]">
+              <EmptyState
+                mood="thinking"
+                title="No sessions here yet"
+                line="Sparky is still writing the questions for this level. Pick another drill for now!"
+                action={{ label: 'Back to skill drills', href: '/practice/skill-drill' }}
+              />
+            </div>
+          )}
+
           {/* Sessions */}
-          {isUnlocked && (
+          {isUnlocked && sessions.length > 0 && (
             <div className="grid gap-6 lap:grid-cols-[minmax(0,1fr)_340px] lap:items-start lap:gap-8">
               {/* What this level is (beside the sessions on a laptop) */}
               <div className="lap:col-start-2 lap:row-start-1 tab:max-w-[560px] lap:max-w-none">
