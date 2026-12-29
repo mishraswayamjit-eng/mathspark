@@ -49,7 +49,7 @@ function triangleWithAngles(vals: Q[], box: { x: number; y: number; w: number; h
   return [P(A0), P([0, 0]), P([1, 0])];
 }
 
-export function buildIsoBase(input: IsoInput): GeoScene | null {
+function buildIsoBaseUnsafe(input: IsoInput): GeoScene | null {
   const T = q(180);
   const a = input.apex.value;
   if (cmp(a, ZERO) <= 0 || cmp(a, T) >= 0) return null;
@@ -179,7 +179,7 @@ export interface PartsInput {
   result: number;
 }
 
-export function buildAngleParts(input: PartsInput): GeoScene | null {
+function buildAnglePartsUnsafe(input: PartsInput): GeoScene | null {
   const { total, parts, labels } = input;
   if (parts.length < 2 || parts.length > 3 || labels.length !== parts.length) return null;
   if (parts.some((p) => !Number.isInteger(p) || p < 1 || p > 9) || !parts.includes(1)) return null;
@@ -373,7 +373,7 @@ export interface CrossingInput {
   labels: [string, string, string];
 }
 
-export function buildCrossing(input: CrossingInput): GeoScene | null {
+function buildCrossingUnsafe(input: CrossingInput): GeoScene | null {
   const k = input.known.value;
   const S = q(180);
   if (cmp(k, ZERO) <= 0 || cmp(k, S) >= 0 || eq(k, q(90))) return null;
@@ -536,7 +536,7 @@ export interface TriPerimeterInput {
   unwritten: number[];
 }
 
-export function buildTriPerimeter(input: TriPerimeterInput): GeoScene | null {
+function buildTriPerimeterUnsafe(input: TriPerimeterInput): GeoScene | null {
   const [ab, bc, ca] = input.sides;
   const per = add(add(ab, bc), ca);
   const w = new Writer(input.fraction);
@@ -638,7 +638,7 @@ function blocksOf(k: number): { pts: Pt[]; cuts: Pt[][] } {
   return { pts: [[x0, y0], [x0 + l, y0], [x0 + l, y0 + b], [x0, y0 + b]], cuts };
 }
 
-export function buildSideBack(input: SideBackInput): GeoScene | null {
+function buildSideBackUnsafe(input: SideBackInput): GeoScene | null {
   const P = input.per;
   const unit = input.unit;
   const w = new Writer(input.fraction);
@@ -873,4 +873,46 @@ export function buildSideBack(input: SideBackInput): GeoScene | null {
   const value = resultId === 'len' ? L : B;
   return scene(input.id, 'sideBack', input.shape === 'ratio' ? 'A rectangle so many breadths long' : 'A side back from the perimeter', w, stage, claims,
     Array.from(new Set(rulesOut)), { measure: resultId, value, family: 'length', unit }, drawn.exact ? 'exact' : 'sketch');
+}
+
+// ── Safe entry points: anything a generator cannot write exactly gives no scene ──
+
+export function buildIsoBase(input: IsoInput): GeoScene | null {
+  try {
+    return buildIsoBaseUnsafe(input);
+  } catch {
+    return null;
+  }
+}
+
+export function buildAngleParts(input: PartsInput): GeoScene | null {
+  try {
+    return buildAnglePartsUnsafe(input);
+  } catch {
+    return null;
+  }
+}
+
+export function buildCrossing(input: CrossingInput): GeoScene | null {
+  try {
+    return buildCrossingUnsafe(input);
+  } catch {
+    return null;
+  }
+}
+
+export function buildTriPerimeter(input: TriPerimeterInput): GeoScene | null {
+  try {
+    return buildTriPerimeterUnsafe(input);
+  } catch {
+    return null;
+  }
+}
+
+export function buildSideBack(input: SideBackInput): GeoScene | null {
+  try {
+    return buildSideBackUnsafe(input);
+  } catch {
+    return null;
+  }
 }

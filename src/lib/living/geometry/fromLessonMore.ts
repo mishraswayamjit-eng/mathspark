@@ -78,8 +78,14 @@ export function moreFromLesson(questionId: string, beats: TeachBeat[], correctOp
   const restated: string[] = [];
   for (let b = 0; b <= fig.beat; b++) for (const o of beats[b].board ?? []) if (o.op === 'write' && o.tone !== 'given' && o.text.includes('?')) restated.push(o.text);
   const read: Read = { spec: fig.spec, stated, asked: [stated, ...restated].join(' \n ') };
-  const plan = isoPlan(questionId, read) ?? partsPlan(questionId, read, beats, fig.beat, answered, correctOptionText) ?? crossingPlan(questionId, read)
-    ?? triPerimeterPlan(questionId, read) ?? sideBackPlan(questionId, read, beats, fig.beat, answered, correctOptionText);
+  let plan: Plan | null = null;
+  try {
+    plan = isoPlan(questionId, read) ?? partsPlan(questionId, read, beats, fig.beat, answered, correctOptionText) ?? crossingPlan(questionId, read)
+      ?? triPerimeterPlan(questionId, read) ?? sideBackPlan(questionId, read, beats, fig.beat, answered, correctOptionText);
+  } catch {
+    // A value the board cannot write exactly (a third as a decimal), or anything unexpected: no scene.
+    plan = null;
+  }
   if (!plan || geometryProblems(plan.scene).length > 0) return null;
 
   for (const v of plan.stated) if (!statedNumbers.some((s) => eq(s, v))) return null;
