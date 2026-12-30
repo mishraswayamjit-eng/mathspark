@@ -105,6 +105,8 @@ export interface Match {
   reached: Line;
   /** What the scene rings. */
   value: Q;
+  /** Where the scene starts, when not where startFor puts it (a picture drawn in the question's own beat). */
+  start?: { beat: number; op: number };
 }
 
 export type Recipe = (beats: TeachBeat[], lines: Line[], id: string, keyed: string) => Match[];

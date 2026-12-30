@@ -9,7 +9,7 @@
 
 import * as R from '../build/rational';
 import type { Q } from '../build/rational';
-import { ledgerValue, numbersOf } from './arith';
+import { ledgerValue, num, numbersOf } from './arith';
 import { framesOf, perUnitOf } from './board';
 import type { BarDef, BarScene } from './types';
 
@@ -364,6 +364,95 @@ export function factProblems(scene: BarScene): string[] {
       const fits = (x: Q) => x.d === 1 && (cf.kind === 'multiple' ? x.n % cf.step === 0 : Math.abs(x.n % 2) === (cf.kind === 'odd' ? 1 : 0));
       if (!R.eq(g.gap, R.q(cf.step)) || (cf.kind !== 'multiple' && cf.step !== 2)) out.push(`neighbours: the gap between two neighbours is ${cf.kind === 'multiple' ? cf.step : 2}`);
       if (!fits(small) || !fits(big)) out.push(`neighbours: ${R.toNumber(small)} and ${R.toNumber(big)} are not both ${cf.kind === 'multiple' ? `multiples of ${cf.step}` : `${cf.kind} numbers`}`);
+    }
+  }
+
+  // ── The lesson's own bar: a whole, the parts we know, the equal parts we find ──
+  const pw = f.partWhole;
+  if (pw) {
+    const bar = barOf(scene, pw.bar);
+    const braceParts = (id: string | undefined) => scene.braces.find((b) => b.id === id && b.bar === pw.bar)?.parts.join(',') ?? '';
+    const ids = bar ? bar.parts.map((p) => p.id) : [];
+    const mine = [...pw.known, ...pw.unknown];
+    if (!bar) out.push(`picture: no bar ${pw.bar}`);
+    else if (pw.known.length === 0 || pw.unknown.length === 0) out.push('picture: a whole needs parts we know and parts we find');
+    else if (new Set(mine).size !== mine.length || mine.length !== ids.length || !ids.every((id) => mine.includes(id))) {
+      out.push('picture: every part is either known or found, once');
+    } else {
+      const pu = perUnitOf(scene, bar.id);
+      const v = (id: string) => R.mul((bar.parts.find((p) => p.id === id) as { units: Q }).units, pu);
+      const kv = pw.known.map(v);
+      const uv = pw.unknown.map(v);
+      if (kv.some((x) => !R.eq(x, kv[0]))) out.push('picture: the parts we know are not all one value');
+      if (uv.some((x) => !R.eq(x, uv[0]))) out.push('picture: the parts we find are not equal');
+      // The unknown parts sit together, and so do the known ones (as the lesson draws them).
+      const at = pw.unknown.map((id) => ids.indexOf(id));
+      if (at.some((x, i) => i > 0 && x !== at[i - 1] + 1)) out.push('picture: the parts we find are not side by side');
+      if (braceParts(pw.wholeBrace) !== ids.join(',')) out.push('picture: the whole brace does not cover every part');
+      if (!R.eq(value(scene, bar), pw.total)) out.push('picture: the bar is not the whole');
+      const knownSum = kv.reduce((t, x) => R.add(t, x), R.ZERO);
+      const each = R.div(R.sub(pw.total, knownSum), R.q(pw.unknown.length));
+      if (braceParts(pw.ansBrace) !== pw.unknown[0] || scene.answer.brace !== pw.ansBrace) out.push('picture: the ring is not on one part we find');
+      if (!R.eq(scene.answer.value, each)) out.push('picture: the answer is not the whole less the known parts, shared equally');
+      if (pw.unknown.length > 1) {
+        if (braceParts(pw.restBrace) !== pw.unknown.join(',')) out.push('picture: the brace for what is left does not cover the parts we find');
+        if (braceParts(pw.knownBrace) !== pw.known.join(',')) out.push('picture: the brace for the known parts does not cover them');
+      } else if (pw.restBrace || pw.knownBrace) out.push('picture: one part to find needs no brace for what is left');
+      // Known parts carry the story's own value, written before any working; found parts only from the ring on.
+      let ringAt = -1;
+      frames.forEach((fr, i) => { if (fr.ring === pw.ansBrace && ringAt < 0) ringAt = i; });
+      frames.forEach((fr, i) => (fr.write ?? []).forEach((w) => {
+        const id = w.at.startsWith('part:') ? w.at.slice(5) : '';
+        if (pw.known.includes(id) && (fr.note || !scene.givens.some((g) => w.value && g === R.toNumber(w.value)))) out.push(`picture: the known part ${id} is not the story's own value`);
+        if (pw.unknown.includes(id) && (ringAt < 0 || i < ringAt)) out.push(`picture: the part ${id} is written before it is worked out`);
+      }));
+      if (!scene.givens.some((g) => g === R.toNumber(pw.total))) out.push('picture: the whole is not a number the story gives');
+      // The working, in order: the known parts taken from the whole, then (several parts) shared.
+      const rest = R.sub(pw.total, knownSum);
+      const ledgers = frames.map((fr) => fr.ledger ?? '');
+      const take = ledgers.findIndex((l) => l.replace(/\s+/g, ' ') === `${num(pw.total)} − ${num(knownSum)} = ${num(rest)}`);
+      if (take < 0 || (ringAt >= 0 && take > ringAt)) out.push('picture: the known parts are never taken away from the whole before the ring');
+      if (pw.unknown.length > 1) {
+        const share = ledgers.findIndex((l) => l.replace(/\s+/g, ' ') === `${num(rest)} ÷ ${pw.unknown.length} = ${num(each)}`);
+        if (share < 0 || share < take || share !== ringAt) out.push('picture: what is left is not shared equally on the ringed move');
+      }
+    }
+  }
+
+  // ── Equal numbers of notes or stamps: one of each makes a set ─────────────
+  const bf = f.bundles;
+  if (bf) {
+    const sb = barOf(scene, bf.set);
+    const ab = barOf(scene, bf.all);
+    const braceParts = (id: string, bar: string) => scene.braces.find((b) => b.id === id && b.bar === bar)?.parts.join(',') ?? '';
+    if (!sb || !ab) out.push('bundles: needs the set bar and the bar of everything');
+    else {
+      const set = bf.items.reduce((t, x) => R.add(t, x), R.ZERO);
+      if (bf.items.length < 2 || new Set(bf.items.map((x) => `${x.n}/${x.d}`)).size !== bf.items.length || bf.items.some((x) => x.d !== 1 || R.sign(x) <= 0)) {
+        out.push('bundles: the values are two or more different whole numbers');
+      }
+      const spu = perUnitOf(scene, sb.id);
+      if (sb.parts.length !== bf.items.length || sb.parts.some((p, i) => p.gap !== undefined || !R.eq(R.mul(p.units, spu), bf.items[i]))) {
+        out.push('bundles: the set is not one of each value, in order');
+      }
+      if (braceParts(bf.setBrace, sb.id) !== sb.parts.map((p) => p.id).join(',')) out.push('bundles: the set brace does not cover the set');
+      if (!R.eq(value(scene, sb), set)) out.push('bundles: the set is not the values together');
+      // Every part of the whole is one set; the count is how many there are.
+      const apu = perUnitOf(scene, ab.id);
+      const plain = ab.parts.filter((p) => p.gap === undefined);
+      if (plain.length === 0 || plain.some((p) => !R.eq(R.mul(p.units, apu), set))) out.push('bundles: a part of the whole is not one set');
+      if (ab.parts.some((p) => p.gap !== undefined && !R.eq(R.mul(p.units, apu), R.mul(set, R.q(p.gap))))) out.push('bundles: a run drawn short is not whole sets');
+      if (braceParts(bf.allBrace, ab.id) !== ab.parts.map((p) => p.id).join(',')) out.push('bundles: the brace for everything does not cover it');
+      if ((sb.scale ?? '') === (ab.scale ?? '')) out.push('bundles: one set and everything are drawn to different scales');
+      const chip = frames.filter((fr) => fr.chip?.id === bf.chip).pop()?.chip;
+      const count = partCount(ab);
+      if (!chip || !R.eq(chip.value, R.q(count))) out.push('bundles: the chip does not say how many sets are drawn');
+      if (!R.eq(value(scene, ab), R.mul(set, R.q(count)))) out.push('bundles: everything is not that many sets');
+      if (scene.answer.brace !== 'chip:' + bf.chip || !R.eq(scene.answer.value, R.q(count))) out.push('bundles: the ring is not the number of sets');
+      // The whole is cut into sets only when the count is worked out.
+      const cutAt = frames.findIndex((fr) => (fr.cut ?? []).includes(ab.id));
+      const chipAt = frames.findIndex((fr) => fr.chip?.id === bf.chip);
+      if (cutAt < 0 || chipAt < 0 || cutAt < chipAt) out.push('bundles: everything is cut into sets before the sets are counted');
     }
   }
 

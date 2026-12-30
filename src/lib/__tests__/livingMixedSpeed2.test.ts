@@ -253,7 +253,8 @@ describe('refusals', () => {
     for (const [node, id] of [
       ['gr5_mixed', 'EXT_G5_WS_B3_026'], // halves first, then one either side: not a bar with a gap
       ['gr5_mixed', 'VAR_EXT_G5_WS_B2_012_04'], // an average whose smallest number is too thin to label
-      ['gr5_mixed', 'EXT_G5_WS_B2_014'], // five consecutive numbers: a later board
+      // EXT_G5_WS_B2_014 (five consecutive numbers) left this list in mixed round three: the
+      // sequence board, the later board it waited for, now serves it (livingMixed3.test.ts).
       ['gr5_speed', 'EXT_G5_FP_2024_008'], // a speed given as "17 km/hr slower": not read yet
       ['gr5_speed', 'AIGEN_grade5_4a0451d9-932e-40a5-b895-2ac2b7d2e2cd'], // half the time at each speed
     ]) expect(serve(node, id).living, id).toBeNull();

@@ -181,8 +181,8 @@ export interface DigitScene extends SceneBase {
   /** solve: every way of filling the hidden digits that fits, in the order written. */
   solutions?: Array<Record<string, number>>;
   /** pairs: what is asked about the factors. */
-  factorAsk?: { kind: 'count' } | { kind: 'between'; above: number; below: number } | { kind: 'even' };
-  /** The value the scene ends on: the number that passes (which), the digit in the stars (missing), the number to add or take away (nudge), the digit, count or sum (solve), the count (pairs). */
+  factorAsk?: { kind: 'count' } | { kind: 'between'; above: number; below: number } | { kind: 'even' } | { kind: 'most'; more: number };
+  /** The value the scene ends on: the number that passes (which), the digit in the stars (missing), the number to add or take away (nudge), the digit, count or sum (solve), the count (pairs; for 'most', the most groups). */
   answer: number;
   lines: DigitLine[];
 }

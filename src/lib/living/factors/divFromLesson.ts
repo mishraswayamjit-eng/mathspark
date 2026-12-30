@@ -129,8 +129,55 @@ export function stripFromLesson(questionId: string, beats: TeachBeat[], correctO
   if (!start) return null;
   const { lines, said } = openingOf(beats, start);
   const ask = stripAsk(lines, said);
-  if (!ask) return null;
+  if (!ask) return remainderFromLesson(questionId, beats, correctOptionText, lines);
   const scene = buildStripScene({ id: questionId, ...ask });
+  if (!scene || !keyedIs(correctOptionText, scene.answer)) return null;
+  const lesson = assembleLesson(beats, scene, start);
+  return stripProblems(lesson.scene).length === 0 ? lesson : null;
+}
+
+/** "÷ 9: remainders 4 and 7. Sum ÷ 9: remainder?" */
+const REMAINDER_SUM = /^÷ (\d+): remainders (\d+) and (\d+)\. Sum ÷ (\d+): remainder\?$/;
+
+/**
+ * The remainder of a sum (design/living-maths/boards/mixed-round3.md): the lesson picks a number
+ * for each remainder ("9 + 4 = 13", "9 + 7 = 16"), adds them ("13 + 16 = 29"), divides
+ * ("9 × 3 = 27", "29 = 9 × 3 + 2"), then shows why it works for any numbers ("4 + 7 = 11",
+ * "11 − 9 = 2", its answer). The scene takes over at its "9 × 3 = 27" and ends on that answer,
+ * so the lesson's own reason is part of the scene. Used only when the lesson writes every one of
+ * those lines, true, in that order, answers on the last, and the remainder is the keyed answer.
+ */
+function remainderFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string, opening: string[]): LivingLesson<StripScene> | null {
+  const m = opening.map((l) => REMAINDER_SUM.exec(l)).find((x) => x);
+  if (!m) return null;
+  const [d, r1, r2, d2] = [m[1], m[2], m[3], m[4]].map(Number);
+  if (d !== d2) return null;
+  const answered = answeredAt(beats);
+  if (answered < 0) return null;
+  const writes = writesOf(beats).filter((w) => w.beat <= answered);
+  const sumAt = writes.findIndex((w) => {
+    const s = /^(\d+) \+ (\d+) = (\d+)$/.exec(w.text.trim());
+    return !!s && Number(s[1]) % d === r1 && Number(s[2]) % d === r2 && Number(s[1]) + Number(s[2]) === Number(s[3]);
+  });
+  if (sumAt < 0) return null;
+  const [a, b, S] = (/^(\d+) \+ (\d+) = (\d+)$/.exec(writes[sumAt].text.trim()) ?? []).slice(1).map(Number);
+  // The lesson made each picked number itself: "9 + 4 = 13".
+  for (const [x, r] of [[a, r1], [b, r2]]) {
+    if (!writes.slice(0, sumAt).some((w) => w.text.trim() === `${x - r} + ${r} = ${x}`)) return null;
+  }
+  const q = Math.floor(S / d);
+  const rem = S % d;
+  const R = r1 + r2;
+  // Each next line of the lesson's route, in order after the one before.
+  const after = (from: number, text: string) => writes.findIndex((w, i) => i > from && w.text.trim() === text);
+  const workAt = after(sumAt, `${d} × ${q} = ${d * q}`);
+  const backAt = workAt < 0 ? -1 : after(workAt, `${S} = ${d} × ${q} + ${rem}`);
+  const addAt = backAt < 0 ? -1 : after(backAt, `${r1} + ${r2} = ${R}`);
+  const outAt = addAt < 0 ? -1 : after(addAt, `${R} − ${d} = ${R - d}`);
+  if (outAt < 0 || writes[outAt].beat !== answered) return null;
+  const start = { beat: writes[workAt].beat, op: writes[workAt].op };
+  if (start.beat <= writes[sumAt].beat) return null;
+  const scene = buildStripScene({ id: questionId, shape: 'remainder', divisors: [d], bound: S, remainders: [r1, r2], sumOf: [a, b], givens: [d, r1, r2] });
   if (!scene || !keyedIs(correctOptionText, scene.answer)) return null;
   const lesson = assembleLesson(beats, scene, start);
   return stripProblems(lesson.scene).length === 0 ? lesson : null;
@@ -224,12 +271,40 @@ export function resultWords(beats: TeachBeat[], value: number): SieveInput['word
   return chars * 13.2 + 36 <= WORDS_MAX ? w : undefined;
 }
 
+/** "1 to 50: exactly three factors?" */
+const THREE_FACTORS = /^1 to (\d+): exactly three factors\?$/;
+
+/**
+ * How many numbers up to a bound have exactly three factors (mixed-round3.md): the lesson
+ * argues first that only a square number has an odd number of factors (its own beats, kept as
+ * the intro), then writes the squares ("1, 4, 9, 16, 25, 36, 49") and counts each one's
+ * factors. The scene takes over at that list. Used only when the lesson writes exactly the
+ * squares up to the bound, says "square", and answers after the list.
+ */
+function threeFactorsFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SieveScene> | null {
+  const opening = writesOf(beats).filter((w) => w.beat === 0).map((w) => THREE_FACTORS.exec(w.text.trim())).find((m) => m);
+  if (!opening) return null;
+  const top = Number(opening[1]);
+  const answered = answeredAt(beats);
+  if (answered < 0) return null;
+  const squares: number[] = [];
+  for (let k = 1; k * k <= top; k++) squares.push(k * k);
+  const list = writesOf(beats).find((w) => w.beat > 0 && w.beat < answered && w.text.trim() === squares.join(', '));
+  if (!list) return null;
+  if (!/\bsquare\b/i.test(beats.slice(0, list.beat + 1).map((b) => b.say).join(' '))) return null;
+  const input: SieveInput = { id: questionId, shape: 'three', source: { kind: 'list', values: squares }, primes: false, clues: [{ kind: 'three' }], givens: [1, top] };
+  const scene = buildSieveScene(input);
+  if (!scene || !keyedIs(correctOptionText, scene.answer)) return null;
+  const lesson = assembleLesson(beats, scene, { beat: list.beat, op: list.op });
+  return sieveProblems(lesson.scene).length === 0 ? lesson : null;
+}
+
 export function sieveFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SieveScene> | null {
   const start = startOf(beats);
   if (!start) return null;
   const { lines, said } = openingOf(beats, start);
   const ask = sieveAsk(lines, said);
-  if (!ask) return null;
+  if (!ask) return threeFactorsFromLesson(questionId, beats, correctOptionText);
   const first = buildSieveScene({ id: questionId, ...ask });
   if (!first || !keyedIs(correctOptionText, first.answer)) return null;
   const words = resultWords(beats, first.answer);

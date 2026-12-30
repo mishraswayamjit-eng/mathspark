@@ -19,6 +19,12 @@
  *   T4 checks: below or from, the gap from the found multiple to the given number is less than
  *      one step (no better multiple fits); between and short, every number to divide by has
  *      its own check row; every scene has a check.
+ *   T5 remainder (mixed-round3.md): one number to divide by; the number divided is exactly the
+ *      sum of the lesson's picked numbers, each of which leaves its given remainder (each less
+ *      than the divisor); every multiple from 1 step to one past the number is drawn; a row
+ *      "number = k × q + r" gives the number back with r what it leaves; the remainders are
+ *      added on a row "r1 + r2 = R", the answer is R less one step, and it is the same r (more
+ *      than 0, less than one step); a check row "k + answer = R" is ticked.
  */
 
 import { cursorsOf } from '../scene';
@@ -99,10 +105,11 @@ function check(scene: StripScene, bad: (msg: string) => void): void {
       case 'between':
       case 'count': return x >= lo && x <= hi;
       case 'short': return true;
+      case 'remainder': return x <= (scene.bound ?? -Infinity);
     }
   };
   const bounds = scene.points.filter((p) => p.kind === 'bound');
-  if (scene.shape === 'below' || scene.shape === 'from' || scene.shape === 'add') {
+  if (scene.shape === 'below' || scene.shape === 'from' || scene.shape === 'add' || scene.shape === 'remainder') {
     if (scene.bound === undefined) bad('no given number');
     if (bounds.length !== 1 || bounds[0].value !== scene.bound || !!bounds[0].strict !== (scene.shape === 'below' && !!scene.strict)) bad('the given mark is not the given number');
   } else if (scene.shape === 'between' || scene.shape === 'count') {
@@ -175,6 +182,27 @@ function check(scene: StripScene, bad: (msg: string) => void): void {
     const gaps = ds.map((d, i) => d - rs[i]);
     if (rs.length !== ds.length || new Set(gaps).size !== 1 || rs.some((x, i) => x < 0 || x >= ds[i])) bad('the remainders are not each the same amount short');
     answer = found = k - gaps[0];
+  } else if (scene.shape === 'remainder') {
+    // ── T5 ──
+    const B = scene.bound ?? NaN;
+    const rs = scene.remainders ?? [];
+    const parts = scene.sumOf ?? [];
+    if (ds.length !== 1 || scene.tracks.length > 0) bad('a remainder scene divides by one number, with no tracks');
+    if (rs.length < 1 || parts.length !== rs.length) bad('not one picked number for each given remainder');
+    if (rs.some((x) => !Number.isInteger(x) || x < 0 || x >= k) || rs.some((x) => !scene.givens.includes(x))) bad('a remainder is not a given one less than the divisor');
+    if (!scene.givens.includes(k)) bad(`${k} is not a given number`);
+    if (parts.some((a, i) => !Number.isInteger(a) || a < 1 || a % k !== rs[i])) bad('a picked number does not leave its remainder');
+    let total = 0;
+    for (const a of parts) total += a;
+    if (total !== B) bad(`the picked numbers make ${total}, not ${B}`);
+    found = B - (B % k);
+    answer = B % k;
+    if (!(answer > 0 && answer < k)) bad(`${answer} is not a remainder for ${k}`);
+    const R = rs.reduce((t, x) => t + x, 0);
+    if (rs.length !== 2 || R < k || R - k !== answer) bad(`the remainders make ${R}, which does not leave ${answer} after one ${k}`);
+    const places = scene.points.filter((p) => p.kind === 'mult').map((p) => p.place ?? 0).sort((a, b) => a - b);
+    const q = found / k;
+    if (places.join() !== Array.from({ length: q + 1 }, (_, i) => i + 1).join()) bad(`the multiples drawn are not 1 to ${q + 1} steps`);
   } else {
     const n = (m: number) => Math.floor(hi / m) - Math.ceil(Math.max(lo, 1) / m) + 1;
     answer = n(k) - (scene.but ? n(scene.but) : 0);
@@ -196,6 +224,29 @@ function check(scene: StripScene, bad: (msg: string) => void): void {
       return pair && (scene.shape === 'below' && scene.strict ? g <= k : g < k);
     });
     if (!gapOk) bad(`no check that ${found} is within one ${k} of ${B}`);
+  }
+  if (scene.shape === 'remainder') {
+    const shape = (l: { tokens?: Array<{ role: string; text: string }> }) => (l.tokens ?? []).map((x) => (x.role === 'num' ? 'n' : x.text)).join(' ');
+    const R = (scene.remainders ?? []).reduce((t, x) => t + x, 0);
+    const back = scene.lines.some((l) => {
+      const t = l.tokens ?? [];
+      return shape(l) === 'n = n × n + n' && numOf(t[0]) === scene.bound && numOf(t[2]) === k && numOf(t[2]) * numOf(t[4]) === found && numOf(t[6]) === answer;
+    });
+    if (!back) bad(`no row giving back ${scene.bound} as ${k} × ${found / k} + ${answer}`);
+    const rs = scene.remainders ?? [];
+    const adds = scene.lines.some((l) => {
+      const t = l.tokens ?? [];
+      return shape(l) === 'n + n = n' && numOf(t[0]) === rs[0] && numOf(t[2]) === rs[1] && numOf(t[4]) === R;
+    });
+    if (!adds) bad(`the remainders are not added to make ${R}`);
+    const res = scene.lines.find((l) => l.kind === 'result');
+    const rt = res?.tokens ?? [];
+    if (!res || shape(res) !== 'n − n = n' || numOf(rt[0]) !== R || numOf(rt[2]) !== k) bad(`the answer row does not take one ${k} out of ${R}`);
+    const tick = checks.some((l) => {
+      const t = l.tokens ?? [];
+      return shape(l) === 'n + n = n' && numOf(t[0]) === k && numOf(t[2]) === answer && numOf(t[4]) === R;
+    });
+    if (!tick) bad(`no check that ${k} and ${answer} make ${R}`);
   }
   if (scene.shape === 'between' || scene.shape === 'short') {
     for (let i = 0; i < ds.length; i++) {

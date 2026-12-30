@@ -362,6 +362,10 @@ const NEWLY_SERVED: Record<string, (q: string) => number> = {
   'AIGEN_grade5_382913bb-709d-424f-b9c1-e4ea45a9cf42': (q) => { const clues = Array.from(q.matchAll(/groups of (\d+), there(?:['’]s| are) (\d+|no)(?: coins?)? left over/g)).map((m) => [Number(m[1]), m[2] === 'no' ? 0 : Number(m[2])]); expect(clues).toHaveLength(3); const hi = iNums(q.match(/fewer than (\d+)/)![0])[0]; const fit = iRange(1, hi - 1).filter((n) => clues.every(([d, r]) => n % d === r)); expect(fit).toHaveLength(1); return fit[0]; },
   'AIGEN_grade5_5555e2f5-13bc-427e-8342-f376e3c717f6': (q) => { const n = iNums(q.match(/box of (\d+)/)![0])[0]; const ds = iNums(q.match(/row sizes of ([\d, and]+)\./)![1]); return ds.filter((d) => n % d === 0).length; },
   'AIGEN_grade5_adc40db0-b11c-4d90-a8e8-c4fc49d77d32': (q) => { const n = iNums(q.match(/has (\d+) chocolates/)![0])[0]; return n; },
+  // Mixed round three (design/living-maths/boards/mixed-round3.md): the remainder of a sum, and
+  // the numbers with exactly three factors. Both read here by brute force, apart from the board.
+  G5A_DIVISIBILITY_008: (q) => { const [[d, r1], [d2, r2]] = Array.from(q.matchAll(/divided by (\d+), the remainder is (\d+)/g)).map((m) => [Number(m[1]), Number(m[2])]); expect(d2).toBe(d); const seen = new Set<number>(); for (const a of iRange(1, 200)) for (const b of iRange(1, 200)) if (a % d === r1 && b % d === r2) seen.add((a + b) % d); expect(seen.size).toBe(1); return Array.from(seen)[0]; },
+  G5A_DIVISIBILITY_003: (q) => { const [lo, hi] = iNums(q.match(/from (\d+) to (\d+)/)![0]); expect(q).toMatch(/exactly three factors/); return iRange(lo, hi).filter((n) => iRange(1, n).filter((d) => n % d === 0).length === 3).length; },
 };
 
 const SERVED = servedNow();

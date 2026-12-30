@@ -13,7 +13,7 @@
 import { add, cmp, div, eq, isZero, mul, neg, q, sign, sub, abs, type Q } from '../build/rational';
 import { amountText, hash, listOf, ordinal, parseTerm, printQ, printStyle, refuse, Refuse, said } from './num';
 import { jumpAt, theRule, valueAt, type FoundRule, type Term } from './rule';
-import type { RowToken, SeqArc, SeqAsk, SeqBox, SeqChip, SeqFrame, SeqLine, SeqLineKind, SeqMode, SeqOp, SeqPair, SeqRule, SeqRun, SequenceScene } from './types';
+import type { RowToken, SeqArc, SeqAsk, SeqBox, SeqChip, SeqCounted, SeqFrame, SeqLine, SeqLineKind, SeqMode, SeqOp, SeqPair, SeqRule, SeqRun, SequenceScene } from './types';
 
 export interface SequenceInput {
   /** The question id: names the scene and seeds the phrasing (stable). */
@@ -40,9 +40,28 @@ export interface SequenceInput {
   /** sum of the first n natural, even or odd numbers (the strip is built from the words). */
   firstN?: 'natural' | 'even' | 'odd';
   /** middle: consecutive numbers from their average. */
-  middle?: { count: number; average: Q; step: 1 | 2; kind: 'natural' | 'odd' | 'even'; pick: 'smallest' | 'largest' };
+  middle?: {
+    count: number; average: Q; step: 1 | 2; kind: 'natural' | 'odd' | 'even'; pick: 'smallest' | 'largest';
+    /**
+     * Round three (gr5_mixed): the question gives the numbers' total, not their average, and asks
+     * for the number at this place ("the fourth"). The middle is the total shared by the count,
+     * every box is filled stepping out from it, the place is ringed, and the check adds them all.
+     */
+    sum?: Q;
+    place?: number;
+  };
   /** sum: what the terms are, for the narration ("rows", "days"). */
   unit?: string;
+  /** far: the terms are the even or odd numbers counted from a number (the 1st is the nearest). */
+  counted?: SeqCounted;
+}
+
+/** The nearest even or odd number strictly before (or after) a number. */
+export function nearestOfKind(c: SeqCounted): number {
+  const want = c.kind === 'even' ? 0 : 1;
+  let v = c.dir === 'before' ? c.from - 1 : c.from + 1;
+  if (Math.abs(v % 2) !== want) v += c.dir === 'before' ? -1 : 1;
+  return v;
 }
 
 /** Limits from the design (3.2). */
@@ -651,8 +670,14 @@ function buildFar(input: SequenceInput, given: Ctx['given']): SequenceScene {
   const Jt = d.amount(J);
   const v = target.value;
   if (v.n < 0) refuse('the far term is below zero');
+  const ct = input.counted;
+  if (ct) {
+    // Counted from a number: the strip starts at the nearest number of that kind, 2 apart.
+    if (p !== 1 || !eq(start.value, q(nearestOfKind(ct))) || !eq(step, q(ct.dir === 'before' ? -2 : 2))) refuse('the strip does not count from the number');
+  }
+  const named = ct ? `the ${ordinal(N_)} ${ct.kind} number ${ct.dir} ${ct.from}` : `the ${ordinal(N_)} term`;
   d.move('strip', [{
-    say: p === 1 ? `Here are the first ${gp.length >= 3 ? gp.length : 'few'} terms. We want the ${ordinal(N_)}.` : `Here are some of the terms. We want the ${ordinal(N_)}.`,
+    say: ct ? `The 1st ${ct.kind} number ${ct.dir} ${ct.from} is ${said(start.text)}. Here are the first few, 2 apart. We want the ${ordinal(N_)}.` : p === 1 ? `Here are the first ${gp.length >= 3 ? gp.length : 'few'} terms. We want the ${ordinal(N_)}.` : `Here are some of the terms. We want the ${ordinal(N_)}.`,
     boxes: [...shownPos.map(bid), target.id],
     tags: [start.id, target.id],
   }]);
@@ -703,8 +728,8 @@ function buildFar(input: SequenceInput, given: Ctx['given']): SequenceScene {
   const mr = d.row('multiply', `${k} jumps of ${said(amt)} is ${k} times ${said(amt)}, which is ${said(Jt)}.`,
     [N(String(k), cr.res), O('×'), N(amt, 'a:' + ruleArcs[0].id), O('='), N(Jt)], { runLabel: 'total' });
   const fr = d.row('fill', up
-    ? `Start at ${said(start.text)} and add ${said(Jt)}. That makes ${said(target.text)}, so the ${ordinal(N_)} term is ${said(target.text)}.`
-    : `Start at ${said(start.text)} and take away ${said(Jt)}. That makes ${said(target.text)}, so the ${ordinal(N_)} term is ${said(target.text)}.`,
+    ? `Start at ${said(start.text)} and add ${said(Jt)}. That makes ${said(target.text)}, so ${named} is ${said(target.text)}.`
+    : `Start at ${said(start.text)} and take away ${said(Jt)}. That makes ${said(target.text)}, so ${named} is ${said(target.text)}.`,
   [N(start.text, 'b:' + start.id), O(up ? '+' : '−'), N(Jt, mr.res), O('='), N(target.text)], { ringBoxes: [target.id] });
   d.frameOf(fr.l).fill = [{ box: target.id, from: [fr.res] }];
   // Check on a term we can see.
@@ -713,7 +738,7 @@ function buildFar(input: SequenceInput, given: Ctx['given']): SequenceScene {
   const m = t.pos - a0.pos;
   d.row('check', `Test the idea: ${said(a0.text)} ${up ? 'plus' : 'take away'} ${m} jumps of ${said(amt)} is ${said(t.text)}, and ${said(t.text)} is already on the strip.`,
     [N(a0.text, 'b:' + a0.id), O(up ? '+' : '−'), N(String(m), `hops:${a0.id}:${t.id}`), O('×'), N(amt, 'a:' + ruleArcs[0].id), O('='), N(t.text, 'b:' + t.id)], { tick: true });
-  return finish(c, 'far', `The ${ordinal(N_)} term`, { kind: 'terms', boxes: [target.id] }, { run });
+  return finish(c, 'far', ct ? `The ${ordinal(N_)} ${ct.kind} number ${ct.dir} ${ct.from}` : `The ${ordinal(N_)} term`, { kind: 'terms', boxes: [target.id] }, ct ? { run, counted: ct } : { run });
 }
 
 // ── sum: pair the ends ────────────────────────────────────────────────────────
@@ -1045,6 +1070,7 @@ function buildOdd(input: SequenceInput, given: Ctx['given']): SequenceScene {
 // ── middle: consecutive numbers from their average ─────────────────────────────
 
 function buildMiddle(input: SequenceInput): SequenceScene {
+  if (input.middle?.place !== undefined || input.middle?.sum !== undefined) return buildMiddlePlace(input);
   const m = input.middle;
   if (!m || m.count % 2 === 0 || m.count < 3 || m.count > 11) refuse('middle out needs an odd count');
   if (m.average.d !== 1) refuse('the average is not a whole number');
@@ -1112,5 +1138,81 @@ function buildMiddle(input: SequenceInput): SequenceScene {
     count: m.count,
     pick: m.pick,
     stated: { jump: q(m.step), average: m.average },
+  });
+}
+
+// ── middle, from a total, to a place (round three) ────────────────────────────
+
+function buildMiddlePlace(input: SequenceInput): SequenceScene {
+  const m = input.middle;
+  if (!m || m.sum === undefined || m.place === undefined) refuse('middle to a place needs the total and the place');
+  if (m.count % 2 === 0 || m.count < 3 || m.count > 7) refuse('middle to a place needs an odd count up to 7');
+  if (!Number.isInteger(m.place) || m.place < 1 || m.place > m.count) refuse('the place is not on the strip');
+  if (m.sum.d !== 1) refuse('the total is not a whole number');
+  const avg = div(m.sum, q(m.count));
+  if (avg.d !== 1 || !eq(avg, m.average)) refuse('the total shared by the count is not the average');
+  const A = avg.n;
+  if (m.kind === 'odd' && A % 2 === 0) refuse('an even average for odd numbers');
+  if (m.kind === 'even' && A % 2 === 1) refuse('an odd average for even numbers');
+  const h = (m.count - 1) / 2;
+  const midPos = h + 1;
+  if (A - h * m.step < 1) refuse('the numbers would go below 1');
+  const found: FoundRule = { rule: { kind: 'add', step: q(m.step) }, first: q(A - h * m.step) };
+  const c = context({ ...input, statedJump: q(m.step) }, [], found);
+  const { d } = c;
+  for (let p = 1; p <= m.count; p++) box(c, p, p === midPos ? 'middle' : undefined);
+  const B = (p: number) => c.boxes.get(p)!;
+  const mid = B(midPos);
+  const last = B(m.count);
+  const goal = B(m.place);
+  if (goal !== mid) goal.role = 'answer';
+  c.tagged.add(mid.id);
+  c.tagged.add(last.id);
+  c.tagged.add(goal.id);
+  const kindWord = m.kind === 'natural' ? '' : m.kind + ' ';
+  const S = String(m.sum.n);
+  d.move('strip', [{ say: `${m.count} consecutive ${kindWord}numbers, one in each box. Together they make ${S}.`, boxes: Array.from(c.boxes.values()).map((b) => b.id), tags: [last.id] }]);
+  // The middle: the total shared equally by the count.
+  const mr = d.row('middle', `Consecutive numbers are spread evenly round the middle one, so the middle one is their average: ${S} divided by ${m.count} is ${A}.`,
+    [N(S, 'q:sum'), O('÷'), N(String(m.count), 'tag:' + last.id), O('='), N(String(A))], { tags: [mid.id] });
+  d.frameOf(mr.l).fill = [{ box: mid.id, from: [mr.res] }];
+  {
+    const ch = choose(d.id, 'mid', 'in the middle box', ['in the first box', 'in the last box']);
+    d.ask(d.frameOf(mr.l), { prompt: 'Where does the average sit?', choices: ch.choices, answer: ch.answer, ifNot: 'Consecutive numbers are spread evenly, as many below the average as above it.' });
+  }
+  // Arcs between every pair of neighbours.
+  const arcs = Array.from({ length: m.count - 1 }, (_, i) => arc(c, i + 1));
+  const stepWord = m.kind === 'natural' ? 'Consecutive numbers go up by 1 each time.' : `Consecutive ${m.kind} numbers go up by 2 each time.`;
+  d.move('rule', [{ say: stepWord, arcs: arcs.map((a) => a.id), arcFrom: Object.fromEntries(arcs.map((a) => [a.id, ['q:jump']])) }]);
+  // Step out from the middle: down to the first, then up to the last.
+  const J = String(m.step);
+  for (let p = midPos - 1; p >= 1; p--) {
+    const from = B(p + 1);
+    const to = B(p);
+    const r = d.row('fill', `${p === midPos - 1 ? 'Step down from the middle: ' : ''}${said(from.text)} take away ${J} is ${said(to.text)}.`,
+      [N(from.text, 'b:' + from.id), O('−'), N(J, 'a:' + arcs[p - 1].id), O('='), N(to.text)]);
+    d.frameOf(r.l).fill = [{ box: to.id, from: [r.res] }];
+  }
+  for (let p = midPos + 1; p <= m.count; p++) {
+    const from = B(p - 1);
+    const to = B(p);
+    const r = d.row('fill', `${p === midPos + 1 ? 'Now step up: ' : ''}${said(from.text)} plus ${J} is ${said(to.text)}.`,
+      [N(from.text, 'b:' + from.id), O('+'), N(J, 'a:' + arcs[p - 2].id), O('='), N(to.text)]);
+    d.frameOf(r.l).fill = [{ box: to.id, from: [r.res] }];
+  }
+  d.move('mark', [{ say: `Count along from the left: the ${ordinal(m.place)} number is ${said(goal.text)}.`, tags: [goal.id], ringBoxes: [goal.id] }]);
+  // Check: they add up to the total.
+  const all = Array.from({ length: m.count }, (_, i) => B(i + 1));
+  const parts: Part[] = [];
+  all.forEach((b, i) => {
+    if (i > 0) parts.push(O('+'));
+    parts.push(N(b.text, 'b:' + b.id));
+  });
+  parts.push(O('='), N(S));
+  d.row('check', `Check: ${all.map((b) => said(b.text)).join(' plus ')} make ${S}, the total.`, parts, { tick: true });
+  return finish(c, 'middle', `The ${ordinal(m.place)} of ${m.count} consecutive ${kindWord}numbers`, { kind: 'terms', boxes: [goal.id] }, {
+    count: m.count,
+    place: m.place,
+    stated: { jump: q(m.step), average: avg, sum: m.sum },
   });
 }

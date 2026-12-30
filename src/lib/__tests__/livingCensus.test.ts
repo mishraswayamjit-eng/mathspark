@@ -26,7 +26,7 @@ const FLOORS: Record<string, number> = {
   gr5_placevalue: 203,
   gr5_operations1: 70,
   gr5_operations2: 90,
-  gr5_divisibility: 42,
+  gr5_divisibility: 45,
   gr5_integers: 34,
   gr5_bodmas: 209,
   gr5_squares: 136,
@@ -46,7 +46,7 @@ const FLOORS: Record<string, number> = {
   gr5_area: 132,
   gr5_counting: 89,
   gr5_measurement: 64,
-  gr5_mixed: 40,
+  gr5_mixed: 48,
 };
 
 const DOC = path.join(process.cwd(), 'design', 'living-maths', 'G5-CENSUS.md');

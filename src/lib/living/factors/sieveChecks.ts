@@ -23,6 +23,10 @@
  *      digits reversed, each clue's remainder), equal to the scene's answer and to the ringed
  *      row; a turn on a crossing move answers with a number that move crosses, and its other
  *      choices are numbers of that grid left standing.
+ *   S6 three factors (mixed-round3.md): the list is exactly the square numbers from 1 to the
+ *      largest given number, in order; the one clue crosses exactly the ones without exactly
+ *      three factors (counted here by trial division) and writes no rows; the answer is also
+ *      the count over every whole number from 1 to the bound, squares or not.
  */
 
 import { cursorsOf } from '../scene';
@@ -52,7 +56,15 @@ function crosses(rule: SieveRule, n: number): boolean {
   if (rule.kind === 'one') return n === 1;
   if (rule.kind === 'multiples') return n !== rule.p && n % rule.p === 0;
   if (rule.kind === 'remainder') return n % rule.d !== rule.r;
+  if (rule.kind === 'three') return factorCount(n) !== 3;
   return rule.n % n !== 0;
+}
+
+/** How many whole numbers go into n exactly: our own count, not the generator's. */
+function factorCount(n: number): number {
+  let c = 0;
+  for (let d = 1; d * d <= n; d++) if (n % d === 0) c += d * d === n ? 1 : 2;
+  return c;
 }
 
 const reversed = (n: number) => Number(String(n).split('').reverse().join(''));
@@ -188,8 +200,9 @@ function check(scene: SieveScene, bad: (msg: string) => void): void {
         clueAt++;
         // ── S4 ──
         const tests = rows.filter((r) => r.group === 'ev');
-        if (rule.kind === 'remainder' && rule.d === 2) {
-          if (tests.length > 0) bad(`${where}: rows for a clue about 2s`);
+        if ((rule.kind === 'remainder' && rule.d === 2) || rule.kind === 'three') {
+          if (tests.length > 0) bad(`${where}: rows for a clue about 2s or three factors`);
+          if (rule.kind === 'three' && scene.shape !== 'three') bad(`${where}: a three-factors clue outside a three-factors scene`);
         } else {
           if (tests.length !== visible.length) bad(`${where}: ${tests.length} rows test ${visible.length} numbers`);
           for (const x of visible) {
@@ -260,6 +273,19 @@ function check(scene: SieveScene, bad: (msg: string) => void): void {
       for (const rule of scene.clues) left = left.filter((n) => !crosses(rule, n));
       if (left.length !== 1) bad(`${left.length} numbers fit the clues, not one`);
       answer = left[0];
+      break;
+    }
+    case 'three': {
+      // ── S6 ──
+      const top = Math.max(...scene.givens);
+      const squares: number[] = [];
+      for (let k = 1; k * k <= top; k++) squares.push(k * k);
+      if (scene.source.kind !== 'list' || values.join() !== squares.join()) bad(`the list is not the square numbers up to ${top}`);
+      if (scene.primes || scene.clues.length !== 1 || scene.clues[0].kind !== 'three') bad('three factors is one clue, with no prime sieve');
+      answer = values.filter((n) => factorCount(n) === 3).length;
+      let all = 0;
+      for (let n = 1; n <= top; n++) if (factorCount(n) === 3) all++;
+      if (all !== answer) bad(`${all} numbers up to ${top} have exactly three factors, but the squares give ${answer}`);
       break;
     }
     case 'divides':

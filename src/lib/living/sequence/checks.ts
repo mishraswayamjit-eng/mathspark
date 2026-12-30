@@ -387,9 +387,58 @@ function check(scene: SequenceScene, bad: (msg: string) => void): void {
     const n = scene.count ?? 0;
     const mid = scene.boxes.find((b) => b.role === 'middle');
     if (!mid || mid.pos !== (n + 1) / 2 || !scene.stated?.average || !eq(mid.value, scene.stated.average)) bad('the middle box is not the average');
-    const endPos = scene.pick === 'largest' ? n : scene.pick === 'smallest' ? 1 : -1;
+    const endPos = scene.place !== undefined ? scene.place : scene.pick === 'largest' ? n : scene.pick === 'smallest' ? 1 : -1;
     if (scene.goal.boxes.length !== 1 || boxes.get(scene.goal.boxes[0])?.pos !== endPos) bad('the asked end is not the goal');
     if (scene.boxes.length !== n) bad('middle out shows a box for every number');
+    // 21. From a total, to a place (round three): the average is the total shared by the count,
+    // the middle box is filled from a row that divides the total by the count, the place is on the
+    // strip and ringed, every box is filled, and the check adds every box back to the total.
+    if (scene.place !== undefined || scene.stated?.sum !== undefined) {
+      const sum = scene.stated?.sum;
+      const avg = scene.stated?.average;
+      if (scene.place === undefined || sum === undefined || !avg) bad('a middle from a total needs the total, the average and the place');
+      else {
+        if (!Number.isInteger(scene.place) || scene.place < 1 || scene.place > n) bad('the place asked for is not on the strip');
+        if (!eq(mul(avg, q(n)), sum)) bad('the average times the count is not the total');
+        if (scene.pick !== undefined) bad('a place and an end cannot both be asked');
+        const midRow = scene.lines.findIndex((l) => l.kind === 'middle');
+        const mr = scene.lines[midRow];
+        const toks = mr?.tokens?.map((t) => t.text) ?? [];
+        const fillsMid = mr?.frames.some((f) => (f.fill ?? []).some((x) => x.box === mid?.id));
+        if (!mr || toks.join(' ') !== `${sum.n} ÷ ${n} = ${avg.n}` || !fillsMid) bad('the middle is not the total divided by the count');
+        if (mr && (mr.frames[0].from?.t0 ?? []).join() !== 'q:sum') bad('the total in the middle row is not the one the question gives');
+        const goalBox = boxes.get(scene.goal.boxes[0] ?? '');
+        const ringed = scene.lines.some((l) => l.frames.some((f) => (f.ringBoxes ?? []).includes(goalBox?.id ?? '')));
+        if (!ringed) bad('the place asked for is never ringed');
+        const filledAll = scene.boxes.every((b) => b.id === mid?.id || scene.lines.some((l) => l.frames.some((f) => (f.fill ?? []).some((x) => x.box === b.id))));
+        if (!filledAll) bad('stepping out from the middle leaves a box empty');
+        const chk = scene.lines.filter((l) => l.kind === 'check').pop();
+        const ct = chk?.tokens?.map((t) => t.text) ?? [];
+        const want = [...scene.boxes.flatMap((b, i) => (i === 0 ? [b.text] : ['+', b.text])), '=', String(sum.n)];
+        if (ct.join(' ') !== want.join(' ')) bad('the check does not add every box back to the total');
+      }
+    }
+  }
+
+  // 20. Counted from a number (round three): the even (odd) numbers before (after) it, the 1st
+  // the nearest one, every printed term of that kind, 2 apart, and the target named by its place.
+  if (scene.counted) {
+    const ct = scene.counted;
+    if (mode !== 'far') bad('only a far term is counted from a number');
+    if (!Number.isInteger(ct.from) || ct.from < 1 || (ct.kind !== 'even' && ct.kind !== 'odd') || (ct.dir !== 'before' && ct.dir !== 'after')) bad('counted from a number: the number, the kind or the way is not one we know');
+    const want = ct.kind === 'even' ? 0 : 1;
+    // The nearest of that kind, found on its own: step from the number one at a time.
+    let first = ct.from;
+    do first += ct.dir === 'before' ? -1 : 1; while (Math.abs(first % 2) !== want);
+    const g1 = scene.given.find((g) => g.pos === 1);
+    if (!g1 || read(g1.text) === null || !eq(read(g1.text) as Q, q(first))) bad(`the 1st ${ct.kind} number ${ct.dir} ${ct.from} is ${first}, not the strip's first term`);
+    for (const g of scene.given) {
+      const v = read(g.text);
+      if (!v || v.d !== 1 || Math.abs(v.n % 2) !== want) bad(`the printed term ${g.text} is not ${ct.kind}`);
+      else if (!eq(v, q(first + (g.pos - 1) * (ct.dir === 'before' ? -2 : 2)))) bad(`the printed term ${g.text} is not the ${ord(g.pos)} ${ct.kind} number ${ct.dir} ${ct.from}`);
+    }
+    if (scene.rule.kind !== 'add' || !eq(scene.rule.step, q(ct.dir === 'before' ? -2 : 2))) bad(`${ct.kind} numbers ${ct.dir} a number go ${ct.dir === 'before' ? 'down' : 'up'} by 2`);
+    if (scene.run && scene.run.from !== scene.boxes.find((b) => b.pos === 1)?.id) bad('counted from a number: the jumps are counted from the 1st');
   }
 
   // 16. The expected answer.
@@ -459,6 +508,7 @@ function walk(scene: SequenceScene, bad: (msg: string) => void, ctx: { boxes: Ma
     }
     if (s === 'q:jump') return scene.stated?.jump ?? null;
     if (s === 'q:average') return scene.stated?.average ?? null;
+    if (s === 'q:sum') return scene.stated?.sum ?? null;
     const at = lineSource(s);
     if (!at || at.line > l) return null;
     if (!tokensShown.get(at.line)?.has(at.id)) return null;

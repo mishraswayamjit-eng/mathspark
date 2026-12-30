@@ -22,9 +22,16 @@ interface BankRow {
   correctAnswer: string;
 }
 
-let BANK: BankRow[] | null = null;
-function bankRow(id: string): BankRow | undefined {
-  if (!BANK) BANK = JSON.parse(readFileSync(path.join(process.cwd(), 'data', 'bank', 'grade5', 'gr5_sequences.json'), 'utf8')) as BankRow[];
+/** gr5_mixed questions the narrow mixed readers serve (design/living-maths/boards/mixed-round3.md). */
+const MIXED_SAMPLES = ['EXT_G5_WS_01_018', 'EXT_G5_WS_B2_014', 'EXT_G5_WS_B2_028'];
+
+let BANK: Array<BankRow & { node: string }> | null = null;
+function bankRow(id: string): (BankRow & { node: string }) | undefined {
+  if (!BANK) {
+    BANK = ['gr5_sequences', 'gr5_mixed'].flatMap((node) =>
+      (JSON.parse(readFileSync(path.join(process.cwd(), 'data', 'bank', 'grade5', `${node}.json`), 'utf8')) as BankRow[]).map((r) => ({ ...r, node })),
+    );
+  }
   return BANK.find((r) => r.id === id);
 }
 
@@ -37,7 +44,7 @@ export default function SequenceStagePage({ searchParams }: { searchParams: { q?
   const q = searchParams.q?.trim() || sequenceLogic.samples[0];
   const row = bankRow(q);
   const script = teachFor(q);
-  const living = row && script ? sequenceFromLesson(q, script.beats, keyedText(row)) : null;
+  const living = row && script ? sequenceFromLesson(q, script.beats, keyedText(row), row.node) : null;
   const boxes = (searchParams.box || '340x300,600x400,830x530')
     .split(',')
     .map((b) => b.split('x').map(Number) as [number, number])
@@ -46,7 +53,7 @@ export default function SequenceStagePage({ searchParams }: { searchParams: { q?
   return (
     <main className="space-y-5 p-4 text-ink">
       <nav className="flex flex-wrap gap-2 text-caption font-bold">
-        {sequenceLogic.samples.map((id) => (
+        {[...sequenceLogic.samples, ...MIXED_SAMPLES].map((id) => (
           <Link key={id} href={`/dev/living/sequence-stage?q=${encodeURIComponent(id)}`} className={`rounded-lg border-2 px-2 py-1 ${id === q ? 'border-action' : 'border-line'}`}>
             {id.replace(/^AIGEN_grade5_(.{8}).*$/, 'AIGEN $1')}
           </Link>

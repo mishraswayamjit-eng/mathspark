@@ -14,7 +14,7 @@
 import type { StepAsk } from '../types';
 import type { DivFrame, StripHop, StripPoint, StripScene, StripShape, StripTrack } from './divTypes';
 import { CHIP_FONT, LINE_X0, LINE_X1, VALUE_FONT, numWidth } from './divLayout';
-import { Lines, Refuse, cap, choicesOf, hash, label, lcmOf, listOf, num, op, pick, refuse, type Part } from './divKit';
+import { Lines, Refuse, cap, choicesOf, count, hash, label, lcmOf, listOf, num, op, pick, refuse, type Part } from './divKit';
 
 /** The most dots on one counting track, and the largest common multiple the tracks run to. */
 export const MAX_DOTS = 20;
@@ -34,10 +34,15 @@ export interface StripInput {
   above?: number;
   range?: { lo: number; loIn: boolean; hi: number; hiIn: boolean };
   remainders?: number[];
+  /** remainder: the numbers the lesson picked, added to make the bound. */
+  sumOf?: number[];
   digitSum?: boolean;
   but?: number;
   givens: number[];
 }
+
+/** remainder: the most whole steps counted up to the number (one window, every multiple drawn). */
+export const MAX_REMAINDER_STEPS = 6;
 
 export function whyNotStrip(input: StripInput): string | null {
   try {
@@ -65,6 +70,7 @@ function build(input: StripInput): StripScene {
   for (const d of divisors) if (!Number.isInteger(d) || d < 2 || d > 100) refuse(`${d} is not a whole number from 2 to 100`);
   const step = lcmOf(divisors);
   if (divisors.length === 1 && shape === 'short') refuse('one short needs two or more numbers');
+  if (shape === 'remainder' && divisors.length !== 1) refuse('a remainder is for one number to divide by');
 
   const L = new Lines();
   let asks = 0;
@@ -247,6 +253,68 @@ function build(input: StripInput): StripScene {
         lift: [`L${multRow}:v`],
       });
     }
+  } else if (shape === 'remainder') {
+    // ── Count in steps up to the number, then what is left over ──
+    const S = input.bound;
+    const rs = input.remainders ?? [];
+    const parts = input.sumOf ?? [];
+    if (S === undefined || !Number.isInteger(S) || S < 1) refuse('no number to divide');
+    if (rs.length < 1 || parts.length !== rs.length) refuse('a picked number for every remainder');
+    if (rs.some((r) => !Number.isInteger(r) || r < 0 || r >= k)) refuse('a remainder is not less than the number we divide by');
+    if (parts.some((a, i) => !Number.isInteger(a) || a < 1 || a % k !== rs[i])) refuse('a picked number does not leave its remainder');
+    if (parts.reduce((t, a) => t + a, 0) !== S) refuse(`the picked numbers do not make ${S}`);
+    const q = Math.floor(S / k);
+    const r = S % k;
+    if (q < 1 || q > MAX_REMAINDER_STEPS) refuse(`${q} steps of ${k} up to ${S}`);
+    if (r === 0) refuse(`${S} leaves nothing over`);
+    const pid = (m: number) => 'p' + m;
+    points.push({ id: 'b', value: S, kind: 'bound', seg: 0 });
+    for (let m = 1; m <= q + 1; m++) points.push({ id: pid(m), value: k * m, kind: 'mult', place: m, seg: 0 });
+    const frames: DivFrame[] = [
+      { say: `Now divide ${S} by ${k}. Count in ${k}s and see how far we get before ${S}.`, points: ['b'], lift: ['pt:b'] },
+      { say: `One ${k} is ${k}.`, points: [pid(1)] },
+    ];
+    for (let m = 2; m <= q + 1; m++) {
+      hops.push({ id: 'h' + (m - 2), from: pid(m - 1), to: pid(m) });
+      const past = m === q + 1;
+      frames.push({
+        say: past ? `${cap(count(m))} ${k}s would make ${k * m}, past ${S}. Too far.` : `${cap(count(m))} ${k}s make ${k * m}.`,
+        hops: ['h' + (m - 2)],
+        points: [pid(m)],
+        ...(past ? { out: [pid(m)] } : {}),
+      });
+    }
+    L.pic(frames);
+    const kq = k * q;
+    const w = L.row('work', [num(k, 'given'), op('×'), num(q, 'mult:' + pid(q)), op('='), num(kq, 'pt:' + pid(q))], {
+      say: `So ${count(q)} ${k}s fit: ${k} times ${q} is ${kq}.`,
+      lift: ['pt:' + pid(q)],
+    });
+    const sumRs = rs.reduce((t, x) => t + x, 0);
+    if (rs.length !== 2) refuse('two remainders to add');
+    if (sumRs < k) refuse(`the remainders make ${sumRs}, already less than ${k}`);
+    if (sumRs - k !== r) refuse('the remainders do not give the same remainder');
+    const left = L.row('work', [num(S, 'pt:b'), op('−'), num(kq, `L${w}:v`), op('='), num(r)], {
+      say: `From ${kq} up to ${S} is ${S} take away ${kq}: ${r} left over.`,
+      ask: {
+        prompt: 'What is left over?',
+        ...choicesOf(String(r), [String(sumRs), String(q), String(r + 1)], v),
+        ifNot: `${kq} is the last multiple of ${k} before ${S}. From ${kq} up to ${S} is ${r}, so ${r} is left over.`,
+      },
+    });
+    L.row('work', [num(S, 'pt:b'), op('='), num(k, 'given'), op('×'), num(q, `L${w}:n1`), op('+'), num(r, `L${left}:v`)], {
+      say: `So ${S} is ${count(q)} ${k}s and ${r} more.`,
+    });
+    const add = L.row('work', [num(rs[0], 'given'), op('+'), num(rs[1], 'given'), op('='), num(sumRs)], {
+      say: `Why does it work for any numbers? Each number is some ${k}s and its remainder, so the remainders add up: ${rs[0]} and ${rs[1]} make ${sumRs}.`,
+    });
+    answer = sumRs - k;
+    const res = L.row('result', [num(sumRs, `L${add}:v`), op('−'), num(k, 'given'), op('='), num(answer)], {
+      say: `But ${sumRs} still holds one more ${k}. Take it out: ${sumRs} take away ${k} is ${answer}. The remainder is ${answer}.`,
+    });
+    L.row('check', [num(k, 'given'), op('+'), num(answer, `L${res}:v`), op('='), num(sumRs, `L${add}:v`)], {
+      say: `Check: ${sumRs} is one ${k} and ${answer} more, the same ${answer} that ${S} left.`,
+    });
   } else if (shape === 'between') {
     // ── The one multiple inside a range ──
     const r = input.range;
@@ -446,6 +514,7 @@ function build(input: StripInput): StripScene {
     ...(input.above !== undefined ? { above: input.above } : {}),
     ...(input.range ? { range: { ...input.range } } : {}),
     ...(input.remainders ? { remainders: [...input.remainders] } : {}),
+    ...(input.sumOf ? { sumOf: [...input.sumOf] } : {}),
     ...(input.digitSum ? { digitSum: true } : {}),
     givens: [...input.givens],
     tracks,
@@ -465,6 +534,7 @@ function titleOf(input: StripInput, step: number): string {
     case 'between': return `A multiple of ${ds} in a range`;
     case 'short': return `Short of a multiple of ${ds}`;
     case 'count': return input.but ? `Multiples of ${ds} but not ${input.but}` : `Count the multiples of ${ds}`;
+    case 'remainder': return `The remainder when ${input.bound} is divided by ${step}`;
   }
 }
 

@@ -344,6 +344,41 @@ export interface CombineFact {
   sym: '+' | '−';
 }
 
+/**
+ * The lesson's own bar (round three): one bar, a whole and its parts. The known parts are all
+ * one value the story gives; the unknown parts are equal, and the ring is on one of them:
+ * (whole − the known parts) ÷ how many unknown parts.
+ */
+export interface PartWholeFact {
+  bar: string;
+  total: Q;
+  /** The parts the story gives (all one value), and the equal parts worked out. */
+  known: string[];
+  unknown: string[];
+  /** Over every part: the whole. */
+  wholeBrace: string;
+  /** Over exactly one unknown part: what the scene rings. */
+  ansBrace: string;
+  /** With more than one unknown part: a brace over the known parts and one over the unknown. */
+  knownBrace?: string;
+  restBrace?: string;
+}
+
+/**
+ * Equal numbers of notes or stamps (round three): one of each kind makes a set, on its own
+ * scale; the whole amount is a bar of equal sets. The chip says how many sets.
+ */
+export interface BundlesFact {
+  /** The set bar: one part for each value, in order. */
+  set: string;
+  /** The bar of the whole amount: equal parts, each one set. */
+  all: string;
+  items: Q[];
+  setBrace: string;
+  allBrace: string;
+  chip: string;
+}
+
 export interface BarFacts {
   interest?: InterestFact[];
   combine?: CombineFact;
@@ -357,4 +392,6 @@ export interface BarFacts {
   line?: LineFact;
   sets?: SetsFact;
   consecutive?: ConsecutiveFact;
+  partWhole?: PartWholeFact;
+  bundles?: BundlesFact;
 }
