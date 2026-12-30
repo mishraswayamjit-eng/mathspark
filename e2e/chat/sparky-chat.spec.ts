@@ -6,12 +6,16 @@ import type { Page } from '@playwright/test';
 // live model's words change. The tests check the conversation's shape: the
 // child's bubble appears, a Sparky note follows, New chat starts again.
 
-/** Open /chat and wait until the conversation has loaded (Sparky's first note shows). */
+/**
+ * Open /chat and wait until the conversation has loaded (the message box is ready).
+ * It does not wait for a Sparky note: a child with saved history sees that history, not the
+ * welcome note, and the history can be a lone message of the child's whose reply never came.
+ */
 async function openChat(page: Page): Promise<void> {
   await page.goto('/chat', { waitUntil: 'domcontentloaded' });
   await expect(conversation(page)).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText('Getting ready…')).toBeHidden({ timeout: 30_000 });
-  await expect(sparkyNotes(page).first()).toBeVisible({ timeout: 30_000 });
+  await expect(messageBox(page)).toBeVisible({ timeout: 30_000 });
 }
 
 function conversation(page: Page) {
