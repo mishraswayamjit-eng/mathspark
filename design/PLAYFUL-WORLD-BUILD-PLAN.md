@@ -170,3 +170,23 @@ parts, icons and three-layout screens already exist.
 5. **Likeness check:** not needed yet. To be revisited before the chooser is switched on for everyone.
 
 The build starts after the Notebook release, without a further go-ahead.
+
+## 10. Owner decisions (30 Dec 2026), after the Adventure mock-ups
+
+The mock-ups in `design/looks/world/` (index, ten screens, the chooser, `tokens.md`, `NOTES.md`) are approved
+as the design to build. Where they differ from sections 3 to 5 above, the mock-ups and this section win.
+
+1. **Family colours:** Adventure keeps its place colours (Algebra teal, Number amber). They differ from
+   Notebook's violet and teal on purpose. Number's amber must stay visibly apart from the gold of stars and
+   Sparky; the contrast and guard tests cover it.
+2. **Place names appear only inside pictures** (signposts, the map). Never as a heading, label or button, so
+   wording is identical in both looks and one set of end-to-end tests covers both.
+3. **Topic page on wide screens:** a sideways overview of the three stops on top, the stops stacked below
+   (the chapter list does not fit three columns side by side). This replaces "horizontal from 1180px".
+4. **Gold Sparky:** same character and shape, a gold edge and sheen in place of the ink outline. All six
+   faces are needed; "surprised" is still to be drawn.
+5. **The one-time note for existing children:** "Not now" hides it for good; the Look row in Profile stays.
+   Chooser and note wording as listed in `design/looks/world/NOTES.md`.
+
+Build order for Phase W0 (changed to avoid two agents editing the tokens at once): W0-b tokens, W0-c look
+switch and W0-d gold Sparky run together; W0-a (de-hardcode) follows W0-b; W0-e (guard tests) comes last.
