@@ -260,14 +260,17 @@ describe('design tokens: contrast in every look', () => {
     expect(contrast('#1d2a4d', '#fff9f0')).toBeCloseTo(13.46, 2);
   });
 
-  it("Adventure's Number amber stays apart from Sparky's gold (owner decision 10.1)", () => {
-    // Fill against fill, so not a WCAG pair: measured as a CIE76 colour difference (about 2.3 is
-    // the smallest difference people notice side by side; 10 is clearly a different colour).
-    // Known and reported, not enforced yet: the amber is close to color.star (#f5a400, about 5)
-    // and topic.number.wash equals color.star-soft almost exactly (about 1). Decide before W1.
-    const amber = value('topic.number.mid', 'world');
-    expect(deltaE(amber, value('accent.sparky', 'world'))).toBeGreaterThanOrEqual(10);
-    // The number family's text is its deep brown, never the amber.
+  it("Adventure's Number orange stays apart from the star gold and Sparky's gold (owner decision, 30 Dec)", () => {
+    // The first Adventure value was an amber about 5 from color.star, with a wash almost equal to
+    // color.star-soft. The owner asked for it to move towards orange. It must also stay apart from
+    // the Parts family (Fraction Orchard), which is the next colour round the wheel.
+    const orange = value('topic.number.mid', 'world');
+    expect(deltaE(orange, value('accent.sparky', 'world'))).toBeGreaterThanOrEqual(10);
+    expect(deltaE(orange, value('color.star', 'world'))).toBeGreaterThanOrEqual(10);
+    expect(deltaE(orange, value('topic.parts.mid', 'world'))).toBeGreaterThanOrEqual(10);
+    expect(deltaE(value('topic.number.wash', 'world'), value('color.star-soft', 'world'))).toBeGreaterThanOrEqual(5);
+    const amber = orange;
+    // The number family's text is its deep brown, never the orange.
     expect(contrast(value('topic.number.deep', 'world'), amber)).toBeGreaterThanOrEqual(3);
   });
 });

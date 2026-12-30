@@ -190,3 +190,9 @@ as the design to build. Where they differ from sections 3 to 5 above, the mock-u
 
 Build order for Phase W0 (changed to avoid two agents editing the tokens at once): W0-b tokens, W0-c look
 switch and W0-d gold Sparky run together; W0-a (de-hardcode) follows W0-b; W0-e (guard tests) comes last.
+
+6. **Number moves from amber to orange (30 Dec, after the tokens were measured).** The first amber sat about
+   5 from the star gold, with a soft background almost equal to the XP chip's. Adventure's Number family is
+   now mid `#ee8517`, deep `#6e3f00`, wash `#ffe8c8`, tint `#ffd49a`. `design/looks/world/tokens.md` and the
+   mock-up pages still show the amber; `design/tokens.json` is the source of truth. A test holds the orange
+   apart from the star gold, Sparky's gold and the Parts family.
