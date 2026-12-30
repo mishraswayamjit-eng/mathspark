@@ -167,6 +167,9 @@ export default function PracticePage() {
 
   // XP / Streak
   const [xp,       setXp]       = useState(0);
+  // The day's XP cap held some of this lesson's XP back (the server says so with
+  // each answer). Display only: the end screen says why instead of a bare "+0".
+  const [xpCapped, setXpCapped] = useState(false);
   const [streak,   setStreak]   = useState(0);
   const [feedback, setFeedback] = useState('');
 
@@ -546,7 +549,10 @@ export default function PracticePage() {
         if (worthSendingAgain(r.status)) queueAttempt(forQueue);
         return null;
       })
-      .then((data) => { if (onXpAwarded && data?.xpAwarded) onXpAwarded(data.xpAwarded); })
+      .then((data) => {
+        if (data?.xpCapped === true) setXpCapped(true);
+        if (onXpAwarded && data?.xpAwarded) onXpAwarded(data.xpAwarded);
+      })
       .catch((err) => { logError('[practice] save attempt', err); queueAttempt(forQueue); });
   }
 
@@ -1410,6 +1416,7 @@ export default function PracticePage() {
   function resetLesson() {
     setQIndex(0);
     setXp(0);
+    setXpCapped(false);
     setStreak(0);
     setSelected(null);
     setLastCorrect(false);
@@ -1552,6 +1559,7 @@ export default function PracticePage() {
       <SessionEndScreen
         results={results}
         totalXp={xp}
+        xpCapped={xpCapped}
         topicName={focusNode ? focusNode.name : (topicName !== topicId ? topicName : undefined)}
         whatsNextSuggestions={whatsNextSuggestions}
         onPractiseAgain={resetLesson}
@@ -1895,7 +1903,7 @@ export default function PracticePage() {
                           firstPick={selected}
                           praise={feedback}
                           streak={streak}
-                          xpEarned={isReviewing ? XP_REVIEW : XP_CORRECT}
+                          xpEarned={xpCapped ? 0 : isReviewing ? XP_REVIEW : XP_CORRECT}
                           onPictureSteps={hasPictureSteps ? () => setShowSteps(true) : undefined}
                           onWatchSolution={() => setShowWalkthrough(true)}
                           onTrySimilar={() => requestBonus(currentQuestion, lastCorrect)}

@@ -26,7 +26,8 @@ import type { LadderInfo } from '@/lib/practice/ladderTypes';
  * questions in every state, plus the hint system, the steps, the result
  * panels and the full-screen moments. No database, no sign-in, nothing is
  * posted. Pick a state with ?state=… (open, hint, retry, right, shown, missed,
- * katex, long, ladder, review, parts, intro, reviewIntro, end). This page is
+ * katex, long, ladder, review, parts, intro, reviewIntro, end,
+ * endCapped: the end screen on a day the XP cap was reached). This page is
  * not the session: the session's own handlers are not here, only its parts.
  */
 
@@ -108,11 +109,11 @@ const LADDER: LadderInfo = {
 
 type StoryState =
   | 'open' | 'hint' | 'retry' | 'right' | 'shown' | 'missed' | 'katex' | 'long' | 'ladder'
-  | 'review' | 'parts' | 'intro' | 'reviewIntro' | 'end';
+  | 'review' | 'parts' | 'intro' | 'reviewIntro' | 'end' | 'endCapped';
 
 const STATES: StoryState[] = [
   'open', 'hint', 'retry', 'right', 'shown', 'missed', 'katex', 'long', 'ladder',
-  'review', 'parts', 'intro', 'reviewIntro', 'end',
+  'review', 'parts', 'intro', 'reviewIntro', 'end', 'endCapped',
 ];
 
 export default function PracticeStoryPage() {
@@ -134,7 +135,8 @@ function Story() {
   if (state === 'reviewIntro') {
     return <ReviewIntroScreen count={3} onStart={() => {}} />;
   }
-  if (state === 'end') {
+  if (state === 'end' || state === 'endCapped') {
+    const capped = state === 'endCapped';
     return (
       <SessionEndScreen
         results={[
@@ -143,7 +145,8 @@ function Story() {
           { questionId: 'c', questionText: '', wasCorrect: false, selectedAnswer: 'C', correctAnswer: 'A' },
           { questionId: 'd', questionText: '', wasCorrect: true, selectedAnswer: 'D', correctAnswer: 'D' },
         ]}
-        totalXp={60}
+        totalXp={capped ? 0 : 60}
+        xpCapped={capped}
         topicName="Fractions"
         topicId="gr5_fractions"
         onPractiseAgain={() => {}}

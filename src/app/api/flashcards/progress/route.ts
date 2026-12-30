@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { computeCardXP, getStreakMultiplier } from '@/lib/flashcardXP';
 import { creditCappedXP, ensureCurrentWeekLeague } from '@/lib/leaderboard';
+import { heldBackByDailyCap } from '@/lib/xpCapNote';
 import { getFlashcardById } from '@/data/flashcardData';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { validateBody, ValidationError } from '@/lib/validateBody';
@@ -146,15 +147,12 @@ export async function POST(req: Request) {
 
       // Compute XP for this card, then credit it through the daily cap.
       const cardXP = computeCardXP(correct, leveledUp, reachedMastery, reachedStrong, elapsedMs);
-      const xpCredited = await creditCappedXP(
-        tx,
-        studentId,
-        membershipId,
-        Math.round(cardXP.xp * streakMultiplier),
-        today,
-      );
+      const xpAsked = Math.round(cardXP.xp * streakMultiplier);
+      const xpCredited = await creditCappedXP(tx, studentId, membershipId, xpAsked, today);
+      // Display only: the day's cap held some of this card's XP back.
+      const xpCapped = heldBackByDailyCap(xpAsked, xpCredited);
 
-      return { progress, wasNew, oldBox, newBox, leveledUp, reachedMastery, reachedStrong, cardXP, xpCredited };
+      return { progress, wasNew, oldBox, newBox, leveledUp, reachedMastery, reachedStrong, cardXP, xpCredited, xpCapped };
     });
 
     return NextResponse.json({
@@ -170,6 +168,7 @@ export async function POST(req: Request) {
       nextReviewAt: result.progress.nextReviewAt,
       streakOnCard: result.progress.streakOnCard,
       xpEarned: result.xpCredited,
+      xpCapped: result.xpCapped,
       xpBreakdown: result.cardXP.breakdown,
       streakMultiplier,
     });

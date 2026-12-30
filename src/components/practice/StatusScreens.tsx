@@ -16,6 +16,7 @@ import type { NextAction } from '@/lib/brain/nextAction';
 import type { WhatsNextSuggestion } from '@/lib/whatsNext';
 import type { QuestionResult } from './constants';
 import { sessionEndLine, sessionScore } from './helpLadder';
+import { dailyXpCapLine } from '@/lib/xpCapNote';
 
 // The full-screen moments of a practice session that are not a question:
 // the start of the review round, the end of the session, and the screens for
@@ -64,6 +65,7 @@ function Stat({ icon, value, label }: { icon: IconName; value: string; label: st
 export function SessionEndScreen({
   results,
   totalXp,
+  xpCapped = false,
   topicName,
   whatsNextSuggestions,
   onPractiseAgain,
@@ -77,6 +79,8 @@ export function SessionEndScreen({
   results: QuestionResult[];
   /** XP the server credited in this session. */
   totalXp: number;
+  /** The day's XP cap held some of this session's XP back: say so kindly beside the XP. */
+  xpCapped?: boolean;
   topicName?: string;
   /** The next steps of a concept journey, when the session was part of one. */
   whatsNextSuggestions?: WhatsNextSuggestion[];
@@ -101,6 +105,7 @@ export function SessionEndScreen({
   const [showShare, setShowShare] = useState(false);
   const score = sessionScore(results);
   const line = sessionEndLine(score.correct, score.total);
+  const capLine = dailyXpCapLine(xpCapped, totalXp);
   const onJourney = !!whatsNextSuggestions && whatsNextSuggestions.length > 0;
 
   // What to do next. null while it is being fetched; an empty list shows nothing extra.
@@ -166,6 +171,11 @@ export function SessionEndScreen({
               <Stat icon="star" value={`+${totalXp}`} label="XP earned" />
               <Stat icon="streak" value={String(score.bestRun)} label="in a row" />
             </div>
+            {capLine ? (
+              <p className="mt-3 pt-3 border-t-2 border-line text-label font-bold text-ink-muted" data-testid="session-end-xp-cap">
+                {capLine}
+              </p>
+            ) : null}
           </Card>
         </div>
 
