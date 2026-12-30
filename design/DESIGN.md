@@ -50,12 +50,49 @@ layout renders `<WidePage>` and the column lets go (CSS `:has()`, no JavaScript)
 
 ## 3. Tokens
 
-`design/tokens.json` is the source of truth. `tailwind.config.ts` reads it. `python scripts/build_tokens.py`
-writes `src/app/tokens.css` (CSS variables). Never hand-edit `tokens.css`. Change the JSON, run the script, commit
-both files.
+`design/tokens.json` is the source of truth. `python scripts/build_tokens.py` writes `src/app/tokens.css` (CSS
+variables). Never hand-edit `tokens.css`. Change the JSON, run the script, commit both files. The unit test
+`src/lib/__tests__/designTokens.test.ts` fails if they disagree (`python scripts/build_tokens.py --check` says the
+same).
 
-The topic and accent colours are CSS variables set on `:root` and again under `[data-look="notebook"]` (the shell
-sets that attribute), so a later look can swap them without touching pages.
+**Two looks.** The app has two looks on one set of screens: Notebook (code `notebook`, the default) and Adventure
+(code `world`; plan `design/PLAYFUL-WORLD-BUILD-PLAN.md`, approved values and measured contrast in
+`design/looks/world/tokens.md`). Every token in a look-scoped group (`color`, `topic`, `accent`, `radius`, `border`,
+`shadow`, `surface`, `effect`, and `font.note`) has one value per look:
+
+```json
+"canvas": { "$value": { "notebook": "#f2f7fc", "world": "#fff9f0" }, "$type": "color", "$description": "…" }
+```
+
+`typography` and `spacing` are shared (one plain value). The script writes the Notebook values on `:root`, so nothing
+changes when no look is set, and every look-scoped token again under `[data-look="notebook"]` and
+`[data-look="world"]`. `tailwind.config.ts` maps only the names: every colour, radius and shadow class
+(`bg-canvas`, `border-line-strong`, `rounded-card`, `shadow-hard-lg`) reads the variable, so the same class follows
+the look and no screen ever names a look. The values tables below are Notebook's; Adventure's are in the JSON and in
+`design/looks/world/tokens.md`.
+
+**What differs by look and is not one colour** is a token too (group `effect`, written verbatim as `--<name>`, plus
+two shadows), and the `globals.css` utilities read them:
+
+| Variable | Notebook | Adventure | Read by |
+|---|---|---|---|
+| `--outline-width` | 2px | 0 | `ui-card`, `ui-chip`, `ui-meter` (surfaces) |
+| `--shadow-card` | none | soft two-layer | `ui-card`, `shadow-card` |
+| `--shadow-pop` | 5px ink offset | gold 3px ring + soft | `ui-card-pop`, `shadow-pop` |
+| `--button-edge`, `--button-edge-pressed`, `--button-press` | 3px / 1px offset, moves 2px diagonally | 4px / 2px bottom edge, moves 2px down | `ui-btn`; the edge colour is `--btn-edge` (`edge`, `action-edge`, `success-edge`) |
+| `--fill-outline` | ink | transparent | outline of `ui-btn-primary`, `ui-btn-good` |
+| `--paper-pattern` | 24px grid in `canvas-grid` | none | `bg-paper` |
+| `--font-note` | `initial` (so `font-hand` uses Patrick Hand) | Nunito | `font-hand` |
+
+Controls keep a 2px outline in both looks (`--border-width`): use `border-line-strong` for an outline that must be
+seen (ink in Notebook, `#948467` in Adventure, 3:1 or more). The focus ring is `--color-focus-ring`; a dark surface
+sets `--focus-ring` to `--color-focus-ring-dark`. The navigation surface is `night` (ink in Notebook).
+
+**Adding a token.** Add it to the right group in `tokens.json` with a value for every look and a `$description`
+saying where it is used; run the script; if Tailwind needs a class, add the name in `tailwind.config.ts` (through
+`v()`, `radius()` or `shadow()`, never a literal value). If it is a text or outline colour, add its pair to `PAIRS`
+in `designTokens.test.ts`: every pair is checked in code in both looks (4.5:1 text, 3:1 large text and UI marks).
+No screen is done until it has been seen in every look.
 
 ### Fonts
 
@@ -76,6 +113,11 @@ In screens, the handwriting face comes only through `<Note hand>`. The design ra
 | Name | Value | Use |
 |---|---|---|
 | `ink` | `#1d2a4d` | Text, outlines, hard shadows, the phone header bar and the rail |
+| `line-strong`, `edge` | `#1d2a4d`, `#1d2a4d` | An outline that must be seen; the edge under a plain button (both ink in Notebook) |
+| `action-edge`, `success-edge`, `hint-edge` | ink, ink, `#5a4300` | Edge of the primary and good buttons; the hint's dashed outline |
+| `star-soft`, `star-ink` | `#fff3cf`, `#6b4500` | XP chip background and text |
+| `night`, `night-2`, `night-muted` | `#1d2a4d`, `#34405f`, `#bbbfca` | The navigation surface, a card on it, muted text on it |
+| `focus`, `focus-dark` | `#4f46e5`, `#ffc83d` | The focus ring on light and on dark surfaces |
 | `ink-muted` | `#56648a` | Second-line text: sub-labels, counts, helper copy. Never question text or options |
 | `canvas`, `canvas-grid` | `#f2f7fc`, `#dce8f4` | The paper and its 24px grid lines (`bg-paper` draws the grid) |
 | `card`, `soft`, `line` | `#ffffff`, `#eef3fb`, `#d3deee` | Card white; quiet fills and tracks; plain 2px outlines |
@@ -114,7 +156,8 @@ Fredoka) or from `font-display`.
 
 ### Shape
 
-Radius: `rounded-note` 10, `rounded-tile` 12, `rounded-control` 14, `rounded-card` 18, `rounded-full` for pills.
+Radius: `rounded-note` 10, `rounded-tile` 12, `rounded-control` 14, `rounded-card` 18, `rounded-stage` 18 (the
+large stage; 32 in Adventure), `rounded-full` for pills.
 Stickers use 30% corners. Every outline is 2px. A dashed 2px outline means "not yet" (empty, locked) or "help".
 Shadows are hard ink offsets with no blur: `shadow-hard-xs` 1px (pressed), `shadow-hard-sm` 3px (button),
 `shadow-hard` 4px (pop row), `shadow-hard-lg` 5px (pop card). A topic card (`Card topic`) uses its topic colour for
@@ -156,7 +199,8 @@ path nodes, dots), **deep** (text and outlines in that colour) and **wash** (a b
 | `comparing` | berry | `#f0628f`, `#a3264f`, `#fde4ec` | Ratio and variation; time, distance and speed; HCF and LCM; divisibility, factors and primes; ages |
 | `shape` | blue | `#3d9be9`, `#1a5a9c`, `#dcedfc` | Angles; triangles; quadrilaterals; circle; time and calendar; data handling |
 
-Tailwind names: `topic-<family>` (mid), `topic-<family>-deep`, `topic-<family>-wash`. Deep text reaches 4.5:1 on
+Tailwind names: `topic-<family>` (mid), `topic-<family>-deep`, `topic-<family>-wash`, `topic-<family>-tint` (the
+sticker face: the same as mid in Notebook, the place's lighter step in Adventure). Deep text reaches 4.5:1 on
 white and on its own wash. Family display names are `FAMILY_TITLE` and the keys in order are `TOPIC_FAMILIES`, both in
 `src/data/topicColors.ts`.
 
