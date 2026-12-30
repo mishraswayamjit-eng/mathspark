@@ -22,7 +22,7 @@ const COLOURS = {
   grid: '#dce8f4', // graph-paper lines
   card: '#ffffff',
   ink: '#1d2a4d', // text, outlines, hard shadows
-  inkMuted: '#5d6b8c', // second line
+  inkMuted: '#56648a', // second line
   action: '#4f46e5', // the one button
 } as const;
 

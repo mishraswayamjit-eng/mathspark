@@ -64,7 +64,7 @@ export function staticSurfacePlan(input: SurfaceInput): SurfacePlan {
     headline: input.studentName ? `Let's learn, ${input.studentName}!` : "Let's learn!",
     narration:
       input.priorities[0]?.reason ??
-      'Keep practicing a little every day to build your skills!',
+      'Keep practising a little every day to build your skills!',
     orderedTopicIds: ordered,
     focusTopicId: ordered[0] ?? null,
     generatedBy: 'static',

@@ -229,7 +229,7 @@ function TopicTile({ t }: { t: BandedTopic }) {
     >
       <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5">
         <TopicSticker topic={t.id} size="sm" className="ml-0.5" />
-        <MasteryDots pct={t.pct} attempted={t.attempted > 0} topic={t.id} label={false} />
+        <MasteryDots pct={t.pct} attempted={t.attempted} topic={t.id} label={false} />
       </span>
       <span className="text-label font-extrabold text-ink line-clamp-2 break-words">{t.name}</span>
       <span className="text-caption text-ink-muted">
@@ -401,7 +401,7 @@ export default function ProgressView({ data, lately }: ProgressViewProps) {
           <SectionTitle size="title">Lately</SectionTitle>
           <ul className="space-y-3 mt-3">
             {lately.slice(0, 3).map((act, i) => {
-              const band = masteryBand(act.pct);
+              const band = masteryBand(act.pct, act.attempted);
               return (
                 <li key={i} className="flex items-center gap-3">
                   <span

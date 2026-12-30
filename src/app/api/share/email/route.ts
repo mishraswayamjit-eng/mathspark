@@ -8,9 +8,37 @@ import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
 import { TOPIC_TREE } from '@/data/topicTree';
 import { SITE_URL } from '@/lib/siteUrl';
+import { NO_PARENT_EMAIL_LINE } from '@/lib/shareEmail';
 
 const FROM    = process.env.RESEND_FROM_EMAIL ?? 'MathSpark <noreply@mathspark.app>';
 const APP_URL = SITE_URL;
+
+// GET /api/share/email
+// The parent email on record for the signed-in child only (Student.parentEmail, given
+// at sign-up), so the share sheet can say where the email will go: { parentEmail }
+// (null when there is none). Never another child's, never logged, never cached.
+export async function GET() {
+  try {
+    const studentId = await getAuthenticatedStudentId();
+    if (!studentId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (!checkRateLimit(`share-email-to:${studentId}`, 30, 60_000)) {
+      return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+    }
+    const student = await prisma.student.findUnique({
+      where:  { id: studentId },
+      select: { parentEmail: true },
+    });
+    return NextResponse.json(
+      { parentEmail: student?.parentEmail ? student.parentEmail : null },
+      { headers: { 'Cache-Control': 'private, no-store' } },
+    );
+  } catch (err) {
+    logError('[share/email] GET failed', err);
+    return NextResponse.json({ error: "We couldn't check that just now." }, { status: 500 });
+  }
+}
 
 // POST /api/share/email
 // Body: { cardType, cardData }
@@ -74,10 +102,7 @@ export async function POST(req: Request) {
     });
 
     if (!student?.parentEmail) {
-      return NextResponse.json(
-        { error: "No parent email set. Add one in your Profile settings." },
-        { status: 400 },
-      );
+      return NextResponse.json({ error: NO_PARENT_EMAIL_LINE }, { status: 400 });
     }
 
     const facts = await resolveShareFacts(cardType, cardData, studentId, student);

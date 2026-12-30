@@ -346,7 +346,7 @@ export async function computeTopicPriorities(
       isFocus         * 0.20;
 
     // Pick the most relevant reason
-    let reason = 'Great topic to practice';
+    let reason = 'Great topic to practise';
     if (entry.attemptsCount === 0) {
       // Nothing answered yet, so nothing is known about accuracy.
       reason = 'New for you — a good one to start';

@@ -68,6 +68,30 @@ publicTest.describe('Public pages', () => {
   });
 });
 
+// ─── Skip link ──────────────────────────────────────────────────────────────
+
+publicTest.describe('Skip to content', () => {
+  publicTest('the front page has a skip link to its one main landmark', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const skip = page.getByRole('link', { name: 'Skip to content' });
+    await publicExpect(skip).toHaveAttribute('href', '#main-content');
+    await publicExpect(page.locator('main#main-content')).toHaveCount(1);
+    await publicExpect(page.getByRole('main')).toHaveCount(1);
+
+    // It is the first thing a keyboard reaches, and it shows when focused
+    await page.keyboard.press('Tab');
+    await publicExpect(skip).toBeFocused();
+    await publicExpect(skip).toBeVisible();
+  });
+
+  test('app screens have the skip link and one main landmark', async ({ authenticatedPage: page }) => {
+    await page.goto('/home', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main-content');
+    await expect(page.locator('main#main-content')).toHaveCount(1);
+    await expect(page.getByRole('main')).toHaveCount(1);
+  });
+});
+
 // ─── Authenticated pages ────────────────────────────────────────────────────
 
 test.describe('Authenticated pages', () => {
@@ -132,7 +156,8 @@ test.describe('Authenticated pages', () => {
   });
 
   test('/chat', async ({ authenticatedPage: page }) => {
-    await expectNoJSErrors(page, '/chat', 'Sparky');
+    // The header's line under the title (a bare "Sparky" also matches the hidden rail button)
+    await expectNoJSErrors(page, '/chat', 'Maths tutor · Online');
   });
 
   test('/learn/living', async ({ authenticatedPage: page }) => {

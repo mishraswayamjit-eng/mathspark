@@ -5,8 +5,9 @@ import { parseUnknownArray } from '@/lib/jsonFields';
 import { logError } from '@/lib/logger';
 import { withVisual } from '@/lib/figures/lookup';
 import { checkPracticeAccess, practiceBlockBody } from '@/lib/tierGate';
+import { chapterForPractice } from '@/lib/chapters/offer';
 
-// GET /api/questions/next?topicId=&subTopic=&exclude=&confidence=
+// GET /api/questions/next?topicId=&subTopic=&exclude=&confidence=&chapter=
 export async function GET(req: Request) {
   try {
     const studentId = await getAuthenticatedStudentId();
@@ -21,6 +22,9 @@ export async function GET(req: Request) {
     // Anything other than the two known values is ignored.
     const confidenceParam = searchParams.get('confidence');
     const confidence = confidenceParam === 'low' || confidenceParam === 'high' ? confidenceParam : undefined;
+    // "Pick a chapter": honoured only for a known chapter of this very topic, in a grade
+    // that offers chapters (src/lib/chapters/offer.ts). Anything else is ignored, never an error.
+    const chapterParam = searchParams.get('chapter');
 
     if (!topicId) {
       return NextResponse.json({ error: 'topicId required' }, { status: 400 });
@@ -31,7 +35,10 @@ export async function GET(req: Request) {
     const blocked = await checkPracticeAccess(studentId, topicId);
     if (blocked) return NextResponse.json(practiceBlockBody(blocked), { status: 403 });
 
-    const { question: q, ladder } = await getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence);
+    const chapter = chapterParam ? chapterForPractice(topicId, subTopic, chapterParam) : null;
+    const { question: q, ladder, servedAgain } = chapter
+      ? await getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence, chapter)
+      : await getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence);
 
     if (!q) {
       return NextResponse.json({ error: 'No more questions available' }, { status: 404 });
@@ -48,7 +55,12 @@ export async function GET(req: Request) {
     // `ladder` (where the child is in this topic: Warm-up → Build → Challenge →
     // Exam) is sent only for focused topic practice on a keyed grade; it was
     // worked out before this question is answered. Absent in every other case.
-    return NextResponse.json(ladder ? { ...payload, ladder } : payload);
+    // `chapterAllSeen` ("Pick a chapter" only): every question in the chapter has been
+    // seen lately, so this one is served again. The practice screen tells the child once.
+    // Absent otherwise; it changes nothing about grading, XP or mastery.
+    const chapterAllSeen = chapter !== null && servedAgain === true;
+    const withLadder = ladder ? { ...payload, ladder } : payload;
+    return NextResponse.json(chapterAllSeen ? { ...withLadder, chapterAllSeen: true } : withLadder);
   } catch (err) {
     logError('[questions/next] error:', err);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });

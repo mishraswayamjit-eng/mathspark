@@ -39,7 +39,8 @@ export const TOPIC_FAMILIES: readonly TopicFamily[] = ['parts', 'algebra', 'numb
  * Every topic id the app uses, mapped to its family: the database topic ids
  * (`BANK_TOPICS` in scripts/bank/bankRows.mjs: chapters, `dh`, `grade2`…`grade9`),
  * the bare chapter ids found in question data (`ch01`…`ch10`), and the topic
- * page node ids (`TOPIC_TREE` in src/data/topicTree.ts). A generic grade pool
+ * page node ids (`TOPIC_TREE` in src/data/topicTree.ts), and the skill-drill topic
+ * ids (`place_value_number_system`, …). A generic grade pool
  * (`grade5`) is `number`. A unit test fails if a known id is missing here.
  */
 export const TOPIC_FAMILY: Readonly<Record<string, TopicFamily>> = {
@@ -146,6 +147,32 @@ export const TOPIC_FAMILY: Readonly<Record<string, TopicFamily>> = {
   gr9_polynomials: 'algebra',
   gr9_surface: 'shape',       // Surface Areas & Volumes
   gr9_coordinate: 'shape',    // Coordinate Geometry
+  // Skill-drill topics (data/skill-drills: their own ids, not the bank's)
+  place_value_number_system: 'number',
+  arithmetic_operations: 'number',
+  fractions_decimals: 'parts',
+  factors_multiples: 'comparing',
+  algebra_equations: 'algebra',
+  percentage_profit_loss: 'parts',
+  ratio_proportion: 'comparing',
+  geometry_angles: 'shape',
+  area_perimeter_mensuration: 'shape',
+  speed_time_distance: 'comparing',
+  average_statistics: 'shape',
+  squares_roots_indices: 'number',
+  patterns_sequences: 'algebra',
+  money_measurement: 'number',
+  time_calendar_clock: 'shape',
+  age_problems: 'comparing',
+};
+
+/** What a family is called above its topics (Learn, Practise, the parent report). */
+export const FAMILY_TITLE: Readonly<Record<TopicFamily, string>> = {
+  number: 'Number',
+  algebra: 'Algebra',
+  parts: 'Parts and percentages',
+  comparing: 'Comparing',
+  shape: 'Shape and data',
 };
 
 /** True when `topicId` has its own entry in `TOPIC_FAMILY` (no fallback used). */

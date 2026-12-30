@@ -8,6 +8,7 @@ import Sparky, { type SparkyMood } from '@/components/Sparky';
 //   <Note title="Sparky says" sparky="hello">You solved 8 equations yesterday.</Note>
 //   <Note tape>Little and often wins.</Note>
 //   <Note hand>about 20 minutes</Note>         (handwriting: margin notes only)
+//   <Note sparky="kind" sparkySize={48} actions={<Button>Try it</Button>}>…</Note>
 //
 // Rules: at most one taped thing per pane. `hand` sets the text in the
 // handwriting face (`font-hand`); never use it for anything a child must read
@@ -29,6 +30,8 @@ export interface NoteProps {
   sparkySize?: number;
   /** What is behind the note, for the folded corner. Default the paper. */
   under?: string;
+  /** Buttons under the words (one or two), in a row that wraps. */
+  actions?: ReactNode;
   as?: 'div' | 'aside' | 'section';
   className?: string;
   'aria-label'?: string;
@@ -42,6 +45,7 @@ export default function Note({
   sparky,
   sparkySize = 64,
   under,
+  actions,
   as = 'div',
   className = '',
   ...rest
@@ -56,6 +60,7 @@ export default function Note({
     >
       {title ? <p className="font-display text-title mb-0.5">{title}</p> : null}
       <div className={hand ? 'font-hand text-question font-normal' : 'text-body font-bold'}>{children}</div>
+      {actions ? <div className="mt-3 flex flex-wrap items-center gap-2">{actions}</div> : null}
     </Tag>
   );
 

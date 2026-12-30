@@ -4,12 +4,16 @@ import type { ReactNode } from 'react';
 // lesson.html). Layout only: the page draws the stage card and what is in it.
 // Use inside <WidePage> (src/components/ui/PageColumn.tsx).
 //
-//   Phone and tablet portrait: one column. `stage`, then `footer` (the actions;
-//     on a phone that is usually an <ActionBar>, fixed to the bottom), then `side`
-//     (Sparky, the working pad, help).
+//   Phone (under `tab`): one column. `stage`, then `side` (Sparky, the working
+//     pad, help), then `footer` last (the actions; usually an <ActionBar>, fixed
+//     to the bottom, so its spacer ends the page and the help sits right under
+//     the maths).
+//   Tablet portrait (from `tab`): one column. `stage`, then `footer` under it,
+//     then `side`.
 //   From 1180px (tablet landscape and laptop): `side` moves beside the stage, a
 //     360px column; from `lap` (1360px) 420px, and the stage is about 800px.
-//     `footer` stays under the stage.
+//     `footer` stays right under the stage card, however tall the side pane is
+//     (the second row takes the slack).
 //
 // The 1180px step is the one layout switch that is not `tab` or `lap`: a tablet
 // held sideways is 1180 wide and the mock-ups put the help beside the maths there,
@@ -37,6 +41,8 @@ export default function Stage({ stage, side, footer, sideWidth = 'default', clas
   return (
     <div
       className={`mx-auto w-full max-w-[1320px] grid grid-cols-1 gap-[18px] tab:gap-5 ${
+        hasSide ? 'min-[1180px]:grid-rows-[auto_1fr]' : ''
+      } ${
         hasSide
           ? sideWidth === 'narrow'
             ? 'min-[1180px]:grid-cols-[minmax(0,1fr)_300px] min-[1180px]:gap-5 min-[1180px]:items-start lap:grid-cols-[minmax(0,1fr)_360px] lap:gap-6'
@@ -45,7 +51,7 @@ export default function Stage({ stage, side, footer, sideWidth = 'default', clas
       } ${className}`}
     >
       <div data-stage="stage" className="min-w-0">{stage}</div>
-      {hasFooter ? <div data-stage="footer" className="min-w-0 min-[1180px]:col-start-1">{footer}</div> : null}
+      {hasFooter ? <div data-stage="footer" className="min-w-0 order-last tab:order-none min-[1180px]:col-start-1">{footer}</div> : null}
       {hasSide ? (
         <div
           data-stage="side"

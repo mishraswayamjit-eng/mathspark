@@ -33,6 +33,12 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
  * box unscaled (native), whatever list it is on, and the board sizes itself from
  * --board-w and --board-h (for example `style={{ height: 'var(--board-h)' }}`).
  * Nothing else needs changing: not this file, not boardViews.tsx.
+ *
+ * The box also says which layout it is in, `data-board-mode="stage"` or
+ * `data-board-mode="column"` (the `layout` prop). The ordinary board
+ * (src/components/teach/WorkingBoard.tsx) reads it: on the stage its writing and
+ * figures grow with the box; in a column they keep their phone sizes. Living
+ * boards ignore it.
  */
 
 export type BoardSize = 'tall' | 'compact';
@@ -168,6 +174,7 @@ export default function BoardBox({ board, layout, reserveBelow = 0, children, cl
     <div
       ref={boxRef}
       data-board-box=""
+      data-board-mode={layout}
       data-board-fit={scaled ? 'scale' : 'native'}
       className={`relative w-full flex justify-center ${className}`}
       style={vars}

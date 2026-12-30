@@ -2,16 +2,20 @@ import { publicTest, publicExpect } from '../fixtures/auth';
 import { MONETIZATION_ENABLED } from '../../src/lib/monetization';
 
 // The pricing page follows the app's monetization switch (src/lib/monetization.ts).
-// Switched off: /pricing sends visitors to the home page and the tests below are skipped.
+// Switched off: /pricing sends visitors to the home page and the page tests below
+// are skipped (the page is not shown at all). Switched on: the page tests run.
 publicTest.describe('Pricing — switched off', () => {
   publicTest.skip(MONETIZATION_ENABLED, 'Monetization is on: the pricing page is shown');
 
   publicTest('/pricing sends visitors to the home page', async ({ page }) => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
     await page.waitForURL((url) => url.pathname === '/', { timeout: 15_000 });
-    await publicExpect(page.getByText(/start free trial/i)).toHaveCount(0);
+    await publicExpect(page.getByRole('link', { name: /start free trial/i })).toHaveCount(0);
+    await publicExpect(page.getByRole('region', { name: /plan$/i })).toHaveCount(0);
   });
 });
+
+const PLANS = ['Starter', 'Advanced', 'Unlimited'] as const;
 
 publicTest.describe('Pricing — page load', () => {
   publicTest.skip(!MONETIZATION_ENABLED, 'Monetization is off: no pricing page');
@@ -20,127 +24,132 @@ publicTest.describe('Pricing — page load', () => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
 
     await publicExpect(
-      page.getByText(/ipm prep|actually works/i).first(),
-    ).toBeVisible({ timeout: 10_000 });
+      page.getByRole('heading', { name: /IPM prep that actually works/i }),
+    ).toBeVisible({ timeout: 15_000 });
   });
 
   publicTest('shows 3 plan cards: Starter, Advanced, Unlimited', async ({ page }) => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
 
-    for (const plan of ['Starter', 'Advanced', 'Unlimited']) {
-      await publicExpect(
-        page.getByText(plan, { exact: false }).first(),
-      ).toBeVisible({ timeout: 10_000 });
+    for (const plan of PLANS) {
+      const card = page.getByRole('region', { name: `${plan} plan` });
+      await publicExpect(card).toBeVisible({ timeout: 15_000 });
+      await publicExpect(card.getByRole('heading', { name: plan, exact: true })).toBeVisible();
     }
   });
 
-  publicTest('Advanced plan shows Most Popular badge', async ({ page }) => {
+  publicTest('Advanced plan shows the Most popular badge', async ({ page }) => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
 
-    const hasPopular = await page
-      .getByText(/most popular/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    publicExpect(hasPopular).toBeTruthy();
+    await publicExpect(
+      page.getByRole('region', { name: 'Advanced plan' }).getByText('Most popular', { exact: true }),
+    ).toBeVisible({ timeout: 15_000 });
+    // Only the one plan carries it
+    await publicExpect(page.getByText('Most popular', { exact: true })).toHaveCount(1);
   });
 
-  publicTest('all plans have Start Free Trial button', async ({ page }) => {
+  publicTest('every plan has a Start free trial link to sign-up', async ({ page }) => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
 
-    const trialButtons = page.locator('a, button').filter({ hasText: /start free trial/i });
-    const count = await trialButtons.count();
-    publicExpect(count).toBeGreaterThanOrEqual(2);
+    for (const plan of PLANS) {
+      const trial = page.getByRole('region', { name: `${plan} plan` }).getByRole('link', { name: 'Start free trial' });
+      await publicExpect(trial).toBeVisible({ timeout: 15_000 });
+      await publicExpect(trial).toHaveAttribute('href', '/auth/register');
+    }
+  });
+
+  publicTest('plan features are marked included or not included', async ({ page }) => {
+    await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
+
+    // The ticks and crosses are icons; each carries a screen-reader word
+    const starter = page.getByRole('region', { name: 'Starter plan' });
+    await publicExpect(starter).toBeVisible({ timeout: 15_000 });
+    await publicExpect(starter.getByText('Included', { exact: true }).first()).toBeAttached();
+    await publicExpect(starter.getByText('Not included', { exact: true }).first()).toBeAttached();
   });
 });
 
 publicTest.describe('Pricing — toggle', () => {
   publicTest.skip(!MONETIZATION_ENABLED, 'Monetization is off: no pricing page');
 
-  publicTest('monthly/annual toggle visible', async ({ page }) => {
+  publicTest('monthly/annual toggle visible, Monthly picked first', async ({ page }) => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
 
-    await publicExpect(page.getByText('Monthly').first()).toBeVisible({ timeout: 10_000 });
-    await publicExpect(page.getByText('Annual').first()).toBeVisible({ timeout: 10_000 });
+    const choice = page.getByRole('group', { name: 'How to pay' });
+    await publicExpect(choice).toBeVisible({ timeout: 15_000 });
+    await publicExpect(choice.getByRole('button', { name: 'Monthly' })).toHaveAttribute('aria-pressed', 'true');
+    await publicExpect(choice.getByRole('button', { name: /Annual/ })).toHaveAttribute('aria-pressed', 'false');
   });
 
-  publicTest('toggling to Annual shows SAVE 20% badge and lower prices', async ({ page }) => {
+  publicTest('choosing Annual shows the yearly price and a lower monthly price', async ({ page }) => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
 
-    // Click Annual toggle
-    const annualBtn = page.getByText('Annual', { exact: false }).first();
-    await annualBtn.click();
-    await page.waitForTimeout(500);
+    const choice = page.getByRole('group', { name: 'How to pay' });
+    await publicExpect(choice.getByRole('button', { name: /Annual/ })).toContainText('Save 20%', { timeout: 15_000 });
 
-    // SAVE 20% badge should appear
-    const hasSave = await page
-      .getByText(/save 20/i)
-      .first()
-      .isVisible({ timeout: 5_000 })
-      .catch(() => false);
+    const advanced = page.getByRole('region', { name: 'Advanced plan' });
+    const priceText = async () => (await advanced.getByText(/^₹[\d,]+$/).first().textContent()) ?? '';
+    const monthly = Number((await priceText()).replace(/[^\d]/g, ''));
+    await publicExpect(advanced.getByText(/\/yr$/)).toHaveCount(0);
 
-    publicExpect(hasSave).toBeTruthy();
+    await choice.getByRole('button', { name: /Annual/ }).click();
+    await publicExpect(choice.getByRole('button', { name: /Annual/ })).toHaveAttribute('aria-pressed', 'true');
+    await publicExpect(advanced.getByText(/^₹[\d,]+\/yr$/)).toBeVisible();
+    const annualMonthly = Number((await priceText()).replace(/[^\d]/g, ''));
+    publicExpect(annualMonthly).toBeLessThan(monthly);
   });
 });
 
 publicTest.describe('Pricing — features & FAQ', () => {
   publicTest.skip(!MONETIZATION_ENABLED, 'Monetization is off: no pricing page');
 
-  publicTest('compare all features section expandable', async ({ page }) => {
+  publicTest('compare all features opens the comparison table', async ({ page }) => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
 
-    const compareBtn = page.getByText(/compare all features/i).first();
-    const hasCompare = await compareBtn.isVisible({ timeout: 10_000 }).catch(() => false);
+    const compareBtn = page.getByRole('button', { name: 'Compare all features' });
+    await publicExpect(compareBtn).toHaveAttribute('aria-expanded', 'false', { timeout: 15_000 });
+    await publicExpect(page.getByRole('table')).toHaveCount(0);
 
-    if (hasCompare) {
-      await compareBtn.click();
-      await page.waitForTimeout(500);
-
-      // Feature table should show check/cross marks
-      const pageText = await page.textContent('body');
-      publicExpect(pageText).toMatch(/✓|✕|check|feature/i);
+    await compareBtn.click();
+    await publicExpect(compareBtn).toHaveAttribute('aria-expanded', 'true');
+    const table = page.getByRole('table');
+    await publicExpect(table).toBeVisible();
+    await publicExpect(table.getByRole('columnheader', { name: 'Feature' })).toBeVisible();
+    for (const plan of PLANS) {
+      await publicExpect(table.getByRole('columnheader', { name: plan })).toBeVisible();
     }
+    // Ticks and crosses are icons with screen-reader words
+    await publicExpect(table.getByText('Included', { exact: true }).first()).toBeAttached();
+    await publicExpect(table.getByText('Not included', { exact: true }).first()).toBeAttached();
   });
 
-  publicTest('FAQ accordion items visible', async ({ page }) => {
+  publicTest('FAQ questions are listed', async ({ page }) => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
 
+    await publicExpect(page.getByRole('heading', { name: 'Frequently asked questions' })).toBeVisible({ timeout: 15_000 });
     const faqs = [
-      'free trial',
-      'switch plans',
-      'plan expires',
-      'sibling discount',
-      'refund',
+      'Is there a free trial?',
+      'Can I switch plans?',
+      'What happens when my plan expires?',
+      'Do you offer sibling discounts?',
+      'Can I get a refund?',
     ];
-
-    let found = 0;
-    for (const faq of faqs) {
-      const visible = await page
-        .getByText(new RegExp(faq, 'i'))
-        .first()
-        .isVisible({ timeout: 3_000 })
-        .catch(() => false);
-      if (visible) found++;
+    for (const q of faqs) {
+      await publicExpect(page.getByRole('button', { name: q })).toBeVisible();
     }
-
-    publicExpect(found).toBeGreaterThanOrEqual(3);
   });
 
-  publicTest('clicking FAQ item expands answer', async ({ page }) => {
+  publicTest('clicking a FAQ question shows its answer', async ({ page }) => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
 
-    const faqItem = page.getByText(/free trial/i).first();
-    const hasFaq = await faqItem.isVisible({ timeout: 10_000 }).catch(() => false);
+    const faq = page.getByRole('button', { name: 'Is there a free trial?' });
+    await publicExpect(faq).toHaveAttribute('aria-expanded', 'false', { timeout: 15_000 });
+    const answer = page.getByText(/All plans come with a 7-day free trial/);
+    await publicExpect(answer).toHaveCount(0);
 
-    if (hasFaq) {
-      await faqItem.click();
-      await page.waitForTimeout(500);
-
-      // Expanded content should be visible
-      const pageText = await page.textContent('body');
-      publicExpect(pageText?.length).toBeGreaterThan(200);
-    }
+    await faq.click();
+    await publicExpect(faq).toHaveAttribute('aria-expanded', 'true');
+    await publicExpect(answer).toBeVisible();
   });
 
   publicTest('page has no JS errors', async ({ page }) => {
@@ -148,6 +157,9 @@ publicTest.describe('Pricing — features & FAQ', () => {
     page.on('pageerror', (err) => errors.push(err.message));
 
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
+    await publicExpect(
+      page.getByRole('heading', { name: /IPM prep that actually works/i }),
+    ).toBeVisible({ timeout: 15_000 });
 
     publicExpect(errors).toHaveLength(0);
   });

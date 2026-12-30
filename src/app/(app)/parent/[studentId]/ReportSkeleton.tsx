@@ -8,7 +8,9 @@ import { ReportLayout } from './ChildReport';
 // column on a phone, two panes on a tablet, three areas on a laptop.
 export default function ReportSkeleton() {
   return (
-    <ParentFrame header={{ title: 'Progress report' }}>
+    <ParentFrame
+      header={{ title: 'Progress report', backHref: '/parent/dashboard', backLabel: 'Back to the parent dashboard' }}
+    >
       <ReportLayout
         glance={<LoadingState rows={2} shape="card" label="Getting the progress report ready" />}
         topics={

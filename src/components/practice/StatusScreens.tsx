@@ -8,6 +8,7 @@ import NextActionCard from '@/components/home/NextActionCard';
 import ShareSheet from '@/components/ShareSheet';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
+import Note from '@/components/ui/Note';
 import EmptyState from '@/components/ui/EmptyState';
 import Icon, { type IconName } from '@/components/ui/Icon';
 import TopicSticker from '@/components/ui/TopicSticker';
@@ -16,6 +17,7 @@ import type { NextAction } from '@/lib/brain/nextAction';
 import type { WhatsNextSuggestion } from '@/lib/whatsNext';
 import type { QuestionResult } from './constants';
 import { sessionEndLine, sessionScore } from './helpLadder';
+import { dailyXpCapLine } from '@/lib/xpCapNote';
 
 // The full-screen moments of a practice session that are not a question:
 // the start of the review round, the end of the session, and the screens for
@@ -64,17 +66,23 @@ function Stat({ icon, value, label }: { icon: IconName; value: string; label: st
 export function SessionEndScreen({
   results,
   totalXp,
+  xpCapped = false,
   topicName,
   whatsNextSuggestions,
   onPractiseAgain,
   homeHref = '/home',
   shareData,
   topicId,
+  chapterName,
+  chapterAllSeen = false,
+  anotherChapterHref,
 }: {
   /** The lesson's answers, in order (first answers only: the graded ones). */
   results: QuestionResult[];
   /** XP the server credited in this session. */
   totalXp: number;
+  /** The day's XP cap held some of this session's XP back: say so kindly beside the XP. */
+  xpCapped?: boolean;
   topicName?: string;
   /** The next steps of a concept journey, when the session was part of one. */
   whatsNextSuggestions?: WhatsNextSuggestion[];
@@ -85,15 +93,27 @@ export function SessionEndScreen({
     studentId: string;
     studentName: string;
     topicName: string;
-    topicEmoji: string;
-    parentEmail: string;
+    /** No longer drawn: the card shows the sticker for `topicId`. Kept so older callers still type-check. */
+    topicEmoji?: string;
+    /** Not used: the share sheet asks the server for the parent email on record. Kept so older callers still type-check. */
+    parentEmail?: string;
   };
   /** The topic's id, for its sticker beside the title. */
   topicId?: string;
+  /** The chapter the lesson kept to, when the child picked one ("Pick a chapter"). */
+  chapterName?: string;
+  /**
+   * Every question in the picked chapter has been seen, so some came round again: a kind
+   * note says so (once, here) and points at "Another chapter".
+   */
+  chapterAllSeen?: boolean;
+  /** Back to the topic page's chapter list. Left out: no "Another chapter" button. */
+  anotherChapterHref?: string;
 }) {
   const [showShare, setShowShare] = useState(false);
   const score = sessionScore(results);
   const line = sessionEndLine(score.correct, score.total);
+  const capLine = dailyXpCapLine(xpCapped, totalXp);
   const onJourney = !!whatsNextSuggestions && whatsNextSuggestions.length > 0;
 
   // What to do next. null while it is being fetched; an empty list shows nothing extra.
@@ -125,14 +145,13 @@ export function SessionEndScreen({
           card={{ type: 'lesson', data: {
             studentName: shareData.studentName,
             topicName: shareData.topicName,
-            topicEmoji: shareData.topicEmoji,
+            topicId,
             correct: score.correct,
             total: score.total,
             xp: totalXp,
             date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
           }}}
           studentId={shareData.studentId}
-          parentEmail={shareData.parentEmail || undefined}
           onClose={() => setShowShare(false)}
         />
       )}
@@ -149,6 +168,7 @@ export function SessionEndScreen({
           <div className="space-y-1">
             <h1 className="font-display text-display text-ink">Lesson complete!</h1>
             {topicName ? <p className="text-label font-bold text-ink-muted">{topicName}</p> : null}
+            {chapterName ? <p className="text-label font-bold text-ink-muted" data-testid="session-end-chapter">{chapterName}</p> : null}
             <p className="text-body font-bold text-ink">{line}</p>
           </div>
 
@@ -158,6 +178,11 @@ export function SessionEndScreen({
               <Stat icon="star" value={`+${totalXp}`} label="XP earned" />
               <Stat icon="streak" value={String(score.bestRun)} label="in a row" />
             </div>
+            {capLine ? (
+              <p className="mt-3 pt-3 border-t-2 border-line text-label font-bold text-ink-muted" data-testid="session-end-xp-cap">
+                {capLine}
+              </p>
+            ) : null}
           </Card>
         </div>
 
@@ -173,11 +198,25 @@ export function SessionEndScreen({
             <NextActionCard actions={nextActions} surface="session_end" />
           ) : null}
 
+          {chapterAllSeen && anotherChapterHref ? (
+            <Note sparky="kind" sparkySize={56} title="You've seen every question in this chapter!">
+              <span data-testid="session-end-chapter-done">
+                Brilliant work. If you practise it again, you&apos;ll meet ones you have tried before, which is
+                great for remembering. Or pick another chapter to try something new.
+              </span>
+            </Note>
+          ) : null}
+
           <div className="w-full grid gap-3">
             {/* The next-step card carries the screen's one main button when it is there. */}
             <Button variant={hasNextCard || onJourney ? 'secondary' : 'primary'} full icon="replay" onClick={onPractiseAgain}>
               Practise again
             </Button>
+            {anotherChapterHref ? (
+              <Button variant="secondary" full icon="book" href={anotherChapterHref}>
+                Another chapter
+              </Button>
+            ) : null}
             <Button variant="secondary" full icon="home" href={homeHref}>
               Back to Home
             </Button>

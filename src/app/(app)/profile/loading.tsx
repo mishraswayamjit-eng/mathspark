@@ -1,25 +1,13 @@
-import PageHeader from '@/components/ui/PageHeader';
-import LoadingState from '@/components/ui/LoadingState';
-import Panes from '@/components/ui/Panes';
-import { WidePage } from '@/components/ui/PageColumn';
+'use client';
 
-// A generic placeholder in the Notebook look while this screen is being rebuilt:
-// the real header (ink bar on a phone, the title on the paper from `tab`), then
-// cards, with a list beside them from `tab`. The pulse stops under reduced motion.
+import { useRouter } from 'next/navigation';
+import { ProfileSkeleton } from './ProfileSections';
+
+// The same placeholder page.tsx shows while the profile arrives. It is a client
+// part because its back arrow is a button (back in history, else Home), as on
+// the page.
 export default function ProfileLoading() {
-  return (
-    <WidePage className="pb-24 tab:pb-12">
-      <PageHeader title="My profile" />
-      <div className="px-4 pt-4 tab:px-0 tab:pt-2 max-w-[1240px]">
-        <Panes
-          main={<LoadingState rows={2} shape="card" label="Getting your profile ready" />}
-          side={
-            <div className="hidden tab:block" aria-hidden="true">
-              <LoadingState rows={4} />
-            </div>
-          }
-        />
-      </div>
-    </WidePage>
-  );
+  const router = useRouter();
+  const goBack = () => (window.history.length > 1 ? router.back() : router.push('/home'));
+  return <ProfileSkeleton onBack={goBack} />;
 }

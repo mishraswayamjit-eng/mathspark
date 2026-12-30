@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import Sparky, { type SparkyMood } from '@/components/Sparky';
+import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import { WidePage } from '@/components/ui/PageColumn';
 import PageHeader from '@/components/ui/PageHeader';
@@ -237,15 +238,9 @@ export function ChatHeader({ onNewChat, busy }: { onNewChat: () => void; busy: b
       backHref="/home"
       backLabel="Back"
       right={
-        // Built here: the shared Button has no on-ink look.
-        <button
-          type="button"
-          onClick={onNewChat}
-          disabled={busy}
-          className="shrink-0 min-h-[48px] px-3 rounded-control border-2 border-card/70 text-card text-label font-extrabold active:scale-95 transition-transform disabled:opacity-45"
-        >
+        <Button variant="onInk" onClick={onNewChat} disabled={busy} className="shrink-0">
           New chat
-        </button>
+        </Button>
       }
     />
   );

@@ -7,7 +7,9 @@ import AvatarLink from '@/components/shell/AvatarLink';
 // Responsive by CSS alone; the props are the same at every size:
 //
 //   Phone (under `tab`, 700px): the ink bar, sticky, 64px tall, title in the
-//     display face, white back arrow.
+//     display face, white back arrow. Because it is sticky, a link to a place on
+//     the page (`#pick-a-chapter`) and keyboard focus stop below it, not under it:
+//     `data-page-header` turns on the page's scroll padding (src/app/globals.css).
 //   Tablet and laptop (from `tab`): a title block on the paper, no ink bar (the
 //     rail carries the ink). Back arrow as a white card button, title in the
 //     display face at display size, subtitle under it, then the `right` slot and
@@ -20,6 +22,13 @@ import AvatarLink from '@/components/shell/AvatarLink';
 //   <PageHeader title="Learn" subtitle="Pick something new to learn" avatar />
 //   <PageHeader title="Fractions" backHref="/learn" />
 //   <PageHeader title="Quick test" onBack={leave} right={<Timer />} />   (client pages only)
+//   <PageHeader title="Your results" backHref="/test" column="max-w-[1240px]" />
+//
+// `column` is for chrome-free pages (no rail or sidebar) whose content sits in
+// a centred column inside the bare pages' padding (`px-4 tab:px-8 lap:px-12`,
+// then `mx-auto max-w-[…]`). From `tab` the header takes the same padding and
+// width, so the back arrow and title line up with the content, and a pinned
+// header's bottom line is exactly as wide as the column.
 
 export interface PageHeaderProps {
   title: ReactNode;
@@ -35,6 +44,8 @@ export interface PageHeaderProps {
   right?: ReactNode;
   /** Shows the child's avatar (link to Profile) at the right-hand end. */
   avatar?: boolean;
+  /** Chrome-free pages only: the max-width class of the page's centred column (`max-w-[1240px]`). */
+  column?: string;
 }
 
 const BACK_CLASS =
@@ -57,17 +68,27 @@ export default function PageHeader({
   backLabel = 'Go back',
   right,
   avatar = false,
+  column,
 }: PageHeaderProps) {
   const pinned = right !== undefined && right !== null && right !== false;
+  const line = 'tab:border-b-2 tab:border-line';
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-ink px-4 min-h-[64px] py-2 flex items-center gap-3 tab:gap-4 tab:min-h-0 ${
+      data-page-header=""
+      className={`sticky top-0 z-40 bg-ink [--focus-ring:var(--color-sparky)] tab:[--focus-ring:var(--color-action)] px-4 min-h-[64px] py-2 flex items-center tab:min-h-0 ${
+        column ? 'tab:px-8 lap:px-12' : ''
+      } ${
         pinned
-          ? 'tab:bg-canvas tab:pt-4 tab:pb-3 tab:border-b-2 tab:border-line'
+          ? `tab:bg-canvas tab:pt-4 ${column ? 'tab:pb-0' : `tab:pb-3 ${line}`}`
           : 'tab:static tab:bg-transparent tab:pt-7 tab:pb-4'
       }`}
     >
+      <div
+        className={`flex-1 min-w-0 flex items-center gap-3 tab:gap-4 ${
+          column ? `mx-auto w-full ${column} ${pinned ? `tab:pb-3 ${line}` : ''}` : ''
+        }`}
+      >
       {onBack ? (
         <button type="button" onClick={onBack} aria-label={backLabel} className={BACK_CLASS}>
           <BackArrow />
@@ -84,11 +105,12 @@ export default function PageHeader({
         ) : null}
       </div>
       {pinned ? (
-        <div className="shrink-0 flex items-center tab:bg-ink tab:rounded-control tab:min-h-[48px] tab:px-3 tab:py-1.5">
+        <div className="shrink-0 flex items-center tab:bg-ink tab:[--focus-ring:var(--color-sparky)] tab:rounded-control tab:min-h-[48px] tab:px-3 tab:py-1.5">
           {right}
         </div>
       ) : null}
       {avatar ? <AvatarLink /> : null}
+      </div>
     </header>
   );
 }

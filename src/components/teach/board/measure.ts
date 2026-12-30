@@ -54,9 +54,22 @@ export function toneScale(row: LineRow): number {
   return 1;
 }
 
-/** The base font size for a board this wide: about 20px on a phone, 30px on a tablet pane. */
-export function baseFont(width: number): number {
-  return round2(clamp(width * 0.068, 20, 30));
+/**
+ * The base font size for a board this wide: about 20px on a phone, 30px on a tablet pane.
+ *
+ * `stageHeight`: the board is on the lesson stage (BoardBox `data-board-mode="stage"`)
+ * with this much height to fill (its --board-h). The writing then grows with the
+ * box, up to 44px (the board type token), so a big box is not left mostly empty.
+ * Only a box taller than the compact board (288px: a phone, a narrow tablet stage)
+ * grows; it never comes out smaller than the column size for the same width.
+ */
+const STAGE_GROW_ABOVE_H = 288;
+
+export function baseFont(width: number, stageHeight?: number): number {
+  const column = clamp(width * 0.068, 20, 30);
+  if (!stageHeight || !(stageHeight > STAGE_GROW_ABOVE_H)) return round2(column);
+  const stage = clamp(Math.min(width * 0.08, stageHeight * 0.09), 20, 44);
+  return round2(Math.max(column, stage));
 }
 
 function segmentStarts(row: LineRow): number[] {
@@ -96,10 +109,10 @@ function spanRect(textEl: Element, row: LineRow, span: Span, origin: DOMRect): R
  * Fits every line to the board and measures every mark's places.
  * Returns null when the board has no width yet (not on screen).
  */
-export function measureBoard(root: HTMLElement, model: BoardModel): BoardLayout | null {
+export function measureBoard(root: HTMLElement, model: BoardModel, stageHeight?: number): BoardLayout | null {
   const width = root.clientWidth;
   if (!(width > 0)) return null;
-  const base = baseFont(width);
+  const base = baseFont(width, stageHeight);
   const axis = width * AXIS;
 
   const rowEls: Record<string, HTMLElement> = {};

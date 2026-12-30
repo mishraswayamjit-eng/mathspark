@@ -60,7 +60,7 @@ function QuizComplete({
   maxCombo: number;
   duration: number;
   transitions: BoxTransition[];
-  sessionXP: { total: number; streakMultiplier: number; streakBonus: number } | null;
+  sessionXP: { total: number; streakMultiplier: number; streakBonus: number; capped?: boolean } | null;
   onPlayAgain: () => void;
   onDone: () => void;
   suggestions?: WhatsNextSuggestion[];
@@ -79,10 +79,11 @@ function QuizComplete({
       big={
         <div className="grid gap-2 justify-items-center">
           <BigNumber value={score} label="points" />
-          {sessionXP && sessionXP.total > 0 ? (
+          {sessionXP ? (
             <XpEarned
               xp={sessionXP.total}
               note={sessionXP.streakBonus > 0 ? `(${sessionXP.streakMultiplier}x streak)` : undefined}
+              capped={sessionXP.capped}
             />
           ) : null}
         </div>
@@ -157,6 +158,8 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
   // milestone bonus it paid when the session was saved.
   const [cardXP, setCardXP] = useState(0);
   const [milestoneXP, setMilestoneXP] = useState(0);
+  // The day's XP cap held some XP back (the server says so): display only.
+  const [xpCapped, setXpCapped] = useState(false);
 
   // Points animation
   const [pointsPopup, setPointsPopup] = useState<{ points: number; key: number } | null>(null);
@@ -239,7 +242,10 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
     })
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
       .then((data) => {
-        if (data.ok && data.xp) setMilestoneXP(data.xp.milestoneBonus ?? 0);
+        if (data.ok && data.xp) {
+          setMilestoneXP(data.xp.milestoneBonus ?? 0);
+          if (data.xp.capped === true) setXpCapped(true);
+        }
       })
       .catch((err) => logError('[fetch]', err));
   }, [startTime, questions.length, correctCount, currentIndex, isAnswered]);
@@ -287,6 +293,7 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
                 },
               ]);
               if (data.xpEarned > 0) setCardXP((x) => x + data.xpEarned);
+              if (data.xpCapped === true) setXpCapped(true);
             }
           })
           .catch((err) => logError('[fetch]', err));
@@ -415,7 +422,7 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
         maxCombo={maxCombo}
         duration={duration}
         transitions={transitions}
-        sessionXP={{ total: cardXP + milestoneXP, streakMultiplier: 1, streakBonus: 0 }}
+        sessionXP={{ total: cardXP + milestoneXP, streakMultiplier: 1, streakBonus: 0, capped: xpCapped }}
         onPlayAgain={() => {
           sessionSavedRef.current = false;
           setCurrentIndex(0);
@@ -428,6 +435,7 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
           setSelectedOption(null);
           setCardXP(0);
           setMilestoneXP(0);
+          setXpCapped(false);
           setPhase('loading');
           loadDeck();
         }}

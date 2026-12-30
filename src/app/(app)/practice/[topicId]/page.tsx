@@ -46,6 +46,7 @@ import VoiceSettingsButton from '@/components/voice/VoiceSettingsButton';
 import type { LadderInfo } from '@/lib/practice/ladderTypes';
 import { ladderAfterAnswer } from '@/lib/practice/ladder';
 import { TOPIC_TREE } from '@/data/topicTree';
+import { chapterForPractice } from '@/lib/chapters/offer';
 
 /** How long an open question can sit untouched before the tutor says something, once. */
 const IDLE_SECONDS = 40;
@@ -78,7 +79,9 @@ function sameLadderPlace(a: LadderInfo, b: LadderInfo): boolean {
  * A question as `/api/questions/next` sends it: when the child is practising
  * one topic, it also carries where they are on that topic's ladder.
  */
-type PracticeQuestion = Question & { ladder?: LadderInfo };
+// `chapterAllSeen`: "Pick a chapter" only, set when every question in the chapter has
+// been seen lately and this one is served again (src/app/api/questions/next/route.ts).
+type PracticeQuestion = Question & { ladder?: LadderInfo; chapterAllSeen?: boolean };
 
 /** True when ladder `a` shows less progress than ladder `b`. */
 function ladderBehind(a: LadderInfo, b: LadderInfo): boolean {
@@ -123,6 +126,14 @@ export default function PracticePage() {
   // One topic of a keyed grade is served by the topic ladder, which sets the
   // difficulty itself: the "could you solve these?" question has no say there.
   const onLadderPath = focusNode !== undefined && /^grade\d+$/.test(topicId);
+  // "Pick a chapter": the chapter this session keeps to, from the link (`chapter=<id>`).
+  // Only a chapter of this very topic, in a grade that offers chapters, counts; anything
+  // else is ignored and the whole topic is practised, as before. It lives in the address
+  // only, so "Practise again" and a reload keep it. The server checks it again.
+  const chapterParam = searchParams.get('chapter') ?? '';
+  const chapter = chapterParam ? chapterForPractice(topicId, subTopicParam, chapterParam) : null;
+  const chapterId = chapter ? chapter.id : '';
+  const chapterEncoded = chapterId ? `&chapter=${encodeURIComponent(chapterId)}` : '';
   const confidenceKey = `mathspark_confidence_${topicId}${wantedKey ? `_${wantedKey}` : ''}`;
 
   // ── Core state ─────────────────────────────────────────────────────────────
@@ -158,6 +169,12 @@ export default function PracticePage() {
 
   // XP / Streak
   const [xp,       setXp]       = useState(0);
+  // The day's XP cap held some of this lesson's XP back (the server says so with
+  // each answer). Display only: the end screen says why instead of a bare "+0".
+  const [xpCapped, setXpCapped] = useState(false);
+  // "Pick a chapter": the server served a question again because every question in
+  // the chapter has been seen. The end screen says so once, kindly.
+  const [chapterAllSeen, setChapterAllSeen] = useState(false);
   const [streak,   setStreak]   = useState(0);
   const [feedback, setFeedback] = useState('');
 
@@ -337,7 +354,7 @@ export default function PracticePage() {
     const subTopicEncoded = subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : '';
     const confidence = confidenceRef.current;
     const confidenceEncoded = confidence === 'low' || confidence === 'high' ? `&confidence=${confidence}` : '';
-    const url = `/api/questions/next?topicId=${topicId}${subTopicEncoded}${confidenceEncoded}${excludeParam ? `&exclude=${excludeParam}` : ''}`;
+    const url = `/api/questions/next?topicId=${topicId}${subTopicEncoded}${chapterEncoded}${confidenceEncoded}${excludeParam ? `&exclude=${excludeParam}` : ''}`;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
     let res: Response;
@@ -358,6 +375,7 @@ export default function PracticePage() {
     }
     if (!res.ok) throw questionFetchFailure(`status ${res.status}`);
     const q = (await res.json()) as PracticeQuestion;
+    if (q.chapterAllSeen === true) setChapterAllSeen(true);
     // Keep the newest ladder the server sent (display only).
     const nextLadder = ladderOf(q);
     if (nextLadder) {
@@ -377,7 +395,7 @@ export default function PracticePage() {
     // Client-side duplicate guard: reject if we've already shown this question
     if (seenQuestionIdsRef.current.has(q.id)) return null;
     return q;
-  }, [topicId, subTopicParam, router]);
+  }, [topicId, subTopicParam, chapterEncoded, router]);
 
   // Ask the confidence question at most once per topic per day, and never on
   // the topic ladder (it would change nothing there).
@@ -537,7 +555,10 @@ export default function PracticePage() {
         if (worthSendingAgain(r.status)) queueAttempt(forQueue);
         return null;
       })
-      .then((data) => { if (onXpAwarded && data?.xpAwarded) onXpAwarded(data.xpAwarded); })
+      .then((data) => {
+        if (data?.xpCapped === true) setXpCapped(true);
+        if (onXpAwarded && data?.xpAwarded) onXpAwarded(data.xpAwarded);
+      })
       .catch((err) => { logError('[practice] save attempt', err); queueAttempt(forQueue); });
   }
 
@@ -853,7 +874,7 @@ export default function PracticePage() {
     // questions; anything else that is not OK means it could not be loaded.
     let topicIsEmpty = false;
     const fetchFirst = (): Promise<PracticeQuestion> =>
-      fetch(`/api/questions/next?topicId=${topicId}${subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : ''}`)
+      fetch(`/api/questions/next?topicId=${topicId}${subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : ''}${chapterEncoded}`)
         .then((r) => {
           if (r.status === 404) topicIsEmpty = true;
           // Signed out: the child signs in again and comes back.
@@ -880,6 +901,7 @@ export default function PracticePage() {
         } catch { /* ordinary practice below */ }
       }
       const q = await fetchFirst();
+      if (q.chapterAllSeen === true) setChapterAllSeen(true);
       const firstLadder = ladderOf(q);
       if (firstLadder) setLadder(firstLadder);
       return { q, linked: false };
@@ -1401,6 +1423,8 @@ export default function PracticePage() {
   function resetLesson() {
     setQIndex(0);
     setXp(0);
+    setXpCapped(false);
+    setChapterAllSeen(false);
     setStreak(0);
     setSelected(null);
     setLastCorrect(false);
@@ -1543,16 +1567,19 @@ export default function PracticePage() {
       <SessionEndScreen
         results={results}
         totalXp={xp}
+        xpCapped={xpCapped}
         topicName={focusNode ? focusNode.name : (topicName !== topicId ? topicName : undefined)}
         whatsNextSuggestions={whatsNextSuggestions}
         onPractiseAgain={resetLesson}
         topicId={focusNode ? focusNode.id : topicId}
+        chapterName={chapter ? chapter.name : undefined}
+        chapterAllSeen={chapter !== null && chapterAllSeen}
+        anotherChapterHref={chapter && focusNode ? `/topic/${encodeURIComponent(focusNode.id)}#pick-a-chapter` : undefined}
         shareData={studentId ? {
           studentId,
           studentName,
           topicName: focusNode ? focusNode.name : topicName,
           topicEmoji: focusNode ? focusNode.emoji : (TOPIC_EMOJI[topicId] ?? '📚'),
-          parentEmail: typeof window !== 'undefined' ? (localStorage.getItem('mathspark_parent_email') ?? '') : '',
         } : undefined}
       />
     );
@@ -1737,6 +1764,7 @@ export default function PracticePage() {
       topic={stickerTopic}
       title={barTitle}
       subtitle={subTitle}
+      chapterName={chapter ? chapter.name : undefined}
       progress={progressStrip}
       right={<><XpChip xp={xp} />{voiceButton}</>}
     />
@@ -1883,7 +1911,7 @@ export default function PracticePage() {
                           firstPick={selected}
                           praise={feedback}
                           streak={streak}
-                          xpEarned={isReviewing ? XP_REVIEW : XP_CORRECT}
+                          xpEarned={xpCapped ? 0 : isReviewing ? XP_REVIEW : XP_CORRECT}
                           onPictureSteps={hasPictureSteps ? () => setShowSteps(true) : undefined}
                           onWatchSolution={() => setShowWalkthrough(true)}
                           onTrySimilar={() => requestBonus(currentQuestion, lastCorrect)}

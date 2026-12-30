@@ -103,7 +103,7 @@ function TopicRow({
   // topic name on a phone it would squeeze the name onto three lines.
   const sub = standing ? (
     <span className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
-      <MasteryDots pct={standing.pct} attempted={standing.attempted > 0} topic={node.id} />
+      <MasteryDots pct={standing.pct} attempted={standing.attempted} topic={node.id} />
       {next ? (
         <span className="text-action font-extrabold">{next === 'going' ? 'Keep going' : 'Start here'}</span>
       ) : null}

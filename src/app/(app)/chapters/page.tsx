@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { isGradeAccessible } from '@/lib/gradeAccess';
 import { MONETIZATION_ENABLED, UNLIMITED_TIER } from '@/lib/monetization';
@@ -11,6 +11,7 @@ import { WidePage } from '@/components/ui/PageColumn';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
+import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import TopicList from '@/components/topics/TopicList';
 import { useTopicProgress } from '@/components/topics/useTopicProgress';
 import ChaptersSkeleton from './ChaptersSkeleton';
@@ -119,36 +120,51 @@ export default function ChaptersPage() {
 
       {/* A grade the child's plan does not open. */}
       {lockedGrade !== null && (
-        <div className="fixed inset-0 z-[100] flex items-end tab:items-center justify-center bg-ink/50 p-4">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="chapters-locked-title"
-            className="ui-card ui-card-pop p-6 w-full max-w-sm space-y-4 animate-slide-up"
-          >
-            <div className="text-center">
-              <span
-                className="mx-auto w-[72px] h-[72px] rounded-full bg-soft border-2 border-ink grid place-items-center text-ink [--icon-fill:var(--color-sparky)]"
-                aria-hidden="true"
-              >
-                <Icon name="lock" size={40} />
-              </span>
-              <h2 id="chapters-locked-title" className="font-display text-heading text-ink mt-2">
-                Grade {lockedGrade} is locked
-              </h2>
-              <p className="text-label text-ink-muted mt-1">
-                Ask a grown-up to change your plan to open Grade {lockedGrade}.
-              </p>
-            </div>
-            <Button full onClick={() => { setLockedGrade(null); router.push('/pricing'); }}>
-              See the plans
-            </Button>
-            <Button full variant="secondary" onClick={() => setLockedGrade(null)}>
-              Not now
-            </Button>
-          </div>
-        </div>
+        <LockedGradeDialog
+          grade={lockedGrade}
+          onSeePlans={() => { setLockedGrade(null); router.push('/pricing'); }}
+          onClose={() => setLockedGrade(null)}
+        />
       )}
     </WidePage>
+  );
+}
+
+/** A grade the child's plan does not open. Escape is "Not now"; focus goes back to the grade picker. */
+function LockedGradeDialog({ grade, onSeePlans, onClose }: { grade: number; onSeePlans: () => void; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useDialogFocus(ref, onClose);
+  return (
+    <div className="fixed inset-0 z-[100] flex items-end tab:items-center justify-center bg-ink/50 p-4">
+      <div
+        ref={ref}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="chapters-locked-title"
+        className="ui-card ui-card-pop p-6 w-full max-w-sm space-y-4 focus:outline-none animate-slide-up tab:animate-card-pop"
+      >
+        <div className="text-center">
+          <span
+            className="mx-auto w-[72px] h-[72px] rounded-full bg-soft border-2 border-ink grid place-items-center text-ink [--icon-fill:var(--color-sparky)]"
+            aria-hidden="true"
+          >
+            <Icon name="lock" size={40} />
+          </span>
+          <h2 id="chapters-locked-title" className="font-display text-heading text-ink mt-2">
+            Grade {grade} is locked
+          </h2>
+          <p className="text-label text-ink-muted mt-1">
+            Ask a grown-up to change your plan to open Grade {grade}.
+          </p>
+        </div>
+        <Button full onClick={onSeePlans}>
+          See the plans
+        </Button>
+        <Button full variant="secondary" onClick={onClose}>
+          Not now
+        </Button>
+      </div>
+    </div>
   );
 }

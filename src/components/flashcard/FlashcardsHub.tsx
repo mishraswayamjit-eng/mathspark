@@ -44,7 +44,7 @@ function MasteryRing({ mastered, total, size = 48 }: { mastered: number; total: 
         strokeDashoffset={offset}
         strokeLinecap="round"
         transform={`rotate(-90 ${size / 2} ${size / 2})`}
-        className={`transition-[stroke-dashoffset] duration-700 ${ringClass}`}
+        className={`transition-[stroke-dashoffset] duration-500 ${ringClass}`}
       />
       <text
         x={size / 2} y={size / 2}

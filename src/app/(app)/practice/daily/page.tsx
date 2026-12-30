@@ -32,6 +32,7 @@ import { usageDayKey } from '@/lib/sharedUtils';
 import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
 import DailySkeleton from './DailySkeleton';
 import { PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
+import { DAILY_XP_ALL_EARNED_LINE } from '@/lib/xpCapNote';
 
 // ── Adapt JSON question → QuestionCard's Question type ───────────────────────
 
@@ -83,7 +84,7 @@ function scoreMessage(score: number, total: number): { text: string; mood: 'happ
 function xpLine(outcome: ChallengeOutcome): string {
   if (outcome.xpAwarded > 0) return `+${outcome.xpAwarded} XP`;
   if (outcome.alreadyCompleted) return 'You had already finished today\'s challenge, so the XP was earned earlier.';
-  if (outcome.score > 0) return 'You have earned all of today\'s XP already. Brilliant work!';
+  if (outcome.score > 0) return DAILY_XP_ALL_EARNED_LINE;
   return '';
 }
 
@@ -512,7 +513,7 @@ export default function DailyChallengePage() {
                     <div className="animate-sparky-dance flex-shrink-0">
                       <Sparky mood="celebrating" size={52} />
                     </div>
-                    <p className="flex-1 font-display text-title tab:text-heading text-success">{PRAISE[currentIdx % PRAISE.length]}</p>
+                    <p role="status" className="flex-1 font-display text-title tab:text-heading text-success">{PRAISE[currentIdx % PRAISE.length]}</p>
                   </div>
                 ) : (
                   <>
@@ -520,7 +521,7 @@ export default function DailyChallengePage() {
                       <div className="flex-shrink-0">
                         <Sparky mood="encouraging" size={52} />
                       </div>
-                      <p className="flex-1 font-display text-title tab:text-heading text-retry">
+                      <p role="status" className="flex-1 font-display text-title tab:text-heading text-retry">
                         Not quite! Let&apos;s think about this together.
                       </p>
                     </div>
@@ -547,7 +548,7 @@ export default function DailyChallengePage() {
           />
         }
         footer={answered ? (
-          <ActionBar aria-label="Question actions" className="pr-16 tab:pr-0">
+          <ActionBar aria-label="Question actions">
             <Button
               variant={isCorrect ? 'good' : 'primary'}
               iconEnd="arrow-right"

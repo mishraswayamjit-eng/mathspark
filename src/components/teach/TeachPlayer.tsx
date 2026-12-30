@@ -331,7 +331,7 @@ export default function TeachPlayer({
     onScene && plan && living && LivingView ? (
       <div className="flex-1 flex flex-col gap-2">
         {living.story.length > 0 && (
-          <div className="rounded-control border-2 border-line bg-white px-4 py-2">
+          <div className="rounded-control border-2 border-line bg-card px-4 py-2">
             <p className="text-caption font-extrabold text-ink-muted">The story</p>
             {living.story.map((line, i) => (
               <p key={i} className="text-label font-bold text-ink leading-snug [overflow-wrap:anywhere]">{line}</p>
@@ -380,7 +380,7 @@ export default function TeachPlayer({
               ? 'bg-ink border-ink'
               : i === view.index
                 ? stage ? 'h-3 bg-hl border-ink' : 'bg-action border-ink'
-                : 'bg-white border-line'
+                : 'bg-card border-line'
           }`}
         />
       ))}
@@ -544,7 +544,7 @@ export default function TeachPlayer({
     ) : null;
 
   return (
-    <section className={`[&_[data-stage=footer]]:order-last tab:[&_[data-stage=footer]]:order-none ${className ?? ''}`} aria-label="Explain it to me">
+    <section className={className} aria-label="Explain it to me">
       <Stage
         sideWidth="narrow"
         stage={stageCard(

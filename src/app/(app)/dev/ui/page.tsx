@@ -8,6 +8,8 @@ import Button from '@/components/ui/Button';
 import IconButton from '@/components/ui/IconButton';
 import EmptyState from '@/components/ui/EmptyState';
 import LoadingState from '@/components/ui/LoadingState';
+import ErrorScreen from '@/components/ui/ErrorScreen';
+import StopMark from '@/components/ui/StopMark';
 import SectionTitle from '@/components/ui/SectionTitle';
 import Icon, { ICON_NAMES, type IconName } from '@/components/ui/Icon';
 import { ICON_TONE_NAMES } from '@/components/ui/iconTones';
@@ -96,7 +98,7 @@ const ICON_GROUPS: Array<{ name: string; icons: IconName[] }> = [
     name: 'Controls',
     icons: [
       'play', 'pause', 'back', 'next', 'arrow-right', 'prev-step', 'next-step', 'replay', 'speed-dial', 'sound-on',
-      'sound-off', 'close', 'check', 'chevron-right', 'chevron-left', 'chevron-down', 'hint', 'pencil-pad', 'eraser',
+      'sound-off', 'close', 'check', 'chevron-right', 'chevron-left', 'chevron-down', 'chevron-up', 'expand', 'edit', 'hint', 'pencil-pad', 'eraser',
       'flag', 'share', 'camera', 'mic', 'send', 'settings', 'search',
     ],
   },
@@ -322,6 +324,16 @@ export default function UiGalleryPage() {
                     <Button variant="secondary" icon={<Icon name="play" tone="action" />}>Explain it to me</Button>
                     <Button variant="secondary" href="/dev" icon="back">A link</Button>
                   </div>
+                  <Label>Icon only on a phone (the label is still spoken), no icon under 440px</Label>
+                  <div className="flex flex-wrap gap-3">
+                    <Button variant="secondary" icon="chat" hideLabelUnder="tab">Ask Sparky</Button>
+                    <Button variant="good" icon="check" hideIconUnder={440}>Nailed it!</Button>
+                  </div>
+                  <Label>On the ink header bar (onInk), enabled and disabled</Label>
+                  <div className="rounded-control bg-ink p-2 flex flex-wrap gap-2">
+                    <Button variant="onInk">New chat</Button>
+                    <Button variant="onInk" disabled>New chat</Button>
+                  </div>
                 </div>
               </Card>
             }
@@ -334,13 +346,16 @@ export default function UiGalleryPage() {
               <IconButton label="Working pad" icon="pencil-pad" pressed />
               <IconButton label="Replay" icon="replay" raised />
               <IconButton label="Hint" icon="hint" disabled />
+              <IconButton label="Change my name" icon="edit" />
+              <IconButton label="Make it taller" icon="chevron-up" />
+              <IconButton label="Open full screen" icon="expand" />
               <IconButton label="Close (legacy text child)">✕</IconButton>
               <span className="rounded-control bg-ink p-2 inline-flex gap-2">
                 <IconButton label="Back" icon="back" onDark />
                 <IconButton label="Sound off" icon="sound-off" onDark />
               </span>
             </div>
-            <Label>Plain, plain, pressed (a toggle), raised, disabled, legacy child, on the ink bar.</Label>
+            <Label>Plain, plain, pressed (a toggle), raised, disabled (flat, not faded), edit, chevron-up, expand, legacy child, on the ink bar.</Label>
           </Card>
         </Section>
 
@@ -380,7 +395,7 @@ export default function UiGalleryPage() {
         </Section>
 
         {/* ── Rows and pills ──────────────────────────────────────────── */}
-        <Section id="rows" title="Rows and pills" note="Rows are at least 64px tall. A topic row starts with its sticker; others take a drawn icon. Emoji still work until Phase 3 ends.">
+        <Section id="rows" title="Rows and pills" note="Rows are at least 64px tall. A topic row starts with its sticker; others take a drawn icon or a numbered stop. Emoji still work (legacy).">
           <Panes
             tab="minmax(0,1fr)"
             main={
@@ -389,6 +404,9 @@ export default function UiGalleryPage() {
                 <ListRow href="/dev" topic="gr5_fractions" title="Fractions" sub="Next: adding unlike fractions" progress={40} />
                 <ListRow href="/dev" topic="gr5_angles" title="Angles" sub="12 of 12 done" progress={100} status={{ label: 'Mastered', tone: 'success' }} />
                 <ListRow href="/dev" topic="gr5_variation" title="Ratio" sub={<MasteryDots pct={0} attempted={false} topic="gr5_variation" />} />
+                <ListRow href="/dev" family="parts" stop={{ number: 1, state: 'done' }} title="Level 1: halves" sub="Numbered stop, done" />
+                <ListRow href="/dev" stop={{ number: 2, state: 'next' }} title="Level 2: quarters" sub="Numbered stop, next" pop />
+                <ListRow href="/dev" stop={{ number: 3, state: 'later' }} title="Level 3: eighths" sub="Numbered stop, later" />
               </div>
             }
             side={
@@ -453,6 +471,19 @@ export default function UiGalleryPage() {
             </Note>
             <Note tape>Little and often wins. Ten minutes today keeps your streak glowing.</Note>
             <Note hand className="self-start">about 20 minutes</Note>
+            <Note sparky="kind" sparkySize={48} actions={<Button variant="secondary" href="/dev">Try one</Button>}>
+              A note with an action under its words (actions).
+            </Note>
+            <Card>
+              <SectionTitle size="title" icon="book">Step by step</SectionTitle>
+              <p className="text-label text-ink-muted mt-1">SectionTitle with an icon before the words.</p>
+              <div className="flex items-center gap-5 mt-4">
+                <StopMark number={1} state="done" family="algebra" />
+                <StopMark number={2} state="next" />
+                <StopMark number={3} state="later" />
+              </div>
+              <Label>StopMark: done (family colour), next, later.</Label>
+            </Card>
             <Card>
               <p className="font-display text-title text-ink mb-3">Stamp</p>
               <div className="flex flex-wrap items-center gap-3">
@@ -460,6 +491,7 @@ export default function UiGalleryPage() {
                 <Stamp tone="success" icon="check">Done</Stamp>
                 <Stamp tone="star" icon="star">+20 XP</Stamp>
                 <Stamp tone="action">Next</Stamp>
+                <Stamp tone="strong">Strong</Stamp>
                 {TOPIC_FAMILIES.map((f) => (
                   <Stamp key={f} family={f}>Mastered</Stamp>
                 ))}
@@ -502,7 +534,7 @@ export default function UiGalleryPage() {
         </Section>
 
         {/* ── Empty and loading ───────────────────────────────────────── */}
-        <Section id="states" title="Empty and loading" note="Never a bare grey sentence; never the word Loading as a title.">
+        <Section id="states" title="Empty and loading" note="Never a bare grey sentence; never the word Loading as a title. ErrorScreen (here inline) is every error and not-found screen. LoadingState shapes: row, card, wide, panes.">
           <Panes
             main={
               <div className="space-y-4">
@@ -512,15 +544,18 @@ export default function UiGalleryPage() {
                   action={{ label: 'Start practising', href: '/dev' }}
                 />
                 <EmptyState title="Nothing saved yet" line="Tap the star on a card to keep it here." icon="star" />
+                <ErrorScreen layout="inline" title="The home page hit a bump" line="Sparky tripped over a number. Let's try again!" action={{ label: 'Try again', href: '/dev/ui' }} />
               </div>
             }
             side={
               <div className="space-y-3">
                 <LoadingState rows={2} />
                 <LoadingState rows={1} shape="card" />
+                <LoadingState rows={1} shape="wide" />
               </div>
             }
           />
+          <LoadingState rows={2} shape="panes" label="Two panes" />
         </Section>
 
         {/* ── In context ──────────────────────────────────────────────── */}

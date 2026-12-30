@@ -13,7 +13,8 @@ test.describe('Home — header and stats', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: /good (morning|afternoon|evening), aarav/i }),
     ).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByText(/^Grade 4/).first()).toBeVisible();
+    // The line above the greeting (the rail's profile link also says "Grade 4", hidden on a phone)
+    await expect(page.getByRole('main').getByText(/^Grade 4 · /)).toBeVisible();
   });
 
   test('header avatar links to the profile', async ({ authenticatedPage: page }) => {
@@ -88,9 +89,14 @@ test.describe('Home — one path', () => {
     await page.goto('/home', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
+    // Wait for the list itself, then see whether this child has any plan rows
+    // (a brand-new child can have only the Daily challenge, which is never ticked)
+    await expect(page.getByRole('region', { name: 'Then' })).toBeVisible({ timeout: 10_000 });
     const firstRow = page.locator('[data-plan-id]').first();
-    const hasRow = await firstRow.isVisible({ timeout: 10_000 }).catch(() => false);
-    test.skip(!hasRow, 'Nothing in "Then" besides the Daily challenge for this student');
+    test.skip(
+      (await page.locator('[data-plan-id]').count()) === 0,
+      'Nothing in "Then" besides the Daily challenge for this student',
+    );
 
     const id = await firstRow.getAttribute('data-plan-id');
     await page.evaluate((planId) => {

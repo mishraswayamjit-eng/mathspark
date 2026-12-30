@@ -15,6 +15,8 @@ import TopicSticker from '@/components/ui/TopicSticker';
  * whatever the screen puts at the right (XP, the voice button).
  *   Phone: two rows (back, title, right; then the progress).
  *   From `tab`: one row, with the topic's sticker and a second line under the title.
+ * A session kept to one chapter ("Pick a chapter") names it quietly under the title on
+ * every screen size, in place of the second line.
  */
 /**
  * Extra classes for the practice <Stage>. The side column stretches beside the
@@ -32,6 +34,7 @@ export function SessionTopBar({
   topic,
   title,
   subtitle,
+  chapterName,
   progress,
   right,
 }: {
@@ -42,6 +45,8 @@ export function SessionTopBar({
   topic: string;
   title: string;
   subtitle?: string;
+  /** The chapter the session keeps to, when the child picked one. */
+  chapterName?: string;
   progress: ReactNode;
   right?: ReactNode;
 }) {
@@ -53,8 +58,15 @@ export function SessionTopBar({
           <TopicSticker topic={topic} size="sm" />
         </span>
         <div className="min-w-0">
-          <p className="font-display text-title text-ink leading-tight truncate" title={title}>{title}</p>
-          {subtitle ? <p className="hidden tab:block text-caption font-bold text-ink-muted truncate">{subtitle}</p> : null}
+          {/* The screen's one top-level heading (where the child is). */}
+          <h1 className="font-display text-title text-ink leading-tight truncate" title={title}>{title}</h1>
+          {chapterName ? (
+            <p className="text-caption font-bold text-ink-muted truncate" title={chapterName} data-testid="practice-chapter">
+              {chapterName}
+            </p>
+          ) : subtitle ? (
+            <p className="hidden tab:block text-caption font-bold text-ink-muted truncate">{subtitle}</p>
+          ) : null}
         </div>
       </div>
       <div className="col-span-3 row-start-2 min-w-0 tab:col-span-1 tab:row-start-1 tab:col-start-3">

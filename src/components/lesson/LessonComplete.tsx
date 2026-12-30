@@ -86,7 +86,7 @@ export default function LessonComplete({
               </div>
               <div className="w-full h-4 ui-meter">
                 <div
-                  className={`h-full rounded-full transition-[width] duration-1000 ease-out ${passed ? 'bg-success' : 'bg-action'}`}
+                  className={`h-full rounded-full transition-[width] duration-500 ease-out ${passed ? 'bg-success' : 'bg-action'}`}
                   style={{ width: `${animatedPct}%` }}
                 />
               </div>

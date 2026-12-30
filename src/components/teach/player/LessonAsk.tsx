@@ -31,8 +31,8 @@ export default function LessonAsk({ ask, answered, picked, onChoose, onReady, on
     if (answered) return null;
     return (
       <div className="space-y-2">
-        <Button full onClick={onReady} className="min-h-[56px]">
-          <span aria-hidden="true">💡</span> I&apos;ve got an idea
+        <Button full icon="lightbulb" onClick={onReady} className="min-h-[56px]">
+          I&apos;ve got an idea
         </Button>
         <button
           type="button"

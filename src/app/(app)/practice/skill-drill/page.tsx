@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Sparky from '@/components/Sparky';
 import { logError } from '@/lib/logger';
 import {
   availableDrillLevels,
@@ -12,9 +11,15 @@ import {
 import SkillDrillTopicsSkeleton from './SkillDrillTopicsSkeleton';
 import { useStudent } from '@/components/shell/StudentProvider';
 import PageHeader from '@/components/ui/PageHeader';
-import Card from '@/components/ui/Card';
 import ListRow from '@/components/ui/ListRow';
 import EmptyState from '@/components/ui/EmptyState';
+import Note from '@/components/ui/Note';
+import Icon from '@/components/ui/Icon';
+import SectionTitle from '@/components/ui/SectionTitle';
+import { WidePage } from '@/components/ui/PageColumn';
+import { FAMILY_TITLE } from '@/data/topicColors';
+import type { TopicFamily } from '@/data/topicColors';
+import { drillTopicLook, LevelIcon } from './drillLook';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -90,14 +95,14 @@ const LEVELS = ['L1', 'L2', 'L3', 'L4', 'L5'];
 
 type LevelStatus = ReturnType<typeof getLevelStatus>;
 
-const DOT = 'w-6 h-6 rounded-full flex items-center justify-center text-caption border-2 shrink-0';
+const DOT = 'w-7 h-7 rounded-[8px] flex items-center justify-center text-caption font-extrabold border-2 shrink-0 tabular-nums [--icon-fill:transparent]';
 
 const DOT_TONE: Record<LevelStatus, string> = {
   mastered: 'bg-star border-ink text-ink',
   passed: 'bg-success-soft border-success text-success',
   started: 'bg-hint border-hint-ink text-hint-ink',
-  available: 'bg-card border-line text-ink-muted',
-  locked: 'bg-soft border-line text-ink-muted',
+  available: 'bg-card border-line text-ink',
+  locked: 'bg-soft border-line border-dashed text-ink-muted',
 };
 
 const STATUS_WORD: Record<LevelStatus, string> = {
@@ -107,6 +112,29 @@ const STATUS_WORD: Record<LevelStatus, string> = {
   available: 'ready to start',
   locked: 'locked',
 };
+
+/** What sits inside a level's square: a star, a tick, a lock, or the level's number. */
+function DotMark({ status, levelId }: { status: LevelStatus; levelId: string }) {
+  if (status === 'mastered') return <Icon name="star" size={16} />;
+  if (status === 'passed') return <Icon name="check" size={16} />;
+  if (status === 'locked') return <Icon name="lock" size={14} />;
+  return <>{levelId.slice(1)}</>;
+}
+
+/** Topics grouped by family, families in the order their first topic appears. */
+function groupByFamily(list: TopicInfo[]): { family: TopicFamily; topics: TopicInfo[] }[] {
+  const groups: { family: TopicFamily; topics: TopicInfo[] }[] = [];
+  for (let i = 0; i < list.length; i++) {
+    const family = drillTopicLook(list[i].topicId).family;
+    let group = groups.find((g) => g.family === family);
+    if (!group) {
+      group = { family, topics: [] };
+      groups.push(group);
+    }
+    group.topics.push(list[i]);
+  }
+  return groups;
+}
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
@@ -140,9 +168,9 @@ export default function SkillDrillTopicsPage() {
 
   if (!topics || !meta) {
     return (
-      <div className="min-h-screen bg-paper pb-24">
+      <WidePage className="min-h-screen pb-24 tab:pb-12">
         <PageHeader title="Skill drills" backHref="/practice" backLabel="Back to Practise" />
-        <div className="max-w-lg mx-auto px-4 pt-5">
+        <div className="px-4 pt-5 tab:px-0 tab:pt-2 max-w-[560px]">
           <EmptyState
             mood="thinking"
             title="Skill drills aren't ready yet"
@@ -150,15 +178,83 @@ export default function SkillDrillTopicsPage() {
             action={{ label: 'Go home', href: '/home' }}
           />
         </div>
-      </div>
+      </WidePage>
     );
   }
 
   const topicList = Object.values(topics);
   const levelLabels = meta.levelLabels;
+  const groups = groupByFamily(topicList);
+
+  function topicRow(topic: TopicInfo) {
+    const tp = getTopicProgress(progress, topic.topicId);
+    // The levels this child is shown. The lowest of them is always open.
+    const available = availableDrillLevels(topic.levels);
+    const highestLevel = highestOpenDrillLevel(available, tp);
+    const look = drillTopicLook(topic.topicId);
+
+    // Count mastered and started levels
+    const masteredCount = LEVELS.filter((l) => getLevelStatus(tp, l, available) === 'mastered').length;
+    const passedCount = LEVELS.filter((l) => {
+      const st = getLevelStatus(tp, l, available);
+      return st === 'passed' || st === 'mastered';
+    }).length;
+
+    return (
+      <ListRow
+        href={`/practice/skill-drill/${topic.topicId}/${highestLevel}`}
+        family={look.family}
+        icon={look.icon}
+        title={topic.displayName}
+        sub={
+          <>
+            <span className="block truncate">{topic.description}</span>
+            {/* One square per level */}
+            <span className="flex items-center gap-1.5 mt-2">
+              {LEVELS.map((lvl) => {
+                const levelInfo = topic.levels[lvl];
+                const ll = levelLabels[lvl];
+                if (!levelInfo || levelInfo.sessionsAvailable === 0) {
+                  return (
+                    <span key={lvl} className={`${DOT} bg-soft border-line text-ink-muted`}>
+                      <span aria-hidden="true">-</span>
+                      <span className="sr-only">{`${ll?.label ?? lvl}: not for your grade`}</span>
+                    </span>
+                  );
+                }
+
+                const status = getLevelStatus(tp, lvl, available);
+                return (
+                  <span key={lvl} className={`${DOT} ${DOT_TONE[status]}`}>
+                    <span aria-hidden="true" className="grid place-items-center"><DotMark status={status} levelId={lvl} /></span>
+                    <span className="sr-only">{`${ll?.label ?? lvl}: ${STATUS_WORD[status]}`}</span>
+                  </span>
+                );
+              })}
+
+              {/* Progress summary */}
+              <span className="ml-auto inline-flex items-center gap-2 text-caption font-extrabold text-ink-muted shrink-0 [--icon-fill:transparent]">
+                {masteredCount > 0 && (
+                  <span className="inline-flex items-center gap-0.5 text-hint-ink">
+                    {masteredCount}<Icon name="star" size={14} /><span className="sr-only"> mastered</span>
+                  </span>
+                )}
+                {passedCount > masteredCount && (
+                  <span className="inline-flex items-center gap-0.5 text-success">
+                    {passedCount - masteredCount}<Icon name="check" size={14} /><span className="sr-only"> passed</span>
+                  </span>
+                )}
+                {passedCount === 0 && masteredCount === 0 && 'Start'}
+              </span>
+            </span>
+          </>
+        }
+      />
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-paper pb-24">
+    <WidePage className="min-h-screen pb-24 tab:pb-12">
       <PageHeader
         title="Skill drills"
         subtitle={`${topicList.length} topics · master step by step`}
@@ -166,95 +262,51 @@ export default function SkillDrillTopicsPage() {
         backLabel="Back to Practise"
       />
 
-      <div className="max-w-lg mx-auto px-4 pt-5 space-y-5">
-        {/* Intro */}
-        <Card className="flex items-start gap-3">
-          <Sparky mood="happy" size={40} />
-          <div>
-            <p className="text-label font-extrabold text-ink">Master any topic, step by step!</p>
-            <p className="text-caption text-ink-muted mt-0.5">
+      <div className="px-4 pt-5 tab:px-0 tab:pt-2">
+        <div className="max-w-[1240px] grid gap-7 lap:grid-cols-[minmax(0,1fr)_340px] lap:items-start lap:gap-8">
+          {/* How the drills work, and the five levels (beside the topics on a laptop) */}
+          <aside className="grid gap-4 content-start tab:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] tab:items-start lap:grid-cols-1 lap:col-start-2 lap:row-start-1">
+            <Note sparky="hello" sparkySize={56} title="Master any topic, step by step!">
               Each topic has 5 levels. Score 8/10 to unlock the next level. Score 9/10 for mastery!
-            </p>
-          </div>
-        </Card>
-
-        {/* Level legend */}
-        <ul className="flex flex-wrap gap-1.5" aria-label="The five levels">
-          {LEVELS.map((lvl) => {
-            const ll = levelLabels[lvl];
-            return (
-              <li key={lvl} className="ui-chip">
-                <span aria-hidden="true">{ll?.emoji}</span>
-                {ll?.label}
-              </li>
-            );
-          })}
-        </ul>
-
-        {/* Topic rows */}
-        <ul className="space-y-3">
-          {topicList.map((topic) => {
-            const tp = getTopicProgress(progress, topic.topicId);
-            // The levels this child is shown. The lowest of them is always open.
-            const available = availableDrillLevels(topic.levels);
-            const highestLevel = highestOpenDrillLevel(available, tp);
-
-            // Count mastered and started levels
-            const masteredCount = LEVELS.filter((l) => getLevelStatus(tp, l, available) === 'mastered').length;
-            const passedCount = LEVELS.filter((l) => {
-              const st = getLevelStatus(tp, l, available);
-              return st === 'passed' || st === 'mastered';
-            }).length;
-
-            return (
-              <li key={topic.topicId}>
-                <ListRow
-                  href={`/practice/skill-drill/${topic.topicId}/${highestLevel}`}
-                  emoji={topic.icon}
-                  title={topic.displayName}
-                  sub={
-                    <>
-                      <span className="block truncate">{topic.description}</span>
-                      {/* Level dots */}
-                      <span className="flex items-center gap-1.5 mt-2">
-                        {LEVELS.map((lvl) => {
-                          const levelInfo = topic.levels[lvl];
-                          const ll = levelLabels[lvl];
-                          if (!levelInfo || levelInfo.sessionsAvailable === 0) {
-                            return (
-                              <span key={lvl} className={`${DOT} bg-soft border-line text-ink-muted`}>
-                                <span aria-hidden="true">-</span>
-                                <span className="sr-only">{`${ll?.label ?? lvl}: not for your grade`}</span>
-                              </span>
-                            );
-                          }
-
-                          const status = getLevelStatus(tp, lvl, available);
-                          return (
-                            <span key={lvl} className={`${DOT} ${DOT_TONE[status]}`}>
-                              <span aria-hidden="true">
-                                {status === 'mastered' ? '★' : status === 'passed' ? '✓' : ll?.emoji?.slice(0, 2) ?? lvl.slice(1)}
-                              </span>
-                              <span className="sr-only">{`${ll?.label ?? lvl}: ${STATUS_WORD[status]}`}</span>
-                            </span>
-                          );
-                        })}
-
-                        {/* Progress summary */}
-                        <span className="ml-auto text-caption text-ink-muted shrink-0">
-                          {masteredCount > 0 && <span className="text-hint-ink">{masteredCount}★</span>}
-                          {passedCount > masteredCount && <span className="text-success ml-1">{passedCount - masteredCount}✓</span>}
-                          {passedCount === 0 && masteredCount === 0 && 'Start'}
-                        </span>
+            </Note>
+            <section aria-labelledby="drill-levels-title" className="bg-card border-2 border-line rounded-card p-4 grid gap-3">
+              <h2 id="drill-levels-title" className="font-display text-title text-ink">The five levels</h2>
+              <ul className="grid gap-2" aria-label="The five levels">
+                {LEVELS.map((lvl, i) => {
+                  const ll = levelLabels[lvl];
+                  return (
+                    <li key={lvl} className="flex items-center gap-2.5 text-label font-bold text-ink">
+                      <span className="w-8 h-8 rounded-note border-2 border-line bg-soft grid place-items-center shrink-0 text-ink">
+                        <LevelIcon levelId={lvl} />
                       </span>
-                    </>
-                  }
-                />
-              </li>
-            );
-          })}
-        </ul>
+                      <span className="font-extrabold">{ll?.label ?? lvl}</span>
+                      <span className="text-ink-muted">Level {i + 1}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          </aside>
+
+          {/* Topic rows, by family */}
+          <div className="grid gap-7 lap:col-start-1 lap:row-start-1">
+            {groups.map((g) => (
+              <section key={g.family} aria-labelledby={`drill-family-${g.family}`} className="min-w-0">
+                <SectionTitle>
+                  <span id={`drill-family-${g.family}`}>{FAMILY_TITLE[g.family]}</span>
+                </SectionTitle>
+                <ul className="grid grid-cols-1 gap-3 mt-3 tab:grid-cols-2 tab:gap-4">
+                  {g.topics.map((topic) => (
+                    <li key={topic.topicId} className="min-w-0 flex [&>*]:flex-1">
+                      {topicRow(topic)}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
+    </WidePage>
   );
 }

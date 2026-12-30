@@ -23,6 +23,34 @@ describe('rightPct', () => {
   });
 });
 
+describe('a topic is never "Mastered" from a handful of answers', () => {
+  it('1 of 1 and 4 of 4 right show as Strong; 5 of 5 shows as Mastered', () => {
+    expect(masteryBand(100, 1).id).toBe('strong');
+    expect(masteryBand(100, 4).id).toBe('strong');
+    expect(masteryBand(100, 5).id).toBe('mastered');
+    expect(masteryBand(90, 10).id).toBe('mastered');
+  });
+
+  it('only the Mastered band waits for 5 answers; the others are unchanged', () => {
+    expect(masteryBand(80, 1).id).toBe('strong');
+    expect(masteryBand(60, 1).id).toBe('getting_there');
+    expect(masteryBand(0, 1).id).toBe('keep_practising');
+    expect(masteryBand(0, 0).id).toBe('not_started');
+  });
+
+  it('a whole score with no count (a finished test) keeps its band', () => {
+    expect(masteryBand(100).id).toBe('mastered');
+    expect(masteryBand(100, true).id).toBe('mastered');
+  });
+
+  it('the Progress page counts "mastered" topics by the same rule', () => {
+    // Three topics answered once each (as after one mock test), all right: none mastered.
+    const groups = groupTopicsByBand([topic('bodmas', 1, 1), topic('eq', 1, 1), topic('pct', 1, 1), topic('f', 5, 5)]);
+    expect(countInBand(groups, 'mastered')).toBe(1);
+    expect(countInBand(groups, 'strong')).toBe(3);
+  });
+});
+
 describe('groupTopicsByBand', () => {
   const topics = [
     topic('a', 0, 0),
@@ -52,7 +80,9 @@ describe('groupTopicsByBand', () => {
   it('uses the band masteryBand gives, so the words always agree', () => {
     groups.forEach((g) => {
       g.topics.forEach((t) => {
-        expect(masteryBand(t.pct, t.attempted > 0).id).toBe(g.band.id);
+        // The count, not just "tried or not": since Dec 2026 a topic needs at least 5
+        // answers before it can be "Mastered" (src/lib/masteryRule.ts).
+        expect(masteryBand(t.pct, t.attempted).id).toBe(g.band.id);
         expect(MASTERY_BANDS.map((b) => b.label)).toContain(g.band.label);
       });
     });

@@ -51,7 +51,7 @@ function SpeedComplete({
   answered: number;
   correctCount: number;
   maxStreak: number;
-  sessionXP: { total: number; streakMultiplier: number; streakBonus: number } | null;
+  sessionXP: { total: number; streakMultiplier: number; streakBonus: number; capped?: boolean } | null;
   onPlayAgain: () => void;
   onDone: () => void;
   suggestions?: WhatsNextSuggestion[];
@@ -68,10 +68,11 @@ function SpeedComplete({
       big={
         <div className="grid gap-2 justify-items-center">
           <BigNumber value={correctCount} label="correct in 60s" />
-          {sessionXP && sessionXP.total > 0 ? (
+          {sessionXP ? (
             <XpEarned
               xp={sessionXP.total}
               note={sessionXP.streakBonus > 0 ? `(${sessionXP.streakMultiplier}x streak)` : undefined}
+              capped={sessionXP.capped}
             />
           ) : null}
         </div>
@@ -137,6 +138,8 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
   // milestone bonus it paid when the session was saved.
   const [cardXP, setCardXP] = useState(0);
   const [milestoneXP, setMilestoneXP] = useState(0);
+  // The day's XP cap held some XP back (the server says so): display only.
+  const [xpCapped, setXpCapped] = useState(false);
   // The question already answered: a second tap during the flash is ignored.
   const answeredIndexRef = useRef(-1);
 
@@ -223,7 +226,10 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
     })
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
       .then((data) => {
-        if (data.ok && data.xp) setMilestoneXP(data.xp.milestoneBonus ?? 0);
+        if (data.ok && data.xp) {
+          setMilestoneXP(data.xp.milestoneBonus ?? 0);
+          if (data.xp.capped === true) setXpCapped(true);
+        }
       })
       .catch((err) => logError('[fetch]', err));
   }, [phase, answered, correctCount, playMastery]);
@@ -255,6 +261,7 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
           .then((r) => (r.ok ? r.json() : null))
           .then((data) => {
             if (data && data.ok && data.xpEarned > 0) setCardXP((x) => x + data.xpEarned);
+            if (data && data.ok && data.xpCapped === true) setXpCapped(true);
           })
           .catch((err) => logError('[fetch]', err));
       }
@@ -337,7 +344,7 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
         answered={answered}
         correctCount={correctCount}
         maxStreak={maxStreak}
-        sessionXP={{ total: cardXP + milestoneXP, streakMultiplier: 1, streakBonus: 0 }}
+        sessionXP={{ total: cardXP + milestoneXP, streakMultiplier: 1, streakBonus: 0, capped: xpCapped }}
         onPlayAgain={() => {
           sessionSavedRef.current = false;
           answeredIndexRef.current = -1;
@@ -351,6 +358,7 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
           setFlashColor(null);
           setCardXP(0);
           setMilestoneXP(0);
+          setXpCapped(false);
           setPhase('loading');
           loadDeck();
         }}

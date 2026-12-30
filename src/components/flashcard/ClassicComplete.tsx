@@ -4,7 +4,8 @@ import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import WhatsNextSheet from '@/components/WhatsNextSheet';
 import type { WhatsNextSuggestion } from '@/lib/whatsNext';
-import { SessionEnd, StatTile, LevelledUpList, type BoxTransition } from './GameParts';
+import { SessionEnd, StatTile, LevelledUpList, XpCapLine, type BoxTransition } from './GameParts';
+import { dailyXpCapLine } from '@/lib/xpCapNote';
 
 // The end of a classic flip session (/flashcards/session, mode=classic).
 // Layout only: the numbers and the two handlers come from the session.
@@ -23,7 +24,7 @@ export default function ClassicComplete({
   cardsCorrect: number;
   duration: number;
   transitions: BoxTransition[];
-  sessionXP: { total: number; base: number; streakMultiplier: number; streakBonus: number; milestoneBonus: number } | null;
+  sessionXP: { total: number; base: number; streakMultiplier: number; streakBonus: number; milestoneBonus: number; capped?: boolean } | null;
   onDone: () => void;
   onRestart: () => void;
   suggestions?: WhatsNextSuggestion[];
@@ -73,7 +74,12 @@ export default function ClassicComplete({
               )}
               {sessionXP.milestoneBonus > 0 && <span>Milestone: +{sessionXP.milestoneBonus}</span>}
             </div>
+            {sessionXP.capped ? (
+              <p className="mt-2 text-label font-bold text-hint-ink">{dailyXpCapLine(true, sessionXP.total)}</p>
+            ) : null}
           </div>
+        ) : sessionXP && sessionXP.capped ? (
+          <XpCapLine line={dailyXpCapLine(true, 0)} />
         ) : null
       }
       stats={

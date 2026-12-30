@@ -12,7 +12,7 @@ import LoadingState from '@/components/ui/LoadingState';
 import Icon, { type IconName, type IconTone } from '@/components/ui/Icon';
 import Stamp from '@/components/ui/Stamp';
 import type { PublicProfile, WeeklyAwardData } from '@/types';
-import { AwardRow, TIER_NAMES, TierBadge } from '../../leaderboard/LeagueParts';
+import { AwardRow, TIER_NAMES, TierBadge, initialOnColour } from '../../leaderboard/LeagueParts';
 
 // Another child's public page, opened from the League (Notebook look), without
 // the data loading (page.tsx does that). It has no app navigation (the shell
@@ -27,7 +27,8 @@ function Frame({ title, onBack, children }: { title: string; onBack: () => void;
   return (
     <WidePage className="mx-auto max-w-[960px] min-h-screen pb-24 tab:px-8 tab:pb-12">
       <PageHeader title={title} onBack={onBack} backLabel="Back" />
-      <main className="px-4 pt-4 tab:pt-1">{children}</main>
+      {/* The shell's <main> already holds the page: one main per page. */}
+      <div className="px-4 pt-4 tab:pt-1">{children}</div>
     </WidePage>
   );
 }
@@ -66,7 +67,7 @@ export default function PublicProfileView({ profile, isMe, targetId, onBack }: P
           /* ── Who this is ── */
           <Card pop pad="lg" className="text-center">
             <div
-              className="w-24 h-24 rounded-full flex items-center justify-center font-display text-display text-white border-2 border-ink shadow-hard-sm mx-auto mb-3 tab:w-28 tab:h-28"
+              className={`w-24 h-24 rounded-full flex items-center justify-center font-display text-display ${initialOnColour(avatarColor)} border-2 border-ink shadow-hard-sm mx-auto mb-3 tab:w-28 tab:h-28`}
               // The child's own stored avatar colour.
               style={{ backgroundColor: avatarColor }}
               aria-hidden="true"

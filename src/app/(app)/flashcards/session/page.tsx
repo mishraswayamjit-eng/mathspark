@@ -131,6 +131,8 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
   // Streak milestone bonus the server paid when the session was saved (card
   // XP is what the server credited card by card: accumulatedXP).
   const [milestoneXP, setMilestoneXP] = useState(0);
+  // The day's XP cap held some XP back (the server says so): display only.
+  const [xpCapped, setXpCapped] = useState(false);
   // The card already answered: a second tap (the last card stays on screen
   // for a moment) is ignored.
   const answeredIndexRef = useRef(-1);
@@ -197,6 +199,7 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
       .then((data) => {
         if (data.ok) {
           setMilestoneXP(data.xp?.milestoneBonus ?? 0);
+          if (data.xp?.capped === true) setXpCapped(true);
           if (data.streak?.achievedMilestone) {
             setStreakMilestone(data.streak.achievedMilestone);
           }
@@ -242,6 +245,7 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
             setTransitions((prev) => [...prev, transition]);
 
             // Track XP
+            if (data.xpCapped === true) setXpCapped(true);
             if (data.xpEarned > 0) {
               setAccumulatedXP((prev) => prev + data.xpEarned);
               setLastXP(data.xpEarned);
@@ -365,6 +369,7 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
             streakMultiplier: 1,
             streakBonus: 0,
             milestoneBonus: milestoneXP,
+            capped: xpCapped,
           }}
           onDone={() => router.push(conceptId ? `/learn/concept-map?open=${conceptId}` : '/flashcards')}
           suggestions={whatsNextSuggestions}
@@ -379,6 +384,7 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
             setAccumulatedXP(0);
             setLastXP(0);
             setMilestoneXP(0);
+            setXpCapped(false);
             setPhase('loading');
 
           const sid = localStorage.getItem('mathspark_student_id');

@@ -2,6 +2,8 @@ import Panes from '@/components/ui/Panes';
 import { buildStops } from '@/lib/learn/stops';
 import TopicStandingCard from '@/components/topics/TopicStandingCard';
 import TopicStops, { type TopicStopLink } from '@/components/topics/TopicStops';
+import ChapterPicker from '@/components/topics/ChapterPicker';
+import type { ChapterChoice } from '@/lib/chapters/offer';
 import { standingFor, type StandingNode, type TopicProgressData } from '@/components/topics/topicStanding';
 
 // The body of a topic page, as a page of the notebook (learn.html):
@@ -13,6 +15,9 @@ import { standingFor, type StandingNode, type TopicProgressData } from '@/compon
 //
 // No hooks: TopicPageBody hands it the child's progress, and the dev story page
 // (/dev/learn-story) hands it sample progress.
+//
+// "Pick a chapter" (Grade 5): in the Practise it stop, after the Practise row. Absent
+// when `chapters` is null (another grade, one chapter, or the counts did not load).
 
 export interface TopicPageViewProps {
   node: StandingNode;
@@ -26,6 +31,10 @@ export interface TopicPageViewProps {
   progress: TopicProgressData | null;
   /** True once the server has answered about the child's progress. */
   settled: boolean;
+  /** The topic's name, for the chapter list's "All of …" row. */
+  topicName?: string;
+  /** The chapters a child may pick, with their question counts; null or absent: no section. */
+  chapters?: ChapterChoice[] | null;
 }
 
 export default function TopicPageView({
@@ -38,6 +47,8 @@ export default function TopicPageView({
   practiceLine,
   progress,
   settled,
+  topicName,
+  chapters,
 }: TopicPageViewProps) {
   const standing = standingFor(node, progress);
   const waiting = !standing && !settled;
@@ -52,7 +63,17 @@ export default function TopicPageView({
 
   return (
     <Panes
-      main={<TopicStops topicId={node.id} stops={stops} />}
+      main={
+        <TopicStops
+          topicId={node.id}
+          stops={stops}
+          chapters={
+            chapters && chapters.length > 0 && topicName ? (
+              <ChapterPicker topicId={node.id} topicName={topicName} practiceHref={practiceHref} chapters={chapters} />
+            ) : undefined
+          }
+        />
+      }
       side={
         <div className="tab:sticky tab:top-6">
           <TopicStandingCard

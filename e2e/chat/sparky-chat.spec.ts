@@ -1,167 +1,160 @@
 import { test, expect } from '../fixtures/auth';
-import { waitForDataLoad } from '../helpers/wait';
+import type { Page } from '@playwright/test';
+
+// The full chat page (/chat). Nothing here depends on what Sparky actually
+// says: without ANTHROPIC_API_KEY the server answers with a fixed line, and a
+// live model's words change. The tests check the conversation's shape: the
+// child's bubble appears, a Sparky note follows, New chat starts again.
+
+/**
+ * Open /chat and wait until the conversation has loaded (the message box is ready).
+ * It does not wait for a Sparky note: a child with saved history sees that history, not the
+ * welcome note, and the history can be a lone message of the child's whose reply never came.
+ */
+async function openChat(page: Page): Promise<void> {
+  await page.goto('/chat', { waitUntil: 'domcontentloaded' });
+  await expect(conversation(page)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Getting ready…')).toBeHidden({ timeout: 30_000 });
+  await expect(messageBox(page)).toBeVisible({ timeout: 30_000 });
+}
+
+function conversation(page: Page) {
+  return page.getByRole('region', { name: 'Conversation with Sparky' });
+}
+
+/** Sparky's lines: each is a sticky note (the design system's `note` class). */
+function sparkyNotes(page: Page) {
+  return conversation(page).locator('.note');
+}
+
+function messageBox(page: Page) {
+  return page.getByLabel('Message to Sparky');
+}
+
+function sendButton(page: Page) {
+  return page.getByRole('button', { name: 'Send', exact: true });
+}
+
+/** A message that cannot already be in the history from an earlier run. */
+function uniqueMessage(prefix: string): string {
+  return `${prefix} ${Date.now().toString(36)}`;
+}
+
+/** Wait until the reply in progress has finished (typing dots gone, chips back). */
+async function waitForReply(page: Page, notesBefore: number): Promise<void> {
+  await expect(async () => {
+    expect(await sparkyNotes(page).count()).toBeGreaterThan(notesBefore);
+  }).toPass({ timeout: 60_000 });
+  await expect(page.getByText('Sparky is typing')).toBeHidden({ timeout: 60_000 });
+  // The chips are put away while a reply arrives and come back when it is done
+  await expect(page.getByRole('group', { name: 'Ideas to ask Sparky' })).toBeVisible({ timeout: 60_000 });
+}
 
 test.describe('Sparky Chat — page load', () => {
-  test('chat page shows Sparky heading', async ({ authenticatedPage: page }) => {
-    await page.goto('/chat', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    await expect(page.getByText('Sparky').first()).toBeVisible({ timeout: 10_000 });
+  test('chat page shows the Sparky heading', async ({ authenticatedPage: page }) => {
+    await openChat(page);
+    await expect(page.getByRole('heading', { name: 'Sparky' })).toBeVisible();
+    await expect(page.getByText('Maths tutor · Online')).toBeVisible();
   });
 
-  test('input field with placeholder visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/chat', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const input = page.locator('input[placeholder*="Ask Sparky"], textarea[placeholder*="Ask Sparky"]');
-    await expect(input.first()).toBeVisible({ timeout: 10_000 });
+  test('message box with its placeholder is visible', async ({ authenticatedPage: page }) => {
+    await openChat(page);
+    await expect(messageBox(page)).toBeVisible();
+    await expect(messageBox(page)).toHaveAttribute('placeholder', /ask sparky/i);
   });
 
   test('send button visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/chat', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const sendBtn = page.getByRole('button', { name: 'Send', exact: true });
-    await expect(sendBtn).toBeVisible({ timeout: 10_000 });
+    await openChat(page);
+    await expect(sendButton(page)).toBeVisible();
     // Nothing typed and no photo attached: there is nothing to send yet
-    await expect(sendBtn).toBeDisabled();
+    await expect(sendButton(page)).toBeDisabled();
   });
 
   test('photo button is offered next to the input', async ({ authenticatedPage: page }) => {
-    await page.goto('/chat', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    await expect(
-      page.getByRole('button', { name: /add a photo of your working/i }),
-    ).toBeVisible({ timeout: 10_000 });
+    await openChat(page);
+    await expect(page.getByRole('button', { name: /add a photo of your working/i })).toBeVisible();
   });
 
   test('typing a message enables the send button', async ({ authenticatedPage: page }) => {
-    await page.goto('/chat', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    await page.getByLabel('Message to Sparky').fill('What is 3/4 as a percentage?');
-    await expect(page.getByRole('button', { name: 'Send', exact: true })).toBeEnabled();
+    await openChat(page);
+    await messageBox(page).fill('What is 3/4 as a percentage?');
+    await expect(sendButton(page)).toBeEnabled();
   });
 
-  test('quick reply chips visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/chat', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Quick reply chips like "Quiz me!"
-    const quizChip = page.getByText(/quiz me/i).first();
-    const hasChips = await quizChip.isVisible({ timeout: 10_000 }).catch(() => false);
-
-    // Chips may only show in initial state
-    expect(true).toBeTruthy(); // Page loaded without crash
+  test('suggestion chips are offered', async ({ authenticatedPage: page }) => {
+    await openChat(page);
+    const chips = page.getByRole('group', { name: 'Ideas to ask Sparky' });
+    await expect(chips).toBeVisible();
+    for (const label of ['Quiz me!', 'Help with homework', 'What should I practise?']) {
+      await expect(chips.getByRole('button', { name: label, exact: true })).toBeVisible();
+    }
   });
 });
 
 test.describe('Sparky Chat — interaction', () => {
-  test('clicking quick reply sends message', async ({ authenticatedPage: page }) => {
-    await page.goto('/chat', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+  test('tapping a suggestion chip sends its message', async ({ authenticatedPage: page }) => {
+    await openChat(page);
+    const notesBefore = await sparkyNotes(page).count();
 
-    const quizChip = page.locator('button').filter({ hasText: /quiz me/i }).first();
-    const hasChip = await quizChip.isVisible({ timeout: 10_000 }).catch(() => false);
+    await page
+      .getByRole('group', { name: 'Ideas to ask Sparky' })
+      .getByRole('button', { name: 'Quiz me!', exact: true })
+      .click();
 
-    if (!hasChip) {
-      test.skip(true, 'No quick reply chips visible');
-      return;
-    }
-
-    await quizChip.click();
-    await page.waitForTimeout(3_000);
-
-    // After clicking chip, verify it was sent — chip should disappear or input should be cleared
-    // Also check if the message text appears anywhere on the page
-    const chipGone = await quizChip.isVisible({ timeout: 1_000 }).catch(() => false);
-    const pageText = await page.textContent('body') ?? '';
-    const hasMessage = /quiz me/i.test(pageText);
-    // Either the chip disappeared (message was sent) or text appeared in page
-    expect(!chipGone || hasMessage).toBeTruthy();
+    // The chip sends its longer message, shown as the child's bubble
+    await expect(
+      conversation(page).getByText('Quiz me on something from my recent topics!').last(),
+    ).toBeVisible({ timeout: 15_000 });
+    await waitForReply(page, notesBefore);
   });
 
-  test('typing message and sending shows user bubble', async ({ authenticatedPage: page }) => {
-    await page.goto('/chat', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+  test('typing a message and sending shows the child\'s bubble and clears the box', async ({
+    authenticatedPage: page,
+  }) => {
+    await openChat(page);
+    const text = uniqueMessage('What is 2 + 2?');
+    const notesBefore = await sparkyNotes(page).count();
 
-    const input = page.locator('input[placeholder*="Ask Sparky"], textarea[placeholder*="Ask Sparky"]').first();
-    const hasInput = await input.isVisible({ timeout: 10_000 }).catch(() => false);
+    await messageBox(page).fill(text);
+    await messageBox(page).press('Enter');
 
-    if (!hasInput) {
-      test.skip(true, 'Chat input not found');
-      return;
-    }
-
-    await input.fill('What is 2 + 2?');
-
-    // Click send or press Enter
-    await input.press('Enter');
-    await page.waitForTimeout(2_000);
-
-    // After sending, input should be cleared and message should appear on page
-    const inputValue = await input.inputValue().catch(() => '');
-    const inputCleared = inputValue === '' || inputValue !== 'What is 2 + 2?';
-    const pageText = await page.textContent('body') ?? '';
-    const hasMessage = /2.*2/.test(pageText);
-    // Either input was cleared (message was sent) or text appears on page
-    expect(inputCleared || hasMessage).toBeTruthy();
+    await expect(conversation(page).getByText(text, { exact: true })).toBeVisible({ timeout: 15_000 });
+    await expect(messageBox(page)).toHaveValue('');
+    await waitForReply(page, notesBefore);
   });
 
-  test('sparky response appears after sending message', async ({ authenticatedPage: page }) => {
-    await page.goto('/chat', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+  test('a Sparky note follows the child\'s message', async ({ authenticatedPage: page }) => {
+    await openChat(page);
+    const text = uniqueMessage('Hello Sparky');
+    const notesBefore = await sparkyNotes(page).count();
 
-    const input = page.locator('input[placeholder*="Ask Sparky"], textarea[placeholder*="Ask Sparky"]').first();
-    const hasInput = await input.isVisible({ timeout: 10_000 }).catch(() => false);
+    await messageBox(page).fill(text);
+    await sendButton(page).click();
+    await expect(conversation(page).getByText(text, { exact: true })).toBeVisible({ timeout: 15_000 });
 
-    if (!hasInput) {
-      test.skip(true, 'Chat input not found');
-      return;
-    }
-
-    await input.fill('Hello');
-    await input.press('Enter');
-
-    // Wait for response (streaming or complete)
-    await page.waitForTimeout(5_000);
-
-    // Should have at least 2 message bubbles (user + assistant)
-    const pageText = await page.textContent('body');
-    // Response should contain something beyond just the user message
-    expect(pageText?.length).toBeGreaterThan(100);
+    await waitForReply(page, notesBefore);
+    // The newest note has words in it (whatever they are)
+    await expect(sparkyNotes(page).last()).toHaveText(/\S/);
   });
 
-  test('new chat button clears messages', async ({ authenticatedPage: page }) => {
-    await page.goto('/chat', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+  test('New chat starts a fresh conversation', async ({ authenticatedPage: page }) => {
+    await openChat(page);
+    const text = uniqueMessage('Test message');
+    const notesBefore = await sparkyNotes(page).count();
 
-    const newChatBtn = page.locator('button').filter({ hasText: /new chat/i }).first();
-    const hasBtn = await newChatBtn.isVisible({ timeout: 10_000 }).catch(() => false);
+    await messageBox(page).fill(text);
+    await messageBox(page).press('Enter');
+    await expect(conversation(page).getByText(text, { exact: true })).toBeVisible({ timeout: 15_000 });
+    await waitForReply(page, notesBefore);
 
-    if (!hasBtn) {
-      test.skip(true, 'New chat button not found');
-      return;
-    }
+    const newChat = page.getByRole('button', { name: 'New chat', exact: true });
+    await expect(newChat).toBeEnabled();
+    await newChat.click();
 
-    // Send a message first
-    const input = page.locator('input[placeholder*="Ask Sparky"], textarea[placeholder*="Ask Sparky"]').first();
-    const hasInput = await input.isVisible({ timeout: 5_000 }).catch(() => false);
-
-    if (hasInput) {
-      await input.fill('Test message');
-      await input.press('Enter');
-      await page.waitForTimeout(2_000);
-    }
-
-    // Click new chat
-    await newChatBtn.click();
-    await page.waitForTimeout(1_000);
-
-    // Quick reply chips should reappear (initial state)
-    const pageText = await page.textContent('body');
-    // Message history should be cleared — look for initial state indicators
-    expect(pageText).toBeTruthy();
+    // Only Sparky's fresh-start note is left, and the chips are back
+    await expect(conversation(page).getByText(text, { exact: true })).toHaveCount(0);
+    await expect(sparkyNotes(page)).toHaveCount(1);
+    await expect(sparkyNotes(page).first()).toContainText('Starting fresh!');
+    await expect(page.getByRole('group', { name: 'Ideas to ask Sparky' })).toBeVisible();
   });
 });
