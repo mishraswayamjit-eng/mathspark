@@ -139,6 +139,8 @@ function attempt(scene: SequenceScene, w: number, h: number, boxFont: number, ti
 
   // Bands, top to bottom, for each strip row.
   const growing = scene.mode === 'growing';
+  // Built mode (number round three): one or two rows of chips under the boxes.
+  const builtRows = scene.mode === 'built' ? (scene.built?.rows.length ?? 1) : 0;
   const tagged = new Set(scene.tagged);
   const hasTags = tagged.size > 0 || scene.mode === 'odd';
   const tagH = hasTags ? Math.round(MIN_FONT * 1.3) : 0;
@@ -148,11 +150,11 @@ function attempt(scene: SequenceScene, w: number, h: number, boxFont: number, ti
   const levelStep = labelH + 4;
   // The long arc and the rainbows share the room above the arcs (a sum's long arc gives way to its rainbows).
   const extraTop = Math.max(scene.run ? labelH + Math.round(boxFont * 0.5) : 0, levels * levelStep);
-  const chipH = growing ? Math.round(labelFont * (tight ? 1.2 : 1.45)) : 0;
+  const chipH = growing || builtRows ? Math.round(labelFont * (tight ? 1.2 : 1.45)) : 0;
   const dip = Math.round(boxFont * (tight ? 0.25 : 0.35));
-  const tier2Band = growing && scene.arcs.some((a) => a.tier === 2) ? dip + labelH : 0;
+  const tier2Band = (growing || builtRows) && scene.arcs.some((a) => a.tier === 2) ? dip + labelH : 0;
   const chipGap = tight ? 3 : 6;
-  const rowBlock = tier1Band + boxH + tagH + (growing ? chipH + chipGap + tier2Band : 0);
+  const rowBlock = tier1Band + boxH + tagH + (growing ? chipH + chipGap + tier2Band : 0) + builtRows * (chipH + chipGap + tier2Band);
 
   const out: SeqLayout = {
     w, h, fits: true, boxFont, labelFont, rowFont, tagFont,
@@ -214,9 +216,15 @@ function attempt(scene: SequenceScene, w: number, h: number, boxFont: number, ti
   const odd = scene.boxes.find((b) => b.role === 'odd');
   if (odd && B(odd.id)) out.fix = { x: cx(odd.id), y: B(odd.id).y + boxH + tagH / 2 + 1 };
 
-  // The jumps row and its little arcs (growing).
-  if (growing) {
+  // The jumps row and its little arcs (growing); built mode's rows under the boxes.
+  if (growing || builtRows) {
     for (const c of scene.chips) {
+      if (builtRows) {
+        const fa = c.under ? B(c.under) : undefined;
+        if (!fa || c.row === undefined) { out.fits = false; continue; }
+        out.chips[c.id] = { x: cx(c.under!), y: fa.y + boxH + tagH + chipGap + chipH / 2 + c.row * (chipH + chipGap + tier2Band) };
+        continue;
+      }
       const k = Number(c.id.replace(/^c/, ''));
       const a = scene.boxes.find((b) => b.pos === k);
       const b = scene.boxes.find((x) => x.pos === k + 1);

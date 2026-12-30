@@ -9,6 +9,8 @@ import { barProblems } from '@/lib/living/bar/checks';
 import { framesOf } from '@/lib/living/bar/board';
 import { buildInterestTwo } from '@/lib/living/bar/recipesInterest';
 import type { BarScene } from '@/lib/living/bar/types';
+import { sequenceProblems } from '@/lib/living/sequence/checks';
+import type { SequenceScene } from '@/lib/living/sequence/types';
 
 // The third round of the number chapters (design/living-maths/boards/number-round3.md): every
 // question it newly serves, each checked against an answer worked out here from the question's
@@ -275,5 +277,149 @@ describe('refusals', () => {
       'AIGEN_grade5_98c88c51-0e75-4858-a7fa-e778105f4461', // decimal rupees
       'AIGEN_grade5_e15d0d87-8f02-4c13-aebf-ef1157e00ef6', // the lesson multiplies in a step the picture would skip
     ]) expect(serve('gr5_interest', id).living, id).toBeNull();
+  });
+});
+
+// ── The sequence strip, built from rows ─────────────────────────────────────
+
+/**
+ * The printed pattern solved again from the question's words alone: each printed term taken apart
+ * as a square, a cube, a top over a bottom or a repeated digit; the parts must go up by one whole
+ * step; the gaps are filled and printed the same way. Returns the answers, joined as a key is.
+ */
+function solvePattern(text: string): { how: string; answer: string } {
+  const tail = text.split(/[.?]\s+/).pop() as string;
+  const items = tail.split(',').map((x) => x.trim()).filter((x) => x !== '');
+  const gap = (x: string) => /^(?:\.\.\.|\?|\*|\[box\])$/.test(x);
+  const ways: Array<{ how: string; parts: (x: string) => number[] | null; join: (v: number[]) => string }> = [
+    { how: 'square', parts: (x) => { const r = Math.round(Math.sqrt(Number(x))); return /^\d+$/.test(x) && r * r === Number(x) ? [r] : null; }, join: ([a]) => String(a * a) },
+    { how: 'cube', parts: (x) => { const r = Math.round(Math.cbrt(Number(x))); return /^\d+$/.test(x) && r * r * r === Number(x) ? [r] : null; }, join: ([a]) => String(a * a * a) },
+    { how: 'frac', parts: (x) => { const m = /^(\d+)\/(\d+)$/.exec(x); return m ? [Number(m[1]), Number(m[2])] : null; }, join: ([a, b]) => `${a}/${b}` },
+    { how: 'repdigit', parts: (x) => (/^(\d)\1*$/.test(x) ? [Number(x[0]), x.length] : null), join: ([a, b]) => String(a).repeat(b) },
+  ];
+  const found: Array<{ how: string; answer: string }> = [];
+  for (const w of ways) {
+    const known = items.map((x, i) => ({ i, p: gap(x) ? null : w.parts(x) })).filter((x) => !gap(items[x.i]));
+    if (known.some((k) => !k.p) || known.length < 3) continue;
+    const n = known[0].p!.length;
+    const rows: Array<(i: number) => number> = [];
+    let ok = true;
+    for (let r = 0; r < n; r++) {
+      const [a, b] = known;
+      const step = (b.p![r] - a.p![r]) / (b.i - a.i);
+      const at = (i: number) => a.p![r] + (i - a.i) * step;
+      if (!Number.isInteger(step) || known.some((k) => k.p![r] !== at(k.i))) ok = false;
+      rows.push(at);
+    }
+    // The repeated-digit and square readings of 4, 9 or 1 overlap: keep a reading only if every
+    // printed term is made by it, then require exactly one.
+    if (!ok) continue;
+    const answer = items.map((x, i) => (gap(x) ? w.join(rows.map((f) => f(i))) : null)).filter((x): x is string => x !== null).join(', ');
+    found.push({ how: w.how, answer });
+  }
+  if (found.length !== 1) throw new Error(`${found.length} readings of "${tail}"`);
+  return found[0];
+}
+
+const BUILT: Record<string, string> = {
+  IPMTB_grade5_ch03_q016: 'frac',
+  IPMTB_grade5_ch03_q037: 'frac',
+  IPMTB_grade5_ch03_q045: 'frac',
+  IPMTB_grade5_ch03_q024: 'square',
+  IPMTB_grade5_ch03_q039: 'square',
+  IPMTB_grade5_ch03_q029: 'cube',
+  IPMTB_grade5_ch03_q022: 'repdigit',
+};
+
+describe('newly served on the sequence strip: built from rows', () => {
+  for (const [id, how] of Object.entries(BUILT)) {
+    it(`${how} ${id}`, () => {
+      const { r, lesson, living } = serve('gr5_sequences', id);
+      expect(living, id).not.toBeNull();
+      const scene = living!.scene as unknown as SequenceScene;
+      expect(scene.board).toBe('sequence');
+      expect(scene.mode).toBe('built');
+      expect(scene.built?.maker).toBe(how);
+      expect(sequenceProblems(scene)).toEqual([]);
+      expect(living!.intro).toEqual(lesson.beats.slice(0, living!.intro.length));
+      expect(living!.after).toEqual([]);
+      const again = solvePattern(r.questionText);
+      expect(again.how).toBe(how);
+      expect(again.answer).toBe(keyedText(r).trim());
+      expect(scene.expect.printed.join(', ')).toBe(again.answer);
+      const plan = livingPlan(living!);
+      for (const line of livingSpokenLines(plan)) expect(line).not.toMatch(/\b(wrong|incorrect|failed|error)\b/i);
+      expect(plan.asks.filter(Boolean).length).toBeLessThanOrEqual(2);
+    });
+  }
+});
+
+describe('mutation: the built strip\'s rules catch a broken scene', () => {
+  const seq = (id: string) => serve('gr5_sequences', id).living!.scene as unknown as SequenceScene;
+  const brokenSeq = (s: SequenceScene, mutate: (x: SequenceScene) => void): string => {
+    const copy = JSON.parse(JSON.stringify(s)) as SequenceScene;
+    expect(sequenceProblems(copy)).toEqual([]);
+    mutate(copy);
+    return sequenceProblems(copy).join('\n');
+  };
+  const frames = (s: SequenceScene) => s.lines.flatMap((l) => l.frames);
+  const sq = seq('IPMTB_grade5_ch03_q039');
+  const fr = seq('IPMTB_grade5_ch03_q045');
+  const unit = seq('IPMTB_grade5_ch03_q016');
+  const rep = seq('IPMTB_grade5_ch03_q022');
+
+  it('each printed term is made the way the scene says', () => {
+    bites(brokenSeq(sq, (s) => { s.built!.maker = 'cube'; }), /a printed term is not made that way \(cube\)/);
+    bites(brokenSeq(sq, (s) => { s.built!.rows[0].step = Q(3); }), /the scene states row 1 differently/);
+    bites(brokenSeq(fr, (s) => { s.given = s.given.slice(1); }), /fewer than three printed terms show the rows|is not the question's/);
+    bites(brokenSeq(sq, (s) => { s.rule = { kind: 'add', step: Q(16) }; }), /built mode and the built rule go together/);
+    bites(brokenSeq(rep, (s) => { s.built!.rows.pop(); }), /a repdigit term is made from 2 rows/);
+  });
+
+  it('every box is what its rows make, printed that way', () => {
+    // 2/1 is the same value as 8/4, but its rows make 8/4.
+    bites(brokenSeq(fr, (s) => { const b = s.boxes.find((x) => !x.given)!; b.text = '2/1'; s.expect.printed = ['2/1']; }), /prints "2\/1", but its rows make "8\/4"/);
+  });
+
+  it('chips sit under their boxes with their row values, and follow the chip before them', () => {
+    bites(brokenSeq(sq, (s) => { const c = s.chips.find((x) => x.under === 'b2')!; c.value = Q(6); c.text = '6'; }), /chip u0_2 is not row 1's value under 25/);
+    bites(brokenSeq(sq, (s) => { const c = s.chips.find((x) => x.under === 'b4')!; delete c.prev; }), /chip u0_4 is read off a box that is not printed/);
+    bites(brokenSeq(sq, (s) => {
+      s.arcs = s.arcs.filter((a) => a.to !== 'u0_4');
+      for (const f of frames(s)) if (f.arcs) f.arcs = f.arcs.filter((a) => a !== 'ku0_4');
+    }), /chip u0_4 is not joined to the chip before it/);
+    bites(brokenSeq(sq, (s) => { const a = s.arcs.find((x) => x.to === 'u0_4')!; a.by = Q(3); a.text = '+3'; }), /little arc ku0_4 is not its row's step/);
+    bites(brokenSeq(unit, (s) => { const c = s.chips.find((x) => x.under === 'b6' && x.row === 0)!; c.value = Q(2); c.text = '2'; }), /chip u0_6 changes in a row that stays the same|is not row 1's value/);
+    bites(brokenSeq(sq, (s) => { const c = s.chips.find((x) => x.under === 'b4')!; c.prev = 'u0_2'; }), /does not follow the chip before it in its row/);
+  });
+
+  it('a top over a bottom (a digit and a count) is filled from its own two chips', () => {
+    bites(brokenSeq(fr, (s) => { for (const f of frames(s)) for (const fl of f.fill ?? []) fl.from = fl.from.slice(0, 1); }), /is not filled from its own two chips/);
+    bites(brokenSeq(rep, (s) => { for (const f of frames(s)) for (const fl of f.fill ?? []) fl.from = [...fl.from].reverse(); }), /is not filled from its own two chips/);
+  });
+
+  it('the reader: the lesson\'s own rows and fill lines must be the scene\'s', () => {
+    const F = 'IPMTB_grade5_ch03_q045';
+    refuses('gr5_sequences', F, withText(serve('gr5_sequences', F).lesson.beats, 'tops: 2, 4, 6, 8', 'tops: 2, 4, 6, 9'));
+    const S = 'IPMTB_grade5_ch03_q039';
+    refuses('gr5_sequences', S, withText(serve('gr5_sequences', S).lesson.beats, '9 × 9 = 81', '81 = 9 × 9'));
+    const T = 'IPMTB_grade5_ch03_q024';
+    refuses('gr5_sequences', T, withText(serve('gr5_sequences', T).lesson.beats, 'squaring: ', 'bases: '));
+  });
+
+  it('counts its mutation tests (with the interest ones)', () => {
+    // eslint-disable-next-line no-console
+    console.log('number round three mutation tests so far', mutations);
+    expect(mutations).toBeGreaterThanOrEqual(30);
+  });
+});
+
+describe('refusals on the sequence strip', () => {
+  it('keeps the patterns the built strip does not draw', () => {
+    for (const id of [
+      'IPMTB_grade5_ch03_q002', // 55555, 4444, 333: the lesson tries 222 and 2, it never writes the rows
+      'IPMTB_grade5_ch03_q030', // 1111111: seven digits, too long for a box on a phone
+      'IPMTB_grade5_ch03_q026', // 123, 132, 231: the digits are shuffled, not a row
+    ]) expect(serve('gr5_sequences', id).living, id).toBeNull();
   });
 });

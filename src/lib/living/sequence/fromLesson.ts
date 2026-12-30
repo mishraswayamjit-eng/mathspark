@@ -35,6 +35,7 @@ import { sequenceProblems } from './checks';
 import { parseTerm, Refuse, refuse } from './num';
 import { theRule, tryMultiply, type Term } from './rule';
 import { mixedRouteAgrees, readSequenceMixed } from './fromLessonMixed';
+import { builtRouteAgrees, readSequenceBuilt } from './fromLessonBuilt';
 import type { SequenceScene } from './types';
 
 /** Chapters (topic-tree nodes) whose questions get the general sequence reader. Grade 5 only for now (lead's ruling 6). */
@@ -53,7 +54,7 @@ export interface SequenceRead {
 
 export function sequenceFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<SequenceScene> | null {
   try {
-    return make(questionId, beats, correctOptionText, node);
+    return makeAny(questionId, beats, correctOptionText, node);
   } catch (e) {
     if (e instanceof Refuse) return null;
     throw e;
@@ -63,11 +64,44 @@ export function sequenceFromLesson(questionId: string, beats: TeachBeat[], corre
 /** Why a lesson gets no sequence scene (for the tests and the report), or null when it gets one. */
 export function whyNotSequenceLesson(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): string | null {
   try {
-    make(questionId, beats, correctOptionText, node);
+    makeAny(questionId, beats, correctOptionText, node);
     return null;
   } catch (e) {
     return e instanceof Error ? e.message : String(e);
   }
+}
+
+/**
+ * The general reader first; in gr5_sequences, only when it refuses, the built reader (number
+ * round three), so nothing served before changes.
+ */
+function makeAny(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<SequenceScene> {
+  try {
+    return make(questionId, beats, correctOptionText, node);
+  } catch (e) {
+    if (!(e instanceof Refuse) || node === undefined || !SEQUENCE_NODES.has(node)) throw e;
+    try {
+      return makeBuilt(questionId, beats, correctOptionText);
+    } catch (e2) {
+      if (e2 instanceof Refuse) throw new Refuse(`${e.message}; built: ${e2.message}`);
+      throw e2;
+    }
+  }
+}
+
+function makeBuilt(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SequenceScene> {
+  if (/none of these/i.test(correctOptionText)) refuse('the key is "None of these"');
+  const { input, start } = readSequenceBuilt(questionId, beats);
+  const answered = answeredAt(beats);
+  if (answered <= start.beat) refuse('the lesson answers before it works');
+  const scene = buildSequenceScene(input);
+  if (!scene) refuse('the generator refused');
+  const problems = sequenceProblems(scene);
+  if (problems.length > 0) refuse('the scene has problems: ' + problems[0]);
+  if (!builtRouteAgrees(scene, beats)) refuse('the lesson works a different route');
+  const keyed = keyedTerms(correctOptionText);
+  if (!keyed || keyed.join('|') !== scene.expect.printed.join('|')) refuse('the key is not the scene\'s answer');
+  return assembleLesson(beats, scene, start);
 }
 
 function make(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<SequenceScene> {

@@ -12,7 +12,7 @@
 
 import { add, cmp, div, eq, isZero, mul, neg, q, sign, sub, abs, type Q } from '../build/rational';
 import { amountText, hash, listOf, ordinal, parseTerm, printQ, printStyle, refuse, Refuse, said } from './num';
-import { jumpAt, theRule, valueAt, type FoundRule, type Term } from './rule';
+import { jumpAt, rulesFitting, theRule, valueAt, type FoundRule, type Term } from './rule';
 import type { RowToken, SeqArc, SeqAsk, SeqBox, SeqChip, SeqCounted, SeqFrame, SeqLine, SeqLineKind, SeqMode, SeqOp, SeqPair, SeqRule, SeqRun, SequenceScene } from './types';
 
 export interface SequenceInput {
@@ -54,6 +54,8 @@ export interface SequenceInput {
   unit?: string;
   /** far: the terms are the even or odd numbers counted from a number (the 1st is the nearest). */
   counted?: SeqCounted;
+  /** built: how each term is made from its rows (number round three). */
+  built?: { maker: 'square' | 'cube' | 'frac' | 'repdigit' };
 }
 
 /** The nearest even or odd number strictly before (or after) a number. */
@@ -320,6 +322,7 @@ function build(input: SequenceInput): SequenceScene {
   if (input.mode === 'odd') return buildOdd(input, given);
   if (input.mode === 'far') return buildFar(input, given);
   if (input.mode === 'growing') return buildGrowing(input, given);
+  if (input.mode === 'built') return buildBuilt(input, given);
   return buildFill(input, given);
 }
 
@@ -1215,4 +1218,240 @@ function buildMiddlePlace(input: SequenceInput): SequenceScene {
     place: m.place,
     stated: { jump: q(m.step), average: avg, sum: m.sum },
   });
+}
+
+// ── built: each term made from one or two rows under its box (number round three) ──
+
+type Maker = 'square' | 'cube' | 'frac' | 'repdigit';
+const ROWS_OF: Record<Maker, number> = { square: 1, cube: 1, frac: 2, repdigit: 2 };
+
+/** The term a maker makes from its row values, or null when it cannot be printed on the strip. */
+export function makeTerm(maker: Maker, vals: number[]): { value: Q; text: string } | null {
+  if (vals.some((v) => !Number.isInteger(v))) return null;
+  const [a, b] = vals;
+  let text: string;
+  if (maker === 'square' || maker === 'cube') {
+    if (a < 1) return null;
+    text = String(maker === 'square' ? a * a : a * a * a);
+  } else if (maker === 'frac') {
+    if (a < 1 || b < 1 || b > 12) return null;
+    text = `${a}/${b}`;
+  } else {
+    if (a < 1 || a > 9 || b < 1 || b > 6) return null;
+    text = String(a).repeat(b);
+  }
+  const value = parseTerm(text);
+  return value ? { value, text } : null;
+}
+
+/** A printed term's row values under a maker, or null when it is not made that way. */
+function decompose(maker: Maker, text: string): number[] | null {
+  if (maker === 'frac') {
+    const m = /^(\d+)\/(\d+)$/.exec(text);
+    return m ? [Number(m[1]), Number(m[2])] : null;
+  }
+  if (maker === 'repdigit') {
+    const m = /^([1-9])\1*$/.exec(text);
+    return m ? [Number(m[1]), text.length] : null;
+  }
+  if (!/^\d+$/.test(text)) return null;
+  const v = Number(text);
+  const k = maker === 'square' ? 2 : 3;
+  const r = Math.round(Math.pow(v, 1 / k));
+  for (const x of [r - 1, r, r + 1]) if (x >= 1 && Math.pow(x, k) === v) return [x];
+  return null;
+}
+
+const BUILT_TITLE: Record<Maker, string> = {
+  square: 'Numbers times themselves',
+  cube: 'Numbers times themselves, twice',
+  frac: 'Tops and bottoms',
+  repdigit: 'A digit, written again and again',
+};
+
+function buildBuilt(input: SequenceInput, given: Ctx['given']): SequenceScene {
+  const maker = input.built?.maker;
+  if (!maker) refuse('built mode with no maker');
+  const nRows = ROWS_OF[maker];
+  const gaps = input.terms.filter((t) => 'gap' in t).map((t) => t.pos).sort((a, b) => a - b);
+  if (gaps.length === 0) refuse('nothing to fill');
+  const asked = input.asked ?? gaps;
+  const last = Math.max(...input.terms.map((t) => t.pos));
+  if (last > MAX_FILL_BOXES) refuse('more than 12 boxes');
+  if (gaps[0] === 1) refuse('the first term is not printed');
+  // Each printed term, taken apart by the maker.
+  const parts = given.map((g) => ({ pos: g.pos, vals: decompose(maker, g.text) }));
+  if (parts.some((x) => !x.vals)) refuse(`a printed term is not made that way (${maker})`);
+  // Each row goes up or down by the same step, shown by three printed terms or more.
+  if (parts.length < 3) refuse('fewer than three printed terms show the rows');
+  const rows: Array<{ first: Q; step: Q }> = [];
+  for (let r = 0; r < nRows; r++) {
+    const pts = parts.map((x) => ({ pos: x.pos, v: q(x.vals![r]) })).sort((a, b) => a.pos - b.pos);
+    const step = div(sub(pts[1].v, pts[0].v), q(pts[1].pos - pts[0].pos));
+    if (step.d !== 1) refuse('a row that does not go up in whole steps');
+    const first = sub(pts[0].v, mul(q(pts[0].pos - 1), step));
+    if (pts.some((x) => !eq(x.v, add(first, mul(q(x.pos - 1), step))))) refuse('a row that does not go up by the same step');
+    rows.push({ first, step });
+  }
+  const rowAt = (r: number, p: number): number => {
+    const v = add(rows[r].first, mul(q(p - 1), rows[r].step));
+    return v.n / v.d;
+  };
+  const made = new Map<number, { value: Q; text: string; vals: number[] }>();
+  for (let p = 1; p <= last; p++) {
+    const vals = Array.from({ length: nRows }, (_, r) => rowAt(r, p));
+    const t = makeTerm(maker, vals);
+    if (!t) refuse(`the rows make no term the strip can hold at place ${p}`);
+    const g = given.find((x) => x.pos === p);
+    if (g && g.text !== t.text) refuse(`the rows do not make the printed ${ordinal(p)} term`);
+    made.set(p, { ...t, vals });
+  }
+  // Any other rule that fits the printed terms must agree on every box asked.
+  for (const other of rulesFitting(given.map((g) => ({ pos: g.pos, value: g.value })), { growingTaught: true })) {
+    if (asked.some((p) => !eq(valueAt(other.rule, other.first, p), made.get(p)!.value))) refuse(`a ${other.rule.kind} rule fits too, with a different answer`);
+  }
+
+  const found: FoundRule = { rule: { kind: 'built', step: q(0) }, first: made.get(1)!.value };
+  const c = context(input, given, found);
+  const { d } = c;
+  for (let p = 1; p <= last; p++) {
+    const m = made.get(p)!;
+    const g = given.find((x) => x.pos === p);
+    c.boxes.set(p, { id: bid(p), pos: p, value: m.value, text: g ? g.text : m.text, given: !!g, ...(asked.includes(p) ? { role: 'answer' as const } : {}) });
+  }
+  const B = (p: number) => c.boxes.get(p)!;
+  const cid = (r: number, p: number) => `u${r}_${p}`;
+  const chipAt = new Map<string, SeqChip>();
+  const chip = (r: number, p: number, prev?: string): SeqChip => {
+    const v = rowAt(r, p);
+    const made2: SeqChip = { id: cid(r, p), under: bid(p), row: r, value: q(v), text: String(v), ...(prev ? { prev } : {}) };
+    c.chips.push(made2);
+    chipAt.set(made2.id, made2);
+    return made2;
+  };
+  const joined = new Set<string>();
+  const link = (r: number, p: number): SeqArc | null => {
+    if (isZero(rows[r].step)) return null;
+    const from = chipAt.get(cid(r, p));
+    const to = chipAt.get(cid(r, p + 1));
+    if (!from || !to || joined.has(to.id)) return null;
+    const diff = sub(to.value, from.value);
+    const made2: SeqArc = { id: 'k' + to.id, from: from.id, to: to.id, op: sign(diff) > 0 ? '+' : '−', by: abs(diff), text: (sign(diff) > 0 ? '+' : '−') + d.amount(diff), tier: 2, fits: true };
+    c.arcs.push(made2);
+    joined.add(to.id);
+    return made2;
+  };
+  const inside = gaps.some((p) => p < Math.max(...given.map((g) => g.pos)));
+  const which = inside ? 'missing' : 'next';
+
+  d.move('strip', [{
+    say: asked.length === 1 ? `Here is the pattern. We want the ${which} number.` : `Here is the pattern. We want the ${which} ${['', 'one', 'two', 'three', 'four'][asked.length] ?? asked.length} numbers.`,
+    boxes: Array.from(c.boxes.values()).map((b) => b.id),
+  }]);
+
+  // 1. Take each printed term apart: its row values drop under it.
+  const printed = given.map((g) => g.pos).sort((a, b) => a - b);
+  const frames: SeqFrame[] = [];
+  if (maker === 'square' || maker === 'cube') {
+    const times = (b: number) => (maker === 'square' ? `${b} times ${b}` : `${b} times ${b} times ${b}`);
+    for (let i = 0; i < printed.length; i += 2) {
+      const ps = printed.slice(i, i + 2);
+      const words = ps.map((p) => `${B(p).text} is ${times(rowAt(0, p))}`);
+      const lead = i === 0 ? (maker === 'square' ? 'Each number is a number times itself. ' : 'Each number is a number times itself, and times itself again. ') : '';
+      frames.push({ say: lead + listOf(words) + '.', chips: ps.map((p) => chip(0, p).id) });
+    }
+  } else if (maker === 'frac') {
+    frames.push({ say: `Look at the tops: ${listOf(printed.map((p) => String(rowAt(0, p))))}.`, chips: printed.map((p) => chip(0, p).id) });
+    frames.push({ say: `And the bottoms: ${listOf(printed.map((p) => String(rowAt(1, p))))}.`, chips: printed.map((p) => chip(1, p).id) });
+  } else {
+    for (const p of printed) {
+      const n = rowAt(1, p);
+      frames.push({ say: `${B(p).text} is the digit ${rowAt(0, p)}, written ${n === 1 ? 'once' : n + ' times'}.`, chips: [chip(0, p).id, chip(1, p).id] });
+    }
+  }
+  if (frames.some((f) => (f.chips ?? []).length > 8)) refuse('too many chips at once');
+  d.move('rule', frames);
+
+  // 2. Each row's step, joining the printed neighbours.
+  const NOUN: Record<Maker, string[]> = { square: ['number'], cube: ['number'], frac: ['top', 'bottom'], repdigit: ['digit', 'count'] };
+  const ruleFrames: SeqFrame[] = [];
+  for (let r = 0; r < nRows; r++) {
+    const st = rows[r].step;
+    const vals = printed.map((p) => String(rowAt(r, p)));
+    if (isZero(st)) {
+      ruleFrames.push({ say: `The ${NOUN[maker][r]}s are all ${vals[0]}.`, lift: printed.map((p) => 'c:' + cid(r, p)) });
+      continue;
+    }
+    const arcs = printed.filter((p) => printed.includes(p + 1)).map((p) => link(r, p)).filter((a): a is SeqArc => !!a);
+    const amt = d.amount(st);
+    ruleFrames.push({
+      say: maker === 'repdigit' && r === 1
+        ? `They are written ${listOf(vals)} times: ${sign(st) > 0 ? 'up' : 'down'} by ${said(amt)} each time.`
+        : `The ${NOUN[maker][r]}s go ${listOf(vals)}: ${sign(st) > 0 ? 'up' : 'down'} by ${said(amt)} each time.`,
+      ...(arcs.length ? { arcs: arcs.map((a) => a.id) } : { lift: printed.map((p) => 'c:' + cid(r, p)) }),
+    });
+  }
+  d.move('rule', ruleFrames);
+
+  // 3. Each box we want: its rows first, then the box.
+  let asksLeft = 1;
+  for (const p of gaps) {
+    for (let r = 0; r < nRows; r++) {
+      const prev = chipAt.get(cid(r, p - 1));
+      if (!prev) refuse('a row value with nothing before it');
+      const ch = chip(r, p, prev.id);
+      const st = rows[r].step;
+      if (isZero(st)) {
+        d.move('rule', [{ say: `The ${NOUN[maker][r]} stays ${ch.text}.`, chips: [ch.id] }]);
+        continue;
+      }
+      const a = link(r, p - 1)!;
+      d.move('rule', [{ say: `${prev.text} ${opWords(a.op, a.text.slice(1))} is ${ch.text}.`, chips: [ch.id], arcs: [a.id] }]);
+    }
+    const box = B(p);
+    if (maker === 'square' || maker === 'cube') {
+      const b = rowAt(0, p);
+      const src = 'c:' + cid(0, p);
+      const parts = maker === 'square'
+        ? [N(String(b), src), O('×'), N(String(b), src), O('='), N(box.text)]
+        : [N(String(b), src), O('×'), N(String(b), src), O('×'), N(String(b), src), O('='), N(box.text)];
+      const r = d.row('fill', `${maker === 'square' ? `${b} times ${b}` : `${b} times ${b} times ${b}`} is ${box.text}.`, parts);
+      const f = d.frameOf(r.l);
+      f.fill = [{ box: box.id, from: [r.res] }];
+      if (asksLeft > 0 && box.value.d === 1) {
+        const right = box.value.n;
+        const others = (maker === 'square' ? [b + b, b * (b + 1)] : [b * b, 3 * b]).filter((x) => x > 0 && x !== right);
+        const ch = choose(d.id, 'built', String(right), others.map(String));
+        d.ask(f, { prompt: maker === 'square' ? `What is ${b} times ${b}?` : `What is ${b} times ${b} times ${b}?`, choices: ch.choices, answer: ch.answer, ifNot: d.phrase(IF_NOT, 'b1') });
+        asksLeft--;
+      }
+    } else {
+      const [x, y] = made.get(p)!.vals;
+      d.move('fill', [{
+        say: maker === 'frac' ? `Top ${x}, bottom ${y}: the number is ${said(box.text)}.` : `The digit ${x}, written ${y === 1 ? 'once' : y + ' times'}: ${box.text}.`,
+        fill: [{ box: box.id, from: ['c:' + cid(0, p), 'c:' + cid(1, p)] }],
+      }]);
+    }
+  }
+  const values = asked.map((p) => B(p).text);
+  d.move('mark', [{
+    say: asked.length === 1 ? `So the ${which} number is ${said(values[0])}.` : `So the ${which} numbers are ${listOf(values.map(said))}.`,
+    ringBoxes: asked.map(bid),
+  }]);
+  // 4. The check: every row read back, the last links drawn.
+  const rest: SeqArc[] = [];
+  for (let r = 0; r < nRows; r++) for (let p = 1; p < last; p++) { const a = link(r, p); if (a) rest.push(a); }
+  if (rest.length > 8) refuse('too many links at once');
+  const readBack = Array.from({ length: nRows }, (_, r) => {
+    const st = rows[r].step;
+    const vals = Array.from({ length: last }, (_, i) => String(rowAt(r, i + 1)));
+    return isZero(st) ? `the ${NOUN[maker][r]}s are all ${vals[0]}` : `${listOf(vals)}, ${sign(st) > 0 ? 'up' : 'down'} by ${said(d.amount(st))} every time`;
+  });
+  d.move('check', [{
+    say: `Check: read the row${nRows > 1 ? 's' : ''} back. ${readBack.map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join('. ')}.`,
+    tick: true,
+    ...(rest.length ? { arcs: rest.map((a) => a.id) } : {}),
+    lift: c.chips.map((ch) => 'c:' + ch.id),
+  }]);
+  return finish(c, 'built', BUILT_TITLE[maker], { kind: 'terms', boxes: asked.map(bid) }, { built: { maker, rows } });
 }

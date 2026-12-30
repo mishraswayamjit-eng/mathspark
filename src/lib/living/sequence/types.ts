@@ -19,6 +19,9 @@
  *            pair the ends
  *   odd      the one number that spoils the pattern
  *   middle   consecutive numbers from their average (odd count): the middle box first
+ *   built    each term is made from one or two simple rows that sit under its box (number
+ *            round three, design/living-maths/boards/number-round3.md): a number times itself
+ *            (or times itself twice), a top over a bottom, a digit written so many times
  *
  * Client-safe: no server imports.
  */
@@ -27,7 +30,7 @@ import type { BaseFrame, SceneBase } from '../scene';
 import type { StepAsk } from '../types';
 import type { Q } from '../build/rational';
 
-export type SeqMode = 'fill' | 'growing' | 'far' | 'sum' | 'odd' | 'middle';
+export type SeqMode = 'fill' | 'growing' | 'far' | 'sum' | 'odd' | 'middle' | 'built';
 
 /** Even or odd numbers counted back (or on) from a number: the 1st is the nearest one. */
 export interface SeqCounted {
@@ -38,8 +41,8 @@ export interface SeqCounted {
 export type SeqOp = '+' | '−' | '×' | '÷';
 
 export interface SeqRule {
-  kind: 'add' | 'multiply' | 'growing';
-  /** add: the jump d (signed); multiply: the ratio r; growing: the first jump (signed). */
+  kind: 'add' | 'multiply' | 'growing' | 'built';
+  /** add: the jump d (signed); multiply: the ratio r; growing: the first jump (signed); built: 0 (the rows carry the rule). */
   step: Q;
   /** growing only: how much each jump changes by (signed, never 0). */
   second?: Q;
@@ -75,9 +78,17 @@ export interface SeqArc {
   fixed?: boolean;
 }
 
-/** A jumps-row chip (growing): a copy of a tier-1 arc's amount, or the next jump worked out from the one before. */
+/**
+ * A jumps-row chip (growing): a copy of a tier-1 arc's amount, or the next jump worked out from
+ * the one before. Built mode: a row value sitting under its box (`under`, in row `row`), read off
+ * a given box, or worked out from the chip before it in its row.
+ */
 export interface SeqChip {
   id: string;
+  /** Built mode: the box it sits under. */
+  under?: string;
+  /** Built mode: which row (0 the first, 1 the second). */
+  row?: number;
   /** The tier-1 arc it copies. */
   arc?: string;
   /** The chip before it, when it is worked out (its tier-2 arc joins the two). */
@@ -193,6 +204,16 @@ export interface SeqLine {
   frames: SeqFrame[];
 }
 
+/**
+ * Built mode: how each term is made from its rows. square: base × base; cube: base × base × base;
+ * frac: top / bottom, printed unsimplified ("8/4"); repdigit: a digit written count times.
+ * Each row goes up (or down) by the same step, from its value at place 1.
+ */
+export interface SeqBuilt {
+  maker: 'square' | 'cube' | 'frac' | 'repdigit';
+  rows: Array<{ first: Q; step: Q }>;
+}
+
 export interface SequenceScene extends SceneBase {
   board: 'sequence';
   mode: SeqMode;
@@ -223,6 +244,8 @@ export interface SequenceScene extends SceneBase {
    * before (or after) `from`, the 1st being the nearest one ("the 23rd even number before 105").
    */
   counted?: SeqCounted;
+  /** built: how each term is made from its rows. */
+  built?: SeqBuilt;
   /** By the independent route (closed form, or adding every term), never from the frames. */
   expect: { values: Q[]; printed: string[] };
   /** What the question asks: the boxes in order, a total, the odd box, an end. */
