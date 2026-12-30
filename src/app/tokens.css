@@ -18,6 +18,8 @@
   --color-line-rgb: 211 222 238;
   --color-line-strong: #1d2a4d;
   --color-line-strong-rgb: 29 42 77;
+  --color-line-control: #d3deee;
+  --color-line-control-rgb: 211 222 238;
   --color-edge: #1d2a4d;
   --color-edge-rgb: 29 42 77;
   --color-action: #4f46e5;
@@ -108,6 +110,14 @@
   --color-sparky-rgb: 255 200 61;
   --color-sparky-edge: #1d2a4d;
   --color-sparky-edge-rgb: 29 42 77;
+  --color-sparky-gold: #ffc233;
+  --color-sparky-gold-rgb: 255 194 51;
+  --color-sparky-gold-edge: #d99a00;
+  --color-sparky-gold-edge-rgb: 217 154 0;
+  --color-sparky-sheen: #ffffff;
+  --color-sparky-sheen-rgb: 255 255 255;
+  --color-sparky-key-warm: #f2643d;
+  --color-sparky-key-warm-rgb: 242 100 61;
   --color-margin: #f2a9b4;
   --color-margin-rgb: 242 169 180;
   --color-action-soft: #e8e7ff;
@@ -142,6 +152,11 @@
   --shadow-hard-lg: 5px 5px 0 #1d2a4d;
   --shadow-card: none;
   --shadow-pop: 5px 5px 0 #1d2a4d;
+  --shadow-sticker: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d;
+  --shadow-sticker-sm: 0 0 0 2px #1d2a4d, 2px 3px 0 2px #1d2a4d;
+  --shadow-sticker-quiet: 0 0 0 2px #1d2a4d;
+  --shadow-stop-next: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d, 0 0 0 8px #e8e7ff;
+  --shadow-sheet: 0 -4px 0 rgb(29 42 77 / 0.12);
 
   /* Surfaces */
   --surface-canvas: #f2f7fc;
@@ -156,6 +171,10 @@
   --button-edge-pressed: 1px 1px 0;
   --button-press: translate(2px, 2px);
   --fill-outline: #1d2a4d;
+  --button-edge-room: 0px;
+  --topic-shadow-offset: 4px 4px 0;
+  --topic-shadow-soft: 0 0 #0000;
+  --rail-binding: radial-gradient(circle at 26px 20px, var(--color-ink) 0 5px, transparent 5.6px), repeating-linear-gradient(to bottom, transparent 0 17.5px, rgb(var(--color-ink-muted-rgb) / 0.4) 17.5px 22.5px, transparent 22.5px 40px);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -222,6 +241,8 @@
   --color-line-rgb: 211 222 238;
   --color-line-strong: #1d2a4d;
   --color-line-strong-rgb: 29 42 77;
+  --color-line-control: #d3deee;
+  --color-line-control-rgb: 211 222 238;
   --color-edge: #1d2a4d;
   --color-edge-rgb: 29 42 77;
   --color-action: #4f46e5;
@@ -312,6 +333,14 @@
   --color-sparky-rgb: 255 200 61;
   --color-sparky-edge: #1d2a4d;
   --color-sparky-edge-rgb: 29 42 77;
+  --color-sparky-gold: #ffc233;
+  --color-sparky-gold-rgb: 255 194 51;
+  --color-sparky-gold-edge: #d99a00;
+  --color-sparky-gold-edge-rgb: 217 154 0;
+  --color-sparky-sheen: #ffffff;
+  --color-sparky-sheen-rgb: 255 255 255;
+  --color-sparky-key-warm: #f2643d;
+  --color-sparky-key-warm-rgb: 242 100 61;
   --color-margin: #f2a9b4;
   --color-margin-rgb: 242 169 180;
   --color-action-soft: #e8e7ff;
@@ -346,6 +375,11 @@
   --shadow-hard-lg: 5px 5px 0 #1d2a4d;
   --shadow-card: none;
   --shadow-pop: 5px 5px 0 #1d2a4d;
+  --shadow-sticker: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d;
+  --shadow-sticker-sm: 0 0 0 2px #1d2a4d, 2px 3px 0 2px #1d2a4d;
+  --shadow-sticker-quiet: 0 0 0 2px #1d2a4d;
+  --shadow-stop-next: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d, 0 0 0 8px #e8e7ff;
+  --shadow-sheet: 0 -4px 0 rgb(29 42 77 / 0.12);
 
   /* Surfaces */
   --surface-canvas: #f2f7fc;
@@ -360,6 +394,10 @@
   --button-edge-pressed: 1px 1px 0;
   --button-press: translate(2px, 2px);
   --fill-outline: #1d2a4d;
+  --button-edge-room: 0px;
+  --topic-shadow-offset: 4px 4px 0;
+  --topic-shadow-soft: 0 0 #0000;
+  --rail-binding: radial-gradient(circle at 26px 20px, var(--color-ink) 0 5px, transparent 5.6px), repeating-linear-gradient(to bottom, transparent 0 17.5px, rgb(var(--color-ink-muted-rgb) / 0.4) 17.5px 22.5px, transparent 22.5px 40px);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -384,6 +422,8 @@
   --color-line-rgb: 234 223 203;
   --color-line-strong: #948467;
   --color-line-strong-rgb: 148 132 103;
+  --color-line-control: #948467;
+  --color-line-control-rgb: 148 132 103;
   --color-edge: #eadfcb;
   --color-edge-rgb: 234 223 203;
   --color-action: #4f46e5;
@@ -474,6 +514,14 @@
   --color-sparky-rgb: 255 194 51;
   --color-sparky-edge: #d99a00;
   --color-sparky-edge-rgb: 217 154 0;
+  --color-sparky-gold: #ffc233;
+  --color-sparky-gold-rgb: 255 194 51;
+  --color-sparky-gold-edge: #d99a00;
+  --color-sparky-gold-edge-rgb: 217 154 0;
+  --color-sparky-sheen: #ffffff;
+  --color-sparky-sheen-rgb: 255 255 255;
+  --color-sparky-key-warm: #f2643d;
+  --color-sparky-key-warm-rgb: 242 100 61;
   --color-margin: #fff9f0;
   --color-margin-rgb: 255 249 240;
   --color-action-soft: #ebe9ff;
@@ -508,6 +556,11 @@
   --shadow-hard-lg: 0 2px 4px rgba(29,42,77,.06), 0 14px 34px rgba(29,42,77,.12);
   --shadow-card: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
   --shadow-pop: 0 0 0 3px #ffc233, 0 2px 4px rgba(29,42,77,.06), 0 14px 34px rgba(29,42,77,.12);
+  --shadow-sticker: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
+  --shadow-sticker-sm: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
+  --shadow-sticker-quiet: 0 1px 2px rgba(29,42,77,.06);
+  --shadow-stop-next: 0 0 0 4px #ffc233, 0 4px 14px rgba(29,42,77,.12);
+  --shadow-sheet: 0 -6px 24px rgba(29,42,77,.10);
 
   /* Surfaces */
   --surface-canvas: #fff9f0;
@@ -522,6 +575,10 @@
   --button-edge-pressed: inset 0 -2px 0;
   --button-press: translateY(2px);
   --fill-outline: transparent;
+  --button-edge-room: 4px;
+  --topic-shadow-offset: 0 0 0;
+  --topic-shadow-soft: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
+  --rail-binding: none;
 
   /* Fonts (per look) */
   --font-note: Nunito;
