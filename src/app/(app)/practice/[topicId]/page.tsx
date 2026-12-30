@@ -1580,7 +1580,6 @@ export default function PracticePage() {
           studentName,
           topicName: focusNode ? focusNode.name : topicName,
           topicEmoji: focusNode ? focusNode.emoji : (TOPIC_EMOJI[topicId] ?? '📚'),
-          parentEmail: typeof window !== 'undefined' ? (localStorage.getItem('mathspark_parent_email') ?? '') : '',
         } : undefined}
       />
     );

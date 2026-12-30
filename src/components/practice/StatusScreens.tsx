@@ -95,7 +95,8 @@ export function SessionEndScreen({
     topicName: string;
     /** No longer drawn: the card shows the sticker for `topicId`. Kept so older callers still type-check. */
     topicEmoji?: string;
-    parentEmail: string;
+    /** Not used: the share sheet asks the server for the parent email on record. Kept so older callers still type-check. */
+    parentEmail?: string;
   };
   /** The topic's id, for its sticker beside the title. */
   topicId?: string;
@@ -151,7 +152,6 @@ export function SessionEndScreen({
             date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
           }}}
           studentId={shareData.studentId}
-          parentEmail={shareData.parentEmail || undefined}
           onClose={() => setShowShare(false)}
         />
       )}

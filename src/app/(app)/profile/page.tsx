@@ -110,6 +110,9 @@ export default function ProfilePage() {
       // A phone number kept on this device by an older version of this page:
       // it is no longer collected, so it is no longer kept here either.
       localStorage.removeItem('mathspark_parent_whatsapp');
+      // The parent email is no longer kept on the device either: the share sheet asks
+      // the server, so a brother or sister on this device never sees another child's.
+      localStorage.removeItem('mathspark_parent_email');
 
       // Fetch student data
       fetch('/api/profile', { cache: 'no-store' })
@@ -218,9 +221,6 @@ export default function ProfilePage() {
     setSavingContact(true);
     // Only the email: no phone number is collected (owner decision), so none is shown or sent.
     const saved = await patchStudent({ parentEmail: parentEmail.trim() });
-    if (saved.ok) {
-      localStorage.setItem('mathspark_parent_email', parentEmail.trim());
-    }
     setSavingContact(false);
     showToast(saved.ok ? 'Email saved ✓' : saved.error, saved.ok);
   }

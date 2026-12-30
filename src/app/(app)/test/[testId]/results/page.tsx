@@ -19,13 +19,12 @@ export default function TestResultsPage() {
   const [loading,       setLoading]      = useState(true);
   const [showConfetti,  setShowConfetti] = useState(false);
   const [showShare,     setShowShare]    = useState(false);
-  const [shareInfo,     setShareInfo]    = useState<ShareInfo>({ studentId: '', studentName: '', parentEmail: '' });
+  const [shareInfo,     setShareInfo]    = useState<ShareInfo>({ studentId: '', studentName: '' });
 
   useEffect(() => {
     setShareInfo({
       studentId:      localStorage.getItem('mathspark_student_id')      ?? '',
       studentName:    localStorage.getItem('mathspark_student_name')    ?? '',
-      parentEmail:    localStorage.getItem('mathspark_parent_email')    ?? '',
     });
 
     async function load() {

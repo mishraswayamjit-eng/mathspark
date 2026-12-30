@@ -304,7 +304,8 @@ const SECTIONS: Array<{ id: string; label: string; icon: IconName }> = [
 export interface ShareInfo {
   studentId: string;
   studentName: string;
-  parentEmail: string;
+  /** Not used: the share sheet asks the server for the parent email on record. */
+  parentEmail?: string;
 }
 
 export interface ResultsViewProps {
@@ -671,7 +672,6 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
             timeLimitMs: test.timeLimitMs,
           }}}
           studentId={shareInfo.studentId}
-          parentEmail={shareInfo.parentEmail || undefined}
           onClose={onCloseShare}
         />
       )}
