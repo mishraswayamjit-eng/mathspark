@@ -14,6 +14,13 @@
  *   has the wrong number of digits; a grown square's pieces add to the gap; the gap
  *   backwards is odd and (g − 1) ÷ 2 squared plus g is the next square; every option has
  *   one verdict and exactly one fits; a root equation's root is b − a and its check holds.
+ *   Added Dec 2026: blocks of 10 by 10 only for a tens square from 20 to 90, (side ÷ 10)
+ *   rows of them, counted only when all there (4b); a tens root is read off its blocks
+ *   (6b); a digit puzzle's square uses exactly the digits given (10b); "N − ? = the
+ *   greatest m-digit square" has an m-digit target with a longer square above it (10c);
+ *   a last-two-digits knock-out only for a number ending in 5 but not 25 (13b); two
+ *   squares draw exactly their two sides (15b); a number from a sum or difference of
+ *   squares draws the squares the question gives (15c).
  *   Answer (16, 18): the answer is worked out again here from the question's own numbers
  *   and must be the scene's; it is ringed; every number comes from something really on
  *   the board, and a single copy is the same number as what it copies.
@@ -171,9 +178,27 @@ export function answerFor(scene: SquareScene): number {
       const fit = opts.filter((o) => (g.not ? Number.isNaN(rootOf(o)) : !Number.isNaN(rootOf(o))));
       return fit.length === 1 ? fit[0] : NaN;
     }
+    case 'twoSquares': {
+      const a = num(g.n) * num(g.n);
+      const b = num(g.m) * num(g.m);
+      return g.minus ? Math.abs(a - b) : a + b;
+    }
+    case 'rootOfSum': return rootOf(squareFromSum(scene));
     default: return NaN;
   }
 }
+
+/** A number from its square: the square it must have, n² + m², m² − n² or k + n². */
+export function squareFromSum(scene: SquareScene): number {
+  const g = scene.given;
+  const n = whole(g.n) ? g.n : NaN;
+  if (g.m === undefined) return (whole(g.k) ? g.k : NaN) + n * n;
+  const m = whole(g.m) ? g.m : NaN;
+  return g.minus ? m * m - n * n : n * n + m * m;
+}
+
+/** Goals whose answer is a root found on the board (with N the number rooted). */
+const ROOTED = new Set(['root', 'rootOfSum']);
 
 const num = (t: SquareToken | undefined): number => (t && /^\d+$/.test(t.text) ? Number(t.text) : NaN);
 
@@ -182,10 +207,12 @@ function pictureKey(scene: SquareScene, p: Picture): number | null {
   switch (p.kind) {
     case 'tiles':
     case 'strips': return p.side;
+    // A tens root draws its blocks from the number (900); a tens square from its side.
+    case 'blocks': return ROOTED.has(scene.goal) && p.unknown ? p.side * p.side : p.side;
     case 'fence': return p.pin;
     case 'grow':
       if (p.how === 'gap') return 2 * p.from + 1;
-      return scene.goal === 'root' ? p.to * p.to : p.from;
+      return ROOTED.has(scene.goal) ? p.to * p.to : p.from;
     default: return null;
   }
 }
@@ -285,6 +312,17 @@ function check(scene: SquareScene, bad: (msg: string) => void): void {
         const lm = /^label(\d)$/.exec(f);
         return lm ? label(Number(lm[1])) : NaN;
       }
+      case 'blocks': {
+        const d = p.side / 10;
+        const filled = ps.fill >= d;
+        if (f === 'side') return p.unknown && ps.side === undefined ? NaN : p.side;
+        if (f === 'blocks') return filled ? d : NaN;
+        if (f === 'unit') return filled ? 10 : NaN;
+        if (f === 'block') return filled ? 100 : NaN;
+        if (f === 'count') return ps.count !== undefined ? Number(ps.count) : NaN;
+        if (f === 'total') return ps.total !== undefined ? Number(ps.total) : NaN;
+        return NaN;
+      }
       case 'fence':
         if (f === 'pin') return ps.pinned ? p.pin : NaN;
         if (f === 'hop') return ps.hop ? Number(ps.hop.label) : NaN;
@@ -309,12 +347,13 @@ function check(scene: SquareScene, bad: (msg: string) => void): void {
         return NaN;
       }
       case 'options': {
-        const om = /^(opt|last|root)(\d)$/.exec(f);
+        const om = /^(opt|last|two|root)(\d)$/.exec(f);
         if (!om) return NaN;
         const o = p.values[Number(om[2])];
         if (o === undefined) return NaN;
         if (om[1] === 'opt') return o;
         if (om[1] === 'last') return o % 10;
+        if (om[1] === 'two') return o % 100;
         return rootOf(o);
       }
       default: return NaN;
@@ -377,8 +416,15 @@ function check(scene: SquareScene, bad: (msg: string) => void): void {
           if (op.from.length === 1 && key !== null && valueOf(op.from[0]) !== key) bad(`${where}: picture ${p.id} is not drawn from ${op.from[0]}`);
           if (op.from.length === 1 && p.kind === 'digits' && valueOf(op.from[0]) % 10 !== p.lastDigit) bad(`${where}: the last-digit card is not for its number`);
         }
-        if (op.op === 'count' && (p.kind !== 'tiles' || Number(op.text) !== p.side * p.side)) bad(`${where}: the count ${op.text} is not the tiles'`);
-        if (op.op === 'fill' && (p.kind !== 'tiles' || op.rows < 1 || op.rows > p.side)) bad(`${where}: fills rows that are not there`);
+        if (op.op === 'count' && p.kind === 'blocks') {
+          // Rule 4b: blocks of 10 by 10, (side ÷ 10) rows of (side ÷ 10), counted once they are all there.
+          const d = p.side / 10;
+          if (Number(op.text) !== d * d) bad(`${where}: the count ${op.text} is not the blocks'`);
+          if ((state.pics[p.id]?.fill ?? 0) < d) bad(`${where}: the blocks are counted before they are all there`);
+        } else if (op.op === 'count' && (p.kind !== 'tiles' || Number(op.text) !== p.side * p.side)) bad(`${where}: the count ${op.text} is not the tiles'`);
+        if (op.op === 'fill' && p.kind === 'blocks') {
+          if (op.rows < 1 || op.rows > p.side / 10) bad(`${where}: fills rows of blocks that are not there`);
+        } else if (op.op === 'fill' && (p.kind !== 'tiles' || op.rows < 1 || op.rows > p.side)) bad(`${where}: fills rows that are not there`);
         if (op.op === 'cut' && !((p.kind === 'strips' && !p.roundUp) || (p.kind === 'tiles' && p.cutAfter))) bad(`${where}: cuts a picture with no split`);
         if (op.op === 'label') {
           const parts = p.kind === 'strips' ? p.parts : p.kind === 'tiles' && p.cutAfter ? [p.cutAfter, p.side - p.cutAfter] : [];
@@ -389,11 +435,11 @@ function check(scene: SquareScene, bad: (msg: string) => void): void {
         if (op.op === 'whole' && (p.kind !== 'strips' || !p.roundUp || Number(op.text) !== p.side * (p.side + p.roundUp))) bad(`${where}: the whole round-up rectangle is not ${op.text}`);
         if (op.op === 'trim' && (p.kind !== 'strips' || !p.roundUp)) bad(`${where}: trims a square that was not rounded up`);
         if (op.op === 'total') {
-          const side = p.kind === 'tiles' || p.kind === 'strips' ? p.side : NaN;
+          const side = p.kind === 'tiles' || p.kind === 'strips' || p.kind === 'blocks' ? p.side : NaN;
           if (Number(op.text) !== side * side) bad(`${where}: the whole square is ${side * side}, not ${op.text}`);
           if (p.kind === 'strips' && p.roundUp && !(state.pics[p.id]?.trimmed || (frame.stage ?? []).some((o) => o.op === 'trim'))) bad(`${where}: a total before the extra columns go`);
         }
-        if (op.op === 'side' && ((p.kind !== 'tiles' && p.kind !== 'strips') || !p.unknown || Number(op.text) !== p.side)) bad(`${where}: names a side that is not ${op.text}`);
+        if (op.op === 'side' && ((p.kind !== 'tiles' && p.kind !== 'strips' && p.kind !== 'blocks') || !p.unknown || Number(op.text) !== p.side)) bad(`${where}: names a side that is not ${op.text}`);
         if (op.op === 'hop') {
           if (p.kind !== 'fence') bad(`${where}: a hop off a fence`);
           else {
@@ -499,6 +545,10 @@ function pictureRules(scene: SquareScene, p: Picture, state: SquareBoardState, v
       }
       break;
     }
+    case 'blocks':
+      // Rule 4b: a tens square only, 20 to 90 on a side, in blocks of 10 by 10.
+      if (!whole(p.side) || p.side % 10 !== 0 || p.side < 20 || p.side > 90) bad(`${where}: blocks of 10 only for a tens square from 20 to 90`);
+      break;
     case 'fence': {
       for (const m of p.marks) if (m.square !== m.side * m.side) bad(`${where}: ${m.side} × ${m.side} is not ${m.square}`);
       const order = p.marks.filter((m) => m.role !== 'test').map((m) => m.square);
@@ -539,6 +589,8 @@ function pictureRules(scene: SquareScene, p: Picture, state: SquareBoardState, v
           const oneZero = e === 0 && o % 100 !== 0;
           if (![2, 3, 7, 8].includes(e) && !oneZero) bad(`${where}: ${o}'s last digit does not settle it`);
         }
+        // Rule 13b: (10a + 5) × (10a + 5) = 100 × a × (a + 1) + 25, so a square ending in 5 ends in 25.
+        if (verdict === 'lastTwo' && !(o % 10 === 5 && o % 100 !== 25)) bad(`${where}: ${o}'s last two digits do not settle it`);
         if (verdict === 'gap') {
           const fence = scene.pictures.find((q) => q.kind === 'fence' && q.pin === o);
           if (!fence || fence.kind !== 'fence') bad(`${where}: ${o} is said to be in a gap with no squares around it`);
@@ -556,17 +608,34 @@ function pictureRules(scene: SquareScene, p: Picture, state: SquareBoardState, v
   }
 }
 
-/** Rules that tie a goal's pictures to its numbers (5 to 14). */
+/** Rules that tie a goal's pictures to its numbers (5 to 15c). */
 function goalRules(scene: SquareScene, value: number, bad: (msg: string) => void): void {
   const g = scene.given;
   const fences = scene.pictures.filter((p): p is Extract<Picture, { kind: 'fence' }> => p.kind === 'fence');
-  const N = Number(g.N);
-  if (scene.goal === 'root') {
+  const N = scene.goal === 'rootOfSum' ? squareFromSum(scene) : Number(g.N);
+  // These two come first: the root rules below stop at the first missing fence.
+  if (scene.goal === 'rootOfSum') {
+    // Rule 15c: the squares the question gives are drawn, each with its own side.
+    const sides = scene.pictures.filter((p) => p.kind === 'tiles' || p.kind === 'strips' || (p.kind === 'blocks' && !p.unknown)).map((p) => (p as { side: number }).side);
+    const want = g.m === undefined ? [Number(g.n)] : [Number(g.n), Number(g.m)];
+    if (want.some((x) => !sides.includes(x)) || (g.m !== undefined && g.k !== undefined)) bad('rule 15c: a square the question gives is not drawn');
+  }
+  if (scene.goal === 'twoSquares') {
+    // Rule 15b: exactly two squares are drawn, one for each side in the question.
+    const sides = scene.pictures.filter((p) => p.kind === 'tiles' || p.kind === 'strips' || p.kind === 'blocks').map((p) => (p as { side: number }).side).sort((a, b) => a - b);
+    const want = [Number(g.n), Number(g.m)].sort((a, b) => a - b);
+    if (sides.join() !== want.join() || want[0] === want[1]) bad('rule 15b: the two squares drawn are not the two sides');
+  }
+  if (ROOTED.has(scene.goal)) {
     const r = value;
     if (r * r !== N) bad(`rule 5: ${r} × ${r} is not ${N}`);
     const walk = scene.pictures.find((p) => p.kind === 'grow');
+    const blocks = scene.pictures.find((p) => p.kind === 'blocks' && p.unknown);
     if (walk && walk.kind === 'grow') {
       if (walk.to !== r || walk.from !== r - 1 || !((r - 1) * (r - 1) < N)) bad('rule 8: the walk is not two squares next door');
+    } else if (blocks && blocks.kind === 'blocks') {
+      // Rule 6b: a tens root is read off its blocks of 100: the side is the root, a whole number of tens.
+      if (blocks.side !== r || r % 10 !== 0 || blocks.side * blocks.side !== N) bad('rule 6b: the blocks are not the tens square of the number');
     } else {
       const F = fences[0];
       const fa = F?.marks.find((m) => m.id === 'fa');
@@ -594,12 +663,23 @@ function goalRules(scene: SquareScene, value: number, bad: (msg: string) => void
       if (F.pin !== N) bad('rule 9: the pin is not the number');
       if (g.add ? !(o.square < N && N < t.square) : !(t.square < N && N < o.square)) bad('rule 9: the target is not the square the direction asks for');
       if (Math.abs(t.square - N) !== value || value <= 0) bad('rule 9: the gap is not the distance to the target');
+      // Rule 10c: "N − ? = the greatest m-digit square": the target has m digits and the square above it more.
+      if (g.digits !== undefined) {
+        const m = Number(g.digits);
+        if (g.add || String(t.square).length !== m || String(o.square).length <= m || o.side !== t.side + 1) bad(`rule 10c: ${t.square} is not the greatest square with ${m} digits`);
+      }
     } else {
       const m = Number(g.digits);
       const digitsOf = (x: number) => String(x).length;
       if (digitsOf(t.square) !== m) bad(`rule 10: ${t.square} does not have ${m} digits`);
       if (digitsOf(o.square) === m) bad(`rule 10: ${o.square} also has ${m} digits`);
       if (t.square !== value) bad('rule 10: the target is not the answer');
+      // Rule 10b: a digit puzzle: the square uses exactly the digits given.
+      if (g.uses !== undefined) {
+        const want = Array.isArray(g.uses) ? [...g.uses].sort((a, b) => a - b).join() : '';
+        const have = String(t.square).split('').sort().join();
+        if (want !== have) bad(`rule 10b: ${t.square} does not use the digits ${String(g.uses)}`);
+      }
     }
   }
   if (scene.goal === 'grow') {

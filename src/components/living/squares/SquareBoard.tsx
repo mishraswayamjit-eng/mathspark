@@ -136,21 +136,23 @@ export default function SquareBoard({ scene, cursor, cursorKey, animate, reduced
   const sz = sizesFor(box.w);
   const side = box.w >= SIDE_BY_SIDE_FROM;
   const pad = side ? 14 : 8;
-  const lh = Math.round(sz.num * 1.42);
+  // Rows a little closer on a phone, where height is short (26px for 20px numbers).
+  const lh = Math.round(sz.num * (side ? 1.42 : 1.32));
   const notePx = Math.max(20, Math.round(sz.num * 0.9));
   const noteLh = Math.round(notePx * 1.3);
   const frame = frameAt(scene, cursor);
 
   // ── Where things go ──
-  // On a phone the working gets the room its rows need by the end of the scene (between
-  // 38% and 50% of the height, the same at every move), the picture the rest.
+  // On a phone the working gets the room its rows need by the end of the scene (at least
+  // 30% of the height, at most 50% or four one-line rows, the same at every move), the
+  // picture the rest.
   const endRowsH = useMemo(() => {
     const w = box.w - 2 * pad - sz.num * 1.6;
     return scene.lines.reduce((a, ln) => a + (ln.tokens ? wrapRow(ln.tokens, w, sz.num, measure).length * lh + 6 : 0), 0);
   }, [scene, box.w, pad, sz.num, lh, measure]);
   const inner = box.h - 2 * pad - 6;
   const crowded = scene.pictures.some((p) => p.kind === 'options');
-  const phonePicH = Math.round(inner - Math.min(inner * (crowded ? 0.32 : 0.5), Math.max(inner * (crowded ? 0.3 : 0.38), endRowsH)));
+  const phonePicH = Math.round(inner - Math.min(crowded ? inner * 0.32 : Math.min(inner * 0.5, 4 * (lh + 6) + 2), Math.max(inner * 0.3, endRowsH)));
   const picArea = side
     ? { x: pad, y: pad, w: Math.round(box.w * 0.55) - pad, h: box.h - 2 * pad }
     : { x: pad, y: pad, w: box.w - 2 * pad, h: phonePicH };
