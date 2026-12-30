@@ -342,6 +342,13 @@ export interface AverageJoinFact {
 export interface CombineFact {
   chip: string;
   sym: '+' | '−';
+  /**
+   * Round three (number-round3.md): both deposits together (written in the ledger as the sum of
+   * the two accounts' deposits), and the chip with everything that comes back (the deposits and
+   * the interest). Only with '+'.
+   */
+  deposits?: Q;
+  amount?: string;
 }
 
 /**

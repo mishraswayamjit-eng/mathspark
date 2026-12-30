@@ -306,6 +306,14 @@ export interface InterestTwoParams extends Base {
   years: number;
   /** Both interests together, or how much more the first earns. */
   sym: '+' | '−';
+  /**
+   * Round three of the number chapters (design/living-maths/boards/number-round3.md): after the
+   * interest together, the deposits together, then everything that comes back (the amount),
+   * ringed. Only with '+'. Left out, the scene is exactly as before.
+   */
+  withDeposits?: boolean;
+  /** With withDeposits: the deposits are put together before the interest, as the lesson does. */
+  depositsFirst?: boolean;
 }
 
 /**
@@ -326,20 +334,26 @@ export function buildInterestTwo(p: InterestTwoParams): BarScene | null {
     { id: 'B', name: p.accounts[1].name, scale: 'b', parts: run('b', b.T, R.ONE) },
   ];
   const braces: BraceDef[] = bars.map((bar, i) => ({ id: braceIds[i], bar: bar.id, parts: bar.parts.map((x) => x.id), place: 'below' as const }));
-  const TOTAL: BarChip = { id: 't', prefix: '₹', suffix: p.sym === '+' ? ' in all' : ' more' };
+  if (p.withDeposits && p.sym !== '+') return null;
+  const TOTAL: BarChip = { id: 't', prefix: '₹', suffix: p.sym === '+' ? (p.withDeposits ? ' earned' : ' in all') : ' more' };
+  const AMOUNT: BarChip = { id: 'm', prefix: '₹', suffix: ' back' };
   const sc: BarScene = {
     board: 'bar', id: p.id,
     title: p.sym === '+' ? `Interest from two accounts in ${yearsWord(a.T)}, together` : `How much more one account earns in ${yearsWord(a.T)}`,
     unit: RUPEES, perUnit: a.Y, bars, braces, givens: p.givens, answer: { brace: 'chip:t', value: total }, lines: [],
-    large: true, scales, chips: [TOTAL],
+    large: true, scales, chips: p.withDeposits ? [TOTAL, AMOUNT] : [TOTAL],
     facts: {
       interest: [
         { deposit: a.P, rate: a.R, years: a.T, interest: a.I, strip: 'A' },
         { deposit: b.P, rate: b.R, years: b.T, interest: b.I, strip: 'B' },
       ],
-      combine: { chip: 't', sym: p.sym },
+      combine: { chip: 't', sym: p.sym, ...(p.withDeposits ? { deposits: R.add(a.P, b.P), amount: 'm' } : {}) },
     },
   };
+  if (p.withDeposits) {
+    sc.title = `Two accounts after ${yearsWord(a.T)}: everything that comes back`;
+    sc.answer = { brace: 'chip:m', value: R.add(R.add(a.P, b.P), total) };
+  }
   const solve: BarFrame[] = [];
   [a, b].forEach((acc, i) => {
     const s = strings(acc);
@@ -376,6 +390,30 @@ export function buildInterestTwo(p: InterestTwoParams): BarScene | null {
     ledger: `${sa.I} ${p.sym} ${sb.I} = ${tt}`,
     ring: 'chip:t',
   });
+  if (p.withDeposits) {
+    // Everything comes out: the deposits come back with the interest.
+    delete solve[solve.length - 1].ring;
+    const dep = R.add(a.P, b.P);
+    const all = R.add(dep, total);
+    const dt = num(dep);
+    const at = num(all);
+    if (dt === null || at === null) return null;
+    const depFrame: BarFrame = {
+      say: `All the money comes out of both banks, so the deposits come back too: ${sa.P} and ${sb.P} make ${dt} rupees.`,
+      note: { text: `${sa.P} + ${sb.P}` },
+      chip: { id: 'm', value: dep, text: chipText(AMOUNT, dep) },
+      ledger: `${sa.P} + ${sb.P} = ${dt}`,
+    };
+    if (p.depositsFirst) solve.splice(solve.length - 1, 0, depFrame);
+    else solve.push(depFrame);
+    solve.push({
+      say: `The deposits and the interest together: ${dt} and ${tt} make ${at} rupees. That is everything that comes back.`,
+      note: { text: `${dt} + ${tt}`, from: ['chip:m', 'chip:t'] },
+      chip: { id: 'm', value: all, text: chipText(AMOUNT, all) },
+      ledger: `${dt} + ${tt} = ${at}`,
+      ring: 'chip:m',
+    });
+  }
   const firstCheck = checkFrame(a);
   delete firstCheck.tick;
   sc.lines = [{ kind: 'solve', frames: solve }, { kind: 'check', frames: [firstCheck, checkFrame(b)] }];

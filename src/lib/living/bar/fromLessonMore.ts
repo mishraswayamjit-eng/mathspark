@@ -25,17 +25,17 @@ import { buildInterestPrincipal, buildInterestRate, buildInterestTime, buildInte
 // ── Reading the story ────────────────────────────────────────────────────────
 
 /** The story up to (not including) the beat of this line: what the child has heard. */
-function storyBefore(beats: TeachBeat[], line: Line): string {
+export function storyBefore(beats: TeachBeat[], line: Line): string {
   return storyText(beats, line.beat);
 }
 
 /** The number appears in the story, as a number on its own (not inside a longer one). */
-function told(story: string, v: Q): boolean {
+export function told(story: string, v: Q): boolean {
   return numbersOf(story).some((n) => Math.abs(n - R.toNumber(v)) < 1e-9);
 }
 
 /** A per cent the story states: "4% a year", "5% p.a.". */
-function toldPct(story: string, v: Q): boolean {
+export function toldPct(story: string, v: Q): boolean {
   const t = String(R.toNumber(v)).replace('.', '\\.');
   return new RegExp(`(^|[^\\d.])${t}\\s*%`).test(story);
 }
@@ -53,7 +53,7 @@ function toldYears(story: string, T: number): boolean {
   return Array.from(found).every((n) => n === T || n === 1);
 }
 
-function keyedOne(keyed: string): number | null {
+export function keyedOne(keyed: string): number | null {
   const n = numbersIn(keyed);
   return n.length === 1 ? n[0] : null;
 }
@@ -65,14 +65,14 @@ function match(scene: Match['scene'], line: Line, reached: Line, value: Q): Matc
 }
 
 /** The first line a scene replaces: the earliest of the ops it reads. */
-function firstOf(ops: Array<Op | undefined>): Op {
+export function firstOf(ops: Array<Op | undefined>): Op {
   return ops.filter((o): o is Op => !!o).reduce((m, o) => (o.i < m.i ? o : m));
 }
 
 // ── Simple interest, one account ─────────────────────────────────────────────
 
 /** The interest from the amount: "A − P = I", with A told and P the deposit. */
-function amountOp(ops: Op[], P: Q, story: (o: Op) => string, before: number): Op | undefined {
+export function amountOp(ops: Op[], P: Q, story: (o: Op) => string, before: number): Op | undefined {
   return ops.find((o) => o.i < before && isOp(o, '−', undefined, P) && told(story(o), o.a));
 }
 
@@ -199,7 +199,7 @@ const interestAmount: Recipe = (beats, lines, id, keyed) => {
 // ── Simple interest, two accounts ────────────────────────────────────────────
 
 /** The bank ("Bank A") the story names last before it first states this per cent, within a short clause. */
-function bankBefore(story: string, v: Q): string | null {
+export function bankBefore(story: string, v: Q): string | null {
   const t = String(R.toNumber(v)).replace('.', '\\.');
   const m = new RegExp(`(^|[^\\d.])${t}\\s*%`).exec(story);
   if (!m) return null;
@@ -208,10 +208,10 @@ function bankBefore(story: string, v: Q): string | null {
   return banks.length > 0 ? `Bank ${banks[banks.length - 1][1]}` : null;
 }
 
-interface Earned { yOp: Op; iOp: Op; hOp?: Op; P: Q; rate: Q; T: Q }
+export interface Earned { yOp: Op; iOp: Op; hOp?: Op; P: Q; rate: Q; T: Q }
 
 /** "H × R = Y" then "Y × T = I": one account's interest, read back from I. */
-function earned(ops: Op[], I: Q, before: number, story: (o: Op) => string): Earned[] {
+export function earned(ops: Op[], I: Q, before: number, story: (o: Op) => string): Earned[] {
   const out: Earned[] = [];
   for (const iOp of ops.filter((o) => o.i < before && isOp(o, '×', undefined, undefined, I))) {
     for (const [Y, T] of [[iOp.a, iOp.b], [iOp.b, iOp.a]] as Array<[Q, Q]>) {

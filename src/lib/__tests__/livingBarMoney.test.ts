@@ -64,6 +64,9 @@ function recompute(s: BarScene): number | null {
     case 'interestPrincipal': { const a = f!.interest![0]; return (R.toNumber(a.interest!) * 100) / (R.toNumber(a.rate) * a.years!); }
     case 'interestTwo': {
       const [a, b] = f!.interest!.map((x) => (R.toNumber(x.deposit) * R.toNumber(x.rate) * x.years!) / 100);
+      // Number round three (number-round3.md): a scene that also brings the deposits back
+      // answers deposits plus interest, so the plain sum of the two deposits is added here.
+      if (f!.combine!.amount) return f!.interest!.reduce((t, x) => t + R.toNumber(x.deposit), 0) + a + b;
       return f!.combine!.sym === '+' ? a + b : a - b;
     }
     case 'percentBack': {

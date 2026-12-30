@@ -33,6 +33,7 @@ import { barProblems } from './checks';
 import { MORE_RECIPES } from './fromLessonMore';
 import { MIXED_RECIPES } from './fromLessonMixed';
 import { MIXED3_RECIPES } from './fromLessonMixed3';
+import { INTEREST3_RECIPES } from './fromLessonInterest3';
 import { buildBags, buildInterest, buildPercent, buildProportion, buildRatio, buildUnitCost, COUNT, RUPEES } from './recipes';
 import type { BarScene, BarUnit } from './types';
 
@@ -263,6 +264,8 @@ function recipesFor(node: string | undefined): Recipe[] {
   // The second round of mixed stories (fromLessonMixed.ts) is tried in gr5_mixed only, after the rest.
   // The third round (fromLessonMixed3.ts) comes after the second, so nothing served before changes.
   if (node === 'gr5_mixed') return [...MORE_RECIPES, ...MIXED_RECIPES, ...MIXED3_RECIPES];
+  // Round three of the number chapters (fromLessonInterest3.ts): gr5_interest only, after the rest.
+  if (node === 'gr5_interest') return [...RECIPES, ...MORE_RECIPES, ...INTEREST3_RECIPES];
   return node !== undefined && !FIRST_NODES.has(node) ? MORE_RECIPES : [...RECIPES, ...MORE_RECIPES];
 }
 

@@ -121,6 +121,31 @@ export function factProblems(scene: BarScene): string[] {
       const want = f.combine.sym === '+' ? R.add(a.interest, b.interest) : R.sub(a.interest, b.interest);
       if (R.sign(want) <= 0 || !R.eq(chip.value, want)) out.push(`the two accounts make ${R.toNumber(want)}, not ${R.toNumber(chip.value)}`);
     }
+    // Round three (number-round3.md): everything that comes back from both banks.
+    const { deposits, amount } = f.combine;
+    if (deposits !== undefined || amount !== undefined) {
+      const at = (id: string) => frames.findIndex((fr) => fr.chip?.id === id);
+      const mv = amount === undefined ? undefined : frames.filter((fr) => fr.chip?.id === amount).pop()?.chip?.value;
+      if (deposits === undefined || amount === undefined || f.combine.sym !== '+') {
+        out.push('everything back needs both deposits, the amount chip, and the interest put together');
+      } else if (a?.interest && b?.interest && chip) {
+        // N1: the deposits are the two accounts' deposits together, written as working (in the
+        // ledger, before the amount) exactly as "deposit + deposit = both".
+        // The amount chip is first written with the deposits alone (they come back first).
+        const sumLine = `${num(a.deposit)} + ${num(b.deposit)} = ${num(deposits)}`;
+        const depAt = frames.findIndex((fr) => fr.ledger === sumLine);
+        const firstM = frames.find((fr) => fr.chip?.id === amount)?.chip;
+        if (!R.eq(deposits, R.add(a.deposit, b.deposit))) out.push('both deposits together are not the two deposits');
+        else if (depAt < 0) out.push(`the deposits are never put together as working ("${sumLine}")`);
+        else if (frames[depAt].chip?.id !== amount || !firstM || !R.eq(firstM.value, deposits)) out.push('the deposits are not the first thing that comes back');
+        // N2: everything back is the deposits and the interest together.
+        if (mv === undefined || !R.eq(mv, R.add(deposits, chip.value))) out.push('everything back is not the deposits and the interest together');
+        // N3: it is worked out last, after both, and it is what the scene rings.
+        const last = frames.length - 1 - [...frames].reverse().findIndex((fr) => fr.chip?.id === amount);
+        if (at(amount) < 0 || last < depAt || last < at(f.combine.chip)) out.push('everything back is written before the deposits or the interest');
+        if (scene.answer.brace !== 'chip:' + amount || mv === undefined || !R.eq(scene.answer.value, mv)) out.push('the scene does not ring everything back');
+      }
+    }
   }
 
   // ── Per cents of a stated base ─────────────────────────────────────────────
