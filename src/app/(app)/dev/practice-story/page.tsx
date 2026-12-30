@@ -26,7 +26,9 @@ import type { LadderInfo } from '@/lib/practice/ladderTypes';
  * questions in every state, plus the hint system, the steps, the result
  * panels and the full-screen moments. No database, no sign-in, nothing is
  * posted. Pick a state with ?state=… (open, hint, retry, right, shown, missed,
- * katex, long, ladder, review, parts, intro, reviewIntro, end). This page is
+ * katex, long, ladder, review, parts, intro, reviewIntro, end,
+ * endCapped: the end screen on a day the XP cap was reached, endChapterDone: a picked
+ * chapter whose questions have all been seen). This page is
  * not the session: the session's own handlers are not here, only its parts.
  */
 
@@ -108,11 +110,11 @@ const LADDER: LadderInfo = {
 
 type StoryState =
   | 'open' | 'hint' | 'retry' | 'right' | 'shown' | 'missed' | 'katex' | 'long' | 'ladder'
-  | 'review' | 'parts' | 'intro' | 'reviewIntro' | 'end';
+  | 'review' | 'parts' | 'intro' | 'reviewIntro' | 'end' | 'endCapped' | 'endChapterDone';
 
 const STATES: StoryState[] = [
   'open', 'hint', 'retry', 'right', 'shown', 'missed', 'katex', 'long', 'ladder',
-  'review', 'parts', 'intro', 'reviewIntro', 'end',
+  'review', 'parts', 'intro', 'reviewIntro', 'end', 'endCapped', 'endChapterDone',
 ];
 
 export default function PracticeStoryPage() {
@@ -134,7 +136,9 @@ function Story() {
   if (state === 'reviewIntro') {
     return <ReviewIntroScreen count={3} onStart={() => {}} />;
   }
-  if (state === 'end') {
+  if (state === 'end' || state === 'endCapped' || state === 'endChapterDone') {
+    const capped = state === 'endCapped';
+    const chapterDone = state === 'endChapterDone';
     return (
       <SessionEndScreen
         results={[
@@ -143,10 +147,14 @@ function Story() {
           { questionId: 'c', questionText: '', wasCorrect: false, selectedAnswer: 'C', correctAnswer: 'A' },
           { questionId: 'd', questionText: '', wasCorrect: true, selectedAnswer: 'D', correctAnswer: 'D' },
         ]}
-        totalXp={60}
+        totalXp={capped ? 0 : 60}
+        xpCapped={capped}
         topicName="Fractions"
         topicId="gr5_fractions"
         onPractiseAgain={() => {}}
+        chapterName={chapterDone ? 'Fraction word problems' : undefined}
+        chapterAllSeen={chapterDone}
+        anotherChapterHref={chapterDone ? '/topic/gr5_fractions#pick-a-chapter' : undefined}
         shareData={{ studentId: 'story', studentName: 'Aanya', topicName: 'Fractions', parentEmail: '' }}
       />
     );

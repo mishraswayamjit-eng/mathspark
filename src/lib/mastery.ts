@@ -1,12 +1,14 @@
 import { prisma } from './db';
 import type { MasteryLevel } from '@/types';
 import { istDayStart } from './sharedUtils';
+import { masteryLevelFrom } from './masteryRule';
 
 /**
- * Recalculate mastery from the student's last 10 attempts on a topic.
- *   >= 80% correct → Mastered
- *   >= 40% correct → Practicing
- *   <  40% correct → NotStarted
+ * Recalculate mastery from the student's last 10 first tries on a topic, by the
+ * one rule in ./masteryRule.ts (`masteryLevelFrom`):
+ *   >= 80% correct, from at least 5 counted tries → Mastered
+ *   >= 40% correct                                → Practicing
+ *   <  40% correct                                → NotStarted
  */
 // India has one time zone and no daylight saving: UTC + 5:30.
 const IST_OFFSET_MS = 330 * 60 * 1000;
@@ -99,13 +101,12 @@ export async function calculateMastery(
     select: { isCorrect: true, questionId: true, createdAt: true },
   });
   const recent = await firstTriesForMastery(studentId, topicId, read);
+  return masteryFromFirstTries(recent);
+}
 
-  if (recent.length === 0) return 'NotStarted';
-
-  const ratio = recent.filter((a) => a.isCorrect).length / recent.length;
-  if (ratio >= 0.8) return 'Mastered';
-  if (ratio >= 0.4) return 'Practicing';
-  return 'NotStarted';
+/** The mastery level for a topic from its counted first tries (see lastTenFirstTries). */
+export function masteryFromFirstTries(firstTries: ReadonlyArray<{ isCorrect: boolean }>): MasteryLevel {
+  return masteryLevelFrom(firstTries.filter((a) => a.isCorrect).length, firstTries.length);
 }
 
 // Coalesce concurrent recomputes per (student, topic). `updateProgress` is
@@ -132,12 +133,7 @@ async function recomputeProgress(studentId: string, topicId: string): Promise<vo
 
   // Derive mastery from the last 10 first tries (see lastTenFirstTries)
   const recent = await firstTriesForMastery(studentId, topicId, read);
-  let mastery: MasteryLevel = 'NotStarted';
-  if (recent.length > 0) {
-    const ratio = recent.filter((a) => a.isCorrect).length / recent.length;
-    if (ratio >= 0.8) mastery = 'Mastered';
-    else if (ratio >= 0.4) mastery = 'Practicing';
-  }
+  const mastery = masteryFromFirstTries(recent);
 
   await prisma.progress.upsert({
     where:  { studentId_topicId: { studentId, topicId } },

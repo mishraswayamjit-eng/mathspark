@@ -304,7 +304,8 @@ const SECTIONS: Array<{ id: string; label: string; icon: IconName }> = [
 export interface ShareInfo {
   studentId: string;
   studentName: string;
-  parentEmail: string;
+  /** Not used: the share sheet asks the server for the parent email on record. */
+  parentEmail?: string;
 }
 
 export interface ResultsViewProps {
@@ -464,7 +465,8 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
           <h3 className="font-display text-title text-ink">How each topic went</h3>
           <ul className="grid gap-3">
             {topicsStrongestFirst.map((t) => {
-              const band = masteryBand(t.accuracy * 100);
+              // This test's answers in the topic only: with fewer than 5 the best shown is "Strong" (masteryRule.ts).
+              const band = masteryBand(t.accuracy * 100, t.total);
               return (
                 <li key={t.topicId} className="bg-card border-2 border-line rounded-card px-4 py-3 flex items-start gap-3">
                   <TopicSticker topic={t.topicId} size="sm" className="mt-1" />
@@ -478,7 +480,7 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
                     <BandMeter fraction={t.accuracy} barClass={band.bar} />
                     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                       {/* Mastery in ink: topic colours never mark a result */}
-                      <MasteryDots pct={t.accuracy * 100} />
+                      <MasteryDots pct={t.accuracy * 100} attempted={t.total} />
                       <p className="text-caption font-bold text-ink-muted">{t.correct}/{t.total} correct · avg {formatMs(t.avgTimeMs)}</p>
                     </div>
                   </div>
@@ -495,7 +497,7 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
           <h3 className="font-display text-title text-ink">Easy, medium and hard</h3>
           {diffBreakdown.map(({ diff, correct, total: t }) => {
             const fraction = t > 0 ? correct / t : 0;
-            const band = masteryBand(fraction * 100, t > 0);
+            const band = masteryBand(fraction * 100, t);
             return (
               <Card key={diff}>
                 <div className="flex justify-between items-center gap-2 mb-2">
@@ -671,7 +673,6 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
             timeLimitMs: test.timeLimitMs,
           }}}
           studentId={shareInfo.studentId}
-          parentEmail={shareInfo.parentEmail || undefined}
           onClose={onCloseShare}
         />
       )}

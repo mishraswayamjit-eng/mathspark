@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { getAchievedMilestone, getMilestoneProgress } from '@/lib/flashcardXP';
 import { creditCappedXP, ensureCurrentWeekLeague } from '@/lib/leaderboard';
+import { heldBackByDailyCap } from '@/lib/xpCapNote';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { checkRateLimit } from '@/lib/rateLimit';
@@ -92,7 +93,7 @@ export async function POST(req: Request) {
         })
       : null;
 
-    const { session, milestoneXP, milestoneToday } = await prisma.$transaction(async (tx) => {
+    const { session, milestoneXP, milestoneToday, milestoneCapped } = await prisma.$transaction(async (tx) => {
       // Lock this child's daily-log row, so two sessions saved at once are
       // handled one after the other and only the first can be the day's first.
       await tx.usageLog.upsert({
@@ -124,7 +125,11 @@ export async function POST(req: Request) {
         },
       });
 
-      return { session: created, milestoneXP: credited, milestoneToday: reached };
+      return {
+        session: created, milestoneXP: credited, milestoneToday: reached,
+        // Display only: the day's cap held some of the milestone bonus back.
+        milestoneCapped: reached && milestone ? heldBackByDailyCap(milestone.xpBonus, credited) : false,
+      };
     });
 
     const milestoneProgress = getMilestoneProgress(dailyStreak);
@@ -136,6 +141,7 @@ export async function POST(req: Request) {
       xp: {
         total: milestoneXP,
         milestoneBonus: milestoneXP,
+        capped: milestoneCapped,
       },
       streak: {
         days: dailyStreak,

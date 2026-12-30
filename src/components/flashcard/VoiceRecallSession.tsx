@@ -82,7 +82,7 @@ function VoiceComplete({
   cardsCorrect: number;
   duration: number;
   transitions: BoxTransition[];
-  sessionXP: { total: number; streakMultiplier: number; streakBonus: number } | null;
+  sessionXP: { total: number; streakMultiplier: number; streakBonus: number; capped?: boolean } | null;
   onPlayAgain: () => void;
   onDone: () => void;
   suggestions?: WhatsNextSuggestion[];
@@ -107,10 +107,11 @@ function VoiceComplete({
           : 'The more you say it, the better you remember!'
       }
       big={
-        sessionXP && sessionXP.total > 0 ? (
+        sessionXP ? (
           <XpEarned
             xp={sessionXP.total}
             note={sessionXP.streakBonus > 0 ? `(${sessionXP.streakMultiplier}x streak)` : undefined}
+            capped={sessionXP.capped}
           />
         ) : null
       }
@@ -185,6 +186,8 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
   const [xpTrigger, setXpTrigger] = useState(0);
   // Streak milestone bonus the server paid when the session was saved.
   const [milestoneXP, setMilestoneXP] = useState(0);
+  // The day's XP cap held some XP back (the server says so): display only.
+  const [xpCapped, setXpCapped] = useState(false);
   // The card already marked: a second tap before the next card shows is ignored.
   const answeredIndexRef = useRef(-1);
 
@@ -339,6 +342,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
             setTransitions((prev) => [...prev, transition]);
 
             // Track XP
+            if (data.xpCapped === true) setXpCapped(true);
             if (data.xpEarned > 0) {
               setAccumulatedXP((prev) => prev + data.xpEarned);
               setLastXP(data.xpEarned);
@@ -408,7 +412,10 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
     })
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
       .then((data) => {
-        if (data.ok && data.xp) setMilestoneXP(data.xp.milestoneBonus ?? 0);
+        if (data.ok && data.xp) {
+          setMilestoneXP(data.xp.milestoneBonus ?? 0);
+          if (data.xp.capped === true) setXpCapped(true);
+        }
       })
       .catch((err) => logError('[fetch]', err));
   }, [startTime, completed, correctCount]);
@@ -463,7 +470,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
         cardsCorrect={correctCount}
         duration={duration}
         transitions={transitions}
-        sessionXP={{ total: accumulatedXP + milestoneXP, streakMultiplier: 1, streakBonus: 0 }}
+        sessionXP={{ total: accumulatedXP + milestoneXP, streakMultiplier: 1, streakBonus: 0, capped: xpCapped }}
         onPlayAgain={() => {
           sessionSavedRef.current = false;
           answeredIndexRef.current = -1;
@@ -474,6 +481,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
           setAccumulatedXP(0);
           setLastXP(0);
           setMilestoneXP(0);
+          setXpCapped(false);
           setPhase('loading');
           loadDeck();
         }}

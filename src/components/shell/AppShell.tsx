@@ -37,6 +37,9 @@ import { isAppChromeHidden, isBottomNavHidden, isFocusPath } from '@/lib/navVisi
 //   --shell-bottom  height of the phone tabs including the safe area, or 0
 //                   when they are hidden or on tablet and laptop
 //   --content-max   set by PageColumn: 560px, or none on a wide page
+//   --shell-fab     phones only: the room kept at the bottom of <main> for the
+//                   floating "Ask Sparky" button, or 0 (set in globals.css,
+//                   "The floating Ask Sparky button")
 // Usage: `left-[var(--shell-left,0px)]`, `bottom-[var(--shell-bottom,0px)]`,
 // a toast centred on the content: `left-[calc(50%_+_var(--shell-left,0px)_/_2)]`.
 
@@ -73,9 +76,11 @@ export default function AppShell({ children, overlays }: AppShellProps) {
           : '[--shell-bottom:calc(70px_+_env(safe-area-inset-bottom,0px))] tab:[--shell-bottom:0px]',
       ].join(' ');
 
+  // `pb-[var(--shell-fab)]`: on a phone, room so the page's last card or button can
+  // be scrolled clear of the floating "Ask Sparky" button (0 where it is not shown).
   const mainPad = bare
     ? ''
-    : `tab:ml-[var(--shell-left)] tab:pl-14 tab:pr-7 ${focus ? '' : 'lap:pl-[92px] lap:pr-11'}`;
+    : `pb-[var(--shell-fab,0px)] tab:ml-[var(--shell-left)] tab:pl-14 tab:pr-7 ${focus ? '' : 'lap:pl-[92px] lap:pr-11'}`;
 
   return (
     <div data-look={look} data-shell={bare ? 'bare' : focus ? 'focus' : 'full'} className={vars}>

@@ -117,13 +117,13 @@ export function standingFor(node: StandingNode, data: TopicProgressData | null |
     const row = has(data.byNodeId, node.id) ? data.byNodeId[node.id] : null;
     const attempted = row ? row.attempted : 0;
     const pct = row && attempted > 0 ? clampPct(row.mastery * 100) : 0;
-    return { attempted, pct, band: masteryBand(pct, attempted > 0) };
+    return { attempted, pct, band: masteryBand(pct, attempted) };
   }
 
   const own = has(data.byTopicId, node.dbTopicId) ? data.byTopicId[node.dbTopicId] : null;
   const attempted = own ? Math.max(0, own.attempted) : 0;
   const pct = own && attempted > 0 ? clampPct((own.correct / attempted) * 100) : 0;
-  return { attempted, pct, band: masteryBand(pct, attempted > 0) };
+  return { attempted, pct, band: masteryBand(pct, attempted) };
 }
 
 /** The pill colour for a band (the shared row's tones). */

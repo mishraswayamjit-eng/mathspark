@@ -8,6 +8,7 @@ import IconButton from '@/components/ui/IconButton';
 import Icon, { type IconName } from '@/components/ui/Icon';
 import LoadingState from '@/components/ui/LoadingState';
 import { StatusPill, type RowTone } from '@/components/ui/ListRow';
+import { dailyXpCapLine } from '@/lib/xpCapNote';
 
 // The frame shared by every flashcard session and game (Notebook look; the
 // nearest designed screen is Practice, design/looks/notebook/practice.html).
@@ -329,16 +330,34 @@ export function SessionEnd({
   );
 }
 
-/** The XP a session earned, as a stamp, with an optional note beside it. */
-export function XpEarned({ xp, note }: { xp: number; note?: ReactNode }) {
-  if (xp <= 0) return null;
+/**
+ * The XP a session earned, as a stamp, with an optional note beside it. `capped`: the
+ * day's XP cap held some back, so a kind line says why (shown even when nothing was earned).
+ */
+export function XpEarned({ xp, note, capped = false }: { xp: number; note?: ReactNode; capped?: boolean }) {
+  const capLine = dailyXpCapLine(capped, xp);
+  if (xp <= 0 && !capLine) return null;
   return (
-    <div className="flex items-center justify-center gap-2 flex-wrap animate-pop-in">
-      <span className="inline-flex items-center gap-1.5 bg-star border-2 border-ink rounded-control px-3 py-1 font-display text-title text-ink tabular-nums shadow-hard-xs">
-        <Icon name="star" size={22} tone="sparky" />+{xp} XP
-      </span>
-      {note ? <span className="text-label font-bold text-ink-muted">{note}</span> : null}
+    <div className="grid justify-items-center gap-1 animate-pop-in">
+      {xp > 0 ? (
+        <div className="flex items-center justify-center gap-2 flex-wrap">
+          <span className="inline-flex items-center gap-1.5 bg-star border-2 border-ink rounded-control px-3 py-1 font-display text-title text-ink tabular-nums shadow-hard-xs">
+            <Icon name="star" size={22} tone="sparky" />+{xp} XP
+          </span>
+          {note ? <span className="text-label font-bold text-ink-muted">{note}</span> : null}
+        </div>
+      ) : null}
+      {capLine ? <XpCapLine line={capLine} /> : null}
     </div>
+  );
+}
+
+/** The kind line when the day's XP cap was the reason for less (or no) XP. */
+export function XpCapLine({ line }: { line: string }) {
+  return (
+    <p className="text-label font-bold text-ink-muted text-center" data-testid="xp-cap-line">
+      {line}
+    </p>
   );
 }
 

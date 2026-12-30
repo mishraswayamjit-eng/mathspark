@@ -59,4 +59,20 @@ describe('/api/questions/next: the chapter parameter', () => {
     const res = await call('topicId=grade5&subTopic=fraction&chapter=gr5_fractions.of');
     expect(res.status).toBe(404);
   });
+
+  it('says once the chapter is all seen (chapterAllSeen), only for a chapter', async () => {
+    pick.mockResolvedValue({ question: { id: 'q1', stepByStep: '[]' }, ladder: null, servedAgain: true });
+    const inChapter = await call('topicId=grade5&subTopic=fraction&chapter=gr5_fractions.of');
+    expect(((await inChapter.json()) as { chapterAllSeen?: boolean }).chapterAllSeen).toBe(true);
+
+    // The whole topic served again: no chapter, so no chapter message.
+    const topic = await call('topicId=grade5&subTopic=fraction');
+    expect(await topic.json()).not.toHaveProperty('chapterAllSeen');
+  });
+
+  it('says nothing while the chapter still has unseen questions', async () => {
+    pick.mockResolvedValue({ question: { id: 'q1', stepByStep: '[]' }, ladder: null, servedAgain: false });
+    const res = await call('topicId=grade5&subTopic=fraction&chapter=gr5_fractions.of');
+    expect(await res.json()).not.toHaveProperty('chapterAllSeen');
+  });
 });

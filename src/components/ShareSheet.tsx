@@ -8,6 +8,10 @@ import IconButton from '@/components/ui/IconButton';
 import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import ListRow from '@/components/ui/ListRow';
 import Icon, { type IconName } from '@/components/ui/Icon';
+import {
+  NO_PARENT_EMAIL_LINE, canTrySendingEmail, parentEmailFromReply, shareEmailSubtitle,
+  type ParentEmailOnRecord,
+} from '@/lib/shareEmail';
 
 // ── WhatsApp message templates ────────────────────────────────────────────────
 
@@ -62,6 +66,10 @@ function buildWhatsAppMessage(card: ShareCardData): string {
 interface ShareSheetProps {
   card:            ShareCardData;
   studentId:       string;
+  /**
+   * Only for the developer stories (no server there). In the app the sheet asks the
+   * server for the parent email on record (given at sign-up) when it opens.
+   */
   parentEmail?:    string;
   onClose:         () => void;
 }
@@ -74,6 +82,23 @@ export default function ShareSheet({
   const [sharing, setSharing] = useState<'whatsapp' | 'email' | 'gallery' | null>(null);
   const [toast,   setToast]   = useState<string | null>(null);
   const exportRef = useRef<HTMLDivElement>(null);
+
+  // Where an email would go: the parent email on record for this child, from the
+  // server (never this device's storage). undefined while it is not known yet.
+  const [emailOnRecord, setEmailOnRecord] = useState<ParentEmailOnRecord>(parentEmail || undefined);
+  useEffect(() => {
+    let live = true;
+    fetch('/api/share/email', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : undefined))
+      .then((body: unknown) => {
+        const found = parentEmailFromReply(body);
+        if (live && found !== undefined) setEmailOnRecord(found);
+      })
+      .catch(() => {
+        // Not known: tapping still asks the server, which sends to the address on record.
+      });
+    return () => { live = false; };
+  }, []);
 
   function showToast(msg: string) {
     setToast(msg);
@@ -140,8 +165,8 @@ export default function ShareSheet({
 
   // ── Email ──────────────────────────────────────────────────────────────────
   async function handleEmail() {
-    if (!parentEmail) {
-      showToast("Add a parent email in Profile settings first!");
+    if (!canTrySendingEmail(emailOnRecord)) {
+      showToast(NO_PARENT_EMAIL_LINE);
       return;
     }
     setSharing('email');
@@ -247,9 +272,7 @@ export default function ShareSheet({
             <ShareOption
               icon="mail"
               title="Send via Email"
-              subtitle={parentEmail
-                ? `To ${parentEmail}`
-                : 'Add parent email in Profile first'}
+              subtitle={shareEmailSubtitle(emailOnRecord)}
               tileClass="bg-action-soft"
               loading={sharing === 'email'}
               onClick={handleEmail}

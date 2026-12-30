@@ -9,6 +9,7 @@ import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
 import { istDayStart, usageDayKey } from '@/lib/sharedUtils';
 import { isQuestionInOpenTest } from '@/lib/openTest';
+import { heldBackByDailyCap } from '@/lib/xpCapNote';
 
 /** XP for a right answer on a question already tried earlier the same day. */
 const REVIEW_XP = 10;
@@ -136,7 +137,7 @@ export async function POST(req: Request) {
     const replayAt = replayTime(body.answeredAt);
 
     // ── Atomic core: create attempt + count daily usage + cap XP + league/lifetime XP ─
-    const { attempt, xpAwarded } = await prisma.$transaction(async (tx) => {
+    const { attempt, xpAwarded, xpCapped } = await prisma.$transaction(async (tx) => {
       // Validate student exists
       const student = await tx.student.findUnique({ where: { id: studentId }, select: { id: true } });
       if (!student) throw new Error('Student not found');
@@ -236,7 +237,9 @@ export async function POST(req: Request) {
         }
       }
 
-      return { attempt: created, xpAwarded: awarded };
+      // `xpCapped`: the day's cap held some of this answer's XP back (display only:
+      // the end screen says why, instead of a bare "+0 XP").
+      return { attempt: created, xpAwarded: awarded, xpCapped: heldBackByDailyCap(rawXP, awarded) };
     });
 
     // ── Progress update — fire-and-forget (safe if it lags; idempotent) ────────
@@ -247,7 +250,7 @@ export async function POST(req: Request) {
       logError('[attempts] progress update failed:', err),
     );
 
-    return NextResponse.json({ ...attempt, xpAwarded }, { status: 201 });
+    return NextResponse.json({ ...attempt, xpAwarded, xpCapped }, { status: 201 });
   } catch (err) {
     if (err instanceof ValidationError) {
       return NextResponse.json({ error: err.message }, { status: 400 });

@@ -36,7 +36,7 @@ export async function GET(req: Request) {
     if (blocked) return NextResponse.json(practiceBlockBody(blocked), { status: 403 });
 
     const chapter = chapterParam ? chapterForPractice(topicId, subTopic, chapterParam) : null;
-    const { question: q, ladder } = chapter
+    const { question: q, ladder, servedAgain } = chapter
       ? await getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence, chapter)
       : await getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence);
 
@@ -55,7 +55,12 @@ export async function GET(req: Request) {
     // `ladder` (where the child is in this topic: Warm-up → Build → Challenge →
     // Exam) is sent only for focused topic practice on a keyed grade; it was
     // worked out before this question is answered. Absent in every other case.
-    return NextResponse.json(ladder ? { ...payload, ladder } : payload);
+    // `chapterAllSeen` ("Pick a chapter" only): every question in the chapter has been
+    // seen lately, so this one is served again. The practice screen tells the child once.
+    // Absent otherwise; it changes nothing about grading, XP or mastery.
+    const chapterAllSeen = chapter !== null && servedAgain === true;
+    const withLadder = ladder ? { ...payload, ladder } : payload;
+    return NextResponse.json(chapterAllSeen ? { ...withLadder, chapterAllSeen: true } : withLadder);
   } catch (err) {
     logError('[questions/next] error:', err);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });

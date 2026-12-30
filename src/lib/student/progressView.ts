@@ -42,9 +42,9 @@ const BAND_ORDER: MasteryBandId[] = ['mastered', 'strong', 'getting_there', 'kee
 export function groupTopicsByBand(topics: ProgressTopic[]): TopicBandGroup[] {
   const byBand: Partial<Record<MasteryBandId, TopicBandGroup>> = {};
   topics.forEach((t) => {
-    const attempted = t.attempted > 0;
     const pct = rightPct(t);
-    const band = masteryBand(pct, attempted);
+    // The count, so a topic is never "Mastered" from a handful of answers (masteryRule.ts).
+    const band = masteryBand(pct, Math.max(0, t.attempted));
     let group = byBand[band.id];
     if (!group) {
       group = { band, topics: [] };

@@ -31,7 +31,7 @@ breakpoints only, so the first paint is already right. There are two layout brea
 | Navigation | Bottom tabs, 4 items: Today, Learn, Practise, Progress | Ink "notebook spine" rail, 96px, ring binding: logo, the four tabs, "Ask Sparky", the avatar | Sidebar, 232px: the same plus labels, Sparky's tip, the child's name and grade; pink margin line |
 | Browsing pages | One column | Two columns (`Panes`) | Two or three panes |
 | Practice, lessons, tests | Stacked, fixed `ActionBar`, tabs hidden | `Stage`, help below (upright) or beside (from 1180) | `Stage` about 800px, side pane 420px |
-| Header (`PageHeader`) | Sticky ink bar | Title on the paper, no ink bar | Same as tablet |
+| Header (`PageHeader`) | Sticky ink bar (links to `#anchors` and focus stop below it: `scroll-padding-top` in `globals.css`) | Title on the paper, no ink bar | Same as tablet |
 
 All three navigation layouts are one component, `src/components/BottomNav.tsx`, laid out by CSS. Only the four
 destinations sit inside `<nav aria-label="Main">` (the end-to-end tests count its links); the logo, Sparky's tip,
@@ -46,7 +46,14 @@ laptop sidebar stays the narrow rail, so the maths gets the width. One helper de
 layout renders `<WidePage>` and the column lets go (CSS `:has()`, no JavaScript).
 
 **Shell variables** for fixed layers inside a page: `--shell-left` (0, 96 or 232px), `--shell-inset`,
-`--shell-bottom` (height of the phone tabs, or 0) and `--content-max` (560px, or none on a wide page).
+`--shell-bottom` (height of the phone tabs, or 0), `--content-max` (560px, or none on a wide page) and
+`--shell-fab` (phones: the room kept at the bottom of the page for the floating "Ask Sparky" button, or 0).
+
+**The floating "Ask Sparky" button (phones).** It never sits on content or on a bar's buttons. A page with no
+bar fixed to the bottom gets `--shell-fab` of bottom padding, so its last card or button can be scrolled clear. A
+focus screen's `ActionBar` (`data-sticky-bar="dock"`) keeps a lane free at its right end and the button docks in
+it. Any other bar fixed to the bottom must carry plain `data-sticky-bar`: the button then lifts above it. The
+rules are in `src/app/globals.css`; the button is not shown in practice sessions.
 
 ## 3. Tokens
 
@@ -245,7 +252,9 @@ filter is `<RoughFilter />` (id `rough`), mounted once by the shell: only on sma
 animated or large elements, never on text.
 
 `masteryBand()` (`src/lib/masteryBand.ts`) is the only source of mastery words: Not started, Keep practising,
-Getting there, Strong, Mastered.
+Getting there, Strong, Mastered. For a topic, pass the number of answers as its second argument (`MasteryDots
+attempted={count}`): with fewer than 5 (`MASTERED_MIN_TRIES` in `src/lib/masteryRule.ts`) a topic shows "Strong" at
+most, never "Mastered". The stored level (`Progress.mastery`) follows the same rule.
 
 ## 8. Rules
 

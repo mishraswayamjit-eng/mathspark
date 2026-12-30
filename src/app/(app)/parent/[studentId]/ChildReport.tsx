@@ -139,7 +139,7 @@ export default function ChildReport({ data, examGoal }: ChildReportProps) {
   const totalAttempted = topics.reduce((s, t) => s + t.attempted, 0);
   const totalCorrect   = topics.reduce((s, t) => s + t.correct, 0);
   const accuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
-  const accuracyBand = masteryBand(accuracy, totalAttempted > 0);
+  const accuracyBand = masteryBand(accuracy, totalAttempted);
   const maxBar = Math.max(...weeklyData.map((d) => d.count), 1);
 
   const sortedTopics = [...topics].sort(
@@ -149,7 +149,7 @@ export default function ChildReport({ data, examGoal }: ChildReportProps) {
   // Counted from the same bands as the dots in the topic list below, so the
   // number at the top always agrees with the list (as on the child's Progress page).
   const masteredCount = sortedTopics.filter(
-    (t) => masteryBand(rightPct(t), t.attempted > 0).id === 'mastered',
+    (t) => masteryBand(rightPct(t), t.attempted).id === 'mastered',
   ).length;
   const strongest = [...attemptedTopics].sort(
     (a, b) => (b.correct / (b.attempted || 1)) - (a.correct / (a.attempted || 1)),
@@ -278,7 +278,7 @@ export default function ChildReport({ data, examGoal }: ChildReportProps) {
                           <span className="text-label font-extrabold text-ink shrink-0">{pct}%</span>
                         )}
                       </div>
-                      <MasteryDots pct={pct} attempted={t.attempted > 0} topic={t.id} />
+                      <MasteryDots pct={pct} attempted={t.attempted} topic={t.id} />
                     </div>
                   </li>
                 );
