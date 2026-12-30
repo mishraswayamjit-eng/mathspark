@@ -518,7 +518,7 @@ function ConceptDetailSheet({
 }) {
   const { concept, prerequisites, dependents, links, progress, flashcardProgress } = detail;
   // The one source of mastery words and colours.
-  const band = progress ? masteryBand(progress.accuracy, progress.attempted > 0) : null;
+  const band = progress ? masteryBand(progress.accuracy, progress.attempted) : null;
   const bank = progress ? progress.difficultyBreakdown : null;
   const look = domainLook(concept.domain);
 

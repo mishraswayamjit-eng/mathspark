@@ -27,8 +27,12 @@ export const DOT_COUNT = 5;
 export interface MasteryDotsProps {
   /** 0 to 100. Ignored when `band` is given. */
   pct?: number;
-  /** False when the child has not tried the topic yet (see masteryBand). */
-  attempted?: boolean;
+  /**
+   * How many answers `pct` comes from (0: not tried yet). Pass the count for a topic,
+   * so it is never "Mastered" from a handful of answers (see masteryBand). A boolean
+   * still works where the count is not known.
+   */
+  attempted?: boolean | number;
   /** A band already worked out with masteryBand(). */
   band?: MasteryBandId;
   /** Topic id or family, for the colour. */

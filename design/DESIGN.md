@@ -252,7 +252,9 @@ filter is `<RoughFilter />` (id `rough`), mounted once by the shell: only on sma
 animated or large elements, never on text.
 
 `masteryBand()` (`src/lib/masteryBand.ts`) is the only source of mastery words: Not started, Keep practising,
-Getting there, Strong, Mastered.
+Getting there, Strong, Mastered. For a topic, pass the number of answers as its second argument (`MasteryDots
+attempted={count}`): with fewer than 5 (`MASTERED_MIN_TRIES` in `src/lib/masteryRule.ts`) a topic shows "Strong" at
+most, never "Mastered". The stored level (`Progress.mastery`) follows the same rule.
 
 ## 8. Rules
 

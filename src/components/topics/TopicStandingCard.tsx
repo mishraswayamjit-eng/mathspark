@@ -59,7 +59,7 @@ export default function TopicStandingCard({
             <div className="mt-3 h-6 w-4/5 rounded-full bg-soft motion-safe:animate-pulse" aria-hidden="true" />
           ) : standing ? (
             <div className="mt-3" data-testid="topic-standing">
-              <MasteryDots pct={standing.pct} attempted={standing.attempted > 0} topic={topicId} />
+              <MasteryDots pct={standing.pct} attempted={standing.attempted} topic={topicId} />
               {/* The dots already say "Not started": no need to say it twice. */}
               {standing.attempted > 0 ? <p className="text-label text-ink-muted mt-1">{standingLine(standing)}</p> : null}
             </div>

@@ -172,8 +172,8 @@ export function bandMoves(
     // Totals that do not add up (a count still catching up) are left out.
     if (beforeAttempted < MIN_ANSWERS_FOR_BAND || beforeCorrect < 0 || beforeCorrect > beforeAttempted) continue;
     if (p.attempted <= 0 || p.correct < 0 || p.correct > p.attempted) continue;
-    const before = masteryBand(Math.round((beforeCorrect / beforeAttempted) * 100));
-    const after = masteryBand(Math.round((p.correct / p.attempted) * 100));
+    const before = masteryBand(Math.round((beforeCorrect / beforeAttempted) * 100), beforeAttempted);
+    const after = masteryBand(Math.round((p.correct / p.attempted) * 100), p.attempted);
     if (rank(after.id) > rank(before.id)) moves.push({ topicId: p.topicId, from: before.label, to: after.label });
   }
   return moves.sort((a, b) => a.topicId.localeCompare(b.topicId));

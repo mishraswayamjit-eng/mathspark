@@ -3,6 +3,8 @@
 //
 // The words are for a child: nothing here says a topic is bad, only where it is.
 
+import { enoughForMastered } from './masteryRule';
+
 export type MasteryBandId = 'not_started' | 'keep_practising' | 'getting_there' | 'strong' | 'mastered';
 
 export interface MasteryBand {
@@ -40,12 +42,21 @@ const BANDS: Record<MasteryBandId, MasteryBand> = {
 };
 
 /**
- * The band for a percentage (0 to 100). `attempted` false means the child has
- * not tried the topic, which is different from trying it and scoring low.
+ * The band for a percentage (0 to 100).
+ *
+ * `attempted`: how many answers the percentage comes from (0: not tried, which is
+ * different from trying and scoring low). With fewer than MASTERED_MIN_TRIES
+ * answers a topic is never "Mastered" (src/lib/masteryRule.ts): a score that would
+ * be is shown as "Strong" instead. Every label for a topic or a group of answers
+ * passes the count. `true`/`false` (count not known) is only for a whole score,
+ * such as a finished test's, where no topic is being called mastered.
  */
-export function masteryBand(pct: number, attempted: boolean = true): MasteryBand {
-  if (!attempted || !Number.isFinite(pct)) return BANDS.not_started;
-  if (pct >= 90) return BANDS.mastered;
+export function masteryBand(pct: number, attempted: boolean | number = true): MasteryBand {
+  const tried = typeof attempted === 'number' ? attempted > 0 : attempted;
+  if (!tried || !Number.isFinite(pct)) return BANDS.not_started;
+  if (pct >= 90) {
+    return typeof attempted === 'number' && !enoughForMastered(attempted) ? BANDS.strong : BANDS.mastered;
+  }
   if (pct >= 75) return BANDS.strong;
   if (pct >= 50) return BANDS.getting_there;
   return BANDS.keep_practising;
