@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { NotebookOnly } from '@/lib/look/LookProvider';
 
 export const metadata: Metadata = {
   title: 'Pricing',
@@ -6,5 +7,6 @@ export const metadata: Metadata = {
 };
 
 export default function PricingLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  // Grown-up page: always the Notebook look, whatever the child chose.
+  return <NotebookOnly>{children}</NotebookOnly>;
 }

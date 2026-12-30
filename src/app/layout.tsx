@@ -6,6 +6,9 @@ import SessionProvider from '@/components/SessionProvider';
 import { Analytics } from '@vercel/analytics/next';
 import localFont from 'next/font/local';
 import { SITE_URL } from '@/lib/siteUrl';
+import { getLook } from '@/lib/look/server';
+import { isLookChooserOn, lookHtmlAttributes } from '@/lib/look/switch';
+import { LookProvider } from '@/lib/look/LookProvider';
 
 // Fonts are self-hosted: see ./fonts.css (no request to Google Fonts at build time).
 //
@@ -83,11 +86,18 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // The child's look (src/lib/look/), drawn on the server so the first paint is
+  // right. With LOOK_CHOOSER off this is always Notebook, no cookie is read and
+  // <html> carries no data-look (exactly as before looks existed).
+  const chooserOn = isLookChooserOn();
+  const look = getLook();
   return (
-    <html lang="en">
+    <html lang="en" {...lookHtmlAttributes(chooserOn, look)}>
       <body className={`${nunito.variable} ${fredoka.variable} ${hand.variable} bg-paper text-ink min-h-screen font-sans`}>
         <SessionProvider>
-          {children}
+          <LookProvider initialLook={look} chooserOn={chooserOn}>
+            {children}
+          </LookProvider>
           <Analytics />
         </SessionProvider>
       </body>

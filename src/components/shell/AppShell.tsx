@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import BottomNav from '@/components/BottomNav';
 import PageColumn from '@/components/ui/PageColumn';
 import RoughFilter from '@/components/ui/RoughFilter';
+import { useLook } from '@/lib/look/LookProvider';
 import { isAppChromeHidden, isBottomNavHidden, isFocusPath } from '@/lib/navVisibility';
 
 // The responsive app shell for every screen under (app). See
@@ -56,6 +57,8 @@ export interface AppShellProps {
 
 export default function AppShell({ children, overlays }: AppShellProps) {
   const pathname = usePathname() ?? '';
+  // The child's look, from the server (src/lib/look/). Always 'notebook' while LOOK_CHOOSER is off.
+  const { look } = useLook();
   const bare = isAppChromeHidden(pathname);
   const focus = !bare && isFocusPath(pathname);
   const phoneTabsHidden = bare || focus || isBottomNavHidden(pathname);
@@ -75,7 +78,7 @@ export default function AppShell({ children, overlays }: AppShellProps) {
     : `tab:ml-[var(--shell-left)] tab:pl-14 tab:pr-7 ${focus ? '' : 'lap:pl-[92px] lap:pr-11'}`;
 
   return (
-    <div data-look="notebook" data-shell={bare ? 'bare' : focus ? 'focus' : 'full'} className={vars}>
+    <div data-look={look} data-shell={bare ? 'bare' : focus ? 'focus' : 'full'} className={vars}>
       <RoughFilter />
 
       <a
