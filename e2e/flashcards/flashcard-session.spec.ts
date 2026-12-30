@@ -1,4 +1,5 @@
 import { test, expect } from '../fixtures/auth';
+import type { Page } from '@playwright/test';
 import { waitForDataLoad } from '../helpers/wait';
 
 test.describe('Flashcards Hub', () => {
@@ -6,211 +7,95 @@ test.describe('Flashcards Hub', () => {
     await page.goto('/flashcards', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(page.getByText("Sparky's Cards")).toBeVisible();
+    await expect(page.getByRole('heading', { name: "Sparky's Cards" })).toBeVisible({ timeout: 15_000 });
 
-    // Labels are "Total", "Seen", etc. with CSS uppercase transform
     for (const label of ['Total', 'Seen', 'Mastered', 'Streak']) {
-      await expect(
-        page.getByText(label).first(),
-      ).toBeVisible({ timeout: 10_000 });
+      await expect(page.getByText(label, { exact: true }).first()).toBeVisible({ timeout: 10_000 });
     }
   });
 
-  test('hub shows special decks section', async ({ authenticatedPage: page }) => {
+  test('hub shows the Quick start decks', async ({ authenticatedPage: page }) => {
     await page.goto('/flashcards', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const hasDue = await page
-      .getByText(/due cards|quick review/i)
-      .first()
-      .isVisible({ timeout: 5_000 })
-      .catch(() => false);
-
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(50);
+    await expect(page.getByRole('heading', { name: 'Quick start', exact: true })).toBeVisible({ timeout: 15_000 });
   });
 
   test('hub shows game modes', async ({ authenticatedPage: page }) => {
     await page.goto('/flashcards', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const gameModes = ['Quiz Blitz', 'Speed Round', 'Tap Match', 'Pre-Exam Warm-Up', 'Voice Recall'];
-    let foundModes = 0;
-    for (const mode of gameModes) {
-      const visible = await page
-        .getByText(mode, { exact: false })
-        .first()
-        .isVisible({ timeout: 3_000 })
-        .catch(() => false);
-      if (visible) foundModes++;
+    await expect(page.getByRole('heading', { name: 'Game modes', exact: true })).toBeVisible({ timeout: 15_000 });
+    // Voice Recall is not listed (not ready yet); these four are
+    for (const mode of ['Quiz Blitz', 'Speed Round', 'Tap Match', 'Pre-Exam Warm-Up']) {
+      await expect(page.getByText(mode, { exact: true })).toBeVisible();
     }
-
-    expect(foundModes).toBeGreaterThanOrEqual(3);
   });
 });
 
+/** Open the quick deck in classic mode and wait for the first card. */
+async function openQuickDeck(page: Page): Promise<void> {
+  await page.goto('/flashcards/session?deck=quick&mode=classic', { waitUntil: 'domcontentloaded' });
+  await expect(flashcard(page)).toBeVisible({ timeout: 30_000 });
+}
+
+/** The card itself: a button with the role description "flashcard". */
+function flashcard(page: Page) {
+  return page.locator('[aria-roledescription="flashcard"]');
+}
+
+/** The "3/20" chip in the top bar. */
+function counter(page: Page) {
+  return page.getByText(/^\d+\/\d+$/).first();
+}
+
 test.describe('Flashcard Session — card interaction', () => {
   test('session shows deck name and progress counter', async ({ authenticatedPage: page }) => {
-    await page.goto('/flashcards/session?deck=quick&mode=classic', {
-      waitUntil: 'domcontentloaded',
-    });
-    await waitForDataLoad(page);
-
-    const emptyState = page.getByText(/no cards available/i);
-    if (await emptyState.isVisible({ timeout: 5_000 }).catch(() => false)) {
-      test.skip(true, 'No cards available in deck');
-      return;
-    }
-
-    await page
-      .getByText(/loading|shuffling/i)
-      .first()
-      .waitFor({ state: 'hidden', timeout: 10_000 })
-      .catch(() => {});
-
-    const progress = page.locator('text=/\\d+\\/\\d+/');
-    await expect(progress.first()).toBeVisible({ timeout: 10_000 });
+    await openQuickDeck(page);
+    // The deck's name is the heading ("Sparky's Cards" under it shows from tablet width)
+    await expect(page.getByRole('heading', { level: 1, name: 'Quick Review' })).toBeVisible();
+    await expect(counter(page)).toHaveText(/^1\/\d+$/);
   });
 
-  test('confidence buttons visible after flip', async ({ authenticatedPage: page }) => {
-    await page.goto('/flashcards/session?deck=quick&mode=classic', {
-      waitUntil: 'domcontentloaded',
-    });
-    await waitForDataLoad(page);
+  test('tapping the card flips it, and the two answers are there', async ({ authenticatedPage: page }) => {
+    await openQuickDeck(page);
+    const card = flashcard(page);
+    await expect(card).toHaveAttribute('aria-pressed', 'false');
+    await card.click();
+    await expect(card).toHaveAttribute('aria-pressed', 'true');
 
-    const emptyState = page.getByText(/no cards available/i);
-    if (await emptyState.isVisible({ timeout: 5_000 }).catch(() => false)) {
-      test.skip(true, 'No cards available');
-      return;
-    }
-
-    await page
-      .getByText(/loading|shuffling/i)
-      .first()
-      .waitFor({ state: 'hidden', timeout: 10_000 })
-      .catch(() => {});
-
-    // Tap card area to flip
-    const cardArea = page.locator('[class*="card"], [class*="rounded-2xl"]').first();
-    await cardArea.click().catch(() => {});
-    await page.waitForTimeout(500);
-
-    const nailedIt = page.locator('button').filter({ hasText: /nailed it/i }).first();
-    const stillLearning = page.locator('button').filter({ hasText: /still learning/i }).first();
-
-    const hasButtons =
-      (await nailedIt.isVisible({ timeout: 5_000 }).catch(() => false)) ||
-      (await stillLearning.isVisible({ timeout: 3_000 }).catch(() => false));
-
-    expect(hasButtons).toBeTruthy();
+    const answers = page.getByRole('group', { name: 'How did that card go?' });
+    await expect(answers.getByRole('button', { name: 'Nailed it!' })).toBeVisible();
+    await expect(answers.getByRole('button', { name: 'Still learning' })).toBeVisible();
   });
 
-  test('clicking confidence button advances progress', async ({ authenticatedPage: page }) => {
-    await page.goto('/flashcards/session?deck=quick&mode=classic', {
-      waitUntil: 'domcontentloaded',
-    });
-    await waitForDataLoad(page);
+  test('clicking a confidence button advances to the next card', async ({ authenticatedPage: page }) => {
+    await openQuickDeck(page);
+    const before = (await counter(page).textContent()) ?? '';
+    const total = Number(before.split('/')[1]);
 
-    const emptyState = page.getByText(/no cards available/i);
-    if (await emptyState.isVisible({ timeout: 5_000 }).catch(() => false)) {
-      test.skip(true, 'No cards available');
-      return;
+    await flashcard(page).click();
+    await page.getByRole('button', { name: 'Still learning' }).click();
+
+    if (total > 1) {
+      await expect(counter(page)).toHaveText(`2/${total}`);
+    } else {
+      // A one-card deck goes straight to the end of the session
+      await expect(flashcard(page)).toBeHidden({ timeout: 10_000 });
     }
-
-    await page
-      .getByText(/loading|shuffling/i)
-      .first()
-      .waitFor({ state: 'hidden', timeout: 10_000 })
-      .catch(() => {});
-
-    const progressLocator = page.locator('text=/\\d+\\/\\d+/').first();
-    const initialText = await progressLocator.textContent().catch(() => '');
-
-    // Tap card to flip
-    const cardArea = page.locator('[class*="card"], [class*="rounded-2xl"]').first();
-    await cardArea.click().catch(() => {});
-    await page.waitForTimeout(500);
-
-    const confidenceBtn = page
-      .locator('button')
-      .filter({ hasText: /nailed it|still learning/i })
-      .first();
-    const hasBtn = await confidenceBtn.isVisible({ timeout: 5_000 }).catch(() => false);
-    if (!hasBtn) {
-      test.skip(true, 'Confidence buttons not visible');
-      return;
-    }
-
-    await confidenceBtn.click();
-    await page.waitForTimeout(1_000);
-
-    const newText = await page
-      .locator('text=/\\d+\\/\\d+/')
-      .first()
-      .textContent()
-      .catch(() => '');
-
-    const progChanged = newText !== initialText;
-    const hasComplete = await page
-      .getByText(/complete|amazing|keep going|done/i)
-      .first()
-      .isVisible({ timeout: 3_000 })
-      .catch(() => false);
-
-    expect(progChanged || hasComplete).toBeTruthy();
   });
 
   test('power level indicator shows box name', async ({ authenticatedPage: page }) => {
-    await page.goto('/flashcards/session?deck=quick&mode=classic', {
-      waitUntil: 'domcontentloaded',
-    });
-    await waitForDataLoad(page);
-
-    const emptyState = page.getByText(/no cards available/i);
-    if (await emptyState.isVisible({ timeout: 5_000 }).catch(() => false)) {
-      test.skip(true, 'No cards available');
-      return;
-    }
-
-    await page
-      .getByText(/loading|shuffling/i)
-      .first()
-      .waitFor({ state: 'hidden', timeout: 10_000 })
-      .catch(() => {});
-
-    const boxNames = ['New', 'Rookie', 'Rising', 'Strong', 'Expert', 'Master'];
-    let foundBox = false;
-    for (const name of boxNames) {
-      const visible = await page
-        .getByText(name, { exact: true })
-        .first()
-        .isVisible({ timeout: 2_000 })
-        .catch(() => false);
-      if (visible) {
-        foundBox = true;
-        break;
-      }
-    }
-
-    expect(foundBox).toBeTruthy();
+    await openQuickDeck(page);
+    const boxNames = /^(New|Rookie|Rising|Strong|Expert|Master)$/;
+    await expect(page.getByText(boxNames).first()).toBeVisible();
   });
 
   test('close button returns to flashcards hub', async ({ authenticatedPage: page }) => {
-    await page.goto('/flashcards/session?deck=quick&mode=classic', {
-      waitUntil: 'domcontentloaded',
-    });
-    await waitForDataLoad(page);
-
-    const closeBtn = page.locator('button').filter({ hasText: /✕|×|close/i }).first();
-    const hasClose = await closeBtn.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasClose) {
-      await page.locator('button').first().click().catch(() => {});
-    } else {
-      await closeBtn.click();
-    }
-
-    await page.waitForURL(/\/flashcards/, { timeout: 10_000 }).catch(() => {});
-    expect(page.url()).toMatch(/\/flashcards/);
+    await openQuickDeck(page);
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await page.waitForURL(/\/flashcards$/, { timeout: 15_000 });
+    await expect(page.getByRole('heading', { name: "Sparky's Cards" })).toBeVisible({ timeout: 15_000 });
   });
 
   test('empty deck shows no cards message', async ({ authenticatedPage: page }) => {
@@ -218,36 +103,21 @@ test.describe('Flashcard Session — card interaction', () => {
       waitUntil: 'domcontentloaded',
     });
     await waitForDataLoad(page);
-    await page.waitForTimeout(3_000);
 
-    const pageText = await page.textContent('body');
-    const hasEmpty = /no cards|empty|not found|back to cards/i.test(pageText ?? '');
-    const redirectedBack = page.url().includes('/flashcards') && !page.url().includes('session');
-    expect(hasEmpty || redirectedBack).toBeTruthy();
+    // Either the kind empty state, or the session sends the child back to the hub
+    const empty = page.getByText(/no cards available/i);
+    await expect(async () => {
+      const onHub = /\/flashcards$/.test(new URL(page.url()).pathname);
+      expect(onHub || (await empty.isVisible())).toBe(true);
+    }).toPass({ timeout: 20_000 });
   });
 
-  test('XP display visible in session', async ({ authenticatedPage: page }) => {
-    await page.goto('/flashcards/session?deck=quick&mode=classic', {
-      waitUntil: 'domcontentloaded',
-    });
-    await waitForDataLoad(page);
+  test('XP shows in the top bar once a card is nailed', async ({ authenticatedPage: page }) => {
+    await openQuickDeck(page);
+    await expect(page.getByText(/^\d+ XP$/)).toHaveCount(0);
 
-    const emptyState = page.getByText(/no cards available/i);
-    if (await emptyState.isVisible({ timeout: 5_000 }).catch(() => false)) {
-      test.skip(true, 'No cards available');
-      return;
-    }
-
-    await page
-      .getByText(/loading|shuffling/i)
-      .first()
-      .waitFor({ state: 'hidden', timeout: 10_000 })
-      .catch(() => {});
-
-    const xpDisplay = page.locator('text=/\\d+\\s*XP/i');
-    const hasXP = await xpDisplay.first().isVisible({ timeout: 5_000 }).catch(() => false);
-
-    // XP may not be immediately visible on all variants
-    expect(true).toBeTruthy();
+    await flashcard(page).click();
+    await page.getByRole('button', { name: 'Nailed it!' }).click();
+    await expect(page.getByText(/\d+ XP/).first()).toBeVisible({ timeout: 10_000 });
   });
 });
