@@ -115,7 +115,8 @@ export function sequenceLayout(scene: SequenceScene, w: number, h: number): SeqL
 function attempt(scene: SequenceScene, w: number, h: number, boxFont: number, tight: boolean, wrap: boolean): SeqLayout {
   const labelFont = Math.max(MIN_FONT, Math.round(boxFont * 0.8));
   const rowFont = Math.max(MIN_FONT, Math.round(boxFont * 0.88));
-  const tagFont = Math.max(15, Math.round(boxFont * 0.62));
+  // A place tag is a number a child reads ("25th"): never under 20px (number round three; it was 15).
+  const tagFont = Math.max(MIN_FONT, Math.round(boxFont * 0.62));
   const labelH = Math.round(labelFont * (tight ? 1.05 : 1.2));
   const boxH = Math.round(boxFont * (tight ? 1.4 : 1.6));
   const avail = w - 2 * PAD;
