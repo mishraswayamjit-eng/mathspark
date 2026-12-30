@@ -218,7 +218,51 @@ export type Claim =
    * A dashed dimension line beside one edge of the polygon, flush with the edge's end corner,
    * marks the part of that edge that is `part` long: it is drawn as that share of the edge.
    */
-  | { kind: 'extraSide'; poly: string; edge: number; seg: string; whole: string; part: string };
+  | { kind: 'extraSide'; poly: string; edge: number; seg: string; whole: string; part: string }
+  // ── Round 3 (./claimsRound3.ts) ──
+  /**
+   * A square: drawn with four exactly equal sides and square corners, its four side labels equal,
+   * its perimeter (if named) four sides and its area (if named) the side times itself.
+   */
+  | { kind: 'square'; poly: string; edges: [string, string, string, string]; per?: string; area?: string }
+  /**
+   * Trying squares near the answer: a dashed square of the near side sits in the square's corner,
+   * drawn exactly that share of the side, labelled with the near side times itself, smaller than
+   * the area; the side tried is the one whose square is exactly the area.
+   */
+  | { kind: 'trial'; poly: string; side: string; area: string; near: string; nearArea: string }
+  /** A regular polygon: every side labelled the same, drawn equal, every corner the same angle, every side marked equal. */
+  | { kind: 'regular'; poly: string; edges: string[] }
+  /**
+   * One side of a rectangle is the other and a known extra: the labels say so exactly, and the
+   * dashed cut across the rectangle stands exactly the shorter side along the longer one.
+   */
+  | { kind: 'lengthDiff'; long: string; short: string; extra: string; poly: string; cut: string }
+  /**
+   * A border of one width inside a rectangle: the inner rectangle sits exactly that far in from
+   * every side (to scale), its side labels are the outer ones less two widths, and each width mark
+   * spans exactly the border.
+   */
+  | { kind: 'inset'; outer: string; inner: string; width: string; marks: string[]; outerEdges: [string, string]; innerEdges: [string, string]; corners?: string[] }
+  /**
+   * A triangle's base or height back from its area: drawn with its base and height, its area label
+   * exactly half the base times the height, and the half mark exactly half the side it halves.
+   */
+  | { kind: 'triBack'; poly: string; base: string; height: string; area: string; half: string; halves: 'base' | 'height' }
+  // ── Round 3 angles (./claimsRound3.ts) ──
+  /** The wedge's two arms are drawn: each segment starts at its point and runs along one of its two sides. */
+  | { kind: 'rays'; wedge: string; rays: [string, string] }
+  /**
+   * Two parallel lines crossed by a third: each wedge sits where the third line crosses one of
+   * them, between that line and the third, on the inside of the pair, on opposite sides of the
+   * third line (alternate angles); they are drawn equal, as big as the angle the lines make, and
+   * the pair's label is the two labels together.
+   */
+  | { kind: 'alternate'; lines: [string, string]; cross: string; wedges: [string, string]; pair: string }
+  /** Equally spaced spokes from the protractor's centre, as many as the equal parts; every part ends on a spoke. */
+  | { kind: 'spokes'; meter: string; spokes: string[]; wedges: string[] }
+  /** These wedges lie side by side from the protractor's start, each as big as its label (they need not fill it). */
+  | { kind: 'sideBySide'; meter: string; wedges: string[] };
 
 export interface Stage {
   /** Size of the drawing, in pixels. */
@@ -257,7 +301,39 @@ export type GeoKind = 'angles' | 'angleSum' | 'rectArea' | 'rectPerimeter' | 'tr
   /** The rest of a full turn round a point. */
   | 'turnRest'
   /** Two lines crossing, from three of the four angles together. */
-  | 'crossingThree';
+  | 'crossingThree'
+  // ── Round 3 (./buildRound3Area.ts) ──
+  /** A square: the side from the perimeter, then the area. */
+  | 'squareBack'
+  /** A square: the side from the area by trying squares, then the perimeter. */
+  | 'squareTrial'
+  /** A regular polygon: one side from the perimeter, or the perimeter from one side. */
+  | 'regular'
+  /** A rectangle whose length is its breadth and a known extra: the sides from the perimeter, then the area. */
+  | 'diffRect'
+  /** A border inside a rectangle: the inner sides, then the inner area. */
+  | 'inset'
+  /** A triangle's base or height from its area. */
+  | 'triBack'
+  // ── Round 3 angles (./buildRound3Angles.ts) ──
+  /** Two angles together, one known: the other, then its supplement. */
+  | 'suppPart'
+  /** Two parallel lines crossed: alternate angles from their sum, then the obtuse angle beside them. */
+  | 'parallel'
+  /** Equally spaced spokes: one gap, then the angle each way round. */
+  | 'spokes'
+  /** The supplement is so many times the complement: the complement, then the angle. */
+  | 'suppComp'
+  /** Both angles on a straight line halved: the two inner halves make half of it. */
+  | 'halves'
+  /** Two angles sharing an arm: side by side they add, overlapping they take away. */
+  | 'shareArm'
+  /** Rays from one point: the angles made by joining neighbours. */
+  | 'raysFan'
+  /** The same angle taken from a quarter turn and from a half turn: the gap between them. */
+  | 'sameTaken'
+  /** Pairs of angles laid side by side on a protractor: which pair fills it. */
+  | 'pairs';
 
 export interface GeoScene extends SceneBase {
   board: 'geometry';
