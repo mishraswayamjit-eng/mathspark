@@ -110,7 +110,7 @@ the extreme number plainly.
   - A statement compares two numbers, equals the order line, is the scene's value, and is ringed.
   - No hops, markers, notes or crossings-out, and at most two turns.
 
-Each rule has mutation tests in `src/lib/__tests__/livingExprIntegers2.test.ts` (35 of them). The same file also
+Each rule has mutation tests in `src/lib/__tests__/livingExprIntegers2.test.ts` (30 of them). The same file also
 has an independent check that shares no code with the board. It reads each new question's numbers from the
 question text, works the question out with plain whole-number sums, and checks that the scene's value, every hop
 and pin, and the keyed answer all agree.
