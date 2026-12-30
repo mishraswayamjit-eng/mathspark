@@ -290,6 +290,17 @@ button {
   }
 }
 
+/* ── The phone's sticky header bar ──────────────────────────────────────────
+   PageHeader is a sticky 64px ink bar on a phone. A link to a place on the page
+   (for example "Another chapter" -> /topic/<id>#pick-a-chapter) and keyboard
+   focus would otherwise land under it; this stops them 8px below it, for every
+   anchor on every page at once. From `tab` the header scrolls with the page. */
+@media (max-width: 699.98px) {
+  html:has([data-page-header]) {
+    scroll-padding-top: 72px;
+  }
+}
+
 /* ── The floating "Ask Sparky" button (phones) ───────────────────────────────
    SparkyWidget draws it on phone screens that show it (never in a practice
    session), with a [data-sparky-fab] marker. The shell keeps page content and

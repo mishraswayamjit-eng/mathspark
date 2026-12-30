@@ -31,7 +31,7 @@ breakpoints only, so the first paint is already right. There are two layout brea
 | Navigation | Bottom tabs, 4 items: Today, Learn, Practise, Progress | Ink "notebook spine" rail, 96px, ring binding: logo, the four tabs, "Ask Sparky", the avatar | Sidebar, 232px: the same plus labels, Sparky's tip, the child's name and grade; pink margin line |
 | Browsing pages | One column | Two columns (`Panes`) | Two or three panes |
 | Practice, lessons, tests | Stacked, fixed `ActionBar`, tabs hidden | `Stage`, help below (upright) or beside (from 1180) | `Stage` about 800px, side pane 420px |
-| Header (`PageHeader`) | Sticky ink bar | Title on the paper, no ink bar | Same as tablet |
+| Header (`PageHeader`) | Sticky ink bar (links to `#anchors` and focus stop below it: `scroll-padding-top` in `globals.css`) | Title on the paper, no ink bar | Same as tablet |
 
 All three navigation layouts are one component, `src/components/BottomNav.tsx`, laid out by CSS. Only the four
 destinations sit inside `<nav aria-label="Main">` (the end-to-end tests count its links); the logo, Sparky's tip,

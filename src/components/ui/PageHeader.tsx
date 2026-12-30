@@ -7,7 +7,9 @@ import AvatarLink from '@/components/shell/AvatarLink';
 // Responsive by CSS alone; the props are the same at every size:
 //
 //   Phone (under `tab`, 700px): the ink bar, sticky, 64px tall, title in the
-//     display face, white back arrow.
+//     display face, white back arrow. Because it is sticky, a link to a place on
+//     the page (`#pick-a-chapter`) and keyboard focus stop below it, not under it:
+//     `data-page-header` turns on the page's scroll padding (src/app/globals.css).
 //   Tablet and laptop (from `tab`): a title block on the paper, no ink bar (the
 //     rail carries the ink). Back arrow as a white card button, title in the
 //     display face at display size, subtitle under it, then the `right` slot and
@@ -73,6 +75,7 @@ export default function PageHeader({
 
   return (
     <header
+      data-page-header=""
       className={`sticky top-0 z-40 bg-ink [--focus-ring:var(--color-sparky)] tab:[--focus-ring:var(--color-action)] px-4 min-h-[64px] py-2 flex items-center tab:min-h-0 ${
         column ? 'tab:px-8 lap:px-12' : ''
       } ${
