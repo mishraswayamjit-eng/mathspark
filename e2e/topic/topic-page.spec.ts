@@ -1,5 +1,6 @@
 import { test, expect } from '../fixtures/auth';
 import { waitForDataLoad } from '../helpers/wait';
+import { TEST_STUDENTS } from '../fixtures/test-students';
 
 /**
  * Topic page — /topic/[nodeId]
@@ -133,5 +134,96 @@ test.describe('Topic page — other topics', () => {
     await expect(page.getByText(/couldn.t find that topic/i)).toBeVisible({ timeout: 15_000 });
     await expect(page.getByRole('link', { name: 'See all topics' })).toHaveAttribute('href', '/chapters');
     expect(errors).toHaveLength(0);
+  });
+});
+
+// "Pick a chapter" (Grade 5 topic pages with two or more chapters): an h2
+// section in the Practise it stop, "All of <topic>" first, then one row per
+// chapter linking to the topic's practice with &chapter=<id>. A practice
+// session opened on a chapter names it under the header.
+test.describe('Topic page — Pick a chapter', () => {
+  test.use({ studentProfile: TEST_STUDENTS.student_test_gr5 });
+
+  test('a Grade 5 topic page offers its chapters, "All of Fractions" first', async ({
+    authenticatedPage: page,
+  }) => {
+    await page.goto('/topic/gr5_fractions', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+
+    const section = page.locator('[data-testid="topic-chapters"]');
+    await expect(section).toBeVisible({ timeout: 30_000 });
+    await expect(section.getByRole('heading', { level: 2, name: 'Pick a chapter' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Pick a chapter' })).toBeVisible();
+
+    // "All of Fractions" is the first row and opens the whole topic (no chapter)
+    const rows = section.locator('li');
+    await expect(rows.first()).toHaveAttribute('data-testid', 'topic-chapter-all');
+    await expect(rows.first()).toContainText('All of Fractions');
+    const allLink = rows.first().locator('a');
+    await expect(allLink).toHaveAttribute('href', /^\/practice\/grade5\?subTopic=fraction/);
+    expect(await allLink.getAttribute('href')).not.toContain('chapter=');
+
+    // Five chapters, each link carrying its own &chapter=<id>
+    const chapters = section.locator('[data-testid="topic-chapter"]');
+    await expect(chapters).toHaveCount(5);
+    for (let i = 0; i < 5; i++) {
+      const id = (await chapters.nth(i).getAttribute('data-chapter')) ?? '';
+      expect(id).toMatch(/^gr5_fractions\./);
+      const escaped = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      await expect(chapters.nth(i).locator('a')).toHaveAttribute(
+        'href',
+        new RegExp(`^/practice/grade5\\?subTopic=fraction(&[^&]+)*&chapter=${escaped}$`),
+      );
+    }
+  });
+
+  test('a chapter opens practice on that chapter, named under the header', async ({
+    authenticatedPage: page,
+  }) => {
+    await page.goto('/topic/gr5_fractions', { waitUntil: 'domcontentloaded' });
+    const first = page.locator('[data-testid="topic-chapter"]').first();
+    await expect(first).toBeVisible({ timeout: 30_000 });
+    const chapterName = ((await first.locator('a').textContent()) ?? '').trim();
+    expect(chapterName.length).toBeGreaterThan(0);
+
+    await first.locator('a').click();
+    await page.waitForURL(/\/practice\/grade5\?subTopic=fraction&chapter=gr5_fractions\./, { timeout: 60_000 });
+
+    // Past the intro, the session header names the chapter
+    const inSession = page.getByRole('button', { name: 'Back to practice' });
+    const introButton = page
+      .getByRole('button', { name: /Maybe/ })
+      .or(page.getByRole('button', { name: 'Start', exact: true }));
+    await expect(async () => {
+      if (!(await inSession.isVisible())) {
+        await introButton.first().click({ timeout: 3_000 }).catch(() => { /* the intro has gone */ });
+      }
+      await expect(inSession).toBeVisible({ timeout: 3_000 });
+    }).toPass({ timeout: 60_000 });
+    const label = page.locator('[data-testid="practice-chapter"]');
+    await expect(label).toBeVisible();
+    expect(chapterName).toContain(((await label.textContent()) ?? '').trim());
+  });
+
+  test('a Grade 5 topic with fewer than two chapters has no chapter section', async ({
+    authenticatedPage: page,
+  }) => {
+    await page.goto('/topic/gr5_triangles', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+
+    await expect(page.locator('[data-testid="topic-practise"]')).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('[data-testid="topic-chapters"]')).toHaveCount(0);
+    await expect(page.locator('a[href*="chapter="]')).toHaveCount(0);
+  });
+});
+
+test.describe('Topic page — no chapters for Grade 4', () => {
+  test('a Grade 4 topic page has no chapter section', async ({ authenticatedPage: page }) => {
+    await page.goto('/topic/gr4_fractions', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+
+    await expect(page.locator('[data-testid="topic-practise"]')).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('[data-testid="topic-chapters"]')).toHaveCount(0);
+    await expect(page.locator('a[href*="chapter="]')).toHaveCount(0);
   });
 });

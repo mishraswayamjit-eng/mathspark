@@ -204,7 +204,13 @@ test.describe('Auth — authenticated session', () => {
       localStorage.getItem('mathspark_student_name'),
     );
 
-    expect(studentId).toBe('student_001');
+    // The device's copy matches the child the session belongs to (student_001
+    // when the suite mints its own token; a fresh id when it signs up locally)
+    const shell = await page.request.get('/api/home?shell=1');
+    expect(shell.status()).toBe(200);
+    const sessionId = ((await shell.json()) as { student?: { id?: string } }).student?.id;
+    expect(sessionId).toBeTruthy();
+    expect(studentId).toBe(sessionId);
     expect(studentName).toBe('Aarav Sharma');
   });
 
@@ -227,7 +233,8 @@ test.describe('Auth — logout', () => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(page.getByText(/aarav/i).first()).toBeVisible({ timeout: 10_000 });
+    // The "Me" card (the rail's profile link also carries the name, hidden on a phone)
+    await expect(page.getByRole('region', { name: 'Me' }).getByText('Aarav Sharma', { exact: true })).toBeVisible({ timeout: 10_000 });
     await expect(page.getByRole('button', { name: 'Log out' })).toBeVisible({ timeout: 10_000 });
   });
 

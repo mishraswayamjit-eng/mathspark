@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { Locator, Page, Request } from '@playwright/test';
 import { test, expect } from '../fixtures/auth';
 import { waitForDataLoad } from '../helpers/wait';
 
@@ -85,6 +85,7 @@ type Letter = (typeof LETTERS)[number];
 
 interface ServedQuestion {
   id: string;
+  questionText: string;
   correctAnswer: Letter;
   interactionType?: string | null;
 }
@@ -102,6 +103,24 @@ function watchQuestions(page: Page): ServedQuestion[] {
   return served;
 }
 
+/**
+ * The served question that is on screen now, found by its text. (In development
+ * React runs the page's first effect twice, so the first question fetched is not
+ * always the one shown; the screen also fetches the next question ahead.)
+ */
+async function shownQuestion(page: Page, served: ServedQuestion[]): Promise<ServedQuestion> {
+  let found: ServedQuestion | undefined;
+  await expect(async () => {
+    found = undefined;
+    for (const q of served.slice().reverse()) {
+      const words = q.questionText.trim().slice(0, 40);
+      if (words && (await page.getByText(words, { exact: false }).first().isVisible())) { found = q; break; }
+    }
+    expect(found, 'a served question is on screen').toBeTruthy();
+  }).toPass({ timeout: 30_000 });
+  return found!;
+}
+
 /** An answer card, by the letter on its badge. */
 function option(page: Page, letter: Letter): Locator {
   return page
@@ -116,6 +135,17 @@ function otherThan(letter: Letter): Letter {
 
 /** Open a session and get past its intro screen, to the first question. */
 async function openSession(page: Page): Promise<void> {
+  // The screen boots with three requests. In development React runs that first
+  // effect twice, and the second boot to finish puts the intro back, so the
+  // intro is only tapped once no boot request is still on its way.
+  const boot = /\/api\/(usage\/check|topics|questions\/next)(\?|$)/;
+  let inFlight = 0;
+  const started = (r: Request): void => { if (boot.test(r.url())) inFlight++; };
+  const ended = (r: Request): void => { if (boot.test(r.url())) inFlight--; };
+  page.on('request', started);
+  page.on('requestfinished', ended);
+  page.on('requestfailed', ended);
+
   await page.goto(SESSION_PATH, { waitUntil: 'domcontentloaded' });
 
   const inSession = page.getByRole('button', { name: 'Back to practice' });
@@ -123,6 +153,12 @@ async function openSession(page: Page): Promise<void> {
   const introButton = page
     .getByRole('button', { name: /Maybe/ })
     .or(page.getByRole('button', { name: 'Start', exact: true }));
+
+  await expect(introButton.or(inSession).first()).toBeVisible({ timeout: 45_000 });
+  await expect.poll(() => inFlight, { timeout: 30_000 }).toBe(0);
+  page.off('request', started);
+  page.off('requestfinished', ended);
+  page.off('requestfailed', ended);
 
   await expect(async () => {
     if (!(await inSession.isVisible())) {
@@ -141,7 +177,10 @@ test.describe('Practice session — the screen', () => {
   test('opens with a question, a back arrow and no tab bar', async ({ authenticatedPage: page }) => {
     await openSession(page);
 
-    // A session has its own back arrow and no bottom tab bar.
+    // A session has its own back arrow and, on a phone, no bottom tab bar. This
+    // file runs in the phone project; from 700 wide the rail stays during a
+    // session by design (covered in e2e/navigation/shell-layouts.spec.ts).
+    expect(page.viewportSize()!.width).toBeLessThan(700);
     await expect(page.locator('nav[aria-label="Main"]')).toBeHidden();
     // The session's progress, or the topic's ladder, is always on screen.
     await expect(
@@ -183,8 +222,7 @@ test.describe('Practice session — answering', () => {
   }) => {
     const served = watchQuestions(page);
     await openSession(page);
-    await expect.poll(() => served.length, { timeout: 15_000 }).toBeGreaterThan(0);
-    const first = served[0];
+    const first = await shownQuestion(page, served);
     test.skip(!!first.interactionType, 'The first question is a tap or drag question: it has no second go');
 
     await option(page, otherThan(first.correctAnswer)).click();
@@ -206,8 +244,7 @@ test.describe('Practice session — answering', () => {
   test('"Show me" shows the answer and then "Next"', async ({ authenticatedPage: page }) => {
     const served = watchQuestions(page);
     await openSession(page);
-    await expect.poll(() => served.length, { timeout: 15_000 }).toBeGreaterThan(0);
-    const first = served[0];
+    const first = await shownQuestion(page, served);
     test.skip(!!first.interactionType, 'The first question is a tap or drag question: it has no second go');
 
     await option(page, otherThan(first.correctAnswer)).click();
@@ -223,8 +260,7 @@ test.describe('Practice session — answering', () => {
   test('a right second go is cheered, and the answer is then shown', async ({ authenticatedPage: page }) => {
     const served = watchQuestions(page);
     await openSession(page);
-    await expect.poll(() => served.length, { timeout: 15_000 }).toBeGreaterThan(0);
-    const first = served[0];
+    const first = await shownQuestion(page, served);
     test.skip(!!first.interactionType, 'The first question is a tap or drag question: it has no second go');
 
     await option(page, otherThan(first.correctAnswer)).click();
@@ -240,8 +276,7 @@ test.describe('Practice session — answering', () => {
   }) => {
     const served = watchQuestions(page);
     await openSession(page);
-    await expect.poll(() => served.length, { timeout: 15_000 }).toBeGreaterThan(0);
-    const first = served[0];
+    const first = await shownQuestion(page, served);
     test.skip(!!first.interactionType, 'The first question is a tap or drag question');
 
     await option(page, first.correctAnswer).click();
@@ -274,17 +309,15 @@ test.describe('Practice session — the end', () => {
     const anyOption = option(page, 'A').or(option(page, 'B'));
 
     // Ten questions, then (only if any were missed) a short second look at those.
-    let asked = 0;
     for (let step = 0; step < 30; step++) {
       await expect(complete.or(reviewStart).or(anyOption).first()).toBeVisible({ timeout: 30_000 });
       if (await complete.isVisible()) break;
       if (await reviewStart.isVisible()) { await reviewStart.click(); continue; }
 
-      // The questions arrive one at a time, in the order they are asked.
-      const known = asked < served.length ? served[asked] : null;
-      asked++;
-      test.skip(!!known && !!known.interactionType, 'A tap or drag question came up: this walk-through answers by letter');
-      await option(page, known ? known.correctAnswer : 'A').click();
+      // Answer the question on screen with its key (found by its text).
+      const known = await shownQuestion(page, served);
+      test.skip(!!known.interactionType, 'A tap or drag question came up: this walk-through answers by letter');
+      await option(page, known.correctAnswer).click();
 
       // Right: "Next". A miss: one more go is offered first, so ask to be shown.
       await expect(nextButton(page).or(showMeButton(page)).first()).toBeVisible({ timeout: 15_000 });
@@ -302,7 +335,7 @@ test.describe('Practice session — the end', () => {
 
     await expect(page.getByRole('button', { name: 'Practise again' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', '/home');
-    await expect(page.getByRole('button', { name: /Share with Parents/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /share with parents/i })).toBeVisible();
 
     // No hearts, and no second "celebration" screen stacked on this one.
     await expect(page.getByText(/❤|♥|💔/)).toHaveCount(0);

@@ -1,233 +1,206 @@
 import { test, expect } from '../fixtures/auth';
+import type { Page } from '@playwright/test';
 import { waitForDataLoad } from '../helpers/wait';
 
+// The Learn reading pages share one pattern (src/components/lesson/learnParts.tsx):
+// a page heading (h1), chip rows that are labelled groups of toggle buttons
+// (aria-pressed), and cards whose header is a button that opens them
+// (aria-expanded), straight inside the card's <li>.
+
+/** The header buttons of the opening cards on a Learn reading page. */
+function expandCards(page: Page) {
+  return page.locator('li > button[aria-expanded]');
+}
+
+async function openPage(page: Page, path: string, heading: string): Promise<void> {
+  await page.goto(path, { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible({ timeout: 30_000 });
+  await waitForDataLoad(page);
+}
+
 /* ────────────────────────────────────────────────────────────────────────────
- * Sparky Explains
+ * Sparky explains
  * ──────────────────────────────────────────────────────────────────────────── */
 
-test.describe('Sparky Explains — /learn/examples', () => {
+test.describe('Sparky explains — /learn/examples', () => {
+  /** The example rows: links to /learn/examples/<id>. */
+  const exampleRows = (page: Page) => page.locator('a[href^="/learn/examples/"]');
+
   test('page shows heading and example count', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/examples', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    await expect(page.getByText('Sparky Explains').first()).toBeVisible({ timeout: 15_000 });
-
-    // Should show example count or description
-    const hasCount = await page
-      .locator('text=/\\d+ worked examples/i')
-      .first()
-      .isVisible({ timeout: 5_000 })
-      .catch(() => false);
-
-    expect(hasCount).toBeTruthy();
+    await openPage(page, '/learn/examples', 'Sparky explains');
+    // A grade with no examples of its own (Grade 4) opens on every grade, so there is always a list
+    await expect(exampleRows(page).first()).toBeVisible({ timeout: 30_000 });
+    const n = await exampleRows(page).count();
+    await expect(page.getByText(`${n} worked examples`, { exact: false })).toBeVisible();
   });
 
-  test('grade filter tabs visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/examples', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // "All Grades" or individual grade buttons
-    const hasGrades = await page
-      .getByText(/all grades|G4|G5/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    expect(hasGrades).toBeTruthy();
+  test('grade filter chips visible', async ({ authenticatedPage: page }) => {
+    await openPage(page, '/learn/examples', 'Sparky explains');
+    const grades = page.getByRole('group', { name: 'Grade' });
+    await expect(grades.getByRole('button', { name: 'All grades' })).toBeVisible();
+    for (const g of [2, 4, 5, 9]) {
+      await expect(grades.getByRole('button', { name: `G${g}`, exact: true })).toBeVisible();
+    }
+    // Exactly one grade choice is on
+    await expect(grades.locator('button[aria-pressed="true"]')).toHaveCount(1);
   });
 
   test('topic filter chips visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/examples', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const hasTopics = await page
-      .getByText(/all topics/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    expect(hasTopics).toBeTruthy();
+    await openPage(page, '/learn/examples', 'Sparky explains');
+    const topics = page.getByRole('group', { name: 'Topic' });
+    await expect(topics.getByRole('button', { name: 'All topics' })).toBeVisible();
+    await expect(exampleRows(page).first()).toBeVisible({ timeout: 30_000 });
+    // Topic chips carry their example count, e.g. "Fractions (12)"
+    await expect(topics.getByRole('button', { name: /\(\d+\)$/ }).first()).toBeVisible();
   });
 
-  test('example cards show difficulty badges', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/examples', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Cards should show Easy/Medium/Hard badges
-    const pageText = await page.textContent('body');
-    const hasDifficulty = /easy|medium|hard/i.test(pageText ?? '');
-    expect(hasDifficulty).toBeTruthy();
+  test('example rows show the grade and difficulty', async ({ authenticatedPage: page }) => {
+    await openPage(page, '/learn/examples', 'Sparky explains');
+    await expect(exampleRows(page).first()).toBeVisible({ timeout: 30_000 });
+    await expect(exampleRows(page).first()).toContainText(/Grade \d · (Easy|Medium|Hard)/);
   });
 
-  test('clicking grade filter updates example list', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/examples', { waitUntil: 'domcontentloaded' });
+  test('choosing a grade shows only that grade', async ({ authenticatedPage: page }) => {
+    await openPage(page, '/learn/examples', 'Sparky explains');
+    const grades = page.getByRole('group', { name: 'Grade' });
+    const g5 = grades.getByRole('button', { name: 'G5', exact: true });
+    await g5.click();
+    await expect(g5).toHaveAttribute('aria-pressed', 'true');
     await waitForDataLoad(page);
 
-    // Click a different grade filter
-    const gradeBtn = page.getByText('G5', { exact: false }).first();
-    const hasGrade = await gradeBtn.isVisible({ timeout: 5_000 }).catch(() => false);
-
-    if (hasGrade) {
-      await gradeBtn.click();
-      await page.waitForTimeout(1_000);
-
-      // Page should still have examples (or empty state)
-      const pageText = await page.textContent('body');
-      expect(pageText?.length).toBeGreaterThan(100);
+    const rows = exampleRows(page);
+    await expect(rows.first()).toBeVisible({ timeout: 30_000 });
+    const n = await rows.count();
+    for (let i = 0; i < Math.min(n, 10); i++) {
+      await expect(rows.nth(i)).toContainText('Grade 5');
     }
+    await expect(page.getByText(`${n} worked examples`, { exact: false })).toBeVisible();
   });
 });
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Concept Map
+ * Concept map
  * ──────────────────────────────────────────────────────────────────────────── */
 
-test.describe('Concept Map — /learn/concept-map', () => {
-  test('page shows heading with concept count', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/concept-map', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    await expect(page.getByText('Concept Map').first()).toBeVisible({ timeout: 15_000 });
-
-    // Should show concept/domain/connection counts
-    const hasStats = await page
-      .locator('text=/\\d+ concepts|\\d+ domains|\\d+ connections/i')
-      .first()
-      .isVisible({ timeout: 5_000 })
-      .catch(() => false);
-
-    expect(hasStats).toBeTruthy();
+test.describe('Concept map — /learn/concept-map', () => {
+  test('page shows heading with concept, domain and connection counts', async ({ authenticatedPage: page }) => {
+    await openPage(page, '/learn/concept-map', 'Concept map');
+    await expect(page.getByText(/\d+ concepts · \d+ domains · \d+ connections/)).toBeVisible({ timeout: 30_000 });
   });
 
-  test('domain islands visible and expandable', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/concept-map', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+  test('domain islands are listed and open to their concepts', async ({ authenticatedPage: page }) => {
+    await openPage(page, '/learn/concept-map', 'Concept map');
+    const islands = expandCards(page);
+    await expect(islands.first()).toBeVisible({ timeout: 30_000 });
+    await expect(islands.first()).toContainText(/Show \d+ concepts/);
+    await expect(islands.first()).toContainText(/\d+ links/);
 
-    // Domain headers should be buttons
-    const domainHeaders = page.locator('button').filter({ hasText: /concepts|links/ });
-    const count = await domainHeaders.count();
-    expect(count).toBeGreaterThan(0);
+    const island = islands.first();
+    const shown = Number(/Show (\d+) concepts/.exec((await island.textContent()) ?? '')?.[1]);
+    await island.click();
+    await expect(island).toHaveAttribute('aria-expanded', 'true');
+    await expect(island).toContainText('Hide concepts');
+    // One stop per concept on the island's route
+    const card = island.locator('xpath=..'); // the island's own <li>
+    await expect(card.locator('ol > li')).toHaveCount(shown);
+  });
 
-    // Click first domain to expand
-    await domainHeaders.first().click();
-    await page.waitForTimeout(500);
-
-    // Expanded content should show concept list items
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(200);
+  test('tapping a concept opens its details', async ({ authenticatedPage: page }) => {
+    await openPage(page, '/learn/concept-map', 'Concept map');
+    const island = expandCards(page).first();
+    await expect(island).toBeVisible({ timeout: 30_000 });
+    await island.click();
+    const card = island.locator('xpath=..'); // the island's own <li>
+    await card.locator('ol > li').first().getByRole('button').click();
+    await expect(page.getByRole('dialog', { name: 'Concept details' })).toBeVisible({ timeout: 30_000 });
   });
 
   test('grade filters visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/concept-map', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const hasGrades = await page
-      .getByText(/all grades|grade 4/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    expect(hasGrades).toBeTruthy();
+    await openPage(page, '/learn/concept-map', 'Concept map');
+    const grades = page.getByRole('group', { name: 'Grade' });
+    await expect(grades.getByRole('button', { name: 'All grades' })).toBeVisible();
+    await expect(grades.getByRole('button', { name: 'Grade 4', exact: true })).toBeVisible();
+    await expect(grades.getByRole('button', { name: 'Grade 5', exact: true })).toBeVisible();
   });
 });
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Mistake Patterns
+ * Mistake patterns
  * ──────────────────────────────────────────────────────────────────────────── */
 
-test.describe('Mistake Patterns — /learn/mistakes', () => {
+test.describe('Mistake patterns — /learn/mistakes', () => {
+  async function openMistakes(page: Page): Promise<void> {
+    await openPage(page, '/learn/mistakes', 'Mistake patterns');
+    await expect(expandCards(page).first()).toBeVisible({ timeout: 30_000 });
+  }
+
   test('page shows heading and pattern count', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/mistakes', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    await expect(page.getByText('Mistake Patterns').first()).toBeVisible({ timeout: 15_000 });
-
-    const hasCount = await page
-      .locator('text=/\\d+ traps/i')
-      .first()
-      .isVisible({ timeout: 5_000 })
-      .catch(() => false);
-
-    expect(hasCount).toBeTruthy();
+    await openMistakes(page);
+    const n = await expandCards(page).count();
+    await expect(page.getByText(`${n} traps`, { exact: false })).toBeVisible();
   });
 
   test('category filter buttons visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/mistakes', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // "All" filter and category filters
-    const hasAll = await page
-      .getByText(/^All/i)
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    expect(hasAll).toBeTruthy();
+    await openMistakes(page);
+    const n = await expandCards(page).count();
+    const kinds = page.getByRole('group', { name: 'Kind of mistake' });
+    const all = kinds.getByRole('button', { name: `All (${n})` });
+    await expect(all).toBeVisible();
+    await expect(all).toHaveAttribute('aria-pressed', 'true');
+    expect(await kinds.getByRole('button').count()).toBeGreaterThan(1);
   });
 
-  test('pattern cards show frequency badges', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/mistakes', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const pageText = await page.textContent('body');
-    const hasFrequency = /very high|high|medium|low/i.test(pageText ?? '');
-    expect(hasFrequency).toBeTruthy();
+  test('pattern cards show how often the mistake happens', async ({ authenticatedPage: page }) => {
+    await openMistakes(page);
+    await expect(expandCards(page).first().getByText(/^(Very High|High|Medium|Low)$/)).toBeVisible();
   });
 
-  test('clicking pattern card expands details', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/mistakes', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
+  test('clicking a pattern card opens its details', async ({ authenticatedPage: page }) => {
+    await openMistakes(page);
+    const card = expandCards(page).first();
+    await expect(card).toHaveAttribute('aria-expanded', 'false');
+    await card.click();
+    await expect(card).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByText('Why this happens', { exact: true })).toBeVisible();
+    await expect(page.getByText('How to fix it', { exact: true })).toBeVisible();
+  });
 
-    // Click first pattern card to expand
-    const patternCard = page.locator('button').filter({
-      hasText: /wrong|error|missing|sign|notation/i,
-    }).first();
-    const hasCard = await patternCard.isVisible({ timeout: 10_000 }).catch(() => false);
+  test('choosing a kind of mistake shows only that kind', async ({ authenticatedPage: page }) => {
+    await openMistakes(page);
+    const total = await expandCards(page).count();
+    const kinds = page.getByRole('group', { name: 'Kind of mistake' });
+    const chip = kinds.getByRole('button').nth(1);
+    const label = ((await chip.textContent()) ?? '').trim();
+    await chip.click();
+    await expect(chip).toHaveAttribute('aria-pressed', 'true');
 
-    if (hasCard) {
-      await patternCard.click();
-      await page.waitForTimeout(1_000);
-
-      // Expanded content should show details
-      const pageText = await page.textContent('body');
-      const hasExpanded = /why this happens|how to fix|example|sparky says|description/i.test(pageText ?? '');
-      expect(hasExpanded).toBeTruthy();
-    } else {
-      // No expandable card found — just verify page loaded
-      const pageText = await page.textContent('body');
-      expect(pageText?.length).toBeGreaterThan(50);
+    const shown = expandCards(page);
+    await expect(shown.first()).toBeVisible();
+    const n = await shown.count();
+    expect(n).toBeLessThanOrEqual(total);
+    for (let i = 0; i < n; i++) {
+      await expect(shown.nth(i)).toContainText(label);
     }
   });
 });
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Strategy Bank & Math Stories
+ * Strategy bank & Maths stories (fuller coverage in strategy-bank.spec.ts and
+ * math-stories.spec.ts)
  * ──────────────────────────────────────────────────────────────────────────── */
 
-test.describe('Strategy Bank — /learn/strategies', () => {
-  test('page loads with heading', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/strategies', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(50);
-
-    // Should show strategy/tips content
-    const hasContent = /strateg|tip|exam|trick/i.test(pageText ?? '');
-    expect(hasContent).toBeTruthy();
+test.describe('Strategy bank — /learn/strategies', () => {
+  test('page loads with heading and strategies', async ({ authenticatedPage: page }) => {
+    await openPage(page, '/learn/strategies', 'Strategy bank');
+    await expect(page.getByText(/\d+ exam strategies/)).toBeVisible();
+    await expect(expandCards(page).first()).toBeVisible({ timeout: 30_000 });
   });
 });
 
-test.describe('Math Stories — /learn/stories', () => {
-  test('page loads with heading', async ({ authenticatedPage: page }) => {
-    await page.goto('/learn/stories', { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const pageText = await page.textContent('body');
-    expect(pageText?.length).toBeGreaterThan(50);
-
-    // Should show story/math content
-    const hasContent = /stor|math|real.world|discover/i.test(pageText ?? '');
-    expect(hasContent).toBeTruthy();
+test.describe('Maths stories — /learn/stories', () => {
+  test('page loads with heading and stories', async ({ authenticatedPage: page }) => {
+    await openPage(page, '/learn/stories', 'Maths stories');
+    await expect(page.getByText(/\d+ stories/).first()).toBeVisible();
+    await expect(expandCards(page).first()).toBeVisible({ timeout: 30_000 });
   });
 });

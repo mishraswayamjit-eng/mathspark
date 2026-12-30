@@ -2,42 +2,35 @@ import { test, expect, publicTest, publicExpect } from '../fixtures/auth';
 import { waitForDataLoad } from '../helpers/wait';
 
 /* ────────────────────────────────────────────────────────────────────────────
- * 404 Not Found
+ * 404 Not Found (src/app/not-found.tsx: "Page not found" and one "Go home" link)
  * ──────────────────────────────────────────────────────────────────────────── */
 
 publicTest.describe('404 Page', () => {
   publicTest('non-existent route shows not-found page', async ({ page }) => {
-    await page.goto('/this-route-does-not-exist-12345', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(2_000);
+    const res = await page.goto('/this-route-does-not-exist-12345', { waitUntil: 'domcontentloaded' });
+    publicExpect(res?.status()).toBe(404);
 
-    const pageText = await page.textContent('body');
-    const hasNotFound = /not found|page not found|404|go home|couldn.*t find/i.test(
-      pageText ?? '',
-    );
-    publicExpect(hasNotFound).toBeTruthy();
+    await publicExpect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible({ timeout: 20_000 });
+    await publicExpect(page.getByText("Sparky looked everywhere but couldn't find this page.")).toBeVisible();
   });
 
-  publicTest('not-found page has Go Home button', async ({ page }) => {
+  publicTest('not-found page has a Go home link that leads home', async ({ page }) => {
     await page.goto('/nonexistent-page-xyz', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(2_000);
 
-    const homeBtn = page.locator('a, button').filter({ hasText: /go home|home/i }).first();
-    const hasHome = await homeBtn.isVisible({ timeout: 5_000 }).catch(() => false);
+    const homeLink = page.getByRole('link', { name: 'Go home' });
+    await publicExpect(homeLink).toBeVisible({ timeout: 20_000 });
+    await publicExpect(homeLink).toHaveAttribute('href', '/home');
 
-    if (hasHome) {
-      await homeBtn.click();
-      // Should navigate to /, /home or /start
-      await page.waitForURL(/\/(start|home|$|\?)/, { timeout: 20_000 });
-    }
+    await homeLink.click();
+    // Signed out, /home sends a new visitor on to onboarding
+    await page.waitForURL(/\/(home|start)$/, { timeout: 20_000 });
+    await publicExpect(page.getByRole('heading', { name: 'Page not found' })).toHaveCount(0);
   });
 
   publicTest('deeply nested non-existent route shows 404', async ({ page }) => {
-    await page.goto('/a/b/c/d/nonexistent', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(2_000);
-
-    const pageText = await page.textContent('body');
-    const hasNotFound = /not found|404|go home|error/i.test(pageText ?? '');
-    publicExpect(hasNotFound).toBeTruthy();
+    const res = await page.goto('/a/b/c/d/nonexistent', { waitUntil: 'domcontentloaded' });
+    publicExpect(res?.status()).toBe(404);
+    await publicExpect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible({ timeout: 20_000 });
   });
 });
 
@@ -46,33 +39,29 @@ publicTest.describe('404 Page', () => {
  * ──────────────────────────────────────────────────────────────────────────── */
 
 test.describe('Invalid route params', () => {
-  test('invalid testId shows error or not-found', async ({ authenticatedPage: page }) => {
+  test('invalid testId sends the child back to the Tests screen', async ({ authenticatedPage: page }) => {
+    // The test page cannot load the test, so it goes back to /test
     await page.goto('/test/invalid-test-id-99999', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(3_000);
-
-    const pageText = await page.textContent('body');
-    const hasError = /not found|error|couldn.*t|go home|something went wrong/i.test(
-      pageText ?? '',
-    );
-    expect(hasError).toBeTruthy();
+    await page.waitForURL(/\/test$/, { timeout: 60_000 });
+    await expect(page.getByRole('heading', { name: 'Tests', exact: true })).toBeVisible({ timeout: 20_000 });
   });
 
-  test('invalid test response page shows error', async ({ authenticatedPage: page }) => {
-    await page.goto('/test/invalid-id/response', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(3_000);
-
-    const pageText = await page.textContent('body');
-    const hasError = /not found|error|couldn.*t|no results/i.test(pageText ?? '');
-    expect(hasError).toBeTruthy();
+  test('results for an invalid test id send the child back to the Tests screen', async ({ authenticatedPage: page }) => {
+    // /test/<id>/results loads the graded test; when that fails it goes back to /test
+    await page.goto('/test/invalid-id/results', { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(/\/test$/, { timeout: 60_000 });
+    await expect(page.getByRole('heading', { name: 'Tests', exact: true })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('heading', { name: 'Your results' })).toHaveCount(0);
   });
 
-  test('invalid learn example ID shows error', async ({ authenticatedPage: page }) => {
+  test('invalid learn example ID shows a kind message and a way back', async ({ authenticatedPage: page }) => {
     await page.goto('/learn/examples/nonexistent-example', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(3_000);
 
-    const pageText = await page.textContent('body');
-    const hasError = /not found|error|retry|couldn.*t/i.test(pageText ?? '');
-    expect(hasError).toBeTruthy();
+    await expect(
+      page.getByRole('heading', { name: /^We couldn't (find|open) that example/ }),
+    ).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Back to examples' })).toHaveAttribute('href', '/learn/examples');
   });
 });
 
@@ -81,53 +70,50 @@ test.describe('Invalid route params', () => {
  * ──────────────────────────────────────────────────────────────────────────── */
 
 test.describe('Error recovery — retry buttons', () => {
-  test('error pages with retry button are functional', async ({ authenticatedPage: page }) => {
-    // Navigate to a page that might fail
-    await page.goto('/test/bad-id-triggers-error', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(3_000);
+  test('"Try again" on a failed screen reloads it', async ({ authenticatedPage: page }) => {
+    // A worked example that does not exist shows the kind message with "Try again"
+    await page.goto('/learn/examples/bad-id-triggers-error', { waitUntil: 'domcontentloaded' });
+    const message = page.getByRole('heading', { name: /^We couldn't (find|open) that example/ });
+    await expect(message).toBeVisible({ timeout: 20_000 });
 
-    const retryBtn = page.locator('button').filter({ hasText: /retry|try again/i }).first();
-    const hasRetry = await retryBtn.isVisible({ timeout: 5_000 }).catch(() => false);
-
-    if (hasRetry) {
-      await retryBtn.click();
-      await page.waitForTimeout(2_000);
-
-      // Page should re-render (retry the fetch)
-      const pageText = await page.textContent('body');
-      expect(pageText?.length).toBeGreaterThan(10);
-    }
+    // "Try again" reloads the page (it asks again, and the same kind message comes back)
+    const reloaded = page.waitForEvent('load', { timeout: 20_000 });
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await reloaded;
+    await expect(message).toBeVisible({ timeout: 20_000 });
   });
 });
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Pages do not crash with empty/missing data
+ * Pages do not crash with empty/missing data: each one draws its own heading
+ * (not its error screen) and throws nothing
  * ──────────────────────────────────────────────────────────────────────────── */
 
 test.describe('Graceful degradation', () => {
-  const authenticatedPages = [
-    '/home',
-    '/chapters',
-    '/practice',
-    '/progress',
-    '/flashcards',
-    '/profile',
-    '/leaderboard',
-    '/chat',
-    '/test',
-    '/test/history',
-    '/practice/daily',
-    '/practice/skill-drill',
-    '/learn/examples',
-    '/learn/concept-map',
-    '/learn/mistakes',
-    '/learn/strategies',
-    '/learn/stories',
-    '/exam-prep/predictor',
-    '/progress/report',
+  const authenticatedPages: { route: string; heading: string | RegExp }[] = [
+    { route: '/home', heading: /^Good (morning|afternoon|evening), / },
+    { route: '/chapters', heading: 'Pick a topic to practise' },
+    { route: '/practice', heading: 'Practise' },
+    { route: '/progress', heading: 'My progress' },
+    { route: '/flashcards', heading: "Sparky's Cards" },
+    { route: '/profile', heading: 'My profile' },
+    { route: '/leaderboard', heading: 'League' },
+    { route: '/chat', heading: /Sparky$/ },
+    { route: '/test', heading: 'Tests' },
+    { route: '/test/history', heading: 'Test history' },
+    { route: '/practice/daily', heading: /Daily Challenge/ },
+    { route: '/practice/skill-drill', heading: 'Skill drills' },
+    { route: '/learn/examples', heading: 'Sparky explains' },
+    { route: '/learn/concept-map', heading: 'Concept map' },
+    { route: '/learn/mistakes', heading: 'Mistake patterns' },
+    { route: '/learn/strategies', heading: 'Strategy bank' },
+    { route: '/learn/stories', heading: 'Maths stories' },
+    { route: '/exam-prep/predictor', heading: 'IPM exam predictor' },
+    // The loaded report is titled with the child's name; "Report for a parent" is only the skeleton and the error frame
+    { route: '/progress/report', heading: /'s report$/ },
   ];
 
-  for (const route of authenticatedPages) {
+  for (const { route, heading } of authenticatedPages) {
     test(`${route} loads without unhandled errors`, async ({ authenticatedPage: page }) => {
       const errors: string[] = [];
       page.on('pageerror', (err) => {
@@ -138,6 +124,12 @@ test.describe('Graceful degradation', () => {
 
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await waitForDataLoad(page);
+
+      // Checked after the data has loaded: a loading skeleton can carry the same
+      // header, but a crash replaces the whole page with its error screen
+      await expect(
+        page.getByRole('heading', { level: 1, name: heading, exact: typeof heading === 'string' }).first(),
+      ).toBeVisible({ timeout: 30_000 });
 
       expect(errors).toHaveLength(0);
     });

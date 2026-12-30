@@ -1,297 +1,127 @@
 import { test, expect } from '../fixtures/auth';
+import type { Page } from '@playwright/test';
 import { waitForDataLoad } from '../helpers/wait';
-import { createMockTest, submitTestAnswers } from '../helpers/api';
+import { gradedQuickTestId } from '../helpers/api';
 
-/**
- * Helper: create a test, submit all answers, then navigate to the results page.
- * Returns the testId.
- */
-async function setupCompletedTest(page: import('@playwright/test').Page): Promise<string> {
-  const testId = await createMockTest(page, { type: 'quick', questionCount: 5 });
-  await submitTestAnswers(page, testId);
-  return testId;
+// The results page is /test/<id>/results and needs a graded test. Starting a
+// test is limited to 5 per child per 10 minutes, so every test in this file
+// shares one graded quick test: the child's latest, or else one played through
+// the API (answered the way the test page saves answers, then submitted).
+let gradedTestId: string | null = null;
+
+async function openResults(page: Page): Promise<void> {
+  if (!gradedTestId) gradedTestId = await gradedQuickTestId(page);
+  await page.goto(`/test/${gradedTestId}/results`, { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { name: 'Your results' })).toBeVisible({ timeout: 60_000 });
+  // The skeleton has the same heading; the graded test has arrived when the score shows
+  await expect(page.getByRole('region', { name: 'Your score' })).toBeVisible({ timeout: 60_000 });
+  await waitForDataLoad(page);
 }
 
-test.describe('Test Results — score display', () => {
-  test('results page shows score ring with score/total', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
+const BAND = /outstanding|excellent|good work|keep going|good effort/i;
+const TABS = ['Topics', 'Difficulty', 'Time', 'All Qs', 'Study plan'] as const;
 
-    let testId: string;
-    try {
-      testId = await setupCompletedTest(page);
-    } catch {
-      test.skip(true, 'Could not create/submit test via API');
-      return;
-    }
+function tab(page: Page, name: (typeof TABS)[number]) {
+  return page.getByRole('button', { name, exact: true });
+}
 
-    await page.goto(`/test/${testId}/response`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Score display: X/Y format
-    const scoreText = page.locator('text=/\\d+\\/\\d+/');
-    await expect(scoreText.first()).toBeVisible({ timeout: 15_000 });
+test.describe('Test Results — score', () => {
+  test('shows the score as score/total with the band label and accuracy', async ({ authenticatedPage: page }) => {
+    await openResults(page);
+    const scoreCard = page.getByRole('region', { name: 'Your score' });
+    await expect(scoreCard).toBeVisible();
+    await expect(scoreCard.getByText(/^\d+\/\d+$/)).toBeVisible();
+    await expect(scoreCard.getByRole('heading', { level: 2, name: BAND })).toBeVisible();
+    await expect(scoreCard.getByText(/\d+% accuracy/i)).toBeVisible();
   });
 
-  test('results page shows grade label', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
+  test('"What went well" comes before "Next step", then the closer look', async ({ authenticatedPage: page }) => {
+    await openResults(page);
+    const wentWell = page.getByRole('heading', { name: 'What went well' });
+    const nextStep = page.getByText('Next step', { exact: true });
+    const closer = page.getByText('A closer look', { exact: true });
+    await expect(wentWell).toBeVisible();
+    await expect(nextStep).toBeVisible();
+    await expect(closer).toBeVisible();
 
-    let testId: string;
-    try {
-      testId = await setupCompletedTest(page);
-    } catch {
-      test.skip(true, 'Could not create/submit test');
-      return;
-    }
-
-    await page.goto(`/test/${testId}/response`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Grade labels: Outstanding, Excellent, Good work, Keep going, More practice
-    const gradeLabels = /outstanding|excellent|good work|keep going|more practice|good effort/i;
-    const pageText = await page.textContent('body');
-    expect(pageText).toMatch(gradeLabels);
-  });
-
-  test('accuracy and time subtitle visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-
-    let testId: string;
-    try {
-      testId = await setupCompletedTest(page);
-    } catch {
-      test.skip(true, 'Could not create/submit test');
-      return;
-    }
-
-    await page.goto(`/test/${testId}/response`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Accuracy percentage
-    const hasAccuracy = await page
-      .locator('text=/\\d+%\\s*accuracy/i')
-      .first()
-      .isVisible({ timeout: 10_000 })
-      .catch(() => false);
-
-    expect(hasAccuracy).toBeTruthy();
+    // Document order: went well → next step → details
+    const order = await page.evaluate(() => {
+      const find = (t: string) =>
+        Array.from(document.querySelectorAll('h2, h3, span')).find((el) => el.textContent?.trim() === t);
+      const a = find('What went well');
+      const b = find('Next step');
+      const c = find('A closer look');
+      if (!a || !b || !c) return null;
+      const before = (x: Element, y: Element) => !!(x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING);
+      return before(a, b) && before(b, c);
+    });
+    expect(order).toBe(true);
   });
 });
 
-test.describe('Test Results — section tabs', () => {
-  let sharedTestId = '';
-
-  test.beforeAll(async ({ browser }) => {
-    // Pre-create a test to share across this describe block
-    // Each test will still navigate independently
+test.describe('Test Results — a closer look', () => {
+  test('the five section tabs are there, Topics first and on', async ({ authenticatedPage: page }) => {
+    await openResults(page);
+    for (const name of TABS) {
+      await expect(tab(page, name)).toBeVisible();
+    }
+    await expect(tab(page, 'Topics')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('heading', { name: 'How each topic went' })).toBeVisible();
+    await expect(page.getByText(/^\d+%$/).first()).toBeVisible();
   });
 
-  test('5 section tabs are visible', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-
-    let testId: string;
-    try {
-      testId = await setupCompletedTest(page);
-    } catch {
-      test.skip(true, 'Could not create/submit test');
-      return;
-    }
-
-    await page.goto(`/test/${testId}/response`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const tabs = ['Topics', 'Difficulty', 'Time', 'All Qs', 'Study Plan'];
-    for (const tab of tabs) {
-      await expect(
-        page.getByText(tab, { exact: false }).first(),
-      ).toBeVisible({ timeout: 10_000 });
-    }
+  test('Difficulty shows the easy, medium and hard breakdown', async ({ authenticatedPage: page }) => {
+    await openResults(page);
+    await tab(page, 'Difficulty').click();
+    await expect(tab(page, 'Difficulty')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('heading', { name: 'Easy, medium and hard' })).toBeVisible();
   });
 
-  test('Topics tab shows topic cards with accuracy', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-
-    let testId: string;
-    try {
-      testId = await setupCompletedTest(page);
-    } catch {
-      test.skip(true, 'Could not create/submit test');
-      return;
-    }
-
-    await page.goto(`/test/${testId}/response`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Click Topics tab
-    await page.getByText('Topics', { exact: false }).first().click();
-    await page.waitForTimeout(500);
-
-    // Should show topic names with accuracy
-    const pageText = await page.textContent('body');
-    expect(pageText).toMatch(/correct|%/i);
+  test('Time shows the time section', async ({ authenticatedPage: page }) => {
+    await openResults(page);
+    await tab(page, 'Time').click();
+    await expect(page.getByRole('heading', { name: 'Your time' })).toBeVisible();
   });
 
-  test('Difficulty tab shows Easy/Medium/Hard breakdown', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
+  test('All Qs lists every question, and a question opens to show the answers', async ({ authenticatedPage: page }) => {
+    await openResults(page);
+    await tab(page, 'All Qs').click();
+    await expect(page.getByRole('heading', { name: 'All questions' })).toBeVisible();
 
-    let testId: string;
-    try {
-      testId = await setupCompletedTest(page);
-    } catch {
-      test.skip(true, 'Could not create/submit test');
-      return;
-    }
-
-    await page.goto(`/test/${testId}/response`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Click Difficulty tab
-    await page.getByText('Difficulty', { exact: false }).first().click();
-    await page.waitForTimeout(500);
-
-    const pageText = await page.textContent('body');
-    expect(pageText).toMatch(/easy|medium|hard/i);
-  });
-
-  test('Time tab shows avg time and slowest questions', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-
-    let testId: string;
-    try {
-      testId = await setupCompletedTest(page);
-    } catch {
-      test.skip(true, 'Could not create/submit test');
-      return;
-    }
-
-    await page.goto(`/test/${testId}/response`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Click Time tab
-    await page.getByText('Time', { exact: false }).first().click();
-    await page.waitForTimeout(500);
-
-    const pageText = await page.textContent('body');
-    expect(pageText).toMatch(/avg|average|time|slowest|per question/i);
-  });
-
-  test('All Qs tab shows question accordion', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-
-    let testId: string;
-    try {
-      testId = await setupCompletedTest(page);
-    } catch {
-      test.skip(true, 'Could not create/submit test');
-      return;
-    }
-
-    await page.goto(`/test/${testId}/response`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Click All Qs tab
-    await page.getByText('All Qs', { exact: false }).first().click();
-    await page.waitForTimeout(500);
-
-    // Should show Q1, Q2, etc.
-    await expect(
-      page.getByText(/Q1/i).first(),
-    ).toBeVisible({ timeout: 5_000 });
-  });
-
-  test('clicking question accordion expands it', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-
-    let testId: string;
-    try {
-      testId = await setupCompletedTest(page);
-    } catch {
-      test.skip(true, 'Could not create/submit test');
-      return;
-    }
-
-    await page.goto(`/test/${testId}/response`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Click All Qs tab
-    await page.getByText('All Qs', { exact: false }).first().click();
-    await page.waitForTimeout(500);
-
-    // Click first question to expand
-    const q1 = page.getByText(/Q1/i).first();
+    const q1 = page.getByRole('button', { name: /^Q1\b/ });
+    await expect(q1).toHaveAttribute('aria-expanded', 'false');
     await q1.click();
-    await page.waitForTimeout(500);
-
-    // Expanded content should show answer options with green/red highlighting
-    const pageText = await page.textContent('body');
-    expect(pageText).toMatch(/✓|✗|correct|option/i);
+    await expect(q1).toHaveAttribute('aria-expanded', 'true');
+    // The keyed answer is always marked; the child's own answer is marked too
+    await expect(page.getByText(/(Your answer|Right answer)/).first()).toBeVisible();
   });
 
-  test('Study Plan tab shows priority sections', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-
-    let testId: string;
-    try {
-      testId = await setupCompletedTest(page);
-    } catch {
-      test.skip(true, 'Could not create/submit test');
-      return;
-    }
-
-    await page.goto(`/test/${testId}/response`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    // Click Study Plan tab
-    await page.getByText('Study Plan', { exact: false }).first().click();
-    await page.waitForTimeout(500);
-
-    // Should show priority/speed/strength sections or "balanced" message
-    const pageText = await page.textContent('body');
-    expect(pageText).toMatch(/priority|speed|strength|balanced|practice/i);
+  test('Study plan shows the plan', async ({ authenticatedPage: page }) => {
+    await openResults(page);
+    await tab(page, 'Study plan').click();
+    await expect(page.getByRole('heading', { name: 'Your study plan' })).toBeVisible();
   });
 });
 
-test.describe('Test Results — action buttons', () => {
-  test('"Take Another Test" button navigates to /test', async ({ authenticatedPage: page }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-
-    let testId: string;
-    try {
-      testId = await setupCompletedTest(page);
-    } catch {
-      test.skip(true, 'Could not create/submit test');
-      return;
-    }
-
-    await page.goto(`/test/${testId}/response`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const takeAnother = page.locator('a, button').filter({ hasText: /take another test/i }).first();
-    await expect(takeAnother).toBeVisible({ timeout: 10_000 });
-
+test.describe('Test Results — ways on', () => {
+  test('"Take another test" goes to the Tests screen', async ({ authenticatedPage: page }) => {
+    await openResults(page);
+    const takeAnother = page.getByRole('link', { name: 'Take another test' }).first();
+    await expect(takeAnother).toBeVisible();
     await takeAnother.click();
-    await page.waitForURL(/\/test/, { timeout: 10_000 });
+    await page.waitForURL(/\/test$/, { timeout: 15_000 });
   });
 
-  test('"View All Tests" button navigates to /test/history', async ({
-    authenticatedPage: page,
-  }) => {
-    await page.goto('/home', { waitUntil: 'domcontentloaded' });
-
-    let testId: string;
-    try {
-      testId = await setupCompletedTest(page);
-    } catch {
-      test.skip(true, 'Could not create/submit test');
-      return;
-    }
-
-    await page.goto(`/test/${testId}/response`, { waitUntil: 'domcontentloaded' });
-    await waitForDataLoad(page);
-
-    const viewAll = page.locator('a, button').filter({ hasText: /view all tests/i }).first();
-    await expect(viewAll).toBeVisible({ timeout: 10_000 });
-
+  test('"View all tests" goes to the test history', async ({ authenticatedPage: page }) => {
+    await openResults(page);
+    const viewAll = page.getByRole('link', { name: 'View all tests' });
+    await expect(viewAll).toBeVisible();
     await viewAll.click();
-    await page.waitForURL(/\/test\/history/, { timeout: 10_000 });
+    await page.waitForURL(/\/test\/history/, { timeout: 15_000 });
+  });
+
+  test('"Back to learning" links to the chapters', async ({ authenticatedPage: page }) => {
+    await openResults(page);
+    await expect(page.getByRole('link', { name: 'Back to learning' })).toHaveAttribute('href', '/chapters');
   });
 });

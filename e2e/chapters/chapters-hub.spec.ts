@@ -70,9 +70,11 @@ test.describe('By topic (/chapters) — grade picker', () => {
 
     const picker = page.locator('[data-testid="chapters-grade"]');
     await expect(picker).toBeVisible({ timeout: 10_000 });
-    await picker.selectOption('5');
-
-    await expect(page.locator('header').getByText('Grade 5', { exact: true })).toBeVisible({ timeout: 5_000 });
+    // A choice made before the page has hydrated changes only the select, so choose again until the page follows
+    await expect(async () => {
+      await picker.selectOption('5');
+      await expect(page.locator('header').getByText('Grade 5', { exact: true })).toBeVisible({ timeout: 3_000 });
+    }).toPass({ timeout: 45_000 });
     await expect(page.locator('a[href^="/topic/gr5_"]').first()).toBeVisible();
   });
 

@@ -1,5 +1,6 @@
-import { test as base, type BrowserContext, type Page } from '@playwright/test';
+import { test as base, request as apiRequest, type BrowserContext, type Page } from '@playwright/test';
 import { SignJWT } from 'jose';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { DEFAULT_STUDENT, type TestStudent } from './test-students';
 
 const COOKIE_NAME = 'mathspark_student_token';
@@ -32,12 +33,77 @@ function silenceVoice(): void {
   }
 }
 
+// ─── Local sign-in (no NEXTAUTH_SECRET on the machine) ─────────────────────
+//
+// On a developer machine the JWT secret is not in the shell, so a token cannot
+// be minted. With E2E_LOCAL_SIGNUP=1 the fixture signs up one child per test
+// profile through the real API (POST /api/students, then POST
+// /api/student/session) against the development database, and signs in as
+// that child instead. Needed: E2E_LOCAL_PIN (a 4-digit PIN for these test
+// children) and E2E_LOCAL_STUDENTS (a JSON file, outside the repo, that keeps
+// the created ids so later runs reuse them; sign-up is limited to 5 per 10
+// minutes). Tokens are held in memory only, never written to disk. CI sets
+// NEXTAUTH_SECRET and never takes this path.
+
+const LOCAL_BASE = 'http://localhost:3000';
+const localTokens = new Map<string, { id: string; token: string }>();
+
+function readLocalIds(file: string): Record<string, string> {
+  if (!existsSync(file)) return {};
+  return JSON.parse(readFileSync(file, 'utf-8')) as Record<string, string>;
+}
+
+async function localSignIn(student: TestStudent): Promise<{ id: string; token: string }> {
+  const cached = localTokens.get(student.id);
+  if (cached) return cached;
+  const pin = process.env.E2E_LOCAL_PIN;
+  const file = process.env.E2E_LOCAL_STUDENTS;
+  if (!pin || !/^\d{4}$/.test(pin) || !file) {
+    throw new Error('E2E_LOCAL_SIGNUP needs E2E_LOCAL_PIN (4 digits) and E2E_LOCAL_STUDENTS (a file path)');
+  }
+  const ctx = await apiRequest.newContext({ baseURL: LOCAL_BASE });
+  try {
+    const ids = readLocalIds(file);
+    let id = ids[student.id];
+    if (!id) {
+      const res = await ctx.post('/api/students', {
+        data: {
+          name: student.name,
+          grade: student.grade,
+          pin,
+          parentEmail: `e2e-local-${student.id.replace(/[^a-z0-9]/gi, '')}@example.com`,
+        },
+      });
+      if (!res.ok()) throw new Error(`local sign-up failed: ${res.status()} ${await res.text()}`);
+      id = ((await res.json()) as { id: string }).id;
+      writeFileSync(file, JSON.stringify({ ...ids, [student.id]: id }, null, 2));
+    }
+    const session = await ctx.post('/api/student/session', { data: { studentId: id, pin } });
+    if (!session.ok()) throw new Error(`local sign-in failed: ${session.status()}`);
+    const token = (await ctx.storageState()).cookies.find((c) => c.name === COOKIE_NAME)?.value;
+    if (!token) throw new Error('local sign-in set no cookie');
+    const signedIn = { id, token };
+    localTokens.set(student.id, signedIn);
+    return signedIn;
+  } finally {
+    await ctx.dispose();
+  }
+}
+
 /** Inject auth cookie + localStorage for a test student. */
 async function authenticateContext(
   context: BrowserContext,
-  student: TestStudent,
+  profile: TestStudent,
 ): Promise<void> {
-  const token = await mintToken(student.id);
+  let student = profile;
+  let token: string;
+  if (!process.env.NEXTAUTH_SECRET && process.env.E2E_LOCAL_SIGNUP === '1') {
+    const local = await localSignIn(profile);
+    student = { ...profile, id: local.id };
+    token = local.token;
+  } else {
+    token = await mintToken(student.id);
+  }
 
   // Set the httpOnly cookie the API routes read
   await context.addCookies([
