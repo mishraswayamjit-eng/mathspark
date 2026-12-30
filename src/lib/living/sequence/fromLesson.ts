@@ -36,6 +36,7 @@ import { parseTerm, Refuse, refuse } from './num';
 import { theRule, tryMultiply, type Term } from './rule';
 import { mixedRouteAgrees, readSequenceMixed } from './fromLessonMixed';
 import { builtRouteAgrees, readSequenceBuilt } from './fromLessonBuilt';
+import { offsetsRouteAgrees, readSequenceOffsets } from './fromLessonOffsets';
 import type { SequenceScene } from './types';
 
 /** Chapters (topic-tree nodes) whose questions get the general sequence reader. Grade 5 only for now (lead's ruling 6). */
@@ -46,6 +47,12 @@ export const SEQUENCE_NODES: ReadonlySet<string> = new Set(['gr5_sequences']);
  * (design/living-maths/boards/mixed-round3.md). The board serves both sets (logic.ts).
  */
 export const MIXED_SEQUENCE_NODES: ReadonlySet<string> = new Set(['gr5_mixed']);
+
+/**
+ * Chapters where only the steps-from-a-start reader of fromLessonOffsets.ts is tried (number
+ * round three, number-round3.md), after every board before this one has refused.
+ */
+export const OFFSET_SEQUENCE_NODES: ReadonlySet<string> = new Set(['gr5_placevalue']);
 
 export interface SequenceRead {
   input: SequenceInput;
@@ -76,6 +83,7 @@ export function whyNotSequenceLesson(questionId: string, beats: TeachBeat[], cor
  * round three), so nothing served before changes.
  */
 function makeAny(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<SequenceScene> {
+  if (node !== undefined && OFFSET_SEQUENCE_NODES.has(node)) return makeOffsets(questionId, beats);
   try {
     return make(questionId, beats, correctOptionText, node);
   } catch (e) {
@@ -87,6 +95,18 @@ function makeAny(questionId: string, beats: TeachBeat[], correctOptionText: stri
       throw e2;
     }
   }
+}
+
+/** Steps from a start (gr5_placevalue): the scene rings how far, and the lesson's own ending takes it on. */
+function makeOffsets(questionId: string, beats: TeachBeat[]): LivingLesson<SequenceScene> {
+  const read = readSequenceOffsets(questionId, beats);
+  const scene = buildSequenceScene(read.input);
+  if (!scene) refuse('the generator refused');
+  const problems = sequenceProblems(scene);
+  if (problems.length > 0) refuse('the scene has problems: ' + problems[0]);
+  if (!offsetsRouteAgrees(scene, beats, read)) refuse('the lesson works a different route');
+  if (scene.expect.printed.join('|') !== String(2 * (read.input.target ?? 0) - 1)) refuse('the scene does not ring the steps the lesson puts on the start');
+  return assembleLesson(beats, scene, read.start, read.reached);
 }
 
 function makeBuilt(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SequenceScene> {

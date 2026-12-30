@@ -54,6 +54,11 @@
  *       before it in its row (by a little arc of the row's step, unless the row stays the same);
  *       a box is filled from a row of its chips (times) or from its two chips (top and bottom,
  *       digit and count); and any other rule that fits the printed terms agrees on every box.
+ *   23. steps from a start written with a letter (number round three): only for a far term, never
+ *       with a counted number; the start is the other kind from what is counted (so the 1st is 1
+ *       away), the strip is 1, 3, 5, … (1 away, then 2 apart), the strip's first words call the
+ *       start the start and say each step is more (after) or less (before) than it, and the
+ *       answer is said as that many more (less) than the start.
  * Rule 19 (the lesson's own notes, jumps row and values agree) is checked where the
  * lesson is read (fromLesson.ts).
  */
@@ -553,6 +558,25 @@ function check(scene: SequenceScene, bad: (msg: string) => void): void {
     }
     if (scene.rule.kind !== 'add' || !eq(scene.rule.step, q(ct.dir === 'before' ? -2 : 2))) bad(`${ct.kind} numbers ${ct.dir} a number go ${ct.dir === 'before' ? 'down' : 'up'} by 2`);
     if (scene.run && scene.run.from !== scene.boxes.find((b) => b.pos === 1)?.id) bad('counted from a number: the jumps are counted from the 1st');
+  }
+
+  // 23. Steps from a start written with a letter (number round three).
+  if (scene.offsets) {
+    const o = scene.offsets;
+    if (mode !== 'far' || scene.counted) bad('only a far term is counted in steps from a start');
+    if ((o.kind !== 'even' && o.kind !== 'odd') || (o.startKind !== 'even' && o.startKind !== 'odd') || (o.dir !== 'before' && o.dir !== 'after') || !/[A-Za-z]/.test(o.start) || !o.startSaid.trim()) {
+      bad('steps from a start: the start, the kind or the way is not one we know');
+    }
+    if (o.startKind === o.kind) bad(`steps from a start: from an ${o.startKind} start the ${o.kind} numbers are 2 apart from the start itself, not 1 away`);
+    const g = [...scene.given].sort((x, y) => x.pos - y.pos);
+    if (g.length < 3 || g.some((x, i) => x.pos !== i + 1 || !eq(read(x.text) ?? q(-1), q(2 * i + 1)))) bad('steps from a start: the strip is not 1, 3, 5 away');
+    if (scene.rule.kind !== 'add' || !eq(scene.rule.step, q(2))) bad('steps from a start go 2 further each time');
+    const word = o.dir === 'before' ? 'less' : 'more';
+    const frames = scene.lines.flatMap((l) => l.frames);
+    const first = frames[0]?.say ?? '';
+    if (!first.includes(`Call ${o.startSaid} the start`) || !first.includes(`1 ${word} than the start`)) bad(`steps from a start: the strip does not say each step is ${word} than the start`);
+    const ring = frames.find((f) => (f.ringBoxes ?? []).length > 0);
+    if (!ring || !ring.say.includes(`${word} than the start`)) bad(`steps from a start: the answer is not said as ${word} than the start`);
   }
 
   // 16. The expected answer.

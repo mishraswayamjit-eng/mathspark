@@ -40,6 +40,24 @@ export interface SeqCounted {
 }
 export type SeqOp = '+' | '−' | '×' | '÷';
 
+/**
+ * Steps from a start the question writes with a letter ("(f − 9) is even: the 25th odd number
+ * after it", number round three): the strip holds how far each number is from the start, the
+ * 1st of the other kind 1 away and each next one 2 further, so the far term is how far the asked
+ * number is. The lesson's own ending puts it back on the start.
+ */
+export interface SeqOffsets {
+  /** As the question writes it: "(f − 9)". */
+  start: string;
+  /** As it is said: "f minus 9". */
+  startSaid: string;
+  /** What the start is. */
+  startKind: 'even' | 'odd';
+  /** What is counted, and which way. */
+  kind: 'even' | 'odd';
+  dir: 'before' | 'after';
+}
+
 export interface SeqRule {
   kind: 'add' | 'multiply' | 'growing' | 'built';
   /** add: the jump d (signed); multiply: the ratio r; growing: the first jump (signed); built: 0 (the rows carry the rule). */
@@ -244,6 +262,8 @@ export interface SequenceScene extends SceneBase {
    * before (or after) `from`, the 1st being the nearest one ("the 23rd even number before 105").
    */
   counted?: SeqCounted;
+  /** far, steps from a start written with a letter (number round three). */
+  offsets?: SeqOffsets;
   /** built: how each term is made from its rows. */
   built?: SeqBuilt;
   /** By the independent route (closed form, or adding every term), never from the frames. */

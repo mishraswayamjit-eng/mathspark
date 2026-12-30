@@ -13,7 +13,7 @@
 import { add, cmp, div, eq, isZero, mul, neg, q, sign, sub, abs, type Q } from '../build/rational';
 import { amountText, hash, listOf, ordinal, parseTerm, printQ, printStyle, refuse, Refuse, said } from './num';
 import { jumpAt, rulesFitting, theRule, valueAt, type FoundRule, type Term } from './rule';
-import type { RowToken, SeqArc, SeqAsk, SeqBox, SeqChip, SeqCounted, SeqFrame, SeqLine, SeqLineKind, SeqMode, SeqOp, SeqPair, SeqRule, SeqRun, SequenceScene } from './types';
+import type { RowToken, SeqArc, SeqAsk, SeqBox, SeqChip, SeqCounted, SeqFrame, SeqLine, SeqLineKind, SeqMode, SeqOffsets, SeqOp, SeqPair, SeqRule, SeqRun, SequenceScene } from './types';
 
 export interface SequenceInput {
   /** The question id: names the scene and seeds the phrasing (stable). */
@@ -54,6 +54,8 @@ export interface SequenceInput {
   unit?: string;
   /** far: the terms are the even or odd numbers counted from a number (the 1st is the nearest). */
   counted?: SeqCounted;
+  /** far: steps from a start written with a letter (number round three). */
+  offsets?: SeqOffsets;
   /** built: how each term is made from its rows (number round three). */
   built?: { maker: 'square' | 'cube' | 'frac' | 'repdigit' };
 }
@@ -678,9 +680,15 @@ function buildFar(input: SequenceInput, given: Ctx['given']): SequenceScene {
     // Counted from a number: the strip starts at the nearest number of that kind, 2 apart.
     if (p !== 1 || !eq(start.value, q(nearestOfKind(ct))) || !eq(step, q(ct.dir === 'before' ? -2 : 2))) refuse('the strip does not count from the number');
   }
+  const off = input.offsets;
+  if (off) {
+    // Steps from the start: the 1st of the other kind is 1 away, then 2 apart.
+    if (ct || p !== 1 || off.startKind === off.kind || !eq(start.value, q(1)) || !eq(step, q(2))) refuse('the strip does not count steps from the start');
+  }
+  const word = off?.dir === 'before' ? 'less' : 'more';
   const named = ct ? `the ${ordinal(N_)} ${ct.kind} number ${ct.dir} ${ct.from}` : `the ${ordinal(N_)} term`;
   d.move('strip', [{
-    say: ct ? `The 1st ${ct.kind} number ${ct.dir} ${ct.from} is ${said(start.text)}. Here are the first few, 2 apart. We want the ${ordinal(N_)}.` : p === 1 ? `Here are the first ${gp.length >= 3 ? gp.length : 'few'} terms. We want the ${ordinal(N_)}.` : `Here are some of the terms. We want the ${ordinal(N_)}.`,
+    say: off ? `Call ${off.startSaid} the start. The 1st ${off.kind} number ${off.dir} it is 1 ${word} than the start, the 2nd is 3 ${word}, the 3rd is 5 ${word}. We want the ${ordinal(N_)}.` : ct ? `The 1st ${ct.kind} number ${ct.dir} ${ct.from} is ${said(start.text)}. Here are the first few, 2 apart. We want the ${ordinal(N_)}.` : p === 1 ? `Here are the first ${gp.length >= 3 ? gp.length : 'few'} terms. We want the ${ordinal(N_)}.` : `Here are some of the terms. We want the ${ordinal(N_)}.`,
     boxes: [...shownPos.map(bid), target.id],
     tags: [start.id, target.id],
   }]);
@@ -730,7 +738,9 @@ function buildFar(input: SequenceInput, given: Ctx['given']): SequenceScene {
   }
   const mr = d.row('multiply', `${k} jumps of ${said(amt)} is ${k} times ${said(amt)}, which is ${said(Jt)}.`,
     [N(String(k), cr.res), O('×'), N(amt, 'a:' + ruleArcs[0].id), O('='), N(Jt)], { runLabel: 'total' });
-  const fr = d.row('fill', up
+  const fr = d.row('fill', off
+    ? `Start at ${said(start.text)} and add ${said(Jt)}. That makes ${said(target.text)}: the ${ordinal(N_)} ${off.kind} number ${off.dir} the start is ${said(target.text)} ${word} than the start.`
+    : up
     ? `Start at ${said(start.text)} and add ${said(Jt)}. That makes ${said(target.text)}, so ${named} is ${said(target.text)}.`
     : `Start at ${said(start.text)} and take away ${said(Jt)}. That makes ${said(target.text)}, so ${named} is ${said(target.text)}.`,
   [N(start.text, 'b:' + start.id), O(up ? '+' : '−'), N(Jt, mr.res), O('='), N(target.text)], { ringBoxes: [target.id] });
@@ -741,6 +751,7 @@ function buildFar(input: SequenceInput, given: Ctx['given']): SequenceScene {
   const m = t.pos - a0.pos;
   d.row('check', `Test the idea: ${said(a0.text)} ${up ? 'plus' : 'take away'} ${m} jumps of ${said(amt)} is ${said(t.text)}, and ${said(t.text)} is already on the strip.`,
     [N(a0.text, 'b:' + a0.id), O(up ? '+' : '−'), N(String(m), `hops:${a0.id}:${t.id}`), O('×'), N(amt, 'a:' + ruleArcs[0].id), O('='), N(t.text, 'b:' + t.id)], { tick: true });
+  if (off) return finish(c, 'far', `The ${ordinal(N_)} ${off.kind} number ${off.dir} ${off.start}: how far`, { kind: 'terms', boxes: [target.id] }, { run, offsets: off });
   return finish(c, 'far', ct ? `The ${ordinal(N_)} ${ct.kind} number ${ct.dir} ${ct.from}` : `The ${ordinal(N_)} term`, { kind: 'terms', boxes: [target.id] }, ct ? { run, counted: ct } : { run });
 }
 

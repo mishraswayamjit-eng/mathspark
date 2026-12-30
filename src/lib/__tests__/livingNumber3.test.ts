@@ -12,6 +12,7 @@ import { buildInterestRest, buildInterestSame } from '@/lib/living/bar/recipesIn
 import type { BarScene } from '@/lib/living/bar/types';
 import { sequenceProblems } from '@/lib/living/sequence/checks';
 import type { SequenceScene } from '@/lib/living/sequence/types';
+import { buildSequenceScene } from '@/lib/living/sequence/build';
 
 // The third round of the number chapters (design/living-maths/boards/number-round3.md): every
 // question it newly serves, each checked against an answer worked out here from the question's
@@ -506,5 +507,106 @@ describe('refusals on the sequence strip', () => {
       'IPMTB_grade5_ch03_q030', // 1111111: seven digits, too long for a box on a phone
       'IPMTB_grade5_ch03_q026', // 123, 132, 231: the digits are shuffled, not a row
     ]) expect(serve('gr5_sequences', id).living, id).toBeNull();
+  });
+});
+
+// ── Steps from a start written with a letter (gr5_placevalue, on the sequence strip) ──
+
+/**
+ * The key worked out again from the question's words alone: the start "(x + 37)", whether it is
+ * even or odd (a two-digit prime is odd), the Nth odd (even) number after or before it. From a
+ * start of the other kind the 1st is 1 away and each next one 2 further: 2N − 1 away.
+ */
+function solveSteps(text: string): string {
+  const [, letter, sign, c] = /\((\w) ([+−]) (\d+)\)/.exec(text) as RegExpExecArray;
+  const [, n, kind] = /(\d+)(?:st|nd|rd|th) (?:consecutive )?(odd|even) number/.exec(text) as RegExpExecArray;
+  const startKind = /prime/.test(text) ? 'odd' : (/(?:is|represents) an? (even|odd) number/.exec(text) as RegExpExecArray)[1];
+  if (startKind === kind) throw new Error('the start is the kind counted');
+  const away = 2 * Number(n) - 1;
+  const back = /\b(before|prior)\b/.test(text);
+  const k = (sign === '+' ? 1 : -1) * Number(c) + (back ? -away : away);
+  return `${letter}${k < 0 ? '−' : '+'}${Math.abs(k)}`;
+}
+const tidyKey = (t: string) => t.replace(/[()\s]/g, '').replace(/-/g, '−');
+
+const STEPS = ['EXT_G5_FP_2016_040', 'EXT_G5_FP_2017_028', 'EXT_G5_FP_2018_033', 'EXT_G5_FP_2022_008', 'EXT_G5_FP_2023_011'];
+
+describe('newly served on the sequence strip: steps from a start', () => {
+  for (const id of STEPS) {
+    it(`steps ${id}`, () => {
+      const { r, lesson, living } = serve('gr5_placevalue', id);
+      expect(living, id).not.toBeNull();
+      const scene = living!.scene as unknown as SequenceScene;
+      expect(scene.board).toBe('sequence');
+      expect(scene.mode).toBe('far');
+      expect(scene.offsets).toBeDefined();
+      expect(sequenceProblems(scene)).toEqual([]);
+      expect(living!.intro).toEqual(lesson.beats.slice(0, living!.intro.length));
+      // The key, from the words alone.
+      expect(solveSteps(r.questionText)).toBe(tidyKey(keyedText(r)));
+      // The scene rings 2N − 1, and the lesson's own ending puts it on the start.
+      const n = Number(/(\d+)(?:st|nd|rd|th) (?:consecutive )?(?:odd|even) number/.exec(r.questionText)![1]);
+      expect(scene.expect.printed).toEqual([String(2 * n - 1)]);
+      expect(living!.after.length).toBeGreaterThan(0);
+      expect(living!.after).toEqual(lesson.beats.slice(lesson.beats.length - living!.after.length));
+      const plan = livingPlan(living!);
+      for (const line of livingSpokenLines(plan)) expect(line).not.toMatch(/\b(wrong|incorrect|failed|error)\b/i);
+      expect(plan.asks.filter(Boolean).length).toBeLessThanOrEqual(2);
+    });
+  }
+});
+
+describe('mutation: the steps-from-a-start rules catch a broken scene or lesson', () => {
+  const steps = (id: string) => serve('gr5_placevalue', id).living!.scene as unknown as SequenceScene;
+  const brokenSeq = (s: SequenceScene, mutate: (x: SequenceScene) => void): string => {
+    const copy = JSON.parse(JSON.stringify(s)) as SequenceScene;
+    expect(sequenceProblems(copy)).toEqual([]);
+    mutate(copy);
+    return sequenceProblems(copy).join('\n');
+  };
+  const frames = (s: SequenceScene) => s.lines.flatMap((l) => l.frames);
+  const after = steps('EXT_G5_FP_2016_040');
+  const before = steps('EXT_G5_FP_2018_033');
+
+  it('rule 23: the start, its kind, the steps and the words', () => {
+    bites(brokenSeq(after, (s) => { s.offsets!.startKind = 'odd'; }), /from an odd start the odd numbers are 2 apart from the start itself/);
+    bites(brokenSeq(after, (s) => { s.offsets!.start = '(9)'; }), /steps from a start: the start, the kind or the way is not one we know/);
+    bites(brokenSeq(after, (s) => { s.counted = { from: 9, kind: 'odd', dir: 'after' }; }), /only a far term is counted in steps from a start/);
+    bites(brokenSeq(after, (s) => { frames(s)[0].say = frames(s)[0].say.replace('more than the start', 'more'); }), /the strip does not say each step is more than the start/);
+    bites(brokenSeq(before, (s) => { s.offsets!.dir = 'after'; }), /the strip does not say each step is more than the start/);
+    bites(brokenSeq(after, (s) => { const f = frames(s).find((x) => (x.ringBoxes ?? []).length > 0)!; f.say = f.say.replace('more than the start', 'in all'); }), /the answer is not said as more than the start/);
+  });
+
+  it('the builder counts steps only from a start of the other kind, 1, 3, 5 away', () => {
+    mutations++;
+    const offsets = { start: '(x + 37)', startSaid: 'x plus 37', startKind: 'even' as const, kind: 'odd' as const, dir: 'after' as const };
+    const ok = buildSequenceScene({ id: 'hand', mode: 'far', target: 17, terms: [1, 3, 5].map((v, k) => ({ pos: k + 1, text: String(v) })), offsets });
+    expect(ok && sequenceProblems(ok)).toEqual([]);
+    expect(buildSequenceScene({ id: 'hand', mode: 'far', target: 17, terms: [2, 4, 6].map((v, k) => ({ pos: k + 1, text: String(v) })), offsets })).toBeNull();
+    expect(buildSequenceScene({ id: 'hand', mode: 'far', target: 17, terms: [1, 3, 5].map((v, k) => ({ pos: k + 1, text: String(v) })), offsets: { ...offsets, startKind: 'odd' } })).toBeNull();
+  });
+
+  it('the reader: the question line, the steps, the count and the hand-back are the lesson\'s own', () => {
+    const A = 'EXT_G5_FP_2016_040';
+    const beats = serve('gr5_placevalue', A).lesson.beats;
+    refuses('gr5_placevalue', A, withText(beats, '(f − 9) is even.', '(f − 9) is odd.'));
+    refuses('gr5_placevalue', A, withText(beats, 'start + 5', 'start + 7'));
+    refuses('gr5_placevalue', A, withText(beats, '(f − 9) + 49', '(f − 9) + 50'));
+    refuses('gr5_placevalue', A, withLineAfter(beats, '24 × 2 = 48', '48 ÷ 2 = 24'));
+    const P = 'EXT_G5_FP_2023_011';
+    refuses('gr5_placevalue', P, withText(serve('gr5_placevalue', P).lesson.beats, '2-digit prime, so (M + 46) is odd', 'so it is odd'));
+  });
+
+  it('counts every mutation test of the round', () => {
+    // eslint-disable-next-line no-console
+    console.log('number round three mutation tests in all', mutations);
+    expect(mutations).toBeGreaterThanOrEqual(60);
+  });
+});
+
+describe('refusals: steps from a start', () => {
+  it('keeps the lesson that walks each number one by one', () => {
+    // It writes x + 22, x + 24, x + 26 one at a time: no count of jumps for the strip to show.
+    expect(serve('gr5_placevalue', 'EXT_G5_FP_2020_005').living).toBeNull();
   });
 });
