@@ -8,7 +8,7 @@ import { livingPlan, livingSpokenLines } from '@/lib/living/beats';
 import { barProblems } from '@/lib/living/bar/checks';
 import { framesOf } from '@/lib/living/bar/board';
 import { buildInterestTwo } from '@/lib/living/bar/recipesInterest';
-import { buildInterestRest, buildInterestSame, buildInterestTwoTimes } from '@/lib/living/bar/recipesInterest3';
+import { buildInterestRest, buildInterestSame, buildInterestSpend, buildInterestTwoTimes } from '@/lib/living/bar/recipesInterest3';
 import type { BarScene } from '@/lib/living/bar/types';
 import { sequenceProblems } from '@/lib/living/sequence/checks';
 import type { SequenceScene } from '@/lib/living/sequence/types';
@@ -73,7 +73,19 @@ const restSplit = new RegExp(`put ${rupees} in Bank \\w+ at (\\d+)%.*?the rest i
 const twoTimesRe = new RegExp(`After (\\d+) years, (?:his|the total) amount.*?became ${rupees}.*?After (\\d+) years(?: from the start)?, (?:his|the total) amount became ${rupees}`);
 const partsRe = new RegExp(`received ${rupees}.*?After (\\d+) years, she used the interest earned to buy books worth ${rupees} and still had ${rupees} of interest money left`);
 
+// The deposit, the interest earned and the spending; the rate only says how many years it took.
+const spendRe = new RegExp(`(?:gave him|gifted him) ${rupees}.*?interest at (\\d+)% per annum.*?the interest he earned was ${rupees}.*?used ${rupees}`);
+const spendLeft = (t: string) => {
+  const [P, R, I, S] = must(spendRe, t);
+  // The story holds together: a whole number of years of P × R ÷ 100.
+  expect(Number.isInteger(I / ((P * R) / 100))).toBe(true);
+  return P + I - S;
+};
+
 const NEW: Record<string, Expect> = {
+  // Deposit and interest taken out, then some spent: what is left.
+  'AIGEN_grade5_b9f2d16b-25bc-4c4a-89f1-707435ea6dd2': { node: 'gr5_interest', board: 'bar', shape: 'amountSpend', final: spendLeft },
+  'AIGEN_grade5_76988107-01c2-42ab-908d-90f11043a4c5': { node: 'gr5_interest', board: 'bar', shape: 'amountSpend', final: spendLeft },
   // One person's deposit grows to an amount: the rate, then someone else's interest at that rate.
   'AIGEN_grade5_347217a1-bd16-4ab1-9072-9b8046e46c79': {
     node: 'gr5_interest', board: 'bar', shape: 'rateBack',
@@ -374,6 +386,36 @@ describe('mutation: each new rule catches a broken scene', () => {
     void A1; void T1;
   });
 
+  it('deposit and interest taken out, then some spent: the amount first, then what is left', () => {
+    const SP = 'AIGEN_grade5_b9f2d16b-25bc-4c4a-89f1-707435ea6dd2';
+    const sp = sceneOf<BarScene>('gr5_interest', SP);
+    const ledgerAt = (s: BarScene, text: string) => framesOf(s).find((f) => f.ledger === text)!;
+    // M1
+    bites(broken(sp, (s) => { s.facts!.spend!.rate = Q(7); }), /the interest is not a whole number of years at the rate/);
+    // M2
+    bites(broken(sp, (s) => { s.bars[0].parts[0].units = Q(810); s.bars[0].parts[1].units = Q(4500); }), /the amount bar is not the deposit and then the interest/);
+    // M3
+    bites(broken(sp, (s) => { s.bars[1].parts[0].units = Q(2500); s.bars[1].parts[1].units = Q(2810); }), /the spending bar is not the same money/);
+    // M4
+    bites(broken(sp, (s) => { delete ledgerAt(s, '4500 + 810 = 5310').ledger; }), /never worked out as the deposit and the interest together/);
+    bites(broken(sp, (s) => { delete ledgerAt(s, '5310 − 2000 = 3310').ledger; }), /what is left is not the money taken out less the spending/);
+    bites(broken(sp, (s) => { const fr = s.lines[0].frames; [fr[1], fr[3]] = [fr[3], fr[1]]; }), /the spending comes off before the money taken out is worked out/);
+    // M5
+    bites(broken(sp, (s) => { s.answer = { brace: 'amt', value: Q(5310) }; }), /the scene does not ring what is left/);
+    // The reader: one story-card line with the deposit, the interest and the spending; the very
+    // next line takes the spending off; one rate that the story gives.
+    const beats = serve('gr5_interest', SP).lesson.beats;
+    refuses('gr5_interest', SP, withText(beats, 'Interest ₹810.', '₹810.'));
+    refuses('gr5_interest', SP, withLineAfter(beats, '4,500 + 810 = 5,310', '5,310 − 810 = 4,500'));
+    const noRate = JSON.parse(JSON.stringify(beats)) as TeachBeat[];
+    for (const b of noRate) b.say = b.say.replace('at 6 per cent a year ', '').replace('the 6 per cent', 'the rate');
+    expect(noRate.slice(0, 2).map((b) => b.say).join(' ')).not.toMatch(/per cent/);
+    refuses('gr5_interest', SP, noRate);
+    // The builder: a rate that does not make whole years is refused.
+    expect(buildInterestSpend({ id: 'hand', givens: [], deposit: Q(4500), interest: Q(810), rate: Q(7), spend: Q(2000) })).toBeNull();
+    expect(buildInterestSpend({ id: 'hand', givens: [], deposit: Q(4500), interest: Q(810), rate: Q(6), spend: Q(6000) })).toBeNull();
+  });
+
   it('the interest as two parts: put together first, then the rate', () => {
     const PR = 'AIGEN_grade5_ac8c904a-97de-47ef-977a-08f81faff5da';
     const pr = sceneOf<BarScene>('gr5_interest', PR);
@@ -419,7 +461,6 @@ describe('refusals', () => {
     for (const id of [
       'AIGEN_grade5_13ec64a9-af2a-471b-88ae-9949ae5230a8', // a mixture of two rates: the lesson balances them (alligation)
       'AIGEN_grade5_5a0113bc-f00c-4b37-a9fe-7517b24f372e', // the gap per year gives the time, not one account's strip
-      'AIGEN_grade5_76988107-01c2-42ab-908d-90f11043a4c5', // deposit, interest and a spend: the rate is never needed
       'AIGEN_grade5_98c88c51-0e75-4858-a7fa-e778105f4461', // decimal rupees
       'AIGEN_grade5_e15d0d87-8f02-4c13-aebf-ef1157e00ef6', // the lesson multiplies in a step the picture would skip
     ]) expect(serve('gr5_interest', id).living, id).toBeNull();

@@ -418,11 +418,31 @@ export interface BundlesFact {
   chip: string;
 }
 
+/**
+ * Deposit and interest taken out, then some spent (number round three). The amount bar is the
+ * deposit and then the interest (both given); the spending bar is the same money, what is spent
+ * and then what is left. The money taken out is worked out first, the spending comes off it, and
+ * what is left is ringed. The rate is only a check that the story holds: the interest is a whole
+ * number of years of deposit × rate ÷ 100.
+ */
+export interface SpendFact {
+  deposit: Q;
+  interest: Q;
+  rate: Q;
+  spend: Q;
+  amountBar: string;
+  spendBar: string;
+  /** Under the whole amount bar, and under the left part of the spending bar. */
+  amountBrace: string;
+  leftBrace: string;
+}
+
 export interface BarFacts {
   interest?: InterestFact[];
   combine?: CombineFact;
   pair?: PairFact;
   twoTimes?: TwoTimesFact;
+  spend?: SpendFact;
   percent?: PercentFact;
   ages?: AgesFact;
   average?: AverageFact;

@@ -18,17 +18,22 @@
  *                      amount with its years taken off is the deposit (ringed), and, when asked,
  *                      the rate is that year shared over its hundreds (ringed).
  *
- * barProblems then checks the whole scene; the truth rules for these pictures are the `pair`
- * and `twoTimes` rules in ./facts.ts. Nothing here calls a model.
+ *   buildInterestSpend  the deposit and its interest are both given: everything taken out of the
+ *                      bank is the two together, then some of it is spent, and what is left is
+ *                      ringed. The rate is only a check that the story holds (a whole number of
+ *                      years), as in the lesson; the picture never uses it.
+ *
+ * barProblems then checks the whole scene; the truth rules for these pictures are the `pair`,
+ * `twoTimes` and `spend` rules in ./facts.ts. Nothing here calls a model.
  */
 
 import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import { num, withUnit } from './arith';
 import { RUPEES, braceWrite, fill, run, turn, unknown, type Base } from './recipes';
-import { nameFits } from './board';
+import { BAR_W, LARGE_TYPE, labelWidthIn, nameFits } from './board';
 import { INTEREST_CHIPS, account, checkFrame, chipText, strings, yearsWord } from './recipesInterest';
-import type { BarChip, BarDef, BarFrame, BarScene, BarScale, BraceDef } from './types';
+import type { BarChip, BarDef, BarFrame, BarScene, BarScale, BarWrite, BraceDef } from './types';
 
 const { HUNDREDS, RATE } = INTEREST_CHIPS;
 
@@ -400,5 +405,78 @@ export function buildInterestTwoTimes(p: InterestTwoTimesParams): BarScene | nul
       ledger: `${s.P} + ${late.years} × ${s.Y} = ${A2}`, tick: true,
     }],
   }];
+  return sc;
+}
+
+// ── Deposit and interest taken out, then some spent ─────────────────────────
+
+export interface InterestSpendParams extends Base {
+  deposit: Q;
+  interest: Q;
+  /** Rupees a year on each ₹100, as the story gives it: only a check that the story holds. */
+  rate: Q;
+  spend: Q;
+}
+
+export function buildInterestSpend(p: InterestSpendParams): BarScene | null {
+  const tidy = (v: Q) => v.d === 1 && R.sign(v) > 0;
+  if (![p.deposit, p.interest, p.spend, p.rate].every(tidy)) return null;
+  const A = R.add(p.deposit, p.interest);
+  const L = R.sub(A, p.spend);
+  if (R.sign(L) <= 0) return null;
+  // The story holds: the interest is a whole number of years at the rate.
+  const year = R.div(R.mul(p.deposit, p.rate), R.q(100));
+  const T = R.div(p.interest, year);
+  if (T.d !== 1 || T.n < 1) return null;
+  const [P, I, S, AA, LL] = [p.deposit, p.interest, p.spend, A, L].map((v) => num(v) as string);
+  // A part too thin to hold its value has it on a brace over it instead.
+  const thin = (v: Q) => (BAR_W * R.toNumber(v)) / R.toNumber(A) < labelWidthIn(num(v) as string, LARGE_TYPE) + 2;
+  const bars: BarDef[] = [
+    { id: 'A', name: 'Amount', parts: [{ id: 'dep', units: p.deposit }, { id: 'int', units: p.interest }] },
+    { id: 'B', name: 'Spends', parts: [{ id: 'sp', units: p.spend }, { id: 'left', units: L }] },
+  ];
+  const braces: BraceDef[] = [
+    { id: 'amt', bar: 'A', parts: ['dep', 'int'], place: 'below' },
+    { id: 'lf', bar: 'B', parts: ['left'], place: 'below' },
+  ];
+  const put = (part: string, bar: string, v: Q): BarWrite | null => {
+    if (!thin(v)) return { at: 'part:' + part, value: v, text: num(v) as string };
+    braces.push({ id: part + 'B', bar, parts: [part], place: 'above' });
+    return braceWrite(part + 'B', v, RUPEES);
+  };
+  const ref = (w: BarWrite) => w.at;
+  const dw = put('dep', 'A', p.deposit);
+  const iw = put('int', 'A', p.interest);
+  const sw = put('sp', 'B', p.spend);
+  const aw = braceWrite('amt', A, RUPEES);
+  const lw = braceWrite('lf', L, RUPEES);
+  if (!dw || !iw || !sw || !aw || !lw) return null;
+  const sc: BarScene = {
+    board: 'bar', id: p.id, title: 'Deposit and interest taken out, then some spent', unit: RUPEES, perUnit: R.ONE,
+    bars, braces, givens: p.givens, answer: { brace: 'lf', value: L }, lines: [], large: true,
+    facts: { spend: { deposit: p.deposit, interest: p.interest, rate: p.rate, spend: p.spend, amountBar: 'A', spendBar: 'B', amountBrace: 'amt', leftBrace: 'lf' } },
+  };
+  const solve: BarFrame[] = [
+    {
+      say: `The deposit was ${P} rupees, and it earned ${I} rupees of interest. Everything taken out of the bank is both of them.`,
+      show: ['A'], cut: ['A'], shade: [{ parts: ['int'], tone: 'b' }], write: [dw, iw, unknown('amt')],
+    },
+    {
+      say: `The deposit and the interest together: ${P} and ${I} make ${AA} rupees.`,
+      note: { text: `${P} + ${I}`, from: [ref(dw), ref(iw)] }, write: [aw], ledger: `${P} + ${I} = ${AA}`,
+    },
+    {
+      say: `Then ${S} rupees are spent. The second bar is the same money: what is spent, and what is left.`,
+      show: ['B'], cut: ['B'], shade: [{ parts: ['sp'], tone: 'b' }], write: [sw, unknown('lf')],
+    },
+    {
+      say: `${AA} take away the ${S} spent leaves ${LL} rupees.`,
+      note: { text: `${AA} − ${S}`, from: ['brace:amt', ref(sw)] }, write: [lw], ledger: `${AA} − ${S} = ${LL}`, ring: 'lf',
+      ask: turn(p.id, 'Which sum gives the money left?', [`${AA} − ${S}`, `${P} − ${S}`],
+        `Take the ${S} from everything taken out, ${AA}: the interest is money too.`),
+    },
+  ];
+  const check: BarFrame = { say: `Check: ${LL} left and ${S} spent make ${AA} again. It works.`, ledger: `${LL} + ${S} = ${AA}`, tick: true };
+  sc.lines = [{ kind: 'solve', frames: solve }, { kind: 'check', frames: [check] }];
   return sc;
 }

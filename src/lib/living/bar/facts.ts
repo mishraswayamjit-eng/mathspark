@@ -11,7 +11,7 @@ import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import { ledgerValue, num, numbersOf } from './arith';
 import { framesOf, perUnitOf } from './board';
-import type { BarDef, BarFrame, BarScene, PairFact, TwoTimesFact } from './types';
+import type { BarDef, BarFrame, BarScene, PairFact, SpendFact, TwoTimesFact } from './types';
 
 function barOf(scene: BarScene, id: string | undefined): BarDef | undefined {
   return id === undefined ? undefined : scene.bars.find((b) => b.id === id);
@@ -159,6 +159,7 @@ export function factProblems(scene: BarScene): string[] {
   // ── Two accounts read together (number round three) ────────────────────────
   if (f.pair) out.push(...pairProblems(scene, f.pair, frames));
   if (f.twoTimes) out.push(...twoTimesProblems(scene, f.twoTimes, frames));
+  if (f.spend) out.push(...spendProblems(scene, f.spend, frames));
 
   // ── Per cents of a stated base ─────────────────────────────────────────────
   const pf = f.percent;
@@ -584,6 +585,50 @@ function pairProblems(scene: BarScene, pf: PairFact, frames: BarFrame[]): string
  * shared into one year; W4 the deposit is the early amount with its years taken off, after W3;
  * W5 a ringed brace is the early bar's deposit.
  */
+/**
+ * Deposit and interest taken out, then some spent (number round three):
+ * M1 the interest is a whole number of years at the rate (the story holds together);
+ * M2 the amount bar is the deposit and then the interest, with the amount brace under both;
+ * M3 the spending bar is the same money: the spent part, then what is left, on the same scale;
+ * M4 the money taken out is written as deposit + interest before the spending comes off it, and
+ *    what is left is the money taken out less the spending;
+ * M5 the ring is on what is left.
+ */
+function spendProblems(scene: BarScene, sf: SpendFact, frames: BarFrame[]): string[] {
+  const out: string[] = [];
+  const A = R.add(sf.deposit, sf.interest);
+  const L = R.sub(A, sf.spend);
+  // M1
+  const year = R.div(R.mul(sf.deposit, sf.rate), R.q(100));
+  const T = R.sign(year) > 0 ? R.div(sf.interest, year) : R.ZERO;
+  if (T.d !== 1 || T.n < 1) out.push('the interest is not a whole number of years at the rate');
+  // M2
+  const amt = barOf(scene, sf.amountBar);
+  const ap = amt?.parts ?? [];
+  const aPer = amt ? perUnitOf(scene, amt.id) : R.ZERO;
+  const amtBrace = scene.braces.find((b) => b.id === sf.amountBrace);
+  if (!amt || ap.length !== 2 || ap.some((p) => p.gap !== undefined || p.drawn !== undefined)
+    || !R.eq(R.mul(ap[0].units, aPer), sf.deposit) || !R.eq(R.mul(ap[1].units, aPer), sf.interest)
+    || !amtBrace || amtBrace.bar !== amt.id || amtBrace.parts.join() !== ap.map((p) => p.id).join()) out.push('the amount bar is not the deposit and then the interest');
+  // M3
+  const sp = barOf(scene, sf.spendBar);
+  const sps = sp?.parts ?? [];
+  const leftBrace = scene.braces.find((b) => b.id === sf.leftBrace);
+  if (!sp || !amt || (sp.scale ?? '') !== (amt.scale ?? '') || sps.length !== 2 || sps.some((p) => p.gap !== undefined || p.drawn !== undefined)
+    || !R.eq(value(scene, sp), A) || !R.eq(R.mul(sps[0].units, aPer), sf.spend) || R.sign(L) <= 0
+    || !leftBrace || leftBrace.bar !== sp.id || leftBrace.parts.join() !== sps[1].id) out.push('the spending bar is not the same money: the spent part, then what is left');
+  // M4
+  const at = (text: string) => frames.findIndex((fr) => fr.ledger === text);
+  const sum = at(`${num(sf.deposit)} + ${num(sf.interest)} = ${num(A)}`);
+  const take = at(`${num(A)} − ${num(sf.spend)} = ${num(L)}`);
+  if (sum < 0) out.push('the money taken out is never worked out as the deposit and the interest together');
+  if (take < 0) out.push('what is left is not the money taken out less the spending');
+  if (sum >= 0 && take >= 0 && take < sum) out.push('the spending comes off before the money taken out is worked out');
+  // M5
+  if (scene.answer.brace !== sf.leftBrace || !R.eq(scene.answer.value, L)) out.push('the scene does not ring what is left');
+  return out;
+}
+
 function twoTimesProblems(scene: BarScene, tf: TwoTimesFact, frames: BarFrame[]): string[] {
   const out: string[] = [];
   const acc = scene.facts?.interest?.[0];
