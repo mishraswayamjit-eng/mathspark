@@ -49,6 +49,27 @@
  *  17. squares ("5²", "(3 + 2)²"): a square job replaces "n²" by n × n exactly, in an innermost
  *      group, the leftmost square there, before any sign in that group; no sign takes a number
  *      away from its "²"; a last step that is a square is checked by dividing by its number.
+ *  18. gap scenes (the distance between a point below 0 and a point above it): the two ends are
+ *      whole numbers on opposite sides of 0, pinned once, on the start line, at their own values,
+ *      on ticks of the strip; the start line is exactly "A + B" with A the lower end's distance
+ *      from 0 and B the higher end; the marker is put down once, at the lower end; there are
+ *      exactly two hops, both on the start line, the first from the lower end to 0 as A appears,
+ *      the second from 0 to the higher end as B appears, each as long as the number it shows and
+ *      labelled with it; the answer is the higher end take away the lower end; the check works
+ *      out exactly "higher − (lower)" and lands on the answer. No other line hops, and there is
+ *      no "which way?" turn. Pins appear only in gap scenes.
+ *  13 also holds on a strip whose marks go up in 5s or more (a scaled strip): every place the
+ *      marker goes, and every pin, sits on a mark, and the tutor says once what each mark is worth.
+ *  19. compare scenes (which is the greatest, the least, or is this statement true?): two to six
+ *      different whole numbers, each on a tick of the strip; the start line is exactly the list,
+ *      in the order given; on it the numbers are pinned one at a time, in that order, each pin
+ *      as its own number lights up, and no pin is anywhere else; the order line holds every
+ *      number exactly once, each copied from the list, sorted from least to greatest with "<"
+ *      between (or, only for a statement written with ">", from greatest to least with ">"), so
+ *      every sign between two numbers is true by where they sit; for greatest or least, the
+ *      answer line is that one number, copied from the order line, and ringed; a "which is?"
+ *      turn offers the list's numbers and the one that works is that number; for a statement,
+ *      the order line is the statement and it is ringed. No marker, no hops, no notes, no check lines.
  */
 
 import * as R from '../build/rational';
@@ -80,7 +101,8 @@ function parseValue(s: string): Q {
 
 function check(scene: ExprScene, bad: (msg: string) => void): void {
   if (scene.board !== 'expr') bad('not an expressions scene');
-  if (scene.check !== 'undo' && scene.check !== 'testNumber') bad('unknown check');
+  if (scene.compare || scene.check === 'order') { checkCompare(scene, bad); return; }
+  if (scene.check !== 'undo' && scene.check !== 'testNumber' && scene.check !== 'gap') bad('unknown check');
   if (scene.lines.length < 3) { bad('too few lines'); return; }
   const terms = scene.check === 'testNumber';
   const given = new Map<string, Q>((scene.given ?? []).map((g) => [g.letter, R.parseDecimal(g.value)]));
@@ -158,7 +180,8 @@ function check(scene: ExprScene, bad: (msg: string) => void): void {
   } else {
     if (ans.tokens.length !== 1 || ans.tokens[0].kind !== 'num') bad('the last solving line is not one number');
     else if (!R.eq(numValue(ans.tokens[0].text), value)) bad('the last solving line is not the scene\'s value');
-    checkUndo(scene, answer, checkAt, value, bad);
+    if (scene.check === 'gap') checkGapCheck(scene, checkAt, value, bad);
+    else checkUndo(scene, answer, checkAt, value, bad);
   }
 
   // 5, 6, 9, 10, 12: the moves.
@@ -179,9 +202,107 @@ function check(scene: ExprScene, bad: (msg: string) => void): void {
   if (scene.run) checkRun(scene, firstSolve, answer, bad);
   if (scene.derived) checkDerived(scene, given, bad);
 
-  // 13. The number-line strip.
-  if (ints) checkStrip(scene, firstSolve, checkAt, bad);
+  // 13 and 18. The number-line strip.
+  if ((scene.gap !== undefined) !== (scene.check === 'gap')) bad('a gap scene is checked as a gap, and only a gap scene');
+  if (scene.gap) {
+    if (!ints) bad('a gap scene with no number line');
+    else checkGap(scene, firstSolve, checkAt, bad);
+  } else if (ints) checkStrip(scene, firstSolve, checkAt, bad);
   else if (scene.lines.some((l) => l.frames.some((f) => f.hop || f.marker !== undefined || f.ask?.wrongWay))) bad('hops on a scene with no number line');
+  if (!scene.gap && scene.lines.some((l) => l.frames.some((f) => f.pins !== undefined))) bad('pins on a scene that is not a gap scene');
+}
+
+/** 18: a gap scene: both ends pinned, two hops through 0 as A and B appear, the check "high − (low)". */
+function checkGap(scene: ExprScene, firstSolve: number, checkAt: number, bad: (msg: string) => void): void {
+  const strip = scene.numberLine;
+  const gap = scene.gap;
+  if (!strip || !gap) return;
+  const { min, max, step } = strip;
+  if (![min, max, step].every(Number.isInteger) || step <= 0 || min % step !== 0 || max % step !== 0) bad('the strip\'s ticks are not whole steps');
+  else if ((max - min) / step + 1 > MAX_TICKS) bad('more than 40 ticks on the strip');
+  if (!(min <= 0 && 0 <= max) || min >= max) bad('the strip does not show 0');
+  const onStrip = (v: Q, what: string) => {
+    if (v.d !== 1 || R.toNumber(v) < min || R.toNumber(v) > max || R.toNumber(v) % step !== 0) bad(`${what} (${R.toNumber(v)}) is not on a tick of the strip`);
+  };
+  if (scene.given || scene.test || scene.claim || scene.run) bad('gap: not plain numbers');
+  checkScaleSaid(scene, step, bad);
+  scene.lines.forEach((line, l) => {
+    for (const t of line.tokens) {
+      const okOp = t.kind === 'op' && (t.op === '+' || t.op === '−');
+      const okNum = t.kind === 'num' && numValue(t.text).d === 1;
+      if (!okOp && !okNum) bad(`line ${l} (${line.text}): an integer scene is plus and minus of whole numbers only`);
+    }
+  });
+  let low: Q;
+  let high: Q;
+  try {
+    low = numValue(gap.low);
+    high = numValue(gap.high);
+  } catch {
+    bad('gap: the ends are not numbers');
+    return;
+  }
+  if (low.d !== 1 || high.d !== 1 || !(R.sign(low) < 0 && R.sign(high) > 0)) { bad('gap: the ends are not whole numbers on opposite sides of 0'); return; }
+  onStrip(low, 'gap: the lower end');
+  onStrip(high, 'gap: the higher end');
+  if (!R.eq(parseValue(scene.value), R.sub(high, low))) bad('gap: the answer is not the higher end take away the lower end');
+
+  // The start line is exactly "A + B": A the lower end's distance from 0, B the higher end.
+  const start = scene.lines[0];
+  const [A, P, B] = start.tokens;
+  if (start.tokens.length !== 3 || A.kind !== 'num' || !P || P.kind !== 'op' || P.op !== '+' || !B || B.kind !== 'num') { bad('gap: the start line is not "A + B"'); return; }
+  if (!R.eq(numValue(A.text), R.neg(low)) || !R.eq(numValue(B.text), high)) bad('gap: the start line is not the two distances from 0');
+  if (firstSolve !== 1 || checkAt !== 2) bad('gap: not one solving line after the start');
+
+  // The pins: once, on the start line, at the two ends.
+  const pinFrames = scene.lines.flatMap((line, l) => line.frames.filter((f) => f.pins !== undefined).map((f) => ({ l, pins: f.pins as string[] })));
+  if (pinFrames.length !== 1 || pinFrames[0].l !== 0) bad('gap: the ends are not pinned once, on the start line');
+  else {
+    const pins = pinFrames[0].pins.map((p) => numValue(p));
+    if (pins.length !== 2 || !pins.some((p) => R.eq(p, low)) || !pins.some((p) => R.eq(p, high))) bad('gap: the pins are not at the two ends');
+    pins.forEach((p) => onStrip(p, 'gap: a pin'));
+  }
+
+  // The marker: once, on the start line, at the lower end, before the first hop.
+  const firstHop = start.frames.findIndex((f) => f.hop);
+  const markerAt = start.frames.findIndex((f) => f.marker !== undefined);
+  const markers = scene.lines.flatMap((line) => line.frames.filter((f) => f.marker !== undefined));
+  if (markers.length !== 1 || markerAt < 0) { bad('gap: the marker is not put down once, on the start line'); return; }
+  if (!R.eq(numValue(markers[0].marker as string), low)) bad('gap: the marker does not start at the lower end');
+  if (firstHop >= 0 && markerAt > firstHop) bad('gap: a hop before the marker is down');
+
+  // Exactly two hops, both on the start line: lower end to 0 as A appears, 0 to the higher end as B appears.
+  const hops = scene.lines.flatMap((line, l) => line.frames.map((f, i) => ({ f, l, i })).filter(({ f }) => f.hop));
+  if (hops.length !== 2 || hops.some(({ l }) => l !== 0)) { bad('gap: not exactly two hops, both on the start line'); return; }
+  const want: Array<{ from: Q; to: Q; shows: ExprToken }> = [{ from: low, to: R.ZERO, shows: A }, { from: R.ZERO, to: high, shows: B }];
+  hops.forEach(({ f }, k) => {
+    const hop = f.hop as ExprHop;
+    const from = numValue(hop.from);
+    const to = numValue(hop.to);
+    const w = want[k];
+    if (!R.eq(from, w.from) || !R.eq(to, w.to)) bad(`gap: hop ${k + 1} does not go from ${R.toNumber(w.from)} to ${R.toNumber(w.to)}`);
+    if (hop.by !== signed(R.sub(to, from))) bad(`gap: hop ${k + 1} is not labelled with its steps`);
+    if (!(f.show ?? []).includes(w.shows.id)) bad(`gap: hop ${k + 1} does not come with its number`);
+    if (w.shows.kind === 'num' && !R.eq(R.sub(to, from), numValue(w.shows.text))) bad(`gap: hop ${k + 1} is not as long as ${w.shows.kind === 'num' ? w.shows.text : '?'}`);
+    onStrip(to, `gap: hop ${k + 1}'s landing`);
+  });
+  if (scene.lines.some((l) => l.frames.some((f) => f.ask?.wrongWay))) bad('gap: a "which way?" turn in a gap scene');
+}
+
+/** 18 (check): "higher − (lower)", worked out, lands on the answer. */
+function checkGapCheck(scene: ExprScene, checkAt: number, value: Q, bad: (msg: string) => void): void {
+  const gap = scene.gap;
+  if (!gap) { bad('a gap check on a scene with no gap'); return; }
+  const c1 = scene.lines[checkAt];
+  const c2 = scene.lines[checkAt + 1];
+  const [h, o, w] = c1.tokens;
+  if (c1.tokens.length !== 3 || h.kind !== 'num' || !o || o.kind !== 'op' || !w || w.kind !== 'num') { bad('gap: the check line is not "higher − lower"'); return; }
+  if (o.op !== '−' || !R.eq(numValue(h.text), numValue(gap.high)) || !R.eq(numValue(w.text), numValue(gap.low))) bad('gap: the check is not the higher end take away the lower end');
+  if (c2.tokens.length !== 1 || c2.tokens[0].kind !== 'num') { bad('gap: the check does not end on one number'); return; }
+  const landed = numValue(c2.tokens[0].text);
+  if (!R.eq(apply(numValue(h.text), o.op, numValue(w.text)), landed)) bad('gap: the check\'s working is not worth where it lands');
+  if (!R.eq(landed, value)) bad('gap: the check does not land on the answer');
+  if (scene.lines.slice(checkAt).some((l) => l.frames.some((f) => f.hop))) bad('gap: a hop in the check');
 }
 
 /** 13 (split): "a ± b" → "a ± p ± q" with p + q = b, both whole and above 0, and a ± p exactly 0. */
@@ -206,6 +327,13 @@ function checkSplit(above: ExprLine, line: ExprLine, bad: (msg: string) => void,
 }
 
 /** 13: the strip, the marker and every hop. */
+/** 13 (scaled strips): what the tutor says each mark is worth is what the strip draws, and only a scaled strip says it. */
+function checkScaleSaid(scene: ExprScene, step: number, bad: (msg: string) => void): void {
+  const said = scene.lines.flatMap((l) => l.frames).map((f) => f.say.match(/each mark is (\d+) more/)).filter((m): m is RegExpMatchArray => !!m);
+  if (step > 1 && (said.length !== 1 || Number(said[0][1]) !== step)) bad(`the strip goes up in ${step}s but the tutor does not say so once`);
+  if (step === 1 && said.length > 0) bad('the tutor gives a scale for a strip that goes up in ones');
+}
+
 function checkStrip(scene: ExprScene, firstSolve: number, checkAt: number, bad: (msg: string) => void): void {
   const strip = scene.numberLine;
   if (!strip) return;
@@ -233,6 +361,7 @@ function checkStrip(scene: ExprScene, firstSolve: number, checkAt: number, bad: 
   if (!first || first.kind !== 'num' || !R.eq(numValue(markers[0].at), numValue(first.text))) bad('the marker does not start on the first number');
   let at = numValue(markers[0].at);
   onStrip(at, 'the marker');
+  checkScaleSaid(scene, step, bad);
 
   // Every hop, in order: from where the marker is, the job's length and way, onto the ladder's number.
   scene.lines.forEach((line, l) => {
@@ -760,4 +889,143 @@ function checkSquareJob(A: ExprToken[], B: ExprToken[], at: number, r: ExprToken
   if (open < 0 && A.some((t) => t.kind === 'open')) bad(`${where}: a square outside the brackets while brackets remain`);
   const firstSq = A.findIndex((t, i) => i > open && i < close && t.kind === 'num' && A[i + 1]?.kind === 'sq');
   if (firstSq !== at) bad(`${where}: not the leftmost square`);
+}
+
+/** 19: a compare scene: pins at true places, the order line sorted and true, the right one picked out. */
+function checkCompare(scene: ExprScene, bad: (msg: string) => void): void {
+  const cmpr = scene.compare;
+  if (!cmpr || scene.check !== 'order') { bad('compare: a compare scene is checked by its order, and only a compare scene'); return; }
+  if (scene.gap || scene.given || scene.test || scene.claim || scene.run || scene.derived) bad('compare: not plain numbers');
+  const strip = scene.numberLine;
+  if (!strip) { bad('compare: no number line'); return; }
+  const { min, max, step } = strip;
+  checkScaleSaid(scene, step, bad);
+  if (![min, max, step].every(Number.isInteger) || step <= 0 || min % step !== 0 || max % step !== 0) bad('the strip\'s ticks are not whole steps');
+  else if ((max - min) / step + 1 > MAX_TICKS) bad('more than 40 ticks on the strip');
+  if (!(min <= 0 && 0 <= max) || min >= max) bad('the strip does not show 0');
+  const onStrip = (v: Q, what: string) => {
+    if (v.d !== 1 || R.toNumber(v) < min || R.toNumber(v) > max || R.toNumber(v) % step !== 0) bad(`${what} (${R.toNumber(v)}) is not on a tick of the strip`);
+  };
+  let values: Q[];
+  try {
+    values = cmpr.numbers.map((t) => numValue(t));
+  } catch {
+    bad('compare: the numbers do not read');
+    return;
+  }
+  if (values.length < 2 || values.length > 6) bad('compare: not two to six numbers');
+  if (values.some((v) => v.d !== 1)) bad('compare: a number that is not whole');
+  if (new Set(values.map((v) => R.toNumber(v))).size !== values.length) bad('compare: a number listed twice');
+  values.forEach((v) => onStrip(v, 'compare: a number'));
+  const statement = cmpr.ask === 'statement';
+  const kinds = scene.lines.map((l) => l.kind ?? 'solve');
+  const want = statement ? ['start', 'order'] : ['start', 'order', 'solve'];
+  if (kinds.join(' ') !== want.join(' ')) { bad(`compare: the lines are not ${want.join(', ')}`); return; }
+
+  // Every line: written as its tokens, short enough, ids used once; every token shown once.
+  scene.lines.forEach((line, l) => {
+    const where = `line ${l} (${line.text})`;
+    if (lineText(line.tokens) !== line.text) bad(`${where}: text does not match its tokens`);
+    if (line.text.length > MAX_LINE_CHARS) bad(`${where}: too long for the phone`);
+    const ids = line.tokens.map((t) => t.id);
+    if (new Set(ids).size !== ids.length) bad(`${where}: a token id is used twice`);
+    const above = l > 0 ? scene.lines[l - 1].tokens : [];
+    const shown: string[] = [];
+    for (const f of line.frames) {
+      if (FORBIDDEN.test(f.say)) bad(`${where}: a forbidden word in "${f.say}"`);
+      if (!f.say.trim()) bad(`${where}: a frame with nothing said`);
+      if (f.hop || f.marker !== undefined || f.notes?.length || f.strike?.length || f.lift?.length || f.arcs?.length) bad(`${where}: a hop, marker, note or crossing-out in a compare scene`);
+      if (f.pins !== undefined && l !== 0) bad(`${where}: pins off the start line`);
+      for (const id of f.show ?? []) {
+        if (!ids.includes(id)) bad(`${where}: shows ${id}, which is not on this line`);
+        if (shown.includes(id)) bad(`${where}: shows ${id} twice`);
+        shown.push(id);
+        for (const src of f.from?.[id] ?? []) if (!above.some((t) => t.id === src)) bad(`${where}: ${id} comes from nothing (${src})`);
+        if (l > 0 && !f.from?.[id]) bad(`${where}: ${id} has no source`);
+      }
+      for (const id of f.focus ?? []) if (!shown.includes(id)) bad(`${where}: lights up ${id} before it is shown`);
+      if (f.ask) {
+        const ask = f.ask;
+        for (const said of [ask.prompt, ask.ifNot, ...Object.values(ask.replies ?? {})]) if (FORBIDDEN.test(said)) bad(`${where}: a forbidden word in "${said}"`);
+        if (ask.traps || ask.wrongWay) bad(`${where}: a compare turn with traps or ways`);
+      }
+    }
+    if ([...shown].sort().join(' ') !== [...ids].sort().join(' ')) bad(`${where}: not every token is shown exactly once`);
+  });
+
+  // The start line is the list, as given.
+  const L0 = scene.lines[0].tokens;
+  const listNums = L0.filter((t): t is Extract<ExprToken, { kind: 'num' }> => t.kind === 'num');
+  const shapeOk = L0.length === 2 * values.length - 1 && L0.every((t, i) => (i % 2 === 0 ? t.kind === 'num' : t.kind === 'sep'));
+  if (!shapeOk || listNums.length !== values.length || !listNums.every((t, i) => R.eq(numValue(t.text), values[i]))) { bad('compare: the start line is not the list as given'); return; }
+
+  // The pins: one at a time, in the list's order, each with its own number lit.
+  const pinFrames = scene.lines[0].frames.filter((f) => f.pins !== undefined);
+  if (pinFrames.length !== values.length) bad('compare: not one pin for each number');
+  pinFrames.forEach((f, k) => {
+    const pins = (f.pins ?? []).map((p) => numValue(p));
+    if (pins.length !== k + 1 || !pins.every((p, i) => R.eq(p, values[i]))) bad(`compare: pin ${k + 1} does not add ${R.toNumber(values[k] ?? R.ZERO)} to the ones before`);
+    if (!listNums[k] || !(f.focus ?? []).includes(listNums[k].id)) bad(`compare: pin ${k + 1} does not light up its number`);
+    pins.forEach((p) => onStrip(p, 'compare: a pin'));
+  });
+
+  // The order line: every number once, copied from the list, sorted, with true signs between.
+  const L1 = scene.lines[1];
+  const T = L1.tokens;
+  const from = Object.assign({}, ...L1.frames.map((f) => f.from ?? {})) as Record<string, string[]>;
+  if (T.length !== 2 * values.length - 1 || !T.every((t, i) => (i % 2 === 0 ? t.kind === 'num' : t.kind === 'rel'))) { bad('compare: the order line is not numbers with signs between'); return; }
+  const rels = T.filter((t): t is Extract<ExprToken, { kind: 'rel' }> => t.kind === 'rel');
+  const desc = rels.length > 0 && rels[0].rel === '>';
+  if (rels.some((r) => r.rel !== rels[0].rel)) bad('compare: the order line mixes < and >');
+  if (desc && !statement) bad('compare: a greatest-first order outside a statement');
+  const orderNums = T.filter((t): t is Extract<ExprToken, { kind: 'num' }> => t.kind === 'num');
+  const sorted = [...values].sort((a, b) => (desc ? R.cmp(b, a) : R.cmp(a, b)));
+  if (!orderNums.every((t, i) => R.eq(numValue(t.text), sorted[i]))) bad('compare: the order line is not the numbers in order');
+  T.forEach((t, i) => {
+    if (t.kind !== 'rel') return;
+    const a = numValue((T[i - 1] as { text: string }).text);
+    const b = numValue((T[i + 1] as { text: string }).text);
+    if (!(t.rel === '<' ? R.cmp(a, b) < 0 : R.cmp(a, b) > 0)) bad(`compare: ${lineText([T[i - 1], t, T[i + 1]])} is not true`);
+    const src = from[t.id] ?? [];
+    if (src.length !== 2 || src[0] !== (from[T[i - 1].id] ?? [])[0] || src[1] !== (from[T[i + 1].id] ?? [])[0]) bad(`compare: the sign ${i} is not made from the two numbers beside it`);
+  });
+  const used = new Set<string>();
+  orderNums.forEach((t) => {
+    const src = from[t.id] ?? [];
+    const orig = listNums.find((x) => x.id === src[0]);
+    if (src.length !== 1 || !orig || !R.eq(numValue(orig.text), numValue(t.text))) bad(`compare: ${t.text} on the order line is not copied from the list`);
+    else if (used.has(orig.id)) bad(`compare: ${t.text} is copied twice`);
+    else used.add(orig.id);
+  });
+
+  // The answer.
+  const end = exprBoardAt(scene, exprCursors(scene)[exprCursors(scene).length - 1]);
+  const asks = scene.lines.flatMap((l) => l.frames).filter((f) => f.ask);
+  if (asks.length > 2) bad('more than two turns');
+  if (statement) {
+    if (!cmpr.statement || cmpr.statement !== L1.text) bad('compare: the order line is not the statement');
+    if (values.length !== 2) bad('compare: a statement about more than two numbers');
+    if (scene.value !== L1.text) bad('compare: the scene\'s value is not the statement');
+    if (!end.rings.has(1)) bad('compare: the statement is not ringed');
+    if (asks.length > 0) bad('compare: a turn on a statement');
+    return;
+  }
+  const extreme = cmpr.ask === 'least' ? sorted[0] : sorted[sorted.length - 1];
+  const L2 = scene.lines[2];
+  const a = L2.tokens[0];
+  if (L2.tokens.length !== 1 || a.kind !== 'num' || !R.eq(numValue(a.text), extreme)) bad(`compare: the answer is not the ${cmpr.ask}`);
+  else {
+    const src = Object.assign({}, ...L2.frames.map((f) => f.from ?? {}))[a.id] as string[] | undefined;
+    const s0 = src && src.length === 1 ? orderNums.find((t) => t.id === src[0]) : undefined;
+    if (!s0 || !R.eq(numValue(s0.text), extreme)) bad('compare: the answer is not copied from its place on the order line');
+  }
+  if (!R.eq(numValue(scene.value), extreme)) bad('compare: the scene\'s value is not the answer');
+  if (!end.rings.has(2)) bad('compare: the answer is not ringed');
+  for (const f of asks) {
+    const ask = f.ask as NonNullable<typeof f.ask>;
+    if (ask.choices.length !== values.length || !ask.choices.every((c, i) => listNums[i] && c === listNums[i].text)) bad('compare: the turn does not offer the list\'s numbers');
+    const right = ask.choices.map((c, i) => ({ c, i })).filter(({ c }) => { try { return R.eq(numValue(c), extreme); } catch { return false; } });
+    if (right.length !== 1 || ask.answer !== right[0].i) bad(`compare: the choice that works is not the ${cmpr.ask}`);
+    for (const c of Object.keys(ask.replies ?? {}).map(Number)) if (c === ask.answer) bad('compare: a reply for the choice that works');
+  }
 }

@@ -145,6 +145,8 @@ function face(t: ExprToken): ReactNode {
     case 'open': return <span data-glyph="">{t.glyph}</span>;
     case 'close': return <span data-glyph="">{t.glyph}</span>;
     case 'sq': return <span className="relative -top-[0.55em] pl-[0.04em] text-[0.72em] leading-none">2</span>;
+    case 'rel': return <span className="mx-[0.22em]">{t.rel}</span>;
+    case 'sep': return <span className="mr-[0.2em]">,</span>;
   }
 }
 

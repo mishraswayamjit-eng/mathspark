@@ -150,6 +150,8 @@ export function tokenText(t: ExprToken): string {
     case 'open':
     case 'close': return t.glyph;
     case 'sq': return '²';
+    case 'rel': return t.rel;
+    case 'sep': return ',';
   }
 }
 
@@ -157,7 +159,7 @@ export function tokenText(t: ExprToken): string {
 export function lineText(tokens: ExprToken[]): string {
   let out = '';
   tokens.forEach((t, i) => {
-    if (i > 0 && tokens[i - 1].kind !== 'open' && t.kind !== 'close' && t.kind !== 'sq') out += ' ';
+    if (i > 0 && tokens[i - 1].kind !== 'open' && t.kind !== 'close' && t.kind !== 'sq' && t.kind !== 'sep') out += ' ';
     out += tokenText(t);
   });
   return out;
