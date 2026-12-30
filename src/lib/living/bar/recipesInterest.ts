@@ -185,6 +185,11 @@ export interface InterestRateParams extends Base {
   /** One of these two is given. */
   interest?: Q;
   amount?: Q;
+  /**
+   * Number round three (number-round3.md): with `interest`, the story gives it as two parts
+   * (spent and left), put together first. Left out, the scene is exactly as before.
+   */
+  interestParts?: [Q, Q];
 }
 
 export function buildInterestRate(p: InterestRateParams): BarScene | null {
@@ -199,13 +204,27 @@ export function buildInterestRate(p: InterestRateParams): BarScene | null {
   const sp = picture(a, 'Deposit', 'Interest');
   const sc = base(p, `${s.P} earns ${s.I} in ${yearsWord(a.T)}: what rate?`, sp, [HUNDREDS, RATE],
     { brace: 'chip:r', value: a.R },
-    { deposit: a.P, rate: a.R, years: a.T, interest: a.I, ...(p.amount ? { amount: p.amount } : {}), hundreds: 'D', strip: 'Y' });
+    { deposit: a.P, rate: a.R, years: a.T, interest: a.I, ...(p.amount ? { amount: p.amount } : {}), hundreds: 'D', strip: 'Y', ...(p.interestParts ? { parts: p.interestParts } : {}) });
   const depW = braceWrite('dep', a.P, RUPEES);
-  const intF = interestFrame(a, p.amount);
+  let intF = interestFrame(a, p.amount);
+  if (p.interestParts) {
+    const [x, y] = p.interestParts;
+    const w = braceWrite('int', a.I, RUPEES);
+    if (p.amount || !w || num(x) === null || num(y) === null) return null;
+    intF = {
+      say: `Some of the interest was spent and some was left: ${num(x)} and ${num(y)} make ${s.I} rupees of interest.`,
+      show: ['Y'],
+      note: { text: `${num(x)} + ${num(y)}` },
+      write: [w],
+      ledger: `${num(x)} + ${num(y)} = ${s.I}`,
+    };
+  }
   if (!depW || !intF) return null;
   const story = p.amount
     ? `${s.P} rupees grows to ${num(p.amount)} rupees in ${yearsWord(a.T)}.`
-    : `${s.P} rupees earns ${s.I} rupees of interest in ${yearsWord(a.T)}.`;
+    : p.interestParts
+      ? `${s.P} rupees stays in the bank for ${yearsWord(a.T)}.`
+      : `${s.P} rupees earns ${s.I} rupees of interest in ${yearsWord(a.T)}.`;
   const solve: BarFrame[] = [
     { say: story, show: ['D'], write: [depW] },
     intF,

@@ -11,7 +11,7 @@ import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import { ledgerValue, num, numbersOf } from './arith';
 import { framesOf, perUnitOf } from './board';
-import type { BarDef, BarFrame, BarScene, PairFact } from './types';
+import type { BarDef, BarFrame, BarScene, PairFact, TwoTimesFact } from './types';
 
 function barOf(scene: BarScene, id: string | undefined): BarDef | undefined {
   return id === undefined ? undefined : scene.bars.find((b) => b.id === id);
@@ -55,6 +55,14 @@ export function factProblems(scene: BarScene): string[] {
     }
     if (acc.amount !== undefined && (acc.interest === undefined || !R.eq(acc.amount, R.add(acc.deposit, acc.interest)))) {
       out.push(`${at}: the amount is not the deposit and the interest together`);
+    }
+    if (acc.parts) {
+      // Number round three: the interest is the story's two parts, put together first.
+      const [x, y] = acc.parts;
+      const line = `${num(x)} + ${num(y)} = ${num(acc.interest ?? R.ZERO)}`;
+      const first = frames.findIndex((fr) => (fr.write ?? []).some((w) => w.value && acc.interest && R.eq(w.value, acc.interest)));
+      if (acc.interest === undefined || !R.eq(R.add(x, y), acc.interest)) out.push(`${at}: the two parts do not make the interest`);
+      else if (first < 0 || frames[first].ledger !== line) out.push(`${at}: the interest is not first written as its two parts together ("${line}")`);
     }
     const hb = barOf(scene, acc.hundreds);
     if (acc.hundreds !== undefined) {
@@ -150,6 +158,7 @@ export function factProblems(scene: BarScene): string[] {
 
   // ── Two accounts read together (number round three) ────────────────────────
   if (f.pair) out.push(...pairProblems(scene, f.pair, frames));
+  if (f.twoTimes) out.push(...twoTimesProblems(scene, f.twoTimes, frames));
 
   // ── Per cents of a stated base ─────────────────────────────────────────────
   const pf = f.percent;
@@ -564,6 +573,52 @@ function pairProblems(scene: BarScene, pf: PairFact, frames: BarFrame[]): string
     if (!ring || !hbBar || ring.bar !== hbBar.id || ring.parts.length !== hbBar.parts.length || !R.eq(scene.answer.value, b.deposit)) {
       out.push('the scene does not ring the second account\'s deposit on its hundreds');
     } else if (ringAt < 0 || frames[ringAt].ledger !== back || (c0 >= 0 && ringAt < c0)) out.push(`the deposit is not the hundreds made back into rupees ("${back}")`);
+  }
+  return out;
+}
+
+/**
+ * The two-times rules (number-round3.md). W1 each amount is the deposit and that many years of
+ * one year's interest, the late years more than the early; W2 each bar is the deposit and then
+ * its year blocks; W3 the years between are worked from the two amounts ("late − early"), then
+ * shared into one year; W4 the deposit is the early amount with its years taken off, after W3;
+ * W5 a ringed brace is the early bar's deposit.
+ */
+function twoTimesProblems(scene: BarScene, tf: TwoTimesFact, frames: BarFrame[]): string[] {
+  const out: string[] = [];
+  const acc = scene.facts?.interest?.[0];
+  if (!acc || (scene.facts?.interest ?? []).length !== 1) return ['one deposit at two times needs its one account'];
+  const Y = R.div(R.mul(acc.deposit, acc.rate), R.q(100));
+  const { early, late } = tf;
+  // W1
+  if (!Number.isInteger(early.years) || early.years < 1 || !(late.years > early.years) || acc.years !== late.years) out.push('the late years are not more than the early years');
+  for (const t of [early, late]) {
+    if (!R.eq(t.amount, R.add(acc.deposit, R.mul(Y, R.q(t.years))))) out.push(`the amount after ${t.years} years is not the deposit and ${t.years} years of interest`);
+  }
+  // W2
+  for (const t of [early, late]) {
+    const bar = barOf(scene, t.bar);
+    const per = bar ? perUnitOf(scene, bar.id) : R.ZERO;
+    const parts = bar?.parts ?? [];
+    if (!bar || parts.length !== t.years + 1 || parts.some((p) => p.gap !== undefined) || !R.eq(R.mul(parts[0].units, per), acc.deposit)
+      || parts.slice(1).some((p) => !R.eq(R.mul(p.units, per), Y))) out.push(`bar ${t.bar} is not the deposit and then its ${t.years} years`);
+  }
+  // W3
+  const G = late.years - early.years;
+  const D = R.mul(Y, R.q(G));
+  const at = (text: string) => frames.findIndex((fr) => fr.ledger === text);
+  const diff = at(`${num(late.amount)} − ${num(early.amount)} = ${num(D)}`);
+  const share = at(`${num(D)} ÷ ${G} = ${num(Y)}`);
+  if (diff < 0 || share < 0 || share < diff) out.push('the years between are not worked out from the two amounts, then shared into one year');
+  // W4
+  const I1 = R.mul(Y, R.q(early.years));
+  const back = at(`${num(early.amount)} − ${num(I1)} = ${num(acc.deposit)}`);
+  if (back < 0 || (share >= 0 && back < share)) out.push('the deposit is not the early amount with its interest taken off');
+  // W5
+  if (!scene.answer.brace.startsWith('chip:')) {
+    const br = scene.braces.find((b) => b.id === scene.answer.brace);
+    const bar = barOf(scene, early.bar);
+    if (!br || !bar || br.bar !== bar.id || br.parts.length !== 1 || br.parts[0] !== bar.parts[0]?.id || !R.eq(scene.answer.value, acc.deposit)) out.push('the scene does not ring the deposit');
   }
   return out;
 }

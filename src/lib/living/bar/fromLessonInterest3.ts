@@ -1,7 +1,7 @@
 /**
  * The bar board's simple-interest readers, round three of the number chapters
  * (design/living-maths/boards/number-round3.md). gr5_interest only, tried after every older
- * recipe, so every scene served before stays exactly as it was. Five shapes, each read from
+ * recipe, so every scene served before stays exactly as it was. Seven shapes, each read from
  * the lesson's own finished sums (./ops.ts), all of which must be there, exact and in order:
  *
  *   twoBack      two banks for the same years, then everything that comes back: each bank's
@@ -19,7 +19,12 @@
  *                the second, and the second bank's rate (the key) (recipesInterest3.ts);
  *   restDeposit  the interest from two banks together, the first bank's deposit and rate: the
  *                first bank's years, the rest is the second bank's interest, each of its hundreds
- *                earns rate × years, and the hundreds give its deposit (the key).
+ *                earns rate × years, and the hundreds give its deposit (the key);
+ *   twoTimes     one deposit's amounts after two numbers of years: the difference is the years
+ *                between, shared into one year; the early amount with its years taken off is the
+ *                deposit; then, when the key is a rate, that year shared over its hundreds;
+ *   partsRate    the interest as two parts the story gives (spent and left), put together, then
+ *                the rate from it as rateBack does; the lesson's own ending takes the rate on.
  *
  * Two rules for every shape, on top of the board's truth rules (barProblems):
  *   - the span rule: every maths line the lesson writes from the scene's first line to the one
@@ -37,7 +42,7 @@ import { givensBefore, startFor, storyText, type Line, type Match, type Recipe }
 import { isOp, opsOf, otherOf, type Op } from './ops';
 import { amountOp, bankBefore, earned, firstOf, keyedOne, storyBefore, told, toldPct, type Earned } from './fromLessonMore';
 import { buildInterestRate, buildInterestTwo } from './recipesInterest';
-import { buildInterestRest, buildInterestSame } from './recipesInterest3';
+import { buildInterestRest, buildInterestSame, buildInterestTwoTimes } from './recipesInterest3';
 
 const q = (n: number) => R.q(Math.round(n * 100), 100);
 
@@ -317,5 +322,82 @@ const restDeposit: Recipe = (beats, lines, id, keyed) => {
   return out;
 };
 
+/**
+ * partsRate: "S + L = I" (the interest, spent and left), "I ÷ T = Y", "P ÷ 100 = H", "Y ÷ H = R",
+ * in this order with nothing else between; the key is not the rate (the question then uses it),
+ * so the scene rings the rate and the lesson's own ending takes it on. One label of the story card
+ * names the deposit, the years and both parts (the clause rule).
+ */
+const partsRate: Recipe = (beats, lines, id, keyed) => {
+  if (/%/.test(keyed)) return [];
+  const ops = opsOf(lines);
+  const out: Match[] = [];
+  for (const sum of ops.filter((o) => isOp(o, '+'))) {
+    const I = sum.c;
+    const yOp = ops.find((o) => o.i > sum.i && isOp(o, '÷', I) && !R.eq(o.b, R.q(100)));
+    if (!yOp || yOp.b.d !== 1 || yOp.b.n < 2) continue;
+    const T = yOp.b.n;
+    const hOp = ops.find((o) => o.i > yOp.i && isOp(o, '÷', undefined, R.q(100)));
+    if (!hOp) continue;
+    const share = ops.find((o) => o.i > hOp.i && isOp(o, '÷', yOp.c, hOp.c));
+    if (!share) continue;
+    const P = hOp.a;
+    if (!spanCovered(lines, [sum, yOp, hOp, share], sum, share)) continue;
+    const labels = labelsBefore(beats, sum.line);
+    const clause = labels.some((l) => /\binterest\b/i.test(l) && /\bspent\b/i.test(l) && /\bleft\b/i.test(l)
+      && told(l, sum.a) && told(l, sum.b) && oneClause([l], P, sum.a, T));
+    if (!clause) continue;
+    const start = startFor(beats, lines, sum.line);
+    const scene = buildInterestRate({ id, givens: givensBefore(beats, start), principal: P, years: T, interest: I, interestParts: [sum.a, sum.b] });
+    out.push({ scene, line: sum.line, reached: share.line, value: share.c });
+  }
+  return out;
+};
+
+/** "After 3 years: ₹7800. After 5 years: ₹9000": the story card's two amounts. */
+const TIMES = /After (\d+) years: ₹(\d+)\.?\s+After (\d+) years: ₹(\d+)\.?/;
+
+/**
+ * twoTimes: "A2 − A1 = D", "D ÷ G = Y" (G the years between), "T1 × Y = I1", "A1 − I1 = P", and
+ * for a rate key "P ÷ 100 = H", "Y ÷ H = R", in this order with nothing else between. The story
+ * card gives the two amounts with their years, in one line.
+ */
+const twoTimes: Recipe = (beats, lines, id, keyed) => {
+  const ops = opsOf(lines);
+  const out: Match[] = [];
+  for (const diff of ops.filter((o) => isOp(o, '−'))) {
+    const labels = labelsBefore(beats, diff.line);
+    const card = labels.map((l) => TIMES.exec(l)).filter((m): m is RegExpExecArray => !!m);
+    if (card.length !== 1) continue;
+    const [T1, A1, T2, A2] = card[0].slice(1).map(Number);
+    const G = T2 - T1;
+    if (G < 1 || !isOp(diff, '−', R.q(A2), R.q(A1))) continue;
+    const share = ops.find((o) => o.i > diff.i && isOp(o, '÷', diff.c, R.q(G)));
+    if (!share) continue;
+    const Y = share.c;
+    const i1 = ops.find((o) => o.i > share.i && isOp(o, '×', R.q(T1), Y));
+    if (!i1) continue;
+    const back = ops.find((o) => o.i > i1.i && isOp(o, '−', R.q(A1), i1.c));
+    if (!back) continue;
+    const P = back.c;
+    const pct = /%/.test(keyed) ? keyedOne(keyed) : null;
+    let last: Op = back;
+    if (pct !== null) {
+      const h = ops.find((o) => o.i > back.i && isOp(o, '÷', P, R.q(100)));
+      const r = h ? ops.find((o) => o.i > h.i && isOp(o, '÷', Y, h.c, q(pct))) : undefined;
+      if (!h || !r) continue;
+      if (!spanCovered(lines, [diff, share, i1, back, h, r], diff, r)) continue;
+      last = r;
+    } else if (!spanCovered(lines, [diff, share, i1, back], diff, back)) continue;
+    const start = startFor(beats, lines, diff.line);
+    const scene = buildInterestTwoTimes({
+      id, givens: givensBefore(beats, start), early: { years: T1, amount: R.q(A1) }, late: { years: T2, amount: R.q(A2) },
+      ask: pct !== null ? 'rate' : 'deposit', yearFirst: R.eq(i1.a, Y),
+    });
+    out.push({ scene, line: diff.line, reached: last.line, value: last.c });
+  }
+  return out;
+};
+
 /** Tried in gr5_interest only, after every older recipe. */
-export const INTEREST3_RECIPES: Recipe[] = [twoBack, twoHandBack, rateBack, sameRate, restDeposit];
+export const INTEREST3_RECIPES: Recipe[] = [twoBack, twoHandBack, rateBack, sameRate, restDeposit, twoTimes, partsRate];

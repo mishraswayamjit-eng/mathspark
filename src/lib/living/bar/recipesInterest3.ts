@@ -13,8 +13,13 @@
  *                      the second bank's interest, each of its hundreds earns rate × years, and
  *                      the hundreds give its deposit (ringed).
  *
- * barProblems then checks the whole scene; the truth rules for these two pictures are the
- * `pair` rules in ./facts.ts. Nothing here calls a model.
+ *   buildInterestTwoTimes  one deposit seen at two times: the amounts after T1 and T2 years.
+ *                      The difference is the years between, shared into one year; the early
+ *                      amount with its years taken off is the deposit (ringed), and, when asked,
+ *                      the rate is that year shared over its hundreds (ringed).
+ *
+ * barProblems then checks the whole scene; the truth rules for these pictures are the `pair`
+ * and `twoTimes` rules in ./facts.ts. Nothing here calls a model.
  */
 
 import * as R from '../build/rational';
@@ -266,6 +271,133 @@ export function buildInterestRest(p: InterestRestParams): BarScene | null {
     frames: [formula, {
       say: `And ${sa.I} and ${sb.I} together make ${W} rupees, the interest from both. It matches.`,
       ledger: `${sa.I} + ${sb.I} = ${W}`, tick: true,
+    }],
+  }];
+  return sc;
+}
+
+// ── One deposit at two times: the deposit, then the rate ─────────────────────
+
+export interface InterestTwoTimesParams extends Base {
+  early: { years: number; amount: Q };
+  late: { years: number; amount: Q };
+  /** What the scene rings: the deposit, or the rate after it. */
+  ask: 'deposit' | 'rate';
+  /** The lesson writes the early years' interest as "600 × 3" (true) or "3 × 600". */
+  yearFirst?: boolean;
+}
+
+export function buildInterestTwoTimes(p: InterestTwoTimesParams): BarScene | null {
+  const { early, late } = p;
+  const G = late.years - early.years;
+  if (!Number.isInteger(early.years) || early.years < 1 || G < 1) return null;
+  const D = R.sub(late.amount, early.amount);
+  const Y = R.div(D, R.q(G));
+  const I1 = R.mul(Y, R.q(early.years));
+  const P = R.sub(early.amount, I1);
+  if (R.sign(Y) <= 0 || R.sign(P) <= 0) return null;
+  const H = R.div(P, R.q(100));
+  if (H.d !== 1) return null;
+  const a = account(P, R.div(Y, H), late.years);
+  if (!a || !R.eq(a.Y, Y)) return null;
+  const s = strings(a);
+  const [A1, A2, Ds, I1s] = [num(early.amount), num(late.amount), num(D), num(I1)];
+  if (A1 === null || A2 === null || Ds === null || I1s === null) return null;
+  const pUnits = R.div(P, Y);
+  const eYears = run('e', early.years, R.ONE);
+  const lYears = run('l', late.years, R.ONE);
+  if ([...eYears, ...lYears].some((x) => x.gap !== undefined)) return null;
+  const bars: BarDef[] = [
+    { id: 'E', name: yearsWord(early.years), parts: [{ id: 'ep', units: pUnits }, ...eYears] },
+    { id: 'L', name: yearsWord(late.years), parts: [{ id: 'lp', units: pUnits }, ...lYears] },
+  ];
+  const braces: BraceDef[] = [
+    { id: 'ea', bar: 'E', parts: bars[0].parts.map((x) => x.id), place: 'above' },
+    { id: 'la', bar: 'L', parts: bars[1].parts.map((x) => x.id), place: 'above' },
+    { id: 'ep', bar: 'E', parts: ['ep'], place: 'below' },
+    { id: 'ei', bar: 'E', parts: eYears.map((x) => x.id), place: 'below' },
+    { id: 'gap', bar: 'L', parts: lYears.slice(early.years).map((x) => x.id), place: 'below' },
+  ];
+  const rate = p.ask === 'rate';
+  const sc: BarScene = {
+    board: 'bar', id: p.id, title: `One deposit after ${early.years} and ${yearsWord(late.years)}: ${rate ? 'the rate' : 'the deposit'}`,
+    unit: RUPEES, perUnit: Y, bars, braces, givens: p.givens,
+    answer: rate ? { brace: 'chip:r', value: a.R } : { brace: 'ep', value: P }, lines: [],
+    large: true, chips: rate ? [HUNDREDS, RATE] : [],
+    facts: {
+      interest: [{ deposit: P, rate: a.R, years: late.years, interest: a.I, amount: late.amount }],
+      twoTimes: { early: { bar: 'E', ...early }, late: { bar: 'L', ...late } },
+    },
+  };
+  if (!rate) delete sc.chips;
+  const eaW = braceWrite('ea', early.amount, RUPEES);
+  const laW = braceWrite('la', late.amount, RUPEES);
+  const gapW = braceWrite('gap', D, RUPEES);
+  const eiW = braceWrite('ei', I1, RUPEES);
+  const epW = braceWrite('ep', P, RUPEES);
+  const yearCard = { label: '1 year', units: R.ONE, value: Y, text: `1 year = ${withUnit(Y, RUPEES)}` };
+  if (!eaW || !laW || !gapW || !eiW || !epW) return null;
+  const fills = fill(sc, [...eYears, ...lYears].map((x) => x.id)) ?? [];
+  const i1Note = p.yearFirst ? `${s.Y} × ${early.years}` : `${early.years} × ${s.Y}`;
+  const solve: BarFrame[] = [
+    {
+      say: `After ${yearsWord(early.years)} the amount is ${A1} rupees. After ${yearsWord(late.years)} it is ${A2} rupees.`,
+      show: ['E', 'L'], write: [eaW, laW],
+    },
+    {
+      say: `Each amount is the deposit and the interest so far. The deposit is the same in both, so the difference is the interest of the ${G} years between: ${A2} take away ${A1} is ${Ds} rupees.`,
+      cut: ['E', 'L'],
+      note: { text: `${A2} − ${A1}`, from: ['brace:la', 'brace:ea'] },
+      write: [gapW],
+      ledger: `${A2} − ${A1} = ${Ds}`,
+    },
+    {
+      say: `Simple interest is the same every year: ${Ds} shared over ${G} years is ${s.Y} rupees a year.`,
+      note: { text: `${Ds} ÷ ${G}`, from: ['brace:gap'] },
+      card: yearCard,
+      ledger: `${Ds} ÷ ${G} = ${s.Y}`,
+    },
+  ];
+  if (fills.length) solve.push({ say: `Every year earns ${s.Y} rupees.`, write: fills });
+  solve.push(
+    {
+      say: `In the first ${yearsWord(early.years)} the interest is ${early.years} times ${s.Y}: ${I1s} rupees.`,
+      note: { text: i1Note, from: ['card'] },
+      write: [eiW],
+      ledger: `${i1Note} = ${I1s}`,
+    },
+    {
+      say: `Take that interest off the amount after ${yearsWord(early.years)}: ${A1} take away ${I1s} is ${s.P} rupees. That is the deposit.`,
+      note: { text: `${A1} − ${I1s}`, from: ['brace:ea', 'brace:ei'] },
+      write: [epW],
+      ledger: `${A1} − ${I1s} = ${s.P}`,
+      ...(rate ? {} : { ring: 'ep' }),
+      ask: turn(p.id, 'How do we get back to the deposit?', [`${A1} − ${I1s}`, `${A1} + ${I1s}`],
+        `The amount after ${yearsWord(early.years)} already has ${yearsWord(early.years)} of interest inside it, so we take the interest away: ${A1} − ${I1s}.`),
+    },
+  );
+  if (rate) {
+    solve.push(
+      {
+        say: `${s.P} rupees is ${s.H} hundreds.`,
+        note: { text: `${s.P} ÷ 100`, from: ['brace:ep'] },
+        chip: { id: 'h', value: R.q(a.H), text: chipText(HUNDREDS, R.q(a.H)) },
+        ledger: `${s.P} ÷ 100 = ${s.H}`,
+      },
+      {
+        say: `${s.H} hundreds share ${s.Y} rupees a year, so each hundred gets ${s.Rt}. Each 100 rupees earns ${s.Rt} rupees a year: the rate is ${s.Rt} per cent a year.`,
+        note: { text: `${s.Y} ÷ ${s.H}`, from: ['card', 'chip:h'] },
+        chip: { id: 'r', value: a.R, text: chipText(RATE, a.R) },
+        ledger: `${s.Y} ÷ ${s.H} = ${s.Rt}`,
+        ring: 'chip:r',
+      },
+    );
+  }
+  sc.lines = [{ kind: 'solve', frames: solve }, {
+    kind: 'check',
+    frames: [{
+      say: `Check: the deposit and ${yearsWord(late.years)} of ${s.Y} rupees make ${A2} rupees, as the question says. It matches.`,
+      ledger: `${s.P} + ${late.years} × ${s.Y} = ${A2}`, tick: true,
     }],
   }];
   return sc;

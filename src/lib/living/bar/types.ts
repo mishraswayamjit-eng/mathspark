@@ -209,6 +209,11 @@ export interface InterestFact {
   hundreds?: string;
   /** The interest drawn as equal year blocks. */
   strip?: string;
+  /**
+   * Number round three: the interest is two parts the story gives (spent and left), put
+   * together as the first working ("4200 + 1800 = 6000").
+   */
+  parts?: [Q, Q];
 }
 
 /** Bars drawn as per cents of a stated base ("cost price", "all the students"). */
@@ -368,6 +373,17 @@ export interface PairFact {
 }
 
 /**
+ * One deposit seen at two times (number round three): each amount is the deposit and that many
+ * years of one year's interest, each drawn as a bar of the deposit then its year blocks. The
+ * years between are the late amount take away the early one; the deposit is the early amount
+ * with its interest taken off. The account is BarFacts.interest[0] (its years the late ones).
+ */
+export interface TwoTimesFact {
+  early: { bar: string; years: number; amount: Q };
+  late: { bar: string; years: number; amount: Q };
+}
+
+/**
  * The lesson's own bar (round three): one bar, a whole and its parts. The known parts are all
  * one value the story gives; the unknown parts are equal, and the ring is on one of them:
  * (whole − the known parts) ÷ how many unknown parts.
@@ -406,6 +422,7 @@ export interface BarFacts {
   interest?: InterestFact[];
   combine?: CombineFact;
   pair?: PairFact;
+  twoTimes?: TwoTimesFact;
   percent?: PercentFact;
   ages?: AgesFact;
   average?: AverageFact;

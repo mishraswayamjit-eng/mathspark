@@ -8,7 +8,7 @@ import { livingPlan, livingSpokenLines } from '@/lib/living/beats';
 import { barProblems } from '@/lib/living/bar/checks';
 import { framesOf } from '@/lib/living/bar/board';
 import { buildInterestTwo } from '@/lib/living/bar/recipesInterest';
-import { buildInterestRest, buildInterestSame } from '@/lib/living/bar/recipesInterest3';
+import { buildInterestRest, buildInterestSame, buildInterestTwoTimes } from '@/lib/living/bar/recipesInterest3';
 import type { BarScene } from '@/lib/living/bar/types';
 import { sequenceProblems } from '@/lib/living/sequence/checks';
 import type { SequenceScene } from '@/lib/living/sequence/types';
@@ -70,6 +70,9 @@ const twoBanksAt = new RegExp(`${rupees} in Bank A at (\\d+)%.*?${rupees} in Ban
 const sameSplit = new RegExp(`saved ${rupees}.*?(?:deposited|put) ${rupees} in Bank [A-Z] at (\\d+)%.*?After (\\d+) years`);
 const restSplit = new RegExp(`put ${rupees} in Bank \\w+ at (\\d+)%.*?the rest in Bank \\w+ at (\\d+)%.*?After (\\d+) years, the total interest earned from both banks together was ${rupees}`);
 
+const twoTimesRe = new RegExp(`After (\\d+) years, (?:his|the total) amount.*?became ${rupees}.*?After (\\d+) years(?: from the start)?, (?:his|the total) amount became ${rupees}`);
+const partsRe = new RegExp(`received ${rupees}.*?After (\\d+) years, she used the interest earned to buy books worth ${rupees} and still had ${rupees} of interest money left`);
+
 const NEW: Record<string, Expect> = {
   // One person's deposit grows to an amount: the rate, then someone else's interest at that rate.
   'AIGEN_grade5_347217a1-bd16-4ab1-9072-9b8046e46c79': {
@@ -130,6 +133,23 @@ const NEW: Record<string, Expect> = {
   'AIGEN_grade5_838c8ba1-d8b0-49c1-b7db-fba22302b71d': {
     node: 'gr5_interest', board: 'bar', shape: 'restDeposit',
     final: (t) => { const [Pa, Ra, Rb, T, W] = must(restSplit, t); return ((W - interestOf(Pa, Ra, T)) * 100) / (Rb * T); },
+  },
+  // One deposit at two times: the years between, one year, the deposit (then the rate).
+  'AIGEN_grade5_20e7bc3c-6c20-4817-9589-5aad512377a4': {
+    node: 'gr5_interest', board: 'bar', shape: 'twoTimes',
+    final: (t) => { const [T1, A1, T2, A2] = must(twoTimesRe, t); const Y = (A2 - A1) / (T2 - T1); return (Y * 100) / (A1 - T1 * Y); },
+  },
+  'AIGEN_grade5_a133bece-80e9-4082-a185-a8b191b3d3c8': {
+    node: 'gr5_interest', board: 'bar', shape: 'twoTimes',
+    mid: (t) => { const [T1, A1, T2, A2] = must(twoTimesRe, t); return A1 - (T1 * (A2 - A1)) / (T2 - T1); },
+    // The key names the principal first.
+    final: (t) => { const [T1, A1, T2, A2] = must(twoTimesRe, t); return A1 - (T1 * (A2 - A1)) / (T2 - T1); },
+  },
+  // The interest given as spent and left: the rate, then a new deposit at that rate.
+  'AIGEN_grade5_ac8c904a-97de-47ef-977a-08f81faff5da': {
+    node: 'gr5_interest', board: 'bar', shape: 'partsRate',
+    mid: (t) => { const [P, T, S, L] = must(partsRe, t); return ((S + L) / T) / (P / 100); },
+    final: (t) => { const [P, T, S, L] = must(partsRe, t); const [T2] = must(/after (\d+) years\?/, t); return interestOf(P + L, ((S + L) / T) / (P / 100), T2); },
   },
 };
 
@@ -326,11 +346,51 @@ describe('mutation: each new rule catches a broken scene', () => {
     bites(broken(rest, (s) => { delete s.facts!.interest![1].hundreds; }), /the second account is not drawn as hundreds/);
   });
 
+  it('one deposit at two times: each amount, each bar, the years between, the deposit', () => {
+    const TT = 'AIGEN_grade5_20e7bc3c-6c20-4817-9589-5aad512377a4';
+    const DEP = 'AIGEN_grade5_a133bece-80e9-4082-a185-a8b191b3d3c8';
+    const tt = sceneOf<BarScene>('gr5_interest', TT);
+    const dep = sceneOf<BarScene>('gr5_interest', DEP);
+    const at = (s: BarScene, ledger: string) => framesOf(s).find((f) => f.ledger === ledger)!;
+    // W1
+    bites(broken(tt, (s) => { s.facts!.twoTimes!.early.amount = Q(7900); }), /the amount after 3 years is not the deposit and 3 years of interest/);
+    bites(broken(tt, (s) => { s.facts!.twoTimes!.late.years = 3; }), /the late years are not more than the early years/);
+    // W2
+    bites(broken(tt, (s) => { s.bars[0].parts[0].units = Q(11); }), /bar E is not the deposit and then its 3 years/);
+    // W3
+    bites(broken(tt, (s) => { delete at(s, '9000 − 7800 = 1200').ledger; }), /the years between are not worked out from the two amounts/);
+    // W4
+    bites(broken(tt, (s) => { delete at(s, '7800 − 1800 = 6000').ledger; }), /the deposit is not the early amount with its interest taken off/);
+    // W5
+    bites(broken(dep, (s) => { s.answer = { brace: 'ei', value: Q(1500) }; }), /the scene does not ring the deposit/);
+    // The reader: the story card's one line of two amounts, and nothing skipped.
+    const beats = serve('gr5_interest', TT).lesson.beats;
+    refuses('gr5_interest', TT, withText(beats, 'After 5 years: ₹9000', 'After 5 years ₹9000'));
+    refuses('gr5_interest', TT, withLineAfter(beats, '3 × 600 = 1800', '1800 ÷ 3 = 600'));
+    // The 7 years' interest the key also names: 7 years of one year's interest.
+    const r = row('gr5_interest', DEP);
+    const [T1, A1, T2, A2] = must(twoTimesRe, r.questionText);
+    expect(keyedText(r).replace(/,/g, '')).toContain(`₹${(7 * (A2 - A1)) / (T2 - T1)}`);
+    void A1; void T1;
+  });
+
+  it('the interest as two parts: put together first, then the rate', () => {
+    const PR = 'AIGEN_grade5_ac8c904a-97de-47ef-977a-08f81faff5da';
+    const pr = sceneOf<BarScene>('gr5_interest', PR);
+    bites(broken(pr, (s) => { s.facts!.interest![0].parts = [Q(4000), Q(1800)]; }), /the two parts do not make the interest/);
+    bites(broken(pr, (s) => { delete framesOf(s).find((f) => f.ledger === '4200 + 1800 = 6000')!.ledger; }), /the interest is not first written as its two parts together/);
+    const beats = serve('gr5_interest', PR).lesson.beats;
+    refuses('gr5_interest', PR, withText(beats, '₹4,200 spent, ₹1,800 left', '₹4,200 and ₹1,800'));
+    refuses('gr5_interest', PR, withText(beats, '₹30,000 for 4 years.', '₹30,000 for some years.'));
+    refuses('gr5_interest', PR, withLineAfter(beats, '6,000 ÷ 4 = 1,500', '1,500 × 4 = 6,000'));
+  });
+
   it('the pair builders refuse untidy numbers', () => {
     mutations++;
     const first = { name: 'Bank A', principal: Q(2000), rate: Q(5) };
     expect(buildInterestSame({ id: 'hand', givens: [], whole: Q(5000), first, second: { name: 'Bank B' }, years: 4 })).toBeNull();
     expect(buildInterestRest({ id: 'hand', givens: [], first: { ...first, principal: Q(8000) }, second: { name: 'Bank B', rate: Q(8) }, years: 4, total: Q(4500) })).toBeNull();
+    expect(buildInterestTwoTimes({ id: 'hand', givens: [], early: { years: 3, amount: Q(7800) }, late: { years: 5, amount: Q(9100) }, ask: 'rate' })).toBeNull();
   });
 
   it('the pair readers: the story card says what the scene draws, and nothing is skipped', () => {
