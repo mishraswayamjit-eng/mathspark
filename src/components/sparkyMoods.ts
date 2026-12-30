@@ -48,6 +48,16 @@ export function sparkyFace(mood: string | undefined | null): SparkyFace {
 }
 
 /**
+ * Sparky's two dresses, one per look: `notebook` (sunflower, ink outline, hard
+ * shadow) and `world` (the Adventure look: gold, no outline, a gold edge and a
+ * sheen). Same character, shape, faces and sizes. The names match the
+ * `data-look` values on <html>.
+ */
+export const SPARKY_DRESSES = ['notebook', 'world'] as const;
+
+export type SparkyDress = (typeof SPARKY_DRESSES)[number];
+
+/**
  * How much of Sparky is drawn:
  * - `tiny`  (under 40px): just the body, cropped close, with dot eyes. Chat bubbles, headers.
  * - `small` (40 to 63px): the whole character (arms, legs, antenna) with bold, simple features.
