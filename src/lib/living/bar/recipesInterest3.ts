@@ -78,7 +78,7 @@ export function buildInterestSame(p: InterestSameParams): BarScene | null {
   const bars: BarDef[] = [
     { id: 'A', name: nA, scale: 'sa', parts: run('a', a.H, R.ONE), tags: { value: a.R, text: '+' + withUnit(a.R, RUPEES) } },
     { id: 'B', name: nB, scale: 'sb', parts: run('b', b.H, R.ONE), tags: { value: b.R, text: '+' + withUnit(b.R, RUPEES) } },
-    { id: 'Y', name: '1 year', scale: 'yr', parts: [{ id: 'ya', units: R.ONE, name: nA }, { id: 'yb', units: R.ONE, name: nB }] },
+    { id: 'Y', name: 'A year', scale: 'yr', parts: [{ id: 'ya', units: R.ONE, name: nA }, { id: 'yb', units: R.ONE, name: nB }] },
   ];
   const braces: BraceDef[] = [
     { id: 'da', bar: 'A', parts: bars[0].parts.map((x) => x.id), place: 'below' },
@@ -313,8 +313,8 @@ export function buildInterestTwoTimes(p: InterestTwoTimesParams): BarScene | nul
   const lYears = run('l', late.years, R.ONE);
   if ([...eYears, ...lYears].some((x) => x.gap !== undefined)) return null;
   const bars: BarDef[] = [
-    { id: 'E', name: yearsWord(early.years), parts: [{ id: 'ep', units: pUnits }, ...eYears] },
-    { id: 'L', name: yearsWord(late.years), parts: [{ id: 'lp', units: pUnits }, ...lYears] },
+    { id: 'E', name: 'Early', parts: [{ id: 'ep', units: pUnits }, ...eYears] },
+    { id: 'L', name: 'Later', parts: [{ id: 'lp', units: pUnits }, ...lYears] },
   ];
   const braces: BraceDef[] = [
     { id: 'ea', bar: 'E', parts: bars[0].parts.map((x) => x.id), place: 'above' },
@@ -378,7 +378,7 @@ export function buildInterestTwoTimes(p: InterestTwoTimesParams): BarScene | nul
       ledger: `${A1} − ${I1s} = ${s.P}`,
       ...(rate ? {} : { ring: 'ep' }),
       ask: turn(p.id, 'How do we get back to the deposit?', [`${A1} − ${I1s}`, `${A1} + ${I1s}`],
-        `The amount after ${yearsWord(early.years)} already has ${yearsWord(early.years)} of interest inside it, so we take the interest away: ${A1} − ${I1s}.`),
+        `The amount after ${yearsWord(early.years)} already has ${yearsWord(early.years)} of interest inside it, so we take the interest away: ${A1} take away ${I1s}.`),
     },
   );
   if (rate) {

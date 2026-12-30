@@ -28,7 +28,8 @@ const MIXED_SAMPLES = ['EXT_G5_WS_01_018', 'EXT_G5_WS_B2_014', 'EXT_G5_WS_B2_028
 let BANK: Array<BankRow & { node: string }> | null = null;
 function bankRow(id: string): (BankRow & { node: string }) | undefined {
   if (!BANK) {
-    BANK = ['gr5_sequences', 'gr5_mixed'].flatMap((node) =>
+    // gr5_placevalue: the steps-from-a-start reader (number round three).
+    BANK = ['gr5_sequences', 'gr5_mixed', 'gr5_placevalue'].flatMap((node) =>
       (JSON.parse(readFileSync(path.join(process.cwd(), 'data', 'bank', 'grade5', `${node}.json`), 'utf8')) as BankRow[]).map((r) => ({ ...r, node })),
     );
   }
