@@ -3,42 +3,46 @@ import tokens from './design/tokens.json';
 
 // Socratic design system — see design/DESIGN.md.
 //
-// design/tokens.json is the single source of truth. This file maps it onto
-// Tailwind; scripts/build_tokens.py emits the same values as CSS variables
-// (src/app/tokens.css) for the hand-written classes in globals.css.
+// design/tokens.json is the single source of truth. It holds two looks,
+// Notebook (`notebook`, the default) and Adventure (`world`).
+// scripts/build_tokens.py writes every value as a CSS variable in
+// src/app/tokens.css: Notebook on :root, and each look again under
+// [data-look="<look>"]. This file maps the token NAMES onto Tailwind; every
+// colour, radius and shadow class resolves through those variables, so the
+// same class (`bg-canvas`, `border-line-strong`, `rounded-card`,
+// `shadow-hard-lg`) follows the look and no screen needs to know which look
+// is on.
 //
 // Use the role names: ink, canvas, card, soft, line, action, success, retry,
 // hint, star. The `duo-*` names and the re-tinted `gray` scale exist only so
 // the hundreds of older call sites pick up the palette; do not use `duo-*` in
 // new code.
 //
-// There is no separate dark theme: flashcards use this system too.
-//
-// Notebook look (design/NOTEBOOK-BUILD-PLAN.md section 5): the topic families
-// (`topic-<family>`, `-deep`, `-wash`) and the accents (`hl`, `hl-mint`,
-// `sparky`, `margin`, `action-soft`) read CSS variables from tokens.css, which
-// sets them on :root and again under [data-look="notebook"], so a later look
-// can swap them without touching pages. Topic mid is a fill only; text in a
-// topic colour uses `-deep`. Build class names with the helpers in
-// src/data/topicColors.ts, never by string concatenation.
+// Topic families (`topic-<family>`, `-deep`, `-wash`, `-tint`): mid is a fill
+// only; text in a topic colour uses `-deep`. Build class names with the
+// helpers in src/data/topicColors.ts, never by string concatenation.
 
-const color = (name: keyof typeof tokens.color): string => tokens.color[name].$value;
-const radius = (name: keyof typeof tokens.radius): string => tokens.radius[name].$value;
-const shadow = (name: keyof typeof tokens.shadow): string => tokens.shadow[name].$value;
+type ColorName = keyof typeof tokens.color;
+type AccentName = Exclude<keyof typeof tokens.accent, '$description'>;
 
-// A look-scoped colour: the CSS variable from tokens.css, with Tailwind's
-// opacity modifier (`bg-hl/60`) working through the `-rgb` channel twin.
-const lookColor = (name: string): string => `rgb(var(--color-${name}-rgb) / <alpha-value>)`;
-const topicFamily = (family: keyof typeof tokens.topic) => ({
-  DEFAULT: lookColor(`topic-${family}`),
-  deep: lookColor(`topic-${family}-deep`),
-  wash: lookColor(`topic-${family}-wash`),
+// A colour token as a CSS variable, with Tailwind's opacity modifier
+// (`bg-ink/60`) working through the `-rgb` channel twin.
+const v = (name: string): string => `rgb(var(--color-${name}-rgb) / <alpha-value>)`;
+const color = (name: ColorName): string => v(name);
+const accent = (name: AccentName): string => v(name);
+const radius = (name: Exclude<keyof typeof tokens.radius, '$description'>): string => `var(--radius-${name})`;
+const shadow = (name: Exclude<keyof typeof tokens.shadow, '$description'>): string => `var(--shadow-${name})`;
+const topicFamily = (family: Exclude<keyof typeof tokens.topic, '$description'>) => ({
+  DEFAULT: v(`topic-${family}`),
+  deep: v(`topic-${family}-deep`),
+  wash: v(`topic-${family}-wash`),
+  tint: v(`topic-${family}-tint`),
 });
 
 type TypeStep = keyof typeof tokens.typography;
 const type = (name: TypeStep): [string, { lineHeight: string; fontWeight: string }] => {
-  const v = tokens.typography[name].$value;
-  return [v.fontSize, { lineHeight: String(v.lineHeight), fontWeight: String(v.fontWeight) }];
+  const t = tokens.typography[name].$value;
+  return [t.fontSize, { lineHeight: String(t.lineHeight), fontWeight: String(t.fontWeight) }];
 };
 
 const config: Config = {
@@ -63,9 +67,11 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-nunito)', 'Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['var(--font-fredoka)', 'var(--font-nunito)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // Handwriting (Patrick Hand): margin notes and pad scribbles only,
-        // never anything a child must read to answer.
-        hand: ['var(--font-hand)', 'var(--font-nunito)', 'Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Handwriting: margin notes and pad scribbles only, never anything a
+        // child must read to answer. Notebook: Patrick Hand (--font-note is
+        // `initial` there, so the fallback --font-hand is used). Adventure has
+        // no handwriting face: --font-note is Nunito.
+        hand: ['var(--font-note, var(--font-hand))', 'var(--font-nunito)', 'Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         caption:  type('caption'),
@@ -85,6 +91,7 @@ const config: Config = {
         tile:    radius('tile'),
         control: radius('control'),
         card:    radius('card'),
+        stage:   radius('stage'),
       },
       // PencilPath (src/components/ui/PencilPath.tsx): the pencil line draws on
       // once. The start offset is the element's --pp-from (the share drawn).
@@ -98,11 +105,17 @@ const config: Config = {
       animation: {
         'pencil-draw': 'pencil-draw 600ms ease-out both',
       },
+      // Notebook: hard ink offsets. Adventure: soft two-layer shadows. The
+      // values are CSS variables, so a shadow-colour utility (`shadow-ink`)
+      // does not recolour these; none is used with them.
       boxShadow: {
         'hard-xs': shadow('hard-xs'),
         'hard-sm': shadow('hard-sm'),
         hard:      shadow('hard'),
         'hard-lg': shadow('hard-lg'),
+        // Every card at rest, and the one emphasised card per screen.
+        card:      shadow('card'),
+        pop:       shadow('pop'),
       },
       colors: {
         // ── Role tokens (use these) ────────────────────────────────────────
@@ -110,25 +123,32 @@ const config: Config = {
         canvas:  { DEFAULT: color('canvas'), grid: color('canvas-grid') },
         card:    color('card'),
         soft:    color('soft'),
-        line:    color('line'),
-        action:  { DEFAULT: color('action'), dark: color('action-dark'), soft: lookColor('action-soft') },
-        success: { DEFAULT: color('success'), soft: color('success-soft') },
+        // line: dividers and quiet borders. line-strong: outlines that must
+        // be seen (ink in Notebook). edge: the edge under a plain button.
+        line:    { DEFAULT: color('line'), strong: color('line-strong') },
+        edge:    color('edge'),
+        action:  { DEFAULT: color('action'), dark: color('action-dark'), edge: color('action-edge'), soft: accent('action-soft') },
+        success: { DEFAULT: color('success'), soft: color('success-soft'), edge: color('success-edge') },
         retry:   { DEFAULT: color('retry'), soft: color('retry-soft') },
-        hint:    { DEFAULT: color('hint'), ink: color('hint-ink') },
-        star:    color('star'),
+        hint:    { DEFAULT: color('hint'), ink: color('hint-ink'), edge: color('hint-edge') },
+        star:    { DEFAULT: color('star'), soft: color('star-soft'), ink: color('star-ink') },
         strong:  { DEFAULT: color('strong'), soft: color('strong-soft') },
+        focus:   { DEFAULT: color('focus-ring'), dark: color('focus-ring-dark') },
+        // The navigation surface: ink in Notebook, night blue in Adventure.
+        night:   { DEFAULT: accent('night'), 2: accent('night-2'), muted: accent('night-muted') },
 
-        // ── Notebook look (CSS variables; see the note at the top) ─────────
+        // ── Topic families and accents ─────────────────────────────────────
         'topic-parts':     topicFamily('parts'),
         'topic-algebra':   topicFamily('algebra'),
         'topic-number':    topicFamily('number'),
         'topic-comparing': topicFamily('comparing'),
         'topic-shape':     topicFamily('shape'),
-        hl:      { DEFAULT: lookColor('hl'), mint: lookColor('hl-mint') },
-        sparky:  lookColor('sparky'),
-        margin:  lookColor('margin'),
+        hl:      { DEFAULT: accent('hl'), mint: accent('hl-mint') },
+        sparky:  { DEFAULT: accent('sparky'), edge: accent('sparky-edge') },
+        margin:  accent('margin'),
 
         // ── Neutral ramp: Tailwind `gray` re-tinted to the ink/line family ──
+        // The four role steps follow the look; the steps between are fixed.
         gray: {
           50:  color('canvas'),
           100: '#e6eef8',
