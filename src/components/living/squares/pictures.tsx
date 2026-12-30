@@ -3,7 +3,7 @@
 /**
  * The square and root board's pictures (design/living-maths/boards/square-root.md 1.1),
  * drawn as SVG in real pixels for the box they are given, so every size is a true size:
- * tiles, the strip square (and its round-up form), the fence line with its pin and hop,
+ * tiles, the strip square (and its round-up form), blocks of 100, the fence line with its pin and hop,
  * the last-digit card, the growing square, the odd-number layers and the options row.
  *
  * Every label a number can be copied from carries `data-src` (the scene's source name,
@@ -75,10 +75,14 @@ function Label({ x, y, text, px, src, k, lit, color = C.ink, anchor = 'middle', 
   );
 }
 
-/** The count card over the middle of a square. */
-function CountCard({ cx, cy, text, px, src, k, lit, measure }: { cx: number; cy: number; text: string; px: number; src: string; k: string; lit: boolean; measure: Measure }) {
+/**
+ * The count card over the middle of a square. On a square narrower than the card, `left`
+ * keeps it clear of the side label down the left (it then reaches out to the right).
+ */
+function CountCard({ cx: mid, cy, text, px, src, k, lit, measure, left = -Infinity }: { cx: number; cy: number; text: string; px: number; src: string; k: string; lit: boolean; measure: Measure; left?: number }) {
   const w = measure(text, px) + px * 0.9;
   const h = px * 1.55;
+  const cx = Math.max(mid, left + w / 2);
   return (
     <g data-k={k} data-src={src}>
       <rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={h * 0.3} style={{ fill: lit ? C.hl : C.card, stroke: C.ink, strokeWidth: 2 }} />
@@ -111,13 +115,19 @@ export function spread(items: Array<{ x: number; w: number }>, lo: number, hi: n
 
 function Tiles({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Picture, { kind: 'tiles' }> }) {
   const n = pic.side;
+  // Room for the side down the left, for the label along the top, and under the square only
+  // for what a strip holds when it cannot sit inside (so the square gets the rest).
   const room = Math.max(sz.num * 1.5, Math.max(measure(String(pic.side), sz.num), measure('√x', sz.num)) + sz.num * 0.35 + 6);
-  const below = sz.num * 1.65;
-  const avail = Math.min(box.w - room - 8, box.h - room - below - 4);
-  const t = Math.max(4, Math.floor(avail / n));
+  const top = sz.num * 1.4;
+  const tileSide = (below: number) => Math.max(4, Math.floor(Math.min(box.w - room - 8, box.h - top - below) / n));
+  const cutParts = pic.cutAfter ? [pic.cutAfter, n - pic.cutAfter] : [];
+  const fitsInside = cutParts.every((p) => measure(String(n * p), sz.num) + 8 <= p * tileSide(8));
+  // Digits have no tails: a label under the square needs about 1.1 lines below it.
+  const below = fitsInside ? 8 : sz.num * 1.4 + 2;
+  const t = tileSide(below);
   const S = t * n;
   const x0 = room + Math.max(0, (box.w - room - S) / 2 - room / 3);
-  const y0 = room + Math.max(0, (box.h - room - below - S) / 2);
+  const y0 = top + Math.max(0, (box.h - top - below - S) / 2);
   const id = pic.id;
   const known = !pic.unknown || ps.side !== undefined;
   const sideText = known ? String(pic.side) : '√x';
@@ -168,7 +178,7 @@ function Tiles({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pictu
   }
   if (pic.unknown && !ps.count && !ps.total && Object.keys(ps.labels).length === 0) out.push(<Label key="x" k={`x:${id}`} x={x0 + S / 2} y={y0 + S / 2 + sz.num * 0.4} text="x" px={sz.num * 1.2} color={C.tDeep} measure={measure} />);
   const total = ps.total ?? ps.count;
-  if (total !== undefined) out.push(<CountCard key="count" k={`count:${id}:${total}`} cx={x0 + S / 2} cy={y0 + S / 2} text={total} px={sz.num} src={ps.total ? `p:${id}.total` : `p:${id}.count`} lit={lit(lifts, `p:${id}.total`) || lit(lifts, `p:${id}.count`)} measure={measure} />);
+  if (total !== undefined) out.push(<CountCard key="count" k={`count:${id}:${total}`} cx={x0 + S / 2} cy={y0 + S / 2} text={total} px={sz.num} src={ps.total ? `p:${id}.total` : `p:${id}.count`} lit={lit(lifts, `p:${id}.total`) || lit(lifts, `p:${id}.count`)} measure={measure} left={x0 - 2} />);
   return <>{out}</>;
 }
 
@@ -177,24 +187,25 @@ function Tiles({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pictu
 function Strips({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Picture, { kind: 'strips' }> }) {
   const id = pic.id;
   const room = Math.max(sz.num * 1.5, Math.max(measure(String(pic.side), sz.num), measure('√x', sz.num)) + sz.num * 0.35 + 6);
-  const below = sz.num * 1.65;
+  const top = sz.num * 1.4;
   const known = !pic.unknown || ps.side !== undefined;
   const sideText = known ? String(pic.side) : '√x';
   const out: ReactNode[] = [];
   if (pic.roundUp) {
     // n × (n + m): the square and the extra columns, which are taken away again.
     const m = pic.roundUp;
+    const below = sz.num * 1.65;
     const availW = box.w - room - 12;
     let W = availW;
     let ws = stripWidths([pic.side, m], W);
-    const maxH = box.h - room - below;
+    const maxH = box.h - top - below;
     if (ws[0] > maxH) {
       W = Math.max(2 * STRIP_MIN + 1, availW * (maxH / ws[0]));
       ws = stripWidths([pic.side, m], W);
     }
     const H = ws[0];
     const x0 = room + Math.max(0, (box.w - room - W) / 2);
-    const y0 = room + Math.max(0, (box.h - room - below - H) / 2);
+    const y0 = top + Math.max(0, (box.h - top - below - H) / 2);
     const trimmed = ps.trimmed;
     out.push(<rect key="sq" x={x0} y={y0} width={ws[0]} height={H} style={{ fill: C.tWash, stroke: C.ink, strokeWidth: 2 }} />);
     out.push(
@@ -207,13 +218,20 @@ function Strips({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pict
     out.push(<Label key="left" k={`left:${id}:${sideText}`} x={x0 - sz.num * 0.35} y={y0 + H / 2 + sz.num * 0.35} text={sideText} px={sz.num} anchor="end" lit={lit(lifts, `p:${id}.side`)} measure={measure} />);
     out.push(<g key="wide" data-src={`p:${id}.wide`}><title>{String(pic.side + m)}</title><line x1={x0} y1={y0 + H + 8} x2={x0 + W} y2={y0 + H + 8} style={{ stroke: C.muted, strokeWidth: 1.5 }} /></g>);
     out.push(<Label key="widel" k={`wide:${id}`} x={x0 + W / 2} y={y0 + H + 8 + sz.num * 1.05} text={String(pic.side + m)} px={sz.num} color={C.muted} src={`p:${id}.wide`} lit={lit(lifts, `p:${id}.wide`)} measure={measure} />);
-    if (ps.whole && !ps.total) out.push(<CountCard key="whole" k={`whole:${id}`} cx={x0 + W / 2} cy={y0 + H / 2} text={ps.whole} px={sz.num} src={`p:${id}.whole`} lit={lit(lifts, `p:${id}.whole`)} measure={measure} />);
-    if (ps.total) out.push(<CountCard key="total" k={`total:${id}`} cx={x0 + ws[0] / 2} cy={y0 + H / 2} text={ps.total} px={sz.num} src={`p:${id}.total`} lit={lit(lifts, `p:${id}.total`)} measure={measure} />);
+    if (ps.whole && !ps.total) out.push(<CountCard key="whole" k={`whole:${id}`} cx={x0 + W / 2} cy={y0 + H / 2} text={ps.whole} px={sz.num} src={`p:${id}.whole`} lit={lit(lifts, `p:${id}.whole`)} measure={measure} left={x0 - 2} />);
+    if (ps.total) out.push(<CountCard key="total" k={`total:${id}`} cx={x0 + ws[0] / 2} cy={y0 + H / 2} text={ps.total} px={sz.num} src={`p:${id}.total`} lit={lit(lifts, `p:${id}.total`)} measure={measure} left={x0 - 2} />);
     return <>{out}</>;
   }
-  const S = Math.max(3 * STRIP_MIN, Math.min(box.w - room - 12, box.h - room - below));
+  // Room under the square only when what a strip holds cannot sit inside it.
+  const sideFor = (below: number) => Math.max(3 * STRIP_MIN, Math.min(box.w - room - 12, box.h - top - below));
+  const inside = (S: number) => {
+    const w = stripWidths(pic.parts, S);
+    return pic.parts.every((p, i) => measure(String(pic.side * p), sz.num) + 8 <= w[i]);
+  };
+  const below = inside(sideFor(10)) ? 10 : sz.num * 1.4 + 2;
+  const S = sideFor(below);
   const x0 = room + Math.max(0, (box.w - room - S) / 2);
-  const y0 = room + Math.max(0, (box.h - room - below - S) / 2);
+  const y0 = top + Math.max(0, (box.h - top - below - S) / 2);
   const ws = stripWidths(pic.parts, S);
   const xs: number[] = [];
   ws.reduce((acc, w) => { xs.push(acc); return acc + w; }, x0);
@@ -242,7 +260,89 @@ function Strips({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Pict
     under.forEach((u, j) => out.push(<Label key={'lab' + u.i} k={`label:${id}:${u.i}`} x={at[j]} y={y0 + S + sz.num * 1.1} text={u.text} px={sz.num} color={C.tDeep} src={`p:${id}.label${u.i}`} lit={lit(lifts, `p:${id}.label${u.i}`)} measure={measure} />));
   }
   if (pic.unknown && !ps.total && Object.keys(ps.labels).length === 0) out.push(<Label key="x" k={`x:${id}`} x={x0 + S / 2} y={y0 + S / 2 + sz.num * 0.4} text="x" px={sz.num * 1.2} color={C.tDeep} measure={measure} />);
-  if (ps.total) out.push(<CountCard key="total" k={`total:${id}`} cx={x0 + S / 2} cy={y0 + S / 2} text={ps.total} px={sz.num} src={`p:${id}.total`} lit={lit(lifts, `p:${id}.total`)} measure={measure} />);
+  if (ps.total) out.push(<CountCard key="total" k={`total:${id}`} cx={x0 + S / 2} cy={y0 + S / 2} text={ps.total} px={sz.num} src={`p:${id}.total`} lit={lit(lifts, `p:${id}.total`)} measure={measure} left={x0 - 2} />);
+  return <>{out}</>;
+}
+
+// ── Blocks of 100 ───────────────────────────────────────────────────────────
+
+/**
+ * A tens square (20 to 90 on a side) as (side ÷ 10) rows of (side ÷ 10) blocks, each 10
+ * by 10 and worth 100. The side along the top ("?" until a tens root is found); once the
+ * blocks are all there, how many along a side down the left, "10" under the first block
+ * (a block's side) and "100" in it (or under the square when it is too small to hold it).
+ */
+function Blocks({ pic, ps, box, sz, lifts, measure }: Draw & { pic: Extract<Picture, { kind: 'blocks' }> }) {
+  const id = pic.id;
+  const d = Math.max(1, Math.round(pic.side / 10));
+  const roomTop = sz.num * 1.4;
+  const roomLeft = Math.max(sz.num * 1.5, measure(String(d), sz.num) + sz.num * 0.35 + 6);
+  // "10" and "100" go under the square, or beside it on the right when that leaves the
+  // square bigger (a phone, where height is short).
+  const w100 = measure('100', sz.num);
+  const rightW = sz.num * 0.6 + Math.max(measure('10', sz.num) + 8, sz.num * 0.8 + w100) + 4;
+  const sUnder = Math.min(box.w - roomLeft - 12, box.h - roomTop - sz.num * 1.5 - 4);
+  const sRight = Math.min(box.w - roomLeft - 12 - rightW, box.h - roomTop - 8);
+  const right = sRight > sUnder;
+  const below = right ? 8 : sz.num * 1.5;
+  const S = Math.max(4 * d, right ? sRight : sUnder);
+  const x0 = roomLeft + Math.max(0, (box.w - roomLeft - (right ? rightW : 0) - S) / 2 - roomLeft / 3);
+  const y0 = roomTop + Math.max(0, (box.h - roomTop - below - S) / 2);
+  const cell = S / d;
+  const known = !pic.unknown || ps.side !== undefined;
+  const sideText = known ? String(pic.side) : '?';
+  const filled = ps.fill >= d;
+  const hundredInside = measure('100', sz.num) + 10 <= cell && sz.num * 1.4 <= cell;
+  const out: ReactNode[] = [];
+  out.push(<rect key="frame" x={x0} y={y0} width={S} height={S} style={{ fill: 'none', stroke: C.line, strokeWidth: 1.5 }} />);
+  for (let r = 0; r < d; r++) {
+    const on = r < ps.fill;
+    out.push(
+      <g key={'r' + r} data-k={on ? `fill:${id}:${r}` : undefined} data-row={on ? r : undefined}>
+        {Array.from({ length: d }, (_, c) => (
+          <rect
+            key={c}
+            x={x0 + c * cell + 1.5}
+            y={y0 + r * cell + 1.5}
+            width={cell - 3}
+            height={cell - 3}
+            rx={Math.min(6, cell / 8)}
+            style={{ fill: on ? C.tWash : 'none', stroke: on ? C.t : C.line, strokeWidth: on ? 1.5 : 1, opacity: on ? 1 : 0.45 }}
+          />
+        ))}
+      </g>,
+    );
+  }
+  out.push(<Label key="top" k={`top:${id}:${sideText}`} x={x0 + S / 2} y={y0 - sz.num * 0.45} text={sideText} px={sz.num} src={known ? `p:${id}.side` : undefined} lit={lit(lifts, `p:${id}.side`)} measure={measure} />);
+  if (filled) {
+    out.push(<Label key="left" k={`blocks:${id}`} x={x0 - sz.num * 0.35} y={y0 + S / 2 + sz.num * 0.35} text={String(d)} px={sz.num} anchor="end" color={C.tDeep} src={`p:${id}.blocks`} lit={lit(lifts, `p:${id}.blocks`)} measure={measure} />);
+    // A block's side: under the first block, or beside the top-right block.
+    const ux = x0 + S + 5;
+    if (right) {
+      out.push(<line key="unitbar" x1={ux} y1={y0 + 3} x2={ux} y2={y0 + cell - 3} style={{ stroke: C.muted, strokeWidth: 1.5 }} />);
+      out.push(<Label key="unit" k={`unit:${id}`} x={ux + sz.num * 0.3} y={y0 + cell / 2 + sz.num * 0.35} text="10" px={sz.num} anchor="start" color={C.muted} src={`p:${id}.unit`} lit={lit(lifts, `p:${id}.unit`)} measure={measure} />);
+    } else {
+      out.push(<line key="unitbar" x1={x0 + 3} y1={y0 + S + 5} x2={x0 + cell - 3} y2={y0 + S + 5} style={{ stroke: C.muted, strokeWidth: 1.5 }} />);
+      out.push(<Label key="unit" k={`unit:${id}`} x={x0 + cell / 2} y={y0 + S + 5 + sz.num * 0.95} text="10" px={sz.num} color={C.muted} src={`p:${id}.unit`} lit={lit(lifts, `p:${id}.unit`)} measure={measure} />);
+    }
+    // Too small to hold "100": a little block and "100" beside or under the square, clear of the "10".
+    const unitRight = x0 + cell / 2 + measure('10', sz.num) / 2;
+    const unitY = y0 + cell / 2 + sz.num * 0.35;
+    const hx = hundredInside ? x0 + cell / 2
+      : right ? ux + sz.num * 1.1 + w100 / 2
+      : Math.min(box.w - 4 - w100 / 2, Math.max(x0 + S - w100 / 2, unitRight + sz.num * 0.6 + sz.num * 0.9 + w100 / 2));
+    const hy = hundredInside ? y0 + Math.min(cell / 2, sz.num * 1.05) + sz.num * 0.35
+      : right ? Math.max(unitY + sz.num * 1.45, y0 + S / 2 + sz.num * 0.35)
+      : y0 + S + 5 + sz.num * 0.95;
+    if (!hundredInside) out.push(<rect key="hkey" x={hx - w100 / 2 - sz.num * 0.8} y={hy - sz.num * 0.62} width={sz.num * 0.6} height={sz.num * 0.6} rx={2} style={{ fill: C.tWash, stroke: C.t, strokeWidth: 1.5 }} />);
+    out.push(<Label key="hundred" k={`block:${id}`} x={hx} y={hy} text="100" px={sz.num} color={C.tDeep} src={`p:${id}.block`} lit={lit(lifts, `p:${id}.block`)} measure={measure} />);
+  }
+  const total = ps.total ?? ps.count;
+  if (total !== undefined) {
+    // The count of blocks, then the whole square, on a card over the middle (clear of "100").
+    const cy = hundredInside && d === 2 ? y0 + S * 0.62 : y0 + S / 2;
+    out.push(<CountCard key="count" k={`count:${id}:${total}`} cx={x0 + S / 2} cy={cy} text={total} px={sz.num} src={ps.total ? `p:${id}.total` : `p:${id}.count`} lit={lit(lifts, `p:${id}.total`) || lit(lifts, `p:${id}.count`)} measure={measure} left={x0 - 2} />);
+  }
   return <>{out}</>;
 }
 
@@ -508,6 +608,7 @@ export function PictureView(props: Draw) {
   switch (pic.kind) {
     case 'tiles': return <Tiles {...props} pic={pic} />;
     case 'strips': return <Strips {...props} pic={pic} />;
+    case 'blocks': return <Blocks {...props} pic={pic} />;
     case 'fence': return <Fence {...props} pic={pic} />;
     case 'digits': return <Digits {...props} pic={pic} />;
     case 'grow': return <Grow {...props} pic={pic} />;
@@ -529,7 +630,7 @@ export function OptionsRow({ pic, ps, box, sz, lifts, measure, answer }: Draw & 
       {pic.values.map((o, i) => {
         const v = ps.verdicts[i];
         const x = gap + i * (cw + gap);
-        const knocked = v === 'gap' || v === 'lastDigit';
+        const knocked = v === 'gap' || v === 'lastDigit' || v === 'lastTwo';
         const fit = (sz.num * (cw - 12)) / Math.max(1, measure(String(o), sz.num));
         const px = Math.max(Math.min(sz.num, 20), Math.min(sz.num, fit));
         return (
@@ -539,13 +640,14 @@ export function OptionsRow({ pic, ps, box, sz, lifts, measure, answer }: Draw & 
             {v && (() => {
               const fit = verdictFit(words[v](o), cw, sz, measure);
               return (
-                <text x={x + cw / 2} y={4 + chipH + fit.px * 1.05} textAnchor="middle" style={{ fontSize: fit.px, fontWeight: 700, fill: C.muted }}>
+                <text data-src={v === 'lastDigit' ? `p:${pic.id}.last${i}` : v === 'lastTwo' ? `p:${pic.id}.two${i}` : undefined} x={x + cw / 2} y={4 + chipH + fit.px * 1.05} textAnchor="middle" style={{ fontSize: fit.px, fontWeight: 700, fill: C.muted }}>
                   {fit.lines.map((ln, j) => <tspan key={j} x={x + cw / 2} dy={j === 0 ? 0 : fit.px * 1.1}>{ln}</tspan>)}
                 </text>
               );
             })()}
             {v === 'lands' && answer && <rect x={x - 3} y={1} width={cw + 6} height={chipH + 6} rx={(chipH + 6) / 2} style={{ fill: 'none', stroke: 'var(--color-success)', strokeWidth: 2.5 }} />}
-            <g data-src={`p:${pic.id}.last${i}`} />
+            {v !== 'lastDigit' && <g data-src={`p:${pic.id}.last${i}`} />}
+            {v !== 'lastTwo' && <g data-src={`p:${pic.id}.two${i}`} />}
           </g>
         );
       })}
@@ -557,6 +659,7 @@ const VERDICT_WORDS: Record<string, (o: number) => string> = {
   lands: () => 'a square',
   gap: () => 'in a gap',
   lastDigit: (o) => (o % 10 === 0 ? 'one zero' : `ends in ${o % 10}`),
+  lastTwo: (o) => `ends in ${o % 100}`,
 };
 
 /** The width of one option chip. */
@@ -603,6 +706,8 @@ export function describePicture(pic: Picture, ps: PictureState): string {
     }
     case 'digits':
       return `Squares ending in ${pic.lastDigit}: ${pic.rows.filter((_, i) => ps.digits.includes(i)).map((r) => `${r.digit} times ${r.digit} is ${r.square}`).join(', ')}.`;
+    case 'blocks':
+      return `A square of blocks of 100, ${pic.unknown && ps.side === undefined ? 'side unknown' : `${pic.side} on each side`}${ps.total || ps.count ? `, ${ps.total ?? `${ps.count} blocks`}` : ''}.`;
     case 'grow':
       return `A square of ${pic.from} on each side${ps.pieces.length ? `, growing to ${pic.to}` : ''}.`;
     case 'layers':
