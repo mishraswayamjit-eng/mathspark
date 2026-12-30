@@ -341,7 +341,8 @@ function work(text: string, letters: Record<string, Frac> = {}): Frac {
 
 /** The one number in a keyed answer ("₹63", "39 years", "10,000"), or null. */
 function oneNumber(text: string): Frac | null {
-  const nums = text.replace(/,/g, '').match(/-?\d+(\.\d+)?/g);
+  // The keyed answer may write minus as "−" (a negative integer).
+  const nums = text.replace(/,/g, '').replace(/−/g, '-').match(/-?\d+(\.\d+)?/g);
   return nums && nums.length === 1 ? decimal(nums[0]) : null;
 }
 
@@ -362,6 +363,8 @@ function newlyServed(): Array<{ id: string; node: string; keyed: string; beats: 
     if (!lesson) return;
     const living = livingLessonFor(node, id, lesson.beats, keyedText(row));
     if (!living || living.scene.board !== 'expr') return;
+    // Comparing numbers on a line is not a sum this check can work out: livingExprIntegers2.test.ts checks those on its own.
+    if ((living.scene as ExprScene).compare) return;
     out.push({ id, node, keyed: keyedText(row), beats: lesson.beats, living: living as LivingLesson<ExprScene> });
   });
   return out;
