@@ -273,7 +273,10 @@ function servedNow(): Served[] {
 
 const SERVED = servedNow();
 // The multiples strip and the sieve came later, with their own tests (livingFactorsDiv.test.ts).
-const NEW = SERVED.filter((s) => !(s.id in FIXTURE) && !['strip', 'sieve'].includes((s.living.scene as unknown as { goal: string }).goal));
+// Mixed round three adds one digits scene (the most friends, from factor pairs), checked on its
+// own in livingMixed3.test.ts; it is not a tree or prime-rows lesson, so it is left out here.
+const MIXED3_DIGITS = new Set(['AIGEN_grade5_c2bc13fb-2c18-4a24-8b13-564560d9871e']);
+const NEW = SERVED.filter((s) => !(s.id in FIXTURE) && !MIXED3_DIGITS.has(s.id) && !['strip', 'sieve'].includes((s.living.scene as unknown as { goal: string }).goal));
 const ROWS = SERVED.filter((s) => (s.living.scene as unknown as { goal: string }).goal === 'rows');
 
 /** Served after the extension (rows, plus two lessons the tree adapter now reads). */
