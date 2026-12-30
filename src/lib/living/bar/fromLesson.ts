@@ -32,6 +32,7 @@ import {
 import { barProblems } from './checks';
 import { MORE_RECIPES } from './fromLessonMore';
 import { MIXED_RECIPES } from './fromLessonMixed';
+import { MIXED3_RECIPES } from './fromLessonMixed3';
 import { buildBags, buildInterest, buildPercent, buildProportion, buildRatio, buildUnitCost, COUNT, RUPEES } from './recipes';
 import type { BarScene, BarUnit } from './types';
 
@@ -260,7 +261,8 @@ const RECIPES: Recipe[] = [interest, bags, proportion, unitCost, percent, ratio]
  */
 function recipesFor(node: string | undefined): Recipe[] {
   // The second round of mixed stories (fromLessonMixed.ts) is tried in gr5_mixed only, after the rest.
-  if (node === 'gr5_mixed') return [...MORE_RECIPES, ...MIXED_RECIPES];
+  // The third round (fromLessonMixed3.ts) comes after the second, so nothing served before changes.
+  if (node === 'gr5_mixed') return [...MORE_RECIPES, ...MIXED_RECIPES, ...MIXED3_RECIPES];
   return node !== undefined && !FIRST_NODES.has(node) ? MORE_RECIPES : [...RECIPES, ...MORE_RECIPES];
 }
 
@@ -292,7 +294,7 @@ function attempt(
     for (const m of recipe(beats, lines, questionId, correctOptionText)) {
       const name = `${recipe.name} at "${m.line.text}"`;
       if (!m.scene) { why(`${name}: the recipe refused (untidy value or no room)`); continue; }
-      const start = startFor(beats, lines, m.line);
+      const start = m.start ?? startFor(beats, lines, m.line);
       // A lesson that writes its answer before this working: the working is a side note.
       if (answered >= 0 && answered < m.line.beat) { why(`${name}: the lesson answers first`); continue; }
       let lesson: LivingLesson<BarScene>;
