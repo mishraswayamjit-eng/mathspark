@@ -27,7 +27,8 @@ import type { LadderInfo } from '@/lib/practice/ladderTypes';
  * panels and the full-screen moments. No database, no sign-in, nothing is
  * posted. Pick a state with ?state=… (open, hint, retry, right, shown, missed,
  * katex, long, ladder, review, parts, intro, reviewIntro, end,
- * endCapped: the end screen on a day the XP cap was reached). This page is
+ * endCapped: the end screen on a day the XP cap was reached, endChapterDone: a picked
+ * chapter whose questions have all been seen). This page is
  * not the session: the session's own handlers are not here, only its parts.
  */
 
@@ -109,11 +110,11 @@ const LADDER: LadderInfo = {
 
 type StoryState =
   | 'open' | 'hint' | 'retry' | 'right' | 'shown' | 'missed' | 'katex' | 'long' | 'ladder'
-  | 'review' | 'parts' | 'intro' | 'reviewIntro' | 'end' | 'endCapped';
+  | 'review' | 'parts' | 'intro' | 'reviewIntro' | 'end' | 'endCapped' | 'endChapterDone';
 
 const STATES: StoryState[] = [
   'open', 'hint', 'retry', 'right', 'shown', 'missed', 'katex', 'long', 'ladder',
-  'review', 'parts', 'intro', 'reviewIntro', 'end', 'endCapped',
+  'review', 'parts', 'intro', 'reviewIntro', 'end', 'endCapped', 'endChapterDone',
 ];
 
 export default function PracticeStoryPage() {
@@ -135,8 +136,9 @@ function Story() {
   if (state === 'reviewIntro') {
     return <ReviewIntroScreen count={3} onStart={() => {}} />;
   }
-  if (state === 'end' || state === 'endCapped') {
+  if (state === 'end' || state === 'endCapped' || state === 'endChapterDone') {
     const capped = state === 'endCapped';
+    const chapterDone = state === 'endChapterDone';
     return (
       <SessionEndScreen
         results={[
@@ -150,6 +152,9 @@ function Story() {
         topicName="Fractions"
         topicId="gr5_fractions"
         onPractiseAgain={() => {}}
+        chapterName={chapterDone ? 'Fraction word problems' : undefined}
+        chapterAllSeen={chapterDone}
+        anotherChapterHref={chapterDone ? '/topic/gr5_fractions#pick-a-chapter' : undefined}
         shareData={{ studentId: 'story', studentName: 'Aanya', topicName: 'Fractions', parentEmail: '' }}
       />
     );

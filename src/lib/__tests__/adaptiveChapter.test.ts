@@ -145,6 +145,8 @@ describe('practice kept to a chapter (topic ladder)', () => {
     for (let i = 0; i < 10; i++) {
       const picked = await getNextQuestionWithLadder('s1', 'grade5', [], 'fraction', undefined, OF_CHAPTER);
       expect(picked.question!.id).toBe(OF[2]);
+      // One unseen question is left: nothing is being served again.
+      expect(picked.servedAgain).toBe(false);
     }
   });
 
@@ -156,6 +158,8 @@ describe('practice kept to a chapter (topic ladder)', () => {
     // All seen in the window, one already in this lesson: one of the other two again.
     const again = await getNextQuestionWithLadder('s1', 'grade5', [OF[0]], 'fraction', undefined, OF_CHAPTER);
     expect([OF[1], OF[2]]).toContain(again.question!.id);
+    // ...and the picker says it is serving one again (the child is told once).
+    expect(again.servedAgain).toBe(true);
 
     // Every chapter question is in this lesson: nothing more, though other chapters have unseen questions.
     const none = await getNextQuestionWithLadder('s1', 'grade5', OF, 'fraction', undefined, OF_CHAPTER);
@@ -216,5 +220,20 @@ describe('practice kept to a chapter (TOPIC_LADDER=off, the scoped pick)', () =>
 
     const none = await getNextQuestionWithLadder('s1', 'grade5', OF, 'fraction', undefined, OF_CHAPTER);
     expect(none.question).toBeNull();
+    expect(none.servedAgain).toBe(false);
+  });
+
+  it('says when the scoped pick serves a chapter question again (all seen), and not before', async () => {
+    process.env.TOPIC_LADDER = 'off';
+    const rows = pool();
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    mockReads(rows, OF.map((id) => answer(byId.get(id)!, true)));
+    const again = await getNextQuestionWithLadder('s1', 'grade5', [OF[0]], 'fraction', undefined, OF_CHAPTER);
+    expect([OF[1], OF[2]]).toContain(again.question!.id);
+    expect(again.servedAgain).toBe(true);
+
+    mockReads(rows, [answer(byId.get(OF[0])!, true)]);
+    const fresh = await getNextQuestionWithLadder('s1', 'grade5', [], 'fraction', undefined, OF_CHAPTER);
+    expect(fresh.servedAgain).toBe(false);
   });
 });

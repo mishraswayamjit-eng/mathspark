@@ -79,7 +79,9 @@ function sameLadderPlace(a: LadderInfo, b: LadderInfo): boolean {
  * A question as `/api/questions/next` sends it: when the child is practising
  * one topic, it also carries where they are on that topic's ladder.
  */
-type PracticeQuestion = Question & { ladder?: LadderInfo };
+// `chapterAllSeen`: "Pick a chapter" only, set when every question in the chapter has
+// been seen lately and this one is served again (src/app/api/questions/next/route.ts).
+type PracticeQuestion = Question & { ladder?: LadderInfo; chapterAllSeen?: boolean };
 
 /** True when ladder `a` shows less progress than ladder `b`. */
 function ladderBehind(a: LadderInfo, b: LadderInfo): boolean {
@@ -170,6 +172,9 @@ export default function PracticePage() {
   // The day's XP cap held some of this lesson's XP back (the server says so with
   // each answer). Display only: the end screen says why instead of a bare "+0".
   const [xpCapped, setXpCapped] = useState(false);
+  // "Pick a chapter": the server served a question again because every question in
+  // the chapter has been seen. The end screen says so once, kindly.
+  const [chapterAllSeen, setChapterAllSeen] = useState(false);
   const [streak,   setStreak]   = useState(0);
   const [feedback, setFeedback] = useState('');
 
@@ -370,6 +375,7 @@ export default function PracticePage() {
     }
     if (!res.ok) throw questionFetchFailure(`status ${res.status}`);
     const q = (await res.json()) as PracticeQuestion;
+    if (q.chapterAllSeen === true) setChapterAllSeen(true);
     // Keep the newest ladder the server sent (display only).
     const nextLadder = ladderOf(q);
     if (nextLadder) {
@@ -895,6 +901,7 @@ export default function PracticePage() {
         } catch { /* ordinary practice below */ }
       }
       const q = await fetchFirst();
+      if (q.chapterAllSeen === true) setChapterAllSeen(true);
       const firstLadder = ladderOf(q);
       if (firstLadder) setLadder(firstLadder);
       return { q, linked: false };
@@ -1417,6 +1424,7 @@ export default function PracticePage() {
     setQIndex(0);
     setXp(0);
     setXpCapped(false);
+    setChapterAllSeen(false);
     setStreak(0);
     setSelected(null);
     setLastCorrect(false);
@@ -1565,6 +1573,7 @@ export default function PracticePage() {
         onPractiseAgain={resetLesson}
         topicId={focusNode ? focusNode.id : topicId}
         chapterName={chapter ? chapter.name : undefined}
+        chapterAllSeen={chapter !== null && chapterAllSeen}
         anotherChapterHref={chapter && focusNode ? `/topic/${encodeURIComponent(focusNode.id)}#pick-a-chapter` : undefined}
         shareData={studentId ? {
           studentId,

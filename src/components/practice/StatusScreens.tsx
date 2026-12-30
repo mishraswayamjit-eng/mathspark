@@ -8,6 +8,7 @@ import NextActionCard from '@/components/home/NextActionCard';
 import ShareSheet from '@/components/ShareSheet';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
+import Note from '@/components/ui/Note';
 import EmptyState from '@/components/ui/EmptyState';
 import Icon, { type IconName } from '@/components/ui/Icon';
 import TopicSticker from '@/components/ui/TopicSticker';
@@ -73,6 +74,7 @@ export function SessionEndScreen({
   shareData,
   topicId,
   chapterName,
+  chapterAllSeen = false,
   anotherChapterHref,
 }: {
   /** The lesson's answers, in order (first answers only: the graded ones). */
@@ -99,6 +101,11 @@ export function SessionEndScreen({
   topicId?: string;
   /** The chapter the lesson kept to, when the child picked one ("Pick a chapter"). */
   chapterName?: string;
+  /**
+   * Every question in the picked chapter has been seen, so some came round again: a kind
+   * note says so (once, here) and points at "Another chapter".
+   */
+  chapterAllSeen?: boolean;
   /** Back to the topic page's chapter list. Left out: no "Another chapter" button. */
   anotherChapterHref?: string;
 }) {
@@ -189,6 +196,15 @@ export function SessionEndScreen({
             <div className="w-full min-h-[190px] rounded-card border-2 border-line bg-soft animate-pulse" aria-hidden="true" />
           ) : hasNextCard ? (
             <NextActionCard actions={nextActions} surface="session_end" />
+          ) : null}
+
+          {chapterAllSeen && anotherChapterHref ? (
+            <Note sparky="kind" sparkySize={56} title="You've seen every question in this chapter!">
+              <span data-testid="session-end-chapter-done">
+                Brilliant work. If you practise it again, you&apos;ll meet ones you have tried before, which is
+                great for remembering. Or pick another chapter to try something new.
+              </span>
+            </Note>
           ) : null}
 
           <div className="w-full grid gap-3">
