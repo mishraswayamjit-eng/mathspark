@@ -18,10 +18,16 @@ import { useStudent } from '@/components/shell/StudentProvider';
 // Fixed positions read the shell's CSS variables (see AppShell): --shell-left
 // (rail or sidebar width) and --shell-bottom (height of the phone tabs, or 0).
 //
-// A bar fixed to the bottom of the screen (ActionBar on a phone, the leaderboard's
-// "my rank" bar) carries `data-sticky-bar`. While one is on the page the button
-// lifts above it (112px: the tallest, the install note with its 48px buttons, plus
-// a gap), so it never covers the bar's buttons or text.
+// The button never sits on page content or a bottom bar's buttons. The rules are
+// in src/app/globals.css ("The floating Ask Sparky button"), keyed on the
+// `data-sparky-fab` marker below:
+//   - no bar fixed to the bottom: the shell's <main> gets --shell-fab of bottom
+//     padding, so the page's last card or button can be scrolled clear of it;
+//   - a focus screen's ActionBar (`data-sticky-bar="dock"`): the bar keeps a lane
+//     free at its right end and the button docks there (--fab-lift 6px);
+//   - any other bar fixed to the bottom (the leaderboard's "my rank" bar, the
+//     install note: `data-sticky-bar`): the button lifts above it (--fab-lift
+//     112px: the tallest, the install note with its 48px buttons, plus a gap).
 
 /** What shows for the moment between the tap and the panel's code arriving. */
 function PanelLoading() {
@@ -117,6 +123,10 @@ export default function SparkyWidget() {
 
   return (
     <>
+      {/* Present whenever this screen has the floating button (open or not), so the
+          space kept for it does not jump when the panel opens. Phones only (CSS). */}
+      {!noFloatingButton && <span data-sparky-fab="" hidden />}
+
       {/* ── Floating action button ── */}
       {!open && !noFloatingButton && (
         <button
@@ -127,7 +137,7 @@ export default function SparkyWidget() {
           onTouchStart={preloadSparkyPanel}
           onFocus={preloadSparkyPanel}
           aria-label="Ask Sparky"
-          className="fixed right-4 z-[55] bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_12px)] [[data-look]:has([data-sticky-bar])_&]:bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_112px)] bg-card border-2 border-ink rounded-full p-1.5 shadow-hard-sm active:scale-95 transition-transform tab:hidden"
+          className="fixed right-4 z-[55] bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_var(--fab-lift,12px))] bg-card border-2 border-ink rounded-full p-1.5 shadow-hard-sm active:scale-95 transition-transform tab:hidden"
         >
           <Sparky mood="happy" size={44} />
           <span className="absolute -top-1 -right-1 w-5 h-5 bg-action rounded-full border-2 border-card flex items-center justify-center">

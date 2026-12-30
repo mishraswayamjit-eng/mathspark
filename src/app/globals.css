@@ -290,6 +290,37 @@ button {
   }
 }
 
+/* ── The floating "Ask Sparky" button (phones) ───────────────────────────────
+   SparkyWidget draws it on phone screens that show it (never in a practice
+   session), with a [data-sparky-fab] marker. The shell keeps page content and
+   bottom bars clear of it (design/DESIGN.md section 2, shell variables):
+   - a page with no bar fixed to the bottom gets --shell-fab of extra bottom
+     padding (AppShell's <main>), so its last card or button can always be
+     scrolled clear of the button;
+   - a focus screen's ActionBar (data-sticky-bar="dock") keeps a lane free at its
+     right end and the button docks in it, inside the bar, so it covers neither
+     the bar's buttons nor anything above the bar;
+   - any other bar fixed to the bottom (data-sticky-bar) lifts the button above
+     it, and the page reserves that height as well.
+   From `tab` the button is hidden (the rail has "Ask Sparky"): nothing applies. */
+@media (max-width: 699.98px) {
+  [data-look]:has([data-sparky-fab]) {
+    --shell-fab: 84px;   /* the 60px button, its 12px lift, a 12px gap */
+    --fab-lift: 12px;
+  }
+  [data-look]:has([data-sparky-fab]):has([data-sticky-bar="dock"]) {
+    --shell-fab: 0px;    /* the bar's own spacer already keeps the page clear */
+    --fab-lift: 6px;     /* centred on the bar's 48px buttons */
+  }
+  [data-look]:has([data-sparky-fab]) [data-sticky-bar="dock"] > div {
+    padding-right: 68px; /* the button's lane: 60px wide, 16px from the edge, an 8px gap, less the bar's own 16px */
+  }
+  [data-look]:has([data-sparky-fab]):has([data-sticky-bar]:not([data-sticky-bar="dock"])) {
+    --shell-fab: 184px;  /* lifted 112px, the 60px button, a 12px gap */
+    --fab-lift: 112px;
+  }
+}
+
 /* ── Motion (Notebook look) ──────────────────────────────────────────────────
    One quiet language. Transform and opacity only; nothing a child must read
    moves for longer than 600ms; the only endless loop is Sparky's idle wobble.
