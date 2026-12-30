@@ -1,4 +1,5 @@
 /* GENERATED from design/tokens.json by scripts/build_tokens.py — do not edit by hand. */
+/* Default (Notebook): :root holds every token, so nothing changes when no look is set. */
 :root {
   /* Colors */
   --color-ink: #1d2a4d;
@@ -15,14 +16,22 @@
   --color-soft-rgb: 238 243 251;
   --color-line: #d3deee;
   --color-line-rgb: 211 222 238;
+  --color-line-strong: #1d2a4d;
+  --color-line-strong-rgb: 29 42 77;
+  --color-edge: #1d2a4d;
+  --color-edge-rgb: 29 42 77;
   --color-action: #4f46e5;
   --color-action-rgb: 79 70 229;
   --color-action-dark: #3f37c9;
   --color-action-dark-rgb: 63 55 201;
+  --color-action-edge: #1d2a4d;
+  --color-action-edge-rgb: 29 42 77;
   --color-success: #0e7653;
   --color-success-rgb: 14 118 83;
   --color-success-soft: #dff6ea;
   --color-success-soft-rgb: 223 246 234;
+  --color-success-edge: #1d2a4d;
+  --color-success-edge-rgb: 29 42 77;
   --color-retry: #c62f3d;
   --color-retry-rgb: 198 47 61;
   --color-retry-soft: #fde8ea;
@@ -31,45 +40,64 @@
   --color-hint-rgb: 255 241 184;
   --color-hint-ink: #5a4300;
   --color-hint-ink-rgb: 90 67 0;
+  --color-hint-edge: #5a4300;
+  --color-hint-edge-rgb: 90 67 0;
   --color-star: #f5a400;
   --color-star-rgb: 245 164 0;
+  --color-star-soft: #fff3cf;
+  --color-star-soft-rgb: 255 243 207;
+  --color-star-ink: #6b4500;
+  --color-star-ink-rgb: 107 69 0;
   --color-strong: #0e7490;
   --color-strong-rgb: 14 116 144;
   --color-strong-soft: #dff3f8;
   --color-strong-soft-rgb: 223 243 248;
+  --color-focus-ring: #4f46e5;
+  --color-focus-ring-rgb: 79 70 229;
+  --color-focus-ring-dark: #ffc83d;
+  --color-focus-ring-dark-rgb: 255 200 61;
 
-  /* Notebook look: default values (also set under [data-look] below) */
-  /* Topic families: mid (fill only), deep (text), wash (background) */
+  /* Topic families: mid (fill only), deep (text), wash (background), tint (sticker face) */
   --color-topic-parts: #ff8a3d;
   --color-topic-parts-rgb: 255 138 61;
   --color-topic-parts-deep: #9a3f06;
   --color-topic-parts-deep-rgb: 154 63 6;
   --color-topic-parts-wash: #ffe9d8;
   --color-topic-parts-wash-rgb: 255 233 216;
+  --color-topic-parts-tint: #ff8a3d;
+  --color-topic-parts-tint-rgb: 255 138 61;
   --color-topic-algebra: #9b6bf2;
   --color-topic-algebra-rgb: 155 107 242;
   --color-topic-algebra-deep: #5b2bbf;
   --color-topic-algebra-deep-rgb: 91 43 191;
   --color-topic-algebra-wash: #eee6ff;
   --color-topic-algebra-wash-rgb: 238 230 255;
+  --color-topic-algebra-tint: #9b6bf2;
+  --color-topic-algebra-tint-rgb: 155 107 242;
   --color-topic-number: #19b3a6;
   --color-topic-number-rgb: 25 179 166;
   --color-topic-number-deep: #0a6b63;
   --color-topic-number-deep-rgb: 10 107 99;
   --color-topic-number-wash: #d8f5f1;
   --color-topic-number-wash-rgb: 216 245 241;
+  --color-topic-number-tint: #19b3a6;
+  --color-topic-number-tint-rgb: 25 179 166;
   --color-topic-comparing: #f0628f;
   --color-topic-comparing-rgb: 240 98 143;
   --color-topic-comparing-deep: #a3264f;
   --color-topic-comparing-deep-rgb: 163 38 79;
   --color-topic-comparing-wash: #fde4ec;
   --color-topic-comparing-wash-rgb: 253 228 236;
+  --color-topic-comparing-tint: #f0628f;
+  --color-topic-comparing-tint-rgb: 240 98 143;
   --color-topic-shape: #3d9be9;
   --color-topic-shape-rgb: 61 155 233;
   --color-topic-shape-deep: #1a5a9c;
   --color-topic-shape-deep-rgb: 26 90 156;
   --color-topic-shape-wash: #dcedfc;
   --color-topic-shape-wash-rgb: 220 237 252;
+  --color-topic-shape-tint: #3d9be9;
+  --color-topic-shape-tint-rgb: 61 155 233;
 
   /* Accents */
   --color-hl: #ffe36e;
@@ -78,6 +106,8 @@
   --color-hl-mint-rgb: 181 239 210;
   --color-sparky: #ffc83d;
   --color-sparky-rgb: 255 200 61;
+  --color-sparky-edge: #1d2a4d;
+  --color-sparky-edge-rgb: 29 42 77;
   --color-margin: #f2a9b4;
   --color-margin-rgb: 242 169 180;
   --color-action-soft: #e8e7ff;
@@ -86,6 +116,49 @@
   --color-icon-action-rgb: 201 198 255;
   --color-icon-retry: #f6a9b1;
   --color-icon-retry-rgb: 246 169 177;
+  --color-night: #1d2a4d;
+  --color-night-rgb: 29 42 77;
+  --color-night-2: #34405f;
+  --color-night-2-rgb: 52 64 95;
+  --color-night-muted: #bbbfca;
+  --color-night-muted-rgb: 187 191 202;
+
+  /* Border Radius */
+  --radius-note: 10px;
+  --radius-tile: 12px;
+  --radius-control: 14px;
+  --radius-card: 18px;
+  --radius-stage: 18px;
+  --radius-pill: 9999px;
+
+  /* Borders */
+  --border-width: 2px;
+  --border-accent: 10px;
+
+  /* Shadows */
+  --shadow-hard-xs: 1px 1px 0 #1d2a4d;
+  --shadow-hard-sm: 3px 3px 0 #1d2a4d;
+  --shadow-hard: 4px 4px 0 #1d2a4d;
+  --shadow-hard-lg: 5px 5px 0 #1d2a4d;
+  --shadow-card: none;
+  --shadow-pop: 5px 5px 0 #1d2a4d;
+
+  /* Surfaces */
+  --surface-canvas: #f2f7fc;
+  --surface-card: #ffffff;
+  --surface-soft: #eef3fb;
+  --surface-ink: #1d2a4d;
+
+  /* Look effects: outline, paper, button edge (read by globals.css) */
+  --outline-width: 2px;
+  --paper-pattern: linear-gradient(var(--color-canvas-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-canvas-grid) 1px, transparent 1px);
+  --button-edge: 3px 3px 0;
+  --button-edge-pressed: 1px 1px 0;
+  --button-press: translate(2px, 2px);
+  --fill-outline: #1d2a4d;
+
+  /* Fonts (per look) */
+  --font-note: initial;
 
   /* Typography — Scale */
   --text-caption: 13px;
@@ -128,12 +201,138 @@
   --spacing-24: 24px;
   --spacing-48: 48px;
   --spacing-96: 96px;
+}
+
+/* Notebook look (data-look="notebook" on the app root). */
+[data-look="notebook"] {
+  /* Colors */
+  --color-ink: #1d2a4d;
+  --color-ink-rgb: 29 42 77;
+  --color-ink-muted: #56648a;
+  --color-ink-muted-rgb: 86 100 138;
+  --color-canvas: #f2f7fc;
+  --color-canvas-rgb: 242 247 252;
+  --color-canvas-grid: #dce8f4;
+  --color-canvas-grid-rgb: 220 232 244;
+  --color-card: #ffffff;
+  --color-card-rgb: 255 255 255;
+  --color-soft: #eef3fb;
+  --color-soft-rgb: 238 243 251;
+  --color-line: #d3deee;
+  --color-line-rgb: 211 222 238;
+  --color-line-strong: #1d2a4d;
+  --color-line-strong-rgb: 29 42 77;
+  --color-edge: #1d2a4d;
+  --color-edge-rgb: 29 42 77;
+  --color-action: #4f46e5;
+  --color-action-rgb: 79 70 229;
+  --color-action-dark: #3f37c9;
+  --color-action-dark-rgb: 63 55 201;
+  --color-action-edge: #1d2a4d;
+  --color-action-edge-rgb: 29 42 77;
+  --color-success: #0e7653;
+  --color-success-rgb: 14 118 83;
+  --color-success-soft: #dff6ea;
+  --color-success-soft-rgb: 223 246 234;
+  --color-success-edge: #1d2a4d;
+  --color-success-edge-rgb: 29 42 77;
+  --color-retry: #c62f3d;
+  --color-retry-rgb: 198 47 61;
+  --color-retry-soft: #fde8ea;
+  --color-retry-soft-rgb: 253 232 234;
+  --color-hint: #fff1b8;
+  --color-hint-rgb: 255 241 184;
+  --color-hint-ink: #5a4300;
+  --color-hint-ink-rgb: 90 67 0;
+  --color-hint-edge: #5a4300;
+  --color-hint-edge-rgb: 90 67 0;
+  --color-star: #f5a400;
+  --color-star-rgb: 245 164 0;
+  --color-star-soft: #fff3cf;
+  --color-star-soft-rgb: 255 243 207;
+  --color-star-ink: #6b4500;
+  --color-star-ink-rgb: 107 69 0;
+  --color-strong: #0e7490;
+  --color-strong-rgb: 14 116 144;
+  --color-strong-soft: #dff3f8;
+  --color-strong-soft-rgb: 223 243 248;
+  --color-focus-ring: #4f46e5;
+  --color-focus-ring-rgb: 79 70 229;
+  --color-focus-ring-dark: #ffc83d;
+  --color-focus-ring-dark-rgb: 255 200 61;
+
+  /* Topic families: mid (fill only), deep (text), wash (background), tint (sticker face) */
+  --color-topic-parts: #ff8a3d;
+  --color-topic-parts-rgb: 255 138 61;
+  --color-topic-parts-deep: #9a3f06;
+  --color-topic-parts-deep-rgb: 154 63 6;
+  --color-topic-parts-wash: #ffe9d8;
+  --color-topic-parts-wash-rgb: 255 233 216;
+  --color-topic-parts-tint: #ff8a3d;
+  --color-topic-parts-tint-rgb: 255 138 61;
+  --color-topic-algebra: #9b6bf2;
+  --color-topic-algebra-rgb: 155 107 242;
+  --color-topic-algebra-deep: #5b2bbf;
+  --color-topic-algebra-deep-rgb: 91 43 191;
+  --color-topic-algebra-wash: #eee6ff;
+  --color-topic-algebra-wash-rgb: 238 230 255;
+  --color-topic-algebra-tint: #9b6bf2;
+  --color-topic-algebra-tint-rgb: 155 107 242;
+  --color-topic-number: #19b3a6;
+  --color-topic-number-rgb: 25 179 166;
+  --color-topic-number-deep: #0a6b63;
+  --color-topic-number-deep-rgb: 10 107 99;
+  --color-topic-number-wash: #d8f5f1;
+  --color-topic-number-wash-rgb: 216 245 241;
+  --color-topic-number-tint: #19b3a6;
+  --color-topic-number-tint-rgb: 25 179 166;
+  --color-topic-comparing: #f0628f;
+  --color-topic-comparing-rgb: 240 98 143;
+  --color-topic-comparing-deep: #a3264f;
+  --color-topic-comparing-deep-rgb: 163 38 79;
+  --color-topic-comparing-wash: #fde4ec;
+  --color-topic-comparing-wash-rgb: 253 228 236;
+  --color-topic-comparing-tint: #f0628f;
+  --color-topic-comparing-tint-rgb: 240 98 143;
+  --color-topic-shape: #3d9be9;
+  --color-topic-shape-rgb: 61 155 233;
+  --color-topic-shape-deep: #1a5a9c;
+  --color-topic-shape-deep-rgb: 26 90 156;
+  --color-topic-shape-wash: #dcedfc;
+  --color-topic-shape-wash-rgb: 220 237 252;
+  --color-topic-shape-tint: #3d9be9;
+  --color-topic-shape-tint-rgb: 61 155 233;
+
+  /* Accents */
+  --color-hl: #ffe36e;
+  --color-hl-rgb: 255 227 110;
+  --color-hl-mint: #b5efd2;
+  --color-hl-mint-rgb: 181 239 210;
+  --color-sparky: #ffc83d;
+  --color-sparky-rgb: 255 200 61;
+  --color-sparky-edge: #1d2a4d;
+  --color-sparky-edge-rgb: 29 42 77;
+  --color-margin: #f2a9b4;
+  --color-margin-rgb: 242 169 180;
+  --color-action-soft: #e8e7ff;
+  --color-action-soft-rgb: 232 231 255;
+  --color-icon-action: #c9c6ff;
+  --color-icon-action-rgb: 201 198 255;
+  --color-icon-retry: #f6a9b1;
+  --color-icon-retry-rgb: 246 169 177;
+  --color-night: #1d2a4d;
+  --color-night-rgb: 29 42 77;
+  --color-night-2: #34405f;
+  --color-night-2-rgb: 52 64 95;
+  --color-night-muted: #bbbfca;
+  --color-night-muted-rgb: 187 191 202;
 
   /* Border Radius */
   --radius-note: 10px;
   --radius-tile: 12px;
   --radius-control: 14px;
   --radius-card: 18px;
+  --radius-stage: 18px;
   --radius-pill: 9999px;
 
   /* Borders */
@@ -145,61 +344,185 @@
   --shadow-hard-sm: 3px 3px 0 #1d2a4d;
   --shadow-hard: 4px 4px 0 #1d2a4d;
   --shadow-hard-lg: 5px 5px 0 #1d2a4d;
+  --shadow-card: none;
+  --shadow-pop: 5px 5px 0 #1d2a4d;
 
   /* Surfaces */
   --surface-canvas: #f2f7fc;
   --surface-card: #ffffff;
   --surface-soft: #eef3fb;
   --surface-ink: #1d2a4d;
+
+  /* Look effects: outline, paper, button edge (read by globals.css) */
+  --outline-width: 2px;
+  --paper-pattern: linear-gradient(var(--color-canvas-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-canvas-grid) 1px, transparent 1px);
+  --button-edge: 3px 3px 0;
+  --button-edge-pressed: 1px 1px 0;
+  --button-press: translate(2px, 2px);
+  --fill-outline: #1d2a4d;
+
+  /* Fonts (per look) */
+  --font-note: initial;
 }
 
-/* Notebook look. The app shell sets data-look="notebook" on the app root. */
-[data-look="notebook"] {
-  /* Topic families: mid (fill only), deep (text), wash (background) */
-  --color-topic-parts: #ff8a3d;
-  --color-topic-parts-rgb: 255 138 61;
-  --color-topic-parts-deep: #9a3f06;
-  --color-topic-parts-deep-rgb: 154 63 6;
-  --color-topic-parts-wash: #ffe9d8;
-  --color-topic-parts-wash-rgb: 255 233 216;
-  --color-topic-algebra: #9b6bf2;
-  --color-topic-algebra-rgb: 155 107 242;
-  --color-topic-algebra-deep: #5b2bbf;
-  --color-topic-algebra-deep-rgb: 91 43 191;
-  --color-topic-algebra-wash: #eee6ff;
-  --color-topic-algebra-wash-rgb: 238 230 255;
-  --color-topic-number: #19b3a6;
-  --color-topic-number-rgb: 25 179 166;
-  --color-topic-number-deep: #0a6b63;
-  --color-topic-number-deep-rgb: 10 107 99;
-  --color-topic-number-wash: #d8f5f1;
-  --color-topic-number-wash-rgb: 216 245 241;
-  --color-topic-comparing: #f0628f;
-  --color-topic-comparing-rgb: 240 98 143;
-  --color-topic-comparing-deep: #a3264f;
-  --color-topic-comparing-deep-rgb: 163 38 79;
-  --color-topic-comparing-wash: #fde4ec;
-  --color-topic-comparing-wash-rgb: 253 228 236;
-  --color-topic-shape: #3d9be9;
-  --color-topic-shape-rgb: 61 155 233;
-  --color-topic-shape-deep: #1a5a9c;
-  --color-topic-shape-deep-rgb: 26 90 156;
-  --color-topic-shape-wash: #dcedfc;
-  --color-topic-shape-wash-rgb: 220 237 252;
+/* Adventure look (data-look="world" on the app root). */
+[data-look="world"] {
+  /* Colors */
+  --color-ink: #1d2a4d;
+  --color-ink-rgb: 29 42 77;
+  --color-ink-muted: #55627f;
+  --color-ink-muted-rgb: 85 98 127;
+  --color-canvas: #fff9f0;
+  --color-canvas-rgb: 255 249 240;
+  --color-canvas-grid: #fff9f0;
+  --color-canvas-grid-rgb: 255 249 240;
+  --color-card: #ffffff;
+  --color-card-rgb: 255 255 255;
+  --color-soft: #f6efe2;
+  --color-soft-rgb: 246 239 226;
+  --color-line: #eadfcb;
+  --color-line-rgb: 234 223 203;
+  --color-line-strong: #948467;
+  --color-line-strong-rgb: 148 132 103;
+  --color-edge: #eadfcb;
+  --color-edge-rgb: 234 223 203;
+  --color-action: #4f46e5;
+  --color-action-rgb: 79 70 229;
+  --color-action-dark: #3f37c9;
+  --color-action-dark-rgb: 63 55 201;
+  --color-action-edge: #312a9e;
+  --color-action-edge-rgb: 49 42 158;
+  --color-success: #0e7653;
+  --color-success-rgb: 14 118 83;
+  --color-success-soft: #dff6ea;
+  --color-success-soft-rgb: 223 246 234;
+  --color-success-edge: #095a3f;
+  --color-success-edge-rgb: 9 90 63;
+  --color-retry: #c62f3d;
+  --color-retry-rgb: 198 47 61;
+  --color-retry-soft: #fde8ea;
+  --color-retry-soft-rgb: 253 232 234;
+  --color-hint: #fff1b8;
+  --color-hint-rgb: 255 241 184;
+  --color-hint-ink: #5a4300;
+  --color-hint-ink-rgb: 90 67 0;
+  --color-hint-edge: #a07a00;
+  --color-hint-edge-rgb: 160 122 0;
+  --color-star: #f5a400;
+  --color-star-rgb: 245 164 0;
+  --color-star-soft: #fff3cf;
+  --color-star-soft-rgb: 255 243 207;
+  --color-star-ink: #6b4500;
+  --color-star-ink-rgb: 107 69 0;
+  --color-strong: #0e7490;
+  --color-strong-rgb: 14 116 144;
+  --color-strong-soft: #dff3f8;
+  --color-strong-soft-rgb: 223 243 248;
+  --color-focus-ring: #4f46e5;
+  --color-focus-ring-rgb: 79 70 229;
+  --color-focus-ring-dark: #ffc233;
+  --color-focus-ring-dark-rgb: 255 194 51;
+
+  /* Topic families: mid (fill only), deep (text), wash (background), tint (sticker face) */
+  --color-topic-parts: #f2643d;
+  --color-topic-parts-rgb: 242 100 61;
+  --color-topic-parts-deep: #b23a14;
+  --color-topic-parts-deep-rgb: 178 58 20;
+  --color-topic-parts-wash: #ffe9dd;
+  --color-topic-parts-wash-rgb: 255 233 221;
+  --color-topic-parts-tint: #ffc9b0;
+  --color-topic-parts-tint-rgb: 255 201 176;
+  --color-topic-algebra: #14a39a;
+  --color-topic-algebra-rgb: 20 163 154;
+  --color-topic-algebra-deep: #0a6b66;
+  --color-topic-algebra-deep-rgb: 10 107 102;
+  --color-topic-algebra-wash: #d6f4f0;
+  --color-topic-algebra-wash-rgb: 214 244 240;
+  --color-topic-algebra-tint: #a9e3dc;
+  --color-topic-algebra-tint-rgb: 169 227 220;
+  --color-topic-number: #f2a81d;
+  --color-topic-number-rgb: 242 168 29;
+  --color-topic-number-deep: #7d5100;
+  --color-topic-number-deep-rgb: 125 81 0;
+  --color-topic-number-wash: #fff3d1;
+  --color-topic-number-wash-rgb: 255 243 209;
+  --color-topic-number-tint: #ffdf8c;
+  --color-topic-number-tint-rgb: 255 223 140;
+  --color-topic-comparing: #d2468e;
+  --color-topic-comparing-rgb: 210 70 142;
+  --color-topic-comparing-deep: #a3246a;
+  --color-topic-comparing-deep-rgb: 163 36 106;
+  --color-topic-comparing-wash: #fce3ef;
+  --color-topic-comparing-wash-rgb: 252 227 239;
+  --color-topic-comparing-tint: #f3a9cb;
+  --color-topic-comparing-tint-rgb: 243 169 203;
+  --color-topic-shape: #2f8fe8;
+  --color-topic-shape-rgb: 47 143 232;
+  --color-topic-shape-deep: #17609f;
+  --color-topic-shape-deep-rgb: 23 96 159;
+  --color-topic-shape-wash: #dceeff;
+  --color-topic-shape-wash-rgb: 220 238 255;
+  --color-topic-shape-tint: #9ccbf7;
+  --color-topic-shape-tint-rgb: 156 203 247;
 
   /* Accents */
-  --color-hl: #ffe36e;
-  --color-hl-rgb: 255 227 110;
+  --color-hl: #ffc233;
+  --color-hl-rgb: 255 194 51;
   --color-hl-mint: #b5efd2;
   --color-hl-mint-rgb: 181 239 210;
-  --color-sparky: #ffc83d;
-  --color-sparky-rgb: 255 200 61;
-  --color-margin: #f2a9b4;
-  --color-margin-rgb: 242 169 180;
-  --color-action-soft: #e8e7ff;
-  --color-action-soft-rgb: 232 231 255;
+  --color-sparky: #ffc233;
+  --color-sparky-rgb: 255 194 51;
+  --color-sparky-edge: #d99a00;
+  --color-sparky-edge-rgb: 217 154 0;
+  --color-margin: #fff9f0;
+  --color-margin-rgb: 255 249 240;
+  --color-action-soft: #ebe9ff;
+  --color-action-soft-rgb: 235 233 255;
   --color-icon-action: #c9c6ff;
   --color-icon-action-rgb: 201 198 255;
   --color-icon-retry: #f6a9b1;
   --color-icon-retry-rgb: 246 169 177;
+  --color-night: #172042;
+  --color-night-rgb: 23 32 66;
+  --color-night-2: #24305e;
+  --color-night-2-rgb: 36 48 94;
+  --color-night-muted: #c5cbe5;
+  --color-night-muted-rgb: 197 203 229;
+
+  /* Border Radius */
+  --radius-note: 20px;
+  --radius-tile: 12px;
+  --radius-control: 16px;
+  --radius-card: 24px;
+  --radius-stage: 32px;
+  --radius-pill: 9999px;
+
+  /* Borders */
+  --border-width: 2px;
+  --border-accent: 10px;
+
+  /* Shadows */
+  --shadow-hard-xs: 0 1px 2px rgba(29,42,77,.06);
+  --shadow-hard-sm: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
+  --shadow-hard: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
+  --shadow-hard-lg: 0 2px 4px rgba(29,42,77,.06), 0 14px 34px rgba(29,42,77,.12);
+  --shadow-card: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
+  --shadow-pop: 0 0 0 3px #ffc233, 0 2px 4px rgba(29,42,77,.06), 0 14px 34px rgba(29,42,77,.12);
+
+  /* Surfaces */
+  --surface-canvas: #fff9f0;
+  --surface-card: #ffffff;
+  --surface-soft: #f6efe2;
+  --surface-ink: #172042;
+
+  /* Look effects: outline, paper, button edge (read by globals.css) */
+  --outline-width: 0px;
+  --paper-pattern: none;
+  --button-edge: inset 0 -4px 0;
+  --button-edge-pressed: inset 0 -2px 0;
+  --button-press: translateY(2px);
+  --fill-outline: transparent;
+
+  /* Fonts (per look) */
+  --font-note: Nunito;
 }
