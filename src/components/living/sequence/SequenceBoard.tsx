@@ -184,7 +184,8 @@ export default function SequenceBoard({ scene, cursor, cursorKey, animate, reduc
     (frame.chips ?? []).forEach((id, i) => {
       const chip = scene.chips.find((c) => c.id === id);
       const el = byKey('c:' + id);
-      const from = chip?.arc ? byKey('a:' + chip.arc) : null;
+      // A built strip's chip read off its printed box flies down from it (number round three).
+      const from = chip?.arc ? byKey('a:' + chip.arc) : chip?.under && !chip.prev ? byKey('bn:' + chip.under) ?? byKey('b:' + chip.under) : null;
       if (el && from) {
         fly(from, el, chip?.text ?? '', i * 0.2);
         fade(el, move * 0.8 + i * 0.2, 0.15);

@@ -7,13 +7,14 @@
 
 import type { BoardLogic } from '../registry';
 import { sequenceProblems } from './checks';
-import { MIXED_SEQUENCE_NODES, SEQUENCE_NODES, sequenceFromLesson } from './fromLesson';
+import { MIXED_SEQUENCE_NODES, OFFSET_SEQUENCE_NODES, SEQUENCE_NODES, sequenceFromLesson } from './fromLesson';
 import type { SequenceScene } from './types';
 
 export const sequenceLogic: BoardLogic<SequenceScene> = {
   board: 'sequence',
-  // The general reader's chapter, and gr5_mixed with its narrow readers only (mixed-round3.md).
-  nodes: new Set([...Array.from(SEQUENCE_NODES), ...Array.from(MIXED_SEQUENCE_NODES)]),
+  // The general reader's chapter, gr5_mixed with its narrow readers only (mixed-round3.md), and
+  // gr5_placevalue with its steps-from-a-start reader only (number-round3.md).
+  nodes: new Set([...Array.from(SEQUENCE_NODES), ...Array.from(MIXED_SEQUENCE_NODES), ...Array.from(OFFSET_SEQUENCE_NODES)]),
   fromLesson: sequenceFromLesson,
   problems: sequenceProblems,
   samples: [

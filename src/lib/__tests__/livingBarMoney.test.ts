@@ -38,6 +38,8 @@ function correctText(q: BankQuestion): string {
 function recipeOf(s: BarScene): string | null {
   const f = s.facts;
   if (f?.interest && f.combine) return 'interestTwo';
+  // Number round three (number-round3.md): two accounts read together.
+  if (f?.interest && f.pair) return 'interestPair';
   if (f?.interest) return s.answer.brace === 'chip:n' ? 'interestTime' : s.answer.brace === 'chip:r' ? 'interestRate' : 'interestPrincipal';
   if (f?.percent) return R.eq(f.percent.per, R.ONE) ? 'percentCard' : 'percentBack';
   if (f?.ages) return 'ageShift';
@@ -64,7 +66,19 @@ function recompute(s: BarScene): number | null {
     case 'interestPrincipal': { const a = f!.interest![0]; return (R.toNumber(a.interest!) * 100) / (R.toNumber(a.rate) * a.years!); }
     case 'interestTwo': {
       const [a, b] = f!.interest!.map((x) => (R.toNumber(x.deposit) * R.toNumber(x.rate) * x.years!) / 100);
+      // Number round three (number-round3.md): a scene that also brings the deposits back
+      // answers deposits plus interest, so the plain sum of the two deposits is added here.
+      if (f!.combine!.amount) return f!.interest!.reduce((t, x) => t + R.toNumber(x.deposit), 0) + a + b;
       return f!.combine!.sym === '+' ? a + b : a - b;
+    }
+    case 'interestPair': {
+      // Number round three: the same interest from both (the second rate, from the first
+      // account and the rest of the savings), or the interest together (the second deposit).
+      const [a, b] = f!.interest!;
+      const T = a.years!;
+      const Ia = (R.toNumber(a.deposit) * R.toNumber(a.rate) * T) / 100;
+      const W = R.toNumber(f!.pair!.whole);
+      return f!.pair!.kind === 'same' ? (Ia * 100) / ((W - R.toNumber(a.deposit)) * T) : ((W - Ia) * 100) / (R.toNumber(b.rate) * T);
     }
     case 'percentBack': {
       const known = brace('known');

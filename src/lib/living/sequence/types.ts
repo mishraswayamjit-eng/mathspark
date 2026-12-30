@@ -19,6 +19,9 @@
  *            pair the ends
  *   odd      the one number that spoils the pattern
  *   middle   consecutive numbers from their average (odd count): the middle box first
+ *   built    each term is made from one or two simple rows that sit under its box (number
+ *            round three, design/living-maths/boards/number-round3.md): a number times itself
+ *            (or times itself twice), a top over a bottom, a digit written so many times
  *
  * Client-safe: no server imports.
  */
@@ -27,7 +30,7 @@ import type { BaseFrame, SceneBase } from '../scene';
 import type { StepAsk } from '../types';
 import type { Q } from '../build/rational';
 
-export type SeqMode = 'fill' | 'growing' | 'far' | 'sum' | 'odd' | 'middle';
+export type SeqMode = 'fill' | 'growing' | 'far' | 'sum' | 'odd' | 'middle' | 'built';
 
 /** Even or odd numbers counted back (or on) from a number: the 1st is the nearest one. */
 export interface SeqCounted {
@@ -37,9 +40,31 @@ export interface SeqCounted {
 }
 export type SeqOp = '+' | '−' | '×' | '÷';
 
+/**
+ * Steps from a start the question writes with a letter ("(f − 9) is even: the 25th odd number
+ * after it", number round three): the strip holds how far each number is from the start, the
+ * 1st of the other kind 1 away and each next one 2 further, so the far term is how far the asked
+ * number is. The lesson's own ending puts it back on the start.
+ */
+export interface SeqOffsets {
+  /** As the question writes it: "(f − 9)". */
+  start: string;
+  /** As it is said: "f minus 9". */
+  startSaid: string;
+  /** What the start is. */
+  startKind: 'even' | 'odd';
+  /** What is counted, and which way. */
+  kind: 'even' | 'odd';
+  dir: 'before' | 'after';
+}
+
 export interface SeqRule {
-  kind: 'add' | 'multiply' | 'growing';
-  /** add: the jump d (signed); multiply: the ratio r; growing: the first jump (signed). */
+  /**
+   * primes (number round three, growing mode only): the jumps are the prime numbers in order,
+   * from the first jump; each next jump is the next prime ("2, 3, 5, 7, so 11, 13, 17").
+   */
+  kind: 'add' | 'multiply' | 'growing' | 'built' | 'primes';
+  /** add: the jump d (signed); multiply: the ratio r; growing and primes: the first jump (signed); built: 0 (the rows carry the rule). */
   step: Q;
   /** growing only: how much each jump changes by (signed, never 0). */
   second?: Q;
@@ -75,9 +100,17 @@ export interface SeqArc {
   fixed?: boolean;
 }
 
-/** A jumps-row chip (growing): a copy of a tier-1 arc's amount, or the next jump worked out from the one before. */
+/**
+ * A jumps-row chip (growing): a copy of a tier-1 arc's amount, or the next jump worked out from
+ * the one before. Built mode: a row value sitting under its box (`under`, in row `row`), read off
+ * a given box, or worked out from the chip before it in its row.
+ */
 export interface SeqChip {
   id: string;
+  /** Built mode: the box it sits under. */
+  under?: string;
+  /** Built mode: which row (0 the first, 1 the second). */
+  row?: number;
   /** The tier-1 arc it copies. */
   arc?: string;
   /** The chip before it, when it is worked out (its tier-2 arc joins the two). */
@@ -193,6 +226,16 @@ export interface SeqLine {
   frames: SeqFrame[];
 }
 
+/**
+ * Built mode: how each term is made from its rows. square: base × base; cube: base × base × base;
+ * frac: top / bottom, printed unsimplified ("8/4"); repdigit: a digit written count times.
+ * Each row goes up (or down) by the same step, from its value at place 1.
+ */
+export interface SeqBuilt {
+  maker: 'square' | 'cube' | 'frac' | 'repdigit';
+  rows: Array<{ first: Q; step: Q }>;
+}
+
 export interface SequenceScene extends SceneBase {
   board: 'sequence';
   mode: SeqMode;
@@ -223,6 +266,10 @@ export interface SequenceScene extends SceneBase {
    * before (or after) `from`, the 1st being the nearest one ("the 23rd even number before 105").
    */
   counted?: SeqCounted;
+  /** far, steps from a start written with a letter (number round three). */
+  offsets?: SeqOffsets;
+  /** built: how each term is made from its rows. */
+  built?: SeqBuilt;
   /** By the independent route (closed form, or adding every term), never from the frames. */
   expect: { values: Q[]; printed: string[] };
   /** What the question asks: the boxes in order, a total, the odd box, an end. */

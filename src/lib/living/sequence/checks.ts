@@ -46,6 +46,26 @@
  *       miss-plays only for other choices, every miss-play's number worked out exactly;
  *       at most 8 things move at once; spoken lines use no maths symbols and never a
  *       word a child must not hear from us.
+ *   22. built (number round three): each printed term taken apart again here (a number times
+ *       itself or times itself twice, a top over a bottom, a digit written so many times); each
+ *       row is shown by three printed terms or more and goes up by one step, the one the scene
+ *       states; every box is what its rows make, printed that way ("8/4"); every chip sits under
+ *       its box with its row's value there, read off a printed box or worked out from the chip
+ *       before it in its row (by a little arc of the row's step, unless the row stays the same);
+ *       a box is filled from a row of its chips (times) or from its two chips (top and bottom,
+ *       digit and count); and any other rule that fits the printed terms agrees on every box.
+ *   23. steps from a start written with a letter (number round three): only for a far term, never
+ *       with a counted number; the start is the other kind from what is counted (so the 1st is 1
+ *       away), the strip is 1, 3, 5, … (1 away, then 2 apart), the strip's first words call the
+ *       start the start and say each step is more (after) or less (before) than it, and the
+ *       answer is said as that many more (less) than the start.
+ *   24. prime jumps (number round three, growing mode): five printed terms or more in a row from
+ *       the 1st; every jump goes the same way and is a whole number; the jumps are prime numbers
+ *       in order with none left out (tested here by trial division); the scene's rule starts on
+ *       the first jump; no other rule (add, multiply, growing) fits the printed terms; there are
+ *       no little arcs; the jumps row is every jump in order, each a prime and the next prime
+ *       after the chip before it; the scene says they are the prime numbers, and says each new
+ *       jump as the next prime after the one before.
  * Rule 19 (the lesson's own notes, jumps row and values agree) is checked where the
  * lesson is read (fromLesson.ts).
  */
@@ -57,7 +77,7 @@ import { lineSource, type SeqArc, type SeqBox, type SeqFrame, type SequenceScene
 
 const FORBIDDEN = /\b(wrong|incorrect|failed|error)\b/i;
 const SYMBOLS = /[×÷=+−*/<>≠✓]/;
-const MODES = new Set(['fill', 'growing', 'far', 'sum', 'odd', 'middle']);
+const MODES = new Set(['fill', 'growing', 'far', 'sum', 'odd', 'middle', 'built']);
 const MAX_MOVING = 8;
 
 export function sequenceProblems(scene: SequenceScene): string[] {
@@ -145,8 +165,106 @@ function ord(k: number): string {
 // ── The rule, worked out again from the printed terms ────────────────────────
 
 interface Closed {
-  kind: 'add' | 'multiply' | 'growing';
+  kind: 'add' | 'multiply' | 'growing' | 'built' | 'primes';
   at: (p: number) => Q;
+}
+
+// ── Prime jumps (rule 24), worked out again on its own ──────────────────────
+
+function primeHere(n: number): boolean {
+  if (!Number.isInteger(n) || n < 2) return false;
+  for (let k = 2; k * k <= n; k++) if (n % k === 0) return false;
+  return true;
+}
+
+function primeAfter(n: number): number {
+  let k = n + 1;
+  while (!primeHere(k)) k++;
+  return k;
+}
+
+/** Rule 24's reading of the printed terms: the prime jumps, again, or null. */
+function primesOf(terms: Array<{ pos: number; value: Q }>, bad: (msg: string) => void): Closed | null {
+  const t = [...terms].sort((a, b) => a.pos - b.pos);
+  let run = 0;
+  while (run < t.length && t[run].pos === run + 1) run++;
+  if (run < 5) { bad('prime jumps need five printed terms in a row from the 1st'); return null; }
+  const jumps = t.slice(1, run).map((x, i) => sub(x.value, t[i].value));
+  const up = jumps[0].n > 0;
+  if (jumps.some((j) => j.d !== 1 || j.n === 0 || (j.n > 0) !== up)) { bad('the prime jumps do not all go one way in whole numbers'); return null; }
+  const sizes = jumps.map((j) => Math.abs(j.n));
+  if (!primeHere(sizes[0]) || sizes.some((s, i) => i > 0 && s !== primeAfter(sizes[i - 1]))) { bad('the jumps are not the prime numbers in order'); return null; }
+  const a = t[0].value;
+  const first = sizes[0];
+  return {
+    kind: 'primes',
+    at: (p) => {
+      let v = a;
+      let j = first;
+      for (let k = 1; k < p; k++) { v = up ? add(v, q(j)) : sub(v, q(j)); j = primeAfter(j); }
+      return v;
+    },
+  };
+}
+
+// ── Built mode (rule 22), worked out again on its own ───────────────────────
+
+type BuiltMaker = 'square' | 'cube' | 'frac' | 'repdigit';
+const BUILT_ROWS: Record<string, number> = { square: 1, cube: 1, frac: 2, repdigit: 2 };
+
+/** A printed term's row values under a maker, by plain arithmetic, or null. */
+function takeApart(maker: BuiltMaker, text: string): number[] | null {
+  if (maker === 'frac') {
+    const m = /^(\d+)\/(\d+)$/.exec(text);
+    return m ? [Number(m[1]), Number(m[2])] : null;
+  }
+  if (maker === 'repdigit') {
+    if (!/^[1-9]+$/.test(text) || text.split('').some((c) => c !== text[0])) return null;
+    return [Number(text[0]), text.length];
+  }
+  if (!/^\d+$/.test(text)) return null;
+  const v = Number(text);
+  for (let x = 1; x * x <= v; x++) if ((maker === 'square' ? x * x : x * x * x) === v) return [x];
+  return null;
+}
+
+/** The print a maker gives row values, or null when they make nothing. */
+function putTogether(maker: BuiltMaker, vals: number[]): string | null {
+  const [a, b] = vals;
+  if (vals.some((v) => !Number.isInteger(v) || v < 1)) return null;
+  if (maker === 'square') return String(a * a);
+  if (maker === 'cube') return String(a * a * a);
+  if (maker === 'frac') return b <= 12 ? `${a}/${b}` : null;
+  return a <= 9 && b <= 7 ? String(a).repeat(b) : null;
+}
+
+interface BuiltRead { maker: BuiltMaker; row: (r: number, p: number) => number; print: (p: number) => string | null }
+
+/** Rule 22's reading of the printed terms: the rows, again, or a list of problems. */
+function readBuilt(scene: SequenceScene, bad: (msg: string) => void): BuiltRead | null {
+  const b = scene.built;
+  if (!b || !(b.maker in BUILT_ROWS)) { bad('built mode needs a maker'); return null; }
+  const maker = b.maker as BuiltMaker;
+  const n = BUILT_ROWS[maker];
+  if (b.rows.length !== n) { bad(`a ${maker} term is made from ${n} row${n > 1 ? 's' : ''}`); return null; }
+  if (scene.rule.kind !== 'built') bad('built mode and the built rule go together');
+  const parts = scene.given.map((g) => ({ pos: g.pos, vals: takeApart(maker, g.text) }));
+  if (parts.some((x) => !x.vals)) { bad(`a printed term is not made that way (${maker})`); return null; }
+  if (parts.length < 3) { bad('fewer than three printed terms show the rows'); return null; }
+  const firsts: number[] = [];
+  const steps: number[] = [];
+  for (let r = 0; r < n; r++) {
+    const pts = parts.map((x) => ({ pos: x.pos, v: x.vals![r] })).sort((x, y) => x.pos - y.pos);
+    const step = (pts[1].v - pts[0].v) / (pts[1].pos - pts[0].pos);
+    const first = pts[0].v - (pts[0].pos - 1) * step;
+    if (!Number.isInteger(step) || pts.some((x) => x.v !== first + (x.pos - 1) * step)) { bad(`row ${r + 1} does not go up by the same whole step`); return null; }
+    if (!eq(b.rows[r].first, q(first)) || !eq(b.rows[r].step, q(step))) bad(`the scene states row ${r + 1} differently`);
+    firsts.push(first);
+    steps.push(step);
+  }
+  const row = (r: number, p: number) => firsts[r] + (p - 1) * steps[r];
+  const print = (p: number) => putTogether(maker, Array.from({ length: n }, (_, r) => row(r, p)));
+  return { maker, row, print };
 }
 
 /** Each rule that fits all the terms, with enough terms to count (rule 4). */
@@ -219,7 +337,21 @@ function check(scene: SequenceScene, bad: (msg: string) => void): void {
   // 3 and 4. The rule, again.
   const stated = scene.stated?.jump;
   let closed: Closed | null = null;
-  if (mode === 'middle') {
+  let built: BuiltRead | null = null;
+  if (mode === 'built') {
+    built = readBuilt(scene, bad);
+    if (!built) return;
+    const br = built;
+    closed = { kind: 'built', at: (p) => read(br.print(p) ?? '') ?? q(-1) };
+    for (const bx of scene.boxes) {
+      const pr = br.print(bx.pos);
+      if (!pr) bad(`the rows make no term at place ${bx.pos}`);
+      else if (bx.text !== pr) bad(`box ${bx.id} prints "${bx.text}", but its rows make "${pr}"`);
+    }
+    for (const other of rulesOf(terms)) {
+      if (scene.boxes.some((bx) => !eq(other.at(bx.pos), closed!.at(bx.pos)))) bad(`a ${other.kind} rule fits too, with different numbers`);
+    }
+  } else if (mode === 'middle') {
     const n = scene.count ?? 0;
     const avg = scene.stated?.average;
     const step = scene.stated?.jump;
@@ -230,6 +362,12 @@ function check(scene: SequenceScene, bad: (msg: string) => void): void {
   } else {
     const fitting = mode === 'odd' ? terms.filter((t) => t.pos !== oddBox?.pos) : terms;
     const found = rulesOf(fitting, mode === 'odd' ? undefined : stated);
+    // 24. Prime jumps: read again on their own, only for a scene whose rule says primes.
+    if (scene.rule.kind === 'primes') {
+      if (mode !== 'growing' || stated) bad('prime jumps belong to growing mode, with no stated jump');
+      const pr = primesOf(fitting, bad);
+      if (pr) found.push(pr);
+    }
     const mine = found.find((c) => c.kind === scene.rule.kind);
     if (!mine) { bad(`the ${scene.rule.kind} rule does not fit every given term (or too few terms show it)`); return; }
     closed = mine;
@@ -242,13 +380,15 @@ function check(scene: SequenceScene, bad: (msg: string) => void): void {
       const how = eq(scene.rule.step, q(2)) ? 'doubling' : cmp(scene.rule.step, q(1)) > 0 ? 'multiplying by' : 'dividing by';
       if (!scene.lines.some((l) => l.frames.some((f) => f.say.includes('The rule comes from ' + how)))) bad(`a three-term multiply rule is not said to come from ${how} each time`);
     }
-    if ((mode === 'growing') !== (mine.kind === 'growing')) bad('growing mode and the growing rule go together');
+    if ((mode === 'growing') !== (mine.kind === 'growing' || mine.kind === 'primes')) bad('growing mode and the growing rule go together');
+    if (mine.kind === 'primes' && found.length > 1) bad('another rule fits the printed terms too, so the jumps need not be primes');
     if (mode === 'odd' && oddBox && eq(mine.at(oddBox.pos), oddBox.value)) bad('the odd box fits the rule');
     // The scene's own statement of the rule agrees.
     const r = scene.rule;
     if (r.kind === 'add' && !eq(sub(mine.at(2), mine.at(1)), r.step)) bad('the scene states a different jump');
     if (r.kind === 'multiply' && !eq(div(mine.at(2), mine.at(1)), r.step)) bad('the scene states a different ratio');
     if (r.kind === 'growing' && (!eq(sub(mine.at(2), mine.at(1)), r.step) || !r.second || !eq(sub(sub(mine.at(3), mine.at(2)), sub(mine.at(2), mine.at(1))), r.second))) bad('the scene states different jumps');
+    if (r.kind === 'primes' && (!eq(sub(mine.at(2), mine.at(1)), r.step) || r.second !== undefined)) bad('the scene states different jumps');
   }
   const at = closed.at;
 
@@ -297,13 +437,34 @@ function check(scene: SequenceScene, bad: (msg: string) => void): void {
   }
 
   // 7. Chips (growing).
-  if (scene.chips.length > 0 && mode !== 'growing') bad('a jumps row outside growing mode');
+  if (scene.chips.length > 0 && mode !== 'growing' && mode !== 'built') bad('a jumps row outside growing mode');
   for (const c of scene.chips) {
     const printed = read(c.text);
     if (!printed || !eq(printed, c.value)) bad(`chip ${c.id} prints "${c.text}", not its value`);
+    if (built) {
+      // 22. A chip sits under its box with its row's value there.
+      const bx = c.under ? boxes.get(c.under) : undefined;
+      const r = c.row ?? -1;
+      if (!bx || !Number.isInteger(r) || r < 0 || r >= (scene.built?.rows.length ?? 0)) { bad(`chip ${c.id} does not sit under a box in a row`); continue; }
+      if (!eq(c.value, q(built.row(r, bx.pos)))) bad(`chip ${c.id} is not row ${r + 1}'s value under ${bx.text}`);
+      if (c.prev) {
+        const pc = chips.get(c.prev);
+        const pb = pc?.under ? boxes.get(pc.under) : undefined;
+        if (!pc || !pb || pc.row !== r || pb.pos !== bx.pos - 1) bad(`chip ${c.id} does not follow the chip before it in its row`);
+        const step = scene.built!.rows[r].step;
+        const link = scene.arcs.find((a) => a.tier === 2 && a.from === c.prev && a.to === c.id);
+        if (!isZero(step) && !link) bad(`chip ${c.id} is not joined to the chip before it`);
+        if (isZero(step) && pc && !eq(pc.value, c.value)) bad(`chip ${c.id} changes in a row that stays the same`);
+      } else if (!bx.given) bad(`chip ${c.id} is read off a box that is not printed`);
+      continue;
+    }
     if (c.arc) {
       const a = arcs.get(c.arc);
       if (!a || a.tier !== 1 || !eq(a.by, c.value)) bad(`chip ${c.id} is not a copy of its arc`);
+    } else if (c.prev && scene.rule.kind === 'primes') {
+      // 24. A new jump is the next prime after the chip before it.
+      const pc = chips.get(c.prev);
+      if (!pc || pc.value.d !== 1 || c.value.d !== 1 || c.value.n !== primeAfter(pc.value.n)) bad(`chip ${c.id} is not the next prime after the chip before it`);
     } else if (c.prev) {
       const link = scene.arcs.find((a) => a.tier === 2 && a.from === c.prev && a.to === c.id);
       if (!link) bad(`chip ${c.id} is not joined to the chip before it`);
@@ -321,6 +482,40 @@ function check(scene: SequenceScene, bad: (msg: string) => void): void {
       const f = boxes.get(a.from)!;
       const jump = sub(at(f.pos + 1), at(f.pos));
       if ((jump.n > 0 ? a.op !== '+' : a.op !== '−') || !eq(a.by, jump.n > 0 ? jump : sub(q(0), jump))) bad(`arc ${a.id} is not the ${ord(f.pos)} jump`);
+    }
+  }
+
+  if (scene.rule.kind === 'primes') {
+    // 24. The jumps row: every jump in order, each the next prime; no little arcs; said as primes.
+    if (scene.arcs.some((a) => a.tier === 2)) bad('prime jumps have no little arcs: the next prime is not a fixed step');
+    const tier1 = scene.arcs.filter((a) => a.tier === 1);
+    if (scene.chips.length !== tier1.length) bad('the jumps row is not every jump');
+    scene.chips.forEach((c, i) => {
+      if (c.value.d !== 1 || !primeHere(c.value.n)) bad(`chip ${c.id} is not a prime`);
+      const before = scene.chips[i - 1];
+      if (before && c.value.n !== primeAfter(before.value.n)) bad(`chip ${c.id} leaves out a prime, or comes before the chip it follows`);
+    });
+    const says = scene.lines.flatMap((l) => l.frames.map((f) => f.say));
+    if (!says.some((s) => /\bthe prime numbers\b/i.test(s))) bad('the scene never says the jumps are the prime numbers');
+    for (const c of scene.chips.filter((x) => x.prev)) {
+      const pc = chips.get(c.prev!);
+      const drop = scene.lines.flatMap((l) => l.frames).find((f) => f.chips?.includes(c.id));
+      if (!pc || !drop || !drop.say.includes(`next prime after ${pc.text} is ${c.text}`)) bad(`chip ${c.id} is not said as the next prime after ${pc?.text ?? 'the one before'}`);
+    }
+  }
+
+  if (built) {
+    // 22. Every little arc joins neighbours in one row, by the row's step.
+    for (const a of scene.arcs) {
+      if (a.tier !== 2) { bad(`arc ${a.id}: a built strip has no arcs between its boxes`); continue; }
+      const f = chips.get(a.from);
+      const t = chips.get(a.to);
+      const fb = f?.under ? boxes.get(f.under) : undefined;
+      const tb = t?.under ? boxes.get(t.under) : undefined;
+      if (!f || !t || !fb || !tb || f.row !== t.row || tb.pos !== fb.pos + 1) { bad(`little arc ${a.id} does not join neighbours in a row`); continue; }
+      const step = scene.built!.rows[f.row ?? 0].step;
+      const signed = a.op === '+' ? a.by : sub(q(0), a.by);
+      if (!eq(signed, step)) bad(`little arc ${a.id} is not its row's step`);
     }
   }
 
@@ -439,6 +634,25 @@ function check(scene: SequenceScene, bad: (msg: string) => void): void {
     }
     if (scene.rule.kind !== 'add' || !eq(scene.rule.step, q(ct.dir === 'before' ? -2 : 2))) bad(`${ct.kind} numbers ${ct.dir} a number go ${ct.dir === 'before' ? 'down' : 'up'} by 2`);
     if (scene.run && scene.run.from !== scene.boxes.find((b) => b.pos === 1)?.id) bad('counted from a number: the jumps are counted from the 1st');
+  }
+
+  // 23. Steps from a start written with a letter (number round three).
+  if (scene.offsets) {
+    const o = scene.offsets;
+    if (mode !== 'far' || scene.counted) bad('only a far term is counted in steps from a start');
+    if ((o.kind !== 'even' && o.kind !== 'odd') || (o.startKind !== 'even' && o.startKind !== 'odd') || (o.dir !== 'before' && o.dir !== 'after') || !/[A-Za-z]/.test(o.start) || !o.startSaid.trim()) {
+      bad('steps from a start: the start, the kind or the way is not one we know');
+    }
+    if (o.startKind === o.kind) bad(`steps from a start: from an ${o.startKind} start the ${o.kind} numbers are 2 apart from the start itself, not 1 away`);
+    const g = [...scene.given].sort((x, y) => x.pos - y.pos);
+    if (g.length < 3 || g.some((x, i) => x.pos !== i + 1 || !eq(read(x.text) ?? q(-1), q(2 * i + 1)))) bad('steps from a start: the strip is not 1, 3, 5 away');
+    if (scene.rule.kind !== 'add' || !eq(scene.rule.step, q(2))) bad('steps from a start go 2 further each time');
+    const word = o.dir === 'before' ? 'less' : 'more';
+    const frames = scene.lines.flatMap((l) => l.frames);
+    const first = frames[0]?.say ?? '';
+    if (!first.includes(`Call ${o.startSaid} the start`) || !first.includes(`1 ${word} than the start`)) bad(`steps from a start: the strip does not say each step is ${word} than the start`);
+    const ring = frames.find((f) => (f.ringBoxes ?? []).length > 0);
+    if (!ring || !ring.say.includes(`${word} than the start`)) bad(`steps from a start: the answer is not said as ${word} than the start`);
   }
 
   // 16. The expected answer.
@@ -578,6 +792,7 @@ function walk(scene: SequenceScene, bad: (msg: string) => void, ctx: { boxes: Ma
         if (dropped.has(id)) bad(`${fw}: drops ${id} twice`);
         if (c.arc && !drawn.has(c.arc)) bad(`${fw}: chip ${id} drops before its arc`);
         if (c.prev && !dropped.has(c.prev)) bad(`${fw}: chip ${id} drops before the chip it follows`);
+        if (c.under && !c.prev && !shown.has(c.under)) bad(`${fw}: chip ${id} drops before its box`);
         dropped.add(id);
       }
       // A fix comes before the arcs that join it.
@@ -647,6 +862,16 @@ function walk(scene: SequenceScene, bad: (msg: string) => void, ctx: { boxes: Ma
         if (b.given) bad(`${fw}: fills a given box`);
         if (filled.has(b.id)) bad(`${fw}: fills ${b.id} twice`);
         if (!shown.has(b.id)) bad(`${fw}: fills ${b.id} before it is on the strip`);
+        const two = scene.mode === 'built' && (scene.built?.maker === 'frac' || scene.built?.maker === 'repdigit');
+        if (two) {
+          // 22. A top and a bottom (a digit and a count): its own two chips, both down.
+          const cs = fl.from.map((s) => (s.startsWith('c:') ? chips.get(s.slice(2)) : undefined));
+          const ok = cs.length === 2 && cs.every((c) => !!c && c.under === b.id && dropped.has(c.id)) && cs[0]!.row === 0 && cs[1]!.row === 1;
+          if (!ok) bad(`${fw}: ${b.id} is not filled from its own two chips`);
+          else if (putTogether(scene.built!.maker as BuiltMaker, cs.map((c) => c!.value.n / c!.value.d)) !== b.text) bad(`${fw}: ${b.id}'s chips do not make ${b.text}`);
+          filled.add(b.id);
+          continue;
+        }
         if (fl.from.length !== 1) bad(`${fw}: ${b.id} is filled from more than one place`);
         const v = fl.from[0] ? sourceValue(fl.from[0], l) : null;
         if (!v || !eq(v, b.value)) bad(`${fw}: ${b.id} is filled with something that is not ${b.text}`);
@@ -677,7 +902,7 @@ function walk(scene: SequenceScene, bad: (msg: string) => void, ctx: { boxes: Ma
       if (frame.tick) {
         if (line.kind !== 'check') bad(`${fw}: ticks a line that is not a check`);
         ticks++;
-        if (!line.tokens && scene.mode !== 'growing') bad(`${fw}: a check with no row`);
+        if (!line.tokens && scene.mode !== 'growing' && scene.mode !== 'built') bad(`${fw}: a check with no row`);
       }
       for (const s of frame.lift ?? []) {
         const ok = s === 'run' ? runOpen

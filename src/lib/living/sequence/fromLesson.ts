@@ -16,7 +16,8 @@
  *     numbers, average 31. Largest = ?"), and its goal is one the board knows;
  *   - one rule fits every term it prints (growing only when the lesson teaches with a row
  *     of jumps; a multiply rule on three terms only when the lesson states it is doubling
- *     and the scene ends on the keyed answer);
+ *     and the scene ends on the keyed answer; prime jumps, number round three, only when no
+ *     other rule fits, the lesson names the primes and writes its next jumps itself);
  *   - every jump note the lesson writes on its sequence line is true of its gap, and its
  *     jumps row (if any) is our row of jumps;
  *   - its working starts before its answer (a lesson that answers first gets no scene);
@@ -33,8 +34,10 @@ import { abs, div, eq, isZero, q, sub, type Q } from '../build/rational';
 import { buildSequenceScene, type SequenceInput } from './build';
 import { sequenceProblems } from './checks';
 import { parseTerm, Refuse, refuse } from './num';
-import { theRule, tryMultiply, type Term } from './rule';
+import { jumpAt, rulesFitting, theRule, tryMultiply, tryPrimes, type Term } from './rule';
 import { mixedRouteAgrees, readSequenceMixed } from './fromLessonMixed';
+import { builtRouteAgrees, readSequenceBuilt } from './fromLessonBuilt';
+import { offsetsRouteAgrees, readCountedPlace, readSequenceOffsets, type OffsetsRead } from './fromLessonOffsets';
 import type { SequenceScene } from './types';
 
 /** Chapters (topic-tree nodes) whose questions get the general sequence reader. Grade 5 only for now (lead's ruling 6). */
@@ -46,6 +49,12 @@ export const SEQUENCE_NODES: ReadonlySet<string> = new Set(['gr5_sequences']);
  */
 export const MIXED_SEQUENCE_NODES: ReadonlySet<string> = new Set(['gr5_mixed']);
 
+/**
+ * Chapters where only the steps-from-a-start reader of fromLessonOffsets.ts is tried (number
+ * round three, number-round3.md), after every board before this one has refused.
+ */
+export const OFFSET_SEQUENCE_NODES: ReadonlySet<string> = new Set(['gr5_placevalue']);
+
 export interface SequenceRead {
   input: SequenceInput;
   start: { beat: number; op: number };
@@ -53,7 +62,7 @@ export interface SequenceRead {
 
 export function sequenceFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<SequenceScene> | null {
   try {
-    return make(questionId, beats, correctOptionText, node);
+    return makeAny(questionId, beats, correctOptionText, node);
   } catch (e) {
     if (e instanceof Refuse) return null;
     throw e;
@@ -63,17 +72,93 @@ export function sequenceFromLesson(questionId: string, beats: TeachBeat[], corre
 /** Why a lesson gets no sequence scene (for the tests and the report), or null when it gets one. */
 export function whyNotSequenceLesson(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): string | null {
   try {
-    make(questionId, beats, correctOptionText, node);
+    makeAny(questionId, beats, correctOptionText, node);
     return null;
   } catch (e) {
     return e instanceof Error ? e.message : String(e);
   }
 }
 
-function make(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<SequenceScene> {
+/**
+ * The general reader first; in gr5_sequences, only when it refuses, the built reader and then
+ * the general reader again with prime jumps allowed (number round three), so nothing served
+ * before changes.
+ */
+function makeAny(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<SequenceScene> {
+  if (node !== undefined && OFFSET_SEQUENCE_NODES.has(node)) return makeOffsets(questionId, beats, correctOptionText);
+  try {
+    return make(questionId, beats, correctOptionText, node);
+  } catch (e) {
+    if (!(e instanceof Refuse) || node === undefined || !SEQUENCE_NODES.has(node)) throw e;
+    try {
+      return makeBuilt(questionId, beats, correctOptionText);
+    } catch (e2) {
+      if (!(e2 instanceof Refuse)) throw e2;
+      try {
+        return make(questionId, beats, correctOptionText, node, true);
+      } catch (e3) {
+        if (e3 instanceof Refuse) throw new Refuse(`${e.message}; built: ${e2.message}${e3.message !== e.message ? '; primes: ' + e3.message : ''}`);
+        throw e3;
+      }
+    }
+  }
+}
+
+/** Steps from a start (gr5_placevalue): the scene rings how far, and the lesson's own ending takes it on. */
+function makeOffsets(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SequenceScene> {
+  let read: OffsetsRead;
+  try {
+    read = readSequenceOffsets(questionId, beats);
+  } catch (e) {
+    if (!(e instanceof Refuse)) throw e;
+    try {
+      return makeCountedPlace(questionId, beats, correctOptionText);
+    } catch (e2) {
+      if (e2 instanceof Refuse) throw new Refuse(`${e.message}; counted: ${e2.message}`);
+      throw e2;
+    }
+  }
+  const scene = buildSequenceScene(read.input);
+  if (!scene) refuse('the generator refused');
+  const problems = sequenceProblems(scene);
+  if (problems.length > 0) refuse('the scene has problems: ' + problems[0]);
+  if (!offsetsRouteAgrees(scene, beats, read)) refuse('the lesson works a different route');
+  if (scene.expect.printed.join('|') !== String(2 * (read.input.target ?? 0) - 1)) refuse('the scene does not ring the steps the lesson puts on the start');
+  return assembleLesson(beats, scene, read.start, read.reached);
+}
+
+/** A far term counted from a number (gr5_placevalue): the lesson's own route, ending on the key. */
+function makeCountedPlace(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SequenceScene> {
+  const { input, start } = readCountedPlace(questionId, beats);
+  const scene = buildSequenceScene(input);
+  if (!scene) refuse('the generator refused');
+  const problems = sequenceProblems(scene);
+  if (problems.length > 0) refuse('the scene has problems: ' + problems[0]);
+  if (!mixedRouteAgrees(scene, beats)) refuse('the lesson works a different route');
+  const keyed = keyedTerms(correctOptionText);
+  if (!keyed || keyed.join('|') !== scene.expect.printed.join('|')) refuse('the key is not the scene\'s answer');
+  return assembleLesson(beats, scene, start);
+}
+
+function makeBuilt(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SequenceScene> {
+  if (/none of these/i.test(correctOptionText)) refuse('the key is "None of these"');
+  const { input, start } = readSequenceBuilt(questionId, beats);
+  const answered = answeredAt(beats);
+  if (answered <= start.beat) refuse('the lesson answers before it works');
+  const scene = buildSequenceScene(input);
+  if (!scene) refuse('the generator refused');
+  const problems = sequenceProblems(scene);
+  if (problems.length > 0) refuse('the scene has problems: ' + problems[0]);
+  if (!builtRouteAgrees(scene, beats)) refuse('the lesson works a different route');
+  const keyed = keyedTerms(correctOptionText);
+  if (!keyed || keyed.join('|') !== scene.expect.printed.join('|')) refuse('the key is not the scene\'s answer');
+  return assembleLesson(beats, scene, start);
+}
+
+function make(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string, primes = false): LivingLesson<SequenceScene> {
   if (/none of these/i.test(correctOptionText)) refuse('the key is "None of these"');
   const mixed = node !== undefined && MIXED_SEQUENCE_NODES.has(node);
-  const { input, start } = mixed ? readSequenceMixed(questionId, beats) : readSequence(questionId, beats);
+  const { input, start } = mixed ? readSequenceMixed(questionId, beats) : readSequence(questionId, beats, primes);
   const answered = answeredAt(beats);
   if (answered <= start.beat) refuse('the lesson answers before it works');
   // Its own working (a row or a note) comes between the sequence line and the answer.
@@ -259,7 +344,8 @@ function targetFrom(text: string): number | null {
   return m ? ORDINAL_WORDS[m[1].toLowerCase()] : null;
 }
 
-export function readSequence(questionId: string, beats: TeachBeat[]): SequenceRead {
+/** `primes`: number round three, the second pass in gr5_sequences only, where prime jumps may be read. */
+export function readSequence(questionId: string, beats: TeachBeat[], primes = false): SequenceRead {
   const answered = answeredAt(beats);
   if (answered < 0) refuse('the lesson never writes its answer');
   const writes = writesOf(beats).filter((w) => w.beat < answered);
@@ -422,7 +508,20 @@ export function readSequence(questionId: string, beats: TeachBeat[]): SequenceRe
   if (!target) refuse('no goal the strip knows');
   if (target <= lastGiven) refuse('the term asked for is already printed');
   const found = ruleFor([target]);
-  if (!found) refuse('no single rule fits every given term');
+  if (!found) {
+    // Number round three: prime jumps, only when no other rule fits, the lesson teaches with a
+    // row of jumps and calls them primes, and writes the next ones itself ("Next jumps: 11, 13, 17"),
+    // each the jump the strip will use.
+    const taught = primes && growingTaught && /\bprimes?\b/i.test(beats.slice(0, answered).map((b) => b.say).join(' '));
+    const pr = taught && rulesFitting(given, { growingTaught: true }).length === 0 ? tryPrimes(given) : null;
+    if (!pr) refuse('no single rule fits every given term');
+    const nextRow = writes.find((w) => /^Next (jumps|drops): /.test(w.text.trim()));
+    if (!nextRow) refuse('prime jumps: the lesson never writes its next jumps');
+    const listed = nextRow.text.trim().replace(/^Next (jumps|drops): /, '').split(/,\s*/).map((x) => parseTerm(x));
+    const ours = Array.from({ length: target - lastGiven }, (_, i) => abs(jumpAt(pr.rule, lastGiven + i)));
+    if (listed.some((x) => !x) || listed.length !== ours.length || listed.some((x, i) => !eq(x!, ours[i]))) refuse('prime jumps: the lesson\'s next jumps are not the strip\'s');
+    return { input: { ...base, mode: 'growing', target, primesTaught: true }, start };
+  }
   if (found.rule.kind === 'growing') return { input: { ...base, mode: 'growing', target }, start };
   if (found.rule.kind === 'multiply') {
     const more = Array.from({ length: target - lastGiven }, (_, i) => ({ pos: lastGiven + 1 + i, gap: true as const }));

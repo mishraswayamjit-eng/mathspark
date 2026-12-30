@@ -209,6 +209,11 @@ export interface InterestFact {
   hundreds?: string;
   /** The interest drawn as equal year blocks. */
   strip?: string;
+  /**
+   * Number round three: the interest is two parts the story gives (spent and left), put
+   * together as the first working ("4200 + 1800 = 6000").
+   */
+  parts?: [Q, Q];
 }
 
 /** Bars drawn as per cents of a stated base ("cost price", "all the students"). */
@@ -342,6 +347,40 @@ export interface AverageJoinFact {
 export interface CombineFact {
   chip: string;
   sym: '+' | '−';
+  /**
+   * Round three (number-round3.md): both deposits together (written in the ledger as the sum of
+   * the two accounts' deposits), and the chip with everything that comes back (the deposits and
+   * the interest). Only with '+'.
+   */
+  deposits?: Q;
+  amount?: string;
+}
+
+/**
+ * Two accounts read together (number round three, number-round3.md).
+ *   same: both accounts earn the same interest in the same years. `bar` holds one year of each,
+ *         two equal parts, the first account's then the second's; the savings (`whole`) are the
+ *         two deposits, the second worked as "whole − first = second"; the second account's rate
+ *         is its one year shared over its hundreds, and that is what is ringed.
+ *   rest: `whole` is the interest from both together. `bar` is the first account's years (one
+ *         block a year) and then the second account's interest in one part; the second account's
+ *         hundreds are that interest ÷ (rate × years), and its deposit is what is ringed.
+ */
+export interface PairFact {
+  kind: 'same' | 'rest';
+  whole: Q;
+  bar: string;
+}
+
+/**
+ * One deposit seen at two times (number round three): each amount is the deposit and that many
+ * years of one year's interest, each drawn as a bar of the deposit then its year blocks. The
+ * years between are the late amount take away the early one; the deposit is the early amount
+ * with its interest taken off. The account is BarFacts.interest[0] (its years the late ones).
+ */
+export interface TwoTimesFact {
+  early: { bar: string; years: number; amount: Q };
+  late: { bar: string; years: number; amount: Q };
 }
 
 /**
@@ -379,9 +418,31 @@ export interface BundlesFact {
   chip: string;
 }
 
+/**
+ * Deposit and interest taken out, then some spent (number round three). The amount bar is the
+ * deposit and then the interest (both given); the spending bar is the same money, what is spent
+ * and then what is left. The money taken out is worked out first, the spending comes off it, and
+ * what is left is ringed. The rate is only a check that the story holds: the interest is a whole
+ * number of years of deposit × rate ÷ 100.
+ */
+export interface SpendFact {
+  deposit: Q;
+  interest: Q;
+  rate: Q;
+  spend: Q;
+  amountBar: string;
+  spendBar: string;
+  /** Under the whole amount bar, and under the left part of the spending bar. */
+  amountBrace: string;
+  leftBrace: string;
+}
+
 export interface BarFacts {
   interest?: InterestFact[];
   combine?: CombineFact;
+  pair?: PairFact;
+  twoTimes?: TwoTimesFact;
+  spend?: SpendFact;
   percent?: PercentFact;
   ages?: AgesFact;
   average?: AverageFact;
