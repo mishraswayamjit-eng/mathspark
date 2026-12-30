@@ -64,16 +64,15 @@ const THEME_PALETTE = palette(true);
 export const SPARKY_LITERAL_PALETTE: SparkyPalette = palette(false);
 
 // ── The Adventure (world) dress's colours ───────────────────────────────────
-// Only the world dress reads these. Each is a Sparky variable with the approved
-// mock-up value as its fallback (design/looks/world/tokens.md), so the dress is
-// right whatever the page's look, and Notebook never reads them. To be moved into
-// design/tokens.json: --sparky-gold = accent.sparky (world), --sparky-gold-edge =
-// accent.gold-edge, --sparky-key-warm = topic parts main (world).
+// Only the world dress reads these. Each is a token in design/tokens.json
+// (accent.sparky-gold, sparky-gold-edge, sparky-sheen, sparky-key-warm) with the
+// same value in both looks, so the dress is right whatever the page's look; the
+// literal is the fallback (and the value ImageResponse uses). Notebook never reads them.
 const SPARKY_WORLD_COLOUR_TOKENS = {
-  gold: { cssVar: '--sparky-gold', literal: '#ffc233' }, // body, hands, spark
-  edge: { cssVar: '--sparky-gold-edge', literal: '#d99a00' }, // edge under the body, rim of hands and spark
-  sheen: { cssVar: '--sparky-sheen', literal: '#ffffff' }, // the shine across his top (drawn at 35%)
-  keyB: { cssVar: '--sparky-key-warm', literal: '#f2643d' }, // the warm key
+  gold: { cssVar: '--color-sparky-gold', literal: '#ffc233' }, // body, hands, spark
+  edge: { cssVar: '--color-sparky-gold-edge', literal: '#d99a00' }, // edge under the body, rim of hands and spark
+  sheen: { cssVar: '--color-sparky-sheen', literal: '#ffffff' }, // the shine across his top (drawn at 35%)
+  keyB: { cssVar: '--color-sparky-key-warm', literal: '#f2643d' }, // the warm key
   sparkle: { cssVar: '--color-star', literal: '#f5a400' }, // the cheering sparkles
 } as const;
 
