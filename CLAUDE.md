@@ -66,10 +66,15 @@ When adding JSON files to `data/`:
 | Body validation | `src/lib/validateBody.ts` | `validateBody()` + `ValidationError` |
 | XP / Leaderboard | `src/lib/leaderboard.ts` | `addWeeklyXP()` in `$transaction` |
 | Shared utils | `src/lib/sharedUtils.ts` | `TOPIC_ORDER`, `computeStreak` |
-| Topic colors | `src/data/topicColors.ts` | Extracted color map |
+| Topic colors | `src/data/topicColors.ts` | The five topic families: `topicFamily(topicId)`, `topicClasses()`, `FAMILY_TITLE` (see `design/DESIGN.md` section 4). Build class names with these helpers, never by joining strings |
 | Hands-on lessons | `src/lib/handsOn/`, `src/components/handsOn/`, `/learn/hands-on` | Learn-by-doing lessons (tap a figure, Check, skill check). Content is authored and verified by `python scripts/build_hands_on_fractions.py`, which writes `src/data/handsOn/fractions.json`; edit the script, never the JSON. No XP or mastery. Sits alongside practice and concept lessons |
 | Flashcard hook | `src/hooks/useFlashcardDeck.ts` | Shared deck fetch pattern |
-| Design system | `design/tokens.json`, `design/DESIGN.md` | Source of truth for colours, type, radii, shadows. Role names: `ink`, `canvas`, `card`, `soft`, `line`, `action`, `success`, `retry`, `hint`, `star`; `ui-*` classes in `globals.css`. Regenerate `src/app/tokens.css` with `python scripts/build_tokens.py`. `duo-*` is legacy — not for new code |
+| Design system | `design/tokens.json`, `design/DESIGN.md` | Source of truth for colours, type, radii, shadows (the Notebook look). Role names: `ink`, `canvas`, `card`, `soft`, `line`, `action`, `success`, `retry`, `hint`, `star`; topic families `topic-<family>`; `ui-*` classes and the notebook utilities in `globals.css`. Regenerate `src/app/tokens.css` with `python scripts/build_tokens.py`. Shared parts in `src/components/ui/`, all shown at `/dev/ui`. `duo-*` is legacy — not for new code |
+| App shell and layouts | `src/app/(app)/layout.tsx`, `src/components/shell/AppShell.tsx`, `src/components/BottomNav.tsx`, `src/lib/navVisibility.ts`, `src/components/ui/{PageColumn,Panes,Stage,ActionBar,PageHeader}.tsx` | One responsive shell for every page under `(app)`, chosen by CSS only: bottom tabs under 700px, ink rail from 700px (`tab`), sidebar from 1360px (`lap`). `navVisibility.ts` decides focus mode (`isFocusPath`) and the pages with no navigation (`isAppChromeHidden`). Pages sit in the 560px `PageColumn` unless they render `<WidePage>` |
+| Error screens | `src/components/ui/ErrorScreen.tsx` | The one error and not-found screen for every `error.tsx` and `not-found.tsx` (not `global-error.tsx`, which stays self-contained). Logs the error under `logAs`, never shows it to the child; "Try again" when given `reset` |
+| Pick a chapter | `src/lib/chapters/offer.ts`, `src/lib/chapters/counts.ts`, `src/components/topics/ChapterPicker.tsx` | On a topic page, practice kept to one chapter. Offered only in the grades in `CHAPTER_GRADES` (`[5]`: Grade 5 only). The chapter travels in the practice link (`chapter=<id>`) and is resolved server-side by `chapterForPractice()` (practice page and `/api/questions/next`); anything it does not accept is ignored. `counts.ts` (server only) gives the per-chapter question counts. No schema change: the chapter is never stored |
+| Practice help ladder | `src/components/practice/helpLadder.ts`, `src/lib/mastery.ts` | No hearts: a session always runs its questions. After a first miss the child gets a kind line, the first hint and one more go. That second go is never sent to the server (no XP, no mastery): only the first answer is graded. Mastery counts only the first attempt at a question on an India-time day |
+| E2E local sign-in | `e2e/fixtures/auth.ts` | Dev only. With `E2E_LOCAL_SIGNUP=1` and no `NEXTAUTH_SECRET` in the shell, the end-to-end fixture signs up test children through the real API against the dev database (needs `E2E_LOCAL_PIN` and `E2E_LOCAL_STUDENTS`, a file outside the repo). Tokens stay in memory. CI sets `NEXTAUTH_SECRET` and never takes this path |
 
 ## UI/UX Rules — CRITICAL
 
@@ -79,20 +84,27 @@ When adding JSON files to `data/`:
 - **On correct:** "Great job! ⭐", "You got it! 🎯", "Excellent thinking! 🧠"
 
 ### Mobile-First Design
+`design/DESIGN.md` is the source of truth for the look (the Notebook look), its tokens and its shared parts. In short:
 - Minimum touch target: 48px height for all buttons
-- `max-w-lg mx-auto px-4` centered container
-- Sticky header: `bg-duo-dark px-4 py-4`
-- Cards: `bg-white rounded-2xl p-4 border border-gray-100 shadow-sm`
-- Transitions: `active:scale-[0.98] transition-transform`
-- Loading: `animate-pulse` skeletons
+- Layout: the app shell wraps every page in `PageColumn` (a centred 560px column). A page with its own wide layout
+  renders `<WidePage>` with `Panes` (browsing) or `Stage` + `ActionBar` (practice, lessons, tests). Only `tab:`
+  (700px) and `lap:` (1360px) for layout changes. No `max-w-lg` (the old phone column)
+- Header: `PageHeader` (sticky ink bar on a phone, a title on the paper from `tab`)
+- Cards: `Card` (white, 2px `line` outline, `rounded-card`); `pop` for the one main card in a pane
+- Buttons: `Button` and `IconButton`; a press moves 2px and shrinks the hard shadow
+- Pictures: `Icon` and `TopicSticker`, never emoji as icons; topic colours from `topicClasses(id)`
+- Colour and type from tokens only: no hex in `.tsx`, no `text-xs`, `text-sm`, `text-[Npx]` or `uppercase`
+- Loading: `LoadingState` (`motion-safe:animate-pulse` skeletons)
 - Page entry: `animate-fade-in`
-- Bottom padding: `pb-24` (for BottomNav)
+- Fixed bars and bottom padding use the shell variables (`--shell-bottom`, `--shell-left`; `design/DESIGN.md` section 2)
+- `duo-*` and `gray-*` are legacy aliases: not for new code
 
 ### Accessibility
-- `aria-hidden="true"` on decorative emojis
+- `aria-hidden="true"` on decorative icons, SVG and emojis
 - `aria-label` on icon-only buttons and inputs
 - WCAG contrast: avoid `text-white/30`, use `/60` or `/70` minimum
 - `@media (prefers-reduced-motion: reduce)` in `globals.css`
+- Focus ring, dialogs (`useDialogFocus`) and live regions: see `design/DESIGN.md` section 8
 
 ## Safety & Content Rules (NON-NEGOTIABLE)
 
