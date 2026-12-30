@@ -55,11 +55,8 @@ export default function TopicSticker({
   const name: IconName = icon ?? (topic !== undefined ? topicIconName(topic) : 'book');
   const px = PX[size];
   const ring = size === 'sm' ? 'border-2' : 'border-[3px]';
-  const shadow = quiet
-    ? 'shadow-[0_0_0_2px_var(--color-ink)]'
-    : size === 'sm'
-      ? 'shadow-[0_0_0_2px_var(--color-ink),2px_3px_0_2px_var(--color-ink)]'
-      : 'shadow-[0_0_0_2px_var(--color-ink),3px_4px_0_2px_var(--color-ink)]';
+  // Ring and shadow come from the look (shadow.sticker*: ink ring and hard offset in Notebook).
+  const shadow = quiet ? 'shadow-sticker-quiet' : size === 'sm' ? 'shadow-sticker-sm' : 'shadow-sticker';
   const style = { width: px, height: px, '--icon-fill': 'var(--color-card)' } as CSSProperties;
   const a11y = title ? { role: 'img' as const, 'aria-label': title } : { 'aria-hidden': true as const };
 

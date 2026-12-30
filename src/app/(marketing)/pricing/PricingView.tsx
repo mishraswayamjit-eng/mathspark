@@ -365,7 +365,7 @@ export default function PricingView() {
               </div>
 
               {/* CTA footer */}
-              <div className="bg-ink [--focus-ring:var(--color-sparky)] rounded-card border-2 border-ink p-6 text-center tab:mt-[60px]">
+              <div className="bg-ink [--focus-ring:var(--color-focus-ring-dark)] rounded-card border-2 border-ink p-6 text-center tab:mt-[60px]">
                 <p className="text-white font-display text-heading mb-1">Ready to get started?</p>
                 <p className="text-white/70 text-label mb-4">Join thousands of Grade 4 students mastering IPM maths</p>
                 <Link href="/auth/register" className={buttonClass({ full: true, className: 'border-white' })}>

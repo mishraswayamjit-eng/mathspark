@@ -558,7 +558,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
               type="button"
               onClick={startRecording}
               aria-label="Start speaking"
-              className="w-20 h-20 rounded-full grid place-items-center bg-action text-card border-2 border-ink shadow-hard-sm transition-[transform,box-shadow] active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs [--icon-fill:transparent]"
+              className="w-20 h-20 rounded-full grid place-items-center bg-action text-card border-2 border-ink ui-edge ui-press transition-[transform,box-shadow] [--icon-fill:transparent]"
             >
               <Icon name="mic" size={40} />
             </button>

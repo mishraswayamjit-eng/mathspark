@@ -116,6 +116,12 @@ const config: Config = {
         // Every card at rest, and the one emphasised card per screen.
         card:      shadow('card'),
         pop:       shadow('pop'),
+        // Stickers and route marks (TopicSticker, StopMark), the bottom sheet.
+        sticker:         shadow('sticker'),
+        'sticker-sm':    shadow('sticker-sm'),
+        'sticker-quiet': shadow('sticker-quiet'),
+        'stop-next':     shadow('stop-next'),
+        sheet:           shadow('sheet'),
       },
       colors: {
         // ── Role tokens (use these) ────────────────────────────────────────
@@ -125,7 +131,8 @@ const config: Config = {
         soft:    color('soft'),
         // line: dividers and quiet borders. line-strong: outlines that must
         // be seen (ink in Notebook). edge: the edge under a plain button.
-        line:    { DEFAULT: color('line'), strong: color('line-strong') },
+        // line-control: a quiet control's outline at rest (icon buttons).
+        line:    { DEFAULT: color('line'), strong: color('line-strong'), control: color('line-control') },
         edge:    color('edge'),
         action:  { DEFAULT: color('action'), dark: color('action-dark'), edge: color('action-edge'), soft: accent('action-soft') },
         success: { DEFAULT: color('success'), soft: color('success-soft'), edge: color('success-edge') },

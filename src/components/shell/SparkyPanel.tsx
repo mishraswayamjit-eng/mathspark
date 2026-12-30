@@ -251,7 +251,7 @@ export function PanelFrame({
       className={
         'focus:outline-none ' +
         (className ||
-        `fixed z-[70] flex flex-col bg-paper border-ink animate-slide-up bottom-0 left-[var(--shell-left,0px)] right-0 mx-auto rounded-t-card border-t-2 border-x-2 shadow-[0_-4px_0_rgb(var(--color-ink-rgb)/0.12)] tab:max-w-[640px] ${
+        `fixed z-[70] flex flex-col bg-paper border-ink animate-slide-up bottom-0 left-[var(--shell-left,0px)] right-0 mx-auto rounded-t-card border-t-2 border-x-2 shadow-sheet tab:max-w-[640px] ${
           tall ? 'h-[88dvh]' : 'h-[56dvh]'
         } lap:left-auto lap:right-4 lap:bottom-4 lap:mx-0 lap:w-[400px] lap:max-w-none lap:h-[min(78dvh,700px)] lap:rounded-card lap:border-2 lap:shadow-hard-lg`)
       }
@@ -286,7 +286,7 @@ export function PanelHeader({
 }) {
   // A compact bar, not PageHeader: this is a sheet over a page that has its own header.
   return (
-    <div className="bg-ink pl-4 pr-2 min-h-[64px] py-2 flex items-center gap-1 flex-shrink-0 rounded-t-card [--sparky-line:white]">
+    <div className="bg-night pl-4 pr-2 min-h-[64px] py-2 flex items-center gap-1 flex-shrink-0 rounded-t-card [--sparky-line:white]">
       <Sparky mood="hello" size={32} />
       <div className="flex-1 min-w-0 ml-1">
         <p className="text-card font-display text-title truncate">Sparky</p>

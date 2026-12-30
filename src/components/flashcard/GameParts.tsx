@@ -404,7 +404,7 @@ export function GameOption({
         ? 'bg-retry-soft border-retry'
         : state === 'faded'
           ? 'bg-card border-line opacity-50'
-          : 'bg-card border-ink shadow-hard-sm hover:bg-soft active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs';
+          : 'bg-card border-ink ui-edge ui-press hover:bg-soft';
   const letter =
     state === 'right'
       ? 'bg-success text-card border-success'

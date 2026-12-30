@@ -42,7 +42,7 @@ export default function VoiceSettingsButton({
       ? "Sparky's voice is off. Open voice settings"
       : "Sparky's voice is on. Open voice settings";
   const triggerCls = tone === 'dark'
-    ? 'border-white/70 bg-transparent text-white hover:border-white [--icon-fill:transparent] [--focus-ring:var(--color-sparky)]'
+    ? 'border-white/70 bg-transparent text-white hover:border-white [--icon-fill:transparent] [--focus-ring:var(--color-focus-ring-dark)]'
     : 'border-line bg-card text-ink hover:border-ink [--icon-fill:transparent]';
   const close = useCallback(() => setOpen(false), []);
 

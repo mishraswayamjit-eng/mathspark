@@ -42,7 +42,7 @@ export interface BottomNavProps {
 }
 
 // The rail and sidebar draw on ink: focus rings there are sunflower, not indigo.
-const ON_INK_FOCUS = 'focus-visible:outline-sparky';
+const ON_INK_FOCUS = 'focus-visible:outline-focus-dark';
 
 function itemClass(active: boolean, focus: boolean, tabColour: string): string {
   const base =
@@ -166,7 +166,7 @@ function ShellNav({ from, focus, phoneHidden }: BottomNavProps & { from: string 
     // Phone: `contents`, so the <nav> inside is laid out on its own as the fixed
     // bottom bar and the rail-only parts are hidden. From `tab`: the fixed rail.
     <div
-      className={`${phoneHidden ? 'hidden' : 'contents'} tab:flex tab:flex-col tab:fixed tab:inset-y-0 tab:left-0 tab:z-50 tab:w-[96px] tab:bg-ink tab:[--focus-ring:var(--color-sparky)] tab:py-4 tab:pl-[10px] tab:overflow-y-auto tab:overflow-x-hidden scrollbar-hide ${
+      className={`${phoneHidden ? 'hidden' : 'contents'} tab:flex tab:flex-col tab:fixed tab:inset-y-0 tab:left-0 tab:z-50 tab:w-[96px] tab:bg-night tab:[--focus-ring:var(--color-focus-ring-dark)] tab:py-4 tab:pl-[10px] tab:overflow-y-auto tab:overflow-x-hidden scrollbar-hide ${
         focus ? '' : 'lap:w-[232px] lap:py-5 lap:pl-[14px]'
       }`}
     >

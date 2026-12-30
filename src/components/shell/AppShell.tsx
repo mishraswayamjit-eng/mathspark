@@ -1,6 +1,6 @@
 'use client';
 
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import BottomNav from '@/components/BottomNav';
 import PageColumn from '@/components/ui/PageColumn';
@@ -42,15 +42,6 @@ import { isAppChromeHidden, isBottomNavHidden, isFocusPath } from '@/lib/navVisi
 //                   "The floating Ask Sparky button")
 // Usage: `left-[var(--shell-left,0px)]`, `bottom-[var(--shell-bottom,0px)]`,
 // a toast centred on the content: `left-[calc(50%_+_var(--shell-left,0px)_/_2)]`.
-
-// Ring binding down the rail's edge (tablet and laptop): ink rings on a pale bar.
-const RINGS: CSSProperties = {
-  backgroundImage:
-    'radial-gradient(circle at 26px 20px, var(--color-ink) 0 5px, transparent 5.6px), ' +
-    'repeating-linear-gradient(to bottom, transparent 0 17.5px, rgb(var(--color-ink-muted-rgb) / 0.4) 17.5px 22.5px, transparent 22.5px 40px)',
-  backgroundSize: '40px 40px, 26px 100%',
-  backgroundRepeat: 'repeat-y, no-repeat',
-};
 
 export interface AppShellProps {
   children: ReactNode;
@@ -100,8 +91,7 @@ export default function AppShell({ children, overlays }: AppShellProps) {
           {/* Ring binding on the rail's edge (decoration). */}
           <div
             aria-hidden="true"
-            className="hidden tab:block fixed inset-y-0 left-[calc(var(--shell-left)_-_9px)] w-10 z-[51] pointer-events-none"
-            style={RINGS}
+            className="hidden tab:block fixed inset-y-0 left-[calc(var(--shell-left)_-_9px)] w-10 z-[51] pointer-events-none rail-binding"
           />
           {/* Pink margin line down the content's left edge (laptop sidebar only). */}
           {!focus && (

@@ -54,12 +54,12 @@ export default function IconButton({
     : pressed
       ? 'bg-action-soft border-ink [--icon-fill:var(--color-icon-action)]'
       : raised
-        ? 'border-ink shadow-hard-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs [--icon-fill:transparent]'
+        ? 'border-line-strong ui-edge ui-press [--icon-fill:transparent]'
         : 'hover:border-ink [--icon-fill:transparent]';
   const cls = [
     'ui-iconbtn shrink-0 rounded-control transition-[transform,box-shadow,border-color] duration-150',
     // On ink the indigo focus ring is too faint: sunflower instead.
-    onDark ? '[--focus-ring:var(--color-sparky)]' : '',
+    onDark ? '[--focus-ring:var(--color-focus-ring-dark)]' : '',
     raised || onDark || pressed || disabled ? '' : 'active:scale-95',
     look,
     disabled ? 'pointer-events-none' : '',

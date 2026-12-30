@@ -517,7 +517,7 @@ export default function LandingPage() {
       </main>
 
       {/* ── FOOTER ────────────────────────────────────────────────────────────── */}
-      <footer className="bg-ink [--focus-ring:var(--color-sparky)] px-4 tab:px-8 py-10 text-center">
+      <footer className="bg-ink [--focus-ring:var(--color-focus-ring-dark)] px-4 tab:px-8 py-10 text-center">
         <div className="flex items-center justify-center gap-2 mb-3 [--sparky-line:white]">
           <span aria-hidden="true"><Sparky size={30} mood="hello" /></span>
           <span className="text-white font-display text-title">MathSpark</span>

@@ -135,7 +135,7 @@ export default function TileBuildQuestion({ data, answered, onSubmit }: Props) {
                 className={`min-w-[52px] min-h-[48px] px-3 rounded-control border-2 text-body font-extrabold motion-safe:transition-[transform,box-shadow] ${
                   used
                     ? 'bg-soft border-dashed border-line text-ink-muted'
-                    : 'bg-card border-ink text-ink shadow-hard-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs'
+                    : 'bg-card border-ink text-ink ui-edge ui-press'
                 }`}
               >
                 <Piece text={tile} />

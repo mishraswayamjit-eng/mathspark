@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import ListRow, { StatusPill } from '@/components/ui/ListRow';
-import Icon, { type IconName } from '@/components/ui/Icon';
+import { type IconName } from '@/components/ui/Icon';
 import PencilPath from '@/components/ui/PencilPath';
 import Stamp from '@/components/ui/Stamp';
-import { topicClasses } from '@/data/topicColors';
+import StopMark from '@/components/ui/StopMark';
+import { topicClasses, topicFamily } from '@/data/topicColors';
 import { STOP_STATE_LABEL, type StopLink, type TopicStop } from '@/lib/learn/stops';
 
 // The stops of a topic page, in order (src/lib/learn/stops.ts decides them and
@@ -33,36 +34,9 @@ interface TopicStopsProps {
   chapters?: ReactNode;
 }
 
+// The stop's numbered mark: the shared StopMark (done in the family colour, next, later).
 function StopNode({ stop, topicId }: { stop: TopicStop<TopicStopLink>; topicId: string }) {
-  const tc = topicClasses(topicId);
-  if (stop.state === 'done') {
-    return (
-      <span
-        className={`w-12 h-12 shrink-0 rounded-full grid place-items-center border-[3px] border-card text-ink shadow-[0_0_0_2px_var(--color-ink),3px_4px_0_2px_var(--color-ink)] [--icon-fill:transparent] ${tc.bg}`}
-        aria-hidden="true"
-      >
-        <Icon name="check" size={24} />
-      </span>
-    );
-  }
-  if (stop.state === 'next') {
-    return (
-      <span
-        className="w-12 h-12 shrink-0 rounded-full grid place-items-center border-[3px] border-card bg-action text-white shadow-[0_0_0_2px_var(--color-ink),3px_4px_0_2px_var(--color-ink),0_0_0_8px_var(--color-action-soft)] [--icon-fill:transparent]"
-        aria-hidden="true"
-      >
-        <Icon name="play" size={22} />
-      </span>
-    );
-  }
-  return (
-    <span
-      className="w-12 h-12 shrink-0 rounded-full grid place-items-center bg-card border-2 border-dashed border-ink-muted font-display text-title text-ink-muted"
-      aria-hidden="true"
-    >
-      {stop.number}
-    </span>
-  );
+  return <StopMark number={stop.number} state={stop.state} family={topicFamily(topicId)} />;
 }
 
 function StopState({ stop, topicId }: { stop: TopicStop<TopicStopLink>; topicId: string }) {

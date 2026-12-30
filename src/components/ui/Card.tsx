@@ -61,7 +61,7 @@ export function cardClass(opts: CardClassOptions = {}): string {
     'ui-card',
     PAD[pad],
     pop ? 'ui-card-pop' : '',
-    fam ? `${topicFamilyClasses(fam).scope} border-ink shadow-[4px_4px_0_var(--t)]` : '',
+    fam ? `${topicFamilyClasses(fam).scope} border-line-strong ui-topic-shadow` : '',
     tape === 'topic' ? 'tape t2' : tape ? 'tape' : '',
     accent ? ACCENT[accent] : '',
     className,

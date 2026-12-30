@@ -85,7 +85,7 @@ const SQUARE_CLS: Record<SquareState, string> = {
 };
 
 /** A ring round the question on screen (a box shadow, so the focus outline stays free). */
-const CURRENT_RING = 'shadow-[0_0_0_3px_var(--color-card),0_0_0_5px_var(--color-ink)]';
+const CURRENT_RING = 'shadow-[0_0_0_3px_var(--color-card),0_0_0_5px_var(--color-line-strong)]';
 
 /** One numbered square per question. Tapping one goes to that question. */
 function NavigatorGrid({
@@ -383,9 +383,8 @@ export default function TestSessionView(props: TestSessionViewProps) {
       `relative w-full text-left rounded-card border-2 flex items-center gap-3 ${size} ` +
       'transition-[transform,box-shadow,background-color,border-color] duration-150';
     return selected
-      ? `${base} bg-action-soft border-action text-ink shadow-[3px_3px_0_var(--color-action)]`
-      : `${base} bg-card border-ink text-ink shadow-hard-sm hover:bg-action-soft ` +
-        'active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs';
+      ? `${base} bg-action-soft border-action text-ink ui-edge [--btn-edge:var(--color-action)]`
+      : `${base} bg-card border-ink text-ink ui-edge ui-press hover:bg-action-soft`;
   }
 
   const stage = (

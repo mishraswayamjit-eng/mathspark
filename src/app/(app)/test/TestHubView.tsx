@@ -177,7 +177,7 @@ export default function TestHubView({
                           type="button"
                           onClick={() => onStart({ type: 'pyq', year: p.year })}
                           disabled={busy !== null}
-                          className="w-full min-h-[76px] text-left flex items-center gap-3 rounded-card border-2 border-ink bg-card px-3.5 py-3 shadow-hard-sm transition-[transform,box-shadow,background-color] duration-150 hover:bg-action-soft active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs disabled:bg-soft disabled:border-line disabled:shadow-none disabled:active:translate-x-0 disabled:active:translate-y-0"
+                          className="w-full min-h-[76px] text-left flex items-center gap-3 rounded-card border-2 border-ink bg-card px-3.5 py-3 ui-edge ui-press transition-[transform,box-shadow,background-color] duration-150 hover:bg-action-soft disabled:bg-soft disabled:border-line disabled:shadow-none disabled:active:translate-x-0 disabled:active:translate-y-0"
                         >
                           <span className="w-10 h-10 rounded-note border-2 border-line bg-soft grid place-items-center shrink-0 text-ink" aria-hidden="true">
                             <Icon name="paper" size={24} tone="action" />
