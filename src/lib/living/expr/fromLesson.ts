@@ -40,7 +40,7 @@ import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import { answeredAt, assembleLesson, beatWriting, writesOf, type LivingLesson, type Written } from '../lessonParts';
 import type { ExprScene, ExprToken } from './types';
-import { buildExpressionScene, type ExprSceneInput } from './build';
+import { buildCompareScene, buildExpressionScene, buildGapScene, type ExprSceneInput } from './build';
 import { exprProblems } from './checks';
 import { apply, evaluate, evaluateText, lineText, numText, numValue, readExpression } from './tokens';
 
@@ -198,9 +198,17 @@ function anyExprLesson(
   // scene served before stays exactly as it was): the keyed answer names an expression, a run
   // of single steps written as one line, and a later line of the lesson that comes to the key.
   // (A later line goes before a run: a run can join two numbers that only look alike.)
-  return claimFromLesson(questionId, beats, correctOptionText)
+  const more = claimFromLesson(questionId, beats, correctOptionText)
     ?? lateFromLesson(questionId, beats, correctOptionText)
     ?? runFromLesson(questionId, beats, correctOptionText);
+  if (more) return more;
+  // Integer shapes added in Dec 2026, round 2 (design/living-maths/boards/integers-round2.md),
+  // tried last so every scene served before stays exactly as it was: moves with negative
+  // numbers that start later in the lesson, gaps through 0, and comparing on the line.
+  if (node === undefined || node === 'gr5_integers') {
+    return laterIntegerFromLesson(questionId, beats, correctOptionText) ?? compareFromLesson(questionId, beats, correctOptionText);
+  }
+  return null;
 }
 
 function ladderFromLesson(
@@ -849,4 +857,267 @@ function lateFromLesson(questionId: string, beats: TeachBeat[], correctOptionTex
     return assembleLesson(beats, scene, { beat: w.beat, op: w.op });
   }
   return null;
+}
+
+// ── Integer scenes, round 2: later moves and gaps through 0 ──────────────────
+//
+// Tried only when every path above makes nothing, and only in the integers chapter, so no
+// scene served before changes. The scene may start at a later line of the lesson than its
+// first line of maths (the lesson's beats before it play as written): the first line, in
+// order, that is either
+//   - a gap through 0: "8 + 14 = 22", where the lesson shows the numbers are the distances
+//     of a point below 0 (−8) and a point above it (14) from 0: it writes "14 − (−8) = 22",
+//     or a label before it names "−8" and "14" while the beat's words go "to 0"; or
+//   - a run of moves ("100 − 115 = −15", "−10 + 4 = −6", "−6 − 2 = −8") with a negative
+//     number in it, each line starting where the last ended (on a strip whose marks go up in
+//     5s or more when the hops are long).
+// The line must be the first its beat writes, on a beat that asks nothing (so the scene never
+// skips a line nobody said, or a question of the lesson's); a run does not go on past a beat
+// that asks something. The scene ends on the keyed answer, or hands back to the lesson's own
+// ending at the line where the lesson wrote the scene's value, standing in for every line the
+// lesson writes up to there.
+
+/** "8 + 14 = 22": whole numbers, a gap through 0 when the lesson shows it is one. */
+const GAP_LINE = /^(\d+) \+ (\d+) = (\d+)$/;
+
+/** The signed numbers in a line of text: "Ant at −14. Beetle at 6" → ["−14", "6"]; "+14" → "14". */
+function signedNumbersIn(text: string): string[] {
+  const out: string[] = [];
+  const re = /(^|[^\d.])([+−-]?)(\d+)(?![\d.])/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) out.push((m[2] === '−' || m[2] === '-' ? '−' : '') + m[3]);
+  return out;
+}
+
+export function laterIntegerFromLesson(
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+): LivingLesson<ExprScene> | null {
+  // Trap lessons: the lesson crosses out its own working.
+  if (beats.some((b) => (b.board ?? []).some((op) => op.op === 'strike'))) return null;
+  const answered = answeredAt(beats);
+  const writes = writesOf(beats);
+  const end = answered >= 0 ? answered : beats.length - 1;
+  for (const w of writes) {
+    if (w.label || w.beat > end) continue;
+    // The first line its beat writes, on a beat that asks nothing.
+    if (writes.find((x) => x.beat === w.beat) !== w || beats[w.beat].ask) continue;
+    const lesson = gapAt(questionId, beats, correctOptionText, writes, w, answered)
+      ?? movesAt(questionId, beats, correctOptionText, writes, w, answered);
+    if (lesson) return lesson;
+  }
+  return null;
+}
+
+/** Every line written from `w` up to the end of beat `last`. */
+function writtenThrough(writes: Written[], w: Written, last: number): Written[] {
+  return writes.filter((x) => (x.beat > w.beat || (x.beat === w.beat && x.op >= w.op)) && x.beat <= last);
+}
+
+/** The scene ends on the key, or hands back to the lesson's own ending after beat `reached`. */
+function endOrHandBack(
+  beats: TeachBeat[],
+  scene: ExprScene,
+  w: Written,
+  keyed: boolean,
+  reached: number,
+  answered: number,
+): LivingLesson<ExprScene> | null {
+  const at = { beat: w.beat, op: w.op };
+  if (keyed) return assembleLesson(beats, scene, at);
+  if (reached >= beats.length - 1) return null;
+  if (answered >= 0 && answered <= reached) return null;
+  return assembleLesson(beats, scene, at, reached);
+}
+
+/** A gap through 0 written "A + B = C" at `w`. */
+function gapAt(
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+  writes: Written[],
+  w: Written,
+  answered: number,
+): LivingLesson<ExprScene> | null {
+  const m = GAP_LINE.exec(w.text.trim());
+  if (!m) return null;
+  const [, a, b, c] = m;
+  if (Number(a) === 0 || Number(b) === 0 || Number(a) + Number(b) !== Number(c)) return null;
+  // The lesson shows these are the distances of −A and B from 0.
+  const minus = new RegExp(`^${b} − \\(−${a}\\) = ${c}$`);
+  const writesMinus = writes.some((x) => minus.test(x.text.replace(/-/g, '−').trim()));
+  const labelled = writes.some((x) => x.label && (x.beat < w.beat || (x.beat === w.beat && x.op < w.op))
+    && signedNumbersIn(x.text).includes('−' + a) && signedNumbersIn(x.text).includes(b));
+  const throughZero = /\bto (0|zero)\b/.test(beats[w.beat].say);
+  if (!writesMinus && !(labelled && throughZero)) return null;
+
+  const value = R.q(Number(c));
+  const keyed = keyedPlainly(correctOptionText, value);
+  const scene = buildGapScene({ id: questionId, low: '−' + a, high: b, ...(keyed ? {} : { reach: true }) });
+  if (!scene || exprProblems(scene).length > 0) return null;
+  // The scene stands in for every line written in its beat: the gap, and its take-away form.
+  const lines = new Set([w.text.trim(), `${b} − (−${a}) = ${c}`]);
+  if (!writtenThrough(writes, w, w.beat).every((x) => lines.has(x.text.replace(/-/g, '−').trim()))) return null;
+  return endOrHandBack(beats, scene, w, keyed, w.beat, answered);
+}
+
+/** A run of moves starting at `w`, with a negative number in it. */
+function movesAt(
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+  writes: Written[],
+  w: Written,
+  answered: number,
+): LivingLesson<ExprScene> | null {
+  const from = writes.indexOf(w);
+  const parts: string[] = [];
+  const values: Q[] = [];
+  const lineBeats: number[] = [];
+  const nums: Q[] = [];
+  let at: Q | null = null;
+  for (let i = from; i < writes.length; i++) {
+    const x = writes[i];
+    if (x.label) break;
+    const mm = MOVE.exec(x.text.replace(/-/g, '−').trim());
+    if (!mm) break;
+    let a: Q;
+    let b: Q;
+    let c: Q;
+    try {
+      a = numValue(mm[1]);
+      b = numValue(mm[3]);
+      c = numValue(mm[4]);
+    } catch {
+      break;
+    }
+    if (at && !R.eq(a, at)) break;
+    // A run does not go on past a beat that asks something.
+    const prevBeat = lineBeats.length > 0 ? lineBeats[lineBeats.length - 1] : x.beat;
+    if (beats.slice(prevBeat + 1, x.beat + 1).some((bt) => bt.ask)) break;
+    // The lesson's own line must be true.
+    if (!R.eq(mm[2] === '+' ? R.add(a, b) : R.sub(a, b), c)) return null;
+    if (!at) {
+      parts.push(mm[1].startsWith('(') ? mm[1].slice(1, -1) : mm[1]);
+      nums.push(a);
+    }
+    parts.push(mm[2], mm[3].startsWith('−') ? `(${mm[3]})` : mm[3]);
+    nums.push(b, c);
+    values.push(c);
+    lineBeats.push(x.beat);
+    at = c;
+    const op = (beats[x.beat].board ?? [])[x.op];
+    if (op && op.op === 'write' && op.tone === 'answer') break;
+  }
+  if (values.length === 0) return null;
+  const keyedAll = keyedPlainly(correctOptionText, values[values.length - 1]);
+  // Not ending on the key: only the lines before the beat where the lesson writes its answer.
+  let n = values.length;
+  if (!keyedAll && answered >= 0) n = lineBeats.filter((bt) => bt < answered).length;
+  if (n < 1) return null;
+  const start = parts.slice(0, 1 + 2 * n).join(' ');
+  if (!nums.slice(0, 1 + 2 * n).some((v) => R.sign(v) < 0)) return null;
+  const reached = lineBeats[n - 1];
+  const keyed = keyedAll && n === values.length;
+  const say = n === 1
+    ? `Let us do this one with hops on the number line.`
+    : `Let us write all the moves in one line, and make them one at a time.`;
+  const scene = buildExpressionScene({ id: questionId, start, integers: true, scale: true, ...(keyed ? {} : { reach: true }), firstSay: say });
+  if (!scene || !scene.numberLine || exprProblems(scene).length > 0) return null;
+  // Every line of the ladder is a running value the lesson itself wrote.
+  const solving = scene.lines.filter((l) => (l.kind ?? 'solve') === 'solve');
+  const leftValues = solving.map((l) => (l.tokens[0]?.kind === 'num' ? numValue(l.tokens[0].text) : null));
+  const split = scene.lines.some((l) => l.kind === 'split');
+  if (split) {
+    // A single move split to make zero: "0 + 3" and then the lesson's own value.
+    if (n !== 1 || !leftValues[leftValues.length - 1] || !R.eq(leftValues[leftValues.length - 1] as Q, values[0])) return null;
+  } else if (leftValues.length !== n || !leftValues.every((v, i) => v && R.eq(v, values[i]))) return null;
+  // The scene stands in for every line the lesson writes from its start to where it hands back.
+  if (writtenThrough(writes, w, reached).length !== n) return null;
+  return endOrHandBack(beats, scene, w, keyed, reached, answered);
+}
+
+// ── Compare scenes: the greatest, the least, or a statement, by place on the line ──
+//
+// The question lists the numbers in its first label ("Greatest:  −9,  −4,  −6,  −12",
+// "Coldest:  −1°C,  −10°C,  2°C,  0°C"), or the keyed answer is a statement about two numbers
+// ("−5 < −2"). The lesson must itself put them on a number line: it writes a piece of the line
+// (numbers that grow left to right) holding every one of them. The scene starts at the first
+// line the lesson writes after the question's own lines (on a beat that asks nothing) and ends
+// on the keyed answer, so every line the lesson writes from there to its answer must be a piece
+// of the number line, the scene's own order line, or the answer itself (naming only the listed
+// numbers or 0). Lessons that cross out lines before their answer get no scene.
+
+/** The question's words for the greatest and the least of a list. */
+const COMPARE_WORDS: Record<string, 'greatest' | 'least'> = {
+  greatest: 'greatest', largest: 'greatest', biggest: 'greatest', highest: 'greatest', warmest: 'greatest', hottest: 'greatest',
+  least: 'least', smallest: 'least', lowest: 'least', coldest: 'least',
+};
+
+/** "−12   −9   −6   −4   0", "−10 < −1 < 0 < 2": numbers that grow from left to right. */
+function pieceOfLine(text: string): number[] | null {
+  if (/[a-zA-Z]/.test(text.replace(/°C/g, ''))) return null;
+  if (!/^[\s−\-\d<°C]+$/.test(text)) return null;
+  const nums = signedNumbersIn(text).map((t) => Number(t.replace('−', '-')));
+  if (nums.length < 2 || nums.some((v, i) => i > 0 && v <= nums[i - 1])) return null;
+  return nums;
+}
+
+export function compareFromLesson(
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+): LivingLesson<ExprScene> | null {
+  const writes = writesOf(beats);
+  const answered = answeredAt(beats);
+  if (answered < 0 || writes.length === 0) return null;
+  // Trap lessons: lines crossed out before the answer.
+  if (beats.slice(0, answered + 1).some((b) => (b.board ?? []).some((op) => op.op === 'strike'))) return null;
+  const given = writes[0];
+  if (!given.label) return null;
+
+  let numbers: string[];
+  let ask: 'greatest' | 'least' | 'statement';
+  let word: string | undefined;
+  let statement: string | undefined;
+  const listed = /^\s*([A-Za-z]+)\s*:\s*(.+)$/.exec(given.text);
+  const keyStatement = /^\s*([−-]?\d+)\s*([<>])\s*([−-]?\d+)\s*$/.exec(correctOptionText);
+  if (listed && COMPARE_WORDS[listed[1].toLowerCase()]) {
+    const items = listed[2].split(',').map((x) => x.trim());
+    const units = items.map((x) => /°C$/.test(x));
+    if (units.some((u) => u !== units[0])) return null;
+    if (!items.every((x) => /^[−-]?\d+(\s*°C)?$/.test(x))) return null;
+    numbers = items.map((x) => x.replace(/\s*°C$/, '').replace('-', '−'));
+    word = listed[1].toLowerCase();
+    ask = COMPARE_WORDS[word];
+    const vals = numbers.map((x) => numValue(x));
+    const extreme = vals.reduce((m, v) => ((ask === 'least' ? R.cmp(v, m) < 0 : R.cmp(v, m) > 0) ? v : m));
+    if (!keyedPlainly(correctOptionText, extreme)) return null;
+  } else if (keyStatement) {
+    numbers = [keyStatement[1].replace('-', '−'), keyStatement[3].replace('-', '−')];
+    ask = 'statement';
+    statement = `${numbers[0]} ${keyStatement[2]} ${numbers[1]}`;
+  } else return null;
+
+  // The scene starts at the first line written after the question's own lines.
+  const w = writes.find((x) => x.beat > given.beat);
+  if (!w || w.beat > answered || beats[w.beat].ask) return null;
+  const values = numbers.map((x) => Number(x.replace('−', '-')));
+  const rest = writes.filter((x) => (x.beat > w.beat || (x.beat === w.beat && x.op >= w.op)) && x.beat <= answered);
+  // The lesson puts them on a number line itself.
+  if (!rest.some((x) => { const p = pieceOfLine(x.text); return !!p && values.every((v) => p.includes(v)); })) return null;
+
+  const scene = buildCompareScene({ id: questionId, numbers, ask, ...(word && word !== ask ? { word } : {}), ...(statement ? { statement } : {}) });
+  if (!scene || exprProblems(scene).length > 0) return null;
+  // Every line from the start to the answer: a piece of the line, the order line, or the answer.
+  const allowed = new Set([...values, 0]);
+  const ok = rest.every((x) => {
+    if (pieceOfLine(x.text)) return true;
+    if (x.text.trim() === scene.lines[1].text) return true;
+    const op = (beats[x.beat].board ?? [])[x.op];
+    return op && op.op === 'write' && op.tone === 'answer' && signedNumbersIn(x.text).every((t) => allowed.has(Number(t.replace('−', '-'))));
+  });
+  if (!ok) return null;
+  return assembleLesson(beats, scene, { beat: w.beat, op: w.op });
 }

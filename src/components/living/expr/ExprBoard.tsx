@@ -145,6 +145,8 @@ function face(t: ExprToken): ReactNode {
     case 'open': return <span data-glyph="">{t.glyph}</span>;
     case 'close': return <span data-glyph="">{t.glyph}</span>;
     case 'sq': return <span className="relative -top-[0.55em] pl-[0.04em] text-[0.72em] leading-none">2</span>;
+    case 'rel': return <span className="mx-[0.22em]">{t.rel}</span>;
+    case 'sep': return <span className="mr-[0.2em]">,</span>;
   }
 }
 
@@ -161,6 +163,8 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
   const [wrapW, setWrapW] = useState<number | null>(null);
   /** The board's height when the last move measured it, and a nudge to measure again. */
   const measuredRef = useRef(0);
+  /** Measures the camera again for the move on show (set by each move). */
+  const cameraRef = useRef<(() => void) | null>(null);
   const [layoutTick, setLayoutTick] = useState(0);
   const frameRef = useRef<HTMLDivElement>(null);
   /** The stage layout is on (STAGE_CSS decides; the board reads it when it fits itself). */
@@ -233,16 +237,23 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       setWrapW(wrap ? avail : null);
     };
     fit();
-    const ro = new ResizeObserver(fit);
+    const ro = new ResizeObserver(() => {
+      fit();
+      cameraRef.current?.();
+    });
     ro.observe(stage);
     // With reduced motion the app's stylesheet gives every element a tiny transition,
     // so a new font size can still be settling when a move measures the board. If the
     // board ends up a different size from what the move measured, measure again.
     const settled = new ResizeObserver(() => {
       if (Math.abs(board.offsetHeight - measuredRef.current) > 1) setLayoutTick((t) => t + 1);
+      else cameraRef.current?.();
     });
     settled.observe(board);
+    let live = true;
+    document.fonts?.ready.then(() => { if (live) cameraRef.current?.(); });
     return () => {
+      live = false;
       ro.disconnect();
       settled.disconnect();
     };
@@ -448,8 +459,10 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
 
     // The camera: keep the line being worked on in the lower part, so the lines above stay in view.
     measuredRef.current = board.offsetHeight;
-    const row = rowEl(state.current);
-    if (row) {
+    /** Where the camera puts the board for this move, measured now (null: no line to follow). */
+    const cameraTarget = (): number | null => {
+      const row = rowEl(state.current);
+      if (!row) return null;
       const rb = boxOf(row);
       const stageH = stage.clientHeight;
       const boardH = board.offsetHeight;
@@ -475,15 +488,36 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
           const top = boxOf(el).y;
           if (bottom - top <= stageH - 40) { target = Math.max(target, 24 - top); break; }
         }
+        // Before anything is written on the new line, the child is still reading the line before:
+        // when it and the next line's place cannot both be in view, the line before wins.
+        const written = cursor.line !== state.current || scene.lines[cursor.line].frames.slice(0, cursor.frame + 1).some((f) => (f.show ?? []).length > 0);
+        if (!written && before) {
+          const top = boxOf(before).y;
+          if (rb.y + rb.h - top <= stageH - 32) target = Math.max(target, 24 - top);
+        }
         // The line being worked on is always clear of the fade.
         target = Math.max(target, 24 - rb.y);
       }
+      return target;
+    };
+    const target = cameraTarget();
+    if (target !== null) {
       const from = Number(board.dataset.camY ?? target);
       board.dataset.camY = String(target);
       gsap.set(board, { y: from });
       if (forward && from !== target) track(gsap.to(board, { y: target, duration: 0.8, ease: 'power2.inOut' }));
       else gsap.set(board, { y: target });
     }
+    // The stage or the board can change size after this move measured them (the order-of-jobs band
+    // or the strip settling, the web font arriving) with nothing for the move to redo: the camera
+    // then measures again, so the line being worked on never ends up out of view.
+    cameraRef.current = () => {
+      const again = cameraTarget();
+      if (again === null || Math.abs(again - Number(board.dataset.camY ?? again)) <= 1) return;
+      gsap.killTweensOf(board, 'y');
+      board.dataset.camY = String(again);
+      gsap.set(board, { y: again });
+    };
 
     if (!forward) {
       overlay.innerHTML = '';

@@ -26,6 +26,8 @@ export interface StripState {
   at: number | null;
   /** Every hop made so far, oldest first, with the cursor of the frame that made it. */
   hops: Array<{ hop: ExprHop; line: number; frame: number }>;
+  /** Gap scenes: the two ends pinned on the strip so far. */
+  pins: number[];
 }
 
 /** Exact values as the scene writes them ("−6") as numbers for drawing. */
@@ -34,13 +36,14 @@ export function stripNumber(text: string): number {
 }
 
 export function exprStripAt(scene: ExprScene, cursor: Cursor): StripState {
-  const out: StripState = { at: null, hops: [] };
+  const out: StripState = { at: null, hops: [], pins: [] };
   for (let l = 0; l <= cursor.line && l < scene.lines.length; l++) {
     const frames = scene.lines[l].frames;
     const last = l < cursor.line ? frames.length - 1 : Math.min(cursor.frame, frames.length - 1);
     for (let f = 0; f <= last; f++) {
       const frame = frames[f];
       if (frame.marker !== undefined) out.at = stripNumber(frame.marker);
+      if (frame.pins) out.pins = frame.pins.map(stripNumber);
       if (frame.hop) {
         out.hops.push({ hop: frame.hop, line: l, frame: f });
         out.at = stripNumber(frame.hop.to);
