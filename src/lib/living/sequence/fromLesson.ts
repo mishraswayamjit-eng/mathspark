@@ -36,7 +36,7 @@ import { parseTerm, Refuse, refuse } from './num';
 import { theRule, tryMultiply, type Term } from './rule';
 import { mixedRouteAgrees, readSequenceMixed } from './fromLessonMixed';
 import { builtRouteAgrees, readSequenceBuilt } from './fromLessonBuilt';
-import { offsetsRouteAgrees, readSequenceOffsets } from './fromLessonOffsets';
+import { offsetsRouteAgrees, readCountedPlace, readSequenceOffsets, type OffsetsRead } from './fromLessonOffsets';
 import type { SequenceScene } from './types';
 
 /** Chapters (topic-tree nodes) whose questions get the general sequence reader. Grade 5 only for now (lead's ruling 6). */
@@ -83,7 +83,7 @@ export function whyNotSequenceLesson(questionId: string, beats: TeachBeat[], cor
  * round three), so nothing served before changes.
  */
 function makeAny(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<SequenceScene> {
-  if (node !== undefined && OFFSET_SEQUENCE_NODES.has(node)) return makeOffsets(questionId, beats);
+  if (node !== undefined && OFFSET_SEQUENCE_NODES.has(node)) return makeOffsets(questionId, beats, correctOptionText);
   try {
     return make(questionId, beats, correctOptionText, node);
   } catch (e) {
@@ -98,8 +98,19 @@ function makeAny(questionId: string, beats: TeachBeat[], correctOptionText: stri
 }
 
 /** Steps from a start (gr5_placevalue): the scene rings how far, and the lesson's own ending takes it on. */
-function makeOffsets(questionId: string, beats: TeachBeat[]): LivingLesson<SequenceScene> {
-  const read = readSequenceOffsets(questionId, beats);
+function makeOffsets(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SequenceScene> {
+  let read: OffsetsRead;
+  try {
+    read = readSequenceOffsets(questionId, beats);
+  } catch (e) {
+    if (!(e instanceof Refuse)) throw e;
+    try {
+      return makeCountedPlace(questionId, beats, correctOptionText);
+    } catch (e2) {
+      if (e2 instanceof Refuse) throw new Refuse(`${e.message}; counted: ${e2.message}`);
+      throw e2;
+    }
+  }
   const scene = buildSequenceScene(read.input);
   if (!scene) refuse('the generator refused');
   const problems = sequenceProblems(scene);
@@ -107,6 +118,19 @@ function makeOffsets(questionId: string, beats: TeachBeat[]): LivingLesson<Seque
   if (!offsetsRouteAgrees(scene, beats, read)) refuse('the lesson works a different route');
   if (scene.expect.printed.join('|') !== String(2 * (read.input.target ?? 0) - 1)) refuse('the scene does not ring the steps the lesson puts on the start');
   return assembleLesson(beats, scene, read.start, read.reached);
+}
+
+/** A far term counted from a number (gr5_placevalue): the lesson's own route, ending on the key. */
+function makeCountedPlace(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SequenceScene> {
+  const { input, start } = readCountedPlace(questionId, beats);
+  const scene = buildSequenceScene(input);
+  if (!scene) refuse('the generator refused');
+  const problems = sequenceProblems(scene);
+  if (problems.length > 0) refuse('the scene has problems: ' + problems[0]);
+  if (!mixedRouteAgrees(scene, beats)) refuse('the lesson works a different route');
+  const keyed = keyedTerms(correctOptionText);
+  if (!keyed || keyed.join('|') !== scene.expect.printed.join('|')) refuse('the key is not the scene\'s answer');
+  return assembleLesson(beats, scene, start);
 }
 
 function makeBuilt(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SequenceScene> {

@@ -8,7 +8,10 @@
  *                       and its count "25 − 1 = 24", "24 × 2 = 48", "1 + 48 = 49": the strip
  *                       is the steps 1, 3, 5, … from the start and the far term is how far the
  *                       25th is. The lesson then writes "25th odd: (f − 9) + 49" and its own
- *                       ending puts the steps back on the start (the key is a letter sum).
+ *                       ending puts the steps back on the start (the key is a letter sum);
+ *   counted             "the 27th even number after 27" and straight after it the run the lesson
+ *                       walks, "28, 30, 32, 34, …": a far term counted from the nearest even
+ *                       (odd) number, as in gr5_mixed (fromLessonMixed.ts), ending on the key.
  *
  * The lesson must work the scene's route: its three count lines are exactly the scene's rows,
  * they are the only working between its steps and its "25th odd:" line, and that line adds (or,
@@ -19,13 +22,14 @@
 import type { TeachBeat } from '@/lib/teach/types';
 import { answeredAt, writesOf, type Written } from '../lessonParts';
 import { refuse } from './num';
-import type { SequenceRead } from './fromLesson';
+import { findRun, type SequenceRead } from './fromLesson';
 import type { SeqOffsets, SequenceScene } from './types';
 
 const ASK = /^\((.+)\) is (even|odd|a 2-digit prime)\. The (\d+)(?:st|nd|rd|th) (even|odd) number (before|after) it\?$/;
 const PRIME_ODD = /^2-digit prime, so \((.+)\) is odd$/;
 const STEP = /^(1st|2nd|3rd) (even|odd): start ([+−]) (\d+)$/;
 const AT = /^(\d+)(?:st|nd|rd|th) (even|odd): (\(.+\)) ([+−]) (\d+)$/;
+const COUNTED_PLACE = /^the (\d+)(?:st|nd|rd|th) (even|odd) number (before|after) (\d+)$/;
 /** A finished sum: "25 − 1 = 24". */
 const SUM = /^\d+(?: [−+×÷] \d+)+ = \d+$/;
 
@@ -85,6 +89,29 @@ export function readSequenceOffsets(questionId: string, beats: TeachBeat[]): Off
     input: { id: questionId, mode: 'far', target, terms: [1, 3, 5].map((v, k) => ({ pos: k + 1, text: String(v) })), offsets },
     start: { beat: steps[0].beat, op: steps[0].op },
     reached: at.beat,
+  };
+}
+
+/** "the 27th even number after 27", then the run the lesson walks straight after it. */
+export function readCountedPlace(questionId: string, beats: TeachBeat[]): SequenceRead {
+  const answered = answeredAt(beats);
+  if (answered < 0) refuse('the lesson never writes its answer');
+  const writes = writesOf(beats).filter((w) => w.beat < answered).map((w) => ({ ...w, text: norm(w.text) }));
+  const asks = writes.filter((w) => COUNTED_PLACE.test(w.text));
+  if (asks.length !== 1) refuse('no "the Nth even (odd) number after a number" line');
+  const m = COUNTED_PLACE.exec(asks[0].text)!;
+  const next = writes.find((x) => after(asks[0], x));
+  const run = next ? findRun(next.text) : null;
+  if (!next || !run || !run.ellipsis || run.end || run.items.some((it) => it.gap || !/^\d+$/.test(it.text)) || run.label || run.rest) {
+    refuse('the lesson does not walk the run straight after the question');
+  }
+  return {
+    input: {
+      id: questionId, mode: 'far', target: Number(m[1]),
+      terms: run.items.map((it, k) => ({ pos: k + 1, text: it.text })),
+      counted: { from: Number(m[4]), kind: m[2] as 'even' | 'odd', dir: m[3] as 'before' | 'after' },
+    },
+    start: { beat: next.beat, op: next.op },
   };
 }
 

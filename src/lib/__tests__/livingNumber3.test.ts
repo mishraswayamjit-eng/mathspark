@@ -597,10 +597,36 @@ describe('mutation: the steps-from-a-start rules catch a broken scene or lesson'
     refuses('gr5_placevalue', P, withText(serve('gr5_placevalue', P).lesson.beats, '2-digit prime, so (M + 46) is odd', 'so it is odd'));
   });
 
+  it('counted from a number in this chapter: the run straight after, the lesson\'s own rows', () => {
+    const C = 'EXT_G5_FP_2019_014';
+    const beats = serve('gr5_placevalue', C).lesson.beats;
+    refuses('gr5_placevalue', C, withText(beats, '28, 30, 32, 34, …', '28, 30, 32, 34'));
+    refuses('gr5_placevalue', C, withText(beats, '26 × 2 = 52', '2 × 26 = 52'));
+  });
+
   it('counts every mutation test of the round', () => {
     // eslint-disable-next-line no-console
     console.log('number round three mutation tests in all', mutations);
     expect(mutations).toBeGreaterThanOrEqual(60);
+  });
+});
+
+describe('newly served on the sequence strip: counted from a number (gr5_placevalue)', () => {
+  it('EXT_G5_FP_2019_014: the 27th even number after 27', () => {
+    const { r, lesson, living } = serve('gr5_placevalue', 'EXT_G5_FP_2019_014');
+    expect(living).not.toBeNull();
+    const scene = living!.scene as unknown as SequenceScene;
+    expect(scene.mode).toBe('far');
+    expect(scene.counted).toEqual({ from: 27, kind: 'even', dir: 'after' });
+    expect(sequenceProblems(scene)).toEqual([]);
+    expect(living!.intro).toEqual(lesson.beats.slice(0, living!.intro.length));
+    // From the words alone: the nearest even number after the number, then 2 apart.
+    const [, n, kind, from] = /The (\d+)(?:st|nd|rd|th) (even|odd) number coming after (\d+)/.exec(r.questionText)!;
+    let first = Number(from) + 1;
+    if (first % 2 !== (kind === 'even' ? 0 : 1)) first++;
+    const again = first + (Number(n) - 1) * 2;
+    expect(String(again)).toBe(keyedText(r).trim());
+    expect(scene.expect.printed).toEqual([String(again)]);
   });
 });
 
