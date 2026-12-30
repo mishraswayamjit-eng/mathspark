@@ -28,6 +28,13 @@ import type { StepAsk } from '../types';
 import type { Q } from '../build/rational';
 
 export type SeqMode = 'fill' | 'growing' | 'far' | 'sum' | 'odd' | 'middle';
+
+/** Even or odd numbers counted back (or on) from a number: the 1st is the nearest one. */
+export interface SeqCounted {
+  from: number;
+  kind: 'even' | 'odd';
+  dir: 'before' | 'after';
+}
 export type SeqOp = '+' | '−' | '×' | '÷';
 
 export interface SeqRule {
@@ -192,8 +199,8 @@ export interface SequenceScene extends SceneBase {
   rule: SeqRule;
   /** Every term the question prints, by place, exactly as printed. */
   given: Array<{ pos: number; text: string }>;
-  /** A jump or an average stated in words by the question ('q:jump', 'q:average'). */
-  stated?: { jump?: Q; average?: Q };
+  /** A jump, an average or a total stated in words by the question ('q:jump', 'q:average', 'q:sum'). */
+  stated?: { jump?: Q; average?: Q; sum?: Q };
   /** Fraction or decimal print for the boxes the board fills. */
   print: 'whole' | 'frac' | 'dec';
   boxes: SeqBox[];
@@ -209,6 +216,13 @@ export interface SequenceScene extends SceneBase {
   firstN?: 'natural' | 'even' | 'odd';
   /** middle: which end is asked. */
   pick?: 'smallest' | 'largest';
+  /** middle, round three: the place asked for ("the fourth"), when the question asks a place, not an end. */
+  place?: number;
+  /**
+   * far, counted from a number (gr5_mixed, round three): the strip is the even or odd numbers
+   * before (or after) `from`, the 1st being the nearest one ("the 23rd even number before 105").
+   */
+  counted?: SeqCounted;
   /** By the independent route (closed form, or adding every term), never from the frames. */
   expect: { values: Q[]; printed: string[] };
   /** What the question asks: the boxes in order, a total, the odd box, an end. */

@@ -34,19 +34,26 @@ import { buildSequenceScene, type SequenceInput } from './build';
 import { sequenceProblems } from './checks';
 import { parseTerm, Refuse, refuse } from './num';
 import { theRule, tryMultiply, type Term } from './rule';
+import { mixedRouteAgrees, readSequenceMixed } from './fromLessonMixed';
 import type { SequenceScene } from './types';
 
-/** Chapters (topic-tree nodes) whose questions get the sequence strip. Grade 5 only for now (lead's ruling 6). */
+/** Chapters (topic-tree nodes) whose questions get the general sequence reader. Grade 5 only for now (lead's ruling 6). */
 export const SEQUENCE_NODES: ReadonlySet<string> = new Set(['gr5_sequences']);
+
+/**
+ * Chapters where only the narrow readers of fromLessonMixed.ts are tried, never the general one
+ * (design/living-maths/boards/mixed-round3.md). The board serves both sets (logic.ts).
+ */
+export const MIXED_SEQUENCE_NODES: ReadonlySet<string> = new Set(['gr5_mixed']);
 
 export interface SequenceRead {
   input: SequenceInput;
   start: { beat: number; op: number };
 }
 
-export function sequenceFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SequenceScene> | null {
+export function sequenceFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<SequenceScene> | null {
   try {
-    return make(questionId, beats, correctOptionText);
+    return make(questionId, beats, correctOptionText, node);
   } catch (e) {
     if (e instanceof Refuse) return null;
     throw e;
@@ -54,18 +61,19 @@ export function sequenceFromLesson(questionId: string, beats: TeachBeat[], corre
 }
 
 /** Why a lesson gets no sequence scene (for the tests and the report), or null when it gets one. */
-export function whyNotSequenceLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): string | null {
+export function whyNotSequenceLesson(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): string | null {
   try {
-    make(questionId, beats, correctOptionText);
+    make(questionId, beats, correctOptionText, node);
     return null;
   } catch (e) {
     return e instanceof Error ? e.message : String(e);
   }
 }
 
-function make(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SequenceScene> {
+function make(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<SequenceScene> {
   if (/none of these/i.test(correctOptionText)) refuse('the key is "None of these"');
-  const { input, start } = readSequence(questionId, beats);
+  const mixed = node !== undefined && MIXED_SEQUENCE_NODES.has(node);
+  const { input, start } = mixed ? readSequenceMixed(questionId, beats) : readSequence(questionId, beats);
   const answered = answeredAt(beats);
   if (answered <= start.beat) refuse('the lesson answers before it works');
   // Its own working (a row or a note) comes between the sequence line and the answer.
@@ -76,6 +84,12 @@ function make(questionId: string, beats: TeachBeat[], correctOptionText: string)
   const problems = sequenceProblems(scene);
   if (problems.length > 0) refuse('the scene has problems: ' + problems[0]);
   const keyed = keyedTerms(correctOptionText);
+  if (mixed) {
+    // Round three: the lesson works the scene's own route, and the scene ends on the key itself.
+    if (!mixedRouteAgrees(scene, beats)) refuse('the lesson works a different route');
+    if (!keyed || keyed.join('|') !== scene.expect.printed.join('|')) refuse('the key is not the scene\'s answer');
+    return assembleLesson(beats, scene, start);
+  }
   if (keyed && keyed.join('|') === scene.expect.printed.join('|')) return assembleLesson(beats, scene, start);
   // Our value printed another way ("00" for 0): refused, never handed back.
   if (keyed && keyed.length === scene.expect.values.length && keyed.every((k, i) => {
