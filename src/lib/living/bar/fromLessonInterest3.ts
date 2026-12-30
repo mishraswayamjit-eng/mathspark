@@ -1,7 +1,7 @@
 /**
  * The bar board's simple-interest readers, round three of the number chapters
  * (design/living-maths/boards/number-round3.md). gr5_interest only, tried after every older
- * recipe, so every scene served before stays exactly as it was. Three shapes, each read from
+ * recipe, so every scene served before stays exactly as it was. Five shapes, each read from
  * the lesson's own finished sums (./ops.ts), all of which must be there, exact and in order:
  *
  *   twoBack      two banks for the same years, then everything that comes back: each bank's
@@ -13,7 +13,13 @@
  *                lesson's own ending takes it on;
  *   rateBack     one person's deposit, amount (or interest) and years give the rate, which the
  *                question then uses for someone else: the scene rings the rate, the lesson's own
- *                ending takes it on.
+ *                ending takes it on;
+ *   sameRate     savings split between two banks that give the same interest in the same years:
+ *                the second deposit is the rest, one year of the first bank, the same year from
+ *                the second, and the second bank's rate (the key) (recipesInterest3.ts);
+ *   restDeposit  the interest from two banks together, the first bank's deposit and rate: the
+ *                first bank's years, the rest is the second bank's interest, each of its hundreds
+ *                earns rate × years, and the hundreds give its deposit (the key).
  *
  * Two rules for every shape, on top of the board's truth rules (barProblems):
  *   - the span rule: every maths line the lesson writes from the scene's first line to the one
@@ -28,9 +34,10 @@ import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import type { TeachBeat } from '@/lib/teach/types';
 import { givensBefore, startFor, storyText, type Line, type Match, type Recipe } from './lesson';
-import { isOp, opsOf, type Op } from './ops';
-import { amountOp, bankBefore, earned, firstOf, keyedOne, storyBefore, told, type Earned } from './fromLessonMore';
+import { isOp, opsOf, otherOf, type Op } from './ops';
+import { amountOp, bankBefore, earned, firstOf, keyedOne, storyBefore, told, toldPct, type Earned } from './fromLessonMore';
 import { buildInterestRate, buildInterestTwo } from './recipesInterest';
+import { buildInterestRest, buildInterestSame } from './recipesInterest3';
 
 const q = (n: number) => R.q(Math.round(n * 100), 100);
 
@@ -180,5 +187,135 @@ const rateBack: Recipe = (beats, lines, id, keyed) => {
   return out;
 };
 
+// ── Two accounts read together (recipesInterest3.ts) ─────────────────────────
+
+const BANK = /Bank\s+[A-Z][a-z]*\b/g;
+
+/** The banks the lesson's own story card names, in order, each once. */
+function banksIn(labels: string[]): string[] {
+  const out: string[] = [];
+  for (const l of labels) for (const m of Array.from(l.matchAll(BANK))) if (!out.includes(m[0].replace(/\s+/, ' '))) out.push(m[0].replace(/\s+/, ' '));
+  return out;
+}
+
+/** The bank named nearest before "R%" in one label (within that clause). */
+function bankNear(labels: string[], rate: Q): string | null {
+  const t = String(R.toNumber(rate)).replace('.', '\\.');
+  for (const l of labels) {
+    const m = new RegExp(`(^|[^\\d.])${t}\\s*%`).exec(l);
+    if (!m) continue;
+    const found = Array.from(l.slice(Math.max(0, m.index - 40), m.index + 1).matchAll(BANK));
+    if (found.length > 0) return found[found.length - 1][0].replace(/\s+/, ' ');
+  }
+  return null;
+}
+
+/** The years the story card names: exactly one number of years. */
+function yearsIn(labels: string[]): number | null {
+  const found = new Set<number>();
+  for (const l of labels) for (const m of Array.from(l.matchAll(/(^|[^\d.])(\d+)\s*years?\b/gi))) found.add(Number(m[2]));
+  return found.size === 1 ? Array.from(found)[0] : null;
+}
+
+/**
+ * sameRate: "W − Pa = Pb", "Pa ÷ 100 = Ha", "Ha × Ra = Y", "Pb ÷ 100 = Hb", "Y ÷ Hb = Rb", in this
+ * order with nothing else between, the key the rate Rb. The story card says both banks give the
+ * same interest, names the two banks, the savings, the first deposit and its rate, and one number
+ * of years. The years never enter the working: equal interest over equal years is equal each year.
+ */
+const sameRate: Recipe = (beats, lines, id, keyed) => {
+  const V = keyedOne(keyed);
+  if (V === null || !/%/.test(keyed)) return [];
+  const ops = opsOf(lines);
+  const out: Match[] = [];
+  for (const share of ops.filter((o) => isOp(o, '÷', undefined, undefined, q(V)))) {
+    const [Y, Hb] = [share.a, share.b];
+    const hB = ops.find((o) => o.i < share.i && isOp(o, '÷', undefined, R.q(100), Hb));
+    if (!hB) continue;
+    const Pb = hB.a;
+    const rest = ops.find((o) => o.i < hB.i && isOp(o, '−', undefined, undefined, Pb));
+    if (!rest) continue;
+    const [W, Pa] = [rest.a, rest.b];
+    const hA = ops.find((o) => o.i > rest.i && o.i < hB.i && isOp(o, '÷', Pa, R.q(100)));
+    if (!hA) continue;
+    const yA = ops.find((o) => o.i > hA.i && o.i < hB.i && isOp(o, '×', undefined, undefined, Y) && otherOf(o, hA.c) !== null);
+    const rA = yA ? otherOf(yA, hA.c) : null;
+    if (!yA || !rA) continue;
+    if (!(rest.i < hA.i && hA.i < yA.i && yA.i < hB.i && hB.i < share.i)) continue;
+    if (!spanCovered(lines, [rest, hA, yA, hB, share], rest, share)) continue;
+    const labels = labelsBefore(beats, rest.line);
+    const card = labels.join(' \n ');
+    if (!labels.some((l) => /\bsame\b/i.test(l) && /\binterest\b/i.test(l))) continue;
+    if (!told(card, W) || !told(card, Pa) || !toldPct(card, rA)) continue;
+    const T = yearsIn(labels);
+    const banks = banksIn(labels);
+    const nameA = bankNear(labels, rA);
+    if (T === null || banks.length !== 2 || !nameA) continue;
+    const nameB = banks.find((b) => b !== nameA) as string;
+    const start = startFor(beats, lines, rest.line);
+    const scene = buildInterestSame({ id, givens: givensBefore(beats, start), whole: W, first: { name: nameA, principal: Pa, rate: rA }, second: { name: nameB }, years: T });
+    out.push({ scene, line: rest.line, reached: share.line, value: q(V) });
+  }
+  return out;
+};
+
+/** "Bank A: ₹8000 at 5%" and "Bank B: ? at 8%": the two banks of the story card. */
+const CLAUSE = /(Bank\s+[A-Z][a-z]*)\s*:\s*(?:₹\s*(\d+(?:\.\d+)?)|(\?))\s*at\s*(\d+(?:\.\d+)?)\s*%/g;
+
+/**
+ * restDeposit: "Ha × Ra = Ya", "Ya × T = Ia", "W − Ia = Ib", "Rb × T = E", "Ib ÷ E = Hb",
+ * "Hb × 100 = Pb", in this order with nothing else between, the key the deposit Pb. The story card
+ * names the first bank with its deposit and rate and the second with "?" and its rate, the
+ * interest together, and the years.
+ */
+const restDeposit: Recipe = (beats, lines, id, keyed) => {
+  const V = keyedOne(keyed);
+  if (V === null || /%/.test(keyed)) return [];
+  const ops = opsOf(lines);
+  const out: Match[] = [];
+  for (const back of ops.filter((o) => isOp(o, '×', undefined, R.q(100), q(V)))) {
+    const Hb = otherOf(back, R.q(100));
+    if (!Hb) continue;
+    const count = ops.find((o) => o.i < back.i && isOp(o, '÷', undefined, undefined, Hb));
+    if (!count) continue;
+    const [Ib, E] = [count.a, count.b];
+    const each = ops.find((o) => o.i < count.i && isOp(o, '×', undefined, undefined, E));
+    const rest = ops.find((o) => o.i < count.i && isOp(o, '−', undefined, undefined, Ib));
+    if (!each || !rest) continue;
+    const [W, Ia] = [rest.a, rest.b];
+    const iA = ops.find((o) => o.i < rest.i && isOp(o, '×', undefined, undefined, Ia));
+    if (!iA) continue;
+    const labels = labelsBefore(beats, iA.line);
+    const T = yearsIn(labels);
+    if (T === null) continue;
+    const Ya = otherOf(iA, R.q(T));
+    const rB = otherOf(each, R.q(T));
+    if (!Ya || !rB) continue;
+    const yA = ops.find((o) => o.i < iA.i && isOp(o, '×', undefined, undefined, Ya));
+    if (!yA) continue;
+    if (!(yA.i < iA.i && iA.i < rest.i && rest.i < each.i && each.i < count.i && count.i < back.i)) continue;
+    if (!spanCovered(lines, [yA, iA, rest, each, count, back], yA, back)) continue;
+    // The story card: the two banks, the first with its deposit, the second with "?".
+    const clauses = labels.flatMap((l) => Array.from(l.matchAll(CLAUSE)));
+    if (clauses.length !== 2) continue;
+    const [c1, c2] = clauses;
+    if (!c1[2] || !c2[3] || c1[1] === c2[1]) continue;
+    const Pa = R.parseDecimal(c1[2]);
+    const rA = R.parseDecimal(c1[4]);
+    if (!R.eq(R.parseDecimal(c2[4]), rB)) continue;
+    // "Ha × Ra = Ya" is this bank's hundreds and rate.
+    const Ha = R.div(Pa, R.q(100));
+    if (!isOp(yA, '×', Ha, rA, Ya)) continue;
+    if (!labels.some((l) => told(l, W) && /\binterest\b/i.test(l) && /\b(total|together|both)\b/i.test(l))) continue;
+    const start = startFor(beats, lines, yA.line);
+    const scene = buildInterestRest({
+      id, givens: givensBefore(beats, start), years: T, total: W,
+      first: { name: c1[1].replace(/\s+/, ' '), principal: Pa, rate: rA }, second: { name: c2[1].replace(/\s+/, ' '), rate: rB },
+    });
+    out.push({ scene, line: yA.line, reached: back.line, value: q(V) });
+  }
+  return out;
+};
+
 /** Tried in gr5_interest only, after every older recipe. */
-export const INTEREST3_RECIPES: Recipe[] = [twoBack, twoHandBack, rateBack];
+export const INTEREST3_RECIPES: Recipe[] = [twoBack, twoHandBack, rateBack, sameRate, restDeposit];

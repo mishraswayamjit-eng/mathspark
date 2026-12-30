@@ -21,16 +21,16 @@ const RATE: BarChip = { id: 'r', prefix: '', suffix: '%' };
 /** The largest number of years drawn one block each (more are drawn short and not counted one by one). */
 const MAX_YEARS = 24;
 
-function yearsWord(n: number): string {
+export function yearsWord(n: number): string {
   return `${n} ${n === 1 ? 'year' : 'years'}`;
 }
 
-function chipText(c: BarChip, v: Q): string {
+export function chipText(c: BarChip, v: Q): string {
   return c.prefix + (num(v) as string) + c.suffix;
 }
 
 /** The numbers of one account, all exact, or null when any is untidy. */
-interface Account {
+export interface Account {
   P: Q;
   R: Q;
   T: number;
@@ -39,7 +39,7 @@ interface Account {
   Y: Q;
 }
 
-function account(P: Q, rate: Q, T: number): Account | null {
+export function account(P: Q, rate: Q, T: number): Account | null {
   if (R.sign(P) <= 0 || R.sign(rate) <= 0 || !Number.isInteger(T) || T < 1 || T > MAX_YEARS) return null;
   const Hq = R.div(P, R.q(100));
   if (Hq.d !== 1 || Hq.n < 1) return null; // the deposit must be a whole number of hundreds
@@ -50,7 +50,7 @@ function account(P: Q, rate: Q, T: number): Account | null {
   return { P, R: rate, T, I, H: Hq.n, Y };
 }
 
-function strings(a: Account) {
+export function strings(a: Account) {
   return { P: num(a.P) as string, Rt: num(a.R) as string, Y: num(a.Y) as string, I: num(a.I) as string, H: String(a.H) };
 }
 
@@ -90,7 +90,7 @@ function yearFills(sc: BarScene): BarFrame['write'] {
   return fill(sc, ids) ?? [];
 }
 
-function checkFrame(a: Account): BarFrame {
+export function checkFrame(a: Account): BarFrame {
   const s = strings(a);
   return {
     say: `Check with the rule: ${s.P} times ${s.Rt} times ${a.T}, divided by 100, is ${s.I}. It matches.`,

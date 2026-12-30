@@ -352,6 +352,22 @@ export interface CombineFact {
 }
 
 /**
+ * Two accounts read together (number round three, number-round3.md).
+ *   same: both accounts earn the same interest in the same years. `bar` holds one year of each,
+ *         two equal parts, the first account's then the second's; the savings (`whole`) are the
+ *         two deposits, the second worked as "whole − first = second"; the second account's rate
+ *         is its one year shared over its hundreds, and that is what is ringed.
+ *   rest: `whole` is the interest from both together. `bar` is the first account's years (one
+ *         block a year) and then the second account's interest in one part; the second account's
+ *         hundreds are that interest ÷ (rate × years), and its deposit is what is ringed.
+ */
+export interface PairFact {
+  kind: 'same' | 'rest';
+  whole: Q;
+  bar: string;
+}
+
+/**
  * The lesson's own bar (round three): one bar, a whole and its parts. The known parts are all
  * one value the story gives; the unknown parts are equal, and the ring is on one of them:
  * (whole − the known parts) ÷ how many unknown parts.
@@ -389,6 +405,7 @@ export interface BundlesFact {
 export interface BarFacts {
   interest?: InterestFact[];
   combine?: CombineFact;
+  pair?: PairFact;
   percent?: PercentFact;
   ages?: AgesFact;
   average?: AverageFact;

@@ -11,7 +11,7 @@ import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import { ledgerValue, num, numbersOf } from './arith';
 import { framesOf, perUnitOf } from './board';
-import type { BarDef, BarScene } from './types';
+import type { BarDef, BarFrame, BarScene, PairFact } from './types';
 
 function barOf(scene: BarScene, id: string | undefined): BarDef | undefined {
   return id === undefined ? undefined : scene.bars.find((b) => b.id === id);
@@ -147,6 +147,9 @@ export function factProblems(scene: BarScene): string[] {
       }
     }
   }
+
+  // ── Two accounts read together (number round three) ────────────────────────
+  if (f.pair) out.push(...pairProblems(scene, f.pair, frames));
 
   // ── Per cents of a stated base ─────────────────────────────────────────────
   const pf = f.percent;
@@ -484,5 +487,83 @@ export function factProblems(scene: BarScene): string[] {
   // Every number the facts claim that a child hears is one the scene can say (checked in barProblems);
   // here only that no fact contradicts a ledger line it names.
   for (const fr of frames) if (fr.ledger && numbersOf(fr.ledger).length === 0) out.push(`the ledger line "${fr.ledger}" has no numbers`);
+  return out;
+}
+
+/**
+ * The pair rules (number-round3.md). same: S1 the same interest in the same years; S2 one year of
+ * each drawn side by side, first then second, before the rate; S3 the second deposit is the rest
+ * of the savings, worked as "whole − first = second"; S4 the ring is the second account's rate,
+ * worked as "one year ÷ its hundreds". rest: Q1 the whole is both interests; Q2 the bar is the
+ * first account's years then the second's interest; Q3 the second's interest is worked as
+ * "whole − first", and each of its hundreds earns rate × years, then "interest ÷ that = hundreds";
+ * Q4 the ring is the second deposit, worked as "hundreds × 100", on its own hundreds bar.
+ */
+function pairProblems(scene: BarScene, pf: PairFact, frames: BarFrame[]): string[] {
+  const out: string[] = [];
+  const accs = scene.facts?.interest ?? [];
+  const [a, b] = accs;
+  if (accs.length !== 2 || !a.interest || !b.interest || a.years === undefined || b.years === undefined) {
+    return ['two accounts read together need two accounts with their years and interest'];
+  }
+  const T = a.years;
+  const ya = R.div(R.mul(a.deposit, a.rate), R.q(100));
+  const yb = R.div(R.mul(b.deposit, b.rate), R.q(100));
+  const hb = R.div(b.deposit, R.q(100));
+  const bar = barOf(scene, pf.bar);
+  const ledgerAt = (text: string) => frames.findIndex((fr) => fr.ledger === text);
+  const ringAt = frames.findIndex((fr) => fr.ring === scene.answer.brace);
+  const hbBar = barOf(scene, b.hundreds);
+  if (!hbBar) out.push('the second account is not drawn as hundreds');
+  if (pf.kind === 'same') {
+    // S1
+    if (a.years !== b.years || !R.eq(a.interest, b.interest)) out.push('the two accounts do not earn the same interest in the same years');
+    // S2
+    const parts = bar?.parts ?? [];
+    const per = bar ? perUnitOf(scene, bar.id) : R.ZERO;
+    const writeAt = (id: string) => frames.findIndex((fr) => (fr.write ?? []).some((w) => w.at === 'part:' + id && w.value));
+    if (!bar || parts.length !== 2 || parts.some((p) => p.gap !== undefined) || !R.eq(R.mul(parts[0].units, per), ya) || !R.eq(R.mul(parts[1].units, per), yb)) {
+      out.push('one year of each account is not drawn side by side, first then second');
+    } else {
+      const [w0, w1] = [writeAt(parts[0].id), writeAt(parts[1].id)];
+      if (w0 < 0 || w1 < 0 || w1 < w0 || (ringAt >= 0 && w1 > ringAt)) out.push('one year of the second account is not written after the first and before the rate');
+    }
+    // S3
+    const rest = `${num(pf.whole)} − ${num(a.deposit)} = ${num(b.deposit)}`;
+    if (!R.eq(pf.whole, R.add(a.deposit, b.deposit))) out.push('the savings are not the two deposits together');
+    else if (ledgerAt(rest) < 0 || (ringAt >= 0 && ledgerAt(rest) > ringAt)) out.push(`the second deposit is never worked out as the rest ("${rest}")`);
+    // S4
+    const share = `${num(yb)} ÷ ${num(hb)} = ${num(b.rate)}`;
+    if (!scene.answer.brace.startsWith('chip:') || !R.eq(scene.answer.value, b.rate)) out.push('the scene does not ring the second account\'s rate');
+    else if (ringAt < 0 || frames[ringAt].ledger !== share) out.push(`the rate is not one year shared over the hundreds ("${share}")`);
+  } else {
+    // Q1
+    if (a.years !== b.years || !R.eq(pf.whole, R.add(a.interest, b.interest))) out.push('the interest together is not the two accounts\' interest');
+    // Q2
+    const parts = bar?.parts ?? [];
+    const per = bar ? perUnitOf(scene, bar.id) : R.ZERO;
+    const years = parts.slice(0, -1);
+    const lastPart = parts[parts.length - 1];
+    if (!bar || years.length !== T || parts.some((p) => p.gap !== undefined) || years.some((p) => !R.eq(R.mul(p.units, per), ya))
+      || !lastPart || !R.eq(R.mul(lastPart.units, per), b.interest)) {
+      out.push('the interest bar is not the first account\'s years and then the second account\'s interest');
+    }
+    // Q3
+    const rest = `${num(pf.whole)} − ${num(a.interest)} = ${num(b.interest)}`;
+    const each = R.mul(b.rate, R.q(T));
+    const eachLine = `${num(b.rate)} × ${T} = ${num(each)}`;
+    const countLine = `${num(b.interest)} ÷ ${num(each)} = ${num(hb)}`;
+    const [r0, e0, c0] = [ledgerAt(rest), ledgerAt(eachLine), ledgerAt(countLine)];
+    if (r0 < 0) out.push(`the second account's interest is never worked out as the rest ("${rest}")`);
+    if (e0 < 0) out.push(`each hundred's interest over the years is never worked out ("${eachLine}")`);
+    if (c0 < 0 || hb.d !== 1) out.push(`the hundreds are never worked out from the interest ("${countLine}")`);
+    if (r0 >= 0 && e0 >= 0 && c0 >= 0 && !(r0 < c0 && e0 < c0)) out.push('the hundreds are worked out before the interest they share');
+    // Q4
+    const back = `${num(hb)} × 100 = ${num(b.deposit)}`;
+    const ring = scene.braces.find((br) => br.id === scene.answer.brace);
+    if (!ring || !hbBar || ring.bar !== hbBar.id || ring.parts.length !== hbBar.parts.length || !R.eq(scene.answer.value, b.deposit)) {
+      out.push('the scene does not ring the second account\'s deposit on its hundreds');
+    } else if (ringAt < 0 || frames[ringAt].ledger !== back || (c0 >= 0 && ringAt < c0)) out.push(`the deposit is not the hundreds made back into rupees ("${back}")`);
+  }
   return out;
 }
