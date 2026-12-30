@@ -8,6 +8,7 @@ import { buildAngleParts, buildCrossing, buildIsoBase, buildSideBack, buildTriPe
 import { geometryProblems } from '@/lib/living/geometry/checks';
 import { geometryFromLesson } from '@/lib/living/geometry/fromLesson';
 import { round2FromLesson } from '@/lib/living/geometry/fromLessonRound2';
+import { round3FromLesson } from '@/lib/living/geometry/fromLessonRound3';
 import type { GeoScene, StageItem } from '@/lib/living/geometry/types';
 
 /**
@@ -245,6 +246,9 @@ describe('geometry board, newer scenes: an independent check of every newly serv
       // Scenes from the round 2 readers have their own independent check (livingGeometryRound2.test.ts).
       const round2 = living ? round2FromLesson(row.id, lesson.beats, keyed) : null;
       if (living && round2 && JSON.stringify(round2.scene) === JSON.stringify(living.scene)) continue;
+      // So do scenes from the round 3 readers (livingGeometryRound3.test.ts).
+      const round3 = living ? round3FromLesson(row.id, lesson.beats, keyed) : null;
+      if (living && round3 && JSON.stringify(round3.scene) === JSON.stringify(living.scene)) continue;
       if (living) fresh.push({ row, scene: living.scene, after: living.after.length });
     }
   }
