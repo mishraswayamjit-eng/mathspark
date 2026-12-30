@@ -39,7 +39,7 @@ export default function MessageBubble({ msg, studentInitial, onShowVisual }: Mes
   if (isUser) {
     return (
       <div className="flex justify-end items-end gap-2 mb-4">
-        <div className="max-w-[78%] min-w-0 bg-card text-ink border-2 border-ink rounded-[18px_18px_4px_18px] px-4 py-2.5 shadow-hard-xs">
+        <div className="max-w-[78%] min-w-0 bg-card text-ink border-2 border-line-strong rounded-[18px_18px_4px_18px] px-4 py-2.5 shadow-hard-xs">
           {msg.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -51,7 +51,7 @@ export default function MessageBubble({ msg, studentInitial, onShowVisual }: Mes
           <p className="text-body leading-relaxed font-semibold whitespace-pre-wrap [overflow-wrap:anywhere]">{msg.content}</p>
         </div>
         <div
-          className="w-9 h-9 rounded-full bg-ink border-2 border-ink flex items-center justify-center text-card font-extrabold text-label flex-shrink-0"
+          className="w-9 h-9 rounded-full bg-ink border-2 border-line-strong flex items-center justify-center text-card font-extrabold text-label flex-shrink-0"
           aria-hidden="true"
         >
           {studentInitial}
@@ -75,7 +75,7 @@ export default function MessageBubble({ msg, studentInitial, onShowVisual }: Mes
         <button
           type="button"
           onClick={() => onShowVisual(visual)}
-          className="hidden min-[1180px]:inline-flex items-center gap-2 mt-2 min-h-[48px] px-3 rounded-control border-2 border-ink bg-card text-ink text-label font-extrabold hover:bg-soft transition-colors"
+          className="hidden min-[1180px]:inline-flex items-center gap-2 mt-2 min-h-[48px] px-3 rounded-control border-2 border-line-strong bg-card text-ink text-label font-extrabold hover:bg-soft transition-colors"
         >
           <Icon name="paper" size={22} tone="action" />
           Show on the whiteboard

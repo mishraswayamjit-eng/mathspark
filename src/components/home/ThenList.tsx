@@ -47,7 +47,7 @@ function readDone(): string[] {
 
 const ROW_CLASS =
   'group grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-3 min-h-[72px] px-3.5 py-2.5 ' +
-  'bg-card border-2 border-line rounded-card hover:border-ink transition-[border-color,transform] duration-150 active:scale-[0.98]';
+  'bg-card border-2 border-line rounded-card hover:border-line-strong transition-[border-color,transform] duration-150 active:scale-[0.98]';
 
 export default function ThenList({ items, dailyDone = false }: { items: ThenItem[]; dailyDone?: boolean }) {
   const [done, setDone] = useState<string[]>([]);
@@ -116,7 +116,7 @@ export default function ThenList({ items, dailyDone = false }: { items: ThenItem
               {/* The hand-drawn tick box. */}
               <span
                 aria-hidden="true"
-                className="w-7 h-7 shrink-0 grid place-items-center bg-card border-[2.5px] border-ink rounded-[7px_9px_6px_10px] -rotate-3 text-success [--icon-fill:transparent]"
+                className="w-7 h-7 shrink-0 grid place-items-center bg-card border-[2.5px] border-line-strong rounded-[7px_9px_6px_10px] -rotate-3 text-success [--icon-fill:transparent]"
               >
                 <Icon name="check" size={22} className="hidden group-data-[done=true]:block" />
               </span>
@@ -156,11 +156,11 @@ export default function ThenList({ items, dailyDone = false }: { items: ThenItem
         {/* Daily Challenge: always on offer, always last. It is not ticked: its own page keeps score. */}
         <Link
           href={DAILY_CHALLENGE_HREF}
-          className="flex items-center gap-3.5 min-h-[72px] px-4 py-3 bg-action-soft border-2 border-ink rounded-card hover:bg-card transition-[background-color,transform] duration-150 active:scale-[0.98]"
+          className="flex items-center gap-3.5 min-h-[72px] px-4 py-3 bg-action-soft border-2 border-line-strong rounded-card hover:bg-card transition-[background-color,transform] duration-150 active:scale-[0.98]"
         >
           <span
             aria-hidden="true"
-            className="w-12 h-12 shrink-0 grid place-items-center rounded-tile border-2 border-ink bg-card text-ink"
+            className="w-12 h-12 shrink-0 grid place-items-center rounded-tile border-2 border-line-strong bg-card text-ink"
           >
             <Icon name={DAILY_CHALLENGE_ICON} size={30} tone="star" />
           </span>
@@ -173,7 +173,7 @@ export default function ThenList({ items, dailyDone = false }: { items: ThenItem
           {dailyDone ? (
             <Stamp tone="success" icon="check" className="shrink-0">Done</Stamp>
           ) : (
-            <span className="shrink-0 inline-flex items-center gap-1 min-h-[44px] px-4 rounded-control border-2 border-ink bg-card shadow-hard-sm text-body font-extrabold text-ink [--icon-fill:transparent]">
+            <span className="shrink-0 inline-flex items-center gap-1 min-h-[44px] px-4 rounded-control border-2 border-line-strong bg-card shadow-hard-sm text-body font-extrabold text-ink [--icon-fill:transparent]">
               Play
               <Icon name="arrow-right" size={20} />
             </span>

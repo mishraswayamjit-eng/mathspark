@@ -227,7 +227,7 @@ export default function HandsOnPlayer({ lesson, startAt = 0 }: HandsOnPlayerProp
               </div>
               <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
                 {emptyShading(checkCount).map((_, i) => (
-                  <span key={i} className={`w-3.5 h-3.5 rounded-full border-2 ${i < checksDone ? 'bg-success border-ink' : 'bg-card border-ink-muted'}`} />
+                  <span key={i} className={`w-3.5 h-3.5 rounded-full border-2 ${i < checksDone ? 'bg-success border-[color:var(--fill-outline)]' : 'bg-card border-ink-muted'}`} />
                 ))}
               </div>
             </div>
@@ -388,7 +388,7 @@ function SparkySays({ text, mood = 'happy' }: { text: string; mood?: 'happy' | '
   return (
     <div className="flex items-end gap-3">
       <div className="shrink-0"><Sparky mood={mood} size={56} /></div>
-      <p className="flex-1 min-w-0 bg-card border-2 border-ink rounded-card rounded-bl-note px-4 py-3 text-body font-bold text-ink shadow-hard-sm">
+      <p className="flex-1 min-w-0 bg-card border-2 border-line-strong rounded-card rounded-bl-note px-4 py-3 text-body font-bold text-ink shadow-hard-sm">
         <MathText text={text} />
       </p>
     </div>
@@ -405,7 +405,7 @@ function LessonDone({ lesson, results, outOf }: { lesson: HandsOnLesson; results
       <div className="flex justify-center mb-4"><Sparky mood="celebrating" size={104} /></div>
       <p className="font-display text-display text-ink">Lesson complete!</p>
       <p className="text-body text-ink-muted mt-1">{lesson.title}</p>
-      <div className="inline-flex items-baseline gap-1 bg-soft border-2 border-ink rounded-tile px-6 py-4 mt-6 shadow-hard-sm">
+      <div className="inline-flex items-baseline gap-1 bg-soft border-2 border-line-strong rounded-tile px-6 py-4 mt-6 shadow-hard-sm">
         <span className="font-display text-display text-ink">{score}</span>
         <span className="font-display text-heading text-ink-muted">/ {outOf}</span>
       </div>

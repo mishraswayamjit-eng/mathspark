@@ -44,7 +44,7 @@ export function StreakMilestoneCelebration({
           <Sparky mood="cheering" size={96} />
         </div>
         {/* Milestone badge */}
-        <span className="mb-2 w-[72px] h-[72px] rounded-[30%] bg-hint border-2 border-ink shadow-hard grid place-items-center animate-pop-in" aria-hidden="true">
+        <span className="mb-2 w-[72px] h-[72px] rounded-[30%] bg-hint border-2 border-line-strong shadow-hard grid place-items-center animate-pop-in" aria-hidden="true">
           <Icon name={milestone.icon} size={44} tone="sparky" />
         </span>
       </div>
@@ -58,7 +58,7 @@ export function StreakMilestoneCelebration({
       </p>
 
       {/* Streak count */}
-      <div className="flex items-center gap-2 bg-card border-2 border-ink rounded-full px-4 py-2 mb-3 shadow-hard-xs">
+      <div className="flex items-center gap-2 bg-card border-2 border-line-strong rounded-full px-4 py-2 mb-3 shadow-hard-xs">
         <Icon name="streak" size={24} tone="star" />
         <span className="font-display text-title text-ink tabular-nums">{streak}</span>
         <span className="text-label font-bold text-ink">day streak</span>
@@ -67,7 +67,7 @@ export function StreakMilestoneCelebration({
       {/* XP bonus */}
       {milestone.xpBonus > 0 && (
         <div className="animate-xp-float">
-          <span className="text-label font-extrabold text-ink bg-star border-2 border-ink rounded-full px-3 py-1">
+          <span className="text-label font-extrabold text-ink bg-star border-2 border-[color:var(--fill-outline)] rounded-full px-3 py-1">
             +{milestone.xpBonus} XP Bonus!
           </span>
         </div>
@@ -93,7 +93,7 @@ export function XPPopup({ xp, triggerKey }: XPPopupProps) {
     <span
       key={triggerKey}
       aria-hidden="true"
-      className="absolute -top-6 left-1/2 -translate-x-1/2 text-caption font-extrabold text-ink bg-star border-2 border-ink rounded-full px-1.5 animate-xp-float whitespace-nowrap pointer-events-none"
+      className="absolute -top-6 left-1/2 -translate-x-1/2 text-caption font-extrabold text-ink bg-star border-2 border-[color:var(--fill-outline)] rounded-full px-1.5 animate-xp-float whitespace-nowrap pointer-events-none"
     >
       +{xp} XP
     </span>

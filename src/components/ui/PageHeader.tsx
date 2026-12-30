@@ -50,7 +50,7 @@ export interface PageHeaderProps {
 
 const BACK_CLASS =
   'shrink-0 -ml-1 w-12 h-12 rounded-tile flex items-center justify-center text-white active:scale-95 transition-transform ' +
-  'tab:ml-0 tab:rounded-control tab:bg-card tab:text-ink tab:border-2 tab:border-ink tab:shadow-hard-sm';
+  'tab:ml-0 tab:rounded-control tab:bg-card tab:text-ink tab:border-2 tab:border-line-strong tab:shadow-hard-sm';
 
 function BackArrow() {
   return (

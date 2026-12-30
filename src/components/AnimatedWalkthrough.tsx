@@ -84,7 +84,7 @@ function AnswerBox({
 }: { label: string; answer: string; celebrate: string; children?: ReactNode }) {
   return (
     <div
-      className="bg-success-soft border-2 border-ink shadow-hard-sm rounded-card px-4 py-3"
+      className="bg-success-soft border-2 border-line-strong shadow-hard-sm rounded-card px-4 py-3"
       style={{ animation: celebrate }}
     >
       <p className="text-caption font-extrabold text-ink mb-1 flex items-center gap-1.5">
@@ -99,7 +99,7 @@ function AnswerBox({
 /** What the child chose and the common mistake behind it. */
 function ChoiceNote({ chose, misconception }: { chose: string; misconception: string }) {
   return (
-    <div className="mt-3 pt-3 border-t-2 border-ink/15">
+    <div className="mt-3 pt-3 border-t-2 border-line-strong/15">
       <p className="text-caption text-retry font-bold [overflow-wrap:anywhere]">You chose {chose}</p>
       {misconception && (
         <p className="text-label font-semibold text-ink mt-1 flex items-start gap-1.5 [overflow-wrap:anywhere]">
@@ -137,7 +137,7 @@ function WalkthroughSheet({
           role="dialog"
           aria-modal="true"
           aria-label={label}
-          className="pointer-events-auto relative flex flex-col w-full max-h-[92dvh] overflow-hidden bg-card rounded-t-card border-2 border-b-0 border-ink focus:outline-none tab:max-w-[640px] tab:max-h-[88dvh] tab:rounded-card tab:border-b-2 tab:shadow-hard-lg"
+          className="pointer-events-auto relative flex flex-col w-full max-h-[92dvh] overflow-hidden bg-card rounded-t-card border-2 border-b-0 border-line-strong focus:outline-none tab:max-w-[640px] tab:max-h-[88dvh] tab:rounded-card tab:border-b-2 tab:shadow-hard-lg"
           style={{ animation: 'walkthrough-slide-up 300ms cubic-bezier(0.2, 0.8, 0.2, 1)' }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
@@ -207,7 +207,7 @@ function StepSlide({
       {/* LaTeX block — appears after text tokens */}
       {step.latex ? (
         <div
-          className="p-3 bg-success-soft border-2 border-ink rounded-control overflow-x-auto"
+          className="p-3 bg-success-soft border-2 border-line-strong rounded-control overflow-x-auto"
           style={{
             animation: 'token-build 250ms ease-out backwards',
             animationDelay: `${latexDelayMs}ms`,
@@ -418,7 +418,7 @@ function WalkthroughPlayer({
       </div>
 
       {/* ── Controls ── */}
-      <div className="border-t-2 border-ink px-4 pt-3 pb-4 bg-card space-y-3 shrink-0 tab:px-6">
+      <div className="border-t-2 border-line-strong px-4 pt-3 pb-4 bg-card space-y-3 shrink-0 tab:px-6">
         {/* "Practice Again" — prominent on last step if onSimilar provided */}
         {isLast && onSimilar && (
           <Button full icon="replay" onClick={() => { onClose(); onSimilar(); }}>

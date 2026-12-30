@@ -160,7 +160,7 @@ const LINK_CLASS =
 
 /** "My progress | League": the two pages that share the Progress tab. */
 export function ProgressSwitch({ current }: { current: 'progress' | 'league' }) {
-  const on = `${LINK_CLASS} bg-card border-ink text-ink shadow-hard-xs`;
+  const on = `${LINK_CLASS} bg-card border-line-strong text-ink shadow-hard-xs`;
   const off = `${LINK_CLASS} border-transparent text-ink-muted hover:text-ink transition-colors`;
   return (
     <nav
@@ -223,7 +223,7 @@ function TopicTile({ t }: { t: BandedTopic }) {
   return (
     <Link
       href={t.href}
-      className={`h-full min-h-[64px] flex flex-col gap-2 bg-card rounded-card border-2 border-line px-3 pt-3 pb-2.5 hover:border-ink active:scale-[0.98] transition-[border-color,transform] duration-150 ${
+      className={`h-full min-h-[64px] flex flex-col gap-2 bg-card rounded-card border-2 border-line px-3 pt-3 pb-2.5 hover:border-line-strong active:scale-[0.98] transition-[border-color,transform] duration-150 ${
         topicClasses(t.id).scope
       }`}
     >

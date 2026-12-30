@@ -97,7 +97,7 @@ export default function ChaptersPage() {
               value={grade}
               onChange={(e) => chooseGrade(Number(e.target.value))}
               data-testid="chapters-grade"
-              className="min-h-[48px] rounded-control border-2 border-ink bg-card px-3 text-label font-extrabold text-ink shadow-hard-xs"
+              className="min-h-[48px] rounded-control border-2 border-line-strong bg-card px-3 text-label font-extrabold text-ink shadow-hard-xs"
             >
               {GRADES.map((g) => {
                 const access = isGradeAccessible(g, studentGrade, tier);
@@ -146,7 +146,7 @@ function LockedGradeDialog({ grade, onSeePlans, onClose }: { grade: number; onSe
       >
         <div className="text-center">
           <span
-            className="mx-auto w-[72px] h-[72px] rounded-full bg-soft border-2 border-ink grid place-items-center text-ink [--icon-fill:var(--color-sparky)]"
+            className="mx-auto w-[72px] h-[72px] rounded-full bg-soft border-2 border-line-strong grid place-items-center text-ink [--icon-fill:var(--color-sparky)]"
             aria-hidden="true"
           >
             <Icon name="lock" size={40} />

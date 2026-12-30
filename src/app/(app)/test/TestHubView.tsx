@@ -57,7 +57,7 @@ function mockPromise(grade: number): string {
 function KindHeading({ icon, title, size, children }: { icon: IconName; title: string; size?: string; children: ReactNode }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="w-14 h-14 rounded-tile border-2 border-ink bg-soft grid place-items-center shrink-0 text-ink" aria-hidden="true">
+      <span className="w-14 h-14 rounded-tile border-2 border-line-strong bg-soft grid place-items-center shrink-0 text-ink" aria-hidden="true">
         <Icon name={icon} size={32} tone="action" />
       </span>
       <div className="flex-1 min-w-0">
@@ -102,7 +102,7 @@ export default function TestHubView({
           {openTest && (
             <Card pop as="section" aria-label="Your open test" className="grid gap-4 tab:grid-cols-[minmax(0,1fr)_auto] tab:items-center tab:max-w-[760px]">
               <div className="flex items-start gap-3">
-                <span className="w-14 h-14 rounded-tile border-2 border-ink bg-hint grid place-items-center shrink-0 text-ink" aria-hidden="true">
+                <span className="w-14 h-14 rounded-tile border-2 border-line-strong bg-hint grid place-items-center shrink-0 text-ink" aria-hidden="true">
                   <Icon name="clock" size={32} tone="star" />
                 </span>
                 <div className="min-w-0">
@@ -177,7 +177,7 @@ export default function TestHubView({
                           type="button"
                           onClick={() => onStart({ type: 'pyq', year: p.year })}
                           disabled={busy !== null}
-                          className="w-full min-h-[76px] text-left flex items-center gap-3 rounded-card border-2 border-ink bg-card px-3.5 py-3 ui-edge ui-press transition-[transform,box-shadow,background-color] duration-150 hover:bg-action-soft disabled:bg-soft disabled:border-line disabled:shadow-none disabled:active:translate-x-0 disabled:active:translate-y-0"
+                          className="w-full min-h-[76px] text-left flex items-center gap-3 rounded-card border-2 border-line-strong bg-card px-3.5 py-3 ui-edge ui-press transition-[transform,box-shadow,background-color] duration-150 hover:bg-action-soft disabled:bg-soft disabled:border-line disabled:shadow-none disabled:active:translate-x-0 disabled:active:translate-y-0"
                         >
                           <span className="w-10 h-10 rounded-note border-2 border-line bg-soft grid place-items-center shrink-0 text-ink" aria-hidden="true">
                             <Icon name="paper" size={24} tone="action" />

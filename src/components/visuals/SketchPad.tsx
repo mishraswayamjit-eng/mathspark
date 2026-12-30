@@ -313,9 +313,9 @@ export default function SketchPad({ active, resetKey, onSend, children }: Sketch
               onClick={() => { setInk(c.value); setErasing(false); }}
               aria-label={`${c.name} pencil`}
               aria-pressed={!erasing && ink === c.value}
-              className={`${tool} bg-card ${!erasing && ink === c.value ? 'border-ink shadow-hard-xs' : 'border-line'}`}
+              className={`${tool} bg-card ${!erasing && ink === c.value ? 'border-line-strong shadow-hard-xs' : 'border-line'}`}
             >
-              <span className="w-6 h-6 rounded-full border-2 border-ink" style={{ backgroundColor: c.value }} aria-hidden="true" />
+              <span className="w-6 h-6 rounded-full border-2 border-line-strong" style={{ backgroundColor: c.value }} aria-hidden="true" />
             </button>
           ))}
           <IconButton label="Rubber" icon="eraser" pressed={erasing} onClick={() => setErasing(!erasing)} />

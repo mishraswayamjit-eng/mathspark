@@ -63,7 +63,7 @@ export default function ClassicComplete({
       }
       big={
         sessionXP && sessionXP.total > 0 ? (
-          <div className="w-full bg-hint border-2 border-ink rounded-card px-4 py-3 text-center shadow-hard-xs animate-pop-in">
+          <div className="w-full bg-hint border-2 border-line-strong rounded-card px-4 py-3 text-center shadow-hard-xs animate-pop-in">
             <p className="font-display text-display text-ink tabular-nums inline-flex items-center gap-2">
               <Icon name="star" size={30} tone="sparky" />+{sessionXP.total} XP
             </p>

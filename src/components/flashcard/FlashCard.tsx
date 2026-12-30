@@ -34,7 +34,7 @@ const DifficultyDots = React.memo(function DifficultyDots({ level }: { level: nu
           key={i}
           aria-hidden="true"
           className={`w-2.5 h-2.5 rounded-full border-2 ${
-            i <= level ? 'bg-ink border-ink' : 'bg-card border-line'
+            i <= level ? 'bg-ink border-line-strong' : 'bg-card border-line'
           }`}
         />
       ))}
@@ -199,7 +199,7 @@ export default function FlashCard({
 
   // Both faces: the index card. The words are large, and larger on wide screens.
   const face =
-    'absolute inset-0 rounded-card flex flex-col overflow-hidden bg-card border-2 border-ink shadow-hard-lg';
+    'absolute inset-0 rounded-card flex flex-col overflow-hidden bg-card border-2 border-line-strong shadow-hard-lg';
 
   return (
     <div className="relative w-full flex justify-center" style={{ perspective: '1200px' }}>
@@ -207,14 +207,14 @@ export default function FlashCard({
       {deckSize >= 2 && (
         <div
           aria-hidden="true"
-          className={`absolute rounded-card bg-card border-2 border-ink/40 ${SIZE}`}
+          className={`absolute rounded-card bg-card border-2 border-line-strong/40 ${SIZE}`}
           style={{ transform: 'translate(10px, 12px)', zIndex: 0 }}
         />
       )}
       {deckSize >= 1 && (
         <div
           aria-hidden="true"
-          className={`absolute rounded-card bg-card border-2 border-ink/60 ${SIZE}`}
+          className={`absolute rounded-card bg-card border-2 border-line-strong/60 ${SIZE}`}
           style={{ transform: 'translate(5px, 6px)', zIndex: 1 }}
         />
       )}

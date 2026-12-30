@@ -115,7 +115,7 @@ export function WhiteboardPanel({ visual, starters, onStarter, onSketch, disable
           onClick={() => setPencil(!pencil)}
           aria-pressed={pencil}
           className={`min-h-[48px] px-4 rounded-control border-2 font-extrabold text-label flex items-center gap-2 transition-colors [--icon-fill:transparent] ${
-            pencil ? 'bg-action border-ink text-white' : 'bg-card border-line text-ink hover:border-ink'
+            pencil ? 'bg-action border-[color:var(--fill-outline)] text-white' : 'bg-card border-line text-ink hover:border-line-strong'
           }`}
         >
           <Icon name="pencil-pad" size={22} />
@@ -151,7 +151,7 @@ export function WhiteboardPanel({ visual, starters, onStarter, onSketch, disable
                       type="button"
                       disabled={disabled}
                       onClick={() => onStarter(s.prompt)}
-                      className="w-full text-left bg-card rounded-card border-2 border-line hover:border-ink p-3 flex items-center gap-3 min-h-[72px] transition-colors disabled:bg-soft disabled:hover:border-line"
+                      className="w-full text-left bg-card rounded-card border-2 border-line hover:border-line-strong p-3 flex items-center gap-3 min-h-[72px] transition-colors disabled:bg-soft disabled:hover:border-line"
                     >
                       <span className="w-12 h-12 rounded-tile border-2 border-line bg-soft flex items-center justify-center text-ink flex-shrink-0" aria-hidden="true">
                         <Icon name={VISUAL_ICON[s.kind]} size={28} />
@@ -180,7 +180,7 @@ export function WhiteboardPanel({ visual, starters, onStarter, onSketch, disable
                       disabled={disabled}
                       onClick={() => onStarter(v.try)}
                       title={v.blurb}
-                      className="text-left bg-card rounded-tile border-2 border-line hover:border-ink px-2.5 min-h-[52px] flex items-center gap-2 text-ink transition-colors disabled:bg-soft disabled:hover:border-line"
+                      className="text-left bg-card rounded-tile border-2 border-line hover:border-line-strong px-2.5 min-h-[52px] flex items-center gap-2 text-ink transition-colors disabled:bg-soft disabled:hover:border-line"
                     >
                       <Icon name={VISUAL_ICON[v.kind]} size={24} className="flex-shrink-0" />
                       <span className="text-caption leading-tight font-extrabold text-ink">{v.name}</span>

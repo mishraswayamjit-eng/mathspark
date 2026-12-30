@@ -50,7 +50,7 @@ function itemClass(active: boolean, focus: boolean, tabColour: string): string {
     'transition-[transform,background-color,color] duration-150 active:scale-95';
   // Phone: a tab in the bottom bar.
   const phone = active
-    ? 'flex-1 min-h-[56px] rounded-control text-ink bg-action-soft ring-2 ring-inset ring-ink'
+    ? 'flex-1 min-h-[56px] rounded-control text-ink bg-action-soft ring-2 ring-inset ring-line-strong'
     : 'flex-1 min-h-[56px] rounded-control text-ink-muted hover:text-ink';
   // Tablet rail: an index tab sticking out of the spine; the lit one joins the page.
   const rail =
@@ -140,7 +140,7 @@ function RailFoot({ focus }: { focus: boolean }) {
       >
         <span
           aria-hidden="true"
-          className={`grid place-items-center w-[52px] h-[52px] shrink-0 rounded-full border-[3px] border-white ring-2 ring-ink font-display text-heading text-white ${
+          className={`grid place-items-center w-[52px] h-[52px] shrink-0 rounded-full border-[3px] border-white ring-2 ring-line-strong font-display text-heading text-white ${
             wide ? 'lap:w-11 lap:h-11' : ''
           }`}
           style={{ backgroundColor: student.avatarColor }}
@@ -174,7 +174,7 @@ function ShellNav({ from, focus, phoneHidden }: BottomNavProps & { from: string 
 
       <nav
         aria-label="Main"
-        className="fixed bottom-0 left-0 right-0 z-50 flex gap-1 bg-card border-t-2 border-ink px-2 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom,0px))] tab:static tab:z-auto tab:flex-col tab:gap-2 tab:bg-transparent tab:border-t-0 tab:p-0"
+        className="fixed bottom-0 left-0 right-0 z-50 flex gap-1 bg-card border-t-2 border-line-strong px-2 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom,0px))] tab:static tab:z-auto tab:flex-col tab:gap-2 tab:bg-transparent tab:border-t-0 tab:p-0"
       >
         {NAV.map(({ href, glyph, label, tabColour }) => {
           const active = current === href;

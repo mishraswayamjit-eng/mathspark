@@ -24,7 +24,7 @@ export function WeekChart({ week, label, height = 96 }: { week: WeekDay[]; label
   const summary = week.map((d) => `${d.date} ${d.count}`).join(', ');
   return (
     <figure role="img" aria-label={`${label}: ${summary}`} className="mt-3">
-      <div className="flex items-end gap-1.5 border-b-2 border-ink px-0.5" style={{ height: height + 22 }}>
+      <div className="flex items-end gap-1.5 border-b-2 border-line-strong px-0.5" style={{ height: height + 22 }}>
         {week.map(({ date, count }, i) => (
           <div key={`${date}-${i}`} className="flex-1 min-w-0 h-full flex flex-col items-center justify-end gap-1">
             <span className="text-caption font-extrabold text-ink leading-none min-h-[14px]">
@@ -32,7 +32,7 @@ export function WeekChart({ week, label, height = 96 }: { week: WeekDay[]; label
             </span>
             {count > 0 ? (
               <span
-                className={`block w-full max-w-[44px] rounded-t-note border-2 border-b-0 border-ink ${HATCH}`}
+                className={`block w-full max-w-[44px] rounded-t-note border-2 border-b-0 border-line-strong ${HATCH}`}
                 style={{ height: Math.max(8, Math.round((count / max) * height)) }}
               />
             ) : (
@@ -63,11 +63,11 @@ export function ReadinessMeter({ score, words }: { score: number; words: string 
   return (
     <>
       <div
-        className="mt-3 h-5 rounded-full border-2 border-ink bg-card overflow-hidden"
+        className="mt-3 h-5 rounded-full border-2 border-line-strong bg-card overflow-hidden"
         role="img"
         aria-label={`${score} out of 100`}
       >
-        <div className={`h-full border-r-2 border-ink ${pct === 0 ? 'border-r-0' : ''} ${HATCH}`} style={{ width: `${pct}%` }} />
+        <div className={`h-full border-r-2 border-line-strong ${pct === 0 ? 'border-r-0' : ''} ${HATCH}`} style={{ width: `${pct}%` }} />
       </div>
       <p className="text-label text-ink mt-3 flex items-start gap-2">
         <Icon name="target" size={24} tone="action" className="mt-0.5" />

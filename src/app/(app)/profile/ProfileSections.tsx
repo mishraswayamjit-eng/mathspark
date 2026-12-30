@@ -32,8 +32,8 @@ export const INPUT_CLASS =
 export const FIELD_LABEL_CLASS = 'block text-label font-extrabold text-ink';
 /** A choice chip (a goal, a grade, a topic): 48px tall, filled when chosen. */
 export const CHOICE_CLASS = 'min-h-[48px] rounded-control border-2 text-label font-extrabold transition-colors';
-export const CHOICE_ON = 'bg-action border-ink text-white shadow-hard-xs';
-export const CHOICE_OFF = 'bg-card border-line text-ink hover:border-ink';
+export const CHOICE_ON = 'bg-action border-[color:var(--fill-outline)] text-white shadow-hard-xs';
+export const CHOICE_OFF = 'bg-card border-line text-ink hover:border-line-strong';
 
 /** A drawn icon on a small tile: how a settings row starts. */
 export function RowIcon({ name, tone }: { name: IconName; tone: IconTone }) {
@@ -81,10 +81,10 @@ export function Toggle({ on, onToggle, label }: { on: boolean; onToggle: () => v
     >
       <span
         aria-hidden="true"
-        className={`relative block w-12 h-7 rounded-full border-2 border-ink transition-colors ${on ? 'bg-action' : 'bg-soft'}`}
+        className={`relative block w-12 h-7 rounded-full border-2 border-line-strong transition-colors ${on ? 'bg-action' : 'bg-soft'}`}
       >
         <span
-          className={`absolute left-0 top-0.5 w-5 h-5 rounded-full bg-card border-2 border-ink transition-transform motion-reduce:transition-none ${
+          className={`absolute left-0 top-0.5 w-5 h-5 rounded-full bg-card border-2 border-line-strong transition-transform motion-reduce:transition-none ${
             on ? 'translate-x-[22px]' : 'translate-x-0.5'
           }`}
         />
@@ -136,7 +136,7 @@ export function MeCard({
       <div className="flex items-center gap-4">
         {/* The avatar colour is the child's own (stored as a colour value), so it has to be set inline. */}
         <div
-          className={`w-20 h-20 rounded-full flex items-center justify-center font-display text-display ${initialOnColour(avatarColor)} border-2 border-ink shadow-hard-sm shrink-0 tab:w-24 tab:h-24`}
+          className={`w-20 h-20 rounded-full flex items-center justify-center font-display text-display ${initialOnColour(avatarColor)} border-2 border-line-strong shadow-hard-sm shrink-0 tab:w-24 tab:h-24`}
           style={{ backgroundColor: avatarColor }}
           aria-hidden="true"
         >
@@ -351,7 +351,7 @@ export function TopicPicker({
           type="button"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
-          className="shrink-0 min-h-[48px] px-4 rounded-full border-2 border-line bg-card text-label font-extrabold text-action hover:border-ink"
+          className="shrink-0 min-h-[48px] px-4 rounded-full border-2 border-line bg-card text-label font-extrabold text-action hover:border-line-strong"
         >
           {open ? 'Done' : 'Edit'}
           <span className="sr-only">{`: ${title}`}</span>
@@ -453,7 +453,7 @@ export function ParentsSection({
         </div>
         {/* One tap must not switch the whole app to another grade: ask first. */}
         {pendingGrade !== null && (
-          <div className="mt-3 rounded-control border-2 border-ink bg-hint p-3" role="alertdialog" aria-label="Change grade">
+          <div className="mt-3 rounded-control border-2 border-line-strong bg-hint p-3" role="alertdialog" aria-label="Change grade">
             <p className="font-display text-title text-hint-ink">{`Change to Grade ${pendingGrade}?`}</p>
             <p className="text-label text-hint-ink mt-0.5">
               {`Topics and practice will switch to Grade ${pendingGrade}. Everything done so far is kept.`}
@@ -492,7 +492,7 @@ export function ProfileToast({ toast }: { toast: { msg: string; ok: boolean } | 
     <div role="status" aria-live="polite">
       {toast ? (
         <div
-          className={`fixed top-4 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-[80] max-w-[calc(100vw_-_32px)] px-5 py-3 rounded-full border-2 border-ink shadow-hard-sm font-extrabold text-label text-white animate-slide-down pointer-events-none ${toast.ok ? 'bg-success' : 'bg-retry'}`}
+          className={`fixed top-4 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-[80] max-w-[calc(100vw_-_32px)] px-5 py-3 rounded-full border-2 border-line-strong shadow-hard-sm font-extrabold text-label text-white animate-slide-down pointer-events-none ${toast.ok ? 'bg-success' : 'bg-retry'}`}
         >
           {toast.msg}
         </div>
@@ -521,7 +521,7 @@ export function NameDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="profile-name-title"
-        className="bg-card rounded-card border-2 border-ink p-6 w-full max-w-sm shadow-hard-lg animate-card-pop space-y-4 focus:outline-none"
+        className="bg-card rounded-card border-2 border-line-strong p-6 w-full max-w-sm shadow-hard-lg animate-card-pop space-y-4 focus:outline-none"
       >
         <h2 id="profile-name-title" className="font-display text-title text-ink">Change your name</h2>
         <div>

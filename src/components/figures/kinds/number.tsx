@@ -423,7 +423,7 @@ export function PlaceChartKind({ spec, className }: KindProps<PlaceChartFigure>)
                     return (
                       <div
                         key={cell.index}
-                        className={`flex-1 min-w-0 border-2 -ml-0.5 first:ml-0 flex flex-col items-center ${on ? 'bg-action border-ink text-white relative z-10' : `border-line text-ink ${shade ? 'bg-soft' : 'bg-white'}`}`}
+                        className={`flex-1 min-w-0 border-2 -ml-0.5 first:ml-0 flex flex-col items-center ${on ? 'bg-action border-[color:var(--fill-outline)] text-white relative z-10' : `border-line text-ink ${shade ? 'bg-soft' : 'bg-white'}`}`}
                       >
                         <span className="text-caption leading-4 font-extrabold pt-0.5">{cell.short}</span>
                         <span className="font-display text-heading leading-7 pb-1">{cell.digit}</span>

@@ -83,7 +83,7 @@ function StopSection({
         <span
           aria-hidden="true"
           className={`hidden tab:block absolute left-[23px] top-[60px] bottom-0 border-l-2 ${
-            stop.state === 'done' ? 'border-ink' : 'border-dotted border-ink-muted/50'
+            stop.state === 'done' ? 'border-line-strong' : 'border-dotted border-ink-muted/50'
           }`}
         />
       ) : null}

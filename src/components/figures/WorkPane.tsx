@@ -200,7 +200,7 @@ export default function WorkPane({
           type="button"
           onClick={() => setPadOpen(!padOpen)}
           aria-expanded={padOpen}
-          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-soft text-ink font-extrabold text-label flex items-center justify-between gap-2 hover:border-ink transition-colors [--icon-fill:var(--color-hint)]"
+          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-soft text-ink font-extrabold text-label flex items-center justify-between gap-2 hover:border-line-strong transition-colors [--icon-fill:var(--color-hint)]"
         >
           <span className="inline-flex items-center gap-2"><Icon name="pencil-pad" size={24} />Pencil pad</span>
           <Icon name="chevron-down" size={22} className={`[--icon-fill:transparent] motion-safe:transition-transform ${padOpen ? 'rotate-180' : ''}`} />
@@ -225,7 +225,7 @@ export default function WorkPane({
         </Button>
       )}
       {offerLessonFirst && confirming && (
-        <div className="rounded-control border-2 border-ink bg-hint px-4 py-3 space-y-3" role="group" aria-label="Explain it to me">
+        <div className="rounded-control border-2 border-line-strong bg-hint px-4 py-3 space-y-3" role="group" aria-label="Explain it to me">
           <p className="text-label font-bold text-ink leading-relaxed">
             <Icon name="play" size={20} className="inline-block align-[-4px] mr-1 [--icon-fill:transparent]" />This shows the whole solution, from start to finish. It is fine to
             watch it, or you can have a go yourself first.

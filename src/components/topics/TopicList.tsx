@@ -187,7 +187,7 @@ export default function TopicList({ grade, from, progress, sample }: TopicListPr
             {groupByFamily(exam).map((group) => (
               <div key={group.family} className={topicFamilyClasses(group.family).scope}>
                 <h3 className="flex items-center gap-2 font-display text-title text-ink">
-                  <span className={`w-3 h-3 rounded-full border-2 border-ink ${topicFamilyClasses(group.family).bg}`} aria-hidden="true" />
+                  <span className={`w-3 h-3 rounded-full border-2 border-line-strong ${topicFamilyClasses(group.family).bg}`} aria-hidden="true" />
                   {FAMILY_TITLE[group.family]}
                 </h3>
                 <Rows nodes={group.nodes} from={from} sample={sample} progress={known} next={next} />

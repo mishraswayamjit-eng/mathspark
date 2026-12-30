@@ -72,7 +72,7 @@ export function AwardRow({ type, value }: { type: string; value: string }) {
   const meta = awardMeta(type);
   return (
     <Card accent="star" pad="sm" className="flex items-center gap-3">
-      <span className="w-11 h-11 rounded-tile border-2 border-ink bg-hint grid place-items-center text-ink shrink-0" aria-hidden="true">
+      <span className="w-11 h-11 rounded-tile border-2 border-line-strong bg-hint grid place-items-center text-ink shrink-0" aria-hidden="true">
         <Icon name={meta.icon} size={26} tone="star" />
       </span>
       <div className="min-w-0">
@@ -110,7 +110,7 @@ export const Avatar = React.memo(function Avatar({ name, color, size = 40 }: { n
   const initial = name ? name[0].toUpperCase() : '?';
   return (
     <span
-      className={`rounded-full flex items-center justify-center font-extrabold ${initialOnColour(color)} border-2 border-ink shrink-0`}
+      className={`rounded-full flex items-center justify-center font-extrabold ${initialOnColour(color)} border-2 border-line-strong shrink-0`}
       // The child's own stored avatar colour.
       style={{ width: size, height: size, backgroundColor: color, fontSize: Math.max(19, size * 0.5) }}
       aria-hidden="true"
@@ -135,7 +135,7 @@ function RankMark({ rank }: { rank: number }) {
     return (
       <span className="w-9 shrink-0 grid place-items-center">
         <span
-          className={`w-8 h-8 rounded-full border-2 border-ink shadow-hard-xs grid place-items-center font-display text-label text-ink ${MEDAL_FILL[rank - 1]}`}
+          className={`w-8 h-8 rounded-full border-2 border-line-strong shadow-hard-xs grid place-items-center font-display text-label text-ink ${MEDAL_FILL[rank - 1]}`}
           aria-hidden="true"
         >
           {rank}
@@ -181,9 +181,9 @@ export const RankRow = React.memo(function RankRow({
   const isTop3 = rank <= 3;
   const frame = [
     'w-full text-left flex items-center gap-3 rounded-card border-2 px-3 py-2.5 min-h-[64px] tab:px-4',
-    isMe ? 'border-ink shadow-hard' : 'border-line',
+    isMe ? 'border-line-strong shadow-hard' : 'border-line',
     look === 'keep' ? 'bg-hint' : look === 'promo' ? 'bg-soft' : 'bg-card',
-    onClick ? 'hover:border-ink transition-[border-color,transform] duration-150 active:scale-[0.98]' : '',
+    onClick ? 'hover:border-line-strong transition-[border-color,transform] duration-150 active:scale-[0.98]' : '',
   ].filter(Boolean).join(' ');
   const subColour = look === 'keep' ? 'text-hint-ink' : 'text-ink-muted';
 
@@ -243,7 +243,7 @@ export function StatusCard({ league, isLoading }: { league: LeagueData | null; i
   return (
     <Card pop tape>
       <div className="flex flex-wrap items-center gap-3">
-        <span className="w-14 h-14 rounded-tile border-2 border-ink bg-soft grid place-items-center text-ink shrink-0" aria-hidden="true">
+        <span className="w-14 h-14 rounded-tile border-2 border-line-strong bg-soft grid place-items-center text-ink shrink-0" aria-hidden="true">
           <TierBadge tier={tier} size={34} />
         </span>
         <div className="flex-1 min-w-[8.5rem]">
@@ -284,7 +284,7 @@ export function TopThree({ members }: { members: LeagueMember[] }) {
             <li
               key={m.studentId}
               className={`min-w-0 flex flex-col items-center text-center gap-1.5 bg-card border-2 rounded-card px-1.5 pt-3 pb-2.5 ${
-                m.rank === 1 ? 'border-ink shadow-hard-sm pb-5' : 'border-line'
+                m.rank === 1 ? 'border-line-strong shadow-hard-sm pb-5' : 'border-line'
               }`}
             >
               <Avatar name={m.displayName} color={m.avatarColor} size={m.rank === 1 ? 48 : 40} />
@@ -348,7 +348,7 @@ export const MemberRow = React.memo(function MemberRow({
         </>
       }
       end={isTop3 ? (
-        <span className="shrink-0 rounded-full bg-star text-ink border-2 border-ink px-2.5 py-0.5 text-caption font-extrabold whitespace-nowrap">
+        <span className="shrink-0 rounded-full bg-star text-ink border-2 border-[color:var(--fill-outline)] px-2.5 py-0.5 text-caption font-extrabold whitespace-nowrap">
           {member.weeklyXP.toLocaleString()} XP
         </span>
       ) : undefined}
@@ -361,7 +361,7 @@ export const MemberRow = React.memo(function MemberRow({
 export function FreeGate({ rank }: { rank: number }) {
   return (
     <Card accent="star" className="text-center">
-      <span className="mx-auto mb-2 w-12 h-12 rounded-full border-2 border-ink bg-hint grid place-items-center text-ink" aria-hidden="true">
+      <span className="mx-auto mb-2 w-12 h-12 rounded-full border-2 border-line-strong bg-hint grid place-items-center text-ink" aria-hidden="true">
         <Icon name="lock" size={26} tone="star" />
       </span>
       <p className="font-display text-title text-ink">You&apos;re #{rank} — see your full rank!</p>
@@ -384,7 +384,7 @@ export function StickyMyRankBar({ member, visible }: { member: LeagueMember | nu
   return (
     <div data-sticky-bar="" className="fixed z-30 left-[var(--shell-left,0px)] right-0 bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_8px)] px-4 tab:pl-[72px] tab:pr-11 lap:pl-[108px] lap:pr-[60px] pointer-events-none">
       <div className="w-full tab:max-w-[520px] lap:max-w-[640px] pointer-events-auto">
-        <div className="flex items-center gap-3 bg-card rounded-card shadow-hard border-2 border-ink px-4 py-2.5">
+        <div className="flex items-center gap-3 bg-card rounded-card shadow-hard border-2 border-line-strong px-4 py-2.5">
           <Avatar name={member.displayName} color={member.avatarColor} size={32} />
           <div className="flex-1 min-w-0">
             <p className="text-label font-extrabold text-ink truncate">
@@ -428,7 +428,7 @@ export function PromotionOverlay({
         {myRank && (
           <p className="text-label text-ink-muted mb-2">Finished #{myRank} in {from} League</p>
         )}
-        <p className="inline-flex items-center gap-2 rounded-control border-2 border-ink bg-hint text-hint-ink px-4 py-3 mb-5 font-display text-title">
+        <p className="inline-flex items-center gap-2 rounded-control border-2 border-line-strong bg-hint text-hint-ink px-4 py-3 mb-5 font-display text-title">
           {toTier > 0 ? <TierBadge tier={toTier} /> : null}
           Welcome to {to} League!
         </p>
@@ -590,7 +590,7 @@ function TabBar({ tab, onTab }: { tab: LeagueTab; onTab: (id: LeagueTab) => void
           onClick={() => onTab(id)}
           className={`flex-1 min-h-[48px] rounded-note border-2 text-label font-extrabold transition-colors ${
             tab === id
-              ? 'bg-action border-ink text-white shadow-hard-xs'
+              ? 'bg-action border-[color:var(--fill-outline)] text-white shadow-hard-xs'
               : 'border-transparent text-ink-muted hover:text-ink'
           }`}
         >

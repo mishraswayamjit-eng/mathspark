@@ -83,7 +83,7 @@ export function GameTopBar({
       <IconButton label={closeLabel} icon="close" onClick={onClose} href={onClose ? undefined : closeHref} />
       <div className="min-w-0 flex items-center gap-2.5 tab:max-w-[340px]">
         {icon ? (
-          <span className="hidden tab:grid place-items-center w-11 h-11 rounded-tile border-2 border-ink bg-card shrink-0" aria-hidden="true">
+          <span className="hidden tab:grid place-items-center w-11 h-11 rounded-tile border-2 border-line-strong bg-card shrink-0" aria-hidden="true">
             <Icon name={icon} size={26} tone="action" />
           </span>
         ) : null}
@@ -166,7 +166,7 @@ export function PowerLevel({ box, seen }: { box: number; seen?: number }) {
         {[1, 2, 3, 4, 5].map((lvl) => (
           <span
             key={lvl}
-            className={`w-5 h-2 rounded-full border border-ink/20 transition-[background-color] duration-300 ${
+            className={`w-5 h-2 rounded-full border border-line-strong/20 transition-[background-color] duration-300 ${
               lvl <= b ? BOX_FILL[b] ?? 'bg-ink-muted' : 'bg-line'
             }`}
           />
@@ -198,7 +198,7 @@ export function PowerUpToast({
       role="status"
     >
       <div
-        className={`flex items-center gap-3 px-4 py-2.5 rounded-control border-2 border-ink shadow-hard-sm ${
+        className={`flex items-center gap-3 px-4 py-2.5 rounded-control border-2 border-line-strong shadow-hard-sm ${
           isMastery ? 'bg-success-soft' : 'bg-card'
         }`}
       >
@@ -341,7 +341,7 @@ export function XpEarned({ xp, note, capped = false }: { xp: number; note?: Reac
     <div className="grid justify-items-center gap-1 animate-pop-in">
       {xp > 0 ? (
         <div className="flex items-center justify-center gap-2 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 bg-star border-2 border-ink rounded-control px-3 py-1 font-display text-title text-ink tabular-nums shadow-hard-xs">
+          <span className="inline-flex items-center gap-1.5 bg-star border-2 border-[color:var(--fill-outline)] rounded-control px-3 py-1 font-display text-title text-ink tabular-nums shadow-hard-xs">
             <Icon name="star" size={22} tone="sparky" />+{xp} XP
           </span>
           {note ? <span className="text-label font-bold text-ink-muted">{note}</span> : null}
@@ -365,7 +365,7 @@ export function XpCapLine({ line }: { line: string }) {
 export function BigNumber({ value, label }: { value: ReactNode; label: string }) {
   return (
     <div className="grid justify-items-center gap-0.5">
-      <p className="font-display text-display text-ink bg-hint border-2 border-ink rounded-control px-5 py-0.5 tabular-nums shadow-hard-xs">
+      <p className="font-display text-display text-ink bg-hint border-2 border-line-strong rounded-control px-5 py-0.5 tabular-nums shadow-hard-xs">
         {value}
       </p>
       <p className="text-label font-bold text-ink-muted">{label}</p>
@@ -404,7 +404,7 @@ export function GameOption({
         ? 'bg-retry-soft border-retry'
         : state === 'faded'
           ? 'bg-card border-line opacity-50'
-          : 'bg-card border-ink ui-edge ui-press hover:bg-soft';
+          : 'bg-card border-line-strong ui-edge ui-press hover:bg-soft';
   const letter =
     state === 'right'
       ? 'bg-success text-card border-success'

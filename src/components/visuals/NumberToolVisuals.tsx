@@ -33,9 +33,9 @@ export function MixedNumberVisual({ spec }: { spec: Of<'mixedNumber'> }) {
   const improper = whole * d + top;
 
   const bar = (filled: number, key: string) => (
-    <div key={key} className="flex h-11 rounded-note border-2 border-ink overflow-hidden">
+    <div key={key} className="flex h-11 rounded-note border-2 border-line-strong overflow-hidden">
       {range(d).map((i) => (
-        <span key={i} className={`flex-1 ${i > 0 ? 'border-l-2 border-ink' : ''} ${i < filled ? 'bg-action' : 'bg-white'}`} />
+        <span key={i} className={`flex-1 ${i > 0 ? 'border-l-2 border-line-strong' : ''} ${i < filled ? 'bg-action' : 'bg-white'}`} />
       ))}
     </div>
   );
@@ -78,11 +78,11 @@ export function FractionSetVisual({ spec }: { spec: Of<'fractionSet'> }) {
             type="button"
             onClick={() => setN(g + 1 === n ? g : g + 1)}
             aria-label={`Take ${g + 1} group${g === 0 ? '' : 's'}`}
-            className={`min-h-[48px] min-w-[48px] p-2 rounded-tile border-2 grid gap-1 ${g < n ? 'border-ink bg-soft' : 'border-line bg-card'}`}
+            className={`min-h-[48px] min-w-[48px] p-2 rounded-tile border-2 grid gap-1 ${g < n ? 'border-line-strong bg-soft' : 'border-line bg-card'}`}
             style={{ gridTemplateColumns: `repeat(${Math.min(each, 3)}, 12px)` }}
           >
             {range(each).map((i) => (
-              <span key={i} className={`w-3 h-3 rounded-full border-2 border-ink ${g < n ? 'bg-action' : 'bg-white'}`} />
+              <span key={i} className={`w-3 h-3 rounded-full border-2 border-line-strong ${g < n ? 'bg-action' : 'bg-white'}`} />
             ))}
           </button>
         ))}
@@ -260,7 +260,7 @@ export function HundredChartVisual({ spec }: { spec: Of<'hundredChart'> }) {
           return (
             <span
               key={v}
-              className={`aspect-square flex items-center justify-center rounded-[5px] border text-caption font-extrabold ${hit(v) ? 'bg-action border-ink text-white' : 'bg-white border-line text-ink'}`}
+              className={`aspect-square flex items-center justify-center rounded-[5px] border text-caption font-extrabold ${hit(v) ? 'bg-action border-[color:var(--fill-outline)] text-white' : 'bg-white border-line text-ink'}`}
             >
               {v}
             </span>
@@ -329,7 +329,7 @@ export function PlaceChartVisual({ spec }: { spec: Of<'placeChart'> }) {
               onClick={() => setPick(i)}
               aria-pressed={chosen === c}
               aria-label={`${c.digit} in the ${c.name.toLowerCase()} place`}
-              className={`min-w-[38px] flex-1 max-w-[52px] border-2 -ml-0.5 first:ml-0 flex flex-col items-center ${chosen === c ? 'bg-action border-ink text-white z-10' : `border-line text-ink ${c.group === 'Lakhs' || c.group === 'Ones' ? 'bg-soft' : 'bg-white'}`}`}
+              className={`min-w-[38px] flex-1 max-w-[52px] border-2 -ml-0.5 first:ml-0 flex flex-col items-center ${chosen === c ? 'bg-action border-[color:var(--fill-outline)] text-white z-10' : `border-line text-ink ${c.group === 'Lakhs' || c.group === 'Ones' ? 'bg-soft' : 'bg-white'}`}`}
             >
               <span className="text-caption font-extrabold py-1">{c.short}</span>
               <span className="font-display text-heading pb-2 min-h-[36px]">{c.digit}</span>
@@ -435,7 +435,7 @@ export function CountersVisual({ spec }: { spec: Of<'counters'> }) {
   const shown = op === 'add' ? a + second : a;
 
   const frame = (start: number) => (
-    <div key={start} className="grid grid-cols-5 gap-1 p-1.5 rounded-tile border-2 border-ink bg-white">
+    <div key={start} className="grid grid-cols-5 gap-1 p-1.5 rounded-tile border-2 border-line-strong bg-white">
       {range(10).map((i) => {
         const at = start + i;
         const filled = at < shown;
@@ -443,7 +443,7 @@ export function CountersVisual({ spec }: { spec: Of<'counters'> }) {
         return (
           <span key={i} className="aspect-square rounded-[6px] border-2 border-line flex items-center justify-center">
             {filled && (
-              <span className={`w-[72%] h-[72%] rounded-full border-2 border-ink flex items-center justify-center text-caption font-extrabold text-ink ${isSecond ? (op === 'add' ? 'bg-star' : 'bg-white') : 'bg-action'}`}>
+              <span className={`w-[72%] h-[72%] rounded-full border-2 border-line-strong flex items-center justify-center text-caption font-extrabold text-ink ${isSecond ? (op === 'add' ? 'bg-star' : 'bg-white') : 'bg-action'}`}>
                 {op === 'subtract' && isSecond ? '×' : ''}
               </span>
             )}
@@ -491,7 +491,7 @@ export function MagicSquareVisual({ spec }: { spec: Of<'magicSquare'> }) {
         {range(9).map((i) => (
           <React.Fragment key={i}>
             {spec.cells[i] > 0 ? (
-              <span className="aspect-square rounded-tile border-2 border-ink bg-soft flex items-center justify-center font-display text-heading text-ink">{cells[i]}</span>
+              <span className="aspect-square rounded-tile border-2 border-line-strong bg-soft flex items-center justify-center font-display text-heading text-ink">{cells[i]}</span>
             ) : (
               <input
                 type="number"
@@ -536,9 +536,9 @@ export function PictographVisual({ spec }: { spec: Of<'pictograph'> }) {
     const part = (value % each) / each;
     return (
       <span className="flex flex-wrap gap-1">
-        {range(whole).map((i) => <span key={i} className="w-6 h-6 rounded-full bg-action border-2 border-ink" />)}
+        {range(whole).map((i) => <span key={i} className="w-6 h-6 rounded-full bg-action border-2 border-[color:var(--fill-outline)]" />)}
         {part > 0 && (
-          <span className="w-6 h-6 rounded-full border-2 border-ink overflow-hidden bg-white">
+          <span className="w-6 h-6 rounded-full border-2 border-line-strong overflow-hidden bg-white">
             <span className="block h-full bg-action" style={{ width: `${part * 100}%` }} />
           </span>
         )}
@@ -558,7 +558,7 @@ export function PictographVisual({ spec }: { spec: Of<'pictograph'> }) {
             onClick={() => setPick(i)}
             aria-pressed={pick === i}
             aria-label={`${r.label}: ${r.value} ${unit}`}
-            className={`w-full min-h-[48px] px-3 py-2 rounded-tile border-2 flex items-center gap-3 text-left ${pick === i ? 'border-ink bg-soft' : 'border-line bg-card hover:border-ink'}`}
+            className={`w-full min-h-[48px] px-3 py-2 rounded-tile border-2 flex items-center gap-3 text-left ${pick === i ? 'border-line-strong bg-soft' : 'border-line bg-card hover:border-line-strong'}`}
           >
             <span className="w-20 flex-shrink-0 text-label text-ink">{r.label}</span>
             {symbols(r.value)}
@@ -566,7 +566,7 @@ export function PictographVisual({ spec }: { spec: Of<'pictograph'> }) {
         ))}
       </div>
       <p className="text-label text-ink-muted flex items-center justify-center gap-2">
-        <span className="w-5 h-5 rounded-full bg-action border-2 border-ink" aria-hidden="true" /> = {each} {unit}
+        <span className="w-5 h-5 rounded-full bg-action border-2 border-[color:var(--fill-outline)]" aria-hidden="true" /> = {each} {unit}
       </p>
       <Working>
         {row.label}: {wholeCount} full symbol{wholeCount === 1 ? '' : 's'}{rest > 0 ? ' and part of one' : ''} = {wholeCount} × {each}{rest > 0 ? ` + ${rest}` : ''} = {row.value} {unit}

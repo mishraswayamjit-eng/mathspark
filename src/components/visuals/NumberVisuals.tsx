@@ -40,7 +40,7 @@ function FractionShape({ shape, cells, onToggle, fill, name }: {
   }
 
   return (
-    <div className="flex w-full h-14 rounded-note border-2 border-ink overflow-hidden" role="group" aria-label={name}>
+    <div className="flex w-full h-14 rounded-note border-2 border-line-strong overflow-hidden" role="group" aria-label={name}>
       {cells.map((on, i) => (
         <button
           key={i}
@@ -48,7 +48,7 @@ function FractionShape({ shape, cells, onToggle, fill, name }: {
           onClick={() => onToggle(i)}
           aria-pressed={on}
           aria-label={`Part ${i + 1} of ${n}`}
-          className="flex-1 min-h-0 border-r-2 border-ink last:border-r-0 transition-colors"
+          className="flex-1 min-h-0 border-r-2 border-line-strong last:border-r-0 transition-colors"
           style={{ backgroundColor: on ? fill : C.card }}
         />
       ))}
@@ -211,7 +211,7 @@ export function PlaceValueVisual({ spec }: { spec: Of<'placeValue'> }) {
             <p className="text-caption text-ink-muted text-center capitalize">{p.name}</p>
             <div className="flex flex-wrap gap-1 justify-center mt-2">
               {range(digits[i]).map((k) => (
-                <span key={k} className={`${p.box} ${p.tone} rounded-[3px] border border-ink`} aria-hidden="true" />
+                <span key={k} className={`${p.box} ${p.tone} rounded-[3px] border border-line-strong`} aria-hidden="true" />
               ))}
             </div>
           </div>
@@ -323,7 +323,7 @@ export function BarModelVisual({ spec }: { spec: Of<'barModel'> }) {
               <span className="text-label text-ink">{bar.label ?? ''}</span>
               {!hasUnknown && <span className="text-caption text-ink-muted">Total {withUnit(barTotal(bar))}</span>}
             </div>
-            <div className="flex h-14 rounded-note border-2 border-ink overflow-hidden" style={{ width: `${Math.max(20, (weights[b] / widest) * 100)}%` }}>
+            <div className="flex h-14 rounded-note border-2 border-line-strong overflow-hidden" style={{ width: `${Math.max(20, (weights[b] / widest) * 100)}%` }}>
               {bar.segments.map((seg, s) => {
                 const id = `${b}-${s}`;
                 const tone = seg.unknown ? 'bg-hint text-hint-ink' : PIECE_TONES[b % PIECE_TONES.length];
@@ -333,7 +333,7 @@ export function BarModelVisual({ spec }: { spec: Of<'barModel'> }) {
                     type="button"
                     onClick={() => setPicked(picked === id ? null : id)}
                     aria-pressed={picked === id}
-                    className={`min-w-0 min-h-0 border-r-2 border-ink last:border-r-0 px-1 text-caption font-extrabold truncate transition-opacity ${tone} ${
+                    className={`min-w-0 min-h-0 border-r-2 border-line-strong last:border-r-0 px-1 text-caption font-extrabold truncate transition-opacity ${tone} ${
                       picked && picked !== id ? 'opacity-50' : ''
                     }`}
                     style={{ flexGrow: weightOf(bar, s), flexBasis: 0 }}

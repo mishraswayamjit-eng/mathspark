@@ -181,7 +181,7 @@ export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
                       ? 'border-success bg-success-soft text-success'
                       : feedback === 'miss'
                       ? 'border-retry bg-retry-soft text-ink'
-                      : 'border-ink bg-card text-ink focus:border-action'
+                      : 'border-line-strong bg-card text-ink focus:border-action'
                   }`}
                 />
                 {/* How to write the answer, when it carries a unit. The numbers are left blank. */}

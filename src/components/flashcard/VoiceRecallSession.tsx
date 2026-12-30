@@ -558,7 +558,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
               type="button"
               onClick={startRecording}
               aria-label="Start speaking"
-              className="w-20 h-20 rounded-full grid place-items-center bg-action text-card border-2 border-ink ui-edge ui-press transition-[transform,box-shadow] [--icon-fill:transparent]"
+              className="w-20 h-20 rounded-full grid place-items-center bg-action text-card border-2 border-[color:var(--fill-outline)] ui-edge ui-press transition-[transform,box-shadow] [--icon-fill:transparent]"
             >
               <Icon name="mic" size={40} />
             </button>
@@ -579,7 +579,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
             </span>
 
             {/* Mic visualizer */}
-            <div className="w-20 h-20 rounded-full grid place-items-center bg-action text-card border-2 border-ink motion-safe:animate-pulse [--icon-fill:transparent]">
+            <div className="w-20 h-20 rounded-full grid place-items-center bg-action text-card border-2 border-[color:var(--fill-outline)] motion-safe:animate-pulse [--icon-fill:transparent]">
               <Icon name={isListening ? 'sound-on' : 'mic'} size={40} />
             </div>
 

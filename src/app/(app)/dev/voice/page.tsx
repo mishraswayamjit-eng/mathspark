@@ -132,7 +132,7 @@ export default function VoiceTestPage() {
                 key={profile.id}
                 type="button"
                 onClick={() => loadProfile(profile)}
-                className="min-h-[48px] px-3 py-2 rounded-control border-2 border-line bg-white text-left hover:border-ink"
+                className="min-h-[48px] px-3 py-2 rounded-control border-2 border-line bg-white text-left hover:border-line-strong"
               >
                 <span className="block text-ink font-extrabold">
                   {profile.label}{profile.id === DEFAULT_VOICE_ID ? ' (default)' : ''}
@@ -212,7 +212,7 @@ export default function VoiceTestPage() {
                 key={s.label}
                 type="button"
                 onClick={() => setText(s.text)}
-                className="min-h-[48px] px-3 rounded-full border-2 border-line bg-white text-ink text-[13px] font-bold hover:border-ink"
+                className="min-h-[48px] px-3 rounded-full border-2 border-line bg-white text-ink text-[13px] font-bold hover:border-line-strong"
               >
                 {s.label}
               </button>
@@ -234,7 +234,7 @@ export default function VoiceTestPage() {
             type="button"
             onClick={play}
             disabled={busy || !spoken}
-            className="w-full min-h-[52px] rounded-control border-2 border-ink bg-action text-white font-extrabold shadow-hard-sm disabled:opacity-50"
+            className="w-full min-h-[52px] rounded-control border-2 border-[color:var(--fill-outline)] bg-action text-white font-extrabold shadow-hard-sm disabled:opacity-50"
           >
             {busy ? 'Fetching the voice…' : 'Play'}
           </button>

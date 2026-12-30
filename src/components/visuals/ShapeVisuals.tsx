@@ -23,10 +23,10 @@ function Pan({ x, units, v }: { x: number; units: number; v: string }) {
     <div className="flex-1 min-w-0">
       <div className="min-h-[92px] bg-soft border-2 border-line rounded-tile p-2 flex flex-wrap gap-1.5 content-end justify-center">
         {range(x).map((i) => (
-          <span key={`x${i}`} className="w-9 h-9 rounded-[6px] bg-action border-2 border-ink text-white font-extrabold flex items-center justify-center">{v}</span>
+          <span key={`x${i}`} className="w-9 h-9 rounded-[6px] bg-action border-2 border-[color:var(--fill-outline)] text-white font-extrabold flex items-center justify-center">{v}</span>
         ))}
         {range(units).map((i) => (
-          <span key={`u${i}`} className="w-5 h-5 rounded-full bg-star border-2 border-ink" aria-hidden="true" />
+          <span key={`u${i}`} className="w-5 h-5 rounded-full bg-star border-2 border-[color:var(--fill-outline)]" aria-hidden="true" />
         ))}
       </div>
       <div className="h-2 bg-ink rounded-b-note mx-3" aria-hidden="true" />
@@ -226,7 +226,7 @@ export function AngleVisual({ spec }: { spec: Of<'angle'> }) {
         type="button"
         onClick={() => { setDeg(0); setSweeping(true); }}
         disabled={sweeping}
-        className="w-full min-h-[48px] rounded-control border-2 border-line bg-card text-ink font-extrabold text-label inline-flex items-center justify-center gap-2 [--icon-fill:transparent] hover:border-ink transition-colors disabled:bg-soft disabled:text-ink-muted disabled:hover:border-line"
+        className="w-full min-h-[48px] rounded-control border-2 border-line bg-card text-ink font-extrabold text-label inline-flex items-center justify-center gap-2 [--icon-fill:transparent] hover:border-line-strong transition-colors disabled:bg-soft disabled:text-ink-muted disabled:hover:border-line"
       >
         <Icon name="play" size={20} />Watch it turn
       </button>

@@ -67,7 +67,7 @@ export function StatsChips({
           <span className="font-bold text-ink-muted"> today</span>
         </span>
       </div>
-      <Link href="/leaderboard" className={`${CHIP} hover:border-ink transition-colors`}>
+      <Link href="/leaderboard" className={`${CHIP} hover:border-line-strong transition-colors`}>
         <Icon name="trophy" size={26} tone="star" />
         <span>{`${leagueName}${leagueRank ? ` #${leagueRank}` : ''}`}</span>
       </Link>
@@ -160,7 +160,7 @@ export function TrialNote({ daysLeft }: { daysLeft: number }) {
       </p>
       <Link
         href="/pricing"
-        className="text-caption font-extrabold text-ink bg-card border-2 border-ink rounded-full px-3 min-h-[48px] flex items-center gap-1 shrink-0 [--icon-fill:transparent]"
+        className="text-caption font-extrabold text-ink bg-card border-2 border-line-strong rounded-full px-3 min-h-[48px] flex items-center gap-1 shrink-0 [--icon-fill:transparent]"
       >
         Upgrade
         <Icon name="arrow-right" size={18} />

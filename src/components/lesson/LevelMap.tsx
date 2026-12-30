@@ -55,7 +55,7 @@ export default function LevelMap({ topicSlug, levels, progress, family = 'number
               <span
                 aria-hidden="true"
                 className={`absolute left-[23px] top-14 bottom-1 border-l-2 ${
-                  state === 'done' ? 'border-ink' : 'border-dotted border-ink-muted/50'
+                  state === 'done' ? 'border-line-strong' : 'border-dotted border-ink-muted/50'
                 }`}
               />
             ) : null}

@@ -189,7 +189,7 @@ export default function WorkedExampleView({ example, start = 'start' }: { exampl
                       }`}
                     >
                       <span className={`w-8 h-8 rounded-full grid place-items-center text-caption font-extrabold border-2 shrink-0 [--icon-fill:transparent] ${
-                        isAnswer ? 'bg-success border-ink text-white' : 'bg-card border-ink text-ink'
+                        isAnswer ? 'bg-success border-[color:var(--fill-outline)] text-white' : 'bg-card border-line-strong text-ink'
                       }`}>
                         {i === correctIdx && showFinal ? <Icon name="check" size={18} title="Answer" /> : opt.id}
                       </span>
@@ -213,7 +213,7 @@ export default function WorkedExampleView({ example, start = 'start' }: { exampl
                   >
                     <div className="flex items-start gap-3">
                       {/* Step number circle */}
-                      <div className="w-9 h-9 rounded-full bg-action-soft border-2 border-ink grid place-items-center font-display text-label text-ink shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-action-soft border-2 border-line-strong grid place-items-center font-display text-label text-ink shrink-0">
                         {step.stepNumber}
                       </div>
 

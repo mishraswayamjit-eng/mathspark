@@ -195,7 +195,7 @@ export default function DevPage() {
         <ul className="grid grid-cols-1 gap-2 min-[440px]:grid-cols-2">
           {DEV_PAGES.map((p) => (
             <li key={p.href}>
-              <a href={p.href} className="flex flex-col min-h-[48px] justify-center rounded-control border-2 border-line bg-card px-3 py-2 hover:border-ink">
+              <a href={p.href} className="flex flex-col min-h-[48px] justify-center rounded-control border-2 border-line bg-card px-3 py-2 hover:border-line-strong">
                 <span className="text-label font-bold text-ink">{p.title}</span>
                 <span className="text-caption text-ink-muted">{p.sub}</span>
               </a>

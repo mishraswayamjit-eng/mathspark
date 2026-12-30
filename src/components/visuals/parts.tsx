@@ -115,7 +115,7 @@ export function Picker<T extends string>({ label, options, value, onChange }: {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="mt-1 w-full min-h-[48px] rounded-control border-2 border-line bg-card px-3 font-extrabold text-label text-ink hover:border-ink focus:border-action transition-colors"
+        className="mt-1 w-full min-h-[48px] rounded-control border-2 border-line bg-card px-3 font-extrabold text-label text-ink hover:border-line-strong focus:border-action transition-colors"
       >
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
@@ -141,7 +141,7 @@ export function Toggle<T extends string>({ options, value, onChange }: {
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={`flex-1 min-h-[48px] rounded-control border-2 font-extrabold text-label transition-colors ${
-            value === o.value ? 'bg-action border-ink text-white' : 'bg-card border-line text-ink hover:border-ink'
+            value === o.value ? 'bg-action border-[color:var(--fill-outline)] text-white' : 'bg-card border-line text-ink hover:border-line-strong'
           }`}
         >
           {o.label}

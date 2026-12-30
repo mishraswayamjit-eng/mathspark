@@ -34,7 +34,7 @@ export default function MisconceptionPopup({
     <div className={cardClass({ className: 'space-y-3 animate-fade-in' })}>
       {/* Correct answer callout */}
       <div className="flex items-center gap-3">
-        <span className="w-9 h-9 rounded-full bg-success text-card border-2 border-ink flex items-center justify-center text-label font-extrabold flex-shrink-0">
+        <span className="w-9 h-9 rounded-full bg-success text-card border-2 border-[color:var(--fill-outline)] flex items-center justify-center text-label font-extrabold flex-shrink-0">
           {correctAnswer}
         </span>
         <span className="text-body font-bold text-ink min-w-0 max-w-full overflow-x-auto [overflow-wrap:anywhere]">

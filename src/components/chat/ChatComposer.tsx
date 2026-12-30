@@ -54,8 +54,8 @@ export default function ChatComposer({
     <div className="space-y-2">
       {/* Voice status */}
       {voiceOn && (
-        <div className="flex items-center gap-2 bg-action-soft border-2 border-ink rounded-control px-3 py-2" aria-live="polite">
-          <span className="w-3 h-3 rounded-full bg-action border-2 border-ink motion-safe:animate-pulse flex-shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-2 bg-action-soft border-2 border-line-strong rounded-control px-3 py-2" aria-live="polite">
+          <span className="w-3 h-3 rounded-full bg-action border-2 border-[color:var(--fill-outline)] motion-safe:animate-pulse flex-shrink-0" aria-hidden="true" />
           <p className="flex-1 min-w-0 text-label font-bold text-ink truncate">
             {voiceState === 'listening' && voiceHeard ? voiceHeard : voiceLabel}
           </p>
@@ -67,7 +67,7 @@ export default function ChatComposer({
 
       {/* Photo waiting to be sent */}
       {attachment && (
-        <div className="flex items-center gap-3 bg-card border-2 border-ink rounded-control p-2">
+        <div className="flex items-center gap-3 bg-card border-2 border-line-strong rounded-control p-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={attachment.previewUrl}
@@ -112,7 +112,7 @@ export default function ChatComposer({
           aria-label="Message to Sparky"
           maxLength={MAX_CHAT_MESSAGE_CHARS}
           disabled={isLoading}
-          className="flex-1 min-w-0 bg-card border-2 border-ink rounded-control px-4 py-2.5 text-body text-ink font-semibold placeholder:text-ink-muted placeholder:font-medium min-h-[48px] disabled:bg-soft"
+          className="flex-1 min-w-0 bg-card border-2 border-line-strong rounded-control px-4 py-2.5 text-body text-ink font-semibold placeholder:text-ink-muted placeholder:font-medium min-h-[48px] disabled:bg-soft"
         />
 
         {/* Voice conversation */}

@@ -38,7 +38,7 @@ export default function EmptyState({ title, line, mood = 'encouraging', icon, ac
     >
       {icon ? (
         <span
-          className="w-[72px] h-[72px] rounded-full bg-soft border-2 border-ink grid place-items-center text-ink [--icon-fill:var(--color-sparky)]"
+          className="w-[72px] h-[72px] rounded-full bg-soft border-2 border-line-strong grid place-items-center text-ink [--icon-fill:var(--color-sparky)]"
           aria-hidden="true"
         >
           <Glyph value={icon} size={40} />

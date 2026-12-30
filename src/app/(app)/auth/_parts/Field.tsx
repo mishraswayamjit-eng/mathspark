@@ -6,7 +6,7 @@ import type { ChangeEvent, ReactNode } from 'react';
 
 export const inputClass =
   'w-full min-h-[52px] bg-card border-2 border-line rounded-control px-4 py-3 text-body text-ink ' +
-  'placeholder:text-ink-muted hover:border-ink focus:border-action transition-colors';
+  'placeholder:text-ink-muted hover:border-line-strong focus:border-action transition-colors';
 
 export interface FieldProps {
   id: string;

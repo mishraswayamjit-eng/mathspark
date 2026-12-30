@@ -75,7 +75,7 @@ export type ShareCardData =
 
 const CARD_FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif';
 
-const CARD_CLASS = 'bg-paper text-ink border-[3px] border-ink';
+const CARD_CLASS = 'bg-paper text-ink border-[3px] border-line-strong';
 const CARD: React.CSSProperties = {
   width: 540, height: 540,
   borderRadius: 24,
@@ -91,7 +91,7 @@ const CARD: React.CSSProperties = {
 };
 
 /** A white panel on the paper: ink outline and a hard shadow. */
-const PANEL_CLASS = 'bg-card border-2 border-ink shadow-hard-sm';
+const PANEL_CLASS = 'bg-card border-2 border-line-strong shadow-hard-sm';
 
 // ── Shared sub-components ─────────────────────────────────────────────────────
 
@@ -99,7 +99,7 @@ const PANEL_CLASS = 'bg-card border-2 border-ink shadow-hard-sm';
 function Strip({ tone }: { tone: 'success' | 'star' }) {
   return (
     <div
-      className={`${tone === 'star' ? 'bg-star' : 'bg-success'} border-b-[3px] border-ink`}
+      className={`${tone === 'star' ? 'bg-star' : 'bg-success'} border-b-[3px] border-line-strong`}
       style={{ width: '100%', height: 12, flexShrink: 0 }}
     />
   );
@@ -186,7 +186,7 @@ function LessonCard({ data }: { data: LessonCardData }) {
 
         {/* Topic pill */}
         <div
-          className="bg-success-soft border-2 border-ink shadow-hard-sm"
+          className="bg-success-soft border-2 border-line-strong shadow-hard-sm"
           style={{
             borderRadius: 14, padding: '10px 16px', marginBottom: 20,
             display: 'flex', alignItems: 'center', gap: 10,
@@ -266,7 +266,7 @@ function MockTestCard({ data }: { data: MockTestCardData }) {
         {/* Two stat cards */}
         <div style={{ display: 'flex', gap: 12, flex: 1, paddingBottom: 6 }}>
           <div
-            className="bg-success-soft border-2 border-ink shadow-hard-sm"
+            className="bg-success-soft border-2 border-line-strong shadow-hard-sm"
             style={{
               flex: 1, borderRadius: 14, padding: '12px 14px',
               display: 'flex', flexDirection: 'column', justifyContent: 'center',
@@ -280,7 +280,7 @@ function MockTestCard({ data }: { data: MockTestCardData }) {
             </div>
           </div>
           <div
-            className="bg-hint border-2 border-ink shadow-hard-sm"
+            className="bg-hint border-2 border-line-strong shadow-hard-sm"
             style={{
               flex: 1, borderRadius: 14, padding: '12px 14px',
               display: 'flex', flexDirection: 'column', justifyContent: 'center',
@@ -361,7 +361,7 @@ function StreakCard({ data }: { data: StreakCardData }) {
           <span className="text-ink" style={{ fontWeight: 800 }}>{data.streakDays} days</span> in a row!
         </div>
         <div
-          className="bg-hint border-2 border-ink shadow-hard-sm text-hint-ink"
+          className="bg-hint border-2 border-line-strong shadow-hard-sm text-hint-ink"
           style={{ marginTop: 4, borderRadius: 10, padding: '8px 20px' }}
         >
           <span style={{ fontSize: 14, fontWeight: 700 }}>

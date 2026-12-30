@@ -78,7 +78,7 @@ export default function SlideRenderer({ slide, look }: SlideRendererProps) {
       return (
         <div className={WRAP}>
           <div className="w-full max-w-[640px] ui-card ui-card-pop px-5 py-6 tab:px-8 tab:py-8 text-center">
-            <span className="inline-grid place-items-center w-14 h-14 rounded-full border-2 border-ink bg-action-soft text-ink mb-3" aria-hidden="true">
+            <span className="inline-grid place-items-center w-14 h-14 rounded-full border-2 border-line-strong bg-action-soft text-ink mb-3" aria-hidden="true">
               <Icon name="book" size={30} />
             </span>
             <p className="text-caption font-extrabold text-ink-muted mb-2">Rule</p>

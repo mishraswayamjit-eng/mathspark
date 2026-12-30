@@ -79,16 +79,16 @@ export default function ChartTapQuestion({ data, questionId, answered, onSubmit 
           let chipCls = 'px-4 py-1.5 rounded-control text-label font-extrabold border-2 transition-colors min-h-[48px] ';
           if (result) {
             if (region.id === data.correctRegion) {
-              chipCls += 'bg-success border-ink text-white';
+              chipCls += 'bg-success border-[color:var(--fill-outline)] text-white';
             } else if (region.id === selectedRegion) {
               chipCls += 'bg-retry-soft border-retry text-retry';
             } else {
               chipCls += 'bg-soft border-line text-ink-muted';
             }
           } else if (isSelected) {
-            chipCls += 'bg-action border-ink text-white';
+            chipCls += 'bg-action border-[color:var(--fill-outline)] text-white';
           } else {
-            chipCls += 'bg-card border-line text-ink hover:border-ink';
+            chipCls += 'bg-card border-line text-ink hover:border-line-strong';
           }
 
           return (

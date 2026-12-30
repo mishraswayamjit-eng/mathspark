@@ -31,7 +31,7 @@ export default function ReadAloudButton({ text, audioSrc, label = 'this' }: Read
       aria-label={speaking ? 'Stop reading' : `Read ${label} aloud`}
       aria-pressed={speaking}
       className={`w-12 h-12 flex-shrink-0 rounded-tile border-2 flex items-center justify-center transition-colors ${
-        speaking ? 'bg-action border-ink text-white' : 'bg-card border-line text-ink hover:border-ink'
+        speaking ? 'bg-action border-[color:var(--fill-outline)] text-white' : 'bg-card border-line text-ink hover:border-line-strong'
       }`}
     >
       <Icon name={speaking ? 'sound-off' : 'sound-on'} size={24} tone="none" />

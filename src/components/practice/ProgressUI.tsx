@@ -26,7 +26,7 @@ export const LessonJourney = React.memo(function LessonJourney({
             ? 'bg-success-soft border-success text-success'
             : 'bg-retry-soft border-retry text-retry'
           : isCurrent
-          ? 'bg-card border-ink text-ink shadow-hard-xs'
+          ? 'bg-card border-line-strong text-ink shadow-hard-xs'
           : 'bg-card border-line text-ink-muted';
 
         const lineCls = i < currentIdx || isDone ? 'bg-action' : 'bg-line';
@@ -80,9 +80,9 @@ export const LessonProgressBar = React.memo(function LessonProgressBar({
           const done = i < currentIdx || results[i] !== undefined;
           const current = i === currentIdx && !done;
           const cls = current
-            ? 'h-[18px] border-[2.5px] border-ink bg-hl'
+            ? 'h-[18px] border-[2.5px] border-line-strong bg-hl'
             : done
-              ? 'h-3 border-2 border-ink bg-action'
+              ? 'h-3 border-2 border-[color:var(--fill-outline)] bg-action'
               : 'h-3 border-2 border-line bg-card';
           return <span key={i} aria-hidden="true" className={`block rounded-full transition-colors duration-300 ${cls}`} />;
         })}
@@ -94,7 +94,7 @@ export const LessonProgressBar = React.memo(function LessonProgressBar({
 export function XpFloat({ amount }: { amount: number }) {
   return (
     <div className="fixed top-1/2 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 -translate-y-1/2 z-[70] pointer-events-none">
-      <span className="animate-xp-float inline-flex items-center gap-1.5 font-display text-heading text-ink bg-star border-2 border-ink shadow-hard-sm rounded-full px-4 py-1 whitespace-nowrap">
+      <span className="animate-xp-float inline-flex items-center gap-1.5 font-display text-heading text-ink bg-star border-2 border-[color:var(--fill-outline)] shadow-hard-sm rounded-full px-4 py-1 whitespace-nowrap">
         +{amount} XP <Icon name="star" size={26} tone="none" />
       </span>
     </div>

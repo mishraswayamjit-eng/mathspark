@@ -1835,7 +1835,7 @@ export default function PracticePage() {
             {/* After the lesson from a `teach` link: a similar question is offered first.
                 The explained question stays below for a child who would rather answer it. */}
             {linked === 'after' && phase === 'answering' && (
-              <div className="bg-hint border-2 border-ink rounded-card p-4 grid gap-3" role="group" aria-label="Your turn">
+              <div className="bg-hint border-2 border-line-strong rounded-card p-4 grid gap-3" role="group" aria-label="Your turn">
                 <p className="text-body font-extrabold text-ink leading-snug inline-flex items-center gap-2">
                   <Icon name="star" size={22} tone="star" /> Now it&apos;s your turn!
                 </p>
@@ -2197,7 +2197,7 @@ export default function PracticePage() {
           aria-label="Working space"
         >
           <div className="absolute inset-0 bg-ink/60" onClick={() => setShowWork(false)} aria-hidden="true" />
-          <div className="relative w-full max-h-[88vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up">
+          <div className="relative w-full max-h-[88vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-line-strong px-4 pt-3 pb-8 animate-slide-up">
             <div className="flex justify-end mb-1">
               <IconButton label="Close the working space" icon="close" onClick={() => setShowWork(false)} />
             </div>
@@ -2225,7 +2225,7 @@ export default function PracticePage() {
           aria-label="Step by step solution"
         >
           <div className="absolute inset-0 bg-ink/60" onClick={() => setShowSteps(false)} aria-hidden="true" />
-          <div className="relative w-full max-h-[88vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up">
+          <div className="relative w-full max-h-[88vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-line-strong px-4 pt-3 pb-8 animate-slide-up">
             <div className="flex items-center justify-between gap-3 mb-3">
               <p className="font-display text-title text-ink inline-flex items-center gap-2">
                 <Icon name="book" size={24} tone="action" /> Step by step
@@ -2235,7 +2235,7 @@ export default function PracticePage() {
                 autoFocus
                 onClick={() => setShowSteps(false)}
                 aria-label="Close the steps"
-                className="ui-iconbtn shrink-0 rounded-control hover:border-ink [--icon-fill:transparent]"
+                className="ui-iconbtn shrink-0 rounded-control hover:border-line-strong [--icon-fill:transparent]"
               >
                 <Icon name="close" size={24} />
               </button>
@@ -2256,7 +2256,7 @@ export default function PracticePage() {
           aria-label={LESSON_LABEL}
         >
           <div className="absolute inset-0 bg-ink/60" onClick={() => setShowTeach(false)} aria-hidden="true" />
-          <div className="relative w-full mx-auto h-[94vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up tab:max-w-2xl tab:h-auto tab:max-h-[92vh] tab:rounded-card tab:border-b-2">
+          <div className="relative w-full mx-auto h-[94vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-line-strong px-4 pt-3 pb-8 animate-slide-up tab:max-w-2xl tab:h-auto tab:max-h-[92vh] tab:rounded-card tab:border-b-2">
             <TeachPlayer
               key={shownQuestion.id}
               questionId={shownQuestion.id}
@@ -2281,7 +2281,7 @@ export default function PracticePage() {
           aria-label="Explain it to me"
         >
           <div className="absolute inset-0 bg-ink/60" aria-hidden="true" />
-          <div className="relative w-full mx-auto h-[94vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up tab:max-w-2xl tab:h-auto tab:max-h-[92vh] tab:rounded-card tab:border-b-2">
+          <div className="relative w-full mx-auto h-[94vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-line-strong px-4 pt-3 pb-8 animate-slide-up tab:max-w-2xl tab:h-auto tab:max-h-[92vh] tab:rounded-card tab:border-b-2">
             <TeachPlayer
               key={currentQuestion.id}
               questionId={currentQuestion.id}

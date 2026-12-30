@@ -315,7 +315,7 @@ export default function ParentsStory() {
           <li key={key}>
             <Link
               href={`/dev/parents-story?view=${key}`}
-              className="flex items-center min-h-[48px] px-4 rounded-control border-2 border-line bg-card text-label font-bold text-ink hover:border-ink"
+              className="flex items-center min-h-[48px] px-4 rounded-control border-2 border-line bg-card text-label font-bold text-ink hover:border-line-strong"
             >
               {v.label}
             </Link>
