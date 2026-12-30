@@ -32,9 +32,13 @@ const TAB_FOR_ROUTE = [
   { route: '/profile', tab: '/progress' },
 ] as const;
 
-/** Locate the fixed bottom nav bar. */
+/**
+ * The main navigation landmark. This file runs in the phone project (430 wide),
+ * where it is the bottom tab bar; at tablet and laptop widths the same landmark
+ * is the rail or sidebar (see e2e/navigation/shell-layouts.spec.ts).
+ */
 function bottomNav(page: import('@playwright/test').Page) {
-  return page.locator('nav[class*="fixed"], div[class*="fixed bottom"]').last();
+  return page.getByRole('navigation', { name: 'Main' });
 }
 
 test.describe('BottomNav — visibility', () => {
@@ -113,7 +117,8 @@ test.describe('BottomNav — tab navigation', () => {
 
       const nav = bottomNav(page);
       await nav.locator(`a[href="${item.href}"]`).first().click();
-      await page.waitForURL(item.href, { timeout: 10_000 });
+      // Generous: under the dev server a screen opened for the first time is compiled on the spot
+      await page.waitForURL(item.href, { timeout: 45_000 });
       await waitForDataLoad(page);
 
       await expect(
@@ -160,21 +165,15 @@ test.describe('BottomNav — hidden during immersive flows', () => {
     await page.goto('/test', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const startButton = page.locator('button').filter({ hasText: /start/i }).first();
-    const hasStart = await startButton.isVisible({ timeout: 10_000 }).catch(() => false);
-    if (!hasStart) {
-      test.skip(true, 'No start button on test hub');
-      return;
-    }
+    const startButton = page.getByRole('button', { name: /start quick test/i });
+    await expect(startButton).toBeVisible({ timeout: 10_000 });
 
     await startButton.click();
     await carryOnIfOpen(page);
-    await page.waitForURL(/\/test\//, { timeout: 20_000 });
-    await waitForDataLoad(page);
-
-    const nav = bottomNav(page);
-    const homeLink = nav.getByText('Today', { exact: true });
-    await expect(homeLink).toBeHidden({ timeout: 5_000 });
+    await page.waitForURL(/\/test\/[^/]+$/, { timeout: 90_000 });
+    // The test is on screen (its own exit button), and there is no navigation at all
+    await expect(page.getByRole('button', { name: 'Exit test' })).toBeVisible({ timeout: 60_000 });
+    await expect(page.locator('nav[aria-label="Main"]')).toHaveCount(0);
   });
 
   test('hidden during a practice session, along with the floating Sparky button', async ({
@@ -183,7 +182,15 @@ test.describe('BottomNav — hidden during immersive flows', () => {
     await page.goto('/practice/ch01-05', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    // A practice session (/practice/<topicId>) has its own back arrow and no tab bar.
+    // A practice session (/practice/<topicId>) has its own back arrow and, on a
+    // phone, no tab bar. (From 700 wide the rail stays: see shell-layouts.spec.ts.)
+    expect(page.viewportSize()!.width).toBeLessThan(700);
+    await expect(
+      page.getByRole('button', { name: 'Back to practice' })
+        .or(page.getByRole('button', { name: /Maybe/ }))
+        .or(page.getByRole('button', { name: 'Start', exact: true }))
+        .first(),
+    ).toBeVisible({ timeout: 60_000 });
     await expect(page.locator('nav[aria-label="Main"]')).toBeHidden({ timeout: 5_000 });
     // The floating chat button is put away too (the session has its own "Ask Sparky" buttons).
     await expect(page.locator('button[aria-label="Ask Sparky"][class*="fixed"]')).toHaveCount(0);
@@ -208,8 +215,10 @@ test.describe('BottomNav — hidden during immersive flows', () => {
     });
     await waitForDataLoad(page);
 
-    const nav = bottomNav(page);
-    const homeLink = nav.getByText('Today', { exact: true });
-    await expect(homeLink).toBeHidden({ timeout: 5_000 });
+    // The session is on screen (a card, or the kind empty state), and no navigation shows
+    await expect(
+      page.locator('[aria-roledescription="flashcard"]').or(page.getByText(/no cards available/i)).first(),
+    ).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('nav[aria-label="Main"]')).toHaveCount(0);
   });
 });
