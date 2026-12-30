@@ -20,8 +20,13 @@ import type { LivingBoardProps } from '../boardViews';
  * ghost marker lands where it would, and a "≠" shakes over it. Only transform, opacity
  * and stroke offsets animate; with reduced motion everything simply appears.
  *
+ * Pins (gap and compare scenes) are hollow rings on the axis at the numbers being measured
+ * or compared, each labelled in ink; when two labels would touch, the later one goes above
+ * the axis. A pin under the marker leaves its label to the marker's.
+ *
  * `big` (the lesson stage): the same strip drawn half as big again, so its numbers are
- * 17px or more. Every length below is multiplied by K.
+ * 17px or more. Every length below is multiplied by K. The numbers a child reads (the
+ * marker's place, pins, the live hop's steps) are 20px or more at either size.
  */
 
 const PAD_1 = 16;
@@ -113,6 +118,12 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
   const AXIS_Y = geo.axisY;
   const PAD = PAD_1 * K;
   const HEIGHT = HEIGHT_1 * K;
+  /** The numbers a child reads on the strip (the marker's place, a pin, the live hop's steps): 20px or more, on a phone too. */
+  const READ = Math.max(20, 13 * K);
+  /** How close a label may come to another before one of them gives way. */
+  const ROOM = Math.max(24 * K, READ * 1.5);
+  /** Where a read number sits under the axis: clear of the marker and the pins at either size. */
+  const UNDER = AXIS_Y + Math.max(19 * K, READ + 2);
   const wrapRef = useRef<HTMLDivElement>(null);
   const markerRef = useRef<SVGGElement>(null);
   const markerLabelRef = useRef<SVGTextElement>(null);
@@ -140,6 +151,19 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
   // Number the ticks that fit (always 0), leaving room round the marker's own label.
   const gap = ticks.length > 1 ? (width - 2 * PAD) / (ticks.length - 1) : width;
   const every = [1, 2, 5, 10].find((k) => gap * k >= 22 * K) ?? 10;
+  // The pins' labels: below the axis, or above it when the one before is too close.
+  const pinLabels: Array<{ v: number; above: boolean }> = [];
+  {
+    let lastBelow = -Infinity;
+    let lastAbove = -Infinity;
+    for (const v of Array.from(new Set(state.pins)).sort((a, b) => a - b)) {
+      if (markerAt === v) continue;
+      const px = x(v);
+      if (px - lastBelow >= ROOM + 6 * K) { pinLabels.push({ v, above: false }); lastBelow = px; }
+      else if (px - lastAbove >= ROOM + 6 * K) { pinLabels.push({ v, above: true }); lastAbove = px; }
+      else { pinLabels.push({ v, above: false }); lastBelow = px; }
+    }
+  }
   const playing = scene.lines[cursor.line]?.frames[cursor.frame];
   const current = state.hops.length > 0 && playing?.hop === state.hops[state.hops.length - 1].hop ? state.hops[state.hops.length - 1] : null;
 
@@ -228,7 +252,7 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
         <path data-arc="" d={d} fill="none" stroke={ink} strokeWidth={(live ? 2.5 : 1.5) * K} strokeLinecap="round" pathLength={1} strokeDasharray={1} />
         <path data-after="" d={head} fill={ink} strokeLinejoin="round" stroke={ink} strokeWidth={1} />
         {live && (
-          <text data-after="" x={cx} y={top - 5 * K} textAnchor="middle" fontSize={13 * K} fontWeight={700} fill={ink}>
+          <text data-after="" x={cx} y={top - 5 * K} textAnchor="middle" fontSize={READ} fontWeight={700} fill={ink}>
             {h.hop.by}
           </text>
         )}
@@ -244,8 +268,8 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
           {ticks.map((v) => {
             const zero = v === 0;
             // The marker's own label (and a ghost's) stands in for the tick labels close by.
-            const busy = [markerAt, wrongTo].filter((b): b is number => b !== null);
-            const labelled = (v / step) % every === 0 && busy.every((b) => Math.abs(x(v) - x(b)) >= 24 * K);
+            const busy = [markerAt, wrongTo, ...pinLabels.filter((p) => !p.above).map((p) => p.v)].filter((b): b is number => b !== null);
+            const labelled = (v / step) % every === 0 && busy.every((b) => Math.abs(x(v) - x(b)) >= ROOM);
             return (
               <g key={v}>
                 <line x1={x(v)} x2={x(v)} y1={AXIS_Y - (zero ? 7 : 4) * K} y2={AXIS_Y + (zero ? 7 : 4) * K} stroke={zero ? 'var(--color-ink)' : 'var(--color-ink-muted)'} strokeWidth={(zero ? 2 : 1) * K} />
@@ -257,6 +281,14 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
               </g>
             );
           })}
+          {state.pins.map((v) => (
+            <circle key={'pin' + v} cx={x(v)} cy={AXIS_Y} r={6 * K} fill="var(--color-card)" stroke="var(--color-ink)" strokeWidth={2 * K} />
+          ))}
+          {pinLabels.map(({ v, above }) => (
+            <text key={'pinl' + v} x={x(v)} y={above ? AXIS_Y - 12 * K : UNDER} textAnchor="middle" fontSize={READ} fontWeight={800} fill="var(--color-ink)">
+              {v < 0 ? '−' + Math.abs(v) : v}
+            </text>
+          ))}
           {state.hops.map((h, i) => (h === current ? null : hopView(h, false, 'h' + i)))}
           {current && hopView(current, true, 'live')}
           {wrong && (
@@ -264,7 +296,7 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
               <path data-arc="" d={arcOf(x(wrong.from), x(wrong.to), geo).d} fill="none" stroke="var(--color-retry)" strokeWidth={2 * K} strokeDasharray="0.04 0.03" pathLength={1} />
               <g data-dot="">
                 <circle cx={x(wrong.to)} cy={AXIS_Y} r={6 * K} fill="var(--color-retry-soft)" stroke="var(--color-retry)" strokeWidth={2 * K} />
-                <text x={x(wrong.to)} y={AXIS_Y + 19 * K} textAnchor="middle" fontSize={12 * K} fontWeight={700} fill="var(--color-retry)">
+                <text x={x(wrong.to)} y={UNDER} textAnchor="middle" fontSize={READ} fontWeight={700} fill="var(--color-retry)">
                   {wrong.to < 0 ? '−' + Math.abs(wrong.to) : wrong.to}
                 </text>
               </g>
@@ -279,7 +311,7 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
               <g ref={markerRef}>
                 <circle cx={0} cy={AXIS_Y} r={7 * K} fill="var(--color-action)" stroke="var(--color-card)" strokeWidth={2 * K} />
               </g>
-              <text ref={markerLabelRef} x={0} y={AXIS_Y + 19 * K} textAnchor="middle" fontSize={13 * K} fontWeight={800} fill="var(--color-action)">
+              <text ref={markerLabelRef} x={0} y={UNDER} textAnchor="middle" fontSize={READ} fontWeight={800} fill="var(--color-action)">
                 {markerAt < 0 ? '−' + Math.abs(markerAt) : markerAt}
               </text>
             </g>
