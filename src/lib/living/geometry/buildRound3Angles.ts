@@ -499,10 +499,10 @@ function buildHalvesUnsafe(input: HalvesInput): GeoScene | null {
   const O: Pt = [170, 130];
   const items: StageItem[] = [
     { id: 'line', kind: 'seg', from: [16, 130], to: [324, 130] },
-    { id: 'meter', kind: 'meter', at: O, start: ZERO, total: HALF, r: 108, measure: 'total' },
-    ray('oc', O, 104, cob),
-    ray('oq', O, 84, hq, true),
-    ray('op', O, 84, add(cob, hp), true),
+    { id: 'meter', kind: 'meter', at: O, start: ZERO, total: HALF, r: 102, measure: 'total' },
+    ray('oc', O, 98, cob),
+    ray('oq', O, 80, hq, true),
+    ray('op', O, 80, add(cob, hp), true),
     wedge('wPQ', O, hq, pq, 50, 'u', 'mPQ'),
     wedge('q1', O, ZERO, hq, 28, 'a', 'mq1'),
     wedge('q2', O, hq, hq, 28, 'a', 'mq2'),
@@ -782,8 +782,8 @@ function buildSameTakenUnsafe(input: SameTakenInput): GeoScene | null {
   const O: Pt = [170, 130];
   const items: StageItem[] = [
     { id: 'line', kind: 'seg', from: [16, 130], to: [324, 130] },
-    { id: 'half', kind: 'meter', at: O, start: ZERO, total: HALF, r: 108, measure: 'tHalf' },
-    { id: 'quarter', kind: 'meter', at: O, start: ZERO, total: QUARTER, r: 86, measure: 'tQuarter' },
+    { id: 'half', kind: 'meter', at: O, start: ZERO, total: HALF, r: 102, measure: 'tHalf' },
+    { id: 'quarter', kind: 'meter', at: O, start: ZERO, total: QUARTER, r: 84, measure: 'tQuarter' },
     wedge('wGap', O, QUARTER, gap, 66, 'u', 'mGap'),
     wedge('wR', O, Q, R, 46, 'c', 'mR'),
     wedge('wP', O, Q, P, 30, 'b', 'mP'),
