@@ -1,5 +1,15 @@
 import { test, expect, publicTest, publicExpect } from '../fixtures/auth';
+import type { Page } from '@playwright/test';
 import { waitForDataLoad } from '../helpers/wait';
+
+/** The daily challenge has loaded into one of its states: playing, done today, or none today. */
+function dailyState(page: Page) {
+  return page
+    .getByText(/^Question \d+ of \d+$/)
+    .or(page.getByRole('heading', { name: "Today's Daily Challenge is done!" }))
+    .or(page.getByText(/There is no daily challenge/))
+    .first();
+}
 
 /* ────────────────────────────────────────────────────────────────────────────
  * Daily Challenge — deep
@@ -16,51 +26,58 @@ test.describe('Daily Challenge — /practice/daily', () => {
     ).toBeVisible({ timeout: 15_000 });
   });
 
-  test('shows question content or completion state', async ({ authenticatedPage: page }) => {
+  test('shows a question, the done state, or the no-challenge line', async ({ authenticatedPage: page }) => {
     await page.goto('/practice/daily', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const pageText = await page.textContent('body');
-    // Should show a question, completion, or coming-soon state
-    const hasContent = /question|option|answer|complete|done|challenge|come back/i.test(
-      pageText ?? '',
-    );
-    expect(hasContent).toBeTruthy();
+    await expect(dailyState(page)).toBeVisible({ timeout: 20_000 });
+    // While playing, the question is on screen with its counter
+    if (await page.getByText(/^Question \d+ of \d+$/).isVisible()) {
+      await expect(page.getByRole('heading', { level: 1, name: 'Daily Challenge', exact: true })).toBeVisible();
+    }
   });
 
   test('answering a question shows feedback', async ({ authenticatedPage: page }) => {
     await page.goto('/practice/daily', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
+    await expect(dailyState(page)).toBeVisible({ timeout: 20_000 });
 
-    // Try clicking an option button
-    const optionBtn = page.locator('button[class*="rounded"]').nth(1);
-    const hasOption = await optionBtn.isVisible({ timeout: 5_000 }).catch(() => false);
+    // A child who has already finished today's challenge has no question to answer
+    test.skip(
+      await page.getByRole('heading', { name: "Today's Daily Challenge is done!" }).isVisible(),
+      "Today's challenge was already completed by this test child",
+    );
 
-    if (!hasOption) {
-      test.skip(true, 'No question options visible (daily may be completed)');
-      return;
-    }
+    // The answer cards carry their letter (A to D) on a badge
+    const optionA = page.locator('button').filter({ has: page.locator('span', { hasText: /^A$/ }) }).first();
+    await expect(optionA).toBeVisible({ timeout: 10_000 });
+    await optionA.click();
 
-    await optionBtn.click();
-
-    // Either way the answer sheet slides up with one button to move on.
+    // Right or not, the answer panel opens with one button to move on
     await expect(
-      page.getByRole('button', { name: /^(Next|Got it|See results)$/ }),
+      page.getByRole('group', { name: 'Question actions' })
+        .getByRole('button', { name: /^(Next|Got it|See results)$/ }),
     ).toBeVisible({ timeout: 10_000 });
+    // The answer is locked in: no answer card can be tapped any more (the right
+    // one now shows a tick instead of its letter)
+    await expect(
+      page.locator('button:enabled').filter({ has: page.locator('span', { hasText: /^[A-D]$/ }) }),
+    ).toHaveCount(0);
   });
 
-  test('streak display visible', async ({ authenticatedPage: page }) => {
+  test('the streak shows', async ({ authenticatedPage: page }) => {
     await page.goto('/practice/daily', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
+    await expect(dailyState(page)).toBeVisible({ timeout: 20_000 });
+    test.skip(
+      await page.getByText(/There is no daily challenge/).isVisible(),
+      'No daily challenge for this grade today, so no streak is shown',
+    );
 
-    const hasStreak = await page
-      .locator('text=/streak|🔥|day/i')
-      .first()
-      .isVisible({ timeout: 5_000 })
-      .catch(() => false);
-
-    // Streak may not always be visible
-    expect(true).toBeTruthy();
+    // The compact counter (phone header) is labelled "<n> day streak"; the full one says "day streak"
+    await expect(
+      page.getByLabel(/^\d+ day streak$/).or(page.getByText('day streak', { exact: true })).first(),
+    ).toBeVisible();
   });
 });
 
@@ -76,42 +93,36 @@ publicTest.describe('Daily Challenge — signed out', () => {
  * ──────────────────────────────────────────────────────────────────────────── */
 
 test.describe('Skill Drill — /practice/skill-drill', () => {
-  test('shows Skill Drills heading', async ({ authenticatedPage: page }) => {
+  test('shows the Skill drills heading', async ({ authenticatedPage: page }) => {
     await page.goto('/practice/skill-drill', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(page.getByText('Skill Drills')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('heading', { level: 1, name: 'Skill drills', exact: true })).toBeVisible({ timeout: 15_000 });
   });
 
-  test('shows topic selection cards', async ({ authenticatedPage: page }) => {
+  test('shows the topics to drill, grouped under family headings', async ({ authenticatedPage: page }) => {
     await page.goto('/practice/skill-drill', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    // Topic cards or drill categories should be visible
-    const pageText = await page.textContent('body');
-    const hasTopics = /number|fraction|geometry|algebra|data|arithmetic/i.test(pageText ?? '');
-    expect(hasTopics).toBeTruthy();
+    const topicLinks = page.locator('a[href^="/practice/skill-drill/"]');
+    await expect(topicLinks.first()).toBeVisible({ timeout: 15_000 });
+    expect(await topicLinks.count()).toBeGreaterThan(0);
+    // Each family of topics has its own heading (h2)
+    await expect(page.locator('section[aria-labelledby^="drill-family-"] h2').first()).toBeVisible();
   });
 
-  test('clicking a topic shows drills or level selection', async ({
-    authenticatedPage: page,
-  }) => {
+  test('clicking a topic opens its drill level', async ({ authenticatedPage: page }) => {
     await page.goto('/practice/skill-drill', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    // Click first topic/drill link
-    const drillLink = page.locator('a, button').filter({
-      hasText: /number|fraction|geometry|start|drill/i,
-    }).first();
-    const hasDrill = await drillLink.isVisible({ timeout: 10_000 }).catch(() => false);
+    const first = page.locator('a[href^="/practice/skill-drill/"]').first();
+    await expect(first).toBeVisible({ timeout: 15_000 });
+    const href = (await first.getAttribute('href')) ?? '';
+    expect(href).toMatch(/^\/practice\/skill-drill\/[^/]+\/L[1-5]$/);
 
-    if (hasDrill) {
-      await drillLink.click();
-      await page.waitForTimeout(2_000);
-
-      const pageText = await page.textContent('body');
-      expect(pageText?.length).toBeGreaterThan(50);
-    }
+    await first.click();
+    await page.waitForURL(href, { timeout: 20_000 });
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 20_000 });
   });
 });
 
