@@ -20,8 +20,8 @@
  *   - or it hides digits to work out, "56✻8 is a multiple of 11", "4P27Q is divisible by 5 and
  *     by 9", "4P8: divisible by 6, NOT by 9" (digitSolve.ts), and asks for the digit, how many
  *     fit, or "P plus Q"; or it counts factors in pairs, writing "1 × 72 = 72" (or "180 = 1 ×
- *     180 = 2 × 90 …") and asking how many factors, how many in a range, or how many are even
- *     (digitPairs.ts);
+ *     180 = 2 × 90 …") and asking how many factors, how many in a range, how many are even,
+ *     or the most equal groups with more than k in each (digitPairs.ts);
  *   - its working starts before its answer (a lesson that answers first gets no scene);
  *   - the scene's value is the keyed answer, exactly one number;
  *   - the scene passes every truth rule (digitProblems).
@@ -47,6 +47,10 @@ const TWO_RULES = new RegExp(`^([0-9PQ${STAR}]{3,6}) is divisible by (\\d+) and 
 const BUT_NOT = new RegExp(`^([0-9PQ${STAR}]{3,6}): divisible by (\\d+), NOT by (\\d+)$`);
 /** "more than 10, fewer than 25". */
 const BETWEEN = /\bmore than (\d+),? (?:but )?fewer than (\d+)\b/i;
+/** "84 chocolates, shared equally, more than 5 each" (the most groups). */
+const MORE_EACH = /\bmore than (\d+) each\b/i;
+/** The lesson asks for the most groups. */
+const MOST = /\b(?:at most|the most|largest number|greatest number)\b/i;
 
 /** Does the lesson teach each rule the way the solve scene uses it? */
 function solveLessonUses(beats: TeachBeat[], before: number, rules: number[]): boolean {
@@ -223,6 +227,18 @@ function solveOrPairs(questionId: string, beats: TeachBeat[], answered: number):
       if (range) ask = { kind: 'between', above: Number(range[1]), below: Number(range[2]) };
       else if (before.some((x) => /\bhow many are even\b/i.test(x))) ask = { kind: 'even' };
       else if (writesOf(upTo).some((x) => new RegExp(`^${N} has \\d+ factors$`).test(x.text.trim()))) ask = { kind: 'count' };
+      else {
+        // The most groups, each more than k: only when the lesson itself shares N out by the
+        // answer ("84 ÷ 14 = 6" or "84 ÷ 6 = 14") before or where it answers.
+        const each = before.map((x) => MORE_EACH.exec(x)).find((m) => m);
+        if (each && MOST.test(upTo.map((b) => b.say).join(' '))) {
+          const more = Number(each[1]);
+          let g = 0;
+          for (let d = 1; d <= N; d++) if (N % d === 0 && N / d > more) g = d;
+          const lines = writesOf(upTo).map((x) => x.text.trim());
+          if (g > 1 && (lines.includes(`${N} ÷ ${g} = ${N / g}`) || lines.includes(`${N} ÷ ${N / g} = ${g}`))) ask = { kind: 'most', more };
+        }
+      }
       if (!ask) return null;
       return { input: { id: questionId, mode: 'pairs', n: N, ask }, start: { beat: w.beat, op: w.op } };
     }

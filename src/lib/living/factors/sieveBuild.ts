@@ -99,7 +99,8 @@ function build(input: SieveInput): SieveScene {
     say: src.kind === 'range' ? `Here are the numbers from ${src.lo} to ${src.hi}.`
       : src.kind === 'digits' ? `Each digit must be ${listOf(src.digits, 'or')}: the tens down the side, the units along the top.`
       : src.kind === 'multiples' ? `None left over in ${src.step}s: here are the multiples of ${src.step} below ${src.below}.`
-      : shape === 'outlier' ? 'Here are the numbers. Let us test each one.' : 'Here are the numbers to test.',
+      : shape === 'outlier' ? 'Here are the numbers. Let us test each one.'
+      : shape === 'three' ? `Here are the square numbers up to ${Math.max(...input.givens)}.` : 'Here are the numbers to test.',
     grid: 0,
   }]);
 
@@ -185,6 +186,32 @@ function build(input: SieveInput): SieveScene {
         : 'None left over in 2s means the number is even: cross out the odd ones.');
       continue;
     }
+    if (rule.kind === 'three') {
+      // Count each number's factors; cross out the ones without exactly three.
+      const factorsOf = (n: number) => Array.from({ length: n }, (_, i) => i + 1).filter((d) => n % d === 0);
+      const hit = standing(0).filter((c) => factorsOf(c.value).length !== 3);
+      const said = hit.map((c) => {
+        const fs = factorsOf(c.value);
+        if (fs.length === 1) return `${c.value} has only one factor`;
+        return fs.length <= 5 ? `${c.value} has ${fs.length}: ${listOf(fs)}` : `${c.value} has ${fs.length}`;
+      });
+      const extra: Partial<DivFrame> = {};
+      const target = hit.find((c) => c.value > 1);
+      const others = standing(0).filter((c) => !hit.includes(c));
+      if (target && others.length >= 2 && asks < 2) {
+        const near = [...others].sort((a, b) => Math.abs(a.value - target.value) - Math.abs(b.value - target.value)).slice(0, 2);
+        extra.ask = {
+          prompt: 'Which of these does not have exactly three factors?',
+          ...choicesOf(String(target.value), near.map((c) => String(c.value)), v),
+          ifNot: `${target.value} has ${factorsOf(target.value).length} factors: ${listOf(factorsOf(target.value))}.`,
+        };
+        asks++;
+      }
+      cross(0, rule, hit.map((c) => c.id), hit.length === 0
+        ? 'Every one of them has exactly three factors.'
+        : `Cross out ${listOf(hit.map((c) => c.value))}. ${said.map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join('. ')}.`, extra);
+      continue;
+    }
     if (rule.kind !== 'remainder' && rule.kind !== 'divides') refuse('a clue must be a remainder or a divisor test');
     const tested = standing(0);
     if (tested.length > MAX_TEST_ROWS) refuse(`${tested.length} rows to test`);
@@ -221,8 +248,11 @@ function build(input: SieveInput): SieveScene {
   if (input.clues.length > 0) {
     const left = standing(0);
     for (const c of left) kept.add(c.id);
+    const each = shape === 'three' && left.length > 0
+      ? ` ${left[0].value} has 1, ${Math.round(Math.sqrt(left[0].value))} and ${left[0].value}${left.length > 1 ? ', and each of the others has exactly three factors too' : ''}.`
+      : '';
     L.pic([{
-      say: left.length === 1 ? `Only ${left[0].value} is left.` : `${listOf(left.map((c) => c.value))} are left.`,
+      say: (left.length === 1 ? `Only ${left[0].value} is left.` : `${listOf(left.map((c) => c.value))} are left.`) + each,
       keep: left.map((c) => c.id),
     }]);
   }
@@ -306,6 +336,13 @@ function build(input: SieveInput): SieveScene {
     if (left.length !== 1) refuse(`${left.length} numbers fit every clue, not one`);
     answer = left[0].value;
     L.row('result', resultParts(answer, 'cell:' + left[0].id), { say: `So the answer is ${answer}.` });
+  } else if (shape === 'three') {
+    if (input.clues.length !== 1 || input.clues[0].kind !== 'three' || input.primes) refuse('three factors is one clue, with no prime sieve');
+    answer = standing(0).length;
+    if (answer === 0) refuse('no number with exactly three factors');
+    L.row('result', [num(answer, 'kept:0'), label(answer === 1 ? 'number' : 'numbers')], {
+      say: `So ${answer === 1 ? '1 number has' : `${answer} numbers have`} exactly three factors.`,
+    });
   } else if (shape === 'divides') {
     answer = standing(0).length;
     L.row('result', resultParts(answer, 'kept:0'), { say: `${answer === 1 ? 'One of them goes' : `${answer} of them go`} in exactly, so the answer is ${answer}.` });
@@ -346,5 +383,6 @@ function titleOf(input: SieveInput): string {
     case 'clue': return `Clues: ${what}`;
     case 'divides': return `Which of ${what} go in`;
     case 'cannot': return `Which of ${what} cannot`;
+    case 'three': return `Exactly three factors: ${what}`;
   }
 }

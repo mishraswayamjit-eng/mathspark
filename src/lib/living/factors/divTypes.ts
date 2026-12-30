@@ -43,7 +43,9 @@ export type SieveRule =
   /** Numbers that do not leave remainder r when divided by d ("1 left over in 3s"; r 0: d goes in). */
   | { kind: 'remainder'; d: number; r: number }
   /** Numbers that do not go into n exactly (a divisor test: rows of 7, 11 or 17 for 2023 diyas). */
-  | { kind: 'divides'; n: number };
+  | { kind: 'divides'; n: number }
+  /** Numbers that do not have exactly three factors (the square numbers up to 50; mixed-round3.md). */
+  | { kind: 'three' };
 
 export interface DivFrame extends BaseFrame {
   /** Tokens of this line's row that appear now. */
@@ -139,7 +141,12 @@ export type StripShape =
   /** One short of a common multiple: each remainder is the same amount less than its divisor. */
   | 'short'
   /** How many multiples in a range (taking away the multiples of `but`). */
-  | 'count';
+  | 'count'
+  /**
+   * The remainder of a number the lesson made (29 = 13 + 16, each leaving a given remainder):
+   * count in steps up to it, then what is left over (design/living-maths/boards/mixed-round3.md).
+   */
+  | 'remainder';
 
 export interface StripScene extends SceneBase {
   board: 'factors';
@@ -151,7 +158,7 @@ export interface StripScene extends SceneBase {
   step: number;
   /** count: multiples of this are not counted (3 but not 6). */
   but?: number;
-  /** below, from, add: the number the question gives. */
+  /** below, from, add: the number the question gives. remainder: the number divided. */
   bound?: number;
   /** below: the bound itself is not allowed. */
   strict?: boolean;
@@ -159,8 +166,10 @@ export interface StripScene extends SceneBase {
   above?: number;
   /** between, count: the ends of the range as given, each with whether it is allowed itself. */
   range?: { lo: number; loIn: boolean; hi: number; hiIn: boolean };
-  /** short: the remainder for each divisor, in order. */
+  /** short: the remainder for each divisor, in order. remainder: the remainders the question gives. */
   remainders?: number[];
+  /** remainder: the numbers the lesson picked (one for each given remainder), added to make the bound. */
+  sumOf?: number[];
   /** The question wants the digit sum of the multiple found. */
   digitSum?: boolean;
   /** Numbers the question gives (a row may copy them: source 'given'). */
@@ -223,7 +232,9 @@ export type SieveShape =
   /** How many of these go into n. */
   | 'divides'
   /** The one that does not go into n. */
-  | 'cannot';
+  | 'cannot'
+  /** How many numbers up to a bound have exactly three factors: the square numbers, sieved. */
+  | 'three';
 
 export interface SieveScene extends SceneBase {
   board: 'factors';
@@ -264,5 +275,10 @@ export function ruleKeeps(rule: SieveRule, n: number): boolean {
     case 'multiples': return n === rule.p || n % rule.p !== 0;
     case 'remainder': return n % rule.d === rule.r;
     case 'divides': return rule.n % n === 0;
+    case 'three': {
+      let c = 0;
+      for (let d = 1; d <= n; d++) if (n % d === 0) c++;
+      return c === 3;
+    }
   }
 }
