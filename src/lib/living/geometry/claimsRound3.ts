@@ -21,6 +21,17 @@
  *   triBack    the triangle stands on its base with its height, both drawn as long as their labels;
  *              its area label is exactly half the base times the height; the half mark is half the
  *              side it halves, beside it, from one end.
+ *
+ * Angles (./buildRound3Angles.ts), which also use the earlier rules sum, parts and together:
+ *
+ *   rays       the two lines drawn as a wedge's arms start at its point and run along its two sides;
+ *   alternate  two parallel lines (apart) crossed by a third; each wedge sits at a crossing, between
+ *              its own line and the third, opening inside the pair, the two on opposite sides of the
+ *              third line, equal, as big as the angle the lines make; the pair's label is both;
+ *   spokes     as many equally spaced, equally long spokes from the full turn's centre as there are
+ *              equal parts, and every part of every wedge ends on a spoke;
+ *   sideBySide wedges laid one after another from the protractor's start, each as big as its label
+ *              (whether or not they fill it: the picture shows a pair that does not fit).
  */
 
 import { add, cmp, eq, isZero, mul, q, sub, type Q } from '../build/rational';
@@ -41,9 +52,18 @@ export const NEEDS_ROUND3: Partial<Record<GeoKind, Claim['kind'][]>> = {
   diffRect: ['shape', 'perimeter', 'extraSide', 'lengthDiff'],
   inset: ['inset'],
   triBack: ['triBack'],
+  suppPart: ['together', 'sum'],
+  parallel: ['alternate', 'sum'],
+  spokes: ['parts', 'sum', 'spokes'],
+  suppComp: ['parts', 'sum', 'together'],
+  halves: ['sum', 'together', 'rays'],
+  shareArm: ['together', 'rays'],
+  raysFan: ['together', 'rays'],
+  sameTaken: ['sum', 'together'],
+  pairs: ['sideBySide', 'together'],
 };
 
-const ROUND3_CLAIMS = new Set<Claim['kind']>(['square', 'trial', 'regular', 'lengthDiff', 'inset', 'triBack']);
+const ROUND3_CLAIMS = new Set<Claim['kind']>(['square', 'trial', 'regular', 'lengthDiff', 'inset', 'triBack', 'rays', 'alternate', 'spokes', 'sideBySide']);
 
 /** Run a round 3 claim's rule; false when the claim is not one of these. */
 export function claimRound3(scene: GeoScene, c: Claim, bad: Bad): boolean {
@@ -54,6 +74,10 @@ export function claimRound3(scene: GeoScene, c: Claim, bad: Bad): boolean {
   else if (c.kind === 'lengthDiff') claimLengthDiff(scene, c, bad);
   else if (c.kind === 'inset') claimInset(scene, c, bad);
   else if (c.kind === 'triBack') claimTriBack(scene, c, bad);
+  else if (c.kind === 'rays') claimRays(scene, c, bad);
+  else if (c.kind === 'alternate') claimAlternate(scene, c, bad);
+  else if (c.kind === 'spokes') claimSpokes(scene, c, bad);
+  else if (c.kind === 'sideBySide') claimSideBySide(scene, c, bad);
   return true;
 }
 
@@ -319,3 +343,147 @@ function claimTriBack(scene: GeoScene, c: ClaimOf<'triBack'>, bad: Bad): void {
 }
 
 const toN = (v: Q) => v.n / v.d;
+
+// ── Angles: rays, alternate angles, spokes, wedges side by side ───────────────
+
+type Wedge = Extract<StageItem, { kind: 'wedge' }>;
+type Meter = Extract<StageItem, { kind: 'meter' }>;
+
+/** The direction from one point to another, anticlockwise from pointing right (y runs down). */
+function headingOf(from: Pt, to: Pt): number {
+  const a = (Math.atan2(-(to[1] - from[1]), to[0] - from[0]) * 180) / Math.PI;
+  return (a + 360) % 360;
+}
+
+function nearDeg(a: number, b: number, tol = 0.5): boolean {
+  return Math.abs((((a - b) % 360) + 540) % 360 - 180) < tol;
+}
+
+const samePt = (a: Pt, b: Pt) => Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9;
+
+/** The wedge, drawn as big as its label (an angle). Null (and a complaint) otherwise. */
+function labelledWedge(scene: GeoScene, id: string, bad: Bad, rule: string): Wedge | null {
+  const w = itemById(scene, id);
+  if (w?.kind !== 'wedge') { bad(`${rule}: ${id} is not a wedge`); return null; }
+  const m = measureById(scene, w.measure);
+  if (!m || m.family !== 'angle' || !eq(m.value, w.sweep)) { bad(`${rule}: ${id} is not drawn as big as its label`); return null; }
+  return w;
+}
+
+function claimRays(scene: GeoScene, c: ClaimOf<'rays'>, bad: Bad): void {
+  const w = labelledWedge(scene, c.wedge, bad, 'rays');
+  if (!w) return;
+  const a0 = toN(w.start);
+  const a1 = a0 + toN(w.sweep);
+  const dirs: number[] = [];
+  for (const id of c.rays) {
+    const s = itemById(scene, id);
+    if (s?.kind !== 'seg') { bad(`rays: ${id} is not a line`); return; }
+    if (!samePt(s.from, w.at)) { bad(`rays: ${id} does not start at the point of ${c.wedge}`); return; }
+    if (Math.hypot(s.to[0] - s.from[0], s.to[1] - s.from[1]) < 20) bad(`rays: ${id} is too short to read`);
+    dirs.push(headingOf(s.from, s.to));
+  }
+  if (!((nearDeg(dirs[0], a0) && nearDeg(dirs[1], a1)) || (nearDeg(dirs[0], a1) && nearDeg(dirs[1], a0)))) bad(`rays: the arms of ${c.wedge} are not its two sides`);
+}
+
+/** Is p on the line through the segment (not beyond its ends)? */
+function onSeg(p: Pt, s: Seg): boolean {
+  const dx = s.to[0] - s.from[0];
+  const dy = s.to[1] - s.from[1];
+  const lenSq = dx * dx + dy * dy;
+  const cross = dx * (p[1] - s.from[1]) - dy * (p[0] - s.from[0]);
+  const along = ((p[0] - s.from[0]) * dx + (p[1] - s.from[1]) * dy) / lenSq;
+  return lenSq > 0 && Math.abs(cross) <= 1e-6 * lenSq && along > 0 && along < 1;
+}
+
+function claimAlternate(scene: GeoScene, c: ClaimOf<'alternate'>, bad: Bad): void {
+  const segs = [...c.lines, c.cross].map((id) => itemById(scene, id));
+  if (segs.some((s) => s?.kind !== 'seg')) { bad('alternate: the three lines are needed'); return; }
+  const [top, bottom, cross] = segs as Seg[];
+  const dir = (s: Seg) => headingOf(s.from, s.to) % 180;
+  if (!nearDeg(dir(top), dir(bottom), 0.01) && !nearDeg(dir(top) + 180, dir(bottom), 0.01)) bad('alternate: the two lines are not parallel');
+  // Apart: the second line does not run along the first.
+  const d = Math.abs((top.to[0] - top.from[0]) * (bottom.from[1] - top.from[1]) - (top.to[1] - top.from[1]) * (bottom.from[0] - top.from[0])) / Math.hypot(top.to[0] - top.from[0], top.to[1] - top.from[1]);
+  if (!(d >= 20)) bad('alternate: the two lines are not apart');
+  const ws = c.wedges.map((id) => labelledWedge(scene, id, bad, 'alternate'));
+  if (ws.some((w) => !w)) return;
+  const [wa, wb] = ws as Wedge[];
+  if (!onSeg(wa.at, top) || !onSeg(wa.at, cross)) bad(`alternate: ${c.wedges[0]} is not where the third line crosses the first`);
+  if (!onSeg(wb.at, bottom) || !onSeg(wb.at, cross)) bad(`alternate: ${c.wedges[1]} is not where the third line crosses the second`);
+  if (!eq(wa.sweep, wb.sweep)) bad('alternate: the two angles are not equal');
+  // Each wedge lies between its own line and the third line (its sides along them).
+  const sides = (w: Wedge, own: Seg): boolean => {
+    const a0 = toN(w.start);
+    const a1 = a0 + toN(w.sweep);
+    const lineDirs = [headingOf(own.from, own.to), headingOf(own.to, own.from)];
+    const crossDirs = [headingOf(cross.from, cross.to), headingOf(cross.to, cross.from)];
+    const onL = (a: number) => lineDirs.some((x) => nearDeg(x, a));
+    const onC = (a: number) => crossDirs.some((x) => nearDeg(x, a));
+    return (onL(a0) && onC(a1)) || (onC(a0) && onL(a1));
+  };
+  if (!sides(wa, top)) bad(`alternate: ${c.wedges[0]} does not lie between the first line and the third`);
+  if (!sides(wb, bottom)) bad(`alternate: ${c.wedges[1]} does not lie between the second line and the third`);
+  // Inside the pair: each opens towards the other line. Alternate: on opposite sides of the third line.
+  const mid = (w: Wedge): Pt => { const a = ((toN(w.start) + toN(w.sweep) / 2) * Math.PI) / 180; return [w.at[0] + Math.cos(a), w.at[1] - Math.sin(a)]; };
+  const sideOf = (p: Pt, s: Seg) => Math.sign((s.to[0] - s.from[0]) * (p[1] - s.from[1]) - (s.to[1] - s.from[1]) * (p[0] - s.from[0]));
+  if (sideOf(mid(wa), top) !== sideOf(wb.at, top)) bad(`alternate: ${c.wedges[0]} is not on the inside of the two lines`);
+  if (sideOf(mid(wb), bottom) !== sideOf(wa.at, bottom)) bad(`alternate: ${c.wedges[1]} is not on the inside of the two lines`);
+  if (sideOf(mid(wa), cross) === sideOf(mid(wb), cross)) bad('alternate: the two angles are on the same side of the third line');
+  // Drawn as big as the angle the lines make.
+  const between = Math.abs(((dir(cross) - dir(top)) % 180 + 180) % 180);
+  const acute = Math.min(between, 180 - between);
+  const s = toN(wa.sweep);
+  if (!nearDeg(s, acute) && !nearDeg(s, 180 - acute)) bad('alternate: the angles are not the angle the lines make');
+  const pair = measureById(scene, c.pair);
+  if (!pair || pair.family !== 'angle' || !eq(pair.value, add(wa.sweep, wb.sweep))) bad('alternate: the pair is not the two angles together');
+}
+
+function claimSpokes(scene: GeoScene, c: ClaimOf<'spokes'>, bad: Bad): void {
+  const meter = itemById(scene, c.meter);
+  if (meter?.kind !== 'meter' || !eq(meter.total, q(360))) { bad('spokes: no full-turn protractor'); return; }
+  const n = c.spokes.length;
+  let parts = 0;
+  for (const id of c.wedges) {
+    const w = itemById(scene, id);
+    if (w?.kind !== 'wedge' || !w.parts) { bad(`spokes: ${id} is not cut into parts`); return; }
+    parts += w.parts;
+  }
+  if (n < 3 || n !== parts) { bad('spokes: as many spokes as equal parts are needed'); return; }
+  const dirs: number[] = [];
+  const lens: number[] = [];
+  for (const id of c.spokes) {
+    const s = itemById(scene, id);
+    if (s?.kind !== 'seg' || !samePt(s.from, meter.at)) { bad(`spokes: ${id} does not start at the centre`); return; }
+    dirs.push(headingOf(s.from, s.to));
+    lens.push(Math.hypot(s.to[0] - s.from[0], s.to[1] - s.from[1]));
+  }
+  if (lens.some((l) => Math.abs(l - lens[0]) > 0.5 || l < 20)) bad('spokes: the spokes are not all the same length');
+  const step = 360 / n;
+  for (let k = 0; k < n; k++) {
+    if (!dirs.some((d) => nearDeg(d, dirs[0] + k * step))) bad('spokes: the spokes are not equally spaced');
+  }
+  for (const id of c.wedges) {
+    const w = itemById(scene, id) as Wedge;
+    const size = toN(w.sweep) / (w.parts ?? 1);
+    for (let k = 0; k <= (w.parts ?? 1); k++) {
+      const a = toN(w.start) + k * size;
+      if (!dirs.some((d) => nearDeg(d, a))) bad(`spokes: a part of ${id} does not end on a spoke`);
+    }
+  }
+}
+
+function claimSideBySide(scene: GeoScene, c: ClaimOf<'sideBySide'>, bad: Bad): void {
+  const meter = itemById(scene, c.meter) as Meter | undefined;
+  if (meter?.kind !== 'meter') { bad('sideBySide: no protractor'); return; }
+  const total = measureById(scene, meter.measure);
+  if (!total || !eq(total.value, meter.total)) bad('sideBySide: the protractor is not labelled with its total');
+  if (c.wedges.length < 2) { bad('sideBySide: at least two wedges'); return; }
+  let at = meter.start;
+  for (const id of c.wedges) {
+    const w = labelledWedge(scene, id, bad, 'sideBySide');
+    if (!w) return;
+    if (!samePt(w.at, meter.at)) bad(`sideBySide: ${id} is not at the protractor's centre`);
+    if (!eq(w.start, at)) bad(`sideBySide: ${id} does not start where the one before it ends`);
+    at = add(w.start, w.sweep);
+  }
+}

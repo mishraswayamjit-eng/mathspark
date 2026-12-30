@@ -29,7 +29,9 @@ function allScenes(): GeoScene[] {
 }
 
 /** Scenes about angles (their figure is drawn by its angles, not its sides), and those of them that draw a triangle. */
-const ANGLE_KINDS = new Set<GeoScene['kind']>(['angles', 'angleSum', 'angleParts', 'crossing', 'isoBase', 'triParts', 'exterior', 'halfNext', 'turnRest', 'crossingThree']);
+const ANGLE_KINDS = new Set<GeoScene['kind']>(['angles', 'angleSum', 'angleParts', 'crossing', 'isoBase', 'triParts', 'exterior', 'halfNext', 'turnRest', 'crossingThree',
+  // Round 3 angle scenes: lines, rays and protractors, no polygon to measure.
+  'suppPart', 'parallel', 'spokes', 'suppComp', 'halves', 'shareArm', 'raysFan', 'sameTaken', 'pairs']);
 const TRIANGLE_ANGLE_KINDS = new Set<GeoScene['kind']>(['angleSum', 'isoBase', 'triParts', 'exterior']);
 
 const overlap = (a: Rect, b: Rect) => a.x0 < b.x1 - 0.01 && b.x0 < a.x1 - 0.01 && a.y0 < b.y1 - 0.01 && b.y0 < a.y1 - 0.01;

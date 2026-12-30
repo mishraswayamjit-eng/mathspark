@@ -22,6 +22,7 @@ import type { BoardOp, TeachBeat } from '@/lib/teach/types';
 import { add, div, eq, mul, q, sub, type Q } from '../build/rational';
 import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
 import { buildGeoScene } from './build';
+import { buildPairs, buildHalves, buildParallel, buildRaysFan, buildSameTaken, buildShareArm, buildSpokes, buildSuppComp, buildSuppPart } from './buildRound3Angles';
 import { buildDiffRect, buildInset, buildRegular, buildSquareBack, buildSquareTrial, buildTriBack } from './buildRound3Area';
 import { geometryProblems } from './checks';
 import { beatReaching, numbersOf, workStarts } from './lessonRead';
@@ -37,6 +38,8 @@ interface Plan {
   start: At;
   /** The question asks for exactly the scene's value (a matching keyed answer may end the lesson). */
   asksResult: boolean;
+  /** Where the question states its numbers, when more than its given lines (the pairs it lists). */
+  stated?: string;
 }
 
 interface Written { beat: number; op: number; text: string; given: boolean; label: boolean }
@@ -70,7 +73,8 @@ export function round3FromLesson(questionId: string, beats: TeachBeat[], keyedTe
   if (!given) return null;
   if (HELD_BACK.test(given) || beats.some((b) => HELD_BACK.test(b.say))) return null;
   const l: Lesson = { id: questionId, beats, writes, given, work: writes.filter((w) => !w.given && !w.label), answered: answeredAt(beats), keyedText };
-  const readers = [squareBackPlan, squareTrialPlan, regularPlan, diffRectPlan, insetPlan, givenRectPlan, triBackPlan];
+  const readers = [squareBackPlan, squareTrialPlan, regularPlan, diffRectPlan, insetPlan, givenRectPlan, triBackPlan,
+    suppPartPlan, parallelPlan, spokesPlan, suppCompPlan, halvesPlan, shareArmPlan, raysFanPlan, sameTakenPlan, pairsPlan];
   for (const read of readers) {
     let plan: Plan | null = null;
     try { plan = read(l); } catch { plan = null; }
@@ -86,9 +90,9 @@ function finish(l: Lesson, p: Plan): LivingLesson<GeoScene> | null {
   if (l.answered >= 0 && l.answered <= p.start.beat) return null;
   // Nothing is worked out before the scene starts.
   if (l.work.some((w) => before(w, p.start))) return null;
-  // Every number given on the stage is one the question states.
-  const stated = numbersOf(l.given);
-  for (const m of p.scene.stage.measures) if (!m.unknown && !m.hidden && !has(stated, m.value)) return null;
+  // Every number given on the stage is one the question states (a protractor's own 90, 180 or 360 aside).
+  const stated = numbersOf(p.stated ?? l.given);
+  for (const m of p.scene.stage.measures) if (!m.unknown && !m.hidden && !('meter' in m.on) && !has(stated, m.value)) return null;
   const v = p.scene.result.value;
   const keyed = keyedNumber(l.keyedText, p.scene.result.family, p.scene.result.unit);
   if (p.asksResult && keyed && eq(keyed, v)) return assembleLesson(l.beats, p.scene, p.start);
@@ -106,7 +110,7 @@ const num = (s: string) => parseNumber(s.replace(/,/g, ''))!;
 
 /** "a op b = c" (the last "=" is the result: "14 × 8 = 80 + 32 = 112" reads as 14 × 8 = 112). */
 function binary(text: string, sign: string): [Q, Q, Q] | null {
-  const m = new RegExp(`^\\s*${N}\\s*${sign}\\s*${N}\\s*=(?:[^=]*=)?\\s*${N}\\s*$`).exec(text);
+  const m = new RegExp(`^\\s*${N}\\s*${sign === '+' ? '\\+' : sign}\\s*${N}\\s*=(?:[^=]*=)?\\s*${N}\\s*$`).exec(text);
   return m ? [num(m[1]), num(m[2]), num(m[3])] : null;
 }
 
@@ -313,4 +317,158 @@ function triBackPlan(l: Lesson): Plan | null {
   const isosceles = /\bisosceles\b/i.test(l.given + ' ' + l.beats[0]?.say);
   const scene = buildTriBack({ id: l.id, unit: unitOf(m[2]), area: A, known: K, knownIs, isosceles });
   return scene ? { scene, start, asksResult: true } : null;
+}
+
+// ── Angles ────────────────────────────────────────────────────────────────────
+
+/** The working lines in order, each read by its own test; null unless every test finds its line, one after another. */
+function inOrder(l: Lesson, tests: Array<(text: string) => boolean>): Written[] | null {
+  const out: Written[] = [];
+  let from = 0;
+  for (const t of tests) {
+    const k = l.work.slice(from).findIndex((w) => t(w.text));
+    if (k < 0) return null;
+    out.push(l.work[from + k]);
+    from += k + 1;
+  }
+  return out;
+}
+
+/** "a op b = c" with exactly these numbers. */
+const isRow = (sign: string, a: Q, b: Q, c: Q) => (text: string) => {
+  const r = binary(text, sign);
+  return !!r && eq(r[0], a) && eq(r[1], b) && eq(r[2], c);
+};
+
+const D = '(\\d+(?:\\.\\d+)?)\\s*°';
+
+// "Two angles: sum 140°, one is 85°" and the supplementary angle of the smaller one.
+function suppPartPlan(l: Lesson): Plan | null {
+  const m = new RegExp(`\\bsum\\s*${D},\\s*one is\\s*${D}`, 'i').exec(l.given);
+  if (!m || !/supplementary angle of the smaller/i.test(l.beats[0]?.say ?? '')) return null;
+  const S = num(m[1]);
+  const K = num(m[2]);
+  const s = sub(S, K);
+  const p = sub(q(180), s);
+  if (!inOrder(l, [isRow('−', S, K, s), isRow('−', q(180), s, p)])) return null;
+  const start = workStarts(l.beats);
+  const scene = start ? buildSuppPart({ id: l.id, sum: S, known: K }) : null;
+  return scene && start ? { scene, start, asksResult: true } : null;
+}
+
+// "Two alternate angles add up to 124°. Each obtuse angle?"
+function parallelPlan(l: Lesson): Plan | null {
+  const m = new RegExp(`\\balternate angles add up to\\s*${D}`, 'i').exec(l.given);
+  if (!m || !/\bobtuse angle\?/i.test(l.given) || !/\bparallel\b/i.test(l.beats[0]?.say ?? '')) return null;
+  const P = num(m[1]);
+  const a = div(P, q(2));
+  if (!inOrder(l, [isRow('÷', P, q(2), a), isRow('−', q(180), a, sub(q(180), a))])) return null;
+  const start = workStarts(l.beats);
+  const scene = start ? buildParallel({ id: l.id, pair: P }) : null;
+  return scene && start ? { scene, start, asksResult: true } : null;
+}
+
+// "9 equal spokes. Smaller angle between spoke 2 and spoke 8?"
+function spokesPlan(l: Lesson): Plan | null {
+  const m = /\b(\d+) equal spokes\b.*\bsmaller angle between spoke (\d+) and spoke (\d+)\?/i.exec(l.given);
+  if (!m) return null;
+  const [n, i, j] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  if (!(i < j)) return null;
+  const g = div(q(360), q(n));
+  const d = j - i;
+  if (!inOrder(l, [isRow('÷', q(360), q(n), g), isRow('−', q(j), q(i), q(d)), isRow('×', q(d), g, mul(q(d), g)), isRow('×', q(n - d), g, mul(q(n - d), g))])) return null;
+  const start = workStarts(l.beats);
+  const scene = start ? buildSpokes({ id: l.id, n, from: i, to: j }) : null;
+  return scene && start ? { scene, start, asksResult: true } : null;
+}
+
+// "Supplement of an angle = 4 × its complement. The angle?"
+function suppCompPlan(l: Lesson): Plan | null {
+  const m = /\bsupplement of an angle\s*=\s*(\d+)\s*×\s*its complement\.\s*the angle\?/i.exec(l.given);
+  if (!m) return null;
+  const k = Number(m[1]);
+  const c = div(q(90), q(k - 1));
+  if (!inOrder(l, [isRow('−', q(180), q(90), q(90)), isRow('÷', q(90), q(k - 1), c), isRow('−', q(90), c, sub(q(90), c))])) return null;
+  const start = workStarts(l.beats);
+  const scene = start ? buildSuppComp({ id: l.id, times: k }) : null;
+  return scene && start ? { scene, start, asksResult: true } : null;
+}
+
+// "O on line AB. OP halves angle AOC, OQ halves angle COB. POQ?"
+function halvesPlan(l: Lesson): Plan | null {
+  if (!/\bO on (?:the )?line AB\b.*\bOP halves angle AOC, OQ halves angle COB\.\s*POQ\?/i.test(l.given)) return null;
+  if (!inOrder(l, [isRow('÷', q(180), q(2), q(90))])) return null;
+  const start = workStarts(l.beats);
+  const scene = start ? buildHalves({ id: l.id }) : null;
+  return scene && start ? { scene, start, asksResult: true } : null;
+}
+
+// "Angle AOB = 70°, angle BOC = 50°, sharing arm OB. AOC?" (every possible size: both places).
+function shareArmPlan(l: Lesson): Plan | null {
+  const m = new RegExp(`\\bangle AOB\\s*=\\s*${D},\\s*angle BOC\\s*=\\s*${D},\\s*sharing arm OB\\.\\s*AOC\\?`, 'i').exec(l.given);
+  if (!m) return null;
+  const a = num(m[1]);
+  const b = num(m[2]);
+  if (!inOrder(l, [isRow('+', a, b, add(a, b)), isRow('−', a, b, sub(a, b))])) return null;
+  const start = workStarts(l.beats);
+  const scene = start ? buildShareArm({ id: l.id, big: a, small: b }) : null;
+  return scene && start ? { scene, start, asksResult: false } : null;
+}
+
+// "Rays OA, OB, OC, OD. AOB = 20°, BOC = 30°, COD = 40°" (how many are acute: the lesson counts).
+function raysFanPlan(l: Lesson): Plan | null {
+  const m = new RegExp(`\\bAOB\\s*=\\s*${D},\\s*BOC\\s*=\\s*${D},\\s*COD\\s*=\\s*${D}`, 'i').exec(l.given);
+  if (!m || !/\bRays OA, OB, OC, OD\b/.test(l.given)) return null;
+  const [g1, g2, g3] = [num(m[1]), num(m[2]), num(m[3])];
+  const all = add(add(g1, g2), g3);
+  const three = (text: string) => {
+    const r = /^\s*(\d+)\s*\+\s*(\d+)\s*\+\s*(\d+)\s*=\s*(\d+)\s*$/.exec(text);
+    return !!r && eq(num(r[1]), g1) && eq(num(r[2]), g2) && eq(num(r[3]), g3) && eq(num(r[4]), all);
+  };
+  if (!inOrder(l, [isRow('+', g1, g2, add(g1, g2)), isRow('+', g2, g3, add(g2, g3)), three])) return null;
+  const start = workStarts(l.beats);
+  const scene = start ? buildRaysFan({ id: l.id, gaps: [g1, g2, g3] }) : null;
+  return scene && start ? { scene, start, asksResult: false } : null;
+}
+
+// "P and Q complementary. Q and R supplementary. R − P?"
+function sameTakenPlan(l: Lesson): Plan | null {
+  if (!/^\s*P and Q complementary\.\s*Q and R supplementary\.\s*R − P\?\s*$/i.test(l.given)) return null;
+  if (!inOrder(l, [isRow('−', q(180), q(90), q(90))])) return null;
+  const start = workStarts(l.beats);
+  const scene = start ? buildSameTaken({ id: l.id }) : null;
+  return scene && start ? { scene, start, asksResult: true } : null;
+}
+
+// "Which pair is complementary?" with the pairs listed ("A: 80°, 20°   B: 70°, 110° ..."); or which is NOT.
+function pairsPlan(l: Lesson): Plan | null {
+  const m = /^\s*Which pair is (NOT )?(complementary|supplementary)\?\s*$/i.exec(l.given);
+  if (!m) return null;
+  const not = !!m[1];
+  const total = m[2].toLowerCase() === 'complementary' ? 90 : 180;
+  const start = workStarts(l.beats);
+  if (!start) return null;
+  // The pairs as the lesson lists them, before any working.
+  const firstWork = l.work[0];
+  const lists = l.writes.filter((w) => w.label && !w.given && (!firstWork || before(w, firstWork)) && /\b[A-D]:\s*\d/.test(w.text));
+  const pairs: Array<[Q, Q]> = [];
+  for (const w of lists) for (const x of Array.from(w.text.matchAll(new RegExp(`\\b[A-D]:\\s*${D},\\s*${D}`, 'g')))) pairs.push([num(x[1]), num(x[2])]);
+  if (pairs.length < 2 || pairs.length > 4) return null;
+  const sums = pairs.map(([a, b]) => add(a, b));
+  const T = q(total);
+  // The lesson adds every pair, in order.
+  if (!inOrder(l, pairs.map(([a, b], i) => isRow('+', a, b, sums[i])))) return null;
+  let upTo: number;
+  if (not) {
+    // The odd one out is the first pair, and every other pair fits.
+    if (eq(sums[0], T) || sums.slice(1).some((s) => !eq(s, T))) return null;
+    upTo = 0;
+  } else {
+    // Exactly one pair fits.
+    const fit = sums.map((s, i) => (eq(s, T) ? i : -1)).filter((i) => i >= 0);
+    if (fit.length !== 1) return null;
+    upTo = fit[0];
+  }
+  const scene = buildPairs({ id: l.id, total, pairs: pairs.slice(0, upTo + 1) });
+  return scene ? { scene, start, asksResult: false, stated: [l.given, ...lists.map((w) => w.text)].join(' \n ') } : null;
 }
