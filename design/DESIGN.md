@@ -15,8 +15,9 @@ the build plan is `design/NOTEBOOK-BUILD-PLAN.md`.
 3. **Drawn, not typed.** Pictures are drawn SVG icons and stickers, never emoji. Emoji stay only in praise copy.
 4. **Hand-made, but rationed.** Tape, tilt, stamps and doodles are seasoning: one taped or pop card per pane,
    doodles on laptop only, and nothing a child must read to answer is ever tilted.
-5. **Kind words.** Child-facing copy never says Wrong, Incorrect, Failed or Error. Sentence case, British
-   spelling ("practise" as the verb, "maths").
+5. **Kind words.** Child-facing copy never says Wrong, Incorrect, Failed or Error. Labels, buttons, headings and
+   stamps are in sentence case, with no CSS capitals. British spelling: "maths" (never "math"), "practise" as the
+   verb, "practice" as the noun.
 6. **One look, three layouts.** The same parts on every device. Phone, tablet and laptop differ in layout only.
 
 ## 2. Layouts
@@ -27,10 +28,15 @@ breakpoints only, so the first paint is already right. There are two layout brea
 
 | | Phone (under 700) | Tablet (700 to 1359) | Laptop (1360 and up) |
 |---|---|---|---|
-| Navigation | Bottom tabs, 4 items | Ink "notebook spine" rail, 96px, ring binding | Sidebar, 232px, Sparky's tip, the child's name; pink margin line |
+| Navigation | Bottom tabs, 4 items: Today, Learn, Practise, Progress | Ink "notebook spine" rail, 96px, ring binding: logo, the four tabs, "Ask Sparky", the avatar | Sidebar, 232px: the same plus labels, Sparky's tip, the child's name and grade; pink margin line |
 | Browsing pages | One column | Two columns (`Panes`) | Two or three panes |
 | Practice, lessons, tests | Stacked, fixed `ActionBar`, tabs hidden | `Stage`, help below (upright) or beside (from 1180) | `Stage` about 800px, side pane 420px |
 | Header (`PageHeader`) | Sticky ink bar | Title on the paper, no ink bar | Same as tablet |
+
+All three navigation layouts are one component, `src/components/BottomNav.tsx`, laid out by CSS. Only the four
+destinations sit inside `<nav aria-label="Main">` (the end-to-end tests count its links); the logo, Sparky's tip,
+"Ask Sparky" and the profile link sit outside it. The shell's first control is a "Skip to content" link to
+`#main-content`.
 
 **Focus mode.** On practice sessions, lessons, running tests and flashcard games, the phone tabs hide and the
 laptop sidebar stays the narrow rail, so the maths gets the width. One helper decides it from the path:
@@ -51,23 +57,43 @@ both files.
 The topic and accent colours are CSS variables set on `:root` and again under `[data-look="notebook"]` (the shell
 sets that attribute), so a later look can swap them without touching pages.
 
+### Fonts
+
+All three faces are files in the repo (`src/app/fonts`, SIL Open Font License), loaded by `src/app/fonts.css` and
+`next/font/local` in `src/app/layout.tsx`. No build or page asks Google Fonts for anything.
+
+| Face | Class | Use |
+|---|---|---|
+| Fredoka (weights 500 to 700) | `font-display`; also every `h1` to `h3` by default (`globals.css`) | Headings, card and page titles, the header bar, reward numbers |
+| Nunito (weights 400 to 900) | the default (`font-sans`) | Everything a child reads: questions, options, body copy, buttons, labels |
+| Patrick Hand (one weight) | `font-hand` | Handwriting: margin notes and working-pad scribbles only, never anything needed to answer. Not preloaded. Licence `src/app/fonts/PatrickHand-OFL.txt` |
+
+In screens, the handwriting face comes only through `<Note hand>`. The design ratchet allows `font-hand` only in
+`Note`, `Stamp`, the scratch and sketch pads, Living Maths board margins and `/dev/ui`.
+
 ### Colours (Tailwind names)
 
-| Name | Use |
-|---|---|
-| `ink`, `ink-muted` | Text and outlines; second-line text |
-| `canvas` (+ `canvas-grid`) | The paper (`bg-paper` draws the grid) |
-| `card`, `soft`, `line` | Card white; quiet fills and tracks; plain 2px outlines |
-| `action`, `action-dark`, `action-soft` | Do this: the one main button, focus ring, lit tab; hover; chosen-not-checked |
-| `success`, `success-soft` | Right and mastered only |
-| `retry`, `retry-soft` | Not quite (always with kind words) |
-| `hint`, `hint-ink` | Help: hint notes and sticky notes |
-| `star` | Stars, XP, rewards |
-| `strong`, `strong-soft` | The "strong" mastery band on legends and reports only |
-| `hl`, `hl-mint` | Highlighter; mint is "what changed" between steps |
-| `sparky` | Sparky's body and the washi tape. Fill only |
-| `margin` | The pink margin line on laptop. Decoration only |
-| `--color-icon-action`, `--color-icon-retry` | Icon fills for the action and retry tones (no Tailwind name; `Icon` uses them) |
+| Name | Value | Use |
+|---|---|---|
+| `ink` | `#1d2a4d` | Text, outlines, hard shadows, the phone header bar and the rail |
+| `ink-muted` | `#56648a` | Second-line text: sub-labels, counts, helper copy. Never question text or options |
+| `canvas`, `canvas-grid` | `#f2f7fc`, `#dce8f4` | The paper and its 24px grid lines (`bg-paper` draws the grid) |
+| `card`, `soft`, `line` | `#ffffff`, `#eef3fb`, `#d3deee` | Card white; quiet fills and tracks; plain 2px outlines |
+| `action`, `action-dark`, `action-soft` | `#4f46e5`, `#3f37c9`, `#e8e7ff` | Do this: the one main button, focus ring, lit tab; hover; chosen-not-checked |
+| `success`, `success-soft` | `#0e7653`, `#dff6ea` | Right and mastered only |
+| `retry`, `retry-soft` | `#c62f3d`, `#fde8ea` | Not quite (always with kind words) |
+| `hint`, `hint-ink` | `#fff1b8`, `#5a4300` | Help: hint notes and sticky notes |
+| `star` | `#f5a400` | Stars, XP, rewards |
+| `strong`, `strong-soft` | `#0e7490`, `#dff3f8` | The "strong" mastery band on legends and reports only |
+| `hl`, `hl-mint` | `#ffe36e`, `#b5efd2` | Highlighter; mint is "what changed" between steps |
+| `sparky` | `#ffc83d` | Sparky's body, the washi tape, the focus ring on ink. Fill only, never text |
+| `margin` | `#f2a9b4` | The pink margin line on laptop. Decoration only |
+| `--color-icon-action`, `--color-icon-retry` | `#c9c6ff`, `#f6a9b1` | Icon fills for the action and retry tones (no Tailwind name; `Icon` uses them) |
+
+**Contrast.** `ink-muted` (was `#5d6b8c`) and `success` (was `#12805c`) were darkened so both reach 4.5:1 on
+`card`, `canvas`, `soft` and every wash. Two hex copies of these values must follow any change: the figure palette
+in `src/components/visuals/parts.tsx` and `src/app/global-error.tsx` (it replaces the root layout, so no CSS
+variables reach it).
 
 ### Type (tokens only)
 
@@ -83,15 +109,16 @@ sets that attribute), so a later look can swap them without touching pages.
 | `text-stage` | 30 | The question on the practice stage (wide screens) |
 | `text-board`, `text-board-lg` | 44, 60 | Maths on the lesson board (tablet, laptop) |
 
-Faces: `font-display` (Fredoka) for headings and titles; Nunito for everything a child reads; `font-hand`
-(Patrick Hand) for margin notes and pad scribbles only, never for anything needed to answer.
+The type classes set size, line height and weight only; the face comes from the element (`h1` to `h3` are
+Fredoka) or from `font-display`.
 
 ### Shape
 
 Radius: `rounded-note` 10, `rounded-tile` 12, `rounded-control` 14, `rounded-card` 18, `rounded-full` for pills.
 Stickers use 30% corners. Every outline is 2px. A dashed 2px outline means "not yet" (empty, locked) or "help".
-Shadows are hard ink offsets with no blur: `shadow-hard-xs` (pressed), `shadow-hard-sm` (button), `shadow-hard`
-(pop row), `shadow-hard-lg` (pop card). A topic card may use its topic colour for the shadow instead of ink.
+Shadows are hard ink offsets with no blur: `shadow-hard-xs` 1px (pressed), `shadow-hard-sm` 3px (button),
+`shadow-hard` 4px (pop row), `shadow-hard-lg` 5px (pop card). A topic card (`Card topic`) uses its topic colour for
+a 4px shadow instead of ink.
 
 ### Motion
 
@@ -102,28 +129,36 @@ child must read moves for longer than 600ms; the only endless loop is Sparky's i
 |---|---|---|
 | Press | 150ms | Buttons move 2px and the shadow shrinks (`ui-btn`, `Button`, `IconButton raised`); flat controls (no shadow) dip slightly, 95 to 98% |
 | Enter | 250ms | `animate-fade-in`: a page, screen or list item fades in and rises 6px. A list may stagger, at most 400ms in all |
-| Pop | 250ms | `animate-card-pop`: a new card, dialog or feedback panel fades in from 97%. `animate-pop-in`: something already shown (the right answer, a stop just done) swells from 96%, no fade |
-| Sheet | 300ms | `animate-slide-up` (bottom sheet), `animate-slide-left` (side sheet from `tab`), `animate-slide-down` (toast) |
-| Highlighter | 300ms | `Highlight wipe` |
-| Pencil path | 600ms | `PencilPath`, once when a stop is completed |
+| Pop | 250ms | `animate-card-pop` (or `animate-scale-in`): a new card, dialog, feedback panel or stamp fades in from 97%. `animate-pop-in`: something already shown (the right answer, a stop just done) swells from 96%, no fade |
+| Sheet | 300ms, toast 250ms | `animate-slide-up` (bottom sheet), `animate-slide-left` (side sheet from `tab`), `animate-slide-down` (toast) |
+| Highlighter | 300ms | `Highlight wipe` (the `.hl-wipe` class; runs only with `prefers-reduced-motion: no-preference`) |
+| Pencil path | 600ms | `PencilPath`, once when a stop is completed (`motion-safe:animate-pencil-draw`) |
 | Sparky | 3.2s loop | `<Sparky idle>` or a wrapper with `animate-sparky-bounce` (the same wobble); `animate-sparky-dance` is one 600ms cheer |
+| +XP | 1.4s | `animate-xp-float`: rises for about 280ms, holds, then fades |
+| Timer | 1s, 3 times | `animate-timer-urgent`: the last seconds of a timed round pulse three times, then stay still |
 
-Under `prefers-reduced-motion` every animation and transition finishes on the first frame, with no delay, and the
-GSAP boards check the same setting. Never hide content until an animation ends: give a staggered item
-`animation-fill-mode: backwards` rather than `opacity-0` plus `forwards`.
+Under `prefers-reduced-motion` every animation and transition finishes on the first frame, with no delay (the
+block at the end of the motion section of `globals.css`); the +XP chip does not animate at all and simply stays in
+view. The GSAP boards check the same setting. Skeletons use `motion-safe:animate-pulse` (as `LoadingState` does). Never hide
+content until an animation ends: give a staggered item `animation-fill-mode: backwards` rather than `opacity-0`
+plus `forwards`.
 
 ## 4. Topic families
 
 Every topic belongs to one of five families. Each has three colours: **mid** (a fill only: stickers, card shadows,
 path nodes, dots), **deep** (text and outlines in that colour) and **wash** (a background behind deep text).
 
-| Family key | Colour | Topics |
-|---|---|---|
-| `parts` | orange | Fractions; percentage and money; profit and loss; simple interest |
-| `algebra` | violet | Expressions; equations; sequences; BODMAS; integers; puzzles and magic squares |
-| `number` | teal | Place value; the four operations; decimals; decimal units; squares and roots |
-| `comparing` | berry | Ratio and variation; time, distance and speed; HCF and LCM; divisibility, factors and primes; ages |
-| `shape` | blue | Angles; triangles; quadrilaterals; circle; time and calendar; data handling |
+| Family key | Colour | Mid, deep, wash | Topics |
+|---|---|---|---|
+| `parts` | orange | `#ff8a3d`, `#9a3f06`, `#ffe9d8` | Fractions; percentage and money; profit and loss; simple interest |
+| `algebra` | violet | `#9b6bf2`, `#5b2bbf`, `#eee6ff` | Expressions; equations; sequences; BODMAS; integers; puzzles and magic squares |
+| `number` | teal | `#19b3a6`, `#0a6b63`, `#d8f5f1` | Place value; the four operations; decimals; decimal units; squares and roots |
+| `comparing` | berry | `#f0628f`, `#a3264f`, `#fde4ec` | Ratio and variation; time, distance and speed; HCF and LCM; divisibility, factors and primes; ages |
+| `shape` | blue | `#3d9be9`, `#1a5a9c`, `#dcedfc` | Angles; triangles; quadrilaterals; circle; time and calendar; data handling |
+
+Tailwind names: `topic-<family>` (mid), `topic-<family>-deep`, `topic-<family>-wash`. Deep text reaches 4.5:1 on
+white and on its own wash. Family display names are `FAMILY_TITLE` and the keys in order are `TOPIC_FAMILIES`, both in
+`src/data/topicColors.ts`.
 
 **Id mapping rule.** `topicFamily(topicId)` in `src/data/topicColors.ts` takes any topic id the app uses (database
 ids such as `ch14`, bare chapter ids, `grade5` pools, topic-tree node ids such as `gr5_fractions`). Every known id is
@@ -144,7 +179,6 @@ text class (`text-ink`, `text-action`). Set the fill with `tone` (`action`, `suc
 decorative; give `title` only when the icon alone carries the meaning.
 
 `topicIconName(topicId)` (`src/components/ui/topicIcon.ts`) picks a topic's icon (skill-drill topic ids too). Unknown ids get the book.
-Family display names are `FAMILY_TITLE` in `src/data/topicColors.ts`.
 
 **To add an icon:** add an entry to `ICONS` in `src/components/ui/icons/paths.ts` with `l` (outline path), and
 optionally `f` (fill, drawn in outline coordinates, shifted by the component), `fi` (fill in place), `s` (solid ink
@@ -175,8 +209,8 @@ the Notebook look; every older prop still works.
 | `Button` (`buttonClass()`) | `variant` (`primary` `secondary` `good` `reward` `retry`, new: `quiet`, `onInk`), `full`, `href`, `onClick`, `type`, `disabled`, `loading`, new: `icon`, `iconEnd`, `hideIconUnder` (`440`/`tab`), `hideLabelUnder` (`tab`), `ref`, `aria-expanded`/`aria-controls`/`aria-pressed`/`aria-haspopup`/`aria-describedby` | Every button and button-looking link. One primary per screen. `onInk` is for the ink header bar (white outline, label size). Disabled is flat (soft fill, muted text), not faded; so is a raw `.ui-btn` |
 | `IconButton` | `label` (spoken name, required), `children` (legacy), `href`, `onClick`, `onDark`, `disabled`, `pressed`, new: `icon`, `raised`, `className` | A 48px square with one icon. `pressed` for toggles (the pad), `raised` for player controls. Disabled is flat |
 | `SectionTitle` | `children`, `link`, new: `aside`, `as` (`h2`/`h3`), `size` (`heading`/`title`), `icon` | The heading above a group, with "See all" or a short note; `icon` draws an icon before the words |
-| `EmptyState` | `title` (an `<h2>`), `line`, `mood`, `action`, `bare`, `children`, new: `icon` | Nothing to show yet: Sparky (or a drawn icon), one line, one action |
-| `LoadingState` | `rows`, `shape` (`row`/`card`, new: `wide`, `panes`), `label` | Placeholders while data arrives. `wide`: a stage-sized block; `panes`: cards with rows beside them from `tab` |
+| `EmptyState` | `title` (an `<h2>`; `titleAs="h1"` when it is the page's only heading), `line`, `mood`, `action`, `bare`, `children`, new: `icon` | Nothing to show yet: Sparky (or a drawn icon), one line, one action |
+| `LoadingState` | `rows`, `shape` (`row`/`card`, new: `wide`, `panes`), `label` | Placeholders while data arrives, in a polite live region (`role="status"`) that reads out `label`. `wide`: a stage-sized block; `panes`: cards with rows beside them from `tab` |
 | `ErrorScreen` | `title`, `line`, `mood`, `icon`, `error` + `logAs` (logged, never shown), `reset` ("Try again"), `action`, `layout` (`shell`/`screen`/`inline`), `header`, `children` | Every `error.tsx` and `not-found.tsx` (not `global-error.tsx`, which stays self-contained) |
 | `useDialogFocus(ref, onClose)` | a hook | Any dialog or sheet: focus in, Tab kept inside, Escape closes, focus back to the opener |
 | `PageHeader` | `title`, `subtitle`, `backHref`/`onBack`, `backLabel`, `right`, `avatar`, new: `column` | The header of every screen. Ink bar on a phone; a title on the paper from `tab` (pinned when it has a `right` slot). On a chrome-free page with its own centred column, `column` (its max-width class) lines the header up with it |
@@ -216,16 +250,24 @@ Getting there, Strong, Mastered.
 ## 8. Rules
 
 - **No hex in `.tsx`.** Use a token class or `var(--color-…)`. Figure and diagram drawing code, Sparky, the app icons
-  and image routes are the exceptions.
-- **Type tokens only.** No `text-xs`, `text-sm`, `text-[Npx]`, `uppercase`, `gray-*` or `duo-*` (legacy aliases,
-  removed in Phase 4).
-- **48px touch targets**, a visible focus ring (the global `:focus-visible` outline), `aria-label` on icon-only
-  buttons, `aria-hidden` on decorative SVG. Body text 16px or more; 13px only for captions and chips. WCAG AA.
-- **Focus ring on ink.** The ring is indigo; on an ink surface set `[--focus-ring:var(--color-sparky)]` on the
-  surface (the rail and the phone header bar do; `Button onInk` and `IconButton onDark` carry it themselves).
-- **Dialogs and sheets** use `useDialogFocus` (focus in, Tab kept inside, Escape closes, focus back to the opener).
-  Mount the dialog when it opens. Answer feedback and toasts sit in a live region (`role="status"`), ideally one that
-  is always present and gets the new words.
+  and image routes are the exceptions, plus `global-error.tsx` and the layout's theme colour (no CSS reaches them).
+- **Type tokens only.** No `text-xs`, `text-sm`, `text-[Npx]` or `uppercase`. No `gray-*` or `duo-*`: both are
+  legacy aliases still defined in `tailwind.config.ts`, used now only by a developer page and an unused helper, and
+  not for any new code.
+- **48px touch targets.** Every `button` has a 48px minimum height (`globals.css`); links and rows styled as buttons
+  must match it. `aria-label` on icon-only buttons, `aria-hidden` on decorative SVG. Body text 16px or more; 13px
+  only for captions and chips. WCAG AA.
+- **Focus ring.** One global `:focus-visible` outline: 3px solid, 2px offset, colour `var(--focus-ring)`, which
+  defaults to `action` (indigo).
+- **Focus ring on ink.** Indigo on ink is only 2:1, so an ink surface sets `[--focus-ring:var(--color-sparky)]`
+  (sunflower). The rail, the phone header bar, the header's ink chip from `tab`, the front door's ink footer and the
+  ink card on the pricing page do; `Button onInk` and `IconButton onDark` carry it themselves.
+- **Dialogs and sheets** use `useDialogFocus(ref, onClose)` (`src/components/ui/useDialogFocus.ts`): focus moves in
+  (the first control, else the dialog itself with `tabIndex={-1}`), Tab and Shift+Tab stay inside, Escape closes,
+  and focus goes back to the opener. Give the element `role="dialog"` and `aria-modal="true"`. Mount the dialog when
+  it opens (the hook runs once per mount). Dialogs can stack: only the one opened last answers Tab and Escape.
+- **Live regions.** Answer feedback, toasts and loading placeholders sit in a live region (`role="status"` or
+  `aria-live="polite"`), ideally one that is always present and gets the new words. `LoadingState` already is one.
 - **No emoji as icons.** Use `Icon`, `TopicSticker` or a part's `icon` prop.
 - **Topic colour is never feedback.** Not on answer options, hints or results.
 - **Decoration ration:** one pop or taped card per pane; doodles on laptop only; never tilt what must be read to
