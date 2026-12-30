@@ -9,6 +9,9 @@
  *             first × r^(position − 1), r positive and not 1
  *   growing   4 given terms in a row from the 1st, and only when the lesson teaches with a
  *             row of jumps; the jumps change by the same step, not 0, and never change sign
+ *   primes    (number round three) 5 given terms in a row from the 1st, tried only by name
+ *             (tryPrimes) when no other rule fits and the lesson calls its jumps primes; the
+ *             jumps are prime numbers in order with none left out, all one way
  *
  * When none fits the board refuses, and when two fit with different answers it refuses
  * too. Pure; client-safe.
@@ -22,10 +25,38 @@ export interface Term {
   value: Q;
 }
 
+/** A whole number with exactly two factors, 1 and itself. */
+export function isPrime(n: number): boolean {
+  if (!Number.isInteger(n) || n < 2) return false;
+  for (let k = 2; k * k <= n; k++) if (n % k === 0) return false;
+  return true;
+}
+
+/** The first prime after n. */
+export function nextPrime(n: number): number {
+  let k = Math.floor(n) + 1;
+  while (!isPrime(k)) k++;
+  return k;
+}
+
+/** The jump from place p to p + 1 under a primes rule (signed): the first jump's prime, moved on p − 1 primes. */
+function primeJump(rule: SeqRule, p: number): Q {
+  const s = sign(rule.step);
+  if (rule.step.d !== 1 || !isPrime(Math.abs(rule.step.n))) throw new Error('No such place: a primes rule must start on a prime');
+  let j = Math.abs(rule.step.n);
+  for (let k = 1; k < p; k++) j = nextPrime(j);
+  return q(s * j);
+}
+
 /** The rule's value at a place: add a + (p − 1)d; multiply a·r^(p − 1); growing a + the jumps up to p. */
 export function valueAt(rule: SeqRule, first: Q, p: number): Q {
   if (p < 1 || !Number.isInteger(p)) throw new Error('No such place: ' + p);
   if (rule.kind === 'add') return add(first, mul(q(p - 1), rule.step));
+  if (rule.kind === 'primes') {
+    let v = first;
+    for (let k = 1; k < p; k++) v = add(v, primeJump(rule, k));
+    return v;
+  }
   if (rule.kind === 'multiply') {
     let v = first;
     for (let k = 1; k < p; k++) v = mul(v, rule.step);
@@ -43,6 +74,7 @@ export function valueAt(rule: SeqRule, first: Q, p: number): Q {
 /** The jump from place p to p + 1 under a growing rule (signed). */
 export function jumpAt(rule: SeqRule, p: number): Q {
   if (rule.kind === 'add') return rule.step;
+  if (rule.kind === 'primes') return primeJump(rule, p);
   if (rule.kind !== 'growing') throw new Error('Only add and growing rules have jumps');
   return add(rule.step, mul(q(p - 1), rule.second ?? ZERO));
 }
@@ -96,6 +128,28 @@ export function tryGrowing(terms: Term[]): FoundRule | null {
   if (isZero(s)) return null;
   for (let i = 2; i < jumps.length; i++) if (!eq(sub(jumps[i], jumps[i - 1]), s)) return null;
   const found: FoundRule = { rule: { kind: 'growing', step: jumps[0], second: s }, first: sorted[0].value };
+  return fits(found, sorted) ? found : null;
+}
+
+/**
+ * primes (number round three): five or more terms in a row from the 1st; every jump goes the
+ * same way and is a whole number; the first is a prime and each next one is the next prime, so
+ * no prime is left out. Never part of rulesFitting: the reader tries it by name, only when no
+ * other rule fits and the lesson itself calls the jumps primes, so nothing served before changes.
+ */
+export function tryPrimes(terms: Term[]): FoundRule | null {
+  const sorted = [...terms].sort((a, b) => a.pos - b.pos);
+  let run = 0;
+  while (run < sorted.length && sorted[run].pos === run + 1) run++;
+  if (run < 5) return null;
+  const jumps: Q[] = [];
+  for (let i = 1; i < run; i++) jumps.push(sub(sorted[i].value, sorted[i - 1].value));
+  const s = sign(jumps[0]);
+  if (s === 0 || jumps.some((j) => j.d !== 1 || sign(j) !== s)) return null;
+  const sizes = jumps.map((j) => Math.abs(j.n));
+  if (!isPrime(sizes[0])) return null;
+  for (let i = 1; i < sizes.length; i++) if (sizes[i] !== nextPrime(sizes[i - 1])) return null;
+  const found: FoundRule = { rule: { kind: 'primes', step: jumps[0] }, first: sorted[0].value };
   return fits(found, sorted) ? found : null;
 }
 

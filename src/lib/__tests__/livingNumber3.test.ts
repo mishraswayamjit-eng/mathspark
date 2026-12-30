@@ -611,6 +611,103 @@ describe('refusals on the sequence strip', () => {
   });
 });
 
+// ── Prime jumps (gr5_sequences, on the sequence strip) ─────────────────────────
+
+/**
+ * The key worked out again from the question's words alone: the printed terms, their jumps (all
+ * one way), each jump a prime and the next prime after the one before (by trial division here),
+ * then the next primes added (or taken) until the place asked.
+ */
+function solvePrimes(text: string): number {
+  const terms = (/((?:\d+,\s*){4,}\d+),\s*…/.exec(text) as RegExpExecArray)[1].split(/,\s*/).map(Number);
+  const want = Number((/(\d+)(?:st|nd|rd|th) term/.exec(text) as RegExpExecArray)[1]);
+  const prime = (n: number) => n > 1 && Array.from({ length: n - 2 }, (_, i) => i + 2).every((k) => n % k !== 0);
+  const after = (n: number) => { let k = n + 1; while (!prime(k)) k++; return k; };
+  const jumps = terms.slice(1).map((t, i) => t - terms[i]);
+  const dir = Math.sign(jumps[0]);
+  const sizes = jumps.map(Math.abs);
+  if (jumps.some((j) => Math.sign(j) !== dir) || !prime(sizes[0]) || sizes.some((x, i) => i > 0 && x !== after(sizes[i - 1]))) throw new Error('the jumps are not the primes in order');
+  let v = terms[terms.length - 1];
+  let j = sizes[sizes.length - 1];
+  for (let p = terms.length + 1; p <= want; p++) { j = after(j); v += dir * j; }
+  return v;
+}
+
+const PRIMES = ['EXT_G5_FP_2019_040', 'EXT_G5_FP_2021_025', 'EXT_G5_FP_2023_026'];
+
+describe('newly served on the sequence strip: prime jumps', () => {
+  for (const id of PRIMES) {
+    it(`primes ${id}`, () => {
+      const { r, lesson, living } = serve('gr5_sequences', id);
+      expect(living, id).not.toBeNull();
+      const scene = living!.scene as unknown as SequenceScene;
+      expect(scene.mode).toBe('growing');
+      expect(scene.rule.kind).toBe('primes');
+      expect(sequenceProblems(scene)).toEqual([]);
+      expect(living!.intro).toEqual(lesson.beats.slice(0, living!.intro.length));
+      expect(living!.after).toEqual([]);
+      expect(String(solvePrimes(r.questionText))).toBe(keyedText(r).trim());
+      expect(scene.expect.printed).toEqual([keyedText(r).trim()]);
+      const plan = livingPlan(living!);
+      for (const line of livingSpokenLines(plan)) expect(line).not.toMatch(/\b(wrong|incorrect|failed|error)\b/i);
+      expect(plan.asks.filter(Boolean).length).toBeLessThanOrEqual(2);
+    });
+  }
+});
+
+describe('mutation: the prime-jump rules catch a broken scene or lesson', () => {
+  const brokenSeq = (s: SequenceScene, mutate: (x: SequenceScene) => void): string => {
+    const copy = JSON.parse(JSON.stringify(s)) as SequenceScene;
+    expect(sequenceProblems(copy)).toEqual([]);
+    mutate(copy);
+    return sequenceProblems(copy).join('\n');
+  };
+  const frames = (s: SequenceScene) => s.lines.flatMap((l) => l.frames);
+  const up = serve('gr5_sequences', 'EXT_G5_FP_2019_040').living!.scene as unknown as SequenceScene;
+  const down = serve('gr5_sequences', 'EXT_G5_FP_2023_026').living!.scene as unknown as SequenceScene;
+  const chip = (s: SequenceScene, text: string) => s.chips.find((c) => c.text === text)!;
+
+  it('rule 24: the printed jumps, the jumps row, the next primes and the words', () => {
+    // Fewer than five printed terms in a row.
+    bites(brokenSeq(up, (s) => { s.given = s.given.slice(0, 4); const b = s.boxes.find((x) => x.pos === 5)!; b.given = false; }), /prime jumps need five printed terms in a row/);
+    // A printed jump that is not the next prime (27 printed as 29: jumps 2, 3, 5, 9).
+    bites(brokenSeq(up, (s) => { s.given[4].text = '29'; }), /the jumps are not the prime numbers in order/);
+    // The rule starting on another jump.
+    bites(brokenSeq(up, (s) => { s.rule.step = { n: 3, d: 1 }; }), /the scene states different jumps/);
+    // A new jump that skips a prime (13 written as 17), and one that is not prime (11 as 9).
+    bites(brokenSeq(up, (s) => { const c = chip(s, '13'); c.value = { n: 17, d: 1 }; c.text = '17'; }), /is not the next prime after the chip before it/);
+    bites(brokenSeq(up, (s) => { const c = chip(s, '11'); c.value = { n: 9, d: 1 }; c.text = '9'; }), /chip c5 is not a prime/);
+    // A little arc between two chips, as if the primes grew by a fixed step.
+    bites(brokenSeq(up, (s) => { s.arcs.push({ id: 'k6', from: 'c5', to: 'c6', op: '+', by: { n: 2, d: 1 }, text: '+2', tier: 2, fits: true }); }), /prime jumps have no little arcs/);
+    // The words: never "the prime numbers", or a new jump not said as the next prime.
+    bites(brokenSeq(up, (s) => { for (const f of frames(s)) f.say = f.say.replace(/the prime numbers/gi, 'special numbers'); }), /never says the jumps are the prime numbers/);
+    bites(brokenSeq(down, (s) => { const f = frames(s).find((x) => x.chips?.includes(chip(s, '17').id))!; f.say = 'Then 17.'; }), /chip c7 is not said as the next prime after 13/);
+    // A growing scene cannot call itself primes.
+    bites(brokenSeq(up, (s) => { s.mode = 'fill'; }), /prime jumps belong to growing mode/);
+  });
+
+  it('the builder tries primes only when the lesson names them and nothing else fits', () => {
+    mutations++;
+    const terms = [10, 12, 15, 20, 27].map((v, k) => ({ pos: k + 1, text: String(v) }));
+    const ok = buildSequenceScene({ id: 'hand', mode: 'growing', target: 8, terms, growingTaught: true, primesTaught: true });
+    expect(ok && sequenceProblems(ok)).toEqual([]);
+    expect(buildSequenceScene({ id: 'hand', mode: 'growing', target: 8, terms, growingTaught: true })).toBeNull();
+    // Jumps 2, 3, 5, 9 are not the primes; 3, 5, 7, 11 leave nothing out but four terms do not settle it.
+    expect(buildSequenceScene({ id: 'hand', mode: 'growing', target: 8, terms: [10, 12, 15, 20, 29].map((v, k) => ({ pos: k + 1, text: String(v) })), growingTaught: true, primesTaught: true })).toBeNull();
+    expect(buildSequenceScene({ id: 'hand', mode: 'growing', target: 8, terms: [1, 4, 9, 16].map((v, k) => ({ pos: k + 1, text: String(v) })), growingTaught: true, primesTaught: true })?.rule.kind).toBe('growing');
+  });
+
+  it('the reader: the lesson names the primes, writes its jumps and its next jumps', () => {
+    const A = 'EXT_G5_FP_2019_040';
+    const beats = serve('gr5_sequences', A).lesson.beats;
+    refuses('gr5_sequences', A, withText(beats, 'Next jumps: 11, 13, 17', 'Next jumps: 9, 11, 13'));
+    refuses('gr5_sequences', A, withText(beats, 'Next jumps: 11, 13, 17', 'Then: 11, 13, 17'));
+    const unnamed = JSON.parse(JSON.stringify(beats)) as TeachBeat[];
+    for (const b of unnamed) b.say = b.say.replace(/prime numbers?|primes?/gi, 'special numbers');
+    refuses('gr5_sequences', A, unnamed);
+  });
+});
+
 // ── Steps from a start written with a letter (gr5_placevalue, on the sequence strip) ──
 
 /**

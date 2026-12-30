@@ -59,8 +59,12 @@ export interface SeqOffsets {
 }
 
 export interface SeqRule {
-  kind: 'add' | 'multiply' | 'growing' | 'built';
-  /** add: the jump d (signed); multiply: the ratio r; growing: the first jump (signed); built: 0 (the rows carry the rule). */
+  /**
+   * primes (number round three, growing mode only): the jumps are the prime numbers in order,
+   * from the first jump; each next jump is the next prime ("2, 3, 5, 7, so 11, 13, 17").
+   */
+  kind: 'add' | 'multiply' | 'growing' | 'built' | 'primes';
+  /** add: the jump d (signed); multiply: the ratio r; growing and primes: the first jump (signed); built: 0 (the rows carry the rule). */
   step: Q;
   /** growing only: how much each jump changes by (signed, never 0). */
   second?: Q;

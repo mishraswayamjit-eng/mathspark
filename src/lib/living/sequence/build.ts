@@ -12,7 +12,7 @@
 
 import { add, cmp, div, eq, isZero, mul, neg, q, sign, sub, abs, type Q } from '../build/rational';
 import { amountText, hash, listOf, ordinal, parseTerm, printQ, printStyle, refuse, Refuse, said } from './num';
-import { jumpAt, rulesFitting, theRule, valueAt, type FoundRule, type Term } from './rule';
+import { isPrime, jumpAt, rulesFitting, theRule, tryPrimes, valueAt, type FoundRule, type Term } from './rule';
 import type { RowToken, SeqArc, SeqAsk, SeqBox, SeqChip, SeqCounted, SeqFrame, SeqLine, SeqLineKind, SeqMode, SeqOffsets, SeqOp, SeqPair, SeqRule, SeqRun, SequenceScene } from './types';
 
 export interface SequenceInput {
@@ -35,6 +35,11 @@ export interface SequenceInput {
   statedJump?: Q;
   /** The lesson teaches with a row of jumps (growing is tried only then). */
   growingTaught?: boolean;
+  /**
+   * Number round three: the lesson calls its jumps the prime numbers. Growing mode tries the
+   * primes rule then, and only when no other rule fits the printed terms.
+   */
+  primesTaught?: boolean;
   /** A multiply rule shown by only three terms: the lesson itself states it (lead's ruling 2). */
   statesMultiply?: boolean;
   /** sum of the first n natural, even or odd numbers (the strip is built from the words). */
@@ -335,11 +340,14 @@ function context(input: SequenceInput, given: Ctx['given'], found: FoundRule): C
 
 function findRule(input: SequenceInput, given: Ctx['given'], asked: number[]): FoundRule {
   const terms: Term[] = given.map((g) => ({ pos: g.pos, value: g.value }));
-  const found = theRule(terms, asked, { growingTaught: !!input.growingTaught, stated: input.statedJump });
+  const one = theRule(terms, asked, { growingTaught: !!input.growingTaught, stated: input.statedJump });
+  // Number round three: prime jumps, only when nothing else fits and the lesson names them.
+  const found = one ?? (input.primesTaught && input.growingTaught && input.mode === 'growing' && !input.statedJump && rulesFitting(terms, { growingTaught: true }).length === 0 ? tryPrimes(terms) : null);
   if (!found) refuse('no single rule fits every given term');
   if (found.rule.kind === 'multiply' && given.length < 4 && !input.statesMultiply) refuse('three terms do not settle a multiply rule');
-  if (found.rule.kind === 'growing' && input.mode !== 'growing') refuse('a growing rule outside growing mode');
-  if (found.rule.kind !== 'growing' && input.mode === 'growing') refuse('growing mode needs growing jumps');
+  const grows = found.rule.kind === 'growing' || found.rule.kind === 'primes';
+  if (grows && input.mode !== 'growing') refuse('a growing rule outside growing mode');
+  if (!grows && input.mode === 'growing') refuse('growing mode needs growing jumps');
   return found;
 }
 
@@ -553,6 +561,7 @@ function buildGrowing(input: SequenceInput, given: Ctx['given']): SequenceScene 
   if (last > MAX_GROWING || last <= g) refuse('a growing rule past the 12th term');
   const found = findRule(input, given, asked);
   const c = context(input, given, found);
+  if (found.rule.kind === 'primes') return buildPrimeJumps(c, asked, g, last);
   const { d } = c;
   for (let p = 1; p <= last; p++) box(c, p, asked.includes(p) ? 'answer' : undefined);
   const B = (p: number) => c.boxes.get(p)!;
@@ -642,6 +651,88 @@ function buildGrowing(input: SequenceInput, given: Ctx['given']): SequenceScene 
     lift: c.arcs.filter((a) => a.tier === 2).map((a) => 'a:' + a.id),
   }]);
   return finish(c, 'growing', input.target ? `The ${ordinal(input.target)} term` : 'The jumps grow', { kind: 'terms', boxes: asked.map(bid) });
+}
+
+/**
+ * Number round three: the jumps are the prime numbers in order (design/living-maths/boards/
+ * number-round3.md). The strip and its arcs, the jumps row, which is the primes; each new jump is
+ * the next prime (the odd numbers passed over are said with a factor pair), then its box.
+ */
+function buildPrimeJumps(c: Ctx, asked: number[], g: number, last: number): SequenceScene {
+  const { d, input } = c;
+  for (let p = 1; p <= last; p++) box(c, p, asked.includes(p) ? 'answer' : undefined);
+  const B = (p: number) => c.boxes.get(p)!;
+  const drops = sign(c.found.rule.step) < 0;
+  const word = drops ? 'drops' : 'jumps';
+  const allIds = Array.from(c.boxes.values()).map((b) => b.id);
+  d.move('strip', [{
+    say: input.target ? `Here are the first ${g} terms. We want the ${ordinal(input.target)}.` : `Here is the pattern. We want the next ${asked.length === 1 ? 'number' : ['', 'one', 'two', 'three'][asked.length] + ' numbers'}.`,
+    boxes: allIds,
+  }]);
+  const givenArcs: SeqArc[] = [];
+  for (let p = 1; p < g; p++) givenArcs.push(arc(c, p));
+  const frames: SeqFrame[] = [];
+  for (let i = 0; i < givenArcs.length; i += 2) {
+    const part = givenArcs.slice(i, i + 2);
+    const words = part.map((a) => opWords(a.op, a.text.slice(1)));
+    frames.push({ say: i === 0 ? `From ${said(B(1).text)}, the ${word} are ${listOf(words)}.` : `Then ${listOf(words)}.`, arcs: part.map((a) => a.id) });
+  }
+  frames[frames.length - 1].say += ` The ${word} are not the same.`;
+  d.move('rule', frames);
+  givenArcs.forEach((a, i) => c.chips.push({ id: 'c' + (i + 1), arc: a.id, value: a.by, text: a.text.slice(1) }));
+  const chipList = c.chips.map((ch) => said(ch.text));
+  d.move('rule', [
+    { say: `Look at the ${word} on their own: ${listOf(chipList)}.`, chips: c.chips.map((ch) => ch.id) },
+    { say: `They are the prime numbers, in order. A prime has just two factors, 1 and itself.` },
+  ]);
+  for (let p = g + 1; p <= last; p++) {
+    const prevChip = c.chips[c.chips.length - 1];
+    const a = arc(c, p - 1);
+    const chip: SeqChip = { id: 'c' + (c.chips.length + 1), prev: prevChip.id, value: a.by, text: a.text.slice(1) };
+    if (a.by.d !== 1 || prevChip.value.d !== 1) refuse('a prime jump that is not a whole number');
+    c.chips.push(chip);
+    // The odd numbers passed over, each with a factor pair ("9 is 3 times 3").
+    const passed: string[] = [];
+    for (let k = prevChip.value.n + 1; k < a.by.n; k++) {
+      if (k % 2 === 0 || isPrime(k)) continue;
+      let f = 3;
+      while (k % f !== 0) f++;
+      passed.push(`${k} is ${f} times ${k / f}`);
+    }
+    const jf: SeqFrame = {
+      say: `The next prime after ${said(prevChip.text)} is ${said(chip.text)}.` + (passed.length ? ` Not ${listOf(passed.map((x) => x.split(' ')[0]))}: ${listOf(passed)}.` : ''),
+      chips: [chip.id],
+    };
+    if (p === g + 1) {
+      const right = chip.value.n;
+      const others = [prevChip.value.n + 2, prevChip.value.n + 1].filter((x) => x > 0 && x !== right);
+      const ch = choose(d.id, 'prime', String(right), others.map(String));
+      d.ask(jf, { prompt: `What is the next prime after ${prevChip.text}?`, choices: ch.choices, answer: ch.answer, ifNot: d.phrase(IF_NOT, 'n1') });
+    }
+    d.move('rule', [jf]);
+    const v = B(p);
+    const r = d.row('fill', `${said(B(p - 1).text)} ${opWords(a.op, chip.text)} is ${said(v.text)}.`,
+      [N(B(p - 1).text, 'b:' + bid(p - 1)), O(a.op), N(chip.text, 'c:' + chip.id), O('='), N(v.text)]);
+    const f = d.frameOf(r.l);
+    f.fill = [{ box: v.id, from: [r.res] }];
+    f.arcs = [a.id];
+    if (p === g + 2 && v.value.d === 1) {
+      const right = v.value.n;
+      const ch = choose(d.id, 'fill', String(right), near(right, 10).slice(0, 2));
+      d.ask(f, { prompt: `What is ${B(p - 1).text} ${opWords(a.op, chip.text)}?`, choices: ch.choices, answer: ch.answer, ifNot: d.phrase(IF_NOT, 'n2') });
+    }
+  }
+  const values = asked.map((p) => B(p).text);
+  d.move('mark', [{
+    say: input.target ? `So the ${ordinal(input.target)} term is ${said(values[0])}.` : asked.length === 1 ? `So the next number is ${said(values[0])}.` : `So the next numbers are ${listOf(values.map(said))}.`,
+    ringBoxes: asked.map(bid),
+  }]);
+  d.move('check', [{
+    say: `Read the ${word} back: ${listOf(c.chips.map((ch) => said(ch.text)))}. The prime numbers in order, none left out.`,
+    tick: true,
+    lift: c.chips.map((ch) => 'c:' + ch.id),
+  }]);
+  return finish(c, 'growing', input.target ? `The ${ordinal(input.target)} term` : 'The jumps are primes', { kind: 'terms', boxes: asked.map(bid) });
 }
 
 // ── far: a far-away term, add rule, squeezed strip ─────────────────────────────
