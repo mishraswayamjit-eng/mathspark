@@ -19,7 +19,7 @@
  */
 
 import { bar, choose, chooseNumbers, F, gcd, lcm, line, MAX_GROUPS, MAX_PARTS, N, O, parseKeyed, run, valueName } from './build';
-import type { FracLine, FracQuestion, FractionsScene, Frac, GroupPicture, Run, SymToken } from './types';
+import type { FracLine, FracQuestion, FractionsScene, Frac, GroupPicture, Move, Run, SymToken } from './types';
 import { cap, fracName, pieceName, piecesName } from './words';
 
 type Q<S extends FracQuestion['shape']> = Extract<FracQuestion, { shape: S }>;
@@ -1146,6 +1146,94 @@ function toImproperLines(id: string, q: Q<'toImproper'>, keyed: SymToken): FracL
   return lines;
 }
 
+// ── What fraction is it? A part of a whole the question describes (Grade 4) ──
+
+/** A line whose moves, plumb lines and lit runs point at rows `by` further down (rows were put above it). */
+function shiftRows(l: FracLine, by: number): FracLine {
+  const moved = (m: Move): Move => {
+    switch (m.kind) {
+      case 'down': case 'cut': case 'join': case 'group': case 'count': return { ...m, from: m.from + by };
+      case 'pick': return m.from === undefined ? m : { ...m, from: m.from + by };
+      case 'gather': return { ...m, from: m.from.map((g) => ({ ...g, line: g.line + by })) };
+      default: return m;
+    }
+  };
+  return {
+    ...l,
+    frames: l.frames.map((f) => ({
+      ...f,
+      ...(f.move ? { move: moved(f.move) } : {}),
+      ...(f.lineUp ? { lineUp: { ...f.lineUp, rows: [f.lineUp.rows[0] + by, f.lineUp.rows[1] + by] as [number, number] } } : {}),
+      ...(f.glow ? { glow: f.glow.map(([gl, r]) => [gl + by, r] as [number, string]) } : {}),
+    })),
+  };
+}
+
+function partOfLines(id: string, q: Q<'partOf'>, keyed: SymToken): FracLine[] | null {
+  const how = q.how;
+  let part: number;
+  let whole: number;
+  switch (how.kind) {
+    case 'day': part = how.hours; whole = 24; break;
+    case 'time': part = 60 * how.h + how.m; whole = 60 * how.of; break;
+    case 'left': part = how.all - how.done; whole = how.all; break;
+    case 'count': part = how.letters.filter((l) => l === how.want).length; whole = how.letters.length; break;
+  }
+  if (part < 1 || part >= whole || keyed.kind !== 'frac') return null;
+  const g = gcd(part, whole);
+  if (g < 2 || keyed.n * g !== part || keyed.d * g !== whole) return null;
+  const x = { n: part, d: whole };
+  const T = { n: keyed.n, d: keyed.d };
+  const lead: FracLine[] = [];
+  let asks = 0;
+  if (how.kind === 'time') {
+    if (how.m < 1 || how.m > 59 || how.h < 1) return null;
+    const hm = `${how.h} ${how.h === 1 ? 'hour' : 'hours'} ${how.m} minutes`;
+    // (The turn comes once something is on the board: on the whole, in minutes.)
+    const ask = chooseNumbers(id + ':minutes', whole, [how.of * 100, how.of + 60, whole + 60], {
+      prompt: `How many minutes are ${how.of} hours?`,
+      ifNot: `Every hour is 60 minutes, so ${how.of} hours are ${how.of} times 60, which is ${whole}.`,
+    });
+    if (!ask) return null;
+    asks++;
+    if (how.h === 1) {
+      lead.push(line('statement', [N(60), O('+'), N(how.m), O('='), N(part)], [{ say: `Both times must be in minutes. 1 hour is 60 minutes, so ${hm} is 60 and ${how.m}: ${part} minutes.`, showSym: true }]));
+    } else {
+      lead.push(line('statement', [N(how.h), O('×'), N(60), O('='), N(60 * how.h)], [{ say: `Both times must be in minutes. 1 hour is 60 minutes, so ${how.h} hours are ${how.h} times 60: ${60 * how.h} minutes.`, showSym: true }]));
+      lead.push(line('statement', [N(60 * how.h), O('+'), N(how.m), O('='), N(part)], [{ say: `And ${how.m} minutes more: ${part} minutes.`, showSym: true }]));
+    }
+    lead.push(line('statement', [N(how.of), O('×'), N(60), O('='), N(whole)], [{
+      say: `${how.of} hours are ${how.of} times 60: ${whole} minutes. So it is ${part} minutes out of ${whole}.`, ask, showSym: true,
+    }]));
+  }
+  if (how.kind === 'left') {
+    lead.push(line('statement', [N(how.all), O('−'), N(how.done), O('='), N(part)], [{
+      say: `${how.all} ${how.item} in all, and ${how.done} ${how.doneWord}: ${how.all} take away ${how.done} leaves ${part} ${how.item} still to come. So it is ${part} out of all ${how.all}.`, showSym: true,
+    }]));
+  }
+  const rn = renameRows(id, x, T, 2 - asks);
+  if (!rn || rn.asks + asks > 2) return null;
+  const first = rn.lines[0];
+  if (how.kind === 'day' || how.kind === 'count') {
+    if (rn.xRow !== 0) return null;
+    first.frames[0] = {
+      ...first.frames[0],
+      say: how.kind === 'day'
+        ? `A day is 24 hours. So ${part} hours is ${part} out of 24: a bar cut into 24, with ${part} coloured.`
+        : `There are ${whole} ${how.item}, and ${part} of them are ${how.colour}: ${part} out of ${whole}. A bar cut into ${whole}, with ${part} coloured.`,
+    };
+  }
+  const shift = lead.length;
+  const lines = [...lead, ...rn.lines.map((l) => shiftRows(l, shift))];
+  const shifted: typeof rn = { ...rn, xRow: rn.xRow < 0 ? -1 : rn.xRow + shift, targetRow: rn.targetRow < 0 ? -1 : rn.targetRow + shift, rRow: rn.rRow + shift };
+  const ofWhat = how.kind === 'day' ? 'a day' : how.kind === 'time' ? `${how.of} hours` : how.kind === 'left' ? `all the ${how.item}` : `the ${how.item}`;
+  const what = how.kind === 'day' ? `${part} hours is` : how.kind === 'time' ? `${how.h} ${how.h === 1 ? 'hour' : 'hours'} ${how.m} minutes is`
+    : how.kind === 'left' ? `the ${how.item} still to come are` : `the ${how.colour} ${how.item} are`;
+  lines.push(line('answer', [F(part, whole), O('='), F(T.n, T.d)], [{ say: `So ${what} ${said(T.n, T.d)} of ${ofWhat}.`, showSym: true, ring: true }], { ringAt: { token: 2 } }));
+  lines.push(renameCheck(x, T, shifted));
+  return lines;
+}
+
 // ── The scene ────────────────────────────────────────────────────────────────
 
 export interface MoreSceneInput {
@@ -1220,6 +1308,9 @@ export function buildMoreScene(input: MoreSceneInput): FractionsScene | null {
         break;
       case 'toImproper':
         lines = toImproperLines(input.id, q, keyed);
+        break;
+      case 'partOf':
+        lines = partOfLines(input.id, q, keyed);
         break;
       default:
         lines = null;

@@ -246,7 +246,22 @@ export type FracQuestion =
    * A mixed number (or a whole number, `n` 0) as one fraction over `d` (Grade 4): "3 2/5 = ?/5"
    * and "4 = ?/3" ask for the fraction; "?/19 = 6 15/19" asks for its top.
    */
-  | { shape: 'toImproper'; whole: number; n: number; d: number; ask: 'fraction' | 'top' };
+  | { shape: 'toImproper'; whole: number; n: number; d: number; ask: 'fraction' | 'top' }
+  /** "What fraction is it?" of a part of a whole the question describes, in its lowest form (Grade 4). */
+  | { shape: 'partOf'; how: PartHow };
+
+/**
+ * How a part and its whole come from the question (worked out again by the checks):
+ *   day    `hours` of a day (24 hours): "8 hours = what fraction of a day?";
+ *   time   `h` hours `m` minutes out of `of` hours, both in minutes;
+ *   left   what is still to come: `all` in all, `done` already ("50 overs in all, 35 bowled");
+ *   count  the letters in a row that are `want` ("R R B G R B ...", the blue beads, B).
+ */
+export type PartHow =
+  | { kind: 'day'; hours: number }
+  | { kind: 'time'; h: number; m: number; of: number }
+  | { kind: 'left'; all: number; done: number; item: string; doneWord: string }
+  | { kind: 'count'; letters: string[]; want: string; item: string; colour: string };
 
 export interface FractionsScene extends SceneBase {
   board: 'fractions';

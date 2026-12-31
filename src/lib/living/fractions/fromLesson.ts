@@ -26,7 +26,7 @@ import type { FigureSpec } from '@/lib/figures/types';
 import type { TeachBeat } from '@/lib/teach/types';
 import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
 import { buildFractionsScene } from './build';
-import { fractionsProblems } from './checks';
+import { fractionsProblems, partWhole } from './checks';
 import { buildMoreScene } from './more';
 import type { FracQuestion, FractionsScene, NamedPart } from './types';
 
@@ -171,6 +171,22 @@ export function parseMoreGiven(givens: string[], written: string[], opening: str
     return asked ? { shape: 'partsTotal', x: FR(m[1], m[2]), total: Number(m[3]), ask: asked[1] === 'denominator' ? 'bottom' : 'top' } : null;
   }
 
+  // What fraction is it? A part of a whole the question describes (Grade 4).
+  m = new RegExp(`^${NUM} hours = what fraction of a day\\?$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'partOf', how: { kind: 'day', hours: Number(m[1]) } };
+  m = new RegExp(`^${NUM} hours? ${NUM} minutes out of ${NUM} hours$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'partOf', how: { kind: 'time', h: Number(m[1]), m: Number(m[2]), of: Number(m[3]) } };
+  m = new RegExp(`^${NUM} ([a-z]{3,15}) in all, ${NUM} ([a-z]{3,15})$`).exec(a);
+  if (m && givens.length === 1 && /\b(still|left)\b/.test(opening)) {
+    return { shape: 'partOf', how: { kind: 'left', all: Number(m[1]), done: Number(m[3]), item: m[2], doneWord: m[4] } };
+  }
+  // A row of letters ("R R B G R B ..."), the opening naming the colour asked for and its letter ("B is blue").
+  if (/^[A-Z]( [A-Z]){3,40}$/.test(a) && givens.length === 1) {
+    const asked = /What fraction of the ([a-z]{3,15}) (?:are|is) ([a-z]{3,15})\?/.exec(opening);
+    const letter = asked ? new RegExp(`\\b([A-Z]) is ${asked[2]}\\b`).exec(opening) : null;
+    if (asked && letter) return { shape: 'partOf', how: { kind: 'count', letters: a.split(' '), want: letter[1], item: asked[1], colour: asked[2] } };
+  }
+
   // A whole found from a part.
   // Grade 4: "3/5 of the class = 18 girls" (the whole), "Read 2/7 of the book. 150 pages left." (the whole, from the rest).
   m = new RegExp(`^${NUM}/${NUM} of the ([a-z]{3,15}) = ${NUM} ([a-z]{3,15})$`).exec(a);
@@ -288,6 +304,11 @@ export function moreFigureAgrees(q: FracQuestion, spec: FigureSpec | undefined):
       return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.x.d);
     case 'toImproper':
       return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.d);
+    case 'partOf': {
+      // Every bar the lesson draws is worth the part out of the whole (8 of 24 beside 1/3).
+      const pw = partWhole(q.how);
+      return !!pw && spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts > 0 && b.shaded * pw.whole === pw.part * b.parts);
+    }
     case 'between':
     case 'midpoint': {
       // A number line counting in like pieces, with the two ends marked where they are.
