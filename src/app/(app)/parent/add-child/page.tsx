@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
 import { logError } from '@/lib/logger';
+import { CHILD_GRADES } from '@/lib/parent/childEdit';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import Field, { FormMessage, inputClass } from '../../auth/_parts/Field';
@@ -94,7 +95,7 @@ export default function AddChildPage() {
                 className={inputClass}
               >
                 <option value="" disabled>Select grade</option>
-                {[2, 3, 4, 5, 6, 7, 8, 9].map((g) => (
+                {CHILD_GRADES.map((g) => (
                   <option key={g} value={g}>Grade {g}</option>
                 ))}
               </select>

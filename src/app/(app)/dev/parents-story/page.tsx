@@ -15,6 +15,8 @@ import {
   type Child,
   type ChildCardProps,
 } from '../../parent/dashboard/parts';
+import { Picker, PickerSkeleton } from '../../parent/dashboard/Picker';
+import EditChildDialog from '../../parent/dashboard/EditChildDialog';
 import ChildReport, { type ReportData } from '../../parent/[studentId]/ChildReport';
 import ReportSkeleton from '../../parent/[studentId]/ReportSkeleton';
 import ExamGoalForm from '../../parent/[studentId]/ExamGoalForm';
@@ -91,6 +93,13 @@ const HISTORY_CHILD: Child = {
   subscription: { name: 'Advanced', tier: 2, dailyLimitMinutes: 60, aiChatDailyLimit: 25 },
 };
 
+// Typed in lower case, as parents often do: the screens show "Rohan Kumar".
+const LOWER_CHILD: Child = { ...NEW_CHILD, id: 'story_rohan', name: 'rohan kumar', grade: 7, hasPin: true };
+const MORE_KIDS: Child[] = [
+  { ...NEW_CHILD, id: 'story_aanya', name: 'Aanya', grade: 3 },
+  { ...NEW_CHILD, id: 'story_kabir', name: 'kabir', grade: 9 },
+];
+
 const G4_TOPICS: Array<[string, string, number, number]> = [
   ['ch01-05', 'Number System & Place Value', 60, 57],
   ['ch06', 'Factors & Multiples', 40, 31],
@@ -154,6 +163,7 @@ function cardProps(child: Child, monetized: boolean, over: Partial<ChildCardProp
     pinMsg: null,
     loginFailed: false,
     onPractise: noop,
+    onEdit: noop,
     onOpenPin: noop,
     onPinChange: noop,
     onSavePin: noop,
@@ -223,6 +233,20 @@ function Dashboard({ kids, monetized, states }: { kids: Child[]; monetized: bool
   );
 }
 
+function PickerView({ kids, openingId = null, failedId = null }: { kids: Child[]; openingId?: string | null; failedId?: string | null }) {
+  return (
+    <Picker
+      parentName="priya"
+      kids={kids}
+      openingId={openingId}
+      failedId={failedId}
+      onPick={noop}
+      manageHref="/dev/parents-story?view=dashboard"
+      right={<button type="button" className="ui-btn text-body font-extrabold hover:bg-soft">Sign out</button>}
+    />
+  );
+}
+
 function Report({ data, goal }: { data: ReportData; goal: { examDate: string; targetScore: number | null } }) {
   return (
     <ParentFrame
@@ -256,6 +280,29 @@ const err = new Error('A story error');
 
 const VIEWS: Record<string, { label: string; render: () => ReactNode }> = {
   dashboard: { label: 'Parent dashboard: two children (one new, one with history)', render: () => <Bare><Dashboard kids={[NEW_CHILD, HISTORY_CHILD]} monetized={false} /></Bare> },
+  picker: { label: "Who's practising? (three children, one typed in lower case)", render: () => <Bare><PickerView kids={[NEW_CHILD, HISTORY_CHILD, LOWER_CHILD]} /></Bare> },
+  'picker-one': { label: "Who's practising? (one child)", render: () => <Bare><PickerView kids={[HISTORY_CHILD]} /></Bare> },
+  'picker-full': { label: "Who's practising? (five children: no Add tile)", render: () => <Bare><PickerView kids={[NEW_CHILD, HISTORY_CHILD, LOWER_CHILD, ...MORE_KIDS]} /></Bare> },
+  'picker-states': { label: "Who's practising? (one opening, one could not open)", render: () => <Bare><PickerView kids={[NEW_CHILD, HISTORY_CHILD, LOWER_CHILD]} openingId={HISTORY_CHILD.id} failedId={NEW_CHILD.id} /></Bare> },
+  'picker-skeleton': { label: "Who's practising? loading", render: () => <Bare><PickerSkeleton /></Bare> },
+  'dashboard-edit': {
+    label: 'Parent dashboard: Edit dialog (name and grade)',
+    render: () => (
+      <Bare>
+        <Dashboard kids={[NEW_CHILD, HISTORY_CHILD, LOWER_CHILD]} monetized={false} />
+        <EditChildDialog child={LOWER_CHILD} saving={false} error={null} onSave={noop} onCancel={noop} />
+      </Bare>
+    ),
+  },
+  'dashboard-edit-error': {
+    label: 'Parent dashboard: Edit dialog with a message',
+    render: () => (
+      <Bare>
+        <Dashboard kids={[NEW_CHILD, HISTORY_CHILD]} monetized={false} />
+        <EditChildDialog child={HISTORY_CHILD} saving={false} error="Please check the name and the grade." onSave={noop} onCancel={noop} />
+      </Bare>
+    ),
+  },
   'dashboard-states': { label: 'Parent dashboard: PIN form, remove check, messages', render: () => <Bare><Dashboard kids={[NEW_CHILD, HISTORY_CHILD]} monetized={false} states /></Bare> },
   'dashboard-money': { label: 'Parent dashboard with monetization on', render: () => <Bare><Dashboard kids={[NEW_CHILD, HISTORY_CHILD]} monetized /></Bare> },
   'dashboard-empty': { label: 'Parent dashboard: no children yet', render: () => <Bare><Dashboard kids={[]} monetized={false} /></Bare> },
