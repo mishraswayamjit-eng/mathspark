@@ -1,22 +1,26 @@
 'use client';
 
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { DEFAULT_LOOK, LOOK_NAMES, isLook, type Look } from './looks';
+import { browserDevice, createLookKeeper, type LookKeeper } from './keep';
 
 // The look on the client. The server decides the look (getLook() in ./server.ts)
 // and hands it to <LookProvider> in the root layout; client components read it
-// with useLook(). Nothing on the client reads the cookie (it is HttpOnly).
+// with useLook(). Nothing on the client reads the cookie.
 //
 //   const { look, setLook, chooserOn } = useLook();
-//   await setLook('world');   // true when the server kept the choice
+//   await setLook('world');   // true when the choice holds on this device
 //
 // setLook switches at once with no reload: it sets data-look on <html> and
 // re-renders everything that reads the look (the app shell's own data-look),
 // with a 200ms cross-fade where the browser supports view transitions and none
-// under reduced motion. Then it asks POST /api/look to keep the choice; if the
-// server refuses, the look goes back. The change is announced in a polite live
-// region for screen readers.
+// under reduced motion. In the same tap it keeps the choice on this device (the
+// `ms_look` cookie, written by the page, see ./keep.ts), so a reload, another
+// page or a closed tab straight after still comes back in the picked look, and
+// sends POST /api/look with keepalive. If the server refuses, the look goes back;
+// with no answer at all (offline) the choice stays and the save is re-sent
+// quietly on the next load. The change is announced in a polite live region.
 
 export interface LookContextValue {
   /** The look to draw here. */
@@ -31,7 +35,11 @@ export interface LookContextValue {
    * The chooser uses it so nothing is pre-selected until a child has picked.
    */
   chosen: boolean;
-  /** Choose a look for this device. Resolves true when the server kept it, false otherwise. */
+  /**
+   * Choose a look for this device. It is kept here at once; resolves true when it holds
+   * (the server kept it, or there was no answer and it is re-sent on the next load),
+   * false when the server refused it (the look has gone back) or choosing is off.
+   */
   setLook: (look: Look) => Promise<boolean>;
 }
 
@@ -103,8 +111,20 @@ export function LookProvider({ initialLook, chooserOn, chosen: chosenAtStart = f
   const [chosen, setChosen] = useState(chooserOn && chosenAtStart);
   const [message, setMessage] = useState('');
   const shown = useRef<Look>(look);
-  const kept = useRef<Look>(look); // the look the server last confirmed
-  const latest = useRef(0);
+  const keeper = useRef<LookKeeper | null>(null);
+  // The look the cookie held when the page was drawn (null: nothing chosen yet).
+  const keptAtStart = useRef<Look | null>(chooserOn && chosenAtStart ? initialLook : null);
+
+  // Made once, on first use in the browser (never on the server).
+  const getKeeper = useCallback((): LookKeeper => {
+    if (!keeper.current) keeper.current = createLookKeeper({ device: browserDevice(), kept: keptAtStart.current });
+    return keeper.current;
+  }, []);
+
+  // A save that never got its answer (offline, or the tab closed first) is re-sent quietly.
+  useEffect(() => {
+    if (chooserOn) void getKeeper().resendUnsaved();
+  }, [chooserOn, getKeeper]);
 
   const show = useCallback((next: Look, fade: boolean) => {
     if (shown.current === next) return;
@@ -120,34 +140,20 @@ export function LookProvider({ initialLook, chooserOn, chosen: chosenAtStart = f
   const setLook = useCallback(
     async (next: Look): Promise<boolean> => {
       if (!chooserOn || !isLook(next)) return false;
-      const ticket = ++latest.current;
+      // Kept on this device before anything else happens (the cookie is written synchronously).
+      const settling = getKeeper().pick(next);
       show(next, true);
-      let ok = false;
-      try {
-        const res = await fetch('/api/look', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ look: next }),
-          cache: 'no-store',
-        });
-        ok = res.ok;
-      } catch {
-        ok = false; // offline: the look goes back below
-      }
-      if (ok) {
-        kept.current = next;
-        setChosen(true);
-      }
+      setMessage(lookAnnouncement(next));
+      const settled = await settling;
+      if (settled.ok) setChosen(true);
       // Only the latest tap decides what stays on screen.
-      if (ticket !== latest.current) return ok;
-      if (ok) {
-        setMessage(lookAnnouncement(next));
-      } else {
-        show(kept.current, false);
-      }
-      return ok;
+      if (!settled.latest || settled.ok) return settled.ok;
+      const back = settled.back ?? DEFAULT_LOOK;
+      show(back, false);
+      setMessage(lookAnnouncement(back));
+      return false;
     },
-    [chooserOn, show],
+    [chooserOn, show, getKeeper],
   );
 
   const value = useMemo<LookContextValue>(

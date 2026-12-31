@@ -54,7 +54,8 @@ describe('POST /api/look with LOOK_CHOOSER on', () => {
     expect(cookie).toMatch(/^ms_look=world;/);
     expect(cookie).toMatch(/Path=\//);
     expect(cookie).toMatch(/Max-Age=31536000/);
-    expect(cookie).toMatch(/HttpOnly/i);
+    // Not HttpOnly: the page writes the same cookie at pick time (src/lib/look/keep.ts).
+    expect(cookie).not.toMatch(/HttpOnly/i);
     expect(cookie).toMatch(/SameSite=lax/i);
     expect(cookie).not.toMatch(/Secure/i);
   });

@@ -38,13 +38,17 @@ export function lookHtmlAttributes(chooserOn: boolean, look: Look): { 'data-look
 }
 
 /**
- * Flags for the `ms_look` cookie. HttpOnly: the browser never needs to read it,
- * because the server passes the look down (LookProvider). SameSite=Lax, path /,
- * one year, Secure in production (local development runs on plain http).
+ * Flags for the `ms_look` cookie. Not HttpOnly, on purpose: the page writes the
+ * same cookie itself the moment a look is picked (./keep.ts), so a reload or a
+ * new page straight after a pick is drawn in that look even before this server
+ * reply arrives, and a browser will not let a page overwrite an HttpOnly cookie.
+ * Nothing secret is in it (only `notebook` or `world`), and the server accepts
+ * nothing else (parseLookCookie). SameSite=Lax, path /, one year, Secure in
+ * production (local development runs on plain http).
  */
 export function lookCookieOptions(nodeEnv: string | undefined = process.env.NODE_ENV) {
   return {
-    httpOnly: true,
+    httpOnly: false,
     sameSite: 'lax' as const,
     secure: nodeEnv === 'production',
     path: '/',

@@ -161,9 +161,9 @@ describe('the <html> element', () => {
 });
 
 describe('cookie flags', () => {
-  it('HttpOnly, SameSite=Lax, path /, one year; Secure only in production', () => {
+  it('not HttpOnly (the page writes it at pick time), SameSite=Lax, path /, one year; Secure only in production', () => {
     expect(lookCookieOptions('production')).toEqual({
-      httpOnly: true, sameSite: 'lax', secure: true, path: '/', maxAge: 31_536_000,
+      httpOnly: false, sameSite: 'lax', secure: true, path: '/', maxAge: 31_536_000,
     });
     expect(lookCookieOptions('development').secure).toBe(false);
     expect(lookCookieOptions('test').secure).toBe(false);
