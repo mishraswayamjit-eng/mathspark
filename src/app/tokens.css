@@ -179,6 +179,7 @@
   --shadow-sticker-quiet: 0 0 0 2px #1d2a4d;
   --shadow-stop-next: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d, 0 0 0 8px #e8e7ff;
   --shadow-sheet: 0 -4px 0 rgb(29 42 77 / 0.12);
+  --shadow-test-current: 0 0 0 3px var(--color-card), 0 0 0 5px var(--color-line-strong);
   --shadow-pop-row: 4px 4px 0 #1d2a4d;
 
   /* Surfaces */
@@ -199,6 +200,10 @@
   --topic-shadow-soft: 0 0 #0000;
   --rail-binding: radial-gradient(circle at 26px 20px, var(--color-ink) 0 5px, transparent 5.6px), repeating-linear-gradient(to bottom, transparent 0 17.5px, rgb(var(--color-ink-muted-rgb) / 0.4) 17.5px 22.5px, transparent 22.5px 40px);
   --card-ruling: repeating-linear-gradient(to bottom, transparent 0 35px, rgb(var(--color-action-rgb) / 0.13) 35px 37px);
+  --index-card-rule: var(--color-margin);
+  --index-card-rule-soft: rgb(var(--color-margin-rgb) / 0.7);
+  --tests-summit: none;
+  --tests-summit-tile: grid;
   --hatch-line: 3px;
   --nav-notebook-part: initial;
   --nav-world-part: none;
@@ -471,6 +476,7 @@
   --shadow-sticker-quiet: 0 0 0 2px #1d2a4d;
   --shadow-stop-next: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d, 0 0 0 8px #e8e7ff;
   --shadow-sheet: 0 -4px 0 rgb(29 42 77 / 0.12);
+  --shadow-test-current: 0 0 0 3px var(--color-card), 0 0 0 5px var(--color-line-strong);
   --shadow-pop-row: 4px 4px 0 #1d2a4d;
 
   /* Surfaces */
@@ -491,6 +497,10 @@
   --topic-shadow-soft: 0 0 #0000;
   --rail-binding: radial-gradient(circle at 26px 20px, var(--color-ink) 0 5px, transparent 5.6px), repeating-linear-gradient(to bottom, transparent 0 17.5px, rgb(var(--color-ink-muted-rgb) / 0.4) 17.5px 22.5px, transparent 22.5px 40px);
   --card-ruling: repeating-linear-gradient(to bottom, transparent 0 35px, rgb(var(--color-action-rgb) / 0.13) 35px 37px);
+  --index-card-rule: var(--color-margin);
+  --index-card-rule-soft: rgb(var(--color-margin-rgb) / 0.7);
+  --tests-summit: none;
+  --tests-summit-tile: grid;
   --hatch-line: 3px;
   --nav-notebook-part: initial;
   --nav-world-part: none;
@@ -721,6 +731,7 @@
   --shadow-sticker-quiet: 0 1px 2px rgba(29,42,77,.06);
   --shadow-stop-next: 0 0 0 4px #ffc233, 0 4px 14px rgba(29,42,77,.12);
   --shadow-sheet: 0 -6px 24px rgba(29,42,77,.10);
+  --shadow-test-current: 0 0 0 3px var(--color-card), 0 0 0 6px var(--color-sparky);
   --shadow-pop-row: 0 0 0 3px #ffc233, 0 2px 4px rgba(29,42,77,.06), 0 14px 34px rgba(29,42,77,.12);
 
   /* Surfaces */
@@ -741,6 +752,10 @@
   --topic-shadow-soft: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
   --rail-binding: none;
   --card-ruling: none;
+  --index-card-rule: var(--color-line);
+  --index-card-rule-soft: var(--color-line);
+  --tests-summit: block;
+  --tests-summit-tile: none;
   --hatch-line: 0px;
   --nav-notebook-part: none;
   --nav-world-part: initial;
