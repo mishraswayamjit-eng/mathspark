@@ -171,6 +171,22 @@ const NOTEBOOK_RULES: Array<{ name: string; re: RegExp; keep: (f: string) => boo
     max: MAX_EMOJI_PROP(),
     use: 'icon="…" or topic="…" on ListRow; icon on EmptyState and Button',
   },
+  // Two looks (design/PLAYFUL-WORLD-BUILD-PLAN.md section 2): an ink outline written
+  // into a screen stays ink in every look. Living Maths boards keep their own colours.
+  {
+    name: 'ink outlines written into screens (border-ink, ring-ink)',
+    re: /(?<![\w-])(?:[\w[\]:&-]+:)?(?:border|ring)-ink(?![\w-])/g,
+    keep: (f) => !/\/src\/components\/living\//.test(f),
+    max: MAX_INK_OUTLINE(),
+    use: 'border-line-strong (an outline that must be seen), border-[color:var(--fill-outline)] on a filled control, or border-outline on a surface',
+  },
+  {
+    name: 'box shadows written as arbitrary values (shadow-[…])',
+    re: /(?<![\w-])shadow-\[/g,
+    keep: (f) => !/\/src\/components\/living\//.test(f),
+    max: MAX_ARBITRARY_SHADOW(),
+    use: 'a shadow token (shadow-card, shadow-pop, shadow-sticker, …) or ui-edge / ui-topic-shadow',
+  },
 ];
 
 // Notebook baselines (29 Dec 2026). Lower them as screens are rebuilt; aim for 0.
@@ -186,6 +202,12 @@ function MAX_EMOJI_SHELL(): number { return 0; }
 function MAX_HAND(): number { return 0; }
 function MAX_MAXW_LG(): number { return 0; }
 function MAX_EMOJI_PROP(): number { return 0; }
+// Adventure look, W0-a (31 Dec 2026): 312 ink outlines and 12 of 13 arbitrary shadows moved
+// to token roles. INK_OUTLINE 0 outside the Living Maths boards (19 there, by rule).
+// ARBITRARY_SHADOW 1: the running test's current-question ring
+// (0 0 0 3px card, 0 0 0 5px line-strong), which already reads tokens.
+function MAX_INK_OUTLINE(): number { return 0; }
+function MAX_ARBITRARY_SHADOW(): number { return 1; }
 
 describe('design ratchet: Notebook look', () => {
   for (const rule of NOTEBOOK_RULES) {
