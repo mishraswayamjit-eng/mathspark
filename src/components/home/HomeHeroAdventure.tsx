@@ -6,7 +6,7 @@ import TopicSticker from '@/components/ui/TopicSticker';
 import { buttonClass } from '@/components/ui/Button';
 import { topicFamily, topicFamilyClasses } from '@/data/topicColors';
 import type { HeroView } from '@/components/home/heroView';
-import { heroScene } from '@/components/home/HomeHeroScene';
+import { HERO_SPOTS, heroScene } from '@/components/home/HomeHeroScene';
 
 // Home's hero in the Adventure look (design/looks/world/home.html `.hero`): the
 // next topic shown inside its place, gold Sparky standing in it, a gold "you are
@@ -15,7 +15,7 @@ import { heroScene } from '@/components/home/HomeHeroScene';
 // differs. Picked by HomeHero, never by a screen.
 //
 //   phone   the scene on top (170px), the card overlapping its foot, a small
-//           Sparky at the right edge beside the landmark
+//           Sparky where the place has room (HERO_SPOTS in HomeHeroScene)
 //   tab     the same, a taller scene (190px)
 //   lap     the scene fills the hero; the card sits in the left half
 //
@@ -63,9 +63,9 @@ export default function HomeHeroAdventure({ view, scene, onClick }: HomeHeroAdve
           </span>
           {/* Below lap the whole scene is squeezed into a narrow box and its foot is under
               the card, so a big Sparky would hide the place's landmark (every scene keeps
-              it right of centre, about x 534-674 of 800). There he is smaller and stands at
-              the right edge, beside the landmark, just above the card. */}
-          <span className="absolute right-0.5 bottom-[22px] lap:hidden">
+              it right of centre, about x 534-674 of 800). There he is smaller and stands
+              just above the card where that place has room (HERO_SPOTS). */}
+          <span className={`absolute ${HERO_SPOTS[family].sparky} lap:hidden`}>
             <Sparky mood="happy" size={60} idle />
           </span>
           <span className="absolute hidden lap:block lap:right-10 lap:bottom-3.5">
