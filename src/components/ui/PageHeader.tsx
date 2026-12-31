@@ -7,7 +7,10 @@ import AvatarLink from '@/components/shell/AvatarLink';
 // Responsive by CSS alone; the props are the same at every size:
 //
 //   Phone (under `tab`, 700px): the ink bar, sticky, 64px tall, title in the
-//     display face, white back arrow. Because it is sticky, a link to a place on
+//     display face, white back arrow. Its dress is the look's (.shell-header and
+//     .shell-back in src/app/globals.css): Notebook a square ink bar; Adventure a
+//     night-blue bar with rounded bottom corners, a few faint stars and a round
+//     back arrow. Because it is sticky, a link to a place on
 //     the page (`#pick-a-chapter`) and keyboard focus stop below it, not under it:
 //     `data-page-header` turns on the page's scroll padding (src/app/globals.css).
 //   Tablet and laptop (from `tab`): a title block on the paper, no ink bar (the
@@ -48,9 +51,11 @@ export interface PageHeaderProps {
   column?: string;
 }
 
+// On the phone bar: .shell-back (fill and corners from the look). From `tab`: a card
+// button with the surface outline (2px in Notebook, none in Adventure) and its shadow.
 const BACK_CLASS =
-  'shrink-0 -ml-1 w-12 h-12 rounded-tile flex items-center justify-center text-white active:scale-95 transition-transform ' +
-  'tab:ml-0 tab:rounded-control tab:bg-card tab:text-ink tab:border-2 tab:border-line-strong tab:shadow-hard-sm';
+  'shell-back shrink-0 -ml-1 w-12 h-12 flex items-center justify-center text-white active:scale-95 transition-transform ' +
+  'tab:ml-0 tab:rounded-control tab:bg-card tab:text-ink tab:border-outline tab:border-line-strong tab:shadow-hard-sm';
 
 function BackArrow() {
   return (
@@ -76,7 +81,7 @@ export default function PageHeader({
   return (
     <header
       data-page-header=""
-      className={`sticky top-0 z-40 bg-night [--focus-ring:var(--color-focus-ring-dark)] tab:[--focus-ring:var(--color-action)] px-4 min-h-[64px] py-2 flex items-center tab:min-h-0 ${
+      className={`shell-header sticky top-0 z-40 bg-night [--focus-ring:var(--color-focus-ring-dark)] [--sparky-line:white] tab:[--focus-ring:var(--color-action)] tab:[--sparky-line:initial] px-4 min-h-[64px] py-2 flex items-center tab:min-h-0 ${
         column ? 'tab:px-8 lap:px-12' : ''
       } ${
         pinned
@@ -105,7 +110,7 @@ export default function PageHeader({
         ) : null}
       </div>
       {pinned ? (
-        <div className="shrink-0 flex items-center tab:bg-night tab:[--focus-ring:var(--color-focus-ring-dark)] tab:rounded-control tab:min-h-[48px] tab:px-3 tab:py-1.5">
+        <div className="shrink-0 flex items-center tab:bg-night tab:[--focus-ring:var(--color-focus-ring-dark)] tab:[--sparky-line:white] tab:rounded-control tab:min-h-[48px] tab:px-3 tab:py-1.5">
           {right}
         </div>
       ) : null}
