@@ -424,15 +424,16 @@ function TreeBoard({ scene, cursor, cursorKey, animate, reducedMotion, miss, siz
   const vennOn = state.circles;
   const sideOf = (s: Side) => (s === 0 ? left : right);
   const labelFor = (l: number) => scene.lines[l];
-  const heightClass = size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]';
+  // At phone size the board takes the box's height (--board-h), so a taller box shows more.
+  const phoneH = `var(--board-h, ${size === 'compact' ? '14rem' : '20rem'})`;
   /** On the stage: the row being written, marked with the mint highlighter. */
   const writing = (l: number) => stage && l === state.current && (state.visible.get(l)?.size ?? 0) > 0;
 
   return (
     <div
       ref={stageRef}
-      className={stage ? `relative overflow-hidden bg-paper ${COMPARING.scope}` : `relative overflow-hidden ${heightClass}`}
-      style={stage ? { width: '100%', height: 'var(--board-h)' } : undefined}
+      className={stage ? `relative overflow-hidden bg-paper ${COMPARING.scope}` : 'relative overflow-hidden'}
+      style={stage ? { width: '100%', height: 'var(--board-h)' } : { height: phoneH }}
       data-board-fit={stage ? 'stage' : undefined}
       data-layout={stage ? 'stage' : undefined}
       role="img"
