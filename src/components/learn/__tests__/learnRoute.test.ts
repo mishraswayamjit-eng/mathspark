@@ -26,7 +26,7 @@ Object.assign(globalThis, { React });
 
 /** Draws `el` in a look, without the provider's (empty) screen-reader status line. */
 function inLook(look: Look, el: ReactElement): string {
-  return renderToStaticMarkup(createElement(LookProvider, { initialLook: look, chooserOn: true }, el)).replace(
+  return renderToStaticMarkup(createElement(LookProvider, { initialLook: look, chooserOn: true, children: el })).replace(
     /<div role="status" aria-live="polite" class="sr-only"><\/div>$/,
     '',
   );
