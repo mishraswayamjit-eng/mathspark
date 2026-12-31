@@ -6,6 +6,7 @@ import { checkRateLimit } from '@/lib/rateLimit';
 import { logError } from '@/lib/logger';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { parseExamGoal } from '@/lib/parentLink/examGoal';
+import { requireParentUnlock } from '@/lib/parent/unlock';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,12 +16,15 @@ function validChildId(childId: unknown): childId is string {
 
 // GET /api/parent/children/[childId]/goal
 // → { examDate: "YYYY-MM-DD" | null, targetScore: number | null }
-// Only for the parent the child is linked to.
+// Only for the parent the child is linked to, with the parent lock open (it sits
+// on the report, which is the grown-up area: src/lib/parent/unlock.ts).
 export async function GET(_req: Request, { params }: { params: { childId: string } }) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  const locked = await requireParentUnlock(session.user.id);
+  if (locked) return locked;
   if (!validChildId(params.childId)) {
     return NextResponse.json({ error: 'Invalid child ID' }, { status: 400 });
   }
@@ -44,12 +48,14 @@ export async function GET(_req: Request, { params }: { params: { childId: string
 // body: { examDate?: "YYYY-MM-DD" | "" , targetScore?: number | null }
 // The owning parent sets (or clears) the child's exam date and target score.
 // Both are existing columns on Student that the child can also set in their profile.
-// → { ok: true, examDate, targetScore }
+// → { ok: true, examDate, targetScore }   403 { code: 'parent_locked' } while locked
 export async function POST(req: Request, { params }: { params: { childId: string } }) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  const locked = await requireParentUnlock(session.user.id);
+  if (locked) return locked;
   if (!checkRateLimit(`set-child-goal:${session.user.id}`, 30, 3_600_000)) {
     return NextResponse.json({ error: 'Too many requests.' }, { status: 429 });
   }

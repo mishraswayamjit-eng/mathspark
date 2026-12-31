@@ -9,6 +9,7 @@ import { isEmailConfigured } from '@/lib/mailer';
 import {
   ADD_CHILD_FIRST_LINE, SECOND_EMAIL_SAVES_PER_HOUR, parseSecondEmail, secondEmailsOf, type SignInEmails,
 } from '@/lib/parent/signInEmails';
+import { requireParentUnlock } from '@/lib/parent/unlock';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,6 +27,9 @@ const NO_STORE = { 'Cache-Control': 'private, no-store' };
 //   → { ok: true, secondEmail: string | null }
 //   400 a bad address or the parent's own; 409 no children yet; 429 over
 //   SECOND_EMAIL_SAVES_PER_HOUR an hour.
+//
+// Both are the grown-up area: 403 { code: 'parent_locked' } until the parent
+// password has been typed again (src/lib/parent/unlock.ts).
 
 async function liveParent(id: string) {
   const parent = await prisma.parent.findUnique({
@@ -44,6 +48,8 @@ export async function GET() {
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  const locked = await requireParentUnlock(session.user.id);
+  if (locked) return locked;
   try {
     const parent = await liveParent(session.user.id);
     if (!parent) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -66,6 +72,8 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   const parentId = session.user.id;
+  const locked = await requireParentUnlock(parentId);
+  if (locked) return locked;
   if (!checkRateLimit(`parent-second-email:${parentId}`, SECOND_EMAIL_SAVES_PER_HOUR, 60 * 60_000)) {
     return NextResponse.json({ error: 'Too many requests.' }, { status: 429 });
   }

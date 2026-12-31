@@ -17,6 +17,11 @@ const db = vi.hoisted(() => ({
 vi.mock('@/lib/db', () => ({ prisma: db }));
 vi.mock('@/lib/logger', () => ({ logError: vi.fn() }));
 vi.mock('@/lib/auth', () => ({ authOptions: {} }));
+// The parent lock is open in these tests; parentUnlock.test.ts covers the lock itself.
+vi.mock('@/lib/parent/unlock', () => ({
+  requireParentUnlock: vi.fn().mockResolvedValue(null),
+  isParentUnlocked: vi.fn().mockResolvedValue(true),
+}));
 const session = vi.fn();
 vi.mock('next-auth', () => ({ getServerSession: () => session() }));
 const allow = vi.fn();
