@@ -7,6 +7,7 @@ import { buttonClass } from '@/components/ui/Button';
 import { topicFamily, topicFamilyClasses } from '@/data/topicColors';
 import type { HeroView } from '@/components/home/heroView';
 import { HERO_SPOTS, heroScene } from '@/components/home/HomeHeroScene';
+import { PlaceSign } from '@/components/places/PlaceScene';
 
 // Home's hero in the Adventure look (design/looks/world/home.html `.hero`): the
 // next topic shown inside its place, gold Sparky standing in it, a gold "you are
@@ -58,6 +59,10 @@ export default function HomeHeroAdventure({ view, scene, onClick }: HomeHeroAdve
         {/* The place, the pin and Sparky: pictures only. */}
         <div aria-hidden="true" className="relative h-[170px] tab:h-[190px] lap:absolute lap:inset-0 lap:h-auto">
           {scene ?? heroScene(family)}
+          {/* The place's name on a signpost at readable size (the mock-up's `.sign`):
+              top left on a phone and tab, clear of Sparky's spots below it; top right
+              on a laptop, clear of the card on the left. */}
+          <PlaceSign family={family} className="absolute left-4 top-4 lap:left-auto lap:right-6 lap:top-5" />
           <span className="absolute left-[58%] top-[30px] grid place-items-center w-[30px] h-[30px] rounded-full bg-star text-ink ring-4 ring-card shadow-card tab:left-[48%] lap:left-auto lap:right-[300px] lap:top-[70px]">
             <Icon name="star" size={18} tone="none" />
           </span>

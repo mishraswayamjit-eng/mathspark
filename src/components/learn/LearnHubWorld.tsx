@@ -28,7 +28,8 @@ import { withCommas } from '@/lib/livingHub';
 //
 // The map: each island's label is a link to its family's band further down the page
 // (never to a topic page, so the only links to topics are the rows); its tap area
-// reaches up over the island, so tapping the island works too. The island of the family
+// reaches up over the whole island (art and label are one link, at least 48 by 48px
+// at every width: SeaMap sets how far, `--map-reach-up` and `--map-reach-w`). The island of the family
 // that holds the topic to do next has the gold "you are here" ring and pin, and its link
 // is described by a hidden "Your next topic is here". Labels are the family titles, the
 // same words Notebook shows above each family; place names appear only inside the
@@ -52,8 +53,10 @@ export function usesSeaMap(map: LearnMap): boolean {
 }
 
 /**
- * An island's link. The pill is small (it sits between islands); the 48px-plus tap
- * area is an invisible box reaching up over the island above it.
+ * An island's link. The pill is small (it sits between islands); the tap area is an
+ * invisible box reaching up over the island above it and as wide as the island
+ * (SeaMap's `--map-reach-*`; 48px up and the pill's width plus 24px where those are
+ * not set, as in OwnIslands).
  */
 function IslandLink({ family, here, reach }: { family: TopicFamily; here: boolean; reach: 'island' | 'none' }) {
   return (
@@ -62,7 +65,7 @@ function IslandLink({ family, here, reach }: { family: TopicFamily; here: boolea
       aria-describedby={here ? HERE_NOTE_ID : undefined}
       className={`relative inline-block rounded-full px-2.5 py-0.5 text-caption leading-tight tab:text-label tab:leading-tight font-extrabold shadow-card ${
         reach === 'island'
-          ? "before:content-[''] before:absolute before:-inset-x-3 before:-top-12 before:-bottom-2 before:rounded-control"
+          ? "before:content-[''] before:absolute before:left-1/2 before:-translate-x-1/2 before:w-[max(calc(100%_+_24px),var(--map-reach-w,0px))] before:top-[calc(-1*var(--map-reach-up,48px))] before:-bottom-2 before:rounded-control"
           : ''
       } ${here ? 'bg-sparky text-ink' : 'bg-card text-[color:var(--t-deep)]'} ${topicFamilyClasses(family).scope}`}
     >
@@ -163,7 +166,7 @@ function LivingMathsCard({ served }: { served: number }) {
   );
 }
 
-export default function LearnHubWorld({ grade, progress, livingServed }: LearnHubProps) {
+export default function LearnHubWorld({ grade, progress, progressStatus, livingServed }: LearnHubProps) {
   return (
     <WidePage className="relative max-w-[1240px] min-h-screen pb-24 tab:pb-12">
       <PageHeader title="Learn" subtitle="Pick a topic and see how far you are" avatar />
@@ -184,6 +187,7 @@ export default function LearnHubWorld({ grade, progress, livingServed }: LearnHu
                   grade={grade}
                   from="learn"
                   progress={progress}
+                  progressStatus={progressStatus}
                   familyHeading={(family) => <FamilyBand family={family} />}
                 />
               ) : (

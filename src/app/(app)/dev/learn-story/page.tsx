@@ -26,6 +26,8 @@ import LivingHome from '../../learn/living/LivingHome';
  *   /dev/learn-story                         Learn hub, Grade 5, sample progress
  *   /dev/learn-story?view=learn&grade=4      another grade (no bands: sample is Grade 5)
  *   /dev/learn-story?view=loading            the Learn placeholder
+ *   /dev/learn-story?progress=loading        the rows while progress is on its way
+ *   /dev/learn-story?progress=unavailable    the rows when it could not be loaded
  *   /dev/learn-story?view=topic&node=gr5_fractions&a=12&m=0.6
  *                                            a topic page; a = answers, m = mastery 0 to 1,
  *                                            wait=1 for the placeholder
@@ -204,13 +206,22 @@ export default function LearnStoryPage({ searchParams }: StoryProps) {
   }
 
   const grade = Number(param(searchParams, 'grade') || '5');
+  // `?progress=loading` or `?progress=unavailable`: the rows while the child's progress
+  // is on its way, or when it could not be loaded.
+  const rowsParam = param(searchParams, 'progress');
+  const rowsStatus = rowsParam === 'loading' || rowsParam === 'unavailable' ? rowsParam : undefined;
   return (
     <>
       <StoryNav />
       {view === 'loading' ? (
         <LearnHubView grade={null} progress={null} />
       ) : (
-        <LearnHubView grade={grade} progress={grade === 5 ? SAMPLE : null} livingServed={map ? map.served : null} />
+        <LearnHubView
+          grade={grade}
+          progress={grade === 5 && !rowsStatus ? SAMPLE : null}
+          progressStatus={rowsStatus}
+          livingServed={map ? map.served : null}
+        />
       )}
     </>
   );

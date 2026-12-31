@@ -45,6 +45,12 @@ export interface PlaceProps {
   align?: 'start' | 'center' | 'end';
   /** Emblem size in px (default 48). The other variants fill their box: size the box. */
   size?: number;
+  /**
+   * `hero` only: draw the signpost with the place's name (default true). Home's hero
+   * passes false and stands a PlaceSign in its corner instead, because the drawn
+   * board's words shrink to about 7px on a phone and sit behind the card on a laptop.
+   */
+  sign?: boolean;
   className?: string;
 }
 
@@ -58,7 +64,7 @@ function a11y(label?: string) {
 }
 
 /** Draws one place in one variant. Each place file wraps this. */
-export function PlaceFrame({ art, variant = 'card', label, idle = false, align, size = 48, className = '' }: PlaceProps & { art: PlaceArt }) {
+export function PlaceFrame({ art, variant = 'card', label, idle = false, align, size = 48, sign = true, className = '' }: PlaceProps & { art: PlaceArt }) {
   const idleCls = idle ? s.idle : '';
   const clipId = useId().replace(/:/g, '');
   const style = placeVars(art.key);
@@ -93,7 +99,7 @@ export function PlaceFrame({ art, variant = 'card', label, idle = false, align, 
   const al = align ?? (variant === 'hero' ? 'end' : 'center');
   return (
     <svg viewBox={box.join(' ')} preserveAspectRatio={`${ALIGN[al]}YMid slice`} {...common} className={`${s.svg} ${idleCls} ${className}`.trim()}>
-      <art.Scene detail={detail} sign={variant === 'hero'} />
+      <art.Scene detail={detail} sign={variant === 'hero' && sign} />
     </svg>
   );
 }

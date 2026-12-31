@@ -32,7 +32,7 @@ export default function LearnIndex({ livingServed }: { livingServed: number | nu
   // fallback for the moment after sign-in, before the shell has caught up.
   const { student } = useStudent();
   const [storedGrade, setStoredGrade] = useState<number | null>(null);
-  const { progress } = useTopicProgress();
+  const { progress, settled, unavailable } = useTopicProgress();
 
   useEffect(() => {
     let cancelled = false;
@@ -51,5 +51,9 @@ export default function LearnIndex({ livingServed }: { livingServed: number | nu
 
   const grade = validGrade(student ? student.grade : null) || storedGrade;
 
-  return <LearnHubView grade={grade} progress={progress} livingServed={livingServed} />;
+  // While the progress is on its way the rows pulse; if it could not be loaded even
+  // after the retries they show the topics without numbers (never empty bars).
+  const progressStatus = progress ? undefined : !settled ? 'loading' : unavailable ? 'unavailable' : undefined;
+
+  return <LearnHubView grade={grade} progress={progress} progressStatus={progressStatus} livingServed={livingServed} />;
 }

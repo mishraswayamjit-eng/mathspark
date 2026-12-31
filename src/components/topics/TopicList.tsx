@@ -51,6 +51,15 @@ export function topicPageHref(nodeId: string, from: TopicListOrigin, sample?: bo
   return `/topic/${encodeURIComponent(nodeId)}${qp.length > 0 ? `?${qp.join('&')}` : ''}`;
 }
 
+/**
+ * Why `progress` is null, when the page knows: `loading` while it is on its way (the
+ * rows show the loading pulse in place of their dots and bar, never an empty bar that
+ * reads as "nothing done"); `unavailable` when it could not be loaded even after the
+ * retries (one quiet line above the list, rows without numbers or bars). Absent: the
+ * rows show no band (progress for another grade, or a page that does not say).
+ */
+export type TopicProgressStatus = 'loading' | 'unavailable';
+
 interface TopicListProps {
   grade: number;
   from: TopicListOrigin;
@@ -59,6 +68,8 @@ interface TopicListProps {
    * yet or belongs to another grade: the rows then show no band.
    */
   progress?: TopicProgressData | null;
+  /** Only read while `progress` is null: see TopicProgressStatus. */
+  progressStatus?: TopicProgressStatus;
   /** Carry "sample" access through to the topic page's practice link. */
   sample?: boolean;
   /**
@@ -97,14 +108,28 @@ function TopicRow({
   node,
   href,
   progress,
+  status,
   next,
 }: {
   node: TopicNode;
   href: string;
   progress: TopicProgressData | null;
+  status?: TopicProgressStatus;
   next: 'going' | 'start' | null;
 }) {
   const standing = standingFor(node, progress);
+
+  if (!standing && status) {
+    // Loading: the pulse where the dots and the bar will be. Unavailable: just the
+    // topic, no numbers and no bar (the list says why, once, above the rows).
+    const sub = status === 'loading' ? (
+      <span className="block" aria-hidden="true">
+        <span className="block mt-1 h-[26px] w-32 max-w-full rounded-full bg-line motion-safe:animate-pulse" />
+        <span className="block mt-1.5 h-3 rounded-full bg-line motion-safe:animate-pulse" />
+      </span>
+    ) : undefined;
+    return <ListRow href={href} topic={node.id} title={node.name} sub={sub} pop={next !== null} />;
+  }
 
   // The band sits in the help line, not at the end of the row: beside a long
   // topic name on a phone it would squeeze the name onto three lines.
@@ -139,12 +164,14 @@ function Rows({
   from,
   sample,
   progress,
+  status,
   next,
 }: {
   nodes: TopicNode[];
   from: TopicListOrigin;
   sample?: boolean;
   progress: TopicProgressData | null;
+  status?: TopicProgressStatus;
   next: { node: TopicNode; kind: 'going' | 'start' } | null;
 }) {
   return (
@@ -155,6 +182,7 @@ function Rows({
             node={node}
             href={topicPageHref(node.id, from, sample)}
             progress={progress}
+            status={status}
             next={next && next.node.id === node.id ? next.kind : null}
           />
         </li>
@@ -163,8 +191,9 @@ function Rows({
   );
 }
 
-export default function TopicList({ grade, from, progress, sample, familyHeading }: TopicListProps) {
+export default function TopicList({ grade, from, progress, progressStatus, sample, familyHeading }: TopicListProps) {
   const known = progress || null;
+  const status = known ? undefined : progressStatus;
   const nodes = getListedTopics(grade);
   const exam: TopicNode[] = [];
   const extra: TopicNode[] = [];
@@ -186,7 +215,12 @@ export default function TopicList({ grade, from, progress, sample, familyHeading
   const next = pickNextTopic(exam, known);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8" aria-busy={status === 'loading' ? true : undefined}>
+      {status === 'unavailable' ? (
+        <p className="text-label text-ink-muted" role="status" data-testid="topics-progress-later">
+          Your progress will show here again soon. Every topic is ready for you.
+        </p>
+      ) : null}
       {exam.length > 0 ? (
         <section aria-labelledby="topics-exam">
           <div id="topics-exam"><SectionTitle>Exam topics</SectionTitle></div>
@@ -201,7 +235,7 @@ export default function TopicList({ grade, from, progress, sample, familyHeading
                     {FAMILY_TITLE[group.family]}
                   </h3>
                 )}
-                <Rows nodes={group.nodes} from={from} sample={sample} progress={known} next={next} />
+                <Rows nodes={group.nodes} from={from} sample={sample} progress={known} status={status} next={next} />
               </div>
             ))}
           </div>
@@ -210,7 +244,7 @@ export default function TopicList({ grade, from, progress, sample, familyHeading
       {extra.length > 0 ? (
         <section aria-labelledby="topics-extra">
           <div id="topics-extra"><SectionTitle>Extra practice</SectionTitle></div>
-          <Rows nodes={extra} from={from} sample={sample} progress={known} next={next} />
+          <Rows nodes={extra} from={from} sample={sample} progress={known} status={status} next={next} />
         </section>
       ) : null}
     </div>

@@ -24,7 +24,7 @@ import { PEAKS } from './ShapePeaks';
 // cropped to fit, never stretched), except the emblem, which takes `size`.
 // Decorative by default (aria-hidden); pass `label` only when nothing beside
 // the picture says what it is. Place names appear only on the signpost inside
-// the hero picture, never as text in a screen.
+// the hero picture (drawn in the scene, or Home's PlaceSign), never as text in a screen.
 
 /** The five places, by topic family. */
 export const PLACES: Readonly<Record<TopicFamily, PlaceArt>> = {
@@ -43,6 +43,28 @@ export const PLACE_NAMES: Readonly<Record<TopicFamily, string>> = {
   comparing: MARKET.name,
   shape: PEAKS.name,
 };
+
+/**
+ * A place's signpost at page size, for Home's hero. There the scene is squeezed into
+ * a short box (the drawn board's words came out about 7px on a phone) and on a laptop
+ * the drawn post stands behind the card, so the hero draws its scene with
+ * `sign={false}` and stands this sign in a corner of the picture instead. It is still
+ * part of the picture: put it inside the hero's aria-hidden art. White board pointing
+ * right, the place's name in its deep colour, a wooden post (as the mock-up's `.sign`).
+ */
+export function PlaceSign({ family, className = '' }: { family: TopicFamily; className?: string }) {
+  return (
+    <span className={`flex flex-col items-start ${className}`.trim()} style={placeVars(family)} data-place-sign={family}>
+      <span className="relative flex items-center min-h-[32px] pl-3 pr-1 rounded-l-note bg-card font-display text-label font-bold leading-none whitespace-nowrap text-[color:var(--p-deep)]">
+        {PLACE_NAMES[family]}
+        <svg viewBox="0 0 13 32" preserveAspectRatio="none" className="absolute left-full top-0 h-full w-[13px]" aria-hidden="true" focusable="false">
+          <path d="M0 0 H1 L13 16 L1 32 H0 Z" style={paint('pl-white')} />
+        </svg>
+      </span>
+      <span className="ml-4 w-[5px] h-6 rounded-b-full bg-[color:var(--pl-wood)]" />
+    </span>
+  );
+}
 
 function isFamily(v: string): v is TopicFamily {
   return Object.prototype.hasOwnProperty.call(PLACES, v);
