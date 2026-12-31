@@ -168,6 +168,7 @@ export const LIVING_GROUPS: LivingGroup[] = [
       { questionId: 'VAR_G5_vary_perimeter_area_V301', node: 'gr5_area', title: 'Area of a triangle', label: 'Base 7 cm, height 12 cm' },
       { questionId: 'VAR_G5_vary_angles_V03', node: 'gr5_angles', title: 'Angles on a straight line', label: 'The partner of 156°' },
       { questionId: 'PH3_EXT_G5_WS_B6_022_02', node: 'gr5_angles', title: 'The angles of a triangle', label: '41° and 71°: find the third' },
+      { questionId: 'G5A_TRIANGLES_008', node: 'gr5_triangles', title: 'Two sides the same', label: 'Sides of 4 cm and 9 cm' },
     ],
   },
   {

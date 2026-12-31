@@ -13,6 +13,10 @@ import { toProgressData, type TopicProgressData } from '@/components/topics/topi
 import { buildTopicGroups, practiceSummary } from '../../topic/[nodeId]/topicContent';
 import { chapterCounts, type ChapterQuestion } from '@/lib/chapters';
 import { chapterChoicesFrom, type ChapterChoice } from '@/lib/chapters/offer';
+import EmptyState from '@/components/ui/EmptyState';
+import { livingAvailability, livingForTopic } from '@/lib/livingAvailability';
+import { livingHubData } from '@/lib/livingHub';
+import LivingHome from '../../learn/living/LivingHome';
 
 /**
  * Story page for the Learn hub, the topic page and the topic list, with fixed
@@ -26,6 +30,11 @@ import { chapterChoicesFrom, type ChapterChoice } from '@/lib/chapters/offer';
  *                                            a topic page; a = answers, m = mastery 0 to 1,
  *                                            wait=1 for the placeholder
  *   /dev/learn-story?view=chapters           the topic list as Practise → By topic shows it
+ *   /dev/learn-story?view=living             the Living Maths home (/learn/living)
+ *   off=1 (any view)                         as if Living Maths were switched off (LIVING_MATHS=off)
+ *
+ * Living Maths counts (the Learn card, the topic page's line and chapter markers, the
+ * home) come from src/lib/livingAvailability.ts, as on the real pages: no database.
  *
  * A topic page shows "Pick a chapter" with counts from the bank JSON (data/bank, read
  * here on the server; the real page counts the database). Try gr5_fractions (5
@@ -89,6 +98,9 @@ function StoryNav() {
     ['/dev/learn-story?view=topic&node=gr5_divisibility&a=9&m=0.35', 'Topic: 2 chapters'],
     ['/dev/learn-story?view=topic&node=gr5_triangles&a=0&m=0', 'Topic: 1 chapter'],
     ['/dev/learn-story?view=chapters', 'Chapters list'],
+    ['/dev/learn-story?view=living', 'Living Maths home'],
+    ['/dev/learn-story?view=living&off=1', 'Living Maths off'],
+    ['/dev/learn-story?view=topic&node=gr5_fractions&a=12&m=0.6&off=1', 'Topic: Living Maths off'],
   ];
   return (
     <nav aria-label="Stories" className="px-4 pt-3 flex flex-wrap gap-2">
@@ -103,6 +115,31 @@ function StoryNav() {
 
 export default function LearnStoryPage({ searchParams }: StoryProps) {
   const view = param(searchParams, 'view') || 'learn';
+  const off = param(searchParams, 'off') === '1';
+  const map = off ? null : livingAvailability();
+
+  if (view === 'living') {
+    const data = livingHubData(map);
+    return (
+      <>
+        <StoryNav />
+        <WidePage className="max-w-[1240px] pb-24 tab:pb-12">
+          <PageHeader title="Living Maths" subtitle="Watch the maths move" backHref="/dev/learn-story" backLabel="Back to Learn" />
+          <div className="px-4 pt-5 tab:px-0 tab:pt-2">
+            {data ? (
+              <LivingHome data={data} />
+            ) : (
+              <EmptyState
+                title="Living Maths is having a rest"
+                line="It will be back soon. Your topics are ready for you!"
+                action={{ label: 'Go to my topics', href: '/dev/learn-story' }}
+              />
+            )}
+          </div>
+        </WidePage>
+      </>
+    );
+  }
 
   if (view === 'topic') {
     const id = param(searchParams, 'node') || 'gr5_fractions';
@@ -118,6 +155,7 @@ export default function LearnStoryPage({ searchParams }: StoryProps) {
             topics: [{ id: node.dbTopicId, mastery: '', attempted, correct: Math.round(attempted * mastery) }],
           });
     const groups = buildTopicGroups(node);
+    const living = off ? null : livingForTopic(node.id);
     return (
       <>
         <StoryNav />
@@ -136,6 +174,7 @@ export default function LearnStoryPage({ searchParams }: StoryProps) {
               settled={!waiting}
               topicName={node.name}
               chapters={storyChapters(node.id, node.grade)}
+              living={living ? { served: living.served, chapters: living.chapters } : null}
             />
           </div>
         </WidePage>
@@ -165,7 +204,7 @@ export default function LearnStoryPage({ searchParams }: StoryProps) {
       {view === 'loading' ? (
         <LearnHub grade={null} progress={null} />
       ) : (
-        <LearnHub grade={grade} progress={grade === 5 ? SAMPLE : null} />
+        <LearnHub grade={grade} progress={grade === 5 ? SAMPLE : null} livingServed={map ? map.served : null} />
       )}
     </>
   );

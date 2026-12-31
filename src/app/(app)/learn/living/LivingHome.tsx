@@ -7,18 +7,24 @@ import SectionTitle from '@/components/ui/SectionTitle';
 import EmptyState from '@/components/ui/EmptyState';
 import Note from '@/components/ui/Note';
 import Icon from '@/components/ui/Icon';
-import Panes from '@/components/ui/Panes';
 import { useStudent } from '@/components/shell/StudentProvider';
-import { LIVING_GROUPS, labelAsLatex, livingLessonHref, type LivingGroup, type LivingLessonCard } from '@/lib/living/showcase';
+import { topicFamilyClasses } from '@/data/topicColors';
+import { labelAsLatex, livingLessonHref } from '@/lib/living/showcase';
+import { animatedLine, withCommas, type LivingHubData, type LivingHubTopic } from '@/lib/livingHub';
 import { readWatched } from './watched';
 
 /**
- * The Living Maths home: every board, grouped by kind of maths, a few lessons
- * each. A lesson opens on its own page (/learn/living/<question id>). The ticks
- * ("Watched") are kept on this device only. Nothing here is scored or saved.
+ * The Living Maths home: what it is in one line, then every Grade 5 topic that has
+ * animated explanations, grouped by topic family (the Learn tab's order). Each topic
+ * row says how many of its questions have one and opens a real lesson for it ("Watch
+ * one": the first lesson not yet watched on this device). The ticks are kept on this
+ * device only. Nothing here is scored or saved.
  *
- * Phone: Sparky's note, then the groups in one column. From `tab`: the groups in
- * two columns (Panes), in the same reading order (the first half on the left).
+ * Phone: the note, then the families in one column. From `tab`: the topics two to a
+ * row under each family heading.
+ *
+ * The data comes from the server (src/lib/livingHub.ts over the availability map), so
+ * this screen only knows the child's grade and the device's ticks.
  */
 
 /** A row's maths, drawn the way the rest of the app draws maths (KaTeX). */
@@ -31,23 +37,34 @@ export function MathsLabel({ label }: { label: string }) {
   );
 }
 
-function lessonSub(lesson: LivingLessonCard): string {
-  return lesson.paper ? `${lesson.title} · ${lesson.paper}` : lesson.title;
+export interface LivingHomeProps {
+  data: LivingHubData;
 }
 
-/** The groups split into two columns of about the same height, keeping their order. */
-function splitGroups(groups: LivingGroup[]): [LivingGroup[], LivingGroup[]] {
-  let total = 0;
-  for (let g = 0; g < groups.length; g++) total += 2 + groups[g].lessons.length;
-  let run = 0;
-  for (let g = 0; g < groups.length; g++) {
-    run += 2 + groups[g].lessons.length;
-    if (run * 2 >= total) return [groups.slice(0, g + 1), groups.slice(g + 1)];
-  }
-  return [groups, []];
+function TopicRow({ topic, watched }: { topic: LivingHubTopic; watched: string[] }) {
+  const unseen = topic.lessons.filter((l) => watched.indexOf(l.questionId) === -1);
+  const lesson = unseen.length > 0 ? unseen[0] : topic.lessons.length > 0 ? topic.lessons[0] : null;
+  const allSeen = topic.lessons.length > 0 && unseen.length === 0;
+  const sub = (
+    <>
+      <span className="block">{lesson ? `Watch one: ${lesson.title}` : 'Practise, then tap Explain it to me'}</span>
+      <span className="block text-caption font-bold text-ink-muted mt-0.5" data-testid="living-topic-count">
+        {animatedLine(topic.served)}
+      </span>
+    </>
+  );
+  return (
+    <ListRow
+      href={lesson ? livingLessonHref(lesson.questionId) : topic.practiceHref}
+      topic={topic.nodeId}
+      title={topic.name}
+      sub={sub}
+      status={allSeen ? { label: 'Watched', tone: 'success' } : undefined}
+    />
+  );
 }
 
-export default function LivingHome() {
+export default function LivingHome({ data }: LivingHomeProps) {
   const { student } = useStudent();
   const [watched, setWatched] = useState<string[]>([]);
   const studentId = student ? student.id : null;
@@ -69,56 +86,44 @@ export default function LivingHome() {
     );
   }
 
-  let total = 0;
-  let seen = 0;
-  for (let g = 0; g < LIVING_GROUPS.length; g++) {
-    for (let i = 0; i < LIVING_GROUPS[g].lessons.length; i++) {
-      total += 1;
-      if (watched.indexOf(LIVING_GROUPS[g].lessons[i].questionId) !== -1) seen += 1;
-    }
-  }
-
-  const group = (g: LivingGroup) => (
-    <section key={g.board} id={g.board} className="scroll-mt-20" data-testid={`living-group-${g.board}`}>
-      <SectionTitle>{g.name}</SectionTitle>
-      <p className="text-label text-ink-muted mt-1">{g.blurb}</p>
-      <ul className="space-y-3 mt-3">
-        {g.lessons.map((lesson) => (
-          <li key={lesson.questionId}>
-            <ListRow
-              href={livingLessonHref(lesson.questionId)}
-              topic={lesson.node}
-              title={lesson.maths ? <MathsLabel label={lesson.label} /> : lesson.label}
-              sub={lessonSub(lesson)}
-              status={watched.indexOf(lesson.questionId) !== -1 ? { label: 'Watched', tone: 'success' } : undefined}
-            />
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-
-  const [left, right] = splitGroups(LIVING_GROUPS);
-
   return (
-    <div className="space-y-6 tab:space-y-8">
-      <div className="space-y-3 lap:max-w-[860px]">
-        <Note sparky="hello" title="Watch the maths move">
-          <p>Pick one. Sparky solves it one step at a time, then you try one yourself.</p>
-          <p className="mt-2 flex items-start gap-2 font-semibold">
-            <Icon name="sound-on" size={22} className="shrink-0 mt-0.5" />
-            <span>Sparky talks, so turn your sound on. The speaker button in a lesson switches the voice off.</span>
-          </p>
-        </Note>
-        <p className="text-label font-bold text-ink-muted" data-testid="living-watched-count">
-          {seen === 0 ? `${total} lessons to watch` : `${seen} of ${total} watched`}
+    <div className="space-y-8">
+      <Note sparky="hello" title="Watch the maths move" className="lap:max-w-[860px]">
+        <p>Sparky works out a real question on the board, one step at a time, and you watch the numbers move. Pick a topic to watch one.</p>
+        <p className="mt-2 flex items-start gap-2 font-semibold">
+          <Icon name="sound-on" size={22} className="shrink-0 mt-0.5" />
+          <span>Turn your sound on: Sparky talks you through it.</span>
         </p>
-      </div>
+      </Note>
 
-      <Panes
-        main={<div className="space-y-8">{left.map(group)}</div>}
-        side={right.length > 0 ? <div className="space-y-8">{right.map(group)}</div> : undefined}
-      />
+      <p className="text-label font-bold text-ink-muted -mt-2" data-testid="living-total">
+        {withCommas(data.served)} Grade 5 questions have an animated explanation. When you practise, tap{' '}
+        <span className="text-ink">Explain it to me</span> to watch one.
+      </p>
+
+      {data.families.map((f) => (
+        <section
+          key={f.family}
+          aria-labelledby={`living-family-${f.family}`}
+          className={topicFamilyClasses(f.family).scope}
+          data-testid={`living-family-${f.family}`}
+        >
+          <div id={`living-family-${f.family}`}>
+            <SectionTitle
+              icon={<span className={`w-3 h-3 rounded-full border-2 border-ink ${topicFamilyClasses(f.family).bg}`} aria-hidden="true" />}
+            >
+              {f.title}
+            </SectionTitle>
+          </div>
+          <ul className="grid grid-cols-1 gap-3 mt-3 tab:grid-cols-2 tab:gap-4">
+            {f.topics.map((t) => (
+              <li key={t.nodeId} className="min-w-0 flex" data-testid="living-topic" data-node={t.nodeId}>
+                <TopicRow topic={t} watched={watched} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }
