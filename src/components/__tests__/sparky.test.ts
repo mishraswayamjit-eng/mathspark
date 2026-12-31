@@ -45,12 +45,12 @@ describe('Sparky in both dresses', () => {
           expect(out).toContain(`width="${size}"`);
           // The body is drawn: Notebook reads the sunflower token, world the gold.
           if (look === 'world') {
-            expect(out, `${mood} ${size}`).toContain('var(--sparky-gold, #ffc233)');
-            expect(out).toContain('var(--sparky-gold-edge, #d99a00)');
-            expect(out).not.toContain('--color-sparky');
+            expect(out, `${mood} ${size}`).toContain('var(--color-sparky-gold, #ffc233)');
+            expect(out).toContain('var(--color-sparky-gold-edge, #d99a00)');
+            expect(out).not.toContain('var(--color-sparky,');
           } else {
             expect(out, `${mood} ${size}`).toContain('var(--color-sparky, #ffc83d)');
-            expect(out).not.toContain('--sparky-gold');
+            expect(out).not.toContain('--color-sparky-gold');
           }
         }
       }
@@ -85,8 +85,8 @@ describe('Sparky in both dresses', () => {
   });
 
   it('draws only the forced dress when look is given', () => {
-    expect(html({ look: 'world' })).not.toContain('--color-sparky');
-    expect(html({ look: 'notebook' })).not.toContain('--sparky-gold');
+    expect(html({ look: 'world' })).not.toContain('var(--color-sparky,');
+    expect(html({ look: 'notebook' })).not.toContain('--color-sparky-gold');
     expect(html({ look: 'world' })).not.toContain('sparky-dress-');
   });
 });

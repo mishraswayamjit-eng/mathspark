@@ -12,7 +12,7 @@ import { WidePage } from '@/components/ui/PageColumn';
 export default function PracticeLoading() {
   return (
     <WidePage className="min-h-screen pb-24 tab:pb-12">
-      <div className="sticky top-0 z-40 bg-ink px-4 min-h-[64px] py-2 flex items-center tab:hidden" aria-hidden="true">
+      <div className="sticky top-0 z-40 bg-night px-4 min-h-[64px] py-2 flex items-center tab:hidden" aria-hidden="true">
         <div className="h-5 bg-card/20 rounded-note w-28 motion-safe:animate-pulse" />
       </div>
       {/* From tab the header is a title on the paper, not an ink bar. */}

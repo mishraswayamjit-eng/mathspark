@@ -60,7 +60,7 @@ export default function AuthScreen({
         </span>
       ) : icon ? (
         <span
-          className="mx-auto mb-3 w-16 h-16 rounded-full bg-soft border-2 border-ink grid place-items-center text-ink"
+          className="mx-auto mb-3 w-16 h-16 rounded-full bg-soft border-2 border-line-strong grid place-items-center text-ink"
           aria-hidden="true"
         >
           <Icon name={icon} size={34} tone={iconTone} />

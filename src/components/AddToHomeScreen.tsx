@@ -75,7 +75,7 @@ export default function AddToHomeScreen() {
     <div data-sticky-bar="" className="fixed bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_16px)] left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-50 w-[calc(100%_-_var(--shell-left,0px)_-_2rem)] max-w-[560px]">
       <Note as="aside" aria-label="Install MathSpark" className="shadow-hard-sm">
         <div className="flex items-center gap-3">
-          <span className="w-12 h-12 shrink-0 rounded-tile bg-ink border-2 border-ink grid place-items-center [--sparky-line:white]" aria-hidden="true">
+          <span className="w-12 h-12 shrink-0 rounded-tile bg-ink border-2 border-line-strong grid place-items-center [--sparky-line:white]" aria-hidden="true">
             <Sparky mood="hello" size={40} />
           </span>
           <p className="flex-1 min-w-0 text-label">

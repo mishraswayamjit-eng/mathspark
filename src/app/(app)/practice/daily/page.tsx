@@ -397,7 +397,7 @@ export default function DailyChallengePage() {
           <div className="grid gap-4">
             {/* Milestone */}
             {newMilestone && (
-              <div className="bg-star rounded-card px-5 py-3 border-2 border-ink shadow-hard-sm text-center animate-pop-in">
+              <div className="bg-star rounded-card px-5 py-3 border-2 border-[color:var(--fill-outline)] shadow-hard-sm text-center animate-pop-in">
                 <p className="text-title font-extrabold text-ink">{newMilestone}</p>
                 <p className="text-caption font-extrabold text-ink mt-0.5">New milestone unlocked!</p>
               </div>
@@ -479,9 +479,9 @@ export default function DailyChallengePage() {
                 key={i}
                 className={`block rounded-full ${
                   i < doneCount
-                    ? 'h-3 border-2 border-ink bg-action'
+                    ? 'h-3 border-2 border-[color:var(--fill-outline)] bg-action'
                     : i === currentIdx
-                      ? 'h-[18px] border-[2.5px] border-ink bg-hl'
+                      ? 'h-[18px] border-[2.5px] border-line-strong bg-hl'
                       : 'h-3 border-2 border-line bg-card'
                 }`}
               />

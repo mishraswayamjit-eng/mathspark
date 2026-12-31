@@ -326,7 +326,7 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
         <div className="min-h-[80vh] flex flex-col items-center justify-center text-center">
           <p className="font-display text-heading text-ink-muted mb-4">Get ready!</p>
           <div className="animate-combo-bounce" key={countdownNum}>
-            <span className="grid place-items-center w-40 h-40 rounded-full bg-card border-2 border-ink shadow-hard-lg font-display text-board-lg text-ink tabular-nums">
+            <span className="grid place-items-center w-40 h-40 rounded-full bg-card border-outline border-line-strong shadow-pop font-display text-board-lg text-ink tabular-nums">
               {countdownNum > 0 ? countdownNum : 'Go!'}
             </span>
           </div>

@@ -86,6 +86,11 @@ const config: Config = {
         board:      type('board'),
         'board-lg': type('board-lg'),
       },
+      // The surface outline (2px in Notebook, 0 in Adventure): `border-outline` on a
+      // hand-made card or panel, with a colour class. Controls keep border-2.
+      borderWidth: {
+        outline: 'var(--outline-width)',
+      },
       borderRadius: {
         note:    radius('note'),
         tile:    radius('tile'),
@@ -116,6 +121,12 @@ const config: Config = {
         // Every card at rest, and the one emphasised card per screen.
         card:      shadow('card'),
         pop:       shadow('pop'),
+        // Stickers and route marks (TopicSticker, StopMark), the bottom sheet.
+        sticker:         shadow('sticker'),
+        'sticker-sm':    shadow('sticker-sm'),
+        'sticker-quiet': shadow('sticker-quiet'),
+        'stop-next':     shadow('stop-next'),
+        sheet:           shadow('sheet'),
       },
       colors: {
         // ── Role tokens (use these) ────────────────────────────────────────
@@ -125,7 +136,8 @@ const config: Config = {
         soft:    color('soft'),
         // line: dividers and quiet borders. line-strong: outlines that must
         // be seen (ink in Notebook). edge: the edge under a plain button.
-        line:    { DEFAULT: color('line'), strong: color('line-strong') },
+        // line-control: a quiet control's outline at rest (icon buttons).
+        line:    { DEFAULT: color('line'), strong: color('line-strong'), control: color('line-control') },
         edge:    color('edge'),
         action:  { DEFAULT: color('action'), dark: color('action-dark'), edge: color('action-edge'), soft: accent('action-soft') },
         success: { DEFAULT: color('success'), soft: color('success-soft'), edge: color('success-edge') },
@@ -148,19 +160,20 @@ const config: Config = {
         margin:  accent('margin'),
 
         // ── Neutral ramp: Tailwind `gray` re-tinted to the ink/line family ──
-        // The four role steps follow the look; the steps between are fixed.
+        // Legacy (developer pages only). Every step follows the look: four are
+        // role tokens, the steps between are color.gray-<n> in tokens.json.
         gray: {
           50:  color('canvas'),
-          100: '#e6eef8',
+          100: color('gray-100'),
           200: color('line'),
-          300: '#b9c7de',
-          400: '#8e9bb8',
+          300: color('gray-300'),
+          400: color('gray-400'),
           500: color('ink-muted'),
-          600: '#47557a',
-          700: '#33416a',
+          600: color('gray-600'),
+          700: color('gray-700'),
           800: color('ink'),
-          900: '#141d38',
-          950: '#0c1226',
+          900: color('gray-900'),
+          950: color('gray-950'),
         },
 
         // ── Legacy aliases (older call sites only — do not use in new code) ─

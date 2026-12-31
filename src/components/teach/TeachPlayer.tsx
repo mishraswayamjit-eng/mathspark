@@ -377,9 +377,9 @@ export default function TeachPlayer({
           key={i}
           className={`h-2 flex-1 rounded-full border-2 ${
             i < view.index || done
-              ? 'bg-ink border-ink'
+              ? 'bg-ink border-line-strong'
               : i === view.index
-                ? stage ? 'h-3 bg-hl border-ink' : 'bg-action border-ink'
+                ? stage ? 'h-3 bg-hl border-line-strong' : 'bg-action border-[color:var(--fill-outline)]'
                 : 'bg-card border-line'
           }`}
         />
@@ -483,7 +483,7 @@ export default function TeachPlayer({
       <div className="shrink-0 hidden min-[1180px]:block" aria-hidden="true">
         <Sparky mood={sparkyMood} size={64} idle={!reducedMotion && view.stage === 'saying' && !view.paused} />
       </div>
-      <div className={`flex-1 min-w-0 rounded-card rounded-bl-note border-2 border-ink bg-card px-4 py-3 ${done ? '' : 'shadow-hard'}`}>
+      <div className={`flex-1 min-w-0 rounded-card rounded-bl-note border-2 border-line-strong bg-card px-4 py-3 ${done ? '' : 'shadow-hard'}`}>
         {earlier.length > 0 ? (
           <div className="hidden min-[1180px]:block mb-2 space-y-1" aria-hidden="true">
             {earlier.map((line, i) => (
@@ -515,15 +515,15 @@ export default function TeachPlayer({
                 key={s.first}
                 aria-current={isNow ? 'step' : undefined}
                 className={`flex items-start gap-3 rounded-control border-2 px-2 py-2 ${
-                  isNow ? 'bg-action-soft border-ink' : 'border-transparent'
+                  isNow ? 'bg-action-soft border-line-strong' : 'border-transparent'
                 }`}
               >
                 <span
                   className={`mt-0.5 w-8 h-8 shrink-0 rounded-full border-2 grid place-items-center text-label font-extrabold ${
                     isNow
-                      ? 'bg-action border-ink text-white'
+                      ? 'bg-action border-[color:var(--fill-outline)] text-white'
                       : isDone
-                        ? 'bg-card border-ink text-success'
+                        ? 'bg-card border-line-strong text-success'
                         : 'bg-card border-dashed border-line text-ink-muted'
                   }`}
                 >

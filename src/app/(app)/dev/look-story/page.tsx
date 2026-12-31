@@ -16,7 +16,7 @@ import { LOOKS, LOOK_NAMES, type Look } from '@/lib/look/looks';
 
 function Swatches({ label }: { label: string }) {
   return (
-    <div className="rounded-card border-2 border-ink bg-card p-4 shadow-hard-sm space-y-2">
+    <div className="rounded-card border-2 border-line-strong bg-card p-4 shadow-hard-sm space-y-2">
       <p className="font-display text-title text-ink">{label}</p>
       <div className="flex gap-2" aria-hidden="true">
         <span className="h-10 w-10 rounded-control bg-paper border border-line" />
@@ -65,7 +65,7 @@ export default function LookStoryPage() {
             data-testid={`pick-${l}`}
             aria-pressed={look === l}
             onClick={() => void choose(l)}
-            className="min-h-[48px] px-4 rounded-control border-2 border-ink bg-card text-ink font-extrabold shadow-hard-sm active:scale-[0.98] transition-transform aria-pressed:bg-action aria-pressed:text-white"
+            className="min-h-[48px] px-4 rounded-control border-2 border-[color:var(--fill-outline)] bg-card text-ink font-extrabold shadow-hard-sm active:scale-[0.98] transition-transform aria-pressed:bg-action aria-pressed:text-white"
           >
             {LOOK_NAMES[l]}
           </button>

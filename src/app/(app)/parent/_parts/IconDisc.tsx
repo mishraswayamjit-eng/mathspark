@@ -23,7 +23,7 @@ export default function IconDisc({
   const s = SIZE[size];
   return (
     <span
-      className={`${s.box} shrink-0 rounded-full bg-soft border-2 border-ink grid place-items-center text-ink ${className}`}
+      className={`${s.box} shrink-0 rounded-full bg-soft border-2 border-line-strong grid place-items-center text-ink ${className}`}
       aria-hidden="true"
     >
       <Icon name={name} size={s.icon} tone={tone} />

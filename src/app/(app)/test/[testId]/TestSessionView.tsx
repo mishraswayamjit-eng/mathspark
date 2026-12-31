@@ -85,7 +85,7 @@ const SQUARE_CLS: Record<SquareState, string> = {
 };
 
 /** A ring round the question on screen (a box shadow, so the focus outline stays free). */
-const CURRENT_RING = 'shadow-[0_0_0_3px_var(--color-card),0_0_0_5px_var(--color-ink)]';
+const CURRENT_RING = 'shadow-[0_0_0_3px_var(--color-card),0_0_0_5px_var(--color-line-strong)]';
 
 /** One numbered square per question. Tapping one goes to that question. */
 function NavigatorGrid({
@@ -171,7 +171,7 @@ function NavigatorDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="navigator-title"
-        className="w-full max-w-[560px] mx-auto bg-card rounded-t-card tab:rounded-card border-2 border-ink p-4 pb-8 tab:p-5 max-h-[70vh] overflow-y-auto grid gap-4 focus:outline-none animate-slide-up tab:animate-card-pop"
+        className="w-full max-w-[560px] mx-auto bg-card rounded-t-card tab:rounded-card border-2 border-line-strong p-4 pb-8 tab:p-5 max-h-[70vh] overflow-y-auto grid gap-4 focus:outline-none animate-slide-up tab:animate-card-pop"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3">
@@ -383,9 +383,8 @@ export default function TestSessionView(props: TestSessionViewProps) {
       `relative w-full text-left rounded-card border-2 flex items-center gap-3 ${size} ` +
       'transition-[transform,box-shadow,background-color,border-color] duration-150';
     return selected
-      ? `${base} bg-action-soft border-action text-ink shadow-[3px_3px_0_var(--color-action)]`
-      : `${base} bg-card border-ink text-ink shadow-hard-sm hover:bg-action-soft ` +
-        'active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs';
+      ? `${base} bg-action-soft border-action text-ink ui-edge [--btn-edge:var(--color-action)]`
+      : `${base} bg-card border-line-strong text-ink ui-edge ui-press hover:bg-action-soft`;
   }
 
   const stage = (
@@ -410,7 +409,7 @@ export default function TestSessionView(props: TestSessionViewProps) {
           className={`shrink-0 min-h-[48px] inline-flex items-center gap-1.5 px-4 rounded-full border-2 text-label font-extrabold transition-colors ${
             currentResponse.flagged
               ? 'bg-hint border-hint-ink text-hint-ink'
-              : 'bg-card border-line text-ink-muted hover:border-ink hover:text-ink'
+              : 'bg-card border-line text-ink-muted hover:border-line-strong hover:text-ink'
           }`}
         >
           <Icon name="flag" size={20} tone={currentResponse.flagged ? 'hint' : 'none'} />
@@ -508,7 +507,7 @@ export default function TestSessionView(props: TestSessionViewProps) {
   const side = (
     <div className="grid gap-4 content-start tab:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] tab:items-start min-[1180px]:grid-cols-1 min-[1180px]:sticky min-[1180px]:top-[104px] min-[1180px]:max-h-[calc(100vh-120px)] min-[1180px]:overflow-y-auto">
       {/* Every question at a glance: tap one to go to it */}
-      <section aria-labelledby="test-grid-title" className="bg-card border-2 border-ink rounded-card p-4 grid gap-3">
+      <section aria-labelledby="test-grid-title" className="bg-card border-2 border-line-strong rounded-card p-4 grid gap-3">
         <div className="flex items-baseline justify-between gap-3">
           <h2 id="test-grid-title" className="font-display text-title text-ink">Questions</h2>
           <p className="text-label font-extrabold text-ink tabular-nums">{answered} of {totalQ} answered</p>

@@ -129,7 +129,7 @@ function SlideModeViewer({
                   <div
                     key={i}
                     className={`h-2.5 rounded-full border-2 transition-all duration-300 ${
-                      i === lessonIndex ? 'w-7 bg-action border-ink' : i < lessonIndex ? 'w-2.5 bg-ink border-ink' : 'w-2.5 bg-card border-line'
+                      i === lessonIndex ? 'w-7 bg-action border-[color:var(--fill-outline)]' : i < lessonIndex ? 'w-2.5 bg-ink border-line-strong' : 'w-2.5 bg-card border-line'
                     }`}
                   />
                 ))}
@@ -138,7 +138,7 @@ function SlideModeViewer({
               {/* Slide progress bar */}
               <div className="w-full h-3 ui-meter" role="progressbar" aria-label="Lesson progress">
                 <div
-                  className="h-full rounded-full bg-[repeating-linear-gradient(135deg,var(--color-action)_0_3px,var(--color-action-dark)_3px_6px)] transition-[width] duration-500"
+                  className="h-full rounded-full ui-hatch [--hatch-a:var(--color-action)] [--hatch-b:var(--color-action-dark)] transition-[width] duration-500"
                   style={{
                     width: `${((completedSlides + 1) / totalSlidesAllLessons) * 100}%`,
                   }}
@@ -183,11 +183,11 @@ function SlideModeViewer({
                     <li
                       key={l.id}
                       aria-current={isNow ? 'step' : undefined}
-                      className={`flex items-start gap-3 rounded-control border-2 px-2 py-2 ${isNow ? 'bg-action-soft border-ink' : 'border-transparent'}`}
+                      className={`flex items-start gap-3 rounded-control border-2 px-2 py-2 ${isNow ? 'bg-action-soft border-line-strong' : 'border-transparent'}`}
                     >
                       <span
                         className={`mt-0.5 w-8 h-8 shrink-0 rounded-full border-2 grid place-items-center text-label font-extrabold [--icon-fill:transparent] ${
-                          isNow ? 'bg-action border-ink text-white' : isDone ? 'bg-card border-ink text-ink' : 'bg-card border-dashed border-line text-ink-muted'
+                          isNow ? 'bg-action border-[color:var(--fill-outline)] text-white' : isDone ? 'bg-card border-line-strong text-ink' : 'bg-card border-dashed border-line text-ink-muted'
                         }`}
                         aria-hidden="true"
                       >

@@ -419,15 +419,15 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
                 isMatched
                   ? 'bg-success-soft border-success scale-95'
                   : isFlipped
-                  ? 'bg-card border-ink shadow-hard-sm'
-                  : 'bg-action-soft border-ink/50 hover:border-ink active:scale-95'
+                  ? 'bg-card border-line-strong shadow-hard-sm'
+                  : 'bg-action-soft border-line-strong/50 hover:border-line-strong active:scale-95'
               }`}
             >
               {isFlipped ? (
                 <div className="animate-fade-in min-w-0">
                   {/* Type badge */}
                   <span className={`absolute top-1 right-1.5 text-caption font-extrabold rounded-full px-1.5 border ${
-                    tile.type === 'front' ? 'text-ink bg-soft border-line' : 'text-card bg-ink border-ink'
+                    tile.type === 'front' ? 'text-ink bg-soft border-line' : 'text-card bg-ink border-line-strong'
                   }`}>
                     {tile.type === 'front' ? 'Q' : 'A'}
                   </span>

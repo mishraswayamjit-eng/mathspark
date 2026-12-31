@@ -136,7 +136,7 @@ export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
             {/* Progress bar */}
             <div className="w-full h-3 ui-meter mb-5">
               <div
-                className="h-full rounded-full bg-[repeating-linear-gradient(135deg,var(--color-action)_0_3px,var(--color-action-dark)_3px_6px)] transition-[width] duration-500"
+                className="h-full rounded-full ui-hatch [--hatch-a:var(--color-action)] [--hatch-b:var(--color-action-dark)] transition-[width] duration-500"
                 style={{
                   width: `${((qIndex + 1) / questions.length) * 100}%`,
                 }}
@@ -181,7 +181,7 @@ export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
                       ? 'border-success bg-success-soft text-success'
                       : feedback === 'miss'
                       ? 'border-retry bg-retry-soft text-ink'
-                      : 'border-ink bg-card text-ink focus:border-action'
+                      : 'border-line-strong bg-card text-ink focus:border-action'
                   }`}
                 />
                 {/* How to write the answer, when it carries a unit. The numbers are left blank. */}

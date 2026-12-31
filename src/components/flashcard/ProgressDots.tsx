@@ -45,9 +45,9 @@ export default function ProgressDots({ total, current, completed }: ProgressDots
             key={i}
             className={`rounded-full border-2 transition-[background-color,transform] duration-300 ${
               isDone
-                ? 'w-3.5 h-3.5 bg-action border-ink'
+                ? 'w-3.5 h-3.5 bg-action border-[color:var(--fill-outline)]'
                 : isCurrent
-                ? 'w-4 h-4 bg-hl border-ink'
+                ? 'w-4 h-4 bg-hl border-line-strong'
                 : 'w-3.5 h-3.5 bg-card border-line'
             }`}
           />

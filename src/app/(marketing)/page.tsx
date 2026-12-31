@@ -128,7 +128,7 @@ function SectionHeading({ children, line, id }: { children: ReactNode; line?: Re
 /** A drawn icon on a small square tile, for the cards. */
 function IconTile({ name, tone = 'action' }: { name: IconName; tone?: IconTone }) {
   return (
-    <span className="w-12 h-12 shrink-0 rounded-tile bg-soft border-2 border-ink grid place-items-center text-ink" aria-hidden="true">
+    <span className="w-12 h-12 shrink-0 rounded-tile bg-soft border-2 border-line-strong grid place-items-center text-ink" aria-hidden="true">
       <Icon name={name} size={28} tone={tone} />
     </span>
   );
@@ -143,7 +143,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-paper text-ink overflow-x-clip">
       <AuthRedirect />
 
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:inline-flex focus:items-center focus:min-h-[48px] focus:px-4 focus:rounded-control focus:bg-card focus:text-ink focus:border-2 focus:border-ink focus:shadow-hard-sm focus:text-label focus:font-extrabold">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:inline-flex focus:items-center focus:min-h-[48px] focus:px-4 focus:rounded-control focus:bg-card focus:text-ink focus:border-2 focus:border-line-strong focus:shadow-hard-sm focus:text-label focus:font-extrabold">
         Skip to content
       </a>
 
@@ -235,7 +235,7 @@ export default function LandingPage() {
                 <li key={s.n}>
                   <SectionFade delay={i * 80} className="h-full">
                     <Card pad="lg" pop={i === 0} className="h-full flex gap-4 tab:block">
-                      <span className="w-12 h-12 shrink-0 tab:mb-4 rounded-full bg-hl border-2 border-ink grid place-items-center font-display text-title text-ink tabular-nums" aria-hidden="true">
+                      <span className="w-12 h-12 shrink-0 tab:mb-4 rounded-full bg-hl border-2 border-line-strong grid place-items-center font-display text-title text-ink tabular-nums" aria-hidden="true">
                         {s.n}
                       </span>
                       <div className="min-w-0">
@@ -347,7 +347,7 @@ export default function LandingPage() {
             </ul>
 
             {/* Tablet and laptop: the table */}
-            <div className="hidden tab:block rounded-card border-2 border-ink bg-card shadow-hard overflow-hidden">
+            <div className="hidden tab:block rounded-card border-2 border-line-strong bg-card shadow-hard overflow-hidden">
               <table className="w-full text-label">
                 <colgroup>
                   <col className="w-[28%]" />
@@ -355,7 +355,7 @@ export default function LandingPage() {
                   <col className="w-[42%]" />
                 </colgroup>
                 <thead>
-                  <tr className="bg-soft border-b-2 border-ink">
+                  <tr className="bg-soft border-b-2 border-line-strong">
                     <th className="text-left px-4 py-3"><span className="sr-only">Feature</span></th>
                     <th className="px-4 py-3 text-ink-muted font-bold text-center text-label">
                       Private Tutor<br /><span className="font-normal text-caption text-ink-muted">₹1,500–2,000/hr</span>
@@ -462,7 +462,7 @@ export default function LandingPage() {
                 <SectionFade key={plan.id} delay={i * 100} className="h-full">
                   <Card pad="none" pop={plan.popular} className="h-full flex flex-col overflow-hidden">
                     {plan.popular && (
-                      <div className="bg-star text-ink text-caption font-extrabold text-center py-1.5 border-b-2 border-ink">Most Popular</div>
+                      <div className="bg-star text-ink text-caption font-extrabold text-center py-1.5 border-b-2 border-[color:var(--fill-outline)]">Most Popular</div>
                     )}
                     <div className="p-6 flex flex-col flex-1">
                       <div className="flex items-center gap-2 mb-1">
@@ -517,7 +517,7 @@ export default function LandingPage() {
       </main>
 
       {/* ── FOOTER ────────────────────────────────────────────────────────────── */}
-      <footer className="bg-ink [--focus-ring:var(--color-sparky)] px-4 tab:px-8 py-10 text-center">
+      <footer className="bg-ink [--focus-ring:var(--color-focus-ring-dark)] px-4 tab:px-8 py-10 text-center">
         <div className="flex items-center justify-center gap-2 mb-3 [--sparky-line:white]">
           <span aria-hidden="true"><Sparky size={30} mood="hello" /></span>
           <span className="text-white font-display text-title">MathSpark</span>

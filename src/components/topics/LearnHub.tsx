@@ -37,11 +37,11 @@ function LivingMathsCard() {
     <Link
       href="/learn/living"
       data-testid="learn-living"
-      className={`block active:scale-[0.98] transition-transform hover:border-ink ${cardClass({})}`}
+      className={`block active:scale-[0.98] transition-transform hover:border-line-strong ${cardClass({})}`}
     >
       <span className="flex items-center gap-3 min-h-[48px]">
         <span
-          className="w-12 h-12 rounded-tile border-2 border-ink bg-action-soft grid place-items-center text-ink shrink-0 [--icon-fill:var(--color-sparky)]"
+          className="w-12 h-12 rounded-tile border-2 border-line-strong bg-action-soft grid place-items-center text-ink shrink-0 [--icon-fill:var(--color-sparky)]"
           aria-hidden="true"
         >
           <Icon name="sparkle" size={28} />

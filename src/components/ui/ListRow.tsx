@@ -108,8 +108,8 @@ export default function ListRow({
     fam ? topicFamilyClasses(fam).scope : '',
     // Disabled is flat, not faded (as Button): a soft fill and the dashed
     // "not yet" outline, with the words at full strength so they stay readable.
-    disabled ? 'bg-soft border-dashed border-line' : pop ? 'bg-card border-ink shadow-hard' : 'bg-card border-line',
-    tappable ? 'hover:border-ink transition-[border-color,transform] duration-150 active:scale-[0.98]' : '',
+    disabled ? 'bg-soft border-dashed border-line' : pop ? 'bg-card border-line-strong shadow-hard' : 'bg-card border-line',
+    tappable ? 'hover:border-line-strong transition-[border-color,transform] duration-150 active:scale-[0.98]' : '',
     className,
   ]
     .filter(Boolean)
@@ -151,7 +151,7 @@ export default function ListRow({
         {pct !== null ? (
           <span className="ui-meter block h-3 mt-1.5" role="img" aria-label={`${pct}% done`}>
             <span
-              className="block h-full bg-[repeating-linear-gradient(135deg,var(--t-deep,var(--color-action))_0_3px,var(--t,var(--color-action-dark))_3px_6px)]"
+              className="block h-full ui-hatch"
               style={{ width: `${pct}%` }}
             />
           </span>
@@ -161,7 +161,7 @@ export default function ListRow({
       {end !== undefined ? (
         end
       ) : tappable && pop ? (
-        <span className="shrink-0 w-11 h-11 rounded-tile bg-action text-white border-2 border-ink grid place-items-center [--icon-fill:transparent]">
+        <span className="shrink-0 w-11 h-11 rounded-tile bg-action text-white border-2 border-[color:var(--fill-outline)] grid place-items-center [--icon-fill:transparent]">
           <Icon name="arrow-right" size={22} />
         </span>
       ) : tappable ? (

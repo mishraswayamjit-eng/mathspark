@@ -324,7 +324,7 @@ export default function ScratchPad({ resetKey, coachFor, className }: ScratchPad
             role="switch"
             aria-checked={coachOn}
             onClick={toggleCoach}
-            className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-card text-ink font-bold text-label flex items-center justify-between gap-2 hover:border-ink transition-colors"
+            className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-card text-ink font-bold text-label flex items-center justify-between gap-2 hover:border-line-strong transition-colors"
           >
             <span>Sparky looks at my working</span>
             <span className="inline-flex items-center gap-2">
@@ -333,10 +333,10 @@ export default function ScratchPad({ resetKey, coachFor, className }: ScratchPad
               </span>
               <span
                 aria-hidden="true"
-                className={`relative w-11 h-7 rounded-full border-2 border-ink ${coachOn ? 'bg-success' : 'bg-soft'}`}
+                className={`relative w-11 h-7 rounded-full border-2 border-line-strong ${coachOn ? 'bg-success' : 'bg-soft'}`}
               >
                 <span
-                  className={`absolute top-[2px] w-5 h-5 rounded-full bg-card border-2 border-ink motion-safe:transition-[left] ${coachOn ? 'left-[18px]' : 'left-[2px]'}`}
+                  className={`absolute top-[2px] w-5 h-5 rounded-full bg-card border-2 border-line-strong motion-safe:transition-[left] ${coachOn ? 'left-[18px]' : 'left-[2px]'}`}
                 />
               </span>
             </span>

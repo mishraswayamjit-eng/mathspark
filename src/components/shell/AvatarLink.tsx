@@ -17,7 +17,7 @@ export default function AvatarLink() {
     <Link
       href="/profile"
       aria-label="Your profile"
-      className={`shrink-0 w-12 h-12 rounded-full border-2 border-card ring-2 ring-ink flex items-center justify-center text-white text-title font-extrabold active:scale-95 transition-transform ${
+      className={`shrink-0 w-12 h-12 rounded-full border-2 border-card ring-2 ring-line-strong flex items-center justify-center text-white text-title font-extrabold active:scale-95 transition-transform ${
         student ? '' : 'bg-ink-muted'
       }`}
       style={student ? { backgroundColor: student.avatarColor } : undefined}

@@ -43,7 +43,7 @@ export default function SignInMenu() {
       {open && (
         <div
           id="sign-in-choices"
-          className="fixed left-4 right-4 top-[72px] tab:absolute tab:left-auto tab:right-0 tab:top-full tab:mt-2 tab:w-72 bg-card border-2 border-ink rounded-card shadow-hard-lg p-2 space-y-1 z-50 animate-fade-in"
+          className="fixed left-4 right-4 top-[72px] tab:absolute tab:left-auto tab:right-0 tab:top-full tab:mt-2 tab:w-72 bg-card border-outline border-line-strong rounded-card shadow-pop p-2 space-y-1 z-50 animate-fade-in"
         >
           {SIGN_IN_CHOICES.map((c) => (
             <Link
@@ -51,7 +51,7 @@ export default function SignInMenu() {
               href={c.href}
               className="flex items-center gap-3 min-h-[56px] px-3 rounded-control text-ink hover:bg-soft transition-colors"
             >
-              <span className="w-11 h-11 shrink-0 rounded-tile bg-soft border-2 border-ink grid place-items-center" aria-hidden="true">
+              <span className="w-11 h-11 shrink-0 rounded-tile bg-soft border-2 border-line-strong grid place-items-center" aria-hidden="true">
                 <Icon name={c.icon} size={28} tone={c.icon === 'child' ? 'sparky' : 'action'} />
               </span>
               <span>

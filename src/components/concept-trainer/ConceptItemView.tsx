@@ -91,7 +91,7 @@ export default function ConceptItemView({ module, item, index, total, onBack, on
                 <div key={i} className="mb-6 last:mb-0">
                   <div className="flex items-start gap-3 mb-3">
                     <span
-                      className={`w-9 h-9 rounded-full border-2 border-ink grid place-items-center font-display text-label shrink-0 [--icon-fill:transparent] ${
+                      className={`w-9 h-9 rounded-full border-2 border-line-strong grid place-items-center font-display text-label shrink-0 [--icon-fill:transparent] ${
                         done ? 'bg-success text-white' : 'bg-action text-white'
                       }`}
                       aria-hidden="true"
@@ -117,11 +117,11 @@ export default function ConceptItemView({ module, item, index, total, onBack, on
                           disabled={locked}
                           onClick={() => setPicked((p) => ({ ...p, [i]: c.letter }))}
                           className={`w-full text-left rounded-control border-2 px-4 py-3 transition-[border-color,transform] duration-150 min-h-[52px] ${cls} ${
-                            locked ? 'cursor-default' : 'hover:border-ink active:scale-[0.99]'
+                            locked ? 'cursor-default' : 'hover:border-line-strong active:scale-[0.99]'
                           }`}
                         >
                           <span className="flex items-start gap-3">
-                            <span className="w-7 h-7 shrink-0 rounded-full border-2 border-ink bg-card grid place-items-center text-caption font-extrabold text-ink">{positionLetter(pos)}</span>
+                            <span className="w-7 h-7 shrink-0 rounded-full border-2 border-line-strong bg-card grid place-items-center text-caption font-extrabold text-ink">{positionLetter(pos)}</span>
                             <span className="text-body text-ink pt-0.5">{c.text}</span>
                           </span>
                           {showState && (

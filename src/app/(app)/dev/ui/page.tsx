@@ -142,7 +142,7 @@ function Label({ children }: { children: ReactNode }) {
 function Swatch({ cls, name, use }: { cls: string; name: string; use: string }) {
   return (
     <div className="min-w-0">
-      <div className={`h-12 rounded-tile border-2 border-ink ${cls}`} />
+      <div className={`h-12 rounded-tile border-2 border-line-strong ${cls}`} />
       <p className="text-label text-ink mt-1.5">{name}</p>
       <p className="text-caption text-ink-muted">{use}</p>
     </div>
@@ -192,15 +192,15 @@ export default function UiGalleryPage() {
                   </div>
                   <div className="grid grid-cols-3 gap-2 mt-4">
                     <div>
-                      <div className={`h-9 rounded-note border-2 border-ink ${fc.bg}`} />
+                      <div className={`h-9 rounded-note border-2 border-line-strong ${fc.bg}`} />
                       <Label>mid: fill only</Label>
                     </div>
                     <div>
-                      <div className={`h-9 rounded-note border-2 border-ink ${fc.bgDeep}`} />
+                      <div className={`h-9 rounded-note border-2 border-line-strong ${fc.bgDeep}`} />
                       <Label>deep: text</Label>
                     </div>
                     <div>
-                      <div className={`h-9 rounded-note border-2 border-ink ${fc.bgWash}`} />
+                      <div className={`h-9 rounded-note border-2 border-line-strong ${fc.bgWash}`} />
                       <Label>wash: behind</Label>
                     </div>
                   </div>
@@ -515,8 +515,8 @@ export default function UiGalleryPage() {
                 <div className="relative">
                   <PencilPath viewBox="0 0 400 120" d={PATH_D} done={0.5} />
                   {/* The stops are the page's own markup on top of the path. */}
-                  <span className="absolute left-[6%] top-[80%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-topic-algebra border-2 border-ink" />
-                  <span className="absolute left-1/2 top-[20%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-action border-2 border-ink" />
+                  <span className="absolute left-[6%] top-[80%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-topic-algebra border-2 border-line-strong" />
+                  <span className="absolute left-1/2 top-[20%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-action border-2 border-[color:var(--fill-outline)]" />
                   <span className="absolute left-[94%] top-[80%] -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-card border-2 border-dashed border-ink-muted" />
                 </div>
                 <Label>Half walked, drawing on, with stops on top.</Label>

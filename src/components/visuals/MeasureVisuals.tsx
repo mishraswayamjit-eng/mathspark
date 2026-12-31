@@ -97,7 +97,7 @@ export function CalendarVisual({ spec }: { spec: Of<'calendar'> }) {
                 type="button"
                 onClick={() => setDay(d)}
                 aria-pressed={on}
-                className={`h-12 rounded-tile border-2 text-label font-extrabold transition-colors ${on ? 'bg-action border-ink text-white' : 'bg-card border-line text-ink hover:border-ink'}`}
+                className={`h-12 rounded-tile border-2 text-label font-extrabold transition-colors ${on ? 'bg-action border-[color:var(--fill-outline)] text-white' : 'bg-card border-line text-ink hover:border-line-strong'}`}
               >
                 {d}
               </button>
@@ -155,7 +155,7 @@ export function MoneyVisual({ spec }: { spec: Of<'money'> }) {
             type="button"
             onClick={() => setPile(pile.filter((_, k) => k !== i))}
             aria-label={`Remove ₹${v}`}
-            className={`min-h-[48px] border-2 border-ink font-extrabold text-label text-ink shadow-hard-xs ${v >= 10 ? 'px-3 rounded-tile bg-success-soft' : 'w-12 rounded-full bg-hint'}`}
+            className={`min-h-[48px] border-2 border-line-strong font-extrabold text-label text-ink shadow-hard-xs ${v >= 10 ? 'px-3 rounded-tile bg-success-soft' : 'w-12 rounded-full bg-hint'}`}
           >
             ₹{v}
           </button>
@@ -169,7 +169,7 @@ export function MoneyVisual({ spec }: { spec: Of<'money'> }) {
             disabled={pile.length >= 24}
             onClick={() => setPile(pile.concat([v]))}
             aria-label={`Add ₹${v}`}
-            className="min-h-[48px] min-w-[48px] px-2 rounded-control border-2 border-line bg-card text-ink font-extrabold text-caption hover:border-ink disabled:bg-soft disabled:text-ink-muted disabled:hover:border-line"
+            className="min-h-[48px] min-w-[48px] px-2 rounded-control border-2 border-line bg-card text-ink font-extrabold text-caption hover:border-line-strong disabled:bg-soft disabled:text-ink-muted disabled:hover:border-line"
           >
             +₹{v}
           </button>
@@ -265,7 +265,7 @@ export function UnitLadderVisual({ spec }: { spec: Of<'unitLadder'> }) {
                 <span>← ÷ {tidy(units[i - 1].size / u.size)}</span>
               </span>
             )}
-            <span className={`min-w-[48px] px-2 py-3 rounded-tile border-2 text-center font-display text-title ${u.name === a.name ? 'bg-action border-ink text-white' : u.name === b.name ? 'bg-star border-ink text-ink' : 'bg-white border-line text-ink'}`}>
+            <span className={`min-w-[48px] px-2 py-3 rounded-tile border-2 text-center font-display text-title ${u.name === a.name ? 'bg-action border-[color:var(--fill-outline)] text-white' : u.name === b.name ? 'bg-star border-[color:var(--fill-outline)] text-ink' : 'bg-white border-line text-ink'}`}>
               {u.name}
             </span>
           </React.Fragment>
@@ -288,7 +288,7 @@ export function UnitLadderVisual({ spec }: { spec: Of<'unitLadder'> }) {
           value={value}
           min={0}
           onChange={(e) => setValue(Math.max(0, Math.min(1000000, Number(e.target.value) || 0)))}
-          className="mt-1 w-full min-h-[48px] rounded-control border-2 border-line bg-card px-3 font-extrabold text-ink hover:border-ink focus:border-action transition-colors"
+          className="mt-1 w-full min-h-[48px] rounded-control border-2 border-line bg-card px-3 font-extrabold text-ink hover:border-line-strong focus:border-action transition-colors"
         />
       </label>
       <Working>
@@ -319,14 +319,14 @@ export function ProfitLossVisual({ spec }: { spec: Of<'profitLoss'> }) {
       <div className="space-y-2" role="img" aria-label={`Cost price ${cost}, selling price ${selling}`}>
         <div>
           <p className="text-caption text-ink-muted">Cost price ₹{fmt(cost)}</p>
-          <div className="h-9 rounded-note border-2 border-ink bg-action" style={{ width: bar(cost), transition: 'width 0.15s' }} />
+          <div className="h-9 rounded-note border-2 border-[color:var(--fill-outline)] bg-action" style={{ width: bar(cost), transition: 'width 0.15s' }} />
         </div>
         <div>
           <p className="text-caption text-ink-muted">Selling price ₹{fmt(selling)}</p>
           <div className="flex h-9" style={{ width: bar(Math.max(cost, selling)) }}>
-            <div className="h-full rounded-l-note border-2 border-ink bg-action" style={{ width: `${(Math.min(cost, selling) / Math.max(cost, selling, 1)) * 100}%` }} />
+            <div className="h-full rounded-l-note border-2 border-[color:var(--fill-outline)] bg-action" style={{ width: `${(Math.min(cost, selling) / Math.max(cost, selling, 1)) * 100}%` }} />
             {diff !== 0 && (
-              <div className={`h-full flex-1 rounded-r-note border-2 border-l-0 border-ink ${diff > 0 ? 'bg-star' : 'bg-white border-dashed'}`} />
+              <div className={`h-full flex-1 rounded-r-note border-2 border-l-0 border-line-strong ${diff > 0 ? 'bg-star' : 'bg-white border-dashed'}`} />
             )}
           </div>
         </div>

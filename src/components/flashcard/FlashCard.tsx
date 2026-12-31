@@ -34,7 +34,7 @@ const DifficultyDots = React.memo(function DifficultyDots({ level }: { level: nu
           key={i}
           aria-hidden="true"
           className={`w-2.5 h-2.5 rounded-full border-2 ${
-            i <= level ? 'bg-ink border-ink' : 'bg-card border-line'
+            i <= level ? 'bg-ink border-line-strong' : 'bg-card border-line'
           }`}
         />
       ))}
@@ -44,13 +44,8 @@ const DifficultyDots = React.memo(function DifficultyDots({ level }: { level: nu
 
 // ── The index card's paper ───────────────────────────────────────────────────
 
-// Ruled lines in pale indigo under a pink header line, like a real index card.
-// Decoration only; the words sit on top.
-const RULED: React.CSSProperties = {
-  backgroundImage:
-    'repeating-linear-gradient(to bottom, transparent 0 35px, rgb(var(--color-action-rgb) / 0.13) 35px 37px)',
-  backgroundPosition: '0 58px',
-};
+// Ruled lines in pale indigo under a pink header line, like a real index card:
+// the `ruled` utility (globals.css, token --card-ruling). Decoration only.
 
 // The face of the card: white, ink outline, hard shadow, ruled. Phone: a tall
 // card; from `tab` a wide index card. Both faces and the cards behind share it.
@@ -199,7 +194,7 @@ export default function FlashCard({
 
   // Both faces: the index card. The words are large, and larger on wide screens.
   const face =
-    'absolute inset-0 rounded-card flex flex-col overflow-hidden bg-card border-2 border-ink shadow-hard-lg';
+    'absolute inset-0 rounded-card flex flex-col overflow-hidden bg-card border-outline border-line-strong shadow-pop';
 
   return (
     <div className="relative w-full flex justify-center" style={{ perspective: '1200px' }}>
@@ -207,14 +202,14 @@ export default function FlashCard({
       {deckSize >= 2 && (
         <div
           aria-hidden="true"
-          className={`absolute rounded-card bg-card border-2 border-ink/40 ${SIZE}`}
+          className={`absolute rounded-card bg-card border-2 border-line-strong/40 ${SIZE}`}
           style={{ transform: 'translate(10px, 12px)', zIndex: 0 }}
         />
       )}
       {deckSize >= 1 && (
         <div
           aria-hidden="true"
-          className={`absolute rounded-card bg-card border-2 border-ink/60 ${SIZE}`}
+          className={`absolute rounded-card bg-card border-2 border-line-strong/60 ${SIZE}`}
           style={{ transform: 'translate(5px, 6px)', zIndex: 1 }}
         />
       )}
@@ -260,8 +255,8 @@ export default function FlashCard({
         >
           {/* ── FRONT FACE ──────────────────────────────────────────────── */}
           <div
-            className={face}
-            style={{ ...RULED, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+            className={`${face} ruled`}
+            style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
             aria-hidden={isFlipped}
           >
             {/* Header: the topic and how hard, over the pink line */}
@@ -293,8 +288,8 @@ export default function FlashCard({
 
           {/* ── BACK FACE ───────────────────────────────────────────────── */}
           <div
-            className={face}
-            style={{ ...RULED, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+            className={`${face} ruled`}
+            style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
             aria-hidden={!isFlipped}
           >
             <div className="flex items-center gap-3 px-4 tab:px-6 min-h-[58px] border-b-2 border-margin bg-card">

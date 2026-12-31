@@ -407,7 +407,7 @@ export function BarChartVisual({ spec }: { spec: Of<'barChart'> }) {
 
   return (
     <div className="space-y-3">
-      <div className="relative h-48 border-b-2 border-l-2 border-ink flex items-end gap-2 px-2">
+      <div className="relative h-48 border-b-2 border-l-2 border-line-strong flex items-end gap-2 px-2">
         {mean && (
           <div
             className="absolute left-0 right-0 border-t-2 border-dashed border-action z-10 pointer-events-none"
@@ -422,7 +422,7 @@ export function BarChartVisual({ spec }: { spec: Of<'barChart'> }) {
             onClick={() => setPicked(picked === i ? null : i)}
             aria-pressed={picked === i}
             aria-label={`${bar.label}: ${bar.value}${unit}`}
-            className={`flex-1 min-w-0 min-h-0 rounded-t-note border-2 border-b-0 border-ink transition-[height,opacity] duration-300 flex items-start justify-center pt-1 text-caption font-extrabold text-ink ${
+            className={`flex-1 min-w-0 min-h-0 rounded-t-note border-2 border-b-0 border-line-strong transition-[height,opacity] duration-300 flex items-start justify-center pt-1 text-caption font-extrabold text-ink ${
               picked !== null && picked !== i ? 'opacity-50' : ''
             }`}
             style={{ height: `${Math.max(4, (bar.value / scale) * 92)}%`, backgroundColor: C.star }}

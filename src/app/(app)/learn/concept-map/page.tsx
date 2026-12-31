@@ -422,7 +422,7 @@ export default function ConceptMapPage() {
                         <li key={node.id} className="relative flex items-center gap-2">
                           <span
                             aria-hidden="true"
-                            className="relative z-[1] w-8 h-8 shrink-0 rounded-full border-2 border-ink bg-card grid place-items-center text-caption font-extrabold text-ink"
+                            className="relative z-[1] w-8 h-8 shrink-0 rounded-full border-2 border-line-strong bg-card grid place-items-center text-caption font-extrabold text-ink"
                           >
                             {i + 1}
                           </span>
@@ -498,7 +498,7 @@ function ConceptSheetFrame({ onClose, children }: { onClose: () => void; childre
       {/* Backdrop */}
       <div className="absolute inset-0 bg-ink/40" onClick={onClose} aria-hidden="true" />
       {/* Sheet */}
-      <div className="relative w-full max-w-[560px] tab:w-[460px] tab:max-w-[calc(100vw-2rem)] bg-card rounded-t-card tab:rounded-t-none tab:rounded-l-card border-2 border-b-0 tab:border-b-2 tab:border-r-0 border-ink max-h-[90vh] tab:max-h-none tab:h-full overflow-y-auto overscroll-contain animate-slide-up tab:animate-slide-left">
+      <div className="relative w-full max-w-[560px] tab:w-[460px] tab:max-w-[calc(100vw-2rem)] bg-card rounded-t-card tab:rounded-t-none tab:rounded-l-card border-2 border-b-0 tab:border-b-2 tab:border-r-0 border-line-strong max-h-[90vh] tab:max-h-none tab:h-full overflow-y-auto overscroll-contain animate-slide-up tab:animate-slide-left">
         {children}
       </div>
     </div>

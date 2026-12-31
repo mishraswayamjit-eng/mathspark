@@ -164,7 +164,7 @@ function BillingChoice({ on, onClick, children }: { on: boolean; onClick: () => 
       onClick={onClick}
       aria-pressed={on}
       className={`flex-1 min-h-[48px] rounded-control border-2 px-3 text-label font-extrabold transition-colors flex items-center justify-center gap-2 ${
-        on ? 'bg-action border-ink text-white shadow-hard-sm' : 'bg-card border-line text-ink hover:border-ink'
+        on ? 'bg-action border-[color:var(--fill-outline)] text-white shadow-hard-sm' : 'bg-card border-line text-ink hover:border-line-strong'
       }`}
     >
       {children}
@@ -217,7 +217,7 @@ export default function PricingView() {
                 <BillingChoice on={!annual} onClick={() => setAnnual(false)}>Monthly</BillingChoice>
                 <BillingChoice on={annual} onClick={() => setAnnual(true)}>
                   Annual
-                  <span className="bg-star text-ink text-caption px-2 py-0.5 rounded-full border-2 border-ink">Save 20%</span>
+                  <span className="bg-star text-ink text-caption px-2 py-0.5 rounded-full border-2 border-[color:var(--fill-outline)]">Save 20%</span>
                 </BillingChoice>
               </div>
             </div>
@@ -235,14 +235,14 @@ export default function PricingView() {
                 >
                   <div className="p-4 tab:p-5 lap:p-6 flex flex-col flex-1">
                     {plan.popular && (
-                      <p className="absolute -top-3.5 left-4 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-star px-3 py-0.5 text-caption font-extrabold text-ink">
+                      <p className="absolute -top-3.5 left-4 inline-flex items-center gap-1.5 rounded-full border-2 border-[color:var(--fill-outline)] bg-star px-3 py-0.5 text-caption font-extrabold text-ink">
                         <Icon name="star" size={16} tone="none" />
                         Most popular
                       </p>
                     )}
                     <div className="flex items-center gap-2.5 mb-2">
                       <span
-                        className="w-11 h-11 shrink-0 rounded-full bg-soft border-2 border-ink grid place-items-center text-ink"
+                        className="w-11 h-11 shrink-0 rounded-full bg-soft border-2 border-line-strong grid place-items-center text-ink"
                         aria-hidden="true"
                       >
                         <Icon name={plan.icon} size={24} tone={plan.tone} />
@@ -365,7 +365,7 @@ export default function PricingView() {
               </div>
 
               {/* CTA footer */}
-              <div className="bg-ink [--focus-ring:var(--color-sparky)] rounded-card border-2 border-ink p-6 text-center tab:mt-[60px]">
+              <div className="bg-ink [--focus-ring:var(--color-focus-ring-dark)] rounded-card border-2 border-line-strong p-6 text-center tab:mt-[60px]">
                 <p className="text-white font-display text-heading mb-1">Ready to get started?</p>
                 <p className="text-white/70 text-label mb-4">Join thousands of Grade 4 students mastering IPM maths</p>
                 <Link href="/auth/register" className={buttonClass({ full: true, className: 'border-white' })}>

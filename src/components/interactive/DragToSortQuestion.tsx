@@ -122,7 +122,7 @@ export default function DragToSortQuestion({ data, answered, onSubmit }: Props) 
                     onClick={() => swap(pos, pos - 1)}
                     disabled={pos === 0}
                     type="button"
-                    className="ui-iconbtn flex-shrink-0 text-ink hover:border-ink active:bg-soft transition-colors disabled:bg-soft disabled:text-ink-muted/40 disabled:border-line"
+                    className="ui-iconbtn flex-shrink-0 text-ink hover:border-line-strong active:bg-soft transition-colors disabled:bg-soft disabled:text-ink-muted/40 disabled:border-line"
                     aria-label={`Move ${data.items[itemIdx]} up`}
                   >
                     <svg width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -133,7 +133,7 @@ export default function DragToSortQuestion({ data, answered, onSubmit }: Props) 
                     onClick={() => swap(pos, pos + 1)}
                     disabled={pos === order.length - 1}
                     type="button"
-                    className="ui-iconbtn flex-shrink-0 text-ink hover:border-ink active:bg-soft transition-colors disabled:bg-soft disabled:text-ink-muted/40 disabled:border-line"
+                    className="ui-iconbtn flex-shrink-0 text-ink hover:border-line-strong active:bg-soft transition-colors disabled:bg-soft disabled:text-ink-muted/40 disabled:border-line"
                     aria-label={`Move ${data.items[itemIdx]} down`}
                   >
                     <svg width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">

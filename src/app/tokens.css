@@ -18,6 +18,8 @@
   --color-line-rgb: 211 222 238;
   --color-line-strong: #1d2a4d;
   --color-line-strong-rgb: 29 42 77;
+  --color-line-control: #d3deee;
+  --color-line-control-rgb: 211 222 238;
   --color-edge: #1d2a4d;
   --color-edge-rgb: 29 42 77;
   --color-action: #4f46e5;
@@ -56,6 +58,20 @@
   --color-focus-ring-rgb: 79 70 229;
   --color-focus-ring-dark: #ffc83d;
   --color-focus-ring-dark-rgb: 255 200 61;
+  --color-gray-100: #e6eef8;
+  --color-gray-100-rgb: 230 238 248;
+  --color-gray-300: #b9c7de;
+  --color-gray-300-rgb: 185 199 222;
+  --color-gray-400: #8e9bb8;
+  --color-gray-400-rgb: 142 155 184;
+  --color-gray-600: #47557a;
+  --color-gray-600-rgb: 71 85 122;
+  --color-gray-700: #33416a;
+  --color-gray-700-rgb: 51 65 106;
+  --color-gray-900: #141d38;
+  --color-gray-900-rgb: 20 29 56;
+  --color-gray-950: #0c1226;
+  --color-gray-950-rgb: 12 18 38;
 
   /* Topic families: mid (fill only), deep (text), wash (background), tint (sticker face) */
   --color-topic-parts: #ff8a3d;
@@ -108,6 +124,14 @@
   --color-sparky-rgb: 255 200 61;
   --color-sparky-edge: #1d2a4d;
   --color-sparky-edge-rgb: 29 42 77;
+  --color-sparky-gold: #ffc233;
+  --color-sparky-gold-rgb: 255 194 51;
+  --color-sparky-gold-edge: #d99a00;
+  --color-sparky-gold-edge-rgb: 217 154 0;
+  --color-sparky-sheen: #ffffff;
+  --color-sparky-sheen-rgb: 255 255 255;
+  --color-sparky-key-warm: #f2643d;
+  --color-sparky-key-warm-rgb: 242 100 61;
   --color-margin: #f2a9b4;
   --color-margin-rgb: 242 169 180;
   --color-action-soft: #e8e7ff;
@@ -122,6 +146,8 @@
   --color-night-2-rgb: 52 64 95;
   --color-night-muted: #bbbfca;
   --color-night-muted-rgb: 187 191 202;
+  --color-piece-hover: #e0e7ff;
+  --color-piece-hover-rgb: 224 231 255;
 
   /* Border Radius */
   --radius-note: 10px;
@@ -142,6 +168,11 @@
   --shadow-hard-lg: 5px 5px 0 #1d2a4d;
   --shadow-card: none;
   --shadow-pop: 5px 5px 0 #1d2a4d;
+  --shadow-sticker: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d;
+  --shadow-sticker-sm: 0 0 0 2px #1d2a4d, 2px 3px 0 2px #1d2a4d;
+  --shadow-sticker-quiet: 0 0 0 2px #1d2a4d;
+  --shadow-stop-next: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d, 0 0 0 8px #e8e7ff;
+  --shadow-sheet: 0 -4px 0 rgb(29 42 77 / 0.12);
 
   /* Surfaces */
   --surface-canvas: #f2f7fc;
@@ -156,6 +187,12 @@
   --button-edge-pressed: 1px 1px 0;
   --button-press: translate(2px, 2px);
   --fill-outline: #1d2a4d;
+  --button-edge-room: 0px;
+  --topic-shadow-offset: 4px 4px 0;
+  --topic-shadow-soft: 0 0 #0000;
+  --rail-binding: radial-gradient(circle at 26px 20px, var(--color-ink) 0 5px, transparent 5.6px), repeating-linear-gradient(to bottom, transparent 0 17.5px, rgb(var(--color-ink-muted-rgb) / 0.4) 17.5px 22.5px, transparent 22.5px 40px);
+  --card-ruling: repeating-linear-gradient(to bottom, transparent 0 35px, rgb(var(--color-action-rgb) / 0.13) 35px 37px);
+  --hatch-line: 3px;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -222,6 +259,8 @@
   --color-line-rgb: 211 222 238;
   --color-line-strong: #1d2a4d;
   --color-line-strong-rgb: 29 42 77;
+  --color-line-control: #d3deee;
+  --color-line-control-rgb: 211 222 238;
   --color-edge: #1d2a4d;
   --color-edge-rgb: 29 42 77;
   --color-action: #4f46e5;
@@ -260,6 +299,20 @@
   --color-focus-ring-rgb: 79 70 229;
   --color-focus-ring-dark: #ffc83d;
   --color-focus-ring-dark-rgb: 255 200 61;
+  --color-gray-100: #e6eef8;
+  --color-gray-100-rgb: 230 238 248;
+  --color-gray-300: #b9c7de;
+  --color-gray-300-rgb: 185 199 222;
+  --color-gray-400: #8e9bb8;
+  --color-gray-400-rgb: 142 155 184;
+  --color-gray-600: #47557a;
+  --color-gray-600-rgb: 71 85 122;
+  --color-gray-700: #33416a;
+  --color-gray-700-rgb: 51 65 106;
+  --color-gray-900: #141d38;
+  --color-gray-900-rgb: 20 29 56;
+  --color-gray-950: #0c1226;
+  --color-gray-950-rgb: 12 18 38;
 
   /* Topic families: mid (fill only), deep (text), wash (background), tint (sticker face) */
   --color-topic-parts: #ff8a3d;
@@ -312,6 +365,14 @@
   --color-sparky-rgb: 255 200 61;
   --color-sparky-edge: #1d2a4d;
   --color-sparky-edge-rgb: 29 42 77;
+  --color-sparky-gold: #ffc233;
+  --color-sparky-gold-rgb: 255 194 51;
+  --color-sparky-gold-edge: #d99a00;
+  --color-sparky-gold-edge-rgb: 217 154 0;
+  --color-sparky-sheen: #ffffff;
+  --color-sparky-sheen-rgb: 255 255 255;
+  --color-sparky-key-warm: #f2643d;
+  --color-sparky-key-warm-rgb: 242 100 61;
   --color-margin: #f2a9b4;
   --color-margin-rgb: 242 169 180;
   --color-action-soft: #e8e7ff;
@@ -326,6 +387,8 @@
   --color-night-2-rgb: 52 64 95;
   --color-night-muted: #bbbfca;
   --color-night-muted-rgb: 187 191 202;
+  --color-piece-hover: #e0e7ff;
+  --color-piece-hover-rgb: 224 231 255;
 
   /* Border Radius */
   --radius-note: 10px;
@@ -346,6 +409,11 @@
   --shadow-hard-lg: 5px 5px 0 #1d2a4d;
   --shadow-card: none;
   --shadow-pop: 5px 5px 0 #1d2a4d;
+  --shadow-sticker: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d;
+  --shadow-sticker-sm: 0 0 0 2px #1d2a4d, 2px 3px 0 2px #1d2a4d;
+  --shadow-sticker-quiet: 0 0 0 2px #1d2a4d;
+  --shadow-stop-next: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d, 0 0 0 8px #e8e7ff;
+  --shadow-sheet: 0 -4px 0 rgb(29 42 77 / 0.12);
 
   /* Surfaces */
   --surface-canvas: #f2f7fc;
@@ -360,6 +428,12 @@
   --button-edge-pressed: 1px 1px 0;
   --button-press: translate(2px, 2px);
   --fill-outline: #1d2a4d;
+  --button-edge-room: 0px;
+  --topic-shadow-offset: 4px 4px 0;
+  --topic-shadow-soft: 0 0 #0000;
+  --rail-binding: radial-gradient(circle at 26px 20px, var(--color-ink) 0 5px, transparent 5.6px), repeating-linear-gradient(to bottom, transparent 0 17.5px, rgb(var(--color-ink-muted-rgb) / 0.4) 17.5px 22.5px, transparent 22.5px 40px);
+  --card-ruling: repeating-linear-gradient(to bottom, transparent 0 35px, rgb(var(--color-action-rgb) / 0.13) 35px 37px);
+  --hatch-line: 3px;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -384,6 +458,8 @@
   --color-line-rgb: 234 223 203;
   --color-line-strong: #948467;
   --color-line-strong-rgb: 148 132 103;
+  --color-line-control: #948467;
+  --color-line-control-rgb: 148 132 103;
   --color-edge: #eadfcb;
   --color-edge-rgb: 234 223 203;
   --color-action: #4f46e5;
@@ -422,6 +498,20 @@
   --color-focus-ring-rgb: 79 70 229;
   --color-focus-ring-dark: #ffc233;
   --color-focus-ring-dark-rgb: 255 194 51;
+  --color-gray-100: #f2e9d8;
+  --color-gray-100-rgb: 242 233 216;
+  --color-gray-300: #d3c6ae;
+  --color-gray-300-rgb: 211 198 174;
+  --color-gray-400: #a8997d;
+  --color-gray-400-rgb: 168 153 125;
+  --color-gray-600: #4a5470;
+  --color-gray-600-rgb: 74 84 112;
+  --color-gray-700: #364061;
+  --color-gray-700-rgb: 54 64 97;
+  --color-gray-900: #121a33;
+  --color-gray-900-rgb: 18 26 51;
+  --color-gray-950: #0a1024;
+  --color-gray-950-rgb: 10 16 36;
 
   /* Topic families: mid (fill only), deep (text), wash (background), tint (sticker face) */
   --color-topic-parts: #f2643d;
@@ -474,6 +564,14 @@
   --color-sparky-rgb: 255 194 51;
   --color-sparky-edge: #d99a00;
   --color-sparky-edge-rgb: 217 154 0;
+  --color-sparky-gold: #ffc233;
+  --color-sparky-gold-rgb: 255 194 51;
+  --color-sparky-gold-edge: #d99a00;
+  --color-sparky-gold-edge-rgb: 217 154 0;
+  --color-sparky-sheen: #ffffff;
+  --color-sparky-sheen-rgb: 255 255 255;
+  --color-sparky-key-warm: #f2643d;
+  --color-sparky-key-warm-rgb: 242 100 61;
   --color-margin: #fff9f0;
   --color-margin-rgb: 255 249 240;
   --color-action-soft: #ebe9ff;
@@ -488,6 +586,8 @@
   --color-night-2-rgb: 36 48 94;
   --color-night-muted: #c5cbe5;
   --color-night-muted-rgb: 197 203 229;
+  --color-piece-hover: #e0e7ff;
+  --color-piece-hover-rgb: 224 231 255;
 
   /* Border Radius */
   --radius-note: 20px;
@@ -508,6 +608,11 @@
   --shadow-hard-lg: 0 2px 4px rgba(29,42,77,.06), 0 14px 34px rgba(29,42,77,.12);
   --shadow-card: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
   --shadow-pop: 0 0 0 3px #ffc233, 0 2px 4px rgba(29,42,77,.06), 0 14px 34px rgba(29,42,77,.12);
+  --shadow-sticker: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
+  --shadow-sticker-sm: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
+  --shadow-sticker-quiet: 0 1px 2px rgba(29,42,77,.06);
+  --shadow-stop-next: 0 0 0 4px #ffc233, 0 4px 14px rgba(29,42,77,.12);
+  --shadow-sheet: 0 -6px 24px rgba(29,42,77,.10);
 
   /* Surfaces */
   --surface-canvas: #fff9f0;
@@ -522,6 +627,12 @@
   --button-edge-pressed: inset 0 -2px 0;
   --button-press: translateY(2px);
   --fill-outline: transparent;
+  --button-edge-room: 4px;
+  --topic-shadow-offset: 0 0 0;
+  --topic-shadow-soft: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
+  --rail-binding: none;
+  --card-ruling: none;
+  --hatch-line: 0px;
 
   /* Fonts (per look) */
   --font-note: Nunito;

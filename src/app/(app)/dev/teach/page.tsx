@@ -234,7 +234,7 @@ export default function TeachBoardPreviewPage() {
     }
   }
 
-  const button = 'min-h-[48px] px-4 rounded-control border-2 border-ink font-extrabold disabled:opacity-50';
+  const button = 'min-h-[48px] px-4 rounded-control border-2 border-line-strong font-extrabold disabled:opacity-50';
 
   return (
     <div className="min-h-screen bg-paper pb-24">

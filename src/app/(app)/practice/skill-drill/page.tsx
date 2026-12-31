@@ -98,7 +98,7 @@ type LevelStatus = ReturnType<typeof getLevelStatus>;
 const DOT = 'w-7 h-7 rounded-[8px] flex items-center justify-center text-caption font-extrabold border-2 shrink-0 tabular-nums [--icon-fill:transparent]';
 
 const DOT_TONE: Record<LevelStatus, string> = {
-  mastered: 'bg-star border-ink text-ink',
+  mastered: 'bg-star border-[color:var(--fill-outline)] text-ink',
   passed: 'bg-success-soft border-success text-success',
   started: 'bg-hint border-hint-ink text-hint-ink',
   available: 'bg-card border-line text-ink',

@@ -62,7 +62,7 @@ button {
   /* Emphasised card (hero, question) — one per screen: ink outline + hard
      shadow (Notebook), gold ring + soft shadow (Adventure) */
   .ui-card-pop {
-    border-color: var(--color-ink);
+    border-color: var(--color-line-strong);
     box-shadow: var(--shadow-pop);
   }
 
@@ -75,7 +75,9 @@ button {
     justify-content: center;
     gap: var(--spacing-8);
     min-height: var(--spacing-48);
-    padding: 11px var(--spacing-16);
+    /* The extra bottom room is 0 in Notebook (the edge sits outside) and 4px in
+       Adventure, where the edge is a 4px inset bottom edge (--button-edge-room). */
+    padding: 11px var(--spacing-16) calc(11px + var(--button-edge-room));
     border: var(--border-width) solid var(--color-line-strong);
     border-radius: var(--radius-control);
     background: var(--color-card);
@@ -100,6 +102,17 @@ button {
   }
   .ui-btn-primary { background: var(--color-action); color: var(--color-card); border-color: var(--fill-outline); --btn-edge: var(--color-action-edge); }
   .ui-btn-good    { background: var(--color-success); color: var(--color-card); border-color: var(--fill-outline); --btn-edge: var(--color-success-edge); }
+
+  /* A button's edge on something that is not a .ui-btn (answer options, raised icon
+     buttons, hand-made controls): the same shape (--button-edge) and colour
+     (--btn-edge, default --color-edge). A state sets its own colour, for example an
+     option shown right: `ui-edge [--btn-edge:var(--color-success)]`.
+     .ui-press adds the press: it moves (--button-press) and the edge shrinks. */
+  .ui-edge { box-shadow: var(--button-edge) var(--btn-edge, var(--color-edge)); }
+  .ui-press:active {
+    transform: var(--button-press);
+    box-shadow: var(--button-edge-pressed) var(--btn-edge, var(--color-edge));
+  }
 
   /* Small pill label */
   .ui-chip {
@@ -141,7 +154,7 @@ button {
     width: 48px;
     height: 48px;
     min-height: 48px;
-    border: var(--border-width) solid var(--color-line);
+    border: var(--border-width) solid var(--color-line-control);
     border-radius: var(--radius-tile);
     background: var(--color-card);
     color: var(--color-ink);
@@ -303,6 +316,33 @@ button {
     background-color: var(--color-canvas);
     background-image: var(--paper-pattern);
     background-size: var(--spacing-24) var(--spacing-24);
+  }
+  /* A topic card's shadow in its family colour (Card topic, inside a .t-<family>):
+     a hard 4px offset in Notebook; none, and a soft shadow, in Adventure. */
+  .ui-topic-shadow {
+    box-shadow: var(--topic-shadow-offset) var(--t, var(--color-ink)), var(--topic-shadow-soft);
+  }
+  /* A pencil-hatched meter fill (mastery and progress meters): strokes of --hatch-a
+     (default the topic's deep colour, else action) on --hatch-b (the topic colour, else
+     action-dark). Notebook draws 3px strokes every 6px; Adventure (--hatch-line 0) a
+     solid fill. */
+  .ui-hatch {
+    background-image: repeating-linear-gradient(135deg,
+      var(--hatch-a, var(--t-deep, var(--color-action))) 0 var(--hatch-line),
+      var(--hatch-b, var(--t, var(--color-action-dark))) var(--hatch-line) 6px);
+  }
+  /* An index card's ruled lines (FlashCard faces): pale indigo rules every 36px
+     under the header in Notebook; none in Adventure (--card-ruling). */
+  .ruled {
+    background-image: var(--card-ruling);
+    background-position: 0 58px;
+  }
+  /* The ring binding down the rail's edge (AppShell; tablet and laptop): ink rings in
+     Notebook, none in Adventure (--rail-binding). */
+  .rail-binding {
+    background-image: var(--rail-binding);
+    background-size: 40px 40px, 26px 100%;
+    background-repeat: repeat-y, no-repeat;
   }
 }
 
@@ -532,7 +572,7 @@ button {
 
 /* Hands-on lessons: a piece tints under the pointer, and shows a clear focus ring for keyboards. */
 @media (hover: hover) {
-  .hands-on-piece:hover { fill: #e0e7ff; }
+  .hands-on-piece:hover { fill: var(--color-piece-hover); }
 }
 .hands-on-shape polygon:focus { outline: none; }
 .hands-on-shape polygon:focus-visible { stroke: var(--color-focus-ring); stroke-width: 4; }

@@ -17,12 +17,12 @@ export default function TestSessionSkeleton() {
 
         <div aria-hidden="true">
           {/* Phone: the ink bar. From `tab`: the title strip pinned on the paper. */}
-          <div className="h-16 bg-ink tab:hidden" />
+          <div className="h-16 bg-night tab:hidden" />
           <div className="hidden tab:block px-8 pt-4 bg-canvas lap:px-12">
             <div className="mx-auto max-w-[1320px] flex items-center gap-4 pb-3 border-b-2 border-line">
               <div className="w-12 h-12 rounded-control bg-card border-2 border-line" />
               <div className="h-8 w-48 rounded-note bg-line motion-safe:animate-pulse" />
-              <div className="ml-auto h-12 w-36 rounded-control bg-ink" />
+              <div className="ml-auto h-12 w-36 rounded-control bg-night" />
             </div>
           </div>
 

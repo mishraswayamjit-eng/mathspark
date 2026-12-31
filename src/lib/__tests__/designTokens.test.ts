@@ -219,6 +219,8 @@ const PAIRS: Array<[string, string, Kind, string, string[]?]> = [
   ['color.line-strong', 'color.card', 'ui', 'option, secondary button, input outline'],
   ['color.line-strong', 'color.canvas', 'ui', 'outline on paper'],
   ['color.line-strong', 'color.soft', 'ui', 'empty mastery dot on soft'],
+  ['color.line-control', 'color.card', 'ui', 'icon button outline (Adventure; Notebook keeps the faint line)', ['world']],
+  ['color.line-control', 'color.canvas', 'ui', 'icon button outline on paper (Adventure)', ['world']],
   ['color.focus-ring', 'color.card', 'ui', 'focus ring on cards'],
   ['color.focus-ring', 'color.canvas', 'ui', 'focus ring on paper'],
   ['color.focus-ring', 'color.soft', 'ui', 'focus ring on soft fills'],

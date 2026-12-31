@@ -26,7 +26,7 @@ export default function StepByStep({ steps, onGotIt, onPracticeSimilar }: StepBy
   if (!steps || steps.length === 0) return null;
 
   return (
-    <div className="rounded-card border-2 border-ink bg-card overflow-hidden">
+    <div className="rounded-card border-2 border-line-strong bg-card overflow-hidden">
       {/* Toggle button */}
       <button
         type="button"

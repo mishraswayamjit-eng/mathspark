@@ -449,7 +449,7 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
               onClick={() => setActiveSection(s.id)}
               aria-pressed={on}
               className={`min-h-[48px] inline-flex items-center gap-1.5 px-4 rounded-full border-2 text-label font-extrabold whitespace-nowrap transition-colors [--icon-fill:transparent] ${
-                on ? 'bg-action text-card border-ink shadow-hard-xs' : 'bg-card text-ink border-line hover:border-ink'
+                on ? 'bg-action text-card border-[color:var(--fill-outline)] shadow-hard-xs' : 'bg-card text-ink border-line hover:border-line-strong'
               }`}
             >
               <Icon name={s.icon} size={20} />

@@ -62,9 +62,9 @@ function PhaseDots({ phaseIndex, allDone = false }: { phaseIndex: number; allDon
           key={p.phase}
           className={`rounded-full border-2 transition-[background-color,transform] ${
             allDone || i < phaseIndex
-              ? 'w-3.5 h-3.5 bg-action border-ink'
+              ? 'w-3.5 h-3.5 bg-action border-[color:var(--fill-outline)]'
               : i === phaseIndex
-                ? 'w-4 h-4 bg-hl border-ink'
+                ? 'w-4 h-4 bg-hl border-line-strong'
                 : 'w-3.5 h-3.5 bg-card border-line'
           }`}
         />
@@ -92,7 +92,7 @@ function BreathingCircle({
   return (
     <div className="flex flex-col items-center gap-8">
       <div
-        className={`w-40 h-40 tab:w-48 tab:h-48 rounded-full bg-action-soft border-2 border-ink shadow-hard grid place-items-center transition-transform ease-in-out ${scale} ${duration}`}
+        className={`w-40 h-40 tab:w-48 tab:h-48 rounded-full bg-action-soft border-2 border-line-strong shadow-hard grid place-items-center transition-transform ease-in-out ${scale} ${duration}`}
       >
         <Sparky mood={breathState === 'exhale' ? 'sleepy' : 'hello'} size={88} />
       </div>
@@ -164,7 +164,7 @@ function PhaseTransition({
           <PhaseDots phaseIndex={phaseIndex} />
         </div>
 
-        <span className="w-[72px] h-[72px] rounded-[30%] bg-hint border-2 border-ink shadow-hard grid place-items-center mb-4" aria-hidden="true">
+        <span className="w-[72px] h-[72px] rounded-[30%] bg-hint border-2 border-line-strong shadow-hard grid place-items-center mb-4" aria-hidden="true">
           <Icon name={config.icon} size={42} tone="sparky" />
         </span>
         <h2 className="font-display text-heading tab:text-display text-ink mb-2">{config.label}</h2>

@@ -74,7 +74,7 @@ function FrequencyRow({ name, percentage, count, quiet = false }: { name: string
           <span className="sr-only"> questions</span>
         </span>
       </div>
-      <div className="h-4 mt-1 rounded-full border-2 border-ink bg-card overflow-hidden" aria-hidden="true">
+      <div className="h-4 mt-1 rounded-full border-2 border-line-strong bg-card overflow-hidden" aria-hidden="true">
         <div
           className={`h-full rounded-full transition-[width] duration-500 ${quiet ? 'bg-line' : 'bg-action'}`}
           style={{ width: `${Math.max(percentage, 3)}%` }}
@@ -166,8 +166,8 @@ export default function IPMPredictorPage() {
                   aria-pressed={isActive}
                   className={`min-h-[56px] flex flex-col items-center justify-center px-1 py-1.5 rounded-control border-2 transition-[background-color,border-color,transform] duration-150 active:translate-y-[1px] ${
                     isActive
-                      ? 'bg-action text-card border-ink shadow-hard-xs'
-                      : 'bg-card text-ink border-line hover:border-ink'
+                      ? 'bg-action text-card border-[color:var(--fill-outline)] shadow-hard-xs'
+                      : 'bg-card text-ink border-line hover:border-line-strong'
                   }`}
                 >
                   <span className="text-label font-extrabold">Grade {g}</span>
@@ -220,7 +220,7 @@ export default function IPMPredictorPage() {
                         <ol className="space-y-2 list-none m-0 p-0">
                           {prediction.predictedFocusAreas.filter((t) => t !== 'Other').map((topic, i) => (
                             <li key={topic} className="flex items-center gap-2.5">
-                              <span className="w-8 h-8 rounded-note flex items-center justify-center text-label font-extrabold bg-hl text-ink border-2 border-ink shrink-0 tabular-nums" aria-hidden="true">
+                              <span className="w-8 h-8 rounded-note flex items-center justify-center text-label font-extrabold bg-hl text-ink border-2 border-line-strong shrink-0 tabular-nums" aria-hidden="true">
                                 {i + 1}
                               </span>
                               <span className="text-body font-bold text-ink">{topic}</span>

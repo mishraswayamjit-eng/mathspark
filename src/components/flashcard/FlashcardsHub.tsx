@@ -85,7 +85,7 @@ function PowerBar({ distribution, total }: { distribution: number[]; total: numb
 function GoSquare() {
   return (
     <span
-      className="shrink-0 w-11 h-11 rounded-tile bg-action text-card border-2 border-ink shadow-hard-xs grid place-items-center [--icon-fill:transparent]"
+      className="shrink-0 w-11 h-11 rounded-tile bg-action text-card border-2 border-[color:var(--fill-outline)] shadow-hard-xs grid place-items-center [--icon-fill:transparent]"
       aria-hidden="true"
     >
       <Icon name="arrow-right" size={24} />
@@ -106,13 +106,13 @@ export const SpecialDeckCard = React.memo(function SpecialDeckCard({
   onClick: () => void;
 }) {
   return (
-    <Card pad="none" className="hover:border-ink transition-colors">
+    <Card pad="none" className="hover:border-line-strong transition-colors">
       <button
         type="button"
         onClick={onClick}
         className="flex items-center gap-3 w-full min-h-[72px] px-4 py-3 rounded-card text-left active:scale-[0.98] transition-transform"
       >
-        <span className="w-12 h-12 rounded-tile border-2 border-ink bg-soft grid place-items-center flex-shrink-0" aria-hidden="true">
+        <span className="w-12 h-12 rounded-tile border-2 border-line-strong bg-soft grid place-items-center flex-shrink-0" aria-hidden="true">
           <Icon name={SPECIAL_ICON[deck.id] ?? 'cards'} size={30} tone="sparky" />
         </span>
         <span className="flex-1 min-w-0">
@@ -122,7 +122,7 @@ export const SpecialDeckCard = React.memo(function SpecialDeckCard({
           </span>
         </span>
         {deck.dueCount > 0 && (
-          <span className="bg-star text-ink border-2 border-ink text-caption font-extrabold px-2 py-0.5 rounded-full tabular-nums">
+          <span className="bg-star text-ink border-2 border-[color:var(--fill-outline)] text-caption font-extrabold px-2 py-0.5 rounded-full tabular-nums">
             {deck.dueCount}
           </span>
         )}
@@ -258,7 +258,7 @@ export default function FlashcardsHub({ decks, stats, loading, fetchError, onOpe
                 {Array.from({ length: stats.maxNewPerDay }).map((_, i) => (
                   <span
                     key={i}
-                    className={`w-3 h-3 rounded-full border-2 ${i < stats.newCardsToday ? 'bg-action border-ink' : 'bg-card border-line'}`}
+                    className={`w-3 h-3 rounded-full border-2 ${i < stats.newCardsToday ? 'bg-action border-[color:var(--fill-outline)]' : 'bg-card border-line'}`}
                   />
                 ))}
               </div>
@@ -279,7 +279,7 @@ export default function FlashcardsHub({ decks, stats, loading, fetchError, onOpe
 
           {/* Streak multiplier badge */}
           {stats.streakMultiplier > 1 && (
-            <div className="flex items-center justify-center gap-2 bg-hint border-2 border-ink rounded-control px-3 py-2">
+            <div className="flex items-center justify-center gap-2 bg-hint border-2 border-line-strong rounded-control px-3 py-2">
               <Icon name="streak" size={22} tone="star" />
               <span className="text-label font-extrabold text-ink">{stats.streakMultiplier}x XP multiplier active</span>
             </div>

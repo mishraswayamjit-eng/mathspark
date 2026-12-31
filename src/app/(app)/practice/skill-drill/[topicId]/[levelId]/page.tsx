@@ -280,9 +280,9 @@ function DrillTrack({ total, currentIdx, answered }: { total: number; currentIdx
     >
       {Array.from({ length: total }, (_, i) => {
         const cls = i < done
-          ? 'h-3 border-2 border-ink bg-action'
+          ? 'h-3 border-2 border-[color:var(--fill-outline)] bg-action'
           : i === currentIdx
-            ? 'h-[18px] border-[2.5px] border-ink bg-hl'
+            ? 'h-[18px] border-[2.5px] border-line-strong bg-hl'
             : 'h-3 border-2 border-line bg-card';
         return <span key={i} aria-hidden="true" className={`block rounded-full transition-colors duration-300 ${cls}`} />;
       })}
@@ -748,9 +748,9 @@ export default function SkillDrillSessionPage() {
                     aria-disabled={unlocked ? undefined : true}
                     className={`min-h-[48px] flex items-center gap-1.5 px-4 rounded-full border-2 shrink-0 text-label font-extrabold transition-colors ${
                       isActive
-                        ? 'bg-action text-card border-ink shadow-hard-xs [--icon-fill:transparent]'
+                        ? 'bg-action text-card border-[color:var(--fill-outline)] shadow-hard-xs [--icon-fill:transparent]'
                         : unlocked
-                        ? 'bg-card text-ink border-line hover:border-ink'
+                        ? 'bg-card text-ink border-line hover:border-line-strong'
                         : 'bg-soft text-ink-muted border-line border-dashed cursor-not-allowed [--icon-fill:transparent]'
                     }`}
                     onClick={(e) => { if (!unlocked) e.preventDefault(); }}

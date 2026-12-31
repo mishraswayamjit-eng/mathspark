@@ -180,10 +180,9 @@ const QuestionCard = React.memo(function QuestionCard({
     if (!answered && key === markedKey)
       return `${base} bg-retry-soft border-dashed border-retry text-retry cursor-default`;
     if (!answered)
-      return `${base} bg-card border-ink text-ink shadow-hard-sm cursor-pointer hover:bg-action-soft ` +
-        'active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-xs';
+      return `${base} bg-card border-line-strong text-ink ui-edge ui-press cursor-pointer hover:bg-action-soft`;
     if (key === question.correctAnswer)
-      return `${base} bg-success-soft border-success text-success shadow-[3px_3px_0_var(--color-success)]`;
+      return `${base} bg-success-soft border-success text-success ui-edge [--btn-edge:var(--color-success)]`;
     if (key === selected)
       return `${base} bg-retry-soft border-retry text-retry`;
     return `${base} bg-card border-line text-ink-muted`;

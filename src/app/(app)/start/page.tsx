@@ -166,8 +166,8 @@ function ProgressDots({ step, answered }: { step: Step; answered: number }) {
           const question = i >= 1 && i <= QUIZ_LENGTH;
           const size = i === at ? 'w-5 h-5' : question ? 'w-3 h-3' : 'w-4 h-4';
           const look =
-            i < at ? 'bg-ink border-ink'
-            : i === at ? 'bg-action border-ink shadow-hard-xs'
+            i < at ? 'bg-ink border-line-strong'
+            : i === at ? 'bg-action border-[color:var(--fill-outline)] shadow-hard-xs'
             : 'bg-card border-line';
           return (
             <span key={i} className="relative h-6 grid place-items-center">
@@ -536,8 +536,8 @@ export default function StartPage() {
                   aria-label={`Grade ${g}`}
                   className={`flex flex-col items-center justify-center min-h-[72px] tab:min-h-[88px] rounded-tile border-2 transition-[background-color,border-color,box-shadow,transform] active:translate-y-0.5 active:shadow-hard-xs ${
                     selectedGrade === g
-                      ? 'bg-action border-ink text-white shadow-hard-sm'
-                      : 'bg-card border-line text-ink hover:border-ink'
+                      ? 'bg-action border-[color:var(--fill-outline)] text-white shadow-hard-sm'
+                      : 'bg-card border-line text-ink hover:border-line-strong'
                   }`}
                 >
                   <span className="text-caption font-bold" aria-hidden="true">Grade</span>

@@ -66,8 +66,8 @@ export default function HandsOnLessonsPage() {
                 {/* A row with a drawing from the lesson where the sticker would be. */}
                 <Link
                   href={`/learn/hands-on/${lesson.id}`}
-                  className={`w-full flex items-center gap-3 min-h-[104px] hover:border-ink transition-[border-color,transform] duration-150 active:scale-[0.98] ${cardClass({
-                    className: isStart ? 'border-ink shadow-hard' : '',
+                  className={`w-full flex items-center gap-3 min-h-[104px] hover:border-line-strong transition-[border-color,transform] duration-150 active:scale-[0.98] ${cardClass({
+                    className: isStart ? 'border-line-strong shadow-hard' : '',
                   })}`}
                 >
                   <span

@@ -481,7 +481,7 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
                 <span
                   key={pointsPopup.key}
                   aria-hidden="true"
-                  className="absolute -top-5 left-1/2 -translate-x-1/2 text-caption font-black text-ink bg-star border-2 border-ink rounded-full px-1.5 animate-xp-float"
+                  className="absolute -top-5 left-1/2 -translate-x-1/2 text-caption font-black text-ink bg-star border-2 border-[color:var(--fill-outline)] rounded-full px-1.5 animate-xp-float"
                 >
                   +{pointsPopup.points}
                 </span>
@@ -510,7 +510,7 @@ export default function QuizBlitzSession({ deckId, conceptId }: QuizBlitzSession
                 <span
                   key={d}
                   aria-hidden="true"
-                  className={`w-2.5 h-2.5 rounded-full border-2 ${d <= q.difficulty ? 'bg-ink border-ink' : 'bg-card border-line'}`}
+                  className={`w-2.5 h-2.5 rounded-full border-2 ${d <= q.difficulty ? 'bg-ink border-line-strong' : 'bg-card border-line'}`}
                 />
               ))}
             </div>

@@ -54,11 +54,11 @@ function ScoreTrend({ trend }: { trend: TestSummary[] }) {
       <h2 id="trend-title" className="font-display text-title text-ink">Score trend</h2>
       <figure className="m-0 grid gap-2">
         <div className="bg-paper border-2 border-line rounded-tile px-3 pt-3" aria-hidden="true">
-          <div className="h-32 flex items-end gap-2 border-b-2 border-ink">
+          <div className="h-32 flex items-end gap-2 border-b-2 border-line-strong">
             {points.map((p) => (
               <div key={p.id} className="flex-1 h-full flex items-end justify-center min-w-0">
                 <div
-                  className={`w-full max-w-[44px] rounded-t-note border-2 border-b-0 border-ink transition-[height] ${masteryBand(p.h).bar}`}
+                  className={`w-full max-w-[44px] rounded-t-note border-2 border-b-0 border-line-strong transition-[height] ${masteryBand(p.h).bar}`}
                   style={{ height: `${Math.max(3, p.h)}%` }}
                 />
               </div>

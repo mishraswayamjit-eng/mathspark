@@ -55,7 +55,7 @@ export default function StatsBar() {
   return (
     <section className="py-8 px-4 tab:px-8">
       <div className="max-w-[960px] mx-auto">
-        <div ref={ref} className="grid grid-cols-2 tab:grid-cols-4 bg-card border-2 border-ink rounded-card shadow-hard [&>*]:border-line [&>*:nth-child(odd)]:border-r-2 [&>*:nth-child(-n+2)]:border-b-2 tab:[&>*]:border-b-0 tab:[&>*]:border-r-2 tab:[&>*:last-child]:border-r-0">
+        <div ref={ref} className="grid grid-cols-2 tab:grid-cols-4 bg-card border-2 border-line-strong rounded-card shadow-hard [&>*]:border-line [&>*:nth-child(odd)]:border-r-2 [&>*:nth-child(-n+2)]:border-b-2 tab:[&>*]:border-b-0 tab:[&>*]:border-r-2 tab:[&>*:last-child]:border-r-0">
           <StatCard target={100000} suffix="+" label="Richly Researched Questions" color="text-ink" inView={inView} />
           <StatCard target={4}      suffix=" Yrs" label="of Real IPM Papers"       color="text-ink"  inView={inView} />
           <StatCard target={0}                    label="Hallucinated Answers"      color="text-ink"  inView={inView} />

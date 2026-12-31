@@ -145,9 +145,9 @@ export default function StepPlayer({ question, className }: StepPlayerProps) {
                 key={i}
                 className={`h-2.5 rounded-full border-2 motion-safe:transition-all motion-safe:duration-200 ${
                   i === current
-                    ? 'w-6 bg-action border-ink'
+                    ? 'w-6 bg-action border-[color:var(--fill-outline)]'
                     : i < current
-                    ? 'w-2.5 bg-ink border-ink'
+                    ? 'w-2.5 bg-ink border-line-strong'
                     : 'w-2.5 bg-card border-line'
                 }`}
               />

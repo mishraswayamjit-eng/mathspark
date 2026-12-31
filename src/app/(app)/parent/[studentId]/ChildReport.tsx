@@ -218,7 +218,7 @@ export default function ChildReport({ data, examGoal }: ChildReportProps) {
               <span className="text-caption font-bold text-ink min-h-[18px]">{count > 0 ? count : ''}</span>
               <div className="w-full relative bg-soft rounded-note h-16 border-2 border-line overflow-hidden">
                 <div
-                  className={`absolute bottom-0 left-0 right-0 bg-action motion-safe:transition-[height] ${count > 0 ? 'border-t-2 border-ink' : ''}`}
+                  className={`absolute bottom-0 left-0 right-0 bg-action motion-safe:transition-[height] ${count > 0 ? 'border-t-2 border-line-strong' : ''}`}
                   style={{ height: count > 0 ? `${Math.max(4, Math.round((count / maxBar) * 64))}px` : '0px' }}
                 />
               </div>
@@ -310,7 +310,7 @@ export default function ChildReport({ data, examGoal }: ChildReportProps) {
                   setCopied(true);
                   setTimeout(() => setCopied(false), 2000);
                 })}
-                className="w-full text-left flex items-center gap-3 bg-card hover:bg-soft border-2 border-line hover:border-ink rounded-control px-4 py-3 text-label text-ink transition-colors min-h-[48px]"
+                className="w-full text-left flex items-center gap-3 bg-card hover:bg-soft border-2 border-line hover:border-line-strong rounded-control px-4 py-3 text-label text-ink transition-colors min-h-[48px]"
               >
                 <span className="flex-1 min-w-0">{msg}</span>
                 <Icon name="share" size={20} tone="none" className="text-ink-muted" />

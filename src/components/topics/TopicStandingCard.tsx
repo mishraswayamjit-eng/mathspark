@@ -76,7 +76,7 @@ export default function TopicStandingCard({
           {standing ? (
             <div className={`ui-meter h-3 mt-4 ${tc.scope}`} role="img" aria-label={`${standing.pct}% of the way`}>
               <div
-                className="h-full bg-[repeating-linear-gradient(135deg,var(--t-deep)_0_3px,var(--t)_3px_6px)]"
+                className="h-full ui-hatch"
                 style={{ width: `${standing.pct}%` }}
               />
             </div>

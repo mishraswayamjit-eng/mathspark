@@ -140,8 +140,8 @@ export function FilterChip({
       aria-pressed={selected}
       className={`min-h-[48px] px-4 rounded-full text-label font-extrabold border-2 shrink-0 flex items-center gap-1.5 transition-[border-color,transform] duration-150 active:scale-[0.97] ${
         selected
-          ? 'bg-action-soft text-ink border-ink shadow-hard-xs [--icon-fill:var(--color-icon-action)]'
-          : 'bg-card text-ink border-line hover:border-ink [--icon-fill:transparent]'
+          ? 'bg-action-soft text-ink border-line-strong shadow-hard-xs [--icon-fill:var(--color-icon-action)]'
+          : 'bg-card text-ink border-line hover:border-line-strong [--icon-fill:transparent]'
       }`}
     >
       {selected ? <Icon name="check" size={18} /> : icon ? <Icon name={icon} size={20} /> : null}
@@ -275,7 +275,7 @@ export function ExpandCard({ open, onToggle, lead, meta, title, sub, foot, child
       id={id}
       className={cardClass({
         pad: 'none',
-        className: `min-w-0 ${open ? `border-ink shadow-hard ${spanWhenOpen ? 'tab:col-span-2' : ''}` : ''} ${className}`,
+        className: `min-w-0 ${open ? `border-line-strong shadow-hard ${spanWhenOpen ? 'tab:col-span-2' : ''}` : ''} ${className}`,
       })}
     >
       <button

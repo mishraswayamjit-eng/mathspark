@@ -101,7 +101,7 @@ export function SparkySays({ mood, caption }: { mood: SparkyMood; caption: strin
       <div className="flex-shrink-0" aria-hidden="true">
         <Sparky mood={mood} size={64} />
       </div>
-      <div className="flex-1 min-w-0 bg-card border-2 border-ink rounded-[16px_16px_16px_4px] px-3.5 py-3 text-body font-bold text-ink leading-snug [overflow-wrap:anywhere]">
+      <div className="flex-1 min-w-0 bg-card border-2 border-line-strong rounded-[16px_16px_16px_4px] px-3.5 py-3 text-body font-bold text-ink leading-snug [overflow-wrap:anywhere]">
         <p aria-live="polite" className={caption ? '' : 'sr-only'}>
           {caption}
         </p>
@@ -131,7 +131,7 @@ export function WorkPaneDock({ children, stick }: { children: ReactNode; stick: 
   return (
     <aside
       aria-label="Working pane"
-      className={`hidden tab:block min-[1180px]:order-1 bg-card border-2 border-ink rounded-card p-4 ${
+      className={`hidden tab:block min-[1180px]:order-1 bg-card border-2 border-line-strong rounded-card p-4 ${
         stick ? 'min-[1180px]:sticky min-[1180px]:top-4 min-[1180px]:max-h-[calc(100vh-32px)] min-[1180px]:overflow-y-auto' : ''
       }`}
     >

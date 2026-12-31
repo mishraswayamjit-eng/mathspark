@@ -106,7 +106,7 @@ export default function NextActionCard({ actions, surface, primaryOnly = false, 
           key={a.id}
           href={a.href}
           onClick={() => recordRecommendation('taken', a, surface)}
-          className="min-h-[56px] flex items-center gap-3 bg-card border-2 border-line rounded-card px-4 py-2 hover:border-ink transition-colors [--icon-fill:var(--color-icon-action)]"
+          className="min-h-[56px] flex items-center gap-3 bg-card border-2 border-line rounded-card px-4 py-2 hover:border-line-strong transition-colors [--icon-fill:var(--color-icon-action)]"
         >
           <span className="w-10 h-10 rounded-tile border-2 border-line bg-soft grid place-items-center shrink-0 text-ink" aria-hidden="true">
             <Icon name={actionIcon(a.actionType)} size={24} />

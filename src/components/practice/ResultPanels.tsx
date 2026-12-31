@@ -260,7 +260,7 @@ export function ResultPanel({
           onClick={() => setMoreOpen(!moreOpen)}
           aria-expanded={moreOpen}
           aria-controls={moreId}
-          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-card text-ink font-extrabold text-body flex items-center justify-between gap-2 hover:border-ink transition-colors"
+          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-card text-ink font-extrabold text-body flex items-center justify-between gap-2 hover:border-line-strong transition-colors"
         >
           <span className="inline-flex items-center gap-2"><Icon name="lightbulb" size={22} tone="hint" /> More help</span>
           <Icon name="chevron-down" size={20} tone="none" className={`transition-transform duration-200 ${moreOpen ? 'rotate-180' : ''}`} />
