@@ -124,6 +124,7 @@ button {
   }
   .ui-btn-quiet:hover { border-color: var(--quiet-line-hover); }
   .ui-btn-quiet:active { box-shadow: none; }
+  .ui-btn-quiet:disabled { text-decoration-line: none; }
 
   /* A button's edge on something that is not a .ui-btn (answer options, raised icon
      buttons, hand-made controls): the same shape (--button-edge) and colour
