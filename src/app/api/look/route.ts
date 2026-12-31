@@ -10,7 +10,11 @@ export const dynamic = 'force-dynamic';
  * POST /api/look: keep the child's look on this device.
  *
  * Body: { look: 'notebook' | 'world' }. Reply: { look } and the `ms_look` cookie
- * (HttpOnly, SameSite=Lax, path /, one year, Secure in production).
+ * (SameSite=Lax, path /, one year, Secure in production). Not HttpOnly: the page
+ * writes the same cookie at the moment of the pick and sends this with keepalive
+ * (src/lib/look/keep.ts), so the choice holds even if the child moves on before
+ * this answers. The server stays the judge of the value: only the two look names
+ * are accepted here, and getLook() ignores anything else in the cookie.
  *
  * No sign-in needed, on purpose: the chooser also appears during sign-up (/start),
  * before the child has an account. The cookie holds only the look's name, nothing
