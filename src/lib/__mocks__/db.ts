@@ -44,6 +44,16 @@ export const prisma = {
   },
   mockTest: {
     findMany: vi.fn(),
+    count: vi.fn(),
+  },
+  studentAnalytics: {
+    findUnique: vi.fn(),
+  },
+  contentView: {
+    findMany: vi.fn(),
+  },
+  lessonProgress: {
+    findMany: vi.fn(),
   },
   $transaction: vi.fn(),
 };

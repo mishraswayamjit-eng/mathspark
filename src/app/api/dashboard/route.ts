@@ -11,6 +11,7 @@ import { buildPracticeUrl, practiceUrlForNode } from '@/lib/brain/practiceUrl';
 import { loadStreakAttempts } from '@/lib/student/streakData';
 import { isExamReadinessShown } from '@/lib/examReadiness';
 import { nodeTopicRows } from '@/lib/student/nodeTopics';
+import { loadGradeAnswerCounts } from '@/lib/student/nodeCounts';
 
 /**
  * The weakest topic-tree node the child has started, from the Brain Engine's
@@ -117,8 +118,11 @@ export async function GET() {
       return NextResponse.json({ error: 'Student not found' }, { status: 404, headers: NO_STORE });
     }
 
-    // Keyed grades: one row per topic-tree node (null for Grade 4).
-    const nodeTopics = nodeTopicRows(analytics?.topicMastery, student.grade);
+    // Keyed grades: one row per topic-tree node (null for a grade with no keyed
+    // nodes). Answers per topic are counted from the Attempt rows, so they are
+    // right before Home has recomputed the stored analytics (as in the parent's report).
+    const answerCounts = await loadGradeAnswerCounts(studentId, student.grade);
+    const nodeTopics = nodeTopicRows(analytics?.topicMastery, student.grade, answerCounts);
 
     const topicMap = buildTopicNameMap(allTopics);
 

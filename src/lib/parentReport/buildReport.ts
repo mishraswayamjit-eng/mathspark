@@ -7,8 +7,12 @@
 // never disagree:
 //   - topics, "Mastered", strengths: the Progress page's topic rows
 //     (progressTopicRows over nodeTopicRows for a keyed grade such as Grade 5),
-//     banded by groupTopicsByBand / masteryBand
-//   - % right: overallRight over the Progress table (as on the Progress page)
+//     banded by groupTopicsByBand / masteryBand. Their answers are counted from
+//     the Attempt rows (`answerCounts`, each answer under one topic), so they do
+//     not wait for Home to recompute the Brain Engine's analytics
+//   - % right: from the same counts (every answer in the grade), so the topic
+//     rows never add up to more than it; overallRight over the Progress table
+//     when there are no counts (a grade with no topic tree)
 //   - streak and the week chart: the practice moments from loadStreakAttempts
 //     (answers plus finished Daily Challenges), counted in India-time days
 //   - "Solved": right answers ever (as on the Progress page)
@@ -19,7 +23,7 @@ import { FAMILY_TITLE, TOPIC_FAMILIES, topicFamily, type TopicFamily } from '@/d
 import { masteryBand, type MasteryBandId } from '@/lib/masteryBand';
 import { computeStreak, istDayNumber } from '@/lib/sharedUtils';
 import { computeWeeklyData, weeklyWindowStart } from '@/lib/studentDashboard';
-import { nodeTopicRows } from '@/lib/student/nodeTopics';
+import { nodeTopicRows, type GradeAnswerCounts } from '@/lib/student/nodeTopics';
 import {
   countInBand,
   groupTopicsByBand,
@@ -129,6 +133,11 @@ export interface ParentReportInput {
   gradeTopics: ReadonlyArray<{ id: string; name: string; attempted: number; correct: number }>;
   /** StudentAnalytics.topicMastery as stored (the Brain Engine's per-node numbers), or null. */
   storedNodeMastery: unknown;
+  /**
+   * The answers counted from the Attempt rows (loadGradeAnswerCounts). When
+   * given, the topic rows and % right come from these, not from the stored rows.
+   */
+  answerCounts?: GradeAnswerCounts | null;
   /** loadStreakAttempts(): every answer and finished Daily Challenge, newest first. */
   practiceMoments: ReadonlyArray<{ createdAt: Date }>;
   totalSolved: number;
@@ -180,10 +189,8 @@ export function buildParentReport(input: ParentReportInput): ParentReportData {
   const { now, student } = input;
 
   // ── Topics: exactly the rows and bands of the child's Progress page ──
-  const rows = progressTopicRows({
-    topics: input.gradeTopics,
-    nodeTopics: nodeTopicRows(input.storedNodeMastery, student.grade),
-  });
+  const nodeTopics = nodeTopicRows(input.storedNodeMastery, student.grade, input.answerCounts);
+  const rows = progressTopicRows({ topics: input.gradeTopics, nodeTopics });
   const groups = groupTopicsByBand(rows);
   const mastered = countInBand(groups, 'mastered');
   const started = rows.length - countInBand(groups, 'not_started');
@@ -247,7 +254,9 @@ export function buildParentReport(input: ParentReportInput): ParentReportData {
 
   return {
     student: { name: student.name, grade: student.grade },
-    overall: overallRight(input.gradeTopics),
+    overall: nodeTopics && input.answerCounts
+      ? overallRight([input.answerCounts.overall])
+      : overallRight(input.gradeTopics),
     stats: {
       totalSolved: Math.max(0, input.totalSolved),
       streakDays: computeStreak(input.practiceMoments.slice(), false, now),

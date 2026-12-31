@@ -105,6 +105,38 @@ export function matchesSubTopicKey(
 }
 
 /**
+ * The ONE topic-tree node an answered question counts under, or null when none
+ * of `nodes` takes it. Every per-topic count (Brain Engine mastery and topic
+ * facts, Home's nudges and next actions, the Progress page and the parent's
+ * report) places an answer with this, so an answer is never counted twice.
+ *
+ * The question's own `nodeId` wins when it names one of `nodes` in the same
+ * database topic: it is how the question bank files the question, and the
+ * practice picker (src/lib/adaptive.ts) serves a question with a `nodeId` only
+ * under that topic. A "Basic fraction addition" question filed under Fractions
+ * therefore counts under Fractions only, though its label also matches the key
+ * of Addition & Subtraction. Without a usable `nodeId` the label decides, and
+ * the first node in `nodes` order whose key matches (or that has no key) takes it.
+ */
+export function nodeIdForQuestion(
+  question: { topicId: string; subTopic: string | null | undefined; nodeId?: string | null },
+  nodes: ReadonlyArray<{ id: string; dbTopicId: string; subTopicKey?: string }>,
+): string | null {
+  const own = question.nodeId;
+  if (own) {
+    for (let i = 0; i < nodes.length; i++) {
+      if (nodes[i].id === own && nodes[i].dbTopicId === question.topicId) return own;
+    }
+  }
+  for (let i = 0; i < nodes.length; i++) {
+    const node = nodes[i];
+    if (node.dbTopicId !== question.topicId) continue;
+    if (!node.subTopicKey || matchesSubTopicKey(question.subTopic, node.subTopicKey)) return node.id;
+  }
+  return null;
+}
+
+/**
  * Whether a `gradeRange` tag covers a given grade. Content data files tag entries
  * with either an inclusive `[min, max]` pair (strategies, skill-drill levels) or
  * an enumerated grade list (stories) — both are always contiguous, so a single
