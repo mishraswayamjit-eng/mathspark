@@ -182,6 +182,7 @@ export function createLookKeeper({
   let kept = keptAtStart; // the look to go back to if a pick is refused
   let held = keptAtStart; // what the cookie holds now
   let ticket = 0;
+  let resent = false; // once per page load (React's development double effect asks twice)
 
   const writeOnly = (look: Look | null) => device?.writeCookie(lookCookieText(look, device.secure));
 
@@ -214,7 +215,8 @@ export function createLookKeeper({
     },
 
     async resendUnsaved() {
-      if (!device) return;
+      if (!device || resent) return;
+      resent = true;
       const waiting = unsavedLook(device);
       if (!waiting) return;
       // The cookie is the truth: if it holds another look, or none, the note is stale.

@@ -166,6 +166,15 @@ describe('the quiet retry on the next load', () => {
     expect(d.store.has(LOOK_UNSAVED_KEY)).toBe(false);
   });
 
+  it('re-sends once per page load, however often it is asked', async () => {
+    const d = fakeDevice({ cookie: 'world', unsaved: 'world' });
+    const send = vi.fn(async (): Promise<LookSaveResult> => 'offline');
+    const keeper = createLookKeeper({ device: d.device, send, kept: 'world' });
+    await keeper.resendUnsaved();
+    await keeper.resendUnsaved();
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+
   it('still offline: the note stays for next time', async () => {
     const d = fakeDevice({ cookie: 'world', unsaved: 'world' });
     await createLookKeeper({ device: d.device, send: async () => 'offline', kept: 'world' }).resendUnsaved();
