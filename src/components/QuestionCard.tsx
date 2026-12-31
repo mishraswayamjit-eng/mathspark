@@ -369,7 +369,7 @@ const QuestionCard = React.memo(function QuestionCard({
 
   if (stage) {
     return (
-      <div className="ui-card ui-card-pop animate-card-pop p-4 tab:p-7 lap:px-10 lap:py-8 grid gap-4 tab:gap-5 lap:gap-6">
+      <div className="ui-card ui-card-pop rounded-stage animate-card-pop p-4 tab:p-7 lap:px-10 lap:py-8 grid gap-4 tab:gap-5 lap:gap-6">
         {meta}
         <div className="grid gap-3">{questionBody}</div>
         {figureSlot}

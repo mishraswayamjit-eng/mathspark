@@ -13,6 +13,7 @@ import EmptyState from '@/components/ui/EmptyState';
 import Icon, { type IconName } from '@/components/ui/Icon';
 import TopicSticker from '@/components/ui/TopicSticker';
 import { WidePage } from '@/components/ui/PageColumn';
+import { topicClasses } from '@/data/topicColors';
 import type { NextAction } from '@/lib/brain/nextAction';
 import type { WhatsNextSuggestion } from '@/lib/whatsNext';
 import type { QuestionResult } from './constants';
@@ -47,6 +48,11 @@ export function ReviewIntroScreen({ count, onStart }: { count: number; onStart: 
     </WidePage>
   );
 }
+
+/** The end card's topic name: `--raised` is 0 in Notebook (muted ink) and 1 in Adventure (the topic's deep colour). */
+const END_TOPIC_COLOUR = {
+  color: 'color-mix(in srgb, var(--t-deep, var(--color-ink-muted)) calc(var(--raised) * 100%), var(--color-ink-muted))',
+} as const;
 
 /** One figure of the session-end card. */
 function Stat({ icon, value, label }: { icon: IconName; value: string; label: string }) {
@@ -167,7 +173,12 @@ export function SessionEndScreen({
 
           <div className="space-y-1">
             <h1 className="font-display text-display text-ink">Lesson complete!</h1>
-            {topicName ? <p className="text-label font-bold text-ink-muted">{topicName}</p> : null}
+            {/* The topic's name: muted in Notebook, in the topic's deep colour in Adventure.
+                A token cannot read the topic scope's --t-deep (it would resolve on the look's
+                root), so the look's --raised switch (0 / 1) mixes the two here. */}
+            {topicName ? (
+              <p className={`text-label font-bold ${topicId ? topicClasses(topicId).scope : ''}`} style={END_TOPIC_COLOUR}>{topicName}</p>
+            ) : null}
             {chapterName ? <p className="text-label font-bold text-ink-muted" data-testid="session-end-chapter">{chapterName}</p> : null}
             <p className="text-body font-bold text-ink">{line}</p>
           </div>
@@ -193,7 +204,7 @@ export function SessionEndScreen({
               <WhatsNextSheet suggestions={whatsNextSuggestions} />
             </div>
           ) : nextActions === null ? (
-            <div className="w-full min-h-[190px] rounded-card border-2 border-line bg-soft animate-pulse" aria-hidden="true" />
+            <div className="w-full min-h-[190px] rounded-card border-outline border-line bg-soft animate-pulse" aria-hidden="true" />
           ) : hasNextCard ? (
             <NextActionCard actions={nextActions} surface="session_end" />
           ) : null}
