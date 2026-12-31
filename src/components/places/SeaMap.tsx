@@ -17,6 +17,12 @@ import { PLACES } from './PlaceScene';
 // so it follows the pane it sits in, not the window): five in a row from 560px,
 // three over two below that. Works from 320px. The picture is decorative
 // (aria-hidden) unless given `label`.
+//
+// Tap areas: each label box sets `--map-reach-up` (from the top of the label to the
+// top of its island's art) and `--map-reach-w` (the island's width), in container
+// units so they follow the map's size. A link in `labels` can stretch an invisible
+// box over its island with them, so the whole island (art and label) is one link
+// (LearnHubWorld's IslandLink does).
 
 /** The order of the islands along the route (the Learn hub's family order). */
 export const MAP_ORDER: readonly TopicFamily[] = ['number', 'algebra', 'parts', 'comparing', 'shape'];
@@ -46,6 +52,15 @@ export const MAP_SPOTS: Readonly<Record<'wide' | 'narrow', Readonly<Record<Topic
 
 /** Island size: half width and half height of the sand, in map units. */
 const ISLAND = { rx: 74, ry: 22 } as const;
+/**
+ * How far the island's art reaches above the island's centre (its motif; the current
+ * island's gold pin reaches higher), and its whole width with the white surf, at scale 1.
+ */
+const ART = { up: 100, upHere: 145, w: (ISLAND.rx + 9) * 2 } as const;
+
+function cq(v: number, of: number): string {
+  return `${((v / of) * 100).toFixed(2)}cqw`;
+}
 
 export interface SeaMapProps {
   /** The place the child is at now: a gold ring and a pin. */
@@ -179,6 +194,7 @@ export default function SeaMap({ current = null, progress, labels, idle = false,
             const node = labels[fam];
             if (node === undefined || node === null) return null;
             const peb = progress?.[fam] !== undefined;
+            const up = fam === current ? ART.upHere : ART.up;
             const w = MAP_SPOTS.wide[fam];
             const n = MAP_SPOTS.narrow[fam];
             const style = {
@@ -186,6 +202,10 @@ export default function SeaMap({ current = null, progress, labels, idle = false,
               '--yw': pct(w.y + below(1, peb), WIDE.h),
               '--xn': pct(n.x, NARROW.w),
               '--yn': pct(n.y + below(0.92, peb), NARROW.h),
+              '--reach-uw': cq(below(1, peb) + up, WIDE.w),
+              '--reach-ww': cq(ART.w, WIDE.w),
+              '--reach-un': cq(below(0.92, peb) + up * 0.92, NARROW.w),
+              '--reach-wn': cq(ART.w * 0.92, NARROW.w),
             } as CSSProperties;
             return (
               <div key={fam} className={s.mapLabel} style={style} data-map-label={fam}>

@@ -5,7 +5,7 @@ import * as React from 'react';
 import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TOPIC_FAMILIES, type TopicFamily } from '@/data/topicColors';
-import PlaceScene, { PlaceEmblem, PLACES, PLACE_NAMES, resolvePlace } from '@/components/places/PlaceScene';
+import PlaceScene, { PlaceEmblem, PlaceSign, PLACES, PLACE_NAMES, resolvePlace } from '@/components/places/PlaceScene';
 import SeaMap, { MAP_ORDER, MAP_SPOTS, pebblesFor } from '@/components/places/SeaMap';
 import { placeVars } from '@/components/places/palette';
 import type { PlaceProps } from '@/components/places/shapes';
@@ -24,6 +24,15 @@ const html = <P,>(C: ComponentType<P>, props: P): string => renderToStaticMarkup
 const VARIANTS = ['hero', 'card', 'band', 'thumb', 'emblem'] as const;
 const DIR = path.resolve(__dirname, '..');
 const SOURCES = fs.readdirSync(DIR).filter((f) => /\.(tsx?|css)$/.test(f)).map((f) => ({ f, text: fs.readFileSync(path.join(DIR, f), 'utf8') }));
+
+describe('the hero signpost', () => {
+  it('a hero drawn with sign={false} has no words; PlaceSign carries the name as page text', () => {
+    for (const fam of TOPIC_FAMILIES) {
+      expect(html(PlaceScene, { family: fam, variant: 'hero', sign: false })).not.toContain('<text');
+      expect(html(PlaceSign, { family: fam })).toContain(`>${PLACE_NAMES[fam]}<`);
+    }
+  });
+});
 
 describe('place scenes', () => {
   it('has one place per topic family, each with its own name', () => {
@@ -177,6 +186,17 @@ describe('sea map', () => {
         expect(p.y + 60).toBeLessThan(h);
       }
     }
+  });
+
+  it('tells each label how far up and how wide its island reaches (for a 48px-plus tap area)', () => {
+    const out = html(SeaMap, { current: 'algebra', labels: { algebra: 'Algebra', number: 'Number' } });
+    const reach = (fam: string, v: string) => {
+      const m = out.match(new RegExp(`--${v}:([0-9.]+)cqw[^"]*"[^>]*data-map-label="${fam}"`)) || out.match(new RegExp(`data-map-label="${fam}"[^>]*--${v}:([0-9.]+)cqw`));
+      return m ? Number(m[1]) : NaN;
+    };
+    for (const v of ['reach-uw', 'reach-ww', 'reach-un', 'reach-wn']) expect(reach('number', v), v).toBeGreaterThan(5);
+    // the current island's pin stands higher, so its reach is taller
+    expect(reach('algebra', 'reach-uw')).toBeGreaterThan(reach('number', 'reach-uw'));
   });
 
   it('takes a spoken description when given one', () => {

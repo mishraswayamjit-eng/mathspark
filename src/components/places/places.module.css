@@ -66,6 +66,9 @@
   width: max-content;
   max-width: 34%;
   text-align: center;
+  /* A link's tap area over its island (see SeaMap.tsx): set per label, in cqw. */
+  --map-reach-up: var(--reach-un);
+  --map-reach-w: var(--reach-wn);
 }
 
 @container (min-width: 560px) {
@@ -82,5 +85,7 @@
     left: var(--xw);
     top: var(--yw);
     max-width: 19%;
+    --map-reach-up: var(--reach-uw);
+    --map-reach-w: var(--reach-ww);
   }
 }
