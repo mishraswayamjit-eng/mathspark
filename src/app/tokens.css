@@ -154,6 +154,10 @@
   --color-night-muted-rgb: 187 191 202;
   --color-piece-hover: #e0e7ff;
   --color-piece-hover-rgb: 224 231 255;
+  --color-sticker-edge: #1d2a4d;
+  --color-sticker-edge-rgb: 29 42 77;
+  --color-ring-mastered: #0e7653;
+  --color-ring-mastered-rgb: 14 118 83;
 
   /* Border Radius */
   --radius-note: 10px;
@@ -244,6 +248,7 @@
   --quiet-line-hover: var(--color-line-strong);
   --quiet-ink: var(--color-ink);
   --quiet-underline: none;
+  --doodle-display: contents;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -446,6 +451,10 @@
   --color-night-muted-rgb: 187 191 202;
   --color-piece-hover: #e0e7ff;
   --color-piece-hover-rgb: 224 231 255;
+  --color-sticker-edge: #1d2a4d;
+  --color-sticker-edge-rgb: 29 42 77;
+  --color-ring-mastered: #0e7653;
+  --color-ring-mastered-rgb: 14 118 83;
 
   /* Border Radius */
   --radius-note: 10px;
@@ -536,6 +545,7 @@
   --quiet-line-hover: var(--color-line-strong);
   --quiet-ink: var(--color-ink);
   --quiet-underline: none;
+  --doodle-display: contents;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -696,6 +706,10 @@
   --color-night-muted-rgb: 197 203 229;
   --color-piece-hover: #e0e7ff;
   --color-piece-hover-rgb: 224 231 255;
+  --color-sticker-edge: #ffffff;
+  --color-sticker-edge-rgb: 255 255 255;
+  --color-ring-mastered: #ffc233;
+  --color-ring-mastered-rgb: 255 194 51;
 
   /* Border Radius */
   --radius-note: 20px;
@@ -786,6 +800,7 @@
   --quiet-line-hover: transparent;
   --quiet-ink: var(--color-action);
   --quiet-underline: underline;
+  --doodle-display: none;
 
   /* Fonts (per look) */
   --font-note: Nunito;
