@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { NotebookOnly } from '@/lib/look/LookProvider';
 
 export const metadata: Metadata = {
   title: 'MathSpark — Adaptive Math Learning for IPM & Olympiad Prep',
@@ -7,5 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  // The front page is for grown-ups and sits outside the app shell: always the
+  // Notebook look, whatever look a child chose on this device.
+  return <NotebookOnly>{children}</NotebookOnly>;
 }
