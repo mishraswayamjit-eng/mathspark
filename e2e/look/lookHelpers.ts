@@ -3,9 +3,11 @@ import { expect, type APIRequestContext, type BrowserContext, type Page } from '
 // Shared pieces for the look tests (the Notebook and Adventure looks; in code the
 // second look is `world`). See src/lib/look/ and design/PLAYFUL-WORLD-BUILD-PLAN.md.
 //
-// The look chooser is behind the LOOK_CHOOSER switch, default off. CI runs with it
-// off, so every Adventure test asks the server first and skips itself when the
-// chooser is off. Nothing here writes to the database.
+// The look chooser is on unless LOOK_CHOOSER=off (a kill switch; unset means on).
+// CI's main E2E job pins it off, so the whole suite tests Notebook as before; the
+// `e2e-adventure` job builds with it unset (the production default) and runs
+// e2e/look. Every test here asks the server which state it is in and skips itself
+// when it does not apply. Nothing here writes to the database.
 
 export const LOOK_COOKIE = 'ms_look';
 
@@ -15,9 +17,10 @@ export const UNKIND_WORDS = /\b(Wrong|Incorrect|Failed|Error)\b/;
 let chooserState: boolean | null = null;
 
 /**
- * Is LOOK_CHOOSER on in the server under test? Asks POST /api/look with an empty
- * body: with the switch off it answers 503 and sets nothing; with it on the body
- * is refused (400) and nothing is set either. The answer is kept for the run.
+ * Is the chooser on in the server under test (LOOK_CHOOSER unset or anything but
+ * "off")? Asks POST /api/look with an empty body: with the switch off it answers
+ * 503 and sets nothing; with it on the body is refused (400) and nothing is set
+ * either. The answer is kept for the run.
  */
 export async function isChooserOn(request: APIRequestContext): Promise<boolean> {
   if (chooserState !== null) return chooserState;
