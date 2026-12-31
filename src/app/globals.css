@@ -752,18 +752,29 @@ button {
 
 /* ── Adventure motion ──────────────────────────────────────────────────────
    The motion that belongs to the Adventure look (design/looks/world/tokens.md,
-   Motion), driven by look tokens so Notebook gets none of it: each animation
-   reads a variable that is `none` in Notebook. Only under
+   Motion), driven by look tokens so Notebook gains nothing: each animation
+   reads a look variable whose Notebook value is `none` or Notebook's own
+   existing motion. Only under
    prefers-reduced-motion: no-preference; transform only; nothing a child reads
    moves. Sparky's 3.6s bob lives in src/components/Sparky.tsx (its own idle CSS).
 
    .here-ring, StopMark next   the gold "you are here" mark pulses three times on
-                               arrival (2.4s each), then stays still: --here-pulse */
+                               arrival (2.4s each), then stays still: --here-pulse
+   .animate-sparky-bounce      Sparky's idle loop on a wrapper: Notebook keeps its
+                               3.2s wobble, Adventure bobs (--sparky-idle-motion) */
 @media (prefers-reduced-motion: no-preference) {
   .here-ring,
   .shadow-stop-next {
     animation: var(--here-pulse, none);
   }
+  .animate-sparky-bounce,
+  .motion-safe\:animate-sparky-bounce {
+    animation: var(--sparky-idle-motion, sparky-idle 3.2s ease-in-out infinite);
+  }
+}
+@keyframes sparky-bob-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
 }
 @keyframes here-pulse {
   0%, 100% { transform: scale(1); }

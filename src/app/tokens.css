@@ -292,6 +292,7 @@
   --lesson-step-todo-ring: var(--color-line);
   --lesson-step-todo-style: dashed;
   --here-pulse: none;
+  --sparky-idle-motion: sparky-idle 3.2s ease-in-out infinite;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -632,6 +633,7 @@
   --lesson-step-todo-ring: var(--color-line);
   --lesson-step-todo-style: dashed;
   --here-pulse: none;
+  --sparky-idle-motion: sparky-idle 3.2s ease-in-out infinite;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -930,6 +932,7 @@
   --lesson-step-todo-ring: var(--color-line-strong);
   --lesson-step-todo-style: solid;
   --here-pulse: here-pulse 2.4s ease-in-out 3;
+  --sparky-idle-motion: sparky-bob-y 3.6s ease-in-out infinite;
 
   /* Fonts (per look) */
   --font-note: Nunito;
