@@ -28,7 +28,7 @@ import type { BandedTopic, ProgressTopic, TopicBandGroup } from '@/lib/student/p
 import { PageDoodle, ReadinessMeter, StatChip, WeekChart } from './progressParts';
 
 // The Progress screen without its data loading (page.tsx does that), so the dev
-// story page can show it with sample numbers. Notebook look, three layouts:
+// story page can show it with sample numbers. Both looks, three layouts:
 //
 //   Phone     one column: the switch to League, the headline numbers (ring and
 //             chips), this week, exam readiness, the topics by mastery band,
@@ -36,7 +36,7 @@ import { PageDoodle, ReadinessMeter, StatChip, WeekChart } from './progressParts
 //   Tablet    two panes: numbers, week, readiness and the note on the left;
 //             the topics on the right.
 //   Laptop    three areas: numbers | topics | Sparky's note, Lately and links.
-//             A pencil doodle in the corner (laptop only, decoration).
+//             A pencil doodle in the corner (laptop only, Notebook only, decoration).
 //
 // The topics stay grouped by mastery band, best band first: the count on the
 // hero ring is the count the child can see in the "Mastered" group. Each topic
@@ -160,12 +160,12 @@ const LINK_CLASS =
 
 /** "My progress | League": the two pages that share the Progress tab. */
 export function ProgressSwitch({ current }: { current: 'progress' | 'league' }) {
-  const on = `${LINK_CLASS} bg-card border-line-strong text-ink shadow-hard-xs`;
+  const on = `${LINK_CLASS} bg-card border-[color:var(--color-sticker-edge)] text-ink shadow-hard-xs`;
   const off = `${LINK_CLASS} border-transparent text-ink-muted hover:text-ink transition-colors`;
   return (
     <nav
       aria-label="Progress sections"
-      className="flex gap-1 bg-soft border-2 border-line rounded-control p-1 w-full max-w-[420px] [--icon-fill:transparent]"
+      className="flex gap-1 bg-soft border-2 border-[color:var(--card-line)] rounded-control p-1 w-full max-w-[420px] [--icon-fill:transparent]"
     >
       {current === 'progress' ? (
         <span aria-current="page" className={on}>My progress</span>
@@ -193,7 +193,7 @@ function MasteredRing({ mastered, total, pct }: { mastered: number; total: numbe
   return (
     <div className="relative w-28 h-28 shrink-0" role="img" aria-label={`${mastered} of ${total} topics mastered`}>
       <svg width="112" height="112" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="48" strokeWidth="2" className="fill-card stroke-ink" />
+        <circle cx="50" cy="50" r="48" strokeWidth="2" className="fill-card [stroke:var(--color-sticker-edge)]" />
         <circle cx="50" cy="50" r={RING_R} strokeWidth="9" className="fill-none stroke-soft" />
         {pct > 0 && (
           <circle
@@ -205,10 +205,10 @@ function MasteredRing({ mastered, total, pct }: { mastered: number; total: numbe
             strokeDashoffset={RING_LENGTH * (1 - pct / 100)}
             strokeLinecap="round"
             transform="rotate(-90 50 50)"
-            className="fill-none stroke-success"
+            className="fill-none [stroke:var(--color-ring-mastered)]"
           />
         )}
-        <circle cx="50" cy="50" r="36" strokeWidth="2" className="fill-none stroke-ink" />
+        <circle cx="50" cy="50" r="36" strokeWidth="2" className="fill-none [stroke:var(--color-sticker-edge)]" />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center" aria-hidden="true">
         <span className="font-display text-display text-ink leading-none">{mastered}</span>
@@ -247,7 +247,7 @@ function BandGroup({ group }: { group: TopicBandGroup }) {
       <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 min-h-[32px]">
         <MasteryDots band={band.id} />
         <span className="sr-only">: </span>
-        <span className="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-full border-2 border-line bg-card text-caption font-extrabold text-ink">
+        <span className="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-full border-2 border-[color:var(--card-line)] bg-card text-caption font-extrabold text-ink">
           {topics.length}
         </span>
       </h3>
@@ -405,7 +405,7 @@ export default function ProgressView({ data, lately }: ProgressViewProps) {
               return (
                 <li key={i} className="flex items-center gap-3">
                   <span
-                    className="w-11 h-11 rounded-tile bg-soft border-2 border-line grid place-items-center text-ink shrink-0"
+                    className="w-11 h-11 rounded-tile bg-soft border-2 border-[color:var(--card-line)] grid place-items-center text-ink shrink-0"
                     aria-hidden="true"
                   >
                     <Icon name="book" size={26} tone="sparky" />
