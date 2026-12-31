@@ -3,7 +3,7 @@ import { getNextQuestionWithLadder } from '@/lib/adaptive';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { parseUnknownArray } from '@/lib/jsonFields';
 import { logError } from '@/lib/logger';
-import { withVisual } from '@/lib/figures/lookup';
+import { loadLookupSoon } from '@/lib/figures/lazyLookup';
 import { checkPracticeAccess, practiceBlockBody } from '@/lib/tierGate';
 import { chapterForPractice } from '@/lib/chapters/offer';
 
@@ -36,9 +36,12 @@ export async function GET(req: Request) {
     if (blocked) return NextResponse.json(practiceBlockBody(blocked), { status: 403 });
 
     const chapter = chapterParam ? chapterForPractice(topicId, subTopic, chapterParam) : null;
-    const { question: q, ladder, servedAgain } = chapter
-      ? await getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence, chapter)
-      : await getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence);
+    const picking = chapter
+      ? getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence, chapter)
+      : getNextQuestionWithLadder(studentId, topicId, excludeIds, subTopic, confidence);
+    // The figures, narration and fixes (about 8 MB of JSON) load while the
+    // database reads above are in flight, not before them (src/lib/figures/lazyLookup.ts).
+    const [{ question: q, ladder, servedAgain }, { withVisual }] = await Promise.all([picking, loadLookupSoon()]);
 
     if (!q) {
       return NextResponse.json({ error: 'No more questions available' }, { status: 404 });

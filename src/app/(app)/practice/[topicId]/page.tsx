@@ -49,6 +49,7 @@ import type { LadderInfo } from '@/lib/practice/ladderTypes';
 import { ladderAfterAnswer } from '@/lib/practice/ladder';
 import { TOPIC_TREE } from '@/data/topicTree';
 import { chapterForPractice } from '@/lib/chapters/offer';
+import { fetchWithRetry, isAbortError } from '@/lib/practice/fetchWithRetry';
 
 /** How long an open question can sit untouched before the tutor says something, once. */
 const IDLE_SECONDS = 40;
@@ -60,6 +61,17 @@ const IDLE_SECONDS = 40;
  * a slow save from holding the child up.
  */
 const PREFETCH_WAIT_MS = 800;
+
+/**
+ * How long the loading screen shows before a calm "still getting it" line is
+ * added. The question fetch itself is tried up to three times (about twenty
+ * seconds in all, see src/lib/practice/fetchWithRetry.ts) before the
+ * "try again" screen.
+ */
+const SLOW_LOAD_MS = 4000;
+
+/** A single try with a time limit: for side requests whose failure is already handled kindly. */
+const ONE_TRY = { timeoutsMs: [8000] } as const;
 
 /** Where answers given offline wait until they can be sent. */
 const ATTEMPT_QUEUE_KEY = 'mathspark_attempt_queue';
@@ -228,8 +240,22 @@ export default function PracticePage() {
   // Feature 1: count wrong attempts per question → trigger stuck-coach on 2nd miss.
   const wrongCountByQuestionRef = useRef<Map<string, number>>(new Map());
   const [showCoach, setShowCoach] = useState(false);
-  // Fetch with 5s timeout + retry tracking
+  // The next question could not be fetched, even after the automatic tries:
+  // the kind "try again" screen shows.
   const [fetchRetry, setFetchRetry] = useState(false);
+  // The loading screen has been up a few seconds: a calm "still getting it" line.
+  const [slowLoading, setSlowLoading] = useState(false);
+  // "Try again" is fetching: a second tap does nothing (no question added twice).
+  const retryInFlightRef = useRef(false);
+  // The fetch ahead that is still running (it never rejects), and whether the
+  // last one gave up after all its tries. Moving on waits for it rather than
+  // sending a second request alongside it.
+  const prefetchPromiseRef = useRef<Promise<void> | null>(null);
+  const prefetchFailedRef = useRef(false);
+  // Goes up each time the lesson starts again: a fetch from the old lesson is ignored.
+  const fetchGenRef = useRef(0);
+  // Aborted when the page closes, so no fetch keeps trying for a page that is gone.
+  const pageAbortRef = useRef<AbortController | null>(null);
   // The fetch that did not work was the first question of a restarted lesson
   // ("Practise again"): Retry starts that lesson again.
   const retryRestartsRef = useRef(false);
@@ -342,13 +368,26 @@ export default function PracticePage() {
   const [sessionQuestionsAnswered, setSessionQuestionsAnswered] = useState(0);
   const sessionQuestionsAnsweredRef             = useRef(0);
 
+  // One controller for the life of the page (made again if React mounts it twice).
+  useEffect(() => {
+    const controller = new AbortController();
+    pageAbortRef.current = controller;
+    return () => controller.abort();
+  }, []);
+
   // Fetch one adaptive question from the server.
   // Passes the full set of seen question IDs so the server excludes them too.
   //
   // Resolves with the question, or with `null` when the server says there are
   // no more questions (HTTP 404). REJECTS when the question could not be
-  // fetched at all (no connection, a timeout, signed out, a server hiccup):
-  // that is never "the lesson is finished", so callers show the Retry screen.
+  // fetched at all (no connection, every try timed out, signed out, a server
+  // hiccup): that is never "the lesson is finished", so callers show the
+  // Retry screen. It also rejects (with an AbortError) when the page closes.
+  //
+  // A slow or failed try is tried again by itself (up to three tries, about
+  // twenty seconds) before anything rejects. Trying again is safe: the route
+  // only reads, and the address (with the seen ids) is built once, so a try
+  // that was given up on can never put a question on screen.
   const fetchOneAdaptive = useCallback(async (): Promise<Question | null> => {
     const sid = studentIdRef.current;
     if (!sid) return null;
@@ -357,17 +396,7 @@ export default function PracticePage() {
     const confidence = confidenceRef.current;
     const confidenceEncoded = confidence === 'low' || confidence === 'high' ? `&confidence=${confidence}` : '';
     const url = `/api/questions/next?topicId=${topicId}${subTopicEncoded}${chapterEncoded}${confidenceEncoded}${excludeParam ? `&exclude=${excludeParam}` : ''}`;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    let res: Response;
-    try {
-      res = await fetch(url, { signal: controller.signal });
-    } catch (err) {
-      // No connection, or the five seconds ran out.
-      clearTimeout(timer);
-      throw err;
-    }
-    clearTimeout(timer);
+    const res = await fetchWithRetry(url, {}, { signal: pageAbortRef.current?.signal });
     // The server's "no more questions": the one case that ends the lesson.
     if (res.status === 404) return null;
     if (res.status === 401) {
@@ -418,13 +447,16 @@ export default function PracticePage() {
   const prefetchNext = useCallback(() => {
     if (isFetchingRef.current || prefetchRef.current) return;
     isFetchingRef.current = true;
-    const run = () => {
+    prefetchFailedRef.current = false;
+    const gen = fetchGenRef.current;
+    const run = (): Promise<void> =>
       fetchOneAdaptive().then((q) => {
+        // The lesson started again meanwhile: this question belongs to the old one.
+        if (gen !== fetchGenRef.current) return;
         // Picked before the child answered the confidence question: fetch again with it.
         if (discardPrefetchRef.current) {
           discardPrefetchRef.current = false;
-          run();
-          return;
+          return run();
         }
         // Reject the prefetch if it's already in our seen set (race with DB timing)
         if (q && seenQuestionIdsRef.current.has(q.id)) {
@@ -433,16 +465,20 @@ export default function PracticePage() {
           prefetchRef.current  = q;
         }
         isFetchingRef.current = false;
-      }).catch(() => {
-        // The fetch ahead did not work. Nothing is shown for that: the question
-        // is fetched again when the child moves on, and a miss there brings up
-        // the Retry screen.
+      }).catch((err) => {
+        if (gen !== fetchGenRef.current) return;
+        // The fetch ahead did not work, even after its tries. Nothing is shown
+        // for that now: moving on shows the Retry screen (or, if the fetch had
+        // already finished by then, fetches again).
         discardPrefetchRef.current = false;
         prefetchRef.current   = null;
+        prefetchFailedRef.current = !isAbortError(err);
         isFetchingRef.current = false;
       });
-    };
-    run();
+    const running: Promise<void> = run().finally(() => {
+      if (prefetchPromiseRef.current === running) prefetchPromiseRef.current = null;
+    });
+    prefetchPromiseRef.current = running;
   }, [fetchOneAdaptive]);
 
   // BUG 1 FIX: Register each new question in the seen-IDs set the moment it is displayed.
@@ -460,6 +496,15 @@ export default function PracticePage() {
       setFetchRetry(false);
     }
   }, [phase, qIndex, reviewIndex]);
+
+  // The loading screen has been up a few seconds (the fetch is still trying):
+  // add the calm "still getting it" line. Starts again after "Try again".
+  useEffect(() => {
+    setSlowLoading(false);
+    if (phase !== 'loading' || fetchRetry) return;
+    const timer = setTimeout(() => setSlowLoading(true), SLOW_LOAD_MS);
+    return () => clearTimeout(timer);
+  }, [phase, fetchRetry]);
 
   // Keep heartbeatPhaseRef in sync so the interval callback knows whether to fire.
   useEffect(() => {
@@ -874,9 +919,15 @@ export default function PracticePage() {
 
     // First question from the adaptive engine. A 404 means the topic has no
     // questions; anything else that is not OK means it could not be loaded.
+    // Tried up to three times (about twenty seconds) before the "didn't load" screen.
     let topicIsEmpty = false;
+    const signal = pageAbortRef.current?.signal;
     const fetchFirst = (): Promise<PracticeQuestion> =>
-      fetch(`/api/questions/next?topicId=${topicId}${subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : ''}${chapterEncoded}`)
+      fetchWithRetry(
+        `/api/questions/next?topicId=${topicId}${subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : ''}${chapterEncoded}`,
+        {},
+        { signal },
+      )
         .then((r) => {
           if (r.status === 404) topicIsEmpty = true;
           // Signed out: the child signs in again and comes back.
@@ -891,16 +942,21 @@ export default function PracticePage() {
     const loadFirst = async (): Promise<{ q: Question; linked: boolean }> => {
       if (wantLinked) {
         try {
-          const r = await fetch(
+          const r = await fetchWithRetry(
             `/api/questions/explain?questionId=${encodeURIComponent(teachId)}` +
             `&topicId=${encodeURIComponent(topicId)}` +
             (subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : ''),
+            {},
+            { ...ONE_TRY, signal },
           );
           if (r.ok) {
             const q = (await r.json()) as Question;
             if (q && q.id === teachId) return { q, linked: true };
           }
-        } catch { /* ordinary practice below */ }
+        } catch (err) {
+          // The page closed: stop here. Anything else: ordinary practice below.
+          if (isAbortError(err)) throw err;
+        }
       }
       const q = await fetchFirst();
       if (q.chapterAllSeen === true) setChapterAllSeen(true);
@@ -911,10 +967,12 @@ export default function PracticePage() {
 
     Promise.all([
       // Gate check — fails open (allowed: true) so API errors never block students
-      fetch('/api/usage/check')
+      // (One try with a time limit, so a slow check can never hold the lesson up.)
+      fetchWithRetry('/api/usage/check', {}, { ...ONE_TRY, signal })
         .then((r) => r.ok ? r.json() : { allowed: true, used: 0, limit: 0, trial: null })
         .catch((err) => { logError('[practice] usage check', err); return { allowed: true, used: 0, limit: 0, trial: null }; }),
-      fetch('/api/topics').then((r) => { if (!r.ok) throw new Error('Topics fetch failed'); return r.json(); }),
+      fetchWithRetry('/api/topics', {}, { signal })
+        .then((r) => { if (!r.ok) throw new Error('Topics fetch failed'); return r.json(); }),
       loadFirst(),
     ])
       .then(([usageData, topics, first]: [{ allowed: boolean; used: number; limit: number; trial: TrialStatus | null }, Array<{ id: string; name: string }>, { q: Question; linked: boolean }]) => {
@@ -957,6 +1015,8 @@ export default function PracticePage() {
         prefetchNext();
       })
       .catch((err) => {
+        // The page closed (or React set it up twice in development): nothing to show.
+        if (isAbortError(err)) return;
         logError('[practice] init fetch', err);
         setLoadFailed(!topicIsEmpty);
         setPhase('error');
@@ -1027,16 +1087,24 @@ export default function PracticePage() {
         // BUG 1 FIX: Validate the prefetched question is not a duplicate before using it.
         const prefetched = prefetchRef.current;
         const prefetchedIsValid = prefetched && !seenQuestionIdsRef.current.has(prefetched.id);
-        prefetchRef.current   = null;
-        isFetchingRef.current = false;
+        // The fetch ahead is still running: wait for it (the loading screen
+        // covers the gap) instead of sending a second request beside it.
+        const inFlight = !prefetchedIsValid && isFetchingRef.current ? prefetchPromiseRef.current : null;
+        const gen = fetchGenRef.current;
 
-        if (prefetchedIsValid) {
-          setQuestions((prev) => [...prev, prefetched!]);
-          setQIndex(nextIdx);
-          setPhase('answering');
-        } else {
-          // Fetch now (loading state covers the gap)
+        // Shows the kind "try again" screen.
+        const offerRetry = () => {
+          retryRestartsRef.current = false;
+          setFetchRetry(true);
           setPhase('loading');
+          isAdvancingRef.current = false;
+        };
+
+        // Fetches the next question now (tried up to three times by itself).
+        const fetchNow = () => {
+          prefetchRef.current   = null;
+          isFetchingRef.current = false;
+          prefetchFailedRef.current = false;
           fetchOneAdaptive().then((q) => {
             if (!q) {
               // The topic has no more questions: the lesson ends here, with
@@ -1052,14 +1120,42 @@ export default function PracticePage() {
             setQIndex(nextIdx);
             setPhase('answering');
           }).catch((err) => {
+            if (isAbortError(err)) return; // the page closed
             logError('[practice] fetch adaptive question', err);
             // The question could not be fetched: offer Retry. Never "Lesson
             // Complete!", which is only for a lesson that really is finished.
-            retryRestartsRef.current = false;
-            setFetchRetry(true);
-            setPhase('loading');
-            isAdvancingRef.current = false;
+            offerRetry();
           });
+        };
+
+        if (prefetchedIsValid) {
+          prefetchRef.current   = null;
+          isFetchingRef.current = false;
+          setQuestions((prev) => [...prev, prefetched!]);
+          setQIndex(nextIdx);
+          setPhase('answering');
+        } else if (inFlight) {
+          setPhase('loading');
+          inFlight.then(() => {
+            if (gen !== fetchGenRef.current) return;
+            const ready = prefetchRef.current;
+            if (ready && !seenQuestionIdsRef.current.has(ready.id)) {
+              prefetchRef.current = null;
+              setQuestions((prev) => [...prev, ready]);
+              setQIndex(nextIdx);
+              setPhase('answering');
+            } else if (prefetchFailedRef.current) {
+              // It already used all its tries: straight to "try again".
+              prefetchFailedRef.current = false;
+              offerRetry();
+            } else {
+              fetchNow();
+            }
+          });
+        } else {
+          // Fetch now (loading state covers the gap)
+          setPhase('loading');
+          fetchNow();
         }
       }
     }
@@ -1320,7 +1416,9 @@ export default function PracticePage() {
     track('similar_question_requested', { topicId, questionId: originQuestion.id });
 
     const excludeParam = Array.from(seenQuestionIdsRef.current).join(',');
-    fetch(
+    // Tried again by itself when slow or failing (a read only, safe to repeat);
+    // if every try fails, the kind "no similar one right now" line shows.
+    fetchWithRetry(
       `/api/questions/similar` +
       `?questionId=${originQuestion.id}` +
       `&subTopic=${encodeURIComponent(originQuestion.subTopic)}` +
@@ -1328,6 +1426,8 @@ export default function PracticePage() {
       `&difficulty=${originQuestion.difficulty}` +
       `&wasCorrect=${wasOriginCorrect}` +
       `&exclude=${excludeParam}`,
+      {},
+      { signal: pageAbortRef.current?.signal },
     )
       .then((r) => (r.ok ? r.json() : null))
       .then((q: Question | null) => {
@@ -1355,7 +1455,11 @@ export default function PracticePage() {
           topicId, originalId: originQuestion.id, bonusId: q.id,
         });
       })
-      .catch((err) => { logError('[practice] fetch similar question', err); setBonusMode('unavailable'); });
+      .catch((err) => {
+        if (isAbortError(err)) return; // the page closed
+        logError('[practice] fetch similar question', err);
+        setBonusMode('unavailable');
+      });
   }
 
   function handleBonusAnswer(key: AnswerKey) {
@@ -1468,6 +1572,10 @@ export default function PracticePage() {
     setSpeedRemaining(SPEED_DRILL_MS);
     if (speedTimerRef.current) { clearInterval(speedTimerRef.current); speedTimerRef.current = null; }
     sessionSavedRef.current = false;
+    // A fetch still running for the old lesson is ignored when it lands.
+    fetchGenRef.current     += 1;
+    prefetchPromiseRef.current = null;
+    prefetchFailedRef.current  = false;
     prefetchRef.current      = null;
     isFetchingRef.current    = false;
     isAdvancingRef.current   = false;
@@ -1484,8 +1592,9 @@ export default function PracticePage() {
       setPhase('answering');
       prefetchNext();
     }).catch((err) => {
-      // The first question of the new lesson could not be fetched: offer Retry
-      // (which starts the lesson again) instead of leaving the child waiting.
+      if (isAbortError(err)) return; // the page closed
+      // The first question of the new lesson could not be fetched, even after
+      // its tries: offer Retry (which starts the lesson again).
       logError('[practice] restart lesson', err);
       retryRestartsRef.current = true;
       setFetchRetry(true);
@@ -1512,16 +1621,26 @@ export default function PracticePage() {
             </p>
             <div className="w-full max-w-sm space-y-3">
               <Button full onClick={() => {
+                // A second tap while this one is fetching does nothing.
+                if (retryInFlightRef.current) return;
                 setFetchRetry(false);
                 isAdvancingRef.current = false;
                 // The lesson was being started again: do that again, from the top.
                 if (retryRestartsRef.current) { resetLesson(); return; }
+                // A fresh start: the normal loading screen, and the full set of tries again.
+                retryInFlightRef.current = true;
+                const gen = fetchGenRef.current;
                 fetchOneAdaptive().then((q) => {
+                  if (gen !== fetchGenRef.current) return;
                   if (!q) { finishMainLesson(); return; }
                   setQuestions((prev) => [...prev, q]);
                   setQIndex((prev) => prev + 1);
                   setPhase('answering');
-                }).catch((err) => { logError('[practice] retry fetch adaptive', err); setFetchRetry(true); });
+                }).catch((err) => {
+                  if (isAbortError(err)) return; // the page closed
+                  logError('[practice] retry fetch adaptive', err);
+                  setFetchRetry(true);
+                }).finally(() => { retryInFlightRef.current = false; });
               }}>
                 Try again
               </Button>
@@ -1537,6 +1656,10 @@ export default function PracticePage() {
               <Sparky mood="thinking" size={100} />
             </div>
             <p className="text-body text-ink-muted font-semibold">Loading your lesson…</p>
+            {/* After a few seconds: a calm line while the fetch keeps trying by itself. */}
+            <p role="status" className="text-body text-ink-muted text-center">
+              {slowLoading ? 'Still getting your next question…' : ''}
+            </p>
           </>
         )}
       </div>
