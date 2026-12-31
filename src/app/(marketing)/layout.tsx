@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { NotebookOnly } from '@/lib/look/LookProvider';
 
 export const metadata: Metadata = {
-  title: 'MathSpark — Adaptive Math Learning for IPM & Olympiad Prep',
+  title: 'MathSpark — Maths Practice & IPM Prep for Grades 4–5',
   description:
-    'India\'s smartest IPM & Olympiad prep — adaptive AI tutoring, 100,000+ questions, real exam simulations. Built by competitive math champions.',
+    'Adaptive maths practice and IPM exam prep for Grades 4–5: over 5,000 questions with hints and step-by-step solutions, past IPM papers, and Sparky, an AI maths tutor.',
 };
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {

@@ -1,7 +1,7 @@
 {
   "name": "MathSpark — Maths Practice & IPM Prep",
   "short_name": "MathSpark",
-  "description": "Fun, safe maths learning and IPM exam prep for children in Grades 2 to 9",
+  "description": "Fun, safe maths practice and IPM exam prep for children in Grades 4–5",
   "start_url": "/home",
   "display": "standalone",
   "background_color": "#f2f7fc",

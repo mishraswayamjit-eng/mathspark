@@ -82,7 +82,7 @@ export default function HeroDemo() {
       )}
       <div className="tape bg-card border-outline border-line-strong rounded-card p-5 tab:p-6 shadow-pop">
         <div className="flex items-center justify-between gap-3 mb-3">
-          <span className="ui-chip">Real IPM question</span>
+          <span className="ui-chip">IPM practice question</span>
           {!answered && (
             <span className="text-caption font-bold text-ink-muted">Tap to answer</span>
           )}

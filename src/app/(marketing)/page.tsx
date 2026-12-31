@@ -27,7 +27,7 @@ const PLANS = [
   {
     id: 'starter', name: 'Starter', icon: 'rocket' as IconName, monthly: 500,
     popular: false,
-    features: ['2,505+ practice questions','1 hour / day','3-level hint system','Step-by-step solutions','5 AI tutor chats / day','Progress tracking'],
+    features: ['5,000+ practice questions','1 hour / day','3-level hint system','Step-by-step solutions','5 AI tutor chats / day','Progress tracking'],
   },
   {
     id: 'advanced', name: 'Advanced', icon: 'streak' as IconName, monthly: 1500,
@@ -41,16 +41,17 @@ const PLANS = [
   },
 ];
 
+// Every line here must be true of the app today: no user numbers, quotes or
+// ratings (there are no users yet), no question count above what the Grade 4
+// and 5 banks hold, and nothing that says the AI tutor cannot be wrong.
 const COMPARISON_ROWS = [
-  ['Availability',            '2–3 hours/week, fixed schedule',        '24/7 — whenever your child is ready'],
-  ['Personalisation',         "One tutor's experience and instinct",   'AI tracking accuracy, speed & misconceptions across 21 topics'],
-  ['Feedback speed',          'After the session or next class',        'Instant — within 1 second of every answer'],
-  ['Question bank',           "Limited to tutor's preparation",        '100,000+ richly researched questions, auto-adapting'],
-  ['Real exam practice',      "Depends on tutor's access to papers",   'Full IPM 2016–2019 papers with timed simulation'],
-  ['Misconception tracking',  'Tutor may miss patterns',               'AI flags repeated errors across sessions automatically'],
-  ['Parent visibility',       'Ask the tutor, hope they remember',     'Weekly email report with exact strengths, gaps & study plan'],
-  ['Makes tutor MORE effective', '—',                                  'Child arrives at sessions with gaps already identified'],
-  ['Cost',                    '₹6,000–8,000/month (3 hrs/week)',       'A fraction — and works alongside your tutor'],
+  ['Availability',            '2–3 hours a week, fixed schedule',      'Any time your child is ready'],
+  ['Personalisation',         "One tutor's experience and instinct",   "Questions picked from your child's own recent answers, topic by topic"],
+  ['Feedback speed',          'After the session or next class',        'Straight after every answer'],
+  ['Question bank',           "Limited to tutor's preparation",        'Over 5,000 questions for Grades 4–5'],
+  ['Real exam practice',      "Depends on tutor's access to papers",   'Past IPM papers, timed like the real exam'],
+  ['Parent visibility',       'Ask the tutor',                          'A parent dashboard and a weekly email'],
+  ['Cost',                    'Paid by the hour',                       'Free to start, and works alongside your tutor'],
 ];
 
 const HOW_IT_WORKS = [
@@ -58,40 +59,50 @@ const HOW_IT_WORKS = [
     body: 'Answer the question above. No sign up, no email — just see how it feels to learn with MathSpark.' },
   { n: '02', title: '2-minute start',
     body: 'Pick your grade and answer 5 quick questions. No timer. We find out what your child already knows and start from there.' },
-  { n: '03', title: 'Daily 15-minute practice',
-    body: 'Gamified lessons with streaks, XP, and badges. Adaptive questions with 3-level hints and solutions.' },
+  { n: '03', title: 'A short practice each day',
+    body: "Ten questions at your child's level, with hints, step-by-step solutions, streaks and XP." },
   { n: '04', title: 'Mock tests, then improve',
-    body: 'Full IPM simulations with detailed analytics. Track score improvement week over week.' },
+    body: 'Timed IPM-style tests and past papers, with results by topic so you can see what to practise next.' },
 ];
 
 const DIFFERENT: Array<{ icon: IconName; tone: IconTone; title: string; body: string }> = [
-  { icon: 'lightbulb', tone: 'hint', title: 'Adaptive AI That Learns Your Child',
-    body: 'Tracks accuracy, speed, and misconceptions across 21 topics. Serves questions in the sweet spot — challenging enough to grow, easy enough not to frustrate.' },
-  { icon: 'check', tone: 'success', title: 'Zero Hallucination. Every Answer Verified.',
-    body: '100,000+ questions built from real IPM papers and official answer keys. No AI guessing — no wrong answers ever reach your child.' },
-  { icon: 'streak', tone: 'star', title: '3x More Practice Than Worksheets',
-    body: 'Gamified streaks, XP, and encouragement keep children practising 93% of the time. Mixed-topic practice doubles retention.' },
+  { icon: 'lightbulb', tone: 'hint', title: 'Practice that fits your child',
+    body: "Questions are picked from your child's own recent answers: hard enough to grow, easy enough not to frustrate." },
+  { icon: 'check', tone: 'success', title: 'Practice answers checked in advance',
+    body: 'Every answer in graded practice is checked before a child sees it, and marking follows fixed rules, not AI. Sparky, our AI tutor, explains and coaches, and like any AI it can sometimes make mistakes.' },
+  { icon: 'streak', tone: 'star', title: 'Kind, and a little like a game',
+    body: 'Streaks, XP and gentle words keep practice short and regular. A miss gets a hint and one more go, never a telling-off.' },
 ];
 
 const FEATURES: Array<{ icon: IconName; title: string; body: string }> = [
-  { icon: 'paper', title: 'Real IPM Exam Simulation',
-    body: 'Full 40-question, 60-minute mock tests matching exact IPM format with actual 2016–2019 papers.' },
-  { icon: 'target', title: 'Adaptive Difficulty Engine',
-    body: '70% at current level, 20% review, 10% stretch. Difficulty adjusts in real-time to keep your child in flow.' },
+  { icon: 'paper', title: 'Past IPM papers',
+    body: 'Past IPM papers, timed like the real exam, with your results afterwards.' },
+  { icon: 'target', title: 'Difficulty that moves with your child',
+    body: 'A little easier after a few misses, a little harder after a run of right answers.' },
   { icon: 'chat', title: 'Sparky: AI Maths Tutor',
-    body: 'Never gives answers — asks guiding questions using the Socratic method to build real mathematical thinking.' },
-  { icon: 'mail', title: 'Weekly Parent Reports',
-    body: 'Every Sunday: accuracy trends, strongest topics, exact gaps. Share with your tutor — no login required.' },
-  { icon: 'search', title: 'Misconception Mapping',
-    body: 'Tracks error patterns and explains exactly why wrong answers are wrong. Addresses root causes automatically.' },
-  { icon: 'clock', title: 'Speed Drills',
-    body: 'Timed drills matching real IPM pace — 90 seconds per question. Builds speed, accuracy, and exam confidence.' },
+    body: 'Your child can ask Sparky about any maths question. Sparky explains, checks working (even a photo of it) and can walk through a full answer. Like any AI it can make mistakes, and chats never count towards marks.' },
+  { icon: 'mail', title: 'Weekly Parent Email',
+    body: 'Once a week: what moved up, what was practised and what helps next. The parent dashboard has the detail.' },
+  { icon: 'search', title: 'Common-mistake notes',
+    body: 'On many questions, a short note explains the slip that usually leads to a wrong choice.' },
+  { icon: 'clock', title: 'Skill Drills',
+    body: 'Short drills on one skill at a time, to build speed and accuracy for the exam.' },
 ];
 
-const TESTIMONIALS = [
-  { quote: "Our private tutor charges ₹1,800/hour and she's excellent. But she can't be there every morning. MathSpark fills that gap — he practices daily, and his mock scores jumped from 58% to 79% in three weeks.", city: 'Parent, Mumbai' },
-  { quote: "I used to spend weekends going through worksheets, not knowing if we were focusing on the right topics. Now MathSpark's weekly report tells me exactly what she needs. It's changed our weekend study completely.", city: 'Parent, Pune' },
-  { quote: "My son used to dread math worksheets. Now he asks to 'play MathSpark' every morning before school. His tutor noticed the difference within two weeks. The streak system is magic — 23 days and counting.", city: 'Parent, Bangalore' },
+// What a child actually does in one practice session, in order. Built from what
+// the app does today (src/components/practice/: ten questions, the help ladder,
+// "Explain it to me", Sparky, XP and streaks).
+const SESSION_STEPS: Array<{ icon: IconName; tone: IconTone; title: string; body: string }> = [
+  { icon: 'target', tone: 'action', title: 'Ten questions at their level',
+    body: "Each one is picked from your child's recent answers in that topic." },
+  { icon: 'hint', tone: 'hint', title: 'A miss gets a hint',
+    body: 'A kind word, the first hint and one more go. Only the first answer counts.' },
+  { icon: 'lightbulb', tone: 'sparky', title: 'Stuck? See the working',
+    body: 'On many questions, "Explain it to me" shows the working step by step.' },
+  { icon: 'chat', tone: 'action', title: 'Ask Sparky',
+    body: 'The AI tutor explains in a different way when your child wants more help.' },
+  { icon: 'streak', tone: 'star', title: 'Finish with a streak',
+    body: 'XP and the day streak go up, ready for tomorrow.' },
 ];
 
 const RESEARCH: Array<{ icon: IconName; journal: string; year: string; title: string; body: string; authors: string }> = [
@@ -105,7 +116,7 @@ const RESEARCH: Array<{ icon: IconName; journal: string; year: string; title: st
     authors: 'Rohrer, Dedrick, Hartwig & Cheung (2020).' },
   { icon: 'badge', journal: 'Educational Psychology Review', year: '2020',
     title: 'Gamification Boosts Learning & Motivation',
-    body: 'Meta-analysis found gamification produces effect sizes of g = 0.49 for learning outcomes and g = 0.36 for motivation. Students spend 93% of time on-task with gamified maths.',
+    body: 'Meta-analysis found gamification produces effect sizes of g = 0.49 for learning outcomes and g = 0.36 for motivation.',
     authors: 'Sailer & Homner (2020).' },
 ];
 
@@ -173,13 +184,13 @@ export default function LandingPage() {
         <div className={`${WRAP} grid gap-12 tab:grid-cols-2 tab:gap-10 lap:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lap:gap-20 items-center pt-10 pb-16 tab:pt-14 lap:pt-20 lap:pb-24`}>
           <div className="min-w-0">
             <h1 className="font-display text-display tab:text-stage lap:text-board text-ink leading-[1.12] mb-4">
-              Try a real IPM question<br />
+              Try an IPM practice question<br />
               <Highlight wipe>right now.</Highlight>
             </h1>
             <p className="text-ink-muted text-body lap:text-question leading-relaxed mb-3 max-w-[34rem]">
               No sign up. No email. Just tap an answer and see how adaptive maths practice works.
             </p>
-            <p className="text-ink text-label font-extrabold mb-8">For Grades 4 and 5 right now.</p>
+            <p className="text-ink text-label font-extrabold mb-8">For Grades 4–5 right now.</p>
             <div className="flex flex-col gap-3 lap:flex-row">
               <Link href="/start" className={buttonClass({ className: 'flex-1 min-h-[56px] gap-2' })}>
                 Start practising, free
@@ -253,7 +264,7 @@ export default function LandingPage() {
               <Link href="/start" className={buttonClass({ className: 'px-8 min-h-[56px]' })}>
                 Start the free 5-question quiz
               </Link>
-              <p className="text-ink-muted text-caption mt-3">Takes 2 minutes. No sign up needed. For Grades 4 and 5 right now.</p>
+              <p className="text-ink-muted text-caption mt-3">Takes 2 minutes. No sign up needed. For Grades 4–5 right now.</p>
             </div>
           </SectionFade>
         </div>
@@ -321,7 +332,7 @@ export default function LandingPage() {
       <section id="parents" className="py-16 tab:py-20 border-t-2 border-dashed border-line">
         <div className={WRAP}>
           <SectionFade>
-            <SectionHeading line={<>Even ₹2,000/hour tutors can&apos;t adapt in real-time, track every misconception, or be available at 6 AM when your child is sharpest.</>}>
+            <SectionHeading line="A good tutor is a gift. MathSpark is there between sessions, whenever your child is ready.">
               How MathSpark compares to private tutoring
             </SectionHeading>
           </SectionFade>
@@ -358,7 +369,7 @@ export default function LandingPage() {
                   <tr className="bg-soft border-b-2 border-line-strong">
                     <th className="text-left px-4 py-3"><span className="sr-only">Feature</span></th>
                     <th className="px-4 py-3 text-ink-muted font-bold text-center text-label">
-                      Private Tutor<br /><span className="font-normal text-caption text-ink-muted">₹1,500–2,000/hr</span>
+                      Private Tutor
                     </th>
                     <th className="px-4 py-3 text-ink font-extrabold text-center text-label bg-action-soft">MathSpark</th>
                   </tr>
@@ -396,24 +407,30 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Testimonials */}
+          {/* One practice session, step by step */}
           <div className="mt-20">
             <SectionFade>
-              <SectionHeading>What parents are saying</SectionHeading>
+              <SectionHeading line="What your child does in one short practice session.">
+                A practice session, step by step
+              </SectionHeading>
             </SectionFade>
-            <div className="grid gap-6 tab:grid-cols-2 lap:grid-cols-3">
-              {TESTIMONIALS.map((t, i) => (
-                <SectionFade key={t.city} delay={i * 100} className="h-full">
-                  <Card pad="lg" pop={i === 0} className="h-full flex flex-col">
-                    <div className="flex gap-1 mb-3 text-ink" aria-hidden="true">
-                      {[0, 1, 2, 3, 4].map((k) => <Icon key={k} name="star" size={20} tone="star" />)}
-                    </div>
-                    <p className="text-ink-muted text-label leading-relaxed italic flex-1">&ldquo;{t.quote}&rdquo;</p>
-                    <p className="text-ink text-caption mt-4 font-bold">— {t.city}</p>
-                  </Card>
-                </SectionFade>
+            <ol className="grid gap-6 tab:grid-cols-2 lap:grid-cols-5">
+              {SESSION_STEPS.map((s, i) => (
+                <li key={s.title} className={i === SESSION_STEPS.length - 1 ? 'tab:col-span-2 lap:col-span-1' : undefined}>
+                  <SectionFade delay={i * 80} className="h-full">
+                    <Card pad="lg" pop={i === 0} className="h-full flex gap-4 lap:flex-col">
+                      <IconTile name={s.icon} tone={s.tone} />
+                      <div className="min-w-0">
+                        <h3 className="text-ink font-extrabold text-body mb-1.5 leading-tight">
+                          <span className="sr-only">Step {i + 1}: </span>{s.title}
+                        </h3>
+                        <p className="text-ink-muted text-label leading-relaxed">{s.body}</p>
+                      </div>
+                    </Card>
+                  </SectionFade>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
 
           {/* Research */}
@@ -504,7 +521,7 @@ export default function LandingPage() {
                 See it for yourself in 2 minutes.
               </h2>
               <p className="text-ink-muted text-body mb-6 max-w-[32rem] mx-auto tab:mx-0">
-                Pick your grade, answer 5 questions, and get a personalised learning path. No sign up needed. For Grades 4 and 5 right now.
+                Pick your grade, answer 5 questions, and see where to start. No sign up needed. For Grades 4–5 right now.
               </p>
               <Link href="/start" className={buttonClass({ className: 'px-8 min-h-[56px]' })}>
                 Start the free quiz
@@ -522,9 +539,9 @@ export default function LandingPage() {
           <span aria-hidden="true"><Sparky size={30} mood="hello" /></span>
           <span className="text-white font-display text-title">MathSpark</span>
         </div>
-        <p className="text-white/80 text-caption mb-1">Built by mathletes and educationists for IPM &amp; Olympiad aspirants.</p>
+        <p className="text-white/80 text-caption mb-1">Maths practice and IPM exam prep for Grades 4–5.</p>
         <p className="text-white/80 text-caption mb-5">
-          100,000+ researched questions · 4 years of real papers · Zero hallucination · Adaptive AI
+          Over 5,000 questions · Past IPM papers · Practice answers checked in advance · Sparky, an AI tutor
         </p>
         <div className="flex flex-wrap justify-center items-center gap-x-5 tab:gap-x-6 text-white/90 text-label font-bold mb-5 [&>a]:inline-flex [&>a]:items-center [&>a]:min-h-[48px]">
           {MONETIZATION_ENABLED && (
