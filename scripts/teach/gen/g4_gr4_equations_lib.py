@@ -181,9 +181,40 @@ def shuffled(qid, salt, choices, right=0):
     return rotated, rotated.index(choices[right])
 
 
+def EQ(say, id, equation, vals=None):
+    """The beat that writes a word problem as its equation (Phase 2 of the Grade 4 Living Maths plan,
+    design/living-maths/G4-PLAN.md section 5), put before the working the lesson already had, so the
+    equations board can solve it.
+
+    With no `vals` the lesson carries a check (lesson(..., var, value)) and the checker proves the
+    line. When the question asks for something other than the letter (so the lesson cannot carry
+    that check), pass the letter's value in `vals`: the line is proved here with it put in (E) and
+    goes on the board as a label, and the lesson must also write "<letter> = <value>" where its
+    working reaches it (see `reach`).
+
+    The beat is marked so that adding it does not move the stable rotation of the lesson's asks
+    (spread_answers counts beats without it), and the mark is taken off there."""
+    op = W(id, equation) if vals is None else E(id, equation, vals)
+    beat = B(say, op)
+    beat["_added"] = True
+    return beat
+
+
+def reach(id, letter, value):
+    """The line "<letter> = <value>", checked, where the lesson's own working reaches the letter's
+    value: the equations board hands back to the lesson from there."""
+    return E(id, "%s = %s" % (letter, value), {letter: value})
+
+
 def spread_answers(qid, script):
     """Rotate each hand-written ask in a stable way, so the right choice is not always first."""
-    for i, beat in enumerate(script["beats"]):
+    i = -1
+    for beat in script["beats"]:
+        if beat.pop("_added", False):
+            if beat.get("ask"):
+                raise ValueError("%s: an added equation beat has no ask" % qid)
+            continue
+        i += 1
         ask = beat.get("ask")
         if not ask or ask.get("kind") != "choose":
             continue
