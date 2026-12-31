@@ -211,7 +211,7 @@ describe('LOOK_CHOOSER on', () => {
     expect(html).toContain(`href="${LESSON.href}"`);
     expect(html).toContain('Start the lesson');
     expect(html).not.toContain('tape');
-    expect(html).toContain('data-scene-placeholder="parts"');
+    expect(html).toContain('data-place="parts"');
   });
 
   it('a Notebook child with the switch on still gets the Notebook card', () => {

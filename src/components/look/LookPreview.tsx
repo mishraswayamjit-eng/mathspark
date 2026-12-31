@@ -5,7 +5,7 @@ import TopicSticker from '@/components/ui/TopicSticker';
 import { buttonClass } from '@/components/ui/Button';
 import { cardClass } from '@/components/ui/Card';
 import { topicFamilyClasses } from '@/data/topicColors';
-import { HeroScenePlaceholder } from '@/components/home/HomeHeroScene';
+import PlaceScene from '@/components/places/PlaceScene';
 import type { Look } from '@/lib/look/looks';
 
 // The small live preview on each chooser card (design/looks/world/chooser.html
@@ -59,7 +59,7 @@ function AdventurePreview() {
       className={`relative block h-[250px] tab:h-[280px] overflow-hidden rounded-card ${ALGEBRA.bgWash} text-left`}
     >
       <span className="absolute inset-x-0 top-0 h-[150px]">
-        <HeroScenePlaceholder family="algebra" />
+        <PlaceScene family="algebra" variant="card" />
       </span>
       <span className="absolute left-4 bottom-4 block w-[min(240px,70%)] rounded-card bg-card p-3.5 shadow-card">
         <span className={`flex items-center gap-2 text-caption font-extrabold ${ALGEBRA.textDeep}`}>
