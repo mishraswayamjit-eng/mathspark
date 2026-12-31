@@ -15,6 +15,10 @@
 // with HCF & LCM, Triangles with Area and Angles) from reading as weight 0.
 // Extra-practice topics (topicTree `extra`) always weigh 0.
 //
+// Owner's tiers: where src/data/examEmphasis.ts lists a grade (Grade 5 today), each
+// topic's weight is its tier's level, nudged by the figure above so the data still
+// orders topics inside a tier (never across tiers), then scaled to add up to 1.
+//
 // `examWeight` in topicTree.ts is NOT changed: it also builds the mock-test
 // blueprints, and replacing it is an owner decision (design/next-level/ipm-readiness.md,
 // decision 2d). This table is used for recommendations only.
@@ -22,6 +26,7 @@
 import { getTopicsForGrade, TOPIC_TREE } from '@/data/topicTree';
 import type { TopicNode } from '@/data/topicTree';
 import { PAST_PAPER_COUNTS, PAST_PAPER_GRADES } from '@/data/pastPaperCounts';
+import { EXAM_TIERS, TIER_LEVEL } from '@/data/examEmphasis';
 
 /** Share of the weight that comes from the past papers, when they are used. */
 export const PAST_PAPER_SHARE = 0.7;
@@ -29,6 +34,12 @@ export const PAST_PAPER_SHARE = 0.7;
 export const MIN_FILED = 100;
 /** Most unfiled past-paper questions, as a share of the filed ones, before they are not used. */
 export const MAX_UNFILED_SHARE = 0.1;
+
+/**
+ * How far the figures can move a topic inside its tier: the heaviest topic by the
+ * figures gets its tier's level x (1 + this). Smaller than the gap between tiers.
+ */
+export const TIER_DATA_SPREAD = 0.15;
 
 export interface ExamWeightRow {
   nodeId: string;
@@ -41,6 +52,8 @@ export interface ExamWeightRow {
   pastPaperShare: number;
   /** 0-1 share of the grade's topicTree examWeight. */
   syllabusShare: number;
+  /** The weight from the figures alone (past papers and syllabus), before the owner's tiers. */
+  dataWeight: number;
   /** The weight Home ranks by, 0-1; the grade's exam topics add up to 1. */
   weight: number;
   /** 1 = the heaviest exam topic of the grade. Extra topics come last. */
@@ -92,10 +105,29 @@ export function examWeightTable(grade: number): ExamWeightRow[] {
       papers: pyq && count ? count.papers : 0,
       pastPaperShare,
       syllabusShare,
+      dataWeight: weight,
       weight,
       rank: 0,
     };
   });
+
+  // The owner's tiers, where the grade has them.
+  const tiers = EXAM_TIERS[grade];
+  if (tiers) {
+    let top = 0;
+    for (const r of rows) if (r.dataWeight > top) top = r.dataWeight;
+    let sum = 0;
+    for (const r of rows) {
+      const tier = tiers[r.nodeId];
+      if (r.dataWeight <= 0 || !tier) continue;
+      r.weight = TIER_LEVEL[tier] * (1 + TIER_DATA_SPREAD * (top > 0 ? r.dataWeight / top : 0));
+      sum += r.weight;
+    }
+    // A topic the tiers do not list keeps its figure; the listed ones share what is left.
+    let unlisted = 0;
+    for (const r of rows) if (r.dataWeight > 0 && !tiers[r.nodeId]) unlisted += r.dataWeight;
+    if (sum > 0) for (const r of rows) if (r.dataWeight > 0 && tiers[r.nodeId]) r.weight = (r.weight / sum) * (1 - unlisted);
+  }
 
   rows.sort((a, b) => {
     if (a.weight !== b.weight) return b.weight - a.weight;

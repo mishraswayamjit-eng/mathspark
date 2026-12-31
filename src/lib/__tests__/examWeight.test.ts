@@ -1,3 +1,4 @@
+import { EXAM_TIERS } from '@/data/examEmphasis';
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
@@ -54,18 +55,32 @@ describe('exam weights for recommendations', () => {
     }
   });
 
-  it('put Grade 5 Numbers & Place Value first and the basic operations near the bottom', () => {
-    const rows = examWeightTable(5).filter((r) => r.weight > 0);
-    expect(rows[0].nodeId).toBe('gr5_placevalue');
-    const median = rows[Math.floor(rows.length / 2)].weight;
-    expect(examWeightOf('gr5_operations1')).toBeLessThan(median);
-    expect(examWeightOf('gr5_operations2')).toBeLessThan(median);
+  it('by the figures alone, Grade 5 Numbers & Place Value is first and a topic with no filed question is never 0', () => {
+    const row = (id: string) => examWeightTable(5).find((r) => r.nodeId === id)!;
     // 0.7 x past-paper share + 0.3 x worksheet share, e.g. Numbers & Place Value: 38/347 and 0.06.
-    expect(examWeightOf('gr5_placevalue')).toBeCloseTo(0.7 * (38 / 347) + 0.3 * 0.06, 6);
+    expect(row('gr5_placevalue').dataWeight).toBeCloseTo(0.7 * (38 / 347) + 0.3 * 0.06, 6);
+    expect(row('gr5_divisibility').dataWeight).toBeCloseTo(0.3 * 0.04, 6);
+    for (const r of examWeightTable(5)) expect(row('gr5_placevalue').dataWeight).toBeGreaterThanOrEqual(r.dataWeight);
   });
 
-  it('give a topic with no filed past-paper question its syllabus part only, never 0', () => {
-    expect(examWeightOf('gr5_divisibility')).toBeCloseTo(0.3 * 0.04, 6);
-    expect(examWeightOf('gr5_divisibility')).toBeGreaterThan(0);
+  it("follows the owner's Grade 5 tiers: core, then Divisibility/Triangles/Integers, then the Grade 4 overlap, then the basic operations", () => {
+    const w = examWeightOf;
+    const core = ['gr5_equations', 'gr5_squares', 'gr5_profitloss', 'gr5_hcflcm', 'gr5_interest', 'gr5_variation',
+      'gr5_angles', 'gr5_speed', 'gr5_algebra', 'gr5_bodmas', 'gr5_sequences'];
+    const nearCore = ['gr5_divisibility', 'gr5_triangles', 'gr5_integers'];
+    const overlap = ['gr5_placevalue', 'gr5_fractions', 'gr5_decimals', 'gr5_percentage', 'gr5_area'];
+    const min = (ids: string[]) => Math.min(...ids.map(w));
+    const max = (ids: string[]) => Math.max(...ids.map(w));
+    expect(min(core)).toBeGreaterThan(max(nearCore));
+    expect(min(nearCore)).toBeGreaterThan(max(overlap));
+    expect(min(overlap)).toBeGreaterThan(w('gr5_operations2'));
+    expect(w('gr5_operations2')).toBeGreaterThan(w('gr5_operations1'));
+    expect(w('gr5_operations1')).toBeGreaterThan(0);
+    // "Slightly lower" than the core: within a fifth of the lightest core topic.
+    expect(max(nearCore)).toBeGreaterThan(min(core) * 0.8);
+    // Every Grade 5 exam topic has a tier, and the figures still order topics inside a tier.
+    for (const r of examWeightTable(5)) if (r.dataWeight > 0) expect(EXAM_TIERS[5][r.nodeId], r.nodeId).toBeDefined();
+    expect(w('gr5_equations')).toBeGreaterThan(w('gr5_algebra'));
+    expect(w('gr5_placevalue')).toBeGreaterThan(w('gr5_decimals'));
   });
 });

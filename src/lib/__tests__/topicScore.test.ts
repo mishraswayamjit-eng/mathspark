@@ -76,11 +76,12 @@ describe('Sia as the old rules saw her (the owner\'s screen)', () => {
     const { all, then } = home(SIA_AS_SEEN);
     for (const a of all) expect(EASY_OPS).not.toContain(a.nodeId);
     // Before: Decimal Fractions (tried once), Multiplication & Division, Addition & Subtraction.
-    expect(then.map((t) => t.topicId)).toEqual(['gr5_placevalue', 'gr5_fractions', 'gr5_area']);
+    // Now: the owner's core topics first (src/data/examEmphasis.ts), then her stale overlap topic.
+    expect(then.map((t) => t.topicId)).toEqual(['gr5_variation', 'gr5_sequences', 'gr5_decimals']);
     expect(then.map((t) => t.reason)).toEqual([
-      'Last practised 20 days ago, and it came up in every one of the last 10 IPM papers.',
       '2 of your last 5 answers were tricky, and it came up in every one of the last 10 IPM papers.',
-      '2 of your last 5 answers were tricky, and it came up in 9 of the last 10 IPM papers.',
+      '2 of your last 5 answers were tricky, and it came up in every one of the last 10 IPM papers.',
+      'Last practised 14 days ago, and it came up in 9 of the last 10 IPM papers.',
     ]);
   });
 
@@ -96,7 +97,7 @@ describe('Sia as the old rules saw her (the owner\'s screen)', () => {
   it('nudges a spaced review only with the real number of days, and not for a topic already on screen', () => {
     const scored = scoresOf(SIA_AS_SEEN);
     const reviews = pickReviewTopics(scored);
-    expect(reviews.map((t) => [t.nodeId, t.daysSince])).toEqual([['gr5_placevalue', 20], ['gr5_decimals', 14]]);
+    expect(reviews.map((t) => [t.nodeId, t.daysSince])).toEqual([['gr5_decimals', 14], ['gr5_placevalue', 20]]);
     const nudges = buildNudges({
       now: new Date('2026-12-31T05:00:00Z'),
       masteries: [],
@@ -111,7 +112,7 @@ describe('Sia as the old rules saw her (the owner\'s screen)', () => {
     const onScreen = home(SIA_AS_SEEN).then.map((t) => t.topicId);
     const shown = nudges.filter((n) => !n.topicId || onScreen.indexOf(n.topicId) === -1);
     expect(shown.map((n) => n.message)).toEqual([
-      'You last practised Decimal Fractions 14 days ago. Want a quick refresher?',
+      'You last practised Numbers & Place Value 20 days ago. Want a quick refresher?',
     ]);
   });
 });
@@ -133,13 +134,13 @@ describe('a Sia-like child: strong on Equations and Speed, middling Fractions an
   it('shows the missed question, a review, a gap and a heavy new topic, from three families', () => {
     const { hero, then } = home(SIA_LIKE);
     expect(hero.nodeId).toBe('gr5_squares');
-    expect(then.map((t) => t.topicId)).toEqual(['gr5_placevalue', 'gr5_fractions', 'gr5_area']);
+    expect(then.map((t) => t.topicId)).toEqual(['gr5_placevalue', 'gr5_profitloss', 'gr5_hcflcm']);
     expect(then.map((t) => t.title)).toEqual([
       'Quick review: Numbers & Place Value',
-      'Keep going with Fractions',
-      'Start Area & Perimeter',
+      'Start Profit & Loss',
+      'Start HCF & LCM',
     ]);
-    expect(then[2].reason).toBe('New for you, and it came up in 9 of the last 10 IPM papers.');
+    expect(then[2].reason).toBe('New for you, and it came up in every one of the last 10 IPM papers.');
   });
 
   it('would not hold the operations back for a child who is not strong on what builds on them', () => {
@@ -186,10 +187,10 @@ describe('a brand-new Grade 5 child', () => {
   it('starts gently on the heaviest IPM topic, then three more from different families', () => {
     const { hero, then } = home(NEW_CHILD);
     expect(hero.ruleId).toBe('new_start');
-    expect(hero.nodeId).toBe('gr5_placevalue');
+    expect(hero.nodeId).toBe('gr5_equations');
     expect(hero.reason).toBe("Let's try a few questions together so Sparky can find the best next step for you.");
     // Decimal Fractions is the second "number" topic (the cap is two), Percentage would be next.
-    expect(then.map((t) => t.topicId)).toEqual(['gr5_fractions', 'gr5_area', 'gr5_decimals']);
+    expect(then.map((t) => t.topicId)).toEqual(['gr5_squares', 'gr5_profitloss', 'gr5_hcflcm']);
     for (const t of then) {
       expect(t.title.startsWith('Start ')).toBe(true);
       expect(t.reason.startsWith('New for you')).toBe(true);
@@ -220,11 +221,11 @@ describe('a child who has mastered everything', () => {
   it('is offered review by decay: the long-unpractised heavy topics first, with the days said', () => {
     const { all } = home(MASTERED);
     expect(all[0].ruleId).toBe('review_idle');
-    // Fractions (25 days, heavy) before Percentage (30 days, lighter), then Area (16 days).
-    expect(all.slice(0, 3).map((a) => a.nodeId)).toEqual(['gr5_fractions', 'gr5_percentage', 'gr5_area']);
-    expect(all[0].reason).toContain('last practised 25 days ago');
+    // These three share a tier (the Grade 4 overlap), so the longest gap leads: Percentage (30 days), Fractions (25), Area (16).
+    expect(all.slice(0, 3).map((a) => a.nodeId)).toEqual(['gr5_percentage', 'gr5_fractions', 'gr5_area']);
+    expect(all[0].reason).toContain('last practised 30 days ago');
     const scored = scoresOf(MASTERED);
-    expect(pickReviewTopics(scored).map((t) => t.nodeId)).toEqual(['gr5_fractions', 'gr5_percentage']);
+    expect(pickReviewTopics(scored).map((t) => t.nodeId)).toEqual(['gr5_percentage', 'gr5_fractions']);
   });
 });
 
