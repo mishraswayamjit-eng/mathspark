@@ -209,7 +209,7 @@ publicTest.describe('Look chooser — switch off', () => {
     publicTest.skip(await isChooserOn(request), 'LOOK_CHOOSER is on');
   });
 
-  publicTest('sign-up goes straight Home: no "Pick your look", no look on <html>', async ({ page }) => {
+  publicTest('sign-up goes straight Home with no "Pick your look" step', async ({ page }) => {
     await fakeSignUp(page);
     const toHome = page.waitForRequest((r) => new URL(r.url()).pathname === '/home');
     await signUpToTheEnd(page);
