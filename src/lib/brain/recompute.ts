@@ -16,6 +16,7 @@ import type {
 import { isAiSurfaceEnabled } from '@/lib/llm/featureFlags';
 import { isLlmConfigured } from '@/lib/llm/client';
 import { generateSurfacePlan } from '@/lib/llm/surface';
+import { takeAiHelpUse } from '@/lib/llm/aiHelpCap';
 import type { SurfaceInput } from '@/lib/llm/surface';
 import { logError } from '@/lib/logger';
 
@@ -98,7 +99,10 @@ export async function recomputeStudentAnalytics(
   // Feature 5c: LLM surfacing/narration over the VERIFIED signals above.
   // Numbers come from the engine; the LLM only orders + narrates. Gated + safe:
   // any failure leaves surfacePlan untouched (Home falls back to raw signals).
-  const wantsSurface = surfaceMode !== 'skip' && isAiSurfaceEnabled() && isLlmConfigured();
+  // Last in the chain: a use is counted only when the model would be called.
+  // Past the daily cap the stored narration is left as it is.
+  const wantsSurface =
+    surfaceMode !== 'skip' && isAiSurfaceEnabled() && isLlmConfigured() && takeAiHelpUse('home-narration', studentId);
   const surfaceInput: SurfaceInput = {
     grade: student.grade,
     studentName: student.name,

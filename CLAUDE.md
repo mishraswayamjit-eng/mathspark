@@ -189,6 +189,10 @@ stays deterministic. Specifically:
   (`AI_BOARD_COACH_DAILY_CAP`). Both are Vercel env settings (a whole number; unset means the default) read
   in `src/lib/llm/dailyCaps.ts`. Chat is counted in the database; board-coach looks are counted in server
   memory only (no column for them yet). At the cap the child gets a kind line, never an error.
+  The smaller AI helpers have their own daily cap, default 40 each, in server memory
+  (`src/lib/llm/aiHelpCap.ts`): `AI_STUCK_COACH_DAILY_CAP` (Sparky's hint), `AI_LESSON_REEXPLAIN_DAILY_CAP`
+  ("I'm confused"), `AI_SESSION_NARRATIVE_DAILY_CAP`, `AI_MISCONCEPTION_DAILY_CAP` (the nudge; cached nudges
+  are not counted) and `AI_HOME_NARRATION_DAILY_CAP` (5c). At the cap each gives its usual static fallback.
 - **Voice limits (owner decision, Dec 2026).** Per child per India-time day, in server memory
   (`src/lib/speech/voiceBudget.ts`): 72,000 characters of Sarvam speech (`AI_VOICE_DAILY_CHARS`, shared by
   `POST /api/voice/tts` and the not-yet-stored lines of `GET /api/voice/say`), at most 1,200 characters a
