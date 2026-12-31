@@ -6,7 +6,7 @@ import SessionProvider from '@/components/SessionProvider';
 import { Analytics } from '@vercel/analytics/next';
 import localFont from 'next/font/local';
 import { SITE_URL } from '@/lib/siteUrl';
-import { getLook } from '@/lib/look/server';
+import { getLook, hasChosenLook } from '@/lib/look/server';
 import { isLookChooserOn, lookHtmlAttributes } from '@/lib/look/switch';
 import { LookProvider } from '@/lib/look/LookProvider';
 
@@ -95,7 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" {...lookHtmlAttributes(chooserOn, look)}>
       <body className={`${nunito.variable} ${fredoka.variable} ${hand.variable} bg-paper text-ink min-h-screen font-sans`}>
         <SessionProvider>
-          <LookProvider initialLook={look} chooserOn={chooserOn}>
+          <LookProvider initialLook={look} chooserOn={chooserOn} chosen={hasChosenLook()}>
             {children}
           </LookProvider>
           <Analytics />

@@ -25,6 +25,7 @@ import {
   TopicPicker,
 } from './ProfileSections';
 import SectionTitle from '@/components/ui/SectionTitle';
+import LookRow from '@/components/look/LookRow';
 import Card from '@/components/ui/Card';
 import EmptyState from '@/components/ui/EmptyState';
 
@@ -460,6 +461,8 @@ export default function ProfilePage() {
                 chosenClass="bg-success-soft border-success text-ink"
               />
 
+              {/* Notebook or Adventure (nothing while LOOK_CHOOSER is off) */}
+              <LookRow />
               <ChatRow />
 
               {/* ════ For parents: everything a grown-up looks after, together ════ */}

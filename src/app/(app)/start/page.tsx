@@ -18,6 +18,8 @@ import TopicSticker from '@/components/ui/TopicSticker';
 import { WidePage } from '@/components/ui/PageColumn';
 import type { Question, AnswerKey, DiagnosticAnswer } from '@/types';
 import { useStudent } from '@/components/shell/StudentProvider';
+import LookChooser from '@/components/look/LookChooser';
+import { useChooserAvailable } from '@/components/look/useLookPick';
 import Field, { FormMessage, PinField } from '../auth/_parts/Field';
 import { textLinkClass } from '../auth/_parts/AuthScreen';
 import {
@@ -31,6 +33,7 @@ import {
   resultsHeadline,
   signupFailureMessage,
   signupProblem,
+  stepAfterSignup,
   stepProgress,
   topicResults,
 } from './flow';
@@ -101,6 +104,7 @@ const HEADER_TITLE: Record<Step, string> = {
   quiz:    'Quick quiz',
   results: 'How you did',
   signup:  'Save my progress',
+  look:    'Your look',
 };
 
 /** Sparky's face on each step (a different one each time). */
@@ -110,6 +114,7 @@ const STEP_MOOD: Record<Step, SparkyMood> = {
   quiz:    'kind',
   results: 'cheering',
   signup:  'surprised',
+  look:    'hello',
 };
 
 const RESULT_MARK: Record<TopicStatus, { icon: IconName; tone: IconTone }> = {
@@ -138,6 +143,7 @@ function currentDot(step: Step, answered: number): number {
     case 'quiz':    return 1 + Math.min(QUIZ_LENGTH - 1, Math.max(0, answered));
     case 'results': return QUIZ_LENGTH + 1;
     case 'signup':  return QUIZ_LENGTH + 2;
+    case 'look':    return PROGRESS_DOTS;
   }
 }
 
@@ -196,7 +202,7 @@ function OnboardingFrame({ step, answered, subtitle, onBack, children }: {
       <div className="min-h-screen bg-paper flex flex-col">
         <div className="mx-auto w-full flex-1 flex flex-col tab:max-w-[920px] lap:max-w-[1040px]">
           <PageHeader title={HEADER_TITLE[step]} subtitle={subtitle} onBack={onBack} />
-          {step !== 'welcome' && <ProgressDots step={step} answered={answered} />}
+          {step !== 'welcome' && step !== 'look' && <ProgressDots step={step} answered={answered} />}
           <div className="flex-1 flex flex-col px-4 pt-5 pb-12 gap-4 animate-fade-in">{children}</div>
         </div>
       </div>
@@ -240,6 +246,8 @@ export default function StartPage() {
   // second account here, which happened when iOS had cleared localStorage:
   // send them Home. Checked once, on arrival.
   const { student: signedInStudent } = useStudent();
+  // "Pick your look" after sign-up, only while LOOK_CHOOSER is on.
+  const offerLook = useChooserAvailable();
   useEffect(() => {
     if (signedInStudent) { router.replace('/home'); return; }
     // The shell could not load the child on the server (or nobody is signed
@@ -461,8 +469,14 @@ export default function StartPage() {
         }).catch((err) => logError('[fetch]', err));
       }
 
-      // 5. Straight into the app. The leaderboard name falls back to the first
-      // name until the child picks one in their profile.
+      // 5. Straight into the app (or first "Pick your look", when it is offered).
+      // The leaderboard name falls back to the first name until the child picks
+      // one in their profile.
+      const after = stepAfterSignup(offerLook);
+      if (after) {
+        setStep(after);
+        return;
+      }
       router.push(AFTER_SIGNUP_ROUTE);
     } catch (err) {
       logError('[start] sign up', err);
@@ -673,6 +687,21 @@ export default function StartPage() {
             <Link href="/student/login" className={textLinkClass}>Sign in</Link>
           </p>
         </StepLayout>
+      </OnboardingFrame>
+    );
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // After sign-up, only with LOOK_CHOOSER on: "Pick your look". Nothing is
+  // pre-selected; "Carry on" goes Home once a look is chosen.
+  // ═══════════════════════════════════════════════════════════════════════════
+
+  if (step === 'look') {
+    return (
+      <OnboardingFrame step="look" answered={answers.length}>
+        <div className="w-full max-w-[1000px] mx-auto tab:pt-4">
+          <LookChooser fresh onCarryOn={() => router.push(AFTER_SIGNUP_ROUTE)} />
+        </div>
       </OnboardingFrame>
     );
   }

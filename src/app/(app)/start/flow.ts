@@ -3,13 +3,28 @@
 // The flow is five steps: welcome → grade → quiz → results → sign-up, then straight
 // into the app. The older steps (goal, daily goal, practice time, two value-prop
 // screens, league name) were removed; the values they collected fall back to defaults.
+//
+// With LOOK_CHOOSER on there is one more step after sign-up, 'look' ("Pick your
+// look", design/PLAYFUL-WORLD-BUILD-PLAN.md section 5): it is outside STEP_ORDER
+// and only reached through stepAfterSignup(). With the switch off the flow is
+// exactly the five steps above.
 
-export type Step = 'welcome' | 'grade' | 'quiz' | 'results' | 'signup';
+export type Step = 'welcome' | 'grade' | 'quiz' | 'results' | 'signup' | 'look';
 
 export const STEP_ORDER: readonly Step[] = ['welcome', 'grade', 'quiz', 'results', 'signup'];
 
 /** Where a new child lands after sign-up. */
 export const AFTER_SIGNUP_ROUTE = '/home';
+
+/**
+ * What follows a successful sign-up: the look step when the chooser is offered
+ * (LOOK_CHOOSER on), else nothing (straight to AFTER_SIGNUP_ROUTE). After the
+ * name and grade, as the plan asks; the account already exists, so a child who
+ * leaves here still gets the one-time note on Home.
+ */
+export function stepAfterSignup(offerLook: boolean): Step | null {
+  return offerLook ? 'look' : null;
+}
 
 /** The grades the picker offers (children in all of these already exist). */
 export const GRADE_CHOICES: readonly number[] = [2, 3, 4, 5, 6, 7, 8, 9];
@@ -46,6 +61,7 @@ export function stepProgress(step: Step, answered = 0): number {
     }
     case 'results': return 80;
     case 'signup':  return 95;
+    case 'look':    return 100;
   }
 }
 
