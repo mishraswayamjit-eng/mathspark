@@ -628,10 +628,24 @@ export interface ColumnJob {
   terms: Dec[];
   /** 'handback': stop after the working (no ring, no check); the lesson's own ending follows. */
   ends?: PlaceScene['ends'];
+  /**
+   * Grade 4 only (design/living-maths/G4-PLAN.md, Phase 2): a small sum, + or − of whole numbers
+   * under 100 with at least one of two digits, worked in the tens and ones columns. Left out,
+   * only sums `columnable` takes (a number of three or more digits, or a decimal).
+   */
+  small?: boolean;
+}
+
+/** A Grade 4 small sum: two whole numbers under 100, at least one with two digits, + or − (never below 0). */
+export function smallSum(op: ColumnOp, terms: Dec[]): boolean {
+  if (terms.length !== 2 || (op !== '+' && op !== '−')) return false;
+  if (!terms.every((t) => isWhole(t) && t.n >= BigInt(1) && t.n < BigInt(100))) return false;
+  if (!terms.some((t) => t.n >= BigInt(10))) return false;
+  return op === '+' || cmp(terms[0], terms[1]) >= 0;
 }
 
 export function buildColumnScene(job: ColumnJob): PlaceScene | null {
-  if (!columnable(job.op, job.terms)) return null;
+  if (!(job.small ? smallSum(job.op, job.terms) : columnable(job.op, job.terms))) return null;
   const m = new Maker();
   m.line();
   const work = columnWork(m, job.op, job.terms, 0, {});

@@ -231,7 +231,7 @@ function endChoices(job: ArrangeJob): Array<{ end: number; digits: number[] }> {
 export function buildArrangeScene(job: ArrangeJob): PlaceScene | null {
   const { digits, goal, parity } = job;
   if (digits.length < 2 || digits.length > 7 || digits.some((d) => !Number.isInteger(d) || d < 0 || d > 9)) return null;
-  if (!parity) return null;
+  if (!parity) return arrangePlain(job);
   const choices = endChoices(job);
   if (choices.length === 0) return null;
   const better = (x: number, y: number) => (goal === 'greatest' ? x > y : x < y);
@@ -313,6 +313,72 @@ export function buildArrangeScene(job: ArrangeJob): PlaceScene | null {
   m.frame({
     say: `Check: it ends in ${pick.end}, so it is ${parity}, and every digit from the tray is used once.`,
     light: { cells: [ones.id] },
+    tick: row.id,
+  });
+  const scene = m.scene(job.id, `The ${kind}`, row, 'answer');
+  if (scene) scene.tray = digits.slice();
+  return scene;
+}
+
+/**
+ * Grade 4 (design/living-maths/G4-PLAN.md, Phase 2): the greatest or smallest number from the
+ * digits, with no odd or even asked. The digits go in from the front, biggest first (or smallest
+ * first, with the smallest digit that is not 0 in front). Same tray, facts and truth rule (11).
+ */
+function arrangePlain(job: ArrangeJob): PlaceScene | null {
+  const { digits, goal } = job;
+  const best = bestWith(digits.slice(), null, goal);
+  if (!best) return null;
+  const value = toNumber(best);
+  const m = new Maker();
+  m.line();
+  const row = m.row('number', fromInt(value), 0);
+  if (row.cells.length !== digits.length) return null;
+  const used = new Set<number>();
+  const slot = (d: number): string => {
+    const i = digits.findIndex((x, k) => x === d && !used.has(k));
+    used.add(i);
+    return 'tray:' + i;
+  };
+  const fly = (cells: PlaceRow['cells']) => {
+    const from: Record<string, string[]> = {};
+    for (const c of cells) from[c.id] = [slot(c.digit)];
+    return from;
+  };
+  const kind = `${goal} number`;
+  m.frame({ say: `Here are the digits ${listOf(digits.map(String))}. We want the ${kind} that uses each of them once.` });
+  m.line();
+  const cells = row.cells.slice();
+  const front = cells[0];
+  if (goal === 'greatest') {
+    m.frame({ say: `The front place is worth the most, so the biggest digit, ${front.digit}, goes there.`, show: [front.id], from: fly([front]), light: { places: [front.place] } });
+  } else if (digits.includes(0) && digits.length > 1) {
+    m.frame({ say: `The front takes the smallest digit that is not 0: ${front.digit}. A number does not start with 0.`, show: [front.id], from: fly([front]), light: { places: [front.place] } });
+  } else {
+    m.frame({ say: `The front place is worth the most, so the smallest digit, ${front.digit}, goes there.`, show: [front.id], from: fly([front]), light: { places: [front.place] } });
+  }
+  const after = cells.slice(1);
+  if (after.length > 0) {
+    m.frame({
+      say: `The rest go from ${goal === 'greatest' ? 'biggest to smallest' : 'smallest to biggest'}: ${listOf(after.map((c) => String(c.digit)))}.`,
+      show: after.map((c) => c.id),
+      from: fly(after),
+    });
+  }
+  m.facts.push({ kind: 'arrange', row: row.id, goal });
+  if (job.ends === 'handback') {
+    const scene = m.scene(job.id, `The ${kind}`, row, 'handback');
+    if (scene) scene.tray = digits.slice();
+    return scene;
+  }
+  m.line();
+  m.frame({ say: `So the ${kind} is ${say(fromInt(value))}.`, ring: row.id });
+  m.line();
+  m.frame({
+    say: goal === 'greatest'
+      ? `Check: every digit from the tray is used once, from the biggest to the smallest.`
+      : `Check: every digit from the tray is used once, and the number does not start with 0.`,
+    light: { cells: [front.id] },
     tick: row.id,
   });
   const scene = m.scene(job.id, `The ${kind}`, row, 'answer');
