@@ -329,7 +329,7 @@ export default function DailyChallengePage() {
             </Note>
 
             {monthTheme && (
-              <span className="justify-self-start rounded-full bg-soft px-4 py-1.5 border-2 border-line text-caption font-extrabold text-ink">
+              <span className="justify-self-start rounded-full bg-soft px-4 py-1.5 border-outline border-line text-caption font-extrabold text-ink">
                 {monthTheme}
               </span>
             )}
@@ -572,7 +572,7 @@ export default function DailyChallengePage() {
               )}
               {/* Month theme */}
               {monthTheme && (
-                <span className="justify-self-start rounded-full bg-soft px-3 py-1 border-2 border-line text-caption font-extrabold text-ink">
+                <span className="justify-self-start rounded-full bg-soft px-3 py-1 border-outline border-line text-caption font-extrabold text-ink">
                   {monthTheme}
                 </span>
               )}

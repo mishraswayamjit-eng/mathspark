@@ -659,7 +659,7 @@ export default function SkillDrillSessionPage() {
               </div>
             }
             right={
-              <span className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-control border-2 border-line bg-card text-label font-extrabold text-ink whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-control border-outline border-line shadow-card bg-card text-label font-extrabold text-ink whitespace-nowrap">
                 <Icon name="check" size={20} tone="success" />
                 {correctSoFar}
                 <span className="sr-only"> right so far</span>
