@@ -8,7 +8,7 @@ import { C } from '@/components/visuals/parts';
 import RowMarks from './board/Marks';
 import { measureBoard } from './board/measure';
 import type { BoardLayout, RowLayout } from './board/measure';
-import { buildModel, timingFor } from './board/model';
+import { buildModel, findTarget, timingFor } from './board/model';
 import type { BoardMark, LineRow, Timing } from './board/model';
 import { BOARD_CSS } from './board/styles';
 
@@ -56,6 +56,45 @@ interface LineProps {
   timing: (opIndex: number) => Timing | null;
 }
 
+/** Room each side of a ringed place, so the ring never runs into the "=" or the word beside it. */
+const RING_ROOM = '0.22em';
+
+interface Piece { start: number; end: number; eq: boolean; ringStart: boolean; ringEnd: boolean }
+
+/**
+ * A line's text in pieces: the left side, the equals sign and the right side, each cut again
+ * where a ring starts or ends, so a ringed place can be given room at its sides. Each piece
+ * says where it starts in the line (`board/measure.ts` measures places by these).
+ */
+function pieces(row: LineRow, marks: BoardMark[]): Piece[] {
+  const len = row.text.length;
+  const rings: Array<{ start: number; end: number }> = [];
+  for (const m of marks) {
+    if (m.op.op !== 'mark' || m.op.shape !== 'circle') continue;
+    const span = findTarget(row.text, m.op.target);
+    if (span && span.end > span.start) rings.push(span);
+  }
+  const cuts = new Set<number>([0, len]);
+  if (row.eq >= 0) { cuts.add(row.eq); cuts.add(row.eq + 1); }
+  for (const r of rings) { cuts.add(r.start); cuts.add(r.end); }
+  const at = Array.from(cuts).filter((c) => c >= 0 && c <= len).sort((a, b) => a - b);
+  const out: Piece[] = [];
+  for (let i = 0; i + 1 < at.length; i++) {
+    const start = at[i];
+    const end = at[i + 1];
+    if (end <= start) continue;
+    out.push({
+      start,
+      end,
+      eq: row.eq >= 0 && start === row.eq,
+      ringStart: rings.some((r) => r.start === start),
+      ringEnd: rings.some((r) => r.end === end),
+    });
+  }
+  if (out.length === 0) out.push({ start: 0, end: len, eq: false, ringStart: false, ringEnd: false });
+  return out;
+}
+
 /** One line of working, with the marks made on it drawn over the top. */
 function Line({ row, marks, layout, timing }: LineProps) {
   const placed: RowLayout | undefined = layout ? layout.rows[row.key] : undefined;
@@ -93,15 +132,17 @@ function Line({ row, marks, layout, timing }: LineProps) {
         className={'relative inline-block whitespace-pre font-display font-semibold leading-[1.2]' + (t ? ' wb-anim' : '')}
         style={textStyle}
       >
-        {row.eq >= 0 ? (
-          <>
-            <span data-seg="">{row.text.slice(0, row.eq)}</span>
-            <span data-seg="">=</span>
-            <span data-seg="">{row.text.slice(row.eq + 1)}</span>
-          </>
-        ) : (
-          <span data-seg="">{row.text}</span>
-        )}
+        {pieces(row, marks).map((p) => (
+          <span
+            key={p.start}
+            data-seg=""
+            data-start={p.start}
+            {...(p.eq ? { 'data-eq': '' } : {})}
+            style={p.ringStart || p.ringEnd ? { marginLeft: p.ringStart ? RING_ROOM : undefined, marginRight: p.ringEnd ? RING_ROOM : undefined } : undefined}
+          >
+            {row.text.slice(p.start, p.end)}
+          </span>
+        ))}
       </div>
       <RowMarks marks={marks} rects={layout ? layout.rects : null} f={f} base={base} timing={timing} />
     </div>
