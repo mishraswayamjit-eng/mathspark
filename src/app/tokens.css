@@ -293,6 +293,10 @@
   --lesson-step-todo-style: dashed;
   --dots-on: var(--color-ink-muted);
   --dots-on-deep: var(--color-ink);
+  --hl-top: 42%;
+  --hl-bottom: 2%;
+  --hl-overhang: -5px;
+  --hl-shape: 38% 62% 55% 45% / 60% 45% 55% 40%;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -634,6 +638,10 @@
   --lesson-step-todo-style: dashed;
   --dots-on: var(--color-ink-muted);
   --dots-on-deep: var(--color-ink);
+  --hl-top: 42%;
+  --hl-bottom: 2%;
+  --hl-overhang: -5px;
+  --hl-shape: 38% 62% 55% 45% / 60% 45% 55% 40%;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -933,6 +941,10 @@
   --lesson-step-todo-style: solid;
   --dots-on: var(--color-action);
   --dots-on-deep: var(--color-action-dark);
+  --hl-top: 58%;
+  --hl-bottom: 8%;
+  --hl-overhang: -2px;
+  --hl-shape: 3px;
 
   /* Fonts (per look) */
   --font-note: Nunito;

@@ -234,12 +234,14 @@ button {
     content: "";
     position: absolute;
     z-index: -1;
-    left: -5px;
-    right: -5px;
-    top: 42%;
-    bottom: 2%;
+    /* --hl-*: a wobbly blob in Notebook; in Adventure a flat gold band behind the
+       baseline, tight to the word (design/looks/world/world.css .hl). */
+    left: var(--hl-overhang);
+    right: var(--hl-overhang);
+    top: var(--hl-top);
+    bottom: var(--hl-bottom);
     background: var(--color-hl);
-    border-radius: 38% 62% 55% 45% / 60% 45% 55% 40%;
+    border-radius: var(--hl-shape);
     transform: rotate(calc(-1.2deg * var(--tilt)));
     pointer-events: none;
   }
