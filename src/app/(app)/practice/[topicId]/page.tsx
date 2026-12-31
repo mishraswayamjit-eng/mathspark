@@ -38,6 +38,7 @@ import FigureView from '@/components/figures/FigureView';
 import WorkPane from '@/components/figures/WorkPane';
 import StepPlayer, { hasSolutionSteps } from '@/components/figures/StepPlayer';
 import TeachPlayer from '@/components/teach/TeachPlayer';
+import LessonSheet from '@/components/teach/LessonSheet';
 import { useTeachAvailable } from '@/components/teach/player/useTeachAvailable';
 import { useTutorVoice } from '@/hooks/useTutorVoice';
 import type { TutorEvent } from '@/lib/tutor/reactions';
@@ -2261,26 +2262,21 @@ export default function PracticePage() {
       )}
 
       {/* ── The lesson sheet ("See it move", after answering; every screen size) ──
-          Opened from the result. Full height on phones, a centred box from `tab`.
-          The lesson only exists while the sheet is open, so closing it stops the voice. */}
+          Opened from the result. Nearly full height on phones, a centred box from `tab`,
+          with the board taking the height the rest leaves. A dialog: closing it puts
+          focus back on the button that opened it. The lesson only exists while the
+          sheet is open, so closing it stops the voice. */}
       {showTeach && shownQuestion && shownAnswered && (
-        <div
-          className="fixed inset-0 z-[95] flex flex-col justify-end tab:justify-center tab:pl-[var(--shell-left,0px)]"
-          role="dialog"
-          aria-modal="true"
-          aria-label={LESSON_LABEL}
-        >
-          <div className="absolute inset-0 bg-ink/60" onClick={() => setShowTeach(false)} aria-hidden="true" />
-          <div className="relative w-full mx-auto h-[94vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up tab:max-w-2xl tab:h-auto tab:max-h-[92vh] tab:rounded-card tab:border-b-2">
-            <TeachPlayer
-              key={shownQuestion.id}
-              questionId={shownQuestion.id}
-              onClose={() => setShowTeach(false)}
-              closeLabel="Back to the question"
-              fallback={<StepPlayer question={shownQuestion} />}
-            />
-          </div>
-        </div>
+        <LessonSheet label={LESSON_LABEL} onClose={() => setShowTeach(false)}>
+          <TeachPlayer
+            key={shownQuestion.id}
+            questionId={shownQuestion.id}
+            onClose={() => setShowTeach(false)}
+            closeLabel="Back to the question"
+            fallback={<StepPlayer question={shownQuestion} />}
+            fill
+          />
+        </LessonSheet>
       )}
 
       {/* ── The lesson from a `teach` link (every screen size) ──
@@ -2289,23 +2285,16 @@ export default function PracticePage() {
           the button at its end) brings up the offer of a similar question. The
           lesson only exists while this is open, so closing it stops the voice. */}
       {linked === 'lesson' && phase === 'answering' && (
-        <div
-          className="fixed inset-0 z-[95] flex flex-col justify-end tab:justify-center tab:pl-[var(--shell-left,0px)]"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Explain it to me"
-        >
-          <div className="absolute inset-0 bg-ink/60" aria-hidden="true" />
-          <div className="relative w-full mx-auto h-[94vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-ink px-4 pt-3 pb-8 animate-slide-up tab:max-w-2xl tab:h-auto tab:max-h-[92vh] tab:rounded-card tab:border-b-2">
-            <TeachPlayer
-              key={currentQuestion.id}
-              questionId={currentQuestion.id}
-              onClose={() => setLinked('after')}
-              closeLabel="Now let me try"
-              fallback={<StepPlayer question={currentQuestion} />}
-            />
-          </div>
-        </div>
+        <LessonSheet label="Explain it to me" onClose={() => setLinked('after')} closeOnBackdrop={false}>
+          <TeachPlayer
+            key={currentQuestion.id}
+            questionId={currentQuestion.id}
+            onClose={() => setLinked('after')}
+            closeLabel="Now let me try"
+            fallback={<StepPlayer question={currentQuestion} />}
+            fill
+          />
+        </LessonSheet>
       )}
     </WidePage>
   );

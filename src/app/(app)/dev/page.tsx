@@ -48,6 +48,7 @@ const DEV_PAGES: Array<{ href: string; title: string; sub: string }> = [
   { href: '/dev/living', title: 'Living Maths prototype', sub: 'The first Living Maths scene' },
   { href: '/dev/living/boards', title: 'Living Maths boards', sub: 'Every board, by question id (?q=)' },
   { href: '/dev/living/place-stage', title: 'Living Maths place stage', sub: 'Place-value and geometry boards at stage size' },
+  { href: '/dev/living/sheet-story', title: 'Lesson sheet and pane', sub: 'The practice lesson sheet (phone) and docked pane, by question id (?q=)' },
   { href: '/dev/voice', title: 'Voice', sub: 'Try the read-aloud voices by ear' },
   { href: '/dev/seed', title: 'Seed', sub: 'Load test data (not on the live site)' },
 ];
