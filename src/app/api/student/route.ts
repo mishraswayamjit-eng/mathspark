@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import {
-  PARENT_EMAIL_EMPTY_LINE, PARENT_EMAIL_LOCKED_LINE, PARENT_EMAIL_SELECT, childMayAddParentEmail,
+  PARENT_EMAIL_EMPTY_LINE, PARENT_EMAIL_LOCKED_LINE, PARENT_EMAIL_PIN_LINE, PARENT_EMAIL_PIN_NOT_RIGHT_LINE,
+  PARENT_EMAIL_SELECT, belongsToParentAccount, childMayAddParentEmail,
 } from '@/lib/parentEmail';
+import { noteParentEmailChanged } from '@/lib/shareEmailGuard';
 import { isClean } from '@/lib/profanityFilter';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { validateBody, ValidationError } from '@/lib/validateBody';
@@ -12,6 +14,9 @@ import bcrypt from 'bcryptjs';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/;
+
+/** Not linked to a live parent account (none, or it was closed): the condition for a child to set the parent email. */
+const NOT_LINKED = { OR: [{ parentId: null }, { parent: { is: { deletedAt: { not: null } } } }] };
 
 // Keep a sanitized string: trim, cap length. Empty → null.
 function cleanStr(v: string, max: number): string | null {
@@ -104,22 +109,53 @@ export async function PATCH(req: Request) {
       data.pinHash = await bcrypt.hash(body.pin, 10);
     }
 
-    // A child session may only ADD a parent email, and only when there is none
-    // on record (no live parent account, no Student.parentEmail): changing or
-    // clearing one is for a grown-up (src/lib/parentEmail.ts).
+    // The parent email from a child session (src/lib/parentEmail.ts):
+    //   - linked to a parent account: never (a grown-up changes it, 403);
+    //   - not linked and none on record: the child may add one;
+    //   - not linked with one on record: the child may change it after typing
+    //     their own 4-digit PIN again (`currentPin`; every try counts against
+    //     the same limit as changing the PIN). Never cleared.
+    // The write is conditional on the state that was checked (one query, see
+    // the end), so two requests at once cannot both pass the check.
+    let parentEmailGuard: Record<string, unknown> | null = null;
+    let previousParentEmail: string | null = null;
     if (typeof body.parentEmail !== 'undefined') {
       if (!(body.parentEmail ?? '').trim()) {
         return NextResponse.json({ error: PARENT_EMAIL_EMPTY_LINE }, { status: 400 });
       }
       const onRecord = await prisma.student.findUnique({
         where:  { id: studentId },
-        select: PARENT_EMAIL_SELECT,
+        select: { ...PARENT_EMAIL_SELECT, pinHash: true },
       });
       if (!onRecord) {
         return NextResponse.json({ error: 'Student not found' }, { status: 404 });
       }
-      if (!childMayAddParentEmail(onRecord)) {
+      if (belongsToParentAccount(onRecord)) {
         return NextResponse.json({ error: PARENT_EMAIL_LOCKED_LINE }, { status: 403 });
+      }
+      if (childMayAddParentEmail(onRecord)) {
+        // Adding: only while there is still none.
+        parentEmailGuard = { AND: [{ OR: [{ parentEmail: null }, { parentEmail: '' }] }, NOT_LINKED] };
+      } else {
+        if (!checkRateLimit(`student-pin:${studentId}`, 8, 15 * 60_000)) {
+          return NextResponse.json(
+            { error: 'Too many tries. Take a short break and try again in a few minutes.' },
+            { status: 429 },
+          );
+        }
+        const currentPin = typeof body.currentPin === 'string' ? body.currentPin : '';
+        if (!currentPin) {
+          return NextResponse.json({ error: PARENT_EMAIL_PIN_LINE, requiresCurrentPin: true }, { status: 403 });
+        }
+        const matches = onRecord.pinHash && /^\d{4}$/.test(currentPin)
+          ? await bcrypt.compare(currentPin, onRecord.pinHash)
+          : false;
+        if (!matches) {
+          return NextResponse.json({ error: PARENT_EMAIL_PIN_NOT_RIGHT_LINE, requiresCurrentPin: true }, { status: 403 });
+        }
+        // Changing: only the address that was checked, and still not linked.
+        parentEmailGuard = { AND: [{ parentEmail: onRecord.parentEmail }, NOT_LINKED] };
+        previousParentEmail = (onRecord.parentEmail ?? '').trim().toLowerCase();
       }
     }
 
@@ -127,10 +163,10 @@ export async function PATCH(req: Request) {
     // valid, length-bounded address, never arbitrary free text.
     if (typeof body.parentEmail !== 'undefined') {
       const email = (body.parentEmail ?? '').trim().toLowerCase().slice(0, 254);
-      if (email && !EMAIL_RE.test(email)) {
+      if (!EMAIL_RE.test(email)) {
         return NextResponse.json({ error: 'Enter a valid parent email address.' }, { status: 400 });
       }
-      data.parentEmail = email || null;
+      data.parentEmail = email;
     }
     if (typeof body.parentWhatsApp !== 'undefined') {
       const wa = (body.parentWhatsApp ?? '').replace(/[^\d+\s-]/g, '').trim().slice(0, 20);
@@ -204,6 +240,21 @@ export async function PATCH(req: Request) {
 
     if (Object.keys(data).length === 0) {
       return NextResponse.json({ error: 'No fields to update' }, { status: 400 });
+    }
+
+    if (parentEmailGuard) {
+      // One conditional write: nothing changes unless the parent email is still
+      // in the state checked above (and the account is still not linked).
+      const { count } = await prisma.student.updateMany({
+        where: { id: studentId, deletedAt: null, ...parentEmailGuard },
+        data,
+      });
+      if (count === 0) {
+        return NextResponse.json({ error: PARENT_EMAIL_LOCKED_LINE }, { status: 403 });
+      }
+      // Starts the 24-hour wait before emails go to a new address (src/lib/shareEmailGuard.ts).
+      if (data.parentEmail !== previousParentEmail) noteParentEmailChanged(studentId);
+      return NextResponse.json({ success: true });
     }
 
     await prisma.student.update({ where: { id: studentId }, data });

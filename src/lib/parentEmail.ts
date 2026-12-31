@@ -9,9 +9,15 @@
 //     the child linked (parentId set) as well.
 // Child sign-in (GET /api/student/lookup) accepts either address.
 //
-// Who may change it: a grown-up, never the child. The one exception is a child
-// with NO address at all (no live parent account and no parentEmail: older
-// accounts), who may add one, because an email is the only way to sign in again.
+// Who may change it:
+//   - a child linked to a live parent account: never from the child's Profile;
+//     the grown-up uses the parent dashboard (behind the parent password);
+//   - a child who signed up alone (no live parent account) with an address: the
+//     child, from the Profile, after typing their own 4-digit PIN again (so a
+//     mistyped address can be put right, and nobody else on the device can
+//     redirect it). PATCH /api/student checks the PIN;
+//   - a child with NO address at all (older accounts): may add one without the
+//     PIN, because an email is the only way to sign in again.
 //
 // Pure: no database. Safe for server and client code.
 
@@ -71,6 +77,8 @@ export interface ParentContact {
   byParentAccount: boolean;
   /** The child may add an address (only when there is none). */
   canAdd: boolean;
+  /** The child may change the address with their PIN (signed up alone, with one on record). */
+  canChange: boolean;
 }
 
 export function parentContactView(row: ParentEmailRow): ParentContact {
@@ -79,13 +87,23 @@ export function parentContactView(row: ParentEmailRow): ParentContact {
     email: email ? maskEmail(email) : null,
     byParentAccount: belongsToParentAccount(row),
     canAdd: email === null,
+    canChange: email !== null && !belongsToParentAccount(row),
   };
 }
 
 // ── Words the child sees ─────────────────────────────────────────────────────
 
-/** Under a parent email the child cannot change. */
+/** Under a parent email the child cannot change (linked to a parent account). */
 export const PARENT_EMAIL_GROWN_UP_LINE = 'A grown-up can change this from the parent dashboard.';
+
+/** Under the parent email of a child who signed up alone: they can change it with their PIN. */
+export const PARENT_EMAIL_OWN_PIN_LINE = 'Need to fix it? You can change it here with your PIN.';
+
+/** The server's answer when a change needs the child's PIN and none was sent. */
+export const PARENT_EMAIL_PIN_LINE = 'Type your 4-digit PIN to change the parent email.';
+
+/** The server's answer when the PIN typed for the change does not match. */
+export const PARENT_EMAIL_PIN_NOT_RIGHT_LINE = "That PIN didn't match — let's try again!";
 
 /** Above the box, for a child with no parent email at all. */
 export const PARENT_EMAIL_ADD_LINE =

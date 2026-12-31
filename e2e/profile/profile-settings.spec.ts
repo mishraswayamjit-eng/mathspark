@@ -179,20 +179,34 @@ test.describe('Profile — for parents', () => {
     expect(order.parents).toBeGreaterThan(order.exam);
   });
 
-  test('the parent email is shown partly hidden and cannot be changed by the child, and there is no WhatsApp field', async ({
+  test('the parent email is shown partly hidden, changeable only as the rules allow, and there is no WhatsApp field', async ({
     authenticatedPage: page,
   }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
     // Test children belong to a parent account (CI) or signed up with an email
-    // (local), so there is always an address on record: read-only, partly hidden.
+    // (local), so there is always an address on record, partly hidden, and no box
+    // to type in until asked.
     const card = page.getByRole('region', { name: 'Parent email' });
     await expect(card).toBeVisible({ timeout: 15_000 });
     await expect(card).toContainText('•••••@');
-    await expect(card).toContainText('A grown-up can change this from the parent dashboard.');
     await expect(card.locator('input')).toHaveCount(0);
     await expect(card.getByRole('button', { name: 'Save email' })).toHaveCount(0);
+    const change = card.getByRole('button', { name: 'Change the parent email' });
+    if (await card.getByText('A grown-up can change this from the parent dashboard.').count()) {
+      // Linked to a parent account: the child cannot change it at all.
+      await expect(change).toHaveCount(0);
+    } else {
+      // Signed up alone: the child can change it, with their own PIN (checked by the server).
+      await expect(card).toContainText('You can change it here with your PIN.');
+      await expect(change).toBeVisible();
+      await change.click();
+      await expect(card.getByLabel('New parent email')).toBeVisible();
+      await expect(card.getByLabel('Your 4-digit PIN')).toHaveAttribute('type', 'password');
+      await card.getByRole('button', { name: 'Cancel' }).click();
+      await expect(card.locator('input')).toHaveCount(0);
+    }
     await expect(card.getByRole('button', { name: 'Send my progress to my grown-up' })).toBeVisible();
 
     await expect(page.getByText(/whatsapp/i)).toHaveCount(0);
