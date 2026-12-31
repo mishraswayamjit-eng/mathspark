@@ -3,15 +3,16 @@
 Census of 31 Dec 2026, taken on branch `lm-g4-plan` from `world` at 6df0bf8. Same shape as `G5-CENSUS.md`; the plan
 built on it is `G4-PLAN.md`.
 
-**Read "Served" in this file as "would serve".** Today no board serves a Grade 4 topic, so a Grade 4 child gets
-no Living scene (the test below checks that it stays 0 until Grade 4 is switched on on purpose). The counts here
-ask the real code what the boards we already have *would* serve: each Grade 4 topic borrows the Grade 5
-chapter(s) listed in `scripts/living/personas.ts` (numbers → place value, triangles → triangles then angles, and
-so on), and `livingLessonFor` is asked exactly as the lesson route asks it, with every truth check and the
-keyed-answer match unchanged. No board code was changed to get these numbers.
+**Read "Served" in this file as "served once Grade 4 is switched on".** With the default switches
+(`LIVING_GRADES` unset, so Grade 5 only) a Grade 4 child gets no Living scene (the test below checks that it
+stays 0 until Grade 4 is switched on on purpose). The counts here are what the lesson route serves with
+`LIVING_GRADES=5,4`: each Grade 4 topic borrows the boards of the Grade 5 chapter(s) listed in
+`src/lib/living/borrowed.ts` (numbers → place value, triangles → triangles then angles, and so on), and
+`livingLessonFor` is asked exactly as the lesson route asks it, with every truth check and the keyed-answer
+match unchanged. No board code was changed to get these numbers.
 
 How it was made:
-- `censusQuestions(4, { asIf: G4_PERSONAS })` and `censusTable` (`scripts/living/census.ts`) over
+- `censusQuestions(4, { grades: [4, 5] })` and `censusTable` (`scripts/living/census.ts`) over
   `data/bank/grade4/gr4_*.json` and the offline lessons (`teachFor`). No database, no model.
 - Every one of the 2,074 Grade 4 questions already has a checked "Explain it to me" lesson (written offline in
   Nov 2026, `data/teach/parts/g4-*.json`), so "With lesson" equals "Questions" everywhere.
