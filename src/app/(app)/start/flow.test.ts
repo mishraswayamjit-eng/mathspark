@@ -10,6 +10,7 @@ import {
   resultsHeadline,
   signupFailureMessage,
   signupProblem,
+  stepAfterSignup,
   stepProgress,
   topicResults,
 } from './flow';
@@ -35,6 +36,18 @@ describe('onboarding step order', () => {
     expect(backStep('quiz')).toBeNull();
     expect(backStep('results')).toBeNull();
     expect(backStep('signup')).toBe('results');
+  });
+
+  it('with LOOK_CHOOSER off, sign-up goes straight Home (no look step)', () => {
+    expect(stepAfterSignup(false)).toBeNull();
+    expect(STEP_ORDER).not.toContain('look');
+  });
+
+  it('with LOOK_CHOOSER on, "Pick your look" follows sign-up, with no way back', () => {
+    expect(stepAfterSignup(true)).toBe('look');
+    expect(backStep('look')).toBeNull();
+    expect(nextStep('look')).toBeNull();
+    expect(stepProgress('look')).toBe(100);
   });
 
   it('sends a new child Home after sign-up', () => {
