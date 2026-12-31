@@ -13,7 +13,9 @@ import type { Child } from './parts';
 // child (the first letter of the name on a colour of its own), an "Add a child"
 // tile, and "Manage children" for the cards (reports, PINs, edit, remove).
 // Tapping a child does what "Practise" on a card does (page.tsx passes the same
-// handler). Presentational: no hooks, so the dev story can draw it.
+// handler), and locks the grown-up area again: Manage children, the reports and
+// Add a child ask for the parent password (src/lib/parent/grownUpLock.ts).
+// Presentational: no hooks, so the dev story can draw it.
 //
 //   Phone     two tiles a row, the heading above, "Manage children" under them
 //   Tablet    three or four a row, bigger tiles
@@ -58,15 +60,18 @@ export function PickerSkeleton() {
   );
 }
 
+/** All the picker needs (and all the server sends while the grown-up area is locked). */
+export type PickerChild = Pick<Child, 'id' | 'name' | 'grade'>;
+
 export interface PickerProps {
   /** The parent's first name as typed (shown with a capital), or '' when not known. */
   parentName: string;
-  kids: Child[];
+  kids: PickerChild[];
   /** The child whose practice is opening. */
   openingId: string | null;
   /** The child whose practice could not be opened just now. */
   failedId: string | null;
-  onPick: (child: Child) => void;
+  onPick: (child: PickerChild) => void;
   /** Where "Manage children" goes (the dashboard cards). */
   manageHref: string;
   /** The header's right-hand slot (Sign out). */
@@ -146,7 +151,7 @@ export function Picker({ parentName, kids, openingId, failedId, onPick, manageHr
           </Button>
         </div>
         <p className="text-label text-ink-muted mt-3 max-w-md">
-          Progress reports, login PINs, names and grades are under Manage children.
+          Progress reports, login PINs, names and grades are under Manage children. It asks for your password first.
         </p>
       </section>
     </ParentFrame>

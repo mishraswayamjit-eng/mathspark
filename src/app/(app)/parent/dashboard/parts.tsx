@@ -11,6 +11,7 @@ import { isUnlimitedPlan } from '@/lib/usageLimits';
 import { displayName } from '@/lib/displayName';
 import ParentFrame from '../_parts/ParentFrame';
 import IconDisc from '../_parts/IconDisc';
+import { PARENT_UNLOCK_MINUTES } from '@/lib/parent/grownUpLock';
 
 // The parent dashboard's pieces (Notebook look, calm): one card per child, the
 // side pane (add a child, plans, good to know) and the page layout, shared by
@@ -353,6 +354,12 @@ export function DashboardSide({ monetized, showAdd, emails }: { monetized: boole
           <li className="flex items-start gap-3 text-label text-ink">
             <Icon name="play" size={22} tone="action" className="mt-0.5" />
             <span>Practise opens MathSpark as your child on this device. Signing out here ends that too.</span>
+          </li>
+          <li className="flex items-start gap-3 text-label text-ink">
+            <Icon name="unlock" size={22} tone="action" className="mt-0.5" />
+            <span>
+              {`Opening MathSpark as a child locks this page. Your password opens it again, for ${PARENT_UNLOCK_MINUTES} minutes at a time.`}
+            </span>
           </li>
           <li className="flex items-start gap-3 text-label text-ink">
             <Icon name="progress" size={22} tone="star" className="mt-0.5" />
