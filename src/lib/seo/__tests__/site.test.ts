@@ -10,11 +10,13 @@ import { readdirSync, readFileSync, statSync } from 'fs';
 import path from 'path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/siteUrl';
 import {
   AI_TRAINING_CRAWLERS,
   CRAWLABLE_NOINDEX_PATHS,
   TRAINING_CRAWLER_AGENTS,
   PRIVATE_PATHS,
+  SHARE_IMAGE,
   buildRobots,
   buildSitemap,
   canonicalUrl,
@@ -182,8 +184,8 @@ describe('robots.txt', () => {
 describe('sitemap.xml', () => {
   it('production with the origin: exactly the published routes, absolute, no lastmod', () => {
     const map = buildSitemap(PROD, publishedRoutes(true));
-    expect(map).toEqual([{ url: `${ORIGIN}/` }, { url: `${ORIGIN}/pricing` }]);
-    expect(buildSitemap(PROD, publishedRoutes(false))).toEqual([{ url: `${ORIGIN}/` }]);
+    expect(map).toEqual([{ url: ORIGIN }, { url: `${ORIGIN}/pricing` }]);
+    expect(buildSitemap(PROD, publishedRoutes(false))).toEqual([{ url: ORIGIN }]);
   });
 
   it('is empty without the origin, in preview and locally', () => {
@@ -234,6 +236,26 @@ describe('page metadata', () => {
     }
   });
 
+  it('published pages keep the share image, matching src/app/opengraph-image.tsx', () => {
+    const withOrigin = publishedPageMetadata('/', words, PROD);
+    const image = { url: `${ORIGIN}/opengraph-image`, width: 1200, height: 630, alt: SHARE_IMAGE.alt, type: 'image/png' };
+    expect(withOrigin.openGraph).toMatchObject({ images: [image] });
+    expect(withOrigin.twitter).toMatchObject({ images: [{ url: image.url, alt: SHARE_IMAGE.alt }] });
+    // Without the origin: the app's own address, never a preview or localhost host.
+    const bare = publishedPageMetadata('/', words, PROD_NO_ORIGIN);
+    expect(bare.openGraph).toMatchObject({ images: [{ ...image, url: `${SITE_URL}/opengraph-image` }] });
+    expect(SITE_URL).toMatch(/^https:\/\//);
+    const og = readFileSync(path.join(ROOT, 'src/app/opengraph-image.tsx'), 'utf8');
+    expect(og).toContain(`export const alt = '${SHARE_IMAGE.alt}';`);
+    expect(og).toContain(`export const size = { width: ${SHARE_IMAGE.width}, height: ${SHARE_IMAGE.height} };`);
+    expect(og).toContain(`export const contentType = '${SHARE_IMAGE.type}';`);
+  });
+
+  it('the front page canonical is the bare origin; other pages keep their path', () => {
+    expect(canonicalUrl(ORIGIN, '/')).toBe(ORIGIN);
+    expect(canonicalUrl(ORIGIN, '/pricing')).toBe(`${ORIGIN}/pricing`);
+  });
+
   it('the root layout defaults every page to noindex and sets no canonical', () => {
     expect(rootRobots()).toEqual({ index: false, follow: false });
     const src = readFileSync(path.join(ROOT, 'src/app/layout.tsx'), 'utf8');
@@ -275,7 +297,7 @@ describe('structured data', () => {
     const types = parsed['@graph'].map((n: { '@type': string }) => n['@type']);
     expect(types).toEqual(['WebSite', 'Organization']);
     for (const node of parsed['@graph']) {
-      expect(node.url).toBe(`${ORIGIN}/`);
+      expect(node.url).toBe(ORIGIN);
       expect(node.name).toBe('MathSpark');
       for (const key of ['logo', 'sameAs', 'aggregateRating', 'review', 'offers', 'address', 'founder', 'memberOf']) {
         expect(node).not.toHaveProperty(key);

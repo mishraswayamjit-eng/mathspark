@@ -1,5 +1,6 @@
 import type { Metadata, MetadataRoute } from 'next';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
+import { SITE_URL } from '@/lib/siteUrl';
 
 // What search engines and AI search may see: the one place that decides it.
 //
@@ -91,9 +92,14 @@ export function seoConfig(env: Env = process.env): SeoConfig {
   return { origin, production, indexable: production && origin !== null };
 }
 
-/** The absolute address of a published path on the public origin (the canonical and sitemap form). */
+/**
+ * The absolute address of a published path on the public origin: the one form used by
+ * the canonical link, og:url, the sitemap and JSON-LD. The front page is the bare origin
+ * (no trailing slash), which is how Next.js prints a canonical for "/".
+ */
 export function canonicalUrl(origin: string, path: string): string {
-  return new URL(path, `${origin}/`).href;
+  const href = new URL(path, `${origin}/`).href;
+  return path === '/' ? href.replace(/\/$/, '') : href;
 }
 
 // ── The published routes (the allowlist) ──────────────────────────────────────
@@ -202,6 +208,19 @@ export function buildSitemap(cfg: SeoConfig, routes: readonly PublishedRoute[] =
 const NOINDEX = { index: false, follow: false } as const;
 
 /**
+ * The share image (src/app/opengraph-image.tsx). A page that sets its own Open Graph
+ * object loses the file-based image, so published pages name it here (absolute); the size and alt
+ * text must match that file's `size` and `alt` (site.test.ts checks).
+ */
+export const SHARE_IMAGE = {
+  path: '/opengraph-image',
+  width: 1200,
+  height: 630,
+  alt: 'MathSpark — Maths Practice & IPM Prep',
+  type: 'image/png',
+} as const;
+
+/**
  * The root layout's indexing defaults: every page is `noindex` unless it is a published
  * route (publishedPageMetadata). No canonical here: a canonical set in a layout would be
  * inherited by every page under it.
@@ -228,6 +247,9 @@ export function publishedPageMetadata(
   cfg: SeoConfig = seoConfig(),
 ): Metadata {
   const url = cfg.origin ? canonicalUrl(cfg.origin, path) : null;
+  // Absolute, so Next.js never puts a preview or localhost address on it: the public
+  // origin when set, else the app's own address (SITE_URL), as the root layout does.
+  const image = `${cfg.origin ?? SITE_URL}${SHARE_IMAGE.path}`;
   return {
     title: { absolute: words.title },
     description: words.description,
@@ -240,11 +262,13 @@ export function publishedPageMetadata(
       title: words.title,
       description: words.description,
       ...(url ? { url } : {}),
+      images: [{ url: image, width: SHARE_IMAGE.width, height: SHARE_IMAGE.height, alt: SHARE_IMAGE.alt, type: SHARE_IMAGE.type }],
     },
     twitter: {
       card: 'summary_large_image',
       title: words.title,
       description: words.description,
+      images: [{ url: image, alt: SHARE_IMAGE.alt }],
     },
   };
 }
