@@ -16,8 +16,8 @@ import LearnHubWorld from '@/components/learn/LearnHubWorld';
 
 export type LearnHubViewProps = LearnHubProps;
 
-export default function LearnHubView({ grade, progress, livingServed }: LearnHubViewProps) {
+export default function LearnHubView(props: LearnHubViewProps) {
   const { look } = useLook();
-  if (look === 'world') return <LearnHubWorld grade={grade} progress={progress} livingServed={livingServed} />;
-  return <LearnHubNotebook grade={grade} progress={progress} livingServed={livingServed} />;
+  if (look === 'world') return <LearnHubWorld {...props} />;
+  return <LearnHubNotebook {...props} />;
 }

@@ -9,7 +9,7 @@ import Highlight from '@/components/ui/Highlight';
 import MasteryDots from '@/components/ui/MasteryDots';
 import SectionTitle from '@/components/ui/SectionTitle';
 import { MASTERY_BANDS } from '@/lib/masteryBand';
-import TopicList, { getListedTopics, isExtraTopic } from '@/components/topics/TopicList';
+import TopicList, { getListedTopics, isExtraTopic, type TopicProgressStatus } from '@/components/topics/TopicList';
 import TopicListSkeleton from '@/components/topics/TopicListSkeleton';
 import { pickNextTopic, standingFor, type TopicProgressData } from '@/components/topics/topicStanding';
 import { withCommas } from '@/lib/livingHub';
@@ -32,6 +32,8 @@ export interface LearnHubProps {
   /** The child's grade, or null while it is not known (placeholders show). */
   grade: number | null;
   progress: TopicProgressData | null;
+  /** Why `progress` is null, when known (loading, or could not be loaded): see TopicList. */
+  progressStatus?: TopicProgressStatus;
   /**
    * How many Grade 5 questions have an animated explanation (the server reads it from
    * src/lib/livingAvailability.ts); null or absent when Living Maths is switched off,
@@ -136,7 +138,7 @@ function Doodle() {
   );
 }
 
-export default function LearnHubNotebook({ grade, progress, livingServed }: LearnHubProps) {
+export default function LearnHubNotebook({ grade, progress, progressStatus, livingServed }: LearnHubProps) {
   return (
     <WidePage className="relative max-w-[1240px] min-h-screen pb-24 tab:pb-12">
       <Doodle />
@@ -151,7 +153,7 @@ export default function LearnHubNotebook({ grade, progress, livingServed }: Lear
               {/* The shared topic list. Until the grade is known (rare: just
                   after sign-in) the same space is held by placeholder rows. */}
               {grade !== null ? (
-                <TopicList grade={grade} from="learn" progress={progress} />
+                <TopicList grade={grade} from="learn" progress={progress} progressStatus={progressStatus} />
               ) : (
                 <TopicListSkeleton />
               )}
