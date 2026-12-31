@@ -267,7 +267,7 @@ export function buildSlots(input: SlotsInput): CountScene {
     const goes = a.place === 0 ? `${x} goes last` : a.count === 1 ? `${x} goes first` : `Say ${x} goes first`;
     const sayB = b.place === L - 1
       ? `${goes}. That leaves ${listOf(bDigits)} for the first box: ${b.count} ${b.count === 1 ? 'choice' : 'choices'}.`
-      : `${goes}. One digit is used up, so ${b.count} are left${zeroNow ? ', and zero is welcome now' : ''}.`;
+      : `${goes}. One digit is used up, so ${b.count} ${b.count === 1 ? 'is' : 'are'} left${zeroNow ? ', and zero is welcome now' : ''}.`;
     frames.push({ say: sayB, example: { slot: a.id, digit: x }, drop: [b.id], count: [b.id] });
     if (rest.length > 0) {
       const counts = rest.map((s) => s.count);
