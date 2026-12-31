@@ -2,14 +2,14 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/db';
-import { getTopicsCached } from '@/lib/topicCache';
-import { TOPIC_ORDER, computeStreak, getDisplayName, buildLookupMap } from '@/lib/sharedUtils';
-import { computeWeeklyData } from '@/lib/studentDashboard';
+import { logError } from '@/lib/logger';
+import { loadParentReport } from '@/lib/parentReport/loadReport';
+import type { ParentReportData } from '@/lib/parentReport/buildReport';
 
 export const dynamic = 'force-dynamic';
 
 // GET /api/parent/report/[studentId]
-// Returns limited dashboard data — requires an authenticated parent
+// A child's progress report for their parent — requires an authenticated parent
 // who owns this student (prevents IDOR via guessed studentIds).
 export async function GET(
   _req: Request,
@@ -35,62 +35,21 @@ export async function GET(
     return NextResponse.json({ error: 'Student not found' }, { status: 404 });
   }
 
-  // Streak and the weekly chart only need recent days; the lifetime total is
-  // counted in the database, so it is not capped by how many rows are read.
-  const recentSince = new Date(Date.now() - 60 * 24 * 60 * 60 * 1000);
-
-  const [student, progress, attempts, allTopics, totalSolved] = await Promise.all([
-    prisma.student.findUnique({
-      where: { id: studentId },
-      select: {
-        name: true,
-        displayName: true,
-        grade: true,
-      },
-    }),
-    prisma.progress.findMany({ where: { studentId }, include: { topic: true } }),
-    prisma.attempt.findMany({
-      where: { studentId, createdAt: { gte: recentSince } },
-      select: { isCorrect: true, createdAt: true },
-      orderBy: { createdAt: 'desc' },
-      take: 5000,
-    }),
-    getTopicsCached(),
-    prisma.attempt.count({ where: { studentId, isCorrect: true } }),
-  ]);
-
-  if (!student) {
+  // Read only: the same stored numbers the child's Progress page shows, plus
+  // tests, lessons and flashcards (src/lib/parentReport/).
+  let report: ParentReportData | null;
+  try {
+    report = await loadParentReport(studentId);
+  } catch (err) {
+    logError('[parent/report]', err);
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+  }
+  if (!report) {
     return NextResponse.json({ error: 'Student not found' }, { status: 404 });
   }
 
-  const progressMap = buildLookupMap(progress, 'topicId');
-  // Only the child's own grade: a Grade 5 report must not list the Grade 4
-  // chapters. (filter() also copies, so the shared topic cache is not re-sorted.)
-  const topics = allTopics
-    .filter((t) => t.grade === student.grade)
-    .sort((a, b) => TOPIC_ORDER.indexOf(a.id) - TOPIC_ORDER.indexOf(b.id))
-    .map((t) => {
-      const p = progressMap.get(t.id);
-      return {
-        id:        t.id,
-        name:      t.name,
-        mastery:   p?.mastery   ?? 'NotStarted',
-        attempted: p?.attempted ?? 0,
-        correct:   p?.correct   ?? 0,
-      };
-    });
-
   return NextResponse.json(
-    {
-      student: { name: getDisplayName(student.name, student.displayName), grade: student.grade },
-      stats: {
-        totalSolved,
-        topicsMastered: topics.filter((t) => t.mastery === 'Mastered').length,
-        streakDays:     computeStreak(attempts),
-      },
-      topics,
-      weeklyData: computeWeeklyData(attempts),
-    },
+    report,
     {
       headers: { 'Cache-Control': 'private, no-store' },
     },

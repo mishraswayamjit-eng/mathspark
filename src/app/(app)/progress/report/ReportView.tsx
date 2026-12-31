@@ -13,13 +13,16 @@ import { topicClasses } from '@/data/topicColors';
 import {
   countInBand,
   groupTopicsByBand,
+  overallRight,
   progressFacts,
+  progressTopicRows,
   readinessNote,
   readinessScore,
   rightPct,
   showsReadiness,
+  strengthsAndPractice,
 } from '@/lib/student/progressView';
-import type { ProgressFact, ProgressTopic } from '@/lib/student/progressView';
+import type { ProgressFact } from '@/lib/student/progressView';
 import type { DashboardData } from '@/types';
 import { ReadinessMeter, WeekChart } from '../progressParts';
 
@@ -42,6 +45,7 @@ interface NodeTopic {
   name: string;
   attempted: number;
   correct: number;
+  href: string;
 }
 
 /** The dashboard response, with the per-topic rows keyed grades also get. */
@@ -117,30 +121,18 @@ export interface ReportViewProps {
 
 export default function ReportView({ data, dateStr, shareUrl, copied, copyFailed, onCopy, onBack }: ReportViewProps) {
   const { student, stats, topics, weeklyData } = data;
-  const totalAttempted = topics.reduce((s, t) => s + t.attempted, 0);
-  const totalCorrect = topics.reduce((s, t) => s + t.correct, 0);
-  const overallRightPct = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+  const overallRightPct = overallRight(topics).pct;
 
-  // The topics this report lists, the same way the Progress page picks them. A
-  // keyed grade (Grade 5 …) keeps all its questions under ONE database topic,
-  // so `topics` is a single "Grade N" row; its real topics come as `nodeTopics`.
-  const nodeTopics = data.nodeTopics;
-  const topicRows: ProgressTopic[] = Array.isArray(nodeTopics) && nodeTopics.length > 0
-    ? nodeTopics.map((t) => ({ id: t.id, name: t.name, attempted: t.attempted, correct: t.correct, href: '' }))
-    : topics.map((t) => ({ id: t.id, name: t.name, attempted: t.attempted, correct: t.correct, href: '' }));
+  // The topics this report lists, the same way the Progress page picks them
+  // (a keyed grade's real topics come as `nodeTopics`).
+  const topicRows = progressTopicRows(data);
 
   // Same bands, words and count as the child's own Progress page.
   const groups = groupTopicsByBand(topicRows);
   const masteredCount = countInBand(groups, 'mastered');
   const startedCount = topicRows.length - countInBand(groups, 'not_started');
 
-  const attemptedTopics = topicRows.filter((t) => t.attempted > 0);
-  const strengths = attemptedTopics
-    .filter((t) => t.attempted >= 5 && rightPct(t) >= 80)
-    .sort((a, b) => rightPct(b) - rightPct(a));
-  const toPractise = attemptedTopics
-    .filter((t) => t.attempted >= 3 && rightPct(t) < 60)
-    .sort((a, b) => rightPct(a) - rightPct(b));
+  const { strengths, toPractise } = strengthsAndPractice(topicRows);
 
   const readiness = readinessScore({
     rightPct: overallRightPct,

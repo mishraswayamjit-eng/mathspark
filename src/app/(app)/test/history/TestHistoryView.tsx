@@ -7,6 +7,7 @@ import Panes from '@/components/ui/Panes';
 import { WidePage } from '@/components/ui/PageColumn';
 import ScoreStamp from '@/components/tests/ScoreStamp';
 import { masteryBand } from '@/lib/masteryBand';
+import { testTypeLabel } from '@/lib/testTypeLabel';
 
 // The list of past tests, drawn (every look). The page (history/page.tsx)
 // loads the list; this file lays it out. The developer story renders it too.
@@ -32,14 +33,7 @@ function formatDate(iso: string): string {
 }
 
 /** The kind of test, in the words the Tests screen uses. */
-function typeLabel(type: string): string {
-  if (type === 'quick') return 'Quick test';
-  if (type === 'half') return 'Half paper';
-  if (type === 'ipm') return 'Full mock';
-  if (type === 'pyq') return 'Past paper';
-  if (type === 'mega') return 'Mega final';
-  return 'Full paper';
-}
+const typeLabel = testTypeLabel;
 
 /**
  * A bar's outline and edge: ink outline in Notebook; no outline (same width) and a

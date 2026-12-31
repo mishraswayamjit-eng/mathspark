@@ -22,6 +22,7 @@ import ScoreStamp from '@/components/tests/ScoreStamp';
 import { masteryBand } from '@/lib/masteryBand';
 import { optionNote } from '@/lib/kindNote';
 import type { MockTestDetail, MockTestResponse, TopicResult, Recommendation } from '@/types';
+import { testTypeLabel } from '@/lib/testTypeLabel';
 
 // Test results, drawn (Notebook look). The page (results/page.tsx) loads the
 // test and decides where to send a child whose test is not graded; this file
@@ -82,14 +83,7 @@ export function getGradeBand(pct: number): { label: string } {
 }
 
 /** The kind of test, in the words the Tests screen uses. */
-function typeLabel(type: string): string {
-  if (type === 'quick') return 'Quick test';
-  if (type === 'half') return 'Half paper';
-  if (type === 'ipm') return 'Full mock';
-  if (type === 'pyq') return 'Past paper';
-  if (type === 'mega') return 'Mega final';
-  return 'Full paper';
-}
+const typeLabel = testTypeLabel;
 
 // ── Topic of a question ───────────────────────────────────────────────────────
 

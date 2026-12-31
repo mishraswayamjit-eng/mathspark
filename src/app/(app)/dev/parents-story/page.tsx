@@ -18,6 +18,7 @@ import {
 import { Picker, PickerSkeleton } from '../../parent/dashboard/Picker';
 import EditChildDialog from '../../parent/dashboard/EditChildDialog';
 import ChildReport, { type ReportData } from '../../parent/[studentId]/ChildReport';
+import { buildParentReport } from '@/lib/parentReport/buildReport';
 import ReportSkeleton from '../../parent/[studentId]/ReportSkeleton';
 import ExamGoalForm from '../../parent/[studentId]/ExamGoalForm';
 import EmptyState from '@/components/ui/EmptyState';
@@ -100,53 +101,92 @@ const MORE_KIDS: Child[] = [
   { ...NEW_CHILD, id: 'story_kabir', name: 'kabir', grade: 9 },
 ];
 
-const G4_TOPICS: Array<[string, string, number, number]> = [
-  ['ch01-05', 'Number System & Place Value', 60, 57],
-  ['ch06', 'Factors & Multiples', 40, 31],
-  ['ch07-08', 'Fractions', 52, 30],
-  ['ch09-10', 'Operations & BODMAS', 35, 29],
-  ['ch11', 'Decimal Fractions', 24, 10],
-  ['ch12', 'Decimal Units of Measurement', 12, 9],
-  ['ch13', 'Algebraic Expressions', 0, 0],
-  ['ch14', 'Equations', 18, 17],
-  ['ch15', 'Puzzles & Magic Squares', 0, 0],
-  ['ch16', 'Sequence & Series', 8, 3],
-  ['ch17', 'Measurement of Time & Calendar', 20, 19],
-  ['ch18', 'Angles', 16, 12],
-  ['ch19', 'Triangles', 0, 0],
-  ['ch20', 'Quadrilaterals', 0, 0],
-  ['ch21', 'Circle', 6, 3],
-  ['dh', 'Data Handling & Graphs', 10, 8],
-];
+// The reports are built by the same code as the real one
+// (src/lib/parentReport/buildReport.ts), from sample rows instead of the database.
+const STORY_NOW = new Date('2026-12-31T06:30:00.000Z'); // Thursday 31 December, midday in India
 
-function topic(id: string, name: string, attempted: number, correct: number, grade: number) {
-  const pct = attempted > 0 ? correct / attempted : 0;
-  return {
-    id,
-    name,
-    chapterNumber: '',
-    grade,
-    mastery: (pct >= 0.9 && attempted > 0 ? 'Mastered' : attempted > 0 ? 'Practicing' : 'NotStarted') as 'Mastered' | 'Practicing' | 'NotStarted',
-    attempted,
-    correct,
-  };
+/** Sample answer times: `perDay[i]` answers on the day `6 - i` days before today. */
+function moments(perDay: number[]): Array<{ createdAt: Date }> {
+  const out: Array<{ createdAt: Date }> = [];
+  perDay.forEach((n, i) => {
+    for (let k = 0; k < n; k++) {
+      out.push({ createdAt: new Date(STORY_NOW.getTime() - (6 - i) * 86_400_000 - k * 60_000) });
+    }
+  });
+  return out.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
 }
 
-const WEEK_DAYS = ['Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue'];
+const daysAgo = (n: number) => new Date(STORY_NOW.getTime() - n * 86_400_000);
 
-const REPORT_HISTORY: ReportData = {
-  student: { id: HISTORY_CHILD.id, name: 'Arjun', grade: 4, createdAt: '2026-10-01T00:00:00.000Z' },
-  stats: { totalSolved: 227, topicsMastered: 3, streakDays: 5, totalLifetimeXP: 0 },
-  topics: G4_TOPICS.map(([id, name, a, c]) => topic(id, name, a, c, 4)),
-  weeklyData: WEEK_DAYS.map((date, i) => ({ date, count: [6, 0, 14, 22, 9, 31, 12][i] })),
-};
+/** Stored Brain Engine rows: [node id, answers, right answers]. */
+function stored(rows: Array<[string, number, number]>) {
+  return rows.map(([topicId, attemptsCount, correct]) => ({
+    topicId, attemptsCount, accuracy: attemptsCount > 0 ? correct / attemptsCount : 0, mastery: 0.5, status: 'developing',
+  }));
+}
 
-const REPORT_NEW: ReportData = {
-  student: { id: NEW_CHILD.id, name: 'Meera', grade: 5, createdAt: '2026-12-28T00:00:00.000Z' },
-  stats: { totalSolved: 0, topicsMastered: 0, streakDays: 0, totalLifetimeXP: 0 },
-  topics: [topic('grade5', 'Grade 5 — IPM Practice', 0, 0, 5)],
-  weeklyData: WEEK_DAYS.map((date) => ({ date, count: 0 })),
-};
+const REPORT_SIA: ReportData = buildParentReport({
+  now: STORY_NOW,
+  student: { name: 'Sia', grade: 5 },
+  gradeTopics: [{ id: 'grade5', name: 'Grade 5 — IPM Practice', attempted: 56, correct: 45 }],
+  storedNodeMastery: stored([
+    ['gr5_equations', 20, 19], ['gr5_fractions', 14, 11], ['gr5_divisibility', 6, 3],
+    ['gr5_speed', 5, 5], ['gr5_decimals', 7, 5], ['gr5_angles', 4, 2],
+  ]),
+  practiceMoments: moments([0, 3, 9, 0, 0, 1, 16]),
+  totalSolved: 45,
+  tests: [
+    { type: 'quick', totalQuestions: 15, score: 11, timeLimitMs: 1_200_000, startedAt: daysAgo(1), completedAt: new Date(daysAgo(1).getTime() + 900_000) },
+    { type: 'ipm', totalQuestions: 40, score: 27, timeLimitMs: 3_600_000, startedAt: daysAgo(9), completedAt: new Date(daysAgo(9).getTime() + 3_300_000) },
+  ],
+  testsFinished: 2,
+  contentViews: [
+    { kind: 'teach', completedAt: daysAgo(1) }, { kind: 'teach', completedAt: daysAgo(2) },
+    { kind: 'teach', completedAt: daysAgo(5) }, { kind: 'hands_on', completedAt: daysAgo(6) },
+  ],
+  lessonLevels: [{ completedAt: daysAgo(3), durationSec: 420 }],
+  flashcardSessions: [{ createdAt: daysAgo(4), cardsReviewed: 18, duration: 240 }],
+  weekAnswerTimesMs: Array.from({ length: 29 }, () => 45_000),
+});
+
+const REPORT_HISTORY: ReportData = buildParentReport({
+  now: STORY_NOW,
+  student: { name: 'Arjun', grade: 4 },
+  gradeTopics: [
+    { id: 'ch01-05', name: 'Number System & Place Value', attempted: 60, correct: 57 },
+    { id: 'ch06', name: 'Factors & Multiples', attempted: 40, correct: 31 },
+    { id: 'ch07-08', name: 'Fractions', attempted: 52, correct: 30 },
+    { id: 'ch14', name: 'Equations', attempted: 18, correct: 17 },
+  ],
+  storedNodeMastery: stored([
+    ['gr4_numbers', 60, 57], ['gr4_factors', 40, 31], ['gr4_fractions', 52, 30], ['gr4_operations', 35, 29],
+    ['gr4_decimals', 24, 10], ['gr4_units', 12, 9], ['gr4_equations', 18, 17], ['gr4_sequences', 8, 3],
+    ['gr4_time', 20, 19], ['gr4_angles', 16, 12], ['gr4_circle', 6, 3], ['gr4_data', 10, 8],
+  ]),
+  practiceMoments: moments([6, 0, 14, 22, 9, 31, 12]),
+  totalSolved: 227,
+  tests: [],
+  testsFinished: 0,
+  contentViews: [],
+  lessonLevels: [],
+  flashcardSessions: [],
+  weekAnswerTimesMs: [],
+});
+
+const REPORT_NEW: ReportData = buildParentReport({
+  now: STORY_NOW,
+  student: { name: 'Meera', grade: 5 },
+  gradeTopics: [{ id: 'grade5', name: 'Grade 5 — IPM Practice', attempted: 0, correct: 0 }],
+  storedNodeMastery: null,
+  practiceMoments: [],
+  totalSolved: 0,
+  tests: [],
+  testsFinished: 0,
+  contentViews: [],
+  lessonLevels: [],
+  flashcardSessions: [],
+  weekAnswerTimesMs: [],
+});
 
 const noop = () => {};
 
@@ -247,7 +287,7 @@ function PickerView({ kids, openingId = null, failedId = null }: { kids: Child[]
   );
 }
 
-function Report({ data, goal }: { data: ReportData; goal: { examDate: string; targetScore: number | null } }) {
+function Report({ id, data, goal }: { id: string; data: ReportData; goal: { examDate: string; targetScore: number | null } }) {
   return (
     <ParentFrame
       header={{
@@ -259,7 +299,7 @@ function Report({ data, goal }: { data: ReportData; goal: { examDate: string; ta
     >
       <ChildReport
         data={data}
-        examGoal={<ExamGoalForm studentId={data.student.id} childName={data.student.name} preview={goal} />}
+        examGoal={<ExamGoalForm studentId={id} childName={data.student.name} preview={goal} />}
       />
     </ParentFrame>
   );
@@ -307,8 +347,9 @@ const VIEWS: Record<string, { label: string; render: () => ReactNode }> = {
   'dashboard-money': { label: 'Parent dashboard with monetization on', render: () => <Bare><Dashboard kids={[NEW_CHILD, HISTORY_CHILD]} monetized /></Bare> },
   'dashboard-empty': { label: 'Parent dashboard: no children yet', render: () => <Bare><Dashboard kids={[]} monetized={false} /></Bare> },
   'dashboard-skeleton': { label: 'Parent dashboard loading', render: () => <Bare><DashboardSkeleton /></Bare> },
-  'report-history': { label: 'Child report: Arjun, with history', render: () => <Bare><Report data={REPORT_HISTORY} goal={{ examDate: '2027-02-14', targetScore: 40 }} /></Bare> },
-  'report-new': { label: 'Child report: Meera, new', render: () => <Bare><Report data={REPORT_NEW} goal={{ examDate: '', targetScore: null }} /></Bare> },
+  'report-sia': { label: 'Child report: Sia, Grade 5, topics, tests and lessons', render: () => <Bare><Report id="story_sia" data={REPORT_SIA} goal={{ examDate: '2027-02-14', targetScore: 40 }} /></Bare> },
+  'report-history': { label: 'Child report: Arjun, Grade 4, with history', render: () => <Bare><Report id={HISTORY_CHILD.id} data={REPORT_HISTORY} goal={{ examDate: '2027-02-14', targetScore: 40 }} /></Bare> },
+  'report-new': { label: 'Child report: Meera, new', render: () => <Bare><Report id={NEW_CHILD.id} data={REPORT_NEW} goal={{ examDate: '', targetScore: null }} /></Bare> },
   'report-skeleton': { label: 'Child report loading', render: () => <Bare><ReportSkeleton /></Bare> },
   'parent-error': { label: 'Parent area error', render: () => <Bare><ParentError error={err} reset={noop} /></Bare> },
   pricing: { label: 'Pricing (shown when monetization is on)', render: () => <Bare><PricingView /></Bare> },
