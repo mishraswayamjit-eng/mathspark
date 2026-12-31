@@ -55,6 +55,9 @@ export interface WorkPaneProps {
   className?: string;
 }
 
+/** A tablet held upright: the pane is under the question and Sparky, not beside them (src/components/ui/Stage.tsx). */
+const TABLET_UPRIGHT = '(min-width: 700px) and (max-width: 1179.98px)';
+
 /** What the pane is showing of the solution: the choice, the lesson, or the written steps. */
 type SolutionView = 'choice' | 'lesson' | 'steps';
 
@@ -90,6 +93,49 @@ export default function WorkPane({
 
   const lessonOpen = mode === 'practice' && view === 'lesson';
 
+  // Closing the lesson puts focus back on "Explain it to me" (the player and its
+  // cross are gone), not on the page. Not when the pane was covered or put away.
+  const openerRef = useRef<HTMLButtonElement | HTMLAnchorElement>(null);
+  const refocusRef = useRef(false);
+  function closeLesson() {
+    refocusRef.current = true;
+    setView('choice');
+  }
+  useEffect(() => {
+    if (lessonOpen || !refocusRef.current) return;
+    refocusRef.current = false;
+    if (openerRef.current) openerRef.current.focus();
+  }, [lessonOpen]);
+
+  // On a tablet held upright the pane sits under Sparky, low on the page: when a
+  // lesson opens there, bring the pane to the top of the screen so the board and
+  // its controls are in view. (From 1180px the pane stays in view beside the question.)
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!lessonOpen || typeof window === 'undefined' || !window.matchMedia) return;
+    if (!window.matchMedia(TABLET_UPRIGHT).matches) return;
+    const el = sectionRef.current;
+    const pane = el ? (el.closest('aside') as HTMLElement | null) ?? el : null;
+    if (!pane) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = reduce ? 'auto' : 'smooth';
+    pane.scrollIntoView({ block: 'start', behavior });
+    // A later part can draw a taller board (and the page may have been too short to
+    // scroll when the lesson opened): when the lesson grows past the bottom of the
+    // screen, scroll just enough to show its controls again, never past its top.
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const GAP = 16;
+    const follow = new ResizeObserver(() => {
+      const r = el.getBoundingClientRect();
+      const below = r.bottom + GAP - window.innerHeight;
+      const room = r.top - GAP;
+      const by = Math.min(below, room);
+      if (by > 1) window.scrollBy({ top: by, behavior });
+    });
+    follow.observe(el);
+    return () => follow.disconnect();
+  }, [lessonOpen]);
+
   // Tell the screen while a lesson is open (and when this pane goes away with one open).
   const lessonChangeRef = useRef(onLessonChange);
   lessonChangeRef.current = onLessonChange;
@@ -123,7 +169,7 @@ export default function WorkPane({
     <TeachPlayer
       key={question.id}
       questionId={question.id}
-      onClose={() => setView('choice')}
+      onClose={closeLesson}
       closeLabel="Back to the question"
       fallback={<StepPlayer question={question} />}
     />
@@ -133,12 +179,12 @@ export default function WorkPane({
     const offerLesson = mode === 'practice' && teach === 'yes';
     const checking = mode === 'practice' && teach === 'checking';
     return (
-      <section className={`space-y-4 ${className ?? ''}`} aria-label={lessonOpen ? 'Explain it to me' : 'Step by step solution'}>
+      <section ref={sectionRef} className={`space-y-4 ${className ?? ''}`} aria-label={lessonOpen ? 'Explain it to me' : 'Step by step solution'}>
         {lesson}
         {!lessonOpen && offerLesson && view === 'choice' && (
           <>
             <SectionTitle size="title" icon="play">How was it solved?</SectionTitle>
-            <Button full className="min-h-[60px]" onClick={() => setView('lesson')} icon="play">
+            <Button ref={openerRef} full className="min-h-[60px]" onClick={() => setView('lesson')} icon="play">
               Explain it to me
             </Button>
             <p className="text-label font-semibold text-ink-muted leading-relaxed">
@@ -157,7 +203,7 @@ export default function WorkPane({
             <SectionTitle size="title" icon="book">Step by step</SectionTitle>
             <StepPlayer question={question} />
             {offerLesson && (
-              <Button variant="quiet" full onClick={() => setView('lesson')} icon="play">
+              <Button ref={openerRef} variant="quiet" full onClick={() => setView('lesson')} icon="play">
                 Explain it to me
               </Button>
             )}
@@ -170,7 +216,7 @@ export default function WorkPane({
   const offerLessonFirst = mode === 'practice' && teach === 'yes';
 
   return (
-    <section className={`space-y-4 ${className ?? ''}`} aria-label={lessonOpen ? 'Explain it to me' : hasFigure ? 'Picture for this question' : 'Working space'}>
+    <section ref={sectionRef} className={`space-y-4 ${className ?? ''}`} aria-label={lessonOpen ? 'Explain it to me' : hasFigure ? 'Picture for this question' : 'Working space'}>
       {lesson}
       {/* Hidden, not removed, while a lesson plays: the pencil-pad working is kept. */}
       <div className={lessonOpen ? 'hidden' : 'space-y-4'}>
@@ -220,7 +266,7 @@ export default function WorkPane({
       {/* Explain it to me, before answering: offered quietly, and only after a clear
           line that it shows the whole solution. */}
       {offerLessonFirst && !confirming && (
-        <Button variant="quiet" full onClick={() => setConfirming(true)} icon="play">
+        <Button ref={openerRef} variant="quiet" full onClick={() => setConfirming(true)} icon="play">
           Explain it to me
         </Button>
       )}
