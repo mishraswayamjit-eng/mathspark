@@ -10,8 +10,16 @@ import Icon, { type IconName, type IconTone } from '@/components/ui/Icon';
 import Highlight from '@/components/ui/Highlight';
 import MasteryDots from '@/components/ui/MasteryDots';
 import { topicClasses } from '@/data/topicColors';
-import { countInBand, groupTopicsByBand, readinessNote, readinessScore, rightPct } from '@/lib/student/progressView';
-import type { ProgressTopic } from '@/lib/student/progressView';
+import {
+  countInBand,
+  groupTopicsByBand,
+  progressFacts,
+  readinessNote,
+  readinessScore,
+  rightPct,
+  showsReadiness,
+} from '@/lib/student/progressView';
+import type { ProgressFact, ProgressTopic } from '@/lib/student/progressView';
 import type { DashboardData } from '@/types';
 import { ReadinessMeter, WeekChart } from '../progressParts';
 
@@ -93,6 +101,9 @@ function TopicName({ id, name }: { id: string; name: string }) {
   );
 }
 
+const FACT_ICON: Record<ProgressFact['id'], IconName> = { started: 'book', strong: 'star', test: 'paper' };
+const FACT_TONE: Record<ProgressFact['id'], IconTone> = { started: 'sparky', strong: 'star', test: 'action' };
+
 export interface ReportViewProps {
   data: ReportData;
   /** Today, already written out ("29 December 2026"). */
@@ -138,6 +149,10 @@ export default function ReportView({ data, dateStr, shareUrl, copied, copyFailed
     topicsTotal: topicRows.length,
   });
   const readinessWords = readinessNote(readiness);
+  // The readiness score is hidden until it is rebuilt (src/lib/examReadiness.ts):
+  // plain facts stand in its place.
+  const readinessShown = showsReadiness(data);
+  const facts = progressFacts(groups, data.lastMockTest);
 
   return (
     <ReportFrame title={`${student.name}'s report`} subtitle={`Grade ${student.grade} · ${dateStr}`} onBack={onBack}>
@@ -229,12 +244,26 @@ export default function ReportView({ data, dateStr, shareUrl, copied, copyFailed
               </Part>
             </div>
 
-            {/* ── Right: readiness and the week ── */}
+            {/* ── Right: topics and tests (or readiness, only when EXAM_READINESS=on), then the week ── */}
             <div className="space-y-7 min-w-0">
-              <Part>
-                <SectionTitle size="title">Exam readiness</SectionTitle>
-                <ReadinessMeter score={readiness} words={readinessWords.text} />
-              </Part>
+              {readinessShown ? (
+                <Part>
+                  <SectionTitle size="title">Exam readiness</SectionTitle>
+                  <ReadinessMeter score={readiness} words={readinessWords.text} />
+                </Part>
+              ) : (
+                <Part label="Topics and tests">
+                  <SectionTitle size="title">Topics and tests</SectionTitle>
+                  <ul className="mt-2" data-testid="report-facts">
+                    {facts.map((f) => (
+                      <li key={f.id} className="flex items-center gap-2 py-2 border-b-2 border-line last:border-b-0 text-label text-ink">
+                        <Icon name={FACT_ICON[f.id]} size={24} tone={FACT_TONE[f.id]} />
+                        <span className="min-w-0">{f.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Part>
+              )}
 
               <Part>
                 <SectionTitle size="title">This week</SectionTitle>

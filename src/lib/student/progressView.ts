@@ -116,6 +116,53 @@ export function progressHero(mastered: number, started: number, total: number): 
   return { title, line: 'Great work! A little practice each day adds more stars.', pct };
 }
 
+/** The last finished test, as GET /api/dashboard sends it (right answers out of the questions). */
+export interface LastTest {
+  score: number;
+  totalQuestions: number;
+}
+
+/**
+ * Whether these screens may show the readiness score. Only when the server says
+ * so (`examReadinessShown`, from `EXAM_READINESS=on`; see `src/lib/examReadiness.ts`).
+ * Anything else, a missing field included, keeps it hidden.
+ */
+export function showsReadiness(data: { examReadinessShown?: unknown }): boolean {
+  return data.examReadinessShown === true;
+}
+
+export interface ProgressFact {
+  id: 'started' | 'strong' | 'test';
+  text: string;
+}
+
+/**
+ * What stands where the readiness score stood while it is hidden: plain facts
+ * already worked out, never a verdict. Topics started out of the grade's topics,
+ * topics at Strong or Mastered, and the last finished test (or that there is none yet).
+ */
+export function progressFacts(groups: TopicBandGroup[], lastTest: LastTest | null | undefined): ProgressFact[] {
+  let total = 0;
+  groups.forEach((g) => { total += g.topics.length; });
+  const started = total - countInBand(groups, 'not_started');
+  const strong = countInBand(groups, 'strong') + countInBand(groups, 'mastered');
+  const facts: ProgressFact[] = [
+    { id: 'started', text: `${started} of ${total} ${total === 1 ? 'topic' : 'topics'} started` },
+    { id: 'strong', text: `${strong} ${strong === 1 ? 'topic' : 'topics'} Strong or Mastered` },
+  ];
+  if (
+    lastTest
+    && Number.isFinite(lastTest.score) && Number.isFinite(lastTest.totalQuestions)
+    && lastTest.totalQuestions > 0 && lastTest.score >= 0
+  ) {
+    const right = Math.min(Math.round(lastTest.score), lastTest.totalQuestions);
+    facts.push({ id: 'test', text: `Last test: ${right} of ${lastTest.totalQuestions} right` });
+  } else {
+    facts.push({ id: 'test', text: 'No practice test yet' });
+  }
+  return facts;
+}
+
 export interface ReadinessNote {
   emoji: string;
   text: string;
@@ -134,6 +181,7 @@ export function readinessNote(score: number): ReadinessNote {
  * The readiness score both screens show: mostly right answers, then how many
  * days in a row the child has practised (out of a week), then how many of the
  * grade's topics have been started. 0 until something has been practised.
+ * Shown only when `showsReadiness()` allows it (hidden by default until rebuilt).
  */
 export function readinessScore(input: {
   rightPct: number;

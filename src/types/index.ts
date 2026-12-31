@@ -183,6 +183,10 @@ export interface DashboardData {
   weakestTopicName: string | null;
   recentActivity:   RecentSession[];
   subscriptionTier: number; // 0=free, 1=Starter, 2=Advanced, 3=Unlimited
+  /** True only when the server allows the exam-readiness score (`EXAM_READINESS=on`). */
+  examReadinessShown?: boolean;
+  /** The last finished test (right answers out of its questions), or null. */
+  lastMockTest?: { score: number; totalQuestions: number } | null;
 }
 
 // ── Profile types ─────────────────────────────────────────────────────────────

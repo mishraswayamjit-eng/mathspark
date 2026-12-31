@@ -8,7 +8,7 @@ import Button from '@/components/ui/Button';
 import ListRow from '@/components/ui/ListRow';
 import SectionTitle from '@/components/ui/SectionTitle';
 import EmptyState from '@/components/ui/EmptyState';
-import Icon from '@/components/ui/Icon';
+import Icon, { type IconName, type IconTone } from '@/components/ui/Icon';
 import Note from '@/components/ui/Note';
 import Highlight from '@/components/ui/Highlight';
 import MasteryDots from '@/components/ui/MasteryDots';
@@ -20,20 +20,24 @@ import type { HomeRecentActivity } from '@/lib/student/homeData';
 import {
   countInBand,
   groupTopicsByBand,
+  progressFacts,
   progressHero,
   readinessNote,
   readinessScore,
+  showsReadiness,
 } from '@/lib/student/progressView';
-import type { BandedTopic, ProgressTopic, TopicBandGroup } from '@/lib/student/progressView';
+import type { BandedTopic, ProgressFact, ProgressTopic, TopicBandGroup } from '@/lib/student/progressView';
 import { PageDoodle, ReadinessMeter, StatChip, WeekChart } from './progressParts';
 
 // The Progress screen without its data loading (page.tsx does that), so the dev
 // story page can show it with sample numbers. Both looks, three layouts:
 //
 //   Phone     one column: the switch to League, the headline numbers (ring and
-//             chips), this week, exam readiness, the topics by mastery band,
+//             chips), this week, the facts card (topics started, topics
+//             Strong, the last test; the exam-readiness score instead only
+//             when EXAM_READINESS=on), the topics by mastery band,
 //             then Sparky's note on what to do next, "Lately" and two links.
-//   Tablet    two panes: numbers, week, readiness and the note on the left;
+//   Tablet    two panes: numbers, week, facts and the note on the left;
 //             the topics on the right.
 //   Laptop    three areas: numbers | topics | Sparky's note, Lately and links.
 //             A pencil doodle in the corner (laptop only, Notebook only, decoration).
@@ -110,7 +114,7 @@ export function nextStep(groups: TopicBandGroup[]): { kind: 'almost' | 'more' | 
 export interface ProgressGridProps {
   /** Across the top (the switch to League). */
   top: ReactNode;
-  /** Headline numbers, this week, readiness. */
+  /** Headline numbers, this week, the facts (or readiness). */
   numbers: ReactNode;
   topics: ReactNode;
   /** Sparky's note, Lately, the two links. */
@@ -285,6 +289,9 @@ function NextNote({ groups }: { groups: TopicBandGroup[] }) {
 
 // ── Screen ────────────────────────────────────────────────────────────────────
 
+const FACT_ICON: Record<ProgressFact['id'], IconName> = { started: 'book', strong: 'star', test: 'paper' };
+const FACT_TONE: Record<ProgressFact['id'], IconTone> = { started: 'sparky', strong: 'star', test: 'action' };
+
 export interface ProgressViewProps {
   data: ProgressData;
   /** "Lately", from the Home data (empty: the card stays away). */
@@ -317,6 +324,10 @@ export default function ProgressView({ data, lately }: ProgressViewProps) {
     topicsTotal: totalTopics,
   });
   const readinessWords = readinessNote(readiness);
+  // The readiness score is hidden until it is rebuilt (src/lib/examReadiness.ts):
+  // plain facts stand in its place.
+  const readinessShown = showsReadiness(data);
+  const facts = progressFacts(groups, data.lastMockTest);
   const weekTotal = week.reduce((s, d) => s + d.count, 0);
 
   const numbers = (
@@ -364,11 +375,25 @@ export default function ProgressView({ data, lately }: ProgressViewProps) {
         </Card>
       )}
 
-      {/* ── How ready am I for the exam? ── */}
-      {hasPractised && (
+      {/* ── How ready am I for the exam? (only when EXAM_READINESS=on) ── */}
+      {hasPractised && readinessShown && (
         <Card as="section">
           <SectionTitle size="title">How ready am I for the exam?</SectionTitle>
           <ReadinessMeter score={readiness} words={readinessWords.text} />
+        </Card>
+      )}
+
+      {/* ── So far: plain facts while the readiness score is hidden ── */}
+      {hasPractised && !readinessShown && (
+        <Card as="section" aria-label="So far">
+          <SectionTitle size="title">So far</SectionTitle>
+          <ul className="flex items-center gap-2 flex-wrap mt-3" data-testid="progress-facts">
+            {facts.map((f) => (
+              <li key={f.id}>
+                <StatChip icon={FACT_ICON[f.id]} tone={FACT_TONE[f.id]}>{f.text}</StatChip>
+              </li>
+            ))}
+          </ul>
         </Card>
       )}
     </>
