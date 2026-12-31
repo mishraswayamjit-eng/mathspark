@@ -113,6 +113,32 @@ function Bunting({ x0, y0, x1, y1, sag, start = 0 }: { x0: number; y0: number; x
   );
 }
 
+/** A little handcart under a parasol striped two to one, wheels on (x, y). */
+function Cart({ x, y }: { x: number; y: number }) {
+  const segs = 6;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M0 -40 V-118" style={line('pl-wood', 4)} />
+      {Array.from({ length: segs }, (_, i) => {
+        const a0 = Math.PI + (i / segs) * Math.PI;
+        const a1 = Math.PI + ((i + 1) / segs) * Math.PI;
+        const r = 64;
+        const p = (a: number) => `${(Math.cos(a) * r).toFixed(1)} ${(-118 + Math.sin(a) * r * 0.5).toFixed(1)}`;
+        return <path key={i} d={`M0 -118 L${p(a0)} L${p(a1)} Z`} style={paint(i % 3 === 2 ? 'pl-white' : 'pl-sun')} />;
+      })}
+      <circle cx="0" cy="-152" r="4" style={paint('p-deep')} />
+      <Pile cx={0} y={-40} r={7.5} a="p-mid" b="pl-sun" rows={2} />
+      <rect x="-46" y="-42" width="92" height="30" rx="5" style={paint('pl-white')} />
+      <rect x="-46" y="-20" width="92" height="8" rx="3" style={paint('p-deep')} />
+      <path d="M46 -30 L72 -44" style={line('pl-wood', 4)} />
+      <circle cx="-24" cy="-6" r="12" style={paint('pl-wood')} />
+      <circle cx="-24" cy="-6" r="4" style={paint('pl-wood-light')} />
+      <circle cx="24" cy="-6" r="12" style={paint('pl-wood')} />
+      <circle cx="24" cy="-6" r="4" style={paint('pl-wood-light')} />
+    </g>
+  );
+}
+
 function Town() {
   const houses: JSX.Element[] = [];
   let i = 0;
@@ -149,6 +175,7 @@ function Scene({ detail, sign }: { detail: Detail; sign: boolean }) {
           ))}
         </g>
       )}
+      {detail !== 'low' && <Cart x={196} y={350} />}
       {/* a crate of fruit beside the first stall */}
       <g>
         <Pile cx={348} y={302} r={8} a="pl-orange" b="pl-sea" rows={2} />

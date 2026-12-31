@@ -24,7 +24,7 @@ export const MAP_ORDER: readonly TopicFamily[] = ['number', 'algebra', 'parts', 
 type Spot = { x: number; y: number };
 
 const WIDE = { w: 1000, h: 300 } as const;
-const NARROW = { w: 600, h: 460 } as const;
+const NARROW = { w: 600, h: 480 } as const;
 
 /** Island centres in each arrangement's own units. */
 export const MAP_SPOTS: Readonly<Record<'wide' | 'narrow', Readonly<Record<TopicFamily, Spot>>>> = {
@@ -36,11 +36,11 @@ export const MAP_SPOTS: Readonly<Record<'wide' | 'narrow', Readonly<Record<Topic
     shape: { x: 888, y: 138 },
   },
   narrow: {
-    number: { x: 104, y: 124 },
-    algebra: { x: 300, y: 146 },
-    parts: { x: 496, y: 120 },
-    comparing: { x: 196, y: 314 },
-    shape: { x: 404, y: 302 },
+    number: { x: 104, y: 120 },
+    algebra: { x: 300, y: 142 },
+    parts: { x: 496, y: 116 },
+    comparing: { x: 196, y: 336 },
+    shape: { x: 404, y: 324 },
   },
 };
 
@@ -171,7 +171,7 @@ export default function SeaMap({ current = null, progress, labels, idle = false,
             <Sea w={WIDE.w} h={WIDE.h} boat={{ x: 500, y: 266 }} k={1} current={current} progress={progress} spots={MAP_SPOTS.wide} bend={46} />
           </svg>
           <svg viewBox={`0 0 ${NARROW.w} ${NARROW.h}`} className={s.mapNarrow} style={base} data-layout="narrow" aria-hidden="true" focusable="false">
-            <Sea w={NARROW.w} h={NARROW.h} boat={{ x: 528, y: 268 }} k={0.92} current={current} progress={progress} spots={MAP_SPOTS.narrow} bend={36} />
+            <Sea w={NARROW.w} h={NARROW.h} boat={{ x: 548, y: 424 }} k={0.92} current={current} progress={progress} spots={MAP_SPOTS.narrow} bend={36} />
           </svg>
         </div>
         {labels &&

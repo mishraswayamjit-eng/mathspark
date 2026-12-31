@@ -168,7 +168,7 @@ describe('sea map', () => {
 
   it('keeps every island inside the map', () => {
     for (const [layout, spots] of Object.entries(MAP_SPOTS)) {
-      const [w, h] = layout === 'wide' ? [1000, 300] : [600, 460];
+      const [w, h] = layout === 'wide' ? [1000, 300] : [600, 480];
       for (const fam of MAP_ORDER) {
         const p = spots[fam];
         expect(p.x - 90, `${layout} ${fam}`).toBeGreaterThan(0);

@@ -140,7 +140,7 @@ export const BAY: PlaceArt = {
   name: 'Balance Bay',
   Scene,
   Motif,
-  crops: { card: [230, 14, 570, 244], band: [380, 16, 440, 384], thumb: [456, 22, 300, 300] },
+  crops: { card: [110, 20, 690, 296], band: [380, 16, 440, 384], thumb: [456, 22, 300, 300] },
 };
 
 /** Balance Bay, the Algebra place. Decorative unless given a `label`. */
