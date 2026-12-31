@@ -675,12 +675,13 @@ function chipWidth(n: number, width: number): number {
 function verdictFit(text: string, cw: number, sz: Sizes, measure: Measure): { px: number; lines: string[] } {
   const base = Math.max(20, sz.quiet);
   if (measure(text, base) <= cw - 2) return { px: base, lines: [text] };
-  if (!/\d/.test(text)) {
-    const px = Math.floor((base * (cw - 2)) / measure(text, base));
-    if (px >= 13) return { px, lines: [text] };
-  }
+  // Too wide: two lines at full size ("a" / "square"); only a word wider than the chip by
+  // itself is made smaller to fit.
   const cut = text.lastIndexOf(' ');
-  return { px: base, lines: cut > 0 ? [text.slice(0, cut), text.slice(cut + 1)] : [text] };
+  const lines = cut > 0 ? [text.slice(0, cut), text.slice(cut + 1)] : [text];
+  const widest = Math.max(...lines.map((l) => measure(l, base)));
+  const px = widest <= cw - 2 ? base : Math.max(13, Math.floor((base * (cw - 2)) / widest));
+  return { px, lines };
 }
 
 /** How tall the options row is: the chips, then one or two lines of words under them. */
