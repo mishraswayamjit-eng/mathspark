@@ -97,9 +97,14 @@ export function parseKeyed(text: string): SymToken | null {
   let m = /^(\d+) ?\/ ?(\d+)$/.exec(t);
   if (m) return Number(m[2]) > 0 ? F(Number(m[1]), Number(m[2])) : null;
   m = /^(\d+)$/.exec(t);
-  if (m) return N(Number(m[1]));
-  // A mixed number, "3 6/17": its fraction part less than one whole.
-  m = /^(\d+) (\d+)\/(\d+)$/.exec(t);
+  return m ? N(Number(m[1])) : null;
+}
+
+/** As parseKeyed, and also a mixed number, "3 6/17" (its fraction part less than one whole). */
+export function parseKeyedOrMixed(text: string): SymToken | null {
+  const plain = parseKeyed(text);
+  if (plain) return plain;
+  const m = /^(\d+) (\d+)\/(\d+)$/.exec(text.replace(/\s+/g, ' ').trim());
   return m && Number(m[3]) > 0 && Number(m[2]) < Number(m[3]) ? { kind: 'mixed', w: Number(m[1]), n: Number(m[2]), d: Number(m[3]) } : null;
 }
 
@@ -652,7 +657,7 @@ export interface FracSceneInput {
 
 /** The fraction-wall scene for a parsed question, or null when it cannot be taught truthfully. */
 export function buildFractionsScene(input: FracSceneInput): FractionsScene | null {
-  const keyed = parseKeyed(input.keyed);
+  const keyed = parseKeyedOrMixed(input.keyed);
   if (!keyed) return null;
   const q = input.question;
   let lines: FracLine[] | null = null;

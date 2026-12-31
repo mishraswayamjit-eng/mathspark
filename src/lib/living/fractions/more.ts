@@ -18,7 +18,7 @@
  * is written, never rounded. The truth rules are in checks.ts.
  */
 
-import { bar, choose, chooseNumbers, F, gcd, lcm, line, MAX_GROUPS, MAX_PARTS, N, O, parseKeyed, run, valueName } from './build';
+import { bar, choose, chooseNumbers, F, gcd, lcm, line, MAX_GROUPS, MAX_PARTS, N, O, parseKeyedOrMixed, run, valueName } from './build';
 import type { FracLine, FracQuestion, FractionsScene, Frac, GroupPicture, Move, Run, SymToken } from './types';
 import { cap, fracName, pieceName, piecesName } from './words';
 
@@ -1249,7 +1249,7 @@ export interface MoreSceneInput {
 
 /** A scene for a question the first generator refused, or null. */
 export function buildMoreScene(input: MoreSceneInput): FractionsScene | null {
-  const keyed = parseKeyed(input.keyed);
+  const keyed = parseKeyedOrMixed(input.keyed);
   if (!keyed) return null;
   const q = input.question;
   let lines: FracLine[] | null = null;
