@@ -39,13 +39,13 @@ const FLOORS: Record<string, number> = {
   gr4_numbers: 64,
   gr4_factors: 81,
   gr4_fractions: 89,
-  gr4_operations: 167,
+  gr4_operations: 168,
   gr4_decimals: 65,
   gr4_units: 47,
-  gr4_algebra: 67,
+  gr4_algebra: 73,
   gr4_equations: 109,
-  gr4_puzzles: 9,
-  gr4_sequences: 53,
+  gr4_puzzles: 17,
+  gr4_sequences: 65,
   gr4_time: 0,
   gr4_angles: 61,
   gr4_triangles: 55,
@@ -59,7 +59,7 @@ const FLOORS: Record<string, number> = {
 };
 
 /** Grade 4 served with Grade 4 open: the plan's measured total. */
-const TOTAL_FLOOR = 1080;
+const TOTAL_FLOOR = 1107;
 
 const OPEN = [4, 5] as const;
 const DOC = path.join(process.cwd(), 'design', 'living-maths', 'G4-CENSUS.md');
