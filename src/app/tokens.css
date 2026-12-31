@@ -297,6 +297,8 @@
   --hl-bottom: 2%;
   --hl-overhang: -5px;
   --hl-shape: 38% 62% 55% 45% / 60% 45% 55% 40%;
+  --segment-shape: var(--radius-control);
+  --segment-item-shape: var(--radius-note);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -642,6 +644,8 @@
   --hl-bottom: 2%;
   --hl-overhang: -5px;
   --hl-shape: 38% 62% 55% 45% / 60% 45% 55% 40%;
+  --segment-shape: var(--radius-control);
+  --segment-item-shape: var(--radius-note);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -945,6 +949,8 @@
   --hl-bottom: 8%;
   --hl-overhang: -2px;
   --hl-shape: 3px;
+  --segment-shape: 9999px;
+  --segment-item-shape: 9999px;
 
   /* Fonts (per look) */
   --font-note: Nunito;

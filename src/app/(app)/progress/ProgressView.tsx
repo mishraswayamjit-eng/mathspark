@@ -156,7 +156,7 @@ export function ProgressFrame({ subtitle, children }: { subtitle?: string; child
 // ── Pieces ────────────────────────────────────────────────────────────────────
 
 const LINK_CLASS =
-  'flex-1 min-h-[48px] flex items-center justify-center gap-1.5 rounded-note border-2 text-label font-extrabold';
+  'flex-1 min-h-[48px] flex items-center justify-center gap-1.5 rounded-[var(--segment-item-shape)] border-2 text-label font-extrabold';
 
 /** "My progress | League": the two pages that share the Progress tab. */
 export function ProgressSwitch({ current }: { current: 'progress' | 'league' }) {
@@ -165,7 +165,7 @@ export function ProgressSwitch({ current }: { current: 'progress' | 'league' }) 
   return (
     <nav
       aria-label="Progress sections"
-      className="flex gap-1 bg-soft border-2 border-[color:var(--card-line)] rounded-control p-1 w-full max-w-[420px] [--icon-fill:transparent]"
+      className="flex gap-1 bg-soft border-2 border-[color:var(--card-line)] rounded-[var(--segment-shape)] p-1 w-full max-w-[420px] [--icon-fill:transparent]"
     >
       {current === 'progress' ? (
         <span aria-current="page" className={on}>My progress</span>
