@@ -74,7 +74,8 @@ const FR = (n: string, d: string) => ({ n: Number(n), d: Number(d) });
 export function parseMoreGiven(givens: string[], written: string[], opening: string): FracQuestion | null {
   const [a, b] = givens.map(tidy);
   if (!a) return null;
-  let m = new RegExp(`^Which is equal to ${NUM}/${NUM}\\?$`).exec(a);
+  // ("Which is equivalent to 3/4?" in Grade 4.)
+  let m = new RegExp(`^Which is (?:equal|equivalent) to ${NUM}/${NUM}\\?$`).exec(a);
   if (m && givens.length === 1) {
     const list = written.map(tidy).find((t) => /^\d{1,3}\/\d{1,3}(, +\d{1,3}\/\d{1,3}){1,4}$/.test(t));
     if (!list) return null;
@@ -111,11 +112,13 @@ export function parseMoreGiven(givens: string[], written: string[], opening: str
   if (m && givens.length === 1) return { shape: 'repeat', x: FR(m[2], m[3]), times: 1 + m[4].split('+').length - 1, d: Number(m[5]) };
 
   // Between two fractions, with the choices the lesson writes; halfway between two points.
-  m = new RegExp(`^Greater than ${NUM}/${NUM} but less than ${NUM}/${NUM}\\?$`).exec(a);
+  // ("Which fraction is between 1/3 and 1/2?" in Grade 4.)
+  m = new RegExp(`^(?:Greater than ${NUM}/${NUM} but less than|Which fraction is between ${NUM}/${NUM} and) ${NUM}/${NUM}\\?$`).exec(a);
   if (m && givens.length === 1) {
     const list = written.map(tidy).find((t) => /^\d{1,3}\/\d{1,3}(, +\d{1,3}\/\d{1,3}){1,4}$/.test(t));
     if (!list) return null;
-    return { shape: 'between', lo: FR(m[1], m[2]), hi: FR(m[3], m[4]), options: list.split(/, +/).map((o) => FR(o.split('/')[0], o.split('/')[1])) };
+    const lo = m[1] !== undefined ? FR(m[1], m[2]) : FR(m[3], m[4]);
+    return { shape: 'between', lo, hi: FR(m[5], m[6]), options: list.split(/, +/).map((o) => FR(o.split('/')[0], o.split('/')[1])) };
   }
   m = new RegExp(`^A = ${NUM}/${NUM}, B = ${NUM}/${NUM}, ([A-Z]) is halfway\\. ([A-Z]) = \\?$`).exec(a);
   if (m && givens.length === 1 && m[5] === m[6] && m[5] !== 'A' && m[5] !== 'B') return { shape: 'midpoint', a: FR(m[1], m[2]), b: FR(m[3], m[4]), name: m[5] };
