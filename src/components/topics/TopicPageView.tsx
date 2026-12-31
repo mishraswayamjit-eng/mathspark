@@ -3,6 +3,8 @@ import { buildStops } from '@/lib/learn/stops';
 import TopicStandingCard from '@/components/topics/TopicStandingCard';
 import TopicStops, { type TopicStopLink } from '@/components/topics/TopicStops';
 import ChapterPicker from '@/components/topics/ChapterPicker';
+import Icon from '@/components/ui/Icon';
+import { withCommas } from '@/lib/livingHub';
 import type { ChapterChoice } from '@/lib/chapters/offer';
 import { standingFor, type StandingNode, type TopicProgressData } from '@/components/topics/topicStanding';
 
@@ -18,6 +20,11 @@ import { standingFor, type StandingNode, type TopicProgressData } from '@/compon
 //
 // "Pick a chapter" (Grade 5): in the Practise it stop, after the Practise row. Absent
 // when `chapters` is null (another grade, one chapter, or the counts did not load).
+//
+// Living Maths (Grade 5): when `living` is given, one quiet line under the Watch and
+// learn stop says how many of the topic's questions have an animated explanation, and
+// each chapter row says how many of its own do. Absent for other grades and when
+// Living Maths is switched off (the server passes null).
 
 export interface TopicPageViewProps {
   node: StandingNode;
@@ -35,6 +42,26 @@ export interface TopicPageViewProps {
   topicName?: string;
   /** The chapters a child may pick, with their question counts; null or absent: no section. */
   chapters?: ChapterChoice[] | null;
+  /** Questions with an animated explanation, in the topic and per chapter id; null or absent: none shown. */
+  living?: TopicLivingCounts | null;
+}
+
+export interface TopicLivingCounts {
+  served: number;
+  chapters: Record<string, number>;
+}
+
+/** The Watch and learn stop's quiet line about animated explanations. */
+function LivingNote({ served }: { served: number }) {
+  return (
+    <p className="flex items-start gap-2 text-label text-ink-muted" data-testid="topic-living-count">
+      <Icon name="sparkle" size={20} className="shrink-0 mt-0.5" />
+      <span>
+        {served === 1 ? '1 question in this topic has' : `${withCommas(served)} questions in this topic have`} an animated
+        explanation. When you practise, tap <span className="font-bold">Explain it to me</span> to watch one.
+      </span>
+    </p>
+  );
 }
 
 export default function TopicPageView({
@@ -49,6 +76,7 @@ export default function TopicPageView({
   settled,
   topicName,
   chapters,
+  living,
 }: TopicPageViewProps) {
   const standing = standingFor(node, progress);
   const waiting = !standing && !settled;
@@ -69,9 +97,16 @@ export default function TopicPageView({
           stops={stops}
           chapters={
             chapters && chapters.length > 0 && topicName ? (
-              <ChapterPicker topicId={node.id} topicName={topicName} practiceHref={practiceHref} chapters={chapters} />
+              <ChapterPicker
+                topicId={node.id}
+                topicName={topicName}
+                practiceHref={practiceHref}
+                chapters={chapters}
+                animated={living ? living.chapters : null}
+              />
             ) : undefined
           }
+          watchNote={living && living.served > 0 ? <LivingNote served={living.served} /> : undefined}
         />
       }
       side={

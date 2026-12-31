@@ -12,11 +12,12 @@ import { MASTERY_BANDS } from '@/lib/masteryBand';
 import TopicList, { getListedTopics, isExtraTopic } from '@/components/topics/TopicList';
 import TopicListSkeleton from '@/components/topics/TopicListSkeleton';
 import { pickNextTopic, standingFor, type TopicProgressData } from '@/components/topics/topicStanding';
+import { withCommas } from '@/lib/livingHub';
 
 // The Learn tab (learn.html), without the data loading (src/app/(app)/learn/page.tsx
 // does that), so the dev story page can show it with sample numbers.
 //
-//   Phone: Living Maths (Grade 5), then the topics in one column, grouped by
+//   Phone: Living Maths (Grade 5, unless switched off), then the topics in one column, grouped by
 //     family, the one to do next picked out.
 //   Tablet: the same, the topics two to a row.
 //   Laptop: the topics beside a side pane: Sparky's note about where to carry
@@ -30,9 +31,15 @@ export interface LearnHubProps {
   /** The child's grade, or null while it is not known (placeholders show). */
   grade: number | null;
   progress: TopicProgressData | null;
+  /**
+   * How many Grade 5 questions have an animated explanation (the server reads it from
+   * src/lib/livingAvailability.ts); null or absent when Living Maths is switched off,
+   * and then there is no Living Maths card.
+   */
+  livingServed?: number | null;
 }
 
-function LivingMathsCard() {
+function LivingMathsCard({ served }: { served: number }) {
   return (
     <Link
       href="/learn/living"
@@ -49,6 +56,9 @@ function LivingMathsCard() {
         <span className="flex-1 min-w-0">
           <span className="block font-display text-title text-ink">Living Maths</span>
           <span className="block text-label text-ink-muted">Watch the maths move, one step at a time</span>
+          <span className="block text-caption font-bold text-ink-muted mt-0.5" data-testid="learn-living-count">
+            {withCommas(served)} questions with an animated explanation
+          </span>
         </span>
         <span className="text-label font-extrabold text-action shrink-0 inline-flex items-center gap-1 [--icon-fill:transparent]">
           Watch <Icon name="arrow-right" size={18} />
@@ -124,7 +134,7 @@ function Doodle() {
   );
 }
 
-export default function LearnHub({ grade, progress }: LearnHubProps) {
+export default function LearnHub({ grade, progress, livingServed }: LearnHubProps) {
   return (
     <WidePage className="relative max-w-[1240px] min-h-screen pb-24 tab:pb-12">
       <Doodle />
@@ -134,8 +144,8 @@ export default function LearnHub({ grade, progress }: LearnHubProps) {
         <Panes
           main={
             <div className="space-y-6">
-              {/* Living Maths lessons exist for Grade 5 only, for now. */}
-              {grade === 5 ? <LivingMathsCard /> : null}
+              {/* Living Maths lessons exist for Grade 5 only, for now; none when switched off. */}
+              {grade === 5 && typeof livingServed === 'number' && livingServed > 0 ? <LivingMathsCard served={livingServed} /> : null}
               {/* The shared topic list. Until the grade is known (rare: just
                   after sign-in) the same space is held by placeholder rows. */}
               {grade !== null ? (

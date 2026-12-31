@@ -31,6 +31,8 @@ interface TopicStopsProps {
   stops: TopicStop<TopicStopLink>[];
   /** The "Pick a chapter" section, when the topic offers chapters. */
   chapters?: ReactNode;
+  /** A quiet line under the Watch and learn stop's rows (how many questions have an animated explanation). */
+  watchNote?: ReactNode;
 }
 
 function StopNode({ stop, topicId }: { stop: TopicStop<TopicStopLink>; topicId: string }) {
@@ -77,6 +79,7 @@ function StopSection({
   testId,
   last,
   after,
+  foot,
 }: {
   stop: TopicStop<TopicStopLink>;
   topicId: string;
@@ -85,6 +88,8 @@ function StopSection({
   last: boolean;
   /** Drawn after the stop's first row, before the rest (the chapter list). */
   after?: ReactNode;
+  /** Drawn under all the stop's rows. */
+  foot?: ReactNode;
 }) {
   const headingId = `stop-${stop.id}`;
   const tc = topicClasses(topicId);
@@ -133,6 +138,7 @@ function StopSection({
       ) : (
         <ul className="space-y-3 mt-3 tab:pl-[60px]">{stop.links.map(row)}</ul>
       )}
+      {foot ? <div className="mt-3 tab:pl-[60px]">{foot}</div> : null}
     </section>
   );
 }
@@ -153,7 +159,7 @@ function Joiner({ walked }: { walked: boolean }) {
   );
 }
 
-export default function TopicStops({ topicId, stops, chapters }: TopicStopsProps) {
+export default function TopicStops({ topicId, stops, chapters, watchNote }: TopicStopsProps) {
   const watch = stops.find((s) => s.id === 'watch') || null;
   const rest = stops.filter((s) => s.id !== 'watch');
 
@@ -161,7 +167,7 @@ export default function TopicStops({ topicId, stops, chapters }: TopicStopsProps
     <div className="space-y-8 tab:space-y-0">
       {watch ? (
         <>
-          <StopSection stop={watch} topicId={topicId} testId="topic-group-watch" last={rest.length === 0} />
+          <StopSection stop={watch} topicId={topicId} testId="topic-group-watch" last={rest.length === 0} foot={watchNote} />
           <Joiner walked={watch.state === 'done'} />
         </>
       ) : null}
