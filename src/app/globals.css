@@ -388,6 +388,90 @@ button {
   }
 }
 
+/* ── The shell's dress (navigation and page frame) ──────────────────────────
+   BottomNav, PageHeader, ActionBar and the floating Ask Sparky button read these.
+   Every value is a look token (design/tokens.json, group `effect`, `nav-*`,
+   `rail-stars`, `header-*`), so the nearest [data-look] decides and no rule here
+   names a look. Notebook's values reproduce the Notebook shell exactly; Adventure's
+   follow design/looks/world/world.css (night sky rail with a few stars, the lit tab
+   joining the page, the phone tabs' gold disc, rounded bars with a soft shadow).
+   Plain CSS (no @layer), so a display toggle wins over the part's own display class.
+
+   .nav-notebook-part(-flex)  drawn only in Notebook (block / inline-flex otherwise)
+   .nav-world-part            drawn only in Adventure (block otherwise)
+   .shell-rail                the rail and sidebar's background picture (from tab)
+   .nav-item                  a rail tab: its hover light (from tab, unlit tabs)
+   .nav-disc                  the glyph's box on a tab: a disc on a phone, the lit
+                              rail tab's glyph colour from tab
+   .nav-tab-on                the lit phone tab's fill and outline (phones)
+   .nav-tab-join              the lit rail tab's curved joins into the page
+   .nav-tip, .nav-ask         Sparky's tip panel and the gold Ask Sparky button
+   .shell-bar                 a bar fixed to the bottom of a phone screen: top corners, shadow
+   .shell-header              the phone header bar: bottom corners, stars
+   .shell-back                the phone header's back arrow: fill and corners */
+.nav-notebook-part { display: var(--nav-notebook-part, block); }
+.nav-notebook-part-flex { display: var(--nav-notebook-part, inline-flex); }
+.nav-world-part { display: var(--nav-world-part, block); }
+.nav-disc {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+}
+.nav-tab-join {
+  position: absolute;
+  right: 0;
+  top: -24px;
+  bottom: -24px;
+  width: 24px;
+  background: var(--nav-tab-join);
+  pointer-events: none;
+}
+.nav-tip {
+  background: var(--nav-tip-bg);
+  border-radius: var(--nav-tip-radius);
+}
+.nav-ask { box-shadow: var(--nav-ask-edge); }
+@media (max-width: 699.98px) {
+  .nav-disc {
+    width: var(--nav-disc-width);
+    height: var(--nav-disc-height);
+  }
+  .nav-tab-on {
+    background: var(--nav-tab-on-bg);
+    box-shadow: var(--nav-tab-on-ring);
+  }
+  .nav-tab-on > .nav-disc {
+    background: var(--nav-disc-bg);
+    box-shadow: var(--nav-disc-edge);
+  }
+  .shell-bar {
+    border-top-left-radius: var(--nav-bar-radius);
+    border-top-right-radius: var(--nav-bar-radius);
+    box-shadow: var(--nav-bar-shadow);
+  }
+  .shell-header {
+    border-bottom-left-radius: var(--nav-bar-radius);
+    border-bottom-right-radius: var(--nav-bar-radius);
+    background-image: var(--header-stars);
+  }
+  .shell-back {
+    background: var(--header-back-bg);
+    border-radius: var(--header-back-radius);
+  }
+}
+@media (min-width: 700px) {
+  .shell-rail {
+    background-image: var(--rail-stars);
+    background-repeat: repeat-y;
+  }
+  .nav-item:not([aria-current]):hover { background-color: var(--nav-item-hover); }
+  .nav-item[aria-current] > .nav-disc { color: var(--nav-glyph-on); }
+}
+
 /* ── Motion (Notebook look) ──────────────────────────────────────────────────
    One quiet language. Transform and opacity only; nothing a child must read
    moves for longer than 600ms; the only endless loop is Sparky's idle wobble.

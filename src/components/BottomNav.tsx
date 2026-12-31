@@ -9,6 +9,7 @@ import { useStudent } from '@/components/shell/StudentProvider';
 import NavGlyph, { type NavGlyphName } from '@/components/shell/NavGlyph';
 import SidebarLookSwitch from '@/components/look/SidebarLookSwitch';
 import { preloadSparkyPanel } from '@/components/SparkyWidget';
+import Sparky from '@/components/Sparky';
 
 // The app's navigation, in three layouts chosen by CSS alone (no width checks in
 // JavaScript, so the first paint is already right and nothing jumps):
@@ -27,6 +28,16 @@ import { preloadSparkyPanel } from '@/components/SparkyWidget';
 // Only the four destinations live inside <nav aria-label="Main">: the end-to-end
 // tests count its links (exactly four, none to /profile). The logo, Sparky's tip,
 // "Ask Sparky" and the profile link sit in the same rail but outside the landmark.
+//
+// Two dresses, one structure. Everything that differs by look is a look token read
+// through the shell utilities in src/app/globals.css ("The shell's dress"), so the
+// nearest [data-look] decides and nothing here names a look:
+//   Notebook   ink spine, ring binding, coloured index-tab marks; the lit phone tab
+//              is soft indigo with an ink ring
+//   Adventure  calm night sky with a few faint stars; the lit tab is a paper tab
+//              joining the page with curved corners; the lit phone tab carries a
+//              gold disc; a gold logo and a gold Ask Sparky button with an edge
+// Night surfaces set `--sparky-line: white` so Sparky's arms show on them.
 
 const NAV: { href: TabHref; glyph: NavGlyphName; label: string; tabColour: string }[] = [
   { href: '/home',     glyph: 'home',     label: 'Today',    tabColour: 'before:bg-sparky' },
@@ -40,6 +51,11 @@ export interface BottomNavProps {
   focus: boolean;
   /** Hide the bottom tabs on a phone (practice session, focus mode). The rail still shows from `tab`. */
   phoneHidden: boolean;
+  /**
+   * Developer previews only (/dev/shell/states): the tab to light, instead of the
+   * one the route gives (activeTab). Leave unset in the app.
+   */
+  current?: TabHref | null;
 }
 
 // The rail and sidebar draw on ink: focus rings there are sunflower, not indigo.
@@ -47,17 +63,19 @@ const ON_INK_FOCUS = 'focus-visible:outline-focus-dark';
 
 function itemClass(active: boolean, focus: boolean, tabColour: string): string {
   const base =
-    'relative flex flex-col items-center justify-center gap-0.5 font-extrabold text-caption ' +
+    'nav-item relative flex flex-col items-center justify-center gap-0.5 font-extrabold text-caption ' +
     'transition-[transform,background-color,color] duration-150 active:scale-95';
-  // Phone: a tab in the bottom bar.
+  // Phone: a tab in the bottom bar. The lit one: .nav-tab-on (soft indigo and an ink
+  // ring in Notebook; in Adventure the glyph's gold disc shows it).
   const phone = active
-    ? 'flex-1 min-h-[56px] rounded-control text-ink bg-action-soft ring-2 ring-inset ring-line-strong'
+    ? 'flex-1 min-h-[56px] rounded-control text-ink nav-tab-on'
     : 'flex-1 min-h-[56px] rounded-control text-ink-muted hover:text-ink';
   // Tablet rail: an index tab sticking out of the spine; the lit one joins the page.
+  // The coloured mark (`before:`) shows only where --nav-tab-mark is visible (Notebook).
   const rail =
     `tab:flex-none tab:min-h-[72px] tab:rounded-l-card tab:rounded-r-none tab:pr-[10px] tab:ring-0 tab:focus-visible:outline-sparky ` +
     (active ? 'tab:bg-canvas tab:text-ink ' : 'tab:bg-transparent tab:text-white/85 tab:hover:text-white ') +
-    `before:hidden tab:before:block before:content-[''] before:absolute ${tabColour} ` +
+    `before:hidden tab:before:block before:content-[''] before:absolute before:[visibility:var(--nav-tab-mark)] ${tabColour} ` +
     (active
       ? 'before:-left-[10px] before:inset-y-0 before:w-[10px]'
       : 'before:left-0 before:top-[14px] before:bottom-[14px] before:w-[5px] before:rounded-r before:opacity-90');
@@ -76,10 +94,11 @@ function Logo({ focus }: { focus: boolean }) {
         focus ? '' : 'lap:flex-row lap:justify-start lap:gap-2.5 lap:pr-[14px] lap:mb-[26px]'
       }`}
     >
+      {/* Notebook: a sunflower square with a hard shadow and an inked star. */}
       <svg
         viewBox="0 0 48 48"
         aria-hidden="true"
-        className={`w-[52px] h-[52px] shrink-0 ${focus ? '' : 'lap:w-11 lap:h-11'}`}
+        className={`nav-notebook-part w-[52px] h-[52px] shrink-0 ${focus ? '' : 'lap:w-11 lap:h-11'}`}
       >
         <rect x="6" y="7" width="38" height="38" rx="12" className="fill-black/40" />
         <rect x="3" y="4" width="38" height="38" rx="12" strokeWidth="2.5" className="fill-sparky stroke-white" />
@@ -88,6 +107,20 @@ function Logo({ focus }: { focus: boolean }) {
           strokeWidth="2.5"
           strokeLinejoin="round"
           className="fill-white stroke-ink"
+        />
+      </svg>
+      {/* Adventure: a gold tile with a 4px gold edge and a night-blue star. */}
+      <svg
+        viewBox="0 0 52 52"
+        aria-hidden="true"
+        className={`nav-world-part w-[52px] h-[52px] shrink-0 ${focus ? '' : 'lap:w-11 lap:h-11'}`}
+      >
+        <rect width="52" height="52" rx="16" className="fill-sparky-edge" />
+        <rect width="52" height="48" rx="16" className="fill-sparky" />
+        <path
+          d="M12 1.5l2.8 7.7 7.7 2.8-7.7 2.8L12 22.5l-2.8-7.7L1.5 12l7.7-2.8z"
+          transform="translate(12 10) scale(1.1667)"
+          className="fill-night"
         />
       </svg>
       <span className={`${focus ? 'sr-only' : 'sr-only lap:not-sr-only'} font-display text-heading text-white`}>
@@ -112,7 +145,7 @@ function RailFoot({ focus }: { focus: boolean }) {
       }`}
     >
       {wide && (
-        <p className="hidden lap:block bg-card/10 rounded-control p-3 text-label text-white/90">
+        <p className="nav-tip hidden lap:block p-3 text-label text-white/90">
           <span className="block font-display text-body text-sparky">Sparky&apos;s tip</span>
           Little and often wins. Ten minutes today keeps your streak glowing.
         </p>
@@ -124,11 +157,15 @@ function RailFoot({ focus }: { focus: boolean }) {
           onClick={requestOpenSparky}
           onPointerEnter={preloadSparkyPanel}
           onFocus={preloadSparkyPanel}
-          className={`flex flex-col items-center justify-center gap-0.5 w-[76px] min-h-[64px] px-1 rounded-control bg-sparky text-ink text-caption font-extrabold leading-tight text-center active:scale-95 transition-transform duration-150 ${ON_INK_FOCUS} ${
+          className={`nav-ask flex flex-col items-center justify-center gap-0.5 w-[76px] min-h-[64px] px-1 rounded-control bg-sparky text-ink text-caption font-extrabold leading-tight text-center active:scale-95 transition-transform duration-150 [--sparky-line:var(--color-ink)] ${ON_INK_FOCUS} ${
             wide ? 'lap:w-auto lap:min-h-[52px] lap:flex-row lap:justify-start lap:gap-3 lap:px-4 lap:text-label' : ''
           }`}
         >
-          <NavGlyph name="sparky" />
+          {/* Notebook: the chat glyph. Adventure: gold Sparky himself, as drawn. */}
+          <NavGlyph name="sparky" className="nav-notebook-part-flex" />
+          <span className="nav-world-part shrink-0" aria-hidden="true">
+            <Sparky mood="hello" size={30} className="block" />
+          </span>
           <span>Ask Sparky</span>
         </button>
       )}
@@ -141,7 +178,7 @@ function RailFoot({ focus }: { focus: boolean }) {
       >
         <span
           aria-hidden="true"
-          className={`grid place-items-center w-[52px] h-[52px] shrink-0 rounded-full border-[3px] border-white ring-2 ring-line-strong font-display text-heading text-white ${
+          className={`grid place-items-center w-[52px] h-[52px] shrink-0 rounded-full border-[3px] border-white ring-2 ring-[color:var(--nav-avatar-ring)] font-display text-heading text-white ${
             wide ? 'lap:w-11 lap:h-11' : ''
           }`}
           style={{ backgroundColor: student.avatarColor }}
@@ -154,21 +191,25 @@ function RailFoot({ focus }: { focus: boolean }) {
           <span className="block text-caption text-white/75">Grade {student.grade}</span>
         </span>
       </Link>
+
+      {/* The small look switch under the child's card (laptop sidebar only, not in
+          focus mode). It renders nothing while the chooser is off. No wrapper here:
+          an empty flex item would add a gap. */}
       {wide && <SidebarLookSwitch />}
     </div>
   );
 }
 
-function ShellNav({ from, focus, phoneHidden }: BottomNavProps & { from: string | null }) {
+function ShellNav({ from, focus, phoneHidden, current: preview }: BottomNavProps & { from: string | null }) {
   const pathname = usePathname() ?? '';
   // Which destination is lit: see activeTab in src/lib/navVisibility.ts.
-  const current = activeTab(pathname, from);
+  const current = preview !== undefined ? preview : activeTab(pathname, from);
 
   return (
     // Phone: `contents`, so the <nav> inside is laid out on its own as the fixed
     // bottom bar and the rail-only parts are hidden. From `tab`: the fixed rail.
     <div
-      className={`${phoneHidden ? 'hidden' : 'contents'} tab:flex tab:flex-col tab:fixed tab:inset-y-0 tab:left-0 tab:z-50 tab:w-[96px] tab:bg-night tab:[--focus-ring:var(--color-focus-ring-dark)] tab:py-4 tab:pl-[10px] tab:overflow-y-auto tab:overflow-x-hidden scrollbar-hide ${
+      className={`${phoneHidden ? 'hidden' : 'contents'} tab:flex tab:flex-col tab:fixed tab:inset-y-0 tab:left-0 tab:z-50 tab:w-[96px] tab:bg-night shell-rail tab:[--focus-ring:var(--color-focus-ring-dark)] tab:[--sparky-line:white] tab:py-4 tab:pl-[10px] tab:overflow-y-auto tab:overflow-x-hidden scrollbar-hide ${
         focus ? '' : 'lap:w-[232px] lap:py-5 lap:pl-[14px]'
       }`}
     >
@@ -176,7 +217,7 @@ function ShellNav({ from, focus, phoneHidden }: BottomNavProps & { from: string 
 
       <nav
         aria-label="Main"
-        className="fixed bottom-0 left-0 right-0 z-50 flex gap-1 bg-card border-t-2 border-line-strong px-2 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom,0px))] tab:static tab:z-auto tab:flex-col tab:gap-2 tab:bg-transparent tab:border-t-0 tab:p-0"
+        className="shell-bar fixed bottom-0 left-0 right-0 z-50 flex gap-1 bg-card border-t-outline border-line-strong px-2 pt-[calc(8px_-_var(--outline-width))] pb-[calc(6px+env(safe-area-inset-bottom,0px))] tab:static tab:z-auto tab:flex-col tab:gap-2 tab:bg-transparent tab:border-t-0 tab:p-0"
       >
         {NAV.map(({ href, glyph, label, tabColour }) => {
           const active = current === href;
@@ -187,7 +228,11 @@ function ShellNav({ from, focus, phoneHidden }: BottomNavProps & { from: string 
               aria-current={active ? 'page' : undefined}
               className={itemClass(active, focus, tabColour)}
             >
-              <NavGlyph name={glyph} />
+              {/* The lit rail tab's curved joins into the page (Adventure; none in Notebook). */}
+              {active && <span aria-hidden="true" className="nav-tab-join hidden tab:block" />}
+              <span className="nav-disc">
+                <NavGlyph name={glyph} />
+              </span>
               <span>{label}</span>
             </Link>
           );

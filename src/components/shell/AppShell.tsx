@@ -6,7 +6,7 @@ import BottomNav from '@/components/BottomNav';
 import PageColumn from '@/components/ui/PageColumn';
 import RoughFilter from '@/components/ui/RoughFilter';
 import { useLook } from '@/lib/look/LookProvider';
-import { isAppChromeHidden, isBottomNavHidden, isFocusPath } from '@/lib/navVisibility';
+import { isAppChromeHidden, isBottomNavHidden, isFocusPath, type TabHref } from '@/lib/navVisibility';
 
 // The responsive app shell for every screen under (app). See
 // design/NOTEBOOK-BUILD-PLAN.md section 5.6.
@@ -14,6 +14,10 @@ import { isAppChromeHidden, isBottomNavHidden, isFocusPath } from '@/lib/navVisi
 //   under `tab` (700px)    bottom tabs, content full width
 //   `tab` to `lap`         ink rail (96px) fixed on the left, ring binding on its edge
 //   from `lap` (1360px)    sidebar (232px), pink margin line down the content's left
+//
+// The dress follows the look through tokens (BottomNav, and "The shell's dress" in
+// src/app/globals.css): in Adventure the rail is a night sky, the binding and the
+// margin line draw nothing, and the lit tab joins the page with curved corners.
 //
 // The layout is chosen by CSS breakpoints only (tab:/lap: classes), never by
 // measuring the window in JavaScript, so the server's first paint is already the
@@ -49,15 +53,9 @@ export interface AppShellProps {
   overlays?: ReactNode;
 }
 
-export default function AppShell({ children, overlays }: AppShellProps) {
-  const pathname = usePathname() ?? '';
-  // The child's look, from the server (src/lib/look/). Always 'notebook' while LOOK_CHOOSER is off.
-  const { look } = useLook();
-  const bare = isAppChromeHidden(pathname);
-  const focus = !bare && isFocusPath(pathname);
-  const phoneTabsHidden = bare || focus || isBottomNavHidden(pathname);
-
-  const vars = bare
+/** The shell variables for the root element (see the list above). */
+export function shellVars(bare: boolean, focus: boolean, phoneTabsHidden: boolean): string {
+  return bare
     ? '[--shell-left:0px] [--shell-inset:0px] [--shell-bottom:0px]'
     : [
         '[--shell-left:0px] [--shell-inset:0px] tab:[--shell-left:96px] tab:[--shell-inset:128px]',
@@ -66,7 +64,26 @@ export default function AppShell({ children, overlays }: AppShellProps) {
           ? '[--shell-bottom:0px]'
           : '[--shell-bottom:calc(70px_+_env(safe-area-inset-bottom,0px))] tab:[--shell-bottom:0px]',
       ].join(' ');
+}
 
+export interface ShellChromeProps {
+  bare: boolean;
+  focus: boolean;
+  phoneTabsHidden: boolean;
+  children: ReactNode;
+  /**
+   * Developer previews only (/dev/shell/states): draw the page area as a plain
+   * <div> (no second <main>, no duplicate id) and light this tab.
+   */
+  preview?: { current: TabHref | null };
+}
+
+/**
+ * The navigation, its decoration and the page area: everything inside the shell's
+ * root element after the skip link. AppShell uses it for every page; the shell
+ * story draws it inside small frames to show each state in each look.
+ */
+export function ShellChrome({ bare, focus, phoneTabsHidden, children, preview }: ShellChromeProps) {
   // `pb-[var(--shell-fab)]`: on a phone, room so the page's last card or button can
   // be scrolled clear of the floating "Ask Sparky" button (0 where it is not shown).
   const mainPad = bare
@@ -74,26 +91,24 @@ export default function AppShell({ children, overlays }: AppShellProps) {
     : `pb-[var(--shell-fab,0px)] tab:ml-[var(--shell-left)] tab:pl-14 tab:pr-7 ${focus ? '' : 'lap:pl-[92px] lap:pr-11'}`;
 
   return (
-    <div data-look={look} data-shell={bare ? 'bare' : focus ? 'focus' : 'full'} className={vars}>
-      <RoughFilter />
-
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:inline-flex focus:items-center focus:min-h-[48px] focus:px-4 focus:rounded-control focus:bg-card focus:text-ink focus:border-2 focus:border-line-strong focus:shadow-hard-sm focus:text-label focus:font-extrabold"
-      >
-        Skip to content
-      </a>
-
-      {!bare && <BottomNav focus={focus} phoneHidden={phoneTabsHidden} />}
+    <>
+      {!bare && (
+        <BottomNav
+          focus={focus}
+          phoneHidden={phoneTabsHidden}
+          {...(preview ? { current: preview.current } : {})}
+        />
+      )}
 
       {!bare && (
         <>
-          {/* Ring binding on the rail's edge (decoration). */}
+          {/* Ring binding on the rail's edge (decoration; Notebook only: --rail-binding). */}
           <div
             aria-hidden="true"
             className="hidden tab:block fixed inset-y-0 left-[calc(var(--shell-left)_-_9px)] w-10 z-[51] pointer-events-none rail-binding"
           />
-          {/* Pink margin line down the content's left edge (laptop sidebar only). */}
+          {/* Pink margin line down the content's left edge (laptop sidebar only;
+              the canvas colour in Adventure, so it draws nothing there). */}
           {!focus && (
             <div
               aria-hidden="true"
@@ -103,9 +118,41 @@ export default function AppShell({ children, overlays }: AppShellProps) {
         </>
       )}
 
-      <main id="main-content" tabIndex={-1} className={`bg-paper min-h-screen focus:outline-none ${mainPad}`}>
-        <PageColumn>{children}</PageColumn>
-      </main>
+      {preview ? (
+        <div className={`bg-paper min-h-full ${mainPad}`}>
+          <PageColumn>{children}</PageColumn>
+        </div>
+      ) : (
+        <main id="main-content" tabIndex={-1} className={`bg-paper min-h-screen focus:outline-none ${mainPad}`}>
+          <PageColumn>{children}</PageColumn>
+        </main>
+      )}
+    </>
+  );
+}
+
+export default function AppShell({ children, overlays }: AppShellProps) {
+  const pathname = usePathname() ?? '';
+  // The child's look, from the server (src/lib/look/). Always 'notebook' while LOOK_CHOOSER is off.
+  const { look } = useLook();
+  const bare = isAppChromeHidden(pathname);
+  const focus = !bare && isFocusPath(pathname);
+  const phoneTabsHidden = bare || focus || isBottomNavHidden(pathname);
+
+  return (
+    <div data-look={look} data-shell={bare ? 'bare' : focus ? 'focus' : 'full'} className={shellVars(bare, focus, phoneTabsHidden)}>
+      <RoughFilter />
+
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:inline-flex focus:items-center focus:min-h-[48px] focus:px-4 focus:rounded-control focus:bg-card focus:text-ink focus:border-2 focus:border-line-strong focus:shadow-hard-sm focus:text-label focus:font-extrabold"
+      >
+        Skip to content
+      </a>
+
+      <ShellChrome bare={bare} focus={focus} phoneTabsHidden={phoneTabsHidden}>
+        {children}
+      </ShellChrome>
 
       {overlays}
     </div>

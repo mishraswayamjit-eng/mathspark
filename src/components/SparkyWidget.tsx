@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import Sparky from '@/components/Sparky';
@@ -55,6 +55,32 @@ export function preloadSparkyPanel() {
     // Offline: the real open will try again and show the loading sheet meanwhile.
   });
 }
+
+/**
+ * The floating round "Ask Sparky" button (phones only: hidden from `tab`). Its
+ * dress follows the look: a white disc with an ink outline and hard shadow in
+ * Notebook; no outline and a soft shadow in Adventure (`border-outline`, the
+ * look's `shadow-hard-sm`), with gold Sparky. Exported for the shell story.
+ */
+export const SparkyFab = forwardRef<HTMLButtonElement, { onOpen: () => void }>(function SparkyFab({ onOpen }, ref) {
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onOpen}
+      onPointerEnter={preloadSparkyPanel}
+      onTouchStart={preloadSparkyPanel}
+      onFocus={preloadSparkyPanel}
+      aria-label="Ask Sparky"
+      className="fixed right-4 z-[55] bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_var(--fab-lift,12px))] bg-card border-outline border-line-strong rounded-full p-1.5 shadow-hard-sm active:scale-95 transition-transform tab:hidden"
+    >
+      <Sparky mood="happy" size={44} />
+      <span className="absolute -top-1 -right-1 w-5 h-5 bg-action rounded-full border-2 border-card flex items-center justify-center">
+        <span className="text-white text-caption leading-none font-extrabold" aria-hidden="true">?</span>
+      </span>
+    </button>
+  );
+});
 
 export default function SparkyWidget() {
   const pathname = usePathname();
@@ -128,23 +154,7 @@ export default function SparkyWidget() {
       {!noFloatingButton && <span data-sparky-fab="" hidden />}
 
       {/* ── Floating action button ── */}
-      {!open && !noFloatingButton && (
-        <button
-          ref={fabRef}
-          type="button"
-          onClick={openPanel}
-          onPointerEnter={preloadSparkyPanel}
-          onTouchStart={preloadSparkyPanel}
-          onFocus={preloadSparkyPanel}
-          aria-label="Ask Sparky"
-          className="fixed right-4 z-[55] bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_var(--fab-lift,12px))] bg-card border-2 border-line-strong rounded-full p-1.5 shadow-hard-sm active:scale-95 transition-transform tab:hidden"
-        >
-          <Sparky mood="happy" size={44} />
-          <span className="absolute -top-1 -right-1 w-5 h-5 bg-action rounded-full border-2 border-card flex items-center justify-center">
-            <span className="text-white text-caption leading-none font-extrabold" aria-hidden="true">?</span>
-          </span>
-        </button>
-      )}
+      {!open && !noFloatingButton && <SparkyFab ref={fabRef} onOpen={openPanel} />}
 
       {/* ── Chat panel (separate chunk) ──
           The wrapper also hides the loading sheet if the child moves on before
