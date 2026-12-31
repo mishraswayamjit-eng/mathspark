@@ -196,3 +196,12 @@ switch and W0-d gold Sparky run together; W0-a (de-hardcode) follows W0-b; W0-e 
    now mid `#ee8517`, deep `#6e3f00`, wash `#ffe8c8`, tint `#ffd49a`. `design/looks/world/tokens.md` and the
    mock-up pages still show the amber; `design/tokens.json` is the source of truth. A test holds the orange
    apart from the star gold, Sparky's gold and the Parts family.
+
+## 11. Owner decisions (31 Dec 2026)
+
+1. **"Your look is now Adventure."** (the screen-reader line when a child switches) is approved.
+2. **Standing approval for Adventure wording and related design details.** The chooser and note wording in
+   `design/looks/world/NOTES.md`, and further small wording, colour, scene and layout choices for this look,
+   are decided by the build and reported afterwards. The kind-wording rules still apply.
+3. **No likeness check before Release 3.** This replaces decision 5 of 29 Dec and risk row 2 in section 8.
+   The app has no subscribers yet.
