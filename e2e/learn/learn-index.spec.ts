@@ -90,7 +90,8 @@ test.describe('Learn tab — /learn', () => {
 
 /**
  * Living Maths — /learn/living and /learn/living/[questionId]
- * Grade 5 only: a home of eight groups, one page per lesson.
+ * Grade 5 only: a home of the topics with animated explanations, grouped by the five
+ * topic families, each with its count and a lesson to watch; one page per lesson.
  */
 test.describe('Living Maths — Grade 5', () => {
   test.use({ studentProfile: TEST_STUDENTS.student_test_gr5 });
@@ -105,37 +106,49 @@ test.describe('Living Maths — Grade 5', () => {
     await expect(card).toBeVisible({ timeout: 15_000 });
     await expect(card).toContainText('Living Maths');
     await expect(card).toHaveAttribute('href', '/learn/living');
+    await expect(card.locator('[data-testid="learn-living-count"]')).toHaveText(
+      /^[\d,]+ questions with an animated explanation$/,
+    );
 
     await card.click();
     await page.waitForURL(/\/learn\/living$/, { timeout: 15_000 });
     await expect(page.getByRole('heading', { level: 1, name: 'Living Maths' })).toBeVisible({ timeout: 10_000 });
   });
 
-  test('/learn/living lists lessons in eight groups', async ({ authenticatedPage: page }) => {
+  test('/learn/living lists the topics by family, each with a count and a lesson to watch', async ({
+    authenticatedPage: page,
+  }) => {
     await page.goto('/learn/living', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
     await expect(page.getByRole('heading', { level: 1, name: 'Living Maths' })).toBeVisible({ timeout: 15_000 });
     await expect(page.getByRole('link', { name: 'Back to Learn' })).toHaveAttribute('href', '/learn');
-
-    const groups = page.locator('[data-testid^="living-group-"]');
-    await expect(groups).toHaveCount(8);
-    await expect(page.getByRole('heading', { level: 2, name: 'Equations' })).toBeVisible();
-
-    // Every group has at least one lesson, and each lesson has its own page.
-    for (let i = 0; i < 8; i++) {
-      expect(await groups.nth(i).locator('a[href^="/learn/living/"]').count()).toBeGreaterThan(0);
-    }
-    await expect(page.locator('[data-testid="living-watched-count"]')).toHaveText(
-      /^\d+ lessons to watch$|^\d+ of \d+ watched$/,
+    await expect(page.locator('[data-testid="living-total"]')).toContainText(
+      /^[\d,]+ Grade 5 questions have an animated explanation/,
     );
+
+    // The five topic families, every Grade 5 topic under one of them.
+    await expect(page.locator('[data-testid^="living-family-"]')).toHaveCount(5);
+    await expect(page.getByRole('heading', { level: 2, name: 'Parts and percentages' })).toBeVisible();
+    const topics = page.locator('[data-testid="living-topic"]');
+    await expect(topics).toHaveCount(24);
+
+    // Each topic says how many of its questions have one, and opens a lesson to watch.
+    for (const node of ['gr5_fractions', 'gr5_equations', 'gr5_triangles']) {
+      const row = page.locator(`[data-testid="living-topic"][data-node="${node}"]`);
+      await expect(row.locator('[data-testid="living-topic-count"]')).toHaveText(
+        /^[\d,]+ questions? with an animated explanation$/,
+      );
+      await expect(row.locator('a')).toHaveAttribute('href', /^\/learn\/living\/[^/?]+$/);
+      await expect(row).toContainText('Watch one:');
+    }
   });
 
   test('a lesson opens on its own page, with a way back to the list', async ({ authenticatedPage: page }) => {
     await page.goto('/learn/living', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    const firstLesson = page.locator('[data-testid^="living-group-"] a[href^="/learn/living/"]').first();
+    const firstLesson = page.locator('[data-testid="living-topic"] a[href^="/learn/living/"]').first();
     await expect(firstLesson).toBeVisible({ timeout: 15_000 });
     const href = await firstLesson.getAttribute('href');
     await firstLesson.click();
