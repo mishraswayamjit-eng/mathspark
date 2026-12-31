@@ -463,7 +463,10 @@ export default function TeachPlayer({
         </div>
       </div>
     ) : (
-      <div className={`${BOARD_FRAME} flex-col ${stage ? 'flex-1 min-h-0' : ''}`}>
+      // In the column (no stage) the frame is always a box, so it takes the column's
+      // space-y gap above it (a `display: contents` frame cannot hold a margin, and the
+      // board inside it would lose its 12px); with no padding it draws nothing in Notebook.
+      <div className={`${stage ? BOARD_FRAME : `${BOARD_FRAME_DRESS} flex`} flex-col ${stage ? 'flex-1 min-h-0' : ''}`}>
         <BoardBox board={null} layout={stage ? 'stage' : 'column'} reserveBelow={STAGE_RESERVE_BELOW} className={stage ? 'flex-1' : ''}>
           {() => (
             <WorkingBoard
@@ -692,8 +695,9 @@ export default function TeachPlayer({
  * how the ordinary board's `h-full` resolves); in Adventure a night-blue frame with a few stars,
  * the board a light card inside it. Lesson tokens in design/tokens.json (group effect).
  */
-const BOARD_FRAME =
-  '[display:var(--lesson-frame-display)] rounded-[var(--lesson-frame-radius)] bg-[color:var(--lesson-frame-bg)] [background-image:var(--lesson-frame-stars)] p-[var(--lesson-frame-pad-sm)] tab:p-[var(--lesson-frame-pad)]';
+const BOARD_FRAME_DRESS =
+  'rounded-[var(--lesson-frame-radius)] bg-[color:var(--lesson-frame-bg)] [background-image:var(--lesson-frame-stars)] p-[var(--lesson-frame-pad-sm)] tab:p-[var(--lesson-frame-pad)]';
+const BOARD_FRAME = `[display:var(--lesson-frame-display)] ${BOARD_FRAME_DRESS}`;
 
 /** The steps list's round numbers: a step done, a step still to come (lesson tokens). */
 const STEP_DONE = 'bg-[color:var(--lesson-step-done-bg)] border-[color:var(--lesson-step-done-ring)] text-[color:var(--lesson-step-done-ink)]';
