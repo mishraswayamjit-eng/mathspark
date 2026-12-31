@@ -316,8 +316,8 @@ export function ChildCard({
 
 const PRICING_LINE = 'Starter ₹500/mo · Advanced ₹1,500/mo · Unlimited ₹5,000/mo';
 
-/** Add a child, plans (when monetization is on) and a few plain notes. */
-export function DashboardSide({ monetized, showAdd }: { monetized: boolean; showAdd: boolean }) {
+/** Add a child, the sign-in emails card, plans (when monetization is on) and a few plain notes. */
+export function DashboardSide({ monetized, showAdd, emails }: { monetized: boolean; showAdd: boolean; emails?: ReactNode }) {
   return (
     <div className="space-y-4">
       {showAdd && (
@@ -336,6 +336,8 @@ export function DashboardSide({ monetized, showAdd }: { monetized: boolean; show
           </div>
         </Card>
       )}
+
+      {emails}
 
       {monetized && (
         <ListRow href="/pricing" icon="badge" title="View plans and pricing" sub={PRICING_LINE} />
