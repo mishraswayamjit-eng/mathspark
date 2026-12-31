@@ -48,7 +48,7 @@ const PLANS: Plan[] = [
     annualMonthly: 400,
     popular: false,
     features: [
-      '6,797+ practice questions',
+      '5,000+ practice questions',
       '1 hour / day',
       '3-level hint system',
       'Step-by-step solutions',
@@ -120,7 +120,7 @@ const FAQS = [
 ];
 
 const COMPARISON_ROWS = [
-  { feature: 'Practice questions',      starter: '6,797+',   advanced: '6,797+',   unlimited: '6,797+' },
+  { feature: 'Practice questions',      starter: '5,000+',   advanced: '5,000+',   unlimited: '5,000+' },
   { feature: 'Daily time limit',        starter: '1 hour',   advanced: '5 hours',  unlimited: 'Unlimited' },
   { feature: 'Hint system',             starter: true,        advanced: true,        unlimited: true },
   { feature: 'Step-by-step solutions',  starter: true,        advanced: true,        unlimited: true },
@@ -206,10 +206,10 @@ export default function PricingView() {
             {/* Hero */}
             <div className="text-center mx-auto max-w-[680px]">
               <h2 className="font-display text-heading tab:text-display text-ink">
-                IPM prep that actually works — for a fraction of coaching costs
+                IPM prep for a fraction of coaching costs
               </h2>
               <p className="text-label tab:text-body text-ink-muted mt-2 max-w-[44ch] mx-auto">
-                One coaching session = ₹1,500. MathSpark gives you more for less.
+                Maths practice and IPM prep for Grades 4–5, any time your child is ready.
               </p>
 
               {/* Monthly / Annual choice */}
@@ -367,7 +367,7 @@ export default function PricingView() {
               {/* CTA footer */}
               <div className="bg-ink [--focus-ring:var(--color-focus-ring-dark)] rounded-card border-2 border-line-strong p-6 text-center tab:mt-[60px]">
                 <p className="text-white font-display text-heading mb-1">Ready to get started?</p>
-                <p className="text-white/70 text-label mb-4">Join thousands of Grade 4 students mastering IPM maths</p>
+                <p className="text-white/70 text-label mb-4">Maths practice and IPM prep for Grades 4–5</p>
                 <Link href="/auth/register" className={buttonClass({ full: true, className: 'border-white' })}>
                   Start free trial
                 </Link>

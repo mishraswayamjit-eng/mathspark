@@ -24,7 +24,7 @@ publicTest.describe('Pricing — page load', () => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
 
     await publicExpect(
-      page.getByRole('heading', { name: /IPM prep that actually works/i }),
+      page.getByRole('heading', { name: /IPM prep for a fraction of coaching costs/i }),
     ).toBeVisible({ timeout: 15_000 });
   });
 
@@ -158,7 +158,7 @@ publicTest.describe('Pricing — features & FAQ', () => {
 
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
     await publicExpect(
-      page.getByRole('heading', { name: /IPM prep that actually works/i }),
+      page.getByRole('heading', { name: /IPM prep for a fraction of coaching costs/i }),
     ).toBeVisible({ timeout: 15_000 });
 
     publicExpect(errors).toHaveLength(0);

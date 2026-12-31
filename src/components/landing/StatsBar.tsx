@@ -50,20 +50,20 @@ function StatCard({ prefix = '', target, suffix = '', label, color, inView }: {
   );
 }
 
+// Facts about the app only, each true today: the Grade 4 and 5 banks hold over
+// 5,000 questions, Grade 5 has 24 topics, a practice session is ten questions
+// (LESSON_SIZE) and the start quiz is five (QUIZ_LENGTH). No user numbers.
 export default function StatsBar() {
   const [ref, inView] = useInView(0.25);
   return (
     <section className="py-8 px-4 tab:px-8">
       <div className="max-w-[960px] mx-auto">
         <div ref={ref} className="grid grid-cols-2 tab:grid-cols-4 bg-card border-2 border-line-strong rounded-card shadow-hard [&>*]:border-line [&>*:nth-child(odd)]:border-r-2 [&>*:nth-child(-n+2)]:border-b-2 tab:[&>*]:border-b-0 tab:[&>*]:border-r-2 tab:[&>*:last-child]:border-r-0">
-          <StatCard target={100000} suffix="+" label="Richly Researched Questions" color="text-ink" inView={inView} />
-          <StatCard target={4}      suffix=" Yrs" label="of Real IPM Papers"       color="text-ink"  inView={inView} />
-          <StatCard target={0}                    label="Hallucinated Answers"      color="text-ink"  inView={inView} />
-          <StatCard target={2}      suffix="×"    label="Faster Learning (cited)"   color="text-ink" inView={inView} />
+          <StatCard target={5000} suffix="+" label="Questions for Grades 4–5"   color="text-ink" inView={inView} />
+          <StatCard target={24}             label="Grade 5 topics"              color="text-ink" inView={inView} />
+          <StatCard target={10}             label="Questions in a session"      color="text-ink" inView={inView} />
+          <StatCard target={5}              label="Questions to find a start"   color="text-ink" inView={inView} />
         </div>
-        <p className="text-center text-ink-muted text-caption mt-3 italic">
-          Muralidharan, Singh &amp; Ganimian — American Economic Review, 2019
-        </p>
       </div>
     </section>
   );
