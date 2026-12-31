@@ -13,10 +13,12 @@ import type { TopicFamily } from '@/data/topicColors';
  * objects, the landmark stays clear and the star pin still reads.
  *
  *   sparky  position classes for his 60px box (the hero adds `lap:hidden`)
- *   scene   the scene's box, only when the place must be cropped from the right
- *           instead of the left on a tab (the market: its left corner is the only
- *           open paving). Every class here is undone from `lap`, where the
- *           scene fills the hero exactly as before.
+ *   scene   the scene's box, only when a place must be cropped differently on a
+ *           tab (the market: its left corner is its only open paving). Undone
+ *           from `lap`, where the scene fills the hero exactly as before.
+ *
+ * Between those widths (a 700-780px tab, a phone wider than 430px) the crop
+ * differs and a spot may touch an object; 390 and 820 are the checked widths.
  *
  * Laptop is untouched: there the big Sparky stands in the scene's open ground.
  */
@@ -30,11 +32,13 @@ export const HERO_SPOTS: Readonly<Record<TopicFamily, { sparky: string; scene?: 
   // Dot Dunes: on a phone in the open dune left of the small pyramids; on a tab
   // on the dune at the right, a little lower so the big pyramid stays clear.
   number: { sparky: 'left-0 bottom-[22px] tab:left-auto tab:right-0.5 tab:bottom-[15px]' },
-  // Mixing Market: on the paving left of the handcart. On a tab the scene keeps
-  // its left edge (the end stall is cut at the right instead).
+  // Mixing Market: on the paving left of the handcart. On a tab the scene's box
+  // runs 44px past the hero's right edge, so the end stall (the scene's last 93
+  // of 800 units at the tab height) is cut there and the open paving at the left
+  // edge comes into view; the middle stall and its sign stay whole.
   comparing: {
     sparky: 'left-0.5 bottom-[22px]',
-    scene: 'absolute inset-y-0 left-0 min-w-full aspect-[2/1] lap:right-0 lap:min-w-0 lap:aspect-auto',
+    scene: 'absolute inset-0 tab:-right-[44px] lap:right-0',
   },
   // Shape Peaks: in the valley of the pale far hills, left of the pine.
   shape: { sparky: 'left-0.5 bottom-[22px]' },
