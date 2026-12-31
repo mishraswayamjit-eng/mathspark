@@ -6,6 +6,7 @@ import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { computeWeeklyData, weeklyWindowStart } from '@/lib/studentDashboard';
 import { loadStreakAttempts } from '@/lib/student/streakData';
 import { logError } from '@/lib/logger';
+import { PARENT_EMAIL_SELECT, parentContactView } from '@/lib/parentEmail';
 
 // Per-child data: never stored by the browser or any shared cache.
 const NO_STORE = { 'Cache-Control': 'private, no-store' };
@@ -35,6 +36,8 @@ export async function GET() {
           totalDaysPracticed: true, examName: true, examDate: true,
           dailyGoalMins: true, trialExpiresAt: true, badges: true,
           subscription: { select: { tier: true, name: true } },
+          // Read only to work out `parentContact` below; never sent as they are.
+          ...PARENT_EMAIL_SELECT,
         },
       }),
       prisma.progress.findMany({ where: { studentId }, include: { topic: true } }),
@@ -69,6 +72,13 @@ export async function GET() {
       return NextResponse.json({ error: 'Student not found' }, { status: 404, headers: NO_STORE });
     }
 
+    // The parent email on record: the parent account's email when the child
+    // belongs to one (a child added from the parent dashboard has no
+    // Student.parentEmail at all), else the one given at sign-up. Only a
+    // partly hidden copy leaves the server.
+    const { parentEmail, parent, ...studentOut } = student;
+    const parentContact = parentContactView({ parentEmail, parent });
+
     // Max consecutive correct answers (within the latest RUN_ATTEMPT_WINDOW answers).
     // The rows are newest first; a run is the same length read in either direction.
     let maxConsecutive = 0;
@@ -97,7 +107,8 @@ export async function GET() {
 
     return NextResponse.json(
       {
-        student,
+        student: studentOut,
+        parentContact,
         stats: {
           totalSolved,
           totalAttempted,
