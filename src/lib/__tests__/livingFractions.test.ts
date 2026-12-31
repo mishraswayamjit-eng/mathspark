@@ -39,7 +39,7 @@ function keyedMatches(scene: FractionsScene, keyed: string): boolean {
   const answer = scene.lines.find((l) => l.kind === 'answer');
   if (!answer?.ringAt) return false;
   const t = answer.tokens[answer.ringAt.token];
-  const written = answer.ringAt.top ? (t.kind === 'frac' ? String(t.n) : '') : tokensText([t]);
+  const written = answer.ringAt.top ? (t.kind === 'frac' ? String(t.n) : '') : answer.ringAt.bottom ? (t.kind === 'frac' ? String(t.d) : '') : tokensText([t]);
   return written === keyed.replace(/\s+/g, ' ').trim();
 }
 
@@ -199,6 +199,6 @@ describe('Grade 5 fractions: every question with a lesson', () => {
     // eslint-disable-next-line no-console
     console.log(`fractions board: ${made} scenes of ${withLesson} questions with a lesson`, byShape);
     expect(withLesson).toBeGreaterThan(0);
-    expect(made).toBeGreaterThanOrEqual(220);
+    expect(made).toBeGreaterThanOrEqual(260);
   });
 });

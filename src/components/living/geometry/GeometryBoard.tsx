@@ -31,7 +31,7 @@ import { geoStateAt, itemById, measureKnown, toPx, type GeoState } from '@/lib/l
 import { numText, valueText } from '@/lib/living/geometry/numbers';
 import type { GeoAsk, GeoScene, MissDraw, Pt, WTok } from '@/lib/living/geometry/types';
 import {
-  LABEL_PX, TONE_FILL, TONE_INK, arcPath, armLength, deg, labelRect, labelTexts, layoutLabels, pointsAttr, polar, pxPts, sectorPath,
+  LABEL_PX, TONE_FILL, TONE_INK, arcPath, armLabelShift, armLength, armTip, deg, fitFigure, labelRect, labelTexts, pointsAttr, polar, pxPts, sectorPath,
   sketchNote, textWidth, ticksPath, type Meter, type Poly,
 } from './draw';
 
@@ -44,6 +44,10 @@ const MAX_SCALE = 30 / LABEL_PX;
 /** The working's type on the stage: text-board, and the least it may shrink to before rows are dropped. */
 const WORK_PX = 44;
 const WORK_MIN_PX = 24;
+/** No number or word on the board is drawn smaller than this on screen (px). */
+const READ_PX = 21;
+/** The least the working's type may shrink to so its widest row fits the width. */
+const FIT_MIN_PX = 20;
 /** A row of working is about this many times its type size tall (the row's padding included). */
 const ROW_EM = 1.62;
 
@@ -94,6 +98,24 @@ function stageLayout(w: number, h: number, sw: number, sh: number, rows: number)
   const room = Math.max(0, h - workH);
   return { side: false, k: Math.max(0.1, Math.min((w - 16) / sw, (room - 12) / sh, MAX_SCALE)), figW: w, figH: room, workW: w, workH, font: WORK_MIN_PX };
 }
+/**
+ * The layout in a box narrower than STAGE_FROM (a phone, the practice sheet, the developer
+ * gallery): the shape over the working, using the box's height (--board-h). The working keeps
+ * two to four rows by the box's height (the camera keeps the latest in view), in bigger type
+ * when the box is tall; the shape has the rest.
+ */
+function phoneLayout(w: number, h: number, rows: number): StageLayout {
+  const font = h >= 400 ? 30 : 24;
+  let n = Math.max(1, Math.min(rows, h >= 480 ? 4 : 3));
+  let workH = Math.round(n * ROW_EM * font + 12);
+  // A short box keeps two rows, so the shape and its labels (20 px and more) have room.
+  while (n > 1 && h - workH < (h < 360 ? 190 : 150)) {
+    n -= 1;
+    workH = Math.round(n * ROW_EM * font + 12);
+  }
+  return { side: false, k: 1, figW: w, figH: Math.max(90, h - workH), workW: w, workH, font };
+}
+
 /** The corners of the box that turn over onto a triangle, and the marks they leave behind. */
 const PIECE_FILL = 'color-mix(in srgb, var(--color-star) 55%, var(--color-card))';
 const PIECE_GHOST = 'color-mix(in srgb, var(--color-star) 16%, var(--color-card))';
@@ -115,15 +137,21 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
   const state = useMemo(() => geoStateAt(scene, cursor), [scene, cursor]);
   const item = (id: string) => itemById(scene, id);
   const compact = size === 'compact';
-  const onStage = boxW >= STAGE_FROM && boxH > 0;
+  /** The wide lesson stage (graph paper, an inked frame); narrower boxes keep the phone look. */
+  const wide = boxW >= STAGE_FROM && boxH > 0;
   const workRows = scene.lines.filter((ln) => ln.work).length;
+  // Until the box is measured: a phone box of the column player's size.
+  const roomW = boxW > 0 ? boxW : 340;
+  const roomH = boxH > 0 ? boxH : compact ? 288 : 384;
   const sl = useMemo(
-    () => (onStage ? stageLayout(boxW, boxH, scene.stage.w, scene.stage.h, workRows) : null),
-    [onStage, boxW, boxH, scene.stage.w, scene.stage.h, workRows],
+    () => (wide ? stageLayout(roomW, roomH, scene.stage.w, scene.stage.h, workRows) : phoneLayout(roomW, roomH, workRows)),
+    [wide, roomW, roomH, scene.stage.w, scene.stage.h, workRows],
   );
-  const stageH = compact ? 150 : 196;
-  const workH = sl ? sl.workH : compact ? 112 : 150;
-  const base = sl ? sl.font : compact ? 24 : 30;
+  const workH = sl.workH;
+  const base = sl.font;
+  // The svg the shape is drawn in, px.
+  const svgW = Math.max(120, wide ? (sl.side ? sl.figW - 16 : sl.figW - 16) : sl.figW - 8);
+  const svgH = Math.max(80, wide ? (sl.side ? sl.figH - 16 : sl.figH - 8) : sl.figH - 6);
 
   // ── The box: how much room the board has (the stage layout reads it) ──
   useLayoutEffect(() => {
@@ -131,7 +159,9 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     if (!root) return undefined;
     const measure = () => {
       setBoxW(root.clientWidth);
-      setBoxH(root.clientHeight);
+      // The box's height (a phone board may be drawn taller than it, see extraH).
+      const boardH = parseFloat(getComputedStyle(root).getPropertyValue('--board-h'));
+      setBoxH(Number.isFinite(boardH) && boardH > 0 ? boardH : root.clientHeight);
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -142,13 +172,16 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
   // ── Label widths, measured in the stage's own font (estimated until then) ──
   const [widths, setWidths] = useState<Map<string, number> | null>(null);
   useLayoutEffect(() => {
-    const svg = svgRef.current;
-    if (!svg) return undefined;
+    if (!svgRef.current) return undefined;
     let live = true;
     const measure = () => {
+      // The svg on the page now: it is drawn again when the board moves onto the stage, and a
+      // detached one has no font (the canvas would quietly measure in its own 10 px default).
+      const svg = svgRef.current;
+      const family = svg?.isConnected ? getComputedStyle(svg).fontFamily : '';
       const ctx = document.createElement('canvas').getContext('2d');
-      if (!ctx || !live) return;
-      ctx.font = `800 ${LABEL_PX}px ${getComputedStyle(svg).fontFamily}`;
+      if (!ctx || !live || !family) return;
+      ctx.font = `800 ${LABEL_PX}px ${family}`;
       const next = new Map<string, number>();
       for (const m of scene.stage.measures) for (const t of labelTexts(scene, m)) next.set(t, Math.ceil(ctx.measureText(t).width) + 9);
       setWidths(next);
@@ -158,10 +191,24 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     document.fonts?.ready.then(measure).catch(() => undefined);
     return () => { live = false; };
   }, [scene]);
-  const layout = useMemo(
-    () => layoutLabels(scene, (id) => itemById(scene, id), (t) => widths?.get(t) ?? textWidth(t, LABEL_PX)),
-    [scene, widths],
-  );
+  // The part of the drawing on screen, its labels' size (every label reads at READ_PX or more) and places.
+  // On a phone, a figure whose labels do not fit round it in the box makes the board a little
+  // taller (the page scrolls) rather than hide a label under the working.
+  const { view, extraH } = useMemo(() => {
+    const fit = (h: number) => fitFigure(scene, (id) => itemById(scene, id), svgW, h, (t) => widths?.get(t) ?? textWidth(t, LABEL_PX), READ_PX, MAX_SCALE);
+    const first = fit(svgH);
+    if (wide || first.fits) return { view: first, extraH: 0 };
+    for (let extra = 30; extra <= 240; extra += 30) {
+      const v = fit(svgH + extra);
+      if (v.fits) return { view: v, extraH: extra };
+    }
+    return { view: first, extraH: 0 };
+  }, [scene, widths, svgW, svgH, wide]);
+  const lp = view.px;
+  const ls = lp / LABEL_PX;
+  const layout = view.layout;
+  /** A label's width (its pill) at the size labels are drawn. */
+  const widthOf = (t: string) => (((widths?.get(t) ?? textWidth(t, LABEL_PX)) - 9) * lp) / LABEL_PX + 9 * ls;
 
   // ── Fit the widest row of working to the width, once and on resize ──
   useLayoutEffect(() => {
@@ -171,18 +218,19 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     const fit = () => {
       list.style.fontSize = base + 'px';
       const widest = Math.max(1, ...Array.from(list.querySelectorAll<HTMLElement>('[data-rowbody]')).map((r) => r.scrollWidth));
-      // On the stage the room beside a row's body (the "Check" column, the gaps, the tick)
-      // grows with the type, so solve for the size: body + 4 em fits the width.
-      const px = sl
-        ? Math.max(15, Math.min(base, Math.floor((work.clientWidth - 20) / (widest / base + 4))))
-        : Math.max(15, Math.min(base, Math.floor((base * (work.clientWidth - 56)) / widest)));
+      // The room beside a row's body (the gaps, the ring's overhang, the tick) grows with the
+      // type, so solve for the size: body + 1.6 em fits the width.
+      const px = Math.max(FIT_MIN_PX, Math.min(base, Math.floor((work.clientWidth - 20) / (widest / base + 1.6))));
       list.style.fontSize = px + 'px';
       setFontPx(px);
     };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(work);
-    return () => ro.disconnect();
+    // Measured again once the handwriting font has loaded (it is wider than the fallback).
+    let live = true;
+    document.fonts?.ready.then(() => { if (live) fit(); });
+    return () => { live = false; ro.disconnect(); };
   }, [scene, base, sl]);
 
   // ── The camera on the working: keep the line being worked on in view ──
@@ -232,8 +280,7 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     };
     const q = (sel: string) => root.querySelector(sel);
     // The drawing's scale on screen: labels fly at their drawn size.
-    const sr = svg.getBoundingClientRect();
-    const drawn = sl ? Math.min(sr.width / scene.stage.w, sr.height / scene.stage.h) : 1;
+    const drawn = view.k;
     const ghost = (text: string, from: Box, color: string, px: number): HTMLElement => {
       const g = document.createElement('div');
       g.textContent = text;
@@ -246,7 +293,7 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
       overlay.appendChild(g);
       return g;
     };
-    const fly = (text: string, from: Box, to: Box, delay: number, color = 'var(--color-action)', px = (LABEL_PX + 2) * drawn) => {
+    const fly = (text: string, from: Box, to: Box, delay: number, color = 'var(--color-action)', px = (lp + 2) * drawn) => {
       const g = ghost(text, from, color, px);
       track(gsap.to(g, {
         left: to.x + to.w / 2, top: to.y + to.h / 2, fontSize: fontPx * 0.8, duration: MOVE * 0.8, delay, ease: 'power2.inOut',
@@ -375,6 +422,27 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
       };
       set();
       track(gsap.to(t, { v: 1, duration: 1.1, ease: 'power2.inOut', onUpdate: set }));
+      const spokes = q(`[data-torn-parts="${id}"]`);
+      if (spokes) track(gsap.fromTo(spokes, { opacity: 0 }, { opacity: 1, duration: 0.4, delay: 1.0 }));
+    }
+
+    // 6b. Hinged sides swing towards each other (their labels slide along with them).
+    for (const id of Array.from(state.swung)) {
+      if (prev.swung.has(id)) continue;
+      const it = item(id);
+      const el = q(`[data-arm="${id}"]`);
+      if (it?.kind !== 'arm' || !el) continue;
+      const lab = q(`[data-m="${it.measure}"]`);
+      const [dx, dy] = armLabelShift(scene, it, ls);
+      const t = { v: 0 };
+      const set = () => {
+        const p = armTip(scene, it, it.from + (it.to - it.from) * t.v);
+        el.setAttribute('x2', String(p[0]));
+        el.setAttribute('y2', String(p[1]));
+        lab?.setAttribute('transform', `translate(${dx * t.v} ${dy * t.v})`);
+      };
+      set();
+      track(gsap.to(t, { v: 1, duration: 1.4, ease: 'power2.inOut', onUpdate: set }));
     }
 
     // 7. The check fills the protractor.
@@ -528,7 +596,7 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     const fillLit = (lit(p.id) && isTri) || (scene.kind === 'triArea' && state.revealed.has(scene.result.measure));
     stage.push(
       <polygon key={p.id} data-i={p.id} points={pointsAttr(pts)}
-        fill={fillLit ? TONE_FILL.a : scene.stage.items.some((i) => i.kind === 'grid' && state.rows.has(i.id)) ? 'none' : sl ? 'var(--color-topic-shape-wash)' : 'var(--color-card)'}
+        fill={fillLit ? TONE_FILL.a : scene.stage.items.some((i) => i.kind === 'grid' && state.rows.has(i.id)) ? 'none' : wide ? 'var(--color-topic-shape-wash)' : 'var(--color-card)'}
         fillOpacity={fillLit ? 0.9 : 1}
         stroke={missInk ?? (on ? 'var(--color-action)' : 'var(--color-ink)')} strokeWidth={on ? 3 : 2.2} strokeLinejoin="round"
         style={{ transition: 'stroke 300ms, fill 400ms' }} />,
@@ -539,6 +607,14 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
       const u = unitTo(a, pts[(ci + 1) % pts.length], 9);
       const v = unitTo(a, pts[(ci + pts.length - 1) % pts.length], 9);
       stage.push(<path key={p.id + '-ra' + ci} d={`M ${a[0] + u[0]} ${a[1] + u[1]} L ${a[0] + u[0] + v[0]} ${a[1] + u[1] + v[1]} L ${a[0] + v[0]} ${a[1] + v[1]}`} fill="none" stroke="var(--color-ink)" strokeWidth={1.4} />);
+    }
+    // Equal sides: a short mark across the middle of each.
+    for (const e of p.ticks ?? []) {
+      const a = pts[e];
+      const b = pts[(e + 1) % pts.length];
+      const m: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const n = unitTo(a, b, 6);
+      stage.push(<line key={p.id + '-tick' + e} data-equal={`${p.id}:${e}`} x1={m[0] - n[1]} y1={m[1] + n[0]} x2={m[0] + n[1]} y2={m[1] - n[0]} stroke="var(--color-ink)" strokeWidth={2} strokeLinecap="round" />);
     }
   }
   stage.splice(ghostAt < 0 ? stage.length : ghostAt, 0, ...pieceGhosts);
@@ -552,6 +628,20 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     stage.push(<line key={it.id} data-i={it.id} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={it.dashed ? 'var(--color-ink-muted)' : 'var(--color-ink)'} strokeWidth={it.dashed ? 1.6 : 2.4} strokeDasharray={it.dashed ? '4 3' : undefined} strokeLinecap="round" />);
   }
 
+  // Hinged sides: they stand where they start until a swing turns them.
+  for (const it of scene.stage.items) {
+    if (it.kind !== 'arm' || !shown(it.id)) continue;
+    const h = toPx(scene, it.at);
+    const tip = armTip(scene, it, state.swung.has(it.id) ? it.to : it.from);
+    const on = lit(it.measure);
+    stage.push(
+      <g key={it.id} data-i={it.id}>
+        <line data-arm={it.id} x1={h[0]} y1={h[1]} x2={tip[0]} y2={tip[1]} stroke={TONE_INK[it.tone]} strokeWidth={on ? 5 : 4} strokeLinecap="round" style={{ transition: 'stroke-width 300ms' }} />
+        <circle cx={h[0]} cy={h[1]} r={3.5} fill={TONE_INK[it.tone]} />
+      </g>,
+    );
+  }
+
   // Wedges: the angles, with their arms.
   for (const it of scene.stage.items) {
     if (it.kind !== 'wedge' || !shown(it.id)) continue;
@@ -563,6 +653,11 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     stage.push(
       <g key={it.id} data-i={it.id}>
         <path d={sectorPath(c, it.r, start, sweep)} fill={TONE_FILL[it.tone]} stroke={on || filled ? TONE_INK[it.tone] : 'none'} strokeWidth={on || filled ? 2 : 0} style={{ transition: 'stroke 300ms' }} />
+        {/* Equal parts: thin spokes cut the angle into its parts. */}
+        {(it.parts ?? 1) > 1 && Array.from({ length: (it.parts ?? 1) - 1 }, (_, k) => {
+          const e = polar(c, it.r, start + (sweep * (k + 1)) / (it.parts ?? 1));
+          return <line key={k} data-spoke={`${it.id}:${k}`} x1={c[0]} y1={c[1]} x2={e[0]} y2={e[1]} stroke={TONE_INK[it.tone]} strokeWidth={1.2} strokeDasharray="3 2" />;
+        })}
         {it.arms && (
           <>
             <line x1={c[0]} y1={c[1]} x2={polar(c, armLength(scene, it), start)[0]} y2={polar(c, armLength(scene, it), start)[1]} stroke="var(--color-ink)" strokeWidth={2.2} strokeLinecap="round" />
@@ -610,6 +705,19 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     const c = toPx(scene, it.to.at);
     const full = Array.from(state.filled).length > 0;
     stage.push(<path key={it.id + '-torn'} data-torn={it.id} d={sectorPath(c, it.to.r, deg(it.to.start), deg(it.sweep))} fill={TONE_FILL[it.tone]} stroke={TONE_INK[it.tone]} strokeWidth={full ? 2 : 1.2} />);
+    // A torn corner cut into equal parts shows its parts once it lands.
+    const tornParts = it.parts ?? 1;
+    if (tornParts > 1) {
+      const to = it.to;
+      stage.push(
+        <g key={it.id + '-torn-parts'} data-torn-parts={it.id} aria-hidden="true">
+          {Array.from({ length: tornParts - 1 }, (_, k) => {
+            const e = polar(c, to.r, deg(to.start) + (deg(it.sweep) * (k + 1)) / tornParts);
+            return <line key={k} x1={c[0]} y1={c[1]} x2={e[0]} y2={e[1]} stroke={TONE_INK[it.tone]} strokeWidth={1.2} strokeDasharray="3 2" />;
+          })}
+        </g>,
+      );
+    }
   }
 
   // The walk round the edge.
@@ -635,11 +743,11 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     if (d.kind === 'meter' && missDraw.meter) {
       const m = missDraw.meter;
       const c = toPx(scene, m.at);
-      const p = polar(c, m.r + 10, deg(m.start) + Math.min(d.total, 180) / 2);
+      const p = polar(c, m.r + 10 * ls, deg(m.start) + Math.min(d.total, 180) / 2);
       missLayer = (
         <g ref={missRef} aria-hidden="true">
           <path d={sectorPath(c, m.r, deg(m.start), d.total)} fill="var(--color-retry-soft)" fillOpacity={0.55} stroke="var(--color-retry)" strokeWidth={2} strokeDasharray="5 4" />
-          <text x={Math.max(16, Math.min(scene.stage.w - 16, p[0]))} y={Math.max(14, p[1])} textAnchor="middle" fontSize={LABEL_PX} fontWeight={800} fill="var(--color-retry)">{d.total}°</text>
+          <text x={Math.max(view.area.x0 + 2 * lp, Math.min(view.area.x1 - 2 * lp, p[0]))} y={Math.max(view.area.y0 + lp + 2, p[1])} textAnchor="middle" fontSize={lp} fontWeight={800} fill="var(--color-retry)">{d.total}°</text>
         </g>
       );
     } else if (d.kind === 'spill') {
@@ -662,42 +770,46 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     const on = lit(m.id);
     const color = missLit(m.id) ? 'var(--color-retry)' : result ? 'var(--color-success)' : on ? 'var(--color-action)' : known ? 'var(--color-ink)' : 'var(--color-hint-ink)';
     // The pill fits this text; its place was chosen for the widest text the label will show.
-    const w = widths?.get(text) ?? textWidth(text, LABEL_PX);
-    const r = labelRect(place, w);
+    const w = widthOf(text);
+    const r = labelRect(place, w, lp);
+    // A hinged side's label has slid along with it once it has swung.
+    const armOf = item(m.on.item);
+    const slid = armOf?.kind === 'arm' && state.swung.has(armOf.id) ? armLabelShift(scene, armOf, ls) : null;
     labels.push(
-      <g key={m.id} data-m={m.id}>
+      <g key={m.id} data-m={m.id} transform={slid ? `translate(${slid[0]} ${slid[1]})` : undefined}>
         {(!known || result) && (
-          <rect x={r.x0} y={r.y0} width={w} height={r.y1 - r.y0} rx={5}
+          <rect x={r.x0} y={r.y0} width={w} height={r.y1 - r.y0} rx={5 * ls}
             fill={result ? 'var(--color-success-soft)' : 'var(--color-hint)'} />
         )}
-        <text x={place.x} y={place.y} textAnchor={place.anchor} fontSize={LABEL_PX} fontWeight={on || result ? 800 : 700} fill={color}
-          stroke="var(--color-canvas)" strokeWidth={known && !result ? 3.5 : 0} paintOrder="stroke" style={{ transition: 'fill 300ms' }}>
+        <text x={place.x} y={place.y} textAnchor={place.anchor} fontSize={lp} fontWeight={on || result ? 800 : 700} fill={color}
+          stroke="var(--color-canvas)" strokeWidth={known && !result ? 3.5 * ls : 0} paintOrder="stroke" style={{ transition: 'fill 300ms' }}>
           {text}
         </text>
       </g>,
     );
   }
 
-  const note = sketchNote(scene);
+  const note = sketchNote(scene, lp, view.area);
 
   // What this move writes in the working: the mint highlighter, on the stage.
   const frameNow = scene.lines[cursor.line]?.frames[cursor.frame];
-  const fresh = new Set<string>(sl && frameNow ? frameNow.show ?? [] : []);
+  const fresh = new Set<string>(wide && frameNow ? frameNow.show ?? [] : []);
 
   // The working.
   const rows: ReactNode[] = [];
+  const firstCheck = scene.lines.findIndex((ln) => ln.work?.kind === 'check');
   scene.lines.forEach((line, l) => {
     if (!line.work) return;
     const reached = l <= state.line;
     const fade = l === state.line ? 1 : l === state.line - 1 ? 0.8 : 0.45;
     const visible = state.tokens[l] ?? new Set<string>();
     rows.push(
-      <div key={l} data-row={l} className="flex items-center gap-[0.35em] py-[0.12em]" style={{ visibility: reached ? 'visible' : 'hidden', opacity: reached ? fade : 0, transition: 'opacity 500ms' }}>
-        <span className="w-[2.3em] shrink-0 pr-[0.25em] text-right leading-none">
-          <span className="font-sans text-[0.42em] font-extrabold uppercase tracking-wide text-ink-muted">
-            {line.work.kind === 'check' ? 'Check' : ''}
-          </span>
-        </span>
+      <div key={l} data-row={l} className="py-[0.12em] pl-[0.35em]" style={{ visibility: reached ? 'visible' : 'hidden', opacity: reached ? fade : 0, transition: 'opacity 500ms' }}>
+        {/* The check is named once, on its own line over its first row, in type a child can read. */}
+        {l === firstCheck && (
+          <div className="font-sans font-extrabold leading-tight text-ink-muted" style={{ fontSize: 'max(20px, 0.55em)' }}>Check</div>
+        )}
+        <div className="flex items-center gap-[0.35em]">
         <span className="relative inline-flex items-center" data-rowbody="">
           {state.rings.has(l) && (
             <span data-ring={l} aria-hidden="true" className="absolute -inset-x-[0.35em] -inset-y-[0.08em] rounded-full border-[3px] border-success" />
@@ -705,6 +817,7 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
           {line.work.tokens.map((t, i, all) => tokenView(t, all[i - 1], l, visible.has(t.id), scene.fractions, l === cursor.line && fresh.has(t.id)))}
         </span>
         {state.ticks.has(l) && <span data-tick={l} aria-hidden="true" className="font-extrabold text-success">✓</span>}
+        </div>
       </div>,
     );
   });
@@ -716,25 +829,24 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     .join('; ');
 
   const svgEl = (
-    <svg ref={svgRef} viewBox={`0 0 ${scene.stage.w} ${scene.stage.h}`} preserveAspectRatio="xMidYMid meet"
-      className={sl ? 'block shrink-0' : 'block w-full'}
-      style={sl ? { width: scene.stage.w * sl.k, height: scene.stage.h * sl.k } : { height: stageH }}
+    <svg ref={svgRef} viewBox={`${view.area.x0} ${view.area.y0} ${view.area.x1 - view.area.x0} ${view.area.y1 - view.area.y0}`} preserveAspectRatio="xMidYMid meet"
+      className="block shrink-0" style={{ width: svgW, height: svgH + extraH }}
       role="img" aria-label={scene.title}>
       {stage}
       {missLayer}
       {labels}
       {note && (
-        <text x={note.x} y={note.y} textAnchor="end" fontSize={11} fontWeight={700} fontStyle="italic" fill="var(--color-ink-muted)">{note.text}</text>
+        <text x={note.x} y={note.y} textAnchor="end" fontSize={note.px} fontWeight={700} fontStyle="italic" fill="var(--color-ink-muted)">{note.text}</text>
       )}
     </svg>
   );
   const workEl = (
     <div ref={workRef}
-      className={sl
-        ? `relative min-w-0 overflow-hidden bg-card ${sl.side ? 'flex-1 border-l-2 border-ink' : 'border-t-2 border-ink'}`
-        : 'relative overflow-hidden border-t-2 border-line bg-card'}
+      className={wide
+        ? `relative min-w-0 shrink-0 overflow-hidden bg-card ${sl.side ? 'flex-1 border-l-2 border-ink' : 'border-t-2 border-ink'}`
+        : 'relative shrink-0 overflow-hidden border-t-2 border-line bg-card'}
       style={{ height: workH }} aria-label={said || undefined}>
-      <div ref={listRef} className={`absolute inset-x-0 top-0 font-display text-ink ${sl ? 'px-3 pt-1.5' : 'px-2 pt-1'}`} style={{ fontSize: fontPx }}>
+      <div ref={listRef} className={`absolute inset-x-0 top-0 font-display text-ink ${wide ? 'px-3 pt-1.5' : 'px-2 pt-1'}`} style={{ fontSize: fontPx }}>
         {rows}
       </div>
     </div>
@@ -742,21 +854,12 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
 
   return (
     <div ref={rootRef} data-board-fit="stage"
-      className={sl ? `relative flex w-full select-none overflow-hidden bg-paper ${sl.side ? 'flex-row' : 'flex-col'}` : 'relative w-full select-none'}
-      style={sl || boxW >= STAGE_FROM ? { height: 'var(--board-h, 24rem)' } : undefined}>
-      {sl ? (
-        <>
-          <div className="flex min-h-0 min-w-0 items-center justify-center" style={sl.side ? { width: sl.figW } : { height: sl.figH }}>
-            {svgEl}
-          </div>
-          {workEl}
-        </>
-      ) : (
-        <>
-          {svgEl}
-          {workEl}
-        </>
-      )}
+      className={`relative flex w-full select-none overflow-hidden ${wide ? 'bg-paper' : ''} ${sl.side ? 'flex-row' : 'flex-col'}`}
+      style={{ height: wide ? 'var(--board-h, 24rem)' : `calc(var(--board-h, 18rem) + ${extraH}px)` }}>
+      <div className="flex min-h-0 min-w-0 shrink-0 items-center justify-center" style={sl.side ? { width: sl.figW } : { height: sl.figH + extraH }}>
+        {svgEl}
+      </div>
+      {workEl}
       <div ref={overlayRef} className="pointer-events-none absolute inset-0" aria-hidden="true" />
     </div>
   );

@@ -205,6 +205,34 @@ test.describe('Topic page — Pick a chapter', () => {
     expect(chapterName).toContain(((await label.textContent()) ?? '').trim());
   });
 
+  test('Living Maths: the topic says how many questions have an animated explanation, and so does each chapter', async ({
+    authenticatedPage: page,
+  }) => {
+    await page.goto('/topic/gr5_fractions', { waitUntil: 'domcontentloaded' });
+    await waitForDataLoad(page);
+
+    const line = page.locator('[data-testid="topic-group-watch"] [data-testid="topic-living-count"]');
+    await expect(line).toBeVisible({ timeout: 30_000 });
+    await expect(line).toHaveText(/^[\d,]+ questions? in this topic ha(s|ve) an animated explanation\. When you practise, tap Explain it to me to watch one\.$/);
+
+    // Fractions: every chapter has some, never more than its own questions.
+    const chapters = page.locator('[data-testid="topic-chapter"]');
+    await expect(chapters.first()).toBeVisible({ timeout: 30_000 });
+    const n = await chapters.count();
+    let marked = 0;
+    for (let i = 0; i < n; i++) {
+      const marker = chapters.nth(i).locator('[data-testid="topic-chapter-living"]');
+      if ((await marker.count()) === 0) continue;
+      marked += 1;
+      await expect(marker).toHaveText(/^(\d+|All) with an animated explanation$/);
+      const text = (await chapters.nth(i).textContent()) ?? '';
+      const questions = Number((/(\d+) questions?/.exec(text) ?? ['', '0'])[1]);
+      const moving = /^(\d+)/.exec(((await marker.textContent()) ?? '').trim());
+      if (moving) expect(Number(moving[1])).toBeLessThanOrEqual(questions);
+    }
+    expect(marked).toBeGreaterThan(0);
+  });
+
   test('a Grade 5 topic with fewer than two chapters has no chapter section', async ({
     authenticatedPage: page,
   }) => {
@@ -214,6 +242,8 @@ test.describe('Topic page — Pick a chapter', () => {
     await expect(page.locator('[data-testid="topic-practise"]')).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('[data-testid="topic-chapters"]')).toHaveCount(0);
     await expect(page.locator('a[href*="chapter="]')).toHaveCount(0);
+    // It still says how many of its questions have an animated explanation.
+    await expect(page.locator('[data-testid="topic-living-count"]')).toBeVisible();
   });
 });
 
@@ -225,5 +255,7 @@ test.describe('Topic page — no chapters for Grade 4', () => {
     await expect(page.locator('[data-testid="topic-practise"]')).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('[data-testid="topic-chapters"]')).toHaveCount(0);
     await expect(page.locator('a[href*="chapter="]')).toHaveCount(0);
+    // Living Maths is Grade 5 only: no count line either.
+    await expect(page.locator('[data-testid="topic-living-count"]')).toHaveCount(0);
   });
 });

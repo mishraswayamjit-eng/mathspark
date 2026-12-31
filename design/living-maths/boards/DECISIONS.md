@@ -24,6 +24,7 @@ on 27 Dec 2026:
   integer number-line strip comes in a second pass; no "try each option" puzzle mode yet.
 - **Bar model:** total-cost, change and unit-conversion questions keep their table lessons for now; per-cent
   bars in multiples of 5, a 1% card later; multi-leg speed journeys stay on the ordinary lesson for now.
+  - *29 Dec 2026:* the lead reversed the first part on the owner's instruction to cover Grade 5 end to end: total-cost and change questions are now taught on the ratio table, and unit conversions and "how many glasses" on the unit ladder (`ratio-table-unit-ladder.md`; switches `SERVE_TOTAL_COST` and `SERVE_UNIT_CONVERSIONS`).
 - **Fractions:** no bars thinner than 1/48; Sparky may say "one whole and two ninths" while the ring shows
   11/9; fractions are spoken as names ("two tenths"); big sets show numbers in the pieces, not counters; colours
   shared with the bar model (indigo for the part we want, yellow for what is taken away).

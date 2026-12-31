@@ -7,6 +7,7 @@ import EmptyState from '@/components/ui/EmptyState';
 import { isExtraTopic } from '@/components/topics/TopicList';
 import TopicPageBody from '@/components/topics/TopicPageBody';
 import { chapterChoicesForNode } from '@/lib/chapters/counts';
+import { livingForTopic } from '@/lib/livingAvailability';
 import { buildTopicGroups, practiceSummary } from './topicContent';
 
 // One page per topic: the home of everything for it, laid out as a page of the
@@ -24,6 +25,9 @@ import { buildTopicGroups, practiceSummary } from './topicContent';
 //   chapters  "Pick a chapter" (Grade 5 only, CHAPTER_GRADES in src/lib/chapters/offer.ts):
 //          per-chapter question counts from one light read per topic, cached in server
 //          memory (src/lib/chapters/counts.ts). Absent for other grades or on a failed read.
+//   living  how many of the topic's questions (and of each chapter's) have an animated
+//          explanation (src/lib/livingAvailability.ts: counted ahead, no read here). Grade 5
+//          only; null when Living Maths is switched off.
 
 interface TopicPageProps {
   params: { nodeId: string };
@@ -78,6 +82,7 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
     : basePracticeHref;
   const groups = buildTopicGroups(node);
   const chapters = await chapterChoicesForNode(node.id);
+  const living = livingForTopic(node.id);
 
   return (
     <WidePage className="max-w-[1240px] min-h-screen pb-24 tab:pb-12">
@@ -93,6 +98,7 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
           practiceLine={practiceSummary(node)}
           topicName={node.name}
           chapters={chapters}
+          living={living ? { served: living.served, chapters: living.chapters } : null}
         />
       </div>
     </WidePage>

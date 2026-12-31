@@ -190,7 +190,12 @@ describe('integer scenes: every gr5_integers question with a lesson', () => {
     lessons++;
     const living = exprFromLesson(q.id, lesson.beats, correctText(q));
     if (!living) continue;
+    // A run of single steps ("20 × 5 = 100", "100 − 51 = 49") is a plain ladder, not a strip:
+    // its own tests are in livingExprMore.test.ts.
+    if (living.scene.run) continue;
     made++;
+    // Comparing numbers on the line has no sum to work out: livingExprIntegers2.test.ts checks those.
+    if (living.scene.compare) continue;
     it(`${q.id}: ${living.scene.title}`, () => {
       const scene = living.scene;
       expect(exprProblems(scene)).toEqual([]);
@@ -216,9 +221,10 @@ describe('integer scenes: every gr5_integers question with a lesson', () => {
       const plan = livingPlan(living);
       expect(plan.parts.filter((p) => p === 'scene').length).toBe(cursorsOf(scene).length);
       for (const line of livingSpokenLines(plan)) expect(line).not.toMatch(FORBIDDEN);
-      // The marker ends on the check's landing.
+      // The marker ends on the check's landing (a gap's check is worked in writing, with no hop: it ends at the higher end).
       const end = exprStripAt(scene, cursorsOf(scene)[cursorsOf(scene).length - 1]);
-      expect(end.at).toBe(R.toNumber(numValue(scene.lines[scene.lines.length - 1].text)));
+      if (scene.gap) expect(end.at).toBe(R.toNumber(numValue(scene.gap.high)));
+      else expect(end.at).toBe(R.toNumber(numValue(scene.lines[scene.lines.length - 1].text)));
     });
   }
 

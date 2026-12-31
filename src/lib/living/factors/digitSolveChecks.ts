@@ -26,7 +26,11 @@
  *     stop where they meet; a square number is refused;
  *   - "6 × 2 = 12" counts the pairs; the lists hold exactly the factors (or the even ones,
  *     or the ones in range, or the odd ones), each copied from its pair;
- *   - the answer is the count a plain search gives; it is ringed; the scene ends on a tick.
+ *   - the answer is the count a plain search gives; it is ringed; the scene ends on a tick;
+ *   - most (the most equal groups, more than k each): the answer is the greatest factor whose
+ *     partner is more than k, by a plain search; the ringed row is "N ÷ s = g" with s that
+ *     partner, both copied from their pair; the check divides N by the very next factor above
+ *     the answer, copied from its pair, and gets k or less; no count or list rows.
  */
 
 import type { RowToken } from './types';
@@ -424,6 +428,12 @@ export function pairsChecks(scene: DigitScene, seen: WalkSeen, bad: Bad): void {
   if (ask?.kind === 'count') truth = divisors.length;
   else if (ask?.kind === 'even') truth = even.length;
   else if (ask?.kind === 'between') { range = divisors.filter((d) => d > ask.above && d < ask.below); truth = range.length; }
+  else if (ask?.kind === 'most') {
+    if (!Number.isInteger(ask.more) || ask.more < 1) { bad('no whole number each must be more than'); return; }
+    // The greatest number of groups whose share is still more than the rule.
+    for (const g of divisors) if (N / g > ask.more) truth = g;
+    if (!(truth > 1)) { bad(`no way to make two groups or more, each more than ${ask.more}`); return; }
+  }
   else { bad('what is asked about the factors is missing'); return; }
   if (scene.answer !== truth) bad(`the answer is ${truth}, not ${scene.answer}`);
 
@@ -457,7 +467,8 @@ export function pairsChecks(scene: DigitScene, seen: WalkSeen, bad: Bad): void {
   if (dbl && (numOf(dbl.tokens[0]) !== pairs.length || numOf(dbl.tokens[2]) !== 2 || numOf(dbl.tokens[4]) !== divisors.length)) bad('the pairs are not counted, two factors in each');
   const res = shown.filter((r) => r.kind === 'result');
   const rings = seen.frames.map((f) => f.ringRow).filter(Boolean);
-  if (res.length !== 1 || rings.length !== 1 || rings[0] !== res[0].id || numOf(res[0].tokens[0]) !== truth) bad('the answer ringed is not the count');
+  const shownValue = ask.kind === 'most' ? numOf(res[0]?.tokens[4]) : numOf(res[0]?.tokens[0]);
+  if (res.length !== 1 || rings.length !== 1 || rings[0] !== res[0].id || shownValue !== truth) bad('the answer ringed is not the count');
   const lastFrame = seen.frames[seen.frames.length - 1];
   const lastLine = scene.lines[scene.lines.length - 1];
   if (lastLine?.kind !== 'check' || !lastFrame?.tick) bad('the scene does not end on a ticked check');
@@ -467,6 +478,27 @@ export function pairsChecks(scene: DigitScene, seen: WalkSeen, bad: Bad): void {
     if (!dbl) bad('the pairs are not counted');
     if (L.values.join() !== divisors.join() || L.rows.some((r) => !fromPair(r))) bad('the list is not every factor, from its pair');
     if (lastFrame?.tick !== L.rows[L.rows.length - 1]?.id) bad('the check is not the list of factors');
+  } else if (ask.kind === 'most') {
+    const fromPairTok = (r: DigitRow, t: RowToken | undefined) => {
+      const s = t ? src(r.id, t.id) : [];
+      return !!t && s.length === 1 && (factorTok.get(numOf(t)) ?? []).includes(s[0]);
+    };
+    const r = res[0];
+    const share = N / truth;
+    if (!r || r.tokens.length !== 5 || numOf(r.tokens[0]) !== N || r.tokens[1].text !== '÷' || numOf(r.tokens[2]) !== share || r.tokens[3].text !== '=' || rowTrue(r.tokens) !== true) bad(`the answer row is not ${N} ÷ ${share} = ${truth}`);
+    else {
+      if (src(r.id, r.tokens[0].id).join() !== `n:${n.id}`) bad('the answer row does not share out the number on the board');
+      if (!fromPairTok(r, r.tokens[2]) || !fromPairTok(r, r.tokens[4])) bad('the share and the groups do not come from their pair');
+      if (!(share > ask.more)) bad(`a share of ${share} is not more than ${ask.more}`);
+    }
+    const next = divisors.find((d) => d > truth);
+    const c = shown.find((x) => x.kind === 'check');
+    if (next === undefined || !c || c.tokens.length !== 5 || numOf(c.tokens[0]) !== N || c.tokens[1].text !== '÷' || numOf(c.tokens[2]) !== next || rowTrue(c.tokens) !== true || lastFrame?.tick !== c.id) bad('the check is not the next factor up, divided');
+    else {
+      if (src(c.id, c.tokens[0].id).join() !== `n:${n.id}` || !fromPairTok(c, c.tokens[2])) bad('the check does not divide the number by a factor from its pair');
+      if (numOf(c.tokens[4]) > ask.more) bad(`the next factor up still gives more than ${ask.more} each`);
+    }
+    if (dbl || shown.some((x) => x.kind === 'pick' || x.kind === 'list' || x.kind === 'less')) bad('count or list rows on a most-groups board');
   } else if (ask.kind === 'even') {
     const E = listOf('E');
     const pick = shown.find((r) => r.kind === 'pick');

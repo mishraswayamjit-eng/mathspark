@@ -34,7 +34,13 @@ export type ExprToken =
   | { kind: 'var'; id: string; coef: string; letter: string }
   | { kind: 'op'; id: string; op: ExprOp }
   | { kind: 'open'; id: string; glyph: OpenGlyph }
-  | { kind: 'close'; id: string; glyph: CloseGlyph };
+  | { kind: 'close'; id: string; glyph: CloseGlyph }
+  /** "Squared", written ² after a number, a bare letter or a closing bracket: "5²", "x²", "(3 + 2)²". */
+  | { kind: 'sq'; id: string }
+  /** Compare scenes only: "is less than" or "is greater than", between two numbers: "−12 < −9". */
+  | { kind: 'rel'; id: string; rel: '<' | '>' }
+  /** Compare scenes only: the comma between the numbers of a list, as given: "−9, −4, −6". */
+  | { kind: 'sep'; id: string };
 
 /** What a choice that doesn't work would do on the board. */
 export interface ExprTrap {
@@ -77,6 +83,11 @@ export type ExprFrame = Omit<Frame, 'ask'> & {
   hop?: ExprHop;
   /** Integer scenes, start line only: the marker is put on the strip at this value. */
   marker?: string;
+  /**
+   * Gap scenes (start line only): the two ends of the gap are pinned on the strip, at these
+   * values ("−8", "14"), and stay there.
+   */
+  pins?: string[];
 };
 
 /** Integer scenes (V3): the number-line strip under the ladder, ticks from min to max every `step`. */
@@ -99,17 +110,51 @@ export interface ExprLine {
    *        part takes the running value exactly to 0: "(−6) + 9" → "(−6) + 6 + 3".
    * check: undo: undoing the last step, landing back on the line before the answer;
    *        testNumber: the start line and the answer with a test value put in, worked out.
+   * order: compare scenes: the list's numbers written in order along the line.
    */
-  kind?: 'start' | 'subst' | 'regroup' | 'split' | 'solve' | 'check';
+  kind?: 'start' | 'subst' | 'regroup' | 'split' | 'solve' | 'check' | 'order';
   text: string;
   tokens: ExprToken[];
   frames: ExprFrame[];
 }
 
+/**
+ * What the keyed answer says the scene's start line is (checked by ./checks.ts, rule 14):
+ *   option     the keyed option is this expression ("9 − 3 × 3", "(a + c) × b"); the
+ *              lesson says which option that makes (least, greatest, equals 100);
+ *   statement  the keyed option is "expression = number" and the scene shows it true;
+ *   signs      the keyed signs ("+ × −") go into the boxes of `template`, in order
+ *              ("10 □ 6 □ 4 □ 6 = 28"); a sign "=" takes the place of the template's "=";
+ *   brackets   one pair of round brackets goes round `inner` (the keyed "(25 − 13)")
+ *              in `plain` ("3 × 25 − 13 + 4");
+ *   values     the keyed values (the scene's `given`) go into `equation` ("2x − 2y = 2")
+ *              and make it true;
+ *   side       the keyed option is an equation with letters ("5Z + 6 = 7Z − 8"); the start
+ *              line is its left side, and the lesson's own ending does the right side.
+ * `target`, when there is one, is the number the start line must come to.
+ */
+export type ExprClaim =
+  | { kind: 'option'; text: string }
+  | { kind: 'statement'; text: string }
+  | { kind: 'signs'; template: string; signs: string[]; target?: string }
+  | { kind: 'brackets'; plain: string; inner: string; target?: string }
+  | { kind: 'values'; equation: string }
+  | { kind: 'side'; text: string };
+
 export interface ExprScene {
   board: 'expr';
   id: string;
   title: string;
+  /** The keyed answer names the start line (rule 14). */
+  claim?: ExprClaim;
+  /**
+   * The lesson wrote a run of single steps ("8 × 2 = 16", "16 + 9 = 25") that the scene
+   * writes as one line and works out: these are the lesson's lines, in order, and each
+   * solving line does exactly one of them (rule 15).
+   */
+  run?: string[];
+  /** Letters whose values come from the others: { letter: 'c', expr: 'b − a' } (rule 16). */
+  derived?: { letter: string; expr: string }[];
   /** What the expression comes to, exactly, as written on the answer line: "7.42", "13". */
   value: string;
   /** May results be negative? Only when the question itself has negative numbers. */
@@ -119,14 +164,31 @@ export interface ExprScene {
    * number-line strip pinned under the ladder. Negative results are allowed anywhere.
    */
   numberLine?: ExprNumberLine;
+  /**
+   * Gap scenes (integers): the distance between a point below 0 and a point above it, measured
+   * in two hops (from `low` up to 0, then from 0 up to `high`) and written "A + B" with
+   * A = −low and B = high. Checked by the higher end take away the lower: "high − (low)".
+   */
+  gap?: { low: string; high: string };
+  /**
+   * Compare scenes (integers): the numbers of a list, as the question gives them, each pinned at
+   * its place on the strip, then written in order along the line ("−12 < −9 < −6 < −4"). `ask`
+   * says what the keyed answer is: the greatest (furthest right) or the least (furthest left)
+   * number, or a statement ("−5 < −2") that the order line shows true.
+   * The start line is the list; the next line the order; then, for greatest or least, the
+   * answer on its own line. No hops, no marker, and no check lines (the order is the check).
+   */
+  compare?: { numbers: string[]; ask: 'greatest' | 'least' | 'statement'; word?: string; statement?: string };
   /** The values put in for the letters (the "x = 7" card). */
   given?: { letter: string; value: string }[];
   /**
    * undo: a number, checked by undoing the last step.
    * testNumber: like terms collected ("14x + 4"), checked by putting a test value in for
    * the letter in the start line and in the answer: both come to the same number.
+   * gap: a gap scene, checked by working out "high − (low)": it comes to the same number.
+   * order: a compare scene (no check lines).
    */
-  check: 'undo' | 'testNumber';
+  check: 'undo' | 'testNumber' | 'gap' | 'order';
   /** testNumber: the letter and the value tried. */
   test?: { letter: string; value: string };
   lines: ExprLine[];

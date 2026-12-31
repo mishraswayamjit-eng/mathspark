@@ -6,6 +6,7 @@ import { signShown } from '@/lib/living/equation';
 import { boardAt, earlierSource, splitSides, type BoardState, type Cursor, type FlowScene, type Ink, type Note } from '@/lib/living/flow';
 import type { Token } from '@/lib/living/types';
 import BalanceScale, { type ScaleMotion } from './BalanceScale';
+import { phoneCamera, type Band } from './phoneCamera';
 
 /**
  * The flow-down board (Living Maths, version 2).
@@ -46,7 +47,13 @@ const INK: Record<Ink, string> = {
 const TINT_LEFT = 'color-mix(in srgb, var(--color-action) 8%, var(--color-card))';
 const TINT_RIGHT = 'var(--color-strong-soft)';
 const BASE_PX = 40;
-const MIN_PX = 15;
+/** Numbers a child reads on a phone are 20 px or more. */
+const MIN_PX = 20;
+/**
+ * A line too long for a phone even at MIN_PX (with the side heads shortened) goes smaller,
+ * down to this, rather than run out of the window.
+ */
+const PHONE_FLOOR_PX = 15;
 
 // ── Stage size (shared with the expressions board, ./expr/ExprBoard.tsx) ──────────
 
@@ -56,7 +63,7 @@ export const STAGE_LG_PX = 60;
 /** A stage box at least this tall may use STAGE_LG_PX. */
 export const STAGE_LG_FROM_H = 420;
 /** Nothing a child reads on the stage is smaller than this. */
-export const STAGE_MIN_PX = 17;
+export const STAGE_MIN_PX = 20;
 /** Lines two or more back are drawn at this share of the line size (but never under STAGE_MIN_PX). */
 const EARLIER_SHARE = 0.74;
 
@@ -87,6 +94,9 @@ export const STAGE_CSS = `
   [data-stage="stage"] .lm-frame.lm-nopic .lm-pic{display:none}
 }
 .lm-measure,.lm-measure *{transition:none!important}
+.lm-head-short{display:none}
+.lm-short .lm-head-short{display:inline}
+.lm-short .lm-head-full{display:none}
 .lm-mint{position:relative;isolation:isolate}
 .lm-mint::before{content:"";position:absolute;z-index:-1;left:-0.12em;right:-0.12em;top:14%;bottom:4%;background:var(--color-hl-mint);border-radius:36% 64% 52% 48%/58% 44% 56% 42%;transform:rotate(-1.5deg)}
 @media (prefers-reduced-motion:no-preference){
@@ -298,8 +308,8 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       const top = on ? (stage.clientHeight >= STAGE_LG_FROM_H ? STAGE_LG_PX : STAGE_PX) : BASE_PX;
       const least = on ? STAGE_MIN_PX : MIN_PX;
       // Measure at once: with reduced motion the app gives every element a tiny transition,
-      // which would hand back the old size (stage only; the phone board is left as it was).
-      if (on) board.classList.add('lm-measure');
+      // which would hand back the old size.
+      board.classList.add('lm-measure');
       board.style.fontSize = top + 'px';
       const natural = board.scrollWidth;
       if (on) setPicture(pictureFor(frameRef.current, (natural * STAGE_PX) / top));
@@ -308,14 +318,17 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       // text-board-lg only when the whole solution fits at it; otherwise text-board at most.
       if (on && top === STAGE_LG_PX && px < STAGE_LG_PX) px = Math.min(px, STAGE_PX);
       board.style.fontSize = px + 'px';
-      if (on) {
-        // The side headers keep their size, so check the width and step down until it fits.
-        while (px > least && board.scrollWidth > avail + 1) {
-          px -= 1;
-          board.style.fontSize = px + 'px';
-        }
-        board.classList.remove('lm-measure');
+      // Too wide even so: the side heads say just "Left" and "Right".
+      board.classList.remove('lm-short');
+      if (board.scrollWidth > avail + 1) board.classList.add('lm-short');
+      // The side headers keep their size, so check the width and step down until it fits
+      // (on a phone, below MIN_PX only for a line that cannot fit otherwise).
+      const floor = on ? least : PHONE_FLOOR_PX;
+      while (px > floor && board.scrollWidth > avail + 1) {
+        px -= 1;
+        board.style.fontSize = px + 'px';
       }
+      board.classList.remove('lm-measure');
       setFontPx(px);
     };
     fit();
@@ -436,6 +449,8 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       });
     };
 
+    // Notes are 20 px or more, also once their line is drawn smaller on the stage.
+    const noteMin = onStage ? Math.ceil(MIN_PX / share) : MIN_PX;
     // A note as an element, placed on the board.
     const placeNote = (note: Note, line: number): HTMLElement | null => {
       const el = document.createElement('div');
@@ -449,7 +464,7 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       if (note.place === 'under') {
         const z = contentBox(line, note.at as 'left' | 'right');
         if (!z) return null;
-        Object.assign(el.style, { width: z.w + 'px', textAlign: 'center', fontSize: '0.72em' });
+        Object.assign(el.style, { width: z.w + 'px', textAlign: 'center', fontSize: `max(${noteMin}px, 0.72em)` });
         el.innerHTML = `<div style="height:0.1em;margin:0 0 0.08em;border-radius:9px;background:${ink}"></div>`;
         const t = document.createElement('div');
         t.textContent = note.text;
@@ -462,7 +477,7 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       }
       el.textContent = note.text;
       Object.assign(el.style, {
-        fontSize: note.place === 'slot' ? '0.74em' : '0.64em',
+        fontSize: `max(${noteMin}px, ${note.place === 'slot' ? '0.74em' : '0.64em'})`,
         padding: '0.05em 0.3em',
         borderRadius: '0.35em',
         background: note.kind === 'op' ? 'var(--color-hint)' : `color-mix(in srgb, ${ink} 10%, var(--color-card))`,
@@ -550,6 +565,11 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       } as CSSProperties);
       el.dataset.tick = String(line);
       overlay.appendChild(el);
+      // No room after the line inside the window (a long line on a phone): under its end instead.
+      const roomRight = stage.clientWidth - board.offsetLeft - 4;
+      if (b.x + b.w + fontPx * 0.35 + el.offsetWidth > roomRight) {
+        Object.assign(el.style, { left: Math.max(0, Math.min(b.x + b.w, roomRight) - el.offsetWidth) + 'px', top: b.y + b.h + 'px' });
+      }
       return el;
     };
 
@@ -577,6 +597,48 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       return e;
     };
 
+    // A line's band on the board: its cells, the chips written over it and the notes under it.
+    const lineBand = (l: number, core = false): Band | null => {
+      const els = [zoneEl(l, 'left'), board.querySelector<HTMLElement>(`[data-gate="${l}"]`), zoneEl(l, 'right')].filter((e): e is HTMLElement => !!e);
+      if (!els.length) return null;
+      const bs = els.map(boxOf);
+      const zTop = Math.min(...bs.map((b) => b.y));
+      const zBottom = Math.max(...bs.map((b) => b.y + b.h));
+      let top = zTop;
+      let bottom = zBottom;
+      if (core) return { top, bottom };
+      const notePx = Math.max(MIN_PX, fontPx * 0.74);
+      state.notes.forEach(({ line, note }) => {
+        if (line !== l) return;
+        if (note.place === 'under') bottom = Math.max(bottom, zBottom + Math.max(MIN_PX, fontPx * 0.72) * 1.3 + 4);
+        else top = Math.min(top, zTop - notePx * 1.25 - 3);
+      });
+      return { top, bottom };
+    };
+    // On a phone: the line being worked on (with its chips and notes) is always in view, the
+    // line it is made from too when there is room (always while nothing is written on the
+    // new line yet), and no line is cut in half at the top.
+    const phoneTarget = (viewH: number, want: number) => {
+      const cur = lineBand(state.current);
+      if (!cur) return want;
+      const written = !!(contentBox(state.current, 'left') || contentBox(state.current, 'right'));
+      const before = state.current > 0 ? lineBand(state.current - 1) : null;
+      const must = written || !before ? cur : before;
+      const wish = written ? (before ? [before] : []) : [cur];
+      const bands: Band[] = [];
+      const whole: Band[] = [];
+      for (let l = 0; l <= state.current; l++) {
+        // The lines themselves; their chips and notes too where there is a place for that.
+        const b = lineBand(l, true);
+        if (b) bands.push(b);
+        const w = lineBand(l);
+        if (w) whole.push(w);
+      }
+      const head = board.querySelector<HTMLElement>('[data-side-head]');
+      if (head) { const b = boxOf(head); bands.push({ top: b.y, bottom: b.y + b.h }); }
+      return phoneCamera({ want, viewH, must, wish, rows: bands, whole });
+    };
+
     // The camera: keep the line being worked on a little below the middle.
     const row = zoneEl(state.current, 'left');
     if (row) {
@@ -587,7 +649,7 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       // working never huddles at the top of a tall box.
       let target = onStage
         ? Math.min(stageH * 0.3, Math.max(stageH - boardH - 8, stageH * 0.5 - (rb.y + rb.h / 2)))
-        : Math.max(Math.min(0, stageH - boardH - 8), Math.min(0, stageH * 0.55 - (rb.y + rb.h / 2)));
+        : phoneTarget(stageH, Math.max(Math.min(0, stageH - boardH - 8), Math.min(0, stageH * 0.55 - (rb.y + rb.h / 2))));
       if (onStage) {
         // Everything shown so far, or else the line before, is kept whole under the top fade;
         // the line being worked on always is.
@@ -905,19 +967,27 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
       );
     });
 
-  const sideHead = (text: string, tone: string) =>
-    stageOn ? (
-      <div className={`text-center font-sans text-body font-bold ${tone}`}>{text}</div>
-    ) : (
-      <div className={`text-center text-[0.36em] font-sans font-bold uppercase tracking-wider ${tone}`}>{text}</div>
+  const sideHead = (text: string, short: string, tone: string) => {
+    const words = (
+      <>
+        <span className="lm-head-full">{text}</span>
+        <span className="lm-head-short">{short}</span>
+      </>
     );
+    return stageOn ? (
+      <div className={`whitespace-nowrap text-center font-sans text-heading font-bold ${tone}`}>{words}</div>
+    ) : (
+      <div data-side-head="" className={`whitespace-nowrap text-center font-sans font-bold ${tone}`} style={{ fontSize: `max(${MIN_PX}px, 0.4em)` }}>{words}</div>
+    );
+  };
 
   return (
     <div className="lm-board" data-board-fit="stage">
       <style>{STAGE_CSS}</style>
       <div
         ref={frameRef}
-        className={`lm-frame lm-has-pic ${picture === 'above' ? 'lm-stack' : picture === 'none' ? 'lm-nopic' : ''} relative ${size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]'} ${stageOn ? 'bg-paper' : ''}`}
+        className={`lm-frame lm-has-pic ${picture === 'above' ? 'lm-stack' : picture === 'none' ? 'lm-nopic' : ''} relative ${stageOn ? 'bg-paper' : ''}`}
+        style={{ height: `var(--board-h, ${size === 'compact' ? '14rem' : '20rem'})` }}
       >
         <div ref={picRef} className="lm-pic min-h-0 min-w-0 items-center justify-center overflow-hidden">
           {stageOn && picBox && picture !== 'none' && (
@@ -941,9 +1011,9 @@ export default function FlowBoard({ scene, cursor, cursorKey, animate, reducedMo
         >
           <div ref={boardRef} className={`relative mx-auto w-max pt-3 pb-[2.2em] font-display text-ink ${stageOn ? 'px-[1em]' : 'px-2'}`} style={{ fontSize: fontPx }}>
             <div className="grid items-center" style={{ gridTemplateColumns: 'max-content max-content max-content', columnGap: '0.25em', rowGap: '1.75em' }}>
-              {sideHead('Left side', 'text-action')}
+              {sideHead('Left side', 'Left', 'text-action')}
               <div />
-              {sideHead('Right side', 'text-strong')}
+              {sideHead('Right side', 'Right', 'text-strong')}
               {scene.lines.map((line, l) => {
                 const { left, eq, right } = splitSides(line.tokens);
                 const reached = l <= state.current;

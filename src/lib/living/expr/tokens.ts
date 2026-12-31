@@ -7,7 +7,8 @@
  *                   "of", missing signs, numbers written next to a bracket…)
  *   lineText        tokens → the line as written
  *   evaluate        the exact value of tokens by the usual order of operations
- *                   (a precedence parser, independent of the generator's ladder)
+ *                   (a precedence parser, independent of the generator's ladder):
+ *                   brackets, then squares ("5²"), then × and ÷, then + and −
  *
  * Client-safe: no server imports.
  */
@@ -32,7 +33,7 @@ const NUMBER = /^\d+(\.\d+)?/;
  * with a sign between every two parts.
  */
 export function readExpression(src: string, newId: () => string): ExprToken[] {
-  const s = src.replace(/-/g, '−').replace(/\*/g, '×').trim();
+  const s = src.replace(/-/g, '−').replace(/\*/g, '×').replace(/\^2(?!\d)/g, '²').trim();
   const out: ExprToken[] = [];
   let i = 0;
   const skip = () => { while (i < s.length && s.charAt(i) === ' ') i++; };
@@ -99,6 +100,14 @@ export function readExpression(src: string, newId: () => string): ExprToken[] {
       out.push({ kind: 'close', id: newId(), glyph: c });
       continue;
     }
+    if (c === '²') {
+      i++;
+      const prev = out[out.length - 1];
+      // "2x²" is 2 × x², not (2x)²: a squared letter with a number in front is not read.
+      if (prev && prev.kind === 'var' && prev.coef !== '') refuse('a squared letter with a number in front');
+      out.push({ kind: 'sq', id: newId() });
+      continue;
+    }
     refuse(`cannot read "${c}"`);
   }
   checkShape(out);
@@ -110,11 +119,16 @@ export function checkShape(tokens: ExprToken[]): void {
   if (tokens.length === 0) refuse('nothing written');
   const stack: OpenGlyph[] = [];
   let wantOperand = true;
+  let prev: ExprToken | null = null;
   for (const t of tokens) {
     if (wantOperand) {
       if (t.kind === 'num' || t.kind === 'var') wantOperand = false;
       else if (t.kind === 'open') stack.push(t.glyph);
       else refuse('a sign or bracket where a number should be');
+    } else if (t.kind === 'sq') {
+      if (prev?.kind === 'sq') refuse('squared twice');
+      // A negative number squared would need its own brackets: not read.
+      if (prev?.kind === 'num' && prev.text.includes('−')) refuse('a negative number squared');
     } else if (t.kind === 'op') {
       wantOperand = true;
     } else if (t.kind === 'close') {
@@ -122,6 +136,7 @@ export function checkShape(tokens: ExprToken[]): void {
     } else {
       refuse('two parts with no sign between them');
     }
+    prev = t;
   }
   if (wantOperand) refuse('ends with a sign');
   if (stack.length > 0) refuse('a bracket left open');
@@ -134,6 +149,9 @@ export function tokenText(t: ExprToken): string {
     case 'op': return t.op;
     case 'open':
     case 'close': return t.glyph;
+    case 'sq': return '²';
+    case 'rel': return t.rel;
+    case 'sep': return ',';
   }
 }
 
@@ -141,7 +159,7 @@ export function tokenText(t: ExprToken): string {
 export function lineText(tokens: ExprToken[]): string {
   let out = '';
   tokens.forEach((t, i) => {
-    if (i > 0 && tokens[i - 1].kind !== 'open' && t.kind !== 'close') out += ' ';
+    if (i > 0 && tokens[i - 1].kind !== 'open' && t.kind !== 'close' && t.kind !== 'sq' && t.kind !== 'sep') out += ' ';
     out += tokenText(t);
   });
   return out;
@@ -186,7 +204,16 @@ export const OP_WORD: Record<ExprOp, string> = { '+': 'plus', '−': 'minus', '�
 export function evaluate(tokens: ExprToken[], given?: ReadonlyMap<string, Q>): Q {
   let i = 0;
   const peek = () => tokens[i];
+  // A part, squared when "²" follows it (squares are done before × and ÷).
   const factor = (): Q => {
+    const v = part();
+    if (tokens[i]?.kind === 'sq') {
+      i++;
+      return R.mul(v, v);
+    }
+    return v;
+  };
+  const part = (): Q => {
     const t = tokens[i++];
     if (!t) refuse('ends too soon');
     if (t.kind === 'num') return numValue(t.text);

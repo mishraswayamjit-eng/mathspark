@@ -102,3 +102,87 @@ export function journeyStageLayout(picH: number, cards: string[], cardRows: numb
     height, ledgerType: b.f, cardType: b.cardType, cols: b.cols, spans: b.spans,
   };
 }
+
+/** The one-trip picture drawn at reading size (./bigLayout.ts): its height at a width and label size. */
+export type TripPicture = (w: number, px: number) => { height: number; ok: boolean };
+
+export interface TripStage extends Omit<JourneyStage, 'k'> {
+  /** The picture's width and its labels' size, px (drawn unscaled). */
+  picW: number;
+  px: number;
+}
+
+/** Label sizes to try for the picture on the stage, largest first. */
+const TRIP_PX = [30, 27, 24, 22, 21];
+/** The least working type on the one-trip stage, px. */
+const READ_MIN = 22;
+
+/**
+ * The one-trip board's stage layout: as journeyStageLayout, but the picture is laid out again at
+ * the size it is drawn (its labels 21 to 30px) instead of being enlarged from the phone board.
+ */
+export function tripStageLayout(pic: TripPicture, cards: string[], cardRows: number, ledger: string[], room: StageRoom): TripStage {
+  const innerW = room.w - 2 * PAD;
+  const innerH = room.h - 2 * PAD;
+  const longest = widest(ledger);
+  const card = widest(cards);
+  // Never smaller than text-heading (22px): a long card wraps instead.
+  const steps = WORK_TYPE.filter((t) => t.px <= 30 && t.px >= READ_MIN);
+  const readable = (t: WorkType): WorkType => (t.px >= READ_MIN ? t : steps[steps.length - 1]);
+
+  type Try = { px: number; picW: number; picH: number; f: WorkType; cols: number; spans: Set<number>; bandH: number; cardType: WorkType; score: number };
+  let band: Try | null = null;
+  for (const f of steps) {
+    const { cols, height: ledgerH, spans } = ledgerBlock(ledger, f.px, innerW);
+    const cardType = readable(fitType(card, innerW - 40, f.px));
+    const cardsH = cardRows > 0 ? cardRows * Math.round(cardType.px * 1.375) + 12 + Math.round(f.px * 0.5) : 0;
+    const bandH = Math.ceil(14 + cardsH + ledgerH);
+    for (const px of TRIP_PX) {
+      const p = pic(innerW, px);
+      const fits = !room.capped || p.height + GAP + bandH <= innerH;
+      // Nothing fits the cap: the shortest board (the stage then scrolls a little).
+      const score = fits && p.ok ? Math.min(px, f.px) + px / 1000 : -100 - (p.height + bandH) / 1000;
+      if (!band || score > band.score) band = { px, picW: innerW, picH: p.height, f, cols, spans, bandH, cardType, score };
+    }
+  }
+  const b = band as Try;
+
+  let side: (Try & { colW: number }) | null = null;
+  if (room.capped && room.w >= SIDE_FROM) {
+    const colW = Math.max(280, Math.min(420, Math.round(room.w * 0.36)));
+    const colIn = colW - 20;
+    const f = steps.find((t) => workWidth(longest, t.px) + t.px + 16 <= colIn) ?? steps[steps.length - 1];
+    const lineRows = ledger.reduce((n, l) => n + Math.max(1, Math.ceil((workWidth(l, f.px) + f.px + 16) / colIn)), 0);
+    const cardType = readable(fitType(card, colIn - 30, f.px));
+    const cardsH = cardRows > 0 ? cardRows * Math.round(cardType.px * 1.375) + 12 + Math.round(f.px * 0.5) : 0;
+    const colH = cardsH + lineRows * Math.round(f.px * 1.5);
+    const picW = room.w - colW - 3 * PAD;
+    if (colH <= innerH) {
+      for (const px of TRIP_PX) {
+        const p = pic(picW, px);
+        if (p.height > innerH || !p.ok) continue;
+        side = { px, picW, picH: p.height, f, cols: 1, spans: new Set<number>(), bandH: colH, cardType, score: Math.min(px, f.px), colW };
+        break;
+      }
+    }
+  }
+
+  if (side && side.score > b.score + 1) {
+    return {
+      mode: 'side', picW: side.picW, px: side.px, picH: side.picH,
+      pic: { x: PAD, y: PAD + Math.max(0, (innerH - side.picH) / 2) },
+      work: { x: room.w - PAD - side.colW, y: PAD, w: side.colW },
+      height: room.h, ledgerType: side.f, cardType: side.cardType, cols: 1, spans: new Set<number>(),
+    };
+  }
+  const total = b.picH + GAP + b.bandH;
+  // Taller than the cap only when even the smallest picture and type do not fit: the stage then scrolls.
+  const height = Math.max(room.h, Math.ceil(total + 2 * PAD));
+  const y0 = PAD + Math.max(0, (height - 2 * PAD - total) / 2);
+  return {
+    mode: 'band', picW: b.picW, px: b.px, picH: b.picH,
+    pic: { x: PAD, y: y0 },
+    work: { x: PAD, y: y0 + b.picH + GAP, w: innerW },
+    height, ledgerType: b.f, cardType: b.cardType, cols: b.cols, spans: b.spans,
+  };
+}

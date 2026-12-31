@@ -164,6 +164,12 @@ export interface JourneyScene extends SceneBase {
   convert?: { from: Q; unit: SpeedUnit; pure?: boolean };
   /** A train passing a pole or a man: the leg's distance is the train's own length. */
   train?: { length: Q; past: 'pole' | 'man' };
+  /**
+   * Another mover who covers the trip's whole distance in the same whole time at one steady
+   * speed (a bus beside a train, a friend who cycles there and back): its speed is the trip's
+   * average speed, which the scene rings.
+   */
+  twin?: { name: string; dist: Q };
   /** Numbers the lesson told the child before the scene: the only values a scene may write without working. */
   givens: number[];
   /** The ringed slot and its value. */

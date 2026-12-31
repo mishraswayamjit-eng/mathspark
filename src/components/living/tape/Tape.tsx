@@ -51,17 +51,27 @@ export interface TapeProps {
    * the lesson stage) passes a thinner one, so the outline stays a pen line when enlarged.
    */
   line?: number;
+  /**
+   * The part labels' size in px (default 13). The bar board's newer scenes write every number
+   * a child reads at least 20px on a phone.
+   */
+  labelPx?: number;
+  /**
+   * The name's size in px (default 14). A name too long for the column at 14px (the bar board's
+   * "Siddharth") is drawn smaller and uses the column's padding, never cut short.
+   */
+  namePx?: number;
   className?: string;
 }
 
-export default function Tape({ bar, pxPerUnit, nameWidth = 0, line, className }: TapeProps) {
+export default function Tape({ bar, pxPerUnit, nameWidth = 0, line, labelPx, namePx, className }: TapeProps) {
   const boxes = partBoxes(bar, pxPerUnit);
   const total = boxes.length > 0 ? boxes[boxes.length - 1].x + boxes[boxes.length - 1].w : 0;
   const edge = line ?? 2;
   return (
     <div className={`flex items-center ${className ?? ''}`} data-tape={bar.id}>
       {nameWidth > 0 && (
-        <div className="shrink-0 pr-2 text-right text-[14px] font-extrabold text-ink" style={{ width: nameWidth }}>
+        <div className="shrink-0 pr-2 text-right text-[14px] font-extrabold text-ink" style={{ width: nameWidth, ...(namePx !== undefined ? { fontSize: namePx, paddingRight: 4 } : {}) }}>
           {bar.name}
         </div>
       )}
@@ -92,7 +102,7 @@ export default function Tape({ bar, pxPerUnit, nameWidth = 0, line, className }:
                 </span>
               ) : (
                 p.label !== undefined && box.w >= 18 && (
-                  <span className="text-[13px] font-extrabold leading-none whitespace-nowrap">{p.label}</span>
+                  <span className="text-[13px] font-extrabold leading-none whitespace-nowrap" style={labelPx !== undefined ? { fontSize: labelPx } : undefined}>{p.label}</span>
                 )
               )}
             </div>

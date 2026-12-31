@@ -87,24 +87,46 @@ export function boxPath(r: Rect, fontPx: number): string {
   );
 }
 
+/** How far a ring stands off the text at its sides, as a share of the font size. */
+const RING_SIDE = 0.12;
+/** The ring's squareness: a superellipse of this power hugs a line of text closer than an ellipse. */
+const RING_POWER = 2.5;
+
 /**
  * A ring round a place, the way a hand draws one: it starts at the upper left,
  * goes once round and a little further, and drifts inwards so the end overlaps
  * the start without meeting it.
+ *
+ * The ring is a squarish oval (a superellipse) that stands only RING_SIDE of the font
+ * size off the text at its sides, so it rings the answer and not the "=" or the word
+ * before it (a space is about a quarter of the font size). It is made just tall enough
+ * for the text's corners to stay inside it, wherever the hand's drift takes it.
  */
 export function ringPath(r: Rect, fontPx: number): string {
   const cx = midX(r);
   const cy = (inkTop(r) + inkBase(r)) / 2;
-  const rx = r.w / 2 + fontPx * 0.5;
-  const ry = (inkBase(r) - inkTop(r)) / 2 + fontPx * 0.3;
+  const hw = r.w / 2;
+  const hh = (inkBase(r) - inkTop(r)) / 2;
   const steps = 64;
+  const ks: number[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    ks.push(1.012 - 0.03 * t + 0.008 * Math.sin(t * 9));
+  }
+  const kMin = Math.min(...ks);
+  // At its narrowest the ring still clears the text's sides...
+  const rx = hw / kMin + fontPx * RING_SIDE;
+  // ...and its corners (|x/a|^p + |y/b|^p <= 1 at the narrowest pass).
+  const side = Math.min(0.97, hw / (kMin * rx));
+  const ry = Math.max(hh + fontPx * 0.36, hh / (kMin * Math.pow(1 - Math.pow(side, RING_POWER), 1 / RING_POWER)));
+  const bend = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), 2 / RING_POWER);
   let d = '';
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
     const angle = ((-200 + 400 * t) * Math.PI) / 180;
-    const k = 1.05 - 0.09 * t + 0.02 * Math.sin(t * 9);
-    const x = cx + rx * k * Math.cos(angle);
-    const y = cy + ry * k * Math.sin(angle);
+    const k = ks[i];
+    const x = cx + rx * k * bend(Math.cos(angle));
+    const y = cy + ry * k * bend(Math.sin(angle));
     d += (i === 0 ? 'M' : ' L') + n(x) + ' ' + n(y);
   }
   return d;

@@ -6,7 +6,7 @@ import { buildStops, type TopicStop } from '@/lib/learn/stops';
 import TopicStandingCard from '@/components/topics/TopicStandingCard';
 import { StopRow, StopState, type TopicStopLink } from '@/components/topics/TopicStops';
 import ChapterPicker from '@/components/topics/ChapterPicker';
-import type { TopicRouteProps } from '@/components/topics/TopicRouteNotebook';
+import { LivingNote, type TopicRouteProps } from '@/components/topics/TopicRouteNotebook';
 import { standingFor } from '@/components/topics/topicStanding';
 import { topicFamily, topicFamilyClasses } from '@/data/topicColors';
 import PlaceScene from '@/components/places/PlaceScene';
@@ -29,6 +29,9 @@ import { HerePin } from '@/components/learn/worldArt';
 // "Pick a chapter" (Grade 5, exactly as Notebook: the same ChapterPicker, "All of
 // <topic>" first, chapters with counts, the same test ids) sits in the Practise it stop
 // after the Practise row, framed in a panel of the family's wash.
+//
+// Living Maths (Grade 5, exactly as Notebook): the same quiet line under the Watch and
+// learn stop's rows, and the same marker on each chapter row, from `living`.
 //
 // Nothing is locked and nothing new is rewarded: a stop is next, done or any time,
 // exactly as the Notebook page says.
@@ -100,6 +103,7 @@ function StopSection({
   testId,
   last,
   after,
+  foot,
 }: {
   stop: TopicStop<TopicStopLink>;
   topicId: string;
@@ -108,6 +112,8 @@ function StopSection({
   last: boolean;
   /** Drawn after the stop's first row, before the rest (the chapter list). */
   after?: ReactNode;
+  /** Drawn under all the stop's rows. */
+  foot?: ReactNode;
 }) {
   const headingId = `stop-${stop.id}`;
   const row = (link: TopicStopLink, i: number) => (
@@ -146,6 +152,7 @@ function StopSection({
       ) : (
         <ul className="space-y-3 mt-3 tab:pl-[60px]">{stop.links.map(row)}</ul>
       )}
+      {foot ? <div className="mt-3 tab:pl-[60px]">{foot}</div> : null}
     </section>
   );
 }
@@ -162,6 +169,7 @@ export default function TopicRouteWorld({
   settled,
   topicName,
   chapters,
+  living,
 }: TopicRouteProps) {
   const family = topicFamily(node.id);
   const standing = standingFor(node, progress);
@@ -178,7 +186,13 @@ export default function TopicRouteWorld({
   const rest = stops.filter((s) => s.id !== 'watch');
   const picker =
     chapters && chapters.length > 0 && topicName ? (
-      <ChapterPicker topicId={node.id} topicName={topicName} practiceHref={practiceHref} chapters={chapters} />
+      <ChapterPicker
+        topicId={node.id}
+        topicName={topicName}
+        practiceHref={practiceHref}
+        chapters={chapters}
+        animated={living ? living.chapters : null}
+      />
     ) : undefined;
 
   return (
@@ -188,7 +202,13 @@ export default function TopicRouteWorld({
           <Overview stops={stops} topicId={node.id} />
           <div className="space-y-8 tab:space-y-10">
             {watchStop ? (
-              <StopSection stop={watchStop} topicId={node.id} testId="topic-group-watch" last={rest.length === 0} />
+              <StopSection
+                stop={watchStop}
+                topicId={node.id}
+                testId="topic-group-watch"
+                last={rest.length === 0}
+                foot={living && living.served > 0 ? <LivingNote served={living.served} /> : undefined}
+              />
             ) : null}
             <div data-testid="topic-group-do" className="space-y-8 tab:space-y-10">
               {rest.map((stop, i) => (

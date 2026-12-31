@@ -29,7 +29,9 @@ export interface Frac {
 export type SymToken =
   | { kind: 'frac'; n: number; d: number }
   | { kind: 'num'; v: number }
-  | { kind: 'op'; op: '+' | '−' | '=' | '>' | '×' | '÷' | 'of' };
+  | { kind: 'op'; op: '+' | '−' | '=' | '>' | '<' | '×' | '÷' | 'of' }
+  /** The question's own unknown, written as it names it ("n", "C"): its value comes from the question. */
+  | { kind: 'name'; name: string };
 
 /** What a run of pieces stands for. Unshaded pieces have no run. */
 export type PieceInk =
@@ -68,9 +70,15 @@ export interface GroupPicture {
   brace?: string;
   /**
    * What the row's symbol counts: every counter ('all'), one group ('group'), the
-   * groups given away ('taken') or the shaded groups that are not given away ('shaded').
+   * groups given away ('taken') or the shaded groups that are not given away ('shaded');
+   * for a whole found from a part, the groups of one colour only ('a' or 'b').
    */
-  counts: 'all' | 'group' | 'taken' | 'shaded';
+  counts: 'all' | 'group' | 'taken' | 'shaded' | 'a' | 'b';
+  /**
+   * A whole not worked out yet (a whole found from a part): each group shows "?" until a
+   * `count` move shares the known amount out. Only with show 'numbers'.
+   */
+  hide?: true;
 }
 
 export type Picture = BarPicture | GroupPicture;
@@ -94,7 +102,12 @@ export type Move =
   /** An earlier row's long bar of counters slides into equal groups. */
   | { kind: 'group'; from: number; groups: number }
   /** Groups are coloured: on this row's picture, or a copy of an earlier row's (`from`). */
-  | { kind: 'pick'; from?: number };
+  | { kind: 'pick'; from?: number }
+  /**
+   * A copy of an earlier row's counters, the same groups and colours, counted another way
+   * (one group, one colour, all of them); hidden numbers may come out, never go back.
+   */
+  | { kind: 'count'; from: number };
 
 /**
  * A working note above a row's symbol: what it is worked out from. "2 + 6" over "10"
@@ -155,11 +168,32 @@ export interface FracLine {
   /** Picture row: the working note over the symbol. */
   note?: Note;
   /** Answer row: the token ringed, and whether only its top is ("5/7 = 25/35", key 25). */
-  ringAt?: { token: number; top?: boolean };
+  ringAt?: { token: number; top?: boolean; bottom?: boolean };
   frames: FracFrame[];
 }
 
-export type FracShape = 'add' | 'subtract' | 'compare' | 'equivalent' | 'ofAmount' | 'setLeft';
+export type FracShape =
+  | 'add' | 'subtract' | 'compare' | 'equivalent' | 'ofAmount' | 'setLeft'
+  | 'equalTo' | 'lowest' | 'whole' | 'missingBottom' | 'missingTop' | 'repeat' | 'between' | 'midpoint';
+
+/** A part of a whole the question names: "Library 3/7" is { label: 'Library', n: 3 } of 7. */
+export interface NamedPart {
+  label: string;
+  n: number;
+}
+
+/** What a whole-from-a-part question asks for, once one part is known. */
+export type WholeAsk =
+  /** The whole ("What is the total capacity?"). */
+  | { kind: 'whole' }
+  /** The whole shared by a number ("half of the same number"). */
+  | { kind: 'divide'; by: number }
+  /** A fraction of the whole ("2/3 full = ?"). */
+  | { kind: 'of'; f: Frac }
+  /** Some of the named parts together ("Sunflowers + marigolds"): their indexes in `shown`. */
+  | { kind: 'parts'; of: number[] }
+  /** A fraction of the named parts ("3/8 of the adults"). */
+  | { kind: 'ofParts'; of: number[]; f: Frac };
 
 /** The question as the scene states it, so the checks can work the answer out again. */
 export type FracQuestion =
@@ -167,7 +201,36 @@ export type FracQuestion =
   | { shape: 'compare'; x: Frac; y: Frac }
   | { shape: 'equivalent'; x: Frac; d: number }
   | { shape: 'ofAmount'; x: Frac; total: number }
-  | { shape: 'setLeft'; x: Frac; total: number; item: string; who: string };
+  | { shape: 'setLeft'; x: Frac; total: number; item: string; who: string }
+  /** "Which is equal to 36/54?": the one option worth the same. */
+  | { shape: 'equalTo'; x: Frac; options: Frac[] }
+  /** "Lowest form of 187/136 = ?". */
+  | { shape: 'lowest'; x: Frac }
+  /**
+   * A whole cut into `d` equal parts, some named (`shown`); `known` parts together are worth
+   * `value` (the rest when `rest`, else the named fraction itself). Then `ask`.
+   */
+  | { shape: 'whole'; d: number; shown: NamedPart[]; known: { n: number; value: number; rest: boolean }; ask: WholeAsk }
+  /** "7/n + 2/n = 1": tops over one unknown bottom `n`, adding up to `total` wholes. */
+  | { shape: 'missingBottom'; tops: number[]; total: number }
+  /** "6 + n/8 = 7 3/8": `whole` and n/`d` make the mixed number `to`. */
+  | { shape: 'missingTop'; whole: number; d: number; to: { whole: number; n: number } }
+  /** "1/11 + 1/11 + 1/11 = ?/33": `times` lots of x, as a top over `d`. */
+  | { shape: 'repeat'; x: Frac; times: number; d: number }
+  /** "Greater than 1/3 but less than 7/8?": the one option between. */
+  | { shape: 'between'; lo: Frac; hi: Frac; options: Frac[] }
+  /** "A = 1/5, B = 1/3, C is halfway. C = ?": the fraction halfway, called `name`. */
+  | { shape: 'midpoint'; a: Frac; b: Frac; name: string }
+  /** "Equivalent to 3/5. Top + bottom = 72": the equal fraction whose top and bottom make `total`; `ask` names the number wanted. */
+  | { shape: 'partsTotal'; x: Frac; total: number; ask: 'top' | 'bottom' }
+  /** "Greatest? 19/21, 11/15, 23/32, 9/8": the greatest or smallest of the choices. */
+  | { shape: 'extreme'; pick: 'greatest' | 'smallest'; options: Frac[] }
+  /** "3/4, 5/6, 4/5. Greatest − smallest = ?". */
+  | { shape: 'spread'; options: Frac[] }
+  /** "12/52 = y/13 = m/39", then "m − y": two unknown tops in a chain of equal fractions. */
+  | { shape: 'chainPair'; x: Frac; slots: Array<{ name: string; d: number }>; ask: { minus: [string, string] } }
+  /** "15 7/17 + 10 □/17 + 7 □/17 + □/17 = 34": one number `n` in every box (null tops). */
+  | { shape: 'boxes'; d: number; parts: Array<{ whole: number; n: number | null }>; total: number };
 
 export interface FractionsScene extends SceneBase {
   board: 'fractions';

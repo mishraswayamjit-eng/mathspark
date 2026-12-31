@@ -20,6 +20,15 @@
  *      numbers), but the line just before the answer is a column sum: that step is
  *      animated and the lesson's own ending finishes it.
  *
+ *   4. More shapes, tried only when the first three find nothing (so every lesson they
+ *      make stays exactly as it was): which option has a given digit sum (every option
+ *      in the chart, each one's digits added in a Sum column, the misses crossed out);
+ *      which option is the greatest or smallest (compared column by column); the
+ *      greatest or smallest odd or even number from given digits (a tray of digits); the
+ *      smallest or greatest number with so many digits; the chart again, stepping over lines that say what a column is worth ("1 lakh =
+ *      1,00,000"); the place value of a 0; and an answer line that is a short division
+ *      (÷ 2 to 12), one digit times one digit, or × 10,000.
+ *
  * Refused (null: the ordinary lesson plays): a key that is not one plain number
  * ("None of these", "ten lakh tens", "less by 9900"); a line with two or more
  * different operations (the expressions board takes those); a lesson that writes its
@@ -34,6 +43,8 @@ import type { TeachBeat } from '@/lib/teach/types';
 import { answeredAt, assembleLesson, keyedIs, writesOf, type LivingLesson, type Written } from '../lessonParts';
 import { buildChartScene, buildColumnScene, buildSlideScene, columnable, type ChartStep, type ColumnOp } from './build';
 import { placeProblems } from './checks';
+import { buildArrangeScene, buildExtremeScene, buildMostScene, buildPickScene, buildZeroScene } from './digits';
+import { buildShareScene, buildTableScene } from './divide';
 import { decStr, digitsOf, eq, fromInt, isWhole, parseDec, shift, sub, add, mul, type Dec } from './num';
 import type { PlaceScene } from './types';
 
@@ -129,6 +140,13 @@ export function placeFromLesson(
     chartLesson(questionId, beats, keyed, answered)
     ?? answerLineLesson(questionId, beats, keyed, answered)
     ?? handBackLesson(questionId, beats, keyed, answered)
+    ?? pickLesson(questionId, beats, keyed, answered)
+    ?? mostLesson(questionId, beats, keyed, answered)
+    ?? arrangeLesson(questionId, beats, keyed, answered)
+    ?? extremeLesson(questionId, beats, keyed, answered)
+    ?? chartLesson(questionId, beats, keyed, answered, { worthLabels: true })
+    ?? zeroLesson(questionId, beats, keyed, answered)
+    ?? moreAnswerLesson(questionId, beats, keyed, answered)
   );
 }
 
@@ -136,7 +154,12 @@ export function placeFromLesson(
 
 type Reading = { kind: 'skip' } | { kind: 'stop' } | { kind: 'step'; step: ChartStep; value: Dec };
 
-function chartLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+/** Options for reading the chart. `worthLabels`: step over true lines saying what a column is worth ("1 lakh = 1,00,000"). */
+interface ChartOpts {
+  worthLabels?: boolean;
+}
+
+function chartLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number, opts: ChartOpts = {}): LivingLesson<PlaceScene> | null {
   let chartBeat = -1;
   let chartOp = -1;
   let spec: { number: string; highlight?: string[] } | null = null;
@@ -178,6 +201,7 @@ function chartLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answere
 
   const read = (w: Written): Reading => {
     const text = w.text.trim();
+    if (w.label && opts.worthLabels && worthLabel(text)) return { kind: 'skip' };
     if (w.label) {
       const face = /^Face value of (\d) = (\d)$/i.exec(text);
       if (face && face[1] === face[2]) {
@@ -320,6 +344,226 @@ function handBackLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answ
     const scene = sceneFor(questionId, a, 'handback');
     if (!sound(scene)) return null;
     return assembleLesson(beats, scene, { beat: w.beat, op: w.op }, w.beat);
+  }
+  return null;
+}
+
+// ── 4. More shapes ───────────────────────────────────────────────────────────
+
+const COLUMN_WORTH: Record<string, number> = {
+  one: 0, ten: 1, hundred: 2, thousand: 3, 'ten thousand': 4, 'ten-thousand': 4,
+  lakh: 5, 'ten lakh': 6, 'ten-lakh': 6, crore: 7, 'ten crore': 8, 'ten-crore': 8,
+};
+
+/** "1 lakh = 1,00,000", "ten-thousand = 10,000": a true line saying what one in a column is worth. */
+export function worthLabel(text: string): boolean {
+  const m = /^(?:(?:1|one|a|an)\s+)?([a-z]+(?:[\s-][a-z]+)?)\s*=\s*(\d[\d,]*)$/i.exec(text.trim());
+  if (!m) return false;
+  const k = COLUMN_WORTH[m[1].toLowerCase().replace(/s$/, '')];
+  const v = parseDec(m[2]);
+  return k !== undefined && !!v && eq(v, shift(fromInt(1), k));
+}
+
+/** Plain whole numbers in a line of options: "6516   5052   8057   8296". Null when the line is anything else. */
+function optionsLine(text: string): string[] | null {
+  const t = text.trim();
+  if (!/^\d[\d,]*(?:\s{2,}\d[\d,]*)+$/.test(t)) return null;
+  return t.split(/\s{2,}/).map((x) => x.replace(/,/g, ''));
+}
+
+/** "8 + 0 + 5 + 7 = 20": the digits of one number added, and the line true. */
+export function digitSumLine(text: string): { number: string; total: number } | null {
+  const m = /^(\d(?: \+ \d)+) = (\d+)$/.exec(text.trim());
+  if (!m) return null;
+  const digits = m[1].split(' + ').map(Number);
+  const total = digits.reduce((s, d) => s + d, 0);
+  if (total !== Number(m[2]) || digits[0] === 0) return null;
+  return { number: digits.join(''), total };
+}
+
+/** Which option has a given digit sum: the lesson tries each option's digits in turn. */
+function pickLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  if (answered < 0) return null;
+  const writes = writesOf(beats).filter((w) => w.beat <= answered);
+  let target: number | null = null;
+  let options: string[] | null = null;
+  for (const w of writes) {
+    if (!w.label) continue;
+    const t = /\bdigit sum\s*=\s*(\d+)\b/i.exec(w.text);
+    if (t && target === null) target = Number(t[1]);
+    const o = optionsLine(w.text);
+    if (o && options === null) options = o;
+  }
+  if (target === null || !options) return null;
+  const opts = options;
+  const order: number[] = [];
+  let start: Written | null = null;
+  for (const w of writes) {
+    if (w.label) continue;
+    const line = digitSumLine(w.text);
+    if (!line) continue;
+    const i = opts.indexOf(line.number);
+    if (i < 0 || order.includes(i)) return null;
+    order.push(i);
+    if (!start) start = w;
+  }
+  if (!start || order.length !== opts.length) return null;
+  const nums = opts.map((o) => parseDec(o));
+  if (nums.some((n) => !n)) return null;
+  const scene = buildPickScene({ id: questionId, options: nums as Dec[], target, order });
+  if (!sound(scene) || !eq(parseDec(scene.answer.value) as Dec, keyed)) return null;
+  return assembleLesson(beats, scene, { beat: start.beat, op: start.op });
+}
+
+/** The place value of a 0 in the chart: "0 × 1000 = 0". */
+function zeroLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  if (!eq(keyed, fromInt(0))) return null;
+  let chart: { beat: number; op: number; number: string; highlight?: string[] } | null = null;
+  beats.forEach((b, beat) => (b.board ?? []).forEach((op, i) => {
+    if (!chart && (answered < 0 || beat <= answered) && op.op === 'figure' && op.spec.kind === 'placeChart') {
+      chart = { beat, op: i, number: op.spec.number, highlight: op.spec.highlight };
+    }
+  }));
+  if (!chart) return null;
+  const c = chart as { beat: number; op: number; number: string; highlight?: string[] };
+  const number = parseDec(c.number);
+  if (!number || !/^\d+$/.test(c.number)) return null;
+  const digits = digitsOf(number);
+  if (digits.length !== c.number.length) return null;
+  // The lesson's line names the column by its worth; the chart's highlight, when there is one, must agree.
+  const line = writesOf(beats).find((w) => !w.label && w.beat >= c.beat && (answered < 0 || w.beat <= answered) && /^0 × 10*\s*=\s*0$/.test(w.text.trim().replace(/,/g, '')));
+  if (!line) return null;
+  const worth = /^0 × (10*)/.exec(line.text.trim().replace(/,/g, '')) as RegExpExecArray;
+  const place = worth[1].length - 1;
+  const lit = (c.highlight ?? []).map((h) => /^d(\d+)$/.exec(h)).filter((x): x is RegExpExecArray => !!x).map((x) => digits[Number(x[1])]?.place);
+  if (lit.length > 0 && (lit.length !== 1 || lit[0] !== place)) return null;
+  const scene = buildZeroScene({ id: questionId, number, place });
+  if (!sound(scene) || !eq(parseDec(scene.answer.value) as Dec, keyed)) return null;
+  return assembleLesson(beats, scene, { beat: c.beat, op: c.op });
+}
+
+/** "96 ÷ 8 = 12", "40.5 ÷ 9 = 4.5": one number shared by a whole number, true and exact. */
+export function parseShare(text: string): { number: Dec; by: Dec; result: Dec } | null {
+  const m = /^(\d[\d,]*(?:\.\d+)?) ÷ (\d+) = (\d[\d,]*(?:\.\d+)?)$/.exec(text.replace(/₹\s*/g, '').replace(/\s+/g, ' ').trim());
+  if (!m) return null;
+  const number = parseDec(m[1]);
+  const by = parseDec(m[2]);
+  const result = parseDec(m[3]);
+  if (!number || !by || !result) return null;
+  return eq(mul(by, result), number) ? { number, by, result } : null;
+}
+
+/**
+ * An answer line the first three ways refuse: a short division, a times-table fact, or
+ * × 10,000. Only the lesson's answer line, so the scene is the step that answers the
+ * question; or, for a short division, a division just before an answer line that is
+ * itself a division of the same result (the lesson split 600 ÷ 24 into ÷ 4, then ÷ 6).
+ */
+function moreAnswerLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  const isAnswer = (w: Written) => {
+    const op = beats[w.beat].board?.[w.op];
+    return !!op && op.op === 'write' && op.tone === 'answer';
+  };
+  const all = writesOf(beats).filter((w) => !w.label && (answered < 0 || w.beat <= answered));
+  const answerIsShare = all.some((w) => isAnswer(w) && /^\S+ ÷ \S+ = \S+$/.test(w.text.replace(/₹\s*/g, '').replace(/\s+/g, ' ').trim()));
+  const lines = all
+    .filter((w) => isAnswer(w) || (answerIsShare && !!parseShare(w.text)))
+    .map((w) => ({ w, scene: moreScene(questionId, w.text, keyed) }))
+    .filter((x): x is { w: Written; scene: PlaceScene } => !!x.scene);
+  lines.sort((p, q) => Number(isAnswer(q.w)) - Number(isAnswer(p.w)) || q.w.beat - p.w.beat || q.w.op - p.w.op);
+  for (const { w, scene } of lines) {
+    if (!sound(scene) || !eq(parseDec(scene.answer.value) as Dec, keyed)) continue;
+    return assembleLesson(beats, scene, { beat: w.beat, op: w.op });
+  }
+  return null;
+}
+
+function moreScene(questionId: string, text: string, keyed: Dec): PlaceScene | null {
+  const share = parseShare(text);
+  if (share) return eq(share.result, keyed) ? buildShareScene({ id: questionId, number: share.number, by: share.by }) : null;
+  const a = parseArith(text);
+  if (!a || a.op !== '×' || a.terms.length !== 2 || !eq(a.result, keyed)) return null;
+  const [x, y] = a.terms;
+  const one = (d: Dec) => isWhole(d) && d.n >= BigInt(2) && d.n <= BigInt(9);
+  if (one(x) && one(y)) return buildTableScene({ id: questionId, a: Number(x.n), b: Number(y.n) });
+  const ky = powerOfTen(y);
+  const kx = powerOfTen(x);
+  if (ky === 4) return buildSlideScene({ id: questionId, number: x, by: 4, maxBy: 4 });
+  if (kx === 4) return buildSlideScene({ id: questionId, number: y, by: 4, maxBy: 4 });
+  return null;
+}
+
+/** "Greatest?   3.4,   3.9,   3.1,   3.7": compare the options column by column. */
+function mostLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  if (answered < 0) return null;
+  for (const w of writesOf(beats)) {
+    if (!w.label || w.beat >= answered) continue;
+    const m = /^(Greatest|Smallest)\?\s+(\d+(?:\.\d+)?(?:,\s+\d+(?:\.\d+)?)+)$/.exec(w.text.trim());
+    if (!m) continue;
+    const options = m[2].split(/,\s+/).map((x) => parseDec(x));
+    if (options.some((o) => !o)) return null;
+    const scene = buildMostScene({ id: questionId, options: options as Dec[], goal: m[1].toLowerCase() as 'greatest' | 'smallest' });
+    if (!sound(scene) || !eq(parseDec(scene.answer.value) as Dec, keyed)) return null;
+    return assembleLesson(beats, scene, { beat: w.beat + 1, op: 0 });
+  }
+  return null;
+}
+
+/**
+ * "Digits: 3, 0, 4, 8, 7    smallest odd number": arrange the given digits. Ends on the
+ * key when the number is the answer; or, when the lesson goes on to read something off
+ * the number it writes (its hundreds digit), hands back there.
+ */
+function arrangeLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  if (answered < 0) return null;
+  const writes = writesOf(beats).filter((w) => w.beat <= answered);
+  let digits: number[] | null = null;
+  let digitsBeat = -1;
+  let goal: 'greatest' | 'smallest' | null = null;
+  let parity: 'odd' | 'even' | null = null;
+  let goalBeat = -1;
+  for (const w of writes) {
+    if (!w.label) continue;
+    const d = /\bdigits:?\s+(\d(?:,\s*\d)+)\b/i.exec(w.text);
+    if (d && !digits) {
+      digits = d[1].split(/,\s*/).map(Number);
+      digitsBeat = w.beat;
+    }
+    const g = /\b(greatest|smallest)\s+(?:\d-digit\s+)?(odd|even)\s+number\b/i.exec(w.text);
+    if (g && !goal) {
+      goal = g[1].toLowerCase() as 'greatest' | 'smallest';
+      parity = g[2].toLowerCase() as 'odd' | 'even';
+      goalBeat = w.beat;
+    }
+  }
+  if (!digits || !goal || !parity) return null;
+  const startBeat = Math.max(digitsBeat, goalBeat) + 1;
+  if (startBeat > answered) return null;
+  const made = buildArrangeScene({ id: questionId, digits, goal, parity, ends: 'answer' });
+  if (!made) return null;
+  if (eq(parseDec(made.answer.value) as Dec, keyed)) {
+    return sound(made) ? assembleLesson(beats, made, { beat: startBeat, op: 0 }) : null;
+  }
+  // The lesson writes the number, then reads something else off it.
+  const line = writes.find((w) => !w.label && w.beat >= startBeat && w.beat < answered && parseDec(w.text.trim())?.n !== undefined && decStr(parseDec(w.text.trim()) as Dec) === made.answer.value);
+  if (!line) return null;
+  const back = buildArrangeScene({ id: questionId, digits, goal, parity, ends: 'handback' });
+  if (!sound(back)) return null;
+  return assembleLesson(beats, back, { beat: startBeat, op: 0 }, line.beat);
+}
+
+const COUNT_WORDS: Record<string, number> = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7 };
+
+/** "Smallest three-digit number = ?": a 1 and then 0s (or all 9s). */
+function extremeLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  if (answered < 0) return null;
+  for (const w of writesOf(beats)) {
+    if (!w.label || w.beat >= answered) continue;
+    const m = /^(smallest|greatest)\s+(two|three|four|five|six|seven)-digit number\s*=\s*\?$/i.exec(w.text.trim());
+    if (!m) continue;
+    const scene = buildExtremeScene({ id: questionId, goal: m[1].toLowerCase() as 'greatest' | 'smallest', digits: COUNT_WORDS[m[2].toLowerCase()] });
+    if (!sound(scene) || !eq(parseDec(scene.answer.value) as Dec, keyed)) return null;
+    return assembleLesson(beats, scene, { beat: w.beat + 1, op: 0 });
   }
   return null;
 }

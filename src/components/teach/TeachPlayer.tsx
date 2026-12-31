@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Sparky from '@/components/Sparky';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
@@ -70,6 +70,13 @@ export interface TeachPlayerProps {
   lead?: ReactNode;
   /** Stage only: shown in the side pane under the narration (what to do next). */
   aside?: ReactNode;
+  /**
+   * Column only: the player is the whole of a sheet with a fixed height (the phone
+   * lesson sheet, src/components/teach/LessonSheet.tsx), and the board takes all the
+   * height the rest leaves, so the controls and the end buttons stay on screen. The
+   * player's parent must be the sheet's scrolling box.
+   */
+  fill?: boolean;
 }
 
 type Load =
@@ -80,6 +87,9 @@ type Load =
   | { status: 'trouble' };
 
 const NO_BEATS: TeachBeat[] = [];
+
+// The server has no layout to measure, and React warns about useLayoutEffect there.
+const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 export default function TeachPlayer({
   questionId,
@@ -92,6 +102,7 @@ export default function TeachPlayer({
   layout = 'column',
   lead,
   aside,
+  fill = false,
 }: TeachPlayerProps) {
   const [load, setLoad] = useState<Load>(initial ? { status: 'ready', beats: initial.beats, living: initial.living } : { status: 'loading' });
   const [attempt, setAttempt] = useState(0);
@@ -122,6 +133,7 @@ export default function TeachPlayer({
         registerVoiceSignatures(data.voiceSigs);
         const beats = Array.isArray(data.beats) ? data.beats : [];
         const living = data.living && data.living.scene && Array.isArray(data.living.scene.lines) ? data.living : undefined;
+        rememberTeachAvailability(questionId, beats.length > 0);
         setLoad(beats.length > 0 ? { status: 'ready', beats, living } : { status: 'none' });
       } catch {
         if (live) setLoad({ status: 'trouble' });
@@ -208,6 +220,61 @@ export default function TeachPlayer({
   }, [view.index, view.stage]);
 
   const stage = layout === 'stage';
+
+  // ── Fill (the phone lesson sheet) ─────────────────────────────────────────────
+  // The board's area gets what is left of the sheet once the header, the story, the
+  // caption, the child's turn, the end buttons and the controls are in. Worked out
+  // from the sheet and the other parts only, never from the board, so a board that
+  // grows to fill it cannot feed back into it.
+  const fills = fill && !stage;
+  const sectionRef = useRef<HTMLElement>(null);
+  const areaRef = useRef<HTMLDivElement>(null);
+  const storyRef = useRef<HTMLElement | null>(null);
+  const setStoryEl = (el: HTMLElement | null) => { storyRef.current = el; };
+  const storyFullRef = useRef(0);
+  const [areaH, setAreaH] = useState(0);
+  /**
+   * The area's own border, top and bottom, in px: read from the page, as the outline's
+   * width comes from the look's tokens (--outline-width), so the board inside is given
+   * exactly the area's inner height in every look.
+   */
+  const [areaEdge, setAreaEdge] = useState(0);
+  /** The story card takes one line once the scene is moving, when the board would be short of room. */
+  const [tight, setTight] = useState(false);
+  /** The child opened the folded story again: it stays open for this lesson. */
+  const [storyOpen, setStoryOpen] = useState(false);
+  const firstSceneBeat = plan ? plan.parts.indexOf('scene') : -1;
+  const storyFolds = fills && tight && !storyOpen && firstSceneBeat >= 0 && view.index > firstSceneBeat;
+  useIsoLayoutEffect(() => {
+    if (!fills) return undefined;
+    const section = sectionRef.current;
+    const host = section ? section.parentElement : null;
+    if (!section || !host) return undefined;
+    const measure = () => {
+      const area = areaRef.current;
+      if (!area) return;
+      const cs = window.getComputedStyle(host);
+      const room = host.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+      const rest = section.offsetHeight - area.offsetHeight;
+      const next = Math.max(FILL_MIN_H, Math.floor(room - rest));
+      setAreaH((h) => (h === next ? h : next));
+      const acs = window.getComputedStyle(area);
+      const edge = (parseFloat(acs.borderTopWidth) || 0) + (parseFloat(acs.borderBottomWidth) || 0);
+      setAreaEdge((e) => (e === edge ? e : edge));
+      // Would the board be short of room with the story open? Judged with the story
+      // at its full height whether or not it is folded now, so it never flips back and forth.
+      const story = storyRef.current;
+      if (story && !storyFolds) storyFullRef.current = story.offsetHeight;
+      const unfolded = next - (story && storyFolds ? Math.max(0, storyFullRef.current - story.offsetHeight) : 0);
+      setTight(unfolded < FILL_ROOM_WANTED);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(host);
+    ro.observe(section);
+    return () => ro.disconnect();
+  });
+
   const sparkyMood = view.stage === 'done' ? 'celebrating' : view.stage === 'asking' ? 'thinking' : 'happy';
 
   const closeButton = onClose ? <IconButton label="Close the lesson" icon="close" onClick={onClose} /> : null;
@@ -231,7 +298,7 @@ export default function TeachPlayer({
     </div>
   );
 
-  const outer = `space-y-3 ${className ?? ''}`;
+  const outer = `${fills ? 'flex flex-col gap-3' : 'space-y-3'} ${className ?? ''}`;
 
   /** The stage's board card: the question, then whatever is in the board's place. */
   const stageCard = (body: ReactNode, dots?: ReactNode) => (
@@ -251,7 +318,7 @@ export default function TeachPlayer({
   const message = (body: ReactNode) => {
     if (!stage) {
       return (
-        <section className={outer} aria-label="Explain it to me">
+        <section ref={sectionRef} className={outer} aria-label="Explain it to me">
           {header}
           {body}
         </section>
@@ -330,17 +397,38 @@ export default function TeachPlayer({
   const board =
     onScene && plan && living && LivingView ? (
       <div className="flex-1 flex flex-col gap-2">
-        {living.story.length > 0 && (
-          <div className="rounded-control border-2 border-line bg-card px-4 py-2">
+        {living.story.length > 0 && (storyFolds ? (
+          // Folded to one line to give the board the room; a tap opens it again.
+          <button
+            ref={setStoryEl}
+            type="button"
+            onClick={() => setStoryOpen(true)}
+            aria-expanded={false}
+            aria-label={`The story: ${living.story.join(' ')}. Show all of it`}
+            className="w-full min-h-[48px] rounded-control border-2 border-line bg-card px-4 py-1 flex items-center gap-2 text-left hover:border-line-strong"
+          >
+            <span className="flex-1 min-w-0 flex items-baseline gap-2" aria-hidden="true">
+              <span className="shrink-0 text-caption font-extrabold text-ink-muted">The story</span>
+              <span className="min-w-0 truncate text-label font-bold text-ink">{living.story.join('  ·  ')}</span>
+            </span>
+            <Icon name="chevron-down" size={22} className="shrink-0 [--icon-fill:transparent]" />
+          </button>
+        ) : (
+          <div ref={setStoryEl} className="rounded-control border-2 border-line bg-card px-4 py-2">
             <p className="text-caption font-extrabold text-ink-muted">The story</p>
             {living.story.map((line, i) => (
               <p key={i} className="text-label font-bold text-ink leading-snug [overflow-wrap:anywhere]">{line}</p>
             ))}
           </div>
-        )}
+        ))}
         <div className={`${BOARD_FRAME} flex-1 min-h-0 flex-col`}>
-          <div className="flex-1 flex flex-col justify-center rounded-card border-outline border-line bg-canvas overflow-hidden">
-            <BoardBox board={living.scene.board ?? 'flow'} layout={stage ? 'stage' : 'column'} reserveBelow={STAGE_RESERVE_BELOW}>
+          <div ref={fills ? areaRef : undefined} className="flex-1 flex flex-col justify-center rounded-card border-outline border-line bg-canvas overflow-hidden">
+            <BoardBox
+              board={living.scene.board ?? 'flow'}
+              layout={stage ? 'stage' : 'column'}
+              reserveBelow={STAGE_RESERVE_BELOW}
+              fillHeight={fills && areaH > 0 ? areaH - areaEdge : 0}
+            >
               {(size) => (
                 <LivingView
                   key={view.boardRun}
@@ -355,6 +443,23 @@ export default function TeachPlayer({
               )}
             </BoardBox>
           </div>
+        </div>
+      </div>
+    ) : fills ? (
+      // In the sheet the ordinary board fills the same area, so nothing jumps when the scene starts.
+      <div className={`${BOARD_FRAME} flex-col`}>
+        <div ref={areaRef}>
+          <BoardBox board={null} layout="column" fillHeight={areaH}>
+            {() => (
+              <WorkingBoard
+                key={view.boardRun}
+                ops={player.ops}
+                animateFrom={player.animateFrom}
+                beatMs={view.beatMs}
+                className={areaH > 0 ? 'h-[var(--board-h)]' : undefined}
+              />
+            )}
+          </BoardBox>
         </div>
       </div>
     ) : (
@@ -424,12 +529,12 @@ export default function TeachPlayer({
 
   // The end: the last beat stays up
   const ending = done ? (
-    <div className={`flex flex-col gap-2 ${stage ? 'tab:flex-row min-[1180px]:flex-col' : 'sm:flex-row'}`}>
-      <Button variant="secondary" className="flex-1" icon="replay" onClick={player.restart}>
+    <div className={`flex gap-2 ${stage ? 'flex-col tab:flex-row min-[1180px]:flex-col' : fills ? 'flex-row' : 'flex-col sm:flex-row'}`}>
+      <Button variant="secondary" className="flex-1" icon="replay" hideIconUnder={fills ? 440 : undefined} onClick={player.restart}>
         Watch again
       </Button>
       {onClose && (
-        <Button className="flex-1" iconEnd="arrow-right" onClick={onClose}>
+        <Button className="flex-1" iconEnd="arrow-right" hideIconUnder={fills ? 440 : undefined} onClick={onClose}>
           {closeLabel || 'Back to the question'}
         </Button>
       )}
@@ -456,7 +561,7 @@ export default function TeachPlayer({
 
   if (!stage) {
     return (
-      <section className={outer} aria-label="Explain it to me">
+      <section ref={sectionRef} className={outer} aria-label="Explain it to me">
         {header}
         {dots}
         {board}
@@ -593,6 +698,15 @@ const BOARD_FRAME =
 /** The steps list's round numbers: a step done, a step still to come (lesson tokens). */
 const STEP_DONE = 'bg-[color:var(--lesson-step-done-bg)] border-[color:var(--lesson-step-done-ring)] text-[color:var(--lesson-step-done-ink)]';
 const STEP_TODO = 'bg-card [border-style:var(--lesson-step-todo-style)] border-[color:var(--lesson-step-todo-ring)] text-ink-muted';
+
+/**
+ * In the sheet: the least height the board's area is given, so a board is never given
+ * less than the 288px it had before (288 + the area's border). A short screen scrolls
+ * the sheet instead.
+ */
+const FILL_MIN_H = 292;
+/** In the sheet: below this much room for the board, the story folds to one line once the scene is moving. */
+const FILL_ROOM_WANTED = 380;
 
 /** On the stage from 1180px: what stays visible under the board (dots, the card's padding, the controls). */
 const STAGE_RESERVE_BELOW = 176;

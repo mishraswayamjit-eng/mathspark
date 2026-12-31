@@ -73,6 +73,15 @@ export function journeyProblems(scene: JourneyScene): string[] {
     }
   });
   if (legs.some((l) => l.excluded) && scene.answer.at !== 'avg') out.push('a stop is left out of the time only in an average');
+  // Another mover at one steady speed: the same whole distance in the same whole time, so its speed is the average.
+  const tw = scene.twin;
+  if (tw) {
+    const D = legs.reduce((s, l) => R.add(s, l.dist), R.ZERO);
+    if (!R.eq(tw.dist, D)) out.push(`${tw.name} does not cover the trip's whole distance`);
+    if (scene.answer.at !== 'avg') out.push(`${tw.name}'s steady speed is the trip's average speed: the ring must be on it`);
+    if (legs.filter((l) => l.kind === 'move').length < 2) out.push(`${tw.name} keeps pace with a trip of two parts or more`);
+    if (legs.some((l) => l.excluded)) out.push(`${tw.name} takes the same whole time: no stop is left out`);
+  }
   // A speed changed from another unit: one leg, and its speed is exactly the given one times the units' factor.
   const cv = scene.convert;
   if (cv) {

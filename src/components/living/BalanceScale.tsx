@@ -49,7 +49,7 @@ function labelSize(text: string): number {
 }
 
 /** The smallest a stage label may be, in px. */
-const STAGE_MIN_PX = 17;
+const STAGE_MIN_PX = 20;
 const STAGE_MAX_PX = 30;
 /** A rough width of one character of the display face, in em. */
 const CH_EM = 0.56;
@@ -101,7 +101,7 @@ function stageLabel(text: string, room: number, most: number, cap = STAGE_MAX_PX
     const longest = Math.max(1, ...lines.map((l) => l.length));
     const px = Math.min(cap, room / (longest * CH_EM + 0.9));
     if (px >= STAGE_MIN_PX && (!pick || px > pick.px + 2)) pick = { lines, px: Math.floor(px) };
-    if (pick && pick.px >= 19) break;
+    if (pick && pick.px >= 22) break;
     if (lines.length < n) break;
   }
   if (!pick) return null;
@@ -280,8 +280,8 @@ function stageGeometry(box: { w: number; h: number }, left: string, right: strin
     return { w, h: base + 8, pivot: { x: w / 2, y: pivotY }, arm, hang, panW, base, foot: Math.min(w * 0.22, 90), left: L, right: R };
   };
   // The biggest labels the height allows, in as many lines as needed; with no room for a
-  // label at 17px, blank weights.
-  for (const cap of [STAGE_MAX_PX, 26, 22, 19, STAGE_MIN_PX]) {
+  // label at 20px, blank weights.
+  for (const cap of [STAGE_MAX_PX, 26, 22, STAGE_MIN_PX]) {
     for (const most of [3, 2, 1]) {
       const g = lay(most, cap);
       if (g.h <= box.h) return g;

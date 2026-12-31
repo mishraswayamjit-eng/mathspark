@@ -68,6 +68,11 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
   const boxWRef = useRef(0);
 
   const lay = useMemo(() => digitLayout(scene), [scene]);
+  /**
+   * Factor pairs are short rows, so they are written large: on a 340px phone (board scale about
+   * 0.92) every number stays at 20px or more (mixed-round3.md). Other modes keep their type.
+   */
+  const bigType = scene.mode === 'pairs';
   /** Is this character a hidden digit (a star, or a solve scene's letter)? */
   const isHole = (c: string) => c === STAR || (scene.mode === 'solve' && (scene.holes ?? []).some((h) => h.name === c));
   const state = useMemo(() => digitBoardAt(scene, cursor), [scene, cursor]);
@@ -303,7 +308,8 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
   /** A digit tried that did not work fades once the next try begins. */
   const spent = (r: DigitRow) =>
     (r.kind === 'try' || r.kind === 'fact') && r.digit !== undefined && missedDigits.has(r.digit) && state.current > (rowLine.get(r.id) ?? Infinity);
-  const heightClass = size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]';
+  // At phone size the board takes the box's height (--board-h), so a taller box shows more.
+  const phoneH = `var(--board-h, ${size === 'compact' ? '14rem' : '20rem'})`;
   const pinId = pinned(scene);
   const pinNum = pinId ? scene.numbers.find((n) => n.id === pinId) : undefined;
   const label = scene.mode === 'which'
@@ -323,8 +329,8 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
   return (
     <div
       ref={stageRef}
-      className={stage ? `relative overflow-hidden bg-paper ${COMPARING.scope}` : `relative overflow-hidden ${heightClass}`}
-      style={stage ? { width: '100%', height: 'var(--board-h)' } : undefined}
+      className={stage ? `relative overflow-hidden bg-paper ${COMPARING.scope}` : 'relative overflow-hidden'}
+      style={stage ? { width: '100%', height: 'var(--board-h)' } : { height: phoneH }}
       data-board-fit={stage ? 'stage' : undefined}
       data-layout={stage ? 'stage' : undefined}
       role="img"
@@ -369,7 +375,7 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
                       data-k={`d:${n.id}:${j}`}
                       className="absolute flex items-center justify-center rounded-lg font-extrabold tabular-nums"
                       style={{
-                        left: p.x - size / 2, top: p.y - size / 2, width: size, height: size, fontSize: size > 32 ? 21 : 18,
+                        left: p.x - size / 2, top: p.y - size / 2, width: size, height: size, fontSize: size > 32 ? (bigType ? 22 : 21) : 18,
                         color: ink, background: bg, border, visibility: shown ? 'visible' : 'hidden',
                         scale: on ? '1.1' : undefined, transition: 'background-color 300ms, color 300ms, border-color 300ms, scale 300ms',
                       }}
@@ -407,7 +413,7 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
                   opacity: faded(r.of) ? 0.4 : spent(r) ? 0.5 : 1, transition: 'opacity 600ms',
                 }}
               >
-                <div className={`relative flex items-center gap-[0.28em] whitespace-nowrap text-[18px] font-bold tabular-nums ${stage ? 'isolate' : ''}`}>
+                <div className={`relative flex items-center gap-[0.28em] whitespace-nowrap text-[18px] font-bold tabular-nums ${stage ? 'isolate' : ''}`} style={bigType ? { fontSize: 22 } : undefined}>
                   {stage && (
                     <span
                       aria-hidden="true"
@@ -423,6 +429,7 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
                         data-k={`r:${r.id}:${t.id}`}
                         className={`inline-block ${t.role === 'label' ? 'text-[16px] font-extrabold' : ''}`}
                         style={{
+                          fontSize: bigType && t.role === 'label' ? 19 : undefined,
                           visibility: shown ? 'visible' : 'hidden', color: struck ? 'var(--color-ink-muted)' : tokenInk(r, t.id, t.text),
                           textDecoration: struck ? 'line-through' : undefined, textDecorationThickness: struck ? '2px' : undefined, opacity: struck ? 0.6 : 1,
                           scale: lit(`r:${r.id}:${t.id}`) ? '1.15' : undefined, transition: 'scale 300ms, opacity 400ms',
