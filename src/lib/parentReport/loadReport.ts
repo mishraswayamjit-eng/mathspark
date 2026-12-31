@@ -1,0 +1,106 @@
+// SERVER ONLY: talks to the database. Never import this from a client component.
+//
+// Reads the rows the parent's report is built from (read only: nothing is
+// written, nothing is recomputed) and hands them to buildParentReport().
+
+import { prisma } from '@/lib/db';
+import { getTopicsCached } from '@/lib/topicCache';
+import { TOPIC_ORDER, buildLookupMap, getDisplayName } from '@/lib/sharedUtils';
+import { weeklyWindowStart } from '@/lib/studentDashboard';
+import { loadStreakAttempts } from '@/lib/student/streakData';
+import { buildParentReport, RECENT_TESTS, type ParentReportData } from './buildReport';
+
+/** Upper bounds on rows read (each is a few small columns). */
+const MAX_WEEK_ANSWERS = 6000;
+const MAX_CONTENT_ROWS = 5000;
+const MAX_LESSON_ROWS = 2000;
+const MAX_FLASHCARD_ROWS = 3000;
+
+/**
+ * The report for one child, or null when the child does not exist. The caller
+ * must already have checked that the signed-in parent owns this child.
+ */
+export async function loadParentReport(studentId: string, now: Date = new Date()): Promise<ParentReportData | null> {
+  const weekStart = weeklyWindowStart(now);
+  const finishedTest = { studentId, status: 'completed', score: { not: null } };
+
+  const [
+    student, progress, allTopics, analytics, practiceMoments, totalSolved,
+    tests, testsFinished, contentViews, lessonLevels, flashcardSessions, weekAnswers,
+  ] = await Promise.all([
+    prisma.student.findUnique({
+      where: { id: studentId },
+      select: { name: true, displayName: true, grade: true },
+    }),
+    prisma.progress.findMany({
+      where: { studentId },
+      select: { topicId: true, attempted: true, correct: true },
+    }),
+    getTopicsCached(),
+    // Per-topic numbers the Brain Engine already worked out (read only).
+    prisma.studentAnalytics.findUnique({
+      where: { studentId },
+      select: { topicMastery: true },
+    }),
+    // The same moments the child's streak and week chart are counted from.
+    loadStreakAttempts(studentId, now),
+    prisma.attempt.count({ where: { studentId, isCorrect: true } }),
+    // The latest finished tests; a few more than are listed, to cover this week.
+    prisma.mockTest.findMany({
+      where: finishedTest,
+      orderBy: { completedAt: 'desc' },
+      take: RECENT_TESTS + 20,
+      select: { type: true, totalQuestions: true, score: true, timeLimitMs: true, startedAt: true, completedAt: true },
+    }),
+    prisma.mockTest.count({ where: finishedTest }),
+    prisma.contentView.findMany({
+      where: { studentId, completedAt: { not: null } },
+      select: { kind: true, completedAt: true },
+      take: MAX_CONTENT_ROWS,
+    }),
+    prisma.lessonProgress.findMany({
+      where: { studentId },
+      select: { completedAt: true, durationSec: true },
+      take: MAX_LESSON_ROWS,
+    }),
+    prisma.flashcardSession.findMany({
+      where: { studentId },
+      select: { createdAt: true, cardsReviewed: true, duration: true },
+      orderBy: { createdAt: 'desc' },
+      take: MAX_FLASHCARD_ROWS,
+    }),
+    prisma.attempt.findMany({
+      where: { studentId, createdAt: { gte: weekStart } },
+      select: { timeTakenMs: true },
+      take: MAX_WEEK_ANSWERS,
+    }),
+  ]);
+
+  if (!student) return null;
+
+  // Only the child's own grade: a Grade 5 report must not list the Grade 4
+  // chapters. (filter() also copies, so the shared topic cache is not re-sorted.)
+  const progressMap = buildLookupMap(progress, 'topicId');
+  const gradeTopics = allTopics
+    .filter((t) => t.grade === student.grade)
+    .sort((a, b) => TOPIC_ORDER.indexOf(a.id) - TOPIC_ORDER.indexOf(b.id))
+    .map((t) => {
+      const p = progressMap.get(t.id);
+      return { id: t.id, name: t.name, attempted: p?.attempted ?? 0, correct: p?.correct ?? 0 };
+    });
+
+  return buildParentReport({
+    now,
+    student: { name: getDisplayName(student.name, student.displayName), grade: student.grade },
+    gradeTopics,
+    storedNodeMastery: analytics?.topicMastery ?? null,
+    practiceMoments,
+    totalSolved,
+    tests,
+    testsFinished,
+    contentViews,
+    lessonLevels,
+    flashcardSessions,
+    weekAnswerTimesMs: weekAnswers.map((a) => a.timeTakenMs),
+  });
+}
