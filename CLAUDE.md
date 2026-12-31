@@ -189,6 +189,12 @@ stays deterministic. Specifically:
   (`AI_BOARD_COACH_DAILY_CAP`). Both are Vercel env settings (a whole number; unset means the default) read
   in `src/lib/llm/dailyCaps.ts`. Chat is counted in the database; board-coach looks are counted in server
   memory only (no column for them yet). At the cap the child gets a kind line, never an error.
+- **Voice limits (owner decision, Dec 2026).** Per child per India-time day, in server memory
+  (`src/lib/speech/voiceBudget.ts`): 72,000 characters of Sarvam speech (`AI_VOICE_DAILY_CHARS`, shared by
+  `POST /api/voice/tts` and the not-yet-stored lines of `GET /api/voice/say`), at most 1,200 characters a
+  request (`AI_VOICE_MAX_CHARS`; longer text is spoken up to the last sentence end), 300 speaking requests
+  (`AI_VOICE_DAILY_CALLS`) and 120 spoken turns listened to (`AI_VOICE_STT_DAILY_CAP`). Past a limit the
+  app falls back to the device's own voice or the browser's own listening, without an error.
 - **Living Maths (owner decision, Dec 2026).** On "Explain it to me" for questions whose
   `nodeId` is served by a board in `BOARDS` (`src/lib/living/registry.ts`; Grade 5
   `gr5_equations` first), the working is animated line by line, ending with a visual check.

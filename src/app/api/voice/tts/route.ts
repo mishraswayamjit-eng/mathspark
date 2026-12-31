@@ -4,16 +4,15 @@ import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
 import { normaliseSpeechText } from '@/lib/speech/voices';
 import { SARVAM_URL, requestSpeech, sarvamBody, voiceSettings, type VoiceSettings } from '@/lib/speech/sarvamServer';
+import { refundVoiceChars, reserveVoiceChars, takeVoiceCall, trimForSpeech, voiceMaxChars } from '@/lib/speech/voiceBudget';
 
 export const dynamic = 'force-dynamic';
 
-// Sarvam accepts up to 2500 characters per request on bulbul:v3 (1500 on v2).
-const MAX_TEXT_CHARS = 2400;
+// Sarvam accepts up to 1500 characters per request on bulbul:v2. The general
+// per-request limit (AI_VOICE_MAX_CHARS) and the daily character budget
+// (AI_VOICE_DAILY_CHARS) are in src/lib/speech/voiceBudget.ts; they are
+// counted in server memory, so each is a ceiling per server instance.
 const MAX_TEXT_CHARS_V2 = 1400;
-// Voice replies in chat plus read-aloud buttons. The counter is in memory, so
-// the cap is per server instance.
-const DAILY_LIMIT = 300;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * POST /api/voice/tts  { text, voice?, speed?, model?, speaker?, pace?, temperature? }
@@ -104,7 +103,10 @@ export async function POST(req: Request) {
   if (!checkRateLimit(`voice-tts:${studentId}`, 30, 60_000)) {
     return Response.json({ error: 'Slow down a bit! Try again in a moment.' }, { status: 429 });
   }
-  if (!checkRateLimit(`voice-tts-day:${studentId}`, DAILY_LIMIT, DAY_MS)) {
+  // The day's call ceiling, shared with GET /api/voice/say. At it (and at the
+  // character budget below) the answer is 429, which the app treats as "no
+  // server voice for this line": it reads the line with the device's own voice.
+  if (!takeVoiceCall(studentId)) {
     return Response.json({ error: 'Voice has had a busy day. It will be back tomorrow!' }, { status: 429 });
   }
 
@@ -130,18 +132,24 @@ export async function POST(req: Request) {
   if (!text) {
     return Response.json({ error: 'text required' }, { status: 400 });
   }
-  if (text.length > (voice.model === 'bulbul:v2' ? MAX_TEXT_CHARS_V2 : MAX_TEXT_CHARS)) {
-    // Too long for one request: the app reads this one with the device voice.
-    return Response.json({ error: 'Text too long' }, { status: 413 });
-  }
+  // Too long for one request: speak it up to the last sentence end before the
+  // limit (never mid-word). The full text stays on the child's screen.
+  const maxChars = voice.model === 'bulbul:v2' ? Math.min(MAX_TEXT_CHARS_V2, voiceMaxChars()) : voiceMaxChars();
+  text = trimForSpeech(text, maxChars);
 
   const apiKey = process.env.SARVAM_API_KEY;
   if (!apiKey) {
     return Response.json({ error: 'Voice is not configured.' }, { status: 503 });
   }
 
+  // The day's character budget: Sarvam bills by the character.
+  if (!reserveVoiceChars(studentId, text.length)) {
+    return Response.json({ error: 'Voice has had a busy day. It will be back tomorrow!' }, { status: 429 });
+  }
+
   const spoken = await requestSpeech(text, voice, apiKey, 'voice/tts');
   if (!spoken.ok) {
+    refundVoiceChars(studentId, text.length);
     return Response.json({ error: 'Voice is unavailable right now.', detail: spoken.detail }, { status: 502 });
   }
   return Response.json({
