@@ -54,6 +54,9 @@ export function watchConsole(page: Page): string[] {
     const text = msg.text();
     // A request the test itself refused or the server answered "not found" is not a page fault.
     if (/Failed to load resource/.test(text)) return;
+    // Vercel Analytics loads a debug script on a development server only, and the
+    // app's own Content-Security-Policy blocks it there. Not a page fault.
+    if (/va\.vercel-scripts\.com/.test(text)) return;
     errors.push(text);
   });
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
@@ -68,14 +71,32 @@ export async function expectNoSidewaysScroll(page: Page): Promise<void> {
   expect(overflow, 'the page scrolls sideways').toBeLessThanOrEqual(1);
 }
 
-/** The visible text of `main` (or the body) contains none of the unkind words. */
-export async function expectKindWording(page: Page): Promise<void> {
+/**
+ * The visible text of `main` (or the body) contains none of the unkind words.
+ * `skipLines` leaves out whole lines that are not for children (a story page's
+ * own captions, such as "Error screen (home)").
+ */
+export async function expectKindWording(page: Page, skipLines?: RegExp): Promise<void> {
   const text = await page.evaluate(() => {
     const root = document.querySelector('main') ?? document.body;
     return (root as HTMLElement).innerText;
   });
-  const hit = text.match(UNKIND_WORDS);
+  const lines = text.split('\n').filter((line) => !(skipLines && skipLines.test(line.trim())));
+  const hit = lines.join('\n').match(UNKIND_WORDS);
   expect(hit ? hit[0] : null, 'a child-facing word that is never used').toBeNull();
+}
+
+/**
+ * Answer every /api call in this page with "not found", except the grown-up
+ * session check (next-auth), which gets "nobody signed in" as it would with no
+ * session. For story pages and other screens tested without a database.
+ */
+export async function noDatabase(page: Page): Promise<void> {
+  await page.route('**/api/**', (route) =>
+    /\/api\/auth\/session/.test(route.request().url())
+      ? route.fulfill({ status: 200, json: {} })
+      : route.fulfill({ status: 404, json: {} }),
+  );
 }
 
 /** After `load`, give client components a moment to settle (no database: `networkidle` never settles). */
