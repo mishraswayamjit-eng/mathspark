@@ -155,7 +155,25 @@ export function countingFromLesson(
   if (!given) return null;
   const writes = writesOf(beats);
   const read = readLesson(questionId, beats, answered, given, writes);
-  if (!read) return null;
+  const served = read ? serve(beats, correctOptionText, answered, given, writes, read) : null;
+  if (served || node !== G4_CHAPTER) return served;
+  // The Grade 4 pass: only in the chapter Grade 4 counting borrows, only after the Grade 5 reading refuses.
+  const g4 = readLessonG4(questionId, beats, answered, given, writes);
+  return g4 ? serve(beats, correctOptionText, answered, given, writes, g4) : null;
+}
+
+/** The chapter Grade 4 counting borrows (src/lib/living/borrowed.ts), where the Grade 4 pass runs. */
+const G4_CHAPTER = 'gr5_counting';
+
+/** Build the scene a reading asks for and check it against the lesson: the Living lesson, or null. */
+function serve(
+  beats: TeachBeat[],
+  correctOptionText: string,
+  answered: number,
+  given: { beat: number; op: number; text: string },
+  writes: Written[],
+  read: Read,
+): LivingLesson<CountScene> | null {
   const { input, start } = read;
   // The lesson works before it answers, and writes only labels before the scene starts.
   if (start.beat <= given.beat || answered <= start.beat) return null;
@@ -214,32 +232,7 @@ function readLesson(
     if (!labels.some((w) => w.text === 'Two-digit numbers: 10 to 99')) return null;
     range = { from: 10, to: 99, inclusive: true, wording: 'digits', k: Number(m[1]) };
   }
-  if (range) {
-    if (ask < 0) return null;
-    const rule: RangeRule = { kind: 'multiple', k: range.k };
-    const t = rangeTerms(range.from, range.to, range.inclusive, rule);
-    if (t.length < 3) return null;
-    const k = range.k;
-    const first = t[0];
-    const last = t[t.length - 1];
-    const count = t.length;
-    const n = first / k;
-    const mm = last / k;
-    const rows = writes.filter((w) => !w.label).map((w) => norm(w.text));
-    // The lesson's own last multiple (and first, when it writes the first).
-    const multOf = (v: number) => rows.some((r) => r === `${k} × ${v / k} = ${v}` || r === `${v} = ${k} × ${v / k}`);
-    if (!multOf(last) || !multOf(first)) return null;
-    let check: 'list' | 'less' | 'span';
-    if (count <= RANGE_LIST) check = 'list';
-    else if (rows.includes(`${mm} − ${n - 1} = ${count}`)) check = 'less';
-    else if (rows.includes(`${mm} − ${n} + 1 = ${count}`) || n === 1) check = 'span';
-    else return null;
-    return {
-      input: { id, shape: 'range', from: range.from, to: range.to, inclusive: range.inclusive, wording: range.wording, rule, check },
-      start: at(ask),
-      agrees: (s) => listsAgree(lists, s),
-    };
-  }
+  if (range) return ask < 0 ? null : multiplesRead(id, range, writes, lists, at(ask));
 
   // ── C: how many n-digit numbers ──
   let nd: { length: number; parity?: 'odd' | 'even'; perPlace?: Record<number, 'odd' | 'even'> } | null = null;
@@ -368,6 +361,94 @@ function readLesson(
           && sameList([...struck].sort((a, b) => a - b), units.struck.map((x) => x.n));
       },
     };
+  }
+  return null;
+}
+
+/** Multiples of k in a range: the lesson writes its last (and first) multiple, and its check is one the strip knows. */
+function multiplesRead(
+  id: string,
+  range: { from: number; to: number; inclusive: boolean; wording: 'from' | 'between' | 'digits'; k: number },
+  writes: Written[],
+  lists: Array<{ text: string }>,
+  start: { beat: number; op: number },
+): Read | null {
+  const rule: RangeRule = { kind: 'multiple', k: range.k };
+  const t = rangeTerms(range.from, range.to, range.inclusive, rule);
+  if (t.length < 3) return null;
+  const k = range.k;
+  const first = t[0];
+  const last = t[t.length - 1];
+  const count = t.length;
+  const n = first / k;
+  const mm = last / k;
+  const rows = writes.filter((w) => !w.label).map((w) => norm(w.text));
+  // The lesson's own last multiple (and first, when it writes the first).
+  const multOf = (v: number) => rows.some((r) => r === `${k} × ${v / k} = ${v}` || r === `${v} = ${k} × ${v / k}`);
+  if (!multOf(last) || !multOf(first)) return null;
+  let check: 'list' | 'less' | 'span';
+  if (count <= RANGE_LIST) check = 'list';
+  else if (rows.includes(`${mm} − ${n - 1} = ${count}`)) check = 'less';
+  else if (rows.includes(`${mm} − ${n} + 1 = ${count}`) || n === 1) check = 'span';
+  else return null;
+  return {
+    input: { id, shape: 'range', from: range.from, to: range.to, inclusive: range.inclusive, wording: range.wording, rule, check },
+    start,
+    agrees: (s) => listsAgree(lists, s),
+  };
+}
+
+// ── The Grade 4 pass (design/living-maths/G4-PLAN.md, Phase 2) ──────────────
+
+/** "Digits 4, 7, 6, 9, each once. 4-digit odd numbers?"; "Digits 4 and 7, once each. 2-digit numbers?" */
+const G4_POOL = /^Digits (\d(?:, \d)*(?:,? and \d)?), (?:each once|once each)\. ([234])-digit (?:(odd|even) )?numbers\?$/;
+/** "2-digit multiples of 7: how many?" */
+const G4_TWO_DIGIT_MULT = /^2-digit multiples of (\d+): how many\?$/;
+
+/**
+ * Grade 4 question lines for shapes the board already has. Every scene rule and truth rule
+ * stands; the lesson's numbers must still agree with the scene. Two Grade 4 habits are read:
+ * a pool lesson works one case and multiplies ("3 × 2 × 1 = 6", then "2 × 6 = 12"), so a
+ * product may be the count for one choice of the box filled first; and a lesson on two-digit
+ * multiples need not write "Two-digit numbers: 10 to 99" (the scene says it).
+ */
+function readLessonG4(
+  id: string,
+  beats: TeachBeat[],
+  answered: number,
+  given: { beat: number; op: number; text: string },
+  writes: Written[],
+): Read | null {
+  const ask = firstAsk(beats, given.beat, answered);
+  if (ask < 0) return null;
+  const labels = writes.filter((w) => w.label).map((w) => ({ ...w, text: norm(w.text) }));
+  const lists = labels.filter((w) => LIST.test(w.text));
+  let m = G4_POOL.exec(given.text);
+  if (m) {
+    const pool = digitsList(m[1].replace(/,? and /, ', '));
+    const length = Number(m[2]);
+    const parity = m[3] as 'odd' | 'even' | undefined;
+    if (!pool || length > pool.length) return null;
+    const all = numbersFor({ length, repeat: false, pool, parity });
+    if (!all) return null;
+    const input: CountInput = { id, shape: 'slots', length, pool, check: all.length <= SLOTS_LIST ? 'list' : 'group' };
+    if (parity) input.parity = parity;
+    const products = writes.filter((w) => !w.label && /^\d+(?: × \d+)+ = \d+$/.test(norm(w.text))).map((w) => Number(norm(w.text).split(' = ')[1]));
+    return {
+      input,
+      start: { beat: ask, op: 0 },
+      agrees: (s) => {
+        if (!s.slots) return false;
+        const firstBox = [...s.slots.slots].sort((a, b) => a.order - b.order)[0].count;
+        return products.every((p) => p === s.answer || p * firstBox === s.answer) && listsAgree(lists, s);
+      },
+    };
+  }
+  if ((m = G4_TWO_DIGIT_MULT.exec(given.text))) {
+    // The lesson may write its first multiple before its first turn: the scene starts there instead.
+    const work = writes.find((w) => !w.label && w.beat > given.beat);
+    const beat = work ? Math.min(ask, work.beat) : ask;
+    return multiplesRead(id, { from: 10, to: 99, inclusive: true, wording: 'digits', k: Number(m[1]) }, writes, lists, { beat, op: 0 });
   }
   return null;
 }

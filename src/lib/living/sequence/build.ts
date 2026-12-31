@@ -557,6 +557,7 @@ function buildGrowing(input: SequenceInput, given: Ctx['given']): SequenceScene 
   const g = Math.max(...given.map((t) => t.pos));
   const asked = input.target ? [input.target] : (input.asked ?? []);
   if (asked.length === 0) refuse('nothing asked');
+  if (asked.some((p) => p < g)) return buildGrowingInside(input, given, asked);
   const last = Math.max(...asked);
   if (last > MAX_GROWING || last <= g) refuse('a growing rule past the 12th term');
   const found = findRule(input, given, asked);
@@ -651,6 +652,111 @@ function buildGrowing(input: SequenceInput, given: Ctx['given']): SequenceScene 
     lift: c.arcs.filter((a) => a.tier === 2).map((a) => 'a:' + a.id),
   }]);
   return finish(c, 'growing', input.target ? `The ${ordinal(input.target)} term` : 'The jumps grow', { kind: 'terms', boxes: asked.map(bid) });
+}
+
+/**
+ * Growing, with one box hiding inside (Grade 4, "2, 6, 12, 20, ?, 42, 56"): the first run of
+ * printed terms gives the jumps row, the hidden box is filled from its jump, and every printed
+ * term after it is then checked with the next jump ("30 + 12 = 42"). The rule is the one that
+ * fits every printed term, the ones after the box included.
+ */
+function buildGrowingInside(input: SequenceInput, given: Ctx['given'], asked: number[]): SequenceScene {
+  const sorted = [...given].sort((a, b) => a.pos - b.pos);
+  let g = 0;
+  while (g < sorted.length && sorted[g].pos === g + 1) g++;
+  if (asked.length !== 1 || asked[0] !== g + 1 || g < 4) refuse('a hidden box that is not right after the first run');
+  const last = Math.max(...input.terms.map((t) => t.pos));
+  if (last > MAX_GROWING || last < g + 2) refuse('a growing strip past the 12th term, or nothing after the box');
+  for (let p = g + 2; p <= last; p++) if (!given.some((t) => t.pos === p)) refuse('a second hidden box');
+  const found = findRule(input, given, asked);
+  if (found.rule.kind !== 'growing') refuse('growing mode needs growing jumps');
+  const c = context(input, given, found);
+  const { d } = c;
+  const hidden = g + 1;
+  for (let p = 1; p <= last; p++) box(c, p, p === hidden ? 'answer' : undefined);
+  const B = (p: number) => c.boxes.get(p)!;
+  const jumps: Q[] = [];
+  for (let p = 1; p < last; p++) jumps.push(jumpAt(found.rule, p));
+  const s0 = sign(jumps[0]);
+  if (jumps.some((j) => sign(j) !== s0 || isZero(j))) refuse('the jumps change direction');
+  const down = s0 < 0;
+  const second = found.rule.second!;
+  const sAmt = d.amount(second);
+  const growsBy = (sign(second) > 0) !== down ? 'bigger' : 'smaller';
+
+  d.move('strip', [{
+    say: d.phrase(['One box is hiding a number. The numbers before it show us the jumps.', 'A box in the middle is hiding a number. The numbers before it will show us the jumps.'], 'strip'),
+    boxes: Array.from(c.boxes.values()).map((b) => b.id),
+  }]);
+
+  // The jumps we can see, two arcs a frame.
+  const givenArcs: SeqArc[] = [];
+  for (let p = 1; p < g; p++) givenArcs.push(arc(c, p));
+  const frames: SeqFrame[] = [];
+  for (let i = 0; i < givenArcs.length; i += 2) {
+    const part = givenArcs.slice(i, i + 2);
+    const words = part.map((a) => opWords(a.op, a.text.slice(1)));
+    frames.push({
+      say: i === 0 ? `From ${said(B(1).text)}, the jumps are ${listOf(words)}.` : i + 2 >= givenArcs.length ? `Then ${listOf(words)}. The jumps are not the same.` : `Then ${listOf(words)}.`,
+      arcs: part.map((a) => a.id),
+    });
+  }
+  if (givenArcs.length <= 2) frames[frames.length - 1].say += ' The jumps are not the same.';
+  d.move('rule', frames);
+
+  // The jumps row.
+  givenArcs.forEach((a, i) => c.chips.push({ id: 'c' + (i + 1), arc: a.id, value: a.by, text: a.text.slice(1) }));
+  const t2arc = (from: SeqChip, to: SeqChip): SeqArc => {
+    const diff = sub(to.value, from.value);
+    const made: SeqArc = { id: 'k' + to.id.slice(1), from: from.id, to: to.id, op: sign(diff) > 0 ? '+' : '−', by: abs(diff), text: (sign(diff) > 0 ? '+' : '−') + d.amount(diff), tier: 2, fits: true };
+    c.arcs.push(made);
+    return made;
+  };
+  const t2: SeqArc[] = [];
+  for (let i = 1; i < c.chips.length; i++) t2.push(t2arc(c.chips[i - 1], c.chips[i]));
+  d.move('rule', [
+    { say: `Look at the jumps on their own: ${listOf(c.chips.map((ch) => said(ch.text)))}.`, chips: c.chips.map((ch) => ch.id) },
+    { say: `Each jump is ${said(sAmt)} ${growsBy} than the last.`, arcs: t2.map((a) => a.id) },
+  ]);
+
+  // The next jump, then the box it fills; then each printed term after it, checked the same way.
+  const step = (p: number, first: boolean): { a: SeqArc; chip: SeqChip } => {
+    const prevChip = c.chips[c.chips.length - 1];
+    const a = arc(c, p - 1);
+    const chip: SeqChip = { id: 'c' + (c.chips.length + 1), prev: prevChip.id, value: a.by, text: a.text.slice(1) };
+    c.chips.push(chip);
+    const k = t2arc(prevChip, chip);
+    const jf: SeqFrame = { say: first ? `So the jump into the hidden box is ${said(chip.text)}.` : `The next jump is ${said(chip.text)}.`, chips: [chip.id], arcs: [k.id] };
+    if (first) {
+      // The jump after it, and the jump before it again: exact amounts, printed the strip's way.
+      const right = d.amount(chip.value);
+      const others = [sub(mul(q(2), chip.value), prevChip.value), prevChip.value]
+        .filter((x) => sign(x) > 0 && !eq(x, chip.value))
+        .map((x) => d.amount(x));
+      const ch = choose(d.id, 'jump', right, others);
+      d.ask(jf, { prompt: 'What will the next jump be?', choices: ch.choices, answer: ch.answer, ifNot: d.phrase(IF_NOT, 'n1') });
+    }
+    d.move('rule', [jf]);
+    return { a, chip };
+  };
+  {
+    const { a, chip } = step(hidden, true);
+    const v = B(hidden);
+    const r = d.row('fill', `${said(B(hidden - 1).text)} ${opWords(a.op, chip.text)} is ${said(v.text)}.`,
+      [N(B(hidden - 1).text, 'b:' + bid(hidden - 1)), O(a.op), N(chip.text, 'c:' + chip.id), O('='), N(v.text)]);
+    const f = d.frameOf(r.l);
+    f.fill = [{ box: v.id, from: [r.res] }];
+    f.arcs = [a.id];
+  }
+  d.move('mark', [{ say: `So the missing number is ${said(B(hidden).text)}.`, ringBoxes: [bid(hidden)] }]);
+  for (let p = hidden + 1; p <= last; p++) {
+    const { a, chip } = step(p, false);
+    const lead = p === hidden + 1 ? 'Test it with the number after it: ' : 'And again: ';
+    const r = d.row('check', `${lead}${said(B(p - 1).text)} ${opWords(a.op, chip.text)} is ${said(B(p).text)}. It fits.`,
+      [N(B(p - 1).text, 'b:' + bid(p - 1)), O(a.op), N(chip.text, 'c:' + chip.id), O('='), N(B(p).text, 'b:' + bid(p))], { tick: true });
+    d.frameOf(r.l).arcs = [a.id];
+  }
+  return finish(c, 'growing', 'The missing number', { kind: 'terms', boxes: [bid(hidden)] });
 }
 
 /**
@@ -937,6 +1043,18 @@ function buildSum(input: SequenceInput, given: Ctx['given']): SequenceScene {
   // The last term (or the count).
   if (input.firstN) {
     const lt = last.text;
+    // A short strip shows every box: the ones between the first three and the last fill forwards
+    // (without this they stayed empty and the pairs read boxes that were never filled).
+    if (all) {
+      for (let x = gp.length + 1; x < n; x++) {
+        const a = arc(c, x - 1);
+        const v = B(x);
+        const r = d.row('fill', `${said(B(x - 1).text)} ${opWords(a.op, amt)} is ${said(v.text)}.`, [N(B(x - 1).text, 'b:' + bid(x - 1)), O(a.op), N(amt, 'a:' + J.id), O('='), N(v.text)]);
+        const f = d.frameOf(r.l);
+        f.fill = [{ box: v.id, from: [r.res] }];
+        f.arcs = [a.id];
+      }
+    }
     if (input.firstN === 'natural') {
       d.move('fill', [{ say: `The last of the first ${n} natural numbers is ${n} itself.`, fill: [{ box: last.id, from: ['tag:' + last.id] }] }]);
     } else if (input.firstN === 'even') {
