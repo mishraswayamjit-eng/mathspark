@@ -3,6 +3,9 @@
 Written 31 Dec 2026 on branch `lm-g4-plan` (from `world` at 6df0bf8). Measured, not estimated, unless a line
 says "estimate". The full counts are in `G4-CENSUS.md`.
 
+**Status: Phase 0 (plumbing) done, 31 Dec 2026, branch `lm-g4`. Grade 4 is still off for children.** See
+section 4a.
+
 ## 1. The answer
 
 - **Grade 4 has 2,074 questions in 20 topics, and every one already has a checked "Explain it to me" lesson.**
@@ -59,7 +62,8 @@ says "estimate". The full counts are in `G4-CENSUS.md`.
 
 How it was measured: the real code (`livingLessonFor`, the function the lesson route calls) over every Grade 4
 bank question and its lesson, with each Grade 4 topic borrowing the Grade 5 chapter(s) in
-`scripts/living/personas.ts` (for example triangles → Grade 5 triangles, then angles). Borrowing matters because
+`src/lib/living/borrowed.ts` (moved there from `scripts/living/personas.ts` in Phase 0; for example triangles →
+Grade 5 triangles, then angles). Borrowing matters because
 several boards teach a chapter in their own way (the bar board's recipes, the expressions board's number line).
 Trying every board in every chapter would add about 290 more, but most of those animate only a lesson's last sum
 (the place-board caveat in the Grade 5 census), so the plan does not count them.
@@ -124,7 +128,7 @@ about 300 questions are words, Roman numerals, riddles or one-off reasoning with
 topics have no Grade 5 twin. Going past 70% would mean rewriting many one-off lessons (a lesson programme, not a
 board programme). Topics likely to stay under 70% even after Phase 3: Data handling, Counting, Puzzles, Numbers.
 
-**Phase 2 agents (disjoint files; the lead owns `personas.ts`, the Grade 4 census test and its floors, the
+**Phase 2 agents (disjoint files; the lead owns `src/lib/living/borrowed.ts`, the Grade 4 census test and its floors, the
 census document, the availability map and every fixture):**
 
 | Agent | Owns | Works on |
@@ -138,6 +142,31 @@ census document, the availability map and every fixture):**
 | G Lessons | `data/teach/parts/g4-gr4_equations.json` (and `g4-gr4_ages.json` if needed), `scripts/teach/gen/g4_gr4_equations*` | add the equation line to about 51 equations word problems; passes `validate.py` |
 
 Only agent G rebuilds the served lessons file (`src/data/teach/scripts.json`); the lead rebuilds it once at merge.
+
+## 4a. Phase 0: what was built (31 Dec 2026, branch `lm-g4`)
+
+- **Switch:** `LIVING_GRADES` (comma-separated; unset means `5`), read only by `livingGrades()` in
+  `src/lib/living/fromLesson.ts` beside `LIVING_MATHS`, which still turns every grade off. Parsing is in
+  `src/lib/living/grades.ts` (spaces, repeats, garbage and grades with no boards ignored; a value with no known
+  grade keeps `5`). Tests: `livingGradesSwitch.test.ts`.
+- **Registry:** `livingLessonFor` (and the lesson route, through `livingServesNode`) tries a question's own
+  chapter (Grade 5) or the Grade 5 chapters its topic borrows (`src/lib/living/borrowed.ts`, the single table the
+  census also reads), only while the question's grade is open. Every truth check and the keyed-answer match are
+  the borrowed chapter's own.
+- **Per grade:** one availability map per grade (`src/data/livingAvailability.json` unchanged,
+  `src/data/livingAvailabilityG4.json` new, written with `LIVING_MAP_WRITE=1` by `livingCensusG4.test.ts`);
+  `livingAvailability(grade)`; the Learn card, the Living Maths home, the Living lesson page and the topic page's
+  line, chapter markers and "Watch it move" rows read the switch (`livingOpenTo` replaces `grade === 5` in
+  `LivingHome.tsx`, `LivingLesson.tsx`, `LearnHubNotebook.tsx`, `LearnHubWorld.tsx`). The developer gallery takes
+  `?grade=4` and plays any Grade 4 question through its borrowed chapters.
+- **Measured:** default switches serve 0 Grade 4 questions and show no Grade 4 entry point; `LIVING_GRADES=5,4`
+  serves the 788 of section 2 (per-topic floors pinned), each scene passing its board's `problems()` and equal to
+  the Grade 5 chapter's own scene; no Grade 4 hand-back calls its value "the answer". Grade 5's census block,
+  availability file, Learn card, Living home and topic lines are byte-identical (`livingGrade5Unchanged.test.ts`
+  for the files; render hashes before and after for the screens).
+- **Left for Phase 1:** Grade 4 showcase picks (`src/lib/living/showcase.ts`): until then the Grade 4 rows on the
+  Living Maths home say "Practise, then tap Explain it to me" and Grade 4 topic pages have no "Watch it move"
+  row. The Grade 4 word guard for narration (section 6, last row) is not built.
 
 ## 5. The lesson side
 
@@ -163,13 +192,13 @@ route can be used for the few that need a change:
 
 | Piece | Today | Change (Phase 0 unless noted) |
 |---|---|---|
-| Board chapters (`BOARDS`, each board's `nodes`) | Grade 5 chapter ids only; the lesson route serves whenever the chapter is in `LIVING_NODES` | Grade 4 topics borrow Grade 5 chapters in one table in the registry, behind the per-grade switch. Adding `gr4_*` ids to 14 boards one by one is the alternative; it touches every board's chapter-specific logic and is not recommended |
-| Kill switch `LIVING_MATHS` | on or `off` (the `grade5` / `all` modes in `SCALE-UP.md` were never built) | Keep it as the master switch; add `LIVING_GRADES` (default `5`) |
+| Board chapters (`BOARDS`, each board's `nodes`) | Grade 5 chapter ids only; the lesson route serves whenever the chapter is in `LIVING_NODES` | **Done (Phase 0).** Grade 4 topics borrow Grade 5 chapters in one table in the registry, behind the per-grade switch. Adding `gr4_*` ids to 14 boards one by one is the alternative; it touches every board's chapter-specific logic and is not recommended |
+| Kill switch `LIVING_MATHS` | on or `off` (the `grade5` / `all` modes in `SCALE-UP.md` were never built) | **Done (Phase 0).** Kept as the master switch; `LIVING_GRADES` (default `5`) added |
 | Census and floors | `livingCensus.test.ts` for Grade 5 | Done on this branch: `livingCensusG4.test.ts` (Grade 4 served stays 0 until switched on; would-serve floors per topic). On switching on, the "stays 0" check becomes served floors |
-| Availability map | One file for Grade 5 (`src/data/livingAvailability.json`); `livingAvailability()` knows Grade 5 only and its test asserts Grade 4 is unknown | One map per grade; `livingAvailability(grade)`; the counting helper already takes a grade (checked for Grade 4 on this branch) |
-| Living home, lesson page, Learn card | `grade !== 5` / `grade === 5` in `LivingHome.tsx`, `LivingLesson.tsx`, `LearnHubNotebook.tsx`, `LearnHubWorld.tsx`; the Learn page reads the Grade 5 count for everyone | Read the switch and the child's grade's own count |
+| Availability map | One file for Grade 5 (`src/data/livingAvailability.json`); `livingAvailability()` knows Grade 5 only and its test asserts Grade 4 is unknown | **Done (Phase 0).** One map per grade; `livingAvailability(grade)` |
+| Living home, lesson page, Learn card | `grade !== 5` / `grade === 5` in `LivingHome.tsx`, `LivingLesson.tsx`, `LearnHubNotebook.tsx`, `LearnHubWorld.tsx`; the Learn page reads the Grade 5 count for everyone | **Done (Phase 0).** Read the switch and the child's grade's own count |
 | Showcase (`src/lib/living/showcase.ts`) and topic page "Watch it move" | 71 Grade 5 picks | Grade 4 picks per topic (lead picks after Phase 1) |
-| Developer gallery `/dev/living/boards` | Shows the Grade 5 map | Grade picker; `?q=` works for any question once the registry borrows |
+| Developer gallery `/dev/living/boards` | Shows the Grade 5 map | **Done (Phase 0).** Grade picker (`?grade=4`); `?q=` plays any question, Grade 4 through its borrowed chapters |
 | Guards | Served-boards fixture and hand-back wording test are Grade 5 | Add Grade 4 versions after Phase 1 |
 | Pick a chapter (`CHAPTER_GRADES = [5]`) | Grade 5 only | **Not needed for Living Maths.** The Grade 4 chapter map exists, so it can be switched on separately whenever the owner wants |
 | Narration level | Scenes reuse the lesson's own opening and ending (already written for age 9) and add sentences from fixed templates. Template words to watch: "both sides", "like terms", "variable", "expression", "complement", "supplement", "per cent" | Most are Grade 4 syllabus words. Add a word guard for Grade 4 scenes (a short list of words a Grade 4 scene may not say) and check it in the Phase 1 reading pass. Numbers in Grade 4 are smaller, so nothing new is needed for reading numbers aloud |
