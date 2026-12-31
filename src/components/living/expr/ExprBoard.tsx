@@ -867,7 +867,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
                           on ? 'border-ink bg-card' : 'border-transparent'
                         }`}
                       >
-                        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 font-sans text-body font-extrabold ${on ? 'border-ink bg-ink text-white' : 'border-line bg-card text-ink-muted'}`}>
+                        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 font-sans text-heading font-extrabold ${on ? 'border-ink bg-ink text-white' : 'border-line bg-card text-ink-muted'}`}>
                           {i + 1}
                         </span>
                         <span
