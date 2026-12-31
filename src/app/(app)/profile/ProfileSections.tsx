@@ -521,7 +521,7 @@ export function NameDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="profile-name-title"
-        className="bg-card rounded-card border-2 border-line-strong p-6 w-full max-w-sm shadow-hard-lg animate-card-pop space-y-4 focus:outline-none"
+        className="bg-card rounded-card border-outline border-line-strong p-6 w-full max-w-sm shadow-pop animate-card-pop space-y-4 focus:outline-none"
       >
         <h2 id="profile-name-title" className="font-display text-title text-ink">Change your name</h2>
         <div>

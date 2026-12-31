@@ -322,6 +322,12 @@ button {
   .ui-topic-shadow {
     box-shadow: var(--topic-shadow-offset) var(--t, var(--color-ink)), var(--topic-shadow-soft);
   }
+  /* An index card's ruled lines (FlashCard faces): pale indigo rules every 36px
+     under the header in Notebook; none in Adventure (--card-ruling). */
+  .ruled {
+    background-image: var(--card-ruling);
+    background-position: 0 58px;
+  }
   /* The ring binding down the rail's edge (AppShell; tablet and laptop): ink rings in
      Notebook, none in Adventure (--rail-binding). */
   .rail-binding {
@@ -557,7 +563,7 @@ button {
 
 /* Hands-on lessons: a piece tints under the pointer, and shows a clear focus ring for keyboards. */
 @media (hover: hover) {
-  .hands-on-piece:hover { fill: #e0e7ff; }
+  .hands-on-piece:hover { fill: var(--color-piece-hover); }
 }
 .hands-on-shape polygon:focus { outline: none; }
 .hands-on-shape polygon:focus-visible { stroke: var(--color-focus-ring); stroke-width: 4; }

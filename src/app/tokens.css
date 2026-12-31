@@ -58,6 +58,20 @@
   --color-focus-ring-rgb: 79 70 229;
   --color-focus-ring-dark: #ffc83d;
   --color-focus-ring-dark-rgb: 255 200 61;
+  --color-gray-100: #e6eef8;
+  --color-gray-100-rgb: 230 238 248;
+  --color-gray-300: #b9c7de;
+  --color-gray-300-rgb: 185 199 222;
+  --color-gray-400: #8e9bb8;
+  --color-gray-400-rgb: 142 155 184;
+  --color-gray-600: #47557a;
+  --color-gray-600-rgb: 71 85 122;
+  --color-gray-700: #33416a;
+  --color-gray-700-rgb: 51 65 106;
+  --color-gray-900: #141d38;
+  --color-gray-900-rgb: 20 29 56;
+  --color-gray-950: #0c1226;
+  --color-gray-950-rgb: 12 18 38;
 
   /* Topic families: mid (fill only), deep (text), wash (background), tint (sticker face) */
   --color-topic-parts: #ff8a3d;
@@ -132,6 +146,8 @@
   --color-night-2-rgb: 52 64 95;
   --color-night-muted: #bbbfca;
   --color-night-muted-rgb: 187 191 202;
+  --color-piece-hover: #e0e7ff;
+  --color-piece-hover-rgb: 224 231 255;
 
   /* Border Radius */
   --radius-note: 10px;
@@ -175,6 +191,7 @@
   --topic-shadow-offset: 4px 4px 0;
   --topic-shadow-soft: 0 0 #0000;
   --rail-binding: radial-gradient(circle at 26px 20px, var(--color-ink) 0 5px, transparent 5.6px), repeating-linear-gradient(to bottom, transparent 0 17.5px, rgb(var(--color-ink-muted-rgb) / 0.4) 17.5px 22.5px, transparent 22.5px 40px);
+  --card-ruling: repeating-linear-gradient(to bottom, transparent 0 35px, rgb(var(--color-action-rgb) / 0.13) 35px 37px);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -281,6 +298,20 @@
   --color-focus-ring-rgb: 79 70 229;
   --color-focus-ring-dark: #ffc83d;
   --color-focus-ring-dark-rgb: 255 200 61;
+  --color-gray-100: #e6eef8;
+  --color-gray-100-rgb: 230 238 248;
+  --color-gray-300: #b9c7de;
+  --color-gray-300-rgb: 185 199 222;
+  --color-gray-400: #8e9bb8;
+  --color-gray-400-rgb: 142 155 184;
+  --color-gray-600: #47557a;
+  --color-gray-600-rgb: 71 85 122;
+  --color-gray-700: #33416a;
+  --color-gray-700-rgb: 51 65 106;
+  --color-gray-900: #141d38;
+  --color-gray-900-rgb: 20 29 56;
+  --color-gray-950: #0c1226;
+  --color-gray-950-rgb: 12 18 38;
 
   /* Topic families: mid (fill only), deep (text), wash (background), tint (sticker face) */
   --color-topic-parts: #ff8a3d;
@@ -355,6 +386,8 @@
   --color-night-2-rgb: 52 64 95;
   --color-night-muted: #bbbfca;
   --color-night-muted-rgb: 187 191 202;
+  --color-piece-hover: #e0e7ff;
+  --color-piece-hover-rgb: 224 231 255;
 
   /* Border Radius */
   --radius-note: 10px;
@@ -398,6 +431,7 @@
   --topic-shadow-offset: 4px 4px 0;
   --topic-shadow-soft: 0 0 #0000;
   --rail-binding: radial-gradient(circle at 26px 20px, var(--color-ink) 0 5px, transparent 5.6px), repeating-linear-gradient(to bottom, transparent 0 17.5px, rgb(var(--color-ink-muted-rgb) / 0.4) 17.5px 22.5px, transparent 22.5px 40px);
+  --card-ruling: repeating-linear-gradient(to bottom, transparent 0 35px, rgb(var(--color-action-rgb) / 0.13) 35px 37px);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -462,6 +496,20 @@
   --color-focus-ring-rgb: 79 70 229;
   --color-focus-ring-dark: #ffc233;
   --color-focus-ring-dark-rgb: 255 194 51;
+  --color-gray-100: #f2e9d8;
+  --color-gray-100-rgb: 242 233 216;
+  --color-gray-300: #d3c6ae;
+  --color-gray-300-rgb: 211 198 174;
+  --color-gray-400: #a8997d;
+  --color-gray-400-rgb: 168 153 125;
+  --color-gray-600: #4a5470;
+  --color-gray-600-rgb: 74 84 112;
+  --color-gray-700: #364061;
+  --color-gray-700-rgb: 54 64 97;
+  --color-gray-900: #121a33;
+  --color-gray-900-rgb: 18 26 51;
+  --color-gray-950: #0a1024;
+  --color-gray-950-rgb: 10 16 36;
 
   /* Topic families: mid (fill only), deep (text), wash (background), tint (sticker face) */
   --color-topic-parts: #f2643d;
@@ -536,6 +584,8 @@
   --color-night-2-rgb: 36 48 94;
   --color-night-muted: #c5cbe5;
   --color-night-muted-rgb: 197 203 229;
+  --color-piece-hover: #e0e7ff;
+  --color-piece-hover-rgb: 224 231 255;
 
   /* Border Radius */
   --radius-note: 20px;
@@ -579,6 +629,7 @@
   --topic-shadow-offset: 0 0 0;
   --topic-shadow-soft: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
   --rail-binding: none;
+  --card-ruling: none;
 
   /* Fonts (per look) */
   --font-note: Nunito;

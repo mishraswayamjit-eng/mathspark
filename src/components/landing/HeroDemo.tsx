@@ -27,7 +27,7 @@ export default function HeroDemo() {
   }, []);
 
   if (!q) return (
-    <div className="bg-card border-2 border-line-strong rounded-card p-5 space-y-3 motion-safe:animate-pulse shadow-hard-lg" role="status" aria-label="Getting a question ready">
+    <div className="bg-card border-outline border-line-strong rounded-card p-5 space-y-3 motion-safe:animate-pulse shadow-pop" role="status" aria-label="Getting a question ready">
       <div className="h-3 bg-soft rounded w-1/2" />
       <div className="h-4 bg-soft rounded w-full" />
       <div className="h-4 bg-soft rounded w-4/5" />
@@ -80,7 +80,7 @@ export default function HeroDemo() {
           </div>
         </>
       )}
-      <div className="tape bg-card border-2 border-line-strong rounded-card p-5 tab:p-6 shadow-hard-lg">
+      <div className="tape bg-card border-outline border-line-strong rounded-card p-5 tab:p-6 shadow-pop">
         <div className="flex items-center justify-between gap-3 mb-3">
           <span className="ui-chip">Real IPM question</span>
           {!answered && (
