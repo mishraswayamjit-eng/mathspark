@@ -165,8 +165,13 @@ export default function LadderBoard({ scene, cursor, cursorKey, animate, reduced
 
   const state = useMemo(() => ladderBoardAt(scene, cursor), [scene, cursor]);
   const layout = useMemo(() => (room ? ladderLayout(scene, room.w, room.h) : ladderLayout(scene, PHONE_W, PHONE_MAX_H)), [scene, room]);
-  const scale = room ? 1 : Math.min(1, rootW / layout.w);
+  // A phone box a little narrower than the phone layout eats into the side padding first, so the
+  // words still read at full size; only a box narrower than that scales the board down.
+  const scale = room ? 1 : Math.min(1, rootW / (layout.w - 2 * Math.max(0, layout.pad - 2)));
   const fonts = layout.fonts;
+  // A rung the scene does not use sits on a tight row: its name reads at 20px or more, and on the
+  // stage no taller than that row and the gap under it, so two quiet names never touch.
+  const quietPx = Math.max(20, Math.min(fonts.name, Math.floor((Math.round(fonts.quiet * 1.2) + Math.round(6 * layout.f)) / 1.36)));
   // On the stage, spread the board over the box's height.
   const dy = room ? Math.max(0, Math.floor((room.h - layout.h) / 2)) : 0;
 
@@ -364,7 +369,7 @@ export default function LadderBoard({ scene, cursor, cursorKey, animate, reduced
               <div className="absolute" style={{ left: layout.railX - 8, top: r.y + r.h / 2 - 1, width: lad.x + lad.w - layout.railX + 8, height: 2, background: 'var(--color-line)', opacity: r.used ? 1 : 0.6 }} />
               <div className="absolute flex items-center font-bold leading-none whitespace-nowrap" style={{
                 left: layout.pad, top: r.y, width: layout.nameW + 4, height: r.h,
-                fontSize: r.used ? fonts.name : fonts.quiet, color: r.used ? 'var(--color-ink)' : 'var(--color-ink-muted)', background: 'var(--color-card)',
+                fontSize: r.used ? fonts.name : quietPx, color: r.used ? 'var(--color-ink)' : 'var(--color-ink-muted)', background: 'var(--color-card)',
               }}>
                 {r.short}
               </div>

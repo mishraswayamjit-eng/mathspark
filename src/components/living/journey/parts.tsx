@@ -142,13 +142,19 @@ export function StageRing() {
  * in a band under the picture or a column beside it. Each ladder line keeps its place from
  * the start (nothing shifts); the line this move wrote is marked with the mint highlighter.
  */
-export function StageWork({ st, ledger, state, children }: { st: JourneyStage; ledger: string[]; state: JourneyBoardState; children?: ReactNode }) {
+/** What the working band needs to know of a stage layout. */
+export type WorkStage = Pick<JourneyStage, 'mode' | 'work' | 'ledgerType' | 'cardType' | 'cols' | 'spans'>;
+
+/** `flow`: in the page's flow under the picture (the phone board) rather than placed on the stage. */
+export function StageWork({ st, ledger, state, flow = false, children }: { st: WorkStage; ledger: string[]; state: JourneyBoardState; flow?: boolean; children?: ReactNode }) {
   const side = st.mode === 'side';
   const fresh = state.frame?.ledger ? state.ledger.length - 1 : -1;
   return (
     <div
-      className={`absolute flex flex-col ${TOPIC.border} ${side ? 'border-l-2 pl-4' : 'border-t-2 pt-3'}`}
-      style={{ left: st.work.x, top: st.work.y, width: st.work.w, gap: Math.round(st.ledgerType.px * 0.5), ...(side ? { bottom: PAD_BOTTOM } : {}) }}
+      className={`${flow ? 'relative' : 'absolute'} flex flex-col ${TOPIC.border} ${side ? 'border-l-2 pl-4' : 'border-t-2 pt-3'}`}
+      style={flow
+        ? { gap: Math.round(st.ledgerType.px * 0.5) }
+        : { left: st.work.x, top: st.work.y, width: st.work.w, gap: Math.round(st.ledgerType.px * 0.5), ...(side ? { bottom: PAD_BOTTOM } : {}) }}
     >
       {children && <div className={`flex flex-wrap gap-4 ${side ? 'flex-col items-start' : 'items-center'}`}>{children}</div>}
       <div className="grid" style={{ gridTemplateColumns: `repeat(${st.cols}, minmax(0, 1fr))`, columnGap: 28, rowGap: Math.round(st.ledgerType.px * 0.2) }}>
@@ -183,7 +189,7 @@ const PAD_BOTTOM = 16;
 
 /** A card in the stage's working band ("Average speed = 40 km/h"), in the band's card type. */
 export function StageCard({ st, label, hidden, muted, ring, children }: {
-  st: JourneyStage; label?: string; hidden?: boolean; muted?: boolean; ring?: boolean; children: ReactNode;
+  st: WorkStage; label?: string; hidden?: boolean; muted?: boolean; ring?: boolean; children: ReactNode;
 }) {
   return (
     <div

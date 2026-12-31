@@ -27,16 +27,17 @@
 import { useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import gsap from 'gsap';
 import Tape from '../tape/Tape';
-import { useStageRoom } from '../tape/room';
+import { ledgerBlock, useStageRoom } from '../tape/room';
 import type { LivingBoardProps } from '../boardViews';
-import { PAD, barStageLayout, type BarStageLayout } from './stageLayout';
+import { PAD, barStageLayout, type BarStageLayout, type WorkType } from './stageLayout';
+import { barPhoneLayout, type BarPhone } from './phoneLayout';
 import type { TapeBar, TapeTone } from '@/lib/living/tape/layout';
 import * as R from '@/lib/living/build/rational';
 import { cursorsOf } from '@/lib/living/scene';
 import { withUnit } from '@/lib/living/bar/arith';
 import {
-  BAR_H, BOARD_W, BRACE_H, LEDGER_ROW, NAME_W, barBoardAt, namePxOf, barLayout, braceLabelX, braceLabelXIn, breakMarkX, breakMarkXIn,
-  drawnUnits, fitsPartIn, gapLabel, gapLabelIn, labelWidth, labelWidthIn, ledgerLines, tagSpots, typeOf,
+  BAR_H, BOARD_W, BRACE_H, NAME_W, barBoardAt, namePxOf, barLayout, braceLabelX, braceLabelXIn, breakMarkX, breakMarkXIn,
+  drawnUnits, fitsPartIn, gapLabel, gapLabelIn, labelWidth, labelWidthIn, ledgerLines, tagSpots, textPx, typeOf,
   type BarBoardState, type BarGeom, type BarLayout, type BarType, type BraceGeom,
 } from '@/lib/living/bar/board';
 import type { BarAsk, BarScene } from '@/lib/living/bar/types';
@@ -48,12 +49,19 @@ const HOLD_S = 1.4;
 /** At most this many copies fly at once; the rest simply appear. */
 const MAX_FLYERS = 8;
 
-const NOTE_STYLE: Partial<CSSStyleDeclaration> = {
-  position: 'absolute', left: '6px', top: '7px', whiteSpace: 'nowrap', fontSize: '15px', fontWeight: '800',
-  lineHeight: '1.2', padding: '3px 9px', borderRadius: '10px', color: 'var(--color-action-dark)',
-  background: 'color-mix(in srgb, var(--color-action) 10%, var(--color-card))',
-  border: '1.5px solid color-mix(in srgb, var(--color-action) 35%, transparent)',
-};
+/** On a phone: the working (card, note, ladder) under the picture, at text-heading (22px). */
+const PHONE_WORK: WorkType = { px: 22, cls: 'text-heading' };
+
+/** What the working band needs to know of a layout (the stage's, or the phone's). */
+interface WorkLayout {
+  mode: 'band' | 'side';
+  work: { x: number; y: number; w: number };
+  ledgerType: WorkType;
+  cardType: WorkType;
+  noteType: WorkType;
+  cols: number;
+  spans: Set<number>;
+}
 
 /** Large type (the newer scenes): every number at least 20px on a phone. Absent: the first board's type. */
 function largeOf(scene: BarScene): BarType | undefined {
@@ -188,7 +196,7 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
   const noteSlotRef = useRef<HTMLDivElement>(null);
   const prevRef = useRef<BarBoardState | null>(null);
   const lastKeyRef = useRef<number | null>(null);
-  const [scale, setScale] = useState(1);
+  const [boxW, setBoxW] = useState(0);
 
   const layout = useMemo(() => barLayout(scene), [scene]);
   const T = useMemo(() => largeOf(scene), [scene]);
@@ -199,13 +207,20 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
   // ── The room: the stage layout on a wide lesson stage, the phone board elsewhere ──
   const room = useStageRoom(stageRef, size);
   const st: BarStageLayout | null = useMemo(() => (room ? barStageLayout(scene, layout, ledger, room) : null), [scene, layout, ledger, room]);
-  const stKey = st ? `${st.mode}:${st.k}:${st.sx}:${st.pic.x}:${st.pic.y}:${room?.w}` : room === undefined ? 'unmeasured' : 'phone';
+  // On a phone: names over the bars, the bars the whole width, every word at reading size.
+  const phoneW = boxW > 0 ? boxW : BOARD_W;
+  const ph: BarPhone | null = useMemo(() => (room ? null : barPhoneLayout(scene, phoneW)), [room, scene, phoneW]);
+  const phoneWork: WorkLayout = useMemo(() => {
+    const { cols, spans } = ledgerBlock(ledger, PHONE_WORK.px, phoneW);
+    return { mode: 'band', work: { x: 0, y: 0, w: phoneW }, ledgerType: PHONE_WORK, cardType: PHONE_WORK, noteType: PHONE_WORK, cols, spans };
+  }, [ledger, phoneW]);
+  const stKey = st ? `${st.mode}:${st.k}:${st.sx}:${st.pic.x}:${st.pic.y}:${room?.w}` : room === undefined ? 'unmeasured' : `phone:${phoneW}`;
 
-  // ── Fit the board's width to the screen (phone layout) ────────────────────
+  // ── The board's width (the phone layout uses it all) ──────────────────────
   useLayoutEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
-    const fit = () => setScale(Math.min(1, stage.clientWidth / BOARD_W));
+    const fit = () => setBoxW(stage.clientWidth);
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(stage);
@@ -219,7 +234,7 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
     const host = st ? stageRef.current : boardRef.current;
     const overlay = overlayRef.current;
     if (!host || !overlay) return;
-    const div = st ? 1 : scale;
+    const div = 1;
     const q = <T extends Element>(sel: string) => host.querySelector<T>(sel);
     const qa = (sel: string) => Array.from(host.querySelectorAll<HTMLElement>(sel));
     const frame = state.frame;
@@ -245,21 +260,14 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
       el.textContent = text;
       el.setAttribute('aria-hidden', 'true');
       const slot = noteSlotRef.current;
-      if (st && slot) {
-        // On the stage the note is written in the working, in the board type.
-        el.className = `${st.noteType.cls} inline-block font-extrabold leading-tight rounded-control px-3 py-1`;
-        Object.assign(el.style, {
-          color: 'var(--color-action-dark)', maxWidth: '100%', overflowWrap: 'anywhere',
-          background: 'color-mix(in srgb, var(--color-action) 10%, var(--color-card))',
-          border: '2px solid color-mix(in srgb, var(--color-action) 45%, transparent)',
-        } as Partial<CSSStyleDeclaration>);
-        slot.appendChild(el);
-        return el;
-      }
-      Object.assign(el.style, NOTE_STYLE);
-      // Large type: the note at 20px, on its own row under the card when the two do not fit side by side.
-      if (T) Object.assign(el.style, { fontSize: T.strip + 'px', top: (layout.noteY ?? 0) + 7 + 'px' } as Partial<CSSStyleDeclaration>);
-      overlay.appendChild(el);
+      // The note is written in the working, in the board type (the stage's, or 22px on a phone).
+      el.className = `${(st ?? phoneWork).noteType.cls} inline-block font-extrabold leading-tight rounded-control px-3 py-1`;
+      Object.assign(el.style, {
+        color: 'var(--color-action-dark)', maxWidth: '100%', overflowWrap: 'anywhere',
+        background: 'color-mix(in srgb, var(--color-action) 10%, var(--color-card))',
+        border: '2px solid color-mix(in srgb, var(--color-action) 45%, transparent)',
+      } as Partial<CSSStyleDeclaration>);
+      (slot ?? overlay).appendChild(el);
       return el;
     };
 
@@ -291,7 +299,7 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
       Object.assign(g.style, {
         position: 'absolute', left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px',
         display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'nowrap',
-        fontSize: st ? Math.round((T ? T.label : 13) * st.k) + 'px' : (T ? T.label : 13) + 'px', fontWeight: '800', color: 'var(--color-action-dark)',
+        fontSize: st ? Math.round((T ? T.label : 13) * st.k) + 'px' : (ph ? ph.t.label : 20) + 'px', fontWeight: '800', color: 'var(--color-action-dark)',
       } as Partial<CSSStyleDeclaration>);
       overlay.appendChild(g);
       return g;
@@ -396,7 +404,7 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
     return () => tweens.forEach((tw) => tw.progress(1).kill());
     // One run per move (and again, still, when the layout changes); the board state is derived from the cursor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cursorKey, scale, stKey]);
+  }, [cursorKey, stKey]);
 
   // ── A one-sided choice: what it would make a brace say ────────────────────
   const lop = (() => {
@@ -405,7 +413,7 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
     if (!one) return null;
     const br = scene.braces.find((b) => b.id === one.brace);
     const bar = br && scene.bars.find((b) => b.id === br.bar);
-    const g = (st ? st.braces : layout.braces).find((x) => x.id === one.brace);
+    const g = (st ? st.braces : ph ? ph.braces : layout.braces).find((x) => x.id === one.brace);
     if (!br || !bar || !g) return null;
     const units = br.parts.reduce((s, id) => R.add(s, bar.parts.find((p) => p.id === id)?.units ?? R.ZERO), R.ZERO);
     const broken = withUnit(R.mul(units, one.perUnit), scene.unit);
@@ -414,91 +422,64 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
     return { g, text: `${broken} ≠ ${truth}`, key: miss.key };
   })();
 
-  const colW = BOARD_W / layout.ledgerCols;
   // One root in both layouts, so the measuring above keeps watching the same element.
   return (
     <div
       ref={stageRef}
       data-board-fit="stage"
       data-board-layout={st ? st.mode : undefined}
-      className={st ? 'relative w-full overflow-hidden bg-paper font-sans text-ink' : 'relative w-full overflow-hidden'}
-      style={{ height: st ? st.height : layout.height * scale }}
+      className={st ? 'relative w-full overflow-hidden bg-paper font-sans text-ink' : 'relative w-full font-sans text-ink'}
+      style={st ? { height: st.height } : undefined}
       role={st ? 'img' : undefined}
       aria-label={st ? stepLabel(scene, state, T) : undefined}
     >
-      {st ? <StageBoard st={st} scene={scene} state={state} ledger={ledger} lop={lop} refs={{ overlayRef, noteSlotRef }} /> : (
-      <div
-        ref={boardRef}
-        className="relative mx-auto font-sans text-ink"
-        style={{ width: BOARD_W, height: layout.height, transform: `scale(${scale})`, transformOrigin: 'top left' }}
-        role="img"
-        aria-label={stepLabel(scene, state, T)}
-      >
-        <div
-          data-card=""
-          className="absolute right-[6px] top-[6px] rounded-[10px] border-2 border-ink bg-card px-[10px] py-[3px] text-[15px] font-extrabold leading-[1.25] whitespace-nowrap"
-          style={T ? { visibility: state.card ? 'visible' : 'hidden', fontSize: T.strip } : { visibility: state.card ? 'visible' : 'hidden' }}
-        >
-          {state.card ?? ''}
+      {st ? <StageBoard st={st} scene={scene} state={state} ledger={ledger} lop={lop} refs={{ overlayRef, noteSlotRef }} /> : ph && (
+      <div ref={boardRef} className="relative pb-2" role="img" aria-label={stepLabel(scene, state, T)}>
+        <PhonePicture ph={ph} scene={scene} state={state} lop={lop} />
+        <div className="mt-1">
+          <Working w={phoneWork} scene={scene} state={state} ledger={ledger} noteSlotRef={noteSlotRef} flow />
         </div>
-
-        {scene.bars.map((bar) => {
-          const g = layout.bars.find((x) => x.id === bar.id);
-          return (
-            <div
-              key={bar.id}
-              data-bar={bar.id}
-              className="absolute left-0"
-              style={{ top: g?.y ?? 0, visibility: state.shown.has(bar.id) ? 'visible' : 'hidden' }}
-            >
-              <Tape
-                bar={tapeFor(scene, bar.id, state, g, T)}
-                pxPerUnit={T ? (g?.pxPerUnit ?? layout.pxPerUnit) : layout.pxPerUnit}
-                nameWidth={NAME_W}
-                labelPx={T?.label}
-                namePx={T ? namePxOf(bar.name) : undefined}
-              />
-              <BreakMarks scene={scene} barId={bar.id} geom={g} cut={state.cut.has(bar.id)} t={T} />
-            </div>
-          );
-        })}
-
-        {layout.braces.map((g) => (
-          <Brace key={g.id} g={g} text={state.braceText.get(g.id)} ringed={state.rings.has(g.id)} t={T} />
-        ))}
-
-        {T && <GroupedExtras scene={scene} layout={layout} state={state} t={T} boardW={BOARD_W} top={0} />}
-
-        {ledger.map((line, i) => {
-          const shown = i < state.ledger.length;
-          const latest = i === state.ledger.length - 1;
-          return (
-            <div
-              key={i}
-              data-ledger={i}
-              className="absolute flex items-center gap-1 text-[13px] font-bold leading-none whitespace-nowrap"
-              style={{
-                left: (i % layout.ledgerCols) * colW + 6,
-                top: layout.ledgerY + Math.floor(i / layout.ledgerCols) * (T ? T.ledgerRow : LEDGER_ROW),
-                height: (T ? T.ledgerRow : LEDGER_ROW) - 4,
-                ...(T ? { fontSize: T.ledger } : {}),
-                visibility: shown ? 'visible' : 'hidden',
-                opacity: shown ? (latest || state.tick === i ? 1 : 0.6) : 0,
-                color: state.tick === i ? 'var(--color-success)' : 'var(--color-ink)',
-                transition: 'opacity 500ms',
-              }}
-            >
-              <span>{line}</span>
-              {state.tick === i && <span data-tick="" aria-hidden="true" className="text-[16px] font-extrabold">✓</span>}
-            </div>
-          );
-        })}
-
-        {lop && <LopLabel key={lop.key} lop={lop} boardW={BOARD_W} top={0} />}
-
         <div ref={overlayRef} className="pointer-events-none absolute inset-0" />
       </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * The picture on a phone (./phoneLayout.ts): each bar's name on its own row over the bar, the
+ * bars the whole width, braces, tags and chips in large type.
+ */
+function PhonePicture({ ph, scene, state, lop }: { ph: BarPhone; scene: BarScene; state: BarBoardState; lop: Lop | null }) {
+  const t = ph.t;
+  return (
+    <div className="relative" style={{ width: ph.W, height: ph.height }}>
+      {scene.bars.map((bar) => {
+        const g = ph.bars.find((x) => x.id === bar.id);
+        const shown = state.shown.has(bar.id);
+        return (
+          <div key={bar.id}>
+            <div
+              aria-hidden="true"
+              className="absolute font-extrabold leading-none whitespace-nowrap"
+              style={{ left: ph.x0, top: (ph.nameY.get(bar.id) ?? 0) + 4, fontSize: ph.namePx, visibility: shown ? 'visible' : 'hidden', color: 'var(--color-ink)' }}
+            >
+              {bar.name}
+            </div>
+            <div data-bar={bar.id} className="absolute left-0" style={{ top: g?.y ?? 0, visibility: shown ? 'visible' : 'hidden' }}>
+              <div style={{ marginLeft: ph.x0 - 2 }}>
+                <Tape bar={tapeFor(scene, bar.id, state, g, t)} pxPerUnit={g?.pxPerUnit ?? 0} labelPx={ph.labelPx.get(bar.id) ?? t.label} />
+              </div>
+              <BreakMarks scene={scene} barId={bar.id} geom={g} cut={state.cut.has(bar.id)} t={t} />
+            </div>
+          </div>
+        );
+      })}
+      {ph.braces.map((g) => (
+        <Brace key={g.id} g={g} text={state.braceText.get(g.id)} ringed={state.rings.has(g.id)} boardW={ph.W} t={t} />
+      ))}
+      <GroupedExtras scene={scene} layout={ph.layout} state={state} t={t} boardW={ph.W} top={0} />
+      {lop && <LopLabel key={lop.key} lop={lop} boardW={ph.W} top={0} px={t.label} />}
     </div>
   );
 }
@@ -587,15 +568,18 @@ function GroupedExtras({ scene, layout, state, t, boardW, top }: {
 type Lop = { g: BraceGeom; text: string; key: number };
 
 /** What a one-sided choice would make a brace say ("166.4 ≠ 104"), on the brace's label row. */
-function LopLabel({ lop, boardW, top }: { lop: Lop; boardW: number; top: number }) {
+function LopLabel({ lop, boardW, top, px }: { lop: Lop; boardW: number; top: number; px?: number }) {
+  // `px`: drawn in that type (the phone picture's large type); else the first board's 13px.
+  const w = px ? textPx(lop.text, px) + 6 : labelWidth(lop.text);
   return (
     <div
       className="absolute animate-fade-in rounded-[8px] px-[6px] py-[2px] text-[13px] font-extrabold whitespace-nowrap"
       style={{
-        left: Math.max(0, Math.min(boardW - labelWidth(lop.text) - 12, lop.g.x + lop.g.w / 2 - labelWidth(lop.text) / 2 - 6)),
+        left: Math.max(0, Math.min(boardW - w - 12, lop.g.x + lop.g.w / 2 - w / 2 - 6)),
         top: (lop.g.place === 'above' ? lop.g.y - 2 : lop.g.y + 11) - top,
         color: 'var(--color-retry)',
         background: 'var(--color-retry-soft)',
+        ...(px ? { fontSize: px } : {}),
       }}
     >
       {lop.text}
@@ -625,13 +609,7 @@ function StageBoard({ st, scene, state, ledger, lop, refs }: StageBoardProps) {
   const f = state.frame;
   // What this move wrote: marked with the mint highlighter.
   const freshBraces = new Set((f?.write ?? []).filter((w) => w.at.startsWith('brace:')).map((w) => w.at.slice(6)));
-  const freshCard = !!f?.card;
-  const freshLedger = f?.ledger ? state.ledger.length - 1 : -1;
   const line = Math.max(1, Math.min(2, 3 / st.k));
-  const side = st.mode === 'side';
-  const rowGap = Math.round(st.ledgerType.px * 0.5);
-  const hasCard = scene.lines.some((l) => l.frames.some((x) => x.card));
-  const hasNote = scene.lines.some((l) => l.frames.some((x) => x.note));
   return (
     <>
       {/* The picture, in the phone board's units, enlarged by k */}
@@ -649,10 +627,10 @@ function StageBoard({ st, scene, state, ledger, lop, refs }: StageBoardProps) {
                 <Tape
                   bar={tapeFor(scene, bar.id, state, g, T)}
                   pxPerUnit={T ? (g?.pxPerUnit ?? st.px) : st.px}
-                  nameWidth={NAME_W}
+                  nameWidth={st.nameW}
                   line={line}
                   labelPx={T?.label}
-                  namePx={T ? namePxOf(bar.name) : undefined}
+                  namePx={T ? Math.max(14, Math.ceil(20 / st.k)) : undefined}
                 />
                 <BreakMarks scene={scene} barId={bar.id} geom={g} cut={state.cut.has(bar.id)} t={T} />
               </div>
@@ -676,60 +654,82 @@ function StageBoard({ st, scene, state, ledger, lop, refs }: StageBoardProps) {
       </div>
 
       {/* The working: the unit card and the note, then the finished sums */}
-      <div
-        className={`absolute flex flex-col ${side ? 'border-l-2 border-line pl-4' : 'border-t-2 border-line pt-3'}`}
-        style={{ left: st.work.x, top: st.work.y, width: st.work.w, gap: rowGap, ...(side ? { bottom: PAD } : {}) }}
-      >
-        <div className={`flex gap-4 ${side ? 'flex-col items-start' : 'flex-row-reverse items-center justify-between'}`}>
+      <Working w={st} scene={scene} state={state} ledger={ledger} noteSlotRef={refs.noteSlotRef} />
+
+      <div ref={refs.overlayRef} className="pointer-events-none absolute inset-0" />
+    </>
+  );
+}
+
+/**
+ * The working: the unit card and the working note's slot, then the finished sums, in the board
+ * type steps. On the stage it is placed beside or under the picture; on a phone (`flow`) it
+ * follows the picture down the page.
+ */
+function Working({ w, scene, state, ledger, noteSlotRef, flow = false }: {
+  w: WorkLayout; scene: BarScene; state: BarBoardState; ledger: string[]; noteSlotRef: RefObject<HTMLDivElement>; flow?: boolean;
+}) {
+  const f = state.frame;
+  const freshCard = !!f?.card;
+  const freshLedger = f?.ledger ? state.ledger.length - 1 : -1;
+  const side = w.mode === 'side';
+  const rowGap = Math.round(w.ledgerType.px * 0.5);
+  const hasCard = scene.lines.some((l) => l.frames.some((x) => x.card));
+  const hasNote = scene.lines.some((l) => l.frames.some((x) => x.note));
+  return (
+    <div
+      className={`${flow ? 'relative' : 'absolute'} flex flex-col ${side ? 'border-l-2 border-line pl-4' : 'border-t-2 border-line pt-3'}`}
+      style={flow ? { gap: rowGap } : { left: w.work.x, top: w.work.y, width: w.work.w, gap: rowGap, ...(side ? { bottom: PAD } : {}) }}
+    >
+      {(hasCard || hasNote) && (
+        <div className={`flex gap-4 ${side ? 'flex-col items-start' : flow ? 'flex-wrap-reverse flex-row-reverse items-center justify-between' : 'flex-row-reverse items-center justify-between'}`}>
           {hasCard && (
             <div
               data-card=""
-              className={`${st.cardType.cls} shrink-0 rounded-control border-2 border-ink bg-card px-4 py-1 font-extrabold leading-tight whitespace-nowrap`}
+              className={`${w.cardType.cls} shrink-0 rounded-control border-2 border-ink bg-card px-4 py-1 font-extrabold leading-tight whitespace-nowrap`}
               style={{ visibility: state.card ? 'visible' : 'hidden' }}
             >
               {freshCard && state.card ? <span className="hlw mint">{state.card}</span> : state.card || '\u00a0'}
             </div>
           )}
           <div
-            ref={refs.noteSlotRef}
+            ref={noteSlotRef}
             data-note-slot=""
             className="min-w-0 flex-1 self-stretch"
             style={{
-              minHeight: hasNote ? Math.round(st.noteType.px * 1.3 + 12) : 0,
+              minHeight: hasNote ? Math.round(w.noteType.px * 1.3 + 12) : 0,
               ...(side ? { width: '100%' } : {}),
             }}
           />
         </div>
-        <div
-          className="grid"
-          style={{ gridTemplateColumns: `repeat(${st.cols}, minmax(0, 1fr))`, columnGap: 28, rowGap: Math.round(st.ledgerType.px * 0.2) }}
-        >
-          {ledger.map((text, i) => {
-            const shown = i < state.ledger.length;
-            const latest = i === state.ledger.length - 1;
-            const ticked = state.tick === i;
-            return (
-              <div
-                key={i}
-                data-ledger={i}
-                className={`${st.ledgerType.cls} flex flex-wrap items-center gap-x-2 font-extrabold leading-snug [overflow-wrap:anywhere]`}
-                style={{
-                  visibility: shown ? 'visible' : 'hidden',
-                  opacity: shown ? (latest || ticked ? 1 : 0.6) : 0,
-                  color: ticked ? 'var(--color-success)' : 'var(--color-ink)',
-                  transition: 'opacity 500ms',
-                  ...(st.spans.has(i) ? { gridColumn: '1 / -1' } : {}),
-                }}
-              >
-                <span className={i === freshLedger && !ticked ? 'hlw mint' : undefined}>{text}</span>
-                {ticked && <span data-tick="" aria-hidden="true">✓</span>}
-              </div>
-            );
-          })}
-        </div>
+      )}
+      <div
+        className="grid"
+        style={{ gridTemplateColumns: `repeat(${w.cols}, minmax(0, 1fr))`, columnGap: 28, rowGap: Math.round(w.ledgerType.px * 0.2) }}
+      >
+        {ledger.map((text, i) => {
+          const shown = i < state.ledger.length;
+          const latest = i === state.ledger.length - 1;
+          const ticked = state.tick === i;
+          return (
+            <div
+              key={i}
+              data-ledger={i}
+              className={`${w.ledgerType.cls} flex flex-wrap items-center gap-x-2 font-extrabold leading-snug [overflow-wrap:anywhere]`}
+              style={{
+                visibility: shown ? 'visible' : 'hidden',
+                opacity: shown ? (latest || ticked ? 1 : 0.6) : 0,
+                color: ticked ? 'var(--color-success)' : 'var(--color-ink)',
+                transition: 'opacity 500ms',
+                ...(w.spans.has(i) ? { gridColumn: '1 / -1' } : {}),
+              }}
+            >
+              <span className={i === freshLedger && !ticked ? 'hlw mint' : undefined}>{text}</span>
+              {ticked && <span data-tick="" aria-hidden="true">✓</span>}
+            </div>
+          );
+        })}
       </div>
-
-      <div ref={refs.overlayRef} className="pointer-events-none absolute inset-0" />
-    </>
+    </div>
   );
 }
