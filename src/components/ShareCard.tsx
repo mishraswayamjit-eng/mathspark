@@ -150,7 +150,7 @@ function ScoreRing({ pct, topLabel, bottomLabel, size = 140 }: {
   // Green for a strong score, yellow for the middle, indigo below that: never red.
   const ring = pct >= 70 ? 'stroke-success' : pct >= 50 ? 'stroke-star' : 'stroke-action';
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${topLabel} ${bottomLabel}`}>
       <circle className="fill-card stroke-ink" cx={cx} cy={cx} r={r + 7} strokeWidth="2.5" />
       <circle className="stroke-soft" cx={cx} cy={cx} r={r} fill="none" strokeWidth="12" />
       <circle className={ring} cx={cx} cy={cx} r={r} fill="none" strokeWidth="12"
