@@ -9,6 +9,10 @@ import { logError } from '@/lib/logger';
 import { TOPIC_TREE } from '@/data/topicTree';
 import { SITE_URL } from '@/lib/siteUrl';
 import { NO_PARENT_EMAIL_LINE } from '@/lib/shareEmail';
+import {
+  NEW_PARENT_EMAIL_LINE, SHARED_ENOUGH_TODAY_LINE, emailSafeName, normaliseEmail,
+  parentEmailRecentlyChanged, takeShareEmailToAddress,
+} from '@/lib/shareEmailGuard';
 
 const FROM    = process.env.RESEND_FROM_EMAIL ?? 'MathSpark <noreply@mathspark.app>';
 const APP_URL = SITE_URL;
@@ -98,16 +102,30 @@ export async function POST(req: Request) {
 
     const student = await prisma.student.findUnique({
       where:  { id: studentId },
-      select: { name: true, parentEmail: true, currentStreak: true, totalDaysPracticed: true },
+      select: {
+        name: true, parentEmail: true, currentStreak: true, totalDaysPracticed: true,
+        parent: { select: { email: true, emailVerifiedAt: true, deletedAt: true } },
+      },
     });
 
     if (!student?.parentEmail) {
       return NextResponse.json({ error: NO_PARENT_EMAIL_LINE }, { status: 400 });
     }
 
+    // Cooling-off after the parent email is changed (counted in server memory,
+    // see shareEmailGuard.ts), unless it is the proved address of the linked parent.
+    if (parentEmailRecentlyChanged(studentId) && !isProvedParentAddress(student.parentEmail, student.parent)) {
+      return NextResponse.json({ error: NEW_PARENT_EMAIL_LINE }, { status: 429 });
+    }
+
     const facts = await resolveShareFacts(cardType, cardData, studentId, student);
     if ('refused' in facts) {
       return NextResponse.json({ error: facts.refused }, { status: 400 });
+    }
+
+    // At most a few share emails to one address a day, whichever child sends them.
+    if (!takeShareEmailToAddress(student.parentEmail)) {
+      return NextResponse.json({ error: SHARED_ENOUGH_TODAY_LINE }, { status: 429 });
     }
 
     const resend = new Resend(process.env.RESEND_API_KEY);
@@ -128,6 +146,17 @@ export async function POST(req: Request) {
     logError('[share/email]', err);
     return NextResponse.json({ error: "We couldn't send that email. Please try again." }, { status: 500 });
   }
+}
+
+/** True when `address` is the email of the child's linked parent account and that parent has proved it. */
+function isProvedParentAddress(
+  address: string,
+  parent: { email: string; emailVerifiedAt: Date | null; deletedAt: Date | null } | null,
+): boolean {
+  return Boolean(
+    parent && !parent.deletedAt && parent.emailVerifiedAt &&
+    normaliseEmail(parent.email) === normaliseEmail(address),
+  );
 }
 
 // ── Server-side facts ───────────────────────────────────────────────────────
@@ -289,8 +318,10 @@ function buildShareEmail(
 ): { subject: string; html: string } {
   const progressUrl = `${APP_URL}/parent/${studentId}`;
   const esc = escapeHtml; // shorthand
-  // Subject is plain text (no escaping); everything in the HTML body is escaped.
-  const plainName = rawName.replace(/[\r\n]+/g, ' ').trim() || 'Your child';
+  // The name is free text a child typed: emailSafeName keeps it short, on one
+  // line, and never link-like ("Your child" instead). Subject is plain text;
+  // everything in the HTML body is escaped.
+  const plainName = emailSafeName(rawName);
   const name = esc(plainName);
   const date = esc(todayLabel());
 

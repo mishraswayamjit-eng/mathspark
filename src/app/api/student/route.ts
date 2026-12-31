@@ -5,6 +5,7 @@ import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { logError } from '@/lib/logger';
+import { noteParentEmailChanged, normaliseEmail } from '@/lib/shareEmailGuard';
 import bcrypt from 'bcryptjs';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -65,6 +66,7 @@ export async function PATCH(req: Request) {
     // Not accepted (CLAUDE.md rule 8: no phone number or location for a child):
     // `parentWhatsApp` and `city` in a body are ignored. The columns stay.
     const data: Record<string, unknown> = {};
+    let emailChanged = false;
 
     // PIN update — must be exactly 4 digits. Clearing is NOT allowed: a PIN is
     // mandatory, so an account can only ever change to a new valid PIN.
@@ -109,6 +111,15 @@ export async function PATCH(req: Request) {
         return NextResponse.json({ error: 'Enter a valid parent email address.' }, { status: 400 });
       }
       data.parentEmail = email || null;
+      // A change to a new address starts the share-email cooling-off (see
+      // shareEmailGuard.ts). Saving the same address again does not.
+      if (email) {
+        const before = await prisma.student.findUnique({
+          where:  { id: studentId },
+          select: { parentEmail: true },
+        });
+        emailChanged = normaliseEmail(before?.parentEmail ?? '') !== email;
+      }
     }
     if (typeof body.name !== 'undefined') {
       const n = (body.name ?? '').trim().slice(0, 50);
@@ -180,6 +191,7 @@ export async function PATCH(req: Request) {
     }
 
     await prisma.student.update({ where: { id: studentId }, data });
+    if (emailChanged) noteParentEmailChanged(studentId);
     return NextResponse.json({ success: true });
   } catch (err) {
     if (err instanceof ValidationError) {
