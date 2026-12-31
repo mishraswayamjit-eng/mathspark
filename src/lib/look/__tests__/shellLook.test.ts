@@ -2,13 +2,13 @@ import { describe, expect, it, vi } from 'vitest';
 import * as React from 'react';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { readFileSync } from 'fs';
+import { readdirSync, readFileSync, statSync } from 'fs';
 import path from 'path';
 
 // With LOOK_CHOOSER off nothing may change for children: <html> carries no data-look
 // (look.test.ts checks lookHtmlAttributes and the root layout's <html>), and the app shell's
 // own data-look says "notebook" whatever the cookie held. This file covers the shell, and
-// that the root layout feeds the switch into both.
+// where the switch and the cookie are read (root layout: switch only; app layout: both).
 
 Object.assign(globalThis, { React });
 
@@ -42,13 +42,47 @@ describe('the app shell and LOOK_CHOOSER', () => {
     expect(shellLook(shell('notebook', true))).toBe('notebook');
   });
 
-  it('the root layout reads the switch once and hands it to both <html> and the provider', () => {
-    const src = readFileSync(path.join(process.cwd(), 'src/app/layout.tsx'), 'utf8');
+  // Owner decision (31 Dec 2026): pages outside the app are always Notebook and never read
+  // the look cookie (so the front door can be prerendered). The child's look is read in the
+  // app's layout only (src/components/shell/AppLook.tsx).
+  const code = (rel: string) => readFileSync(path.join(process.cwd(), rel), 'utf8').replace(/\/\/.*$/gm, '');
+
+  it('the root layout reads only the switch, never the cookie, and puts its default on <html>', () => {
+    const src = code('src/app/layout.tsx');
     expect(src).toContain('const chooserOn = isLookChooserOn();');
-    expect(src).toContain('const look = getLook();');
-    expect(src).toContain('<html lang="en" {...lookHtmlAttributes(chooserOn, look)}>');
-    expect(src).toContain('<LookProvider initialLook={look} chooserOn={chooserOn} chosen={hasChosenLook()}>');
-    // No other way onto <html>: the only data-look in the root layout is the comment.
-    expect(src.replace(/\/\/.*$/gm, '')).not.toMatch(/data-look/);
+    expect(src).toContain('<html lang="en" {...lookHtmlAttributes(chooserOn, DEFAULT_LOOK)} suppressHydrationWarning>');
+    expect(src).not.toMatch(/\b(?:getLook|hasChosenLook|LookProvider|cookies|headers)\b/);
+    expect(src).not.toMatch(/look\/server/);
+    // No other way onto <html>.
+    expect(src).not.toMatch(/data-look/);
+  });
+
+  it("the app's layout reads the child's look and hands it to the provider and to <html>", () => {
+    const look = code('src/components/shell/AppLook.tsx');
+    expect(look).toContain('const chooserOn = isLookChooserOn();');
+    expect(look).toContain('const look = getLook();');
+    expect(look).toContain('<LookProvider initialLook={look} chooserOn={chooserOn} chosen={hasChosenLook()}>');
+    expect(look).toContain("document.documentElement.setAttribute('data-look',${JSON.stringify(look)})");
+    expect(code('src/app/(app)/layout.tsx')).toContain('<AppLook>');
+  });
+
+  it('no page or layout outside the app reads the look cookie', () => {
+    const appDir = path.join(process.cwd(), 'src/app');
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const full = path.join(dir, name);
+        if (statSync(full).isDirectory()) {
+          if (dir === appDir && (name === '(app)' || name === 'api')) continue;
+          walk(full);
+        } else if (/\.tsx?$/.test(name)) files.push(full);
+      }
+    };
+    walk(appDir);
+    expect(files.length).toBeGreaterThan(3);
+    for (const f of files) {
+      const src = readFileSync(f, 'utf8').replace(/\/\/.*$/gm, '');
+      expect(src, f).not.toMatch(/look\/server|\bgetLook\b|\bhasChosenLook\b|AppLook/);
+    }
   });
 });

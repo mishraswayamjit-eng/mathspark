@@ -6,9 +6,9 @@ import SessionProvider from '@/components/SessionProvider';
 import { Analytics } from '@vercel/analytics/next';
 import localFont from 'next/font/local';
 import { SITE_URL } from '@/lib/siteUrl';
-import { getLook, hasChosenLook } from '@/lib/look/server';
+import { SITE_NAME, rootRobots, seoConfig } from '@/lib/seo/site';
 import { isLookChooserOn, lookHtmlAttributes } from '@/lib/look/switch';
-import { LookProvider } from '@/lib/look/LookProvider';
+import { DEFAULT_LOOK } from '@/lib/look/looks';
 
 // Fonts are self-hosted: see ./fonts.css (no request to Google Fonts at build time).
 //
@@ -60,8 +60,16 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
+// Search: every page is `noindex` unless it is a published route, which sets its own
+// index/follow and preferred address (publishedPageMetadata in src/lib/seo/site.ts).
+// Absolute links (the share image) resolve against the public origin when
+// NEXT_PUBLIC_SITE_URL is set, else the app's own address as before. The preferred
+// address is never set here: a layout's would be inherited by every page under it.
+const seo = seoConfig();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(seo.origin ?? SITE_URL),
+  robots: rootRobots(),
   title: {
     default: 'MathSpark — Maths Practice & IPM Prep',
     template: '%s | MathSpark',
@@ -79,6 +87,7 @@ export const metadata: Metadata = {
     description: 'Adaptive maths practice and IPM exam prep for Grades 4–5. Child-safe.',
     type: 'website',
     locale: 'en_IN',
+    siteName: SITE_NAME,
   },
   twitter: {
     card: 'summary_large_image',
@@ -86,18 +95,18 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // The child's look (src/lib/look/), drawn on the server so the first paint is
-  // right. With LOOK_CHOOSER off this is always Notebook, no cookie is read and
-  // <html> carries no data-look (exactly as before looks existed).
+  // Owner decision (31 Dec 2026): pages outside the app are always Notebook, so the
+  // root layout never reads the look cookie and the front door can be prerendered.
+  // <html> gets the switch's default only (no data-look with LOOK_CHOOSER off, exactly
+  // as before looks existed). Inside the app, src/components/shell/AppLook.tsx reads the
+  // child's look and puts it on <html> before paint; suppressHydrationWarning is for that
+  // one attribute, which the page may change before React starts.
   const chooserOn = isLookChooserOn();
-  const look = getLook();
   return (
-    <html lang="en" {...lookHtmlAttributes(chooserOn, look)}>
+    <html lang="en" {...lookHtmlAttributes(chooserOn, DEFAULT_LOOK)} suppressHydrationWarning>
       <body className={`${nunito.variable} ${fredoka.variable} ${hand.variable} bg-paper text-ink min-h-screen font-sans`}>
         <SessionProvider>
-          <LookProvider initialLook={look} chooserOn={chooserOn} chosen={hasChosenLook()}>
-            {children}
-          </LookProvider>
+          {children}
           <Analytics />
         </SessionProvider>
       </body>

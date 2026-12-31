@@ -1,4 +1,5 @@
 import AppShell from '@/components/shell/AppShell';
+import AppLook from '@/components/shell/AppLook';
 import SparkyWidget from '@/components/SparkyWidget';
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar';
 import AddToHomeScreen from '@/components/AddToHomeScreen';
@@ -36,21 +37,24 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     }
   }
 
+  // AppLook: the child's look (the cookie), for the app only; pages outside (app) are always Notebook.
   return (
-    <StudentProvider initialStudent={student}>
-      {/* The responsive shell: bottom tabs, tablet rail or laptop sidebar, and the
-          legacy page column (see src/components/shell/AppShell.tsx). */}
-      <AppShell
-        overlays={
-          <>
-            <SparkyWidget />
-            <AddToHomeScreen />
-            <ServiceWorkerRegistrar />
-          </>
-        }
-      >
-        {children}
-      </AppShell>
-    </StudentProvider>
+    <AppLook>
+      <StudentProvider initialStudent={student}>
+        {/* The responsive shell: bottom tabs, tablet rail or laptop sidebar, and the
+            legacy page column (see src/components/shell/AppShell.tsx). */}
+        <AppShell
+          overlays={
+            <>
+              <SparkyWidget />
+              <AddToHomeScreen />
+              <ServiceWorkerRegistrar />
+            </>
+          }
+        >
+          {children}
+        </AppShell>
+      </StudentProvider>
+    </AppLook>
   );
 }

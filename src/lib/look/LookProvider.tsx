@@ -1,13 +1,15 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { DEFAULT_LOOK, LOOK_NAMES, isLook, type Look } from './looks';
 import { browserDevice, createLookKeeper, type LookKeeper } from './keep';
 
 // The look on the client. The server decides the look (getLook() in ./server.ts)
-// and hands it to <LookProvider> in the root layout; client components read it
-// with useLook(). Nothing on the client reads the cookie.
+// and hands it to <LookProvider> in the app's layout (src/components/shell/AppLook.tsx,
+// used by src/app/(app)/layout.tsx); client components read it with useLook(). Nothing
+// on the client reads the cookie. Outside the app (the front door, pricing, the root
+// not-found page) there is no provider: useLook() says Notebook, chooser off.
 //
 //   const { look, setLook, chooserOn } = useLook();
 //   await setLook('world');   // true when the choice holds on this device
@@ -72,6 +74,9 @@ type DocumentWithViewTransition = Document & {
 
 const FADE_MS = 200;
 
+// useLayoutEffect in the browser (runs before paint), nothing on the server.
+const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 /** Runs `update` (which must change the DOM synchronously) inside a 200ms cross-fade when allowed. */
 function withCrossFade(update: () => void): void {
   const doc = document as DocumentWithViewTransition;
@@ -120,6 +125,17 @@ export function LookProvider({ initialLook, chooserOn, chosen: chosenAtStart = f
     if (!keeper.current) keeper.current = createLookKeeper({ device: browserDevice(), kept: keptAtStart.current });
     return keeper.current;
   }, []);
+
+  // <html> carries the look while the app is on screen. On a full load AppLook's script
+  // has set it already; on a move into the app without a reload (from the front page,
+  // which is always Notebook) this sets it before paint. Leaving the app puts the
+  // default back, so the pages outside it are Notebook again.
+  useBeforePaint(() => {
+    if (!chooserOn) return;
+    const root = document.documentElement;
+    root.setAttribute('data-look', shown.current);
+    return () => root.setAttribute('data-look', DEFAULT_LOOK);
+  }, [chooserOn]);
 
   // A save that never got its answer (offline, or the tab closed first) is re-sent quietly.
   useEffect(() => {

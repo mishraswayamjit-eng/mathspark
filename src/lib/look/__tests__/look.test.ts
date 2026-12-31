@@ -173,11 +173,11 @@ describe('the <html> element', () => {
     expect(htmlTag(lookHtmlAttributes(true, 'world'))).toBe('<html lang="en" data-look="world">');
   });
 
-  it('the root layout spreads lookHtmlAttributes onto <html> and nothing else changes there', async () => {
+  it('the root layout spreads lookHtmlAttributes (the default look: it never reads the cookie) onto <html>', async () => {
     const fs = await import('fs');
     const path = await import('path');
     const src = fs.readFileSync(path.resolve(__dirname, '../../../app/layout.tsx'), 'utf8');
-    expect(src).toContain('<html lang="en" {...lookHtmlAttributes(chooserOn, look)}>');
+    expect(src).toContain('<html lang="en" {...lookHtmlAttributes(chooserOn, DEFAULT_LOOK)} suppressHydrationWarning>');
   });
 });
 
