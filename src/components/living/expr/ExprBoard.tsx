@@ -11,6 +11,7 @@ import {
   earlierRows, earlierShare, madeNow, pictureFor, seenBox, stageIsOn,
 } from '../FlowBoard';
 import NumberStrip from './NumberStrip';
+import { phoneCamera } from '../phoneCamera';
 
 /**
  * The expressions board: the equals ladder (Living Maths, design V1).
@@ -61,12 +62,12 @@ const BASE_PX = 36;
  * The smallest size a line is shrunk to before it wraps instead: a longer line breaks after
  * a sign onto an indented continuation line, at READ_PX, so the working stays readable.
  */
-const WRAP_BELOW_PX = 18;
+const WRAP_BELOW_PX = 20;
 const READ_PX = 20;
 /** Only if a single piece between signs is still too wide does the board shrink further. */
 const MIN_PX = 15;
 /** Working notes are 0.62 of the line size, but never smaller than this on a phone. */
-const NOTE_MIN_PX = 14;
+const NOTE_MIN_PX = 20;
 const notePx = (px: number, stage = false) => Math.max(stage ? STAGE_MIN_PX : NOTE_MIN_PX, Math.round(px * 0.62));
 /** On the stage a long line wraps (after a sign) rather than going under this, and wraps at READ_STAGE_PX. */
 const WRAP_BELOW_STAGE_PX = 30;
@@ -251,7 +252,9 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
     });
     settled.observe(board);
     let live = true;
-    document.fonts?.ready.then(() => { if (live) cameraRef.current?.(); });
+    // The display font may arrive after the first fit, which then measured a wider stand-in:
+    // fit again with the real font (so a long line is not left smaller than it need be).
+    document.fonts?.ready.then(() => { if (live) { fit(); cameraRef.current?.(); } });
     return () => {
       live = false;
       ro.disconnect();
@@ -445,8 +448,12 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       const e = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
       e.setAttribute('cx', String(b.x + b.w / 2));
       e.setAttribute('cy', String(b.y + b.h / 2));
-      e.setAttribute('rx', String(b.w / 2 + fontPx * 0.45));
-      e.setAttribute('ry', String(b.h / 2 + fontPx * 0.25));
+      // Close at the sides, so the ring never reaches the "=" before the answer; just tall
+      // enough for the digits' corners to stay inside it.
+      const rx = b.w / 2 + fontPx * 0.24;
+      const side = Math.min(0.95, b.w / 2 / rx);
+      e.setAttribute('rx', String(rx));
+      e.setAttribute('ry', String(Math.max(b.h / 2 + fontPx * 0.12, (fontPx * 0.42) / Math.sqrt(1 - side * side))));
       e.setAttribute('fill', 'none');
       e.setAttribute('stroke', 'var(--color-success)');
       e.setAttribute('stroke-width', String(Math.max(3, fontPx * 0.09)));
@@ -471,6 +478,36 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
       let target = onStage
         ? Math.min(stageH * 0.25, Math.max(stageH - boardH - 8, stageH * 0.55 - (rb.y + rb.h / 2)))
         : Math.max(Math.min(0, stageH - boardH - 8), Math.min(0, stageH * 0.66 - (rb.y + rb.h / 2)));
+      if (!onStage) {
+        // On a phone: the line being worked on (with room for a working note over it) always;
+        // the line before while nothing is written on the new line yet; during the check, the
+        // ringed answer and the check lines; and no line left cut in half at the top.
+        const noteRoom = notePx(fontPx) * 1.15 + 6;
+        const band = (l: number, notes: boolean) => {
+          const r = rowEl(l);
+          if (!r) return null;
+          const b = boxOf(r);
+          return { top: b.y - (notes ? noteRoom : 0), bottom: b.y + b.h };
+        };
+        const lineNotes = (l: number) => Array.from(state.notes.values()).some((n) => n.line === l);
+        const written = cursor.line !== state.current || scene.lines[cursor.line].frames.slice(0, cursor.frame + 1).some((f) => (f.show ?? []).length > 0);
+        const wish: { top: number; bottom: number }[] = [];
+        const before = band(state.current - 1, lineNotes(state.current - 1));
+        if (!written && before) wish.push(before);
+        if (kinds[state.current] === 'check') {
+          const answer = Math.max(-1, ...Array.from(state.rings));
+          for (let l = state.current - 1; l >= Math.max(0, answer); l--) {
+            const b = band(l, false);
+            if (b) wish.push({ top: b.top, bottom: rb.y + rb.h });
+          }
+        }
+        if (before) wish.push(before);
+        const rows: { top: number; bottom: number }[] = [];
+        const first = board.firstElementChild;
+        if (first && scene.given && scene.given.length > 0) { const g = boxOf(first); rows.push({ top: g.y, bottom: g.y + g.h }); }
+        for (let l = 0; l < state.current; l++) { const b = band(l, lineNotes(l)); if (b) rows.push(b); }
+        return phoneCamera({ want: target, viewH: stageH, must: { top: rb.y - noteRoom, bottom: rb.y + rb.h }, wish, rows });
+      }
       if (onStage) {
         // The next line's place stays in view too: a missed answer is drawn there.
         const next = rowEl(state.current + 1);
@@ -751,7 +788,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
         if (stageOn) {
           return <span className="font-sans font-bold text-success whitespace-nowrap" style={{ fontSize: `max(${STAGE_MIN_PX}px, 0.4em)` }}>check</span>;
         }
-        return <span className="font-sans font-bold uppercase tracking-wider text-success whitespace-nowrap" style={{ fontSize: 'max(11px, 0.34em)' }}>check</span>;
+        return <span className="font-sans font-bold text-success whitespace-nowrap" style={{ fontSize: `max(${NOTE_MIN_PX}px, 0.4em)` }}>check</span>;
       }
     }
     return <span>=</span>;
@@ -797,15 +834,17 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
   const jobNow = jobs[state.current] ?? null;
 
   const strip = scene.numberLine;
-  const height = strip
-    ? size === 'compact' ? 'h-[18rem] sm:h-[22rem]' : 'h-[24rem] sm:h-[28rem]'
-    : size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]';
+  // As tall as the box says (--board-h); the old phone heights stand in where no box says.
+  const fallbackH = strip
+    ? size === 'compact' ? '18rem' : '24rem'
+    : size === 'compact' ? '14rem' : '20rem';
   return (
     <div className="lm-board" data-board-fit="stage">
       <style>{STAGE_CSS}</style>
       <div
         ref={frameRef}
-        className={`lm-frame ${ladder ? `lm-has-pic ${band ? 'lm-band' : ''}` : ''} flex flex-col ${height} ${stageOn ? 'bg-paper' : ''}`}
+        className={`lm-frame ${ladder ? `lm-has-pic ${band ? 'lm-band' : ''}` : ''} flex flex-col ${stageOn ? 'bg-paper' : ''}`}
+        style={{ height: `var(--board-h, ${fallbackH})` }}
         role="img"
         aria-label={strip ? `Working out ${scene.title}, one step at a time, with hops on a number line` : `Working out ${scene.title}, one step at a time`}
       >
@@ -817,7 +856,7 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
                   band ? 'flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 px-3 py-2' : 'w-full max-w-[17rem] p-3'
                 }`}
               >
-                <p className={`font-display text-title text-topic-algebra-deep ${band ? '' : 'mb-2'}`}>Which part first?</p>
+                <p className={`font-display text-heading text-topic-algebra-deep ${band ? '' : 'mb-2'}`}>Which part first?</p>
                 <ol className={band ? 'flex flex-wrap items-center justify-center gap-1' : 'space-y-2'}>
                   {rungs.map((r, i) => {
                     const on = jobNow === r.rung;
@@ -828,11 +867,11 @@ export default function ExprBoard({ scene, cursor, cursorKey, animate, reducedMo
                           on ? 'border-ink bg-card' : 'border-transparent'
                         }`}
                       >
-                        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 font-sans text-body font-extrabold ${on ? 'border-ink bg-ink text-white' : 'border-line bg-card text-ink-muted'}`}>
+                        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 font-sans text-heading font-extrabold ${on ? 'border-ink bg-ink text-white' : 'border-line bg-card text-ink-muted'}`}>
                           {i + 1}
                         </span>
                         <span
-                          className={`font-display ${band ? 'text-title' : 'text-heading'} ${on ? 'hl mint hl-wipe' : 'text-ink-muted'}`}
+                          className={`font-display text-heading ${on ? 'hl mint hl-wipe' : 'text-ink-muted'}`}
                           style={on ? { color: INK[r.ink] } : undefined}
                         >
                           {r.label}

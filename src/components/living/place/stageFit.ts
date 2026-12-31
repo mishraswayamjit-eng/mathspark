@@ -42,16 +42,20 @@ export interface StageFit {
  * (down to 26 px digits). When even that would not fit, the board is drawn at its phone
  * size (30 px digits) and the camera scrolls, as on a phone.
  */
+/** The phone header: the period names over the column names, each line 20 px type. */
+export const PHONE_HEAD_H = 50;
+/** The smallest phone cell sized from the height: its digits are 20 px (0.66 of the cell). */
+export const PHONE_MIN_CELL = 31;
+
 export function stageFit(scene: PlaceScene, stageW: number, stageH: number, onStage: boolean): StageFit {
-  // Options side by side are compared with each other, so on a phone they all stay in view
-  // (each row is its lane and cell, about 1.55 cells; the header and the foot about 1.35).
-  const options = scene.rows.filter((r) => r.role === 'option').length;
-  const phoneCell = options > 0
-    ? Math.min(Math.floor(stageH / 6.6), Math.floor((stageH - 4) / (1.35 + 1.55 * options)))
-    : Math.floor(stageH / 6.6);
+  const L = placeLayout(scene, 1e6, MAX_CELL);
+  // On a phone the cell is as big as lets the tallest piece of working (a whole column sum,
+  // the options side by side, or the rows a line works on) show under the header at once,
+  // down to 20 px digits; below that the camera scrolls. Never bigger than a sixth of the box.
+  const byRoom = Math.floor(((stageH - PHONE_HEAD_H - 4) * MAX_CELL) / Math.max(1, tallestSum(scene, L) + (L.trayH ? Math.round(MAX_CELL * 0.35) + L.trayH : 0) + Math.round(MAX_CELL * 0.3)));
+  const phoneCell = Math.max(PHONE_MIN_CELL, Math.min(Math.floor(stageH / 6.6), byRoom));
   const phone: StageFit = { k: 1, stageW, stageH, avail: Math.max(240, stageW - 8), maxCell: phoneCell };
   if (!onStage || stageW <= 0 || stageH <= 0) return phone;
-  const L = placeLayout(scene, 1e6, MAX_CELL);
   const byWidth = (MAX_CELL * (stageW - 8)) / L.width;
   const tallest = tallestSum(scene, L);
   // A tray of digits under the rows stays in view with them.

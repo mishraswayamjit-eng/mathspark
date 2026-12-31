@@ -308,7 +308,8 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
   /** A digit tried that did not work fades once the next try begins. */
   const spent = (r: DigitRow) =>
     (r.kind === 'try' || r.kind === 'fact') && r.digit !== undefined && missedDigits.has(r.digit) && state.current > (rowLine.get(r.id) ?? Infinity);
-  const heightClass = size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]';
+  // At phone size the board takes the box's height (--board-h), so a taller box shows more.
+  const phoneH = `var(--board-h, ${size === 'compact' ? '14rem' : '20rem'})`;
   const pinId = pinned(scene);
   const pinNum = pinId ? scene.numbers.find((n) => n.id === pinId) : undefined;
   const label = scene.mode === 'which'
@@ -328,8 +329,8 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
   return (
     <div
       ref={stageRef}
-      className={stage ? `relative overflow-hidden bg-paper ${COMPARING.scope}` : `relative overflow-hidden ${heightClass}`}
-      style={stage ? { width: '100%', height: 'var(--board-h)' } : undefined}
+      className={stage ? `relative overflow-hidden bg-paper ${COMPARING.scope}` : 'relative overflow-hidden'}
+      style={stage ? { width: '100%', height: 'var(--board-h)' } : { height: phoneH }}
       data-board-fit={stage ? 'stage' : undefined}
       data-layout={stage ? 'stage' : undefined}
       role="img"

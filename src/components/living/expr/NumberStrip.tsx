@@ -31,7 +31,7 @@ import type { LivingBoardProps } from '../boardViews';
 
 const PAD_1 = 16;
 const AXIS_Y_1 = 52;
-const HEIGHT_1 = 76;
+const HEIGHT_1 = 80;
 /** How much bigger the stage strip is. */
 const BIG_K = 1.55;
 
@@ -150,7 +150,6 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
   for (let v = min; v <= max; v += step) ticks.push(v);
   // Number the ticks that fit (always 0), leaving room round the marker's own label.
   const gap = ticks.length > 1 ? (width - 2 * PAD) / (ticks.length - 1) : width;
-  const every = [1, 2, 5, 10].find((k) => gap * k >= 22 * K) ?? 10;
   // The pins' labels: below the axis, or above it when the one before is too close.
   const pinLabels: Array<{ v: number; above: boolean }> = [];
   {
@@ -220,6 +219,25 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
   }, [miss, scene]);
   const wrongTo = wrong ? wrong.to : null;
 
+  // The tick labels, all READ px (a child reads them too): every tick when they fit, else every
+  // second, fifth or tenth one; the two ends and 0 always. A label never comes closer to another
+  // (or to the marker's, a ghost's or a pin's) than their half-widths and a little room; the
+  // marker's own label stands in for the ticks close by.
+  const labelW = (v: number) => (String(Math.abs(v)).length + (v < 0 ? 1 : 0)) * READ * 0.6 + 4;
+  const widest = Math.max(...ticks.map(labelW), 1);
+  const every = [1, 2, 5, 10, 20, 50].find((k) => gap * k >= widest + 6) ?? 50;
+  const tickLabels = new Set<number>();
+  {
+    const busy = [markerAt, wrongTo, ...pinLabels.filter((p) => !p.above).map((p) => p.v)].filter((b): b is number => b !== null);
+    const clear = (v: number, others: number[]) => others.every((o) => o === v || Math.abs(x(v) - x(o)) >= (labelW(v) + labelW(o)) / 2 + 6);
+    const forced = [min, max, ...(min <= 0 && 0 <= max ? [0] : [])];
+    const regular = ticks.filter((v) => Math.round(v / step) % every === 0);
+    for (const v of [...forced, ...regular]) {
+      if (tickLabels.has(v) || busy.includes(v)) continue;
+      if (clear(v, busy) && clear(v, Array.from(tickLabels))) tickLabels.add(v);
+    }
+  }
+
   useLayoutEffect(() => {
     const g = missRef.current;
     if (!g || !wrong || width === 0) return;
@@ -267,14 +285,12 @@ export default function NumberStrip({ scene, strip, cursor, cursorKey, animate, 
           <line x1={PAD - 6 * K} y1={AXIS_Y} x2={width - PAD + 6 * K} y2={AXIS_Y} stroke="var(--color-line)" strokeWidth={2 * K} strokeLinecap="round" />
           {ticks.map((v) => {
             const zero = v === 0;
-            // The marker's own label (and a ghost's) stands in for the tick labels close by.
-            const busy = [markerAt, wrongTo, ...pinLabels.filter((p) => !p.above).map((p) => p.v)].filter((b): b is number => b !== null);
-            const labelled = (v / step) % every === 0 && busy.every((b) => Math.abs(x(v) - x(b)) >= ROOM);
+            const labelled = tickLabels.has(v);
             return (
               <g key={v}>
                 <line x1={x(v)} x2={x(v)} y1={AXIS_Y - (zero ? 7 : 4) * K} y2={AXIS_Y + (zero ? 7 : 4) * K} stroke={zero ? 'var(--color-ink)' : 'var(--color-ink-muted)'} strokeWidth={(zero ? 2 : 1) * K} />
                 {labelled && (
-                  <text x={x(v)} y={AXIS_Y + 19 * K} textAnchor="middle" fontSize={11 * K} fill={zero ? 'var(--color-ink)' : 'var(--color-ink-muted)'} fontWeight={zero ? 700 : 400}>
+                  <text x={x(v)} y={UNDER} textAnchor="middle" fontSize={READ} fill={zero ? 'var(--color-ink)' : 'var(--color-ink-muted)'} fontWeight={zero ? 700 : 500}>
                     {v < 0 ? '−' + Math.abs(v) : v}
                   </text>
                 )}

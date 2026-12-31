@@ -287,7 +287,8 @@ export default function DivBoard({ scene, cursor, cursorKey, animate, reducedMot
 
   // ── Drawing ──
   const lit = (k: string) => state.lifts.has(k);
-  const heightClass = size === 'compact' ? 'h-[14rem] sm:h-[18rem]' : 'h-[20rem] sm:h-[24rem]';
+  // At phone size the board takes the box's height (--board-h), so a taller box shows more.
+  const phoneH = `var(--board-h, ${size === 'compact' ? '14rem' : '20rem'})`;
   const writing = (l: number) => stage && l === state.current && (state.visible.get(l)?.size ?? 0) > 0;
   const rowFade = (l: number) => (l >= state.current - 1 ? 1 : 0.7);
   // What the current move touches (data-now: the developer story checks it is in view).
@@ -312,8 +313,8 @@ export default function DivBoard({ scene, cursor, cursorKey, animate, reducedMot
   return (
     <div
       ref={stageRef}
-      className={stage ? `relative overflow-hidden bg-paper ${COMPARING.scope}` : `relative overflow-hidden ${heightClass}`}
-      style={stage ? { width: '100%', height: 'var(--board-h)' } : undefined}
+      className={stage ? `relative overflow-hidden bg-paper ${COMPARING.scope}` : 'relative overflow-hidden'}
+      style={stage ? { width: '100%', height: 'var(--board-h)' } : { height: phoneH }}
       data-board-fit={stage ? 'stage' : undefined}
       data-layout={stage ? 'stage' : undefined}
       role="img"

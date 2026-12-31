@@ -79,7 +79,13 @@ function segmentStarts(row: LineRow): number[] {
 /** The box round characters [span.start, span.end) of a line, relative to `origin`. */
 function spanRect(textEl: Element, row: LineRow, span: Span, origin: DOMRect): Rect | null {
   const segs = textEl.querySelectorAll('[data-seg]');
-  const starts = segmentStarts(row);
+  // Each piece of the line says where it starts (WorkingBoard cuts a line round a ring too);
+  // without that, the pieces are the left side, the equals sign and the right side.
+  const fixed = segmentStarts(row);
+  const starts = Array.from(segs).map((el, i) => {
+    const at = el.getAttribute('data-start');
+    return at !== null && at !== '' ? Number(at) : fixed[i] ?? Infinity;
+  });
   let left = Infinity;
   let top = Infinity;
   let right = -Infinity;
@@ -169,9 +175,10 @@ export function measureBoard(root: HTMLElement, model: BoardModel, stageHeight?:
     let left = (width - w) / 2;
     if (!wrap && row.eq >= 0) {
       const segs = textEl.querySelectorAll('[data-seg]');
-      if (segs.length >= 2) {
+      const eqEl = textEl.querySelector('[data-eq]') ?? (segs.length >= 2 ? segs[1] : null);
+      if (eqEl) {
         const textBox = textEl.getBoundingClientRect();
-        const eqBox = segs[1].getBoundingClientRect();
+        const eqBox = eqEl.getBoundingClientRect();
         left = axis - (eqBox.left + eqBox.width / 2 - textBox.left);
       }
     }
