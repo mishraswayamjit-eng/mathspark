@@ -38,7 +38,7 @@ export const CHOICE_OFF = 'bg-card border-line text-ink hover:border-line-strong
 /** A drawn icon on a small tile: how a settings row starts. */
 export function RowIcon({ name, tone }: { name: IconName; tone: IconTone }) {
   return (
-    <span className="w-12 h-12 rounded-tile border-2 border-line bg-soft grid place-items-center text-ink shrink-0" aria-hidden="true">
+    <span className="w-12 h-12 rounded-tile border-2 border-[color:var(--card-line)] bg-soft grid place-items-center text-ink shrink-0" aria-hidden="true">
       <Icon name={name} size={28} tone={tone} />
     </span>
   );
@@ -136,7 +136,7 @@ export function MeCard({
       <div className="flex items-center gap-4">
         {/* The avatar colour is the child's own (stored as a colour value), so it has to be set inline. */}
         <div
-          className={`w-20 h-20 rounded-full flex items-center justify-center font-display text-display ${initialOnColour(avatarColor)} border-2 border-line-strong shadow-hard-sm shrink-0 tab:w-24 tab:h-24`}
+          className={`w-20 h-20 rounded-full flex items-center justify-center font-display text-display ${initialOnColour(avatarColor)} border-2 border-[color:var(--color-sticker-edge)] shadow-hard-sm shrink-0 tab:w-24 tab:h-24`}
           style={{ backgroundColor: avatarColor }}
           aria-hidden="true"
         >
@@ -453,7 +453,7 @@ export function ParentsSection({
         </div>
         {/* One tap must not switch the whole app to another grade: ask first. */}
         {pendingGrade !== null && (
-          <div className="mt-3 rounded-control border-2 border-line-strong bg-hint p-3" role="alertdialog" aria-label="Change grade">
+          <div className="mt-3 rounded-control border-2 border-[color:var(--card-line-strong)] bg-hint p-3" role="alertdialog" aria-label="Change grade">
             <p className="font-display text-title text-hint-ink">{`Change to Grade ${pendingGrade}?`}</p>
             <p className="text-label text-hint-ink mt-0.5">
               {`Topics and practice will switch to Grade ${pendingGrade}. Everything done so far is kept.`}
@@ -492,7 +492,7 @@ export function ProfileToast({ toast }: { toast: { msg: string; ok: boolean } | 
     <div role="status" aria-live="polite">
       {toast ? (
         <div
-          className={`fixed top-4 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-[80] max-w-[calc(100vw_-_32px)] px-5 py-3 rounded-full border-2 border-line-strong shadow-hard-sm font-extrabold text-label text-white animate-slide-down pointer-events-none ${toast.ok ? 'bg-success' : 'bg-retry'}`}
+          className={`fixed top-4 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-[80] max-w-[calc(100vw_-_32px)] px-5 py-3 rounded-full border-2 border-[color:var(--fill-outline)] shadow-hard-sm font-extrabold text-label text-white animate-slide-down pointer-events-none ${toast.ok ? 'bg-success' : 'bg-retry'}`}
         >
           {toast.msg}
         </div>
