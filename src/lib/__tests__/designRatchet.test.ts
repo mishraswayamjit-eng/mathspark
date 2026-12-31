@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'fs';
 import path from 'path';
+import { DRAWING_CODE, isLookAware } from './lookPaths';
 
 /**
  * Keeps the screens on the design system (design/DESIGN.md).
@@ -225,4 +226,146 @@ describe('design ratchet: Notebook look', () => {
     expect(probe(`fill="#1d2a4d" stroke='#fff' bg-[#c9c6ff80]`)).toBe(3);
     expect(probe(`href="#main-content" &#123; a#bad`)).toBe(0);
   });
+});
+
+// ── Two looks guards (W0-e, design/DESIGN.md "Two looks") ────────────────────
+// Things the Notebook look used to write into screens, which would stay Notebook in every
+// look. W0-a moved most of them into tokens and parts; these keep the rest from growing.
+// Each count may only go DOWN. They walk .ts as well as .tsx (class tables live in .ts too),
+// skip tests, and allow the look-aware paths (src/lib/__tests__/lookPaths.ts), where a part
+// may draw each look its own way.
+
+const ALL_CODE = files2(path.join(process.cwd(), 'src'))
+  .filter((f) => !/[\\/]__tests__[\\/]/.test(f))
+  .map((f) => ({ file: f.split(path.sep).join('/'), rel: path.relative(process.cwd(), f).split(path.sep).join('/'), text: stripComments(readFileSync(f, 'utf8')) }));
+
+function files2(dir: string, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    const full = path.join(dir, name);
+    if (statSync(full).isDirectory()) files2(full, out);
+    else if (/\.tsx?$/.test(full) && !/\.d\.ts$/.test(full)) out.push(full);
+  }
+  return out;
+}
+
+function countCode(re: RegExp, keep: (rel: string) => boolean): { n: number; where: string[] } {
+  let n = 0;
+  const where: string[] = [];
+  for (const { rel, text } of ALL_CODE) {
+    if (!keep(rel)) continue;
+    const m = text.match(re);
+    if (m) {
+      n += m.length;
+      where.push(`${rel} (${m.length})`);
+    }
+  }
+  return { n, where };
+}
+
+const isDrawing = (rel: string) => DRAWING_CODE.some((re) => re.test(rel));
+const isScreen = (rel: string) => !isLookAware(rel) && !isDrawing(rel);
+
+/** A class list in a string: lower-case utility-looking tokens, at least one with a dash. */
+function classStrings(text: string): string[] {
+  const out: string[] = [];
+  for (const m of Array.from(text.matchAll(/(['"`])((?:(?!\1)[^\n$])*)\1/g))) {
+    const tokens = m[2].trim().split(/\s+/);
+    if (tokens.length && tokens.every((t) => /^[a-z0-9:!\[\]\/._%&>()#,=-]+$/.test(t)) && tokens.some((t) => t.includes('-'))) out.push(m[2]);
+  }
+  return out;
+}
+
+/** The hand-made Notebook utilities in globals.css that do not follow the look. */
+const NOTEBOOK_UTILITY = /(?:^|\s)(?:tape|t2|stamp|note|dots|hl|hlw|hl-wipe)(?=\s|$)/g;
+
+const LOOK_RULES: Array<{ name: string; count: () => { n: number; where: string[] }; max: number; use: string }> = [
+  {
+    name: 'hex colour literals in .ts files (data tables, helpers)',
+    count: () => countCode(HEX, (rel) => rel.endsWith('.ts') && !/^src\/app\/api\//.test(rel) && !/^src\/lib\/(?:emailReport|parentLink)/.test(rel)),
+    max: MAX_HEX_TS(),
+    use: 'a token (var(--color-…), or a topic family from src/data/topicColors.ts); emails and API routes are exempt',
+  },
+  {
+    name: 'hex colour literals in drawing code (figures, diagrams, boards, Sparky)',
+    count: () => countCode(HEX, (rel) => isDrawing(rel) && rel.endsWith('.tsx')),
+    max: MAX_HEX_DRAWING(),
+    use: 'var(--color-…) in fill/stroke (SVG reads CSS variables), so the drawing follows the look',
+  },
+  {
+    name: 'font-hand in .ts class tables',
+    count: () => countCode(HAND, (rel) => rel.endsWith('.ts')),
+    max: MAX_HAND_TS(),
+    use: '<Note hand> (handwriting is for margin notes only)',
+  },
+  {
+    name: 'tilt (small rotate-*) written into screens',
+    count: () =>
+      countCode(/(?<![\w-])-?rotate-(?:1|2|3|6|12|\[-?\d+(?:\.\d+)?deg\])(?![\w-])|rotate\(-?(?:[1-9]|\d\.\d|1[0-5])(?:\.\d+)?deg\)/g, isScreen),
+    max: MAX_TILT(),
+    use: 'a part that tilts in the Notebook look only (TopicSticker tilt, Stamp, Note); chevrons turning 180 are fine',
+  },
+  {
+    name: 'hand-made Notebook utilities (tape, stamp, note, dots, hl, hlw) written into screens',
+    count: () => {
+      let n = 0;
+      const where: string[] = [];
+      for (const { rel, text } of ALL_CODE) {
+        if (!isScreen(rel)) continue;
+        const k = classStrings(text).reduce((a, s) => a + (s.match(NOTEBOOK_UTILITY) || []).length, 0);
+        if (k) { n += k; where.push(`${rel} (${k})`); }
+      }
+      return { n, where };
+    },
+    max: MAX_NOTEBOOK_UTILITY(),
+    use: 'the parts: <Card tape>, <Note>, <Stamp>, <MasteryDots>, <Highlight>',
+  },
+  {
+    name: 'the pencil filter (url(#rough)) outside the shared parts',
+    count: () => countCode(/url\(#rough\)/g, isScreen),
+    max: MAX_ROUGH(),
+    use: 'a part that draws the pencil line in the Notebook look only (PencilPath rough)',
+  },
+  {
+    name: 'graph paper or pencil hatching drawn by hand in screens (canvas-grid, linear-gradient)',
+    count: () => countCode(/(?<![\w-])(?:[\w-]+-)?canvas-grid\b|linear-gradient\(/g, (rel) => isScreen(rel) && rel.endsWith('.tsx') && rel !== 'src/app/global-error.tsx'),
+    max: MAX_PAPER(),
+    use: 'bg-paper (graph paper in Notebook, plain in Adventure) or ui-hatch (hatched in Notebook, solid in Adventure)',
+  },
+  {
+    name: 'the pink margin line outside the shell',
+    count: () => countCode(/(?<![\w-])(?:[\w-]+:)?(?:bg|border(?:-[trblxy])?|text|stroke|fill)-margin\b/g, isScreen),
+    max: MAX_MARGIN(),
+    use: 'nothing (the laptop margin line is drawn by the shell), or line / line-strong for a plain rule',
+  },
+];
+
+// Baselines, 31 Dec 2026 (W0-e, on world 835eada). Lower them as screens are cleaned; aim for 0.
+// HEX_TS 37: lessonTopics 21, topicColors 11 (the old topicColor() helper), conceptTrainers 4,
+//   useSparkyChat 1 (canvas fill for a photo).
+// HEX_DRAWING 141: diagrams 114, visuals/parts 11 (figure palette, mirrors ink-muted and success),
+//   Sparky 12, ScratchPad 1, SketchPad 1, GeometryBoard 1, teach board Marks 1.
+// TILT 2: NextUpCard's sticker badge (-rotate-[5deg]), ThenList's tick box (-rotate-3).
+// NOTEBOOK_UTILITY 3: AiExplainInline and MisconceptionPopup (`note`), HeroDemo (`tape`).
+// ROUGH 4: progressParts, HomeLayout, learnParts, LearnHub.
+// PAPER 2: progressParts' hatched bars, LivingBoardArt's grid lines (front door).
+// MARGIN 4: FlashCard 2, FlashcardsHub 1 (index-card rules), LivingBoardArt 1.
+function MAX_HEX_TS(): number { return 37; }
+function MAX_HEX_DRAWING(): number { return 141; }
+function MAX_HAND_TS(): number { return 0; }
+function MAX_TILT(): number { return 2; }
+function MAX_NOTEBOOK_UTILITY(): number { return 3; }
+function MAX_ROUGH(): number { return 4; }
+function MAX_PAPER(): number { return 2; }
+function MAX_MARGIN(): number { return 4; }
+
+describe('design ratchet: two looks', () => {
+  for (const rule of LOOK_RULES) {
+    it(`no new ${rule.name}`, () => {
+      const { n, where } = rule.count();
+      expect(
+        n,
+        `${rule.name}: found ${n}, allowed ${rule.max}. Use ${rule.use} instead. (If you removed some, lower the number in designRatchet.test.ts.)\n  ${where.join('\n  ')}`,
+      ).toBeLessThanOrEqual(rule.max);
+    });
+  }
 });
