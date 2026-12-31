@@ -13,68 +13,94 @@
  * line. Only transform and opacity are animated. With reduced motion every move simply
  * appears, finished.
  *
- * The geometry comes from src/lib/living/journey/board.ts, the same numbers the truth
- * rules check.
+ * What the board says, and that it can be drawn, come from src/lib/living/journey/board.ts,
+ * the numbers the truth rules check. The one-trip picture is drawn from ./bigLayout.ts: the
+ * same strips at the size they are shown, with every word at reading size (21px on a phone,
+ * up to 30px on the stage) and the speed in the top half of the road, clear of the token.
  *
- * On the lesson stage (a wide board box, src/components/living/tape/room.ts) both journey
- * views draw their stage layout (./stageLayout.ts): the picture enlarged as a whole with CSS
- * zoom (every move is in the picture's own units, so nothing is measured on screen) and the
- * working (cards and ladder) in the board type steps beside or under it. Anywhere else
- * (phone, practice sheet, developer gallery) the board is drawn exactly as before.
+ * On the lesson stage (a wide board box, src/components/living/tape/room.ts) the working
+ * (cards and ladder) sits beside or under the picture in the board type steps
+ * (./stageLayout.ts). On a phone it sits under the picture at 22px, and the board is as tall
+ * as it needs (the page scrolls).
  */
 
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import type { LivingBoardProps } from '../boardViews';
-import { useStageRoom } from '../tape/room';
+import { ledgerBlock, useStageRoom } from '../tape/room';
 import { cursorsOf } from '@/lib/living/scene';
-import {
-  BOARD_W, BRACE_H, CARD_H, CLOCK_H, CONV_ROW, LABEL_ROW, LEDGER_ROW, NAME_W, PAST_W, ROAD_H, TRACK_W, TRACK_X, clockX,
-  convLines, journeyBoardAt, journeyLayout, labelTop, labelWidth, ledgerLines, tokenX, type JourneyBoardState,
-  type JourneyLayout, type PlacedLabel,
-} from '@/lib/living/journey/board';
+import { convLines, journeyBoardAt, ledgerLines, type JourneyBoardState } from '@/lib/living/journey/board';
 import type { JourneyLeg, JourneyScene } from '@/lib/living/journey/types';
 import PairBoard from './PairBoard';
-import { Brace, DONE, DRIVE_MAX_S, DRIVE_MIN_S, FILL, INK, Label, PALE, POP_S, Ring, StageCard, StageWork, TOKEN, TOPIC, freshSlots, widestTexts, type Box } from './parts';
-import { journeyStageLayout } from './stageLayout';
+import { DONE, DRIVE_MAX_S, DRIVE_MIN_S, FILL, INK, PALE, POP_S, Ring, StageCard, StageWork, TOPIC, freshSlots, widestTexts, type Box, type WorkStage } from './parts';
+import { tripStageLayout } from './stageLayout';
+import { bigJourneyLayout, bigLabelTop, bigLabelWidth, bigTokenX, fitBigJourney, type BigJourney, type BigLabel } from './bigLayout';
 
+/** On a phone: the picture's words, and the working under it, at reading size (px). */
+const PHONE_PX = 21;
+const PHONE_WORK: WorkStage['ledgerType'] = { px: 22, cls: 'text-heading' };
 
-/** Where each slot's label sits on the board (for rings). */
-function slotBoxes(scene: JourneyScene, layout: JourneyLayout): Map<string, Box> {
+/** Where each slot's label sits in the picture (for rings). */
+function slotBoxes(scene: JourneyScene, L: BigJourney): Map<string, Box> {
   const out = new Map<string, Box>();
-  const distLevels = layout.distLabels.some((p) => p.level === 1) ? 2 : 1;
-  for (const p of layout.distLabels) {
+  for (const p of L.distLabels) {
     if (p.piece !== undefined && p.piece > 0) continue;
-    out.set(p.slot, { x: p.x, y: labelTop(layout.distRowY, p.level, distLevels, true), w: p.w, h: LABEL_ROW - 2 });
+    out.set(p.slot, { x: p.x, y: bigLabelTop(L, p, true), w: p.w, h: L.row - 4 });
   }
-  for (const p of layout.timeLabels) {
+  for (const p of L.timeLabels) {
     if (p.piece !== undefined) continue;
-    out.set(p.slot, { x: p.x, y: labelTop(layout.timeRowY, p.level, 2, false), w: p.w, h: LABEL_ROW - 2 });
+    out.set(p.slot, { x: p.x, y: bigLabelTop(L, p, false), w: p.w, h: L.row - 4 });
   }
   for (const l of scene.legs) {
-    const r = layout.road.get(l.id);
-    if (r) out.set(`speed:${l.id}`, { x: r.x + 2, y: layout.roadY + 4, w: r.w - 4, h: ROAD_H - 8 });
+    const r = L.road.get(l.id);
+    if (r && L.speedH > 0) out.set(`speed:${l.id}`, { x: r.x + 4, y: L.roadY + 4, w: r.w - 8, h: L.speedH - 8 });
   }
   return out;
 }
 
+/** A label over the road or under the clock strip. */
+function TripLabel({ L, p, above, text, struck, fresh = false }: { L: BigJourney; p: BigLabel; above: boolean; text: string | undefined; struck?: boolean; fresh?: boolean }) {
+  return (
+    <div
+      data-label={p.piece === undefined ? p.slot : undefined}
+      className="absolute text-center font-extrabold whitespace-nowrap"
+      style={{
+        left: p.x, top: bigLabelTop(L, p, above), width: p.w, height: L.row - 2, fontSize: L.px, lineHeight: `${L.row - 2}px`,
+        visibility: text === undefined ? 'hidden' : 'visible',
+        color: text === '?' || struck ? 'var(--color-ink-muted)' : 'var(--color-ink)',
+        textDecoration: struck ? 'line-through' : undefined,
+      }}
+    >
+      {fresh && text ? <span className="hlw mint">{text}</span> : text ?? ''}
+    </div>
+  );
+}
 
-/**
- * The room a speed label has inside its leg, clear of the token when the token stands at
- * either end of the leg: the label moves over (or, failing that, shows the number only)
- * so the dot never sits on it. Only where it is drawn changes, never what it says.
- */
-function clearOfToken(sp: { x: number; w: number }, text: string, tokenAt: number): { x: number; w: number; text: string } {
-  const clear = TOKEN / 2 + 2;
-  const padL = Math.abs(tokenAt - sp.x) < 1 ? clear : 0;
-  const padR = Math.abs(tokenAt - (sp.x + sp.w)) < 1 ? clear : 0;
-  if (padL === 0 && padR === 0) return { x: sp.x, w: sp.w, text };
-  const inner = sp.w - padL - padR;
-  const textW = (t: string) => labelWidth(t) - 6;
-  if (textW(text) <= inner) return { x: sp.x + padL, w: inner, text };
-  const short = text.split(' ')[0];
-  if (short !== text && textW(short) <= inner) return { x: sp.x + padL, w: inner, text: short };
-  return { x: sp.x, w: sp.w, text };
+/** A brace along a whole strip with its total: over the road, or under the clock strip. */
+function TripBrace({ L, y, text, under, ringed, fresh = false }: { L: BigJourney; y: number; text: string | undefined; under: boolean; ringed: boolean; fresh?: boolean }) {
+  const x = L.trackX;
+  const w = L.trackW;
+  const label = text ?? '?';
+  const lw = bigLabelWidth(label, L.px) + 4;
+  const lx = Math.max(-x, Math.min(L.W - x - lw, w / 2 - lw / 2));
+  const path = `M1 1 Q1 6 ${w / 4} 6 L${w / 2 - 4} 6 Q${w / 2} 6 ${w / 2} 11 Q${w / 2} 6 ${w / 2 + 4} 6 L${(3 * w) / 4} 6 Q${w - 1} 6 ${w - 1} 1`;
+  const labelY = under ? 14 : 0;
+  return (
+    <div className="absolute" style={{ left: x, top: y, width: w, height: L.braceH, visibility: text === undefined ? 'hidden' : 'visible' }}>
+      <svg width={w} height={12} viewBox={`0 0 ${w} 12`} aria-hidden="true" className="absolute left-0"
+        style={{ top: under ? 1 : L.braceH - 13, transform: under ? undefined : 'scaleY(-1)' }}>
+        <path d={path} fill="none" stroke="var(--color-ink)" strokeWidth={2} strokeLinecap="round" />
+      </svg>
+      <div
+        data-label={under ? 'total:time' : 'total:dist'}
+        className="absolute text-center font-extrabold whitespace-nowrap"
+        style={{ left: lx, width: lw, top: labelY, height: L.row - 2, fontSize: L.px, lineHeight: `${L.row - 2}px`, color: label === '?' ? 'var(--color-ink-muted)' : 'var(--color-ink)' }}
+      >
+        {fresh ? <span className="hlw mint">{label}</span> : label}
+      </div>
+      {ringed && <Ring box={{ x: lx, y: labelY + 2, w: lw, h: L.row - 6 }} />}
+    </div>
+  );
 }
 
 /** One trip on a road, or two movers sharing one (PairBoard). */
@@ -84,59 +110,57 @@ export default function JourneyBoard(props: LivingBoardProps<JourneyScene>) {
 
 function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion, size }: LivingBoardProps<JourneyScene>) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const boardRef = useRef<HTMLDivElement>(null);
   const prevRef = useRef<JourneyBoardState | null>(null);
   const lastKeyRef = useRef<number | null>(null);
-  const [scale, setScale] = useState(1);
-  const convRef = useRef<HTMLDivElement>(null);
-  /** The change-of-unit card shrinks to fit the board when its numbers are long. */
-  const [convScale, setConvScale] = useState(1);
+  const [boxW, setBoxW] = useState(0);
 
-  const layout = useMemo(() => journeyLayout(scene), [scene]);
   const ledger = useMemo(() => ledgerLines(scene), [scene]);
-  const boxes = useMemo(() => slotBoxes(scene, layout), [scene, layout]);
   const state = useMemo(() => journeyBoardAt(scene, cursor), [scene, cursor]);
   const all = useMemo(() => cursorsOf(scene), [scene]);
   const stepped = scene.legs.find((l) => l.steps);
+  const texts = useMemo(() => widestTexts(scene), [scene]);
+  const hasConv = !!scene.convert && texts.has('conv:from');
+  const convRows = texts.has('conv:mid') ? 2 : 1;
+  const hasAvg = texts.has('avg');
+
+  useLayoutEffect(() => {
+    const el = stageRef.current;
+    if (!el) return undefined;
+    const fit = () => setBoxW(el.clientWidth);
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // ── The room: the stage layout on a wide lesson stage, the phone board elsewhere ──
   const room = useStageRoom(stageRef, size);
   const st = useMemo(() => {
     if (!room) return null;
-    const ends = [layout.convY, layout.cardY].filter((y): y is number => y !== null).map((y) => y - 4);
-    const picH = Math.min(layout.ledgerY - 6, ...ends);
-    const texts = widestTexts(scene);
     const cards = [
       ...convLines(scene, (slot) => texts.get(slot)),
-      ...(layout.cardY !== null ? [`Average speed = ${texts.get('avg') ?? '?'}`] : []),
+      ...(hasAvg ? [`Average speed = ${texts.get('avg') ?? '?'}`] : []),
     ];
-    return journeyStageLayout(picH, cards, cards.length, ledger, room);
-  }, [room, layout, scene, ledger]);
-  const stKey = st ? `${st.mode}:${st.k}:${st.pic.x}:${st.pic.y}` : room === undefined ? 'unmeasured' : 'phone';
-
-  useLayoutEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const fit = () => setScale(Math.min(1, stage.clientWidth / BOARD_W));
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(stage);
-    return () => ro.disconnect();
-  }, []);
-
-  const convText = scene.convert ? ['conv:from', 'conv:mid', `speed:${scene.legs[0]?.id}`].map((k) => state.text.get(k) ?? '').join('|') : '';
-  useLayoutEffect(() => {
-    const card = convRef.current;
-    if (!card || st) return;
-    const room = BOARD_W - 12;
-    setConvScale(card.offsetWidth > room ? room / card.offsetWidth : 1);
-  }, [convText, st]);
+    return tripStageLayout((w, px) => bigJourneyLayout(scene, w, px), cards, cards.length, ledger, room);
+  }, [room, scene, texts, hasAvg, ledger]);
+  const phoneW = boxW > 0 ? boxW : 340;
+  const L = useMemo(
+    () => (st ? bigJourneyLayout(scene, st.picW, st.px) : fitBigJourney(scene, phoneW, PHONE_PX)),
+    [st, scene, phoneW],
+  );
+  const work: WorkStage = useMemo(() => {
+    if (st) return st;
+    const { cols, spans } = ledgerBlock(ledger, PHONE_WORK.px, phoneW);
+    return { mode: 'band', work: { x: 0, y: 0, w: phoneW }, ledgerType: PHONE_WORK, cardType: PHONE_WORK, cols, spans };
+  }, [st, ledger, phoneW]);
+  const boxes = useMemo(() => slotBoxes(scene, L), [scene, L]);
+  const layoutKey = `${st ? st.mode : room === undefined ? 'unmeasured' : 'phone'}:${L.W}:${L.px}:${L.height}`;
 
   // ── Moves ─────────────────────────────────────────────────────────────────
   useLayoutEffect(() => {
     // Not measured yet: the layout is about to change, so the move waits for it.
     if (room === undefined) return;
-    const board = st ? stageRef.current : boardRef.current;
+    const board = stageRef.current;
     if (!board) return;
     const q = (sel: string) => board.querySelector<HTMLElement>(sel);
     const qa = (sel: string) => Array.from(board.querySelectorAll<HTMLElement>(sel));
@@ -148,6 +172,8 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion, size }: L
     const forward = animate && fresh && prev !== null && !reducedMotion && frame !== undefined;
     const tweens: gsap.core.Animation[] = [];
     const track = <T extends gsap.core.Animation>(t: T) => { tweens.push(t); return t; };
+    const roadAt = (d: number) => bigTokenX(L, scene, d, 'road') - L.trackX;
+    const clockAt = (d: number) => bigTokenX(L, scene, d, 'clock') - L.trackX;
 
     // The board as it stands after this move.
     const setStill = (driven: number) => {
@@ -155,11 +181,11 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion, size }: L
         gsap.set(qa(`[data-done="${l.id}"]`), { scaleX: i < driven ? 1 : 0, transformOrigin: '0% 50%' });
       });
       const tok = q('[data-token]');
-      if (tok) gsap.set(tok, { x: tokenX(layout, scene, driven) - TRACK_X });
+      if (tok) gsap.set(tok, { x: roadAt(driven) });
       const train = q('[data-train]');
-      if (train) gsap.set(train, { x: tokenX(layout, scene, driven) - TRACK_X });
+      if (train) gsap.set(train, { x: roadAt(driven) });
       const now = q('[data-now]');
-      if (now) gsap.set(now, { x: clockX(layout, scene, driven) - TRACK_X });
+      if (now) gsap.set(now, { x: clockAt(driven) });
     };
     qa('[data-cut]').forEach((c) => gsap.set(c, { opacity: state.cut.size > 0 ? 1 : 0, scaleY: 1 }));
     qa('[data-ring] rect').forEach((r) => gsap.set(r, { strokeDashoffset: 0 }));
@@ -204,10 +230,10 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion, size }: L
         const tok = q('[data-token]');
         const now = q('[data-now]');
         const train = q('[data-train]');
-        if (tok) gsap.set(tok, { x: TRACK_W });
-        if (now) gsap.set(now, { x: TRACK_W });
+        if (tok) gsap.set(tok, { x: L.trackW });
+        if (now) gsap.set(now, { x: L.trackW });
         if (train) {
-          gsap.set(train, { x: TRACK_W });
+          gsap.set(train, { x: L.trackW });
           track(gsap.to(train, { x: 0, duration: 0.3, delay: t }));
         }
         track(gsap.to(qa('[data-done]'), { scaleX: 0, duration: 0.3, delay: t }));
@@ -226,10 +252,10 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion, size }: L
         const now = q('[data-now]');
         const fills = qa(`[data-done="${l.id}"]`);
         track(gsap.fromTo(fills, { scaleX: 0 }, { scaleX: 1, duration: share, delay: at, ease: 'none' }));
-        if (now) track(gsap.fromTo(now, { x: clockX(layout, scene, idx) - TRACK_X }, { x: clockX(layout, scene, idx + 1) - TRACK_X, duration: share, delay: at, ease: 'none' }));
+        if (now) track(gsap.fromTo(now, { x: clockAt(idx) }, { x: clockAt(idx + 1), duration: share, delay: at, ease: 'none' }));
         if (tok) {
-          const x0 = tokenX(layout, scene, idx) - TRACK_X;
-          const x1 = tokenX(layout, scene, idx + 1) - TRACK_X;
+          const x0 = roadAt(idx);
+          const x1 = roadAt(idx + 1);
           if (l.steps && l.steps > 1) {
             // Hop one piece per time unit; each hop lands as its unit of time ends.
             for (let h = 0; h < l.steps; h++) {
@@ -260,11 +286,8 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion, size }: L
     return () => tweens.forEach((tw) => tw.progress(1).kill());
     // One run per move (and again, still, when the layout changes); the board state is derived from the cursor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cursorKey, scale, stKey]);
+  }, [cursorKey, layoutKey]);
 
-  const distLevels = layout.distLabels.some((p) => p.level === 1) ? 2 : 1;
-  const timeLevels = layout.timeLabels.some((p) => p.level === 1) ? 2 : 1;
-  const colW = BOARD_W / layout.ledgerCols;
   const ring = Array.from(state.rings)[0];
   const ringBox = ring && ring !== 'total:dist' && ring !== 'total:time' && ring !== 'avg' && !(stepped && (ring === `dist:${stepped.id}` || ring === `time:${stepped.id}`))
     ? boxes.get(ring)
@@ -276,239 +299,173 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion, size }: L
   const avgText = state.text.get('avg');
   const timeName = scene.units.time;
   const excludedSlots = new Set(scene.legs.filter((l) => l.excluded).map((l) => `time:${l.id}`));
-  /** Where the token stands after this move: speed labels keep clear of it. */
-  const tokenAt = tokenX(layout, scene, state.driven);
   const fresh = st ? freshSlots(state) : new Set<string>();
-  const unitName = st ? `absolute text-center text-[12px] font-extrabold ${TOPIC.textDeep}` : 'absolute text-center text-[12px] font-extrabold text-ink-muted';
+  const unitName = `absolute text-center font-extrabold ${st ? TOPIC.textDeep : 'text-ink-muted'}`;
+  const { trackX, trackW } = L;
 
   const picture = (
-        <div style={{ visibility: state.shown ? 'visible' : 'hidden' }}>
-          {/* The road */}
-          <div data-strip="" className="absolute" style={{ left: 0, top: 0, width: BOARD_W, height: layout.clockY - 4 }}>
-            <div
-              className={unitName}
-              style={{ left: 0, top: layout.roadY, width: NAME_W, height: ROAD_H, lineHeight: `${ROAD_H}px` }}
-              aria-hidden="true"
-            >
-              {scene.units.dist}
-            </div>
-            <div
-              className="absolute overflow-hidden rounded-[8px] border-2 border-ink bg-card"
-              style={{ left: TRACK_X - 2, top: layout.roadY - 2, width: TRACK_W + 4, height: ROAD_H + 4 }}
-            >
-              {scene.legs.map((l) => {
-                const sp = layout.road.get(l.id);
-                if (!sp || l.kind === 'stop') return null;
-                return (
-                  <div key={l.id} className="absolute top-0" style={{ left: sp.x - TRACK_X, width: sp.w, height: ROAD_H, background: PALE[l.tone] }}>
-                    <div data-done={l.id} className="absolute inset-0" style={{ background: DONE[l.tone] }} />
-                  </div>
-                );
-              })}
-              {scene.legs.map((l, i) => {
-                const sp = layout.road.get(l.id);
-                if (!sp || i === 0 || l.kind === 'stop') return null;
-                return <div key={'e' + l.id} aria-hidden="true" className="absolute top-0 bg-ink" style={{ left: sp.x - TRACK_X - 1, width: 2, height: ROAD_H }} />;
-              })}
-              {stepped && layout.roadPieces.slice(1).map((p, k) => (
-                <div key={'c' + k} data-cut="" aria-hidden="true" className="absolute top-0" style={{ left: p.x - TRACK_X - 1, width: 2, height: ROAD_H, background: 'var(--color-ink)', transformOrigin: '50% 0%' }} />
-              ))}
-              {scene.legs.map((l) => {
-                const sp = layout.road.get(l.id);
-                const text = state.text.get(`speed:${l.id}`);
-                const fit = layout.speedFit.get(`speed:${l.id}`);
-                if (!sp || !text || fit === 'none') return null;
-                const room = clearOfToken(sp, fit === 'short' ? text.split(' ')[0] : text, tokenAt);
-                return (
-                  <div
-                    key={'s' + l.id}
-                    data-label={`speed:${l.id}`}
-                    className="absolute top-0 text-center text-[12px] font-extrabold whitespace-nowrap"
-                    style={{ left: room.x - TRACK_X, width: room.w, height: ROAD_H, lineHeight: `${ROAD_H}px`, color: text === '?' ? 'var(--color-ink-muted)' : INK[l.tone], transition: 'left 300ms, width 300ms' }}
-                  >
-                    {room.text}
-                  </div>
-                );
-              })}
-            </div>
-            {/* Stops: a pin on the road, where the token waits (grey when the question leaves the stop out) */}
-            {scene.legs.map((l) => {
-              const sp = layout.road.get(l.id);
-              if (!sp || l.kind !== 'stop') return null;
-              return (
-                <div
-                  key={'p' + l.id}
-                  aria-hidden="true"
-                  className="absolute rounded-full border-2 border-ink"
-                  style={{ left: sp.x - 5, top: layout.roadY - 7, width: 10, height: ROAD_H + 14, background: l.excluded ? 'var(--color-line)' : FILL.taken }}
-                />
-              );
-            })}
-            {layout.distLabels.map((p, k) => (
-              <div key={'d' + k} data-piece-label={p.piece !== undefined ? p.slot : undefined}>
-                <Label p={p} rowY={layout.distRowY} levels={distLevels} above text={state.text.get(p.slot)} fresh={fresh.has(p.slot)} />
-              </div>
-            ))}
-            {layout.roadBraceY !== null && (
-              <Brace x={TRACK_X} w={TRACK_W} y={layout.roadBraceY} text={roadBraceText} under={false} ringed={roadBraceRing} fresh={fresh.has(stepped ? `dist:${stepped.id}` : 'total:dist')} />
-            )}
-            {/* A train: a bar from its back end (the token) up to the pole at the end of the road */}
-            {scene.train && (
-              <>
-                <div aria-hidden="true" className="absolute overflow-hidden" style={{ left: TRACK_X, top: layout.roadY + ROAD_H - 8, width: TRACK_W, height: 7 }}>
-                  <div
-                    data-train=""
-                    className="absolute left-0 top-0 rounded-[4px]"
-                    style={{
-                      width: TRACK_W, height: 7,
-                      background: 'repeating-linear-gradient(90deg, var(--color-ink) 0 22px, color-mix(in srgb, var(--color-ink) 45%, var(--color-card)) 22px 25px)',
-                    }}
-                  />
-                </div>
-                <div aria-hidden="true" className="absolute rounded-full bg-ink" style={{ left: TRACK_X + TRACK_W - 1, top: layout.roadY - 10, width: 3, height: ROAD_H + 16 }} />
-                <div
-                  className="absolute text-right text-[12px] font-extrabold leading-[15px] text-ink-muted whitespace-nowrap"
-                  style={{ left: TRACK_X + TRACK_W - 5 - PAST_W, width: PAST_W, top: layout.distRowY }}
-                >
-                  {scene.train.past}
-                </div>
-              </>
-            )}
-            {/* The token */}
-            <div
-              data-token=""
-              aria-hidden="true"
-              className="absolute rounded-full border-[3px] border-card"
-              style={{
-                left: TRACK_X - TOKEN / 2, top: layout.roadY + ROAD_H / 2 - TOKEN / 2, width: TOKEN, height: TOKEN,
-                background: 'var(--color-action)', boxShadow: '0 1px 4px color-mix(in srgb, var(--color-ink) 35%, transparent)',
-              }}
-            />
-          </div>
-
-          {/* The clock strip */}
-          <div data-strip="" className="absolute" style={{ left: 0, top: layout.clockY - 4, width: BOARD_W, height: layout.ledgerY - layout.clockY }}>
-            <div
-              className={unitName}
-              style={{ left: 0, top: 4, width: NAME_W, height: CLOCK_H, lineHeight: `${CLOCK_H}px` }}
-              aria-hidden="true"
-            >
-              {timeName}
-            </div>
-            <div
-              className="absolute overflow-hidden rounded-[6px] border-2 border-ink bg-card"
-              style={{ left: TRACK_X - 2, top: 2, width: TRACK_W + 4, height: CLOCK_H + 4 }}
-            >
-              {scene.legs.map((l) => {
-                const sp = layout.clock.get(l.id);
-                if (!sp) return null;
-                return (
-                  <div key={l.id} className="absolute top-0" style={{ left: sp.x - TRACK_X, width: sp.w, height: CLOCK_H, background: PALE[l.tone] }}>
-                    <div data-done={l.id} className="absolute inset-0" style={{ background: l.kind === 'stop' ? FILL.taken : DONE[l.tone] }} />
-                  </div>
-                );
-              })}
-              {scene.legs.map((l, i) => {
-                const sp = layout.clock.get(l.id);
-                if (!sp || i === 0) return null;
-                return <div key={'e' + l.id} aria-hidden="true" className="absolute top-0 bg-ink" style={{ left: sp.x - TRACK_X - 1, width: 2, height: CLOCK_H }} />;
-              })}
-              {stepped && layout.clockPieces.slice(1).map((p, k) => (
-                <div key={'c' + k} data-cut="" aria-hidden="true" className="absolute top-0" style={{ left: p.x - TRACK_X - 1, width: 2, height: CLOCK_H, background: 'var(--color-ink)', transformOrigin: '50% 0%' }} />
-              ))}
-            </div>
-            {/* A stop left out of the time: a grey pin on the clock strip, taking no room */}
-            {scene.legs.map((l) => {
-              const sp = layout.clock.get(l.id);
-              if (!sp || !l.excluded) return null;
-              return (
-                <div
-                  key={'x' + l.id}
-                  aria-hidden="true"
-                  className="absolute rounded-full border-2 border-ink"
-                  style={{ left: sp.x - 4, top: -3, width: 8, height: CLOCK_H + 10, background: 'var(--color-line)' }}
-                />
-              );
-            })}
-            {/* "Now" on the clock */}
-            <div
-              data-now=""
-              aria-hidden="true"
-              className="absolute rounded-full"
-              style={{ left: TRACK_X - 2, top: -3, width: 4, height: CLOCK_H + 10, background: 'var(--color-action-dark)' }}
-            />
-            <div className="absolute inset-0" style={{ top: -(layout.clockY - 4) }}>
-              {layout.timeLabels.map((p, k) => (
-                <div key={'t' + k} data-piece-label={p.piece !== undefined ? p.slot : undefined}>
-                  <Label
-                    p={p}
-                    rowY={layout.timeRowY}
-                    levels={timeLevels}
-                    above={false}
-                    text={p.slot.startsWith('unit:') ? (state.cut.size > 0 ? `1 ${timeName}` : undefined) : state.text.get(p.slot)}
-                    struck={excludedSlots.has(p.slot)}
-                    fresh={fresh.has(p.slot)}
-                  />
-                </div>
-              ))}
-              {layout.clockBraceY !== null && (
-                <Brace x={TRACK_X} w={TRACK_W} y={layout.clockBraceY} text={clockBraceText} under ringed={clockBraceRing} fresh={fresh.has(stepped ? `time:${stepped.id}` : 'total:time')} />
-              )}
-              {!st && layout.cardY !== null && (
-                <div
-                  data-label="avg"
-                  className="absolute left-1/2 -translate-x-1/2 rounded-[12px] border-2 border-ink bg-card px-[12px] text-[14px] font-extrabold whitespace-nowrap"
-                  style={{ top: layout.cardY, height: CARD_H - 6, lineHeight: `${CARD_H - 10}px`, visibility: avgText ? 'visible' : 'hidden', color: avgText === '?' ? 'var(--color-ink-muted)' : 'var(--color-ink)' }}
-                >
-                  Average speed = {avgText ?? ''}
-                  {ring === 'avg' && <Ring box={{ x: 6, y: 2, w: labelWidth(`Average speed = ${avgText ?? ''}`) + 14, h: CARD_H - 14 }} />}
-                </div>
-              )}
-              {!st && layout.convY !== null && scene.convert && (
-                <div
-                  ref={convRef}
-                  className="absolute left-1/2 rounded-[12px] border-2 border-ink bg-card px-[12px] py-[2px] text-[14px] font-extrabold whitespace-nowrap"
-                  style={{ top: layout.convY, lineHeight: `${CONV_ROW}px`, transform: `translateX(-50%) scale(${convScale})`, transformOrigin: '50% 0%' }}
-                >
-                  {(() => {
-                    const leg = scene.legs[0];
-                    const from = state.text.get('conv:from');
-                    const mid = state.text.get('conv:mid');
-                    const to = state.text.get(`speed:${leg.id}`);
-                    const muted = (t: string | undefined) => ({ color: t === '?' || t === undefined ? 'var(--color-ink-muted)' : 'var(--color-ink)' });
-                    return layout.convRows === 2 ? (
-                      <>
-                        <div><span>{from}</span> = <span data-label="conv:mid" style={muted(mid)}>{mid ?? '?'}</span></div>
-                        <div className="text-center">= <span data-label={`speed:${leg.id}`} style={muted(to)}>{to ?? '?'}</span></div>
-                      </>
-                    ) : (
-                      <div><span>{from}</span> = <span data-label={`speed:${leg.id}`} style={muted(to)}>{to ?? '?'}</span></div>
-                    );
-                  })()}
-                </div>
-              )}
-            </div>
-          </div>
-
-          {ringBox && <div className="absolute" style={{ left: 0, top: 0 }}><Ring box={ringBox} /></div>}
+    <div className="relative font-sans text-ink" style={{ width: L.W, height: L.height, visibility: state.shown ? 'visible' : 'hidden' }}>
+      {/* The road */}
+      <div data-strip="" className="absolute inset-0">
+        <div className={unitName} style={{ left: 0, top: L.roadY, width: L.nameW, height: L.roadH, lineHeight: `${L.roadH}px`, fontSize: L.px }} aria-hidden="true">
+          {scene.units.dist}
         </div>
+        <div className="absolute overflow-hidden rounded-[8px] border-2 border-ink bg-card" style={{ left: trackX - 2, top: L.roadY - 2, width: trackW + 4, height: L.roadH + 4 }}>
+          {scene.legs.map((l) => {
+            const sp = L.road.get(l.id);
+            if (!sp || l.kind === 'stop') return null;
+            return (
+              <div key={l.id} className="absolute top-0" style={{ left: sp.x - trackX, width: sp.w, height: L.roadH, background: PALE[l.tone] }}>
+                <div data-done={l.id} className="absolute inset-0" style={{ background: DONE[l.tone] }} />
+              </div>
+            );
+          })}
+          {scene.legs.map((l, i) => {
+            const sp = L.road.get(l.id);
+            if (!sp || i === 0 || l.kind === 'stop') return null;
+            return <div key={'e' + l.id} aria-hidden="true" className="absolute top-0 bg-ink" style={{ left: sp.x - trackX - 1, width: 2, height: L.roadH }} />;
+          })}
+          {stepped && L.roadPieces.slice(1).map((p, k) => (
+            <div key={'c' + k} data-cut="" aria-hidden="true" className="absolute top-0" style={{ left: p.x - trackX - 1, width: 2, height: L.roadH, background: 'var(--color-ink)', transformOrigin: '50% 0%' }} />
+          ))}
+          {/* The speed, in the top half of its leg: the token drives along the bottom half, never over it. */}
+          {scene.legs.map((l) => {
+            const sp = L.road.get(l.id);
+            const text = state.text.get(`speed:${l.id}`);
+            const fit = L.speedFit.get(`speed:${l.id}`);
+            if (!sp || !text || !fit || fit === 'none') return null;
+            return (
+              <div
+                key={'s' + l.id}
+                data-label={`speed:${l.id}`}
+                className="absolute top-0 text-center font-extrabold whitespace-nowrap"
+                style={{ left: sp.x - trackX, width: sp.w, height: L.speedH, lineHeight: `${L.speedH}px`, fontSize: L.px, color: text === '?' ? 'var(--color-ink-muted)' : INK[l.tone] }}
+              >
+                {fit === 'short' ? text.split(' ')[0] : text}
+              </div>
+            );
+          })}
+        </div>
+        {/* Stops: a pin on the road, where the token waits (grey when the question leaves the stop out) */}
+        {scene.legs.map((l) => {
+          const sp = L.road.get(l.id);
+          if (!sp || l.kind !== 'stop') return null;
+          return (
+            <div key={'p' + l.id} aria-hidden="true" className="absolute rounded-full border-2 border-ink"
+              style={{ left: sp.x - 5, top: L.roadY - 7, width: 10, height: L.roadH + 14, background: l.excluded ? 'var(--color-line)' : FILL.taken }} />
+          );
+        })}
+        {L.distLabels.map((p, k) => (
+          <div key={'d' + k} data-piece-label={p.piece !== undefined ? p.slot : undefined}>
+            <TripLabel L={L} p={p} above
+              text={p.slot === 'past' ? scene.train?.past : state.text.get(p.slot)}
+              struck={false} fresh={fresh.has(p.slot)} />
+          </div>
+        ))}
+        {L.roadBraceY !== null && (
+          <TripBrace L={L} y={L.roadBraceY} text={roadBraceText} under={false} ringed={roadBraceRing} fresh={fresh.has(stepped ? `dist:${stepped.id}` : 'total:dist')} />
+        )}
+        {/* A train: a bar from its back end (the token) up to the pole at the end of the road */}
+        {scene.train && (
+          <>
+            <div aria-hidden="true" className="absolute overflow-hidden" style={{ left: trackX, top: L.roadY + L.roadH - 9, width: trackW, height: 7 }}>
+              <div
+                data-train=""
+                className="absolute left-0 top-0 rounded-[4px]"
+                style={{
+                  width: trackW, height: 7,
+                  background: 'repeating-linear-gradient(90deg, var(--color-ink) 0 22px, color-mix(in srgb, var(--color-ink) 45%, var(--color-card)) 22px 25px)',
+                }}
+              />
+            </div>
+            <div aria-hidden="true" className="absolute rounded-full bg-ink" style={{ left: trackX + trackW - 1, top: L.roadY - 10, width: 3, height: L.roadH + 16 }} />
+          </>
+        )}
+        {/* The token */}
+        <div
+          data-token=""
+          aria-hidden="true"
+          className="absolute rounded-full border-[3px] border-card"
+          style={{
+            left: trackX - L.token / 2, top: L.roadY + L.laneY - L.token / 2, width: L.token, height: L.token,
+            background: 'var(--color-action)', boxShadow: '0 1px 4px color-mix(in srgb, var(--color-ink) 35%, transparent)',
+          }}
+        />
+      </div>
+
+      {/* The clock strip */}
+      <div data-strip="" className="absolute inset-0">
+        <div className={unitName} style={{ left: 0, top: L.clockY, width: L.nameW, height: L.clockH, lineHeight: `${L.clockH}px`, fontSize: L.px }} aria-hidden="true">
+          {timeName}
+        </div>
+        <div className="absolute overflow-hidden rounded-[6px] border-2 border-ink bg-card" style={{ left: trackX - 2, top: L.clockY - 2, width: trackW + 4, height: L.clockH + 4 }}>
+          {scene.legs.map((l) => {
+            const sp = L.clock.get(l.id);
+            if (!sp) return null;
+            return (
+              <div key={l.id} className="absolute top-0" style={{ left: sp.x - trackX, width: sp.w, height: L.clockH, background: PALE[l.tone] }}>
+                <div data-done={l.id} className="absolute inset-0" style={{ background: l.kind === 'stop' ? FILL.taken : DONE[l.tone] }} />
+              </div>
+            );
+          })}
+          {scene.legs.map((l, i) => {
+            const sp = L.clock.get(l.id);
+            if (!sp || i === 0) return null;
+            return <div key={'e' + l.id} aria-hidden="true" className="absolute top-0 bg-ink" style={{ left: sp.x - trackX - 1, width: 2, height: L.clockH }} />;
+          })}
+          {stepped && L.clockPieces.slice(1).map((p, k) => (
+            <div key={'c' + k} data-cut="" aria-hidden="true" className="absolute top-0" style={{ left: p.x - trackX - 1, width: 2, height: L.clockH, background: 'var(--color-ink)', transformOrigin: '50% 0%' }} />
+          ))}
+        </div>
+        {/* A stop left out of the time: a grey pin on the clock strip, taking no room */}
+        {scene.legs.map((l) => {
+          const sp = L.clock.get(l.id);
+          if (!sp || !l.excluded) return null;
+          return (
+            <div key={'x' + l.id} aria-hidden="true" className="absolute rounded-full border-2 border-ink"
+              style={{ left: sp.x - 4, top: L.clockY - 7, width: 8, height: L.clockH + 10, background: 'var(--color-line)' }} />
+          );
+        })}
+        {/* "Now" on the clock */}
+        <div data-now="" aria-hidden="true" className="absolute rounded-full"
+          style={{ left: trackX - 2, top: L.clockY - 7, width: 4, height: L.clockH + 10, background: 'var(--color-action-dark)' }} />
+        {L.timeLabels.map((p, k) => (
+          <div key={'t' + k} data-piece-label={p.piece !== undefined ? p.slot : undefined}>
+            <TripLabel
+              L={L}
+              p={p}
+              above={false}
+              text={p.slot.startsWith('unit:') ? (state.cut.size > 0 ? `1 ${timeName}` : undefined) : state.text.get(p.slot)}
+              struck={excludedSlots.has(p.slot)}
+              fresh={fresh.has(p.slot)}
+            />
+          </div>
+        ))}
+        {L.clockBraceY !== null && (
+          <TripBrace L={L} y={L.clockBraceY} text={clockBraceText} under ringed={clockBraceRing} fresh={fresh.has(stepped ? `time:${stepped.id}` : 'total:time')} />
+        )}
+      </div>
+
+      {ringBox && <div className="absolute" style={{ left: 0, top: 0 }}><Ring box={ringBox} /></div>}
+    </div>
   );
 
-  // The cards under the picture on the stage: the change of unit, the average speed.
+  // The cards with the working: the change of unit, the average speed.
   const muted = (t: string | undefined) => t === '?' || t === undefined;
   const leg0 = scene.legs[0];
-  const stageCards = st && (
+  const highlight = (slot: string, t: string | undefined) => (st && fresh.has(slot) && !muted(t) ? 'hlw mint' : undefined);
+  const cards = (
     <>
-      {layout.convY !== null && scene.convert && leg0 && (() => {
+      {hasConv && leg0 && (() => {
         const from = state.text.get('conv:from');
         const mid = state.text.get('conv:mid');
         const to = state.text.get(`speed:${leg0.id}`);
         const mark = (slot: string, t: string | undefined) => (
-          <span data-label={slot} className={fresh.has(slot) && !muted(t) ? 'hlw mint' : undefined} style={{ color: muted(t) ? 'var(--color-ink-muted)' : undefined }}>{t ?? '?'}</span>
+          <span data-label={slot} className={highlight(slot, t)} style={{ color: muted(t) ? 'var(--color-ink-muted)' : undefined }}>{t ?? '?'}</span>
         );
         return (
-          <StageCard st={st}>
-            {layout.convRows === 2 ? (
+          <StageCard st={work}>
+            {convRows === 2 ? (
               <>
                 <div><span>{from}</span> = {mark('conv:mid', mid)}</div>
                 <div>= {mark(`speed:${leg0.id}`, to)}</div>
@@ -519,65 +476,37 @@ function TripBoard({ scene, cursor, cursorKey, animate, reducedMotion, size }: L
           </StageCard>
         );
       })()}
-      {layout.cardY !== null && (
-        <StageCard st={st} label="avg" hidden={!avgText} muted={avgText === '?'} ring={ring === 'avg'}>
-          Average speed = <span className={fresh.has('avg') && avgText !== '?' ? 'hlw mint' : undefined}>{avgText ?? ''}</span>
+      {hasAvg && (
+        <StageCard st={work} label="avg" hidden={!avgText} muted={avgText === '?'} ring={ring === 'avg'}>
+          Average speed = <span className={highlight('avg', avgText)}>{avgText ?? ''}</span>
         </StageCard>
       )}
     </>
   );
+  const hasCards = hasConv || hasAvg;
 
   return (
     <div
       ref={stageRef}
       data-board-fit="stage"
       data-board-layout={st ? st.mode : undefined}
-      className={st ? 'relative w-full overflow-hidden bg-paper font-sans text-ink' : 'relative w-full overflow-hidden'}
-      style={{ height: st ? st.height : layout.height * scale }}
-      role={st ? 'img' : undefined}
-      aria-label={st ? scene.title : undefined}
+      className={st ? 'relative w-full overflow-hidden bg-paper font-sans text-ink' : 'relative w-full font-sans text-ink'}
+      style={st ? { height: st.height } : undefined}
+      role="img"
+      aria-label={scene.title}
     >
       {st ? (
         <>
-          <div className="absolute" style={{ left: st.pic.x, top: st.pic.y, width: BOARD_W * st.k, height: st.picH * st.k }}>
-            <div className="relative" style={{ width: BOARD_W, height: st.picH, zoom: st.k }}>{picture}</div>
-          </div>
-          <StageWork st={st} ledger={ledger} state={state}>{stageCards}</StageWork>
+          <div className="absolute" style={{ left: st.pic.x, top: st.pic.y }}>{picture}</div>
+          <StageWork st={st} ledger={ledger} state={state}>{hasCards ? cards : undefined}</StageWork>
         </>
       ) : (
-      <div
-        ref={boardRef}
-        className="relative mx-auto font-sans text-ink"
-        style={{ width: BOARD_W, height: layout.height, transform: `scale(${scale})`, transformOrigin: 'top left' }}
-        role="img"
-        aria-label={scene.title}
-      >
-        {picture}
-
-        {ledger.map((line, i) => {
-          const shown = i < state.ledger.length;
-          const latest = i === state.ledger.length - 1;
-          return (
-            <div
-              key={i}
-              data-ledger={i}
-              className="absolute flex items-center gap-1 text-[13px] font-bold leading-none whitespace-nowrap"
-              style={{
-                left: (i % layout.ledgerCols) * colW + 6,
-                top: layout.ledgerY + Math.floor(i / layout.ledgerCols) * LEDGER_ROW,
-                height: LEDGER_ROW - 4,
-                visibility: shown ? 'visible' : 'hidden',
-                opacity: shown ? (latest || state.tick === i ? 1 : 0.6) : 0,
-                color: state.tick === i ? 'var(--color-success)' : 'var(--color-ink)',
-                transition: 'opacity 500ms',
-              }}
-            >
-              <span>{line}</span>
-              {state.tick === i && <span data-tick="" aria-hidden="true" className="text-[16px] font-extrabold">✓</span>}
-            </div>
-          );
-        })}
-      </div>
+        <div className="pb-2">
+          {picture}
+          <div className="mt-1">
+            <StageWork st={work} ledger={ledger} state={state} flow>{hasCards ? cards : undefined}</StageWork>
+          </div>
+        </div>
       )}
     </div>
   );
