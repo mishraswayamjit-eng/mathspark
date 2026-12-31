@@ -6,6 +6,7 @@ import { validateBody, ValidationError } from '@/lib/validateBody';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { logError } from '@/lib/logger';
 import { isChildGrade } from '@/lib/parent/childEdit';
+import { secondEmailForNewChild } from '@/lib/parent/signInEmails';
 
 // GET /api/parent/children — list parent's children
 export async function GET() {
@@ -74,11 +75,20 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Maximum 5 children per account.' }, { status: 400 });
     }
 
+    // A second grown-up's email set on the brothers and sisters (the "Sign-in
+    // emails" card) is given to the new child too, so it signs them all in.
+    const owner = await prisma.parent.findUnique({
+      where:  { id: session.user.id },
+      select: { email: true, children: { where: { deletedAt: null }, select: { parentEmail: true } } },
+    });
+    const secondEmail = owner ? secondEmailForNewChild(owner.email, owner.children.map((c) => c.parentEmail)) : null;
+
     const child = await prisma.student.create({
       data: {
         name:     name.trim().slice(0, 60),
         grade,
         parentId: session.user.id,
+        ...(secondEmail ? { parentEmail: secondEmail } : {}),
       },
     });
 
