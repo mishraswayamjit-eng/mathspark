@@ -118,7 +118,22 @@ export default function WorkPane({
     const pane = el ? (el.closest('aside') as HTMLElement | null) ?? el : null;
     if (!pane) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    pane.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    const behavior: ScrollBehavior = reduce ? 'auto' : 'smooth';
+    pane.scrollIntoView({ block: 'start', behavior });
+    // A later part can draw a taller board (and the page may have been too short to
+    // scroll when the lesson opened): when the lesson grows past the bottom of the
+    // screen, scroll just enough to show its controls again, never past its top.
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const GAP = 16;
+    const follow = new ResizeObserver(() => {
+      const r = el.getBoundingClientRect();
+      const below = r.bottom + GAP - window.innerHeight;
+      const room = r.top - GAP;
+      const by = Math.min(below, room);
+      if (by > 1) window.scrollBy({ top: by, behavior });
+    });
+    follow.observe(el);
+    return () => follow.disconnect();
   }, [lessonOpen]);
 
   // Tell the screen while a lesson is open (and when this pane goes away with one open).
