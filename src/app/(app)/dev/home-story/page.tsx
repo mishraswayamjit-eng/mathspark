@@ -6,8 +6,16 @@ import { Greeting, RecentWinCard, SparkyNote, StatsChips, TrialNote, dateForIndi
 import HomeHero from '@/components/home/HomeHero';
 import LookNoteCard from '@/components/look/LookNoteCard';
 import { WidePage } from '@/components/ui/PageColumn';
+import NudgeStrip from '@/components/home/NudgeStrip';
+import { buildThenList } from '@/lib/student/thenList';
 import type { ThenItem } from '@/lib/student/thenList';
+import { rankNextActions, signalFacts } from '@/lib/brain/nextAction';
 import type { NextAction } from '@/lib/brain/nextAction';
+import { buildNudges } from '@/lib/brain/rules';
+import type { Nudge } from '@/lib/brain/engine';
+import { pickReviewTopics, scoreTopics } from '@/lib/brain/topicScore';
+import { SIA_AS_SEEN, SIA_LIKE, sampleRankInput } from '@/lib/brain/samples';
+import type { SampleChild } from '@/lib/brain/samples';
 
 /**
  * Developer story for the Home screen with fixed sample data: no database, no
@@ -16,7 +24,9 @@ import type { NextAction } from '@/lib/brain/nextAction';
  * `?v=action` a suggested lesson (with minutes) and a recent win instead of the
  * milestone, `?v=note` the one-time "choose your look" note (shown here whatever
  * LOOK_CHOOSER says; in the app it needs the switch on and no choice yet);
- * anything else a child with history. `?family=parts|algebra|number|comparing|shape`
+ * `?v=sia` the Sia-like sample child and `?v=sia-seen` the child of the owner's
+ * screen (src/lib/brain/samples.ts), both ranked by the real rules (hero, "Then"
+ * rows, the one nudge), anything else a child with history. `?family=parts|algebra|number|comparing|shape`
  * puts the next topic in that family (the Adventure hero draws its place); default
  * algebra (Equations).
  */
@@ -73,8 +83,55 @@ const ROWS: ThenItem[] = [
   },
 ];
 
+/** What Home shows for a sample child, worked out by the same rules as the real page. */
+function sampleHome(child: SampleChild): { actions: NextAction[]; rows: ThenItem[]; nudges: Nudge[] } {
+  const input = sampleRankInput(child);
+  const actions = rankNextActions(input);
+  const first = actions[0];
+  const rows = buildThenList(
+    first ? { href: first.href, topicId: first.nodeId, kind: first.actionType } : null,
+    actions.slice(1),
+    [],
+  );
+  const scored = scoreTopics(input.nodes.map(signalFacts));
+  const all = buildNudges({
+    now: new Date(),
+    masteries: [],
+    topPriorityNodeId: scored.length > 0 ? scored[0].nodeId : null,
+    streakToday: 0,
+    streakBeforeToday: 0,
+    accuracyDropNodeIds: [],
+    daysUntilExam: null,
+    daysSinceMock: child.daysSinceLastMock,
+    reviewTopics: pickReviewTopics(scored).map((t) => ({ nodeId: t.nodeId, name: t.name, daysSince: t.daysSince ?? 0 })),
+  });
+  const onScreen = [first?.nodeId, ...rows.map((r) => r.topicId)];
+  return { actions, rows, nudges: all.filter((n) => !n.topicId || onScreen.indexOf(n.topicId) === -1) };
+}
+
 export default function HomeStory({ searchParams }: { searchParams: { v?: string; family?: string } }) {
   const v = searchParams.v ?? 'full';
+  if (v === 'sia' || v === 'sia-seen') {
+    const child = v === 'sia' ? SIA_LIKE : SIA_AS_SEEN;
+    const { actions, rows, nudges } = sampleHome(child);
+    return (
+      <WidePage>
+        <HomeGrid
+          doodle={<HomeDoodle />}
+          greeting={<Greeting greeting="Good afternoon" name={child.name} grade={child.grade} date={dateForIndia(new Date())} />}
+          next={<HomeHero actions={actions} continueTopic={null} />}
+          stats={<StatsChips streak={3} todayXP={40} leagueName="Silver" leagueRank={4} />}
+          then={<ThenList items={rows} dailyDone={false} />}
+          sparky={
+            <>
+              <SparkyNote text="Ready to practise?" />
+              <NudgeStrip nudges={nudges} />
+            </>
+          }
+        />
+      </WidePage>
+    );
+  }
   const topic = FAMILY_TOPIC[searchParams.family ?? ''] ?? FAMILY_TOPIC.algebra;
   if (v === 'skeleton') return <HomeSkeleton />;
   const first = v === 'first';

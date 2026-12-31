@@ -1,10 +1,14 @@
 /**
- * Feature 5c — LLM surfacing + plan narration.
+ * Feature 5c — LLM plan narration.
  *
- * Reconciles the two governing answers: the NUMBERS come from the deterministic
- * Brain Engine (topic priorities, daily plan, exam readiness); the LLM only
- * decides PRESENTATION — how to order the focus list and how to narrate "why" in
- * a warm, kid-friendly way. It never invents new priorities or changes scores.
+ * The NUMBERS and the ORDER come from the deterministic Brain Engine (topic
+ * priorities ranked by src/lib/brain/topicScore.ts, each with a reason built
+ * from the child's own numbers). The LLM may only re-word those reasons into one
+ * or two warm sentences. Enforced here, not trusted to the prompt:
+ *   - order: `orderedTopicIds` is always the engine's order; whatever order the
+ *     model returns is ignored (and Home never reorders by it: homeView.ts);
+ *   - facts: a narration holding any number that is not in the verified input
+ *     (`hasOnlyGivenNumbers`) is thrown away for the engine's own top reason.
  *
  * Gated by AI_SURFACE_ENABLED. On any failure it returns a deterministic plan
  * built straight from the Brain Engine signals (static floor).
@@ -55,11 +59,23 @@ export interface SurfacePlan {
   generatedAt: string;
 }
 
-/** Deterministic fallback: trust the Brain Engine ordering as-is. */
+/**
+ * True when every number in `text` (digits, as written) also appears in
+ * `source`. A narration that brings in a number of its own is not shown.
+ */
+export function hasOnlyGivenNumbers(text: string, source: string): boolean {
+  const given: Record<string, boolean> = {};
+  const inSource = source.match(/\d+(?:\.\d+)?/g) || [];
+  for (let i = 0; i < inSource.length; i++) given[inSource[i]] = true;
+  const inText = text.match(/\d+(?:\.\d+)?/g) || [];
+  for (let i = 0; i < inText.length; i++) if (!given[inText[i]]) return false;
+  return true;
+}
+
+/** Deterministic fallback: the Brain Engine's order and its own top reason. */
 export function staticSurfacePlan(input: SurfaceInput): SurfacePlan {
-  const ordered = [...input.priorities]
-    .sort((a, b) => b.priority - a.priority)
-    .map((p) => p.topicId);
+  // Already in the engine's order (exam topics first, then score): kept as given.
+  const ordered = input.priorities.map((p) => p.topicId);
   return {
     headline: input.studentName ? `Let's learn, ${input.studentName}!` : "Let's learn!",
     narration:
@@ -80,18 +96,17 @@ function extractJson(text: string): unknown {
 }
 
 /**
- * Produce the surfacing plan. The LLM receives ONLY verified Brain Engine
- * signals and may reorder/narrate; it may not add topics outside the input set.
+ * Produce the narration. The LLM receives ONLY verified Brain Engine reasons
+ * and may only re-word them: the order is fixed, and a narration with a number
+ * that was not given falls back to the engine's own top reason.
  */
 export async function generateSurfacePlan(input: SurfaceInput): Promise<SurfacePlan> {
   if (input.priorities.length === 0) return staticSurfacePlan(input);
 
-  const validIds = new Set(input.priorities.map((p) => p.topicId));
-
   const prioritiesBlock = input.priorities
     .map(
       (p) =>
-        `- id=${p.topicId} | ${p.topicName} | priority=${p.priority} | reason=${p.reason}`,
+        `- ${p.topicName}: ${p.reason}`,
     )
     .join('\n');
 
@@ -99,18 +114,17 @@ export async function generateSurfacePlan(input: SurfaceInput): Promise<SurfaceP
     ? `Exam readiness score: ${input.readiness.score}/100; trend: ${input.readiness.trend}; days until exam: ${input.readiness.daysUntilExam ?? 'not set'}.`
     : 'Exam readiness: not available.';
 
-  const system = `You are Sparky, a warm learning coach for a ${gradeDescriptor(input.grade)}. You are given the student's VERIFIED analytics from our deterministic engine. Your job is ONLY to (a) choose a friendly presentation ORDER for the focus topics and (b) write a short, warm "why" narration. You must NOT invent new topics, scores, or facts — use only what is given.
+  const system = `You are Sparky, a warm learning coach for a ${gradeDescriptor(input.grade)}. You are given the student's VERIFIED analytics from our deterministic engine. The topics are already in the right order and each has a verified reason. Your ONLY job is to write a short, warm narration that re-words the first one or two reasons for a child. You must NOT change the order, invent topics, numbers, dates or facts, or add any claim that is not in a given reason.
 
 ${kidSafeRules(input.grade)}
 
 Return ONLY a JSON object:
 {
   "headline": string,            // <= 6 words, encouraging
-  "narration": string,           // 1-2 warm sentences explaining what to focus on and why
-  "orderedTopicIds": string[]    // a reordering of the given topic ids (use ONLY the provided ids)
+  "narration": string            // 1-2 warm sentences re-wording the given reasons
 }`;
 
-  const userPrompt = `Student: ${input.studentName ?? 'the student'}\n\nTOP FOCUS TOPICS (verified, higher priority = more important):\n${prioritiesBlock}\n\n${readinessBlock}\n\nToday's suggested actions: ${input.planActions.join('; ') || 'none'}\n\nOrder the topic ids for the best learning experience and narrate why.`;
+  const userPrompt = `Student: ${input.studentName ?? 'the student'}\n\nTOP FOCUS TOPICS (verified, in order, best first):\n${prioritiesBlock}\n\n${readinessBlock}\n\nToday's suggested actions: ${input.planActions.join('; ') || 'none'}\n\nNarrate the first one or two reasons warmly, without changing any fact.`;
 
   try {
     const { text } = await complete({
@@ -124,32 +138,25 @@ Return ONLY a JSON object:
     const parsed = extractJson(text) as {
       headline?: unknown;
       narration?: unknown;
-      orderedTopicIds?: unknown;
     };
 
+    // Everything the model was given: its words may only use these numbers.
+    const verified = `${input.studentName ?? ''}\n${prioritiesBlock}\n${readinessBlock}\n${input.planActions.join('\n')}`;
+    const fallback = staticSurfacePlan(input);
     const headline =
-      typeof parsed.headline === 'string' && parsed.headline.trim()
+      typeof parsed.headline === 'string' && parsed.headline.trim() &&
+      hasOnlyGivenNumbers(parsed.headline, verified)
         ? parsed.headline.trim()
-        : staticSurfacePlan(input).headline;
+        : fallback.headline;
     const narration =
-      typeof parsed.narration === 'string' && parsed.narration.trim()
+      typeof parsed.narration === 'string' && parsed.narration.trim() &&
+      hasOnlyGivenNumbers(parsed.narration, verified)
         ? parsed.narration.trim()
-        : input.priorities[0].reason;
+        : fallback.narration;
 
-    // Keep only valid ids (no hallucinated topics), then append any the LLM
-    // dropped so nothing verified is lost.
-    const llmOrder = Array.isArray(parsed.orderedTopicIds)
-      ? parsed.orderedTopicIds.filter(
-          (id): id is string => typeof id === 'string' && validIds.has(id),
-        )
-      : [];
-    // An id the model repeated is kept once.
-    const llmUnique = llmOrder.filter((id, i) => llmOrder.indexOf(id) === i);
-    const seen = new Set(llmUnique);
-    const orderedTopicIds = [
-      ...llmUnique,
-      ...input.priorities.map((p) => p.topicId).filter((id) => !seen.has(id)),
-    ];
+    // The order is the engine's, always: the model is not asked for one, and
+    // anything it returns as an order is ignored.
+    const orderedTopicIds = fallback.orderedTopicIds;
 
     return {
       headline,

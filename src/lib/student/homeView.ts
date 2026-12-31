@@ -39,38 +39,6 @@ export function reframePlanReason(reason: string): string {
   return reason;
 }
 
-/**
- * Feature 5c: apply the LLM surfacing order over the verified Brain Engine
- * priorities. Topics and numbers are unchanged, only the order. Anything the
- * surfacing plan left out is appended, so nothing verified is lost.
- */
-export function orderPriorities(data: HomeData): TopicPriority[] {
-  const priorities = Array.isArray(data.topicPriorities) ? data.topicPriorities : [];
-  const order = data.surfacePlan && Array.isArray(data.surfacePlan.orderedTopicIds)
-    ? data.surfacePlan.orderedTopicIds
-    : [];
-  if (order.length === 0) return priorities;
-
-  const ordered: TopicPriority[] = [];
-  const taken: Record<string, boolean> = {};
-  order.forEach((id) => {
-    priorities.forEach((p) => {
-      // The plan may name a topic by its tree id or by its DB topic id.
-      if ((p.topicId === id || p.dbTopicId === id) && !taken[p.topicId]) {
-        taken[p.topicId] = true;
-        ordered.push(p);
-      }
-    });
-  });
-  priorities.forEach((p) => {
-    if (!taken[p.topicId]) {
-      taken[p.topicId] = true;
-      ordered.push(p);
-    }
-  });
-  return ordered;
-}
-
 export interface ContinueTopic {
   /** Topic-tree id, so the "Then" list does not offer the same topic again. */
   topicId: string;
@@ -78,11 +46,18 @@ export interface ContinueTopic {
   emoji: string;
   reason: string;
   url: string;
+  /** Never practised: the hero says "Start", not "Carry on with". */
+  isNew?: boolean;
 }
 
-/** The topic the hero card offers to continue, or null when there is none yet. */
+/**
+ * The topic the hero card offers to continue, or null when there is none yet:
+ * the Brain Engine's first priority. The Feature 5c narration never reorders
+ * it (the model may only reword; see src/lib/llm/surface.ts).
+ */
 export function pickContinueTopic(data: HomeData): ContinueTopic | null {
-  const top = orderPriorities(data)[0];
+  const priorities = Array.isArray(data.topicPriorities) ? data.topicPriorities : [];
+  const top = priorities[0];
   if (!top || !top.dbTopicId) return null;
   // Prefer a URL the engine provides; otherwise build the sub-topic link here.
   const fromEngine = (top as TopicPriority & { targetUrl?: unknown }).targetUrl;
@@ -92,6 +67,7 @@ export function pickContinueTopic(data: HomeData): ContinueTopic | null {
     emoji: top.emoji,
     reason: reframePlanReason(top.reason || ''),
     url: isAppPath(fromEngine) ? fromEngine : practiceUrlForTopic(top.topicId, top.dbTopicId),
+    isNew: top.state === 'new',
   };
 }
 

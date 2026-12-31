@@ -27,7 +27,7 @@ import {
   pickContinueTopic,
   reframePlanReason,
 } from '@/lib/student/homeView';
-import { buildThenList } from '@/lib/student/thenList';
+import { THEN_LIST_MAX, buildThenList } from '@/lib/student/thenList';
 import type { PlanRow, ThenPrimary } from '@/lib/student/thenList';
 import { STREAK_MILESTONES } from '@/lib/flashcardXP';
 import { logError } from '@/lib/logger';
@@ -99,7 +99,8 @@ export default async function HomePage() {
     data = await loadHomeData(studentId);
     if (data) {
       // The suggestion is an extra: if it cannot be worked out, Home still shows.
-      actions = await getNextActions(studentId, { limit: 3 }).catch((err) => {
+      // The hero plus up to three "Then" rows, all ranked by the one topic score.
+      actions = await getNextActions(studentId, { limit: 1 + THEN_LIST_MAX }).catch((err) => {
         logError('[home] could not work out the next action', err);
         return [] as NextAction[];
       });
@@ -173,6 +174,14 @@ export default async function HomePage() {
       : null;
   const thenItems = buildThenList(primary, actions.slice(1), planRows);
 
+  // One nudge at most, and never about a topic the hero or a "Then" row already offers.
+  const onScreen: string[] = [];
+  if (primary && primary.topicId) onScreen.push(primary.topicId);
+  thenItems.forEach((item) => { if (item.topicId) onScreen.push(item.topicId); });
+  const nudges = (Array.isArray(data.nudges) ? data.nudges : []).filter(
+    (n) => !n.topicId || onScreen.indexOf(n.topicId) === -1,
+  );
+
   const sparkyLine =
     surfaceNarration ?? `${todayCorrect > 0 ? `${todayCorrect} correct today · ` : ''}Ready to practise?`;
 
@@ -232,7 +241,7 @@ export default async function HomePage() {
             <SparkyNote text={sparkyLine} />
 
             {/* ── One gentle nudge at most ── */}
-            <NudgeStrip nudges={Array.isArray(data.nudges) ? data.nudges : []} />
+            <NudgeStrip nudges={nudges} />
 
             {/* ── Trial note (only while a trial is running): small, and last ── */}
             {student.trialActive && student.trialDaysLeft !== null && (
