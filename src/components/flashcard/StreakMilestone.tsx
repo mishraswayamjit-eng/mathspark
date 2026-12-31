@@ -44,7 +44,7 @@ export function StreakMilestoneCelebration({
           <Sparky mood="cheering" size={96} />
         </div>
         {/* Milestone badge */}
-        <span className="mb-2 w-[72px] h-[72px] rounded-[30%] bg-hint border-2 border-line-strong shadow-hard grid place-items-center animate-pop-in" aria-hidden="true">
+        <span className="mb-2 w-[72px] h-[72px] rounded-[30%] bg-hint border-outline border-line-strong shadow-hard grid place-items-center animate-pop-in" aria-hidden="true">
           <Icon name={milestone.icon} size={44} tone="sparky" />
         </span>
       </div>
@@ -58,7 +58,7 @@ export function StreakMilestoneCelebration({
       </p>
 
       {/* Streak count */}
-      <div className="flex items-center gap-2 bg-card border-2 border-line-strong rounded-full px-4 py-2 mb-3 shadow-hard-xs">
+      <div className="flex items-center gap-2 bg-card border-outline border-line-strong rounded-full px-4 py-2 mb-3 shadow-hard-xs">
         <Icon name="streak" size={24} tone="star" />
         <span className="font-display text-title text-ink tabular-nums">{streak}</span>
         <span className="text-label font-bold text-ink">day streak</span>
