@@ -158,6 +158,8 @@ export interface UnitaryParams {
   find: 'bottom' | 'top';
   /** Names for the voice in a share: the known share, the wanted one, the second. */
   names?: { know: string; want: string; want2?: string };
+  /** The table's title, when the reader has a better one than the default (Grade 4 readers). */
+  title?: string;
 }
 
 /** "18 pencils cost 27 rupees", or "27 rupees for 18 pencils". */
@@ -462,7 +464,7 @@ function ringFrame(p: UnitaryParams, f: UnitaryFrames): RatioFrame {
 export function buildUnitary(p: UnitaryParams): RatioScene | null {
   const f = unitaryFrames(p, 't');
   if (!f) return null;
-  const title = p.flavour === 'cost'
+  const title = p.title !== undefined ? p.title : p.flavour === 'cost'
     ? `${n(p.want.top)} at ${cellText(p.one, { money: p.bottom.money })} each`
     : p.know ? `${n(p.know.top)} ${p.top.said} : ${cellText(p.know.bottom, { money: p.bottom.money })} ${p.bottom.said}` : p.id;
   return {
