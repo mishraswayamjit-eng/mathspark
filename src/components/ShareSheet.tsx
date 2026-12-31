@@ -178,9 +178,9 @@ export default function ShareSheet({
         headers: { 'content-type': 'application/json' },
         body:    JSON.stringify({ cardType: card.type, cardData: card.data }),
       });
-      const json = await res.json() as { success?: boolean; sentTo?: string; error?: string };
+      const json = await res.json() as { success?: boolean; error?: string };
       if (res.ok && json.success) {
-        showToast(`Sent to ${json.sentTo}!`);
+        showToast('Sent to your grown-up!');
         track('share_email_sent', { cardType: card.type });
         setTimeout(onClose, 2500);
       } else {
