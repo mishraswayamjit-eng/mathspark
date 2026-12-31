@@ -3,7 +3,9 @@
  * are, how many have an ordinary "Explain it to me" lesson, and how many get a Living
  * lesson from each board (livingLessonFor, exactly as the app asks). Used by
  * src/lib/__tests__/livingCensus.test.ts, which asserts floors and, with CENSUS_WRITE=1,
- * writes design/living-maths/G5-CENSUS.md.
+ * writes design/living-maths/G5-CENSUS.md. src/lib/__tests__/livingCensusG4.test.ts runs
+ * it for Grade 4, both as the app serves it and, for planning, with borrowed Grade 5
+ * chapters (`asIf`, ./personas.ts); it writes design/living-maths/G4-CENSUS.md.
  *
  * Reads only data/bank and the offline lessons. No database, no model, no network.
  */
@@ -33,6 +35,21 @@ export interface CensusQuestion {
    * never does this.
    */
   ungated: string | null;
+  /**
+   * Planning only (`asIf` runs): the Grade 5 chapter whose boards made `board`. Absent in an
+   * ordinary run, where `board` is what the app plays.
+   */
+  persona?: string;
+}
+
+export interface CensusOptions {
+  /**
+   * Planning only: ask the registry as if each listed topic were one of these chapters
+   * instead (first that makes a scene wins), e.g. G4_PERSONAS (./personas.ts). Every truth
+   * check and the keyed-answer match stay; only the chapter gate is borrowed. `board` then
+   * means "would serve", and `persona` says which chapter served it.
+   */
+  asIf?: Readonly<Record<string, readonly string[]>>;
 }
 
 /** The first board, ignoring which chapters each serves, that makes a sound Living lesson. */
@@ -73,8 +90,17 @@ function keyedText(row: BankRow): string {
   return opt ? opt.text : '';
 }
 
+/** The Living lesson from the first borrowed chapter that makes one (planning only). */
+function asIfLesson(personas: readonly string[], id: string, beats: TeachBeat[], keyed: string) {
+  for (const p of personas) {
+    const living = livingLessonFor(p, id, beats, keyed);
+    if (living) return { living, persona: p };
+  }
+  return null;
+}
+
 /** Every bank question of a grade, with its lesson and the board that serves it. */
-export function censusQuestions(grade: number): CensusQuestion[] {
+export function censusQuestions(grade: number, opts: CensusOptions = {}): CensusQuestion[] {
   const out: CensusQuestion[] = [];
   for (const topic of getTopicsForGrade(grade)) {
     const file = path.join(process.cwd(), 'data', 'bank', `grade${grade}`, `${topic.id}.json`);
@@ -88,7 +114,11 @@ export function censusQuestions(grade: number): CensusQuestion[] {
       const node = row.node ?? topic.id;
       const lesson = teachFor(row.id);
       const keyed = keyedText(row);
-      const living = lesson ? livingLessonFor(node, row.id, lesson.beats, keyed) : null;
+      const served = lesson ? livingLessonFor(node, row.id, lesson.beats, keyed) : null;
+      // Planning only: what the topic would get with a borrowed chapter, when its own gives nothing.
+      const personas = opts.asIf && Object.prototype.hasOwnProperty.call(opts.asIf, node) ? opts.asIf[node] : null;
+      const borrowed = lesson && !served && personas ? asIfLesson(personas, row.id, lesson.beats, keyed) : null;
+      const living = served ?? (borrowed ? borrowed.living : null);
       out.push({
         id: row.id,
         node,
@@ -100,6 +130,7 @@ export function censusQuestions(grade: number): CensusQuestion[] {
         beats: lesson ? lesson.beats : null,
         board: living ? (living.scene.board ?? 'flow') : null,
         ungated: lesson && !living ? ungatedBoard(node, row.id, lesson.beats, keyed) : null,
+        ...(borrowed ? { persona: borrowed.persona } : {}),
       });
     }
   }
