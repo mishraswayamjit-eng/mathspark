@@ -13,8 +13,9 @@ import TopicList, { getListedTopics, isExtraTopic } from '@/components/topics/To
 import TopicListSkeleton from '@/components/topics/TopicListSkeleton';
 import { pickNextTopic, standingFor, type TopicProgressData } from '@/components/topics/topicStanding';
 
-// The Learn tab (learn.html), without the data loading (src/app/(app)/learn/page.tsx
-// does that), so the dev story page can show it with sample numbers.
+// The Learn tab in the Notebook look (design/looks/notebook/learn.html), without the
+// data loading (src/app/(app)/learn/page.tsx does that), so the dev story page can show
+// it with sample numbers. LearnHubView picks this or LearnHubWorld by the child's look.
 //
 //   Phone: Living Maths (Grade 5), then the topics in one column, grouped by
 //     family, the one to do next picked out.
@@ -58,7 +59,8 @@ function LivingMathsCard() {
   );
 }
 
-function SidePane({ grade, progress }: { grade: number; progress: TopicProgressData | null }) {
+/** Sparky's note and what the dots mean (laptop only). Both looks show this pane. */
+export function LearnSidePane({ grade, progress }: { grade: number; progress: TopicProgressData | null }) {
   const exam = getListedTopics(grade).filter((n) => !isExtraTopic(n));
   const next = progress ? pickNextTopic(exam, progress) : null;
   const allStrong =
@@ -124,7 +126,7 @@ function Doodle() {
   );
 }
 
-export default function LearnHub({ grade, progress }: LearnHubProps) {
+export default function LearnHubNotebook({ grade, progress }: LearnHubProps) {
   return (
     <WidePage className="relative max-w-[1240px] min-h-screen pb-24 tab:pb-12">
       <Doodle />
@@ -145,7 +147,7 @@ export default function LearnHub({ grade, progress }: LearnHubProps) {
               )}
             </div>
           }
-          side={grade !== null ? <SidePane grade={grade} progress={progress} /> : undefined}
+          side={grade !== null ? <LearnSidePane grade={grade} progress={progress} /> : undefined}
           tab="minmax(0,1fr)"
           lap={grade !== null ? 'minmax(0,1fr) 320px' : 'minmax(0,1fr)'}
         />

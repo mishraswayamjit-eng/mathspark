@@ -6,7 +6,8 @@ import ChapterPicker from '@/components/topics/ChapterPicker';
 import type { ChapterChoice } from '@/lib/chapters/offer';
 import { standingFor, type StandingNode, type TopicProgressData } from '@/components/topics/topicStanding';
 
-// The body of a topic page, as a page of the notebook (learn.html):
+// The body of a topic page in the Notebook look, as a page of the notebook (learn.html).
+// TopicRouteView picks this or TopicRouteWorld by the child's look.
 //
 //   Phone: the standing card (sticker, mastery dots, the one next step), then
 //     the stops stacked.
@@ -19,7 +20,7 @@ import { standingFor, type StandingNode, type TopicProgressData } from '@/compon
 // "Pick a chapter" (Grade 5): in the Practise it stop, after the Practise row. Absent
 // when `chapters` is null (another grade, one chapter, or the counts did not load).
 
-export interface TopicPageViewProps {
+export interface TopicRouteProps {
   node: StandingNode;
   grade: number;
   extra: boolean;
@@ -37,7 +38,7 @@ export interface TopicPageViewProps {
   chapters?: ChapterChoice[] | null;
 }
 
-export default function TopicPageView({
+export default function TopicRouteNotebook({
   node,
   grade,
   extra,
@@ -49,7 +50,7 @@ export default function TopicPageView({
   settled,
   topicName,
   chapters,
-}: TopicPageViewProps) {
+}: TopicRouteProps) {
   const standing = standingFor(node, progress);
   const waiting = !standing && !settled;
   const stops = buildStops<TopicStopLink>({
