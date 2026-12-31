@@ -9,7 +9,7 @@ import { ReportLayout } from './ChildReport';
 export default function ReportSkeleton() {
   return (
     <ParentFrame
-      header={{ title: 'Progress report', backHref: '/parent/dashboard', backLabel: 'Back to the parent dashboard' }}
+      header={{ title: 'Progress report', backHref: '/parent/dashboard?view=manage', backLabel: 'Back to the parent dashboard' }}
     >
       <ReportLayout
         glance={<LoadingState rows={2} shape="card" label="Getting the progress report ready" />}

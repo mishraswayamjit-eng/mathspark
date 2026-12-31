@@ -54,7 +54,7 @@ export default function ParentDashboardPage() {
       header={{
         title: `${displayName(student.name)}'s progress report`,
         subtitle: `Grade ${student.grade} · MathSpark`,
-        backHref: '/parent/dashboard',
+        backHref: '/parent/dashboard?view=manage',
         backLabel: 'Back to the parent dashboard',
       }}
     >
