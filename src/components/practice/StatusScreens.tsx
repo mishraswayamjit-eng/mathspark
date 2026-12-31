@@ -12,6 +12,7 @@ import Note from '@/components/ui/Note';
 import EmptyState from '@/components/ui/EmptyState';
 import Icon, { type IconName } from '@/components/ui/Icon';
 import TopicSticker from '@/components/ui/TopicSticker';
+import PlaceBanner from '@/components/look/PlaceBanner';
 import { WidePage } from '@/components/ui/PageColumn';
 import { topicClasses } from '@/data/topicColors';
 import type { NextAction } from '@/lib/brain/nextAction';
@@ -164,6 +165,7 @@ export function SessionEndScreen({
 
       <div className="mx-auto w-full max-w-[1180px] grid gap-5 tab:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] tab:gap-7 tab:items-start lap:gap-10">
         <div className="ui-card ui-card-pop p-5 tab:p-8 grid justify-items-center gap-4 text-center">
+          <PlaceBanner topic={topicId} className="-mx-5 -mt-5 w-[calc(100%+40px)] tab:-mx-8 tab:-mt-8 tab:w-[calc(100%+64px)]" />
           <div className="flex items-end gap-4">
             <div className="animate-sparky-dance">
               <Sparky mood="cheering" size={112} />

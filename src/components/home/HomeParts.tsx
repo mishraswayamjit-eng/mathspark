@@ -155,13 +155,13 @@ export function RecentWinCard({
 // Only while a Pro trial is running: small, and last.
 export function TrialNote({ daysLeft }: { daysLeft: number }) {
   return (
-    <div className="bg-hint border-2 border-hint-ink rounded-card px-4 py-2 flex items-center justify-between gap-3">
+    <div className="bg-hint border-outline border-hint-ink shadow-card rounded-card px-4 py-2 flex items-center justify-between gap-3">
       <p className="text-hint-ink text-label">
         <span className="font-extrabold">Pro trial:</span> {`${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left`}
       </p>
       <Link
         href="/pricing"
-        className="text-caption font-extrabold text-ink bg-card border-2 border-line-strong rounded-full px-3 min-h-[48px] flex items-center gap-1 shrink-0 [--icon-fill:transparent]"
+        className="text-caption font-extrabold text-ink bg-card border-2 border-line-strong rounded-full px-3 min-h-[48px] flex items-center gap-1 shrink-0 ui-edge-soft [--icon-fill:transparent]"
       >
         Upgrade
         <Icon name="arrow-right" size={18} />

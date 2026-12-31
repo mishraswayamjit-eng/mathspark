@@ -14,7 +14,8 @@ import { heroScene } from '@/components/home/HomeHeroScene';
 // "What to do next" region as the Notebook card (NextUpCard); only the drawing
 // differs. Picked by HomeHero, never by a screen.
 //
-//   phone   the scene on top (170px), the card overlapping its foot
+//   phone   the scene on top (170px), the card overlapping its foot, a small
+//           Sparky at the right edge beside the landmark
 //   tab     the same, a taller scene (190px)
 //   lap     the scene fills the hero; the card sits in the left half
 //
@@ -57,10 +58,17 @@ export default function HomeHeroAdventure({ view, scene, onClick }: HomeHeroAdve
         {/* The place, the pin and Sparky: pictures only. */}
         <div aria-hidden="true" className="relative h-[170px] tab:h-[190px] lap:absolute lap:inset-0 lap:h-auto">
           {scene ?? heroScene(family)}
-          <span className="absolute left-[58%] top-[30px] grid place-items-center w-[30px] h-[30px] rounded-full bg-star text-ink ring-4 ring-card shadow-card lap:left-auto lap:right-[300px] lap:top-[70px]">
+          <span className="absolute left-[58%] top-[30px] grid place-items-center w-[30px] h-[30px] rounded-full bg-star text-ink ring-4 ring-card shadow-card tab:left-[48%] lap:left-auto lap:right-[300px] lap:top-[70px]">
             <Icon name="star" size={18} tone="none" />
           </span>
-          <span className="absolute right-[18px] bottom-1.5 lap:right-10 lap:bottom-3.5">
+          {/* Below lap the whole scene is squeezed into a narrow box and its foot is under
+              the card, so a big Sparky would hide the place's landmark (every scene keeps
+              it right of centre, about x 534-674 of 800). There he is smaller and stands at
+              the right edge, beside the landmark, just above the card. */}
+          <span className="absolute right-0.5 bottom-[22px] lap:hidden">
+            <Sparky mood="happy" size={60} idle />
+          </span>
+          <span className="absolute hidden lap:block lap:right-10 lap:bottom-3.5">
             <Sparky mood="happy" size={104} idle />
           </span>
         </div>
