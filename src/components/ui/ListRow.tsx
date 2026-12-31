@@ -151,7 +151,7 @@ export default function ListRow({
         {pct !== null ? (
           <span className="ui-meter block h-3 mt-1.5" role="img" aria-label={`${pct}% done`}>
             <span
-              className="block h-full bg-[repeating-linear-gradient(135deg,var(--t-deep,var(--color-action))_0_3px,var(--t,var(--color-action-dark))_3px_6px)]"
+              className="block h-full ui-hatch"
               style={{ width: `${pct}%` }}
             />
           </span>

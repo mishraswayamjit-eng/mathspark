@@ -322,6 +322,15 @@ button {
   .ui-topic-shadow {
     box-shadow: var(--topic-shadow-offset) var(--t, var(--color-ink)), var(--topic-shadow-soft);
   }
+  /* A pencil-hatched meter fill (mastery and progress meters): strokes of --hatch-a
+     (default the topic's deep colour, else action) on --hatch-b (the topic colour, else
+     action-dark). Notebook draws 3px strokes every 6px; Adventure (--hatch-line 0) a
+     solid fill. */
+  .ui-hatch {
+    background-image: repeating-linear-gradient(135deg,
+      var(--hatch-a, var(--t-deep, var(--color-action))) 0 var(--hatch-line),
+      var(--hatch-b, var(--t, var(--color-action-dark))) var(--hatch-line) 6px);
+  }
   /* An index card's ruled lines (FlashCard faces): pale indigo rules every 36px
      under the header in Notebook; none in Adventure (--card-ruling). */
   .ruled {
