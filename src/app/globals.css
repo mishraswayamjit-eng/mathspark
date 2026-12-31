@@ -459,6 +459,11 @@ button {
   html:has([data-page-header]) {
     scroll-padding-top: 72px;
   }
+  /* A focus screen's ActionBar is fixed to the bottom: keep a focused control
+     (keyboard, scrollIntoView) from landing underneath it. */
+  html:has([data-sticky-bar="dock"]) {
+    scroll-padding-bottom: calc(6rem + 8px);
+  }
 }
 
 /* ── The floating "Ask Sparky" button (phones) ───────────────────────────────
