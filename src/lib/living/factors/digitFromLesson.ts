@@ -257,7 +257,7 @@ function solveOrPairs(questionId: string, beats: TeachBeat[], answered: number):
       const range = before.map((x) => BETWEEN.exec(x)).find((m) => m);
       let ask: PairsAsk | null = null;
       if (range) ask = { kind: 'between', above: Number(range[1]), below: Number(range[2]) };
-      else if (before.some((x) => /\bhow many are even\b/i.test(x))) ask = { kind: 'even' };
+      else if (before.some((x) => /\bhow many are even\b/i.test(x) || new RegExp(`\\bhow many factors of ${N} are even\\b`, 'i').test(x))) ask = { kind: 'even' };
       else if (writesOf(upTo).some((x) => new RegExp(`^${N} has \\d+ factors$`).test(x.text.trim()))) ask = { kind: 'count' };
       else {
         // The most groups, each more than k: only when the lesson itself shares N out by the
