@@ -246,7 +246,12 @@ function ladderFromLesson(
   const reached = beatWriting(beats, first.beat, reaches(value));
   if (reached < 0 || reached >= beats.length - 1) return null;
   if (answered >= 0 && answered <= reached) return null;
-  return assembleLesson(beats, scene, at, reached);
+  // The scene stops at a middle value, so it must not call it the answer ("So we are at N").
+  const onTheWay = { ...base, reach: true };
+  const handBack = (sub ? buildExpressionScene({ ...onTheWay, ...sub, ...(givenSaid ? { givenSaid } : {}) }) : null) ?? buildExpressionScene(onTheWay);
+  if (!handBack || exprProblems(handBack).length > 0) return null;
+  if (!R.eq(numValue(handBack.value), value)) return null;
+  return assembleLesson(beats, handBack, at, reached);
 }
 
 // ── Integer scenes (design V3) ───────────────────────────────────────────────
@@ -790,11 +795,15 @@ function runFromLesson(questionId: string, beats: TeachBeat[], correctOptionText
   if (!start) return null;
   if (!leftOnly && !writes.some((w) => tidyOrNull(leftOf(w.text)) === start)) return null;
 
-  const scene = buildExpressionScene({
-    id: questionId, start, run: steps,
-    firstSay: 'Let us write these steps in one line, and work it out one step at a time.',
-  });
-  if (!scene || scene.numberLine || exprProblems(scene).length > 0) return null;
+  const make = (reach: boolean) => {
+    const made = buildExpressionScene({
+      id: questionId, start, run: steps, ...(reach ? { reach: true } : {}),
+      firstSay: 'Let us write these steps in one line, and work it out one step at a time.',
+    });
+    return !made || made.numberLine || exprProblems(made).length > 0 ? null : made;
+  };
+  const scene = make(false);
+  if (!scene) return null;
 
   const at = { beat: first.beat, op: first.op };
   if (keyedExactly(correctOptionText, prev)) return assembleLesson(beats, scene, at);
@@ -802,7 +811,9 @@ function runFromLesson(questionId: string, beats: TeachBeat[], correctOptionText
   const reached = stepBeats[stepBeats.length - 1];
   if (!keyedOneNumber(correctOptionText) || reached >= beats.length - 1) return null;
   if (answered >= 0 && answered <= reached) return null;
-  return assembleLesson(beats, scene, at, reached);
+  // The scene stops at a middle value, so it must not call it the answer.
+  const onTheWay = make(true);
+  return onTheWay ? assembleLesson(beats, onTheWay, at, reached) : null;
 }
 
 // ── A later line of the lesson that comes to the key ─────────────────────────

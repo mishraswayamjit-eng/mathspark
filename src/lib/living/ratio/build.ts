@@ -454,7 +454,8 @@ function ringFrame(p: UnitaryParams, f: UnitaryFrames): RatioFrame {
       : `So ${who(p.names?.want ?? 'this share')} ${gets(p.names?.want ?? 'this share')} ${sv(p.want.bottom, p.bottom)}.`)
     : p.find === 'top'
       ? `So we need ${sv(p.want.top, p.top)}.`
-      : pick(p.id, 'ring', `So ${pair(p, p.want.top, p.want.bottom)}.`, `That's our answer: ${sv(p.want.bottom, p.bottom)}.`);
+      // Never "that's our answer": a scene that hands back to the lesson rings a middle value.
+      : `So ${pair(p, p.want.top, p.want.bottom)}.`;
   return { say, ring: f.answer.at };
 }
 
