@@ -15,6 +15,11 @@ import { topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicC
 //   <Stamp tilt={false}>Strong</Stamp>                 upright
 //
 // A stamp is a label, not a button. Keep it short (one or two words).
+//
+// In Adventure the same stamp is a ribbon: white words on the deep colour (the
+// star tone: ink on gold), upright, with a notched tail; the `.stamp` look
+// variables do it, so the props are the same in both looks. Do not give it a
+// background class: in Adventure that would sit under white words.
 
 export type StampTone = 'ink' | 'success' | 'action' | 'star' | 'strong';
 
@@ -22,7 +27,7 @@ const TONE: Record<StampTone, string> = {
   ink: '[--t-deep:var(--color-ink)] [--t-wash:var(--color-card)]',
   success: '[--t-deep:var(--color-success)] [--t-wash:var(--color-success-soft)]',
   action: '[--t-deep:var(--color-action)] [--t-wash:var(--color-action-soft)]',
-  star: '[--t-deep:var(--color-hint-ink)] [--t-wash:var(--color-hint)]',
+  star: '[--t-deep:var(--color-hint-ink)] [--t-wash:var(--color-hint)] [--ribbon-fill:var(--color-sparky)] [--ribbon-ink:var(--color-ink)]',
   // The "strong" mastery band (scores, reports), never feedback.
   strong: '[--t-deep:var(--color-strong)] [--t-wash:var(--color-strong-soft)]',
 };

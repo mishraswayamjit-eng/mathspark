@@ -13,6 +13,11 @@ import { topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicC
 //   <TopicSticker family="shape" icon="angles" size="lg" />
 //   <TopicSticker topic="gr5_ratio" quiet />               no shadow (an unselected shelf item)
 //
+// In Adventure the same sticker is a raised tile, upright: the family's lighter
+// face (tint), its emblem in the deep colour, no white ring, a soft shadow and a
+// 4px bottom edge in the family colour. Look variables do it (--tilt, --raised,
+// the sticker shadows, .ui-sticker), so the props are the same in both looks.
+//
 // Decorative by default (the row or card beside it names the topic). Give
 // `title` when the sticker is the only thing that says which topic it is.
 // The ring and shadow draw outside the box: keep 6px clear around it and do not
@@ -39,7 +44,8 @@ export interface TopicStickerProps {
   className?: string;
 }
 
-const TILT = { left: '-rotate-[5deg]', right: 'rotate-[4deg]', none: '' } as const;
+// The lean is multiplied by --tilt (1 in Notebook, 0 in Adventure).
+const TILT = { left: 'rotate-[calc(-5deg*var(--tilt))]', right: 'rotate-[calc(4deg*var(--tilt))]', none: '' } as const;
 
 export default function TopicSticker({
   topic,
@@ -54,18 +60,19 @@ export default function TopicSticker({
   const fam: TopicFamily = family ?? (topic !== undefined ? topicFamily(topic) : 'number');
   const name: IconName = icon ?? (topic !== undefined ? topicIconName(topic) : 'book');
   const px = PX[size];
-  const ring = size === 'sm' ? 'border-2' : 'border-[3px]';
-  // Ring and shadow come from the look (shadow.sticker*: ink ring and hard offset in Notebook).
-  const shadow = quiet ? 'shadow-sticker-quiet' : size === 'sm' ? 'shadow-sticker-sm' : 'shadow-sticker';
+  // The white ring: 2px / 3px in Notebook, none in Adventure (from the surface outline).
+  const ring = size === 'sm' ? 'border-outline' : 'border-[length:calc(var(--outline-width)*1.5)]';
+  // Ring and shadow come from the look (shadow.sticker*: ink ring and hard offset in
+  // Notebook; soft with a bottom edge in the family colour in Adventure).
+  const shadow = quiet ? 'ui-sticker-quiet' : size === 'sm' ? 'ui-sticker-sm' : 'ui-sticker';
+  const fc = topicFamilyClasses(fam);
   const style = { width: px, height: px, '--icon-fill': 'var(--color-card)' } as CSSProperties;
   const a11y = title ? { role: 'img' as const, 'aria-label': title } : { 'aria-hidden': true as const };
 
   return (
     <span
       data-family={fam}
-      className={`inline-grid place-items-center shrink-0 rounded-[30%] border-card text-ink ${ring} ${shadow} ${
-        topicFamilyClasses(fam).bg
-      } ${TILT[tilt]} ${className}`}
+      className={`inline-grid place-items-center shrink-0 rounded-[30%] border-card ui-emblem ${ring} ${shadow} ${fc.scope} bg-[color:var(--t-tint)] ${TILT[tilt]} ${className}`}
       style={style}
       {...a11y}
     >

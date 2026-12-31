@@ -383,7 +383,7 @@ export default function TestSessionView(props: TestSessionViewProps) {
       `relative w-full text-left rounded-card border-2 flex items-center gap-3 ${size} ` +
       'transition-[transform,box-shadow,background-color,border-color] duration-150';
     return selected
-      ? `${base} bg-action-soft border-action text-ink ui-edge [--btn-edge:var(--color-action)]`
+      ? `${base} bg-action-soft border-action text-ink ui-edge [--btn-edge:var(--color-edge-chosen)]`
       : `${base} bg-card border-line-strong text-ink ui-edge ui-press hover:bg-action-soft`;
   }
 

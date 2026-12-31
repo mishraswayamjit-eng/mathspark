@@ -2,7 +2,9 @@ import type { ReactNode } from 'react';
 import { topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicColors';
 
 // The one card: a white page on the paper, 2px line border, card radius
-// (Notebook look, design/looks/notebook).
+// (Notebook look, design/looks/notebook). In Adventure: no outline and a soft
+// shadow; pop is a gold ring; a topic card loses its coloured offset; tape is
+// not drawn. All from look tokens (.ui-card, --tape): the props never change.
 //
 //   <Card>…</Card>                          plain: line border, no shadow
 //   <Card pop>…</Card>                      emphasised: ink outline + hard ink shadow. ONE per pane

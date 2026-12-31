@@ -72,6 +72,12 @@
   --color-gray-900-rgb: 20 29 56;
   --color-gray-950: #0c1226;
   --color-gray-950-rgb: 12 18 38;
+  --color-edge-right: #0e7653;
+  --color-edge-right-rgb: 14 118 83;
+  --color-edge-chosen: #4f46e5;
+  --color-edge-chosen-rgb: 79 70 229;
+  --color-retry-edge: #1d2a4d;
+  --color-retry-edge-rgb: 29 42 77;
 
   /* Topic families: mid (fill only), deep (text), wash (background), tint (sticker face) */
   --color-topic-parts: #ff8a3d;
@@ -173,6 +179,7 @@
   --shadow-sticker-quiet: 0 0 0 2px #1d2a4d;
   --shadow-stop-next: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d, 0 0 0 8px #e8e7ff;
   --shadow-sheet: 0 -4px 0 rgb(29 42 77 / 0.12);
+  --shadow-pop-row: 4px 4px 0 #1d2a4d;
 
   /* Surfaces */
   --surface-canvas: #f2f7fc;
@@ -215,6 +222,28 @@
   --header-stars: none;
   --header-back-bg: transparent;
   --header-back-radius: var(--radius-tile);
+  --tilt: 1;
+  --raised: 0;
+  --tape: block;
+  --note-surface: var(--color-hint);
+  --note-ink: var(--color-hint-ink);
+  --note-shape: 4px 4px 18px 4px;
+  --note-shadow: 3px 4px 0 rgb(var(--color-ink-rgb) / 0.16);
+  --note-fold: block;
+  --stamp-shape: 8px 10px 7px 11px;
+  --stamp-pad: 5px 8px 4px;
+  --stamp-notch: none;
+  --stamp-shadow: none;
+  --button-glow: 0 0 #0000;
+  --iconbutton-edge: 0 0 #0000;
+  --card-line: var(--color-line);
+  --card-line-strong: var(--color-line-strong);
+  --meter-track: var(--color-card);
+  --quiet-surface: var(--color-card);
+  --quiet-line: var(--color-line);
+  --quiet-line-hover: var(--color-line-strong);
+  --quiet-ink: var(--color-ink);
+  --quiet-underline: none;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -335,6 +364,12 @@
   --color-gray-900-rgb: 20 29 56;
   --color-gray-950: #0c1226;
   --color-gray-950-rgb: 12 18 38;
+  --color-edge-right: #0e7653;
+  --color-edge-right-rgb: 14 118 83;
+  --color-edge-chosen: #4f46e5;
+  --color-edge-chosen-rgb: 79 70 229;
+  --color-retry-edge: #1d2a4d;
+  --color-retry-edge-rgb: 29 42 77;
 
   /* Topic families: mid (fill only), deep (text), wash (background), tint (sticker face) */
   --color-topic-parts: #ff8a3d;
@@ -436,6 +471,7 @@
   --shadow-sticker-quiet: 0 0 0 2px #1d2a4d;
   --shadow-stop-next: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d, 0 0 0 8px #e8e7ff;
   --shadow-sheet: 0 -4px 0 rgb(29 42 77 / 0.12);
+  --shadow-pop-row: 4px 4px 0 #1d2a4d;
 
   /* Surfaces */
   --surface-canvas: #f2f7fc;
@@ -478,6 +514,28 @@
   --header-stars: none;
   --header-back-bg: transparent;
   --header-back-radius: var(--radius-tile);
+  --tilt: 1;
+  --raised: 0;
+  --tape: block;
+  --note-surface: var(--color-hint);
+  --note-ink: var(--color-hint-ink);
+  --note-shape: 4px 4px 18px 4px;
+  --note-shadow: 3px 4px 0 rgb(var(--color-ink-rgb) / 0.16);
+  --note-fold: block;
+  --stamp-shape: 8px 10px 7px 11px;
+  --stamp-pad: 5px 8px 4px;
+  --stamp-notch: none;
+  --stamp-shadow: none;
+  --button-glow: 0 0 #0000;
+  --iconbutton-edge: 0 0 #0000;
+  --card-line: var(--color-line);
+  --card-line-strong: var(--color-line-strong);
+  --meter-track: var(--color-card);
+  --quiet-surface: var(--color-card);
+  --quiet-line: var(--color-line);
+  --quiet-line-hover: var(--color-line-strong);
+  --quiet-ink: var(--color-ink);
+  --quiet-underline: none;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -556,6 +614,12 @@
   --color-gray-900-rgb: 18 26 51;
   --color-gray-950: #0a1024;
   --color-gray-950-rgb: 10 16 36;
+  --color-edge-right: #b5e6cd;
+  --color-edge-right-rgb: 181 230 205;
+  --color-edge-chosen: #c9c6ff;
+  --color-edge-chosen-rgb: 201 198 255;
+  --color-retry-edge: #93212c;
+  --color-retry-edge-rgb: 147 33 44;
 
   /* Topic families: mid (fill only), deep (text), wash (background), tint (sticker face) */
   --color-topic-parts: #f2643d;
@@ -657,6 +721,7 @@
   --shadow-sticker-quiet: 0 1px 2px rgba(29,42,77,.06);
   --shadow-stop-next: 0 0 0 4px #ffc233, 0 4px 14px rgba(29,42,77,.12);
   --shadow-sheet: 0 -6px 24px rgba(29,42,77,.10);
+  --shadow-pop-row: 0 0 0 3px #ffc233, 0 2px 4px rgba(29,42,77,.06), 0 14px 34px rgba(29,42,77,.12);
 
   /* Surfaces */
   --surface-canvas: #fff9f0;
@@ -699,6 +764,28 @@
   --header-stars: radial-gradient(circle at 78% 30%, rgb(255 255 255 / 0.5) 0 1.2px, transparent 1.8px), radial-gradient(circle at 92% 70%, rgb(255 255 255 / 0.4) 0 1px, transparent 1.6px), radial-gradient(circle at 62% 80%, rgb(255 255 255 / 0.35) 0 1px, transparent 1.6px);
   --header-back-bg: rgb(255 255 255 / 0.12);
   --header-back-radius: 9999px;
+  --tilt: 0;
+  --raised: 1;
+  --tape: none;
+  --note-surface: var(--color-card);
+  --note-ink: var(--color-ink);
+  --note-shape: 20px;
+  --note-shadow: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
+  --note-fold: none;
+  --stamp-shape: 10px;
+  --stamp-pad: 6px 16px 7px 10px;
+  --stamp-notch: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%);
+  --stamp-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18);
+  --button-glow: 0 6px 14px rgba(79,70,229,.25);
+  --iconbutton-edge: inset 0 -4px 0 var(--color-edge);
+  --card-line: transparent;
+  --card-line-strong: transparent;
+  --meter-track: var(--color-soft);
+  --quiet-surface: transparent;
+  --quiet-line: transparent;
+  --quiet-line-hover: transparent;
+  --quiet-ink: var(--color-action);
+  --quiet-underline: underline;
 
   /* Fonts (per look) */
   --font-note: Nunito;

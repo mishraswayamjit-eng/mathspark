@@ -10,8 +10,9 @@ import Glyph, { type GlyphValue } from './Glyph';
 //   <IconButton label="Replay" icon="replay" raised />       ink outline + hard shadow (player controls)
 //   <IconButton label="Close" onClick={close}>✕</IconButton>  legacy: any child (text or emoji)
 //
-// Plain: white with a line outline. `raised`: ink outline and the button's hard
-// shadow, pressing down like a Button. `pressed`: lit (action wash, ink outline),
+// Plain: white with a line outline (Adventure: the line-strong outline and a 4px
+// bottom edge). `raised`: ink outline and the button's hard shadow (Adventure: its
+// bottom edge), pressing down like a Button. The icon sits above the edge. `pressed`: lit (action wash, ink outline),
 // announced as a toggle. `onDark` is for the ink header bar on a phone.
 // Disabled: flat (soft fill, muted icon), never see-through.
 
@@ -54,8 +55,8 @@ export default function IconButton({
     : pressed
       ? 'bg-action-soft border-line-strong [--icon-fill:var(--color-icon-action)]'
       : raised
-        ? 'border-line-strong ui-edge ui-press [--icon-fill:transparent]'
-        : 'hover:border-line-strong [--icon-fill:transparent]';
+        ? 'border-line-strong ui-edge ui-press pb-[var(--button-edge-room)] [--icon-fill:transparent]'
+        : 'ui-iconbtn-plain hover:border-line-strong [--icon-fill:transparent]';
   const cls = [
     'ui-iconbtn shrink-0 rounded-control transition-[transform,box-shadow,border-color] duration-150',
     // On ink the indigo focus ring is too faint: sunflower instead.

@@ -59,7 +59,7 @@ export default function NextUpCard({
     badge = (
       <span
         aria-hidden="true"
-        className="absolute -top-4 left-3.5 w-14 h-14 rounded-[30%] bg-action-soft border-[3px] border-card shadow-sticker -rotate-[5deg] grid place-items-center text-ink"
+        className="absolute -top-4 left-3.5 w-14 h-14 rounded-[30%] bg-action-soft border-[3px] border-card shadow-sticker rotate-[calc(-5deg*var(--tilt))] grid place-items-center text-ink"
       >
         <Icon name={icon} size={32} tone="action" />
       </span>

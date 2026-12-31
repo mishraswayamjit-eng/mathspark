@@ -2,8 +2,11 @@ import { forwardRef, type ReactNode, type Ref } from 'react';
 import Link from 'next/link';
 import Glyph, { type GlyphValue } from './Glyph';
 
-// The one button (Notebook look): 2px ink outline, a hard ink shadow, and it
-// presses down into the page (moves 2px, the shadow shrinks to 1px). At least
+// The one button. Notebook: 2px ink outline, a hard ink shadow, and it presses
+// down into the page (moves 2px, the shadow shrinks to 1px). Adventure: a raised
+// button with a 4px bottom edge (and room for it), filled buttons without an
+// outline, a glow under the primary; it presses 2px down. All from look tokens
+// (.ui-btn in globals.css), so the props are the same in both looks. At least
 // 48px tall, label in the body face at weight 800, sentence case.
 // With `href` it is a link that looks the same. No hooks, so server and client
 // components can both render it (a click handler needs a client component).
@@ -12,7 +15,7 @@ import Glyph, { type GlyphValue } from './Glyph';
 //   <Button variant="secondary" href="/learn">Not now</Button>
 //   <Button variant="good" full>Next question</Button>       after a right answer
 //   <Button variant="reward">Claim</Button>                  stars and treats only (gold, ink label)
-//   <Button variant="quiet">Skip</Button>                    no shadow, line outline: a minor choice
+//   <Button variant="quiet">Skip</Button>                    a minor choice: no edge (underlined words in Adventure)
 //   <Button icon="play" variant="secondary">Explain it to me</Button>
 //   <Button iconEnd="arrow-right">Carry on</Button>
 //   <Button variant="onInk">New chat</Button>                             on the ink header bar (label size)
@@ -59,12 +62,14 @@ const VARIANT: Record<ButtonVariant, string> = {
   primary: 'ui-btn-primary hover:bg-action-dark',
   secondary: 'hover:bg-soft',
   good: 'ui-btn-good',
-  reward: 'bg-star text-ink [--btn-edge:var(--color-sparky-edge)]',
-  retry: 'bg-retry text-white',
-  quiet: 'border-line shadow-none hover:border-line-strong active:shadow-none',
+  // Filled buttons take the fill's outline (ink in Notebook, none in Adventure).
+  reward: 'bg-star text-ink border-[color:var(--fill-outline)] [--btn-edge:var(--color-sparky-edge)]',
+  retry: 'bg-retry text-white border-[color:var(--fill-outline)] [--btn-edge:var(--color-retry-edge)]',
+  // A white button with a faint outline (Notebook); underlined words (Adventure): .ui-btn-quiet.
+  quiet: 'ui-btn-quiet',
   // On the ink header bar: a white outline and white label, no shadow, and the
-  // sunflower focus ring (indigo is too faint on ink).
-  onInk: '[--focus-ring:var(--color-focus-ring-dark)] bg-transparent border-card/70 text-card shadow-none hover:bg-card/10 active:shadow-none active:translate-x-0 active:translate-y-0 active:scale-95',
+  // sunflower focus ring (indigo is too faint on ink). No edge, so no room for one.
+  onInk: '[--focus-ring:var(--color-focus-ring-dark)] [--button-edge-room:0px] bg-transparent border-card/70 text-card shadow-none hover:bg-card/10 active:shadow-none active:translate-x-0 active:translate-y-0 active:scale-95',
 };
 
 const ICON_HIDE: Record<440 | 'tab', string> = {
