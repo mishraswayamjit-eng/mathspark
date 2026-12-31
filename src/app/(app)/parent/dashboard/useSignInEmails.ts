@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { logError } from '@/lib/logger';
+import { isParentLockedReply, repliedLocked } from '@/lib/parent/grownUpLock';
 import {
   changeEmailMessage, linkSentLine, secondEmailMessage, type SignInEmails,
 } from '@/lib/parent/signInEmails';
@@ -9,7 +10,9 @@ import {
 // The data and the requests behind the "Sign-in emails" card (SignInEmails.tsx):
 // GET and PATCH /api/parent/emails, POST /api/parent/emails/change. The server's
 // own text never reaches the parent: each status maps to a plain line
-// (src/lib/parent/signInEmails.ts).
+// (src/lib/parent/signInEmails.ts). A "locked" reply (the parent lock,
+// src/lib/parent/grownUpLock.ts) calls `onLocked`, and the page asks for the
+// password; `reloadKey` changes when it has been typed, and the emails load again.
 
 export type EmailDialog = 'second' | 'account' | null;
 
@@ -23,23 +26,37 @@ async function problemOf(res: Response): Promise<string | undefined> {
   }
 }
 
-export function useSignInEmails(enabled: boolean) {
+export function useSignInEmails(enabled: boolean, reloadKey = 0, onLocked: () => void = () => {}) {
   const [data, setData] = useState<SignInEmails | null>(null);
   const [failed, setFailed] = useState(false);
   const [dialog, setDialog] = useState<EmailDialog>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const lockedRef = useRef(onLocked);
+  lockedRef.current = onLocked;
 
   useEffect(() => {
     if (!enabled) return;
     let live = true;
+    setFailed(false);
     fetch('/api/parent/emails')
-      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-      .then((d: SignInEmails) => { if (live) setData(d); })
+      .then(async (r) => {
+        if (!r.ok) {
+          const body: unknown = await r.json().catch(() => null);
+          if (isParentLockedReply(r.status, body)) return 'locked' as const;
+          throw new Error(`HTTP ${r.status}`);
+        }
+        return (await r.json()) as SignInEmails;
+      })
+      .then((d) => {
+        if (!live) return;
+        if (d === 'locked') { lockedRef.current(); return; }
+        setData(d);
+      })
       .catch((err) => { logError('[parent/dashboard] fetch emails', err); if (live) setFailed(true); });
     return () => { live = false; };
-  }, [enabled]);
+  }, [enabled, reloadKey]);
 
   function open(which: Exclude<EmailDialog, null>) {
     setDialog(which);
@@ -61,6 +78,7 @@ export function useSignInEmails(enabled: boolean) {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ secondEmail: email }),
       });
+      if (await repliedLocked(res)) { setDialog(null); lockedRef.current(); return; }
       if (!res.ok) {
         const problem = await problemOf(res);
         logError('[parent/dashboard] save second email', new Error(`HTTP ${res.status}`));

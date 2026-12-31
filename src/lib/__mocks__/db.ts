@@ -20,6 +20,7 @@ export const prisma = {
   student: {
     findUnique: vi.fn(),
     update: vi.fn(),
+    updateMany: vi.fn(),
   },
   leagueMembership: {
     findFirst: vi.fn(),

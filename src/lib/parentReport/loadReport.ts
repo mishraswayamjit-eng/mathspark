@@ -5,7 +5,8 @@
 
 import { prisma } from '@/lib/db';
 import { getTopicsCached } from '@/lib/topicCache';
-import { TOPIC_ORDER, buildLookupMap, getDisplayName } from '@/lib/sharedUtils';
+import { TOPIC_ORDER, buildLookupMap } from '@/lib/sharedUtils';
+import { displayName } from '@/lib/displayName';
 import { weeklyWindowStart } from '@/lib/studentDashboard';
 import { loadStreakAttempts } from '@/lib/student/streakData';
 import { buildParentReport, RECENT_TESTS, type ParentReportData } from './buildReport';
@@ -30,7 +31,7 @@ export async function loadParentReport(studentId: string, now: Date = new Date()
   ] = await Promise.all([
     prisma.student.findUnique({
       where: { id: studentId },
-      select: { name: true, displayName: true, grade: true },
+      select: { name: true, grade: true },
     }),
     prisma.progress.findMany({
       where: { studentId },
@@ -91,7 +92,9 @@ export async function loadParentReport(studentId: string, now: Date = new Date()
 
   return buildParentReport({
     now,
-    student: { name: getDisplayName(student.name, student.displayName), grade: student.grade },
+    // The child's real first name (capitalised for show), never the leaderboard
+    // name: the report is for the child's own grown-up.
+    student: { name: displayName(student.name), grade: student.grade },
     gradeTopics,
     storedNodeMastery: analytics?.topicMastery ?? null,
     practiceMoments,

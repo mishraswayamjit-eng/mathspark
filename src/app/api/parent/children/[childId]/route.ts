@@ -6,6 +6,7 @@ import { checkRateLimit } from '@/lib/rateLimit';
 import { logError } from '@/lib/logger';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { parseChildEdit } from '@/lib/parent/childEdit';
+import { requireParentUnlock } from '@/lib/parent/unlock';
 import bcrypt from 'bcryptjs';
 
 // PATCH /api/parent/children/[childId]
@@ -21,6 +22,8 @@ import bcrypt from 'bcryptjs';
 //
 // Ownership is enforced atomically by updateMany (same pattern as DELETE below):
 // a child who is not this parent's, or was removed, is "not found".
+// Both (and DELETE) are the grown-up area: 403 { code: 'parent_locked' } until
+// the parent password has been typed again (src/lib/parent/unlock.ts).
 export async function PATCH(
   req: Request,
   { params }: { params: { childId: string } },
@@ -29,6 +32,8 @@ export async function PATCH(
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  const locked = await requireParentUnlock(session.user.id);
+  if (locked) return locked;
 
   const { childId } = params;
   if (typeof childId !== 'string' || childId.length === 0 || childId.length > 50) {
@@ -108,6 +113,8 @@ export async function DELETE(
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  const locked = await requireParentUnlock(session.user.id);
+  if (locked) return locked;
 
   // Rate limit: 20 deletions per parent per hour
   if (!checkRateLimit(`delete-child:${session.user.id}`, 20, 3_600_000)) {

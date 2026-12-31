@@ -5,12 +5,15 @@ import { prisma } from '@/lib/db';
 import { logError } from '@/lib/logger';
 import { loadParentReport } from '@/lib/parentReport/loadReport';
 import type { ParentReportData } from '@/lib/parentReport/buildReport';
+import { requireParentUnlock } from '@/lib/parent/unlock';
 
 export const dynamic = 'force-dynamic';
 
 // GET /api/parent/report/[studentId]
 // A child's progress report for their parent — requires an authenticated parent
-// who owns this student (prevents IDOR via guessed studentIds).
+// who owns this student (prevents IDOR via guessed studentIds), with the parent
+// lock open (src/lib/parent/unlock.ts): a child handed the device must not read
+// a brother's or sister's report. 403 { code: 'parent_locked' } while locked.
 export async function GET(
   _req: Request,
   { params }: { params: { studentId: string } },
@@ -25,6 +28,8 @@ export async function GET(
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  const locked = await requireParentUnlock(session.user.id);
+  if (locked) return locked;
 
   // Ownership check: only the student's parent may view this report.
   const owned = await prisma.student.findFirst({

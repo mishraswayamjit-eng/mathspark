@@ -24,6 +24,7 @@ import {
   ProfileSkeleton,
   ProfileToast,
   TopicPicker,
+  type ParentEmailChange,
 } from './ProfileSections';
 import SectionTitle from '@/components/ui/SectionTitle';
 import LookRow from '@/components/look/LookRow';
@@ -33,16 +34,17 @@ import EmptyState from '@/components/ui/EmptyState';
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 /** Before the profile has loaded, or when the reply has no usable `parentContact`. */
-const NO_CONTACT: ParentContact = { email: null, byParentAccount: false, canAdd: false };
+const NO_CONTACT: ParentContact = { email: null, byParentAccount: false, canAdd: false, canChange: false };
 
 /** `parentContact` from GET /api/profile, read carefully. */
 function readParentContact(raw: unknown): ParentContact {
   if (!raw || typeof raw !== 'object') return NO_CONTACT;
-  const r = raw as { email?: unknown; byParentAccount?: unknown; canAdd?: unknown };
+  const r = raw as { email?: unknown; byParentAccount?: unknown; canAdd?: unknown; canChange?: unknown };
   return {
     email: typeof r.email === 'string' && r.email ? r.email : null,
     byParentAccount: r.byParentAccount === true,
     canAdd: r.canAdd === true,
+    canChange: r.canChange === true,
   };
 }
 
@@ -93,8 +95,9 @@ export default function ProfilePage() {
   const [focusTopics,     setFocusTopics]     = useState<string[]>([]);
   const [confidentTopics, setConfidentTopics] = useState<string[]>([]);
 
-  // Parent settings. The child sees the parent email on record (partly hidden)
-  // and cannot change it; only a child with none at all gets a box to add one.
+  // Parent settings. The child sees the parent email on record (partly hidden).
+  // A child with none at all gets a box to add one; a child who signed up alone
+  // can change it with their PIN; a child linked to a parent account cannot.
   const [parentContact,  setParentContact]  = useState<ParentContact>(NO_CONTACT);
   const [newParentEmail, setNewParentEmail] = useState('');
   const [savingContact,  setSavingContact]  = useState(false);
@@ -245,9 +248,23 @@ export default function ProfilePage() {
     setSavingContact(false);
     showToast(saved.ok ? 'Email saved ✓' : saved.error, saved.ok);
     if (saved.ok) {
-      setParentContact({ email: maskEmail(email.toLowerCase()), byParentAccount: false, canAdd: false });
+      setParentContact({ email: maskEmail(email.toLowerCase()), byParentAccount: false, canAdd: false, canChange: true });
       setNewParentEmail('');
     }
+  }
+
+  // Only for a child who signed up alone (no parent account): a new parent email,
+  // with the child's own PIN, which the server checks. The full address is never
+  // shown back: the card keeps the partly hidden one.
+  async function changeParentEmail(change: ParentEmailChange): Promise<boolean> {
+    setSavingContact(true);
+    const saved = await patchStudent({ parentEmail: change.email, currentPin: change.pin });
+    setSavingContact(false);
+    showToast(saved.ok ? 'Parent email changed ✓' : saved.error, saved.ok);
+    if (saved.ok) {
+      setParentContact({ email: maskEmail(change.email.toLowerCase()), byParentAccount: false, canAdd: false, canChange: true });
+    }
+    return saved.ok;
   }
 
   async function toggleHidden() {
@@ -495,6 +512,7 @@ export default function ProfilePage() {
                 newParentEmail={newParentEmail}
                 onNewParentEmail={setNewParentEmail}
                 onAddEmail={addParentEmail}
+                onChangeEmail={changeParentEmail}
                 savingContact={savingContact}
                 grade={grade}
                 pendingGrade={pendingGrade}

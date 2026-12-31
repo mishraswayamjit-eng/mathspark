@@ -12,7 +12,9 @@ import SectionTitle from '@/components/ui/SectionTitle';
 import Icon, { type IconName, type IconTone } from '@/components/ui/Icon';
 import TopicSticker from '@/components/ui/TopicSticker';
 import { chosenLabel, chosenNames, chosenTopics } from '@/lib/student/profileView';
-import { PARENT_EMAIL_ADD_LINE, PARENT_EMAIL_GROWN_UP_LINE, type ParentContact } from '@/lib/parentEmail';
+import {
+  PARENT_EMAIL_ADD_LINE, PARENT_EMAIL_GROWN_UP_LINE, PARENT_EMAIL_OWN_PIN_LINE, type ParentContact,
+} from '@/lib/parentEmail';
 import SendProgressButton from '@/components/progress/SendProgressButton';
 import { TierBadge, initialOnColour } from '../leaderboard/LeagueParts';
 import { displayName } from '@/lib/displayName';
@@ -399,15 +401,32 @@ export function ChatRow() {
  * The one exception: a child with no parent email at all (older accounts) gets
  * a box to add one, since an email is the only way to sign in again.
  */
+/** What the "Change" form on the parent email sends: the new address and the child's own PIN. */
+export interface ParentEmailChange {
+  email: string;
+  pin: string;
+}
+
 export function ParentEmailCard({
-  contact, newParentEmail, onNewParentEmail, onAddEmail, savingContact,
+  contact, newParentEmail, onNewParentEmail, onAddEmail, savingContact, onChangeEmail, startChanging = false,
 }: {
   contact: ParentContact;
   newParentEmail: string;
   onNewParentEmail: (v: string) => void;
   onAddEmail: () => void;
   savingContact: boolean;
+  /**
+   * Only for a child who signed up alone (contact.canChange): saves a new
+   * address with the child's PIN; resolves true when it was saved.
+   */
+  onChangeEmail?: (change: ParentEmailChange) => Promise<boolean>;
+  /** Developer stories: start with the change form open. */
+  startChanging?: boolean;
 }) {
+  const [changing, setChanging] = useState(startChanging);
+  const [changeEmail, setChangeEmail] = useState('');
+  const [changePin, setChangePin] = useState('');
+
   if (contact.canAdd) {
     return (
       <Card as="section" aria-label="Parent email">
@@ -427,6 +446,28 @@ export function ParentEmailCard({
       </Card>
     );
   }
+
+  const mayChange = contact.canChange && Boolean(onChangeEmail);
+  const ready = changeEmail.trim() !== '' && /^\d{4}$/.test(changePin);
+
+  async function submitChange(e: React.FormEvent) {
+    e.preventDefault();
+    if (!ready || savingContact || !onChangeEmail) return;
+    const saved = await onChangeEmail({ email: changeEmail.trim(), pin: changePin });
+    // A PIN is never kept in the box after a try, right or not.
+    setChangePin('');
+    if (saved) {
+      setChanging(false);
+      setChangeEmail('');
+    }
+  }
+
+  function cancelChange() {
+    setChanging(false);
+    setChangeEmail('');
+    setChangePin('');
+  }
+
   return (
     <Card as="section" aria-label="Parent email">
       <p className={FIELD_LABEL_CLASS}>Parent email</p>
@@ -437,7 +478,47 @@ export function ParentEmailCard({
         </p>
       ) : null}
       <p className="text-caption text-ink-muted mt-1.5">Used to sign in again on a new phone or computer.</p>
-      <p className="text-caption text-ink-muted">{PARENT_EMAIL_GROWN_UP_LINE}</p>
+      <p className="text-caption text-ink-muted">{mayChange ? PARENT_EMAIL_OWN_PIN_LINE : PARENT_EMAIL_GROWN_UP_LINE}</p>
+
+      {mayChange && changing ? (
+        <form onSubmit={submitChange} className="mt-3 space-y-3" aria-label="Change the parent email">
+          <div>
+            <label htmlFor="profile-new-parent-email" className={FIELD_LABEL_CLASS}>New parent email</label>
+            <input
+              id="profile-new-parent-email"
+              type="email" value={changeEmail}
+              onChange={(e) => setChangeEmail(e.target.value)}
+              placeholder="parent@email.com"
+              autoComplete="off"
+              maxLength={254}
+              className={INPUT_CLASS}
+            />
+          </div>
+          <div>
+            <label htmlFor="profile-parent-email-pin" className={FIELD_LABEL_CLASS}>Your 4-digit PIN</label>
+            <input
+              id="profile-parent-email-pin"
+              type="password" inputMode="numeric" autoComplete="off"
+              value={changePin}
+              onChange={(e) => setChangePin(e.target.value.replace(/\D/g, '').slice(0, 4))}
+              maxLength={4}
+              className={INPUT_CLASS}
+            />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" loading={savingContact} disabled={!ready} icon="mail">Save new email</Button>
+            <Button variant="secondary" onClick={cancelChange} disabled={savingContact}>Cancel</Button>
+          </div>
+        </form>
+      ) : null}
+
+      {mayChange && !changing ? (
+        <div className="mt-3">
+          <Button variant="secondary" icon="edit" onClick={() => setChanging(true)} aria-label="Change the parent email">
+            Change
+          </Button>
+        </div>
+      ) : null}
       {contact.email ? (
         <div className="mt-3">
           <SendProgressButton />
@@ -448,7 +529,7 @@ export function ParentEmailCard({
 }
 
 export function ParentsSection({
-  parentContact, newParentEmail, onNewParentEmail, onAddEmail, savingContact,
+  parentContact, newParentEmail, onNewParentEmail, onAddEmail, savingContact, onChangeEmail, startChangingEmail,
   grade, pendingGrade, onPickGrade, onKeepGrade, onChangeGrade, savingGrade,
   showSubscription, onLogout, loggingOut,
 }: {
@@ -457,6 +538,8 @@ export function ParentsSection({
   onNewParentEmail: (v: string) => void;
   onAddEmail: () => void;
   savingContact: boolean;
+  onChangeEmail?: (change: ParentEmailChange) => Promise<boolean>;
+  startChangingEmail?: boolean;
   grade: number;
   pendingGrade: number | null;
   onPickGrade: (g: number) => void;
@@ -483,6 +566,8 @@ export function ParentsSection({
         onNewParentEmail={onNewParentEmail}
         onAddEmail={onAddEmail}
         savingContact={savingContact}
+        onChangeEmail={onChangeEmail}
+        startChanging={startChangingEmail}
       />
 
       <Card as="section" aria-label="Change grade">
