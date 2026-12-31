@@ -164,7 +164,9 @@ stays deterministic. Specifically:
   reserved for dedicated PYQ papers regardless.
 
 - **Sparky chat (`/api/chat`) is a tutor, not graded practice (owner decision,
-  Nov 2026).** The chat model (Claude Opus 5.5, `MODELS.chat`) teaches freely: it
+  Nov 2026).** The chat model (`MODELS.chat`: Claude Sonnet 5.6 since Dec 2026, for cost;
+  `AI_CHAT_MODEL` switches it, e.g. back to `claude-opus-5-5`, within the allow-list
+  `CHAT_MODEL_IDS` in `src/lib/llm/models.ts`) teaches freely: it
   explains, checks the child's working — including photos of it — judges whether
   an answer is right, and may give full worked answers. It is deliberately NOT
   gated by deterministic checks and has no "never give the answer" rule. Nothing
