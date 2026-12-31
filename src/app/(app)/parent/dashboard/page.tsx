@@ -14,6 +14,8 @@ import ParentFrame from '../_parts/ParentFrame';
 import { ChildCard, ChildGrid, DashboardLayout, DashboardSide, DashboardSkeleton, type Child } from './parts';
 import { Picker, PickerSkeleton } from './Picker';
 import EditChildDialog from './EditChildDialog';
+import { ChangeEmailDialog, SecondEmailDialog, SignInEmailsCard } from './SignInEmails';
+import { useSignInEmails } from './useSignInEmails';
 
 /** A plain message for a request that did not go through; the server's own text stays in the log. */
 function plainMessage(status: number, fallback: string): string {
@@ -69,6 +71,8 @@ function ParentDashboard() {
   const [editId,     setEditId]     = useState<string | null>(null);
   const [editSaving, setEditSaving] = useState(false);
   const [editError,  setEditError]  = useState<string | null>(null);
+  // The "Sign-in emails" card (Manage children only).
+  const emails = useSignInEmails(status === 'authenticated' && managing);
 
   useEffect(() => {
     if (status === 'unauthenticated') router.replace('/auth/login');
@@ -282,7 +286,21 @@ function ParentDashboard() {
             )}
           </div>
         }
-        side={<DashboardSide monetized={MONETIZATION_ENABLED} showAdd={children.length > 0} />}
+        side={
+          <DashboardSide
+            monetized={MONETIZATION_ENABLED}
+            showAdd={children.length > 0}
+            emails={
+              <SignInEmailsCard
+                data={emails.data}
+                failed={emails.failed}
+                notice={emails.notice}
+                onEditSecond={() => emails.open('second')}
+                onChangeAccount={() => emails.open('account')}
+              />
+            }
+          />
+        }
       />
       {editing && (
         <EditChildDialog
@@ -292,6 +310,24 @@ function ParentDashboard() {
           error={editError}
           onSave={(edit) => saveEdit(editing.id, edit)}
           onCancel={() => { setEditId(null); setEditError(null); }}
+        />
+      )}
+      {emails.data && emails.dialog === 'second' && (
+        <SecondEmailDialog
+          current={emails.data.secondEmails[0] ?? null}
+          saving={emails.busy}
+          error={emails.error}
+          onSave={emails.saveSecond}
+          onCancel={emails.close}
+        />
+      )}
+      {emails.data && emails.dialog === 'account' && (
+        <ChangeEmailDialog
+          currentEmail={emails.data.accountEmail}
+          sending={emails.busy}
+          error={emails.error}
+          onSend={emails.sendChange}
+          onCancel={emails.close}
         />
       )}
     </ParentFrame>
