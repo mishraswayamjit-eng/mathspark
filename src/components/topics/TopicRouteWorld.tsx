@@ -76,7 +76,7 @@ function Overview({ stops, topicId }: { stops: TopicStop<TopicStopLink>[]; topic
                 aria-current={next ? 'step' : undefined}
                 className="flex flex-col items-center gap-1 min-h-[48px] p-1 rounded-control text-center hover:bg-card/40"
               >
-                <span className="relative block w-[112px] h-[112px] max-w-full">
+                <span className={`relative block w-[112px] h-[112px] max-w-full${next ? ' here-ring' : ''}`}>
                   <PlaceScene topic={topicId} variant="thumb" className="rounded-full" />
                   {next ? <HerePin className="absolute left-1/2 -top-1.5 -translate-x-1/2 w-[30px] h-[38px]" /> : null}
                 </span>

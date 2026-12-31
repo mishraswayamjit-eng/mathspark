@@ -88,7 +88,7 @@ function OwnIslands({ map }: { map: LearnMap }) {
           const here = place.family === map.current;
           return (
             <li key={place.family} className="w-1/3 min-w-0 tab:w-auto tab:flex-1 flex flex-col items-center gap-1">
-              <span className="relative block w-full max-w-[140px] aspect-square">
+              <span className={`relative block w-full max-w-[140px] aspect-square${here ? ' here-ring' : ''}`}>
                 <PlaceScene family={place.family} variant="thumb" className="rounded-full" />
                 {here ? (
                   <HerePin className="absolute left-1/2 -top-2 -translate-x-1/2 w-[30px] h-[38px]" />
@@ -141,7 +141,7 @@ function LivingMathsCard({ served }: { served: number }) {
     <Link
       href="/learn/living"
       data-testid="learn-living"
-      className="flex items-center gap-3.5 min-h-[48px] rounded-card bg-night p-4 text-white shadow-hard [--focus-ring:var(--color-focus-ring-dark)] active:scale-[0.98] transition-transform"
+      className="flex items-center gap-3.5 min-h-[48px] rounded-card bg-night p-4 text-white shadow-hard active:scale-[0.98] transition-transform"
     >
       <span
         className="w-[52px] h-[52px] rounded-control bg-sparky text-night grid place-items-center shrink-0 ui-edge [--btn-edge:var(--color-sparky-edge)] [--icon-fill:currentColor]"
