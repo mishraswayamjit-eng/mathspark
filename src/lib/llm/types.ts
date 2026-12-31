@@ -17,6 +17,18 @@ export type LlmFeature =
   | 'surface'
   | 'author';
 
+/**
+ * The feature named on each `[llm/usage]` line (usageLog.ts): the features
+ * above, plus calls that have no usage accounting of their own.
+ */
+export type UsageFeature =
+  | LlmFeature
+  | 'author-sanity'
+  | 'enrich'
+  | 'enrich-solve'
+  | 'board-coach'
+  | 'unknown';
+
 /** Options shared by both streaming and non-streaming completions. */
 export interface CompletionOptions {
   model: ModelKey;
@@ -24,6 +36,8 @@ export interface CompletionOptions {
   messages: LlmMessage[];
   maxTokens: number;
   temperature?: number;
+  /** Named on the usage log line (`[llm/usage]`); 'unknown' when left out. */
+  feature?: UsageFeature;
 }
 
 /** Result of a non-streaming completion. */

@@ -16,6 +16,7 @@ import type {
 import { isAiSurfaceEnabled } from '@/lib/llm/featureFlags';
 import { isLlmConfigured } from '@/lib/llm/client';
 import { generateSurfacePlan } from '@/lib/llm/surface';
+import { isExamReadinessShown } from '@/lib/examReadiness';
 import type { SurfaceInput } from '@/lib/llm/surface';
 import { logError } from '@/lib/logger';
 
@@ -110,11 +111,15 @@ export async function recomputeStudentAnalytics(
       priority: p.priority,
       reason: p.reason,
     })),
-    readiness: {
-      score: readiness.score,
-      daysUntilExam: readiness.daysUntilExam,
-      trend: readiness.trend,
-    },
+    // The readiness score is hidden from children and parents until it is
+    // rebuilt (src/lib/examReadiness.ts), so the narration is not given it either.
+    readiness: isExamReadinessShown()
+      ? {
+          score: readiness.score,
+          daysUntilExam: readiness.daysUntilExam,
+          trend: readiness.trend,
+        }
+      : null,
     planActions: plan.slice(0, 3).map((p) => p.action),
   };
 

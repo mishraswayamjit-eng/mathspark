@@ -89,6 +89,7 @@ Keep it short — a few short sentences or a tiny bullet list. End with a gentle
 
   const stream = streamCompletion(
     {
+      feature: 'lesson-reexplain',
       model: 'sonnet',
       maxTokens: 350,
       system,

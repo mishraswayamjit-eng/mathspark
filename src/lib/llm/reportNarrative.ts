@@ -53,6 +53,7 @@ ${kidSafeRules(input.grade)}`;
     });
 
     const { text } = await complete({
+      feature: 'report-narrative',
       model: 'sonnet',
       maxTokens: 160,
       system,

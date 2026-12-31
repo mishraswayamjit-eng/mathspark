@@ -98,7 +98,9 @@ test.describe('Progress — this week and more', () => {
     await expect(page.getByText('Questions you answered each day')).toBeVisible();
   });
 
-  test('exam readiness is a number out of 100 (once the child has practised)', async ({
+  // The exam-readiness score is hidden until it is rebuilt (EXAM_READINESS unset,
+  // src/lib/examReadiness.ts): plain facts stand in its place.
+  test('shows plain facts, not an exam-readiness score (once the child has practised)', async ({
     authenticatedPage: page,
   }) => {
     await page.goto('/progress', { waitUntil: 'domcontentloaded' });
@@ -106,10 +108,13 @@ test.describe('Progress — this week and more', () => {
 
     await expect(page.getByRole('region', { name: 'Topics mastered' })).toBeVisible({ timeout: 15_000 });
     const hasPractised = await page.getByText(/^\d+ solved$/).isVisible();
-    test.skip(!hasPractised, 'This student has not practised yet: no readiness card');
+    test.skip(!hasPractised, 'This student has not practised yet: no facts card');
 
-    await expect(page.getByRole('heading', { level: 2, name: 'How ready am I for the exam?' })).toBeVisible();
-    await expect(page.getByRole('img', { name: /^\d+ out of 100$/ })).toBeVisible();
+    const facts = page.getByTestId('progress-facts');
+    await expect(facts).toBeVisible();
+    await expect(facts.getByText(/^\d+ of \d+ topics? started$/)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'How ready am I for the exam?' })).toHaveCount(0);
+    await expect(page.getByRole('img', { name: /^\d+ out of 100$/ })).toHaveCount(0);
   });
 
   test('links to "Slips to watch for" and "Share with a parent"', async ({ authenticatedPage: page }) => {

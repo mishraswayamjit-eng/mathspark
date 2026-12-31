@@ -1,7 +1,8 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import { getAnthropicClient } from './client';
 import { MODELS, type ModelKey } from './models';
-import type { CompletionOptions, CompletionResult } from './types';
+import type { CompletionOptions, CompletionResult, UsageFeature } from './types';
+import { UsageTally, logLlmUsage, logMessageUsage } from './usageLog';
 
 /**
  * Non-streaming completion. Returns the full text + a `truncated` flag.
@@ -10,6 +11,7 @@ import type { CompletionOptions, CompletionResult } from './types';
  */
 export async function complete(opts: CompletionOptions): Promise<CompletionResult> {
   const anthropic = getAnthropicClient();
+  const startedAt = Date.now();
   const res = await anthropic.messages.create({
     model: MODELS[opts.model],
     max_tokens: opts.maxTokens,
@@ -17,6 +19,7 @@ export async function complete(opts: CompletionOptions): Promise<CompletionResul
     system: opts.system,
     messages: opts.messages,
   });
+  logMessageUsage(opts.feature ?? 'unknown', MODELS[opts.model], res.usage, startedAt);
 
   const text = res.content
     .filter((b): b is Anthropic.TextBlock => b.type === 'text')
@@ -33,6 +36,8 @@ export interface ChatStreamOptions {
   system: Anthropic.TextBlockParam[];
   messages: Anthropic.MessageParam[];
   maxTokens: number;
+  /** Named on the usage log line (`[llm/usage]`); 'chat' when left out. */
+  feature?: UsageFeature;
 }
 
 export interface StreamCallbacks {
@@ -72,6 +77,8 @@ export function streamCompletion(
     async start(controller) {
       let fullResponse = '';
       let truncated = false;
+      const usage = new UsageTally();
+      const startedAt = Date.now();
       try {
         const anthropic = getAnthropicClient();
         const stream = anthropic.messages.stream({
@@ -83,6 +90,7 @@ export function streamCompletion(
         });
 
         for await (const event of stream) {
+          usage.addEvent(event);
           if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
             fullResponse += event.delta.text;
             controller.enqueue(encoder.encode(event.delta.text));
@@ -104,6 +112,8 @@ export function streamCompletion(
         }
       } finally {
         controller.close();
+        // After the reply has gone: usage from the stream's own events.
+        logLlmUsage(opts.feature ?? 'unknown', MODELS[opts.model], usage.result(), startedAt);
       }
     },
   });
@@ -146,6 +156,8 @@ export function streamChat(
       // so we stop and save what we have before the platform stops us.
       const deadline = new AbortController();
       const timer = setTimeout(() => deadline.abort(), CHAT_DEADLINE_MS);
+      const usage = new UsageTally();
+      const startedAt = Date.now();
       try {
         const anthropic = getAnthropicClient();
         const stream = await anthropic.messages.create(
@@ -160,6 +172,7 @@ export function streamChat(
         );
 
         for await (const event of stream) {
+          usage.addEvent(event);
           if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
             fullResponse += event.delta.text;
             send(event.delta.text);
@@ -207,6 +220,8 @@ export function streamChat(
         } catch {
           // Already closed by the reader going away.
         }
+        // After the reply has gone: usage from message_start and the last message_delta.
+        logLlmUsage(opts.feature ?? 'chat', MODELS[opts.model], usage.result(), startedAt);
       }
     },
   });

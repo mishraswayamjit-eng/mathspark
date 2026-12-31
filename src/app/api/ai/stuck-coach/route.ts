@@ -100,6 +100,7 @@ Keep it to 2-3 short sentences. Warm, encouraging, never discouraging. End with 
 
   const stream = streamCompletion(
     {
+      feature: 'stuck-coach',
       model: 'sonnet',
       maxTokens: 400,
       system,

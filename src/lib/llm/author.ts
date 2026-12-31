@@ -154,6 +154,7 @@ The correctAnswer MUST be the genuinely correct option. Exactly one option is co
   const userPrompt = `Topic: ${req.topicName}\nSub-topic: ${req.subTopic || 'general'}\nDifficulty: ${req.difficulty}${avoidBlock}\n\nWrite the question now as a single JSON object.`;
 
   const { text } = await complete({
+    feature: 'author',
     model: 'opus',
     maxTokens: 1600,
     temperature: 0.8,
@@ -180,6 +181,7 @@ export async function sanityCheck(
 
   try {
     const { text } = await complete({
+      feature: 'author-sanity',
       model: 'opus',
       maxTokens: 300,
       temperature: 0,

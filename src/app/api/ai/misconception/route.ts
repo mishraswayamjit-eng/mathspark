@@ -133,6 +133,7 @@ Keep it to 2 sentences max. Do not include the correct answer or a full solution
       });
 
       const { text } = await complete({
+        feature: 'misconception',
         model: 'sonnet',
         maxTokens: 120,
         system,

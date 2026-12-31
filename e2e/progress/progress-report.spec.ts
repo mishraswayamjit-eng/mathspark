@@ -26,12 +26,16 @@ test.describe('Progress Report — /progress/report', () => {
     }
   });
 
-  test('shows exam readiness as a number out of 100', async ({ authenticatedPage: page }) => {
+  // The exam-readiness score is hidden until it is rebuilt (EXAM_READINESS unset,
+  // src/lib/examReadiness.ts): plain facts stand in its place.
+  test('shows topics and tests, not an exam-readiness score', async ({ authenticatedPage: page }) => {
     await page.goto('/progress/report', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
-    await expect(page.getByRole('heading', { level: 2, name: 'Exam readiness' })).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByRole('img', { name: /^\d+ out of 100$/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Topics and tests' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('report-facts').getByText(/^\d+ of \d+ topics? started$/)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Exam readiness' })).toHaveCount(0);
+    await expect(page.getByRole('img', { name: /^\d+ out of 100$/ })).toHaveCount(0);
   });
 
   test('shows this week and what to do this week', async ({ authenticatedPage: page }) => {

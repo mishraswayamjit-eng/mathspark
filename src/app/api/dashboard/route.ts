@@ -9,6 +9,7 @@ import { computeWeeklyData, computeRecentActivity } from '@/lib/studentDashboard
 import { getTopicsForGrade } from '@/data/topicTree';
 import { buildPracticeUrl, practiceUrlForNode } from '@/lib/brain/practiceUrl';
 import { loadStreakAttempts } from '@/lib/student/streakData';
+import { isExamReadinessShown } from '@/lib/examReadiness';
 
 /**
  * The weakest topic-tree node the child has started, from the Brain Engine's
@@ -147,7 +148,7 @@ export async function GET() {
     }
 
     const now = new Date();
-    const [student, progress, attempts, allTopics, analytics, streakAttempts, totalSolved] = await Promise.all([
+    const [student, progress, attempts, allTopics, analytics, streakAttempts, totalSolved, lastMock] = await Promise.all([
       prisma.student.findUnique({
         where: { id: studentId },
         select: {
@@ -181,6 +182,13 @@ export async function GET() {
       loadStreakAttempts(studentId, now),
       // "Solved" is every right answer ever, not the right ones among the last 100.
       prisma.attempt.count({ where: { studentId, isCorrect: true } }),
+      // The last finished test: a plain fact Progress and the report show while
+      // the exam-readiness score is hidden (src/lib/examReadiness.ts).
+      prisma.mockTest.findFirst({
+        where: { studentId, status: 'completed', score: { not: null } },
+        orderBy: { completedAt: 'desc' },
+        select: { score: true, totalQuestions: true },
+      }),
     ]);
 
     if (!student) {
@@ -251,6 +259,11 @@ export async function GET() {
         subscriptionTier: MONETIZATION_ENABLED
           ? ((student as { subscription?: { tier: number } | null }).subscription?.tier ?? 0)
           : UNLIMITED_TIER,
+        // The readiness score stays hidden unless EXAM_READINESS=on (src/lib/examReadiness.ts).
+        examReadinessShown: isExamReadinessShown(),
+        lastMockTest: lastMock && lastMock.score !== null
+          ? { score: lastMock.score, totalQuestions: lastMock.totalQuestions }
+          : null,
       },
       { headers: NO_STORE },
     );
