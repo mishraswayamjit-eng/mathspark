@@ -10,7 +10,8 @@ import FlashCard from '@/components/flashcard/FlashCard';
 import ProgressDots from '@/components/flashcard/ProgressDots';
 import ClassicStage from '@/components/flashcard/ClassicStage';
 import ClassicComplete from '@/components/flashcard/ClassicComplete';
-import { GameScreen, GameTopBar, CountChip, PowerLevel } from '@/components/flashcard/GameParts';
+import { GameScreen, GameTopBar, CountChip, PowerLevel, PowerUpToast, StatTile, BigNumber, XpEarned } from '@/components/flashcard/GameParts';
+import { StreakMilestoneCelebration } from '@/components/flashcard/StreakMilestone';
 import MessageBubble from '@/components/chat/MessageBubble';
 import ChatComposer from '@/components/chat/ChatComposer';
 import {
@@ -32,7 +33,7 @@ import type { WhatsNextSuggestion } from '@/lib/whatsNext';
  * Developer story for the cards and chat screens (Notebook look) with fixed
  * sample data. No database, no sign-in, nothing is sent and no model is
  * called. Pick a state with ?state=…
- *   hub · card · back · katex · long · end
+ *   hub · card · back · katex · long · end · games · streak
  *   chat · typing · cap · panel
  *   share · shareMock · shareStreak · walkthrough · solution · help
  * This page is not the screens themselves: their handlers are not here, only
@@ -40,12 +41,12 @@ import type { WhatsNextSuggestion } from '@/lib/whatsNext';
  */
 
 type StoryState =
-  | 'hub' | 'card' | 'back' | 'katex' | 'long' | 'end'
+  | 'hub' | 'card' | 'back' | 'katex' | 'long' | 'end' | 'games' | 'streak'
   | 'chat' | 'typing' | 'cap' | 'panel'
   | 'share' | 'shareMock' | 'shareStreak' | 'walkthrough' | 'solution' | 'help';
 
 const STATES: StoryState[] = [
-  'hub', 'card', 'back', 'katex', 'long', 'end',
+  'hub', 'card', 'back', 'katex', 'long', 'end', 'games', 'streak',
   'chat', 'typing', 'cap', 'panel',
   'share', 'shareMock', 'shareStreak', 'walkthrough', 'solution', 'help',
 ];
@@ -186,6 +187,8 @@ function Story() {
   if (state === 'hub') return <HubStory />;
   if (state === 'card' || state === 'back' || state === 'katex' || state === 'long') return <CardStory state={state} />;
   if (state === 'end') return <EndStory />;
+  if (state === 'games') return <GamesStory />;
+  if (state === 'streak') return <StreakMilestoneCelebration milestone={STATS.milestoneProgress!.nextMilestone!} streak={7} onDismiss={() => {}} />;
   if (state === 'chat' || state === 'typing' || state === 'cap') return <ChatStory state={state} />;
   if (state === 'panel') return <PanelStory />;
   if (state === 'help') return <HelpStory />;
@@ -254,6 +257,36 @@ function EndStory() {
       onRestart={() => {}}
       suggestions={NEXT}
     />
+  );
+}
+
+/** The game parts the sessions share: top bar with its icon, the power-up toast, end numbers. */
+function GamesStory() {
+  return (
+    <GameScreen>
+      <GameTopBar
+        title="Speed Round"
+        icon="speed-dial"
+        sub="Fractions"
+        closeHref="/dev"
+        right={
+          <>
+            <CountChip icon="star" tone="star">120 pts</CountChip>
+            <CountChip tone="urgent">9s</CountChip>
+          </>
+        }
+      />
+      <PowerUpToast show newBox={3} isMastery={false} />
+      <div className="grid gap-6 max-w-[560px] mx-auto pt-16">
+        <BigNumber value={14} label="correct in 60 seconds" />
+        <XpEarned xp={45} note="Best score yet!" />
+        <div className="grid grid-cols-3 gap-3">
+          <StatTile value={14} label="Correct" icon="check" tone="text-success" />
+          <StatTile value="88%" label="Accuracy" icon="target" />
+          <StatTile value={6} label="Best streak" icon="streak" />
+        </div>
+      </div>
+    </GameScreen>
   );
 }
 
