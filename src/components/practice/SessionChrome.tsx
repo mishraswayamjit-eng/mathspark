@@ -114,26 +114,41 @@ export function SparkySays({ mood, caption }: { mood: SparkyMood; caption: strin
 /**
  * The side pane's layout: Sparky (and his button) and the working pane.
  * Phone: Sparky only (the working space opens as a sheet). Tablet held
- * upright: Sparky and the pane side by side under the stage. From 1180px: one
- * column beside the stage, the pane first.
+ * upright: Sparky and the pane side by side under the stage; a lesson playing
+ * in the pane takes the whole width under Sparky (`wide` on the WorkPaneDock).
+ * From 1180px: one column beside the stage, the pane first.
+ *
+ * `stick` (from 1180px): the pane and Sparky stay in view together beside a long
+ * result, as one block no taller than the screen. The pane gives way (it scrolls
+ * inside itself), so it never covers Sparky's speech bubble. Pass the same `stick`
+ * to the WorkPaneDock.
  */
-export function SidePane({ sparky, pane }: { sparky: ReactNode; pane: ReactNode }) {
+export function SidePane({ sparky, pane, stick = false }: { sparky: ReactNode; pane: ReactNode; stick?: boolean }) {
   return (
-    <div className="h-full grid gap-4 content-start tab:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] tab:items-start min-[1180px]:grid-cols-1">
-      <div className="grid gap-3 content-start min-[1180px]:order-2">{sparky}</div>
+    <div
+      className={`h-full grid gap-4 content-start tab:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] tab:items-start min-[1180px]:grid-cols-1 ${
+        stick ? 'min-[1180px]:h-auto min-[1180px]:sticky min-[1180px]:top-4 min-[1180px]:max-h-[calc(100vh-32px)] min-[1180px]:flex min-[1180px]:flex-col' : ''
+      }`}
+    >
+      <div className="grid gap-3 content-start min-[1180px]:order-2 min-[1180px]:shrink-0">{sparky}</div>
       {pane}
     </div>
   );
 }
 
-/** The card the working pane sits in (from `tab`). `stick`: stays in view beside a long result from 1180px. */
-export function WorkPaneDock({ children, stick }: { children: ReactNode; stick: boolean }) {
+/**
+ * The card the working pane sits in (from `tab`). `stick`: stays in view beside a long
+ * result from 1180px, with Sparky (the SidePane's `stick`), scrolling inside itself when
+ * the two do not fit the screen. `wide`: a lesson is playing in it, so on a tablet held
+ * upright it takes the whole width under Sparky (a phone-wide board, not a narrower one).
+ */
+export function WorkPaneDock({ children, stick, wide = false }: { children: ReactNode; stick: boolean; wide?: boolean }) {
   return (
     <aside
       aria-label="Working pane"
-      className={`hidden tab:block min-[1180px]:order-1 bg-card border-2 border-ink rounded-card p-4 ${
-        stick ? 'min-[1180px]:sticky min-[1180px]:top-4 min-[1180px]:max-h-[calc(100vh-32px)] min-[1180px]:overflow-y-auto' : ''
-      }`}
+      className={`hidden tab:block scroll-mt-4 min-[1180px]:order-1 bg-card border-2 border-ink rounded-card p-4 ${
+        wide ? 'tab:col-span-2 min-[1180px]:col-span-1' : ''
+      } ${stick ? 'min-[1180px]:min-h-0 min-[1180px]:overflow-y-auto' : ''}`}
     >
       {children}
     </aside>

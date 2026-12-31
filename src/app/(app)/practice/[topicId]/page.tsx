@@ -1951,6 +1951,7 @@ export default function PracticePage() {
         }
         side={
           <SidePane
+            stick={revealed}
             sparky={
               <>
                 {sparkySays}
@@ -1964,7 +1965,7 @@ export default function PracticePage() {
               // ── Working pane (from `tab`) ──
               // `active` goes false while a bonus question, the walkthrough or the lesson sheet covers it, so a lesson here stops.
               // Once answered it stays in view beside the long result from 1180px.
-              <WorkPaneDock stick={revealed}>
+              <WorkPaneDock stick={revealed} wide={paneLessons > 0}>
                 <WorkPane
                   key={currentQuestion.id}
                   question={currentQuestion}
@@ -2162,11 +2163,12 @@ export default function PracticePage() {
               }
               side={
                 <SidePane
+                  stick={bonusMode === 'result'}
                   sparky={sparkySays}
                   pane={
                     // Working pane for the bonus question (from `tab`): once answered it
                     // stays in view beside the result from 1180px.
-                    <WorkPaneDock stick={bonusMode === 'result'}>
+                    <WorkPaneDock stick={bonusMode === 'result'} wide={paneLessons > 0}>
                       <WorkPane
                         key={bonusQuestion.id}
                         question={bonusQuestion}
