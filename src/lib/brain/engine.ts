@@ -11,6 +11,8 @@ import {
   speedScore,
   streakBeforeToday,
 } from './rules';
+import { pickReviewTopics, pickTopics, scoreTopics, topicFactsFromAnswers } from './topicScore';
+import type { ScoredTopic, TopicFacts, TopicState } from './topicScore';
 
 // ── Shared Types ──────────────────────────────────────────────────────────────
 
@@ -56,6 +58,10 @@ export interface TopicPriority {
    * `practiceUrlForNodeId(topicId)`.
    */
   practiceUrl?: string;
+  /** ISO time of the latest answer on this node; null when never practised. Absent on older rows. */
+  lastPractisedAt?: string | null;
+  /** "new" (never tried), "practising" or "strong". Absent on older rows. */
+  state?: TopicState;
 }
 
 export interface DailyPlanItem {
@@ -91,6 +97,8 @@ export interface Nudge {
   kind?: NudgeKind;
   /** ISO time after which the nudge is out of date and is not shown. */
   expiresAt?: string;
+  /** The topic-tree node a topic nudge is about, so Home can avoid saying it twice. */
+  topicId?: string;
 }
 
 // ── StudentRecord: passed from recompute to avoid redundant DB fetches ────────
@@ -129,27 +137,27 @@ function mean(arr: number[]): number {
 
 // ── a) computeTopicMastery ────────────────────────────────────────────────────
 
-export async function computeTopicMastery(
-  studentId: string,
-  student?: StudentRecord,
-): Promise<TopicMasteryEntry[]> {
-  // If student record not provided, fetch it (for standalone calls)
-  const resolvedStudent = student ?? await prisma.student.findUnique({
-    where: { id: studentId },
-    select: { grade: true, focusTopics: true },
-  });
-  if (!resolvedStudent) return [];
+/** One answer as the engine reads it (newest first). */
+export interface GradeAnswer {
+  questionId: string;
+  isCorrect: boolean;
+  timeTakenMs: number;
+  createdAt: Date;
+  question: { topicId: string; subTopic: string | null };
+}
 
-  const grade = resolvedStudent.grade ?? 4;
+/**
+ * The child's latest answers in this grade's topics, newest first, at most
+ * MASTERY_ATTEMPT_WINDOW. Mastery and the topic score both read this one list.
+ */
+export async function loadGradeAnswers(studentId: string, grade: number): Promise<GradeAnswer[]> {
   const topics = getTopicsForGrade(grade);
-
   // Only this grade's questions count towards its nodes, so only those are read.
   const gradeDbTopicIds: string[] = [];
   for (const node of topics) {
     if (gradeDbTopicIds.indexOf(node.dbTopicId) === -1) gradeDbTopicIds.push(node.dbTopicId);
   }
-
-  const allAttempts = await prisma.attempt.findMany({
+  return prisma.attempt.findMany({
     where: { studentId, question: { topicId: { in: gradeDbTopicIds } } },
     select: {
       questionId: true,
@@ -161,6 +169,24 @@ export async function computeTopicMastery(
     orderBy: { createdAt: 'desc' },
     take: MASTERY_ATTEMPT_WINDOW,
   });
+}
+
+export async function computeTopicMastery(
+  studentId: string,
+  student?: StudentRecord,
+  answers?: GradeAnswer[],
+): Promise<TopicMasteryEntry[]> {
+  // If student record not provided, fetch it (for standalone calls)
+  const resolvedStudent = student ?? await prisma.student.findUnique({
+    where: { id: studentId },
+    select: { grade: true, focusTopics: true },
+  });
+  if (!resolvedStudent) return [];
+
+  const grade = resolvedStudent.grade ?? 4;
+  const topics = getTopicsForGrade(grade);
+
+  const allAttempts = answers ?? await loadGradeAnswers(studentId, grade);
 
   const entries: TopicMasteryEntry[] = [];
 
@@ -315,67 +341,62 @@ export async function computeExamReadiness(
 
 // ── c) computeTopicPriorities ─────────────────────────────────────────────────
 
+/**
+ * Facts for the topic score (src/lib/brain/topicScore.ts) for this child's grade,
+ * from the given answers or, when none are given, from a fresh read.
+ */
+export async function loadTopicFacts(
+  studentId: string,
+  student: Pick<StudentRecord, 'grade' | 'focusTopics'> | null | undefined,
+  answers?: GradeAnswer[],
+  now: Date = new Date(),
+): Promise<TopicFacts[]> {
+  const grade = student?.grade ?? 4;
+  const list = answers ?? await loadGradeAnswers(studentId, grade);
+  const facts = topicFactsFromAnswers(getTopicsForGrade(grade), list, now);
+  const focus = parseStringArray(student?.focusTopics);
+  for (const f of facts) if (focus.indexOf(f.nodeId) !== -1) f.focus = true;
+  return facts;
+}
+
+/**
+ * Every topic of the grade, best next step first, by the one topic score
+ * (exam weight, need, days since last practised, readiness). `reason` is the
+ * score's own sentence, built from the numbers, so it is true by construction.
+ */
 export async function computeTopicPriorities(
   studentId: string,
   student?: StudentRecord,
-  masteries?: TopicMasteryEntry[],
+  _masteries?: TopicMasteryEntry[],
+  facts?: TopicFacts[],
 ): Promise<TopicPriority[]> {
   // If student record not provided, fetch it (for standalone calls)
   const resolvedStudent = student ?? await prisma.student.findUnique({
     where: { id: studentId },
     select: { grade: true, focusTopics: true },
   });
+  const f = facts ?? await loadTopicFacts(studentId, resolvedStudent);
+  return prioritiesFromScores(scoreTopics(f), f);
+}
 
-  const m = masteries ?? (await computeTopicMastery(studentId));
-  const focusTopics = parseStringArray(resolvedStudent?.focusTopics);
-
-  const gradeTopics = getTopicsForGrade(resolvedStudent?.grade ?? 4);
-  const maxExamWeight = Math.max(...gradeTopics.map((t) => t.examWeight), 1);
-
-  const priorities: TopicPriority[] = m.map((entry) => {
-    const node = TOPIC_TREE.find((t) => t.id === entry.topicId);
-    const examWeightScore = node ? node.examWeight / maxExamWeight : 0;
-    const gapScore        = 1 - entry.mastery;
-    const recencyDecay    = 1 - entry.recency;
-    const isFocus         = focusTopics.includes(entry.topicId) ? 0.2 : 0;
-
-    const priority =
-      examWeightScore * 0.30 +
-      gapScore        * 0.35 +
-      recencyDecay    * 0.15 +
-      isFocus         * 0.20;
-
-    // Pick the most relevant reason
-    let reason = 'Great topic to practise';
-    if (entry.attemptsCount === 0) {
-      // Nothing answered yet, so nothing is known about accuracy.
-      reason = 'New for you — a good one to start';
-    } else if (entry.mastery < 0.2) {
-      reason = 'A little practice will help here';
-    } else if (entry.recency < 0.3) {
-      const days = Math.round((1 - entry.recency) * 30);
-      reason = `Last practised ${days} days ago`;
-    } else if (entry.coverage < 0.3) {
-      const pct = Math.round(entry.coverage * 100);
-      reason = `Only ${pct}% of question types explored`;
-    } else if (node && node.examWeight > 0.12) {
-      reason = 'High exam frequency';
-    } else if (isFocus > 0) {
-      reason = 'You marked this as a focus area';
-    }
-
+/** Scored topics → the stored priority rows (pure). */
+export function prioritiesFromScores(scored: ScoredTopic[], facts: TopicFacts[]): TopicPriority[] {
+  const lastAt: Record<string, string> = {};
+  for (const f of facts) if (f.lastAt) lastAt[f.nodeId] = f.lastAt;
+  return scored.map((t) => {
+    const node = TOPIC_TREE.find((n) => n.id === t.nodeId);
     return {
-      topicId:   entry.topicId,
-      topicName: entry.topicName,
-      emoji:     entry.emoji,
-      priority,
-      reason,
-      dbTopicId: node?.dbTopicId ?? entry.topicId,
+      topicId:   t.nodeId,
+      topicName: t.name,
+      emoji:     node?.emoji ?? '',
+      priority:  t.score,
+      reason:    t.reason,
+      dbTopicId: node?.dbTopicId ?? t.nodeId,
       practiceUrl: node ? practiceUrlForNode(node) : '/chapters',
+      lastPractisedAt: lastAt[t.nodeId] ?? null,
+      state: t.state,
     };
   });
-
-  return orderPriorities(priorities);
 }
 
 /** The entries of exam topics only: extra-practice topics (topicTree `extra`) are left out. */
@@ -400,44 +421,49 @@ export function orderPriorities<T extends { topicId: string; priority: number }>
 
 // ── d) generateDailyPlan ──────────────────────────────────────────────────────
 
+/** A plan row's title: what the topic is for this child. */
+function planTitle(t: ScoredTopic): string {
+  if (t.state === 'new') return `Start ${t.name}`;
+  if (t.state === 'strong') return `Keep ${t.name} fresh`;
+  return `Practise ${t.name}`;
+}
+
+/**
+ * Today's plan: the three best topics by the topic score (at most FAMILY_CAP of
+ * one family), with a practice test after the first two when one is due.
+ * Home shows these rows only when the next-action list has fewer than it can hold.
+ */
 export async function generateDailyPlan(
   studentId: string,
   student?: StudentRecord,
-  masteries?: TopicMasteryEntry[],
+  _masteries?: TopicMasteryEntry[],
+  facts?: TopicFacts[],
 ): Promise<DailyPlanItem[]> {
-  // Pass student through to computeTopicPriorities to avoid a redundant fetch
-  const priorities = await computeTopicPriorities(studentId, student, masteries);
+  const f = facts ?? await loadTopicFacts(studentId, student ?? await prisma.student.findUnique({
+    where: { id: studentId },
+    select: { grade: true, focusTopics: true },
+  }));
+  const picks = pickTopics(scoreTopics(f), 3);
   const items: DailyPlanItem[] = [];
-  // Topic-tree nodes already in the plan, so "Explore" never repeats one.
-  const plannedNodeIds: string[] = [];
+  const minutes = [12, 8, 8];
 
-  if (priorities[0]) {
+  function topicItem(i: number): void {
+    const t = picks[i];
+    if (!t) return;
     items.push({
-      id: 'plan_0',
-      action: `Practice ${priorities[0].topicName}`,
-      type: 'practice',
-      targetUrl: practiceUrlForNodeId(priorities[0].topicId) ?? '/chapters',
-      reason: priorities[0].reason,
-      estimatedMins: 12,
+      id: `plan_${i}`,
+      action: planTitle(t),
+      type: t.state === 'new' ? 'explore' : 'practice',
+      targetUrl: practiceUrlForNodeId(t.nodeId) ?? '/chapters',
+      reason: t.reason,
+      estimatedMins: minutes[i],
       done: false,
-      topicId: priorities[0].topicId,
+      topicId: t.nodeId,
     });
-    plannedNodeIds.push(priorities[0].topicId);
   }
 
-  if (priorities[1]) {
-    items.push({
-      id: 'plan_1',
-      action: `Practice ${priorities[1].topicName}`,
-      type: 'practice',
-      targetUrl: practiceUrlForNodeId(priorities[1].topicId) ?? '/chapters',
-      reason: priorities[1].reason,
-      estimatedMins: 8,
-      done: false,
-      topicId: priorities[1].topicId,
-    });
-    plannedNodeIds.push(priorities[1].topicId);
-  }
+  topicItem(0);
+  topicItem(1);
 
   // Mock test check
   const latestMock = await prisma.mockTest.findFirst({
@@ -451,10 +477,9 @@ export async function generateDailyPlan(
 
   // A practice test is only suggested once the child has answered something:
   // a brand-new child is not sent to a 20-minute test on day one.
-  const m = masteries ?? await computeTopicMastery(studentId);
   let hasPractised = false;
-  for (let i = 0; i < m.length; i++) {
-    if (m[i].attemptsCount > 0) { hasPractised = true; break; }
+  for (let i = 0; i < f.length; i++) {
+    if (f[i].attempts > 0) { hasPractised = true; break; }
   }
 
   if (daysSinceMock > 7 && hasPractised) {
@@ -463,35 +488,15 @@ export async function generateDailyPlan(
       action: 'Quick Mock Test',
       type: 'mock',
       targetUrl: '/test',
-      reason: daysSinceMock === Infinity ? 'Never taken a mock test' : 'No mock test in 7+ days',
+      reason: daysSinceMock === Infinity
+        ? 'You have not tried a practice test yet.'
+        : `Your last practice test was ${Math.floor(daysSinceMock)} days ago.`,
       estimatedMins: 20,
       done: false,
     });
   }
 
-  // Coverage gap
-  // Deduped on the node id. (It used to test whether a plan link contained the
-  // database topic id, which is the same "grade5" for every Grade 5 node, so
-  // this item could never appear for a keyed grade.)
-  // An exam topic if one has a gap; an extra-practice topic only when none does.
-  const gaps = m.filter((t) => t.coverage < 0.2 && plannedNodeIds.indexOf(t.topicId) === -1);
-  const examGaps = examTopicEntries(gaps);
-  const coverageGap = examGaps.length > 0 ? examGaps[0] : gaps[0];
-  if (coverageGap) {
-    const exploreUrl = practiceUrlForNodeId(coverageGap.topicId);
-    if (exploreUrl) {
-      items.push({
-        id: 'plan_explore',
-        action: `Explore ${coverageGap.topicName}`,
-        type: 'explore',
-        targetUrl: exploreUrl,
-        reason: 'Lots of new questions to try here',
-        estimatedMins: 8,
-        done: false,
-        topicId: coverageGap.topicId,
-      });
-    }
-  }
+  topicItem(2);
 
   return items.slice(0, 5);
 }
@@ -502,6 +507,7 @@ export async function generateNudges(
   studentId: string,
   student?: StudentRecord,
   masteries?: TopicMasteryEntry[],
+  facts?: TopicFacts[],
 ): Promise<Nudge[]> {
   // If student record not provided, fetch it (for standalone calls)
   const resolvedStudent = student ?? await prisma.student.findUnique({
@@ -510,8 +516,8 @@ export async function generateNudges(
   });
 
   const m = masteries ?? (await computeTopicMastery(studentId));
-  const priorities = await computeTopicPriorities(studentId, resolvedStudent ?? undefined, m);
   const now = new Date();
+  const scored = scoreTopics(facts ?? await loadTopicFacts(studentId, resolvedStudent, undefined, now));
 
   const nodes = getTopicsForGrade(resolvedStudent?.grade ?? 4);
   const dbTopicIds: string[] = [];
@@ -564,11 +570,16 @@ export async function generateNudges(
   return buildNudges({
     now,
     masteries: m,
-    topPriorityNodeId: priorities[0]?.topicId ?? null,
+    topPriorityNodeId: scored[0]?.nodeId ?? null,
     streakToday,
     streakBeforeToday: runBeforeToday,
     accuracyDropNodeIds: findAccuracyDropNodeIds(nodes, twoWeekAttempts, now),
     daysUntilExam,
     daysSinceMock,
+    reviewTopics: pickReviewTopics(scored).map((t) => ({
+      nodeId: t.nodeId,
+      name: t.name,
+      daysSince: t.daysSince ?? 0,
+    })),
   });
 }
