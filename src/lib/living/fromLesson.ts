@@ -30,6 +30,7 @@ import type { TeachBeat } from '@/lib/teach/types';
 import type { FlowScene } from './flow';
 import { buildLinearScene } from './build/linear';
 import { sceneProblems } from './sceneChecks';
+import { livingOpenTo, parseLivingGrades } from './grades';
 import { answeredAt, assembleLesson, beatWriting, close, keyedIs, numbersIn, writesOf, type LivingLesson } from './lessonParts';
 
 export { numbersIn };
@@ -56,6 +57,20 @@ export const FLOW_NODES: ReadonlySet<string> = new Set([
 /** On unless switched off with LIVING_MATHS=off. */
 export function livingMathsOn(): boolean {
   return (process.env.LIVING_MATHS ?? '').trim().toLowerCase() !== 'off';
+}
+
+/**
+ * The grades Living Maths is open to: `LIVING_GRADES` (comma-separated; unset means `5`,
+ * see ./grades.ts for how it is read), or none at all when LIVING_MATHS=off. The one place
+ * the switch is read; everything that serves or counts scenes asks here.
+ */
+export function livingGrades(): number[] {
+  return livingMathsOn() ? parseLivingGrades(process.env.LIVING_GRADES) : [];
+}
+
+/** True when Living Maths is on and open to this grade. */
+export function livingGradeOn(grade: number | null | undefined): boolean {
+  return livingOpenTo(grade, livingGrades());
 }
 
 /** Only maths characters: a line the lesson writes as an equation. */
