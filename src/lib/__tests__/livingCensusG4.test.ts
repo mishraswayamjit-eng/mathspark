@@ -36,30 +36,30 @@ import { BEGIN, END, censusMarkdown } from '../../../scripts/living/report';
 
 /** Served per topic with Grade 4 open, 31 Dec 2026 (branch lm-g4-plan from world at 6df0bf8). */
 const FLOORS: Record<string, number> = {
-  gr4_numbers: 51,
-  gr4_factors: 40,
-  gr4_fractions: 51,
-  gr4_operations: 145,
-  gr4_decimals: 55,
-  gr4_units: 43,
-  gr4_algebra: 59,
-  gr4_equations: 79,
+  gr4_numbers: 64,
+  gr4_factors: 81,
+  gr4_fractions: 89,
+  gr4_operations: 167,
+  gr4_decimals: 65,
+  gr4_units: 47,
+  gr4_algebra: 67,
+  gr4_equations: 109,
   gr4_puzzles: 9,
-  gr4_sequences: 43,
+  gr4_sequences: 53,
   gr4_time: 0,
-  gr4_angles: 56,
-  gr4_triangles: 25,
-  gr4_quads: 64,
-  gr4_circle: 2,
-  gr4_data: 0,
-  gr4_squares: 16,
-  gr4_ratio: 28,
-  gr4_ages: 22,
-  gr4_counting: 0,
+  gr4_angles: 61,
+  gr4_triangles: 55,
+  gr4_quads: 76,
+  gr4_circle: 31,
+  gr4_data: 8,
+  gr4_squares: 27,
+  gr4_ratio: 32,
+  gr4_ages: 34,
+  gr4_counting: 5,
 };
 
 /** Grade 4 served with Grade 4 open: the plan's measured total. */
-const TOTAL_FLOOR = 788;
+const TOTAL_FLOOR = 1080;
 
 const OPEN = [4, 5] as const;
 const DOC = path.join(process.cwd(), 'design', 'living-maths', 'G4-CENSUS.md');
