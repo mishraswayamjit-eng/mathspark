@@ -31,6 +31,12 @@ import { chapterChoicesFrom, type ChapterChoice } from '@/lib/chapters/offer';
  * here on the server; the real page counts the database). Try gr5_fractions (5
  * chapters), gr5_divisibility (2), gr5_triangles (1: no section) and gr4_fractions
  * (Grade 4: no section in this release).
+ *
+ * Both looks: the hub and the topic body are the look layouts LearnHubView and
+ * TopicRouteView, which draw the child's look. To see Adventure here, run the dev
+ * server with LOOK_CHOOSER=on and choose Adventure at /dev/look-story (or set the
+ * ms_look cookie to `world`). Its pictures are the placeholders in
+ * src/components/learn/worldArt.tsx until the place scenes are wired in.
  */
 
 /** The bank's questions for one grade, read once (developer page only). */

@@ -101,7 +101,9 @@ export function IslandArt({ family, className = '' }: { family: TopicFamily; cla
       <ellipse cx="80" cy="96" rx="70" ry="14" className="fill-ink opacity-[0.06]" />
       <path d="M14 88c4-22 30-34 66-34s62 12 66 34c-6 10-34 16-66 16S20 98 14 88z" className="fill-star-soft" />
       <path d="M24 80c6-16 28-24 56-24s50 8 56 24c-10 6-30 9-56 9s-46-3-56-9z" className={c.tint} />
-      <FamilyMark family={family} x={60} y={38} />
+      <g transform="translate(48 22) scale(1.6)">
+        <FamilyMark family={family} x={0} y={0} />
+      </g>
     </svg>
   );
 }

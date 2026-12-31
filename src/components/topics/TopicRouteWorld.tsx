@@ -85,7 +85,7 @@ function Overview({ stops, island }: { stops: TopicStop<TopicStopLink>[]; island
                   {next ? <HerePin className="absolute left-1/2 -top-1.5 -translate-x-1/2 w-[30px] h-[38px]" /> : null}
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-label font-extrabold shadow-card [--icon-fill:transparent] ${
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-caption lap:px-3 lap:text-label font-extrabold shadow-card [--icon-fill:transparent] ${
                     next ? 'bg-sparky text-ink' : 'bg-card text-ink'
                   }`}
                 >
@@ -145,7 +145,7 @@ function StopSection({
       {after ? (
         <>
           <ul className="space-y-3 mt-3 tab:pl-[60px]">{stop.links.slice(0, 1).map(row)}</ul>
-          <div className="mt-4 tab:ml-[60px] rounded-card bg-[color:var(--t-wash)] p-4">{after}</div>
+          <div className="mt-4 tab:ml-[60px] rounded-card bg-[color:var(--t-wash)] p-3 min-[1180px]:p-4">{after}</div>
           {stop.links.length > 1 ? (
             <ul className="space-y-3 mt-4 tab:pl-[60px]">{stop.links.slice(1).map((link, i) => row(link, i + 1))}</ul>
           ) : null}
