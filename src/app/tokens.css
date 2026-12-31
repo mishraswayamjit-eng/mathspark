@@ -244,6 +244,21 @@
   --quiet-line-hover: var(--color-line-strong);
   --quiet-ink: var(--color-ink);
   --quiet-underline: none;
+  --lesson-frame-bg: transparent;
+  --lesson-frame-stars: none;
+  --lesson-frame-pad: 0px;
+  --lesson-frame-pad-sm: 0px;
+  --lesson-frame-radius: 0px;
+  --lesson-mark-done: var(--color-ink);
+  --lesson-mark-todo: var(--color-card);
+  --lesson-mark-now-column: var(--color-action);
+  --lesson-step-done-bg: var(--color-card);
+  --lesson-step-done-ring: var(--color-line-strong);
+  --lesson-step-done-ink: var(--color-success);
+  --lesson-level-done-ink: var(--color-ink);
+  --lesson-step-todo-ring: var(--color-line);
+  --lesson-step-todo-style: dashed;
+  --lesson-frame-display: contents;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -536,6 +551,21 @@
   --quiet-line-hover: var(--color-line-strong);
   --quiet-ink: var(--color-ink);
   --quiet-underline: none;
+  --lesson-frame-bg: transparent;
+  --lesson-frame-stars: none;
+  --lesson-frame-pad: 0px;
+  --lesson-frame-pad-sm: 0px;
+  --lesson-frame-radius: 0px;
+  --lesson-mark-done: var(--color-ink);
+  --lesson-mark-todo: var(--color-card);
+  --lesson-mark-now-column: var(--color-action);
+  --lesson-step-done-bg: var(--color-card);
+  --lesson-step-done-ring: var(--color-line-strong);
+  --lesson-step-done-ink: var(--color-success);
+  --lesson-level-done-ink: var(--color-ink);
+  --lesson-step-todo-ring: var(--color-line);
+  --lesson-step-todo-style: dashed;
+  --lesson-frame-display: contents;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -786,6 +816,21 @@
   --quiet-line-hover: transparent;
   --quiet-ink: var(--color-action);
   --quiet-underline: underline;
+  --lesson-frame-bg: var(--color-night);
+  --lesson-frame-stars: radial-gradient(circle at 12% 5px, rgb(255 255 255 / 0.6) 0 1.2px, transparent 1.8px), radial-gradient(circle at 63% 4px, rgb(255 255 255 / 0.5) 0 1px, transparent 1.6px), radial-gradient(circle at 90% calc(100% - 5px), rgb(255 255 255 / 0.5) 0 1.2px, transparent 1.8px), radial-gradient(circle at 34% calc(100% - 4px), rgb(255 255 255 / 0.45) 0 1px, transparent 1.6px), radial-gradient(circle at 4px 46%, rgb(255 255 255 / 0.4) 0 1px, transparent 1.6px), radial-gradient(circle at calc(100% - 5px) 28%, rgb(255 255 255 / 0.45) 0 1.1px, transparent 1.7px);
+  --lesson-frame-pad: 10px;
+  --lesson-frame-pad-sm: 6px;
+  --lesson-frame-radius: var(--radius-stage);
+  --lesson-mark-done: var(--color-action);
+  --lesson-mark-todo: var(--color-line);
+  --lesson-mark-now-column: var(--color-hl);
+  --lesson-step-done-bg: var(--color-success);
+  --lesson-step-done-ring: transparent;
+  --lesson-step-done-ink: var(--color-card);
+  --lesson-level-done-ink: var(--color-card);
+  --lesson-step-todo-ring: var(--color-line-strong);
+  --lesson-step-todo-style: solid;
+  --lesson-frame-display: flex;
 
   /* Fonts (per look) */
   --font-note: Nunito;

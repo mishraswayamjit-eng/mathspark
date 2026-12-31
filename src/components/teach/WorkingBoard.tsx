@@ -231,7 +231,7 @@ export default function WorkingBoard({ ops, animateFrom, beatMs, className }: Wo
       ref={scrollerRef}
       role="img"
       aria-label={model.spoken ? 'The working so far. ' + model.spoken : 'The board is empty'}
-      className={`relative min-h-[120px] overflow-y-auto overflow-x-hidden rounded-card border-2 border-line bg-card px-4 py-3 ${className ?? ''}`}
+      className={`relative min-h-[120px] overflow-y-auto overflow-x-hidden rounded-card border-outline border-line bg-card px-4 py-3 ${className ?? ''}`}
     >
       <style>{BOARD_CSS}</style>
       <div ref={contentRef} className="relative">

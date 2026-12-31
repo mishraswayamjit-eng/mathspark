@@ -338,35 +338,39 @@ export default function TeachPlayer({
             ))}
           </div>
         )}
-        <div className="flex-1 flex flex-col justify-center rounded-card border-2 border-line bg-canvas overflow-hidden">
-          <BoardBox board={living.scene.board ?? 'flow'} layout={stage ? 'stage' : 'column'} reserveBelow={STAGE_RESERVE_BELOW}>
-            {(size) => (
-              <LivingView
-                key={view.boardRun}
-                scene={living.scene}
-                cursor={plan.cursors[Math.min(view.index, plan.cursors.length - 1)]}
-                cursorKey={view.index}
-                animate={view.animate}
-                reducedMotion={reducedMotion}
-                miss={missOf(plan, view.index, view.stage === 'reply' ? view.picked : null)}
-                size={size}
-              />
-            )}
-          </BoardBox>
+        <div className={`${BOARD_FRAME} flex-1 min-h-0 flex-col`}>
+          <div className="flex-1 flex flex-col justify-center rounded-card border-outline border-line bg-canvas overflow-hidden">
+            <BoardBox board={living.scene.board ?? 'flow'} layout={stage ? 'stage' : 'column'} reserveBelow={STAGE_RESERVE_BELOW}>
+              {(size) => (
+                <LivingView
+                  key={view.boardRun}
+                  scene={living.scene}
+                  cursor={plan.cursors[Math.min(view.index, plan.cursors.length - 1)]}
+                  cursorKey={view.index}
+                  animate={view.animate}
+                  reducedMotion={reducedMotion}
+                  miss={missOf(plan, view.index, view.stage === 'reply' ? view.picked : null)}
+                  size={size}
+                />
+              )}
+            </BoardBox>
+          </div>
         </div>
       </div>
     ) : (
-      <BoardBox board={null} layout={stage ? 'stage' : 'column'} reserveBelow={STAGE_RESERVE_BELOW} className={stage ? 'flex-1' : ''}>
-        {() => (
-          <WorkingBoard
-            key={view.boardRun}
-            ops={player.ops}
-            animateFrom={player.animateFrom}
-            beatMs={view.beatMs}
-            className={stage ? 'h-full tab:min-h-[16rem] min-[1180px]:max-h-[var(--board-h)]' : undefined}
-          />
-        )}
-      </BoardBox>
+      <div className={`${BOARD_FRAME} flex-col ${stage ? 'flex-1 min-h-0' : ''}`}>
+        <BoardBox board={null} layout={stage ? 'stage' : 'column'} reserveBelow={STAGE_RESERVE_BELOW} className={stage ? 'flex-1' : ''}>
+          {() => (
+            <WorkingBoard
+              key={view.boardRun}
+              ops={player.ops}
+              animateFrom={player.animateFrom}
+              beatMs={view.beatMs}
+              className={stage ? 'h-full tab:min-h-[16rem] min-[1180px]:max-h-[var(--board-h)]' : undefined}
+            />
+          )}
+        </BoardBox>
+      </div>
     );
 
   // Where we are in the lesson: one dot per part, done / now / still to come.
@@ -375,12 +379,12 @@ export default function TeachPlayer({
       {beats.map((_, i) => (
         <span
           key={i}
-          className={`h-2 flex-1 rounded-full border-2 ${
+          className={`h-2 flex-1 rounded-full border-outline ${
             i < view.index || done
-              ? 'bg-ink border-line-strong'
+              ? 'bg-[color:var(--lesson-mark-done)] border-line-strong'
               : i === view.index
-                ? stage ? 'h-3 bg-hl border-line-strong' : 'bg-action border-[color:var(--fill-outline)]'
-                : 'bg-card border-line'
+                ? stage ? 'h-3 bg-hl border-line-strong' : 'bg-[color:var(--lesson-mark-now-column)] border-[color:var(--fill-outline)]'
+                : 'bg-[color:var(--lesson-mark-todo)] border-line'
           }`}
         />
       ))}
@@ -483,7 +487,7 @@ export default function TeachPlayer({
       <div className="shrink-0 hidden min-[1180px]:block" aria-hidden="true">
         <Sparky mood={sparkyMood} size={64} idle={!reducedMotion && view.stage === 'saying' && !view.paused} />
       </div>
-      <div className={`flex-1 min-w-0 rounded-card rounded-bl-note border-2 border-line-strong bg-card px-4 py-3 ${done ? '' : 'shadow-hard'}`}>
+      <div className={`flex-1 min-w-0 rounded-card rounded-bl-note border-outline border-line-strong bg-card px-4 py-3 ${done ? '' : 'shadow-hard'}`}>
         {earlier.length > 0 ? (
           <div className="hidden min-[1180px]:block mb-2 space-y-1" aria-hidden="true">
             {earlier.map((line, i) => (
@@ -514,7 +518,7 @@ export default function TeachPlayer({
               <li
                 key={s.first}
                 aria-current={isNow ? 'step' : undefined}
-                className={`flex items-start gap-3 rounded-control border-2 px-2 py-2 ${
+                className={`flex items-start gap-3 rounded-control border-outline px-2 py-2 ${
                   isNow ? 'bg-action-soft border-line-strong' : 'border-transparent'
                 }`}
               >
@@ -523,8 +527,8 @@ export default function TeachPlayer({
                     isNow
                       ? 'bg-action border-[color:var(--fill-outline)] text-white'
                       : isDone
-                        ? 'bg-card border-line-strong text-success'
-                        : 'bg-card border-dashed border-line text-ink-muted'
+                        ? STEP_DONE
+                        : STEP_TODO
                   }`}
                 >
                   {isDone ? <Icon name="check" size={18} /> : i + 1}
@@ -576,6 +580,19 @@ export default function TeachPlayer({
     </section>
   );
 }
+
+/**
+ * The frame around the board: nothing in Notebook (`display: contents`, so the frame
+ * makes no box and the board lays out exactly as before; an extra box here changes
+ * how the ordinary board's `h-full` resolves); in Adventure a night-blue frame with a few stars,
+ * the board a light card inside it. Lesson tokens in design/tokens.json (group effect).
+ */
+const BOARD_FRAME =
+  '[display:var(--lesson-frame-display)] rounded-[var(--lesson-frame-radius)] bg-[color:var(--lesson-frame-bg)] [background-image:var(--lesson-frame-stars)] p-[var(--lesson-frame-pad-sm)] tab:p-[var(--lesson-frame-pad)]';
+
+/** The steps list's round numbers: a step done, a step still to come (lesson tokens). */
+const STEP_DONE = 'bg-[color:var(--lesson-step-done-bg)] border-[color:var(--lesson-step-done-ring)] text-[color:var(--lesson-step-done-ink)]';
+const STEP_TODO = 'bg-card [border-style:var(--lesson-step-todo-style)] border-[color:var(--lesson-step-todo-ring)] text-ink-muted';
 
 /** On the stage from 1180px: what stays visible under the board (dots, the card's padding, the controls). */
 const STAGE_RESERVE_BELOW = 176;
