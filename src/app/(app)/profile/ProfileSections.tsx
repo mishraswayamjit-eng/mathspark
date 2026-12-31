@@ -12,6 +12,8 @@ import SectionTitle from '@/components/ui/SectionTitle';
 import Icon, { type IconName, type IconTone } from '@/components/ui/Icon';
 import TopicSticker from '@/components/ui/TopicSticker';
 import { chosenLabel, chosenNames, chosenTopics } from '@/lib/student/profileView';
+import { PARENT_EMAIL_ADD_LINE, PARENT_EMAIL_GROWN_UP_LINE, type ParentContact } from '@/lib/parentEmail';
+import SendProgressButton from '@/components/progress/SendProgressButton';
 import { TierBadge, initialOnColour } from '../leaderboard/LeagueParts';
 import { displayName } from '@/lib/displayName';
 
@@ -391,14 +393,69 @@ export function ChatRow() {
 
 // ── For parents ───────────────────────────────────────────────────────────────
 
+/**
+ * The parent email on record, for the child to see but not change: a grown-up
+ * changes it. Only a partly hidden copy reaches this screen (`s•••••@gmail.com`).
+ * The one exception: a child with no parent email at all (older accounts) gets
+ * a box to add one, since an email is the only way to sign in again.
+ */
+export function ParentEmailCard({
+  contact, newParentEmail, onNewParentEmail, onAddEmail, savingContact,
+}: {
+  contact: ParentContact;
+  newParentEmail: string;
+  onNewParentEmail: (v: string) => void;
+  onAddEmail: () => void;
+  savingContact: boolean;
+}) {
+  if (contact.canAdd) {
+    return (
+      <Card as="section" aria-label="Parent email">
+        <label htmlFor="profile-parent-email" className={FIELD_LABEL_CLASS}>Parent email</label>
+        <p className="text-caption text-ink-muted">{PARENT_EMAIL_ADD_LINE}</p>
+        <input
+          id="profile-parent-email"
+          type="email" value={newParentEmail}
+          onChange={(e) => onNewParentEmail(e.target.value)}
+          placeholder="parent@email.com"
+          autoComplete="email"
+          className={INPUT_CLASS}
+        />
+        <div className="mt-3">
+          <Button variant="secondary" onClick={onAddEmail} loading={savingContact} icon="mail">Save email</Button>
+        </div>
+      </Card>
+    );
+  }
+  return (
+    <Card as="section" aria-label="Parent email">
+      <p className={FIELD_LABEL_CLASS}>Parent email</p>
+      {contact.email ? (
+        <p className="mt-1.5 flex items-center gap-2 text-body font-extrabold text-ink">
+          <Icon name="lock" size={22} tone="action" />
+          <span className="min-w-0 break-all">{contact.email}</span>
+        </p>
+      ) : null}
+      <p className="text-caption text-ink-muted mt-1.5">Used to sign in again on a new phone or computer.</p>
+      <p className="text-caption text-ink-muted">{PARENT_EMAIL_GROWN_UP_LINE}</p>
+      {contact.email ? (
+        <div className="mt-3">
+          <SendProgressButton />
+        </div>
+      ) : null}
+    </Card>
+  );
+}
+
 export function ParentsSection({
-  parentEmail, onParentEmail, onSaveEmail, savingContact,
+  parentContact, newParentEmail, onNewParentEmail, onAddEmail, savingContact,
   grade, pendingGrade, onPickGrade, onKeepGrade, onChangeGrade, savingGrade,
   showSubscription, onLogout, loggingOut,
 }: {
-  parentEmail: string;
-  onParentEmail: (v: string) => void;
-  onSaveEmail: () => void;
+  parentContact: ParentContact;
+  newParentEmail: string;
+  onNewParentEmail: (v: string) => void;
+  onAddEmail: () => void;
   savingContact: boolean;
   grade: number;
   pendingGrade: number | null;
@@ -420,21 +477,13 @@ export function ParentsSection({
         </div>
       </div>
 
-      <Card as="section" aria-label="Parent email">
-        <label htmlFor="profile-parent-email" className={FIELD_LABEL_CLASS}>Parent email</label>
-        <p className="text-caption text-ink-muted">Used to sign in again on a new phone or computer.</p>
-        <input
-          id="profile-parent-email"
-          type="email" value={parentEmail}
-          onChange={(e) => onParentEmail(e.target.value)}
-          placeholder="parent@email.com"
-          autoComplete="email"
-          className={INPUT_CLASS}
-        />
-        <div className="mt-3">
-          <Button variant="secondary" onClick={onSaveEmail} loading={savingContact} icon="mail">Save email</Button>
-        </div>
-      </Card>
+      <ParentEmailCard
+        contact={parentContact}
+        newParentEmail={newParentEmail}
+        onNewParentEmail={onNewParentEmail}
+        onAddEmail={onAddEmail}
+        savingContact={savingContact}
+      />
 
       <Card as="section" aria-label="Change grade">
         <p id="profile-grade" className={`${FIELD_LABEL_CLASS} mb-1.5`}>Change grade</p>

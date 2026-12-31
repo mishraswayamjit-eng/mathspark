@@ -30,6 +30,7 @@ import {
 } from '@/lib/student/progressView';
 import type { BandedTopic, ProgressFact, ProgressTopic, TopicBandGroup } from '@/lib/student/progressView';
 import { PageDoodle, ReadinessMeter, StatChip, WeekChart } from './progressParts';
+import SendProgressButton from '@/components/progress/SendProgressButton';
 
 // The Progress screen without its data loading (page.tsx does that), so the dev
 // story page can show it with sample numbers. Both looks, three layouts:
@@ -426,6 +427,8 @@ export default function ProgressView({ data, lately }: ProgressViewProps) {
       <div className="space-y-3">
         <ListRow href="/learn/mistakes" icon="search" title="Slips to watch for" sub="Common slips and how to dodge them" />
         <ListRow href="/progress/report" icon="share" title="Share with a parent" sub="Make a report a grown-up can read" />
+        {/* One tap: the last 7 days go to the parent email on record (no address to type). */}
+        <SendProgressButton full />
       </div>
     </>
   );

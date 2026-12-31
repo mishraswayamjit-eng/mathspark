@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
+import {
+  PARENT_EMAIL_EMPTY_LINE, PARENT_EMAIL_LOCKED_LINE, PARENT_EMAIL_SELECT, childMayAddParentEmail,
+} from '@/lib/parentEmail';
 import { isClean } from '@/lib/profanityFilter';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { validateBody, ValidationError } from '@/lib/validateBody';
@@ -99,6 +102,25 @@ export async function PATCH(req: Request) {
         }
       }
       data.pinHash = await bcrypt.hash(body.pin, 10);
+    }
+
+    // A child session may only ADD a parent email, and only when there is none
+    // on record (no live parent account, no Student.parentEmail): changing or
+    // clearing one is for a grown-up (src/lib/parentEmail.ts).
+    if (typeof body.parentEmail !== 'undefined') {
+      if (!(body.parentEmail ?? '').trim()) {
+        return NextResponse.json({ error: PARENT_EMAIL_EMPTY_LINE }, { status: 400 });
+      }
+      const onRecord = await prisma.student.findUnique({
+        where:  { id: studentId },
+        select: PARENT_EMAIL_SELECT,
+      });
+      if (!onRecord) {
+        return NextResponse.json({ error: 'Student not found' }, { status: 404 });
+      }
+      if (!childMayAddParentEmail(onRecord)) {
+        return NextResponse.json({ error: PARENT_EMAIL_LOCKED_LINE }, { status: 403 });
+      }
     }
 
     // parentEmail is an email *sink* (weekly reports are sent here) — it must be a

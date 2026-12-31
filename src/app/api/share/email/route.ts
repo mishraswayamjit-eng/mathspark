@@ -9,14 +9,17 @@ import { logError } from '@/lib/logger';
 import { TOPIC_TREE } from '@/data/topicTree';
 import { SITE_URL } from '@/lib/siteUrl';
 import { NO_PARENT_EMAIL_LINE } from '@/lib/shareEmail';
+import { PARENT_EMAIL_SELECT, maskEmail, parentEmailOnRecord } from '@/lib/parentEmail';
 
 const FROM    = process.env.RESEND_FROM_EMAIL ?? 'MathSpark <noreply@mathspark.app>';
 const APP_URL = SITE_URL;
 
 // GET /api/share/email
-// The parent email on record for the signed-in child only (Student.parentEmail, given
-// at sign-up), so the share sheet can say where the email will go: { parentEmail }
-// (null when there is none). Never another child's, never logged, never cached.
+// The parent email on record for the signed-in child only (the parent account's
+// email, else Student.parentEmail given at sign-up; src/lib/parentEmail.ts), so the
+// share sheet can say where the email will go: { parentEmail }, partly hidden
+// ("s•••••@gmail.com"), or null when there is none. Never the full address, never
+// another child's, never logged, never cached.
 export async function GET() {
   try {
     const studentId = await getAuthenticatedStudentId();
@@ -28,10 +31,11 @@ export async function GET() {
     }
     const student = await prisma.student.findUnique({
       where:  { id: studentId },
-      select: { parentEmail: true },
+      select: PARENT_EMAIL_SELECT,
     });
+    const onRecord = student ? parentEmailOnRecord(student) : null;
     return NextResponse.json(
-      { parentEmail: student?.parentEmail ? student.parentEmail : null },
+      { parentEmail: onRecord ? maskEmail(onRecord) : null },
       { headers: { 'Cache-Control': 'private, no-store' } },
     );
   } catch (err) {
@@ -98,10 +102,12 @@ export async function POST(req: Request) {
 
     const student = await prisma.student.findUnique({
       where:  { id: studentId },
-      select: { name: true, parentEmail: true, currentStreak: true, totalDaysPracticed: true },
+      select: { name: true, currentStreak: true, totalDaysPracticed: true, ...PARENT_EMAIL_SELECT },
     });
 
-    if (!student?.parentEmail) {
+    // The parent account's email when the child belongs to one, else the sign-up address.
+    const to = student ? parentEmailOnRecord(student) : null;
+    if (!student || !to) {
       return NextResponse.json({ error: NO_PARENT_EMAIL_LINE }, { status: 400 });
     }
 
@@ -114,13 +120,14 @@ export async function POST(req: Request) {
     const { subject, html } = buildShareEmail(facts, student.name, studentId);
 
     // Resend reports delivery problems in the result rather than by throwing.
-    const { error: sendError } = await resend.emails.send({ from: FROM, to: student.parentEmail, subject, html });
+    const { error: sendError } = await resend.emails.send({ from: FROM, to, subject, html });
     if (sendError) {
       logError('[share/email] Resend:', sendError);
       return NextResponse.json({ error: "We couldn't send that email. Please try again." }, { status: 502 });
     }
 
-    return NextResponse.json({ success: true, sentTo: student.parentEmail });
+    // The address is not repeated to the child's screen.
+    return NextResponse.json({ success: true });
   } catch (err) {
     if (err instanceof ValidationError) {
       return NextResponse.json({ error: err.message }, { status: 400 });

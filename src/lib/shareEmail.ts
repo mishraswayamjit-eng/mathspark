@@ -1,6 +1,7 @@
 /**
  * "Share with Parents → Send via Email": what the row says, from the parent email on
- * record for the signed-in child (Student.parentEmail, required at sign-up).
+ * record for the signed-in child (the parent account's email, else Student.parentEmail
+ * given at sign-up; src/lib/parentEmail.ts). The server sends it partly hidden.
  *
  * The address comes from the server (`GET /api/share/email`), never from this device's
  * storage: a device can be shared by brothers and sisters, and an address kept there by

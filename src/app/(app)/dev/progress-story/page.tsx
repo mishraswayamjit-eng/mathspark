@@ -27,6 +27,7 @@ import {
 import SectionTitle from '@/components/ui/SectionTitle';
 import Card from '@/components/ui/Card';
 import { getTopicsForGrade } from '@/data/topicTree';
+import { maskEmail, type ParentContact } from '@/lib/parentEmail';
 
 /**
  * Story page for the Progress and people screens (Progress, the report for a
@@ -121,6 +122,8 @@ function StoryNav() {
     ['?view=league-loading', 'League loading'],
     ['?view=profile', 'Profile'],
     ['?view=profile&dialog=1', 'Profile: name'],
+    ['?view=profile&email=own', 'Profile: signed up alone'],
+    ['?view=profile&email=none', 'Profile: no parent email'],
     ['?view=profile-loading', 'Profile loading'],
     ['?view=public', 'Public profile'],
     ['?view=public&who=me', 'Public: me'],
@@ -237,7 +240,14 @@ function LeagueStory({ low, promo }: { low: boolean; promo: boolean }) {
   );
 }
 
-function ProfileStory({ dialog, toast }: { dialog: boolean; toast: boolean }) {
+/** The parent email cases on Profile: the child belongs to a parent account, signed up alone, or has none. */
+const STORY_CONTACTS: Record<string, ParentContact> = {
+  parent: { email: maskEmail('sunita.rao@gmail.com'), byParentAccount: true, canAdd: false },
+  own: { email: maskEmail('dad@example.com'), byParentAccount: false, canAdd: false },
+  none: { email: null, byParentAccount: false, canAdd: true },
+};
+
+function ProfileStory({ dialog, toast, emailCase }: { dialog: boolean; toast: boolean; emailCase: string }) {
   const [target, setTarget] = useState<number | null>(35);
   const [daily, setDaily] = useState(20);
   const [len, setLen] = useState(15);
@@ -246,7 +256,8 @@ function ProfileStory({ dialog, toast }: { dialog: boolean; toast: boolean }) {
   const [hard, setHard] = useState<string[]>(['gr5_fractions', 'gr5_variation']);
   const [sure, setSure] = useState<string[]>(['gr5_angles']);
   const [pending, setPending] = useState<number | null>(null);
-  const [email, setEmail] = useState('parent@example.com');
+  const [email, setEmail] = useState('');
+  const contact = STORY_CONTACTS[emailCase] ?? STORY_CONTACTS.parent;
   const flip = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
   const topics = getTopicsForGrade(5).filter((t) => !t.extra);
   return (
@@ -281,7 +292,7 @@ function ProfileStory({ dialog, toast }: { dialog: boolean; toast: boolean }) {
             <TopicPicker icon="star" tone="success" title="Topics I'm confident in" topics={topics} chosenIds={sure} onToggle={(id) => setSure(flip(sure, id))} chosenClass="bg-success-soft border-success text-ink" />
             <ChatRow />
             <ParentsSection
-              parentEmail={email} onParentEmail={setEmail} onSaveEmail={noop} savingContact={false}
+              parentContact={contact} newParentEmail={email} onNewParentEmail={setEmail} onAddEmail={noop} savingContact={false}
               grade={5} pendingGrade={pending} onPickGrade={setPending} onKeepGrade={() => setPending(null)} onChangeGrade={() => setPending(null)} savingGrade={false}
               showSubscription onLogout={noop} loggingOut={false}
             />
@@ -322,7 +333,7 @@ export default function ProgressStoryPage({ searchParams }: StoryProps) {
   else if (view === 'report-error') body = <ReportMessage onBack={noop} onRetry={noop} />;
   else if (view === 'league') body = <LeagueStory low={fresh} promo={param(searchParams, 'promo') === '1'} />;
   else if (view === 'league-loading') body = <LeaderboardSkeleton />;
-  else if (view === 'profile') body = <ProfileStory dialog={param(searchParams, 'dialog') === '1'} toast={param(searchParams, 'toast') === '1'} />;
+  else if (view === 'profile') body = <ProfileStory dialog={param(searchParams, 'dialog') === '1'} toast={param(searchParams, 'toast') === '1'} emailCase={param(searchParams, 'email')} />;
   else if (view === 'profile-loading') body = <ProfileSkeleton onBack={noop} />;
   else if (view === 'public') body = <PublicProfileView profile={PUBLIC} isMe={param(searchParams, 'who') === 'me'} targetId="s1" onBack={noop} />;
   else if (view === 'public-loading') body = <PublicProfileSkeleton onBack={noop} />;

@@ -71,6 +71,8 @@ export interface ReportInput {
   ctaLabel: string;
   /** One-click unsubscribe page for this child's weekly email. */
   unsubscribeUrl: string;
+  /** The child tapped "Send my progress to my grown-up" (the opening line says so). */
+  askedByChild?: boolean;
   /** For the date line (tests pass a fixed date). */
   now?: Date;
 }
@@ -199,7 +201,9 @@ export function buildReportEmail(input: ReportInput): { subject: string; html: s
         <tr>
           <td style="padding:24px 28px 0;">
             <p style="font-size:16px;color:${INK};margin:0;line-height:1.6;">
-              Here is ${studentName}'s week of maths practice.
+              ${input.askedByChild
+                ? `${studentName} asked us to send you this: the last 7 days of maths practice.`
+                : `Here is ${studentName}'s week of maths practice.`}
             </p>
           </td>
         </tr>
