@@ -112,6 +112,13 @@ export function parseMoreGiven(givens: string[], written: string[], opening: str
     return { shape: 'extreme', pick: m[1] === 'Greatest' ? 'greatest' : 'smallest', options };
   }
 
+  // Grade 4 writes the choices first: "2/3, 13/29, 11/15, 5/7. Smallest?" ("Largest?" is the greatest).
+  m = new RegExp(`^(${NUM}/${NUM}(?:, ${NUM}/${NUM}){1,3})\\. (Greatest|Largest|Smallest)\\?$`).exec(a);
+  if (m && givens.length === 1) {
+    const options = m[1].split(', ').map((o) => FR(o.split('/')[0], o.split('/')[1]));
+    return { shape: 'extreme', pick: m[m.length - 1] === 'Smallest' ? 'smallest' : 'greatest', options };
+  }
+
   // "3/4, 5/6, 4/5. Greatest − smallest = ?".
   m = new RegExp(`^(${NUM}/${NUM}(?:, ${NUM}/${NUM}){1,3})\\. Greatest − smallest = \\?$`).exec(a);
   if (m && givens.length === 1) return { shape: 'spread', options: m[1].split(', ').map((o) => FR(o.split('/')[0], o.split('/')[1])) };
@@ -308,6 +315,21 @@ export function figureAgrees(q: FracQuestion, spec: FigureSpec | undefined): boo
   }
 }
 
+/**
+ * A Grade 4 lesson names its answer in words ("Smallest: 13/29", "Largest: 19/20"). It agrees
+ * with the scene when the scene picks the same way and rings exactly that fraction, written
+ * exactly as the key.
+ */
+export function namedAnswerAgrees(scene: FractionsScene, answerRow: FractionsScene['lines'][number], lessonAnswer: string): boolean {
+  const q = scene.question;
+  if (q.shape !== 'extreme') return false;
+  const m = /^(Greatest|Largest|Smallest): (\d{1,3})\/(\d{1,3})$/.exec(tidy(lessonAnswer));
+  if (!m || (m[1] === 'Smallest') !== (q.pick === 'smallest')) return false;
+  const ringed = answerRow.ringAt ? answerRow.tokens[answerRow.ringAt.token] : undefined;
+  const named = `${m[2]}/${m[3]}`;
+  return !!ringed && ringed.kind === 'frac' && `${ringed.n}/${ringed.d}` === named && scene.answer.keyed === named;
+}
+
 export function fractionsFromLesson(
   questionId: string,
   beats: TeachBeat[],
@@ -349,6 +371,12 @@ export function fractionsFromLesson(
   for (let b = g.beat + 1; b < answered; b++) {
     if ((beats[b].board ?? []).some((op) => op.op === 'write' && op.tone !== 'given' && op.tone !== 'answer')) worked = true;
   }
+  // Working written in the answer's own beat, before the answer ("2/7 < 3/7 < 5/7 < 6/7", then "Largest: 6/7").
+  if (!worked) {
+    const ops = beats[answered].board ?? [];
+    const at = ops.findIndex((op) => op.op === 'write' && op.tone === 'answer');
+    if (ops.slice(0, at).some((op) => op.op === 'write' && op.tone !== 'given' && op.tone !== 'answer' && !op.label)) worked = true;
+  }
   if (!worked) return null;
 
   // The lesson's own answer line (the last one it writes) and its first figure.
@@ -368,7 +396,7 @@ export function fractionsFromLesson(
     ?? buildMoreScene({ id: questionId, title, question, keyed: correctOptionText, brace, lessonAnswer: answerLine });
   if (!scene) return null;
   const answerRow = scene.lines.find((l) => l.kind === 'answer');
-  if (!answerRow || tidy(answerRow.text) !== tidy(answerLine)) return null;
+  if (!answerRow || (tidy(answerRow.text) !== tidy(answerLine) && !namedAnswerAgrees(scene, answerRow, answerLine))) return null;
   if (fractionsProblems(scene).length > 0) return null;
   return assembleLesson(beats, scene, { beat: g.beat + 1, op: 0 });
 }

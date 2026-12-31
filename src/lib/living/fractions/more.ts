@@ -750,6 +750,66 @@ function landmarkClass(f: Frac): number {
 }
 
 function extremeLines(id: string, q: Q<'extreme'>, keyed: SymToken, lessonAnswer?: string): FracLine[] | null {
+  return extremeByLikeParts(id, q, keyed) ?? extremeByLandmarks(id, q, keyed, lessonAnswer);
+}
+
+/**
+ * The greatest or smallest when every choice has the same bottom (count the pieces) or the
+ * same top (the bigger the bottom, the smaller the pieces), as Grade 4 lessons teach it.
+ * Tried before the landmarks: when it applies it is the simpler way to see it.
+ */
+function extremeByLikeParts(id: string, q: Q<'extreme'>, keyed: SymToken): FracLine[] | null {
+  const { pick, options } = q;
+  const big = pick === 'greatest';
+  if (options.length < 2 || options.length > 4 || options.some((o) => !drawable(o) || o.n < 1 || o.d < 2)) return null;
+  const sameBottom = options.every((o) => o.d === options[0].d);
+  const sameTop = options.every((o) => o.n === options[0].n);
+  if (sameBottom === sameTop) return null;
+  const vals = options.map((o) => (sameBottom ? o.n : -o.d));
+  if (new Set(vals).size !== vals.length) return null;
+  const cmp = (a: Frac, b: Frac) => a.n * b.d - b.n * a.d;
+  const up = [...options].sort(cmp);
+  const W = big ? up[up.length - 1] : up[0];
+  const R = big ? up[up.length - 2] : up[1];
+  if (keyed.kind !== 'frac' || keyed.n !== W.n || keyed.d !== W.d) return null;
+  const nameOf = (f: Frac) => said(f.n, f.d);
+  const lines: FracLine[] = [];
+  options.forEach((o, i) => lines.push(line('picture', [F(o.n, o.d)], [{
+    say: i === 0 ? `${cap(nameOf(o))}: a bar cut into ${o.d}, with ${o.n} coloured.` : `${cap(nameOf(o))}: a bar just as long, cut into ${o.d}.`,
+    picture: bar(o.d, [run('a', o.n, 'a')]), move: { kind: 'draw' }, showSym: true,
+  }])));
+  const chain: SymToken[] = up.flatMap((o, i) => (i === 0 ? [F(o.n, o.d)] : [O('<'), F(o.n, o.d)]));
+  let ask: ReturnType<typeof choose>;
+  let say: string;
+  if (sameBottom) {
+    const pn = piecesName(options[0].d);
+    if (!pn) return null;
+    ask = choose(id + ':count', `${W.n}/${W.d}`, options.filter((o) => o !== W).map((o) => `${o.n}/${o.d}`), {
+      prompt: `The pieces are all the same size. Which has the ${big ? 'most' : 'fewest'} pieces?`,
+      ifNot: `Every fraction is in ${pn}, so just count the pieces. ${W.n} is the ${big ? 'most' : 'fewest'}.`,
+    });
+    say = `Every fraction is in ${pn}, so the pieces are the same size. Just count them: ${up.map((o) => o.n).join(', ')}.`;
+  } else {
+    const names = up.map((o) => piecesName(o.d));
+    if (names.some((n) => !n)) return null;
+    ask = choose(id + ':size', `${W.n}/${W.d}`, options.filter((o) => o !== W).map((o) => `${o.n}/${o.d}`), {
+      prompt: `Every fraction has ${W.n} coloured ${W.n === 1 ? 'piece' : 'pieces'}. Which has the ${big ? 'biggest' : 'smallest'} pieces?`,
+      ifNot: `The bigger the bottom, the more pieces the whole is cut into, and the smaller each piece. ${cap(piecesName(W.d) as string)} are the ${big ? 'biggest' : 'smallest'}.`,
+    });
+    say = `Every fraction has ${W.n} coloured ${W.n === 1 ? 'piece' : 'pieces'}. The bigger the bottom, the smaller the pieces: ${names.join(', ')}, from smallest to biggest.`;
+  }
+  if (!ask) return null;
+  lines.push(line('statement', chain, [{ say, ask, showSym: true }]));
+  lines.push(line('answer', [F(W.n, W.d), O(big ? '>' : '<'), F(R.n, R.d)], [{ say: `So ${nameOf(W)} is the ${pick}.`, showSym: true, ring: true }], { ringAt: { token: 0 } }));
+  const [G, S] = big ? [W, R] : [R, W];
+  lines.push(line('check', [F(G.n, G.d), O('>'), F(S.n, S.d)], [{
+    say: `Check: line up ${nameOf(G)} and ${nameOf(S)}. ${cap(nameOf(G))} reaches further.`, showSym: true,
+    lineUp: { rows: [options.indexOf(G), options.indexOf(S)], claim: 'greater' }, tick: true,
+  }]));
+  return lines;
+}
+
+function extremeByLandmarks(id: string, q: Q<'extreme'>, keyed: SymToken, lessonAnswer?: string): FracLine[] | null {
   const { pick, options } = q;
   const big = pick === 'greatest';
   if (options.length < 2 || options.length > 4 || options.some((o) => !drawable(o) || o.n < 1 || o.d < 2)) return null;
