@@ -4,12 +4,12 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStudent } from '@/components/shell/StudentProvider';
 import { resolveStudentId } from '@/components/shell/restoreStudentId';
-import LearnHub from '@/components/topics/LearnHub';
+import LearnHubView from '@/components/learn/LearnHubView';
 import { useTopicProgress } from '@/components/topics/useTopicProgress';
 
 // The Learn tab is the child's topics, each showing where they are and with the
-// one to do next picked out. The layout (phone, tablet, laptop) is LearnHub
-// (src/components/topics/LearnHub.tsx); this page only works out the grade and
+// one to do next picked out. The layout (phone, tablet, laptop) is LearnHubView
+// (src/components/learn/LearnHubView.tsx); this page only works out the grade and
 // loads the child's progress. It is the very same list as Practise → By topic
 // (src/components/topics/TopicList.tsx). Tapping a topic opens its page, which
 // holds everything to watch and to do for that topic.
@@ -49,5 +49,5 @@ export default function LearnIndexPage() {
 
   const grade = validGrade(student ? student.grade : null) || storedGrade;
 
-  return <LearnHub grade={grade} progress={progress} />;
+  return <LearnHubView grade={grade} progress={progress} />;
 }

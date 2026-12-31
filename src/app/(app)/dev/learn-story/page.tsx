@@ -5,10 +5,10 @@ import { TOPIC_TREE } from '@/data/topicTree';
 import { practiceUrlForNode } from '@/lib/brain/practiceUrl';
 import PageHeader from '@/components/ui/PageHeader';
 import { WidePage } from '@/components/ui/PageColumn';
-import LearnHub from '@/components/topics/LearnHub';
+import LearnHubView from '@/components/learn/LearnHubView';
 import TopicList, { isExtraTopic } from '@/components/topics/TopicList';
 import TopicListSkeleton from '@/components/topics/TopicListSkeleton';
-import TopicPageView from '@/components/topics/TopicPageView';
+import TopicRouteView from '@/components/topics/TopicRouteView';
 import { toProgressData, type TopicProgressData } from '@/components/topics/topicStanding';
 import { buildTopicGroups, practiceSummary } from '../../topic/[nodeId]/topicContent';
 import { chapterCounts, type ChapterQuestion } from '@/lib/chapters';
@@ -31,6 +31,12 @@ import { chapterChoicesFrom, type ChapterChoice } from '@/lib/chapters/offer';
  * here on the server; the real page counts the database). Try gr5_fractions (5
  * chapters), gr5_divisibility (2), gr5_triangles (1: no section) and gr4_fractions
  * (Grade 4: no section in this release).
+ *
+ * Both looks: the hub and the topic body are the look layouts LearnHubView and
+ * TopicRouteView, which draw the child's look. To see Adventure here, run the dev
+ * server with LOOK_CHOOSER=on and choose Adventure at /dev/look-story (or set the
+ * ms_look cookie to `world`). Its pictures are the placeholders in
+ * src/components/learn/worldArt.tsx until the place scenes are wired in.
  */
 
 /** The bank's questions for one grade, read once (developer page only). */
@@ -124,7 +130,7 @@ export default function LearnStoryPage({ searchParams }: StoryProps) {
         <WidePage className="max-w-[1240px] min-h-screen pb-24 tab:pb-12">
           <PageHeader title={node.name} backHref="/dev/learn-story" backLabel="Back to Learn" />
           <div className="px-4 pt-5 tab:pt-1">
-            <TopicPageView
+            <TopicRouteView
               node={{ id: node.id, dbTopicId: node.dbTopicId, subTopicKey: node.subTopicKey }}
               grade={node.grade}
               extra={isExtraTopic(node)}
@@ -163,9 +169,9 @@ export default function LearnStoryPage({ searchParams }: StoryProps) {
     <>
       <StoryNav />
       {view === 'loading' ? (
-        <LearnHub grade={null} progress={null} />
+        <LearnHubView grade={null} progress={null} />
       ) : (
-        <LearnHub grade={grade} progress={grade === 5 ? SAMPLE : null} />
+        <LearnHubView grade={grade} progress={grade === 5 ? SAMPLE : null} />
       )}
     </>
   );
