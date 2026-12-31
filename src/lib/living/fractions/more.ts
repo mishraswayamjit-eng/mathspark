@@ -1046,6 +1046,102 @@ function boxesLines(id: string, q: Q<'boxes'>, keyed: SymToken): FracLine[] | nu
   ];
 }
 
+// ── Mixed numbers (Grade 4): a top bigger than the bottom, and back ──────────
+
+const MIXED = (w: number, n: number, d: number): SymToken => ({ kind: 'mixed', w, n, d });
+
+/** "57/17 = ?": how many wholes fit, what is left over, written as a mixed number. */
+function toMixedLines(id: string, q: Q<'toMixed'>, keyed: SymToken): FracLine[] | null {
+  const { x, story } = q;
+  if (x.d < 2 || x.d > MAX_PARTS || x.n <= x.d) return null;
+  const W = Math.floor(x.n / x.d);
+  const r = x.n - W * x.d;
+  if (r < 1 || W > 99 || keyed.kind !== 'mixed' || keyed.w !== W || keyed.n !== r || keyed.d !== x.d) return null;
+  const pn = piecesName(x.d);
+  const nameR = fracName(r, x.d);
+  if (!pn || !nameR) return null;
+  const used = W * x.d;
+  const wholes = chooseNumbers(id + ':wholes', W, [W + 1, W - 1, x.d], {
+    prompt: story
+      ? `Every ${x.d} ${story.item} make 1 whole ${story.whole}. How many whole ${story.whole}s fit into ${x.n} ${story.item}?`
+      : `Every ${x.d} ${pn} make 1 whole. How many wholes fit into ${x.n} ${pn}?`,
+    ifNot: `${x.d} times ${W} is ${used}, and one more whole would be more than ${x.n}. So ${W} wholes fit.`,
+  });
+  const left = chooseNumbers(id + ':left', r, [r + 1, x.d - r, W], {
+    prompt: `How many ${pn} are left over?`,
+    ifNot: `${x.n} take away the ${used} in the wholes is ${r}.`,
+  });
+  if (!wholes || !left) return null;
+  const whole = story ? `whole ${story.whole}` : 'whole';
+  const first = story
+    ? `Every one of the ${x.n} ${story.item} is one ${pieceName(x.d)} of a ${story.whole}, so ${x.n} ${story.item} are ${x.n} ${pn}. One whole ${story.whole} is ${x.d} ${story.item}: ${said(x.d, x.d)}.`
+    : `${x.n} ${pn} is more than one whole. One whole is ${said(x.d, x.d)}.`;
+  return [
+    line('picture', [F(x.d, x.d)], [{ say: first, picture: bar(x.d, [run('a', x.d, 'a')]), move: { kind: 'draw' }, showSym: true }]),
+    line('statement', [N(x.d), O('×'), N(W), O('='), N(used)], [{
+      say: `${W} ${W === 1 ? whole : whole + 's'} use ${x.d} times ${W}, which is ${used} ${pn}. One more would be more than ${x.n}.`, ask: wholes, showSym: true,
+    }]),
+    line('statement', [N(x.n), O('−'), N(used), O('='), N(r)], [{
+      say: `${x.n} take away ${used} leaves ${r}.`, ask: left, showSym: true,
+    }]),
+    line('picture', [F(r, x.d)], [{
+      say: `Those ${r} are still ${pn}, less than one whole: ${nameR}.`, picture: bar(x.d, [run('b', r, 'b')]), move: { kind: 'draw' }, showSym: true,
+    }]),
+    line('answer', [F(x.n, x.d), O('='), MIXED(W, r, x.d)], [{
+      say: story
+        ? `So ${x.n} ${story.item} are ${W} ${W === 1 ? whole : whole + 's'} and ${nameR} of a ${story.whole}.`
+        : `So ${said(x.n, x.d)} is ${W} ${W === 1 ? 'whole' : 'wholes'} and ${nameR}.`, showSym: true, ring: true,
+    }], { ringAt: { token: 2 } }),
+    line('check', [N(W), O('×'), N(x.d), O('+'), N(r), O('='), N(x.n)], [{
+      say: `Check: ${W} times ${x.d} is ${used}, and ${r} more is ${x.n}.`, showSym: true, tick: true,
+    }]),
+  ];
+}
+
+/** "3 2/5 = ?/5", "4 = ?/3", "?/19 = 6 15/19": every whole made into pieces, then the extra pieces added. */
+function toImproperLines(id: string, q: Q<'toImproper'>, keyed: SymToken): FracLine[] | null {
+  const { whole: W, n, d, ask } = q;
+  if (W < 1 || n < 0 || n >= d || d < 2 || d > MAX_PARTS || (ask === 'top' && n === 0)) return null;
+  const inWholes = W * d;
+  const top = inWholes + n;
+  const keyOk = ask === 'top'
+    ? keyed.kind === 'num' && keyed.v === top
+    : keyed.kind === 'frac' && keyed.n === top && keyed.d === d;
+  if (!keyOk) return null;
+  const pn = piecesName(d);
+  if (!pn || (n > 0 && !fracName(n, d))) return null;
+  const times = chooseNumbers(id + ':times', inWholes, [W + d, d, inWholes + 1], {
+    prompt: `Every whole is ${d} ${pn}. How many ${pn} are in ${W} ${W === 1 ? 'whole' : 'wholes'}?`,
+    ifNot: `${W} lots of ${d} ${pn}: ${W} times ${d} is ${inWholes}.`,
+  });
+  if (!times) return null;
+  const mixed = n > 0 ? MIXED(W, n, d) : N(W);
+  const lines: FracLine[] = [
+    line('picture', [F(d, d)], [{ say: `One whole, cut into ${pn}: ${said(d, d)}.`, picture: bar(d, [run('a', d, 'a')]), move: { kind: 'draw' }, showSym: true }]),
+    line('statement', [N(W), O('×'), N(d), O('='), N(inWholes)], [{
+      say: `Every whole is ${d} ${pn}, so ${W} ${W === 1 ? 'whole is' : 'wholes are'} ${W} times ${d}: ${inWholes} ${pn}.`, ask: times, showSym: true,
+    }]),
+  ];
+  if (n > 0) {
+    lines.push(line('statement', [N(inWholes), O('+'), N(n), O('='), N(top)], [{
+      say: `And ${fracName(n, d)} more: ${inWholes} and ${n} make ${top} ${pn}.`, showSym: true,
+    }]));
+  }
+  if (ask === 'top') {
+    lines.push(line('answer', [F(top, d), O('='), mixed], [{ say: `So the missing number is ${top}: ${top} ${pn}.`, showSym: true, ring: true }], { ringAt: { token: 0, top: true } }));
+  } else {
+    lines.push(line('answer', [mixed, O('='), F(top, d)], [{ say: `So ${n > 0 ? `${W} and ${fracName(n, d)}` : W} is ${said(top, d)}.`, showSym: true, ring: true }], { ringAt: { token: 2 } }));
+  }
+  lines.push(n > 0
+    ? line('check', [N(top), O('−'), N(inWholes), O('='), N(n)], [{
+      say: `Check: ${top} take away the ${inWholes} in the ${W === 1 ? 'whole' : `${W} wholes`} leaves ${n}, the extra ${pn}.`, showSym: true, tick: true,
+    }])
+    : line('check', [N(top), O('÷'), N(d), O('='), N(W)], [{
+      say: `Check: ${top} divided by ${d} is ${W}. That is ${W} wholes again.`, showSym: true, tick: true,
+    }]));
+  return lines;
+}
+
 // ── The scene ────────────────────────────────────────────────────────────────
 
 export interface MoreSceneInput {
@@ -1115,6 +1211,12 @@ export function buildMoreScene(input: MoreSceneInput): FractionsScene | null {
       case 'boxes':
         lines = boxesLines(input.id, q, keyed);
         break;
+      case 'toMixed':
+        lines = toMixedLines(input.id, q, keyed);
+        break;
+      case 'toImproper':
+        lines = toImproperLines(input.id, q, keyed);
+        break;
       default:
         lines = null;
     }
@@ -1123,7 +1225,8 @@ export function buildMoreScene(input: MoreSceneInput): FractionsScene | null {
     return null;
   }
   if (!lines) return null;
-  const value = keyed.kind === 'frac' ? { n: keyed.n, d: keyed.d } : keyed.kind === 'num' ? { n: keyed.v, d: 1 } : null;
+  const value = keyed.kind === 'frac' ? { n: keyed.n, d: keyed.d } : keyed.kind === 'num' ? { n: keyed.v, d: 1 }
+    : keyed.kind === 'mixed' ? { n: keyed.w * keyed.d + keyed.n, d: keyed.d } : null;
   if (!value) return null;
   return {
     board: 'fractions',

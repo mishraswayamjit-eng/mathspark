@@ -97,7 +97,10 @@ export function parseKeyed(text: string): SymToken | null {
   let m = /^(\d+) ?\/ ?(\d+)$/.exec(t);
   if (m) return Number(m[2]) > 0 ? F(Number(m[1]), Number(m[2])) : null;
   m = /^(\d+)$/.exec(t);
-  return m ? N(Number(m[1])) : null;
+  if (m) return N(Number(m[1]));
+  // A mixed number, "3 6/17": its fraction part less than one whole.
+  m = /^(\d+) (\d+)\/(\d+)$/.exec(t);
+  return m && Number(m[3]) > 0 && Number(m[2]) < Number(m[3]) ? { kind: 'mixed', w: Number(m[1]), n: Number(m[2]), d: Number(m[3]) } : null;
 }
 
 /** "So two tenths and six tenths make ..." : how Sparky says a value that may be over one whole. */

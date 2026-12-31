@@ -29,6 +29,11 @@ export interface Frac {
 export type SymToken =
   | { kind: 'frac'; n: number; d: number }
   | { kind: 'num'; v: number }
+  /**
+   * A mixed number, as written: "3 6/17" (Grade 4). `op` is never set: it only keeps older code
+   * that reads `t.op` once the other kinds are ruled out compiling.
+   */
+  | { kind: 'mixed'; w: number; n: number; d: number; op?: undefined }
   | { kind: 'op'; op: '+' | '−' | '=' | '>' | '<' | '×' | '÷' | 'of' }
   /** The question's own unknown, written as it names it ("n", "C"): its value comes from the question. */
   | { kind: 'name'; name: string };
@@ -231,7 +236,17 @@ export type FracQuestion =
   /** "12/52 = y/13 = m/39", then "m − y": two unknown tops in a chain of equal fractions. */
   | { shape: 'chainPair'; x: Frac; slots: Array<{ name: string; d: number }>; ask: { minus: [string, string] } }
   /** "15 7/17 + 10 □/17 + 7 □/17 + □/17 = 34": one number `n` in every box (null tops). */
-  | { shape: 'boxes'; d: number; parts: Array<{ whole: number; n: number | null }>; total: number };
+  | { shape: 'boxes'; d: number; parts: Array<{ whole: number; n: number | null }>; total: number }
+  /**
+   * "57/17 = ?" as a mixed number (Grade 4). `story`: the slices of a cake the lesson counts
+   * ("47 slices, 6 slices in each cake": 47/6 cakes).
+   */
+  | { shape: 'toMixed'; x: Frac; story?: { item: string; whole: string } }
+  /**
+   * A mixed number (or a whole number, `n` 0) as one fraction over `d` (Grade 4): "3 2/5 = ?/5"
+   * and "4 = ?/3" ask for the fraction; "?/19 = 6 15/19" asks for its top.
+   */
+  | { shape: 'toImproper'; whole: number; n: number; d: number; ask: 'fraction' | 'top' };
 
 export interface FractionsScene extends SceneBase {
   board: 'fractions';

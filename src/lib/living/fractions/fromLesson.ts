@@ -86,6 +86,18 @@ export function parseMoreGiven(givens: string[], written: string[], opening: str
   // Grade 4 asks it plainly: "18/24 = ?", the opening saying it is to be made simpler.
   m = new RegExp(`^${NUM}/${NUM} = \\?$`).exec(a);
   if (m && givens.length === 1 && /\bsimpl|\blowest\b/i.test(opening)) return { shape: 'lowest', x: FR(m[1], m[2]) };
+  // A top bigger than the bottom, as a mixed number ("57/17 = ?"; the key says it is one).
+  if (m && givens.length === 1 && Number(m[1]) > Number(m[2])) return { shape: 'toMixed', x: FR(m[1], m[2]) };
+  // The same, counted in slices: "47 slices, 6 slices in each cake" is 47/6 cakes.
+  m = new RegExp(`^${NUM} ([a-z]{3,15}), ${NUM} \\2 in each ([a-z]{3,15})$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'toMixed', x: FR(m[1], m[3]), story: { item: m[2], whole: m[4] } };
+  // A mixed or whole number as one fraction: "3 2/5 = ?/5", "4 = ?/3"; or its top: "?/19 = 6 15/19".
+  m = new RegExp(`^${NUM} ${NUM}/${NUM} = \\?/${NUM}$`).exec(a);
+  if (m && givens.length === 1 && m[3] === m[4]) return { shape: 'toImproper', whole: Number(m[1]), n: Number(m[2]), d: Number(m[3]), ask: 'fraction' };
+  m = new RegExp(`^${NUM} = \\?/${NUM}$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'toImproper', whole: Number(m[1]), n: 0, d: Number(m[2]), ask: 'fraction' };
+  m = new RegExp(`^\\?/${NUM} = ${NUM} ${NUM}/${NUM}$`).exec(a);
+  if (m && givens.length === 1 && m[1] === m[4]) return { shape: 'toImproper', whole: Number(m[2]), n: Number(m[3]), d: Number(m[1]), ask: 'top' };
 
   // Missing numbers: "7/✻ + 2/✻ = 1", "3/□ + 5/□ + 6/□ = 2", "6 + □/8 = 7 3/8".
   const BOX = '[✻□]';
@@ -257,6 +269,11 @@ export function moreFigureAgrees(q: FracQuestion, spec: FigureSpec | undefined):
       return spec.kind === 'fractionBars' && spec.bars.every((b) => q.options.some((o) => o.d === b.parts));
     case 'repeat':
       return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.x.d);
+    case 'toMixed':
+      // Wholes and the left over, all in the question's pieces.
+      return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.x.d);
+    case 'toImproper':
+      return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.d);
     case 'between':
     case 'midpoint': {
       // A number line counting in like pieces, with the two ends marked where they are.
