@@ -322,8 +322,7 @@ most, never "Mastered". The stored level (`Progress.mastery`) follows the same r
 - **No hex in `.tsx`.** Use a token class or `var(--color-…)`. Figure and diagram drawing code, Sparky, the app icons
   and image routes are the exceptions, plus `global-error.tsx` and the layout's theme colour (no CSS reaches them).
 - **No look in a screen.** No `border-ink`, `ring-ink` or arbitrary `shadow-[…]` in a screen (section 3, "Writing a
-  screen that works in both looks"), and no look name or `data-look` outside the tokens, `src/lib/look/` and the
-  shared look parts.
+  screen that works in both looks"), and no look name or `data-look` outside the look-aware paths (section 10).
 - **Type tokens only.** No `text-xs`, `text-sm`, `text-[Npx]` or `uppercase`. No `gray-*` or `duo-*`: both are
   legacy aliases still defined in `tailwind.config.ts`, used now only by a developer page and an unused helper, and
   not for any new code.
@@ -350,8 +349,8 @@ most, never "Mastered". The stored level (`Progress.mastery`) follows the same r
 - **Keep behaviour.** Restyling never changes routes, data, grading, `data-testid`s or the `aria-label`s that tests use.
 
 `src/lib/__tests__/designRatchet.test.ts` counts the old patterns (small text sizes, upper case, hex outside drawing
-code, emoji in the shared parts and shell, `font-hand` outside its allow-list, `max-w-lg`, `emoji=` props). Each
-count may only go down: when you remove debt, lower the number.
+code, emoji in the shared parts and shell, `font-hand` outside its allow-list, `max-w-lg`, `emoji=` props, and the
+Notebook details listed in section 10). Each count may only go down: when you remove debt, lower the number.
 
 ## 9. How to rebuild a screen
 
@@ -367,3 +366,69 @@ count may only go down: when you remove debt, lower the number.
 7. Make the loading skeleton match: an ink bar on a phone only (`tab:hidden`), a title on the paper from `tab`.
 8. Check: `npx tsc --noEmit`, `npx vitest run`, no horizontal scroll from 320 to 1920, nothing under 13px. List
    every visible text you changed in your report, and lower any ratchet count you reduced.
+
+## 10. Two looks
+
+The app has two looks on one set of screens: Notebook (`notebook`, the default) and Adventure (`world`). Plan:
+`design/PLAYFUL-WORLD-BUILD-PLAN.md`; the look switch: `src/lib/look/` (`LOOK_CHOOSER`, default off).
+
+**The rule.** A look may change only (1) tokens, (2) shared look parts, (3) three look layouts: the Home hero, the
+Learn hub and the topic page's route. Every other screen is written once and must come out right in every look from
+tokens and parts alone. If a screen seems to need `if (look === 'world')`, the defect is in a shared part: fix it
+there. Wording never differs by look.
+
+**Look-aware paths** (`src/lib/__tests__/lookPaths.ts`, the one list the tests use). Only these may name a look
+(`'world'`, `'notebook'`), use `data-look`, `useLook()`, `getLook()` and friends, or import `src/lib/look`:
+
+| Path | What |
+|---|---|
+| `src/lib/look/**` | The look switch |
+| `src/components/ui/**`, `src/components/shell/**`, `src/components/BottomNav.tsx` | Shared parts, the shell and its navigation |
+| `src/components/look/**`, `src/components/places/**` | Look parts (chooser, note, previews) and place scenes |
+| `src/components/home/look/**`, `src/components/topics/look/**` (also `learn/look/`, `lesson/look/`) | The three look layouts: each layout's per-look views |
+| `src/components/Sparky.tsx`, `src/components/sparkyMoods.ts` | Sparky's two dresses |
+| `src/app/(app)/dev/**` | Developer and story pages |
+| `src/app/layout.tsx`, `src/app/api/look/**` | The root layout (the look on `<html>`) and the route that keeps the choice |
+
+A route group's `layout.tsx` may also wrap its pages in `<NotebookOnly>` (grown-up pages, calm screens).
+
+**Inside a part.** Draw per look with CSS variables where you can: the same class in every look, reading a variable
+the look sets. Where the structure differs, render both variants and show one with a variable
+(`display: var(--x-show-world)`), or read `useLook()` inside the part. Write look CSS only as variables set on the
+`[data-look]` element, `[data-look="world"] { --x: …; }`, never as a descendant rule (`[data-look="world"] .card`) or a
+Tailwind variant that looks up the tree (`[[data-look=world]_&]:…`): grown-up pages nest a `data-look="notebook"`
+wrapper inside an Adventure page, and only variables follow the nearest attribute. Set every variable for every look.
+
+**Adding a token.** Add it to `design/tokens.json` with a value for every look and a `$description`; run
+`python scripts/build_tokens.py`; map the name in `tailwind.config.ts` if a class needs it. If it is a text, fill or
+outline colour that is used in a pair, add the pair to `PAIRS` in `designTokens.test.ts` (pairs in the shared parts'
+class lists and the `globals.css` utilities are found by the test itself).
+
+**Adding a look part.** Put it in `src/components/ui/` (a shared part both looks use), `src/components/look/` (only
+about looks) or `src/components/places/` (Adventure artwork); show it on `/dev/ui` or a story page in both looks.
+
+**No screen is done until it is seen in every look**, at 390, 820 and 1440: shoot it, look at every picture, and
+compare Notebook before and after (it must not change by a pixel).
+
+**Shooting the looks.** With a dev server running (`npx next dev -p <port>`):
+
+```
+node scripts/shoot_looks.cjs --port <port> --out <dir>            # /dev/ui, /dev/shell, /dev/sparky, every /dev/*-story
+node scripts/shoot_looks.cjs --port <port> --out <dir> --widths 390,820,1440 --only "ui|home"
+node scripts/compare_shots.cjs <dirA> <dirB> [--diff <dir>]        # differing pixels per file; exit 1 if any differ
+```
+
+Files are `<look>-<page>-<width>.png`. The script uses system Edge with software raster, reduced motion, a fixed
+clock, fonts awaited, every `/api` request blocked and no sound; it sets an Adventure look after load on `<html>` and
+on the shell's root (`[data-shell]`). Shoot the base twice first: a page that differs between two runs of the same
+code is noise, not a change (on 31 Dec only `/dev/lesson-story` at 1440, a playing lesson, differed). Fixed bars sit at
+the 900px line of a full-page shot, and dates drawn on the server follow the real day. Not run in CI.
+
+**The guard tests** (each says what to do when it fails):
+
+| Test | Checks |
+|---|---|
+| `src/lib/__tests__/designTokens.test.ts` | Every look-scoped token has a value per look; `tokens.css` is exactly what the script writes; every variable the code reads exists; every text/UI pair (hand-kept, plus those read from the parts and `globals.css`) passes 4.5:1 / 3:1 in both looks |
+| `src/lib/__tests__/twoLooks.test.ts` | No look name outside the look-aware paths; no look descendant rule or class variant; the same variables in every look |
+| `src/lib/__tests__/designRatchet.test.ts` | Counts that may only go down: ink outlines, arbitrary shadows, hex (screens, `.ts` tables, drawing code), `font-hand`, tilt, raw tape/note/stamp/dots/highlighter, the pencil filter, hand-drawn graph paper, the margin line |
+| `src/lib/look/__tests__/` | The switch: with `LOOK_CHOOSER` off, `<html>` has no `data-look` and the shell says `notebook` |
