@@ -96,6 +96,20 @@ const LONG: Question = {
   misconceptionD: 'Ten per cent of 800 is 80, not 8: move the decimal point one place, not two.',
 };
 
+/** Short equations as answers ("equation"): never broken inside; one to a row on a phone. */
+const EQUATION: Question = {
+  ...FRACTIONS,
+  id: 'story-equation',
+  topicId: 'gr5_equations',
+  subTopic: 'Equations',
+  questionText: 'Riya adds 5x to both sides of 8 = 3x + 18 - 5x. Which equation does she get?',
+  option1: '8+5x=3x+18',
+  option2: '8=8x+18',
+  option3: '8-5x=3x+18',
+  option4: '13x=3x+18',
+  correctAnswer: 'A',
+};
+
 const LADDER: LadderInfo = {
   topicLabel: 'Equations',
   current: 1,
@@ -105,7 +119,9 @@ const LADDER: LadderInfo = {
   steps: [
     { id: 'warmup', label: 'Warm-up', done: true },
     { id: 'build', label: 'Build', done: false },
-    { id: 'challenge', label: 'Challenge', done: false },
+    // As the server sends it for a topic with no Hard questions: marked done so the ladder skips it,
+    // but it must not show a tick before the child gets there.
+    { id: 'challenge', label: 'Challenge', done: true },
     { id: 'exam', label: 'IPM exam', done: false },
   ],
 };
@@ -113,12 +129,12 @@ const LADDER: LadderInfo = {
 type StoryState =
   | 'open' | 'hint' | 'retry' | 'right' | 'shown' | 'missed' | 'katex' | 'long' | 'ladder'
   | 'review' | 'parts' | 'intro' | 'reviewIntro' | 'end' | 'endCapped' | 'endChapterDone'
-  | 'retryRight' | 'streak';
+  | 'retryRight' | 'streak' | 'equation';
 
 const STATES: StoryState[] = [
   'open', 'hint', 'retry', 'right', 'shown', 'missed', 'katex', 'long', 'ladder',
   'review', 'parts', 'intro', 'reviewIntro', 'end', 'endCapped', 'endChapterDone',
-  'retryRight', 'streak',
+  'retryRight', 'streak', 'equation',
 ];
 
 export default function PracticeStoryPage() {
@@ -169,7 +185,7 @@ function Story() {
 
 /** One question screen, laid out exactly as the session lays it out. */
 function SessionStory({ state }: { state: StoryState }) {
-  const question = state === 'katex' ? KATEX : state === 'long' ? LONG : FRACTIONS;
+  const question = state === 'katex' ? KATEX : state === 'long' ? LONG : state === 'equation' ? EQUATION : FRACTIONS;
   const wrongKey: AnswerKey = question.correctAnswer === 'C' ? 'D' : 'C';
   const praised = state === 'right' || state === 'streak';
   const miss = state === 'retry' || state === 'shown' || state === 'missed' || state === 'long' || state === 'retryRight';

@@ -86,7 +86,9 @@ export function RetryNudge({
         <p className="flex-1 min-w-0 font-display text-title tab:text-heading text-[color:var(--practice-line-retry)] leading-snug">{line}</p>
       </div>
 
-      {question.hint1 ? <HintNote text={question.hint1} /> : null}
+      {/* The first hint. From 1180px the working pane beside the question shows the
+          same hint (a miss opens it there), so it is not repeated here. */}
+      {question.hint1 ? <div className="min-[1180px]:hidden"><HintNote text={question.hint1} /></div> : null}
 
       <p className="text-body font-extrabold text-ink leading-snug">
         Try again: tap a different answer.
