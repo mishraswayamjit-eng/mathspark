@@ -31,6 +31,7 @@ import { eq } from '../build/rational';
 import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
 import { buildGeoScene } from './build';
 import { geometryProblems } from './checks';
+import { g4FromLesson, type GeoReader } from './fromLessonG4';
 import { moreFromLesson } from './fromLessonMore';
 import { round2FromLesson } from './fromLessonRound2';
 import { round3FromLesson } from './fromLessonRound3';
@@ -61,8 +62,25 @@ export function geometryFromLesson(
   // questions those cannot serve.
   // Round 2 (./fromLessonRound2.ts) only takes what neither of those serves, and round 3
   // (./fromLessonRound3.ts) only what none of the three serves.
-  return firstKinds(questionId, beats, correctOptionText) ?? moreFromLesson(questionId, beats, correctOptionText)
-    ?? round2FromLesson(questionId, beats, correctOptionText) ?? round3FromLesson(questionId, beats, correctOptionText);
+  // The Grade 4 reader (./fromLessonG4.ts) comes last of all: it only takes what none of the
+  // others serves, so no scene served before changes.
+  return g5Readers(questionId, beats, correctOptionText) ?? g4FromLesson(questionId, beats, correctOptionText, READERS);
+}
+
+const READERS: GeoReader[] = [
+  (id, b, k) => firstKinds(id, b, k),
+  (id, b, k) => moreFromLesson(id, b, k),
+  (id, b, k) => round2FromLesson(id, b, k),
+  (id, b, k) => round3FromLesson(id, b, k),
+];
+
+/** The readers as they were before Grade 4 (every Grade 5 scene comes from these alone). */
+export function g5Readers(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<GeoScene> | null {
+  for (const read of READERS) {
+    const lesson = read(questionId, beats, correctOptionText);
+    if (lesson) return lesson;
+  }
+  return null;
 }
 
 function firstKinds(
