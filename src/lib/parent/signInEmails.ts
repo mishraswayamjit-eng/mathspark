@@ -17,6 +17,8 @@
 import { normaliseEmail } from '@/lib/parentLink/decide';
 
 /** Second-email saves a parent may make in an hour. */
+import { SUPPORT_EMAIL } from '@/lib/contact';
+
 export const SECOND_EMAIL_SAVES_PER_HOUR = 5;
 /** Requests to change the account email a parent may make in an hour (each one re-checks the password). */
 export const EMAIL_CHANGE_REQUESTS_PER_HOUR = 5;
@@ -91,7 +93,9 @@ export const NO_SECOND_EMAIL = 'None yet';
 export const ADD_CHILD_FIRST_LINE = "Add a child first, then you can add a second grown-up's email.";
 export const MIXED_SECOND_EMAILS_LINE = 'Your children have different second emails. Saving one sets it for all of them.';
 /** When email is not set up, so no link can be sent: the account email cannot be changed here. */
-export const CHANGE_EMAIL_CONTACT_LINE = 'To change this email, write to us at hello@mathspark.app.';
+export const CHANGE_EMAIL_CONTACT_LINE = SUPPORT_EMAIL
+  ? `To change this email, write to us at ${SUPPORT_EMAIL}.`
+  : "Changing this email isn't available yet.";
 export const CHANGE_EMAIL_HOW_LINE = "We'll send a link to the new email. The change happens when you open it.";
 
 /** Said in the card once the link has gone out. */

@@ -18,6 +18,7 @@
 //     and it expires after EMAIL_CHANGE_TTL_MS.
 // The raw token is only in the emailed link; it is never stored or logged.
 
+import { SUPPORT_EMAIL } from '@/lib/contact';
 import crypto from 'crypto';
 import { escapeHtml } from '@/lib/emailReport';
 import { newLinkToken } from './token';
@@ -94,7 +95,7 @@ export function buildEmailChangedNotice(input: { newEmailShown: string }): { sub
   const html = frame(
     'Your parent email was changed',
     `<p style="${P}">The email on your MathSpark parent account is now <strong>${shown}</strong>. You sign in with it, and progress emails go there.</p>
-      <p style="${SMALL}">If you did not make this change, write to us at hello@mathspark.app and we will help.</p>`,
+      <p style="${SMALL}">${SUPPORT_EMAIL ? `If you did not make this change, write to us at ${escapeHtml(SUPPORT_EMAIL)} and we will help.` : 'If you did not make this change, reply to this email and we will help.'}</p>`,
   );
   return { subject: 'Your MathSpark parent email was changed', html };
 }

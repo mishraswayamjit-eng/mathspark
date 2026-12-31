@@ -131,7 +131,9 @@ describe('the email-change link', () => {
     expect(html).not.toContain('ab"c');
     const notice = buildEmailChangedNotice({ newEmailShown: 'n•••••@<b>x.in' });
     expect(notice.html).toContain('n•••••@&lt;b&gt;x.in');
-    expect(notice.html).toContain('hello@mathspark.app');
+    // No made-up address: with no support mailbox set, the notice asks for a reply.
+    expect(notice.html).not.toContain('mathspark.app');
+    expect(notice.html).toContain('reply to this email');
   });
 });
 

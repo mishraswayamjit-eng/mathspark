@@ -1,5 +1,6 @@
 'use client';
 
+import { SUPPORT_EMAIL } from '@/lib/contact';
 import type { ReactNode } from 'react';
 import PageHeader from '@/components/ui/PageHeader';
 import { WidePage } from '@/components/ui/PageColumn';
@@ -112,10 +113,10 @@ export default function PublicProfileView({ profile, isMe, targetId, onBack }: P
             )}
 
             {/* ── Report / flag ── */}
-            {!isMe && (
+            {!isMe && SUPPORT_EMAIL && (
               <div className="text-center tab:text-left">
                 <a
-                  href={`mailto:hello@mathspark.app?subject=Report profile ${targetId}&body=I want to report this profile for the following reason:`}
+                  href={`mailto:${SUPPORT_EMAIL}?subject=Report profile ${targetId}&body=I want to report this profile for the following reason:`}
                   className="inline-flex items-center gap-1.5 min-h-[48px] px-3 text-caption text-ink-muted underline [--icon-fill:transparent]"
                 >
                   <Icon name="flag" size={18} />

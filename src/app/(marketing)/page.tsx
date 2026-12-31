@@ -1,3 +1,4 @@
+import { SUPPORT_EMAIL } from '@/lib/contact';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Sparky from '@/components/Sparky';
@@ -552,7 +553,9 @@ export default function LandingPage() {
           <Link href="/auth/login"    className="hover:text-white transition-colors">Parent sign in</Link>
           <a href="#"                 className="hover:text-white transition-colors">Privacy</a>
           <a href="#"                 className="hover:text-white transition-colors">Terms</a>
-          <a href="mailto:hello@mathspark.app" className="hover:text-white transition-colors">Contact</a>
+          {SUPPORT_EMAIL && (
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-white transition-colors">Contact</a>
+          )}
         </div>
         <p className="text-white/80 text-caption">© 2026 MathSpark. Research citations available on request.</p>
       </footer>
