@@ -11,7 +11,7 @@ import {
   speedScore,
   streakBeforeToday,
 } from './rules';
-import { pickReviewTopics, pickTopics, scoreTopics, topicFactsFromAnswers } from './topicScore';
+import { pickReviewTopics, pickTopics, scoreTopics, topicFactsFromAnswers, withDistinctReasons } from './topicScore';
 import type { ScoredTopic, TopicFacts, TopicState } from './topicScore';
 
 // ── Shared Types ──────────────────────────────────────────────────────────────
@@ -378,7 +378,8 @@ export async function computeTopicPriorities(
 export function prioritiesFromScores(scored: ScoredTopic[], facts: TopicFacts[]): TopicPriority[] {
   const lastAt: Record<string, string> = {};
   for (const f of facts) if (f.lastAt) lastAt[f.nodeId] = f.lastAt;
-  return scored.map((t) => {
+  // No reason repeated word for word down the list.
+  return withDistinctReasons(scored).map((t) => {
     const node = TOPIC_TREE.find((n) => n.id === t.nodeId);
     return {
       topicId:   t.nodeId,
@@ -438,7 +439,8 @@ export async function generateDailyPlan(
     where: { id: studentId },
     select: { grade: true, focusTopics: true },
   }));
-  const picks = pickTopics(scoreTopics(f), 3);
+  // No reason repeated word for word in the plan.
+  const picks = withDistinctReasons(pickTopics(scoreTopics(f), 3));
   const items: DailyPlanItem[] = [];
   const minutes = [12, 8, 8];
 

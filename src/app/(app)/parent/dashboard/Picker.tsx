@@ -151,7 +151,7 @@ export function Picker({ parentName, kids, openingId, failedId, onPick, manageHr
           </Button>
         </div>
         <p className="text-label text-ink-muted mt-3 max-w-md">
-          Progress reports, login PINs, names and grades are under Manage children. It asks for your password first.
+          Progress reports, login PINs, names and grades are under Manage children. It is for grown-ups, so it may ask for your password.
         </p>
       </section>
     </ParentFrame>

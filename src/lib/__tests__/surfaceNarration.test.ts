@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 const complete = vi.fn();
 vi.mock('@/lib/llm/complete', () => ({ complete: (...args: unknown[]) => complete(...args) }));
 
-import { generateSurfacePlan, hasOnlyGivenNumbers, staticSurfacePlan, type SurfaceInput } from '../llm/surface';
+import { generateSurfacePlan, hasOnlyGivenNumbers, mentionsPapers, staticSurfacePlan, type SurfaceInput } from '../llm/surface';
 import { pickContinueTopic } from '../student/homeView';
 import type { HomeData } from '../student/homeData';
 
@@ -43,6 +43,25 @@ describe('Feature 5c narration: may re-word, never re-order or add facts', () =>
     const plan = await generateSurfacePlan(INPUT);
     expect(plan.narration).toBe('Last practised 20 days ago.');
     expect(plan.narration).toBe(staticSurfacePlan(INPUT).narration);
+  });
+
+  it('throws away a narration that names exam papers', async () => {
+    modelSays({ headline: 'Go Sia!', narration: 'Place value came up in lots of past papers, so a look today will help.' });
+    const plan = await generateSurfacePlan(INPUT);
+    expect(plan.narration).toBe(staticSurfacePlan(INPUT).narration);
+  });
+
+  it('tells the model not to mention past papers', async () => {
+    modelSays({ headline: 'Go Sia!', narration: 'A quick look at place value today will bring it back.' });
+    await generateSurfacePlan(INPUT);
+    const call = complete.mock.calls[0][0] as { system: string };
+    expect(call.system).toMatch(/Never mention past papers/);
+  });
+
+  it('spots papers in a narration', () => {
+    expect(mentionsPapers('It came up in every one of the last 10 IPM papers.')).toBe(true);
+    expect(mentionsPapers('A past paper favourite!')).toBe(true);
+    expect(mentionsPapers('It is a big topic in IPM-style exams.')).toBe(false);
   });
 
   it('checks numbers against what was given', () => {

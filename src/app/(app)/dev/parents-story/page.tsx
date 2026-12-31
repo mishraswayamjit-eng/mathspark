@@ -380,7 +380,7 @@ const VIEWS: Record<string, { label: string; render: () => ReactNode }> = {
   'picker-states': { label: "Who's practising? (one opening, one could not open)", render: () => <Bare><PickerView kids={[NEW_CHILD, HISTORY_CHILD, LOWER_CHILD]} openingId={HISTORY_CHILD.id} failedId={NEW_CHILD.id} /></Bare> },
   'picker-skeleton': { label: "Who's practising? loading", render: () => <Bare><PickerSkeleton /></Bare> },
   'lock-dialog': {
-    label: 'Grown-ups only: Manage children asks for the parent password',
+    label: 'Grown-ups only: Manage children, when locked, asks for the parent password',
     render: () => (
       <Bare>
         <LockedParentScreen

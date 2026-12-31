@@ -8,7 +8,10 @@
  *   - order: `orderedTopicIds` is always the engine's order; whatever order the
  *     model returns is ignored (and Home never reorders by it: homeView.ts);
  *   - facts: a narration holding any number that is not in the verified input
- *     (`hasOnlyGivenNumbers`) is thrown away for the engine's own top reason.
+ *     (`hasOnlyGivenNumbers`) is thrown away for the engine's own top reason;
+ *   - papers: a narration that names exam papers (`mentionsPapers`) is thrown
+ *     away the same way. The reasons never cite past papers (topicScore.ts),
+ *     and the prompt says not to either.
  *
  * Gated by AI_SURFACE_ENABLED. On any failure it returns a deterministic plan
  * built straight from the Brain Engine signals (static floor).
@@ -72,6 +75,15 @@ export function hasOnlyGivenNumbers(text: string, source: string): boolean {
   return true;
 }
 
+/**
+ * True when `text` talks about exam papers ("past papers", "the last 10 IPM
+ * papers"). The app has no rights to the papers, so no narration names them,
+ * however they are counted; such a narration is not shown.
+ */
+export function mentionsPapers(text: string): boolean {
+  return /\bpapers?\b/i.test(text);
+}
+
 /** Deterministic fallback: the Brain Engine's order and its own top reason. */
 export function staticSurfacePlan(input: SurfaceInput): SurfacePlan {
   // Already in the engine's order (exam topics first, then score): kept as given.
@@ -116,6 +128,8 @@ export async function generateSurfacePlan(input: SurfaceInput): Promise<SurfaceP
 
   const system = `You are Sparky, a warm learning coach for a ${gradeDescriptor(input.grade)}. You are given the student's VERIFIED analytics from our deterministic engine. The topics are already in the right order and each has a verified reason. Your ONLY job is to write a short, warm narration that re-words the first one or two reasons for a child. You must NOT change the order, invent topics, numbers, dates or facts, or add any claim that is not in a given reason.
 
+Never mention past papers, previous years' papers, exam papers, how many papers a topic came up in, or any year. If a reason says a topic is big in IPM-style exams, you may say it matters in IPM-style exams, and nothing more.
+
 ${kidSafeRules(input.grade)}
 
 Return ONLY a JSON object:
@@ -145,12 +159,12 @@ Return ONLY a JSON object:
     const fallback = staticSurfacePlan(input);
     const headline =
       typeof parsed.headline === 'string' && parsed.headline.trim() &&
-      hasOnlyGivenNumbers(parsed.headline, verified)
+      hasOnlyGivenNumbers(parsed.headline, verified) && !mentionsPapers(parsed.headline)
         ? parsed.headline.trim()
         : fallback.headline;
     const narration =
       typeof parsed.narration === 'string' && parsed.narration.trim() &&
-      hasOnlyGivenNumbers(parsed.narration, verified)
+      hasOnlyGivenNumbers(parsed.narration, verified) && !mentionsPapers(parsed.narration)
         ? parsed.narration.trim()
         : fallback.narration;
 
