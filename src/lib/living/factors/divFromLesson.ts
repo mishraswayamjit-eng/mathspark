@@ -6,7 +6,9 @@
  *   strip  finds a multiple near a number ("Greatest 3-digit multiple of 57", "555 + ? is
  *          divisible by 12", "1 short of a common multiple"), the one common multiple in a
  *          range ("Groups of 5: none left. Groups of 3: none left." between 40 and 60), or
- *          counts the common multiples in a range ("Below 2009: divisible by both 4 and 6");
+ *          counts the common multiples in a range ("Below 2009: divisible by both 4 and 6"),
+ *          or (Grade 4) the multiples of one number or two in a range ("From 100 to 300: how
+ *          many are divisible by 9?", "Multiples of 4 and of 5, up to 100. In both = ?");
  *   sieve  counts the primes in a range or a grid of digits, finds the one number of a list
  *          that is not prime, narrows a range or a list down with clues ("prime, between 40
  *          and 50, ÷ 3 leaves 1 over"), or tests divisors of a number ("2023 diyas: rows of
@@ -81,6 +83,21 @@ export function stripAsk(lines: string[], said: string): Omit<StripInput, 'id'> 
   }
   m = /^(\d+) \+ \? is divisible by (\d+)$/m.exec(text);
   if (m) return { shape: 'add', divisors: [Number(m[2])], bound: Number(m[1]), givens: [Number(m[1]), Number(m[2])] };
+
+  // Grade 4 counts in a range, both ends counted: "From 100 to 300: how many are divisible by 9?",
+  // "From 1 to 100: multiples of 4, but not of 6 = ?", "Multiples of 4 and of 5, up to 100. In both = ?".
+  if ((m = /^From (\d+) to (\d+): how many are divisible by (\d+)\?$/m.exec(text))) {
+    const [lo, hi, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    return { shape: 'count', divisors: [d], range: { lo, loIn: true, hi, hiIn: true }, givens: [d, lo, hi] };
+  }
+  if ((m = /^From (\d+) to (\d+): multiples of (\d+), but not of (\d+) = \?$/m.exec(text))) {
+    const [lo, hi, d, not] = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+    return { shape: 'count', divisors: [d], range: { lo, loIn: true, hi, hiIn: true }, but: not, givens: [d, not, lo, hi] };
+  }
+  if ((m = /^Multiples of (\d+) and of (\d+), up to (\d+)\. In both = \?$/m.exec(text))) {
+    const [a, b, hi] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    return { shape: 'count', divisors: [a, b].sort((x, y) => x - y), range: { lo: 1, loIn: true, hi, hiIn: true }, givens: [a, b, hi] };
+  }
 
   // The numbers that must all go in.
   let divisors: number[] | null = null;
