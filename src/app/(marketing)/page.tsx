@@ -1,5 +1,6 @@
 import { SUPPORT_EMAIL } from '@/lib/contact';
 import type { ReactNode } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Sparky from '@/components/Sparky';
 import Card from '@/components/ui/Card';
@@ -19,6 +20,18 @@ import Doodles from '@/components/landing/Doodles';
 import LivingBoardArt from '@/components/landing/LivingBoardArt';
 import TopicFamilies from '@/components/landing/TopicFamilies';
 import PencilPath from '@/components/ui/PencilPath';
+import { publishedPageMetadata, seoConfig, serializeJsonLd, siteJsonLd } from '@/lib/seo/site';
+import { PUBLIC_QUESTION_FLOOR_TEXT } from '@/lib/seo/bankFacts';
+
+// Title, description, the preferred address and indexing (src/lib/seo/site.ts). Every
+// word must stay true of the app: Grades 4 and 5 are the supported grades
+// (SUPPORTED_GRADES), mock tests are timed, and /start is a free five-question quiz
+// that needs no sign-up (QUIZ_LENGTH).
+export const metadata: Metadata = publishedPageMetadata('/', {
+  title: 'IPM Maths Practice & Mock Tests for Class 4 & 5 | MathSpark',
+  description:
+    'Prepare for IPM with maths questions for Classes 4 and 5, timed mock tests and step-by-step solutions. Try a free 5-question quiz.',
+});
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Data (server-only — never shipped to client JS bundle)
@@ -28,7 +41,7 @@ const PLANS = [
   {
     id: 'starter', name: 'Starter', icon: 'rocket' as IconName, monthly: 500,
     popular: false,
-    features: ['5,000+ practice questions','1 hour / day','3-level hint system','Step-by-step solutions','5 AI tutor chats / day','Progress tracking'],
+    features: [`${PUBLIC_QUESTION_FLOOR_TEXT}+ practice questions`,'1 hour / day','3-level hint system','Step-by-step solutions','5 AI tutor chats / day','Progress tracking'],
   },
   {
     id: 'advanced', name: 'Advanced', icon: 'streak' as IconName, monthly: 1500,
@@ -38,19 +51,26 @@ const PLANS = [
   {
     id: 'unlimited', name: 'Unlimited', icon: 'trophy' as IconName, monthly: 5000,
     popular: false,
-    features: ['Everything in Advanced','Unlimited time / day','100 AI tutor chats / day','Mock test mode (all papers)','Full dashboard & analytics','Parent dashboard','Badges, streaks & XP'],
+    features: ['Everything in Advanced','Unlimited time / day','Mock test mode (all tests)','Full dashboard & analytics','Parent dashboard','Badges, streaks & XP'],
   },
 ];
 
+// Never claim past papers, real or official IPM questions, or any link with the IPM
+// organisers: the owner holds no rights to past papers (owner decision, 31 Dec 2026).
+// Say "modelled on IPM exam patterns" instead.
 // Every line here must be true of the app today: no user numbers, quotes or
 // ratings (there are no users yet), no question count above what the Grade 4
-// and 5 banks hold, and nothing that says the AI tutor cannot be wrong.
+// and 5 banks always serve (src/lib/seo/bankFacts.ts), and nothing that says the AI
+// tutor cannot be wrong.
+/** Shown wherever IPM is named prominently (the hero and the footer). */
+const IPM_NOT_AFFILIATED = 'MathSpark is independent and not affiliated with the organisers of the IPM exam.';
+
 const COMPARISON_ROWS = [
   ['Availability',            '2–3 hours a week, fixed schedule',      'Any time your child is ready'],
   ['Personalisation',         "One tutor's experience and instinct",   "Questions picked from your child's own recent answers, topic by topic"],
   ['Feedback speed',          'After the session or next class',        'Straight after every answer'],
-  ['Question bank',           "Limited to tutor's preparation",        'Over 5,000 questions for Grades 4–5'],
-  ['Real exam practice',      "Depends on tutor's access to papers",   'Past IPM papers, timed like the real exam'],
+  ['Question bank',           "Limited to tutor's preparation",        `Over ${PUBLIC_QUESTION_FLOOR_TEXT} questions for Grades 4–5`],
+  ['Exam-style practice',     "Depends on the tutor's material",       'Timed mock tests modelled on IPM exam patterns'],
   ['Parent visibility',       'Ask the tutor',                          'A parent dashboard and a weekly email'],
   ['Cost',                    'Paid by the hour',                       'Free to start, and works alongside your tutor'],
 ];
@@ -63,7 +83,7 @@ const HOW_IT_WORKS = [
   { n: '03', title: 'A short practice each day',
     body: "Ten questions at your child's level, with hints, step-by-step solutions, streaks and XP." },
   { n: '04', title: 'Mock tests, then improve',
-    body: 'Timed IPM-style tests and past papers, with results by topic so you can see what to practise next.' },
+    body: 'Timed tests modelled on IPM exam patterns, with results by topic so you can see what to practise next.' },
 ];
 
 const DIFFERENT: Array<{ icon: IconName; tone: IconTone; title: string; body: string }> = [
@@ -76,8 +96,8 @@ const DIFFERENT: Array<{ icon: IconName; tone: IconTone; title: string; body: st
 ];
 
 const FEATURES: Array<{ icon: IconName; title: string; body: string }> = [
-  { icon: 'paper', title: 'Past IPM papers',
-    body: 'Past IPM papers, timed like the real exam, with your results afterwards.' },
+  { icon: 'paper', title: 'Timed mock tests',
+    body: 'Practice tests modelled on IPM exam patterns, timed, with your results afterwards.' },
   { icon: 'target', title: 'Difficulty that moves with your child',
     body: 'A little easier after a few misses, a little harder after a run of right answers.' },
   { icon: 'chat', title: 'Sparky: AI Maths Tutor',
@@ -106,18 +126,21 @@ const SESSION_STEPS: Array<{ icon: IconName; tone: IconTone; title: string; body
     body: 'XP and the day streak go up, ready for tomorrow.' },
 ];
 
+// Each card describes a practice the app uses and what one study found about it. None of
+// these studies tested MathSpark, so no card may claim a measured effect for the app, and
+// no headline may say more than its study did (no "2x", no "doubles").
 const RESEARCH: Array<{ icon: IconName; journal: string; year: string; title: string; body: string; authors: string }> = [
   { icon: 'book', journal: 'American Economic Review', year: '2019',
-    title: '2x Learning Growth with Adaptive Practice',
-    body: 'A randomised controlled trial of 619 students in India found adaptive maths software improved scores by 0.37 standard deviations — students improved at 2x the rate of the comparison group.',
+    title: "Practice pitched at each child's level",
+    body: 'A randomised trial of 619 students in India found that an after-school programme built on adaptive maths software (Mindspark) raised maths scores by 0.37 standard deviations. The study tested that programme, not MathSpark.',
     authors: 'Muralidharan, Singh & Ganimian (2019).' },
   { icon: 'search', journal: 'Journal of Educational Psychology', year: '2020',
-    title: 'Interleaved Practice Doubles Test Scores',
-    body: 'A preregistered RCT with 787 students found mixed-topic practice produced scores of 61% versus 37% for sequential practice — effect size d = 0.83.',
+    title: 'Mixing different question types',
+    body: "In a preregistered classroom trial with 787 students, practice that mixed different kinds of maths problems led to higher scores on a later test than practising one kind at a time. MathSpark's mock tests mix topics.",
     authors: 'Rohrer, Dedrick, Hartwig & Cheung (2020).' },
   { icon: 'badge', journal: 'Educational Psychology Review', year: '2020',
-    title: 'Gamification Boosts Learning & Motivation',
-    body: 'Meta-analysis found gamification produces effect sizes of g = 0.49 for learning outcomes and g = 0.36 for motivation.',
+    title: 'Game elements and motivation',
+    body: 'A meta-analysis of studies on game elements in learning found small to medium positive effects on learning (g = 0.49) and motivation (g = 0.36). Results varied between studies.',
     authors: 'Sailer & Homner (2020).' },
 ];
 
@@ -151,8 +174,13 @@ function IconTile({ name, tone = 'action' }: { name: IconName; tone?: IconTone }
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function LandingPage() {
+  const seo = seoConfig();
   return (
     <div className="min-h-screen bg-paper text-ink overflow-x-clip">
+      {/* WebSite and Organization for search engines: only with the public origin set. */}
+      {seo.origin ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd(seo.origin)) }} />
+      ) : null}
       <AuthRedirect />
 
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:inline-flex focus:items-center focus:min-h-[48px] focus:px-4 focus:rounded-control focus:bg-card focus:text-ink focus:border-2 focus:border-line-strong focus:shadow-hard-sm focus:text-label focus:font-extrabold">
@@ -202,6 +230,7 @@ export default function LandingPage() {
               </ScrollButton>
             </div>
             <p className="text-ink-muted text-caption mt-3">No account needed to start. Create one later to save progress.</p>
+            <p className="text-ink-muted text-caption mt-1">{IPM_NOT_AFFILIATED}</p>
 
             {/* Already signed up: two clear ways back in */}
             <Card className="mt-8">
@@ -391,7 +420,7 @@ export default function LandingPage() {
           {/* Features */}
           <div className="mt-20">
             <SectionFade>
-              <SectionHeading>Everything your child needs to ace the IPM</SectionHeading>
+              <SectionHeading>Everything for IPM practice in one place</SectionHeading>
             </SectionFade>
             <div className="grid gap-6 tab:grid-cols-2 lap:grid-cols-3">
               {FEATURES.map((f, i) => (
@@ -438,9 +467,9 @@ export default function LandingPage() {
           <div id="research" className="mt-20 scroll-mt-20">
             <SectionFade>
               <div className="text-center mb-10 tab:mb-12">
-                <p className="mb-3"><Stamp tone="action" tilt={false}>Peer-Reviewed Evidence</Stamp></p>
+                <p className="mb-3"><Stamp tone="action" tilt={false}>Peer-reviewed research</Stamp></p>
                 <h2 className="font-display text-heading tab:text-display lap:text-stage text-ink leading-tight">
-                  Don&apos;t take our word for it. Read the research.
+                  The research behind the approach
                 </h2>
               </div>
             </SectionFade>
@@ -541,8 +570,9 @@ export default function LandingPage() {
           <span className="text-white font-display text-title">MathSpark</span>
         </div>
         <p className="text-white/80 text-caption mb-1">Maths practice and IPM exam prep for Grades 4–5.</p>
+        <p className="text-white/80 text-caption mb-1">{IPM_NOT_AFFILIATED}</p>
         <p className="text-white/80 text-caption mb-5">
-          Over 5,000 questions · Past IPM papers · Practice answers checked in advance · Sparky, an AI tutor
+          Over {PUBLIC_QUESTION_FLOOR_TEXT} questions · Mock tests modelled on IPM exam patterns · Practice answers checked in advance · Sparky, an AI tutor
         </p>
         <div className="flex flex-wrap justify-center items-center gap-x-5 tab:gap-x-6 text-white/90 text-label font-bold mb-5 [&>a]:inline-flex [&>a]:items-center [&>a]:min-h-[48px]">
           {MONETIZATION_ENABLED && (
@@ -551,13 +581,13 @@ export default function LandingPage() {
           <Link href="/start"         className="hover:text-white transition-colors">Try it free</Link>
           <Link href="/student/login" className="hover:text-white transition-colors">Student sign in</Link>
           <Link href="/auth/login"    className="hover:text-white transition-colors">Parent sign in</Link>
-          <a href="#"                 className="hover:text-white transition-colors">Privacy</a>
-          <a href="#"                 className="hover:text-white transition-colors">Terms</a>
+          {/* Privacy and Terms are left out until approved documents exist (a launch
+              blocker, docs/mathspark-discovery-progress.md): never a link to "#". */}
           {SUPPORT_EMAIL && (
             <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-white transition-colors">Contact</a>
           )}
         </div>
-        <p className="text-white/80 text-caption">© 2026 MathSpark. Research citations available on request.</p>
+        <p className="text-white/80 text-caption">© 2026 MathSpark.</p>
       </footer>
 
     </div>
