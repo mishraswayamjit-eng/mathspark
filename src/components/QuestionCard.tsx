@@ -182,7 +182,7 @@ const QuestionCard = React.memo(function QuestionCard({
     if (!answered)
       return `${base} bg-card border-line-strong text-ink ui-edge ui-press cursor-pointer hover:bg-action-soft`;
     if (key === question.correctAnswer)
-      return `${base} bg-success-soft border-success text-success ui-edge [--btn-edge:var(--color-success)]`;
+      return `${base} bg-success-soft border-success text-success ui-edge [--btn-edge:var(--color-edge-right)]`;
     if (key === selected)
       return `${base} bg-retry-soft border-retry text-retry`;
     return `${base} bg-card border-line text-ink-muted`;
@@ -193,7 +193,7 @@ const QuestionCard = React.memo(function QuestionCard({
     if (answered && key === question.correctAnswer) {
       return (
         <span className="absolute -top-3 right-3 pointer-events-none">
-          <Stamp tone="success" className="bg-success-soft">Right answer</Stamp>
+          <Stamp tone="success">Right answer</Stamp>
         </span>
       );
     }

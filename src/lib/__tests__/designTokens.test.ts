@@ -327,6 +327,7 @@ const PAIRS: Array<[string, string, Kind, string, string[]?]> = [
   ['color.action', 'color.soft', 'ui', 'progress fill against its track'],
   // Topic sticker emblem: ink on the mid face in Notebook, deep on the tint face in Adventure
   ['color.ink', 'topic.*.tint', 'ui', 'sticker emblem (Notebook)', ['notebook']],
+  ['color.card', 'topic.*.deep', 'text', 'ribbon stamp words on the family deep colour (Adventure)', ['world']],
   ['topic.*.deep', 'topic.*.tint', 'ui', 'sticker emblem (Adventure)', ['world']],
   ['topic.*.deep', 'topic.*.tint', 'large', 'a stop number or big word on the tint face (Adventure)', ['world']],
   // Fills the parts set with dark text on them
@@ -396,7 +397,9 @@ describe('design tokens: contrast in every look', () => {
       'color.card on color.action', // ui-btn-primary
       'color.hint-ink on color.hint', // ui-hint, note
       'color.ink-muted on color.soft', // disabled button
-      'topic.*.deep on topic.*.wash', // stamp in a topic scope
+      // The stamp in a topic scope is no longer read from globals.css: its colours are a color-mix()
+      // switched by --raised (deep on wash in Notebook, white on deep in Adventure). Both pairs are in
+      // the hand-kept list below instead.
     ]) {
       expect(have.has(known), `the reader no longer finds "${known}"; check derivedPairs() still understands globals.css`).toBe(true);
     }

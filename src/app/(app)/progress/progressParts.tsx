@@ -10,9 +10,13 @@ export interface WeekDay {
   count: number;
 }
 
-// The hatch for chart bars and meters: indigo pencil strokes on the action wash.
+// The hatch for chart bars and meters: indigo pencil strokes (2px every 7px) on the
+// action wash in Notebook; solid indigo in Adventure (the stroke is written from
+// --hatch-line, 0 there, and the gaps fill with indigo where --raised is 1).
 const HATCH =
-  'bg-action-soft bg-[repeating-linear-gradient(135deg,var(--color-action)_0_2px,transparent_2px_7px)]';
+  'bg-action-soft ui-hatch [--hatch-a:var(--color-action)] [--hatch-b:rgb(var(--color-action-rgb)_/_var(--raised))] [--hatch-w:calc(var(--hatch-line)*2/3)] [--hatch-period:7px]';
+// The ink outline of a bar or meter: ink in Notebook, none in Adventure (same width).
+const OUTLINE = 'border-[color:var(--card-line-strong)]';
 
 /**
  * The week as a notebook bar chart: an ink baseline, hatched bars, the count
@@ -32,7 +36,7 @@ export function WeekChart({ week, label, height = 96 }: { week: WeekDay[]; label
             </span>
             {count > 0 ? (
               <span
-                className={`block w-full max-w-[44px] rounded-t-note border-2 border-b-0 border-line-strong ${HATCH}`}
+                className={`block w-full max-w-[44px] rounded-t-note border-2 border-b-0 ${OUTLINE} ui-edge-soft [--btn-edge:var(--color-action-edge)] ${HATCH}`}
                 style={{ height: Math.max(8, Math.round((count / max) * height)) }}
               />
             ) : (
@@ -63,11 +67,11 @@ export function ReadinessMeter({ score, words }: { score: number; words: string 
   return (
     <>
       <div
-        className="mt-3 h-5 rounded-full border-2 border-line-strong bg-card overflow-hidden"
+        className={`mt-3 h-5 rounded-full border-2 ${OUTLINE} bg-[color:var(--meter-track)] overflow-hidden`}
         role="img"
         aria-label={`${score} out of 100`}
       >
-        <div className={`h-full border-r-2 border-line-strong ${pct === 0 ? 'border-r-0' : ''} ${HATCH}`} style={{ width: `${pct}%` }} />
+        <div className={`h-full border-r-2 ${OUTLINE} ${pct === 0 ? 'border-r-0' : ''} ${HATCH}`} style={{ width: `${pct}%` }} />
       </div>
       <p className="text-label text-ink mt-3 flex items-start gap-2">
         <Icon name="target" size={24} tone="action" className="mt-0.5" />
@@ -81,7 +85,7 @@ export function ReadinessMeter({ score, words }: { score: number; words: string 
 }
 
 const CHIP =
-  'inline-flex items-center gap-2 min-h-[48px] pl-2.5 pr-3.5 py-1.5 bg-card border-2 border-line rounded-control text-label font-extrabold text-ink whitespace-nowrap';
+  'inline-flex items-center gap-2 min-h-[48px] pl-2.5 pr-3.5 py-1.5 bg-card border-outline border-line shadow-card rounded-control text-label font-extrabold text-ink whitespace-nowrap';
 
 /** A headline number with its drawn icon (Home's stats chips). The text sits alone in its own span. */
 export function StatChip({ icon, tone, children }: { icon: IconName; tone: IconTone; children: ReactNode }) {

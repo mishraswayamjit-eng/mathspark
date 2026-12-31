@@ -83,7 +83,9 @@ describe('MasteryDots', () => {
 describe('TopicSticker', () => {
   it('uses the topic family colour and the topic icon, decorative by default', () => {
     const out = html(TopicSticker, { topic: 'gr5_equations' });
-    expect(out).toContain('bg-topic-algebra');
+    // The family scope (t-algebra) gives the face (--t-tint), the edge and the emblem in both looks.
+    expect(out).toContain('t-algebra');
+    expect(out).toContain('bg-[color:var(--t-tint)]');
     expect(out).toContain('data-family="algebra"');
     expect(out).toContain('aria-hidden="true"');
   });

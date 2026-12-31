@@ -33,6 +33,13 @@ button {
                             the button's edge: hard offset / 4px bottom edge
      --fill-outline         outline of a filled button: ink / none
      --paper-pattern        page background: graph paper / plain
+     --tilt                 1 / 0: multiplies every hand-made tilt (stickers, stamps)
+     --raised               0 / 1: a colour switch, read only through
+                            color-mix(in srgb, <Adventure> calc(var(--raised) * 100%), <Notebook>)
+                            where a part's colour depends on the look AND on the
+                            family scope it sits in (a custom property that reads
+                            --t cannot be a token: it would resolve on <html>)
+   The table of every look variable is in design/DESIGN.md section 3.
    Write no look name here: a rule that needs one belongs in a look part. */
 
 @layer base {
@@ -100,8 +107,24 @@ button {
     box-shadow: none;
     pointer-events: none;
   }
-  .ui-btn-primary { background: var(--color-action); color: var(--color-card); border-color: var(--fill-outline); --btn-edge: var(--color-action-edge); }
+  /* The primary button also glows in Adventure (--button-glow; nothing in Notebook). */
+  .ui-btn-primary { background: var(--color-action); color: var(--color-card); border-color: var(--fill-outline); --btn-edge: var(--color-action-edge); box-shadow: var(--button-edge) var(--btn-edge), var(--button-glow); }
   .ui-btn-good    { background: var(--color-success); color: var(--color-card); border-color: var(--fill-outline); --btn-edge: var(--color-success-edge); }
+  /* A minor choice (Button variant quiet): a white button with a faint outline and
+     no edge in Notebook; plain underlined indigo words in Adventure (--quiet-*). */
+  .ui-btn-quiet {
+    --button-edge-room: 0px;
+    background: var(--quiet-surface);
+    border-color: var(--quiet-line);
+    color: var(--quiet-ink);
+    box-shadow: none;
+    text-decoration-line: var(--quiet-underline);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .ui-btn-quiet:hover { border-color: var(--quiet-line-hover); }
+  .ui-btn-quiet:active { box-shadow: none; }
+  .ui-btn-quiet:disabled { text-decoration-line: none; }
 
   /* A button's edge on something that is not a .ui-btn (answer options, raised icon
      buttons, hand-made controls): the same shape (--button-edge) and colour
@@ -113,6 +136,11 @@ button {
     transform: var(--button-press);
     box-shadow: var(--button-edge-pressed) var(--btn-edge, var(--color-edge));
   }
+  /* An edge only where the look draws inset bottom edges: 4px in Adventure (the
+     --button-edge-room), nothing at all in Notebook. For a small filled thing that
+     has no hard shadow in Notebook (ListRow's go square, a chart bar). Colour
+     --btn-edge. */
+  .ui-edge-soft { box-shadow: inset 0 calc(-1 * var(--button-edge-room)) 0 var(--btn-edge, var(--color-edge)); }
 
   /* Small pill label */
   .ui-chip {
@@ -126,7 +154,8 @@ button {
     color: var(--color-ink);
     border: var(--outline-width) solid var(--color-line);
     border-radius: var(--radius-pill);
-    padding: 2px 10px;
+    /* 2px 10px inside the 2px outline; 2px more each way where there is none. */
+    padding: calc(4px - var(--outline-width)) calc(12px - var(--outline-width));
   }
 
   /* Hint note: yellow with dashed outline */
@@ -160,6 +189,12 @@ button {
     color: var(--color-ink);
     font-size: 20px;
   }
+  /* A plain icon button at rest (IconButton): no edge in Notebook; the 4px bottom
+     edge in Adventure, with the icon lifted by the same room. */
+  .ui-iconbtn-plain {
+    box-shadow: var(--iconbutton-edge);
+    padding-bottom: var(--button-edge-room);
+  }
 }
 
 /* ── Notebook look: hand-made details ───────────────────────────────────────
@@ -183,11 +218,11 @@ button {
    .note              sticky note with one folded corner (bottom right). Set
                       --note-under to the colour behind it if not the canvas. */
 @layer components {
-  .t-parts     { --t: var(--color-topic-parts);     --t-deep: var(--color-topic-parts-deep);     --t-wash: var(--color-topic-parts-wash);     --t-rgb: var(--color-topic-parts-rgb); }
-  .t-algebra   { --t: var(--color-topic-algebra);   --t-deep: var(--color-topic-algebra-deep);   --t-wash: var(--color-topic-algebra-wash);   --t-rgb: var(--color-topic-algebra-rgb); }
-  .t-number    { --t: var(--color-topic-number);    --t-deep: var(--color-topic-number-deep);    --t-wash: var(--color-topic-number-wash);    --t-rgb: var(--color-topic-number-rgb); }
-  .t-comparing { --t: var(--color-topic-comparing); --t-deep: var(--color-topic-comparing-deep); --t-wash: var(--color-topic-comparing-wash); --t-rgb: var(--color-topic-comparing-rgb); }
-  .t-shape     { --t: var(--color-topic-shape);     --t-deep: var(--color-topic-shape-deep);     --t-wash: var(--color-topic-shape-wash);     --t-rgb: var(--color-topic-shape-rgb); }
+  .t-parts     { --t: var(--color-topic-parts);     --t-deep: var(--color-topic-parts-deep);     --t-wash: var(--color-topic-parts-wash);     --t-rgb: var(--color-topic-parts-rgb); --t-tint: var(--color-topic-parts-tint); }
+  .t-algebra   { --t: var(--color-topic-algebra);   --t-deep: var(--color-topic-algebra-deep);   --t-wash: var(--color-topic-algebra-wash);   --t-rgb: var(--color-topic-algebra-rgb); --t-tint: var(--color-topic-algebra-tint); }
+  .t-number    { --t: var(--color-topic-number);    --t-deep: var(--color-topic-number-deep);    --t-wash: var(--color-topic-number-wash);    --t-rgb: var(--color-topic-number-rgb); --t-tint: var(--color-topic-number-tint); }
+  .t-comparing { --t: var(--color-topic-comparing); --t-deep: var(--color-topic-comparing-deep); --t-wash: var(--color-topic-comparing-wash); --t-rgb: var(--color-topic-comparing-rgb); --t-tint: var(--color-topic-comparing-tint); }
+  .t-shape     { --t: var(--color-topic-shape);     --t-deep: var(--color-topic-shape-deep);     --t-wash: var(--color-topic-shape-wash);     --t-rgb: var(--color-topic-shape-rgb); --t-tint: var(--color-topic-shape-tint); }
 
   /* Highlighter blob */
   .hl {
@@ -205,7 +240,7 @@ button {
     bottom: 2%;
     background: var(--color-hl);
     border-radius: 38% 62% 55% 45% / 60% 45% 55% 40%;
-    transform: rotate(-1.2deg);
+    transform: rotate(calc(-1.2deg * var(--tilt)));
     pointer-events: none;
   }
   .hl.mint::before { background: var(--color-hl-mint); }
@@ -224,10 +259,12 @@ button {
     background-image: linear-gradient(transparent 52%, var(--color-hl-mint) 52%, var(--color-hl-mint) 94%, transparent 94%);
   }
 
-  /* Washi tape */
+  /* Washi tape (Notebook only: --tape is none in Adventure; it is absolutely
+     placed, so hiding it moves nothing) */
   .tape { position: relative; }
   .tape::after {
     content: "";
+    display: var(--tape);
     position: absolute;
     top: -13px;
     left: 50%;
@@ -251,19 +288,25 @@ button {
       rgb(var(--t-rgb, var(--color-topic-algebra-rgb)) / 0.5) 8px 16px);
   }
 
-  /* Stamp. Sentence case (the mock-up's capitals are dropped: plan section 4). */
+  /* Stamp. Sentence case (the mock-up's capitals are dropped: plan section 4).
+     Notebook: deep ink letters on the wash in a wobbly outlined box, tilted.
+     Adventure: a ribbon, upright: white words on the deep colour (or the tone's
+     --ribbon-fill / --ribbon-ink), no outline, a notched tail and a darker bottom
+     edge. Same height in both. */
   .stamp {
     display: inline-block;
     font-size: var(--text-caption);
     font-weight: 800;
     line-height: 1;
     letter-spacing: 0.04em;
-    color: var(--t-deep, var(--color-ink));
-    background: var(--t-wash, transparent);
-    border: var(--border-width) solid currentColor;
-    border-radius: 8px 10px 7px 11px;
-    padding: 5px 8px 4px;
-    transform: rotate(-2deg);
+    color: color-mix(in srgb, var(--ribbon-ink, var(--color-card)) calc(var(--raised) * 100%), var(--t-deep, var(--color-ink)));
+    background: color-mix(in srgb, var(--ribbon-fill, var(--t-deep, var(--color-ink))) calc(var(--raised) * 100%), var(--t-wash, transparent));
+    border: var(--outline-width) solid currentColor;
+    border-radius: var(--stamp-shape);
+    padding: var(--stamp-pad);
+    clip-path: var(--stamp-notch);
+    box-shadow: var(--stamp-shadow);
+    transform: rotate(calc(-2deg * var(--tilt)));
   }
 
   /* Pencil-shaded mastery dots */
@@ -280,23 +323,29 @@ button {
     border: var(--border-width) solid var(--color-line-strong);
     background: var(--color-card);
   }
+  /* Lit: pencil-shaded in Notebook (1.5px strokes); a solid pebble in the family
+     colour with a darker bottom edge in Adventure (--hatch-line 0, --raised 1). */
   .dots > .on {
     background: repeating-linear-gradient(135deg,
-      var(--t-deep, var(--color-ink)) 0 1.5px,
-      var(--t, var(--color-ink-muted)) 1.5px 4px);
+      var(--t-deep, var(--color-ink)) 0 calc(var(--hatch-line) / 2),
+      var(--t, var(--color-ink-muted)) calc(var(--hatch-line) / 2) 4px);
+    border-color: color-mix(in srgb, var(--t, var(--color-ink-muted)) calc(var(--raised) * 100%), var(--color-line-strong));
+    box-shadow: inset 0 calc(var(--button-edge-room) / -2) 0 var(--t-deep, var(--color-ink));
   }
 
-  /* Sticky note with one folded corner */
+  /* Sticky note with one folded corner (Notebook); a white speech card with the
+     soft card shadow and no fold (Adventure). The --note-* look variables. */
   .note {
     position: relative;
-    background: var(--color-hint);
-    color: var(--color-hint-ink);
-    border-radius: 4px 4px 18px 4px;
+    background: var(--note-surface);
+    color: var(--note-ink);
+    border-radius: var(--note-shape);
     padding: 20px 16px 16px;
-    box-shadow: 3px 4px 0 rgb(var(--color-ink-rgb) / 0.16);
+    box-shadow: var(--note-shadow);
   }
   .note::before {
     content: "";
+    display: var(--note-fold);
     position: absolute;
     right: 0;
     bottom: 0;
@@ -326,11 +375,25 @@ button {
      (default the topic's deep colour, else action) on --hatch-b (the topic colour, else
      action-dark). Notebook draws 3px strokes every 6px; Adventure (--hatch-line 0) a
      solid fill. */
+  /* --hatch-w and --hatch-period change the stroke and its spacing (the Progress
+     chart: calc(var(--hatch-line) * 2 / 3) every 7px); a width written from
+     --hatch-line still turns solid in Adventure. */
   .ui-hatch {
     background-image: repeating-linear-gradient(135deg,
-      var(--hatch-a, var(--t-deep, var(--color-action))) 0 var(--hatch-line),
-      var(--hatch-b, var(--t, var(--color-action-dark))) var(--hatch-line) 6px);
+      var(--hatch-a, var(--t-deep, var(--color-action))) 0 var(--hatch-w, var(--hatch-line)),
+      var(--hatch-b, var(--t, var(--color-action-dark))) var(--hatch-w, var(--hatch-line)) var(--hatch-period, 6px));
   }
+  /* TopicSticker's frame: its look shadow (shadow.sticker*: ink ring and hard offset
+     in Notebook, soft in Adventure) under a 4px bottom edge in the family colour that
+     only Adventure draws (--button-edge-room). The emblem is ink in Notebook and the
+     family's deep colour in Adventure. */
+  .ui-sticker       { box-shadow: inset 0 calc(-1 * var(--button-edge-room)) 0 var(--t, transparent), var(--shadow-sticker); }
+  .ui-sticker-sm    { box-shadow: inset 0 calc(-1 * var(--button-edge-room)) 0 var(--t, transparent), var(--shadow-sticker-sm); }
+  .ui-sticker-quiet { box-shadow: inset 0 calc(-1 * var(--button-edge-room)) 0 var(--t, transparent), var(--shadow-sticker-quiet); }
+  .ui-emblem { color: color-mix(in srgb, var(--t-deep, var(--color-ink)) calc(var(--raised) * 100%), var(--color-ink)); }
+  /* The emphasised ListRow (pop): a 4px ink offset in Notebook; the pop card's gold
+     ring and soft shadow in Adventure. */
+  .ui-row-pop { box-shadow: var(--shadow-pop-row); }
   /* An index card's ruled lines (FlashCard faces): pale indigo rules every 36px
      under the header in Notebook; none in Adventure (--card-ruling). */
   .ruled {
@@ -344,6 +407,32 @@ button {
     background-size: 40px 40px, 26px 100%;
     background-repeat: repeat-y, no-repeat;
   }
+}
+
+/* ── Hand-made card panels (both looks) ─────────────────────────────────────
+   Outside @layer on purpose: these compound selectors must always be emitted. */
+/* Hand-made card panels. About 40 screens write a card by hand
+   (`rounded-card border-2 border-line bg-card`, or `border-line-strong` for an
+   emphasised one) instead of using <Card>. They follow the look here, in one
+   place: the outline colour is --card-line / --card-line-strong (the line or ink
+   in Notebook, so nothing changes there; transparent in Adventure, where the
+   border keeps its 2px width so nothing moves), and a panel on white with no
+   shadow of its own gets --shadow-card (none in Notebook, soft in Adventure).
+   Left alone: dashed outlines ("not yet"), controls with an edge (ui-edge) and
+   buttons (answer options keep their outline in every look), and a panel while
+   it is hovered when it has a hover outline of its own. Colour only, never
+   width, so side widths (border-b-0, tab:border-b-2) keep working. */
+:is(.rounded-card, .rounded-t-card).border-2.border-line:not(.border-dashed, .ui-edge, button):not(:hover),
+:is(.rounded-card, .rounded-t-card).border-2.border-line:not(.border-dashed, .ui-edge, button):not([class*="hover:border"]) {
+  border-color: var(--card-line);
+}
+:is(.rounded-card, .rounded-t-card).border-2.border-line-strong:not(.border-dashed, .ui-edge, button):not(:hover),
+:is(.rounded-card, .rounded-t-card).border-2.border-line-strong:not(.border-dashed, .ui-edge, button):not([class*="hover:border"]) {
+  border-color: var(--card-line-strong);
+}
+/* Zero specificity: any shadow class on the panel (shadow-hard, a ring) wins. */
+:where(:is(.rounded-card, .rounded-t-card).border-2.bg-card:is(.border-line, .border-line-strong):not(.border-dashed, .ui-edge, button)) {
+  box-shadow: var(--shadow-card);
 }
 
 /* ── The phone's sticky header bar ──────────────────────────────────────────
@@ -627,8 +716,8 @@ button {
   .hlw.hl-wipe { animation: hlw-wipe 300ms ease-out both; }
 }
 @keyframes hl-wipe {
-  from { transform: rotate(-1.2deg) scaleX(0); }
-  to   { transform: rotate(-1.2deg) scaleX(1); }
+  from { transform: rotate(calc(-1.2deg * var(--tilt))) scaleX(0); }
+  to   { transform: rotate(calc(-1.2deg * var(--tilt))) scaleX(1); }
 }
 @keyframes hlw-wipe {
   from { background-size: 0% 100%; }

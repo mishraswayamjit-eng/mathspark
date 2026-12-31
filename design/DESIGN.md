@@ -96,6 +96,25 @@ two shadows), and the `globals.css` utilities read them:
 | `--card-ruling` | pale indigo rules | none | `.ruled` (`FlashCard` faces) |
 | `--hatch-line` | 3px pencil strokes | 0 (a solid fill) | `.ui-hatch` (hatched meter fills: `ListRow`, the topic standing card, lesson progress) |
 | `shadow-sticker`, `-sm`, `-quiet`, `shadow-stop-next`, `shadow-sheet` | ink ring and hard offset; the sheet's hard top line | soft; gold ring on the next stop | `TopicSticker`, `StopMark`, the Sparky panel |
+| `--tilt` | 1 | 0 | every hand-made lean: `rotate(calc(<angle> * var(--tilt)))` (`TopicSticker`, `.stamp`, `.hl`, a badge on a card) |
+| `--raised` | 0 | 1 | a colour switch, read only as `color-mix(in srgb, <Adventure> calc(var(--raised) * 100%), <Notebook>)`, where a colour depends on the look and on the family scope (`.stamp` ribbon, `.ui-emblem`, `.dots > .on`), or as an alpha (`rgb(… / var(--raised))`: the Progress chart's solid fill) |
+| `--tape`, `--note-fold` | `block` | `none` | the washi tape (`.tape::after`) and the note's folded corner (`.note::before`); both absolutely placed, so nothing moves |
+| `--note-surface`, `--note-ink`, `--note-shape`, `--note-shadow` | the yellow sticky note | a white speech card, soft shadow | `.note` (`Note`) |
+| `--stamp-shape`, `--stamp-pad`, `--stamp-notch`, `--stamp-shadow` | the wobbly inked box | an upright ribbon with a notched tail (same height) | `.stamp` (`Stamp`); a tone may set `--ribbon-fill`, `--ribbon-ink` (star: ink on gold) |
+| `--button-glow` | none | soft indigo glow | `.ui-btn-primary` |
+| `--iconbutton-edge` | none | 4px bottom edge | `.ui-iconbtn-plain` (`IconButton` at rest) |
+| `--quiet-surface`, `--quiet-line`, `--quiet-line-hover`, `--quiet-ink`, `--quiet-underline` | white button, faint outline | underlined indigo words | `.ui-btn-quiet` (`Button variant="quiet"`) |
+| `--card-line`, `--card-line-strong` | the line / ink | transparent (same 2px width) | hand-made card panels (`rounded-card border-2 border-line` or `border-line-strong`, one rule in `globals.css`, which also gives a white one `--shadow-card`); the Progress chart's outlines |
+| `--meter-track` | card | soft | an outlined meter's track (Progress readiness) |
+| `shadow-pop-row` | 4px ink offset | gold ring + soft | `.ui-row-pop` (`ListRow pop`) |
+| `edge-right`, `edge-chosen`, `retry-edge` (colours) | success, action, ink | pale green, pale indigo, dark red | the edge under an option shown right or chosen, and under `Button variant="retry"` |
+
+Two more utilities draw only in Adventure: `.ui-edge-soft` (an inset bottom edge of `--button-edge-room`, colour
+`--btn-edge`; nothing in Notebook: ListRow's go square, chart bars) and `.ui-sticker*` (the sticker's look shadow
+plus a bottom edge in the family colour). The `.t-<family>` scope also sets `--t-tint` (the sticker face).
+**Hand-made card panels** follow the look without being edited: `rounded-card` (or `rounded-t-card`) with
+`border-2` and `border-line` or `border-line-strong` loses its outline colour in Adventure, except dashed outlines,
+`ui-edge` controls and buttons (answer options keep their outline in both looks).
 
 Controls keep a 2px outline in both looks (`--border-width`): use `border-line-strong` for an outline that must be
 seen (ink in Notebook, `#948467` in Adventure, 3:1 or more). The focus ring is `--color-focus-ring`; a dark surface
