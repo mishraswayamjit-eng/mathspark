@@ -16,7 +16,8 @@
  *
  * One root (`data-board-fit="stage"`), sized from the board box: on the lesson stage the
  * layout is worked out again at the largest type that fits --board-w × --board-h; anywhere
- * else it is the phone layout (340 px wide), scaled down only if the box is narrower.
+ * else it is the phone layout, as wide as the box (scaled down only under 300px). Every word
+ * is drawn at reading size (./readLayout.ts).
  */
 
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
@@ -24,9 +25,10 @@ import gsap from 'gsap';
 import { useStageRoom } from '../tape/room';
 import type { LivingBoardProps } from '../boardViews';
 import {
-  PHONE_W, badgeRef, cellRef, colRef, parseCell, phoneLayout, ratioBoardAt, ratioLayout, splitHead,
+  PHONE_W, badgeRef, cellRef, colRef, parseCell, ratioBoardAt, splitHead,
   type RatioBoardState, type RatioGeom, type TableGeom,
 } from '@/lib/living/ratio/board';
+import { readPhoneLayout, readRatioLayout } from './readLayout';
 import { num } from '@/lib/living/ratio/format';
 import type { RatioAsk, RatioScene, RatioTable } from '@/lib/living/ratio/types';
 
@@ -140,7 +142,8 @@ function Table({ t, g, s, fonts, lop }: { t: RatioTable; g: TableGeom; s: RatioB
               background: c.role === 'one' ? 'color-mix(in srgb, var(--color-hl) 55%, var(--color-card))' : 'var(--color-soft)',
               border: '1px solid var(--color-line)',
             }} />
-            <div className="absolute flex flex-col items-center justify-center font-bold leading-tight text-center" style={{ left: cg.x, top: g.head.y, width: cg.w, height: g.head.h, fontSize: fonts.head, color: 'var(--color-ink-muted)' }}>
+            {/* A head may use the tag gap beside its column (as the layout allows), kept inside the table. */}
+            <div className="absolute flex flex-col items-center justify-center font-bold leading-tight text-center" style={{ left: Math.min(cg.x - g.tagW / 2, g.x + g.w - cg.w - g.tagW), top: g.head.y, width: cg.w + g.tagW, height: g.head.h, fontSize: fonts.head, color: 'var(--color-ink-muted)' }}>
               {lines.map((l, k) => <span key={k} className="whitespace-nowrap">{l}</span>)}
             </div>
             {t.rows.map((r) => {
@@ -159,7 +162,7 @@ function Table({ t, g, s, fonts, lop }: { t: RatioTable; g: TableGeom; s: RatioB
                   }}>
                     {missed ? lop.text : text ?? ''}
                   </span>
-                  {cap && !missed ? <span className="whitespace-nowrap" style={{ fontSize: fonts.caption, color: 'var(--color-ink-muted)', marginTop: 2 }}>{cap}</span> : null}
+                  {cap && !missed ? <span className="whitespace-nowrap" style={{ fontSize: fonts.caption, color: 'var(--color-ink-muted)', marginTop: Math.round(fonts.caption * 0.3) }}>{cap}</span> : null}
                 </div>
               );
             })}
@@ -218,7 +221,8 @@ export default function RatioBoard({ scene, cursor, cursorKey, animate, reducedM
   }, []);
 
   const state = useMemo(() => ratioBoardAt(scene, cursor), [scene, cursor]);
-  const layout: RatioGeom = useMemo(() => (room ? ratioLayout(scene, room.w, room.h) : phoneLayout(scene)), [scene, room]);
+  // Every word at reading size (./readLayout.ts); on a phone laid out as wide as the board.
+  const layout: RatioGeom = useMemo(() => (room ? readRatioLayout(scene, room.w, room.h) : readPhoneLayout(scene, rootW)), [scene, room, rootW]);
   const scale = room ? 1 : Math.min(1, rootW / layout.w);
   const fonts = layout.fonts;
 
