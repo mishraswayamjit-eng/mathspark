@@ -121,7 +121,8 @@ function grownUp(name: string, node: ReactNode) {
 }
 
 function Frame({ title, children, tall = false }: { title: string; children: ReactNode; tall?: boolean }) {
-  // `transform` keeps fixed parts (the install note) inside the frame.
+  // `transform` keeps fixed parts (the install note) inside the frame; the
+  // install frames also zero the shell's offsets so the note sits at the bottom.
   return (
     <section className="space-y-2">
       <SectionTitle as="h3" size="title">{title}</SectionTitle>
@@ -184,12 +185,12 @@ function Gallery() {
         <SectionTitle>Install note</SectionTitle>
         <div className="grid gap-4 lap:grid-cols-2">
           <Frame title="Android and laptops">
-            <div className="h-[132px]">
+            <div className="h-[132px] [--shell-bottom:0px] [--shell-left:0px]">
               <InstallNote isIOS={false} />
             </div>
           </Frame>
           <Frame title="iPhone and iPad">
-            <div className="h-[132px]">
+            <div className="h-[132px] [--shell-bottom:0px] [--shell-left:0px]">
               <InstallNote isIOS />
             </div>
           </Frame>
