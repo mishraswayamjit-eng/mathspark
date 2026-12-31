@@ -12,7 +12,9 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
  *   --board-w   the width the board may fill, in px (the box's own width)
  *   --board-h   the height the board may fill, in px: on the lesson stage from
  *               1180px wide, what is left of the screen under the header and above
- *               the controls; otherwise 288px for a compact board, 384px for a tall one
+ *               the controls; in the phone lesson sheet, the height the sheet has left
+ *               for the board (`fillHeight`); otherwise 288px for a compact board,
+ *               384px for a tall one
  *
  * and the `size` it hands to the render function ('compact' on a phone and in the
  * practice sheet, 'tall' on the wider lesson stage), which every board view takes.
@@ -84,6 +86,15 @@ export interface BoardBoxProps {
    * screen minus the controls.
    */
   reserveBelow?: number;
+  /**
+   * The height the place has for the board, in px, worked out by the player (the phone
+   * lesson sheet: what is left of the sheet once everything else is in). When given,
+   * --board-h is this height and the box is at least this tall, with a board drawn at a
+   * fixed height in its middle (cut off at its own edge, as before); a board taller than
+   * this makes the box taller (the sheet then scrolls) and is never cut off. The size stays as `layout` says. 0 or left out:
+   * the usual heights.
+   */
+  fillHeight?: number;
   children: (size: BoardSize) => ReactNode;
   className?: string;
 }
@@ -98,7 +109,7 @@ interface Fit {
 
 const START: Fit = { w: 0, h: COMPACT_H, fit: 'native', scale: 1, size: 'compact' };
 
-export default function BoardBox({ board, layout, reserveBelow = 0, children, className = '' }: BoardBoxProps) {
+export default function BoardBox({ board, layout, reserveBelow = 0, fillHeight = 0, children, className = '' }: BoardBoxProps) {
   const boxRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState<Fit>(START);
@@ -143,7 +154,7 @@ export default function BoardBox({ board, layout, reserveBelow = 0, children, cl
           scale = Math.floor(s * 100) / 100;
         }
       }
-      const h = cap !== Infinity ? cap : size === 'tall' ? TALL_H : COMPACT_H;
+      const h = fillHeight > 0 ? Math.floor(fillHeight) : cap !== Infinity ? cap : size === 'tall' ? TALL_H : COMPACT_H;
       const next: Fit = { w, h, fit: mode, scale, size };
       if (prev.w === w && prev.h === h && prev.fit === mode && prev.scale === scale && prev.size === size) return;
       fitRef.current = next;
@@ -161,7 +172,7 @@ export default function BoardBox({ board, layout, reserveBelow = 0, children, cl
       ro.disconnect();
       window.removeEventListener('resize', onResize);
     };
-  }, [board, layout, reserveBelow]);
+  }, [board, layout, reserveBelow, fillHeight]);
 
   const design = board ? SCALE_SAFE[board] : undefined;
   const scaled = fit.fit === 'scale' && design !== undefined;
@@ -176,12 +187,14 @@ export default function BoardBox({ board, layout, reserveBelow = 0, children, cl
       data-board-box=""
       data-board-mode={layout}
       data-board-fit={scaled ? 'scale' : 'native'}
-      className={`relative w-full flex justify-center ${className}`}
-      style={vars}
+      className={`relative w-full flex justify-center ${fillHeight > 0 ? 'items-center' : ''} ${className}`}
+      style={fillHeight > 0 ? { ...vars, minHeight: Math.floor(fillHeight) } : vars}
     >
       <div
         ref={innerRef}
-        className={scaled ? 'shrink-0' : 'w-full min-w-0'}
+        // With a fill height, a board drawn shorter than the box is still cut off at its own
+        // edge, as it was when the box was only as tall as the board.
+        className={scaled ? 'shrink-0' : fillHeight > 0 ? 'w-full min-w-0 overflow-hidden' : 'w-full min-w-0'}
         style={scaled ? { width: design, zoom: fit.scale } : undefined}
       >
         {children(fit.size)}

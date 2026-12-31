@@ -72,11 +72,11 @@ describe('place-value board: every question with a lesson in its chapters', () =
           // It stops at a value the lesson itself writes, and the lesson's own ending follows.
           handback += 1;
           expect(living.after.length, row.id).toBeGreaterThan(0);
-          // (a sum the lesson works, or a label such as "Face value of 8 = 8").
+          // (a sum the lesson works, a label such as "Face value of 8 = 8", or a number written on its own line).
           const written = writesOf(lesson.beats).some((w) => {
             const a = parseArith(w.text);
             if (a) return decStr(a.result) === scene.answer.value;
-            const label = /=\s*([\d,.]+)\s*$/.exec(w.text);
+            const label = /(?:=|^)\s*([\d,.]+)\s*$/.exec(w.text);
             const v = label ? parseDec(label[1]) : null;
             return !!v && decStr(v) === scene.answer.value;
           });

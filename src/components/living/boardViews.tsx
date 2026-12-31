@@ -69,12 +69,18 @@ function lopsidedOf(scene: FlowScene, miss: LivingBoardProps['miss']): Lopsided 
 export const BOARD_VIEWS: Readonly<Record<string, ComponentType<LivingBoardProps>>> = {
   flow: boardView(FlowView),
   geometry: boardView(dynamic(() => import('./geometry/GeometryBoard'), { ssr: false })),
+  ledger: boardView(dynamic(() => import('./ledger/LedgerBoard'), { ssr: false })),
   bar: boardView(dynamic(() => import('./bar/BarBoard'), { ssr: false })),
   journey: boardView(dynamic(() => import('./journey/JourneyBoard'), { ssr: false })),
   fractions: boardView(dynamic(() => import('./fractions/FractionsBoard'), { ssr: false })),
   factors: boardView(dynamic(() => import('./factors/FactorBoard'), { ssr: false })),
   place: boardView(dynamic(() => import('./place/PlaceBoard'), { ssr: false })),
+  squares: boardView(dynamic(() => import('./squares/SquareBoard'), { ssr: false })),
   expr: boardView(dynamic(() => import('./expr/ExprBoard'), { ssr: false })),
+  sequence: boardView(dynamic(() => import('./sequence/SequenceBoard'), { ssr: false })),
+  ratio: boardView(dynamic(() => import('./ratio/RatioBoard'), { ssr: false })),
+  ladder: boardView(dynamic(() => import('./ladder/LadderBoard'), { ssr: false })),
+  counting: boardView(dynamic(() => import('./counting/CountingBoard'), { ssr: false })),
 };
 
 /** The component for a scene's board, or null when this build does not know the board. */

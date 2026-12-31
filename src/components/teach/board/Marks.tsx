@@ -88,6 +88,9 @@ function present(rects: Array<Rect | null>): Rect[] {
   return out;
 }
 
+/** The widest place that still gets a ring, in font sizes (about six characters). Wider is underlined. */
+const RING_MAX_EM = 3.6;
+
 /**
  * Draws one mark from the measured boxes of its places. `f` is the font size
  * of the line it sits on and `m` the size of small writing. Returns null when
@@ -134,7 +137,9 @@ function renderMark(mark: BoardMark, rects: Array<Rect | null>, f: number, m: nu
       const r = rects[0];
       if (!r) return null;
       let d = linePath(r.x - 2, r.x + r.w + 2, inkBase(r) + f * 0.14 + 1);
-      if (op.shape === 'circle') d = ringPath(r, f);
+      // A ring suits a short answer ("21", "70°"). Round a phrase ("14 cm, breadth 7 cm") it turns
+      // into a long flat loop that is hard to read, so a wide place is underlined instead.
+      if (op.shape === 'circle' && r.w <= f * RING_MAX_EM) d = ringPath(r, f);
       else if (op.shape === 'box') d = boxPath(r, f);
       return <Stroke d={d} color={GOLD} t={t} part={0} parts={1} />;
     }

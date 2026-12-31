@@ -12,13 +12,15 @@ import SeaMap, { MAP_ORDER } from '@/components/places/SeaMap';
 import { LearnSidePane, type LearnHubProps } from '@/components/learn/LearnHubNotebook';
 import { learnMap, type LearnMap } from '@/components/learn/learnMap';
 import { HerePin } from '@/components/learn/worldArt';
+import { withCommas } from '@/lib/livingHub';
 
 // The Learn tab in the Adventure look (design/looks/world/learn.html). Same data as
 // LearnHubNotebook (the grade and the child's progress), same topics, links, words,
 // order and test ids: the topic rows ARE the shared topic list (TopicList), so Learn
 // and Practise → By topic still list exactly the same topics.
 //
-//   Phone: a sea map of the topic families, the Living Maths card (Grade 5), then the
+//   Phone: a sea map of the topic families, the Living Maths card (Grade 5, unless
+//     switched off; with the same count line as Notebook), then the
 //     topic rows by family, each family under a band with its place; extra practice last.
 //   Tablet: the map's islands in one row; the topic rows two to a row.
 //   Laptop: as tablet, with Sparky's note and what the dots mean beside it (the very
@@ -134,7 +136,7 @@ function FamilyBand({ family }: { family: TopicFamily }) {
   );
 }
 
-function LivingMathsCard() {
+function LivingMathsCard({ served }: { served: number }) {
   return (
     <Link
       href="/learn/living"
@@ -150,6 +152,9 @@ function LivingMathsCard() {
       <span className="flex-1 min-w-0">
         <span className="block font-display text-title">Living Maths</span>
         <span className="block text-label text-night-muted">Watch the maths move, one step at a time</span>
+        <span className="block text-caption font-bold text-night-muted mt-0.5" data-testid="learn-living-count">
+          {withCommas(served)} questions with an animated explanation
+        </span>
       </span>
       <span className={`${buttonClass({ variant: 'reward' })} shrink-0 px-4`}>
         Watch <Icon name="arrow-right" size={18} />
@@ -158,7 +163,7 @@ function LivingMathsCard() {
   );
 }
 
-export default function LearnHubWorld({ grade, progress }: LearnHubProps) {
+export default function LearnHubWorld({ grade, progress, livingServed }: LearnHubProps) {
   return (
     <WidePage className="relative max-w-[1240px] min-h-screen pb-24 tab:pb-12">
       <PageHeader title="Learn" subtitle="Pick a topic and see how far you are" avatar />
@@ -172,8 +177,8 @@ export default function LearnHubWorld({ grade, progress }: LearnHubProps) {
               ) : (
                 <div className="aspect-[600/480] tab:aspect-[1000/300] rounded-card bg-strong-soft motion-safe:animate-pulse" aria-hidden="true" />
               )}
-              {/* Living Maths lessons exist for Grade 5 only, for now. */}
-              {grade === 5 ? <LivingMathsCard /> : null}
+              {/* Living Maths lessons exist for Grade 5 only, for now; none when switched off. */}
+              {grade === 5 && typeof livingServed === 'number' && livingServed > 0 ? <LivingMathsCard served={livingServed} /> : null}
               {grade !== null ? (
                 <TopicList
                   grade={grade}

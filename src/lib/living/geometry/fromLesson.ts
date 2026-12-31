@@ -20,81 +20,26 @@
  *     right unit, or the lesson itself writes the scene's value and its own remaining beats
  *     (checked offline to end on the keyed answer) take it from there;
  *   - the scene passes every truth rule (./checks.ts).
- * Otherwise the ordinary lesson plays. Clock and compass questions always do. Nothing here
- * grades, scores or saves, and nothing calls a model.
+ * Otherwise the newer kinds of scene get a turn (./fromLessonMore.ts: isosceles angles, equal
+ * parts of a turn, crossing lines, perimeters), and failing those the ordinary lesson plays.
+ * Clock and compass questions always do. Nothing here grades, scores or saves, and nothing
+ * calls a model.
  */
 
-import type { FigureSpec } from '@/lib/figures/types';
 import type { TeachBeat } from '@/lib/teach/types';
-import { eq, type Q } from '../build/rational';
+import { eq } from '../build/rational';
 import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
 import { buildGeoScene } from './build';
 import { geometryProblems } from './checks';
-import { keyedNumber, parseNumber } from './numbers';
+import { moreFromLesson } from './fromLessonMore';
+import { round2FromLesson } from './fromLessonRound2';
+import { round3FromLesson } from './fromLessonRound3';
+import { beatReaching, firstFigure, numbersOf, workStarts } from './lessonRead';
+import { keyedNumber } from './numbers';
 import type { GeoScene } from './types';
 
 /** Chapters whose questions get the geometry board (Grade 5 for now). */
 export const GEOMETRY_NODES: ReadonlySet<string> = new Set(['gr5_area', 'gr5_angles', 'gr5_triangles']);
-
-/** The first figure the lesson draws, and where. */
-function firstFigure(beats: TeachBeat[]): { spec: FigureSpec; beat: number; op: number } | null {
-  for (let b = 0; b < beats.length; b++) {
-    const ops = beats[b].board ?? [];
-    for (let i = 0; i < ops.length; i++) {
-      const o = ops[i];
-      if (o.op === 'figure') return { spec: o.spec, beat: b, op: i };
-    }
-  }
-  return null;
-}
-
-/** Where the lesson's own working starts: its first line that is not the question, its first figure, or its first turn. */
-function workStarts(beats: TeachBeat[]): { beat: number; op: number } | null {
-  for (let b = 0; b < beats.length; b++) {
-    const ops = beats[b].board ?? [];
-    for (let i = 0; i < ops.length; i++) {
-      const o = ops[i];
-      if (o.op === 'figure' || (o.op === 'write' && o.tone !== 'given') || o.op === 'clear') return { beat: b, op: i };
-    }
-    if (beats[b].ask) return { beat: b, op: ops.length };
-  }
-  return null;
-}
-
-/** All numbers in a piece of text, mixed numbers included ("98 1/4°" → 98.25). */
-function numbersOf(text: string): Q[] {
-  const out: Q[] = [];
-  const re = /\d[\d,]*(?:\.\d+)?(?:\s*[½¼¾]|\s+\d+\/\d+)?|[½¼¾]/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text)) !== null) {
-    const v = parseNumber(m[0]);
-    if (v) out.push(v);
-  }
-  return out;
-}
-
-/**
- * What a written line works out to: the number after its last "=", when nothing but a
- * unit follows it ("12 × 7 = 84", "Area = 84 sq. cm", "180° − 41° = 139°").
- */
-function resultOf(text: string): Q | null {
-  const at = text.lastIndexOf('=');
-  if (at < 0) return null;
-  const m = /^\s*(\d[\d,]*(?:\.\d+)?(?:\s*[½¼¾]|\s+\d+\/\d+)?)\s*(°|degrees?|sq\.?\s*(?:mm|cm|m|km)|(?:mm|cm|m|km)²?|square \w+)?\s*\.?\s*$/i.exec(text.slice(at + 1));
-  return m ? parseNumber(m[1]) : null;
-}
-
-/** The first beat, from `from` on, where the lesson works out this value (not where it states the question). */
-function beatReaching(beats: TeachBeat[], from: number, value: Q): number {
-  for (let b = Math.max(0, from); b < beats.length; b++) {
-    for (const o of beats[b].board ?? []) {
-      if (o.op !== 'write' || o.tone === 'given') continue;
-      const r = resultOf(o.text);
-      if (r !== null && eq(r, value)) return b;
-    }
-  }
-  return -1;
-}
 
 const AREA = /\bareas?\b/i;
 const PERIMETER = /\bperimeters?\b/i;
@@ -108,6 +53,19 @@ function asksIn(texts: string[]): 'area' | 'perimeter' | null {
 }
 
 export function geometryFromLesson(
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+): LivingLesson<GeoScene> | null {
+  // The first five kinds of scene come first, exactly as before; the newer kinds only take
+  // questions those cannot serve.
+  // Round 2 (./fromLessonRound2.ts) only takes what neither of those serves, and round 3
+  // (./fromLessonRound3.ts) only what none of the three serves.
+  return firstKinds(questionId, beats, correctOptionText) ?? moreFromLesson(questionId, beats, correctOptionText)
+    ?? round2FromLesson(questionId, beats, correctOptionText) ?? round3FromLesson(questionId, beats, correctOptionText);
+}
+
+function firstKinds(
   questionId: string,
   beats: TeachBeat[],
   correctOptionText: string,

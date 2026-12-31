@@ -6,7 +6,7 @@ import LearnHubWorld from '@/components/learn/LearnHubWorld';
 
 // The Learn hub: one of the three look layouts the plan allows
 // (design/PLAYFUL-WORLD-BUILD-PLAN.md section 2). The page (src/app/(app)/learn/page.tsx)
-// loads the grade and the child's progress and renders this; this part alone reads the
+// loads the grade, the child's progress and the Living Maths count, and renders this; this part alone reads the
 // look and draws the matching view. Both views take the same data and show the same
 // topics, links, words, order and test ids (src/components/topics/TopicList.tsx draws
 // the topic rows in both).
@@ -16,8 +16,8 @@ import LearnHubWorld from '@/components/learn/LearnHubWorld';
 
 export type LearnHubViewProps = LearnHubProps;
 
-export default function LearnHubView({ grade, progress }: LearnHubViewProps) {
+export default function LearnHubView({ grade, progress, livingServed }: LearnHubViewProps) {
   const { look } = useLook();
-  if (look === 'world') return <LearnHubWorld grade={grade} progress={progress} />;
-  return <LearnHubNotebook grade={grade} progress={progress} />;
+  if (look === 'world') return <LearnHubWorld grade={grade} progress={progress} livingServed={livingServed} />;
+  return <LearnHubNotebook grade={grade} progress={progress} livingServed={livingServed} />;
 }

@@ -258,7 +258,17 @@ function attempt(
   const labels = all.filter((w) => w.label && w.tone !== 'given');
   // A speed in other units first ("6 km/hr for 3 minutes, distance in metres"); else an ordinary trip.
   const converted = parseConverted(story.map((w) => w.text), labels.map((w) => w.text));
-  const trip = converted ?? parseTrip(story.map((w) => w.text));
+  // Another mover at one steady speed, in the same time: read the first mover's trip on its own.
+  const twin = converted ? null : twinOf(story.map((w) => w.text), opening);
+  const trip = converted ?? parseTrip(twin ? twin.lines : story.map((w) => w.text));
+  if (twin) {
+    const D = trip ? trip.legs.reduce((s, l) => R.add(s, l.dist as Q), R.ZERO) : null;
+    if (!trip || !D || trip.legs.filter((l) => l.kind === 'move').length < 2 || (twin.dist && !R.eq(twin.dist, D))) {
+      why(`the second mover does not keep pace with this trip: ${story.map((w) => w.text).join(' / ')}`);
+      return null;
+    }
+    trip.twin = { name: twin.name, dist: D };
+  }
   const pairTrip = trip ? null : parsePair(story.map((w) => w.text), opening);
   // A clock-to-clock trip takes its time from the lesson's own line: the scene must start after it.
   const timeLabel = converted && /\barrives\b/i.test(story.map((w) => w.text).join(' ')) ? labels.find((w) => journeyTimeLabel(w.text)) : undefined;
@@ -273,6 +283,7 @@ function attempt(
       why('more than one stop with one left out'); return null;
     }
     const pick = pickTarget(trip, keyed);
+    if (pick && trip.twin && pick.target.kind !== 'avg') { why('the second mover\'s speed is the only answer it gives'); return null; }
     if (!pick) { why(`the keyed answer "${correctOptionText}" is not a value of this trip in its units`); return null; }
     units = trip.units;
     handBack = pick.handBack;
@@ -364,6 +375,54 @@ function attempt(
   const problems = journeyProblems(lesson.scene);
   if (problems.length > 0) { why(problems.join('; ')); return null; }
   return lesson;
+}
+
+// ── Another mover in the same time ───────────────────────────────────────────
+
+/** Movers named by what they ride: said with "the". */
+const VEHICLES = new Set(['bus', 'car', 'train', 'auto', 'boat', 'van', 'taxi']);
+
+/**
+ * A second mover beside the trip, as the lesson's story lines say it: "Priya: same total time,
+ * one steady speed" (there and back, as the opening says) or "Bus: 300 km" at the end of the
+ * first mover's line. The opening must say both "the same time" and "one steady speed". The
+ * first mover's own tag ("Suresh:", "Train:") is taken off so its trip reads as one trip.
+ * Null when there is no such mover, or anything is unsure.
+ */
+function twinOf(lines: string[], opening: string): { lines: string[]; name: string; dist: Q | null } | null {
+  if (!/\b(?:same (?:total )?time|as long as|exactly the same time|at the same time)\b/i.test(opening)) return null;
+  if (!/\b(?:one steady|constant|steady) speed\b/i.test(opening)) return null;
+  let name: string | null = null;
+  let dist: Q | null = null;
+  const rest: string[] = [];
+  for (const line of lines) {
+    const own = /^([A-Z][a-z]+): same total time, one steady speed$/.exec(line.trim());
+    if (own) {
+      if (name) return null;
+      // The same route, there and back, as the opening says.
+      if (!new RegExp(`\\b${own[1]}\\b[^.]*\\bthere and back\\b`).test(opening)) return null;
+      name = own[1];
+      continue;
+    }
+    const sentences = line.split(/\.\s+/);
+    const last = /^([A-Z][a-z]+): (\d+(?:\.\d+)?) km$/.exec((sentences[sentences.length - 1] ?? '').trim());
+    if (last && sentences.length > 1) {
+      if (name) return null;
+      name = last[1];
+      dist = parseNum(last[2]);
+      rest.push(sentences.slice(0, -1).join('. '));
+      continue;
+    }
+    rest.push(line);
+  }
+  if (!name) return null;
+  // The first mover's tag: one line that starts with a name that is not a place.
+  const tagged = rest.map((l, i) => ({ i, m: /^([A-Z][a-z]+): (.+)$/.exec(l.trim()) })).filter((x) => x.m && !/^(Park|Ground|Station|Market|School|Track|Road)$/.test(x.m[1]));
+  if (tagged.length !== 1) return null;
+  const t = tagged[0];
+  rest[t.i] = (t.m as RegExpExecArray)[2];
+  const display = VEHICLES.has(name.toLowerCase()) ? `the ${name.toLowerCase()}` : name;
+  return { lines: rest, name: display, dist };
 }
 
 function normaliseTime(text: string): string {

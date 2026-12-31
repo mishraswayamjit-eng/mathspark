@@ -27,12 +27,12 @@ export const MAX_ADDENDS = 4;
 /** At most two turns for the child in a scene. */
 export const MAX_ASKS = 2;
 
-function cap(s: string): string {
+export function cap(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 /** "6", "6 and 9", "4, 2 and 8". */
-function listOf(items: string[]): string {
+export function listOf(items: string[]): string {
   if (items.length <= 1) return items.join('');
   return items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
 }
@@ -58,10 +58,10 @@ class ZeroRun {
   }
 }
 
-const say = (d: Dec) => spoken(d);
-const written = (d: Dec) => formatDec(d);
+export const say = (d: Dec) => spoken(d);
+export const written = (d: Dec) => formatDec(d);
 
-class Maker {
+export class Maker {
   rows: PlaceRow[] = [];
   lines: Array<{ frames: PlaceFrame[] }> = [];
   facts: PlaceFact[] = [];
@@ -129,16 +129,16 @@ class Maker {
   }
 }
 
-function cellAt(row: PlaceRow, place: number): PlaceCell | undefined {
+export function cellAt(row: PlaceRow, place: number): PlaceCell | undefined {
   return row.cells.find((c) => c.place === place);
 }
-function lowOf(row: PlaceRow): number {
+export function lowOf(row: PlaceRow): number {
   return Math.min(...row.cells.map((c) => c.place));
 }
-function highOf(row: PlaceRow): number {
+export function highOf(row: PlaceRow): number {
   return Math.max(...row.cells.map((c) => c.place));
 }
-function valueOf(row: PlaceRow): Dec {
+export function valueOf(row: PlaceRow): Dec {
   return parseDec(row.value) as Dec;
 }
 function lowestPlace(d: Dec): number {
@@ -346,7 +346,7 @@ function subtractColumns(m: Maker, a: PlaceRow, b: PlaceRow, result: PlaceRow): 
 
 // ── Short multiplication (by one digit) ───────────────────────────────────────
 
-function multiplyColumns(m: Maker, a: PlaceRow, d: number, result: PlaceRow): void {
+export function multiplyColumns(m: Maker, a: PlaceRow, d: number, result: PlaceRow): void {
   let carry = 0;
   let carryMark: PlaceMark | null = null;
   const low = lowOf(a);
@@ -423,7 +423,7 @@ export function resultOf(op: ColumnOp, terms: Dec[]): Dec | null {
   return terms.reduce((s, t) => mul(s, t), fromInt(1));
 }
 
-interface ColumnWork {
+export interface ColumnWork {
   operands: PlaceRow[];
   result: PlaceRow;
 }
@@ -433,7 +433,7 @@ interface ColumnWork {
  * board (`reuse`, in order, the two rows just above) are worked in place; otherwise
  * each operand is written fresh, flying from a row with the same value when there is one.
  */
-function columnWork(
+export function columnWork(
   m: Maker,
   op: ColumnOp,
   terms: Dec[],
@@ -508,7 +508,7 @@ function columnWork(
 }
 
 /** Cells of `row` fly from the cells of an earlier row with the same value. */
-function copyCells(row: PlaceRow, candidates: PlaceRow[] | undefined, from: Record<string, string[]>): void {
+export function copyCells(row: PlaceRow, candidates: PlaceRow[] | undefined, from: Record<string, string[]>): void {
   const src = (candidates ?? []).find((r) => r.value === row.value);
   if (!src) return;
   for (const c of row.cells) {
@@ -674,6 +674,8 @@ export interface SlideJob {
   by: number;
   /** 'handback': stop after the slides (no ring, no check). */
   ends?: PlaceScene['ends'];
+  /** The most places it may slide (3 unless said: × 10,000 is four slides). */
+  maxBy?: number;
 }
 
 /** Slide a row one place at a time (or `by` places at once). Returns the new row. */
@@ -697,7 +699,7 @@ function slideFlights(from: PlaceRow, to: PlaceRow, by: number): { from: Record<
 
 export function buildSlideScene(job: SlideJob): PlaceScene | null {
   const { number, by } = job;
-  if (by === 0 || Math.abs(by) > 3) return null;
+  if (by === 0 || Math.abs(by) > (job.maxBy ?? 3)) return null;
   if (norm(number).n === BigInt(0)) return null;
   const m = new Maker();
   m.line();
@@ -784,7 +786,7 @@ export interface ChartJob {
 }
 
 /** Choices for "what is each one in this column worth?": three columns next to each other. */
-function worthChoices(p: number): { choices: string[]; answer: number; places: number[] } {
+export function worthChoices(p: number): { choices: string[]; answer: number; places: number[] } {
   const first = p === 0 ? 0 : p - 1;
   const places = [first, first + 1, first + 2];
   return { choices: places.map(worthText), answer: places.indexOf(p), places };

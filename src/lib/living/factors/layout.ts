@@ -16,6 +16,8 @@
  */
 
 import type { FactorLine, FactorScene, Region, Side } from './types';
+import { divLayout } from './divLayout';
+import type { DivScene } from './divTypes';
 
 export const BOARD_W = 360;
 /** Rows of a tree. */
@@ -98,6 +100,10 @@ export function middleSlots(k: number, cy: number): Pt[] {
 }
 
 export function factorLayout(scene: FactorScene): FactorLayout {
+  // The older guard (livingFactorsGuard.test.ts) asks for this geometry for every scene the
+  // board serves. The strip and the sieve have their own (divLayout.ts): it gets that instead.
+  const goal = (scene as { goal: string }).goal;
+  if (goal === 'strip' || goal === 'sieve') return divLayout(scene as unknown as DivScene) as unknown as FactorLayout;
   const nodes: Record<string, Pt> = {};
   let treeRows = 0;
   for (const s of [0, 1] as Side[]) {

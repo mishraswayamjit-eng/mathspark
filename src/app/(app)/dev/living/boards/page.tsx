@@ -8,6 +8,8 @@ import type { LivingLessonData } from '@/lib/living/beats';
 import Tape, { TapeBrace } from '@/components/living/tape/Tape';
 import { partBoxes, scaleFor, type TapeBar } from '@/lib/living/tape/layout';
 import { q as rq } from '@/lib/living/build/rational';
+import { getTopicsForGrade } from '@/data/topicTree';
+import { livingAvailability, livingAvailabilityFile, type SourceCounts } from '@/lib/livingAvailability';
 
 /**
  * Developer gallery for the Living Maths boards: every board's sample questions, and
@@ -15,6 +17,10 @@ import { q as rq } from '@/lib/living/build/rational';
  * the lesson built here on the server. No database, no sign-in, nothing saved.
  * ?count=1 also counts how many questions with a lesson each board covers in its
  * chapters. Closed in production unless unlocked (the /dev layout).
+ *
+ * "Coverage, Grade 5" is the availability map the children's screens read
+ * (src/lib/livingAvailability.ts): per topic, questions with a scene (every source, and
+ * what is shown now with today's switches) and per board. Counted ahead by the census.
  */
 
 interface BankRow {
@@ -110,6 +116,68 @@ function coverage(): Array<{ board: string; withLesson: number; covered: number 
   });
 }
 
+const sum = (c: SourceCounts) => c.real + c.ai + c.textbook;
+const pct = (a: number, b: number) => (b === 0 ? '0%' : `${Math.round((100 * a) / b)}%`);
+
+/** The availability map as a developer reads it: per topic and per board. */
+function CoverageTable() {
+  const file = livingAvailabilityFile();
+  const now = livingAvailability();
+  const nowBy = new Map((now ? now.topics : []).map((t) => [t.nodeId, t]));
+  const boardTotals: Record<string, number> = {};
+  let served = 0;
+  let questions = 0;
+  const rows = getTopicsForGrade(file.grade).map((node) => {
+    const t = file.topics[node.id];
+    const s = t ? sum(t.served) : 0;
+    const q = t ? sum(t.questions) : 0;
+    served += s;
+    questions += q;
+    if (t) for (const b of Object.keys(t.boards)) boardTotals[b] = (boardTotals[b] ?? 0) + t.boards[b];
+    const shown = nowBy.get(node.id);
+    return { node, t, s, q, shown };
+  });
+  return (
+    <section className="rounded-2xl border border-line bg-card p-4 text-label text-ink overflow-x-auto" data-testid="living-coverage">
+      <p className="font-extrabold">Coverage, Grade 5 (availability map)</p>
+      <p className="text-ink-muted mt-1">
+        {served} of {questions} questions have a scene ({pct(served, questions)}), every source.
+        {now ? ` Shown to children now (today's switches): ${now.served} of ${now.questions}.` : ' Living Maths is switched off: children see none.'}
+      </p>
+      <table className="mt-3 w-full text-left text-caption">
+        <thead>
+          <tr className="border-b border-line">
+            <th className="py-1 pr-2">Topic</th>
+            <th className="py-1 pr-2">Scenes</th>
+            <th className="py-1 pr-2">%</th>
+            <th className="py-1 pr-2">Shown now</th>
+            <th className="py-1">Boards</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ node, t, s, q, shown }) => (
+            <tr key={node.id} className="border-b border-line align-top" data-node={node.id}>
+              <td className="py-1 pr-2">{node.name}</td>
+              <td className="py-1 pr-2">{s} / {q}</td>
+              <td className="py-1 pr-2">{pct(s, q)}</td>
+              <td className="py-1 pr-2">{shown ? `${shown.served} / ${shown.questions}` : '0'}</td>
+              <td className="py-1">{t ? Object.keys(t.boards).map((b) => `${b} ${t.boards[b]}`).join(', ') : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-3 font-extrabold">Per board</p>
+      <ul className="mt-1" data-testid="living-coverage-boards">
+        {BOARDS.map((b) => (
+          <li key={b.board}>
+            {b.board}: {boardTotals[b.board] ?? 0} questions
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function LivingBoardsGallery({ searchParams }: { searchParams: { q?: string; count?: string } }) {
   const q = typeof searchParams.q === 'string' ? searchParams.q.trim() : '';
   const found = q ? bank().get(q) : undefined;
@@ -137,6 +205,8 @@ export default function LivingBoardsGallery({ searchParams }: { searchParams: { 
           />
           <button type="submit" className="ui-btn min-h-[48px] border-2 border-action bg-card px-4 text-sm text-ink">Play</button>
         </form>
+
+        <CoverageTable />
 
         <section className="rounded-2xl border border-line bg-card p-4 text-sm text-ink" data-testid="boards">
           {BOARDS.map((b) => (

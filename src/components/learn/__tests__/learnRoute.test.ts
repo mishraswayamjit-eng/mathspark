@@ -164,7 +164,13 @@ const FRACTION_CHAPTERS: ChapterChoice[] = [
   { id: 'gr5_fractions.add', name: 'Adding fractions', blurb: 'Add and take away.', order: 3, count: 1 },
 ];
 
-function topicProps(id: string, attempted: number, mastery: number, chapters: ChapterChoice[] | null): TopicRouteViewProps {
+function topicProps(
+  id: string,
+  attempted: number,
+  mastery: number,
+  chapters: ChapterChoice[] | null,
+  living: TopicRouteViewProps['living'] = null,
+): TopicRouteViewProps {
   const n = node(id);
   const groups = buildTopicGroups(n);
   const progress = n.subTopicKey
@@ -182,6 +188,7 @@ function topicProps(id: string, attempted: number, mastery: number, chapters: Ch
     settled: true,
     topicName: n.name,
     chapters,
+    living,
   };
 }
 
@@ -249,5 +256,65 @@ describe('Topic route: the same stops in both looks', () => {
     const off = renderToStaticMarkup(createElement(TopicRouteView, props));
     expect(off).not.toContain('topic-route-overview');
     expect(inLook('notebook', createElement(TopicRouteView, props))).toBe(off);
+  });
+});
+
+// ── Living Maths counts (Release 2) ───────────────────────────────────────────
+
+describe('Living Maths counts: the same lines in both looks', () => {
+  it('Learn: the Living Maths card and its count line, the same words and test ids', () => {
+    const props = { grade: 5, progress: G5_PROGRESS, livingServed: 1234 };
+    const nb = inLook('notebook', createElement(LearnHubView, props));
+    const wd = inLook('world', createElement(LearnHubView, props));
+    for (const html of [nb, wd]) {
+      expect(html).toContain('data-testid="learn-living-count"');
+      expect(html).toContain('1,234 questions with an animated explanation');
+      expect(html).toContain('href="/learn/living"');
+    }
+    expect(testIds(wd).filter((t) => t !== 'learn-map')).toEqual(testIds(nb));
+    const nw = words(nb);
+    const ww = words(wd);
+    for (const w of Array.from(nw)) expect(ww.has(w), w).toBe(true);
+  });
+
+  it('Learn: no card when Living Maths is off or there are none, in both looks', () => {
+    for (const livingServed of [null, 0, undefined]) {
+      for (const look of ['notebook', 'world'] as Look[]) {
+        const html = inLook(look, createElement(LearnHubView, { grade: 5, progress: G5_PROGRESS, livingServed }));
+        expect(html).not.toContain('data-testid="learn-living"');
+        expect(html).not.toContain('learn-living-count');
+      }
+    }
+  });
+
+  const LIVING = { served: 109, chapters: { 'gr5_fractions.understand': 45, 'gr5_fractions.compare': 18 } };
+
+  it('Topic: the Watch and learn line and the chapter markers, the same words and test ids', () => {
+    const props = topicProps('gr5_fractions', 12, 0.6, FRACTION_CHAPTERS, LIVING);
+    const nb = inLook('notebook', createElement(TopicRouteView, props));
+    const wd = inLook('world', createElement(TopicRouteView, props));
+    for (const html of [nb, wd]) {
+      expect((html.match(/data-testid="topic-living-count"/g) || []).length).toBe(1);
+      expect(html).toContain('109 questions in this topic have');
+      // 45 of 45: "All with"; 18 of 63: "18 with"; none for the third chapter.
+      expect((html.match(/data-testid="topic-chapter-living"/g) || []).length).toBe(2);
+      expect(html).toContain('All with an animated explanation');
+      expect(html).toContain('18 with an animated explanation');
+      // The line sits in the Watch and learn stop, before the Do stops.
+      expect(html.indexOf('topic-living-count')).toBeGreaterThan(html.indexOf('data-testid="topic-group-watch"'));
+      expect(html.indexOf('topic-living-count')).toBeLessThan(html.indexOf('data-testid="topic-group-do"'));
+    }
+    expect(testIds(wd).filter((t) => t !== 'topic-route-overview')).toEqual(testIds(nb));
+    const nw = words(nb);
+    const ww = words(wd);
+    for (const w of Array.from(nw)) expect(ww.has(w), w).toBe(true);
+  });
+
+  it('Topic: nothing about animated explanations when Living Maths is off, in both looks', () => {
+    for (const look of ['notebook', 'world'] as Look[]) {
+      const html = inLook(look, createElement(TopicRouteView, topicProps('gr5_fractions', 12, 0.6, FRACTION_CHAPTERS, null)));
+      expect(html).not.toContain('topic-living-count');
+      expect(html).not.toContain('topic-chapter-living');
+    }
   });
 });

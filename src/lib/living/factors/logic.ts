@@ -3,9 +3,12 @@
  * its chapters, how it turns a lesson into a Living lesson, its truth rules and a few
  * questions for the developer gallery. Pure: no React, no database.
  *
- * Two kinds of scene share the board: factor trees and a Venn for HCF and LCM, and the
- * digit-test scene for divisibility rules, hidden digits worked out and factor pairs
- * (digitTypes.ts). Trees are tried first.
+ * Five kinds of scene share the board: factor trees and a Venn for the HCF and LCM of two
+ * numbers; the digit-test scene for divisibility rules, hidden digits worked out and factor
+ * pairs (digitTypes.ts); and prime rows for the HCF and LCM of three or four numbers, or of
+ * two the Venn cannot hold (rowsTypes.ts); and for divisibility, the multiples strip and the
+ * sieve (divTypes.ts). Trees are tried first, then digit tests, prime rows, the strip and the
+ * sieve.
  */
 
 import type { TeachBeat } from '@/lib/teach/types';
@@ -14,16 +17,28 @@ import type { BoardLogic } from '../registry';
 import { factorProblems } from './checks';
 import { digitProblems } from './digitChecks';
 import { digitsFromLesson } from './digitFromLesson';
-import { isDigitScene, type FactorBoardScene } from './digitTypes';
+import { isDigitScene, isRowsScene, type FactorBoardScene } from './digitTypes';
+import { sieveFromLesson, stripFromLesson } from './divFromLesson';
+import { isSieveScene, isStripScene } from './divTypes';
 import { FACTOR_NODES, factorsFromLesson } from './fromLesson';
+import { rowsProblems } from './rowsChecks';
+import { rowsFromLesson } from './rowsFromLesson';
+import { sieveProblems } from './sieveChecks';
+import { stripProblems } from './stripChecks';
 
-/** The Living lesson for this question: factor trees if they fit, else a digit test. */
+/** The Living lesson for this question: factor trees if they fit, else a digit test, else prime rows, else the multiples strip, else the sieve. */
 export function factorBoardFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<FactorBoardScene> | null {
-  return factorsFromLesson(questionId, beats, correctOptionText) ?? digitsFromLesson(questionId, beats, correctOptionText);
+  return factorsFromLesson(questionId, beats, correctOptionText)
+    ?? digitsFromLesson(questionId, beats, correctOptionText)
+    ?? rowsFromLesson(questionId, beats, correctOptionText)
+    ?? stripFromLesson(questionId, beats, correctOptionText)
+    ?? sieveFromLesson(questionId, beats, correctOptionText);
 }
 
 export function factorBoardProblems(scene: FactorBoardScene): string[] {
-  return isDigitScene(scene) ? digitProblems(scene) : factorProblems(scene);
+  if (isStripScene(scene)) return stripProblems(scene);
+  if (isSieveScene(scene)) return sieveProblems(scene);
+  return isDigitScene(scene) ? digitProblems(scene) : isRowsScene(scene) ? rowsProblems(scene) : factorProblems(scene);
 }
 
 export const factorLogic: BoardLogic<FactorBoardScene> = {
@@ -41,5 +56,8 @@ export const factorLogic: BoardLogic<FactorBoardScene> = {
     'EXT_G5_WS_B4_012', // ✻5✻0 by 11: a double can't be 5, so 11 apart: 8 + 8 = 16
     'G5A_DIVISIBILITY_001', // 4P27Q by 5 and 9: Q = 0 or 5, then the digit sum in each case; 3 numbers
     'AIGEN_grade5_bbb676d2-26ea-4c51-8708-762cf1fcaf29', // factors of 72 in pairs until they meet: 12
+    'EXT_G5_WS_B3_016', // the multiples strip: jump to 57 × 20, hop back past 999 to 969
+    'AIGEN_grade5_1bac6564-782c-49c3-a343-aaebe55372db', // counting tracks of 3 and 5 meet at 15; the one multiple between 40 and 60
+    'IPMTB_grade5_ch01_q036', // the sieve: primes from 2 to 49, counted row by row: 15
   ],
 };

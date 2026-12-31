@@ -19,13 +19,19 @@ import type { LivingLesson } from './lessonParts';
 import type { FlowScene } from './flow';
 import { FLOW_NODES, livingFromLesson } from './fromLesson';
 import { sceneProblems } from './sceneChecks';
+import { ledgerLogic } from './ledger';
 import { barLogic } from './bar';
 import { journeyLogic } from './journey';
 import { fractionsLogic } from './fractions';
 import { factorLogic } from './factors/logic';
 import { placeLogic } from './place';
 import { geometryLogic } from './geometry';
+import { squaresLogic } from './squares/logic';
 import { exprLogic } from './expr/board';
+import { sequenceLogic } from './sequence/logic';
+import { ratioLogic } from './ratio';
+import { ladderLogic } from './ladder';
+import { countingLogic } from './counting/logic';
 
 export interface BoardLogic<S extends SceneBase = SceneBase> {
   /** The board's name, as scenes carry it in `board` ('flow' when absent). */
@@ -57,14 +63,21 @@ const flowLogic: BoardLogic<FlowScene> = {
  * scene type; `problems` is a method, so a board for a narrower scene fits this list.)
  */
 export const BOARDS: ReadonlyArray<BoardLogic> = [
-  flowLogic,
+  ledgerLogic,
   barLogic,
   journeyLogic,
   fractionsLogic,
   factorLogic,
   placeLogic,
   geometryLogic,
+  squaresLogic,
   exprLogic,
+  sequenceLogic,
+  ratioLogic,
+  ladderLogic,
+  countingLogic,
+  // Last: in chapters other than equations it serves only what no other board does.
+  flowLogic,
 ];
 
 /** Every chapter some board serves. */

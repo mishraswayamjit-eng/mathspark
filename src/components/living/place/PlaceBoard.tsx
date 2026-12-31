@@ -9,6 +9,11 @@
  *   - Column sums: digits flow down into the answer row; a carry is written over the
  *     next column; a borrow crosses out the lender and writes its new digit above it,
  *     with a small counters close-up the first time (one counter bursting into ten).
+ *   - Short division: the divisor shares each place in turn; what is left over is written
+ *     small over the next place down, as a borrow is.
+ *   - Options side by side: a Sum column on the right takes each option's digit sum (its
+ *     digits fly into it), and an option that cannot be the one is crossed out.
+ *   - Arranging digits: they wait in a tray under the chart and fly up into their columns.
  * Rows are laid out from the start (src/lib/living/place/layout.ts), so nothing shifts:
  * every animation is one journey from where something was to where it belongs. Only
  * transform and opacity are animated. With reduced motion, each move simply appears.
@@ -31,11 +36,15 @@ import { expandShow, placeBoardAt, type PlaceAsk, type PlaceBoardState, type Pla
 import { placeLayout } from '@/lib/living/place/layout';
 import { peekingRows, placeCamera, placeExtras, zoomOnRight, type ZoomBox } from '@/lib/living/place/stage';
 import { formatDec, parseDec, periodOf, placeName, placeShort, worthText } from '@/lib/living/place/num';
-import { estimate, fitSize, scaleCamera, scaleLayout, scaleRect, scaleZoom, sentence, stageFit, type Measure } from './stageFit';
+import { estimate, fitSize, scaleCamera, scaleLayout, scaleRect, scaleZoom, sentence, stageFit, PHONE_HEAD_H, type Measure } from './stageFit';
 
 const MOVE = 0.85;
 /** From this box width the board is drawn at stage size (BoardBox's TALL_FROM). */
 const STAGE_FROM = 560;
+/** Type a child reads on the phone board (column names, carries): never under 20 px. */
+const PHONE_TYPE = 20;
+/** One line of the phone header. */
+const PHONE_ROW_H = 24;
 /** The mint highlighter blob behind what a move wrote (as `.hl.mint` in globals.css). */
 const BLOB = '38% 62% 55% 45% / 60% 45% 55% 40%';
 
@@ -96,7 +105,12 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
   const avail = fit.avail;
 
   const state = useMemo(() => placeBoardAt(scene, cursor), [scene, cursor]);
-  const Ld = useMemo(() => placeLayout(scene, avail, fit.maxCell), [scene, avail, fit.maxCell]);
+  // On a phone the header holds two lines of 20 px type (period names over column names).
+  const Ld = useMemo(() => {
+    const lay = placeLayout(scene, avail, fit.maxCell);
+    // Room for two lines of 20 px words (period names over column names), at any size.
+    return { ...lay, headerH: Math.max(lay.headerH, Math.ceil(PHONE_HEAD_H / (onStage ? fit.k : 1))) };
+  }, [scene, avail, fit.maxCell, fit.k, onStage]);
   const L = useMemo(() => scaleLayout(Ld, K), [Ld, K]);
   const rows = useMemo(() => new Map(scene.rows.map((r) => [r.id, r])), [scene]);
   const places = useMemo(() => {
@@ -192,6 +206,31 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
     for (const s of frame.strike ?? []) {
       const line = el(`[data-strike="${CSS.escape(s)}"]`);
       if (line) track(gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: 'power1.inOut', transformOrigin: '0% 50%' }));
+    }
+    // Options crossed out: a line drawn across the row.
+    for (const r of frame.out ?? []) {
+      const line = el(`[data-out="${CSS.escape(r)}"]`);
+      if (line) track(gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: 'power1.inOut', transformOrigin: '0% 50%' }));
+    }
+    // A digit sum: the row's digits fly into the Sum column and the total lands there.
+    if (frame.tally) {
+      const target = el(`[data-tally="${CSS.escape(frame.tally.row)}"]`);
+      if (target) {
+        (frame.light?.cells ?? []).forEach((id, i) => {
+          const src = cellEl(id);
+          if (!src) return;
+          const ghost = src.cloneNode(true) as HTMLElement;
+          ghost.removeAttribute('data-cell');
+          box.appendChild(ghost);
+          const dx = target.offsetLeft + target.offsetWidth / 2 - (src.offsetLeft + src.offsetWidth / 2);
+          const dy = target.offsetTop + target.offsetHeight / 2 - (src.offsetTop + src.offsetHeight / 2);
+          track(gsap.fromTo(ghost, { x: 0, y: 0, opacity: 1 }, {
+            x: dx, y: dy, opacity: 0, scale: 0.6, duration: MOVE, delay: 0.12 * i, ease: 'power2.inOut', onComplete: () => ghost.remove(),
+          }));
+        });
+        const n = frame.light?.cells?.length ?? 0;
+        track(gsap.fromTo(target, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, delay: MOVE * 0.7 + 0.12 * n, ease: 'back.out(2)' }));
+      }
     }
     // 3. New cells: fly from where they came from, or drop in.
     const shownNow = Array.from(state.visible).filter((k) => !prev.visible.has(k) && !k.includes(':'));
@@ -289,7 +328,8 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
   const lit = state.light.places;
   const { cw, ch, lane } = L;
   const font = Math.round(cw * 0.66);
-  const smallFont = Math.max(11, Math.round(cw * 0.4));
+  // Carries and borrows are numbers a child reads: 20 px or more on a phone.
+  const smallFont = onStage ? Math.max(11, Math.round(cw * 0.4)) : Math.max(PHONE_TYPE, Math.round(cw * 0.4));
   const gridLeft = L.x(scene.columns.high);
   const gridRight = L.x(scene.columns.low) + cw;
   const periods: Array<{ name: string; from: number; to: number }> = [];
@@ -302,40 +342,76 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
   const tickRow = (rowId: string) => {
     const r = rows.get(rowId);
     if (!r) return 0;
-    return L.x(Math.min(...r.cells.map((c) => c.place))) + cw + 4 * K;
+    return L.x(Math.min(...r.cells.map((c) => c.place))) + cw + L.sumW + 4 * K;
   };
   const lineW = Math.max(2.5, Math.round(2.5 * K * 2) / 2);
+  const sumX = L.x(scene.columns.low) + cw;
 
   // Column names. A phone keeps its short names (TTh, Th, H, T, O; t, h). On the stage the
   // full words show when every column's word fits its column at a readable size, else the
   // short names; either way the full word is the heading's title.
   const head = useMemo(() => {
-    const periodPx = onStage ? Math.max(13, Math.round(cw * 0.24)) : Math.max(9, Math.round(cw * 0.27));
+    const periodPx = onStage ? Math.max(PHONE_TYPE, Math.round(cw * 0.24)) : Math.max(9, Math.round(cw * 0.27));
     const periodSize = new Map<string, number>();
     for (const g of periods) {
       const room = L.x(g.to) + cw - L.x(g.from) - 4;
-      // On the stage a period's name never goes below 13 px: one that is wider than its
+      // On the stage a period's name never goes below 20 px: one that is wider than its
       // columns (Thousands over one column) spills into the band's margin instead.
-      periodSize.set(g.name, onStage ? fitSize(g.name, periodPx, 13, room, measure) ?? 13 : fitSize(g.name.toUpperCase(), periodPx, 8, room, measure) ?? 8);
+      periodSize.set(g.name, onStage ? fitSize(g.name, periodPx, PHONE_TYPE, room, measure) ?? PHONE_TYPE : fitSize(g.name.toUpperCase(), periodPx, 8, room, measure) ?? 8);
     }
-    const placePx = Math.round(cw * (onStage ? 0.3 : 0.36));
+    const placePx = onStage ? Math.max(PHONE_TYPE, Math.round(cw * 0.3)) : Math.round(cw * 0.36);
     let full = onStage;
     let fullPx = Math.min(placePx, 26);
     if (onStage) {
       for (const p of places) {
-        const s = fitSize(sentence(placeName(p)), fullPx, 15, cw - 6, measure);
+        const s = fitSize(sentence(placeName(p)), fullPx, PHONE_TYPE, cw - 6, measure);
         if (s === null) { full = false; break; }
         fullPx = Math.min(fullPx, s);
       }
     }
-    const worthSize = new Map<number, number>();
-    for (const p of places) {
-      const want = onStage ? placePx : Math.max(9, Math.round(cw * (worthText(p).length > 5 ? 0.24 : 0.32)));
-      worthSize.set(p, fitSize(worthText(p), want, 8, cw - 2, measure) ?? 8);
-    }
-    return { periodSize, full, fullPx, placePx, worthSize };
+    return { periodSize, full, fullPx, placePx };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onStage, cw, measure, scene]);
+
+  // The phone header: every column's name (or, once turned, its worth) at 20 px. A name a
+  // little wider than its column may spill over while its neighbours leave room; one that
+  // would touch the name before it goes up a line, where the period names are, and a period
+  // name shows only where it fits whole and nothing has gone up into its place.
+  const phoneHead = useMemo(() => {
+    const labels: Array<{ p: number; text: string; w: number; px: number; upper: boolean }> = [];
+    const centre = (p: number) => L.x(p) + cw / 2;
+    let lastLow: { c: number; w: number } | null = null;
+    let lastUp: { c: number; w: number } | null = null;
+    const clear = (c: number, w: number, o: { c: number; w: number } | null) => !o || Math.abs(c - o.c) >= (w + o.w) / 2 + 4;
+    for (const p of places) {
+      // On the stage the full names (or short ones) at the heading's size; a worth at 20 px or more.
+      const worth = state.worth.has(p);
+      const text = worth ? worthText(p) : onStage && head.full ? sentence(placeName(p)) : placeShort(p);
+      let px = !onStage ? PHONE_TYPE : worth ? head.placePx : head.full ? head.fullPx : head.placePx;
+      let w = measure(text, px);
+      const c = centre(p);
+      let upper = false;
+      if (!clear(c, w, lastLow)) {
+        if (clear(c, w, lastUp)) upper = true;
+        else {
+          // No room on either line (very long worths side by side): the smallest size that fits.
+          px = fitSize(text, px, 12, Math.max(8, 2 * (c - (lastLow ? lastLow.c + lastLow.w / 2 : 0)) - 8), measure) ?? 12;
+          w = measure(text, px);
+        }
+      }
+      if (upper) lastUp = { c, w };
+      else lastLow = { c, w };
+      labels.push({ p, text, w, px, upper });
+    }
+    const shown = periods.filter((g) => {
+      const x0 = L.x(g.from);
+      const x1 = L.x(g.to) + cw;
+      if (!onStage && measure(g.name, PHONE_TYPE) > x1 - x0 - 2) return false;
+      return !labels.some((h) => h.upper && centre(h.p) + h.w / 2 > x0 && centre(h.p) - h.w / 2 < x1);
+    });
+    return { labels, periods: shown };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onStage, cw, measure, scene, state.worth, head]);
 
   const missText = missNote ? missNote.text : '';
   const missPx = onStage ? Math.min(30, Math.max(17, Math.round(14 * K))) : 14;
@@ -345,8 +421,8 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
     <div
       ref={stageRef}
       data-board-fit="stage"
-      className={`relative w-full overflow-hidden select-none font-display text-ink ${onStage ? 'bg-paper' : size === 'compact' ? 'h-[15rem] sm:h-[18rem]' : 'h-[21rem] sm:h-[24rem]'}`}
-      style={onStage ? { width: '100%', height: 'var(--board-h, 24rem)' } : undefined}
+      className={`relative w-full overflow-hidden select-none font-display text-ink ${onStage ? 'bg-paper' : ''}`}
+      style={{ width: '100%', height: `var(--board-h, ${onStage ? '24rem' : size === 'compact' ? '15rem' : '21rem'})` }}
       role="img"
       aria-label={`Place value chart: ${scene.title}`}
     >
@@ -372,7 +448,7 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
             style={{ height: L.headerH }}
             aria-hidden="true"
           >
-            {periods.map((g) => {
+            {phoneHead.periods.map((g) => {
               const x0 = L.x(g.from);
               const span = L.x(g.to) + cw - x0;
               const px = head.periodSize.get(g.name) ?? 13;
@@ -393,45 +469,57 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
                 </div>
               );
             })}
-            {places.map((p) => {
-              const worth = state.worth.has(p);
-              const px = worth ? head.worthSize.get(p) : head.full ? head.fullPx : head.placePx;
-              return (
-                <div
-                  key={'h' + p}
-                  title={sentence(placeName(p))}
-                  className={`absolute whitespace-nowrap text-center font-extrabold ${lit.has(p) ? 'text-topic-number-deep' : 'text-ink'}`}
-                  style={{ left: L.x(p), width: cw, bottom: Math.round(L.headerH * 0.08), fontSize: px, lineHeight: 1.15, transition: 'color 300ms' }}
-                >
-                  {worth ? worthText(p) : head.full ? sentence(placeName(p)) : placeShort(p)}
-                </div>
-              );
-            })}
+            {phoneHead.labels.map((h) => (
+              <div
+                key={'h' + h.p}
+                title={sentence(placeName(h.p))}
+                className={`absolute whitespace-nowrap text-center font-extrabold ${lit.has(h.p) ? 'text-topic-number-deep' : 'text-ink'}`}
+                style={{
+                  left: L.x(h.p) + cw / 2 - h.w / 2, width: h.w, fontSize: h.px, lineHeight: 1.15, transition: 'color 300ms',
+                  ...(h.upper ? { top: Math.round(L.headerH * 0.06) } : { bottom: Math.round(L.headerH * 0.08) }),
+                }}
+              >
+                {h.text}
+              </div>
+            ))}
+            {scene.sumColumn && (
+              <div
+                className="absolute whitespace-nowrap text-center font-extrabold text-topic-number-deep"
+                style={{ left: sumX, width: L.sumW, bottom: Math.round(L.headerH * 0.08), fontSize: head.full ? head.fullPx : head.placePx, lineHeight: 1.15 }}
+              >
+                Sum
+              </div>
+            )}
           </div>
         ) : (
           <div ref={headRef} className="absolute left-0 right-0 top-0 z-10 bg-canvas/95 font-sans" style={{ height: L.headerH }} aria-hidden="true">
-            {periods.map((g) => (
+            {phoneHead.periods.map((g) => (
               <div
                 key={g.name}
-                className="absolute whitespace-nowrap text-center font-sans font-bold uppercase tracking-wide text-ink-muted border-b border-line"
-                style={{ left: L.x(g.from), width: L.x(g.to) + cw - L.x(g.from), top: 2, fontSize: head.periodSize.get(g.name), lineHeight: 1.3 }}
+                className="absolute whitespace-nowrap text-center font-sans font-bold text-ink-muted border-b border-line"
+                style={{ left: L.x(g.from), width: L.x(g.to) + cw - L.x(g.from), top: 2, fontSize: PHONE_TYPE, lineHeight: 1.15 }}
               >
                 {g.name}
               </div>
             ))}
-            {places.map((p) => {
-              const worth = state.worth.has(p);
-              return (
-                <div
-                  key={'h' + p}
-                  title={sentence(placeName(p))}
-                  className={`absolute whitespace-nowrap text-center font-sans font-extrabold ${lit.has(p) ? 'text-action' : 'text-ink-muted'}`}
-                  style={{ left: L.x(p), width: cw, top: Math.round(L.headerH * 0.45), fontSize: worth ? head.worthSize.get(p) : Math.round(cw * 0.36), lineHeight: 1.2, transition: 'color 300ms' }}
-                >
-                  {worth ? worthText(p) : placeShort(p)}
-                </div>
-              );
-            })}
+            {phoneHead.labels.map((h) => (
+              <div
+                key={'h' + h.p}
+                title={sentence(placeName(h.p))}
+                className={`absolute whitespace-nowrap text-center font-sans font-extrabold ${lit.has(h.p) ? 'text-action' : 'text-ink-muted'}`}
+                style={{ left: L.x(h.p) + cw / 2 - h.w / 2, width: h.w, top: h.upper ? 2 : PHONE_ROW_H + 2, fontSize: h.px, lineHeight: 1.15, transition: 'color 300ms' }}
+              >
+                {h.text}
+              </div>
+            ))}
+            {scene.sumColumn && (
+              <div
+                className="absolute whitespace-nowrap text-center font-sans font-extrabold text-ink-muted"
+                style={{ left: sumX, width: L.sumW, top: PHONE_ROW_H + 2, fontSize: PHONE_TYPE, lineHeight: 1.15 }}
+              >
+                Sum
+              </div>
+            )}
           </div>
         )}
         {/* The rows (moved by the camera). */}
@@ -467,7 +555,7 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
               const done = state.focusRow !== r.id && r.block < (rows.get(state.focusRow ?? '')?.block ?? 0);
               const dot = Math.max(5, Math.round(5 * K));
               return (
-                <div key={r.id} style={{ opacity: peek.has(r.id) ? 0 : done ? 0.5 : 1, transition: 'opacity 600ms' }}>
+                <div key={r.id} style={{ opacity: peek.has(r.id) ? 0 : state.outs.has(r.id) ? 0.45 : done ? 0.5 : 1, transition: 'opacity 600ms' }}>
                   {r.op && state.visible.has('op:' + r.id) && (
                     <div data-deco={'op:' + r.id} className="absolute flex items-center justify-center font-bold text-ink" style={{ left: 0, top: y, width: L.gutter, height: ch, fontSize: font * 0.85 }}>
                       {r.op}
@@ -508,6 +596,17 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
                       ✓
                     </div>
                   )}
+                  {state.tallies.has(r.id) && (
+                    <div data-tally={r.id} className="absolute flex items-center justify-center font-bold tabular-nums text-topic-number-deep" style={{ left: sumX, top: y, width: L.sumW, height: ch, fontSize: font }}>
+                      {state.tallies.get(r.id)}
+                    </div>
+                  )}
+                  {state.outs.has(r.id) && (() => {
+                    const ps = r.cells.map((c) => c.place);
+                    const x1 = L.x(Math.max(...ps)) - 2 * K;
+                    const x2 = L.x(Math.min(...ps)) + cw + 2 * K;
+                    return <div data-out={r.id} aria-hidden="true" className="absolute rounded-full bg-ink" style={{ left: x1, width: x2 - x1, top: y + ch / 2 - lineW / 2, height: lineW }} />;
+                  })()}
                 </div>
               );
             })}
@@ -522,6 +621,23 @@ export default function PlaceBoard({ scene, cursor, cursorKey, animate, reducedM
                   style={{ left: L.x(mk.place), top: y, width: cw, height: lane, fontSize: smallFont, lineHeight: 1 }}
                 >
                   {mk.text}
+                </div>
+              );
+            })}
+            {/* The tray: digits waiting to be placed (dim once used). */}
+            {scene.tray && L.trayH > 0 && scene.tray.map((d, i) => {
+              const n = scene.tray?.length ?? 0;
+              const step = Math.min(cw * 1.1, (L.width - 8 * K) / Math.max(1, n));
+              const left = Math.max(0, (gridLeft + gridRight) / 2 - (step * n) / 2) + i * step + (step - cw * 0.9) / 2;
+              const used = state.trayUsed.has(i);
+              return (
+                <div
+                  key={'tray' + i}
+                  data-cell={'tray:' + i}
+                  className="absolute flex items-center justify-center rounded-xl border-2 border-line bg-card font-bold tabular-nums text-ink"
+                  style={{ left, top: L.trayY, width: cw * 0.9, height: L.trayH, fontSize: font, opacity: used ? 0.3 : 1, transition: 'opacity 400ms' }}
+                >
+                  {d}
                 </div>
               );
             })}

@@ -184,6 +184,7 @@ function SessionStory({ state }: { state: StoryState }) {
   const revealed = answeredAtAll && !retryOpen;
   const lastCorrect = praised || state === 'review';
   const [hintLevel, setHintLevel] = useState(state === 'hint' ? 1 : miss ? 1 : 0);
+  const [paneLesson, setPaneLesson] = useState(false);
   const view = resultView(lastCorrect, retry, { lesson: state === 'shown', steps: question.stepByStep.length > 0 });
   const reviewing = state === 'review';
 
@@ -278,6 +279,7 @@ function SessionStory({ state }: { state: StoryState }) {
           }
           side={
             <SidePane
+              stick={revealed}
               sparky={
                 <>
                   <SparkySays mood={praised ? 'happy' : 'thinking'} caption={caption} />
@@ -285,7 +287,7 @@ function SessionStory({ state }: { state: StoryState }) {
                 </>
               }
               pane={
-                <WorkPaneDock stick={revealed}>
+                <WorkPaneDock stick={revealed} wide={paneLesson}>
                   <WorkPane
                     key={question.id}
                     question={question}
@@ -293,6 +295,7 @@ function SessionStory({ state }: { state: StoryState }) {
                     mode="practice"
                     hintLevel={hintLevel}
                     onHintLevelUp={setHintLevel}
+                    onLessonChange={setPaneLesson}
                   />
                 </WorkPaneDock>
               }

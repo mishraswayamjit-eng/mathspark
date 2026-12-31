@@ -35,8 +35,23 @@ import { answeredAt, assembleLesson, beatWriting, close, keyedIs, numbersIn, wri
 export { numbersIn };
 export type { LivingLesson };
 
-/** Chapters (topic-tree nodes) whose questions get the equations board. */
-export const FLOW_NODES: ReadonlySet<string> = new Set(['gr5_equations']);
+/**
+ * Chapters (topic-tree nodes) whose questions get the equations board. Equations is its own
+ * chapter. In the others it serves only an equation the lesson solves, and only when no
+ * other board serves the question: it is tried last (src/lib/living/registry.ts).
+ * Triangles stays closed for now: it has no lesson of its own on the Living Maths home, so
+ * opening it would point its topic page at the equations board instead of geometry.
+ */
+export const FLOW_NODES: ReadonlySet<string> = new Set([
+  'gr5_equations',
+  'gr5_squares',
+  'gr5_bodmas',
+  'gr5_algebra',
+  'gr5_fractions',
+  'gr5_percentage',
+  'gr5_angles',
+  'gr5_area',
+]);
 
 /** On unless switched off with LIVING_MATHS=off. */
 export function livingMathsOn(): boolean {
@@ -45,6 +60,9 @@ export function livingMathsOn(): boolean {
 
 /** Only maths characters: a line the lesson writes as an equation. */
 const MATHS_ONLY = /^[0-9a-zA-Z+−\-().\s=]+$/;
+
+/** An equation line may also take the square root of its unknown ("√x + 10 = 22"). */
+const EQUATION_ONLY = /^[0-9a-zA-Z+−\-().\s=√]+$/;
 
 /** "5 × c" → "5c", "S × 10" → "10S": a number times the letter, written the usual way. */
 export function tidyEquation(text: string): string {
@@ -84,7 +102,7 @@ export function livingFromLesson(
   for (const w of writesOf(beats)) {
     if (answered >= 0 && w.beat > answered) break;
     const equation = tidyEquation(w.text);
-    if (!equation.includes('=') || !MATHS_ONLY.test(equation) || !/[a-zA-Z]/.test(equation)) continue;
+    if (!equation.includes('=') || !EQUATION_ONLY.test(equation) || !/[a-zA-Z]/.test(equation)) continue;
     const input = { id: questionId, equation, firstSay: beats[w.beat].say };
     const plain = buildLinearScene(input);
     // There must be something to solve: not a line that is already the answer.

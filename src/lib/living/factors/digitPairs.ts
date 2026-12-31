@@ -9,6 +9,10 @@
  *            the ones between picked out and counted; the check divides by one of them
  *   even     "How many factors of 120 are even?": the pairs, 8 × 2 = 16, the few odd ones,
  *            16 − 4 = 12; the even factors in order are the check
+ *   most     "84 chocolates shared equally, more than 5 each: the most friends?": the pairs;
+ *            the smallest share above 5 is 6, and its partner is 14; "84 ÷ 6 = 14" is
+ *            ringed; the check is the next factor up, "84 ÷ 21 = 4", only 4 each
+ *            (design/living-maths/boards/mixed-round3.md)
  *
  * A square number (one factor pairs with itself) is refused: the lessons count those
  * differently. Every number is worked out exactly; no model is called. Checked again, apart
@@ -19,7 +23,12 @@ import type { RowToken } from './types';
 import { tokenKey, type DigitFrame, type DigitLine, type DigitRow, type DigitScene } from './digitTypes';
 import { hash, listOf, refuse, row, tok, WORD } from './digitWords';
 
-export type PairsAsk = { kind: 'count' } | { kind: 'between'; above: number; below: number } | { kind: 'even' };
+export type PairsAsk =
+  | { kind: 'count' }
+  | { kind: 'between'; above: number; below: number }
+  | { kind: 'even' }
+  /** The most equal groups when each group must get more than `more`. */
+  | { kind: 'most'; more: number };
 
 export interface PairsInput {
   id: string;
@@ -189,6 +198,34 @@ export function buildPairs(input: PairsInput): DigitScene {
       from: { [tokenKey('c', 'N')]: ['n:n0'], [tokenKey('c', 'D')]: [tokenKey('pk', 'n' + (picked.length - 1))] },
       tick: 'c',
     });
+  } else if (ask.kind === 'most') {
+    if (!Number.isInteger(ask.more) || ask.more < 1) refuse('no whole number each must be more than');
+    // More groups means fewer each: the smallest share above the rule, and its partner.
+    const share = factors.find((x) => x > ask.more);
+    if (share === undefined || share === N) refuse(`no share more than ${ask.more} leaves two groups or more`);
+    const g = N / share;
+    const next = factors.find((x) => x > g);
+    if (next === undefined) refuse('no bigger number of groups to check');
+    const q = N / next;
+    answer = g;
+    end.push({
+      say: `In each pair, one number can be how many groups, and the other is how many each group gets. More groups means fewer in each, so we want the smallest share that is more than ${ask.more}. That is ${share}, and its partner is ${g}.`,
+      lift: [factorAt.get(share)!, factorAt.get(g)!],
+    });
+    rows.push(row('res', 'result', 'n0', N, [tok('N', N, 'num'), tok('dv', '÷', 'op'), tok('s', share, 'num'), tok('eq', '=', 'op'), tok('v', g, 'num')]));
+    end.push({
+      say: `${N} shared out, ${share} in each group: ${N} divided by ${share} is ${g} groups. So ${g} is the most.`,
+      rows: ['res'],
+      from: { [tokenKey('res', 'N')]: ['n:n0'], [tokenKey('res', 's')]: [factorAt.get(share)!], [tokenKey('res', 'v')]: [factorAt.get(g)!] },
+      ringRow: 'res',
+    });
+    rows.push(row('c', 'check', 'n0', next, [tok('N', N, 'num'), tok('dv', '÷', 'op'), tok('D', next, 'num'), tok('eq', '=', 'op'), tok('Q', q, 'num')]));
+    check.push({
+      say: `Check the next factor up, ${next}: ${N} divided by ${next} is only ${q} each, and ${q} is not more than ${ask.more}.`,
+      rows: ['c'],
+      from: { [tokenKey('c', 'N')]: ['n:n0'], [tokenKey('c', 'D')]: [factorAt.get(next)!] },
+      tick: 'c',
+    });
   } else {
     const odd = factors.filter((x) => x % 2 === 1);
     const even = factors.filter((x) => x % 2 === 0);
@@ -214,7 +251,7 @@ export function buildPairs(input: PairsInput): DigitScene {
     board: 'factors',
     goal: 'digits',
     id: input.id,
-    title: ask.kind === 'count' ? `How many factors does ${N} have?` : ask.kind === 'even' ? `Even factors of ${N}` : `Factors of ${N} from ${ask.above + 1} to ${ask.below - 1}`,
+    title: ask.kind === 'count' ? `How many factors does ${N} have?` : ask.kind === 'most' ? `The most equal groups of ${N}, more than ${ask.more} each` : ask.kind === 'even' ? `Even factors of ${N}` : `Factors of ${N} from ${ask.above + 1} to ${ask.below - 1}`,
     mode: 'pairs',
     divisor: N,
     factorAsk: ask,

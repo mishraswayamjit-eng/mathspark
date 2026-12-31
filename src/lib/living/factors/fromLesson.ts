@@ -14,13 +14,14 @@
  * It is used only when every one of these holds:
  *   - the lesson names what it finds and the two numbers ("HCF of 56 and 48 = ?",
  *     "Find the LCM of 18 and 8"), or it writes exactly two prime lines and talks about
- *     exactly one of the H C F and the L C M ("39 − 3 = 36 ... their H C F");
+ *     the H C F or the L C M ("39 − 3 = 36 ... their H C F"; both, when it works out both);
  *   - the lesson already teaches with prime factors (a factor tree or a prime line), or,
  *     for a small LCM, lists multiples (owner's choice: trees for small LCMs too);
  *   - its own prime lines agree with the trees; its working starts before its answer
  *     (a lesson that answers first gets no scene);
  *   - the scene's value is the keyed answer, or the lesson itself writes that value
- *     ("2 × 3 × 3 = 18") before its own checked ending takes over;
+ *     ("2 × 3 × 3 = 18", else the last step of its own multiplication, "16 × 9 = 144")
+ *     before its own checked ending takes over;
  *   - the scene passes every truth rule (factorProblems).
  * Otherwise the ordinary lesson plays. Nothing here grades, scores or saves.
  */
@@ -96,6 +97,15 @@ function writesValue(value: number): (text: string) => boolean {
   };
 }
 
+/** The last step of the lesson's own multiplication: "24 × 5 = 120", "16 × 9 = 144" (true, whole numbers). */
+function multipliesTo(value: number): (text: string) => boolean {
+  return (text) => {
+    const m = /^(\d+(?:\s*×\s*\d+)+)\s*=\s*([\d,]+)$/.exec(text.trim());
+    if (!m || Number(m[2].replace(/,/g, '')) !== value) return false;
+    return product(m[1].split('×').map((s) => Number(s.trim()))) === value;
+  };
+}
+
 export function factorsFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<FactorScene> | null {
   const answered = answeredAt(beats);
   const before = (beat: number) => answered < 0 || beat < answered;
@@ -127,9 +137,11 @@ export function factorsFromLesson(questionId: string, beats: TeachBeat[], correc
     const said = beats.map((b) => b.say).join(' ');
     const h = /\bH C F\b|\bhighest common factor\b/i.test(said);
     const l = /\bL C M\b|\blowest common multiple\b/i.test(said);
-    if (h === l) return null;
+    if (!h && !l) return null;
     numbers = [distinct[0], distinct[1]];
-    goals = [h ? 'hcf' : 'lcm'];
+    // Both talked about ("LCM − 13 × HCF, for 45 and 54"): both are found, and the lesson
+    // takes over from whichever it writes first.
+    goals = h && l ? ['hcf', 'lcm'] : [h ? 'hcf' : 'lcm'];
   }
   const nums: number[] = numbers;
   // Prime lines for any other number (a third number, a helper split) mean another method.
@@ -169,6 +181,8 @@ export function factorsFromLesson(questionId: string, beats: TeachBeat[], correc
     } else {
       // The lesson takes it from the value to the keyed answer itself.
       reached = beatWriting(beats, startBeat, writesValue(value));
+      // Else the last step of the lesson's own multiplication: "16 × 9 = 144".
+      if (reached < 0) reached = beatWriting(beats, startBeat, multipliesTo(value));
       if (reached < 0 || (answered >= 0 && reached > answered)) continue;
       const last = answers[answers.length - 1];
       if (reached === beats.length - 1 && !(last !== undefined && close(last, value))) continue;

@@ -240,6 +240,14 @@ export function useVoiceLoop(send: (text: string) => Promise<string | null>) {
         return;
       }
       if (failed) {
+        // The listening service did not answer (busy, or the network). If this browser can
+        // listen by itself, use that for the rest of this chat and ask for the line once more.
+        if (window.SpeechRecognition || window.webkitSpeechRecognition) {
+          serverEarsRef.current = false;
+          setNotice('I missed that. Please say it once more.');
+          listenRef.current();
+          return;
+        }
         setNotice("I couldn't hear that properly, so I've stopped listening. Tap the mic to try again.");
         stop();
         return;

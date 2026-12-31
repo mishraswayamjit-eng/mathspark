@@ -34,6 +34,8 @@
 import type { BaseFrame, SceneBase } from '../scene';
 import type { StepAsk } from '../types';
 import type { FactorScene, RowToken } from './types';
+import type { RowsScene } from './rowsTypes';
+import type { SieveScene, StripScene } from './divTypes';
 
 /** A number on the board as digit tiles. */
 export interface DigitNum {
@@ -179,17 +181,22 @@ export interface DigitScene extends SceneBase {
   /** solve: every way of filling the hidden digits that fits, in the order written. */
   solutions?: Array<Record<string, number>>;
   /** pairs: what is asked about the factors. */
-  factorAsk?: { kind: 'count' } | { kind: 'between'; above: number; below: number } | { kind: 'even' };
-  /** The value the scene ends on: the number that passes (which), the digit in the stars (missing), the number to add or take away (nudge), the digit, count or sum (solve), the count (pairs). */
+  factorAsk?: { kind: 'count' } | { kind: 'between'; above: number; below: number } | { kind: 'even' } | { kind: 'most'; more: number };
+  /** The value the scene ends on: the number that passes (which), the digit in the stars (missing), the number to add or take away (nudge), the digit, count or sum (solve), the count (pairs; for 'most', the most groups). */
   answer: number;
   lines: DigitLine[];
 }
 
 /** Any scene the factor tree board draws. */
-export type FactorBoardScene = FactorScene | DigitScene;
+export type FactorBoardScene = FactorScene | DigitScene | RowsScene | StripScene | SieveScene;
 
 export function isDigitScene(scene: FactorBoardScene): scene is DigitScene {
   return scene.goal === 'digits';
+}
+
+/** The prime-rows scene: three or four numbers, or two too big for the Venn (rowsTypes.ts). */
+export function isRowsScene(scene: FactorBoardScene): scene is RowsScene {
+  return scene.goal === 'rows';
 }
 
 /** The hidden digit in a pattern. */

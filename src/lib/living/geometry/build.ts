@@ -26,8 +26,8 @@ export interface GeoInput {
   asks: 'area' | 'perimeter' | null;
 }
 
-const W = 340;
-const H = 150;
+export const W = 340;
+export const H = 150;
 /** Where a rectangle or a boxed triangle is drawn: the stage less room for a label on every side. */
 const RECT_BOX = { x: 50, y: 22, w: 240, h: 104 };
 const TRI_BOX = { x: 44, y: 22, w: 252, h: 104 };
@@ -57,7 +57,7 @@ export function buildGeoScene(input: GeoInput): GeoScene | null {
 // ── Shared pieces ─────────────────────────────────────────────────────────────
 
 /** Writes a scene's lines; token ids are unique across the scene. */
-class Writer {
+export class Writer {
   lines: GeoLine[] = [{ frames: [] }];
   private n = 0;
   constructor(readonly fractions: boolean) {}
@@ -87,14 +87,14 @@ class Writer {
   }
 }
 
-function num(id: string, v: Q): RowPiece {
+export function num(id: string, v: Q): RowPiece {
   return { id, v };
 }
-function op(id: string, s: '+' | '−' | '×' | '÷' | '='): RowPiece {
+export function op(id: string, s: '+' | '−' | '×' | '÷' | '='): RowPiece {
   return { id, s };
 }
 /** "a + b + c" as row pieces, with the ids of the numbers. */
-function chain(w: Writer, values: Q[], sign: '+' | '−' | '×', prefix: string): { pieces: RowPiece[]; ids: string[]; ops: string[] } {
+export function chain(w: Writer, values: Q[], sign: '+' | '−' | '×', prefix: string): { pieces: RowPiece[]; ids: string[]; ops: string[] } {
   const pieces: RowPiece[] = [];
   const ids: string[] = [];
   const ops: string[] = [];
@@ -111,22 +111,22 @@ function chain(w: Writer, values: Q[], sign: '+' | '−' | '×', prefix: string)
   return { pieces, ids, ops };
 }
 
-function scene(
+export function scene(
   id: string, kind: GeoKind, title: string, w: Writer, stage: GeoScene['stage'], claims: Claim[], rules: number[],
   result: GeoScene['result'], scale: GeoScene['scale'],
 ): GeoScene {
   return { board: 'geometry', id: 'geo-' + id, title, kind, scale, fractions: w.fractions, stage, lines: w.lines, claims, rules, result };
 }
 
-const IDENTITY = { ox: 0, oy: 0, sx: 1, sy: 1 };
+export const IDENTITY = { ox: 0, oy: 0, sx: 1, sy: 1 };
 
-function listSaid(values: string[]): string {
+export function listSaid(values: string[]): string {
   if (values.length <= 1) return values.join('');
   return values.slice(0, -1).join(', ') + ' and ' + values[values.length - 1];
 }
 
 /** The turn that asks how big the whole turn is. */
-function meterAsk(total: 90 | 180, prompt: string, ifNot: string): GeoAsk {
+export function meterAsk(total: 90 | 180, prompt: string, ifNot: string): GeoAsk {
   const choices = ['90°', '180°', '360°'];
   const answer = total === 90 ? 0 : 1;
   const miss: GeoAsk['miss'] = {};
@@ -441,7 +441,7 @@ function buildAngleSum(id: string, f: TriangleFigure): GeoScene | null {
  * thin or very flat shape is widened (or heightened) to a sketch so its labels and pieces stay readable.
  * `keepExact` keeps it to scale whatever its shape (rows of unit squares are only drawn to scale).
  */
-function fit(a: Q, b: Q, box: { x: number; y: number; w: number; h: number }, minW: number, minH: number, keepExact = false) {
+export function fit(a: Q, b: Q, box: { x: number; y: number; w: number; h: number }, minW: number, minH: number, keepExact = false) {
   const an = toNumber(a);
   const bn = toNumber(b);
   const s = Math.min(box.w / an, box.h / bn);
@@ -860,10 +860,10 @@ function buildTriArea(id: string, f: TriangleFigure): GeoScene | null {
     [2], { measure: 'res', value: area, family: 'area', unit }, placed.exact ? 'exact' : 'sketch');
 }
 
-function round3(x: number): number {
+export function round3(x: number): number {
   return Math.round(x * 1000) / 1000;
 }
 
-function dist(a: Pt, b: Pt): number {
+export function dist(a: Pt, b: Pt): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1]);
 }

@@ -198,12 +198,15 @@ describe('bar recipes and truth rules', () => {
 // profit and loss 13, speed 0). Change, total-cost and unit-conversion questions keep their table
 // lessons, and journeys keep theirs, by owner decision. A drop below these floors means a recipe broke.
 const CHAPTER_FLOOR: Record<string, number> = {
-  gr5_percentage: 145,
+  gr5_percentage: 150,
   gr5_variation: 58,
   gr5_measurement: 30,
-  gr5_interest: 70,
-  gr5_profitloss: 12,
+  gr5_interest: 95,
+  gr5_profitloss: 14,
   gr5_speed: 0,
+  // The money and mixed recipes (29 Dec 2026, branch lm-bar): interest 100, percentage 154,
+  // profit and loss 15, mixed 20 served; floors per recipe in livingBarMoney.test.ts.
+  gr5_mixed: 18,
 };
 
 describe('Grade 5 bar chapters: every question with a lesson', () => {
@@ -217,9 +220,9 @@ describe('Grade 5 bar chapters: every question with a lesson', () => {
       if (!lesson) continue;
       counts[node].lessons++;
       const keyed = correctText(q);
-      const living = barFromLesson(q.id, lesson.beats, keyed);
+      const living = barFromLesson(q.id, lesson.beats, keyed, node);
       if (!living) {
-        if (process.env.BAR_DEBUG) misses.push(`${node} ${q.id}: ${whyNotBar(q.id, lesson.beats, keyed)}`);
+        if (process.env.BAR_DEBUG) misses.push(`${node} ${q.id}: ${whyNotBar(q.id, lesson.beats, keyed, node)}`);
         continue;
       }
       counts[node].made++;
