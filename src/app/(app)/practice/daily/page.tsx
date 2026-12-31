@@ -329,7 +329,7 @@ export default function DailyChallengePage() {
             </Note>
 
             {monthTheme && (
-              <span className="justify-self-start rounded-full bg-soft px-4 py-1.5 border-2 border-line text-caption font-extrabold text-ink">
+              <span className="justify-self-start rounded-full bg-soft px-4 py-1.5 border-outline border-line text-caption font-extrabold text-ink">
                 {monthTheme}
               </span>
             )}
@@ -411,7 +411,7 @@ export default function DailyChallengePage() {
 
             {/* Fun fact */}
             {challenge?.funFact && (
-              <div className="bg-card rounded-card px-4 py-3 border-2 border-line w-full">
+              <div className="bg-card rounded-card px-4 py-3 border-outline border-line shadow-card w-full">
                 <p className="text-label font-extrabold text-ink-muted mb-1 inline-flex items-center gap-1.5">
                   <Icon name="lightbulb" size={20} tone="hint" /> Fun fact
                 </p>
@@ -479,10 +479,10 @@ export default function DailyChallengePage() {
                 key={i}
                 className={`block rounded-full ${
                   i < doneCount
-                    ? 'h-3 border-2 border-[color:var(--fill-outline)] bg-action'
+                    ? 'h-3 border-2 border-[color:var(--fill-outline)] bg-action [box-shadow:var(--practice-track-done-edge)]'
                     : i === currentIdx
-                      ? 'h-[18px] border-[2.5px] border-line-strong bg-hl'
-                      : 'h-3 border-2 border-line bg-card'
+                      ? 'h-[18px] border-[length:var(--practice-track-now-outline)] border-line-strong bg-hl [box-shadow:var(--practice-track-now-edge)]'
+                      : 'h-3 border-[length:var(--practice-track-outline)] border-line bg-[color:var(--practice-track-rest)]'
                 }`}
               />
             ))}
@@ -504,7 +504,7 @@ export default function DailyChallengePage() {
             onAnswer={handleAnswer}
             footerSlot={answered ? (
               <div
-                className={`rounded-card border-2 p-4 tab:p-5 grid gap-3 animate-card-pop ${
+                className={`rounded-card border-outline p-4 tab:p-5 grid gap-3 animate-card-pop ${
                   isCorrect ? 'bg-success-soft border-success/40' : 'bg-retry-soft border-retry/40'
                 }`}
               >
@@ -513,7 +513,7 @@ export default function DailyChallengePage() {
                     <div className="animate-sparky-dance flex-shrink-0">
                       <Sparky mood="celebrating" size={52} />
                     </div>
-                    <p role="status" className="flex-1 font-display text-title tab:text-heading text-success">{PRAISE[currentIdx % PRAISE.length]}</p>
+                    <p role="status" className="flex-1 font-display text-title tab:text-heading text-[color:var(--practice-line-good)]">{PRAISE[currentIdx % PRAISE.length]}</p>
                   </div>
                 ) : (
                   <>
@@ -521,7 +521,7 @@ export default function DailyChallengePage() {
                       <div className="flex-shrink-0">
                         <Sparky mood="encouraging" size={52} />
                       </div>
-                      <p role="status" className="flex-1 font-display text-title tab:text-heading text-retry">
+                      <p role="status" className="flex-1 font-display text-title tab:text-heading text-[color:var(--practice-line-retry)]">
                         Not quite! Let&apos;s think about this together.
                       </p>
                     </div>
@@ -572,7 +572,7 @@ export default function DailyChallengePage() {
               )}
               {/* Month theme */}
               {monthTheme && (
-                <span className="justify-self-start rounded-full bg-soft px-3 py-1 border-2 border-line text-caption font-extrabold text-ink">
+                <span className="justify-self-start rounded-full bg-soft px-3 py-1 border-outline border-line text-caption font-extrabold text-ink">
                   {monthTheme}
                 </span>
               )}
