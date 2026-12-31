@@ -113,7 +113,7 @@ export default function ConceptTrainerRunner() {
               lead={
                 <span className="relative inline-grid">
                   <TopicSticker family={look.family} icon={look.icon} size="sm" />
-                  <span className="absolute -bottom-1.5 -right-2 min-w-[26px] h-[26px] px-1 rounded-full bg-card border-2 border-line-strong grid place-items-center font-display text-label text-ink" aria-hidden="true">
+                  <span className="absolute -bottom-1.5 -right-2 min-w-[26px] h-[26px] px-1 rounded-full bg-card border-2 border-[color:var(--color-sticker-edge)] grid place-items-center font-display text-label text-ink" aria-hidden="true">
                     {mod.number}
                   </span>
                 </span>

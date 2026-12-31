@@ -422,7 +422,7 @@ export default function ConceptMapPage() {
                         <li key={node.id} className="relative flex items-center gap-2">
                           <span
                             aria-hidden="true"
-                            className="relative z-[1] w-8 h-8 shrink-0 rounded-full border-2 border-line-strong bg-card grid place-items-center text-caption font-extrabold text-ink"
+                            className="relative z-[1] w-8 h-8 shrink-0 rounded-full border-2 border-[color:var(--color-sticker-edge)] bg-card grid place-items-center text-caption font-extrabold text-ink"
                           >
                             {i + 1}
                           </span>

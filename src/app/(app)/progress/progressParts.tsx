@@ -15,7 +15,7 @@ export interface WeekDay {
 // --hatch-line, 0 there, and the gaps fill with indigo where --raised is 1).
 const HATCH =
   'bg-action-soft ui-hatch [--hatch-a:var(--color-action)] [--hatch-b:rgb(var(--color-action-rgb)_/_var(--raised))] [--hatch-w:calc(var(--hatch-line)*2/3)] [--hatch-period:7px]';
-// The ink outline of a bar or meter: ink in Notebook, none in Adventure (same width).
+// The ink outline of a bar, the chart's baseline or the meter: ink in Notebook, none in Adventure (same width).
 const OUTLINE = 'border-[color:var(--card-line-strong)]';
 
 /**
@@ -28,7 +28,7 @@ export function WeekChart({ week, label, height = 96 }: { week: WeekDay[]; label
   const summary = week.map((d) => `${d.date} ${d.count}`).join(', ');
   return (
     <figure role="img" aria-label={`${label}: ${summary}`} className="mt-3">
-      <div className="flex items-end gap-1.5 border-b-2 border-line-strong px-0.5" style={{ height: height + 22 }}>
+      <div className={`flex items-end gap-1.5 border-b-2 ${OUTLINE} px-0.5`} style={{ height: height + 22 }}>
         {week.map(({ date, count }, i) => (
           <div key={`${date}-${i}`} className="flex-1 min-w-0 h-full flex flex-col items-center justify-end gap-1">
             <span className="text-caption font-extrabold text-ink leading-none min-h-[14px]">
@@ -97,25 +97,30 @@ export function StatChip({ icon, tone, children }: { icon: IconName; tone: IconT
   );
 }
 
-/** A pencil squiggle for the laptop page corner (decoration only). */
+/**
+ * A pencil squiggle for the laptop page corner (decoration only). The wrapper
+ * follows --doodle-display: no box in Notebook, hidden in Adventure.
+ */
 export function PageDoodle({ className = '' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 120 56"
-      width={120}
-      height={56}
-      aria-hidden="true"
-      focusable="false"
-      className={`hidden lap:block absolute text-ink-muted/50 pointer-events-none ${className}`}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      filter="url(#rough)"
-    >
-      <path d="M6 30c12-16 22-18 28-6s14 14 22 0 16-16 24-2 12 12 22-4" />
-      <path d="m96 12 10 6-9 7" />
-    </svg>
+    <span aria-hidden="true" className="[display:var(--doodle-display)]">
+      <svg
+        viewBox="0 0 120 56"
+        width={120}
+        height={56}
+        aria-hidden="true"
+        focusable="false"
+        className={`hidden lap:block absolute text-ink-muted/50 pointer-events-none ${className}`}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2.2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        filter="url(#rough)"
+      >
+        <path d="M6 30c12-16 22-18 28-6s14 14 22 0 16-16 24-2 12 12 22-4" />
+        <path d="m96 12 10 6-9 7" />
+      </svg>
+    </span>
   );
 }
