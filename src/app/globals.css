@@ -749,3 +749,23 @@ button {
 }
 .hands-on-shape polygon:focus { outline: none; }
 .hands-on-shape polygon:focus-visible { stroke: var(--color-focus-ring); stroke-width: 4; }
+
+/* ── Adventure motion ──────────────────────────────────────────────────────
+   The motion that belongs to the Adventure look (design/looks/world/tokens.md,
+   Motion), driven by look tokens so Notebook gets none of it: each animation
+   reads a variable that is `none` in Notebook. Only under
+   prefers-reduced-motion: no-preference; transform only; nothing a child reads
+   moves. Sparky's 3.6s bob lives in src/components/Sparky.tsx (its own idle CSS).
+
+   .here-ring, StopMark next   the gold "you are here" mark pulses three times on
+                               arrival (2.4s each), then stays still: --here-pulse */
+@media (prefers-reduced-motion: no-preference) {
+  .here-ring,
+  .shadow-stop-next {
+    animation: var(--here-pulse, none);
+  }
+}
+@keyframes here-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
