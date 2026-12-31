@@ -12,7 +12,8 @@
  *   - the lesson's question line is "Which number is divisible by 12?" and it writes the
  *     numbers to test one by one ("3596", "1452", …), or (Grade 4) it carries the numbers
  *     itself ("Divisible by 3?  7,251  5,123  4,532  8,206"); or it is a pattern with stars,
- *     "7✻✻5 is divisible by 9 (same digit twice)", and the lesson asks for the smallest
+ *     "7✻✻5 is divisible by 9 (same digit twice)" (Grade 4: "8★2★ is divisible by 9", the
+ *     same digit said aloud, or a gap "7 _ 4"), and the lesson asks for the smallest
  *     or the largest digit (never both); or it is "527 × 308 + ? is divisible by 5" (or
  *     "− ?", or 10) and the lesson's first working line multiplies the last digits;
  *   - the lesson already teaches with the same digit rule (a digit sum written for 3 and 9,
@@ -170,13 +171,14 @@ export function digitsFromLesson(questionId: string, beats: TeachBeat[], correct
       start = { beat: first.beat, op: first.op };
       break;
     }
-    const pattern = PATTERN.exec(text);
+    // Grade 4 writes a hidden digit as ★ ("8★2★ is divisible by 9.  ★ = ?") or a gap ("7 _ 4").
+    const pattern = PATTERN.exec(text.replace(/★/g, STAR).replace(/(\d) _ (\d)/g, `$1${STAR}$2`));
     if (pattern) {
       const divisor = Number(pattern[2]);
       const stars = Array.from(pattern[1]).filter((c) => c === STAR).length;
       if (stars === 0) return null;
-      // Several stars must be one digit, and the lesson must say so.
-      if (stars > 1 && !/same digit/i.test(pattern[3])) return null;
+      // Several stars must be one digit, and the lesson must say so (on the line, or as it reads it out).
+      if (stars > 1 && !/same digit/i.test(pattern[3]) && !/\bsame digit\b/i.test(beats[w.beat].say)) return null;
       const upTo = beats.slice(0, answered + 1);
       const words = [...upTo.map((b) => b.say), ...writesOf(upTo).map((x) => x.text)].join(' ');
       const small = /\bsmallest digit\b/i.test(words);
