@@ -6,6 +6,8 @@ import { LookProvider } from '@/lib/look/LookProvider';
 import type { Look } from '@/lib/look/looks';
 import LearnHubView from '@/components/learn/LearnHubView';
 import { learnMap } from '@/components/learn/learnMap';
+import { usesSeaMap } from '@/components/learn/LearnHubWorld';
+import { MAP_ORDER } from '@/components/places/SeaMap';
 import TopicRouteView, { type TopicRouteViewProps } from '@/components/topics/TopicRouteView';
 import { getListedTopics, groupByFamily, isExtraTopic } from '@/components/topics/TopicList';
 import { pickNextTopic, toProgressData, type TopicProgressData } from '@/components/topics/topicStanding';
@@ -115,6 +117,22 @@ describe('Learn hub: the same topics in both looks', () => {
     // Only the current family's island says "here".
     expect((wd.match(/aria-describedby="learn-here-note"/g) || []).length).toBe(1);
     expect(wd).toContain('Your next topic is here');
+  });
+
+  it('uses the shared sea map only when the grade has all five places; otherwise only its own', () => {
+    for (const grade of [2, 3, 4, 5, 6, 7, 8, 9]) {
+      const map = learnMap(grade, null);
+      const wd = inLook('world', createElement(LearnHubView, { grade, progress: null }));
+      const shared = wd.includes('data-sea-map');
+      expect(shared, `Grade ${grade}`).toBe(usesSeaMap(map));
+      expect(shared, `Grade ${grade}`).toBe(map.places.length === 5);
+      // Every family on the list has exactly one island link; no other family has one.
+      const links = hrefs(wd).filter((x) => x.startsWith('#fam-'));
+      expect(links, `Grade ${grade}`).toEqual(
+        (shared ? MAP_ORDER : map.places.map((p) => p.family)).map((f) => `#fam-${f}`),
+      );
+      if (!shared) expect(wd).not.toContain('data-island=');
+    }
   });
 
   it('no progress: no island is "here", and the per-place progress is unknown', () => {

@@ -2,7 +2,7 @@
 
 import { useLook } from '@/lib/look/LookProvider';
 import TopicRouteNotebook, { type TopicRouteProps } from '@/components/topics/TopicRouteNotebook';
-import TopicRouteWorld, { type TopicRouteWorldSlots } from '@/components/topics/TopicRouteWorld';
+import TopicRouteWorld from '@/components/topics/TopicRouteWorld';
 
 // The body of a topic page (its standing card and its stops): one of the three look
 // layouts the plan allows (design/PLAYFUL-WORLD-BUILD-PLAN.md section 2). The page and
@@ -15,13 +15,10 @@ import TopicRouteWorld, { type TopicRouteWorldSlots } from '@/components/topics/
 //   Adventure: TopicRouteWorld (island stops on a dotted sea route; an overview of the
 //     stops from 1180px).
 
-export type TopicRouteViewProps = TopicRouteProps & TopicRouteWorldSlots;
+export type TopicRouteViewProps = TopicRouteProps;
 
 export default function TopicRouteView(props: TopicRouteViewProps) {
   const { look } = useLook();
   if (look === 'world') return <TopicRouteWorld {...props} />;
-  const { scene, island, ...rest } = props;
-  void scene;
-  void island;
-  return <TopicRouteNotebook {...rest} />;
+  return <TopicRouteNotebook {...props} />;
 }

@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import Link from 'next/link';
 import PageHeader from '@/components/ui/PageHeader';
 import { WidePage } from '@/components/ui/PageColumn';
@@ -8,51 +7,35 @@ import { buttonClass } from '@/components/ui/Button';
 import TopicList, { FAMILY_TITLE } from '@/components/topics/TopicList';
 import TopicListSkeleton from '@/components/topics/TopicListSkeleton';
 import { topicFamilyClasses, type TopicFamily } from '@/data/topicColors';
+import PlaceScene, { PlaceEmblem } from '@/components/places/PlaceScene';
+import SeaMap, { MAP_ORDER } from '@/components/places/SeaMap';
 import { LearnSidePane, type LearnHubProps } from '@/components/learn/LearnHubNotebook';
-import { learnMap } from '@/components/learn/learnMap';
-import { FamilyEmblem, HerePin, IslandArt, PlaceArt, SeaMapArt } from '@/components/learn/worldArt';
+import { learnMap, type LearnMap } from '@/components/learn/learnMap';
+import { HerePin } from '@/components/learn/worldArt';
 
 // The Learn tab in the Adventure look (design/looks/world/learn.html). Same data as
 // LearnHubNotebook (the grade and the child's progress), same topics, links, words,
 // order and test ids: the topic rows ARE the shared topic list (TopicList), so Learn
 // and Practise → By topic still list exactly the same topics.
 //
-//   Phone: a sea map of the topic families (three islands, then two), the Living Maths
-//     card (Grade 5), then the topic rows by family, each family under a band with its
-//     place; extra practice last.
-//   Tablet: the map's islands in one row, alternately raised and lowered on the route;
-//     the topic rows two to a row.
+//   Phone: a sea map of the topic families, the Living Maths card (Grade 5), then the
+//     topic rows by family, each family under a band with its place; extra practice last.
+//   Tablet: the map's islands in one row; the topic rows two to a row.
 //   Laptop: as tablet, with Sparky's note and what the dots mean beside it (the very
 //     same side pane as Notebook).
 //
-// The map: each island is a link to its family's band further down the page (never to
-// a topic page, so the only links to topics are the rows). The island of the family
-// that holds the topic to do next wears the gold "you are here" pin. Islands are named
-// with the family titles, the same words Notebook shows above each family; place names
-// appear only inside the pictures (owner decision 10.2).
+// The map: each island's label is a link to its family's band further down the page
+// (never to a topic page, so the only links to topics are the rows); its tap area
+// reaches up over the island, so tapping the island works too. The island of the family
+// that holds the topic to do next has the gold "you are here" ring and pin, and its link
+// is described by a hidden "Your next topic is here". Labels are the family titles, the
+// same words Notebook shows above each family; place names appear only inside the
+// pictures (owner decision 10.2). No per-place progress is drawn: Notebook shows none.
 //
-// Slots (decoration, all aria-hidden): `islands`, `bands`, `emblems`, `seaMap`. Each
-// defaults to the pictures in ./worldArt.tsx, which is where the real place art is wired.
-
-export interface LearnHubWorldSlots {
-  /** The island drawn for each family on the map. */
-  islands?: Partial<Record<TopicFamily, ReactNode>>;
-  /** The scene strip at the end of each family's band. */
-  bands?: Partial<Record<TopicFamily, ReactNode>>;
-  /** The emblem in each family's band title. */
-  emblems?: Partial<Record<TopicFamily, ReactNode>>;
-  /** The sea behind the islands (absolutely positioned over the whole map). */
-  seaMap?: ReactNode;
-}
-
-/** The emblem disc's colours: the family's tint face with its deep colour. */
-const EMBLEM_DISC: Readonly<Record<TopicFamily, string>> = {
-  parts: 'bg-topic-parts-tint text-topic-parts-deep',
-  algebra: 'bg-topic-algebra-tint text-topic-algebra-deep',
-  number: 'bg-topic-number-tint text-topic-number-deep',
-  comparing: 'bg-topic-comparing-tint text-topic-comparing-deep',
-  shape: 'bg-topic-shape-tint text-topic-shape-deep',
-};
+// Which map: the shared SeaMap (src/components/places/SeaMap.tsx) always draws all five
+// places, so it is used when the grade has exam topics in all five families. A grade
+// with fewer (Grades 2, 3, 9 …) gets this file's own row of islands, one per family it
+// has, so the map never shows a place the list does not.
 
 /** The id of a family's band (the map's islands link to it). */
 export function familyAnchor(family: TopicFamily): string {
@@ -61,57 +44,69 @@ export function familyAnchor(family: TopicFamily): string {
 
 const HERE_NOTE_ID = 'learn-here-note';
 
-function SeaMap({
-  grade,
-  progress,
-  islands,
-  seaMap,
-}: Pick<LearnHubProps, 'progress'> & { grade: number } & Pick<LearnHubWorldSlots, 'islands' | 'seaMap'>) {
-  const map = learnMap(grade, progress);
-  if (map.places.length === 0) return null;
-  const pct: Partial<Record<TopicFamily, number>> = {};
-  for (const p of map.places) if (p.pct !== null) pct[p.family] = p.pct;
+/** True when the grade's map has every place the shared sea map draws. */
+export function usesSeaMap(map: LearnMap): boolean {
+  return MAP_ORDER.every((f) => map.places.some((p) => p.family === f));
+}
 
+/**
+ * An island's link. The pill is small (it sits between islands); the 48px-plus tap
+ * area is an invisible box reaching up over the island above it.
+ */
+function IslandLink({ family, here, reach }: { family: TopicFamily; here: boolean; reach: 'island' | 'none' }) {
   return (
-    <nav
-      aria-label="Topic families"
-      data-testid="learn-map"
-      className="relative overflow-hidden rounded-stage bg-strong-soft shadow-card px-3 pt-4 pb-3 tab:px-5 tab:pt-5 tab:pb-4"
+    <a
+      href={`#${familyAnchor(family)}`}
+      aria-describedby={here ? HERE_NOTE_ID : undefined}
+      className={`relative inline-block rounded-full px-2.5 py-0.5 text-caption leading-tight tab:text-label tab:leading-tight font-extrabold shadow-card ${
+        reach === 'island'
+          ? "before:content-[''] before:absolute before:-inset-x-3 before:-top-12 before:-bottom-2 before:rounded-control"
+          : ''
+      } ${here ? 'bg-sparky text-ink' : 'bg-card text-[color:var(--t-deep)]'} ${topicFamilyClasses(family).scope}`}
     >
-      {seaMap ?? <SeaMapArt current={map.current} progress={pct} />}
-      <ul className="relative flex flex-wrap justify-center gap-y-1 tab:flex-nowrap tab:pb-9">
-        {map.places.map((place, i) => {
+      {FAMILY_TITLE[family]}
+    </a>
+  );
+}
+
+function SharedSeaMap({ map }: { map: LearnMap }) {
+  const labels: Partial<Record<TopicFamily, JSX.Element>> = {};
+  for (const p of map.places) {
+    labels[p.family] = <IslandLink family={p.family} here={p.family === map.current} reach="island" />;
+  }
+  return <SeaMap current={map.current} labels={labels} />;
+}
+
+/** The map for a grade without all five places: only its own families, in list order. */
+function OwnIslands({ map }: { map: LearnMap }) {
+  return (
+    <div className="rounded-card overflow-hidden bg-strong-soft px-3 pt-4 pb-3 tab:px-5 tab:pt-5">
+      <ul className="flex flex-wrap justify-center gap-y-2">
+        {map.places.map((place) => {
           const here = place.family === map.current;
           return (
-            <li
-              key={place.family}
-              className={`${topicFamilyClasses(place.family).scope} w-1/3 min-w-0 tab:w-auto tab:flex-1 ${
-                i % 2 === 1 ? 'tab:translate-y-[34px]' : ''
-              }`}
-            >
-              <a
-                href={`#${familyAnchor(place.family)}`}
-                aria-describedby={here ? HERE_NOTE_ID : undefined}
-                className="flex flex-col items-center gap-0.5 min-h-[48px] px-0.5 pt-1 pb-1.5 rounded-control text-center hover:bg-card/40"
-              >
-                <span className="relative block w-full max-w-[170px]">
-                  {islands?.[place.family] ?? <IslandArt family={place.family} className="block w-full h-auto" />}
-                  {here ? (
-                    <HerePin className="absolute left-1/2 -top-2.5 -translate-x-1/2 w-[30px] h-[38px] tab:w-[34px] tab:h-[42px]" />
-                  ) : null}
-                </span>
-                <span
-                  className={`inline-block rounded-full px-2.5 py-0.5 text-caption tab:text-label font-extrabold shadow-card ${
-                    here ? 'bg-sparky text-ink' : 'bg-card text-[color:var(--t-deep)]'
-                  }`}
-                >
-                  {FAMILY_TITLE[place.family]}
-                </span>
-              </a>
+            <li key={place.family} className="w-1/3 min-w-0 tab:w-auto tab:flex-1 flex flex-col items-center gap-1">
+              <span className="relative block w-full max-w-[140px] aspect-square">
+                <PlaceScene family={place.family} variant="thumb" className="rounded-full" />
+                {here ? (
+                  <HerePin className="absolute left-1/2 -top-2 -translate-x-1/2 w-[30px] h-[38px]" />
+                ) : null}
+              </span>
+              <IslandLink family={place.family} here={here} reach="island" />
             </li>
           );
         })}
       </ul>
+    </div>
+  );
+}
+
+function LearnMapNav({ grade, progress }: { grade: number } & Pick<LearnHubProps, 'progress'>) {
+  const map = learnMap(grade, progress);
+  if (map.places.length === 0) return null;
+  return (
+    <nav aria-label="Topic families" data-testid="learn-map" className="relative">
+      {usesSeaMap(map) ? <SharedSeaMap map={map} /> : <OwnIslands map={map} />}
       {map.current ? (
         <p id={HERE_NOTE_ID} className="sr-only">
           Your next topic is here
@@ -121,31 +116,18 @@ function SeaMap({
   );
 }
 
-/** A family's heading in the topic list: a band in its wash with the place at the end. */
-function FamilyBand({
-  family,
-  band,
-  emblem,
-}: {
-  family: TopicFamily;
-  band?: ReactNode;
-  emblem?: ReactNode;
-}) {
+/** A family's heading in the topic list: its place as a strip, the title in a pill. */
+function FamilyBand({ family }: { family: TopicFamily }) {
   return (
     <div
       id={familyAnchor(family)}
       className="relative flex items-center min-h-[80px] rounded-card overflow-hidden bg-[color:var(--t-wash)] scroll-mt-24"
     >
-      <span
-        className="absolute right-0 inset-y-0 w-[min(46%,260px)] [-webkit-mask-image:linear-gradient(90deg,transparent,black_40%)] [mask-image:linear-gradient(90deg,transparent,black_40%)]"
-        aria-hidden="true"
-      >
-        {band ?? <PlaceArt family={family} variant="thumb" />}
+      <span className="absolute inset-0" aria-hidden="true">
+        <PlaceScene family={family} variant="band" />
       </span>
       <h3 className="relative ml-3 inline-flex items-center gap-2.5 rounded-full bg-card py-1.5 pl-1.5 pr-4 font-display text-title text-ink shadow-card">
-        <span className={`w-9 h-9 rounded-full grid place-items-center shrink-0 ${EMBLEM_DISC[family]}`} aria-hidden="true">
-          {emblem ?? <FamilyEmblem family={family} size={22} />}
-        </span>
+        <PlaceEmblem family={family} size={36} />
         {FAMILY_TITLE[family]}
       </h3>
     </div>
@@ -176,14 +158,7 @@ function LivingMathsCard() {
   );
 }
 
-export default function LearnHubWorld({
-  grade,
-  progress,
-  islands,
-  bands,
-  emblems,
-  seaMap,
-}: LearnHubProps & LearnHubWorldSlots) {
+export default function LearnHubWorld({ grade, progress }: LearnHubProps) {
   return (
     <WidePage className="relative max-w-[1240px] min-h-screen pb-24 tab:pb-12">
       <PageHeader title="Learn" subtitle="Pick a topic and see how far you are" avatar />
@@ -193,9 +168,9 @@ export default function LearnHubWorld({
           main={
             <div className="space-y-6">
               {grade !== null ? (
-                <SeaMap grade={grade} progress={progress} islands={islands} seaMap={seaMap} />
+                <LearnMapNav grade={grade} progress={progress} />
               ) : (
-                <div className="h-[180px] rounded-stage bg-strong-soft motion-safe:animate-pulse" aria-hidden="true" />
+                <div className="aspect-[600/480] tab:aspect-[1000/300] rounded-card bg-strong-soft motion-safe:animate-pulse" aria-hidden="true" />
               )}
               {/* Living Maths lessons exist for Grade 5 only, for now. */}
               {grade === 5 ? <LivingMathsCard /> : null}
@@ -204,9 +179,7 @@ export default function LearnHubWorld({
                   grade={grade}
                   from="learn"
                   progress={progress}
-                  familyHeading={(family) => (
-                    <FamilyBand family={family} band={bands?.[family]} emblem={emblems?.[family]} />
-                  )}
+                  familyHeading={(family) => <FamilyBand family={family} />}
                 />
               ) : (
                 <TopicListSkeleton />

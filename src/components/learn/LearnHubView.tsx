@@ -2,7 +2,7 @@
 
 import { useLook } from '@/lib/look/LookProvider';
 import LearnHubNotebook, { type LearnHubProps } from '@/components/learn/LearnHubNotebook';
-import LearnHubWorld, { type LearnHubWorldSlots } from '@/components/learn/LearnHubWorld';
+import LearnHubWorld from '@/components/learn/LearnHubWorld';
 
 // The Learn hub: one of the three look layouts the plan allows
 // (design/PLAYFUL-WORLD-BUILD-PLAN.md section 2). The page (src/app/(app)/learn/page.tsx)
@@ -14,10 +14,10 @@ import LearnHubWorld, { type LearnHubWorldSlots } from '@/components/learn/Learn
 //   Notebook: LearnHubNotebook (topic rows by family; Sparky's note beside them on a laptop).
 //   Adventure: LearnHubWorld (a sea map of the families above the same rows).
 
-export type LearnHubViewProps = LearnHubProps & LearnHubWorldSlots;
+export type LearnHubViewProps = LearnHubProps;
 
-export default function LearnHubView({ grade, progress, ...slots }: LearnHubViewProps) {
+export default function LearnHubView({ grade, progress }: LearnHubViewProps) {
   const { look } = useLook();
-  if (look === 'world') return <LearnHubWorld grade={grade} progress={progress} {...slots} />;
+  if (look === 'world') return <LearnHubWorld grade={grade} progress={progress} />;
   return <LearnHubNotebook grade={grade} progress={progress} />;
 }

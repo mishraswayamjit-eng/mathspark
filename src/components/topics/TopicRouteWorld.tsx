@@ -9,7 +9,8 @@ import ChapterPicker from '@/components/topics/ChapterPicker';
 import type { TopicRouteProps } from '@/components/topics/TopicRouteNotebook';
 import { standingFor } from '@/components/topics/topicStanding';
 import { topicFamily, topicFamilyClasses } from '@/data/topicColors';
-import { HerePin, IslandArt, PlaceArt } from '@/components/learn/worldArt';
+import PlaceScene from '@/components/places/PlaceScene';
+import { HerePin } from '@/components/learn/worldArt';
 
 // The body of a topic page in the Adventure look (design/looks/world/topic.html, owner
 // decision 10.3). Same data, same stops (src/lib/learn/stops.ts), same states, rows,
@@ -32,18 +33,10 @@ import { HerePin, IslandArt, PlaceArt } from '@/components/learn/worldArt';
 // Nothing is locked and nothing new is rewarded: a stop is next, done or any time,
 // exactly as the Notebook page says.
 //
-// Slots (decoration, aria-hidden): `scene` across the top of the standing card, and
-// `island` for the overview. They default to the pictures in
-// src/components/learn/worldArt.tsx, which is where the real place art is wired.
+// Pictures: the topic's place (src/components/places/PlaceScene.tsx), as a card top
+// on the standing card and as a thumbnail island for each stop in the overview.
 
-export interface TopicRouteWorldSlots {
-  /** The topic's place scene across the top of the standing card. */
-  scene?: ReactNode;
-  /** The island drawn for each stop in the overview (from 1180px). */
-  island?: ReactNode;
-}
-
-function Overview({ stops, island }: { stops: TopicStop<TopicStopLink>[]; island: ReactNode }) {
+function Overview({ stops, topicId }: { stops: TopicStop<TopicStopLink>[]; topicId: string }) {
   return (
     <nav
       aria-label="Stops on this topic"
@@ -80,8 +73,8 @@ function Overview({ stops, island }: { stops: TopicStop<TopicStopLink>[]; island
                 aria-current={next ? 'step' : undefined}
                 className="flex flex-col items-center gap-1 min-h-[48px] p-1 rounded-control text-center hover:bg-card/40"
               >
-                <span className="relative block w-[150px] max-w-full">
-                  {island}
+                <span className="relative block w-[112px] h-[112px] max-w-full">
+                  <PlaceScene topic={topicId} variant="thumb" className="rounded-full" />
                   {next ? <HerePin className="absolute left-1/2 -top-1.5 -translate-x-1/2 w-[30px] h-[38px]" /> : null}
                 </span>
                 <span
@@ -169,9 +162,7 @@ export default function TopicRouteWorld({
   settled,
   topicName,
   chapters,
-  scene,
-  island,
-}: TopicRouteProps & TopicRouteWorldSlots) {
+}: TopicRouteProps) {
   const family = topicFamily(node.id);
   const standing = standingFor(node, progress);
   const waiting = !standing && !settled;
@@ -194,7 +185,7 @@ export default function TopicRouteWorld({
     <Panes
       main={
         <div className={topicFamilyClasses(family).scope}>
-          <Overview stops={stops} island={island ?? <IslandArt family={family} className="block w-full h-auto" />} />
+          <Overview stops={stops} topicId={node.id} />
           <div className="space-y-8 tab:space-y-10">
             {watchStop ? (
               <StopSection stop={watchStop} topicId={node.id} testId="topic-group-watch" last={rest.length === 0} />
@@ -224,7 +215,7 @@ export default function TopicRouteWorld({
             practiceHref={practiceHref}
             practiceLine={practiceLine}
             watchFirst={watchFirst}
-            art={scene ?? <PlaceArt family={family} variant="hero" />}
+            art={<PlaceScene topic={node.id} variant="card" />}
           />
         </div>
       }
