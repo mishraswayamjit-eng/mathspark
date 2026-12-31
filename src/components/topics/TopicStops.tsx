@@ -39,10 +39,44 @@ function StopNode({ stop, topicId }: { stop: TopicStop<TopicStopLink>; topicId: 
   return <StopMark number={stop.number} state={stop.state} family={topicFamily(topicId)} />;
 }
 
-function StopState({ stop, topicId }: { stop: TopicStop<TopicStopLink>; topicId: string }) {
+/** The stop's state: a Done stamp, a Next pill or an Any time pill (both looks). */
+export function StopState({ stop, topicId }: { stop: TopicStop<TopicStopLink>; topicId: string }) {
   if (stop.state === 'done') return <Stamp topic={topicId}>{STOP_STATE_LABEL.done}</Stamp>;
   if (stop.state === 'next') return <StatusPill label={STOP_STATE_LABEL.next} tone="action" />;
   return <StatusPill label={STOP_STATE_LABEL.later} />;
+}
+
+/**
+ * One row of a stop, with the test ids the end-to-end tests look for: the Practise row
+ * is `topic-practise`, every other row `topic-link-<kind>`. The first row of the next
+ * stop is the one emphasised row. Both looks draw their rows with this.
+ */
+export function StopRow({
+  stop,
+  link,
+  index,
+  topicId,
+}: {
+  stop: TopicStop<TopicStopLink>;
+  link: TopicStopLink;
+  index: number;
+  topicId: string;
+}) {
+  const tc = topicClasses(topicId);
+  return (
+    <li data-testid={link.kind === 'practise' ? 'topic-practise' : `topic-link-${link.kind}`}>
+      <ListRow
+        href={link.href}
+        icon={link.icon}
+        tileClass={tc.bgWash}
+        title={link.title}
+        sub={link.sub}
+        // "Start" says Practise is ready; when the row already has the indigo go square it is not repeated.
+        status={link.kind === 'practise' && !(stop.state === 'next' && index === 0) ? { label: 'Start', tone: 'action' } : undefined}
+        pop={stop.state === 'next' && index === 0}
+      />
+    </li>
+  );
 }
 
 function StopSection({
@@ -61,21 +95,7 @@ function StopSection({
   after?: ReactNode;
 }) {
   const headingId = `stop-${stop.id}`;
-  const tc = topicClasses(topicId);
-  const row = (link: TopicStopLink, i: number) => (
-    <li key={link.href} data-testid={link.kind === 'practise' ? 'topic-practise' : `topic-link-${link.kind}`}>
-      <ListRow
-        href={link.href}
-        icon={link.icon}
-        tileClass={tc.bgWash}
-        title={link.title}
-        sub={link.sub}
-        // "Start" says Practise is ready; when the row already has the indigo go square it is not repeated.
-        status={link.kind === 'practise' && !(stop.state === 'next' && i === 0) ? { label: 'Start', tone: 'action' } : undefined}
-        pop={stop.state === 'next' && i === 0}
-      />
-    </li>
-  );
+  const row = (link: TopicStopLink, i: number) => <StopRow key={link.href} stop={stop} link={link} index={i} topicId={topicId} />;
   return (
     <section aria-labelledby={headingId} data-testid={testId} className="relative scroll-mt-6">
       {/* From `tab`: the route runs down the margin beside the rows, to the next stop. */}

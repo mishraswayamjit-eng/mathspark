@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { getTopicsForGrade, type TopicNode } from '@/data/topicTree';
 import ListRow from '@/components/ui/ListRow';
 import SectionTitle from '@/components/ui/SectionTitle';
@@ -60,6 +61,12 @@ interface TopicListProps {
   progress?: TopicProgressData | null;
   /** Carry "sample" access through to the topic page's practice link. */
   sample?: boolean;
+  /**
+   * Draws a family's heading in place of the plain one (the Learn hub's look layout:
+   * a band with the family's place). It must keep the family title as its words.
+   * Absent: the family title with a colour dot.
+   */
+  familyHeading?: (family: TopicFamily) => ReactNode;
 }
 
 /** What a family is called above its topics. */
@@ -156,7 +163,7 @@ function Rows({
   );
 }
 
-export default function TopicList({ grade, from, progress, sample }: TopicListProps) {
+export default function TopicList({ grade, from, progress, sample, familyHeading }: TopicListProps) {
   const known = progress || null;
   const nodes = getListedTopics(grade);
   const exam: TopicNode[] = [];
@@ -186,10 +193,14 @@ export default function TopicList({ grade, from, progress, sample }: TopicListPr
           <div className="space-y-6 mt-2">
             {groupByFamily(exam).map((group) => (
               <div key={group.family} className={topicFamilyClasses(group.family).scope}>
-                <h3 className="flex items-center gap-2 font-display text-title text-ink">
-                  <span className={`w-3 h-3 rounded-full border-2 border-line-strong ${topicFamilyClasses(group.family).bg}`} aria-hidden="true" />
-                  {FAMILY_TITLE[group.family]}
-                </h3>
+                {familyHeading ? (
+                  familyHeading(group.family)
+                ) : (
+                  <h3 className="flex items-center gap-2 font-display text-title text-ink">
+                    <span className={`w-3 h-3 rounded-full border-2 border-line-strong ${topicFamilyClasses(group.family).bg}`} aria-hidden="true" />
+                    {FAMILY_TITLE[group.family]}
+                  </h3>
+                )}
                 <Rows nodes={group.nodes} from={from} sample={sample} progress={known} next={next} />
               </div>
             ))}
