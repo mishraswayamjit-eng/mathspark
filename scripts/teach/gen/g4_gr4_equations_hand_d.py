@@ -2,8 +2,8 @@
 
 In every ask the right choice is written first; the build script rotates them.
 """
-from g4_gr4_equations_lib import (B, E, L, W, answer, balance, bars, both, choose, divide, fig, given, group, lesson,
-                                  mark, note, strike)
+from g4_gr4_equations_lib import (B, E, EQ, L, W, answer, balance, bars, both, choose, divide, fig, given, group, lesson,
+                                  mark, note, reach, strike)
 
 LESSONS = {}
 
@@ -18,7 +18,7 @@ LESSONS["PYQ_2016_Q07"] = lesson([
     B("21 equals 3 times p. So what is p?",
       ask=choose(["7", "18", "63"], 0,
                  "Which number times 3 makes 21? In the 3 times table, 3 times 7 is 21. So p is 7.")),
-    B("3 times 7 is 21, so p equals 7.", E("l2", "p = 21 ÷ 3 = 7", _MNP)),
+    B("3 times 7 is 21, so p equals 7.", E("l2", "p = 21 ÷ 3 = 7", _MNP), reach("r1", "p", 7)),
     B("Careful: 7 is one of the choices, but it is only p. The question asks for m divided by p.",
       mark("g4", "m ÷ p", "underline")),
     B("m is 21 and p is 7. So which sum do we need?",
@@ -37,11 +37,13 @@ LESSONS["PYQ_2016_Q16"] = lesson([
       given("g1", "24 fruits: oranges = 3 × bananas", label=True)),
     B("For every 1 banana there are 3 oranges. So the fruits come in groups of 4: 3 oranges and 1 banana.",
       bars("f1", ("Oranges", [(2, "1 share", "a")] * 3), ("Bananas", [(2, "1 share", "b")]))),
+    EQ("Let's call the number of bananas b. Then there are 3 b oranges, and b, plus 3 b, equals 24.",
+       "e1", "b + 3b = 24", {"b": 6}),
     B("How many groups of 4 are there in 24 fruits?",
       ask=choose(["6", "8", "3"], 0,
                  "Each group has 4 fruits: 3 oranges and 1 banana. 24 divided by 4 is 6. So there are 6 groups.")),
     B("6 groups. So she bought 6 bananas, and 3 times 6, which is 18 oranges.",
-      W("l1", "24 ÷ 4 = 6"), W("l2", "3 × 6 = 18")),
+      W("l1", "24 ÷ 4 = 6"), W("l2", "3 × 6 = 18"), reach("r1", "b", 6)),
     B("Now the accident. She took home 15 fruits, so she dropped 24 minus 15. That is 9 fruits.",
       W("l3", "24 − 15 = 9")),
     B("She dropped twice as many oranges as bananas. So the dropped fruits come in groups of 3: "
@@ -114,12 +116,14 @@ LESSONS["PYQ_2018_Q10"] = lesson([
       "We want the number of women.", given("g1", "Women = men + 21, total = 105", label=True)),
     B("Look at the bars. The women's bar is the same as the men's bar, with 21 extra on the end.",
       bars("f1", ("Women", [(4, "?", "unknown"), (2, "21", "c")]), ("Men", [(4, "?", "unknown")]))),
+    EQ("Let's call the number of men m. Then there are m plus 21 women. Together: m, plus m plus 21, equals 105.",
+       "e1", "m + (m + 21) = 105", {"m": 42}),
     B("If we set the 21 extra women aside, what can we say about the people left?",
       ask=choose(["men and women are equal", "they are all men", "there are 21 of them"], 0,
                  "Without the 21 extra, the two bars are the same length. "
                  "So the people left are men and women in equal numbers.")),
     B("105 minus 21 is 84. These 84 people are two equal groups.", W("l1", "105 − 21 = 84")),
-    B("Half of 84 is 42. So there were 42 men.", W("l2", "84 ÷ 2 = 42")),
+    B("Half of 84 is 42. So there were 42 men.", W("l2", "84 ÷ 2 = 42"), reach("r1", "m", 42)),
     B("Careful: 42 is the men. How do we get the women?",
       ask=choose(["42 + 21", "42 − 21", "42 × 2"], 0,
                  "There are 21 more women than men. So we add the 21 back on to 42.")),
@@ -180,12 +184,14 @@ LESSONS["PYQ_2018_Q31"] = lesson([
       given("g1", "100 marbles, 4 boxes, each has 2 more", label=True)),
     B("Compare every box with the first one. The second has 2 more. The third has 4 more. The fourth has 6 more.",
       fig("f1", {"kind": "table", "headers": _BOXES, "rows": [["?", "? + 2", "? + 4", "? + 6"]]})),
+    EQ("Let's call the marbles in the first box f. The boxes hold f, f plus 2, f plus 4 and f plus 6, "
+       "and together they make 100.", "e1", "f + f + 2 + f + 4 + f + 6 = 100", {"f": 22}),
     B("How many extra marbles is that altogether?",
       ask=choose(["12", "6", "8"], 0, "The extras are 2, 4 and 6. Add all three: 2 plus 4 plus 6 is 12.")),
     B("2 plus 4 plus 6 is 12. Take those 12 extras away, and all four boxes are equal. 100 minus 12 is 88.",
       W("l1", "2 + 4 + 6 = 12"), W("l2", "100 − 12 = 88")),
     B("Now 88 marbles are shared equally among 4 boxes. 88 divided by 4 is 22. So the first box has 22.",
-      W("l3", "88 ÷ 4 = 22")),
+      W("l3", "88 ÷ 4 = 22"), reach("r1", "f", 22)),
     B("Each box has 2 more than the one before. So the boxes hold 22, 24, 26 and 28.",
       fig("f2", {"kind": "table", "headers": _BOXES, "rows": [["22", "24", "26", "28"]]})),
     B("Careful! Read the question again. Which boxes does it ask about?",
@@ -246,6 +252,8 @@ LESSONS["PYQ_2019_Q29"] = lesson([
 LESSONS["G4A_EQUATIONS_001"] = lesson([
     B("Anil thinks of a number. He adds 6, then multiplies by 4, and gets 60. We want his starting number.",
       given("g1", "Number → + 6 → × 4 → 60", label=True)),
+    EQ("Let's call Anil's number n. He adds 6, then multiplies by 4. So 4 times, n plus 6, equals 60.",
+       "e1", "4(n + 6) = 60"),
     B("We know the end, and we want the start. So we walk backwards, undoing each step."),
     B("Which step do we undo first?",
       ask=choose(["the times 4", "the plus 6"], 0,
@@ -260,7 +268,7 @@ LESSONS["G4A_EQUATIONS_001"] = lesson([
       strike("g1", "+ 6", "− 6"), answer("l3", "15 − 6 = 9"), mark("l3", "9", "circle")),
     B("Let's go forwards to check. 9 plus 6 is 15, and 15 times 4 is 60. It works!", W("l4", "(9 + 6) × 4 = 60")),
     B("So when you know the end and want the start, work backwards. Undo the last step first."),
-])
+], "n", 9)
 
 # Kabir and Diya save ₹96; Diya saves twice as much
 LESSONS["G4A_EQUATIONS_002"] = lesson([
@@ -268,6 +276,8 @@ LESSONS["G4A_EQUATIONS_002"] = lesson([
       given("g1", "Kabir + Diya = ₹96, Diya = 2 × Kabir", label=True)),
     B("Think of Kabir's money as 1 share. Then Diya's money is 2 shares of the same size.",
       bars("f1", ("Kabir", [(3, "1 share", "a")]), ("Diya", [(3, "1 share", "b"), (3, "1 share", "b")]))),
+    EQ("Let's call Kabir's money k. Diya saves twice as much, 2 k. Together: k, plus 2 k, equals 96.",
+       "e1", "k + 2k = 96"),
     B("How many equal shares are there altogether?",
       ask=choose(["3", "2", "4"], 0, "Kabir has 1 share and Diya has 2 shares. 1 plus 2 is 3 shares.")),
     B("So 3 equal shares make 96 rupees. One share is 96 divided by 3.", W("l1", "96 ÷ 3 = ?")),
@@ -280,7 +290,7 @@ LESSONS["G4A_EQUATIONS_002"] = lesson([
     B("Let's check. Diya saves twice 32, which is 64. And 32 plus 64 is 96. It works!",
       W("l6", "2 × 32 = 64"), W("l7", "32 + 64 = 96")),
     B("Careful not to just halve the money. Twice as much means 3 shares in all, not 2."),
-])
+], "k", 32)
 
 # 8 children get 7 toffees each, 5 left over
 LESSONS["G4A_EQUATIONS_003"] = lesson([
@@ -308,6 +318,8 @@ LESSONS["G4A_EQUATIONS_004"] = lesson([
       "We want its breadth.", given("g1", "Perimeter = 46 cm, length = 15 cm", label=True)),
     B("The perimeter is the distance all the way round. That is two lengths and two breadths.",
       L("l1", "Perimeter = 2 lengths + 2 breadths")),
+    EQ("Let's call the breadth b. One length and one breadth, taken twice, go all the way round. "
+       "So 2 times, 15 plus b, equals 46.", "e1", "2(15 + b) = 46"),
     B("How much of the 46 centimetres do the two lengths use up?",
       ask=choose(["30 cm", "15 cm", "23 cm"], 0,
                  "There are two lengths, one at the top and one at the bottom. "
@@ -322,7 +334,7 @@ LESSONS["G4A_EQUATIONS_004"] = lesson([
     B("Let's check by going all the way round. 15 plus 8 plus 15 plus 8 is 46. It works!",
       W("l6", "15 + 8 + 15 + 8 = 46")),
     B("So for a rectangle, take both lengths away from the perimeter. Then halve what is left."),
-])
+], "b", 8)
 
 # 3 boxes and a 2 kg weight balance 14 kg
 LESSONS["G4A_EQUATIONS_005"] = lesson([
@@ -330,6 +342,7 @@ LESSONS["G4A_EQUATIONS_005"] = lesson([
       "The balance is level.",
       given("g1", "3 boxes + 2 kg = 14 kg", label=True), balance("f1", "3 boxes + 2 kg", "14 kg")),
     B("Level means both pans weigh the same. So 3 boxes and 2 kilograms together weigh 14 kilograms."),
+    EQ("Let's call the weight of one box b. Then 3 b, plus 2, equals 14.", "e1", "3b + 2 = 14"),
     B("If we lift the 2 kilogram weight off the left pan, what must we do to keep the balance level?",
       ask=choose(["take 2 kg off the right too", "add 2 kg to the right", "nothing"], 0,
                  "If only one pan gets lighter, the balance tips. "
@@ -344,4 +357,4 @@ LESSONS["G4A_EQUATIONS_005"] = lesson([
     B("Let's check. 3 boxes of 4 kilograms weigh 12. Add the 2 kilogram weight, and we get 14. Level!",
       W("l4", "3 × 4 + 2 = 14")),
     B("So take the loose weight off both pans first. Then share what is left among the boxes."),
-])
+], "b", 4)

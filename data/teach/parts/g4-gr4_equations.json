@@ -1115,6 +1115,17 @@
     ]
    },
    {
+    "say": "Let's call the smaller number s. The bigger one is s plus 8. Together: s, plus s plus 8, equals 16.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "s + (s + 8) = 16",
+      "label": true
+     }
+    ]
+   },
+   {
     "say": "If we take that extra 8 away from the total of 16, what is left?",
     "ask": {
      "kind": "choose",
@@ -1139,6 +1150,12 @@
       "op": "write",
       "id": "l2",
       "text": "8 ÷ 2 = 4"
+     },
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "s = 4",
+      "label": true
      }
     ]
    },
@@ -1666,6 +1683,10 @@
  },
  "EXT_G4_FP_2023_006": {
   "origin": "authored",
+  "check": {
+   "variable": "p",
+   "value": "25"
+  },
   "beats": [
    {
     "say": "Mishti has 97 pens and Manav has 11. Mishti gives some pens to Manav. After that, she has twice as many as he has.",
@@ -1676,6 +1697,16 @@
       "text": "Mishti 97 pens, Manav 11 pens",
       "tone": "given",
       "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's call the pens Mishti gives p. Then she has 97 minus p, and Manav has 11 plus p. Hers is twice his: 97 minus p equals 2 times, 11 plus p.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "97 − p = 2(11 + p)"
      }
     ]
    },
@@ -2683,6 +2714,17 @@
     "say": "Consecutive odd numbers are odd numbers next to each other, like 3 and 5. They are always 2 apart."
    },
    {
+    "say": "Let's call the smaller number n. The bigger one is n plus 2. Together: n, plus n plus 2, equals 16.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "n + (n + 2) = 16",
+      "label": true
+     }
+    ]
+   },
+   {
     "say": "Half of 16 is 8. So the two numbers sit on either side of 8: one just below, and one just above.",
     "board": [
      {
@@ -2728,6 +2770,12 @@
       "op": "write",
       "id": "l2",
       "text": "7 + 9 = 16"
+     },
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "n = 7",
+      "label": true
      }
     ]
    },
@@ -3840,6 +3888,10 @@
  },
  "EXT_G4_WS2_CH14_008": {
   "origin": "authored",
+  "check": {
+   "variable": "n",
+   "value": "12"
+  },
   "beats": [
    {
     "say": "Two consecutive numbers add up to 25. Consecutive numbers come one after the other, like 8 and 9.",
@@ -3889,6 +3941,16 @@
         }
        ]
       }
+     }
+    ]
+   },
+   {
+    "say": "Let's call the smaller number n. Then the bigger one is n plus 1. Together: n, plus n plus 1, equals 25.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "n + (n + 1) = 25"
      }
     ]
    },
@@ -3975,6 +4037,10 @@
  },
  "G4A_EQUATIONS_001": {
   "origin": "authored",
+  "check": {
+   "variable": "n",
+   "value": "9"
+  },
   "beats": [
    {
     "say": "Anil thinks of a number. He adds 6, then multiplies by 4, and gets 60. We want his starting number.",
@@ -3985,6 +4051,16 @@
       "text": "Number → + 6 → × 4 → 60",
       "tone": "given",
       "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's call Anil's number n. He adds 6, then multiplies by 4. So 4 times, n plus 6, equals 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "4(n + 6) = 60"
      }
     ]
    },
@@ -4083,6 +4159,10 @@
  },
  "G4A_EQUATIONS_002": {
   "origin": "authored",
+  "check": {
+   "variable": "k",
+   "value": "32"
+  },
   "beats": [
    {
     "say": "Kabir and Diya save 96 rupees altogether. Diya saves twice as much as Kabir.",
@@ -4132,6 +4212,16 @@
         }
        ]
       }
+     }
+    ]
+   },
+   {
+    "say": "Let's call Kabir's money k. Diya saves twice as much, 2 k. Together: k, plus 2 k, equals 96.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "k + 2k = 96"
      }
     ]
    },
@@ -4345,6 +4435,10 @@
  },
  "G4A_EQUATIONS_004": {
   "origin": "authored",
+  "check": {
+   "variable": "b",
+   "value": "8"
+  },
   "beats": [
    {
     "say": "A rectangular photo frame has a perimeter of 46 centimetres. Its length is 15 centimetres. We want its breadth.",
@@ -4366,6 +4460,16 @@
       "id": "l1",
       "text": "Perimeter = 2 lengths + 2 breadths",
       "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's call the breadth b. One length and one breadth, taken twice, go all the way round. So 2 times, 15 plus b, equals 46.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "2(15 + b) = 46"
      }
     ]
    },
@@ -4457,6 +4561,10 @@
  },
  "G4A_EQUATIONS_005": {
   "origin": "authored",
+  "check": {
+   "variable": "b",
+   "value": "4"
+  },
   "beats": [
    {
     "say": "On one pan are 3 equal boxes and a 2 kilogram weight. On the other pan is a 14 kilogram weight. The balance is level.",
@@ -4481,6 +4589,16 @@
    },
    {
     "say": "Level means both pans weigh the same. So 3 boxes and 2 kilograms together weigh 14 kilograms."
+   },
+   {
+    "say": "Let's call the weight of one box b. Then 3 b, plus 2, equals 14.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "3b + 2 = 14"
+     }
+    ]
    },
    {
     "say": "If we lift the 2 kilogram weight off the left pan, what must we do to keep the balance level?",
@@ -4569,6 +4687,10 @@
  },
  "G4A_EQUATIONS_006": {
   "origin": "authored",
+  "check": {
+   "variable": "t",
+   "value": "12"
+  },
   "beats": [
    {
     "say": "Tara's mother is 3 times as old as Tara. She is also 24 years older than Tara. How old is Tara?",
@@ -4623,6 +4745,16 @@
         }
        ]
       }
+     }
+    ]
+   },
+   {
+    "say": "Let's call Tara's age t. Her mother is 3 t, and she is also t plus 24. So 3 t equals t plus 24.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "3t = t + 24"
      }
     ]
    },
@@ -4710,6 +4842,10 @@
  },
  "G4A_EQUATIONS_007": {
   "origin": "authored",
+  "check": {
+   "variable": "p",
+   "value": "13"
+  },
   "beats": [
    {
     "say": "Sana buys 5 pens of the same price. She pays with a 100 rupee note and gets 35 rupees back.",
@@ -4720,6 +4856,16 @@
       "text": "5 pens: paid ₹100, got ₹35 back",
       "tone": "given",
       "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's call the price of one pen p. The 5 pens cost 5 p, and with the 35 rupees she got back, that makes 100. So 5 p, plus 35, equals 100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "5p + 35 = 100"
      }
     ]
    },
@@ -4815,6 +4961,10 @@
  },
  "G4A_EQUATIONS_008": {
   "origin": "authored",
+  "check": {
+   "variable": "k",
+   "value": "6"
+  },
   "beats": [
    {
     "say": "An auto-rickshaw charges 30 rupees for the first kilometre, and 12 rupees for every kilometre after that. Imran pays 90 rupees.",
@@ -4854,6 +5004,16 @@
         }
        ]
       }
+     }
+    ]
+   },
+   {
+    "say": "Let's call the whole ride k kilometres. After the first one there are k minus 1 more, at 12 rupees each. So 30, plus 12 times, k minus 1, equals 90.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "30 + 12(k − 1) = 90"
      }
     ]
    },
@@ -5188,6 +5348,10 @@
  },
  "G4A_EQUATIONS_011": {
   "origin": "authored",
+  "check": {
+   "variable": "h",
+   "value": "10"
+  },
   "beats": [
    {
     "say": "A farmer has some hens and 6 cows. Together the animals have 44 legs. How many hens are there?",
@@ -5224,6 +5388,16 @@
       "op": "write",
       "id": "l1",
       "text": "6 × 4 = 24"
+     }
+    ]
+   },
+   {
+    "say": "Let's call the number of hens h. The hens have 2 h legs. So 2 h, plus 24, equals 44.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "2h + 24 = 44"
      }
     ]
    },
@@ -5520,6 +5694,10 @@
  },
  "G4A_EQUATIONS_014": {
   "origin": "authored",
+  "check": {
+   "variable": "t",
+   "value": "5"
+  },
   "beats": [
    {
     "say": "A balance is level. On the left: 5 equal tins and a 3 kilogram weight. On the right: 2 tins and an 18 kilogram weight.",
@@ -5544,6 +5722,16 @@
    },
    {
     "say": "A balance stays level if we take the same thing off both pans. Let's use that to get tins on one side only."
+   },
+   {
+    "say": "First let's write the balance as an equation. Call the weight of one tin t. Then 5 t, plus 3, equals 2 t, plus 18.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "5t + 3 = 2t + 18"
+     }
+    ]
    },
    {
     "say": "What can we take off both pans, to leave tins on the left only?",
@@ -5654,6 +5842,10 @@
  },
  "G4A_EQUATIONS_015": {
   "origin": "authored",
+  "check": {
+   "variable": "s",
+   "value": "12"
+  },
   "beats": [
    {
     "say": "Asha has 52 stickers and Bina has 28. Asha gives some to Bina, so that both have the same number. How many does she give?",
@@ -5664,6 +5856,16 @@
       "text": "Asha 52 stickers, Bina 28 stickers",
       "tone": "given",
       "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's call the stickers Asha gives s. Then she has 52 minus s, and Bina has 28 plus s. They are equal: 52 minus s equals 28 plus s.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "52 − s = 28 + s"
      }
     ]
    },
@@ -5759,6 +5961,10 @@
  },
  "G4A_EQUATIONS_016": {
   "origin": "authored",
+  "check": {
+   "variable": "c",
+   "value": "4"
+  },
   "beats": [
    {
     "say": "A parking lot has auto-rickshaws with 3 wheels and cars with 4 wheels. There are 10 vehicles and 34 wheels. How many cars?",
@@ -5769,6 +5975,16 @@
       "text": "10 vehicles, 34 wheels: autos 3, cars 4",
       "tone": "given",
       "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's call the number of cars c. Then 10 minus c are auto-rickshaws. Counting wheels: 4 c, plus 3 times, 10 minus c, equals 34.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "4c + 3(10 − c) = 34"
      }
     ]
    },
@@ -5873,6 +6089,10 @@
  },
  "G4A_EQUATIONS_017": {
   "origin": "authored",
+  "check": {
+   "variable": "b",
+   "value": "10"
+  },
   "beats": [
    {
     "say": "Jaya has twice as many shells as Bala. Chitra has 5 more than Bala. Together they have 45 shells. How many has Bala?",
@@ -5937,6 +6157,16 @@
         }
        ]
       }
+     }
+    ]
+   },
+   {
+    "say": "Let's call Bala's shells b. Jaya has 2 b, and Chitra has b plus 5. Together: b, plus 2 b, plus b plus 5, equals 45.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "b + 2b + (b + 5) = 45"
      }
     ]
    },
@@ -6103,6 +6333,17 @@
     ]
    },
    {
+    "say": "Let's call the breadth b. The length is 2 b, plus 3. So length plus breadth is 2 b, plus 3, plus b, and that equals 24.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "2b + 3 + b = 24",
+      "label": true
+     }
+    ]
+   },
+   {
     "say": "So length plus breadth is how many breadths, and how many extra metres?",
     "ask": {
      "kind": "choose",
@@ -6138,6 +6379,12 @@
       "op": "write",
       "id": "l5",
       "text": "21 ÷ 3 = 7"
+     },
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "b = 7",
+      "label": true
      }
     ]
    },
@@ -6206,6 +6453,10 @@
  },
  "G4A_EQUATIONS_019": {
   "origin": "authored",
+  "check": {
+   "variable": "n",
+   "value": "12"
+  },
   "beats": [
    {
     "say": "Raju and Sonu start with the same money. Raju buys 3 notebooks and has 14 rupees left. Sonu buys 4 notebooks and has 2 rupees left.",
@@ -6230,6 +6481,16 @@
        "left": "3 notebooks + ₹14",
        "right": "4 notebooks + ₹2"
       }
+     }
+    ]
+   },
+   {
+    "say": "Let's call the price of one notebook n. Then 3 n, plus 14, equals 4 n, plus 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "3n + 14 = 4n + 2"
      }
     ]
    },
@@ -6661,6 +6922,10 @@
  },
  "G4A_EQUATIONS_023": {
   "origin": "authored",
+  "check": {
+   "variable": "s",
+   "value": "10"
+  },
   "beats": [
    {
     "say": "Ravi has 4 times as many marbles as Sonu. Then each boy wins 5 more. Now Ravi has 3 times as many as Sonu. How many did Sonu have at first?",
@@ -6671,6 +6936,16 @@
       "text": "Ravi = 4 × Sonu. After + 5 each, Ravi = 3 × Sonu",
       "tone": "given",
       "label": true
+     }
+    ]
+   },
+   {
+    "say": "We can write the story as an equation. Call Sonu's marbles at first s, so Ravi has 4 s. After 5 more each: 4 s, plus 5, equals 3 times, s plus 5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "4s + 5 = 3(s + 5)"
      }
     ]
    },
@@ -6908,6 +7183,10 @@
  },
  "G4A_EQUATIONS_025": {
   "origin": "authored",
+  "check": {
+   "variable": "w",
+   "value": "15"
+  },
   "beats": [
    {
     "say": "Kavya gets 5 points for each round she wins, and loses 2 points for each round she loses. After 20 rounds she has 65 points.",
@@ -6918,6 +7197,16 @@
       "text": "Win: + 5. Lose: − 2. 20 rounds, 65 points",
       "tone": "given",
       "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's call the rounds she wins w. Then she loses 20 minus w rounds. Her points: 5 w, minus 2 times, 20 minus w, equals 65.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "5w − 2(20 − w) = 65"
      }
     ]
    },
@@ -7387,6 +7676,10 @@
  },
  "G4A_EQUATIONS_029": {
   "origin": "authored",
+  "check": {
+   "variable": "n",
+   "value": "61"
+  },
   "beats": [
    {
     "say": "A number is as much greater than 36 as it is less than 86. What is the number?",
@@ -7419,6 +7712,16 @@
         }
        ]
       }
+     }
+    ]
+   },
+   {
+    "say": "Let's call the number n. Its distance above 36 is n minus 36. Its distance below 86 is 86 minus n. Those are equal: n minus 36 equals 86 minus n.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "n − 36 = 86 − n"
      }
     ]
    },
@@ -7825,6 +8128,10 @@
  },
  "G4A_EQUATIONS_033": {
   "origin": "authored",
+  "check": {
+   "variable": "y",
+   "value": "6"
+  },
   "beats": [
    {
     "say": "Sunita is 30 and her daughter Pari is 6. In how many years will Sunita be exactly 3 times as old as Pari?",
@@ -7835,6 +8142,16 @@
       "text": "Sunita 30 years, Pari 6 years",
       "tone": "given",
       "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's call the number of years y. Then Sunita will be 30 plus y, and Pari 6 plus y. So 30 plus y equals 3 times, 6 plus y.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "30 + y = 3(6 + y)"
      }
     ]
    },
@@ -8169,6 +8486,12 @@
       "id": "l2",
       "text": "p = 21 ÷ 3 = 7",
       "label": true
+     },
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "p = 7",
+      "label": true
      }
     ]
    },
@@ -8285,6 +8608,17 @@
     ]
    },
    {
+    "say": "Let's call the number of bananas b. Then there are 3 b oranges, and b, plus 3 b, equals 24.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "b + 3b = 24",
+      "label": true
+     }
+    ]
+   },
+   {
     "say": "How many groups of 4 are there in 24 fruits?",
     "ask": {
      "kind": "choose",
@@ -8309,6 +8643,12 @@
       "op": "write",
       "id": "l2",
       "text": "3 × 6 = 18"
+     },
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "b = 6",
+      "label": true
      }
     ]
    },
@@ -8728,6 +9068,17 @@
     ]
    },
    {
+    "say": "Let's call the number of men m. Then there are m plus 21 women. Together: m, plus m plus 21, equals 105.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "m + (m + 21) = 105",
+      "label": true
+     }
+    ]
+   },
+   {
     "say": "If we set the 21 extra women aside, what can we say about the people left?",
     "ask": {
      "kind": "choose",
@@ -8757,6 +9108,12 @@
       "op": "write",
       "id": "l2",
       "text": "84 ÷ 2 = 42"
+     },
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "m = 42",
+      "label": true
      }
     ]
    },
@@ -9119,6 +9476,17 @@
     ]
    },
    {
+    "say": "Let's call the marbles in the first box f. The boxes hold f, f plus 2, f plus 4 and f plus 6, and together they make 100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "f + f + 2 + f + 4 + f + 6 = 100",
+      "label": true
+     }
+    ]
+   },
+   {
     "say": "How many extra marbles is that altogether?",
     "ask": {
      "kind": "choose",
@@ -9153,6 +9521,12 @@
       "op": "write",
       "id": "l3",
       "text": "88 ÷ 4 = 22"
+     },
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "f = 22",
+      "label": true
      }
     ]
    },
@@ -13292,6 +13666,10 @@
  },
  "Q_CH14_018": {
   "origin": "authored",
+  "check": {
+   "variable": "n",
+   "value": "15"
+  },
   "beats": [
    {
     "say": "A number added to 8 gives 23. Let's write that as a sum, with a question mark for the mystery number.",
@@ -13330,6 +13708,16 @@
         }
        ]
       }
+     }
+    ]
+   },
+   {
+    "say": "In maths we often use a letter for a mystery number. Let's call it n. Then 8, plus n, equals 23.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "8 + n = 23"
      }
     ]
    },
@@ -13656,6 +14044,10 @@
  },
  "Q_CH14_021": {
   "origin": "authored",
+  "check": {
+   "variable": "b",
+   "value": "7"
+  },
   "beats": [
    {
     "say": "Riya's age is 3 years more than twice her brother's age. And Riya is 17.",
@@ -13708,6 +14100,16 @@
         }
        ]
       }
+     }
+    ]
+   },
+   {
+    "say": "Let's write it as an equation. Call the brother's age b. Then 2 b, plus 3, equals 17.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "2b + 3 = 17"
      }
     ]
    },
@@ -13945,6 +14347,10 @@
  },
  "Q_CH14_023": {
   "origin": "authored",
+  "check": {
+   "variable": "m",
+   "value": "123"
+  },
   "beats": [
    {
     "say": "Aman had some money. He spent 45 rupees, and 78 rupees are left. How much did he have at first?",
@@ -13984,6 +14390,16 @@
         }
        ]
       }
+     }
+    ]
+   },
+   {
+    "say": "Let's use a letter for his money at first: m. Then m, minus 45, equals 78.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "m − 45 = 78"
      }
     ]
    },
@@ -14085,6 +14501,17 @@
     ]
    },
    {
+    "say": "Let's write m for the middle number. The three numbers are m minus 1, m, and m plus 1, and together they make 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e1",
+      "text": "(m − 1) + m + (m + 1) = 36",
+      "label": true
+     }
+    ]
+   },
+   {
     "say": "Look: the minus 1 and the plus 1 cancel each other. So the total is just 3 times the middle number.",
     "board": [
      {
@@ -14129,6 +14556,12 @@
       "op": "write",
       "id": "l3",
       "text": "36 ÷ 3 = 12"
+     },
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "m = 12",
+      "label": true
      }
     ]
    },

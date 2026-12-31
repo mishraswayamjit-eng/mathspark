@@ -2,8 +2,8 @@
 
 In every ask the right choice is written first; the build script rotates them.
 """
-from g4_gr4_equations_lib import (B, E, L, T, W, answer, arc, balance, bars, both, choose, divide, fig, given, group,
-                                  lesson, mark, note, strike)
+from g4_gr4_equations_lib import (B, E, EQ, L, T, W, answer, arc, balance, bars, both, choose, divide, fig, given, group,
+                                  lesson, mark, note, reach, strike)
 
 LESSONS = {}
 
@@ -35,12 +35,14 @@ LESSONS["EXT_G4_FP_2021_028"] = lesson([
       "So first we need the two numbers.", given("g1", "Sum = 16, difference = 8", label=True)),
     B("Look at the bars. The bigger number is the smaller number, and 8 more.",
       bars("f1", ("Bigger", [(4, "?", "unknown"), (8, "8", "c")]), ("Smaller", [(4, "?", "unknown")]))),
+    EQ("Let's call the smaller number s. The bigger one is s plus 8. Together: s, plus s plus 8, equals 16.",
+       "e1", "s + (s + 8) = 16", {"s": 4}),
     B("If we take that extra 8 away from the total of 16, what is left?",
       ask=choose(["two lots of the smaller number", "the bigger number", "the product"], 0,
                  "Without the extra 8, the two bars are the same length. "
                  "So what is left is two lots of the smaller number.")),
     B("16 minus 8 is 8. Two lots of the smaller number make 8, so the smaller number is 4.",
-      W("l1", "16 − 8 = 8"), W("l2", "8 ÷ 2 = 4")),
+      W("l1", "16 − 8 = 8"), W("l2", "8 ÷ 2 = 4"), reach("r1", "s", 4)),
     B("The bigger number is 8 more than 4. That is 12.", W("l3", "4 + 8 = 12")),
     B("Quick check. 12 plus 4 is 16, and 12 minus 4 is 8. Both clues fit.",
       W("l4", "12 + 4 = 16"), W("l5", "12 − 4 = 8")),
@@ -131,6 +133,8 @@ LESSONS["EXT_G4_FP_2022_023"] = lesson([
 LESSONS["EXT_G4_FP_2023_006"] = lesson([
     B("Mishti has 97 pens and Manav has 11. Mishti gives some pens to Manav. "
       "After that, she has twice as many as he has.", given("g1", "Mishti 97 pens, Manav 11 pens", label=True)),
+    EQ("Let's call the pens Mishti gives p. Then she has 97 minus p, and Manav has 11 plus p. Hers is twice his: "
+       "97 minus p equals 2 times, 11 plus p.", "e1", "97 − p = 2(11 + p)"),
     B("When Mishti gives pens to Manav, what happens to the total number of pens?",
       ask=choose(["it stays the same", "it gets smaller", "it gets bigger"], 0,
                  "No pens are lost, and no new pens appear. They only move from one child to the other. "
@@ -151,7 +155,7 @@ LESSONS["EXT_G4_FP_2023_006"] = lesson([
       W("l7", "97 − 25 = 72"), W("l8", "2 × 36 = 72")),
     B("So when things only move from one person to another, the total stays the same. "
       "Use the total to find the shares."),
-])
+], "p", 25)
 
 # If 3x + 7 = 38, then 6x + 7 = ?  (69, which is not listed)
 LESSONS["EXT_G4_FP_2023_011"] = lesson([
@@ -286,6 +290,8 @@ LESSONS["EXT_G4_FP_2024_028"] = lesson([
     B("Two consecutive odd numbers add up to 16. We must find the sum of their squares. "
       "First, let's find the two numbers.", given("g1", "Two consecutive odd numbers add up to 16", label=True)),
     B("Consecutive odd numbers are odd numbers next to each other, like 3 and 5. They are always 2 apart."),
+    EQ("Let's call the smaller number n. The bigger one is n plus 2. Together: n, plus n plus 2, equals 16.",
+       "e1", "n + (n + 2) = 16", {"n": 7}),
     B("Half of 16 is 8. So the two numbers sit on either side of 8: one just below, and one just above.",
       W("l1", "16 ÷ 2 = 8"),
       fig("f1", {"kind": "numberLine", "min": 5, "max": 11, "step": 1, "points": [{"at": 8, "label": "middle"}]})),
@@ -294,7 +300,7 @@ LESSONS["EXT_G4_FP_2024_028"] = lesson([
                  "8 is even, so it cannot be one of them. The odd numbers next to 8 are 7 and 9. "
                  "And 7 plus 9 is 16.")),
     B("The numbers are 7 and 9. Now we square each one. To square a number, we multiply it by itself.",
-      W("l2", "7 + 9 = 16")),
+      W("l2", "7 + 9 = 16"), reach("r1", "n", 7)),
     B("7 times 7 is 49. And 9 times 9 is 81.", W("l3", "7 × 7 = 49"), W("l4", "9 × 9 = 81")),
     B("What do we do with 49 and 81?",
       ask=choose(["add them", "multiply them", "subtract them"], 0,
