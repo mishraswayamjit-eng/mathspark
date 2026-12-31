@@ -26,7 +26,7 @@ import type { AnswerKey, MockTestDetail, MockTestResponse, Question } from '@/ty
  */
 
 const STATES = [
-  'running', 'running-long', 'running-last', 'running-trouble', 'navigator', 'submit', 'quit',
+  'running', 'running-long', 'running-last', 'running-trouble', 'running-words', 'navigator', 'submit', 'quit',
   'results-95', 'results-80', 'results-65', 'results-30',
   'hub', 'hub-open', 'hub-pending', 'hub-loading', 'hub-empty',
   'history', 'history-one', 'history-empty',
@@ -90,6 +90,14 @@ const BANK: Array<Question & { nodeId?: string }> = [
 
 const RESPONSES_N = 12;
 
+/** Short answers too long for half a phone ("running-words"): they stack on a phone, pair from `tab`. */
+const WORDS = q('w1', {
+  subTopic: 'Time',
+  questionText: 'A clock ticks once every second. How long do 800 ticks take?',
+  option1: '800 seconds', option2: '80 seconds', option3: '8 minutes', option4: '48 minutes',
+  correctAnswer: 'A',
+});
+
 function bankAt(i: number): Question {
   return BANK[i % BANK.length];
 }
@@ -114,7 +122,10 @@ function runningResponses(): MockTestResponse[] {
 }
 
 function RunningStory({ state }: { state: StoryState }) {
-  const [responses, setResponses] = useState<MockTestResponse[]>(runningResponses);
+  const [responses, setResponses] = useState<MockTestResponse[]>(() => {
+    const rows = runningResponses();
+    return state === 'running-words' ? rows.map((r) => (r.questionNumber === 3 ? { ...r, questionId: WORDS.id, question: WORDS } : r)) : rows;
+  });
   const [current, setCurrent] = useState(state === 'running-long' ? 5 : state === 'running-last' ? RESPONSES_N : 3);
   const [nav, setNav] = useState(state === 'navigator');
   const [submit, setSubmit] = useState(state === 'submit');

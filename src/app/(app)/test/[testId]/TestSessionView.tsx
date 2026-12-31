@@ -13,6 +13,7 @@ import { WidePage } from '@/components/ui/PageColumn';
 import { cardClass } from '@/components/ui/Card';
 import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import { PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
+import { optionLayout, bigOptionsGridCls } from '@/components/practice/optionLayout';
 import { tidyQuestionText, questionTextSize, type QuestionTextSize } from '@/lib/questionDisplay';
 import type { MockTestResponse, AnswerKey } from '@/types';
 
@@ -58,9 +59,6 @@ const STAGE_TEXT_CLS: Record<QuestionTextSize, string> = {
   medium: 'text-question leading-normal tab:text-heading lap:text-display',
   long: 'text-body leading-[1.6] tab:text-question lap:text-heading',
 };
-
-/** Options this short (numbers, one or two words) sit two to a row and are set large. */
-const COMPACT_OPTION_MAX = 12;
 
 const LEVEL_DOTS = [1, 2, 3];
 
@@ -364,11 +362,10 @@ export default function TestSessionView(props: TestSessionViewProps) {
     { key: 'C', text: currentQuestion.option3 },
     { key: 'D', text: currentQuestion.option4 },
   ];
-  let bigOptions = true;
-  for (let i = 0; i < options.length; i++) {
-    const t = options[i].text;
-    if (typeof t !== 'string' || t.length > COMPACT_OPTION_MAX || hasLatex(t)) bigOptions = false;
-  }
+  // Short options (numbers, one or two words) are set large, two to a row; big ones
+  // too long for half a phone stack in one column there (see optionLayout).
+  const layout = optionLayout(options.map((o) => o.text));
+  const bigOptions = layout !== 'list';
 
   // The figure the question needs (givens only; the server sends nothing else during a test).
   const figure = currentQuestion.visual && currentQuestion.visual.figure ? currentQuestion.visual.figure : null;
@@ -442,7 +439,7 @@ export default function TestSessionView(props: TestSessionViewProps) {
       )}
 
       {/* The answers. Tapping the chosen one again clears it. */}
-      <div className={`grid pt-1 ${bigOptions ? 'grid-cols-2 gap-3 tab:gap-4' : 'gap-3'}`}>
+      <div className={`grid pt-1 ${bigOptions ? bigOptionsGridCls(layout) : 'gap-3'}`}>
         {options.map(({ key, text }) => {
           const isSelected = currentResponse.selectedAnswer === key;
           return (
@@ -463,7 +460,7 @@ export default function TestSessionView(props: TestSessionViewProps) {
               <span
                 className={
                   bigOptions
-                    ? 'flex-1 min-w-0 text-center pr-9 font-display font-semibold leading-tight text-heading tab:text-display lap:text-stage [overflow-wrap:anywhere]'
+                    ? 'flex-1 min-w-0 text-center pr-0 min-[400px]:pr-9 font-display font-semibold leading-tight text-heading tab:text-display lap:text-stage break-words'
                     : `flex-1 min-w-0 text-left font-bold leading-snug [overflow-wrap:anywhere] ${
                         hasLatex(text) ? 'text-question tab:text-heading lap:text-display' : 'text-body tab:text-question'
                       }`

@@ -11,6 +11,7 @@ import { tidyQuestionText, questionTextSize, topicChipLabel, type QuestionTextSi
 import { topicClasses } from '@/data/topicColors';
 import Icon from './ui/Icon';
 import Stamp from './ui/Stamp';
+import { optionLayout, bigOptionsGridCls } from './practice/optionLayout';
 import type { AnswerKey, Difficulty, Question } from '@/types';
 
 // Lazy-load interactive components (only loaded when needed)
@@ -79,9 +80,6 @@ const STAGE_TEXT_CLS: Record<QuestionTextSize, string> = {
   long: 'text-body leading-[1.6] tab:text-question lap:text-heading',
 };
 
-/** Options this short (numbers, one or two words) sit two to a row on wider screens. */
-const COMPACT_OPTION_MAX = 12;
-
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export const LABELS: AnswerKey[] = ['A', 'B', 'C', 'D'];
@@ -146,12 +144,11 @@ const QuestionCard = React.memo(function QuestionCard({
   // Display only: the stored text, the spoken text and the grading are untouched.
   const shownText = tidyQuestionText(question.questionText || '');
   const textCls = (stage ? STAGE_TEXT_CLS : QUESTION_TEXT_CLS)[questionTextSize(shownText)];
-  let compactOptions = true;
-  for (let i = 0; i < options.length; i++) {
-    const t = options[i].text;
-    if (typeof t !== 'string' || t.length > COMPACT_OPTION_MAX || hasLatex(t)) compactOptions = false;
-  }
-  // Short options on the stage are set big in the display face and centred, as in the mock-up.
+  // Short options (numbers, one or two words) sit two to a row; on the stage they
+  // are set big in the display face and centred, as in the mock-up. Big ones too
+  // long for half a phone stack in one column there (see optionLayout).
+  const layout = optionLayout(options.map((o) => o.text));
+  const compactOptions = layout !== 'list';
   const bigOptions = stage && compactOptions;
 
   // ── Style builders ──────────────────────────────────────────────────────────
@@ -326,7 +323,7 @@ const QuestionCard = React.memo(function QuestionCard({
     </Suspense>
   ) : (
     <div
-      className={`grid ${bigOptions ? 'grid-cols-2 gap-3 tab:gap-4' : compactOptions ? 'gap-3 sm:grid-cols-2' : 'gap-3'} ${
+      className={`grid ${bigOptions ? bigOptionsGridCls(layout) : compactOptions ? 'gap-3 sm:grid-cols-2' : 'gap-3'} ${
         stage ? 'pt-1' : ''
       }`}
     >
@@ -346,11 +343,12 @@ const QuestionCard = React.memo(function QuestionCard({
           {/* Option text — KaTeX if LaTeX markers detected. A big option keeps the
               text centred by padding the right as wide as the letter badge, except
               on the narrowest phones, where that room is needed so a short answer
-              such as "400" stays on one line. */}
+              such as "400" stays on one line. A big option never breaks inside a
+              word or a sum: one too long for half a phone gets a whole row. */}
           <span
             className={
               bigOptions
-                ? 'flex-1 min-w-0 text-center pr-0 min-[400px]:pr-9 font-display font-semibold leading-tight text-heading tab:text-display lap:text-stage [overflow-wrap:anywhere]'
+                ? 'flex-1 min-w-0 text-center pr-0 min-[400px]:pr-9 font-display font-semibold leading-tight text-heading tab:text-display lap:text-stage break-words'
                 : `flex-1 min-w-0 text-left font-bold leading-snug [overflow-wrap:anywhere] ${!stage ? 'text-body' : hasLatex(text) ? 'text-question tab:text-heading lap:text-display' : 'text-body tab:text-question'}`
             }
           >
