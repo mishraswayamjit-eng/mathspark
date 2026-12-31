@@ -17,7 +17,7 @@ import {
   buildTopicNameMap,
   istDayNumber,
   istDayStart,
-  matchesSubTopicKey,
+  nodeIdForQuestion,
 } from '@/lib/sharedUtils';
 import { loadStreakAttempts } from '@/lib/student/streakData';
 import { MONETIZATION_ENABLED, UNLIMITED_TIER } from '@/lib/monetization';
@@ -130,20 +130,11 @@ TOPIC_TREE.forEach((node) => {
   NODE_NAME_BY_ID[node.id] = node.name;
 });
 
-/** Which topic-tree node an attempted question belongs to (null if none). */
-function resolveTreeTopicId(dbTopicId: string, subTopic: string | null | undefined): string | null {
-  const nodes = NODES_BY_DB_TOPIC[dbTopicId];
+/** Which topic-tree node an attempted question belongs to (null if none): the one rule, `nodeIdForQuestion`. */
+function resolveTreeTopicId(question: { topicId: string; subTopic: string | null; nodeId?: string | null }): string | null {
+  const nodes = NODES_BY_DB_TOPIC[question.topicId];
   if (!nodes) return null;
-  let keylessId: string | null = null;
-  for (let i = 0; i < nodes.length; i++) {
-    const node = nodes[i];
-    if (node.subTopicKey) {
-      if (matchesSubTopicKey(subTopic, node.subTopicKey)) return node.id;
-    } else if (keylessId === null) {
-      keylessId = node.id;
-    }
-  }
-  return keylessId;
+  return nodeIdForQuestion(question, nodes);
 }
 
 // ── Fresh analytics, within a time budget ─────────────────────────────────────
@@ -251,7 +242,7 @@ export async function loadHomeData(studentId: string): Promise<HomeData | null> 
       select: {
         isCorrect: true,
         createdAt: true,
-        question: { select: { topicId: true, subTopic: true } },
+        question: { select: { topicId: true, subTopic: true, nodeId: true } },
       },
       orderBy: { createdAt: 'desc' },
       take: 100,
@@ -338,7 +329,7 @@ export async function loadHomeData(studentId: string): Promise<HomeData | null> 
   }>();
   for (const a of recentAttempts) {
     const dbTopicId = a.question.topicId;
-    const treeId = resolveTreeTopicId(dbTopicId, a.question.subTopic);
+    const treeId = resolveTreeTopicId(a.question);
     const key = `${treeId ?? dbTopicId}__${istDayNumber(a.createdAt)}`;
     if (!groups.has(key)) {
       const nodeName = treeId ? NODE_NAME_BY_ID[treeId] : undefined;
@@ -376,7 +367,7 @@ export async function loadHomeData(studentId: string): Promise<HomeData | null> 
   const recentTopicIds: string[] = [];
   for (let i = 0; i < recentAttempts.length && recentTopicIds.length < 6; i++) {
     const q = recentAttempts[i].question;
-    const treeId = resolveTreeTopicId(q.topicId, q.subTopic);
+    const treeId = resolveTreeTopicId(q);
     if (treeId && recentTopicIds.indexOf(treeId) === -1) recentTopicIds.push(treeId);
   }
 

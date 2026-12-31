@@ -33,7 +33,7 @@
 // words are true by construction ("Last practised 9 days ago.").
 
 import { masteryBand } from '@/lib/masteryBand';
-import { istDayNumber, matchesSubTopicKey } from '@/lib/sharedUtils';
+import { istDayNumber, nodeIdForQuestion } from '@/lib/sharedUtils';
 import { topicFamily } from '@/data/topicColors';
 import { FOUNDATION_FOR } from '@/data/topicFoundations';
 import type { TopicNode } from '@/data/topicTree';
@@ -114,7 +114,7 @@ export interface ScoredTopic {
 export interface AnswerLite {
   isCorrect: boolean;
   createdAt: Date | string;
-  question: { topicId: string; subTopic: string | null };
+  question: { topicId: string; subTopic: string | null; nodeId?: string | null };
 }
 
 /** Whole India-time days between two moments (0 on the same India day). */
@@ -131,6 +131,8 @@ export function topicFactsFromAnswers(
   answers: readonly AnswerLite[],
   now: Date,
 ): TopicFacts[] {
+  // Each answer counts under exactly one node (its question's own node first).
+  const nodeOf = answers.map((a) => nodeIdForQuestion(a.question, nodes));
   return nodes.map((node) => {
     let attempts = 0;
     let correct = 0;
@@ -138,8 +140,7 @@ export function topicFactsFromAnswers(
     const recent: boolean[] = [];
     for (let i = 0; i < answers.length; i++) {
       const a = answers[i];
-      if (a.question.topicId !== node.dbTopicId) continue;
-      if (node.subTopicKey && !matchesSubTopicKey(a.question.subTopic, node.subTopicKey)) continue;
+      if (nodeOf[i] !== node.id) continue;
       attempts += 1;
       if (a.isCorrect) correct += 1;
       if (latest === null) latest = a.createdAt;

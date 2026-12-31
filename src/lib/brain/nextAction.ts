@@ -70,7 +70,7 @@
 
 import { prisma } from '@/lib/db';
 import { MS_PER_DAY, MS_PER_HOUR } from '@/lib/timeConstants';
-import { matchesSubTopicKey } from '@/lib/sharedUtils';
+import { nodeIdForQuestion } from '@/lib/sharedUtils';
 import { DAILY_CHALLENGE_KIND } from '@/lib/dailyChallenge';
 import { getTopicsForGrade } from '@/data/topicTree';
 import { getTopicContent } from '@/data/topicContentMap';
@@ -703,7 +703,7 @@ export async function getNextActions(
         questionId: true,
         isCorrect: true,
         createdAt: true,
-        question: { select: { topicId: true, subTopic: true } },
+        question: { select: { topicId: true, subTopic: true, nodeId: true } },
       },
       orderBy: { createdAt: 'desc' },
       take: RECENT_ATTEMPT_WINDOW,
@@ -773,6 +773,8 @@ export async function getNextActions(
   const tree = getTopicsForGrade(student.grade);
   const focusTopics = parseStringArray(student.focusTopics);
   const nodes: NodeSignal[] = [];
+  // Each answer counts under exactly one node (its question's own node first).
+  const nodeOf = attempts.map((a) => nodeIdForQuestion(a.question, tree));
 
   for (let t = 0; t < tree.length; t++) {
     const node = tree[t];
@@ -794,8 +796,7 @@ export async function getNextActions(
     // Newest first, so a later correct answer is seen before the miss it follows.
     for (let i = 0; i < attempts.length; i++) {
       const a = attempts[i];
-      if (a.question.topicId !== node.dbTopicId) continue;
-      if (node.subTopicKey && !matchesSubTopicKey(a.question.subTopic, node.subTopicKey)) continue;
+      if (nodeOf[i] !== node.id) continue;
 
       const ms = new Date(a.createdAt).getTime();
       if (latestMs === null) latestMs = ms;
