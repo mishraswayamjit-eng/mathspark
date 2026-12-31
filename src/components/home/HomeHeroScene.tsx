@@ -44,9 +44,12 @@ export const HERO_SPOTS: Readonly<Record<TopicFamily, { sparky: string; scene?: 
   shape: { sparky: 'left-0.5 bottom-[22px]' },
 };
 
-/** The scene behind the hero card for a topic family. Decoration only. */
+/**
+ * The scene behind the hero card for a topic family, without its drawn signpost (the
+ * hero stands a PlaceSign in its corner: HomeHeroAdventure). Decoration only.
+ */
 export function heroScene(family: TopicFamily) {
-  const scene = <PlaceScene family={family} variant="hero" className="absolute inset-0" />;
+  const scene = <PlaceScene family={family} variant="hero" sign={false} className="absolute inset-0" />;
   const box = HERO_SPOTS[family].scene;
   return box ? <div className={box}>{scene}</div> : scene;
 }
