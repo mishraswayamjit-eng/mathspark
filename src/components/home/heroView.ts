@@ -61,7 +61,7 @@ export function heroView(actions: readonly NextAction[], continueTopic: Continue
   }
   if (continueTopic) {
     return {
-      title: `Carry on with ${continueTopic.topicName}`,
+      title: continueTopic.isNew ? `Start ${continueTopic.topicName}` : `Carry on with ${continueTopic.topicName}`,
       reason: continueTopic.reason || 'Pick up where you left off.',
       href: continueTopic.url,
       buttonLabel: "Let's go",

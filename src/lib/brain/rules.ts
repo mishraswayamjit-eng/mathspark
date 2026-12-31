@@ -145,8 +145,13 @@ export const STREAK_MILESTONE_DAYS: number[] = [7, 14, 21, 30, 50, 100];
 
 /** How many nudges are stored (the strip still shows only one). */
 const MAX_STORED_NUDGES = 3;
-/** A topic counts as "a while ago" after this many days. */
-const IDLE_AFTER_DAYS = 14;
+/**
+ * The spaced-review nudge ("You last practised X 20 days ago") is shown only
+ * when the last practice is at least this many India-time days old.
+ */
+export const REVIEW_NUDGE_DAYS = 14;
+/** At most this many spaced-review nudges are stored (Home hides one about a topic already on screen). */
+const MAX_REVIEW_NUDGES = 2;
 /** No practice-test reminder when one was taken this recently. */
 const MOCK_QUIET_DAYS = 7;
 /** Topic nudges are dropped this long after they were worked out. */
@@ -179,10 +184,12 @@ export interface NudgeFacts {
   daysUntilExam: number | null;
   /** Days since the last practice test was started; null when none was ever taken. */
   daysSinceMock: number | null;
-}
-
-function idleDays(entry: TopicMasteryEntry): number {
-  return Math.round((1 - entry.recency) * 30);
+  /**
+   * Topics for the spaced-review nudge, most valuable first (`pickReviewTopics`
+   * in ./topicScore): practised before, with the real India-time days since the
+   * latest answer. Only those at least REVIEW_NUDGE_DAYS old are used.
+   */
+  reviewTopics?: Array<{ nodeId: string; name: string; daysSince: number }>;
 }
 
 /**
@@ -256,6 +263,7 @@ export function buildNudges(facts: NudgeFacts): Nudge[] {
       actionLabel: "Let's try",
       priority: NUDGE_PRIORITY.accuracy_drop,
       expiresAt: fewDays,
+      topicId: nodeId,
     });
     usedNodeIds.push(nodeId);
     break;
@@ -277,25 +285,29 @@ export function buildNudges(facts: NudgeFacts): Nudge[] {
     });
   }
 
-  // 5. A topic not visited for a while.
-  for (let i = 0; i < masteries.length; i++) {
-    const t = masteries[i];
-    if (t.attemptsCount <= 0 || idleDays(t) <= IDLE_AFTER_DAYS) continue;
-    if (usedNodeIds.indexOf(t.topicId) !== -1) continue;
-    const url = practiceUrlForNodeId(t.topicId);
+  // 5. Spaced review: a topic last practised REVIEW_NUDGE_DAYS or more days ago,
+  //    the most valuable first. The number of days is the real one.
+  const reviews = facts.reviewTopics || [];
+  let reviewCount = 0;
+  for (let i = 0; i < reviews.length && reviewCount < MAX_REVIEW_NUDGES; i++) {
+    const r = reviews[i];
+    if (!(r.daysSince >= REVIEW_NUDGE_DAYS)) continue;
+    if (usedNodeIds.indexOf(r.nodeId) !== -1) continue;
+    const url = practiceUrlForNodeId(r.nodeId);
     if (!url) continue;
     nudges.push({
-      id: `nudge_idle_${t.topicId}`,
+      id: `nudge_idle_${r.nodeId}`,
       kind: 'idle_topic',
-      message: `It's been a while since ${t.topicName}. Want a quick refresher?`,
+      message: `You last practised ${r.name} ${Math.floor(r.daysSince)} days ago. Want a quick refresher?`,
       sparkyEmotion: 'happy',
       actionUrl: url,
       actionLabel: 'Quick refresher',
       priority: NUDGE_PRIORITY.idle_topic,
       expiresAt: fewDays,
+      topicId: r.nodeId,
     });
-    usedNodeIds.push(t.topicId);
-    break;
+    usedNodeIds.push(r.nodeId);
+    reviewCount += 1;
   }
 
   // 6. A topic only just started.
@@ -314,6 +326,7 @@ export function buildNudges(facts: NudgeFacts): Nudge[] {
       actionLabel: 'Explore',
       priority: NUDGE_PRIORITY.explore_topic,
       expiresAt: fewDays,
+      topicId: t.topicId,
     });
     usedNodeIds.push(t.topicId);
     break;

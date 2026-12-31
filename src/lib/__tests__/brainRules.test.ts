@@ -254,17 +254,43 @@ describe('buildNudges', () => {
     expect(buildNudges(brandNew)).toEqual([]);
   });
 
+  // The idle nudge used to read "a while" off the stored recency; it now takes
+  // the real India-time days since the last answer (`reviewTopics`, from the
+  // topic score) and says the number.
   it('idle and explore: each links to its own sub-topic, one nudge per topic', () => {
-    const idle = buildNudges(facts({ masteries: [entry('gr5_decimals', 'Decimal Fractions', { recency: 0.4 })] }));
+    const decimals = { nodeId: 'gr5_decimals', name: 'Decimal Fractions', daysSince: 18 };
+    const idle = buildNudges(facts({ reviewTopics: [decimals] }));
     expect(kinds(idle)).toEqual(['idle_topic']);
     expect(idle[0].actionUrl).toBe('/practice/grade5?subTopic=decimal');
+    expect(idle[0].message).toBe('You last practised Decimal Fractions 18 days ago. Want a quick refresher?');
+    expect(idle[0].topicId).toBe('gr5_decimals');
 
     const explore = buildNudges(facts({ masteries: [entry('gr5_area', 'Area & Perimeter', { coverage: 0.1 })] }));
     expect(kinds(explore)).toEqual(['explore_topic']);
     expect(explore[0].actionUrl).toBe('/practice/grade5?subTopic=area');
 
-    const both = buildNudges(facts({ masteries: [entry('gr5_area', 'Area & Perimeter', { coverage: 0.1, recency: 0.4 })] }));
+    const both = buildNudges(facts({
+      masteries: [entry('gr5_area', 'Area & Perimeter', { coverage: 0.1 })],
+      reviewTopics: [{ nodeId: 'gr5_area', name: 'Area & Perimeter', daysSince: 15 }],
+    }));
     expect(kinds(both)).toEqual(['idle_topic']);
+  });
+
+  it('idle: only from 14 India-time days, at most two topics, most valuable first', () => {
+    const at = (nodeId: string, name: string, daysSince: number) => ({ nodeId, name, daysSince });
+    expect(buildNudges(facts({ reviewTopics: [at('gr5_decimals', 'Decimal Fractions', 13)] }))).toEqual([]);
+    const two = buildNudges(facts({
+      reviewTopics: [
+        at('gr5_placevalue', 'Numbers & Place Value', 20),
+        at('gr5_decimals', 'Decimal Fractions', 14),
+        at('gr5_area', 'Area & Perimeter', 30),
+      ],
+    }));
+    expect(two.map((n) => n.topicId)).toEqual(['gr5_placevalue', 'gr5_decimals']);
+    // The strip shows the first; Home hides one whose topic is already on screen,
+    // and then the second can show.
+    expect(pickTopNudge(two, { now: WED_MORNING })?.topicId).toBe('gr5_placevalue');
+    expect(pickTopNudge(two.filter((n) => n.topicId !== 'gr5_placevalue'), { now: WED_MORNING })?.topicId).toBe('gr5_decimals');
   });
 
   it('keeps at most three, highest priority first', () => {
@@ -300,6 +326,7 @@ describe('buildNudges', () => {
           entry('gr5_decimals', 'Decimal Fractions', { recency: 0.4 }),
           entry('gr5_area', 'Area & Perimeter', { coverage: 0.1 }),
         ],
+        reviewTopics: [{ nodeId: 'gr5_decimals', name: 'Decimal Fractions', daysSince: 18 }],
       })),
       ...buildNudges(facts({ now: SAT_MORNING, daysSinceMock: 10 })),
     ];

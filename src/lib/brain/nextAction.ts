@@ -22,7 +22,8 @@
  *                          that sub-topic (see practiceHref / explainHref).
  *  3 review_idle           A sub-topic that was strong (mastery 0.6+ over 5+ attempts,
  *                          or accuracy 75%+ over 8+ attempts) and has not been
- *                          touched for IDLE_DAYS (14) or more.
+ *                          touched for IDLE_DAYS (14) or more India-time days.
+ *                          Several: the highest topic score first.
  *    review_dropped        Accuracy over the last 7 days is DROP_SIZE (0.2) or more
  *                          below the two weeks before (which were 75%+), with at
  *                          least 4 recent and 5 earlier attempts.
@@ -43,12 +44,19 @@
  *  7 mock_exam_soon        Exam within EXAM_SOON_DAYS (30) and no mock in 3 days.
  *    mock_coverage         COVERAGE_FOR_MOCK (half) of the sub-topics have 5+
  *                          attempts and there has been no mock for 7 days.
- *  8 continue_top          Otherwise: keep going with the top-priority sub-topic.
- *    new_start             A child with no attempts at all gets this one action,
- *                          on the top-priority sub-topic (as Today's Plan does).
+ *  8 continue_top          The list is then filled up to the limit with the best
+ *                          topics by the one topic score (src/lib/brain/topicScore.ts:
+ *                          IPM weight, need, days since last practised, readiness),
+ *                          at most FAMILY_CAP rows of one topic family. The title
+ *                          says what the topic is for the child: "Start" (never
+ *                          tried), "Keep going with" (practising), "Keep … fresh"
+ *                          (strong); the reason is the score's own, built from the
+ *                          numbers ("Last practised 9 days ago.").
+ *    new_start             A child with no attempts at all starts on the best topic
+ *                          by the same score, then the list is filled the same way.
  *
- * Ties inside a rule break on a rule-specific score, then exam weight, then node
- * id, so the same data always gives the same list.
+ * Ties inside a rule break on a rule-specific score, then the topic score, then
+ * node id, so the same data always gives the same list.
  *
  * Then, walking that order:
  *   - an action shown on SUPPRESS_SHOWN_DAYS (2) or more earlier days in the last
@@ -68,6 +76,16 @@ import { getTopicsForGrade } from '@/data/topicTree';
 import { getTopicContent } from '@/data/topicContentMap';
 import { LESSON_TOPICS } from '@/data/lessonTopics';
 import { hasTeachScript } from '@/lib/teach/lookup';
+import { parseStringArray } from '@/lib/jsonFields';
+import { examWeightOf } from './examWeight';
+import {
+  RECENT_N,
+  daysAgo,
+  istDaysBetween,
+  pickTopics,
+  scoreTopics,
+} from './topicScore';
+import type { ScoredTopic, TopicFacts } from './topicScore';
 
 // ── Thresholds ───────────────────────────────────────────────────────────────
 
@@ -144,17 +162,22 @@ export interface NodeSignal {
   name: string;
   dbTopicId: string;
   subTopicKey?: string;
+  /** IPM weight for recommendations, 0–1 (src/lib/brain/examWeight.ts). */
   examWeight: number;
+  /** Extra-practice topic (not a chapter of the real paper). */
+  extra?: boolean;
+  /** The child picked this topic as a focus (Profile). */
+  focus?: boolean;
   /** Attempts counted by the Brain Engine for this node. */
   attempts: number;
   /** 0–1. */
   accuracy: number;
   /** Brain Engine mastery, 0–1. */
   mastery: number;
-  /** Brain Engine priority (higher = practise sooner). 0 when unknown. */
-  priority: number;
-  /** null when the node has never been attempted. */
+  /** Whole India-time days since the latest answer; null when never attempted. */
   daysSinceLastAttempt: number | null;
+  /** The latest answers, newest first, at most RECENT_N (true = right). */
+  recentResults?: boolean[];
   /** Misses in the last 7 days. */
   misses7d: number;
   /** Last 7 days. */
@@ -165,6 +188,8 @@ export interface NodeSignal {
   priorCorrect: number;
   /** A question missed in the last 3 days that has an "Explain it to me" lesson. */
   explainQuestionId?: string;
+  /** India-time days ago that question was missed. */
+  explainDaysAgo?: number;
 }
 
 export interface RankInput {
@@ -245,6 +270,10 @@ function isLearn(t: NextActionType): boolean {
   return t === 'lesson' || t === 'hands_on' || t === 'explain' || t === 'strategy';
 }
 
+function capitalise(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 function ratio(correct: number, total: number): number {
   return total > 0 ? correct / total : 0;
 }
@@ -317,13 +346,26 @@ function suppressedIds(input: RankInput): Record<string, boolean> {
   return out;
 }
 
-/** Sub-topics in the order the child should keep going with them. */
-function byPriority(nodes: NodeSignal[]): NodeSignal[] {
-  return nodes.slice().sort((a, b) => {
-    if (a.priority !== b.priority) return b.priority - a.priority;
-    if (a.examWeight !== b.examWeight) return b.examWeight - a.examWeight;
-    return a.nodeId < b.nodeId ? -1 : a.nodeId > b.nodeId ? 1 : 0;
-  });
+/** What the topic score needs from a node signal. */
+export function signalFacts(n: NodeSignal): TopicFacts {
+  return {
+    nodeId: n.nodeId,
+    name: n.name,
+    extra: n.extra === true,
+    weight: n.examWeight,
+    attempts: n.attempts,
+    accuracy: n.accuracy,
+    daysSince: n.attempts > 0 ? n.daysSinceLastAttempt : null,
+    recent: (n.recentResults || []).slice(0, RECENT_N),
+    focus: n.focus === true,
+  };
+}
+
+/** The title of a filled row: what the topic is for this child. */
+function fillTitle(t: ScoredTopic): string {
+  if (t.state === 'new') return `Start ${t.name}`;
+  if (t.state === 'strong') return `Keep ${t.name} fresh`;
+  return `Keep going with ${t.name}`;
 }
 
 // ── The pure ranking ─────────────────────────────────────────────────────────
@@ -335,11 +377,35 @@ export function rankNextActions(input: RankInput): NextAction[] {
   const limit = Math.max(1, Math.min(5, Math.floor(input.limit || DEFAULT_LIMIT)));
   const nodes = input.nodes;
 
-  // A brand-new child: one gentle place to begin.
-  // The top-priority sub-topic, the same one Today's Plan puts first, so the
-  // card and the plan never name two different places to start.
+  // One score for every topic (exam weight, need, decay, readiness), best first.
+  const scored = scoreTopics(nodes.map(signalFacts));
+  const scoreOf: Record<string, number> = {};
+  const signalOf: Record<string, NodeSignal> = {};
+  for (let i = 0; i < scored.length; i++) scoreOf[scored[i].nodeId] = scored[i].score;
+  for (let i = 0; i < nodes.length; i++) signalOf[nodes[i].nodeId] = nodes[i];
+
+  /** Fill `out` up to the limit with the best topics not yet in it (never suppressed). */
+  function fill(out: NextAction[]): NextAction[] {
+    if (out.length >= limit) return out;
+    const shown: string[] = [];
+    for (let i = 0; i < out.length; i++) if (out[i].nodeId) shown.push(out[i].nodeId as string);
+    const picks = pickTopics(scored, limit - out.length, { exclude: shown });
+    for (let i = 0; i < picks.length; i++) {
+      const t = picks[i];
+      const n = signalOf[t.nodeId];
+      out.push(makeAction(
+        'continue_top', 'practice', fillTitle(t), t.reason,
+        practiceHref(n.dbTopicId, n.subTopicKey), 8, n.nodeId,
+      ));
+    }
+    return out;
+  }
+
+  // A brand-new child: one gentle place to begin, on the best topic by the
+  // score (with nothing answered yet, that is the heaviest IPM topic), then the
+  // list is filled the same way as for everyone else.
   if (input.totalAttempts <= 0) {
-    const first = nodes.length > 0 ? byPriority(nodes)[0] : null;
+    const first = scored.length > 0 ? scored[0] : null;
     if (!first) {
       return [makeAction(
         'new_start', 'practice', 'Pick your first topic',
@@ -347,11 +413,12 @@ export function rankNextActions(input: RankInput): NextAction[] {
         '/chapters', 5,
       )];
     }
-    return [makeAction(
+    const n = signalOf[first.nodeId];
+    return fill([makeAction(
       'new_start', 'practice', `Start with ${first.name}`,
       "Let's try a few questions together so Sparky can find the best next step for you.",
-      practiceHref(first.dbTopicId, first.subTopicKey), 5, first.nodeId,
-    )];
+      practiceHref(n.dbTopicId, n.subTopicKey), 5, first.nodeId,
+    )]);
   }
 
   const candidates: Candidate[] = [];
@@ -371,10 +438,10 @@ export function rankNextActions(input: RankInput): NextAction[] {
       if (handsOnId) {
         lessonOffered = true;
         candidates.push({
-          rank: 1, score: n.misses7d, weight: n.examWeight,
+          rank: 1, score: n.misses7d, weight: scoreOf[n.nodeId] || 0,
           action: makeAction(
             'lesson_after_misses', 'hands_on', `Hands-on lesson: ${n.name}`,
-            `You've been close on ${n.name} a few times — doing it with your hands will help it click.`,
+            `${n.misses7d} ${n.name} questions were tricky this week, so doing it with your hands will help it click.`,
             `/learn/hands-on/${handsOnId}`, 5, n.nodeId, handsOnId,
           ),
         });
@@ -383,10 +450,10 @@ export function rankNextActions(input: RankInput): NextAction[] {
         if (best === undefined || best < LESSON_PASS_SCORE) {
           lessonOffered = true;
           candidates.push({
-            rank: 1, score: n.misses7d, weight: n.examWeight,
+            rank: 1, score: n.misses7d, weight: scoreOf[n.nodeId] || 0,
             action: makeAction(
               'lesson_after_misses', 'lesson', `Short lesson: ${lessonName(content.lessonSlug, n.name)}`,
-              `You've been close on ${n.name} a few times — this short lesson will help it click.`,
+              `${n.misses7d} ${n.name} questions were tricky this week, so this short lesson will help it click.`,
               `/learn/lessons/${content.lessonSlug}`, 8, n.nodeId, content.lessonSlug,
             ),
           });
@@ -397,10 +464,10 @@ export function rankNextActions(input: RankInput): NextAction[] {
     // ── Rule 2: a recent miss that has an "Explain it to me" lesson ──
     if (n.explainQuestionId) {
       candidates.push({
-        rank: 2, score: n.misses7d, weight: n.examWeight,
+        rank: 2, score: n.misses7d, weight: scoreOf[n.nodeId] || 0,
         action: makeAction(
           'explain_missed', 'explain', `Look again at ${n.name}`,
-          `One ${n.name} question was tricky lately, so Sparky will show you how it works and then you can try one like it.`,
+          `${n.explainDaysAgo === undefined ? 'A' : `${capitalise(daysAgo(n.explainDaysAgo))}, a`} ${n.name} question was tricky, so Sparky will show you how it works and then you can try one like it.`,
           explainHref(n.dbTopicId, n.subTopicKey, n.explainQuestionId), 5, n.nodeId, n.explainQuestionId,
         ),
       });
@@ -415,7 +482,7 @@ export function rankNextActions(input: RankInput): NextAction[] {
     const drop = priorAcc - recentAcc;
     if (n.priorAttempts >= 5 && n.recentAttempts >= 4 && priorAcc >= 0.75 && drop >= DROP_SIZE) {
       candidates.push({
-        rank: 3, score: 100 + drop, weight: n.examWeight,
+        rank: 3, score: 100 + drop, weight: scoreOf[n.nodeId] || 0,
         action: makeAction(
           'review_dropped', 'review', `Quick review: ${n.name}`,
           `${n.name} felt a little harder this week, so a short review will bring it right back.`,
@@ -424,10 +491,12 @@ export function rankNextActions(input: RankInput): NextAction[] {
       });
     } else if (wasStrong && n.daysSinceLastAttempt !== null && n.daysSinceLastAttempt >= IDLE_DAYS) {
       candidates.push({
-        rank: 3, score: n.mastery, weight: n.examWeight,
+        // Several quiet strong topics: the most valuable to review first (the
+        // topic score weighs IPM weight and days since last practised).
+        rank: 3, score: scoreOf[n.nodeId] || 0, weight: n.mastery,
         action: makeAction(
           'review_idle', 'review', `Quick review: ${n.name}`,
-          `You were doing really well on ${n.name}, and a quick review will keep it fresh.`,
+          `You were doing really well on ${n.name}, last practised ${daysAgo(n.daysSinceLastAttempt)}, and a quick review will keep it fresh.`,
           practiceHref(n.dbTopicId, n.subTopicKey), 5, n.nodeId,
         ),
       });
@@ -442,10 +511,10 @@ export function rankNextActions(input: RankInput): NextAction[] {
       const doneDays = input.contentDone[`drill:${ref}`];
       if (doneDays === undefined || doneDays >= DRILL_REST_DAYS) {
         candidates.push({
-          rank: 5, score: n.accuracy, weight: n.examWeight,
+          rank: 5, score: n.accuracy, weight: scoreOf[n.nodeId] || 0,
           action: makeAction(
             'drill_close', 'drill', `Skill drill: ${n.name}`,
-            `You're getting close on ${n.name}, and a quick drill will make it even stronger.`,
+            `You're getting ${Math.round(n.accuracy * 100)}% right on ${n.name}, so a quick drill will make it even stronger.`,
             `/practice/skill-drill/${content.drillTopicId}/${content.drillLevelId}`, 6, n.nodeId, ref,
           ),
         });
@@ -461,7 +530,7 @@ export function rankNextActions(input: RankInput): NextAction[] {
       }
       if (strategyId) {
         candidates.push({
-          rank: 6, score: n.misses7d, weight: n.examWeight,
+          rank: 6, score: n.misses7d, weight: scoreOf[n.nodeId] || 0,
           action: makeAction(
             'strategy_after_misses', 'strategy', `A neat trick for ${n.name}`,
             `Here's a neat trick that can make ${n.name} feel easier.`,
@@ -535,22 +604,8 @@ export function rankNextActions(input: RankInput): NextAction[] {
     out.push(a);
   }
 
-  // ── Rule 8: keep going with the top-priority sub-topic (never suppressed) ──
-  if (out.length < limit) {
-    const ordered = byPriority(nodes);
-    for (let i = 0; i < ordered.length; i++) {
-      const n = ordered[i];
-      if (usedNodes[n.nodeId]) continue;
-      out.push(makeAction(
-        'continue_top', 'practice', `Keep going with ${n.name}`,
-        `${n.name} is a great one to practise next, and a few questions today will help it grow.`,
-        practiceHref(n.dbTopicId, n.subTopicKey), 8, n.nodeId,
-      ));
-      break;
-    }
-  }
-
-  return out;
+  // ── Rule 8: fill with the best topics by the score (never suppressed) ──
+  return fill(out);
 }
 
 // ── Reading stored analytics ─────────────────────────────────────────────────
@@ -597,15 +652,22 @@ export function masteryOfNode(raw: unknown, nodeId: string): number | null {
   return null;
 }
 
-function parsePriorityJson(raw: unknown): Record<string, number> {
+/**
+ * StudentAnalytics.topicPriorities (JSON) → node id → when it was last
+ * practised (ms), from rows that carry `lastPractisedAt`. Rows stored before it
+ * was added are skipped.
+ */
+export function parseLastPractisedJson(raw: unknown): Record<string, number> {
   const out: Record<string, number> = {};
   if (!Array.isArray(raw)) return out;
   for (let i = 0; i < raw.length; i++) {
     const e = raw[i] as Record<string, unknown> | null;
     if (!e || typeof e !== 'object') continue;
     const id = e.topicId;
-    if (typeof id !== 'string') continue;
-    out[id] = num(e.priority, 0);
+    const at = e.lastPractisedAt;
+    if (typeof id !== 'string' || typeof at !== 'string') continue;
+    const ms = Date.parse(at);
+    if (!isNaN(ms)) out[id] = ms;
   }
   return out;
 }
@@ -629,7 +691,7 @@ export async function getNextActions(
   const [student, analytics, attempts, lessons, views, flashcardsDue, mocks, events] = await Promise.all([
     prisma.student.findUnique({
       where: { id: studentId },
-      select: { grade: true, examDate: true },
+      select: { grade: true, examDate: true, focusTopics: true },
     }),
     prisma.studentAnalytics.findUnique({
       where: { studentId },
@@ -702,13 +764,14 @@ export async function getNextActions(
     masteryById[masteryList[i].nodeId] = masteryList[i];
     engineAttempts += masteryList[i].attempts;
   }
-  const priorityById = parsePriorityJson(analytics ? analytics.topicPriorities : null);
+  const lastPractisedById = parseLastPractisedJson(analytics ? analytics.topicPriorities : null);
   const staleDays = analytics ? Math.max(0, (nowMs - new Date(analytics.lastComputedAt).getTime()) / MS_PER_DAY) : 0;
 
   // ── Per sub-topic signals ──
   const since7 = nowMs - 7 * MS_PER_DAY;
   const since3 = nowMs - 3 * MS_PER_DAY;
   const tree = getTopicsForGrade(student.grade);
+  const focusTopics = parseStringArray(student.focusTopics);
   const nodes: NodeSignal[] = [];
 
   for (let t = 0; t < tree.length; t++) {
@@ -724,6 +787,8 @@ export async function getNextActions(
     let priorCorrect = 0;
     let latestMs: number | null = null;
     let explainQuestionId: string | undefined;
+    let explainMs = 0;
+    const recentResults: boolean[] = [];
     const answeredRight: Record<string, boolean> = {};
 
     // Newest first, so a later correct answer is seen before the miss it follows.
@@ -734,6 +799,7 @@ export async function getNextActions(
 
       const ms = new Date(a.createdAt).getTime();
       if (latestMs === null) latestMs = ms;
+      if (recentResults.length < RECENT_N) recentResults.push(a.isCorrect);
       windowCount += 1;
       if (a.isCorrect) windowCorrect += 1;
 
@@ -751,12 +817,18 @@ export async function getNextActions(
         !explainQuestionId && ms >= since3 && !answeredRight[a.questionId] && hasTeachScript(a.questionId)
       ) {
         explainQuestionId = a.questionId;
+        explainMs = ms;
       }
     }
 
+    // Whole India-time days, so "yesterday" means the child's yesterday.
     let daysSinceLastAttempt: number | null = null;
+    const storedLast = lastPractisedById[node.id];
     if (latestMs !== null) {
-      daysSinceLastAttempt = Math.floor((nowMs - latestMs) / MS_PER_DAY);
+      daysSinceLastAttempt = istDaysBetween(latestMs, now);
+    } else if (storedLast !== undefined && snap && snap.attempts > 0) {
+      // Nothing in the last 21 days: the date the engine stored with the analytics.
+      daysSinceLastAttempt = istDaysBetween(storedLast, now);
     } else if (snap && snap.attempts > 0) {
       // Nothing in the last 21 days: fall back on the engine's recency (1 → 0 over 30 days).
       daysSinceLastAttempt = Math.max(21, Math.round((1 - snap.recency) * 30 + staleDays));
@@ -766,12 +838,14 @@ export async function getNextActions(
       nodeId: node.id,
       name: node.name,
       dbTopicId: node.dbTopicId,
-      examWeight: node.examWeight,
+      examWeight: examWeightOf(node.id),
+      extra: node.extra === true,
+      focus: focusTopics.indexOf(node.id) !== -1,
       attempts: snap ? Math.max(snap.attempts, windowCount) : windowCount,
       accuracy: snap && snap.attempts > 0 ? snap.accuracy : ratio(windowCorrect, windowCount),
       mastery: snap ? snap.mastery : 0,
-      priority: priorityById[node.id] || 0,
       daysSinceLastAttempt,
+      recentResults,
       misses7d,
       recentAttempts,
       recentCorrect,
@@ -779,7 +853,10 @@ export async function getNextActions(
       priorCorrect,
     };
     if (node.subTopicKey) signal.subTopicKey = node.subTopicKey;
-    if (explainQuestionId) signal.explainQuestionId = explainQuestionId;
+    if (explainQuestionId) {
+      signal.explainQuestionId = explainQuestionId;
+      signal.explainDaysAgo = istDaysBetween(explainMs, now);
+    }
     nodes.push(signal);
   }
 

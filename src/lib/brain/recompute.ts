@@ -5,6 +5,8 @@ import {
   computeTopicPriorities,
   generateDailyPlan,
   generateNudges,
+  loadGradeAnswers,
+  loadTopicFacts,
 } from './engine';
 import type {
   TopicMasteryEntry,
@@ -88,13 +90,16 @@ export async function recomputeStudentAnalytics(
   });
   if (!student) return null;
 
-  const masteries = await computeTopicMastery(studentId, student);
+  // One read of the child's answers feeds both mastery and the topic score.
+  const answers = await loadGradeAnswers(studentId, student.grade ?? 4);
+  const masteries = await computeTopicMastery(studentId, student, answers);
+  const facts = await loadTopicFacts(studentId, student, answers, computedAt);
 
   const [readiness, priorities, plan, nudges] = await Promise.all([
     computeExamReadiness(studentId, student, masteries),
-    computeTopicPriorities(studentId, student, masteries),
-    generateDailyPlan(studentId, student, masteries),
-    generateNudges(studentId, student, masteries),
+    computeTopicPriorities(studentId, student, masteries, facts),
+    generateDailyPlan(studentId, student, masteries, facts),
+    generateNudges(studentId, student, masteries, facts),
   ]);
 
   // Feature 5c: LLM surfacing/narration over the VERIFIED signals above.

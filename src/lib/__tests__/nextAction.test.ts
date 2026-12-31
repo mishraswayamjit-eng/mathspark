@@ -25,7 +25,6 @@ function node(nodeId: string, name: string, subTopicKey: string, over?: Partial<
     attempts: 0,
     accuracy: 0,
     mastery: 0,
-    priority: 0,
     daysSinceLastAttempt: null,
     misses7d: 0,
     recentAttempts: 0,
@@ -71,17 +70,22 @@ const STRATEGY_REF = /^STR_\d{1,4}$/;
 
 describe('rankNextActions', () => {
   describe('a brand-new child', () => {
-    it('gets one starting action on the top-priority sub-topic', () => {
-      const out = rankNextActions(input([fractions(), placeValue({ priority: 0.7 })], { totalAttempts: 0 }));
-      expect(out).toHaveLength(1);
+    // Was: exactly one action, on the stored "priority". The Then list then fell
+    // back to the daily plan's rows. Now the starting action is on the best topic
+    // by the topic score and the list is filled the same way as for everyone.
+    it('gets one starting action on the best topic, and the rest as new starts', () => {
+      const out = rankNextActions(input([fractions(), placeValue({ examWeight: 0.09 })], { totalAttempts: 0 }));
+      expect(out).toHaveLength(2);
       expect(out[0].ruleId).toBe('new_start');
       expect(out[0].actionType).toBe('practice');
       expect(out[0].nodeId).toBe('gr5_placevalue');
       expect(out[0].href).toBe('/practice/grade5?subTopic=place+value');
+      expect(out[1].ruleId).toBe('continue_top');
+      expect(out[1].title).toBe('Start Fractions');
     });
 
-    it('starts where the exam weight is highest when no priorities are known yet', () => {
-      const out = rankNextActions(input([placeValue(), fractions({ examWeight: 0.14 })], { totalAttempts: 0 }));
+    it('starts where the exam weight is highest', () => {
+      const out = rankNextActions(input([placeValue(), fractions({ examWeight: 0.14 })], { totalAttempts: 0, limit: 1 }));
       expect(out).toHaveLength(1);
       expect(out[0].nodeId).toBe('gr5_fractions');
       expect(out[0].href).toBe('/practice/grade5?subTopic=fraction');
@@ -369,16 +373,18 @@ describe('rankNextActions', () => {
     });
   });
 
+  // Was: one "continue" row on the stored priority. Now the list is filled to the
+  // limit in topic-score order (the Then list no longer falls back to the plan).
   describe('rule 8: otherwise', () => {
-    it('continues the top-priority sub-topic', () => {
+    it('fills the list with the best topics by the score', () => {
       const out = rankNextActions(input([
-        decimals({ attempts: 2, priority: 0.4 }),
-        integers({ attempts: 2, priority: 0.9 }),
-        area({ attempts: 2, priority: 0.6 }),
+        decimals({ attempts: 2, accuracy: 1, daysSinceLastAttempt: 1, recentResults: [true, true] }),
+        integers({ attempts: 2, accuracy: 0, daysSinceLastAttempt: 1, recentResults: [false, false] }),
+        area({ attempts: 2, accuracy: 0.5, daysSinceLastAttempt: 1, recentResults: [true, false] }),
       ]));
-      expect(out).toHaveLength(1);
-      expect(out[0].ruleId).toBe('continue_top');
-      expect(out[0].nodeId).toBe('gr5_integers');
+      expect(out.map((a) => a.ruleId)).toEqual(['continue_top', 'continue_top', 'continue_top']);
+      expect(out.map((a) => a.nodeId)).toEqual(['gr5_integers', 'gr5_area', 'gr5_decimals']);
+      expect(out[0].title).toBe('Keep going with Integers');
       expect(out[0].href).toBe('/practice/grade5?subTopic=integer');
     });
   });
