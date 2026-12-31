@@ -13,12 +13,13 @@ import TopicList, { getListedTopics, isExtraTopic, type TopicProgressStatus } fr
 import TopicListSkeleton from '@/components/topics/TopicListSkeleton';
 import { pickNextTopic, standingFor, type TopicProgressData } from '@/components/topics/topicStanding';
 import { withCommas } from '@/lib/livingHub';
+import { DEFAULT_LIVING_GRADES, livingOpenTo } from '@/lib/living/grades';
 
 // The Learn tab in the Notebook look (design/looks/notebook/learn.html), without the
 // data loading (src/app/(app)/learn/page.tsx does that), so the dev story page can show
 // it with sample numbers. LearnHubView picks this or LearnHubWorld by the child's look.
 //
-//   Phone: Living Maths (Grade 5, unless switched off), then the topics in one column, grouped by
+//   Phone: Living Maths (grades in LIVING_GRADES, default 5; unless switched off), then the topics in one column, grouped by
 //     family, the one to do next picked out.
 //   Tablet: the same, the topics two to a row.
 //   Laptop: the topics beside a side pane: Sparky's note about where to carry
@@ -35,11 +36,16 @@ export interface LearnHubProps {
   /** Why `progress` is null, when known (loading, or could not be loaded): see TopicList. */
   progressStatus?: TopicProgressStatus;
   /**
-   * How many Grade 5 questions have an animated explanation (the server reads it from
-   * src/lib/livingAvailability.ts); null or absent when Living Maths is switched off,
+   * How many of the child's grade's questions have an animated explanation (the server reads
+   * it from src/lib/livingAvailability.ts); null or absent when Living Maths is switched off,
    * and then there is no Living Maths card.
    */
   livingServed?: number | null;
+  /**
+   * The grades Living Maths is open to (LIVING_GRADES; default Grade 5). A child whose grade
+   * is not among them gets no card.
+   */
+  livingGrades?: readonly number[];
 }
 
 function LivingMathsCard({ served }: { served: number }) {
@@ -138,7 +144,7 @@ function Doodle() {
   );
 }
 
-export default function LearnHubNotebook({ grade, progress, progressStatus, livingServed }: LearnHubProps) {
+export default function LearnHubNotebook({ grade, progress, progressStatus, livingServed, livingGrades = DEFAULT_LIVING_GRADES }: LearnHubProps) {
   return (
     <WidePage className="relative max-w-[1240px] min-h-screen pb-24 tab:pb-12">
       <Doodle />
@@ -148,8 +154,8 @@ export default function LearnHubNotebook({ grade, progress, progressStatus, livi
         <Panes
           main={
             <div className="space-y-6">
-              {/* Living Maths lessons exist for Grade 5 only, for now; none when switched off. */}
-              {grade === 5 && typeof livingServed === 'number' && livingServed > 0 ? <LivingMathsCard served={livingServed} /> : null}
+              {/* Living Maths for the grades in LIVING_GRADES (default Grade 5); none when switched off. */}
+              {livingOpenTo(grade, livingGrades) && typeof livingServed === 'number' && livingServed > 0 ? <LivingMathsCard served={livingServed} /> : null}
               {/* The shared topic list. Until the grade is known (rare: just
                   after sign-in) the same space is held by placeholder rows. */}
               {grade !== null ? (

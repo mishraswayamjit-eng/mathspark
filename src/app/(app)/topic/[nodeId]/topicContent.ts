@@ -11,9 +11,10 @@
  *     map and nothing else;
  *   - any other node gets what src/data/conceptTopicMap.ts already links to
  *     exactly this node (flashcards and solved examples);
- *   - "Watch it move" comes from the Living Maths boards: a node in LIVING_NODES
- *     (src/lib/living/registry.ts) gets the lessons picked for it in
- *     src/lib/living/showcase.ts, or a way in to its kind of maths.
+ *   - "Watch it move" comes from the Living Maths boards: a node some board serves
+ *     with its grade open (livingServesNode, src/lib/living/registry.ts) gets the
+ *     lessons picked for it in src/lib/living/showcase.ts, or a way in to its kind of
+ *     maths. (Grade 4 has no picks yet, so a Grade 4 topic gets no row.)
  */
 
 import type { TopicNode } from '@/data/topicTree';
@@ -27,8 +28,7 @@ import { getFlashcardsByTopic } from '@/data/flashcardData';
 import { getLesson } from '@/lib/handsOn/partition';
 import { gradeInRange } from '@/lib/sharedUtils';
 import { isExtraTopic } from '@/components/topics/TopicList';
-import { livingMathsOn } from '@/lib/living/fromLesson';
-import { BOARDS, LIVING_NODES } from '@/lib/living/registry';
+import { BOARDS, livingServesNode } from '@/lib/living/registry';
 import { LIVING_GROUPS, livingLessonHref, livingLessonsForNode } from '@/lib/living/showcase';
 import strategyBank from '../../../../../data/strategy-bank.json';
 import storyBank from '../../../../../data/math-stories.json';
@@ -127,10 +127,11 @@ const MAX_LIVING_ROWS = 2;
 
 /**
  * The "Watch it move" rows for a topic a Living Maths board serves. Nothing when
- * no board serves it or Living Maths is switched off (LIVING_MATHS=off).
+ * no board serves it, its grade is not in LIVING_GRADES, or Living Maths is switched
+ * off (LIVING_MATHS=off).
  */
 function livingLinks(node: TopicNode): TopicLink[] {
-  if (!LIVING_NODES.has(node.id) || !livingMathsOn()) return [];
+  if (!livingServesNode(node.id)) return [];
 
   const lessons = livingLessonsForNode(node.id);
   const links: TopicLink[] = [];

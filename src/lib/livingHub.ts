@@ -1,5 +1,5 @@
 /**
- * What the Living Maths home (/learn/living) lists: the Grade 5 topics that have
+ * What the Living Maths home (/learn/living) lists for one grade: the topics that have
  * animated explanations, grouped by topic family in the order the Learn tab uses, each
  * with how many questions have one and the real lessons to "watch one" from.
  *
@@ -34,6 +34,8 @@ export interface LivingHubFamily {
 }
 
 export interface LivingHubData {
+  /** The grade these topics belong to. */
+  grade: number;
   /** All the topics' animated explanations together. */
   served: number;
   families: LivingHubFamily[];
@@ -65,7 +67,7 @@ export function livingHubData(map: LivingAvailability | null): LivingHubData | n
       practiceHref: practiceUrlForNode(node),
     });
   }
-  return { served: map.served, families };
+  return { grade: map.grade, served: map.served, families };
 }
 
 /** "2033" → "2,033" (the same in Indian and international grouping below a lakh). */

@@ -8,6 +8,7 @@ import EmptyState from '@/components/ui/EmptyState';
 import Icon from '@/components/ui/Icon';
 import { useStudent } from '@/components/shell/StudentProvider';
 import type { LivingLessonCard } from '@/lib/living/showcase';
+import { DEFAULT_LIVING_GRADES, gradeOfNode, gradesLabel, livingOpenTo } from '@/lib/living/grades';
 import { MathsLabel } from '../LivingHome';
 import { markWatched, readWatched } from '../watched';
 
@@ -28,9 +29,11 @@ export interface LivingLessonProps {
   next: { href: string; title: string } | null;
   /** The lesson already in hand (the developer story page only); children's screens leave this out. */
   initial?: TeachPlayerProps['initial'];
+  /** The grades Living Maths is open to (LIVING_GRADES; default Grade 5). */
+  livingGrades?: readonly number[];
 }
 
-export default function LivingLesson({ lesson, topicName, practiceHref, next, initial }: LivingLessonProps) {
+export default function LivingLesson({ lesson, topicName, practiceHref, next, initial, livingGrades = DEFAULT_LIVING_GRADES }: LivingLessonProps) {
   const { student } = useStudent();
   const studentId = student ? student.id : null;
   const afterBox = useRef<HTMLDivElement>(null);
@@ -56,11 +59,20 @@ export default function LivingLesson({ lesson, topicName, practiceHref, next, in
     afterBox.current.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
   }, [finished]);
 
-  // The lessons are Grade 5 questions; other grades get theirs later.
-  if (student && student.grade !== 5) {
-    return (
+  // A lesson is for its own grade's children; a grade Living Maths is not open to gets
+  // its lessons later, and an open grade has its own list on the Living Maths home.
+  const lessonGrade = gradeOfNode(lesson.node);
+  if (student && !livingOpenTo(student.grade, lessonGrade === null ? [] : [lessonGrade])) {
+    const ownOpen = livingOpenTo(student.grade, livingGrades);
+    return ownOpen ? (
       <EmptyState
-        title="Living Maths is for Grade 5 just now"
+        title={`This lesson is for ${gradesLabel(lessonGrade === null ? [] : [lessonGrade])}`}
+        line="Your grade has its own lessons in Living Maths."
+        action={{ label: 'See my lessons', href: '/learn/living' }}
+      />
+    ) : (
+      <EmptyState
+        title={`Living Maths is for ${gradesLabel(livingGrades)} just now`}
         line="Lessons for your grade are on the way. Your topics are ready for you!"
         action={{ label: 'Go to my topics', href: '/learn' }}
       />

@@ -37,6 +37,22 @@ export function livingOpenTo(grade: number | null | undefined, grades: readonly 
   return typeof grade === 'number' && grades.indexOf(grade) !== -1;
 }
 
+/**
+ * What the server tells a screen in the browser about Living Maths: the grades it is open to
+ * and, for each, how many questions have an animated explanation. Null when it is switched off.
+ */
+export interface LivingByGrade {
+  grades: number[];
+  served: Record<number, number>;
+}
+
+/** The count for a child's grade, or null (grade not known, not open, or none). */
+export function livingServedFor(living: LivingByGrade | null | undefined, grade: number | null | undefined): number | null {
+  if (!living || !livingOpenTo(grade, living.grades)) return null;
+  const n = living.served[grade as number];
+  return typeof n === 'number' ? n : null;
+}
+
 /** A topic-tree node's grade from its id ("gr4_fractions" → 4), or null. */
 export function gradeOfNode(node: string): number | null {
   const m = /^gr(\d+)_/.exec(node);

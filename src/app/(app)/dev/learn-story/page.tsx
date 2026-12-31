@@ -14,8 +14,9 @@ import { buildTopicGroups, practiceSummary } from '../../topic/[nodeId]/topicCon
 import { chapterCounts, type ChapterQuestion } from '@/lib/chapters';
 import { chapterChoicesFrom, type ChapterChoice } from '@/lib/chapters/offer';
 import EmptyState from '@/components/ui/EmptyState';
-import { livingAvailability, livingForTopic } from '@/lib/livingAvailability';
-import { livingHubData } from '@/lib/livingHub';
+import { livingAvailability, livingAvailabilityByGrade, livingForTopic } from '@/lib/livingAvailability';
+import { livingHubData, type LivingHubData } from '@/lib/livingHub';
+import { livingGrades } from '@/lib/living/fromLesson';
 import LivingHome from '../../learn/living/LivingHome';
 
 /**
@@ -124,18 +125,22 @@ function StoryNav() {
 export default function LearnStoryPage({ searchParams }: StoryProps) {
   const view = param(searchParams, 'view') || 'learn';
   const off = param(searchParams, 'off') === '1';
-  const map = off ? null : livingAvailability();
 
   if (view === 'living') {
-    const data = livingHubData(map);
+    // One list per grade in LIVING_GRADES, as on the real page; the screen shows the child's.
+    const hubs: LivingHubData[] = [];
+    for (const m of off ? [] : livingAvailabilityByGrade()) {
+      const hub = livingHubData(m);
+      if (hub) hubs.push(hub);
+    }
     return (
       <>
         <StoryNav />
         <WidePage className="max-w-[1240px] pb-24 tab:pb-12">
           <PageHeader title="Living Maths" subtitle="Watch the maths move" backHref="/dev/learn-story" backLabel="Back to Learn" />
           <div className="px-4 pt-5 tab:px-0 tab:pt-2">
-            {data ? (
-              <LivingHome data={data} />
+            {hubs.length > 0 ? (
+              <LivingHome hubs={hubs} />
             ) : (
               <EmptyState
                 title="Living Maths is having a rest"
@@ -220,7 +225,8 @@ export default function LearnStoryPage({ searchParams }: StoryProps) {
           grade={grade}
           progress={grade === 5 && !rowsStatus ? SAMPLE : null}
           progressStatus={rowsStatus}
-          livingServed={map ? map.served : null}
+          livingServed={off ? null : livingAvailability(grade)?.served ?? null}
+          livingGrades={off ? [] : livingGrades()}
         />
       )}
     </>

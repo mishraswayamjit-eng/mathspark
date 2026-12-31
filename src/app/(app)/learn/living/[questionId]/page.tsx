@@ -4,7 +4,8 @@ import { practiceUrlForNodeId } from '@/lib/brain/practiceUrl';
 import PageHeader from '@/components/ui/PageHeader';
 import EmptyState from '@/components/ui/EmptyState';
 import { WidePage } from '@/components/ui/PageColumn';
-import { livingMathsOn } from '@/lib/living/fromLesson';
+import { livingGradeOn, livingGrades } from '@/lib/living/fromLesson';
+import { gradeOfNode } from '@/lib/living/grades';
 import { findLivingLesson, livingLessonHref, nextLivingLesson } from '@/lib/living/showcase';
 import LivingLesson from './LivingLesson';
 
@@ -41,7 +42,9 @@ export function generateMetadata({ params }: LessonPageProps): Metadata {
 }
 
 export default function LivingLessonPage({ params, searchParams }: LessonPageProps) {
-  const found = livingMathsOn() ? findLivingLesson(decoded(params.questionId)) : null;
+  // Only a lesson of a grade Living Maths is open to (LIVING_GRADES; LIVING_MATHS=off: none).
+  const picked = findLivingLesson(decoded(params.questionId));
+  const found = picked && livingGradeOn(gradeOfNode(picked.lesson.node)) ? picked : null;
 
   if (!found) {
     return (
@@ -77,6 +80,7 @@ export default function LivingLessonPage({ params, searchParams }: LessonPagePro
           topicName={topicName(lesson.node)}
           practiceHref={practiceUrlForNodeId(lesson.node) || '/chapters'}
           next={next ? { href: livingLessonHref(next.questionId, fromTopic), title: next.title } : null}
+          livingGrades={livingGrades()}
         />
       </div>
     </WidePage>

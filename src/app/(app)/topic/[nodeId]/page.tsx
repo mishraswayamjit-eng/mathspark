@@ -26,8 +26,8 @@ import { buildTopicGroups, practiceSummary } from './topicContent';
 //          per-chapter question counts from one light read per topic, cached in server
 //          memory (src/lib/chapters/counts.ts). Absent for other grades or on a failed read.
 //   living  how many of the topic's questions (and of each chapter's) have an animated
-//          explanation (src/lib/livingAvailability.ts: counted ahead, no read here). Grade 5
-//          only; null when Living Maths is switched off.
+//          explanation (src/lib/livingAvailability.ts: counted ahead, no read here). Only
+//          for the grades in LIVING_GRADES (default 5); null when Living Maths is switched off.
 
 interface TopicPageProps {
   params: { nodeId: string };
