@@ -1220,7 +1220,12 @@ export default function PracticePage() {
     if (key === selected) return;
     setRetryPick(key);
     setRetry(correct ? 'right' : 'missed');
+    // Sparky's "try once more" line has had its answer: it does not stay up beside
+    // the result. A right second go (made with the first hint showing) gets a line
+    // of its own; otherwise the bubble goes back to its quiet standing line.
+    clearTutorLine();
     if (correct) {
+      tutorReact({ kind: 'correct', streak: 0, usedHint: true, secondsTaken: secondsOnQuestion() });
       playCorrect();
       setShowMiniConfetti(true);
     }
@@ -1228,7 +1233,15 @@ export default function PracticePage() {
 
   // "Show me": the child would rather see the answer than try again.
   function handleShowMe() {
-    if (retry === 'open') setRetry('skipped');
+    if (retry !== 'open') return;
+    setRetry('skipped');
+    clearTutorLine();
+  }
+
+  /** Sparky stops and his bubble goes back to its standing line. */
+  function clearTutorLine() {
+    tutorRef.current.stop();
+    setTutorCaption('');
   }
 
   function handleGotIt() {
