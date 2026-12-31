@@ -87,7 +87,7 @@ function QuickStat({ icon, tone, value, label }: { icon: IconName; tone: IconTon
 function TopicName({ id, name }: { id: string; name: string }) {
   return (
     <span className="flex items-center gap-2 min-w-0">
-      <span className={`w-3 h-3 rounded-full border-2 border-[color:var(--color-sticker-edge)] shrink-0 ${topicClasses(id).bg}`} aria-hidden="true" />
+      <span className={`w-3 h-3 rounded-full border-2 border-line-strong shrink-0 ${topicClasses(id).bg}`} aria-hidden="true" />
       <span className="truncate">{name}</span>
     </span>
   );

@@ -101,7 +101,7 @@ function Island({ family, spot, k, current, progress }: { family: TopicFamily; s
       </g>
       {current && (
         <>
-          <ellipse cx="0" cy="4" rx={rx + 14} ry={ry + 11} style={line('pl-sun', 5)} />
+          <ellipse className="here-ring" cx="0" cy="4" rx={rx + 14} ry={ry + 11} style={line('pl-sun', 5)} />
           <g transform={`translate(0 ${-106})`}>
             <path d="M0 0 C -9 -11, -15 -18, -15 -27 a15 15 0 0 1 30 0 c0 9 -6 16 -15 27 z" style={paint('pl-sun')} />
             <path d="M0 -36 l3 6.2 l6.8 .9 l-5 4.7 l1.2 6.7 L0 -20.6 l-6 3.1 l1.2 -6.7 l-5 -4.7 l6.8 -.9 z" style={paint('pl-night')} />

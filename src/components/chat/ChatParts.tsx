@@ -150,7 +150,7 @@ export function SuggestionChips({
           type="button"
           onClick={() => onPick(c)}
           disabled={disabled}
-          className="flex-shrink-0 inline-flex items-center gap-2 min-h-[48px] pl-3 pr-4 rounded-full bg-card border-2 border-line-strong text-ink text-label font-extrabold whitespace-nowrap shadow-hard-xs hover:bg-soft active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-[transform,box-shadow,background-color] disabled:opacity-45"
+          className="flex-shrink-0 inline-flex items-center gap-2 min-h-[48px] pl-3 pr-4 rounded-full bg-card border-2 border-line-strong text-ink text-label font-extrabold whitespace-nowrap shadow-hard-xs focus-visible:outline-offset-[-3px] hover:bg-soft active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-[transform,box-shadow,background-color] disabled:opacity-45"
         >
           <Icon name={c.icon} size={22} tone="sparky" />
           {c.label}
@@ -214,7 +214,7 @@ export function ChatFrame({
           aria-label="Conversation with Sparky"
           className="min-h-0 flex flex-col w-full tab:max-w-[760px] tab:bg-card tab:border-outline tab:border-line-strong tab:rounded-stage tab:shadow-hard tab:overflow-hidden"
         >
-          <div className="flex-1 min-h-0 overflow-y-auto bg-paper px-4 py-4 tab:px-6 tab:py-5">{messages}</div>
+          <div className="flex-1 min-h-0 overflow-y-auto bg-paper px-4 py-4 tab:px-6 tab:py-5 focus-visible:outline-offset-[-3px]">{messages}</div>
 
           {chips ? <div className="px-4 pt-2 flex-shrink-0 bg-paper tab:px-6">{chips}</div> : null}
 
