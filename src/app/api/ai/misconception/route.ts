@@ -11,6 +11,7 @@ import { buildGroundedUserPrompt } from '@/lib/llm/grounding';
 import { getOrCreateExplanation } from '@/lib/llm/cache';
 import { MODELS } from '@/lib/llm/models';
 import { isQuestionInOpenTest } from '@/lib/openTest';
+import { kindNote } from '@/lib/kindNote';
 import type { AnswerKey } from '@/types';
 
 export const dynamic = 'force-dynamic';
@@ -90,7 +91,10 @@ export async function POST(req: Request) {
     C: question.misconceptionC,
     D: question.misconceptionD,
   };
-  const verifiedMisconception = misconceptionMap[selected]?.trim();
+  // The nudge is shown beside the answer ("More help" after it is revealed), so
+  // the note is gated as revealed. A note the gate hides is not shown on screen
+  // either, so there is nothing to re-word: the client shows no note at all.
+  const verifiedMisconception = kindNote(misconceptionMap[selected], { revealed: true });
 
   // No verified misconception text → nothing to ground on; use static floor.
   if (!verifiedMisconception) {
@@ -139,9 +143,11 @@ Keep it to 2 sentences max. Do not include the correct answer or a full solution
     },
   });
 
-  if (!result) {
+  // The model's wording goes through the same gate; if it fails, the client keeps the verified note.
+  const nudge = result ? kindNote(result.content, { revealed: true }) : null;
+  if (!result || !nudge) {
     return NextResponse.json({ nudge: null });
   }
 
-  return NextResponse.json({ nudge: result.content, cached: result.cached });
+  return NextResponse.json({ nudge, cached: result.cached });
 }

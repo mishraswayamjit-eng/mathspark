@@ -20,6 +20,7 @@ import MasteryDots from '@/components/ui/MasteryDots';
 import { WidePage } from '@/components/ui/PageColumn';
 import ScoreStamp from '@/components/tests/ScoreStamp';
 import { masteryBand } from '@/lib/masteryBand';
+import { optionNote } from '@/lib/kindNote';
 import type { MockTestDetail, MockTestResponse, TopicResult, Recommendation } from '@/types';
 
 // Test results, drawn (Notebook look). The page (results/page.tsx) loads the
@@ -196,11 +197,8 @@ function QuestionAccordion({ r, idx }: { r: MockTestResponse; idx: number }) {
     { key: 'C', text: q.option3 }, { key: 'D', text: q.option4 },
   ];
 
-  const misconception =
-    r.selectedAnswer === 'A' ? q.misconceptionA :
-    r.selectedAnswer === 'B' ? q.misconceptionB :
-    r.selectedAnswer === 'C' ? q.misconceptionC :
-    r.selectedAnswer === 'D' ? q.misconceptionD : '';
+  // The right answer is marked just above, so the note is gated as revealed.
+  const misconception = optionNote(q, r.selectedAnswer, true);
 
   // Right in green, "not yet" in quiet hint yellow, skipped as a dashed blank: never red.
   const mark = r.isCorrect

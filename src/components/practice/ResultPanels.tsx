@@ -10,6 +10,7 @@ import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import Stamp from '@/components/ui/Stamp';
 import type { ButtonVariant } from '@/components/ui/Button';
+import { optionNote } from '@/lib/kindNote';
 import type { Question, AnswerKey } from '@/types';
 import type { ButtonRank, ResultView } from './helpLadder';
 
@@ -200,9 +201,9 @@ export function ResultPanel({
   const correctRaw = correctIdx >= 0 ? question[`option${correctIdx + 1}` as keyof Question] : '';
   const correctText = typeof correctRaw === 'string' ? correctRaw : '';
 
-  const noteRaw = !right && firstPick ? question[`misconception${firstPick}` as keyof Question] : '';
-  // Tap, drag and build questions have no chosen option to explain.
-  const mistakeNote = typeof noteRaw === 'string' && !question.interactionType ? noteRaw : '';
+  // Tap, drag and build questions have no chosen option to explain. The answer is
+  // on screen in this panel, so the note goes through the gate as revealed.
+  const mistakeNote = !right && !question.interactionType ? optionNote(question, firstPick, true) : '';
 
   const hasSteps = Array.isArray(question.stepByStep) && question.stepByStep.length > 0;
   const moreId = `more-help-${question.id}`;

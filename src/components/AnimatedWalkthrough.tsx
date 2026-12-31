@@ -6,6 +6,7 @@ import Button from '@/components/ui/Button';
 import IconButton from '@/components/ui/IconButton';
 import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import Icon from '@/components/ui/Icon';
+import { optionNote } from '@/lib/kindNote';
 import type { Question, AnswerKey, StepItem } from '@/types';
 import { useReadAloud, narrationAudioSrc } from '@/hooks/useReadAloud';
 import { walkthroughStepSpeech } from '@/lib/speech/mathToSpeech';
@@ -39,8 +40,8 @@ function SimpleView({
 }: { question: Question; studentAnswer: AnswerKey | null; onClose: () => void; onSimilar?: () => void }) {
   const correctText = optionText(question, question.correctAnswer);
   const wasWrong    = studentAnswer && studentAnswer !== question.correctAnswer;
-  const misconKey   = studentAnswer ? `misconception${studentAnswer}` as keyof Question : null;
-  const misconText  = misconKey ? question[misconKey] as string : '';
+  // The answer is shown in this sheet, so the note is gated as revealed.
+  const misconText  = optionNote(question, studentAnswer, true);
 
   return (
     <WalkthroughSheet label="Solution" onClose={onClose}>
@@ -162,8 +163,8 @@ function StepSlide({
   const tokens       = tokenize(step.text);
   const correctText  = optionText(question, question.correctAnswer);
   const wasWrong     = studentAnswer && studentAnswer !== question.correctAnswer;
-  const misconKey    = studentAnswer ? `misconception${studentAnswer}` as keyof Question : null;
-  const misconText   = misconKey ? question[misconKey] as string : '';
+  // The answer is shown with the note (last step), so it is gated as revealed.
+  const misconText   = optionNote(question, studentAnswer, true);
   // The words build in one after another, all within about 450ms (design/DESIGN.md,
   // Motion); the LaTeX block follows. Each starts visible-at-rest (fill
   // `backwards`), so nothing waits on the animation to be readable.

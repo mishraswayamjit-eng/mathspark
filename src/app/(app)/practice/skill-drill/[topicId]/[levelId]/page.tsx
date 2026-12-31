@@ -12,6 +12,7 @@ import Confetti from '@/components/Confetti';
 import { useSounds } from '@/hooks/useSounds';
 import type { Question, AnswerKey, StepItem } from '@/types';
 import { logError } from '@/lib/logger';
+import { optionNote } from '@/lib/kindNote';
 import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
 import { logContentView } from '@/lib/contentView';
 import { availableDrillLevels, isDrillLevelOpen, type DrillLevelProgress } from '@/lib/drillUnlock';
@@ -610,8 +611,8 @@ export default function SkillDrillSessionPage() {
 
         {/* Misconception */}
         {selected && selected !== adapted.correctAnswer && (() => {
-          const misconKey = `misconception${selected}` as keyof typeof adapted;
-          const misconText = adapted[misconKey] as string;
+          // The popup shows the answer too, so the note is gated as revealed.
+          const misconText = optionNote(adapted, selected, true);
           const correctIdx = ['A', 'B', 'C', 'D'].indexOf(adapted.correctAnswer);
           const correctText = adapted[`option${correctIdx + 1}` as keyof typeof adapted] as string;
           return misconText ? (

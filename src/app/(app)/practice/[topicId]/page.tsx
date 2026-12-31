@@ -33,6 +33,7 @@ import { RetryNudge, ResultPanel, ResultActions, HintNote, LESSON_LABEL } from '
 import { SessionTopBar, SparkySays, XpChip, SidePane, WorkPaneDock, PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
 import { retryAfterFirstAnswer, resultView, type RetryState } from '@/components/practice/helpLadder';
 import { logError } from '@/lib/logger';
+import { optionNote } from '@/lib/kindNote';
 import { publishScreenContext, clearScreenContext, requestOpenSparky } from '@/lib/sparkyContext';
 import FigureView from '@/components/figures/FigureView';
 import WorkPane from '@/components/figures/WorkPane';
@@ -1163,7 +1164,8 @@ export default function PracticePage() {
       tutorReact({
         kind: 'miss',
         chosenText: reallyChose ? optionText(currentQuestion, key) : '',
-        misconception: reallyChose && misconceptionType ? misconceptionType : undefined,
+        // Through the gate as an open question: the line is said at the miss, before the answer shows.
+        misconception: reallyChose ? optionNote(currentQuestion, key, false) || undefined : undefined,
         missesInARow: missesInARowRef.current,
       });
     }
@@ -1387,11 +1389,11 @@ export default function PracticePage() {
       });
     } else {
       missesInARowRef.current += 1;
-      const bonusNote = bonusQuestion[`misconception${key}` as keyof Question];
       tutorReact({
         kind: 'miss',
         chosenText: optionText(bonusQuestion, key),
-        misconception: typeof bonusNote === 'string' && bonusNote ? bonusNote : undefined,
+        // Through the gate as an open question: the line is said at the miss.
+        misconception: optionNote(bonusQuestion, key, false) || undefined,
         missesInARow: missesInARowRef.current,
       });
     }
@@ -1693,8 +1695,8 @@ export default function PracticePage() {
   const barTitle = focusTitle || topicName;
 
   // Bonus helpers
-  const bonusOptKey      = bonusSelected ? `misconception${bonusSelected}` as keyof Question : null;
-  const bonusMisconText  = bonusOptKey && bonusQuestion ? bonusQuestion[bonusOptKey] as string : '';
+  // Shown with the worked steps after a miss, so the note is gated as revealed.
+  const bonusMisconText  = bonusQuestion ? optionNote(bonusQuestion, bonusSelected, true) : '';
   const bonusCorrectText = bonusQuestion ? bonusQuestion[`option${['A','B','C','D'].indexOf(bonusQuestion.correctAnswer) + 1}` as keyof Question] as string : '';
   const canOneMore = bonusOriginRef.current
     ? (bonusCountByOriginRef.current.get(bonusOriginRef.current.id) ?? 0) < MAX_BONUS_PER_ORIGIN &&
