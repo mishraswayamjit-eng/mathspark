@@ -47,7 +47,7 @@ describe('the app shell and LOOK_CHOOSER', () => {
     expect(src).toContain('const chooserOn = isLookChooserOn();');
     expect(src).toContain('const look = getLook();');
     expect(src).toContain('<html lang="en" {...lookHtmlAttributes(chooserOn, look)}>');
-    expect(src).toContain('<LookProvider initialLook={look} chooserOn={chooserOn}>');
+    expect(src).toContain('<LookProvider initialLook={look} chooserOn={chooserOn} chosen={hasChosenLook()}>');
     // No other way onto <html>: the only data-look in the root layout is the comment.
     expect(src.replace(/\/\/.*$/gm, '')).not.toMatch(/data-look/);
   });

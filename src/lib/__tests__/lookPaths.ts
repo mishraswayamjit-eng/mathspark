@@ -20,6 +20,10 @@ export const LOOK_AWARE: Array<{ re: RegExp; why: string }> = [
   // feature: src/components/home/look/ (Home hero), src/components/topics/look/ (Learn hub,
   // topic route). `learn/look/` and `lesson/look/` are accepted too.
   { re: /^src\/components\/(?:home|topics|learn|lesson)\/look\//, why: 'the three look layouts' },
+  // The three look layouts as built: each is one file that reads the look and picks a view.
+  { re: /^src\/components\/home\/(?:HomeHero|HomeDoodle)\.tsx$/, why: 'the Home hero look layout (and its Notebook-only doodle)' },
+  { re: /^src\/components\/learn\/LearnHubView\.tsx$/, why: 'the Learn hub look layout' },
+  { re: /^src\/components\/topics\/TopicRouteView\.tsx$/, why: 'the topic route look layout' },
   { re: /^src\/components\/Sparky\.tsx$/, why: "Sparky's two dresses" },
   { re: /^src\/components\/sparkyMoods\.ts$/, why: "Sparky's dress names" },
   { re: /^src\/app\/\(app\)\/dev\//, why: 'developer pages and story pages' },
