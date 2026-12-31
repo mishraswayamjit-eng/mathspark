@@ -213,7 +213,7 @@ export default function WorkedExampleView({ example, start = 'start' }: { exampl
                   >
                     <div className="flex items-start gap-3">
                       {/* Step number circle */}
-                      <div className="w-9 h-9 rounded-full bg-action-soft border-2 border-line-strong grid place-items-center font-display text-label text-ink shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-action-soft border-2 border-[color:var(--color-sticker-edge)] grid place-items-center font-display text-label text-ink shrink-0">
                         {step.stepNumber}
                       </div>
 

@@ -67,11 +67,11 @@ export default function HandsOnLessonsPage() {
                 <Link
                   href={`/learn/hands-on/${lesson.id}`}
                   className={`w-full flex items-center gap-3 min-h-[104px] hover:border-line-strong transition-[border-color,transform] duration-150 active:scale-[0.98] ${cardClass({
-                    className: isStart ? 'border-line-strong shadow-hard' : '',
+                    className: isStart ? 'border-line-strong ui-row-pop' : '',
                   })}`}
                 >
                   <span
-                    className="w-[72px] h-[72px] shrink-0 rounded-tile border-2 border-line bg-topic-parts-wash grid place-items-center"
+                    className="w-[72px] h-[72px] shrink-0 rounded-tile border-2 border-[color:var(--card-line)] bg-topic-parts-wash grid place-items-center"
                     aria-hidden="true"
                   >
                     {fig && <PartitionShape figure={fig} shaded={marks} size={52} label="" />}

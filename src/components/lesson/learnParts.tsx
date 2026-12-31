@@ -9,7 +9,7 @@ import SectionTitle from '@/components/ui/SectionTitle';
 import Icon, { type IconName } from '@/components/ui/Icon';
 
 // Parts shared by the Learn sub-pages (lessons, hands-on, concept trainer,
-// examples, stories, strategies, mistakes, concept map), in the Notebook look.
+// examples, stories, strategies, mistakes, concept map), in both looks.
 // They are thin layers over the shared parts in src/components/ui and the design
 // tokens. No hooks, so server and client components can both render them.
 
@@ -62,25 +62,30 @@ export function LearnSubPage({ title, subtitle, backHref, onBack, backLabel = 'B
   );
 }
 
-/** A pencil squiggle for the laptop page corner (decoration only). */
+/**
+ * A pencil squiggle for the laptop page corner (decoration only). The wrapper
+ * follows --doodle-display: no box in Notebook, hidden in Adventure.
+ */
 function Doodle() {
   return (
-    <svg
-      viewBox="0 0 120 56"
-      width={120}
-      height={56}
-      aria-hidden="true"
-      focusable="false"
-      className="hidden lap:block absolute right-24 top-8 text-ink-muted/50 pointer-events-none"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      filter="url(#rough)"
-    >
-      <path d="M6 44c10-30 22-34 30-14s18 18 26-4 18-20 26-2 14 20 26-2" />
-    </svg>
+    <span aria-hidden="true" className="[display:var(--doodle-display)]">
+      <svg
+        viewBox="0 0 120 56"
+        width={120}
+        height={56}
+        aria-hidden="true"
+        focusable="false"
+        className="hidden lap:block absolute right-24 top-8 text-ink-muted/50 pointer-events-none"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2.2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        filter="url(#rough)"
+      >
+        <path d="M6 44c10-30 22-34 30-14s18 18 26-4 18-20 26-2 14 20 26-2" />
+      </svg>
+    </span>
   );
 }
 
@@ -185,7 +190,7 @@ export function GoChevron() {
 export function IconTile({ icon, className = 'bg-soft' }: { icon: IconName; className?: string }) {
   return (
     <span
-      className={`w-12 h-12 rounded-tile border-2 border-line grid place-items-center shrink-0 text-ink ${className}`}
+      className={`w-12 h-12 rounded-tile border-2 border-[color:var(--card-line)] grid place-items-center shrink-0 text-ink ${className}`}
       aria-hidden="true"
     >
       <Icon name={icon} size={28} />

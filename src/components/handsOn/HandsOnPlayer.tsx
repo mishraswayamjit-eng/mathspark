@@ -405,7 +405,7 @@ function LessonDone({ lesson, results, outOf }: { lesson: HandsOnLesson; results
       <div className="flex justify-center mb-4"><Sparky mood="celebrating" size={104} /></div>
       <p className="font-display text-display text-ink">Lesson complete!</p>
       <p className="text-body text-ink-muted mt-1">{lesson.title}</p>
-      <div className="inline-flex items-baseline gap-1 bg-soft border-2 border-line-strong rounded-tile px-6 py-4 mt-6 shadow-hard-sm">
+      <div className="inline-flex items-baseline gap-1 bg-soft border-2 border-[color:var(--card-line-strong)] rounded-tile px-6 py-4 mt-6 shadow-hard-sm">
         <span className="font-display text-display text-ink">{score}</span>
         <span className="font-display text-heading text-ink-muted">/ {outOf}</span>
       </div>
