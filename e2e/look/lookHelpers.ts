@@ -43,9 +43,14 @@ export async function htmlLook(page: Page): Promise<string | null> {
   return page.evaluate(() => document.documentElement.getAttribute('data-look'));
 }
 
+/** The one console message Vercel Analytics gives in a production build served off Vercel. */
+const VERCEL_INSIGHTS_OFF_VERCEL =
+  /^Refused to execute script from 'http:\/\/localhost:\d+\/_vercel\/insights\/script\.js' because its MIME type \('text\/html'\) is not executable/;
+
 /**
  * Collects console errors and uncaught page errors from now on. Known noise from
- * a development server (React's dev warnings are `console.error` too) is kept out.
+ * a development server (React's dev warnings are `console.error` too) and from
+ * Vercel Analytics off Vercel is kept out.
  */
 export function watchConsole(page: Page): string[] {
   const errors: string[] = [];
@@ -57,6 +62,11 @@ export function watchConsole(page: Page): string[] {
     // Vercel Analytics loads a debug script on a development server only, and the
     // app's own Content-Security-Policy blocks it there. Not a page fault.
     if (/va\.vercel-scripts\.com/.test(text)) return;
+    // In a production build off Vercel (CI: `npm start`), Vercel Analytics asks this
+    // server for its script at /_vercel/insights/script.js, which only Vercel serves;
+    // the 404 page comes back as HTML and the browser refuses to run it. Not a page
+    // fault. Only this one script and this one refusal are left out.
+    if (VERCEL_INSIGHTS_OFF_VERCEL.test(text)) return;
     errors.push(text);
   });
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
