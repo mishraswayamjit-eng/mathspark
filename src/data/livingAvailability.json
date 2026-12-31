@@ -545,17 +545,17 @@
       },
       "served": {
         "real": 16,
-        "ai": 43,
+        "ai": 40,
         "textbook": 0
       },
       "boards": {
-        "ledger": 51,
+        "ledger": 48,
         "bar": 8
       },
       "chapters": {
         "gr5_profitloss.basics": {
           "real": 9,
-          "ai": 29,
+          "ai": 26,
           "textbook": 0
         },
         "gr5_profitloss.percent": {
