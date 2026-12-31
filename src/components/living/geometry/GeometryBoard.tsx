@@ -445,6 +445,20 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
       track(gsap.to(t, { v: 1, duration: 1.4, ease: 'power2.inOut', onUpdate: set }));
     }
 
+    // 6b. The circle rolls one turn: its rim lies flat, drawn from where the circle touches the ground.
+    for (const op of frame.stage ?? []) {
+      if (op.op !== 'unroll') continue;
+      const rim = q(`[data-rim="${op.seg}"]`);
+      const disc = q(`[data-disc-rim="${op.disc}"]`);
+      if (rim) track(gsap.fromTo(rim, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.3, ease: 'power1.inOut' }));
+      if (disc) track(gsap.fromTo(disc, { strokeDashoffset: 0 }, { strokeDashoffset: 1, duration: 1.3, ease: 'power1.inOut', onComplete: () => { gsap.set(disc, { strokeDashoffset: 0 }); } }));
+    }
+    for (const id of Array.from(state.cut)) {
+      if (prev.cut.has(id)) continue;
+      const marks = root.querySelectorAll(`[data-cut="${id}"] line`);
+      if (marks.length > 0) track(gsap.fromTo(marks, { opacity: 0, scale: 0.2, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.35, stagger: Math.min(0.05, 0.7 / marks.length), ease: 'back.out(2)' }));
+    }
+
     // 7. The check fills the protractor.
     for (const id of Array.from(state.filled)) {
       if (prev.filled.has(id)) continue;
@@ -560,6 +574,27 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     stage.push(<g key={it.id} data-i={it.id}>{rows}</g>);
   }
 
+  // Circles (the circle stage): under everything else on it. Filled once the circle's area is found.
+  const circleStage = scene.stage.items.some((i) => i.kind === 'disc');
+  for (const it of scene.stage.items) {
+    if (it.kind !== 'disc' || !shown(it.id)) continue;
+    const c = toPx(scene, it.at);
+    const rr = it.r * scene.stage.map.sx;
+    const areaFound = scene.result.family === 'area' && state.revealed.has(scene.result.measure);
+    const on = lit(it.id);
+    stage.push(
+      <g key={it.id} data-i={it.id}>
+        <circle cx={c[0]} cy={c[1]} r={rr} fill={areaFound || on ? TONE_FILL.a : wide ? 'var(--color-topic-shape-wash)' : 'var(--color-card)'}
+          fillOpacity={areaFound ? 0.9 : 1} stroke={on ? 'var(--color-action)' : 'var(--color-ink)'} strokeWidth={on ? 3 : 2.2}
+          style={{ transition: 'stroke 300ms, fill 400ms' }} />
+        {/* The rim that unrolls: drawn over the circle so it can run back as the line rolls out. */}
+        <circle data-disc-rim={it.id} cx={c[0]} cy={c[1]} r={rr} fill="none" stroke="var(--color-action)" strokeWidth={3} pathLength={1}
+          strokeDasharray="1" strokeDashoffset={1} transform={`rotate(90 ${c[0]} ${c[1]})`} />
+        <circle cx={c[0]} cy={c[1]} r={3} fill="var(--color-ink)" />
+      </g>,
+    );
+  }
+
   // Polygons: the box (dashed), the figure, then pieces on top.
   const polyOrder = [...polys.filter((p) => p.role === 'box'), ...polys.filter((p) => p.role === 'figure'), ...polys.filter((p) => p.role === 'piece')];
   const pieceGhosts: ReactNode[] = [];
@@ -625,7 +660,31 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
     if (it.kind !== 'seg' || !shown(it.id)) continue;
     const a = toPx(scene, it.from);
     const b = toPx(scene, it.to);
-    stage.push(<line key={it.id} data-i={it.id} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={it.dashed ? 'var(--color-ink-muted)' : 'var(--color-ink)'} strokeWidth={it.dashed ? 1.6 : 2.4} strokeDasharray={it.dashed ? '4 3' : undefined} strokeLinecap="round" />);
+    if (!circleStage) {
+      stage.push(<line key={it.id} data-i={it.id} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={it.dashed ? 'var(--color-ink-muted)' : 'var(--color-ink)'} strokeWidth={it.dashed ? 1.6 : 2.4} strokeDasharray={it.dashed ? '4 3' : undefined} strokeLinecap="round" />);
+      continue;
+    }
+    // The circle stage: a radius, a diameter or the rim rolled out flat, lit while it is named,
+    // with short marks across it once it is cut into its equal parts.
+    const on = lit(it.id);
+    const rimRolled = scene.stage.items.some((d) => d.kind === 'disc') && scene.lines.some((ln) => ln.frames.some((f) => (f.stage ?? []).some((o) => o.op === 'unroll' && o.seg === it.id)));
+    const n = it.parts ?? 1;
+    const along: Pt = [(b[0] - a[0]) / n, (b[1] - a[1]) / n];
+    const across = unitTo(a, b, 5);
+    stage.push(
+      <g key={it.id} data-i={it.id}>
+        <line data-rim={rimRolled ? it.id : undefined} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={on ? 'var(--color-action)' : 'var(--color-ink)'}
+          strokeWidth={on ? 3.4 : 2.4} strokeLinecap="round" pathLength={1} strokeDasharray="1" style={{ transition: 'stroke 300ms' }} />
+        {state.cut.has(it.id) && n > 1 && (
+          <g data-cut={it.id} aria-hidden="true">
+            {Array.from({ length: n + 1 }, (_, j) => {
+              const m: Pt = [a[0] + along[0] * j, a[1] + along[1] * j];
+              return <line key={j} x1={m[0] - across[1]} y1={m[1] + across[0]} x2={m[0] + across[1]} y2={m[1] - across[0]} stroke="var(--color-action)" strokeWidth={1.6} strokeLinecap="round" />;
+            })}
+          </g>
+        )}
+      </g>,
+    );
   }
 
   // Hinged sides: they stand where they start until a swing turns them.

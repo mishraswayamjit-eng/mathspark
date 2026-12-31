@@ -130,9 +130,21 @@ export function labelPlace(scene: GeoScene, m: Measure, itemOf: (id: string) => 
       return clamp({ x: c[0], y: c[1] + (pts.length === 3 ? 8 : 4) * s, anchor: 'middle' });
     }
   }
+  if (it.kind === 'disc' && 'inside' in m.on) {
+    // The circle's area: low in the circle, clear of the radius drawn up from the centre.
+    const c = toPx(scene, it.at);
+    return clamp({ x: c[0], y: c[1] + it.r * scene.stage.map.sy * 0.55 + 4 * s, anchor: 'middle' });
+  }
   if (it.kind === 'seg' && 'seg' in m.on) {
     const a = toPx(scene, it.from);
     const b = toPx(scene, it.to);
+    // The circle stage: a line lying flat carries its label under it (the rim on the ground) or over
+    // it, three quarters along (a diameter, clear of the radius drawn up from the centre).
+    if (scene.stage.items.some((i) => i.kind === 'disc') && Math.abs(a[1] - b[1]) < 1e-6) {
+      const ground = it.parts === 22;
+      const t = ground ? 0.5 : 0.75;
+      return clamp({ x: a[0] + (b[0] - a[0]) * t, y: a[1] + (ground ? 17 : -7) * s, anchor: 'middle' });
+    }
     return clamp({ x: (a[0] + b[0]) / 2 + 6 * s, y: (a[1] + b[1]) / 2 + 4 * s, anchor: 'start' });
   }
   if (it.kind === 'arm' && 'seg' in m.on) return clamp(armLabelAt(scene, it, it.from, s));
@@ -248,6 +260,12 @@ function stageLines(scene: GeoScene): Array<[Pt, Pt]> {
       const c = toPx(scene, it.at);
       const len = armLength(scene, it);
       out.push([c, polar(c, len, deg(it.start))], [c, polar(c, len, deg(it.start) + deg(it.sweep))]);
+    }
+    // A circle's rim, so no label sits on it (in short straight pieces).
+    if (it.kind === 'disc') {
+      const c = toPx(scene, it.at);
+      const rr = it.r * scene.stage.map.sx;
+      for (let i = 0; i < 24; i++) out.push([polar(c, rr, i * 15), polar(c, rr, (i + 1) * 15)]);
     }
     // A protractor's rim, so no label sits on it (in short straight pieces).
     if (it.kind === 'meter') {
@@ -444,6 +462,11 @@ export function contentBox(scene: GeoScene): Rect {
       if (it.to) arc(toPx(scene, it.to.at), it.to.r, deg(it.to.start), deg(it.sweep));
     } else if (it.kind === 'meter') {
       arc(toPx(scene, it.at), it.r, deg(it.start), deg(it.total));
+    } else if (it.kind === 'disc') {
+      const c = toPx(scene, it.at);
+      const rr = it.r * scene.stage.map.sx;
+      add([c[0] - rr, c[1] - rr]);
+      add([c[0] + rr, c[1] + rr]);
     } else if (it.kind === 'walker') {
       const poly = byId(it.poly);
       if (poly?.kind === 'poly') pxPts(scene, poly.pts).forEach(add);
