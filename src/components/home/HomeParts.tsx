@@ -36,7 +36,8 @@ export function Greeting({ greeting, name, grade, date }: { greeting: string; na
   );
 }
 
-const CHIP = 'inline-flex items-center gap-2 min-h-[48px] pl-2.5 pr-3.5 py-1.5 bg-card border-2 border-line rounded-control text-label font-extrabold text-ink whitespace-nowrap';
+// The surface outline (2px in Notebook, none in Adventure) and the card shadow (none in Notebook).
+const CHIP = 'inline-flex items-center gap-2 min-h-[48px] pl-2.5 pr-3.5 py-1.5 bg-card border-outline border-line shadow-card rounded-control text-label font-extrabold text-ink whitespace-nowrap';
 
 // Streak, today's XP and the league (home.html `.stats`).
 export function StatsChips({

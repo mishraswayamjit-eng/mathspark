@@ -7,6 +7,7 @@ import { activeTab, isSparkyWidgetHidden, type TabHref } from '@/lib/navVisibili
 import { requestOpenSparky } from '@/lib/sparkyContext';
 import { useStudent } from '@/components/shell/StudentProvider';
 import NavGlyph, { type NavGlyphName } from '@/components/shell/NavGlyph';
+import SidebarLookSwitch from '@/components/look/SidebarLookSwitch';
 import { preloadSparkyPanel } from '@/components/SparkyWidget';
 
 // The app's navigation, in three layouts chosen by CSS alone (no width checks in
@@ -153,6 +154,7 @@ function RailFoot({ focus }: { focus: boolean }) {
           <span className="block text-caption text-white/75">Grade {student.grade}</span>
         </span>
       </Link>
+      {wide && <SidebarLookSwitch />}
     </div>
   );
 }

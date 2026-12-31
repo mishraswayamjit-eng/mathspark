@@ -2,13 +2,13 @@ import ThenList from '@/components/home/ThenList';
 import MilestoneCard from '@/components/home/MilestoneCard';
 import HomeSignedOut from '@/components/home/HomeSignedOut';
 import HomeRetry from '@/components/home/HomeRetry';
-import NextActionCard from '@/components/home/NextActionCard';
+import HomeHero from '@/components/home/HomeHero';
+import LookNote from '@/components/look/LookNote';
 import NudgeStrip from '@/components/home/NudgeStrip';
 import HomeRefresher from '@/components/home/HomeRefresher';
 import { HomeGrid, HomeDoodle } from '@/components/home/HomeLayout';
 import {
   Greeting,
-  HeroCard,
   RecentWinCard,
   SparkyNote,
   StatsChips,
@@ -181,18 +181,20 @@ export default async function HomePage() {
       <HomeGrid
         doodle={<HomeDoodle />}
         greeting={
-          <Greeting
-            greeting={greeting}
-            name={student.name}
-            grade={student.grade}
-            date={dateForIndia(new Date())}
-          />
+          <>
+            <Greeting
+              greeting={greeting}
+              name={student.name}
+              grade={student.grade}
+              date={dateForIndia(new Date())}
+            />
+            {/* Once, for a child who has not chosen a look yet (nothing while LOOK_CHOOSER is off). */}
+            <LookNote />
+          </>
         }
         next={
           /* ── Next up: the one thing to do, picked from the child's own practice ── */
-          firstAction
-            ? <NextActionCard actions={actions} surface="home" primaryOnly hero />
-            : <HeroCard continueTopic={continueTopic} />
+          <HomeHero actions={actions} continueTopic={continueTopic} />
         }
         stats={
           <>

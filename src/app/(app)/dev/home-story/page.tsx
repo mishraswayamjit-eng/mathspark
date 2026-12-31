@@ -2,15 +2,33 @@ import ThenList from '@/components/home/ThenList';
 import MilestoneCard from '@/components/home/MilestoneCard';
 import HomeSkeleton from '@/components/home/HomeSkeleton';
 import { HomeGrid, HomeDoodle } from '@/components/home/HomeLayout';
-import { Greeting, HeroCard, SparkyNote, StatsChips, TrialNote, dateForIndia } from '@/components/home/HomeParts';
+import { Greeting, RecentWinCard, SparkyNote, StatsChips, TrialNote, dateForIndia } from '@/components/home/HomeParts';
+import HomeHero from '@/components/home/HomeHero';
+import LookNoteCard from '@/components/look/LookNoteCard';
 import { WidePage } from '@/components/ui/PageColumn';
 import type { ThenItem } from '@/lib/student/thenList';
+import type { NextAction } from '@/lib/brain/nextAction';
 
 /**
- * Developer story for the Home screen (Notebook look) with fixed sample data:
- * no database, no sign-in. `?v=first` shows a first-day child, `?v=skeleton`
- * the loading skeleton; anything else a child with history.
+ * Developer story for the Home screen with fixed sample data: no database, no
+ * sign-in. It follows the look (the hero is Home's look layout, HomeHero).
+ * `?v=first` shows a first-day child, `?v=skeleton` the loading skeleton,
+ * `?v=action` a suggested lesson (with minutes) and a recent win instead of the
+ * milestone, `?v=note` the one-time "choose your look" note (shown here whatever
+ * LOOK_CHOOSER says; in the app it needs the switch on and no choice yet);
+ * anything else a child with history.
  */
+
+const LESSON: NextAction = {
+  id: 'lesson|gr5_fractions|',
+  ruleId: 'lesson',
+  actionType: 'lesson',
+  title: 'Fractions: a short lesson',
+  reason: 'Sparky has a short lesson ready to warm you up.',
+  href: '/learn/hands-on',
+  nodeId: 'gr5_fractions',
+  minutes: 12,
+};
 
 const ROWS: ThenItem[] = [
   {
@@ -48,14 +66,21 @@ export default function HomeStory({ searchParams }: { searchParams: { v?: string
   const v = searchParams.v ?? 'full';
   if (v === 'skeleton') return <HomeSkeleton />;
   const first = v === 'first';
+  const action = v === 'action';
 
   return (
     <WidePage>
       <HomeGrid
         doodle={<HomeDoodle />}
-        greeting={<Greeting greeting="Good afternoon" name="Aanya" grade={5} date={dateForIndia(new Date())} />}
+        greeting={
+          <>
+            <Greeting greeting="Good afternoon" name="Aanya" grade={5} date={dateForIndia(new Date())} />
+            {v === 'note' ? <LookNoteCard className="mt-4" /> : null}
+          </>
+        }
         next={
-          <HeroCard
+          <HomeHero
+            actions={action ? [LESSON] : []}
             continueTopic={
               first
                 ? null
@@ -72,7 +97,11 @@ export default function HomeStory({ searchParams }: { searchParams: { v?: string
         stats={
           <>
             <StatsChips streak={first ? 0 : 7} todayXP={first ? 0 : 140} leagueName="Silver" leagueRank={first ? null : 4} />
-            {first ? null : <MilestoneCard title="Weekly Champion!" description="A whole week of practice!" streak={7} />}
+            {first ? null : action ? (
+              <RecentWinCard topicName="Fractions" correct={9} attempted={10} pct={90} />
+            ) : (
+              <MilestoneCard title="Weekly Champion!" description="A whole week of practice!" streak={7} />
+            )}
           </>
         }
         then={<ThenList items={first ? [] : ROWS} dailyDone={v === 'done'} />}
