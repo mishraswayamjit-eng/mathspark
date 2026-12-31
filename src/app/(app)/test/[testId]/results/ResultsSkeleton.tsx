@@ -42,7 +42,7 @@ export default function ResultsSkeleton() {
                   ))}
                 </div>
                 {[0, 1, 2].map((i) => (
-                  <div key={i} className="h-24 rounded-card border-2 border-line bg-card" />
+                  <div key={i} className="h-24 rounded-card border-outline border-line bg-card shadow-card" />
                 ))}
               </div>
             }

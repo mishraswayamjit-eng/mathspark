@@ -11,7 +11,7 @@ export default function ChaptersSkeleton() {
     <WidePage className="max-w-[1240px] min-h-screen pb-24 tab:pb-12">
       <PageHeader title="Pick a topic to practise" backHref="/practice" backLabel="Back to Practise" />
       <div className="px-4 pt-5 tab:pt-1 space-y-6">
-        <div className="h-[72px] rounded-card border-2 border-line bg-card motion-safe:animate-pulse tab:max-w-[480px]" aria-hidden="true" />
+        <div className="h-[72px] rounded-card border-outline border-line bg-card shadow-card motion-safe:animate-pulse tab:max-w-[480px]" aria-hidden="true" />
         <TopicListSkeleton />
       </div>
     </WidePage>

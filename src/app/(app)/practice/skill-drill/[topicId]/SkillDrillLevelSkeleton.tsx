@@ -23,7 +23,7 @@ export default function SkillDrillLevelSkeleton() {
             <div className={`h-24 rounded-card tab:max-w-[560px] lap:max-w-none lap:col-start-2 lap:row-start-1 ${BLOCK}`} />
             <div className="grid grid-cols-1 gap-3 tab:grid-cols-2 tab:gap-4 lap:grid-cols-1 lap:max-w-[720px] lap:col-start-1 lap:row-start-1">
               {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="h-16 rounded-card border-2 border-line bg-card px-4 flex items-center gap-3">
+                <div key={i} className="h-16 rounded-card border-outline border-line bg-card shadow-card px-4 flex items-center gap-3">
                   <div className={`w-12 h-12 rounded-tile shrink-0 ${BLOCK}`} />
                   <div className="flex-1 grid gap-2">
                     <div className={`h-3.5 w-1/2 rounded-full ${BLOCK}`} />

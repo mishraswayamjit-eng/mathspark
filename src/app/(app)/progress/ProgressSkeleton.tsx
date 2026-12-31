@@ -22,7 +22,7 @@ export default function ProgressSkeleton() {
             top={<div className={`h-[56px] w-full max-w-[420px] rounded-control ${BLOCK}`} />}
             numbers={
               <>
-                <div className="bg-card rounded-card border-2 border-line p-4 min-h-[212px]">
+                <div className="bg-card rounded-card border-outline border-line shadow-card p-4 min-h-[212px]">
                   <div className="flex items-center gap-4">
                     <div className={`w-28 h-28 rounded-full shrink-0 ${BLOCK}`} />
                     <div className="flex-1 space-y-2.5">
@@ -37,7 +37,7 @@ export default function ProgressSkeleton() {
                     <div className={`h-12 w-24 rounded-control ${BLOCK}`} />
                   </div>
                 </div>
-                <div className="bg-card rounded-card border-2 border-line p-4">
+                <div className="bg-card rounded-card border-outline border-line shadow-card p-4">
                   <Bones className="h-5 w-28" />
                   <Bones className="h-3.5 w-3/5 mt-2.5" />
                   <div className="flex items-end gap-1.5 h-[118px] mt-3 border-b-2 border-line">
@@ -53,7 +53,7 @@ export default function ProgressSkeleton() {
                 <Bones className="h-6 w-32" />
                 <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,9.25rem),1fr))] gap-3">
                   {[0, 1, 2, 3, 4, 5].map((i) => (
-                    <div key={i} className="bg-card rounded-card border-2 border-line p-3 h-[132px] space-y-3">
+                    <div key={i} className="bg-card rounded-card border-outline border-line shadow-card p-3 h-[132px] space-y-3">
                       <div className={`w-11 h-11 rounded-tile ${BLOCK}`} />
                       <Bones className="h-4 w-4/5" />
                       <Bones className="h-3 w-1/2" />
