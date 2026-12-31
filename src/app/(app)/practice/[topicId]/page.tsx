@@ -734,8 +734,11 @@ export default function PracticePage() {
   const bonusShown = (bonusMode === 'answering' || bonusMode === 'result') && bonusQuestion !== null;
   const mainShown = phase === 'answering' || phase === 'result' || phase === 'reviewing';
   const shownQuestion = bonusShown ? bonusQuestion : mainShown ? currentQuestion : null;
-  const shownPick = bonusShown ? (bonusMode === 'result' ? bonusSelected : null) : (phase === 'result' ? selected : null);
-  const shownRight = bonusShown ? bonusCorrect : lastCorrect;
+  // After the help ladder's second go, the pick on screen is the second one.
+  const mainPick = phase === 'result' ? (retryPick ?? selected) : null;
+  const mainRight = phase === 'result' && retryPick ? retry === 'right' : lastCorrect;
+  const shownPick = bonusShown ? (bonusMode === 'result' ? bonusSelected : null) : mainPick;
+  const shownRight = bonusShown ? bonusCorrect : mainRight;
   useEffect(() => {
     if (!shownQuestion) {
       clearScreenContext();

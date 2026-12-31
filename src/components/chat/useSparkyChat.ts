@@ -6,6 +6,7 @@ import { displayName } from '@/lib/displayName';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ScreenContext } from '@/lib/sparkyContext';
 import { PHOTO_NOTE } from '@/lib/chatPhotoNote';
+import { stripStoredScreenNote } from '@/lib/chatScreenNote';
 import { extractVisual } from '@/lib/visuals/spec';
 import { useStudent } from '@/components/shell/StudentProvider';
 import type { IconName } from '@/components/ui/Icon';
@@ -136,14 +137,18 @@ interface StoredChatMessage {
 }
 
 function toUiMessages(stored: StoredChatMessage[]): ChatUiMessage[] {
-  return stored.map((m) => ({
-    id: m.id,
-    role: m.role,
-    // Photos are not kept: show a camera in place of the internal note.
-    content: m.role === 'user' && m.content.indexOf(PHOTO_NOTE) === 0
-      ? `📷 ${m.content.slice(PHOTO_NOTE.length).trim()}`
-      : m.content,
-  }));
+  return stored.map((m) => {
+    // The server already leaves out the app's screen note; never show one regardless.
+    const content = m.role === 'user' ? stripStoredScreenNote(m.content) : m.content;
+    return {
+      id: m.id,
+      role: m.role,
+      // Photos are not kept: show a camera in place of the internal note.
+      content: m.role === 'user' && content.indexOf(PHOTO_NOTE) === 0
+        ? `📷 ${content.slice(PHOTO_NOTE.length).trim()}`
+        : content,
+    };
+  });
 }
 
 // A reply that was still being written when this view opened (the child came

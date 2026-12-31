@@ -6,26 +6,27 @@ import { logError } from '@/lib/logger';
 import { isLlmConfigured } from '@/lib/llm/client';
 import type Anthropic from '@anthropic-ai/sdk';
 import type { ChatScreenContext } from '@/lib/llm/guardrails';
-import { buildTutorStablePrompt, buildTutorStudentPrompt, buildScreenNote } from '@/lib/llm/tutorPrompt';
+import {
+  buildTutorStablePrompt, buildTutorStudentPrompt, buildScreenNote, OPEN_TEST_NOTE, SAME_SCREEN_NOTE,
+} from '@/lib/llm/tutorPrompt';
 import type { VerifiedScreenQuestion } from '@/lib/llm/tutorPrompt';
 import { streamChat } from '@/lib/llm/complete';
 import { checkAndIncrementUsage, refundUsage } from '@/lib/llm/usage';
 import { AI_REST_MESSAGE } from '@/lib/llm/dailyCaps';
 import type { LlmMessage } from '@/lib/llm/types';
 import { PHOTO_NOTE } from '@/lib/chatPhotoNote';
+import { storeWithScreenNote, withoutNoteMarkers } from '@/lib/chatScreenNote';
+import { buildChatHistory, storedNoteQuestionIds } from '@/lib/llm/chatHistory';
 import { withFixes } from '@/lib/questionFixes';
-import { isQuestionInOpenTest } from '@/lib/openTest';
+import { isQuestionInOpenTest, openTestQuestionIds } from '@/lib/openTest';
 
 export const dynamic = 'force-dynamic';
 // NOTE: maxDuration is ignored on Vercel Hobby (10s hard limit). Only effective on Pro+.
 export const maxDuration = 60;
 
-// How many of the most recent messages Sparky sees on each turn.
+// How many of the most recent messages Sparky sees on each turn (and at most
+// MAX_HISTORY_CHARS of text of them: see src/lib/llm/chatHistory.ts).
 const HISTORY_WINDOW = 40;
-// ...and at most this much text of them in all (roughly 12k tokens), newest kept.
-const MAX_HISTORY_CHARS = 48_000;
-// One long earlier reply is shortened to its start and end before it is sent again.
-const MAX_HISTORY_MESSAGE_CHARS = 12_000;
 const MAX_QUESTION_ID_CHARS = 50;
 // Room for the model's reasoning plus a full worked explanation. AI_CHAT_MAX_TOKENS
 // (Vercel env) can only LOWER it, never below 1024; unset or not a number keeps 16000.
@@ -45,13 +46,6 @@ const EMPTY_FALLBACK = "Hmm, I couldn't put that one into words. 🤔 Could you 
 const ERROR_FALLBACK = "I'm having a little trouble thinking right now! 🤔 Could you try again in a moment?";
 // Added to the end of a reply that stopped part-way.
 const CUT_OFF_NOTE = 'Oh, I got cut off before I finished! 🙈 Shall I carry on?';
-
-/** An earlier message, shortened to its start and end when it is very long. */
-function clipForHistory(text: string): string {
-  if (text.length <= MAX_HISTORY_MESSAGE_CHARS) return text;
-  const half = Math.floor(MAX_HISTORY_MESSAGE_CHARS / 2);
-  return `${text.slice(0, half)}\n[…]\n${text.slice(text.length - half)}`;
-}
 
 interface ScreenQuestionLookup {
   verified: VerifiedScreenQuestion | null;
@@ -151,14 +145,19 @@ export async function POST(req: Request) {
     return Response.json({ error: 'Invalid request body' }, { status: 400 });
   }
 
-  if (typeof message !== 'string' || (!message.trim() && !imageBase64)) {
+  if (typeof message !== 'string') {
+    return Response.json({ error: 'message required' }, { status: 400 });
+  }
+  // The characters that mark the app's stored screen note never come from the child.
+  const words = withoutNoteMarkers(message).trim();
+  if (!words && !imageBase64) {
     return Response.json({ error: 'message required' }, { status: 400 });
   }
   if (message.length > MAX_MESSAGE_CHARS) {
     return Response.json({ error: 'Message too long' }, { status: 400 });
   }
   // What the child said, as text. With a photo and no words, ask for the obvious thing.
-  const typed = message.trim() || 'Here is a photo of my working. Can you check it and help me?';
+  const typed = words || 'Here is a photo of my working. Can you check it and help me?';
 
   // Guard: the API key must exist before anything is counted or stored.
   if (!isLlmConfigured()) {
@@ -230,44 +229,39 @@ export async function POST(req: Request) {
     });
   }
 
-  // Save user message
-  await prisma.chatMessage.create({
-    data: { sessionId: session.id, role: 'user', content: imageBase64 ? `${PHOTO_NOTE} ${typed}` : typed },
-  });
-  // Mark the session as just used, so "most recent session" in /api/chat/history
-  // means the one last talked in, not the one last created.
-  await prisma.conversationSession.update({
-    where: { id: session.id },
-    data: { updatedAt: new Date() },
-  });
+  // What is on screen: the question comes from the bank when it could be looked
+  // up, and the rest is marked as unverified. For a question in a test the child
+  // is still sitting, only a note that a test is in progress (never the question).
+  const screenNote = screenQuestion.inOpenTest ? '' : buildScreenNote(screenContext, screenQuestion.verified);
 
-  // Build conversation history for Anthropic: the most recent messages, oldest
-  // first. (They are loaded newest-first so a long chat keeps its LATEST turns;
-  // loading oldest-first kept only the first 20 messages of a session forever,
-  // so Sparky could not see the question it had just asked.)
+  // The earlier messages, oldest first. (They are loaded newest-first so a long
+  // chat keeps its LATEST turns.) Notes stored with them name the question they
+  // were about: any that is now part of an open test is not shown again.
   const recent = [...session.messages].reverse();
-  const usable: LlmMessage[] = [];
-  for (const m of recent) {
-    const role: LlmMessage['role'] | null =
-      m.role === 'assistant' ? 'assistant' : m.role === 'user' ? 'user' : null;
-    if (!role) continue;
-    if (role === 'assistant' && (m.content === ERROR_FALLBACK || m.content === EMPTY_FALLBACK)) continue;
-    usable.push({ role, content: clipForHistory(m.content) });
-  }
-  // Keep the newest messages that fit the size cap, so one long chat cannot
-  // make every turn huge (and costly).
-  let start = usable.length;
-  let total = 0;
-  while (start > 0 && total + usable[start - 1].content.length <= MAX_HISTORY_CHARS) {
-    total += usable[start - 1].content.length;
-    start--;
-  }
-  const history: LlmMessage[] = [];
-  for (let i = start; i < usable.length; i++) {
-    // The API needs the conversation to open with the student.
-    if (history.length === 0 && usable[i].role === 'assistant') continue;
-    history.push(usable[i]);
-  }
+  const noteIds = storedNoteQuestionIds(recent);
+
+  // Save the child's message, with the screen note in front of it (the browser
+  // never gets the note back: see src/lib/chatScreenNote.ts), and mark the session
+  // as just used, so "most recent session" in /api/chat/history means the one last
+  // talked in, not the one last created.
+  const shown = imageBase64 ? `${PHOTO_NOTE} ${typed}` : typed;
+  const [heldBack] = await Promise.all([
+    noteIds.length > 0 ? openTestQuestionIds(studentId, noteIds) : Promise.resolve(new Set<string>()),
+    prisma.chatMessage.create({
+      data: { sessionId: session.id, role: 'user', content: storeWithScreenNote(screenNote, screenQuestionId || null, shown) },
+    }),
+    prisma.conversationSession.update({
+      where: { id: session.id },
+      data: { updatedAt: new Date() },
+    }),
+  ]);
+
+  const built = buildChatHistory(
+    recent,
+    heldBack,
+    (m) => m.role === 'assistant' && (m.content === ERROR_FALLBACK || m.content === EMPTY_FALLBACK),
+  );
+  const history: LlmMessage[] = built.messages;
 
   // Earlier turns. The last one carries a cache point, so on the next turn the
   // conversation so far is read from the API's cache instead of afresh.
@@ -278,11 +272,12 @@ export async function POST(req: Request) {
   ));
 
   // What is on screen goes in this turn, ahead of the child's words, never in
-  // the system prompt: the question comes from the bank when it could be looked
-  // up, and the rest is marked as unverified. Nothing at all about a question
-  // in a test the child is still sitting. The note is not stored with the message.
-  const screenNote = screenQuestion.inOpenTest ? '' : buildScreenNote(screenContext, screenQuestion.verified);
-  const turnText = screenNote ? `${screenNote}\n\n${typed}` : typed;
+  // the system prompt. When the last note in the history already says exactly
+  // this, a one-line reminder is enough.
+  const turnNote = screenQuestion.inOpenTest
+    ? OPEN_TEST_NOTE
+    : screenNote && screenNote === built.lastNote ? SAME_SCREEN_NOTE : screenNote;
+  const turnText = turnNote ? `${turnNote}\n\n${typed}` : typed;
 
   // This turn: the child's words, with the photo in front of them when there is one.
   if (imageBase64 && imageType) {
