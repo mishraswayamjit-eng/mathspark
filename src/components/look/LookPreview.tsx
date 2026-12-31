@@ -41,7 +41,7 @@ function NotebookPreview() {
           <Icon name="arrow-right" size={20} />
         </span>
       </span>
-      <span className="note hidden tab:block absolute right-4 top-4 w-[120px] rotate-[3deg] px-3 pt-3 pb-3 text-label font-bold leading-snug">
+      <span className="note hidden lap:block absolute right-4 top-4 w-[120px] rotate-[3deg] px-3 pt-3 pb-3 text-label font-bold leading-snug">
         Little and often wins!
       </span>
       <span className="absolute right-3 bottom-2">

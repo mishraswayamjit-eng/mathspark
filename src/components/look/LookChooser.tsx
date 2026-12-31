@@ -139,10 +139,15 @@ function LookCard({
       onClick={onPick}
       onKeyDown={onKeyDown}
       data-look-card={look}
-      className={`relative block w-full min-h-[48px] rounded-stage bg-card p-3 pb-[18px] text-left transition-[box-shadow,transform] duration-150 motion-reduce:transition-none ${
-        checked ? 'ring-4 ring-action shadow-pop' : 'ring-2 ring-line-strong shadow-card hover:-translate-y-0.5 motion-reduce:hover:translate-y-0'
+      className={`relative block w-full min-h-[48px] rounded-stage bg-card p-3 pb-[18px] text-left transition-transform duration-150 motion-reduce:transition-none ${
+        checked ? 'shadow-pop' : 'shadow-card hover:-translate-y-0.5 motion-reduce:hover:translate-y-0'
       }`}
     >
+      {/* The outline on its own layer: a ring and a shadow token on one element can cancel out. */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 rounded-stage ${checked ? 'ring-4 ring-action' : 'ring-2 ring-line-strong'}`}
+      />
       {checked ? (
         <span
           aria-hidden="true"
