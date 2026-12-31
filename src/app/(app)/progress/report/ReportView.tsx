@@ -75,7 +75,7 @@ function Part({ label, children, className = '' }: { label?: string; children: R
 
 function QuickStat({ icon, tone, value, label }: { icon: IconName; tone: IconTone; value: string; label: string }) {
   return (
-    <div className="bg-card border-2 border-line rounded-tile px-2 py-2.5 text-center min-w-0">
+    <div className="bg-[color:var(--pill-surface)] border-2 border-[color:var(--card-line)] rounded-tile px-2 py-2.5 text-center min-w-0">
       <Icon name={icon} size={26} tone={tone} className="mx-auto" />
       <p className="font-display text-title text-ink leading-none mt-1.5">{value}</p>
       <p className="text-caption text-ink-muted mt-1">{label}</p>
@@ -87,7 +87,7 @@ function QuickStat({ icon, tone, value, label }: { icon: IconName; tone: IconTon
 function TopicName({ id, name }: { id: string; name: string }) {
   return (
     <span className="flex items-center gap-2 min-w-0">
-      <span className={`w-3 h-3 rounded-full border-2 border-[color:var(--color-sticker-edge)] shrink-0 ${topicClasses(id).bg}`} aria-hidden="true" />
+      <span className={`w-3 h-3 rounded-full border-2 border-line-strong shrink-0 ${topicClasses(id).bg}`} aria-hidden="true" />
       <span className="truncate">{name}</span>
     </span>
   );

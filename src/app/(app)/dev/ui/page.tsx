@@ -350,12 +350,13 @@ export default function UiGalleryPage() {
               <IconButton label="Make it taller" icon="chevron-up" />
               <IconButton label="Open full screen" icon="expand" />
               <IconButton label="Close (legacy text child)">✕</IconButton>
+              <IconButton label="Pause" icon="pause" primary />
               <span className="rounded-control bg-ink p-2 inline-flex gap-2">
                 <IconButton label="Back" icon="back" onDark />
                 <IconButton label="Sound off" icon="sound-off" onDark />
               </span>
             </div>
-            <Label>Plain, plain, pressed (a toggle), raised, disabled (flat, not faded), edit, chevron-up, expand, legacy child, on the ink bar.</Label>
+            <Label>Plain, plain, pressed (a toggle), raised, disabled (flat, not faded), edit, chevron-up, expand, legacy child, primary (filled, for the one main control), on the ink bar.</Label>
           </Card>
         </Section>
 
