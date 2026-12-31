@@ -90,7 +90,7 @@ function VoiceSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="voice-sheet-title"
-        className="relative w-full max-w-[560px] max-h-[88dvh] overflow-y-auto bg-card border-2 border-b-0 border-line-strong rounded-t-card px-4 pt-4 motion-safe:animate-slide-up focus:outline-none"
+        className="relative w-full max-w-[560px] max-h-[88dvh] overflow-y-auto bg-card border-outline border-b-0 border-line-strong rounded-t-card px-4 pt-4 motion-safe:animate-slide-up focus:outline-none"
         style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 16px)' }}
       >
         <div className="flex items-start justify-between gap-3 mb-3">
