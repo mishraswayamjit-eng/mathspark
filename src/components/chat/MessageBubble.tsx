@@ -29,9 +29,10 @@ interface MessageBubbleProps {
 
 /**
  * One line of a conversation, shared by the full `/chat` page and the Sparky
- * panel (Notebook look). Sparky's lines are sticky notes with his face; the
- * child's are white bubbles with an ink outline and their initial. Height-
- * agnostic: no viewport assumptions, so it slots into any scroll container.
+ * panel. Sparky's lines are notes with his face (see SparkyLine); the child's
+ * are bubbles with their initial: white with an ink outline in Notebook, indigo
+ * with white words in Adventure (the --chat-me-* tokens). Height-agnostic: no
+ * viewport assumptions, so it slots into any scroll container.
  */
 export default function MessageBubble({ msg, studentInitial, onShowVisual }: MessageBubbleProps) {
   const isUser = msg.role === 'user';
@@ -39,7 +40,7 @@ export default function MessageBubble({ msg, studentInitial, onShowVisual }: Mes
   if (isUser) {
     return (
       <div className="flex justify-end items-end gap-2 mb-4">
-        <div className="max-w-[78%] min-w-0 bg-card text-ink border-2 border-line-strong rounded-[18px_18px_4px_18px] px-4 py-2.5 shadow-hard-xs">
+        <div className="max-w-[78%] min-w-0 bg-[color:var(--chat-me-surface)] text-[color:var(--chat-me-ink)] border-outline border-line-strong rounded-[var(--chat-me-shape)] px-4 py-2.5 shadow-hard-xs">
           {msg.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -51,7 +52,7 @@ export default function MessageBubble({ msg, studentInitial, onShowVisual }: Mes
           <p className="text-body leading-relaxed font-semibold whitespace-pre-wrap [overflow-wrap:anywhere]">{msg.content}</p>
         </div>
         <div
-          className="w-9 h-9 rounded-full bg-ink border-2 border-line-strong flex items-center justify-center text-card font-extrabold text-label flex-shrink-0"
+          className="w-9 h-9 rounded-full bg-night border-outline border-line-strong flex items-center justify-center text-card font-extrabold text-label flex-shrink-0"
           aria-hidden="true"
         >
           {studentInitial}

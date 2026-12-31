@@ -112,7 +112,7 @@ export default function ChatComposer({
           aria-label="Message to Sparky"
           maxLength={MAX_CHAT_MESSAGE_CHARS}
           disabled={isLoading}
-          className="flex-1 min-w-0 bg-card border-2 border-line-strong rounded-control px-4 py-2.5 text-body text-ink font-semibold placeholder:text-ink-muted placeholder:font-medium min-h-[48px] disabled:bg-soft"
+          className="flex-1 min-w-0 bg-[color:var(--chat-input-surface)] border-2 border-line-strong rounded-[var(--chat-input-shape)] px-4 py-2.5 text-body text-ink font-semibold placeholder:text-ink-muted placeholder:font-medium min-h-[48px] disabled:bg-soft"
         />
 
         {/* Voice conversation */}
