@@ -255,7 +255,6 @@
   --practice-line-good: var(--color-success);
   --practice-line-retry: var(--color-retry);
   --practice-bubble-radius: 16px 16px 16px 4px;
-  --practice-end-topic: var(--color-ink-muted);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -559,7 +558,6 @@
   --practice-line-good: var(--color-success);
   --practice-line-retry: var(--color-retry);
   --practice-bubble-radius: 16px 16px 16px 4px;
-  --practice-end-topic: var(--color-ink-muted);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -821,7 +819,6 @@
   --practice-line-good: var(--color-ink);
   --practice-line-retry: var(--color-ink);
   --practice-bubble-radius: 20px 20px 20px 6px;
-  --practice-end-topic: var(--t-deep, var(--color-ink-muted));
 
   /* Fonts (per look) */
   --font-note: Nunito;
