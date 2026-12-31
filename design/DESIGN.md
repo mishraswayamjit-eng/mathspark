@@ -97,7 +97,7 @@ two shadows), and the `globals.css` utilities read them:
 | `--hatch-line` | 3px pencil strokes | 0 (a solid fill) | `.ui-hatch` (hatched meter fills: `ListRow`, the topic standing card, lesson progress) |
 | `shadow-sticker`, `-sm`, `-quiet`, `shadow-stop-next`, `shadow-sheet` | ink ring and hard offset; the sheet's hard top line | soft; gold ring on the next stop | `TopicSticker`, `StopMark`, the Sparky panel |
 | `--tilt` | 1 | 0 | every hand-made lean: `rotate(calc(<angle> * var(--tilt)))` (`TopicSticker`, `.stamp`, `.hl`, a badge on a card) |
-| `--raised` | 0 | 1 | a colour switch, read only as `color-mix(in srgb, <Adventure> calc(var(--raised) * 100%), <Notebook>)`, where a colour depends on the look and on the family scope (`.stamp` ribbon, `.ui-emblem`, `.dots > .on`, the Progress chart) |
+| `--raised` | 0 | 1 | a colour switch, read only as `color-mix(in srgb, <Adventure> calc(var(--raised) * 100%), <Notebook>)`, where a colour depends on the look and on the family scope (`.stamp` ribbon, `.ui-emblem`, `.dots > .on`), or as an alpha (`rgb(… / var(--raised))`: the Progress chart's solid fill) |
 | `--tape`, `--note-fold` | `block` | `none` | the washi tape (`.tape::after`) and the note's folded corner (`.note::before`); both absolutely placed, so nothing moves |
 | `--note-surface`, `--note-ink`, `--note-shape`, `--note-shadow` | the yellow sticky note | a white speech card, soft shadow | `.note` (`Note`) |
 | `--stamp-shape`, `--stamp-pad`, `--stamp-notch`, `--stamp-shadow` | the wobbly inked box | an upright ribbon with a notched tail (same height) | `.stamp` (`Stamp`); a tone may set `--ribbon-fill`, `--ribbon-ink` (star: ink on gold) |
