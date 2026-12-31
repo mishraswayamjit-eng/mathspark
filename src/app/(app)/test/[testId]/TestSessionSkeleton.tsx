@@ -17,10 +17,10 @@ export default function TestSessionSkeleton() {
 
         <div aria-hidden="true">
           {/* Phone: the ink bar. From `tab`: the title strip pinned on the paper. */}
-          <div className="h-16 bg-night tab:hidden" />
+          <div className="h-16 bg-night shell-header tab:hidden" />
           <div className="hidden tab:block px-8 pt-4 bg-canvas lap:px-12">
             <div className="mx-auto max-w-[1320px] flex items-center gap-4 pb-3 border-b-2 border-line">
-              <div className="w-12 h-12 rounded-control bg-card border-2 border-line" />
+              <div className="w-12 h-12 rounded-control bg-card border-outline border-line shadow-card" />
               <div className="h-8 w-48 rounded-note bg-line motion-safe:animate-pulse" />
               <div className="ml-auto h-12 w-36 rounded-control bg-night" />
             </div>
@@ -39,7 +39,7 @@ export default function TestSessionSkeleton() {
                   <div className={`h-6 w-2/3 rounded-full ${BLOCK}`} />
                   <div className="grid gap-3 pt-1">
                     {[0, 1, 2, 3].map((i) => (
-                      <div key={i} className="h-14 rounded-card border-2 border-line bg-card flex items-center gap-3 px-3.5">
+                      <div key={i} className="h-14 rounded-card border-outline border-line bg-card shadow-card flex items-center gap-3 px-3.5">
                         <div className={`w-9 h-9 rounded-full ${BLOCK}`} />
                         <div className={`h-4 w-1/2 rounded-full ${BLOCK}`} />
                       </div>
@@ -48,7 +48,7 @@ export default function TestSessionSkeleton() {
                 </div>
               }
               side={
-                <div className="bg-card border-2 border-line rounded-card p-4 grid gap-3">
+                <div className="bg-card border-outline border-line shadow-card rounded-card p-4 grid gap-3">
                   <div className={`h-5 w-28 rounded-full ${BLOCK}`} />
                   <div className="grid grid-cols-[repeat(auto-fill,minmax(48px,1fr))] gap-2.5">
                     {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (

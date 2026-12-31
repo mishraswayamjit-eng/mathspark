@@ -137,7 +137,7 @@ function WalkthroughSheet({
           role="dialog"
           aria-modal="true"
           aria-label={label}
-          className="pointer-events-auto relative flex flex-col w-full max-h-[92dvh] overflow-hidden bg-card rounded-t-card border-2 border-b-0 border-line-strong focus:outline-none tab:max-w-[640px] tab:max-h-[88dvh] tab:rounded-card tab:border-b-2 tab:shadow-hard-lg"
+          className="pointer-events-auto relative flex flex-col w-full max-h-[92dvh] overflow-hidden bg-card rounded-t-card border-outline border-b-0 border-line-strong focus:outline-none tab:max-w-[640px] tab:max-h-[88dvh] tab:rounded-card tab:border-b-outline tab:shadow-hard-lg"
           style={{ animation: 'walkthrough-slide-up 300ms cubic-bezier(0.2, 0.8, 0.2, 1)' }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}

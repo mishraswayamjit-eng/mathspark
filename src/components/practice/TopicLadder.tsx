@@ -166,7 +166,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
     <div
       role="group"
       aria-label={'Your steps in ' + ladder.topicLabel}
-      className="w-full min-w-0 bg-card border-2 border-line rounded-card px-2 py-2"
+      className="w-full min-w-0 bg-card border-outline border-line shadow-card rounded-card px-2 py-2"
     >
       <ol className="grid grid-cols-4 list-none m-0 p-0">
         {steps.map((step, i) => {

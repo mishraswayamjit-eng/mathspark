@@ -23,13 +23,17 @@ export function plainReply(text: string): string {
     .replace(/^[ \t]*#{1,6}[ \t]+/gm, '');
 }
 
-// The pieces of a Sparky conversation (Notebook look), shared by the full
-// /chat page, the Sparky panel and the developer story. Presentation only:
-// nothing here sends anything.
+// The pieces of a Sparky conversation, shared by the full /chat page, the
+// Sparky panel and the developer story. Presentation only: nothing here sends
+// anything. Both looks from one markup: the `--chat-*` tokens and the shared
+// `.note` set the dress.
 //
-//   Sparky's lines: a yellow sticky note with his face beside it.
-//   The child's lines: a white bubble with an ink outline (see MessageBubble).
-//   Suggestion chips: notebook chips, a drawn icon and the words, 48px tall.
+//   Sparky's lines: his face beside a note. Notebook: a yellow sticky note.
+//     Adventure: a white speech card whose small corner points at him, his
+//     face on a soft gold disc.
+//   The child's lines: a bubble with their initial (see MessageBubble).
+//     Notebook: white with an ink outline. Adventure: indigo, white words.
+//   Suggestion chips: a drawn icon and the words, 48px tall.
 
 /** Sparky's face and one note: what he says (a reply, the typing dots, a notice). */
 export function SparkyLine({
@@ -47,11 +51,11 @@ export function SparkyLine({
 }) {
   return (
     <div className="flex items-end gap-2 mb-4">
-      <div className="flex-shrink-0 mb-0.5" aria-hidden="true">
+      <div className="flex-shrink-0 mb-0.5 rounded-full bg-[color:var(--chat-face-surface)] p-[var(--chat-face-pad)]" aria-hidden="true">
         <Sparky mood={mood} size={36} />
       </div>
       <div
-        className={`note min-w-0 !px-4 !pt-3 !pb-3.5 ${wide ? 'w-[92%] tab:w-auto tab:max-w-[85%]' : 'max-w-[85%]'}`}
+        className={`note rounded-[var(--chat-note-shape)] min-w-0 !px-4 !pt-3 !pb-3.5 ${wide ? 'w-[92%] tab:w-auto tab:max-w-[85%]' : 'max-w-[85%]'}`}
         aria-live={live ? 'polite' : undefined}
       >
         {children}
@@ -179,11 +183,13 @@ export function RemainingNote({ remaining }: { remaining: number }) {
 // ── Layout ───────────────────────────────────────────────────────────────────
 
 /**
- * The chat page's layout (Notebook look):
- *   Phone: the full height above the tabs. The ink header, the conversation on
- *     the paper, the chips, the composer on a white bar.
+ * The chat page's layout:
+ *   Phone: the full height above the tabs. The header bar, the conversation on
+ *     the paper, the chips, the composer on a white bar (its top corners round
+ *     in Adventure: --chat-bar-shape).
  *   Tablet: a readable column (at most 760px) beside the rail, as a white card
- *     with an ink outline, the conversation on the paper inside it.
+ *     (Notebook: ink outline, hard shadow; Adventure: no outline, soft shadow,
+ *     the stage's larger corners), the conversation on the paper inside it.
  *   From 1180px: the whiteboard beside the conversation.
  */
 export function ChatFrame({
@@ -206,13 +212,13 @@ export function ChatFrame({
         {/* ══ Conversation ══ */}
         <section
           aria-label="Conversation with Sparky"
-          className="min-h-0 flex flex-col w-full tab:max-w-[760px] tab:bg-card tab:border-2 tab:border-line-strong tab:rounded-card tab:shadow-hard tab:overflow-hidden"
+          className="min-h-0 flex flex-col w-full tab:max-w-[760px] tab:bg-card tab:border-outline tab:border-line-strong tab:rounded-stage tab:shadow-hard tab:overflow-hidden"
         >
           <div className="flex-1 min-h-0 overflow-y-auto bg-paper px-4 py-4 tab:px-6 tab:py-5">{messages}</div>
 
           {chips ? <div className="px-4 pt-2 flex-shrink-0 bg-paper tab:px-6">{chips}</div> : null}
 
-          <div className="bg-card px-4 py-3 flex-shrink-0 border-t-2 border-line-strong tab:px-5">
+          <div className="bg-card px-4 py-3 flex-shrink-0 border-t-2 border-[color:var(--chat-rule)] rounded-t-[var(--chat-bar-shape)] tab:rounded-none tab:px-5">
             {composer}
           </div>
         </section>

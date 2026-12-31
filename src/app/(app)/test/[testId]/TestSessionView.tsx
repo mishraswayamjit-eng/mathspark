@@ -16,7 +16,7 @@ import { PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
 import { tidyQuestionText, questionTextSize, type QuestionTextSize } from '@/lib/questionDisplay';
 import type { MockTestResponse, AnswerKey } from '@/types';
 
-// The running mock test, drawn (Notebook look). Layout and looks only: every
+// The running mock test, drawn (every look; the calm variant). Layout and looks only: every
 // piece of state and every handler comes from the page (test/[testId]/page.tsx),
 // which keeps the timer, the save queue, grading and the guards. The developer
 // story (/dev/tests-story) renders this same component with sample data.
@@ -84,8 +84,11 @@ const SQUARE_CLS: Record<SquareState, string> = {
   unanswered: 'bg-card text-ink-muted border-line border-dashed',
 };
 
-/** A ring round the question on screen (a box shadow, so the focus outline stays free). */
-const CURRENT_RING = 'shadow-[0_0_0_3px_var(--color-card),0_0_0_5px_var(--color-line-strong)]';
+/**
+ * A ring round the question on screen (a box shadow, so the focus outline stays free):
+ * the shadow token test-current (an ink ring, or the gold "you are here" ring).
+ */
+const CURRENT_RING = '[box-shadow:var(--shadow-test-current)]';
 
 /** One numbered square per question. Tapping one goes to that question. */
 function NavigatorGrid({
@@ -220,7 +223,7 @@ function SubmitDialog({
         <h3 id="submit-title" className="font-display text-heading text-ink text-center">Ready to submit?</h3>
         <p className="text-label text-ink-muted text-center -mt-2">Your answers will be graded after submission.</p>
 
-        <div className="bg-soft border-2 border-line rounded-control p-4 space-y-2">
+        <div className="bg-soft border-outline border-line rounded-control p-4 space-y-2">
           <div className="flex justify-between text-label font-bold">
             <span className="text-ink-muted">Questions attempted</span>
             <span className="text-action font-extrabold">{answered}/{responses.length}</span>

@@ -33,7 +33,7 @@ import { useStudent } from '@/components/shell/StudentProvider';
 function PanelLoading() {
   return (
     <div
-      className="fixed z-[70] flex flex-col items-center justify-center gap-3 bg-paper border-line-strong bottom-0 left-[var(--shell-left,0px)] right-0 max-w-[512px] mx-auto rounded-t-card border-t-2 border-x-2 h-[56dvh] min-[1360px]:left-auto min-[1360px]:right-4 min-[1360px]:bottom-4 min-[1360px]:mx-0 min-[1360px]:w-[400px] min-[1360px]:max-w-none min-[1360px]:h-[min(78dvh,700px)] min-[1360px]:rounded-card min-[1360px]:border-2 min-[1360px]:shadow-hard"
+      className="fixed z-[70] flex flex-col items-center justify-center gap-3 bg-paper border-line-strong bottom-0 left-[var(--shell-left,0px)] right-0 max-w-[512px] mx-auto rounded-t-card border-outline border-b-0 h-[56dvh] min-[1360px]:left-auto min-[1360px]:right-4 min-[1360px]:bottom-4 min-[1360px]:mx-0 min-[1360px]:w-[400px] min-[1360px]:max-w-none min-[1360px]:h-[min(78dvh,700px)] min-[1360px]:rounded-card min-[1360px]:border-b-outline min-[1360px]:shadow-hard"
       role="dialog"
       aria-label="Sparky chat"
       aria-busy="true"

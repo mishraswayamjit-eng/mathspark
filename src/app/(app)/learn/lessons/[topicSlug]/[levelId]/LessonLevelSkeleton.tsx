@@ -21,7 +21,7 @@ export default function LessonLevelSkeleton({ backHref = '/learn/lessons' }: { b
         <Stage
           sideWidth="narrow"
           stage={
-            <div role="status" aria-live="polite" className="h-[60vh] rounded-card border-2 border-line bg-card motion-safe:animate-pulse">
+            <div role="status" aria-live="polite" className="h-[60vh] rounded-card border-outline border-line bg-card shadow-card motion-safe:animate-pulse">
               <span className="sr-only">Getting your lesson ready</span>
             </div>
           }

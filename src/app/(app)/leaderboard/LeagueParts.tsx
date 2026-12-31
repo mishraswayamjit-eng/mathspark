@@ -72,7 +72,7 @@ export function AwardRow({ type, value }: { type: string; value: string }) {
   const meta = awardMeta(type);
   return (
     <Card accent="star" pad="sm" className="flex items-center gap-3">
-      <span className="w-11 h-11 rounded-tile border-2 border-line-strong bg-hint grid place-items-center text-ink shrink-0" aria-hidden="true">
+      <span className="w-11 h-11 rounded-tile border-2 border-[color:var(--color-sticker-edge)] bg-hint grid place-items-center text-ink shrink-0" aria-hidden="true">
         <Icon name={meta.icon} size={26} tone="star" />
       </span>
       <div className="min-w-0">
@@ -110,7 +110,7 @@ export const Avatar = React.memo(function Avatar({ name, color, size = 40 }: { n
   const initial = name ? name[0].toUpperCase() : '?';
   return (
     <span
-      className={`rounded-full flex items-center justify-center font-extrabold ${initialOnColour(color)} border-2 border-line-strong shrink-0`}
+      className={`rounded-full flex items-center justify-center font-extrabold ${initialOnColour(color)} border-2 border-[color:var(--color-sticker-edge)] shrink-0`}
       // The child's own stored avatar colour.
       style={{ width: size, height: size, backgroundColor: color, fontSize: Math.max(19, size * 0.5) }}
       aria-hidden="true"
@@ -135,7 +135,7 @@ function RankMark({ rank }: { rank: number }) {
     return (
       <span className="w-9 shrink-0 grid place-items-center">
         <span
-          className={`w-8 h-8 rounded-full border-2 border-line-strong shadow-hard-xs grid place-items-center font-display text-label text-ink ${MEDAL_FILL[rank - 1]}`}
+          className={`w-8 h-8 rounded-full border-2 border-[color:var(--color-sticker-edge)] shadow-hard-xs grid place-items-center font-display text-label text-ink ${MEDAL_FILL[rank - 1]}`}
           aria-hidden="true"
         >
           {rank}
@@ -181,7 +181,7 @@ export const RankRow = React.memo(function RankRow({
   const isTop3 = rank <= 3;
   const frame = [
     'w-full text-left flex items-center gap-3 rounded-card border-2 px-3 py-2.5 min-h-[64px] tab:px-4',
-    isMe ? 'border-line-strong shadow-hard' : 'border-line',
+    isMe ? 'border-[color:var(--card-line-strong)] ui-row-pop' : 'border-[color:var(--card-line)] shadow-card',
     look === 'keep' ? 'bg-hint' : look === 'promo' ? 'bg-soft' : 'bg-card',
     onClick ? 'hover:border-line-strong transition-[border-color,transform] duration-150 active:scale-[0.98]' : '',
   ].filter(Boolean).join(' ');
@@ -243,7 +243,7 @@ export function StatusCard({ league, isLoading }: { league: LeagueData | null; i
   return (
     <Card pop tape>
       <div className="flex flex-wrap items-center gap-3">
-        <span className="w-14 h-14 rounded-tile border-2 border-line-strong bg-soft grid place-items-center text-ink shrink-0" aria-hidden="true">
+        <span className="w-14 h-14 rounded-tile border-2 border-[color:var(--color-sticker-edge)] bg-soft grid place-items-center text-ink shrink-0" aria-hidden="true">
           <TierBadge tier={tier} size={34} />
         </span>
         <div className="flex-1 min-w-[8.5rem]">
@@ -361,7 +361,7 @@ export const MemberRow = React.memo(function MemberRow({
 export function FreeGate({ rank }: { rank: number }) {
   return (
     <Card accent="star" className="text-center">
-      <span className="mx-auto mb-2 w-12 h-12 rounded-full border-2 border-line-strong bg-hint grid place-items-center text-ink" aria-hidden="true">
+      <span className="mx-auto mb-2 w-12 h-12 rounded-full border-2 border-[color:var(--color-sticker-edge)] bg-hint grid place-items-center text-ink" aria-hidden="true">
         <Icon name="lock" size={26} tone="star" />
       </span>
       <p className="font-display text-title text-ink">You&apos;re #{rank} — see your full rank!</p>
@@ -384,7 +384,7 @@ export function StickyMyRankBar({ member, visible }: { member: LeagueMember | nu
   return (
     <div data-sticky-bar="" className="fixed z-30 left-[var(--shell-left,0px)] right-0 bottom-[calc(max(var(--shell-bottom,0px),env(safe-area-inset-bottom,0px))_+_8px)] px-4 tab:pl-[72px] tab:pr-11 lap:pl-[108px] lap:pr-[60px] pointer-events-none">
       <div className="w-full tab:max-w-[520px] lap:max-w-[640px] pointer-events-auto">
-        <div className="flex items-center gap-3 bg-card rounded-card shadow-hard border-2 border-line-strong px-4 py-2.5">
+        <div className="flex items-center gap-3 bg-card rounded-card ui-row-pop border-2 border-line-strong px-4 py-2.5">
           <Avatar name={member.displayName} color={member.avatarColor} size={32} />
           <div className="flex-1 min-w-0">
             <p className="text-label font-extrabold text-ink truncate">
@@ -428,7 +428,7 @@ export function PromotionOverlay({
         {myRank && (
           <p className="text-label text-ink-muted mb-2">Finished #{myRank} in {from} League</p>
         )}
-        <p className="inline-flex items-center gap-2 rounded-control border-2 border-line-strong bg-hint text-hint-ink px-4 py-3 mb-5 font-display text-title">
+        <p className="inline-flex items-center gap-2 rounded-control border-2 border-[color:var(--card-line-strong)] bg-hint text-hint-ink px-4 py-3 mb-5 font-display text-title">
           {toTier > 0 ? <TierBadge tier={toTier} /> : null}
           Welcome to {to} League!
         </p>
@@ -581,7 +581,7 @@ const TABS: ReadonlyArray<{ id: LeagueTab; label: string }> = [
 
 function TabBar({ tab, onTab }: { tab: LeagueTab; onTab: (id: LeagueTab) => void }) {
   return (
-    <div className="flex gap-1 bg-soft border-2 border-line rounded-control p-1">
+    <div className="flex gap-1 bg-soft border-2 border-[color:var(--card-line)] rounded-control p-1">
       {TABS.map(({ id, label }) => (
         <button
           key={id}

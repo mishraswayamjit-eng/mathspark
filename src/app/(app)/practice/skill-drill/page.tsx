@@ -276,7 +276,7 @@ export default function SkillDrillTopicsPage() {
                   const ll = levelLabels[lvl];
                   return (
                     <li key={lvl} className="flex items-center gap-2.5 text-label font-bold text-ink">
-                      <span className="w-8 h-8 rounded-note border-2 border-line bg-soft grid place-items-center shrink-0 text-ink">
+                      <span className="w-8 h-8 rounded-note border-outline border-line bg-soft grid place-items-center shrink-0 text-ink">
                         <LevelIcon levelId={lvl} />
                       </span>
                       <span className="font-extrabold">{ll?.label ?? lvl}</span>

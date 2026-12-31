@@ -51,7 +51,7 @@ export const LessonJourney = React.memo(function LessonJourney({
 /**
  * The session's progress (practice.html "track"): one segment per question.
  * Questions already answered are inked in indigo, the one on screen is a taller
- * highlighter segment, the rest are blank. Done is never coloured right or
+ * highlighter (Adventure: gold) segment, the rest are blank. Done is never coloured right or
  * wrong here: the track only says how far through the lesson the child is.
  */
 export const LessonProgressBar = React.memo(function LessonProgressBar({
@@ -79,11 +79,14 @@ export const LessonProgressBar = React.memo(function LessonProgressBar({
         {Array.from({ length: total }, (_, i) => {
           const done = i < currentIdx || results[i] !== undefined;
           const current = i === currentIdx && !done;
+          // Notebook: outlined segments, the current one on the highlighter.
+          // Adventure: plain stones with a bottom edge, the current one gold
+          // (the --practice-track-* tokens).
           const cls = current
-            ? 'h-[18px] border-[2.5px] border-line-strong bg-hl'
+            ? 'h-[18px] border-[length:var(--practice-track-now-outline)] border-line-strong bg-hl [box-shadow:var(--practice-track-now-edge)]'
             : done
-              ? 'h-3 border-2 border-[color:var(--fill-outline)] bg-action'
-              : 'h-3 border-2 border-line bg-card';
+              ? 'h-3 border-2 border-[color:var(--fill-outline)] bg-action [box-shadow:var(--practice-track-done-edge)]'
+              : 'h-3 border-[length:var(--practice-track-outline)] border-line bg-[color:var(--practice-track-rest)]';
           return <span key={i} aria-hidden="true" className={`block rounded-full transition-colors duration-300 ${cls}`} />;
         })}
       </div>

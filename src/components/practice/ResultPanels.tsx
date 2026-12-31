@@ -25,6 +25,9 @@ import type { ButtonRank, ResultView } from './helpLadder';
 //
 // Notebook look (practice.html): a right answer sits on the success wash, "not
 // quite" on the soft retry wash with kind words, help on the yellow note.
+// Adventure (session.html): the same washes with no outline, the lines in ink,
+// white cards inside with a soft shadow (border-outline, shadow-card and the
+// --practice-line-* tokens; nothing here names a look).
 
 /** The lesson button's words. One name everywhere on this screen. */
 export const LESSON_LABEL = 'See it move';
@@ -75,12 +78,12 @@ export function RetryNudge({
   onShowMe: () => void;
 }) {
   return (
-    <div className="bg-retry-soft border-2 border-retry/40 rounded-card p-4 tab:p-5 grid gap-3 animate-card-pop" role="status">
+    <div className="bg-retry-soft border-outline border-retry/40 rounded-card p-4 tab:p-5 grid gap-3 animate-card-pop" role="status">
       <div className="flex items-center gap-3">
         <div className="flex-shrink-0" aria-hidden="true">
           <Sparky mood="kind" size={52} />
         </div>
-        <p className="flex-1 min-w-0 font-display text-title tab:text-heading text-retry leading-snug">{line}</p>
+        <p className="flex-1 min-w-0 font-display text-title tab:text-heading text-[color:var(--practice-line-retry)] leading-snug">{line}</p>
       </div>
 
       {question.hint1 ? <HintNote text={question.hint1} /> : null}
@@ -127,7 +130,7 @@ function CommonMistake({ question, pick, note }: { question: Question; pick: Ans
   }, [question.id, pick]);
 
   return (
-    <div className="bg-card border-2 border-line border-l-[6px] border-l-action rounded-tile px-3.5 py-3">
+    <div className="bg-card border-outline border-line border-l-[6px] border-l-action shadow-card rounded-tile px-3.5 py-3">
       <p className="text-label font-extrabold text-ink mb-1 flex items-center gap-2">
         <Icon name="lightbulb" size={22} tone="action" /> A common mix-up
       </p>
@@ -204,7 +207,7 @@ export function ResultPanel({
 
   return (
     <div
-      className={`rounded-card border-2 p-4 tab:p-5 grid gap-3 ${
+      className={`rounded-card border-outline p-4 tab:p-5 grid gap-3 ${
         good ? 'bg-success-soft border-success/40' : 'bg-retry-soft border-retry/40'
       }`}
     >
@@ -216,7 +219,7 @@ export function ResultPanel({
           <Sparky mood={good ? 'cheering' : 'kind'} size={56} />
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className={`font-display text-title tab:text-heading leading-tight ${good ? 'text-success' : 'text-retry'}`}>{line}</h3>
+          <h3 className={`font-display text-title tab:text-heading leading-tight ${good ? 'text-[color:var(--practice-line-good)]' : 'text-[color:var(--practice-line-retry)]'}`}>{line}</h3>
           {right && streak >= 3 && (
             <p className="mt-0.5 text-label font-extrabold text-ink inline-flex items-center gap-1.5">
               <Icon name="streak" size={20} tone="star" /> {streak} in a row!
@@ -260,7 +263,7 @@ export function ResultPanel({
           onClick={() => setMoreOpen(!moreOpen)}
           aria-expanded={moreOpen}
           aria-controls={moreId}
-          className="w-full min-h-[48px] px-4 rounded-control border-2 border-line bg-card text-ink font-extrabold text-body flex items-center justify-between gap-2 hover:border-line-strong transition-colors"
+          className="w-full min-h-[48px] px-4 rounded-control border-outline border-line bg-card shadow-card text-ink font-extrabold text-body flex items-center justify-between gap-2 hover:border-line-strong transition-colors"
         >
           <span className="inline-flex items-center gap-2"><Icon name="lightbulb" size={22} tone="hint" /> More help</span>
           <Icon name="chevron-down" size={20} tone="none" className={`transition-transform duration-200 ${moreOpen ? 'rotate-180' : ''}`} />

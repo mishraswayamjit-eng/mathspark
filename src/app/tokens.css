@@ -154,6 +154,10 @@
   --color-night-muted-rgb: 187 191 202;
   --color-piece-hover: #e0e7ff;
   --color-piece-hover-rgb: 224 231 255;
+  --color-sticker-edge: #1d2a4d;
+  --color-sticker-edge-rgb: 29 42 77;
+  --color-ring-mastered: #0e7653;
+  --color-ring-mastered-rgb: 14 118 83;
 
   /* Border Radius */
   --radius-note: 10px;
@@ -179,6 +183,7 @@
   --shadow-sticker-quiet: 0 0 0 2px #1d2a4d;
   --shadow-stop-next: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d, 0 0 0 8px #e8e7ff;
   --shadow-sheet: 0 -4px 0 rgb(29 42 77 / 0.12);
+  --shadow-test-current: 0 0 0 3px var(--color-card), 0 0 0 5px var(--color-line-strong);
   --shadow-pop-row: 4px 4px 0 #1d2a4d;
 
   /* Surfaces */
@@ -195,10 +200,25 @@
   --button-press: translate(2px, 2px);
   --fill-outline: #1d2a4d;
   --button-edge-room: 0px;
+  --chat-me-surface: var(--color-card);
+  --chat-me-ink: var(--color-ink);
+  --chat-me-shape: 18px 18px 4px 18px;
+  --chat-note-shape: 4px 4px 18px 4px;
+  --chat-face-surface: transparent;
+  --chat-face-pad: 0px;
+  --chat-typing-dot: var(--color-hint-ink);
+  --chat-input-shape: var(--radius-control);
+  --chat-input-surface: var(--color-card);
+  --chat-rule: var(--color-line-strong);
+  --chat-bar-shape: 0px;
   --topic-shadow-offset: 4px 4px 0;
   --topic-shadow-soft: 0 0 #0000;
   --rail-binding: radial-gradient(circle at 26px 20px, var(--color-ink) 0 5px, transparent 5.6px), repeating-linear-gradient(to bottom, transparent 0 17.5px, rgb(var(--color-ink-muted-rgb) / 0.4) 17.5px 22.5px, transparent 22.5px 40px);
   --card-ruling: repeating-linear-gradient(to bottom, transparent 0 35px, rgb(var(--color-action-rgb) / 0.13) 35px 37px);
+  --index-card-rule: var(--color-margin);
+  --index-card-rule-soft: rgb(var(--color-margin-rgb) / 0.7);
+  --tests-summit: none;
+  --tests-summit-tile: grid;
   --hatch-line: 3px;
   --nav-notebook-part: initial;
   --nav-world-part: none;
@@ -244,6 +264,19 @@
   --quiet-line-hover: var(--color-line-strong);
   --quiet-ink: var(--color-ink);
   --quiet-underline: none;
+  --practice-track-outline: 2px;
+  --practice-track-now-outline: 2.5px;
+  --practice-track-rest: var(--color-card);
+  --practice-track-done-edge: none;
+  --practice-track-now-edge: none;
+  --xp-chip-bg: var(--color-card);
+  --xp-chip-ink: var(--color-ink);
+  --xp-chip-radius: var(--radius-control);
+  --practice-line-good: var(--color-success);
+  --practice-line-retry: var(--color-retry);
+  --practice-bubble-radius: 16px 16px 16px 4px;
+  --doodle-display: contents;
+  --lesson-frame-display: contents;
   --lesson-frame-bg: transparent;
   --lesson-frame-stars: none;
   --lesson-frame-pad: 0px;
@@ -258,7 +291,6 @@
   --lesson-level-done-ink: var(--color-ink);
   --lesson-step-todo-ring: var(--color-line);
   --lesson-step-todo-style: dashed;
-  --lesson-frame-display: contents;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -461,6 +493,10 @@
   --color-night-muted-rgb: 187 191 202;
   --color-piece-hover: #e0e7ff;
   --color-piece-hover-rgb: 224 231 255;
+  --color-sticker-edge: #1d2a4d;
+  --color-sticker-edge-rgb: 29 42 77;
+  --color-ring-mastered: #0e7653;
+  --color-ring-mastered-rgb: 14 118 83;
 
   /* Border Radius */
   --radius-note: 10px;
@@ -486,6 +522,7 @@
   --shadow-sticker-quiet: 0 0 0 2px #1d2a4d;
   --shadow-stop-next: 0 0 0 2px #1d2a4d, 3px 4px 0 2px #1d2a4d, 0 0 0 8px #e8e7ff;
   --shadow-sheet: 0 -4px 0 rgb(29 42 77 / 0.12);
+  --shadow-test-current: 0 0 0 3px var(--color-card), 0 0 0 5px var(--color-line-strong);
   --shadow-pop-row: 4px 4px 0 #1d2a4d;
 
   /* Surfaces */
@@ -502,10 +539,25 @@
   --button-press: translate(2px, 2px);
   --fill-outline: #1d2a4d;
   --button-edge-room: 0px;
+  --chat-me-surface: var(--color-card);
+  --chat-me-ink: var(--color-ink);
+  --chat-me-shape: 18px 18px 4px 18px;
+  --chat-note-shape: 4px 4px 18px 4px;
+  --chat-face-surface: transparent;
+  --chat-face-pad: 0px;
+  --chat-typing-dot: var(--color-hint-ink);
+  --chat-input-shape: var(--radius-control);
+  --chat-input-surface: var(--color-card);
+  --chat-rule: var(--color-line-strong);
+  --chat-bar-shape: 0px;
   --topic-shadow-offset: 4px 4px 0;
   --topic-shadow-soft: 0 0 #0000;
   --rail-binding: radial-gradient(circle at 26px 20px, var(--color-ink) 0 5px, transparent 5.6px), repeating-linear-gradient(to bottom, transparent 0 17.5px, rgb(var(--color-ink-muted-rgb) / 0.4) 17.5px 22.5px, transparent 22.5px 40px);
   --card-ruling: repeating-linear-gradient(to bottom, transparent 0 35px, rgb(var(--color-action-rgb) / 0.13) 35px 37px);
+  --index-card-rule: var(--color-margin);
+  --index-card-rule-soft: rgb(var(--color-margin-rgb) / 0.7);
+  --tests-summit: none;
+  --tests-summit-tile: grid;
   --hatch-line: 3px;
   --nav-notebook-part: initial;
   --nav-world-part: none;
@@ -551,6 +603,19 @@
   --quiet-line-hover: var(--color-line-strong);
   --quiet-ink: var(--color-ink);
   --quiet-underline: none;
+  --practice-track-outline: 2px;
+  --practice-track-now-outline: 2.5px;
+  --practice-track-rest: var(--color-card);
+  --practice-track-done-edge: none;
+  --practice-track-now-edge: none;
+  --xp-chip-bg: var(--color-card);
+  --xp-chip-ink: var(--color-ink);
+  --xp-chip-radius: var(--radius-control);
+  --practice-line-good: var(--color-success);
+  --practice-line-retry: var(--color-retry);
+  --practice-bubble-radius: 16px 16px 16px 4px;
+  --doodle-display: contents;
+  --lesson-frame-display: contents;
   --lesson-frame-bg: transparent;
   --lesson-frame-stars: none;
   --lesson-frame-pad: 0px;
@@ -565,7 +630,6 @@
   --lesson-level-done-ink: var(--color-ink);
   --lesson-step-todo-ring: var(--color-line);
   --lesson-step-todo-style: dashed;
-  --lesson-frame-display: contents;
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -726,6 +790,10 @@
   --color-night-muted-rgb: 197 203 229;
   --color-piece-hover: #e0e7ff;
   --color-piece-hover-rgb: 224 231 255;
+  --color-sticker-edge: #ffffff;
+  --color-sticker-edge-rgb: 255 255 255;
+  --color-ring-mastered: #ffc233;
+  --color-ring-mastered-rgb: 255 194 51;
 
   /* Border Radius */
   --radius-note: 20px;
@@ -751,6 +819,7 @@
   --shadow-sticker-quiet: 0 1px 2px rgba(29,42,77,.06);
   --shadow-stop-next: 0 0 0 4px #ffc233, 0 4px 14px rgba(29,42,77,.12);
   --shadow-sheet: 0 -6px 24px rgba(29,42,77,.10);
+  --shadow-test-current: 0 0 0 3px var(--color-card), 0 0 0 6px var(--color-sparky);
   --shadow-pop-row: 0 0 0 3px #ffc233, 0 2px 4px rgba(29,42,77,.06), 0 14px 34px rgba(29,42,77,.12);
 
   /* Surfaces */
@@ -767,10 +836,25 @@
   --button-press: translateY(2px);
   --fill-outline: transparent;
   --button-edge-room: 4px;
+  --chat-me-surface: var(--color-action);
+  --chat-me-ink: var(--color-card);
+  --chat-me-shape: 20px 20px 6px 20px;
+  --chat-note-shape: 20px 20px 20px 6px;
+  --chat-face-surface: var(--color-star-soft);
+  --chat-face-pad: 2px;
+  --chat-typing-dot: var(--color-ink-muted);
+  --chat-input-shape: 9999px;
+  --chat-input-surface: var(--color-canvas);
+  --chat-rule: var(--color-soft);
+  --chat-bar-shape: 24px;
   --topic-shadow-offset: 0 0 0;
   --topic-shadow-soft: 0 1px 2px rgba(29,42,77,.06), 0 4px 14px rgba(29,42,77,.07);
   --rail-binding: none;
   --card-ruling: none;
+  --index-card-rule: var(--color-line);
+  --index-card-rule-soft: var(--color-line);
+  --tests-summit: block;
+  --tests-summit-tile: none;
   --hatch-line: 0px;
   --nav-notebook-part: none;
   --nav-world-part: initial;
@@ -816,6 +900,19 @@
   --quiet-line-hover: transparent;
   --quiet-ink: var(--color-action);
   --quiet-underline: underline;
+  --practice-track-outline: 0px;
+  --practice-track-now-outline: 0px;
+  --practice-track-rest: var(--color-line);
+  --practice-track-done-edge: inset 0 -2px 0 var(--color-action-edge);
+  --practice-track-now-edge: inset 0 -3px 0 var(--color-sparky-edge);
+  --xp-chip-bg: var(--color-star-soft);
+  --xp-chip-ink: var(--color-star-ink);
+  --xp-chip-radius: 9999px;
+  --practice-line-good: var(--color-ink);
+  --practice-line-retry: var(--color-ink);
+  --practice-bubble-radius: 20px 20px 20px 6px;
+  --doodle-display: none;
+  --lesson-frame-display: flex;
   --lesson-frame-bg: var(--color-night);
   --lesson-frame-stars: radial-gradient(circle at 12% 5px, rgb(255 255 255 / 0.6) 0 1.2px, transparent 1.8px), radial-gradient(circle at 63% 4px, rgb(255 255 255 / 0.5) 0 1px, transparent 1.6px), radial-gradient(circle at 90% calc(100% - 5px), rgb(255 255 255 / 0.5) 0 1.2px, transparent 1.8px), radial-gradient(circle at 34% calc(100% - 4px), rgb(255 255 255 / 0.45) 0 1px, transparent 1.6px), radial-gradient(circle at 4px 46%, rgb(255 255 255 / 0.4) 0 1px, transparent 1.6px), radial-gradient(circle at calc(100% - 5px) 28%, rgb(255 255 255 / 0.45) 0 1.1px, transparent 1.7px);
   --lesson-frame-pad: 10px;
@@ -830,7 +927,6 @@
   --lesson-level-done-ink: var(--color-card);
   --lesson-step-todo-ring: var(--color-line-strong);
   --lesson-step-todo-style: solid;
-  --lesson-frame-display: flex;
 
   /* Fonts (per look) */
   --font-note: Nunito;

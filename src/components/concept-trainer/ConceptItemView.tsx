@@ -78,7 +78,7 @@ export default function ConceptItemView({ module, item, index, total, onBack, on
             <h2 className="font-display text-heading tab:text-display text-ink mt-1 mb-3">{item.title}</h2>
 
             {/* Story */}
-            <div className="bg-soft border-2 border-line rounded-control px-4 py-3 mb-6">
+            <div className="bg-soft border-outline border-line rounded-control px-4 py-3 mb-6">
               <p className="text-body tab:text-question text-ink max-w-[65ch]">{item.story}</p>
             </div>
 
@@ -91,7 +91,7 @@ export default function ConceptItemView({ module, item, index, total, onBack, on
                 <div key={i} className="mb-6 last:mb-0">
                   <div className="flex items-start gap-3 mb-3">
                     <span
-                      className={`w-9 h-9 rounded-full border-2 border-line-strong grid place-items-center font-display text-label shrink-0 [--icon-fill:transparent] ${
+                      className={`w-9 h-9 rounded-full border-2 border-[color:var(--color-sticker-edge)] grid place-items-center font-display text-label shrink-0 [--icon-fill:transparent] ${
                         done ? 'bg-success text-white' : 'bg-action text-white'
                       }`}
                       aria-hidden="true"
@@ -121,7 +121,7 @@ export default function ConceptItemView({ module, item, index, total, onBack, on
                           }`}
                         >
                           <span className="flex items-start gap-3">
-                            <span className="w-7 h-7 shrink-0 rounded-full border-2 border-line-strong bg-card grid place-items-center text-caption font-extrabold text-ink">{positionLetter(pos)}</span>
+                            <span className="w-7 h-7 shrink-0 rounded-full border-2 border-[color:var(--color-sticker-edge)] bg-card grid place-items-center text-caption font-extrabold text-ink">{positionLetter(pos)}</span>
                             <span className="text-body text-ink pt-0.5">{c.text}</span>
                           </span>
                           {showState && (

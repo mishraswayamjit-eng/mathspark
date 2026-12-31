@@ -1813,7 +1813,7 @@ export default function PracticePage() {
         const questionsLeft = Math.max(0, 10 - lifetimeNow);
         if (trialStatus.lifetimeQuestions >= 10) {
           return (
-            <div className="mb-4 rounded-tile border-2 border-line bg-card px-4 py-2 text-label font-bold text-ink flex flex-wrap items-center justify-center gap-x-2">
+            <div className="mb-4 rounded-tile border-outline border-line bg-card shadow-card px-4 py-2 text-label font-bold text-ink flex flex-wrap items-center justify-center gap-x-2">
               <Icon name="star" size={20} tone="star" /> Your free daily question — <button onClick={() => router.push('/pricing')} className="underline min-h-[48px]">Upgrade for unlimited</button>
             </div>
           );
@@ -1835,7 +1835,7 @@ export default function PracticePage() {
             {/* After the lesson from a `teach` link: a similar question is offered first.
                 The explained question stays below for a child who would rather answer it. */}
             {linked === 'after' && phase === 'answering' && (
-              <div className="bg-hint border-2 border-line-strong rounded-card p-4 grid gap-3" role="group" aria-label="Your turn">
+              <div className="bg-hint border-outline border-line-strong shadow-card rounded-card p-4 grid gap-3" role="group" aria-label="Your turn">
                 <p className="text-body font-extrabold text-ink leading-snug inline-flex items-center gap-2">
                   <Icon name="star" size={22} tone="star" /> Now it&apos;s your turn!
                 </p>
@@ -2072,7 +2072,7 @@ export default function PracticePage() {
 
                         {bonusMode === 'result' && (
                           <div
-                            className={`rounded-card border-2 p-4 tab:p-5 grid gap-3 animate-card-pop ${
+                            className={`rounded-card border-outline p-4 tab:p-5 grid gap-3 animate-card-pop ${
                               bonusCorrect ? 'bg-success-soft border-success/40' : 'bg-retry-soft border-retry/40'
                             }`}
                           >
@@ -2080,7 +2080,7 @@ export default function PracticePage() {
                               <div className="flex-shrink-0" aria-hidden="true">
                                 <Sparky mood={bonusCorrect ? 'cheering' : 'kind'} size={52} />
                               </div>
-                              <p className={`flex-1 min-w-0 font-display text-title tab:text-heading leading-tight ${bonusCorrect ? 'text-success' : 'text-retry'}`}>
+                              <p className={`flex-1 min-w-0 font-display text-title tab:text-heading leading-tight ${bonusCorrect ? 'text-[color:var(--practice-line-good)]' : 'text-[color:var(--practice-line-retry)]'}`}>
                                 {bonusFeedback}
                               </p>
                             </div>
@@ -2094,7 +2094,7 @@ export default function PracticePage() {
                             {!bonusCorrect && (
                               <>
                                 {bonusMisconText && (
-                                  <div className="bg-card border-2 border-line border-l-[6px] border-l-action rounded-tile px-3.5 py-3">
+                                  <div className="bg-card border-outline border-line border-l-[6px] border-l-action shadow-card rounded-tile px-3.5 py-3">
                                     <p className="text-label font-extrabold text-ink mb-1 inline-flex items-center gap-2">
                                       <Icon name="lightbulb" size={20} tone="action" /> Common mistake
                                     </p>
@@ -2197,7 +2197,7 @@ export default function PracticePage() {
           aria-label="Working space"
         >
           <div className="absolute inset-0 bg-ink/60" onClick={() => setShowWork(false)} aria-hidden="true" />
-          <div className="relative w-full max-h-[88vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-line-strong px-4 pt-3 pb-8 animate-slide-up">
+          <div className="relative w-full max-h-[88vh] overflow-y-auto bg-card rounded-t-card border-outline border-b-0 border-line-strong px-4 pt-3 pb-8 animate-slide-up">
             <div className="flex justify-end mb-1">
               <IconButton label="Close the working space" icon="close" onClick={() => setShowWork(false)} />
             </div>
@@ -2225,7 +2225,7 @@ export default function PracticePage() {
           aria-label="Step by step solution"
         >
           <div className="absolute inset-0 bg-ink/60" onClick={() => setShowSteps(false)} aria-hidden="true" />
-          <div className="relative w-full max-h-[88vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-line-strong px-4 pt-3 pb-8 animate-slide-up">
+          <div className="relative w-full max-h-[88vh] overflow-y-auto bg-card rounded-t-card border-outline border-b-0 border-line-strong px-4 pt-3 pb-8 animate-slide-up">
             <div className="flex items-center justify-between gap-3 mb-3">
               <p className="font-display text-title text-ink inline-flex items-center gap-2">
                 <Icon name="book" size={24} tone="action" /> Step by step
@@ -2256,7 +2256,7 @@ export default function PracticePage() {
           aria-label={LESSON_LABEL}
         >
           <div className="absolute inset-0 bg-ink/60" onClick={() => setShowTeach(false)} aria-hidden="true" />
-          <div className="relative w-full mx-auto h-[94vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-line-strong px-4 pt-3 pb-8 animate-slide-up tab:max-w-2xl tab:h-auto tab:max-h-[92vh] tab:rounded-card tab:border-b-2">
+          <div className="relative w-full mx-auto h-[94vh] overflow-y-auto bg-card rounded-t-card border-outline border-b-0 border-line-strong px-4 pt-3 pb-8 animate-slide-up tab:max-w-2xl tab:h-auto tab:max-h-[92vh] tab:rounded-card tab:border-b-outline">
             <TeachPlayer
               key={shownQuestion.id}
               questionId={shownQuestion.id}
@@ -2281,7 +2281,7 @@ export default function PracticePage() {
           aria-label="Explain it to me"
         >
           <div className="absolute inset-0 bg-ink/60" aria-hidden="true" />
-          <div className="relative w-full mx-auto h-[94vh] overflow-y-auto bg-card rounded-t-card border-2 border-b-0 border-line-strong px-4 pt-3 pb-8 animate-slide-up tab:max-w-2xl tab:h-auto tab:max-h-[92vh] tab:rounded-card tab:border-b-2">
+          <div className="relative w-full mx-auto h-[94vh] overflow-y-auto bg-card rounded-t-card border-outline border-b-0 border-line-strong px-4 pt-3 pb-8 animate-slide-up tab:max-w-2xl tab:h-auto tab:max-h-[92vh] tab:rounded-card tab:border-b-outline">
             <TeachPlayer
               key={currentQuestion.id}
               questionId={currentQuestion.id}

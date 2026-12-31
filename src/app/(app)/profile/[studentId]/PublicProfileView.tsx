@@ -67,7 +67,7 @@ export default function PublicProfileView({ profile, isMe, targetId, onBack }: P
           /* ── Who this is ── */
           <Card pop pad="lg" className="text-center">
             <div
-              className={`w-24 h-24 rounded-full flex items-center justify-center font-display text-display ${initialOnColour(avatarColor)} border-2 border-line-strong shadow-hard-sm mx-auto mb-3 tab:w-28 tab:h-28`}
+              className={`w-24 h-24 rounded-full flex items-center justify-center font-display text-display ${initialOnColour(avatarColor)} border-2 border-[color:var(--color-sticker-edge)] shadow-hard-sm mx-auto mb-3 tab:w-28 tab:h-28`}
               // The child's own stored avatar colour.
               style={{ backgroundColor: avatarColor }}
               aria-hidden="true"
