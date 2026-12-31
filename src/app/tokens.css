@@ -244,6 +244,18 @@
   --quiet-line-hover: var(--color-line-strong);
   --quiet-ink: var(--color-ink);
   --quiet-underline: none;
+  --practice-track-outline: 2px;
+  --practice-track-now-outline: 2.5px;
+  --practice-track-rest: var(--color-card);
+  --practice-track-done-edge: none;
+  --practice-track-now-edge: none;
+  --xp-chip-bg: var(--color-card);
+  --xp-chip-ink: var(--color-ink);
+  --xp-chip-radius: var(--radius-control);
+  --practice-line-good: var(--color-success);
+  --practice-line-retry: var(--color-retry);
+  --practice-bubble-radius: 16px 16px 16px 4px;
+  --practice-end-topic: var(--color-ink-muted);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -536,6 +548,18 @@
   --quiet-line-hover: var(--color-line-strong);
   --quiet-ink: var(--color-ink);
   --quiet-underline: none;
+  --practice-track-outline: 2px;
+  --practice-track-now-outline: 2.5px;
+  --practice-track-rest: var(--color-card);
+  --practice-track-done-edge: none;
+  --practice-track-now-edge: none;
+  --xp-chip-bg: var(--color-card);
+  --xp-chip-ink: var(--color-ink);
+  --xp-chip-radius: var(--radius-control);
+  --practice-line-good: var(--color-success);
+  --practice-line-retry: var(--color-retry);
+  --practice-bubble-radius: 16px 16px 16px 4px;
+  --practice-end-topic: var(--color-ink-muted);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -786,6 +810,18 @@
   --quiet-line-hover: transparent;
   --quiet-ink: var(--color-action);
   --quiet-underline: underline;
+  --practice-track-outline: 0px;
+  --practice-track-now-outline: 0px;
+  --practice-track-rest: var(--color-line);
+  --practice-track-done-edge: inset 0 -2px 0 var(--color-action-edge);
+  --practice-track-now-edge: inset 0 -3px 0 var(--color-sparky-edge);
+  --xp-chip-bg: var(--color-star-soft);
+  --xp-chip-ink: var(--color-star-ink);
+  --xp-chip-radius: 9999px;
+  --practice-line-good: var(--color-ink);
+  --practice-line-retry: var(--color-ink);
+  --practice-bubble-radius: 20px 20px 20px 6px;
+  --practice-end-topic: var(--t-deep, var(--color-ink-muted));
 
   /* Fonts (per look) */
   --font-note: Nunito;
