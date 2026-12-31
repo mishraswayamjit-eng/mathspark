@@ -3,7 +3,7 @@ import { findSimilarQuestion } from '@/lib/similarQuestion';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { parseUnknownArray } from '@/lib/jsonFields';
 import { logError } from '@/lib/logger';
-import { withVisual } from '@/lib/figures/lookup';
+import { loadLookupSoon } from '@/lib/figures/lazyLookup';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,10 +31,12 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: 'Invalid parameter length' }, { status: 400 });
     }
 
-    const q = await findSimilarQuestion(
-      { questionId, subTopic, topicId, difficulty, wasCorrect },
-      excludeIds,
-    );
+    // The figures, narration and fixes (about 8 MB of JSON) load while the
+    // database read is in flight, not before it (src/lib/figures/lazyLookup.ts).
+    const [q, { withVisual }] = await Promise.all([
+      findSimilarQuestion({ questionId, subTopic, topicId, difficulty, wasCorrect }, excludeIds),
+      loadLookupSoon(),
+    ]);
 
     if (!q) {
       return NextResponse.json({ error: 'No similar question found' }, { status: 404 });
