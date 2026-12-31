@@ -59,6 +59,9 @@ interface LineProps {
 /** Room each side of a ringed place, so the ring never runs into the "=" or the word beside it. */
 const RING_ROOM = '0.22em';
 
+/** The longest place that is still ringed, in characters; keep in step with RING_MAX_EM in board/Marks.tsx. */
+const RING_MAX_CHARS = 7;
+
 interface Piece { start: number; end: number; eq: boolean; ringStart: boolean; ringEnd: boolean }
 
 /**
@@ -72,7 +75,8 @@ function pieces(row: LineRow, marks: BoardMark[]): Piece[] {
   for (const m of marks) {
     if (m.op.op !== 'mark' || m.op.shape !== 'circle') continue;
     const span = findTarget(row.text, m.op.target);
-    if (span && span.end > span.start) rings.push(span);
+    // Only a short place is ringed (board/Marks.tsx underlines a wide one), so only a short one needs room.
+    if (span && span.end > span.start && span.end - span.start <= RING_MAX_CHARS) rings.push(span);
   }
   const cuts = new Set<number>([0, len]);
   if (row.eq >= 0) { cuts.add(row.eq); cuts.add(row.eq + 1); }
