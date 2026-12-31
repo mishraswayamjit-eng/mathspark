@@ -16,8 +16,19 @@ import type { NextAction } from '@/lib/brain/nextAction';
  * `?v=action` a suggested lesson (with minutes) and a recent win instead of the
  * milestone, `?v=note` the one-time "choose your look" note (shown here whatever
  * LOOK_CHOOSER says; in the app it needs the switch on and no choice yet);
- * anything else a child with history.
+ * anything else a child with history. `?family=parts|algebra|number|comparing|shape`
+ * puts the next topic in that family (the Adventure hero draws its place); default
+ * algebra (Equations).
  */
+
+/** A topic of each family for `?family=`, so the hero can be checked in every place. */
+const FAMILY_TOPIC: Record<string, { topicId: string; topicName: string }> = {
+  parts: { topicId: 'gr5_fractions', topicName: 'Fractions' },
+  algebra: { topicId: 'gr5_equations', topicName: 'Equations' },
+  number: { topicId: 'gr5_decimals', topicName: 'Decimals' },
+  comparing: { topicId: 'gr5_variation', topicName: 'Ratio and proportion' },
+  shape: { topicId: 'gr5_angles', topicName: 'Angles' },
+};
 
 const LESSON: NextAction = {
   id: 'lesson|gr5_fractions|',
@@ -62,8 +73,9 @@ const ROWS: ThenItem[] = [
   },
 ];
 
-export default function HomeStory({ searchParams }: { searchParams: { v?: string } }) {
+export default function HomeStory({ searchParams }: { searchParams: { v?: string; family?: string } }) {
   const v = searchParams.v ?? 'full';
+  const topic = FAMILY_TOPIC[searchParams.family ?? ''] ?? FAMILY_TOPIC.algebra;
   if (v === 'skeleton') return <HomeSkeleton />;
   const first = v === 'first';
   const action = v === 'action';
@@ -85,8 +97,8 @@ export default function HomeStory({ searchParams }: { searchParams: { v?: string
               first
                 ? null
                 : {
-                    topicId: 'gr5_equations',
-                    topicName: 'Equations',
+                    topicId: topic.topicId,
+                    topicName: topic.topicName,
                     emoji: '',
                     reason: 'You are 3 right answers away from Strong.',
                     url: '/practice/grade5',
