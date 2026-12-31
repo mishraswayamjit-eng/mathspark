@@ -31,6 +31,74 @@ export function rightPct(t: { attempted: number; correct: number }): number {
   return Math.max(0, Math.min(100, Math.round((t.correct / t.attempted) * 100)));
 }
 
+/**
+ * The topics these screens list, from the dashboard-shaped numbers. A keyed
+ * grade (Grade 5 …) keeps all its questions under ONE database topic, so
+ * `topics` is a single row for the whole grade; its real topics come as
+ * `nodeTopics` (src/lib/student/nodeTopics.ts), each with its own link. Any
+ * other grade lists its database topics.
+ */
+export function progressTopicRows(data: {
+  topics?: ReadonlyArray<{ id: string; name: string; attempted: number; correct: number }> | null;
+  nodeTopics?: ReadonlyArray<{ id: string; name: string; attempted: number; correct: number; href: string }> | null;
+}): ProgressTopic[] {
+  const nodeTopics = data.nodeTopics;
+  if (Array.isArray(nodeTopics) && nodeTopics.length > 0) {
+    return nodeTopics.map((t) => ({
+      id: t.id,
+      name: t.name,
+      attempted: t.attempted,
+      correct: t.correct,
+      href: t.href,
+    }));
+  }
+  return (data.topics ?? []).map((t) => ({
+    id: t.id,
+    name: t.name,
+    attempted: t.attempted,
+    correct: t.correct,
+    href: `/practice/${t.id}`,
+  }));
+}
+
+/**
+ * Right answers over every practice answer in the grade's database topics (the
+ * Progress table): the "% right" the Progress page and both reports show.
+ */
+export function overallRight(topics: ReadonlyArray<{ attempted: number; correct: number }>): {
+  attempted: number;
+  correct: number;
+  pct: number;
+} {
+  let attempted = 0;
+  let correct = 0;
+  topics.forEach((t) => {
+    attempted += t.attempted;
+    correct += t.correct;
+  });
+  return { attempted, correct, pct: attempted > 0 ? Math.round((correct / attempted) * 100) : 0 };
+}
+
+/**
+ * What a report names as going well and as worth more practice. Going well: at
+ * least 5 answers and 80% or more right, best first. Worth more practice: at
+ * least 3 answers and under 60% right, lowest first. A topic is never in both.
+ */
+export function strengthsAndPractice<T extends { attempted: number; correct: number }>(topics: ReadonlyArray<T>): {
+  strengths: T[];
+  toPractise: T[];
+} {
+  const attempted = topics.filter((t) => t.attempted > 0);
+  return {
+    strengths: attempted
+      .filter((t) => t.attempted >= 5 && rightPct(t) >= 80)
+      .sort((a, b) => rightPct(b) - rightPct(a)),
+    toPractise: attempted
+      .filter((t) => t.attempted >= 3 && rightPct(t) < 60)
+      .sort((a, b) => rightPct(a) - rightPct(b)),
+  };
+}
+
 // Best first: a child reads what is going well before what needs more practice.
 const BAND_ORDER: MasteryBandId[] = ['mastered', 'strong', 'getting_there', 'keep_practising', 'not_started'];
 

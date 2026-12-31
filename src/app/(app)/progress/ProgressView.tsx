@@ -20,8 +20,10 @@ import type { HomeRecentActivity } from '@/lib/student/homeData';
 import {
   countInBand,
   groupTopicsByBand,
+  overallRight,
   progressFacts,
   progressHero,
+  progressTopicRows,
   readinessNote,
   readinessScore,
   showsReadiness,
@@ -69,31 +71,6 @@ export type ProgressData = DashboardData & {
   nodeTopics?: NodeTopic[] | null;
   nodeTopicsMastered?: number | null;
 };
-
-/**
- * The topics this page lists. A keyed grade (Grade 5 …) keeps all its questions
- * under ONE database topic, so `topics` is a single row for the whole grade; its
- * real topics come as `nodeTopics`, each with its own link.
- */
-export function progressTopicRows(data: ProgressData): ProgressTopic[] {
-  const nodeTopics = data.nodeTopics;
-  if (Array.isArray(nodeTopics) && nodeTopics.length > 0) {
-    return nodeTopics.map((t) => ({
-      id: t.id,
-      name: t.name,
-      attempted: t.attempted,
-      correct: t.correct,
-      href: t.href,
-    }));
-  }
-  return (data.topics ?? []).map((t) => ({
-    id: t.id,
-    name: t.name,
-    attempted: t.attempted,
-    correct: t.correct,
-    href: `/practice/${t.id}`,
-  }));
-}
 
 /** What Sparky suggests next, from the bands already worked out (never a telling-off). */
 export function nextStep(groups: TopicBandGroup[]): { kind: 'almost' | 'more' | 'new' | 'fresh' | 'start'; topic: BandedTopic | null } {
@@ -307,9 +284,7 @@ export default function ProgressView({ data, lately }: ProgressViewProps) {
   const { student, stats } = data;
   const week = Array.isArray(data.weeklyData) ? data.weeklyData : [];
 
-  const totalAttempted = data.topics.reduce((s, t) => s + t.attempted, 0);
-  const totalCorrect = data.topics.reduce((s, t) => s + t.correct, 0);
-  const overallRightPct = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+  const overallRightPct = overallRight(data.topics).pct;
 
   const totalTopics = topicRows.length;
   const startedCount = totalTopics - countInBand(groups, 'not_started');
