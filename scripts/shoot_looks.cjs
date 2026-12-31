@@ -28,7 +28,7 @@
  *   - every /api request is blocked (story pages use none; a page that tries gets an error, not data);
  *   - no sound: the browser is muted, speechSynthesis is replaced by a silent stub, media play() is a no-op.
  *
- * The look: Notebook is shot as served (with LOOK_CHOOSER off that is Notebook). For another look
+ * The look: Notebook is shot as served (with no look cookie, or LOOK_CHOOSER=off, that is Notebook). For another look
  * the script sets data-look on <html> and on the app shell's root (the element with data-shell)
  * AFTER the page has loaded: setting it before load does not stick. Wrappers that force Notebook
  * (NotebookOnly) and chooser previews keep their own data-look.

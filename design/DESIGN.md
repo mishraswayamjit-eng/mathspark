@@ -389,7 +389,9 @@ Notebook details listed in section 10). Each count may only go down: when you re
 ## 10. Two looks
 
 The app has two looks on one set of screens: Notebook (`notebook`, the default) and Adventure (`world`). Plan:
-`design/PLAYFUL-WORLD-BUILD-PLAN.md`; the look switch: `src/lib/look/` (`LOOK_CHOOSER`, default off).
+`design/PLAYFUL-WORLD-BUILD-PLAN.md`; the look switch: `src/lib/look/` (`LOOK_CHOOSER`, a kill switch: the chooser is
+on unless it is set to `off`). With the chooser on, a child who has not chosen still sees Notebook; nothing is
+pre-selected. With `LOOK_CHOOSER=off` the app is Notebook only: no chooser, no `data-look`, `POST /api/look` answers 503.
 
 **The rule.** A look may change only (1) tokens, (2) shared look parts, (3) three look layouts: the Home hero, the
 Learn hub and the topic page's route. Every other screen is written once and must come out right in every look from
@@ -450,4 +452,4 @@ the 900px line of a full-page shot, and dates drawn on the server follow the rea
 | `src/lib/__tests__/designTokens.test.ts` | Every look-scoped token has a value per look; `tokens.css` is exactly what the script writes; every variable the code reads exists; every text/UI pair (hand-kept, plus those read from the parts and `globals.css`) passes 4.5:1 / 3:1 in both looks |
 | `src/lib/__tests__/twoLooks.test.ts` | No look name outside the look-aware paths; no look descendant rule or class variant; the same variables in every look |
 | `src/lib/__tests__/designRatchet.test.ts` | Counts that may only go down: ink outlines, arbitrary shadows, hex (screens, `.ts` tables, drawing code), `font-hand`, tilt, raw tape/note/stamp/dots/highlighter, the pencil filter, hand-drawn graph paper, the margin line |
-| `src/lib/look/__tests__/` | The switch: with `LOOK_CHOOSER` off, `<html>` has no `data-look` and the shell says `notebook` |
+| `src/lib/look/__tests__/` | The switch: on when unset, off only for `off`; with it off, `<html>` has no `data-look` and the shell says `notebook`; with it on and no cookie, the look is Notebook |
