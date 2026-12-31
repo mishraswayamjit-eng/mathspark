@@ -17,6 +17,14 @@ import {
 } from '../../parent/dashboard/parts';
 import { Picker, PickerSkeleton } from '../../parent/dashboard/Picker';
 import EditChildDialog from '../../parent/dashboard/EditChildDialog';
+import {
+  ChangeEmailDialog,
+  SecondEmailDialog,
+  SignInEmailsCard,
+  type SignInEmailsCardProps,
+} from '../../parent/dashboard/SignInEmails';
+import ConfirmNewEmailView, { type ConfirmState } from '../../auth/confirm-new-email/ConfirmNewEmailView';
+import { CHANGE_EMAIL_CONTACT_LINE, linkSentLine, type SignInEmails } from '@/lib/parent/signInEmails';
 import ChildReport, { type ReportData } from '../../parent/[studentId]/ChildReport';
 import { buildParentReport } from '@/lib/parentReport/buildReport';
 import ReportSkeleton from '../../parent/[studentId]/ReportSkeleton';
@@ -222,7 +230,7 @@ function Bare({ children }: { children: ReactNode }) {
   return <div className="absolute inset-x-0 top-0 z-[150] min-h-screen bg-paper">{children}</div>;
 }
 
-function Dashboard({ kids, monetized, states }: { kids: Child[]; monetized: boolean; states?: boolean }) {
+function Dashboard({ kids, monetized, states, emails }: { kids: Child[]; monetized: boolean; states?: boolean; emails?: ReactNode }) {
   return (
     <ParentFrame
       header={{
@@ -267,9 +275,53 @@ function Dashboard({ kids, monetized, states }: { kids: Child[]; monetized: bool
             )}
           </div>
         }
-        side={<DashboardSide monetized={monetized} showAdd={kids.length > 0} />}
+        side={<DashboardSide monetized={monetized} showAdd={kids.length > 0} emails={emails} />}
       />
     </ParentFrame>
+  );
+}
+
+// ─── Sign-in emails ──────────────────────────────────────────────────────────
+
+const EMAILS: SignInEmails = {
+  accountEmail: 'priya.sharma.family@example.com',
+  secondEmails: ['rahul@example.com'],
+  childCount: 2,
+  canChangeAccountEmail: true,
+};
+
+function Emails(props: Partial<SignInEmailsCardProps> & { data?: SignInEmails | null }) {
+  return (
+    <SignInEmailsCard
+      data={props.data === undefined ? EMAILS : props.data}
+      failed={props.failed}
+      notice={props.notice}
+      onEditSecond={noop}
+      onChangeAccount={noop}
+    />
+  );
+}
+
+function EmailsDashboard({ kids = [NEW_CHILD, HISTORY_CHILD], card, dialog }: { kids?: Child[]; card?: ReactNode; dialog?: ReactNode }) {
+  return (
+    <Bare>
+      <Dashboard kids={kids} monetized={false} emails={card ?? <Emails />} />
+      {dialog}
+    </Bare>
+  );
+}
+
+function Confirm({ state, error = null }: { state: ConfirmState; error?: string | null }) {
+  return (
+    <Bare>
+      <ConfirmNewEmailView
+        state={state}
+        email="priya.new@example.com"
+        signInHref="/auth/login"
+        error={error}
+        onConfirm={noop}
+      />
+    </Bare>
   );
 }
 
@@ -343,6 +395,57 @@ const VIEWS: Record<string, { label: string; render: () => ReactNode }> = {
       </Bare>
     ),
   },
+  emails: { label: 'Sign-in emails: own email and a second grown-up', render: () => <EmailsDashboard /> },
+  'emails-none': {
+    label: 'Sign-in emails: no second email yet',
+    render: () => <EmailsDashboard card={<Emails data={{ ...EMAILS, secondEmails: [] }} />} />,
+  },
+  'emails-mixed': {
+    label: 'Sign-in emails: children with different second emails (older accounts)',
+    render: () => <EmailsDashboard card={<Emails data={{ ...EMAILS, secondEmails: ['rahul@example.com', 'nani.kumar@example.co.in'] }} />} />,
+  },
+  'emails-no-mail': {
+    label: `Sign-in emails: email not set up ("${CHANGE_EMAIL_CONTACT_LINE}")`,
+    render: () => <EmailsDashboard card={<Emails data={{ ...EMAILS, canChangeAccountEmail: false }} />} />,
+  },
+  'emails-no-children': {
+    label: 'Sign-in emails: no children yet',
+    render: () => <EmailsDashboard kids={[]} card={<Emails data={{ ...EMAILS, secondEmails: [], childCount: 0 }} />} />,
+  },
+  'emails-sent': {
+    label: 'Sign-in emails: link sent to a new email',
+    render: () => <EmailsDashboard card={<Emails notice={linkSentLine('priya.new@example.com')} />} />,
+  },
+  'emails-loading': { label: 'Sign-in emails: loading and could not load', render: () => (
+    <EmailsDashboard card={<div className="space-y-4"><Emails data={null} /><Emails data={null} failed /></div>} />
+  ) },
+  'emails-second': {
+    label: "Sign-in emails: change the second grown-up's email (dialog)",
+    render: () => <EmailsDashboard dialog={<SecondEmailDialog current="rahul@example.com" saving={false} error={null} onSave={noop} onCancel={noop} />} />,
+  },
+  'emails-second-add': {
+    label: "Sign-in emails: add a second grown-up's email, with a message",
+    render: () => (
+      <EmailsDashboard
+        card={<Emails data={{ ...EMAILS, secondEmails: [] }} />}
+        dialog={<SecondEmailDialog current={null} saving={false} error="That's already your own email. Add a different grown-up's email." onSave={noop} onCancel={noop} />}
+      />
+    ),
+  },
+  'emails-change': {
+    label: 'Sign-in emails: change your own email (dialog)',
+    render: () => <EmailsDashboard dialog={<ChangeEmailDialog currentEmail={EMAILS.accountEmail} sending={false} error={null} onSend={noop} onCancel={noop} />} />,
+  },
+  'emails-change-error': {
+    label: 'Sign-in emails: change your own email, password did not match',
+    render: () => <EmailsDashboard dialog={<ChangeEmailDialog currentEmail={EMAILS.accountEmail} sending={false} error="That password doesn't match. Please try again." onSend={noop} onCancel={noop} />} />,
+  },
+  'confirm-email': { label: 'New email link: confirm', render: () => <Confirm state="ready" /> },
+  'confirm-email-error': { label: 'New email link: confirm, with a message', render: () => <Confirm state="ready" error="Too many tries. Please wait a minute and try again." /> },
+  'confirm-email-sign-in': { label: 'New email link: sign in first', render: () => <Confirm state="sign_in" /> },
+  'confirm-email-done': { label: 'New email link: done', render: () => <Confirm state="done" /> },
+  'confirm-email-invalid': { label: 'New email link: run out or another account', render: () => <Confirm state="invalid" /> },
+  'confirm-email-taken': { label: 'New email link: address taken meanwhile', render: () => <Confirm state="taken" /> },
   'dashboard-states': { label: 'Parent dashboard: PIN form, remove check, messages', render: () => <Bare><Dashboard kids={[NEW_CHILD, HISTORY_CHILD]} monetized={false} states /></Bare> },
   'dashboard-money': { label: 'Parent dashboard with monetization on', render: () => <Bare><Dashboard kids={[NEW_CHILD, HISTORY_CHILD]} monetized /></Bare> },
   'dashboard-empty': { label: 'Parent dashboard: no children yet', render: () => <Bare><Dashboard kids={[]} monetized={false} /></Bare> },
