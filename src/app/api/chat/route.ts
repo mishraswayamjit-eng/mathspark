@@ -27,8 +27,9 @@ const MAX_HISTORY_CHARS = 48_000;
 // One long earlier reply is shortened to its start and end before it is sent again.
 const MAX_HISTORY_MESSAGE_CHARS = 12_000;
 const MAX_QUESTION_ID_CHARS = 50;
-// Room for the model's reasoning plus a full worked explanation.
-const MAX_REPLY_TOKENS = 16000;
+// Room for the model's reasoning plus a full worked explanation. AI_CHAT_MAX_TOKENS
+// (Vercel env) can only LOWER it, never below 1024; unset or not a number keeps 16000.
+const MAX_REPLY_TOKENS = Math.min(16000, Math.max(1024, parseInt(process.env.AI_CHAT_MAX_TOKENS ?? '', 10) || 16000));
 // Longest typed message we accept (a pasted word problem with working fits easily).
 const MAX_MESSAGE_CHARS = 6000;
 // A photo arrives as base64 in the JSON body; Vercel caps a request at ~4.5 MB.

@@ -14,6 +14,7 @@
 
 import type Anthropic from '@anthropic-ai/sdk';
 import { getAnthropicClient } from './client';
+import { logMessageUsage } from './usageLog';
 import { boardCoachModel } from './models';
 import { sanitizePromptText } from './guardrails';
 import { toSpeech } from '@/lib/speech/mathToSpeech';
@@ -413,15 +414,18 @@ export async function askBoardCoach(
 
   // No `temperature` and no `thinking`: every model the app uses accepts this
   // request. One try only: if it is slow, the child's next pause asks again.
+  const model = boardCoachModel();
+  const startedAt = Date.now();
   const res = await anthropic.messages.create(
     {
-      model: boardCoachModel(),
+      model,
       max_tokens: MAX_REPLY_TOKENS,
       system: buildBoardCoachSystemPrompt(q, ctx.grade),
       messages,
     },
     { timeout: MODEL_TIMEOUT_MS, maxRetries: 0 },
   );
+  logMessageUsage('board-coach', model, res.usage, startedAt);
 
   let text = '';
   for (let i = 0; i < res.content.length; i++) {

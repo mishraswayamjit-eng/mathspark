@@ -114,6 +114,7 @@ Return ONLY a JSON object:
 
   try {
     const { text } = await complete({
+      feature: 'surface',
       model: 'sonnet',
       maxTokens: 300,
       system,

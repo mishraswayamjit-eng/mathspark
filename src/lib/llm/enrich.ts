@@ -118,6 +118,7 @@ Return ONLY a JSON object (no prose, no markdown fences) with EXACTLY these keys
   const userPrompt = `Topic: ${req.topicName}\nSub-topic: ${req.subTopic || 'general'}\n\nQuestion:\n${req.questionText}\n\nOptions:\n${options}\n\nVERIFIED correct answer: ${req.correctAnswer}\n\nWrite the teaching layer now as a single JSON object.`;
 
   const { text } = await complete({
+    feature: 'enrich',
     model: 'opus',
     maxTokens: 1600,
     temperature: 0.7,
@@ -166,6 +167,7 @@ export async function solveTextbookFresh(
 
   const draw = (temperature: number) =>
     complete({
+      feature: 'enrich-solve',
       model: 'sonnet',
       maxTokens: 700,
       temperature,
