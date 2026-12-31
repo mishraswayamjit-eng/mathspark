@@ -84,6 +84,7 @@ import {
   istDaysBetween,
   pickTopics,
   scoreTopics,
+  withDistinctReasons,
 } from './topicScore';
 import type { ScoredTopic, TopicFacts } from './topicScore';
 
@@ -388,8 +389,13 @@ export function rankNextActions(input: RankInput): NextAction[] {
   function fill(out: NextAction[]): NextAction[] {
     if (out.length >= limit) return out;
     const shown: string[] = [];
-    for (let i = 0; i < out.length; i++) if (out[i].nodeId) shown.push(out[i].nodeId as string);
-    const picks = pickTopics(scored, limit - out.length, { exclude: shown });
+    const reasons: string[] = [];
+    for (let i = 0; i < out.length; i++) {
+      if (out[i].nodeId) shown.push(out[i].nodeId as string);
+      reasons.push(out[i].reason);
+    }
+    // No reason repeated word for word down the list.
+    const picks = withDistinctReasons(pickTopics(scored, limit - out.length, { exclude: shown }), reasons);
     for (let i = 0; i < picks.length; i++) {
       const t = picks[i];
       const n = signalOf[t.nodeId];

@@ -30,7 +30,9 @@
 // weight, then node id, so the same data always gives the same order.
 //
 // Every scored topic carries a short reason built from the same numbers, so the
-// words are true by construction ("Last practised 9 days ago.").
+// words are true by construction ("Last practised 9 days ago."). Reasons never
+// cite past papers, paper counts or years; rows in one list are given different
+// wordings with withDistinctReasons so none repeats word for word.
 
 import { masteryBand } from '@/lib/masteryBand';
 import { istDayNumber, matchesSubTopicKey } from '@/lib/sharedUtils';
@@ -56,7 +58,7 @@ export const STRONG_MIN_ACCURACY = 0.75;
 export const STALE_DAYS = 7;
 /** Most rows of one topic family in one list (hero included). */
 export const FAMILY_CAP = 2;
-/** A reason names the past papers when the topic is in at least this share of them. */
+/** A reason calls the topic a big exam topic when it is in at least this share of the filed papers. */
 export const PAPERS_SHARE_TO_MENTION = 0.7;
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -184,32 +186,65 @@ export function daysAgo(days: number): string {
   return `${days} days ago`;
 }
 
-/** "it came up in 9 of the last 10 IPM papers", or null when that is not a selling point. */
-export function paperFact(nodeId: string): string | null {
+// The words for "this is an important exam topic". Never name past papers, a
+// count of papers or years: the app has no rights to the papers themselves, so
+// the reason only says the topic matters in IPM-style exams. Equivalent lines,
+// so rows in one list do not repeat word for word (see withDistinctReasons).
+export const EXAM_TOPIC_LINES = [
+  'it is a big topic in IPM-style exams',
+  'it comes up often in IPM-style exams',
+  'it is a key topic for IPM-style exams',
+  'IPM-style exams often test it',
+] as const;
+
+// "New for you" when there is no exam line to vary instead.
+export const NEW_TOPIC_LEADS = [
+  'new for you',
+  'you have not tried this one yet',
+  'a fresh topic to start',
+  'something new to try',
+] as const;
+
+/** How many wordings withDistinctReasons can choose between. */
+export const REASON_VARIANTS = EXAM_TOPIC_LINES.length;
+
+/**
+ * True when the topic is in at least PAPERS_SHARE_TO_MENTION of the grade's
+ * filed papers: then the reason says it is a big exam topic. The papers are
+ * only counted here; the words never mention them.
+ */
+export function isBigExamTopic(nodeId: string): boolean {
   const row = examWeightRow(nodeId);
-  if (!row || row.papers <= 0) return null;
+  if (!row || row.papers <= 0) return false;
   let grade = 0;
   // The node id starts with "grN_".
   const m = /^gr(\d+)_/.exec(nodeId);
   if (m) grade = parseInt(m[1], 10);
   const total = papersInGrade(grade);
-  if (total <= 0 || row.papers / total < PAPERS_SHARE_TO_MENTION) return null;
-  return row.papers >= total
-    ? `it came up in every one of the last ${total} IPM papers`
-    : `it came up in ${row.papers} of the last ${total} IPM papers`;
+  return total > 0 && row.papers / total >= PAPERS_SHARE_TO_MENTION;
 }
 
 function sentence(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1) + '.';
 }
 
-/** The reason line for a scored topic. Every number in it is one of the topic's own. */
+function pick<T>(list: readonly T[], variant: number): T {
+  const i = Math.abs(Math.floor(variant)) % list.length;
+  return list[i];
+}
+
+/**
+ * The reason line for a scored topic. Every number in it is one of the topic's own.
+ * `variant` picks one of the equivalent wordings (0 is the usual one).
+ */
 export function topicReason(t: Pick<ScoredTopic,
-  'nodeId' | 'state' | 'attempts' | 'accuracy' | 'daysSince' | 'recentCount' | 'recentMisses' | 'focus'>): string {
-  const papers = paperFact(t.nodeId);
+  'nodeId' | 'state' | 'attempts' | 'accuracy' | 'daysSince' | 'recentCount' | 'recentMisses' | 'focus'>,
+  variant = 0): string {
+  const exam = isBigExamTopic(t.nodeId) ? pick(EXAM_TOPIC_LINES, variant) : null;
   let lead: string;
   if (t.state === 'new') {
-    lead = 'new for you';
+    // With an exam line, that is the part that varies.
+    lead = exam ? NEW_TOPIC_LEADS[0] : pick(NEW_TOPIC_LEADS, variant);
   } else if (t.recentCount >= 3 && t.recentMisses >= 2) {
     lead = `${t.recentMisses} of your last ${t.recentCount} answers were tricky`;
   } else if (t.daysSince !== null && t.daysSince >= STALE_DAYS) {
@@ -221,7 +256,34 @@ export function topicReason(t: Pick<ScoredTopic,
   } else {
     lead = `${Math.round(t.accuracy * t.attempts)} of your ${t.attempts} answers right so far`;
   }
-  return sentence(papers ? `${lead}, and ${papers}` : lead);
+  return sentence(exam ? `${lead}, and ${exam}` : lead);
+}
+
+/**
+ * The same rows with no reason repeated word for word in one list. A row whose
+ * reason is already in the list (or in `alreadyShown`, the reasons of rows
+ * above it) gets another of the equivalent wordings, chosen by its position in
+ * the list and moving on to the next wording while that one is taken too.
+ * Deterministic: the same rows always get the same words, no randomness and no
+ * model. When every wording is taken, the row gets the one its position picks;
+ * a reason with nothing to vary (no exam line, not new) stays as it is.
+ */
+export function withDistinctReasons<T extends ScoredTopic>(rows: readonly T[], alreadyShown: readonly string[] = []): T[] {
+  const seen: Record<string, boolean> = {};
+  for (const r of alreadyShown) seen[r] = true;
+  return rows.map((t, i) => {
+    let reason = t.reason;
+    if (seen[reason]) {
+      const position = alreadyShown.length + i;
+      reason = topicReason(t, position);
+      for (let k = 0; k < REASON_VARIANTS; k++) {
+        const r = topicReason(t, position + k);
+        if (!seen[r]) { reason = r; break; }
+      }
+    }
+    seen[reason] = true;
+    return reason === t.reason ? t : { ...t, reason };
+  });
 }
 
 /** Score every topic; best first (exam topics before extra ones). */
