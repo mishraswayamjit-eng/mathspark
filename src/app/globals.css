@@ -325,12 +325,14 @@ button {
   }
   /* Lit: pencil-shaded in Notebook (1.5px strokes); a solid pebble in the family
      colour with a darker bottom edge in Adventure (--hatch-line 0, --raised 1). */
+  /* Outside a topic the colour is the look's --dots-on / --dots-on-deep (ink in
+     Notebook, indigo in Adventure). */
   .dots > .on {
     background: repeating-linear-gradient(135deg,
-      var(--t-deep, var(--color-ink)) 0 calc(var(--hatch-line) / 2),
-      var(--t, var(--color-ink-muted)) calc(var(--hatch-line) / 2) 4px);
-    border-color: color-mix(in srgb, var(--t, var(--color-ink-muted)) calc(var(--raised) * 100%), var(--color-line-strong));
-    box-shadow: inset 0 calc(var(--button-edge-room) / -2) 0 var(--t-deep, var(--color-ink));
+      var(--t-deep, var(--dots-on-deep)) 0 calc(var(--hatch-line) / 2),
+      var(--t, var(--dots-on)) calc(var(--hatch-line) / 2) 4px);
+    border-color: color-mix(in srgb, var(--t, var(--dots-on)) calc(var(--raised) * 100%), var(--color-line-strong));
+    box-shadow: inset 0 calc(var(--button-edge-room) / -2) 0 var(--t-deep, var(--dots-on-deep));
   }
 
   /* Sticky note with one folded corner (Notebook); a white speech card with the

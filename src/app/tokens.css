@@ -291,6 +291,8 @@
   --lesson-level-done-ink: var(--color-ink);
   --lesson-step-todo-ring: var(--color-line);
   --lesson-step-todo-style: dashed;
+  --dots-on: var(--color-ink-muted);
+  --dots-on-deep: var(--color-ink);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -630,6 +632,8 @@
   --lesson-level-done-ink: var(--color-ink);
   --lesson-step-todo-ring: var(--color-line);
   --lesson-step-todo-style: dashed;
+  --dots-on: var(--color-ink-muted);
+  --dots-on-deep: var(--color-ink);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -927,6 +931,8 @@
   --lesson-level-done-ink: var(--color-card);
   --lesson-step-todo-ring: var(--color-line-strong);
   --lesson-step-todo-style: solid;
+  --dots-on: var(--color-action);
+  --dots-on-deep: var(--color-action-dark);
 
   /* Fonts (per look) */
   --font-note: Nunito;
