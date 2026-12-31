@@ -57,25 +57,5 @@ export function HomeGrid({ greeting, next, stats, then, sparky, doodle }: HomeGr
   );
 }
 
-/** A pencil loop-and-arrow in the margin (home.html `.doodle`). Laptop only; decoration. */
-export function HomeDoodle() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 70 60"
-      width="70"
-      height="60"
-      className="hidden lap:block absolute top-6 right-[400px] text-ink-muted/40 pointer-events-none"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      style={{ filter: 'url(#rough)' }}
-    >
-      <path d="M8 40c8-22 20-30 30-22s-4 24-12 16 6-24 34-22" />
-      <path d="m52 4 9 8-11 5" />
-    </svg>
-  );
-}
+/** A pencil loop-and-arrow in the margin (laptop only, Notebook only): see HomeDoodle.tsx. */
+export { default as HomeDoodle } from './HomeDoodle';

@@ -6,6 +6,7 @@ import type { NextAction } from '@/lib/brain/nextAction';
 import { actionIcon } from '@/lib/student/thenList';
 import Icon from '@/components/ui/Icon';
 import NextUpCard from '@/components/home/NextUpCard';
+import { BUTTON_LABEL } from '@/components/home/heroView';
 
 /**
  * "What to do next": the first action as one clear card. On the session-end
@@ -26,17 +27,6 @@ export interface NextActionCardProps {
   hero?: boolean;
 }
 
-const BUTTON_LABEL: Record<string, string> = {
-  lesson: 'Start the lesson',
-  hands_on: 'Start the lesson',
-  explain: "Let's go",
-  review: 'Start the review',
-  flashcards: 'Open my cards',
-  drill: 'Start the drill',
-  strategy: 'Show me the trick',
-  mock: 'Start the test',
-  practice: "Let's go",
-};
 
 /** What a recommendation record needs to know about the action. */
 export type RecordedAction = Pick<NextAction, 'actionType' | 'ruleId' | 'nodeId' | 'refId'>;
