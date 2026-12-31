@@ -41,7 +41,8 @@ export function fontsFor(u: number): Fonts {
   return {
     num: u,
     chip: Math.max(20, Math.round(u * 0.92)),
-    label: Math.max(13, Math.round(u * 0.64)),
+    // Words a child reads (first, last, Th H T O) are 20 px or more, like the numbers.
+    label: Math.max(20, Math.round(u * 0.64)),
     count: Math.round(u * 1.3),
   };
 }
@@ -102,11 +103,19 @@ export interface GridGeom {
   height: number;
 }
 
-export function gridGeom(numbers: number[], width: number, u: number, f: Fonts, measure: Measure, notes: boolean): GridGeom {
+/** A struck chip's note in the digit hunt: "7 × 11" (thin spaces, one line). */
+export function huntNote(a: number, b: number): string {
+  return `${a}\u2009×\u2009${b}`;
+}
+
+export function gridGeom(numbers: number[], width: number, u: number, f: Fonts, measure: Measure, notes: boolean, noteTexts: string[] = []): GridGeom {
   const widest = Math.max(...numbers.map((n) => measure(String(n), f.chip)));
-  const chipW = Math.round(widest + u * 0.7);
+  // A chip is at least as wide as the widest note under it, so notes side by side never meet.
+  const noteW = noteTexts.length ? Math.max(...noteTexts.map((t) => measure(t, f.label))) : 0;
+  const chipW = Math.round(Math.max(widest + u * 0.7, noteW + 2));
   const chipH = Math.round(f.chip * 1.45);
-  const noteH = notes ? Math.round(f.label * 1.3) : 0;
+  // Room for a 20 px note ("3 × 9") under its chip, clear of the next row.
+  const noteH = notes ? Math.round(f.label * 1.6) : 0;
   const gap = Math.round(u * 0.3);
   const perRow = Math.max(1, Math.min(6, Math.floor((width + gap) / (chipW + gap))));
   const rows = Math.ceil(numbers.length / perRow);
@@ -247,7 +256,7 @@ export function huntHeight(scene: CountScene, width: number, u: number, f: Fonts
   let h = 0;
   for (const b of scene.hunt!.bands) {
     h += Math.round(f.label * 1.4);
-    h += gridGeom(b.chips, width, u, f, measure, true).height + Math.round(u * 0.35);
+    h += gridGeom(b.chips, width, u, f, measure, true, b.struck.map((s) => huntNote(s.factors[0], s.factors[1]))).height + Math.round(u * 0.35);
   }
   return h;
 }

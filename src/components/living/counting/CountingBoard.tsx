@@ -23,7 +23,7 @@ import type { LivingBoardProps } from '../boardViews';
 import { topicFamilyClasses } from '@/data/topicColors';
 import { countBoardAt, type CountBoardState } from '@/lib/living/counting/state';
 import { tokenKey, type CountAsk, type CountMiss, type CountRow, type CountScene } from '@/lib/living/counting/types';
-import { bandsGeom, boardLayout, cardGeom, estimate, gridGeom, slotsGeom, stripGeom, PAIR_GAP, TOKEN_GAP, type BoardLayout, type Measure } from './layout';
+import { bandsGeom, boardLayout, cardGeom, estimate, gridGeom, huntNote, slotsGeom, stripGeom, PAIR_GAP, TOKEN_GAP, type BoardLayout, type Measure } from './layout';
 import RangeStrip, { FenceCard } from './RangeStrip';
 import SlotRow from './SlotRow';
 import PageBands from './PageBands';
@@ -150,6 +150,14 @@ export default function CountingBoard({ scene, cursor, cursorKey, animate, reduc
     return () => tweens.forEach((t) => t.progress(1).kill());
   }, [cursorKey, state, animate, reducedMotion, L.u]);
 
+  // When even the smallest size does not fit the box (a phone), the board moves up so the
+  // newest row of working, and the check under it, stay in view; never past its own end.
+  let lastLine = -1;
+  L.lines.forEach((line, li) => { if (line.some((id) => state.rows.has(id))) lastLine = li; });
+  const camY = L.height <= box.h || lastLine < 0
+    ? 0
+    : Math.max(box.h - L.height, Math.min(0, box.h - (L.ledgerY + (lastLine + 1) * L.lineH + Math.round(L.pad / 2))));
+
   const frameNow = cursor.frame >= 0 ? scene.lines[cursor.line]?.frames[cursor.frame] : undefined;
   const label = frameNow ? `${scene.title}. ${frameNow.say}` : scene.title;
 
@@ -165,11 +173,16 @@ export default function CountingBoard({ scene, cursor, cursorKey, animate, reduc
       role="img"
       aria-label={label}
     >
-      <div className="absolute" style={{ left: L.pad, top: L.pad, width: L.pictureW }}>
-        <Picture scene={scene} state={state} L={L} measure={measure} miss={lop} />
+      <div
+        className="absolute inset-0"
+        style={{ transform: camY ? `translateY(${camY}px)` : undefined, transition: animate && !reducedMotion ? 'transform 500ms ease-in-out' : undefined }}
+      >
+        <div className="absolute" style={{ left: L.pad, top: L.pad, width: L.pictureW }}>
+          <Picture scene={scene} state={state} L={L} measure={measure} miss={lop} />
+        </div>
+        <Side scene={scene} state={state} L={L} measure={measure} />
+        <Ledger scene={scene} state={state} L={L} rows={rows} />
       </div>
-      <Side scene={scene} state={state} L={L} measure={measure} />
-      <Ledger scene={scene} state={state} L={L} rows={rows} />
     </div>
   );
 }
@@ -193,8 +206,8 @@ function Picture({ scene, state, L, measure, miss }: { scene: CountScene; state:
   return (
     <div className="flex flex-col" style={{ gap: Math.round(u * 0.35) }}>
       {h.bands.map((b) => {
-        const g = gridGeom(b.chips, L.pictureW, u, f, measure, true);
-        const notes = new Map(b.struck.map((s) => [s.n, `${s.factors[0]} × ${s.factors[1]}`]));
+        const notes = new Map(b.struck.map((s) => [s.n, huntNote(s.factors[0], s.factors[1])]));
+        const g = gridGeom(b.chips, L.pictureW, u, f, measure, true, Array.from(notes.values()));
         return (
           <div key={b.id} data-k={'list:' + b.id} style={{ visibility: state.shown.has('list:' + b.id) ? 'visible' : 'hidden' }}>
             <p className="font-bold leading-none text-ink-muted" style={{ fontSize: f.label, height: Math.round(f.label * 1.4) }}>
@@ -273,7 +286,7 @@ function Ledger({ scene, state, L, rows }: { scene: CountScene; state: CountBoar
                       key={t.id}
                       data-token={tokenKey(id, t.id)}
                       className={`relative leading-none ${t.role === 'label' ? 'font-bold text-ink-muted' : t.role === 'op' ? 'text-ink-muted' : 'text-ink'} ${lit ? 'hl' : ''}`}
-                      style={{ fontSize: t.role === 'label' ? f.label : f.num, marginLeft: id === ringRow && t.id === roomFor ? Math.round(u * 0.3) : undefined, marginRight: id === ringRow && t.id === roomFor ? Math.round(u * 0.2) : undefined }}
+                      style={{ fontSize: t.role === 'label' ? f.label : f.num, marginLeft: id === ringRow && t.id === roomFor ? Math.round(u * 0.55) : undefined, marginRight: id === ringRow && t.id === roomFor ? Math.round(u * 0.3) : undefined }}
                     >
                       {t.text}
                       {isRes && (

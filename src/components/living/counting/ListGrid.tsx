@@ -51,7 +51,7 @@ export default function ListGrid({ list, numbers, state, g, f, notes }: Props) {
               />
             </div>
             {g.noteH > 0 && (
-              <div className="text-center font-bold leading-none text-ink-muted" style={{ height: g.noteH, fontSize: f.label, paddingTop: Math.round(f.label * 0.2) }}>
+              <div className="whitespace-nowrap text-center font-bold leading-none text-ink-muted" style={{ height: g.noteH, fontSize: f.label, paddingTop: Math.round(f.label * 0.2) }}>
                 <span data-k={`tally:${key}`} style={{ visibility: tally !== undefined || note ? 'visible' : 'hidden' }}>
                   {note ?? (tally !== undefined ? tally : '')}
                 </span>
