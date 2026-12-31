@@ -548,10 +548,13 @@ export default function StartPage() {
                   onClick={() => setSelectedGrade(g)}
                   aria-pressed={selectedGrade === g}
                   aria-label={`Grade ${g}`}
-                  className={`flex flex-col items-center justify-center min-h-[72px] tab:min-h-[88px] rounded-tile border-2 transition-[background-color,border-color,box-shadow,transform] active:translate-y-0.5 active:shadow-hard-xs ${
+                  className={`flex flex-col items-center justify-center min-h-[72px] tab:min-h-[88px] pb-[var(--button-edge-room)] rounded-tile border-2 transition-[background-color,border-color,box-shadow,transform] active:translate-y-0.5 active:shadow-hard-xs ${
+                    // The edge follows the look like the shared buttons': chosen, the button's
+                    // edge (a 3px ink offset in Notebook, a 4px indigo bottom edge in Adventure);
+                    // not chosen, an edge only where the look draws bottom edges (ui-edge-soft).
                     selectedGrade === g
-                      ? 'bg-action border-[color:var(--fill-outline)] text-white shadow-hard-sm'
-                      : 'bg-card border-line-control text-ink hover:border-line-strong'
+                      ? 'bg-action border-[color:var(--fill-outline)] text-white ui-edge [--btn-edge:var(--color-action-edge)]'
+                      : 'bg-card border-line-control text-ink hover:border-line-strong ui-edge-soft'
                   }`}
                 >
                   <span className="text-caption font-bold" aria-hidden="true">Grade</span>
