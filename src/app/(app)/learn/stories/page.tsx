@@ -196,7 +196,7 @@ export default function MathStoriesPage() {
                       type="button"
                       aria-expanded={answerShown}
                       onClick={(e) => { e.stopPropagation(); toggleAnswer(story.id); }}
-                      className="min-h-[48px] inline-flex items-center gap-1.5 text-label font-extrabold text-action bg-card border-2 border-line px-4 rounded-full hover:border-line-strong transition-colors [--icon-fill:transparent]"
+                      className="min-h-[48px] inline-flex items-center gap-1.5 text-label font-extrabold text-action bg-[color:var(--pill-surface)] border-2 border-[color:var(--card-line)] px-4 rounded-full hover:border-[color:var(--card-line-strong)] transition-colors [--icon-fill:transparent]"
                     >
                       {answerShown ? 'Hide hint' : <>Think about it... <Icon name="hint" size={20} /></>}
                     </button>

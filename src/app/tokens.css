@@ -299,6 +299,7 @@
   --hl-shape: 38% 62% 55% 45% / 60% 45% 55% 40%;
   --segment-shape: var(--radius-control);
   --segment-item-shape: var(--radius-note);
+  --pill-surface: var(--color-card);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -646,6 +647,7 @@
   --hl-shape: 38% 62% 55% 45% / 60% 45% 55% 40%;
   --segment-shape: var(--radius-control);
   --segment-item-shape: var(--radius-note);
+  --pill-surface: var(--color-card);
 
   /* Fonts (per look) */
   --font-note: initial;
@@ -951,6 +953,7 @@
   --hl-shape: 3px;
   --segment-shape: 9999px;
   --segment-item-shape: 9999px;
+  --pill-surface: var(--color-soft);
 
   /* Fonts (per look) */
   --font-note: Nunito;
