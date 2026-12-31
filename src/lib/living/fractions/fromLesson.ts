@@ -55,6 +55,9 @@ export function parseGiven(text: string): FracQuestion | null {
   if (m) return { shape: 'equivalent', x: { n: Number(m[1]), d: Number(m[2]) }, d: Number(m[3]) };
   m = new RegExp(`^${NUM}/${NUM} of ${NUM} = \\?$`).exec(t);
   if (m) return { shape: 'ofAmount', x: { n: Number(m[1]), d: Number(m[2]) }, total: Number(m[3]) };
+  // Grade 4 names what is counted: "3/5 of 25 sweets = ?".
+  m = new RegExp(`^${NUM}/${NUM} of ${NUM} ([a-z]{3,15}) = \\?$`).exec(t);
+  if (m) return { shape: 'ofAmount', x: { n: Number(m[1]), d: Number(m[2]) }, total: Number(m[3]), item: m[4] };
   m = new RegExp(`^([A-Z][a-z]{1,15}): ${NUM} ([a-z]{3,15}), gives away ${NUM}/${NUM}$`).exec(t);
   if (m) return { shape: 'setLeft', who: m[1], total: Number(m[2]), item: m[3], x: { n: Number(m[4]), d: Number(m[5]) } };
   return null;

@@ -451,15 +451,18 @@ function buildOf(id: string, q: Extract<FracQuestion, { shape: 'ofAmount' | 'set
   const name = fracName(a, b);
   if (!name) return null;
   const item = setLeft ? q.item : '';
+  // What a fraction of an amount counts, when the question names it ("3/5 of 25 sweets").
+  const named = q.shape === 'ofAmount' && q.item ? q.item : '';
   const counters = total <= MAX_COUNTERS;
-  const brace = setLeft ? `${total} ${item}` : counters ? `${total} counters` : String(total);
+  const brace = setLeft ? `${total} ${item}` : named ? `${total} ${named}` : counters ? `${total} counters` : String(total);
   const who = setLeft ? q.who : '';
 
   const lines: FracLine[] = [];
   lines.push(line('picture', [N(total)], [{
     say: setLeft
       ? `${who} has ${total} ${item}. Here they are, in one long bar.`
-      : counters ? `Here are ${total} counters, in one long bar.` : `Here is ${total}, as one long bar.`,
+      : named ? `Here are ${total} ${named}, in one long bar.`
+        : counters ? `Here are ${total} counters, in one long bar.` : `Here is ${total}, as one long bar.`,
     picture: groupsPic(total, 1, [], 'all', brace), move: { kind: 'draw' }, showSym: true,
   }]));
 
@@ -469,7 +472,7 @@ function buildOf(id: string, q: Extract<FracQuestion, { shape: 'ofAmount' | 'set
     ifNot: `The bottom number, ${b}, tells us how many equal groups to make. Sharing into ${b} equal groups means dividing by ${b}.`,
   });
   if (!ask1) return null;
-  const holds = setLeft ? `${per} ${item}` : String(per);
+  const holds = setLeft ? `${per} ${item}` : named && per > 1 ? `${per} ${named}` : String(per);
   lines.push(line('picture', [N(per)], [
     { say: `The bottom number, ${b}, means ${b} equal groups. Share the bar into ${b} groups.`, ask: ask1, picture: groupsPic(total, b, [], 'group'), move: { kind: 'group', from: 0, groups: b } },
     { say: `${total} divided by ${b} is ${per}. Each group holds ${holds}.`, showSym: true, showNote: true },

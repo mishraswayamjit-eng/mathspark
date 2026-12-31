@@ -200,7 +200,8 @@ export type FracQuestion =
   | { shape: 'add' | 'subtract'; x: Frac; y: Frac }
   | { shape: 'compare'; x: Frac; y: Frac }
   | { shape: 'equivalent'; x: Frac; d: number }
-  | { shape: 'ofAmount'; x: Frac; total: number }
+  /** `item`: what is counted, when the question names it ("3/5 of 25 sweets"). */
+  | { shape: 'ofAmount'; x: Frac; total: number; item?: string }
   | { shape: 'setLeft'; x: Frac; total: number; item: string; who: string }
   /** "Which is equal to 36/54?": the one option worth the same. */
   | { shape: 'equalTo'; x: Frac; options: Frac[] }
