@@ -9,6 +9,7 @@ import { logError } from '@/lib/logger';
 import { useStudent } from '@/components/shell/StudentProvider';
 import { resolveStudentId } from '@/components/shell/restoreStudentId';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
+import { maskEmail, type ParentContact } from '@/lib/parentEmail';
 import { TIER_NAMES } from '../leaderboard/LeagueParts';
 import {
   ChatRow,
@@ -30,6 +31,20 @@ import Card from '@/components/ui/Card';
 import EmptyState from '@/components/ui/EmptyState';
 
 // ── Page ──────────────────────────────────────────────────────────────────────
+
+/** Before the profile has loaded, or when the reply has no usable `parentContact`. */
+const NO_CONTACT: ParentContact = { email: null, byParentAccount: false, canAdd: false };
+
+/** `parentContact` from GET /api/profile, read carefully. */
+function readParentContact(raw: unknown): ParentContact {
+  if (!raw || typeof raw !== 'object') return NO_CONTACT;
+  const r = raw as { email?: unknown; byParentAccount?: unknown; canAdd?: unknown };
+  return {
+    email: typeof r.email === 'string' && r.email ? r.email : null,
+    byParentAccount: r.byParentAccount === true,
+    canAdd: r.canAdd === true,
+  };
+}
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -78,8 +93,10 @@ export default function ProfilePage() {
   const [focusTopics,     setFocusTopics]     = useState<string[]>([]);
   const [confidentTopics, setConfidentTopics] = useState<string[]>([]);
 
-  // Parent settings
-  const [parentEmail,    setParentEmail]    = useState('');
+  // Parent settings. The child sees the parent email on record (partly hidden)
+  // and cannot change it; only a child with none at all gets a box to add one.
+  const [parentContact,  setParentContact]  = useState<ParentContact>(NO_CONTACT);
+  const [newParentEmail, setNewParentEmail] = useState('');
   const [savingContact,  setSavingContact]  = useState(false);
 
   // UI
@@ -145,7 +162,7 @@ export default function ProfilePage() {
           setHiddenFromLeaderboard(s.hiddenFromLeaderboard ?? false);
           try { setFocusTopics(JSON.parse(s.focusTopics ?? '[]')); } catch { setFocusTopics([]); }
           try { setConfidentTopics(JSON.parse(s.confidentTopics ?? '[]')); } catch { setConfidentTopics([]); }
-          setParentEmail(s.parentEmail ?? '');
+          setParentContact(readParentContact(d.parentContact));
           setLoading(false);
         })
         .catch((err) => {
@@ -218,12 +235,19 @@ export default function ProfilePage() {
     showToast(saved.ok ? 'Exam goal saved ✓' : saved.error, saved.ok);
   }
 
-  async function saveParentContact() {
+  // Only for a child with no parent email at all: once saved it can no longer
+  // be changed here (the server refuses a change from a child too).
+  async function addParentEmail() {
+    const email = newParentEmail.trim();
     setSavingContact(true);
     // Only the email: no phone number is collected (owner decision), so none is shown or sent.
-    const saved = await patchStudent({ parentEmail: parentEmail.trim() });
+    const saved = await patchStudent({ parentEmail: email });
     setSavingContact(false);
     showToast(saved.ok ? 'Email saved ✓' : saved.error, saved.ok);
+    if (saved.ok) {
+      setParentContact({ email: maskEmail(email.toLowerCase()), byParentAccount: false, canAdd: false });
+      setNewParentEmail('');
+    }
   }
 
   async function toggleHidden() {
@@ -467,9 +491,10 @@ export default function ProfilePage() {
 
               {/* ════ For parents: everything a grown-up looks after, together ════ */}
               <ParentsSection
-                parentEmail={parentEmail}
-                onParentEmail={setParentEmail}
-                onSaveEmail={saveParentContact}
+                parentContact={parentContact}
+                newParentEmail={newParentEmail}
+                onNewParentEmail={setNewParentEmail}
+                onAddEmail={addParentEmail}
                 savingContact={savingContact}
                 grade={grade}
                 pendingGrade={pendingGrade}

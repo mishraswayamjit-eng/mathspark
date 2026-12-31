@@ -179,14 +179,21 @@ test.describe('Profile — for parents', () => {
     expect(order.parents).toBeGreaterThan(order.exam);
   });
 
-  test('parent email can be changed, and there is no WhatsApp field', async ({ authenticatedPage: page }) => {
+  test('the parent email is shown partly hidden and cannot be changed by the child, and there is no WhatsApp field', async ({
+    authenticatedPage: page,
+  }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
+    // Test children belong to a parent account (CI) or signed up with an email
+    // (local), so there is always an address on record: read-only, partly hidden.
     const card = page.getByRole('region', { name: 'Parent email' });
     await expect(card).toBeVisible({ timeout: 15_000 });
-    await expect(card.getByLabel('Parent email')).toHaveAttribute('type', 'email');
-    await expect(card.getByRole('button', { name: 'Save email' })).toBeVisible();
+    await expect(card).toContainText('•••••@');
+    await expect(card).toContainText('A grown-up can change this from the parent dashboard.');
+    await expect(card.locator('input')).toHaveCount(0);
+    await expect(card.getByRole('button', { name: 'Save email' })).toHaveCount(0);
+    await expect(card.getByRole('button', { name: 'Send my progress to my grown-up' })).toBeVisible();
 
     await expect(page.getByText(/whatsapp/i)).toHaveCount(0);
     await expect(page.locator('input[type="tel"]')).toHaveCount(0);
