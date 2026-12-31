@@ -10,8 +10,10 @@
  *
  * It is used only when every one of these holds:
  *   - the lesson's question line is "Which number is divisible by 12?" and it writes the
- *     numbers to test one by one ("3596", "1452", …); or it is a pattern with stars,
- *     "7✻✻5 is divisible by 9 (same digit twice)", and the lesson asks for the smallest
+ *     numbers to test one by one ("3596", "1452", …), or (Grade 4) it carries the numbers
+ *     itself ("Divisible by 3?  7,251  5,123  4,532  8,206"); or it is a pattern with stars,
+ *     "7✻✻5 is divisible by 9 (same digit twice)" (Grade 4: "8★2★ is divisible by 9", the
+ *     same digit said aloud, or a gap "7 _ 4"), and the lesson asks for the smallest
  *     or the largest digit (never both); or it is "527 × 308 + ? is divisible by 5" (or
  *     "− ?", or 10) and the lesson's first working line multiplies the last digits;
  *   - the lesson already teaches with the same digit rule (a digit sum written for 3 and 9,
@@ -37,6 +39,8 @@ import { digitProblems } from './digitChecks';
 import { STAR, type DigitScene } from './digitTypes';
 
 const WHICH = /^Which number is divisible by (\d+)\?$/;
+/** Grade 4 writes the numbers on the question line: "Divisible by 3?  7,251  5,123  4,532  8,206", "Divisible by 9?  5776, 5446, 6228, 5969". */
+const WHICH_INLINE = /^Divisible by (\d+)\?\s+(\S.*)$/;
 const NUDGE = /^(\d+) × (\d+) ([+−]) \? is divisible by (\d+)$/;
 const PATTERN = new RegExp(`^([0-9${STAR}]{3,6}) is (?:divisible by|a multiple of) (\\d+)\\b(.*)$`);
 /** A digit sum the lesson writes: "7 + 8 + 3 + 0 = 18", "12 + 3 + 3 = 18". */
@@ -70,6 +74,17 @@ function solveLessonUses(beats: TeachBeat[], before: number, rules: number[]): b
       default: return false;
     }
   });
+}
+
+/** The numbers on a Grade 4 question line, or null: "7,251  5,123" (two spaces apart) or "5776, 5446". */
+function inlineNumbers(rest: string): number[] | null {
+  const parts = /\s{2,}/.test(rest) ? rest.trim().split(/\s{2,}/) : rest.trim().split(/,\s+/);
+  const out: number[] = [];
+  for (const p of parts) {
+    if (!/^(?:\d{1,3}(?:,\d{3})+|\d{2,6})$/.test(p)) return null;
+    out.push(Number(p.replace(/,/g, '')));
+  }
+  return out;
 }
 
 /** Is this written line a chain of factor pairs of one number ("1 × 72 = 72", "180 = 1 × 180 = 2 × 90")? Its number, or null. */
@@ -126,6 +141,22 @@ export function digitsFromLesson(questionId: string, beats: TeachBeat[], correct
       start = { beat: lone[0].beat, op: lone[0].op };
       break;
     }
+    const inline = WHICH_INLINE.exec(text);
+    if (inline) {
+      const divisor = Number(inline[1]);
+      if (!DIGIT_DIVISORS.has(divisor)) return null;
+      const numbers = inlineNumbers(inline[2]);
+      if (!numbers || numbers.length < 2 || new Set(numbers).size !== numbers.length) return null;
+      if (!lessonUses(beats, answered, divisor)) return null;
+      // The scene starts at the lesson's first test, after the question and its rule ("Test for 3:
+      // add the digits", "6 = 2 × 3"), which stay as the lesson wrote them.
+      const first = beats.findIndex((b, k) => k > w.beat && k < answered && (b.board ?? []).some((op) =>
+        op.op === 'strike' || (op.op === 'write' && !/^Test for\b/i.test(op.text.trim()) && !/^\d+ = \d+ × \d+$/.test(op.text.trim()))));
+      if (first < 0) return null;
+      input = { id: questionId, mode: 'which', divisor, numbers };
+      start = { beat: first, op: 0 };
+      break;
+    }
     const nudge = NUDGE.exec(text);
     if (nudge) {
       const divisor = Number(nudge[4]);
@@ -140,13 +171,14 @@ export function digitsFromLesson(questionId: string, beats: TeachBeat[], correct
       start = { beat: first.beat, op: first.op };
       break;
     }
-    const pattern = PATTERN.exec(text);
+    // Grade 4 writes a hidden digit as ★ ("8★2★ is divisible by 9.  ★ = ?") or a gap ("7 _ 4").
+    const pattern = PATTERN.exec(text.replace(/★/g, STAR).replace(/(\d) _ (\d)/g, `$1${STAR}$2`));
     if (pattern) {
       const divisor = Number(pattern[2]);
       const stars = Array.from(pattern[1]).filter((c) => c === STAR).length;
       if (stars === 0) return null;
-      // Several stars must be one digit, and the lesson must say so.
-      if (stars > 1 && !/same digit/i.test(pattern[3])) return null;
+      // Several stars must be one digit, and the lesson must say so (on the line, or as it reads it out).
+      if (stars > 1 && !/same digit/i.test(pattern[3]) && !/\bsame digit\b/i.test(beats[w.beat].say)) return null;
       const upTo = beats.slice(0, answered + 1);
       const words = [...upTo.map((b) => b.say), ...writesOf(upTo).map((x) => x.text)].join(' ');
       const small = /\bsmallest digit\b/i.test(words);
@@ -225,7 +257,7 @@ function solveOrPairs(questionId: string, beats: TeachBeat[], answered: number):
       const range = before.map((x) => BETWEEN.exec(x)).find((m) => m);
       let ask: PairsAsk | null = null;
       if (range) ask = { kind: 'between', above: Number(range[1]), below: Number(range[2]) };
-      else if (before.some((x) => /\bhow many are even\b/i.test(x))) ask = { kind: 'even' };
+      else if (before.some((x) => /\bhow many are even\b/i.test(x) || new RegExp(`\\bhow many factors of ${N} are even\\b`, 'i').test(x))) ask = { kind: 'even' };
       else if (writesOf(upTo).some((x) => new RegExp(`^${N} has \\d+ factors$`).test(x.text.trim()))) ask = { kind: 'count' };
       else {
         // The most groups, each more than k: only when the lesson itself shares N out by the

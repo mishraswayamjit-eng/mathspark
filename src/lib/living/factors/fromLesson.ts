@@ -14,9 +14,14 @@
  * It is used only when every one of these holds:
  *   - the lesson names what it finds and the two numbers ("HCF of 56 and 48 = ?",
  *     "Find the LCM of 18 and 8"), or it writes exactly two prime lines and talks about
- *     the H C F or the L C M ("39 − 3 = 36 ... their H C F"; both, when it works out both);
+ *     the H C F or the L C M ("39 − 3 = 36 ... their H C F"; both, when it works out both),
+ *     or (Grade 4 stories, storyGoal) the right choice of its turn names it ("The HCF of 48
+ *     and 60"), or it talks about exactly one of them and exactly one pair of the question's
+ *     numbers is backed by its own lists and lines, with no third number worked with;
  *   - the lesson already teaches with prime factors (a factor tree or a prime line), or,
- *     for a small LCM, lists multiples (owner's choice: trees for small LCMs too);
+ *     for a small LCM, lists multiples, or, for a small HCF, lists every factor of a number
+ *     (owner's choice: trees for small LCMs too; Grade 4 lessons list factors). When the
+ *     trees replace factor lists, the lesson's plan to list them is not played first;
  *   - its own prime lines agree with the trees; its working starts before its answer
  *     (a lesson that answers first gets no scene);
  *   - the scene's value is the keyed answer, or the lesson itself writes that value
@@ -106,6 +111,119 @@ function multipliesTo(value: number): (text: string) => boolean {
   };
 }
 
+/** "Factors of 35: 1, 5, 7, 35", "Multiples of 15: 15, 30, 45". */
+const FACTOR_LIST = /^Factors of (\d+):\s*(\d+(?:,\s*\d+)*)$/i;
+const MULTIPLE_LIST = /^Multiples of (\d+):\s*(\d+(?:,\s*\d+)*)$/i;
+
+function listNumbers(text: string): number[] {
+  return text.split(',').map((s) => Number(s.trim()));
+}
+
+/** The list is every factor of n, smallest first. */
+function listIsFactors(n: number, text: string): boolean {
+  const want: number[] = [];
+  for (let d = 1; d <= n; d++) if (n % d === 0) want.push(d);
+  const got = listNumbers(text);
+  return got.length === want.length && got.every((v, i) => v === want[i]);
+}
+
+/** The list is the first few multiples of n, in order from n. */
+function listIsMultiples(n: number, text: string): boolean {
+  const got = listNumbers(text);
+  return got.length >= 2 && got.every((v, i) => v === n * (i + 1));
+}
+
+function gcdOf(a: number, b: number): number {
+  return b === 0 ? a : gcdOf(b, a % b);
+}
+
+/** A true line "a × b = c" or "c = a × b" (two whole factors), as [a, b, c]; or null. */
+function timesLine(text: string): [number, number, number] | null {
+  const t = text.trim();
+  const m = /^(\d+) × (\d+) = (\d+)$/.exec(t) ?? null;
+  if (m) return Number(m[1]) * Number(m[2]) === Number(m[3]) ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+  const r = /^(\d+) = (\d+) × (\d+)$/.exec(t);
+  if (r) return Number(r[2]) * Number(r[3]) === Number(r[1]) ? [Number(r[2]), Number(r[3]), Number(r[1])] : null;
+  return null;
+}
+
+/** A true line "a ÷ b = c" (exact), as [a, b, c]; or null. */
+function divideLine(text: string): [number, number, number] | null {
+  const m = /^(\d+) ÷ (\d+) = (\d+)$/.exec(text.trim());
+  if (!m) return null;
+  const [a, b, c] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  return b > 0 && b * c === a ? [a, b, c] : null;
+}
+
+/**
+ * A Grade 4 story's goal when the board names none: the child's turn whose right choice is
+ * "The HCF of 48 and 60"; or the lesson says it finds the L C M (or the H C F), and exactly
+ * one pair of numbers from its question lines is backed by its own working: each number has
+ * its list ("Multiples of 15: 15, 30, 45" reaching the value), or a true line joins it to the
+ * value ("10 × 3 = 30", "48 ÷ 12 = 4").
+ */
+function storyGoal(beats: TeachBeat[], answered: number): { goal: FactorGoal; numbers: [number, number]; beat: number } | null {
+  const upTo = answered < 0 ? beats.length : answered;
+  for (let k = 0; k < upTo; k++) {
+    const ask = beats[k].ask;
+    if (!ask || ask.kind !== 'choose') continue;
+    const m = GOAL.exec(ask.choices[ask.answer] ?? '');
+    const g = m ? goalWord(m[1]) : null;
+    if (m && g) return { goal: g, numbers: [Number(m[2]), Number(m[3])], beat: k };
+  }
+  const saysH = (s: string) => /\bH C F\b|\bhighest common factor\b/i.test(s);
+  const saysL = (s: string) => /\bL C M\b|\bcommon multiples?\b/i.test(s);
+  const said = beats.slice(0, upTo).map((b) => b.say).join(' ');
+  const h = saysH(said);
+  const l = saysL(said);
+  if (h === l) return null;
+  const goal: FactorGoal = h ? 'hcf' : 'lcm';
+  const beat = beats.findIndex((b) => (goal === 'hcf' ? saysH(b.say) : saysL(b.say)));
+  // Its working, up to and including the beat where it answers.
+  const work = writesOf(beats).filter((w) => w.beat <= upTo).map((w) => w.text.trim());
+  // The question's numbers: the lines the lesson writes in its first beat.
+  const first = writesOf(beats).filter((w) => w.beat === 0).map((w) => w.text).join(' ');
+  const cands = Array.from(new Set(numbersIn(first.replace(/\d+-digit/g, ' ').replace(/[−-]/g, ' ')).filter((n) => Number.isInteger(n) && n >= 2)));
+  const backed = (n: number, value: number): boolean => work.some((t) => {
+    const list = (goal === 'lcm' ? MULTIPLE_LIST : FACTOR_LIST).exec(t);
+    if (list && Number(list[1]) === n) {
+      const ok = goal === 'lcm' ? listIsMultiples(n, list[2]) : listIsFactors(n, list[2]);
+      return ok && listNumbers(list[2]).includes(value);
+    }
+    const times = timesLine(t);
+    if (times) {
+      const [x, y, z] = times;
+      return goal === 'lcm' ? z === value && (x === n || y === n) : z === n && (x === value || y === value);
+    }
+    const div = divideLine(t);
+    if (div) {
+      const [x, y] = div;
+      return goal === 'lcm' ? x === value && y === n : x === n && y === value;
+    }
+    return false;
+  });
+  const pairs: Array<[number, number]> = [];
+  for (let i = 0; i < cands.length; i++) {
+    for (let j = i + 1; j < cands.length; j++) {
+      const [a, b] = [cands[i], cands[j]];
+      const g = gcdOf(a, b);
+      const value = goal === 'hcf' ? g : (a / g) * b;
+      if (backed(a, value) && backed(b, value)) pairs.push([a, b]);
+    }
+  }
+  if (pairs.length !== 1 || beat < 0) return null;
+  // A story about three numbers is not a story about two: no other number of the question
+  // may be worked with (listed, or in a multiplication or division).
+  const involved = (n: number): boolean => work.some((t) => {
+    const list = MULTIPLE_LIST.exec(t) ?? FACTOR_LIST.exec(t);
+    if (list && Number(list[1]) === n) return true;
+    const line = timesLine(t) ?? divideLine(t);
+    return !!line && (line[0] === n || line[1] === n);
+  });
+  if (cands.some((c) => !pairs[0].includes(c) && involved(c))) return null;
+  return { goal, numbers: pairs[0], beat };
+}
+
 export function factorsFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<FactorScene> | null {
   const answered = answeredAt(beats);
   const before = (beat: number) => answered < 0 || beat < answered;
@@ -114,6 +232,8 @@ export function factorsFromLesson(questionId: string, beats: TeachBeat[], correc
   let goals: FactorGoal[] = [];
   let numbers: [number, number] | null = null;
   let goalBeat = -1;
+  // A story's working may start in the beat that names its goal (storyGoal).
+  let storyFrom = -1;
   for (const w of writesOf(beats)) {
     if (!before(w.beat)) break;
     const m = GOAL.exec(w.text);
@@ -129,6 +249,18 @@ export function factorsFromLesson(questionId: string, beats: TeachBeat[], correc
     break;
   }
   const lines = primeLines(beats).filter((p) => before(p.beat));
+  if (!numbers && lines.length === 0) {
+    // A story (Grade 4) that names no goal on the board and writes no prime line: the
+    // child's own turn names it ("The HCF of 48 and 60"), or the lesson says which it
+    // finds and lists factors or multiples (storyGoal).
+    const story = storyGoal(beats, answered);
+    if (story) {
+      numbers = story.numbers;
+      goals = [story.goal];
+      goalBeat = story.beat;
+      storyFrom = story.beat;
+    }
+  }
   if (!numbers) {
     // No goal line ("39 ÷ ? and 51 ÷ ? both leave remainder 3"): exactly two numbers split into
     // primes, and the lesson talks about exactly one of the HCF and the LCM.
@@ -152,7 +284,7 @@ export function factorsFromLesson(questionId: string, beats: TeachBeat[], correc
   // Where the working starts: the first line or figure after the goal line (or, with no
   // goal line, the first tree or prime line).
   let startBeat = -1;
-  for (let b = goalBeat + 1; b < beats.length; b++) {
+  for (let b = storyFrom >= 0 ? storyFrom : goalBeat + 1; b < beats.length; b++) {
     if (works(beats[b]) < 0) continue;
     if (goalBeat < 0 && !primeWork(beats[b], nums)) continue;
     startBeat = b;
@@ -165,8 +297,21 @@ export function factorsFromLesson(questionId: string, beats: TeachBeat[], correc
   const lessonWork = beats.slice(startBeat, answered < 0 ? beats.length : answered + 1);
   const usesPrimes = lessonWork.some((b) => primeWork(b, nums));
   const listsMultiples = lessonWork.some((b) => (b.board ?? []).some((op) => op.op === 'write' && /^Multiples of \d+/i.test(op.text)));
-  if (!usesPrimes && !(listsMultiples && goals.length === 1 && goals[0] === 'lcm')) return null;
-  const start = { beat: startBeat, op: works(beats[startBeat]) };
+  // Grade 4 lessons find a small HCF by listing the factors of a number ("Factors of 35: 1, 5, 7, 35").
+  const listsFactors = lessonWork.some((b) => (b.board ?? []).some((op) => {
+    if (op.op !== 'write') return false;
+    const m = FACTOR_LIST.exec(op.text.trim());
+    return !!m && nums.includes(Number(m[1])) && listIsFactors(Number(m[1]), m[2]);
+  }));
+  const single = goals.length === 1 ? goals[0] : null;
+  if (!usesPrimes && !(listsMultiples && single === 'lcm') && !(listsFactors && single === 'hcf')) return null;
+  let start = { beat: startBeat, op: works(beats[startBeat]) };
+  if (!usesPrimes && listsFactors) {
+    // The trees replace the lesson's lists, so its plan to list them ("so let's list them
+    // all") is not played before them: the scene starts at that beat.
+    const plan = beats.findIndex((b, k) => k > goalBeat && k < startBeat && !b.ask && /\blist|\ball the factors\b|\bevery factor\b/i.test(b.say));
+    if (plan >= 0) start = { beat: plan, op: 0 };
+  }
 
   const answers = numbersIn(correctOptionText);
   let best: { lesson: LivingLesson<FactorScene>; reached: number } | null = null;
