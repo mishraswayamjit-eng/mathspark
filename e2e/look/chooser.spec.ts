@@ -31,7 +31,7 @@ async function fakeSignUp(page: Page): Promise<void> {
   );
   await page.route('**/api/student/session', (route: Route) => route.fulfill({ status: 200, json: { ok: true } }));
   // The shell asks who is signed in once the id is stored; there is nobody.
-  await page.route('**/api/home?shell=1', (route: Route) => route.fulfill({ status: 401, json: {} }));
+  await page.route(/\/api\/home\?shell=1/, (route: Route) => route.fulfill({ status: 401, json: {} }));
 }
 
 /** From /start to a filled sign-up form, skipping the quiz, then "Create my account". */
@@ -125,7 +125,9 @@ publicTest.describe('Look chooser — switch on: laptop sidebar (no database)', 
           })
         : /\/api\/look$/.test(route.request().url())
           ? route.continue()
-          : route.fulfill({ status: 404, json: {} }),
+          : /\/api\/auth\/session/.test(route.request().url())
+            ? route.fulfill({ status: 200, json: {} })
+            : route.fulfill({ status: 404, json: {} }),
     );
     await useAdventure(page.context(), baseURL);
     await page.setViewportSize({ width: 1440, height: 900 });
