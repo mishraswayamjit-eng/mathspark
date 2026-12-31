@@ -77,7 +77,7 @@ function keyedText(row: BankRow): string {
   return opt ? opt.text : '';
 }
 
-export default function FractionsStagePage({ searchParams }: { searchParams: { q?: string; at?: string; box?: string; every?: string } }) {
+export default function FractionsStagePage({ searchParams }: { searchParams: { q?: string; at?: string; box?: string; every?: string; compact?: string } }) {
   const q = searchParams.q?.trim() || SAMPLES[0];
   const row = bankRow(q);
   const script = teachFor(q);
@@ -101,7 +101,7 @@ export default function FractionsStagePage({ searchParams }: { searchParams: { q
           <p className="text-body font-bold">
             {q}: {living.scene.title} ({living.scene.question.shape})
           </p>
-          <FractionsStory key={q} scene={living.scene} start={searchParams.at ? Number(searchParams.at) : 0} boxes={boxes} every={searchParams.every === '1'} />
+          <FractionsStory key={q} scene={living.scene} start={searchParams.at ? Number(searchParams.at) : 0} boxes={boxes} every={searchParams.every === '1'} compact={searchParams.compact === '1'} />
         </>
       ) : (
         <p className="text-body">No fraction wall scene for {q}.</p>
