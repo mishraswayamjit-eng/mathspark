@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 // The actions of a focus screen (Check, Next, Hint, Explain it to me).
 //
 //   Phone (under `tab`): a bar fixed to the bottom of the screen, white with an
-//     ink top edge. It sits on top of the bottom tabs when they show and on the
+//     ink top edge (Notebook) or rounded top corners and a soft shadow (Adventure:
+//     the surface outline is 0 there; .shell-bar in src/app/globals.css). It sits on top of the bottom tabs when they show and on the
 //     screen's bottom edge when they are hidden (focus mode), clear of the
 //     iPhone home indicator either way: it reads the shell's --shell-bottom
 //     (see src/components/shell/AppShell.tsx). A spacer as tall as the bar plus
@@ -39,7 +40,7 @@ export default function ActionBar({ children, className = '', ...rest }: ActionB
         role="group"
         aria-label={rest['aria-label']}
         data-sticky-bar="dock"
-        className="fixed left-[var(--shell-left,0px)] right-0 bottom-[var(--shell-bottom,0px)] z-40 bg-card border-t-2 border-line-strong px-4 pt-3 pb-[calc(12px_+_max(0px,env(safe-area-inset-bottom,0px)_-_var(--shell-bottom,0px)))] tab:static tab:z-auto tab:bg-transparent tab:border-t-0 tab:p-0"
+        className="shell-bar fixed left-[var(--shell-left,0px)] right-0 bottom-[var(--shell-bottom,0px)] z-40 bg-card border-t-outline border-line-strong px-4 pt-3 pb-[calc(12px_+_max(0px,env(safe-area-inset-bottom,0px)_-_var(--shell-bottom,0px)))] tab:static tab:z-auto tab:bg-transparent tab:border-t-0 tab:p-0"
       >
         <div className={`mx-auto max-w-[var(--content-max,560px)] flex items-center gap-3 tab:max-w-none tab:flex-wrap ${className}`}>
           {children}
