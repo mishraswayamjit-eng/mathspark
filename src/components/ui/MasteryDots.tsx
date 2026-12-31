@@ -6,7 +6,7 @@ import { topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicC
 // colour with a darker bottom edge (the `.dots` look variables). The band, and so the word, always comes from
 // masteryBand() (src/lib/masteryBand.ts): screens never pick thresholds.
 // Inside a topic, the dots and the word are in the family colour (deep for the
-// word); without one they are ink.
+// word); without one they are ink in Notebook and indigo in Adventure (--dots-on).
 //
 //   <MasteryDots pct={62} topic="gr5_equations" />          ●●●○○ Getting there
 //   <MasteryDots pct={0} attempted={false} />                ○○○○○ Not started
@@ -70,7 +70,7 @@ export default function MasteryDots({
         ))}
       </span>
       {label ? (
-        <span className={`text-label font-extrabold ${fc ? fc.textDeep : 'text-ink'}`}>{b.label}</span>
+        <span className={`text-label font-extrabold ${fc ? fc.textDeep : 'text-[color:var(--dots-on-deep)]'}`}>{b.label}</span>
       ) : null}
     </span>
   );

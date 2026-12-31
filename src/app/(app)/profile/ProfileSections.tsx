@@ -130,7 +130,7 @@ export function MeCard({
   onEditName: () => void;
 }) {
   const initial = name ? name[0].toUpperCase() : '?';
-  const chip = 'inline-flex items-center gap-1.5 min-h-[36px] pl-1.5 pr-3 py-1 bg-card border-2 border-line rounded-full text-caption font-extrabold text-ink';
+  const chip = 'inline-flex items-center gap-1.5 min-h-[36px] pl-1.5 pr-3 py-1 bg-[color:var(--pill-surface)] border-2 border-[color:var(--card-line)] rounded-full text-caption font-extrabold text-ink';
   return (
     <Card as="section" pop aria-label="Me">
       <div className="flex items-center gap-4">

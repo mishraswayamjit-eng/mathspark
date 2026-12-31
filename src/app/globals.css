@@ -195,6 +195,17 @@ button {
     box-shadow: var(--iconbutton-edge);
     padding-bottom: var(--button-edge-room);
   }
+  /* IconButton primary: the primary Button's dress on a square (after .ui-iconbtn so
+     it wins): indigo fill, white icon, the fill's outline, the edge and the glow. */
+  .ui-iconbtn-primary {
+    background: var(--color-action);
+    color: var(--color-card);
+    border-color: var(--fill-outline);
+    --btn-edge: var(--color-action-edge);
+    box-shadow: var(--button-edge) var(--btn-edge), var(--button-glow);
+    padding-bottom: var(--button-edge-room);
+  }
+  .ui-iconbtn-primary:active { box-shadow: var(--button-edge-pressed) var(--btn-edge), var(--button-glow); }
 }
 
 /* ── Notebook look: hand-made details ───────────────────────────────────────
@@ -234,12 +245,14 @@ button {
     content: "";
     position: absolute;
     z-index: -1;
-    left: -5px;
-    right: -5px;
-    top: 42%;
-    bottom: 2%;
+    /* --hl-*: a wobbly blob in Notebook; in Adventure a flat gold band behind the
+       baseline, tight to the word (design/looks/world/world.css .hl). */
+    left: var(--hl-overhang);
+    right: var(--hl-overhang);
+    top: var(--hl-top);
+    bottom: var(--hl-bottom);
     background: var(--color-hl);
-    border-radius: 38% 62% 55% 45% / 60% 45% 55% 40%;
+    border-radius: var(--hl-shape);
     transform: rotate(calc(-1.2deg * var(--tilt)));
     pointer-events: none;
   }
@@ -325,12 +338,14 @@ button {
   }
   /* Lit: pencil-shaded in Notebook (1.5px strokes); a solid pebble in the family
      colour with a darker bottom edge in Adventure (--hatch-line 0, --raised 1). */
+  /* Outside a topic the colour is the look's --dots-on / --dots-on-deep (ink in
+     Notebook, indigo in Adventure). */
   .dots > .on {
     background: repeating-linear-gradient(135deg,
-      var(--t-deep, var(--color-ink)) 0 calc(var(--hatch-line) / 2),
-      var(--t, var(--color-ink-muted)) calc(var(--hatch-line) / 2) 4px);
-    border-color: color-mix(in srgb, var(--t, var(--color-ink-muted)) calc(var(--raised) * 100%), var(--color-line-strong));
-    box-shadow: inset 0 calc(var(--button-edge-room) / -2) 0 var(--t-deep, var(--color-ink));
+      var(--t-deep, var(--dots-on-deep)) 0 calc(var(--hatch-line) / 2),
+      var(--t, var(--dots-on)) calc(var(--hatch-line) / 2) 4px);
+    border-color: color-mix(in srgb, var(--t, var(--dots-on)) calc(var(--raised) * 100%), var(--color-line-strong));
+    box-shadow: inset 0 calc(var(--button-edge-room) / -2) 0 var(--t-deep, var(--dots-on-deep));
   }
 
   /* Sticky note with one folded corner (Notebook); a white speech card with the
@@ -783,4 +798,31 @@ button {
 @keyframes here-pulse {
   0%, 100% { transform: scale(1); }
   50%      { transform: scale(1.08); }
+}
+
+/* ── Button variant onInk in PageHeader's right-hand slot, from 700px ────────
+   Outside @layer on purpose: it must beat the slot's and the button's Tailwind
+   classes. The --onink-* look variables give Notebook exactly what those classes
+   draw (an ink chip, a clear button with a faint white outline); in Adventure the
+   chip goes and the button is a secondary button on the paper. Only inside the
+   header slot: the Sparky panel keeps its on-ink button on its night bar. */
+@media (min-width: 700px) {
+  .ui-header-slot:has(> .ui-btn-onink) {
+    background-color: var(--onink-slot-surface);
+    padding: var(--onink-slot-pad);
+  }
+  .ui-header-slot > .ui-btn-onink {
+    --focus-ring: var(--onink-ring);
+    background-color: var(--onink-surface);
+    color: var(--onink-ink);
+    border-color: var(--onink-line);
+    box-shadow: var(--onink-edge);
+  }
+  .ui-header-slot > .ui-btn-onink:hover { background-color: var(--onink-hover); }
+  .ui-header-slot > .ui-btn-onink:disabled {
+    background-color: var(--onink-off-surface);
+    color: var(--onink-off-ink);
+    border-color: var(--onink-off-line);
+    box-shadow: none;
+  }
 }

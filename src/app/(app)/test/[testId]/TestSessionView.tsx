@@ -174,7 +174,7 @@ function NavigatorDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="navigator-title"
-        className="w-full max-w-[560px] mx-auto bg-card rounded-t-card tab:rounded-card border-2 border-line-strong p-4 pb-8 tab:p-5 max-h-[70vh] overflow-y-auto grid gap-4 focus:outline-none animate-slide-up tab:animate-card-pop"
+        className="w-full max-w-[560px] mx-auto bg-card rounded-t-card tab:rounded-card border-outline border-line-strong p-4 pb-8 tab:p-5 max-h-[70vh] overflow-y-auto grid gap-4 focus:outline-none animate-slide-up tab:animate-card-pop"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3">

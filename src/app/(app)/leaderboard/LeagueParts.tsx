@@ -581,14 +581,14 @@ const TABS: ReadonlyArray<{ id: LeagueTab; label: string }> = [
 
 function TabBar({ tab, onTab }: { tab: LeagueTab; onTab: (id: LeagueTab) => void }) {
   return (
-    <div className="flex gap-1 bg-soft border-2 border-[color:var(--card-line)] rounded-control p-1">
+    <div className="flex gap-1 bg-soft border-2 border-[color:var(--card-line)] rounded-[var(--segment-shape)] p-1">
       {TABS.map(({ id, label }) => (
         <button
           key={id}
           type="button"
           aria-pressed={tab === id}
           onClick={() => onTab(id)}
-          className={`flex-1 min-h-[48px] rounded-note border-2 text-label font-extrabold transition-colors ${
+          className={`flex-1 min-h-[48px] rounded-[var(--segment-item-shape)] border-2 text-label font-extrabold transition-colors ${
             tab === id
               ? 'bg-action border-[color:var(--fill-outline)] text-white shadow-hard-xs'
               : 'border-transparent text-ink-muted hover:text-ink'

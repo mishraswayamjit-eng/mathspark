@@ -69,7 +69,9 @@ const VARIANT: Record<ButtonVariant, string> = {
   quiet: 'ui-btn-quiet',
   // On the ink header bar: a white outline and white label, no shadow, and the
   // sunflower focus ring (indigo is too faint on ink). No edge, so no room for one.
-  onInk: '[--focus-ring:var(--color-focus-ring-dark)] [--button-edge-room:0px] bg-transparent border-card/70 text-card shadow-none hover:bg-card/10 active:shadow-none active:translate-x-0 active:translate-y-0 active:scale-95',
+  // In PageHeader's right-hand slot from 700px it follows the --onink-* look variables
+  // (src/app/globals.css): unchanged on the ink chip in Notebook, a secondary button on the paper in Adventure.
+  onInk: 'ui-btn-onink [--focus-ring:var(--color-focus-ring-dark)] [--button-edge-room:0px] bg-transparent border-card/70 text-card shadow-none hover:bg-card/10 active:shadow-none active:translate-x-0 active:translate-y-0 active:scale-95',
 };
 
 const ICON_HIDE: Record<440 | 'tab', string> = {
