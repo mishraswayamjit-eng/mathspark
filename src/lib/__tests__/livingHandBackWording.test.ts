@@ -37,4 +37,21 @@ describe('Living Maths: a scene that hands back never names its value the answer
     expect(handBacks).toBeGreaterThan(100);
     expect(offenders).toEqual([]);
   });
+
+  it('Grade 4 with Grade 4 open (LIVING_GRADES=5,4), every served scene with a lesson ending after it', () => {
+    const open = [4, 5];
+    const offenders: string[] = [];
+    let handBacks = 0;
+    for (const q of censusQuestions(4, { grades: open })) {
+      if (!q.board || !q.beats) continue;
+      const lesson = livingLessonFor(q.node, q.id, q.beats, q.keyed, open);
+      if (!lesson || lesson.after.length === 0) continue;
+      handBacks++;
+      for (const say of saysOf(lesson.scene, [])) {
+        if (CALLS_IT_THE_ANSWER.test(say)) offenders.push(`${q.id}: ${say}`);
+      }
+    }
+    expect(handBacks).toBeGreaterThan(0);
+    expect(offenders).toEqual([]);
+  });
 });
