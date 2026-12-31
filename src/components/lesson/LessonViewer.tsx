@@ -128,8 +128,8 @@ function SlideModeViewer({
                 {lessons.map((_, i) => (
                   <div
                     key={i}
-                    className={`h-2.5 rounded-full border-2 transition-all duration-300 ${
-                      i === lessonIndex ? 'w-7 bg-action border-[color:var(--fill-outline)]' : i < lessonIndex ? 'w-2.5 bg-ink border-line-strong' : 'w-2.5 bg-card border-line'
+                    className={`h-2.5 rounded-full border-outline transition-all duration-300 ${
+                      i === lessonIndex ? 'w-7 bg-action border-[color:var(--fill-outline)]' : i < lessonIndex ? 'w-2.5 bg-[color:var(--lesson-mark-done)] border-line-strong' : 'w-2.5 bg-[color:var(--lesson-mark-todo)] border-line'
                     }`}
                   />
                 ))}
@@ -183,11 +183,11 @@ function SlideModeViewer({
                     <li
                       key={l.id}
                       aria-current={isNow ? 'step' : undefined}
-                      className={`flex items-start gap-3 rounded-control border-2 px-2 py-2 ${isNow ? 'bg-action-soft border-line-strong' : 'border-transparent'}`}
+                      className={`flex items-start gap-3 rounded-control border-outline px-2 py-2 ${isNow ? 'bg-action-soft border-line-strong' : 'border-transparent'}`}
                     >
                       <span
                         className={`mt-0.5 w-8 h-8 shrink-0 rounded-full border-2 grid place-items-center text-label font-extrabold [--icon-fill:transparent] ${
-                          isNow ? 'bg-action border-[color:var(--fill-outline)] text-white' : isDone ? 'bg-card border-line-strong text-ink' : 'bg-card border-dashed border-line text-ink-muted'
+                          isNow ? 'bg-action border-[color:var(--fill-outline)] text-white' : isDone ? 'bg-[color:var(--lesson-step-done-bg)] border-[color:var(--lesson-step-done-ring)] text-[color:var(--lesson-level-done-ink)]' : 'bg-card [border-style:var(--lesson-step-todo-style)] border-[color:var(--lesson-step-todo-ring)] text-ink-muted'
                         }`}
                         aria-hidden="true"
                       >
