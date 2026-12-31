@@ -8,8 +8,8 @@
  *   - each of `wish`, in order, is brought into view too when it fits with what is already
  *     kept (the line before, while nothing is written on the new one yet; the ringed answer
  *     during the check);
- *   - no row is left cut in half at the top edge: a row the edge would cut is either shown
- *     whole (when that keeps everything kept in view) or moved out of sight.
+ *   - no row is left cut at the top edge: of the places that cut no row and keep what is
+ *     kept in view, the nearest is taken (when there is none, the place as it was).
  *
  * Pure: no React, no DOM.
  */
@@ -28,6 +28,11 @@ export function phoneCamera(opts: {
   wish: Band[];
   /** Every row showing, so none is left cut at the top. */
   rows: Band[];
+  /**
+   * The same rows with what is written over and under them (a chip, a note), when that
+   * reaches further: kept whole too where some place allows it, else only `rows` are.
+   */
+  whole?: Band[];
   /** Room kept at the window's edges. */
   margin?: number;
 }): number {
@@ -45,16 +50,24 @@ export function phoneCamera(opts: {
     bottom = nb;
     t = keep(t);
   }
-  // A row the top edge would cut: shown whole, or out of sight. Highest first, so moving
-  // one row never leaves another cut.
-  const sorted = [...rows].sort((a, b) => b.top - a.top);
-  for (let pass = 0; pass < sorted.length; pass++) {
-    const cut = sorted.find((r) => r.top + t < 0 && r.bottom + t > 0);
-    if (!cut) break;
-    const show = -cut.top;
-    // What must be read is never moved out of sight, even when it cannot all be shown.
-    if (cut.bottom > must.top || bottom + show <= viewH - m) t = show;
-    else t = -cut.bottom;
-  }
-  return Math.min(0, t);
+  // A row the top edge would cut: shown whole, or out of sight. Rows may overlap (a line's
+  // chips reach into the line above), so the place is chosen among every position that puts
+  // some row's top at the edge or moves it just out of sight: the nearest that cuts no row
+  // and keeps what is kept in view.
+  const lo = m - top;
+  const hi = viewH - m - bottom;
+  const pick = (bands: Band[]): number | null => {
+    const cuts = (c: number) => bands.some((r) => r.top + c < m - 0.5 && r.bottom + c > 0.5);
+    if (!cuts(t)) return t;
+    let best: number | null = null;
+    for (const r of bands) {
+      for (const c of [m - r.top, -r.bottom]) {
+        if (c > 0 || c < lo - 0.5 || c > hi + 0.5 || cuts(c)) continue;
+        if (best === null || Math.abs(c - t) < Math.abs(best - t) || (Math.abs(c - t) === Math.abs(best - t) && c > best)) best = c;
+      }
+    }
+    return best;
+  };
+  const at = (opts.whole ? pick([...rows, ...opts.whole]) : null) ?? pick(rows) ?? t;
+  return Math.min(0, at);
 }
