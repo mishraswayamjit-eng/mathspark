@@ -10,7 +10,7 @@ const BLOCK = 'bg-soft motion-safe:animate-pulse';
 
 function RowBones() {
   return (
-    <div className="min-h-[108px] rounded-card border-2 border-line bg-card px-4 py-3 flex items-center gap-3">
+    <div className="min-h-[108px] rounded-card border-outline border-line bg-card shadow-card px-4 py-3 flex items-center gap-3">
       <div className={`w-11 h-11 rounded-[30%] shrink-0 ${BLOCK}`} />
       <div className="flex-1 grid gap-2">
         <div className={`h-4 w-1/2 rounded-full ${BLOCK}`} />
@@ -32,7 +32,7 @@ export default function SkillDrillTopicsSkeleton() {
         <div className="max-w-[1240px] grid gap-7 lap:grid-cols-[minmax(0,1fr)_340px] lap:items-start lap:gap-8" aria-hidden="true">
           <div className="grid gap-4 tab:grid-cols-2 lap:grid-cols-1 lap:col-start-2 lap:row-start-1">
             <div className={`h-28 rounded-card ${BLOCK}`} />
-            <div className="h-28 rounded-card border-2 border-line bg-card" />
+            <div className="h-28 rounded-card border-outline border-line bg-card shadow-card" />
           </div>
           <div className="grid gap-3 lap:col-start-1 lap:row-start-1">
             <div className={`h-6 w-32 rounded-full ${BLOCK}`} />
