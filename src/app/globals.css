@@ -195,6 +195,17 @@ button {
     box-shadow: var(--iconbutton-edge);
     padding-bottom: var(--button-edge-room);
   }
+  /* IconButton primary: the primary Button's dress on a square (after .ui-iconbtn so
+     it wins): indigo fill, white icon, the fill's outline, the edge and the glow. */
+  .ui-iconbtn-primary {
+    background: var(--color-action);
+    color: var(--color-card);
+    border-color: var(--fill-outline);
+    --btn-edge: var(--color-action-edge);
+    box-shadow: var(--button-edge) var(--btn-edge), var(--button-glow);
+    padding-bottom: var(--button-edge-room);
+  }
+  .ui-iconbtn-primary:active { box-shadow: var(--button-edge-pressed) var(--btn-edge), var(--button-glow); }
 }
 
 /* ── Notebook look: hand-made details ───────────────────────────────────────
