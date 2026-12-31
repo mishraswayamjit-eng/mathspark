@@ -26,6 +26,15 @@ export function useStudent(): StudentContextValue {
   return useContext(StudentContext);
 }
 
+/**
+ * Developer previews only (/dev/shell/states): shows a made-up child to the shell
+ * parts inside, with no fetching. Never use it in the app.
+ */
+export function StudentPreview({ student, children }: { student: StudentBootstrap; children: React.ReactNode }) {
+  const value = useMemo<StudentContextValue>(() => ({ student, refresh: () => undefined }), [student]);
+  return <StudentContext.Provider value={value}>{children}</StudentContext.Provider>;
+}
+
 export default function StudentProvider({
   initialStudent,
   children,
