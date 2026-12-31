@@ -1,0 +1,86 @@
+/*
+ * Place scenes (src/components/places): the few things inline styles cannot do.
+ * Colours are not here: every scene reads the look's tokens through the --p-* and
+ * --pl-* variables set in palette.ts.
+ *
+ * Motion: none by default. Under prefers-reduced-motion: no-preference, and only
+ * when a scene is drawn with `idle`, the boat bobs and the front waves drift a
+ * little. Transform only; nothing a child reads moves.
+ */
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .idle .bob {
+    animation: place-bob 3.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .idle .drift {
+    animation: place-drift 7s ease-in-out infinite;
+  }
+  .idle .driftSlow {
+    animation: place-drift 11s ease-in-out infinite reverse;
+  }
+}
+
+@keyframes place-bob {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(3px) rotate(1.5deg); }
+}
+
+@keyframes place-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-14px); }
+}
+
+/* The sea map: one map, two arrangements, chosen by the map's own width. */
+.mapBox {
+  container-type: inline-size;
+}
+
+.mapFrame {
+  position: relative;
+  aspect-ratio: 600 / 460;
+}
+
+.mapWide,
+.mapNarrow {
+  position: absolute;
+  inset: 0;
+}
+
+.mapWide {
+  display: none;
+}
+
+.mapLabel {
+  position: absolute;
+  left: var(--xn);
+  top: var(--yn);
+  transform: translate(-50%, 0);
+  width: max-content;
+  max-width: 34%;
+  text-align: center;
+}
+
+@container (min-width: 560px) {
+  .mapFrame {
+    aspect-ratio: 1000 / 300;
+  }
+  .mapWide {
+    display: block;
+  }
+  .mapNarrow {
+    display: none;
+  }
+  .mapLabel {
+    left: var(--xw);
+    top: var(--yw);
+    max-width: 19%;
+  }
+}
