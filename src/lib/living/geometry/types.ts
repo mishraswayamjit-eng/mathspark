@@ -58,8 +58,13 @@ export interface Measure {
 export type StageItem =
   /** A polygon. A piece may turn over (180° about a point) and land somewhere else. */
   | { id: string; kind: 'poly'; pts: Pt[]; role: 'figure' | 'box' | 'piece'; turn?: { about: Pt }; rightAngles?: number[]; ticks?: number[] }
-  /** A straight segment: a line to stand angles on, the dashed height of a triangle. */
-  | { id: string; kind: 'seg'; from: Pt; to: Pt; dashed?: boolean }
+  /**
+   * A straight segment: a line to stand angles on, the dashed height of a triangle. On the circle
+   * stage, a radius, a diameter or the rim rolled out flat, which a 'cut' marks into `parts` equal parts.
+   */
+  | { id: string; kind: 'seg'; from: Pt; to: Pt; dashed?: boolean; parts?: number }
+  /** A circle (Grade 4's circle stage, ./buildG4Circle.ts): centre `at`, radius `r`, in model units. */
+  | { id: string; kind: 'disc'; at: Pt; r: number }
   /**
    * An angle at a point: from `start` degrees (anticlockwise from pointing right) for `sweep`
    * degrees, both exact. Its label is `measure`. A corner of a triangle may be torn off and
@@ -101,7 +106,11 @@ export type StageOp =
   /** The check: these wedges fill the protractor. */
   | { op: 'fill'; meter: string; wedges: string[] }
   /** These hinged sides swing from where they start to where they end. */
-  | { op: 'swing'; ids: string[] };
+  | { op: 'swing'; ids: string[] }
+  /** The circle rolls along the ground for one turn and its rim lies flat: the segment appears. */
+  | { op: 'unroll'; disc: string; seg: string }
+  /** A segment is marked into its equal parts. */
+  | { op: 'cut'; seg: string };
 
 /** What the stage shows after a choice that misses, until the turn is offered again. */
 export type MissDraw =
@@ -262,7 +271,17 @@ export type Claim =
   /** Equally spaced spokes from the protractor's centre, as many as the equal parts; every part ends on a spoke. */
   | { kind: 'spokes'; meter: string; spokes: string[]; wedges: string[] }
   /** These wedges lie side by side from the protractor's start, each as big as its label (they need not fill it). */
-  | { kind: 'sideBySide'; meter: string; wedges: string[] };
+  | { kind: 'sideBySide'; meter: string; wedges: string[] }
+  // ── Grade 4 circle stage (./claimsG4.ts) ──
+  /**
+   * A circle drawn to scale. Its radius segment runs from the centre to the rim and is as long as
+   * its label; its diameter runs through the centre from rim to rim and is twice the radius; its rim
+   * rolled out flat starts where the circle touches the ground, lies along the ground and is 22/7 of
+   * the diameter; a square on the radius has the centre as a corner and the radius as its side; the
+   * area label is 22/7 of that square. Segments cut into parts are cut into 2 or 7 (a diameter) or
+   * 22 (the rim), each part the same size: a seventh of the diameter on the rim.
+   */
+  | { kind: 'circle'; disc: string; radius?: string; diameter?: string; rim?: string; square?: string; squareArea?: string; area?: string };
 
 export interface Stage {
   /** Size of the drawing, in pixels. */
@@ -333,7 +352,18 @@ export type GeoKind = 'angles' | 'angleSum' | 'rectArea' | 'rectPerimeter' | 'tr
   /** The same angle taken from a quarter turn and from a half turn: the gap between them. */
   | 'sameTaken'
   /** Pairs of angles laid side by side on a protractor: which pair fills it. */
-  | 'pairs';
+  | 'pairs'
+  // ── Grade 4 circle stage (./buildG4Circle.ts) ──
+  /** A circle: the diameter from the radius (two radii). */
+  | 'circleDia'
+  /** A circle: the radius from the diameter (half of it). */
+  | 'circleRad'
+  /** A circle: the circumference, 22/7 of the diameter, with the rim rolled out flat. */
+  | 'circleRim'
+  /** A circle: the area, 22/7 of the square on the radius. */
+  | 'circleArea'
+  /** A circle: the diameter (and radius) back from the circumference. */
+  | 'circleBack';
 
 export interface GeoScene extends SceneBase {
   board: 'geometry';

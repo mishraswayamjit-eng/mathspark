@@ -28,6 +28,8 @@ export interface GeoState {
   filled: Set<string>;
   /** Hinged sides that have swung to where they end. */
   swung: Set<string>;
+  /** Segments marked into their equal parts (the circle stage). */
+  cut: Set<string>;
   /** Lit while this phrase is said. */
   lights: Set<string>;
   /** Per line, the tokens written. */
@@ -49,6 +51,7 @@ export function geoStateAt(scene: GeoScene, cursor: Cursor): GeoState {
     torn: new Set(),
     filled: new Set(),
     swung: new Set(),
+    cut: new Set(),
     lights: new Set(),
     tokens: [],
     rings: new Set(),
@@ -93,6 +96,8 @@ function applyFrame(scene: GeoScene, s: GeoState, frame: GeoFrame, line: number)
       case 'reveal': s.revealed.set(op.measure, op.from); s.shown.add(op.measure); break;
       case 'fill': s.filled.add(op.meter); break;
       case 'swing': op.ids.forEach((id) => s.swung.add(id)); break;
+      case 'unroll': s.shown.add(op.seg); break;
+      case 'cut': s.cut.add(op.seg); break;
     }
   }
   for (const id of frame.show ?? []) s.tokens[line].add(id);
