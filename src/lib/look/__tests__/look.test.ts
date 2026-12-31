@@ -67,24 +67,36 @@ describe('parseLookCookie', () => {
 });
 
 describe('LOOK_CHOOSER', () => {
-  it('is off by default and when set to anything but an on-word', () => {
-    expect(isLookChooserOn({})).toBe(false);
-    for (const v of ['', 'off', 'false', '0', 'no', 'maybe', 'enabled']) {
+  it('is a kill switch: on when unset (no Vercel variable needed)', () => {
+    expect(isLookChooserOn({})).toBe(true);
+    expect(isLookChooserOn({ LOOK_CHOOSER: undefined })).toBe(true);
+  });
+
+  it('is off only for "off", in any case and with spaces', () => {
+    for (const v of ['off', 'OFF', ' Off ', 'oFF\n']) {
       expect(isLookChooserOn({ LOOK_CHOOSER: v })).toBe(false);
     }
   });
 
-  it('is on for on / true / 1 / yes, in any case and with spaces', () => {
-    for (const v of ['on', 'true', '1', 'yes', 'ON', ' True ', 'Yes']) {
+  it('is on for anything else, the old on-words included', () => {
+    for (const v of ['', 'on', 'true', '1', 'yes', 'ON', ' True ', 'maybe', 'of', 'offf']) {
       expect(isLookChooserOn({ LOOK_CHOOSER: v })).toBe(true);
     }
   });
 
   it('reads process.env by default', () => {
-    vi.stubEnv('LOOK_CHOOSER', '');
+    vi.stubEnv('LOOK_CHOOSER', 'off');
     expect(isLookChooserOn()).toBe(false);
-    vi.stubEnv('LOOK_CHOOSER', 'on');
+    vi.stubEnv('LOOK_CHOOSER', '');
     expect(isLookChooserOn()).toBe(true);
+    vi.unstubAllEnvs();
+    const saved = process.env.LOOK_CHOOSER;
+    delete process.env.LOOK_CHOOSER;
+    try {
+      expect(isLookChooserOn()).toBe(true);
+    } finally {
+      if (saved !== undefined) process.env.LOOK_CHOOSER = saved;
+    }
   });
 });
 
@@ -106,7 +118,7 @@ describe('resolveLook: the switch off/on matrix', () => {
 
 describe('getLook and hasChosenLook (server)', () => {
   it('off: Notebook and not chosen, and the cookie is never read (static pages stay static)', () => {
-    vi.stubEnv('LOOK_CHOOSER', '');
+    vi.stubEnv('LOOK_CHOOSER', 'off');
     cookieJar.set('ms_look', 'world');
     expect(getLook()).toBe('notebook');
     expect(hasChosenLook()).toBe(false);
@@ -117,6 +129,15 @@ describe('getLook and hasChosenLook (server)', () => {
     vi.stubEnv('LOOK_CHOOSER', 'on');
     expect(getLook()).toBe('notebook');
     expect(hasChosenLook()).toBe(false);
+  });
+
+  it('switch unset (the default, on), no cookie: Notebook, not chosen; a cookie is then honoured', () => {
+    vi.stubEnv('LOOK_CHOOSER', '');
+    expect(getLook()).toBe('notebook');
+    expect(hasChosenLook()).toBe(false);
+    cookieJar.set('ms_look', 'world');
+    expect(getLook()).toBe('world');
+    expect(hasChosenLook()).toBe(true);
   });
 
   it('on, junk cookie: Notebook, not chosen', () => {

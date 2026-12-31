@@ -5,21 +5,25 @@ import { DEFAULT_LOOK, LOOK_COOKIE_MAX_AGE, parseLookCookie, type Look } from '.
 // browser never sees it; client code gets the answer from the server (LookProvider).
 
 /**
- * `LOOK_CHOOSER`: default OFF. On only when set to "on", "true", "1" or "yes"
- * (any case), the same reading as the other default-off switches
- * (src/lib/llm/featureFlags.ts).
+ * `LOOK_CHOOSER`: a kill switch, default ON (owner decision, 31 Dec 2026). The
+ * chooser is on unless the variable says "off" (any case, spaces ignored); unset,
+ * empty or any other value means on. This is the one place that decides it.
  *
- * Off: every child gets Notebook, `data-look="world"` is never emitted, the
- * <html> element is exactly as before, and POST /api/look refuses kindly.
+ * On: the chooser is offered (sign-up step, Home note, Profile "Look" row, laptop
+ * sidebar switch). A child who has not chosen (no valid `ms_look` cookie) is
+ * still drawn in Notebook; nothing is pre-selected.
+ *
+ * Off (`LOOK_CHOOSER=off`): every child gets Notebook, `data-look` is never
+ * emitted, the <html> element is exactly as before looks existed, no cookie is
+ * read or written, and POST /api/look refuses kindly (503).
  *
  * Note: a page that Next.js prerenders reads this at build time, so changing it
  * on Vercel takes effect with the next deployment (as with every env change).
  */
 export function isLookChooserOn(env: Record<string, string | undefined> = process.env): boolean {
   const v = env.LOOK_CHOOSER;
-  if (!v) return false;
-  const s = v.trim().toLowerCase();
-  return s === 'true' || s === '1' || s === 'on' || s === 'yes';
+  if (v === undefined) return true;
+  return v.trim().toLowerCase() !== 'off';
 }
 
 /** The look to draw: the cookie's look when the chooser is on and the cookie is valid, else Notebook. */

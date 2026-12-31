@@ -19,7 +19,7 @@ import {
 // (started and left) and Sparky chat (opened, nothing sent). Each step checks
 // there is no console error and no sideways scroll.
 //
-// Skips when LOOK_CHOOSER is off (CI today) and when this machine cannot sign a
+// Skips when LOOK_CHOOSER=off (CI's main job) and when this machine cannot sign a
 // child in. Writes kept to what the walk needs: one practice answer, and a quick
 // test only if the child has no open one (the open one is reused, and left open).
 

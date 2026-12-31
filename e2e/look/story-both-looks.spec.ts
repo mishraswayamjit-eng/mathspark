@@ -19,7 +19,7 @@ import {
 // - the whole page when the developer pages are closed (a production build
 //   without the unlock cookie answers "not found"; see src/app/(app)/dev/gate.ts).
 //   CI runs a production build, so all of these skip there today.
-// - the Adventure runs when LOOK_CHOOSER is off (the look cookie is then ignored).
+// - the Adventure runs when LOOK_CHOOSER=off (the look cookie is then ignored).
 
 const STORY_PAGES = [
   '/dev/cards-story',

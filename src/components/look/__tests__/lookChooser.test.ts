@@ -192,7 +192,7 @@ describe('LOOK_CHOOSER off: hidden and inert, Home as before', () => {
   });
 
   it('the Home note draws nothing and reads no cookie', () => {
-    vi.stubEnv('LOOK_CHOOSER', '');
+    vi.stubEnv('LOOK_CHOOSER', 'off');
     cookieJar.set(LOOK_NOTE_COOKIE, 'nope');
     expect(LookNote()).toBeNull();
     expect(cookieReads).not.toHaveBeenCalled();
@@ -279,6 +279,11 @@ describe('LOOK_CHOOSER on', () => {
     cookieJar.clear();
     cookieJar.set('ms_look', 'notebook');
     expect(LookNote()).toBeNull();
+  });
+
+  it('the Home note is shown with the switch unset too (on by default)', () => {
+    vi.stubEnv('LOOK_CHOOSER', '');
+    expect(LookNote()).not.toBeNull();
   });
 
   it('the note card has its two buttons, and hides once a look is chosen', () => {

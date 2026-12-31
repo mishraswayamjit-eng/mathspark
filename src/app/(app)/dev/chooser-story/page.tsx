@@ -16,7 +16,8 @@ import { LOOK_NAMES } from '@/lib/look/looks';
  * (shown here at every width). Closed in production unless unlocked (the /dev layout).
  *
  * The chooser, the note, the row and the switch only do something with
- * LOOK_CHOOSER on (start the dev server with LOOK_CHOOSER=on). With it off the
+ * LOOK_CHOOSER on (the default; start the dev server with LOOK_CHOOSER=off to see
+ * it off). With it off the
  * row and the switch draw nothing (as in the app) and a tap on a card changes
  * nothing; the page says which. `?part=chooser` shows the chooser alone.
  */

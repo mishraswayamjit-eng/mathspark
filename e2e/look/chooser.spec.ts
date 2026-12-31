@@ -6,12 +6,13 @@ import { LOOK_COOKIE, canSignIn, htmlLook, isChooserOn, useAdventure } from './l
 
 // "Pick your look": Notebook or Adventure (src/components/look/, src/lib/look/).
 //
-// With LOOK_CHOOSER on: the chooser is the last step of sign-up, with nothing
+// With the chooser on (the default: LOOK_CHOOSER unset or anything but "off"): a
+// child who has not chosen is drawn in Notebook; the chooser is the last step of sign-up, with nothing
 // pre-selected and "Carry on" inactive until a look is picked; picking switches
 // the whole screen at once and is announced; the Profile "Look" row and the
 // laptop sidebar switch change it back; the choice is kept in the `ms_look`
 // cookie and survives a reload.
-// With it off: none of that appears, <html> carries no data-look at all (exactly
+// With LOOK_CHOOSER=off: none of that appears, <html> carries no data-look at all (exactly
 // as before looks existed) and the app shell draws Notebook.
 //
 // No test here makes an account: sign-up's two requests (POST /api/students and
@@ -184,6 +185,39 @@ test.describe('Look chooser — switch on: signed in', () => {
     expect(await htmlLook(page)).toBe('notebook');
   });
 
+  test('a child with no look cookie sees Notebook and the new-look note, and can pick Adventure in Profile', async ({
+    authenticatedPage: page,
+  }) => {
+    // The chooser is on by default, but not choosing still means Notebook.
+    await page.context().clearCookies({ name: LOOK_COOKIE });
+    await page.context().clearCookies({ name: 'ms_look_note' });
+    await page.goto('/home', { waitUntil: 'domcontentloaded' });
+    expect(await htmlLook(page)).toBe('notebook');
+    await expect(page.locator('[data-shell]').first()).toHaveAttribute('data-look', 'notebook');
+    await expect(page.getByRole('complementary', { name: 'New: choose your look' })).toBeVisible({ timeout: 15_000 });
+
+    await page.goto('/profile', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { level: 1, name: 'My profile' })).toBeVisible({ timeout: 15_000 });
+    expect(await htmlLook(page)).toBe('notebook');
+    const row = page.getByRole('button', { name: /^Look/ }).filter({ hasText: 'Change' });
+    await expect(row).toContainText('Notebook', { timeout: 15_000 });
+    await row.click();
+
+    const dialog = page.getByRole('dialog', { name: 'Pick your look' });
+    await expect(dialog).toBeVisible();
+    // Nothing chosen yet, so nothing is pre-selected.
+    await expect(dialog.getByRole('radio', { name: 'Notebook' })).toHaveAttribute('aria-checked', 'false');
+    await expect(dialog.getByRole('radio', { name: 'Adventure' })).toHaveAttribute('aria-checked', 'false');
+    await dialog.getByRole('radio', { name: 'Adventure' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-look', 'world');
+    await expect.poll(() => lookCookie(page.context())).toBe('world');
+    await dialog.getByRole('button', { name: 'Carry on' }).click();
+    await expect(row).toContainText('Adventure');
+
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    expect(await htmlLook(page)).toBe('world');
+  });
+
   test('the laptop sidebar switch changes the look', async ({ authenticatedPage: page, baseURL }) => {
     await useAdventure(page.context(), baseURL);
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -200,7 +234,7 @@ test.describe('Look chooser — switch on: signed in', () => {
   });
 });
 
-// ─── Switch off (CI today) ──────────────────────────────────────────────────
+// ─── Switch off (LOOK_CHOOSER=off: CI's main job) ──────────────────────────────────────────────────
 
 publicTest.describe('Look chooser — switch off', () => {
   publicTest.use({ serviceWorkers: 'block' });

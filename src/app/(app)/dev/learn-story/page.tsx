@@ -44,8 +44,8 @@ import LivingHome from '../../learn/living/LivingHome';
  * (Grade 4: no section in this release).
  *
  * Both looks: the hub and the topic body are the look layouts LearnHubView and
- * TopicRouteView, which draw the child's look. To see Adventure here, run the dev
- * server with LOOK_CHOOSER=on and choose Adventure at /dev/look-story (or set the
+ * TopicRouteView, which draw the child's look. To see Adventure here (the chooser is on unless
+ * LOOK_CHOOSER=off), choose Adventure at /dev/look-story (or set the
  * ms_look cookie to `world`). Its pictures are the placeholders in
  * src/components/learn/worldArt.tsx until the place scenes are wired in.
  */

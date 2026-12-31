@@ -11,9 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
+    # The look chooser is on unless LOOK_CHOOSER=off. This job pins it off so the
+    # whole suite keeps testing the Notebook-only app exactly as before (no chooser,
+    # no data-look, POST /api/look 503); the Adventure tests skip themselves here.
     env:
       NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      LOOK_CHOOSER: 'off'
 
     steps:
       - name: Checkout code
@@ -54,9 +58,10 @@ jobs:
           path: test-results/
           retention-days: 14
 
-  # The second look (Adventure) is behind LOOK_CHOOSER, which is off in the job
-  # above, so its tests skip themselves there. This job builds and serves the app
-  # with the switch on and runs only the look tests (e2e/look/).
+  # The chooser and the second look (Adventure) are switched off in the job above,
+  # so their tests skip themselves there. This job builds and serves the app with
+  # LOOK_CHOOSER unset, the production default (chooser on; a child who has not
+  # chosen sees Notebook), and runs only the look tests (e2e/look/).
   # It waits for the main job so the two never use the test children at once.
   e2e-adventure:
     needs: e2e
@@ -66,7 +71,6 @@ jobs:
     env:
       NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      LOOK_CHOOSER: 'on'
 
     steps:
       - name: Checkout code
@@ -87,7 +91,7 @@ jobs:
       - name: Build app
         run: npm run build
 
-      - name: Run the look tests with the chooser on
+      - name: Run the look tests with the chooser on (switch unset)
         run: npx playwright test e2e/look
 
       - name: Upload test report

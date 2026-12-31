@@ -29,8 +29,8 @@ afterEach(() => {
 });
 
 describe('POST /api/look with LOOK_CHOOSER off', () => {
-  it('refuses kindly (503) and sets no cookie, when unset or off', async () => {
-    for (const v of ['', 'off']) {
+  it('refuses kindly (503) and sets no cookie, when off (any case)', async () => {
+    for (const v of ['off', 'OFF', ' off ']) {
       vi.stubEnv('LOOK_CHOOSER', v);
       const res = await call({ look: 'world' });
       expect(res.status).toBe(503);
@@ -65,6 +65,22 @@ describe('POST /api/look with LOOK_CHOOSER on', () => {
     const res = await call({ look: 'notebook' });
     expect(res.status).toBe(200);
     expect(res.headers.get('set-cookie') ?? '').toMatch(/^ms_look=notebook;.*Secure/i);
+  });
+
+  it('is on with the switch unset or empty (the default): keeps the look', async () => {
+    for (const v of [undefined, '']) {
+      if (v === undefined) vi.unstubAllEnvs();
+      else vi.stubEnv('LOOK_CHOOSER', v);
+      const saved = process.env.LOOK_CHOOSER;
+      if (v === undefined) delete process.env.LOOK_CHOOSER;
+      try {
+        const res = await call({ look: 'world' });
+        expect(res.status).toBe(200);
+        expect(res.headers.get('set-cookie') ?? '').toMatch(/^ms_look=world;/);
+      } finally {
+        if (v === undefined && saved !== undefined) process.env.LOOK_CHOOSER = saved;
+      }
+    }
   });
 
   it('needs no sign-in (the chooser comes before the account at sign-up)', async () => {
