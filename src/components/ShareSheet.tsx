@@ -213,7 +213,9 @@ export default function ShareSheet({
   useDialogFocus(sheetRef, onClose);
 
   // Phone: a sheet from the bottom. From a tablet: a card in the middle of the
-  // content area (beside the rail, offset by --shell-left).
+  // content area (beside the rail, offset by --shell-left). The frame has the
+  // surface outline (ink in Notebook, none in Adventure); the toast sits on the
+  // navigation surface (ink in Notebook, night blue in Adventure).
   return (
     <div className="fixed inset-0 z-[90]">
       {/* Backdrop */}
@@ -221,7 +223,7 @@ export default function ShareSheet({
 
       {/* Toast: centred over the content area, not over the rail */}
       {toast && (
-        <div role="status" className="fixed top-6 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-[100] bg-ink text-card border-2 border-card px-5 py-3 rounded-full text-label font-bold animate-pop-in pointer-events-none w-max max-w-[min(20rem,calc(100vw_-_2rem))] text-center">
+        <div role="status" className="fixed top-6 left-[calc(50%_+_var(--shell-left,0px)_/_2)] -translate-x-1/2 z-[100] bg-night text-card border-2 border-card px-5 py-3 rounded-full text-label font-bold animate-pop-in pointer-events-none w-max max-w-[min(20rem,calc(100vw_-_2rem))] text-center">
           {toast}
         </div>
       )}
@@ -234,7 +236,7 @@ export default function ShareSheet({
           role="dialog"
           aria-modal="true"
           aria-label="Share with parents"
-          className="pointer-events-auto relative w-full max-h-[92dvh] overflow-y-auto bg-card rounded-t-card border-t-2 border-x-2 border-line-strong animate-slide-up focus:outline-none tab:max-w-[560px] tab:rounded-card tab:border-2 tab:shadow-hard-lg"
+          className="pointer-events-auto relative w-full max-h-[92dvh] overflow-y-auto bg-card rounded-t-card border-outline border-b-0 border-line-strong animate-slide-up focus:outline-none tab:max-w-[560px] tab:rounded-card tab:border-b-outline tab:shadow-hard-lg"
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3 tab:px-6 tab:pt-5">
@@ -248,7 +250,7 @@ export default function ShareSheet({
           </div>
 
           {/* Card preview (scaled to fit) */}
-          <div className="relative mx-4 mb-4 h-[208px] overflow-hidden rounded-card bg-paper border-2 border-line-strong tab:mx-6 tab:h-[290px]">
+          <div className="relative mx-4 mb-4 h-[208px] overflow-hidden rounded-card bg-paper border-outline border-line-strong tab:mx-6 tab:h-[290px]">
             <div className="absolute top-2 left-1/2 w-[540px] origin-top -translate-x-1/2 scale-[0.37] tab:scale-[0.51]">
               <ShareCard card={card} />
             </div>

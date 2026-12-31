@@ -106,7 +106,7 @@ export function WhiteboardPanel({ visual, starters, onStarter, onSketch, disable
   const [pencil, setPencil] = useState(false);
 
   return (
-    <div className="h-full flex flex-col bg-card border-2 border-line rounded-card overflow-hidden">
+    <div className="h-full flex flex-col bg-card border-outline border-line rounded-card shadow-card overflow-hidden">
       {/* A quiet title row: the board itself is the focus. */}
       <div className="px-5 py-3 flex items-center gap-3 flex-shrink-0 border-b-2 border-line">
         <p className="font-display text-title text-ink flex-1">Whiteboard</p>

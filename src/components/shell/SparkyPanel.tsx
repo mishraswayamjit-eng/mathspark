@@ -216,8 +216,9 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
 // ── The panel's frame and header (also drawn by the developer story) ─────────
 
 /**
- * The panel (Notebook look). No backdrop: the page stays visible and usable
- * behind it.
+ * The panel. No backdrop: the page stays visible and usable behind it. Its
+ * frame has the surface outline (ink in Notebook, none in Adventure, where the
+ * soft sheet shadow carries it) and the --chat-rule above the composer.
  *   Phones and tablets: a sheet over the lower half of the screen (the
  *     question stays in view above it), stretchable with the header button;
  *     beside the rail on a tablet, at most 640px wide.
@@ -251,9 +252,9 @@ export function PanelFrame({
       className={
         'focus:outline-none ' +
         (className ||
-        `fixed z-[70] flex flex-col bg-paper border-line-strong animate-slide-up bottom-0 left-[var(--shell-left,0px)] right-0 mx-auto rounded-t-card border-t-2 border-x-2 shadow-sheet tab:max-w-[640px] ${
+        `fixed z-[70] flex flex-col bg-paper border-line-strong animate-slide-up bottom-0 left-[var(--shell-left,0px)] right-0 mx-auto rounded-t-card border-outline border-b-0 shadow-sheet tab:max-w-[640px] ${
           tall ? 'h-[88dvh]' : 'h-[56dvh]'
-        } lap:left-auto lap:right-4 lap:bottom-4 lap:mx-0 lap:w-[400px] lap:max-w-none lap:h-[min(78dvh,700px)] lap:rounded-card lap:border-2 lap:shadow-hard-lg`)
+        } lap:left-auto lap:right-4 lap:bottom-4 lap:mx-0 lap:w-[400px] lap:max-w-none lap:h-[min(78dvh,700px)] lap:rounded-card lap:border-b-outline lap:shadow-hard-lg`)
       }
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       role="dialog"
@@ -263,12 +264,12 @@ export function PanelFrame({
       {question}
       <div className="flex-1 min-h-0 overflow-y-auto px-4 py-4">{messages}</div>
       {chips ? <div className="px-4 pb-1 flex-shrink-0">{chips}</div> : null}
-      <div className="bg-card px-4 py-3 flex-shrink-0 border-t-2 border-line-strong">{composer}</div>
+      <div className="bg-card px-4 py-3 flex-shrink-0 border-t-2 border-[color:var(--chat-rule)]">{composer}</div>
     </div>
   );
 }
 
-/** The panel's ink bar: Sparky, who he is helping, New, full screen, taller, close. */
+/** The panel's header bar (ink in Notebook, night blue in Adventure): Sparky, who he is helping, New, full screen, taller, close. */
 export function PanelHeader({
   subtitle,
   busy,
@@ -323,7 +324,7 @@ export function ScreenQuestion({
   onHelp: () => void;
 }) {
   return (
-    <div className="bg-card border-b-2 border-line-strong px-4 py-3 flex-shrink-0">
+    <div className="bg-card border-b-2 border-[color:var(--chat-rule)] px-4 py-3 flex-shrink-0">
       <p className="text-caption font-bold text-ink-muted">The question on your screen</p>
       <p className="text-label font-semibold text-ink mt-0.5 line-clamp-2">{question}</p>
       {offer && (
