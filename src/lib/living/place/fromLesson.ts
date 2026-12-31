@@ -41,12 +41,13 @@
 
 import type { TeachBeat } from '@/lib/teach/types';
 import { answeredAt, assembleLesson, keyedIs, writesOf, type LivingLesson, type Written } from '../lessonParts';
-import { buildChartScene, buildColumnScene, buildSlideScene, columnable, type ChartStep, type ColumnOp } from './build';
+import { buildChartScene, buildColumnScene, buildSlideScene, columnable, smallSum, type ChartStep, type ColumnOp } from './build';
 import { placeProblems } from './checks';
 import { buildArrangeScene, buildExtremeScene, buildMostScene, buildPickScene, buildZeroScene } from './digits';
 import { buildShareScene, buildTableScene } from './divide';
 import { decStr, digitsOf, eq, fromInt, isWhole, parseDec, shift, sub, add, mul, type Dec } from './num';
 import type { PlaceScene } from './types';
+import { isGrade4Question } from '../expr/grade4';
 
 /** Chapters (topic-tree nodes) this board serves. */
 export const PLACE_NODES: ReadonlySet<string> = new Set([
@@ -147,6 +148,7 @@ export function placeFromLesson(
     ?? chartLesson(questionId, beats, keyed, answered, { worthLabels: true })
     ?? zeroLesson(questionId, beats, keyed, answered)
     ?? moreAnswerLesson(questionId, beats, keyed, answered)
+    ?? (isGrade4Question(questionId) ? grade4Lesson(questionId, beats, keyed, answered) : null)
   );
 }
 
@@ -154,9 +156,15 @@ export function placeFromLesson(
 
 type Reading = { kind: 'skip' } | { kind: 'stop' } | { kind: 'step'; step: ChartStep; value: Dec };
 
-/** Options for reading the chart. `worthLabels`: step over true lines saying what a column is worth ("1 lakh = 1,00,000"). */
+/**
+ * Options for reading the chart. `worthLabels`: step over true lines saying what a column is worth
+ * ("1 lakh = 1,00,000"). `grade4`: also step over labels with no number in them ("From right:
+ * ones, tens, hundreds", "Place value = digit × value of its place") and labels naming the
+ * chart's own digits by column ("ones 9,   tens 8,   hundreds 4"), every one of them true.
+ */
 interface ChartOpts {
   worthLabels?: boolean;
+  grade4?: boolean;
 }
 
 function chartLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number, opts: ChartOpts = {}): LivingLesson<PlaceScene> | null {
@@ -202,6 +210,7 @@ function chartLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answere
   const read = (w: Written): Reading => {
     const text = w.text.trim();
     if (w.label && opts.worthLabels && worthLabel(text)) return { kind: 'skip' };
+    if (w.label && opts.grade4 && (!/\d/.test(text) || seatLabel(text, digits))) return { kind: 'skip' };
     if (w.label) {
       const face = /^Face value of (\d) = (\d)$/i.exec(text);
       if (face && face[1] === face[2]) {
@@ -566,4 +575,222 @@ function extremeLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answe
     return assembleLesson(beats, scene, { beat: w.beat + 1, op: 0 });
   }
   return null;
+}
+
+// ── 5. Grade 4 shapes ────────────────────────────────────────────────────────
+//
+// Design/living-maths/G4-PLAN.md, Phase 2. Tried only for Grade 4 questions and only when
+// every shape above makes nothing, so no Grade 5 scene changes.
+//   - A small sum ("63 + 6 = ?", "44 − 16 = ?"): the lesson splits it into tens and ones; the
+//     scene works it in the tens and ones columns, from the question line to the answer line.
+//     Every line the lesson writes in between must be a true line of whole numbers (its tens
+//     and ones working), so the scene stands in for nothing but that working.
+//   - Which option has a given digit sum, as Grade 4 lessons write it: "Which number has a digit
+//     sum of 11?", then each option as a label and its digits added.
+//   - The chart, stepping over labels that only name the columns.
+//   - The greatest or smallest number from given digits ("largest 4-digit number", with or
+//     without odd or even).
+
+/** "ones 9,   tens 8,   hundreds 4,   thousands 2": every column named holds that digit of the chart. */
+function seatLabel(text: string, digits: Array<{ digit: number; place: number }>): boolean {
+  const parts = text.split(',').map((p) => p.trim()).filter(Boolean);
+  if (parts.length === 0) return false;
+  return parts.every((p) => {
+    const m = /^([a-z]+(?:[\s-][a-z]+)?)\s+(\d)$/i.exec(p);
+    if (!m) return false;
+    const place = COLUMN_WORTH[m[1].toLowerCase().replace(/s$/, '')];
+    if (place === undefined) return false;
+    const cell = digits.find((d) => d.place === place);
+    return !!cell && cell.digit === Number(m[2]);
+  });
+}
+
+function grade4Lesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  return smallSumLesson(questionId, beats, keyed, answered)
+    ?? digitSumOfLesson(questionId, beats, keyed, answered)
+    ?? chartLesson(questionId, beats, keyed, answered, { worthLabels: true, grade4: true })
+    ?? arrangeG4Lesson(questionId, beats, keyed, answered)
+    ?? mostG4Lesson(questionId, beats, keyed, answered)
+    ?? changeLesson(questionId, beats, keyed, answered);
+}
+
+/** A list of plain numbers: "0.5, 0.05, 0.55, 0.505", "0.007    0.07    7.07    0.70", "0.5 or 0.05". */
+function numberList(text: string): Dec[] | null {
+  const items = text.trim().split(/\s*,\s*|\s{2,}|\s+or\s+/);
+  if (items.length < 2 || !items.every((x) => /^\d+(?:\.\d+)?$/.test(x))) return null;
+  const out = items.map((x) => parseDec(x));
+  return out.every((d) => !!d) ? (out as Dec[]) : null;
+}
+
+/**
+ * Which of three or more numbers is the greatest or smallest, as Grade 4 lessons ask it:
+ * "Greatest: 0.5, 0.05, 0.55, 0.505 ?", or "Which is the smallest?" with the options on the next
+ * label. The scene starts on the beat after the question's own lines.
+ */
+function mostG4Lesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  if (answered < 0) return null;
+  const labels = writesOf(beats).filter((w) => w.label && w.beat < answered);
+  for (let i = 0; i < labels.length; i++) {
+    const t = labels[i].text.trim();
+    const m = /^(?:Which is (?:the )?)?(greatest|greater|largest|biggest|smallest|smaller|least)(?::\s*(.+?))?\s*\?$/i.exec(t);
+    if (!m) continue;
+    const word = m[1].toLowerCase();
+    const goal = /^(smallest|smaller|least)$/.test(word) ? 'smallest' : 'greatest';
+    let options = m[2] ? numberList(m[2]) : null;
+    let last = labels[i];
+    if (!m[2] && labels[i + 1] && labels[i + 1].beat === labels[i].beat) {
+      options = numberList(labels[i + 1].text);
+      last = labels[i + 1];
+    }
+    // The scene's words ("Here are the 3 numbers", "they all have 0", "the greatest") are for a
+    // list of three or more, so a two-number "which is greater" stays with the lesson.
+    if (!options || options.length < 3 || /^(greater|smaller)$/.test(word)) return null;
+    const scene = buildMostScene({ id: questionId, options, goal });
+    if (!sound(scene) || !eq(parseDec(scene.answer.value) as Dec, keyed)) return null;
+    if (last.beat + 1 > answered) return null;
+    return assembleLesson(beats, scene, { beat: last.beat + 1, op: 0 });
+  }
+  return null;
+}
+
+/**
+ * Change from a payment: "Rs.97 − Rs.72 = Rs.25", then the answer "Change = Rs.25". The lesson's
+ * beats before it (the bill worked out) play as written; the scene works the take-away in
+ * columns and ends on the key. Nothing but the answer may be written between the two.
+ */
+function changeLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  if (answered < 0) return null;
+  const writes = writesOf(beats).filter((w) => w.beat <= answered);
+  const money = (x: string) => x.replace(/Rs\.?\s*|₹\s*/g, '');
+  const at = writes.findIndex((w) => !w.label && /^(?:Rs\.?\s*|₹\s*)\d+ − (?:Rs\.?\s*|₹\s*)\d+ = (?:Rs\.?\s*|₹\s*)\d+$/.test(w.text.trim()));
+  if (at < 0) return null;
+  const a = parseArith(money(writes[at].text));
+  if (!a || a.op !== '−' || !eq(a.result, keyed)) return null;
+  // Then only the answer, naming the key.
+  const rest = writes.slice(at + 1);
+  if (rest.length !== 1) return null;
+  const end = beats[rest[0].beat].board?.[rest[0].op];
+  if (!end || end.op !== 'write' || end.tone !== 'answer') return null;
+  const said = /^(?:Change\s*=\s*)?(?:Rs\.?\s*|₹\s*)(\d+)$/i.exec(rest[0].text.trim());
+  if (!said || !eq(parseDec(said[1]) as Dec, keyed)) return null;
+  const small = smallSum('−', a.terms);
+  const scene = buildColumnScene({ id: questionId, op: '−', terms: a.terms, ...(small ? { small: true } : {}) });
+  if (!sound(scene) || !eq(parseDec(scene.answer.value) as Dec, keyed)) return null;
+  return assembleLesson(beats, scene, { beat: writes[at].beat, op: writes[at].op });
+}
+
+/** A line of whole numbers with + and −, every part worth the same: "63 = 60 + 3", "3 + 6 = 9". */
+function trueWholeLine(text: string): boolean {
+  const parts = text.replace(/\s+/g, ' ').trim().split(' = ');
+  if (parts.length < 2) return false;
+  const worth = (p: string): bigint | null => {
+    const m = /^\d+(?: [+−] \d+)*$/.exec(p.trim());
+    if (!m) return null;
+    const bits = p.trim().split(' ');
+    let v = BigInt(bits[0]);
+    for (let i = 1; i < bits.length; i += 2) v = bits[i] === '+' ? v + BigInt(bits[i + 1]) : v - BigInt(bits[i + 1]);
+    return v;
+  };
+  const vs = parts.map(worth);
+  return vs.every((v) => v !== null && v === vs[0]);
+}
+
+function smallSumLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  if (answered < 0) return null;
+  const writes = writesOf(beats).filter((w) => w.beat <= answered);
+  const first = writes[0];
+  if (!first || first.label) return null;
+  const q = /^(\d+) ([+−]) (\d+) = \?$/.exec(first.text.trim());
+  if (!q) return null;
+  const op = q[2] as ColumnOp;
+  const terms = [parseDec(q[1]), parseDec(q[3])];
+  if (terms.some((t) => !t)) return null;
+  // The answer line: the same sum, coming to the key.
+  const last = writes[writes.length - 1];
+  const lastOp = beats[last.beat].board?.[last.op];
+  if (last === first || last.label || !lastOp || lastOp.op !== 'write' || lastOp.tone !== 'answer') return null;
+  const a = parseArith(last.text);
+  if (!a || a.op !== op || a.terms.length !== 2 || !eq(a.terms[0], terms[0] as Dec) || !eq(a.terms[1], terms[1] as Dec) || !eq(a.result, keyed)) return null;
+  // In between: only the lesson's own tens-and-ones working, every line true.
+  if (!writes.slice(1, -1).every((w) => !w.label && trueWholeLine(w.text))) return null;
+  const scene = buildColumnScene({ id: questionId, op, terms: terms as Dec[], small: true });
+  if (!sound(scene) || !eq(parseDec(scene.answer.value) as Dec, keyed)) return null;
+  return assembleLesson(beats, scene, { beat: first.beat, op: first.op });
+}
+
+/** "Which number has a digit sum of 11?", then each option as a label, then its digits added. */
+function digitSumOfLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  if (answered < 0) return null;
+  const writes = writesOf(beats).filter((w) => w.beat <= answered);
+  const ask = writes.findIndex((w) => w.label && /\bdigit sum of (\d+)\b/i.test(w.text));
+  if (ask < 0) return null;
+  const target = Number((/\bdigit sum of (\d+)\b/i.exec(writes[ask].text) as RegExpExecArray)[1]);
+  const options: string[] = [];
+  let pending: string | null = null;
+  let start: Written | null = null;
+  for (const w of writes.slice(ask + 1)) {
+    const op = beats[w.beat].board?.[w.op];
+    const isAnswer = !!op && op.op === 'write' && op.tone === 'answer';
+    if (isAnswer) {
+      // The answer line names the key, and nothing is left untried.
+      if (w !== writes[writes.length - 1] || pending !== null) return null;
+      const said = parseDec(w.text.trim());
+      if (!said || !/^\d[\d,]*$/.test(w.text.trim()) || !eq(said, keyed)) return null;
+      continue;
+    }
+    if (w.label) {
+      // An option, written before its digits are added.
+      if (pending !== null || !/^\d+$/.test(w.text.trim())) return null;
+      pending = w.text.trim();
+      if (!start) start = w;
+      continue;
+    }
+    const line = digitSumLine(w.text);
+    if (!line) return null;
+    // The first option may be named only in words; every other one is written first.
+    if (pending === null && options.length > 0) return null;
+    if (pending !== null && pending !== line.number) return null;
+    if (!start) start = w;
+    options.push(line.number);
+    pending = null;
+  }
+  if (!start || options.length < 2 || new Set(options).size !== options.length) return null;
+  const nums = options.map((o) => parseDec(o));
+  if (nums.some((n) => !n)) return null;
+  const scene = buildPickScene({ id: questionId, options: nums as Dec[], target, order: options.map((_, i) => i) });
+  if (!sound(scene) || !eq(parseDec(scene.answer.value) as Dec, keyed)) return null;
+  return assembleLesson(beats, scene, { beat: start.beat, op: start.op });
+}
+
+/** "Digits 7, 0, 3, 5: largest 4-digit number = ?", "Digits 5, 3, 8, 1: largest 4-digit EVEN number = ?". */
+function arrangeG4Lesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  if (answered < 0) return null;
+  const writes = writesOf(beats).filter((w) => w.beat <= answered);
+  const asked = writes.find((w) => w.label);
+  if (!asked) return null;
+  const m = /^Digits:?\s+(\d(?:,\s*\d)+):\s+(greatest|largest|smallest)\s+(?:(\d)-digit\s+)?(?:(odd|even)\s+)?number\s*=\s*\?$/i.exec(asked.text.trim());
+  if (!m) return null;
+  const digits = m[1].split(/,\s*/).map(Number);
+  if (m[3] && Number(m[3]) !== digits.length) return null;
+  const goal = m[2].toLowerCase() === 'smallest' ? 'smallest' : 'greatest';
+  const parity = m[4] ? (m[4].toLowerCase() as 'odd' | 'even') : undefined;
+  // Everything the lesson writes up to its answer is the number filling up ("7   5   3   _"), a
+  // comparison with another choice, or the answer itself.
+  const startBeat = asked.beat + 1;
+  if (startBeat > answered) return null;
+  const made = buildArrangeScene({ id: questionId, digits, goal, ...(parity ? { parity } : {}), ends: 'answer' });
+  if (!sound(made) || !eq(parseDec(made.answer.value) as Dec, keyed)) return null;
+  const answer = made.answer.value;
+  const ok = writes.filter((w) => w !== asked).every((w) => {
+    const t = w.text.trim();
+    if (/^(?:[\d_]\s+)+[\d_]$/.test(t)) {
+      // The number filling up: each digit written sits where the scene puts it.
+      const seats = t.split(/\s+/);
+      return seats.length === answer.length && seats.every((d, i) => d === '_' || d === answer.charAt(i));
+    }
+    const op = beats[w.beat].board?.[w.op];
+    return !!op && op.op === 'write' && op.tone === 'answer' && !!parseDec(t) && eq(parseDec(t) as Dec, keyed);
+  });
+  if (!ok) return null;
+  return assembleLesson(beats, made, { beat: startBeat, op: 0 });
 }
