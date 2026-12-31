@@ -172,6 +172,17 @@ export function parseMoreGiven(givens: string[], written: string[], opening: str
   }
 
   // A whole found from a part.
+  // Grade 4: "3/5 of the class = 18 girls" (the whole), "Read 2/7 of the book. 150 pages left." (the whole, from the rest).
+  m = new RegExp(`^${NUM}/${NUM} of the ([a-z]{3,15}) = ${NUM} ([a-z]{3,15})$`).exec(a);
+  if (m && givens.length === 1 && Number(m[1]) < Number(m[2])) {
+    return { shape: 'whole', d: Number(m[2]), shown: [], known: { n: Number(m[1]), value: Number(m[4]), rest: false }, ask: { kind: 'whole' } };
+  }
+  m = new RegExp(`^Read ${NUM}/${NUM} of the ([a-z]{3,15})\\. ${NUM} ([a-z]{3,15}) left\\.$`).exec(a);
+  if (m && givens.length === 1 && Number(m[1]) < Number(m[2])) {
+    const n = Number(m[1]);
+    const d = Number(m[2]);
+    return { shape: 'whole', d, shown: [{ label: 'read', n }], known: { n: d - n, value: Number(m[4]), rest: true }, ask: { kind: 'whole' } };
+  }
   m = new RegExp(`^${NUM}/${NUM} of a number = ${NUM}\\. Half of it = \\?$`).exec(a);
   if (m && givens.length === 1) return { shape: 'whole', d: Number(m[2]), shown: [], known: { n: Number(m[1]), value: Number(m[3]), rest: false }, ask: { kind: 'divide', by: 2 } };
   m = new RegExp(`^${NUM}/${NUM} full\\. ${NUM} litres more will fill it\\.$`).exec(a);

@@ -341,11 +341,15 @@ function wholeLines(id: string, q: Q<'whole'>, keyed: SymToken, brace?: string):
   });
   const lines: FracLine[] = [];
   const isWater = shown.length === 1 && shown[0].label === 'full';
+  // Grade 4: "Read 2/7 of the book": the part named is the pages read.
+  const isRead = shown.length === 1 && shown[0].label === 'read';
   const partsWord = (n: number) => (n === 1 ? '1 part' : `${n} parts`);
   const named = isWater
     ? `${partsWord(shown[0].n)} full of water`
+    : isRead ? `${partsWord(shown[0].n)} read`
     : listed(shown.map((p) => `${partsWord(p.n)} for ${p.label.toLowerCase()}`));
-  const namedWho = isWater ? 'the water' : listed(shown.map((p) => p.label.toLowerCase()));
+  const namedWho = isWater ? 'the water' : isRead ? 'the pages read' : listed(shown.map((p) => p.label.toLowerCase()));
+  const fills = isWater || isRead ? 'fill' + (isWater ? 's' : '') : 'use';
   lines.push(line('picture', [N(known.value)], [{
     say: known.rest
       ? `The whole is ${d} equal parts: ${named}. The other ${known.n === 1 ? 'part is' : known.n + ' parts are'} ${known.value}.`
@@ -355,10 +359,10 @@ function wholeLines(id: string, q: Q<'whole'>, keyed: SymToken, brace?: string):
   let asks = 0;
   if (known.rest) {
     const ask1 = chooseNumbers(id + ':rest', known.n, [sum, known.value, d], {
-      prompt: `${cap(namedWho)} ${isWater ? 'fills' : 'use'} ${sum} of the ${d} parts. How many parts are left?`,
+      prompt: `${cap(namedWho)} ${fills} ${sum} of the ${d} parts. How many parts are left?`,
       ifNot: shown.length > 1
         ? `${cap(namedWho)} use ${shown.map((p) => p.n).join(' + ')}, which is ${sum} parts. Out of ${d} parts, that leaves ${known.n}.`
-        : `${cap(namedWho)} ${isWater ? 'fills' : 'use'} ${sum} parts. Out of ${d} parts, that leaves ${known.n}.`,
+        : `${cap(namedWho)} ${fills} ${sum} parts. Out of ${d} parts, that leaves ${known.n}.`,
     });
     if (!ask1) return null;
     asks++;
