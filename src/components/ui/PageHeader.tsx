@@ -21,6 +21,8 @@ import AvatarLink from '@/components/shell/AvatarLink';
 //     so the header then stays pinned at the top on a strip of canvas.
 //     The `right` slot was written for the ink bar (white text), so from `tab` it
 //     sits in a small ink chip and keeps reading well without any page changing.
+//     A New chat button (Button variant onInk) there follows the --onink-* look
+//     variables: the ink chip in Notebook, a plain secondary button on the paper in Adventure.
 //
 //   <PageHeader title="Learn" subtitle="Pick something new to learn" avatar />
 //   <PageHeader title="Fractions" backHref="/learn" />
@@ -110,7 +112,7 @@ export default function PageHeader({
         ) : null}
       </div>
       {pinned ? (
-        <div className="shrink-0 flex items-center tab:bg-night tab:[--focus-ring:var(--color-focus-ring-dark)] tab:[--sparky-line:white] tab:rounded-control tab:min-h-[48px] tab:px-3 tab:py-1.5">
+        <div className="ui-header-slot shrink-0 flex items-center tab:bg-night tab:[--focus-ring:var(--color-focus-ring-dark)] tab:[--sparky-line:white] tab:rounded-control tab:min-h-[48px] tab:px-3 tab:py-1.5">
           {right}
         </div>
       ) : null}
