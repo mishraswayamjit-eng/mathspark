@@ -6,7 +6,9 @@ import Glyph, { type GlyphValue } from './Glyph';
 
 // What a screen shows when there is nothing to list yet: Sparky (or a drawn
 // icon), one friendly line, and one thing to do about it. Never a bare grey
-// sentence. A white card with a dashed outline ("not yet", as in the mock-ups).
+// sentence. A white card with a dashed outline ("not yet", as in the mock-ups),
+// in both looks: the dashed outline is a meaning, not decoration. The icon's
+// disc has an ink ring in Notebook and none in Adventure.
 //
 //   <EmptyState title="No practice yet" line="Try a few questions." action={{ label: 'Start practising', href: '/practice' }} />
 //   <EmptyState title="Nothing saved" icon="book" bare />
@@ -38,7 +40,7 @@ export default function EmptyState({ title, line, mood = 'encouraging', icon, ac
     >
       {icon ? (
         <span
-          className="w-[72px] h-[72px] rounded-full bg-soft border-2 border-line-strong grid place-items-center text-ink [--icon-fill:var(--color-sparky)]"
+          className="w-[72px] h-[72px] rounded-full bg-soft border-outline border-line-strong grid place-items-center text-ink [--icon-fill:var(--color-sparky)]"
           aria-hidden="true"
         >
           <Glyph value={icon} size={40} />

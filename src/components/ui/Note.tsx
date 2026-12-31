@@ -3,7 +3,9 @@ import Sparky, { type SparkyMood } from '@/components/Sparky';
 
 // The sticky note: yellow paper with one folded corner, for tips and for what
 // Sparky says (home.html "Sparky says", the laptop sidebar tip). It is help,
-// so it uses the hint colours (hint ink on hint yellow, 8.3 : 1).
+// so it uses the hint colours (hint ink on hint yellow, 8.3 : 1). In Adventure
+// the same note is a white speech card (ink on white, the soft card shadow, no
+// fold, no tape, Nunito for `hand`): the --note-* look variables on `.note`.
 //
 //   <Note title="Sparky says" sparky="hello">You solved 8 equations yesterday.</Note>
 //   <Note tape>Little and often wins.</Note>

@@ -21,7 +21,8 @@ import { topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicC
 // Picture: `topic` draws the topic's sticker (its icon on the family colour);
 // otherwise `icon` (a drawn icon name or an element) or `emoji` sits in a tile.
 // `pop` is the one emphasised row on a screen (ink outline, hard shadow, and an
-// indigo "go" square instead of the chevron).
+// indigo "go" square instead of the chevron). In Adventure rows have no outline
+// and a soft shadow, the pop row the gold ring, the go square a bottom edge.
 
 export type RowTone = 'neutral' | 'success' | 'strong' | 'hint' | 'retry' | 'action' | 'topic';
 
@@ -69,13 +70,14 @@ const TONE: Record<RowTone, string> = {
 
 /**
  * A small label in a pill: "Watched", "New", "Mastered". 13px, weight 800,
- * sentence case. Tones keep their meaning (success = done right, hint = help,
+ * sentence case. Outlined in Notebook; a filled pill with no outline (and the
+ * same size) in Adventure. Tones keep their meaning (success = done right, hint = help,
  * retry = not quite); `topic` takes the family colour it sits in.
  */
 export function StatusPill({ label, tone = 'neutral', icon }: { label: string; tone?: RowTone; icon?: GlyphValue }) {
   return (
     <span
-      className={`shrink-0 inline-flex items-center gap-1 rounded-full border-2 px-2.5 py-0.5 text-caption font-extrabold whitespace-nowrap [--icon-fill:transparent] ${TONE[tone]}`}
+      className={`shrink-0 inline-flex items-center gap-1 rounded-full border-outline px-[calc(12px-var(--outline-width))] py-[calc(4px-var(--outline-width))] text-caption font-extrabold whitespace-nowrap [--icon-fill:transparent] ${TONE[tone]}`}
     >
       {icon ? <Glyph value={icon} size={16} /> : null}
       {label}
@@ -104,11 +106,18 @@ export default function ListRow({
   const tappable = !disabled && (href !== undefined || onClick !== undefined);
   const fam: TopicFamily | null = family ?? (topic !== undefined ? topicFamily(topic) : null);
   const frame = [
-    'w-full text-left flex items-center gap-3 rounded-card border-2 px-4 py-3 min-h-[64px]',
+    'w-full text-left flex items-center gap-3 rounded-card px-4 py-3 min-h-[64px]',
     fam ? topicFamilyClasses(fam).scope : '',
     // Disabled is flat, not faded (as Button): a soft fill and the dashed
     // "not yet" outline, with the words at full strength so they stay readable.
-    disabled ? 'bg-soft border-dashed border-line' : pop ? 'bg-card border-line-strong shadow-hard' : 'bg-card border-line',
+    // Otherwise the surface outline (2px, none in Adventure) and the card's
+    // shadow (none in Notebook, soft in Adventure); pop: the ink offset, or the
+    // gold ring in Adventure.
+    disabled
+      ? 'border-2 bg-soft border-dashed border-line'
+      : pop
+        ? 'border-outline bg-card border-line-strong ui-row-pop'
+        : 'border-outline bg-card border-line shadow-card',
     tappable ? 'hover:border-line-strong transition-[border-color,transform] duration-150 active:scale-[0.98]' : '',
     className,
   ]
@@ -134,7 +143,7 @@ export default function ListRow({
   } else if (icon || emoji) {
     lead = (
       <span
-        className={`w-12 h-12 rounded-tile border-2 border-line flex items-center justify-center shrink-0 text-ink ${tileClass}`}
+        className={`w-12 h-12 rounded-tile border-outline border-line flex items-center justify-center shrink-0 text-ink ${tileClass}`}
         aria-hidden="true"
       >
         <Glyph value={icon || emoji} size={28} />
@@ -161,7 +170,7 @@ export default function ListRow({
       {end !== undefined ? (
         end
       ) : tappable && pop ? (
-        <span className="shrink-0 w-11 h-11 rounded-tile bg-action text-white border-2 border-[color:var(--fill-outline)] grid place-items-center [--icon-fill:transparent]">
+        <span className="shrink-0 w-11 h-11 rounded-tile bg-action text-white border-2 border-[color:var(--fill-outline)] grid place-items-center ui-edge-soft [--btn-edge:var(--color-action-edge)] [--icon-fill:transparent]">
           <Icon name="arrow-right" size={22} />
         </span>
       ) : tappable ? (

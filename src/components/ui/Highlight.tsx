@@ -11,7 +11,8 @@ import type { ReactNode } from 'react';
 //
 // Short words use the blob (`.hl`, does not wrap); `wrap` uses the flat band
 // (`.hlw`) that breaks across lines. The wipe only plays when the child has not
-// asked for less motion. Highlighter goes behind ink text only.
+// asked for less motion. Highlighter goes behind ink text only. In Adventure the
+// stroke is gold and lies straight (--tilt 0).
 
 export interface HighlightProps {
   children: ReactNode;

@@ -2,7 +2,8 @@ import { masteryBand, MASTERY_BANDS, type MasteryBandId } from '@/lib/masteryBan
 import { topicFamily, topicFamilyClasses, type TopicFamily } from '@/data/topicColors';
 
 // How well a child knows a topic, as five pencil-shaded dots plus the word
-// (home.html topic cards). The band, and so the word, always comes from
+// (home.html topic cards). In Adventure the dots are solid pebbles in the family
+// colour with a darker bottom edge (the `.dots` look variables). The band, and so the word, always comes from
 // masteryBand() (src/lib/masteryBand.ts): screens never pick thresholds.
 // Inside a topic, the dots and the word are in the family colour (deep for the
 // word); without one they are ink.
