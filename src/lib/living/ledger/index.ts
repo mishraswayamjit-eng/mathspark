@@ -21,7 +21,8 @@ export const LEDGER_SAMPLES = [
   'G5A_PROFITLOSS_006',
   'AIGEN_grade5_2d5f2d51-7ff9-4342-874b-8b380c7e73c1',
   'AIGEN_grade5_5887181f-13ce-4930-b289-b05daac11269',
-  'AIGEN_grade5_25704843-c4e8-4316-aaf9-96a65deb53e6',
+  // The diyas: one item at two prices, each part with its own value and its count over it.
+  'AIGEN_grade5_476ac6ba-4ad0-44ee-8aef-8f33382e2ac3',
   'AIGEN_grade5_a7e98512-d056-4594-b61d-175eac6373cd',
   'EXT_G5_FP_2021_002',
   'EXT_G5_FP_2022_011',

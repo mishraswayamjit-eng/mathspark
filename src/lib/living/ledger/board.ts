@@ -4,7 +4,7 @@
  */
 
 import type { Cursor } from '../scene';
-import type { LayoutState } from './layout';
+import type { BarRow, ChipGeom, LayoutState } from './layout';
 import type { LedgerFrame, LedgerScene } from './types';
 
 export interface LedgerState {
@@ -84,6 +84,11 @@ export function ledgerStateAt(scene: LedgerScene, cursor: Cursor): LedgerState {
 export function ledgerFinal(scene: LedgerScene): LedgerState {
   const line = scene.lines.length - 1;
   return ledgerStateAt(scene, { line, frame: scene.lines[line].frames.length - 1 });
+}
+
+/** The chips drawn on a bar row now: written by a frame, and their part already in its bar. */
+export function chipsDrawn(st: LedgerState, row: BarRow): ChipGeom[] {
+  return row.chips.filter((g) => st.chips.has(g.chip) && st.added.has(g.item));
 }
 
 /** What layout needs from a state. */

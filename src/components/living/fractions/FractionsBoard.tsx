@@ -36,6 +36,9 @@
  *   side    the lesson stage on a wide box: the wall on the left (symbols and strips),
  *           the written working on the right (each row's working note and symbol, then
  *           the statements, the answer and the check), the newest line largest.
+ * When a plumb line compares a bar of more than one whole, every bar is laid on one scale long
+ * enough for the longest, a bar past one whole going on along the same line past its "1" mark
+ * (src/lib/living/fractions/wall.ts); otherwise a second whole sits under the first.
  * In every layout pieces are placed in the board's own coordinates: whatever is measured
  * on screen is divided by the board's measured scale (`boxOf`), so moves land in the
  * right place at any size and after a resize. The line just written is marked with the
@@ -48,7 +51,8 @@ import Tape, { TapeBrace, TAPE_HEIGHT_PX } from '@/components/living/tape/Tape';
 import type { LivingBoardProps } from '@/components/living/boardViews';
 import { cardClass } from '@/components/ui/Card';
 import { topicFamilyClasses } from '@/data/topicColors';
-import { fracBoardAt, pictureAt, pictureValue, pieceRuns, tapeBarsOf } from '@/lib/living/fractions/board';
+import { fracBoardAt, pictureAt, pieceRuns } from '@/lib/living/fractions/board';
+import { oneMark, shadingEnd, wallMode, wallReach, wallTapes, type WallMode } from '@/lib/living/fractions/wall';
 import type { BarPicture, Breakage, FracAsk, FracLine, FractionsScene, Picture, SymToken } from '@/lib/living/fractions/types';
 import { toNumber } from '@/lib/living/build/rational';
 
@@ -59,7 +63,7 @@ const GAP = 6;
 const PAD = 8;
 const TAPE_BORDER = 2;
 /** The strip a written line is pinned in at the foot of the board, when the camera cannot show it in place. */
-const PIN_H = 42;
+const PIN_H = 54;
 /** Below the rows kept in view while a line is pinned: room for a plumb line's dot, then nothing. */
 const PIN_CLEAR = 9;
 
@@ -80,6 +84,8 @@ const STAGE_PIN_PX = 30;
 const BOARD_PX = 44;
 const STAGE_PX = 30;
 const LEAST_PX = 20;
+/** The "1" mark's label on a bar laid past one whole, on the stage (board px; enlarged by z on screen). */
+const ONE_STAGE_PX = 16;
 /** The working column beside the wall. */
 const COL_PAD = 14;
 const COL_GAP = 12;
@@ -122,22 +128,24 @@ const COLUMN_H = 288;
  * practice sheet, the dev gallery) always gives a compact board 288px high; the lesson
  * stage gives a tall board, or from 1180px a height cut to the screen.
  */
-function geometry(w: number, h: number, size: 'tall' | 'compact', boardH: number): Geo {
+function geometry(w: number, h: number, size: 'tall' | 'compact', boardH: number, reach: number): Geo {
   const onStage = size === 'tall' || (boardH > 0 && Math.round(boardH) !== COLUMN_H);
+  // The scale's length is `reach` wholes (1, unless bars are laid on one line past a whole).
   if (!onStage || w < 480) {
     // Phone size, as it always was: one whole as wide as the screen allows, up to 300px.
-    return { mode: 'column', w, h, z: 1, designW: w, wallW: w, colW: 0, wholePx: Math.max(160, Math.min(300, tapeRoom(w))) };
+    const line = reach > 1 ? Math.max(160, tapeRoom(w)) : Math.max(160, Math.min(300, tapeRoom(w)));
+    return { mode: 'column', w, h, z: 1, designW: w, wallW: w, colW: 0, wholePx: line / reach };
   }
   if (w < SIDE_FROM) {
     const z = clamp(w / STACK_DESIGN_W, MIN_Z, MAX_Z);
     const designW = w / z;
-    return { mode: 'stack', w, h, z, designW, wallW: w, colW: 0, wholePx: Math.max(160, tapeRoom(designW)) };
+    return { mode: 'stack', w, h, z, designW, wallW: w, colW: 0, wholePx: Math.max(160, tapeRoom(designW)) / reach };
   }
   const colW = Math.round(clamp(w * 0.38, 236, 420));
   const wallW = w - colW - COL_GAP - COL_PAD;
   const z = clamp(wallW / SIDE_DESIGN_W, MIN_Z, MAX_Z);
   const designW = wallW / z;
-  return { mode: 'side', w, h, z, designW, wallW, colW, wholePx: Math.max(150, tapeRoom(designW)) };
+  return { mode: 'side', w, h, z, designW, wallW, colW, wholePx: Math.max(150, tapeRoom(designW)) / reach };
 }
 
 /** How wide a run of symbols is, in ems of its type (generous, so a line that is said to fit does). */
@@ -216,7 +224,12 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
 
   const state = useMemo(() => fracBoardAt(scene, cursor), [scene, cursor]);
   const ghost = useMemo(() => ghostOf(scene, state.current, miss), [scene, state.current, miss]);
-  const geo = useMemo(() => geometry(room.w, room.h, size, room.boardH), [room.w, room.h, room.boardH, size]);
+  // Bars on one scale (a comparison past one whole) or a second whole stacked under the first.
+  const laid = useMemo((): { mode: WallMode; reach: number } => {
+    const m = wallMode(scene);
+    return { mode: m, reach: toNumber(wallReach(scene, m)) };
+  }, [scene]);
+  const geo = useMemo(() => geometry(room.w, room.h, size, room.boardH, laid.reach), [room.w, room.h, room.boardH, size, laid.reach]);
   const { mode, z, wholePx } = geo;
   const stage = mode !== 'column';
   const side = mode === 'side';
@@ -279,16 +292,14 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       return e;
     };
 
-    /** Where a bar's shading ends: the tape (whole) it ends on and the x there. */
-    const reachAt = (row: number, value: number): { x: number; tape: Box } | null => {
-      const tapes = qa(`[data-pic="${row}"] [data-tape]`);
-      const w = value > 1 && tapes.length > 1 ? 1 : 0;
-      const tape = tapes[w];
+    /** Where a bar's shading ends, as the wall lays it (wall.ts): the tape it ends on and the x there. */
+    const reachAt = (sel: string, p: BarPicture): { x: number; tape: Box } | null => {
+      const end = shadingEnd(p, laid.mode);
+      const tape = qa(sel)[end.tape];
       if (!tape) return null;
       const inner = tape.querySelector<HTMLElement>('[data-part]')?.parentElement;
       const b = boxOf(inner ?? tape);
-      const frac = value - w;
-      return { x: b.x + TAPE_BORDER + frac * wholePx, tape: b };
+      return { x: b.x + TAPE_BORDER + toNumber(end.at) * wholePx, tape: b };
     };
 
     /** A plumb line from the end of `r1`'s shading down through `r2` (or a ghost row). */
@@ -296,19 +307,18 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       const p1 = state.lines[r1]?.picture;
       const p2 = pic2 ?? state.lines[r2]?.picture;
       if (!p1 || !p2 || p1.kind !== 'bar' || p2.kind !== 'bar') return [];
-      const v1 = toNumber(pictureValue(p1));
-      const v2 = toNumber(pictureValue(p2));
-      const a = reachAt(r1, v1);
+      // The line falls at the end of the first bar's shading; the second bar's shading ends where
+      // its value is. Both on one scale (wall.ts: a comparison past one whole is laid on one line).
+      const a = reachAt(`[data-pic="${r1}"] [data-tape]`, p1);
       const sel = ghostRow ? `[data-ghost] [data-tape]` : `[data-pic="${r2}"] [data-tape]`;
-      const tapes2 = qa(sel);
-      const t2 = tapes2[v1 > 1 && tapes2.length > 1 ? 1 : 0];
-      if (!a || !t2) return [];
-      const b2 = boxOf(t2);
+      const e2 = reachAt(sel, p2);
+      if (!a || !e2) return [];
+      const b2 = e2.tape;
       const colour = claim === 'same' ? 'var(--color-success)' : claim === 'greater' ? 'var(--color-action)' : 'var(--color-retry)';
       const out: SVGElement[] = [];
       if (claim !== 'same') {
         // The gap between where the second row's shading ends and the line.
-        const end2 = b2.x + TAPE_BORDER + (v2 > 1 ? v2 - 1 : v2) * wholePx;
+        const end2 = e2.x;
         const x0 = Math.min(end2, a.x);
         const w = Math.abs(a.x - end2);
         if (w > 1) {
@@ -329,6 +339,26 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       out.push(svgEl('circle', { cx: a.x, cy: down ? y2 + 2 : y2 - 2, r: 4, fill: colour }));
       return out;
     };
+
+    // A check on bars laid past one whole (taller rows) whose compared rows are too far apart to
+    // show above the pinned line: the notes over the rows between them fold away for this move,
+    // so both compared bars are in view. Done before anything is measured; back on the next move.
+    qa('[data-note-row]').forEach((el) => { el.style.display = ''; });
+    const luRows = frame?.lineUp?.rows;
+    if (luRows && pinnable && !side && laid.mode === 'line') {
+      const lo = Math.min(...luRows);
+      const hi = Math.max(...luRows);
+      const top = q(`[data-row="${lo}"]`);
+      const end = q(`[data-row="${hi}"]`);
+      const viewH = stage ? (wallRef.current?.clientHeight ?? root.clientHeight) / z : root.clientHeight;
+      const footH = (stage ? (STAGE_PIN_H + 14) / z : PIN_H) - 2;
+      if (top && end && boxOf(end).y + boxOf(end).h - boxOf(top).y > viewH - 22 - footH) {
+        qa('[data-note-row]').forEach((el) => {
+          const l = Number(el.dataset.noteRow);
+          if (l >= lo && l <= hi) el.style.display = 'none';
+        });
+      }
+    }
 
     // The board as it stands: plumb lines, the ghost's plumb line.
     const lineMarks: Array<{ els: SVGElement[]; isNew: boolean }> = [];
@@ -371,8 +401,24 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       let y = Math.min(0, stageH - 14 - foot - bottom);
       if (top + y < 8 && bottom - top <= stageH - 22 - foot) y = 8 - top;
       y = Math.min(0, y);
+      // The rows compared still too tall to show above the pinned line (a bar laid past one
+      // whole makes its row taller): on the stage the camera steps back, just enough for both
+      // to be in view, never so far that a number in the wall reads under LEAST_PX on screen.
+      const y0 = y;
+      let s = 1;
+      if (foot > 0 && stage && bottom - top > stageH - 22 - foot) {
+        const room = stageH - foot - 8;
+        // The smallest number in the wall on the stage is the "1" mark's (ONE_STAGE_PX board px).
+        const least = LEAST_PX / (ONE_STAGE_PX * z);
+        s = Math.min(1, Math.max(least, room / (bottom - top)));
+        y = s * (bottom - top) <= room ? 4 - top * s : stageH - foot - 4 - bottom * s;
+      }
       // Pin only if the line really is out of view where the camera stops.
-      if (foot > 0 && cur.y + y >= 0 && cur.y + cur.h + y <= stageH) foot = 0;
+      if (foot > 0 && cur.y * s + y >= 0 && (cur.y + cur.h) * s + y <= stageH) {
+        foot = 0;
+        s = 1;
+        y = y0;
+      }
       // While a line is pinned, nothing below the rows kept in view shows above the strip
       // (a sliver of the answer's ring, the next row's note): the rows after them are hidden
       // and the board stops just under them, so older plumb lines end there too.
@@ -392,8 +438,11 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
           if (ring && frame?.ring) track(gsap.fromTo(ring, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.6, delay: 0.9, ease: 'back.out(1.8)' }));
         } else gsap.set(pin, { opacity: 1, y: 0 });
       }
-      if (forward && Math.abs(from - y) > 1) track(gsap.fromTo(board, { y: from }, { y, duration: 0.7, ease: 'power2.inOut' }));
-      else gsap.set(board, { y });
+      const fromS = Number(board.dataset.camS ?? 1);
+      board.dataset.camS = String(s);
+      if (forward && (Math.abs(from - y) > 1 || Math.abs(fromS - s) > 0.001)) {
+        track(gsap.fromTo(board, { y: from, scale: fromS, transformOrigin: '50% 0' }, { y, scale: s, duration: 0.7, ease: 'power2.inOut' }));
+      } else gsap.set(board, { y, scale: s, transformOrigin: '50% 0' });
     }
 
     // The written working beside the wall: the newest line in view.
@@ -603,10 +652,19 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
 
   // ── Drawing ──────────────────────────────────────────────────────────────
   const pictureView = (p: Picture, l: number): ReactNode => {
-    const bars = tapeBarsOf(p, `L${l}`);
+    const bars = wallTapes(p, `L${l}`, laid.mode);
+    const one = oneMark(p, laid.mode);
     return (
-      <div className="flex flex-col gap-[4px]">
+      <div className="relative flex flex-col gap-[4px]">
         {bars.map((b) => <Tape key={b.id} bar={b} pxPerUnit={wholePx} />)}
+        {one && (
+          // The "1" mark: where one whole ends on a bar that goes on past it.
+          <div data-one="" aria-hidden="true" className="flex flex-col items-center" style={{ position: 'absolute', left: TAPE_BORDER + toNumber(one) * wholePx - 20, top: -4, width: 40 }}>
+            <div className="rounded-full bg-ink" style={{ width: 3, height: TAPE_HEIGHT_PX + 2 * TAPE_BORDER + 8 }} />
+            <span className="font-extrabold leading-none text-ink" style={{ fontSize: stage ? ONE_STAGE_PX : LEAST_PX, marginTop: 1 }}>1</span>
+          </div>
+        )}
+        {one && <div aria-hidden="true" style={{ height: (stage ? ONE_STAGE_PX : LEAST_PX) + 2 }} />}
         {p.kind === 'groups' && p.brace && (
           <div className="pt-[2px]">
             <TapeBrace x={TAPE_BORDER} w={wholePx} label={p.brace} />
@@ -656,7 +714,7 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       return (
         <div key={l} data-row={l} style={style} aria-hidden={!s.reached}>
           {line.note && !side && (
-            <div className="flex h-[28px] items-end pb-[2px]" style={{ width: SYM_W + GAP + wholePx }}>
+            <div data-note-row={l} className="flex h-[28px] items-end pb-[2px]" style={{ width: SYM_W + GAP + wholePx }}>
               <div data-note={l} className="flex justify-end" style={{ width: SYM_W, visibility: s.noteShown ? 'visible' : 'hidden', opacity: l === state.current ? 1 : 0.75 }}>
                 <NoteView top={line.note.top} bottom={line.note.bottom} />
               </div>
@@ -714,7 +772,7 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
       <>
         {line.kind === 'check' && (stage
           ? <span className="font-extrabold text-ink-muted" style={{ fontSize: Math.max(13, px * 0.5) }}>Check</span>
-          : <span className="text-[12px] font-extrabold uppercase tracking-wide text-ink-muted">Check</span>)}
+          : <span className="font-extrabold text-ink-muted" style={{ fontSize: LEAST_PX }}>Check</span>)}
         {line.tokens.map((t, i) => {
           const ringed = ring && ring.token === i;
           if (!ringed) return <SymView key={i} t={t} size={px} />;
@@ -760,7 +818,7 @@ export default function FractionsBoard({ scene, cursor, cursorKey, animate, redu
         className={`flex items-center gap-[8px] rounded-[12px] border-2 px-[12px] font-display font-extrabold ${pinLine.kind === 'check' ? 'border-success/40 bg-success-soft text-success' : 'border-line bg-card text-ink'}`}
         style={{ height: stage ? STAGE_PIN_H : PIN_H }}
       >
-        {writtenTokens(pinLine, state.current, stage ? fitPx(tokensEm(pinLine.tokens) + 2.6, geo.w - 60, STAGE_PIN_PX) : 16)}
+        {writtenTokens(pinLine, state.current, stage ? fitPx(tokensEm(pinLine.tokens) + 2.6, geo.w - 60, STAGE_PIN_PX) : LEAST_PX)}
       </div>
     </div>
   );

@@ -49,10 +49,16 @@ export interface LedgerBar {
   total: Q;
 }
 
-/** A count the lesson works out ("200 − 20 = 180"), shown as a pill by its bar's name. */
+/**
+ * A count the lesson works out ("200 − 20 = 180"), shown as a pill in its bar's name row, over
+ * the part it counts. Only a count that is the count of one part is a chip ("180 × 9 = 1,620"
+ * uses it): a count that feeds other counts stays a line in the book.
+ */
 export interface LedgerChip {
   id: string;
   bar: string;
+  /** The part it counts: the item of `bar` whose line is this count × a price. The chip is drawn only over that part, once it is in its bar. */
+  item: string;
   n: number;
   /** "180 sold", "200 groups". */
   text: string;
@@ -133,7 +139,7 @@ export interface LedgerScene extends SceneBase {
   bars: LedgerBar[];
   chips: LedgerChip[];
   gap: LedgerGap;
-  /** One item's profit times a count: the card reads "25 × 4 = 100". */
+  /** One item's profit times a count: the card reads "25 × 4 = 100" (the count is said and on the card, not a chip). */
   perItem?: { n: number; margin: Q; total: Q };
   percent?: LedgerPercent;
   /** The card's text: "1% of ₹400 = ₹4", "100/400 = 1/4 = 25/100", "25 × 4 = 100". */

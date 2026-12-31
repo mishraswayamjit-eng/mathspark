@@ -6923,10 +6923,6 @@
   "node": "gr5_profitloss",
   "board": "bar"
  },
- "AIGEN_grade5_25704843-c4e8-4316-aaf9-96a65deb53e6": {
-  "node": "gr5_profitloss",
-  "board": "ledger"
- },
  "AIGEN_grade5_2d5f2d51-7ff9-4342-874b-8b380c7e73c1": {
   "node": "gr5_profitloss",
   "board": "ledger"
@@ -6956,10 +6952,6 @@
   "board": "ledger"
  },
  "AIGEN_grade5_49851824-fbc1-4794-a829-71d068159ba1": {
-  "node": "gr5_profitloss",
-  "board": "ledger"
- },
- "AIGEN_grade5_4dcb7702-59da-432e-915c-85533bac42ac": {
   "node": "gr5_profitloss",
   "board": "ledger"
  },
@@ -7024,10 +7016,6 @@
   "board": "ledger"
  },
  "AIGEN_grade5_a57920d9-6e92-421c-8bb8-f8a00003a578": {
-  "node": "gr5_profitloss",
-  "board": "ledger"
- },
- "AIGEN_grade5_a62bebf7-5b39-45ce-80e9-97533b52cf2a": {
   "node": "gr5_profitloss",
   "board": "ledger"
  },

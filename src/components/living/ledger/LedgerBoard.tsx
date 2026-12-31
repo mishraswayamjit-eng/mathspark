@@ -19,7 +19,7 @@ import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type Re
 import gsap from 'gsap';
 import type { LivingBoardProps } from '../boardViews';
 import * as R from '@/lib/living/build/rational';
-import { everyCursor, layoutState, ledgerStateAt, type LedgerState } from '@/lib/living/ledger/board';
+import { chipsDrawn, everyCursor, layoutState, ledgerStateAt, type LedgerState } from '@/lib/living/ledger/board';
 import { PHONE, QUIET, RING_PAD, layoutFor, textWidth, type LedgerLayout } from '@/lib/living/ledger/layout';
 import { money } from '@/lib/living/ledger/money';
 import type { LedgerBar, LedgerItem, LedgerScene } from '@/lib/living/ledger/types';
@@ -142,15 +142,13 @@ export default function LedgerBoard({ scene, cursor, cursorKey, animate, reduced
     const out = b.side === 'out';
     const len = R.toNumber(b.total) * lay.scale;
     const unknown = b.items.length === 0;
-    let at = lay.x0;
+    // Every part carries its value once it is in: inside it, or under it when it is too thin
+    // (placed by the layout, the same numbers the truth rules check).
     const parts = b.items.map((it: LedgerItem) => {
-      const w = R.toNumber(it.value) * lay.scale;
-      const x = at;
-      at += w;
-      if (!st.added.has(it.id)) return null;
-      const label = money(it.value) ?? '';
-      const named = it.label ? `${it.label} ${label}` : label;
-      const text = textWidth(named, lay.row) + 10 <= w ? named : textWidth(label, lay.row) + 10 <= w ? label : '';
+      const pc = r.pieces.find((p) => p.item === it.id);
+      if (!pc || !st.added.has(it.id)) return null;
+      const { x, w } = pc;
+      const text = pc.inside ? pc.text : '';
       const lit = st.hl.has(it.id);
       // The gap's wash, on the part of this bar past the shorter bar's end.
       const fill = out ? OUT_FILL : IN_FILL;
@@ -161,6 +159,8 @@ export default function LedgerBoard({ scene, cursor, cursorKey, animate, reduced
           className="absolute flex items-center justify-center overflow-hidden font-extrabold"
           style={{
             left: x, top: r.barY, width: w, height: r.barH, fontSize: lay.row,
+            // Centred in its room: clear of the drop line when the line falls through this part.
+            paddingLeft: pc.roomX - x, paddingRight: x + w - pc.roomX - pc.roomW,
             background: bg,
             borderTop: `2px solid ${out ? INK : IN_EDGE}`, borderBottom: `2px solid ${out ? INK : IN_EDGE}`,
             borderLeft: `2px solid ${out ? INK : IN_EDGE}`,
@@ -170,7 +170,17 @@ export default function LedgerBoard({ scene, cursor, cursorKey, animate, reduced
         </div>
       );
     });
-    const chip = scene.chips.filter((c) => c.bar === b.id && st.chips.has(c.id)).pop();
+    const callouts = r.calloutY === null ? [] : r.pieces.filter((pc) => !pc.inside && st.added.has(pc.item)).map((pc) => (
+      <div key={`v-${pc.item}`} {...newIf(true, prev.added.has(pc.item), 'row')}>
+        <div className="absolute" aria-hidden="true"
+          style={{ left: pc.x + pc.w / 2 - 1, top: (r.calloutY as number), width: 0, height: 5, borderLeft: `2px solid ${out ? INK : IN_EDGE}` }} />
+        <div className="absolute whitespace-nowrap font-extrabold"
+          style={{ left: pc.labelX, top: (r.calloutY as number) + 4, zIndex: 1, fontSize: lay.row, lineHeight: `${lay.row + 4}px`, color: INK, background: st.hl.has(pc.item) ? HL : 'var(--color-card)', borderRadius: 4 }}>
+          {pc.text}
+        </div>
+      </div>
+    ));
+    const chips = chipsDrawn(st, r).map((g) => ({ g, c: scene.chips.find((c) => c.id === g.chip) }));
     const ringed = st.ring && scene.answer.kind === 'total' && scene.answer.bar === b.id;
     return (
       <div key={b.id}>
@@ -178,15 +188,15 @@ export default function LedgerBoard({ scene, cursor, cursorKey, animate, reduced
           style={{ left: lay.x0, top: r.nameY + (r.nameH - QUIET) / 2 - 2, fontSize: QUIET, color: MUTED, lineHeight: 1.2 }}>
           {b.name}
         </div>
-        {chip ? (
-          <div {...newIf(true, prev.chips.has(chip.id), 'chip')} className="absolute whitespace-nowrap rounded-full font-extrabold"
-            style={{ left: r.chipX, top: r.nameY + 1, height: r.nameH - 2, fontSize: lay.row, lineHeight: `${r.nameH - 4}px`, padding: '0 7px', color: INK, background: 'var(--color-soft)', border: '1.5px solid var(--color-line)' }}>
-            {chip.text}
+        {chips.map(({ g, c }) => (
+          <div key={g.chip} {...newIf(true, prev.chips.has(g.chip) && prev.added.has(g.item), 'chip')} className="absolute whitespace-nowrap rounded-full font-extrabold"
+            style={{ left: g.x, top: r.nameY + 1, height: r.nameH - 2, zIndex: 1, fontSize: lay.row, lineHeight: `${r.nameH - 4}px`, padding: '0 7px', color: INK, background: 'var(--color-soft)', border: '1.5px solid var(--color-line)' }}>
+            {c?.text}
           </div>
-        ) : null}
+        ))}
         {st.totals.has(b.id) ? (
           <div {...(!prev.totals.has(b.id) ? { 'data-new': 'total' } : ringed && !prev.ring ? { 'data-new': 'ring' } : {})} className="absolute whitespace-nowrap font-extrabold"
-            style={{ left: r.totalX, top: r.nameY + (r.nameH - lay.big * 1.25) / 2, fontSize: lay.big, lineHeight: 1.2, color: INK, ...ringStyle(ringed) }}>
+            style={{ left: r.totalX, top: r.nameY + (r.nameH - lay.big * 1.25) / 2, zIndex: 1, fontSize: lay.big, lineHeight: 1.2, color: INK, background: 'var(--color-card)', borderRadius: 9999, ...ringStyle(ringed) }}>
             {money(b.total)}
           </div>
         ) : null}
@@ -194,13 +204,13 @@ export default function LedgerBoard({ scene, cursor, cursorKey, animate, reduced
           <div className="absolute" style={{ left: lay.x0, top: r.barY, width: len, height: r.barH, border: '2px dashed var(--color-line)', borderRadius: 2 }} />
         ) : null}
         {parts}
+        {callouts}
       </div>
     );
   });
 
   // The gap: a wash over the longer bar past the shorter bar's end, a brace under the bars.
   const longRow = rowOf(longBar.id);
-  const lastRow = lay.bars[lay.bars.length - 1];
   const firstRow = lay.bars[0];
   const gapRinged = st.ring && scene.answer.kind === 'gap';
   const gapEls = (
@@ -216,7 +226,7 @@ export default function LedgerBoard({ scene, cursor, cursorKey, animate, reduced
               style={{ left: sx, top: longRow.barY + 2, width: lx - sx, height: longRow.barH - 4, background: wash }} />
           ) : null}
           <div {...newIf(st.gap, prev.gap, 'gap')} className="absolute" aria-hidden="true"
-            style={{ left: sx, top: lastRow.barY + lastRow.barH + 3, width: lx - sx, height: 7, borderLeft: `2px solid ${gapInk}`, borderRight: `2px solid ${gapInk}`, borderBottom: `2px solid ${gapInk}` }} />
+            style={{ left: sx, top: lay.braceY + 1, width: lx - sx, height: 7, borderLeft: `2px solid ${gapInk}`, borderRight: `2px solid ${gapInk}`, borderBottom: `2px solid ${gapInk}` }} />
           <div {...(!prev.gap ? { 'data-new': 'row' } : gapRinged && !prev.ring ? { 'data-new': 'ring' } : {})} className="absolute whitespace-nowrap font-extrabold"
             style={{ left: lay.gapX, top: lay.braceY + 8, fontSize: lay.big, lineHeight: 1.2, color: gapInk, ...ringStyle(gapRinged) }}>
             {money(scene.gap.value)}

@@ -9,8 +9,10 @@ import FractionsBoard from './FractionsBoard';
  * The developer story for the fraction wall (/dev/living/fractions-stage): one scene drawn in
  * boxes of three stage sizes at once, stepped with Back and Next. Each box sets --board-w and
  * --board-h as the lesson player's BoardBox does. No database, no player, no speech.
+ * `compact` draws the boards as the practice sheet does (?compact=1).
  */
-export default function FractionsStory({ scene, start, boxes, every }: { scene: FractionsScene; start: number; boxes: Array<[number, number]>; every?: boolean }) {
+export default function FractionsStory({ scene, start, boxes, every, compact }: { scene: FractionsScene; start: number; boxes: Array<[number, number]>; every?: boolean; compact?: boolean }) {
+  const size = compact ? 'compact' : 'tall';
   const cursors = cursorsOf(scene);
   const [at, setAt] = useState(Math.max(0, Math.min(cursors.length - 1, start)));
   const [key, setKey] = useState(0);
@@ -25,7 +27,7 @@ export default function FractionsStory({ scene, start, boxes, every }: { scene: 
             {boxes.map(([w, h]) => (
               <div key={w + 'x' + h} data-board-box="" data-size={`${w}x${h}`} className="rounded-card border-2 border-line bg-canvas"
                 style={{ width: w, '--board-w': w + 'px', '--board-h': h + 'px' } as CSSProperties}>
-                <FractionsBoard scene={scene} cursor={c} cursorKey={i} animate={false} reducedMotion miss={null} size="tall" />
+                <FractionsBoard scene={scene} cursor={c} cursorKey={i} animate={false} reducedMotion miss={null} size={size} />
               </div>
             ))}
           </div>
@@ -65,7 +67,7 @@ export default function FractionsStory({ scene, start, boxes, every }: { scene: 
             className="rounded-card border-2 border-line bg-canvas"
             style={{ width: w, '--board-w': w + 'px', '--board-h': h + 'px' } as CSSProperties}
           >
-            <FractionsBoard scene={scene} cursor={cursor} cursorKey={key} animate={animate} reducedMotion={false} miss={null} size="tall" />
+            <FractionsBoard scene={scene} cursor={cursor} cursorKey={key} animate={animate} reducedMotion={false} miss={null} size={size} />
           </div>
         </section>
       ))}

@@ -62,6 +62,9 @@ describe('every Grade 5 question served before is served by the same board', () 
   });
 
   it('counts what it held', () => {
-    expect(Object.keys(before).length).toBeGreaterThanOrEqual(2668);
+    // 2668 until 31 Dec 2026. Three ledger scenes left the fixture then, on purpose: a part of a
+    // money bar may no longer be drawn without its own value, and theirs cannot all be written
+    // on a phone (AIGEN 25704843, a62bebf7, 4dcb7702; src/lib/__tests__/livingLedger.test.ts).
+    expect(Object.keys(before).length).toBeGreaterThanOrEqual(2665);
   });
 });

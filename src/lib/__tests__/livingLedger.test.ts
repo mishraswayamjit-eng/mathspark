@@ -6,8 +6,10 @@ import type { TeachBeat } from '@/lib/teach/types';
 import { BOARDS, livingLessonFor, type BoardLogic } from '@/lib/living/registry';
 import { LEDGER_NODES, ledgerFromLesson, ledgerProblems, whyNotLedger, type LedgerScene } from '@/lib/living/ledger';
 import { keyedValue, percentText, readLine } from '@/lib/living/ledger/money';
-import { layoutFor, PHONE, SIZES } from '@/lib/living/ledger/layout';
-import { everyCursor, layoutState, ledgerStateAt } from '@/lib/living/ledger/board';
+import { DROP_CLEAR, layoutFor, PHONE, SIZES } from '@/lib/living/ledger/layout';
+import { chipsDrawn, everyCursor, layoutState, ledgerStateAt } from '@/lib/living/ledger/board';
+import { drawingProblems } from '@/lib/living/ledger/checks';
+import { money } from '@/lib/living/ledger/money';
 import { livingPlan, livingSpokenLines } from '@/lib/living/beats';
 import { cursorsOf } from '@/lib/living/scene';
 import type { LivingLesson } from '@/lib/living/lessonParts';
@@ -170,18 +172,24 @@ describe('shapes', () => {
     expect(s.bars.map((b) => b.name)).toEqual(['Spent', 'Earned']);
     expect(s.bars[0].items.map((i) => [R.toNumber(i.value), i.label ?? ''])).toEqual([[600, 'diyas'], [250, 'paint']]);
     expect(s.bars[0].items[0].count).toEqual({ n: 200, each: R.q(3) });
-    expect(s.chips.map((c) => c.text)).toEqual(['180 diyas', '60 diyas']);
+    // "180 diyas" (all that were sold) is the count of no one part: it stays a line in the book.
+    // "60 diyas" is the count of the ₹600 part (60 × 10 = 600) and sits over it.
+    expect(s.chips.map((c) => c.text)).toEqual(['60 diyas']);
+    const sixty = s.bars[1].items.find((i) => i.id === s.chips[0].item);
+    expect(sixty && [R.toNumber(sixty.value), sixty.count?.n]).toEqual([600, 60]);
+    expect(s.book.find((e) => e.kind === 'count' && e.text.endsWith('= 180'))).toBeTruthy();
     expect(s.answer.text).toBe('₹710');
     expect(s.book.find((e) => e.kind === 'check')?.text).toBe('850 + 710 = 1,560');
   });
-  it('small costs merged into one part (AIGEN 25704843)', () => {
-    const s = sceneOf('AIGEN_grade5_25704843-c4e8-4316-aaf9-96a65deb53e6');
-    const extras = s.bars[0].items.find((i) => i.merged);
-    expect(extras?.label).toBe('extras');
-    expect(extras?.merged?.map(R.toNumber)).toEqual([400, 200, 400]);
-    expect(R.toNumber(extras?.value ?? R.ZERO)).toBe(1000);
-    // The book still lists each one.
-    expect(s.book.filter((e) => e.col === 'out' && e.kind === 'item').map((e) => e.text)).toEqual(['80 × 125 = 10,000', '₹400', '₹200', '₹400']);
+  it('small costs merged into one part, but every part must carry its value (AIGEN 25704843, a62bebf7: no longer served)', () => {
+    // Both have a thin "extras" part on the Spent bar and a thin last part on the Earned bar
+    // inside the gap: on a phone the two values need a row each under the bars, which leaves
+    // no room for the book. Since 31 Dec 2026 a part may not be drawn without its value, so
+    // these two are not served (the ordinary lesson plays).
+    for (const id of ['AIGEN_grade5_25704843-c4e8-4316-aaf9-96a65deb53e6', 'AIGEN_grade5_a62bebf7-5b39-45ce-80e9-97533b52cf2a']) {
+      expect(lessonOf(id)).toBeNull();
+      expect(whyNotLedger(id, find(id).beats, find(id).keyed, find(id).node)).toMatch(/no room for book lines at 340×288/);
+    }
   });
   it('a price worked out first goes in the book (AIGEN 17b56841, moved from the bar board)', () => {
     const s = sceneOf('AIGEN_grade5_17b56841-d99f-4f0f-881c-6509ce2c5178');
@@ -349,7 +357,7 @@ describe('truth rules (mutation tests)', () => {
     a.chips[0].text = '181 diyas';
     expect(probs(a)).toMatch(/does not match its line/);
     const b = stall();
-    b.chips.push({ id: 'cx', bar: 'in', n: 77, text: '77 sold' });
+    b.chips.push({ id: 'cx', bar: 'in', item: b.bars[1].items[1].id, n: 77, text: '77 sold' });
     expect(probs(b)).toMatch(/not a given or a written line/);
   });
   it('13. every number said is a given or on the board', () => {
@@ -390,6 +398,123 @@ describe('truth rules (mutation tests)', () => {
     s.book[0].text = '200 × 3 = 601';
     expect(probs(s)).toMatch(/is not true/);
   });
+  it('18. a chip is the count of the part it sits over', () => {
+    // Pointed at the other Earned part (120 × 8 = 960): not its count.
+    const a = stall();
+    a.chips[0].item = a.bars[1].items[0].id;
+    expect(probs(a)).toMatch(/60 diyas is not the count of the part it sits over/);
+    // Pointed at no part.
+    const b = stall();
+    b.chips[0].item = 'nothing';
+    expect(probs(b)).toMatch(/counts no part of its bar/);
+    // The part's count says 60, but its own line does not use 60.
+    const c = stall();
+    const line = c.book.find((e) => e.item === c.chips[0].item);
+    if (line) line.text = '50 × 12 = 600';
+    expect(probs(c)).toMatch(/not the count of the part it sits over/);
+  });
+});
+
+// ── 18, 19: what the picture says (the diyas question, 31 Dec 2026) ──────────
+
+describe('truth rules: every part carries its value, every chip sits over its part', () => {
+  const DIYAS = 'AIGEN_grade5_476ac6ba-4ad0-44ee-8aef-8f33382e2ac3';
+  const at = (s: LedgerScene, size: { w: number; h: number }, k = -1) => {
+    const all = everyCursor(s);
+    const st = ledgerStateAt(s, all[k < 0 ? all.length + k : k]);
+    return { st, lay: layoutFor(s, size.w, size.h, layoutState(s, st)) };
+  };
+
+  it('the diyas: "50 diyas" is never drawn beside the ₹1,800 part, and the ₹450 part shows ₹450', () => {
+    const s = sceneOf(DIYAS);
+    const c = s.chips.find((x) => x.text === '50 diyas');
+    // 50 is the count of the ₹450 part (50 × 9 = 450), not of the ₹1,800 part (150 × 12).
+    const part = s.bars[1].items.find((i) => i.id === c?.item);
+    expect(part && [R.toNumber(part.value), part.count?.n]).toEqual([450, 50]);
+    for (const size of SIZES) for (const cur of everyCursor(s)) {
+      const st = ledgerStateAt(s, cur);
+      const lay = layoutFor(s, size.w, size.h, layoutState(s, st));
+      const row = lay.bars.find((r) => r.bar === 'in');
+      if (!row) throw new Error('no Earned row');
+      const big = row.pieces.find((p) => p.item === s.bars[1].items[0].id);
+      for (const g of chipsDrawn(st, row)) {
+        const mid = g.x + g.w / 2;
+        expect(big && mid >= big.x && mid <= big.x + big.w, `${size.w}: a chip over the ₹1,800 part`).toBe(false);
+      }
+      if (st.added.has(s.bars[1].items[1].id)) {
+        const small = row.pieces.find((p) => p.item === s.bars[1].items[1].id);
+        expect(['₹450', '450']).toContain(small?.text);
+      }
+    }
+  });
+
+  it('every served scene: every part in a bar is labelled with its own value at every move and size', () => {
+    for (const node of NODES) for (const id of served[node]) {
+      const s = sceneOf(id);
+      for (const size of SIZES) for (const cur of everyCursor(s)) {
+        const st = ledgerStateAt(s, cur);
+        const lay = layoutFor(s, size.w, size.h, layoutState(s, st));
+        expect(drawingProblems(s, st, lay), `${id} at ${size.w}×${size.h}`).toEqual([]);
+        for (const b of s.bars) for (const it of b.items) {
+          if (!st.added.has(it.id)) continue;
+          const pc = lay.bars.find((r) => r.bar === b.id)?.pieces.find((p) => p.item === it.id);
+          const m = money(it.value) as string;
+          expect(pc && (pc.text === m || pc.text === m.replace('₹', '') || pc.text.endsWith(` ${m}`)), `${id} ${it.id}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('a chip drawn by the bar\'s name over a part it does not count is caught (the old picture)', () => {
+    const s = sceneOf(DIYAS);
+    const { st, lay } = at(s, PHONE);
+    const row = lay.bars.find((r) => r.bar === 'in');
+    if (!row) throw new Error('no Earned row');
+    // Where the old board drew it: right after the name "Earned", over the ₹1,800 part.
+    row.chips = [{ chip: s.chips[0].id, item: s.chips[0].item, x: 75, w: 102 }];
+    expect(drawingProblems(s, st, lay).join('\n')).toMatch(/50 diyas does not sit over the part it counts/);
+  });
+
+  it('a part with no value, or the wrong value, is caught', () => {
+    const s = sceneOf(DIYAS);
+    const a = at(s, PHONE);
+    const inRow = a.lay.bars.find((r) => r.bar === 'in');
+    if (!inRow) throw new Error('no Earned row');
+    inRow.pieces[1].text = '₹1,800';
+    expect(drawingProblems(s, a.st, a.lay).join('\n')).toMatch(/is labelled "₹1,800", not its value ₹450/);
+    const b = at(s, PHONE);
+    const outRow = b.lay.bars.find((r) => r.bar === 'out');
+    if (!outRow) throw new Error('no Spent row');
+    outRow.pieces = outRow.pieces.slice(0, 1);
+    expect(drawingProblems(s, b.st, b.lay).join('\n')).toMatch(/is not drawn at its place on the scale/);
+  });
+
+  it('a value written under the bar away from its part, or over another value, is caught', () => {
+    const s = sceneOf(DIYAS);
+    const a = at(s, PHONE);
+    const outRow = a.lay.bars.find((r) => r.bar === 'out');
+    const under = outRow?.pieces.filter((p) => !p.inside) ?? [];
+    expect(under.length).toBeGreaterThan(0);
+    under[0].labelX += 80;
+    expect(drawingProblems(s, a.st, a.lay).join('\n')).toMatch(/its value is not written under it/);
+  });
+
+  it('the drop line never runs through a value inside a part: the value moves to the side with room', () => {
+    // Cups: the drop line at ₹700 falls through the ₹1,250 part of the Earned bar.
+    const s = sceneOf('AIGEN_grade5_17b56841-d99f-4f0f-881c-6509ce2c5178');
+    const { st, lay } = at(s, PHONE);
+    const short = s.bars.find((b) => b.id === s.gap.short);
+    expect(short && R.toNumber(short.total)).toBe(700);
+    const cut = lay.x0 + 700 * lay.scale;
+    const pc = lay.bars.find((r) => r.bar === 'in')?.pieces.find((p) => p.inside && p.x < cut && p.x + p.w > cut);
+    if (!pc) throw new Error('no part under the drop line');
+    expect(pc.roomX).toBeGreaterThanOrEqual(cut + DROP_CLEAR - 1e-6);
+    expect(drawingProblems(s, st, lay)).toEqual([]);
+    // Centred in the whole part, as before: the line runs through "₹1,250".
+    pc.roomX = pc.x;
+    pc.roomW = pc.w;
+    expect(drawingProblems(s, st, lay).join('\n')).toMatch(/the drop line runs through its value/);
+  });
 });
 
 // ── Layout: what is checked is what is drawn ────────────────────────────────
@@ -407,13 +532,28 @@ describe('layout', () => {
       }
     }
   });
-  it('a phone book folds a fourth item into "others" with their sum', () => {
-    const s = sceneOf('AIGEN_grade5_25704843-c4e8-4316-aaf9-96a65deb53e6');
-    const end = ledgerStateAt(s, everyCursor(s).slice(-1)[0]);
-    const lay = layoutFor(s, PHONE.w, PHONE.h, layoutState(s, end));
-    const texts = lay.rows.filter((r) => r.x < PHONE.w / 2 && r.y < lay.book.y + lay.book.h - lay.rowH).map((r) => r.text);
-    expect(texts).toContain('others ₹1,000');
-    expect(texts).toContain('total ₹11,000');
+  it('a phone book folds the items that do not fit into "others" with their sum, never "others" equal to the total', () => {
+    let folded = 0;
+    for (const node of NODES) for (const id of served[node]) {
+      const s = sceneOf(id);
+      for (const c of everyCursor(s)) {
+        const st = ledgerStateAt(s, c);
+        const lay = layoutFor(s, PHONE.w, PHONE.h, layoutState(s, st));
+        for (const side of ['out', 'in'] as const) {
+          const r = lay.rows.find((x) => x.entry === `others-${side}`);
+          if (!r) continue;
+          folded++;
+          const written = st.book.map((e) => s.book.find((x) => x.id === e)).filter((e) => e && e.col === side && (e.kind === 'item' || e.kind === 'total'));
+          const shown = new Set(lay.rows.map((x) => x.entry));
+          const rest = written.filter((e) => e && e.kind === 'item' && !shown.has(e.id));
+          const sum = rest.reduce((acc, e) => acc + R.toNumber(e?.value ?? R.ZERO), 0);
+          expect(r.text, id).toBe(`others ${money(R.q(sum))}`);
+          const total = written.find((e) => e?.kind === 'total');
+          if (total?.value) expect(R.toNumber(total.value) === sum, `${id}: "others" repeats the total`).toBe(false);
+        }
+      }
+    }
+    expect(folded).toBeGreaterThan(0);
   });
   it('the book lines the board writes are true', () => {
     for (const node of NODES) for (const id of served[node]) {
@@ -498,7 +638,9 @@ describe('coverage', () => {
       counts[k] = (counts[k] ?? 0) + 1;
     }
     for (const [k, n] of Object.entries(SHAPE_FLOORS)) expect(counts[k] ?? 0, k).toBeGreaterThanOrEqual(n);
-    expect(served.gr5_profitloss.length).toBeGreaterThanOrEqual(51);
+    // 51 until 31 Dec 2026; 48 since every part must carry its own value (25704843, a62bebf7,
+    // 4dcb7702: their thin parts' values cannot all be written on a phone).
+    expect(served.gr5_profitloss.length).toBeGreaterThanOrEqual(48);
     expect(served.gr5_percentage.length).toBeGreaterThanOrEqual(1);
   });
 });

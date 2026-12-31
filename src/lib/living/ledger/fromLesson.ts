@@ -273,6 +273,8 @@ interface Build {
   chips: LedgerChip[];
   book: BookEntry[];
   counter: { item: number; chip: number; entry: number };
+  /** Chips whose count is the count of more than one part: not drawn. */
+  sharedChips: Set<string>;
   /** What is said at each beat of the lesson. */
   beatSays: string[];
 }
@@ -320,7 +322,7 @@ function expandCount(b: Build, src: Src, side: 'out' | 'in', bar: string): void 
     const p = place(b, node.n, side, 'count', node.r);
     b.counter.chip += 1;
     const id = `c${b.counter.chip}`;
-    b.chips.push({ id, bar, n: num(node.r), text: chipText(node.line.say, num(node.r), op === '÷' ? 'groups' : side === 'in' ? 'sold' : 'bought'), entry: p.entry.id });
+    b.chips.push({ id, bar, item: '', n: num(node.r), text: chipText(node.line.say, num(node.r), op === '÷' ? 'groups' : side === 'in' ? 'sold' : 'bought'), entry: p.entry.id });
     p.chips.push(id);
   } else {
     place(b, node.n, side, 'count', node.r);
@@ -372,6 +374,16 @@ function expandItem(b: Build, src: Src, side: 'out' | 'in', bar: string, parent:
     const id = newItem(b, side, node.r, false, { count: { n: num(countV), each } }, node.n);
     p.entry.item = id;
     p.adds.push(id);
+    // A chip made from this count's line is the count of this part.
+    const cs = node.args[ci];
+    if (cs.k === 'node') {
+      for (const cid of b.placed.get(cs.n)?.chips ?? []) {
+        const c = b.chips.find((x) => x.id === cid);
+        if (!c) continue;
+        if (c.item === '') c.item = id;
+        else b.sharedChips.add(cid);
+      }
+    }
     return [id];
   }
   if (op === '−' || op === '%') {
@@ -567,7 +579,7 @@ function attempt(questionId: string, beats: TeachBeat[], correctOptionText: stri
   }
   if (keyed.kind && kind !== 'discount' && keyed.kind !== kind) no(`the key says ${keyed.kind} but the lesson finds a ${kind}`);
 
-  const b: Build = { story, nodes, placed: new Map(), items: new Map(), chips: [], book: [], counter: { item: 0, chip: 0, entry: 0 }, beatSays: beats.map((x) => x.say) };
+  const b: Build = { story, nodes, placed: new Map(), items: new Map(), chips: [], book: [], counter: { item: 0, chip: 0, entry: 0 }, sharedChips: new Set(), beatSays: beats.map((x) => x.say) };
 
   // Sides.
   const ms = mNode.shape as Extract<Shape, { k: 'bin' }>;
@@ -608,6 +620,13 @@ function attempt(questionId: string, beats: TeachBeat[], correctOptionText: stri
 
   // Every line before the money line is part of one bar.
   for (let i = 0; i < reading.m; i++) if (!b.placed.has(i)) no(`"${nodes[i].line.text}" is not part of either bar`);
+
+  // A chip sits over the part it counts. A worked-out count that is not the count of exactly
+  // one part (180 sold, then 120 at one price and 60 at another) stays a line in the book:
+  // drawn by the bar's name it would sit over a part it does not count.
+  const keep = new Set(b.chips.filter((c) => c.item !== '' && !b.sharedChips.has(c.id)).map((c) => c.id));
+  b.chips = b.chips.filter((c) => keep.has(c.id));
+  b.placed.forEach((p) => { p.chips = p.chips.filter((id) => keep.has(id)); });
 
   // Role words.
   if (reading.form === 'gap') { checkSide(b, outB, kind); checkSide(b, inBuilt, kind); }
@@ -790,14 +809,13 @@ function attempt(questionId: string, beats: TeachBeat[], correctOptionText: stri
   if (perItem) {
     const e: BookEntry = { id: entryId(b), col: 'work', text: bookText(perItem.line.text), kind: 'percent', value: perItem.total };
     b.book.push(e);
-    b.counter.chip += 1;
-    const chip: LedgerChip = { id: `c${b.counter.chip}`, bar: inBar.id, n: perItem.n, text: `${perItem.n} sold` };
-    b.chips.push(chip);
     card = e.text;
     answer = { ...answer, entry: e.id };
+    // The count is on the card ("4 × 25 = 100"), not a chip: by the selling price it would
+    // read as that many sold for one price.
     stages[0].frames.push({
       say: `That is for one. ${perItem.n} were sold, so ${perItem.n} times ${T.sayAmount(gap)} is ${T.sayAmount(perItem.total)}. The total ${T.kindWord(kind)} is ${T.sayAmount(perItem.total)} rupees.`,
-      chip: [chip.id], card: true, book: [e.id], hl: [e.id], ring: true,
+      card: true, book: [e.id], hl: [e.id], ring: true,
     });
   }
 

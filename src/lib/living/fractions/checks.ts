@@ -21,6 +21,7 @@ import type { Q } from '../build/rational';
 import { equalParts, tapeProblems } from '../tape/layout';
 import { barReach, finalPicture, pictureAt, pictureValue, runCount, tapeBarsOf, tokenText, tokensText, tokenValue } from './board';
 import { MAX_COUNTERS, MAX_GROUPS, MAX_PARTS } from './build';
+import { wallProblems } from './wall';
 import type { BarPicture, FracLine, FractionsScene, GroupPicture, Note, Picture, Run, SymToken } from './types';
 
 const FORBIDDEN = /\b(wrong|incorrect|failed|fail|error)\b/i;
@@ -598,6 +599,8 @@ export function fractionsProblems(scene: FractionsScene): string[] {
 
   out.push(...drawnProblems(scene, drawn, drawnRows));
   out.push(...workingProblems(scene));
+  // Comparisons are drawn on one scale, the plumb line at the value it names (wall.ts).
+  if (out.length === 0) out.push(...wallProblems(scene));
   if (asks > 2) out.push(`${asks} turns; at most 2`);
   if (answers !== 1) out.push('a scene has one answer row');
   const last = scene.lines[scene.lines.length - 1];
