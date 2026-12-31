@@ -41,7 +41,7 @@ export default function TopicGrid({ topics, progress }: TopicGridProps) {
       {groups.map((group) => (
         <section key={group.family} className={topicFamilyClasses(group.family).scope} aria-labelledby={`lesson-family-${group.family}`}>
           <h2 id={`lesson-family-${group.family}`} className="flex items-center gap-2 font-display text-title text-ink">
-            <span className={`w-3 h-3 rounded-full border-2 border-[color:var(--color-sticker-edge)] ${topicFamilyClasses(group.family).bg}`} aria-hidden="true" />
+            <span className={`w-3 h-3 rounded-full border-2 border-line-strong ${topicFamilyClasses(group.family).bg}`} aria-hidden="true" />
             {FAMILY_TITLE[group.family]}
           </h2>
           <ul className="grid grid-cols-1 gap-3 mt-3 tab:grid-cols-2 tab:gap-4">
