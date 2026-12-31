@@ -313,6 +313,129 @@ function buildUnlikeSubtract(id: string, q: Extract<FracQuestion, { shape: 'add'
   return lines;
 }
 
+// ── Add or subtract, both bottoms cut to a common one (Grade 4: "1/3 + 1/4") ──
+
+/**
+ * Two fractions with different bottoms, added or taken away: both bars are cut into the
+ * smallest pieces both bottoms go into (each cut, or straight down when already in them),
+ * then gathered (add) or taken away (subtract). Only when those pieces fit the wall.
+ */
+function buildUnlike(id: string, q: Extract<FracQuestion, { shape: 'add' | 'subtract' }>, keyed: SymToken): FracLine[] | null {
+  const { x, y } = q;
+  const add = q.shape === 'add';
+  if (x.d === y.d || x.n < 1 || y.n < 1 || x.n > x.d || y.n > y.d) return null;
+  const L = lcm(x.d, y.d);
+  if (L > MAX_PARTS) return null;
+  const kx = L / x.d;
+  const ky = L / y.d;
+  const vx = x.n * kx;
+  const vy = y.n * ky;
+  const s = add ? vx + vy : vx - vy;
+  if (s <= 0 || s >= 2 * L) return null;
+  const finish = finishOf(s, L, keyed);
+  if (!finish || finish.kind === 'whole') return null;
+  const nameX = fracName(x.n, x.d);
+  const nameY = fracName(y.n, y.d);
+  const nameX2 = fracName(vx, L);
+  const nameY2 = fracName(vy, L);
+  const nameS = fracName(s, L);
+  const small = piecesName(L);
+  const px = piecesName(x.d);
+  const py = piecesName(y.d);
+  if (!nameX || !nameY || !nameX2 || !nameY2 || !nameS || !small || !px || !py) return null;
+
+  const ask1 = choose(id + ':fair', 'No, the pieces are different sizes', [add ? 'Yes, add the tops and the bottoms' : 'Yes, take away the tops and the bottoms'], {
+    prompt: add ? `Can we add ${nameX} and ${nameY} straight away?` : `Can we take ${nameY} from ${nameX} straight away?`,
+    ifNot: `${cap(px)} and ${py} are different sizes. We can only ${add ? 'add' : 'take away'} pieces of the same size, so first we cut them into ${small}.`,
+  }, true);
+  const ask2 = add
+    ? chooseNumbers(id + ':count', s, [s + 1, Math.abs(vx - vy), x.n + y.n], {
+      prompt: `How many ${small} is that altogether?`,
+      ifNot: `Count them: ${vx} pieces and ${vy} more make ${s}.`,
+    })
+    : chooseNumbers(id + ':left', s, [vx + vy, s + 1, x.n - y.n], {
+      prompt: `We take away ${vy} ${small}. How many will be left?`,
+      ifNot: `We start with ${vx} pieces and take ${vy} away. ${vx} take away ${vy} is ${s}.`,
+    });
+  if (!ask1 || !ask2) return null;
+
+  /** The row that brings one fraction to L pieces: cut, or straight down. */
+  const convert = (src: number, f: { n: number; d: number }, k: number, v: number, name: string, name2: string, ink: Run['ink'], first: boolean): FracLine | null => {
+    const one = pieceName(f.d);
+    if (!one) return null;
+    if (k === 1) {
+      return line('picture', [F(v, L)], [{
+        say: `${cap(name)} is already in ${small}, so it comes straight down.`,
+        picture: bar(L, [run(ink, v, ink)]), move: { kind: 'down', from: src }, showSym: true, ...(first ? { ask: ask1 } : {}),
+      }]);
+    }
+    const lead = first ? `Let's make every piece one ${pieceName(L)}. ` : '';
+    return line('picture', [F(v, L)], [
+      { say: `${lead}Cut every ${one} into ${k}.`, picture: bar(L, [run(ink, v, ink)]), move: { kind: 'cut', from: src, by: k }, ...(first ? { ask: ask1 } : {}) },
+      { say: `${cap(name)} is ${name2}.`, showSym: true, showNote: true },
+    ], { note: { top: `${f.n} × ${k}`, bottom: `${f.d} × ${k}` } });
+  };
+
+  const lines: FracLine[] = [
+    line('picture', [F(x.n, x.d)], [{ say: `${cap(nameX)}: a bar cut into ${x.d} equal pieces, with ${x.n} coloured.`, picture: bar(x.d, [run('a', x.n, 'a')]), move: { kind: 'draw' }, showSym: true }]),
+    line('picture', [F(y.n, y.d)], [{ say: `And ${nameY}: a bar just as long, cut into ${y.d}, with ${y.n} coloured.`, picture: bar(y.d, [run('b', y.n, 'b')]), move: { kind: 'draw' }, showSym: true }]),
+  ];
+  const rowX = convert(0, x, kx, vx, nameX, nameX2, 'a', true);
+  const rowY = convert(1, y, ky, vy, nameY, nameY2, 'b', false);
+  if (!rowX || !rowY) return null;
+  lines.push(rowX, rowY);
+
+  if (add) {
+    const spill = s > L ? ' They fill the bar and spill into a second one.' : '';
+    const sayS = s > L
+      ? `${vx} pieces and ${vy} pieces make ${s} pieces: ${nameS}. That is ${mixedName(s, L) ?? nameS}.`
+      : s === L ? `${vx} pieces and ${vy} pieces make ${s} pieces: ${nameS}, the whole bar.` : `${vx} pieces and ${vy} pieces make ${s} pieces: ${nameS}.`;
+    lines.push(line('picture', [F(s, L)], [
+      { say: `Now the pieces match. ${cap(nameX2)} comes down first.`, picture: bar(L, [run('a', vx, 'a')]), move: { kind: 'gather', from: [{ line: 2, run: 'a' }] }, glow: [[2, 'a']] },
+      { say: `Then ${nameY2} joins it.${spill}`, picture: bar(L, [run('a', vx, 'a'), run('b', vy, 'b')]), move: { kind: 'gather', from: [{ line: 3, run: 'b' }] }, glow: [[3, 'b']] },
+      { say: sayS, ask: ask2, showSym: true, showNote: true },
+    ], { note: { top: `${vx} + ${vy}`, bottom: String(L) } }));
+  } else {
+    lines.push(line('picture', [F(s, L)], [
+      { say: `Now the pieces match. ${cap(nameX2)} comes straight down.`, ask: ask2, picture: bar(L, [run('a', vx, 'a')]), move: { kind: 'down', from: 2 } },
+      { say: `Take away ${vy === 1 ? 'one piece' : vy + ' pieces'}: ${nameY2}.`, picture: bar(L, [run('a', s, 'a'), run('t', vy, 'taken')]), move: { kind: 'take', count: vy }, glow: [[4, 't']] },
+      { say: `${vx} pieces take away ${vy} leaves ${pieces(s)}: ${nameS}.`, picture: bar(L, [run('a', s, 'a')]), move: { kind: 'drop' }, showSym: true, showNote: true },
+    ], { note: { top: `${vx} − ${vy}`, bottom: String(L) } }));
+  }
+  const sumRow = 4;
+  if (finish.kind === 'simplify') {
+    const simple = simplifyLine(id, sumRow, s, L, finish.g);
+    if (!simple) return null;
+    // simplifyLine brings its own turn: keep to two in all.
+    const turns = lines.reduce((t, l) => t + l.frames.filter((f) => f.ask).length, 0) + simple.frames.filter((f) => f.ask).length;
+    if (turns > 2) simple.frames.forEach((f) => { delete f.ask; });
+    lines.push(simple);
+  }
+  const keyName = valueName(keyed);
+  if (!keyName) return null;
+  const op = add ? O('+') : O('−');
+  lines.push(line('answer', [F(x.n, x.d), op, F(y.n, y.d), O('='), keyed], [{
+    say: add ? `So ${nameX} and ${nameY} make ${keyName}.` : `So ${nameX} take away ${nameY} is ${keyName}.`,
+    showSym: true, ring: true,
+  }], { ringAt: { token: 4 } }));
+  if (finish.kind === 'simplify') {
+    const k = keyed as Extract<SymToken, { kind: 'frac' }>;
+    lines.push(line('check', [F(k.n, k.d), O('='), F(s, L)], [{
+      say: `Check: does ${fracName(k.n, k.d)} reach as far as ${nameS}? Exactly as far.`,
+      showSym: true, lineUp: { rows: [sumRow, sumRow + 1], claim: 'same' }, tick: true,
+    }]));
+  } else {
+    lines.push(add
+      ? line('check', [F(s, L), O('−'), F(y.n, y.d), O('='), F(x.n, x.d)], [{
+        say: `Check: take ${nameY} away again, and ${nameX} is left, where we started.`, showSym: true, tick: true,
+      }])
+      : line('check', [F(s, L), O('+'), F(y.n, y.d), O('='), F(x.n, x.d)], [{
+        say: `Check: put ${nameY} back, and we have ${nameX} again.`, showSym: true, tick: true,
+      }]));
+  }
+  return lines;
+}
+
 // ── Compare ──────────────────────────────────────────────────────────────────
 
 export function lcm(a: number, b: number): number {
@@ -533,10 +656,10 @@ export function buildFractionsScene(input: FracSceneInput): FractionsScene | nul
   try {
     switch (q.shape) {
       case 'add':
-        lines = q.x.d === q.y.d ? buildLike(input.id, q, keyed) : null;
+        lines = q.x.d === q.y.d ? buildLike(input.id, q, keyed) : buildUnlike(input.id, q, keyed);
         break;
       case 'subtract':
-        lines = q.x.d === q.y.d ? buildLike(input.id, q, keyed) : buildUnlikeSubtract(input.id, q, keyed);
+        lines = q.x.d === q.y.d ? buildLike(input.id, q, keyed) : buildUnlikeSubtract(input.id, q, keyed) ?? buildUnlike(input.id, q, keyed);
         break;
       case 'compare':
         lines = buildCompare(input.id, q, keyed);
