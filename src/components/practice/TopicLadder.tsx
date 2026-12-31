@@ -66,6 +66,10 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
   }, [ladder]);
 
   const steps = ladder.steps;
+  // Ticked only once the child is past it. The server also marks "done" a step
+  // the topic has no questions for (so the ladder skips it), and that step must
+  // not show a tick before the child has got there.
+  const isDone = (i: number): boolean => ladder.complete || (steps[i].done && i < ladder.current);
   const currentStep = steps[ladder.current];
   const currentLabel = currentStep ? currentStep.label : '';
   const left = Math.max(0, ladder.needed - ladder.got);
@@ -102,13 +106,14 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
         <ol className="flex flex-shrink-0 items-center gap-1.5 lg:gap-4 list-none m-0 p-0">
           {steps.map((step, i) => {
             const isCurrent = i === ladder.current && !ladder.complete;
+            const done = isDone(i);
             const justDone = moment.kind === 'finished' && moment.index === i;
-            const dot = step.done
+            const dot = done
               ? 'bg-success border-success text-card'
               : isCurrent
                 ? 'bg-action border-action text-card'
                 : 'bg-soft border-line text-ink-muted';
-            const status = step.done ? 'done' : isCurrent ? 'you are here' : 'coming up';
+            const status = done ? 'done' : isCurrent ? 'you are here' : 'coming up';
             return (
               <li
                 key={step.id}
@@ -123,7 +128,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
                     (justDone ? ' animate-pop-in' : '')
                   }
                 >
-                  {step.done ? <Icon name="check" size={14} tone="none" /> : i + 1}
+                  {done ? <Icon name="check" size={14} tone="none" /> : i + 1}
                 </span>
                 {/* The names sit beside the markers only where the strip is wide (the two-panel layout). */}
                 <span
@@ -171,14 +176,15 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
       <ol className="grid grid-cols-4 list-none m-0 p-0">
         {steps.map((step, i) => {
           const isCurrent = i === ladder.current && !ladder.complete;
+          const done = isDone(i);
           const reached = ladder.complete || i <= ladder.current;
           const justDone = moment.kind === 'finished' && moment.index === i;
-          const dot = step.done
+          const dot = done
             ? 'bg-success border-success text-card'
             : isCurrent
               ? 'bg-card border-action text-action'
               : 'bg-soft border-line text-ink-muted';
-          const status = step.done ? 'done' : isCurrent ? 'you are here' : 'coming up';
+          const status = done ? 'done' : isCurrent ? 'you are here' : 'coming up';
           return (
             <li
               key={step.id}
@@ -208,7 +214,7 @@ export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
                   (justDone ? ' animate-pop-in' : '')
                 }
               >
-                {step.done ? <Icon name="check" size={14} tone="none" /> : i + 1}
+                {done ? <Icon name="check" size={14} tone="none" /> : i + 1}
               </span>
               <span
                 className={
