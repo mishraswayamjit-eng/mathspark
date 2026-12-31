@@ -34,7 +34,7 @@ export function canSignIn(): boolean {
 /** Give this browser the Adventure look (only works while the chooser is on). */
 export async function useAdventure(context: BrowserContext, baseURL: string | undefined): Promise<void> {
   await context.addCookies([
-    { name: LOOK_COOKIE, value: 'world', url: baseURL ?? 'http://localhost:3000', sameSite: 'Lax', httpOnly: true },
+    { name: LOOK_COOKIE, value: 'world', url: baseURL ?? 'http://localhost:3000', sameSite: 'Lax', httpOnly: false },
   ]);
 }
 
