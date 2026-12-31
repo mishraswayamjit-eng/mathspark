@@ -16,6 +16,7 @@ import {
   SessionEndScreen, ReviewIntroScreen, LessonIntro,
 } from '@/components/practice';
 import { SessionTopBar, SparkySays, XpChip, SidePane, WorkPaneDock, PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
+import { XpFloat } from '@/components/practice/ProgressUI';
 import { resultView, type RetryState } from '@/components/practice/helpLadder';
 import type { AnswerKey, Question } from '@/types';
 import type { LadderInfo } from '@/lib/practice/ladderTypes';
@@ -26,7 +27,8 @@ import type { LadderInfo } from '@/lib/practice/ladderTypes';
  * questions in every state, plus the hint system, the steps, the result
  * panels and the full-screen moments. No database, no sign-in, nothing is
  * posted. Pick a state with ?state=… (open, hint, retry, right, shown, missed,
- * katex, long, ladder, review, parts, intro, reviewIntro, end,
+ * katex, long, ladder, review, parts, intro, reviewIntro, end, retryRight: the
+ * second go was right, streak: a right answer five in a row with the +XP chip,
  * endCapped: the end screen on a day the XP cap was reached, endChapterDone: a picked
  * chapter whose questions have all been seen). This page is
  * not the session: the session's own handlers are not here, only its parts.
@@ -110,11 +112,13 @@ const LADDER: LadderInfo = {
 
 type StoryState =
   | 'open' | 'hint' | 'retry' | 'right' | 'shown' | 'missed' | 'katex' | 'long' | 'ladder'
-  | 'review' | 'parts' | 'intro' | 'reviewIntro' | 'end' | 'endCapped' | 'endChapterDone';
+  | 'review' | 'parts' | 'intro' | 'reviewIntro' | 'end' | 'endCapped' | 'endChapterDone'
+  | 'retryRight' | 'streak';
 
 const STATES: StoryState[] = [
   'open', 'hint', 'retry', 'right', 'shown', 'missed', 'katex', 'long', 'ladder',
   'review', 'parts', 'intro', 'reviewIntro', 'end', 'endCapped', 'endChapterDone',
+  'retryRight', 'streak',
 ];
 
 export default function PracticeStoryPage() {
@@ -167,15 +171,18 @@ function Story() {
 function SessionStory({ state }: { state: StoryState }) {
   const question = state === 'katex' ? KATEX : state === 'long' ? LONG : FRACTIONS;
   const wrongKey: AnswerKey = question.correctAnswer === 'C' ? 'D' : 'C';
-  const miss = state === 'retry' || state === 'shown' || state === 'missed' || state === 'long';
+  const praised = state === 'right' || state === 'streak';
+  const miss = state === 'retry' || state === 'shown' || state === 'missed' || state === 'long' || state === 'retryRight';
   const firstPick: AnswerKey | null =
-    state === 'right' || state === 'review' ? question.correctAnswer : miss ? (state === 'long' ? 'D' : wrongKey) : null;
+    praised || state === 'review' ? question.correctAnswer : miss ? (state === 'long' ? 'D' : wrongKey) : null;
+  // The second go, as the session passes it to the card (selected = retryPick ?? selected).
+  const retryPick: AnswerKey | null = state === 'retryRight' ? question.correctAnswer : null;
   const retry: RetryState =
-    state === 'retry' ? 'open' : state === 'shown' ? 'skipped' : state === 'missed' || state === 'long' ? 'missed' : 'none';
+    state === 'retry' ? 'open' : state === 'shown' ? 'skipped' : state === 'missed' || state === 'long' ? 'missed' : state === 'retryRight' ? 'right' : 'none';
   const answeredAtAll = firstPick !== null;
   const retryOpen = retry === 'open';
   const revealed = answeredAtAll && !retryOpen;
-  const lastCorrect = state === 'right' || state === 'review';
+  const lastCorrect = praised || state === 'review';
   const [hintLevel, setHintLevel] = useState(state === 'hint' ? 1 : miss ? 1 : 0);
   const view = resultView(lastCorrect, retry, { lesson: state === 'shown', steps: question.stepByStep.length > 0 });
   const reviewing = state === 'review';
@@ -192,7 +199,7 @@ function SessionStory({ state }: { state: StoryState }) {
   );
 
   const caption =
-    state === 'right' ? 'Lovely working. Two more like this and Fractions stays Strong.'
+    praised ? 'Lovely working. Two more like this and Fractions stays Strong.'
       : retryOpen ? 'Almost! Have one more go. I can give you a bigger hint whenever you like.'
         : '';
 
@@ -200,13 +207,14 @@ function SessionStory({ state }: { state: StoryState }) {
     <WidePage className="px-4 pt-4 pb-[calc(24px_+_var(--shell-bottom,0px))] tab:px-0 tab:pt-7 tab:pb-10">
       <div className="mx-auto w-full max-w-[1320px]">
         <p className="mb-3 text-caption font-bold text-ink-muted">Story: {state}</p>
+        {state === 'streak' && <XpFloat amount={20} />}
         <SessionTopBar
           onBack={() => {}}
           topic={state === 'ladder' ? 'gr5_equations' : question.topicId}
           title={state === 'ladder' ? 'Equations' : 'Equal fractions'}
           subtitle={state === 'ladder' ? 'Grade 5' : undefined}
           progress={progress}
-          right={<XpChip xp={state === 'right' ? 40 : 30} />}
+          right={<XpChip xp={praised ? 40 : 30} />}
         />
         <Stage
           className={PRACTICE_STAGE_CLS}
@@ -215,7 +223,7 @@ function SessionStory({ state }: { state: StoryState }) {
               stage
               question={question}
               answered={revealed}
-              selected={firstPick}
+              selected={retryPick ?? firstPick}
               markedKey={retryOpen && firstPick ? firstPick : undefined}
               hideTopicChip={state === 'ladder'}
               onAnswer={() => {}}
@@ -234,7 +242,7 @@ function SessionStory({ state }: { state: StoryState }) {
                         question={question}
                         firstPick={firstPick}
                         praise="You got it! 🎯"
-                        streak={4}
+                        streak={state === 'streak' ? 5 : 4}
                         xpEarned={reviewing ? 10 : 20}
                         onWatchSolution={() => {}}
                         onTrySimilar={() => {}}
@@ -272,7 +280,7 @@ function SessionStory({ state }: { state: StoryState }) {
             <SidePane
               sparky={
                 <>
-                  <SparkySays mood={state === 'right' ? 'happy' : 'thinking'} caption={caption} />
+                  <SparkySays mood={praised ? 'happy' : 'thinking'} caption={caption} />
                   <Button variant="secondary" full icon="chat" onClick={() => {}}>Ask Sparky</Button>
                 </>
               }
