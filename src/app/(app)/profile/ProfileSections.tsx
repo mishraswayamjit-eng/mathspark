@@ -13,6 +13,7 @@ import Icon, { type IconName, type IconTone } from '@/components/ui/Icon';
 import TopicSticker from '@/components/ui/TopicSticker';
 import { chosenLabel, chosenNames, chosenTopics } from '@/lib/student/profileView';
 import { TierBadge, initialOnColour } from '../leaderboard/LeagueParts';
+import { displayName } from '@/lib/displayName';
 
 // The pieces of "My profile" (Notebook look), without the data loading and
 // saving (page.tsx keeps all of that), so the dev story page can show them.
@@ -143,7 +144,7 @@ export function MeCard({
           {initial}
         </div>
         <div className="flex-1 min-w-0">
-          <p className="font-display text-heading text-ink truncate">{name}</p>
+          <p className="font-display text-heading text-ink truncate">{displayName(name)}</p>
           <p className="text-label text-ink-muted">
             {`Grade ${grade}`}{city ? ` · ${city}` : ''}
           </p>

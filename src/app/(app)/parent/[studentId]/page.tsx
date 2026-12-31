@@ -8,6 +8,7 @@ import ParentFrame from '../_parts/ParentFrame';
 import ChildReport, { type ReportData } from './ChildReport';
 import ReportSkeleton from './ReportSkeleton';
 import ExamGoalForm from './ExamGoalForm';
+import { displayName } from '@/lib/displayName';
 
 // ─── Page ──────────────────────────────────────────────────────────────────────
 // A child's progress report for the parent account the child was added to. The
@@ -51,7 +52,7 @@ export default function ParentDashboardPage() {
   return (
     <ParentFrame
       header={{
-        title: `${student.name}'s progress report`,
+        title: `${displayName(student.name)}'s progress report`,
         subtitle: `Grade ${student.grade} · MathSpark`,
         backHref: '/parent/dashboard',
         backLabel: 'Back to the parent dashboard',

@@ -8,6 +8,7 @@ import LoadingState from '@/components/ui/LoadingState';
 import ListRow, { StatusPill } from '@/components/ui/ListRow';
 import { PinField, FormMessage } from '../../auth/_parts/Field';
 import { isUnlimitedPlan } from '@/lib/usageLimits';
+import { displayName } from '@/lib/displayName';
 import ParentFrame from '../_parts/ParentFrame';
 import IconDisc from '../_parts/IconDisc';
 
@@ -104,6 +105,8 @@ export interface ChildCardProps {
   /** "Practise" could not start a session for this child. */
   loginFailed: boolean;
   onPractise: () => void;
+  /** Opens "Edit" (first name and grade). */
+  onEdit: () => void;
   onOpenPin: () => void;
   onPinChange: (pin: string) => void;
   onSavePin: () => void;
@@ -125,6 +128,7 @@ export function ChildCard({
   pinMsg,
   loginFailed,
   onPractise,
+  onEdit,
   onOpenPin,
   onPinChange,
   onSavePin,
@@ -140,26 +144,37 @@ export function ChildCard({
     ? new Date(child.lastActiveDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
     : 'Never';
   const usageLabel = unlimited ? 'Unlimited' : `${child.dailyUsageMinutes} / ${limit} min`;
+  const name       = displayName(child.name);
 
   return (
-    <Card as="section" pad="none" aria-label={child.name}>
+    <Card as="section" pad="none" aria-label={name}>
       {/* Who, and the two ways in */}
       <div className="p-4 tab:p-5">
         <div className="flex items-start gap-3">
           <IconDisc name="child" />
           <div className="flex-1 min-w-0">
             <div className="flex items-center flex-wrap gap-x-2 gap-y-1">
-              <h3 className="font-display text-title text-ink [overflow-wrap:anywhere]">{child.name}</h3>
+              <h3 className="font-display text-title text-ink [overflow-wrap:anywhere]">{name}</h3>
               {monetized && <StatusPill label={child.subscription ? child.subscription.name : 'No plan'} />}
             </div>
             <p className="text-label text-ink-muted">Grade {child.grade} · Last active: {lastActive}</p>
           </div>
+          <Button
+            variant="quiet"
+            icon="edit"
+            onClick={onEdit}
+            aria-label={`Edit ${name}`}
+            aria-haspopup="dialog"
+            className="shrink-0 -mt-1"
+          >
+            Edit
+          </Button>
         </div>
         <div className="flex flex-wrap gap-2 mt-4">
           <Button
             onClick={onPractise}
             disabled={busy}
-            aria-label={`Practise as ${child.name}`}
+            aria-label={`Practise as ${name}`}
             iconEnd="arrow-right"
             className="flex-1 min-w-[140px]"
           >
@@ -169,7 +184,7 @@ export function ChildCard({
             variant="secondary"
             href={`/parent/${child.id}`}
             icon="progress"
-            aria-label={`${child.name}'s progress report`}
+            aria-label={`${name}'s progress report`}
             className="flex-1 min-w-[140px]"
           >
             Report
@@ -177,7 +192,7 @@ export function ChildCard({
         </div>
         {loginFailed && (
           <div className="mt-3">
-            <FormMessage>{`We couldn't open ${child.name}'s practice just now. Please try again.`}</FormMessage>
+            <FormMessage>{`We couldn't open ${name}'s practice just now. Please try again.`}</FormMessage>
           </div>
         )}
       </div>
@@ -213,7 +228,7 @@ export function ChildCard({
           <div className="space-y-3">
             <PinField
               id={`pin-${child.id}`}
-              label={`New 4-digit PIN for ${child.name}`}
+              label={`New 4-digit PIN for ${name}`}
               autoComplete="off"
               value={pinValue}
               onChange={onPinChange}
@@ -234,7 +249,7 @@ export function ChildCard({
               <span>
                 {child.hasPin
                   ? 'Login PIN is set.'
-                  : `No login PIN yet. ${child.name} needs one to log in on their own.`}
+                  : `No login PIN yet. ${name} needs one to log in on their own.`}
               </span>
             </p>
             <Button variant="secondary" className="shrink-0 whitespace-nowrap" onClick={onOpenPin}>
@@ -266,12 +281,12 @@ export function ChildCard({
       <div className="px-4 pb-2 tab:px-5 border-t-2 border-line pt-2 flex flex-col items-end gap-2">
         {confirming ? (
           <div className="flex items-center flex-wrap justify-end gap-3 py-1">
-            <span className="text-label text-ink">Remove {child.name}?</span>
+            <span className="text-label text-ink">Remove {name}?</span>
             <Button
               variant="retry"
               onClick={onConfirmRemove}
               loading={busy}
-              aria-label={`Confirm remove ${child.name}`}
+              aria-label={`Confirm remove ${name}`}
             >
               Yes, remove
             </Button>
@@ -283,7 +298,7 @@ export function ChildCard({
           <button
             type="button"
             onClick={onAskRemove}
-            aria-label={`Remove ${child.name}`}
+            aria-label={`Remove ${name}`}
             className={quietButtonClass}
           >
             Remove

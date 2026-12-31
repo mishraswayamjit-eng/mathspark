@@ -7,6 +7,7 @@ import Icon from '@/components/ui/Icon';
 import Note from '@/components/ui/Note';
 import Highlight from '@/components/ui/Highlight';
 import type { ContinueTopic } from '@/lib/student/homeView';
+import { displayName } from '@/lib/displayName';
 
 // The pieces of the Home screen that the server page renders (Notebook look,
 // design/looks/notebook/home.html). No hooks; AvatarLink is a client part.
@@ -26,7 +27,7 @@ export function Greeting({ greeting, name, grade, date }: { greeting: string; na
       <div className="min-w-0">
         <p className="text-label font-bold text-ink-muted">{`Grade ${grade} · ${date}`}</p>
         <h1 className="mt-1 font-display text-display text-ink leading-tight [overflow-wrap:anywhere]">
-          {greeting}, <Highlight>{name}</Highlight>!
+          {greeting}, <Highlight>{displayName(name)}</Highlight>!
         </h1>
       </div>
       <div className="tab:hidden shrink-0">

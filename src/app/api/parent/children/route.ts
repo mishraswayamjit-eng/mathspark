@@ -5,6 +5,7 @@ import { prisma } from '@/lib/db';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { logError } from '@/lib/logger';
+import { isChildGrade } from '@/lib/parent/childEdit';
 
 // GET /api/parent/children — list parent's children
 export async function GET() {
@@ -64,7 +65,7 @@ export async function POST(req: Request) {
     if (!name?.trim()) {
       return NextResponse.json({ error: 'Child name is required.' }, { status: 400 });
     }
-    if (!grade || grade < 2 || grade > 9) {
+    if (!isChildGrade(grade)) {
       return NextResponse.json({ error: 'Grade must be between 2 and 9.' }, { status: 400 });
     }
 
