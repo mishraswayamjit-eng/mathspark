@@ -25,6 +25,12 @@ export interface LookContextValue {
   chooserOn: boolean;
   /** True inside <NotebookOnly> (grown-up pages, mock tests): the look here never follows the child's choice. */
   forced: boolean;
+  /**
+   * Whether this device holds a look the child chose (hasChosenLook() on the server,
+   * then true after a choice the server kept). False while LOOK_CHOOSER is off.
+   * The chooser uses it so nothing is pre-selected until a child has picked.
+   */
+  chosen: boolean;
   /** Choose a look for this device. Resolves true when the server kept it, false otherwise. */
   setLook: (look: Look) => Promise<boolean>;
 }
@@ -33,6 +39,7 @@ const OFF: LookContextValue = {
   look: DEFAULT_LOOK,
   chooserOn: false,
   forced: false,
+  chosen: false,
   setLook: () => Promise.resolve(false),
 };
 
@@ -86,11 +93,14 @@ export interface LookProviderProps {
   initialLook: Look;
   /** isLookChooserOn() on the server. */
   chooserOn: boolean;
+  /** hasChosenLook() on the server: this device already holds a chosen look. */
+  chosen?: boolean;
   children: ReactNode;
 }
 
-export function LookProvider({ initialLook, chooserOn, children }: LookProviderProps) {
+export function LookProvider({ initialLook, chooserOn, chosen: chosenAtStart = false, children }: LookProviderProps) {
   const [look, setLookState] = useState<Look>(chooserOn ? initialLook : DEFAULT_LOOK);
+  const [chosen, setChosen] = useState(chooserOn && chosenAtStart);
   const [message, setMessage] = useState('');
   const shown = useRef<Look>(look);
   const kept = useRef<Look>(look); // the look the server last confirmed
@@ -124,7 +134,10 @@ export function LookProvider({ initialLook, chooserOn, children }: LookProviderP
       } catch {
         ok = false; // offline: the look goes back below
       }
-      if (ok) kept.current = next;
+      if (ok) {
+        kept.current = next;
+        setChosen(true);
+      }
       // Only the latest tap decides what stays on screen.
       if (ticket !== latest.current) return ok;
       if (ok) {
@@ -138,8 +151,8 @@ export function LookProvider({ initialLook, chooserOn, children }: LookProviderP
   );
 
   const value = useMemo<LookContextValue>(
-    () => ({ look, chooserOn, forced: false, setLook }),
-    [look, chooserOn, setLook],
+    () => ({ look, chooserOn, forced: false, chosen, setLook }),
+    [look, chooserOn, chosen, setLook],
   );
 
   return (
