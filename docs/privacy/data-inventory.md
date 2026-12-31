@@ -48,7 +48,7 @@ delete their own account at all. "Neon" = stored in the Neon database.
 | `name` (plain text) | Parent | Greeting in reset email and dashboard | Resend | Forever | No |
 | `phone` (optional) | Parent | Asked at registration ("optional"); **not used anywhere in the code** | No | Forever | No |
 | `resetToken` (SHA-256 of token), `resetTokenExpiry` | Parent | Password reset | No | Overwritten on next reset; never cleared when it expires | No |
-| `emailVerifiedAt` (added in Wave 3) | Parent | The moment the parent proved the address is theirs by using the one-time parent link. Null for accounts made at `/auth/register`, which are still unverified | No | Forever | No |
+| `emailVerifiedAt` (added in Wave 3) | Parent | The moment the parent proved the address is theirs: the one-time parent link, the confirm link emailed by `/auth/register` (signing in from it), or a password reset. Until it is set the account cannot sign in | No | Forever | No |
 | `deletedAt` | Parent | Soft delete marker. No route sets it for parents | No | n/a | No |
 | `createdAt`, `updatedAt` | Parent | Housekeeping | No | Forever | No |
 

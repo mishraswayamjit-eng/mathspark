@@ -1,0 +1,95 @@
+// Server-only checks on a parent account: email proof and keeping a signed-in
+// parent's session honest after the account changes.
+//
+// Without a column for "password changed at", a parent session carries a short
+// fingerprint of the stored password hash (`pwv`). The NextAuth JWT is
+// encrypted, and the fingerprint is a hash of a bcrypt hash, so it reveals
+// nothing useful; it changes whenever the password changes.
+
+import crypto from 'crypto';
+import type { JWT } from 'next-auth/jwt';
+import { prisma } from '@/lib/db';
+import { logError } from '@/lib/logger';
+
+/** A signed-in parent's account is looked at again at most this often. */
+export const PARENT_RECHECK_MS = 5 * 60_000;
+
+/** How long the "confirm your email" link sent at sign-up works. */
+export const VERIFY_LINK_TTL_MS = 24 * 60 * 60_000;
+
+/** A short fingerprint of the stored password hash. Changes whenever the password does. */
+export function passwordFingerprint(passwordHash: string): string {
+  return crypto.createHash('sha256').update(passwordHash).digest('hex').slice(0, 16);
+}
+
+/** SHA-256 of an emailed one-time token (reset and confirm links store only this). */
+export function hashEmailToken(raw: string): string {
+  return crypto.createHash('sha256').update(raw).digest('hex');
+}
+
+/** Emailed tokens are 64 hex characters. */
+export function looksLikeEmailToken(raw: unknown): raw is string {
+  return typeof raw === 'string' && /^[0-9a-f]{64}$/.test(raw);
+}
+
+/** A new one-time token for an emailed link: the raw value goes in the link, the hash in the row. */
+export function newEmailToken(): { raw: string; hash: string } {
+  const raw = crypto.randomBytes(32).toString('hex');
+  return { raw, hash: hashEmailToken(raw) };
+}
+
+export interface ParentTokenRow {
+  resetToken: string | null;
+  resetTokenExpiry: Date | null;
+}
+
+/** Whether `raw` is the parent's current, unexpired emailed token. */
+export function emailTokenMatches(row: ParentTokenRow, raw: unknown, now: Date): boolean {
+  if (!looksLikeEmailToken(raw) || !row.resetToken || !row.resetTokenExpiry) return false;
+  if (row.resetTokenExpiry.getTime() <= now.getTime()) return false;
+  return row.resetToken === hashEmailToken(raw);
+}
+
+export interface ParentAccountState {
+  passwordHash: string;
+  emailVerifiedAt: Date | null;
+  deletedAt: Date | null;
+}
+
+/**
+ * Whether a parent session may carry on: the account still exists, is not
+ * closed, has a proven email, and its password is the one the session was
+ * signed in with.
+ */
+export function parentSessionStillValid(parent: ParentAccountState | null, pwv: unknown): boolean {
+  if (!parent || parent.deletedAt || !parent.emailVerifiedAt) return false;
+  return typeof pwv === 'string' && pwv === passwordFingerprint(parent.passwordHash);
+}
+
+/** A token that opens nothing: every parent route needs `session.user.id`. */
+const SIGNED_OUT: JWT = {};
+
+/**
+ * Runs on every NextAuth JWT read. At most every PARENT_RECHECK_MS it reads
+ * the parent row again and ends the session when the account is gone, closed,
+ * unproven or its password changed. A database hiccup keeps the session (the
+ * parent routes need the database anyway) and tries again on the next read.
+ */
+export async function recheckParentToken(token: JWT, now: number): Promise<JWT> {
+  if (typeof token.id !== 'string' || !token.id) return SIGNED_OUT;
+  const last = typeof token.checkedAt === 'number' ? token.checkedAt : 0;
+  if (now - last < PARENT_RECHECK_MS && now >= last) return token;
+
+  let parent: ParentAccountState | null;
+  try {
+    parent = await prisma.parent.findUnique({
+      where: { id: token.id },
+      select: { passwordHash: true, emailVerifiedAt: true, deletedAt: true },
+    });
+  } catch (err) {
+    logError('[parent session] recheck', err);
+    return token;
+  }
+  if (!parentSessionStillValid(parent, token.pwv)) return SIGNED_OUT;
+  return { ...token, checkedAt: now };
+}

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  EMAIL_NOT_VERIFIED,
+  registeredMessage,
   forgotPasswordMessage,
   isSignInFault,
   lookupMessage,
@@ -45,6 +47,18 @@ describe('account messages', () => {
     expect(isSignInFault('Configuration')).toBe(true);
     expect(isSignInFault('CredentialsSignin')).toBe(false);
     expect(isSignInFault(null)).toBe(false);
+  });
+
+  it('asks a parent with an unconfirmed email to use the emailed link, kindly', () => {
+    const m = parentSignInMessage(EMAIL_NOT_VERIFIED);
+    expect(m).toContain('confirm your email');
+    expect(m).toContain('Forgot your password?');
+    expect(isSignInFault(EMAIL_NOT_VERIFIED)).toBe(false);
+    for (const line of [m, registeredMessage(true), registeredMessage(false)]) {
+      expect(line).not.toMatch(DEVELOPER_TEXT);
+      expect(line).not.toMatch(BANNED);
+    }
+    expect(registeredMessage(false)).toContain('Forgot your password?');
   });
 
   it('points an existing parent to sign-in', () => {

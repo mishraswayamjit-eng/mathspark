@@ -73,13 +73,16 @@ export async function GET(req: Request) {
 
     // Hash 'test1234' once — all test parents share the same password
     const passwordHash = await bcrypt.hash('test1234', 12);
+    // Test parents count as having proven their email, so they can sign in
+    // (sign-in refuses accounts whose email is not proven).
+    const emailVerifiedAt = new Date();
 
     // ── 1. Parents ────────────────────────────────────────────────────────────
     for (const p of data.parents) {
       await prisma.parent.upsert({
         where:  { id: p.id },
-        update: { name: p.name, email: p.email, phone: p.phone, passwordHash },
-        create: { id: p.id, name: p.name, email: p.email, phone: p.phone, passwordHash },
+        update: { name: p.name, email: p.email, phone: p.phone, passwordHash, emailVerifiedAt },
+        create: { id: p.id, name: p.name, email: p.email, phone: p.phone, passwordHash, emailVerifiedAt },
       });
     }
 
