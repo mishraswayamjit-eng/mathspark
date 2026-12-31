@@ -205,10 +205,10 @@ function MAX_MAXW_LG(): number { return 0; }
 function MAX_EMOJI_PROP(): number { return 0; }
 // Adventure look, W0-a (31 Dec 2026): 312 ink outlines and 12 of 13 arbitrary shadows moved
 // to token roles. INK_OUTLINE 0 outside the Living Maths boards (19 there, by rule).
-// ARBITRARY_SHADOW 1: the running test's current-question ring
-// (0 0 0 3px card, 0 0 0 5px line-strong), which already reads tokens.
+// ARBITRARY_SHADOW 0 (W2-c: the running test's current-question ring is the shadow token
+// test-current).
 function MAX_INK_OUTLINE(): number { return 0; }
-function MAX_ARBITRARY_SHADOW(): number { return 1; }
+function MAX_ARBITRARY_SHADOW(): number { return 0; }
 
 describe('design ratchet: Notebook look', () => {
   for (const rule of NOTEBOOK_RULES) {
@@ -348,7 +348,7 @@ const LOOK_RULES: Array<{ name: string; count: () => { n: number; where: string[
 // NOTEBOOK_UTILITY 3: AiExplainInline and MisconceptionPopup (`note`), HeroDemo (`tape`).
 // ROUGH 4: progressParts, HomeLayout, learnParts, LearnHub.
 // PAPER 2: progressParts' hatched bars, LivingBoardArt's grid lines (front door).
-// MARGIN 4: FlashCard 2, FlashcardsHub 1 (index-card rules), LivingBoardArt 1.
+// MARGIN 1: LivingBoardArt 1 (W2-c: the index-card rules read --index-card-rule).
 function MAX_HEX_TS(): number { return 37; }
 function MAX_HEX_DRAWING(): number { return 141; }
 function MAX_HAND_TS(): number { return 0; }
@@ -356,7 +356,7 @@ function MAX_TILT(): number { return 2; }
 function MAX_NOTEBOOK_UTILITY(): number { return 3; }
 function MAX_ROUGH(): number { return 4; }
 function MAX_PAPER(): number { return 2; }
-function MAX_MARGIN(): number { return 4; }
+function MAX_MARGIN(): number { return 1; }
 
 describe('design ratchet: two looks', () => {
   for (const rule of LOOK_RULES) {

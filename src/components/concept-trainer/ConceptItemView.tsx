@@ -78,7 +78,7 @@ export default function ConceptItemView({ module, item, index, total, onBack, on
             <h2 className="font-display text-heading tab:text-display text-ink mt-1 mb-3">{item.title}</h2>
 
             {/* Story */}
-            <div className="bg-soft border-2 border-line rounded-control px-4 py-3 mb-6">
+            <div className="bg-soft border-outline border-line rounded-control px-4 py-3 mb-6">
               <p className="text-body tab:text-question text-ink max-w-[65ch]">{item.story}</p>
             </div>
 

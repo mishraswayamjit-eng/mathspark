@@ -45,7 +45,9 @@ const DifficultyDots = React.memo(function DifficultyDots({ level }: { level: nu
 // ── The index card's paper ───────────────────────────────────────────────────
 
 // Ruled lines in pale indigo under a pink header line, like a real index card:
-// the `ruled` utility (globals.css, token --card-ruling). Decoration only.
+// the `ruled` utility (globals.css, token --card-ruling) and the header line
+// (token --index-card-rule). Adventure: no rules and a plain warm header line.
+// Decoration only.
 
 // The face of the card: white, ink outline, hard shadow, ruled. Phone: a tall
 // card; from `tab` a wide index card. Both faces and the cards behind share it.
@@ -202,14 +204,14 @@ export default function FlashCard({
       {deckSize >= 2 && (
         <div
           aria-hidden="true"
-          className={`absolute rounded-card bg-card border-2 border-line-strong/40 ${SIZE}`}
+          className={`absolute rounded-card bg-card border-outline border-line-strong/40 shadow-card ${SIZE}`}
           style={{ transform: 'translate(10px, 12px)', zIndex: 0 }}
         />
       )}
       {deckSize >= 1 && (
         <div
           aria-hidden="true"
-          className={`absolute rounded-card bg-card border-2 border-line-strong/60 ${SIZE}`}
+          className={`absolute rounded-card bg-card border-outline border-line-strong/60 shadow-card ${SIZE}`}
           style={{ transform: 'translate(5px, 6px)', zIndex: 1 }}
         />
       )}
@@ -260,7 +262,7 @@ export default function FlashCard({
             aria-hidden={isFlipped}
           >
             {/* Header: the topic and how hard, over the pink line */}
-            <div className="flex items-center justify-between gap-3 px-4 tab:px-6 min-h-[58px] border-b-2 border-margin bg-card">
+            <div className="flex items-center justify-between gap-3 px-4 tab:px-6 min-h-[58px] border-b-2 border-[color:var(--index-card-rule)] bg-card">
               <span className="ui-chip min-w-0 truncate">{card.topicName}</span>
               <DifficultyDots level={card.difficulty} />
             </div>
@@ -292,7 +294,7 @@ export default function FlashCard({
             style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
             aria-hidden={!isFlipped}
           >
-            <div className="flex items-center gap-3 px-4 tab:px-6 min-h-[58px] border-b-2 border-margin bg-card">
+            <div className="flex items-center gap-3 px-4 tab:px-6 min-h-[58px] border-b-2 border-[color:var(--index-card-rule)] bg-card">
               <span className="ui-chip bg-success-soft border-success text-success">
                 <Icon name="check" size={16} tone="none" />
                 Answer

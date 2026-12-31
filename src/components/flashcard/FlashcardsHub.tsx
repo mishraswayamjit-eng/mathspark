@@ -112,7 +112,7 @@ export const SpecialDeckCard = React.memo(function SpecialDeckCard({
         onClick={onClick}
         className="flex items-center gap-3 w-full min-h-[72px] px-4 py-3 rounded-card text-left active:scale-[0.98] transition-transform"
       >
-        <span className="w-12 h-12 rounded-tile border-2 border-line-strong bg-soft grid place-items-center flex-shrink-0" aria-hidden="true">
+        <span className="w-12 h-12 rounded-tile border-outline border-line-strong bg-soft grid place-items-center flex-shrink-0" aria-hidden="true">
           <Icon name={SPECIAL_ICON[deck.id] ?? 'cards'} size={30} tone="sparky" />
         </span>
         <span className="flex-1 min-w-0">
@@ -160,7 +160,7 @@ export const TopicDeckCard = React.memo(function TopicDeckCard({
         <MasteryRing mastered={deck.mastered} total={deck.total} />
       </button>
       {/* The ruled line of an index card, the power bar and the quiz */}
-      <div className="flex items-center gap-3 px-4 pb-4 pt-3 border-t-2 border-margin/70">
+      <div className="flex items-center gap-3 px-4 pb-4 pt-3 border-t-2 border-[color:var(--index-card-rule-soft)]">
         <div className="flex-1 min-w-0">
           {deck.boxDistribution && <PowerBar distribution={deck.boxDistribution} total={deck.total} />}
         </div>
@@ -279,7 +279,7 @@ export default function FlashcardsHub({ decks, stats, loading, fetchError, onOpe
 
           {/* Streak multiplier badge */}
           {stats.streakMultiplier > 1 && (
-            <div className="flex items-center justify-center gap-2 bg-hint border-2 border-line-strong rounded-control px-3 py-2">
+            <div className="flex items-center justify-center gap-2 bg-hint border-outline border-line-strong rounded-control px-3 py-2">
               <Icon name="streak" size={22} tone="star" />
               <span className="text-label font-extrabold text-ink">{stats.streakMultiplier}x XP multiplier active</span>
             </div>

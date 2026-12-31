@@ -10,7 +10,7 @@ import LoadingState from '@/components/ui/LoadingState';
 import { StatusPill, type RowTone } from '@/components/ui/ListRow';
 import { dailyXpCapLine } from '@/lib/xpCapNote';
 
-// The frame shared by every flashcard session and game (Notebook look; the
+// The frame shared by every flashcard session and game (every look; the
 // nearest designed screen is Practice, design/looks/notebook/practice.html).
 // Layout only: every handler and number comes from the session.
 //
@@ -83,7 +83,7 @@ export function GameTopBar({
       <IconButton label={closeLabel} icon="close" onClick={onClose} href={onClose ? undefined : closeHref} />
       <div className="min-w-0 flex items-center gap-2.5 tab:max-w-[340px]">
         {icon ? (
-          <span className="hidden tab:grid place-items-center w-11 h-11 rounded-tile border-2 border-line-strong bg-card shrink-0" aria-hidden="true">
+          <span className="hidden tab:grid place-items-center w-11 h-11 rounded-tile border-outline border-line-strong bg-card shrink-0" aria-hidden="true">
             <Icon name={icon} size={26} tone="action" />
           </span>
         ) : null}
@@ -198,7 +198,7 @@ export function PowerUpToast({
       role="status"
     >
       <div
-        className={`flex items-center gap-3 px-4 py-2.5 rounded-control border-2 border-line-strong shadow-hard-sm ${
+        className={`flex items-center gap-3 px-4 py-2.5 rounded-control border-outline border-line-strong shadow-hard-sm ${
           isMastery ? 'bg-success-soft' : 'bg-card'
         }`}
       >
@@ -230,7 +230,7 @@ export function StatTile({
   tone?: string;
 }) {
   return (
-    <div className="bg-card border-2 border-line rounded-tile px-2 py-3 text-center grid justify-items-center gap-1 min-w-0">
+    <div className="bg-card border-outline border-line shadow-card rounded-tile px-2 py-3 text-center grid justify-items-center gap-1 min-w-0">
       {icon ? <Icon name={icon} size={26} tone={icon === 'star' || icon === 'streak' ? 'star' : 'action'} /> : null}
       <p className={`font-display text-title tab:text-heading tabular-nums leading-tight ${tone}`}>{value}</p>
       <p className="text-caption font-bold text-ink-muted">{label}</p>
@@ -365,7 +365,7 @@ export function XpCapLine({ line }: { line: string }) {
 export function BigNumber({ value, label }: { value: ReactNode; label: string }) {
   return (
     <div className="grid justify-items-center gap-0.5">
-      <p className="font-display text-display text-ink bg-hint border-2 border-line-strong rounded-control px-5 py-0.5 tabular-nums shadow-hard-xs">
+      <p className="font-display text-display text-ink bg-hint border-outline border-line-strong rounded-control px-5 py-0.5 tabular-nums shadow-hard-xs">
         {value}
       </p>
       <p className="text-label font-bold text-ink-muted">{label}</p>
