@@ -7,8 +7,9 @@ import ListRow from '@/components/ui/ListRow';
 import Stamp from '@/components/ui/Stamp';
 import { WidePage } from '@/components/ui/PageColumn';
 import { useDialogFocus } from '@/components/ui/useDialogFocus';
+import { PlaceEmblem } from '@/components/places/PlaceScene';
 
-// The Tests screen, drawn (Notebook look). The page (test/page.tsx) loads the
+// The Tests screen, drawn (every look; tests are calm: no scenes). The page (test/page.tsx) loads the
 // grade, the past papers and any open test, and starts or ends tests; this
 // file lays them out. The developer story (/dev/tests-story) renders it too.
 //
@@ -53,13 +54,26 @@ function mockPromise(grade: number): string {
   return 'Covers every topic of your grade.';
 }
 
-/** The top of a test card: its drawn icon on a tile, the name and the size. */
-function KindHeading({ icon, title, size, children }: { icon: IconName; title: string; size?: string; children: ReactNode }) {
+/**
+ * The top of a test card: its drawn icon on a tile, the name and the size.
+ * `summit`: the card stands for the IPM papers, so where the look draws places
+ * (tokens tests-summit / tests-summit-tile) the IPM Summit emblem takes the tile's
+ * place; elsewhere the tile shows as usual.
+ */
+function KindHeading({ icon, title, size, summit = false, children }: { icon: IconName; title: string; size?: string; summit?: boolean; children: ReactNode }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="w-14 h-14 rounded-tile border-2 border-line-strong bg-soft grid place-items-center shrink-0 text-ink" aria-hidden="true">
+      <span
+        className={`w-14 h-14 rounded-tile border-outline border-line-strong bg-soft place-items-center shrink-0 text-ink ${summit ? '[display:var(--tests-summit-tile)]' : 'grid'}`}
+        aria-hidden="true"
+      >
         <Icon name={icon} size={32} tone="action" />
       </span>
+      {summit ? (
+        <span className="shrink-0 [display:var(--tests-summit)]">
+          <PlaceEmblem family="tests" size={56} />
+        </span>
+      ) : null}
       <div className="flex-1 min-w-0">
         <h2 className="font-display text-title text-ink">{title}</h2>
         {size ? <p className="text-ink-muted text-label font-bold">{size}</p> : null}
@@ -102,7 +116,7 @@ export default function TestHubView({
           {openTest && (
             <Card pop as="section" aria-label="Your open test" className="grid gap-4 tab:grid-cols-[minmax(0,1fr)_auto] tab:items-center tab:max-w-[760px]">
               <div className="flex items-start gap-3">
-                <span className="w-14 h-14 rounded-tile border-2 border-line-strong bg-hint grid place-items-center shrink-0 text-ink" aria-hidden="true">
+                <span className="w-14 h-14 rounded-tile border-outline border-line-strong bg-hint grid place-items-center shrink-0 text-ink" aria-hidden="true">
                   <Icon name="clock" size={32} tone="star" />
                 </span>
                 <div className="min-w-0">
@@ -154,7 +168,7 @@ export default function TestHubView({
 
             {/* ── 3. Past papers ── */}
             <Card as="section" pad="lg" className="grid gap-4 tab:col-span-2 lap:col-span-1">
-              <KindHeading icon="paper" title="Past papers">
+              <KindHeading icon="paper" title="Past papers" summit>
                 {`The real questions from the actual IPM papers for Grade ${grade}, in the paper's own order.`}
               </KindHeading>
 
@@ -179,7 +193,7 @@ export default function TestHubView({
                           disabled={busy !== null}
                           className="w-full min-h-[76px] text-left flex items-center gap-3 rounded-card border-2 border-line-strong bg-card px-3.5 py-3 ui-edge ui-press transition-[transform,box-shadow,background-color] duration-150 hover:bg-action-soft disabled:bg-soft disabled:border-line disabled:shadow-none disabled:active:translate-x-0 disabled:active:translate-y-0"
                         >
-                          <span className="w-10 h-10 rounded-note border-2 border-line bg-soft grid place-items-center shrink-0 text-ink" aria-hidden="true">
+                          <span className="w-10 h-10 rounded-note border-outline border-line bg-soft grid place-items-center shrink-0 text-ink" aria-hidden="true">
                             <Icon name="paper" size={24} tone="action" />
                           </span>
                           <span className="flex-1 min-w-0">

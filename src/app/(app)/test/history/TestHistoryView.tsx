@@ -8,7 +8,7 @@ import { WidePage } from '@/components/ui/PageColumn';
 import ScoreStamp from '@/components/tests/ScoreStamp';
 import { masteryBand } from '@/lib/masteryBand';
 
-// The list of past tests, drawn (Notebook look). The page (history/page.tsx)
+// The list of past tests, drawn (every look). The page (history/page.tsx)
 // loads the list; this file lays it out. The developer story renders it too.
 //
 //   Phone: the score trend, then the tests, then "Take a new test".
@@ -41,6 +41,12 @@ function typeLabel(type: string): string {
   return 'Full paper';
 }
 
+/**
+ * A bar's outline and edge: ink outline in Notebook; no outline (same width) and a
+ * darker bottom edge in Adventure, like the chart bars on the progress page.
+ */
+const BAR_OUTLINE = 'border-[color:var(--card-line-strong)] ui-edge-soft [--btn-edge:rgb(var(--color-ink-rgb)_/_0.2)]';
+
 /** Scores of the newest tests as bars on graph paper, oldest on the left, with the same numbers as text. */
 function ScoreTrend({ trend }: { trend: TestSummary[] }) {
   const points = trend.map((t) => {
@@ -58,7 +64,7 @@ function ScoreTrend({ trend }: { trend: TestSummary[] }) {
             {points.map((p) => (
               <div key={p.id} className="flex-1 h-full flex items-end justify-center min-w-0">
                 <div
-                  className={`w-full max-w-[44px] rounded-t-note border-2 border-b-0 border-line-strong transition-[height] ${masteryBand(p.h).bar}`}
+                  className={`w-full max-w-[44px] rounded-t-note border-2 border-b-0 ${BAR_OUTLINE} transition-[height] ${masteryBand(p.h).bar}`}
                   style={{ height: `${Math.max(3, p.h)}%` }}
                 />
               </div>
