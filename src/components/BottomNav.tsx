@@ -10,6 +10,7 @@ import NavGlyph, { type NavGlyphName } from '@/components/shell/NavGlyph';
 import SidebarLookSwitch from '@/components/look/SidebarLookSwitch';
 import { preloadSparkyPanel } from '@/components/SparkyWidget';
 import Sparky from '@/components/Sparky';
+import { displayName } from '@/lib/displayName';
 
 // The app's navigation, in three layouts chosen by CSS alone (no width checks in
 // JavaScript, so the first paint is already right and nothing jumps):
@@ -187,7 +188,7 @@ function RailFoot({ focus }: { focus: boolean }) {
         </span>
         <span className="sr-only">Your profile: </span>
         <span className={`${wide ? 'sr-only lap:not-sr-only' : 'sr-only'} min-w-0`}>
-          <span className="block text-body font-extrabold leading-tight truncate">{student.name}</span>
+          <span className="block text-body font-extrabold leading-tight truncate">{displayName(student.name)}</span>
           <span className="block text-caption text-white/75">Grade {student.grade}</span>
         </span>
       </Link>

@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import { logError } from '@/lib/logger';
+import { displayName } from '@/lib/displayName';
 import AuthScreen, { textLinkClass } from '../../auth/_parts/AuthScreen';
 import Field, { FormMessage, PinField } from '../../auth/_parts/Field';
 import { lookupMessage, studentSessionMessage, TRY_AGAIN } from '../../auth/_parts/messages';
@@ -114,7 +115,7 @@ export default function StudentLoginPage() {
         backHref="/"
         backLabel="Back to the front page"
         sparky="kind"
-        heading={`Hi ${pinChild.name}!`}
+        heading={`Hi ${displayName(pinChild.name)}!`}
         line="Type your 4-number PIN"
         below={below}
       >

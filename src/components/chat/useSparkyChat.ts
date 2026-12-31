@@ -2,6 +2,7 @@
 
 import { MS_PER_DAY } from '@/lib/timeConstants';
 import { logError } from '@/lib/logger';
+import { displayName } from '@/lib/displayName';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ScreenContext } from '@/lib/sparkyContext';
 import { PHOTO_NOTE } from '@/lib/chatPhotoNote';
@@ -94,7 +95,8 @@ export function getQuickReplies(grade: number) {
 
 // ── Proactive nudge logic ─────────────────────────────────────────────────────
 
-function getOpeningMessage(name: string, grade: number, lastPracticeDate: string | null, streakDays: number): string {
+function getOpeningMessage(rawName: string, grade: number, lastPracticeDate: string | null, streakDays: number): string {
+  const name = displayName(rawName);
   const today = new Date().toDateString();
   const yesterday = new Date(Date.now() - MS_PER_DAY).toDateString();
 
