@@ -3,7 +3,7 @@ import './fonts.css';
 import './tokens.css';
 import './globals.css';
 import SessionProvider from '@/components/SessionProvider';
-import { Analytics } from '@vercel/analytics/next';
+import SafeAnalytics from '@/components/SafeAnalytics';
 import localFont from 'next/font/local';
 import { SITE_URL } from '@/lib/siteUrl';
 
@@ -88,7 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${nunito.variable} ${fredoka.variable} ${hand.variable} bg-paper text-ink min-h-screen font-sans`}>
         <SessionProvider>
           {children}
-          <Analytics />
+          <SafeAnalytics />
         </SessionProvider>
       </body>
     </html>
