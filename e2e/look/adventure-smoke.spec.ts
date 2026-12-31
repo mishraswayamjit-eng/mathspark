@@ -88,7 +88,22 @@ test.describe('Adventure look — a walk through the app', () => {
     await waitForDataLoad(page);
 
     await expect(page.getByRole('heading', { level: 1, name: 'Fractions' })).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByTestId('topic-route-overview')).toBeVisible();
+    // The stops. The sideways overview of them is drawn from 1180px only
+    // (TopicRouteWorld: `hidden min-[1180px]:block`); below that the stops are
+    // stacked and the overview stays out of sight by design. Every stop the
+    // overview names has its own heading on the page, at every width.
+    const overview = page.getByTestId('topic-route-overview');
+    await expect(overview).toBeAttached();
+    const width = page.viewportSize()?.width ?? 0;
+    if (width >= 1180) await expect(overview).toBeVisible();
+    else await expect(overview).toBeHidden();
+    const stops = await overview
+      .locator('a[href^="#stop-"]')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('href') || ''));
+    expect(stops.length, 'stops on this topic').toBeGreaterThan(0);
+    for (const href of stops) {
+      await expect(page.locator(`h2${href}`), `the stop ${href}`).toBeVisible();
+    }
     await expect(page.getByTestId('topic-chapters')).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId('topic-chapter-all')).toBeVisible();
     await expect(page.getByTestId('topic-group-do')).toBeVisible();
@@ -118,7 +133,8 @@ test.describe('Adventure look — a walk through the app', () => {
     const errors = watchConsole(page);
     await page.goto('/learn/living', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
-    const firstLesson = page.locator('[data-testid^="living-group-"] a[href^="/learn/living/"]').first();
+    // Each topic row on the Living Maths home (LivingHome.tsx, as in e2e/learn/learn-index.spec.ts).
+    const firstLesson = page.locator('[data-testid="living-topic"] a[href^="/learn/living/"]').first();
     await expect(firstLesson).toBeVisible({ timeout: 15_000 });
     await firstLesson.click();
     await page.waitForURL(/\/learn\/living\/[^/]+$/, { timeout: 15_000 });
@@ -133,8 +149,12 @@ test.describe('Adventure look — a walk through the app', () => {
     const testId = await freshOpenQuickTestId(page);
     await page.goto(`/test/${testId}`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('button', { name: 'Exit test' })).toBeVisible({ timeout: 60_000 });
-    // Mock tests stay in Notebook whatever the child chose (a calm screen).
-    await expect(page.locator('[data-look="notebook"]').first()).toBeAttached();
+    // Mock tests are calm in both looks (design/PLAYFUL-WORLD-BUILD-PLAN.md, decision 4:
+    // no scenes, no Sparky, no decoration). They are not forced into Notebook: the
+    // test screens have their own calm Adventure dress (commit 44e6d9e).
+    expect(await htmlLook(page)).toBe('world');
+    await expect(page.locator('[data-place]:visible'), 'a scene on a running test').toHaveCount(0);
+    await expect(page.getByRole('img', { name: /^Sparky\b/ }), 'Sparky on a running test').toHaveCount(0);
     await expectNoSidewaysScroll(page);
     // Left without ending it: the open test is reused by the next run.
     await page.goto('/test', { waitUntil: 'domcontentloaded' });
