@@ -75,14 +75,59 @@ export interface BookRow {
   w: number;
 }
 
+/** A part of a bar as drawn: where it is, and its value as written. */
+export interface PieceGeom {
+  item: string;
+  x: number;
+  w: number;
+  /** The part's value: "diyas ₹600", "₹600" or "600" inside it, or "₹600" under it when the part is too thin. */
+  text: string;
+  inside: boolean;
+  /** Where the text starts, and its width (estimated on the safe side). */
+  labelX: number;
+  labelW: number;
+  /**
+   * Inside text is centred in this span of the part: the whole part, or the side of the drop
+   * line with room for it when the drop line crosses the part (so the line never runs through
+   * the value).
+   */
+  roomX: number;
+  roomW: number;
+}
+
+/** Room kept between the drop line and a value written inside a part it crosses. */
+export const DROP_CLEAR = 4;
+
+/** Whether a value centred in the span [x, x + w] would have the drop line (at cut) through it. */
+export function crossesDrop(text: string, row: number, x: number, w: number, cut: number): boolean {
+  const tw = textWidth(text, row);
+  const l = x + (w - tw) / 2;
+  return l < cut + DROP_CLEAR && l + tw > cut - DROP_CLEAR;
+}
+
+/** A chip as drawn: in the name row, over the part it counts. */
+export interface ChipGeom {
+  chip: string;
+  item: string;
+  x: number;
+  w: number;
+}
+
 export interface BarRow {
   bar: string;
-  /** The name row: the name (quiet), the chip after it, the total over the bar's right end. */
+  /** The name row: the name (quiet), the chips over the parts they count, the total over the bar's right end. */
   nameY: number;
   nameH: number;
   barY: number;
   barH: number;
-  chipX: number;
+  /** Every part, with where its value is written. */
+  pieces: PieceGeom[];
+  /** The row under the bar for the values of parts too thin to hold them; null when every value fits inside. */
+  calloutY: number | null;
+  /** That row is the bar's own; false when (under the last bar) it is the gap's row, the values clear of the brace and its value. */
+  ownRow: boolean;
+  /** The chips that fit over their parts. A chip that does not fit is not drawn (its line is in the book). */
+  chips: ChipGeom[];
   totalX: number;
   totalW: number;
 }
@@ -149,6 +194,51 @@ export function rowText(entry: BookEntry, px: number, width: number): string | n
 /** The ring around a ringed value adds this much on each side. */
 export const RING_PAD = 7;
 
+/** Room a value written inside a part needs besides its text (the part's edge and a little air). */
+export const INSIDE_PAD = 8;
+/** The same for a value in digits alone (no ₹, no word). */
+export const PLAIN_PAD = 4;
+/** Space between two values written under a bar. */
+export const CALLOUT_GAP = 6;
+/** The row under a bar for thin parts' values: a short tick from the part, then the value. */
+export function calloutHeight(row: number): number {
+  return row + 8;
+}
+
+/** The value written inside a part this wide, or null when none fits. */
+export function insideText(label: string | undefined, value: Q, row: number, w: number): string | null {
+  const m = money(value) ?? '';
+  const options = [label ? `${label} ${m}` : '', m];
+  for (const o of options) if (o && textWidth(o, row) + INSIDE_PAD <= w) return o;
+  // Digits alone: their widths are known well (the estimate is already on the safe side).
+  const plain = m.replace('₹', '');
+  if (plain && textWidth(plain, row) + PLAIN_PAD <= w) return plain;
+  return null;
+}
+
+/**
+ * Starts for values written under a bar, left to right: each covers the middle of its part
+ * (3px each side at least), none overlaps another, and all stay between lo and hi. Null when
+ * there is no such placing. (A value is written on the paper's colour, so the drop line,
+ * drawn later, passes behind it.)
+ */
+export function placeCallouts(want: Array<{ c: number; w: number }>, lo0: number, hi0: number): number[] | null {
+  const lo: number[] = [];
+  const hi: number[] = [];
+  for (const { c, w } of want) {
+    lo.push(Math.max(lo0, c - w + 3));
+    hi.push(Math.min(hi0 - w, c - 3));
+  }
+  const n = want.length;
+  const s = want.map(({ c, w }, i) => Math.min(Math.max(c - w / 2, lo[i]), hi[i]));
+  for (let i = 1; i < n; i++) s[i] = Math.max(s[i], s[i - 1] + want[i - 1].w + CALLOUT_GAP);
+  if (n > 0) s[n - 1] = Math.min(s[n - 1], hi[n - 1]);
+  for (let i = n - 2; i >= 0; i--) s[i] = Math.min(s[i], hi[i], s[i + 1] - want[i].w - CALLOUT_GAP);
+  for (let i = 0; i < n; i++) if (s[i] < lo[i] - 1e-6 || s[i] > hi[i] + 1e-6) return null;
+  for (let i = 1; i < n; i++) if (s[i] < s[i - 1] + want[i - 1].w + CALLOUT_GAP - 1e-6) return null;
+  return s;
+}
+
 /** The layout of a scene in a box, at a moment. */
 export function layoutFor(scene: LedgerScene, w: number, h: number, st: LayoutState): LedgerLayout {
   const problems: string[] = [];
@@ -166,30 +256,87 @@ export function layoutFor(scene: LedgerScene, w: number, h: number, st: LayoutSt
   const right = side ? w - sideW - PAD * 2 : w - PAD;
   const noteY = st.hasNote ? PAD - 2 : null;
   const top = (st.hasNote ? PAD + 20 : PAD) + (tall ? 4 : 0);
-
-  const bars: BarRow[] = scene.bars.map((b, i) => {
-    const nameY = top + i * (nameH + barH + between);
-    const chips = scene.chips.filter((c) => c.bar === b.id);
-    const chipW = chips.length > 0 ? Math.max(...chips.map((c) => textWidth(c.text, row))) + 14 : 0;
-    const chipX = x0 + textWidth(b.name, QUIET) + 8;
-    const ringed = scene.answer.kind === 'total' && scene.answer.bar === b.id;
-    const totalW = textWidth(money(b.total) ?? '', big) + (ringed ? RING_PAD * 2 : 0);
-    const end = x0 + R.toNumber(b.total) * scale;
-    const after = chipX + (chipW > 0 ? chipW + 8 : 0);
-    const totalX = Math.max(after, Math.min(end - totalW, right - totalW));
-    if (totalX + totalW > right + 0.5) problems.push(`bar ${b.id}: its name, chip and total do not fit at ${w}×${h}`);
-    if (end > right + 0.5) problems.push(`bar ${b.id} runs out of the box at ${w}×${h}`);
-    return { bar: b.id, nameY, nameH, barY: nameY + nameH, barH, chipX, totalX, totalW };
-  });
-  const last = bars[bars.length - 1];
-  const braceY = last.barY + last.barH + 2;
-  const braceH = big + (tall ? 16 : 10);
   const short = scene.bars.find((b) => b.id === scene.gap.short);
   const long = scene.bars.find((b) => b.id === scene.gap.long);
-  const s0 = x0 + R.toNumber(short?.total ?? R.ZERO) * scale;
+  const cut = x0 + R.toNumber(short?.total ?? R.ZERO) * scale;
+  const calloutH = calloutHeight(row);
+  // The gap's brace and value, under the last bar: across, they do not depend on the rows.
+  const s0 = cut;
   const s1 = x0 + R.toNumber(long?.total ?? R.ZERO) * scale;
   const gapW = textWidth(money(scene.gap.value) ?? '', big) + (scene.answer.kind === 'gap' ? RING_PAD * 2 : 0);
   const gapX = Math.max(x0, Math.min((s0 + s1) / 2 - gapW / 2, right - gapW));
+  const gapL = Math.min(s0, gapX) - CALLOUT_GAP;
+  const gapR = Math.max(s1, gapX + gapW) + CALLOUT_GAP;
+
+  let y = top;
+  const bars: BarRow[] = scene.bars.map((b, bi) => {
+    const nameY = y;
+    const barY = nameY + nameH;
+    // Every part's value: inside it, or under it when the part is too thin.
+    let at = x0;
+    const pieces: PieceGeom[] = b.items.map((it) => {
+      const pw = R.toNumber(it.value) * scale;
+      const px = at;
+      at += pw;
+      let roomX = px;
+      let roomW = pw;
+      let inside = insideText(it.label, it.value, row, pw);
+      // The drop line would run through the value: it goes on the side of the line with room for it.
+      if (inside && crossesDrop(inside, row, px, pw, cut)) {
+        const leftW = cut - DROP_CLEAR - px;
+        const rightW = px + pw - (cut + DROP_CLEAR);
+        if (rightW >= leftW) { roomX = cut + DROP_CLEAR; roomW = rightW; } else roomW = leftW;
+        inside = insideText(it.label, it.value, row, roomW);
+      }
+      const text = inside ?? (money(it.value) as string);
+      const labelW = textWidth(text, row);
+      return { item: it.id, x: px, w: pw, text, inside: inside !== null, labelX: roomX + (roomW - labelW) / 2, labelW, roomX, roomW };
+    });
+    const under = pieces.filter((pc) => !pc.inside);
+    let calloutY: number | null = null;
+    let ownRow = false;
+    if (under.length > 0) {
+      calloutY = barY + barH;
+      const starts = placeCallouts(under.map((pc) => ({ c: pc.x + pc.w / 2, w: pc.labelW })), x0, right);
+      if (!starts) problems.push(`bar ${b.id}: the values of its thin parts do not fit under it at ${w}×${h}`);
+      else under.forEach((pc, k) => { pc.labelX = starts[k]; });
+      // Under the last bar, the values share the gap's row when they are clear of its brace and value.
+      const clear = under.every((pc) => pc.labelX + pc.labelW <= gapL || pc.labelX >= gapR);
+      ownRow = bi < scene.bars.length - 1 || !clear;
+    }
+
+    // Chips over the parts they count, after the bar's name; the total after them. A chip that
+    // would not sit over its own part, or leaves no room for the total, is not drawn.
+    const ringed = scene.answer.kind === 'total' && scene.answer.bar === b.id;
+    const totalW = textWidth(money(b.total) ?? '', big) + (ringed ? RING_PAD * 2 : 0);
+    const end = x0 + R.toNumber(b.total) * scale;
+    const nameEnd = x0 + textWidth(b.name, QUIET) + 8;
+    const totalAt = (after: number) => Math.max(after, Math.min(end - totalW, right - totalW));
+    const chips: ChipGeom[] = [];
+    let after = nameEnd;
+    const mine = scene.chips
+      .filter((c) => c.bar === b.id)
+      .map((c) => ({ c, pc: pieces.find((pc) => pc.item === c.item) }))
+      .filter((x): x is { c: (typeof scene.chips)[number]; pc: PieceGeom } => !!x.pc)
+      .sort((p, q) => p.pc.x - q.pc.x);
+    for (const { c, pc } of mine) {
+      const cw = textWidth(c.text, row) + 14;
+      const cx = Math.max(after, pc.x + 2);
+      const mid = cx + cw / 2;
+      const tx = totalAt(cx + cw + 8);
+      if (mid < pc.x || mid > pc.x + pc.w || tx + totalW > right + 0.5) continue;
+      chips.push({ chip: c.id, item: c.item, x: cx, w: cw });
+      after = cx + cw + 8;
+    }
+    const totalX = totalAt(after);
+    if (totalX + totalW > right + 0.5) problems.push(`bar ${b.id}: its name and total do not fit at ${w}×${h}`);
+    if (end > right + 0.5) problems.push(`bar ${b.id} runs out of the box at ${w}×${h}`);
+    y = barY + barH + (ownRow ? calloutH : 0) + between;
+    return { bar: b.id, nameY, nameH, barY, barH, pieces, calloutY, ownRow, chips, totalX, totalW };
+  });
+  const last = bars[bars.length - 1];
+  const braceY = last.barY + last.barH + (last.ownRow ? calloutH : 0) + 2;
+  const braceH = big + (tall ? 16 : 10);
   if (gapX + gapW > right + 0.5) problems.push(`the gap's value does not fit at ${w}×${h}`);
   const pictureBottom = braceY + braceH;
   if (pictureBottom > h - PAD) problems.push(`the bars do not fit at ${w}×${h}`);
@@ -273,11 +420,15 @@ export function layoutFor(scene: LedgerScene, w: number, h: number, st: LayoutSt
         const keep = Math.max(0, slots - 1 - (total ? 1 : 0));
         const rest = items.slice(keep);
         const sum = rest.reduce((acc, e) => (e.value ? R.add(acc, e.value) : acc), R.ZERO);
-        shown = [
-          ...items.slice(0, keep).map((e) => ({ id: e.id, text: rowText(e, row, half) })),
-          { id: `others-${c.col}`, text: `others ${money(sum)}` },
-          ...(total ? [{ id: total.id, text: rowText(total, row, half) }] : []),
-        ];
+        // With room for no item at all, "others" would only repeat the total: the total alone
+        // (each part's value is written on the bar).
+        shown = keep === 0 && total
+          ? [{ id: total.id, text: rowText(total, row, half) }]
+          : [
+            ...items.slice(0, keep).map((e) => ({ id: e.id, text: rowText(e, row, half) })),
+            { id: `others-${c.col}`, text: `others ${money(sum)}` },
+            ...(total ? [{ id: total.id, text: rowText(total, row, half) }] : []),
+          ];
         if (rest.some((e) => !e.value)) problems.push(`book lines that fold into "others" have no amount at ${w}×${h}`);
       }
       shown.forEach((e, i) => {

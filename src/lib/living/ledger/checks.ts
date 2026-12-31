@@ -6,11 +6,11 @@
 
 import * as R from '../build/rational';
 import type { Q } from '../build/rational';
-import { isMoney, numbersOf, percentText, readLine, tidy } from './money';
+import { isMoney, money, numbersOf, percentText, readLine, tidy } from './money';
 import { noun } from './narrate';
-import { everyCursor, layoutState, ledgerStateAt } from './board';
-import { MIN_PART, MIN_READ, PHONE, SIZES, layoutFor, pxPer } from './layout';
-import type { LedgerBar, LedgerScene } from './types';
+import { chipsDrawn, everyCursor, layoutState, ledgerStateAt, type LedgerState } from './board';
+import { CALLOUT_GAP, crossesDrop, INSIDE_PAD, PLAIN_PAD, MIN_PART, MIN_READ, PHONE, QUIET, SIZES, layoutFor, pxPer, textWidth, type LedgerLayout } from './layout';
+import type { LedgerBar, LedgerItem, LedgerScene } from './types';
 
 const FORBIDDEN = /\b(wrong|incorrect|fail|failed|failure|error)\b/i;
 
@@ -181,6 +181,15 @@ export function ledgerProblems(scene: LedgerScene): string[] {
     } else if (!givens.has(c.n)) say(`chip ${c.text} is not a given or a written line`);
     if (!c.text.startsWith(`${c.n} `)) say(`chip ${c.text} does not show its count`);
     if (!bars.has(c.bar)) say(`chip ${c.text} names an unknown bar`);
+    // 18. A chip is the count of the part it sits over: that part's own line is this count × a price.
+    const it = (bars.get(c.bar)?.items ?? []).find((x) => x.id === c.item);
+    if (!it) say(`chip ${c.text} counts no part of its bar`);
+    else {
+      const line = scene.book.find((e) => e.kind === 'item' && e.item === it.id);
+      const sh = line ? readLine(line.text) : null;
+      const usesCount = !!sh && sh.k === 'bin' && sh.op === '×' && R.eq(sh.r, it.value) && (R.eq(sh.a, R.q(c.n)) || R.eq(sh.b, R.q(c.n)));
+      if (!it.count || it.count.n !== c.n || !usesCount) say(`chip ${c.text} is not the count of the part it sits over`);
+    }
   }
   const on = new Set<number>([...Array.from(givens), ...Array.from(TEMPLATE_NUMBERS)]);
   const addText = (t: string) => { for (const n of numbersOf(tidy(t))) on.add(n); };
@@ -230,7 +239,77 @@ export function ledgerProblems(scene: LedgerScene): string[] {
       if (lay.big < MIN_READ || lay.row < MIN_READ) say(`text under ${MIN_READ}px at ${size.w}×${size.h}`);
       for (const pr of lay.problems) say(pr);
       if (lay.problems.length > 0) break;
+      const drawn = drawingProblems(scene, st, lay);
+      for (const pr of drawn) say(pr);
+      if (drawn.length > 0) break;
     }
   }
   return Array.from(new Set(out));
+}
+
+/**
+ * 18, 19. What the picture says at one moment, at one size:
+ *   - every part in a bar carries its own value (inside it, or under it with the value's
+ *     middle over the part), so no part is left for a child to guess, and no value sits on
+ *     another part, and the drop line never runs through a value written inside a part;
+ *   - every chip drawn is the count of the part it sits over (its middle over that part), is
+ *     drawn only once that part is in, and clears the bar's name and total.
+ */
+export function drawingProblems(scene: LedgerScene, st: LedgerState, lay: LedgerLayout): string[] {
+  const out: string[] = [];
+  const at = `at ${lay.w}×${lay.h}`;
+  const short = scene.bars.find((b) => b.id === scene.gap.short);
+  const long = scene.bars.find((b) => b.id === scene.gap.long);
+  const cut = lay.x0 + R.toNumber(short?.total ?? R.ZERO) * lay.scale;
+  const gapR = lay.x0 + R.toNumber(long?.total ?? R.ZERO) * lay.scale;
+  for (const b of scene.bars) {
+    const row = lay.bars.find((r) => r.bar === b.id);
+    if (!row) { out.push(`bar ${b.id} has no row ${at}`); continue; }
+    const items = new Map<string, LedgerItem>(b.items.map((it) => [it.id, it]));
+    let x = lay.x0;
+    const under: Array<{ l: number; r: number }> = [];
+    for (const it of b.items) {
+      const w = R.toNumber(it.value) * lay.scale;
+      const pc = row.pieces.find((p) => p.item === it.id);
+      const px = x;
+      x += w;
+      if (!st.added.has(it.id)) continue;
+      if (!pc || Math.abs(pc.x - px) > 0.5 || Math.abs(pc.w - w) > 0.5) { out.push(`part ${it.id} is not drawn at its place on the scale ${at}`); continue; }
+      const m = money(it.value) as string;
+      const plain = m.replace('₹', '');
+      if (pc.inside) {
+        const ok = pc.text === m || pc.text === plain || (!!it.label && pc.text === `${it.label} ${m}`);
+        if (!ok) out.push(`part ${it.id} is labelled "${pc.text}", not its value ${m} ${at}`);
+        if (pc.roomX < px - 0.5 || pc.roomX + pc.roomW > px + w + 0.5 || textWidth(pc.text, lay.row) + (pc.text === plain ? PLAIN_PAD : INSIDE_PAD) > pc.roomW + 1e-9) out.push(`part ${it.id}: its value does not fit inside it ${at}`);
+        // The drop line never runs through a value written inside a part.
+        if (crossesDrop(pc.text, lay.row, pc.roomX, pc.roomW, cut)) out.push(`part ${it.id}: the drop line runs through its value ${at}`);
+      } else {
+        if (pc.text !== m) out.push(`part ${it.id} is labelled "${pc.text}" under the bar, not its value ${m} ${at}`);
+        if (row.calloutY === null) out.push(`part ${it.id}: its value has no row under the bar ${at}`);
+        const mid = px + w / 2;
+        const l = pc.labelX;
+        const r = pc.labelX + textWidth(pc.text, lay.row);
+        if (mid < l + 3 - 1e-6 || mid > r - 3 + 1e-6) out.push(`part ${it.id}: its value is not written under it ${at}`);
+        if (l < lay.x0 - 0.5 || r > lay.right + 0.5) out.push(`part ${it.id}: its value runs out of the picture ${at}`);
+        for (const o of under) if (l < o.r + CALLOUT_GAP - 1e-6 && r > o.l - CALLOUT_GAP + 1e-6) out.push(`part ${it.id}: its value runs into another part's ${at}`);
+        if (!row.ownRow && st.gap && l < Math.max(gapR, lay.gapX + lay.gapW) + 1e-6 && r > Math.min(cut, lay.gapX) - 1e-6) out.push(`part ${it.id}: its value runs into the gap's brace or value ${at}`);
+        under.push({ l, r });
+      }
+    }
+    const nameEnd = lay.x0 + textWidth(b.name, QUIET) + 8;
+    let prevEnd = nameEnd;
+    for (const g of chipsDrawn(st, row)) {
+      const c = scene.chips.find((x2) => x2.id === g.chip);
+      const it = items.get(g.item);
+      const pc = row.pieces.find((p) => p.item === g.item);
+      if (!c || !it || !pc || c.item !== g.item || c.bar !== b.id) { out.push(`chip ${g.chip} is drawn over a part it does not count ${at}`); continue; }
+      const mid = g.x + g.w / 2;
+      if (mid < pc.x || mid > pc.x + pc.w) out.push(`chip ${c.text} does not sit over the part it counts ${at}`);
+      if (g.x < prevEnd - 1e-6) out.push(`chip ${c.text} runs into the bar's name or another chip ${at}`);
+      if (st.totals.has(b.id) && g.x + g.w > row.totalX + 1e-6) out.push(`chip ${c.text} runs into the bar's total ${at}`);
+      if (g.x + g.w > lay.right + 0.5) out.push(`chip ${c.text} runs out of the picture ${at}`);
+      prevEnd = g.x + g.w;
+    }
+  }
+  return out;
 }
