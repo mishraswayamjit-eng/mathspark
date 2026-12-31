@@ -45,6 +45,41 @@ export function aiBoardCoachDailyCap(): number {
 }
 
 /**
+ * The smaller AI helpers, each with its own daily cap (default 40), counted in
+ * server memory per child (src/lib/llm/aiHelpCap.ts). At the cap the route
+ * gives its usual static line, never an error.
+ *
+ *   AI_STUCK_COACH_DAILY_CAP        "Feeling stuck? Let Sparky help"
+ *   AI_LESSON_REEXPLAIN_DAILY_CAP   "explain it differently" on a lesson
+ *   AI_SESSION_NARRATIVE_DAILY_CAP  the end-of-session wrap-up line
+ *   AI_MISCONCEPTION_DAILY_CAP      the common-mistake nudge after a miss (only
+ *                                   a nudge not already cached is counted)
+ *   AI_HOME_NARRATION_DAILY_CAP     Home's narration (5c, only when
+ *                                   AI_SURFACE_ENABLED is on)
+ */
+export const DEFAULT_AI_HELP_DAILY_CAP = 40;
+
+export type AiHelpKind =
+  | 'stuck-coach'
+  | 'lesson-reexplain'
+  | 'session-narrative'
+  | 'misconception'
+  | 'home-narration';
+
+const AI_HELP_CAP_ENV: Record<AiHelpKind, string> = {
+  'stuck-coach': 'AI_STUCK_COACH_DAILY_CAP',
+  'lesson-reexplain': 'AI_LESSON_REEXPLAIN_DAILY_CAP',
+  'session-narrative': 'AI_SESSION_NARRATIVE_DAILY_CAP',
+  misconception: 'AI_MISCONCEPTION_DAILY_CAP',
+  'home-narration': 'AI_HOME_NARRATION_DAILY_CAP',
+};
+
+/** Uses of one AI helper a child may have in one India-time day. */
+export function aiHelpDailyCap(kind: AiHelpKind): number {
+  return readDailyCap(process.env[AI_HELP_CAP_ENV[kind]], DEFAULT_AI_HELP_DAILY_CAP);
+}
+
+/**
  * The chat limit that applies to a child: the plan's own limit (or the limit
  * used when monetisation is off) or the daily cap, whichever is lower.
  */

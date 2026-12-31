@@ -9,9 +9,15 @@ import { streamCompletion } from '@/lib/llm/complete';
 import { kidSafeRules, gradeDescriptor } from '@/lib/llm/guardrails';
 import { buildGroundedUserPrompt } from '@/lib/llm/grounding';
 import { isQuestionInOpenTest } from '@/lib/openTest';
+import { takeAiHelpUse } from '@/lib/llm/aiHelpCap';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
+
+/** The kind line shown when the model cannot answer (or the day's coaching is used up). */
+const FALLBACK =
+  "I'm having a little trouble right now! 🤔 Try the hints below, or look at the first step and take it one piece at a time.";
+const TEXT_HEADERS = { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' };
 
 /**
  * POST /api/ai/stuck-coach
@@ -98,6 +104,11 @@ Keep it to 2-3 short sentences. Warm, encouraging, never discouraging. End with 
     withholdFinalAnswer: true,
   });
 
+  // Daily cap per child: past it, the same kind line as when the model is down.
+  if (!takeAiHelpUse('stuck-coach', studentId)) {
+    return new Response(FALLBACK, { headers: TEXT_HEADERS });
+  }
+
   const stream = streamCompletion(
     {
       feature: 'stuck-coach',
@@ -107,16 +118,10 @@ Keep it to 2-3 short sentences. Warm, encouraging, never discouraging. End with 
       messages: [{ role: 'user', content: userPrompt }],
     },
     {
-      onErrorFallback:
-        "I'm having a little trouble right now! 🤔 Try the hints below, or look at the first step and take it one piece at a time.",
+      onErrorFallback: FALLBACK,
       onError: (err) => logError('[ai/stuck-coach] stream error', err),
     },
   );
 
-  return new Response(stream, {
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'no-cache',
-    },
-  });
+  return new Response(stream, { headers: TEXT_HEADERS });
 }

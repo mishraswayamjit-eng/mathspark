@@ -9,14 +9,14 @@ import {
   normaliseSpeechText,
 } from '@/lib/speech/voices';
 import { verifySpeechSig } from '@/lib/speech/voiceSign';
+import { refundVoiceChars, reserveVoiceChars, takeVoiceCall, voiceMaxChars } from '@/lib/speech/voiceBudget';
 
 export const dynamic = 'force-dynamic';
 
-// The same limits, under the same keys, as POST /api/voice/tts: the two routes
-// share one allowance per child. Only requests that reach this function count;
-// a line served from storage costs nothing.
-const DAILY_LIMIT = 300;
-const DAY_MS = 24 * 60 * 60 * 1000;
+// The same limits as POST /api/voice/tts (src/lib/speech/voiceBudget.ts): the
+// two routes share one call ceiling and one character budget per child. Only
+// requests that reach this function count; a line served from storage costs
+// nothing and is not counted.
 
 const ONE_YEAR = 31536000;
 
@@ -74,7 +74,10 @@ export async function GET(req: Request) {
 
   const text = normaliseSpeechText(params.get('t') || '');
   if (!text) return refuse(400, 'text required');
-  if (text.length > SAY_MAX_CHARS) return refuse(413, 'Text too long');
+  // A line over the per-request limit is not trimmed here (the trimmed audio
+  // would be stored for everyone under the full line's address): 413 sends the
+  // client to POST /api/voice/tts, which trims it for this request only.
+  if (text.length > SAY_MAX_CHARS || text.length > voiceMaxChars()) return refuse(413, 'Text too long');
   // Only a line the server handed out (signed in voiceSign.ts) is made and
   // stored here. Anything else is refused; the client then uses POST /api/voice/tts.
   if (!verifySpeechSig(text, params.get('g'))) return refuse(403, 'Unsigned line');
@@ -85,16 +88,24 @@ export async function GET(req: Request) {
   if (!checkRateLimit(`voice-tts:${studentId}`, 30, 60_000)) {
     return refuse(429, 'Slow down a bit! Try again in a moment.');
   }
-  if (!checkRateLimit(`voice-tts-day:${studentId}`, DAILY_LIMIT, DAY_MS)) {
+  // At the day's call ceiling or character budget: 429, and the app reads the
+  // line with the device's own voice.
+  if (!takeVoiceCall(studentId) || !reserveVoiceChars(studentId, text.length)) {
     return refuse(429, 'Voice has had a busy day. It will be back tomorrow!');
   }
 
   const spoken = await requestSpeech(text, voiceSettings({ voice: profile.id, speed: speed.id }), apiKey, 'voice/say');
-  if (!spoken.ok) return refuse(502, 'Voice is unavailable right now.');
+  if (!spoken.ok) {
+    refundVoiceChars(studentId, text.length);
+    return refuse(502, 'Voice is unavailable right now.');
+  }
 
   const decoded = Buffer.from(spoken.audio, 'base64');
   // A clip this small is not speech; storing it for a year would silence the line for everyone.
-  if (decoded.length < 256) return refuse(502, 'Voice is unavailable right now.');
+  if (decoded.length < 256) {
+    refundVoiceChars(studentId, text.length);
+    return refuse(502, 'Voice is unavailable right now.');
+  }
   const body = new ArrayBuffer(decoded.length);
   new Uint8Array(body).set(decoded);
 

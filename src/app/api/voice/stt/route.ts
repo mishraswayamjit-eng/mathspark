@@ -1,6 +1,7 @@
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { logError } from '@/lib/logger';
+import { takeListenTurn } from '@/lib/speech/voiceBudget';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,8 +10,6 @@ const SARVAM_URL = 'https://api.sarvam.ai/speech-to-text';
 // it records, that is well under this.
 const MAX_AUDIO_BYTES = 3 * 1024 * 1024;
 const TIMEOUT_MS = 20_000;
-const DAILY_LIMIT = 300;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 // Words a speech model is likely to mishear in a maths conversation.
 const MATHS_TERMS = [
@@ -63,8 +62,12 @@ export async function POST(req: Request) {
   if (!checkRateLimit(`voice-stt:${studentId}`, 20, 60_000)) {
     return Response.json({ error: 'Slow down a bit! Try again in a moment.' }, { status: 429 });
   }
-  if (!checkRateLimit(`voice-stt-day:${studentId}`, DAILY_LIMIT, DAY_MS)) {
-    return Response.json({ error: 'Voice has had a busy day. It will be back tomorrow!' }, { status: 429 });
+  // The day's cap on spoken turns (AI_VOICE_STT_DAILY_CAP, default 120, in
+  // server memory: a ceiling per instance). At the cap the answer is 503, the
+  // same as "listening is not switched on here": the app then listens with the
+  // browser's own speech recognition, which costs nothing, without a message.
+  if (!takeListenTurn(studentId)) {
+    return Response.json({ error: 'Listening is resting for today.' }, { status: 503 });
   }
 
   let audio: Blob;

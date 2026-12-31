@@ -8,9 +8,14 @@ import { isLlmConfigured } from '@/lib/llm/client';
 import { streamCompletion } from '@/lib/llm/complete';
 import { kidSafeRules, gradeDescriptor } from '@/lib/llm/guardrails';
 import { buildGroundedUserPrompt } from '@/lib/llm/grounding';
+import { takeAiHelpUse } from '@/lib/llm/aiHelpCap';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
+
+/** The kind line shown when the model cannot answer (or the day's re-explains are used up). */
+const FALLBACK = "I'm having a little trouble explaining right now! 🤔 Try reading the steps above once more, or ask Sparky in Chat.";
+const TEXT_HEADERS = { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' };
 
 /**
  * POST /api/ai/lesson-reexplain
@@ -87,6 +92,11 @@ Keep it short — a few short sentences or a tiny bullet list. End with a gentle
     context: lessonContent,
   });
 
+  // Daily cap per child: past it, the same kind line as when the model is down.
+  if (!takeAiHelpUse('lesson-reexplain', studentId)) {
+    return new Response(FALLBACK, { headers: TEXT_HEADERS });
+  }
+
   const stream = streamCompletion(
     {
       feature: 'lesson-reexplain',
@@ -96,15 +106,10 @@ Keep it short — a few short sentences or a tiny bullet list. End with a gentle
       messages: [{ role: 'user', content: userPrompt }],
     },
     {
-      onErrorFallback: "I'm having a little trouble explaining right now! 🤔 Try reading the steps above once more, or ask Sparky in Chat.",
+      onErrorFallback: FALLBACK,
       onError: (err) => logError('[ai/lesson-reexplain] stream error', err),
     },
   );
 
-  return new Response(stream, {
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'no-cache',
-    },
-  });
+  return new Response(stream, { headers: TEXT_HEADERS });
 }
