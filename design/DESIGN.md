@@ -90,10 +90,25 @@ two shadows), and the `globals.css` utilities read them:
 | `--fill-outline` | ink | transparent | outline of `ui-btn-primary`, `ui-btn-good` |
 | `--paper-pattern` | 24px grid in `canvas-grid` | none | `bg-paper` |
 | `--font-note` | `initial` (so `font-hand` uses Patrick Hand) | Nunito | `font-hand` |
+| `--button-edge-room` | 0 | 4px | bottom padding of `ui-btn`, so the 4px edge fits |
+| `--topic-shadow-offset`, `--topic-shadow-soft` | 4px offset in the topic colour | soft shadow | `.ui-topic-shadow` (`Card topic`) |
+| `--rail-binding` | ink ring binding | none | `.rail-binding` (the rail's edge, `AppShell`) |
+| `--card-ruling` | pale indigo rules | none | `.ruled` (`FlashCard` faces) |
+| `--hatch-line` | 3px pencil strokes | 0 (a solid fill) | `.ui-hatch` (hatched meter fills: `ListRow`, the topic standing card, lesson progress) |
+| `shadow-sticker`, `-sm`, `-quiet`, `shadow-stop-next`, `shadow-sheet` | ink ring and hard offset; the sheet's hard top line | soft; gold ring on the next stop | `TopicSticker`, `StopMark`, the Sparky panel |
 
 Controls keep a 2px outline in both looks (`--border-width`): use `border-line-strong` for an outline that must be
 seen (ink in Notebook, `#948467` in Adventure, 3:1 or more). The focus ring is `--color-focus-ring`; a dark surface
 sets `--focus-ring` to `--color-focus-ring-dark`. The navigation surface is `night` (ink in Notebook).
+
+**Writing a screen that works in both looks.** Never write `border-ink` or `ring-ink`: an outline that must be seen is
+`border-line-strong`; the outline of a filled control (`bg-action`, `bg-success`, `bg-star`) is
+`border-[color:var(--fill-outline)]`; a hand-made card or panel uses `border-outline` (the surface outline width: 2px,
+or 0 in Adventure) with `shadow-pop` for the one emphasised card. A control that is not a `Button` but has its edge
+(an answer option, a raised icon button) uses `ui-edge ui-press`; a state colour sets `--btn-edge`
+(`ui-edge [--btn-edge:var(--color-success)]`). A quiet control's outline at rest is `line-control` (the faint line in
+Notebook, `line-strong` in Adventure). Bars and headers on the navigation surface use `bg-night`. No arbitrary
+`shadow-[…]` values: use a shadow token. The design ratchet counts both.
 
 **Adding a token.** Add it to the right group in `tokens.json` with a value for every look and a `$description`
 saying where it is used; run the script; if Tailwind needs a class, add the name in `tailwind.config.ts` (through
@@ -121,6 +136,7 @@ In screens, the handwriting face comes only through `<Note hand>`. The design ra
 |---|---|---|
 | `ink` | `#1d2a4d` | Text, outlines, hard shadows, the phone header bar and the rail |
 | `line-strong`, `edge` | `#1d2a4d`, `#1d2a4d` | An outline that must be seen; the edge under a plain button (both ink in Notebook) |
+| `line-control` | `#d3deee` | A quiet control's outline at rest (`ui-iconbtn`, `IconButton`): the faint line in Notebook, `line-strong` in Adventure |
 | `action-edge`, `success-edge`, `hint-edge` | ink, ink, `#5a4300` | Edge of the primary and good buttons; the hint's dashed outline |
 | `star-soft`, `star-ink` | `#fff3cf`, `#6b4500` | XP chip background and text |
 | `night`, `night-2`, `night-muted` | `#1d2a4d`, `#34405f`, `#bbbfca` | The navigation surface, a card on it, muted text on it |
@@ -168,7 +184,8 @@ large stage; 32 in Adventure), `rounded-full` for pills.
 Stickers use 30% corners. Every outline is 2px. A dashed 2px outline means "not yet" (empty, locked) or "help".
 Shadows are hard ink offsets with no blur: `shadow-hard-xs` 1px (pressed), `shadow-hard-sm` 3px (button),
 `shadow-hard` 4px (pop row), `shadow-hard-lg` 5px (pop card). A topic card (`Card topic`) uses its topic colour for
-a 4px shadow instead of ink.
+a 4px shadow instead of ink (`.ui-topic-shadow`). Stickers and round marks use `shadow-sticker` (ink ring and a
+3px 4px offset; `-sm`, `-quiet`), the next stop `shadow-stop-next`, the bottom sheet `shadow-sheet`.
 
 ### Motion
 
@@ -304,6 +321,9 @@ most, never "Mastered". The stored level (`Progress.mastery`) follows the same r
 
 - **No hex in `.tsx`.** Use a token class or `var(--color-…)`. Figure and diagram drawing code, Sparky, the app icons
   and image routes are the exceptions, plus `global-error.tsx` and the layout's theme colour (no CSS reaches them).
+- **No look in a screen.** No `border-ink`, `ring-ink` or arbitrary `shadow-[…]` in a screen (section 3, "Writing a
+  screen that works in both looks"), and no look name or `data-look` outside the tokens, `src/lib/look/` and the
+  shared look parts.
 - **Type tokens only.** No `text-xs`, `text-sm`, `text-[Npx]` or `uppercase`. No `gray-*` or `duo-*`: both are
   legacy aliases still defined in `tailwind.config.ts`, used now only by a developer page and an unused helper, and
   not for any new code.
