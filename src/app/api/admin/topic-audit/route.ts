@@ -5,6 +5,7 @@ import { verifySecret } from '@/lib/adminAuth';
 import { matchesSubTopicKey } from '@/lib/sharedUtils';
 import { aiSourceFilter } from '@/lib/db';
 import seedIdList from '@/data/bank/seedIds.json';
+import { mockQuestionsPer40 } from '@/lib/mockTest';
 
 // The ids in the seed file (built by scripts/bank/build_seed_ids.py). A
 // question in the database whose id is not here exists only in the database.
@@ -76,6 +77,7 @@ export async function GET(req: NextRequest) {
 
     for (const grade of grades) {
       const topics = getTopicsForGrade(grade);
+      const per40 = mockQuestionsPer40(grade);
       const topicResults: typeof report[string]['topics'] = [];
       let gradeTotalQ = 0;
       let gradeTotalU = 0;
@@ -112,14 +114,18 @@ export async function GET(req: NextRequest) {
         const medium = topicQs.filter(q => q.difficulty === 'Medium').length;
         const hard = topicQs.filter(q => q.difficulty === 'Hard').length;
 
-        // Blueprint need: for Grade 4, use the fixed blueprint count; for others, estimate from examWeight
-        const blueprintNeed = Math.max(2, Math.round(topic.examWeight * 40));
+        // Blueprint need: the topic's questions on a 40-question mock (the grade's
+        // paper shape where there is one, else examWeight), at least 2 when it has
+        // a slot. A topic no mock draws needs none.
+        const share = per40[topic.id] ?? 0;
+        const blueprintNeed = share > 0 ? Math.max(2, Math.round(share)) : 0;
 
         let coverage = 'ok';
         if (usable < blueprintNeed) coverage = 'low';
         if (usable < blueprintNeed * 3) coverage = 'thin'; // want at least 3x for variety
         if (usable >= blueprintNeed * 5) coverage = 'rich';
         if (usable === 0) coverage = 'empty';
+        if (blueprintNeed === 0) coverage = 'not in mocks';
 
         topicResults.push({
           topicId: topic.dbTopicId,
