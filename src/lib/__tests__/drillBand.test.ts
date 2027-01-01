@@ -6,6 +6,7 @@ import {
   drillSessionsForGrade,
   drillTopicsForGrade,
   inDrillBand,
+  servableDrillQuestion,
   type DrillData,
 } from '../drillBand';
 import { gradeInRange } from '../sharedUtils';
@@ -95,18 +96,22 @@ describe('Grades 4 and 5 (numbers reported with the change)', () => {
   });
 
   it('pins the session counts so a change to the bank or the rule is seen', () => {
-    expect(count(4)).toEqual({ sessions: 46, questions: 460 });
-    expect(count(5)).toEqual({ sessions: 72, questions: 720 });
+    expect(count(4)).toEqual({ sessions: 27, questions: 270 });
+    expect(count(5)).toEqual({ sessions: 55, questions: 550 });
   });
 
-  it('leaves a level with nothing out of band exactly as the bank has it', () => {
-    // Grade 9: no question is above Grade 10, so every level is the bank's own.
+  it('leaves a level where every question can be given exactly as the bank has it', () => {
+    // Grade 9: no question is above Grade 10, so only unverified copies change a level.
     const topics = drillTopicsForGrade(DATA, 9);
+    let unchanged = 0;
     for (const topicId of Object.keys(topics)) {
       for (const levelId of Object.keys(topics[topicId].levels || {})) {
         const bank = DATA.sessions.filter((s) => s.topicId === topicId && s.levelId === levelId && gradeInRange(s.gradeRange, 9));
+        if (!bank.every((s) => s.questions.every((q) => servableDrillQuestion(q, 9)))) continue;
+        unchanged += 1;
         expect(drillSessionsForGrade(DATA, topicId, levelId, 9).map((s) => s.sessionId)).toEqual(bank.map((s) => s.sessionId));
       }
     }
+    expect(unchanged).toBeGreaterThan(0);
   });
 });

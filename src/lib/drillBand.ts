@@ -11,16 +11,20 @@
  * Grade 4 gets Grades 2-5, Grade 5 gets Grades 2-6. The same rule holds for
  * every grade.
  *
+ * A question is also never given when its answer cannot be checked against the
+ * question bank (src/data/drillUnverified.ts): it is no longer in the bank, or
+ * the bank keys a different answer.
+ *
  * Levels are still the ones whose gradeRange covers the grade. When a level has
- * questions outside the band, its sessions are rebuilt from the questions that
- * are in it: in the bank's own order, each question once, ten to a session (the
+ * questions that cannot be given, its sessions are rebuilt from the ones that can: in the bank's own order, each question once, ten to a session (the
  * drill page scores out of ten). A few left over at the end are not used. A
- * level where every question is in the band keeps its sessions as they are.
+ * level where every question can be given keeps its sessions as they are.
  *
  * Pure: no file or network access. Safe to import anywhere.
  */
 
 import { gradeInRange } from '@/lib/sharedUtils';
+import { DRILL_IDS_KEY_DIFFERS, DRILL_IDS_NOT_IN_BANK } from '@/data/drillUnverified';
 
 /** How many grades above the child's own grade a drill question may come from. */
 export const DRILL_GRADES_ABOVE = 1;
@@ -72,9 +76,16 @@ export function inDrillBand(originalGrade: unknown, grade: number): boolean {
   return typeof originalGrade === 'number' && originalGrade <= grade + DRILL_GRADES_ABOVE;
 }
 
-/** True when a drill question may be given to a `grade` child. */
-function servable(q: DrillQuestionRow, grade: number): boolean {
-  return inDrillBand(q.originalGrade, grade);
+const UNVERIFIED = new Set<string>([...DRILL_IDS_NOT_IN_BANK, ...DRILL_IDS_KEY_DIFFERS]);
+
+/** True when a drill question's answer cannot be checked against the question bank. */
+export function isUnverifiedDrillQuestion(sourceId: string): boolean {
+  return UNVERIFIED.has(sourceId);
+}
+
+/** True when a drill question may be given to a `grade` child: in band, with a checked answer. */
+export function servableDrillQuestion(q: DrillQuestionRow, grade: number): boolean {
+  return inDrillBand(q.originalGrade, grade) && !UNVERIFIED.has(q.sourceId);
 }
 
 /**
@@ -97,18 +108,18 @@ export function drillSessionsForGrade(
   let allServable = true;
   for (let i = 0; i < source.length && allServable; i++) {
     for (let k = 0; k < source[i].questions.length; k++) {
-      if (!servable(source[i].questions[k], grade)) { allServable = false; break; }
+      if (!servableDrillQuestion(source[i].questions[k], grade)) { allServable = false; break; }
     }
   }
   if (allServable) return source;
 
-  // Rebuild: the questions in band, in the bank's order, each once.
+  // Rebuild: the questions that can be given, in the bank's order, each once.
   const seen = new Set<string>();
   const pool: DrillQuestionRow[] = [];
   for (let i = 0; i < source.length; i++) {
     for (let k = 0; k < source[i].questions.length; k++) {
       const q = source[i].questions[k];
-      if (!servable(q, grade) || seen.has(q.sourceId)) continue;
+      if (!servableDrillQuestion(q, grade) || seen.has(q.sourceId)) continue;
       seen.add(q.sourceId);
       pool.push(q);
     }
