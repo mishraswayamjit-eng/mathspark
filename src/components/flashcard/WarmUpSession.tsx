@@ -14,7 +14,7 @@ import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import ActionBar from '@/components/ui/ActionBar';
 import Icon, { type IconName } from '@/components/ui/Icon';
-import { GameScreen, GameTopBar, GameLoading, CountChip, Meter } from './GameParts';
+import { GameScreen, GameTopBar, GameLoading, GameLoadFailed, CountChip, Meter } from './GameParts';
 
 const KatexRenderer = dynamic(() => import('@/components/KatexRenderer'), { ssr: false });
 
@@ -197,6 +197,9 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
   const { playCorrect, playLevelUp, playMastery } = useSounds();
 
   const [currentPhase, setCurrentPhase] = useState<WarmUpPhase>('loading');
+  // The deck did not come back: a kind "try again" (see useFlashcardDeck).
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [showTransition, setShowTransition] = useState(false);
   const [phaseIndex, setPhaseIndex] = useState(0);
 
@@ -218,6 +221,7 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
   // ── Load warm-up deck ──────────────────────────────────────────────────────
 
   useEffect(() => {
+    setLoadFailed(false);
     fetchDeck()
       .then((data) => {
         if (!data || data.cards.length === 0) {
@@ -251,8 +255,8 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
         setShowTransition(true);
         setCurrentPhase('breathe');
       })
-      .catch((err) => { logError('[WarmUp] fetch deck', err); router.replace('/flashcards'); });
-  }, [fetchDeck, router]);
+      .catch((err) => { logError('[WarmUp] fetch deck', err); setLoadFailed(true); });
+  }, [fetchDeck, router, loadAttempt]);
 
   // ── Breathing cycle ────────────────────────────────────────────────────────
 
@@ -362,10 +366,14 @@ export default function WarmUpSession({ deckId, conceptId }: WarmUpSessionProps)
         cardsReviewed: totalCards,
         duration,
       }),
-    }).catch((err) => logError('[fetch]', err));
+    }).then((r) => { if (!r.ok) throw new Error(`flashcards/session ${r.status}`); }).catch((err) => logError('[WarmUp] save session', err));
   }, [startTime, quickfireCards.length, formulaCards.length, confidenceCards.length]);
 
   // ── Render: Loading ────────────────────────────────────────────────────────
+
+  if (currentPhase === 'loading' && loadFailed) {
+    return <GameLoadFailed title="Pre-Exam Warm-Up" closeLabel="Go back" onRetry={() => setLoadAttempt((n) => n + 1)} />;
+  }
 
   if (currentPhase === 'loading') {
     return <GameLoading title="Pre-Exam Warm-Up" closeLabel="Go back" label="Preparing warm-up" />;

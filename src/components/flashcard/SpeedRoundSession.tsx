@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useFlashcardDeck } from '@/hooks/useFlashcardDeck';
 import dynamic from 'next/dynamic';
 import {
-  GameScreen, GameTopBar, GameLoading, CountChip, Meter, SessionEnd, StatTile,
+  GameScreen, GameTopBar, GameLoading, GameLoadFailed, CountChip, Meter, SessionEnd, StatTile,
   XpEarned, BigNumber, GameOption, KeysHint,
 } from './GameParts';
 import Button from '@/components/ui/Button';
@@ -112,6 +112,8 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
   const { playCorrect, playWrong, playStreak, playMastery } = useSounds();
 
   const [phase, setPhase] = useState<Phase>('loading');
+  // The deck did not come back: a kind "try again" (see useFlashcardDeck).
+  const [loadFailed, setLoadFailed] = useState(false);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -152,6 +154,7 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
   // ── Load deck ──────────────────────────────────────────────────────────────
 
   const loadDeck = useCallback(() => {
+    setLoadFailed(false);
     fetchDeck()
       .then((data) => {
         const qs = data ? generateQuizQuestions(data.cards as CardWithProgress[]) : [];
@@ -162,7 +165,7 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
           setPhase('countdown');
         }
       })
-      .catch((err) => { logError('[SpeedRound] fetch deck', err); router.replace('/flashcards'); });
+      .catch((err) => { logError('[SpeedRound] fetch deck', err); setLoadFailed(true); });
   }, [fetchDeck, router]);
 
   useEffect(() => { loadDeck(); }, [loadDeck]);
@@ -224,14 +227,14 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
         duration: 60,
       }),
     })
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`flashcards save ${r.status}`); return r.json(); })
       .then((data) => {
         if (data.ok && data.xp) {
           setMilestoneXP(data.xp.milestoneBonus ?? 0);
           if (data.xp.capped === true) setXpCapped(true);
         }
       })
-      .catch((err) => logError('[fetch]', err));
+      .catch((err) => logError('[SpeedRound] save session', err));
   }, [phase, answered, correctCount, playMastery]);
 
   // ── Handle answer ──────────────────────────────────────────────────────────
@@ -258,12 +261,12 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ cardId: q.cardId, correct }),
         })
-          .then((r) => (r.ok ? r.json() : null))
+          .then((r) => { if (!r.ok) throw new Error(`flashcards/progress ${r.status}`); return r.json(); })
           .then((data) => {
             if (data && data.ok && data.xpEarned > 0) setCardXP((x) => x + data.xpEarned);
             if (data && data.ok && data.xpCapped === true) setXpCapped(true);
           })
-          .catch((err) => logError('[fetch]', err));
+          .catch((err) => logError('[SpeedRound] save progress', err));
       }
 
       if (correct) {
@@ -313,6 +316,10 @@ export default function SpeedRoundSession({ deckId, conceptId }: SpeedRoundSessi
   }, [phase, handleAnswer]);
 
   // ── Render: Loading ────────────────────────────────────────────────────────
+
+  if (phase === 'loading' && loadFailed) {
+    return <GameLoadFailed title="Speed Round" onRetry={loadDeck} />;
+  }
 
   if (phase === 'loading') {
     return <GameLoading title="Speed Round" label="Getting your speed round ready" />;

@@ -10,7 +10,7 @@ import ActionBar from '@/components/ui/ActionBar';
 import Icon from '@/components/ui/Icon';
 import { XPPopup } from '@/components/flashcard/StreakMilestone';
 import {
-  GameScreen, GameTopBar, GameLoading, CountChip, Meter, PowerLevel, PowerUpToast, SessionEnd,
+  GameScreen, GameTopBar, GameLoading, GameLoadFailed, CountChip, Meter, PowerLevel, PowerUpToast, SessionEnd,
   StatTile, LevelledUpList, XpEarned, KeysHint, type BoxTransition,
 } from './GameParts';
 import { useSounds } from '@/hooks/useSounds';
@@ -156,6 +156,8 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
   const { playCorrect, playWrong, playLevelUp, playMastery } = useSounds();
 
   const [phase, setPhase] = useState<Phase>('loading');
+  // The deck did not come back: a kind "try again" (see useFlashcardDeck).
+  const [loadFailed, setLoadFailed] = useState(false);
   const [cards, setCards] = useState<CardWithProgress[]>([]);
   const [deckName, setDeckName] = useState('');
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -206,6 +208,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
   // ── Load deck ────────────────────────────────────────────────────────────
 
   const loadDeck = useCallback(() => {
+    setLoadFailed(false);
     fetchDeck()
       .then((data) => {
         if (!data || data.cards.length === 0) {
@@ -216,7 +219,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
           setPhase('prompt');
         }
       })
-      .catch((err) => { logError('[VoiceRecall] fetch deck', err); router.replace('/flashcards'); });
+      .catch((err) => { logError('[VoiceRecall] fetch deck', err); setLoadFailed(true); });
   }, [fetchDeck, router]);
 
   useEffect(() => { loadDeck(); }, [loadDeck]);
@@ -327,7 +330,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ cardId: card.id, correct }),
         })
-          .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+          .then((r) => { if (!r.ok) throw new Error(`flashcards save ${r.status}`); return r.json(); })
           .then((data) => {
             if (!data.ok) return;
 
@@ -368,7 +371,7 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
               playWrong();
             }
           })
-          .catch((err) => logError('[fetch]', err));
+          .catch((err) => logError('[VoiceRecall] save progress', err));
       }
 
       const newCompleted = completed + 1;
@@ -410,14 +413,14 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
         duration,
       }),
     })
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`flashcards save ${r.status}`); return r.json(); })
       .then((data) => {
         if (data.ok && data.xp) {
           setMilestoneXP(data.xp.milestoneBonus ?? 0);
           if (data.xp.capped === true) setXpCapped(true);
         }
       })
-      .catch((err) => logError('[fetch]', err));
+      .catch((err) => logError('[VoiceRecall] save session', err));
   }, [startTime, completed, correctCount]);
 
   useEffect(() => {
@@ -455,6 +458,10 @@ export default function VoiceRecallSession({ deckId, conceptId }: VoiceRecallSes
   }, [stopListening]);
 
   // ── Render: Loading ──────────────────────────────────────────────────────
+
+  if (phase === 'loading' && loadFailed) {
+    return <GameLoadFailed title="Voice Recall" onRetry={loadDeck} />;
+  }
 
   if (phase === 'loading') {
     return <GameLoading title="Voice Recall" label="Getting your cards ready" />;

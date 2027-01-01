@@ -24,6 +24,7 @@ import { useConceptSuggestions } from '@/hooks/useConceptSuggestions';
 import type { FlashCard } from '@/types';
 import type { StreakMilestone } from '@/lib/flashcardXP';
 import EmptyState from '@/components/ui/EmptyState';
+import { GameLoadFailed } from '@/components/flashcard/GameParts';
 
 // Flashcard sessions (Notebook look). The classic flip session lives here; the
 // games are in src/components/flashcard. Focus mode: the shell shows no
@@ -103,6 +104,9 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
   const { playCorrect, playWrong, playLevelUp, playMastery } = useSounds();
 
   const [phase, setPhase] = useState<SessionPhase>('loading');
+  // The deck did not come back: a kind "try again", never a bounce to the card list.
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [cards, setCards] = useState<CardWithProgress[]>([]);
   const [deckName, setDeckName] = useState('');
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -156,8 +160,9 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
       return;
     }
 
+    setLoadFailed(false);
     fetch(`/api/flashcards/deck?grade=${encodeURIComponent(grade)}&deck=${encodeURIComponent(deckId)}`)
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`flashcards/deck ${r.status}`); return r.json(); })
       .then((data) => {
         if (data.cards && data.cards.length > 0) {
           setCards(data.cards);
@@ -170,9 +175,9 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
       })
       .catch((err) => {
         logError('[flashcards/session] fetch deck', err);
-        router.replace('/flashcards');
+        setLoadFailed(true);
       });
-  }, [router, deckId, gradeOverride]);
+  }, [router, deckId, gradeOverride, loadAttempt]);
 
   // ── Save session on complete ───────────────────────────────────────────────
 
@@ -195,7 +200,7 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
         duration,
       }),
     })
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`flashcards save ${r.status}`); return r.json(); })
       .then((data) => {
         if (data.ok) {
           setMilestoneXP(data.xp?.milestoneBonus ?? 0);
@@ -205,7 +210,7 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
           }
         }
       })
-      .catch((err) => logError('[fetch]', err));
+      .catch((err) => logError('[flashcards/session] save session', err));
   }, [startTime, completed, correctCount]);
 
   // ── Card response handlers ────────────────────────────────────────────────
@@ -229,7 +234,7 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
             correct,
           }),
         })
-          .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+          .then((r) => { if (!r.ok) throw new Error(`flashcards save ${r.status}`); return r.json(); })
           .then((data) => {
             if (!data.ok) return;
 
@@ -275,7 +280,7 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
               playWrong();
             }
           })
-          .catch((err) => logError('[fetch]', err));
+          .catch((err) => logError('[flashcards/session] save progress', err));
       }
 
       // Update session streak
@@ -325,6 +330,10 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
   // ── Render ────────────────────────────────────────────────────────────────
 
   // Loading
+  if (phase === 'loading' && loadFailed) {
+    return <GameLoadFailed title="Sparky's Cards" onRetry={() => setLoadAttempt((n) => n + 1)} />;
+  }
+
   if (phase === 'loading') {
     return <SessionLoading label="Shuffling cards" />;
   }
@@ -393,7 +402,7 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
           if (!sid) return;
 
           fetch(`/api/flashcards/deck?grade=${encodeURIComponent(grade)}&deck=${encodeURIComponent(deckId)}`)
-            .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+            .then((r) => { if (!r.ok) throw new Error(`flashcards/deck ${r.status}`); return r.json(); })
             .then((data) => {
               if (data.cards?.length > 0) {
                 setCards(data.cards);
@@ -402,7 +411,7 @@ function ClassicFlipSession({ deckId, gradeOverride, conceptId }: { deckId: stri
                 setPhase('complete');
               }
             })
-            .catch((err) => { logError('[flashcards/session] re-fetch deck', err); router.replace('/flashcards'); });
+            .catch((err) => { logError('[flashcards/session] re-fetch deck', err); setLoadFailed(true); });
         }}
       />
       </>

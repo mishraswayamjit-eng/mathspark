@@ -7,6 +7,7 @@ import { WidePage } from '@/components/ui/PageColumn';
 import IconButton from '@/components/ui/IconButton';
 import Icon, { type IconName } from '@/components/ui/Icon';
 import LoadingState from '@/components/ui/LoadingState';
+import LoadFailed from '@/components/ui/LoadFailed';
 import { StatusPill, type RowTone } from '@/components/ui/ListRow';
 import { dailyXpCapLine } from '@/lib/xpCapNote';
 
@@ -149,6 +150,18 @@ export function GameLoading({ label, title, closeHref = '/flashcards', closeLabe
       {title ? <GameTopBar closeHref={closeHref} closeLabel={closeLabel} title={title} /> : null}
       <div className="mx-auto w-full max-w-[680px] pt-2">
         <LoadingState rows={2} shape="card" label={label} />
+      </div>
+    </GameScreen>
+  );
+}
+
+/** The deck did not come back (network, server): a kind "try again", never "no cards". */
+export function GameLoadFailed({ title, onRetry, closeHref = '/flashcards', closeLabel }: { title: string; onRetry: () => void; closeHref?: string; closeLabel?: string }) {
+  return (
+    <GameScreen>
+      <GameTopBar closeHref={closeHref} closeLabel={closeLabel} title={title} />
+      <div className="mx-auto w-full max-w-[560px] pt-2">
+        <LoadFailed onRetry={onRetry} />
       </div>
     </GameScreen>
   );
