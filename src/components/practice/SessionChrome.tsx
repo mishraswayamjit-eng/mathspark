@@ -35,6 +35,7 @@ export function SessionTopBar({
   title,
   subtitle,
   chapterName,
+  levelName,
   progress,
   right,
 }: {
@@ -47,6 +48,8 @@ export function SessionTopBar({
   subtitle?: string;
   /** The chapter the session keeps to, when the child picked one. */
   chapterName?: string;
+  /** The level the session keeps to, when the child picked one ("Pick a level"), e.g. "Hard". */
+  levelName?: string;
   progress: ReactNode;
   right?: ReactNode;
 }) {
@@ -58,8 +61,15 @@ export function SessionTopBar({
           <TopicSticker topic={topic} size="sm" />
         </span>
         <div className="min-w-0">
-          {/* The screen's one top-level heading (where the child is). */}
-          <h1 className="font-display text-title text-ink leading-tight truncate" title={title}>{title}</h1>
+          {/* The screen's one top-level heading (where the child is), and a quiet chip for a picked level. */}
+          <div className="min-w-0 flex items-center gap-2">
+            <h1 className="min-w-0 font-display text-title text-ink leading-tight truncate" title={title}>{title}</h1>
+            {levelName ? (
+              <span className="flex-shrink-0 rounded-full border-2 border-line-strong bg-soft px-2 text-caption font-extrabold text-ink whitespace-nowrap" data-testid="practice-level">
+                {levelName}
+              </span>
+            ) : null}
+          </div>
           {chapterName ? (
             <p className="text-caption font-bold text-ink-muted truncate" title={chapterName} data-testid="practice-chapter">
               {chapterName}

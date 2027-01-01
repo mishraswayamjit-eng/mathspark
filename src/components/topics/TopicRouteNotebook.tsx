@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Panes from '@/components/ui/Panes';
 import { buildStops } from '@/lib/learn/stops';
 import TopicStandingCard from '@/components/topics/TopicStandingCard';
@@ -45,6 +46,19 @@ export interface TopicRouteProps {
   chapters?: ChapterChoice[] | null;
   /** Questions with an animated explanation, in the topic and per chapter id; null or absent: none shown. */
   living?: TopicLivingCounts | null;
+  /** "Pick a level" (LevelPicker), drawn after the Practise row, before any chapter list. */
+  levelPicker?: ReactNode;
+}
+
+/** The Practise stop's extras after its first row: the level picker, then the chapter list (both looks). */
+export function practiseExtras({ levelPicker, chapters }: { levelPicker?: ReactNode; chapters?: ReactNode }): ReactNode {
+  if (!levelPicker && !chapters) return undefined;
+  return (
+    <div className="space-y-6">
+      {levelPicker}
+      {chapters}
+    </div>
+  );
 }
 
 export interface TopicLivingCounts {
@@ -78,6 +92,7 @@ export default function TopicRouteNotebook({
   topicName,
   chapters,
   living,
+  levelPicker,
 }: TopicRouteProps) {
   const standing = standingFor(node, progress);
   const waiting = !standing && !settled;
@@ -96,17 +111,19 @@ export default function TopicRouteNotebook({
         <TopicStops
           topicId={node.id}
           stops={stops}
-          chapters={
-            chapters && chapters.length > 0 && topicName ? (
-              <ChapterPicker
-                topicId={node.id}
-                topicName={topicName}
-                practiceHref={practiceHref}
-                chapters={chapters}
-                animated={living ? living.chapters : null}
-              />
-            ) : undefined
-          }
+          chapters={practiseExtras({
+            levelPicker,
+            chapters:
+              chapters && chapters.length > 0 && topicName ? (
+                <ChapterPicker
+                  topicId={node.id}
+                  topicName={topicName}
+                  practiceHref={practiceHref}
+                  chapters={chapters}
+                  animated={living ? living.chapters : null}
+                />
+              ) : undefined,
+          })}
           watchNote={living && living.served > 0 ? <LivingNote served={living.served} /> : undefined}
         />
       }

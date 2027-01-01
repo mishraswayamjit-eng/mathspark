@@ -28,7 +28,7 @@ import {
   type Phase, type TrialStatus, type BonusMode, type QuestionResult,
 } from '@/components/practice';
 import { LessonProgressBar, XpFloat } from '@/components/practice';
-import { ReviewIntroScreen, SessionEndScreen, NoQuestionsScreen, LoadTroubleScreen, LessonIntro } from '@/components/practice';
+import { ReviewIntroScreen, SessionEndScreen, NoQuestionsScreen, LoadTroubleScreen, LevelRunOutScreen, LessonIntro } from '@/components/practice';
 import { RetryNudge, ResultPanel, ResultActions, HintNote, LESSON_LABEL } from '@/components/practice';
 import { SessionTopBar, SparkySays, XpChip, SidePane, WorkPaneDock, PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
 import { retryAfterFirstAnswer, resultView, type RetryState } from '@/components/practice/helpLadder';
@@ -49,6 +49,8 @@ import type { LadderInfo } from '@/lib/practice/ladderTypes';
 import { ladderAfterAnswer } from '@/lib/practice/ladder';
 import { TOPIC_TREE } from '@/data/topicTree';
 import { chapterForPractice } from '@/lib/chapters/offer';
+import { LEVEL_LABEL, levelForPractice, levelOffers, practiceHrefWithLevel, type LevelOffer } from '@/lib/practice/level';
+import { rememberLevelChoice } from '@/components/topics/LevelPicker';
 import { fetchWithRetry, isAbortError } from '@/lib/practice/fetchWithRetry';
 
 /** How long an open question can sit untouched before the tutor says something, once. */
@@ -82,6 +84,19 @@ const ATTEMPT_QUEUE_KEY = 'mathspark_attempt_queue';
  */
 function questionFetchFailure(why: string): Error {
   return new Error(`question fetch did not succeed: ${why}`);
+}
+
+/**
+ * True when a "no more questions" reply (404) says the picked level has run out
+ * (`levelRunOut`). An unreadable body counts as no.
+ */
+async function levelRanOut(res: Response): Promise<boolean> {
+  try {
+    const body = (await res.json()) as { levelRunOut?: unknown };
+    return body.levelRunOut === true;
+  } catch {
+    return false;
+  }
 }
 
 /** True when both ladders show the same place (step and count). */
@@ -148,6 +163,16 @@ export default function PracticePage() {
   const chapter = chapterParam ? chapterForPractice(topicId, subTopicParam, chapterParam) : null;
   const chapterId = chapter ? chapter.id : '';
   const chapterEncoded = chapterId ? `&chapter=${encodeURIComponent(chapterId)}` : '';
+  // "Pick a level": the one difficulty this session keeps to (`level=easy|medium|hard`),
+  // or null for Mixed. Anything else in the link is ignored. It lives in the address only
+  // (never stored on the server), and the server checks it again. While a level is
+  // picked the topic ladder, the "could you solve these?" question and the streak rules
+  // do not move the difficulty; grading, XP and mastery are exactly as without it.
+  const level = levelForPractice(searchParams.get('level'));
+  const levelEncoded = level ? `&level=${level}` : '';
+  // Level changes are offered at the end of a lesson on one topic, not in a speed drill,
+  // a sample or whole-grade practice.
+  const levelOffered = !isSpeedMode && !isSampleMode && (focusNode !== undefined || !/^grade\d+$/.test(topicId));
   const confidenceKey = `mathspark_confidence_${topicId}${wantedKey ? `_${wantedKey}` : ''}`;
 
   // ── Core state ─────────────────────────────────────────────────────────────
@@ -189,6 +214,8 @@ export default function PracticePage() {
   // "Pick a chapter": the server served a question again because every question in
   // the chapter has been seen. The end screen says so once, kindly.
   const [chapterAllSeen, setChapterAllSeen] = useState(false);
+  // "Pick a level": the picked level has no new questions left (the server said so).
+  const [levelRunOut, setLevelRunOut] = useState(false);
   const [streak,   setStreak]   = useState(0);
   const [feedback, setFeedback] = useState('');
 
@@ -395,10 +422,13 @@ export default function PracticePage() {
     const subTopicEncoded = subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : '';
     const confidence = confidenceRef.current;
     const confidenceEncoded = confidence === 'low' || confidence === 'high' ? `&confidence=${confidence}` : '';
-    const url = `/api/questions/next?topicId=${topicId}${subTopicEncoded}${chapterEncoded}${confidenceEncoded}${excludeParam ? `&exclude=${excludeParam}` : ''}`;
+    const url = `/api/questions/next?topicId=${topicId}${subTopicEncoded}${chapterEncoded}${levelEncoded}${confidenceEncoded}${excludeParam ? `&exclude=${excludeParam}` : ''}`;
     const res = await fetchWithRetry(url, {}, { signal: pageAbortRef.current?.signal });
     // The server's "no more questions": the one case that ends the lesson.
-    if (res.status === 404) return null;
+    if (res.status === 404) {
+      if (levelEncoded && (await levelRanOut(res))) setLevelRunOut(true);
+      return null;
+    }
     if (res.status === 401) {
       // Signed out: the child signs in again and comes back.
       router.replace('/student/login');
@@ -426,12 +456,12 @@ export default function PracticePage() {
     // Client-side duplicate guard: reject if we've already shown this question
     if (seenQuestionIdsRef.current.has(q.id)) return null;
     return q;
-  }, [topicId, subTopicParam, chapterEncoded, router]);
+  }, [topicId, subTopicParam, chapterEncoded, levelEncoded, router]);
 
   // Ask the confidence question at most once per topic per day, and never on
   // the topic ladder (it would change nothing there).
   useEffect(() => {
-    if (onLadderPath) {
+    if (onLadderPath || level) {
       setAskConfidence(false);
       return;
     }
@@ -441,7 +471,7 @@ export default function PracticePage() {
     } catch {
       setAskConfidence(false);
     }
-  }, [confidenceKey, onLadderPath]);
+  }, [confidenceKey, onLadderPath, level]);
 
   // Kick off a background prefetch of the next question.
   const prefetchNext = useCallback(() => {
@@ -927,12 +957,15 @@ export default function PracticePage() {
     const signal = pageAbortRef.current?.signal;
     const fetchFirst = (): Promise<PracticeQuestion> =>
       fetchWithRetry(
-        `/api/questions/next?topicId=${topicId}${subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : ''}${chapterEncoded}`,
+        `/api/questions/next?topicId=${topicId}${subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : ''}${chapterEncoded}${levelEncoded}`,
         {},
         { signal },
       )
-        .then((r) => {
-          if (r.status === 404) topicIsEmpty = true;
+        .then(async (r) => {
+          if (r.status === 404) {
+            topicIsEmpty = true;
+            if (levelEncoded && (await levelRanOut(r))) setLevelRunOut(true);
+          }
           // Signed out: the child signs in again and comes back.
           if (r.status === 401) router.replace('/student/login');
           if (!r.ok) throw new Error('fetch failed');
@@ -1433,6 +1466,7 @@ export default function PracticePage() {
       `&topicId=${originQuestion.topicId}` +
       `&difficulty=${originQuestion.difficulty}` +
       `&wasCorrect=${wasOriginCorrect}` +
+      levelEncoded +
       `&exclude=${excludeParam}`,
       {},
       { signal: pageAbortRef.current?.signal },
@@ -1553,6 +1587,7 @@ export default function PracticePage() {
     setXp(0);
     setXpCapped(false);
     setChapterAllSeen(false);
+    setLevelRunOut(false);
     setStreak(0);
     setSelected(null);
     setLastCorrect(false);
@@ -1609,13 +1644,24 @@ export default function PracticePage() {
     });
   }
 
+  // "Pick a level": start practice again at another level (null is Mixed), keeping the
+  // topic and any chapter. A full page load, so the lesson starts cleanly with the new
+  // level in its address; the choice is remembered for this child on this device.
+  function practiseAtLevel(offer: LevelOffer) {
+    rememberLevelChoice(offer.level);
+    window.location.assign(practiceHrefWithLevel(`${window.location.pathname}${window.location.search}`, offer.level));
+  }
+
   // ── Full-screen phases ─────────────────────────────────────────────────────
 
   if (phase === 'error') {
-    // Either the lesson did not load, or this topic has nothing to practise yet.
-    return loadFailed
-      ? <LoadTroubleScreen onTryAgain={() => window.location.reload()} />
-      : <NoQuestionsScreen />;
+    // Either the lesson did not load, or this topic has nothing to practise yet, or
+    // (with a picked level) that level has no new questions left.
+    if (loadFailed) return <LoadTroubleScreen onTryAgain={() => window.location.reload()} />;
+    if (level && levelRunOut) {
+      return <LevelRunOutScreen levelName={LEVEL_LABEL[level]} offers={levelOffers(level)} onPick={practiseAtLevel} />;
+    }
+    return <NoQuestionsScreen />;
   }
 
   if (phase === 'loading') {
@@ -1722,6 +1768,10 @@ export default function PracticePage() {
         chapterName={chapter ? chapter.name : undefined}
         chapterAllSeen={chapter !== null && chapterAllSeen}
         anotherChapterHref={chapter && focusNode ? `/topic/${encodeURIComponent(focusNode.id)}#pick-a-chapter` : undefined}
+        levelName={level ? LEVEL_LABEL[level] : undefined}
+        levelRunOut={level !== null && levelRunOut}
+        levelOffers={levelOffered ? levelOffers(level) : undefined}
+        onPickLevel={levelOffered ? practiseAtLevel : undefined}
         shareData={studentId ? {
           studentId,
           studentName,
@@ -1912,6 +1962,7 @@ export default function PracticePage() {
       title={barTitle}
       subtitle={subTitle}
       chapterName={chapter ? chapter.name : undefined}
+      levelName={level ? LEVEL_LABEL[level] : undefined}
       progress={progressStrip}
       right={<><XpChip xp={xp} />{voiceButton}</>}
     />

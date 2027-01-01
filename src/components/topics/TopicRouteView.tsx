@@ -3,6 +3,8 @@
 import { useLook } from '@/lib/look/LookProvider';
 import TopicRouteNotebook, { type TopicRouteProps } from '@/components/topics/TopicRouteNotebook';
 import TopicRouteWorld from '@/components/topics/TopicRouteWorld';
+import LevelPicker, { useLevelChoice } from '@/components/topics/LevelPicker';
+import { practiceHrefWithLevel } from '@/lib/practice/level';
 
 // The body of a topic page (its standing card and its stops): one of the three look
 // layouts the plan allows (design/PLAYFUL-WORLD-BUILD-PLAN.md section 2). The page and
@@ -14,11 +16,22 @@ import TopicRouteWorld from '@/components/topics/TopicRouteWorld';
 //   Notebook: TopicRouteNotebook (stops joined by a pencil line).
 //   Adventure: TopicRouteWorld (island stops on a dotted sea route; an overview of the
 //     stops from 1180px).
+//
+// "Pick a level" (every grade): the child's level choice lives here, so both looks get
+// the same picker and a practice link that already carries the level (`level=<level>`;
+// Mixed adds nothing). "Pick a chapter" builds its rows from that link, so a chapter and
+// a level combine.
 
 export type TopicRouteViewProps = TopicRouteProps;
 
 export default function TopicRouteView(props: TopicRouteViewProps) {
   const { look } = useLook();
-  if (look === 'world') return <TopicRouteWorld {...props} />;
-  return <TopicRouteNotebook {...props} />;
+  const [level, setLevel] = useLevelChoice();
+  const withLevel: TopicRouteViewProps = {
+    ...props,
+    practiceHref: practiceHrefWithLevel(props.practiceHref, level),
+    levelPicker: <LevelPicker value={level} onChange={setLevel} />,
+  };
+  if (look === 'world') return <TopicRouteWorld {...withLevel} />;
+  return <TopicRouteNotebook {...withLevel} />;
 }

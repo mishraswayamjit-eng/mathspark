@@ -6,7 +6,7 @@ import { buildStops, type TopicStop } from '@/lib/learn/stops';
 import TopicStandingCard from '@/components/topics/TopicStandingCard';
 import { StopRow, StopState, type TopicStopLink } from '@/components/topics/TopicStops';
 import ChapterPicker from '@/components/topics/ChapterPicker';
-import { LivingNote, type TopicRouteProps } from '@/components/topics/TopicRouteNotebook';
+import { LivingNote, practiseExtras, type TopicRouteProps } from '@/components/topics/TopicRouteNotebook';
 import { standingFor } from '@/components/topics/topicStanding';
 import { topicFamily, topicFamilyClasses } from '@/data/topicColors';
 import PlaceScene from '@/components/places/PlaceScene';
@@ -170,6 +170,7 @@ export default function TopicRouteWorld({
   topicName,
   chapters,
   living,
+  levelPicker,
 }: TopicRouteProps) {
   const family = topicFamily(node.id);
   const standing = standingFor(node, progress);
@@ -217,7 +218,7 @@ export default function TopicRouteWorld({
                   stop={stop}
                   topicId={node.id}
                   last={i === rest.length - 1}
-                  after={stop.id === 'practise' ? picker : undefined}
+                  after={stop.id === 'practise' ? practiseExtras({ levelPicker, chapters: picker }) : undefined}
                 />
               ))}
             </div>
