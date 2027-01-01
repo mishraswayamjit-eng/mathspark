@@ -8,6 +8,10 @@ import { logError } from '@/lib/logger';
 import { isChildGrade } from '@/lib/parent/childEdit';
 import { secondEmailForNewChild } from '@/lib/parent/signInEmails';
 import { isParentUnlocked, requireParentUnlock } from '@/lib/parent/unlock';
+import { ACCOUNT_CHILD_LIMIT } from '@/lib/billing/plans';
+import { paymentsOn } from '@/lib/billing/paymentsMode';
+import { entitlementsForFamily } from '@/lib/billing/loadEntitlements';
+import { ADD_CHILD_BLOCKED_CODE, canAddChild } from '@/lib/billing/addChild';
 
 const NO_STORE = { 'Cache-Control': 'private, no-store' };
 
@@ -89,8 +93,22 @@ export async function POST(req: Request) {
     }
 
     const count = await prisma.student.count({ where: { parentId: session.user.id, deletedAt: null } });
-    if (count >= 5) {
-      return NextResponse.json({ error: 'Maximum 5 children per account.' }, { status: 400 });
+    if (count >= ACCOUNT_CHILD_LIMIT) {
+      return NextResponse.json({ error: `Maximum ${ACCOUNT_CHILD_LIMIT} children per account.` }, { status: 400 });
+    }
+
+    // With payments on, the family's plan must have a free place
+    // (src/lib/billing/addChild.ts). 402 with a kind note, never a fault: the
+    // page shows what would make room. With payments off (the default) this
+    // is skipped and adding a child works as it always has.
+    if (paymentsOn()) {
+      const gate = canAddChild(await entitlementsForFamily(session.user.id, count), count);
+      if (!gate.allowed) {
+        return NextResponse.json(
+          { error: gate.block.title, code: ADD_CHILD_BLOCKED_CODE, block: gate.block },
+          { status: 402, headers: NO_STORE },
+        );
+      }
     }
 
     // A second grown-up's email set on the brothers and sisters (the "Sign-in
