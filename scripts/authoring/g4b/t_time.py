@@ -10,7 +10,7 @@ the two must agree. No Living Maths board shows time yet, so these lessons play 
 """
 import datetime as dt
 
-from lib import MARK, Q, W, beat, choose, need, pick
+from lib import MARK, Q, W, beat, choose, need, pick, slip
 
 NAMES = ["Riya", "Arjun", "Meera", "Kabir", "Isha", "Dev", "Anaya", "Rohan", "Sara", "Vihaan", "Tara", "Aarav"]
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -142,7 +142,9 @@ def t2(rng, level, i):
     assert shift(wd1, odd) == wd2 and (b - a).days == 365 * k + len(feb29s)
     q = "%s was a %s. On what day of the week does %s fall?" % (dstr(a), wd1, dstr(b))
     wrong = [
-        (shift(wd1, k), "That forgets the leap day. 29 February %s falls in between, and it adds one more day." % (" and ".join(str(x) for x in feb29s))) if feb29s else
+        (shift(wd1, k), "That forgets the leap day%s. 29 February %s %s in between, and %s one more day." % (
+            "" if len(feb29s) == 1 else "s", " and ".join(str(x) for x in feb29s), "falls" if len(feb29s) == 1 else "fall",
+            "it adds" if len(feb29s) == 1 else "each adds")) if feb29s else
         (shift(wd1, k + 1), "No 29 February falls between these dates, so each year moves the day on by just 1."),
         (shift(wd1, odd + 1), "That adds one day too many. Count the leap days carefully: only a 29 February between the two dates counts."),
         (wd1, "A year is 365 days, which is 52 weeks and 1 day. So the weekday moves on."),
@@ -187,7 +189,20 @@ def t3(rng, level, i):
     assert sum(1 for d in range(1, n + 1) if shift(start, d - 1) == target) == count
     extra = n - 28
     q = "A month has %d days, and its 1st day is a %s. How many %ss are there in this month?" % (n, start, target)
-    wrong = [(str(c), "Count the dates: the first %s is the %s, then add 7 each time up to %d." % (target, "%d" % first, n)) for c in (4, 5, 6, 3) if c != count]
+    last = first + 7 * (count - 1)
+
+    def miscount(c):
+        if c == count - 1:
+            if c == 4:
+                return slip("28 ÷ 7", "That counts only 4 full weeks: {sum}. The first %s is the %d, then add 7 each time up to %d." % (target, first, n))
+            return slip("(%d − %d) ÷ 7" % (last, first), "That counts the jumps of 7 from the %d to the %d: {sum}. Count the first %s too." % (first, last, target))
+        if c == 5 and count == 4 and extra:
+            return slip("28 ÷ 7 + 1", "That adds 1 for the %d day%s after 4 full weeks: {sum}. But the first %s is the %d, and %d + 28 = %d is past %d." % (
+                extra, "" if extra == 1 else "s", target, first, first, first + 28, n))
+        if c > count:
+            return ("%d" % c, "Check it: %d %ss need at least %d × 7 − 6 = %d days, and this month has only %d." % (c, target, c, 7 * c - 6, n))
+        return ("%d" % c, "Check it: %d × 7 = %d, and every weekday comes at least 4 times in %d days, because 4 × 7 = 28." % (c, 7 * c, n))
+    wrong = [miscount(c) for c in (4, 5, 6, 3) if c != count]
     hints = ["Find the date of the first %s." % target, "Keep adding 7 until you pass %d." % n,
              "A similar one: a 30-day month starting on Monday has 5 Mondays and 5 Tuesdays."]
     dates = list(range(first, n + 1, 7))
@@ -235,12 +250,16 @@ def t4(rng, level, i):
     q = "%s leaves at %s. The journey takes %s. At what time does it arrive?" % (what, clock(start), hm(dur))
     ans = clock(end)
     flip = clock(end + 720)
+    carry = sm + dm >= 60
+    miss = clock(end - 60) if carry else clock(end + 60)
     wrong = [
-        (flip, "The time is right but the half of the day is not. Going past 12 changes am to pm (or pm to am)."),
-        (clock(end - 60) if (sm + dm) >= 60 else clock(end + 60), "Check the minutes: %d + %d minutes %s 60, so %s." % (
-            sm, dm, "goes past" if sm + dm >= 60 else "stays under", "carry 1 hour" if sm + dm >= 60 else "no hour is carried")),
-        (clock(start + dh * 60 - dm) if dm else clock(end + 30), "The %d minutes must be added, not taken away." % dm if dm else "Check the hours again."),
-        (clock(end + 40) if (sm + dm) >= 60 else clock(end - 40), "An hour has 60 minutes, not 100."),
+        (flip, "That is %s: the clock time is right but the half of the day is not. Going past 12 changes am to pm (or pm to am)." % flip),
+        (miss, "That is %s. Check the minutes: %d + %d = %d minutes %s, so %s." % (
+            miss, sm, dm, sm + dm, "is 60 or more" if carry else "stays under 60", "carry 1 hour" if carry else "no hour is carried")),
+        (clock(start + dh * 60 - dm), "That is %s: it takes the %d minutes away. The %d minutes must be added, not taken away." % (clock(start + dh * 60 - dm), dm, dm)) if dm else
+        (clock(start + dh), "That is %s: it adds %d minutes, not %d hours." % (clock(start + dh), dh, dh)),
+        (clock(start + dh * 60), "That is %s: it adds only the %d hours. Add the %d minutes too." % (clock(start + dh * 60), dh, dm)) if dm else
+        (clock(end - 60), "That is %s, one hour too early: %d hours after %s is one hour later than that." % (clock(end - 60), dh, clock(start))),
     ]
     hints = ["Add the hours first, then the minutes.", "If the minutes go past 60, carry 1 hour. Watch for 12 noon and midnight.",
              "A similar one: 9:30 pm + 6 hours 45 minutes = 4:15 am."]
@@ -290,11 +309,15 @@ def t5(rng, level, i):
     what = pick(("t5", i), ["A school trip", "A cricket match", "A train journey", "A wedding function"])
     q = "%s starts at %s and ends at %s%s. How long does it last?" % (what, clock(start), clock(end), " the next morning" if end >= 1440 else "")
     ans = hm(dur)
+    assert 0 < dur < 720
     wrong = [
-        (hm(dur + 40), "An hour has 60 minutes, not 100. Do not subtract the clock times like ordinary numbers."),
-        (hm(abs(dur - 720)) if abs(dur - 720) > 0 else hm(dur + 60), "Count the hours across %s carefully." % ("12 noon" if end < 1440 else "midnight")),
-        (hm(dur - 60), "That leaves out an hour. Count: %s to %s is %d minutes, then the whole hours." % (clock(start), clock(start + to_hour), to_hour)),
-        (hm(dur + 60), "That counts one hour too many."),
+        (hm(dur + 40), "That is %s, 40 minutes too many: it borrows 100 minutes for an hour, but an hour has 60. "
+                       "Do not subtract the clock times like ordinary numbers." % hm(dur + 40)),
+        (hm(720 - dur), "That is %s: it counts back from %s to %s instead of forward across %s. Count forward from the start." % (
+            hm(720 - dur), clock(end), clock(start), "12 noon" if end < 1440 else "midnight")),
+        (hm(dur - 60), "That is %s: it leaves out an hour. Count: %s to %s is %d minutes, then the whole hours." % (
+            hm(dur - 60), clock(start), clock(start + to_hour), to_hour)),
+        (hm(dur + 60), "That is %s: it counts one hour too many." % hm(dur + 60)),
     ]
     hints = ["Count up to the next whole hour first.", "Then count whole hours, then the minutes left.",
              "A similar one: 8:40 am to 3:15 pm: 20 minutes, 6 hours, 15 minutes: 6 hours 35 minutes."]
@@ -340,11 +363,16 @@ def t6(rng, level, i):
     q = "A clock is set right at %s. It %s %d minutes every hour. What time will it show when the correct time is %s the same day?" % (
         clock(start_h * 60), "gains" if gain else "loses", per, clock(real_end))
     ans = clock(shown)
+    back = clock(real_end - drift if gain else real_end + drift)
+    one = clock(real_end + (per if gain else -per))
+    extra_h = clock(real_end + (drift + per if gain else -(drift + per)))
     wrong = [
-        (clock(real_end - drift if gain else real_end + drift), "A clock that %s is %s the correct time." % ("gains" if gain else "loses", "ahead of" if gain else "behind")),
-        (clock(real_end + (per if gain else -per)), "That is only one hour's %s. It %s %d minutes in each of the %d hours." % ("gain" if gain else "loss", "gains" if gain else "loses", per, hours)),
-        (clock(real_end + (drift + per if gain else -(drift + per))), "Count the hours again: from %s to %s is %d hours." % (clock(start_h * 60), clock(real_end), hours)),
-        (clock(real_end), "The clock is not right any more: it has %s." % ("gained time" if gain else "lost time")),
+        (back, "That is %s: it moves the %d minutes %s. A clock that %s is %s the correct time." % (
+            back, drift, "back" if gain else "on", "gains" if gain else "loses", "ahead of" if gain else "behind")),
+        (one, "That is %s: only one hour's %s. It %s %d minutes in each of the %d hours." % (one, "gain" if gain else "loss", "gains" if gain else "loses", per, hours)),
+        (extra_h, "That is %s: the %s for %d hours, %d × %d = %d minutes. From %s to %s is %d hours." % (
+            extra_h, "gain" if gain else "loss", hours + 1, hours + 1, per, (hours + 1) * per, clock(start_h * 60), clock(real_end), hours)),
+        (clock(real_end), "That is %s, the correct time. The clock is not right any more: it has %s." % (clock(real_end), "gained time" if gain else "lost time")),
     ]
     hints = ["How many hours pass from %s to %s?" % (clock(start_h * 60), clock(real_end)),
              "Multiply the hours by %d minutes, then %s." % (per, "add" if gain else "take away"),
@@ -392,11 +420,14 @@ def t7(rng, level, i):
         thing, verb, clock(start), verb.split()[0] + "s" if verb != "leave the depot" else "leaves", a, b, verb)
     q = q.replace("One rings", "One rings").replace("One flashs", "One flashes")
     ans = clock(end)
+    does = {"ring": "rings", "flash": "flashes", "leave the depot": "leaves"}[verb]
     wrong = [
-        (clock(start + a * b), "%d × %d = %d minutes also works, but it is not the first time. The first is the smallest number both go into." % (a, b, a * b)),
-        (clock(start + a + b), "Adding %d and %d does not give a time both share." % (a, b)),
-        (clock(start + b), "After %d minutes only the second one %s." % (b, verb.split()[0] if verb != "leave the depot" else "leaves")),
-        (clock(end + 40) if L % 60 + start % 60 >= 60 else clock(end + a), "An hour has 60 minutes. Add the %d minutes carefully." % L),
+        (clock(start + a * b), "That is %s: %d × %d = %d minutes after %s. It also works, but it is not the first time. The first is the smallest number both go into." % (
+            clock(start + a * b), a, b, a * b, clock(start))),
+        (clock(start + a + b), "That is %s: %d + %d = %d minutes after %s. Adding %d and %d does not give a time both share." % (
+            clock(start + a + b), a, b, a + b, clock(start), a, b)),
+        (clock(start + b), "That is %s, %d minutes after %s. Then only the second one %s." % (clock(start + b), b, clock(start), does)),
+        (clock(start + a), "That is %s, %d minutes after %s. Then only the first one %s." % (clock(start + a), a, clock(start), does)),
     ]
     hints = ["List the times for each one: every %d minutes and every %d minutes." % (a, b),
              "Find the smallest number of minutes in both lists.",
@@ -431,7 +462,9 @@ def t8(rng, level, i):
         ans_n = h * 60 + m
         q = "How many minutes are there in %d hours %d minutes?" % (h, m)
         ans = str(ans_n)
-        wrong = [(str(h * 100 + m), "An hour is 60 minutes, not 100."), (str(h * 60), "Add the %d minutes too." % m), (str(h + m), "Change the hours into minutes first.")]
+        wrong = [slip("%d × 100 + %d" % (h, m), "That uses 100 minutes for an hour: {sum}. An hour is 60 minutes."),
+                 slip("%d × 60" % h, "That changes only the hours: {sum}. Add the %d minutes too." % m),
+                 slip("%d + %d" % (h, m), "That adds the two numbers: {sum}. Change the hours into minutes first.")]
         lines = [("1 hour = 60 minutes", True), ("%d × 60 = %d" % (h, h * 60), False), ("%d + %d = %d" % (h * 60, m, ans_n), False)]
         steps = ["%d hours = %d × 60 = %d minutes." % (h, h, h * 60), "%d + %d = %d minutes." % (h * 60, m, ans_n)]
     elif kind == "d-to-h":
@@ -439,7 +472,9 @@ def t8(rng, level, i):
         ans_n = d * 24 + h
         q = "A festival lasts %d days %d hours. How many hours is that?" % (d, h)
         ans = str(ans_n)
-        wrong = [(str(d * 12 + h), "A day has 24 hours, not 12."), (str(d * 24), "Add the %d hours too." % h), (str(d * 60 + h), "A day has 24 hours, not 60.")]
+        wrong = [slip("%d × 12 + %d" % (d, h), "That uses 12 hours for a day: {sum}. A day has 24 hours."),
+                 slip("%d × 24" % d, "That changes only the days: {sum}. Add the %d hours too." % h),
+                 slip("%d × 60 + %d" % (d, h), "That uses 60 hours for a day: {sum}. A day has 24 hours.")]
         lines = [("1 day = 24 hours", True), ("%d × 24 = %d" % (d, d * 24), False), ("%d + %d = %d" % (d * 24, h, ans_n), False)]
         steps = ["%d days = %d × 24 = %d hours." % (d, d, d * 24), "%d + %d = %d hours." % (d * 24, h, ans_n)]
     elif kind == "min-to-s":
@@ -447,7 +482,9 @@ def t8(rng, level, i):
         ans_n = m * 60 + s
         q = "A song is %d minutes %d seconds long. How many seconds is that?" % (m, s)
         ans = str(ans_n)
-        wrong = [(str(m * 100 + s), "A minute is 60 seconds, not 100."), (str(m * 60), "Add the %d seconds too." % s), (str(m + s), "Change the minutes into seconds first.")]
+        wrong = [slip("%d × 100 + %d" % (m, s), "That uses 100 seconds for a minute: {sum}. A minute is 60 seconds."),
+                 slip("%d × 60" % m, "That changes only the minutes: {sum}. Add the %d seconds too." % s),
+                 slip("%d + %d" % (m, s), "That adds the two numbers: {sum}. Change the minutes into seconds first.")]
         lines = [("1 minute = 60 seconds", True), ("%d × 60 = %d" % (m, m * 60), False), ("%d + %d = %d" % (m * 60, s, ans_n), False)]
         steps = ["%d minutes = %d × 60 = %d seconds." % (m, m, m * 60), "%d + %d = %d seconds." % (m * 60, s, ans_n)]
     else:
@@ -457,9 +494,13 @@ def t8(rng, level, i):
         ans = plural_hms(hh, mm, ss)
         alt1 = plural_hms(hh, mm + 1, ss) if mm < 59 else plural_hms(hh + 1, 0, ss)
         tm = total // 60
-        wrong = [(plural_hms(tm // 100, tm % 100, ss), "%d minutes is not %d hours %d minutes: an hour has 60 minutes, not 100." % (tm, tm // 100, tm % 100)),
-                 (alt1, "Check the minutes: %d ÷ 60 leaves %d." % (total - hh * 3600, mm)),
-                 (plural_hms(hh, (total - hh * 3600) // 100, (total - hh * 3600) % 100), "A minute has 60 seconds, not 100. Divide the %d seconds left by 60." % (total - hh * 3600))]
+        rest = total - hh * 3600
+        wrong = [(plural_hms(tm // 100, tm % 100, ss), "That is %s: it splits %d minutes as if an hour had 100 minutes. An hour has 60 minutes. The %d seconds are right." % (
+                     plural_hms(tm // 100, tm % 100, ss), tm, ss)),
+                 (alt1, "That is %s, one minute too many. After %s, %d seconds are left: %d minutes and %d seconds." % (
+                     alt1, "%d hour%s" % (hh, "" if hh == 1 else "s"), rest, mm, ss)),
+                 (plural_hms(hh, rest // 100, rest % 100), "That is %s: it splits the %d seconds left as if a minute had 100 seconds. Divide by 60 instead." % (
+                     plural_hms(hh, rest // 100, rest % 100), rest))]
         lines = [("1 hour = 3600 seconds", True), ("%d × 3600 = %d" % (hh, hh * 3600), False), ("%d − %d = %d" % (total, hh * 3600, total - hh * 3600), False),
                  ("%d × 60 = %d" % (mm, mm * 60), False), ("%d − %d = %d" % (total - hh * 3600, mm * 60, ss), False)]
         steps = ["1 hour = 3600 seconds; %d hour%s = %d seconds, leaving %d." % (hh, "" if hh == 1 else "s", hh * 3600, total - hh * 3600),
@@ -513,14 +554,29 @@ def t9(rng, level, i):
     if to24:
         q = "%s %s. What is this time on the 24-hour clock?" % (what, s12)
         ans = s24
-        wrong = [("%02d:%02d" % ((h + 12) % 24, m), "On the 24-hour clock, %s hours stay as they are%s." % ("am" if h < 12 else "pm", "" if h < 12 else " only before noon; add 12 after noon")),
-                 ("%02d:%02d" % (h, (m + 10) % 60), "The minutes do not change."), ("%02d:%02d" % ((h + 1) % 24, m), "Check the hours: %s." % ("add 12 to pm hours" if h >= 12 else "am hours stay the same"))]
+        o1, o2, o3 = "%02d:%02d" % ((h + 12) % 24, m), "%02d:%02d" % (h, (m + 10) % 60), "%02d:%02d" % ((h + 1) % 24, m)
+        wrong = [(o1, ("That is %s: it adds 12 to an am time, %d + 12 = %d. Before noon the hours stay the same." % (o1, h, h + 12)) if h < 12 else
+                  ("That is %s: it keeps the pm hour as %d. After noon, add 12: %d + 12 = %d." % (o1, h - 12, h - 12, h))),
+                 (o2, "That is %s: the minutes changed from %02d to %02d. The minutes do not change." % (o2, m, (m + 10) % 60)),
+                 (o3, ("That is %s, one hour too many: %d + 12 = %d, not %d." % (o3, h - 12, h, h + 1)) if h >= 12 else
+                  ("That is %s, one hour too many: am hours stay the same, so %d stays %02d, not %02d." % (o3, h, h, h + 1)))]
     else:
         q = "%s %s on the 24-hour clock. What is this time on the 12-hour clock?" % (what, s24)
         ans = s12
-        wrong = [(clock(mins + 720), "Check am and pm: %s hours %s." % (s24[:2], "before 12 are am" if h < 12 else "from 12 on are pm")),
-                 (clock(mins - 120) if h >= 14 else clock(mins + 120), "Take away 12 from the hours after noon, not 10." if h >= 14 else "Before noon the hours stay the same."),
-                 (clock(mins + 60), "Check the hours again.")]
+        o1, o3 = clock(mins + 720), clock(mins + 60)
+        if 13 <= h <= 21:
+            o2 = "%d:%02d pm" % (h - 10, m)
+            n2 = "That is %s: it takes away 10, %d − 10 = %d. Take away 12 from the hours after noon." % (o2, h, h - 10)
+        elif h >= 12:
+            o2 = clock(mins - 120)
+            n2 = "That is %s, two hours too early: %d − 12 = %d, not %d." % (o2, h, h - 12, h - 14)
+        else:
+            o2 = clock(mins + 120)
+            n2 = "That is %s, two hours too late: before noon the hours stay the same, so %02d stays %d, not %d." % (o2, h, h, h + 2)
+        wrong = [(o1, "That is %s. Check am and pm: %s hours %s." % (o1, s24[:2], "before 12 are am" if h < 12 else "from 12 on are pm")),
+                 (o2, n2),
+                 (o3, ("That is %s, one hour too late: %d − 12 = %d, not %d." % (o3, h, h - 12, h - 11)) if h >= 12 else
+                  ("That is %s, one hour too late: before noon the hours stay the same, so %02d stays %d, not %d." % (o3, h, h, h + 1)))]
     hints = ["Hours after 12 noon: add 12 to go to the 24-hour clock, take away 12 to come back.",
              "Before noon the hours stay the same (with a 0 in front).",
              "A similar one: 7:45 pm is 19:45, and 08:10 is 8:10 am."]
@@ -577,11 +633,81 @@ def t10(rng, level, i):
     ans = "%d %s" % (b.day, MONTHS[b.month - 1])
     def dm(x):
         return "%d %s" % (x.day, MONTHS[x.month - 1])
+    def walk(length):
+        """The date reached when every month has the given length (a slip), or None if it is no real date."""
+        yy, mm, dd, left = y, m, d, n
+        need(d <= length(yy, mm))
+        while dd + left > length(yy, mm):
+            left -= length(yy, mm) - dd
+            mm += 1
+            if mm == 13:
+                mm, yy = 1, yy + 1
+            dd = 0
+        dd += left
+        return dt.date(yy, mm, dd) if dd <= mlen(yy, mm) else None
+
+    months_used = [(y, m)]
+    while months_used[-1] != (b.year, b.month):
+        yy, mm = months_used[-1]
+        months_used.append((yy + mm // 12, mm % 12 + 1))
+    feb = [yy for yy, mm in months_used[:-1] if mm == 2]
+    short30 = [MONTHS[mm - 1] for yy, mm in months_used[:-1] if mlen(yy, mm) == 30]
+    def used(length, x):
+        """The days used up before x's month when every month has the given length: the first is
+        the rest of the starting month."""
+        out, yy, mm = [length(y, m) - d], y, m
+        while True:
+            mm += 1
+            if mm == 13:
+                mm, yy = 1, yy + 1
+            if (yy, mm) == (x.year, x.month):
+                return [u for u in out if u]
+            out.append(length(yy, mm))
+
+    def counted(total, length, x):
+        """'total − a − b = x.day': the walk that lands on x, written as a sum."""
+        sub = used(length, x)
+        assert total - sum(sub) == x.day
+        return "%d − %s = %d" % (total, " − ".join(str(u) for u in sub), x.day)
+
+    def check(x):
+        sub = used(mlen, x)
+        days = sum(sub) + x.day
+        assert days == (x - a).days
+        return "Check it: %s is %s + %d = %d days after %s, not %d." % (dm(x), " + ".join(str(u) for u in sub), x.day, days, dstr(a), n)
+
+    near = {b, b + dt.timedelta(days=1), b - dt.timedelta(days=1)}
+    third = None
+    for length, note in (
+            (lambda yy, mm: 30 if mm == 2 else mlen(yy, mm),
+             "That gives February 30 days: %%s, so %%s. February has %d days in %d." % (mlen(feb[0], 2), feb[0]) if feb else None),
+            (lambda yy, mm: 31, "That gives every month 31 days: %%s, so %%s. %s %s only 30." % (" and ".join(short30), "has" if len(short30) == 1 else "have")
+             if short30 else None),
+            (lambda yy, mm: 30, "That gives every month 30 days: %s, so %s. Some months have 31.")):
+        if note is None:
+            continue
+        x = walk(length)
+        if x is not None and x not in near:
+            third = (dm(x), note % (counted(n, length, x), dm(x)))
+            break
+    if third is None:
+        x = b - dt.timedelta(days=2)
+        third = (dm(x), check(x))
+    after = b + dt.timedelta(days=1)
+    before = b - dt.timedelta(days=1)
+    one_short = (dm(before), check(before))
+    for yy, mm in months_used[:-1]:
+        if mlen(yy, mm) == 30:
+            longer = (lambda y0, m0: (lambda yy_, mm_: 31 if (yy_, mm_) == (y0, m0) else mlen(yy_, mm_)))(yy, mm)
+            if walk(longer) == before:
+                one_short = (dm(before), "That gives %s 31 days: %s, so %s. %s has only 30." % (
+                    MONTHS[mm - 1], counted(n, longer, before), dm(before), MONTHS[mm - 1]))
+            break
     wrong = [
-        (dm(b + dt.timedelta(days=1)), "That counts the starting day as well. Start counting from the day after %s." % dstr(a)),
-        (dm(b - dt.timedelta(days=1)), "That is one day short. Check the number of days in each month."),
-        (dm(b + dt.timedelta(days=2)) if any(MONTHS[x - 1] == "February" for x in range(m, b.month + 1)) else dm(b - dt.timedelta(days=2)),
-         "Check the short months: February has %d days in %d." % (mlen(y, 2), y) if m <= 2 <= b.month else "Check which months have 30 days and which have 31."),
+        (dm(after), "That counts %s as day 1, so it goes %d days on: %s, so %s. Start counting from the day after." % (
+            dstr(a), n + 1, counted(n + 1, mlen, after), dm(after))),
+        one_short,
+        third,
     ]
     q = q + " (Give the day and month.)"
     hints = ["Count the days left in %s first." % MONTHS[m - 1], "Then take away whole months until fewer days are left than the next month has.",

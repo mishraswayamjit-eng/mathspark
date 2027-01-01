@@ -1086,7 +1086,7 @@
    "2 05 a m",
    "3 05 p m",
    "2 05 p m",
-   "2 35 p m"
+   "6 13 a m"
   ],
   "hints": [
    "Add the hours first, then the minutes.",
@@ -1105,7 +1105,7 @@
    "5 00 a m",
    "5 00 p m",
    "4 00 p m",
-   "5 40 p m"
+   "4 30 p m"
   ],
   "hints": [
    "Add the hours first, then the minutes.",
@@ -1576,7 +1576,7 @@
   "options": [
    "9 20 a m",
    "9 20 p m",
-   "7 20 p m",
+   "11 20 p m",
    "10 20 p m"
   ],
   "hints": [
@@ -1615,7 +1615,7 @@
    "1 August",
    "30 July",
    "31 July",
-   "29 July"
+   "2 August"
   ],
   "hints": [
    "Count the days left in May first.",
@@ -1672,7 +1672,7 @@
    "13 April",
    "11 April",
    "12 April",
-   "14 April"
+   "10 April"
   ],
   "hints": [
    "Count the days left in January first.",
@@ -1691,7 +1691,7 @@
    "1 November",
    "2 November",
    "31 October",
-   "30 October"
+   "4 November"
   ],
   "hints": [
    "Count the days left in July first.",
