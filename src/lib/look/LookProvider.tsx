@@ -2,14 +2,22 @@
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
+import { usePathname } from 'next/navigation';
 import { DEFAULT_LOOK, LOOK_NAMES, isLook, type Look } from './looks';
 import { browserDevice, createLookKeeper, type LookKeeper } from './keep';
+import { appLook } from './switch';
 
 // The look on the client. The server decides the look (getLook() in ./server.ts)
 // and hands it to <LookProvider> in the app's layout (src/components/shell/AppLook.tsx,
 // used by src/app/(app)/layout.tsx); client components read it with useLook(). Nothing
 // on the client reads the cookie. Outside the app (the front door, pricing, the root
 // not-found page) there is no provider: useLook() says Notebook, chooser off.
+//
+// Inside the app the device's look is drawn only for a signed-in child (owner rule,
+// 1 Jan 2027; appLook() in ./switch.ts). Before signing in (/start, /student/login,
+// /auth/*) the app is Notebook. The provider starts from the server's answer (`signedIn`)
+// and follows sign-in and sign-out on the client through useLookSignIn() (the app shell's
+// LookFollowsChild); picking a look counts as signed in (sign-up's last step).
 //
 //   const { look, setLook, chooserOn } = useLook();
 //   await setLook('world');   // true when the choice holds on this device
@@ -54,6 +62,17 @@ const OFF: LookContextValue = {
 };
 
 const LookContext = createContext<LookContextValue>(OFF);
+
+/** Tells the provider whether a child is signed in now. Outside a provider: does nothing. */
+const LookSignInContext = createContext<(signedIn: boolean) => void>(() => undefined);
+
+/**
+ * For the app shell only (src/components/shell/LookFollowsChild.tsx): report a sign-in or
+ * sign-out that happened without a full page load, so the look follows it.
+ */
+export function useLookSignIn(): (signedIn: boolean) => void {
+  return useContext(LookSignInContext);
+}
 
 /** The current look and a way to change it. Outside a provider: Notebook, chooser off. */
 export function useLook(): LookContextValue {
@@ -108,11 +127,26 @@ export interface LookProviderProps {
   chooserOn: boolean;
   /** hasChosenLook() on the server: this device already holds a chosen look. */
   chosen?: boolean;
+  /**
+   * Whether a child is signed in for this request. False: Notebook until a child signs in
+   * or picks a look (developer pages excepted). Defaults to true (developer previews).
+   */
+  signedIn?: boolean;
   children: ReactNode;
 }
 
-export function LookProvider({ initialLook, chooserOn, chosen: chosenAtStart = false, children }: LookProviderProps) {
-  const [look, setLookState] = useState<Look>(chooserOn ? initialLook : DEFAULT_LOOK);
+export function LookProvider({
+  initialLook,
+  chooserOn,
+  chosen: chosenAtStart = false,
+  signedIn = true,
+  children,
+}: LookProviderProps) {
+  const pathname = usePathname();
+  // The look this device holds (the cookie, then the child's picks), and whether it is drawn.
+  const [deviceLook, setDeviceLook] = useState<Look>(chooserOn ? initialLook : DEFAULT_LOOK);
+  const [following, setFollowing] = useState(chooserOn && signedIn);
+  const look = appLook(chooserOn, following, deviceLook, pathname);
   const [chosen, setChosen] = useState(chooserOn && chosenAtStart);
   const [message, setMessage] = useState('');
   const shown = useRef<Look>(look);
@@ -137,17 +171,41 @@ export function LookProvider({ initialLook, chooserOn, chosen: chosenAtStart = f
     return () => root.setAttribute('data-look', DEFAULT_LOOK);
   }, [chooserOn]);
 
+  // A sign-in or sign-out without a reload, or a move onto or off a developer page,
+  // changes the look drawn: <html> follows before paint (no cross-fade).
+  useBeforePaint(() => {
+    if (!chooserOn || shown.current === look) return;
+    shown.current = look;
+    document.documentElement.setAttribute('data-look', look);
+  }, [chooserOn, look]);
+
+  const followSignIn = useCallback(
+    (now: boolean) => {
+      if (chooserOn) setFollowing(now);
+    },
+    [chooserOn],
+  );
+
   // A save that never got its answer (offline, or the tab closed first) is re-sent quietly.
   useEffect(() => {
     if (chooserOn) void getKeeper().resendUnsaved();
   }, [chooserOn, getKeeper]);
 
+  // A look the child picked (or the one it goes back to): it is drawn, since picking means
+  // a child is here (the last step of sign-up comes straight after the account is made).
   const show = useCallback((next: Look, fade: boolean) => {
-    if (shown.current === next) return;
+    if (shown.current === next) {
+      setDeviceLook(next);
+      setFollowing(true);
+      return;
+    }
     shown.current = next;
     const update = () => {
       document.documentElement.setAttribute('data-look', next);
-      flushSync(() => setLookState(next));
+      flushSync(() => {
+        setDeviceLook(next);
+        setFollowing(true);
+      });
     };
     if (fade) withCrossFade(update);
     else update();
@@ -178,14 +236,16 @@ export function LookProvider({ initialLook, chooserOn, chosen: chosenAtStart = f
   );
 
   return (
-    <LookContext.Provider value={value}>
-      {children}
-      {chooserOn ? (
-        <div role="status" aria-live="polite" className="sr-only">
-          {message}
-        </div>
-      ) : null}
-    </LookContext.Provider>
+    <LookSignInContext.Provider value={followSignIn}>
+      <LookContext.Provider value={value}>
+        {children}
+        {chooserOn ? (
+          <div role="status" aria-live="polite" className="sr-only">
+            {message}
+          </div>
+        ) : null}
+      </LookContext.Provider>
+    </LookSignInContext.Provider>
   );
 }
 

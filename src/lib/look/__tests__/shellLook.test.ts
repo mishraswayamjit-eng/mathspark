@@ -57,13 +57,18 @@ describe('the app shell and LOOK_CHOOSER', () => {
     expect(src).not.toMatch(/data-look/);
   });
 
-  it("the app's layout reads the child's look and hands it to the provider and to <html>", () => {
+  // Owner rule (1 Jan 2027): inside the app too, the device's look is drawn only for a
+  // signed-in child (preLoginLook.test.ts covers the pre-login pages).
+  it("the app's layout reads the device's look and hands it, with who is signed in, to the provider and to <html>", () => {
     const look = code('src/components/shell/AppLook.tsx');
     expect(look).toContain('const chooserOn = isLookChooserOn();');
-    expect(look).toContain('const look = getLook();');
-    expect(look).toContain('<LookProvider initialLook={look} chooserOn={chooserOn} chosen={hasChosenLook()}>');
-    expect(look).toContain("document.documentElement.setAttribute('data-look',${JSON.stringify(look)})");
-    expect(code('src/app/(app)/layout.tsx')).toContain('<AppLook>');
+    expect(look).toContain('const deviceLook = getLook();');
+    expect(look).toContain('const script = chooserOn ? htmlLookScript(signedIn, deviceLook) : null;');
+    expect(look).toContain(
+      '<LookProvider initialLook={deviceLook} chooserOn={chooserOn} chosen={hasChosenLook()} signedIn={signedIn}>',
+    );
+    expect(look).toContain('{script ? <script dangerouslySetInnerHTML={{ __html: script }} /> : null}');
+    expect(code('src/app/(app)/layout.tsx')).toContain('<AppLook signedIn={studentId !== null}>');
   });
 
   it('no page or layout outside the app reads the look cookie', () => {

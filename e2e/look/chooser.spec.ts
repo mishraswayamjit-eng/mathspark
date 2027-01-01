@@ -100,11 +100,14 @@ publicTest.describe('Look chooser — switch on: sign-up', () => {
     await carryOn.click();
     await toHome;
 
-    // The choice is on this device now: a fresh load is drawn in Adventure.
+    // The choice is kept on this device, but a page before sign-in is always Notebook (owner
+    // rule, 1 Jan 2027). Sign-up here is pretend, so nobody is signed in on the next load.
+    publicExpect(await lookCookie(page.context())).toBe('world');
     await page.goto('/student/login', { waitUntil: 'domcontentloaded' });
-    publicExpect(await htmlLook(page)).toBe('world');
+    publicExpect(await htmlLook(page)).toBe('notebook');
+    await publicExpect(page.locator('[data-shell]').first()).toHaveAttribute('data-look', 'notebook');
     await page.reload({ waitUntil: 'domcontentloaded' });
-    publicExpect(await htmlLook(page)).toBe('world');
+    publicExpect(await htmlLook(page)).toBe('notebook');
   });
 });
 

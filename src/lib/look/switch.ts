@@ -33,6 +33,50 @@ export function resolveLook(chooserOn: boolean, cookieValue: string | null | und
 }
 
 /**
+ * Developer and story pages (`/dev` and below): they show this device's look without a
+ * sign-in, so both looks can be checked there. They are "not found" in production
+ * without the developer unlock cookie (src/app/(app)/dev/layout.tsx).
+ */
+export function isLookPreviewPath(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  return pathname === '/dev' || pathname.indexOf('/dev/') === 0;
+}
+
+/**
+ * The look to draw inside the app (owner rule, 1 Jan 2027): a look chosen on this device
+ * applies only to a signed-in child. Every page a visitor sees before signing in (the
+ * quiz and sign-up at /start, /student/login, /auth/*, a shared report or profile) is
+ * Notebook, whatever the device chose earlier. The developer pages are the one exception
+ * (isLookPreviewPath).
+ *
+ * `following` is true for a signed-in child, and from the moment a child picks a look
+ * (the last step of sign-up comes straight after the account is made).
+ */
+export function appLook(
+  chooserOn: boolean,
+  following: boolean,
+  deviceLook: Look,
+  pathname: string | null | undefined,
+): Look {
+  if (!chooserOn) return DEFAULT_LOOK;
+  return following || isLookPreviewPath(pathname) ? deviceLook : DEFAULT_LOOK;
+}
+
+/**
+ * The one-line script the app's layout puts at the top of the page (AppLook), so <html>
+ * carries the right look before anything is drawn on a full load. The root layout has
+ * already put Notebook there. For a signed-in child it writes the device's look; for
+ * anyone else it writes it only on a developer page (the layout cannot see the path, the
+ * script can). Nothing to write when the device's look is Notebook.
+ */
+export function htmlLookScript(signedIn: boolean, deviceLook: Look): string | null {
+  if (deviceLook === DEFAULT_LOOK) return null;
+  const set = `document.documentElement.setAttribute('data-look',${JSON.stringify(deviceLook)})`;
+  if (signedIn) return set;
+  return `(function(p){if(p==='/dev'||p.indexOf('/dev/')===0)${set}})(location.pathname)`;
+}
+
+/**
  * Attributes for the <html> element. With the chooser off this is empty, so the
  * element is exactly what it was before looks existed (`<html lang="en">`).
  * With it on, `data-look` is always present, so CSS and tests can rely on it.
