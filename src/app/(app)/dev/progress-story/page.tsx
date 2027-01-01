@@ -296,7 +296,7 @@ function ProfileStory({ dialog, toast, emailCase }: { dialog: boolean; toast: bo
             <ParentsSection
               parentContact={contact} newParentEmail={email} onNewParentEmail={setEmail} onAddEmail={noop} savingContact={false}
               onChangeEmail={async () => false} startChangingEmail={emailCase === 'own-change'}
-              grade={5} pendingGrade={pending} onPickGrade={setPending} onKeepGrade={() => setPending(null)} onChangeGrade={() => setPending(null)} savingGrade={false}
+              grade={5} gradeLocked={contact.byParentAccount} pendingGrade={pending} onPickGrade={setPending} onKeepGrade={() => setPending(null)} onChangeGrade={() => setPending(null)} savingGrade={false}
               showSubscription onLogout={noop} loggingOut={false}
             />
             <p className="text-center text-caption text-ink-muted py-2">MathSpark · Grade 5 maths</p>

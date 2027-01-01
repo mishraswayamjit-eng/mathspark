@@ -5,6 +5,9 @@ import {
   PARENT_EMAIL_SELECT, belongsToParentAccount, childMayAddParentEmail,
 } from '@/lib/parentEmail';
 import { noteParentEmailChanged } from '@/lib/shareEmailGuard';
+import {
+  GRADE_BY_GROWN_UP_CODE, GRADE_LOCKED_LINE, GRADE_ON_ITS_OWN_LINE, GRADE_PIN_LINE, GRADE_PIN_NOT_RIGHT_LINE,
+} from '@/lib/student/gradeChange';
 import { isClean } from '@/lib/profanityFilter';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { validateBody, ValidationError } from '@/lib/validateBody';
@@ -159,6 +162,53 @@ export async function PATCH(req: Request) {
       }
     }
 
+    // The grade from a child session (src/lib/student/gradeChange.ts):
+    //   - linked to a parent account: never (the grown-up changes it in the
+    //     parent area, 403);
+    //   - signed up alone: only after typing their own 4-digit PIN again
+    //     (`currentPin`; every try counts against the same limit as changing
+    //     the PIN). A child with no PIN on record cannot change it.
+    // On its own: never with a PIN or parent email change, which read
+    // `currentPin` for their own checks. The write is conditional on the child
+    // still not being linked (see the end), so a parent linking the child
+    // between the check and the write wins.
+    let gradeGuard: Record<string, unknown> | null = null;
+    if (typeof body.grade !== 'undefined' && body.grade !== null) {
+      if (Math.floor(body.grade) !== body.grade || body.grade < 2 || body.grade > 9) {
+        return NextResponse.json({ error: 'Grade must be a whole number from 2 to 9.' }, { status: 400 });
+      }
+      if (typeof body.pin !== 'undefined' || typeof body.parentEmail !== 'undefined') {
+        return NextResponse.json({ error: GRADE_ON_ITS_OWN_LINE }, { status: 400 });
+      }
+      const onRecord = await prisma.student.findUnique({
+        where:  { id: studentId },
+        select: { ...PARENT_EMAIL_SELECT, pinHash: true },
+      });
+      if (!onRecord) {
+        return NextResponse.json({ error: 'Student not found' }, { status: 404 });
+      }
+      if (belongsToParentAccount(onRecord)) {
+        return NextResponse.json({ error: GRADE_LOCKED_LINE, code: GRADE_BY_GROWN_UP_CODE }, { status: 403 });
+      }
+      if (!checkRateLimit(`student-pin:${studentId}`, 8, 15 * 60_000)) {
+        return NextResponse.json(
+          { error: 'Too many tries. Take a short break and try again in a few minutes.' },
+          { status: 429 },
+        );
+      }
+      const currentPin = typeof body.currentPin === 'string' ? body.currentPin : '';
+      if (!currentPin) {
+        return NextResponse.json({ error: GRADE_PIN_LINE, requiresCurrentPin: true }, { status: 403 });
+      }
+      const matches = onRecord.pinHash && /^\d{4}$/.test(currentPin)
+        ? await bcrypt.compare(currentPin, onRecord.pinHash)
+        : false;
+      if (!matches) {
+        return NextResponse.json({ error: GRADE_PIN_NOT_RIGHT_LINE, requiresCurrentPin: true }, { status: 403 });
+      }
+      gradeGuard = NOT_LINKED;
+    }
+
     // parentEmail is an email *sink* (weekly reports are sent here) — it must be a
     // valid, length-bounded address, never arbitrary free text.
     if (typeof body.parentEmail !== 'undefined') {
@@ -183,12 +233,8 @@ export async function PATCH(req: Request) {
       data.avatarColor = body.avatarColor;
     }
     if (typeof body.hiddenFromLeaderboard === 'boolean') data.hiddenFromLeaderboard = body.hiddenFromLeaderboard;
-    if (typeof body.grade !== 'undefined' && body.grade !== null) {
-      if (Math.floor(body.grade) !== body.grade || body.grade < 2 || body.grade > 9) {
-        return NextResponse.json({ error: 'Grade must be a whole number from 2 to 9.' }, { status: 400 });
-      }
-      data.grade = body.grade;
-    }
+    // Checked above (range, on its own, not linked, the child's PIN).
+    if (gradeGuard) data.grade = body.grade;
     if (typeof body.examName !== 'undefined') data.examName = cleanStr(body.examName ?? '', 100);
     if (typeof body.examDate !== 'undefined') {
       if (body.examDate) {
@@ -254,6 +300,19 @@ export async function PATCH(req: Request) {
       }
       // Starts the 24-hour wait before emails go to a new address (src/lib/shareEmailGuard.ts).
       if (data.parentEmail !== previousParentEmail) noteParentEmailChanged(studentId);
+      return NextResponse.json({ success: true });
+    }
+
+    if (gradeGuard) {
+      // One conditional write: nothing changes if the child was linked to a
+      // parent account after the check above.
+      const { count } = await prisma.student.updateMany({
+        where: { id: studentId, deletedAt: null, ...gradeGuard },
+        data,
+      });
+      if (count === 0) {
+        return NextResponse.json({ error: GRADE_LOCKED_LINE, code: GRADE_BY_GROWN_UP_CODE }, { status: 403 });
+      }
       return NextResponse.json({ success: true });
     }
 
