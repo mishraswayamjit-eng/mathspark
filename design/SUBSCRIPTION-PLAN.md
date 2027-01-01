@@ -767,8 +767,9 @@ run on the owner's side and can take longer than the build; they only block phas
 ## 8. Phase 1 as built, and the exact schema change for the later phases
 
 Added on branch `r4-subs-1` (1 January 2027). The owner accepted the structure above provisionally; prices will
-change, and neither the schema nor the payment provider is approved. Nothing in this section has been applied to
-`prisma/schema.prisma`.
+change. **Update (branch `r4-subs-2`, 1 January 2027): the owner approved the additive schema change of 8.2 and
+8.3; it is now in `prisma/schema.prisma` exactly as written below, with the SQL in `design/subscription-schema.sql`.
+Phase 2 as built is section 8.5.** The payment provider (Razorpay) is still not approved or built.
 
 ### 8.1 What Phase 1 built (no schema change)
 
@@ -912,12 +913,52 @@ Data minimisation is as in section 6: no new child data beyond a pause date.
 
 ### 8.4 Old payment code: what exists, what the catalogue replaces, what to remove later
 
-| Old piece | Replaced by | Remove when |
+Updated with Phase 2. "Safe to remove now" means nothing in Phase 2 reads it and removing it changes no behaviour
+while payments and the old switch are both off; it still needs its own small change and review.
+
+| Old piece | Replaced by | State after Phase 2 | Remove when |
+|---|---|---|---|
+| `MONETIZATION_ENABLED`, `UNLIMITED_TIER` (`src/lib/monetization.ts`) and its 15 readers | `paymentsMode()` and entitlements | Still read; always `false`. The pricing page, the front-page plans and the dashboard plan pill still sit behind it | With the pricing-page rewrite (phase 3): the pages must show plans when `paymentsOn()`, not on this constant |
+| `FREE_DAILY_LIMIT` (5) and `MONETIZATION_OFF_DAILY_LIMIT` (100) in `src/lib/llm/usage.ts` | the chat meter of the plan's level | Still there, under the chat cap | With `MONETIZATION_ENABLED` |
+| `src/lib/usageLimits.ts` (30 free minutes, `FREE_AI_CHAT_DAILY`, `UPGRADE_PATHS`, minutes helpers) and `/api/usage/{heartbeat,check}` | nothing (daily minutes are retired, section 2.2) | `FREE_AI_CHAT_DAILY` and `UPGRADE_PATHS` are **safe to remove now** (never imported). `isUnlimitedPlan` is still read by `parent/dashboard/parts.tsx`; the heartbeat still writes minutes | The minutes helpers and routes: with `MONETIZATION_ENABLED` |
+| `src/lib/tierGate.ts`, `src/lib/gradeAccess.ts` (tier numbers 0 to 3) | `practiceDailyQuestions`, `allGrades`, `mockTestsPerMonth` on entitlements | Still gate practice only when `MONETIZATION_ENABLED` is on (never). **Not yet replaced**: nothing enforces the Free practice limit, paused children's practice or the mock-test allowance (see 8.5, not built) | After the practice route asks entitlements (agent E of 7.2) |
+| `Subscription` rows seeded by `prisma/seed.ts` and `GET /api/seed` | `PLANS` in `src/lib/billing/plans.ts` | Nothing in Phase 2 reads them. Stopping the seeding is **safe now** (`Student.subscriptionId` is only set by the old payment routes, which no screen calls) | Drop the model later, with an owner-approved data-loss step |
+| `/api/payment/{create-order,verify,webhook}`, `src/app/api/payment/_lib/orders.ts` | `BillingProvider` (`src/lib/billing/provider.ts`) and a `/api/billing/webhook/razorpay` route (phase 3) | Orphaned: no screen calls them. **Safe to remove now** as far as Phase 2 is concerned; keep them only as a reference for the Razorpay signature check until phase 3 is written | Phase 3 |
+| Hard-coded old prices: `PricingView.tsx`, `src/app/(marketing)/page.tsx`, the side pane in `parent/dashboard/parts.tsx` | prices read from `PLANS` | **Done in Phase 2**: all three read the catalogue (`src/lib/billing/planFeatures.ts` for what each plan includes). The pricing page and front-page plans are still hidden behind `MONETIZATION_ENABLED` | – |
+
+### 8.5 Phase 2 as built (branch `r4-subs-2`, 1 January 2027)
+
+Everything is off by default: with `PAYMENTS_PROVIDER` unset or `none` no family is read, no billing route does
+anything (404), no trial starts, and every child gets today's caps and kind lines (tested in
+`billingEntitlements.test.ts` and `billingFamilies.test.ts`). The one change with payments off is that the board-coach,
+voice, listening and helper counts now live on `UsageLog` (one count across servers, as section 7.1 phase 1 said).
+
+| Piece | File | Notes |
 |---|---|---|
-| `MONETIZATION_ENABLED`, `UNLIMITED_TIER` (`src/lib/monetization.ts`) and its 15 readers | `paymentsMode()` and entitlements | Phase 2, once every reader asks entitlements |
-| `FREE_DAILY_LIMIT` (5) and `MONETIZATION_OFF_DAILY_LIMIT` (100) in `src/lib/llm/usage.ts` | the chat meter of the plan's level | With `MONETIZATION_ENABLED` (the 100 still sits under the chat cap while payments are off) |
-| `src/lib/usageLimits.ts` (30 free minutes, `FREE_AI_CHAT_DAILY`, `UPGRADE_PATHS`, minutes helpers) and the usage heartbeat and check routes | nothing (daily minutes are retired, section 2.2) | Phase 2 |
-| `src/lib/tierGate.ts`, `src/lib/gradeAccess.ts` (tier numbers 0 to 3) | `practiceDailyQuestions`, `allGrades`, `mockTestsPerMonth` on entitlements | Phase 2, with the child wording of section 3.5 |
-| `Subscription` rows seeded by `prisma/seed.ts` and `GET /api/seed` | `PLANS` in `src/lib/billing/plans.ts` | Stop seeding in Phase 2; drop the model later |
-| `/api/payment/{create-order,verify,webhook}`, `src/app/api/payment/_lib/orders.ts` | the `BillingProvider` and `/api/billing/webhook/*` of section 5.3 | Phase 3 |
-| Hard-coded old prices: `src/app/(marketing)/pricing/PricingView.tsx`, `src/app/(marketing)/page.tsx`, the side pane in `src/app/(app)/parent/dashboard/parts.tsx` | prices read from `PLANS` | Phase 3 (pricing copy was out of scope for Phase 1) |
+| Schema (approved) | `prisma/schema.prisma`, `design/subscription-schema.sql` | Exactly 8.2 and 8.3. `subscriptionSchemaSql.test.ts` checks the SQL only creates tables and indexes, adds nullable or defaulted columns and adds constraints |
+| Family loader | `src/lib/billing/family.ts` | Parent → FamilySubscription. No row: the trial starts (7 days at Family, `TrialGrant` SHA-256 of the normalised email; a child who signed up alone starts it from `trialExpiresAt`, and the parent then shares the same end date), or a Free row once the email has had its trial. Lazy moves: trial, grace, cancelled and a period with no renewal (7 grace days) to `lapsed`. Pausing: over the cap the most recently active children stay (latest answer), the rest get `planPausedAt`; places free bring them back |
+| States and events | `src/lib/billing/state.ts` | Pure `effectiveStatus`, `nextState(sub, event, now)` for plan.started / plan.changed / extra_child.added / plan.cancelled / renewal.paid / renewal.failed, allowance periods (trial, paid period, grace days, else the India calendar month for Free) |
+| Proration | `src/lib/billing/proration.ts` | Section 3.2, to the rupee; yearly extra place = 11 × monthly (same one-month-free rule) |
+| Offers | `src/lib/billing/offers.ts` | What the parent may choose and what it costs today; `priceRequest` accepts only a choice on offer, at its amount |
+| Loader | `src/lib/billing/loadEntitlements.ts` | Reads the family when payments are on; on a read failure logs and gives today's limits |
+| Meters | `src/lib/billing/meters.ts`, `src/lib/billing/childMeters.ts` | `takeMeter`: one transaction, per-child advisory lock, today's row and the period sum, refuse past the daily cap or the monthly allowance. If the database step fails: logged, and today's in-memory counter is used. Per-kind helper daily caps and speaking-request counts stay in memory; the helpers' monthly allowance counts all kinds on `helpUses`. Chat's monthly allowance is checked in `src/lib/llm/usage.ts`. Kind lines: `AI_REST_MESSAGE` (daily, unchanged), `AI_MONTH_REST_CHAT_MESSAGE` and `AI_MONTH_REST_MESSAGE` (monthly, payments on only) |
+| Events and provider | `src/lib/billing/applyEvent.ts`, `provider.ts`, `providers/test.ts` | `applyBillingEvent` stores `PaymentEvent` (unique provider + event id) and `Payment` (unique provider payment id) in the same transaction as the change: a repeat is `duplicate`. One provider, `test`, refused when `VERCEL_ENV=production`. The Razorpay seam and what it needs are written in `provider.ts` |
+| Routes | `src/app/api/parent/billing/route.ts` (GET, POST), `.../billing/mode/route.ts` | Parent session (the session's own id only), the grown-ups lock, 10 changes per 10 minutes, `validateBody`, a per-press `requestId`. The server prices every action from the catalogue |
+| Parent screens | `src/app/(app)/parent/plan/` ("Your plan"), `AddChildBlocked.tsx` ("See plans"), dashboard "Your plan" row | Notebook look, tokens only. Story: `/dev/parents-story?view=plan-trial` (and `plan-free`, `plan-solo`, `plan-family-plus`, `plan-yearly`, `plan-downgrade`, `plan-cancelled`, `plan-past-due`, `plan-done`, `plan-soon`) |
+| Add a child | `src/app/api/parent/children/route.ts` | With payments on, counts only active (not paused) children against the plan |
+
+Not built in Phase 2 (decide or schedule):
+
+- Practice and mock-test limits from entitlements (Free 20 questions a day, own grade and below, 1 mock test a
+  month; a paused child cannot start practice) and the child's "resting" screen. Entitlements give the numbers;
+  nothing enforces them yet (agent E of 7.2).
+- "Choose who is active" for a parent whose family is over its cap (today: the most recently active stay).
+- Link-time cap at `parent-link/complete` (a newly linked child over the cap is paused at the next load by the
+  loader, which is the same outcome, but the parent sees no "waiting for a place" note at link time).
+- Comp plans (section 5.7) and the admin route; the test checkout's "fail the next renewal" and "jump to renewal"
+  buttons (the state machine already handles `renewal.paid` and `renewal.failed`).
+- `GET /api/parent/allowances` and the child's "chats left today" line (section 4.4).
+- Monthly-to-yearly switching (a change keeps the billing period).
+- `PLANS_ENFORCED` as a second switch: not added; `PAYMENTS_PROVIDER` remains the one switch.
+- Home narration (`src/lib/brain/recompute.ts`, out of scope for this branch) still uses the in-memory helper count,
+  so it does not draw on the helpers' monthly allowance. It only runs when `AI_SURFACE_ENABLED` is on (off).
