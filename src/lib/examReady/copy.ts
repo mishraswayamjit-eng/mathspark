@@ -74,12 +74,15 @@ export function childNextHeading(started: boolean, count: number): string {
 }
 
 /** Why a topic is on the child's list: about the paper and the practice, never about the child. */
-export function childReason(t: ExamTopic): string {
+export function childReason(t: Pick<ExamTopic, 'attempted' | 'state'>): string {
   if (t.attempted === 0) return 'On the exam and not tried yet.';
   if (t.attempted < FULL_COUNT_ANSWERS) return 'A few more answers and this one counts in full.';
   if (t.state === 'strong') return 'Strong already. A little polish finishes it.';
   return 'A little more practice here helps a lot.';
 }
+
+/** The button under CHILD_ALL_DONE. */
+export const CHILD_ALL_DONE_ACTION = 'Try a practice test';
 
 /** When nothing is left to work on. */
 export const CHILD_ALL_DONE = 'Every exam topic is in the bag. Keep them fresh with a practice test!';
@@ -89,9 +92,12 @@ export const CHILD_UNAVAILABLE = 'Sparky could not work out your exam plan just 
 
 // ─── Parent ──────────────────────────────────────────────────────────────────
 
+/** The words after the figure. */
+export const PARENT_OUT_OF = 'out of 100';
+
 /** "42 out of 100". */
 export function parentScore(readiness: number): string {
-  return `${readiness} out of 100`;
+  return `${readiness} ${PARENT_OUT_OF}`;
 }
 
 /** What the figure is, in one paragraph. */
@@ -121,12 +127,17 @@ export function sharePct(share: number): number {
 }
 
 /** One line for a topic on the parent's list. */
-export function parentReason(t: ExamTopic): string {
+export function parentReason(t: Pick<ExamTopic, 'attempted' | 'correct' | 'pct' | 'share'>): string {
   const paper = `About ${sharePct(t.share)}% of the paper`;
   if (t.attempted === 0) return `${paper}. Not started yet.`;
   const right = `${t.correct} of ${t.attempted} right`;
   if (t.attempted < FULL_COUNT_ANSWERS) return `${paper}. ${right} so far; too few answers to count in full.`;
   return `${paper}. ${right} (${t.pct}%).`;
+}
+
+/** "Strong: Fractions, Equations and 1 more". */
+export function parentStrongLine(names: ReadonlyArray<string>): string {
+  return `${STATE_LABEL.strong}: ${nameList(names, 5)}.`;
 }
 
 export const PARENT_NEXT_HEADING = 'What would help most next';

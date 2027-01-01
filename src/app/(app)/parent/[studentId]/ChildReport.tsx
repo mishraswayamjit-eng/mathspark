@@ -13,14 +13,16 @@ import SectionTitle from '@/components/ui/SectionTitle';
 import MasteryDots from '@/components/ui/MasteryDots';
 import TopicSticker from '@/components/ui/TopicSticker';
 import { CHATS_TITLE, REPORT_CHATS_BUTTON, reportChatsLine } from '@/lib/parent/childChats';
+import ExamReadyParent from '@/components/examReady/ExamReadyParent';
+import { examReadyFrom } from '@/lib/examReady';
 
 // A child's progress report for their parent (Notebook look, calm: no tilt,
 // no doodles). Presentational: page.tsx fetches the report and passes it in;
 // the only state here is the "Copied" notes.
 //
-//   Phone     one column: at a glance, this week, what is going well and what
-//             is worth more practice, the topics by family, tests, lessons and
-//             revision, the exam goal, messages
+//   Phone     one column: at a glance, exam readiness (Grade 5), this week,
+//             what is going well and what is worth more practice, the topics by
+//             family, tests, lessons and revision, the exam goal, messages
 //   Tablet    two panes: at a glance, week, strengths | the topics; then tests,
 //             lessons, the exam goal and the messages side by side below
 //   Laptop    three areas: at a glance, week, strengths | topics | tests,
@@ -166,6 +168,7 @@ export default function ChildReport({ data, examGoal, chatsLink }: ChildReportPr
   const accuracyBand = masteryBand(overall.pct, overall.attempted);
   const maxBar = Math.max(...weeklyData.map((d) => d.count), 1);
   const hasPractised = stats.started > 0 || overall.attempted > 0;
+  const examReady = examReadyFrom(data.examReady);
 
   const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
 
@@ -233,6 +236,9 @@ export default function ChildReport({ data, examGoal, chatsLink }: ChildReportPr
           <StatTile icon="paper" tone="action" value={`${tests.finished}`} label="Tests finished" />
         </div>
       </Card>
+
+      {/* ── Exam readiness (src/lib/examReady; Grade 5) ─────────────────── */}
+      {examReady && <ExamReadyParent view={examReady} childName={student.name} />}
 
       {/* ── This week ───────────────────────────────────────────────────── */}
       <Card as="section" pad="lg" aria-label="This week's activity">

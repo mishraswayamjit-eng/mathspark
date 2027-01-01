@@ -259,6 +259,7 @@ describe('the words', () => {
       copy.parentNotStarted('Aanya'),
       copy.parentCounts({ strong: 2, getting_there: 3, not_started: 16 }),
       copy.parentScore(0),
+      copy.parentStrongLine(['Fractions', 'Equations']),
     );
     return lines;
   }
