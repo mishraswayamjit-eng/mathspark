@@ -15,7 +15,7 @@ import { StreakMilestoneCelebration } from '@/components/flashcard/StreakMilesto
 import MessageBubble from '@/components/chat/MessageBubble';
 import ChatComposer from '@/components/chat/ChatComposer';
 import {
-  ChatFrame, ChatHeader, StreamingReply, TypingReply, SuggestionChips, DailyCapNote, RemainingNote,
+  AboutSparkyNote, ChatFrame, ChatHeader, StreamingReply, TypingReply, SuggestionChips, DailyCapNote, RemainingNote,
 } from '@/components/chat/ChatParts';
 import { getQuickReplies } from '@/components/chat/useSparkyChat';
 import { PanelFrame, PanelHeader, ScreenQuestion } from '@/components/shell/SparkyPanel';
@@ -316,11 +316,14 @@ function StoryComposer() {
 
 function ChatStory({ state }: { state: 'chat' | 'typing' | 'cap' }) {
   const typing = state === 'typing';
+  // "About Sparky" as on a first visit (the header's "i" closes and opens it).
+  const [about, setAbout] = useState(state === 'chat');
   return (
     <ChatFrame
-      header={<ChatHeader onNewChat={() => {}} busy={typing} />}
+      header={<ChatHeader onNewChat={() => {}} busy={typing} about={{ open: about, onToggle: () => setAbout((a) => !a) }} />}
       messages={
         <>
+          {about && <AboutSparkyNote onClose={() => setAbout(false)} />}
           {MESSAGES.map((msg) => (
             <MessageBubble key={msg.id} msg={msg} studentInitial="A" onShowVisual={() => {}} />
           ))}
@@ -350,6 +353,7 @@ function ChatStory({ state }: { state: 'chat' | 'typing' | 'cap' }) {
 
 function PanelStory() {
   const [tall, setTall] = useState(false);
+  const [about, setAbout] = useState(true);
   return (
     <WidePage className="px-4 py-6 tab:px-0">
       <p className="text-body text-ink-muted">The page behind the panel.</p>
@@ -363,11 +367,14 @@ function PanelStory() {
             onNewChat={() => {}}
             onToggleTall={() => setTall((t) => !t)}
             onClose={() => {}}
+            aboutOpen={about}
+            onAbout={() => setAbout((a) => !a)}
           />
         }
         question={<ScreenQuestion question={QUESTION.questionText} offer busy={false} onHelp={() => {}} />}
         messages={
           <>
+            {about && <AboutSparkyNote onClose={() => setAbout(false)} />}
             {MESSAGES.slice(0, 2).map((msg) => (
               <MessageBubble key={msg.id} msg={msg} studentInitial="A" />
             ))}

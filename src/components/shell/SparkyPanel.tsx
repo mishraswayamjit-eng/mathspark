@@ -10,13 +10,16 @@ import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import Sparky from '@/components/Sparky';
 import Button from '@/components/ui/Button';
 import IconButton from '@/components/ui/IconButton';
+import Icon from '@/components/ui/Icon';
 import MessageBubble from '@/components/chat/MessageBubble';
 import ChatComposer from '@/components/chat/ChatComposer';
 import {
-  StreamingReply, TypingReply, ChatGettingReady, SuggestionChips, DailyCapNote, RemainingNote,
+  AboutSparkyNote, StreamingReply, TypingReply, ChatGettingReady, SuggestionChips, DailyCapNote, RemainingNote,
 } from '@/components/chat/ChatParts';
 import { useSparkyChat, getQuickReplies, type ChatChip } from '@/components/chat/useSparkyChat';
 import { useVoiceLoop } from '@/components/chat/useVoiceLoop';
+import { useAboutSparky } from '@/components/chat/useAboutSparky';
+import { ABOUT_SPARKY_TITLE } from '@/lib/chatAboutSparky';
 import { extractVisual } from '@/lib/visuals/spec';
 import { useScreenContext, type ScreenContext } from '@/lib/sparkyContext';
 
@@ -60,6 +63,9 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
 
   // Voice conversation: what the child says is sent with the current screen context.
   const voice = useVoiceLoop((text) => sendMessage(text, ctx, { usePhoto: false }));
+
+  // "About Sparky": by itself the first time on this device, then from the header.
+  const about = useAboutSparky();
 
   // On phones the sheet takes about half the screen so the question stays in
   // view; the child can stretch it for a long explanation.
@@ -146,6 +152,8 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
           onNewChat={startNewChat}
           onToggleTall={() => setTall((t) => !t)}
           onClose={onClose}
+          aboutOpen={about.open}
+          onAbout={about.toggle}
         />
       }
       question={
@@ -160,6 +168,8 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
       }
       messages={
         <>
+          {about.open && <AboutSparkyNote onClose={about.close} />}
+
           {!initialized && <ChatGettingReady size={64} />}
 
           {initialized && messages.map((msg) => (
@@ -269,7 +279,7 @@ export function PanelFrame({
   );
 }
 
-/** The panel's header bar (ink in Notebook, night blue in Adventure): Sparky, who he is helping, New, full screen, taller, close. */
+/** The panel's header bar (ink in Notebook, night blue in Adventure): Sparky, who he is helping, New, About Sparky, full screen, taller, close. */
 export function PanelHeader({
   subtitle,
   busy,
@@ -277,6 +287,8 @@ export function PanelHeader({
   onNewChat,
   onToggleTall,
   onClose,
+  aboutOpen = false,
+  onAbout,
 }: {
   subtitle: string;
   busy: boolean;
@@ -284,11 +296,32 @@ export function PanelHeader({
   onNewChat: () => void;
   onToggleTall: () => void;
   onClose: () => void;
+  /** "About Sparky" is showing (src/lib/chatAboutSparky.ts). */
+  aboutOpen?: boolean;
+  /** Opens and closes "About Sparky"; no button without it. */
+  onAbout?: () => void;
 }) {
   // A compact bar, not PageHeader: this is a sheet over a page that has its own header.
   return (
     <div className="bg-night pl-4 pr-2 min-h-[64px] py-2 flex items-center gap-1 flex-shrink-0 rounded-t-card [--sparky-line:white]">
-      <Sparky mood="hello" size={32} />
+      {/* Sparky's face is the "About Sparky" button (a small "i" on it): a 48px
+          target drawn in the face's 32px, so the bar has room for its buttons on a phone. */}
+      {onAbout ? (
+        <button
+          type="button"
+          onClick={onAbout}
+          aria-label={ABOUT_SPARKY_TITLE}
+          aria-pressed={aboutOpen}
+          className="relative -mx-2 w-12 h-12 shrink-0 grid place-items-center rounded-control [--focus-ring:var(--color-focus-ring-dark)]"
+        >
+          <Sparky mood="hello" size={32} />
+          <span aria-hidden="true" className="absolute right-0 bottom-0.5 grid place-items-center w-5 h-5 rounded-full bg-card text-ink">
+            <Icon name="info" size={16} tone="none" />
+          </span>
+        </button>
+      ) : (
+        <Sparky mood="hello" size={32} />
+      )}
       <div className="flex-1 min-w-0 ml-1">
         <p className="text-card font-display text-title truncate">Sparky</p>
         <p className="text-card/70 text-caption font-bold truncate">{subtitle}</p>
