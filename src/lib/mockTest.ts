@@ -1,9 +1,10 @@
 import { prisma, USABLE_QUESTION_FILTER } from '@/lib/db';
 import { isAiTextbookServeEnabled, isAiQuestionsServeEnabled, isEqualSurfacingEnabled } from '@/lib/llm/featureFlags';
 import { getTopicsForGrade, extraTopicKeys } from '@/data/topicTree';
+import { paperShape } from '@/data/mockPaperShape';
 import { shuffle } from '@/lib/shuffle';
 import { matchesSubTopicKey } from '@/lib/sharedUtils';
-import type { TestType, PYQYear } from '@/types';
+import type { PYQYear } from '@/types';
 
 // ── Config ────────────────────────────────────────────────────────────────────
 
@@ -15,43 +16,50 @@ export const TEST_CONFIG = {
   pyq:   { totalQuestions: 40, timeLimitMs: 60 * 60 * 1000, easy: 0, medium: 0,  hard: 0  },
 } as const;
 
-// ── IPM Blueprint (from metadata.mockTestBlueprint) ───────────────────────────
-// Each entry: topicId (DB), count, difficulty breakdown (E/M/H)
-// Source: ch01→ch01-05, ch07→ch07-08, ch09→ch09-10, roman→ch01-05 (merged)
+/**
+ * Share of Easy / Medium / Hard questions on a generated test, for the grades
+ * where it has been set against the real papers. Other grades keep TEST_CONFIG.
+ *
+ * The real papers, by the bank's own difficulty labels on their questions:
+ *   Grade 4: 8 Easy / 179 Medium / 187 Hard of 374 (2% / 48% / 50%).
+ *   Grade 5: 5 / 220 / 122 of 347 (1% / 63% / 35%).
+ * The mix below sits close to that, with two differences: a couple of Easy
+ * questions stay as the paper's opening (they come first), and Grade 4 Hard stays
+ * a little under half because its Hard pools are the thinnest (9 to 11 questions
+ * in Numbers, Algebra, Equations and Operations): at a full half those would come
+ * round again within about a week of daily mocks. Where a topic has no question
+ * left at a difficulty, `spreadDifficulty` moves that question to another topic.
+ */
+const DIFFICULTY_MIX: Record<number, { easy: number; hard: number }> = {
+  4: { easy: 0.05, hard: 0.45 }, // 40 questions: 2 Easy / 20 Medium / 18 Hard
+  5: { easy: 0.05, hard: 0.35 }, // 40 questions: 2 Easy / 24 Medium / 14 Hard
+};
+
+export type GeneratedTestType = 'quick' | 'half' | 'full' | 'ipm';
+
+/** Size, time and Easy/Medium/Hard budget of a generated test for a grade. */
+export function paperConfig(type: GeneratedTestType, grade: number): PaperConfig {
+  const base = TEST_CONFIG[type];
+  const mix = DIFFICULTY_MIX[grade];
+  if (!mix) return { ...base };
+  const total = base.totalQuestions;
+  const easy = Math.round(total * mix.easy);
+  const hard = Math.round(total * mix.hard);
+  return { totalQuestions: total, timeLimitMs: base.timeLimitMs, easy, medium: total - easy - hard, hard };
+}
+
+// ── Blueprint: which topics a generated test draws, at which difficulty ──────
 
 export interface BlueprintSlot {
   topicId: string;
   subTopicKey?: string;
+  /** Topic-tree node of the slot (src/data/topicTree.ts). */
+  node?: string;
   count: number;
   easy: number;
   medium: number;
   hard: number;
 }
-
-// Grade 4: hand-tuned to match real IPM paper distribution (2016-2025 analysis)
-// dh removed (Data Handling not tested in real IPM), ch09-10 bumped from 2→3
-const MOCK_BLUEPRINT: BlueprintSlot[] = [
-  { topicId: 'ch01-05', count: 5, easy: 1, medium: 3, hard: 1 }, // Numbers, Place Value, Roman, Squares
-  { topicId: 'ch06',    count: 4, easy: 1, medium: 2, hard: 1 }, // Factors, Divisibility, LCM/HCF
-  { topicId: 'ch07-08', count: 3, easy: 1, medium: 1, hard: 1 }, // Fractions
-  { topicId: 'ch09-10', count: 3, easy: 1, medium: 1, hard: 1 }, // Operations & BODMAS
-  { topicId: 'ch11',    count: 3, easy: 1, medium: 1, hard: 1 }, // Decimal Fractions
-  { topicId: 'ch12',    count: 2, easy: 1, medium: 1, hard: 0 }, // Units of Measurement
-  { topicId: 'ch13',    count: 2, easy: 0, medium: 1, hard: 1 }, // Algebraic Expressions
-  { topicId: 'ch14',    count: 3, easy: 1, medium: 1, hard: 1 }, // Equations
-  { topicId: 'ch15',    count: 3, easy: 0, medium: 1, hard: 2 }, // Puzzles & Magic Squares
-  { topicId: 'ch16',    count: 2, easy: 0, medium: 1, hard: 1 }, // Sequences
-  { topicId: 'ch17',    count: 2, easy: 0, medium: 1, hard: 1 }, // Time & Calendar
-  { topicId: 'ch18',    count: 2, easy: 1, medium: 1, hard: 0 }, // Angles
-  { topicId: 'ch19',    count: 2, easy: 0, medium: 1, hard: 1 }, // Triangles
-  { topicId: 'ch20',    count: 3, easy: 1, medium: 1, hard: 1 }, // Quadrilaterals
-  { topicId: 'ch21',    count: 1, easy: 0, medium: 1, hard: 0 }, // Circle
-]; // Total: 40
-
-const ALL_TOPIC_IDS = [
-  'ch01-05', 'ch06', 'ch07-08', 'ch09-10', 'ch11', 'ch12',
-  'ch13', 'ch14', 'ch15', 'ch16', 'ch17', 'ch18', 'ch19', 'ch20', 'ch21', 'dh',
-];
 
 export const TOPIC_NAMES: Record<string, string> = {
   'ch01-05': 'Number System & Place Value',
@@ -89,99 +97,106 @@ function safeParseSteps(json: string | null): unknown[] {
 }
 
 
-// ── Dynamic Blueprint for Grades 2-3, 5-9 ────────────────────────────────────
-// Builds a blueprint from topicTree examWeight values.
-// Uses subTopicKey for filtering within the gradeN pool.
+// ── Topic counts ─────────────────────────────────────────────────────────────
+// Grades 4 and 5 follow a measured paper shape (src/data/mockPaperShape.ts).
+// The other grades are built from topicTree examWeight values.
+
+type Difficulty = 'easy' | 'medium' | 'hard';
+const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
 
 /**
- * The shape of the real paper, where it has been measured from the real papers
- * held in the bank: questions per topic in a 40-question paper, by subTopicKey.
- *
- * Grade 5 (Std V finals 2016-2025, `python scripts/audit/past_papers.py`): the
- * paper has 20 chapters with about two questions each. Two pairs of chapters
- * share a topic here (Numbers + Place value; Perimeter + Area), hence the 4s.
- * Triangles, Integers and Divisibility are in the topic tree but not in the
- * real papers, so a paper built to this shape leaves them out.
+ * Shares `total` questions out by weight. Each row gets the whole part of what it
+ * is owed; the questions left over go to rows picked at random with a chance equal
+ * to the fraction they are owed (systematic sampling), so over many papers every
+ * row gets exactly its share, no row gets more than one extra, and a row owed half
+ * a question is on about every other paper. Rows with no weight get nothing.
  */
-const REAL_PAPER_SHAPE: Record<number, Array<[string, number]>> = {
-  5: [
-    ['place value', 4], ['sequence', 2], ['square', 2], ['addition', 2], ['multiplication', 2],
-    ['bodmas', 2], ['equation', 2], ['algebra', 2], ['hcf', 2], ['fraction', 2],
-    ['decimal', 2], ['ratio', 2], ['money', 2], ['profit', 2], ['interest', 2],
-    ['speed', 2], ['angle', 2], ['area', 4],
-  ], // Total: 40
-};
-
-/**
- * Topic counts for a paper of `total` questions built to the real paper's
- * shape. A 40-question paper gets the shape exactly; a shorter one keeps the
- * proportions and spreads what is left over across as many different topics as
- * it can, a different set each time.
- */
-function realShapeCounts(grade: number, total: number): Array<{ subTopicKey: string; count: number }> | null {
-  const shape = REAL_PAPER_SHAPE[grade];
-  if (!shape) return null;
-  const full = shape.reduce((s, row) => s + row[1], 0);
-  const rows = shape.map((row) => {
-    const exact = (row[1] * total) / full;
-    return { subTopicKey: row[0], count: Math.floor(exact), rest: exact - Math.floor(exact), tie: Math.random() };
+export function shapeCounts<K>(rows: Array<{ key: K; weight: number }>, total: number, random: () => number = Math.random): Array<{ key: K; count: number }> {
+  const live = rows.filter((r) => r.weight > 0);
+  const sum = live.reduce((s, r) => s + r.weight, 0);
+  if (sum <= 0 || total <= 0) return [];
+  const out = live.map((r) => {
+    const exact = (r.weight * total) / sum;
+    const whole = Math.floor(exact + 1e-9);
+    return { key: r.key, count: whole, rest: Math.max(0, exact - whole) };
   });
-  let left = total - rows.reduce((s, r) => s + r.count, 0);
-  const byRest = rows.slice().sort((a, b) => (b.rest - a.rest) || (a.tie - b.tie));
-  for (let i = 0; left > 0 && byRest.length > 0; i = (i + 1) % byRest.length) {
-    byRest[i].count++;
+  let left = total - out.reduce((s, r) => s + r.count, 0);
+  // Walk the rows in a random order along a line where each takes up its
+  // fraction; the rows under the points u, u+1, u+2 ... get the extra questions.
+  const order = shuffle(out.map((_, i) => i));
+  const u = random();
+  let cum = 0;
+  let k = 0;
+  for (let i = 0; i < order.length && k < left; i++) {
+    const row = out[order[i]];
+    cum += row.rest;
+    if (k < left && u + k < cum) { row.count++; row.rest = 0; k++; }
+  }
+  left -= k;
+  // Rounding in floating point can leave one over: the largest fraction takes it.
+  while (left > 0) {
+    const next = out.slice().sort((a, b) => b.rest - a.rest)[0];
+    next.count++;
+    next.rest = 0;
     left--;
   }
-  return rows.filter((r) => r.count > 0).map((r) => ({ subTopicKey: r.subTopicKey, count: r.count }));
+  return out.filter((r) => r.count > 0).map((r) => ({ key: r.key, count: r.count }));
 }
 
-/** Hands the paper's easy/medium/hard budget out across the slots, in place. */
-function spreadDifficulty(slots: BlueprintSlot[], cfg: PaperConfig): void {
-  const remaining: Record<'easy' | 'medium' | 'hard', number> = {
-    easy: cfg.easy, medium: cfg.medium, hard: cfg.hard,
-  };
+/**
+ * How many questions of each slot a generated test may still draw at a
+ * difficulty. Returns a count; 0 means the slot has nothing left at that level.
+ */
+export type SlotSupply = (slot: BlueprintSlot, difficulty: Difficulty) => number;
+
+/**
+ * Hands the paper's easy/medium/hard budget out across the slots, in place, one
+ * question at a time, always to the level with the most budget left. With
+ * `supply`, a slot is only given a level it still has questions for, so a topic
+ * with no Hard questions left passes its Hard budget on to a later topic instead
+ * of repeating questions or drawing the wrong level.
+ */
+export function spreadDifficulty(slots: BlueprintSlot[], cfg: PaperConfig, supply?: SlotSupply): void {
+  const remaining: Record<Difficulty, number> = { easy: cfg.easy, medium: cfg.medium, hard: cfg.hard };
   for (const slot of slots) {
     for (let i = 0; i < slot.count; i++) {
-      const pick = (['easy', 'medium', 'hard'] as const)
-        .reduce((best, d) => (remaining[d] > remaining[best] ? d : best), 'medium' as 'easy' | 'medium' | 'hard');
-      if (remaining[pick] > 0) {
-        remaining[pick]--;
-        slot[pick]++;
-      } else {
-        slot.medium++;
-      }
+      let options = supply ? DIFFICULTIES.filter((d) => supply(slot, d) - slot[d] > 0) : DIFFICULTIES;
+      if (!options.length) options = DIFFICULTIES;
+      let pick: Difficulty = options.indexOf('medium') !== -1 ? 'medium' : options[0];
+      for (const d of options) if (remaining[d] > remaining[pick]) pick = d;
+      if (remaining[pick] > 0) remaining[pick]--;
+      else if (options.indexOf('medium') !== -1) pick = 'medium';
+      slot[pick]++;
     }
   }
 }
 
-export function buildGradeBlueprint(grade: number, cfg: PaperConfig): BlueprintSlot[] {
-  // Extra-practice topics are not chapters of the real paper: they never get a slot
-  // (without this, the floor of 1 below would hand each of them a question).
+/**
+ * The topics of a generated test and how many questions each gets (difficulty
+ * not yet set). Extra-practice topics never get a slot. The slots are shuffled so
+ * the difficulty budget lands on different topics each time.
+ */
+export function buildGradeSlots(grade: number, totalQuestions: number): BlueprintSlot[] {
   const topics = getTopicsForGrade(grade).filter(t => !t.id.endsWith('_ipm') && !t.extra);
-  const totalQuestions = cfg.totalQuestions;
 
-  // Where the real paper's shape is known, the paper is built to it. The slots
-  // are shuffled so the difficulty budget lands on different topics each time.
-  const real = realShapeCounts(grade, totalQuestions);
-  if (real) {
-    const dbTopicId = topics.length > 0 ? topics[0].dbTopicId : `grade${grade}`;
-    const slots: BlueprintSlot[] = shuffle(real).map((r) => ({
-      topicId: dbTopicId, subTopicKey: r.subTopicKey, count: r.count, easy: 0, medium: 0, hard: 0,
+  const shape = paperShape(grade);
+  if (shape) {
+    const byId = new Map(topics.map((t) => [t.id, t]));
+    const rows = shape
+      .filter((r) => byId.has(r.node))
+      .map((r) => ({ key: byId.get(r.node)!, weight: r.weight }));
+    return shuffle(shapeCounts(rows, totalQuestions)).map(({ key: t, count }) => ({
+      topicId: t.dbTopicId, subTopicKey: t.subTopicKey, node: t.id, count, easy: 0, medium: 0, hard: 0,
     }));
-    spreadDifficulty(slots, cfg);
-    return slots;
   }
 
   // Calculate raw counts from examWeight, then adjust to hit totalQuestions.
   // Floor of 1 keeps every topic represented when the paper is at least as long
-  // as the topic list; when it's shorter (e.g. a 15-question quick test over
-  // Grade 5's 21 topics) use a floor of 0 so the counts can still sum to exactly
-  // the target — covering the highest-weight topics instead of forcing all-to-1
-  // (which would otherwise over-represent trivial topics and get truncated).
+  // as the topic list; when it's shorter use a floor of 0 so the counts can still
+  // sum to exactly the target, covering the highest-weight topics.
   const floor = totalQuestions >= topics.length ? 1 : 0;
   const raw = topics.map(t => ({
-    topicId: t.dbTopicId,
-    subTopicKey: t.subTopicKey,
+    topic: t,
     rawCount: Math.max(floor, Math.round(t.examWeight * totalQuestions)),
     examWeight: t.examWeight,
   }));
@@ -202,19 +217,23 @@ export function buildGradeBlueprint(grade: number, cfg: PaperConfig): BlueprintS
     sum++;
   }
 
-  // Keep only slots that carry questions, then hand out the paper's difficulty
-  // budget (cfg.easy/medium/hard) GLOBALLY across them. Per-slot rounding
-  // collapses low-count slots to all-medium (e.g. a 15-question quick paper where
-  // every slot holds one question); a global pass preserves the intended
-  // easy/medium/hard mix regardless of how small each slot is.
-  const slots: BlueprintSlot[] = raw
+  return raw
     .filter(r => r.rawCount > 0)
-    .map(r => ({ topicId: r.topicId, subTopicKey: r.subTopicKey, count: r.rawCount, easy: 0, medium: 0, hard: 0 }));
+    .map(r => ({
+      topicId: r.topic.dbTopicId, subTopicKey: r.topic.subTopicKey, node: r.topic.id,
+      count: r.rawCount, easy: 0, medium: 0, hard: 0,
+    }));
+}
 
-  // Draws from the largest remaining bucket so the global mix matches cfg and
-  // difficulties spread across topics; falls back to medium once exhausted.
-  spreadDifficulty(slots, cfg);
-
+/**
+ * The blueprint of a generated test: its slots with the paper's difficulty
+ * budget (cfg.easy/medium/hard) handed out GLOBALLY across them, so small slots
+ * do not all collapse to Medium. `supply`, when known, keeps each slot to the
+ * levels it still has questions for.
+ */
+export function buildGradeBlueprint(grade: number, cfg: PaperConfig, supply?: SlotSupply): BlueprintSlot[] {
+  const slots = buildGradeSlots(grade, cfg.totalQuestions);
+  spreadDifficulty(slots, cfg, supply);
   return slots;
 }
 
@@ -416,6 +435,12 @@ export function mockSourceWhere(): {
   };
 }
 
+/** True for a source a generated test may draw from: `mockSourceWhere` for one row. */
+export function isMockEligibleSource(source: string | null | undefined): boolean {
+  if (isPastPaperSource(source)) return false;
+  return mockExcludedSources().indexOf(source ?? '') === -1;
+}
+
 const QUESTION_SELECT = {
   id: true, topicId: true, difficulty: true, source: true,
   questionText: true, questionLatex: true,
@@ -446,31 +471,73 @@ export function isExtraPracticeQuestion(subTopic: string | null | undefined, ext
   return false;
 }
 
-/**
- * Subtopic-blueprint paper generator. Used for the IPM paper and — for keyed
- * grades (2-3, 5-9), which are a single DB pool subdivided by subTopicKey — for
- * quick/half/full too, since the chapter-based distribution collapses to one
- * question for those grades. `cfg` scales the blueprint to the test size.
- */
-async function generateBlueprintPaper(studentId: string, grade: number, cfg: PaperConfig) {
-  const equalSurfacing = isEqualSurfacingEnabled();
+/** How many of a child's latest generated tests a new test tries not to repeat. */
+export const RECENT_TESTS_AVOIDED = 10;
 
-  // Avoid questions used in last 3 tests
+/**
+ * The questions of the child's latest generated tests (any status: an abandoned
+ * test was still seen), mapped to how far back they were seen: 0 for the latest
+ * test, 1 for the one before, and so on. Past-paper sittings are left out: their
+ * questions never go on a generated test.
+ */
+async function recentTestQuestions(studentId: string): Promise<Map<string, number>> {
   const recentTests = await prisma.mockTest.findMany({
-    where: { studentId, status: 'completed' },
-    orderBy: { completedAt: 'desc' },
-    take: 3,
+    where: { studentId, type: { not: 'pyq' } },
+    orderBy: { startedAt: 'desc' },
+    take: RECENT_TESTS_AVOIDED,
     select: { responses: { select: { questionId: true } } },
   });
-  const recentIds = new Set(
-    recentTests.flatMap((t) => t.responses.map((r) => r.questionId)),
-  );
+  const seen = new Map<string, number>();
+  for (let t = 0; t < recentTests.length; t++) {
+    for (const r of recentTests[t].responses) {
+      if (!seen.has(r.questionId)) seen.set(r.questionId, t);
+    }
+  }
+  return seen;
+}
 
-  // All grades now use blueprint-based topic distribution
-  const blueprint = grade === 4 ? MOCK_BLUEPRINT : buildGradeBlueprint(grade, cfg);
+/**
+ * Picks one question at random from `pool` that is not yet on this paper. A
+ * question the child has not met in a recent test comes first; failing that,
+ * the one met longest ago. Returns whether the pick was unseen.
+ */
+export function pickFresh<T extends { id: string }>(
+  pool: T[],
+  used: Set<string>,
+  seen: Map<string, number>,
+  random: () => number = Math.random,
+): { question: T; unseen: boolean } | null {
+  let best: T[] = [];
+  let bestAge = -1;
+  for (const q of pool) {
+    if (used.has(q.id)) continue;
+    const age = seen.has(q.id) ? seen.get(q.id)! : Number.POSITIVE_INFINITY;
+    if (age > bestAge) { best = [q]; bestAge = age; }
+    else if (age === bestAge) best.push(q);
+  }
+  if (!best.length) return null;
+  return { question: best[Math.floor(random() * best.length)], unseen: bestAge === Number.POSITIVE_INFINITY };
+}
 
-  // Collect all DB topic IDs needed
-  const topicIds = Array.from(new Set(blueprint.map(b => b.topicId)));
+const NEAREST: Record<string, string[]> = {
+  Easy: ['Medium', 'Hard'],
+  Medium: ['Easy', 'Hard'],
+  Hard: ['Medium', 'Easy'],
+};
+
+const DIFFICULTY_LABEL: Record<Difficulty, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+
+/**
+ * The generator of every generated test (quick, half, full and the 40-question
+ * mock) for every grade. Topics follow the grade's blueprint; questions come
+ * from every source a generated test may use (`mockSourceWhere`), with no
+ * preference between them, and avoid the child's recent tests.
+ */
+async function generateBlueprintPaper(studentId: string, grade: number, cfg: PaperConfig) {
+  const seen = await recentTestQuestions(studentId);
+
+  const slots = buildGradeSlots(grade, cfg.totalQuestions);
+  const topicIds = Array.from(new Set(slots.map(b => b.topicId)));
 
   // Extra-practice questions are dropped here, so neither a slot nor the
   // whole-grade fallback pool below can put one on a test.
@@ -486,8 +553,7 @@ async function generateBlueprintPaper(studentId: string, grade: number, cfg: Pap
 
   type QRow = typeof allQuestions[number];
 
-  // Pool by topicId (or subTopicKey) + difficulty
-  // For grades 2-3,5-9: further filter by subTopic ILIKE within the gradeN pool
+  // Pool by topicId (or topicId + subTopicKey) + difficulty.
   function buildPoolKey(slot: BlueprintSlot, difficulty: string): string {
     return slot.subTopicKey
       ? `${slot.topicId}__${slot.subTopicKey}__${difficulty}`
@@ -495,23 +561,20 @@ async function generateBlueprintPaper(studentId: string, grade: number, cfg: Pap
   }
 
   const poolMap = new Map<string, QRow[]>();
-  for (const slot of blueprint) {
+  for (const slot of slots) {
     for (const diff of ['Easy', 'Medium', 'Hard']) {
       const key = buildPoolKey(slot, diff);
-      const filtered = allQuestions.filter(q => {
+      if (poolMap.has(key)) continue;
+      poolMap.set(key, allQuestions.filter(q => {
         if (q.topicId !== slot.topicId) return false;
         if (q.difficulty !== diff) return false;
-        if (slot.subTopicKey) {
-          return matchesSubTopicKey(q.subTopic, slot.subTopicKey);
-        }
-        return true;
-      });
-      poolMap.set(key, filtered);
+        return slot.subTopicKey ? matchesSubTopicKey(q.subTopic, slot.subTopicKey) : true;
+      }));
     }
   }
 
-  // Also build fallback pools per topicId+difficulty (ignoring subTopicKey)
-  // Used when a subTopicKey-filtered pool runs dry
+  // Whole-topic pools per topicId + difficulty (ignoring subTopicKey), used only
+  // when a keyed slot has run out of its own questions.
   const fallbackPool = new Map<string, QRow[]>();
   for (const q of allQuestions) {
     const key = `${q.topicId}__${q.difficulty}`;
@@ -519,32 +582,36 @@ async function generateBlueprintPaper(studentId: string, grade: number, cfg: Pap
     fallbackPool.get(key)!.push(q);
   }
 
+  // Difficulty: hand out the paper's budget, keeping each slot to the levels it
+  // has unseen questions for (or, when it has none unseen, any questions for).
+  const unseenCount = (pool: QRow[]) => pool.reduce((n, q) => n + (seen.has(q.id) ? 0 : 1), 0);
+  const supply: SlotSupply = (slot, d) => {
+    const pools = DIFFICULTIES.map((x) => poolMap.get(buildPoolKey(slot, DIFFICULTY_LABEL[x])) ?? []);
+    const anyUnseen = pools.some((p) => unseenCount(p) > 0);
+    const pool = poolMap.get(buildPoolKey(slot, DIFFICULTY_LABEL[d])) ?? [];
+    return anyUnseen ? unseenCount(pool) : pool.length;
+  };
+  spreadDifficulty(slots, cfg, supply);
+
   function pickOne(slot: BlueprintSlot, difficulty: string, used: Set<string>): QRow | null {
-    const key = buildPoolKey(slot, difficulty);
-    let pool = poolMap.get(key) ?? [];
-    let candidates = pool.filter(q => !used.has(q.id) && !recentIds.has(q.id) && (equalSurfacing || q.source === 'hand_crafted'));
-    if (!candidates.length) candidates = pool.filter(q => !used.has(q.id) && !recentIds.has(q.id));
-    if (!candidates.length) candidates = pool.filter(q => !used.has(q.id));
-    // The topic has run out at this difficulty: stay on the topic and take the
-    // nearest difficulty, since the paper's promise is its spread of topics.
-    if (!candidates.length && slot.subTopicKey) {
-      const nearest = difficulty === 'Medium' ? ['Easy', 'Hard'] : ['Medium', difficulty === 'Easy' ? 'Hard' : 'Easy'];
-      for (let n = 0; n < nearest.length && !candidates.length; n++) {
-        const other = poolMap.get(buildPoolKey(slot, nearest[n])) ?? [];
-        candidates = other.filter(q => !used.has(q.id) && !recentIds.has(q.id));
-        if (!candidates.length) candidates = other.filter(q => !used.has(q.id));
+    // The paper's promise is its spread of topics: stay on the topic, taking the
+    // nearest difficulty before a question the child met in a recent test.
+    const levels = [difficulty, ...NEAREST[difficulty]];
+    let fallback: { question: QRow; unseen: boolean } | null = null;
+    for (const level of levels) {
+      const got = pickFresh(poolMap.get(buildPoolKey(slot, level)) ?? [], used, seen);
+      if (got && got.unseen) return got.question;
+      if (got && !fallback) fallback = got;
+    }
+    if (fallback) return fallback.question;
+    // The keyed topic has run out entirely: the broader pool of its DB topic.
+    if (slot.subTopicKey) {
+      for (const level of levels) {
+        const got = pickFresh(fallbackPool.get(`${slot.topicId}__${level}`) ?? [], used, seen);
+        if (got) return got.question;
       }
     }
-    // Fallback: try the broader pool (ignoring subTopicKey)
-    if (!candidates.length && slot.subTopicKey) {
-      const fbKey = `${slot.topicId}__${difficulty}`;
-      pool = fallbackPool.get(fbKey) ?? [];
-      candidates = pool.filter(q => !used.has(q.id) && !recentIds.has(q.id));
-      if (!candidates.length) candidates = pool.filter(q => !used.has(q.id));
-    }
-    if (!candidates.length) candidates = pool;
-    if (!candidates.length) return null;
-    return candidates[Math.floor(Math.random() * candidates.length)];
+    return null;
   }
 
   const easy:   QRow[] = [];
@@ -552,8 +619,7 @@ async function generateBlueprintPaper(studentId: string, grade: number, cfg: Pap
   const hard:   QRow[] = [];
   const used = new Set<string>();
 
-  // Fill from blueprint slots
-  for (const slot of blueprint) {
+  for (const slot of slots) {
     const diffs: Array<[string, number]> = [
       ['Easy', slot.easy], ['Medium', slot.medium], ['Hard', slot.hard],
     ];
@@ -562,8 +628,8 @@ async function generateBlueprintPaper(studentId: string, grade: number, cfg: Pap
         const q = pickOne(slot, diff, used);
         if (!q) continue;
         used.add(q.id);
-        if (diff === 'Easy')   easy.push(q);
-        else if (diff === 'Medium') medium.push(q);
+        if (q.difficulty === 'Easy')   easy.push(q);
+        else if (q.difficulty === 'Medium') medium.push(q);
         else hard.push(q);
       }
     }
@@ -585,159 +651,19 @@ async function generateBlueprintPaper(studentId: string, grade: number, cfg: Pap
   };
 }
 
-// ── Topic distribution for quick/half/full ────────────────────────────────────
-
-function buildTopicDistribution(
-  type: 'quick' | 'half' | 'full',
-  topicIds: string[],
-  weakestIds: string[],
-): Map<string, number> {
-  const dist = new Map<string, number>();
-  const n = topicIds.length;
-
-  if (type === 'full') {
-    topicIds.forEach((id) => dist.set(id, 3));
-    const extras = weakestIds.filter((id) => topicIds.includes(id)).slice(0, 2);
-    const toBoost = extras.length >= 2 ? extras : [...extras, ...topicIds.slice(0, 2 - extras.length)];
-    toBoost.slice(0, 2).forEach((id) => dist.set(id, 4));
-  } else if (type === 'half') {
-    const base = Math.floor(30 / n);
-    const remainder = 30 - base * n;
-    topicIds.forEach((id) => dist.set(id, base));
-    const boostIds = [...weakestIds.filter((id) => topicIds.includes(id)), ...topicIds]
-      .filter((id, idx, arr) => arr.indexOf(id) === idx)
-      .slice(0, remainder);
-    boostIds.forEach((id) => dist.set(id, (dist.get(id) ?? 0) + 1));
-  } else {
-    // quick: 15 topics get 1 Q, drop strongest
-    topicIds.forEach((id) => dist.set(id, 1));
-  }
-
-  return dist;
-}
-
 // ── Main Generator ────────────────────────────────────────────────────────────
 
 export async function generateMockPaper(
   studentId: string,
-  type: TestType,
-  requestedTopicIds?: string[],
+  type: GeneratedTestType | 'pyq',
   year?: PYQYear,
   grade: number = 4,
 ) {
-  // Delegate to specialised generators
-  if (type === 'pyq' && year) return generatePYQPaper(year, grade);
-  if (type === 'ipm')        return generateBlueprintPaper(studentId, grade, TEST_CONFIG.ipm);
-
-  const cfg = TEST_CONFIG[type as 'quick' | 'half' | 'full'];
-
-  // Keyed grades (2-3, 5-9) are a single DB pool subdivided by subTopicKey. The
-  // chapter-based distribution below assumes many DB topic IDs, so for these
-  // grades it collapses to a 1-question paper. Route quick/half/full through the
-  // same subtopic blueprint as the IPM paper, scaled to this test's size.
-  if (grade !== 4) return generateBlueprintPaper(studentId, grade, cfg);
-
-  const equalSurfacing = isEqualSurfacingEnabled();
-  const topicIds = requestedTopicIds?.length ? requestedTopicIds : ALL_TOPIC_IDS;
-
-  // Student progress for weak/strong ordering
-  const progress = await prisma.progress.findMany({ where: { studentId } });
-  const accuracyMap = new Map<string, number>();
-  progress.forEach((p) => {
-    accuracyMap.set(p.topicId, p.attempted > 0 ? p.correct / p.attempted : 0);
-  });
-
-  const weakestIds  = [...topicIds].sort((a, b) => (accuracyMap.get(a) ?? 0) - (accuracyMap.get(b) ?? 0));
-  const strongestIds = [...topicIds].sort((a, b) => (accuracyMap.get(b) ?? 0) - (accuracyMap.get(a) ?? 0));
-
-  let activeTopicIds = topicIds;
-  if (type === 'quick' && topicIds.length > 15) {
-    activeTopicIds = topicIds.filter((id) => id !== strongestIds[0]);
+  if (type === 'pyq') {
+    if (!year) throw new Error('A past paper needs a year');
+    return generatePYQPaper(year, grade);
   }
-
-  // Avoid recent test questions
-  const recentTests = await prisma.mockTest.findMany({
-    where: { studentId, status: 'completed' },
-    orderBy: { completedAt: 'desc' },
-    take: 3,
-    select: { responses: { select: { questionId: true } } },
-  });
-  const recentIds = new Set(recentTests.flatMap((t) => t.responses.map((r) => r.questionId)));
-
-  const allQuestions = await prisma.question.findMany({
-    where: {
-      topicId: { in: activeTopicIds },
-      ...mockSourceWhere(),
-      ...USABLE_QUESTION_FILTER,
-    },
-    select: QUESTION_SELECT,
-  });
-
-  type QRow = typeof allQuestions[number];
-
-  const poolMap = new Map<string, QRow[]>();
-  for (const q of allQuestions) {
-    const key = `${q.topicId}__${q.difficulty}`;
-    if (!poolMap.has(key)) poolMap.set(key, []);
-    poolMap.get(key)!.push(q);
-  }
-
-  function pickQuestion(topicId: string, difficulty: string, used: Set<string>): QRow | null {
-    const key  = `${topicId}__${difficulty}`;
-    const pool = poolMap.get(key) ?? [];
-    let candidates = pool.filter((q) => !used.has(q.id) && !recentIds.has(q.id) && (equalSurfacing || q.source === 'hand_crafted'));
-    if (!candidates.length) candidates = pool.filter((q) => !used.has(q.id) && !recentIds.has(q.id));
-    if (!candidates.length) candidates = pool.filter((q) => !used.has(q.id));
-    if (!candidates.length) candidates = pool;
-    if (!candidates.length) return null;
-    return candidates[Math.floor(Math.random() * candidates.length)];
-  }
-
-  const topicDist = buildTopicDistribution(type as 'quick' | 'half' | 'full', activeTopicIds, weakestIds);
-  const diffOrder = ['Easy', 'Medium', 'Hard'] as const;
-  const diffTargets = { Easy: cfg.easy, Medium: cfg.medium, Hard: cfg.hard };
-  const diffCounts  = { Easy: 0, Medium: 0, Hard: 0 };
-
-  const easy:   QRow[] = [];
-  const medium: QRow[] = [];
-  const hard:   QRow[] = [];
-  const usedIds = new Set<string>();
-
-  for (const [topicId, qCount] of Array.from(topicDist.entries())) {
-    for (let i = 0; i < qCount; i++) {
-      let picked: QRow | null = null;
-      for (const diff of diffOrder) {
-        if (diffCounts[diff] < diffTargets[diff]) {
-          picked = pickQuestion(topicId, diff, usedIds);
-          if (picked) { diffCounts[diff]++; break; }
-        }
-      }
-      if (!picked) {
-        for (const diff of diffOrder) {
-          picked = pickQuestion(topicId, diff, usedIds);
-          if (picked) { diffCounts[diff]++; break; }
-        }
-      }
-      if (picked) {
-        usedIds.add(picked.id);
-        if (picked.difficulty === 'Easy')   easy.push(picked);
-        else if (picked.difficulty === 'Medium') medium.push(picked);
-        else hard.push(picked);
-      }
-    }
-  }
-
-  const ordered = [...shuffle(easy), ...shuffle(medium), ...shuffle(hard)].slice(0, cfg.totalQuestions);
-
-  if (ordered.length < cfg.totalQuestions) {
-    console.warn(`[mockTest] ${type} paper generated ${ordered.length}/${cfg.totalQuestions} questions — insufficient pool`);
-  }
-
-  return {
-    questions: ordered.map((q) => ({ ...q, stepByStep: safeParseSteps(q.stepByStep) })),
-    timeLimitMs:    cfg.timeLimitMs,
-    totalQuestions: ordered.length,
-  };
+  return generateBlueprintPaper(studentId, grade, paperConfig(type, grade));
 }
 
 // ── Time limit and grading ────────────────────────────────────────────────────
@@ -854,4 +780,3 @@ export async function completeMockTest(
 /** XP for a graded test: 15 per correct answer. */
 export const MOCK_TEST_XP_PER_CORRECT = 15;
 
-export { ALL_TOPIC_IDS };

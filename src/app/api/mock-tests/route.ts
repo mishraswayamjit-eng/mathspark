@@ -178,7 +178,7 @@ export async function POST(req: Request) {
 
     // Generate paper OUTSIDE the transaction — these run multiple DB queries
     // and would cause lock contention / timeouts inside a transaction
-    const paper = await generateMockPaper(studentId, type, undefined, type === 'pyq' ? year : undefined, grade);
+    const paper = await generateMockPaper(studentId, type, type === 'pyq' ? year : undefined, grade);
 
     if (paper.questions.length === 0) {
       logError(`[mock-tests POST] 0 questions for type=${type} grade=${grade} student=${studentId}`);
