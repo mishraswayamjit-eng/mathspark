@@ -14,7 +14,7 @@ Question types (modelled on the kinds the real papers ask, not their text or num
 """
 from fractions import Fraction as F
 
-from lib import ASK, B, CIRC, FIG, GIVEN, GIVENM, LB, Q, UL, W, dec, money, pick, similar
+from lib import ASK, B, CIRC, FIG, GIVEN, GIVENM, LB, Q, UL, W, dec, money, pick, similar, slip
 
 TOPIC = "gr4_decimals"
 
@@ -45,6 +45,69 @@ def distinct(key, cands, k=3):
         vals.add(v)
     assert len(out) >= k, (key, cands)
     return out[:k]
+
+
+def sl(made, note, text=None, show=dec):
+    """A wrong option from a named slip (lib.slip). text: the option exactly as printed, when it is
+    not how `show` would print the slip's value (e.g. "12.720"); it must have that value."""
+    t, n = slip(made, note, show)
+    if text is not None:
+        assert D(text.replace("₹", "").split(" ")[0]) == D(t.replace("₹", "").split(" ")[0]), (text, t, made)
+        t = text
+    return t, n
+
+
+def check_it(v, total, aim):
+    """A "Check it" note for a nearby number v that no named slip gives: v put back into a true sum."""
+    return "Check it: %s = %s, not %s." % (v, dec(total), aim)
+
+
+PLACE_NAME = {1: "tens", 0: "ones", -1: "tenths", -2: "hundredths", -3: "thousandths", -4: "ten-thousandths"}
+
+
+def last_digit_slip(a, b, note_tail):
+    """The slip of lining the numbers up by their last digit: the shorter number is read with its
+    digits pushed right (6.7 under 8.05 is read as 0.67). (made, note) or None when the numbers
+    have the same number of places."""
+    k = max(places(a), places(b))
+    if places(a) == places(b):
+        return None
+    sa = D(a) / 10 ** (k - places(a))
+    sb = D(b) / 10 ** (k - places(b))
+    short, as_ = (a, sa) if places(a) < places(b) else (b, sb)
+    hi, lo = max(sa, sb), min(sa, sb)
+    assert hi - lo == digits_only_sub(a, b)
+    if hi == lo:
+        return None
+    return sl("%s − %s" % (dec(hi, k), dec(lo, k)),
+              "That lines %s up by its last digit, as if it were %s: {sum}. %s" % (short, dec(as_, k), note_tail))
+
+
+def column_slip_note(big, small):
+    """The slip of taking the smaller digit from the bigger in every place: (made, note) or None."""
+    k = max(places(big), places(small))
+    sa, sb = pad(big, k).replace(".", ""), pad(small, k).replace(".", "")
+    w = max(len(sa), len(sb))
+    sa, sb = sa.rjust(w, "0"), sb.rjust(w, "0")
+    terms, borrow = [], None
+    for i, (x, y) in enumerate(zip(sa, sb)):
+        e = w - 1 - i - k
+        x, y = int(x), int(y)
+        if abs(x - y):
+            terms.append(dec(F(abs(x - y)) * F(10) ** e))
+        if x < y:
+            borrow = (e, x, y)
+    if borrow is None or len(terms) < 2:
+        return None
+    e, x, y = borrow
+    made = " + ".join(terms)
+    assert D(_val(made)) == column_slip(big, small)
+    return sl(made, "That takes the smaller digit from the bigger in every place: in the %s it does %d − %d = %d instead of borrowing. "
+                    "Put together, {sum}. When the top digit is smaller, borrow." % (PLACE_NAME[e], y, x, y - x))
+
+
+def _val(made):
+    return sum(D(t) for t in made.split(" + "))
 
 
 def digits_only_sub(a, b):
@@ -83,10 +146,15 @@ def chain_sum(terms, diff):
     key = "ch" + expr
     text = pick(key, ["Solve: %s" % expr, "%s = ?" % expr, "Find the value of %s." % expr])
     flip = P - M + 2 * D(minus[-1])
-    wrong = distinct(dec(ans), [(dec(P + M), "%s adds every number. The ones with a minus in front must be taken away." % dec(P + M)),
-                                (dec(flip), "This adds %s instead of taking it away. Look at the sign in front of each number." % minus[-1]),
-                                (dec(P), "%s is only the numbers being added. Take away %s too." % (dec(P), dec(M))),
-                                (dec(ans + F(1, 10 ** k)), "Check the last place again: one small slip when taking away.")])
+    flipped = " ".join((t if i == 0 else "%s %s" % ("+" if i == len(terms) - 1 - terms[::-1].index(("−", minus[-1])) else sg, t))
+                       for i, (sg, t) in enumerate(terms))
+    took = ("%s = %s" % (" + ".join(minus), dec(M))) if len(minus) > 1 else minus[0]
+    near = ans + F(1, 10 ** k)
+    wrong = distinct(dec(ans), [sl(" + ".join(t for _, t in terms), "That adds every number: {sum}. The ones with a minus in front must be taken away."),
+                                sl(flipped, "That adds %s instead of taking it away: {sum}. Look at the sign in front of each number." % minus[-1]),
+                                sl(" + ".join(plus), "That adds only the numbers with a plus: {sum}. Take away %s too." % took),
+                                (dec(near), check_it("%s + %s" % (dec(near), dec(M)), near + M, dec(P)))])
+    assert D(_any_value(flipped)) == flip
     hints = ["Put the numbers being added in one group and the numbers being taken away in another.",
              "Add each group, then take the second total from the first. Keep the points in line.",
              similar([ans], "A similar one: 2.4 + 1.6 − 0.5 − 1.2 = 4.0 − 1.7 = 2.3.", "A similar one: 3.5 + 1.5 − 2.2 − 0.6 = 5.0 − 2.8 = 2.2.")]
@@ -109,6 +177,10 @@ def chain_sum(terms, diff):
     return Q("chain_sum", diff, text, dec(ans), wrong, "Yes! %s − %s = %s." % (dec(P), dec(M), dec(ans)), hints, steps, beats)
 
 
+def _any_value(made):
+    return slip(made, "{sum}")[1].split(" = ")[-1]
+
+
 # ── difference ──────────────────────────────────────────────────────────────
 
 def difference(a, b, style, diff):
@@ -128,11 +200,12 @@ def difference(a, b, style, diff):
     else:
         text = "By how much is %s greater than %s?" % (a, b)
         given = "By how much is %s greater than %s?" % (a, b)
-    cands = [(dec(digits_only_sub(a, b)), "This lines the numbers up by their last digits. Line them up by the decimal point, and fill the gaps with zeros." if places(a) != places(b) else None),
-             (dec(column_slip(a, b)), "This takes the smaller digit from the bigger in every place. When the top digit is smaller, borrow instead."),
-             (dec(A + Bv), "%s adds the two numbers. Difference means take away." % dec(A + Bv)),
-             (dec(ans + 1), "That is one whole too many. Count up again: %s to %s, then %s to %s." % (b, dec(up), dec(up), a)),
-             (dec(ans - F(1, 10)) if ans > F(1, 10) else None, "Check the tenths again: remember what was borrowed.")]
+    short = b if places(b) < k else a
+    cands = [last_digit_slip(a, b, "Line up the points: %s = %s." % (short, pad(short, k))) or (None, None),
+             column_slip_note(a, b) or (None, None),
+             sl("%s + %s" % (a, b), "That adds the two numbers: {sum}. Difference means take away."),
+             sl("%s + %s" % (dec(j1), dec(j2 + 1)), "That counts the jump from %s up to %s as %s, but it is %s: {sum}." % (dec(up), a, dec(j2 + 1), dec(j2))),
+             (dec(ans - F(1, 10)), check_it("%s + %s" % (b, dec(ans - F(1, 10))), Bv + ans - F(1, 10), a)) if ans > F(1, 10) else (None, None)]
     wrong = distinct(dec(ans), cands)
     hints = ["Write both numbers with the same number of digits after the point, and line up the points.",
              "Take the smaller from the bigger, or count up from %s to %s." % (b, a),
@@ -180,10 +253,12 @@ def sum_extremes(nums, op, diff):
     srt = sorted(vals)
     word = "sum" if op == "+" else "difference"
     text = "What is the %s of the smallest and the greatest of these numbers: %s?" % (word, ", ".join(nums))
-    wrong = distinct(dec(ans), [(dec(g + srt[1]) if op == "+" else dec(g - srt[1]), "This uses %s as the smallest. %s is smaller: count the zeros after the point." % (dec(srt[1]), ss)),
-                                (dec(srt[-2] + s) if op == "+" else dec(srt[-2] - s), "This uses %s as the greatest. %s is greater." % (dec(srt[-2]), gs)),
-                                (dec(g - s) if op == "+" else dec(g + s), "This %s. The question asks for the %s." % ("takes away" if op == "+" else "adds", word)),
-                                (dec(sum(vals)), "This adds all the numbers. Only the smallest and the greatest are needed.")])
+    s2, g2 = nums[vals.index(srt[1])], nums[vals.index(srt[-2])]
+    other = "−" if op == "+" else "+"
+    wrong = distinct(dec(ans), [sl("%s %s %s" % (gs, op, s2), "That uses %s as the smallest: {sum}. But %s is smaller: count the zeros after the point." % (s2, ss)),
+                                sl("%s %s %s" % (g2, op, ss), "That uses %s as the greatest: {sum}. But %s is greater." % (g2, gs)),
+                                sl("%s %s %s" % (gs, other, ss), "That %s: {sum}. The question asks for the %s." % ("takes away" if op == "+" else "adds", word)),
+                                sl(" + ".join(nums), "That adds all the numbers: {sum}. Only the smallest and the greatest are needed.")])
     hints = ["Write every number with %d digits after the point, then compare." % k,
              "The more zeros straight after the point, the smaller the number.",
              similar([ans], "A similar one: of 0.045, 0.45, 4.5 and 0.0045, the smallest is 0.0045 and the greatest is 4.5.",
@@ -219,10 +294,24 @@ def shift_product(x, y, x2, y2, diff):
     assert ans == P * k1 * k2
     key = "sp%s_%s_%s_%s" % (x, y, x2, y2)
     text = "If %s × %s = %s, then what is %s × %s?" % (x, y, dec(P), x2, y2)
-    wrong = distinct(dec(ans), [(dec(ans * 10), "The point is one place too far to the right. Track how far each point moved."),
-                                (dec(ans / 10), "The point is one place too far to the left. Track how far each point moved."),
-                                (dec(ans * 100) if ans * 100 != P else dec(ans / 100), "The point has moved two places too far. Follow both numbers."),
-                                (dec(P), "%s is the product we were given. The points have moved, so the answer moves too." % dec(P))])
+
+    def grew(kk, new, old_):
+        return ("%s is %d times as big as %s" % (new, kk, old_)) if kk > 1 else ("%s is %d times smaller than %s" % (new, 1 / kk, old_))
+
+    tt = k1 * k2
+    why = "%s and %s, so the product %s" % (grew(k1, x2, x), grew(k2, y2, y),
+                                            "stays the same" if tt == 1 else ("is %d times as big" % tt) if tt > 1 else ("is %d times smaller" % (1 / tt)))
+
+    def moved(v):
+        if v == P:
+            return (dec(P), "%s is the product we were given. The points have moved, so the answer moves too." % dec(P))
+        e = v / P
+        n_, sym, side = (e, "×", "right") if e > 1 else (1 / e, "÷", "left")
+        pl = len(str(n_)) - 1
+        assert F(10) ** pl == n_
+        return sl("%s %s %d" % (dec(P), sym, n_), "That moves the point of %s %s place%s to the %s: {sum}. But %s." % (dec(P), {1: "one", 2: "two", 3: "three", 4: "four"}[pl], "" if pl == 1 else "s", side, why))
+
+    wrong = distinct(dec(ans), [moved(ans * 10), moved(ans / 10), moved(ans * 100) if ans * 100 != P else moved(ans / 100), moved(P)])
     hints = ["The digits are the same, so only the decimal point moves.",
              "See how many times bigger or smaller each number has become.",
              similar([ans], "A similar one: if 23 × 14 = 322, then 2.3 × 1.4 = 3.22.", "A similar one: if 31 × 12 = 372, then 3.1 × 1.2 = 3.72.")]
@@ -275,11 +364,11 @@ def wrote_instead(a, b, diff):
     key = "wi%s_%s" % (a, b)
     text = pick(key, ["Instead of writing %s, a student wrote %s. By how much was his number off?" % (a, b),
                       "Meena should have written %s, but she wrote %s. What is the difference between the two numbers?" % (a, b)])
-    wrong = distinct(dec(ans), [(dec(Bg + Sm), "%s adds the two numbers. How far off means take one from the other." % dec(Bg + Sm)),
-                                (dec(digits_only_sub(big, small)), "This lines the numbers up by their last digits. Line them up by the decimal point." if places(big) != places(small) else None),
-                                (dec(column_slip(big, small)), "This takes the smaller digit from the bigger in every place. When the top digit is smaller, borrow instead."),
-                                (dec(ans + back), "This takes away %s but does not give back the %s taken too much." % (dec(Wn), dec(back)) if back else None),
-                                (dec(t), "This takes away %s and stops. Give back the %s taken too much." % (dec(Wn), dec(back)))])
+    wrong = distinct(dec(ans), [sl("%s + %s" % (big, small), "That adds the two numbers: {sum}. How far off means take one from the other."),
+                                last_digit_slip(big, small, "Line them up by the decimal point.") or (None, None),
+                                column_slip_note(big, small) or (None, None),
+                                sl("%s − %s" % (big, dec(Wn)), "That takes away %s and stops: {sum}. But %s is %s less than %s, so give back the %s taken too much."
+                                   % (dec(Wn), small, dec(back), dec(Wn), dec(back)))])
     hints = ["How far off means the difference between the two numbers.",
              "Give both numbers the same number of digits after the point, then subtract.",
              similar([ans], "A similar one: 6.4 instead of 0.64 is off by 6.40 − 0.64 = 5.76.", "A similar one: 7.3 instead of 0.73 is off by 7.30 − 0.73 = 6.57.")]
@@ -317,10 +406,16 @@ def change_money(name, items, note, diff):
     up = F(-(-bill.numerator // bill.denominator))
     j1, j2 = up - bill, note - up
     assert j1 + j2 == ans
-    wrong = distinct(money(ans), [(money(bill), "%s is the bill. The change is what comes back from the %s note." % (money(bill), money(note))),
-                                  (money(ans + 1), "That is one rupee too many. From %s up to %s is %s." % (money(up), money(note), money(j2))),
-                                  (money(note - bill + prices[-1]), "This leaves out the %s. Add up every item first." % items[-1][0]),
-                                  (money(ans - j1 + (1 - j1)) if j1 and (1 - j1) != j1 else None, "Check the paise again: from %s up to %s is %s." % (money(bill), money(up), money(j1)))])
+    some = prices[:-1]
+    part = " + ".join(dec(p, 2) for p in some)
+    part_sum = sum(some)
+    near = ans - j1 + (1 - j1)
+    wrong = distinct(money(ans), [sl(" + ".join(dec(p, 2) for p in prices), "That is the bill: {sum}. The change is what comes back from the %s note." % money(note), show=money),
+                                  sl("%s + %s" % (dec(j1, 2), j2 + 1), "That counts the jump from %s up to %s as %s, but it is %s: {sum}." % (money(up), money(note), money(j2 + 1), money(j2)), show=money)
+                                  if j1 else (None, None),
+                                  sl("%d − %s" % (note, dec(part_sum, 2)), "That leaves out the %s: %s{sum}. Add up every item first."
+                                     % (items[-1][0], ("%s = %s, and " % (part, dec(part_sum, 2))) if len(some) > 1 else ""), show=money),
+                                  (money(near), check_it("%s + %s" % (dec(bill, 2), dec(near, 2)), bill + near, note)) if j1 and (1 - j1) != j1 else (None, None)])
     hints = ["First add up the whole bill.",
              "Then take the bill away from %s. Counting up from the bill is a quick way." % money(note),
              similar([ans], "A similar one: items of ₹23.50 and ₹14.25 make ₹37.75; from ₹50 the change is ₹12.25.",
@@ -359,10 +454,11 @@ def mixed_to_decimal(w, n, d, diff):
     assert F(top, 10 ** p) == x
     key = "md%d_%d_%d" % (w, n, d)
     text = pick(key, ["Express %d %d/%d as a decimal." % (w, n, d), "Write %d %d/%d as a decimal fraction." % (w, n, d)])
-    wrong = distinct(dec(ans), [("%d.%d%d" % (w, n, d), "%d.%d%d writes the top and the bottom after the point. A fraction is a division: work it out." % (w, n, d)),
-                                (dec(x), "%s is only the fraction part. Put back the %d wholes." % (dec(x), w)),
-                                (dec(w + x / 10), "The point has slipped one place: %d/%d is %s." % (n, d, dec(x))),
-                                (dec(w + F(n + 1, d)) if n + 1 < d else None, "Check the fraction again: %d/%d, not %d/%d." % (n, d, n + 1, d))])
+    td = "%d.%d%d" % (w, n, d)
+    wrong = distinct(dec(ans), [sl("%d + 0.%d%d" % (w, n, d), "That writes the %d and the %d straight after the point: {sum}. But %d/%d means %d ÷ %d." % (n, d, n, d, n, d), text=td),
+                                sl("%d ÷ %d" % (n, d), "That is only the fraction part: {sum}. Put back the %d wholes." % w),
+                                sl("%d + %s" % (w, dec(x / 10)), "That gives the fraction part one place too many: {sum}. But %d/%d is %s, not %s." % (n, d, dec(x), dec(x / 10))),
+                                sl("%d + %d ÷ %d" % (w, n + 1, d), "That uses %d/%d instead of %d/%d: {sum}." % (n + 1, d, n, d)) if n + 1 < d else (None, None)])
     hints = ["The whole number stays. Only the fraction part needs changing.",
              "Make the bottom 10, 100 or 1000 by multiplying the top and the bottom by the same number.",
              similar([ans], "A similar one: 4 3/8 = 4 + 375/1000 = 4.375.", "A similar one: 6 3/5 = 6 + 6/10 = 6.6.")]
@@ -403,10 +499,15 @@ def times_power(x, op, p, diff, reverse=False):
     key = "tp%s%s%d%s" % (x, op, p, reverse)
     left = (op == "×") != reverse   # the digits move left (number grows) when multiplying
     other = X / n if (op == "×" and not reverse) else X * n
-    wrong = distinct(dec(ans), [(dec(other), "This moves the point the other way. %s." % ("Multiplying makes a number bigger" if left else "Dividing makes a number smaller") if not reverse else
-                                 "This multiplies %s by %d. The box times %d gives %s, so the box is smaller than %s." % (x, n, n, x, x)),
-                                (dec(ans / 10) if left else dec(ans * 10), "The point has moved one place too few. %d has %d zeros: move %d places." % (n, p, p)),
-                                (dec(ans * 10) if left else dec(ans / 10), "The point has moved one place too many. %d has %d zeros: move %d places." % (n, p, p))])
+    def power_slip(v, tail):
+        e = v / X
+        n_, sym = (e, "×") if e > 1 else (1 / e, "÷")
+        return sl("%s %s %d" % (x, sym, n_), tail)
+
+    wrong = distinct(dec(ans), [power_slip(other, "That moves the point the other way: {sum}. %s." % ("Multiplying makes a number bigger" if left else "Dividing makes a number smaller")
+                                           if not reverse else "That multiplies %s by %d: {sum}. The box times %d gives %s, so the box is smaller than %s." % (x, n, n, x, x)),
+                                power_slip(ans / 10 if left else ans * 10, "That moves the point one place too few: {sum}. But %d has %d zeros: move %d places." % (n, p, p)),
+                                power_slip(ans * 10 if left else ans / 10, "That moves the point one place too many: {sum}. But %d has %d zeros: move %d places." % (n, p, p))])
     hints = ["%d has %d zeros." % (n, p),
              "Multiplying by %d moves every digit %d places to the left; dividing moves them %d places to the right." % (n, p, p),
              similar([ans], "A similar one: 0.046 × 100 = 4.6, and 4.6 ÷ 100 = 0.046.", "A similar one: 0.073 × 100 = 7.3, and 7.3 ÷ 100 = 0.073.")]
@@ -454,10 +555,12 @@ def hours_decimal(h, m, diff):
     assert F(a, b) == x
     key = "hd%d_%d" % (h, m)
     text = pick(key, ["Express %d hours %d minutes in hours, as a decimal." % (h, m), "Write %d hours %d minutes as hours with a decimal." % (h, m)])
-    wrong = distinct(dec(ans) + " hours", [("%d.%02d hours" % (h, m), "%d.%02d puts the minutes straight after the point. An hour has 60 minutes, not 100." % (h, m)),
-                                           (dec(h + F(60 - m, 60)) + " hours", "This uses the minutes still to go in the hour, %d, not the %d minutes." % (60 - m, m)),
-                                           (dec(h + x / 10) + " hours", "The point has slipped one place: %d minutes is %s of an hour." % (m, dec(x))),
-                                           (dec(h + 1 + x) + " hours", "That is one hour too many.")])
+    hrs = lambda v: dec(v) + " hours"
+    wrong = distinct(dec(ans) + " hours", [sl("%d + 0.%02d" % (h, m), "That puts the %d minutes straight after the point: {sum}. An hour has 60 minutes, not 100." % m,
+                                              text="%d.%02d hours" % (h, m)),
+                                           sl("%d + %d ÷ 60" % (h, 60 - m), "That uses the minutes still to go in the hour, %d, not the %d minutes: {sum}." % (60 - m, m), show=hrs),
+                                           sl("%d + %s" % (h, dec(x / 10)), "That makes the part of an hour 10 times too small: {sum}. But %d minutes is %d ÷ 60 = %s of an hour." % (m, m, dec(x)), show=hrs),
+                                           sl("%d + 1 + %s" % (h, dec(x)), "That counts one hour too many: {sum}. There are %d whole hours." % h, show=hrs)])
     hints = ["1 hour = 60 minutes, so %d minutes is %d/60 of an hour." % (m, m),
              "Simplify the fraction, then change it to a decimal.",
              similar([ans], "A similar one: 2 hours 15 minutes = 2 + 15/60 = 2 + 1/4 = 2.25 hours.", "A similar one: 3 hours 30 minutes = 3 + 30/60 = 3.5 hours.")]
@@ -496,12 +599,13 @@ def descending_sum(nums, i, j, diff):
     ordw = {1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th"}
     by_len = sorted(nums, key=lambda s: (len(s), s), reverse=True)   # the slip: longest looks biggest
     asc = list(reversed(order))
-    wrong = distinct(dec(ans), [(dec(D(asc[i - 1]) + D(asc[j - 1])), "This counts from the smallest end. Descending means biggest first."),
-                                (dec(D(order[i - 1]) + D(order[j])) if j < len(order) else None, "This adds the %s number. Count along the ordered list again." % ("next" if j < len(order) else "last")),
-                                (dec(D(order[i - 1]) + D(order[j - 2])) if j - 2 != i - 1 else None, "This adds the number before the %s. Count along the ordered list again." % ("4th" if j == 4 else "%dth" % j)),
-                                (dec(D(by_len[i - 1]) + D(by_len[j - 1])), "This orders the numbers by how long they are. Compare them with the same number of places instead."),
-                                (dec(D(order[i]) + D(order[j - 1])) if i != j - 1 else None, "This adds the number after the %s. Count along the ordered list again." % ordw[i]),
-                                (dec(D(order[i - 2]) + D(order[j - 1])) if i > 1 else None, "This adds the number before the %s. Count along the ordered list again." % ordw[i])])
+    swap = "That adds the %s number instead of the %s: {sum}. Count along the ordered list again."
+    wrong = distinct(dec(ans), [sl("%s + %s" % (asc[i - 1], asc[j - 1]), "That counts from the smallest end: {sum}. Descending means biggest first."),
+                                sl("%s + %s" % (order[i - 1], order[j]), swap % (ordw[j + 1], ordw[j])) if j < len(order) else (None, None),
+                                sl("%s + %s" % (order[i - 1], order[j - 2]), swap % (ordw[j - 1], ordw[j])) if j - 2 != i - 1 else (None, None),
+                                sl("%s + %s" % (by_len[i - 1], by_len[j - 1]), "That orders the numbers by how long they are: {sum}. Compare them with the same number of places instead."),
+                                sl("%s + %s" % (order[i], order[j - 1]), swap % (ordw[i + 1], ordw[i])) if i != j - 1 else (None, None),
+                                sl("%s + %s" % (order[i - 2], order[j - 1]), swap % (ordw[i - 1], ordw[i])) if i > 1 else (None, None)])
     text = "Arrange %s in descending order. What is the sum of the %s and the %s numbers?" % (", ".join(nums), ordw[i], ordw[j])
     hints = ["Write every number with %d digits after the point." % k, "Descending means from the biggest to the smallest.",
              similar([ans], "A similar one: 0.5, 0.05, 0.55 in descending order is 0.55, 0.5, 0.05.", "A similar one: 0.7, 0.07, 0.77 in descending order is 0.77, 0.7, 0.07.")]
