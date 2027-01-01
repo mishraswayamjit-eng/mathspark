@@ -87,9 +87,11 @@ export function RetryNudge({
         <p className="flex-1 min-w-0 font-display text-title tab:text-heading text-[color:var(--practice-line-retry)] leading-snug">{line}</p>
       </div>
 
-      {/* The first hint. From 1180px the working pane beside the question shows the
-          same hint (a miss opens it there), so it is not repeated here. */}
-      {question.hint1 ? <div className="min-[1180px]:hidden"><HintNote text={question.hint1} /></div> : null}
+      {/* The first hint, on a phone only. From `tab` (700px) the working pane
+          (WorkPaneDock: under the question on a tablet held upright, beside it from
+          1180px) shows the same hint, since a miss opens it there, so it is not
+          repeated here. Guarded by src/components/practice/__tests__/retryHintOnce.test.ts. */}
+      {question.hint1 ? <div className="tab:hidden"><HintNote text={question.hint1} /></div> : null}
 
       <p className="text-body font-extrabold text-ink leading-snug">
         Try again: tap a different answer.
