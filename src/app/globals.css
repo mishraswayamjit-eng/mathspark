@@ -477,11 +477,16 @@ button {
      right end and the button docks in it, inside the bar, so it covers neither
      the bar's buttons nor anything above the bar;
    - any other bar fixed to the bottom (data-sticky-bar) lifts the button above
-     it, and the page reserves that height as well.
+     it, and the page reserves that height as well;
+   - --shell-fab-lane is the width the button takes at the screen's right edge.
+     A control in the middle of a page that would otherwise reach under the
+     button as the page scrolls (Profile's "Send my progress") keeps that much
+     room on its right, less its own distance from the edge.
    From `tab` the button is hidden (the rail has "Ask Sparky"): nothing applies. */
 @media (max-width: 699.98px) {
   [data-look]:has([data-sparky-fab]) {
     --shell-fab: 84px;   /* the 60px button, its 12px lift, a 12px gap */
+    --shell-fab-lane: 84px; /* the 60px button, 16px from the edge, an 8px gap */
     --fab-lift: 12px;
   }
   [data-look]:has([data-sparky-fab]):has([data-sticky-bar="dock"]) {

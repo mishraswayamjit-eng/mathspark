@@ -520,7 +520,12 @@ export function ParentEmailCard({
         </div>
       ) : null}
       {contact.email ? (
-        <div className="mt-3">
+        // On a phone, kept clear of the floating Ask Sparky button's lane at the
+        // right edge (--shell-fab-lane, 0 where the button is not shown), less the
+        // 34px this card's content already sits from the edge (page 16px, the
+        // card's 2px outline and 16px padding), so the page can never scroll it
+        // under the button.
+        <div className="mt-3 mr-[max(0px,calc(var(--shell-fab-lane,0px)_-_34px))]">
           <SendProgressButton />
         </div>
       ) : null}
