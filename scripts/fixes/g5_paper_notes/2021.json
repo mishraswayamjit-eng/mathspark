@@ -1,0 +1,502 @@
+{
+ "EXT_G5_FP_2021_002": {
+  "key": "B",
+  "options": {
+   "A": "20% Profit",
+   "B": "25% Profit",
+   "C": "20% Loss",
+   "D": "40% Profit"
+  },
+  "notes": {
+   "A": "This works out the profit on the selling price: 100 ÷ 500 × 100 = 20. Profit percent is worked out on the cost price, Rs.400.",
+   "B": "Yes! The cost is 200 × 2 = 400 rupees, the sales 500 × 1 = 500 rupees, and 100 ÷ 400 × 100 = 25, a 25% profit.",
+   "C": "He sold for more than he paid, Rs.500 against Rs.400, so it is a profit, not a loss.",
+   "D": "Check it: 40% of 400 = 160 rupees, but his profit is only 500 − 400 = 100 rupees."
+  },
+  "calc": {
+   "A": [
+    "100 ÷ 500 × 100 = 20"
+   ],
+   "B": [
+    "200 × 2 = 400",
+    "500 × 1 = 500",
+    "100 ÷ 400 × 100 = 25"
+   ],
+   "D": [
+    "40% of 400 = 160",
+    "500 − 400 = 100"
+   ]
+  },
+  "slip": [
+   "A"
+  ]
+ },
+ "EXT_G5_FP_2021_004": {
+  "key": "B",
+  "options": {
+   "A": "3116365",
+   "B": "901351",
+   "C": "11111",
+   "D": "8790321"
+  },
+  "notes": {
+   "A": "Here (3 + 1 + 3 + 5) − (1 + 6 + 6) = 12 − 13 = −1, not 0 or 11, so it is not divisible by 11.",
+   "B": "Yes! (9 + 1 + 5) − (0 + 3 + 1) = 15 − 4 = 11, and 901351 = 11 × 81941.",
+   "C": "Alternate digits give 1 + 1 + 1 = 3 and 1 + 1 = 2, a difference of 1. Being made of 1s is not enough.",
+   "D": "Here (8 + 9 + 3 + 1) − (7 + 0 + 2) = 21 − 9 = 12, which is not 0, 11 or 22."
+  },
+  "calc": {
+   "A": [
+    "(3 + 1 + 3 + 5) − (1 + 6 + 6) = 12 − 13 = −1"
+   ],
+   "B": [
+    "(9 + 1 + 5) − (0 + 3 + 1) = 15 − 4 = 11",
+    "901351 = 11 × 81941"
+   ],
+   "C": [
+    "1 + 1 + 1 = 3",
+    "1 + 1 = 2"
+   ],
+   "D": [
+    "(8 + 9 + 3 + 1) − (7 + 0 + 2) = 21 − 9 = 12"
+   ]
+  }
+ },
+ "EXT_G5_FP_2021_005": {
+  "key": "B",
+  "options": {
+   "A": "55",
+   "B": "59",
+   "C": "63",
+   "D": "67"
+  },
+  "notes": {
+   "A": "This is the 11th term: 15 + 10 × 4 = 55. The 12th term is 11 jumps of 4 after 15.",
+   "B": "Yes! The jump is 19 − 15 = 4, and the 12th term is 15 + 11 × 4 = 59.",
+   "C": "This adds 12 jumps: 15 + 12 × 4 = 63. The first term needs no jump, so the 12th term is only 11 jumps after 15.",
+   "D": "This is too far along. The 12th term is 15 plus 11 jumps of 4, since the first term has no jump before it."
+  },
+  "calc": {
+   "A": [
+    "15 + 10 × 4 = 55"
+   ],
+   "B": [
+    "19 − 15 = 4",
+    "15 + 11 × 4 = 59"
+   ],
+   "C": [
+    "15 + 12 × 4 = 63"
+   ]
+  },
+  "slip": [
+   "A",
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2021_006": {
+  "key": "D",
+  "options": {
+   "A": "(65 − y)°",
+   "B": "(25 + y)°",
+   "C": "(y − 65)°",
+   "D": "(65 + y)°"
+  },
+  "notes": {
+   "A": "This takes away 25 and then takes away y, but the whole bracket (25 − y) is taken from 90. Taking away \"− y\" adds y.",
+   "B": "Check it: (25 − y) + (25 + y) = 50, not 90. Complementary angles add up to 90°.",
+   "C": "Check it: add this to (25 − y) and the y's cancel, leaving a total below zero, not 90. Work out 90 − (25 − y), minding the minus sign.",
+   "D": "Yes! 90 − (25 − y) = 90 − 25 + y = 65 + y, and (25 − y) + (65 + y) = 90."
+  },
+  "calc": {
+   "B": [
+    "(25 − y) + (25 + y) = 50"
+   ],
+   "D": [
+    "90 − (25 − y) = 90 − 25 + y = 65 + y",
+    "(25 − y) + (65 + y) = 90"
+   ]
+  }
+ },
+ "EXT_G5_FP_2021_007": {
+  "key": "D",
+  "options": {
+   "A": "66728",
+   "B": "68726",
+   "C": "86762",
+   "D": "68762"
+  },
+  "notes": {
+   "A": "Here the two 6s are worth 60000 and 6000: one is only 10 times the other.",
+   "B": "Here the two 6s are worth 60000 and 6: one is 10000 times the other, not 1000 times.",
+   "C": "Here the two 6s are worth 6000 and 60: one is only 100 times the other.",
+   "D": "Yes! The two 6s are worth 60000 and 60, and 60000 ÷ 60 = 1000."
+  },
+  "calc": {
+   "D": [
+    "60000 ÷ 60 = 1000"
+   ]
+  }
+ },
+ "EXT_G5_FP_2021_013": {
+  "key": "D",
+  "options": {
+   "A": "9",
+   "B": "7",
+   "C": "16",
+   "D": "15"
+  },
+  "notes": {
+   "A": "This is 8 + 1 = 9, as if 4x were the same as 2x + 1. But 4x is double 2x: find 2x first, then double it.",
+   "B": "This is 2x: 8 − 1 = 7. The question asks for 4x + 1, so double 2x to get 4x, then add 1.",
+   "C": "This doubles all of 2x + 1: 2 × 8 = 16. That doubles the 1 as well, but 4x + 1 has only one 1.",
+   "D": "Yes! Taking 1 from both sides leaves 2x as 8 − 1 = 7, so 4x is 2 × 7 = 14, and 4x + 1 = 15."
+  },
+  "calc": {
+   "A": [
+    "8 + 1 = 9"
+   ],
+   "B": [
+    "8 − 1 = 7"
+   ],
+   "C": [
+    "2 × 8 = 16"
+   ],
+   "D": [
+    "8 − 1 = 7",
+    "2 × 7 = 14",
+    "4x + 1 = 15"
+   ]
+  },
+  "slip": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2021_015": {
+  "key": "C",
+  "options": {
+   "A": "1/6",
+   "B": "−1",
+   "C": "−6/5",
+   "D": "1"
+  },
+  "notes": {
+   "A": "Work out the top on its own first: 3 × (−2) is negative. The bottom, x − y, is positive, so the whole fraction must be negative.",
+   "B": "Check the bottom: x − y = 3 − (−2) = 3 + 2 = 5, because taking away a negative number adds. Then divide the top, 3 × (−2), by it.",
+   "C": "Yes! The top is 3 × (−2) = −6 and the bottom is 3 − (−2) = 5, so the value is −6/5.",
+   "D": "The top, 3 × (−2), is a negative number, and the bottom, x − y, is positive. So the fraction must be negative."
+  },
+  "calc": {
+   "B": [
+    "x − y = 3 − (−2) = 3 + 2 = 5"
+   ],
+   "C": [
+    "3 × (−2) = −6",
+    "3 − (−2) = 5"
+   ]
+  }
+ },
+ "EXT_G5_FP_2021_025": {
+  "key": "A",
+  "options": {
+   "A": "68",
+   "B": "51",
+   "C": "87",
+   "D": "None of these"
+  },
+  "notes": {
+   "A": "Yes! The gaps are prime numbers, so 27 + 11 = 38, 38 + 13 = 51 and 51 + 17 = 68.",
+   "B": "51 is the 7th term: 38 + 13 = 51. One more gap, the next prime 17, takes you to the 8th.",
+   "C": "This goes past the 8th term. 10 is the 1st term, so count the terms as you add each prime gap.",
+   "D": "One of the numbers does fit. The gaps 2, 3, 5, 7 are prime numbers, so the next gaps are 11, 13, 17: keep adding to reach the 8th term."
+  },
+  "calc": {
+   "A": [
+    "27 + 11 = 38",
+    "38 + 13 = 51",
+    "51 + 17 = 68"
+   ],
+   "B": [
+    "38 + 13 = 51"
+   ]
+  },
+  "slip": [
+   "B"
+  ]
+ },
+ "EXT_G5_FP_2021_026": {
+  "key": "D",
+  "options": {
+   "A": "3",
+   "B": "18",
+   "C": "12",
+   "D": "9"
+  },
+  "notes": {
+   "A": "444 is even, but its digit sum is 4 + 4 + 4 = 12, which is not a multiple of nine. Both 2 and nine must divide the number.",
+   "B": "Eighteen 4s do work, but that is not the fewest. The digit sum, 4 times the number of 4s, must be a multiple of nine: find the smallest count.",
+   "C": "Twelve 4s give a digit sum of 4 × 12 = 48, which is not a multiple of nine.",
+   "D": "Yes! Nine 4s give a digit sum of 4 × 9 = 36, a multiple of 9, and the number is even, so 18 divides it."
+  },
+  "calc": {
+   "A": [
+    "4 + 4 + 4 = 12"
+   ],
+   "C": [
+    "4 × 12 = 48"
+   ],
+   "D": [
+    "4 × 9 = 36"
+   ]
+  }
+ },
+ "EXT_G5_FP_2021_030": {
+  "key": "C",
+  "options": {
+   "A": "58",
+   "B": "16",
+   "C": "29",
+   "D": "47"
+  },
+  "notes": {
+   "A": "This is 13659 − 13601 = 58, the amount to add to reach the next multiple of 87. The question asks what to take away.",
+   "B": "Check it: 13601 − 16 = 13585, and 13585 ÷ 87 = 156 remainder 13. Divide 13601 by 87: the remainder is what to take away.",
+   "C": "Yes! 87 × 156 = 13572 is the biggest multiple of 87 below 13601, and 13601 − 13572 = 29.",
+   "D": "Check it: 13601 − 47 = 13554, and 13554 ÷ 87 = 155 remainder 69. Divide 13601 by 87: the remainder is what to take away."
+  },
+  "calc": {
+   "A": [
+    "13659 − 13601 = 58"
+   ],
+   "B": [
+    "13601 − 16 = 13585",
+    "13585 ÷ 87 = 156 remainder 13"
+   ],
+   "C": [
+    "87 × 156 = 13572",
+    "13601 − 13572 = 29"
+   ],
+   "D": [
+    "13601 − 47 = 13554",
+    "13554 ÷ 87 = 155 remainder 69"
+   ]
+  },
+  "slip": [
+   "A"
+  ]
+ },
+ "EXT_G5_FP_2021_031": {
+  "key": "B",
+  "options": {
+   "A": "5",
+   "B": "3",
+   "C": "17",
+   "D": "12"
+  },
+  "notes": {
+   "A": "Check it: 5 + 17 = 22, but 60 ÷ 5 = 12. The number plus 17 must equal 60 ÷ the number.",
+   "B": "Yes! 3 + 17 = 20 and 60 ÷ 3 = 20, so the number increased by 17 equals 60 times its reciprocal.",
+   "C": "Check it: 17 + 17 = 34, but 60 ÷ 17 is less than 4. The two results must be equal.",
+   "D": "Check it: 12 + 17 = 29, but 60 ÷ 12 = 5. The number plus 17 must equal 60 ÷ the number."
+  },
+  "calc": {
+   "A": [
+    "5 + 17 = 22",
+    "60 ÷ 5 = 12"
+   ],
+   "B": [
+    "3 + 17 = 20",
+    "60 ÷ 3 = 20"
+   ],
+   "C": [
+    "17 + 17 = 34"
+   ],
+   "D": [
+    "12 + 17 = 29",
+    "60 ÷ 12 = 5"
+   ]
+  }
+ },
+ "EXT_G5_FP_2021_032": {
+  "key": "D",
+  "options": {
+   "A": "2704",
+   "B": "3364",
+   "C": "3136",
+   "D": "2916"
+  },
+  "notes": {
+   "A": "Find the number first: one third of one fourth is 1/12, and 1/12 of the number is 15. Then take 3/10 of it and square that.",
+   "B": "Check the number: 1/12 of it is 15, so it is 12 × 15 = 180. Now take 3/10 of 180 and square it.",
+   "C": "Square the right thing: first find the number, then three tenths of it, and only then multiply that by itself.",
+   "D": "Yes! The number is 12 × 15 = 180, three tenths of it is 54, and 54 × 54 = 2916."
+  },
+  "calc": {
+   "B": [
+    "12 × 15 = 180"
+   ],
+   "D": [
+    "12 × 15 = 180",
+    "54 × 54 = 2916"
+   ]
+  }
+ },
+ "EXT_G5_FP_2021_033": {
+  "key": "A",
+  "options": {
+   "A": "1912.5 km",
+   "B": "1812.5 km",
+   "C": "1952.5 km",
+   "D": "1932.5 km"
+  },
+  "notes": {
+   "A": "Yes! 2 h 30 min is 9000 seconds, and 212.5 × 9000 = 1912500 metres, which is 1912.5 km.",
+   "B": "Multiply the speed by the time in seconds: 212.5 × 9000 metres. Split it as 212.5 × 9, then × 1000, to keep the sum easy.",
+   "C": "Find the time first: 6:20 p.m. to 8:50 p.m. is 2 h 30 min, which is 9000 seconds. Then multiply by 212.5 metres each second.",
+   "D": "Check the last steps: 212.5 × 9000 gives metres. Work out 212.5 × 9 carefully, then remember 1000 m make 1 km."
+  },
+  "calc": {
+   "A": [
+    "212.5 × 9000 = 1912500"
+   ]
+  }
+ },
+ "EXT_G5_FP_2021_034": {
+  "key": "C",
+  "options": {
+   "A": "16% p.a.",
+   "B": "15% p.a.",
+   "C": "14% p.a.",
+   "D": "17% p.a."
+  },
+  "notes": {
+   "A": "Check it: 18000 × 16 × 3 ÷ 100 = 8640 rupees of interest, but he paid only 25560 − 18000 = 7560 in interest.",
+   "B": "Check it: at 15% the interest would be 18000 × 15 × 3 ÷ 100 = 8100 rupees, more than the 7560 he paid.",
+   "C": "Yes! The interest is 25560 − 18000 = 7560, and 7560 × 100 ÷ (18000 × 3) = 14, so the rate is 14% a year.",
+   "D": "Check it: 18000 × 17 × 3 ÷ 100 = 9180 rupees of interest, far more than the 7560 he paid."
+  },
+  "calc": {
+   "A": [
+    "18000 × 16 × 3 ÷ 100 = 8640",
+    "25560 − 18000 = 7560"
+   ],
+   "B": [
+    "18000 × 15 × 3 ÷ 100 = 8100"
+   ],
+   "C": [
+    "25560 − 18000 = 7560",
+    "7560 × 100 ÷ (18000 × 3) = 14"
+   ],
+   "D": [
+    "18000 × 17 × 3 ÷ 100 = 9180"
+   ]
+  }
+ },
+ "EXT_G5_FP_2021_035": {
+  "key": "D",
+  "options": {
+   "A": "2 1/18",
+   "B": "3 1/6",
+   "C": "3 3/10",
+   "D": "5 1/10"
+  },
+  "notes": {
+   "A": "Find the first bracket in sixtieths: (30 − 15 + 12 − 10)/60 = 17/60. Then find the second bracket and divide by it.",
+   "B": "Check the second bracket in ninetieths: 36 − 50 + 54 − 35, keeping each sign. Then divide the first bracket by it.",
+   "C": "Dividing by a small fraction gives a big result. Check both brackets again; dividing by 1/18 is the same as multiplying by 18.",
+   "D": "Yes! The brackets are 17/60 and 1/18, and 17/60 × 18 = 306/60 = 51/10, which is 5 1/10."
+  },
+  "calc": {
+   "A": [
+    "(30 − 15 + 12 − 10)/60 = 17/60"
+   ],
+   "D": [
+    "17/60 × 18 = 306/60 = 51/10"
+   ]
+  }
+ },
+ "EXT_G5_FP_2021_036": {
+  "key": "A",
+  "options": {
+   "A": "0.000002",
+   "B": "0.000004",
+   "C": "0.00002",
+   "D": "0.004"
+  },
+  "notes": {
+   "A": "Yes! 324 = 18 × 18, so 0.000324 is a perfect square, and 0.000326 − 0.000324 = 0.000002.",
+   "B": "Check it: 0.000326 − 0.000004 = 0.000322, which is not a perfect square. Think of 326 millionths: which perfect square is just below 326?",
+   "C": "Count the decimal places: this is 0.000020, twenty millionths. The perfect square just below 326 millionths is much closer than that.",
+   "D": "0.004 is bigger than 0.000326 itself, so it cannot be taken away. Count the decimal places carefully."
+  },
+  "calc": {
+   "A": [
+    "324 = 18 × 18",
+    "0.000326 − 0.000324 = 0.000002"
+   ],
+   "B": [
+    "0.000326 − 0.000004 = 0.000322"
+   ]
+  }
+ },
+ "EXT_G5_FP_2021_038": {
+  "key": "D",
+  "options": {
+   "A": "320",
+   "B": "360",
+   "C": "400",
+   "D": "None of these"
+  },
+  "notes": {
+   "A": "Check it: 320 pieces need 320 ÷ 8 = 40 metres, but he has only 37.5 metres.",
+   "B": "Check it: 360 pieces need 360 ÷ 8 = 45 metres, but he has only 37.5 metres.",
+   "C": "Check it: 400 pieces need 400 ÷ 8 = 50 metres, but he has only 37.5 metres.",
+   "D": "Yes! 37.5 × 8 = 300 pieces, and 300 is not one of the other three choices."
+  },
+  "calc": {
+   "A": [
+    "320 ÷ 8 = 40"
+   ],
+   "B": [
+    "360 ÷ 8 = 45"
+   ],
+   "C": [
+    "400 ÷ 8 = 50"
+   ],
+   "D": [
+    "37.5 × 8 = 300"
+   ]
+  }
+ },
+ "EXT_G5_FP_2021_039": {
+  "key": "D",
+  "options": {
+   "A": "504",
+   "B": "536",
+   "C": "544",
+   "D": "548"
+  },
+  "notes": {
+   "A": "Check it: 504 ÷ 54 = 9 remainder 18, not 8. Find the LCM of 12, 15, 20 and 54 first, then add the remainder.",
+   "B": "Check it: 536 ÷ 12 = 44 remainder 8, but 536 ÷ 15 = 35 remainder 11. The remainder must be 8 every time.",
+   "C": "Check it: 544 ÷ 12 = 45 remainder 4, not 8. The number is 8 more than the LCM of 12, 15, 20 and 54.",
+   "D": "Yes! The LCM of 12, 15, 20 and 54 is 540, and 540 + 8 = 548 leaves 8 over for each of them."
+  },
+  "calc": {
+   "A": [
+    "504 ÷ 54 = 9 remainder 18"
+   ],
+   "B": [
+    "536 ÷ 12 = 44 remainder 8",
+    "536 ÷ 15 = 35 remainder 11"
+   ],
+   "C": [
+    "544 ÷ 12 = 45 remainder 4"
+   ],
+   "D": [
+    "540 + 8 = 548"
+   ]
+  }
+ }
+}
