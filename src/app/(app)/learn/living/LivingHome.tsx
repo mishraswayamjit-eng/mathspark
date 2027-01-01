@@ -11,11 +11,12 @@ import { useStudent } from '@/components/shell/StudentProvider';
 import { topicFamilyClasses } from '@/data/topicColors';
 import { labelAsLatex, livingLessonHref } from '@/lib/living/showcase';
 import { animatedLine, withCommas, type LivingHubData, type LivingHubTopic } from '@/lib/livingHub';
+import { gradesLabel, livingOpenTo } from '@/lib/living/grades';
 import { readWatched } from './watched';
 
 /**
- * The Living Maths home: what it is in one line, then every Grade 5 topic that has
- * animated explanations, grouped by topic family (the Learn tab's order). Each topic
+ * The Living Maths home: what it is in one line, then every topic of the child's grade
+ * that has animated explanations, grouped by topic family (the Learn tab's order). Each topic
  * row says how many of its questions have one and opens a real lesson for it ("Watch
  * one": the first lesson not yet watched on this device). The ticks are kept on this
  * device only. Nothing here is scored or saved.
@@ -23,8 +24,9 @@ import { readWatched } from './watched';
  * Phone: the note, then the families in one column. From `tab`: the topics two to a
  * row under each family heading.
  *
- * The data comes from the server (src/lib/livingHub.ts over the availability map), so
- * this screen only knows the child's grade and the device's ticks.
+ * The data comes from the server (src/lib/livingHub.ts over the availability map): one
+ * list per grade Living Maths is open to (LIVING_GRADES, default Grade 5). This screen
+ * picks the child's grade's list and knows only that and the device's ticks.
  */
 
 /** A row's maths, drawn the way the rest of the app draws maths (KaTeX). */
@@ -38,7 +40,14 @@ export function MathsLabel({ label }: { label: string }) {
 }
 
 export interface LivingHomeProps {
-  data: LivingHubData;
+  /** One list per open grade, smallest grade first (never empty). */
+  hubs: LivingHubData[];
+}
+
+/** The list to show: the child's grade's; before the child is known, Grade 5's (else the first). */
+export function hubForGrade(hubs: LivingHubData[], grade: number | null): LivingHubData | null {
+  if (grade !== null) return hubs.find((h) => h.grade === grade) ?? null;
+  return hubs.find((h) => h.grade === 5) ?? hubs[0] ?? null;
 }
 
 function TopicRow({ topic, watched }: { topic: LivingHubTopic; watched: string[] }) {
@@ -64,7 +73,7 @@ function TopicRow({ topic, watched }: { topic: LivingHubTopic; watched: string[]
   );
 }
 
-export default function LivingHome({ data }: LivingHomeProps) {
+export default function LivingHome({ hubs }: LivingHomeProps) {
   const { student } = useStudent();
   const [watched, setWatched] = useState<string[]>([]);
   const studentId = student ? student.id : null;
@@ -75,11 +84,13 @@ export default function LivingHome({ data }: LivingHomeProps) {
     setWatched(readWatched(studentId));
   }, [studentId]);
 
-  // The lessons are Grade 5 questions; other grades get theirs later.
-  if (student && student.grade !== 5) {
+  // Only the open grades have lessons; other grades get theirs later.
+  const grades = hubs.map((h) => h.grade);
+  const data = hubForGrade(hubs, student ? student.grade : null);
+  if (!data || (student && !livingOpenTo(student.grade, grades))) {
     return (
       <EmptyState
-        title="Living Maths is for Grade 5 just now"
+        title={`Living Maths is for ${gradesLabel(grades)} just now`}
         line="Lessons for your grade are on the way. Your topics are ready for you!"
         action={{ label: 'Go to my topics', href: '/learn' }}
       />
@@ -97,7 +108,7 @@ export default function LivingHome({ data }: LivingHomeProps) {
       </Note>
 
       <p className="text-label font-bold text-ink-muted -mt-2" data-testid="living-total">
-        {withCommas(data.served)} Grade 5 questions have an animated explanation. When you practise, tap{' '}
+        {withCommas(data.served)}{` Grade ${data.grade} questions have an animated explanation. When you practise, tap`}{' '}
         <span className="text-ink">Explain it to me</span> to watch one.
       </p>
 

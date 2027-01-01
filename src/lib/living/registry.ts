@@ -10,14 +10,22 @@
  *
  * When several boards serve a chapter, they are tried in the order listed and the
  * first that makes a lesson wins. Nothing here calls a model, grades, or touches XP
- * or mastery. Pure: no React, no database (the caller passes the question in).
+ * or mastery. No React, no database (the caller passes the question in).
+ *
+ * Grades: a question is served only while its grade is open (LIVING_MATHS and
+ * LIVING_GRADES, read by `livingGrades()`; a caller may pass the grades instead).
+ * Grade 5 chapters are the boards' own. A Grade 4 topic borrows the boards of the
+ * Grade 5 chapter(s) in ./borrowed.ts: that changes only which boards are tried,
+ * never a truth check or the keyed-answer match.
  */
 
 import type { TeachBeat } from '@/lib/teach/types';
 import type { SceneBase } from './scene';
 import type { LivingLesson } from './lessonParts';
 import type { FlowScene } from './flow';
-import { FLOW_NODES, livingFromLesson } from './fromLesson';
+import { FLOW_NODES, livingFromLesson, livingGrades } from './fromLesson';
+import { gradeOfNode, livingOpenTo } from './grades';
+import { borrowedChapters } from './borrowed';
 import { sceneProblems } from './sceneChecks';
 import { ledgerLogic } from './ledger';
 import { barLogic } from './bar';
@@ -89,20 +97,62 @@ export function boardOf(scene: SceneBase): BoardLogic | undefined {
   return BOARDS.find((b) => b.board === name);
 }
 
-/** The Living lesson for a question in this chapter, from the first board that can make one. */
-export function livingLessonFor(
-  node: string,
-  questionId: string,
-  beats: TeachBeat[],
-  correctOptionText: string,
-): LivingLesson | null {
+/**
+ * The chapters whose boards are tried for a question in `node`, in order, with these grades
+ * open: the node itself when a board serves it (Grade 5), else the Grade 5 chapters it borrows
+ * (./borrowed.ts, Grade 4), and nothing when the node's grade is not open.
+ */
+export function boardChaptersFor(node: string, grades: readonly number[] = livingGrades()): readonly string[] {
+  if (!livingOpenTo(gradeOfNode(node), grades)) return [];
+  if (LIVING_NODES.has(node)) return [node];
+  return borrowedChapters(node);
+}
+
+/** True when some board may teach a question in this chapter with these grades open. */
+export function livingServesNode(node: string, grades: readonly number[] = livingGrades()): boolean {
+  return boardChaptersFor(node, grades).length > 0;
+}
+
+/** The Living lesson in one chapter, from the first of its boards that can make one. */
+function lessonInChapter(chapter: string, questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson | null {
   for (const b of BOARDS) {
-    if (!b.nodes.has(node)) continue;
-    const lesson = b.fromLesson(questionId, beats, correctOptionText, node);
+    if (!b.nodes.has(chapter)) continue;
+    const lesson = b.fromLesson(questionId, beats, correctOptionText, chapter);
     if (!lesson) continue;
     // Every board checks its own scenes; this is the last word before a child sees one.
     if (b.problems(lesson.scene).length > 0) continue;
     return lesson;
   }
   return null;
+}
+
+/**
+ * The Living lesson for a question in this chapter and the chapter whose boards made it
+ * (the node itself, or the Grade 5 chapter a Grade 4 topic borrowed), or null.
+ * `grades` defaults to the switches (LIVING_MATHS, LIVING_GRADES).
+ */
+export function livingLessonWithChapter(
+  node: string,
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+  grades: readonly number[] = livingGrades(),
+): { lesson: LivingLesson; chapter: string } | null {
+  for (const chapter of boardChaptersFor(node, grades)) {
+    const lesson = lessonInChapter(chapter, questionId, beats, correctOptionText);
+    if (lesson) return { lesson, chapter };
+  }
+  return null;
+}
+
+/** The Living lesson for a question in this chapter, from the first board that can make one. */
+export function livingLessonFor(
+  node: string,
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+  grades: readonly number[] = livingGrades(),
+): LivingLesson | null {
+  const found = livingLessonWithChapter(node, questionId, beats, correctOptionText, grades);
+  return found ? found.lesson : null;
 }

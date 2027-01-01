@@ -2,8 +2,8 @@
 
 In every ask the right choice is written first; the build script rotates them.
 """
-from g4_gr4_equations_lib import (B, E, L, W, answer, balance, bars, both, choose, divide, fig, given, lesson, mark,
-                                  note, strike)
+from g4_gr4_equations_lib import (B, E, EQ, L, W, answer, balance, bars, both, choose, divide, fig, given, lesson, mark,
+                                  note, reach, strike)
 
 LESSONS = {}
 
@@ -37,6 +37,8 @@ LESSONS["Q_CH14_018"] = lesson([
       given("l1", "8 + ? = 23")),
     B("Look at the bar. The whole bar is 23. One part is 8. The other part is our mystery number.",
       bars("f1", (None, [(8, "8", "a"), (15, "?", "unknown")], "23"))),
+    EQ("In maths we often use a letter for a mystery number. Let's call it n. Then 8, plus n, equals 23.",
+       "e1", "8 + n = 23"),
     B("How do we find the mystery part?",
       ask=choose(["23 take away 8", "23 plus 8", "23 times 8"], 0,
                  "The total is already 23. The mystery number is only one part of it, "
@@ -46,7 +48,7 @@ LESSONS["Q_CH14_018"] = lesson([
     B("So the number is 15.", answer("l4", "The number is 15", label=True), mark("l4", "15", "circle")),
     B("Let's check. 8 plus 15 is 23. It works!", W("l5", "8 + 15 = 23")),
     B("So when we know a total and one part, we take the part away from the total to find the other part."),
-])
+], "n", 15)
 
 # Seven times a number is 63.
 LESSONS["Q_CH14_019"] = lesson([
@@ -91,6 +93,8 @@ LESSONS["Q_CH14_021"] = lesson([
       given("g1", "Riya = twice brother + 3", label=True), given("g2", "Riya = 17", label=True)),
     B("Look at the bar. Riya's 17 years are made of two lots of her brother's age, and 3 more.",
       bars("f1", ("Riya", [(3, "brother", "unknown"), (3, "brother", "unknown"), (1.5, "3", "c")], "17"))),
+    EQ("Let's write it as an equation. Call the brother's age b. Then 2 b, plus 3, equals 17.",
+       "e1", "2b + 3 = 17"),
     B("We want the brother's age. Which piece do we deal with first?",
       ask=choose(["take away the 3", "halve 17 first", "add 3 to 17"], 0,
                  "The extra 3 is not part of the doubling. Take it off first. "
@@ -103,7 +107,7 @@ LESSONS["Q_CH14_021"] = lesson([
       W("l2", "14 ÷ 2 = 7"), answer("l3", "Brother = 7 years", label=True), mark("l3", "7", "circle")),
     B("Let's check. Twice 7 is 14, and 3 more is 17. That is Riya's age. It works!", W("l4", "2 × 7 + 3 = 17")),
     B("So work backwards: take off the extra years first, then halve."),
-])
+], "b", 7)
 
 # Aman spends ₹45 and is left with ₹78.
 LESSONS["Q_CH14_023"] = lesson([
@@ -111,6 +115,8 @@ LESSONS["Q_CH14_023"] = lesson([
       given("l1", "? − 45 = 78")),
     B("His money at first was in two parts: the 45 rupees he spent, and the 78 rupees he still has.",
       bars("f1", ("At first", [(4.5, "spent 45", "a"), (7.8, "left 78", "b")], "?"))),
+    EQ("Let's use a letter for his money at first: m. Then m, minus 45, equals 78.",
+       "e1", "m − 45 = 78"),
     B("Did Aman have more than 78 rupees at first, or less?",
       ask=choose(["more than 78", "less than 78"], 0,
                  "He spent some money and still has 78 rupees. So before spending, he must have had more than 78.")),
@@ -119,7 +125,7 @@ LESSONS["Q_CH14_023"] = lesson([
     B("So Aman had 123 rupees at first.", answer("l5", "₹123"), mark("l5", "₹123", "circle")),
     B("Let's check. 123 minus 45 is 78. That matches what he has left.", W("l6", "123 − 45 = 78")),
     B("So when something was spent or given away, add it back to what is left. That gives the start."),
-])
+], "m", 123)
 
 # Three consecutive numbers add up to 36; the smallest?
 LESSONS["Q_CH14_025"] = lesson([
@@ -127,12 +133,14 @@ LESSONS["Q_CH14_025"] = lesson([
       given("g1", "Three consecutive numbers add up to 36", label=True)),
     B("Think about the middle number. The smallest is 1 less than the middle. The largest is 1 more.",
       L("l1", "(middle − 1) + middle + (middle + 1) = 36")),
+    EQ("Let's write m for the middle number. The three numbers are m minus 1, m, and m plus 1, and together "
+       "they make 36.", "e1", "(m − 1) + m + (m + 1) = 36", {"m": 12}),
     B("Look: the minus 1 and the plus 1 cancel each other. So the total is just 3 times the middle number.",
       strike("l1", "− 1"), strike("l1", "+ 1"), L("l2", "3 × middle = 36")),
     B("So what is the middle number?",
       ask=choose(["12", "18", "33"], 0,
                  "3 times the middle number is 36. So the middle number is 36 divided by 3, which is 12.")),
-    B("36 divided by 3 is 12. So the middle number is 12.", W("l3", "36 ÷ 3 = 12")),
+    B("36 divided by 3 is 12. So the middle number is 12.", W("l3", "36 ÷ 3 = 12"), reach("r1", "m", 12)),
     B("Careful: 12 is the middle number. The question asks for the smallest. Which is it?",
       ask=choose(["11", "12", "13"], 0,
                  "The smallest number comes just before the middle one. Just before 12 is 11.")),
@@ -273,6 +281,8 @@ LESSONS["EXT_G4_WS2_CH14_008"] = lesson([
       given("g1", "Two consecutive numbers add up to 25", label=True)),
     B("So the bigger number is the smaller number, and 1 more.",
       bars("f1", ("Smaller", [(4, "?", "unknown")]), ("Bigger", [(4, "?", "unknown"), (1, "1", "c")]))),
+    EQ("Let's call the smaller number n. Then the bigger one is n plus 1. Together: n, plus n plus 1, "
+       "equals 25.", "e1", "n + (n + 1) = 25"),
     B("If we take that extra 1 away from 25, what is left?",
       ask=choose(["two equal numbers", "the smaller number", "the bigger number"], 0,
                  "Without the extra 1, the bigger number is the same as the smaller one. "
@@ -286,4 +296,4 @@ LESSONS["EXT_G4_WS2_CH14_008"] = lesson([
       answer("l3", "Smaller number = 12", label=True), mark("l3", "12", "circle")),
     B("Let's check. 12 plus 13 is 25. It works!", W("l4", "12 + 13 = 25")),
     B("So for two numbers in a row, take 1 off the total, then halve. That gives the smaller one."),
-])
+], "n", 12)

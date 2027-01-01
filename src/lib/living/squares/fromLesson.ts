@@ -387,7 +387,7 @@ const PERFECT = /^Perfect square: (.+)\?$/i;
  * not in 25 may be knocked out by its last two digits, and the options may come from a
  * label of the numbers alone when the lesson ends by writing the keyed one as r × r.
  */
-function whichOption(r: Read, loose = false): Candidate | null {
+function whichOption(r: Read, loose = false, bare = false): Candidate | null {
   let not = false;
   let options: number[] | null = null;
   const labels = r.lines.filter((l) => l.label && !after(l, r.answer));
@@ -423,7 +423,8 @@ function whichOption(r: Read, loose = false): Candidate | null {
       const at = r.lines.findIndex((l, j) => r.ideas[j]?.n === k && r.ideas[j]?.kind !== 'question');
       if (at < 0) return null;
       // The keyed square is worked out on a picture; the others are the lesson's bare facts.
-      const work = !not && keyedIs(r.correct, o);
+      // (`bare`, the Grade 4 pass: the lesson writes every square as a bare fact, so the scene does too.)
+      const work = !bare && !not && keyedIs(r.correct, o);
       settle.push({ option: i, as: 'lands', r: k, work, at });
       continue;
     }
@@ -822,6 +823,8 @@ function rootOfSumShape(r: Read): Candidate | null {
 }
 
 const whichLoose = (r: Read) => whichOption(r, true);
+/** Grade 4 pass only: the options settled with the lesson's bare facts ("8 × 8 = 64"), none worked on a picture. */
+const whichBare = (r: Read) => whichOption(r, false, true);
 const boundaryDigits = (r: Read) => boundary(r, true);
 const nearestGreatest = (r: Read) => nearest(r, true);
 
@@ -829,8 +832,72 @@ const SHAPES = [rootEquation, whichOption, gapBackwards, growSquare, nearest, bo
 /** Tried in turn when every shape above refuses (or none reads): the first that serves is used. */
 const SECOND = [rootFromStory, twoSquaresShape, rootOfSumShape, whichLoose, boundaryDigits, nearestGreatest];
 
+// ── The Grade 4 pass (design/living-maths/G4-PLAN.md, Phase 2) ──────────────
+
+/** Grade 4 question lines, put into the Grade 5 lessons' words (numbers never change). */
+const G4_WORDS: Array<[RegExp, (m: RegExpExecArray) => string]> = [
+  // "30 − ? = a perfect square  (smallest ?)"
+  [/^(\d+ [+−] \? = (?:a |the )?(?:perfect )?square(?: number)?)\s*\((?:smallest|least) \?\)$/i, (m) => m[1]],
+  // "150 children, biggest possible square. Left out = ?"
+  [/^(\d+) ([a-z]+), biggest possible square\. Left out = \?$/i, (m) => `${m[1]} ${m[2]}: left out = number of ${m[2]}`],
+  // "200 plants, all in a square. Extra plants needed = ?": every one is used, so we add up to a square.
+  [/^(\d+) [a-z]+, all in a square\. Extra [a-z]+ needed = \?$/i, (m) => `${m[1]} + ? = a perfect square`],
+  // "Only one is a perfect square. Use the last digits."
+  [/^Only one is a perfect square\.(?: Use the last digits\.)?$/i, () => 'Which is a perfect square?'],
+  // "Greatest two-digit perfect square = ?"
+  [/^(Greatest|Largest|Smallest|Least) (two|three|four)-digit perfect square = \?$/i, (m) => `${m[1]} ${DIGIT_WORDS[m[2].toLowerCase()]}-digit number that is a perfect square`],
+  // "64 tiles in a square. Tiles for the next bigger square?": the next square is one more row
+  // and one more column (the grow shape still needs the two squares to be n² and (n + 1)²).
+  [/^(.*\b(?:for the next bigger square|until the next perfect square)\b.*)$/i, (m) => `${m[1]} (a row and a column)`],
+];
+
+/**
+ * The lesson's lines as the Grade 4 pass reads them: question lines in Grade 5 words, and, when
+ * the lesson writes its answer as the number alone ("5") straight after the line that works it
+ * out ("30 − 25 = 5"), that line is read as the answer line.
+ */
+function g4Lines(lines: Line[], key: number): Line[] {
+  const out: Line[] = lines.map((l) => {
+    if (!l.label) return { ...l };
+    for (const [re, to] of G4_WORDS) {
+      const m = re.exec(l.text);
+      if (m) return { ...l, text: to(m) };
+    }
+    return { ...l };
+  });
+  const ai = out.findIndex((l) => l.answer);
+  if (ai > 0 && /^\d+$/.test(out[ai].text) && +out[ai].text === key) {
+    const prev = out[ai - 1];
+    const m = /= (\d+)$/.exec(prev.text);
+    if (!prev.label && m && +m[1] === key && !after(prev, out[ai])) {
+      out[ai - 1] = { ...prev, answer: true };
+      out.splice(ai, 1);
+    }
+  }
+  return out;
+}
+
+/**
+ * Tried only in gr5_squares (the chapter Grade 4 squares borrow), only after every Grade 5
+ * reading has refused or read nothing. Every Grade 5 shape and every truth rule stand.
+ */
+function g4Pass(r: Read): LivingLesson<SquareScene> | null {
+  const lines = g4Lines(r.lines, r.key);
+  const answer = lines.find((l) => l.answer);
+  if (!answer) return null;
+  if (lines.some((l) => !after(l, answer) && severalSquares(l.text))) return null;
+  const r4: Read = { ...r, lines, ideas: ideasOf(lines), answer };
+  for (const shape of [...SHAPES, ...SECOND, whichBare]) {
+    const c = shape(r4);
+    if (!c) continue;
+    const out = finish(r4, c);
+    if (typeof out !== 'string') return out;
+  }
+  return null;
+}
+
 /** How the board reads a lesson: the shape that read it, and the Living lesson or why it was refused. */
-export function squaresReading(questionId: string, beats: TeachBeat[], correctOptionText: string): { shape: string | null; lesson: LivingLesson<SquareScene> | null; why: string } {
+export function squaresReading(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): { shape: string | null; lesson: LivingLesson<SquareScene> | null; why: string } {
   const keyNums = numbersIn(correctOptionText);
   if (keyNums.length !== 1 || !Number.isInteger(keyNums[0]) || keyNums[0] < 0) return { shape: null, lesson: null, why: 'the key is not one whole number' };
   const lines = linesOf(beats);
@@ -861,9 +928,16 @@ export function squaresReading(questionId: string, beats: TeachBeat[], correctOp
     const out = finish(r, c);
     if (typeof out !== 'string') return { shape: shape.name, lesson: out, why: '' };
   }
+  if (node === G4_CHAPTER) {
+    const g4 = g4Pass(r);
+    if (g4) return { shape: 'grade4', lesson: g4, why: '' };
+  }
   return first;
 }
 
-export function squaresFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<SquareScene> | null {
-  return squaresReading(questionId, beats, correctOptionText).lesson;
+/** The chapter Grade 4 squares borrow (src/lib/living/borrowed.ts), where the Grade 4 pass runs. */
+const G4_CHAPTER = 'gr5_squares';
+
+export function squaresFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<SquareScene> | null {
+  return squaresReading(questionId, beats, correctOptionText, node).lesson;
 }

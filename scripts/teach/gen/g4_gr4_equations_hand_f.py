@@ -2,7 +2,7 @@
 
 In every ask the right choice is written first; the build script rotates them.
 """
-from g4_gr4_equations_lib import (B, L, W, answer, bars, choose, fig, given, group, lesson, mark, strike)
+from g4_gr4_equations_lib import (B, EQ, L, W, answer, bars, choose, fig, given, group, lesson, mark, strike)
 
 LESSONS = {}
 
@@ -57,6 +57,8 @@ LESSONS["G4A_EQUATIONS_023"] = lesson([
     B("Ravi has 4 times as many marbles as Sonu. Then each boy wins 5 more. Now Ravi has 3 times as many as Sonu. "
       "How many did Sonu have at first?",
       given("g1", "Ravi = 4 × Sonu. After + 5 each, Ravi = 3 × Sonu", label=True)),
+    EQ("We can write the story as an equation. Call Sonu's marbles at first s, so Ravi has 4 s. After 5 more each: "
+       "4 s, plus 5, equals 3 times, s plus 5.", "e1", "4s + 5 = 3(s + 5)"),
     B("This is tricky to solve straight away. So let's be detectives, and test a number in the story. "
       "Try Sonu with 5 marbles."),
     B("If Sonu had 5, Ravi had 4 times 5, which is 20. After winning 5 each, they have 10 and 25.",
@@ -74,7 +76,7 @@ LESSONS["G4A_EQUATIONS_023"] = lesson([
     B("Careful with 15 and 40. 15 is Sonu after winning, and 40 is Ravi at first. "
       "The question asks for Sonu at first."),
     B("So when a puzzle is hard to solve directly, test a number in the story, and check every clue."),
-])
+], "s", 10)
 
 # Mangoes: half and 1 more, twice; 3 left
 LESSONS["G4A_EQUATIONS_024"] = lesson([
@@ -101,6 +103,8 @@ LESSONS["G4A_EQUATIONS_024"] = lesson([
 LESSONS["G4A_EQUATIONS_025"] = lesson([
     B("Kavya gets 5 points for each round she wins, and loses 2 points for each round she loses. "
       "After 20 rounds she has 65 points.", given("g1", "Win: + 5. Lose: − 2. 20 rounds, 65 points", label=True)),
+    EQ("Let's call the rounds she wins w. Then she loses 20 minus w rounds. Her points: 5 w, minus 2 times, "
+       "20 minus w, equals 65.", "e1", "5w − 2(20 − w) = 65"),
     B("Let's pretend she won all 20 rounds. Then she would have 20 times 5 points. That is 100.",
       W("l1", "20 × 5 = 100")),
     B("But she has only 65. She is 35 points short of 100.", W("l2", "100 − 65 = 35")),
@@ -115,7 +119,7 @@ LESSONS["G4A_EQUATIONS_025"] = lesson([
     B("Let's check. 15 wins give 75 points. 5 losses take away 10. And 75 minus 10 is 65. It works!",
       W("l6", "15 × 5 = 75"), W("l7", "5 × 2 = 10"), W("l8", "75 − 10 = 65")),
     B("So pretend every round was a win. Then see how many points are missing, and what each loss costs."),
-])
+], "w", 15)
 
 # 2 pens + 3 pencils = ₹36; 2 pens + 5 pencils = ₹48
 LESSONS["G4A_EQUATIONS_026"] = lesson([
@@ -191,6 +195,8 @@ LESSONS["G4A_EQUATIONS_029"] = lesson([
     B("That means the number is the same distance from 36 as from 86. So it sits exactly in the middle.",
       fig("f1", {"kind": "numberLine", "min": 36, "max": 86, "step": 25, "tickLabels": "ends",
                  "points": [{"at": 61, "label": "?"}]})),
+    EQ("Let's call the number n. Its distance above 36 is n minus 36. Its distance below 86 is 86 minus n. "
+       "Those are equal: n minus 36 equals 86 minus n.", "e1", "n − 36 = 86 − n"),
     B("First, how far apart are 36 and 86?",
       ask=choose(["50", "122", "25"], 0,
                  "To find how far apart two numbers are, we subtract. 86 minus 36 is 50.")),
@@ -204,7 +210,7 @@ LESSONS["G4A_EQUATIONS_029"] = lesson([
     B("Let's check. 61 minus 36 is 25. And 86 minus 61 is 25. The same distance both ways!",
       W("l4", "61 − 36 = 25"), W("l5", "86 − 61 = 25")),
     B("So for a number halfway between two others, find the gap, halve it, and add it to the smaller one."),
-])
+], "n", 61)
 
 # Sum 12, product 35: the difference
 LESSONS["G4A_EQUATIONS_030"] = lesson([
@@ -270,6 +276,8 @@ LESSONS["G4A_EQUATIONS_032"] = lesson([
 LESSONS["G4A_EQUATIONS_033"] = lesson([
     B("Sunita is 30 and her daughter Pari is 6. In how many years will Sunita be exactly 3 times as old as Pari?",
       given("g1", "Sunita 30 years, Pari 6 years", label=True)),
+    EQ("Let's call the number of years y. Then Sunita will be 30 plus y, and Pari 6 plus y. "
+       "So 30 plus y equals 3 times, 6 plus y.", "e1", "30 + y = 3(6 + y)"),
     B("Here is the secret. Every year both of them get 1 year older. "
       "So the gap between their ages never changes."),
     B("The gap is 30 minus 6, which is 24 years. Now and always.", W("l1", "30 − 6 = 24")),
@@ -287,7 +295,7 @@ LESSONS["G4A_EQUATIONS_033"] = lesson([
     B("Let's check. In 6 years Sunita is 36 and Pari is 12. And 3 times 12 is 36. It works!",
       W("l5", "30 + 6 = 36"), W("l6", "3 × 12 = 36")),
     B("So in age puzzles, the gap between two people never changes. Use the gap to find the shares."),
-])
+], "y", 6)
 
 # The snail in the well
 LESSONS["G4A_EQUATIONS_034"] = lesson([

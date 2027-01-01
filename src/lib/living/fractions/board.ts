@@ -14,6 +14,7 @@ import type { BarPicture, FracLine, FractionsScene, Picture, PieceInk, Run, SymT
 export function tokenText(t: SymToken): string {
   if (t.kind === 'frac') return t.n + '/' + t.d;
   if (t.kind === 'num') return String(t.v);
+  if (t.kind === 'mixed') return t.w + ' ' + t.n + '/' + t.d;
   if (t.kind === 'name') return t.name;
   return t.op;
 }
@@ -27,6 +28,7 @@ export function tokensText(tokens: SymToken[]): string {
 export function tokenValue(t: SymToken, names?: Record<string, Q>): Q | null {
   if (t.kind === 'frac') return t.d > 0 ? R.q(t.n, t.d) : null;
   if (t.kind === 'num') return R.q(t.v);
+  if (t.kind === 'mixed') return t.d > 0 ? R.add(R.q(t.w), R.q(t.n, t.d)) : null;
   if (t.kind === 'name') return names?.[t.name] ?? null;
   return null;
 }

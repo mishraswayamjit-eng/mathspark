@@ -33,6 +33,7 @@
 
 import { add, cmp, eq, isZero, mul, q, sub, type Q } from '../build/rational';
 import { cursorsOf } from '../scene';
+import { claimG4, g4OpProblems, NEEDS_G4 } from './claimsG4';
 import { claimMore, NEEDS_MORE, totalParts } from './claimsMore';
 import { claimRound2, NEEDS_ROUND2, tornPartWedges } from './claimsRound2';
 import { claimRound3, NEEDS_ROUND3 } from './claimsRound3';
@@ -163,6 +164,7 @@ function check(scene: GeoScene, bad: (msg: string) => void): void {
         if (op.op === 'tear') for (const id of op.ids) { const it = itemById(scene, id); if (it?.kind !== 'wedge' || !it.to) bad(`${here}: ${id} cannot be torn off`); }
         if (op.op === 'swing') for (const id of op.ids) { if (itemById(scene, id)?.kind !== 'arm') bad(`${here}: ${id} cannot swing`); else if (!before?.shown.has(id)) bad(`${here}: ${id} swings before it is shown`); else if (before.swung.has(id)) bad(`${here}: ${id} swings twice`); }
         if (op.op === 'sweep' && itemById(scene, op.meter)?.kind !== 'meter') bad(`${here}: sweeps ${op.meter}, not a protractor`);
+        if (op.op === 'unroll' || op.op === 'cut') g4OpProblems(scene, op, before, state, here, bad);
         if (op.op === 'fill') {
           if (itemById(scene, op.meter)?.kind !== 'meter' || !before?.shown.has(op.meter)) bad(`${here}: fills a protractor that is not there`);
           for (const wid of op.wedges) if (itemById(scene, wid)?.kind !== 'wedge') bad(`${here}: fills with ${wid}, not a wedge`);
@@ -235,13 +237,14 @@ function check(scene: GeoScene, bad: (msg: string) => void): void {
     else if (c.kind === 'fits') claimFits(scene, c, bad);
     else if (c.kind === 'squares') claimSquares(scene, c, bad);
     else if (c.kind === 'walk') claimWalk(scene, c, bad);
-    else if (!claimRound2(scene, c, bad) && !claimRound3(scene, c, bad)) claimMore(scene, c, bad);
+    else if (!claimRound2(scene, c, bad) && !claimRound3(scene, c, bad) && !claimG4(scene, c, bad)) claimMore(scene, c, bad);
   }
   const needs: Partial<Record<GeoScene['kind'], string[]>> = {
     angles: ['sum'], angleSum: ['angles', 'sum'], rectArea: ['sides'], rectPerimeter: ['sides', 'walk'], triArea: ['sides', 'half', 'fits'],
     ...NEEDS_MORE,
     ...NEEDS_ROUND2,
     ...NEEDS_ROUND3,
+    ...NEEDS_G4,
   };
   const need = needs[scene.kind];
   if (!need) bad(`a scene of an unknown kind (${scene.kind})`);

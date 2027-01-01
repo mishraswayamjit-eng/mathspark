@@ -26,7 +26,7 @@ import type { FigureSpec } from '@/lib/figures/types';
 import type { TeachBeat } from '@/lib/teach/types';
 import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
 import { buildFractionsScene } from './build';
-import { fractionsProblems } from './checks';
+import { fractionsProblems, partWhole } from './checks';
 import { buildMoreScene } from './more';
 import type { FracQuestion, FractionsScene, NamedPart } from './types';
 
@@ -55,6 +55,9 @@ export function parseGiven(text: string): FracQuestion | null {
   if (m) return { shape: 'equivalent', x: { n: Number(m[1]), d: Number(m[2]) }, d: Number(m[3]) };
   m = new RegExp(`^${NUM}/${NUM} of ${NUM} = \\?$`).exec(t);
   if (m) return { shape: 'ofAmount', x: { n: Number(m[1]), d: Number(m[2]) }, total: Number(m[3]) };
+  // Grade 4 names what is counted: "3/5 of 25 sweets = ?".
+  m = new RegExp(`^${NUM}/${NUM} of ${NUM} ([a-z]{3,15}) = \\?$`).exec(t);
+  if (m) return { shape: 'ofAmount', x: { n: Number(m[1]), d: Number(m[2]) }, total: Number(m[3]), item: m[4] };
   m = new RegExp(`^([A-Z][a-z]{1,15}): ${NUM} ([a-z]{3,15}), gives away ${NUM}/${NUM}$`).exec(t);
   if (m) return { shape: 'setLeft', who: m[1], total: Number(m[2]), item: m[3], x: { n: Number(m[4]), d: Number(m[5]) } };
   return null;
@@ -71,7 +74,8 @@ const FR = (n: string, d: string) => ({ n: Number(n), d: Number(d) });
 export function parseMoreGiven(givens: string[], written: string[], opening: string): FracQuestion | null {
   const [a, b] = givens.map(tidy);
   if (!a) return null;
-  let m = new RegExp(`^Which is equal to ${NUM}/${NUM}\\?$`).exec(a);
+  // ("Which is equivalent to 3/4?" in Grade 4.)
+  let m = new RegExp(`^Which is (?:equal|equivalent) to ${NUM}/${NUM}\\?$`).exec(a);
   if (m && givens.length === 1) {
     const list = written.map(tidy).find((t) => /^\d{1,3}\/\d{1,3}(, +\d{1,3}\/\d{1,3}){1,4}$/.test(t));
     if (!list) return null;
@@ -80,6 +84,21 @@ export function parseMoreGiven(givens: string[], written: string[], opening: str
   }
   m = new RegExp(`^Lowest form of ${NUM}/${NUM} = \\?$`).exec(a);
   if (m && givens.length === 1) return { shape: 'lowest', x: FR(m[1], m[2]) };
+  // Grade 4 asks it plainly: "18/24 = ?", the opening saying it is to be made simpler.
+  m = new RegExp(`^${NUM}/${NUM} = \\?$`).exec(a);
+  if (m && givens.length === 1 && /\bsimpl|\blowest\b/i.test(opening)) return { shape: 'lowest', x: FR(m[1], m[2]) };
+  // A top bigger than the bottom, as a mixed number ("57/17 = ?"; the key says it is one).
+  if (m && givens.length === 1 && Number(m[1]) > Number(m[2])) return { shape: 'toMixed', x: FR(m[1], m[2]) };
+  // The same, counted in slices: "47 slices, 6 slices in each cake" is 47/6 cakes.
+  m = new RegExp(`^${NUM} ([a-z]{3,15}), ${NUM} \\2 in each ([a-z]{3,15})$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'toMixed', x: FR(m[1], m[3]), story: { item: m[2], whole: m[4] } };
+  // A mixed or whole number as one fraction: "3 2/5 = ?/5", "4 = ?/3"; or its top: "?/19 = 6 15/19".
+  m = new RegExp(`^${NUM} ${NUM}/${NUM} = \\?/${NUM}$`).exec(a);
+  if (m && givens.length === 1 && m[3] === m[4]) return { shape: 'toImproper', whole: Number(m[1]), n: Number(m[2]), d: Number(m[3]), ask: 'fraction' };
+  m = new RegExp(`^${NUM} = \\?/${NUM}$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'toImproper', whole: Number(m[1]), n: 0, d: Number(m[2]), ask: 'fraction' };
+  m = new RegExp(`^\\?/${NUM} = ${NUM} ${NUM}/${NUM}$`).exec(a);
+  if (m && givens.length === 1 && m[1] === m[4]) return { shape: 'toImproper', whole: Number(m[2]), n: Number(m[3]), d: Number(m[1]), ask: 'top' };
 
   // Missing numbers: "7/✻ + 2/✻ = 1", "3/□ + 5/□ + 6/□ = 2", "6 + □/8 = 7 3/8".
   const BOX = '[✻□]';
@@ -93,11 +112,13 @@ export function parseMoreGiven(givens: string[], written: string[], opening: str
   if (m && givens.length === 1) return { shape: 'repeat', x: FR(m[2], m[3]), times: 1 + m[4].split('+').length - 1, d: Number(m[5]) };
 
   // Between two fractions, with the choices the lesson writes; halfway between two points.
-  m = new RegExp(`^Greater than ${NUM}/${NUM} but less than ${NUM}/${NUM}\\?$`).exec(a);
+  // ("Which fraction is between 1/3 and 1/2?" in Grade 4.)
+  m = new RegExp(`^(?:Greater than ${NUM}/${NUM} but less than|Which fraction is between ${NUM}/${NUM} and) ${NUM}/${NUM}\\?$`).exec(a);
   if (m && givens.length === 1) {
     const list = written.map(tidy).find((t) => /^\d{1,3}\/\d{1,3}(, +\d{1,3}\/\d{1,3}){1,4}$/.test(t));
     if (!list) return null;
-    return { shape: 'between', lo: FR(m[1], m[2]), hi: FR(m[3], m[4]), options: list.split(/, +/).map((o) => FR(o.split('/')[0], o.split('/')[1])) };
+    const lo = m[1] !== undefined ? FR(m[1], m[2]) : FR(m[3], m[4]);
+    return { shape: 'between', lo, hi: FR(m[5], m[6]), options: list.split(/, +/).map((o) => FR(o.split('/')[0], o.split('/')[1])) };
   }
   m = new RegExp(`^A = ${NUM}/${NUM}, B = ${NUM}/${NUM}, ([A-Z]) is halfway\\. ([A-Z]) = \\?$`).exec(a);
   if (m && givens.length === 1 && m[5] === m[6] && m[5] !== 'A' && m[5] !== 'B') return { shape: 'midpoint', a: FR(m[1], m[2]), b: FR(m[3], m[4]), name: m[5] };
@@ -107,6 +128,13 @@ export function parseMoreGiven(givens: string[], written: string[], opening: str
   if (m && givens.length === 1) {
     const options = m[2].split(', ').map((o) => FR(o.split('/')[0], o.split('/')[1]));
     return { shape: 'extreme', pick: m[1] === 'Greatest' ? 'greatest' : 'smallest', options };
+  }
+
+  // Grade 4 writes the choices first: "2/3, 13/29, 11/15, 5/7. Smallest?" ("Largest?" is the greatest).
+  m = new RegExp(`^(${NUM}/${NUM}(?:, ${NUM}/${NUM}){1,3})\\. (Greatest|Largest|Smallest)\\?$`).exec(a);
+  if (m && givens.length === 1) {
+    const options = m[1].split(', ').map((o) => FR(o.split('/')[0], o.split('/')[1]));
+    return { shape: 'extreme', pick: m[m.length - 1] === 'Smallest' ? 'smallest' : 'greatest', options };
   }
 
   // "3/4, 5/6, 4/5. Greatest − smallest = ?".
@@ -143,7 +171,34 @@ export function parseMoreGiven(givens: string[], written: string[], opening: str
     return asked ? { shape: 'partsTotal', x: FR(m[1], m[2]), total: Number(m[3]), ask: asked[1] === 'denominator' ? 'bottom' : 'top' } : null;
   }
 
+  // What fraction is it? A part of a whole the question describes (Grade 4).
+  m = new RegExp(`^${NUM} hours = what fraction of a day\\?$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'partOf', how: { kind: 'day', hours: Number(m[1]) } };
+  m = new RegExp(`^${NUM} hours? ${NUM} minutes out of ${NUM} hours$`).exec(a);
+  if (m && givens.length === 1) return { shape: 'partOf', how: { kind: 'time', h: Number(m[1]), m: Number(m[2]), of: Number(m[3]) } };
+  m = new RegExp(`^${NUM} ([a-z]{3,15}) in all, ${NUM} ([a-z]{3,15})$`).exec(a);
+  if (m && givens.length === 1 && /\b(still|left)\b/.test(opening)) {
+    return { shape: 'partOf', how: { kind: 'left', all: Number(m[1]), done: Number(m[3]), item: m[2], doneWord: m[4] } };
+  }
+  // A row of letters ("R R B G R B ..."), the opening naming the colour asked for and its letter ("B is blue").
+  if (/^[A-Z]( [A-Z]){3,40}$/.test(a) && givens.length === 1) {
+    const asked = /What fraction of the ([a-z]{3,15}) (?:are|is) ([a-z]{3,15})\?/.exec(opening);
+    const letter = asked ? new RegExp(`\\b([A-Z]) is ${asked[2]}\\b`).exec(opening) : null;
+    if (asked && letter) return { shape: 'partOf', how: { kind: 'count', letters: a.split(' '), want: letter[1], item: asked[1], colour: asked[2] } };
+  }
+
   // A whole found from a part.
+  // Grade 4: "3/5 of the class = 18 girls" (the whole), "Read 2/7 of the book. 150 pages left." (the whole, from the rest).
+  m = new RegExp(`^${NUM}/${NUM} of the ([a-z]{3,15}) = ${NUM} ([a-z]{3,15})$`).exec(a);
+  if (m && givens.length === 1 && Number(m[1]) < Number(m[2])) {
+    return { shape: 'whole', d: Number(m[2]), shown: [], known: { n: Number(m[1]), value: Number(m[4]), rest: false }, ask: { kind: 'whole' } };
+  }
+  m = new RegExp(`^Read ${NUM}/${NUM} of the ([a-z]{3,15})\\. ${NUM} ([a-z]{3,15}) left\\.$`).exec(a);
+  if (m && givens.length === 1 && Number(m[1]) < Number(m[2])) {
+    const n = Number(m[1]);
+    const d = Number(m[2]);
+    return { shape: 'whole', d, shown: [{ label: 'read', n }], known: { n: d - n, value: Number(m[4]), rest: true }, ask: { kind: 'whole' } };
+  }
   m = new RegExp(`^${NUM}/${NUM} of a number = ${NUM}\\. Half of it = \\?$`).exec(a);
   if (m && givens.length === 1) return { shape: 'whole', d: Number(m[2]), shown: [], known: { n: Number(m[1]), value: Number(m[3]), rest: false }, ask: { kind: 'divide', by: 2 } };
   m = new RegExp(`^${NUM}/${NUM} full\\. ${NUM} litres more will fill it\\.$`).exec(a);
@@ -244,6 +299,16 @@ export function moreFigureAgrees(q: FracQuestion, spec: FigureSpec | undefined):
       return spec.kind === 'fractionBars' && spec.bars.every((b) => q.options.some((o) => o.d === b.parts));
     case 'repeat':
       return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.x.d);
+    case 'toMixed':
+      // Wholes and the left over, all in the question's pieces.
+      return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.x.d);
+    case 'toImproper':
+      return spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts === q.d);
+    case 'partOf': {
+      // Every bar the lesson draws is worth the part out of the whole (8 of 24 beside 1/3).
+      const pw = partWhole(q.how);
+      return !!pw && spec.kind === 'fractionBars' && spec.bars.every((b) => b.parts > 0 && b.shaded * pw.whole === pw.part * b.parts);
+    }
     case 'between':
     case 'midpoint': {
       // A number line counting in like pieces, with the two ends marked where they are.
@@ -305,6 +370,21 @@ export function figureAgrees(q: FracQuestion, spec: FigureSpec | undefined): boo
   }
 }
 
+/**
+ * A Grade 4 lesson names its answer in words ("Smallest: 13/29", "Largest: 19/20"). It agrees
+ * with the scene when the scene picks the same way and rings exactly that fraction, written
+ * exactly as the key.
+ */
+export function namedAnswerAgrees(scene: FractionsScene, answerRow: FractionsScene['lines'][number], lessonAnswer: string): boolean {
+  const q = scene.question;
+  if (q.shape !== 'extreme') return false;
+  const m = /^(Greatest|Largest|Smallest): (\d{1,3})\/(\d{1,3})$/.exec(tidy(lessonAnswer));
+  if (!m || (m[1] === 'Smallest') !== (q.pick === 'smallest')) return false;
+  const ringed = answerRow.ringAt ? answerRow.tokens[answerRow.ringAt.token] : undefined;
+  const named = `${m[2]}/${m[3]}`;
+  return !!ringed && ringed.kind === 'frac' && `${ringed.n}/${ringed.d}` === named && scene.answer.keyed === named;
+}
+
 export function fractionsFromLesson(
   questionId: string,
   beats: TeachBeat[],
@@ -346,6 +426,12 @@ export function fractionsFromLesson(
   for (let b = g.beat + 1; b < answered; b++) {
     if ((beats[b].board ?? []).some((op) => op.op === 'write' && op.tone !== 'given' && op.tone !== 'answer')) worked = true;
   }
+  // Working written in the answer's own beat, before the answer ("2/7 < 3/7 < 5/7 < 6/7", then "Largest: 6/7").
+  if (!worked) {
+    const ops = beats[answered].board ?? [];
+    const at = ops.findIndex((op) => op.op === 'write' && op.tone === 'answer');
+    if (ops.slice(0, at).some((op) => op.op === 'write' && op.tone !== 'given' && op.tone !== 'answer' && !op.label)) worked = true;
+  }
   if (!worked) return null;
 
   // The lesson's own answer line (the last one it writes) and its first figure.
@@ -365,7 +451,7 @@ export function fractionsFromLesson(
     ?? buildMoreScene({ id: questionId, title, question, keyed: correctOptionText, brace, lessonAnswer: answerLine });
   if (!scene) return null;
   const answerRow = scene.lines.find((l) => l.kind === 'answer');
-  if (!answerRow || tidy(answerRow.text) !== tidy(answerLine)) return null;
+  if (!answerRow || (tidy(answerRow.text) !== tidy(answerLine) && !namedAnswerAgrees(scene, answerRow, answerLine))) return null;
   if (fractionsProblems(scene).length > 0) return null;
   return assembleLesson(beats, scene, { beat: g.beat + 1, op: 0 });
 }

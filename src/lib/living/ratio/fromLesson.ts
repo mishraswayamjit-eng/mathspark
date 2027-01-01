@@ -25,6 +25,7 @@ import { answeredAt, assembleLesson, close, keyedIs, numbersIn, type LivingLesso
 import { ledgerValue, numbersOf } from '../bar/arith';
 import { buildBridge, buildInverse, buildThree, buildUnitary, type ChipSpec, type RowSpec, type UnitaryParams } from './build';
 import { ratioProblems } from './checks';
+import { G4_VARIATION_READERS } from './fromLessonG4';
 import { num } from './format';
 import { labelLines, mathsLines, mentions, nounAfter, nounsAfter, numberWord, q, questionText, re, startFor, storyText, givensBefore, N, type Line } from './read';
 import type { RatioScene } from './types';
@@ -762,7 +763,8 @@ const oneToMany: Reader = (ctx) => {
   return out;
 };
 
-const VARIATION_READERS: Reader[] = [bridge, threeWays, twoChanges, inverse, knownShare, unitary];
+// The Grade 4 readers (fromLessonG4.ts) come last, so nothing served before changes.
+const VARIATION_READERS: Reader[] = [bridge, threeWays, twoChanges, inverse, knownShare, unitary, ...G4_VARIATION_READERS];
 const PERCENTAGE_READERS: Reader[] = [oneToMany];
 
 // ── Splicing ─────────────────────────────────────────────────────────────────

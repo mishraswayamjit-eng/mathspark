@@ -212,8 +212,13 @@ stays deterministic. Specifically:
   hands back to the lesson's own ending); otherwise the normal lesson plays. A new board is
   new files plus one line in `BOARDS` and one in `BOARD_VIEWS`
   (`src/components/living/boardViews.tsx`); designs in `design/living-maths/boards/`.
-  Developer gallery: `/dev/living/boards?q=<question id>`. Kill switch: `LIVING_MATHS=off`.
-  Plan: `design/living-maths/SCALE-UP.md`.
+  Developer gallery: `/dev/living/boards?q=<question id>` (`&grade=4` for Grade 4's map).
+  Kill switch: `LIVING_MATHS=off` (every grade). Per grade: `LIVING_GRADES`, a comma-separated
+  list read only by `livingGrades()` in `src/lib/living/fromLesson.ts` (unset means `5`;
+  unknown grades and garbage are ignored). Grade 4 topics borrow the boards of the Grade 5
+  chapters in `src/lib/living/borrowed.ts`, only while `LIVING_GRADES` includes 4: borrowing
+  changes which boards are tried, never a truth check or the keyed-answer match. Grade 4 is
+  off by default. Plans: `design/living-maths/SCALE-UP.md`, `design/living-maths/G4-PLAN.md`.
 
 All LLM usage goes through the single `src/lib/llm/` seam and degrades gracefully
 (static fallback) when `ANTHROPIC_API_KEY` is unset.

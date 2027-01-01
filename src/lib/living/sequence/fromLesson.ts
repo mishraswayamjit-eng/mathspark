@@ -38,6 +38,7 @@ import { jumpAt, rulesFitting, theRule, tryMultiply, tryPrimes, type Term } from
 import { mixedRouteAgrees, readSequenceMixed } from './fromLessonMixed';
 import { builtRouteAgrees, readSequenceBuilt } from './fromLessonBuilt';
 import { offsetsRouteAgrees, readCountedPlace, readSequenceOffsets, type OffsetsRead } from './fromLessonOffsets';
+import { asWritten, g4Reading } from './fromLessonG4';
 import type { SequenceScene } from './types';
 
 /** Chapters (topic-tree nodes) whose questions get the general sequence reader. Grade 5 only for now (lead's ruling 6). */
@@ -97,8 +98,15 @@ function makeAny(questionId: string, beats: TeachBeat[], correctOptionText: stri
       try {
         return make(questionId, beats, correctOptionText, node, true);
       } catch (e3) {
-        if (e3 instanceof Refuse) throw new Refuse(`${e.message}; built: ${e2.message}${e3.message !== e.message ? '; primes: ' + e3.message : ''}`);
-        throw e3;
+        if (!(e3 instanceof Refuse)) throw e3;
+        const why = `${e.message}; built: ${e2.message}${e3.message !== e.message ? '; primes: ' + e3.message : ''}`;
+        // The Grade 4 pass (fromLessonG4.ts), last of all, so nothing served before changes.
+        try {
+          return asWritten(beats, make(questionId, g4Reading(beats), correctOptionText, node, false, { innerGrowing: true, diffRows: true }));
+        } catch (e4) {
+          if (e4 instanceof Refuse) throw new Refuse(`${why}; grade 4: ${e4.message}`);
+          throw e4;
+        }
       }
     }
   }
@@ -155,10 +163,10 @@ function makeBuilt(questionId: string, beats: TeachBeat[], correctOptionText: st
   return assembleLesson(beats, scene, start);
 }
 
-function make(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string, primes = false): LivingLesson<SequenceScene> {
+function make(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string, primes = false, g4: G4Reading = {}): LivingLesson<SequenceScene> {
   if (/none of these/i.test(correctOptionText)) refuse('the key is "None of these"');
   const mixed = node !== undefined && MIXED_SEQUENCE_NODES.has(node);
-  const { input, start } = mixed ? readSequenceMixed(questionId, beats) : readSequence(questionId, beats, primes);
+  const { input, start } = mixed ? readSequenceMixed(questionId, beats) : readSequence(questionId, beats, primes, g4);
   const answered = answeredAt(beats);
   if (answered <= start.beat) refuse('the lesson answers before it works');
   // Its own working (a row or a note) comes between the sequence line and the answer.
@@ -344,8 +352,21 @@ function targetFrom(text: string): number | null {
   return m ? ORDINAL_WORDS[m[1].toLowerCase()] : null;
 }
 
+/**
+ * Readings tried only by the Grade 4 pass (fromLessonG4.ts), after every Grade 5 reading has
+ * refused; all off by default, so a Grade 5 reading never changes.
+ *   innerGrowing  a growing pattern with one box hiding right after the first run of terms and
+ *                 printed terms after it ("2, 6, 12, 20, ?, 42, 56"): the terms after it check it;
+ *   diffRows      three or more rows that take one printed neighbour from the next ("1 − 0.50 =
+ *                 0.50") teach the jumps as a jumps row does.
+ */
+export interface G4Reading {
+  innerGrowing?: boolean;
+  diffRows?: boolean;
+}
+
 /** `primes`: number round three, the second pass in gr5_sequences only, where prime jumps may be read. */
-export function readSequence(questionId: string, beats: TeachBeat[], primes = false): SequenceRead {
+export function readSequence(questionId: string, beats: TeachBeat[], primes = false, g4: G4Reading = {}): SequenceRead {
   const answered = answeredAt(beats);
   if (answered < 0) refuse('the lesson never writes its answer');
   const writes = writesOf(beats).filter((w) => w.beat < answered);
@@ -440,7 +461,16 @@ export function readSequence(questionId: string, beats: TeachBeat[], primes = fa
     const ours = consecutive.slice(1).map((g, i) => abs(sub(g.value, consecutive[i].value)));
     if (listed.some((x) => !x) || listed.length !== ours.length || listed.some((x, i) => !eq(x!, ours[i]))) refuse('the lesson\'s jumps row is not our row of jumps');
   }
-  const growingTaught = !!jumpsRow || jumpNotes >= 3;
+  // Grade 4 pass only: rows "b − a = d" for printed neighbours a, b, each exactly true.
+  const diffRows = !g4.diffRows ? 0 : writes.filter((w) => {
+    const m = /^(\S+) − (\S+) = (\S+)$/.exec(w.text.trim());
+    if (!m) return false;
+    const [b, a, dd] = [parseTerm(m[1]), parseTerm(m[2]), parseTerm(m[3])];
+    if (!a || !b || !dd) return false;
+    const k = run!.items.findIndex((it, i) => i + 1 < run!.items.length && !it.gap && !run!.items[i + 1].gap && it.text === m[2] && run!.items[i + 1].text === m[1]);
+    return k >= 0 && eq(sub(b, a), dd);
+  }).length;
+  const growingTaught = !!jumpsRow || jumpNotes >= 3 || diffRows >= 3;
   const allWords = [line, ...otherWrites, ...says].join(' ');
   // A multiply rule the lesson states itself: "doubling", a row that multiplies by the ratio
   // ("3 × 2 = 6", "1 × 2 = 2" on the tops of quarters), or a "×2" note (lead's ruling 2, for multiply rules shown by only three terms).
@@ -478,7 +508,13 @@ export function readSequence(questionId: string, beats: TeachBeat[], primes = fa
     if (!found) refuse('no single rule fits every given term');
     if (found.rule.kind === 'growing') {
       const lastGiven = Math.max(...given.map((g) => g.pos));
-      if (gaps.some((p) => p < lastGiven)) refuse('growing with gaps inside');
+      if (gaps.some((p) => p < lastGiven)) {
+        // Grade 4 pass only: one box, right after the first run, and the terms after it check it.
+        let runLen = 0;
+        while (runLen < run.items.length && !run.items[runLen].gap) runLen++;
+        if (!g4.innerGrowing || gaps.length !== 1 || gaps[0] !== runLen + 1 || runLen < 4) refuse('growing with gaps inside');
+        return { input: { ...base, mode: 'growing', asked: gaps }, start };
+      }
       return { input: { ...base, mode: 'growing', asked: gaps }, start };
     }
     return { input: { ...base, mode: 'fill' }, start };

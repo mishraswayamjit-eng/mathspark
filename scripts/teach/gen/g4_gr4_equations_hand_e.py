@@ -2,8 +2,8 @@
 
 In every ask the right choice is written first; the build script rotates them.
 """
-from g4_gr4_equations_lib import (B, E, L, T, W, answer, balance, bars, both, choose, divide, given, lesson, mark,
-                                  note, strike)
+from g4_gr4_equations_lib import (B, E, EQ, L, T, W, answer, balance, bars, both, choose, divide, given, lesson, mark,
+                                  note, reach, strike)
 
 LESSONS = {}
 
@@ -13,6 +13,8 @@ LESSONS["G4A_EQUATIONS_006"] = lesson([
       given("g1", "Mother = 3 × Tara, mother = Tara + 24", label=True)),
     B("Think of Tara's age as 1 share. Her mother's age is 3 of those shares.",
       bars("f1", ("Tara", [(3, "1 share", "a")]), ("Mother", [(3, "1 share", "b")] * 3))),
+    EQ("Let's call Tara's age t. Her mother is 3 t, and she is also t plus 24. So 3 t equals t plus 24.",
+       "e1", "3t = t + 24"),
     B("How many shares more does the mother have than Tara?",
       ask=choose(["2 shares", "3 shares", "4 shares"], 0,
                  "The mother has 3 shares and Tara has 1. The difference is 3 take away 1, which is 2 shares.")),
@@ -27,12 +29,14 @@ LESSONS["G4A_EQUATIONS_006"] = lesson([
     B("Let's check. Her mother is 3 times 12, which is 36. And 36 minus 12 is 24. Both clues fit!",
       W("l4", "3 × 12 = 36"), W("l5", "36 − 12 = 24")),
     B("So when you know how many times bigger, and the gap, find how many shares the gap is. Then find one share."),
-])
+], "t", 12)
 
 # 5 pens, ₹100 paid, ₹35 back
 LESSONS["G4A_EQUATIONS_007"] = lesson([
     B("Sana buys 5 pens of the same price. She pays with a 100 rupee note and gets 35 rupees back.",
       given("g1", "5 pens: paid ₹100, got ₹35 back", label=True)),
+    EQ("Let's call the price of one pen p. The 5 pens cost 5 p, and with the 35 rupees she got back, that makes 100. "
+       "So 5 p, plus 35, equals 100.", "e1", "5p + 35 = 100"),
     B("How much did the 5 pens really cost?",
       ask=choose(["100 − 35", "100 + 35", "just 100"], 0,
                  "She handed over 100 rupees, but 35 rupees came back to her. So the shop kept 100 minus 35.")),
@@ -47,7 +51,7 @@ LESSONS["G4A_EQUATIONS_007"] = lesson([
     B("Let's check. 5 pens at 13 rupees cost 65. And 65 plus the 35 change makes 100. It works!",
       W("l5", "5 × 13 = 65"), W("l6", "65 + 35 = 100")),
     B("So first find what was really spent. Then share it among the things bought."),
-])
+], "p", 13)
 
 # Auto-rickshaw fare
 LESSONS["G4A_EQUATIONS_008"] = lesson([
@@ -55,6 +59,8 @@ LESSONS["G4A_EQUATIONS_008"] = lesson([
       "Imran pays 90 rupees.", given("g1", "₹30 first km, ₹12 each km after, paid ₹90", label=True)),
     B("So the fare has two parts: one special first kilometre, and then some ordinary kilometres.",
       bars("f1", (None, [(3, "first km: ₹30", "c"), (6, "other km: ₹12 each", "a")], "₹90"))),
+    EQ("Let's call the whole ride k kilometres. After the first one there are k minus 1 more, at 12 rupees each. "
+       "So 30, plus 12 times, k minus 1, equals 90.", "e1", "30 + 12(k − 1) = 90"),
     B("What should we do first with the 90 rupees?",
       ask=choose(["take away the ₹30", "divide by 12", "add the ₹30"], 0,
                  "The first kilometre has its own price, 30 rupees. Take that off first. "
@@ -70,7 +76,7 @@ LESSONS["G4A_EQUATIONS_008"] = lesson([
     B("Let's check. 30 rupees for the first kilometre, and 5 times 12, which is 60, for the rest. "
       "30 plus 60 is 90. It works!", W("l5", "30 + 5 × 12 = 90")),
     B("So take off the special first charge, divide the rest, and remember to count the first kilometre."),
-])
+], "k", 6)
 
 # ★ + ★ = 18, ★ + ▲ = 14
 _SH = {"★": 9, "▲": 5}
@@ -121,6 +127,8 @@ LESSONS["G4A_EQUATIONS_011"] = lesson([
     B("How many legs do the 6 cows have?",
       ask=choose(["24", "12", "6"], 0, "Each cow has 4 legs. 6 cows have 6 times 4 legs, and that is 24.")),
     B("6 times 4 is 24. So 24 of the legs belong to cows.", W("l1", "6 × 4 = 24")),
+    EQ("Let's call the number of hens h. The hens have 2 h legs. So 2 h, plus 24, equals 44.",
+       "e1", "2h + 24 = 44"),
     B("The rest are hens' legs. 44 minus 24 is 20.", W("l2", "44 − 24 = 20")),
     B("20 legs belong to hens. So how many hens are there?",
       ask=choose(["10", "20", "5"], 0,
@@ -130,7 +138,7 @@ LESSONS["G4A_EQUATIONS_011"] = lesson([
     B("Let's check. 10 hens have 20 legs. 6 cows have 24 legs. 20 plus 24 is 44. It works!",
       W("l5", "10 × 2 + 6 × 4 = 44")),
     B("So take out the legs you know about first. Then share the rest, 2 legs to each hen."),
-])
+], "h", 10)
 
 # Gopal is x; sister 3 years younger; ages add to 21. Which equation?
 LESSONS["G4A_EQUATIONS_012"] = lesson([
@@ -181,6 +189,8 @@ LESSONS["G4A_EQUATIONS_014"] = lesson([
       "On the right: 2 tins and an 18 kilogram weight.",
       given("g1", "5 tins + 3 kg = 2 tins + 18 kg", label=True), balance("f1", "5 tins + 3 kg", "2 tins + 18 kg")),
     B("A balance stays level if we take the same thing off both pans. Let's use that to get tins on one side only."),
+    EQ("First let's write the balance as an equation. Call the weight of one tin t. Then 5 t, plus 3, "
+       "equals 2 t, plus 18.", "e1", "5t + 3 = 2t + 18"),
     B("What can we take off both pans, to leave tins on the left only?",
       ask=choose(["2 tins from each pan", "5 tins from each pan", "2 tins from the left only"], 0,
                  "The right pan has only 2 tins, so 2 is the most we can take from both. "
@@ -196,12 +206,14 @@ LESSONS["G4A_EQUATIONS_014"] = lesson([
     B("Let's check. Left: 5 tins of 5, plus 3, makes 28. Right: 2 tins of 5, plus 18, also makes 28. Level!",
       W("l6", "5 × 5 + 3 = 28"), W("l7", "2 × 5 + 18 = 28")),
     B("So take the same tins off both pans, then the same weight. What is left tells you one tin."),
-])
+], "t", 5)
 
 # Asha 52 stickers, Bina 28: make them equal
 LESSONS["G4A_EQUATIONS_015"] = lesson([
     B("Asha has 52 stickers and Bina has 28. Asha gives some to Bina, so that both have the same number. "
       "How many does she give?", given("g1", "Asha 52 stickers, Bina 28 stickers", label=True)),
+    EQ("Let's call the stickers Asha gives s. Then she has 52 minus s, and Bina has 28 plus s. "
+       "They are equal: 52 minus s equals 28 plus s.", "e1", "52 − s = 28 + s"),
     B("When Asha gives stickers to Bina, no stickers are lost. So the total stays the same. 52 plus 28 is 80.",
       W("l1", "52 + 28 = 80")),
     B("At the end both girls have the same number. How many is that?",
@@ -217,13 +229,15 @@ LESSONS["G4A_EQUATIONS_015"] = lesson([
       "She gives only half of the gap, which is 12.", W("l5", "52 − 28 = 24")),
     B("So when things move between two people, find the total and share it equally. "
       "Then see how far each must move. Here it is 12."),
-])
+], "s", 12)
 
 # 10 vehicles, 34 wheels
 LESSONS["G4A_EQUATIONS_016"] = lesson([
     B("A parking lot has auto-rickshaws with 3 wheels and cars with 4 wheels. "
       "There are 10 vehicles and 34 wheels. How many cars?",
       given("g1", "10 vehicles, 34 wheels: autos 3, cars 4", label=True)),
+    EQ("Let's call the number of cars c. Then 10 minus c are auto-rickshaws. Counting wheels: 4 c, "
+       "plus 3 times, 10 minus c, equals 34.", "e1", "4c + 3(10 − c) = 34"),
     B("Here is a clever trick. Let's pretend all 10 vehicles are auto-rickshaws, and count the wheels."),
     B("If all 10 were auto-rickshaws, how many wheels would there be?",
       ask=choose(["30", "40", "34"], 0,
@@ -241,7 +255,7 @@ LESSONS["G4A_EQUATIONS_016"] = lesson([
     B("Let's check. 4 cars have 16 wheels. 6 auto-rickshaws have 18 wheels. 16 plus 18 is 34. It works!",
       W("l5", "4 × 4 = 16"), W("l6", "6 × 3 = 18"), W("l7", "16 + 18 = 34")),
     B("So pretend they are all the smaller kind, and count. The wheels that are missing tell you there are 4 cars."),
-])
+], "c", 4)
 
 # Jaya, Bala and Chitra's shells
 LESSONS["G4A_EQUATIONS_017"] = lesson([
@@ -250,6 +264,8 @@ LESSONS["G4A_EQUATIONS_017"] = lesson([
     B("Call Bala's shells 1 share. Jaya has 2 shares. Chitra has 1 share, and 5 more.",
       bars("f1", ("Bala", [(3, "1 share", "a")]), ("Jaya", [(3, "1 share", "b"), (3, "1 share", "b")]),
            ("Chitra", [(3, "1 share", "a"), (1.2, "5", "c")]))),
+    EQ("Let's call Bala's shells b. Jaya has 2 b, and Chitra has b plus 5. Together: b, plus 2 b, plus b plus 5, "
+       "equals 45.", "e1", "b + 2b + (b + 5) = 45"),
     B("How many shares are there altogether, not counting the extra 5?",
       ask=choose(["4 shares", "3 shares", "5 shares"], 0,
                  "Bala has 1, Jaya has 2 and Chitra has 1. 1 plus 2 plus 1 is 4 shares. The extra 5 is not a share.")),
@@ -264,7 +280,7 @@ LESSONS["G4A_EQUATIONS_017"] = lesson([
     B("Let's check. Jaya has twice 10, which is 20. Chitra has 10 plus 5, which is 15. "
       "And 10 plus 20 plus 15 is 45. It works!", W("l5", "10 + 20 + 15 = 45")),
     B("So write everyone in shares of the smallest. Take off any extras, then divide. Bala's share is 10."),
-])
+], "b", 10)
 
 # Garden: length is 3 m more than twice the breadth; perimeter 48 m
 LESSONS["G4A_EQUATIONS_018"] = lesson([
@@ -275,13 +291,16 @@ LESSONS["G4A_EQUATIONS_018"] = lesson([
     B("Now, the length is 2 breadths, and 3 metres more.",
       bars("f1", ("Length", [(3, "breadth", "a"), (3, "breadth", "a"), (1, "3 m", "c")]),
            ("Breadth", [(3, "breadth", "a")]))),
+    EQ("Let's call the breadth b. The length is 2 b, plus 3. So length plus breadth is 2 b, plus 3, plus b, "
+       "and that equals 24.", "e1", "2b + 3 + b = 24", {"b": 7}),
     B("So length plus breadth is how many breadths, and how many extra metres?",
       ask=choose(["3 breadths and 3 m", "2 breadths and 3 m", "3 breadths"], 0,
                  "The length gives 2 breadths and 3 metres. Add the breadth itself, "
                  "and we have 3 breadths and 3 metres.")),
     B("So 3 breadths, and 3 metres, make 24 metres. Take away the 3. 24 minus 3 is 21.",
       L("l3", "3 breadths + 3 m = 24 m"), W("l4", "24 − 3 = 21")),
-    B("3 breadths make 21, so one breadth is 21 divided by 3. That is 7 metres.", W("l5", "21 ÷ 3 = 7")),
+    B("3 breadths make 21, so one breadth is 21 divided by 3. That is 7 metres.", W("l5", "21 ÷ 3 = 7"),
+      reach("r1", "b", 7)),
     B("Careful! 7 metres is the breadth. What does the question ask for?",
       ask=choose(["the length", "the breadth", "the perimeter"], 0,
                  "Read the last line again. It asks for the length of the garden. So we have one more step.")),
@@ -300,6 +319,7 @@ LESSONS["G4A_EQUATIONS_019"] = lesson([
       given("g1", "3 notebooks + ₹14 = 4 notebooks + ₹2", label=True)),
     B("Both boys had the same money. So Raju's 3 notebooks and 14 rupees are worth the same as "
       "Sonu's 4 notebooks and 2 rupees.", balance("f1", "3 notebooks + ₹14", "4 notebooks + ₹2")),
+    EQ("Let's call the price of one notebook n. Then 3 n, plus 14, equals 4 n, plus 2.", "e1", "3n + 14 = 4n + 2"),
     B("Let's compare. How many more notebooks did Sonu buy than Raju?",
       ask=choose(["1 more", "2 more", "4 more"], 0,
                  "Sonu bought 4 and Raju bought 3. 4 take away 3 is 1. So Sonu bought just 1 more notebook.")),
@@ -313,7 +333,7 @@ LESSONS["G4A_EQUATIONS_019"] = lesson([
     B("Let's check. Raju: 3 notebooks at 12, plus 14 left, makes 50. Sonu: 4 notebooks at 12, plus 2 left, "
       "also makes 50. The same money!", W("l3", "3 × 12 + 14 = 50"), W("l4", "4 × 12 + 2 = 50")),
     B("So when two people start the same, compare them. The extra thing bought explains the money that is missing."),
-])
+], "n", 12)
 
 # Neha: half on a book, ₹30 on a pen, ₹45 left
 LESSONS["G4A_EQUATIONS_020"] = lesson([

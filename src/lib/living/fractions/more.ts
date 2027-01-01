@@ -18,8 +18,8 @@
  * is written, never rounded. The truth rules are in checks.ts.
  */
 
-import { bar, choose, chooseNumbers, F, gcd, lcm, line, MAX_GROUPS, MAX_PARTS, N, O, parseKeyed, run, valueName } from './build';
-import type { FracLine, FracQuestion, FractionsScene, Frac, GroupPicture, Run, SymToken } from './types';
+import { bar, choose, chooseNumbers, F, gcd, lcm, line, MAX_GROUPS, MAX_PARTS, N, O, parseKeyedOrMixed, run, valueName } from './build';
+import type { FracLine, FracQuestion, FractionsScene, Frac, GroupPicture, Move, Run, SymToken } from './types';
 import { cap, fracName, pieceName, piecesName } from './words';
 
 type Q<S extends FracQuestion['shape']> = Extract<FracQuestion, { shape: S }>;
@@ -341,11 +341,15 @@ function wholeLines(id: string, q: Q<'whole'>, keyed: SymToken, brace?: string):
   });
   const lines: FracLine[] = [];
   const isWater = shown.length === 1 && shown[0].label === 'full';
+  // Grade 4: "Read 2/7 of the book": the part named is the pages read.
+  const isRead = shown.length === 1 && shown[0].label === 'read';
   const partsWord = (n: number) => (n === 1 ? '1 part' : `${n} parts`);
   const named = isWater
     ? `${partsWord(shown[0].n)} full of water`
+    : isRead ? `${partsWord(shown[0].n)} read`
     : listed(shown.map((p) => `${partsWord(p.n)} for ${p.label.toLowerCase()}`));
-  const namedWho = isWater ? 'the water' : listed(shown.map((p) => p.label.toLowerCase()));
+  const namedWho = isWater ? 'the water' : isRead ? 'the pages read' : listed(shown.map((p) => p.label.toLowerCase()));
+  const fills = isWater || isRead ? 'fill' + (isWater ? 's' : '') : 'use';
   lines.push(line('picture', [N(known.value)], [{
     say: known.rest
       ? `The whole is ${d} equal parts: ${named}. The other ${known.n === 1 ? 'part is' : known.n + ' parts are'} ${known.value}.`
@@ -355,10 +359,10 @@ function wholeLines(id: string, q: Q<'whole'>, keyed: SymToken, brace?: string):
   let asks = 0;
   if (known.rest) {
     const ask1 = chooseNumbers(id + ':rest', known.n, [sum, known.value, d], {
-      prompt: `${cap(namedWho)} ${isWater ? 'fills' : 'use'} ${sum} of the ${d} parts. How many parts are left?`,
+      prompt: `${cap(namedWho)} ${fills} ${sum} of the ${d} parts. How many parts are left?`,
       ifNot: shown.length > 1
         ? `${cap(namedWho)} use ${shown.map((p) => p.n).join(' + ')}, which is ${sum} parts. Out of ${d} parts, that leaves ${known.n}.`
-        : `${cap(namedWho)} ${isWater ? 'fills' : 'use'} ${sum} parts. Out of ${d} parts, that leaves ${known.n}.`,
+        : `${cap(namedWho)} ${fills} ${sum} parts. Out of ${d} parts, that leaves ${known.n}.`,
     });
     if (!ask1) return null;
     asks++;
@@ -750,6 +754,66 @@ function landmarkClass(f: Frac): number {
 }
 
 function extremeLines(id: string, q: Q<'extreme'>, keyed: SymToken, lessonAnswer?: string): FracLine[] | null {
+  return extremeByLikeParts(id, q, keyed) ?? extremeByLandmarks(id, q, keyed, lessonAnswer);
+}
+
+/**
+ * The greatest or smallest when every choice has the same bottom (count the pieces) or the
+ * same top (the bigger the bottom, the smaller the pieces), as Grade 4 lessons teach it.
+ * Tried before the landmarks: when it applies it is the simpler way to see it.
+ */
+function extremeByLikeParts(id: string, q: Q<'extreme'>, keyed: SymToken): FracLine[] | null {
+  const { pick, options } = q;
+  const big = pick === 'greatest';
+  if (options.length < 2 || options.length > 4 || options.some((o) => !drawable(o) || o.n < 1 || o.d < 2)) return null;
+  const sameBottom = options.every((o) => o.d === options[0].d);
+  const sameTop = options.every((o) => o.n === options[0].n);
+  if (sameBottom === sameTop) return null;
+  const vals = options.map((o) => (sameBottom ? o.n : -o.d));
+  if (new Set(vals).size !== vals.length) return null;
+  const cmp = (a: Frac, b: Frac) => a.n * b.d - b.n * a.d;
+  const up = [...options].sort(cmp);
+  const W = big ? up[up.length - 1] : up[0];
+  const R = big ? up[up.length - 2] : up[1];
+  if (keyed.kind !== 'frac' || keyed.n !== W.n || keyed.d !== W.d) return null;
+  const nameOf = (f: Frac) => said(f.n, f.d);
+  const lines: FracLine[] = [];
+  options.forEach((o, i) => lines.push(line('picture', [F(o.n, o.d)], [{
+    say: i === 0 ? `${cap(nameOf(o))}: a bar cut into ${o.d}, with ${o.n} coloured.` : `${cap(nameOf(o))}: a bar just as long, cut into ${o.d}.`,
+    picture: bar(o.d, [run('a', o.n, 'a')]), move: { kind: 'draw' }, showSym: true,
+  }])));
+  const chain: SymToken[] = up.flatMap((o, i) => (i === 0 ? [F(o.n, o.d)] : [O('<'), F(o.n, o.d)]));
+  let ask: ReturnType<typeof choose>;
+  let say: string;
+  if (sameBottom) {
+    const pn = piecesName(options[0].d);
+    if (!pn) return null;
+    ask = choose(id + ':count', `${W.n}/${W.d}`, options.filter((o) => o !== W).map((o) => `${o.n}/${o.d}`), {
+      prompt: `The pieces are all the same size. Which has the ${big ? 'most' : 'fewest'} pieces?`,
+      ifNot: `Every fraction is in ${pn}, so just count the pieces. ${W.n} is the ${big ? 'most' : 'fewest'}.`,
+    });
+    say = `Every fraction is in ${pn}, so the pieces are the same size. Just count them: ${up.map((o) => o.n).join(', ')}.`;
+  } else {
+    const names = up.map((o) => piecesName(o.d));
+    if (names.some((n) => !n)) return null;
+    ask = choose(id + ':size', `${W.n}/${W.d}`, options.filter((o) => o !== W).map((o) => `${o.n}/${o.d}`), {
+      prompt: `Every fraction has ${W.n} coloured ${W.n === 1 ? 'piece' : 'pieces'}. Which has the ${big ? 'biggest' : 'smallest'} pieces?`,
+      ifNot: `The bigger the bottom, the more pieces the whole is cut into, and the smaller each piece. ${cap(piecesName(W.d) as string)} are the ${big ? 'biggest' : 'smallest'}.`,
+    });
+    say = `Every fraction has ${W.n} coloured ${W.n === 1 ? 'piece' : 'pieces'}. The bigger the bottom, the smaller the pieces: ${names.join(', ')}, from smallest to biggest.`;
+  }
+  if (!ask) return null;
+  lines.push(line('statement', chain, [{ say, ask, showSym: true }]));
+  lines.push(line('answer', [F(W.n, W.d), O(big ? '>' : '<'), F(R.n, R.d)], [{ say: `So ${nameOf(W)} is the ${pick}.`, showSym: true, ring: true }], { ringAt: { token: 0 } }));
+  const [G, S] = big ? [W, R] : [R, W];
+  lines.push(line('check', [F(G.n, G.d), O('>'), F(S.n, S.d)], [{
+    say: `Check: line up ${nameOf(G)} and ${nameOf(S)}. ${cap(nameOf(G))} reaches further.`, showSym: true,
+    lineUp: { rows: [options.indexOf(G), options.indexOf(S)], claim: 'greater' }, tick: true,
+  }]));
+  return lines;
+}
+
+function extremeByLandmarks(id: string, q: Q<'extreme'>, keyed: SymToken, lessonAnswer?: string): FracLine[] | null {
   const { pick, options } = q;
   const big = pick === 'greatest';
   if (options.length < 2 || options.length > 4 || options.some((o) => !drawable(o) || o.n < 1 || o.d < 2)) return null;
@@ -986,6 +1050,190 @@ function boxesLines(id: string, q: Q<'boxes'>, keyed: SymToken): FracLine[] | nu
   ];
 }
 
+// ── Mixed numbers (Grade 4): a top bigger than the bottom, and back ──────────
+
+const MIXED = (w: number, n: number, d: number): SymToken => ({ kind: 'mixed', w, n, d });
+
+/** "57/17 = ?": how many wholes fit, what is left over, written as a mixed number. */
+function toMixedLines(id: string, q: Q<'toMixed'>, keyed: SymToken): FracLine[] | null {
+  const { x, story } = q;
+  if (x.d < 2 || x.d > MAX_PARTS || x.n <= x.d) return null;
+  const W = Math.floor(x.n / x.d);
+  const r = x.n - W * x.d;
+  if (r < 1 || W > 99 || keyed.kind !== 'mixed' || keyed.w !== W || keyed.n !== r || keyed.d !== x.d) return null;
+  const pn = piecesName(x.d);
+  const nameR = fracName(r, x.d);
+  if (!pn || !nameR) return null;
+  const used = W * x.d;
+  const wholes = chooseNumbers(id + ':wholes', W, [W + 1, W - 1, x.d], {
+    prompt: story
+      ? `Every ${x.d} ${story.item} make 1 whole ${story.whole}. How many whole ${story.whole}s fit into ${x.n} ${story.item}?`
+      : `Every ${x.d} ${pn} make 1 whole. How many wholes fit into ${x.n} ${pn}?`,
+    ifNot: `${x.d} times ${W} is ${used}, and one more whole would be more than ${x.n}. So ${W} wholes fit.`,
+  });
+  const left = chooseNumbers(id + ':left', r, [r + 1, x.d - r, W], {
+    prompt: `How many ${pn} are left over?`,
+    ifNot: `${x.n} take away the ${used} in the wholes is ${r}.`,
+  });
+  if (!wholes || !left) return null;
+  const whole = story ? `whole ${story.whole}` : 'whole';
+  const first = story
+    ? `Every one of the ${x.n} ${story.item} is one ${pieceName(x.d)} of a ${story.whole}, so ${x.n} ${story.item} are ${x.n} ${pn}. One whole ${story.whole} is ${x.d} ${story.item}: ${said(x.d, x.d)}.`
+    : `${x.n} ${pn} is more than one whole. One whole is ${said(x.d, x.d)}.`;
+  return [
+    line('picture', [F(x.d, x.d)], [{ say: first, picture: bar(x.d, [run('a', x.d, 'a')]), move: { kind: 'draw' }, showSym: true }]),
+    line('statement', [N(x.d), O('×'), N(W), O('='), N(used)], [{
+      say: `${W} ${W === 1 ? whole : whole + 's'} use ${x.d} times ${W}, which is ${used} ${pn}. One more would be more than ${x.n}.`, ask: wholes, showSym: true,
+    }]),
+    line('statement', [N(x.n), O('−'), N(used), O('='), N(r)], [{
+      say: `${x.n} take away ${used} leaves ${r}.`, ask: left, showSym: true,
+    }]),
+    line('picture', [F(r, x.d)], [{
+      say: `Those ${r} are still ${pn}, less than one whole: ${nameR}.`, picture: bar(x.d, [run('b', r, 'b')]), move: { kind: 'draw' }, showSym: true,
+    }]),
+    line('answer', [F(x.n, x.d), O('='), MIXED(W, r, x.d)], [{
+      say: story
+        ? `So ${x.n} ${story.item} are ${W} ${W === 1 ? whole : whole + 's'} and ${nameR} of a ${story.whole}.`
+        : `So ${said(x.n, x.d)} is ${W} ${W === 1 ? 'whole' : 'wholes'} and ${nameR}.`, showSym: true, ring: true,
+    }], { ringAt: { token: 2 } }),
+    line('check', [N(W), O('×'), N(x.d), O('+'), N(r), O('='), N(x.n)], [{
+      say: `Check: ${W} times ${x.d} is ${used}, and ${r} more is ${x.n}.`, showSym: true, tick: true,
+    }]),
+  ];
+}
+
+/** "3 2/5 = ?/5", "4 = ?/3", "?/19 = 6 15/19": every whole made into pieces, then the extra pieces added. */
+function toImproperLines(id: string, q: Q<'toImproper'>, keyed: SymToken): FracLine[] | null {
+  const { whole: W, n, d, ask } = q;
+  if (W < 1 || n < 0 || n >= d || d < 2 || d > MAX_PARTS || (ask === 'top' && n === 0)) return null;
+  const inWholes = W * d;
+  const top = inWholes + n;
+  const keyOk = ask === 'top'
+    ? keyed.kind === 'num' && keyed.v === top
+    : keyed.kind === 'frac' && keyed.n === top && keyed.d === d;
+  if (!keyOk) return null;
+  const pn = piecesName(d);
+  if (!pn || (n > 0 && !fracName(n, d))) return null;
+  const times = chooseNumbers(id + ':times', inWholes, [W + d, d, inWholes + 1], {
+    prompt: `Every whole is ${d} ${pn}. How many ${pn} are in ${W} ${W === 1 ? 'whole' : 'wholes'}?`,
+    ifNot: `${W} lots of ${d} ${pn}: ${W} times ${d} is ${inWholes}.`,
+  });
+  if (!times) return null;
+  const mixed = n > 0 ? MIXED(W, n, d) : N(W);
+  const lines: FracLine[] = [
+    line('picture', [F(d, d)], [{ say: `One whole, cut into ${pn}: ${said(d, d)}.`, picture: bar(d, [run('a', d, 'a')]), move: { kind: 'draw' }, showSym: true }]),
+    line('statement', [N(W), O('×'), N(d), O('='), N(inWholes)], [{
+      say: `Every whole is ${d} ${pn}, so ${W} ${W === 1 ? 'whole is' : 'wholes are'} ${W} times ${d}: ${inWholes} ${pn}.`, ask: times, showSym: true,
+    }]),
+  ];
+  if (n > 0) {
+    lines.push(line('statement', [N(inWholes), O('+'), N(n), O('='), N(top)], [{
+      say: `And ${fracName(n, d)} more: ${inWholes} and ${n} make ${top} ${pn}.`, showSym: true,
+    }]));
+  }
+  if (ask === 'top') {
+    lines.push(line('answer', [F(top, d), O('='), mixed], [{ say: `So the missing number is ${top}: ${top} ${pn}.`, showSym: true, ring: true }], { ringAt: { token: 0, top: true } }));
+  } else {
+    lines.push(line('answer', [mixed, O('='), F(top, d)], [{ say: `So ${n > 0 ? `${W} and ${fracName(n, d)}` : W} is ${said(top, d)}.`, showSym: true, ring: true }], { ringAt: { token: 2 } }));
+  }
+  lines.push(n > 0
+    ? line('check', [N(top), O('−'), N(inWholes), O('='), N(n)], [{
+      say: `Check: ${top} take away the ${inWholes} in the ${W === 1 ? 'whole' : `${W} wholes`} leaves ${n}, the extra ${pn}.`, showSym: true, tick: true,
+    }])
+    : line('check', [N(top), O('÷'), N(d), O('='), N(W)], [{
+      say: `Check: ${top} divided by ${d} is ${W}. That is ${W} wholes again.`, showSym: true, tick: true,
+    }]));
+  return lines;
+}
+
+// ── What fraction is it? A part of a whole the question describes (Grade 4) ──
+
+/** A line whose moves, plumb lines and lit runs point at rows `by` further down (rows were put above it). */
+function shiftRows(l: FracLine, by: number): FracLine {
+  const moved = (m: Move): Move => {
+    switch (m.kind) {
+      case 'down': case 'cut': case 'join': case 'group': case 'count': return { ...m, from: m.from + by };
+      case 'pick': return m.from === undefined ? m : { ...m, from: m.from + by };
+      case 'gather': return { ...m, from: m.from.map((g) => ({ ...g, line: g.line + by })) };
+      default: return m;
+    }
+  };
+  return {
+    ...l,
+    frames: l.frames.map((f) => ({
+      ...f,
+      ...(f.move ? { move: moved(f.move) } : {}),
+      ...(f.lineUp ? { lineUp: { ...f.lineUp, rows: [f.lineUp.rows[0] + by, f.lineUp.rows[1] + by] as [number, number] } } : {}),
+      ...(f.glow ? { glow: f.glow.map(([gl, r]) => [gl + by, r] as [number, string]) } : {}),
+    })),
+  };
+}
+
+function partOfLines(id: string, q: Q<'partOf'>, keyed: SymToken): FracLine[] | null {
+  const how = q.how;
+  let part: number;
+  let whole: number;
+  switch (how.kind) {
+    case 'day': part = how.hours; whole = 24; break;
+    case 'time': part = 60 * how.h + how.m; whole = 60 * how.of; break;
+    case 'left': part = how.all - how.done; whole = how.all; break;
+    case 'count': part = how.letters.filter((l) => l === how.want).length; whole = how.letters.length; break;
+  }
+  if (part < 1 || part >= whole || keyed.kind !== 'frac') return null;
+  const g = gcd(part, whole);
+  if (g < 2 || keyed.n * g !== part || keyed.d * g !== whole) return null;
+  const x = { n: part, d: whole };
+  const T = { n: keyed.n, d: keyed.d };
+  const lead: FracLine[] = [];
+  let asks = 0;
+  if (how.kind === 'time') {
+    if (how.m < 1 || how.m > 59 || how.h < 1) return null;
+    const hm = `${how.h} ${how.h === 1 ? 'hour' : 'hours'} ${how.m} minutes`;
+    // (The turn comes once something is on the board: on the whole, in minutes.)
+    const ask = chooseNumbers(id + ':minutes', whole, [how.of * 100, how.of + 60, whole + 60], {
+      prompt: `How many minutes are ${how.of} hours?`,
+      ifNot: `Every hour is 60 minutes, so ${how.of} hours are ${how.of} times 60, which is ${whole}.`,
+    });
+    if (!ask) return null;
+    asks++;
+    if (how.h === 1) {
+      lead.push(line('statement', [N(60), O('+'), N(how.m), O('='), N(part)], [{ say: `Both times must be in minutes. 1 hour is 60 minutes, so ${hm} is 60 and ${how.m}: ${part} minutes.`, showSym: true }]));
+    } else {
+      lead.push(line('statement', [N(how.h), O('×'), N(60), O('='), N(60 * how.h)], [{ say: `Both times must be in minutes. 1 hour is 60 minutes, so ${how.h} hours are ${how.h} times 60: ${60 * how.h} minutes.`, showSym: true }]));
+      lead.push(line('statement', [N(60 * how.h), O('+'), N(how.m), O('='), N(part)], [{ say: `And ${how.m} minutes more: ${part} minutes.`, showSym: true }]));
+    }
+    lead.push(line('statement', [N(how.of), O('×'), N(60), O('='), N(whole)], [{
+      say: `${how.of} hours are ${how.of} times 60: ${whole} minutes. So it is ${part} minutes out of ${whole}.`, ask, showSym: true,
+    }]));
+  }
+  if (how.kind === 'left') {
+    lead.push(line('statement', [N(how.all), O('−'), N(how.done), O('='), N(part)], [{
+      say: `${how.all} ${how.item} in all, and ${how.done} ${how.doneWord}: ${how.all} take away ${how.done} leaves ${part} ${how.item} still to come. So it is ${part} out of all ${how.all}.`, showSym: true,
+    }]));
+  }
+  const rn = renameRows(id, x, T, 2 - asks);
+  if (!rn || rn.asks + asks > 2) return null;
+  const first = rn.lines[0];
+  if (how.kind === 'day' || how.kind === 'count') {
+    if (rn.xRow !== 0) return null;
+    first.frames[0] = {
+      ...first.frames[0],
+      say: how.kind === 'day'
+        ? `A day is 24 hours. So ${part} hours is ${part} out of 24: a bar cut into 24, with ${part} coloured.`
+        : `There are ${whole} ${how.item}, and ${part} of them are ${how.colour}: ${part} out of ${whole}. A bar cut into ${whole}, with ${part} coloured.`,
+    };
+  }
+  const shift = lead.length;
+  const lines = [...lead, ...rn.lines.map((l) => shiftRows(l, shift))];
+  const shifted: typeof rn = { ...rn, xRow: rn.xRow < 0 ? -1 : rn.xRow + shift, targetRow: rn.targetRow < 0 ? -1 : rn.targetRow + shift, rRow: rn.rRow + shift };
+  const ofWhat = how.kind === 'day' ? 'a day' : how.kind === 'time' ? `${how.of} hours` : how.kind === 'left' ? `all the ${how.item}` : `the ${how.item}`;
+  const what = how.kind === 'day' ? `${part} hours is` : how.kind === 'time' ? `${how.h} ${how.h === 1 ? 'hour' : 'hours'} ${how.m} minutes is`
+    : how.kind === 'left' ? `the ${how.item} still to come are` : `the ${how.colour} ${how.item} are`;
+  lines.push(line('answer', [F(part, whole), O('='), F(T.n, T.d)], [{ say: `So ${what} ${said(T.n, T.d)} of ${ofWhat}.`, showSym: true, ring: true }], { ringAt: { token: 2 } }));
+  lines.push(renameCheck(x, T, shifted));
+  return lines;
+}
+
 // ── The scene ────────────────────────────────────────────────────────────────
 
 export interface MoreSceneInput {
@@ -1001,7 +1249,7 @@ export interface MoreSceneInput {
 
 /** A scene for a question the first generator refused, or null. */
 export function buildMoreScene(input: MoreSceneInput): FractionsScene | null {
-  const keyed = parseKeyed(input.keyed);
+  const keyed = parseKeyedOrMixed(input.keyed);
   if (!keyed) return null;
   const q = input.question;
   let lines: FracLine[] | null = null;
@@ -1055,6 +1303,15 @@ export function buildMoreScene(input: MoreSceneInput): FractionsScene | null {
       case 'boxes':
         lines = boxesLines(input.id, q, keyed);
         break;
+      case 'toMixed':
+        lines = toMixedLines(input.id, q, keyed);
+        break;
+      case 'toImproper':
+        lines = toImproperLines(input.id, q, keyed);
+        break;
+      case 'partOf':
+        lines = partOfLines(input.id, q, keyed);
+        break;
       default:
         lines = null;
     }
@@ -1063,7 +1320,8 @@ export function buildMoreScene(input: MoreSceneInput): FractionsScene | null {
     return null;
   }
   if (!lines) return null;
-  const value = keyed.kind === 'frac' ? { n: keyed.n, d: keyed.d } : keyed.kind === 'num' ? { n: keyed.v, d: 1 } : null;
+  const value = keyed.kind === 'frac' ? { n: keyed.n, d: keyed.d } : keyed.kind === 'num' ? { n: keyed.v, d: 1 }
+    : keyed.kind === 'mixed' ? { n: keyed.w * keyed.d + keyed.n, d: keyed.d } : null;
   if (!value) return null;
   return {
     board: 'fractions',

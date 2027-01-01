@@ -3,13 +3,15 @@ import path from 'path';
 import Link from 'next/link';
 import TeachPlayer from '@/components/teach/TeachPlayer';
 import { teachFor } from '@/lib/teach/lookup';
-import { BOARDS } from '@/lib/living/registry';
+import { BOARDS, boardChaptersFor } from '@/lib/living/registry';
+import { KNOWN_LIVING_GRADES, gradeOfNode } from '@/lib/living/grades';
+import { livingGradeOn, livingGrades } from '@/lib/living/fromLesson';
 import type { LivingLessonData } from '@/lib/living/beats';
 import Tape, { TapeBrace } from '@/components/living/tape/Tape';
 import { partBoxes, scaleFor, type TapeBar } from '@/lib/living/tape/layout';
 import { q as rq } from '@/lib/living/build/rational';
 import { getTopicsForGrade } from '@/data/topicTree';
-import { livingAvailability, livingAvailabilityFile, type SourceCounts } from '@/lib/livingAvailability';
+import { livingAvailability, livingAvailabilityFile, livingMapGrades, type SourceCounts } from '@/lib/livingAvailability';
 
 /**
  * Developer gallery for the Living Maths boards: every board's sample questions, and
@@ -18,9 +20,13 @@ import { livingAvailability, livingAvailabilityFile, type SourceCounts } from '@
  * ?count=1 also counts how many questions with a lesson each board covers in its
  * chapters. Closed in production unless unlocked (the /dev layout).
  *
- * "Coverage, Grade 5" is the availability map the children's screens read
+ * "Coverage, Grade N" is the availability map the children's screens read
  * (src/lib/livingAvailability.ts): per topic, questions with a scene (every source, and
  * what is shown now with today's switches) and per board. Counted ahead by the census.
+ * ?grade=4 shows Grade 4's map (counted as if LIVING_GRADES included 4; children see it
+ * only when it does). ?q= plays any question: a Grade 4 question is tried on the boards of
+ * the Grade 5 chapters its topic borrows (src/lib/living/borrowed.ts), even while Grade 4
+ * is switched off, and the page says whether children would see it.
  */
 
 interface BankRow {
@@ -64,20 +70,27 @@ function keyedText(row: BankRow): string {
 
 interface Attempt {
   board: string;
+  /** The chapter whose boards were tried (the question's own, or one its topic borrows). */
+  chapter: string;
   made: boolean;
   problems: string[];
 }
 
-/** Each board serving the chapter: did it make a lesson, and what is wrong with its scene. */
+/**
+ * Each board serving the chapter (or, for a Grade 4 topic, each borrowed chapter in turn, as
+ * if its grade were open): did it make a lesson, and what is wrong with its scene.
+ */
 function attempts(found: Found, beats: Parameters<(typeof BOARDS)[number]['fromLesson']>[1]): { tries: Attempt[]; living: LivingLessonData | null } {
   const tries: Attempt[] = [];
   let living: LivingLessonData | null = null;
-  for (const b of BOARDS) {
-    if (!b.nodes.has(found.node)) continue;
-    const lesson = b.fromLesson(found.row.id, beats, keyedText(found.row), found.node);
-    const problems = lesson ? b.problems(lesson.scene) : [];
-    tries.push({ board: b.board, made: !!lesson, problems });
-    if (lesson && problems.length === 0 && !living) living = lesson;
+  for (const chapter of boardChaptersFor(found.node, KNOWN_LIVING_GRADES)) {
+    for (const b of BOARDS) {
+      if (!b.nodes.has(chapter)) continue;
+      const lesson = b.fromLesson(found.row.id, beats, keyedText(found.row), chapter);
+      const problems = lesson ? b.problems(lesson.scene) : [];
+      tries.push({ board: b.board, chapter, made: !!lesson, problems });
+      if (lesson && problems.length === 0 && !living) living = lesson;
+    }
   }
   return { tries, living };
 }
@@ -120,9 +133,10 @@ const sum = (c: SourceCounts) => c.real + c.ai + c.textbook;
 const pct = (a: number, b: number) => (b === 0 ? '0%' : `${Math.round((100 * a) / b)}%`);
 
 /** The availability map as a developer reads it: per topic and per board. */
-function CoverageTable() {
-  const file = livingAvailabilityFile();
-  const now = livingAvailability();
+function CoverageTable({ grade }: { grade: number }) {
+  const file = livingAvailabilityFile(grade);
+  const now = livingAvailability(grade);
+  if (!file) return null;
   const nowBy = new Map((now ? now.topics : []).map((t) => [t.nodeId, t]));
   const boardTotals: Record<string, number> = {};
   let served = 0;
@@ -139,10 +153,22 @@ function CoverageTable() {
   });
   return (
     <section className="rounded-2xl border border-line bg-card p-4 text-label text-ink overflow-x-auto" data-testid="living-coverage">
-      <p className="font-extrabold">Coverage, Grade 5 (availability map)</p>
+      <p className="font-extrabold">Coverage, Grade {grade} (availability map)</p>
+      <p className="mt-1" data-testid="living-coverage-grades">
+        {livingMapGrades().map((g) => (
+          <Link key={g} href={`/dev/living/boards?grade=${g}`} className={`mr-2 rounded-lg px-2 py-1 ${g === grade ? 'bg-ink text-card' : 'bg-soft'}`}>
+            Grade {g}
+          </Link>
+        ))}
+        <span className="text-ink-muted">Open to children now: {livingGrades().map((g) => `Grade ${g}`).join(', ') || 'none'}</span>
+      </p>
       <p className="text-ink-muted mt-1">
         {served} of {questions} questions have a scene ({pct(served, questions)}), every source.
-        {now ? ` Shown to children now (today's switches): ${now.served} of ${now.questions}.` : ' Living Maths is switched off: children see none.'}
+        {now
+          ? ` Shown to children now (today's switches): ${now.served} of ${now.questions}.`
+          : livingGrades().length === 0
+            ? ' Living Maths is switched off: children see none.'
+            : ` Grade ${grade} is not in LIVING_GRADES: children see none.`}
       </p>
       <table className="mt-3 w-full text-left text-caption">
         <thead>
@@ -178,8 +204,10 @@ function CoverageTable() {
   );
 }
 
-export default function LivingBoardsGallery({ searchParams }: { searchParams: { q?: string; count?: string } }) {
+export default function LivingBoardsGallery({ searchParams }: { searchParams: { q?: string; count?: string; grade?: string } }) {
   const q = typeof searchParams.q === 'string' ? searchParams.q.trim() : '';
+  const asked = Number(searchParams.grade);
+  const grade = livingMapGrades().indexOf(asked) !== -1 ? asked : 5;
   const found = q ? bank().get(q) : undefined;
   const lesson = q ? teachFor(q) : undefined;
   const result = found && lesson ? attempts(found, lesson.beats) : null;
@@ -206,7 +234,7 @@ export default function LivingBoardsGallery({ searchParams }: { searchParams: { 
           <button type="submit" className="ui-btn min-h-[48px] border-2 border-action bg-card px-4 text-sm text-ink">Play</button>
         </form>
 
-        <CoverageTable />
+        <CoverageTable grade={grade} />
 
         <section className="rounded-2xl border border-line bg-card p-4 text-sm text-ink" data-testid="boards">
           {BOARDS.map((b) => (
@@ -261,9 +289,12 @@ export default function LivingBoardsGallery({ searchParams }: { searchParams: { 
             )}
             {found && !lesson && <p>This question has no lesson in scripts.json.</p>}
             {result && result.tries.length === 0 && <p>No board serves {found?.node}.</p>}
+            {found && result && result.tries.length > 0 && !livingGradeOn(gradeOfNode(found.node)) && (
+              <p className="font-extrabold">Grade {gradeOfNode(found.node)} is not in LIVING_GRADES: children get the ordinary lesson.</p>
+            )}
             {result?.tries.map((t) => (
-              <p key={t.board}>
-                {t.board}: {t.made ? (t.problems.length === 0 ? 'scene made' : 'scene has problems: ' + t.problems.join('; ')) : 'no scene (the ordinary lesson plays)'}
+              <p key={t.chapter + ':' + t.board}>
+                {t.board}{found && t.chapter !== found.node ? ` (borrowed from ${t.chapter})` : ''}: {t.made ? (t.problems.length === 0 ? 'scene made' : 'scene has problems: ' + t.problems.join('; ')) : 'no scene (the ordinary lesson plays)'}
               </p>
             ))}
           </section>

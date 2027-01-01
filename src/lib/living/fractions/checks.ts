@@ -285,6 +285,25 @@ function expected(scene: FractionsScene): { value: Q; written?: string } | null 
     const low = vs.reduce((m, v) => (R.cmp(v, m) < 0 ? v : m));
     return R.cmp(top, low) > 0 ? { value: R.sub(top, low) } : null;
   }
+  if (q.shape === 'partOf') {
+    const pw = partWhole(q.how);
+    if (!pw) return null;
+    const v = R.q(pw.part, pw.whole);
+    return { value: v, written: `${v.n}/${v.d}` };
+  }
+  if (q.shape === 'toMixed') {
+    // The most wholes that fit, and what is left over (less than a whole), written as a mixed number.
+    if (q.x.d < 1 || q.x.n <= q.x.d) return null;
+    const w = Math.floor(q.x.n / q.x.d);
+    const r = q.x.n - w * q.x.d;
+    return r > 0 && r < q.x.d ? { value: R.q(q.x.n, q.x.d), written: `${w} ${r}/${q.x.d}` } : null;
+  }
+  if (q.shape === 'toImproper') {
+    // Every whole is d pieces; the extra pieces are added on top.
+    if (q.d < 1 || q.n < 0 || q.n >= q.d) return null;
+    const top = q.whole * q.d + q.n;
+    return q.ask === 'top' ? { value: R.q(top), written: String(top) } : { value: R.q(top, q.d), written: `${top}/${q.d}` };
+  }
   if (q.shape === 'between') {
     const lo = R.q(q.lo.n, q.lo.d);
     const hi = R.q(q.hi.n, q.hi.d);
@@ -329,6 +348,23 @@ function expected(scene: FractionsScene): { value: Q; written?: string } | null 
       return top.d === 1 ? { value: top } : null;
     }
   }
+}
+
+/**
+ * A part and its whole, worked out again from the question: a day is 24 hours; hours and
+ * minutes in minutes; what is still to come is all of them take away those done; the letters
+ * counted one by one.
+ */
+export function partWhole(how: Extract<FractionsScene['question'], { shape: 'partOf' }>['how']): { part: number; whole: number } | null {
+  let part: number;
+  let whole: number;
+  switch (how.kind) {
+    case 'day': part = how.hours; whole = 24; break;
+    case 'time': part = how.h * 60 + how.m; whole = how.of * 60; break;
+    case 'left': part = how.all - how.done; whole = how.all; break;
+    case 'count': part = how.letters.reduce((s, l) => s + (l === how.want ? 1 : 0), 0); whole = how.letters.length; break;
+  }
+  return part > 0 && part < whole ? { part, whole } : null;
 }
 
 /**
@@ -469,6 +505,19 @@ function drawnProblems(scene: FractionsScene, drawn: Picture[], rows: number[] =
       // What the fractions must make, in pieces: the tops known, then the boxes.
       const wholes = q.parts.reduce((s, p) => s + p.whole, 0);
       return drawn.length === 1 && isBar(drawn[0], (q.total - wholes) * q.d, q.d) ? [] : ['the first row is not what the fractions must make'];
+    }
+    case 'toMixed': {
+      // One whole in the question's pieces, then what is left over after the wholes.
+      const r = q.x.d > 0 ? q.x.n % q.x.d : -1;
+      return drawn.length === 2 && isBar(drawn[0], q.x.d, q.x.d) && isBar(drawn[1], r, q.x.d) ? [] : ['the first rows are not one whole and what is left over'];
+    }
+    case 'toImproper':
+      return drawn.length === 1 && isBar(drawn[0], q.d, q.d) ? [] : ['the first row is not one whole in the pieces asked for'];
+    case 'partOf': {
+      // The part out of the whole, drawn as it is or (too many pieces) in its lowest form with the sharing written.
+      const pw = partWhole(q.how);
+      return pw && drawn.length === 1 && (isBar(drawn[0], pw.part, pw.whole) || drawnAsLowest(scene, drawn[0], rows[0], { n: pw.part, d: pw.whole }))
+        ? [] : ['the first row is not the part out of the whole'];
     }
     case 'extreme':
     case 'spread':
@@ -680,6 +729,26 @@ function answerStatesQuestion(scene: FractionsScene, line: FracLine, where: stri
       const known = (x: SymToken) => q.options.some((o) => fracEq(x, o.n, o.d)) || fracEq(x, 1, 2) || (x.kind === 'num' && x.v === 1);
       ok = t.length >= 3 && t.length % 2 === 1 && t[0]?.kind === 'frac' && line.ringAt?.token === 0 &&
         t.every((x, i) => (i % 2 === 1 ? op(i, sign) : known(x)));
+      break;
+    }
+    case 'partOf': {
+      // "8/24 = 1/3": the part over the whole, ringed on its lowest form.
+      const pw = partWhole(q.how);
+      ok = !!pw && t.length === 3 && fracEq(t[0], pw.part, pw.whole) && op(1, '=') && t[2]?.kind === 'frac' && line.ringAt?.token === 2;
+      break;
+    }
+    case 'toMixed':
+      // "57/17 = 3 6/17", ringed on the mixed number.
+      ok = t.length === 3 && fracEq(t[0], q.x.n, q.x.d) && op(1, '=') && t[2]?.kind === 'mixed' && t[2].d === q.x.d && line.ringAt?.token === 2;
+      break;
+    case 'toImproper': {
+      // "3 2/5 = 17/5" or "4 = 12/3" ringed on the fraction; "129/19 = 6 15/19" ringed on its top.
+      const given = (x: SymToken | undefined) => (q.n > 0
+        ? x?.kind === 'mixed' && x.w === q.whole && x.n === q.n && x.d === q.d
+        : x?.kind === 'num' && x.v === q.whole);
+      ok = q.ask === 'top'
+        ? t.length === 3 && t[0]?.kind === 'frac' && t[0].d === q.d && op(1, '=') && given(t[2]) && line.ringAt?.token === 0 && !!line.ringAt.top
+        : t.length === 3 && given(t[0]) && op(1, '=') && t[2]?.kind === 'frac' && t[2].d === q.d && line.ringAt?.token === 2 && !line.ringAt.top;
       break;
     }
     case 'partsTotal': {
@@ -938,6 +1007,38 @@ export function workingProblems(scene: FractionsScene): string[] {
     const topAt = row(seq(num(q.x.n), { kind: 'op', op: '×' }, num(per), { kind: 'op', op: '=' }, num(q.x.n * per)));
     const bottomAt = row(seq(num(q.x.d), { kind: 'op', op: '×' }, num(per), { kind: 'op', op: '=' }, num(q.x.d * per)));
     if (topAt < shareAt || bottomAt < shareAt || topAt > answerAt || bottomAt > answerAt) out.push('the top and the bottom are not built from one part');
+  }
+  if (q.shape === 'partOf' && (q.how.kind === 'time' || q.how.kind === 'left')) {
+    // The part and the whole are worked out (in minutes; what is still to come) before the first picture.
+    const how = q.how;
+    const seq = (a: number, o: string, b: number, c: number) => JSON.stringify([{ kind: 'num', v: a }, { kind: 'op', op: o }, { kind: 'num', v: b }, { kind: 'op', op: '=' }, { kind: 'num', v: c }]);
+    const want = how.kind === 'left'
+      ? [seq(how.all, '−', how.done, how.all - how.done)]
+      : [
+        ...(how.h === 1 ? [seq(60, '+', how.m, 60 + how.m)] : [seq(how.h, '×', 60, how.h * 60), seq(how.h * 60, '+', how.m, how.h * 60 + how.m)]),
+        seq(how.of, '×', 60, how.of * 60),
+      ];
+    const firstPicture = scene.lines.findIndex((l) => l.kind === 'picture');
+    const at = want.map((w) => scene.lines.findIndex((l) => l.kind === 'statement' && JSON.stringify(l.tokens) === w));
+    if (at.some((i) => i < 0 || (firstPicture >= 0 && i > firstPicture))) out.push('the part and the whole are not worked out before they are drawn');
+  }
+  if (q.shape === 'toMixed' || q.shape === 'toImproper') {
+    // The wholes are made into pieces (and the left over, or the extra pieces, worked out) before the answer.
+    const seq = (...ts: unknown[]) => JSON.stringify(ts);
+    const num = (v: number) => ({ kind: 'num', v });
+    const row = (want: string) => scene.lines.findIndex((l, i) => i < answerAt && l.kind === 'statement' && JSON.stringify(l.tokens) === want);
+    const steps: string[] = [];
+    if (q.shape === 'toMixed' && q.x.d > 0) {
+      const w = Math.floor(q.x.n / q.x.d);
+      steps.push(seq(num(q.x.d), { kind: 'op', op: '×' }, num(w), { kind: 'op', op: '=' }, num(w * q.x.d)));
+      steps.push(seq(num(q.x.n), { kind: 'op', op: '−' }, num(w * q.x.d), { kind: 'op', op: '=' }, num(q.x.n - w * q.x.d)));
+    }
+    if (q.shape === 'toImproper') {
+      steps.push(seq(num(q.whole), { kind: 'op', op: '×' }, num(q.d), { kind: 'op', op: '=' }, num(q.whole * q.d)));
+      if (q.n > 0) steps.push(seq(num(q.whole * q.d), { kind: 'op', op: '+' }, num(q.n), { kind: 'op', op: '=' }, num(q.whole * q.d + q.n)));
+    }
+    const at = steps.map(row);
+    if (at.some((i) => i < 0) || at.some((i, k) => k > 0 && i < at[k - 1])) out.push('the wholes are not made into pieces before the answer');
   }
   if (q.shape === 'whole' && q.known.rest) {
     const want = JSON.stringify([{ kind: 'frac', n: q.d, d: q.d }, ...q.shown.flatMap((p) => [{ kind: 'op', op: '−' }, { kind: 'frac', n: p.n, d: q.d }]), { kind: 'op', op: '=' }, { kind: 'frac', n: q.known.n, d: q.d }]);

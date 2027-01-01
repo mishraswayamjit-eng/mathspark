@@ -32,7 +32,7 @@ interface Classified {
 }
 
 /** Why a served chapter's board refused a question, in a few words (from the board's own reasons where it gives them). */
-function refusal(q: CensusQuestion): string | null {
+function refusal(q: CensusQuestion, node: string): string | null {
   if (!q.beats) return null;
   const trim = (r: string) => {
     const first = r.split(' | ')[0];
@@ -40,21 +40,33 @@ function refusal(q: CensusQuestion): string | null {
     const text = m ? `${m[1]}: ${m[2]}` : first;
     return text.replace(/"[^"]*"/g, '"…"').replace(/\d+(\.\d+)?/g, 'N').replace(/; .*/, '');
   };
-  if (JOURNEY_NODES.has(q.node)) {
+  if (JOURNEY_NODES.has(node)) {
     const j = whyNotJourney(q.id, q.beats, q.keyed);
     if (j) return 'journey ' + trim(j).split(': ')[0];
   }
-  if (BAR_NODES.has(q.node)) {
+  if (BAR_NODES.has(node)) {
     const b = whyNotBar(q.id, q.beats, q.keyed);
     if (b) return 'bar ' + trim(b);
   }
   return null;
 }
 
-export function censusMarkdown(qs: CensusQuestion[], table: TopicCensus[]): string {
+export interface MarkdownOptions {
+  /** The grade, for the totals rows. Default 5. */
+  grade?: number;
+  /**
+   * The chapter whose shape groups and board reasons stand in for a topic's (the shape rules
+   * in ./classify.ts are written for Grade 5 chapters). Default: the topic itself.
+   */
+  groupNode?: (node: string) => string;
+}
+
+export function censusMarkdown(qs: CensusQuestion[], table: TopicCensus[], opts: MarkdownOptions = {}): string {
+  const grade = opts.grade ?? 5;
+  const groupNode = opts.groupNode ?? ((node: string) => node);
   const out: string[] = [];
   const push = (...l: string[]) => out.push(...l);
-  const unserved: Classified[] = qs.filter((q) => !q.board).map((q) => ({ q, g: classify(q) }));
+  const unserved: Classified[] = qs.filter((q) => !q.board).map((q) => ({ q, g: classify({ ...q, node: groupNode(q.node) }) }));
   const total = table.reduce((a, t) => ({ q: a.q + t.questions, l: a.l + t.withLesson, s: a.s + t.served }), { q: 0, l: 0, s: 0 });
 
   // ── 1. Coverage ──
@@ -64,7 +76,7 @@ export function censusMarkdown(qs: CensusQuestion[], table: TopicCensus[]): stri
     const boards = Object.entries(t.byBoard).sort((a, b) => b[1] - a[1]).map(([b, n]) => `${b} ${n}`).join(', ') || '—';
     push(`| ${t.name} | \`${t.node}\` | ${t.questions} | ${t.withLesson} | ${t.served} | ${pct(t.served, t.questions)} | ${boards} |`);
   }
-  push(`| **All Grade 5** | | **${total.q}** | **${total.l}** | **${total.s}** | **${pct(total.s, total.q)}** | |`, '');
+  push(`| **All Grade ${grade}** | | **${total.q}** | **${total.l}** | **${total.s}** | **${pct(total.s, total.q)}** | |`, '');
 
   // ── 2. Open the gate ──
   const gate = new Map<string, Map<string, number>>();
@@ -96,7 +108,7 @@ export function censusMarkdown(qs: CensusQuestion[], table: TopicCensus[]): stri
     if (mine.length === 0) continue;
     const reasons = new Map<string, number>();
     for (const c of mine) {
-      const r = refusal(c.q);
+      const r = refusal(c.q, groupNode(c.q.node));
       if (r) reasons.set(r, (reasons.get(r) ?? 0) + 1);
     }
     const shapes = new Map<string, number>();
@@ -115,7 +127,7 @@ export function censusMarkdown(qs: CensusQuestion[], table: TopicCensus[]): stri
     if (mine.length === 0) continue;
     push(`### ${t.name} (\`${t.node}\`): ${mine.length} not served`, '');
     push('| Group | Count | Figure | Regular | Family | Examples | Why |', '|---|---:|---|---|---|---|---|');
-    for (const g of groupsOf(t.node)) {
+    for (const g of groupsOf(groupNode(t.node))) {
       const inG = mine.filter((c) => c.g.id === g.id);
       if (inG.length === 0) continue;
       const figQ = inG.filter((c) => featuresOf(c.q).figureInQuestion).length;
@@ -149,7 +161,7 @@ export function censusMarkdown(qs: CensusQuestion[], table: TopicCensus[]): stri
   push('"Owner-held" counts questions the family would fit but an owner decision keeps on the ordinary lesson for now; they are not in the other columns.', '');
   push('| # | Family | Kind | Regular | Partly | Likely | Stretch | Owner-held | Topics and groups | Draws | Reuses |', '|---:|---|---|---:|---:|---:|---:|---:|---|---|---|');
   famRows.forEach((r, i) => {
-    const topics = Array.from(r.byTopic.entries()).map(([node, m]) => `${node.replace('gr5_', '')}: ${Array.from(m.entries()).map(([g, n]) => `${g} ${n}`).join(', ')}`).join('; ');
+    const topics = Array.from(r.byTopic.entries()).map(([node, m]) => `${node.replace(/^gr\d+_/, '')}: ${Array.from(m.entries()).map(([g, n]) => `${g} ${n}`).join(', ')}`).join('; ');
     push(`| ${i + 1} | ${r.f.name} | ${r.f.kind} | ${r.yes} | ${r.partly} | ${r.likely} | ${r.stretch} | ${r.held} | ${topics} | ${r.f.draws} | ${r.f.reuses} |`);
   });
   push('');
@@ -172,7 +184,7 @@ export function censusMarkdown(qs: CensusQuestion[], table: TopicCensus[]): stri
     push(`| ${t.name} | ${t.questions} | ${t.served} | ${y} | ${p} | ${up} | ${pct(up, t.questions)} | ${likely} | ${pct(likely, t.questions)} | ${h} |`);
   }
   const allUp = all.s + all.y + all.p;
-  push(`| **All Grade 5** | **${all.q}** | **${all.s}** | **${all.y}** | **${all.p}** | **${allUp}** | **${pct(allUp, all.q)}** | **${all.l}** | **${pct(all.l, all.q)}** | **${all.h}** |`, '');
+  push(`| **All Grade ${grade}** | **${all.q}** | **${all.s}** | **${all.y}** | **${all.p}** | **${allUp}** | **${pct(allUp, all.q)}** | **${all.l}** | **${pct(all.l, all.q)}** | **${all.h}** |`, '');
   push(`Topics under 70% even on the likely count: ${under.map((n) => `\`${n}\``).join(', ') || 'none'}.`, '');
 
   // ── 7. Never ──

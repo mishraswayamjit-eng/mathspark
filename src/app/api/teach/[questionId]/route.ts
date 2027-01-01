@@ -6,8 +6,8 @@ import { teachFor } from '@/lib/teach/lookup';
 import { isQuestionInOpenTest } from '@/lib/openTest';
 import { addSpeechSigs } from '@/lib/speech/voiceSign';
 import { prisma } from '@/lib/db';
-import { livingMathsOn } from '@/lib/living/fromLesson';
-import { LIVING_NODES, livingLessonFor } from '@/lib/living/registry';
+import { livingGrades } from '@/lib/living/fromLesson';
+import { livingLessonFor, livingServesNode } from '@/lib/living/registry';
 import { livingPlan, livingSpokenLines, type LivingLessonData } from '@/lib/living/beats';
 import type { TeachBeat } from '@/lib/teach/types';
 
@@ -31,7 +31,9 @@ import type { TeachBeat } from '@/lib/teach/types';
  * `living`: the same lesson as a Living Maths scene, worked out by code from the
  * lesson's own working and re-checked against that board's truth rules before it
  * is sent. When anything about it does not fit, `living` is left out and the
- * ordinary lesson plays. Switch off with LIVING_MATHS=off. No model is called,
+ * ordinary lesson plays. Served only for the grades in LIVING_GRADES (default 5; a
+ * Grade 4 topic borrows Grade 5 chapters' boards); switch every grade off with
+ * LIVING_MATHS=off. No model is called,
  * and nothing here touches grading, XP or mastery.
  */
 
@@ -41,15 +43,16 @@ const OPTION_COLUMN: Record<string, 'option1' | 'option2' | 'option3' | 'option4
 
 /** The Living Maths version of this lesson, when there is one. */
 async function livingFor(questionId: string, beats: TeachBeat[]): Promise<LivingLessonData | null> {
-  if (!livingMathsOn()) return null;
+  const grades = livingGrades();
+  if (grades.length === 0) return null;
   const q = await prisma.question.findUnique({
     where: { id: questionId },
     select: { nodeId: true, option1: true, option2: true, option3: true, option4: true, correctAnswer: true },
   });
-  if (!q || !q.nodeId || !LIVING_NODES.has(q.nodeId)) return null;
+  if (!q || !q.nodeId || !livingServesNode(q.nodeId, grades)) return null;
   const column = OPTION_COLUMN[q.correctAnswer];
   if (!column) return null;
-  return livingLessonFor(q.nodeId, questionId, beats, q[column]);
+  return livingLessonFor(q.nodeId, questionId, beats, q[column], grades);
 }
 export async function GET(
   req: Request,
