@@ -1,0 +1,934 @@
+{
+ "PV_PLACE": {
+  "skill": "Place value / face value / number names (Indian system), incl. place value in a computed number",
+  "family": "Numbers & place value",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_018",
+   "EXT_G5_FP_2016_019",
+   "EXT_G5_FP_2017_039",
+   "EXT_G5_FP_2018_002",
+   "EXT_G5_FP_2018_022",
+   "EXT_G5_FP_2019_037",
+   "EXT_G5_FP_2020_016",
+   "EXT_G5_FP_2021_007",
+   "EXT_G5_FP_2022_025",
+   "EXT_G5_FP_2023_027",
+   "EXT_G5_FP_2024_011",
+   "EXT_G5_FP_2025_001"
+  ]
+ },
+ "PV_FORM": {
+  "skill": "Form the greatest or smallest number from given digits",
+  "family": "Numbers & place value",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2017_033",
+   "EXT_G5_FP_2019_030",
+   "EXT_G5_FP_2023_034"
+  ]
+ },
+ "ROMAN": {
+  "skill": "Roman numerals",
+  "family": "Numbers & place value",
+  "verdict": "Mostly Grade 4",
+  "ids": [
+   "EXT_G5_FP_2023_038"
+  ]
+ },
+ "ODD_EVEN_NTH": {
+  "skill": "Numbers written with a letter: nth odd/even number before or after (x + 37); odd/even rules",
+  "family": "Numbers & place value",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_040",
+   "EXT_G5_FP_2017_028",
+   "EXT_G5_FP_2018_033",
+   "EXT_G5_FP_2019_014",
+   "EXT_G5_FP_2020_005",
+   "EXT_G5_FP_2021_019",
+   "EXT_G5_FP_2022_008",
+   "EXT_G5_FP_2023_011",
+   "EXT_G5_FP_2024_007",
+   "EXT_G5_FP_2025_015"
+  ]
+ },
+ "PRIME": {
+  "skill": "Prime number facts (count, sum, product, primes as sums)",
+  "family": "Numbers & place value",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2020_023",
+   "EXT_G5_FP_2024_025",
+   "EXT_G5_FP_2025_038"
+  ]
+ },
+ "NUM_PUZZLE": {
+  "skill": "Number puzzles (palindromes, digit clues, consecutive numbers, page digits)",
+  "family": "Numbers & place value",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_024",
+   "EXT_G5_FP_2016_025",
+   "EXT_G5_FP_2018_005",
+   "EXT_G5_FP_2020_037"
+  ]
+ },
+ "DIVIS_RULE": {
+  "skill": "Divisibility tests with a missing digit, or which number is divisible",
+  "family": "Factors, divisibility, HCF & LCM",
+  "verdict": "Shared, mostly Grade 4",
+  "ids": [
+   "EXT_G5_FP_2021_004",
+   "EXT_G5_FP_2021_026",
+   "EXT_G5_FP_2022_032"
+  ]
+ },
+ "FACTOR_COUNT": {
+  "skill": "Count factors, factor pairs, one-digit factors",
+  "family": "Factors, divisibility, HCF & LCM",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2023_012",
+   "EXT_G5_FP_2024_039"
+  ]
+ },
+ "HCF_DIRECT": {
+  "skill": "HCF or LCM of given numbers",
+  "family": "Factors, divisibility, HCF & LCM",
+  "verdict": "Shared, harder in Grade 5",
+  "ids": [
+   "EXT_G5_FP_2016_011",
+   "EXT_G5_FP_2018_024",
+   "EXT_G5_FP_2019_033",
+   "EXT_G5_FP_2020_029"
+  ]
+ },
+ "HCF_RELATION": {
+  "skill": "HCF x LCM = product; sum, difference or ratio of LCM and HCF",
+  "family": "Factors, divisibility, HCF & LCM",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2022_019",
+   "EXT_G5_FP_2022_039",
+   "EXT_G5_FP_2023_006",
+   "EXT_G5_FP_2023_029",
+   "EXT_G5_FP_2024_032",
+   "EXT_G5_FP_2025_016"
+  ]
+ },
+ "LCM_COUNT": {
+  "skill": "How many numbers in a range are divisible by a, b and c",
+  "family": "Factors, divisibility, HCF & LCM",
+  "verdict": "Shared, harder in Grade 5",
+  "ids": [
+   "EXT_G5_FP_2016_016",
+   "EXT_G5_FP_2017_013",
+   "EXT_G5_FP_2019_017",
+   "EXT_G5_FP_2021_010",
+   "EXT_G5_FP_2021_022",
+   "EXT_G5_FP_2024_013",
+   "EXT_G5_FP_2025_009"
+  ]
+ },
+ "HCF_WORD": {
+  "skill": "HCF/LCM word problems (ribbons, bells, remainders)",
+  "family": "Factors, divisibility, HCF & LCM",
+  "verdict": "Mostly Grade 5",
+  "ids": [
+   "EXT_G5_FP_2017_027",
+   "EXT_G5_FP_2018_040",
+   "EXT_G5_FP_2020_017",
+   "EXT_G5_FP_2021_020",
+   "EXT_G5_FP_2021_039"
+  ]
+ },
+ "BODMAS_SIMPLIFY": {
+  "skill": "Simplify using BODMAS (brackets, \"of\")",
+  "family": "Operations & BODMAS",
+  "verdict": "Shared, harder in Grade 5",
+  "ids": [
+   "EXT_G5_FP_2016_023",
+   "EXT_G5_FP_2017_015",
+   "EXT_G5_FP_2019_026",
+   "EXT_G5_FP_2020_026",
+   "EXT_G5_FP_2021_011",
+   "EXT_G5_FP_2021_023",
+   "EXT_G5_FP_2022_017",
+   "EXT_G5_FP_2023_015",
+   "EXT_G5_FP_2024_003",
+   "EXT_G5_FP_2025_023"
+  ]
+ },
+ "BODMAS_FIX": {
+  "skill": "Insert brackets or operation signs to make a statement true",
+  "family": "Operations & BODMAS",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2017_010",
+   "EXT_G5_FP_2018_037",
+   "EXT_G5_FP_2019_010",
+   "EXT_G5_FP_2022_021",
+   "EXT_G5_FP_2023_037",
+   "EXT_G5_FP_2024_036",
+   "EXT_G5_FP_2025_035"
+  ]
+ },
+ "COMPARE_EXPR": {
+  "skill": "Compare expressions / insert >, <, = / which expression is greatest",
+  "family": "Operations & BODMAS",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_031",
+   "EXT_G5_FP_2018_016",
+   "EXT_G5_FP_2020_006"
+  ]
+ },
+ "STAR_PRODUCT": {
+  "skill": "Which can be the product of (**7) x (**8): last digit and size check",
+  "family": "Operations & BODMAS",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2017_025",
+   "EXT_G5_FP_2018_032",
+   "EXT_G5_FP_2022_023",
+   "EXT_G5_FP_2024_004",
+   "EXT_G5_FP_2025_033"
+  ]
+ },
+ "MISSING_DIGIT": {
+  "skill": "Missing digits in a sum, subtraction, product or division (cryptarithm)",
+  "family": "Operations & BODMAS",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2020_001",
+   "EXT_G5_FP_2022_034",
+   "EXT_G5_FP_2024_020",
+   "EXT_G5_FP_2025_036"
+  ]
+ },
+ "QUICK_CALC": {
+  "skill": "Smart calculation (common factor, digit-cycle sums, \"subtract from the sum of\")",
+  "family": "Operations & BODMAS",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2017_032",
+   "EXT_G5_FP_2023_001",
+   "EXT_G5_FP_2023_005",
+   "EXT_G5_FP_2023_020"
+  ]
+ },
+ "DIV_REMAINDER": {
+  "skill": "Quotient and remainder; least number to subtract to make divisible",
+  "family": "Operations & BODMAS",
+  "verdict": "Shared, harder in Grade 5",
+  "ids": [
+   "EXT_G5_FP_2020_033",
+   "EXT_G5_FP_2021_030",
+   "EXT_G5_FP_2024_022",
+   "EXT_G5_FP_2025_004"
+  ]
+ },
+ "WORD_ARITH": {
+  "skill": "Multi-step whole-number word problems",
+  "family": "Operations & BODMAS",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_007",
+   "EXT_G5_FP_2016_026",
+   "EXT_G5_FP_2019_013",
+   "EXT_G5_FP_2019_038"
+  ]
+ },
+ "FRAC_ARITH": {
+  "skill": "Simplify fraction expressions",
+  "family": "Fractions",
+  "verdict": "Shared, harder in Grade 5",
+  "ids": [
+   "EXT_G5_FP_2016_029",
+   "EXT_G5_FP_2017_024",
+   "EXT_G5_FP_2018_023",
+   "EXT_G5_FP_2021_018",
+   "EXT_G5_FP_2021_035"
+  ]
+ },
+ "FRAC_MISSING": {
+  "skill": "Find the missing number or fraction in a fraction statement",
+  "family": "Fractions",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2022_010",
+   "EXT_G5_FP_2022_013",
+   "EXT_G5_FP_2023_002",
+   "EXT_G5_FP_2023_008",
+   "EXT_G5_FP_2024_009"
+  ]
+ },
+ "FRAC_COMPARE": {
+  "skill": "Compare or order fractions; fraction between two",
+  "family": "Fractions",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_012",
+   "EXT_G5_FP_2018_008",
+   "EXT_G5_FP_2019_019",
+   "EXT_G5_FP_2020_039",
+   "EXT_G5_FP_2024_021",
+   "EXT_G5_FP_2025_014"
+  ]
+ },
+ "FRAC_EQUIV": {
+  "skill": "Equivalent fractions, lowest terms, mixed numbers",
+  "family": "Fractions",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2019_011",
+   "EXT_G5_FP_2023_031",
+   "EXT_G5_FP_2024_031",
+   "EXT_G5_FP_2025_018"
+  ]
+ },
+ "FRAC_WORD": {
+  "skill": "Fraction of a quantity, of a remainder, of a shape; whole from a part",
+  "family": "Fractions",
+  "verdict": "Shared, harder in Grade 5",
+  "ids": [
+   "EXT_G5_FP_2016_001",
+   "EXT_G5_FP_2017_002",
+   "EXT_G5_FP_2017_004",
+   "EXT_G5_FP_2018_013",
+   "EXT_G5_FP_2021_032"
+  ]
+ },
+ "DEC_ARITH": {
+  "skill": "Add and subtract decimals (incl. money, place-value traps)",
+  "family": "Decimals",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2022_014",
+   "EXT_G5_FP_2024_010",
+   "EXT_G5_FP_2025_019",
+   "EXT_G5_FP_2025_030"
+  ]
+ },
+ "DEC_SHIFT": {
+  "skill": "Decimal point placement from a given product or quotient",
+  "family": "Decimals",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2017_026",
+   "EXT_G5_FP_2018_003",
+   "EXT_G5_FP_2020_021",
+   "EXT_G5_FP_2022_024",
+   "EXT_G5_FP_2023_030",
+   "EXT_G5_FP_2024_027"
+  ]
+ },
+ "DEC_ORDER": {
+  "skill": "Compare, order and read decimals (place value, number line)",
+  "family": "Decimals",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2019_003",
+   "EXT_G5_FP_2020_004",
+   "EXT_G5_FP_2020_038"
+  ]
+ },
+ "UNITS_CONV": {
+  "skill": "Metric conversion incl. deca/hecto/deci and \"7 kg 70 g as kg\"",
+  "family": "Measurement & units",
+  "verdict": "Mostly Grade 4",
+  "ids": [
+   "EXT_G5_FP_2020_031"
+  ]
+ },
+ "DOZEN_GROSS": {
+  "skill": "Dozen, score and gross conversions (also as decimals of a dozen)",
+  "family": "Measurement & units",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_033",
+   "EXT_G5_FP_2017_014",
+   "EXT_G5_FP_2018_028"
+  ]
+ },
+ "TIME_FACTORIAL": {
+  "skill": "Time unit conversion (minutes in 8x7x...x1 as weeks)",
+  "family": "Time, calendar & clocks",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2018_021",
+   "EXT_G5_FP_2021_017"
+  ]
+ },
+ "TIME_FRACDEC": {
+  "skill": "Time as a fraction or decimal of an hour or day",
+  "family": "Time, calendar & clocks",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_004",
+   "EXT_G5_FP_2016_010",
+   "EXT_G5_FP_2019_027",
+   "EXT_G5_FP_2021_009",
+   "EXT_G5_FP_2023_018"
+  ]
+ },
+ "CLOCK_ANGLE": {
+  "skill": "Angle between clock hands; hand turned through an angle",
+  "family": "Time, calendar & clocks",
+  "verdict": "Shared, harder in Grade 5",
+  "ids": [
+   "EXT_G5_FP_2017_005",
+   "EXT_G5_FP_2023_010",
+   "EXT_G5_FP_2024_005",
+   "EXT_G5_FP_2025_011"
+  ]
+ },
+ "ALG_SUBST": {
+  "skill": "Value of an expression for given letters; which expression is greatest/least; which equation is true",
+  "family": "Algebra",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2019_005",
+   "EXT_G5_FP_2020_022",
+   "EXT_G5_FP_2021_015",
+   "EXT_G5_FP_2022_018",
+   "EXT_G5_FP_2023_022",
+   "EXT_G5_FP_2024_012",
+   "EXT_G5_FP_2024_037",
+   "EXT_G5_FP_2025_017",
+   "EXT_G5_FP_2025_037"
+  ]
+ },
+ "ALG_SIMPLIFY": {
+  "skill": "Add, subtract or divide algebraic expressions",
+  "family": "Algebra",
+  "verdict": "Mostly Grade 5",
+  "ids": [
+   "EXT_G5_FP_2016_022",
+   "EXT_G5_FP_2017_037",
+   "EXT_G5_FP_2018_027",
+   "EXT_G5_FP_2022_026"
+  ]
+ },
+ "ALG_FORM": {
+  "skill": "Write an expression or equation from words",
+  "family": "Algebra",
+  "verdict": "Mostly Grade 5",
+  "ids": [
+   "EXT_G5_FP_2018_004",
+   "EXT_G5_FP_2019_007",
+   "EXT_G5_FP_2020_002",
+   "EXT_G5_FP_2022_035"
+  ]
+ },
+ "ALG_PERIM": {
+  "skill": "Perimeter with algebraic sides",
+  "family": "Algebra",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_038",
+   "EXT_G5_FP_2017_030",
+   "EXT_G5_FP_2018_018",
+   "EXT_G5_FP_2018_029",
+   "EXT_G5_FP_2022_028",
+   "EXT_G5_FP_2024_040",
+   "EXT_G5_FP_2025_039"
+  ]
+ },
+ "EQ_LINEAR": {
+  "skill": "Solve a linear equation (letters on both sides, brackets)",
+  "family": "Equations",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_009",
+   "EXT_G5_FP_2018_026",
+   "EXT_G5_FP_2020_014",
+   "EXT_G5_FP_2022_006",
+   "EXT_G5_FP_2023_013"
+  ]
+ },
+ "EQ_FRACTION": {
+  "skill": "Solve an equation with fractions",
+  "family": "Equations",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2019_021",
+   "EXT_G5_FP_2024_014",
+   "EXT_G5_FP_2024_035"
+  ]
+ },
+ "EQ_THEN": {
+  "skill": "If 3x + 7 = 38, find 6x + 7",
+  "family": "Equations",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2017_020",
+   "EXT_G5_FP_2018_038",
+   "EXT_G5_FP_2021_013",
+   "EXT_G5_FP_2023_021",
+   "EXT_G5_FP_2025_028"
+  ]
+ },
+ "EQ_WORD": {
+  "skill": "One-unknown word problem (sum and difference, twice as many, consecutive numbers)",
+  "family": "Equations",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2020_036",
+   "EXT_G5_FP_2021_031",
+   "EXT_G5_FP_2025_010"
+  ]
+ },
+ "EQ_SYSTEM": {
+  "skill": "Pairwise-sum puzzles (A+B, B+C, C+A given)",
+  "family": "Equations",
+  "verdict": "Mostly Grade 5",
+  "ids": [
+   "EXT_G5_FP_2016_002",
+   "EXT_G5_FP_2016_027",
+   "EXT_G5_FP_2016_035",
+   "EXT_G5_FP_2017_001",
+   "EXT_G5_FP_2017_035",
+   "EXT_G5_FP_2020_015"
+  ]
+ },
+ "AGES": {
+  "skill": "Age problems",
+  "family": "Equations",
+  "verdict": "Mostly Grade 4",
+  "ids": [
+   "EXT_G5_FP_2017_006"
+  ]
+ },
+ "SEQ_AP": {
+  "skill": "Arithmetic sequence: nth term, number of terms, membership",
+  "family": "Sequences",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2018_006",
+   "EXT_G5_FP_2020_028",
+   "EXT_G5_FP_2021_005",
+   "EXT_G5_FP_2022_033",
+   "EXT_G5_FP_2023_016",
+   "EXT_G5_FP_2024_016",
+   "EXT_G5_FP_2024_029"
+  ]
+ },
+ "SEQ_PATTERN": {
+  "skill": "Non-constant patterns: growing differences, alternating, repeating",
+  "family": "Sequences",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_008",
+   "EXT_G5_FP_2016_030",
+   "EXT_G5_FP_2017_036",
+   "EXT_G5_FP_2019_040",
+   "EXT_G5_FP_2021_003",
+   "EXT_G5_FP_2021_025",
+   "EXT_G5_FP_2022_002",
+   "EXT_G5_FP_2023_026",
+   "EXT_G5_FP_2025_032"
+  ]
+ },
+ "SEQ_SUM": {
+  "skill": "Sum of a series (odd numbers, arithmetic series)",
+  "family": "Sequences",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2025_013",
+   "EXT_G5_FP_2025_022"
+  ]
+ },
+ "SQ_NEAREST": {
+  "skill": "Least number to add, subtract or multiply to get a perfect square",
+  "family": "Squares",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2017_034",
+   "EXT_G5_FP_2019_034",
+   "EXT_G5_FP_2020_025",
+   "EXT_G5_FP_2021_036",
+   "EXT_G5_FP_2022_003",
+   "EXT_G5_FP_2022_036",
+   "EXT_G5_FP_2024_006",
+   "EXT_G5_FP_2025_021"
+  ]
+ },
+ "SQ_SUMPAIR": {
+  "skill": "Which pair sums to a square; Pythagorean triples",
+  "family": "Squares",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2018_017",
+   "EXT_G5_FP_2024_030",
+   "EXT_G5_FP_2025_031"
+  ]
+ },
+ "SQ_COMPUTE": {
+  "skill": "Compute squares; squares of primes; count square numbers",
+  "family": "Squares",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_003",
+   "EXT_G5_FP_2017_016",
+   "EXT_G5_FP_2018_034",
+   "EXT_G5_FP_2021_008",
+   "EXT_G5_FP_2022_007",
+   "EXT_G5_FP_2022_009",
+   "EXT_G5_FP_2023_028",
+   "EXT_G5_FP_2023_035"
+  ]
+ },
+ "SQ_ARRANGE": {
+  "skill": "Square arrangements (rows = columns)",
+  "family": "Squares",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2019_008"
+  ]
+ },
+ "UNITARY": {
+  "skill": "Unitary method / direct proportion (cost of 68 from a gross, rates)",
+  "family": "Ratio & unitary method",
+  "verdict": "Shared, harder in Grade 5",
+  "ids": [
+   "EXT_G5_FP_2016_017",
+   "EXT_G5_FP_2016_034",
+   "EXT_G5_FP_2017_022",
+   "EXT_G5_FP_2017_031",
+   "EXT_G5_FP_2018_025",
+   "EXT_G5_FP_2019_009",
+   "EXT_G5_FP_2019_015",
+   "EXT_G5_FP_2019_029",
+   "EXT_G5_FP_2020_009",
+   "EXT_G5_FP_2020_024",
+   "EXT_G5_FP_2021_021",
+   "EXT_G5_FP_2021_038",
+   "EXT_G5_FP_2022_001",
+   "EXT_G5_FP_2022_038",
+   "EXT_G5_FP_2023_025",
+   "EXT_G5_FP_2024_018",
+   "EXT_G5_FP_2025_003"
+  ]
+ },
+ "WORK_INVERSE": {
+  "skill": "Inverse proportion: men and days",
+  "family": "Ratio & unitary method",
+  "verdict": "Grade 5 only",
+  "ids": [
+   "EXT_G5_FP_2017_008",
+   "EXT_G5_FP_2018_010",
+   "EXT_G5_FP_2023_014",
+   "EXT_G5_FP_2025_025"
+  ]
+ },
+ "PCT_BASIC": {
+  "skill": "x% of y, reverse percentage, percentage equations",
+  "family": "Percentage",
+  "verdict": "Grade 5 only",
+  "ids": [
+   "EXT_G5_FP_2016_005",
+   "EXT_G5_FP_2020_032",
+   "EXT_G5_FP_2021_027",
+   "EXT_G5_FP_2022_037",
+   "EXT_G5_FP_2023_007",
+   "EXT_G5_FP_2023_033",
+   "EXT_G5_FP_2024_015",
+   "EXT_G5_FP_2025_005",
+   "EXT_G5_FP_2025_020"
+  ]
+ },
+ "PCT_DISCOUNT": {
+  "skill": "Discount percent and sale price",
+  "family": "Percentage",
+  "verdict": "Grade 5 only",
+  "ids": [
+   "EXT_G5_FP_2016_032",
+   "EXT_G5_FP_2017_012",
+   "EXT_G5_FP_2018_030"
+  ]
+ },
+ "PCT_WORD": {
+  "skill": "Percentage word problems (marks, pass/fail, savings, population)",
+  "family": "Percentage",
+  "verdict": "Grade 5 only",
+  "ids": [
+   "EXT_G5_FP_2017_021",
+   "EXT_G5_FP_2018_012",
+   "EXT_G5_FP_2018_035",
+   "EXT_G5_FP_2019_016",
+   "EXT_G5_FP_2019_025",
+   "EXT_G5_FP_2020_003",
+   "EXT_G5_FP_2021_028",
+   "EXT_G5_FP_2022_015",
+   "EXT_G5_FP_2024_026"
+  ]
+ },
+ "PL_BASIC": {
+  "skill": "One-step profit/loss: SP from CP and %, CP from SP and %",
+  "family": "Profit & loss",
+  "verdict": "Grade 5 only",
+  "ids": [
+   "EXT_G5_FP_2019_002",
+   "EXT_G5_FP_2019_035",
+   "EXT_G5_FP_2020_034",
+   "EXT_G5_FP_2022_011",
+   "EXT_G5_FP_2022_031"
+  ]
+ },
+ "PL_MULTI": {
+  "skill": "Multi-step profit/loss (two prices, batches, mixed results)",
+  "family": "Profit & loss",
+  "verdict": "Grade 5 only",
+  "ids": [
+   "EXT_G5_FP_2016_014",
+   "EXT_G5_FP_2016_021",
+   "EXT_G5_FP_2016_028",
+   "EXT_G5_FP_2017_003",
+   "EXT_G5_FP_2018_019",
+   "EXT_G5_FP_2020_012",
+   "EXT_G5_FP_2021_002",
+   "EXT_G5_FP_2023_023",
+   "EXT_G5_FP_2023_032",
+   "EXT_G5_FP_2024_002",
+   "EXT_G5_FP_2024_024",
+   "EXT_G5_FP_2025_006",
+   "EXT_G5_FP_2025_024"
+  ]
+ },
+ "SI_DIRECT": {
+  "skill": "Simple interest or amount from P, R, T",
+  "family": "Simple interest",
+  "verdict": "Grade 5 only",
+  "ids": [
+   "EXT_G5_FP_2017_009",
+   "EXT_G5_FP_2018_015",
+   "EXT_G5_FP_2022_022",
+   "EXT_G5_FP_2024_038",
+   "EXT_G5_FP_2025_040"
+  ]
+ },
+ "SI_REVERSE": {
+  "skill": "Find principal, rate or time",
+  "family": "Simple interest",
+  "verdict": "Grade 5 only",
+  "ids": [
+   "EXT_G5_FP_2016_039",
+   "EXT_G5_FP_2017_017",
+   "EXT_G5_FP_2018_031",
+   "EXT_G5_FP_2019_004",
+   "EXT_G5_FP_2019_031",
+   "EXT_G5_FP_2020_018",
+   "EXT_G5_FP_2020_030",
+   "EXT_G5_FP_2021_012",
+   "EXT_G5_FP_2021_029",
+   "EXT_G5_FP_2021_034",
+   "EXT_G5_FP_2022_005",
+   "EXT_G5_FP_2023_009",
+   "EXT_G5_FP_2023_019",
+   "EXT_G5_FP_2023_024",
+   "EXT_G5_FP_2024_017",
+   "EXT_G5_FP_2025_007",
+   "EXT_G5_FP_2025_026"
+  ]
+ },
+ "SPD_BASIC": {
+  "skill": "Distance = speed x time; km/h and m/s",
+  "family": "Speed, distance & time",
+  "verdict": "Grade 5 only",
+  "ids": [
+   "EXT_G5_FP_2017_007",
+   "EXT_G5_FP_2017_029",
+   "EXT_G5_FP_2018_020",
+   "EXT_G5_FP_2019_006",
+   "EXT_G5_FP_2019_023",
+   "EXT_G5_FP_2020_020",
+   "EXT_G5_FP_2020_040",
+   "EXT_G5_FP_2021_014",
+   "EXT_G5_FP_2021_033",
+   "EXT_G5_FP_2022_030",
+   "EXT_G5_FP_2024_023",
+   "EXT_G5_FP_2025_027"
+  ]
+ },
+ "SPD_TRAIN": {
+  "skill": "Train passing a pole or a man",
+  "family": "Speed, distance & time",
+  "verdict": "Grade 5 only",
+  "ids": [
+   "EXT_G5_FP_2017_038",
+   "EXT_G5_FP_2018_036",
+   "EXT_G5_FP_2022_012",
+   "EXT_G5_FP_2025_008"
+  ]
+ },
+ "SPD_MULTI": {
+  "skill": "Multi-leg journeys (return trip, rounds of a track)",
+  "family": "Speed, distance & time",
+  "verdict": "Grade 5 only",
+  "ids": [
+   "EXT_G5_FP_2016_013",
+   "EXT_G5_FP_2023_003",
+   "EXT_G5_FP_2024_008"
+  ]
+ },
+ "ANG_COMP_SUPP": {
+  "skill": "Complementary and supplementary angles (incl. (38 - x) degrees)",
+  "family": "Angles & triangles",
+  "verdict": "Shared, harder in Grade 5",
+  "ids": [
+   "EXT_G5_FP_2016_037",
+   "EXT_G5_FP_2018_007",
+   "EXT_G5_FP_2018_014",
+   "EXT_G5_FP_2019_012",
+   "EXT_G5_FP_2019_018",
+   "EXT_G5_FP_2020_007",
+   "EXT_G5_FP_2021_006",
+   "EXT_G5_FP_2023_040",
+   "EXT_G5_FP_2025_029"
+  ]
+ },
+ "ANG_FIGURE": {
+  "skill": "Angles in a figure (straight line, intersecting lines)",
+  "family": "Angles & triangles",
+  "verdict": "Mostly Grade 5",
+  "ids": [
+   "EXT_G5_FP_2017_011",
+   "EXT_G5_FP_2020_035",
+   "EXT_G5_FP_2021_040",
+   "EXT_G5_FP_2022_027",
+   "EXT_G5_FP_2024_028"
+  ]
+ },
+ "DIRECTIONS": {
+  "skill": "Turning and compass directions",
+  "family": "Angles & triangles",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2017_023",
+   "EXT_G5_FP_2022_020",
+   "EXT_G5_FP_2024_034"
+  ]
+ },
+ "TRI_ANGLES": {
+  "skill": "Triangle angle sum; possible angles of an isosceles triangle",
+  "family": "Angles & triangles",
+  "verdict": "Mostly Grade 4",
+  "ids": [
+   "EXT_G5_FP_2019_028"
+  ]
+ },
+ "TRI_INEQ": {
+  "skill": "Triangle inequality: possible sides or perimeter",
+  "family": "Angles & triangles",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2023_039"
+  ]
+ },
+ "COUNT_FIG": {
+  "skill": "Count angles or triangles in a figure",
+  "family": "Angles & triangles",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_020",
+   "EXT_G5_FP_2020_010"
+  ]
+ },
+ "PERIM": {
+  "skill": "Perimeter of rectangles, squares, triangles; equal perimeters; cut and joined shapes",
+  "family": "Perimeter, area & circle",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2017_018",
+   "EXT_G5_FP_2018_009",
+   "EXT_G5_FP_2019_024",
+   "EXT_G5_FP_2019_039",
+   "EXT_G5_FP_2020_008",
+   "EXT_G5_FP_2020_013",
+   "EXT_G5_FP_2022_029",
+   "EXT_G5_FP_2024_019",
+   "EXT_G5_FP_2025_012"
+  ]
+ },
+ "AREA_RECT": {
+  "skill": "Area of rectangle or square (often from the perimeter); equal areas",
+  "family": "Perimeter, area & circle",
+  "verdict": "Shared, harder in Grade 5",
+  "ids": [
+   "EXT_G5_FP_2016_015",
+   "EXT_G5_FP_2017_019",
+   "EXT_G5_FP_2017_040",
+   "EXT_G5_FP_2018_001",
+   "EXT_G5_FP_2019_001",
+   "EXT_G5_FP_2019_022",
+   "EXT_G5_FP_2020_027",
+   "EXT_G5_FP_2022_016",
+   "EXT_G5_FP_2022_040",
+   "EXT_G5_FP_2023_004",
+   "EXT_G5_FP_2024_001",
+   "EXT_G5_FP_2024_033",
+   "EXT_G5_FP_2025_034"
+  ]
+ },
+ "AREA_TRI": {
+  "skill": "Area of a triangle (right triangle from its sides)",
+  "family": "Perimeter, area & circle",
+  "verdict": "Shared, harder in Grade 5",
+  "ids": [
+   "EXT_G5_FP_2019_036",
+   "EXT_G5_FP_2020_011",
+   "EXT_G5_FP_2021_024",
+   "EXT_G5_FP_2023_017"
+  ]
+ },
+ "AREA_SHADED": {
+  "skill": "Shaded or composite area",
+  "family": "Perimeter, area & circle",
+  "verdict": "Grade 5 only",
+  "ids": [
+   "EXT_G5_FP_2016_006",
+   "EXT_G5_FP_2018_011",
+   "EXT_G5_FP_2018_039",
+   "EXT_G5_FP_2021_001",
+   "EXT_G5_FP_2021_016",
+   "EXT_G5_FP_2022_004"
+  ]
+ },
+ "CIRCLE": {
+  "skill": "Circle: circumference and area",
+  "family": "Perimeter, area & circle",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2023_036",
+   "EXT_G5_FP_2025_002"
+  ]
+ },
+ "PATTERN_GRID": {
+  "skill": "Number grids, pyramids, balances, symbol puzzles",
+  "family": "Logic & counting",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2016_036",
+   "EXT_G5_FP_2021_037"
+  ]
+ },
+ "COUNT_DIGITS": {
+  "skill": "How many numbers can be made from given digits",
+  "family": "Logic & counting",
+  "verdict": "Mostly Grade 4",
+  "ids": [
+   "EXT_G5_FP_2019_020"
+  ]
+ },
+ "VENN": {
+  "skill": "Both/only problems (Venn)",
+  "family": "Logic & counting",
+  "verdict": "Shared",
+  "ids": [
+   "EXT_G5_FP_2019_032",
+   "EXT_G5_FP_2020_019"
+  ]
+ }
+}
