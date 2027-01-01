@@ -42,6 +42,10 @@ const DAILY_ROW_SELECT = {
   hint2: true,
   hint3: true,
   stepByStep: true,
+  misconceptionA: true,
+  misconceptionB: true,
+  misconceptionC: true,
+  misconceptionD: true,
 } as const;
 
 export interface DailyRow {
@@ -60,6 +64,10 @@ export interface DailyRow {
   hint2: string;
   hint3: string;
   stepByStep: string;
+  misconceptionA: string;
+  misconceptionB: string;
+  misconceptionC: string;
+  misconceptionD: string;
 }
 
 export type BankDailyLoad =
@@ -163,6 +171,9 @@ export function toChallengeQuestions(rows: ReadonlyArray<DailyRow>, withVisual: 
       stepByStep: steps,
       topicBucket: r.nodeId || r.subTopic || '',
       difficulty: r.difficulty,
+      // The note for each wrong choice, as practice sends it; the screen shows one only
+      // when the kind-note gate lets it through (src/lib/kindNote.ts optionNote).
+      misconceptions: { A: r.misconceptionA, B: r.misconceptionB, C: r.misconceptionC, D: r.misconceptionD },
     };
     if (served.visual) q.visual = served.visual;
     if (served.speech) q.speech = served.speech;

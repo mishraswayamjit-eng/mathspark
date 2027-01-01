@@ -268,7 +268,7 @@ describe('content integrity ratchets: skill drills as served (src/lib/drillBand.
 describe('content integrity ratchets: daily challenge plan', () => {
   const plan = dailyPlan as unknown as { grades: Record<string, string[][]> };
   const CEILINGS: Record<string, { noSteps: number; missing: number; otherGrade: number }> = {
-    3: { noSteps: 374, missing: 0, otherGrade: 0 },
+    3: { noSteps: 0, missing: 0, otherGrade: 0 },
     4: { noSteps: 0, missing: 0, otherGrade: 0 },
     5: { noSteps: 0, missing: 0, otherGrade: 0 },
   };
