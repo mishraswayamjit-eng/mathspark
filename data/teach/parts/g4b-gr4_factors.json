@@ -8156,12 +8156,12 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "We are counting the numbers from 100 to 200 that 7 divides exactly. Those are the numbers in the 7 times table.",
+    "say": "We are counting the numbers from 100 to 250 that 7 divides exactly. Those are the numbers in the 7 times table.",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "From 100 to 200: how many are divisible by 7?",
+      "text": "From 100 to 250: how many are divisible by 7?",
       "label": true,
       "tone": "given"
      },
@@ -8171,8 +8171,8 @@
       "spec": {
        "kind": "numberLine",
        "min": 100,
-       "max": 200,
-       "step": 100,
+       "max": 250,
+       "step": 150,
        "tickLabels": "ends",
        "points": [
         {
@@ -8180,18 +8180,18 @@
          "label": "105"
         },
         {
-         "at": 196,
-         "label": "196"
+         "at": 245,
+         "label": "245"
         }
        ],
        "hops": [
         {
          "from": 105,
-         "to": 196,
+         "to": 245,
          "label": "jumps of 7"
         }
        ],
-       "note": "Multiples of 7 from 100 to 200",
+       "note": "Multiples of 7 from 100 to 250",
        "highlight": [
         "h0"
        ]
@@ -8226,48 +8226,48 @@
     ]
    },
    {
-    "say": "Now the last one. 7 times 28 is 196, and one more step gives 203, which is past 200. So 196 is the last.",
+    "say": "Now the last one. 7 times 35 is 245, and one more step gives 252, which is past 250. So 245 is the last.",
     "board": [
      {
       "op": "write",
       "id": "b",
-      "text": "7 × 28 = 196"
+      "text": "7 × 35 = 245"
      },
      {
       "op": "write",
       "id": "b1",
-      "text": "7 × 29 = 203"
+      "text": "7 × 36 = 252"
      },
      {
       "op": "mark",
       "line": "b",
       "target": {
-       "text": "196"
+       "text": "245"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "So we want the 15th number in the table, up to the 28th. How many numbers is that, counting both ends?",
+    "say": "So we want the 15th number in the table, up to the 35th. How many numbers is that, counting both ends?",
     "ask": {
      "kind": "choose",
      "choices": [
-      "14",
-      "13",
-      "28"
+      "21",
+      "20",
+      "35"
      ],
      "answer": 0,
      "ifNot": "Taking away gives only the number of jumps from the first to the last. We count the first one too, so we add 1."
     }
    },
    {
-    "say": "28 minus 15 is 13 jumps. Add 1 for the number we started on. That makes 14.",
+    "say": "35 minus 15 is 20 jumps. Add 1 for the number we started on. That makes 21.",
     "board": [
      {
       "op": "write",
       "id": "c",
-      "text": "28 − 15 + 1 = 14"
+      "text": "35 − 15 + 1 = 21"
      },
      {
       "op": "mark",
@@ -8280,12 +8280,12 @@
     ]
    },
    {
-    "say": "So 14 numbers from 100 to 200 are divisible by 7.",
+    "say": "So 21 numbers from 100 to 250 are divisible by 7.",
     "board": [
      {
       "op": "write",
       "id": "ans",
-      "text": "14 numbers",
+      "text": "21 numbers",
       "label": true,
       "tone": "answer"
      },
@@ -8293,7 +8293,7 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "14 numbers"
+       "text": "21 numbers"
       },
       "shape": "circle"
      }

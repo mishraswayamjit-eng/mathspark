@@ -16,12 +16,33 @@ Question types, modelled on the kinds the real papers ask (not their text or num
 """
 from lib import (
     similar, token_targets, ANS, ANSM, ASK, B, CIRC, F, FIG, GIVEN, GROUP, LB, Q, STRIKE, UL, W, digit_sum, digits, factor_pairs, factors, gcd,
-    lcm, lcm_primes, pf, pick, prod, say_list, say_times, shared_primes, times,
+    lcm, lcm_primes, pf, pick, plain, prod, say_list, say_times, shared_primes, slip, times,
 )
 
 TOPIC = "gr4_factors"
 
 COUNT = {1: "once", 2: "twice", 3: "three times", 4: "four times", 5: "five times", 6: "six times"}
+
+
+def _hcf_opt(a, b, lead, tail, show=None):
+    """A wrong option that is the HCF of a and b, its note writing the sum that gives it."""
+    h = gcd(a, b)
+    sh = shared_primes(a, b)
+    if len(sh) >= 2:
+        return slip(times(sh), lead + ", the primes both numbers share multiplied: {sum}. " + tail, show)
+    return slip("%d ÷ %d" % (a, a // h), lead + ": {sum} and %d ÷ %d = %d, so it divides both. " % (b, b // h, h) + tail, show)
+
+
+def _left_out(a, b):
+    """'one of the shared 2s' or 'the shared 2': the smallest shared prime of a and b."""
+    sh = shared_primes(a, b)
+    p = sh[0]
+    return ("one of the shared %ds" % p) if sh.count(p) > 1 else ("the shared %d" % p)
+
+
+def _lcm_opt(a, b, lead, tail, show=None):
+    """A wrong option that is the LCM of a and b, its note writing the primes that give it."""
+    return slip(times(lcm_primes(a, b)), lead + ", each prime the most times it is in either number: {sum}. " + tail, show)
 
 
 def _split_say(n):
@@ -99,13 +120,16 @@ def hcf_primes(a, b, diff):
     sh = shared_primes(a, b)
     assert prod(sh) == h and len(sh) >= 2
     l = lcm(a, b)
-    small = h // pf(h)[0]
+    p0 = pf(h)[0]
+    small = h // p0
     key = "hcf%d_%d" % (a, b)
+    extra = pf(a // h)[0]
+    assert a // h > 1 and b % (h * extra)
     wrong = [
-        (l, "%d is the LCM, the smallest number both divide. The HCF is the biggest number that divides both." % l),
-        (small, "%d divides both numbers, but it is not the highest common factor: %d × %d = %d divides both too." % (small, small, pf(h)[0], h)),
-        (h * pf(a // h)[0] if a // h > 1 else h * 2,
-         "This uses a prime that only one of the numbers has. Keep only the primes both numbers share."),
+        _lcm_opt(a, b, "That is the LCM", "The HCF is the biggest number that divides both."),
+        slip("%d ÷ %d" % (h, p0), "That leaves out %s: {sum}. It divides both numbers, but %d × %d = %d divides both too." % (_left_out(a, b), small, p0, h)),
+        slip("%d × %d" % (h, extra), "That takes the shared primes, which make %d, and one more %d that only %d has: {sum}. But %d does not divide %d. "
+             "Keep only the primes both numbers share." % (h, extra, a, h * extra, b)),
     ]
     text = pick(key, ["What is the HCF of %d and %d?" % (a, b), "Find the highest common factor (HCF) of %d and %d." % (a, b)])
     hints = [
@@ -132,9 +156,9 @@ def lcm_primes_q(a, b, diff):
     key = "lcm%d_%d" % (a, b)
     lp = lcm_primes(a, b)
     wrong = [
-        (a * b, "%d is %d × %d. That is a common multiple, but not the lowest one, because the two numbers share a factor." % (a * b, a, b)),
-        (h, "%d is the HCF, the biggest number that divides both. The LCM is the smallest number both divide." % h),
-        (2 * l, "%d is a common multiple, but there is a smaller one." % (2 * l)),
+        slip("%d × %d" % (a, b), "That multiplies the two numbers: {sum}. It is a common multiple, but not the lowest one, because %d and %d share a factor." % (a, b)),
+        _hcf_opt(a, b, "That is the HCF", "The LCM is the smallest number both divide."),
+        slip("%d × 2" % l, "That is a common multiple, but not the lowest: {sum}, and %d is a smaller one." % l),
     ]
     text = pick(key, ["What is the LCM of %d and %d?" % (a, b), "Find the lowest common multiple (LCM) of %d and %d." % (a, b)])
     hints = [
@@ -176,19 +200,19 @@ def lcm_hcf_combo(a, b, how, diff):
     key = "combo%s%d_%d" % (how, a, b)
     if how == "minus":
         ans, sym, word, text = l - h, "−", "difference", "What is the difference between the LCM and the HCF of %d and %d?" % (a, b)
-        wrong = [(l + h, "%d is the LCM plus the HCF. Difference means subtract." % (l + h)),
-                 (l, "%d is the LCM alone. One more step: subtract the HCF." % l),
-                 (b - a, "%d is the difference of the two numbers, not of their LCM and HCF." % (b - a))]
+        wrong = [slip("%d + %d" % (l, h), "That adds the LCM and the HCF: {sum}. Difference means subtract."),
+                 _lcm_opt(a, b, "That is the LCM alone", "One more step: subtract the HCF, %d." % h),
+                 slip("%d − %d" % (b, a), "That is the difference of the two numbers: {sum}. We need the difference of their LCM and HCF.")]
     elif how == "plus":
         ans, sym, word, text = l + h, "+", "sum", "What is the sum of the LCM and the HCF of %d and %d?" % (a, b)
-        wrong = [(l - h, "%d is the LCM minus the HCF. Sum means add." % (l - h)),
-                 (l, "%d is the LCM alone. One more step: add the HCF." % l),
-                 (a * b + h, "%d uses %d × %d in place of the LCM. The two numbers share a factor, so the LCM is smaller." % (a * b + h, a, b))]
+        wrong = [slip("%d − %d" % (l, h), "That takes the HCF away from the LCM: {sum}. Sum means add."),
+                 _lcm_opt(a, b, "That is the LCM alone", "One more step: add the HCF, %d." % h),
+                 slip("%d × %d + %d" % (a, b, h), "That uses %d × %d in place of the LCM: {sum}. The two numbers share a factor, so the LCM is smaller." % (a, b))]
     else:
         ans, sym, word, text = l // h, "÷", "quotient", "The LCM of %d and %d is divided by their HCF. What is the answer?" % (a, b)
-        wrong = [(l, "%d is the LCM before dividing. One more step: divide it by the HCF." % l),
-                 (l - h, "%d is the LCM minus the HCF. The question asks us to divide." % (l - h)),
-                 (h, "%d is the HCF. The question asks for the LCM divided by the HCF." % h)]
+        wrong = [_lcm_opt(a, b, "That is the LCM before dividing", "One more step: divide it by the HCF, %d." % h),
+                 slip("%d − %d" % (l, h), "That takes the HCF away from the LCM: {sum}. The question asks us to divide."),
+                 _hcf_opt(a, b, "That is the HCF", "The question asks for the LCM divided by the HCF.")]
     # A second way: through the product rule, LCM = a × b ÷ HCF.
     l2 = a * b // h
     assert {"minus": l2 - h, "plus": l2 + h, "divide": l2 // h}[how] == ans
@@ -241,9 +265,10 @@ def hcf_story(a, b, story, diff):
     key = "hs%d_%d_%d" % (story, a, b)
     l = lcm(a, b)
     sm = h // pf(h)[0]
+    show = lambda v: "%s%s" % (plain(v), u)
     wrong = [
-        ("%d%s" % (sm, u), "%d divides both, but a bigger number does too. The question asks for the greatest." % sm),
-        ("%d%s" % (l, u), "%d is the LCM, a number both divide. Here we need a number that divides both: the HCF." % l),
+        slip("%d ÷ %d" % (h, pf(h)[0]), "That leaves out %s: {sum}. It divides both, but a bigger number does too. The question asks for the greatest." % _left_out(a, b), show),
+        _lcm_opt(a, b, "That is the LCM, a number both divide", "Here we need a number that divides both: the HCF.", show),
         _third_hcf(a, b, h, u),
     ]
     hints = [
@@ -287,11 +312,18 @@ def hcf_story(a, b, story, diff):
 def _third_hcf(a, b, h, u):
     d = b - a
     if d != h and (a % d or b % d):
-        return ("%d%s" % (d, u), "%d is the difference of the two amounts. It does not divide both exactly." % d)
+        left = a if a % d else b
+        return slip("%d − %d" % (b, a), "That is the difference of the two amounts: {sum}. It does not divide %d exactly, so some would be left over." % left,
+                    lambda v: "%s%s" % (plain(v), u))
     x = 2 * h
     left = a if a % x else b
     assert left % x
-    return ("%d%s" % (x, u), "%d does not divide %d exactly, so some would be left over." % (x, left))
+    q = left // x
+    if q == 1:
+        told = "%d − %d = %d is left over" % (left, x, left - x)
+    else:
+        told = "%d × %d = %d, and %d − %d = %d is left over" % (x, q, x * q, left, x * q, left - x * q)
+    return ("%d%s" % (x, u), "Check it: %s, so %d does not divide %d exactly." % (told, x, left))
 
 
 def _in_order(line_primes, sh):
@@ -329,9 +361,9 @@ def lcm_story(a, b, story, diff):
     key = "ls%d_%d_%d" % (story, a, b)
     h = gcd(a, b)
     wrong = [
-        (a * b, "%d is %d × %d, a common multiple, but not the first one. The numbers share a factor, so they meet sooner." % (a * b, a, b)),
-        (a + b, "%d is %d + %d. It is in neither times table." % (a + b, a, b)),
-        (h, "%d is the HCF. We want the first number in both times tables: the LCM." % h),
+        slip("%d × %d" % (a, b), "That multiplies the two: {sum}. It is a common multiple, but not the first one. The numbers share a factor, so they meet sooner."),
+        slip("%d + %d" % (a, b), "That adds the two: {sum}. It is in neither times table."),
+        _hcf_opt(a, b, "That is the HCF", "We want the first number in both times tables: the LCM."),
     ]
     assert (a + b) % a and (a + b) % b
     ma = [a * i for i in range(1, l // a + 1)]
@@ -380,20 +412,26 @@ def digit9_pair(pattern, diff):
     once = [x for x in range(10) if (s + x) % 9 == 0 and x != d]
     wrong_vals = []
     notes = {}
+    def with_(x):
+        return " + ".join(c if c.isdigit() else str(x) for c in pattern)
+
     if once:
-        wrong_vals.append(once[0])
-        notes[once[0]] = "%d makes the total work only if the star were written once. It is written twice, so count it twice." % once[0]
+        x = once[0]
+        assert (s + 2 * x) % 9
+        wrong_vals.append(x)
+        notes[x] = slip("%d − %d" % (s + x, s), "That counts the star only once: the known digits make %d, and {sum}. But the star is written twice: "
+                        "%s = %d, which is not in the 9 times table." % (s, with_(x), s + 2 * x))
     double = 2 * d if 2 * d <= 9 and 2 * d != d else None
     if double is not None and double not in wrong_vals:
         wrong_vals.append(double)
-        notes[double] = "%d is what the two stars add up to together. Share it equally: each star is half of that." % double
+        notes[double] = slip("%d + %d" % (d, d), "That is what the two stars add up to together: {sum}. Share it equally: each star is half of that.")
     for x in range(1, 10):
         if len(wrong_vals) >= 3:
             break
         if x != d and x not in wrong_vals:
             wrong_vals.append(x)
-            notes[x] = "With %d the digits add up to %d, which is not in the 9 times table." % (x, s + 2 * x)
-    wrong = [(str(x), notes[x]) for x in wrong_vals[:3]]
+            notes[x] = (str(x), "Check it: with %d in both places the digits add up to %s = %d, which is not in the 9 times table." % (x, with_(x), s + 2 * x))
+    wrong = [notes[x] for x in wrong_vals[:3]]
     text = "The number %s is divisible by 9. Both stars stand for the same digit. Which digit is it?" % shown
     hints = [
         "A number is divisible by 9 when its digits add up to a number in the 9 times table.",
@@ -461,8 +499,13 @@ def digit11_pair(pattern, diff):
     wrong = []
     for x in wrong_vals[:3]:
         m = int(pattern.replace("★", str(x)))
-        assert m % 11 != 0
-        wrong.append((str(x), "With %d the sums are %d and %d: not equal and not 11 apart, so 11 does not divide %d." % (x, so, 2 * x, m)))
+        assert m % 11 != 0 and abs(so - 2 * x) not in (0, 11, 22)
+        if equal_case and x == so:
+            wrong.append(slip(" + ".join(map(str, odd_pos)), "That is what the two stars must add up to together, the same as the other digits: {sum}. "
+                              "Each star is half of that."))
+        else:
+            wrong.append((str(x), "Check it: with %d in both places the two sums are %d and %d + %d = %d. They are not equal and not 11 apart, "
+                                  "so 11 does not divide %d." % (x, so, x, x, 2 * x, m)))
     text = "The number %s is divisible by 11. Both stars stand for the same digit. Which digit is it?" % pattern
     places = "1st, 3rd and 5th" if len(pattern) == 5 else "1st and 3rd"
     hints = [
@@ -521,15 +564,18 @@ def which_div(k, opts, diff):
         for t in parts:
             if not passes(n, t):
                 if t == 2:
-                    return "%d is odd, so 2 does not divide it, and neither does %d." % (n, k)
-                if t == 5:
-                    return "%d does not end in 0 or 5, so 5 does not divide it." % n
-                if t in (3, 9):
-                    return "The digits of %d add up to %d, which is not in the %d times table." % (n, digit_sum(n), t)
-                if t == 4:
-                    return "The last two digits of %d make %d, which is not in the 4 times table." % (n, n % 100)
-                if t == 8:
-                    return "The last three digits of %d make %d, which is not in the 8 times table." % (n, n % 1000)
+                    test = "%d is odd" % n
+                elif t == 5:
+                    test = "%d does not end in 0 or 5" % n
+                elif t in (3, 9):
+                    test = "the digits of %d add up to %s = %d, which is not in the %d times table" % (n, " + ".join(map(str, digits(n))), digit_sum(n), t)
+                elif t == 4:
+                    test = "the last two digits of %d make %d, which is not in the 4 times table" % (n, n % 100)
+                else:
+                    test = "the last three digits of %d make %d, which is not in the 8 times table" % (n, n % 1000)
+                r = n % t
+                return "Check it: %s. So %d does not divide %d%s: %d − %d = %d × %d, with %d left over." % (
+                    test, t, n, "" if t == k else ", and neither does %d" % k, n, r, t, n // t, r)
         raise AssertionError
 
     wrong = [(str(n), why_not(n)) for n in opts if n != g]
@@ -625,10 +671,12 @@ def count_multiples(lo, hi, k, diff):
     n = last - first + 1
     assert n == len([x for x in range(lo, hi + 1) if x % k == 0])
     key = "cm%d_%d_%d" % (lo, hi, k)
+    assert k * (first - 1) < lo and first > 1
     wrong = [
-        (n - 1, "%d is the number of jumps from the first multiple to the last. Count the first one too: add 1." % (n - 1)),
-        (last, "%d counts the multiples from 1 to %d. Leave out the ones below %d." % (last, hi, lo)),
-        (n + 1, "%d counts one too many. Check the first and last multiples inside the range." % (n + 1)),
+        slip("%d − %d" % (last, first), "That is only the number of jumps from the first multiple to the last: {sum}. Count the first one too: add 1."),
+        slip("%d ÷ %d" % (k * last, k), "That counts every multiple of %d from %d up to %d: {sum}. Leave out the ones below %d." % (k, k, k * last, lo)),
+        slip("%d − %d + 1" % (last, first - 1), "That starts from %d × %d = %d, which is below %d: {sum}. The first multiple inside is %d × %d = %d." % (
+            k, first - 1, k * (first - 1), lo, k, first, k * first)),
     ]
     text = "How many numbers from %d to %d are divisible by %d?" % (lo, hi, k)
     hints = [
@@ -687,10 +735,20 @@ def count_factors(n, diff, story=None):
     assert c == c2
     square = ps[-1][0] == ps[-1][1]
     key = "cf%d" % n
+    root = ps[-1][0]
+    if square:
+        pairs = slip("%d + 1" % (len(ps) - 1), "That counts the factor pairs: %d pairs of two different numbers, and %d × %d, make {sum}. "
+                     "Each pair of different numbers gives two factors; %d × %d gives one." % (len(ps) - 1, root, root, root, root))
+        third = slip("%d × 2" % (len(ps) - 1), "That leaves out %d, from %d × %d: the %d pairs of different numbers give {sum}. But %d is a factor too: count it once." % (
+            root, root, root, len(ps) - 1, root))
+    else:
+        pairs = slip("%d ÷ 2" % c, "That counts the factor pairs, not the factors: the %d factors make {sum} pairs. Count both numbers in every pair." % c)
+        third = (str(c + 1), "Check it: %d factors would make %d ÷ 2 = %s pairs, but the factors of %d come in whole pairs: %d pairs, and %d × 2 = %d factors." % (
+            c + 1, c + 1, plain(F(c + 1, 2)), n, len(ps), len(ps), c))
     wrong = [
-        (len(ps), "%d is the number of factor pairs. Each pair gives two factors%s." % (len(ps), " (except a number times itself)" if square else "")),
-        (c - 2, "This leaves out 1 and %d. They are factors too." % n),
-        (c + 1 if not square else c - 1, "Count again: list the factors in pairs so none is missed or counted twice."),
+        pairs,
+        slip("%d − 2" % c, "That leaves out 1 and %d: {sum}. They are factors too." % n),
+        third,
     ]
     if story:
         text = story % n
@@ -755,9 +813,9 @@ def hcf_lcm_other(a, b, diff):
     assert other == b and gcd(a, other) == h and lcm(a, other) == l
     key = "hlo%d_%d" % (a, b)
     wrong = [
-        (l // h, "%d is the LCM divided by the HCF. Use HCF × LCM = product of the two numbers." % (l // h)),
-        (l - a, "%d is the LCM minus the given number. The rule is about multiplying, not subtracting." % (l - a)),
-        (h * l, "%d is HCF × LCM, the two numbers multiplied together. One more step: divide by %d." % (h * l, a)),
+        slip("%d ÷ %d" % (l, h), "That divides the LCM by the HCF: {sum}. Use HCF × LCM = the two numbers multiplied together."),
+        slip("%d − %d" % (l, a), "That takes the number you know from the LCM: {sum}. The rule is about multiplying, not subtracting."),
+        slip("%d × %d" % (h, l), "That is HCF × LCM, the two numbers multiplied together: {sum}. One more step: divide by %d." % a),
     ]
     text = "The HCF of two numbers is %d and their LCM is %d. One of the numbers is %d. What is the other number?" % (h, l, a)
     hints = [
@@ -794,17 +852,18 @@ def greatest_common(a, b, ndig, diff):
     assert ans == max(x for x in range(10 ** (ndig - 1), top + 1) if x % a == 0 and x % b == 0)
     key = "gc%d_%d_%d" % (a, b, ndig)
     wrong = [
-        (ans - l, "%d is divisible by both, but it is not the greatest: add %d and you stay within %d digits." % (ans - l, l, ndig)),
+        slip("%d − %d" % (ans, l), "That is divisible by both, but it is not the greatest: {sum}. Add %d back and you stay within %d digits." % (l, ndig)),
     ]
     for m, other in ((a, b), (b, a)):
         x = top // m * m
-        if x != ans and x % other and len(wrong) < 3 and x not in [w for w, _ in wrong]:
-            wrong.append((x, "%d is the greatest %d-digit multiple of %d, but %d does not divide it." % (x, ndig, m, other)))
+        if x != ans and x % other and len(wrong) < 3 and str(x) not in [w for w, _ in wrong]:
+            wrong.append(slip("%d × %d" % (m, top // m), "That is the greatest %d-digit multiple of %d: {sum}. But %d does not divide it." % (ndig, m, other)))
     x = top // (a * b) * (a * b)
     if len(wrong) < 3 and x not in (ans, ans - l):
-        wrong.append((x, "%d is the greatest multiple of %d × %d. The LCM is smaller than %d, so there is a greater number." % (x, a, b, a * b)))
+        made = "%d × %d" % (a, b) if x == a * b else "%d × %d × %d" % (a, b, x // (a * b))
+        wrong.append(slip(made, "That is a multiple of %d × %d: {sum}. The LCM, %d, is smaller than %d, so there is a greater number." % (a, b, l, a * b)))
     if len(wrong) < 3:
-        wrong.append((ans - 2 * l, "%d is divisible by both, but there are greater ones: keep adding %d." % (ans - 2 * l, l)))
+        wrong.append(slip("%d − %d × 2" % (ans, l), "That is divisible by both, but there are greater ones: {sum}. Keep adding %d while you stay within %d digits." % (l, ndig)))
     text = "What is the greatest %s-digit number that is divisible by both %d and %d?" % ({3: "3", 4: "4"}[ndig], a, b)
     k0 = ans // l
     land = k0 - 2 if k0 > 3 else k0 - 1
@@ -877,7 +936,7 @@ def items():
                        (12, [5314, 6732, 4518, 3390], "Hard"), (4, [6358, 7124, 5442, 9018], "Medium"), (8, [3524, 6260, 7416, 5130], "Medium"),
                        (15, [4330, 5105, 6035, 7425], "Medium"), (3, [3807, 4916, 5723, 6052], "Easy")]:
         out.append(which_div(k, opts, d))
-    for lo, hi, k, d in [(100, 200, 7, "Medium"), (50, 300, 11, "Hard"), (200, 400, 9, "Medium"), (30, 150, 8, "Medium"),
+    for lo, hi, k, d in [(100, 250, 7, "Medium"), (50, 300, 11, "Hard"), (200, 400, 9, "Medium"), (30, 150, 8, "Medium"),
                          (100, 500, 12, "Hard"), (70, 250, 6, "Medium"), (150, 350, 13, "Medium")]:
         out.append(count_multiples(lo, hi, k, d))
     for n, d in [(60, "Medium"), (72, "Medium"), (96, "Medium"), (100, "Hard"), (90, "Medium"), (48, "Easy"), (144, "Hard")]:

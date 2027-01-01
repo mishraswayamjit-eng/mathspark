@@ -2542,12 +2542,12 @@
   ]
  },
  "G4B_FACTORS_062": {
-  "q": "How many numbers from 100 to 200 are divisible by 7?",
+  "q": "How many numbers from 100 to 250 are divisible by 7?",
   "options": [
-   "14",
-   "13",
-   "28",
-   "15"
+   "21",
+   "20",
+   "35",
+   "22"
   ],
   "hints": [
    "Numbers divisible by 7 are in the 7 times table. Find the first one and the last one in the range.",
@@ -2556,8 +2556,8 @@
   ],
   "steps": [
    "The first multiple of 7 from 100 is 7 times 15 equals 105.",
-   "The last multiple of 7 up to 200 is 7 times 28 equals 196.",
-   "So there are 28 minus 15 plus 1 equals 14 numbers."
+   "The last multiple of 7 up to 250 is 7 times 35 equals 245.",
+   "So there are 35 minus 15 plus 1 equals 21 numbers."
   ]
  },
  "G4B_FACTORS_063": {
