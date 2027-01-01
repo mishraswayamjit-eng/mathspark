@@ -4,7 +4,7 @@ Unitary questions are written as two short pair lines ("12 pens cost ₹ 180" / 
 followed by plain sums, the shape the ratio table reads; workers and days work out the total work
 first; sharing in a ratio and "more girls than boys" use parts (the bar board).
 """
-from lib import MARK, Q, W, beat, choose, need, pick, rupees
+from lib import MARK, Q, W, beat, choose, need, pick, rupees, slip, wslip
 
 NAMES = ["Riya", "Arjun", "Meera", "Kabir", "Isha", "Dev", "Anaya", "Rohan", "Sara", "Vihaan", "Tara", "Aarav"]
 
@@ -33,11 +33,13 @@ def r1(rng, level, i):
         thing, one = item, item[:-2] if item.endswith("oes") else item[:-1]
     ans = cb
     wrong = [
-        (str(ca * b), "That multiplies the price of %d %s by %d. Find the price of 1 first." % (a, thing, b)),
-        (str(ca + (b - a) * 10) if ca + (b - a) * 10 not in (cb,) and ca + (b - a) * 10 > 0 else str(cb + unit * 2),
-         "The price does not go up by a fixed 10 for each. Find the price of 1, then multiply."),
-        (str(cb + unit), "That is the price of %d. Count again: we want %d." % (b + 1, b)),
-        (str(cb - unit), "That is the price of %d. Count again: we want %d." % (b - 1, b)),
+        slip("%d × %d" % (ca, b), "That multiplies the price of %d %s by %d: {sum}. Find the price of 1 first." % (a, thing, b)),
+        wslip("%d + %d × 10" % (ca, b - a), "That adds 10 rupees for each extra one: {sum}. The price does not go up by a fixed 10. "
+              "Find the price of 1, then multiply.") if b > a else
+        wslip("%d − %d × 10" % (ca, a - b), "That takes off 10 rupees for each one fewer: {sum}. The price does not go down by a fixed 10. "
+              "Find the price of 1, then multiply."),
+        slip("%d × %d" % (b + 1, unit), "That is the price of %d: {sum}. Count again: we want %d." % (b + 1, b)),
+        wslip("%d × %d" % (b - 1, unit), "That is the price of %d: {sum}. Count again: we want %d." % (b - 1, b)),
     ]
     hints = [
         "Find the price of 1 %s first." % one,
@@ -90,10 +92,10 @@ def r2(rng, level, i):
         d, t = k, c
     assert ans * t == want * d
     wrong = [
-        (str(want * d), "That multiplies %d by %d. But %d km goes with %d, not with 1. Find what 1 stands for first." % (d, want, d, t)),
-        (str(ans + per), "That is one %s too many." % one),
-        (str(d + want), "That adds the numbers. Find what 1 %s stands for, then multiply." % one),
-        (str(ans - per), "That is one %s too few." % one),
+        slip("%d × %d" % (d, want), "That multiplies %d by %d: {sum}. But %d km goes with %d, not with 1. Find what 1 stands for first." % (d, want, d, t)),
+        slip("%d × %d" % (want + 1, per), "That is one %s too many: {sum}. We want %d." % (one, want)),
+        slip("%d + %d" % (d, want), "That adds the numbers: {sum}. Find what 1 %s stands for, then multiply." % one),
+        wslip("%d × %d" % (want - 1, per), "That is one %s too few: {sum}. We want %d." % (one, want)),
     ]
     hints = ["Find what 1 %s stands for first." % one, "%d ÷ %d, then multiply by %d." % (d, t, want),
              "A similar one: 2 cm stands for 10 km, so 1 cm is 5 km and 7 cm is 35 km."]
@@ -133,9 +135,16 @@ def r3(rng, level, i):
     assert w1 * d1 == w2 * d2
     q = "%d %s can %s in %d days. How many days will %d %s take to do the same work, working at the same rate?" % (w1, who, task, d1, w2, who)
     wrong = [
-        (str(d1 * w2 // w1) if (d1 * w2) % w1 == 0 and d1 * w2 // w1 != d2 else str(d2 + d1), "More %s finish sooner, not later. This is not like buying more pens for more money." % who if w2 > w1 else "Fewer %s take longer. Multiply to find the total work first." % who),
-        (str(d2 + 1), "Check the division: %d ÷ %d." % (work, w2)),
-        (str(abs(d1 - (w2 - w1))) if abs(d1 - (w2 - w1)) not in (0, d2) else str(d2 + 2), "Days do not go down one for each extra worker. Find the total work first: %d × %d." % (w1, d1)),
+        wslip("%d × %d ÷ %d" % (d1, w2, w1), ("That makes more %s take more days: {sum}. More %s finish sooner, not later. "
+                                             "This is not like buying more pens for more money." % (who, who)) if w2 > w1 else
+              ("That makes fewer %s take fewer days: {sum}. Fewer %s take longer. Multiply to find the total work first." % (who, who)))
+        or (str(d1), "%d days is how long %d %s take. %d %s need a different number of days: find the total work first, %d × %d." % (
+            d1, w1, who, w2, who, w1, d1)),
+        ("%d" % (d2 + 1), "Check it: %d × %d = %d, not %d." % (d2 + 1, w2, (d2 + 1) * w2, work)),
+        wslip("%d − %d" % (d1, w2 - w1), "That takes away one day for each extra worker: {sum}. Find the total work first: %d × %d." % (w1, d1))
+        if w2 > w1 else
+        wslip("%d + %d" % (d1, w1 - w2), "That adds one day for each worker fewer: {sum}. Find the total work first: %d × %d." % (w1, d1)),
+        slip("%d × %d" % (w1, d1), "That is the total work: {sum} days of work for one. Now share it among %d %s." % (w2, who)),
     ]
     hints = ["Will the job take more days or fewer with %d %s?" % (w2, who), "Total work: %d × %d days of work for one." % (w1, d1),
              "A similar one: 6 men take 10 days; 12 men take 60 ÷ 12 = 5 days."]
@@ -175,13 +184,15 @@ def r4(rng, level, i):
     else:
         q = "%d marbles are shared between %s and %s in the ratio %d : %d. How many marbles does %s get?" % (total, n1, n2, a, b, n2 if want_b else n1)
     other = (a if want_b else b) * part
+    k, k_other = (b, a) if want_b else (a, b)
     wrong = [
-        (str(other), "That is the other person's share. %s comes %s in the ratio, so %s gets %d parts." % (
-            n2 if want_b else n1, "second" if want_b else "first", n2 if want_b else n1, b if want_b else a)),
-        (str(total // (b if want_b else a)) if total % (b if want_b else a) == 0 and total // (b if want_b else a) != share else str(share + part),
-         "Divide by all the parts, %d + %d = %d, not by %d." % (a, b, a + b, b if want_b else a)),
-        (str(part), "That is one part. %s gets %d parts." % (n2 if want_b else n1, b if want_b else a)),
-        (str(share + part), "That is one part too many."),
+        slip("%d × %d" % (k_other, part), "That is the other person's share: {sum}. %s comes %s in the ratio, so %s gets %d parts." % (
+            n2 if want_b else n1, "second" if want_b else "first", n2 if want_b else n1, k)),
+        wslip("%d ÷ %d" % (total, k), "That divides by %d only: {sum}. Divide by all the parts, %d + %d = %d." % (k, a, b, a + b))
+        or wslip("%d ÷ 2" % total, "That shares it equally: {sum}. The ratio %d : %d gives them different shares." % (a, b))
+        or slip("%d × %d" % (k + 1, part), "That is one part too many: {sum}. %s gets %d parts." % (n2 if want_b else n1, k)),
+        slip("%d ÷ %d" % (total, a + b), "That is one part: {sum}. %s gets %d parts." % (n2 if want_b else n1, k)),
+        slip("%d × %d" % (k + 1, part), "That is one part too many: {sum}. %s gets %d parts." % (n2 if want_b else n1, k)),
     ]
     hints = ["How many equal parts are there in all?", "%d + %d parts. Find one part, then %s's parts." % (a, b, n2 if want_b else n1),
              "A similar one: share 40 in the ratio 3 : 5: 8 parts of 5, so the shares are 15 and 25."]
@@ -219,11 +230,14 @@ def r5(rng, level, i):
     assert girls - boys == diff and girls * a == boys * b
     ask_w = {"total": "How many children are there in the class?", "girls": "How many girls are there?", "boys": "How many boys are there?"}[kind]
     q = "In a class, the ratio of boys to girls is %d : %d. There are %d more girls than boys. %s" % (a, b, diff, ask_w)
+    k = {"total": a + b, "girls": b, "boys": a}[kind]
     wrong = [
-        (str(diff * (a + b)), "The %d extra girls are %d parts, not 1 part. Find one part first: %d ÷ %d." % (diff, b - a, diff, b - a)),
-        (str(boys if kind != "boys" else girls), "That is the number of %s." % ("boys" if kind != "boys" else "girls")),
-        (str(a + b + diff), "That adds the ratio numbers to %d. The ratio numbers are parts, not children." % diff),
-        (str(ans + part), "That is one part too many."),
+        slip("%d × %d" % (k, diff), "That takes the %d extra girls as 1 part: {sum}. They are %d parts. Find one part first: %d ÷ %d." % (
+            diff, b - a, diff, b - a)),
+        slip("%d × %d" % (a, part), "That is the number of boys: {sum}.") if kind != "boys" else
+        slip("%d × %d" % (b, part), "That is the number of girls: {sum}."),
+        slip("%d + %d + %d" % (a, b, diff), "That adds the ratio numbers to %d: {sum}. The ratio numbers are parts, not children." % diff),
+        slip("%d × %d" % (k + 1, part), "That is one part too many: {sum}. The answer is %d parts." % k),
     ]
     hints = ["The girls have %d parts and the boys %d. How many parts more do the girls have?" % (b, a),
              "Those extra parts are the %d extra girls. Find one part." % diff,
@@ -276,10 +290,11 @@ def r6(rng, level, i):
     q = "To make %s, %d cups of %s are mixed with %d cups of %s. How many cups of %s are needed for %d cups of %s?" % (
         what, a, a_item, b, b_item, b_item, want, a_item)
     wrong = [
-        (str(b + (want - a)), "Adding the same number to both does not keep the taste. Each cup of %s needs %d cups of %s." % (a_item, u, b_item)),
-        (str(want * b), "That multiplies by %d. But %d cups of %s go with %d cups of %s, not with 1." % (b, b, b_item, a, a_item)),
-        (str(ans + u), "That is enough for %d cups of %s." % (want + 1, a_item)),
-        (str(ans - u), "That is enough for only %d cups of %s." % (want - 1, a_item)),
+        slip("%d + %d" % (b, want - a), "That adds %d to both: {sum}. Adding the same number to both does not keep the taste. "
+             "Each cup of %s needs %d cups of %s." % (want - a, a_item, u, b_item)),
+        slip("%d × %d" % (want, b), "That multiplies by %d: {sum}. But %d cups of %s go with %d cups of %s, not with 1." % (b, b, b_item, a, a_item)),
+        slip("%d × %d" % (want + 1, u), "That is enough for %d cups of %s: {sum}." % (want + 1, a_item)),
+        slip("%d × %d" % (want - 1, u), "That is enough for only %d cups of %s: {sum}." % (want - 1, a_item)),
     ]
     hints = ["How many cups of %s go with 1 cup of %s?" % (b_item, a_item), "%d ÷ %d, then multiply by %d." % (b, a, want),
              "A similar one: 2 cups rice with 6 cups water; 5 cups rice need 5 × 3 = 15 cups water."]

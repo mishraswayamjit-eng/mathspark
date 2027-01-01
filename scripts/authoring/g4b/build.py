@@ -15,7 +15,10 @@ What it writes (each re-run replaces only this pass's own rows, ids G4_C_*):
   scripts/authoring/g4b/summary.json         kind, level and intended board of every question
 
 Before writing, every question passes: four different options with the key the generator's own
-answer; the hint and step rules of scripts/fixes/check.py; the lesson checker
+answer; the hint and step rules of scripts/fixes/check.py; the wrong-option note rule
+(scripts/authoring/g4_notes.py: every note writes the sum that gives its option, names a number
+from the question, or is a "Check it" note that puts the number back into a true sum; every sum
+in a note is true); the lesson checker
 (scripts/teach/validate.py); the narration checker (scripts/speech/validate.py). Afterwards run
 the builds: validate.py --build for teach and speech (see README in this folder).
 """
@@ -186,6 +189,8 @@ def problems_of(row, q, lesson, speech, fx, tc, sc):
             out.append("%s: a word the tone rule bans in %r" % (qid, t[:60]))
     fix = {"hints": row["hints"], "steps": [{"text": s["text"]} for s in row["stepByStep"]], "why": "g4b authored question"}
     out += fx.check_entry(qid, fix, row, "g4b")
+    # Every wrong option's note says where its number comes from and is true for it.
+    out += lib.note_problems(row)
     out += tc.check_script(qid, lesson, row)
     out += sc.check_entry(qid, speech, row)
     return out

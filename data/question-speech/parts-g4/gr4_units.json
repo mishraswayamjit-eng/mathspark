@@ -1216,20 +1216,20 @@
   "q": "Find: 3 kilometres plus 1 hectometres plus 8 decametres equals? metres",
   "options": [
    "12 metres",
-   "4800 metres",
-   "31800 metres",
-   "40800 metres"
+   "480 metres",
+   "3180 metres",
+   "4080 metres"
   ],
   "hints": [
    "Change every part into metres before you add.",
-   "1 kilometres equals 10000 metres and 1 hectometres equals 1000 metres.",
+   "1 kilometres equals 1000 metres and 1 hectometres equals 100 metres.",
    "A similar one: 2 metres plus 3 decimetres plus 4 centimetres equals 200 plus 30 plus 4 equals 234 centimetres."
   ],
   "steps": [
-   "3 kilometres equals 3 times 10000 equals 30000 metres.",
-   "1 hectometres equals 1 times 1000 equals 1000 metres.",
-   "8 decametres equals 800 metres.",
-   "Add: 30000 plus 1000 plus 800 equals 31800 metres."
+   "3 kilometres equals 3 times 1000 equals 3000 metres.",
+   "1 hectometres equals 1 times 100 equals 100 metres.",
+   "8 decametres equals 80 metres.",
+   "Add: 3000 plus 100 plus 80 equals 3180 metres."
   ]
  },
  "G4_C_UNITS_003": {
@@ -1295,18 +1295,18 @@
    "49.4 kilometres",
    "4.94 kilometres",
    "4.094 kilometres",
-   "49400 kilometres"
+   "4940 kilometres"
   ],
   "hints": [
    "Change every part into metres before you add.",
-   "1 kilometres equals 10000 metres and 1 hectometres equals 1000 metres.",
+   "1 kilometres equals 1000 metres and 1 hectometres equals 100 metres.",
    "A similar one: 2 metres plus 3 decimetres plus 4 centimetres equals 200 plus 30 plus 4 equals 234 centimetres."
   ],
   "steps": [
-   "4 kilometres equals 4 times 10000 equals 40000 metres.",
-   "9 hectometres equals 9 times 1000 equals 9000 metres.",
-   "4 decametres equals 400 metres.",
-   "Add: 40000 plus 9000 plus 400 equals 49400 metres; in kilometres that is 49400 divided by 10000 equals 4.94."
+   "4 kilometres equals 4 times 1000 equals 4000 metres.",
+   "9 hectometres equals 9 times 100 equals 900 metres.",
+   "4 decametres equals 40 metres.",
+   "Add: 4000 plus 900 plus 40 equals 4940 metres; in kilometres that is 4940 divided by 1000 equals 4.94."
   ]
  },
  "G4_C_UNITS_007": {
@@ -1503,7 +1503,7 @@
   "q": "Fill in the blank: 5.07 metres equals? centimetres",
   "options": [
    "50.7 centimetres",
-   "607 centimetres",
+   "500 centimetres",
    "507 centimetres",
    "5070 centimetres"
   ],
@@ -1581,7 +1581,7 @@
    "560",
    "52",
    "56",
-   "28"
+   "4"
   ],
   "hints": [
    "Change the litres into millilitres first.",
@@ -1618,7 +1618,7 @@
   "options": [
    "260",
    "24",
-   "13",
+   "2",
    "26"
   ],
   "hints": [
@@ -1638,7 +1638,7 @@
    "240",
    "24",
    "16",
-   "12"
+   "8"
   ],
   "hints": [
    "Change the litres into millilitres first.",
@@ -1656,7 +1656,7 @@
   "options": [
    "150",
    "15",
-   "17",
+   "6",
    "16"
   ],
   "hints": [
@@ -1857,7 +1857,7 @@
  "G4_C_UNITS_036": {
   "q": "An empty crate weighs 500 grams. When 7 melons of equal weight are put in it, it weighs 3 kilograms 650 grams. What is the weight of one of the melons, in grams?",
   "options": [
-   "522 grams",
+   "550 grams",
    "450 grams",
    "3150 grams",
    "500 grams"
@@ -1877,7 +1877,7 @@
   "q": "An empty basket weighs 600 grams. When 9 mangoes of equal weight are put in it, it weighs 4 kilograms 650 grams. What is the weight of one of the mangoes, in grams?",
   "options": [
    "450 grams",
-   "517 grams",
+   "550 grams",
    "4050 grams",
    "50 grams"
   ],

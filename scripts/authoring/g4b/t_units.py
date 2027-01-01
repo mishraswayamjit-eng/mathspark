@@ -8,7 +8,7 @@ All arithmetic is exact (Fraction); answers are printed with fmt().
 """
 from fractions import Fraction as F
 
-from lib import MARK, Q, W, beat, choose, fmt, need, pick
+from lib import MARK, Q, W, beat, choose, fmt, need, pick, slip, wslip
 
 NAMES = ["Riya", "Arjun", "Meera", "Kabir", "Isha", "Dev", "Anaya", "Rohan", "Sara", "Vihaan", "Tara", "Aarav"]
 
@@ -38,8 +38,8 @@ def u1(rng, level, i):
     a, b, c = rng.randint(2, 9), rng.randint(1, 9), rng.randint(1, 9)
     big_ans = level == "Hard" and i % 2 == 1
     total = a * bf + b * mf + c * sf
-    if su == "dam":   # km, hm, dam: answer in metres
-        su2, scale = "m", 10
+    if su == "dam":   # km, hm, dam: answer in metres (the sizes are already in metres)
+        su2, scale = "m", 1
     else:
         su2, scale = su, 1
     small = total * scale
@@ -50,22 +50,30 @@ def u1(rng, level, i):
         target_u = bu
         ans_v = F(small, bf * scale)
         ans = "%s %s" % (fmt(ans_v), bu)
+        show = lambda v: "%s %s" % (fmt(v), bu)  # noqa: E731
         wrong = [
-            ("%s %s" % (fmt(ans_v * 10), bu), "Check the place of the point: %d %s is less than %d %s, so the answer is just over %d." % (small, su2, a + 1, bu, a)),
-            ("%s %s" % (fmt(a + F(b, 100) + F(c, 1000)), bu), "Each %s is one tenth of a %s, so %d %s is 0.%d %s, not 0.0%d." % (mu, bu, b, mu, b, bu, b)),
-            ("%s %s" % (fmt(small), bu), "That is the total in %s, not in %s. Divide to change back." % (WORD[su2], WORD[bu])),
-            ("%d %s" % (a + b + c, bu), "That just adds the numbers. Each unit is a different size."),
+            slip("%d ÷ %d" % (small, bf * scale // 10), "That divides by %d, not %d: {sum}. Check the place of the point: %d %s is less than %d %s, "
+                 "so the answer is just over %d." % (bf * scale // 10, bf * scale, small, su2, a + 1, bu, a), show),
+            slip("%d + %s + %s" % (a, fmt(F(b * mf, bf * 10)), fmt(F(c * sf, bf * 10))),
+                 "That puts each part one place too far to the right: {sum}. But %d %s is %s %s and %d %s is %s %s." % (
+                     b, mu, fmt(F(b * mf, bf)), bu, c, su, fmt(F(c * sf, bf)), bu), show),
+            slip("%d × %d + %d × %d + %d × %d" % (a, bf * scale, b, mf * scale, c, sf * scale),
+                 "That is the total in %s: {sum}. The question wants %s: divide by %d to change back." % (WORD[su2], WORD[bu], bf * scale), show),
+            slip("%d + %d + %d" % (a, b, c), "That just adds the numbers: {sum}. Each unit is a different size.", show),
         ]
         q = "%s = ? %s" % (given, bu)
         q = pick(("u1q", i), ["Find: %s" % q, "Write as %s only: %s" % (WORD[bu], given)])
     else:
         ans = "%d %s" % (small, su2)
+        show = lambda v: "%s %s" % (fmt(v), su2)  # noqa: E731
         wrong = [
-            ("%d %s" % (a + b + c, su2), "That adds the numbers without changing the units. A %s is much bigger than a %s." % (ONE[bu], ONE[su2])),
-            ("%d %s" % (a * (bf // 10) * scale + b * mf * scale + c * sf * scale, su2) if bf > 10 else ("%d %s" % (small + 1, su2)),
-             "1 %s is %d %s, not %d." % (bu, bf * scale, su2, bf * scale // 10)),
-            ("%d %s" % (a * bf * scale + b * (mf * 10) * scale + c * sf * scale, su2), "1 %s is %d %s, not %d." % (mu, mf * scale, su2, mf * scale * 10)),
-            ("%d %s" % (small * 10, su2), "Check each change again: 1 %s = %d %s." % (bu, bf * scale, su2)),
+            slip("%d + %d + %d" % (a, b, c), "That adds the numbers without changing the units: {sum}. A %s is much bigger than a %s." % (
+                ONE[bu], ONE[su2]), show),
+            slip("%d × %d + %d + %d" % (a, bf * scale // 10, b * mf * scale, c * sf * scale),
+                 "That takes 1 %s as %d %s: {sum}. But 1 %s is %d %s, not %d." % (bu, bf * scale // 10, su2, bu, bf * scale, su2, bf * scale // 10), show),
+            slip("%d + %d × %d + %d" % (a * bf * scale, b, mf * scale * 10, c * sf * scale),
+                 "That takes 1 %s as %d %s: {sum}. But 1 %s is %d %s, not %d." % (mu, mf * scale * 10, su2, mu, mf * scale, su2, mf * scale * 10), show),
+            slip("%d × 10" % small, "That multiplies the total by 10: {sum}. Check each change again: 1 %s = %d %s." % (bu, bf * scale, su2), show),
         ]
         q = pick(("u1q", i), ["%s = ? %s" % (given, su2), "How many %s are there in %s?" % (WORD[su2], given.replace(" + ", ", ").rsplit(", ", 1)[0] + " and " + "%d %s" % (c, su))])
         if q.endswith("? %s" % su2):
@@ -133,13 +141,16 @@ def u2(rng, level, i):
     # Second way: all in the small unit, then divide.
     assert F(a * f + s, f) == v
     places = len(str(f)) - 1
-    slips = [F(a) + F(s, 10 ** len(str(s))), F(a) + F(s, f * 10), F(a * f + s, 100) if f == 1000 else F(a * f + s, 10), v * 10]
-    wrong = []
-    for w in slips:
-        if w != v and w.denominator in (1, 2, 4, 5, 8, 10, 20, 25, 40, 50, 100, 125, 200, 250, 500, 1000, 2000, 2500, 5000, 10000):
-            wrong.append(("%s %s" % (fmt(w), bu), "Count the places: %d %s is %s of a %s, because %d %s make 1 %s. So it takes %d places after the point." % (
-                s, su, fmt(F(s, f)), ONE[bu], f, WORD[su], ONE[bu], places)))
-    wrong.append(("%s %s" % (fmt(v + 1), bu), "The whole %s stay %d." % (WORD[bu], a)))
+    show = lambda w: "%s %s" % (fmt(w), bu)  # noqa: E731
+    why = "%d %s is %s of a %s, because %d %s make 1 %s. So it takes %d places after the point." % (
+        s, su, fmt(F(s, f)), ONE[bu], f, WORD[su], ONE[bu], places)
+    wrong = [
+        slip("%d + %d ÷ %d" % (a, s, 10 ** len(str(s))), "That puts %d straight after the point: {sum}. Count the places: %s" % (s, why), show),
+        slip("%d + %d ÷ %d" % (a, s, f * 10), "That uses one place too many: {sum}. Count the places: %s" % why, show),
+        slip("%d ÷ %d" % (a * f + s, f // 10), "That divides %d %s by %d, not by %d: {sum}. Count the places: %s" % (a * f + s, su, f // 10, f, why), show),
+        slip("%s × 10" % fmt(v), "That moves the point the wrong way: {sum}. Count the places: %s" % why, show),
+        slip("%s + 1" % fmt(v), "That adds 1 to the whole %s: {sum}. The whole %s stay %d." % (WORD[bu], WORD[bu], a), show),
+    ]
     amount = "%d %s %d %s" % (a, bu, s, su)
     if bu == "litres":
         amount = "%d litres %d ml" % (a, s)
@@ -188,12 +199,20 @@ def u3(rng, level, i):
     # Second way: whole part and decimal part separately.
     assert a * f + frac * f == ans_n
     dec = fmt(v)
+    show = lambda w: "%s %s" % (fmt(w), su)  # noqa: E731
+    after = dec.split(".")[1]
+    reads = a * f + int(after)
     wrong = [
-        ("%s %s" % (fmt(v * (f // 10)), su), "1 %s is %d %s, not %d. Move the digits %d places." % (ONE[bu], f, WORD[su], f // 10, len(str(f)) - 1)),
-        ("%s %s" % (dec.replace(".", ""), su), "Just dropping the point is not the same as multiplying by %d. Fill the empty places with zeros." % f),
-        ("%s %s" % (fmt(a * f + int(str(dec).split(".")[1])), su) if len(dec.split(".")[1]) < len(str(f)) - 1 else ("%s %s" % (fmt(ans_n + f), su)),
-         "The part after the point is %s of a %s, which is %s %s." % (fmt(frac), ONE[bu], fmt(frac * f), WORD[su])),
-        ("%s %s" % (fmt(v * f * 10), su), "Check: %s × %d." % (dec, f)),
+        slip("%s × %d" % (dec, f // 10), "That multiplies by %d: {sum}. But 1 %s is %d %s, not %d. Move the digits %d places." % (
+            f // 10, ONE[bu], f, WORD[su], f // 10, len(str(f)) - 1), show),
+        slip("%s × %d" % (dec, 10 ** len(after)), "That just drops the point: {sum}. That is not the same as multiplying by %d. "
+             "Fill the empty places with zeros." % f, show),
+        (slip("%d × %d + %d" % (a, f, int(after)), "That reads the %s after the point as %d %s: {sum}. But the part after the point is %s of a %s, "
+              "which is %s %s." % (after, int(after), WORD[su], fmt(frac), ONE[bu], fmt(frac * f), WORD[su]), show)
+         if reads != ans_n else
+         slip("%d × %d" % (a, f), "That leaves out the part after the point: {sum}. The part after the point is %s of a %s, which is %s %s." % (
+             fmt(frac), ONE[bu], fmt(frac * f), WORD[su]), show)),
+        slip("%s × %d" % (dec, f * 10), "That multiplies by %d, not %d: {sum}. But 1 %s is %d %s." % (f * 10, f, ONE[bu], f, WORD[su]), show),
     ]
     q = pick(("u3q", i), ["%s %s %s. How many %s is that?" % (lead, dec, bu, WORD[su]), "%s %s = ? %s" % (dec, bu, su)])
     if q.startswith(dec):
@@ -244,12 +263,18 @@ def u4(rng, level, i):
     assert per * F(total_ml, 1000) == n
     amount = "%d litres 500 ml" % L if half else "%d litres" % L
     q = "A %s holds %s of %s. How many %s of %d ml each can be filled from it?" % (box, amount, liquid, small, g)
+    per_litre = wslip("1000 ÷ %d" % g, "That is how many fill just 1 litre: {sum}. The %s holds %s: change it all into millilitres, %d ml." % (
+        box, amount, total_ml))
+    given_l = (str(L), "%d is the number of litres, not the number of %s. Change %s into millilitres, then divide by %d." % (L, small, amount, g))
     wrong = [
-        (str(n * 10), "1 litre is 1000 ml, not 10000 ml. Check the change of units."),
-        (str(n - int(per)) if per.denominator == 1 and n > per else str(n + 2), "That leaves out part of the %s. Change all of %s into millilitres." % (liquid, amount)),
-        (str(F(L * 100 + (50 if half else 0), g)) if F(L * 100 + (50 if half else 0), g).denominator == 1 else str(n // 2 if n % 2 == 0 else n + 1),
-         "1 litre is 1000 ml, not 100 ml."),
-        (str(n + 1), "Check the division again: %d × %d should make %d." % (n, g, total_ml)),
+        slip("%d ÷ %d" % (total_ml * 10, g), "That changes 1 litre into 10000 ml: {sum}. But 1 litre is 1000 ml. Check the change of units."),
+        wslip("%d ÷ %d" % (total_ml - 1000, g), "That leaves out 1 litre of the %s: {sum}. Change all of %s into millilitres." % (liquid, amount))
+        or (half and wslip("%d ÷ %d" % (total_ml - 500, g), "That leaves out the 500 ml: {sum}. Change all of %s into millilitres." % amount))
+        or per_litre or given_l,
+        wslip("%d ÷ %d" % (L * 100 + (50 if half else 0), g), "That changes 1 litre into 100 ml: {sum}. But 1 litre is 1000 ml, not 100 ml.")
+        or per_litre or given_l,
+        ("%d" % (n + 1), "Check it: %d × %d = %d ml, but the %s holds %d ml." % (n + 1, g, (n + 1) * g, box, total_ml)),
+        given_l,
     ]
     hints = [
         "Change the %s into millilitres first." % ("litres and millilitres" if half else "litres"),
@@ -308,13 +333,22 @@ def u5(rng, level, i):
     total = int(total)
     want_km = level == "Hard"
     ans = "%s km" % fmt(F(total, 1000)) if want_km else "%d m" % total
-    wrongm = [
-        (a_km * 1000 + a_m * 10 + b_m + int(t3), "%d km %d m is %d m, not %d m. The %d metres are just %d." % (a_km, a_m, t1, a_km * 1000 + a_m * 10, a_m, a_m)),
-        (t1 + b_m + int(c * 100), "%s km is %s × 1000 = %d m, not %d m." % (fmt(c), fmt(c), int(t3), int(c * 100))),
-        (t1 + int(t3), "That leaves out the %d m." % b_m),
-        (total + 100, "Check the adding again."),
+    show = (lambda w: "%s km" % fmt(w)) if want_km else (lambda w: "%s m" % fmt(w))
+
+    def total_of(*parts):
+        # a sum of metres, as the option shows it (metres, or kilometres when the question asks)
+        return ("(%s) ÷ 1000" if want_km else "%s") % " + ".join("%d" % x for x in parts)
+    off = total + 100
+    km = (lambda x: fmt(F(x, 1000))) if want_km else (lambda x: "%d" % x)
+    wrong = [
+        slip(total_of(a_km * 1000 + a_m * 10, b_m, int(t3)), "That takes %d km %d m as %d m: {sum}. But %d km %d m is %d m. The %d metres are just %d." % (
+            a_km, a_m, a_km * 1000 + a_m * 10, a_km, a_m, t1, a_m, a_m), show),
+        slip(total_of(t1, b_m, int(c * 100)), "That takes %s km as %d m: {sum}. But %s km is %s × 1000 = %d m." % (
+            fmt(c), int(c * 100), fmt(c), fmt(c), int(t3)), show),
+        slip(total_of(t1, int(t3)), "That leaves out the %d m: {sum}." % b_m, show),
+        ("%s" % show(F(off, 1000) if want_km else off), "Check it: %s − %s − %s = %s, but the evening walk is %s %s." % (
+            km(off), km(t1), km(b_m), km(off - t1 - b_m), km(int(t3)), "km" if want_km else "m")),
     ]
-    wrong = [(("%s km" % fmt(F(w, 1000))) if want_km else "%d m" % w, n) for w, n in wrongm]
     q = "On a trek, %s walks %d km %d m in the morning, %d m before lunch and %s km in the evening. How far does %s walk in all, in %s?" % (
         name, a_km, a_m, b_m, fmt(c), "she" if i % 2 == 0 else "he", "kilometres" if want_km else "metres")
     hints = [
@@ -376,11 +410,14 @@ def u6(rng, level, i):
         bu, su, unit = "kg", "g", "g"
         g = "%d %s, each %d kg %d g. Total in grams?" % (n, item.split(" of ")[0], big, sm)
     ans = "%d %s" % (total, unit)
+    show = lambda w: "%s %s" % (fmt(w), unit)  # noqa: E731
     wrong = [
-        ("%d %s" % (one, unit), "That is just one. There are %d of them, so multiply by %d." % (n, n)),
-        ("%d %s" % (n * big * 1000 + sm, unit), "The %d %s must be multiplied by %d too." % (sm, unit, n)),
-        ("%d %s" % (n * (big * 100 + sm), unit), "1 %s is 1000 %s, not 100." % ("litre" if liquid else "kg", unit)),
-        ("%d %s" % (total + 1000, unit), "Check the multiplying again."),
+        slip("%d × 1000 + %d" % (big, sm), "That is just one: {sum}. There are %d of them, so multiply by %d." % (n, n), show),
+        slip("%d × %d + %d" % (n, big * 1000, sm), "That multiplies only the %d %s by %d: {sum}. The %d %s must be multiplied by %d too." % (
+            big * 1000, unit, n, sm, unit, n), show),
+        slip("%d × (%d + %d)" % (n, big * 100, sm), "That takes 1 %s as 100 %s: {sum}. But 1 %s is 1000 %s, not 100." % (
+            "litre" if liquid else "kg", unit, "litre" if liquid else "kg", unit), show),
+        ("%d %s" % (total + 1000, unit), "Check it: %d − %d × %d = 1000, so it is 1000 %s more than %d of %d %s." % (total + 1000, one, n, unit, n, one, unit)),
     ]
     hints = [
         "Change one %s into %s first." % (item.split(" of ")[0][:-1] if item.split(" of ")[0].endswith("s") else item, "millilitres" if liquid else "grams"),
@@ -428,12 +465,17 @@ def u7(rng, level, i):
     q = "%s weighs %d g. When %d %s of equal weight are put in it, it weighs %d kg %d g. What is the weight of one of the %s, in grams?" % (
         cont, e, n, things, kg, g, things)
     ans = "%d g" % each
+    show = lambda w: "%s g" % fmt(w)  # noqa: E731
+
+    def check_each(w):
+        return ("%d g" % w, "Check it: %d × %d = %d g, but the %s alone weigh %d g." % (w, n, w * n, things, full - e))
     wrong = [
-        ("%d g" % (full // n) if full % n == 0 else "%d g" % (each + e // n + 1), "That shares out the %s as well. Take its %d g away first." % (cont.split()[-1], e)),
-        ("%d g" % (full - e), "That is all %d %s together. Share it among %d." % (n, things, n)),
-        ("%d g" % ((kg * 100 + g - e) // n) if (kg * 100 + g - e) > 0 and (kg * 100 + g - e) % n == 0 else "%d g" % (each + 50),
-         "1 kg is 1000 g, not 100 g."),
-        ("%d g" % (each * 2), "Check the sharing: %d ÷ %d." % (full - e, n)),
+        wslip("%d ÷ %d" % (full, n), "That shares out the %s as well: {sum}. Take its %d g away first." % (cont.split()[-1], e), show)
+        or check_each(each + 100),
+        slip("%d − %d" % (full, e), "That is all %d %s together: {sum}. Share it among %d." % (n, things, n), show),
+        wslip("(%d + %d − %d) ÷ %d" % (kg * 100, g, e, n), "That takes 1 kg as 100 g: {sum}. But 1 kg is 1000 g, not 100 g.", show)
+        or ("%d g" % e, "%d g is the weight of the empty %s, not of one of the %s." % (e, cont.split()[-1], things)),
+        check_each(each * 2),
     ]
     hints = [
         "Change the full weight into grams first.",
@@ -482,11 +524,15 @@ def u8(rng, level, i):
     assert F(sheets, per) * thick == stack_cm
     q = "A pack of %d sheets of paper is %d cm thick. A stack of the same paper is %d m %s cm thick. How many sheets are in the stack?" % (
         per, thick, m, fmt(rest))
+    def check_cm(w):
+        return (str(w), "Check it: %d ÷ %d = %s cm, but the stack is %s cm." % (w, per_cm, fmt(F(w, per_cm)), fmt(stack_cm)))
     wrong = [
-        (str(int(F(sheets, 10))) if sheets % 10 == 0 else str(sheets + per_cm), "Check the change: %d m %s cm is %s cm." % (m, fmt(rest), fmt(stack_cm))),
-        (str(int((rest) * per_cm)) if (rest * per_cm).denominator == 1 else str(sheets - per_cm), "That leaves out the %d metre. 1 m is 100 cm." % m),
-        (str(int(stack_cm * per)) if (stack_cm * per).denominator == 1 else str(sheets * 2), "%d sheets fill %d cm, so 1 cm holds %d sheets, not %d." % (per, thick, per_cm, per)),
-        (str(sheets + per_cm), "Check the multiplying again."),
+        wslip("%s × %d" % (fmt(stack_cm / 10), per_cm), "That takes %d m %s cm as %s cm: {sum}. But %d m %s cm is %s cm." % (
+            m, fmt(rest), fmt(stack_cm / 10), m, fmt(rest), fmt(stack_cm))) or check_cm(sheets + per_cm),
+        wslip("%s × %d" % (fmt(rest), per_cm), "That leaves out the %d metre: {sum}. Remember, 1 m is 100 cm." % m) or check_cm(sheets - per_cm),
+        wslip("%s × %d" % (fmt(stack_cm), per), "That uses %d sheets for each centimetre: {sum}. But %d sheets fill %d cm, so 1 cm holds %d sheets, not %d." % (
+            per, per, thick, per_cm, per)) or check_cm(sheets * 2),
+        check_cm(sheets + per_cm),
     ]
     hints = [
         "How many sheets make 1 cm?",

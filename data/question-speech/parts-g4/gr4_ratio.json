@@ -1239,7 +1239,7 @@
  "G4_C_RATIO_010": {
   "q": "9 workers can paint a school in 29 days. How many days will 3 workers take to do the same work, working at the same rate?",
   "options": [
-   "116",
+   "29",
    "88",
    "35",
    "87"
@@ -1257,7 +1257,7 @@
  "G4_C_RATIO_011": {
   "q": "24 workers can build a wall in 8 days. How many days will 2 workers take to do the same work, working at the same rate?",
   "options": [
-   "104",
+   "8",
    "96",
    "97",
    "30"
@@ -1278,7 +1278,7 @@
    "50",
    "3",
    "2",
-   "18"
+   "70"
   ],
   "hints": [
    "Will the job take more days or fewer with 35 workers?",
@@ -1293,10 +1293,10 @@
  "G4_C_RATIO_013": {
   "q": "4 workers can paint a school in 13 days. How many days will 26 workers take to do the same work, working at the same rate?",
   "options": [
-   "15",
+   "13",
    "3",
    "2",
-   "9"
+   "52"
   ],
   "hints": [
    "Will the job take more days or fewer with 26 workers?",
@@ -1313,7 +1313,7 @@
   "options": [
    "120",
    "210",
-   "150",
+   "165",
    "30"
   ],
   "hints": [
@@ -1332,7 +1332,7 @@
   "options": [
    "99",
    "165",
-   "198",
+   "132",
    "33"
   ],
   "hints": [
@@ -1350,7 +1350,7 @@
   "q": "Meera and Anaya share 162 rupees in the ratio 4 is to 5. How much does Anaya get, in rupees?",
   "options": [
    "72",
-   "108",
+   "81",
    "18",
    "90"
   ],
@@ -1407,7 +1407,7 @@
   "q": "In a class, the ratio of boys to girls is 7 is to 9. There are 8 more girls than boys. How many girls are there?",
   "options": [
    "36",
-   "128",
+   "72",
    "28",
    "24"
   ],
@@ -1444,7 +1444,7 @@
  "G4_C_RATIO_021": {
   "q": "In a class, the ratio of boys to girls is 4 is to 7. There are 9 more girls than boys. How many boys are there?",
   "options": [
-   "99",
+   "36",
    "21",
    "20",
    "12"

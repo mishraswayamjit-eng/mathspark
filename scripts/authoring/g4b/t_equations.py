@@ -7,7 +7,7 @@ are whole numbers; no negative numbers appear anywhere; the words are Grade 4 wo
 """
 from fractions import Fraction as F
 
-from lib import BOTH, DIVIDE, MARK, NOTE, Q, STRIKE, THINK, W, beat, choose, need, pick
+from lib import BOTH, DIVIDE, MARK, NOTE, Q, STRIKE, THINK, W, beat, choose, need, pick, slip, wslip
 
 LETTERS = ["x", "y", "a", "p", "n", "b", "t", "k"]
 NAMES = ["Riya", "Arjun", "Meera", "Kabir", "Isha", "Dev", "Anaya", "Rohan", "Sara", "Vihaan", "Tara", "Aarav"]
@@ -23,6 +23,19 @@ def side(a, v, b):
     if b == 0:
         return lin(a, v)
     return "%s %s %d" % (lin(a, v), "+" if b > 0 else "−", abs(b))
+
+
+def times_plus(a, t, b):
+    """'4 × 8 + 14', '4 × 8 − 14', '8 + 22' (a = 1): a side worked out with t put in."""
+    left = str(t) if a == 1 else "%d × %d" % (a, t)
+    return left if b == 0 else "%s %s %d" % (left, "+" if b > 0 else "−", abs(b))
+
+
+def check_sides(t, left_text, left_val, right_text, right_val, tail="The two sides do not match."):
+    """A 'Check it' note for a number no slip gives: put it back into both sides."""
+    if right_text is None:
+        return (str(t), "Check it: %s = %d, not %d." % (left_text, left_val, right_val))
+    return (str(t), "Check it: %s = %d, but %s = %d. %s" % (left_text, left_val, right_text, right_val, tail))
 
 
 def said_lin(a, v):
@@ -71,12 +84,13 @@ def e1(rng, level, i):
     slip_sign = (c - b) if minus else (c + b)
     wrong = []
     if slip_sign % a == 0 and slip_sign > 0:
-        wrong.append((str(slip_sign // a), "This comes from %s the %d instead of %s it. To undo %s %d we must %s %d." % (
-            "taking away" if minus else "adding", b, "adding" if minus else "taking away", "minus" if minus else "plus", b,
+        wrong.append(slip("(%d %s %d) ÷ %d" % (c, "−" if minus else "+", b, a), "This comes from %s the %d instead of %s: {sum}. To undo %s %d we must %s %d." % (
+            "taking away" if minus else "adding", b, "adding it" if minus else "taking it away", "minus" if minus else "plus", b,
             "add" if minus else "take away", b)))
-    wrong.append((str(ax), "%d is what %s is worth. One more step: divide by %d to find %s itself." % (ax, said_lin(a, v), a, v)))
-    wrong.append((str(x + 1), "Put it back in: %d × %d %s %d does not make %d. Check the last division." % (a, x + 1, "−" if minus else "+", b, c)))
-    wrong.append((str(x + 2), "Put it back in: it does not give %d, so check each step again." % c))
+    wrong.append(slip("%d %s %d" % (c, "+" if minus else "−", b), "That is what %s is worth: {sum}. One more step: divide by %d to find %s itself." % (
+        said_lin(a, v), a, v)))
+    wrong.append(check_sides(x + 1, times_plus(a, x + 1, bb), a * (x + 1) + bb, None, c))
+    wrong.append(check_sides(x + 2, times_plus(a, x + 2, bb), a * (x + 2) + bb, None, c))
     q = "Solve: %s. What is %s?" % (eq, v)
     if level == "Easy":
         q = "Find the value of %s: %s" % (v, eq)
@@ -140,16 +154,19 @@ def e2(rng, level, i):
     # Second way: try every whole number until both sides match.
     found = [t for t in range(0, 200) if a * t + bb == c * t + d]
     assert found == [x]
+    def both(t):
+        return check_sides(t, times_plus(a, t, bb), a * t + bb, times_plus(c, t, d), c * t + d)
     wrong = []
     if (d - b if minus else d + b) > 0 and (d - b if minus else d + b) % k == 0:
-        wrong.append((str((d - b if minus else d + b) // k), "This moves the %d across without undoing it. To undo %s %d, %s %d on both sides." % (
+        wrong.append(slip("(%d %s %d) ÷ %d" % (d, "−" if minus else "+", b, k), "This moves the %d across without undoing it: {sum}. To undo %s %d, %s %d on both sides." % (
             b, "minus" if minus else "plus", b, "add" if minus else "take away", b)))
     if (a + c) and rhs % (a + c) == 0 and rhs // (a + c) != x:
-        wrong.append((str(rhs // (a + c)), "This adds %s and %s to get %s. But %s was taken from both sides, so it is %d%s, not %d%s." % (
+        wrong.append(slip("%d ÷ %d" % (rhs, a + c), "This adds %s and %s to get %s: {sum}. But %s was taken from both sides, so it is %d%s, not %d%s." % (
             lin(a, v), lin(c, v), lin(a + c, v), lin(c, v), k, v, a + c, v)))
-    wrong.append((str(rhs), "%d is what %s is worth. Divide by %d to find %s." % (rhs, lin(k, v), k, v)) if k > 1 else (str(rhs + 1), "Put it back in and the two sides do not match."))
-    wrong.append((str(x + 1), "Put %d back in: the two sides come to different numbers, so check the working." % (x + 1)))
-    wrong.append((str(x + 3), "Put it back in: the two sides do not match."))
+    wrong.append(slip("%d %s %d" % (d, "+" if minus else "−", b), "That is what %s is worth: {sum}. Divide by %d to find %s." % (lin(k, v), k, v))
+                 if k > 1 else both(rhs + 1))
+    wrong.append(both(x + 1))
+    wrong.append(both(x + 3))
     text = pick("e2%d" % i, ["Solve for %s: %s", "Find the value of %s in the equation %s", "If %s is a whole number and %s, what is %s?"])
     if text.count("%s") == 3:
         q = text % (v, eq, v)
@@ -215,14 +232,19 @@ def e3(rng, level, i):
     rhs = d + pq if minus else d - pq
     need(rhs > 0)
     assert k * x == rhs
+    def both(t):
+        return check_sides(t, "%d × (%d %s %d)" % (p, t, "−" if minus else "+", q_), p * (t - q_ if minus else t + q_),
+                           times_plus(c, t, d), c * t + d)
     wrong = []
     # slip: multiply only the letter (p x + q)
     s1 = d + q_ if minus else d - q_
     if s1 > 0 and s1 % k == 0 and s1 // k != x:
-        wrong.append((str(s1 // k), "This multiplies only the %s by %d. The %d inside the bracket must be multiplied by %d too." % (v, p, q_, p)))
-    wrong.append((str(rhs), "%d is what %s is worth. Divide by %d to finish." % (rhs, lin(k, v), k)) if k > 1 else (str(x + 2), "Put it back in: the sides do not match."))
-    wrong.append((str(x + 1), "Put %d back in: %d × %d is not %d. Check the working again." % (x + 1, p, (x + 1 - q_) if minus else (x + 1 + q_), c * (x + 1) + d)))
-    wrong.append((str(x + 4), "Put it back in: the two sides do not match."))
+        made = ("(%d %s %d) ÷ %d" % (d, "+" if minus else "−", q_, k)) if k > 1 else ("%d %s %d" % (d, "+" if minus else "−", q_))
+        wrong.append(slip(made, "This multiplies only the %s by %d: {sum}. The %d inside the bracket must be multiplied by %d too." % (v, p, q_, p)))
+    wrong.append(slip("%d %s %d" % (d, "+" if minus else "−", pq), "That is what %s is worth: {sum}. Divide by %d to finish." % (lin(k, v), k))
+                 if k > 1 else both(x + 2))
+    wrong.append(both(x + 1))
+    wrong.append(both(x + 4))
     q = "Solve the equation %s. What is the value of %s?" % (eq, v)
     hints = [
         "Open the bracket first: %d times everything inside it." % p,
@@ -276,11 +298,11 @@ def e4(rng, level, i):
     assert F(c - bb, a) == x
     ax = c - bb
     wrong = []
-    wrong.append((str(x), "%d is the value of %s itself. The question wants %s." % (x, v, tgt)))
+    wrong.append(slip("(%d %s %d) ÷ %d" % (c, "+" if minus else "−", b, a), "That is the value of %s itself: {sum}. The question wants %s." % (v, tgt)))
     if e * x - f > 0:
-        wrong.append((str(e * x - f), "This takes %d away. The question says plus %d." % (f, f)))
-    wrong.append((str(e * (x + 1) + f), "This uses %s = %d. Check the value of %s first." % (v, x + 1, v)))
-    wrong.append((str(target + 10), "Work out %d × %d again, then add %d." % (e, x, f)))
+        wrong.append(slip("%d × %d − %d" % (e, x, f), "This takes %d away: {sum}. The question says plus %d." % (f, f)))
+    wrong.append(slip("%d × %d + %d" % (e, x + 1, f), "This uses %s = %d: {sum}. Check the value of %s first." % (v, x + 1, v)))
+    wrong.append((str(target + 10), "Check it: %d × %d + %d = %d, so %d is 10 too many: %d − 10 = %d." % (e, x, f, target, target + 10, target + 10, target)))
     q = pick("e4%d" % i, ["If %s = %d, what is the value of %s?", "Given that %s = %d, find the value of %s."]) % (side(a, v, bb), c, tgt)
     hints = [
         "First find %s from the equation. Then put it into %s." % (v, tgt),
@@ -338,13 +360,13 @@ def e5(rng, level, i):
     wrong = []
     s1 = (c - b) if minus else (c + b)
     if s1 > 0 and s1 % a == 0:
-        wrong.append((str(s1 // a), "This %s the %d instead of %s it. Working backwards, every step is undone." % (
-            "takes away" if minus else "adds", b, "adding" if minus else "taking away")))
-    wrong.append((str(ax), "%d is the number after it was multiplied by %d. One more step back: divide by %d." % (ax, a, a)))
+        wrong.append(slip("(%d %s %d) ÷ %d" % (c, "−" if minus else "+", b, a), "This %s the %d instead of %s: {sum}. Working backwards, every step is undone." % (
+            "takes away" if minus else "adds", b, "adding it" if minus else "taking it away")))
+    wrong.append(slip("%d %s %d" % (c, "+" if minus else "−", b), "That is the number after it was multiplied by %d: {sum}. One more step back: divide by %d." % (a, a)))
     if c % a == 0:
-        wrong.append((str(c // a - b if not minus else c // a + b), "This divides first and then undoes the %d. Undo the last step first." % b))
-    wrong.append((str(x + 2), "Go forwards with it: it does not give %d." % c))
-    wrong.append((str(x - 1), "Go forwards with it: it does not give %d." % c))
+        wrong.append(wslip("%d ÷ %d %s %d" % (c, a, "+" if minus else "−", b), "This divides first and then undoes the %d: {sum}. Undo the last step first." % b))
+    wrong.append(check_sides(x + 2, times_plus(1, x + 2, 0) + " × %d %s %d" % (a, "−" if minus else "+", b), (x + 2) * a + bb, None, c))
+    wrong.append(check_sides(x - 1, times_plus(1, x - 1, 0) + " × %d %s %d" % (a, "−" if minus else "+", b), (x - 1) * a + bb, None, c))
     hints = [
         "Call the number n. Write what %s did as an equation." % name,
         "n %s gives %s, then %s %d: %s = %d." % (times.replace("it", ""), lin(a, "n"), "minus" if minus else "plus", b, side(a, "n", bb), c),
@@ -403,17 +425,29 @@ def e6(rng, level, i):
     assert x == first
     # Second way: the middle number is the average (or the two middles' average).
     assert F(total, count) == F(nums[0] + nums[-1], 2)
+    big_small = "greatest" if ask_big else "smallest"
+
+    def run_from(t):
+        """A 'Check it' note: the numbers in a row that t would belong to (t the greatest or the smallest) do not add to the sum."""
+        run = [t - step * (count - 1 - j) for j in range(count)] if ask_big else [t + step * j for j in range(count)]
+        if min(run) <= 0:
+            return None
+        return (str(t), "Check it: %s = %d, not %d." % (" + ".join(str(r) for r in run), sum(run), total))
     wrong = []
-    other = nums[0] if ask_big else nums[-1]
-    wrong.append((str(other), "This is the %s of the %d numbers. The question asks for the %s." % ("smallest" if ask_big else "greatest", count, "greatest" if ask_big else "smallest")))
-    if count == 3:
-        wrong.append((str(nums[1]), "This is the middle number. The question asks for the %s." % ("greatest" if ask_big else "smallest")))
+    if ask_big:
+        wrong.append(slip("(%d − %d) ÷ %d" % (total, add, count), "This is the smallest of the %d numbers: {sum}. The question asks for the greatest." % count))
     else:
-        wrong.append((str(nums[1]), "This is the second number, not the %s." % ("greatest" if ask_big else "smallest")))
-    wrong.append((str(total // count), "This shares %d equally by %d. The numbers are not all equal, so this is not one of them." % (total, count)) if total % count else (str(want + step * count), "This goes too far along. Count the numbers again."))
-    wrong.append((str(want + step), "Check: the %d numbers from here do not add to %d." % (count, total)))
-    wrong.append((str(want - step), "Check: the %d numbers from here do not add to %d." % (count, total)))
-    wrong.append((str(nums[2]), "This is the third number, not the %s." % ("greatest" if ask_big else "smallest")))
+        wrong.append(slip("%d + %d" % (first, step * (count - 1)), "This is the greatest of the %d numbers: {sum}. The question asks for the smallest." % count))
+    if count == 3:
+        wrong.append(slip("%d ÷ 3" % total, "This is the middle number: {sum}. The question asks for the %s." % big_small))
+    else:
+        wrong.append(slip("%d + %d" % (first, step), "This is the second number: {sum}. It is not the %s." % big_small))
+    # Three in a row always share the sum equally (the middle number, above), so the old "share it
+    # equally" slip was only ever a whole number for four in a row, where it is not one: no slip here.
+    wrong.append(run_from(want + step * count) if count == 3 else None)
+    wrong.append(run_from(want + step))
+    wrong.append(run_from(want - step))
+    wrong.append(slip("%d + %d" % (first, 2 * step), "This is the third number: {sum}. It is not the %s." % big_small))
     hints = [
         "Call the smallest number n. The next ones are %s." % ", ".join(parts[1:]),
         "Add them: %dn + %d = %d. Then find n." % (count, add, total),
@@ -473,12 +507,15 @@ def e7(rng, level, i):
     # Second way: take the extra away, then halve.
     assert (t - d) / 2 == n and n + (n + d) == t
     wrong = []
-    wrong.append((str(n if ask_big else n + d), "This is the number of %s. The question asks for the %s." % (small if ask_big else big, big if ask_big else small)))
-    if t % 2 == 0:
-        wrong.append((str(t // 2), "This shares %d equally. But one group has %d more, so the two are not equal." % (t, d)))
-    wrong.append((str(t - d), "%d is two lots of the smaller number. Halve it to get one lot." % (t - d)))
-    wrong.append((str(want + d), "This adds the %d once too often." % d))
-    wrong.append((str(want + 2), "Check: the two numbers do not add to %d." % t))
+    if ask_big:
+        wrong.append(slip("(%d − %d) ÷ 2" % (t, d), "This is the number of %s: {sum}. The question asks for the %s." % (small, big)))
+    else:
+        wrong.append(slip("%d + %d" % (n, d), "This is the number of %s: {sum}. The question asks for the %s." % (big, small)))
+    wrong.append(wslip("%d ÷ 2" % t, "This shares %d equally: {sum}. But one group has %d more, so the two are not equal." % (t, d)))
+    wrong.append(slip("%d − %d" % (t, d), "That is two lots of the smaller number: {sum}. Halve it to get one lot."))
+    wrong.append(slip("%d + %d" % (want, d), "This adds the %d once too often: {sum}." % d))
+    pair = (want + 2 - d, want + 2) if ask_big else (want + 2, want + 2 + d)
+    wrong.append((str(want + 2), "Check it: %d + %d = %d, not %d." % (pair[0], pair[1], pair[0] + pair[1], t)))
     hints = [
         "Call the smaller number n. The bigger one is n + %d." % d,
         "Together they make %d: n + n + %d = %d." % (t, d, t),

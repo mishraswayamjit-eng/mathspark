@@ -6,7 +6,7 @@ lessons write the facts as given lines ("Arjun = 27 years, Riya = 28 years" / "S
 years = ?") and work in plain sums: the bar board reads the blocks, and the last line with two or
 more steps is one the expressions board can work out.
 """
-from lib import MARK, Q, W, beat, choose, need, pick
+from lib import MARK, Q, W, beat, choose, need, pick, slip, wslip
 
 NAMES = ["Riya", "Arjun", "Meera", "Kabir", "Isha", "Dev", "Anaya", "Rohan", "Sara", "Vihaan", "Tara", "Aarav"]
 
@@ -28,11 +28,13 @@ def a1(rng, level, i):
         "The ages of %s add up to %d years today. What did their ages add up to %d years ago?" % (who, S, y)
     sign = "+" if later else "−"
     expr_t = " %s ".join([str(S)] + [str(y)] * n) % tuple([sign] * n)
+    back = "−" if later else "+"
     wrong = [
-        (str(S + y if later else S - y), "That moves only one age. Each of the %d grows %s by %d years." % (n, "older" if later else "younger", y)),
-        (str(S - n * y if later else S + n * y), "That goes the other way in time. %s means ages go %s." % ("After" if later else "Ago", "up" if later else "down")),
-        (str(S + (n - 1) * y if later else S - (n - 1) * y), "Count the people again: there are %d of them." % n),
-        (str(S), "The total changes: every age moves by %d years." % y),
+        slip("%d %s %d" % (S, sign, y), "That moves only one age: {sum}. Each of the %d grows %s by %d years." % (n, "older" if later else "younger", y)),
+        wslip("%d %s %d × %d" % (S, back, n, y), "That goes the other way in time: {sum}. %s means ages go %s." % (
+            "After" if later else "Ago", "up" if later else "down")),
+        wslip("%d %s %d × %d" % (S, sign, n - 1, y), "That moves only %d of the ages: {sum}. Count the people again: there are %d of them." % (n - 1, n)),
+        (str(S), "%d is the total %s. The total changes: every age moves by %d years." % (S, "now" if later else "today", y)),
     ]
     hints = ["Every one of them grows %s by %d years." % ("older" if later else "younger", y),
              "There are %d people, so the total changes by %d, %d times." % (n, y, n),
@@ -73,11 +75,23 @@ def a2(rng, level, i):
     q = "A %s is %d times as old as his %s. Their ages add up to %d years. How old is the %s?" % (big, k, small, S, big if ask_big else small)
     if big in ("mother", "grandmother"):
         q = q.replace("his", "her")
+    equal = wslip("%d ÷ 2" % S, "That shares the total equally: {sum}. But the %s is %d times as old as the %s." % (big, k, small))
+    if ask_big:
+        first = equal or (str(S), "%d is both ages added together. The %s is %d of the %d blocks." % (S, big, k, k + 1))
+        other = slip("%d ÷ %d" % (S, k + 1), "That is the %s's age: {sum}. The question asks for the %s." % (small, big))
+        check = ("%d" % (ans + 1), "Check it: %d + %d = %d, not %d." % (ans + 1, child, ans + 1 + child, S))
+    else:
+        first = (wslip("%d ÷ %d" % (S, k), "That shares the total into %d blocks: {sum}. But the %s is 1 block and the %s is %d, so there are %d blocks." % (
+            k, small, big, k, k + 1))
+                 or equal
+                 or wslip("%d − %d" % (S, k + 1), "That takes away %d instead of sharing into %d blocks: {sum}. Share the total into equal blocks." % (k + 1, k + 1)))
+        other = slip("%d × %d" % (k, child), "That is the %s's age: {sum}. The question asks for the %s." % (big, small))
+        check = ("%d" % (ans + 1), "Check it: %d × %d = %d, not %d." % (ans + 1, k + 1, (ans + 1) * (k + 1), S))
     wrong = [
-        (str(S // k) if S % k == 0 and S // k != ans else str(ans + k), "Count the blocks: the %s is 1 block and the %s is %d, so there are %d blocks, not %d." % (small, big, k, k + 1, k)),
-        (str(adult if not ask_big else child), "That is the %s's age. The question asks for the %s." % (big if not ask_big else small, big if ask_big else small)),
-        (str(S - k), "Taking away %d does not work. Share the total into equal blocks." % k),
-        (str(ans + 1), "Check the division again."),
+        first,
+        other,
+        slip("%d − %d" % (S, k), "That takes away %d: {sum}. Taking away %d does not work. Share the total into equal blocks." % (k, k)),
+        check,
     ]
     hints = ["Think of the %s's age as 1 block. The %s is %d blocks." % (small, big, k),
              "How many blocks in all? Share %d among them." % S,
@@ -125,10 +139,13 @@ def a3(rng, level, i):
     q = "A %s is %d times as old as %s %s. In %d years, their ages will add up to %d years. How old is the %s now?" % (big, k, pos, small, y, S_later, small)
     S_now = S_later - 2 * y
     wrong = [
-        (str((S_later - y) // (k + 1)) if (S_later - y) % (k + 1) == 0 else str(child + 2), "Both of them grow %d years older, so take %d away twice." % (y, y)),
-        (str(S_later // (k + 1)) if S_later % (k + 1) == 0 and S_later // (k + 1) != child else str(child + y), "%d is their sum in %d years. Bring it back to today first." % (S_later, y)),
-        (str(child + y), "That is the %s's age in %d years. The question asks for now." % (small, y)),
-        (str(adult), "That is the %s's age now." % big),
+        wslip("(%d − %d) ÷ %d" % (S_later, y, k + 1), "That takes %d away only once: {sum}. Both of them grow %d years older, so take %d away twice." % (y, y, y))
+        or wslip("%d ÷ %d" % (S_now, k), "That shares %d into %d blocks: {sum}. The %s is 1 block and the %s is %d, so there are %d blocks." % (
+            S_now, k, small, big, k, k + 1))
+        or ("%d" % (child + 1), "Check it: %d + %d × %d = %d, not %d." % (child + 1, k, child + 1, (k + 1) * (child + 1), S_now)),
+        wslip("%d ÷ %d" % (S_later, k + 1), "%d is their sum in %d years, not now: {sum}. Bring it back to today first." % (S_later, y)),
+        slip("%d + %d" % (child, y), "That is the %s's age in %d years: {sum}. The question asks for now." % (small, y)),
+        slip("%d × %d" % (k, child), "That is the %s's age now: {sum}." % big),
     ]
     hints = ["One clue is about today, the other about %d years from now. Bring the sum back to today." % y,
              "Both of them are %d years older then, so take %d away twice." % (y, y),
@@ -171,10 +188,14 @@ def a4(rng, level, i):
     q = "The ages of %s and %s add up to %d years. %s is %d years older than %s. How old is %s?" % (n1, n2, S, n2, gap, n1, n2 if ask_old else n1)
     expr_t = "(%d + %d) ÷ 2" % (S, gap) if ask_old else "(%d − %d) ÷ 2" % (S, gap)
     wrong = [
-        (str(S // 2) if S % 2 == 0 else str(ans + 1), "Half of %d would make them the same age. But %s is %d years older." % (S, n2, gap)),
-        (str(S - gap), "That is two lots of %s's age. Halve it." % n1),
-        (str(young if ask_old else old), "That is %s's age." % (n1 if ask_old else n2)),
-        (str(S - gap // 2) if gap % 2 == 0 and S - gap // 2 != ans else str(ans + 2), "Take the whole difference away before halving."),
+        wslip("%d ÷ 2" % S, "Half of %d would make them the same age: {sum}. But %s is %d years older." % (S, n2, gap))
+        or (str(gap), "%d is how many years older %s is than %s, not an age. Take it away from %d, then halve." % (gap, n2, n1, S)),
+        slip("%d − %d" % (S, gap), "That is two lots of %s's age: {sum}. Halve it." % n1),
+        slip("(%d − %d) ÷ 2" % (S, gap), "That is %s's age: {sum}." % n1) if ask_old else
+        slip("(%d + %d) ÷ 2" % (S, gap), "That is %s's age: {sum}." % n2),
+        wslip("%d ÷ 2 + %d" % (S, gap), "That halves %d first and then adds all %d years: {sum}. Take the difference away before halving." % (S, gap)) if ask_old else
+        wslip("%d ÷ 2 − %d" % (S, gap), "That halves %d first and then takes away all %d years: {sum}. Take the difference away before halving." % (S, gap)),
+        (str(gap), "%d is how many years older %s is than %s, not an age. Take it away from %d, then halve." % (gap, n2, n1, S)),
     ]
     hints = ["If %s were not older, the two ages would be equal." % n2,
              "Take the %d extra years away from %d, then halve." % (gap, S),
@@ -224,11 +245,11 @@ def a5(rng, level, i):
         nm, son, "his" if small != "daughter" else "her", big, father, big, nm)
     expr_t = "%d − %d − %d" % (father, son, son)
     wrong = [
-        (str(father - 2 * son + 1 if False else gap), "%d is the gap between their ages. The gap stays the same, and it must become %s's age." % (gap, nm)),
-        (str(father // 2 - son) if father % 2 == 0 and father // 2 - son > 0 and father // 2 - son != yrs else str(yrs + 2),
-         "Half of the %s's age now is not the point: both of them grow older." % big),
-        (str(yrs + son), "That is how old %s will be then. The question asks how many years from now." % nm),
-        (str(yrs + 1), "Check: in that many years the %s would not be exactly twice as old." % big),
+        slip("%d − %d" % (father, son), "That is the gap between their ages: {sum}. The gap stays the same, and it must become %s's age." % nm),
+        wslip("%d ÷ 2 − %d" % (father, son), "That finds when %s reaches half of the %s's age now: {sum}. But both of them grow older." % (nm, big))
+        or (str(son), "%d is %s's age now, not a number of years." % (son, nm)),
+        ("%d" % (yrs + 1), "Check it: in %d years %s is %d + %d = %d and the %s is %d + %d = %d. And %d × 2 = %d, not %d." % (
+            yrs + 1, nm, son, yrs + 1, son + yrs + 1, big, father, yrs + 1, father + yrs + 1, son + yrs + 1, 2 * (son + yrs + 1), father + yrs + 1)),
     ]
     hints = ["The gap between their ages never changes. What is it?",
              "When the %s is twice as old, the gap is equal to %s's age then." % (big, nm),
@@ -273,11 +294,13 @@ def a6(rng, level, i):
         small, big, big, gap, S, big if ask_big else small)
     q = "A %s was %d years old when %s %s was born. Now their ages add up to %d years. How old is the %s now?" % (big, gap, pos, small, S, big if ask_big else small)
     expr_t = "(%d + %d) ÷ 2" % (S, gap) if ask_big else "(%d − %d) ÷ 2" % (S, gap)
+    at_birth = (str(gap), "%d was the %s's age on the day the %s was born, not now." % (gap, big, small))
     wrong = [
-        (str(S - gap), "That is two lots of the %s's age. Halve it." % small),
-        (str(S // 2) if S % 2 == 0 and S // 2 != ans else str(ans + 1), "Half of %d would make them the same age, but the %s is %d years older." % (S, big, gap)),
-        (str(child if ask_big else adult), "That is the %s's age." % (small if ask_big else big)),
-        (str(gap), "%d was the %s's age on the day the %s was born, not now." % (gap, big, small)),
+        slip("%d − %d" % (S, gap), "That is two lots of the %s's age: {sum}. Halve it." % small),
+        wslip("%d ÷ 2" % S, "Half of %d would make them the same age: {sum}. But the %s is %d years older." % (S, big, gap)) or at_birth,
+        slip("(%d − %d) ÷ 2" % (S, gap), "That is the %s's age: {sum}." % small) if ask_big else
+        slip("(%d + %d) ÷ 2" % (S, gap), "That is the %s's age: {sum}." % big),
+        at_birth,
     ]
     hints = ["On the day the %s was born, how many years older was the %s? That gap never changes." % (small, big),
              "Take the gap away from the sum, then halve.",

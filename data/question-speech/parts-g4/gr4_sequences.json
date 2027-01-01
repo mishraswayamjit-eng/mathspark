@@ -730,7 +730,7 @@
   "q": "What number comes in place of star? 231, 262, 286, 303, 313, star",
   "options": [
    "323",
-   "309",
+   "330",
    "316",
    "306"
   ],
@@ -1345,7 +1345,7 @@
    "61",
    "62",
    "63",
-   "64"
+   "60"
   ],
   "hints": [
    "Find the jump. How far is it from the first number to the last?",

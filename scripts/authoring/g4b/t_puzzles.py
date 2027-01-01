@@ -9,7 +9,7 @@ it out (or, for signs, the line with the signs put in).
 import itertools
 from fractions import Fraction as F
 
-from lib import MARK, Q, STRIKE, W, beat, choose, need, ordinal, pick, speak
+from lib import MARK, Q, STRIKE, W, beat, choose, need, ordinal, pick, slip, speak, wslip
 
 NAMES = ["Riya", "Arjun", "Meera", "Kabir", "Isha", "Dev", "Anaya", "Rohan", "Sara", "Vihaan", "Tara", "Aarav"]
 SAY_OP = {"+": "plus", "−": "minus", "×": "times", "÷": "divided by"}
@@ -244,10 +244,10 @@ def p2(rng, level, i):
     # Second way: the centre is a third of the magic total, and the square is magic.
     assert g[1][1] * 3 == S
     wrong = [
-        (str(S - ov[0]), "That takes away only one number. Take away both %d and %d from %d." % (ov[0], ov[1], S)),
-        (str(sum(ov)), "That adds the two numbers we know. X is what they are short of the total %d." % S),
-        (str(S // 3), "That is the centre number, a third of the total. X is the number that completes its own line."),
-        (str(ans + 1), "Close! Check the take-away again."),
+        slip("%d − %d" % (S, ov[0]), "That takes away only one number: {sum}. Take away both %d and %d from %d." % (ov[0], ov[1], S)),
+        slip("%d + %d" % (ov[0], ov[1]), "That adds the two numbers we know: {sum}. X is what they are short of the total %d." % S),
+        slip("%d ÷ 3" % S, "That is the centre number, a third of the total: {sum}. X is the number that completes its own line."),
+        ("%d" % (ans + 1), "Check it: %d + %d + %d = %d, not %d." % (ans + 1, ov[0], ov[1], S + 1, S)),
     ]
     need(ans != S // 3 or True)
     q = "In this magic square, every row, column and diagonal adds up to the same total. %s What is X?" % grid_text(g, hide)
@@ -300,10 +300,10 @@ def p2b(rng, level, i):
             hide[cell] = "?"
     assert S - c - ov == ans and 3 * c == S
     wrong = [
-        (str(S - ov), "That forgets the centre number. The diagonal has three numbers: X, the centre and %d." % ov),
-        (str(c), "That is the centre number. X is in the corner."),
-        (str(S - c), "That takes away only the centre. Take away %d as well." % ov),
-        (str(ans + 3), "Check the centre again: it is the total divided by 3."),
+        slip("%d − %d" % (S, ov), "That forgets the centre number: {sum}. The diagonal has three numbers: X, the centre and %d." % ov),
+        slip("%d ÷ 3" % S, "That is the centre number: {sum}. X is in the corner."),
+        slip("%d − %d" % (S, c), "That takes away only the centre: {sum}. Take away %d as well." % ov),
+        ("%d" % (ans + 3), "Check it: %d + %d + %d = %d, not %d." % (ans + 3, c, ov, S + 3, S)),
     ]
     q = "In a magic square every row, column and diagonal adds up to %d. %s What is X?" % (S, grid_text(g, hide))
     hints = [
@@ -376,10 +376,16 @@ def p3(rng, level, i):
     wrong = []
     for o in names:
         if o != rule:
-            v = RULES[o][0](t, m)
-            wrong.append((str(v), "That uses a different rule: %s. Test it on the first column: it does not give %d." % (RULES[o][1], cols[0][2])))
-    wrong.append((str(t * m), "That only multiplies the two numbers. Check the rule on the first column."))
-    wrong.append((str(ans + 1), "Close! Check the last multiplication."))
+            # the first column where that rule does not give the bottom number
+            ci = next(j for j in range(2) if RULES[o][0](cols[j][0], cols[j][1]) != cols[j][2])
+            test = "Test it on the %s column: it does not give %d." % (["first", "second"][ci], cols[ci][2])
+            if o == "diff-square" and t < m:
+                wrong.append(wslip("(%d − %d) × (%d − %d)" % (m, t, m, t), "That uses a different rule: take one number from the other, "
+                                   "then multiply the answer by itself: {sum}. %s" % test))
+            else:
+                wrong.append(wslip(RULES[o][2](t, m), "That uses a different rule: %s: {sum}. %s" % (RULES[o][1], test)))
+    wrong.append(slip("%d × %d" % (t, m), "That only multiplies the two numbers: {sum}. Check the rule on the first column."))
+    wrong.append(("%d" % (ans + 1), "Check it: %d − 1 = %d, and Z = %s = %d." % (ans + 1, ans, expr(t, m), ans)))
     q = ("Look at this square of numbers. Top row: %d, %d, %d. Middle row: %d, %d, %d. Bottom row: %d, %d, Z. "
          "The numbers going down each column follow the same rule. Which number is in place of Z?") % (
         cols[0][0], cols[1][0], cols[2][0], cols[0][1], cols[1][1], cols[2][1], cols[0][2], cols[1][2])
@@ -431,9 +437,9 @@ def p4(rng, level, i):
         q = "In a %s, %s is %s from the %s and %s from the %s. How many %s are there in the %s?" % (
             what, name, ordinal(f), end1, ordinal(b), end2, who, what)
         wrong = [
-            (str(f + b), "That counts %s twice: once from the %s and once from the %s. Take 1 away." % (name, end1, end2)),
-            (str(f + b - 2), "That leaves %s out. %s is in the %s too, so take away only 1." % (name, name, what)),
-            (str(f + b + 1), "That adds 1. %s was counted twice, so we take 1 away instead." % name),
+            slip("%d + %d" % (f, b), "That counts %s twice, once from the %s and once from the %s: {sum}. Take 1 away." % (name, end1, end2)),
+            slip("%d + %d − 2" % (f, b), "That leaves %s out: {sum}. %s is in the %s too, so take away only 1." % (name, name, what)),
+            slip("%d + %d + 1" % (f, b), "That adds 1: {sum}. %s was counted twice, so we take 1 away instead." % name),
         ]
         expr_t = "%d + %d − 1" % (f, b)
         steps = [
@@ -472,9 +478,9 @@ def p4(rng, level, i):
         q = "There are %d %s in a %s. %s is %s from the %s and %s is %s from the %s. How many %s are between %s and %s?" % (
             n, who, what, name, ordinal(f), end1, other, ordinal(b), end2, who, name, other)
         wrong = [
-            (str(ans + 2), "That counts %s and %s too. We want only those between them." % (name, other)),
-            (str(ans + 1), "That counts one of the two. %s and %s are not between themselves." % (name, other)),
-            (str(n - f - b - 1), "That takes away 1 too many. %s uses up %d places and %s uses up %d." % (name, f, other, b)),
+            slip("%d − %d − %d + 2" % (n, f, b), "That counts %s and %s too: {sum}. We want only those between them." % (name, other)),
+            slip("%d − %d − %d + 1" % (n, f, b), "That counts one of the two: {sum}. %s and %s are not between themselves." % (name, other)),
+            slip("%d − %d − %d − 1" % (n, f, b), "That takes away 1 too many: {sum}. %s uses up %d places and %s uses up %d." % (name, f, other, b)),
         ]
         expr_t = "%d − %d − %d" % (n, f, b)
         hints = [
@@ -512,9 +518,9 @@ def p4(rng, level, i):
         q = "In a %s, %s is %s from the %s. %s is %s from the %s. %s is %s %s, and there are %d %s between them. How many %s are in the %s?" % (
             what, name, ordinal(f), end1, other, ordinal(b), end2, name, order, other, k, who, who, what)
         wrong = [
-            (str(ans - 1), "That takes 1 away, but nobody is counted twice here: %s and %s are different people." % (name, other)),
-            (str(ans + 2), "That adds %s and %s again. Each is already inside their own count." % (name, other)),
-            (str(f + b), "That leaves out the %d between them." % k),
+            slip("%d + %d + %d − 1" % (f, k, b), "That takes 1 away: {sum}. Nobody is counted twice here: %s and %s are different people." % (name, other)),
+            slip("%d + %d + %d + 2" % (f, k, b), "That adds %s and %s again: {sum}. Each is already inside their own count." % (name, other)),
+            slip("%d + %d" % (f, b), "That leaves out the %d between them: {sum}." % k),
         ]
         expr_t = "%d + %d + %d" % (f, k, b)
         hints = [
@@ -574,9 +580,9 @@ def p5(rng, level, i):
             total, who, {"like": "likes", "are in": "is in", "have": "has", "read": "reads", "play": "plays"}[vb], a, la, b, lb, vb)
         expr_t = "%d + %d − %d" % (a, b, total)
         wrong = [
-            (str(a + b), "That adds the two groups. Those who do both were counted twice, so compare with the total."),
-            (str(total - a), "That is the number who do only %s." % sb),
-            (str(total - b), "That is the number who do only %s." % sa),
+            slip("%d + %d" % (a, b), "That adds the two groups: {sum}. Those who do both were counted twice, so compare with the total %d." % total),
+            slip("%d − %d" % (total, a), "That is the number who do only %s: {sum}." % sb),
+            slip("%d − %d" % (total, b), "That is the number who do only %s: {sum}." % sa),
         ]
         hints = ["Add the two groups. Why is it more than the total?", "The extra is those counted twice.",
                  "A similar one: 10 children, 7 and 6 in two groups: 7 + 6 − 10 = 3 in both."]
@@ -599,9 +605,9 @@ def p5(rng, level, i):
             who, a, la, b, lb, both, vb, {"like": "likes", "are in": "is in", "have": "has", "read": "reads", "play": "plays"}[vb], who)
         expr_t = "%d + %d − %d" % (a, b, both)
         wrong = [
-            (str(a + b), "That counts the %d who do both twice. Take them away once." % both),
-            (str(a + b + both), "That adds the %d again. They are already counted twice." % both),
-            (str(a + b - 2 * both), "That takes them away twice. They should stay in the count once." ),
+            slip("%d + %d" % (a, b), "That counts the %d who do both twice: {sum}. Take them away once." % both),
+            slip("%d + %d + %d" % (a, b, both), "That adds the %d again: {sum}. They are already counted twice." % both),
+            slip("%d + %d − 2 × %d" % (a, b, both), "That takes the %d away twice: {sum}. They should stay in the count once." % both),
         ]
         hints = ["Adding the two groups counts some people twice. Who?", "Take away those who do both, once.",
                  "A similar one: 8 and 5 in two groups, 2 in both: 8 + 5 − 2 = 11 people."]
@@ -620,9 +626,9 @@ def p5(rng, level, i):
         q = "There are %d %s. %d %s, %d %s, and %d %s neither. How many %s both?" % (total, who, a, la, b, lb, nei, vb if vb != "are in" else "are in", vb)
         expr_t = "%d + %d + %d − %d" % (a, b, nei, total)
         wrong = [
-            (str(a + b - total), "That forgets the %d who do neither. They are in the total but in neither group." % nei),
-            (str(both + nei), "That adds the %d who do neither. They do not belong to both groups." % nei),
-            (str(total - nei), "That is how many do at least one, not how many do both."),
+            slip("%d + %d − %d" % (a, b, total), "That forgets the %d who do neither: {sum}. They are in the total but in neither group." % nei),
+            slip("%d + %d" % (both, nei), "That adds the %d who do neither to those who do both: {sum}. They do not belong to both groups." % nei),
+            slip("%d − %d" % (total, nei), "That is how many do at least one: {sum}. We want how many do both."),
         ]
         hints = ["First find how many do at least one.", "Then add the two groups and compare.",
                  "A similar one: 20 children, 3 do neither, groups of 10 and 12: 10 + 12 + 3 − 20 = 5 do both."]
@@ -686,10 +692,14 @@ def p6(rng, level, i):
         story = story.replace("some rupees", "some money, in rupees").replace("Now %d are left" % left, "Now ₹%d is left" % left).replace("gave %d to" % k, "gave ₹%d to" % k).replace("%s %d of them" % (verb, j), "%s ₹%d" % (verb, j))
         story = story.replace("How many rupees did %s have at first?" % name, "How much money did %s have at first, in rupees?" % name)
     wrong = [
-        (str(left * half + k + j), "That undoes the steps in the other order. Start from the end: first add back the %d, then undo the %s." % (k, frac_word)),
-        (str((left + k) * half), "That forgets the %d %s at the very start." % (j, verb)) if j else (str(left * half), "That forgets the %d given at the end. Add it back first." % k),
-        (str(left + k + j if j else left + k), "That forgets to undo the %s. Only %s was kept, so multiply by %d." % (frac_word, keep_word, half)),
-        (str(start + half), "Close! Check the last step again."),
+        slip(("%d × %d + %d + %d" % (left, half, k, j)) if j else ("%d × %d + %d" % (left, half, k)),
+             "That undoes the steps in the other order: {sum}. Start from the end: first add back the %d, then undo the %s." % (k, frac_word)),
+        slip("(%d + %d) × %d" % (left, k, half), "That forgets the %d %s at the very start: {sum}." % (j, {"ate": "eaten"}.get(verb, verb))) if j else
+        slip("%d × %d" % (left, half), "That forgets the %d given at the end: {sum}. Add it back first." % k),
+        slip(("%d + %d + %d" % (left, k, j)) if j else ("%d + %d" % (left, k)),
+             "That forgets to undo the %s: {sum}. Only %s was kept, so multiply by %d." % (frac_word, keep_word, half)),
+        ("%d" % (start + half), ("Check it: (%d − %d) ÷ %d − %d = %d, not %d." % (start + half, j, half, k, left + 1, left)) if j else
+         ("Check it: %d ÷ %d − %d = %d, not %d." % (start + half, half, k, left + 1, left))),
     ]
     q = story
     hints = [
@@ -743,9 +753,9 @@ def p7(rng, level, i):
         expr_t = "%d × %d" % (n, n - 1)
         q = "In a league, %d teams each play every other team twice, once at home and once away. How many matches are played?" % n
         wrong = [
-            (str(once), "That counts each pair once. Here every pair plays twice."),
-            (str(n * n), "A team does not play itself. Each team plays %d others." % (n - 1)),
-            (str(n * (n - 1) * 2), "That doubles again. %d × %d already counts each pair twice, once for each home ground." % (n, n - 1)),
+            slip("%d × %d ÷ 2" % (n, n - 1), "That counts each pair once: {sum}. Here every pair plays twice."),
+            slip("%d × %d" % (n, n), "That lets each team play itself: {sum}. A team does not play itself. Each team plays %d others." % (n - 1)),
+            slip("%d × %d × 2" % (n, n - 1), "That doubles again: {sum}. Already %d × %d counts each pair twice, once for each home ground." % (n, n - 1)),
         ]
         hints = ["Each team plays every other team at home once. How many home games does one team have?",
                  "Every match is somebody's home game.", "A similar one: 4 teams, each plays 3 home games: 4 × 3 = 12 matches."]
@@ -771,12 +781,16 @@ def p7(rng, level, i):
     else:
         q = "In a chess club, %d players each play one game against every other player. How many games are played?" % n
         who = "player"
+    # An even number of people, so that n × n ÷ 2 (everyone meeting themselves too) is a whole number.
+    need(n % 2 == 0)
     expr_t = "%d × %d ÷ 2" % (n, n - 1)
     ans = once
+    thing_w = "handshake" if kind == "hands" else "game"
     wrong = [
-        (str(n * (n - 1)), "That counts every %s twice: once for each of the two people. Halve it." % ("handshake" if kind == "hands" else "game")),
-        (str(n * (n + 1) // 2), "Each %s meets %d others, not %d." % (who, n - 1, n)),
-        (str(n * n // 2) if (n * n) % 2 == 0 else str(once + n), "Nobody shakes hands with themselves. Each %s meets %d others." % (who, n - 1)),
+        slip("%d × %d" % (n, n - 1), "That counts every %s twice, once for each of the two people: {sum}. Halve it." % thing_w),
+        slip("%d × %d ÷ 2" % (n, n + 1), "That adds the numbers from 1 up to %d: {sum}. The first %s meets only %d others, so add from 1 up to %d." % (
+            n, who, n - 1, n - 1)),
+        slip("%d × %d ÷ 2" % (n, n), "That lets each %s meet themselves too: {sum}. Nobody meets themselves. Each %s meets %d others." % (who, who, n - 1)),
     ]
     hints = ["How many others does one %s meet?" % who,
              "Multiply by the number of %ss, then think: is each %s counted twice?" % (who, "handshake" if kind == "hands" else "game"),
@@ -815,9 +829,10 @@ def p8(rng, level, i):
     what = "a chessboard (8 by 8)" if n == 8 else "a %d by %d grid of small squares" % (n, n)
     q = "How many squares of all sizes are there in %s?" % what
     wrong = [
-        (str(n * n), "That counts only the smallest squares. Bigger squares are made of several small ones."),
-        (str(ans - 1), "That leaves out the whole grid itself, which is a square too."),
-        (str(ans - sq[-2] if n > 2 else ans + 1), "That leaves out one size. Count every size from 1 by 1 up to %d by %d." % (n, n)),
+        slip("%d × %d" % (n, n), "That counts only the smallest squares: {sum}. Bigger squares are made of several small ones."),
+        slip(" + ".join(str(x) for x in sq[:-1]), "That leaves out the whole grid itself, which is a square too: {sum}."),
+        slip(" + ".join(str(x) for x in sq[:-2] + sq[-1:]), "That leaves out the %d squares of size %d by %d: {sum}. Count every size from 1 by 1 up to %d by %d." % (
+            sq[-2], n - 1, n - 1, n, n)),
     ]
     hints = ["Count the 1 by 1 squares, then the 2 by 2 squares, and so on.",
              "A %d by %d grid has %d squares of size 1 by 1. How many of size 2 by 2?" % (n, n, n * n),
