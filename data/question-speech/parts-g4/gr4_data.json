@@ -1127,8 +1127,8 @@
   "q": "The table shows the glasses of lemonade sold at a stall on five days: Monday 21, Tuesday 27, Wednesday 30, Thursday 13, Friday 29. What is the average number per day?",
   "options": [
    "120 glasses",
+   "30 glasses",
    "29 glasses",
-   "21 glasses",
    "24 glasses"
   ],
   "hints": [
@@ -1237,7 +1237,7 @@
    "33 books",
    "165 books",
    "38 books",
-   "29 books"
+   "28 books"
   ],
   "hints": [
    "Read the numbers in the question carefully, one row at a time.",

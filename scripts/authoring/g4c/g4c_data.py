@@ -108,8 +108,14 @@ def table_q(r, i):
         ans = tot // n
         check = F(tot, n)
         text = "The table shows the %s on five days: %s. What is the average number per day?" % (what, tt)
-        slips = slips_from(ans, [(tot, "%d is the total. The average shares it equally among the %d days." % (tot, n)), (ans + 5, "This comes from a slip. Add all five days, then divide by 5."),
-                                 ((max(vals) + min(vals)) // 2 if (max(vals) + min(vals)) // 2 != ans else ans - 3, "This is halfway between the biggest and the smallest. The average uses every day.")], unit)
+        cands = [(tot, "%d is the total. The average shares it equally among the %d days." % (tot, n))]
+        if (max(vals) + min(vals)) % 2 == 0:
+            cands.append(((max(vals) + min(vals)) // 2, "This is halfway between the biggest and the smallest. The average uses every day."))
+        if tot % 4 == 0:
+            cands.append((tot // 4, "This divides the total by 4. There are 5 days, so divide by 5."))
+        cands += [(ans + 5, "This comes from a slip. Add all five days, then divide by 5."),
+                  (ans - 5, "This comes from a slip. Add all five days, then divide by 5.")]
+        slips = slips_from(ans, cands, unit)
         ops, t2 = add_chain(vals, "s")
         lst = ", ".join(str(v) for v in vals)
         beats = [B("What is the average of %s?" % lst.replace(", %d" % vals[-1], " and %d" % vals[-1]),
