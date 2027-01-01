@@ -28,6 +28,7 @@ import AppLook from '@/components/shell/AppLook';
 import AppShell from '@/components/shell/AppShell';
 import { appLook, htmlLookScript, isLookPreviewPath } from '../switch';
 import { useLook } from '../LookProvider';
+import { NOTEBOOK_DRESS, QUEST_DRESS, useDress } from '../dress';
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -138,6 +139,24 @@ describe('AppLook as the server draws it (device chose Adventure)', () => {
   it('signed out on a developer page: the device look (developer previews of both looks)', () => {
     cookieJar.set('ms_look', 'world');
     expect(draw(false, '/dev/look-story')).toContain('<i data-probe="">world|true</i>');
+  });
+
+  // Adventure quests (src/lib/look/dress.ts) follow the same rule: the quest dress only for a
+  // signed-in child in Adventure, and never with ADVENTURE_QUESTS off.
+  function DressProbe() {
+    const d = useDress();
+    return createElement('b', { 'data-dress': '' }, d === QUEST_DRESS ? 'quest' : d === NOTEBOOK_DRESS ? 'notebook' : 'other');
+  }
+
+  it('the quest dress: never before sign-in, only for a signed-in child in Adventure, off with ADVENTURE_QUESTS=off', () => {
+    cookieJar.set('ms_look', 'world');
+    for (const p of PRE_LOGIN) expect(draw(false, p, createElement(DressProbe)), p).toContain('<b data-dress="">notebook</b>');
+    expect(draw(true, '/practice/grade5', createElement(DressProbe))).toContain('<b data-dress="">quest</b>');
+    vi.stubEnv('ADVENTURE_QUESTS', 'off');
+    expect(draw(true, '/practice/grade5', createElement(DressProbe))).toContain('<b data-dress="">notebook</b>');
+    vi.unstubAllEnvs();
+    cookieJar.set('ms_look', 'notebook');
+    expect(draw(true, '/practice/grade5', createElement(DressProbe))).toContain('<b data-dress="">notebook</b>');
   });
 
   it('LOOK_CHOOSER off: Notebook and no script, signed in or not', () => {

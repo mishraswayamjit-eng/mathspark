@@ -36,6 +36,33 @@ export function isLookAware(rel: string): boolean {
 }
 
 /**
+ * Experience screens (owner decision 1, 1 Jan 2027; design/adventure/ADVENTURE-2-PLAN.md
+ * section 3): a screen that Adventure may change in shape, not only in colour. Such a
+ * screen still never names a look. It renders its presentational slots through the dress
+ * registry, and the ONE look import it may have is exactly
+ * `import { useDress } from '@/lib/look/dress';` (twoLooks.test.ts). The registry picks
+ * the parts per look; the screen keeps all its state, fetching, grading and help.
+ * Add a screen here only with the owner's yes.
+ */
+export const DRESS_SCREENS: Array<{ file: string; why: string }> = [
+  { file: 'src/app/(app)/practice/[topicId]/page.tsx', why: 'the practice session: the question, answer feedback and the session end' },
+];
+
+/** The one look import a dress screen may have. */
+export const DRESS_IMPORT = "import { useDress } from '@/lib/look/dress';";
+
+export function isDressScreen(rel: string): boolean {
+  return DRESS_SCREENS.some((d) => d.file === rel);
+}
+
+/**
+ * Adventure's quest parts (picked by src/lib/look/dress.ts) and their pure logic. They
+ * never name a look either (the registry decides when they are drawn), and they import
+ * nothing that grades, writes XP or mastery, or calls a model (adventureDress.test.ts).
+ */
+export const ADVENTURE_PARTS: RegExp[] = [/^src\/components\/adventure\//, /^src\/lib\/adventure\//];
+
+/**
  * Drawing code with its own colours (figures, diagrams, boards, the mascot): exempt from
  * the screen ratchets, counted separately where it matters.
  */
