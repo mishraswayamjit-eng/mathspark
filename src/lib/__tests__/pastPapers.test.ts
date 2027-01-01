@@ -229,7 +229,7 @@ describe('GET and POST /api/mock-tests', () => {
     const res = await post({ type: 'pyq', year: 2019 });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ testId: 'test-new', resumed: false });
-    expect(generateMockPaper).toHaveBeenCalledWith('kid-1', 'pyq', undefined, 2019, 5);
+    expect(generateMockPaper).toHaveBeenCalledWith('kid-1', 'pyq', 2019, 5);
   });
 
   it('off: starting a past paper gets the kind line (403), and nothing is read or created', async () => {
@@ -248,7 +248,7 @@ describe('GET and POST /api/mock-tests', () => {
       generateMockPaper.mockClear();
       const res = await post({ type });
       expect(res.status).toBe(200);
-      expect(generateMockPaper).toHaveBeenCalledWith('kid-1', type, undefined, undefined, 5);
+      expect(generateMockPaper).toHaveBeenCalledWith('kid-1', type, undefined, 5);
     }
   });
 });
