@@ -33,6 +33,7 @@ import {
   strengthsAndPractice,
 } from '@/lib/student/progressView';
 import { testTypeLabel } from '@/lib/testTypeLabel';
+import { isPastPapersEnabled } from '@/lib/pastPapers';
 import { DAILY_CHALLENGE_KIND } from '@/lib/dailyChallenge';
 
 // ─── What the report shows ───────────────────────────────────────────────────
@@ -233,12 +234,14 @@ export function buildParentReport(input: ParentReportInput): ParentReportData {
 
   // ── Tests ──
   const recent: ParentReportTest[] = [];
+  // "Past paper" only while the PAST_PAPERS_ENABLED switch is on (src/lib/pastPapers.ts).
+  const pastPapersOn = isPastPapersEnabled();
   for (let i = 0; i < input.tests.length && recent.length < RECENT_TESTS; i++) {
     const t = input.tests[i];
     if (t.score === null || !t.completedAt || !(t.totalQuestions > 0)) continue;
     const score = Math.max(0, Math.min(Math.round(t.score), t.totalQuestions));
     recent.push({
-      label: testTypeLabel(t.type),
+      label: testTypeLabel(t.type, pastPapersOn),
       score,
       totalQuestions: t.totalQuestions,
       pct: Math.round((score / t.totalQuestions) * 100),

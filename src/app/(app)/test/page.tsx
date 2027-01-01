@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { logError } from '@/lib/logger';
 import { useStudent } from '@/components/shell/StudentProvider';
+import { usePastPapersEnabled } from '@/components/pastPapers/PastPapersSetting';
 import TestHubView, { type OpenTest, type PastPaper, type StartBody, type Busy } from './TestHubView';
 
 // Three kinds of test, and no more:
@@ -24,6 +25,7 @@ interface TestsInfo {
 export default function TestConfigPage() {
   const router = useRouter();
   const { student } = useStudent();
+  const pastPapersOn = usePastPapersEnabled();
 
   const [grade,        setGrade]        = useState<number>(student ? student.grade : 4);
   const [pastPapers,   setPastPapers]   = useState<PastPaper[] | null>(null);
@@ -66,10 +68,12 @@ export default function TestConfigPage() {
         const failure = await res.json().catch(() => null);
         if (res.status === 401) throw new Error('Session expired — please log in again.');
         if (res.status === 429) throw new Error('Too many tests created. Wait a minute and try again.');
-        // Only the server's plain-language answers to a bad request reach the child;
-        // anything else gets the friendly message.
+        // Only the server's plain-language answers to a bad request (400) or a test that is
+        // switched off (403, PAST_PAPERS_ENABLED) reach the child; anything else gets the
+        // friendly message.
         const said = failure && typeof failure.error === 'string' ? failure.error : '';
-        throw new Error(res.status === 400 && said ? said : "We couldn't set up that test. Please try again.");
+        const plain = res.status === 400 || res.status === 403;
+        throw new Error(plain && said ? said : "We couldn't set up that test. Please try again.");
       }
       const { testId } = await res.json();
       router.push(`/test/${testId}`);
@@ -120,6 +124,7 @@ export default function TestConfigPage() {
   return (
     <TestHubView
       grade={grade}
+      pastPapersOn={pastPapersOn}
       pastPapers={pastPapers}
       openTest={openTest}
       pendingStart={pendingStart}

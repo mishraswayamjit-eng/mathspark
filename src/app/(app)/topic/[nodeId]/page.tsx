@@ -9,6 +9,7 @@ import TopicPageBody from '@/components/topics/TopicPageBody';
 import { chapterChoicesForNode } from '@/lib/chapters/counts';
 import { livingForTopic } from '@/lib/livingAvailability';
 import { buildTopicGroups, practiceSummary } from './topicContent';
+import { isPastPapersEnabled } from '@/lib/pastPapers';
 
 // One page per topic: the home of everything for it, laid out as a page of the
 // notebook (design/looks/notebook/learn.html).
@@ -95,7 +96,7 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
           watch={groups.watch}
           doLinks={groups.do}
           practiceHref={practiceHref}
-          practiceLine={practiceSummary(node)}
+          practiceLine={practiceSummary(node, isPastPapersEnabled())}
           topicName={node.name}
           chapters={chapters}
           living={living ? { served: living.served, chapters: living.chapters } : null}

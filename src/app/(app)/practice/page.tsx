@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { logError } from '@/lib/logger';
 import { useStudent } from '@/components/shell/StudentProvider';
+import { usePastPapersEnabled } from '@/components/pastPapers/PastPapersSetting';
+import { testsRowLine } from '@/lib/pastPapers';
 import { resolveStudentId } from '@/components/shell/restoreStudentId';
 import PageHeader from '@/components/ui/PageHeader';
 import ListRow from '@/components/ui/ListRow';
@@ -43,6 +45,7 @@ const MORE: Array<{ href: string; icon: IconName; title: string; sub: string }> 
 export default function PracticeHubPage() {
   const router = useRouter();
   const { student } = useStudent();
+  const pastPapersOn = usePastPapersEnabled();
   const [smart, setSmart] = useState<SmartPick | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -109,7 +112,7 @@ export default function PracticeHubPage() {
                 <ListRow href="/chapters" icon="book" title="By topic" sub="Choose the topic yourself" />
               </li>
               <li>
-                <ListRow href="/test" icon="paper" title="Tests" sub="Quick test, full mock and past papers" />
+                <ListRow href="/test" icon="paper" title="Tests" sub={testsRowLine(pastPapersOn)} />
               </li>
             </ul>
           </section>

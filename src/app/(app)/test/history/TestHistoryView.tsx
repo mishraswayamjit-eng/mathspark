@@ -8,6 +8,7 @@ import { WidePage } from '@/components/ui/PageColumn';
 import ScoreStamp from '@/components/tests/ScoreStamp';
 import { masteryBand } from '@/lib/masteryBand';
 import { testTypeLabel } from '@/lib/testTypeLabel';
+import { usePastPapersEnabled } from '@/components/pastPapers/PastPapersSetting';
 
 // The list of past tests, drawn (every look). The page (history/page.tsx)
 // loads the list; this file lays it out. The developer story renders it too.
@@ -33,7 +34,6 @@ function formatDate(iso: string): string {
 }
 
 /** The kind of test, in the words the Tests screen uses. */
-const typeLabel = testTypeLabel;
 
 /**
  * A bar's outline and edge: ink outline in Notebook; no outline (same width) and a
@@ -79,6 +79,8 @@ function ScoreTrend({ trend }: { trend: TestSummary[] }) {
 }
 
 export default function TestHistoryView({ tests, onBack }: { tests: TestSummary[]; onBack: () => void }) {
+  const pastPapersOn = usePastPapersEnabled();
+  const typeLabel = (type: string) => testTypeLabel(type, pastPapersOn);
   const completed = tests.filter((t) => t.status === 'completed');
   // The list comes newest first; the trend shows the newest 8, oldest on the left.
   const trend = completed.slice(0, 8).reverse();

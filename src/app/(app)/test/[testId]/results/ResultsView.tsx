@@ -23,6 +23,7 @@ import { masteryBand } from '@/lib/masteryBand';
 import { optionNote } from '@/lib/kindNote';
 import type { MockTestDetail, MockTestResponse, TopicResult, Recommendation } from '@/types';
 import { testTypeLabel } from '@/lib/testTypeLabel';
+import { usePastPapersEnabled } from '@/components/pastPapers/PastPapersSetting';
 
 // Test results, drawn (Notebook look). The page (results/page.tsx) loads the
 // test and decides where to send a child whose test is not graded; this file
@@ -81,9 +82,6 @@ export function getGradeBand(pct: number): { label: string } {
   if (pct >= 60) return { label: 'Keep going! 💪' };
   return { label: 'Good effort! 🌱' };
 }
-
-/** The kind of test, in the words the Tests screen uses. */
-const typeLabel = testTypeLabel;
 
 // ── Topic of a question ───────────────────────────────────────────────────────
 
@@ -310,6 +308,8 @@ export interface ResultsViewProps {
 
 export default function ResultsView({ test, shareInfo, showShare, onOpenShare, onCloseShare }: ResultsViewProps) {
   const [activeSection, setActiveSection] = useState<string>('topics');
+  // The kind of test, in the words the Tests screen uses (PAST_PAPERS_ENABLED decides "Past paper").
+  const pastPapersOn = usePastPapersEnabled();
 
   const score    = test.score ?? 0;
   const total    = test.totalQuestions;
@@ -669,7 +669,7 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
         />
       )}
 
-      <PageHeader title="Your results" subtitle={typeLabel(test.type)} backHref="/test" backLabel="Back to tests" column="max-w-[1240px]" />
+      <PageHeader title="Your results" subtitle={testTypeLabel(test.type, pastPapersOn)} backHref="/test" backLabel="Back to tests" column="max-w-[1240px]" />
 
       <div className="px-4 pt-5 tab:px-8 tab:pt-3 lap:px-12">
         <div className="mx-auto w-full max-w-[1240px]">
