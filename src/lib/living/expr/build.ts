@@ -24,6 +24,7 @@ import { MAX_TICKS, WAYS } from './types';
 import {
   ExprRefusal, OP_WORD, UNDO, apply, coefValue, evaluate, isMulDiv, lineText, numText, numValue, readExpression, refuse, sayValue,
 } from './tokens';
+import { isGrade4Question } from './grade4';
 
 /** Longest line the phone board takes (about 38 characters at the smallest size). */
 export const MAX_LINE_CHARS = 38;
@@ -537,7 +538,7 @@ function build(input: ExprSceneInput): ExprScene {
   lines[answerLine].frames.push({ say: ringSay, ring: true });
 
   // 3. The child's turn: which job first? ─────────────────────────────────────
-  const ask = firstJob.pow ? undefined : orderTurn(startTokens, firstJob, value, seed);
+  const ask = firstJob.pow ? undefined : orderTurn(startTokens, firstJob, value, seed, isGrade4Question(input.id));
   const firstSolve = lines.findIndex((l) => (l.kind ?? 'solve') === 'solve');
   if (ask && firstSolve > 0) lines[firstSolve].frames[0].ask = ask;
 
@@ -724,8 +725,9 @@ function wayTurn(lines: ExprLine[], firstSolve: number, orderAsked: boolean, sca
  * "Which part do we work out first?": the job the order picks, and up to two jobs a child
  * might pick instead (the one written first, a + or − before a ×) whose line would come
  * to a different value. No turn when every other choice would end on the same value.
+ * `wholeOnly` (Grade 4 questions): no choice whose line would hold a number below zero.
  */
-function orderTurn(tokens: ExprToken[], first: Job, value: Q, seed: number): ExprAsk | undefined {
+function orderTurn(tokens: ExprToken[], first: Job, value: Q, seed: number, wholeOnly = false): ExprAsk | undefined {
   const textOf = (k: number) => `${(tokens[k] as { text: string }).text} ${opOf(tokens[k + 1])} ${(tokens[k + 2] as { text: string }).text}`;
   const right = textOf(first.k);
   const a = valueOf(tokens[first.k]);
@@ -744,6 +746,9 @@ function orderTurn(tokens: ExprToken[], first: Job, value: Q, seed: number): Exp
       const r = apply(numValue(x.text), o.op, numValue(y.text));
       const t = numText(r, k === 0);
       if (t === null) continue;
+      // Grade 4 has not met numbers below zero: a wrong order that would write one ("27 × (−13)")
+      // is not offered as a choice (the right order and any other wrong order still are).
+      if (wholeOnly && R.sign(r) < 0) continue;
       made = [...tokens.slice(0, k), { kind: 'num', id: 'trap', text: t }, ...tokens.slice(k + 3)];
       worth = evaluate(made);
     } catch {
