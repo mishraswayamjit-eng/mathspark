@@ -2976,5 +2976,1988 @@
    "The distances are 14 kilometres, 11 kilometres, 16 kilometres and 9 kilometres. The greatest is 16 kilometres.",
    "So Tina cycled at the greatest speed."
   ]
+ },
+ "G5B_SPEED_001": {
+  "q": "A bus is moving at 90 kilometres per hour. What is its speed in metres per second?",
+  "options": [
+   "324 metres per second",
+   "1500 metres per second",
+   "5 metres per second",
+   "25 metres per second"
+  ],
+  "hints": [
+   "Change kilometres into metres and hours into seconds: 1 kilometres is 1000 metres and 1 hour is 3600 seconds.",
+   "In one hour the bus goes 90 times 1000 equals 90000 metres. Share these metres equally over the 3600 seconds of the hour.",
+   "A similar one: at 54 kilometres per hour a cyclist goes 54000 metres in 3600 seconds, which is 54000 divided by 3600 equals 15 metres each second."
+  ],
+  "steps": [
+   "In one hour the bus covers 90 kilometres, which is 90 times 1000 equals 90000 metres.",
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one second it covers 90000 divided by 3600 equals 25 metres.",
+   "So its speed is 25 metres per second."
+  ]
+ },
+ "G5B_SPEED_002": {
+  "q": "A truck runs at a steady 144 kilometres per hour. How many metres does it cover in one second?",
+  "options": [
+   "40 metres",
+   "518.4 metres",
+   "2400 metres",
+   "8 metres"
+  ],
+  "hints": [
+   "Change kilometres into metres and hours into seconds: 1 kilometres is 1000 metres and 1 hour is 3600 seconds.",
+   "In one hour the truck goes 144 times 1000 equals 144000 metres. Share these metres equally over the 3600 seconds of the hour.",
+   "A similar one: at 90 kilometres per hour a cyclist goes 90000 metres in 3600 seconds, which is 90000 divided by 3600 equals 25 metres each second."
+  ],
+  "steps": [
+   "In one hour the truck covers 144 kilometres, which is 144 times 1000 equals 144000 metres.",
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one second it covers 144000 divided by 3600 equals 40 metres.",
+   "So it covers 40 metres every second."
+  ]
+ },
+ "G5B_SPEED_003": {
+  "q": "A van is moving at 72 kilometres per hour. What is its speed in metres per second?",
+  "options": [
+   "259.2 metres per second",
+   "1200 metres per second",
+   "20 metres per second",
+   "4 metres per second"
+  ],
+  "hints": [
+   "Change kilometres into metres and hours into seconds: 1 kilometres is 1000 metres and 1 hour is 3600 seconds.",
+   "In one hour the van goes 72 times 1000 equals 72000 metres. Share these metres equally over the 3600 seconds of the hour.",
+   "A similar one: at 36 kilometres per hour a cyclist goes 36000 metres in 3600 seconds, which is 36000 divided by 3600 equals 10 metres each second."
+  ],
+  "steps": [
+   "In one hour the van covers 72 kilometres, which is 72 times 1000 equals 72000 metres.",
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one second it covers 72000 divided by 3600 equals 20 metres.",
+   "So its speed is 20 metres per second."
+  ]
+ },
+ "G5B_SPEED_004": {
+  "q": "A jeep runs at a steady 126 kilometres per hour. How many metres does it cover in one second?",
+  "options": [
+   "453.6 metres",
+   "35 metres",
+   "2100 metres",
+   "7 metres"
+  ],
+  "hints": [
+   "Change kilometres into metres and hours into seconds: 1 kilometres is 1000 metres and 1 hour is 3600 seconds.",
+   "In one hour the jeep goes 126 times 1000 equals 126000 metres. Share these metres equally over the 3600 seconds of the hour.",
+   "A similar one: at 90 kilometres per hour a cyclist goes 90000 metres in 3600 seconds, which is 90000 divided by 3600 equals 25 metres each second."
+  ],
+  "steps": [
+   "In one hour the jeep covers 126 kilometres, which is 126 times 1000 equals 126000 metres.",
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one second it covers 126000 divided by 3600 equals 35 metres.",
+   "So it covers 35 metres every second."
+  ]
+ },
+ "G5B_SPEED_005": {
+  "q": "A car is moving at 126 kilometres per hour. What is its speed in metres per second?",
+  "options": [
+   "453.6 metres per second",
+   "2100 metres per second",
+   "7 metres per second",
+   "35 metres per second"
+  ],
+  "hints": [
+   "Change kilometres into metres and hours into seconds: 1 kilometres is 1000 metres and 1 hour is 3600 seconds.",
+   "In one hour the car goes 126 times 1000 equals 126000 metres. Share these metres equally over the 3600 seconds of the hour.",
+   "A similar one: at 90 kilometres per hour a cyclist goes 90000 metres in 3600 seconds, which is 90000 divided by 3600 equals 25 metres each second."
+  ],
+  "steps": [
+   "In one hour the car covers 126 kilometres, which is 126 times 1000 equals 126000 metres.",
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one second it covers 126000 divided by 3600 equals 35 metres.",
+   "So its speed is 35 metres per second."
+  ]
+ },
+ "G5B_SPEED_006": {
+  "q": "A car runs at a steady 90 kilometres per hour. How many metres does it cover in one second?",
+  "options": [
+   "324 metres",
+   "1500 metres",
+   "25 metres",
+   "5 metres"
+  ],
+  "hints": [
+   "Change kilometres into metres and hours into seconds: 1 kilometres is 1000 metres and 1 hour is 3600 seconds.",
+   "In one hour the car goes 90 times 1000 equals 90000 metres. Share these metres equally over the 3600 seconds of the hour.",
+   "A similar one: at 54 kilometres per hour a cyclist goes 54000 metres in 3600 seconds, which is 54000 divided by 3600 equals 15 metres each second."
+  ],
+  "steps": [
+   "In one hour the car covers 90 kilometres, which is 90 times 1000 equals 90000 metres.",
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one second it covers 90000 divided by 3600 equals 25 metres.",
+   "So it covers 25 metres every second."
+  ]
+ },
+ "G5B_SPEED_007": {
+  "q": "A van is moving at 36 kilometres per hour. What is its speed in metres per second?",
+  "options": [
+   "10 metres per second",
+   "129.6 metres per second",
+   "600 metres per second",
+   "2 metres per second"
+  ],
+  "hints": [
+   "Change kilometres into metres and hours into seconds: 1 kilometres is 1000 metres and 1 hour is 3600 seconds.",
+   "In one hour the van goes 36 times 1000 equals 36000 metres. Share these metres equally over the 3600 seconds of the hour.",
+   "A similar one: at 90 kilometres per hour a cyclist goes 90000 metres in 3600 seconds, which is 90000 divided by 3600 equals 25 metres each second."
+  ],
+  "steps": [
+   "In one hour the van covers 36 kilometres, which is 36 times 1000 equals 36000 metres.",
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one second it covers 36000 divided by 3600 equals 10 metres.",
+   "So its speed is 10 metres per second."
+  ]
+ },
+ "G5B_SPEED_008": {
+  "q": "A motorcycle runs at a steady 54 kilometres per hour. How many metres does it cover in one second?",
+  "options": [
+   "194.4 metres",
+   "15 metres",
+   "900 metres",
+   "3 metres"
+  ],
+  "hints": [
+   "Change kilometres into metres and hours into seconds: 1 kilometres is 1000 metres and 1 hour is 3600 seconds.",
+   "In one hour the motorcycle goes 54 times 1000 equals 54000 metres. Share these metres equally over the 3600 seconds of the hour.",
+   "A similar one: at 36 kilometres per hour a cyclist goes 36000 metres in 3600 seconds, which is 36000 divided by 3600 equals 10 metres each second."
+  ],
+  "steps": [
+   "In one hour the motorcycle covers 54 kilometres, which is 54 times 1000 equals 54000 metres.",
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one second it covers 54000 divided by 3600 equals 15 metres.",
+   "So it covers 15 metres every second."
+  ]
+ },
+ "G5B_SPEED_009": {
+  "q": "A pigeon moves at 15 metres per second. What is its speed in kilometres per hour?",
+  "options": [
+   "540 kilometres per hour",
+   "270 kilometres per hour",
+   "54 kilometres per hour",
+   "900 kilometres per hour"
+  ],
+  "hints": [
+   "Follow it for one whole hour. One hour is 3600 seconds, and 1000 metres make 1 kilometres.",
+   "In one hour it goes 15 times 3600 metres. Then change those metres into kilometres.",
+   "A similar one: at 20 metres per second a bus goes 20 times 3600 equals 72000 metres in an hour, and 72000 divided by 1000 equals 72 kilometres. So 20 metres per second is 72 kilometres per hour."
+  ],
+  "steps": [
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one hour it covers 15 times 3600 equals 54000 metres.",
+   "Change metres into kilometres: 54000 divided by 1000 equals 54.",
+   "So the speed is 54 kilometres per hour."
+  ]
+ },
+ "G5B_SPEED_010": {
+  "q": "A motorcycle covers 20 metres every second. At this speed, how many kilometres will it cover in one hour?",
+  "options": [
+   "720 kilometres",
+   "360 kilometres",
+   "1200 kilometres",
+   "72 kilometres"
+  ],
+  "hints": [
+   "Follow it for one whole hour. One hour is 3600 seconds, and 1000 metres make 1 kilometres.",
+   "In one hour it goes 20 times 3600 metres. Then change those metres into kilometres.",
+   "A similar one: at 30 metres per second a bus goes 30 times 3600 equals 108000 metres in an hour, and 108000 divided by 1000 equals 108 kilometres. So 30 metres per second is 108 kilometres per hour."
+  ],
+  "steps": [
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one hour it covers 20 times 3600 equals 72000 metres.",
+   "Change metres into kilometres: 72000 divided by 1000 equals 72.",
+   "So it covers 72 kilometres in one hour."
+  ]
+ },
+ "G5B_SPEED_011": {
+  "q": "A racing car moves at 50 metres per second. What is its speed in kilometres per hour?",
+  "options": [
+   "180 kilometres per hour",
+   "1800 kilometres per hour",
+   "900 kilometres per hour",
+   "3000 kilometres per hour"
+  ],
+  "hints": [
+   "Follow it for one whole hour. One hour is 3600 seconds, and 1000 metres make 1 kilometres.",
+   "In one hour it goes 50 times 3600 metres. Then change those metres into kilometres.",
+   "A similar one: at 30 metres per second a bus goes 30 times 3600 equals 108000 metres in an hour, and 108000 divided by 1000 equals 108 kilometres. So 30 metres per second is 108 kilometres per hour."
+  ],
+  "steps": [
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one hour it covers 50 times 3600 equals 180000 metres.",
+   "Change metres into kilometres: 180000 divided by 1000 equals 180.",
+   "So the speed is 180 kilometres per hour."
+  ]
+ },
+ "G5B_SPEED_012": {
+  "q": "A train covers 30 metres every second. At this speed, how many kilometres will it cover in one hour?",
+  "options": [
+   "1080 kilometres",
+   "108 kilometres",
+   "540 kilometres",
+   "1800 kilometres"
+  ],
+  "hints": [
+   "Follow it for one whole hour. One hour is 3600 seconds, and 1000 metres make 1 kilometres.",
+   "In one hour it goes 30 times 3600 metres. Then change those metres into kilometres.",
+   "A similar one: at 10 metres per second a bus goes 10 times 3600 equals 36000 metres in an hour, and 36000 divided by 1000 equals 36 kilometres. So 10 metres per second is 36 kilometres per hour."
+  ],
+  "steps": [
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one hour it covers 30 times 3600 equals 108000 metres.",
+   "Change metres into kilometres: 108000 divided by 1000 equals 108.",
+   "So it covers 108 kilometres in one hour."
+  ]
+ },
+ "G5B_SPEED_013": {
+  "q": "A racing car moves at 40 metres per second. What is its speed in kilometres per hour?",
+  "options": [
+   "1440 kilometres per hour",
+   "720 kilometres per hour",
+   "144 kilometres per hour",
+   "2400 kilometres per hour"
+  ],
+  "hints": [
+   "Follow it for one whole hour. One hour is 3600 seconds, and 1000 metres make 1 kilometres.",
+   "In one hour it goes 40 times 3600 metres. Then change those metres into kilometres.",
+   "A similar one: at 10 metres per second a bus goes 10 times 3600 equals 36000 metres in an hour, and 36000 divided by 1000 equals 36 kilometres. So 10 metres per second is 36 kilometres per hour."
+  ],
+  "steps": [
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one hour it covers 40 times 3600 equals 144000 metres.",
+   "Change metres into kilometres: 144000 divided by 1000 equals 144.",
+   "So the speed is 144 kilometres per hour."
+  ]
+ },
+ "G5B_SPEED_014": {
+  "q": "An aeroplane covers 250 metres every second. At this speed, how many kilometres will it cover in one hour?",
+  "options": [
+   "900 kilometres",
+   "9000 kilometres",
+   "4500 kilometres",
+   "15000 kilometres"
+  ],
+  "hints": [
+   "Follow it for one whole hour. One hour is 3600 seconds, and 1000 metres make 1 kilometres.",
+   "In one hour it goes 250 times 3600 metres. Then change those metres into kilometres.",
+   "A similar one: at 20 metres per second a bus goes 20 times 3600 equals 72000 metres in an hour, and 72000 divided by 1000 equals 72 kilometres. So 20 metres per second is 72 kilometres per hour."
+  ],
+  "steps": [
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one hour it covers 250 times 3600 equals 900000 metres.",
+   "Change metres into kilometres: 900000 divided by 1000 equals 900.",
+   "So it covers 900 kilometres in one hour."
+  ]
+ },
+ "G5B_SPEED_015": {
+  "q": "A pigeon moves at 20 metres per second. What is its speed in kilometres per hour?",
+  "options": [
+   "720 kilometres per hour",
+   "360 kilometres per hour",
+   "1200 kilometres per hour",
+   "72 kilometres per hour"
+  ],
+  "hints": [
+   "Follow it for one whole hour. One hour is 3600 seconds, and 1000 metres make 1 kilometres.",
+   "In one hour it goes 20 times 3600 metres. Then change those metres into kilometres.",
+   "A similar one: at 30 metres per second a bus goes 30 times 3600 equals 108000 metres in an hour, and 108000 divided by 1000 equals 108 kilometres. So 30 metres per second is 108 kilometres per hour."
+  ],
+  "steps": [
+   "One hour is 60 times 60 equals 3600 seconds.",
+   "In one hour it covers 20 times 3600 equals 72000 metres.",
+   "Change metres into kilometres: 72000 divided by 1000 equals 72.",
+   "So the speed is 72 kilometres per hour."
+  ]
+ },
+ "G5B_SPEED_016": {
+  "q": "Anjali drives at a steady 72 kilometres per hour. How many metres does she cover in 5 minutes?",
+  "options": [
+   "1200 metres",
+   "6000 metres",
+   "3600 metres",
+   "360 metres"
+  ],
+  "hints": [
+   "Write the speed in metres and minutes: 1 kilometres is 1000 metres and 1 hour is 60 minutes.",
+   "72 kilometres per hour means 72 times 1000 equals 72000 metres in 60 minutes. First find the distance for one minute.",
+   "A similar one: at 12 kilometres per hour you go 12000 metres in 60 minutes, which is 12000 divided by 60 equals 200 metres a minute. In 5 minutes that is 200 times 5 equals 1000 metres."
+  ],
+  "steps": [
+   "72 kilometres per hour means 72 times 1000 equals 72000 metres in 60 minutes.",
+   "In one minute that is 72000 divided by 60 equals 1200 metres.",
+   "In 5 minutes it is 1200 times 5 equals 6000 metres.",
+   "So the distance is 6000 metres."
+  ]
+ },
+ "G5B_SPEED_017": {
+  "q": "A cyclist travels at 6 kilometres per hour. How far, in metres, does the cyclist go in 12 minutes?",
+  "options": [
+   "100 metres",
+   "1200 metres",
+   "720 metres",
+   "72 metres"
+  ],
+  "hints": [
+   "Write the speed in metres and minutes: 1 kilometres is 1000 metres and 1 hour is 60 minutes.",
+   "6 kilometres per hour means 6 times 1000 equals 6000 metres in 60 minutes. First find the distance for one minute.",
+   "A similar one: at 12 kilometres per hour you go 12000 metres in 60 minutes, which is 12000 divided by 60 equals 200 metres a minute. In 5 minutes that is 200 times 5 equals 1000 metres."
+  ],
+  "steps": [
+   "6 kilometres per hour means 6 times 1000 equals 6000 metres in 60 minutes.",
+   "In one minute that is 6000 divided by 60 equals 100 metres.",
+   "In 12 minutes it is 100 times 12 equals 1200 metres.",
+   "So the distance is 1200 metres."
+  ]
+ },
+ "G5B_SPEED_018": {
+  "q": "Rohan cycles at a steady 9 kilometres per hour. How many metres does he cover in 12 minutes?",
+  "options": [
+   "1800 metres",
+   "150 metres",
+   "1080 metres",
+   "108 metres"
+  ],
+  "hints": [
+   "Write the speed in metres and minutes: 1 kilometres is 1000 metres and 1 hour is 60 minutes.",
+   "9 kilometres per hour means 9 times 1000 equals 9000 metres in 60 minutes. First find the distance for one minute.",
+   "A similar one: at 12 kilometres per hour you go 12000 metres in 60 minutes, which is 12000 divided by 60 equals 200 metres a minute. In 5 minutes that is 200 times 5 equals 1000 metres."
+  ],
+  "steps": [
+   "9 kilometres per hour means 9 times 1000 equals 9000 metres in 60 minutes.",
+   "In one minute that is 9000 divided by 60 equals 150 metres.",
+   "In 12 minutes it is 150 times 12 equals 1800 metres.",
+   "So the distance is 1800 metres."
+  ]
+ },
+ "G5B_SPEED_019": {
+  "q": "A van travels at 36 kilometres per hour. How far, in metres, does the van go in 6 minutes?",
+  "options": [
+   "600 metres",
+   "2160 metres",
+   "3600 metres",
+   "216 metres"
+  ],
+  "hints": [
+   "Write the speed in metres and minutes: 1 kilometres is 1000 metres and 1 hour is 60 minutes.",
+   "36 kilometres per hour means 36 times 1000 equals 36000 metres in 60 minutes. First find the distance for one minute.",
+   "A similar one: at 12 kilometres per hour you go 12000 metres in 60 minutes, which is 12000 divided by 60 equals 200 metres a minute. In 5 minutes that is 200 times 5 equals 1000 metres."
+  ],
+  "steps": [
+   "36 kilometres per hour means 36 times 1000 equals 36000 metres in 60 minutes.",
+   "In one minute that is 36000 divided by 60 equals 600 metres.",
+   "In 6 minutes it is 600 times 6 equals 3600 metres.",
+   "So the distance is 3600 metres."
+  ]
+ },
+ "G5B_SPEED_020": {
+  "q": "Riya drives at a steady 54 kilometres per hour. How many metres does she cover in 8 minutes?",
+  "options": [
+   "900 metres",
+   "4320 metres",
+   "432 metres",
+   "7200 metres"
+  ],
+  "hints": [
+   "Write the speed in metres and minutes: 1 kilometres is 1000 metres and 1 hour is 60 minutes.",
+   "54 kilometres per hour means 54 times 1000 equals 54000 metres in 60 minutes. First find the distance for one minute.",
+   "A similar one: at 12 kilometres per hour you go 12000 metres in 60 minutes, which is 12000 divided by 60 equals 200 metres a minute. In 5 minutes that is 200 times 5 equals 1000 metres."
+  ],
+  "steps": [
+   "54 kilometres per hour means 54 times 1000 equals 54000 metres in 60 minutes.",
+   "In one minute that is 54000 divided by 60 equals 900 metres.",
+   "In 8 minutes it is 900 times 8 equals 7200 metres.",
+   "So the distance is 7200 metres."
+  ]
+ },
+ "G5B_SPEED_021": {
+  "q": "A cyclist travels at 9 kilometres per hour. How far, in metres, does the cyclist go in 45 minutes?",
+  "options": [
+   "150 metres",
+   "4050 metres",
+   "6750 metres",
+   "405 metres"
+  ],
+  "hints": [
+   "Write the speed in metres and minutes: 1 kilometres is 1000 metres and 1 hour is 60 minutes.",
+   "9 kilometres per hour means 9 times 1000 equals 9000 metres in 60 minutes. First find the distance for one minute.",
+   "A similar one: at 12 kilometres per hour you go 12000 metres in 60 minutes, which is 12000 divided by 60 equals 200 metres a minute. In 5 minutes that is 200 times 5 equals 1000 metres."
+  ],
+  "steps": [
+   "9 kilometres per hour means 9 times 1000 equals 9000 metres in 60 minutes.",
+   "In one minute that is 9000 divided by 60 equals 150 metres.",
+   "In 45 minutes it is 150 times 45 equals 6750 metres.",
+   "So the distance is 6750 metres."
+  ]
+ },
+ "G5B_SPEED_022": {
+  "q": "Pooja walks at a steady 6 kilometres per hour. How many metres does she cover in 5 minutes?",
+  "options": [
+   "100 metres",
+   "300 metres",
+   "30 metres",
+   "500 metres"
+  ],
+  "hints": [
+   "Write the speed in metres and minutes: 1 kilometres is 1000 metres and 1 hour is 60 minutes.",
+   "6 kilometres per hour means 6 times 1000 equals 6000 metres in 60 minutes. First find the distance for one minute.",
+   "A similar one: at 12 kilometres per hour you go 12000 metres in 60 minutes, which is 12000 divided by 60 equals 200 metres a minute. In 5 minutes that is 200 times 5 equals 1000 metres."
+  ],
+  "steps": [
+   "6 kilometres per hour means 6 times 1000 equals 6000 metres in 60 minutes.",
+   "In one minute that is 6000 divided by 60 equals 100 metres.",
+   "In 5 minutes it is 100 times 5 equals 500 metres.",
+   "So the distance is 500 metres."
+  ]
+ },
+ "G5B_SPEED_023": {
+  "q": "A cyclist travels at 6 kilometres per hour. How far, in metres, does the cyclist go in 6 minutes?",
+  "options": [
+   "100 metres",
+   "600 metres",
+   "360 metres",
+   "36 metres"
+  ],
+  "hints": [
+   "Write the speed in metres and minutes: 1 kilometres is 1000 metres and 1 hour is 60 minutes.",
+   "6 kilometres per hour means 6 times 1000 equals 6000 metres in 60 minutes. First find the distance for one minute.",
+   "A similar one: at 12 kilometres per hour you go 12000 metres in 60 minutes, which is 12000 divided by 60 equals 200 metres a minute. In 5 minutes that is 200 times 5 equals 1000 metres."
+  ],
+  "steps": [
+   "6 kilometres per hour means 6 times 1000 equals 6000 metres in 60 minutes.",
+   "In one minute that is 6000 divided by 60 equals 100 metres.",
+   "In 6 minutes it is 100 times 6 equals 600 metres.",
+   "So the distance is 600 metres."
+  ]
+ },
+ "G5B_SPEED_024": {
+  "q": "At a speed of 36 kilometres per hour, how many minutes will a car take to cover 90 kilometres?",
+  "options": [
+   "150 minutes",
+   "170 minutes",
+   "24 minutes",
+   "250 minutes"
+  ],
+  "hints": [
+   "Time is distance divided by speed. It comes out as more than an hour, so turn it into minutes.",
+   "90 kilometres at 36 kilometres per hour takes 90 divided by 36 of an hour. One hour is 60 minutes.",
+   "A similar one: 10 kilometres at 40 kilometres per hour takes 10 divided by 40, a quarter of an hour, and a quarter of 60 minutes is 15 minutes."
+  ],
+  "steps": [
+   "Time equals distance divided by speed equals 90 divided by 36 of an hour.",
+   "In minutes: 90 divided by 36 times 60 equals 150.",
+   "So the time taken is 150 minutes."
+  ]
+ },
+ "G5B_SPEED_025": {
+  "q": "Farhan rides a scooter at 40 kilometres per hour to a place 60 kilometres away. How long does the ride take?",
+  "options": [
+   "1 hour 50 minutes",
+   "40 minutes",
+   "2 hours 30 minutes",
+   "1 hour 30 minutes"
+  ],
+  "hints": [
+   "Time is distance divided by speed. It comes out as more than an hour, so turn it into minutes.",
+   "60 kilometres at 40 kilometres per hour takes 60 divided by 40 of an hour. One hour is 60 minutes.",
+   "A similar one: 10 kilometres at 40 kilometres per hour takes 10 divided by 40, a quarter of an hour, and a quarter of 60 minutes is 15 minutes."
+  ],
+  "steps": [
+   "Time equals distance divided by speed equals 60 divided by 40 of an hour.",
+   "In minutes: 60 divided by 40 times 60 equals 90.",
+   "So the time taken is 1 hour 30 minutes."
+  ]
+ },
+ "G5B_SPEED_026": {
+  "q": "At a speed of 80 kilometres per hour, how many minutes will a jeep take to cover 40 kilometres?",
+  "options": [
+   "50 minutes",
+   "30 minutes",
+   "120 minutes",
+   "60 minutes"
+  ],
+  "hints": [
+   "Time is distance divided by speed. It comes out as less than an hour, so turn it into minutes.",
+   "40 kilometres at 80 kilometres per hour takes 40 divided by 80 of an hour. One hour is 60 minutes.",
+   "A similar one: 10 kilometres at 40 kilometres per hour takes 10 divided by 40, a quarter of an hour, and a quarter of 60 minutes is 15 minutes."
+  ],
+  "steps": [
+   "Time equals distance divided by speed equals 40 divided by 80 of an hour.",
+   "In minutes: 40 divided by 80 times 60 equals 30.",
+   "So the time taken is 30 minutes."
+  ]
+ },
+ "G5B_SPEED_027": {
+  "q": "Diya rides a scooter at 50 kilometres per hour to a place 25 kilometres away. How long does the ride take?",
+  "options": [
+   "30 minutes",
+   "50 minutes",
+   "2 hours",
+   "1 hour"
+  ],
+  "hints": [
+   "Time is distance divided by speed. It comes out as less than an hour, so turn it into minutes.",
+   "25 kilometres at 50 kilometres per hour takes 25 divided by 50 of an hour. One hour is 60 minutes.",
+   "A similar one: 10 kilometres at 40 kilometres per hour takes 10 divided by 40, a quarter of an hour, and a quarter of 60 minutes is 15 minutes."
+  ],
+  "steps": [
+   "Time equals distance divided by speed equals 25 divided by 50 of an hour.",
+   "In minutes: 25 divided by 50 times 60 equals 30.",
+   "So the time taken is 30 minutes."
+  ]
+ },
+ "G5B_SPEED_028": {
+  "q": "At a speed of 36 kilometres per hour, how many minutes will a motorcycle take to cover 27 kilometres?",
+  "options": [
+   "80 minutes",
+   "75 minutes",
+   "45 minutes",
+   "90 minutes"
+  ],
+  "hints": [
+   "Time is distance divided by speed. It comes out as less than an hour, so turn it into minutes.",
+   "27 kilometres at 36 kilometres per hour takes 27 divided by 36 of an hour. One hour is 60 minutes.",
+   "A similar one: 10 kilometres at 40 kilometres per hour takes 10 divided by 40, a quarter of an hour, and a quarter of 60 minutes is 15 minutes."
+  ],
+  "steps": [
+   "Time equals distance divided by speed equals 27 divided by 36 of an hour.",
+   "In minutes: 27 divided by 36 times 60 equals 45.",
+   "So the time taken is 45 minutes."
+  ]
+ },
+ "G5B_SPEED_029": {
+  "q": "Nikhil rides a scooter at 72 kilometres per hour to a place 108 kilometres away. How long does the ride take?",
+  "options": [
+   "1 hour 30 minutes",
+   "1 hour 50 minutes",
+   "40 minutes",
+   "2 hours 30 minutes"
+  ],
+  "hints": [
+   "Time is distance divided by speed. It comes out as more than an hour, so turn it into minutes.",
+   "108 kilometres at 72 kilometres per hour takes 108 divided by 72 of an hour. One hour is 60 minutes.",
+   "A similar one: 10 kilometres at 40 kilometres per hour takes 10 divided by 40, a quarter of an hour, and a quarter of 60 minutes is 15 minutes."
+  ],
+  "steps": [
+   "Time equals distance divided by speed equals 108 divided by 72 of an hour.",
+   "In minutes: 108 divided by 72 times 60 equals 90.",
+   "So the time taken is 1 hour 30 minutes."
+  ]
+ },
+ "G5B_SPEED_030": {
+  "q": "At a speed of 36 kilometres per hour, how many minutes will a scooter take to cover 18 kilometres?",
+  "options": [
+   "50 minutes",
+   "30 minutes",
+   "120 minutes",
+   "60 minutes"
+  ],
+  "hints": [
+   "Time is distance divided by speed. It comes out as less than an hour, so turn it into minutes.",
+   "18 kilometres at 36 kilometres per hour takes 18 divided by 36 of an hour. One hour is 60 minutes.",
+   "A similar one: 10 kilometres at 40 kilometres per hour takes 10 divided by 40, a quarter of an hour, and a quarter of 60 minutes is 15 minutes."
+  ],
+  "steps": [
+   "Time equals distance divided by speed equals 18 divided by 36 of an hour.",
+   "In minutes: 18 divided by 36 times 60 equals 30.",
+   "So the time taken is 30 minutes."
+  ]
+ },
+ "G5B_SPEED_031": {
+  "q": "Farhan rides a scooter at 24 kilometres per hour to a place 60 kilometres away. How long does the ride take?",
+  "options": [
+   "2 hours 50 minutes",
+   "24 minutes",
+   "4 hours 10 minutes",
+   "2 hours 30 minutes"
+  ],
+  "hints": [
+   "Time is distance divided by speed. It comes out as more than an hour, so turn it into minutes.",
+   "60 kilometres at 24 kilometres per hour takes 60 divided by 24 of an hour. One hour is 60 minutes.",
+   "A similar one: 10 kilometres at 40 kilometres per hour takes 10 divided by 40, a quarter of an hour, and a quarter of 60 minutes is 15 minutes."
+  ],
+  "steps": [
+   "Time equals distance divided by speed equals 60 divided by 24 of an hour.",
+   "In minutes: 60 divided by 24 times 60 equals 150.",
+   "So the time taken is 2 hours 30 minutes."
+  ]
+ },
+ "G5B_SPEED_032": {
+  "q": "A train 320 metres long is running at 36 kilometres per hour. In how many seconds will it pass a lamp post?",
+  "options": [
+   "10 seconds",
+   "64 seconds",
+   "32 seconds",
+   "3200 seconds"
+  ],
+  "hints": [
+   "To pass a lamp post, the train must move forward by its own length.",
+   "Change 36 kilometres per hour into metres per second first: multiply by 5 and divide by 18.",
+   "A similar one: a train 200 metres long at 72 kilometres per hour moves 72 times 5 divided by 18 equals 20 metres each second, so it passes a pole in 200 divided by 20 equals 10 seconds."
+  ],
+  "steps": [
+   "To pass a lamp post the train travels its own length, 320 metres.",
+   "Speed in metres per second equals 36 times 5 divided by 18 equals 10.",
+   "Time equals 320 divided by 10 equals 32.",
+   "So the train passes in 32 seconds."
+  ]
+ },
+ "G5B_SPEED_033": {
+  "q": "A train running at 54 kilometres per hour crosses a man standing on the platform in 38 seconds. What is the length of the train?",
+  "options": [
+   "2052 metres",
+   "34200 metres",
+   "1140 metres",
+   "570 metres"
+  ],
+  "hints": [
+   "While the train crosses a man standing on the platform, it moves forward by exactly its own length.",
+   "Change 54 kilometres per hour into metres per second: multiply by 5 and divide by 18. Then multiply by the 38 seconds.",
+   "A similar one: a train at 36 kilometres per hour moves 36 times 5 divided by 18 equals 10 metres each second, so in 12 seconds it moves 10 times 12 equals 120 metres."
+  ],
+  "steps": [
+   "Speed in metres per second equals 54 times 5 divided by 18 equals 15.",
+   "In 38 seconds the train moves 15 times 38 equals 570 metres.",
+   "That distance is the length of the train, so the train is 570 metres long."
+  ]
+ },
+ "G5B_SPEED_034": {
+  "q": "A train 110 metres long is running at 36 kilometres per hour. In how many seconds will it pass a man standing on the platform?",
+  "options": [
+   "10 seconds",
+   "11 seconds",
+   "22 seconds",
+   "1100 seconds"
+  ],
+  "hints": [
+   "To pass a man standing on the platform, the train must move forward by its own length.",
+   "Change 36 kilometres per hour into metres per second first: multiply by 5 and divide by 18.",
+   "A similar one: a train 200 metres long at 72 kilometres per hour moves 72 times 5 divided by 18 equals 20 metres each second, so it passes a pole in 200 divided by 20 equals 10 seconds."
+  ],
+  "steps": [
+   "To pass a man standing on the platform the train travels its own length, 110 metres.",
+   "Speed in metres per second equals 36 times 5 divided by 18 equals 10.",
+   "Time equals 110 divided by 10 equals 11.",
+   "So the train passes in 11 seconds."
+  ]
+ },
+ "G5B_SPEED_035": {
+  "q": "A train running at 90 kilometres per hour crosses a signal pole in 12 seconds. What is the length of the train?",
+  "options": [
+   "1080 metres",
+   "18000 metres",
+   "300 metres",
+   "600 metres"
+  ],
+  "hints": [
+   "While the train crosses a signal pole, it moves forward by exactly its own length.",
+   "Change 90 kilometres per hour into metres per second: multiply by 5 and divide by 18. Then multiply by the 12 seconds.",
+   "A similar one: a train at 36 kilometres per hour moves 36 times 5 divided by 18 equals 10 metres each second, so in 12 seconds it moves 10 times 12 equals 120 metres."
+  ],
+  "steps": [
+   "Speed in metres per second equals 90 times 5 divided by 18 equals 25.",
+   "In 12 seconds the train moves 25 times 12 equals 300 metres.",
+   "That distance is the length of the train, so the train is 300 metres long."
+  ]
+ },
+ "G5B_SPEED_036": {
+  "q": "A train 270 metres long is running at 36 kilometres per hour. In how many seconds will it pass a signal pole?",
+  "options": [
+   "27 seconds",
+   "10 seconds",
+   "54 seconds",
+   "7.5 seconds"
+  ],
+  "hints": [
+   "To pass a signal pole, the train must move forward by its own length.",
+   "Change 36 kilometres per hour into metres per second first: multiply by 5 and divide by 18.",
+   "A similar one: a train 200 metres long at 72 kilometres per hour moves 72 times 5 divided by 18 equals 20 metres each second, so it passes a pole in 200 divided by 20 equals 10 seconds."
+  ],
+  "steps": [
+   "To pass a signal pole the train travels its own length, 270 metres.",
+   "Speed in metres per second equals 36 times 5 divided by 18 equals 10.",
+   "Time equals 270 divided by 10 equals 27.",
+   "So the train passes in 27 seconds."
+  ]
+ },
+ "G5B_SPEED_037": {
+  "q": "A train running at 36 kilometres per hour crosses a man standing on the platform in 27 seconds. What is the length of the train?",
+  "options": [
+   "972 metres",
+   "16200 metres",
+   "540 metres",
+   "270 metres"
+  ],
+  "hints": [
+   "While the train crosses a man standing on the platform, it moves forward by exactly its own length.",
+   "Change 36 kilometres per hour into metres per second: multiply by 5 and divide by 18. Then multiply by the 27 seconds.",
+   "A similar one: a train at 36 kilometres per hour moves 36 times 5 divided by 18 equals 10 metres each second, so in 12 seconds it moves 10 times 12 equals 120 metres."
+  ],
+  "steps": [
+   "Speed in metres per second equals 36 times 5 divided by 18 equals 10.",
+   "In 27 seconds the train moves 10 times 27 equals 270 metres.",
+   "That distance is the length of the train, so the train is 270 metres long."
+  ]
+ },
+ "G5B_SPEED_038": {
+  "q": "A train 600 metres long is running at 72 kilometres per hour. In how many seconds will it pass a man standing on the platform?",
+  "options": [
+   "20 seconds",
+   "60 seconds",
+   "30 seconds",
+   "12000 seconds"
+  ],
+  "hints": [
+   "To pass a man standing on the platform, the train must move forward by its own length.",
+   "Change 72 kilometres per hour into metres per second first: multiply by 5 and divide by 18.",
+   "A similar one: a train 200 metres long at 72 kilometres per hour moves 72 times 5 divided by 18 equals 20 metres each second, so it passes a pole in 200 divided by 20 equals 10 seconds."
+  ],
+  "steps": [
+   "To pass a man standing on the platform the train travels its own length, 600 metres.",
+   "Speed in metres per second equals 72 times 5 divided by 18 equals 20.",
+   "Time equals 600 divided by 20 equals 30.",
+   "So the train passes in 30 seconds."
+  ]
+ },
+ "G5B_SPEED_039": {
+  "q": "A train running at 108 kilometres per hour crosses a signal pole in 19 seconds. What is the length of the train?",
+  "options": [
+   "570 metres",
+   "2052 metres",
+   "34200 metres",
+   "1140 metres"
+  ],
+  "hints": [
+   "While the train crosses a signal pole, it moves forward by exactly its own length.",
+   "Change 108 kilometres per hour into metres per second: multiply by 5 and divide by 18. Then multiply by the 19 seconds.",
+   "A similar one: a train at 36 kilometres per hour moves 36 times 5 divided by 18 equals 10 metres each second, so in 12 seconds it moves 10 times 12 equals 120 metres."
+  ],
+  "steps": [
+   "Speed in metres per second equals 108 times 5 divided by 18 equals 30.",
+   "In 19 seconds the train moves 30 times 19 equals 570 metres.",
+   "That distance is the length of the train, so the train is 570 metres long."
+  ]
+ },
+ "G5B_SPEED_040": {
+  "q": "Priya walks 540 metres in 6 minutes. At the same speed, how many kilometres will she walk in one hour?",
+  "options": [
+   "5400 kilometres",
+   "5.4 kilometres",
+   "32.4 kilometres",
+   "9 kilometres"
+  ],
+  "hints": [
+   "First find how far she walks in one minute. Then think about the 60 minutes in an hour.",
+   "In one minute she walks 540 divided by 6 metres. Multiply that by 60, then change metres into kilometres.",
+   "A similar one: 700 metres in 10 minutes is 70 metres a minute, so 70 times 60 equals 4200 metres in an hour, which is 4.2 kilometres."
+  ],
+  "steps": [
+   "In one minute she walks 540 divided by 6 equals 90 metres.",
+   "In one hour 60 minutes she walks 90 times 60 equals 5400 metres.",
+   "Change metres into kilometres: 5400 divided by 1000 equals 5.4.",
+   "So she walks 5.4 kilometres in one hour."
+  ]
+ },
+ "G5B_SPEED_041": {
+  "q": "A caterpillar moves 32 metres in 4 minutes. At the same speed, how far will it move in 25 minutes?",
+  "options": [
+   "800 metres",
+   "168 metres",
+   "53 metres",
+   "200 metres"
+  ],
+  "hints": [
+   "Find how far it moves in one minute first.",
+   "In one minute it moves 32 divided by 4 metres. Then multiply by 25.",
+   "A similar one: 14 metres in 7 minutes is 2 metres a minute, so in 30 minutes it moves 2 times 30 equals 60 metres."
+  ],
+  "steps": [
+   "In one minute it moves 32 divided by 4 equals 8 metres.",
+   "In 25 minutes it moves 8 times 25 equals 200 metres.",
+   "So it moves 200 metres."
+  ]
+ },
+ "G5B_SPEED_042": {
+  "q": "Tejas walks 400 metres in 5 minutes. At the same speed, how many kilometres will he walk in one hour?",
+  "options": [
+   "4.8 kilometres",
+   "4800 kilometres",
+   "24 kilometres",
+   "8 kilometres"
+  ],
+  "hints": [
+   "First find how far he walks in one minute. Then think about the 60 minutes in an hour.",
+   "In one minute he walks 400 divided by 5 metres. Multiply that by 60, then change metres into kilometres.",
+   "A similar one: 700 metres in 10 minutes is 70 metres a minute, so 70 times 60 equals 4200 metres in an hour, which is 4.2 kilometres."
+  ],
+  "steps": [
+   "In one minute he walks 400 divided by 5 equals 80 metres.",
+   "In one hour 60 minutes he walks 80 times 60 equals 4800 metres.",
+   "Change metres into kilometres: 4800 divided by 1000 equals 4.8.",
+   "So he walks 4.8 kilometres in one hour."
+  ]
+ },
+ "G5B_SPEED_043": {
+  "q": "A caterpillar moves 40 metres in 5 minutes. At the same speed, how far will it move in 15 minutes?",
+  "options": [
+   "600 metres",
+   "80 metres",
+   "120 metres",
+   "50 metres"
+  ],
+  "hints": [
+   "Find how far it moves in one minute first.",
+   "In one minute it moves 40 divided by 5 metres. Then multiply by 15.",
+   "A similar one: 14 metres in 7 minutes is 2 metres a minute, so in 30 minutes it moves 2 times 30 equals 60 metres."
+  ],
+  "steps": [
+   "In one minute it moves 40 divided by 5 equals 8 metres.",
+   "In 15 minutes it moves 8 times 15 equals 120 metres.",
+   "So it moves 120 metres."
+  ]
+ },
+ "G5B_SPEED_044": {
+  "q": "Zoya walks 1440 metres in 18 minutes. At the same speed, how many kilometres will she walk in one hour?",
+  "options": [
+   "4800 kilometres",
+   "4.8 kilometres",
+   "86.4 kilometres",
+   "8 kilometres"
+  ],
+  "hints": [
+   "First find how far she walks in one minute. Then think about the 60 minutes in an hour.",
+   "In one minute she walks 1440 divided by 18 metres. Multiply that by 60, then change metres into kilometres.",
+   "A similar one: 700 metres in 10 minutes is 70 metres a minute, so 70 times 60 equals 4200 metres in an hour, which is 4.2 kilometres."
+  ],
+  "steps": [
+   "In one minute she walks 1440 divided by 18 equals 80 metres.",
+   "In one hour 60 minutes she walks 80 times 60 equals 4800 metres.",
+   "Change metres into kilometres: 4800 divided by 1000 equals 4.8.",
+   "So she walks 4.8 kilometres in one hour."
+  ]
+ },
+ "G5B_SPEED_045": {
+  "q": "A tortoise moves 12 metres in 4 minutes. At the same speed, how far will it move in 45 minutes?",
+  "options": [
+   "540 metres",
+   "135 metres",
+   "123 metres",
+   "53 metres"
+  ],
+  "hints": [
+   "Find how far it moves in one minute first.",
+   "In one minute it moves 12 divided by 4 metres. Then multiply by 45.",
+   "A similar one: 14 metres in 7 minutes is 2 metres a minute, so in 30 minutes it moves 2 times 30 equals 60 metres."
+  ],
+  "steps": [
+   "In one minute it moves 12 divided by 4 equals 3 metres.",
+   "In 45 minutes it moves 3 times 45 equals 135 metres.",
+   "So it moves 135 metres."
+  ]
+ },
+ "G5B_SPEED_046": {
+  "q": "Pranav walks 540 metres in 9 minutes. At the same speed, how many kilometres will he walk in one hour?",
+  "options": [
+   "3600 kilometres",
+   "32.4 kilometres",
+   "6 kilometres",
+   "3.6 kilometres"
+  ],
+  "hints": [
+   "First find how far he walks in one minute. Then think about the 60 minutes in an hour.",
+   "In one minute he walks 540 divided by 9 metres. Multiply that by 60, then change metres into kilometres.",
+   "A similar one: 700 metres in 10 minutes is 70 metres a minute, so 70 times 60 equals 4200 metres in an hour, which is 4.2 kilometres."
+  ],
+  "steps": [
+   "In one minute he walks 540 divided by 9 equals 60 metres.",
+   "In one hour 60 minutes he walks 60 times 60 equals 3600 metres.",
+   "Change metres into kilometres: 3600 divided by 1000 equals 3.6.",
+   "So he walks 3.6 kilometres in one hour."
+  ]
+ },
+ "G5B_SPEED_047": {
+  "q": "A bus leaves Hirapur at 10 05 a m and reaches Moti Nagar at 2 35 p m the same day. It travels at a steady 54 kilometres per hour. How far apart are the two towns?",
+  "options": [
+   "232.2 kilometres",
+   "216 kilometres",
+   "243 kilometres",
+   "297 kilometres"
+  ],
+  "hints": [
+   "First find how long the journey takes, by counting on from 10 05 a m to 2 35 p m.",
+   "Count on to the next full hour, then whole hours, then the last few minutes. Then distance equals speed times time.",
+   "A similar one: from 9 40 a m to 12 10 p m is 20 minutes, then 2 hours, then 10 minutes, which is 2 hours 30 minutes. At 30 kilometres per hour that is 30 times 2.5 equals 75 kilometres."
+  ],
+  "steps": [
+   "From 10 05 a m to 2 35 p m is 4 hours 30 minutes.",
+   "4 hours 30 minutes is 4.5 hours.",
+   "Distance equals 54 times 4.5 equals 243 kilometres.",
+   "So the towns are 243 kilometres apart."
+  ]
+ },
+ "G5B_SPEED_048": {
+  "q": "Harsh leaves home at 8 20 a m and drives 126 kilometres at a steady 36 kilometres per hour without stopping. At what time does he arrive?",
+  "options": [
+   "11 50 a m",
+   "12 10 p m",
+   "10 50 a m",
+   "12 50 p m"
+  ],
+  "hints": [
+   "First find how long the drive takes: time equals distance divided by speed.",
+   "126 kilometres at 36 kilometres per hour takes 126 divided by 36 hours. Turn that into hours and minutes, then add it on to 8 20 a m.",
+   "A similar one: 90 kilometres at 60 kilometres per hour takes 90 divided by 60 equals 1.5 hours, which is 1 hour 30 minutes. Leaving at 8 45 a m, you arrive at 10 15 a m."
+  ],
+  "steps": [
+   "Time equals 126 divided by 36 equals 3.5 hours.",
+   "3.5 hours is 3 hours 30 minutes.",
+   "8 20 a m plus 3 hours 30 minutes equals 11 50 a m.",
+   "So he arrives at 11 50 a m."
+  ]
+ },
+ "G5B_SPEED_049": {
+  "q": "A bus leaves Lalgudi at 5 50 a m and reaches Kodur at 7 20 a m the same day. It travels at a steady 64 kilometres per hour. How far apart are the two towns?",
+  "options": [
+   "160 kilometres",
+   "96 kilometres",
+   "83.2 kilometres",
+   "64 kilometres"
+  ],
+  "hints": [
+   "First find how long the journey takes, by counting on from 5 50 a m to 7 20 a m.",
+   "Count on to the next full hour, then whole hours, then the last few minutes. Then distance equals speed times time.",
+   "A similar one: from 9 40 a m to 12 10 p m is 20 minutes, then 2 hours, then 10 minutes, which is 2 hours 30 minutes. At 30 kilometres per hour that is 30 times 2.5 equals 75 kilometres."
+  ],
+  "steps": [
+   "From 5 50 a m to 7 20 a m is 1 hour 30 minutes.",
+   "1 hour 30 minutes is 1.5 hours.",
+   "Distance equals 64 times 1.5 equals 96 kilometres.",
+   "So the towns are 96 kilometres apart."
+  ]
+ },
+ "G5B_SPEED_050": {
+  "q": "Riya leaves home at 11 20 a m and drives 256 kilometres at a steady 64 kilometres per hour without stopping. At what time does she arrive?",
+  "options": [
+   "3 20 p m",
+   "2 20 p m",
+   "4 20 p m",
+   "3 20 a m"
+  ],
+  "hints": [
+   "First find how long the drive takes: time equals distance divided by speed.",
+   "256 kilometres at 64 kilometres per hour takes 256 divided by 64 hours. Turn that into hours and minutes, then add it on to 11 20 a m.",
+   "A similar one: 90 kilometres at 60 kilometres per hour takes 90 divided by 60 equals 1.5 hours, which is 1 hour 30 minutes. Leaving at 8 45 a m, you arrive at 10 15 a m."
+  ],
+  "steps": [
+   "Time equals 256 divided by 64 equals 4 hours.",
+   "11 20 a m plus 4 hours equals 3 20 p m.",
+   "So she arrives at 3 20 p m."
+  ]
+ },
+ "G5B_SPEED_051": {
+  "q": "A bus leaves Hirapur at 9 35 a m and reaches Moti Nagar at 1 05 p m the same day. It travels at a steady 48 kilometres per hour. How far apart are the two towns?",
+  "options": [
+   "216 kilometres",
+   "158.4 kilometres",
+   "144 kilometres",
+   "168 kilometres"
+  ],
+  "hints": [
+   "First find how long the journey takes, by counting on from 9 35 a m to 1 05 p m.",
+   "Count on to the next full hour, then whole hours, then the last few minutes. Then distance equals speed times time.",
+   "A similar one: from 9 40 a m to 12 10 p m is 20 minutes, then 2 hours, then 10 minutes, which is 2 hours 30 minutes. At 30 kilometres per hour that is 30 times 2.5 equals 75 kilometres."
+  ],
+  "steps": [
+   "From 9 35 a m to 1 05 p m is 3 hours 30 minutes.",
+   "3 hours 30 minutes is 3.5 hours.",
+   "Distance equals 48 times 3.5 equals 168 kilometres.",
+   "So the towns are 168 kilometres apart."
+  ]
+ },
+ "G5B_SPEED_052": {
+  "q": "Tejas leaves home at 8 20 a m and drives 240 kilometres at a steady 80 kilometres per hour without stopping. At what time does he arrive?",
+  "options": [
+   "10 20 a m",
+   "12 20 p m",
+   "11 20 a m",
+   "11 20 p m"
+  ],
+  "hints": [
+   "First find how long the drive takes: time equals distance divided by speed.",
+   "240 kilometres at 80 kilometres per hour takes 240 divided by 80 hours. Turn that into hours and minutes, then add it on to 8 20 a m.",
+   "A similar one: 90 kilometres at 60 kilometres per hour takes 90 divided by 60 equals 1.5 hours, which is 1 hour 30 minutes. Leaving at 8 45 a m, you arrive at 10 15 a m."
+  ],
+  "steps": [
+   "Time equals 240 divided by 80 equals 3 hours.",
+   "8 20 a m plus 3 hours equals 11 20 a m.",
+   "So he arrives at 11 20 a m."
+  ]
+ },
+ "G5B_SPEED_053": {
+  "q": "A bus leaves Kalyan at 12 50 p m and reaches Nagpur at 3 35 p m the same day. It travels at a steady 48 kilometres per hour. How far apart are the two towns?",
+  "options": [
+   "132 kilometres",
+   "156 kilometres",
+   "117.6 kilometres",
+   "96 kilometres"
+  ],
+  "hints": [
+   "First find how long the journey takes, by counting on from 12 50 p m to 3 35 p m.",
+   "Count on to the next full hour, then whole hours, then the last few minutes. Then distance equals speed times time.",
+   "A similar one: from 9 40 a m to 12 10 p m is 20 minutes, then 2 hours, then 10 minutes, which is 2 hours 30 minutes. At 30 kilometres per hour that is 30 times 2.5 equals 75 kilometres."
+  ],
+  "steps": [
+   "From 12 50 p m to 3 35 p m is 2 hours 45 minutes.",
+   "2 hours 45 minutes is 2.75 hours.",
+   "Distance equals 48 times 2.75 equals 132 kilometres.",
+   "So the towns are 132 kilometres apart."
+  ]
+ },
+ "G5B_SPEED_054": {
+  "q": "Anjali drives 180 kilometres from home to a fair in 2 hours. On the way back she drives 18 kilometres per hour slower. How long does the return journey take?",
+  "options": [
+   "2 hours",
+   "1 hour 40 minutes",
+   "2 hours 50 minutes",
+   "2 hours 30 minutes"
+  ],
+  "hints": [
+   "First find the speed on the way there, then the new speed on the way back.",
+   "Speed there equals 180 divided by 2 kilometres per hour. The way back is 18 kilometres per hour slower. Then time equals distance divided by speed.",
+   "A similar one: 120 kilometres in 3 hours is 40 kilometres per hour. Coming back 10 kilometres per hour faster is 50 kilometres per hour, so it takes 120 divided by 50 equals 2.4 hours, which is 2 hours 24 minutes."
+  ],
+  "steps": [
+   "Speed there equals 180 divided by 2 equals 90 kilometres per hour.",
+   "Speed back equals 90 minus 18 equals 72 kilometres per hour.",
+   "Time back equals 180 divided by 72 equals 2.5 hours, which is 2 hours 30 minutes.",
+   "So the return journey takes 2 hours 30 minutes."
+  ]
+ },
+ "G5B_SPEED_055": {
+  "q": "A truck covers 240 kilometres from a farm to a market in 5 hours. On the way back the road is clear and it goes 12 kilometres per hour faster. How long does the return journey take?",
+  "options": [
+   "5 hours",
+   "6 hours 40 minutes",
+   "4 hours",
+   "4 hours 48 minutes"
+  ],
+  "hints": [
+   "First find the speed on the way there, then the new speed on the way back.",
+   "Speed there equals 240 divided by 5 kilometres per hour. The way back is 12 kilometres per hour faster. Then time equals distance divided by speed.",
+   "A similar one: 120 kilometres in 3 hours is 40 kilometres per hour. Coming back 10 kilometres per hour faster is 50 kilometres per hour, so it takes 120 divided by 50 equals 2.4 hours, which is 2 hours 24 minutes."
+  ],
+  "steps": [
+   "Speed there equals 240 divided by 5 equals 48 kilometres per hour.",
+   "Speed back equals 48 plus 12 equals 60 kilometres per hour.",
+   "Time back equals 240 divided by 60 equals 4 hours.",
+   "So the return journey takes 4 hours."
+  ]
+ },
+ "G5B_SPEED_056": {
+  "q": "Tanvi drives 360 kilometres from home to a fair in 8 hours. On the way back she drives 15 kilometres per hour slower. How long does the return journey take?",
+  "options": [
+   "8 hours",
+   "12 hours",
+   "6 hours",
+   "8 hours 15 minutes"
+  ],
+  "hints": [
+   "First find the speed on the way there, then the new speed on the way back.",
+   "Speed there equals 360 divided by 8 kilometres per hour. The way back is 15 kilometres per hour slower. Then time equals distance divided by speed.",
+   "A similar one: 120 kilometres in 3 hours is 40 kilometres per hour. Coming back 10 kilometres per hour faster is 50 kilometres per hour, so it takes 120 divided by 50 equals 2.4 hours, which is 2 hours 24 minutes."
+  ],
+  "steps": [
+   "Speed there equals 360 divided by 8 equals 45 kilometres per hour.",
+   "Speed back equals 45 minus 15 equals 30 kilometres per hour.",
+   "Time back equals 360 divided by 30 equals 12 hours.",
+   "So the return journey takes 12 hours."
+  ]
+ },
+ "G5B_SPEED_057": {
+  "q": "A truck covers 144 kilometres from a farm to a market in 3 hours. On the way back the road is clear and it goes 16 kilometres per hour faster. How long does the return journey take?",
+  "options": [
+   "3 hours",
+   "2 hours 15 minutes",
+   "4 hours 30 minutes",
+   "2 hours 25 minutes"
+  ],
+  "hints": [
+   "First find the speed on the way there, then the new speed on the way back.",
+   "Speed there equals 144 divided by 3 kilometres per hour. The way back is 16 kilometres per hour faster. Then time equals distance divided by speed.",
+   "A similar one: 120 kilometres in 3 hours is 40 kilometres per hour. Coming back 10 kilometres per hour faster is 50 kilometres per hour, so it takes 120 divided by 50 equals 2.4 hours, which is 2 hours 24 minutes."
+  ],
+  "steps": [
+   "Speed there equals 144 divided by 3 equals 48 kilometres per hour.",
+   "Speed back equals 48 plus 16 equals 64 kilometres per hour.",
+   "Time back equals 144 divided by 64 equals 2.25 hours, which is 2 hours 15 minutes.",
+   "So the return journey takes 2 hours 15 minutes."
+  ]
+ },
+ "G5B_SPEED_058": {
+  "q": "Neha drives 720 kilometres from home to a fair in 8 hours. On the way back she drives 10 kilometres per hour slower. How long does the return journey take?",
+  "options": [
+   "8 hours",
+   "7 hours 12 minutes",
+   "8 hours 10 minutes",
+   "9 hours"
+  ],
+  "hints": [
+   "First find the speed on the way there, then the new speed on the way back.",
+   "Speed there equals 720 divided by 8 kilometres per hour. The way back is 10 kilometres per hour slower. Then time equals distance divided by speed.",
+   "A similar one: 120 kilometres in 3 hours is 40 kilometres per hour. Coming back 10 kilometres per hour faster is 50 kilometres per hour, so it takes 120 divided by 50 equals 2.4 hours, which is 2 hours 24 minutes."
+  ],
+  "steps": [
+   "Speed there equals 720 divided by 8 equals 90 kilometres per hour.",
+   "Speed back equals 90 minus 10 equals 80 kilometres per hour.",
+   "Time back equals 720 divided by 80 equals 9 hours.",
+   "So the return journey takes 9 hours."
+  ]
+ },
+ "G5B_SPEED_059": {
+  "q": "A truck covers 450 kilometres from a farm to a market in 6 hours. On the way back the road is clear and it goes 15 kilometres per hour faster. How long does the return journey take?",
+  "options": [
+   "6 hours",
+   "7 hours 30 minutes",
+   "5 hours",
+   "5 hours 45 minutes"
+  ],
+  "hints": [
+   "First find the speed on the way there, then the new speed on the way back.",
+   "Speed there equals 450 divided by 6 kilometres per hour. The way back is 15 kilometres per hour faster. Then time equals distance divided by speed.",
+   "A similar one: 120 kilometres in 3 hours is 40 kilometres per hour. Coming back 10 kilometres per hour faster is 50 kilometres per hour, so it takes 120 divided by 50 equals 2.4 hours, which is 2 hours 24 minutes."
+  ],
+  "steps": [
+   "Speed there equals 450 divided by 6 equals 75 kilometres per hour.",
+   "Speed back equals 75 plus 15 equals 90 kilometres per hour.",
+   "Time back equals 450 divided by 90 equals 5 hours.",
+   "So the return journey takes 5 hours."
+  ]
+ },
+ "G5B_SPEED_060": {
+  "q": "Manoj drives 480 kilometres from home to a fair in 8 hours. On the way back he drives 20 kilometres per hour slower. How long does the return journey take?",
+  "options": [
+   "12 hours",
+   "8 hours",
+   "6 hours",
+   "8 hours 20 minutes"
+  ],
+  "hints": [
+   "First find the speed on the way there, then the new speed on the way back.",
+   "Speed there equals 480 divided by 8 kilometres per hour. The way back is 20 kilometres per hour slower. Then time equals distance divided by speed.",
+   "A similar one: 120 kilometres in 3 hours is 40 kilometres per hour. Coming back 10 kilometres per hour faster is 50 kilometres per hour, so it takes 120 divided by 50 equals 2.4 hours, which is 2 hours 24 minutes."
+  ],
+  "steps": [
+   "Speed there equals 480 divided by 8 equals 60 kilometres per hour.",
+   "Speed back equals 60 minus 20 equals 40 kilometres per hour.",
+   "Time back equals 480 divided by 40 equals 12 hours.",
+   "So the return journey takes 12 hours."
+  ]
+ },
+ "G5B_SPEED_061": {
+  "q": "A train 280 metres long is running at 72 kilometres per hour. How long will it take to cross a bridge 260 metres long?",
+  "options": [
+   "13 seconds",
+   "27 seconds",
+   "14 seconds",
+   "7.5 seconds"
+  ],
+  "hints": [
+   "To cross the bridge completely, the train moves the bridge's length and its own length.",
+   "The distance is 280 plus 260 metres. Change 72 kilometres per hour into metres per second by multiplying by 5 and dividing by 18.",
+   "A similar one: a train 100 metres long at 36 kilometres per hour 10 metres per second crosses a 150 metres bridge in 100 plus 150 divided by 10 equals 25 seconds."
+  ],
+  "steps": [
+   "Distance to cover equals 280 plus 260 equals 540 metres.",
+   "Speed in metres per second equals 72 times 5 divided by 18 equals 20.",
+   "Time equals 540 divided by 20 equals 27.",
+   "So it takes 27 seconds."
+  ]
+ },
+ "G5B_SPEED_062": {
+  "q": "A train 400 metres long, running at 72 kilometres per hour, crosses a tunnel in 34 seconds. How long is the tunnel?",
+  "options": [
+   "680 metres",
+   "1080 metres",
+   "2048 metres",
+   "280 metres"
+  ],
+  "hints": [
+   "In crossing, the train moves the tunnel's length and its own length together.",
+   "Change 72 kilometres per hour into metres per second, multiply by 34 seconds to get the total distance, then take away the train's length.",
+   "A similar one: at 36 kilometres per hour 10 metres per second for 30 seconds a train moves 300 metres. If the train is 120 metres long, the bridge is 300 minus 120 equals 180 metres."
+  ],
+  "steps": [
+   "Speed in metres per second equals 72 times 5 divided by 18 equals 20.",
+   "Distance moved in 34 seconds equals 20 times 34 equals 680 metres.",
+   "This is the train plus the tunnel, so the tunnel is 680 minus 400 equals 280 metres.",
+   "So the tunnel is 280 metres long."
+  ]
+ },
+ "G5B_SPEED_063": {
+  "q": "A train 220 metres long is running at 72 kilometres per hour. How long will it take to cross a platform 380 metres long?",
+  "options": [
+   "19 seconds",
+   "11 seconds",
+   "30 seconds",
+   "8 seconds"
+  ],
+  "hints": [
+   "To cross the platform completely, the train moves the platform's length and its own length.",
+   "The distance is 220 plus 380 metres. Change 72 kilometres per hour into metres per second by multiplying by 5 and dividing by 18.",
+   "A similar one: a train 100 metres long at 36 kilometres per hour 10 metres per second crosses a 150 metres bridge in 100 plus 150 divided by 10 equals 25 seconds."
+  ],
+  "steps": [
+   "Distance to cover equals 220 plus 380 equals 600 metres.",
+   "Speed in metres per second equals 72 times 5 divided by 18 equals 20.",
+   "Time equals 600 divided by 20 equals 30.",
+   "So it takes 30 seconds."
+  ]
+ },
+ "G5B_SPEED_064": {
+  "q": "A train 180 metres long, running at 72 kilometres per hour, crosses a bridge in 28 seconds. How long is the bridge?",
+  "options": [
+   "380 metres",
+   "560 metres",
+   "740 metres",
+   "1836 metres"
+  ],
+  "hints": [
+   "In crossing, the train moves the bridge's length and its own length together.",
+   "Change 72 kilometres per hour into metres per second, multiply by 28 seconds to get the total distance, then take away the train's length.",
+   "A similar one: at 36 kilometres per hour 10 metres per second for 30 seconds a train moves 300 metres. If the train is 120 metres long, the bridge is 300 minus 120 equals 180 metres."
+  ],
+  "steps": [
+   "Speed in metres per second equals 72 times 5 divided by 18 equals 20.",
+   "Distance moved in 28 seconds equals 20 times 28 equals 560 metres.",
+   "This is the train plus the bridge, so the bridge is 560 minus 180 equals 380 metres.",
+   "So the bridge is 380 metres long."
+  ]
+ },
+ "G5B_SPEED_065": {
+  "q": "A train 140 metres long is running at 36 kilometres per hour. How long will it take to cross a tunnel 100 metres long?",
+  "options": [
+   "10 seconds",
+   "14 seconds",
+   "24 seconds",
+   "4 seconds"
+  ],
+  "hints": [
+   "To cross the tunnel completely, the train moves the tunnel's length and its own length.",
+   "The distance is 140 plus 100 metres. Change 36 kilometres per hour into metres per second by multiplying by 5 and dividing by 18.",
+   "A similar one: a train 100 metres long at 36 kilometres per hour 10 metres per second crosses a 150 metres bridge in 100 plus 150 divided by 10 equals 25 seconds."
+  ],
+  "steps": [
+   "Distance to cover equals 140 plus 100 equals 240 metres.",
+   "Speed in metres per second equals 36 times 5 divided by 18 equals 10.",
+   "Time equals 240 divided by 10 equals 24.",
+   "So it takes 24 seconds."
+  ]
+ },
+ "G5B_SPEED_066": {
+  "q": "Two trains, 240 metres and 160 metres long, are running towards each other on parallel tracks at 50 kilometres per hour and 40 kilometres per hour. How long will they take to cross each other completely?",
+  "options": [
+   "144 seconds",
+   "9.6 seconds",
+   "28.8 seconds",
+   "16 seconds"
+  ],
+  "hints": [
+   "Moving towards each other, the trains close the gap at the two speeds added together.",
+   "To cross completely they cover 240 plus 160 metres. Add 50 and 40 kilometres per hour, then change that into metres per second.",
+   "A similar one: trains 100 metres and 80 metres long at 40 and 50 kilometres per hour close at 90 kilometres per hour, which is 25 metres per second, so they cross in 180 divided by 25 equals 7.2 seconds."
+  ],
+  "steps": [
+   "Distance to cover equals 240 plus 160 equals 400 metres.",
+   "Speeds add: 50 plus 40 equals 90 kilometres per hour, which is 90 times 5 divided by 18 equals 25 metres per second.",
+   "Time equals 400 divided by 25 equals 16.",
+   "So they cross each other in 16 seconds."
+  ]
+ },
+ "G5B_SPEED_067": {
+  "q": "Two trains, 170 metres and 130 metres long, are running towards each other on parallel tracks at 40 kilometres per hour and 50 kilometres per hour. How long will they take to cross each other completely?",
+  "options": [
+   "12 seconds",
+   "108 seconds",
+   "6.8 seconds",
+   "27 seconds"
+  ],
+  "hints": [
+   "Moving towards each other, the trains close the gap at the two speeds added together.",
+   "To cross completely they cover 170 plus 130 metres. Add 40 and 50 kilometres per hour, then change that into metres per second.",
+   "A similar one: trains 100 metres and 80 metres long at 40 and 50 kilometres per hour close at 90 kilometres per hour, which is 25 metres per second, so they cross in 180 divided by 25 equals 7.2 seconds."
+  ],
+  "steps": [
+   "Distance to cover equals 170 plus 130 equals 300 metres.",
+   "Speeds add: 40 plus 50 equals 90 kilometres per hour, which is 90 times 5 divided by 18 equals 25 metres per second.",
+   "Time equals 300 divided by 25 equals 12.",
+   "So they cross each other in 12 seconds."
+  ]
+ },
+ "G5B_SPEED_068": {
+  "q": "Two trains, 170 metres and 130 metres long, are running towards each other on parallel tracks at 54 kilometres per hour and 36 kilometres per hour. How long will they take to cross each other completely?",
+  "options": [
+   "60 seconds",
+   "12 seconds",
+   "6.8 seconds",
+   "20 seconds"
+  ],
+  "hints": [
+   "Moving towards each other, the trains close the gap at the two speeds added together.",
+   "To cross completely they cover 170 plus 130 metres. Add 54 and 36 kilometres per hour, then change that into metres per second.",
+   "A similar one: trains 100 metres and 80 metres long at 40 and 50 kilometres per hour close at 90 kilometres per hour, which is 25 metres per second, so they cross in 180 divided by 25 equals 7.2 seconds."
+  ],
+  "steps": [
+   "Distance to cover equals 170 plus 130 equals 300 metres.",
+   "Speeds add: 54 plus 36 equals 90 kilometres per hour, which is 90 times 5 divided by 18 equals 25 metres per second.",
+   "Time equals 300 divided by 25 equals 12.",
+   "So they cross each other in 12 seconds."
+  ]
+ },
+ "G5B_SPEED_069": {
+  "q": "Two trains, 230 metres and 190 metres long, are running towards each other on parallel tracks at 72 kilometres per hour and 54 kilometres per hour. How long will they take to cross each other completely?",
+  "options": [
+   "84 seconds",
+   "21 seconds",
+   "24 seconds",
+   "12 seconds"
+  ],
+  "hints": [
+   "Moving towards each other, the trains close the gap at the two speeds added together.",
+   "To cross completely they cover 230 plus 190 metres. Add 72 and 54 kilometres per hour, then change that into metres per second.",
+   "A similar one: trains 100 metres and 80 metres long at 40 and 50 kilometres per hour close at 90 kilometres per hour, which is 25 metres per second, so they cross in 180 divided by 25 equals 7.2 seconds."
+  ],
+  "steps": [
+   "Distance to cover equals 230 plus 190 equals 420 metres.",
+   "Speeds add: 72 plus 54 equals 126 kilometres per hour, which is 126 times 5 divided by 18 equals 35 metres per second.",
+   "Time equals 420 divided by 35 equals 12.",
+   "So they cross each other in 12 seconds."
+  ]
+ },
+ "G5B_SPEED_070": {
+  "q": "Two trains, 190 metres and 140 metres long, are running towards each other on parallel tracks at 72 kilometres per hour and 36 kilometres per hour. How long will they take to cross each other completely?",
+  "options": [
+   "11 seconds",
+   "33 seconds",
+   "16.5 seconds",
+   "22 seconds"
+  ],
+  "hints": [
+   "Moving towards each other, the trains close the gap at the two speeds added together.",
+   "To cross completely they cover 190 plus 140 metres. Add 72 and 36 kilometres per hour, then change that into metres per second.",
+   "A similar one: trains 100 metres and 80 metres long at 40 and 50 kilometres per hour close at 90 kilometres per hour, which is 25 metres per second, so they cross in 180 divided by 25 equals 7.2 seconds."
+  ],
+  "steps": [
+   "Distance to cover equals 190 plus 140 equals 330 metres.",
+   "Speeds add: 72 plus 36 equals 108 kilometres per hour, which is 108 times 5 divided by 18 equals 30 metres per second.",
+   "Time equals 330 divided by 30 equals 11.",
+   "So they cross each other in 11 seconds."
+  ]
+ },
+ "G5B_SPEED_071": {
+  "q": "A train 120 metres long is running at 72 kilometres per hour. How long will it take to pass a man walking at 18 kilometres per hour in the same direction?",
+  "options": [
+   "4.8 seconds",
+   "6 seconds",
+   "8 seconds",
+   "16 seconds"
+  ],
+  "hints": [
+   "Moving the same way, the faster one gains on the slower one at the difference of their speeds.",
+   "Find 72 minus 18 kilometres per hour, change it into metres per second, then divide the distance to be gained by it.",
+   "A similar one: a train at 50 kilometres per hour passing a cyclist at 14 kilometres per hour gains 36 kilometres per hour, which is 10 metres per second. If the train is 150 metres long it takes 150 divided by 10 equals 15 seconds."
+  ],
+  "steps": [
+   "The speed gained equals 72 minus 18 equals 54 kilometres per hour, which is 54 times 5 divided by 18 equals 15 metres per second.",
+   "Distance to gain equals 120 metres.",
+   "Time equals 120 divided by 15 equals 8.",
+   "So it takes 8 seconds."
+  ]
+ },
+ "G5B_SPEED_072": {
+  "q": "A fast train 130 metres long at 90 kilometres per hour overtakes a goods train 280 metres long running at 54 kilometres per hour on a parallel track in the same direction. How long does the overtaking take?",
+  "options": [
+   "10.25 seconds",
+   "41 seconds",
+   "16.4 seconds",
+   "13 seconds"
+  ],
+  "hints": [
+   "Moving the same way, the faster one gains on the slower one at the difference of their speeds.",
+   "Find 90 minus 54 kilometres per hour, change it into metres per second, then divide the distance to be gained by it.",
+   "A similar one: a train at 50 kilometres per hour passing a cyclist at 14 kilometres per hour gains 36 kilometres per hour, which is 10 metres per second. If the train is 150 metres long it takes 150 divided by 10 equals 15 seconds."
+  ],
+  "steps": [
+   "The speed gained equals 90 minus 54 equals 36 kilometres per hour, which is 36 times 5 divided by 18 equals 10 metres per second.",
+   "Distance to gain equals 130 plus 280 equals 410 metres.",
+   "Time equals 410 divided by 10 equals 41.",
+   "So it takes 41 seconds."
+  ]
+ },
+ "G5B_SPEED_073": {
+  "q": "A train 210 metres long is running at 45 kilometres per hour. How long will it take to pass a woman jogging at 9 kilometres per hour in the same direction?",
+  "options": [
+   "14 seconds",
+   "16.8 seconds",
+   "21 seconds",
+   "42 seconds"
+  ],
+  "hints": [
+   "Moving the same way, the faster one gains on the slower one at the difference of their speeds.",
+   "Find 45 minus 9 kilometres per hour, change it into metres per second, then divide the distance to be gained by it.",
+   "A similar one: a train at 50 kilometres per hour passing a cyclist at 14 kilometres per hour gains 36 kilometres per hour, which is 10 metres per second. If the train is 150 metres long it takes 150 divided by 10 equals 15 seconds."
+  ],
+  "steps": [
+   "The speed gained equals 45 minus 9 equals 36 kilometres per hour, which is 36 times 5 divided by 18 equals 10 metres per second.",
+   "Distance to gain equals 210 metres.",
+   "Time equals 210 divided by 10 equals 21.",
+   "So it takes 21 seconds."
+  ]
+ },
+ "G5B_SPEED_074": {
+  "q": "A fast train 130 metres long at 63 kilometres per hour overtakes a goods train 290 metres long running at 45 kilometres per hour on a parallel track in the same direction. How long does the overtaking take?",
+  "options": [
+   "14 seconds",
+   "24 seconds",
+   "26 seconds",
+   "84 seconds"
+  ],
+  "hints": [
+   "Moving the same way, the faster one gains on the slower one at the difference of their speeds.",
+   "Find 63 minus 45 kilometres per hour, change it into metres per second, then divide the distance to be gained by it.",
+   "A similar one: a train at 50 kilometres per hour passing a cyclist at 14 kilometres per hour gains 36 kilometres per hour, which is 10 metres per second. If the train is 150 metres long it takes 150 divided by 10 equals 15 seconds."
+  ],
+  "steps": [
+   "The speed gained equals 63 minus 45 equals 18 kilometres per hour, which is 18 times 5 divided by 18 equals 5 metres per second.",
+   "Distance to gain equals 130 plus 290 equals 420 metres.",
+   "Time equals 420 divided by 5 equals 84.",
+   "So it takes 84 seconds."
+  ]
+ },
+ "G5B_SPEED_075": {
+  "q": "Siddharth drives to a town 30 kilometres away at 15 kilometres per hour and comes back along the same road at 10 kilometres per hour. What is his average speed for the whole journey?",
+  "options": [
+   "12.5 kilometres per hour",
+   "12 kilometres per hour",
+   "25 kilometres per hour",
+   "20 kilometres per hour"
+  ],
+  "hints": [
+   "Average speed is not the average of the speeds. It is the total distance divided by the total time.",
+   "Find the time for each part: 30 divided by 15 and 30 divided by 10 hours. Then add the times and the distances.",
+   "A similar one: 60 kilometres at 30 kilometres per hour takes 2 hours and 60 kilometres at 60 kilometres per hour takes 1 hour, so the average is 120 divided by 3 equals 40 kilometres per hour."
+  ],
+  "steps": [
+   "Time for the first part equals 30 divided by 15 equals 2 hours; for the second part equals 30 divided by 10 equals 3 hours.",
+   "Total distance equals 30 plus 30 equals 60 kilometres and total time equals 5 hours.",
+   "Average speed equals 60 divided by 5 equals 12 kilometres per hour.",
+   "So the average speed is 12 kilometres per hour."
+  ]
+ },
+ "G5B_SPEED_076": {
+  "q": "Diya cycles 12 kilometres at 12 kilometres per hour and then 12 kilometres at 6 kilometres per hour. What is her average speed for the whole ride?",
+  "options": [
+   "8 kilometres per hour",
+   "9 kilometres per hour",
+   "18 kilometres per hour",
+   "12 kilometres per hour"
+  ],
+  "hints": [
+   "Average speed is not the average of the speeds. It is the total distance divided by the total time.",
+   "Find the time for each part: 12 divided by 12 and 12 divided by 6 hours. Then add the times and the distances.",
+   "A similar one: 60 kilometres at 30 kilometres per hour takes 2 hours and 60 kilometres at 60 kilometres per hour takes 1 hour, so the average is 120 divided by 3 equals 40 kilometres per hour."
+  ],
+  "steps": [
+   "Time for the first part equals 12 divided by 12 equals 1 hour; for the second part equals 12 divided by 6 equals 2 hours.",
+   "Total distance equals 12 plus 12 equals 24 kilometres and total time equals 3 hours.",
+   "Average speed equals 24 divided by 3 equals 8 kilometres per hour.",
+   "So the average speed is 8 kilometres per hour."
+  ]
+ },
+ "G5B_SPEED_077": {
+  "q": "Sameer drives to a town 240 kilometres away at 40 kilometres per hour and comes back along the same road at 60 kilometres per hour. What is his average speed for the whole journey?",
+  "options": [
+   "50 kilometres per hour",
+   "48 kilometres per hour",
+   "100 kilometres per hour",
+   "120 kilometres per hour"
+  ],
+  "hints": [
+   "Average speed is not the average of the speeds. It is the total distance divided by the total time.",
+   "Find the time for each part: 240 divided by 40 and 240 divided by 60 hours. Then add the times and the distances.",
+   "A similar one: 60 kilometres at 30 kilometres per hour takes 2 hours and 60 kilometres at 60 kilometres per hour takes 1 hour, so the average is 120 divided by 3 equals 40 kilometres per hour."
+  ],
+  "steps": [
+   "Time for the first part equals 240 divided by 40 equals 6 hours; for the second part equals 240 divided by 60 equals 4 hours.",
+   "Total distance equals 240 plus 240 equals 480 kilometres and total time equals 10 hours.",
+   "Average speed equals 480 divided by 10 equals 48 kilometres per hour.",
+   "So the average speed is 48 kilometres per hour."
+  ]
+ },
+ "G5B_SPEED_078": {
+  "q": "Aditi cycles 24 kilometres at 24 kilometres per hour and then 36 kilometres at 9 kilometres per hour. What is her average speed for the whole ride?",
+  "options": [
+   "16.5 kilometres per hour",
+   "33 kilometres per hour",
+   "12 kilometres per hour",
+   "15 kilometres per hour"
+  ],
+  "hints": [
+   "Average speed is not the average of the speeds. It is the total distance divided by the total time.",
+   "Find the time for each part: 24 divided by 24 and 36 divided by 9 hours. Then add the times and the distances.",
+   "A similar one: 60 kilometres at 30 kilometres per hour takes 2 hours and 60 kilometres at 60 kilometres per hour takes 1 hour, so the average is 120 divided by 3 equals 40 kilometres per hour."
+  ],
+  "steps": [
+   "Time for the first part equals 24 divided by 24 equals 1 hour; for the second part equals 36 divided by 9 equals 4 hours.",
+   "Total distance equals 24 plus 36 equals 60 kilometres and total time equals 5 hours.",
+   "Average speed equals 60 divided by 5 equals 12 kilometres per hour.",
+   "So the average speed is 12 kilometres per hour."
+  ]
+ },
+ "G5B_SPEED_079": {
+  "q": "Ananya drives to a town 180 kilometres away at 60 kilometres per hour and comes back along the same road at 90 kilometres per hour. What is her average speed for the whole journey?",
+  "options": [
+   "75 kilometres per hour",
+   "150 kilometres per hour",
+   "180 kilometres per hour",
+   "72 kilometres per hour"
+  ],
+  "hints": [
+   "Average speed is not the average of the speeds. It is the total distance divided by the total time.",
+   "Find the time for each part: 180 divided by 60 and 180 divided by 90 hours. Then add the times and the distances.",
+   "A similar one: 60 kilometres at 30 kilometres per hour takes 2 hours and 60 kilometres at 60 kilometres per hour takes 1 hour, so the average is 120 divided by 3 equals 40 kilometres per hour."
+  ],
+  "steps": [
+   "Time for the first part equals 180 divided by 60 equals 3 hours; for the second part equals 180 divided by 90 equals 2 hours.",
+   "Total distance equals 180 plus 180 equals 360 kilometres and total time equals 5 hours.",
+   "Average speed equals 360 divided by 5 equals 72 kilometres per hour.",
+   "So the average speed is 72 kilometres per hour."
+  ]
+ },
+ "G5B_SPEED_080": {
+  "q": "Two towns, Hirapur and Moti Nagar, are 60 kilometres apart. At 7 45 a m a car leaves Hirapur for Moti Nagar at 40 kilometres per hour, and at the same time a bus leaves Moti Nagar for Hirapur at 20 kilometres per hour. At what time do they meet?",
+  "options": [
+   "8 45 a m",
+   "10 45 a m",
+   "9 15 a m",
+   "9 45 a m"
+  ],
+  "hints": [
+   "Coming towards each other, the gap closes at the two speeds added together.",
+   "Each hour the gap of 60 kilometres shrinks by 40 plus 20 kilometres. Find how long it takes to close it.",
+   "A similar one: 180 kilometres apart, at 50 kilometres per hour and 40 kilometres per hour towards each other, the gap closes 90 kilometres each hour, so they meet after 180 divided by 90 equals 2 hours."
+  ],
+  "steps": [
+   "The gap closes at 40 plus 20 equals 60 kilometres per hour.",
+   "Time to meet equals 60 divided by 60 equals 1 hour.",
+   "7 45 a m plus 1 hour equals 8 45 a m.",
+   "So they meet at 8 45 a m."
+  ]
+ },
+ "G5B_SPEED_081": {
+  "q": "Lalgudi and Kodur are 425 kilometres apart. A car leaves Lalgudi at 60 kilometres per hour towards Kodur, and at the same time a bus leaves Kodur at 40 kilometres per hour towards Lalgudi. How far from Lalgudi do they meet?",
+  "options": [
+   "170 kilometres",
+   "255 kilometres",
+   "212.5 kilometres",
+   "325 kilometres"
+  ],
+  "hints": [
+   "Coming towards each other, the gap closes at the two speeds added together.",
+   "Each hour the gap of 425 kilometres shrinks by 60 plus 40 kilometres. Find how long it takes to close it.",
+   "A similar one: 180 kilometres apart, at 50 kilometres per hour and 40 kilometres per hour towards each other, the gap closes 90 kilometres each hour, so they meet after 180 divided by 90 equals 2 hours."
+  ],
+  "steps": [
+   "The gap closes at 60 plus 40 equals 100 kilometres per hour.",
+   "Time to meet equals 425 divided by 100 equals 4.25 hours, which is 4 hours 15 minutes.",
+   "In that time the car goes 60 times 4.25 equals 255 kilometres.",
+   "So they meet 255 kilometres from Lalgudi."
+  ]
+ },
+ "G5B_SPEED_082": {
+  "q": "Two towns, Ratangarh and Madhupur, are 280 kilometres apart. At 10 15 a m a car leaves Ratangarh for Madhupur at 55 kilometres per hour, and at the same time a bus leaves Madhupur for Ratangarh at 25 kilometres per hour. At what time do they meet?",
+  "options": [
+   "7 35 p m",
+   "2 05 p m",
+   "1 45 p m",
+   "2 45 p m"
+  ],
+  "hints": [
+   "Coming towards each other, the gap closes at the two speeds added together.",
+   "Each hour the gap of 280 kilometres shrinks by 55 plus 25 kilometres. Find how long it takes to close it.",
+   "A similar one: 180 kilometres apart, at 50 kilometres per hour and 40 kilometres per hour towards each other, the gap closes 90 kilometres each hour, so they meet after 180 divided by 90 equals 2 hours."
+  ],
+  "steps": [
+   "The gap closes at 55 plus 25 equals 80 kilometres per hour.",
+   "Time to meet equals 280 divided by 80 equals 3.5 hours, which is 3 hours 30 minutes.",
+   "10 15 a m plus 3 hours 30 minutes equals 1 45 p m.",
+   "So they meet at 1 45 p m."
+  ]
+ },
+ "G5B_SPEED_083": {
+  "q": "Hirapur and Moti Nagar are 425 kilometres apart. A car leaves Hirapur at 60 kilometres per hour towards Moti Nagar, and at the same time a bus leaves Moti Nagar at 25 kilometres per hour towards Hirapur. How far from Hirapur do they meet?",
+  "options": [
+   "300 kilometres",
+   "125 kilometres",
+   "212.5 kilometres",
+   "340 kilometres"
+  ],
+  "hints": [
+   "Coming towards each other, the gap closes at the two speeds added together.",
+   "Each hour the gap of 425 kilometres shrinks by 60 plus 25 kilometres. Find how long it takes to close it.",
+   "A similar one: 180 kilometres apart, at 50 kilometres per hour and 40 kilometres per hour towards each other, the gap closes 90 kilometres each hour, so they meet after 180 divided by 90 equals 2 hours."
+  ],
+  "steps": [
+   "The gap closes at 60 plus 25 equals 85 kilometres per hour.",
+   "Time to meet equals 425 divided by 85 equals 5 hours.",
+   "In that time the car goes 60 times 5 equals 300 kilometres.",
+   "So they meet 300 kilometres from Hirapur."
+  ]
+ },
+ "G5B_SPEED_084": {
+  "q": "Two towns, Chandpur and Devnagar, are 280 kilometres apart. At 8 30 a m a car leaves Chandpur for Devnagar at 50 kilometres per hour, and at the same time a bus leaves Devnagar for Chandpur at 20 kilometres per hour. At what time do they meet?",
+  "options": [
+   "5 50 p m",
+   "2 06 p m",
+   "1 30 p m",
+   "12 30 p m"
+  ],
+  "hints": [
+   "Coming towards each other, the gap closes at the two speeds added together.",
+   "Each hour the gap of 280 kilometres shrinks by 50 plus 20 kilometres. Find how long it takes to close it.",
+   "A similar one: 180 kilometres apart, at 50 kilometres per hour and 40 kilometres per hour towards each other, the gap closes 90 kilometres each hour, so they meet after 180 divided by 90 equals 2 hours."
+  ],
+  "steps": [
+   "The gap closes at 50 plus 20 equals 70 kilometres per hour.",
+   "Time to meet equals 280 divided by 70 equals 4 hours.",
+   "8 30 a m plus 4 hours equals 12 30 p m.",
+   "So they meet at 12 30 p m."
+  ]
+ },
+ "G5B_SPEED_085": {
+  "q": "Karan walks from home to the library and cycles back, taking 30 minutes in all. If he walks both ways, it takes 42 minutes. How long would he take to cycle both ways?",
+  "options": [
+   "12 minutes",
+   "9 minutes",
+   "21 minutes",
+   "18 minutes"
+  ],
+  "hints": [
+   "Work out the time for one way of each kind first: one way walking and one way riding.",
+   "Walking one way takes 42 divided by 2 minutes. Take that from 30 to find the time to cycle one way.",
+   "A similar one: walking both ways takes 40 minutes, so one way is 20 minutes. If walking one way and riding back takes 28 minutes, riding one way takes 8 minutes, and both ways 16 minutes."
+  ],
+  "steps": [
+   "Walking both ways takes 42 minutes, so walking one way takes 42 divided by 2 equals 21 minutes.",
+   "Walking one way and cycling back takes 30 minutes, so cycling one way takes 30 minus 21 equals 9 minutes.",
+   "Cycling both ways takes 2 times 9 equals 18 minutes.",
+   "So cycling both ways takes 18 minutes."
+  ]
+ },
+ "G5B_SPEED_086": {
+  "q": "Ananya walks to school and takes an auto back, spending 50 minutes in all. Going both ways by auto takes 36 minutes. How long would she take to walk both ways?",
+  "options": [
+   "68 minutes",
+   "64 minutes",
+   "32 minutes",
+   "86 minutes"
+  ],
+  "hints": [
+   "Work out the time for one way of each kind first: one way walking and one way riding.",
+   "One way by auto takes 36 divided by 2 minutes. Take that from 50 to find the time to walk one way.",
+   "A similar one: walking both ways takes 40 minutes, so one way is 20 minutes. If walking one way and riding back takes 28 minutes, riding one way takes 8 minutes, and both ways 16 minutes."
+  ],
+  "steps": [
+   "The auto both ways takes 36 minutes, so one way by auto takes 36 divided by 2 equals 18 minutes.",
+   "Walking one way and the auto back take 50 minutes, so walking one way takes 50 minus 18 equals 32 minutes.",
+   "Walking both ways takes 2 times 32 equals 64 minutes.",
+   "So walking both ways takes 64 minutes."
+  ]
+ },
+ "G5B_SPEED_087": {
+  "q": "Ishita walks from home to the library and cycles back, taking 58 minutes in all. If she walks both ways, it takes 72 minutes. How long would she take to cycle both ways?",
+  "options": [
+   "44 minutes",
+   "14 minutes",
+   "22 minutes",
+   "36 minutes"
+  ],
+  "hints": [
+   "Work out the time for one way of each kind first: one way walking and one way riding.",
+   "Walking one way takes 72 divided by 2 minutes. Take that from 58 to find the time to cycle one way.",
+   "A similar one: walking both ways takes 40 minutes, so one way is 20 minutes. If walking one way and riding back takes 28 minutes, riding one way takes 8 minutes, and both ways 16 minutes."
+  ],
+  "steps": [
+   "Walking both ways takes 72 minutes, so walking one way takes 72 divided by 2 equals 36 minutes.",
+   "Walking one way and cycling back takes 58 minutes, so cycling one way takes 58 minus 36 equals 22 minutes.",
+   "Cycling both ways takes 2 times 22 equals 44 minutes.",
+   "So cycling both ways takes 44 minutes."
+  ]
+ },
+ "G5B_SPEED_088": {
+  "q": "Imran walks to school and takes an auto back, spending 51 minutes in all. Going both ways by auto takes 28 minutes. How long would he take to walk both ways?",
+  "options": [
+   "65 minutes",
+   "37 minutes",
+   "74 minutes",
+   "79 minutes"
+  ],
+  "hints": [
+   "Work out the time for one way of each kind first: one way walking and one way riding.",
+   "One way by auto takes 28 divided by 2 minutes. Take that from 51 to find the time to walk one way.",
+   "A similar one: walking both ways takes 40 minutes, so one way is 20 minutes. If walking one way and riding back takes 28 minutes, riding one way takes 8 minutes, and both ways 16 minutes."
+  ],
+  "steps": [
+   "The auto both ways takes 28 minutes, so one way by auto takes 28 divided by 2 equals 14 minutes.",
+   "Walking one way and the auto back take 51 minutes, so walking one way takes 51 minus 14 equals 37 minutes.",
+   "Walking both ways takes 2 times 37 equals 74 minutes.",
+   "So walking both ways takes 74 minutes."
+  ]
+ },
+ "G5B_SPEED_089": {
+  "q": "A goods truck leaves a depot at 8 00 a m and travels at 48 kilometres per hour. Harsh leaves the same depot at 11 00 a m on the same road at 72 kilometres per hour. At what time will he catch up with the truck?",
+  "options": [
+   "12 12 p m",
+   "5 00 p m",
+   "2 00 p m",
+   "6 00 p m"
+  ],
+  "hints": [
+   "When Harsh sets off, the truck already has a head start. He gains on it at the difference of the speeds.",
+   "Head start equals 48 times 3 kilometres. Each hour he gains 72 minus 48 kilometres.",
+   "A similar one: a cart at 20 kilometres per hour has a 2 hour start, so it is 40 kilometres ahead. A car at 60 kilometres per hour gains 40 kilometres each hour, so it catches up in 40 divided by 40 equals 1 hour."
+  ],
+  "steps": [
+   "The truck's head start equals 48 times 3 equals 144 kilometres.",
+   "Harsh gains 72 minus 48 equals 24 kilometres every hour.",
+   "Time to catch up equals 144 divided by 24 equals 6 hours.",
+   "11 00 a m plus 6 hours equals 5 00 p m. So he catches up at 5 00 p m."
+  ]
+ },
+ "G5B_SPEED_090": {
+  "q": "A goods truck leaves a depot at 30 kilometres per hour. 2 hours later, Ishita sets off from the same depot on the same road at 54 kilometres per hour. How far from the depot will she catch up with the truck?",
+  "options": [
+   "60 kilometres",
+   "75 kilometres",
+   "135 kilometres",
+   "195 kilometres"
+  ],
+  "hints": [
+   "When Ishita sets off, the truck already has a head start. She gains on it at the difference of the speeds.",
+   "Head start equals 30 times 2 kilometres. Each hour she gains 54 minus 30 kilometres.",
+   "A similar one: a cart at 20 kilometres per hour has a 2 hour start, so it is 40 kilometres ahead. A car at 60 kilometres per hour gains 40 kilometres each hour, so it catches up in 40 divided by 40 equals 1 hour."
+  ],
+  "steps": [
+   "The truck's head start equals 30 times 2 equals 60 kilometres.",
+   "Ishita gains 54 minus 30 equals 24 kilometres every hour.",
+   "Time to catch up equals 60 divided by 24 equals 2.5 hours, which is 2 hours 30 minutes.",
+   "Ishita goes 54 times 2.5 equals 135 kilometres in that time. So she catches up 135 kilometres from the depot."
+  ]
+ },
+ "G5B_SPEED_091": {
+  "q": "A goods truck leaves a depot at 7 30 a m and travels at 36 kilometres per hour. Fatima leaves the same depot at 9 30 a m on the same road at 54 kilometres per hour. At what time will she catch up with the truck?",
+  "options": [
+   "10 18 a m",
+   "11 30 a m",
+   "2 30 p m",
+   "1 30 p m"
+  ],
+  "hints": [
+   "When Fatima sets off, the truck already has a head start. She gains on it at the difference of the speeds.",
+   "Head start equals 36 times 2 kilometres. Each hour she gains 54 minus 36 kilometres.",
+   "A similar one: a cart at 20 kilometres per hour has a 2 hour start, so it is 40 kilometres ahead. A car at 60 kilometres per hour gains 40 kilometres each hour, so it catches up in 40 divided by 40 equals 1 hour."
+  ],
+  "steps": [
+   "The truck's head start equals 36 times 2 equals 72 kilometres.",
+   "Fatima gains 54 minus 36 equals 18 kilometres every hour.",
+   "Time to catch up equals 72 divided by 18 equals 4 hours.",
+   "9 30 a m plus 4 hours equals 1 30 p m. So she catches up at 1 30 p m."
+  ]
+ },
+ "G5B_SPEED_092": {
+  "q": "A goods truck leaves a depot at 30 kilometres per hour. 3 hours later, Imran sets off from the same depot on the same road at 45 kilometres per hour. How far from the depot will he catch up with the truck?",
+  "options": [
+   "270 kilometres",
+   "90 kilometres",
+   "180 kilometres",
+   "360 kilometres"
+  ],
+  "hints": [
+   "When Imran sets off, the truck already has a head start. He gains on it at the difference of the speeds.",
+   "Head start equals 30 times 3 kilometres. Each hour he gains 45 minus 30 kilometres.",
+   "A similar one: a cart at 20 kilometres per hour has a 2 hour start, so it is 40 kilometres ahead. A car at 60 kilometres per hour gains 40 kilometres each hour, so it catches up in 40 divided by 40 equals 1 hour."
+  ],
+  "steps": [
+   "The truck's head start equals 30 times 3 equals 90 kilometres.",
+   "Imran gains 45 minus 30 equals 15 kilometres every hour.",
+   "Time to catch up equals 90 divided by 15 equals 6 hours.",
+   "Imran goes 45 times 6 equals 270 kilometres in that time. So he catches up 270 kilometres from the depot."
+  ]
+ },
+ "G5B_SPEED_093": {
+  "q": "Manoj runs 5 rounds of a 300 metres track. In each round he runs the first 50 metres at 5 metres per second and the rest at 10 metres per second. How long does he take for all the rounds?",
+  "options": [
+   "35 seconds",
+   "3 minutes 20 seconds",
+   "5 minutes",
+   "2 minutes 55 seconds"
+  ],
+  "hints": [
+   "Find the time for each part of one round at its own speed, then add them.",
+   "One part takes 50 divided by 5 seconds and the other 250 divided by 10 seconds. Then multiply by 5.",
+   "A similar one: 100 metres at 5 metres per second takes 20 seconds and 100 metres at 4 metres per second takes 25 seconds, so one round is 45 seconds and 4 rounds take 180 seconds, which is 3 minutes."
+  ],
+  "steps": [
+   "Time for the first part equals 50 divided by 5 equals 10 seconds; for the second part equals 250 divided by 10 equals 25 seconds.",
+   "One round takes 10 plus 25 equals 35 seconds.",
+   "All of it takes 35 times 5 equals 175 seconds, which is 2 minutes 55 seconds.",
+   "So the total time is 2 minutes 55 seconds."
+  ]
+ },
+ "G5B_SPEED_094": {
+  "q": "Simran swims 6 times across and back in a 50 metres pool. She swims across at 2 metres per second and back at 2.5 metres per second. How long does she take in all?",
+  "options": [
+   "4 minutes 30 seconds",
+   "45 seconds",
+   "5 minutes",
+   "4 minutes"
+  ],
+  "hints": [
+   "Find the time for each part of one there and back at its own speed, then add them.",
+   "One part takes 50 divided by 2 seconds and the other 50 divided by 2.5 seconds. Then multiply by 6.",
+   "A similar one: 100 metres at 5 metres per second takes 20 seconds and 100 metres at 4 metres per second takes 25 seconds, so one round is 45 seconds and 4 rounds take 180 seconds, which is 3 minutes."
+  ],
+  "steps": [
+   "Time for the first part equals 50 divided by 2 equals 25 seconds; for the second part equals 50 divided by 2.5 equals 20 seconds.",
+   "One there and back takes 25 plus 20 equals 45 seconds.",
+   "All of it takes 45 times 6 equals 270 seconds, which is 4 minutes 30 seconds.",
+   "So the total time is 4 minutes 30 seconds."
+  ]
+ },
+ "G5B_SPEED_095": {
+  "q": "Sana runs 5 rounds of a 400 metres track. In each round she runs the first 200 metres at 4 metres per second and the rest at 5 metres per second. How long does she take for all the rounds?",
+  "options": [
+   "1 minute 30 seconds",
+   "8 minutes 20 seconds",
+   "7 minutes 30 seconds",
+   "6 minutes 40 seconds"
+  ],
+  "hints": [
+   "Find the time for each part of one round at its own speed, then add them.",
+   "One part takes 200 divided by 4 seconds and the other 200 divided by 5 seconds. Then multiply by 5.",
+   "A similar one: 100 metres at 5 metres per second takes 20 seconds and 100 metres at 4 metres per second takes 25 seconds, so one round is 45 seconds and 4 rounds take 180 seconds, which is 3 minutes."
+  ],
+  "steps": [
+   "Time for the first part equals 200 divided by 4 equals 50 seconds; for the second part equals 200 divided by 5 equals 40 seconds.",
+   "One round takes 50 plus 40 equals 90 seconds.",
+   "All of it takes 90 times 5 equals 450 seconds, which is 7 minutes 30 seconds.",
+   "So the total time is 7 minutes 30 seconds."
+  ]
+ },
+ "G5B_SPEED_096": {
+  "q": "Vivaan swims 3 times across and back in a 50 metres pool. He swims across at 0.5 metres per second and back at 1 metres per second. How long does he take in all?",
+  "options": [
+   "2 minutes 30 seconds",
+   "7 minutes 30 seconds",
+   "6 minutes 40 seconds",
+   "10 minutes"
+  ],
+  "hints": [
+   "Find the time for each part of one there and back at its own speed, then add them.",
+   "One part takes 50 divided by 0.5 seconds and the other 50 divided by 1 seconds. Then multiply by 3.",
+   "A similar one: 100 metres at 5 metres per second takes 20 seconds and 100 metres at 4 metres per second takes 25 seconds, so one round is 45 seconds and 4 rounds take 180 seconds, which is 3 minutes."
+  ],
+  "steps": [
+   "Time for the first part equals 50 divided by 0.5 equals 100 seconds; for the second part equals 50 divided by 1 equals 50 seconds.",
+   "One there and back takes 100 plus 50 equals 150 seconds.",
+   "All of it takes 150 times 3 equals 450 seconds, which is 7 minutes 30 seconds.",
+   "So the total time is 7 minutes 30 seconds."
+  ]
+ },
+ "G5B_SPEED_097": {
+  "q": "An express train leaves Nandgaon at 7 15 p m and reaches Sonpur at 9 30 p m the same day. If its speed is 25 metres per second, how far is Sonpur from Nandgaon?",
+  "options": [
+   "202.5 kilometres",
+   "193.5 kilometres",
+   "292.5 kilometres",
+   "112.5 kilometres"
+  ],
+  "hints": [
+   "First find the journey time by counting on from 7 15 p m to 9 30 p m. Then change the speed into kilometres per hour.",
+   "25 metres per second is 25 times 18 divided by 5 kilometres per hour. Distance equals speed times time.",
+   "A similar one: 10 metres per second is 36 kilometres per hour. From 7 30 p m to 9 00 p m is 1.5 hours, so the distance is 36 times 1.5 equals 54 kilometres."
+  ],
+  "steps": [
+   "From 7 15 p m to 9 30 p m is 2 hours 15 minutes, which is 2.25 hours.",
+   "Speed equals 25 times 18 divided by 5 equals 90 kilometres per hour.",
+   "Distance equals 90 times 2.25 equals 202.5 kilometres.",
+   "So the distance is 202.5 kilometres."
+  ]
+ },
+ "G5B_SPEED_098": {
+  "q": "An aeroplane takes off from Nandgaon at 1 10 p m and reaches Sonpur at 4 40 p m the same day. If its speed is 150 metres per second, how far is Sonpur from Nandgaon?",
+  "options": [
+   "1782 kilometres",
+   "1890 kilometres",
+   "2430 kilometres",
+   "1350 kilometres"
+  ],
+  "hints": [
+   "First find the journey time by counting on from 1 10 p m to 4 40 p m. Then change the speed into kilometres per hour.",
+   "150 metres per second is 150 times 18 divided by 5 kilometres per hour. Distance equals speed times time.",
+   "A similar one: 10 metres per second is 36 kilometres per hour. From 7 30 p m to 9 00 p m is 1.5 hours, so the distance is 36 times 1.5 equals 54 kilometres."
+  ],
+  "steps": [
+   "From 1 10 p m to 4 40 p m is 3 hours 30 minutes, which is 3.5 hours.",
+   "Speed equals 150 times 18 divided by 5 equals 540 kilometres per hour.",
+   "Distance equals 540 times 3.5 equals 1890 kilometres.",
+   "So the distance is 1890 kilometres."
+  ]
+ },
+ "G5B_SPEED_099": {
+  "q": "A train departs from Hirapur at 11 40 a m and reaches Moti Nagar at 3 10 p m the same day. If its speed is 17.5 metres per second, how far is Moti Nagar from Hirapur?",
+  "options": [
+   "207.9 kilometres",
+   "283.5 kilometres",
+   "220.5 kilometres",
+   "157.5 kilometres"
+  ],
+  "hints": [
+   "First find the journey time by counting on from 11 40 a m to 3 10 p m. Then change the speed into kilometres per hour.",
+   "17.5 metres per second is 17.5 times 18 divided by 5 kilometres per hour. Distance equals speed times time.",
+   "A similar one: 10 metres per second is 36 kilometres per hour. From 7 30 p m to 9 00 p m is 1.5 hours, so the distance is 36 times 1.5 equals 54 kilometres."
+  ],
+  "steps": [
+   "From 11 40 a m to 3 10 p m is 3 hours 30 minutes, which is 3.5 hours.",
+   "Speed equals 17.5 times 18 divided by 5 equals 63 kilometres per hour.",
+   "Distance equals 63 times 3.5 equals 220.5 kilometres.",
+   "So the distance is 220.5 kilometres."
+  ]
+ },
+ "G5B_SPEED_100": {
+  "q": "An aeroplane takes off from Chandpur at 3 45 p m and reaches Devnagar at 6 15 p m the same day. If its speed is 250 metres per second, how far is Devnagar from Chandpur?",
+  "options": [
+   "2070 kilometres",
+   "3150 kilometres",
+   "1350 kilometres",
+   "2250 kilometres"
+  ],
+  "hints": [
+   "First find the journey time by counting on from 3 45 p m to 6 15 p m. Then change the speed into kilometres per hour.",
+   "250 metres per second is 250 times 18 divided by 5 kilometres per hour. Distance equals speed times time.",
+   "A similar one: 10 metres per second is 36 kilometres per hour. From 7 30 p m to 9 00 p m is 1.5 hours, so the distance is 36 times 1.5 equals 54 kilometres."
+  ],
+  "steps": [
+   "From 3 45 p m to 6 15 p m is 2 hours 30 minutes, which is 2.5 hours.",
+   "Speed equals 250 times 18 divided by 5 equals 900 kilometres per hour.",
+   "Distance equals 900 times 2.5 equals 2250 kilometres.",
+   "So the distance is 2250 kilometres."
+  ]
  }
 }
