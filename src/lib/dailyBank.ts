@@ -1,5 +1,5 @@
 // The Daily Challenge for the grades whose challenge is built from the question
-// bank (Grades 4 and 5): today's planned ids (src/lib/dailyPlan.ts) resolved
+// bank (Grades 3, 4 and 5): today's planned ids (src/lib/dailyPlan.ts) resolved
 // against the database.
 //
 // Every question's text, options, key, hints and steps come from the `Question`

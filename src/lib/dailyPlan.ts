@@ -1,5 +1,5 @@
 // The Daily Challenge plan for the grades whose challenge is built from the
-// question bank (Grades 4 and 5).
+// question bank (Grades 3, 4 and 5).
 //
 // The plan (src/data/dailyChallenge/plan.json, written by
 // `python -X utf8 scripts/daily/build.py`) holds question IDS only: for each

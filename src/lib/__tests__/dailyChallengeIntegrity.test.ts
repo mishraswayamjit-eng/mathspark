@@ -11,7 +11,8 @@ import { isExtraTopicId } from '@/data/topicTree';
 import plan from '@/data/dailyChallenge/plan.json';
 import { DAILY_QUESTIONS, bankDailyGrades, dailyPlanIds, isBankDailyGrade } from '../dailyPlan';
 
-// Guard for the Daily Challenge of Grades 4 and 5 (Release 4, readiness item B1).
+// Guard for the Daily Challenge of Grades 3, 4 and 5 (Release 4, readiness item B1;
+// Grade 3 added by owner decision: its stored copies held 58 stale Grade 4 keys).
 // The challenge used to play its own stored copies of questions: for Grade 4,
 // 41 carried an answer key the bank had since corrected and 1,440 were in no bank
 // at all, so a right answer could be marked "not quite". Now each day is a list of
@@ -20,7 +21,9 @@ import { DAILY_QUESTIONS, bankDailyGrades, dailyPlanIds, isBankDailyGrade } from
 // marked. These tests hold that in place for every day of the year.
 
 const ROOT = path.resolve(__dirname, '..', '..', '..');
-const BANK_GRADES = [4, 5];
+const BANK_GRADES = [3, 4, 5];
+/** Grades whose bank files every question under a topic node. Grade 3's bank mostly has none. */
+const NODE_GRADES = [4, 5];
 const LEAP_YEAR_DAYS = 366;
 
 const bank = loadBank(ROOT);
@@ -33,6 +36,14 @@ for (let i = 0; i < bank.questions.length; i++) {
 
 const GENERATED_SOURCES = ['ai_generated', 'ipm_textbook'];
 
+/** What tells a question's topic apart for the spread check: its node, else its variant stem, else its label. */
+function spreadKey(q: BankQuestion | undefined): string {
+  if (!q) return '';
+  if (typeof q.node === 'string' && q.node) return q.node;
+  const stem = /^VAR_G\d_vary_([a-z_]+?)_V\d+$/.exec(q.id);
+  return stem ? `stem:${stem[1]}` : `label:${q.subTopic || ''}`;
+}
+
 /** Why this bank question may not be a Daily Challenge question of `grade`, or null. */
 function problem(id: string, grade: number): string | null {
   const hit = byId.get(id);
@@ -42,8 +53,12 @@ function problem(id: string, grade: number): string | null {
   const source = q.source || '';
   if (GENERATED_SOURCES.indexOf(source) !== -1) return `has source ${source}`;
   if (isPastPaperSource(source) || /^(PYQ_|EXT_G\d_FP_)/.test(id)) return 'is a past-paper question';
-  if (typeof q.node !== 'string' || q.node.indexOf(`gr${grade}_`) !== 0) return 'has no topic of this grade';
-  if (isExtraTopicId(q.node)) return 'is in an extra-practice topic';
+  const nodeNeeded = NODE_GRADES.indexOf(grade) !== -1;
+  if (q.node !== undefined && q.node !== null && (typeof q.node !== 'string' || q.node.indexOf(`gr${grade}_`) !== 0)) {
+    return 'has a topic of another grade';
+  }
+  if (nodeNeeded && typeof q.node !== 'string') return 'has no topic of this grade';
+  if (typeof q.node === 'string' && isExtraTopicId(q.node)) return 'is in an extra-practice topic';
   const opts = Array.isArray(q.options) ? q.options.map((o) => (o && typeof o.text === 'string' ? o.text.trim() : '')) : [];
   if (opts.length !== 4 || opts.some((o) => o === '')) return 'does not have four options';
   if (['A', 'B', 'C', 'D'].indexOf(q.correctAnswer || '') === -1) return 'has no key';
@@ -51,13 +66,13 @@ function problem(id: string, grade: number): string | null {
   return null;
 }
 
-describe('Daily Challenge, Grades 4 and 5: every question comes from the bank', () => {
-  it('builds Grades 4 and 5 from the bank', () => {
+describe('Daily Challenge, Grades 3, 4 and 5: every question comes from the bank', () => {
+  it('builds Grades 3, 4 and 5 from the bank', () => {
     for (const g of BANK_GRADES) expect(isBankDailyGrade(g)).toBe(true);
     expect(bankDailyGrades()).toEqual(BANK_GRADES);
   });
 
-  it('keeps no stored copy of a Grade 4 or 5 challenge (no second answer key to go stale)', () => {
+  it('keeps no stored copy of a Grade 3, 4 or 5 challenge (no second answer key to go stale)', () => {
     const stored = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'daily-challenges.json'), 'utf-8')) as {
       challenges: Record<string, unknown[]>;
     };
@@ -93,8 +108,10 @@ describe('Daily Challenge, Grades 4 and 5: every question comes from the bank', 
           const why = problem(id, grade);
           if (why) problems.push(`day ${day}: ${id} ${why}`);
         }
-        // A spread: the day's questions come from five different topics.
-        const nodes = new Set(ids.slice(0, DAILY_QUESTIONS).map((id) => byId.get(id)?.q.node));
+        // A spread: the day's questions come from five different topics. Grade 3 questions
+        // mostly have no node: their id stem or label stands in (one label never spans
+        // two of build.py's families, so five families give five different labels).
+        const nodes = new Set(ids.slice(0, DAILY_QUESTIONS).map((id) => spreadKey(byId.get(id)?.q)));
         if (nodes.size !== DAILY_QUESTIONS) problems.push(`day ${day}: only ${nodes.size} topics`);
       }
       expect(problems.slice(0, 20)).toEqual([]);

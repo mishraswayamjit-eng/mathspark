@@ -8,7 +8,7 @@ function dailyState(page: Page) {
     .getByText(/^Question \d+ of \d+$/)
     .or(page.getByRole('heading', { name: "Today's Daily Challenge is done!" }))
     .or(page.getByText(/There is no daily challenge/))
-    // Grades 4 and 5: too few of today's bank questions can be served
+    // Grades 3, 4 and 5: too few of today's bank questions can be served
     .or(page.getByText(/Today's challenge is having a rest/))
     .first();
 }

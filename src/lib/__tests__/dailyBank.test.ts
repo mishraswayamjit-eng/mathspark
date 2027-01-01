@@ -9,7 +9,7 @@ import { loadBankDaily, bankAnswerKey, toChallengeQuestions, type DailyRow } fro
 import { bankChallengeId, chooseServable, dailyPlanIds, DAILY_QUESTIONS } from '../dailyPlan';
 import { gradeDailyChallenge, indiaDayOfYear } from '../dailyChallenge';
 
-// Serving and marking a Grade 4/5 Daily Challenge: the questions and the key come
+// Serving and marking a Grade 3/4/5 Daily Challenge: the questions and the key come
 // from the database rows, a question that cannot be served is replaced by the next
 // reserve, and a day with too few left rests ("come back tomorrow").
 
@@ -66,7 +66,7 @@ describe('loadBankDaily', () => {
     expect(findMany).not.toHaveBeenCalled();
   });
 
-  for (const grade of [4, 5]) {
+  for (const grade of [3, 4, 5]) {
     it(`Grade ${grade}: serves today's five planned questions, in plan order, from the database`, async () => {
       const planned = dailyPlanIds(grade, DAY)!;
       databaseHolds(planned);
