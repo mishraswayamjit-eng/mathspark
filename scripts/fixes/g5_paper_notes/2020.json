@@ -1,0 +1,918 @@
+{
+ "EXT_G5_FP_2020_002": {
+  "key": "C",
+  "options": {
+   "A": "9mp",
+   "B": "9(m + p)",
+   "C": "5m + 4p",
+   "D": "20mp"
+  },
+  "notes": {
+   "A": "This adds the hours and multiplies m by p. Each boy's messages are his rate times his own hours, and different letters cannot be joined into one term.",
+   "B": "This gives each boy all the hours together. Arnav and Pranav sent messages for different numbers of hours: find each total on its own, then add.",
+   "C": "Yes! Arnav sent m × 5 = 5m, Pranav sent p × 4 = 4p, and together that is 5m + 4p.",
+   "D": "This multiplies everything together. Find Arnav's messages (m each hour for his hours) and Pranav's (p each hour for his hours), then add the two."
+  },
+  "calc": {
+   "C": [
+    "m × 5 = 5m",
+    "p × 4 = 4p"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_003": {
+  "key": "D",
+  "options": {
+   "A": "Rs.110",
+   "B": "Rs.115",
+   "C": "Rs.120",
+   "D": "Rs.125"
+  },
+  "notes": {
+   "A": "Check it: 20% of 110 = 22, and 110 − 22 = 88, not 100.",
+   "B": "Check it: 20% of 115 = 23, and 115 − 23 = 92, not 100.",
+   "C": "This adds 20% of 100: 100 + 20 = 120. But the 20% comes off the original bill, so Rs.100 is 80% of it.",
+   "D": "Yes! Rs.100 is 100% − 20% = 80% of the bill, so 1% is 100 ÷ 80 = 1.25, and the bill is 125 rupees."
+  },
+  "calc": {
+   "A": [
+    "20% of 110 = 22",
+    "110 − 22 = 88"
+   ],
+   "B": [
+    "20% of 115 = 23",
+    "115 − 23 = 92"
+   ],
+   "C": [
+    "100 + 20 = 120"
+   ],
+   "D": [
+    "100% − 20% = 80%",
+    "100 ÷ 80 = 1.25"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2020_005": {
+  "key": "C",
+  "options": {
+   "A": "(x + 24)",
+   "B": "(x − 24)",
+   "C": "(x + 26)",
+   "D": "(x + 27)"
+  },
+  "notes": {
+   "A": "This is the 2nd even number: (x + 21) + 1 = x + 22 is the 1st, and x + 22 + 2 = x + 24. Take one more step of 2.",
+   "B": "The even numbers come after x + 21, so they are bigger than it. x − 24 is smaller, so it comes before.",
+   "C": "Yes! The 1st even number after x + 21 is x + 22, then comes x + 24, then x + 26.",
+   "D": "x + 27 is 6 more than x + 21, which is odd, so x + 27 is odd too, not even."
+  },
+  "calc": {
+   "A": [
+    "(x + 21) + 1 = x + 22",
+    "x + 22 + 2 = x + 24"
+   ]
+  },
+  "slip": [
+   "A"
+  ]
+ },
+ "EXT_G5_FP_2020_006": {
+  "key": "B",
+  "options": {
+   "A": "10 − 3 × 3",
+   "B": "(10 + 3) × 3",
+   "C": "10 × 3 + 3",
+   "D": "3 × 3 + 10"
+  },
+  "notes": {
+   "A": "Multiply first, then take away: this one comes to only 1, the smallest of the four.",
+   "B": "Yes! Brackets first: (10 + 3) × 3 = 13 × 3 = 39, the biggest of the four.",
+   "C": "Multiply first, then add: this one comes to 33. One of the others is bigger.",
+   "D": "Multiply first, then add: this one comes to 19. Work out the others the same way and compare."
+  },
+  "calc": {
+   "B": [
+    "(10 + 3) × 3 = 13 × 3 = 39"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_007": {
+  "key": "C",
+  "options": {
+   "A": "(x + 35)°",
+   "B": "(35 − x)°",
+   "C": "(125 − x)°",
+   "D": "(x − 55)°"
+  },
+  "notes": {
+   "A": "Check it: (x − 35) + (x + 35) = 2x, which is not always 90. Take the whole of (x − 35) away from 90.",
+   "B": "Check it: (x − 35) + (35 − x) = 0, not 90. Complementary angles add up to 90°.",
+   "C": "Yes! 90 − (x − 35) = 90 − x + 35 = 125 − x, because the minus in front of the bracket turns −35 into +35.",
+   "D": "Check it: (x − 35) + (x − 55) = 2x − 90, not 90. Work out 90 − (x − 35), minding the minus in front of the bracket."
+  },
+  "calc": {
+   "A": [
+    "(x − 35) + (x + 35) = 2x"
+   ],
+   "B": [
+    "(x − 35) + (35 − x) = 0"
+   ],
+   "C": [
+    "90 − (x − 35) = 90 − x + 35 = 125 − x"
+   ],
+   "D": [
+    "(x − 35) + (x − 55) = 2x − 90"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_009": {
+  "key": "C",
+  "options": {
+   "A": "Rs.960",
+   "B": "Rs.480",
+   "C": "Rs.300",
+   "D": "Rs.240"
+  },
+  "notes": {
+   "A": "This is 120 × 8 = 960. Divide instead: one dozen earns 120 ÷ 8.",
+   "B": "Find one dozen's earnings first: 120 ÷ 8 = 15 rupees. Then multiply by 20.",
+   "C": "Yes! One dozen earns 120 ÷ 8 = 15 rupees, so 20 dozens earn 20 × 15 = 300 rupees.",
+   "D": "This is 2 × 120 = 240, as if 20 dozens were twice 8 dozens. But 20 dozens is more than twice 8 dozens."
+  },
+  "calc": {
+   "A": [
+    "120 × 8 = 960"
+   ],
+   "B": [
+    "120 ÷ 8 = 15"
+   ],
+   "C": [
+    "120 ÷ 8 = 15",
+    "20 × 15 = 300"
+   ],
+   "D": [
+    "2 × 120 = 240"
+   ]
+  },
+  "slip": [
+   "A",
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2020_010": {
+  "key": "A",
+  "options": {
+   "A": "225",
+   "B": "196",
+   "C": "256",
+   "D": "144"
+  },
+  "notes": {
+   "A": "Yes! An n × n grid has (n − 1) × (n − 1) inside points, and 15 × 15 = 225 for the 16 × 16 grid.",
+   "B": "This uses 16 − 2 = 14 lines each way: 14 × 14 = 196. A 4 × 4 grid has 3 inside lines each way, just one less than 4.",
+   "C": "This is 16 × 16 = 256, as if there were 16 inside lines each way. There is one fewer: a 4 × 4 grid has only 3 each way.",
+   "D": "A 4 × 4 grid has 3 × 3 inside points: one less than 4 each way. Use the same rule for the 16 × 16 grid."
+  },
+  "calc": {
+   "A": [
+    "15 × 15 = 225"
+   ],
+   "B": [
+    "16 − 2 = 14",
+    "14 × 14 = 196"
+   ],
+   "C": [
+    "16 × 16 = 256"
+   ]
+  },
+  "slip": [
+   "B",
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2020_011": {
+  "key": "B",
+  "options": {
+   "A": "7 × 24 × 25 ÷ 2",
+   "B": "7 × 12",
+   "C": "12 × 12.5",
+   "D": "3.5 × 12"
+  },
+  "notes": {
+   "A": "This uses all three sides. The area uses only the two sides that meet at the right angle; the longest side, 25 cm, is left out.",
+   "B": "Yes! The area is ½ × 7 × 24, and half of 24 is 12, so it is 7 × 12 = 84 sq.cm.",
+   "C": "This halves 24 and 25, the longest side. The longest side slants, so it is not the height: use the two shorter sides.",
+   "D": "This halves both shorter sides. The area is half of base × height, so halve only one of them."
+  },
+  "calc": {
+   "B": [
+    "7 × 12 = 84"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_012": {
+  "key": "C",
+  "options": {
+   "A": "Loss of Rs.100",
+   "B": "Profit of Rs.100",
+   "C": "Profit of Rs.200",
+   "D": "No Profit nor Loss"
+  },
+  "notes": {
+   "A": "He sold each time for more than he had just paid, so there is no loss. Add all the money he got, then all the money he paid.",
+   "B": "This counts only the last deal: 400 − 300 = 100. The first deal, buying for Rs.100 and selling for more, made money too.",
+   "C": "Yes! He paid 100 + 300 = 400 and received 200 + 400 = 600, so his profit is 600 − 400 = 200 rupees.",
+   "D": "He received more money than he paid out. Add the two selling prices and the two buying prices, then compare."
+  },
+  "calc": {
+   "B": [
+    "400 − 300 = 100"
+   ],
+   "C": [
+    "100 + 300 = 400",
+    "200 + 400 = 600",
+    "600 − 400 = 200"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_014": {
+  "key": "C",
+  "options": {
+   "A": "1/5",
+   "B": "−7/6",
+   "C": "−6/5",
+   "D": "−6"
+  },
+  "notes": {
+   "A": "This leaves out the 7. Move the 7 across as well: 3x + 2x = 1 − 7.",
+   "B": "Put the x terms together first: −2x moves across as +2x, so 3x + 2x = 5x. Then take the 7 across and divide.",
+   "C": "Yes! 3x + 2x = 1 − 7 gives 5x = −6, so x = −6/5.",
+   "D": "This is 1 − 7 = −6, which is 5x, not x. Divide by 5 to find one x."
+  },
+  "calc": {
+   "A": [
+    "3x + 2x = 1 − 7"
+   ],
+   "B": [
+    "3x + 2x = 5x"
+   ],
+   "C": [
+    "3x + 2x = 1 − 7",
+    "5x = −6",
+    "x = −6/5"
+   ],
+   "D": [
+    "1 − 7 = −6"
+   ]
+  },
+  "slip": [
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2020_015": {
+  "key": "B",
+  "options": {
+   "A": "A = 270, M = 100 & O = 50",
+   "B": "A = 170, M = 30 & O = 70",
+   "C": "A = 300, M = 200 & O = 140",
+   "D": "A = 150, M = 60 & O = 50"
+  },
+  "notes": {
+   "A": "Selling 100 apples and 100 mangoes leaves 400 − 200 = 200 of those two, but 270 + 100 = 370. Find the stocks first, then take 100 from each.",
+   "B": "Yes! The pairs add to 1140, so there are 570 fruits: O = 570 − 400 = 170, A is 270 and M is 130, and then 100 of each is sold.",
+   "C": "Selling 100 apples and 100 mangoes leaves 400 − 200 = 200 of those two, but 300 + 200 = 500. Find the stocks first, then take 100 from each.",
+   "D": "Selling 100 apples and 100 mangoes leaves 400 − 200 = 200 of those two, but 150 + 60 = 210. Find the stocks first, then take 100 from each."
+  },
+  "calc": {
+   "A": [
+    "400 − 200 = 200",
+    "270 + 100 = 370"
+   ],
+   "B": [
+    "O = 570 − 400 = 170"
+   ],
+   "C": [
+    "400 − 200 = 200",
+    "300 + 200 = 500"
+   ],
+   "D": [
+    "400 − 200 = 200",
+    "150 + 60 = 210"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_016": {
+  "key": "C",
+  "options": {
+   "A": "1907000",
+   "B": "109700",
+   "C": "197000",
+   "D": "91700"
+  },
+  "notes": {
+   "A": "Here the 9 is worth 900000 and the 7 is worth 7000, so the difference is far more than 83000.",
+   "B": "Here the 9 is worth 9000 and the 7 is worth 700, so the difference is 8300, not 83000.",
+   "C": "Yes! The 9 is worth 90000 and the 7 is worth 7000, and 90000 − 7000 = 83000.",
+   "D": "Here the 9 is worth 90000 and the 7 is worth 700, so the difference is 89300, not 83000."
+  },
+  "calc": {
+   "C": [
+    "90000 − 7000 = 83000"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_017": {
+  "key": "A",
+  "options": {
+   "A": "10:40 a.m.",
+   "B": "10:32 a.m.",
+   "C": "10:30 a.m.",
+   "D": "11:20 a.m."
+  },
+  "notes": {
+   "A": "Yes! The LCM of 2, 5 and 8 is 40 minutes, and 40 minutes after 10:00 a.m. is 10:40 a.m.",
+   "B": "This waits 32 minutes, but 32 is not a multiple of 5, so the 5-minute bell is silent then. Find the LCM of 2, 5 and 8.",
+   "C": "30 is not a multiple of 8, so the 8-minute bell does not beep then. Find the LCM of 2, 5 and 8.",
+   "D": "This waits 2 × 5 × 8 = 80 minutes. The bells meet sooner: 2 already divides 8, so find the LCM of 5 and 8."
+  },
+  "calc": {
+   "D": [
+    "2 × 5 × 8 = 80"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_018": {
+  "key": "C",
+  "options": {
+   "A": "6 months",
+   "B": "2 years",
+   "C": "3 years",
+   "D": "2 years 6 months"
+  },
+  "notes": {
+   "A": "Half a year at 16% earns only Rs.2, but Rs.12 of interest is needed. Find the interest for one year first.",
+   "B": "Check it: 16% of 25 = 4 rupees a year, so 2 years give 8 rupees, not the 37 − 25 = 12 needed.",
+   "C": "Yes! The interest needed is 37 − 25 = 12 rupees, one year gives 16% of 25 = 4, and 12 ÷ 4 = 3 years.",
+   "D": "Check it: each year adds 16% of 25 = 4 rupees, so 2 years 6 months give 10 rupees, short of the 12 needed."
+  },
+  "calc": {
+   "B": [
+    "16% of 25 = 4",
+    "37 − 25 = 12"
+   ],
+   "C": [
+    "37 − 25 = 12",
+    "16% of 25 = 4",
+    "12 ÷ 4 = 3"
+   ],
+   "D": [
+    "16% of 25 = 4"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_019": {
+  "key": "A",
+  "options": {
+   "A": "1/4",
+   "B": "1/8",
+   "C": "1/2",
+   "D": "0"
+  },
+  "notes": {
+   "A": "Yes! 5/8 + 3/8 − 1/4 = 3/4 play at least one game, so 1 − 3/4 = 1/4 play neither.",
+   "B": "Add the chess and carrom fractions, then take away the teachers who play both, since they were counted twice. Neither is what is left of the whole.",
+   "C": "5/8 + 3/8 = 1 counts the teachers who play both games twice. Take them away once; what remains of the whole plays neither.",
+   "D": "This adds 5/8 + 3/8 = 1 and finds no one left. But the teachers who play both were counted twice, so fewer than all of them play a game."
+  },
+  "calc": {
+   "A": [
+    "5/8 + 3/8 − 1/4 = 3/4",
+    "1 − 3/4 = 1/4"
+   ],
+   "C": [
+    "5/8 + 3/8 = 1"
+   ],
+   "D": [
+    "5/8 + 3/8 = 1"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_020": {
+  "key": "B",
+  "options": {
+   "A": "360 ft",
+   "B": "370 ft",
+   "C": "385 ft",
+   "D": "365 ft"
+  },
+  "notes": {
+   "A": "This is 24 × 15 = 360, the distance in 24 minutes. Add the 40 seconds too: that is 2/3 of a minute.",
+   "B": "Yes! 24 × 15 = 360 feet, and 40 seconds is 2/3 of a minute, so 2/3 of 15 = 10 more feet: 360 + 10 = 370.",
+   "C": "40 seconds is 2/3 of a minute, so in that time the ant goes 2/3 of 15 feet. Add that to the 360 feet it covers in 24 minutes.",
+   "D": "This adds 1/3 of 15 = 5 feet for the 40 seconds: 360 + 5 = 365. But 40 seconds is 2/3 of a minute, not 1/3."
+  },
+  "calc": {
+   "A": [
+    "24 × 15 = 360"
+   ],
+   "B": [
+    "24 × 15 = 360",
+    "2/3 of 15 = 10",
+    "360 + 10 = 370"
+   ],
+   "D": [
+    "1/3 of 15 = 5",
+    "360 + 5 = 365"
+   ]
+  },
+  "slip": [
+   "A",
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2020_021": {
+  "key": "D",
+  "options": {
+   "A": "Divide by 20",
+   "B": "Divide by 40",
+   "C": "Multiply by 0.5",
+   "D": "Multiply by 0.1"
+  },
+  "notes": {
+   "A": "Dividing by 20 undoes all of the × 20 and leaves the starting number. She still needs the × 2, so undo only the extra part.",
+   "B": "Dividing by 40 makes the result far too small. Her result is 20 ÷ 2 = 10 times too big, so undo just that.",
+   "C": "Multiplying by 0.5 only halves it, but her result is 20 ÷ 2 = 10 times too big. Find the choice that divides by 10.",
+   "D": "Yes! Her answer is 20 ÷ 2 = 10 times too big, and multiplying by 0.1 is the same as dividing by 10."
+  },
+  "calc": {
+   "B": [
+    "20 ÷ 2 = 10"
+   ],
+   "C": [
+    "20 ÷ 2 = 10"
+   ],
+   "D": [
+    "20 ÷ 2 = 10"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_022": {
+  "key": "C",
+  "options": {
+   "A": "0",
+   "B": "1",
+   "C": "2",
+   "D": "4"
+  },
+  "notes": {
+   "A": "4b/a cannot be 0, because a and b are not 0. Flip a/b to get b/a, then multiply by 4.",
+   "B": "Try real numbers that fit, say a is 6 and b is 3. Then work out 4 × 3 ÷ 6 and see what you get.",
+   "C": "Yes! b/a is the flip of a/b, so b/a = 1/2, and 4 × 1/2 = 2.",
+   "D": "This keeps only the 4. The b/a part is the flip of a/b, so it is less than 1: multiply 4 by that flip."
+  },
+  "calc": {
+   "C": [
+    "b/a = 1/2",
+    "4 × 1/2 = 2"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_023": {
+  "key": "B",
+  "options": {
+   "A": "2",
+   "B": "4",
+   "C": "5",
+   "D": "3"
+  },
+  "notes": {
+   "A": "Two odd primes that add up to 42 have 21 halfway between them. The primes nearest 21 are 19 and 23: find their difference.",
+   "B": "Yes! 19 and 23 are consecutive primes, 19 + 23 = 42, and 23 − 19 = 4.",
+   "C": "Both primes are odd, so the difference between them is even. 5 is odd, so it cannot be the gap.",
+   "D": "Both primes are odd (they add up to 42 and neither can be 2), so the gap between them is even, not 3."
+  },
+  "calc": {
+   "B": [
+    "19 + 23 = 42",
+    "23 − 19 = 4"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_024": {
+  "key": "C",
+  "options": {
+   "A": "Rs.16000",
+   "B": "Rs.18000",
+   "C": "Rs.16200",
+   "D": "Rs.18400"
+  },
+  "notes": {
+   "A": "One day's pay is 27000 ÷ 30 = 900 rupees. Multiply 900 by the 18 days he worked, carefully.",
+   "B": "This pays Rs.1000 a day: 18 × 1000 = 18000. One day's pay is 27000 ÷ 30 = 900 rupees.",
+   "C": "Yes! One day's pay is 27000 ÷ 30 = 900 rupees, and 18 × 900 = 16200 rupees for the 18 days.",
+   "D": "One day's pay is 27000 ÷ 30 = 900 rupees, so 18 days cost less than 18 × 1000 = 18000 rupees."
+  },
+  "calc": {
+   "A": [
+    "27000 ÷ 30 = 900"
+   ],
+   "B": [
+    "18 × 1000 = 18000",
+    "27000 ÷ 30 = 900"
+   ],
+   "C": [
+    "27000 ÷ 30 = 900",
+    "18 × 900 = 16200"
+   ],
+   "D": [
+    "27000 ÷ 30 = 900",
+    "18 × 1000 = 18000"
+   ]
+  },
+  "slip": [
+   "B"
+  ]
+ },
+ "EXT_G5_FP_2020_025": {
+  "key": "D",
+  "options": {
+   "A": "61",
+   "B": "65",
+   "C": "64",
+   "D": "69"
+  },
+  "notes": {
+   "A": "Check it: 1300 + 61 = 1361, which is not a square: 36² = 1296 and 37² = 1369.",
+   "B": "1300 + 65 = 1365 is just short of 37² = 1369, so it is not a square.",
+   "C": "64 is a square itself, but it is the total that must be a square: 1300 + 64 = 1364, and 37² = 1369.",
+   "D": "Yes! 36² = 1296 is below 1300 and 37² = 1369, so 1369 − 1300 = 69."
+  },
+  "calc": {
+   "A": [
+    "1300 + 61 = 1361",
+    "36² = 1296",
+    "37² = 1369"
+   ],
+   "B": [
+    "1300 + 65 = 1365",
+    "37² = 1369"
+   ],
+   "C": [
+    "1300 + 64 = 1364",
+    "37² = 1369"
+   ],
+   "D": [
+    "36² = 1296",
+    "37² = 1369",
+    "1369 − 1300 = 69"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_026": {
+  "key": "C",
+  "options": {
+   "A": "83",
+   "B": "738",
+   "C": "758",
+   "D": "788"
+  },
+  "notes": {
+   "A": "Work from the inside bracket outwards. The last step takes the square bracket away from 778, and the result stays fairly close to 778.",
+   "B": "This adds first: (5 + 3) × 5 = 40, then 778 − 40 = 738. 'Of' comes before adding, so work out 3 of 5 first.",
+   "C": "Yes! 25 − 2 × 10 = 5, then 3 of 5 = 15, then 5 + 15 = 20, and 778 − 20 = 758.",
+   "D": "788 is more than 778, but this sum takes the square bracket away from 778. Work the brackets out, then subtract."
+  },
+  "calc": {
+   "B": [
+    "(5 + 3) × 5 = 40",
+    "778 − 40 = 738"
+   ],
+   "C": [
+    "25 − 2 × 10 = 5",
+    "3 of 5 = 15",
+    "5 + 15 = 20",
+    "778 − 20 = 758"
+   ]
+  },
+  "slip": [
+   "B"
+  ]
+ },
+ "EXT_G5_FP_2020_027": {
+  "key": "D",
+  "options": {
+   "A": "8 cm",
+   "B": "10 cm",
+   "C": "4 cm",
+   "D": "6 cm"
+  },
+  "notes": {
+   "A": "8 cm is the width of the first rectangle. The second one is longer, 16 cm, so it must be narrower to keep the same area.",
+   "B": "Check it: 16 × 10 = 160, but the area must be 12 × 8 = 96 sq.cm.",
+   "C": "Check it: 16 × 4 = 64, but the area must be 12 × 8 = 96 sq.cm. Divide 96 by 16.",
+   "D": "Yes! The area is 12 × 8 = 96 sq.cm, and 96 ÷ 16 = 6 cm."
+  },
+  "calc": {
+   "B": [
+    "16 × 10 = 160",
+    "12 × 8 = 96"
+   ],
+   "C": [
+    "16 × 4 = 64",
+    "12 × 8 = 96"
+   ],
+   "D": [
+    "12 × 8 = 96",
+    "96 ÷ 16 = 6"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_028": {
+  "key": "D",
+  "options": {
+   "A": "114",
+   "B": "111",
+   "C": "110",
+   "D": "113"
+  },
+  "notes": {
+   "A": "Check it: 114 − 3 = 111, which is not a multiple of 11. Every term is 3 more than a multiple of 11.",
+   "B": "Check it: 111 − 3 = 108, which is not a multiple of 11. Every term is 3 more than a multiple of 11.",
+   "C": "110 is a multiple of 11, but every term is 3 more than a multiple of 11, because the sequence starts at 3.",
+   "D": "Yes! 113 − 3 = 110 = 11 × 10, so 113 is 3 more than a multiple of 11."
+  },
+  "calc": {
+   "A": [
+    "114 − 3 = 111"
+   ],
+   "B": [
+    "111 − 3 = 108"
+   ],
+   "D": [
+    "113 − 3 = 110 = 11 × 10"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_029": {
+  "key": "B",
+  "options": {
+   "A": "18",
+   "B": "27",
+   "C": "15",
+   "D": "33"
+  },
+  "notes": {
+   "A": "18 is even, but 513 and 1215 are odd, so 18 cannot divide them.",
+   "B": "Yes! Each number has at least three 3s, and 3 is the only prime they all share, so the HCF is 3 × 3 × 3 = 27.",
+   "C": "15 needs a 5, but 513 = 3 × 3 × 3 × 19 has no 5 in it.",
+   "D": "33 is 3 × 11, but none of the three numbers has 11 as a factor. Count the 3s in each number instead."
+  },
+  "calc": {
+   "B": [
+    "3 × 3 × 3 = 27"
+   ],
+   "C": [
+    "513 = 3 × 3 × 3 × 19"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_030": {
+  "key": "A",
+  "options": {
+   "A": "6% p.a.",
+   "B": "5% p.a.",
+   "C": "12% p.a.",
+   "D": "8% p.a."
+  },
+  "notes": {
+   "A": "Yes! The interest is 15600 − 12000 = 3600, and 3600 × 100 ÷ (12000 × 5) = 6, so the rate is 6% a year.",
+   "B": "5 is the number of years, not the rate. Find the interest first: 15600 − 12000 = 3600 rupees.",
+   "C": "Check it: 12% of 12000 = 1440 a year, and 5 × 1440 = 7200, far more than 3600.",
+   "D": "Check it: 8% of 12000 = 960 a year, and 5 × 960 = 4800, more than the 3600 paid."
+  },
+  "calc": {
+   "A": [
+    "15600 − 12000 = 3600",
+    "3600 × 100 ÷ (12000 × 5) = 6"
+   ],
+   "B": [
+    "15600 − 12000 = 3600"
+   ],
+   "C": [
+    "12% of 12000 = 1440",
+    "5 × 1440 = 7200"
+   ],
+   "D": [
+    "8% of 12000 = 960",
+    "5 × 960 = 4800"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_031": {
+  "key": "D",
+  "options": {
+   "A": "0.002",
+   "B": "200",
+   "C": "2000",
+   "D": "20000"
+  },
+  "notes": {
+   "A": "This divides instead of multiplying. Milligrams are tiny, so the container holds a great many of them: change decagrams to grams, then grams to milligrams.",
+   "B": "This is 20 × 10 = 200, but a gram is 1000 milligrams, not 10.",
+   "C": "This is 2 × 1000 = 2000, treating decagrams as grams. A decagram is 10 grams, so change to grams first.",
+   "D": "Yes! 2 decagrams is 2 × 10 = 20 grams, and 20 × 1000 = 20000 milligrams."
+  },
+  "calc": {
+   "B": [
+    "20 × 10 = 200"
+   ],
+   "C": [
+    "2 × 1000 = 2000"
+   ],
+   "D": [
+    "2 × 10 = 20",
+    "20 × 1000 = 20000"
+   ]
+  },
+  "slip": [
+   "B",
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2020_032": {
+  "key": "B",
+  "options": {
+   "A": "Rs.0.50",
+   "B": "Rs.0.25",
+   "C": "Rs.1",
+   "D": "Rs.25"
+  },
+  "notes": {
+   "A": "Rs.0.50 is 10% of Rs.5, not 5%. First, 5% of Rs.100 is Rs.5; then take 5% of Rs.5.",
+   "B": "Yes! 5% of 100 = 5, and 5% of 5 = 0.25, so it is Rs.0.25.",
+   "C": "Work in two steps: 5% of Rs.100 is Rs.5. Then take 5% of Rs.5, which is much less than Rs.1.",
+   "D": "This is 5 × 5 = 25, forgetting that each percent means out of 100. 5% of Rs.5 is 5 × 5 ÷ 100."
+  },
+  "calc": {
+   "B": [
+    "5% of 100 = 5",
+    "5% of 5 = 0.25"
+   ],
+   "D": [
+    "5 × 5 = 25"
+   ]
+  },
+  "slip": [
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2020_033": {
+  "key": "B",
+  "options": {
+   "A": "0",
+   "B": "1",
+   "C": "2",
+   "D": "3"
+  },
+  "notes": {
+   "A": "Check with real numbers: 7 leaves 2 and 9 leaves 4 when divided by 5. Now divide 7 + 9 = 16 by 5.",
+   "B": "Yes! 2 + 4 = 6, and 6 is one five and 1 more, so the remainder is 1. For example, 7 + 9 = 16 = 3 × 5 + 1.",
+   "C": "2 is only the remainder of X. Add both remainders, 2 + 4 = 6, and see what is left after taking out fives.",
+   "D": "Try it: 7 + 9 = 16, and 16 holds three fives with some left over. The number of fives is not the remainder."
+  },
+  "calc": {
+   "A": [
+    "7 + 9 = 16"
+   ],
+   "B": [
+    "2 + 4 = 6",
+    "7 + 9 = 16 = 3 × 5 + 1"
+   ],
+   "C": [
+    "2 + 4 = 6"
+   ],
+   "D": [
+    "7 + 9 = 16"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_034": {
+  "key": "D",
+  "options": {
+   "A": "Rs.480",
+   "B": "Rs.580",
+   "C": "Rs.540",
+   "D": "Rs.500"
+  },
+  "notes": {
+   "A": "This takes away 20% of 600 = 120, giving 600 − 120 = 480. But the profit is 20% of the cost price, so Rs.600 is 120% of the cost.",
+   "B": "This takes away Rs.20, as if 20% meant 20 rupees: 600 − 20 = 580. Rs.600 is 120% of the cost price.",
+   "C": "Check it: 20% of 540 = 108, and 540 + 108 = 648, not 600.",
+   "D": "Yes! Rs.600 is 120% of the cost, so 1% is 600 ÷ 120 = 5, and the cost is 5 × 100 = 500 rupees."
+  },
+  "calc": {
+   "A": [
+    "20% of 600 = 120",
+    "600 − 120 = 480"
+   ],
+   "B": [
+    "600 − 20 = 580"
+   ],
+   "C": [
+    "20% of 540 = 108",
+    "540 + 108 = 648"
+   ],
+   "D": [
+    "600 ÷ 120 = 5",
+    "5 × 100 = 500"
+   ]
+  },
+  "slip": [
+   "A",
+   "B"
+  ]
+ },
+ "EXT_G5_FP_2020_036": {
+  "key": "A",
+  "options": {
+   "A": "23",
+   "B": "24",
+   "C": "17",
+   "D": "19"
+  },
+  "notes": {
+   "A": "Yes! The middle number is 66 ÷ 3 = 22, so the numbers are 21, 22 and 23.",
+   "B": "The middle number is 66 ÷ 3 = 22, so the three numbers sit right next to 22. 24 is too far away.",
+   "C": "Three numbers around 17 add up to far less than 66. The middle number is 66 ÷ 3 = 22.",
+   "D": "The middle number is 66 ÷ 3 = 22, and the others are 1 less and 1 more. 19 is 3 less than 22."
+  },
+  "calc": {
+   "A": [
+    "66 ÷ 3 = 22"
+   ],
+   "B": [
+    "66 ÷ 3 = 22"
+   ],
+   "C": [
+    "66 ÷ 3 = 22"
+   ],
+   "D": [
+    "66 ÷ 3 = 22"
+   ]
+  }
+ },
+ "EXT_G5_FP_2020_037": {
+  "key": "A",
+  "options": {
+   "A": "221",
+   "B": "366",
+   "C": "361",
+   "D": "291"
+  },
+  "notes": {
+   "A": "Yes! Pages 1 to 99 use 189 digits, 555 − 189 = 366 are left, and 366 ÷ 3 = 122 more pages: 99 + 122 = 221.",
+   "B": "366 is the number of digits left for three-digit pages: 555 − 189 = 366. Each of those pages uses 3 digits, so divide by 3.",
+   "C": "Count the digits in stages: pages 1 to 9 use 9, pages 10 to 99 use 180, 189 in all. Share what is left of 555 among pages of 3 digits each.",
+   "D": "Pages 1 to 99 use 189 digits, and every page after that uses 3 digits. Find how many pages the other 555 − 189 = 366 digits make."
+  },
+  "calc": {
+   "A": [
+    "555 − 189 = 366",
+    "366 ÷ 3 = 122",
+    "99 + 122 = 221"
+   ],
+   "B": [
+    "555 − 189 = 366"
+   ],
+   "D": [
+    "555 − 189 = 366"
+   ]
+  },
+  "slip": [
+   "B"
+  ]
+ },
+ "EXT_G5_FP_2020_040": {
+  "key": "C",
+  "options": {
+   "A": "18 km/hr",
+   "B": "60 km/hr",
+   "C": "36 km/hr",
+   "D": "24 km/hr"
+  },
+  "notes": {
+   "A": "18 comes from the rule 'multiply by 18/5', but this leaves out the 10 and the ÷ 5. Work out 10 × 18 ÷ 5.",
+   "B": "In one hour, 3600 seconds, the insect flies 10 × 3600 metres. Change that to km by dividing by 1000.",
+   "C": "Yes! 10 × 18 ÷ 5 = 36, so 10 m/sec is 36 km/hr.",
+   "D": "To change m/sec to km/hr, multiply by 18/5, which is 3.6. Multiply 10 by 3.6."
+  },
+  "calc": {
+   "C": [
+    "10 × 18 ÷ 5 = 36"
+   ]
+  }
+ }
+}
