@@ -8357,5 +8357,2476 @@
    "180 rupees and 150 rupees are less than 200 rupees, and 200 rupees is equal to it.",
    "Only 240 rupees is more than 200 rupees, so 240 rupees gives a profit."
   ]
+ },
+ "G5B_INTEREST_001": {
+  "q": "At 5 per cent per annum simple interest, what sum of money will amount to 16240 rupees in 8 years?",
+  "options": [
+   "9744 rupees",
+   "4640 rupees",
+   "11600 rupees",
+   "16200 rupees"
+  ],
+  "hints": [
+   "Call the sum at the start 100 per cent. Each year it earns 5 per cent of itself.",
+   "In 8 years the interest is 8 times 5 per cent of the sum. The amount 16240 rupees is the sum and the interest together.",
+   "A similar one: at 10 per cent for 3 years the interest is 30 per cent, so the amount is 130 per cent of the sum. If the amount is 1300, rupees 1 per cent is 10 rupees and the sum is 1000 rupees."
+  ],
+  "steps": [
+   "Interest in 8 years equals 8 times 5 per cent equals 40 per cent of the sum, so the amount is 100 per cent plus 40 per cent equals 140 per cent.",
+   "1 per cent of the sum equals 16240 divided by 140 equals 116 rupees.",
+   "Sum equals 100 times 116 equals 11600 rupees.",
+   "So the sum is 11600 rupees."
+  ]
+ },
+ "G5B_INTEREST_002": {
+  "q": "A sum of money amounts to 22940 rupees in 8 years at 6 per cent per annum simple interest. How much interest does it earn?",
+  "options": [
+   "15500 rupees",
+   "930 rupees",
+   "22892 rupees",
+   "7440 rupees"
+  ],
+  "hints": [
+   "Call the sum at the start 100 per cent. Each year it earns 6 per cent of itself.",
+   "In 8 years the interest is 8 times 6 per cent of the sum. The amount 22940 rupees is the sum and the interest together.",
+   "A similar one: at 10 per cent for 3 years the interest is 30 per cent, so the amount is 130 per cent of the sum. If the amount is 1300, rupees 1 per cent is 10 rupees and the sum is 1000 rupees."
+  ],
+  "steps": [
+   "Interest in 8 years equals 8 times 6 per cent equals 48 per cent of the sum, so the amount is 100 per cent plus 48 per cent equals 148 per cent.",
+   "1 per cent of the sum equals 22940 divided by 148 equals 155 rupees.",
+   "Sum equals 100 times 155 equals 15500 rupees; interest equals 22940 minus 15500 equals 7440 rupees.",
+   "So the interest is 7440 rupees."
+  ]
+ },
+ "G5B_INTEREST_003": {
+  "q": "At 10 per cent per annum simple interest, what sum of money will amount to 29550 rupees in 5 years?",
+  "options": [
+   "14775 rupees",
+   "19700 rupees",
+   "9850 rupees",
+   "29500 rupees"
+  ],
+  "hints": [
+   "Call the sum at the start 100 per cent. Each year it earns 10 per cent of itself.",
+   "In 5 years the interest is 5 times 10 per cent of the sum. The amount 29550 rupees is the sum and the interest together.",
+   "A similar one: at 10 per cent for 3 years the interest is 30 per cent, so the amount is 130 per cent of the sum. If the amount is 1300, rupees 1 per cent is 10 rupees and the sum is 1000 rupees."
+  ],
+  "steps": [
+   "Interest in 5 years equals 5 times 10 per cent equals 50 per cent of the sum, so the amount is 100 per cent plus 50 per cent equals 150 per cent.",
+   "1 per cent of the sum equals 29550 divided by 150 equals 197 rupees.",
+   "Sum equals 100 times 197 equals 19700 rupees.",
+   "So the sum is 19700 rupees."
+  ]
+ },
+ "G5B_INTEREST_004": {
+  "q": "In how many years will a sum of money become four times itself at 25 per cent per annum simple interest?",
+  "options": [
+   "12 years",
+   "4 years",
+   "16 years",
+   "6 years"
+  ],
+  "hints": [
+   "Becoming four times itself means the interest is 3 times the sum, which is 300 per cent of it.",
+   "Each year the interest is 25 per cent of the sum. How many years make 300 per cent?",
+   "A similar one: at 10 per cent a year, a sum doubles when the interest is 100 per cent, which takes 100 divided by 10 equals 10 years."
+  ],
+  "steps": [
+   "To become four times itself, the interest must be 3 times 100 per cent equals 300 per cent of the sum.",
+   "Each year the interest is 25 per cent of the sum.",
+   "Years equals 300 divided by 25 equals 12.",
+   "So it takes 12 years."
+  ]
+ },
+ "G5B_INTEREST_005": {
+  "q": "In how many years will 700 rupees amount to 875 rupees at 5 per cent per annum simple interest?",
+  "options": [
+   "25 years",
+   "4 years",
+   "5 years",
+   "10 years"
+  ],
+  "hints": [
+   "First find the interest: the amount take away the sum put in.",
+   "One year's interest is 5 per cent of 700 rupees. How many of those make the whole interest?",
+   "A similar one: 1000 rupees at 10 per cent earns 100 rupees a year. If it amounts to 1400, rupees the interest is 400, rupees which takes 4 years."
+  ],
+  "steps": [
+   "Interest equals 875 minus 700 equals 175 rupees.",
+   "One year's interest equals 5 per cent of 700 equals 35 rupees.",
+   "Years equals 175 divided by 35 equals 5.",
+   "So it takes 5 years."
+  ]
+ },
+ "G5B_INTEREST_006": {
+  "q": "In how many years will a sum of money become three times itself at 8 per cent per annum simple interest?",
+  "options": [
+   "12.5 years",
+   "25 years",
+   "37.5 years",
+   "16 years"
+  ],
+  "hints": [
+   "Becoming three times itself means the interest is 2 times the sum, which is 200 per cent of it.",
+   "Each year the interest is 8 per cent of the sum. How many years make 200 per cent?",
+   "A similar one: at 10 per cent a year, a sum doubles when the interest is 100 per cent, which takes 100 divided by 10 equals 10 years."
+  ],
+  "steps": [
+   "To become three times itself, the interest must be 2 times 100 per cent equals 200 per cent of the sum.",
+   "Each year the interest is 8 per cent of the sum.",
+   "Years equals 200 divided by 8 equals 25.",
+   "So it takes 25 years."
+  ]
+ },
+ "G5B_INTEREST_007": {
+  "q": "Lakshmi borrowed 1400 rupees at simple interest. After 4 years she cleared the loan by paying 1568 rupees. What was the rate of interest per annum?",
+  "options": [
+   "3 per cent",
+   "12 per cent",
+   "28 per cent",
+   "6 per cent"
+  ],
+  "hints": [
+   "First find the interest: the money paid back take away the money borrowed.",
+   "Share the interest over the 4 years to get one year's interest, then see what each 100 rupees earns.",
+   "A similar one: 2000 rupees becomes 2600 rupees in 3 years. The interest is 600, rupees so 200 rupees a year, which is 10 rupees on each 100 rupees: 10 per cent."
+  ],
+  "steps": [
+   "Interest equals 1568 minus 1400 equals 168 rupees.",
+   "One year's interest equals 168 divided by 4 equals 42 rupees.",
+   "Rate equals 42 divided by 14 equals 3 the sum has 14 hundreds.",
+   "So the rate is 3 per cent per annum."
+  ]
+ },
+ "G5B_INTEREST_008": {
+  "q": "A sum of money put at simple interest becomes three times itself in 10 years. What is the rate of interest per annum?",
+  "options": [
+   "30 per cent",
+   "10 per cent",
+   "200 per cent",
+   "20 per cent"
+  ],
+  "hints": [
+   "Call the sum 100 per cent. To become three times itself, the interest must be 200 per cent of the sum.",
+   "That interest is earned over 10 years. Share it equally over the years.",
+   "A similar one: a sum doubles in 10 years when the interest is 100 per cent in 10 years, which is 10 per cent a year."
+  ],
+  "steps": [
+   "Interest equals 3 times 100 per cent minus 100 per cent equals 200 per cent of the sum.",
+   "It is earned over 10 years, so each year equals 200 divided by 10 equals 20 per cent.",
+   "So the rate is 20 per cent per annum."
+  ]
+ },
+ "G5B_INTEREST_009": {
+  "q": "Simran borrowed 11800 rupees at simple interest. After 5 years she cleared the loan by paying 15930 rupees. What was the rate of interest per annum?",
+  "options": [
+   "35 per cent",
+   "27 per cent",
+   "7 per cent",
+   "14 per cent"
+  ],
+  "hints": [
+   "First find the interest: the money paid back take away the money borrowed.",
+   "Share the interest over the 5 years to get one year's interest, then see what each 100 rupees earns.",
+   "A similar one: 2000 rupees becomes 2600 rupees in 3 years. The interest is 600, rupees so 200 rupees a year, which is 10 rupees on each 100 rupees: 10 per cent."
+  ],
+  "steps": [
+   "Interest equals 15930 minus 11800 equals 4130 rupees.",
+   "One year's interest equals 4130 divided by 5 equals 826 rupees.",
+   "Rate equals 826 divided by 118 equals 7 the sum has 118 hundreds.",
+   "So the rate is 7 per cent per annum."
+  ]
+ },
+ "G5B_INTEREST_010": {
+  "q": "Find the simple interest on 13700 rupees for 8 months at 18 per cent per annum.",
+  "options": [
+   "19728 rupees",
+   "1644 rupees",
+   "2466 rupees",
+   "15344 rupees"
+  ],
+  "hints": [
+   "The rate is per annum, for 12 months. Work out the interest for a year, then for the months.",
+   "One year's interest is 18 per cent of 13700 rupees. 8 months is 8 out of 12 months.",
+   "A similar one: 1200 rupees at 10 per cent earns 120 rupees in a year, which is 10 rupees a month, so in 3 months it earns 30 rupees."
+  ],
+  "steps": [
+   "One year's interest equals 18 per cent of 13700 equals 2466 rupees.",
+   "One month's interest equals 2466 divided by 12 equals 205.5 rupees.",
+   "8 months' interest equals 8 times 205.5 equals 1644 rupees.",
+   "So the interest is 1644 rupees."
+  ]
+ },
+ "G5B_INTEREST_011": {
+  "q": "What sum of money will earn a simple interest of 2500 rupees in 8 months at 10 per cent per annum?",
+  "options": [
+   "3125 rupees",
+   "25000 rupees",
+   "3750 rupees",
+   "37500 rupees"
+  ],
+  "hints": [
+   "The rate is per annum, for 12 months. Work out the interest for a year, then for the months.",
+   "2500 rupees is for 8 months. Find one month's interest, then a whole year's.",
+   "A similar one: 1200 rupees at 10 per cent earns 120 rupees in a year, which is 10 rupees a month, so in 3 months it earns 30 rupees."
+  ],
+  "steps": [
+   "One month's interest equals 2500 divided by 8 equals 312.5 rupees.",
+   "One year's interest equals 12 times 312.5 equals 3750 rupees.",
+   "10 per cent of the sum is 3750, so 1 per cent is 3750 divided by 10 equals 375 and the sum is 100 times 375 equals 37500 rupees.",
+   "So the sum is 37500 rupees."
+  ]
+ },
+ "G5B_INTEREST_012": {
+  "q": "Find the simple interest on 3800 rupees for 18 months at 24 per cent per annum.",
+  "options": [
+   "1368 rupees",
+   "16416 rupees",
+   "912 rupees",
+   "5168 rupees"
+  ],
+  "hints": [
+   "The rate is per annum, for 12 months. Work out the interest for a year, then for the months.",
+   "One year's interest is 24 per cent of 3800 rupees. 18 months is 18 out of 12 months.",
+   "A similar one: 1200 rupees at 10 per cent earns 120 rupees in a year, which is 10 rupees a month, so in 3 months it earns 30 rupees."
+  ],
+  "steps": [
+   "One year's interest equals 24 per cent of 3800 equals 912 rupees.",
+   "One month's interest equals 912 divided by 12 equals 76 rupees.",
+   "18 months' interest equals 18 times 76 equals 1368 rupees.",
+   "So the interest is 1368 rupees."
+  ]
+ },
+ "G5B_INTEREST_013": {
+  "q": "How much money must be invested at 18 per cent per annum simple interest to earn 900 rupees of interest every month?",
+  "options": [
+   "5000 rupees",
+   "60000 rupees",
+   "10800 rupees",
+   "194400 rupees"
+  ],
+  "hints": [
+   "The rate is per annum. First find the interest for a whole year.",
+   "A year's interest is 12 times 900 rupees. That is 18 per cent of the money invested.",
+   "A similar one: 50 rupees a month is 600 rupees a year. At 10 per cent a year, 600 rupees is 10 per cent of the sum, so 1 per cent is 60 rupees and the sum is 6000 rupees."
+  ],
+  "steps": [
+   "One year's interest equals 12 times 900 equals 10800 rupees.",
+   "18 per cent of the sum equals 10800, so 1 per cent equals 10800 divided by 18 equals 600 rupees.",
+   "Sum equals 100 times 600 equals 60000 rupees.",
+   "So 60000 rupees must be invested."
+  ]
+ },
+ "G5B_INTEREST_014": {
+  "q": "Rahul deposits 21600 rupees in a bank at 15 per cent per annum simple interest. How much interest does the money earn each month?",
+  "options": [
+   "270 rupees",
+   "3240 rupees",
+   "324 rupees",
+   "27000 rupees"
+  ],
+  "hints": [
+   "Find the interest for a whole year first, then share it over the months.",
+   "One year's interest is 15 per cent of 21600 rupees. A year has 12 months.",
+   "A similar one: 3000 rupees at 8 per cent earns 240 rupees a year, which is 240 rupees divided by 12 equals 20 rupees a month."
+  ],
+  "steps": [
+   "One year's interest equals 15 per cent of 21600 equals 3240 rupees.",
+   "One month's interest equals 3240 divided by 12 equals 270 rupees.",
+   "So it earns 270 rupees each month."
+  ]
+ },
+ "G5B_INTEREST_015": {
+  "q": "How much money must be invested at 12 per cent per annum simple interest to earn 480 rupees of interest every month?",
+  "options": [
+   "4000 rupees",
+   "5760 rupees",
+   "48000 rupees",
+   "69120 rupees"
+  ],
+  "hints": [
+   "The rate is per annum. First find the interest for a whole year.",
+   "A year's interest is 12 times 480 rupees. That is 12 per cent of the money invested.",
+   "A similar one: 50 rupees a month is 600 rupees a year. At 10 per cent a year, 600 rupees is 10 per cent of the sum, so 1 per cent is 60 rupees and the sum is 6000 rupees."
+  ],
+  "steps": [
+   "One year's interest equals 12 times 480 equals 5760 rupees.",
+   "12 per cent of the sum equals 5760, so 1 per cent equals 5760 divided by 12 equals 480 rupees.",
+   "Sum equals 100 times 480 equals 48000 rupees.",
+   "So 48000 rupees must be invested."
+  ]
+ },
+ "G5B_INTEREST_016": {
+  "q": "A sum of money at simple interest amounts to 17284 rupees in 2 years and to 22052 rupees in 6 years. What is the sum?",
+  "options": [
+   "12516 rupees",
+   "4768 rupees",
+   "16092 rupees",
+   "14900 rupees"
+  ],
+  "hints": [
+   "The amounts differ only by the interest for the extra years. That gives one year's interest.",
+   "From 2 years to 6 years is 4 years, and the amount grows by 22052 rupees minus 17284 rupees.",
+   "A similar one: 1200 rupees after 2 years and 1300 rupees after 3 years means 100 rupees a year, so the sum is 1200 rupees minus 2 times 100 rupees equals 1000 rupees."
+  ],
+  "steps": [
+   "Interest for 4 years equals 22052 minus 17284 equals 4768, rupees so one year's interest equals 4768 divided by 4 equals 1192 rupees.",
+   "Sum equals 17284 minus 2 times 1192 equals 17284 minus 2384 equals 14900 rupees.",
+   "So the sum is 14900 rupees."
+  ]
+ },
+ "G5B_INTEREST_017": {
+  "q": "A sum of money at simple interest amounts to 3960 rupees in 4 years and to 4455 rupees in 7 years. What is the rate of interest per annum?",
+  "options": [
+   "15 per cent",
+   "12.5 per cent",
+   "5 per cent",
+   "10 per cent"
+  ],
+  "hints": [
+   "The amounts differ only by the interest for the extra years. That gives one year's interest.",
+   "From 4 years to 7 years is 3 years, and the amount grows by 4455 rupees minus 3960 rupees.",
+   "A similar one: 1200 rupees after 2 years and 1300 rupees after 3 years means 100 rupees a year, so the sum is 1200 rupees minus 2 times 100 rupees equals 1000 rupees."
+  ],
+  "steps": [
+   "Interest for 3 years equals 4455 minus 3960 equals 495, rupees so one year's interest equals 495 divided by 3 equals 165 rupees.",
+   "Sum equals 3960 minus 4 times 165 equals 3960 minus 660 equals 3300 rupees.",
+   "Rate equals 165 divided by 33 equals 5 the sum has 33 hundreds.",
+   "So the rate is 5 per cent per annum."
+  ]
+ },
+ "G5B_INTEREST_018": {
+  "q": "A sum of money at simple interest amounts to 19668 rupees in 4 years and to 23244 rupees in 7 years. What is the sum?",
+  "options": [
+   "14900 rupees",
+   "16092 rupees",
+   "3576 rupees",
+   "18476 rupees"
+  ],
+  "hints": [
+   "The amounts differ only by the interest for the extra years. That gives one year's interest.",
+   "From 4 years to 7 years is 3 years, and the amount grows by 23244 rupees minus 19668 rupees.",
+   "A similar one: 1200 rupees after 2 years and 1300 rupees after 3 years means 100 rupees a year, so the sum is 1200 rupees minus 2 times 100 rupees equals 1000 rupees."
+  ],
+  "steps": [
+   "Interest for 3 years equals 23244 minus 19668 equals 3576, rupees so one year's interest equals 3576 divided by 3 equals 1192 rupees.",
+   "Sum equals 19668 minus 4 times 1192 equals 19668 minus 4768 equals 14900 rupees.",
+   "So the sum is 14900 rupees."
+  ]
+ },
+ "G5B_INTEREST_019": {
+  "q": "Anjali lends 21500 rupees in two parts, one at 5 per cent and the other at 8 per cent per annum simple interest. The total interest in one year is 1675 rupees. How much is lent at 5 per cent?",
+  "options": [
+   "20000 rupees",
+   "1500 rupees",
+   "10750 rupees",
+   "45 rupees"
+  ],
+  "hints": [
+   "Suppose all of it were lent at 8 per cent. Compare that interest with the real interest.",
+   "At 8 per cent the whole 21500 rupees would earn 8 per cent of 21500 rupees. The difference comes from the part at 5 per cent, which earns 3 per cent less on each 100 rupees.",
+   "A similar one: 1000 rupees split between 5 per cent and 10 per cent earns 80 rupees. All at 5 per cent would earn 50 rupees; the extra 30 rupees comes from 5 per cent more on the 10 per cent part, so that part is 600 rupees."
+  ],
+  "steps": [
+   "If all were at 8 per cent: 8 per cent of 21500 equals 1720 rupees.",
+   "Difference equals 1720 minus 1675 equals 45 rupees.",
+   "Each 100 rupees at 5 per cent earns 3 less than at 8 per cent, so the part at 5 per cent equals 45 divided by 3 times 100 equals 1500 rupees.",
+   "So 1500 rupees is lent at 5 per cent."
+  ]
+ },
+ "G5B_INTEREST_020": {
+  "q": "What sum of money lent at 4 per cent per annum for 6 years will earn the same simple interest as 14100 rupees lent at 8 per cent per annum for 6 years?",
+  "options": [
+   "14100 rupees",
+   "6768 rupees",
+   "7050 rupees",
+   "28200 rupees"
+  ],
+  "hints": [
+   "First find the interest 14100 rupees earns at 8 per cent for 6 years.",
+   "Then find the sum that earns that interest at 4 per cent for 6 years: 6 years at 4 per cent is 24 per cent of the sum.",
+   "A similar one: 1000 rupees at 10 per cent for 2 years earns 200 rupees. At 5 per cent for 4 years a sum earns 20 per cent of itself, so the sum is 1000 rupees again."
+  ],
+  "steps": [
+   "Interest equals 14100 times 8 times 6 divided by 100 equals 6768 rupees.",
+   "At 4 per cent for 6 years the interest is 6 times 4 equals 24 per cent of the sum.",
+   "Sum equals 6768 divided by 24 times 100 equals 28200 rupees.",
+   "So the sum is 28200 rupees."
+  ]
+ },
+ "G5B_INTEREST_021": {
+  "q": "Tanvi lends 28500 rupees in two parts, one at 10 per cent and the other at 8 per cent per annum simple interest. The total interest in one year is 2830 rupees. How much is lent at 10 per cent?",
+  "options": [
+   "1000 rupees",
+   "14250 rupees",
+   "27500 rupees",
+   "28300 rupees"
+  ],
+  "hints": [
+   "Suppose all of it were lent at 8 per cent. Compare that interest with the real interest.",
+   "At 8 per cent the whole 28500 rupees would earn 8 per cent of 28500 rupees. The difference comes from the part at 10 per cent, which earns 2 per cent more on each 100 rupees.",
+   "A similar one: 1000 rupees split between 5 per cent and 10 per cent earns 80 rupees. All at 5 per cent would earn 50 rupees; the extra 30 rupees comes from 5 per cent more on the 10 per cent part, so that part is 600 rupees."
+  ],
+  "steps": [
+   "If all were at 8 per cent: 8 per cent of 28500 equals 2280 rupees.",
+   "Difference equals 2830 minus 2280 equals 550 rupees.",
+   "Each 100 rupees at 10 per cent earns 2 more than at 8 per cent, so the part at 10 per cent equals 550 divided by 2 times 100 equals 27500 rupees.",
+   "So 27500 rupees is lent at 10 per cent."
+  ]
+ },
+ "G5B_INTEREST_022": {
+  "q": "The simple interest on a sum of money for 10 years is 1 over 2 of the sum. What is the rate of interest per annum?",
+  "options": [
+   "50 per cent",
+   "10 per cent",
+   "20 per cent",
+   "5 per cent"
+  ],
+  "hints": [
+   "Write 1 over 2 of the sum as a per cent of the sum.",
+   "That per cent is earned over 10 years. Share it equally over the years.",
+   "A similar one: interest of 1 over 2 of the sum in 5 years is 50 per cent in 5 years, which is 10 per cent a year."
+  ],
+  "steps": [
+   "1 over 2 of the sum equals 1 over 2 times 100 per cent equals 50 per cent of the sum.",
+   "Over 10 years: 50 divided by 10 equals 5 per cent each year.",
+   "So the rate is 5 per cent per annum."
+  ]
+ },
+ "G5B_INTEREST_023": {
+  "q": "At 8 per cent per annum simple interest, in how many years will the interest on a sum of money be 3 over 5 of the sum?",
+  "options": [
+   "12.5 years",
+   "7.5 years",
+   "4.8 years",
+   "3.75 years"
+  ],
+  "hints": [
+   "Write 3 over 5 of the sum as a per cent of the sum.",
+   "Each year the interest is 8 per cent of the sum. How many years make that per cent?",
+   "A similar one: 1 over 2 of the sum is 50 per cent, and at 10 per cent a year that takes 5 years."
+  ],
+  "steps": [
+   "3 over 5 of the sum equals 60 per cent of the sum.",
+   "Each year adds 8 per cent, so years equals 60 divided by 8 equals 7.5.",
+   "So it takes 7.5 years."
+  ]
+ },
+ "G5B_INTEREST_024": {
+  "q": "The simple interest on a sum of money for 4 years is 1 over 5 of the sum. What is the rate of interest per annum?",
+  "options": [
+   "5 per cent",
+   "20 per cent",
+   "10 per cent",
+   "4 per cent"
+  ],
+  "hints": [
+   "Write 1 over 5 of the sum as a per cent of the sum.",
+   "That per cent is earned over 4 years. Share it equally over the years.",
+   "A similar one: interest of 1 over 2 of the sum in 5 years is 50 per cent in 5 years, which is 10 per cent a year."
+  ],
+  "steps": [
+   "1 over 5 of the sum equals 1 over 5 times 100 per cent equals 20 per cent of the sum.",
+   "Over 4 years: 20 divided by 4 equals 5 per cent each year.",
+   "So the rate is 5 per cent per annum."
+  ]
+ },
+ "G5B_INTEREST_025": {
+  "q": "At 20 per cent per annum simple interest, in how many years will the interest on a sum of money be 4 over 5 of the sum?",
+  "options": [
+   "20 years",
+   "4 years",
+   "5 years",
+   "16 years"
+  ],
+  "hints": [
+   "Write 4 over 5 of the sum as a per cent of the sum.",
+   "Each year the interest is 20 per cent of the sum. How many years make that per cent?",
+   "A similar one: 1 over 2 of the sum is 50 per cent, and at 10 per cent a year that takes 5 years."
+  ],
+  "steps": [
+   "4 over 5 of the sum equals 80 per cent of the sum.",
+   "Each year adds 20 per cent, so years equals 80 divided by 20 equals 4.",
+   "So it takes 4 years."
+  ]
+ },
+ "G5B_PROFITLOSS_001": {
+  "q": "A shopkeeper buys a water cooler for 1400 rupees and sells it for 1750 rupees. What is his profit per cent?",
+  "options": [
+   "20 per cent",
+   "25 per cent",
+   "350 per cent",
+   "125 per cent"
+  ],
+  "hints": [
+   "First find the profit in rupees. Then see how much that is for every 100 rupees of the cost price.",
+   "The profit is the difference between 1400 rupees and 1750 rupees. Then share it over the hundreds in the cost price, 1400 rupees.",
+   "A similar one: bought for 300 rupees and sold for 330 rupees is a profit of 30 rupees. Shared over 3 hundreds, that is 10 for each hundred, so 10 per cent."
+  ],
+  "steps": [
+   "Profit equals 1750 minus 1400 equals 350 rupees.",
+   "The cost price has 1400 divided by 100 equals 14 hundreds.",
+   "Profit per cent equals 350 divided by 14 equals 25.",
+   "So the profit is 25 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_002": {
+  "q": "A table fan worth 800 rupees is sold for 640 rupees. Find the loss per cent.",
+  "options": [
+   "25 per cent",
+   "160 per cent",
+   "80 per cent",
+   "20 per cent"
+  ],
+  "hints": [
+   "First find the loss in rupees. Then see how much that is for every 100 rupees of the cost price.",
+   "The loss is the difference between 800 rupees and 640 rupees. Then share it over the hundreds in the cost price, 800 rupees.",
+   "A similar one: bought for 300 rupees and sold for 270 rupees is a loss of 30 rupees. Shared over 3 hundreds, that is 10 for each hundred, so 10 per cent."
+  ],
+  "steps": [
+   "Loss equals 800 minus 640 equals 160 rupees.",
+   "The cost price has 800 divided by 100 equals 8 hundreds.",
+   "Loss per cent equals 160 divided by 8 equals 20.",
+   "So the loss is 20 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_003": {
+  "q": "A shopkeeper buys a table fan for 1000 rupees and sells it for 1250 rupees. What is his profit per cent?",
+  "options": [
+   "20 per cent",
+   "250 per cent",
+   "25 per cent",
+   "125 per cent"
+  ],
+  "hints": [
+   "First find the profit in rupees. Then see how much that is for every 100 rupees of the cost price.",
+   "The profit is the difference between 1000 rupees and 1250 rupees. Then share it over the hundreds in the cost price, 1000 rupees.",
+   "A similar one: bought for 300 rupees and sold for 330 rupees is a profit of 30 rupees. Shared over 3 hundreds, that is 10 for each hundred, so 10 per cent."
+  ],
+  "steps": [
+   "Profit equals 1250 minus 1000 equals 250 rupees.",
+   "The cost price has 1000 divided by 100 equals 10 hundreds.",
+   "Profit per cent equals 250 divided by 10 equals 25.",
+   "So the profit is 25 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_004": {
+  "q": "A table fan worth 1700 rupees is sold for 1360 rupees. Find the loss per cent.",
+  "options": [
+   "20 per cent",
+   "25 per cent",
+   "340 per cent",
+   "80 per cent"
+  ],
+  "hints": [
+   "First find the loss in rupees. Then see how much that is for every 100 rupees of the cost price.",
+   "The loss is the difference between 1700 rupees and 1360 rupees. Then share it over the hundreds in the cost price, 1700 rupees.",
+   "A similar one: bought for 300 rupees and sold for 270 rupees is a loss of 30 rupees. Shared over 3 hundreds, that is 10 for each hundred, so 10 per cent."
+  ],
+  "steps": [
+   "Loss equals 1700 minus 1360 equals 340 rupees.",
+   "The cost price has 1700 divided by 100 equals 17 hundreds.",
+   "Loss per cent equals 340 divided by 17 equals 20.",
+   "So the loss is 20 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_005": {
+  "q": "A shopkeeper buys a chair for 2000 rupees and sells it for 2500 rupees. What is his profit per cent?",
+  "options": [
+   "25 per cent",
+   "20 per cent",
+   "500 per cent",
+   "125 per cent"
+  ],
+  "hints": [
+   "First find the profit in rupees. Then see how much that is for every 100 rupees of the cost price.",
+   "The profit is the difference between 2000 rupees and 2500 rupees. Then share it over the hundreds in the cost price, 2000 rupees.",
+   "A similar one: bought for 300 rupees and sold for 330 rupees is a profit of 30 rupees. Shared over 3 hundreds, that is 10 for each hundred, so 10 per cent."
+  ],
+  "steps": [
+   "Profit equals 2500 minus 2000 equals 500 rupees.",
+   "The cost price has 2000 divided by 100 equals 20 hundreds.",
+   "Profit per cent equals 500 divided by 20 equals 25.",
+   "So the profit is 25 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_006": {
+  "q": "A cricket bat worth 1800 rupees is sold for 1440 rupees. Find the loss per cent.",
+  "options": [
+   "25 per cent",
+   "20 per cent",
+   "360 per cent",
+   "80 per cent"
+  ],
+  "hints": [
+   "First find the loss in rupees. Then see how much that is for every 100 rupees of the cost price.",
+   "The loss is the difference between 1800 rupees and 1440 rupees. Then share it over the hundreds in the cost price, 1800 rupees.",
+   "A similar one: bought for 300 rupees and sold for 270 rupees is a loss of 30 rupees. Shared over 3 hundreds, that is 10 for each hundred, so 10 per cent."
+  ],
+  "steps": [
+   "Loss equals 1800 minus 1440 equals 360 rupees.",
+   "The cost price has 1800 divided by 100 equals 18 hundreds.",
+   "Loss per cent equals 360 divided by 18 equals 20.",
+   "So the loss is 20 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_007": {
+  "q": "A shopkeeper buys a chair for 1600 rupees and sells it for 2000 rupees. What is his profit per cent?",
+  "options": [
+   "20 per cent",
+   "400 per cent",
+   "125 per cent",
+   "25 per cent"
+  ],
+  "hints": [
+   "First find the profit in rupees. Then see how much that is for every 100 rupees of the cost price.",
+   "The profit is the difference between 1600 rupees and 2000 rupees. Then share it over the hundreds in the cost price, 1600 rupees.",
+   "A similar one: bought for 300 rupees and sold for 330 rupees is a profit of 30 rupees. Shared over 3 hundreds, that is 10 for each hundred, so 10 per cent."
+  ],
+  "steps": [
+   "Profit equals 2000 minus 1600 equals 400 rupees.",
+   "The cost price has 1600 divided by 100 equals 16 hundreds.",
+   "Profit per cent equals 400 divided by 16 equals 25.",
+   "So the profit is 25 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_008": {
+  "q": "A sewing machine worth 300 rupees is sold for 240 rupees. Find the loss per cent.",
+  "options": [
+   "25 per cent",
+   "60 per cent",
+   "20 per cent",
+   "80 per cent"
+  ],
+  "hints": [
+   "First find the loss in rupees. Then see how much that is for every 100 rupees of the cost price.",
+   "The loss is the difference between 300 rupees and 240 rupees. Then share it over the hundreds in the cost price, 300 rupees.",
+   "A similar one: bought for 300 rupees and sold for 270 rupees is a loss of 30 rupees. Shared over 3 hundreds, that is 10 for each hundred, so 10 per cent."
+  ],
+  "steps": [
+   "Loss equals 300 minus 240 equals 60 rupees.",
+   "The cost price has 300 divided by 100 equals 3 hundreds.",
+   "Loss per cent equals 60 divided by 3 equals 20.",
+   "So the loss is 20 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_009": {
+  "q": "Aditya buys a mixer for 1700 rupees. He wants to make a profit of 15 per cent. At what price should he sell it?",
+  "options": [
+   "255 rupees",
+   "1955 rupees",
+   "1445 rupees",
+   "1715 rupees"
+  ],
+  "hints": [
+   "A profit per cent is worked out on the cost price. Find 15 per cent of 1700 rupees first.",
+   "15 per cent of 1700 rupees is 15 hundredths of it. Then add that to the cost price.",
+   "A similar one: a profit of 10 per cent on 300 rupees is 30, rupees so the selling price is 330 rupees."
+  ],
+  "steps": [
+   "Profit equals 15 per cent of 1700 equals 255 rupees.",
+   "Selling price equals 1700 plus 255 equals 1955 rupees.",
+   "So it is sold for 1955 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_010": {
+  "q": "Aditi bought a sewing machine for 1800 rupees and later sold it at a loss of 20 per cent. For how much did she sell it?",
+  "options": [
+   "360 rupees",
+   "2160 rupees",
+   "1440 rupees",
+   "1780 rupees"
+  ],
+  "hints": [
+   "A loss per cent is worked out on the cost price. Find 20 per cent of 1800 rupees first.",
+   "20 per cent of 1800 rupees is 20 hundredths of it. Then take that away from the cost price.",
+   "A similar one: a loss of 10 per cent on 300 rupees is 30, rupees so the selling price is 270 rupees."
+  ],
+  "steps": [
+   "Loss equals 20 per cent of 1800 equals 360 rupees.",
+   "Selling price equals 1800 minus 360 equals 1440 rupees.",
+   "So it is sold for 1440 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_011": {
+  "q": "Tejas buys a table fan for 2700 rupees. He wants to make a profit of 30 per cent. At what price should he sell it?",
+  "options": [
+   "810 rupees",
+   "1890 rupees",
+   "2730 rupees",
+   "3510 rupees"
+  ],
+  "hints": [
+   "A profit per cent is worked out on the cost price. Find 30 per cent of 2700 rupees first.",
+   "30 per cent of 2700 rupees is 30 hundredths of it. Then add that to the cost price.",
+   "A similar one: a profit of 10 per cent on 300 rupees is 30, rupees so the selling price is 330 rupees."
+  ],
+  "steps": [
+   "Profit equals 30 per cent of 2700 equals 810 rupees.",
+   "Selling price equals 2700 plus 810 equals 3510 rupees.",
+   "So it is sold for 3510 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_012": {
+  "q": "Riya bought a study table for 1300 rupees and later sold it at a loss of 25 per cent. For how much did she sell it?",
+  "options": [
+   "975 rupees",
+   "325 rupees",
+   "1625 rupees",
+   "1275 rupees"
+  ],
+  "hints": [
+   "A loss per cent is worked out on the cost price. Find 25 per cent of 1300 rupees first.",
+   "25 per cent of 1300 rupees is 25 hundredths of it. Then take that away from the cost price.",
+   "A similar one: a loss of 10 per cent on 300 rupees is 30, rupees so the selling price is 270 rupees."
+  ],
+  "steps": [
+   "Loss equals 25 per cent of 1300 equals 325 rupees.",
+   "Selling price equals 1300 minus 325 equals 975 rupees.",
+   "So it is sold for 975 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_013": {
+  "q": "Sana buys a toy train for 1700 rupees. She wants to make a profit of 30 per cent. At what price should she sell it?",
+  "options": [
+   "510 rupees",
+   "2210 rupees",
+   "1190 rupees",
+   "1730 rupees"
+  ],
+  "hints": [
+   "A profit per cent is worked out on the cost price. Find 30 per cent of 1700 rupees first.",
+   "30 per cent of 1700 rupees is 30 hundredths of it. Then add that to the cost price.",
+   "A similar one: a profit of 10 per cent on 300 rupees is 30, rupees so the selling price is 330 rupees."
+  ],
+  "steps": [
+   "Profit equals 30 per cent of 1700 equals 510 rupees.",
+   "Selling price equals 1700 plus 510 equals 2210 rupees.",
+   "So it is sold for 2210 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_014": {
+  "q": "Rohan bought a water cooler for 300 rupees and later sold it at a loss of 15 per cent. For how much did he sell it?",
+  "options": [
+   "45 rupees",
+   "345 rupees",
+   "255 rupees",
+   "285 rupees"
+  ],
+  "hints": [
+   "A loss per cent is worked out on the cost price. Find 15 per cent of 300 rupees first.",
+   "15 per cent of 300 rupees is 15 hundredths of it. Then take that away from the cost price.",
+   "A similar one: a loss of 10 per cent on 300 rupees is 30, rupees so the selling price is 270 rupees."
+  ],
+  "steps": [
+   "Loss equals 15 per cent of 300 equals 45 rupees.",
+   "Selling price equals 300 minus 45 equals 255 rupees.",
+   "So it is sold for 255 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_015": {
+  "q": "Lakshmi buys a bicycle for 2200 rupees. She wants to make a profit of 10 per cent. At what price should she sell it?",
+  "options": [
+   "220 rupees",
+   "1980 rupees",
+   "2210 rupees",
+   "2420 rupees"
+  ],
+  "hints": [
+   "A profit per cent is worked out on the cost price. Find 10 per cent of 2200 rupees first.",
+   "10 per cent of 2200 rupees is 10 hundredths of it. Then add that to the cost price.",
+   "A similar one: a profit of 10 per cent on 300 rupees is 30, rupees so the selling price is 330 rupees."
+  ],
+  "steps": [
+   "Profit equals 10 per cent of 2200 equals 220 rupees.",
+   "Selling price equals 2200 plus 220 equals 2420 rupees.",
+   "So it is sold for 2420 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_016": {
+  "q": "Simran bought a bicycle for 900 rupees and later sold it at a loss of 20 per cent. For how much did she sell it?",
+  "options": [
+   "720 rupees",
+   "180 rupees",
+   "1080 rupees",
+   "880 rupees"
+  ],
+  "hints": [
+   "A loss per cent is worked out on the cost price. Find 20 per cent of 900 rupees first.",
+   "20 per cent of 900 rupees is 20 hundredths of it. Then take that away from the cost price.",
+   "A similar one: a loss of 10 per cent on 300 rupees is 30, rupees so the selling price is 270 rupees."
+  ],
+  "steps": [
+   "Loss equals 20 per cent of 900 equals 180 rupees.",
+   "Selling price equals 900 minus 180 equals 720 rupees.",
+   "So it is sold for 720 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_017": {
+  "q": "By selling a mixer for 780, rupees a shopkeeper makes a profit of 20 per cent. What did the mixer cost him?",
+  "options": [
+   "624 rupees",
+   "936 rupees",
+   "650 rupees",
+   "760 rupees"
+  ],
+  "hints": [
+   "Call the cost price 100 per cent. The selling price is then 120 per cent.",
+   "Cut the cost price into 5 equal pieces of 20 per cent each. The selling price, 780, rupees is 6 of those pieces.",
+   "A similar one: sold for 330 rupees at a profit of 10 per cent: 11 pieces make 330, rupees so one piece is 30 rupees and the cost price is 10 pieces, 300 rupees."
+  ],
+  "steps": [
+   "Cost price equals 100 per cent equals 5 pieces of 20 per cent; selling price equals 6 pieces.",
+   "One piece equals 780 divided by 6 equals 130 rupees.",
+   "Cost price equals 5 times 130 equals 650 rupees.",
+   "So the cost price is 650 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_018": {
+  "q": "A pressure cooker is sold for 1320 rupees at a loss of 20 per cent. What was its cost price?",
+  "options": [
+   "1584 rupees",
+   "1650 rupees",
+   "1056 rupees",
+   "1340 rupees"
+  ],
+  "hints": [
+   "Call the cost price 100 per cent. The selling price is then 80 per cent.",
+   "Cut the cost price into 5 equal pieces of 20 per cent each. The selling price, 1320, rupees is 4 of those pieces.",
+   "A similar one: sold for 270 rupees at a loss of 10 per cent: 9 pieces make 270, rupees so one piece is 30 rupees and the cost price is 10 pieces, 300 rupees."
+  ],
+  "steps": [
+   "Cost price equals 100 per cent equals 5 pieces of 20 per cent; selling price equals 4 pieces.",
+   "One piece equals 1320 divided by 4 equals 330 rupees.",
+   "Cost price equals 5 times 330 equals 1650 rupees.",
+   "So the cost price is 1650 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_019": {
+  "q": "By selling a water cooler for 2340, rupees a shopkeeper makes a profit of 20 per cent. What did the water cooler cost him?",
+  "options": [
+   "1872 rupees",
+   "2808 rupees",
+   "2320 rupees",
+   "1950 rupees"
+  ],
+  "hints": [
+   "Call the cost price 100 per cent. The selling price is then 120 per cent.",
+   "Cut the cost price into 5 equal pieces of 20 per cent each. The selling price, 2340, rupees is 6 of those pieces.",
+   "A similar one: sold for 330 rupees at a profit of 10 per cent: 11 pieces make 330, rupees so one piece is 30 rupees and the cost price is 10 pieces, 300 rupees."
+  ],
+  "steps": [
+   "Cost price equals 100 per cent equals 5 pieces of 20 per cent; selling price equals 6 pieces.",
+   "One piece equals 2340 divided by 6 equals 390 rupees.",
+   "Cost price equals 5 times 390 equals 1950 rupees.",
+   "So the cost price is 1950 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_020": {
+  "q": "A wall clock is sold for 1980 rupees at a loss of 10 per cent. What was its cost price?",
+  "options": [
+   "2200 rupees",
+   "2178 rupees",
+   "1782 rupees",
+   "1990 rupees"
+  ],
+  "hints": [
+   "Call the cost price 100 per cent. The selling price is then 90 per cent.",
+   "Cut the cost price into 10 equal pieces of 10 per cent each. The selling price, 1980, rupees is 9 of those pieces.",
+   "A similar one: sold for 270 rupees at a loss of 10 per cent: 9 pieces make 270, rupees so one piece is 30 rupees and the cost price is 10 pieces, 300 rupees."
+  ],
+  "steps": [
+   "Cost price equals 100 per cent equals 10 pieces of 10 per cent; selling price equals 9 pieces.",
+   "One piece equals 1980 divided by 9 equals 220 rupees.",
+   "Cost price equals 10 times 220 equals 2200 rupees.",
+   "So the cost price is 2200 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_021": {
+  "q": "By selling a toy train for 1140, rupees a shopkeeper makes a profit of 50 per cent. What did the toy train cost him?",
+  "options": [
+   "570 rupees",
+   "1710 rupees",
+   "1090 rupees",
+   "760 rupees"
+  ],
+  "hints": [
+   "Call the cost price 100 per cent. The selling price is then 150 per cent.",
+   "Cut the cost price into 2 equal pieces of 50 per cent each. The selling price, 1140, rupees is 3 of those pieces.",
+   "A similar one: sold for 330 rupees at a profit of 10 per cent: 11 pieces make 330, rupees so one piece is 30 rupees and the cost price is 10 pieces, 300 rupees."
+  ],
+  "steps": [
+   "Cost price equals 100 per cent equals 2 pieces of 50 per cent; selling price equals 3 pieces.",
+   "One piece equals 1140 divided by 3 equals 380 rupees.",
+   "Cost price equals 2 times 380 equals 760 rupees.",
+   "So the cost price is 760 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_022": {
+  "q": "A water cooler is sold for 810 rupees at a loss of 10 per cent. What was its cost price?",
+  "options": [
+   "891 rupees",
+   "729 rupees",
+   "900 rupees",
+   "820 rupees"
+  ],
+  "hints": [
+   "Call the cost price 100 per cent. The selling price is then 90 per cent.",
+   "Cut the cost price into 10 equal pieces of 10 per cent each. The selling price, 810, rupees is 9 of those pieces.",
+   "A similar one: sold for 270 rupees at a loss of 10 per cent: 9 pieces make 270, rupees so one piece is 30 rupees and the cost price is 10 pieces, 300 rupees."
+  ],
+  "steps": [
+   "Cost price equals 100 per cent equals 10 pieces of 10 per cent; selling price equals 9 pieces.",
+   "One piece equals 810 divided by 9 equals 90 rupees.",
+   "Cost price equals 10 times 90 equals 900 rupees.",
+   "So the cost price is 900 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_023": {
+  "q": "By selling a pressure cooker for 990, rupees a shopkeeper makes a profit of 50 per cent. What did the pressure cooker cost him?",
+  "options": [
+   "660 rupees",
+   "495 rupees",
+   "1485 rupees",
+   "940 rupees"
+  ],
+  "hints": [
+   "Call the cost price 100 per cent. The selling price is then 150 per cent.",
+   "Cut the cost price into 2 equal pieces of 50 per cent each. The selling price, 990, rupees is 3 of those pieces.",
+   "A similar one: sold for 330 rupees at a profit of 10 per cent: 11 pieces make 330, rupees so one piece is 30 rupees and the cost price is 10 pieces, 300 rupees."
+  ],
+  "steps": [
+   "Cost price equals 100 per cent equals 2 pieces of 50 per cent; selling price equals 3 pieces.",
+   "One piece equals 990 divided by 3 equals 330 rupees.",
+   "Cost price equals 2 times 330 equals 660 rupees.",
+   "So the cost price is 660 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_024": {
+  "q": "Anjali buys 10 dozen eggs at 120 rupees per dozen and sells them at 12 rupees each. What is her total profit?",
+  "options": [
+   "24 rupees",
+   "240 rupees",
+   "1440 rupees",
+   "1200 rupees"
+  ],
+  "hints": [
+   "Work out the total cost and the total money taken in, then find the difference.",
+   "The cost is 10 times 120 rupees. The number of eggs is 10 times 12, and each sells for 12 rupees.",
+   "A similar one: 2 dozen at 30 rupees a dozen cost 60 rupees. Selling all 24 at 4 rupees each brings 96, rupees so the profit is 36 rupees."
+  ],
+  "steps": [
+   "Cost equals 10 times 120 equals 1200 rupees.",
+   "Number of eggs equals 10 times 12 equals 120; money taken in equals 120 times 12 equals 1440 rupees.",
+   "Profit equals 1440 minus 1200 equals 240 rupees.",
+   "So the total profit is 240 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_025": {
+  "q": "A shopkeeper buys eggs at 300 rupees per dozen and sells them at 40 rupees each. What is his profit per cent?",
+  "options": [
+   "180 per cent",
+   "60 per cent",
+   "37.5 per cent",
+   "160 per cent"
+  ],
+  "hints": [
+   "Compare the same amount: work out what one dozen sells for.",
+   "One dozen sells for 12 times 40 rupees. Find the profit on a dozen and compare it with the 300 rupees it cost.",
+   "A similar one: bought at 24 rupees a dozen and sold at 3 rupees each, a dozen sells for 36, rupees a profit of 12 rupees on 24, rupees which is 50 per cent."
+  ],
+  "steps": [
+   "One dozen sells for 12 times 40 equals 480 rupees.",
+   "Profit on a dozen equals 480 minus 300 equals 180 rupees.",
+   "Profit per cent equals 180 divided by 300 times 100 equals 60.",
+   "So the profit is 60 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_026": {
+  "q": "Simran buys 3 dozen eggs at 96 rupees per dozen and sells them at 12 rupees each. What is her total profit?",
+  "options": [
+   "144 rupees",
+   "48 rupees",
+   "432 rupees",
+   "72 rupees"
+  ],
+  "hints": [
+   "Work out the total cost and the total money taken in, then find the difference.",
+   "The cost is 3 times 96 rupees. The number of eggs is 3 times 12, and each sells for 12 rupees.",
+   "A similar one: 2 dozen at 30 rupees a dozen cost 60 rupees. Selling all 24 at 4 rupees each brings 96, rupees so the profit is 36 rupees."
+  ],
+  "steps": [
+   "Cost equals 3 times 96 equals 288 rupees.",
+   "Number of eggs equals 3 times 12 equals 36; money taken in equals 36 times 12 equals 432 rupees.",
+   "Profit equals 432 minus 288 equals 144 rupees.",
+   "So the total profit is 144 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_027": {
+  "q": "A shopkeeper buys pencils at 180 rupees per dozen and sells them at 24 rupees each. What is his profit per cent?",
+  "options": [
+   "108 per cent",
+   "37.5 per cent",
+   "60 per cent",
+   "160 per cent"
+  ],
+  "hints": [
+   "Compare the same amount: work out what one dozen sells for.",
+   "One dozen sells for 12 times 24 rupees. Find the profit on a dozen and compare it with the 180 rupees it cost.",
+   "A similar one: bought at 24 rupees a dozen and sold at 3 rupees each, a dozen sells for 36, rupees a profit of 12 rupees on 24, rupees which is 50 per cent."
+  ],
+  "steps": [
+   "One dozen sells for 12 times 24 equals 288 rupees.",
+   "Profit on a dozen equals 288 minus 180 equals 108 rupees.",
+   "Profit per cent equals 108 divided by 180 times 100 equals 60.",
+   "So the profit is 60 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_028": {
+  "q": "Tejas buys 10 dozen pencils at 234 rupees per dozen and sells them at 21 rupees each. What is his total profit?",
+  "options": [
+   "18 rupees",
+   "2520 rupees",
+   "2340 rupees",
+   "180 rupees"
+  ],
+  "hints": [
+   "Work out the total cost and the total money taken in, then find the difference.",
+   "The cost is 10 times 234 rupees. The number of pencils is 10 times 12, and each sells for 21 rupees.",
+   "A similar one: 2 dozen at 30 rupees a dozen cost 60 rupees. Selling all 24 at 4 rupees each brings 96, rupees so the profit is 36 rupees."
+  ],
+  "steps": [
+   "Cost equals 10 times 234 equals 2340 rupees.",
+   "Number of pencils equals 10 times 12 equals 120; money taken in equals 120 times 21 equals 2520 rupees.",
+   "Profit equals 2520 minus 2340 equals 180 rupees.",
+   "So the total profit is 180 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_029": {
+  "q": "A shopkeeper buys bananas at 270 rupees per dozen and sells them at 36 rupees each. What is his profit per cent?",
+  "options": [
+   "162 per cent",
+   "60 per cent",
+   "37.5 per cent",
+   "160 per cent"
+  ],
+  "hints": [
+   "Compare the same amount: work out what one dozen sells for.",
+   "One dozen sells for 12 times 36 rupees. Find the profit on a dozen and compare it with the 270 rupees it cost.",
+   "A similar one: bought at 24 rupees a dozen and sold at 3 rupees each, a dozen sells for 36, rupees a profit of 12 rupees on 24, rupees which is 50 per cent."
+  ],
+  "steps": [
+   "One dozen sells for 12 times 36 equals 432 rupees.",
+   "Profit on a dozen equals 432 minus 270 equals 162 rupees.",
+   "Profit per cent equals 162 divided by 270 times 100 equals 60.",
+   "So the profit is 60 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_030": {
+  "q": "Kavya buys 5 dozen pencils at 198 rupees per dozen and sells them at 20 rupees each. What is her total profit?",
+  "options": [
+   "210 rupees",
+   "42 rupees",
+   "1200 rupees",
+   "10 rupees"
+  ],
+  "hints": [
+   "Work out the total cost and the total money taken in, then find the difference.",
+   "The cost is 5 times 198 rupees. The number of pencils is 5 times 12, and each sells for 20 rupees.",
+   "A similar one: 2 dozen at 30 rupees a dozen cost 60 rupees. Selling all 24 at 4 rupees each brings 96, rupees so the profit is 36 rupees."
+  ],
+  "steps": [
+   "Cost equals 5 times 198 equals 990 rupees.",
+   "Number of pencils equals 5 times 12 equals 60; money taken in equals 60 times 20 equals 1200 rupees.",
+   "Profit equals 1200 minus 990 equals 210 rupees.",
+   "So the total profit is 210 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_031": {
+  "q": "Neha buys a radio and a fan for 400 rupees each. She sells the radio at a profit of 10 per cent and the fan at a loss of 15 per cent. How much does she get for the two altogether?",
+  "options": [
+   "800 rupees",
+   "900 rupees",
+   "780 rupees",
+   "795 rupees"
+  ],
+  "hints": [
+   "Both cost the same, 400 rupees. Work out the profit on one and the loss on the other.",
+   "The profit is 10 per cent of 400 rupees and the loss is 15 per cent of 400 rupees.",
+   "A similar one: two things at 500 rupees each, 10 per cent profit on one 50 rupees and 20 per cent loss on the other 100 rupees: they bring 550 rupees and 400, rupees a loss of 50 rupees overall."
+  ],
+  "steps": [
+   "Profit equals 10 per cent of 400 equals 40, rupees so the first sells for 400 plus 40 equals 440 rupees.",
+   "Loss equals 15 per cent of 400 equals 60, rupees so the second sells for 400 minus 60 equals 340 rupees.",
+   "Altogether equals 440 plus 340 equals 780 rupees.",
+   "So she gets 780 rupees altogether."
+  ]
+ },
+ "G5B_PROFITLOSS_032": {
+  "q": "Manoj buys a radio and a fan for 2200 rupees each. He sells the radio at a profit of 15 per cent and the fan at a loss of 10 per cent. What is his overall profit or loss?",
+  "options": [
+   "Loss of 110 rupees",
+   "Profit of 5 rupees",
+   "Profit of 330 rupees",
+   "Profit of 110 rupees"
+  ],
+  "hints": [
+   "Both cost the same, 2200 rupees. Work out the profit on one and the loss on the other.",
+   "The profit is 15 per cent of 2200 rupees and the loss is 10 per cent of 2200 rupees.",
+   "A similar one: two things at 500 rupees each, 10 per cent profit on one 50 rupees and 20 per cent loss on the other 100 rupees: they bring 550 rupees and 400, rupees a loss of 50 rupees overall."
+  ],
+  "steps": [
+   "Profit equals 15 per cent of 2200 equals 330, rupees so the first sells for 2200 plus 330 equals 2530 rupees.",
+   "Loss equals 10 per cent of 2200 equals 220, rupees so the second sells for 2200 minus 220 equals 1980 rupees.",
+   "Overall: 330 minus 220 equals 110 rupees.",
+   "So there is a profit of 110 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_033": {
+  "q": "Tanvi buys a cupboard and a bed for 1200 rupees each. She sells the cupboard at a profit of 10 per cent and the bed at a loss of 5 per cent. How much does she get for the two altogether?",
+  "options": [
+   "2400 rupees",
+   "2580 rupees",
+   "2405 rupees",
+   "2460 rupees"
+  ],
+  "hints": [
+   "Both cost the same, 1200 rupees. Work out the profit on one and the loss on the other.",
+   "The profit is 10 per cent of 1200 rupees and the loss is 5 per cent of 1200 rupees.",
+   "A similar one: two things at 500 rupees each, 10 per cent profit on one 50 rupees and 20 per cent loss on the other 100 rupees: they bring 550 rupees and 400, rupees a loss of 50 rupees overall."
+  ],
+  "steps": [
+   "Profit equals 10 per cent of 1200 equals 120, rupees so the first sells for 1200 plus 120 equals 1320 rupees.",
+   "Loss equals 5 per cent of 1200 equals 60, rupees so the second sells for 1200 minus 60 equals 1140 rupees.",
+   "Altogether equals 1320 plus 1140 equals 2460 rupees.",
+   "So she gets 2460 rupees altogether."
+  ]
+ },
+ "G5B_PROFITLOSS_034": {
+  "q": "Yash buys a radio and a fan for 800 rupees each. He sells the radio at a profit of 25 per cent and the fan at a loss of 5 per cent. What is his overall profit or loss?",
+  "options": [
+   "Loss of 160 rupees",
+   "Profit of 160 rupees",
+   "Profit of 20 rupees",
+   "Profit of 200 rupees"
+  ],
+  "hints": [
+   "Both cost the same, 800 rupees. Work out the profit on one and the loss on the other.",
+   "The profit is 25 per cent of 800 rupees and the loss is 5 per cent of 800 rupees.",
+   "A similar one: two things at 500 rupees each, 10 per cent profit on one 50 rupees and 20 per cent loss on the other 100 rupees: they bring 550 rupees and 400, rupees a loss of 50 rupees overall."
+  ],
+  "steps": [
+   "Profit equals 25 per cent of 800 equals 200, rupees so the first sells for 800 plus 200 equals 1000 rupees.",
+   "Loss equals 5 per cent of 800 equals 40, rupees so the second sells for 800 minus 40 equals 760 rupees.",
+   "Overall: 200 minus 40 equals 160 rupees.",
+   "So there is a profit of 160 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_035": {
+  "q": "Gaurav buys a cupboard and a bed for 900 rupees each. He sells the cupboard at a profit of 25 per cent and the bed at a loss of 5 per cent. How much does he get for the two altogether?",
+  "options": [
+   "1980 rupees",
+   "1800 rupees",
+   "2070 rupees",
+   "1820 rupees"
+  ],
+  "hints": [
+   "Both cost the same, 900 rupees. Work out the profit on one and the loss on the other.",
+   "The profit is 25 per cent of 900 rupees and the loss is 5 per cent of 900 rupees.",
+   "A similar one: two things at 500 rupees each, 10 per cent profit on one 50 rupees and 20 per cent loss on the other 100 rupees: they bring 550 rupees and 400, rupees a loss of 50 rupees overall."
+  ],
+  "steps": [
+   "Profit equals 25 per cent of 900 equals 225, rupees so the first sells for 900 plus 225 equals 1125 rupees.",
+   "Loss equals 5 per cent of 900 equals 45, rupees so the second sells for 900 minus 45 equals 855 rupees.",
+   "Altogether equals 1125 plus 855 equals 1980 rupees.",
+   "So he gets 1980 rupees altogether."
+  ]
+ },
+ "G5B_PROFITLOSS_036": {
+  "q": "Farhan buys a radio and a fan for 1300 rupees each. He sells the radio at a profit of 10 per cent and the fan at a loss of 20 per cent. What is his overall profit or loss?",
+  "options": [
+   "Profit of 130 rupees",
+   "Loss of 10 rupees",
+   "Loss of 130 rupees",
+   "Loss of 260 rupees"
+  ],
+  "hints": [
+   "Both cost the same, 1300 rupees. Work out the profit on one and the loss on the other.",
+   "The profit is 10 per cent of 1300 rupees and the loss is 20 per cent of 1300 rupees.",
+   "A similar one: two things at 500 rupees each, 10 per cent profit on one 50 rupees and 20 per cent loss on the other 100 rupees: they bring 550 rupees and 400, rupees a loss of 50 rupees overall."
+  ],
+  "steps": [
+   "Profit equals 10 per cent of 1300 equals 130, rupees so the first sells for 1300 plus 130 equals 1430 rupees.",
+   "Loss equals 20 per cent of 1300 equals 260, rupees so the second sells for 1300 minus 260 equals 1040 rupees.",
+   "Overall: 260 minus 130 equals 130 rupees.",
+   "So there is a loss of 130 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_037": {
+  "q": "Meera buys a radio and a fan for 600 rupees each. She sells the radio at a profit of 30 per cent and the fan at a loss of 25 per cent. How much does she get for the two altogether?",
+  "options": [
+   "1200 rupees",
+   "1530 rupees",
+   "1230 rupees",
+   "1205 rupees"
+  ],
+  "hints": [
+   "Both cost the same, 600 rupees. Work out the profit on one and the loss on the other.",
+   "The profit is 30 per cent of 600 rupees and the loss is 25 per cent of 600 rupees.",
+   "A similar one: two things at 500 rupees each, 10 per cent profit on one 50 rupees and 20 per cent loss on the other 100 rupees: they bring 550 rupees and 400, rupees a loss of 50 rupees overall."
+  ],
+  "steps": [
+   "Profit equals 30 per cent of 600 equals 180, rupees so the first sells for 600 plus 180 equals 780 rupees.",
+   "Loss equals 25 per cent of 600 equals 150, rupees so the second sells for 600 minus 150 equals 450 rupees.",
+   "Altogether equals 780 plus 450 equals 1230 rupees.",
+   "So she gets 1230 rupees altogether."
+  ]
+ },
+ "G5B_PROFITLOSS_038": {
+  "q": "A table fan is marked at 400 rupees. The shop gives a discount of 5 per cent. How much does Rahul pay for it?",
+  "options": [
+   "20 rupees",
+   "395 rupees",
+   "420 rupees",
+   "380 rupees"
+  ],
+  "hints": [
+   "A discount is always a per cent of the marked price.",
+   "Find 5 per cent of 400, rupees then take it away from 400 rupees.",
+   "A similar one: 10 per cent off a marked price of 400 rupees is 40 rupees off, so the price is 360 rupees."
+  ],
+  "steps": [
+   "Discount equals 5 per cent of 400 equals 20 rupees.",
+   "Price paid equals 400 minus 20 equals 380 rupees.",
+   "So Rahul pays 380 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_039": {
+  "q": "A study table marked at 3000 rupees is sold for 2550 rupees. What discount per cent is given?",
+  "options": [
+   "450 per cent",
+   "15 per cent",
+   "85 per cent",
+   "30 per cent"
+  ],
+  "hints": [
+   "First find the discount in rupees: the marked price take away the price paid.",
+   "The discount is 3000 rupees minus 2550 rupees. Then compare it with 3000 rupees.",
+   "A similar one: 10 per cent off a marked price of 400 rupees is 40 rupees off, so the price is 360 rupees."
+  ],
+  "steps": [
+   "Discount equals 3000 minus 2550 equals 450 rupees.",
+   "Discount per cent equals 450 divided by 3000 times 100 equals 15.",
+   "So the discount is 15 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_040": {
+  "q": "A bicycle is marked at 1200 rupees. The shop gives a discount of 20 per cent. How much does Aarav pay for it?",
+  "options": [
+   "960 rupees",
+   "240 rupees",
+   "1180 rupees",
+   "1440 rupees"
+  ],
+  "hints": [
+   "A discount is always a per cent of the marked price.",
+   "Find 20 per cent of 1200, rupees then take it away from 1200 rupees.",
+   "A similar one: 10 per cent off a marked price of 400 rupees is 40 rupees off, so the price is 360 rupees."
+  ],
+  "steps": [
+   "Discount equals 20 per cent of 1200 equals 240 rupees.",
+   "Price paid equals 1200 minus 240 equals 960 rupees.",
+   "So Aarav pays 960 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_041": {
+  "q": "A chair marked at 2800 rupees is sold for 2660 rupees. What discount per cent is given?",
+  "options": [
+   "140 per cent",
+   "95 per cent",
+   "5 per cent",
+   "10 per cent"
+  ],
+  "hints": [
+   "First find the discount in rupees: the marked price take away the price paid.",
+   "The discount is 2800 rupees minus 2660 rupees. Then compare it with 2800 rupees.",
+   "A similar one: 10 per cent off a marked price of 400 rupees is 40 rupees off, so the price is 360 rupees."
+  ],
+  "steps": [
+   "Discount equals 2800 minus 2660 equals 140 rupees.",
+   "Discount per cent equals 140 divided by 2800 times 100 equals 5.",
+   "So the discount is 5 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_042": {
+  "q": "A pressure cooker is marked at 1500 rupees. The shop gives a discount of 25 per cent. How much does Dev pay for it?",
+  "options": [
+   "1125 rupees",
+   "375 rupees",
+   "1475 rupees",
+   "1875 rupees"
+  ],
+  "hints": [
+   "A discount is always a per cent of the marked price.",
+   "Find 25 per cent of 1500, rupees then take it away from 1500 rupees.",
+   "A similar one: 10 per cent off a marked price of 400 rupees is 40 rupees off, so the price is 360 rupees."
+  ],
+  "steps": [
+   "Discount equals 25 per cent of 1500 equals 375 rupees.",
+   "Price paid equals 1500 minus 375 equals 1125 rupees.",
+   "So Dev pays 1125 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_043": {
+  "q": "A bicycle marked at 4000 rupees is sold for 2800 rupees. What discount per cent is given?",
+  "options": [
+   "1200 per cent",
+   "30 per cent",
+   "70 per cent",
+   "60 per cent"
+  ],
+  "hints": [
+   "First find the discount in rupees: the marked price take away the price paid.",
+   "The discount is 4000 rupees minus 2800 rupees. Then compare it with 4000 rupees.",
+   "A similar one: 10 per cent off a marked price of 400 rupees is 40 rupees off, so the price is 360 rupees."
+  ],
+  "steps": [
+   "Discount equals 4000 minus 2800 equals 1200 rupees.",
+   "Discount per cent equals 1200 divided by 4000 times 100 equals 30.",
+   "So the discount is 30 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_044": {
+  "q": "A water cooler is marked at 4100 rupees. The shop gives a discount of 10 per cent. How much does Karan pay for it?",
+  "options": [
+   "410 rupees",
+   "4090 rupees",
+   "4510 rupees",
+   "3690 rupees"
+  ],
+  "hints": [
+   "A discount is always a per cent of the marked price.",
+   "Find 10 per cent of 4100, rupees then take it away from 4100 rupees.",
+   "A similar one: 10 per cent off a marked price of 400 rupees is 40 rupees off, so the price is 360 rupees."
+  ],
+  "steps": [
+   "Discount equals 10 per cent of 4100 equals 410 rupees.",
+   "Price paid equals 4100 minus 410 equals 3690 rupees.",
+   "So Karan pays 3690 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_045": {
+  "q": "A mixer marked at 500 rupees is sold for 425 rupees. What discount per cent is given?",
+  "options": [
+   "15 per cent",
+   "75 per cent",
+   "85 per cent",
+   "30 per cent"
+  ],
+  "hints": [
+   "First find the discount in rupees: the marked price take away the price paid.",
+   "The discount is 500 rupees minus 425 rupees. Then compare it with 500 rupees.",
+   "A similar one: 10 per cent off a marked price of 400 rupees is 40 rupees off, so the price is 360 rupees."
+  ],
+  "steps": [
+   "Discount equals 500 minus 425 equals 75 rupees.",
+   "Discount per cent equals 75 divided by 500 times 100 equals 15.",
+   "So the discount is 15 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_046": {
+  "q": "Imran buys a used sewing machine for 7300 rupees and spends 500 rupees on repairs. He sells it for 9750 rupees. What is his profit per cent?",
+  "options": [
+   "1950 per cent",
+   "20 per cent",
+   "25 per cent",
+   "125 per cent"
+  ],
+  "hints": [
+   "The cost price is everything he spent: the price and the repairs together.",
+   "The cost price is 7300 rupees plus 500 rupees. Find the profit, then how much that is for every 100 rupees of the cost price.",
+   "A similar one: bought for 250, rupees 50 rupees on repairs, sold for 360 rupees: the cost is 300, rupees the profit 60, rupees which is 20 rupees on each hundred, so 20 per cent."
+  ],
+  "steps": [
+   "Cost price equals 7300 plus 500 equals 7800 rupees.",
+   "Profit equals 9750 minus 7800 equals 1950 rupees.",
+   "Profit per cent equals 1950 divided by 78 equals 25 the cost price has 78 hundreds.",
+   "So the profit is 25 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_047": {
+  "q": "Kabir buys an old cycle for 6400 rupees and spends 1400 rupees on repairs. At what price must he sell it to make a profit of 40 per cent?",
+  "options": [
+   "8960 rupees",
+   "10360 rupees",
+   "7840 rupees",
+   "10920 rupees"
+  ],
+  "hints": [
+   "The cost price is everything he spent: the price and the repairs together.",
+   "The cost price is 6400 rupees plus 1400 rupees. Find 40 per cent of it and add that on.",
+   "A similar one: bought for 250 rupees with 50 rupees of repairs costs 300 rupees. For a 20 per cent profit, add 60 rupees: sell for 360 rupees."
+  ],
+  "steps": [
+   "Cost price equals 6400 plus 1400 equals 7800 rupees.",
+   "Profit equals 40 per cent of 7800 equals 3120 rupees.",
+   "Selling price equals 7800 plus 3120 equals 10920 rupees.",
+   "So he must sell it for 10920 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_048": {
+  "q": "Gaurav buys an old almirah for 4500 rupees and spends 600 rupees on repairs. He sells it for 6375 rupees. What is his profit per cent?",
+  "options": [
+   "1275 per cent",
+   "25 per cent",
+   "20 per cent",
+   "125 per cent"
+  ],
+  "hints": [
+   "The cost price is everything he spent: the price and the repairs together.",
+   "The cost price is 4500 rupees plus 600 rupees. Find the profit, then how much that is for every 100 rupees of the cost price.",
+   "A similar one: bought for 250, rupees 50 rupees on repairs, sold for 360 rupees: the cost is 300, rupees the profit 60, rupees which is 20 rupees on each hundred, so 20 per cent."
+  ],
+  "steps": [
+   "Cost price equals 4500 plus 600 equals 5100 rupees.",
+   "Profit equals 6375 minus 5100 equals 1275 rupees.",
+   "Profit per cent equals 1275 divided by 51 equals 25 the cost price has 51 hundreds.",
+   "So the profit is 25 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_049": {
+  "q": "Sameer buys an old almirah for 6000 rupees and spends 1100 rupees on repairs. At what price must he sell it to make a profit of 5 per cent?",
+  "options": [
+   "6300 rupees",
+   "7455 rupees",
+   "7400 rupees",
+   "7105 rupees"
+  ],
+  "hints": [
+   "The cost price is everything he spent: the price and the repairs together.",
+   "The cost price is 6000 rupees plus 1100 rupees. Find 5 per cent of it and add that on.",
+   "A similar one: bought for 250 rupees with 50 rupees of repairs costs 300 rupees. For a 20 per cent profit, add 60 rupees: sell for 360 rupees."
+  ],
+  "steps": [
+   "Cost price equals 6000 plus 1100 equals 7100 rupees.",
+   "Profit equals 5 per cent of 7100 equals 355 rupees.",
+   "Selling price equals 7100 plus 355 equals 7455 rupees.",
+   "So he must sell it for 7455 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_050": {
+  "q": "Zoya buys a second-hand fridge for 5500 rupees and spends 800 rupees on repairs. She sells it for 6930 rupees. What is her profit per cent?",
+  "options": [
+   "26 per cent",
+   "630 per cent",
+   "10 per cent",
+   "110 per cent"
+  ],
+  "hints": [
+   "The cost price is everything she spent: the price and the repairs together.",
+   "The cost price is 5500 rupees plus 800 rupees. Find the profit, then how much that is for every 100 rupees of the cost price.",
+   "A similar one: bought for 250, rupees 50 rupees on repairs, sold for 360 rupees: the cost is 300, rupees the profit 60, rupees which is 20 rupees on each hundred, so 20 per cent."
+  ],
+  "steps": [
+   "Cost price equals 5500 plus 800 equals 6300 rupees.",
+   "Profit equals 6930 minus 6300 equals 630 rupees.",
+   "Profit per cent equals 630 divided by 63 equals 10 the cost price has 63 hundreds.",
+   "So the profit is 10 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_051": {
+  "q": "Vivaan buys a second-hand fridge for 5500 rupees and spends 300 rupees on repairs. At what price must he sell it to make a profit of 5 per cent?",
+  "options": [
+   "5775 rupees",
+   "6075 rupees",
+   "5805 rupees",
+   "6090 rupees"
+  ],
+  "hints": [
+   "The cost price is everything he spent: the price and the repairs together.",
+   "The cost price is 5500 rupees plus 300 rupees. Find 5 per cent of it and add that on.",
+   "A similar one: bought for 250 rupees with 50 rupees of repairs costs 300 rupees. For a 20 per cent profit, add 60 rupees: sell for 360 rupees."
+  ],
+  "steps": [
+   "Cost price equals 5500 plus 300 equals 5800 rupees.",
+   "Profit equals 5 per cent of 5800 equals 290 rupees.",
+   "Selling price equals 5800 plus 290 equals 6090 rupees.",
+   "So he must sell it for 6090 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_052": {
+  "q": "Aarav buys a second-hand fridge for 5900 rupees and spends 700 rupees on repairs. He sells it for 8250 rupees. What is his profit per cent?",
+  "options": [
+   "25 per cent",
+   "1650 per cent",
+   "20 per cent",
+   "125 per cent"
+  ],
+  "hints": [
+   "The cost price is everything he spent: the price and the repairs together.",
+   "The cost price is 5900 rupees plus 700 rupees. Find the profit, then how much that is for every 100 rupees of the cost price.",
+   "A similar one: bought for 250, rupees 50 rupees on repairs, sold for 360 rupees: the cost is 300, rupees the profit 60, rupees which is 20 rupees on each hundred, so 20 per cent."
+  ],
+  "steps": [
+   "Cost price equals 5900 plus 700 equals 6600 rupees.",
+   "Profit equals 8250 minus 6600 equals 1650 rupees.",
+   "Profit per cent equals 1650 divided by 66 equals 25 the cost price has 66 hundreds.",
+   "So the profit is 25 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_053": {
+  "q": "A shopkeeper buys 108 candles at 5 rupees each and sells them at 3 for 28 rupees. What is his total profit?",
+  "options": [
+   "1008 rupees",
+   "13 rupees",
+   "2484 rupees",
+   "468 rupees"
+  ],
+  "hints": [
+   "Work out the total cost, and the total money taken in, then find the difference.",
+   "The cost is 108 times 5 rupees. The candles are sold in groups of 3, so there are 108 divided by 3 groups at 28 rupees a group.",
+   "A similar one: 60 pens at 2 rupees each cost 120 rupees. Sold at 3 for 8, rupees that is 20 groups, 160, rupees so the profit is 40 rupees."
+  ],
+  "steps": [
+   "Cost equals 108 times 5 equals 540 rupees.",
+   "Groups of 3: 108 divided by 3 equals 36; money in equals 36 times 28 equals 1008 rupees.",
+   "Profit equals 1008 minus 540 equals 468 rupees.",
+   "So the total profit is 468 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_054": {
+  "q": "Pranav buys apples at 2 for 5 rupees and sells them at 2 for 6 rupees. How much profit does he make on 48 apples?",
+  "options": [
+   "24 rupees",
+   "144 rupees",
+   "120 rupees",
+   "1 rupees"
+  ],
+  "hints": [
+   "Find what all 48 cost, and what all 48 are sold for.",
+   "Buying: 48 divided by 2 groups at 5 rupees. Selling: 48 divided by 2 groups at 6 rupees.",
+   "A similar one: 30 lemons bought at 5 for 6 rupees cost 6 times 6 equals 36, rupees and sold at 3 for 5 rupees bring 10 times 5 equals 50, rupees a profit of 14 rupees."
+  ],
+  "steps": [
+   "Cost: 48 divided by 2 equals 24 groups, 24 times 5 equals 120 rupees.",
+   "Money in: 48 divided by 2 equals 24 groups, 24 times 6 equals 144 rupees.",
+   "Profit equals 144 minus 120 equals 24 rupees.",
+   "So the profit is 24 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_055": {
+  "q": "A shopkeeper buys 120 candles at 5 rupees each and sells them at 5 for 47 rupees. What is his total profit?",
+  "options": [
+   "1128 rupees",
+   "528 rupees",
+   "22 rupees",
+   "5040 rupees"
+  ],
+  "hints": [
+   "Work out the total cost, and the total money taken in, then find the difference.",
+   "The cost is 120 times 5 rupees. The candles are sold in groups of 5, so there are 120 divided by 5 groups at 47 rupees a group.",
+   "A similar one: 60 pens at 2 rupees each cost 120 rupees. Sold at 3 for 8, rupees that is 20 groups, 160, rupees so the profit is 40 rupees."
+  ],
+  "steps": [
+   "Cost equals 120 times 5 equals 600 rupees.",
+   "Groups of 5: 120 divided by 5 equals 24; money in equals 24 times 47 equals 1128 rupees.",
+   "Profit equals 1128 minus 600 equals 528 rupees.",
+   "So the total profit is 528 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_056": {
+  "q": "Nandini buys oranges at 4 for 10 rupees and sells them at 3 for 12 rupees. How much profit does she make on 60 oranges?",
+  "options": [
+   "240 rupees",
+   "150 rupees",
+   "90 rupees",
+   "2 rupees"
+  ],
+  "hints": [
+   "Find what all 60 cost, and what all 60 are sold for.",
+   "Buying: 60 divided by 4 groups at 10 rupees. Selling: 60 divided by 3 groups at 12 rupees.",
+   "A similar one: 30 lemons bought at 5 for 6 rupees cost 6 times 6 equals 36, rupees and sold at 3 for 5 rupees bring 10 times 5 equals 50, rupees a profit of 14 rupees."
+  ],
+  "steps": [
+   "Cost: 60 divided by 4 equals 15 groups, 15 times 10 equals 150 rupees.",
+   "Money in: 60 divided by 3 equals 20 groups, 20 times 12 equals 240 rupees.",
+   "Profit equals 240 minus 150 equals 90 rupees.",
+   "So the profit is 90 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_057": {
+  "q": "A shopkeeper buys 108 candles at 4 rupees each and sells them at 4 for 18 rupees. What is his total profit?",
+  "options": [
+   "486 rupees",
+   "2 rupees",
+   "54 rupees",
+   "1512 rupees"
+  ],
+  "hints": [
+   "Work out the total cost, and the total money taken in, then find the difference.",
+   "The cost is 108 times 4 rupees. The candles are sold in groups of 4, so there are 108 divided by 4 groups at 18 rupees a group.",
+   "A similar one: 60 pens at 2 rupees each cost 120 rupees. Sold at 3 for 8, rupees that is 20 groups, 160, rupees so the profit is 40 rupees."
+  ],
+  "steps": [
+   "Cost equals 108 times 4 equals 432 rupees.",
+   "Groups of 4: 108 divided by 4 equals 27; money in equals 27 times 18 equals 486 rupees.",
+   "Profit equals 486 minus 432 equals 54 rupees.",
+   "So the total profit is 54 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_058": {
+  "q": "Anjali buys lemons at 4 for 10 rupees and sells them at 3 for 9 rupees. How much profit does she make on 240 lemons?",
+  "options": [
+   "720 rupees",
+   "120 rupees",
+   "600 rupees",
+   "1 rupees"
+  ],
+  "hints": [
+   "Find what all 240 cost, and what all 240 are sold for.",
+   "Buying: 240 divided by 4 groups at 10 rupees. Selling: 240 divided by 3 groups at 9 rupees.",
+   "A similar one: 30 lemons bought at 5 for 6 rupees cost 6 times 6 equals 36, rupees and sold at 3 for 5 rupees bring 10 times 5 equals 50, rupees a profit of 14 rupees."
+  ],
+  "steps": [
+   "Cost: 240 divided by 4 equals 60 groups, 60 times 10 equals 600 rupees.",
+   "Money in: 240 divided by 3 equals 80 groups, 80 times 9 equals 720 rupees.",
+   "Profit equals 720 minus 600 equals 120 rupees.",
+   "So the profit is 120 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_059": {
+  "q": "A shopkeeper buys 204 balloons at 8 rupees each and sells them at 3 for 47 rupees. What is his total profit?",
+  "options": [
+   "1564 rupees",
+   "3196 rupees",
+   "23 rupees",
+   "7956 rupees"
+  ],
+  "hints": [
+   "Work out the total cost, and the total money taken in, then find the difference.",
+   "The cost is 204 times 8 rupees. The balloons are sold in groups of 3, so there are 204 divided by 3 groups at 47 rupees a group.",
+   "A similar one: 60 pens at 2 rupees each cost 120 rupees. Sold at 3 for 8, rupees that is 20 groups, 160, rupees so the profit is 40 rupees."
+  ],
+  "steps": [
+   "Cost equals 204 times 8 equals 1632 rupees.",
+   "Groups of 3: 204 divided by 3 equals 68; money in equals 68 times 47 equals 3196 rupees.",
+   "Profit equals 3196 minus 1632 equals 1564 rupees.",
+   "So the total profit is 1564 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_060": {
+  "q": "Shreya buys guavas at 2 for 5 rupees and sells them at 3 for 9 rupees. How much profit does she make on 240 guavas?",
+  "options": [
+   "720 rupees",
+   "600 rupees",
+   "4 rupees",
+   "120 rupees"
+  ],
+  "hints": [
+   "Find what all 240 cost, and what all 240 are sold for.",
+   "Buying: 240 divided by 2 groups at 5 rupees. Selling: 240 divided by 3 groups at 9 rupees.",
+   "A similar one: 30 lemons bought at 5 for 6 rupees cost 6 times 6 equals 36, rupees and sold at 3 for 5 rupees bring 10 times 5 equals 50, rupees a profit of 14 rupees."
+  ],
+  "steps": [
+   "Cost: 240 divided by 2 equals 120 groups, 120 times 5 equals 600 rupees.",
+   "Money in: 240 divided by 3 equals 80 groups, 80 times 9 equals 720 rupees.",
+   "Profit equals 720 minus 600 equals 120 rupees.",
+   "So the profit is 120 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_061": {
+  "q": "By selling a water cooler for 2610, rupees a shopkeeper loses 10 per cent. At what price should he sell it to gain 10 per cent?",
+  "options": [
+   "2900 rupees",
+   "3190 rupees",
+   "2871 rupees",
+   "3132 rupees"
+  ],
+  "hints": [
+   "First find the cost price. Call it 100 per cent; 2610 rupees is then 90 per cent.",
+   "Cut the cost price into 10 pieces of 10 per cent. 2610 rupees is 9 pieces. Then add 10 per cent of the cost price.",
+   "A similar one: selling for 90 rupees at a loss of 10 per cent means 90 rupees is 9 pieces of 10, rupees so the cost price is 100 rupees. To gain 20 per cent, sell for 120 rupees."
+  ],
+  "steps": [
+   "2610 rupees is 9 pieces of 10 per cent of the cost price, so one piece equals 2610 divided by 9 equals 290 rupees.",
+   "Cost price equals 10 times 290 equals 2900 rupees.",
+   "Gain equals 10 per cent of 2900 equals 290 rupees; new selling price equals 2900 plus 290 equals 3190 rupees.",
+   "So he should sell it for 3190 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_062": {
+  "q": "By selling a toy train for 775, rupees a shopkeeper gains 25 per cent. At what price should he sell it to gain 50 per cent?",
+  "options": [
+   "620 rupees",
+   "1162.5 rupees",
+   "930 rupees",
+   "968.75 rupees"
+  ],
+  "hints": [
+   "First find the cost price. Call it 100 per cent; 775 rupees is then 125 per cent.",
+   "Cut the cost price into 4 pieces of 25 per cent. 775 rupees is 5 pieces. Then add 50 per cent of the cost price.",
+   "A similar one: selling for 90 rupees at a loss of 10 per cent means 90 rupees is 9 pieces of 10, rupees so the cost price is 100 rupees. To gain 20 per cent, sell for 120 rupees."
+  ],
+  "steps": [
+   "775 rupees is 5 pieces of 25 per cent of the cost price, so one piece equals 775 divided by 5 equals 155 rupees.",
+   "Cost price equals 4 times 155 equals 620 rupees.",
+   "Gain equals 50 per cent of 620 equals 310 rupees; new selling price equals 620 plus 310 equals 930 rupees.",
+   "So he should sell it for 930 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_063": {
+  "q": "By selling a radio for 1710, rupees a shopkeeper loses 10 per cent. At what price should he sell it to gain 25 per cent?",
+  "options": [
+   "1900 rupees",
+   "2137.5 rupees",
+   "2308.5 rupees",
+   "2375 rupees"
+  ],
+  "hints": [
+   "First find the cost price. Call it 100 per cent; 1710 rupees is then 90 per cent.",
+   "Cut the cost price into 10 pieces of 10 per cent. 1710 rupees is 9 pieces. Then add 25 per cent of the cost price.",
+   "A similar one: selling for 90 rupees at a loss of 10 per cent means 90 rupees is 9 pieces of 10, rupees so the cost price is 100 rupees. To gain 20 per cent, sell for 120 rupees."
+  ],
+  "steps": [
+   "1710 rupees is 9 pieces of 10 per cent of the cost price, so one piece equals 1710 divided by 9 equals 190 rupees.",
+   "Cost price equals 10 times 190 equals 1900 rupees.",
+   "Gain equals 25 per cent of 1900 equals 475 rupees; new selling price equals 1900 plus 475 equals 2375 rupees.",
+   "So he should sell it for 2375 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_064": {
+  "q": "By selling a pressure cooker for 1450, rupees a shopkeeper gains 25 per cent. At what price should he sell it to gain 40 per cent?",
+  "options": [
+   "1624 rupees",
+   "1160 rupees",
+   "2030 rupees",
+   "1667.5 rupees"
+  ],
+  "hints": [
+   "First find the cost price. Call it 100 per cent; 1450 rupees is then 125 per cent.",
+   "Cut the cost price into 4 pieces of 25 per cent. 1450 rupees is 5 pieces. Then add 40 per cent of the cost price.",
+   "A similar one: selling for 90 rupees at a loss of 10 per cent means 90 rupees is 9 pieces of 10, rupees so the cost price is 100 rupees. To gain 20 per cent, sell for 120 rupees."
+  ],
+  "steps": [
+   "1450 rupees is 5 pieces of 25 per cent of the cost price, so one piece equals 1450 divided by 5 equals 290 rupees.",
+   "Cost price equals 4 times 290 equals 1160 rupees.",
+   "Gain equals 40 per cent of 1160 equals 464 rupees; new selling price equals 1160 plus 464 equals 1624 rupees.",
+   "So he should sell it for 1624 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_065": {
+  "q": "By selling a toy train for 495, rupees a shopkeeper loses 25 per cent. At what price should he sell it to gain 25 per cent?",
+  "options": [
+   "660 rupees",
+   "618.75 rupees",
+   "825 rupees",
+   "742.5 rupees"
+  ],
+  "hints": [
+   "First find the cost price. Call it 100 per cent; 495 rupees is then 75 per cent.",
+   "Cut the cost price into 4 pieces of 25 per cent. 495 rupees is 3 pieces. Then add 25 per cent of the cost price.",
+   "A similar one: selling for 90 rupees at a loss of 10 per cent means 90 rupees is 9 pieces of 10, rupees so the cost price is 100 rupees. To gain 20 per cent, sell for 120 rupees."
+  ],
+  "steps": [
+   "495 rupees is 3 pieces of 25 per cent of the cost price, so one piece equals 495 divided by 3 equals 165 rupees.",
+   "Cost price equals 4 times 165 equals 660 rupees.",
+   "Gain equals 25 per cent of 660 equals 165 rupees; new selling price equals 660 plus 165 equals 825 rupees.",
+   "So he should sell it for 825 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_066": {
+  "q": "When a mixer is sold for 510, rupees there is a loss. When it is sold for 790, rupees the profit is equal to that loss. What is the cost price?",
+  "options": [
+   "280 rupees",
+   "1300 rupees",
+   "140 rupees",
+   "650 rupees"
+  ],
+  "hints": [
+   "The cost price lies between the two selling prices. The gap between them is the loss and the profit together.",
+   "The gap is 790 rupees minus 510 rupees. It is made of the loss and the profit: two equal parts.",
+   "A similar one: sold for 80 rupees is a loss, sold for 110 rupees is a profit twice the loss. The gap of 30 rupees is 3 parts, so the loss is 10 rupees and the cost price 90 rupees."
+  ],
+  "steps": [
+   "Gap between the prices equals 790 minus 510 equals 280 rupees equals loss plus profit.",
+   "The gap is 2 equal parts, so the loss equals 280 divided by 2 equals 140 rupees.",
+   "Cost price equals 510 plus 140 equals 650 rupees.",
+   "So the cost price is 650 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_067": {
+  "q": "When a table fan is sold for 2370, rupees there is a loss. When it is sold for 4710, rupees the profit is twice that loss. What is the cost price?",
+  "options": [
+   "3150 rupees",
+   "3540 rupees",
+   "3930 rupees",
+   "2340 rupees"
+  ],
+  "hints": [
+   "The cost price lies between the two selling prices. The gap between them is the loss and the profit together.",
+   "The gap is 4710 rupees minus 2370 rupees. It is made of the loss and the profit: one part of loss and two parts of profit.",
+   "A similar one: sold for 80 rupees is a loss, sold for 110 rupees is a profit twice the loss. The gap of 30 rupees is 3 parts, so the loss is 10 rupees and the cost price 90 rupees."
+  ],
+  "steps": [
+   "Gap between the prices equals 4710 minus 2370 equals 2340 rupees equals loss plus profit.",
+   "The gap is 3 equal parts, so the loss equals 2340 divided by 3 equals 780 rupees.",
+   "Cost price equals 2370 plus 780 equals 3150 rupees.",
+   "So the cost price is 3150 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_068": {
+  "q": "When a sewing machine is sold for 4220, rupees there is a loss. When it is sold for 4680, rupees the profit is equal to that loss. What is the cost price?",
+  "options": [
+   "460 rupees",
+   "4450 rupees",
+   "8900 rupees",
+   "230 rupees"
+  ],
+  "hints": [
+   "The cost price lies between the two selling prices. The gap between them is the loss and the profit together.",
+   "The gap is 4680 rupees minus 4220 rupees. It is made of the loss and the profit: two equal parts.",
+   "A similar one: sold for 80 rupees is a loss, sold for 110 rupees is a profit twice the loss. The gap of 30 rupees is 3 parts, so the loss is 10 rupees and the cost price 90 rupees."
+  ],
+  "steps": [
+   "Gap between the prices equals 4680 minus 4220 equals 460 rupees equals loss plus profit.",
+   "The gap is 2 equal parts, so the loss equals 460 divided by 2 equals 230 rupees.",
+   "Cost price equals 4220 plus 230 equals 4450 rupees.",
+   "So the cost price is 4450 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_069": {
+  "q": "When a radio is sold for 2920, rupees there is a loss. When it is sold for 4960, rupees the profit is twice that loss. What is the cost price?",
+  "options": [
+   "3940 rupees",
+   "4280 rupees",
+   "2040 rupees",
+   "3600 rupees"
+  ],
+  "hints": [
+   "The cost price lies between the two selling prices. The gap between them is the loss and the profit together.",
+   "The gap is 4960 rupees minus 2920 rupees. It is made of the loss and the profit: one part of loss and two parts of profit.",
+   "A similar one: sold for 80 rupees is a loss, sold for 110 rupees is a profit twice the loss. The gap of 30 rupees is 3 parts, so the loss is 10 rupees and the cost price 90 rupees."
+  ],
+  "steps": [
+   "Gap between the prices equals 4960 minus 2920 equals 2040 rupees equals loss plus profit.",
+   "The gap is 3 equal parts, so the loss equals 2040 divided by 3 equals 680 rupees.",
+   "Cost price equals 2920 plus 680 equals 3600 rupees.",
+   "So the cost price is 3600 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_070": {
+  "q": "When a school bag is sold for 4390, rupees there is a loss. When it is sold for 5370, rupees the profit is equal to that loss. What is the cost price?",
+  "options": [
+   "980 rupees",
+   "4880 rupees",
+   "9760 rupees",
+   "490 rupees"
+  ],
+  "hints": [
+   "The cost price lies between the two selling prices. The gap between them is the loss and the profit together.",
+   "The gap is 5370 rupees minus 4390 rupees. It is made of the loss and the profit: two equal parts.",
+   "A similar one: sold for 80 rupees is a loss, sold for 110 rupees is a profit twice the loss. The gap of 30 rupees is 3 parts, so the loss is 10 rupees and the cost price 90 rupees."
+  ],
+  "steps": [
+   "Gap between the prices equals 5370 minus 4390 equals 980 rupees equals loss plus profit.",
+   "The gap is 2 equal parts, so the loss equals 980 divided by 2 equals 490 rupees.",
+   "Cost price equals 4390 plus 490 equals 4880 rupees.",
+   "So the cost price is 4880 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_071": {
+  "q": "Jaya sells a wall clock to Dinesh at a profit of 10 per cent. Dinesh sells it to Chetan at a profit of 50 per cent. If Chetan pays 3432, rupees what did Jaya pay for it?",
+  "options": [
+   "2288 rupees",
+   "2145 rupees",
+   "2080 rupees",
+   "3372 rupees"
+  ],
+  "hints": [
+   "Work backwards, one sale at a time. Start from what Chetan paid.",
+   "3432 rupees is 150 per cent of what Dinesh paid. Find that first, then go back again.",
+   "A similar one: after two 10 per cent profits the price is 121 rupees. Back one step: 121 rupees is 110 per cent, so 110 rupees. Back again: 110 rupees is 110 per cent, so 100 rupees."
+  ],
+  "steps": [
+   "Dinesh paid 100 per cent; Chetan paid 150 per cent of that: 3432 times 100 divided by 150 equals 2288 rupees.",
+   "Jaya paid 100 per cent; Dinesh paid 110 per cent of that: 2288 times 100 divided by 110 equals 2080 rupees.",
+   "Check: 110 per cent of 2080 equals 2288, and 150 per cent of 2288 equals 3432.",
+   "So Jaya paid 2080 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_072": {
+  "q": "Bala buys a wall clock for 600 rupees and sells it to Arun at a profit of 20 per cent. Arun sells it to Gita at a loss of 10 per cent. How much does Gita pay?",
+  "options": [
+   "648 rupees",
+   "720 rupees",
+   "660 rupees",
+   "792 rupees"
+  ],
+  "hints": [
+   "Go forwards one sale at a time. First find what Arun paid.",
+   "Arun paid 600 rupees plus 20 per cent of 600 rupees. The loss is then 10 per cent of what Arun paid.",
+   "A similar one: 100 rupees sold at 10 per cent profit is 110 rupees. Sold on at a 10 per cent loss, 11 rupees comes off, so the price is 99 rupees."
+  ],
+  "steps": [
+   "Arun pays 600 plus 20 per cent of 600 equals 720 rupees.",
+   "Loss equals 10 per cent of 720 equals 72 rupees.",
+   "Gita pays 720 minus 72 equals 648 rupees.",
+   "So Gita pays 648 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_073": {
+  "q": "Dinesh sells a watch to Arun at a profit of 10 per cent. Arun sells it to Hari at a profit of 50 per cent. If Hari pays 1155, rupees what did Dinesh pay for it?",
+  "options": [
+   "700 rupees",
+   "770 rupees",
+   "462 rupees",
+   "1095 rupees"
+  ],
+  "hints": [
+   "Work backwards, one sale at a time. Start from what Hari paid.",
+   "1155 rupees is 150 per cent of what Arun paid. Find that first, then go back again.",
+   "A similar one: after two 10 per cent profits the price is 121 rupees. Back one step: 121 rupees is 110 per cent, so 110 rupees. Back again: 110 rupees is 110 per cent, so 100 rupees."
+  ],
+  "steps": [
+   "Arun paid 100 per cent; Hari paid 150 per cent of that: 1155 times 100 divided by 150 equals 770 rupees.",
+   "Dinesh paid 100 per cent; Arun paid 110 per cent of that: 770 times 100 divided by 110 equals 700 rupees.",
+   "Check: 110 per cent of 700 equals 770, and 150 per cent of 770 equals 1155.",
+   "So Dinesh paid 700 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_074": {
+  "q": "Gita buys a chair for 3500 rupees and sells it to Dinesh at a profit of 20 per cent. Dinesh sells it to Arun at a loss of 10 per cent. How much does Arun pay?",
+  "options": [
+   "4200 rupees",
+   "3780 rupees",
+   "3850 rupees",
+   "4620 rupees"
+  ],
+  "hints": [
+   "Go forwards one sale at a time. First find what Dinesh paid.",
+   "Dinesh paid 3500 rupees plus 20 per cent of 3500 rupees. The loss is then 10 per cent of what Dinesh paid.",
+   "A similar one: 100 rupees sold at 10 per cent profit is 110 rupees. Sold on at a 10 per cent loss, 11 rupees comes off, so the price is 99 rupees."
+  ],
+  "steps": [
+   "Dinesh pays 3500 plus 20 per cent of 3500 equals 4200 rupees.",
+   "Loss equals 10 per cent of 4200 equals 420 rupees.",
+   "Arun pays 4200 minus 420 equals 3780 rupees.",
+   "So Arun pays 3780 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_075": {
+  "q": "Gita sells a study table to Farida at a profit of 10 per cent. Farida sells it to Bala at a profit of 25 per cent. If Bala pays 2860, rupees what did Gita pay for it?",
+  "options": [
+   "2288 rupees",
+   "1859 rupees",
+   "2825 rupees",
+   "2080 rupees"
+  ],
+  "hints": [
+   "Work backwards, one sale at a time. Start from what Bala paid.",
+   "2860 rupees is 125 per cent of what Farida paid. Find that first, then go back again.",
+   "A similar one: after two 10 per cent profits the price is 121 rupees. Back one step: 121 rupees is 110 per cent, so 110 rupees. Back again: 110 rupees is 110 per cent, so 100 rupees."
+  ],
+  "steps": [
+   "Farida paid 100 per cent; Bala paid 125 per cent of that: 2860 times 100 divided by 125 equals 2288 rupees.",
+   "Gita paid 100 per cent; Farida paid 110 per cent of that: 2288 times 100 divided by 110 equals 2080 rupees.",
+   "Check: 110 per cent of 2080 equals 2288, and 125 per cent of 2288 equals 2860.",
+   "So Gita paid 2080 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_076": {
+  "q": "A shopkeeper buys a sewing machine for 4000 rupees. He marks it 40 per cent above the cost price and then gives a discount of 10 per cent. What is his profit per cent?",
+  "options": [
+   "30 per cent",
+   "40 per cent",
+   "26 per cent",
+   "1040 per cent"
+  ],
+  "hints": [
+   "Go step by step: cost price, then marked price, then selling price.",
+   "The marked price is 4000 rupees plus 40 per cent of 4000 rupees. The discount is 10 per cent of that marked price.",
+   "A similar one: cost 200, rupees marked 50 per cent above at 300, rupees then 20 per cent off 300 rupees is 60, rupees so it sells for 240, rupees a profit of 40, rupees which is 20 per cent."
+  ],
+  "steps": [
+   "Mark-up equals 40 per cent of 4000 equals 1600 rupees; marked price equals 4000 plus 1600 equals 5600 rupees.",
+   "Discount equals 10 per cent of 5600 equals 560 rupees; selling price equals 5600 minus 560 equals 5040 rupees.",
+   "Profit equals 5040 minus 4000 equals 1040 rupees; profit per cent equals 1040 divided by 4000 times 100 equals 26.",
+   "So the profit is 26 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_077": {
+  "q": "A shopkeeper buys a table fan for 5300 rupees. He marks it 20 per cent above the cost price and then gives a discount of 5 per cent. For how much does he sell it?",
+  "options": [
+   "6360 rupees",
+   "6042 rupees",
+   "6095 rupees",
+   "6355 rupees"
+  ],
+  "hints": [
+   "Go step by step: cost price, then marked price, then selling price.",
+   "The marked price is 5300 rupees plus 20 per cent of 5300 rupees. The discount is 5 per cent of that marked price.",
+   "A similar one: cost 200, rupees marked 50 per cent above at 300, rupees then 20 per cent off 300 rupees is 60, rupees so it sells for 240, rupees a profit of 40, rupees which is 20 per cent."
+  ],
+  "steps": [
+   "Mark-up equals 20 per cent of 5300 equals 1060 rupees; marked price equals 5300 plus 1060 equals 6360 rupees.",
+   "Discount equals 5 per cent of 6360 equals 318 rupees; selling price equals 6360 minus 318 equals 6042 rupees.",
+   "So he sells it for 6042 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_078": {
+  "q": "A shopkeeper buys a bicycle for 3500 rupees. He marks it 20 per cent above the cost price and then gives a discount of 10 per cent. What is his profit per cent?",
+  "options": [
+   "10 per cent",
+   "20 per cent",
+   "8 per cent",
+   "280 per cent"
+  ],
+  "hints": [
+   "Go step by step: cost price, then marked price, then selling price.",
+   "The marked price is 3500 rupees plus 20 per cent of 3500 rupees. The discount is 10 per cent of that marked price.",
+   "A similar one: cost 200, rupees marked 50 per cent above at 300, rupees then 20 per cent off 300 rupees is 60, rupees so it sells for 240, rupees a profit of 40, rupees which is 20 per cent."
+  ],
+  "steps": [
+   "Mark-up equals 20 per cent of 3500 equals 700 rupees; marked price equals 3500 plus 700 equals 4200 rupees.",
+   "Discount equals 10 per cent of 4200 equals 420 rupees; selling price equals 4200 minus 420 equals 3780 rupees.",
+   "Profit equals 3780 minus 3500 equals 280 rupees; profit per cent equals 280 divided by 3500 times 100 equals 8.",
+   "So the profit is 8 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_079": {
+  "q": "A shopkeeper buys a watch for 2600 rupees. He marks it 30 per cent above the cost price and then gives a discount of 20 per cent. For how much does he sell it?",
+  "options": [
+   "2704 rupees",
+   "3380 rupees",
+   "2860 rupees",
+   "3360 rupees"
+  ],
+  "hints": [
+   "Go step by step: cost price, then marked price, then selling price.",
+   "The marked price is 2600 rupees plus 30 per cent of 2600 rupees. The discount is 20 per cent of that marked price.",
+   "A similar one: cost 200, rupees marked 50 per cent above at 300, rupees then 20 per cent off 300 rupees is 60, rupees so it sells for 240, rupees a profit of 40, rupees which is 20 per cent."
+  ],
+  "steps": [
+   "Mark-up equals 30 per cent of 2600 equals 780 rupees; marked price equals 2600 plus 780 equals 3380 rupees.",
+   "Discount equals 20 per cent of 3380 equals 676 rupees; selling price equals 3380 minus 676 equals 2704 rupees.",
+   "So he sells it for 2704 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_080": {
+  "q": "A shopkeeper buys a pressure cooker for 3300 rupees. He marks it 30 per cent above the cost price and then gives a discount of 10 per cent. What is his profit per cent?",
+  "options": [
+   "20 per cent",
+   "30 per cent",
+   "561 per cent",
+   "17 per cent"
+  ],
+  "hints": [
+   "Go step by step: cost price, then marked price, then selling price.",
+   "The marked price is 3300 rupees plus 30 per cent of 3300 rupees. The discount is 10 per cent of that marked price.",
+   "A similar one: cost 200, rupees marked 50 per cent above at 300, rupees then 20 per cent off 300 rupees is 60, rupees so it sells for 240, rupees a profit of 40, rupees which is 20 per cent."
+  ],
+  "steps": [
+   "Mark-up equals 30 per cent of 3300 equals 990 rupees; marked price equals 3300 plus 990 equals 4290 rupees.",
+   "Discount equals 10 per cent of 4290 equals 429 rupees; selling price equals 4290 minus 429 equals 3861 rupees.",
+   "Profit equals 3861 minus 3300 equals 561 rupees; profit per cent equals 561 divided by 3300 times 100 equals 17.",
+   "So the profit is 17 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_081": {
+  "q": "A sewing machine is marked at 2200 rupees. The shop gives a discount of 30 per cent and then a further discount of 5 per cent on the reduced price. What is the final price?",
+  "options": [
+   "1463 rupees",
+   "1430 rupees",
+   "1540 rupees",
+   "2165 rupees"
+  ],
+  "hints": [
+   "Take the discounts one at a time. The second one is on the price after the first.",
+   "After the first discount the price is 2200 rupees minus 30 per cent of 2200 rupees. Then take 5 per cent of that new price.",
+   "A similar one: 500 rupees with 20 per cent off is 400 rupees; a further 10 per cent off 400 rupees is 40 rupees off, so 360 rupees."
+  ],
+  "steps": [
+   "First discount equals 30 per cent of 2200 equals 660 rupees; price equals 2200 minus 660 equals 1540 rupees.",
+   "Second discount equals 5 per cent of 1540 equals 77 rupees; price equals 1540 minus 77 equals 1463 rupees.",
+   "So the final price is 1463 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_082": {
+  "q": "Two successive discounts of 40 per cent and 10 per cent are the same as a single discount of how much?",
+  "options": [
+   "50 per cent",
+   "25 per cent",
+   "46 per cent",
+   "4 per cent"
+  ],
+  "hints": [
+   "Try it on a marked price of 100 rupees: take the first discount, then the second on what is left.",
+   "After 40 per cent off, 100 rupees becomes 60 rupees. Then take 10 per cent of 60 rupees off that.",
+   "A similar one: 10 per cent and then 10 per cent on 100 rupees: 100 rupees becomes 90, rupees then 81 rupees. 19 rupees came off, a single discount of 19 per cent."
+  ],
+  "steps": [
+   "On 100 rupees: after 40 per cent off, the price is 60 rupees.",
+   "10 per cent of 60 equals 6 rupees; the price becomes 60 minus 6 equals 54 rupees.",
+   "Total taken off equals 100 minus 54 equals 46, rupees which is 46 per cent of 100 rupees.",
+   "So the single discount is 46 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_083": {
+  "q": "A bicycle is marked at 4700 rupees. The shop gives a discount of 20 per cent and then a further discount of 10 per cent on the reduced price. What is the final price?",
+  "options": [
+   "3290 rupees",
+   "3384 rupees",
+   "3760 rupees",
+   "4670 rupees"
+  ],
+  "hints": [
+   "Take the discounts one at a time. The second one is on the price after the first.",
+   "After the first discount the price is 4700 rupees minus 20 per cent of 4700 rupees. Then take 10 per cent of that new price.",
+   "A similar one: 500 rupees with 20 per cent off is 400 rupees; a further 10 per cent off 400 rupees is 40 rupees off, so 360 rupees."
+  ],
+  "steps": [
+   "First discount equals 20 per cent of 4700 equals 940 rupees; price equals 4700 minus 940 equals 3760 rupees.",
+   "Second discount equals 10 per cent of 3760 equals 376 rupees; price equals 3760 minus 376 equals 3384 rupees.",
+   "So the final price is 3384 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_084": {
+  "q": "Two successive discounts of 20 per cent and 10 per cent are the same as a single discount of how much?",
+  "options": [
+   "30 per cent",
+   "15 per cent",
+   "2 per cent",
+   "28 per cent"
+  ],
+  "hints": [
+   "Try it on a marked price of 100 rupees: take the first discount, then the second on what is left.",
+   "After 20 per cent off, 100 rupees becomes 80 rupees. Then take 10 per cent of 80 rupees off that.",
+   "A similar one: 10 per cent and then 10 per cent on 100 rupees: 100 rupees becomes 90, rupees then 81 rupees. 19 rupees came off, a single discount of 19 per cent."
+  ],
+  "steps": [
+   "On 100 rupees: after 20 per cent off, the price is 80 rupees.",
+   "10 per cent of 80 equals 8 rupees; the price becomes 80 minus 8 equals 72 rupees.",
+   "Total taken off equals 100 minus 72 equals 28, rupees which is 28 per cent of 100 rupees.",
+   "So the single discount is 28 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_085": {
+  "q": "A water cooler is marked at 1200 rupees. The shop gives a discount of 40 per cent and then a further discount of 20 per cent on the reduced price. What is the final price?",
+  "options": [
+   "480 rupees",
+   "720 rupees",
+   "576 rupees",
+   "1140 rupees"
+  ],
+  "hints": [
+   "Take the discounts one at a time. The second one is on the price after the first.",
+   "After the first discount the price is 1200 rupees minus 40 per cent of 1200 rupees. Then take 20 per cent of that new price.",
+   "A similar one: 500 rupees with 20 per cent off is 400 rupees; a further 10 per cent off 400 rupees is 40 rupees off, so 360 rupees."
+  ],
+  "steps": [
+   "First discount equals 40 per cent of 1200 equals 480 rupees; price equals 1200 minus 480 equals 720 rupees.",
+   "Second discount equals 20 per cent of 720 equals 144 rupees; price equals 720 minus 144 equals 576 rupees.",
+   "So the final price is 576 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_086": {
+  "q": "A trader buys 30 boxes of sweets at 270 rupees each. He sells 10 of them at a profit of 10 per cent and the rest at a loss of 10 per cent. What is his overall profit or loss?",
+  "options": [
+   "Profit of 270 rupees",
+   "Loss of 270 rupees",
+   "Loss of 0 rupees",
+   "Loss of 810 rupees"
+  ],
+  "hints": [
+   "Split the boxes of sweets into two parts and work out the profit or loss on each part separately.",
+   "The first part cost 10 times 270 rupees. The loss on the rest is 10 per cent of 20 times 270.",
+   "A similar one: 10 things at 50 rupees each; 4 sold at 10 per cent profit gain 20, rupees and 6 sold at 10 per cent loss lose 30 rupees. Overall a loss of 10 rupees."
+  ],
+  "steps": [
+   "First part: 10 times 270 equals 2700 rupees; 10 per cent of 2700 equals 270 rupees profit.",
+   "Rest: 20 times 270 equals 5400 rupees; 10 per cent of 5400 equals 540 rupees loss.",
+   "Overall: 540 minus 270 equals 270 rupees.",
+   "So there is a loss of 270 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_087": {
+  "q": "A trader buys 100 shirts at 25 rupees each. He sells 20 of them at a profit of 10 per cent and the rest at a profit of 5 per cent. What is his profit per cent on the whole?",
+  "options": [
+   "6 per cent",
+   "7.5 per cent",
+   "15 per cent",
+   "150 per cent"
+  ],
+  "hints": [
+   "Split the shirts into two parts and work out the profit or loss on each part separately.",
+   "The first part cost 20 times 25 rupees. The profit on the rest is 5 per cent of 80 times 25.",
+   "A similar one: 10 things at 50 rupees each; 4 sold at 10 per cent profit gain 20, rupees and 6 sold at 10 per cent loss lose 30 rupees. Overall a loss of 10 rupees."
+  ],
+  "steps": [
+   "First part: 20 times 25 equals 500 rupees; 10 per cent of 500 equals 50 rupees profit.",
+   "Rest: 80 times 25 equals 2000 rupees; 5 per cent of 2000 equals 100 rupees profit.",
+   "Total profit equals 50 plus 100 equals 150 rupees on a cost of 100 times 25 equals 2500, rupees which is 6 per cent.",
+   "So the profit on the whole is 6 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_088": {
+  "q": "A trader buys 110 sarees at 450 rupees each. He sells 60 of them at a profit of 40 per cent and the rest at a loss of 5 per cent. What is his overall profit or loss?",
+  "options": [
+   "Loss of 9675 rupees",
+   "Profit of 17325 rupees",
+   "Profit of 11925 rupees",
+   "Profit of 9675 rupees"
+  ],
+  "hints": [
+   "Split the sarees into two parts and work out the profit or loss on each part separately.",
+   "The first part cost 60 times 450 rupees. The loss on the rest is 5 per cent of 50 times 450.",
+   "A similar one: 10 things at 50 rupees each; 4 sold at 10 per cent profit gain 20, rupees and 6 sold at 10 per cent loss lose 30 rupees. Overall a loss of 10 rupees."
+  ],
+  "steps": [
+   "First part: 60 times 450 equals 27000 rupees; 40 per cent of 27000 equals 10800 rupees profit.",
+   "Rest: 50 times 450 equals 22500 rupees; 5 per cent of 22500 equals 1125 rupees loss.",
+   "Overall: 10800 minus 1125 equals 9675 rupees.",
+   "So there is a profit of 9675 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_089": {
+  "q": "A trader buys 100 bags of rice at 420 rupees each. He sells 5 of them at a profit of 10 per cent and the rest at a profit of 20 per cent. What is his profit per cent on the whole?",
+  "options": [
+   "15 per cent",
+   "30 per cent",
+   "19.5 per cent",
+   "8190 per cent"
+  ],
+  "hints": [
+   "Split the bags of rice into two parts and work out the profit or loss on each part separately.",
+   "The first part cost 5 times 420 rupees. The profit on the rest is 20 per cent of 95 times 420.",
+   "A similar one: 10 things at 50 rupees each; 4 sold at 10 per cent profit gain 20, rupees and 6 sold at 10 per cent loss lose 30 rupees. Overall a loss of 10 rupees."
+  ],
+  "steps": [
+   "First part: 5 times 420 equals 2100 rupees; 10 per cent of 2100 equals 210 rupees profit.",
+   "Rest: 95 times 420 equals 39900 rupees; 20 per cent of 39900 equals 7980 rupees profit.",
+   "Total profit equals 210 plus 7980 equals 8190 rupees on a cost of 100 times 420 equals 42000, rupees which is 19.5 per cent.",
+   "So the profit on the whole is 19.5 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_090": {
+  "q": "A trader buys 60 umbrellas at 305 rupees each. He sells 30 of them at a profit of 20 per cent and the rest at a loss of 10 per cent. What is his overall profit or loss?",
+  "options": [
+   "Loss of 915 rupees",
+   "Profit of 1830 rupees",
+   "Profit of 2745 rupees",
+   "Profit of 915 rupees"
+  ],
+  "hints": [
+   "Split the umbrellas into two parts and work out the profit or loss on each part separately.",
+   "The first part cost 30 times 305 rupees. The loss on the rest is 10 per cent of 30 times 305.",
+   "A similar one: 10 things at 50 rupees each; 4 sold at 10 per cent profit gain 20, rupees and 6 sold at 10 per cent loss lose 30 rupees. Overall a loss of 10 rupees."
+  ],
+  "steps": [
+   "First part: 30 times 305 equals 9150 rupees; 20 per cent of 9150 equals 1830 rupees profit.",
+   "Rest: 30 times 305 equals 9150 rupees; 10 per cent of 9150 equals 915 rupees loss.",
+   "Overall: 1830 minus 915 equals 915 rupees.",
+   "So there is a profit of 915 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_091": {
+  "q": "Nikhil sells two mobile phones for 4740 rupees each. On one he gains 20 per cent and on the other he loses 20 per cent. What is his overall profit or loss?",
+  "options": [
+   "Loss of 395 rupees",
+   "No profit, no loss",
+   "Profit of 395 rupees",
+   "Loss of 1896 rupees"
+  ],
+  "hints": [
+   "Find the cost price of each one separately. The same selling price means different cost prices.",
+   "For the one sold at a gain, 4740 rupees is 120 per cent of its cost price. For the other, 4740 rupees is 80 per cent of its cost price.",
+   "A similar one: two things sold for 120 rupees each, one at 20 per cent gain cost 100 rupees and one at 20 per cent loss cost 150 rupees. They cost 250 rupees and sold for 240 rupees: a loss of 10 rupees."
+  ],
+  "steps": [
+   "Gain: 4740 is 120 per cent of the cost, so cost equals 4740 times 100 divided by 120 equals 3950 rupees.",
+   "Loss: 4740 is 80 per cent of the cost, so cost equals 4740 times 100 divided by 80 equals 5925 rupees.",
+   "Cost equals 3950 plus 5925 equals 9875 rupees; sold for 4740 plus 4740 equals 9480 rupees; loss equals 395 rupees.",
+   "So there is a loss of 395 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_092": {
+  "q": "Gaurav sells two mobile phones for 2880 rupees each. On one he gains 25 per cent and on the other he loses 25 per cent. What did the mobile phones cost him altogether?",
+  "options": [
+   "5760 rupees",
+   "6144 rupees",
+   "5904 rupees",
+   "4608 rupees"
+  ],
+  "hints": [
+   "Find the cost price of each one separately. The same selling price means different cost prices.",
+   "For the one sold at a gain, 2880 rupees is 125 per cent of its cost price. For the other, 2880 rupees is 75 per cent of its cost price.",
+   "A similar one: two things sold for 120 rupees each, one at 20 per cent gain cost 100 rupees and one at 20 per cent loss cost 150 rupees. They cost 250 rupees and sold for 240 rupees: a loss of 10 rupees."
+  ],
+  "steps": [
+   "Gain: 2880 is 125 per cent of the cost, so cost equals 2880 times 100 divided by 125 equals 2304 rupees.",
+   "Loss: 2880 is 75 per cent of the cost, so cost equals 2880 times 100 divided by 75 equals 3840 rupees.",
+   "Together equals 2304 plus 3840 equals 6144 rupees.",
+   "So they cost 6144 rupees altogether."
+  ]
+ },
+ "G5B_PROFITLOSS_093": {
+  "q": "Ishita sells two radios for 1200 rupees each. On one she gains 25 per cent and on the other she loses 25 per cent. What is her overall profit or loss?",
+  "options": [
+   "No profit, no loss",
+   "Profit of 160 rupees",
+   "Loss of 600 rupees",
+   "Loss of 160 rupees"
+  ],
+  "hints": [
+   "Find the cost price of each one separately. The same selling price means different cost prices.",
+   "For the one sold at a gain, 1200 rupees is 125 per cent of its cost price. For the other, 1200 rupees is 75 per cent of its cost price.",
+   "A similar one: two things sold for 120 rupees each, one at 20 per cent gain cost 100 rupees and one at 20 per cent loss cost 150 rupees. They cost 250 rupees and sold for 240 rupees: a loss of 10 rupees."
+  ],
+  "steps": [
+   "Gain: 1200 is 125 per cent of the cost, so cost equals 1200 times 100 divided by 125 equals 960 rupees.",
+   "Loss: 1200 is 75 per cent of the cost, so cost equals 1200 times 100 divided by 75 equals 1600 rupees.",
+   "Cost equals 960 plus 1600 equals 2560 rupees; sold for 1200 plus 1200 equals 2400 rupees; loss equals 160 rupees.",
+   "So there is a loss of 160 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_094": {
+  "q": "Zoya sells two mobile phones for 5760 rupees each. On one she gains 20 per cent and on the other she loses 20 per cent. What did the mobile phones cost her altogether?",
+  "options": [
+   "11520 rupees",
+   "12000 rupees",
+   "11712 rupees",
+   "9600 rupees"
+  ],
+  "hints": [
+   "Find the cost price of each one separately. The same selling price means different cost prices.",
+   "For the one sold at a gain, 5760 rupees is 120 per cent of its cost price. For the other, 5760 rupees is 80 per cent of its cost price.",
+   "A similar one: two things sold for 120 rupees each, one at 20 per cent gain cost 100 rupees and one at 20 per cent loss cost 150 rupees. They cost 250 rupees and sold for 240 rupees: a loss of 10 rupees."
+  ],
+  "steps": [
+   "Gain: 5760 is 120 per cent of the cost, so cost equals 5760 times 100 divided by 120 equals 4800 rupees.",
+   "Loss: 5760 is 80 per cent of the cost, so cost equals 5760 times 100 divided by 80 equals 7200 rupees.",
+   "Together equals 4800 plus 7200 equals 12000 rupees.",
+   "So they cost 12000 rupees altogether."
+  ]
+ },
+ "G5B_PROFITLOSS_095": {
+  "q": "Gauri sells two mobile phones for 5160 rupees each. On one she gains 25 per cent and on the other she loses 25 per cent. What is her overall profit or loss?",
+  "options": [
+   "Loss of 688 rupees",
+   "No profit, no loss",
+   "Profit of 688 rupees",
+   "Loss of 2580 rupees"
+  ],
+  "hints": [
+   "Find the cost price of each one separately. The same selling price means different cost prices.",
+   "For the one sold at a gain, 5160 rupees is 125 per cent of its cost price. For the other, 5160 rupees is 75 per cent of its cost price.",
+   "A similar one: two things sold for 120 rupees each, one at 20 per cent gain cost 100 rupees and one at 20 per cent loss cost 150 rupees. They cost 250 rupees and sold for 240 rupees: a loss of 10 rupees."
+  ],
+  "steps": [
+   "Gain: 5160 is 125 per cent of the cost, so cost equals 5160 times 100 divided by 125 equals 4128 rupees.",
+   "Loss: 5160 is 75 per cent of the cost, so cost equals 5160 times 100 divided by 75 equals 6880 rupees.",
+   "Cost equals 4128 plus 6880 equals 11008 rupees; sold for 5160 plus 5160 equals 10320 rupees; loss equals 688 rupees.",
+   "So there is a loss of 688 rupees."
+  ]
+ },
+ "G5B_PROFITLOSS_096": {
+  "q": "A shopkeeper finds that the cost price of 25 pens is equal to the selling price of 20 pens. What is his profit per cent?",
+  "options": [
+   "20 per cent",
+   "5 per cent",
+   "25 per cent",
+   "80 per cent"
+  ],
+  "hints": [
+   "Think about selling 20 pens. What do they cost, and what do they sell for, in terms of the cost of one?",
+   "Selling 20 pens brings in the cost price of 25. So on 20 pens the gain is the cost price of 25 minus 20 pens.",
+   "A similar one: if the cost price of 6 pens equals the selling price of 5, then on 5 pens the gain is the cost of 1 pen, 1 out of 5, which is 20 per cent."
+  ],
+  "steps": [
+   "On 20 pens: cost equals cost of 20; money in equals cost of 25.",
+   "Profit equals cost of 25 minus 20 equals 5 pens.",
+   "Profit per cent equals 5 divided by 20 times 100 equals 25.",
+   "So the profit is 25 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_097": {
+  "q": "A shopkeeper finds that the selling price of 20 pens is equal to the cost price of 16 pens. What is his loss per cent?",
+  "options": [
+   "25 per cent",
+   "20 per cent",
+   "4 per cent",
+   "80 per cent"
+  ],
+  "hints": [
+   "Think about selling 20 pens. What do they cost, and what do they sell for, in terms of the cost of one?",
+   "Selling 20 pens brings in only the cost price of 16. So on 20 pens the loss is the cost price of 20 minus 16 pens.",
+   "A similar one: if the cost price of 6 pens equals the selling price of 5, then on 5 pens the gain is the cost of 1 pen, 1 out of 5, which is 20 per cent."
+  ],
+  "steps": [
+   "On 20 pens: cost equals cost of 20; money in equals cost of 16.",
+   "Loss equals cost of 20 minus 16 equals 4 pens.",
+   "Loss per cent equals 4 divided by 20 times 100 equals 20.",
+   "So the loss is 20 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_098": {
+  "q": "A shopkeeper finds that the cost price of 20 toys is equal to the selling price of 16 toys. What is his profit per cent?",
+  "options": [
+   "20 per cent",
+   "4 per cent",
+   "25 per cent",
+   "80 per cent"
+  ],
+  "hints": [
+   "Think about selling 16 toys. What do they cost, and what do they sell for, in terms of the cost of one?",
+   "Selling 16 toys brings in the cost price of 20. So on 16 toys the gain is the cost price of 20 minus 16 toys.",
+   "A similar one: if the cost price of 6 pens equals the selling price of 5, then on 5 pens the gain is the cost of 1 pen, 1 out of 5, which is 20 per cent."
+  ],
+  "steps": [
+   "On 16 toys: cost equals cost of 16; money in equals cost of 20.",
+   "Profit equals cost of 20 minus 16 equals 4 toys.",
+   "Profit per cent equals 4 divided by 16 times 100 equals 25.",
+   "So the profit is 25 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_099": {
+  "q": "A shopkeeper finds that the selling price of 25 mangoes is equal to the cost price of 20 mangoes. What is his loss per cent?",
+  "options": [
+   "25 per cent",
+   "5 per cent",
+   "80 per cent",
+   "20 per cent"
+  ],
+  "hints": [
+   "Think about selling 25 mangoes. What do they cost, and what do they sell for, in terms of the cost of one?",
+   "Selling 25 mangoes brings in only the cost price of 20. So on 25 mangoes the loss is the cost price of 25 minus 20 mangoes.",
+   "A similar one: if the cost price of 6 pens equals the selling price of 5, then on 5 pens the gain is the cost of 1 pen, 1 out of 5, which is 20 per cent."
+  ],
+  "steps": [
+   "On 25 mangoes: cost equals cost of 25; money in equals cost of 20.",
+   "Loss equals cost of 25 minus 20 equals 5 mangoes.",
+   "Loss per cent equals 5 divided by 25 times 100 equals 20.",
+   "So the loss is 20 per cent."
+  ]
+ },
+ "G5B_PROFITLOSS_100": {
+  "q": "A shopkeeper finds that the cost price of 10 bangles is equal to the selling price of 8 bangles. What is his profit per cent?",
+  "options": [
+   "25 per cent",
+   "20 per cent",
+   "2 per cent",
+   "80 per cent"
+  ],
+  "hints": [
+   "Think about selling 8 bangles. What do they cost, and what do they sell for, in terms of the cost of one?",
+   "Selling 8 bangles brings in the cost price of 10. So on 8 bangles the gain is the cost price of 10 minus 8 bangles.",
+   "A similar one: if the cost price of 6 pens equals the selling price of 5, then on 5 pens the gain is the cost of 1 pen, 1 out of 5, which is 20 per cent."
+  ],
+  "steps": [
+   "On 8 bangles: cost equals cost of 8; money in equals cost of 10.",
+   "Profit equals cost of 10 minus 8 equals 2 bangles.",
+   "Profit per cent equals 2 divided by 8 times 100 equals 25.",
+   "So the profit is 25 per cent."
+  ]
  }
 }
