@@ -14,6 +14,9 @@ import {
 } from '@/lib/weeklyReport/decide';
 import { isEmailSafeQuestion, pickProofPair, proofCandidates, type ProofPair } from '@/lib/weeklyReport/proof';
 import { makeUnsubscribeToken } from '@/lib/weeklyReport/unsubscribeToken';
+import { chapterProgressRows, weekTopicLines, type WeekTopicLines } from '@/lib/weeklyReport/topics';
+import { loadGradeAnswerCounts } from '@/lib/student/nodeCounts';
+import type { GradeAnswerCounts } from '@/lib/student/nodeTopics';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,6 +30,10 @@ export const dynamic = 'force-dynamic';
 //   - otherwise nothing.
 // It goes to the linked parent account's email, else the parent email typed at
 // sign-up; never to a parent who unsubscribed.
+//
+// Topic lines are the ones the parent's report shows (src/lib/weeklyReport/topics.ts):
+// for a keyed grade such as Grade 5 (all its questions under one database topic)
+// one line per chapter, from each question's own node; otherwise one per topic.
 //
 // Safe to call twice: a child is claimed (lastReportSentAt = now) in one
 // conditional update BEFORE the email is sent, so a second call, even one
@@ -69,7 +76,7 @@ export async function GET(req: Request) {
   // Email not set up, or no secret to sign the unsubscribe link with: send
   // nothing (every email must carry a working unsubscribe link) and say so.
   if (!isEmailConfigured() || !process.env.NEXTAUTH_SECRET) {
-    logError('[reports/weekly] email is not set up (RESEND_API_KEY and NEXTAUTH_SECRET are needed); nothing was sent');
+    logError('[reports/weekly] email is not set up (RESEND_API_KEY, RESEND_FROM_EMAIL and NEXTAUTH_SECRET are needed); nothing was sent');
     return NextResponse.json({ weekly: 0, quiet: 0, skipped: 0, failed: 0, more: false, emailConfigured: false });
   }
 
@@ -87,6 +94,12 @@ export async function GET(req: Request) {
   try {
     const topics = await getTopicsCached();
     const topicName = (id: string) => reportTopicName(id, topics.find((t) => t.id === id)?.name);
+    const linesByGrade = new Map<number, WeekTopicLines>();
+    const linesFor = (grade: number): WeekTopicLines => {
+      let lines = linesByGrade.get(grade);
+      if (!lines) { lines = weekTopicLines(grade); linesByGrade.set(grade, lines); }
+      return lines;
+    };
 
     for (;;) {
       if (Date.now() - started > BUDGET_MS) { more = true; break; }
@@ -128,7 +141,12 @@ export async function GET(req: Request) {
           where: { studentId: { in: ids }, createdAt: { gte: weekStart } },
           select: {
             studentId: true, questionId: true, isCorrect: true, hintUsed: true, createdAt: true,
-            question: { select: { topicId: true, questionText: true, questionLatex: true, interactionType: true } },
+            question: {
+              select: {
+                topicId: true, subTopic: true, nodeId: true,
+                questionText: true, questionLatex: true, interactionType: true,
+              },
+            },
           },
         }),
         prisma.progress.findMany({
@@ -137,19 +155,33 @@ export async function GET(req: Request) {
         }),
       ]);
 
+      // For a keyed grade, every answer so far per chapter (the parent report's own
+      // count), so a chapter's band at the start of the week can be worked out.
+      // Only for children who practised this week.
+      const chapterCounts = new Map<string, GradeAnswerCounts | null>();
+      await Promise.all(students
+        .filter((s) => linesFor(s.grade).byChapter && week.some((a) => a.studentId === s.id))
+        .map(async (s) => { chapterCounts.set(s.id, await loadGradeAnswerCounts(s.id, s.grade)); }));
+
       // Proof-of-learning candidates per child, then one read to drop "solves" of
-      // questions the child had already tried before this week.
+      // questions the child had already tried before this week. An answer no
+      // topic line takes is left out (it has no topic to name).
       const candidates = new Map<string, ProofPair[]>();
       for (const s of students) {
-        const mine = week.filter((a) => a.studentId === s.id).map((a) => ({
-          questionId: a.questionId,
-          topicId: a.question.topicId,
-          questionText: a.question.questionText,
-          emailSafe: isEmailSafeQuestion(a.question),
-          isCorrect: a.isCorrect,
-          hintUsed: a.hintUsed,
-          createdAt: a.createdAt,
-        }));
+        const lines = linesFor(s.grade);
+        const mine = week.filter((a) => a.studentId === s.id).flatMap((a) => {
+          const topicId = lines.lineFor(a.question);
+          if (topicId === null) return [];
+          return [{
+            questionId: a.questionId,
+            topicId,
+            questionText: a.question.questionText,
+            emailSafe: isEmailSafeQuestion(a.question),
+            isCorrect: a.isCorrect,
+            hintUsed: a.hintUsed,
+            createdAt: a.createdAt,
+          }];
+        });
         candidates.set(s.id, proofCandidates(mine).slice(0, 5));
       }
       const solvedIds = Array.from(new Set(
@@ -191,18 +223,25 @@ export async function GET(req: Request) {
         if (kind === 'quiet') {
           email = buildQuietWeekEmail({ studentName: student.name, ctaUrl: baseUrl, unsubscribeUrl, now });
         } else {
+          const lines = linesFor(student.grade);
+          const nameOf = (id: string) => lines.chapterName(id) ?? topicName(id);
           const myWeek = week.filter((a) => a.studentId === student.id);
           const numbers = weekNumbers(
-            myWeek.map((a) => ({ topicId: a.question.topicId, isCorrect: a.isCorrect, createdAt: a.createdAt })),
+            myWeek.map((a) => ({ topicId: lines.lineFor(a.question), isCorrect: a.isCorrect, createdAt: a.createdAt })),
             now,
           );
           const myProgress = progress.filter((p) => p.studentId === student.id);
-          const moves = bandMoves(myProgress, numbers.topics);
+          // A chapter's totals come from the answers (the report's count); a
+          // per-topic grade's from its Progress rows.
+          const moves = bandMoves(
+            lines.byChapter ? chapterProgressRows(chapterCounts.get(student.id)?.byNode) : myProgress,
+            numbers.topics,
+          );
           const helpsNextId = topicThatHelpsNext(numbers.topics);
           const triedBefore = new Set(earlier.filter((e) => e.studentId === student.id).map((e) => e.questionId));
           const pair = pickProofPair(candidates.get(student.id) ?? [], triedBefore);
           const streakDays = computeStreak(myRecent, false, now);
-          const weekTopics = numbers.topics.map((t) => ({ name: topicName(t.topicId), answered: t.answered, correct: t.correct }));
+          const weekTopics = numbers.topics.map((t) => ({ name: nameOf(t.topicId), answered: t.answered, correct: t.correct }));
 
           // The closing note may come from the model (grounded on these same
           // numbers); everything else in the email is counted, not written.
@@ -219,8 +258,8 @@ export async function GET(req: Request) {
                   .filter((t) => t.answered >= 3)
                   .sort((a, b) => b.correct / b.answered - a.correct / a.answered)
                   .slice(0, 2)
-                  .map((t) => topicName(t.topicId)),
-                weakestTopics: helpsNextId ? [topicName(helpsNextId)] : [],
+                  .map((t) => nameOf(t.topicId)),
+                weakestTopics: helpsNextId ? [nameOf(helpsNextId)] : [],
               }), NARRATIVE_TIMEOUT_MS)
             : undefined;
 
@@ -231,10 +270,10 @@ export async function GET(req: Request) {
             daysPractised: numbers.daysPractised,
             streakDays,
             topics: weekTopics,
-            bandMoves: moves.map((m) => ({ name: topicName(m.topicId), from: m.from, to: m.to })),
-            helpsNext: helpsNextId ? topicName(helpsNextId) : null,
+            bandMoves: moves.map((m) => ({ name: nameOf(m.topicId), from: m.from, to: m.to })),
+            helpsNext: helpsNextId ? nameOf(helpsNextId) : null,
             proof: pair ? {
-              topicName: topicName(pair.topicId),
+              topicName: nameOf(pair.topicId),
               missedDay: pair.missed.day, missedText: pair.missed.questionText,
               solvedDay: pair.solved.day, solvedText: pair.solved.questionText,
             } : null,

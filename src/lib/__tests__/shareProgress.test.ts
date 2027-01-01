@@ -15,6 +15,8 @@ vi.mock('@/lib/mailer', () => ({
   isEmailConfigured: () => configured(),
   publicBaseUrl: () => 'https://app.test',
 }));
+const chapterCounts = vi.fn();
+vi.mock('@/lib/student/nodeCounts', () => ({ loadGradeAnswerCounts: (...a: unknown[]) => chapterCounts(...a) }));
 const token = vi.fn();
 vi.mock('@/lib/weeklyReport/unsubscribeToken', () => ({ makeUnsubscribeToken: () => token() }));
 
@@ -90,6 +92,23 @@ describe('POST /api/share/progress', () => {
     // The parent account link, and a working unsubscribe link.
     expect(email.html).toContain(`https://app.test/parent/${kidId}`);
     expect(email.headers['List-Unsubscribe']).toContain('tok');
+  });
+
+  it('lists a Grade 5 week by chapter, as the parent report does', async () => {
+    prisma.student.findUnique.mockResolvedValue(student({ grade: 5 }));
+    const now = Date.now();
+    prisma.attempt.findMany.mockResolvedValue([
+      { isCorrect: true, createdAt: new Date(now - 60_000), question: { topicId: 'grade5', subTopic: 'Fractions', nodeId: 'gr5_fractions' } },
+      { isCorrect: false, createdAt: new Date(now - 120_000), question: { topicId: 'grade5', subTopic: 'Percentage', nodeId: 'gr5_percentage' } },
+    ]);
+    chapterCounts.mockResolvedValue({ overall: { attempted: 2, correct: 1 }, byNode: {} });
+    const res = await send();
+    expect((await res.json()).sent).toBe(true);
+    expect(chapterCounts).toHaveBeenCalledWith(kidId, 5);
+    const html = sendEmail.mock.calls[0][1].html;
+    expect(html).toContain('Fractions');
+    expect(html).toContain('Percentage &amp; Money');
+    expect(html).not.toContain('Grade 5');
   });
 
   it('uses the sign-up address for a child who signed up alone', async () => {
