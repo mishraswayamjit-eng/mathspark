@@ -25,6 +25,7 @@ import {
   ProfileToast,
   TopicPicker,
   type ParentEmailChange,
+  type ParentEmailChangeResult,
 } from './ProfileSections';
 import SectionTitle from '@/components/ui/SectionTitle';
 import LookRow from '@/components/look/LookRow';
@@ -256,15 +257,17 @@ export default function ProfilePage() {
   // Only for a child who signed up alone (no parent account): a new parent email,
   // with the child's own PIN, which the server checks. The full address is never
   // shown back: the card keeps the partly hidden one.
-  async function changeParentEmail(change: ParentEmailChange): Promise<boolean> {
+  // A change that is not saved (a PIN that did not match, an address that is not
+  // right) is said by the PIN box, in the form (ParentEmailCard); only a saved
+  // change gets the toast.
+  async function changeParentEmail(change: ParentEmailChange): Promise<ParentEmailChangeResult> {
     setSavingContact(true);
     const saved = await patchStudent({ parentEmail: change.email, currentPin: change.pin });
     setSavingContact(false);
-    showToast(saved.ok ? 'Parent email changed ✓' : saved.error, saved.ok);
-    if (saved.ok) {
-      setParentContact({ email: maskEmail(change.email.toLowerCase()), byParentAccount: false, canAdd: false, canChange: true });
-    }
-    return saved.ok;
+    if (!saved.ok) return { ok: false, message: saved.error };
+    showToast('Parent email changed ✓', true);
+    setParentContact({ email: maskEmail(change.email.toLowerCase()), byParentAccount: false, canAdd: false, canChange: true });
+    return { ok: true };
   }
 
   async function toggleHidden() {

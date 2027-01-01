@@ -407,6 +407,9 @@ export interface ParentEmailChange {
   pin: string;
 }
 
+/** What a try at changing the parent email came to: saved, or the kind line to show by the PIN box. */
+export type ParentEmailChangeResult = { ok: true } | { ok: false; message: string };
+
 export function ParentEmailCard({
   contact, newParentEmail, onNewParentEmail, onAddEmail, savingContact, onChangeEmail, startChanging = false,
 }: {
@@ -417,15 +420,18 @@ export function ParentEmailCard({
   savingContact: boolean;
   /**
    * Only for a child who signed up alone (contact.canChange): saves a new
-   * address with the child's PIN; resolves true when it was saved.
+   * address with the child's PIN. When it is not saved, the kind line it
+   * resolves with shows under the PIN box (never as a toast over the page).
    */
-  onChangeEmail?: (change: ParentEmailChange) => Promise<boolean>;
+  onChangeEmail?: (change: ParentEmailChange) => Promise<ParentEmailChangeResult>;
   /** Developer stories: start with the change form open. */
   startChanging?: boolean;
 }) {
   const [changing, setChanging] = useState(startChanging);
   const [changeEmail, setChangeEmail] = useState('');
   const [changePin, setChangePin] = useState('');
+  // The kind line under the PIN box after a try that was not saved ('' for none).
+  const [changeNote, setChangeNote] = useState('');
 
   if (contact.canAdd) {
     return (
@@ -453,12 +459,15 @@ export function ParentEmailCard({
   async function submitChange(e: React.FormEvent) {
     e.preventDefault();
     if (!ready || savingContact || !onChangeEmail) return;
+    setChangeNote('');
     const saved = await onChangeEmail({ email: changeEmail.trim(), pin: changePin });
     // A PIN is never kept in the box after a try, right or not.
     setChangePin('');
-    if (saved) {
+    if (saved.ok) {
       setChanging(false);
       setChangeEmail('');
+    } else {
+      setChangeNote(saved.message);
     }
   }
 
@@ -466,6 +475,7 @@ export function ParentEmailCard({
     setChanging(false);
     setChangeEmail('');
     setChangePin('');
+    setChangeNote('');
   }
 
   return (
@@ -487,7 +497,7 @@ export function ParentEmailCard({
             <input
               id="profile-new-parent-email"
               type="email" value={changeEmail}
-              onChange={(e) => setChangeEmail(e.target.value)}
+              onChange={(e) => { setChangeEmail(e.target.value); setChangeNote(''); }}
               placeholder="parent@email.com"
               autoComplete="off"
               maxLength={254}
@@ -500,10 +510,21 @@ export function ParentEmailCard({
               id="profile-parent-email-pin"
               type="password" inputMode="numeric" autoComplete="off"
               value={changePin}
-              onChange={(e) => setChangePin(e.target.value.replace(/\D/g, '').slice(0, 4))}
+              onChange={(e) => { setChangePin(e.target.value.replace(/\D/g, '').slice(0, 4)); setChangeNote(''); }}
               maxLength={4}
+              aria-describedby={changeNote ? 'profile-parent-email-note' : undefined}
               className={INPUT_CLASS}
             />
+            {/* Always present (empty when there is nothing to say), so a screen reader
+                announces each new line. The retry role colour, with kind words. */}
+            <p
+              id="profile-parent-email-note"
+              role="status"
+              aria-live="polite"
+              className={changeNote ? 'mt-1.5 text-label font-extrabold text-retry' : 'sr-only'}
+            >
+              {changeNote}
+            </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button type="submit" loading={savingContact} disabled={!ready} icon="mail">Save new email</Button>
@@ -543,7 +564,7 @@ export function ParentsSection({
   onNewParentEmail: (v: string) => void;
   onAddEmail: () => void;
   savingContact: boolean;
-  onChangeEmail?: (change: ParentEmailChange) => Promise<boolean>;
+  onChangeEmail?: (change: ParentEmailChange) => Promise<ParentEmailChangeResult>;
   startChangingEmail?: boolean;
   grade: number;
   pendingGrade: number | null;
