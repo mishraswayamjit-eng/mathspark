@@ -41,13 +41,14 @@ function adaptQuestion(
   challengeId: string,
 ): Question {
   const opts = cq.options ?? [];
-  return {
+  const difficulty = cq.difficulty === 'Easy' || cq.difficulty === 'Hard' ? cq.difficulty : 'Medium';
+  const q: Question = {
     id: cq.sourceId || `${challengeId}_Q${cq.questionNumber}`,
     topicId: cq.topicBucket ?? '',
     subTopic: cq.topicBucket ?? '',
-    difficulty: 'Medium' as const,
+    difficulty,
     questionText: cq.questionText,
-    questionLatex: '',
+    questionLatex: cq.questionLatex ?? '',
     option1: opts[0]?.text ?? '',
     option2: opts[1]?.text ?? '',
     option3: opts[2]?.text ?? '',
@@ -67,6 +68,11 @@ function adaptQuestion(
     misconceptionD: '',
     source: 'daily_challenge',
   };
+  // The figure and narration, when the server sent them (Grades 4 and 5).
+  if (cq.visual) q.visual = cq.visual;
+  if (cq.speech) q.speech = cq.speech;
+  if (cq.voiceSigs) q.voiceSigs = cq.voiceSigs;
+  return q;
 }
 
 // ── Score-based Sparky messages ──────────────────────────────────────────────
@@ -101,6 +107,7 @@ export default function DailyChallengePage() {
   const [challenge, setChallenge] = useState<DailyChallenge | null>(null);
   const [monthTheme, setMonthTheme] = useState('');
   const [grade, setGrade] = useState<number | null>(null);
+  const [resting, setResting] = useState(false);
 
   // Quiz state
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -132,6 +139,8 @@ export default function DailyChallengePage() {
         setError('We could not get today\'s challenge just now. Let\'s try again!');
       } else if (loaded.kind === 'none') {
         setGrade(loaded.grade);
+      } else if (loaded.kind === 'rest') {
+        setResting(true);
       } else {
         const data = loaded.data;
         setGrade(data.grade);
@@ -426,6 +435,22 @@ export default function DailyChallengePage() {
           </div>
         </div>
       </WidePage>
+    );
+  }
+
+  // ── Today's questions cannot be served: come back tomorrow ────────────────
+  if (resting) {
+    return (
+      <CenteredMoment mood="happy">
+        <h1 className="font-display text-heading text-ink">Daily Challenge</h1>
+        <p className="text-body text-ink font-bold">
+          Today&apos;s challenge is having a rest. Come back tomorrow for a fresh one!
+        </p>
+        <div className="grid gap-3 w-full max-w-sm">
+          <Button href="/practice" full icon="practise">Practise instead</Button>
+          <Button variant="secondary" full href="/home">Back to Home</Button>
+        </div>
+      </CenteredMoment>
     );
   }
 

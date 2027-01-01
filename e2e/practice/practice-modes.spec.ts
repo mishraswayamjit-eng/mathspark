@@ -8,6 +8,8 @@ function dailyState(page: Page) {
     .getByText(/^Question \d+ of \d+$/)
     .or(page.getByRole('heading', { name: "Today's Daily Challenge is done!" }))
     .or(page.getByText(/There is no daily challenge/))
+    // Grades 4 and 5: too few of today's bank questions can be served
+    .or(page.getByText(/Today's challenge is having a rest/))
     .first();
 }
 
@@ -70,7 +72,7 @@ test.describe('Daily Challenge — /practice/daily', () => {
     await waitForDataLoad(page);
     await expect(dailyState(page)).toBeVisible({ timeout: 20_000 });
     test.skip(
-      await page.getByText(/There is no daily challenge/).isVisible(),
+      await page.getByText(/There is no daily challenge|Today's challenge is having a rest/).isVisible(),
       'No daily challenge for this grade today, so no streak is shown',
     );
 
