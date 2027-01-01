@@ -1022,6 +1022,956 @@
    "The greatest number he can write is 888830."
   ]
  },
+ "G4B_NUMBERS_001": {
+  "q": "What is the difference between the place values of 3 and 2 in 8,36,421?",
+  "options": [
+   "29,980",
+   "30,020",
+   "29,998",
+   "2,980"
+  ],
+  "hints": [
+   "Place value equals the digit times the value of its place. Count the places from the right.",
+   "Find the place value of 3 and the place value of 2, then subtract the smaller from the bigger.",
+   "A similar one: in 53,418 the place values of 3 and 1 are 3,000 and 10, and 3,000 minus 10 equals 2,990."
+  ],
+  "steps": [
+   "The 3 is in the ten-thousands place, so its place value is 3 times 10,000 equals 30,000.",
+   "The 2 is in the tens place, so its place value is 2 times 10 equals 20.",
+   "Difference: 30,000 minus 20 equals 29,980."
+  ]
+ },
+ "G4B_NUMBERS_002": {
+  "q": "In the number 5,79,034, find the difference between the place value of 7 and the place value of 3.",
+  "options": [
+   "69,970",
+   "70,030",
+   "69,997",
+   "6,970"
+  ],
+  "hints": [
+   "Place value equals the digit times the value of its place. Count the places from the right.",
+   "Find the place value of 7 and the place value of 3, then subtract the smaller from the bigger.",
+   "A similar one: in 53,418 the place values of 3 and 1 are 3,000 and 10, and 3,000 minus 10 equals 2,990."
+  ],
+  "steps": [
+   "The 7 is in the ten-thousands place, so its place value is 7 times 10,000 equals 70,000.",
+   "The 3 is in the tens place, so its place value is 3 times 10 equals 30.",
+   "Difference: 70,000 minus 30 equals 69,970."
+  ]
+ },
+ "G4B_NUMBERS_003": {
+  "q": "What is the difference between the place values of 8 and 9 in 4,18,296?",
+  "options": [
+   "8,090",
+   "7,991",
+   "7,910",
+   "710"
+  ],
+  "hints": [
+   "Place value equals the digit times the value of its place. Count the places from the right.",
+   "Find the place value of 8 and the place value of 9, then subtract the smaller from the bigger.",
+   "A similar one: in 53,418 the place values of 3 and 1 are 3,000 and 10, and 3,000 minus 10 equals 2,990."
+  ],
+  "steps": [
+   "The 8 is in the thousands place, so its place value is 8 times 1,000 equals 8,000.",
+   "The 9 is in the tens place, so its place value is 9 times 10 equals 90.",
+   "Difference: 8,000 minus 90 equals 7,910."
+  ]
+ },
+ "G4B_NUMBERS_004": {
+  "q": "What is the difference between the place values of 1 and 5 in 61,753?",
+  "options": [
+   "1,050",
+   "995",
+   "950",
+   "50"
+  ],
+  "hints": [
+   "Place value equals the digit times the value of its place. Count the places from the right.",
+   "Find the place value of 1 and the place value of 5, then subtract the smaller from the bigger.",
+   "A similar one: in 53,418 the place values of 3 and 1 are 3,000 and 10, and 3,000 minus 10 equals 2,990."
+  ],
+  "steps": [
+   "The 1 is in the thousands place, so its place value is 1 times 1,000 equals 1,000.",
+   "The 5 is in the tens place, so its place value is 5 times 10 equals 50.",
+   "Difference: 1,000 minus 50 equals 950."
+  ]
+ },
+ "G4B_NUMBERS_005": {
+  "q": "In the number 9,45,208, find the difference between the place value of 4 and the place value of 8.",
+  "options": [
+   "40,008",
+   "3,992",
+   "3,99,992",
+   "39,992"
+  ],
+  "hints": [
+   "Place value equals the digit times the value of its place. Count the places from the right.",
+   "Find the place value of 4 and the place value of 8, then subtract the smaller from the bigger.",
+   "A similar one: in 53,418 the place values of 3 and 1 are 3,000 and 10, and 3,000 minus 10 equals 2,990."
+  ],
+  "steps": [
+   "The 4 is in the ten-thousands place, so its place value is 4 times 10,000 equals 40,000.",
+   "The 8 is in the ones place, so its place value is 8 times 1 equals 8.",
+   "Difference: 40,000 minus 8 equals 39,992."
+  ]
+ },
+ "G4B_NUMBERS_006": {
+  "q": "In the number 3,72,619, find the difference between the place value of 7 and the place value of 1.",
+  "options": [
+   "70,010",
+   "69,999",
+   "6,990",
+   "69,990"
+  ],
+  "hints": [
+   "Place value equals the digit times the value of its place. Count the places from the right.",
+   "Find the place value of 7 and the place value of 1, then subtract the smaller from the bigger.",
+   "A similar one: in 53,418 the place values of 3 and 1 are 3,000 and 10, and 3,000 minus 10 equals 2,990."
+  ],
+  "steps": [
+   "The 7 is in the ten-thousands place, so its place value is 7 times 10,000 equals 70,000.",
+   "The 1 is in the tens place, so its place value is 1 times 10 equals 10.",
+   "Difference: 70,000 minus 10 equals 69,990."
+  ]
+ },
+ "G4B_NUMBERS_007": {
+  "q": "What is the difference between the place value and the face value of 8 in 38,472?",
+  "options": [
+   "8,000",
+   "7,992",
+   "8,008",
+   "792"
+  ],
+  "hints": [
+   "The face value of a digit is the digit itself. Its place value depends on its seat.",
+   "Find the place value of 8, then take away 8.",
+   "A similar one: in 3,812 the 8 has place value 800 and face value 8, and 800 minus 8 equals 792."
+  ],
+  "steps": [
+   "Face value of 8 equals 8.",
+   "The 8 is in the thousands place, so its place value is 8 times 1,000 equals 8,000.",
+   "Difference: 8,000 minus 8 equals 7,992."
+  ]
+ },
+ "G4B_NUMBERS_008": {
+  "q": "In 6,05,193, by how much is the place value of 5 more than its face value?",
+  "options": [
+   "5,000",
+   "4,995",
+   "5,005",
+   "495"
+  ],
+  "hints": [
+   "The face value of a digit is the digit itself. Its place value depends on its seat.",
+   "Find the place value of 5, then take away 5.",
+   "A similar one: in 3,812 the 8 has place value 800 and face value 8, and 800 minus 8 equals 792."
+  ],
+  "steps": [
+   "Face value of 5 equals 5.",
+   "The 5 is in the thousands place, so its place value is 5 times 1,000 equals 5,000.",
+   "Difference: 5,000 minus 5 equals 4,995."
+  ]
+ },
+ "G4B_NUMBERS_009": {
+  "q": "In 74,916, by how much is the place value of 4 more than its face value?",
+  "options": [
+   "3,996",
+   "4,000",
+   "4,004",
+   "396"
+  ],
+  "hints": [
+   "The face value of a digit is the digit itself. Its place value depends on its seat.",
+   "Find the place value of 4, then take away 4.",
+   "A similar one: in 3,812 the 8 has place value 800 and face value 8, and 800 minus 8 equals 792."
+  ],
+  "steps": [
+   "Face value of 4 equals 4.",
+   "The 4 is in the thousands place, so its place value is 4 times 1,000 equals 4,000.",
+   "Difference: 4,000 minus 4 equals 3,996."
+  ]
+ },
+ "G4B_NUMBERS_010": {
+  "q": "In 52,864, multiply the place value of 5 by the face value of 6. What do you get?",
+  "options": [
+   "3,00,000",
+   "30,00,000",
+   "30",
+   "50,006"
+  ],
+  "hints": [
+   "Face value is the digit itself. Place value is the digit times the value of its place.",
+   "Find the place value of 5 and the face value of 6, then multiply.",
+   "A similar one: in 5,163 the place value of 5 is 5,000 and the face value of 6 is 6, and 5,000 times 6 equals 30,000."
+  ],
+  "steps": [
+   "The 5 is in the ten-thousands place, so its place value is 50,000.",
+   "The face value of 6 is 6.",
+   "Product: 50,000 times 6 equals 3,00,000."
+  ]
+ },
+ "G4B_NUMBERS_011": {
+  "q": "In 9,317, multiply the place value of 9 by the face value of 3. What do you get?",
+  "options": [
+   "27,00,000",
+   "27",
+   "9,003",
+   "27,000"
+  ],
+  "hints": [
+   "Face value is the digit itself. Place value is the digit times the value of its place.",
+   "Find the place value of 9 and the face value of 3, then multiply.",
+   "A similar one: in 5,163 the place value of 5 is 5,000 and the face value of 6 is 6, and 5,000 times 6 equals 30,000."
+  ],
+  "steps": [
+   "The 9 is in the thousands place, so its place value is 9,000.",
+   "The face value of 3 is 3.",
+   "Product: 9,000 times 3 equals 27,000."
+  ]
+ },
+ "G4B_NUMBERS_012": {
+  "q": "In 4,86,025, multiply the place value of 8 by the face value of 2. What do you get?",
+  "options": [
+   "16,00,000",
+   "1,60,000",
+   "16",
+   "80,002"
+  ],
+  "hints": [
+   "Face value is the digit itself. Place value is the digit times the value of its place.",
+   "Find the place value of 8 and the face value of 2, then multiply.",
+   "A similar one: in 5,163 the place value of 5 is 5,000 and the face value of 6 is 6, and 5,000 times 6 equals 30,000."
+  ],
+  "steps": [
+   "The 8 is in the ten-thousands place, so its place value is 80,000.",
+   "The face value of 2 is 2.",
+   "Product: 80,000 times 2 equals 1,60,000."
+  ]
+ },
+ "G4B_NUMBERS_013": {
+  "q": "In 6,04,731, the digits 0 and 3 change places. What is the difference between the new number and the old number?",
+  "options": [
+   "30,000",
+   "30,030",
+   "2,970",
+   "29,970"
+  ],
+  "hints": [
+   "Write the new number under the old one. Only two seats change.",
+   "One seat goes up and the other goes down. Find each change, then take the smaller from the bigger.",
+   "A similar one: in 3,152 swap the 3 and the 5: 5,132 minus 3,152 equals 1,980, which is 2,000 minus 20."
+  ],
+  "steps": [
+   "The new number is 6,34,701.",
+   "The ten-thousands seat changes by 30,000 and the tens seat by 30 the other way.",
+   "Difference: 30,000 minus 30 equals 29,970, the same as 6,34,701 minus 6,04,731."
+  ]
+ },
+ "G4B_NUMBERS_014": {
+  "q": "In 47,285, the digits 7 and 8 change places. What is the difference between the new number and the old number?",
+  "options": [
+   "1,000",
+   "1,010",
+   "90",
+   "990"
+  ],
+  "hints": [
+   "Write the new number under the old one. Only two seats change.",
+   "One seat goes up and the other goes down. Find each change, then take the smaller from the bigger.",
+   "A similar one: in 3,152 swap the 3 and the 5: 5,132 minus 3,152 equals 1,980, which is 2,000 minus 20."
+  ],
+  "steps": [
+   "The new number is 48,275.",
+   "The thousands seat changes by 1,000 and the tens seat by 10 the other way.",
+   "Difference: 1,000 minus 10 equals 990, the same as 48,275 minus 47,285."
+  ]
+ },
+ "G4B_NUMBERS_015": {
+  "q": "In 83,176, the digits 3 and 7 change places. What is the difference between the new number and the old number?",
+  "options": [
+   "4,000",
+   "4,040",
+   "3,960",
+   "360"
+  ],
+  "hints": [
+   "Write the new number under the old one. Only two seats change.",
+   "One seat goes up and the other goes down. Find each change, then take the smaller from the bigger.",
+   "A similar one: in 3,152 swap the 3 and the 5: 5,132 minus 3,152 equals 1,980, which is 2,000 minus 20."
+  ],
+  "steps": [
+   "The new number is 87,136.",
+   "The thousands seat changes by 4,000 and the tens seat by 40 the other way.",
+   "Difference: 4,000 minus 40 equals 3,960, the same as 87,136 minus 83,176."
+  ]
+ },
+ "G4B_NUMBERS_016": {
+  "q": "The digits 9 and 1 of 5,92,614 are interchanged. Find the difference between the two numbers.",
+  "options": [
+   "80,000",
+   "80,080",
+   "7,920",
+   "79,920"
+  ],
+  "hints": [
+   "Write the new number under the old one. Only two seats change.",
+   "One seat goes up and the other goes down. Find each change, then take the smaller from the bigger.",
+   "A similar one: in 3,152 swap the 3 and the 5: 5,132 minus 3,152 equals 1,980, which is 2,000 minus 20."
+  ],
+  "steps": [
+   "The new number is 5,12,694.",
+   "The ten-thousands seat changes by 80,000 and the tens seat by 80 the other way.",
+   "Difference: 80,000 minus 80 equals 79,920, the same as 5,92,614 minus 5,12,694."
+  ]
+ },
+ "G4B_NUMBERS_017": {
+  "q": "The digits 1 and 6 of 71,436 are interchanged. Find the difference between the two numbers.",
+  "options": [
+   "4,995",
+   "5,000",
+   "5,005",
+   "495"
+  ],
+  "hints": [
+   "Write the new number under the old one. Only two seats change.",
+   "One seat goes up and the other goes down. Find each change, then take the smaller from the bigger.",
+   "A similar one: in 3,152 swap the 3 and the 5: 5,132 minus 3,152 equals 1,980, which is 2,000 minus 20."
+  ],
+  "steps": [
+   "The new number is 76,431.",
+   "The thousands seat changes by 5,000 and the ones seat by 5 the other way.",
+   "Difference: 5,000 minus 5 equals 4,995, the same as 76,431 minus 71,436."
+  ]
+ },
+ "G4B_NUMBERS_018": {
+  "q": "In 3,08,529, the digits 8 and 2 change places. What is the difference between the new number and the old number?",
+  "options": [
+   "6,000",
+   "6,060",
+   "540",
+   "5,940"
+  ],
+  "hints": [
+   "Write the new number under the old one. Only two seats change.",
+   "One seat goes up and the other goes down. Find each change, then take the smaller from the bigger.",
+   "A similar one: in 3,152 swap the 3 and the 5: 5,132 minus 3,152 equals 1,980, which is 2,000 minus 20."
+  ],
+  "steps": [
+   "The new number is 3,02,589.",
+   "The thousands seat changes by 6,000 and the tens seat by 60 the other way.",
+   "Difference: 6,000 minus 60 equals 5,940, the same as 3,08,529 minus 3,02,589."
+  ]
+ },
+ "G4B_NUMBERS_019": {
+  "q": "In 53,835, the place value of the 5 in the ten-thousands place is how many times the place value of the 5 in the ones place?",
+  "options": [
+   "49,995",
+   "1,00,000",
+   "10,000",
+   "1,000"
+  ],
+  "hints": [
+   "Find the place value of each digit first.",
+   "How many times means divide: the first place value divided by the second.",
+   "A similar one: in 3,624 the 6 is worth 600 and the 2 is worth 20, and 600 divided by 20 equals 30."
+  ],
+  "steps": [
+   "The 5 is worth 5 times 10,000 equals 50,000.",
+   "The 5 is worth 5 times 1 equals 5.",
+   "50,000 divided by 5 equals 10,000."
+  ]
+ },
+ "G4B_NUMBERS_020": {
+  "q": "In 7,27,814, the place value of the 7 in the lakhs place is how many times the place value of the 7 in the thousands place?",
+  "options": [
+   "6,93,000",
+   "1,000",
+   "10",
+   "100"
+  ],
+  "hints": [
+   "Find the place value of each digit first.",
+   "How many times means divide: the first place value divided by the second.",
+   "A similar one: in 3,624 the 6 is worth 600 and the 2 is worth 20, and 600 divided by 20 equals 30."
+  ],
+  "steps": [
+   "The 7 is worth 7 times 1,00,000 equals 7,00,000.",
+   "The 7 is worth 7 times 1,000 equals 7,000.",
+   "7,00,000 divided by 7,000 equals 100."
+  ]
+ },
+ "G4B_NUMBERS_021": {
+  "q": "In 64,294, the place value of the 4 in the thousands place is how many times the place value of the 4 in the ones place?",
+  "options": [
+   "3,996",
+   "10,000",
+   "100",
+   "1,000"
+  ],
+  "hints": [
+   "Find the place value of each digit first.",
+   "How many times means divide: the first place value divided by the second.",
+   "A similar one: in 3,624 the 6 is worth 600 and the 2 is worth 20, and 600 divided by 20 equals 30."
+  ],
+  "steps": [
+   "The 4 is worth 4 times 1,000 equals 4,000.",
+   "The 4 is worth 4 times 1 equals 4.",
+   "4,000 divided by 4 equals 1,000."
+  ]
+ },
+ "G4B_NUMBERS_022": {
+  "q": "How many times the place value of 5 is the place value of 6 in 36,815?",
+  "options": [
+   "1,200",
+   "5,995",
+   "1,000",
+   "12,000"
+  ],
+  "hints": [
+   "Find the place value of each digit first.",
+   "How many times means divide: the first place value divided by the second.",
+   "A similar one: in 3,624 the 6 is worth 600 and the 2 is worth 20, and 600 divided by 20 equals 30."
+  ],
+  "steps": [
+   "The 6 is worth 6 times 1,000 equals 6,000.",
+   "The 5 is worth 5 times 1 equals 5.",
+   "6,000 divided by 5 equals 1,200."
+  ]
+ },
+ "G4B_NUMBERS_023": {
+  "q": "How many times the place value of 2 is the place value of 9 in 4,90,827?",
+  "options": [
+   "89,980",
+   "1,000",
+   "45,000",
+   "4,500"
+  ],
+  "hints": [
+   "Find the place value of each digit first.",
+   "How many times means divide: the first place value divided by the second.",
+   "A similar one: in 3,624 the 6 is worth 600 and the 2 is worth 20, and 600 divided by 20 equals 30."
+  ],
+  "steps": [
+   "The 9 is worth 9 times 10,000 equals 90,000.",
+   "The 2 is worth 2 times 10 equals 20.",
+   "90,000 divided by 20 equals 4,500."
+  ]
+ },
+ "G4B_NUMBERS_024": {
+  "q": "How many times the place value of 5 is the place value of 8 in 18,452?",
+  "options": [
+   "7,950",
+   "100",
+   "160",
+   "1,600"
+  ],
+  "hints": [
+   "Find the place value of each digit first.",
+   "How many times means divide: the first place value divided by the second.",
+   "A similar one: in 3,624 the 6 is worth 600 and the 2 is worth 20, and 600 divided by 20 equals 30."
+  ],
+  "steps": [
+   "The 8 is worth 8 times 1,000 equals 8,000.",
+   "The 5 is worth 5 times 10 equals 50.",
+   "8,000 divided by 50 equals 160."
+  ]
+ },
+ "G4B_NUMBERS_025": {
+  "q": "Using each of the digits 6, 1, 8, 3, 4 exactly once, what is the greatest 5-digit even number?",
+  "options": [
+   "86,431",
+   "86,134",
+   "38,614",
+   "86,314"
+  ],
+  "hints": [
+   "For the greatest number, the biggest digits go in the highest seats; for the smallest, the smallest digits do open bracket but never 0 first close bracket.",
+   "First decide which digit must go in the ones place so the number is even.",
+   "A similar one: from 3, 8, 1, 6 the greatest 4-digit odd number is 8631."
+  ],
+  "steps": [
+   "An even number ends in an even digit, so the ones place takes 4.",
+   "The other seats take the remaining digits, biggest first.",
+   "So the number is 86,314."
+  ]
+ },
+ "G4B_NUMBERS_026": {
+  "q": "Using each of the digits 7, 2, 5, 0, 9 exactly once, what is the greatest 5-digit odd number?",
+  "options": [
+   "97,520",
+   "97,025",
+   "57,029",
+   "97,205"
+  ],
+  "hints": [
+   "For the greatest number, the biggest digits go in the highest seats; for the smallest, the smallest digits do open bracket but never 0 first close bracket.",
+   "First decide which digit must go in the ones place so the number is odd.",
+   "A similar one: from 3, 8, 1, 6 the greatest 4-digit odd number is 8631."
+  ],
+  "steps": [
+   "An odd number ends in an odd digit, so the ones place takes 5.",
+   "The other seats take the remaining digits, biggest first.",
+   "So the number is 97,205."
+  ]
+ },
+ "G4B_NUMBERS_027": {
+  "q": "Using each of the digits 4, 0, 7, 3, 1 exactly once, what is the smallest 5-digit even number?",
+  "options": [
+   "10,347",
+   "10,374",
+   "10,734",
+   "13,470"
+  ],
+  "hints": [
+   "For the greatest number, the biggest digits go in the highest seats; for the smallest, the smallest digits do open bracket but never 0 first close bracket.",
+   "First decide which digit must go in the ones place so the number is even.",
+   "A similar one: from 3, 8, 1, 6 the greatest 4-digit odd number is 8631."
+  ],
+  "steps": [
+   "An even number ends in an even digit, so the ones place takes 4.",
+   "The other seats take the remaining digits, smallest first open bracket 0 never first close bracket.",
+   "So the number is 10,374."
+  ]
+ },
+ "G4B_NUMBERS_028": {
+  "q": "Using each of the digits 8, 0, 5, 2, 6 exactly once, what is the smallest 5-digit number?",
+  "options": [
+   "20,586",
+   "25,680",
+   "20,568",
+   "60,285"
+  ],
+  "hints": [
+   "For the greatest number, the biggest digits go in the highest seats; for the smallest, the smallest digits do open bracket but never 0 first close bracket.",
+   "Remember a number cannot start with 0.",
+   "A similar one: from 3, 8, 1, 6 the greatest 4-digit odd number is 8631."
+  ],
+  "steps": [
+   "Put the digits in rising order, but 0 cannot go first.",
+   "The other seats take the remaining digits, smallest first open bracket 0 never first close bracket.",
+   "So the number is 20,568."
+  ]
+ },
+ "G4B_NUMBERS_029": {
+  "q": "Using each of the digits 3, 9, 0, 5, 6 exactly once, what is the smallest 5-digit number with 6 in the thousands place?",
+  "options": [
+   "30,569",
+   "36,095",
+   "36,059",
+   "56,903"
+  ],
+  "hints": [
+   "For the greatest number, the biggest digits go in the highest seats; for the smallest, the smallest digits do open bracket but never 0 first close bracket.",
+   "Put the 6 in the thousands place first, then fill the other seats.",
+   "A similar one: from 3, 8, 1, 6 the greatest 4-digit odd number is 8631."
+  ],
+  "steps": [
+   "The 6 goes in the thousands place.",
+   "The other seats take the remaining digits, smallest first open bracket 0 never first close bracket.",
+   "So the number is 36,059."
+  ]
+ },
+ "G4B_NUMBERS_030": {
+  "q": "Using each of the digits 5, 1, 7, 2, 8, 4 exactly once, what is the greatest 6-digit number with 2 in the ten-thousands place?",
+  "options": [
+   "8,75,421",
+   "8,27,514",
+   "8,27,541",
+   "5,24,871"
+  ],
+  "hints": [
+   "For the greatest number, the biggest digits go in the highest seats; for the smallest, the smallest digits do open bracket but never 0 first close bracket.",
+   "Put the 2 in the ten-thousands place first, then fill the other seats.",
+   "A similar one: from 3, 8, 1, 6 the greatest 4-digit odd number is 8631."
+  ],
+  "steps": [
+   "The 2 goes in the ten-thousands place.",
+   "The other seats take the remaining digits, biggest first.",
+   "So the number is 8,27,541."
+  ]
+ },
+ "G4B_NUMBERS_031": {
+  "q": "What is the difference of the greatest and the smallest 4-digit numbers that can be made using each of the digits 7, 0, 4, 9 once?",
+  "options": [
+   "9,261",
+   "4,950",
+   "13,819",
+   "5,661"
+  ],
+  "hints": [
+   "For the greatest number, write the digits from biggest to smallest.",
+   "For the smallest, start with the smallest digit that is not 0; a 0 can come second.",
+   "A similar one: from 4, 0, 6, 2 the greatest is 6420 and the smallest is 2046, so the difference is 4374."
+  ],
+  "steps": [
+   "Greatest: 9,740.",
+   "Smallest: 4,079.",
+   "Difference: 9,740 minus 4,079 equals 5,661."
+  ]
+ },
+ "G4B_NUMBERS_032": {
+  "q": "What is the difference of the greatest and the smallest 5-digit numbers that can be made using each of the digits 6, 0, 3, 8, 1 once?",
+  "options": [
+   "75,942",
+   "84,942",
+   "72,630",
+   "96,678"
+  ],
+  "hints": [
+   "For the greatest number, write the digits from biggest to smallest.",
+   "For the smallest, start with the smallest digit that is not 0; a 0 can come second.",
+   "A similar one: from 4, 0, 6, 2 the greatest is 6420 and the smallest is 2046, so the difference is 4374."
+  ],
+  "steps": [
+   "Greatest: 86,310.",
+   "Smallest: 10,368.",
+   "Difference: 86,310 minus 10,368 equals 75,942."
+  ]
+ },
+ "G4B_NUMBERS_033": {
+  "q": "What is the difference of the greatest and the smallest 4-digit numbers that can be made using each of the digits 2, 9, 5, 7 once?",
+  "options": [
+   "12,331",
+   "2,579",
+   "7,173",
+   "9,752"
+  ],
+  "hints": [
+   "For the greatest number, write the digits from biggest to smallest.",
+   "For the smallest, write the digits from smallest to biggest.",
+   "A similar one: from 4, 0, 6, 2 the greatest is 6420 and the smallest is 2046, so the difference is 4374."
+  ],
+  "steps": [
+   "Greatest: 9,752.",
+   "Smallest: 2,579.",
+   "Difference: 9,752 minus 2,579 equals 7,173."
+  ]
+ },
+ "G4B_NUMBERS_034": {
+  "q": "What is the sum of the greatest and the smallest 5-digit numbers that can be made using each of the digits 4, 0, 8, 2, 6 once?",
+  "options": [
+   "1,06,888",
+   "88,888",
+   "1,11,100",
+   "65,952"
+  ],
+  "hints": [
+   "For the greatest number, write the digits from biggest to smallest.",
+   "For the smallest, start with the smallest digit that is not 0; a 0 can come second.",
+   "A similar one: from 4, 0, 6, 2 the greatest is 6420 and the smallest is 2046, so the difference is 4374."
+  ],
+  "steps": [
+   "Greatest: 86,420.",
+   "Smallest: 20,468.",
+   "Sum: 86,420 plus 20,468 equals 1,06,888."
+  ]
+ },
+ "G4B_NUMBERS_035": {
+  "q": "Using each of 3, 5, 0, 1 exactly once, make the greatest and the smallest 4-digit numbers. What is their difference?",
+  "options": [
+   "5,175",
+   "4,275",
+   "3,960",
+   "6,345"
+  ],
+  "hints": [
+   "For the greatest number, write the digits from biggest to smallest.",
+   "For the smallest, start with the smallest digit that is not 0; a 0 can come second.",
+   "A similar one: from 4, 0, 6, 2 the greatest is 6420 and the smallest is 2046, so the difference is 4374."
+  ],
+  "steps": [
+   "Greatest: 5,310.",
+   "Smallest: 1,035.",
+   "Difference: 5,310 minus 1,035 equals 4,275."
+  ]
+ },
+ "G4B_NUMBERS_036": {
+  "q": "What is the difference of the greatest and the smallest 5-digit numbers that can be made using each of the digits 9, 4, 0, 6, 5 once?",
+  "options": [
+   "91,971",
+   "50,850",
+   "55,971",
+   "1,37,109"
+  ],
+  "hints": [
+   "For the greatest number, write the digits from biggest to smallest.",
+   "For the smallest, start with the smallest digit that is not 0; a 0 can come second.",
+   "A similar one: from 4, 0, 6, 2 the greatest is 6420 and the smallest is 2046, so the difference is 4374."
+  ],
+  "steps": [
+   "Greatest: 96,540.",
+   "Smallest: 40,569.",
+   "Difference: 96,540 minus 40,569 equals 55,971."
+  ]
+ },
+ "G4B_NUMBERS_037": {
+  "q": "A 5-digit number has these clues: 3 is in the hundreds place; 8 is in the greatest place; 0 is in the tens place; 7 is in the least place; 4 is in the thousands place. What is the number?",
+  "options": [
+   "84,307",
+   "38,074",
+   "74,308",
+   "84,037"
+  ],
+  "hints": [
+   "Draw 5 empty seats and name them from the right: ones, tens, hundreds, and so on.",
+   "The greatest place is the seat furthest to the left; the least place is the ones.",
+   "A similar one: 3 in the tens, 8 in the greatest place, 5 in the least place and 1 in the hundreds gives 8135."
+  ],
+  "steps": [
+   "Set out 5 seats: ten-thousands, thousands, hundreds, tens, ones.",
+   "Put each digit in its own seat, whatever order the clues come in.",
+   "Read the seats from left to right: 84,307."
+  ]
+ },
+ "G4B_NUMBERS_038": {
+  "q": "A 5-digit number has these clues: 5 is in the tens place; 2 is in the thousands place; 6 is in the greatest place; 8 is in the least place; 9 is in the hundreds place. What is the number?",
+  "options": [
+   "52,689",
+   "62,958",
+   "82,956",
+   "62,598"
+  ],
+  "hints": [
+   "Draw 5 empty seats and name them from the right: ones, tens, hundreds, and so on.",
+   "The greatest place is the seat furthest to the left; the least place is the ones.",
+   "A similar one: 3 in the tens, 8 in the greatest place, 5 in the least place and 1 in the hundreds gives 8135."
+  ],
+  "steps": [
+   "Set out 5 seats: ten-thousands, thousands, hundreds, tens, ones.",
+   "Put each digit in its own seat, whatever order the clues come in.",
+   "Read the seats from left to right: 62,958."
+  ]
+ },
+ "G4B_NUMBERS_039": {
+  "q": "A 6-digit number has these clues: 0 is in the thousands place; 7 is in the greatest place; 2 is in the least place; 4 is in the hundreds place; 3 is in the ten-thousands place; 6 is in the tens place. What is the number?",
+  "options": [
+   "72,436",
+   "2,30,467",
+   "7,30,642",
+   "7,30,462"
+  ],
+  "hints": [
+   "Draw 6 empty seats and name them from the right: ones, tens, hundreds, and so on.",
+   "The greatest place is the seat furthest to the left; the least place is the ones.",
+   "A similar one: 3 in the tens, 8 in the greatest place, 5 in the least place and 1 in the hundreds gives 8135."
+  ],
+  "steps": [
+   "Set out 6 seats: lakhs, ten-thousands, thousands, hundreds, tens, ones.",
+   "Put each digit in its own seat, whatever order the clues come in.",
+   "Read the seats from left to right: 7,30,462."
+  ]
+ },
+ "G4B_NUMBERS_040": {
+  "q": "A 5-digit number has these clues: 3 is in the least place; 5 is in the greatest place; 1 is in the hundreds place; 9 is in the thousands place; the tens digit is 5 more than the ones digit. What is the number?",
+  "options": [
+   "35,198",
+   "59,193",
+   "39,185",
+   "59,183"
+  ],
+  "hints": [
+   "Draw 5 empty seats and name them from the right: ones, tens, hundreds, and so on.",
+   "The greatest place is the seat furthest to the left; the least place is the ones.",
+   "A similar one: 3 in the tens, 8 in the greatest place, 5 in the least place and 1 in the hundreds gives 8135."
+  ],
+  "steps": [
+   "Set out 5 seats: ten-thousands, thousands, hundreds, tens, ones.",
+   "Put each digit in its own seat, whatever order the clues come in.",
+   "Read the seats from left to right: 59,183."
+  ]
+ },
+ "G4B_NUMBERS_041": {
+  "q": "A 5-digit number has these clues: 1 is in the thousands place; 6 is in the least place; 4 is in the greatest place; 7 is in the hundreds place; the tens digit is 3 more than the ones digit. What is the number?",
+  "options": [
+   "16,479",
+   "41,796",
+   "41,736",
+   "61,794"
+  ],
+  "hints": [
+   "Draw 5 empty seats and name them from the right: ones, tens, hundreds, and so on.",
+   "The greatest place is the seat furthest to the left; the least place is the ones.",
+   "A similar one: 3 in the tens, 8 in the greatest place, 5 in the least place and 1 in the hundreds gives 8135."
+  ],
+  "steps": [
+   "Set out 5 seats: ten-thousands, thousands, hundreds, tens, ones.",
+   "Put each digit in its own seat, whatever order the clues come in.",
+   "Read the seats from left to right: 41,796."
+  ]
+ },
+ "G4B_NUMBERS_042": {
+  "q": "What is the place value of 5 in the greatest of these numbers: 48,153, 48,531, 45,813, 41,538?",
+  "options": [
+   "50",
+   "500",
+   "5",
+   "5,000"
+  ],
+  "hints": [
+   "First find the greatest number: compare the digits from the left.",
+   "Then find the seat of 5 in that number and multiply.",
+   "A similar one: the greatest of 3,416, 3,641 and 3,164 is 3,641, and its 4 is worth 40."
+  ],
+  "steps": [
+   "All the numbers have 5 digits; compare them from the left. The greatest is 48,531.",
+   "In 48,531 the 5 is in the hundreds place.",
+   "Place value equals 5 times 100 equals 500."
+  ]
+ },
+ "G4B_NUMBERS_043": {
+  "q": "What is the place value of 6 in the smallest of these numbers: 73,624, 73,462, 76,342, 72,346?",
+  "options": [
+   "6",
+   "6,000",
+   "60",
+   "600"
+  ],
+  "hints": [
+   "First find the smallest number: compare the digits from the left.",
+   "Then find the seat of 6 in that number and multiply.",
+   "A similar one: the greatest of 3,416, 3,641 and 3,164 is 3,641, and its 4 is worth 40."
+  ],
+  "steps": [
+   "All the numbers have 5 digits; compare them from the left. The smallest is 72,346.",
+   "In 72,346 the 6 is in the ones place.",
+   "Place value equals 6 times 1 equals 6."
+  ]
+ },
+ "G4B_NUMBERS_044": {
+  "q": "What is the place value of 7 in the greatest of these numbers: 29,075, 29,750, 27,905, 20,579?",
+  "options": [
+   "70",
+   "7",
+   "7,000",
+   "700"
+  ],
+  "hints": [
+   "First find the greatest number: compare the digits from the left.",
+   "Then find the seat of 7 in that number and multiply.",
+   "A similar one: the greatest of 3,416, 3,641 and 3,164 is 3,641, and its 4 is worth 40."
+  ],
+  "steps": [
+   "All the numbers have 5 digits; compare them from the left. The greatest is 29,750.",
+   "In 29,750 the 7 is in the hundreds place.",
+   "Place value equals 7 times 100 equals 700."
+  ]
+ },
+ "G4B_NUMBERS_045": {
+  "q": "What is the place value of 3 in the greatest of these numbers: 6,15,432, 6,51,342, 6,53,142, 6,13,524?",
+  "options": [
+   "300",
+   "3",
+   "30,000",
+   "3,000"
+  ],
+  "hints": [
+   "First find the greatest number: compare the digits from the left.",
+   "Then find the seat of 3 in that number and multiply.",
+   "A similar one: the greatest of 3,416, 3,641 and 3,164 is 3,641, and its 4 is worth 40."
+  ],
+  "steps": [
+   "All the numbers have 6 digits; compare them from the left. The greatest is 6,53,142.",
+   "In 6,53,142 the 3 is in the thousands place.",
+   "Place value equals 3 times 1,000 equals 3,000."
+  ]
+ },
+ "G4B_NUMBERS_046": {
+  "q": "What is the place value of 2 in the smallest of these numbers: 84,219, 82,914, 84,912, 89,124?",
+  "options": [
+   "20",
+   "200",
+   "2,000",
+   "2"
+  ],
+  "hints": [
+   "First find the smallest number: compare the digits from the left.",
+   "Then find the seat of 2 in that number and multiply.",
+   "A similar one: the greatest of 3,416, 3,641 and 3,164 is 3,641, and its 4 is worth 40."
+  ],
+  "steps": [
+   "All the numbers have 5 digits; compare them from the left. The smallest is 82,914.",
+   "In 82,914 the 2 is in the thousands place.",
+   "Place value equals 2 times 1,000 equals 2,000."
+  ]
+ },
+ "G4B_NUMBERS_047": {
+  "q": "Write in figures: Six lakh four thousand fifty.",
+  "options": [
+   "64,050",
+   "60,450",
+   "6,04,050",
+   "6,40,050"
+  ],
+  "hints": [
+   "Split the name into lakhs, thousands and the rest.",
+   "1 lakh equals 1,00,000 and 1 thousand equals 1,000. Put a 0 in every empty place.",
+   "A similar one: three lakh four thousand twenty equals 3,00,000 plus 4,000 plus 20 equals 3,04,020."
+  ],
+  "steps": [
+   "Six lakh equals 6,00,000.",
+   "Four thousand equals 4,000 and fifty equals 50.",
+   "6,00,000 plus 4,000 plus 50 equals 6,04,050."
+  ]
+ },
+ "G4B_NUMBERS_048": {
+  "q": "Write in figures: Nine lakh eight thousand seventy.",
+  "options": [
+   "98,070",
+   "90,870",
+   "9,08,070",
+   "9,80,070"
+  ],
+  "hints": [
+   "Split the name into lakhs, thousands and the rest.",
+   "1 lakh equals 1,00,000 and 1 thousand equals 1,000. Put a 0 in every empty place.",
+   "A similar one: three lakh four thousand twenty equals 3,00,000 plus 4,000 plus 20 equals 3,04,020."
+  ],
+  "steps": [
+   "Nine lakh equals 9,00,000.",
+   "Eight thousand equals 8,000 and seventy equals 70.",
+   "9,00,000 plus 8,000 plus 70 equals 9,08,070."
+  ]
+ },
+ "G4B_NUMBERS_049": {
+  "q": "Write in figures: Twelve lakh seven thousand nine.",
+  "options": [
+   "1,27,009",
+   "12,079",
+   "12,07,009",
+   "12,70,009"
+  ],
+  "hints": [
+   "Split the name into lakhs, thousands and the rest.",
+   "1 lakh equals 1,00,000 and 1 thousand equals 1,000. Put a 0 in every empty place.",
+   "A similar one: three lakh four thousand twenty equals 3,00,000 plus 4,000 plus 20 equals 3,04,020."
+  ],
+  "steps": [
+   "Twelve lakh equals 12,00,000.",
+   "Seven thousand equals 7,000 and nine equals 9.",
+   "12,00,000 plus 7,000 plus 9 equals 12,07,009."
+  ]
+ },
+ "G4B_NUMBERS_050": {
+  "q": "Write in figures: Three lakh fifty thousand sixteen.",
+  "options": [
+   "35,016",
+   "8,00,016",
+   "3,50,016",
+   "80,016"
+  ],
+  "hints": [
+   "Split the name into lakhs, thousands and the rest.",
+   "1 lakh equals 1,00,000 and 1 thousand equals 1,000. Put a 0 in every empty place.",
+   "A similar one: three lakh four thousand twenty equals 3,00,000 plus 4,000 plus 20 equals 3,04,020."
+  ],
+  "steps": [
+   "Three lakh equals 3,00,000.",
+   "Fifty thousand equals 50,000 and sixteen equals 16.",
+   "3,00,000 plus 50,000 plus 16 equals 3,50,016."
+  ]
+ },
  "PH3_EXT_G4_FP_2016_020_01_b": {
   "q": "How many odd numbers are there from 20 to 50?",
   "options": [

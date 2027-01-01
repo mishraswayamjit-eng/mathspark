@@ -1383,6 +1383,823 @@
    "The real number is 0.15."
   ]
  },
+ "G4B_DECIMALS_001": {
+  "q": "3.6 plus 2.7 minus 1.8 plus 4.3 minus 2.5 equals?",
+  "options": [
+   "14.9",
+   "6.3",
+   "11.3",
+   "10.6"
+  ],
+  "hints": [
+   "Put the numbers being added in one group and the numbers being taken away in another.",
+   "Add each group, then take the second total from the first. Keep the points in line.",
+   "A similar one: 2.4 plus 1.6 minus 0.5 minus 1.2 equals 4.0 minus 1.7 equals 2.3."
+  ],
+  "steps": [
+   "Added: 3.6 plus 2.7 plus 4.3 equals 10.6.",
+   "Taken away: 1.8 plus 2.5 equals 4.3.",
+   "10.6 minus 4.3 equals 6.3."
+  ]
+ },
+ "G4B_DECIMALS_002": {
+  "q": "12.45 minus 3.6 plus 5.25 minus 7.8 equals?",
+  "options": [
+   "29.1",
+   "21.9",
+   "17.7",
+   "6.3"
+  ],
+  "hints": [
+   "Put the numbers being added in one group and the numbers being taken away in another.",
+   "Add each group, then take the second total from the first. Keep the points in line.",
+   "A similar one: 2.4 plus 1.6 minus 0.5 minus 1.2 equals 4.0 minus 1.7 equals 2.3."
+  ],
+  "steps": [
+   "Added: 12.45 plus 5.25 equals 17.7.",
+   "Taken away: 3.6 plus 7.8 equals 11.4.",
+   "17.7 minus 11.4 equals 6.3."
+  ]
+ },
+ "G4B_DECIMALS_003": {
+  "q": "8.4 minus 2.9 plus 1.6 minus 3.1 equals?",
+  "options": [
+   "16",
+   "10.2",
+   "4",
+   "10"
+  ],
+  "hints": [
+   "Put the numbers being added in one group and the numbers being taken away in another.",
+   "Add each group, then take the second total from the first. Keep the points in line.",
+   "A similar one: 2.4 plus 1.6 minus 0.5 minus 1.2 equals 4.0 minus 1.7 equals 2.3."
+  ],
+  "steps": [
+   "Added: 8.4 plus 1.6 equals 10.",
+   "Taken away: 2.9 plus 3.1 equals 6.",
+   "10 minus 6 equals 4."
+  ]
+ },
+ "G4B_DECIMALS_004": {
+  "q": "Find the value of 15.06 plus 4.94 minus 6.75 minus 2.25.",
+  "options": [
+   "29",
+   "11",
+   "15.5",
+   "20"
+  ],
+  "hints": [
+   "Put the numbers being added in one group and the numbers being taken away in another.",
+   "Add each group, then take the second total from the first. Keep the points in line.",
+   "A similar one: 2.4 plus 1.6 minus 0.5 minus 1.2 equals 4.0 minus 1.7 equals 2.3."
+  ],
+  "steps": [
+   "Added: 15.06 plus 4.94 equals 20.",
+   "Taken away: 6.75 plus 2.25 equals 9.",
+   "20 minus 9 equals 11."
+  ]
+ },
+ "G4B_DECIMALS_005": {
+  "q": "Solve: 6.2 minus 1.5 plus 2.8 minus 4.7 plus 0.9",
+  "options": [
+   "16.1",
+   "3.7",
+   "13.1",
+   "9.9"
+  ],
+  "hints": [
+   "Put the numbers being added in one group and the numbers being taken away in another.",
+   "Add each group, then take the second total from the first. Keep the points in line.",
+   "A similar one: 2.4 plus 1.6 minus 0.5 minus 1.2 equals 4.0 minus 1.7 equals 2.3."
+  ],
+  "steps": [
+   "Added: 6.2 plus 2.8 plus 0.9 equals 9.9.",
+   "Taken away: 1.5 plus 4.7 equals 6.2.",
+   "9.9 minus 6.2 equals 3.7."
+  ]
+ },
+ "G4B_DECIMALS_006": {
+  "q": "What is the difference between 8.05 and 6.7?",
+  "options": [
+   "7.38",
+   "2.75",
+   "14.75",
+   "1.35"
+  ],
+  "hints": [
+   "Write both numbers with the same number of digits after the point, and line up the points.",
+   "Take the smaller from the bigger, or count up from 6.7 to 8.05.",
+   "A similar one: 6.05 minus 4.8 equals 6.05 minus 4.80 equals 1.25."
+  ],
+  "steps": [
+   "Write 6.7 as 6.70 so both have 2 places.",
+   "Count up: 6.70 to 7 is 0.3, and 7 to 8.05 is 1.05.",
+   "8.05 minus 6.70 equals 1.35."
+  ]
+ },
+ "G4B_DECIMALS_007": {
+  "q": "What is the difference between 12.3 and 4.56?",
+  "options": [
+   "3.33",
+   "12.26",
+   "16.86",
+   "7.74"
+  ],
+  "hints": [
+   "Write both numbers with the same number of digits after the point, and line up the points.",
+   "Take the smaller from the bigger, or count up from 4.56 to 12.3.",
+   "A similar one: 6.05 minus 4.8 equals 6.05 minus 4.80 equals 1.25."
+  ],
+  "steps": [
+   "Write 12.3 as 12.30 so both have 2 places.",
+   "Count up: 4.56 to 5 is 0.44, and 5 to 12.30 is 7.3.",
+   "12.30 minus 4.56 equals 7.74."
+  ]
+ },
+ "G4B_DECIMALS_008": {
+  "q": "By how much is 10 greater than 4.725?",
+  "options": [
+   "4.715",
+   "14.725",
+   "6.275",
+   "5.275"
+  ],
+  "hints": [
+   "Write both numbers with the same number of digits after the point, and line up the points.",
+   "Take the smaller from the bigger, or count up from 4.725 to 10.",
+   "A similar one: 6.05 minus 4.8 equals 6.05 minus 4.80 equals 1.25."
+  ],
+  "steps": [
+   "Write 10 as 10.000 so both have 3 places.",
+   "Count up: 4.725 to 5 is 0.275, and 5 to 10.000 is 5.",
+   "10.000 minus 4.725 equals 5.275."
+  ]
+ },
+ "G4B_DECIMALS_009": {
+  "q": "By how much is 7.4 greater than 2.63?",
+  "options": [
+   "1.89",
+   "4.77",
+   "5.23",
+   "10.03"
+  ],
+  "hints": [
+   "Write both numbers with the same number of digits after the point, and line up the points.",
+   "Take the smaller from the bigger, or count up from 2.63 to 7.4.",
+   "A similar one: 6.05 minus 4.8 equals 6.05 minus 4.80 equals 1.25."
+  ],
+  "steps": [
+   "Write 7.4 as 7.40 so both have 2 places.",
+   "Count up: 2.63 to 3 is 0.37, and 3 to 7.40 is 4.4.",
+   "7.40 minus 2.63 equals 4.77."
+  ]
+ },
+ "G4B_DECIMALS_010": {
+  "q": "Find the difference between 15.02 and 9.8.",
+  "options": [
+   "14.04",
+   "14.82",
+   "5.22",
+   "24.82"
+  ],
+  "hints": [
+   "Write both numbers with the same number of digits after the point, and line up the points.",
+   "Take the smaller from the bigger, or count up from 9.8 to 15.02.",
+   "A similar one: 6.05 minus 4.8 equals 6.05 minus 4.80 equals 1.25."
+  ],
+  "steps": [
+   "Write 9.8 as 9.80 so both have 2 places.",
+   "Count up: 9.80 to 10 is 0.2, and 10 to 15.02 is 5.02.",
+   "15.02 minus 9.80 equals 5.22."
+  ]
+ },
+ "G4B_DECIMALS_011": {
+  "q": "What is the sum of the smallest and the greatest of these numbers: 0.046, 4.6, 0.0046, 0.46?",
+  "options": [
+   "4.646",
+   "0.4646",
+   "4.6046",
+   "4.5954"
+  ],
+  "hints": [
+   "Write every number with 4 digits after the point, then compare.",
+   "The more zeros straight after the point, the smaller the number.",
+   "A similar one: of 0.045, 0.45, 4.5 and 0.0045, the smallest is 0.0045 and the greatest is 4.5."
+  ],
+  "steps": [
+   "With 4 places: 0.0460, 4.6000, 0.0046, 0.4600.",
+   "Smallest 0.0046, greatest 4.6.",
+   "4.6000 plus 0.0046 equals 4.6046."
+  ]
+ },
+ "G4B_DECIMALS_012": {
+  "q": "What is the sum of the smallest and the greatest of these numbers: 5.08, 0.508, 50.8, 0.0508?",
+  "options": [
+   "51.308",
+   "50.8508",
+   "5.1308",
+   "50.7492"
+  ],
+  "hints": [
+   "Write every number with 4 digits after the point, then compare.",
+   "The more zeros straight after the point, the smaller the number.",
+   "A similar one: of 0.045, 0.45, 4.5 and 0.0045, the smallest is 0.0045 and the greatest is 4.5."
+  ],
+  "steps": [
+   "With 4 places: 5.0800, 0.5080, 50.8000, 0.0508.",
+   "Smallest 0.0508, greatest 50.8.",
+   "50.8000 plus 0.0508 equals 50.8508."
+  ]
+ },
+ "G4B_DECIMALS_013": {
+  "q": "What is the difference of the smallest and the greatest of these numbers: 0.37, 3.07, 0.037, 3.7?",
+  "options": [
+   "3.663",
+   "3.33",
+   "3.033",
+   "3.737"
+  ],
+  "hints": [
+   "Write every number with 3 digits after the point, then compare.",
+   "The more zeros straight after the point, the smaller the number.",
+   "A similar one: of 0.045, 0.45, 4.5 and 0.0045, the smallest is 0.0045 and the greatest is 4.5."
+  ],
+  "steps": [
+   "With 3 places: 0.370, 3.070, 0.037, 3.700.",
+   "Smallest 0.037, greatest 3.7.",
+   "3.700 minus 0.037 equals 3.663."
+  ]
+ },
+ "G4B_DECIMALS_014": {
+  "q": "What is the sum of the smallest and the greatest of these numbers: 0.9, 0.09, 0.909, 0.099?",
+  "options": [
+   "1.008",
+   "0.99",
+   "0.819",
+   "0.999"
+  ],
+  "hints": [
+   "Write every number with 3 digits after the point, then compare.",
+   "The more zeros straight after the point, the smaller the number.",
+   "A similar one: of 0.045, 0.45, 4.5 and 0.0045, the smallest is 0.0045 and the greatest is 4.5."
+  ],
+  "steps": [
+   "With 3 places: 0.900, 0.090, 0.909, 0.099.",
+   "Smallest 0.09, greatest 0.909.",
+   "0.909 plus 0.090 equals 0.999."
+  ]
+ },
+ "G4B_DECIMALS_015": {
+  "q": "If 0.36 times 524 equals 188.64, then what is 3.6 times 5.24?",
+  "options": [
+   "188.64",
+   "18.864",
+   "1.8864",
+   "1886.4"
+  ],
+  "hints": [
+   "The digits are the same, so only the decimal point moves.",
+   "See how many times bigger or smaller each number has become.",
+   "A similar one: if 23 times 14 equals 322, then 2.3 times 1.4 equals 3.22."
+  ],
+  "steps": [
+   "3.6 is 10 times as big as 0.36, so the product is 188.64 times 10.",
+   "188.64 times 10 equals 1886.4; then 5.24 is 100 times smaller than 524.",
+   "So 1886.4 divided by 100 equals 18.864."
+  ]
+ },
+ "G4B_DECIMALS_016": {
+  "q": "If 2.7 times 48 equals 129.6, then what is 0.27 times 4.8?",
+  "options": [
+   "1.296",
+   "12.96",
+   "0.1296",
+   "0.01296"
+  ],
+  "hints": [
+   "The digits are the same, so only the decimal point moves.",
+   "See how many times bigger or smaller each number has become.",
+   "A similar one: if 23 times 14 equals 322, then 2.3 times 1.4 equals 3.22."
+  ],
+  "steps": [
+   "0.27 is 10 times smaller than 2.7, so the product is 129.6 divided by 10.",
+   "129.6 divided by 10 equals 12.96; then 4.8 is 10 times smaller than 48.",
+   "So 12.96 divided by 10 equals 1.296."
+  ]
+ },
+ "G4B_DECIMALS_017": {
+  "q": "If 0.65 times 312 equals 202.8, then what is 6.5 times 31.2?",
+  "options": [
+   "2028",
+   "202.8",
+   "20.28",
+   "20280"
+  ],
+  "hints": [
+   "The digits are the same, so only the decimal point moves.",
+   "See how many times bigger or smaller each number has become.",
+   "A similar one: if 23 times 14 equals 322, then 2.3 times 1.4 equals 3.22."
+  ],
+  "steps": [
+   "6.5 is 10 times as big as 0.65, so the product is 202.8 times 10.",
+   "202.8 times 10 equals 2028; then 31.2 is 10 times smaller than 312.",
+   "So 2028 divided by 10 equals 202.8."
+  ]
+ },
+ "G4B_DECIMALS_018": {
+  "q": "If 1.25 times 36 equals 45, then what is 12.5 times 0.36?",
+  "options": [
+   "45",
+   "0.45",
+   "4.5",
+   "450"
+  ],
+  "hints": [
+   "The digits are the same, so only the decimal point moves.",
+   "See how many times bigger or smaller each number has become.",
+   "A similar one: if 23 times 14 equals 322, then 2.3 times 1.4 equals 3.22."
+  ],
+  "steps": [
+   "12.5 is 10 times as big as 1.25, so the product is 45 times 10.",
+   "45 times 10 equals 450; then 0.36 is 100 times smaller than 36.",
+   "So 450 divided by 100 equals 4.5."
+  ]
+ },
+ "G4B_DECIMALS_019": {
+  "q": "If 0.84 times 75 equals 63, then what is 8.4 times 7.5?",
+  "options": [
+   "63",
+   "630",
+   "6.3",
+   "6300"
+  ],
+  "hints": [
+   "The digits are the same, so only the decimal point moves.",
+   "See how many times bigger or smaller each number has become.",
+   "A similar one: if 23 times 14 equals 322, then 2.3 times 1.4 equals 3.22."
+  ],
+  "steps": [
+   "8.4 is 10 times as big as 0.84, so the product is 63 times 10.",
+   "63 times 10 equals 630; then 7.5 is 10 times smaller than 75.",
+   "So 630 divided by 10 equals 63."
+  ]
+ },
+ "G4B_DECIMALS_020": {
+  "q": "Meena should have written 8.6, but she wrote 0.86. What is the difference between the two numbers?",
+  "options": [
+   "9.46",
+   "8.26",
+   "7.88",
+   "7.74"
+  ],
+  "hints": [
+   "How far off means the difference between the two numbers.",
+   "Give both numbers the same number of digits after the point, then subtract.",
+   "A similar one: 6.4 instead of 0.64 is off by 6.40 minus 0.64 equals 5.76."
+  ],
+  "steps": [
+   "Write 8.6 as 8.60.",
+   "8.60 minus 1 equals 7.6, and add back 1 minus 0.86 equals 0.14.",
+   "7.6 plus 0.14 equals 7.74, so it was off by 7.74."
+  ]
+ },
+ "G4B_DECIMALS_021": {
+  "q": "Meena should have written 0.52, but she wrote 5.2. What is the difference between the two numbers?",
+  "options": [
+   "5.72",
+   "4.68",
+   "5.32",
+   "5.16"
+  ],
+  "hints": [
+   "How far off means the difference between the two numbers.",
+   "Give both numbers the same number of digits after the point, then subtract.",
+   "A similar one: 6.4 instead of 0.64 is off by 6.40 minus 0.64 equals 5.76."
+  ],
+  "steps": [
+   "Write 5.2 as 5.20.",
+   "5.20 minus 1 equals 4.2, and add back 1 minus 0.52 equals 0.48.",
+   "4.2 plus 0.48 equals 4.68, so it was off by 4.68."
+  ]
+ },
+ "G4B_DECIMALS_022": {
+  "q": "Meena should have written 7.35, but she wrote 0.735. What is the difference between the two numbers?",
+  "options": [
+   "8.085",
+   "7.425",
+   "6.88",
+   "6.615"
+  ],
+  "hints": [
+   "How far off means the difference between the two numbers.",
+   "Give both numbers the same number of digits after the point, then subtract.",
+   "A similar one: 6.4 instead of 0.64 is off by 6.40 minus 0.64 equals 5.76."
+  ],
+  "steps": [
+   "Write 7.35 as 7.350.",
+   "7.350 minus 1 equals 6.35, and add back 1 minus 0.735 equals 0.265.",
+   "6.35 plus 0.265 equals 6.615, so it was off by 6.615."
+  ]
+ },
+ "G4B_DECIMALS_023": {
+  "q": "Meena should have written 6.9, but she wrote 0.69. What is the difference between the two numbers?",
+  "options": [
+   "7.59",
+   "6.39",
+   "6.21",
+   "6.52"
+  ],
+  "hints": [
+   "How far off means the difference between the two numbers.",
+   "Give both numbers the same number of digits after the point, then subtract.",
+   "A similar one: 6.4 instead of 0.64 is off by 6.40 minus 0.64 equals 5.76."
+  ],
+  "steps": [
+   "Write 6.9 as 6.90.",
+   "6.90 minus 1 equals 5.9, and add back 1 minus 0.69 equals 0.31.",
+   "5.9 plus 0.31 equals 6.21, so it was off by 6.21."
+  ]
+ },
+ "G4B_DECIMALS_024": {
+  "q": "Kabir buys a notebook for 28.75 rupees and a pen for 12.50 rupees. He pays with a 50 rupees note. How much change does he get?",
+  "options": [
+   "41.25 rupees",
+   "9.75 rupees",
+   "8.75 rupees",
+   "21.25 rupees"
+  ],
+  "hints": [
+   "First add up the whole bill.",
+   "Then take the bill away from 50 rupees. Counting up from the bill is a quick way.",
+   "A similar one: items of 23.50 rupees and 14.25 rupees make 37.75 rupees; from 50 rupees the change is 12.25 rupees."
+  ],
+  "steps": [
+   "Bill: 28.75 rupees plus 12.50 rupees equals 41.25 rupees.",
+   "Count up: 41.25 rupees to 42 rupees is 0.75 rupees, and 42 rupees to 50 rupees is 8 rupees.",
+   "Change: 50 rupees minus 41.25 rupees equals 8.75 rupees."
+  ]
+ },
+ "G4B_DECIMALS_025": {
+  "q": "Tara buys a bag for 136.50 rupees, a bottle for 48.25 rupees and a lunch box for 72.75 rupees. She pays with a 500 rupees note. How much change does she get?",
+  "options": [
+   "242.50 rupees",
+   "257.50 rupees",
+   "243.50 rupees",
+   "315.25 rupees"
+  ],
+  "hints": [
+   "First add up the whole bill.",
+   "Then take the bill away from 500 rupees. Counting up from the bill is a quick way.",
+   "A similar one: items of 23.50 rupees and 14.25 rupees make 37.75 rupees; from 50 rupees the change is 12.25 rupees."
+  ],
+  "steps": [
+   "Bill: 136.50 rupees plus 48.25 rupees plus 72.75 rupees equals 257.50 rupees.",
+   "Count up: 257.50 rupees to 258 rupees is 0.50 rupees, and 258 rupees to 500 rupees is 242 rupees.",
+   "Change: 500 rupees minus 257.50 rupees equals 242.50 rupees."
+  ]
+ },
+ "G4B_DECIMALS_026": {
+  "q": "Arjun buys a kite for 17.25 rupees and a spool of thread for 23.50 rupees. He pays with a 100 rupees note. How much change does he get?",
+  "options": [
+   "59.25 rupees",
+   "40.75 rupees",
+   "60.25 rupees",
+   "82.75 rupees"
+  ],
+  "hints": [
+   "First add up the whole bill.",
+   "Then take the bill away from 100 rupees. Counting up from the bill is a quick way.",
+   "A similar one: items of 23.50 rupees and 14.25 rupees make 37.75 rupees; from 50 rupees the change is 12.25 rupees."
+  ],
+  "steps": [
+   "Bill: 17.25 rupees plus 23.50 rupees equals 40.75 rupees.",
+   "Count up: 40.75 rupees to 41 rupees is 0.25 rupees, and 41 rupees to 100 rupees is 59 rupees.",
+   "Change: 100 rupees minus 40.75 rupees equals 59.25 rupees."
+  ]
+ },
+ "G4B_DECIMALS_027": {
+  "q": "Meena buys a book for 64.75 rupees, a pencil box for 38.50 rupees and a ruler for 9.25 rupees. She pays with a 200 rupees note. How much change does she get?",
+  "options": [
+   "87.50 rupees",
+   "112.50 rupees",
+   "88.50 rupees",
+   "96.75 rupees"
+  ],
+  "hints": [
+   "First add up the whole bill.",
+   "Then take the bill away from 200 rupees. Counting up from the bill is a quick way.",
+   "A similar one: items of 23.50 rupees and 14.25 rupees make 37.75 rupees; from 50 rupees the change is 12.25 rupees."
+  ],
+  "steps": [
+   "Bill: 64.75 rupees plus 38.50 rupees plus 9.25 rupees equals 112.50 rupees.",
+   "Count up: 112.50 rupees to 113 rupees is 0.50 rupees, and 113 rupees to 200 rupees is 87 rupees.",
+   "Change: 200 rupees minus 112.50 rupees equals 87.50 rupees."
+  ]
+ },
+ "G4B_DECIMALS_028": {
+  "q": "Irfan buys a ball for 45.50 rupees and a cap for 76.25 rupees. He pays with a 200 rupees note. How much change does he get?",
+  "options": [
+   "121.75 rupees",
+   "78.25 rupees",
+   "79.25 rupees",
+   "154.50 rupees"
+  ],
+  "hints": [
+   "First add up the whole bill.",
+   "Then take the bill away from 200 rupees. Counting up from the bill is a quick way.",
+   "A similar one: items of 23.50 rupees and 14.25 rupees make 37.75 rupees; from 50 rupees the change is 12.25 rupees."
+  ],
+  "steps": [
+   "Bill: 45.50 rupees plus 76.25 rupees equals 121.75 rupees.",
+   "Count up: 121.75 rupees to 122 rupees is 0.25 rupees, and 122 rupees to 200 rupees is 78 rupees.",
+   "Change: 200 rupees minus 121.75 rupees equals 78.25 rupees."
+  ]
+ },
+ "G4B_DECIMALS_029": {
+  "q": "Write 7 and 3 over 8 as a decimal fraction.",
+  "options": [
+   "7.375",
+   "7.38",
+   "0.375",
+   "7.0375"
+  ],
+  "hints": [
+   "The whole number stays. Only the fraction part needs changing.",
+   "Make the bottom 10, 100 or 1000 by multiplying the top and the bottom by the same number.",
+   "A similar one: 4 and 3 over 8 equals 4 plus 375 over 1000 equals 4.375."
+  ],
+  "steps": [
+   "8 times 125 equals 1000, so 3 over 8 equals 375 over 1000.",
+   "375 over 1000 equals 0.375.",
+   "So 7 and 3 over 8 equals 7 plus 0.375 equals 7.375."
+  ]
+ },
+ "G4B_DECIMALS_030": {
+  "q": "Write 12 and 7 over 20 as a decimal fraction.",
+  "options": [
+   "12.35",
+   "12.720",
+   "0.35",
+   "12.035"
+  ],
+  "hints": [
+   "The whole number stays. Only the fraction part needs changing.",
+   "Make the bottom 10, 100 or 1000 by multiplying the top and the bottom by the same number.",
+   "A similar one: 4 and 3 over 8 equals 4 plus 375 over 1000 equals 4.375."
+  ],
+  "steps": [
+   "20 times 5 equals 100, so 7 over 20 equals 35 over 100.",
+   "35 over 100 equals 0.35.",
+   "So 12 and 7 over 20 equals 12 plus 0.35 equals 12.35."
+  ]
+ },
+ "G4B_DECIMALS_031": {
+  "q": "Write 5 and 9 over 25 as a decimal fraction.",
+  "options": [
+   "5.925",
+   "0.36",
+   "5.036",
+   "5.36"
+  ],
+  "hints": [
+   "The whole number stays. Only the fraction part needs changing.",
+   "Make the bottom 10, 100 or 1000 by multiplying the top and the bottom by the same number.",
+   "A similar one: 4 and 3 over 8 equals 4 plus 375 over 1000 equals 4.375."
+  ],
+  "steps": [
+   "25 times 4 equals 100, so 9 over 25 equals 36 over 100.",
+   "36 over 100 equals 0.36.",
+   "So 5 and 9 over 25 equals 5 plus 0.36 equals 5.36."
+  ]
+ },
+ "G4B_DECIMALS_032": {
+  "q": "Express 3 and 7 over 40 as a decimal.",
+  "options": [
+   "3.175",
+   "3.740",
+   "0.175",
+   "3.0175"
+  ],
+  "hints": [
+   "The whole number stays. Only the fraction part needs changing.",
+   "Make the bottom 10, 100 or 1000 by multiplying the top and the bottom by the same number.",
+   "A similar one: 4 and 3 over 8 equals 4 plus 375 over 1000 equals 4.375."
+  ],
+  "steps": [
+   "40 times 25 equals 1000, so 7 over 40 equals 175 over 1000.",
+   "175 over 1000 equals 0.175.",
+   "So 3 and 7 over 40 equals 3 plus 0.175 equals 3.175."
+  ]
+ },
+ "G4B_DECIMALS_033": {
+  "q": "0.0428 times 100 equals?",
+  "options": [
+   "0.000428",
+   "4.28",
+   "0.428",
+   "42.8"
+  ],
+  "hints": [
+   "100 has 2 zeros.",
+   "Multiplying by 100 moves every digit 2 places to the left; dividing moves them 2 places to the right.",
+   "A similar one: 0.046 times 100 equals 4.6, and 4.6 divided by 100 equals 0.046."
+  ],
+  "steps": [
+   "100 has 2 zeros, so every digit moves 2 places to the left.",
+   "One place at a time: 0.0428, then 0.428, then 4.28.",
+   "So the answer is 4.28."
+  ]
+ },
+ "G4B_DECIMALS_034": {
+  "q": "36.5 divided by 1000 equals?",
+  "options": [
+   "36500",
+   "0.365",
+   "0.00365",
+   "0.0365"
+  ],
+  "hints": [
+   "1000 has 3 zeros.",
+   "Multiplying by 1000 moves every digit 3 places to the left; dividing moves them 3 places to the right.",
+   "A similar one: 0.046 times 100 equals 4.6, and 4.6 divided by 100 equals 0.046."
+  ],
+  "steps": [
+   "1000 has 3 zeros, so every digit moves 3 places to the right.",
+   "One place at a time: 36.5, then 3.65, then 0.365, then 0.0365.",
+   "So the answer is 0.0365."
+  ]
+ },
+ "G4B_DECIMALS_035": {
+  "q": "4.09 times 1000 equals?",
+  "options": [
+   "4090",
+   "0.00409",
+   "409",
+   "40900"
+  ],
+  "hints": [
+   "1000 has 3 zeros.",
+   "Multiplying by 1000 moves every digit 3 places to the left; dividing moves them 3 places to the right.",
+   "A similar one: 0.046 times 100 equals 4.6, and 4.6 divided by 100 equals 0.046."
+  ],
+  "steps": [
+   "1000 has 3 zeros, so every digit moves 3 places to the left.",
+   "One place at a time: 4.09, then 40.9, then 409, then 4090.",
+   "So the answer is 4090."
+  ]
+ },
+ "G4B_DECIMALS_036": {
+  "q": "blank times 1000 equals 2.6. Which number goes in the box?",
+  "options": [
+   "2600",
+   "0.026",
+   "0.0026",
+   "0.00026"
+  ],
+  "hints": [
+   "1000 has 3 zeros.",
+   "Multiplying by 1000 moves every digit 3 places to the left; dividing moves them 3 places to the right.",
+   "A similar one: 0.046 times 100 equals 4.6, and 4.6 divided by 100 equals 0.046."
+  ],
+  "steps": [
+   "The box times 1000 is 2.6, so the box is 2.6 divided by 1000.",
+   "One place at a time: 2.6, then 0.26, then 0.026, then 0.0026.",
+   "So the answer is 0.0026."
+  ]
+ },
+ "G4B_DECIMALS_037": {
+  "q": "Express 6 hours 36 minutes in hours, as a decimal.",
+  "options": [
+   "6.6 hours",
+   "6.36 hours",
+   "6.4 hours",
+   "6.06 hours"
+  ],
+  "hints": [
+   "1 hour equals 60 minutes, so 36 minutes is 36 over 60 of an hour.",
+   "Simplify the fraction, then change it to a decimal.",
+   "A similar one: 2 hours 15 minutes equals 2 plus 15 over 60 equals 2 plus 1 over 4 equals 2.25 hours."
+  ],
+  "steps": [
+   "36 minutes equals 36 over 60 of an hour equals 3 over 5.",
+   "3 over 5 equals 0.6.",
+   "So 6 hours 36 minutes equals 6.6 hours."
+  ]
+ },
+ "G4B_DECIMALS_038": {
+  "q": "Write 3 hours 48 minutes as hours with a decimal.",
+  "options": [
+   "3.48 hours",
+   "3.2 hours",
+   "3.8 hours",
+   "3.08 hours"
+  ],
+  "hints": [
+   "1 hour equals 60 minutes, so 48 minutes is 48 over 60 of an hour.",
+   "Simplify the fraction, then change it to a decimal.",
+   "A similar one: 2 hours 15 minutes equals 2 plus 15 over 60 equals 2 plus 1 over 4 equals 2.25 hours."
+  ],
+  "steps": [
+   "48 minutes equals 48 over 60 of an hour equals 4 over 5.",
+   "4 over 5 equals 0.8.",
+   "So 3 hours 48 minutes equals 3.8 hours."
+  ]
+ },
+ "G4B_DECIMALS_039": {
+  "q": "Write 9 hours 15 minutes as hours with a decimal.",
+  "options": [
+   "9.15 hours",
+   "9.25 hours",
+   "9.75 hours",
+   "9.025 hours"
+  ],
+  "hints": [
+   "1 hour equals 60 minutes, so 15 minutes is 15 over 60 of an hour.",
+   "Simplify the fraction, then change it to a decimal.",
+   "A similar one: 2 hours 15 minutes equals 2 plus 15 over 60 equals 2 plus 1 over 4 equals 2.25 hours."
+  ],
+  "steps": [
+   "15 minutes equals 15 over 60 of an hour equals 1 over 4.",
+   "1 over 4 equals 0.25.",
+   "So 9 hours 15 minutes equals 9.25 hours."
+  ]
+ },
+ "G4B_DECIMALS_040": {
+  "q": "Express 4 hours 21 minutes in hours, as a decimal.",
+  "options": [
+   "4.21 hours",
+   "4.65 hours",
+   "4.035 hours",
+   "4.35 hours"
+  ],
+  "hints": [
+   "1 hour equals 60 minutes, so 21 minutes is 21 over 60 of an hour.",
+   "Simplify the fraction, then change it to a decimal.",
+   "A similar one: 2 hours 15 minutes equals 2 plus 15 over 60 equals 2 plus 1 over 4 equals 2.25 hours."
+  ],
+  "steps": [
+   "21 minutes equals 21 over 60 of an hour equals 7 over 20.",
+   "7 over 20 equals 0.35.",
+   "So 4 hours 21 minutes equals 4.35 hours."
+  ]
+ },
+ "G4B_DECIMALS_041": {
+  "q": "Arrange 0.0084, 0.312, 0.093, 0.08, 0.009 in descending order. What is the sum of the 1st and the 4th numbers?",
+  "options": [
+   "0.1014",
+   "0.3204",
+   "0.392",
+   "0.321"
+  ],
+  "hints": [
+   "Write every number with 4 digits after the point.",
+   "Descending means from the biggest to the smallest.",
+   "A similar one: 0.5, 0.05, 0.55 in descending order is 0.55, 0.5, 0.05."
+  ],
+  "steps": [
+   "With 4 places: 0.0084, 0.3120, 0.0930, 0.0800, 0.0090.",
+   "Descending: 0.312, 0.093, 0.08, 0.009, 0.0084.",
+   "0.312 plus 0.009 equals 0.321."
+  ]
+ },
+ "G4B_DECIMALS_042": {
+  "q": "Arrange 0.506, 0.0506, 0.56, 0.065, 0.6 in descending order. What is the sum of the 2nd and the 4th numbers?",
+  "options": [
+   "0.6106",
+   "1.066",
+   "0.625",
+   "0.571"
+  ],
+  "hints": [
+   "Write every number with 4 digits after the point.",
+   "Descending means from the biggest to the smallest.",
+   "A similar one: 0.5, 0.05, 0.55 in descending order is 0.55, 0.5, 0.05."
+  ],
+  "steps": [
+   "With 4 places: 0.5060, 0.0506, 0.5600, 0.0650, 0.6000.",
+   "Descending: 0.6, 0.56, 0.506, 0.065, 0.0506.",
+   "0.56 plus 0.065 equals 0.625."
+  ]
+ },
+ "G4B_DECIMALS_043": {
+  "q": "Arrange 1.02, 1.2, 1.002, 1.22, 1.202 in descending order. What is the sum of the 1st and the 3rd numbers?",
+  "options": [
+   "2.202",
+   "2.24",
+   "2.42",
+   "2.422"
+  ],
+  "hints": [
+   "Write every number with 3 digits after the point.",
+   "Descending means from the biggest to the smallest.",
+   "A similar one: 0.5, 0.05, 0.55 in descending order is 0.55, 0.5, 0.05."
+  ],
+  "steps": [
+   "With 3 places: 1.020, 1.200, 1.002, 1.220, 1.202.",
+   "Descending: 1.22, 1.202, 1.2, 1.02, 1.002.",
+   "1.22 plus 1.2 equals 2.42."
+  ]
+ },
  "PYQ_2016_Q02": {
   "q": "What is the difference between 9.07 and 7.9?",
   "options": [
