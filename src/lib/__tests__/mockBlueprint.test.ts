@@ -389,12 +389,13 @@ describe('every slot has enough questions to draw from', () => {
   // switches. At least 8 per question the slot puts on a 40-question mock, and
   // never under 15, so a week of daily mocks does not repeat a question.
   //
-  // Known gaps in the Grade 5 bank (topic audit: under-supplied for their marks).
-  // Under the default (audited) shape Speed has 15 questions against a floor of 16
-  // and Profit & loss 10 against 15: they are BELOW the normal floor and are held
-  // to a lower floor of 10 until the bank grows. Remove a topic from this list
-  // once it clears the normal floor: the last test below fails until then.
-  const KNOWN_THIN: Record<string, true> = { gr5_profitloss: true, gr5_speed: true };
+  // Known gaps in the bank (topic audit: under-supplied for their marks), held to a
+  // lower floor of 10 until the bank grows. Remove a topic from this list once it
+  // clears the normal floor: the last test below fails until then.
+  // Empty since Jan 2027: Speed (15) and Profit & loss (10) were listed here until the
+  // exam-level G5B questions (scripts/authoring/build_g5_exam.py) took both pools past
+  // their normal floors (16 and 15).
+  const KNOWN_THIN: Record<string, true> = {};
   const floorFor = (node: string, per40: number) => (KNOWN_THIN[node] ? 10 : Math.max(15, Math.ceil(8 * per40)));
   const poolOf = (grade: number, id: string) => {
     const node = nodeOf(grade, id);
@@ -419,6 +420,30 @@ describe('every slot has enough questions to draw from', () => {
       const per40 = paperShape(5, true)!.find((r) => r.node === id)!.weight * 40;
       expect(poolOf(5, id), id).toBeLessThan(Math.max(15, Math.ceil(8 * per40)));
     }
+  });
+
+  it('can draw the exam-level G5B questions (Speed, Profit & loss, Interest, Area), Hard ones included', async () => {
+    const g5b = BANK[5].filter((q) => q.id.startsWith('G5B_'));
+    const NODES = ['gr5_speed', 'gr5_profitloss', 'gr5_interest', 'gr5_area'];
+    expect(g5b.length).toBeGreaterThanOrEqual(250);
+    for (const q of g5b) {
+      expect(NODES, q.id).toContain(q.node);
+      // Mocks may use them, they are not past papers, and practice's serve filter keeps them.
+      expect(isMockEligibleSource(q.source), q.id).toBe(true);
+      expect(isPastPaperSource(q.source), q.id).toBe(false);
+      expect(q.difficulty === 'Medium' || q.difficulty === 'Hard', q.id).toBe(true);
+    }
+    for (const id of NODES) {
+      const node = nodeOf(5, id);
+      const pool = slotPool(5, { topicId: node.dbTopicId, subTopicKey: node.subTopicKey });
+      expect(pool.filter((q) => q.id.startsWith('G5B_') && q.difficulty === 'Hard').length, id).toBeGreaterThanOrEqual(25);
+    }
+    const drawn = new Set<string>();
+    for (let run = 0; run < 15; run++) {
+      const paper = await generateMockPaper(`g5b${run}`, 'ipm', undefined, 5);
+      for (const q of paper.questions) if (q.id.startsWith('G5B_')) drawn.add(q.id.split('_')[1]);
+    }
+    expect(Array.from(drawn).sort()).toEqual(['AREA', 'INTEREST', 'PROFITLOSS', 'SPEED']);
   });
 
   it('draws Easy and Medium from every eligible source, not only hand-crafted ones', async () => {
