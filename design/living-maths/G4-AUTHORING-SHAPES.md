@@ -4,6 +4,12 @@ For the agents authoring new Grade 4 questions (Release 4.1). Written 1 Jan 2027
 from the Grade 4 census (`G4-CENSUS.md`) and the served scenes themselves (1,107 of 2,074 served with
 `LIVING_GRADES=5,4`, 53%). Goal: a bank of about 3,000 with Living Maths on about 70%.
 
+**Update, same day:** the Grade 4 gate (`src/lib/living/g4Gate.ts`) is now in. With it and this round's board
+extensions Grade 4 serves **977 of 2,074 (47%)**; the per-board counts in brackets below are the earlier,
+pre-gate ones (current per-topic numbers: `G4-CENSUS.md`). Rules 6, 7, 9 and 10 are what the gate checks. At
+3,000 questions, 70% is 2,100 served: about 1,120 more than today, so most of the ~900 new questions need to be
+written in a served shape below, and some existing lessons rewritten into one.
+
 ## Read this first: what a board actually reads
 
 1. **A board reads the question's "Explain it to me" lesson, not the question.** Every new question needs its
@@ -18,14 +24,27 @@ from the Grade 4 census (`G4-CENSUS.md`) and the served scenes themselves (1,107
    scene. Write the working lines, then the answer line (tone `answer`).
 4. **Every number the board starts from is in the question**, in the same unit as the lesson states it.
 5. **Ids.** Some Grade 4 shapes are tried only for Grade 4 ids: use `G4A_<TOPIC>_nnn` (or an id containing `_G4_`).
-6. **Grade 4 words only** in the lesson's spoken lines: no "variable", "coefficient", "transpose", "term" (for
-   algebra), "integer", "negative number", "LHS/RHS", "simultaneous", "formula" used as algebra. Grade 4 gating on
-   this branch sends a lesson with such words back to the ordinary lesson (see `src/lib/living/g4Gate.ts`).
+6. **Grade 4 words only** in the lesson's spoken lines: no "variable", "coefficient", "transpose", "integer",
+   "negative number", "LHS/RHS", "simultaneous", "reciprocal", "substitute". The gate sends a scene with such
+   words back to the ordinary lesson (the full list is `G4_DISALLOWED_WORDS` in `src/lib/living/g4Gate.ts`).
+   "Equation", "term" and "like terms" are Grade 4 words and fine.
 7. **No answer hidden in one last sum.** A word problem whose only board step is its final column sum
    ("53 − 48 = 5" after the story was worked in words) is gated off for Grade 4 on this branch: the board should
    animate the idea of the question, not its last subtraction. Make the board step the heart of the question.
 8. **No figure-only numbers.** If the numbers live in a printed picture (pictographs, bar graphs), no board can
    serve it.
+9. **No negative numbers** anywhere in the working (no "5w − 2(20 − w)" that expands to "−2 × 20"). Grade 4
+   equations should balance with whole numbers at every step.
+10. **If the board hands back to the lesson, it must have done at least two steps of real working first**
+    (`G4_MIN_HANDBACK_STEPS`). One unit change followed by the rest in words, or one calculation on a figure,
+    gets the ordinary lesson. Either let the board's shape carry the whole question or keep the question
+    single-shape.
+11. **Time, data and counting stories** are served when the whole working is one expression the lesson writes
+    on one line ("14 + 31 + 3" days, "(44 + 26 + 51 + 56 + 48) ÷ 5", "40 ÷ 5 + 1" posts). Examples:
+    `G4A_TIME_012`, `Q_CH17_020`, `G4A_COUNTING_003`, `G4A_COUNTING_023`.
+12. **Litres into glasses** is served per litre for Grade 4 ("20 litres, glasses of 250 ml": a drum, tank,
+    bottle, jug, bucket, can or pot in the opening line, "L × 1000 = X", then per litre, then "L × k = n").
+    Example: `VAR2_EXT_G4_FP_2021_009_02`.
 
 ## Shapes, board by board
 
