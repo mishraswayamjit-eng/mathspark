@@ -6,12 +6,35 @@ two agree before it returns anything. It also builds three distractors from name
 a kind note. This module holds what the topic modules share: seeded randomness, the option
 builder, lesson (teach) helpers and the speech converter.
 
+Wrong-option notes follow the rule in scripts/authoring/g4_notes.py: a note names a slip only
+when the option is exactly what that slip gives, and writes the slip's sum. Build such options
+with `slip(made, note, show)`: the option's number is the value of `made` ("330 ÷ 4"), so the
+number shown is by construction what the stated slip gives. A number that no named slip gives
+gets a "Check it: ..." note that puts the number back into a true sum and names no slip.
+
 Nothing here writes files; build.py does.
 """
 import hashlib
+import os
 import random
 import re
+import sys
 from fractions import Fraction
+
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+from g4_notes import note_problems, option_value, plain, side_value, slip  # noqa: E402,F401
+
+
+def whole(made):
+    """True when the arithmetic `made` ("330 ÷ 4") comes out as a whole number above 0."""
+    v = side_value(made)
+    return v is not None and v.denominator == 1 and v > 0
+
+
+def wslip(made, note, show=None):
+    """slip() for a slip that must give a whole number above 0; None when it does not (the option
+    builder skips None, so the next slip in the list is used instead)."""
+    return slip(made, note, show) if whole(made) else None
 
 PREFIX = "G4_C_"          # ids G4_C_<TOPIC>_nnn: unique to this pass, and read as Grade 4 by
                           # src/lib/living/expr/grade4.ts (which needs "G4_" or "G4A_")
@@ -119,8 +142,9 @@ def articles(x):
 class Q(object):
     """One question as a generator returns it.
 
-    options: the right option first, then distractors, each (text, note). The builder keeps the
-    first three distractors whose text differs from every option before it, then places the key.
+    options: the right option first, then distractors, each (text, note) or None (a slip that does
+    not work for these numbers). The builder keeps the first three distractors whose text differs
+    from every option before it, then places the key.
     """
 
     def __init__(self, kind, difficulty, text, right, wrong, hints, steps, beats, board=None,
@@ -140,7 +164,10 @@ class Q(object):
     def options(self):
         out = [self.right]
         seen = {norm(self.right[0])}
-        for t, n in self.wrong:
+        for w in self.wrong:
+            if w is None:
+                continue   # a slip that does not give a usable number for these numbers
+            t, n = w
             if norm(t) in seen or re.match(r"^\s*[-−]\s*\d", str(t)):
                 continue   # no repeats, and no negative numbers (Grade 4)
             out.append((str(t), n))

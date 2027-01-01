@@ -7,8 +7,8 @@ checks that:
   - every G4_C_ row in the bank, every lesson in data/teach/parts/g4c-*.json and every narration
     entry is exactly what the generators make now (nobody hand-edited the JSON, and the build is
     reproducible);
-  - the checks build.py runs before writing still pass (options, key, hints and steps, lesson,
-    narration);
+  - the checks build.py runs before writing still pass (options, key, hints and steps, the
+    wrong-option note rule of scripts/authoring/g4_notes.py, lesson, narration);
   - each topic has at least 6 question types and no type has more than 8 questions.
 Exit code 1 on any failure.
 """
