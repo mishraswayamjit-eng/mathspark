@@ -68,7 +68,7 @@ function adaptQuestion(
     misconceptionD: '',
     source: 'daily_challenge',
   };
-  // The figure and narration, when the server sent them (Grades 4 and 5).
+  // The figure and narration, when the server sent them (Grades 3, 4 and 5).
   if (cq.visual) q.visual = cq.visual;
   if (cq.speech) q.speech = cq.speech;
   if (cq.voiceSigs) q.voiceSigs = cq.voiceSigs;
@@ -303,7 +303,7 @@ export default function DailyChallengePage() {
     return (
       <CenteredMoment mood="happy">
         <p className="text-body text-ink font-bold">
-          A new day has begun, and a fresh challenge is ready for you!
+          A fresh challenge is ready for you. Let&apos;s play it!
         </p>
         <div className="grid gap-3 w-full max-w-sm">
           <Button full onClick={() => window.location.reload()}>Play today&apos;s challenge</Button>

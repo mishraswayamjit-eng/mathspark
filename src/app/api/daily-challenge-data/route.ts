@@ -42,7 +42,7 @@ interface StoredData {
   challenges: Record<string, StoredChallenge[]>;
 }
 
-// Grades 4 and 5 are built from the question bank (src/lib/dailyBank.ts): ids
+// Grades 3, 4 and 5 are built from the question bank (src/lib/dailyBank.ts): ids
 // only, every question read from the database. The other grades still play the
 // stored copies in data/daily-challenges.json (unchanged for now).
 //
@@ -174,7 +174,7 @@ export async function GET() {
 // Body: { challengeId: string, answers: string[] }   one letter A-D per question, in order
 //
 // Finishes today's challenge. The answers are marked HERE against the answer
-// key: for Grades 4 and 5 the database's key for today's questions, read again
+// key: for Grades 3, 4 and 5 the database's key for today's questions, read again
 // now; for the other grades the stored key (the score the browser worked out is
 // never asked for), and the XP
 // is paid through the daily cap, at most once per child per India-time day: the
