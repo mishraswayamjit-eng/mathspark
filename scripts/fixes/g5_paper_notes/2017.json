@@ -1,0 +1,998 @@
+{
+ "EXT_G5_FP_2017_001": {
+  "key": "D",
+  "options": {
+   "A": "10",
+   "B": "12",
+   "C": "13",
+   "D": "16"
+  },
+  "notes": {
+   "A": "Find each age in turn: E is 105 − 39 − 38 = 28 and A is 105 − 40 − 44 = 21. Then work out B, C and D. Nobody is 10.",
+   "B": "Nobody is 12. Find A first (105 − 40 − 44 = 21), then B, C and D from the pairs, and compare all five.",
+   "C": "Nobody is 13. Take two pairs away from 105 to find one person, then work along the pairs to find the rest, and pick the smallest.",
+   "D": "Yes! The ages are A 21, B 18, C 22, D 16 and E 28, which add up to 105, and 16 is the smallest."
+  },
+  "calc": {
+   "A": [
+    "105 − 39 − 38 = 28",
+    "105 − 40 − 44 = 21"
+   ],
+   "B": [
+    "105 − 40 − 44 = 21"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_002": {
+  "key": "B",
+  "options": {
+   "A": "500 litres",
+   "B": "900 litres",
+   "C": "700 litres",
+   "D": "1000 litres"
+  },
+  "notes": {
+   "A": "Check it: 1/30 of 500 litres is less than 30 litres. The 30 litres taken out are 5/6 − 4/5 = 1/30 of the tank.",
+   "B": "Yes! 5/6 − 4/5 = 25/30 − 24/30 = 1/30, so 1/30 of the tank is 30 litres, and the full tank holds 30 × 30 = 900 litres.",
+   "C": "Check it: 1/30 of 700 litres is less than 30 litres. The 30 litres taken out are 5/6 − 4/5 = 1/30 of the tank.",
+   "D": "Check it: 1/30 of 1000 litres is more than 30 litres. The 30 litres taken out are 5/6 − 4/5 = 1/30 of the tank."
+  },
+  "calc": {
+   "A": [
+    "5/6 − 4/5 = 1/30"
+   ],
+   "B": [
+    "5/6 − 4/5 = 25/30 − 24/30 = 1/30",
+    "30 × 30 = 900"
+   ],
+   "C": [
+    "5/6 − 4/5 = 1/30"
+   ],
+   "D": [
+    "5/6 − 4/5 = 1/30"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_003": {
+  "key": "C",
+  "options": {
+   "A": "20%",
+   "B": "12%",
+   "C": "15%",
+   "D": "10%"
+  },
+  "notes": {
+   "A": "20% is the discount the retailer gets. His profit is what he gains on what he paid: try a list price of Rs.100.",
+   "B": "This is 92 − 80 = 12 rupees on a list price of 100, but profit % is worked out on what he paid, Rs.80.",
+   "C": "Yes! On a list price of Rs.100 he pays 80 and sells for 92, and 12 ÷ 80 × 100 = 15.",
+   "D": "Try a list price of Rs.100: he pays 100 − 20 = 80 and sells for 100 − 8 = 92. Find the profit as a part of 80."
+  },
+  "calc": {
+   "B": [
+    "92 − 80 = 12"
+   ],
+   "C": [
+    "12 ÷ 80 × 100 = 15"
+   ],
+   "D": [
+    "100 − 20 = 80",
+    "100 − 8 = 92"
+   ]
+  },
+  "slip": [
+   "B"
+  ]
+ },
+ "EXT_G5_FP_2017_005": {
+  "key": "B",
+  "options": {
+   "A": "2:05 p.m.",
+   "B": "4:30 p.m.",
+   "C": "12:30 p.m.",
+   "D": "5:30 p.m."
+  },
+  "notes": {
+   "A": "The hour hand turns 360° in 12 hours, so find how many degrees it turns in one hour. Then see how many hours make 165°.",
+   "B": "Yes! The hour hand turns 360 ÷ 12 = 30° an hour, so 165 ÷ 30 = 5.5 hours, and 5 h 30 min after 11:00 a.m. is 4:30 p.m.",
+   "C": "That is only an hour and a half later. The hour hand turns 360° in 12 hours: how much is that each hour, and how many hours give 165°?",
+   "D": "This is 6 and a half hours after 11:00 a.m. Check how many hours a turn of 165° takes, then count on from 11:00 a.m. carefully."
+  },
+  "calc": {
+   "B": [
+    "360 ÷ 12 = 30",
+    "165 ÷ 30 = 5.5"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_006": {
+  "key": "A",
+  "options": {
+   "A": "1",
+   "B": "4",
+   "C": "5",
+   "D": "6"
+  },
+  "notes": {
+   "A": "Yes! Chetan is 4, David 9, Bunty 6 and Anil 1, and 4 + 9 + 6 + 1 = 20.",
+   "B": "This is Chetan's age. Anil is younger than Chetan by 3 years.",
+   "C": "Check it: if Anil were 5, Chetan would be 8 and David even older, so the four ages would add up to more than 20.",
+   "D": "Check it: if Anil were 6, Chetan would be 9 and David 5 years older still, so the four ages would add up to far more than 20."
+  },
+  "calc": {
+   "A": [
+    "4 + 9 + 6 + 1 = 20"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_007": {
+  "key": "C",
+  "options": {
+   "A": "145",
+   "B": "125",
+   "C": "132",
+   "D": "150"
+  },
+  "notes": {
+   "A": "Check it: 145 days at 125 miles a day is more than 16500 miles. Work out 16500 ÷ 125; dividing both numbers by 25 first helps.",
+   "B": "125 is the distance flown each day, not the number of days. Divide the whole distance, 16500 miles, by 125.",
+   "C": "Yes! Days = 16500 ÷ 125, and dividing both by 25 gives 660 ÷ 5 = 132.",
+   "D": "Check it: 150 days at 125 miles a day is more than 16500 miles, so the trip took fewer days. Divide 16500 by 125."
+  },
+  "calc": {
+   "C": [
+    "Days = 16500 ÷ 125",
+    "660 ÷ 5 = 132"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_008": {
+  "key": "B",
+  "options": {
+   "A": "360 hours",
+   "B": "320 hours",
+   "C": "180 hours",
+   "D": "200 hours"
+  },
+  "notes": {
+   "A": "This multiplies 40 by 9: 40 × 9 = 360. Fewer men need more time: 72 men is 8 times 9 men, so 9 men take 8 times as long.",
+   "B": "Yes! The work is 72 × 40 = 2880 man-hours, and 2880 ÷ 9 = 320 hours.",
+   "C": "Check it: the work is 72 × 40 = 2880 man-hours, and 9 men working 180 hours do only 9 × 180 = 1620.",
+   "D": "Check it: the work is 72 × 40 = 2880 man-hours, and 9 × 200 = 1800, which is not enough."
+  },
+  "calc": {
+   "A": [
+    "40 × 9 = 360"
+   ],
+   "B": [
+    "72 × 40 = 2880",
+    "2880 ÷ 9 = 320"
+   ],
+   "C": [
+    "72 × 40 = 2880",
+    "9 × 180 = 1620"
+   ],
+   "D": [
+    "72 × 40 = 2880",
+    "9 × 200 = 1800"
+   ]
+  },
+  "slip": [
+   "A"
+  ]
+ },
+ "EXT_G5_FP_2017_009": {
+  "key": "A",
+  "options": {
+   "A": "Rs.1800",
+   "B": "Rs.600",
+   "C": "Rs.1500",
+   "D": "Rs.3600"
+  },
+  "notes": {
+   "A": "Yes! One year's interest is 12 × 30 = 360 rupees, and 5 × 360 = 1800 for 5 years.",
+   "B": "Check it: 1% of 3000 is 30, so one year at 12% is 12 × 30 = 360 rupees. 5 years give 5 times that.",
+   "C": "This takes 10% a year: 3000 × 10 × 5 ÷ 100 = 1500. The rate is 12%, so one year gives 12 × 30 = 360 rupees.",
+   "D": "Check it: one year's interest is 12 × 30 = 360 rupees, and 5 years give 5 times that. Rs.3600 would be ten years' interest."
+  },
+  "calc": {
+   "A": [
+    "12 × 30 = 360",
+    "5 × 360 = 1800"
+   ],
+   "B": [
+    "12 × 30 = 360"
+   ],
+   "C": [
+    "3000 × 10 × 5 ÷ 100 = 1500",
+    "12 × 30 = 360"
+   ],
+   "D": [
+    "12 × 30 = 360"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2017_010": {
+  "key": "C",
+  "options": {
+   "A": "+ × ÷",
+   "B": "+ − ÷",
+   "C": "+ × −",
+   "D": "None of these"
+  },
+  "notes": {
+   "A": "Multiply and divide first: 10 + 6 × 4 ÷ 6 = 10 + 4 = 14, not 28.",
+   "B": "With these signs the ÷ comes first, and 4 ÷ 6 is not a whole number, so the sum cannot come to 28.",
+   "C": "Yes! Multiply first: 6 × 4 = 24, then 10 + 24 − 6 = 28.",
+   "D": "One of the sets does work. Try each set in turn, doing × and ÷ before + and −."
+  },
+  "calc": {
+   "A": [
+    "10 + 6 × 4 ÷ 6 = 10 + 4 = 14"
+   ],
+   "C": [
+    "6 × 4 = 24",
+    "10 + 24 − 6 = 28"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_012": {
+  "key": "C",
+  "options": {
+   "A": "12.5%",
+   "B": "15%",
+   "C": "20%",
+   "D": "25%"
+  },
+  "notes": {
+   "A": "Check it: 12.5% of 10800 = 1350, but the price dropped by 10800 − 8640 = 2160 rupees.",
+   "B": "Check it: 15% of 10800 = 1620, but the price dropped by 10800 − 8640 = 2160 rupees.",
+   "C": "Yes! The price dropped by 10800 − 8640 = 2160 rupees, and 2160 ÷ 10800 × 100 = 20.",
+   "D": "This compares the drop with the new price: 2160 ÷ 8640 × 100 = 25. A discount is worked out on the old price, Rs.10800."
+  },
+  "calc": {
+   "A": [
+    "12.5% of 10800 = 1350",
+    "10800 − 8640 = 2160"
+   ],
+   "B": [
+    "15% of 10800 = 1620",
+    "10800 − 8640 = 2160"
+   ],
+   "C": [
+    "10800 − 8640 = 2160",
+    "2160 ÷ 10800 × 100 = 20"
+   ],
+   "D": [
+    "2160 ÷ 8640 × 100 = 25"
+   ]
+  },
+  "slip": [
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2017_013": {
+  "key": "B",
+  "options": {
+   "A": "90",
+   "B": "8",
+   "C": "45",
+   "D": "12"
+  },
+  "notes": {
+   "A": "This counts every two-digit number: 99 − 10 + 1 = 90. Only the multiples of 12, the LCM of 2, 3 and 4, are divisible by all three.",
+   "B": "Yes! The LCM is 12, and its two-digit multiples are 12, 24, 36, 48, 60, 72, 84 and 96: 8 of them.",
+   "C": "This counts the two-digit numbers divisible by 2 only. They must be divisible by 3 and 4 too, so count the multiples of 12.",
+   "D": "12 is the LCM of 2, 3 and 4, not the count. List its two-digit multiples and count them."
+  },
+  "calc": {
+   "A": [
+    "99 − 10 + 1 = 90"
+   ]
+  },
+  "slip": [
+   "A"
+  ]
+ },
+ "EXT_G5_FP_2017_014": {
+  "key": "D",
+  "options": {
+   "A": "2.1 dozen",
+   "B": "1.5 dozen",
+   "C": "1.25 dozen",
+   "D": "1.75 dozen"
+  },
+  "notes": {
+   "A": "This puts a point in 21 as if a dozen were 10 oranges. A dozen is 12, so find how many twelves there are in 21.",
+   "B": "Check it: 1.5 dozen is 12 + 6 = 18 oranges, fewer than 21.",
+   "C": "Check it: 1.25 dozen is 12 + 3 = 15 oranges, fewer than 21.",
+   "D": "Yes! 12 goes into 21 once with 9 left over, and 9/12 = 3/4 = 0.75, so it is 1.75 dozen."
+  },
+  "calc": {
+   "B": [
+    "12 + 6 = 18"
+   ],
+   "C": [
+    "12 + 3 = 15"
+   ],
+   "D": [
+    "9/12 = 3/4 = 0.75"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_015": {
+  "key": "C",
+  "options": {
+   "A": "3",
+   "B": "5",
+   "C": "2",
+   "D": "1"
+  },
+  "notes": {
+   "A": "Inside the curly bracket you take 5 away from a smaller number, so it comes out negative. Then taking it away inside the square bracket adds.",
+   "B": "Do not skip the curly bracket: it comes out negative, so taking it away makes the square bracket bigger.",
+   "C": "Yes! (3 + 2) = 5, {2 − 5} = −3, [6 + 3] = 9, and 8 + 3 − 9 = 2.",
+   "D": "Start with the round bracket, then the curly one, then the square one. Do the division before adding and taking away."
+  },
+  "calc": {
+   "C": [
+    "(3 + 2) = 5",
+    "{2 − 5} = −3",
+    "[6 + 3] = 9",
+    "8 + 3 − 9 = 2"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_016": {
+  "key": "B",
+  "options": {
+   "A": "10025",
+   "B": "11025",
+   "C": "1025",
+   "D": "All are perfect squares"
+  },
+  "notes": {
+   "A": "10025 lies between 100 × 100 = 10000 and 101 × 101 = 10201, so no whole number times itself makes it.",
+   "B": "Yes! 105 × 105 = 11025: for a number ending in 5, work out 10 × 11 = 110, then write 25 after it.",
+   "C": "1025 lies between 32 × 32 = 1024 and 33 × 33 = 1089, so it is not a perfect square.",
+   "D": "Not all of them: 1025 is just 1 more than 32 × 32 = 1024, so it is not a perfect square."
+  },
+  "calc": {
+   "A": [
+    "100 × 100 = 10000",
+    "101 × 101 = 10201"
+   ],
+   "B": [
+    "105 × 105 = 11025",
+    "10 × 11 = 110"
+   ],
+   "C": [
+    "32 × 32 = 1024",
+    "33 × 33 = 1089"
+   ],
+   "D": [
+    "32 × 32 = 1024"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_017": {
+  "key": "A",
+  "options": {
+   "A": "15 years",
+   "B": "5 years",
+   "C": "12 years",
+   "D": "10 years"
+  },
+  "notes": {
+   "A": "Yes! The interest needed is 3500 − 2000 = 1500 rupees, each year adds 5% of 2000 = 100, and 1500 ÷ 100 = 15 years.",
+   "B": "5 is the rate, 5% a year, not the number of years. The interest needed is 3500 − 2000 = 1500 rupees, and each year adds 100.",
+   "C": "Check it: 12 years at 100 rupees a year give 12 × 100 = 1200 rupees, not the 1500 needed.",
+   "D": "Check it: 10 years at 100 rupees a year give 10 × 100 = 1000 rupees, not the 1500 needed."
+  },
+  "calc": {
+   "A": [
+    "3500 − 2000 = 1500",
+    "5% of 2000 = 100",
+    "1500 ÷ 100 = 15"
+   ],
+   "B": [
+    "3500 − 2000 = 1500"
+   ],
+   "C": [
+    "12 × 100 = 1200"
+   ],
+   "D": [
+    "10 × 100 = 1000"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_018": {
+  "key": "C",
+  "options": {
+   "A": "8 cm",
+   "B": "24 cm",
+   "C": "6 cm",
+   "D": "12 cm"
+  },
+  "notes": {
+   "A": "8 cm is the triangle's side. The square has 4 sides sharing the same perimeter, so each of its sides is shorter.",
+   "B": "This is the triangle's perimeter: 3 × 8 = 24 cm. Share it equally among the square's 4 sides.",
+   "C": "Yes! The triangle's perimeter is 3 × 8 = 24 cm, and 24 ÷ 4 = 6 cm for each side of the square.",
+   "D": "This divides the perimeter by 2: 24 ÷ 2 = 12. A square has 4 equal sides, so share the perimeter among all 4."
+  },
+  "calc": {
+   "B": [
+    "3 × 8 = 24"
+   ],
+   "C": [
+    "3 × 8 = 24",
+    "24 ÷ 4 = 6"
+   ],
+   "D": [
+    "24 ÷ 2 = 12"
+   ]
+  },
+  "slip": [
+   "B",
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2017_019": {
+  "key": "B",
+  "options": {
+   "A": "288 sq.cm",
+   "B": "128 sq.cm",
+   "C": "256 sq.cm",
+   "D": "196 sq.cm"
+  },
+  "notes": {
+   "A": "Check the sides: with L = 2B, 3B = 24, so the breadth is 8 cm and the length is 16 cm. Multiply them again carefully.",
+   "B": "Yes! L + B = 48 ÷ 2 = 24, so B = 8 cm and L = 16 cm, and the area is 16 × 8 = 128 sq.cm.",
+   "C": "This is 16 × 16 = 256, as if both sides were the length. The breadth is only half the length.",
+   "D": "Find the sides first: half the perimeter is 48 ÷ 2 = 24 cm, which is 3 equal parts (1 for the breadth, 2 for the length)."
+  },
+  "calc": {
+   "A": [
+    "L = 2B",
+    "3B = 24"
+   ],
+   "B": [
+    "L + B = 48 ÷ 2 = 24",
+    "B = 8",
+    "L = 16",
+    "16 × 8 = 128"
+   ],
+   "C": [
+    "16 × 16 = 256"
+   ],
+   "D": [
+    "48 ÷ 2 = 24"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2017_020": {
+  "key": "D",
+  "options": {
+   "A": "9",
+   "B": "17",
+   "C": "16",
+   "D": "15"
+  },
+  "notes": {
+   "A": "This adds 1 to 8: 8 + 1 = 9. But 4x is double 2x, so first find 2x from 2x + 1 = 8.",
+   "B": "This doubles 8 and adds 1: 2 × 8 + 1 = 17. But 8 is 2x + 1, so double only the 2x, not the 1 as well.",
+   "C": "This doubles all of 8: 2 × 8 = 16. Only the 2x doubles to make 4x, so take the 1 away first, double, then add 1.",
+   "D": "Yes! 2x = 7, so 4x = 2 × 7 = 14, and 4x + 1 = 14 + 1 = 15."
+  },
+  "calc": {
+   "A": [
+    "8 + 1 = 9",
+    "2x + 1 = 8"
+   ],
+   "B": [
+    "2 × 8 + 1 = 17"
+   ],
+   "C": [
+    "2 × 8 = 16"
+   ],
+   "D": [
+    "2x = 7",
+    "4x = 2 × 7 = 14",
+    "4x + 1 = 14 + 1 = 15"
+   ]
+  },
+  "slip": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2017_021": {
+  "key": "A",
+  "options": {
+   "A": "25000",
+   "B": "100000",
+   "C": "160000",
+   "D": "225000"
+  },
+  "notes": {
+   "A": "Yes! 100% − 90% = 10% are left, and 10% of 250000 = 25000.",
+   "B": "Check it: 90% have gone, so only 100% − 90% = 10% are left. 100000 is much more than 10% of 250000.",
+   "C": "If 90% have gone, only 10% are left. 160000 is more than half of 250000, so it is far too many.",
+   "D": "This is 90% of 250000 = 225000, the lions that have gone. The question asks how many are left: 10%."
+  },
+  "calc": {
+   "A": [
+    "100% − 90% = 10%",
+    "10% of 250000 = 25000"
+   ],
+   "B": [
+    "100% − 90% = 10%"
+   ],
+   "D": [
+    "90% of 250000 = 225000"
+   ]
+  },
+  "slip": [
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2017_022": {
+  "key": "C",
+  "options": {
+   "A": "9 days",
+   "B": "8 days",
+   "C": "11 days",
+   "D": "12 days"
+  },
+  "notes": {
+   "A": "Check it: at 504 ÷ 7 = 72 rupees a day, 9 days give 9 × 72 = 648, not 792.",
+   "B": "Check it: at 72 rupees a day, 8 days give 8 × 72 = 576 rupees, less than 792.",
+   "C": "Yes! He earns 504 ÷ 7 = 72 rupees a day, and 792 ÷ 72 = 11 days.",
+   "D": "Check it: at 72 rupees a day, 12 days give 12 × 72 = 864 rupees, more than 792."
+  },
+  "calc": {
+   "A": [
+    "504 ÷ 7 = 72",
+    "9 × 72 = 648"
+   ],
+   "B": [
+    "8 × 72 = 576"
+   ],
+   "C": [
+    "504 ÷ 7 = 72",
+    "792 ÷ 72 = 11"
+   ],
+   "D": [
+    "12 × 72 = 864"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_023": {
+  "key": "C",
+  "options": {
+   "A": "90°",
+   "B": "145°",
+   "C": "135°",
+   "D": "180°"
+  },
+  "notes": {
+   "A": "This turn only reaches North-West: 45 + 45 = 90. One more step of 45° brings him round to West.",
+   "B": "Each step between neighbouring directions is 45°, so the turn must be a whole number of 45° steps. Count the steps from North-East round to West.",
+   "C": "Yes! North-East to North, North to North-West, and North-West to West are three turns of 45°: 45 + 45 + 45 = 135.",
+   "D": "A 180° turn would face the opposite way, South-West. Turning left from North-East, West comes one step before that."
+  },
+  "calc": {
+   "A": [
+    "45 + 45 = 90"
+   ],
+   "C": [
+    "45 + 45 + 45 = 135"
+   ]
+  },
+  "slip": [
+   "A"
+  ]
+ },
+ "EXT_G5_FP_2017_024": {
+  "key": "D",
+  "options": {
+   "A": "1/2",
+   "B": "1",
+   "C": "1/3",
+   "D": "3"
+  },
+  "notes": {
+   "A": "The top part is bigger than the bottom part, so top ÷ bottom is more than 1.",
+   "B": "Top ÷ bottom gives 1 only when the two parts are equal. Here the top is bigger than the bottom.",
+   "C": "This is just the bottom part. The line means top ÷ bottom, and the top is bigger, so the value is more than 1.",
+   "D": "Yes! The top is 2/3 + 1/3 = 1, the bottom is 2/3 − 1/3 = 1/3, and 1 ÷ (1/3) = 3."
+  },
+  "calc": {
+   "D": [
+    "2/3 + 1/3 = 1",
+    "2/3 − 1/3 = 1/3",
+    "1 ÷ (1/3) = 3"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_025": {
+  "key": "C",
+  "options": {
+   "A": "1907",
+   "B": "957",
+   "C": "46847",
+   "D": "756927"
+  },
+  "notes": {
+   "A": "1907 is less than 19 × 103 = 1957, the smallest product these two numbers can make.",
+   "B": "957 is less than 19 × 103 = 1957, the smallest possible product, so it is far too small.",
+   "C": "Yes! Every product ends in 7 (9 × 3 = 27), and only 46847 lies between 1957 and 98307. It equals 79 × 593.",
+   "D": "The biggest possible product is 99 × 993 = 98307, and 756927 is much bigger than that."
+  },
+  "calc": {
+   "A": [
+    "19 × 103 = 1957"
+   ],
+   "B": [
+    "19 × 103 = 1957"
+   ],
+   "C": [
+    "9 × 3 = 27"
+   ],
+   "D": [
+    "99 × 993 = 98307"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_026": {
+  "key": "D",
+  "options": {
+   "A": "0.0504",
+   "B": "5.04",
+   "C": "50.4",
+   "D": "0.504"
+  },
+  "notes": {
+   "A": "This has 4 decimal places. 2.1 has 1 and 0.24 has 2, so the product needs 1 + 2 = 3 places.",
+   "B": "This has only 2 decimal places. Count them: 2.1 has 1 and 0.24 has 2, so the product needs 3.",
+   "C": "This has only 1 decimal place. 2.1 has 1 and 0.24 has 2, so put 3 decimal places in 504.",
+   "D": "Yes! 2.1 has 1 decimal place and 0.24 has 2, so 504 gets 3 places: 0.504."
+  },
+  "calc": {
+   "A": [
+    "1 + 2 = 3"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_027": {
+  "key": "C",
+  "options": {
+   "A": "1:00 a.m.",
+   "B": "1:30 p.m.",
+   "C": "1:30 a.m.",
+   "D": "2:30 p.m."
+  },
+  "notes": {
+   "A": "That is only an hour and a half after they started. They bark together again after the LCM of 5, 8 and 12 minutes: find it and add it on.",
+   "B": "This is in the afternoon. They started late at night, and a couple of hours later it is past midnight, so the time is a.m.",
+   "C": "Yes! The LCM of 5, 8 and 12 is 120 minutes, which is 2 hours, and 2 hours after 11:30 p.m. is 1:30 a.m.",
+   "D": "This is the next afternoon, far too late. Find the LCM of 5, 8 and 12 minutes: that is how long until all three bark together."
+  }
+ },
+ "EXT_G5_FP_2017_028": {
+  "key": "D",
+  "options": {
+   "A": "(x + 54)",
+   "B": "(x + 53)",
+   "C": "(x + 71)",
+   "D": "(x + 70)"
+  },
+  "notes": {
+   "A": "This is (x + 37) + 17 = x + 54, counting on 17 numbers, not 17 odd numbers. Odd numbers are 2 apart, so the 17th is much further on.",
+   "B": "x + 53 is 16 more than x + 37, so it is even, not odd. The odd numbers after an even number are 1, 3, 5 … more than it.",
+   "C": "This adds 17 × 2: (x + 37) + 17 × 2 = x + 71, an even number. The 1st odd number is 1 more than x + 37, then come 16 steps of 2.",
+   "D": "Yes! The 17th odd number after x + 37 is (x + 37) + 1 + 16 × 2 = x + 70."
+  },
+  "calc": {
+   "A": [
+    "(x + 37) + 17 = x + 54"
+   ],
+   "C": [
+    "(x + 37) + 17 × 2 = x + 71"
+   ],
+   "D": [
+    "(x + 37) + 1 + 16 × 2 = x + 70"
+   ]
+  },
+  "slip": [
+   "A",
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2017_029": {
+  "key": "C",
+  "options": {
+   "A": "90 km/hr",
+   "B": "60 km/hr",
+   "C": "108 km/hr",
+   "D": "45 km/hr"
+  },
+  "notes": {
+   "A": "This multiplies by 3: 30 × 3 = 90. To change m/s to km/hr, multiply by 18/5, which is 3.6, a bit more than 3.",
+   "B": "To change m/s to km/hr, multiply by 18/5: work out 30 ÷ 5 first, then multiply by 18.",
+   "C": "Yes! Multiply by 18/5: 30 ÷ 5 = 6, then 6 × 18 = 108 km/hr.",
+   "D": "Multiplying by 18/5 is the same as multiplying by 3.6, so the speed in km/hr is more than 3 times 30."
+  },
+  "calc": {
+   "A": [
+    "30 × 3 = 90"
+   ],
+   "C": [
+    "30 ÷ 5 = 6",
+    "6 × 18 = 108"
+   ]
+  },
+  "slip": [
+   "A"
+  ]
+ },
+ "EXT_G5_FP_2017_030": {
+  "key": "B",
+  "options": {
+   "A": "(7a + 2b)",
+   "B": "(14a + 4b)",
+   "C": "(14a − 2b)",
+   "D": "None of these"
+  },
+  "notes": {
+   "A": "This is the length plus the breadth, which goes only halfway round. The perimeter goes round all four sides, so double it.",
+   "B": "Yes! (4a + 3b) + (3a − b) = 7a + 2b, and 2 × (7a + 2b) = 14a + 4b.",
+   "C": "Check the b's: 3b − b = 2b, so half the perimeter has +2b, not −b. Combine the b's again, then double everything.",
+   "D": "One of the choices does fit. Add the length and the breadth, then multiply by 2 for the perimeter."
+  },
+  "calc": {
+   "B": [
+    "(4a + 3b) + (3a − b) = 7a + 2b",
+    "2 × (7a + 2b) = 14a + 4b"
+   ],
+   "C": [
+    "3b − b = 2b"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_031": {
+  "key": "D",
+  "options": {
+   "A": "Rs.12",
+   "B": "Rs.18",
+   "C": "Rs.30",
+   "D": "Rs.27"
+  },
+  "notes": {
+   "A": "12 is the number of pencils in a dozen, not a price. One pencil costs 18 ÷ 12 = 1.5 rupees.",
+   "B": "Rs.18 buys only a dozen. 18 pencils are more than a dozen, so they cost more.",
+   "C": "This adds 18 + 12 = 30. Find the cost of one pencil first, 18 ÷ 12 = 1.5 rupees, then multiply by 18.",
+   "D": "Yes! One pencil costs 18 ÷ 12 = 1.5 rupees, and 18 × 1.5 = 27 rupees."
+  },
+  "calc": {
+   "A": [
+    "18 ÷ 12 = 1.5"
+   ],
+   "C": [
+    "18 + 12 = 30",
+    "18 ÷ 12 = 1.5"
+   ],
+   "D": [
+    "18 ÷ 12 = 1.5",
+    "18 × 1.5 = 27"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2017_032": {
+  "key": "B",
+  "options": {
+   "A": "2.5",
+   "B": "3",
+   "C": "3.5",
+   "D": "4"
+  },
+  "notes": {
+   "A": "Check it: 2.5 × 110 is less than 330, the top total. The top adds up to 66 + 77 + 88 + 99 = 330.",
+   "B": "Yes! The top is 330, the bottom is 110, and 330 ÷ 110 = 3.",
+   "C": "Check it: 3.5 × 110 is more than 330, the top total. Add the bottom row again: 11 + 22 + 33 + 44 = 110.",
+   "D": "Check it: 4 × 110 = 440, which is more than the top total of 330."
+  },
+  "calc": {
+   "A": [
+    "66 + 77 + 88 + 99 = 330"
+   ],
+   "B": [
+    "330 ÷ 110 = 3"
+   ],
+   "C": [
+    "11 + 22 + 33 + 44 = 110"
+   ],
+   "D": [
+    "4 × 110 = 440"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_033": {
+  "key": "C",
+  "options": {
+   "A": "75420",
+   "B": "54207",
+   "C": "74205",
+   "D": "70425"
+  },
+  "notes": {
+   "A": "75420 ends in 0, so it is even. An odd number must end in 7 or 5.",
+   "B": "This ends in 7, which is odd, but then the biggest digit, 7, is used up at the end. Try ending in 5 instead, so 7 can go first.",
+   "C": "Yes! Ending in 5 keeps 7 free for the front, and 7, 4, 2, 0 from biggest to smallest gives 74205, bigger than 54207.",
+   "D": "This ends in 5, which is good, but the other digits are not in order from biggest. Put the biggest remaining digits first."
+  }
+ },
+ "EXT_G5_FP_2017_034": {
+  "key": "B",
+  "options": {
+   "A": "5",
+   "B": "9",
+   "C": "4",
+   "D": "6"
+  },
+  "notes": {
+   "A": "370 − 5 = 365, which is not a square number: 19 × 19 = 361 and 20 × 20 = 400.",
+   "B": "Yes! The biggest square below 370 is 19 × 19 = 361, and 370 − 361 = 9.",
+   "C": "370 − 4 = 366 is not a square number. The square just below 370 is 19 × 19 = 361.",
+   "D": "370 − 6 = 364 is not a square number. Find the biggest square below 370: 19 × 19 = 361."
+  },
+  "calc": {
+   "A": [
+    "370 − 5 = 365",
+    "19 × 19 = 361",
+    "20 × 20 = 400"
+   ],
+   "B": [
+    "19 × 19 = 361",
+    "370 − 361 = 9"
+   ],
+   "C": [
+    "370 − 4 = 366",
+    "19 × 19 = 361"
+   ],
+   "D": [
+    "370 − 6 = 364",
+    "19 × 19 = 361"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_036": {
+  "key": "C",
+  "options": {
+   "A": "1",
+   "B": "9",
+   "C": "3",
+   "D": "5"
+  },
+  "notes": {
+   "A": "This takes the power of 2 as ending in 2, and 2 − 1 = 1. But 30 is 7 lots of 4 with 2 left over, so use the 2nd digit of 2, 4, 8, 6.",
+   "B": "Write the units digits of the first eight terms and you will see a cycle of four digits. No term ever ends in 9.",
+   "C": "Yes! The 30th term is 2³⁰ − 1. Powers of 2 end in 2, 4, 8, 6 in turn, and 30 is 7 fours and 2 more, so 2³⁰ ends in 4, and 4 − 1 = 3.",
+   "D": "This takes the power of 2 as ending in 6, and 6 − 1 = 5. But 30 is 7 lots of 4 with 2 left over, so use the 2nd digit of 2, 4, 8, 6."
+  },
+  "calc": {
+   "A": [
+    "2 − 1 = 1"
+   ],
+   "C": [
+    "4 − 1 = 3"
+   ],
+   "D": [
+    "6 − 1 = 5"
+   ]
+  },
+  "slip": [
+   "A",
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2017_037": {
+  "key": "B",
+  "options": {
+   "A": "3y + 2",
+   "B": "3x + 2",
+   "C": "3xy + 2y",
+   "D": "3x + 2y"
+  },
+  "notes": {
+   "A": "This cancels the x instead of the y. When 12xy is divided by 4y, the y's cancel and the x stays.",
+   "B": "Yes! Divide each part by 4y: 12xy gives 3x, and 8y ÷ 4y = 2, so the quotient is 3x + 2.",
+   "C": "This divides only the numbers by 4 and keeps the y's. Dividing by 4y takes a y away from each part as well.",
+   "D": "The first part is fine, but look at 8y divided by 4y: the y on top and the y below cancel, so no y is left in that part."
+  },
+  "calc": {
+   "B": [
+    "8y ÷ 4y = 2"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_038": {
+  "key": "D",
+  "options": {
+   "A": "90 km/hr",
+   "B": "60 km/hr",
+   "C": "72 km/hr",
+   "D": "80 km/hr"
+  },
+  "notes": {
+   "A": "Find the speed in m/s first: the train moves 200 m in 9 seconds, which is 200/9 m/s. Then multiply by 18/5 to change it to km/hr.",
+   "B": "Passing a pole, the train moves its own length, 200 m, in 9 seconds. Change 200/9 m/s to km/hr by multiplying by 18/5.",
+   "C": "This works as if it took 10 seconds: 200 ÷ 10 × 18/5 = 72. The train takes 9 seconds, so use 200/9 m/s.",
+   "D": "Yes! The speed is 200/9 m/s, and 200/9 × 18/5 = 80 km/hr."
+  },
+  "calc": {
+   "C": [
+    "200 ÷ 10 × 18/5 = 72"
+   ],
+   "D": [
+    "200/9 × 18/5 = 80"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2017_039": {
+  "key": "B",
+  "options": {
+   "A": "8621",
+   "B": "2386",
+   "C": "8326",
+   "D": "4538"
+  },
+  "notes": {
+   "A": "In 8621 the thousands digit is 8 and the tens digit is 2. The tens digit must be 4 times the thousands digit, not the other way round.",
+   "B": "Yes! In 2386 the thousands digit is 2 and the tens digit is 8, and 8 = 4 × 2.",
+   "C": "In 8326 the thousands digit is 8 and the tens digit is 2. The tens digit should be the bigger one, 4 times the thousands digit.",
+   "D": "In 4538 the thousands digit is 4 and the tens digit is 3, and 3 is not 4 times 4."
+  },
+  "calc": {
+   "B": [
+    "8 = 4 × 2"
+   ]
+  }
+ },
+ "EXT_G5_FP_2017_040": {
+  "key": "A",
+  "options": {
+   "A": "900 sq.m",
+   "B": "600 sq.m",
+   "C": "300 sq.m",
+   "D": "360 sq.m"
+  },
+  "notes": {
+   "A": "Yes! One side is 120 ÷ 4 = 30 m, and the area is 30 × 30 = 900 sq.m.",
+   "B": "Perimeter is not area. Share 120 m among the 4 equal sides to find one side, then multiply the side by itself.",
+   "C": "A square's area is side × side. First share the perimeter among the 4 equal sides, then multiply that side by itself.",
+   "D": "The side is 120 ÷ 4 = 30 m. Area means side × side, so check that multiplication again."
+  },
+  "calc": {
+   "A": [
+    "120 ÷ 4 = 30",
+    "30 × 30 = 900"
+   ],
+   "D": [
+    "120 ÷ 4 = 30"
+   ]
+  }
+ }
+}
