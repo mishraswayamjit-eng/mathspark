@@ -650,7 +650,7 @@ function givenSumLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answ
   if (!a) return null;
   // A slide (× or ÷ by 10, 100, 1000; parseArith allows ÷ only by those) or a column sum.
   const slide = a.op === '÷' || (a.op === '×' && a.terms.length === 2 && a.terms.some((t) => (powerOfTen(t) ?? 0) > 0));
-  if (!slide && !columnable(a.op, a.terms)) return null;
+  if (!slide && (a.op === '÷' || !columnable(a.op, a.terms))) return null;
   const scene = sceneFor(questionId, a, 'answer');
   if (!sound(scene) || !eq(parseDec(scene.answer.value) as Dec, keyed)) return null;
   return assembleLesson(beats, scene, { beat: given.beat, op: given.op + 1 });
