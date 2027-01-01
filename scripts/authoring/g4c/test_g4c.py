@@ -5,10 +5,13 @@ and checks what the pass promises, beyond the teach and narration checks build.p
 
 - every answer was derived two ways and the two agree (item() asserts this while building);
 - four distinct options, the keyed one among them, a kind note on every option;
+- every wrong option's note passes g4_notes.note_problems(): a named slip whose sum gives that
+  option's number, a number the question gives, or a "Check it" that puts the number back into
+  a true sum;
 - answer letters spread over A-D in every topic;
 - at least 6 question types per topic and no type more than 8 times;
 - every circle question that uses pi states pi = 22/7;
-- child-facing copy never says Wrong, Incorrect, Failed or Error, and claims no past papers;
+- child-facing copy never says Wrong, Incorrect, Fail(ed) or Error, and claims no past papers;
 - the rows look like the bank's other Grade 4 rows (fields, source, id prefix).
 """
 import collections
@@ -20,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build  # noqa: E402
 
-BANNED = re.compile(r"\b(wrong|incorrect|failed|error)\b", re.I)
+BANNED = re.compile(r"\b(wrong|incorrect|fail|fails|failed|error)\b", re.I)
 PAPERS = re.compile(r"past paper|previous year|real paper", re.I)
 FIELDS = {"id", "node", "topicId", "subTopic", "difficulty", "questionText", "questionLatex", "options", "correctAnswer",
           "hints", "stepByStep", "misconceptions", "source"}
@@ -61,6 +64,7 @@ def main():
             problems.append("%s: keyed option is not the computed answer" % qid)
         if any(not row["misconceptions"][k].strip() for k in "ABCD"):
             problems.append("%s: an option has no note" % qid)
+        problems += build.lib.g4_notes.note_problems(row)
         letters[node][row["correctAnswer"]] += 1
         base = it["type"]
         for pre in ("equi_", "iso_perim_", "tri_area_", "rect_back_", "wire_", "equal_perim_", "cost_", "back_", "wheel_", "packed_", "digits_", "pairs_",
