@@ -8,6 +8,7 @@ import { livingGradeOn, livingGrades } from '@/lib/living/fromLesson';
 import { gradeOfNode } from '@/lib/living/grades';
 import { findLivingLesson, livingLessonHref, nextLivingLesson } from '@/lib/living/showcase';
 import LivingLesson from './LivingLesson';
+import AskSparkyButton from '@/components/shell/AskSparkyButton';
 
 /**
  * One Living Maths lesson, on its own address so the back button and the page
@@ -71,7 +72,13 @@ export default function LivingLessonPage({ params, searchParams }: LessonPagePro
 
   return (
     <WidePage className="pb-6 tab:pb-8">
-      <PageHeader title={lesson.title} subtitle={group.name} backHref={backHref} backLabel={backLabel} />
+      <PageHeader
+        title={lesson.title}
+        subtitle={group.name}
+        backHref={backHref}
+        backLabel={backLabel}
+        right={<AskSparkyButton compact onInk />}
+      />
       {/* The lesson's stage: board and controls, with Sparky beside them from 1180px. */}
       <div className="px-3 pt-5 tab:px-0 tab:pt-1">
         <LivingLesson

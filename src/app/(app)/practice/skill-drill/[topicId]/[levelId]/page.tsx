@@ -416,7 +416,10 @@ export default function SkillDrillSessionPage() {
 
   // ── Publish the question on screen for the Sparky widget ─────────────────────
   // SAFETY: the question, the choices and (once answered) the child's pick and
-  // how it was marked. NEVER the correct answer.
+  // how it was marked. NEVER the correct answer. The question's bank id goes too:
+  // the chat reads the question (and, once answered, its worked steps) from the
+  // bank, never from this page. A served drill question has the bank's wording
+  // (src/lib/drillBand.ts), so both say the same.
   const liveQuestion =
     phase === 'drill' && !loading && !error && activeSession ? activeSession.questions[currentIdx] || null : null;
   const liveTopicName = topicInfo ? topicInfo.displayName : '';
@@ -431,6 +434,7 @@ export default function SkillDrillSessionPage() {
     const pickIndex = answered && selected ? 'ABCD'.indexOf(selected) : -1;
     publishScreenContext({
       screen: 'practice',
+      questionId: liveQuestion.sourceId,
       topicName: liveTopicName || undefined,
       questionText: liveQuestion.questionText,
       options,

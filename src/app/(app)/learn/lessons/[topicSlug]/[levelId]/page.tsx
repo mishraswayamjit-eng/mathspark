@@ -12,6 +12,7 @@ import type { LessonLevel } from '@/types/lesson';
 import { logError } from '@/lib/logger';
 import { logContentView } from '@/lib/contentView';
 import LessonLevelSkeleton from './LessonLevelSkeleton';
+import AskSparkyButton from '@/components/shell/AskSparkyButton';
 
 type Phase = 'lessons' | 'quiz' | 'complete';
 
@@ -143,11 +144,14 @@ export default function LessonSessionPage({
         backHref={`/learn/lessons/${topicSlug}`}
         backLabel="Back"
         right={
-          phase !== 'complete' ? (
-            <span className="shrink-0 text-caption font-extrabold text-white">
-              {phase === 'lessons' ? 'Learning' : 'Quiz'}
-            </span>
-          ) : undefined
+          <span className="inline-flex items-center gap-3">
+            {phase !== 'complete' ? (
+              <span className="shrink-0 text-caption font-extrabold text-white">
+                {phase === 'lessons' ? 'Learning' : 'Quiz'}
+              </span>
+            ) : null}
+            <AskSparkyButton compact onInk />
+          </span>
         }
       />
 
@@ -159,11 +163,12 @@ export default function LessonSessionPage({
             onDone={handleLessonsDone}
             topicSlug={topicSlug}
             levelId={levelId}
+            title={level.label}
           />
         )}
 
         {phase === 'quiz' && (
-          <LessonQuiz questions={level.quiz} onComplete={handleQuizComplete} />
+          <LessonQuiz questions={level.quiz} onComplete={handleQuizComplete} title={level.label} />
         )}
 
         {phase === 'complete' && (

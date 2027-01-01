@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useMemo } from 'react';
+import PublishScreen from '@/components/shell/PublishScreen';
 import PageHeader from '@/components/ui/PageHeader';
 import Card from '@/components/ui/Card';
 import EmptyState from '@/components/ui/EmptyState';
@@ -82,6 +83,7 @@ export default function TopicPage({
   return (
     <WidePage className="min-h-screen max-w-[1240px] pb-24 tab:pb-12">
       <PageHeader title={topic.topic} backHref="/learn/lessons" backLabel="Back" />
+      <PublishScreen screen="learn" topicName={topic.topic} />
 
       <div className="px-4 pt-5 tab:pt-1">
         <Panes

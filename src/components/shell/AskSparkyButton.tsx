@@ -19,14 +19,18 @@ import { preloadSparkyPanel } from '@/components/SparkyWidget';
  * the daily message cap is kept by the chat itself.
  *
  * `compact`: icon only on a phone (the label stays as its spoken name), for a top bar.
+ * `onInk`: for the ink header bar (PageHeader's `right` slot).
  */
 export default function AskSparkyButton({
   compact = false,
   full = false,
+  onInk = false,
   className,
 }: {
   compact?: boolean;
   full?: boolean;
+  /** On the ink header bar (PageHeader's right slot). */
+  onInk?: boolean;
   className?: string;
 }) {
   const pathname = usePathname();
@@ -35,7 +39,7 @@ export default function AskSparkyButton({
   return (
     <span className={full ? 'block w-full' : 'inline-flex flex-shrink-0'} onPointerEnter={preloadSparkyPanel} onTouchStart={preloadSparkyPanel}>
       <Button
-        variant="secondary"
+        variant={onInk ? 'onInk' : 'secondary'}
         icon="chat"
         full={full}
         hideLabelUnder={compact ? 'tab' : undefined}

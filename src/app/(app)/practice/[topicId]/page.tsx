@@ -165,6 +165,7 @@ export default function PracticePage() {
   const chapterParam = searchParams.get('chapter') ?? '';
   const chapter = chapterParam ? chapterForPractice(topicId, subTopicParam, chapterParam) : null;
   const chapterId = chapter ? chapter.id : '';
+  const chapterName = chapter ? chapter.name : '';
   const chapterEncoded = chapterId ? `&chapter=${encodeURIComponent(chapterId)}` : '';
   // "Pick a level": the one difficulty this session keeps to (`level=easy|medium|hard`),
   // or null for Mixed. Anything else in the link is ignored. It lives in the address only
@@ -788,8 +789,9 @@ export default function PracticePage() {
       options: shownQuestion.interactionType ? undefined : options,
       chosen: pickIndex >= 0 && !shownQuestion.interactionType ? options[pickIndex] : undefined,
       outcome: shownPick ? (shownRight ? 'right' : 'not yet') : undefined,
+      chapterName: chapterName || undefined,
     });
-  }, [shownQuestion, shownPick, shownRight, topicName]);
+  }, [shownQuestion, shownPick, shownRight, topicName, chapterName]);
 
   // Clear context when leaving the practice page.
   useEffect(() => () => clearScreenContext(), []);
@@ -2470,6 +2472,7 @@ export default function PracticePage() {
             key={shownQuestion.id}
             questionId={shownQuestion.id}
             onClose={() => setShowTeach(false)}
+            onAskSparky={() => { setShowTeach(false); requestOpenSparky(); }}
             closeLabel="Back to the question"
             fallback={<StepPlayer question={shownQuestion} />}
             fill
@@ -2488,6 +2491,7 @@ export default function PracticePage() {
             key={currentQuestion.id}
             questionId={currentQuestion.id}
             onClose={() => setLinked('after')}
+            onAskSparky={() => { setLinked('after'); requestOpenSparky(); }}
             closeLabel="Now let me try"
             fallback={<StepPlayer question={currentQuestion} />}
             fill
