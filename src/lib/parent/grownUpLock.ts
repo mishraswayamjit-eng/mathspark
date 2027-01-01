@@ -60,7 +60,8 @@ export async function repliedLocked(res: Response): Promise<boolean> {
 }
 
 /**
- * Right after the parent signs in with their password (sign in, create account,
+ * Right after the parent signs in with their password (sign in, including the
+ * first sign-in from the "confirm your email" link sent at sign-up, and the
  * parent link), open the grown-up area too, so a fresh sign-in is not asked for
  * the password a second time. Best effort: if it does not work, the parent is
  * simply asked once when they open Manage children.

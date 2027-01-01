@@ -6,41 +6,27 @@ import { validateBody, ValidationError } from '@/lib/validateBody';
 import { passwordProblem } from '@/lib/passwordRules';
 import { logError } from '@/lib/logger';
 import { escapeHtml } from '@/lib/emailReport';
-import { SITE_URL } from '@/lib/siteUrl';
+import { publicBaseUrl, sendEmail } from '@/lib/mailer';
 import { newEmailToken, VERIFY_LINK_TTL_MS } from '@/lib/parentAccount';
-import { Resend } from 'resend';
 
-/** Emails the "confirm your email" link. False when it could not be sent (logged). */
+/**
+ * Emails the "confirm your email" link. False when it could not be sent (not
+ * set up, or the provider refused it); sendEmail logs why, without the address.
+ * The sender is RESEND_FROM_EMAIL (src/lib/mailer.ts); there is no built-in one.
+ */
 async function sendConfirmEmail(email: string, name: string, rawToken: string): Promise<boolean> {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    logError('[auth/register] RESEND_API_KEY is not configured: no confirm email sent');
-    return false;
-  }
-  try {
-    const baseUrl = process.env.NEXTAUTH_URL ?? SITE_URL;
-    const link = `${baseUrl}/auth/login?verify=${rawToken}`;
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from:    'MathSpark <noreply@mathspark.app>',
-      to:      [email],
-      subject: 'Confirm your MathSpark email',
-      html: `
+  const link = `${publicBaseUrl()}/auth/login?verify=${rawToken}`;
+  const sent = await sendEmail('auth/register', {
+    to:      email,
+    subject: 'Confirm your MathSpark email',
+    html: `
         <p>Hi ${escapeHtml(name)},</p>
         <p>Please confirm this is your email: open the link below and sign in with the password you chose. The link works for 24 hours.</p>
         <p><a href="${link}" style="background:#58CC02;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;">Confirm and sign in</a></p>
         <p>If you didn't make a MathSpark account, ignore this email: nobody can sign in with this address until it is confirmed.</p>
       `,
-    });
-    if (error) {
-      logError('[auth/register] Resend error:', error);
-      return false;
-    }
-    return true;
-  } catch (err) {
-    logError('[auth/register] confirm email', err);
-    return false;
-  }
+  });
+  return sent.ok;
 }
 
 export async function POST(req: Request) {

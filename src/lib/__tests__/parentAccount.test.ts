@@ -9,7 +9,10 @@ const parentDb = vi.hoisted(() => ({
 }));
 vi.mock('@/lib/db', () => ({ prisma: { parent: parentDb } }));
 vi.mock('@/lib/logger', () => ({ logError: vi.fn() }));
-vi.mock('resend', () => ({ Resend: vi.fn() }));
+const send = vi.hoisted(() => vi.fn());
+vi.mock('resend', () => ({
+  Resend: vi.fn().mockImplementation(() => ({ emails: { send: (...a: unknown[]) => send(...a) } })),
+}));
 
 import { authOptions } from '@/lib/auth';
 import {
@@ -203,5 +206,46 @@ describe('POST /api/auth/register', () => {
     const ttl = data.resetTokenExpiry.getTime() - Date.now();
     expect(ttl).toBeGreaterThan(23 * 60 * 60_000);
     expect(ttl).toBeLessThanOrEqual(24 * 60 * 60_000);
+  });
+
+  function registerDad(ip: string) {
+    parentDb.findUnique.mockResolvedValue(null);
+    parentDb.create.mockImplementation(async ({ data }: { data: { name: string; email: string } }) => ({ id: 'p9', ...data }));
+    return register(new Request('http://x/api/auth/register', {
+      method: 'POST',
+      headers: { 'x-forwarded-for': ip },
+      body: JSON.stringify({ name: 'Dad', email: 'dad@example.com', password: 'abcd1234' }),
+    }));
+  }
+
+  it('sends nothing without a sender address: there is no built-in one', async () => {
+    vi.stubEnv('RESEND_API_KEY', 'test-key');
+    vi.stubEnv('RESEND_FROM_EMAIL', '');
+    try {
+      const res = await registerDad('10.2.0.2');
+      expect(res.status).toBe(201);
+      expect(await res.json()).toMatchObject({ emailSent: false });
+      expect(send).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('emails the confirm link from RESEND_FROM_EMAIL; the link carries the token whose hash is stored', async () => {
+    vi.stubEnv('RESEND_API_KEY', 'test-key');
+    vi.stubEnv('RESEND_FROM_EMAIL', 'MathSpark <hello@owned.example>');
+    send.mockResolvedValue({ error: null });
+    try {
+      const res = await registerDad('10.2.0.3');
+      expect(await res.json()).toMatchObject({ emailSent: true });
+      const mail = send.mock.calls[0][0] as { from: string; to: string[]; html: string };
+      expect(mail.from).toBe('MathSpark <hello@owned.example>');
+      expect(mail.to).toEqual(['dad@example.com']);
+      const raw = /\/auth\/login\?verify=([0-9a-f]{64})/.exec(mail.html)?.[1];
+      expect(raw).toBeDefined();
+      expect(hashEmailToken(raw as string)).toBe(parentDb.create.mock.calls[0][0].data.resetToken);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
