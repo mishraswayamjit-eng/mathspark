@@ -1,19 +1,23 @@
 'use client';
 
 import { useState } from 'react';
+import { signIn } from 'next-auth/react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Button from '@/components/ui/Button';
 import { logError } from '@/lib/logger';
+import { unlockAfterSignIn } from '@/lib/parent/grownUpLock';
 import AuthScreen, { textLinkClass } from '../_parts/AuthScreen';
 import Field, { FormMessage } from '../_parts/Field';
-import { registerMessage, registeredMessage, TRY_AGAIN } from '../_parts/messages';
+import { registerMessage, registerNextStep, TRY_AGAIN } from '../_parts/messages';
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [form,    setForm]    = useState({ name: '', email: '', password: '', phone: '' });
   const [loading, setLoading] = useState(false);
   const [error,   setError]   = useState('');
-  // Set once the account is made: the parent confirms the email from the link
-  // before signing in, so there is no automatic sign-in here.
+  // Set once the account is made while email can be sent: the parent confirms
+  // the email from the link before signing in (registerNextStep).
   const [done,    setDone]    = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -35,9 +39,24 @@ export default function RegisterPage() {
         return;
       }
 
-      const data = (await res.json().catch(() => ({}))) as { emailSent?: unknown };
-      setDone(registeredMessage(data.emailSent === true));
-      setLoading(false);
+      const next = registerNextStep(await res.json().catch(() => ({})));
+      if (!next.signIn) {
+        setDone(next.message);
+        setLoading(false);
+        return;
+      }
+
+      // Email is not set up (stop-gap): sign straight in, as before.
+      const result = await signIn('credentials', {
+        email:    form.email,
+        password: form.password,
+        redirect: false,
+      });
+      if (result?.ok) {
+        // A fresh sign-in counts as unlocked: the grown-up area opens without asking again.
+        await unlockAfterSignIn(form.password);
+        router.push('/parent/dashboard');
+      } else router.push('/auth/login');
     } catch (err) {
       logError('[auth/register] create account', err);
       setError(TRY_AGAIN);

@@ -10,12 +10,33 @@ import crypto from 'crypto';
 import type { JWT } from 'next-auth/jwt';
 import { prisma } from '@/lib/db';
 import { logError } from '@/lib/logger';
+import { isEmailConfigured } from '@/lib/mailer';
 
 /** A signed-in parent's account is looked at again at most this often. */
 export const PARENT_RECHECK_MS = 5 * 60_000;
 
 /** How long the "confirm your email" link sent at sign-up works. */
 export const VERIFY_LINK_TTL_MS = 24 * 60 * 60_000;
+
+/**
+ * Whether a parent must have proved their email (Parent.emailVerifiedAt) to sign
+ * in and to stay signed in. STOP-GAP until MathSpark has its own sending domain.
+ *
+ * The proof is a link emailed to the address, so it is only asked for when email
+ * can actually be sent: RESEND_API_KEY and RESEND_FROM_EMAIL both set
+ * (isEmailConfigured in src/lib/mailer.ts). Without email, asking for it would
+ * lock every parent out, with no way to get a link.
+ *
+ * With email not set up, an unproven parent signs in as before, but nothing here
+ * marks the address as proven: emailVerifiedAt stays null, so once email is set
+ * up the requirement applies to those accounts too, and everything else that
+ * needs a proven address (the share-email cooling-off exception, the weekly
+ * report, parent links) keeps treating it as unproven. Sessions still end on a
+ * password change or a closed account in both modes.
+ */
+export function parentEmailProofRequired(): boolean {
+  return isEmailConfigured();
+}
 
 /** A short fingerprint of the stored password hash. Changes whenever the password does. */
 export function passwordFingerprint(passwordHash: string): string {
@@ -58,11 +79,16 @@ export interface ParentAccountState {
 
 /**
  * Whether a parent session may carry on: the account still exists, is not
- * closed, has a proven email, and its password is the one the session was
- * signed in with.
+ * closed, its password is the one the session was signed in with, and (when
+ * `proofRequired`, see parentEmailProofRequired) its email is proven.
  */
-export function parentSessionStillValid(parent: ParentAccountState | null, pwv: unknown): boolean {
-  if (!parent || parent.deletedAt || !parent.emailVerifiedAt) return false;
+export function parentSessionStillValid(
+  parent: ParentAccountState | null,
+  pwv: unknown,
+  proofRequired: boolean,
+): boolean {
+  if (!parent || parent.deletedAt) return false;
+  if (proofRequired && !parent.emailVerifiedAt) return false;
   return typeof pwv === 'string' && pwv === passwordFingerprint(parent.passwordHash);
 }
 
@@ -72,7 +98,8 @@ const SIGNED_OUT: JWT = {};
 /**
  * Runs on every NextAuth JWT read. At most every PARENT_RECHECK_MS it reads
  * the parent row again and ends the session when the account is gone, closed,
- * unproven or its password changed. A database hiccup keeps the session (the
+ * unproven (only while email proof is required) or its password changed. A
+ * session signed in before fingerprints existed has no `pwv` and ends too. A database hiccup keeps the session (the
  * parent routes need the database anyway) and tries again on the next read.
  */
 export async function recheckParentToken(token: JWT, now: number): Promise<JWT> {
@@ -90,6 +117,6 @@ export async function recheckParentToken(token: JWT, now: number): Promise<JWT> 
     logError('[parent session] recheck', err);
     return token;
   }
-  if (!parentSessionStillValid(parent, token.pwv)) return SIGNED_OUT;
+  if (!parentSessionStillValid(parent, token.pwv, parentEmailProofRequired())) return SIGNED_OUT;
   return { ...token, checkedAt: now };
 }

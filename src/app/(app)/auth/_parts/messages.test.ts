@@ -8,6 +8,7 @@ import {
   newPasswordProblem,
   parentSignInMessage,
   registerMessage,
+  registerNextStep,
   resetPasswordMessage,
   studentSessionMessage,
 } from './messages';
@@ -76,5 +77,22 @@ describe('account messages', () => {
   it('has nothing to say when a profile was found', () => {
     expect(lookupMessage(200, true)).toBeNull();
     expect(lookupMessage(200, false)).toContain("couldn't find");
+  });
+});
+
+describe('after POST /api/auth/register (registerNextStep)', () => {
+  it('email not set up (stop-gap): signs the parent straight in', () => {
+    expect(registerNextStep({ confirmEmail: false, emailSent: false })).toEqual({ signIn: true });
+  });
+
+  it('email set up: "Check your email", never an automatic sign-in', () => {
+    expect(registerNextStep({ confirmEmail: true, emailSent: true })).toEqual({ signIn: false, message: registeredMessage(true) });
+    expect(registerNextStep({ confirmEmail: true, emailSent: false })).toEqual({ signIn: false, message: registeredMessage(false) });
+  });
+
+  it('an answer it cannot read never signs in', () => {
+    for (const body of [{}, null, 'x', { confirmEmail: 'false' }, { emailSent: true }]) {
+      expect(registerNextStep(body)).toMatchObject({ signIn: false });
+    }
   });
 });

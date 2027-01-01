@@ -1,4 +1,4 @@
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import bcrypt from 'bcryptjs';
 
 const parentDb = vi.hoisted(() => ({
@@ -16,7 +16,8 @@ vi.mock('resend', () => ({
 
 import { authOptions } from '@/lib/auth';
 import {
-  PARENT_RECHECK_MS, emailTokenMatches, hashEmailToken, newEmailToken, passwordFingerprint, recheckParentToken,
+  PARENT_RECHECK_MS, emailTokenMatches, hashEmailToken, newEmailToken, parentEmailProofRequired,
+  parentSessionStillValid, passwordFingerprint, recheckParentToken,
 } from '@/lib/parentAccount';
 import { EMAIL_NOT_VERIFIED } from '@/app/(app)/auth/_parts/messages';
 import { POST as resetPassword } from '@/app/api/auth/reset-password/route';
@@ -46,9 +47,35 @@ function parentRow(over: Record<string, unknown> = {}) {
   };
 }
 
+/** Email can be sent: the confirmed-email rule applies (parentEmailProofRequired). */
+function emailSetUp() {
+  vi.stubEnv('RESEND_API_KEY', 'test-key');
+  vi.stubEnv('RESEND_FROM_EMAIL', 'MathSpark <hello@owned.example>');
+}
+
+/** No sending domain yet (the stop-gap mode): no API key, no sender. */
+function emailNotSetUp() {
+  vi.stubEnv('RESEND_API_KEY', '');
+  vi.stubEnv('RESEND_FROM_EMAIL', '');
+}
+
+// Unless a test says otherwise, email is set up: the sec-fixes behaviour.
 beforeEach(() => {
   vi.clearAllMocks();
-  delete process.env.RESEND_API_KEY;
+  send.mockResolvedValue({ error: null });
+  emailSetUp();
+});
+afterEach(() => { vi.unstubAllEnvs(); });
+
+describe('parentEmailProofRequired (stop-gap until a sending domain exists)', () => {
+  it('is on only when both the API key and the sender address are set', () => {
+    expect(parentEmailProofRequired()).toBe(true);
+    vi.stubEnv('RESEND_FROM_EMAIL', '');
+    expect(parentEmailProofRequired()).toBe(false);
+    emailSetUp();
+    vi.stubEnv('RESEND_API_KEY', '');
+    expect(parentEmailProofRequired()).toBe(false);
+  });
 });
 
 describe('parent sign-in (authorize)', () => {
@@ -190,6 +217,7 @@ describe('POST /api/auth/reset-password', () => {
 
 describe('POST /api/auth/register', () => {
   it('makes an unproven account with a 24-hour confirm link and does not sign it in', async () => {
+    send.mockResolvedValue({ error: { name: 'validation_error' } });
     parentDb.findUnique.mockResolvedValue(null);
     parentDb.create.mockImplementation(async ({ data }: { data: { name: string; email: string } }) => ({ id: 'p9', ...data }));
     const res = await register(new Request('http://x/api/auth/register', {
@@ -198,8 +226,8 @@ describe('POST /api/auth/register', () => {
       body: JSON.stringify({ name: 'Dad', email: 'Dad@Example.com', password: 'abcd1234' }),
     }));
     expect(res.status).toBe(201);
-    // No email service configured in tests: the page tells the parent to use "Forgot your password?".
-    expect(await res.json()).toMatchObject({ id: 'p9', email: 'dad@example.com', emailSent: false });
+    // The email could not be sent: the page tells the parent to use "Forgot your password?".
+    expect(await res.json()).toMatchObject({ id: 'p9', email: 'dad@example.com', confirmEmail: true, emailSent: false });
     const data = parentDb.create.mock.calls[0][0].data;
     expect(data.emailVerifiedAt).toBeUndefined();
     expect(data.resetToken).toMatch(/^[0-9a-f]{64}$/);
@@ -218,17 +246,16 @@ describe('POST /api/auth/register', () => {
     }));
   }
 
-  it('sends nothing without a sender address: there is no built-in one', async () => {
-    vi.stubEnv('RESEND_API_KEY', 'test-key');
+  it('without a sender address: no email (there is no built-in sender), no link, signs straight in, address unproven', async () => {
     vi.stubEnv('RESEND_FROM_EMAIL', '');
-    try {
-      const res = await registerDad('10.2.0.2');
-      expect(res.status).toBe(201);
-      expect(await res.json()).toMatchObject({ emailSent: false });
-      expect(send).not.toHaveBeenCalled();
-    } finally {
-      vi.unstubAllEnvs();
-    }
+    const res = await registerDad('10.2.0.2');
+    expect(res.status).toBe(201);
+    expect(await res.json()).toMatchObject({ confirmEmail: false, emailSent: false });
+    expect(send).not.toHaveBeenCalled();
+    const data = parentDb.create.mock.calls[0][0].data;
+    expect(data.emailVerifiedAt).toBeUndefined();
+    expect(data.resetToken).toBeUndefined();
+    expect(data.resetTokenExpiry).toBeUndefined();
   });
 
   it('emails the confirm link from RESEND_FROM_EMAIL; the link carries the token whose hash is stored', async () => {
@@ -237,7 +264,7 @@ describe('POST /api/auth/register', () => {
     send.mockResolvedValue({ error: null });
     try {
       const res = await registerDad('10.2.0.3');
-      expect(await res.json()).toMatchObject({ emailSent: true });
+      expect(await res.json()).toMatchObject({ confirmEmail: true, emailSent: true });
       const mail = send.mock.calls[0][0] as { from: string; to: string[]; html: string };
       expect(mail.from).toBe('MathSpark <hello@owned.example>');
       expect(mail.to).toEqual(['dad@example.com']);
@@ -246,6 +273,68 @@ describe('POST /api/auth/register', () => {
       expect(hashEmailToken(raw as string)).toBe(parentDb.create.mock.calls[0][0].data.resetToken);
     } finally {
       vi.unstubAllEnvs();
+    }
+  });
+});
+
+describe('with email not set up (stop-gap): sign-in and sessions', () => {
+  const NOW = 1_800_000_000_000;
+  const pwv = () => passwordFingerprint(passwordHash);
+  beforeEach(() => { emailNotSetUp(); });
+
+  it('an unproven parent signs in, and the address is NOT marked as proven', async () => {
+    parentDb.findUnique.mockResolvedValue(parentRow({ emailVerifiedAt: null }));
+    const user = await signIn({ email: 'nomail1@example.com', password: PASSWORD });
+    expect(user).toEqual({ id: 'p1', email: 'mum@example.com', name: 'Mum', pwv: pwv() });
+    expect(parentDb.update).not.toHaveBeenCalled();
+  });
+
+  it('a wrong password or a closed account still signs nothing in', async () => {
+    parentDb.findUnique.mockResolvedValue(parentRow({ emailVerifiedAt: null }));
+    await expect(signIn({ email: 'nomail2@example.com', password: 'nope12345' })).resolves.toBeNull();
+    parentDb.findUnique.mockResolvedValue(parentRow({ emailVerifiedAt: null, deletedAt: new Date() }));
+    await expect(signIn({ email: 'nomail3@example.com', password: PASSWORD })).resolves.toBeNull();
+  });
+
+  it('keeps an unproven session, and does not mark it proven', async () => {
+    parentDb.findUnique.mockResolvedValue(parentRow({ emailVerifiedAt: null }));
+    const out = await recheckParentToken({ id: 'p1', pwv: pwv(), checkedAt: 0 }, NOW);
+    expect(out).toEqual({ id: 'p1', pwv: pwv(), checkedAt: NOW });
+    expect(parentDb.update).not.toHaveBeenCalled();
+  });
+
+  it('still ends the session on a password change, a closed or a missing account', async () => {
+    for (const row of [
+      parentRow({ emailVerifiedAt: null, passwordHash: '$2a$04$someOtherHashValue' }),
+      parentRow({ emailVerifiedAt: null, deletedAt: new Date() }),
+      null,
+    ]) {
+      parentDb.findUnique.mockResolvedValueOnce(row);
+      expect(await recheckParentToken({ id: 'p1', pwv: pwv(), checkedAt: 0 }, NOW)).toEqual({});
+    }
+  });
+
+  it('still ends a session signed in before fingerprints existed', async () => {
+    parentDb.findUnique.mockResolvedValue(parentRow({ emailVerifiedAt: null }));
+    expect(await recheckParentToken({ id: 'p1' }, NOW)).toEqual({});
+  });
+});
+
+describe('parentSessionStillValid', () => {
+  const pwv = () => passwordFingerprint(passwordHash);
+  it('asks for a proven email only when proof is required', () => {
+    const unproven = { passwordHash, emailVerifiedAt: null, deletedAt: null };
+    expect(parentSessionStillValid(unproven, pwv(), true)).toBe(false);
+    expect(parentSessionStillValid(unproven, pwv(), false)).toBe(true);
+  });
+  it('ends on a password change or a closed account in both modes', () => {
+    for (const required of [true, false]) {
+      const proven = { passwordHash, emailVerifiedAt: new Date(), deletedAt: null };
+      expect(parentSessionStillValid(proven, pwv(), required)).toBe(true);
+      expect(parentSessionStillValid(proven, 'stale', required)).toBe(false);
+      expect(parentSessionStillValid(proven, undefined, required)).toBe(false);
+      expect(parentSessionStillValid({ ...proven, deletedAt: new Date() }, pwv(), required)).toBe(false);
+      expect(parentSessionStillValid(null, pwv(), required)).toBe(false);
     }
   });
 });

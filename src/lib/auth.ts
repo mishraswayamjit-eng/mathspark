@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 import { prisma } from '@/lib/db';
 import { logError } from '@/lib/logger';
 import { checkRateLimit, isRateLimited, recordRateLimitHit, clientIpFromForwardedFor } from '@/lib/rateLimit';
-import { emailTokenMatches, passwordFingerprint, recheckParentToken } from '@/lib/parentAccount';
+import { emailTokenMatches, parentEmailProofRequired, passwordFingerprint, recheckParentToken } from '@/lib/parentAccount';
 import { EMAIL_NOT_VERIFIED } from '@/app/(app)/auth/_parts/messages';
 
 /**
@@ -79,6 +79,9 @@ export const authOptions: NextAuthOptions = {
           // emailed at sign-up (it brings `verifyToken` here, with the password),
           // a password reset or the parent link. Only someone who knows the
           // password learns that the email is unproven.
+          // Stop-gap: only while email can be sent (parentEmailProofRequired).
+          // Without email an unproven parent signs in as before, and the
+          // address is NOT marked as proven.
           let proven = Boolean(parent.emailVerifiedAt);
           if (!proven && emailTokenMatches(parent, credentials.verifyToken, new Date())) {
             await prisma.parent.update({
@@ -87,7 +90,7 @@ export const authOptions: NextAuthOptions = {
             });
             proven = true;
           }
-          if (proven) {
+          if (proven || !parentEmailProofRequired()) {
             signedIn = { id: parent.id, email: parent.email, name: parent.name, pwv: passwordFingerprint(parent.passwordHash) };
           }
         } catch (err) {
@@ -96,7 +99,7 @@ export const authOptions: NextAuthOptions = {
           // silently returning "Incorrect email or password"
           throw err;
         }
-        // Right password, email not proven yet: the login page explains what to do.
+        // Right password, email not proven yet (and proof is required): the login page explains what to do.
         if (!signedIn) throw new Error(EMAIL_NOT_VERIFIED);
         return signedIn;
       },
@@ -113,8 +116,9 @@ export const authOptions: NextAuthOptions = {
         const pwv = (user as { pwv?: unknown }).pwv;
         return { ...token, id: user.id, pwv: typeof pwv === 'string' ? pwv : undefined, checkedAt: Date.now() };
       }
-      // Ends the session when the account was closed, its email is unproven or
-      // its password changed since sign-in (checked at most every 5 minutes).
+      // Ends the session when the account was closed, its password changed since
+      // sign-in or (while email proof is required) its email is unproven.
+      // Checked at most every 5 minutes.
       return recheckParentToken(token, Date.now());
     },
     async session({ session, token }) {

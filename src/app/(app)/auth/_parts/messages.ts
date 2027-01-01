@@ -50,6 +50,18 @@ export function registeredMessage(emailSent: boolean): string {
     + '\u201cForgot your password?\u201d to get a link that confirms your email.';
 }
 
+/**
+ * What the register page does after POST /api/auth/register answers 201.
+ * `confirmEmail: false` (email is not set up, the stop-gap in
+ * src/lib/parentAccount.ts): sign the parent straight in. Anything else: show
+ * "Check your email" with the right line; the parent signs in from the link.
+ */
+export function registerNextStep(body: unknown): { signIn: true } | { signIn: false; message: string } {
+  const data = body && typeof body === 'object' ? (body as { confirmEmail?: unknown; emailSent?: unknown }) : {};
+  if (data.confirmEmail === false) return { signIn: true };
+  return { signIn: false, message: registeredMessage(data.emailSent === true) };
+}
+
 /** Reset-link request (POST /api/auth/forgot-password). */
 export function forgotPasswordMessage(status: number): string {
   if (status === 429) return TOO_MANY_TRIES;
