@@ -349,7 +349,9 @@ export default function SkillDrillSessionPage() {
   // ── Start a session ──────────────────────────────────────────────────────────
   const startSession = useCallback((sessionNum: number) => {
     setLoading(true);
-    fetch(`/api/skill-drills?topic=${topicId}&level=${levelId}&session=${sessionNum}`)
+    // The same grade as the session list: session numbers count the sessions built for it.
+    const grade = shellGrade !== null ? String(shellGrade) : (localStorage.getItem('mathspark_student_grade') || '4');
+    fetch(`/api/skill-drills?topic=${topicId}&level=${levelId}&session=${sessionNum}&grade=${grade}`)
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
       .then((d: { session: DrillSession }) => {
         if (d.session) {
@@ -366,7 +368,7 @@ export default function SkillDrillSessionPage() {
       })
       .catch((err) => { logError('[skill-drill] fetch session', err); setError('This session didn\'t load. Check your internet and try again.'); })
       .finally(() => setLoading(false));
-  }, [topicId, levelId]);
+  }, [topicId, levelId, shellGrade]);
 
   // ── Answer handler ───────────────────────────────────────────────────────────
   const handleAnswer = useCallback((key: AnswerKey, isCorrect: boolean) => {

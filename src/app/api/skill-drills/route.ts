@@ -1,37 +1,43 @@
 import { NextResponse } from 'next/server';
 import * as fs from 'fs';
 import * as path from 'path';
-import { gradeInRange } from '@/lib/sharedUtils';
+import { drillSessionsForGrade, drillTopicsForGrade, type DrillData } from '@/lib/drillBand';
 
 export const dynamic = 'force-dynamic';
 
-let cached: Record<string, unknown> | null = null;
+let cached: DrillData | null = null;
 
-function loadData() {
+function loadData(): DrillData | null {
   if (cached) return cached;
   const filePath = path.join(process.cwd(), 'data', 'skill-drills.json');
   if (!fs.existsSync(filePath)) return null;
-  cached = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+  cached = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as DrillData;
   return cached;
 }
 
-// GET /api/skill-drills?topic=algebra_equations&level=L2&session=1
-// Without params: returns topics + meta (no sessions/questions)
+/** A grade from the query, or null when there is none (or it is not a school grade). */
+function gradeFrom(value: string | null): number | null {
+  if (!value) return null;
+  const grade = parseInt(value, 10);
+  return Number.isInteger(grade) && grade >= 2 && grade <= 9 ? grade : null;
+}
+
+// GET /api/skill-drills?topic=algebra_equations&level=L2&session=1&grade=4
+// Without topic: returns topics + meta (no sessions/questions)
 // With topic+level: returns sessions list for that topic/level (no questions)
 // With topic+level+session: returns full session with questions
+//
+// With a grade, only questions in that grade's band are given and the sessions
+// are the ones built for the grade (src/lib/drillBand.ts); session numbers then
+// count those sessions. Without a grade, the bank is returned as it is.
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const topicId = searchParams.get('topic');
   const levelId = searchParams.get('level');
   const sessionNum = searchParams.get('session');
-  const gradeParam = searchParams.get('grade');
-  const grade = gradeParam ? parseInt(gradeParam, 10) : NaN;
+  const grade = gradeFrom(searchParams.get('grade'));
 
-  const data = loadData() as {
-    meta: Record<string, unknown>;
-    topics: Record<string, Record<string, unknown>>;
-    sessions: Record<string, unknown>[];
-  } | null;
+  const data = loadData();
 
   if (!data) {
     return NextResponse.json({ error: 'Skill drills not found' }, { status: 404 });
@@ -39,56 +45,34 @@ export async function GET(req: Request) {
 
   // No params — return topics + meta only
   if (!topicId) {
-    if (Number.isNaN(grade)) {
+    if (grade === null) {
       return NextResponse.json({ meta: data.meta, topics: data.topics });
     }
-    // Keep only levels whose gradeRange covers the grade; drop topics left empty.
-    const topics: Record<string, Record<string, unknown>> = {};
-    for (const [key, topic] of Object.entries(data.topics)) {
-      const levels = topic.levels as Record<string, { gradeRange?: unknown }> | undefined;
-      if (!levels) {
-        topics[key] = topic;
-        continue;
-      }
-      const keptLevels = Object.fromEntries(
-        Object.entries(levels).filter(([, lv]) => gradeInRange(lv.gradeRange, grade)),
-      );
-      if (Object.keys(keptLevels).length > 0) {
-        topics[key] = { ...topic, levels: keptLevels };
-      }
-    }
-    return NextResponse.json({ meta: data.meta, topics });
+    return NextResponse.json({ meta: data.meta, topics: drillTopicsForGrade(data, grade) });
   }
 
+  if (!levelId) {
+    return NextResponse.json({ error: 'Invalid params' }, { status: 400 });
+  }
+
+  const sessions = grade === null
+    ? data.sessions.filter((s) => s.topicId === topicId && s.levelId === levelId)
+    : drillSessionsForGrade(data, topicId, levelId, grade);
+
   // Topic + level — return matching sessions (without questions)
-  if (topicId && levelId && !sessionNum) {
-    const sessions = data.sessions
-      .filter(
-        (s: Record<string, unknown>) =>
-          s.topicId === topicId &&
-          s.levelId === levelId &&
-          (Number.isNaN(grade) || gradeInRange(s.gradeRange, grade)),
-      )
-      .map((s: Record<string, unknown>) => {
-        const { questions, answerKey, ...rest } = s;
-        return rest;
-      });
-    return NextResponse.json({ sessions });
+  if (!sessionNum) {
+    const list = sessions.map((s) => {
+      const { questions, answerKey, ...rest } = s;
+      return rest;
+    });
+    return NextResponse.json({ sessions: list });
   }
 
   // Full session with questions
-  if (topicId && levelId && sessionNum) {
-    const session = data.sessions.find(
-      (s: Record<string, unknown>) =>
-        s.topicId === topicId &&
-        s.levelId === levelId &&
-        s.sessionNumber === parseInt(sessionNum, 10),
-    );
-    if (!session) {
-      return NextResponse.json({ error: 'Session not found' }, { status: 404 });
-    }
-    return NextResponse.json({ session });
+  const wanted = parseInt(sessionNum, 10);
+  const session = sessions.find((s) => s.sessionNumber === wanted);
+  if (!session) {
+    return NextResponse.json({ error: 'Session not found' }, { status: 404 });
   }
-
-  return NextResponse.json({ error: 'Invalid params' }, { status: 400 });
+  return NextResponse.json({ session });
 }
