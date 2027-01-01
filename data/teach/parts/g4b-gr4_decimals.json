@@ -1,0 +1,5149 @@
+{
+ "G4B_DECIMALS_001": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "This is a long chain of adding and taking away. Here is a neat trick: collect the numbers we add in one group, and the numbers we take away in another.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "3.6 + 2.7 − 1.8 + 4.3 − 2.5",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Which numbers are being taken away?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3.6 and 2.7",
+      "3.6 and 1.8",
+      "1.8 and 2.5"
+     ],
+     "answer": 2,
+     "ifNot": "Look for the minus signs. There is a minus in front of 1.8 and in front of 2.5."
+    }
+   },
+   {
+    "say": "So 1.8 and 2.5 are taken away. The others, 3.6, 2.7 and 4.3, are added.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "− 1.8"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "− 2.5"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "First the numbers we add. Together they make 10.6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "3.6 + 2.7 + 4.3 = 10.6"
+     }
+    ]
+   },
+   {
+    "say": "Next the numbers we take away. Together they make 4.3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "1.8 + 2.5 = 4.3"
+     }
+    ]
+   },
+   {
+    "say": "We have added 10.6 in all, and we must take away 4.3 in all. What is 10.6 take away 4.3?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6.4",
+      "14.9",
+      "6.3"
+     ],
+     "answer": 2,
+     "ifNot": "Do it place by place, starting from the right, with the points in line."
+    }
+   },
+   {
+    "say": "10.6 take away 4.3 is 6.3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "10.6 − 4.3 = 6.3",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "6.3"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "In a long chain, gather the pluses, gather the minuses, then subtract once. It is quicker, and there are fewer places to slip."
+   }
+  ]
+ },
+ "G4B_DECIMALS_002": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "This is a long chain of adding and taking away. Here is a neat trick: collect the numbers we add in one group, and the numbers we take away in another.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "12.45 − 3.6 + 5.25 − 7.8",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Which numbers are being taken away?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "12.45 and 5.25",
+      "12.45 and 3.6",
+      "3.6 and 7.8"
+     ],
+     "answer": 2,
+     "ifNot": "Look for the minus signs. There is a minus in front of 3.6 and in front of 7.8."
+    }
+   },
+   {
+    "say": "So 3.6 and 7.8 are taken away. The others, 12.45 and 5.25, are added.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "− 3.6"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "− 7.8"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "First the numbers we add. Together they make 17.7.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "12.45 + 5.25 = 17.7"
+     }
+    ]
+   },
+   {
+    "say": "Next the numbers we take away. Together they make 11.4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "3.6 + 7.8 = 11.4"
+     }
+    ]
+   },
+   {
+    "say": "We have added 17.7 in all, and we must take away 11.4 in all. What is 17.7 take away 11.4?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6.4",
+      "6.3",
+      "29.1"
+     ],
+     "answer": 1,
+     "ifNot": "Do it place by place, starting from the right, with the points in line."
+    }
+   },
+   {
+    "say": "17.7 take away 11.4 is 6.3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "17.7 − 11.4 = 6.3",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "6.3"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "In a long chain, gather the pluses, gather the minuses, then subtract once. It is quicker, and there are fewer places to slip."
+   }
+  ]
+ },
+ "G4B_DECIMALS_003": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "This is a long chain of adding and taking away. Here is a neat trick: collect the numbers we add in one group, and the numbers we take away in another.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "8.4 − 2.9 + 1.6 − 3.1",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Which numbers are being taken away?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2.9 and 3.1",
+      "8.4 and 1.6",
+      "8.4 and 2.9"
+     ],
+     "answer": 0,
+     "ifNot": "Look for the minus signs. There is a minus in front of 2.9 and in front of 3.1."
+    }
+   },
+   {
+    "say": "So 2.9 and 3.1 are taken away. The others, 8.4 and 1.6, are added.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "− 2.9"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "− 3.1"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "First the numbers we add. Together they make 10.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "8.4 + 1.6 = 10"
+     }
+    ]
+   },
+   {
+    "say": "Next the numbers we take away. Together they make 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "2.9 + 3.1 = 6"
+     }
+    ]
+   },
+   {
+    "say": "We have added 10 in all, and we must take away 6 in all. What is 10 take away 6?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4",
+      "4.1",
+      "16"
+     ],
+     "answer": 0,
+     "ifNot": "Do it place by place, starting from the right, with the points in line."
+    }
+   },
+   {
+    "say": "10 take away 6 is 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "10 − 6 = 4",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "4"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "In a long chain, gather the pluses, gather the minuses, then subtract once. It is quicker, and there are fewer places to slip."
+   }
+  ]
+ },
+ "G4B_DECIMALS_004": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "This is a long chain of adding and taking away. Here is a neat trick: collect the numbers we add in one group, and the numbers we take away in another.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "15.06 + 4.94 − 6.75 − 2.25",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Which numbers are being taken away?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "15.06 and 4.94",
+      "15.06 and 6.75",
+      "6.75 and 2.25"
+     ],
+     "answer": 2,
+     "ifNot": "Look for the minus signs. There is a minus in front of 6.75 and in front of 2.25."
+    }
+   },
+   {
+    "say": "So 6.75 and 2.25 are taken away. The others, 15.06 and 4.94, are added.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "− 6.75"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "− 2.25"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "First the numbers we add. Together they make 20.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "15.06 + 4.94 = 20"
+     }
+    ]
+   },
+   {
+    "say": "Next the numbers we take away. Together they make 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "6.75 + 2.25 = 9"
+     }
+    ]
+   },
+   {
+    "say": "We have added 20 in all, and we must take away 9 in all. What is 20 take away 9?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "11",
+      "11.1",
+      "29"
+     ],
+     "answer": 0,
+     "ifNot": "Do it place by place, starting from the right, with the points in line."
+    }
+   },
+   {
+    "say": "20 take away 9 is 11.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "20 − 9 = 11",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "11"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "In a long chain, gather the pluses, gather the minuses, then subtract once. It is quicker, and there are fewer places to slip."
+   }
+  ]
+ },
+ "G4B_DECIMALS_005": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "This is a long chain of adding and taking away. Here is a neat trick: collect the numbers we add in one group, and the numbers we take away in another.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "6.2 − 1.5 + 2.8 − 4.7 + 0.9",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Which numbers are being taken away?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6.2 and 2.8",
+      "1.5 and 4.7",
+      "6.2 and 1.5"
+     ],
+     "answer": 1,
+     "ifNot": "Look for the minus signs. There is a minus in front of 1.5 and in front of 4.7."
+    }
+   },
+   {
+    "say": "So 1.5 and 4.7 are taken away. The others, 6.2, 2.8 and 0.9, are added.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "− 1.5"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "− 4.7"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "First the numbers we add. Together they make 9.9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "6.2 + 2.8 + 0.9 = 9.9"
+     }
+    ]
+   },
+   {
+    "say": "Next the numbers we take away. Together they make 6.2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "1.5 + 4.7 = 6.2"
+     }
+    ]
+   },
+   {
+    "say": "We have added 9.9 in all, and we must take away 6.2 in all. What is 9.9 take away 6.2?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3.8",
+      "16.1",
+      "3.7"
+     ],
+     "answer": 2,
+     "ifNot": "Do it place by place, starting from the right, with the points in line."
+    }
+   },
+   {
+    "say": "9.9 take away 6.2 is 3.7.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "9.9 − 6.2 = 3.7",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "3.7"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "In a long chain, gather the pluses, gather the minuses, then subtract once. It is quicker, and there are fewer places to slip."
+   }
+  ]
+ },
+ "G4B_DECIMALS_006": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We want the gap between 8.05 and 6.7.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Difference between 8.05 and 6.7 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "barModel",
+       "bars": [
+        {
+         "segments": [
+          {
+           "units": 10,
+           "label": "8.05",
+           "tone": "a"
+          }
+         ]
+        },
+        {
+         "segments": [
+          {
+           "units": 8.323,
+           "label": "6.7",
+           "tone": "b"
+          },
+          {
+           "units": 1.677,
+           "label": "?",
+           "tone": "unknown"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Which sum tells us the gap?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "8.05 + 6.7",
+      "8.05 × 6.7",
+      "8.05 − 6.7"
+     ],
+     "answer": 2,
+     "ifNot": "The gap between two numbers is found by taking the smaller one away from the bigger one."
+    }
+   },
+   {
+    "say": "Give both numbers 2 digits after the point, so the points line up.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "6.7 = 6.70"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "8.05 − 6.70 = ?"
+     }
+    ]
+   },
+   {
+    "say": "Shopkeepers count up. How far is it from 6.70 up to the next whole number, 7?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.4",
+      "0.71",
+      "0.3"
+     ],
+     "answer": 2,
+     "ifNot": "Look at the part after the point. It and the answer must make exactly 1 whole."
+    }
+   },
+   {
+    "say": "From 6.70 up to 7 is 0.3. And from 7 up to 8.05 is 1.05 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "u1",
+      "text": "6.70 + 0.3 = 7"
+     },
+     {
+      "op": "write",
+      "id": "u2",
+      "text": "7 + 1.05 = 8.05"
+     }
+    ]
+   },
+   {
+    "say": "Put the two jumps together: 0.3 and 1.05 make 1.35.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "0.3 + 1.05 = 1.35"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "8.05 − 6.70 = 1.35",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "1.35"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by adding back: 6.70 plus 1.35 makes 8.05.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "6.70 + 1.35 = 8.05"
+     }
+    ]
+   },
+   {
+    "say": "Line up the points, fill the gaps with zeros, and the take-away is safe."
+   }
+  ]
+ },
+ "G4B_DECIMALS_007": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We want the gap between 12.3 and 4.56.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Difference between 12.3 and 4.56 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "barModel",
+       "bars": [
+        {
+         "segments": [
+          {
+           "units": 10,
+           "label": "12.3",
+           "tone": "a"
+          }
+         ]
+        },
+        {
+         "segments": [
+          {
+           "units": 3.707,
+           "label": "4.56",
+           "tone": "b"
+          },
+          {
+           "units": 6.293,
+           "label": "?",
+           "tone": "unknown"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Which sum tells us the gap?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "12.3 − 4.56",
+      "12.3 + 4.56",
+      "12.3 × 4.56"
+     ],
+     "answer": 0,
+     "ifNot": "The gap between two numbers is found by taking the smaller one away from the bigger one."
+    }
+   },
+   {
+    "say": "Give both numbers 2 digits after the point, so the points line up.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "12.3 = 12.30"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "12.30 − 4.56 = ?"
+     }
+    ]
+   },
+   {
+    "say": "Shopkeepers count up. How far is it from 4.56 up to the next whole number, 5?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.44",
+      "0.54",
+      "0.57"
+     ],
+     "answer": 0,
+     "ifNot": "Look at the part after the point. It and the answer must make exactly 1 whole."
+    }
+   },
+   {
+    "say": "From 4.56 up to 5 is 0.44. And from 5 up to 12.30 is 7.3 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "u1",
+      "text": "4.56 + 0.44 = 5"
+     },
+     {
+      "op": "write",
+      "id": "u2",
+      "text": "5 + 7.3 = 12.30"
+     }
+    ]
+   },
+   {
+    "say": "Put the two jumps together: 0.44 and 7.3 make 7.74.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "0.44 + 7.3 = 7.74"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "12.30 − 4.56 = 7.74",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "7.74"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by adding back: 4.56 plus 7.74 makes 12.30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "4.56 + 7.74 = 12.30"
+     }
+    ]
+   },
+   {
+    "say": "Line up the points, fill the gaps with zeros, and the take-away is safe."
+   }
+  ]
+ },
+ "G4B_DECIMALS_008": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We want the gap between 10 and 4.725.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "By how much is 10 greater than 4.725?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "barModel",
+       "bars": [
+        {
+         "segments": [
+          {
+           "units": 10,
+           "label": "10",
+           "tone": "a"
+          }
+         ]
+        },
+        {
+         "segments": [
+          {
+           "units": 4.725,
+           "label": "4.725",
+           "tone": "b"
+          },
+          {
+           "units": 5.275,
+           "label": "?",
+           "tone": "unknown"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Which sum tells us the gap?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10 + 4.725",
+      "10 × 4.725",
+      "10 − 4.725"
+     ],
+     "answer": 2,
+     "ifNot": "The gap between two numbers is found by taking the smaller one away from the bigger one."
+    }
+   },
+   {
+    "say": "Give both numbers 3 digits after the point, so the points line up.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "10 = 10.000"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "10.000 − 4.725 = ?"
+     }
+    ]
+   },
+   {
+    "say": "Shopkeepers count up. How far is it from 4.725 up to the next whole number, 5?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.375",
+      "0.275",
+      "0.726"
+     ],
+     "answer": 1,
+     "ifNot": "Look at the part after the point. It and the answer must make exactly 1 whole."
+    }
+   },
+   {
+    "say": "From 4.725 up to 5 is 0.275. And from 5 up to 10.000 is 5 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "u1",
+      "text": "4.725 + 0.275 = 5"
+     },
+     {
+      "op": "write",
+      "id": "u2",
+      "text": "5 + 5 = 10.000"
+     }
+    ]
+   },
+   {
+    "say": "Put the two jumps together: 0.275 and 5 make 5.275.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "0.275 + 5 = 5.275"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "10.000 − 4.725 = 5.275",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "5.275"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by adding back: 4.725 plus 5.275 makes 10.000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "4.725 + 5.275 = 10.000"
+     }
+    ]
+   },
+   {
+    "say": "Line up the points, fill the gaps with zeros, and the take-away is safe."
+   }
+  ]
+ },
+ "G4B_DECIMALS_009": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We want the gap between 7.4 and 2.63.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "By how much is 7.4 greater than 2.63?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "barModel",
+       "bars": [
+        {
+         "segments": [
+          {
+           "units": 10,
+           "label": "7.4",
+           "tone": "a"
+          }
+         ]
+        },
+        {
+         "segments": [
+          {
+           "units": 3.554,
+           "label": "2.63",
+           "tone": "b"
+          },
+          {
+           "units": 6.446,
+           "label": "?",
+           "tone": "unknown"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Which sum tells us the gap?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7.4 + 2.63",
+      "7.4 × 2.63",
+      "7.4 − 2.63"
+     ],
+     "answer": 2,
+     "ifNot": "The gap between two numbers is found by taking the smaller one away from the bigger one."
+    }
+   },
+   {
+    "say": "Give both numbers 2 digits after the point, so the points line up.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "7.4 = 7.40"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "7.40 − 2.63 = ?"
+     }
+    ]
+   },
+   {
+    "say": "Shopkeepers count up. How far is it from 2.63 up to the next whole number, 3?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.47",
+      "0.64",
+      "0.37"
+     ],
+     "answer": 2,
+     "ifNot": "Look at the part after the point. It and the answer must make exactly 1 whole."
+    }
+   },
+   {
+    "say": "From 2.63 up to 3 is 0.37. And from 3 up to 7.40 is 4.4 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "u1",
+      "text": "2.63 + 0.37 = 3"
+     },
+     {
+      "op": "write",
+      "id": "u2",
+      "text": "3 + 4.4 = 7.40"
+     }
+    ]
+   },
+   {
+    "say": "Put the two jumps together: 0.37 and 4.4 make 4.77.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "0.37 + 4.4 = 4.77"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "7.40 − 2.63 = 4.77",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "4.77"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by adding back: 2.63 plus 4.77 makes 7.40.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "2.63 + 4.77 = 7.40"
+     }
+    ]
+   },
+   {
+    "say": "Line up the points, fill the gaps with zeros, and the take-away is safe."
+   }
+  ]
+ },
+ "G4B_DECIMALS_010": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We want the gap between 15.02 and 9.8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Difference between 15.02 and 9.8 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "barModel",
+       "bars": [
+        {
+         "segments": [
+          {
+           "units": 10,
+           "label": "15.02",
+           "tone": "a"
+          }
+         ]
+        },
+        {
+         "segments": [
+          {
+           "units": 6.525,
+           "label": "9.8",
+           "tone": "b"
+          },
+          {
+           "units": 3.475,
+           "label": "?",
+           "tone": "unknown"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Which sum tells us the gap?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "15.02 + 9.8",
+      "15.02 × 9.8",
+      "15.02 − 9.8"
+     ],
+     "answer": 2,
+     "ifNot": "The gap between two numbers is found by taking the smaller one away from the bigger one."
+    }
+   },
+   {
+    "say": "Give both numbers 2 digits after the point, so the points line up.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "9.8 = 9.80"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "15.02 − 9.80 = ?"
+     }
+    ]
+   },
+   {
+    "say": "Shopkeepers count up. How far is it from 9.80 up to the next whole number, 10?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.2",
+      "0.3",
+      "0.81"
+     ],
+     "answer": 0,
+     "ifNot": "Look at the part after the point. It and the answer must make exactly 1 whole."
+    }
+   },
+   {
+    "say": "From 9.80 up to 10 is 0.2. And from 10 up to 15.02 is 5.02 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "u1",
+      "text": "9.80 + 0.2 = 10"
+     },
+     {
+      "op": "write",
+      "id": "u2",
+      "text": "10 + 5.02 = 15.02"
+     }
+    ]
+   },
+   {
+    "say": "Put the two jumps together: 0.2 and 5.02 make 5.22.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "0.2 + 5.02 = 5.22"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "15.02 − 9.80 = 5.22",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "5.22"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by adding back: 9.80 plus 5.22 makes 15.02.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "9.80 + 5.22 = 15.02"
+     }
+    ]
+   },
+   {
+    "say": "Line up the points, fill the gaps with zeros, and the take-away is safe."
+   }
+  ]
+ },
+ "G4B_DECIMALS_011": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Several numbers made from the same digits. We must find the smallest and the greatest, and then add those two.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "0.046, 4.6, 0.0046, 0.46",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Smallest + greatest = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The digits are the same each time, but they sit in different places. Let's give every number 4 digits after the point.",
+    "board": [
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "table",
+       "headers": [
+        "Number",
+        "Same places"
+       ],
+       "rows": [
+        [
+         "0.046",
+         "0.0460"
+        ],
+        [
+         "4.6",
+         "4.6000"
+        ],
+        [
+         "0.0046",
+         "0.0046"
+        ],
+        [
+         "0.46",
+         "0.4600"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Which number is the greatest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4.6",
+      "0.046",
+      "0.0046"
+     ],
+     "answer": 0,
+     "ifNot": "4.6 has the biggest part before the point, or the first big digit after it."
+    }
+   },
+   {
+    "say": "4.6 is the greatest. Do not judge a decimal by how long it is.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "4.6"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "And which number is the smallest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.046",
+      "0.46",
+      "0.0046"
+     ],
+     "answer": 2,
+     "ifNot": "The more zeros there are straight after the point, the smaller the number."
+    }
+   },
+   {
+    "say": "The smallest is 0.0046, and the greatest is 4.6. Now add them with the points in line.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "4.6000 + 0.0046 = 4.6046"
+     }
+    ]
+   },
+   {
+    "say": "So the sum is 4.6046.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "4.6 + 0.0046 = 4.6046",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "4.6046"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Same number of places first, then compare, then work it out."
+   }
+  ]
+ },
+ "G4B_DECIMALS_012": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Several numbers made from the same digits. We must find the smallest and the greatest, and then add those two.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "5.08, 0.508, 50.8, 0.0508",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Smallest + greatest = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The digits are the same each time, but they sit in different places. Let's give every number 4 digits after the point.",
+    "board": [
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "table",
+       "headers": [
+        "Number",
+        "Same places"
+       ],
+       "rows": [
+        [
+         "5.08",
+         "5.0800"
+        ],
+        [
+         "0.508",
+         "0.5080"
+        ],
+        [
+         "50.8",
+         "50.8000"
+        ],
+        [
+         "0.0508",
+         "0.0508"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Which number is the greatest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5.08",
+      "50.8",
+      "0.508"
+     ],
+     "answer": 1,
+     "ifNot": "50.8 has the biggest part before the point, or the first big digit after it."
+    }
+   },
+   {
+    "say": "50.8 is the greatest. Do not judge a decimal by how long it is.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "50.8"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "And which number is the smallest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.0508",
+      "5.08",
+      "0.508"
+     ],
+     "answer": 0,
+     "ifNot": "The more zeros there are straight after the point, the smaller the number."
+    }
+   },
+   {
+    "say": "The smallest is 0.0508, and the greatest is 50.8. Now add them with the points in line.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "50.8000 + 0.0508 = 50.8508"
+     }
+    ]
+   },
+   {
+    "say": "So the sum is 50.8508.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "50.8 + 0.0508 = 50.8508",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "50.8508"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Same number of places first, then compare, then work it out."
+   }
+  ]
+ },
+ "G4B_DECIMALS_013": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Several numbers made from the same digits. We must find the smallest and the greatest, and then take one from the other those two.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "0.37, 3.07, 0.037, 3.7",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Greatest − smallest = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The digits are the same each time, but they sit in different places. Let's give every number 3 digits after the point.",
+    "board": [
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "table",
+       "headers": [
+        "Number",
+        "Same places"
+       ],
+       "rows": [
+        [
+         "0.37",
+         "0.370"
+        ],
+        [
+         "3.07",
+         "3.070"
+        ],
+        [
+         "0.037",
+         "0.037"
+        ],
+        [
+         "3.7",
+         "3.700"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Which number is the greatest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3.7",
+      "0.37",
+      "3.07"
+     ],
+     "answer": 0,
+     "ifNot": "3.7 has the biggest part before the point, or the first big digit after it."
+    }
+   },
+   {
+    "say": "3.7 is the greatest. Do not judge a decimal by how long it is.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "3.7"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "And which number is the smallest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.37",
+      "3.07",
+      "0.037"
+     ],
+     "answer": 2,
+     "ifNot": "The more zeros there are straight after the point, the smaller the number."
+    }
+   },
+   {
+    "say": "The smallest is 0.037, and the greatest is 3.7. Now subtract them with the points in line.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "3.700 − 0.037 = 3.663"
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 3.663.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "3.7 − 0.037 = 3.663",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "3.663"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Same number of places first, then compare, then work it out."
+   }
+  ]
+ },
+ "G4B_DECIMALS_014": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Several numbers made from the same digits. We must find the smallest and the greatest, and then add those two.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "0.9, 0.09, 0.909, 0.099",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Smallest + greatest = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The digits are the same each time, but they sit in different places. Let's give every number 3 digits after the point.",
+    "board": [
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "table",
+       "headers": [
+        "Number",
+        "Same places"
+       ],
+       "rows": [
+        [
+         "0.9",
+         "0.900"
+        ],
+        [
+         "0.09",
+         "0.090"
+        ],
+        [
+         "0.909",
+         "0.909"
+        ],
+        [
+         "0.099",
+         "0.099"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Which number is the greatest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.9",
+      "0.09",
+      "0.909"
+     ],
+     "answer": 2,
+     "ifNot": "0.909 has the biggest part before the point, or the first big digit after it."
+    }
+   },
+   {
+    "say": "0.909 is the greatest. Do not judge a decimal by how long it is.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "0.909"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "And which number is the smallest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.9",
+      "0.099",
+      "0.09"
+     ],
+     "answer": 2,
+     "ifNot": "The more zeros there are straight after the point, the smaller the number."
+    }
+   },
+   {
+    "say": "The smallest is 0.09, and the greatest is 0.909. Now add them with the points in line.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "0.909 + 0.090 = 0.999"
+     }
+    ]
+   },
+   {
+    "say": "So the sum is 0.999.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "0.909 + 0.09 = 0.999",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "0.999"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Same number of places first, then compare, then work it out."
+   }
+  ]
+ },
+ "G4B_DECIMALS_015": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We are told that 0.36 times 524 is 188.64. Now we want 3.6 times 5.24. Good news: we do not need to multiply at all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "0.36 × 524 = 188.64",
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "3.6 × 5.24 = ?",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Look at the digits. They are the same in both. Only the decimal points have moved. So we just have to find where the answer's point goes.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "0.36"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "q2",
+      "target": {
+       "text": "3.6"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Compare 3.6 with 0.36. What has happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100 times as big",
+      "10 times as big",
+      "10 times smaller"
+     ],
+     "answer": 1,
+     "ifNot": "Count how many places each digit has moved. Each place is ten times."
+    }
+   },
+   {
+    "say": "So the product becomes 10 times as big. 188.64 times 10 is 1886.4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a1",
+      "text": "188.64 × 10 = 1886.4"
+     }
+    ]
+   },
+   {
+    "say": "Now compare 5.24 with 524. What has happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100 times smaller",
+      "10 times as big",
+      "100 times as big"
+     ],
+     "answer": 0,
+     "ifNot": "Count how many places each digit has moved. Each place is ten times."
+    },
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "524"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "q2",
+      "target": {
+       "text": "5.24"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "So it becomes 100 times smaller again. 1886.4 divided by 100 is 18.864.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a2",
+      "text": "1886.4 ÷ 100 = 18.864"
+     }
+    ]
+   },
+   {
+    "say": "So 3.6 times 5.24 is 18.864.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "3.6 × 5.24 = 18.864",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "18.864"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Same digits, so just track how the points moved, one number at a time."
+   }
+  ]
+ },
+ "G4B_DECIMALS_016": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We are told that 2.7 times 48 is 129.6. Now we want 0.27 times 4.8. Good news: we do not need to multiply at all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "2.7 × 48 = 129.6",
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "0.27 × 4.8 = ?",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Look at the digits. They are the same in both. Only the decimal points have moved. So we just have to find where the answer's point goes.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "2.7"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "q2",
+      "target": {
+       "text": "0.27"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Compare 0.27 with 2.7. What has happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10 times as big",
+      "100 times as big",
+      "10 times smaller"
+     ],
+     "answer": 2,
+     "ifNot": "Count how many places each digit has moved. Each place is ten times."
+    }
+   },
+   {
+    "say": "So the product becomes 10 times smaller. 129.6 divided by 10 is 12.96.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a1",
+      "text": "129.6 ÷ 10 = 12.96"
+     }
+    ]
+   },
+   {
+    "say": "Now compare 4.8 with 48. What has happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10 times as big",
+      "100 times as big",
+      "10 times smaller"
+     ],
+     "answer": 2,
+     "ifNot": "Count how many places each digit has moved. Each place is ten times."
+    },
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "48"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "q2",
+      "target": {
+       "text": "4.8"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "So it becomes 10 times smaller again. 12.96 divided by 10 is 1.296.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a2",
+      "text": "12.96 ÷ 10 = 1.296"
+     }
+    ]
+   },
+   {
+    "say": "So 0.27 times 4.8 is 1.296.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "0.27 × 4.8 = 1.296",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "1.296"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Same digits, so just track how the points moved, one number at a time."
+   }
+  ]
+ },
+ "G4B_DECIMALS_017": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We are told that 0.65 times 312 is 202.8. Now we want 6.5 times 31.2. Good news: we do not need to multiply at all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "0.65 × 312 = 202.8",
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "6.5 × 31.2 = ?",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Look at the digits. They are the same in both. Only the decimal points have moved. So we just have to find where the answer's point goes.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "0.65"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "q2",
+      "target": {
+       "text": "6.5"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Compare 6.5 with 0.65. What has happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100 times as big",
+      "10 times smaller",
+      "10 times as big"
+     ],
+     "answer": 2,
+     "ifNot": "Count how many places each digit has moved. Each place is ten times."
+    }
+   },
+   {
+    "say": "So the product becomes 10 times as big. 202.8 times 10 is 2028.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a1",
+      "text": "202.8 × 10 = 2028"
+     }
+    ]
+   },
+   {
+    "say": "Now compare 31.2 with 312. What has happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10 times smaller",
+      "10 times as big",
+      "100 times as big"
+     ],
+     "answer": 0,
+     "ifNot": "Count how many places each digit has moved. Each place is ten times."
+    },
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "312"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "q2",
+      "target": {
+       "text": "31.2"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "So it becomes 10 times smaller again. 2028 divided by 10 is 202.8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a2",
+      "text": "2028 ÷ 10 = 202.8"
+     }
+    ]
+   },
+   {
+    "say": "So 6.5 times 31.2 is 202.8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "6.5 × 31.2 = 202.8",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "202.8"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Same digits, so just track how the points moved, one number at a time."
+   }
+  ]
+ },
+ "G4B_DECIMALS_018": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We are told that 1.25 times 36 is 45. Now we want 12.5 times 0.36. Good news: we do not need to multiply at all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "1.25 × 36 = 45",
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "12.5 × 0.36 = ?",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Look at the digits. They are the same in both. Only the decimal points have moved. So we just have to find where the answer's point goes.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "1.25"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "q2",
+      "target": {
+       "text": "12.5"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Compare 12.5 with 1.25. What has happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10 times as big",
+      "100 times as big",
+      "10 times smaller"
+     ],
+     "answer": 0,
+     "ifNot": "Count how many places each digit has moved. Each place is ten times."
+    }
+   },
+   {
+    "say": "So the product becomes 10 times as big. 45 times 10 is 450.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a1",
+      "text": "45 × 10 = 450"
+     }
+    ]
+   },
+   {
+    "say": "Now compare 0.36 with 36. What has happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10 times as big",
+      "100 times smaller",
+      "100 times as big"
+     ],
+     "answer": 1,
+     "ifNot": "Count how many places each digit has moved. Each place is ten times."
+    },
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "36"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "q2",
+      "target": {
+       "text": "0.36"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "So it becomes 100 times smaller again. 450 divided by 100 is 4.5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a2",
+      "text": "450 ÷ 100 = 4.5"
+     }
+    ]
+   },
+   {
+    "say": "So 12.5 times 0.36 is 4.5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "12.5 × 0.36 = 4.5",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "4.5"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Same digits, so just track how the points moved, one number at a time."
+   }
+  ]
+ },
+ "G4B_DECIMALS_019": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We are told that 0.84 times 75 is 63. Now we want 8.4 times 7.5. Good news: we do not need to multiply at all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "0.84 × 75 = 63",
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "8.4 × 7.5 = ?",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Look at the digits. They are the same in both. Only the decimal points have moved. So we just have to find where the answer's point goes.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "0.84"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "q2",
+      "target": {
+       "text": "8.4"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Compare 8.4 with 0.84. What has happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10 times as big",
+      "100 times as big",
+      "10 times smaller"
+     ],
+     "answer": 0,
+     "ifNot": "Count how many places each digit has moved. Each place is ten times."
+    }
+   },
+   {
+    "say": "So the product becomes 10 times as big. 63 times 10 is 630.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a1",
+      "text": "63 × 10 = 630"
+     }
+    ]
+   },
+   {
+    "say": "Now compare 7.5 with 75. What has happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10 times as big",
+      "100 times as big",
+      "10 times smaller"
+     ],
+     "answer": 2,
+     "ifNot": "Count how many places each digit has moved. Each place is ten times."
+    },
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "75"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "q2",
+      "target": {
+       "text": "7.5"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "So it becomes 10 times smaller again. 630 divided by 10 is 63.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a2",
+      "text": "630 ÷ 10 = 63"
+     }
+    ]
+   },
+   {
+    "say": "So 8.4 times 7.5 is 63.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "8.4 × 7.5 = 63",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "63"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Same digits, so just track how the points moved, one number at a time."
+   }
+  ]
+ },
+ "G4B_DECIMALS_020": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Someone should have written 8.6, but wrote 0.86. By how much was the number off?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Wrote 0.86 instead of 8.6. Off by = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "How do we find how far apart the two numbers are?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "8.6 − 0.86",
+      "8.6 + 0.86",
+      "8.6 ÷ 0.86"
+     ],
+     "answer": 0,
+     "ifNot": "How far off means the difference between them. We take the smaller number away from the bigger one."
+    }
+   },
+   {
+    "say": "Write 8.6 as 8.60, so both numbers have 2 digits after the point.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "8.6 = 8.60"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "8.60 − 0.86 = ?"
+     }
+    ]
+   },
+   {
+    "say": "Here is a clever way. 0.86 is nearly 1, so take away 1 first. That gives 7.6. But how much too much did we take?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.86",
+      "0.24",
+      "0.14"
+     ],
+     "answer": 2,
+     "ifNot": "0.86 is just 0.14 less than 1. So we took away 0.14 too much."
+    },
+    "board": [
+     {
+      "op": "write",
+      "id": "v1",
+      "text": "8.60 − 1 = 7.6"
+     }
+    ]
+   },
+   {
+    "say": "We took 0.14 too much, so we give it back. 7.6 and 0.14 make 7.74.",
+    "board": [
+     {
+      "op": "write",
+      "id": "v2",
+      "text": "7.6 + 0.14 = 7.74"
+     }
+    ]
+   },
+   {
+    "say": "So the number was off by 7.74.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "8.60 − 0.86 = 7.74",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "7.74"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 0.86 plus 7.74 makes 8.60. It works.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "0.86 + 7.74 = 8.60"
+     }
+    ]
+   },
+   {
+    "say": "A point in another place makes a big difference. Always line up the points before you subtract."
+   }
+  ]
+ },
+ "G4B_DECIMALS_021": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Someone should have written 0.52, but wrote 5.2. By how much was the number off?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Wrote 5.2 instead of 0.52. Off by = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "How do we find how far apart the two numbers are?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5.2 + 0.52",
+      "5.2 ÷ 0.52",
+      "5.2 − 0.52"
+     ],
+     "answer": 2,
+     "ifNot": "How far off means the difference between them. We take the smaller number away from the bigger one."
+    }
+   },
+   {
+    "say": "Write 5.2 as 5.20, so both numbers have 2 digits after the point.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "5.2 = 5.20"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "5.20 − 0.52 = ?"
+     }
+    ]
+   },
+   {
+    "say": "Here is a clever way. 0.52 is nearly 1, so take away 1 first. That gives 4.2. But how much too much did we take?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.48",
+      "0.52",
+      "0.58"
+     ],
+     "answer": 0,
+     "ifNot": "0.52 is just 0.48 less than 1. So we took away 0.48 too much."
+    },
+    "board": [
+     {
+      "op": "write",
+      "id": "v1",
+      "text": "5.20 − 1 = 4.2"
+     }
+    ]
+   },
+   {
+    "say": "We took 0.48 too much, so we give it back. 4.2 and 0.48 make 4.68.",
+    "board": [
+     {
+      "op": "write",
+      "id": "v2",
+      "text": "4.2 + 0.48 = 4.68"
+     }
+    ]
+   },
+   {
+    "say": "So the number was off by 4.68.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "5.20 − 0.52 = 4.68",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "4.68"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 0.52 plus 4.68 makes 5.20. It works.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "0.52 + 4.68 = 5.20"
+     }
+    ]
+   },
+   {
+    "say": "A point in another place makes a big difference. Always line up the points before you subtract."
+   }
+  ]
+ },
+ "G4B_DECIMALS_022": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Someone should have written 7.35, but wrote 0.735. By how much was the number off?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Wrote 0.735 instead of 7.35. Off by = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "How do we find how far apart the two numbers are?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7.35 + 0.735",
+      "7.35 ÷ 0.735",
+      "7.35 − 0.735"
+     ],
+     "answer": 2,
+     "ifNot": "How far off means the difference between them. We take the smaller number away from the bigger one."
+    }
+   },
+   {
+    "say": "Write 7.35 as 7.350, so both numbers have 3 digits after the point.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "7.35 = 7.350"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "7.350 − 0.735 = ?"
+     }
+    ]
+   },
+   {
+    "say": "Here is a clever way. 0.735 is nearly 1, so take away 1 first. That gives 6.35. But how much too much did we take?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.735",
+      "0.365",
+      "0.265"
+     ],
+     "answer": 2,
+     "ifNot": "0.735 is just 0.265 less than 1. So we took away 0.265 too much."
+    },
+    "board": [
+     {
+      "op": "write",
+      "id": "v1",
+      "text": "7.350 − 1 = 6.35"
+     }
+    ]
+   },
+   {
+    "say": "We took 0.265 too much, so we give it back. 6.35 and 0.265 make 6.615.",
+    "board": [
+     {
+      "op": "write",
+      "id": "v2",
+      "text": "6.35 + 0.265 = 6.615"
+     }
+    ]
+   },
+   {
+    "say": "So the number was off by 6.615.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "7.350 − 0.735 = 6.615",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "6.615"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 0.735 plus 6.615 makes 7.350. It works.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "0.735 + 6.615 = 7.350"
+     }
+    ]
+   },
+   {
+    "say": "A point in another place makes a big difference. Always line up the points before you subtract."
+   }
+  ]
+ },
+ "G4B_DECIMALS_023": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Someone should have written 6.9, but wrote 0.69. By how much was the number off?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Wrote 0.69 instead of 6.9. Off by = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "How do we find how far apart the two numbers are?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6.9 + 0.69",
+      "6.9 ÷ 0.69",
+      "6.9 − 0.69"
+     ],
+     "answer": 2,
+     "ifNot": "How far off means the difference between them. We take the smaller number away from the bigger one."
+    }
+   },
+   {
+    "say": "Write 6.9 as 6.90, so both numbers have 2 digits after the point.",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "6.9 = 6.90"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "6.90 − 0.69 = ?"
+     }
+    ]
+   },
+   {
+    "say": "Here is a clever way. 0.69 is nearly 1, so take away 1 first. That gives 5.9. But how much too much did we take?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.31",
+      "0.69",
+      "0.41"
+     ],
+     "answer": 0,
+     "ifNot": "0.69 is just 0.31 less than 1. So we took away 0.31 too much."
+    },
+    "board": [
+     {
+      "op": "write",
+      "id": "v1",
+      "text": "6.90 − 1 = 5.9"
+     }
+    ]
+   },
+   {
+    "say": "We took 0.31 too much, so we give it back. 5.9 and 0.31 make 6.21.",
+    "board": [
+     {
+      "op": "write",
+      "id": "v2",
+      "text": "5.9 + 0.31 = 6.21"
+     }
+    ]
+   },
+   {
+    "say": "So the number was off by 6.21.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "6.90 − 0.69 = 6.21",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "6.21"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 0.69 plus 6.21 makes 6.90. It works.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "0.69 + 6.21 = 6.90"
+     }
+    ]
+   },
+   {
+    "say": "A point in another place makes a big difference. Always line up the points before you subtract."
+   }
+  ]
+ },
+ "G4B_DECIMALS_024": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Kabir buys 2 things and pays with a 50 rupee note. We want the change.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "₹28.75 + ₹12.50. Pays ₹50.",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Change = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "What must we find first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the total bill",
+      "50 − 28.75",
+      "the dearest item"
+     ],
+     "answer": 0,
+     "ifNot": "Change is what is left after the whole bill is paid. So first we need the whole bill."
+    }
+   },
+   {
+    "say": "Add the prices with the points in line. The bill is 41.25 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "28.75 + 12.50 = 41.25"
+     },
+     {
+      "op": "note",
+      "line": "b",
+      "target": {
+       "text": "41.25",
+       "nth": 1
+      },
+      "text": "the bill",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Now how do we find the change?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "50 + 41.25",
+      "50 − 41.25",
+      "41.25 − 28.75"
+     ],
+     "answer": 1,
+     "ifNot": "The change is what is left of the 50 rupees after the bill is paid. So we take the bill away from 50."
+    }
+   },
+   {
+    "say": "Count up from the bill. From 41.25 to 42 is 0.75. From 42 to 50 is 8. So the change is 8.75.",
+    "board": [
+     {
+      "op": "write",
+      "id": "u1",
+      "text": "41.25 + 0.75 = 42"
+     },
+     {
+      "op": "write",
+      "id": "u2",
+      "text": "42 + 8 = 50"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "50.00 − 41.25 = 8.75",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "8.75"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the bill, 41.25, plus the change, 8.75, makes exactly 50.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "41.25 + 8.75 = 50"
+     }
+    ]
+   },
+   {
+    "say": "Two steps for change: add up the bill, then take it from the money paid."
+   }
+  ]
+ },
+ "G4B_DECIMALS_025": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Tara buys 3 things and pays with a 500 rupee note. We want the change.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "₹136.50 + ₹48.25 + ₹72.75. Pays ₹500.",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Change = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "What must we find first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the total bill",
+      "500 − 136.50",
+      "the dearest item"
+     ],
+     "answer": 0,
+     "ifNot": "Change is what is left after the whole bill is paid. So first we need the whole bill."
+    }
+   },
+   {
+    "say": "Add the prices with the points in line. The bill is 257.50 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "136.50 + 48.25 + 72.75 = 257.50"
+     },
+     {
+      "op": "note",
+      "line": "b",
+      "target": {
+       "text": "257.50",
+       "nth": 1
+      },
+      "text": "the bill",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Now how do we find the change?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "500 + 257.50",
+      "257.50 − 136.50",
+      "500 − 257.50"
+     ],
+     "answer": 2,
+     "ifNot": "The change is what is left of the 500 rupees after the bill is paid. So we take the bill away from 500."
+    }
+   },
+   {
+    "say": "Count up from the bill. From 257.50 to 258 is 0.50. From 258 to 500 is 242. So the change is 242.50.",
+    "board": [
+     {
+      "op": "write",
+      "id": "u1",
+      "text": "257.50 + 0.50 = 258"
+     },
+     {
+      "op": "write",
+      "id": "u2",
+      "text": "258 + 242 = 500"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "500.00 − 257.50 = 242.50",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "242.50"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the bill, 257.50, plus the change, 242.50, makes exactly 500.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "257.50 + 242.50 = 500"
+     }
+    ]
+   },
+   {
+    "say": "Two steps for change: add up the bill, then take it from the money paid."
+   }
+  ]
+ },
+ "G4B_DECIMALS_026": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Arjun buys 2 things and pays with a 100 rupee note. We want the change.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "₹17.25 + ₹23.50. Pays ₹100.",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Change = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "What must we find first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100 − 17.25",
+      "the total bill",
+      "the dearest item"
+     ],
+     "answer": 1,
+     "ifNot": "Change is what is left after the whole bill is paid. So first we need the whole bill."
+    }
+   },
+   {
+    "say": "Add the prices with the points in line. The bill is 40.75 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "17.25 + 23.50 = 40.75"
+     },
+     {
+      "op": "note",
+      "line": "b",
+      "target": {
+       "text": "40.75",
+       "nth": 1
+      },
+      "text": "the bill",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Now how do we find the change?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100 + 40.75",
+      "100 − 40.75",
+      "40.75 − 17.25"
+     ],
+     "answer": 1,
+     "ifNot": "The change is what is left of the 100 rupees after the bill is paid. So we take the bill away from 100."
+    }
+   },
+   {
+    "say": "Count up from the bill. From 40.75 to 41 is 0.25. From 41 to 100 is 59. So the change is 59.25.",
+    "board": [
+     {
+      "op": "write",
+      "id": "u1",
+      "text": "40.75 + 0.25 = 41"
+     },
+     {
+      "op": "write",
+      "id": "u2",
+      "text": "41 + 59 = 100"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "100.00 − 40.75 = 59.25",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "59.25"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the bill, 40.75, plus the change, 59.25, makes exactly 100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "40.75 + 59.25 = 100"
+     }
+    ]
+   },
+   {
+    "say": "Two steps for change: add up the bill, then take it from the money paid."
+   }
+  ]
+ },
+ "G4B_DECIMALS_027": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Meena buys 3 things and pays with a 200 rupee note. We want the change.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "₹64.75 + ₹38.50 + ₹9.25. Pays ₹200.",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Change = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "What must we find first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "200 − 64.75",
+      "the dearest item",
+      "the total bill"
+     ],
+     "answer": 2,
+     "ifNot": "Change is what is left after the whole bill is paid. So first we need the whole bill."
+    }
+   },
+   {
+    "say": "Add the prices with the points in line. The bill is 112.50 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "64.75 + 38.50 + 9.25 = 112.50"
+     },
+     {
+      "op": "note",
+      "line": "b",
+      "target": {
+       "text": "112.50",
+       "nth": 1
+      },
+      "text": "the bill",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Now how do we find the change?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "200 + 112.50",
+      "200 − 112.50",
+      "112.50 − 64.75"
+     ],
+     "answer": 1,
+     "ifNot": "The change is what is left of the 200 rupees after the bill is paid. So we take the bill away from 200."
+    }
+   },
+   {
+    "say": "Count up from the bill. From 112.50 to 113 is 0.50. From 113 to 200 is 87. So the change is 87.50.",
+    "board": [
+     {
+      "op": "write",
+      "id": "u1",
+      "text": "112.50 + 0.50 = 113"
+     },
+     {
+      "op": "write",
+      "id": "u2",
+      "text": "113 + 87 = 200"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "200.00 − 112.50 = 87.50",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "87.50"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the bill, 112.50, plus the change, 87.50, makes exactly 200.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "112.50 + 87.50 = 200"
+     }
+    ]
+   },
+   {
+    "say": "Two steps for change: add up the bill, then take it from the money paid."
+   }
+  ]
+ },
+ "G4B_DECIMALS_028": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Irfan buys 2 things and pays with a 200 rupee note. We want the change.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "₹45.50 + ₹76.25. Pays ₹200.",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Change = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "What must we find first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "200 − 45.50",
+      "the dearest item",
+      "the total bill"
+     ],
+     "answer": 2,
+     "ifNot": "Change is what is left after the whole bill is paid. So first we need the whole bill."
+    }
+   },
+   {
+    "say": "Add the prices with the points in line. The bill is 121.75 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "45.50 + 76.25 = 121.75"
+     },
+     {
+      "op": "note",
+      "line": "b",
+      "target": {
+       "text": "121.75",
+       "nth": 1
+      },
+      "text": "the bill",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Now how do we find the change?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "200 + 121.75",
+      "121.75 − 45.50",
+      "200 − 121.75"
+     ],
+     "answer": 2,
+     "ifNot": "The change is what is left of the 200 rupees after the bill is paid. So we take the bill away from 200."
+    }
+   },
+   {
+    "say": "Count up from the bill. From 121.75 to 122 is 0.25. From 122 to 200 is 78. So the change is 78.25.",
+    "board": [
+     {
+      "op": "write",
+      "id": "u1",
+      "text": "121.75 + 0.25 = 122"
+     },
+     {
+      "op": "write",
+      "id": "u2",
+      "text": "122 + 78 = 200"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "200.00 − 121.75 = 78.25",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "78.25"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the bill, 121.75, plus the change, 78.25, makes exactly 200.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "121.75 + 78.25 = 200"
+     }
+    ]
+   },
+   {
+    "say": "Two steps for change: add up the bill, then take it from the money paid."
+   }
+  ]
+ },
+ "G4B_DECIMALS_029": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We want to write 7 and 3 over 8 as a decimal.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Write 7 3/8 as a decimal",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "fractionBars",
+       "bars": [
+        {
+         "parts": 8,
+         "shaded": 3,
+         "label": "3/8"
+        }
+       ],
+       "note": "7 wholes and this 3/8"
+      }
+     }
+    ]
+   },
+   {
+    "say": "The 7 wholes stay just as they are. Only the fraction part has to be changed.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "3/8"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Let's make the bottom 1000. 8 times what makes 1000?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1250",
+      "125",
+      "992"
+     ],
+     "answer": 1,
+     "ifNot": "Use the 8 times table: 8 times 125 makes exactly 1000."
+    },
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "8 × ? = 1000"
+     }
+    ]
+   },
+   {
+    "say": "So multiply the top and the bottom by 125. 3 over 8 is 375 over 1000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f1",
+      "text": "3/8 = 375/1000"
+     },
+     {
+      "op": "note",
+      "line": "f1",
+      "target": {
+       "text": "3/8"
+      },
+      "text": "× 125 top and bottom",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "How do we write 375 over 1000 as a decimal?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.375",
+      "3.75",
+      "0.0375"
+     ],
+     "answer": 0,
+     "ifNot": "375 over 1000 takes 3 digits after the point."
+    }
+   },
+   {
+    "say": "Now put the 7 wholes back. 7 and 0.375 make 7.375.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "7 + 0.375 = 7.375"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "7 3/8 = 7.375",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "7.375"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The trap is to write the top and the bottom straight after the point. A fraction is a division, so we have to work it out."
+   }
+  ]
+ },
+ "G4B_DECIMALS_030": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We want to write 12 and 7 over 20 as a decimal.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Write 12 7/20 as a decimal",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "fractionBars",
+       "bars": [
+        {
+         "parts": 20,
+         "shaded": 7,
+         "label": "7/20"
+        }
+       ],
+       "note": "12 wholes and this 7/20"
+      }
+     }
+    ]
+   },
+   {
+    "say": "The 12 wholes stay just as they are. Only the fraction part has to be changed.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "7/20"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Let's make the bottom 100. 20 times what makes 100?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5",
+      "50",
+      "80"
+     ],
+     "answer": 0,
+     "ifNot": "Use the 20 times table: 20 times 5 makes exactly 100."
+    },
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "20 × ? = 100"
+     }
+    ]
+   },
+   {
+    "say": "So multiply the top and the bottom by 5. 7 over 20 is 35 over 100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f1",
+      "text": "7/20 = 35/100"
+     },
+     {
+      "op": "note",
+      "line": "f1",
+      "target": {
+       "text": "7/20"
+      },
+      "text": "× 5 top and bottom",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "How do we write 35 over 100 as a decimal?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.35",
+      "3.5",
+      "0.035"
+     ],
+     "answer": 0,
+     "ifNot": "35 over 100 takes 2 digits after the point."
+    }
+   },
+   {
+    "say": "Now put the 12 wholes back. 12 and 0.35 make 12.35.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "12 + 0.35 = 12.35"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "12 7/20 = 12.35",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "12.35"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The trap is to write the top and the bottom straight after the point. A fraction is a division, so we have to work it out."
+   }
+  ]
+ },
+ "G4B_DECIMALS_031": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We want to write 5 and 9 over 25 as a decimal.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Write 5 9/25 as a decimal",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The 5 wholes stay just as they are. Only the fraction part has to be changed.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "9/25"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Let's make the bottom 100. 25 times what makes 100?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "40",
+      "75",
+      "4"
+     ],
+     "answer": 2,
+     "ifNot": "Use the 25 times table: 25 times 4 makes exactly 100."
+    },
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "25 × ? = 100"
+     }
+    ]
+   },
+   {
+    "say": "So multiply the top and the bottom by 4. 9 over 25 is 36 over 100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f1",
+      "text": "9/25 = 36/100"
+     },
+     {
+      "op": "note",
+      "line": "f1",
+      "target": {
+       "text": "9/25"
+      },
+      "text": "× 4 top and bottom",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "How do we write 36 over 100 as a decimal?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3.6",
+      "0.36",
+      "0.036"
+     ],
+     "answer": 1,
+     "ifNot": "36 over 100 takes 2 digits after the point."
+    }
+   },
+   {
+    "say": "Now put the 5 wholes back. 5 and 0.36 make 5.36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "5 + 0.36 = 5.36"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "5 9/25 = 5.36",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "5.36"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The trap is to write the top and the bottom straight after the point. A fraction is a division, so we have to work it out."
+   }
+  ]
+ },
+ "G4B_DECIMALS_032": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We want to write 3 and 7 over 40 as a decimal.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Write 3 7/40 as a decimal",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The 3 wholes stay just as they are. Only the fraction part has to be changed.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "q",
+      "target": {
+       "text": "7/40"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Let's make the bottom 1000. 40 times what makes 1000?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "25",
+      "250",
+      "960"
+     ],
+     "answer": 0,
+     "ifNot": "Use the 40 times table: 40 times 25 makes exactly 1000."
+    },
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "40 × ? = 1000"
+     }
+    ]
+   },
+   {
+    "say": "So multiply the top and the bottom by 25. 7 over 40 is 175 over 1000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f1",
+      "text": "7/40 = 175/1000"
+     },
+     {
+      "op": "note",
+      "line": "f1",
+      "target": {
+       "text": "7/40"
+      },
+      "text": "× 25 top and bottom",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "How do we write 175 over 1000 as a decimal?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1.75",
+      "0.175",
+      "0.0175"
+     ],
+     "answer": 1,
+     "ifNot": "175 over 1000 takes 3 digits after the point."
+    }
+   },
+   {
+    "say": "Now put the 3 wholes back. 3 and 0.175 make 3.175.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "3 + 0.175 = 3.175"
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "3 7/40 = 3.175",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "3.175"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The trap is to write the top and the bottom straight after the point. A fraction is a division, so we have to work it out."
+   }
+  ]
+ },
+ "G4B_DECIMALS_033": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We multiply the decimal 0.0428 by 100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "0.0428 × 100 = ?",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "100 has 2 zeros. So what does multiplying by 100 do to the digits?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "moves them 2 places left",
+      "moves them 2 places right",
+      "moves them 1 place left"
+     ],
+     "answer": 0,
+     "ifNot": "Multiplying makes a number bigger, so the digits move left, one place for each zero."
+    }
+   },
+   {
+    "say": "One place at a time. 0.0428 becomes 0.428.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "0.0428 × 10 = 0.428"
+     }
+    ]
+   },
+   {
+    "say": "One place at a time. 0.428 becomes 4.28.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "0.428 × 10 = 4.28"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 4.28.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "0.0428 × 100 = 4.28",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "4.28"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Look at the digits: the same digits in the same order. Only their places have changed."
+   }
+  ]
+ },
+ "G4B_DECIMALS_034": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We divide 36.5 by 1000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "36.5 ÷ 1000 = ?",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "1000 has 3 zeros. So what does dividing by 1000 do to the digits?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "moves them 3 places right",
+      "moves them 3 places left",
+      "moves them 2 places right"
+     ],
+     "answer": 0,
+     "ifNot": "Dividing makes a number smaller, so the digits move right, one place for each zero."
+    }
+   },
+   {
+    "say": "One place at a time. 36.5 becomes 3.65.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "36.5 ÷ 10 = 3.65"
+     }
+    ]
+   },
+   {
+    "say": "One place at a time. 3.65 becomes 0.365.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "3.65 ÷ 10 = 0.365"
+     }
+    ]
+   },
+   {
+    "say": "One place at a time. 0.365 becomes 0.0365.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "0.365 ÷ 10 = 0.0365"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 0.0365.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "36.5 ÷ 1000 = 0.0365",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "0.0365"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Look at the digits: the same digits in the same order. Only their places have changed."
+   }
+  ]
+ },
+ "G4B_DECIMALS_035": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We multiply the decimal 4.09 by 1000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "4.09 × 1000 = ?",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "1000 has 3 zeros. So what does multiplying by 1000 do to the digits?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "moves them 3 places left",
+      "moves them 3 places right",
+      "moves them 2 places left"
+     ],
+     "answer": 0,
+     "ifNot": "Multiplying makes a number bigger, so the digits move left, one place for each zero."
+    }
+   },
+   {
+    "say": "One place at a time. 4.09 becomes 40.9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "4.09 × 10 = 40.9"
+     }
+    ]
+   },
+   {
+    "say": "One place at a time. 40.9 becomes 409.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "40.9 × 10 = 409"
+     }
+    ]
+   },
+   {
+    "say": "One place at a time. 409 becomes 4090.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "409 × 10 = 4090"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 4090.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "4.09 × 1000 = 4090",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "4090"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Look at the digits: the same digits in the same order. Only their places have changed."
+   }
+  ]
+ },
+ "G4B_DECIMALS_036": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "A number times 1000 gives 2.6. To find it, we undo the times: we divide 2.6 by 1000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "□ × 1000 = 2.6",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "1000 has 3 zeros. So what does dividing by 1000 do to the digits?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "moves them 3 places left",
+      "moves them 3 places right",
+      "moves them 2 places right"
+     ],
+     "answer": 1,
+     "ifNot": "Dividing makes a number smaller, so the digits move right, one place for each zero."
+    }
+   },
+   {
+    "say": "One place at a time. 2.6 becomes 0.26.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "2.6 ÷ 10 = 0.26"
+     }
+    ]
+   },
+   {
+    "say": "One place at a time. 0.26 becomes 0.026.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "0.26 ÷ 10 = 0.026"
+     }
+    ]
+   },
+   {
+    "say": "One place at a time. 0.026 becomes 0.0026.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "0.026 ÷ 10 = 0.0026"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 0.0026.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "0.0026 × 1000 = 2.6",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "0.0026"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Look at the digits: the same digits in the same order. Only their places have changed."
+   }
+  ]
+ },
+ "G4B_DECIMALS_037": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We have 6 hours and 36 minutes. We want to write it as hours only, using a decimal.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "6 hours 36 minutes = ? hours",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The 6 whole hours stay as 6. How many minutes make one whole hour?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100",
+      "60",
+      "10"
+     ],
+     "answer": 1,
+     "ifNot": "Think of a clock. The minute hand goes all the way round in 60 minutes, and that is one hour."
+    }
+   },
+   {
+    "say": "That is the trap in this question. Minutes are parts of 60, not parts of 100. So we cannot just put the 36 after the point.",
+    "board": [
+     {
+      "op": "write",
+      "id": "h",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "h",
+      "target": {
+       "text": "60"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "36 minutes is 36 out of 60 of an hour. Let's make that fraction simpler. Divide the top and the bottom by 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "36/60 = 3/5"
+     },
+     {
+      "op": "note",
+      "line": "f",
+      "target": {
+       "text": "36/60"
+      },
+      "text": "÷ 12",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "What is 3 over 5 as a decimal?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.6",
+      "0.36",
+      "0.06"
+     ],
+     "answer": 0,
+     "ifNot": "Change it to tenths or hundredths: multiply the top and the bottom by the same number."
+    }
+   },
+   {
+    "say": "3 over 5 is 6 over 10, which is 0.6. Now put the 6 whole hours back: 6 and 0.6 make 6.6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "3/5 = 6/10 = 0.6"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "6 + 0.6 = 6.6"
+     }
+    ]
+   },
+   {
+    "say": "So 6 hours 36 minutes is 6.6 hours.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "6 hours 36 minutes = 6.6 hours",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "6.6 hours"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 0.6 of 60 minutes is 36 minutes. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "0.6 × 60 = 36"
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_DECIMALS_038": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We have 3 hours and 48 minutes. We want to write it as hours only, using a decimal.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "3 hours 48 minutes = ? hours",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The 3 whole hours stay as 3. How many minutes make one whole hour?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100",
+      "60",
+      "10"
+     ],
+     "answer": 1,
+     "ifNot": "Think of a clock. The minute hand goes all the way round in 60 minutes, and that is one hour."
+    }
+   },
+   {
+    "say": "That is the trap in this question. Minutes are parts of 60, not parts of 100. So we cannot just put the 48 after the point.",
+    "board": [
+     {
+      "op": "write",
+      "id": "h",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "h",
+      "target": {
+       "text": "60"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "48 minutes is 48 out of 60 of an hour. Let's make that fraction simpler. Divide the top and the bottom by 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "48/60 = 4/5"
+     },
+     {
+      "op": "note",
+      "line": "f",
+      "target": {
+       "text": "48/60"
+      },
+      "text": "÷ 12",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "What is 4 over 5 as a decimal?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.48",
+      "0.8",
+      "0.08"
+     ],
+     "answer": 1,
+     "ifNot": "Change it to tenths or hundredths: multiply the top and the bottom by the same number."
+    }
+   },
+   {
+    "say": "4 over 5 is 8 over 10, which is 0.8. Now put the 3 whole hours back: 3 and 0.8 make 3.8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "4/5 = 8/10 = 0.8"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "3 + 0.8 = 3.8"
+     }
+    ]
+   },
+   {
+    "say": "So 3 hours 48 minutes is 3.8 hours.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "3 hours 48 minutes = 3.8 hours",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "3.8 hours"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 0.8 of 60 minutes is 48 minutes. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "0.8 × 60 = 48"
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_DECIMALS_039": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We have 9 hours and 15 minutes. We want to write it as hours only, using a decimal.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "9 hours 15 minutes = ? hours",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The 9 whole hours stay as 9. How many minutes make one whole hour?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100",
+      "60",
+      "10"
+     ],
+     "answer": 1,
+     "ifNot": "Think of a clock. The minute hand goes all the way round in 60 minutes, and that is one hour."
+    }
+   },
+   {
+    "say": "That is the trap in this question. Minutes are parts of 60, not parts of 100. So we cannot just put the 15 after the point.",
+    "board": [
+     {
+      "op": "write",
+      "id": "h",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "h",
+      "target": {
+       "text": "60"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "15 minutes is 15 out of 60 of an hour. Let's make that fraction simpler. Divide the top and the bottom by 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "15/60 = 1/4"
+     },
+     {
+      "op": "note",
+      "line": "f",
+      "target": {
+       "text": "15/60"
+      },
+      "text": "÷ 15",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "What is 1 over 4 as a decimal?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.15",
+      "0.025",
+      "0.25"
+     ],
+     "answer": 2,
+     "ifNot": "Change it to tenths or hundredths: multiply the top and the bottom by the same number."
+    }
+   },
+   {
+    "say": "1 over 4 is 25 over 100, which is 0.25. Now put the 9 whole hours back: 9 and 0.25 make 9.25.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "1/4 = 25/100 = 0.25"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "9 + 0.25 = 9.25"
+     }
+    ]
+   },
+   {
+    "say": "So 9 hours 15 minutes is 9.25 hours.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "9 hours 15 minutes = 9.25 hours",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "9.25 hours"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 0.25 of 60 minutes is 15 minutes. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "0.25 × 60 = 15"
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_DECIMALS_040": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We have 4 hours and 21 minutes. We want to write it as hours only, using a decimal.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "4 hours 21 minutes = ? hours",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The 4 whole hours stay as 4. How many minutes make one whole hour?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100",
+      "60",
+      "10"
+     ],
+     "answer": 1,
+     "ifNot": "Think of a clock. The minute hand goes all the way round in 60 minutes, and that is one hour."
+    }
+   },
+   {
+    "say": "That is the trap in this question. Minutes are parts of 60, not parts of 100. So we cannot just put the 21 after the point.",
+    "board": [
+     {
+      "op": "write",
+      "id": "h",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "h",
+      "target": {
+       "text": "60"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "21 minutes is 21 out of 60 of an hour. Let's make that fraction simpler. Divide the top and the bottom by 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "21/60 = 7/20"
+     },
+     {
+      "op": "note",
+      "line": "f",
+      "target": {
+       "text": "21/60"
+      },
+      "text": "÷ 3",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "What is 7 over 20 as a decimal?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.21",
+      "0.035",
+      "0.35"
+     ],
+     "answer": 2,
+     "ifNot": "Change it to tenths or hundredths: multiply the top and the bottom by the same number."
+    }
+   },
+   {
+    "say": "7 over 20 is 35 over 100, which is 0.35. Now put the 4 whole hours back: 4 and 0.35 make 4.35.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "7/20 = 35/100 = 0.35"
+     },
+     {
+      "op": "write",
+      "id": "s",
+      "text": "4 + 0.35 = 4.35"
+     }
+    ]
+   },
+   {
+    "say": "So 4 hours 21 minutes is 4.35 hours.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "4 hours 21 minutes = 4.35 hours",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "4.35 hours"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 0.35 of 60 minutes is 21 minutes. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "0.35 × 60 = 21"
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_DECIMALS_041": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "There are two jobs here. First we put 5 decimals in descending order. Then we add the 1st and the 4th.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "0.0084, 0.312, 0.093, 0.08, 0.009",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Descending order. 1st + 4th = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The numbers have different lengths, and that can fool us. So we give every one 4 digits after the point.",
+    "board": [
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "table",
+       "headers": [
+        "Number",
+        "Same places"
+       ],
+       "rows": [
+        [
+         "0.0084",
+         "0.0084"
+        ],
+        [
+         "0.312",
+         "0.3120"
+        ],
+        [
+         "0.093",
+         "0.0930"
+        ],
+        [
+         "0.08",
+         "0.0800"
+        ],
+        [
+         "0.009",
+         "0.0090"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Descending means biggest first. Which number is the biggest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.312",
+      "0.0084",
+      "0.093"
+     ],
+     "answer": 0,
+     "ifNot": "Compare the digits straight after the point first; the biggest there wins."
+    }
+   },
+   {
+    "say": "Now read the parts after the point as whole numbers, all with 4 places: 3120, 930, 800, 90, 84.",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "ten-thousandths: 3120, 930, 800, 90, 84",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "o",
+      "text": "0.312, 0.093, 0.08, 0.009, 0.0084",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Count along our ordered line. Which number is 4th?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.093",
+      "0.009",
+      "0.08"
+     ],
+     "answer": 1,
+     "ifNot": "Count them off from the biggest: 0.312 is 1st, 0.093 is 2nd, 0.08 is 3rd, 0.009 is 4th."
+    }
+   },
+   {
+    "say": "The 1st is 0.312 and the 4th is 0.009.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "o",
+      "target": {
+       "text": "0.312"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "o",
+      "target": {
+       "text": "0.009"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Now add them with the points in line.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "0.3120 + 0.0090 = 0.321"
+     }
+    ]
+   },
+   {
+    "say": "So the sum of the 1st and the 4th is 0.321.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "0.312 + 0.009 = 0.321",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "0.321"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "When decimals have different lengths, write them all with the same number of places before you compare."
+   }
+  ]
+ },
+ "G4B_DECIMALS_042": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "There are two jobs here. First we put 5 decimals in descending order. Then we add the 2nd and the 4th.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "0.506, 0.0506, 0.56, 0.065, 0.6",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Descending order. 2nd + 4th = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The numbers have different lengths, and that can fool us. So we give every one 4 digits after the point.",
+    "board": [
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "table",
+       "headers": [
+        "Number",
+        "Same places"
+       ],
+       "rows": [
+        [
+         "0.506",
+         "0.5060"
+        ],
+        [
+         "0.0506",
+         "0.0506"
+        ],
+        [
+         "0.56",
+         "0.5600"
+        ],
+        [
+         "0.065",
+         "0.0650"
+        ],
+        [
+         "0.6",
+         "0.6000"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Descending means biggest first. Which number is the biggest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.6",
+      "0.506",
+      "0.0506"
+     ],
+     "answer": 0,
+     "ifNot": "Compare the digits straight after the point first; the biggest there wins."
+    }
+   },
+   {
+    "say": "Now read the parts after the point as whole numbers, all with 4 places: 6000, 5600, 5060, 650, 506.",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "ten-thousandths: 6000, 5600, 5060, 650, 506",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "o",
+      "text": "0.6, 0.56, 0.506, 0.065, 0.0506",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Count along our ordered line. Which number is 4th?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0.065",
+      "0.6",
+      "0.506"
+     ],
+     "answer": 0,
+     "ifNot": "Count them off from the biggest: 0.6 is 1st, 0.56 is 2nd, 0.506 is 3rd, 0.065 is 4th."
+    }
+   },
+   {
+    "say": "The 2nd is 0.56 and the 4th is 0.065.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "o",
+      "target": {
+       "text": "0.56"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "o",
+      "target": {
+       "text": "0.065"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Now add them with the points in line.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "0.5600 + 0.0650 = 0.625"
+     }
+    ]
+   },
+   {
+    "say": "So the sum of the 2nd and the 4th is 0.625.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "0.56 + 0.065 = 0.625",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "0.625"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "When decimals have different lengths, write them all with the same number of places before you compare."
+   }
+  ]
+ },
+ "G4B_DECIMALS_043": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "There are two jobs here. First we put 5 decimals in descending order. Then we add the 1st and the 3rd.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "1.02, 1.2, 1.002, 1.22, 1.202",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Descending order. 1st + 3rd = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The numbers have different lengths, and that can fool us. So we give every one 3 digits after the point.",
+    "board": [
+     {
+      "op": "figure",
+      "id": "f",
+      "spec": {
+       "kind": "table",
+       "headers": [
+        "Number",
+        "Same places"
+       ],
+       "rows": [
+        [
+         "1.02",
+         "1.020"
+        ],
+        [
+         "1.2",
+         "1.200"
+        ],
+        [
+         "1.002",
+         "1.002"
+        ],
+        [
+         "1.22",
+         "1.220"
+        ],
+        [
+         "1.202",
+         "1.202"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Descending means biggest first. Which number is the biggest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1.02",
+      "1.22",
+      "1.2"
+     ],
+     "answer": 1,
+     "ifNot": "Compare the digits straight after the point first; the biggest there wins."
+    }
+   },
+   {
+    "say": "Now read the parts after the point as whole numbers, all with 3 places: 220, 202, 200, 20, 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "thousandths: 220, 202, 200, 20, 2",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "o",
+      "text": "1.22, 1.202, 1.2, 1.02, 1.002",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Count along our ordered line. Which number is 3rd?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1.202",
+      "1.2",
+      "1.02"
+     ],
+     "answer": 1,
+     "ifNot": "Count them off from the biggest: 1.22 is 1st, 1.202 is 2nd, 1.2 is 3rd."
+    }
+   },
+   {
+    "say": "The 1st is 1.22 and the 3rd is 1.2.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "o",
+      "target": {
+       "text": "1.22"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "o",
+      "target": {
+       "text": "1.2"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Now add them with the points in line.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "1.220 + 1.200 = 2.42"
+     }
+    ]
+   },
+   {
+    "say": "So the sum of the 1st and the 3rd is 2.42.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "1.22 + 1.2 = 2.42",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "a",
+      "target": {
+       "text": "2.42"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "When decimals have different lengths, write them all with the same number of places before you compare."
+   }
+  ]
+ }
+}
