@@ -15,7 +15,9 @@ A rule is conservative:
   - every entry is run through validate.check_entry before it is kept.
 
 Questions that already have steps get `stepFigures` (one per existing step).
-Questions with no steps (source auto_generated_v2) get computed `steps`.
+Questions with no steps (source auto_generated_v2) get computed `steps`. Since Jan 2027 those
+computed steps are in the bank itself (scripts/fixes/g5_var_steps.py), so such a row's step
+pictures become `stepFigures` (computed_as_figures below).
 """
 import collections
 import io
@@ -1516,6 +1518,38 @@ def is_templated(q):
     return q.get("topicId") == "grade5" and (src == "auto_generated_v2" or src.startswith("variant_generator_phase"))
 
 
+def computed_as_figures(q):
+    """(rule name, entry) for a generated row whose own steps are exactly the steps a rule computes.
+
+    scripts/fixes/g5_var_steps.py writes those computed steps into the bank, so the row now has
+    steps of its own and may not carry `steps` here (validate.py rule 4). The rule's picture for
+    each step becomes that step's `stepFigures` entry instead; the pictures are unchanged. Any
+    other row, or steps that differ by a word: (None, None), and the ordinary rules run.
+    """
+    own = q.get("stepByStep") or []
+    if q.get("source") != "auto_generated_v2" or not own:
+        return None, None
+    bare = dict(q, stepByStep=[])
+    for name, fn in RULES:
+        try:
+            entry = fn(bare)
+        except Skip:
+            return None, None
+        if entry:
+            break
+    else:
+        return None, None
+    steps = entry.pop("steps", None)
+    if not steps or [s["text"] for s in steps] != [s.get("text", "") for s in own]:
+        return None, None
+    figures = [s.get("figure") for s in steps]
+    if any(figures):
+        entry["stepFigures"] = figures
+    if not any(k in entry for k in ("figure", "stepFigures")):
+        return None, None
+    return name, entry
+
+
 def main():
     questions = [q for q in bank.load_pool("grade5") if is_templated(q)]
 
@@ -1530,9 +1564,9 @@ def main():
     for q in questions:
         topic = q.get("subTopic", "")
         total_by_topic[topic] += 1
-        entry = None
-        matched = False
-        for name, fn in RULES:
+        name, entry = computed_as_figures(q)
+        matched = entry is not None
+        for name, fn in ([] if matched else RULES):
             try:
                 entry = fn(q)
             except Skip as why:
