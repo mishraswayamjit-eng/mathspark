@@ -10,6 +10,7 @@ import {
 } from '@/lib/speech/voices';
 import { verifySpeechSig } from '@/lib/speech/voiceSign';
 import { refundVoiceChars, reserveVoiceChars, takeVoiceCall, voiceMaxChars } from '@/lib/speech/voiceBudget';
+import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
 
 export const dynamic = 'force-dynamic';
 
@@ -89,8 +90,10 @@ export async function GET(req: Request) {
     return refuse(429, 'Slow down a bit! Try again in a moment.');
   }
   // At the day's call ceiling or character budget: 429, and the app reads the
-  // line with the device's own voice.
-  if (!takeVoiceCall(studentId) || !reserveVoiceChars(studentId, text.length)) {
+  // line with the device's own voice. The limits are the child's entitlements
+  // (today's env values while payments are off).
+  const ent = await entitlementsForStudent(studentId);
+  if (!takeVoiceCall(studentId, ent) || !reserveVoiceChars(studentId, text.length, ent)) {
     return refuse(429, 'Voice has had a busy day. It will be back tomorrow!');
   }
 

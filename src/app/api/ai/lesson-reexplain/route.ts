@@ -9,6 +9,7 @@ import { streamCompletion } from '@/lib/llm/complete';
 import { kidSafeRules, gradeDescriptor } from '@/lib/llm/guardrails';
 import { buildGroundedUserPrompt } from '@/lib/llm/grounding';
 import { takeAiHelpUse } from '@/lib/llm/aiHelpCap';
+import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -93,7 +94,7 @@ Keep it short — a few short sentences or a tiny bullet list. End with a gentle
   });
 
   // Daily cap per child: past it, the same kind line as when the model is down.
-  if (!takeAiHelpUse('lesson-reexplain', studentId)) {
+  if (!takeAiHelpUse('lesson-reexplain', studentId, await entitlementsForStudent(studentId))) {
     return new Response(FALLBACK, { headers: TEXT_HEADERS });
   }
 

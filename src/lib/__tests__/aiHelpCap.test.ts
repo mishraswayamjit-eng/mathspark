@@ -24,6 +24,11 @@ vi.mock('@/lib/lessonData', () => ({
 }));
 
 import { takeAiHelpUse } from '@/lib/llm/aiHelpCap';
+import { entitlementsFor } from '@/lib/billing/entitlements';
+import { readCapCeilings } from '@/lib/billing/loadEntitlements';
+
+/** The child's entitlements with payments off: today's env caps. */
+const today = () => entitlementsFor({ payments: 'off' }, readCapCeilings());
 import { DEFAULT_AI_HELP_DAILY_CAP, aiHelpDailyCap } from '@/lib/llm/dailyCaps';
 import { POST as stuckCoach } from '@/app/api/ai/stuck-coach/route';
 import { POST as reexplain } from '@/app/api/ai/lesson-reexplain/route';
@@ -64,14 +69,14 @@ describe('the daily cap on the smaller AI helpers', () => {
   it('counts per child, per helper and per India-time day', () => {
     process.env.AI_STUCK_COACH_DAILY_CAP = '2';
     const day = Date.parse('2026-12-31T12:00:00Z');
-    expect(takeAiHelpUse('stuck-coach', 'kid-a', day)).toBe(true);
-    expect(takeAiHelpUse('stuck-coach', 'kid-a', day)).toBe(true);
-    expect(takeAiHelpUse('stuck-coach', 'kid-a', day)).toBe(false);
+    expect(takeAiHelpUse('stuck-coach', 'kid-a', today(), day)).toBe(true);
+    expect(takeAiHelpUse('stuck-coach', 'kid-a', today(), day)).toBe(true);
+    expect(takeAiHelpUse('stuck-coach', 'kid-a', today(), day)).toBe(false);
     // Another child, and another helper, have their own counts.
-    expect(takeAiHelpUse('stuck-coach', 'kid-b', day)).toBe(true);
-    expect(takeAiHelpUse('lesson-reexplain', 'kid-a', day)).toBe(true);
+    expect(takeAiHelpUse('stuck-coach', 'kid-b', today(), day)).toBe(true);
+    expect(takeAiHelpUse('lesson-reexplain', 'kid-a', today(), day)).toBe(true);
     // Midnight in India (18:30 UTC) starts a new day.
-    expect(takeAiHelpUse('stuck-coach', 'kid-a', Date.parse('2026-12-31T18:31:00Z'))).toBe(true);
+    expect(takeAiHelpUse('stuck-coach', 'kid-a', today(), Date.parse('2026-12-31T18:31:00Z'))).toBe(true);
   });
 });
 

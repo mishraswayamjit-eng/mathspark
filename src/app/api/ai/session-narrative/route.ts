@@ -9,6 +9,7 @@ import { kidSafeRules, gradeDescriptor, sanitizePromptText } from '@/lib/llm/gua
 import { buildGroundedUserPrompt } from '@/lib/llm/grounding';
 import { MODELS } from '@/lib/llm/models';
 import { takeAiHelpUse } from '@/lib/llm/aiHelpCap';
+import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
 import { logError } from '@/lib/logger';
 
 export const dynamic = 'force-dynamic';
@@ -74,7 +75,7 @@ export async function POST(req: Request) {
     });
     if (!student) return NextResponse.json({ narrative: null });
     // Daily cap per child: past it, no wrap-up line (the screen simply leaves it out).
-    if (!takeAiHelpUse('session-narrative', studentId)) return NextResponse.json({ narrative: null });
+    if (!takeAiHelpUse('session-narrative', studentId, await entitlementsForStudent(studentId))) return NextResponse.json({ narrative: null });
 
     const grade = student.grade;
     const safeTopic = sanitizePromptText(topicName, 80);

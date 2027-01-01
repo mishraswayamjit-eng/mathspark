@@ -8,7 +8,8 @@ import { withVisual } from '@/lib/figures/lookup';
 import { isLlmConfigured } from '@/lib/llm/client';
 import { isBoardCoachEnabled } from '@/lib/llm/featureFlags';
 import { askBoardCoach, type BoardCoachQuestion } from '@/lib/llm/boardCoach';
-import { AI_REST_MESSAGE, aiBoardCoachDailyCap, decideDailyCap } from '@/lib/llm/dailyCaps';
+import { AI_REST_MESSAGE, decideDailyCap } from '@/lib/llm/dailyCaps';
+import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
 import { istDayNumber } from '@/lib/sharedUtils';
 import { isQuestionInOpenTest } from '@/lib/openTest';
 
@@ -116,7 +117,9 @@ export async function POST(req: Request) {
   // good one, just before the model would be called.
   const day = istDayNumber(Date.now());
   const dayKey = `coach-board-day:${studentId}:${day}`;
-  const cap = decideDailyCap(rateLimitHits(dayKey), aiBoardCoachDailyCap());
+  // The cap is the child's entitlement: AI_BOARD_COACH_DAILY_CAP while payments are off.
+  const ent = await entitlementsForStudent(studentId);
+  const cap = decideDailyCap(rateLimitHits(dayKey), ent.coach.daily);
   if (!cap.allowed) {
     // Say so once a day, and whenever the child asks; otherwise stay quiet.
     const toldKey = `coach-board-rest-told:${studentId}:${day}`;

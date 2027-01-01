@@ -1,8 +1,10 @@
 /**
  * Daily caps on the two expensive AI features, per child, per India-time day.
- * They are independent of payments: they apply whether monetisation is on or
- * off, and whatever plan a child is on (a plan can only make the chat limit
- * lower, never higher than the cap).
+ * The counters read them through the child's entitlements
+ * (src/lib/billing/entitlements.ts): while payments are off (the default)
+ * every child gets exactly these values; with a plan they are the ceiling a
+ * plan's own caps stay under. The voice caps work the same way
+ * (src/lib/speech/voiceBudget.ts).
  *
  *   AI_CHAT_DAILY_CAP          Sparky chat messages a day   (default 30)
  *   AI_BOARD_COACH_DAILY_CAP   board-coach looks a day      (default 20)

@@ -5,6 +5,7 @@ import { logError } from '@/lib/logger';
 import { normaliseSpeechText } from '@/lib/speech/voices';
 import { SARVAM_URL, requestSpeech, sarvamBody, voiceSettings, type VoiceSettings } from '@/lib/speech/sarvamServer';
 import { refundVoiceChars, reserveVoiceChars, takeVoiceCall, trimForSpeech, voiceMaxChars } from '@/lib/speech/voiceBudget';
+import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
 
 export const dynamic = 'force-dynamic';
 
@@ -106,7 +107,9 @@ export async function POST(req: Request) {
   // The day's call ceiling, shared with GET /api/voice/say. At it (and at the
   // character budget below) the answer is 429, which the app treats as "no
   // server voice for this line": it reads the line with the device's own voice.
-  if (!takeVoiceCall(studentId)) {
+  // The limits are the child's entitlements (today's env values while payments are off).
+  const ent = await entitlementsForStudent(studentId);
+  if (!takeVoiceCall(studentId, ent)) {
     return Response.json({ error: 'Voice has had a busy day. It will be back tomorrow!' }, { status: 429 });
   }
 
@@ -143,7 +146,7 @@ export async function POST(req: Request) {
   }
 
   // The day's character budget: Sarvam bills by the character.
-  if (!reserveVoiceChars(studentId, text.length)) {
+  if (!reserveVoiceChars(studentId, text.length, ent)) {
     return Response.json({ error: 'Voice has had a busy day. It will be back tomorrow!' }, { status: 429 });
   }
 
