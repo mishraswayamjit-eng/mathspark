@@ -5402,11 +5402,17 @@
    "4"
   ],
   "hints": [
-   "",
-   "",
-   ""
+   "Work it like a normal multiplication, from the ones place on the right. The ones digit of C times 7 must be 8, because the answer ends in 8.",
+   "Only one digit times 7 ends in 8: try them. Write that 8 and carry the tens, then move left: B times 7 plus the carry must end in 9.",
+   "Try a smaller one: in A 3, times 4, equals 29 B: 3 times 4 equals 12, so B is 2, carry 1. Then A times 4 plus 1 equals 29, so A times 4 equals 28, and A is 7: 73 times 4 equals 292."
   ],
-  "steps": []
+  "steps": [
+   "Start at the ones place. C times 7 must end in 8, and only 4 times 7 equals 28 does that. So C equals 4: write 8 and carry 2.",
+   "Tens place: B times 7 plus 2 must end in 9, so B times 7 ends in 7. Only 1 times 7 equals 7 works, so B equals 1, with nothing to carry.",
+   "Hundreds place: 6 times 7 equals 42. Write 2, so E equals 2, and carry 4.",
+   "Thousands place: A times 7 plus 4 must end in 9, so A times 7 ends in 5. Only 5 times 7 equals 35 works, so A equals 5, and 35 plus 4 equals 39: write 9 and carry 3.",
+   "Nothing is left to multiply, so the carried 3 is the first digit, D. Check: 5614 times 7 equals 39298. So D equals 3."
+  ]
  },
  "IPMTB_grade5_ch02_q007": {
   "q": "Find the difference between the number 2371 and the number formed by reversing the digits.",

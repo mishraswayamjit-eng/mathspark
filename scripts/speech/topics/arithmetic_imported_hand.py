@@ -26,6 +26,10 @@ OVERRIDES = {
     # Letters and digits side by side: each one is said on its own.
     "IPM2020_G5_Q01": {
         "q": "In the multiplication, A 6 B C, times 7, equals D 9 E 98, each distinct letter represents a single distinct digit. Find D.",
+        "hints": {
+            2: "Try a smaller one: in A 3, times 4, equals 29 B: 3 times 4 equals 12, so B is 2, carry 1. "
+               "Then A times 4 plus 1 equals 29, so A times 4 equals 28, and A is 7: 73 times 4 equals 292.",
+        },
     },
     "AIGEN_grade5_49848a61-8cfa-4821-ba6a-da096f074ea5": {
         "hints": {
