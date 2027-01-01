@@ -4,12 +4,15 @@ import {
   isRealExamSource,
   isStrongStart,
   ladderAfterAnswer,
+  ladderStepNeeded,
+  startsAboveWarmup,
   ladderTiers,
   stepOfQuestion,
   variantIdPrefixes,
   withServedQuestion,
   LADDER_NEEDED,
   LADDER_REFRESH_NEEDED,
+  LADDER_WARMUP_NEEDED,
 } from '../practice/ladder';
 import type { LadderAttempt, LadderQuestionMeta } from '../practice/ladder';
 
@@ -84,22 +87,41 @@ describe('computeLadder', () => {
     expect(info.topicLabel).toBe('HCF & LCM');
     expect(info.current).toBe(0);
     expect(info.got).toBe(0);
-    expect(info.needed).toBe(LADDER_NEEDED);
+    expect(info.needed).toBe(LADDER_WARMUP_NEEDED);
+    expect(info.needed).toBe(2);
     expect(info.complete).toBe(false);
     expect(info.steps.map((s) => s.id)).toEqual(['warmup', 'build', 'challenge', 'exam']);
     expect(info.steps.map((s) => s.label)).toEqual(['Warm-up', 'Build', 'Challenge', 'Real exam']);
     expect(info.steps.map((s) => s.done)).toEqual([false, false, false, false]);
   });
 
-  it('counts right answers at the step and moves up after three', () => {
-    expect(plan(rights('e', 'Easy', 2)).info.got).toBe(2);
-    expect(plan(rights('e', 'Easy', 2)).info.current).toBe(0);
+  it('needs two right to finish Warm-up and three on every later step', () => {
+    expect(ladderStepNeeded(0)).toBe(2);
+    expect(ladderStepNeeded(1)).toBe(3);
+    expect(ladderStepNeeded(2)).toBe(3);
+    expect(ladderStepNeeded(3)).toBe(3);
+  });
 
-    const { info } = plan(rights('e', 'Easy', 3));
+  it('counts right answers at the step and moves up after two on Warm-up', () => {
+    expect(plan(rights('e', 'Easy', 1)).info.got).toBe(1);
+    expect(plan(rights('e', 'Easy', 1)).info.current).toBe(0);
+
+    const { info } = plan(rights('e', 'Easy', 2));
     expect(info.current).toBe(1);
     expect(info.got).toBe(0);
+    expect(info.needed).toBe(3);
     expect(info.steps[0].done).toBe(true);
     expect(info.steps[1].done).toBe(false);
+  });
+
+  it('counts right answers on Build and moves up after three', () => {
+    const onBuild = rights('e', 'Easy', 2);
+    expect(plan(onBuild.concat(rights('m', 'Medium', 2))).info.current).toBe(1);
+    expect(plan(onBuild.concat(rights('m', 'Medium', 2))).info.got).toBe(2);
+    const { info } = plan(onBuild.concat(rights('m', 'Medium', 3)));
+    expect(info.current).toBe(2);
+    expect(info.got).toBe(0);
+    expect(info.needed).toBe(3);
   });
 
   it('a slip does not wipe out what the child has shown', () => {
@@ -107,7 +129,6 @@ describe('computeLadder', () => {
       answer('e1', 'Easy', true),
       answer('e2', 'Easy', false),
       answer('e3', 'Easy', true),
-      answer('e4', 'Easy', true),
     ]);
     expect(info.current).toBe(1);
   });
@@ -117,14 +138,13 @@ describe('computeLadder', () => {
       answer('e1', 'Easy', false),
       answer('e1', 'Easy', true), // a second go at the same question
       answer('e2', 'Easy', true),
-      answer('e3', 'Easy', true),
     ]);
     expect(info.current).toBe(0);
-    expect(info.got).toBe(2);
+    expect(info.got).toBe(1);
   });
 
   it('three in a row not right sends the child back a step for a short refresher', () => {
-    const struggling = rights('e', 'Easy', 3).concat([
+    const struggling = rights('e', 'Easy', 2).concat([
       answer('m1', 'Medium', false),
       answer('m2', 'Medium', false),
       answer('m3', 'Medium', false),
@@ -145,7 +165,23 @@ describe('computeLadder', () => {
     const { info } = plan([answer('e1', 'Easy', false), answer('e2', 'Easy', false), answer('e3', 'Easy', false)]);
     expect(info.current).toBe(0);
     expect(info.got).toBe(0);
-    expect(info.needed).toBe(LADDER_NEEDED);
+    expect(info.needed).toBe(LADDER_WARMUP_NEEDED);
+  });
+
+  it('a miss never sends a child further back than one step, wherever they started', () => {
+    // Started on Build (strong start): three misses go back to a Warm-up refresher, no further.
+    const misses = [answer('m1', 'Medium', false), answer('m2', 'Medium', false), answer('m3', 'Medium', false)];
+    const back = plan(misses, fullPool(), true).info;
+    expect(back.current).toBe(0);
+    expect(back.needed).toBe(LADDER_REFRESH_NEEDED);
+    // Three more misses on Warm-up: still Warm-up, still the short refresher.
+    const more = plan(
+      misses.concat([answer('e1', 'Easy', false), answer('e2', 'Easy', false), answer('e3', 'Easy', false)]),
+      fullPool(),
+      true,
+    ).info;
+    expect(more.current).toBe(0);
+    expect(more.needed).toBe(LADDER_REFRESH_NEEDED);
   });
 
   it('a right answer on a harder question counts; one that is not right is ignored', () => {
@@ -153,7 +189,7 @@ describe('computeLadder', () => {
     expect(plan([answer('m1', 'Medium', true)]).info.got).toBe(1);
 
     // On Build: two Medium misses, then a Hard miss (above the step, ignored).
-    const onBuild = rights('e', 'Easy', 3).concat([
+    const onBuild = rights('e', 'Easy', 2).concat([
       answer('m1', 'Medium', false),
       answer('m2', 'Medium', false),
       answer('h1', 'Hard', false),
@@ -164,7 +200,7 @@ describe('computeLadder', () => {
   });
 
   it('easier questions do not move a harder step along', () => {
-    const { info } = plan(rights('e', 'Easy', 3).concat(rights('f', 'Easy', 3)));
+    const { info } = plan(rights('e', 'Easy', 2).concat(rights('f', 'Easy', 3)));
     expect(info.current).toBe(1);
     expect(info.got).toBe(0);
   });
@@ -291,10 +327,26 @@ describe('ladderAfterAnswer', () => {
   });
 
   it('finishes the step and moves to the next one that is not done', () => {
-    const next = ladderAfterAnswer(plan(rights('e', 'Easy', 2)).info, true);
+    const next = ladderAfterAnswer(plan(rights('e', 'Easy', 1)).info, true);
     expect(next.current).toBe(1);
     expect(next.got).toBe(0);
     expect(next.steps[0].done).toBe(true);
+    // The next step asks for its own number of right answers.
+    expect(next.needed).toBe(3);
+  });
+
+  it('agrees with the server on where the child is after each right answer', () => {
+    let shown = plan([]).info;
+    const given: LadderAttempt[] = [];
+    const order = rights('e', 'Easy', 2).concat(rights('m', 'Medium', 3), rights('h', 'Hard', 3), rights('x', 'Medium', 3, REAL));
+    for (const a of order) {
+      given.push(a);
+      shown = ladderAfterAnswer(shown, true);
+      const server = plan(given).info;
+      expect([shown.current, shown.got, shown.needed, shown.complete]).toEqual([
+        server.current, server.got, server.needed, server.complete,
+      ]);
+    }
   });
 
   it('finishes the topic on the last step', () => {
@@ -311,11 +363,33 @@ describe('ladderAfterAnswer', () => {
 });
 
 describe('isStrongStart', () => {
-  it('needs at least five answers, four in five of them right', () => {
-    expect(isStrongStart([true, true, true, true])).toBe(false);
-    expect(isStrongStart([true, true, true, true, false])).toBe(true);
-    expect(isStrongStart([true, true, true, true, true, true, true, false, false, false])).toBe(false);
+  it('needs at least three counted answers, four in five of them right', () => {
     expect(isStrongStart([])).toBe(false);
+    expect(isStrongStart([true, true])).toBe(false);
+    expect(isStrongStart([true, true, true])).toBe(true);
+    expect(isStrongStart([true, true, false])).toBe(false);
+    expect(isStrongStart([true, true, true, false])).toBe(false); // 75%
+    expect(isStrongStart([true, true, true, true, false])).toBe(true);
+    expect(isStrongStart([true, true, true, true, true, true, true, true, false, false])).toBe(true);
+    expect(isStrongStart([true, true, true, true, true, true, true, false, false, false])).toBe(false);
+  });
+});
+
+describe('startsAboveWarmup', () => {
+  it('is the grade evidence or this topic already at "Practicing" or better', () => {
+    expect(startsAboveWarmup([], [])).toBe(false);
+    expect(startsAboveWarmup([true, true, true], [])).toBe(true);
+    expect(startsAboveWarmup([true, false, true], [])).toBe(false);
+    // This topic: at least 40% of its counted first tries right is "Practicing".
+    expect(startsAboveWarmup([true, false, true], [true, false])).toBe(true);
+    expect(startsAboveWarmup([true, false, true], [true, false, false])).toBe(false); // 33%
+    expect(startsAboveWarmup([false, false], [false, false])).toBe(false);
+  });
+
+  it('never starts a child beyond Build, whatever the evidence', () => {
+    const p = computeLadder({ topicLabel: 'HCF & LCM', pool: fullPool(), attempts: [], startHigher: startsAboveWarmup([true, true, true, true, true], [true, true, true, true, true]) });
+    expect(p!.info.current).toBe(1);
+    expect(ladderTiers(p!, fullPool())[0].every((x) => x.difficulty === 'Medium' && x.source === GEN)).toBe(true);
   });
 });
 

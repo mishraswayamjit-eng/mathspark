@@ -6,12 +6,14 @@ import { getTopicsForGrade } from '@/data/topicTree';
 import { chapterFor, type Chapter, type ChapterQuestion } from './chapters';
 import type { Difficulty } from '@/types';
 import { difficultyForLevel, type PracticeLevel } from './practice/level';
+import { lastTenFirstTries } from './mastery';
 import {
   LADDER_WINDOW_DAYS,
+  STRONG_START_READ,
   computeLadder,
   isRealExamSource,
-  isStrongStart,
   ladderTiers,
+  startsAboveWarmup,
   variantIdPrefixes,
   withServedQuestion,
 } from './practice/ladder';
@@ -558,9 +560,14 @@ export async function getNextQuestionWithLadder(
       return { question: atLevel, ladder: null, servedAgain: false, levelRunOut: atLevel === null };
     }
 
-    // "Already doing well": the child's last 10 answers in this grade before
-    // they began this topic (or up to now, if they have not begun). Fixed once
-    // the topic is begun, so the starting step does not move under the child.
+    // "Already doing well": the child's answers in this grade before they began
+    // this topic (or up to now, if they have not begun). Fixed once the topic is
+    // begun, so the starting step does not move under the child. Only counted
+    // first tries are judged (the first try at a question on an India-time day,
+    // as for mastery: `lastTenFirstTries`). Either is enough to skip Warm-up:
+    //  - the last 10 counted first tries in the grade pass `isStrongStart`, or
+    //  - this topic's own counted first tries among them give a mastery word of
+    //    "Practicing" or better (the one mastery rule, src/lib/masteryRule.ts).
     const firstAttempt = topicAttempts.length > 0 ? topicAttempts[0] : null;
     const before = await prisma.attempt.findMany({
       where: {
@@ -569,9 +576,22 @@ export async function getNextQuestionWithLadder(
         question: { topicId },
       },
       orderBy: { createdAt: 'desc' },
-      take: 10,
-      select: { isCorrect: true },
+      take: STRONG_START_READ,
+      select: {
+        questionId: true,
+        isCorrect: true,
+        createdAt: true,
+        question: { select: { subTopic: true, nodeId: true } },
+      },
     });
+    const gradeTries = lastTenFirstTries(before);
+    const topicTries = lastTenFirstTries(
+      before.filter((a) => a.question && belongs(a.questionId, a.question.subTopic, a.question.nodeId)),
+    );
+    const startHigher = startsAboveWarmup(
+      gradeTries.map((a) => a.isCorrect),
+      topicTries.map((a) => a.isCorrect),
+    );
 
     const plan = computeLadder({
       topicLabel,
@@ -582,7 +602,7 @@ export async function getNextQuestionWithLadder(
         difficulty: a.question.difficulty,
         source: a.question.source,
       })),
-      startHigher: isStrongStart(before.map((a) => a.isCorrect)),
+      startHigher,
     });
     if (!plan) return null;
 

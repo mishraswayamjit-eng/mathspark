@@ -5,6 +5,7 @@ vi.mock('../db', () => import('../__mocks__/db'));
 
 import { getNextQuestion, getNextQuestionWithLadder } from '../adaptive';
 import { prisma } from '../__mocks__/db';
+import { STRONG_START_READ } from '../practice/ladder';
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -293,16 +294,22 @@ function hcfRights(prefix: string, difficulty: string, n: number): LadderAnswer[
 
 /**
  * The ladder path reads: the topic's questions (light), the child's answers on
- * the topic, the child's last 10 answers in the grade (`take: 10`), then the
- * chosen question in full.
+ * the topic, the child's earlier answers in the grade (`take: STRONG_START_READ`,
+ * newest first), then the chosen question in full. A plain `true`/`false` in
+ * `earlier` is an answer on another topic of the grade.
  */
-function mockLadderReads(pool: LadderRow[], answers: LadderAnswer[], earlier: boolean[] = []) {
+function mockLadderReads(pool: LadderRow[], answers: LadderAnswer[], earlier: Array<boolean | LadderAnswer> = []) {
   prisma.question.findMany.mockResolvedValue(pool);
   prisma.question.findUnique.mockImplementation((args: { where: { id: string } }) =>
     Promise.resolve(pool.filter((row) => row.id === args.where.id)[0] ?? null),
   );
+  const earlierRows = earlier.map((a, i) =>
+    typeof a === 'boolean'
+      ? { questionId: 'other-' + i, isCorrect: a, question: { subTopic: 'Grade 5 — Fractions', nodeId: null } }
+      : a,
+  );
   prisma.attempt.findMany.mockImplementation((args?: { take?: number }) =>
-    Promise.resolve(args && args.take === 10 ? earlier.map((ok) => ({ isCorrect: ok })) : answers),
+    Promise.resolve(args && args.take === STRONG_START_READ ? earlierRows : answers),
   );
 }
 
@@ -317,23 +324,29 @@ describe('getNextQuestionWithLadder', () => {
     expect(picked.ladder!.topicLabel).toBe('HCF & LCM');
     expect(picked.ladder!.current).toBe(0);
     expect(picked.ladder!.got).toBe(0);
-    expect(picked.ladder!.needed).toBe(3);
+    expect(picked.ladder!.needed).toBe(2); // Warm-up: two right
     expect(picked.ladder!.steps.map((s) => s.label)).toEqual(['Warm-up', 'Build', 'Challenge', 'Real exam']);
   });
 
   it('getNextQuestion returns the same pick without the ladder', async () => {
-    mockLadderReads(hcfPool(), hcfRights('old-e', 'Easy', 3));
+    mockLadderReads(hcfPool(), hcfRights('old-e', 'Easy', 2));
 
     const question = await getNextQuestion('s1', 'grade5', [], 'hcf');
     expect(question!.id).toBe('m1');
   });
 
-  it('moves to Medium once three Warm-up questions are right', async () => {
-    mockLadderReads(hcfPool(), hcfRights('old-e', 'Easy', 3));
+  it('moves to Medium once two Warm-up questions are right, not after one', async () => {
+    mockLadderReads(hcfPool(), hcfRights('old-e', 'Easy', 1));
+    const one = await getNextQuestionWithLadder('s1', 'grade5', [], 'hcf');
+    expect(one.question!.difficulty).toBe('Easy');
+    expect(one.ladder!.current).toBe(0);
+    expect(one.ladder!.got).toBe(1);
 
+    mockLadderReads(hcfPool(), hcfRights('old-e', 'Easy', 2));
     const picked = await getNextQuestionWithLadder('s1', 'grade5', [], 'hcf');
     expect(picked.question!.id).toBe('m1');
     expect(picked.ladder!.current).toBe(1);
+    expect(picked.ladder!.needed).toBe(3);
     expect(picked.ladder!.steps[0].done).toBe(true);
   });
 
@@ -382,6 +395,60 @@ describe('getNextQuestionWithLadder', () => {
     expect(picked.question!.id).toBe('m1');
     expect(picked.ladder!.current).toBe(1);
     expect(picked.ladder!.steps[0].done).toBe(true);
+  });
+
+  it('three earlier answers in the grade, all right, are enough to skip Warm-up; two are not', async () => {
+    mockLadderReads(hcfPool(), [], [true, true, true]);
+    const three = await getNextQuestionWithLadder('s1', 'grade5', [], 'hcf');
+    expect(three.ladder!.current).toBe(1);
+    expect(three.question!.difficulty).toBe('Medium');
+
+    mockLadderReads(hcfPool(), [], [true, true]);
+    const two = await getNextQuestionWithLadder('s1', 'grade5', [], 'hcf');
+    expect(two.ladder!.current).toBe(0);
+
+    mockLadderReads(hcfPool(), [], [true, true, true, false]);
+    const mixed = await getNextQuestionWithLadder('s1', 'grade5', [], 'hcf');
+    expect(mixed.ladder!.current).toBe(0); // 3 in 4 is under 80%
+  });
+
+  it('judges only the first try at a question on a day, as mastery does', async () => {
+    const day = new Date('2026-12-20T06:00:00Z');
+    const at = (min: number) => new Date(day.getTime() + min * 60_000);
+    const row = (id: string, ok: boolean, min: number) => ({
+      questionId: id, isCorrect: ok, createdAt: at(min), question: { subTopic: 'Grade 5 — Fractions', nodeId: null },
+    });
+    // Newest first. Counted first tries: a (not right), b, c, d: 3 in 4, under 80%.
+    // Counting the later right go at "a" the same day would make it 4 in 5.
+    const earlier = [row('a', true, 5), row('d', true, 4), row('c', true, 3), row('b', true, 2), row('a', false, 1)];
+    mockLadderReads(hcfPool(), [], earlier as unknown as LadderAnswer[]);
+    const picked = await getNextQuestionWithLadder('s1', 'grade5', [], 'hcf');
+    expect(picked.ladder!.current).toBe(0);
+  });
+
+  it('this topic already at "Practicing" from earlier answers skips Warm-up; below it does not', async () => {
+    // Earlier HCF answers (outside the ladder window): one of two right is "Practicing".
+    mockLadderReads(hcfPool(), [], [hcfAnswer('old-1', 'Easy', true), hcfAnswer('old-2', 'Medium', false), false, false]);
+    const practising = await getNextQuestionWithLadder('s1', 'grade5', [], 'hcf');
+    expect(practising.ladder!.current).toBe(1);
+    expect(practising.question!.difficulty).toBe('Medium');
+
+    // One of three right on HCF (33%) and a weak grade record: Warm-up.
+    mockLadderReads(hcfPool(), [], [
+      hcfAnswer('old-1', 'Easy', true), hcfAnswer('old-2', 'Easy', false), hcfAnswer('old-3', 'Easy', false), true,
+    ]);
+    const notYet = await getNextQuestionWithLadder('s1', 'grade5', [], 'hcf');
+    expect(notYet.ladder!.current).toBe(0);
+    expect(notYet.question!.difficulty).toBe('Easy');
+  });
+
+  it('never starts a child on a Hard or past-paper question without answers on the ladder', async () => {
+    mockLadderReads(hcfPool(), [], [true, true, true, true, true, true, true, true, true, true]);
+    for (let i = 0; i < 10; i++) {
+      const picked = await getNextQuestionWithLadder('s1', 'grade5', [], 'hcf');
+      expect(picked.question!.difficulty).toBe('Medium');
+      expect(picked.question!.source).toBe(GEN);
+    }
   });
 
   it('reaches generated questions whose topic is only in their id, and only this topic’s', async () => {
