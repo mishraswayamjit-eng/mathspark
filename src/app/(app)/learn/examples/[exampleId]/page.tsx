@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import PageHeader from '@/components/ui/PageHeader';
 import EmptyState from '@/components/ui/EmptyState';
+import LoadFailed from '@/components/ui/LoadFailed';
 import { WidePage } from '@/components/ui/PageColumn';
 import { logError } from '@/lib/logger';
 import ExampleSkeleton from './ExampleSkeleton';
@@ -17,21 +18,35 @@ export default function WorkedExampleDetailPage() {
 
   const [example, setExample] = useState<WorkedExample | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  // No such example (an empty answer or a 404): the "couldn't find it" state.
+  const [missing, setMissing] = useState(false);
+  // The request did not come back (network, server): a kind "try again".
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    let live = true;
+    setLoading(true);
+    setFailed(false);
+    setMissing(false);
     fetch(`/api/worked-examples?id=${exampleId}`)
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
-      .then((data) => {
-        if (data.example) {
-          setExample(data.example);
-        } else {
-          setError("We couldn't find that example.");
-        }
+      .then((r) => {
+        if (r.status === 404) return { example: null };
+        if (!r.ok) throw new Error(`worked-example ${r.status}`);
+        return r.json();
       })
-      .catch((err) => { logError('[examples] fetch example', err); setError("We couldn't open that example. Let's try again!"); })
-      .finally(() => setLoading(false));
-  }, [exampleId]);
+      .then((data) => {
+        if (!live) return;
+        if (data.example) setExample(data.example);
+        else setMissing(true);
+      })
+      .catch((err) => {
+        logError('[examples] fetch example', err);
+        if (live) setFailed(true);
+      })
+      .finally(() => { if (live) setLoading(false); });
+    return () => { live = false; };
+  }, [exampleId, attempt]);
 
   // ── Loading ─────────────────────────────────────────────────────────────────
 
@@ -39,15 +54,25 @@ export default function WorkedExampleDetailPage() {
     return <ExampleSkeleton />;
   }
 
-  if (error || !example) {
+  if (failed) {
+    return (
+      <LoadFailed
+        layout="shell"
+        header={<PageHeader title="Sparky explains" backHref="/learn/examples" backLabel="Back to examples" />}
+        onRetry={() => setAttempt((n) => n + 1)}
+      />
+    );
+  }
+
+  if (missing || !example) {
     return (
       <WidePage className="min-h-screen pb-24 tab:pb-12">
         <PageHeader title="Sparky explains" backHref="/learn/examples" backLabel="Back to examples" />
         <div className="px-4 pt-5 tab:pt-1 max-w-[560px]">
           <EmptyState
             mood="thinking"
-            title={error || "We couldn't finish that. Let's try again!"}
-            action={{ label: 'Try again', onClick: () => window.location.reload() }}
+            title="We couldn't find that example."
+            action={{ label: 'See all examples', href: '/learn/examples' }}
           />
         </div>
       </WidePage>
