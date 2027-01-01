@@ -12,7 +12,7 @@ import {
 import type { VerifiedScreenQuestion } from '@/lib/llm/tutorPrompt';
 import { streamChat } from '@/lib/llm/complete';
 import { checkAndIncrementUsage, refundUsage } from '@/lib/llm/usage';
-import { AI_REST_MESSAGE } from '@/lib/llm/dailyCaps';
+import { AI_MONTH_REST_CHAT_MESSAGE, AI_REST_MESSAGE } from '@/lib/llm/dailyCaps';
 import type { LlmMessage } from '@/lib/llm/types';
 import { PHOTO_NOTE } from '@/lib/chatPhotoNote';
 import { storeWithScreenNote, withoutNoteMarkers } from '@/lib/chatScreenNote';
@@ -169,8 +169,10 @@ export async function POST(req: Request) {
   // whichever is lower. Reaching it is not a fault: the child gets a kind line.
   const usage = await checkAndIncrementUsage(studentId, 'chat');
   if (!usage.allowed) {
+    // `reason` stays 'daily' for the app (it puts the composer away either
+    // way); only the words differ when a plan's monthly allowance is used up.
     return Response.json(
-      { error: AI_REST_MESSAGE, reason: 'daily' },
+      { error: usage.reason === 'monthly' ? AI_MONTH_REST_CHAT_MESSAGE : AI_REST_MESSAGE, reason: 'daily' },
       { status: 429 },
     );
   }

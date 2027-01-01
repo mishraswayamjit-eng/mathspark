@@ -116,15 +116,26 @@ describe('payments off (the default): every child gets today\u2019s caps', () =>
     expect(ent.help.daily['home-narration']).toBe(1000);
   });
 
-  it('the loader answers "payments off" whatever PAYMENTS_PROVIDER says, until plans can be stored', async () => {
-    for (const value of ['none', 'test', 'razorpay', 'nonsense']) {
-      process.env.PAYMENTS_PROVIDER = value;
+  it('the loader answers "payments off", with no database query, whenever payments are off', async () => {
+    // Unset, `none`, a typing slip, and `test` in production all mean off.
+    // (With payments on the loader reads the family's plan: billingPhase2.test.ts.)
+    const offs: Array<[string | undefined, string | undefined]> = [
+      [undefined, undefined], ['none', undefined], ['nonsense', undefined], ['', undefined], ['test', 'production'],
+    ];
+    for (const [value, vercelEnv] of offs) {
+      if (value === undefined) delete process.env.PAYMENTS_PROVIDER;
+      else process.env.PAYMENTS_PROVIDER = value;
+      if (vercelEnv === undefined) delete process.env.VERCEL_ENV;
+      else process.env.VERCEL_ENV = vercelEnv;
       const kid = await entitlementsForStudent('kid-3');
       const family = await entitlementsForFamily('parent-1', 2);
       expect(kid.source).toBe('payments_off');
+      expect(kid.period).toBeNull();
       expect(family.source).toBe('payments_off');
       expect(family.children).toMatchObject({ limit: ACCOUNT_CHILD_LIMIT, active: 2, slotsLeft: 3 });
     }
+    expect(db.student.findUnique).not.toHaveBeenCalled();
+    expect(db.$transaction).not.toHaveBeenCalled();
   });
 
   it('is the same as entitlementsFor({ payments: "off" }) on the env ceilings', async () => {
@@ -262,7 +273,7 @@ describe('Sparky chat: the daily limit is unchanged while payments are off', () 
     process.env.AI_CHAT_DAILY_CAP = '0';
     const tx = { student: { findUnique: vi.fn().mockResolvedValue({ lastActiveDate: null, subscription: null }), updateMany: vi.fn() } };
     db.$transaction.mockImplementation((fn: (t: typeof tx) => unknown) => fn(tx));
-    expect(await checkAndIncrementUsage('kid-chat', 'chat')).toEqual({ allowed: false, remaining: 0 });
+    expect(await checkAndIncrementUsage('kid-chat', 'chat')).toEqual({ allowed: false, remaining: 0, reason: 'daily' });
     expect(tx.student.updateMany).not.toHaveBeenCalled();
   });
 });

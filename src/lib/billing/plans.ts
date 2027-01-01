@@ -4,9 +4,10 @@
  *
  * The owner accepted the STRUCTURE provisionally (Free, Solo, Family, Family
  * Plus; family plans with a child cap; per-child Sparky allowances). Every
- * price below is PROVISIONAL and will change as costs are measured. Nothing
- * reads a price yet: there is no checkout, and the pricing page is not built
- * from this file.
+ * price below is PROVISIONAL and will change as costs are measured. The
+ * parent "Your plan" screen, the billing routes (which decide every amount on
+ * the server from this file), the pricing page, the front page and the parent
+ * dashboard all read their prices from here.
  *
  * Plans apply only when payments are on (`PAYMENTS_PROVIDER`, see
  * `paymentsMode.ts`). While payments are off, every child gets today's limits
@@ -140,6 +141,45 @@ export function isPlanKey(value: unknown): value is PlanKey {
 export function planMaxChildren(key: PlanKey): number {
   const plan = PLANS[key];
   return Math.min(ACCOUNT_CHILD_LIMIT, plan.childCap + (plan.extraChild?.max ?? 0));
+}
+
+export type BillingPeriod = 'monthly' | 'yearly';
+
+export function isBillingPeriod(value: unknown): value is BillingPeriod {
+  return value === 'monthly' || value === 'yearly';
+}
+
+/** "Pay yearly, get one month free": a yearly price is this many months (design section 2.3). */
+export const YEARLY_MONTHS_CHARGED = 11;
+
+/** GST included in every price (design section 2.3). PROVISIONAL until a chartered accountant confirms. */
+export const GST_RATE = 0.18;
+
+/** The GST inside a GST-inclusive amount, in paise. */
+export function gstInsidePaise(amountPaise: number): number {
+  const amount = Math.max(0, Math.round(amountPaise));
+  return amount - Math.round(amount / (1 + GST_RATE));
+}
+
+/**
+ * A plan's price for one whole period, in paise; `null` when the plan has no
+ * price for that period (Free, or a plan with no yearly price). PROVISIONAL.
+ */
+export function planPricePaise(key: PlanKey, period: BillingPeriod): number | null {
+  const plan = PLANS[key];
+  if (plan.priceMonthlyPaise <= 0) return null;
+  return period === 'monthly' ? plan.priceMonthlyPaise : plan.priceYearlyPaise;
+}
+
+/**
+ * One extra child place for one whole period, in paise (Family Plus only);
+ * `null` when the plan has none. Yearly follows the same one-month-free rule as
+ * the plans. PROVISIONAL.
+ */
+export function extraChildPricePaise(key: PlanKey, period: BillingPeriod): number | null {
+  const extra = PLANS[key].extraChild;
+  if (!extra) return null;
+  return period === 'monthly' ? extra.priceMonthlyPaise : extra.priceMonthlyPaise * YEARLY_MONTHS_CHARGED;
 }
 
 /** Rupees from paise for a parent-facing line: "₹849", "₹1,299". */

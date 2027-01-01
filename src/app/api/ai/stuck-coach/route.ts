@@ -9,7 +9,7 @@ import { streamCompletion } from '@/lib/llm/complete';
 import { kidSafeRules, gradeDescriptor } from '@/lib/llm/guardrails';
 import { buildGroundedUserPrompt } from '@/lib/llm/grounding';
 import { isQuestionInOpenTest } from '@/lib/openTest';
-import { takeAiHelpUse } from '@/lib/llm/aiHelpCap';
+import { takeHelpUse } from '@/lib/billing/childMeters';
 import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
 
 export const dynamic = 'force-dynamic';
@@ -106,7 +106,7 @@ Keep it to 2-3 short sentences. Warm, encouraging, never discouraging. End with 
   });
 
   // Daily cap per child: past it, the same kind line as when the model is down.
-  if (!takeAiHelpUse('stuck-coach', studentId, await entitlementsForStudent(studentId))) {
+  if (!(await takeHelpUse('stuck-coach', studentId, await entitlementsForStudent(studentId)))) {
     return new Response(FALLBACK, { headers: TEXT_HEADERS });
   }
 

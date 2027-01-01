@@ -13,6 +13,7 @@ import ParentFrame from '../_parts/ParentFrame';
 import IconDisc from '../_parts/IconDisc';
 import { PARENT_UNLOCK_MINUTES } from '@/lib/parent/grownUpLock';
 import { CHATS_TITLE, chatsHref } from '@/lib/parent/childChats';
+import { PLANS, PLAN_ORDER, formatRupees } from '@/lib/billing/plans';
 
 // The parent dashboard's pieces (Notebook look, calm): one card per child, the
 // side pane (add a child, plans, good to know) and the page layout, shared by
@@ -325,10 +326,22 @@ export function ChildCard({
 
 // ─── The side pane ───────────────────────────────────────────────────────────
 
-const PRICING_LINE = 'Starter ₹500/mo · Advanced ₹1,500/mo · Unlimited ₹5,000/mo';
+/** The paid plans and their monthly prices, from the plan catalogue (src/lib/billing/plans.ts). */
+export const PRICING_LINE = PLAN_ORDER
+  .filter((k) => PLANS[k].priceMonthlyPaise > 0)
+  .map((k) => `${PLANS[k].name} ${formatRupees(PLANS[k].priceMonthlyPaise)}/mo`)
+  .join(' · ');
 
-/** Add a child, the sign-in emails card, plans (when monetization is on) and a few plain notes. */
-export function DashboardSide({ monetized, showAdd, emails }: { monetized: boolean; showAdd: boolean; emails?: ReactNode }) {
+/**
+ * Add a child, the sign-in emails card, "Your plan" (when payments are on),
+ * plans (when the old monetization switch is on) and a few plain notes.
+ */
+export function DashboardSide({
+  monetized,
+  showAdd,
+  emails,
+  plan = false,
+}: { monetized: boolean; showAdd: boolean; emails?: ReactNode; plan?: boolean }) {
   return (
     <div className="space-y-4">
       {showAdd && (
@@ -349,6 +362,10 @@ export function DashboardSide({ monetized, showAdd, emails }: { monetized: boole
       )}
 
       {emails}
+
+      {plan && (
+        <ListRow href="/parent/plan" icon="badge" title="Your plan" sub="Your family's plan, children and renewal" />
+      )}
 
       {monetized && (
         <ListRow href="/pricing" icon="badge" title="View plans and pricing" sub={PRICING_LINE} />

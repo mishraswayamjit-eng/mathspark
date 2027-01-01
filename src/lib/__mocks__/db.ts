@@ -22,6 +22,9 @@ export const prisma = {
     update: vi.fn(),
     updateMany: vi.fn(),
   },
+  parent: {
+    findUnique: vi.fn(),
+  },
   leagueMembership: {
     findFirst: vi.fn(),
     create: vi.fn(),
@@ -33,6 +36,28 @@ export const prisma = {
   },
   usageLog: {
     upsert: vi.fn(),
+    findUnique: vi.fn(),
+    aggregate: vi.fn(),
+    updateMany: vi.fn(),
+  },
+  // Release 4 subscriptions (design/SUBSCRIPTION-PLAN.md section 8.3).
+  familySubscription: {
+    findUnique: vi.fn(),
+    create: vi.fn(),
+    updateMany: vi.fn(),
+    upsert: vi.fn(),
+  },
+  trialGrant: {
+    findUnique: vi.fn(),
+    create: vi.fn(),
+  },
+  payment: {
+    create: vi.fn(),
+  },
+  paymentEvent: {
+    findUnique: vi.fn(),
+    create: vi.fn(),
+    update: vi.fn(),
   },
   weeklyAward: {
     createMany: vi.fn(),
@@ -56,6 +81,7 @@ export const prisma = {
     findMany: vi.fn(),
   },
   $transaction: vi.fn(),
+  $executeRaw: vi.fn(),
 };
 
 export const USABLE_QUESTION_FILTER = {

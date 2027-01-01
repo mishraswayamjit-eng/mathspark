@@ -28,6 +28,16 @@ export const MAX_DAILY_CAP = 1000;
 export const AI_REST_MESSAGE =
   'Sparky needs a rest for today \u2014 let\u2019s carry on tomorrow! You can still use hints and lessons.';
 
+/**
+ * What a child is told when a monthly allowance of a plan is used up (only
+ * with payments on). Kind, no money words, and it points at what still works
+ * (design/SUBSCRIPTION-PLAN.md, section 3.5).
+ */
+export const AI_MONTH_REST_CHAT_MESSAGE =
+  'Sparky has done lots of chatting this month. Hints and lessons are still here!';
+export const AI_MONTH_REST_MESSAGE =
+  'Sparky has done lots of helping this month. Hints and lessons are still here!';
+
 /** Read a cap from its env value; `fallback` when it is not a whole number of 0 or more. */
 export function readDailyCap(envValue: string | undefined, fallback: number): number {
   if (envValue === undefined) return fallback;

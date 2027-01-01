@@ -12,7 +12,7 @@ import { getOrCreateExplanation } from '@/lib/llm/cache';
 import { MODELS } from '@/lib/llm/models';
 import { isQuestionInOpenTest } from '@/lib/openTest';
 import { kindNote } from '@/lib/kindNote';
-import { takeAiHelpUse } from '@/lib/llm/aiHelpCap';
+import { takeHelpUse } from '@/lib/billing/childMeters';
 import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
 import type { AnswerKey } from '@/types';
 
@@ -124,7 +124,7 @@ export async function POST(req: Request) {
       // Daily cap per child, counted only when the model would be called (a
       // cached nudge is free). Past it, generation is skipped and the client
       // shows the verified note, as when the model is unavailable.
-      if (!takeAiHelpUse('misconception', studentId, await entitlementsForStudent(studentId))) {
+      if (!(await takeHelpUse('misconception', studentId, await entitlementsForStudent(studentId)))) {
         throw new Error('daily misconception-nudge cap reached');
       }
       const system = `You are Sparky, a warm math tutor for a ${gradeDescriptor(grade)}. A student just picked a wrong answer. Turn the "common mistake" note below into ONE or TWO short, warm sentences that gently help them see WHERE their thinking slipped — without ever stating the correct answer.

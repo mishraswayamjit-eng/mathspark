@@ -4,8 +4,9 @@ import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
 import { normaliseSpeechText } from '@/lib/speech/voices';
 import { SARVAM_URL, requestSpeech, sarvamBody, voiceSettings, type VoiceSettings } from '@/lib/speech/sarvamServer';
-import { refundVoiceChars, reserveVoiceChars, takeVoiceCall, trimForSpeech, voiceMaxChars } from '@/lib/speech/voiceBudget';
+import { takeVoiceCall, trimForSpeech, voiceMaxChars } from '@/lib/speech/voiceBudget';
 import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
+import { refundVoice, reserveVoice } from '@/lib/billing/childMeters';
 
 export const dynamic = 'force-dynamic';
 
@@ -146,15 +147,17 @@ export async function POST(req: Request) {
     return Response.json({ error: 'Voice is not configured.' }, { status: 503 });
   }
 
-  // The day's character budget: Sarvam bills by the character.
-  if (!reserveVoiceChars(studentId, text.length, ent)) {
+  // The day's character budget: Sarvam bills by the character. Counted on the
+  // child's UsageLog row (with a plan, against its monthly allowance too).
+  const hold = await reserveVoice(studentId, text.length, ent);
+  if (!hold.allowed) {
     return Response.json({ error: 'Voice has had a busy day. It will be back tomorrow!' }, { status: 429 });
   }
 
   // requestSpeech logs Sarvam's own message on the server; it is not sent back.
   const spoken = await requestSpeech(text, voice, apiKey, 'voice/tts');
   if (!spoken.ok) {
-    refundVoiceChars(studentId, text.length);
+    await refundVoice(studentId, text.length, hold.via);
     return Response.json({ error: 'Voice is unavailable right now.' }, { status: 502 });
   }
   return Response.json({

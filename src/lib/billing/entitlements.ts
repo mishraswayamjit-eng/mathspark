@@ -14,9 +14,10 @@
  *   the same env value, which becomes a global ceiling (`0` still turns a
  *   feature off for everyone).
  *
- * Monthly allowances are worked out here but not yet counted anywhere: the
- * counters that would hold them need the `UsageLog` columns of the design
- * (section 6), which are not approved yet.
+ * Monthly allowances apply over `period` (the family's plan period, the trial,
+ * or the India-time calendar month on Free) and are counted on the `UsageLog`
+ * columns by `meters.ts` (board coach, voice, listening, helpers) and
+ * `src/lib/llm/usage.ts` (chat).
  */
 
 import type { AiHelpKind } from '@/lib/llm/dailyCaps';
@@ -75,7 +76,16 @@ export type EntitlementInput =
       activeChildren: number;
       /** This child is outside the family's cap: the "resting" entitlements. */
       childPaused?: boolean;
+      /** Where the monthly allowances are counted from (and to). */
+      period?: AllowancePeriod | null;
     };
+
+/** The stretch of time the monthly allowances cover. */
+export interface AllowancePeriod {
+  start: Date;
+  /** When the allowances refill; null when not known. */
+  end: Date | null;
+}
 
 export interface Entitlements {
   /** `payments_off`: today's limits. `plan`: worked out from a plan. */
@@ -85,6 +95,8 @@ export interface Entitlements {
   status: SubscriptionStatus | null;
   /** May this child use practice, lessons, tests and Sparky? */
   childActive: boolean;
+  /** Where the monthly allowances are counted from; null with payments off (no monthly allowances). */
+  period: AllowancePeriod | null;
   children: {
     /** Active children the family may have. */
     limit: number;
@@ -129,6 +141,7 @@ function paymentsOff(c: CapCeilings, activeChildren = 0): Entitlements {
     planKey: null,
     status: null,
     childActive: true,
+    period: null,
     children: childCounts(ACCOUNT_CHILD_LIMIT, activeChildren, 0, 0),
     chat: { daily: whole(c.chatDaily), monthly: null },
     coach: { daily: whole(c.coachDaily), monthly: null },
@@ -152,6 +165,25 @@ function capped(m: Meter, ceiling: number, share: number): Meter {
 
 const RESTING: Meter = { daily: 0, monthly: 0 };
 
+const PAID_STATUSES: readonly SubscriptionStatus[] = ['active', 'past_due', 'grace', 'cancelled'];
+
+/**
+ * The plan whose allowances apply: the trial's plan while trialing, the
+ * family's plan in a paid state, otherwise Free.
+ */
+export function planInForce(planKey: PlanKey | null, status: SubscriptionStatus): PlanKey {
+  if (status === 'trialing') return TRIAL.plan;
+  if (planKey && PAID_STATUSES.includes(status)) return planKey;
+  return 'free';
+}
+
+/** Active children the family may have: the plan's cap plus extra places, never past the account limit. */
+export function familyChildLimit(planKey: PlanKey | null, status: SubscriptionStatus, extraChildren: number): number {
+  const plan = PLANS[planInForce(planKey, status)];
+  const extra = Math.min(whole(extraChildren), plan.extraChild?.max ?? 0);
+  return Math.min(ACCOUNT_CHILD_LIMIT, plan.childCap + extra);
+}
+
 /**
  * The limits for one child. Pure: the plan, the state, the family's number of
  * active children and today's env caps in; every limit out.
@@ -161,11 +193,7 @@ export function entitlementsFor(input: EntitlementInput, ceilings: CapCeilings):
 
   // Which plan's allowances apply.
   const trialing = input.status === 'trialing';
-  const paidStates: SubscriptionStatus[] = ['active', 'past_due', 'grace', 'cancelled'];
-  let planKey: PlanKey;
-  if (trialing) planKey = TRIAL.plan;
-  else if (input.planKey && paidStates.includes(input.status)) planKey = input.planKey;
-  else planKey = 'free';
+  const planKey = planInForce(input.planKey, input.status);
 
   const plan = PLANS[planKey];
   const level: Level = LEVELS[plan.level];
@@ -173,7 +201,7 @@ export function entitlementsFor(input: EntitlementInput, ceilings: CapCeilings):
 
   const extraMax = plan.extraChild?.max ?? 0;
   const extra = Math.min(whole(input.extraChildren ?? 0), extraMax);
-  const limit = Math.min(ACCOUNT_CHILD_LIMIT, plan.childCap + extra);
+  const limit = familyChildLimit(input.planKey, input.status, input.extraChildren ?? 0);
   const children = childCounts(limit, input.activeChildren, extra, extraMax);
 
   const base: Entitlements = {
@@ -181,6 +209,7 @@ export function entitlementsFor(input: EntitlementInput, ceilings: CapCeilings):
     planKey,
     status: input.status,
     childActive: true,
+    period: input.period ?? null,
     children,
     chat: capped(level.chat, ceilings.chatDaily, share),
     coach: capped(level.coach, ceilings.coachDaily, share),

@@ -1,8 +1,8 @@
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { logError } from '@/lib/logger';
-import { takeListenTurn } from '@/lib/speech/voiceBudget';
 import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
+import { takeListen } from '@/lib/billing/childMeters';
 
 export const dynamic = 'force-dynamic';
 
@@ -63,12 +63,13 @@ export async function POST(req: Request) {
   if (!checkRateLimit(`voice-stt:${studentId}`, 20, 60_000)) {
     return Response.json({ error: 'Slow down a bit! Try again in a moment.' }, { status: 429 });
   }
-  // The day's cap on spoken turns (AI_VOICE_STT_DAILY_CAP, default 120, in
-  // server memory: a ceiling per instance). At the cap the answer is 503, the
+  // The day's cap on spoken turns (AI_VOICE_STT_DAILY_CAP, default 120, counted
+  // on the child's UsageLog row; in server memory if that count cannot be read).
+  // At the cap the answer is 503, the
   // same as "listening is not switched on here": the app then listens with the
   // browser's own speech recognition, which costs nothing, without a message.
   // The cap is the child's entitlement (the env value while payments are off).
-  if (!takeListenTurn(studentId, await entitlementsForStudent(studentId))) {
+  if (!(await takeListen(studentId, await entitlementsForStudent(studentId))).allowed) {
     return Response.json({ error: 'Listening is resting for today.' }, { status: 503 });
   }
 
