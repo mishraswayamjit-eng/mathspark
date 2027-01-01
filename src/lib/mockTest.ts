@@ -49,6 +49,17 @@ export function paperConfig(type: GeneratedTestType, grade: number): PaperConfig
   return { totalQuestions: total, timeLimitMs: base.timeLimitMs, easy, medium: total - easy - hard, hard };
 }
 
+/**
+ * The share of Hard among the Medium and Hard questions of a grade's full mock
+ * (paperConfig('ipm')): Grade 5 is 14 Hard of 38, Grade 4 is 18 of 38. A timed set,
+ * which has no Easy questions, keeps the same balance.
+ */
+export function examHardShare(grade: number): number {
+  const cfg = paperConfig('ipm', grade);
+  const mediumAndHard = cfg.medium + cfg.hard;
+  return mediumAndHard > 0 ? cfg.hard / mediumAndHard : 0.5;
+}
+
 // ── Blueprint: which topics a generated test draws, at which difficulty ──────
 
 export interface BlueprintSlot {
@@ -282,6 +293,13 @@ const PAST_PAPER_MIN_SHARE = 0.75;
 /** Time allowed per question on a past paper: the real 40-question paper allows 60 minutes. */
 const PAST_PAPER_MS_PER_QUESTION = 90 * 1000;
 
+/**
+ * The real exam's pace, per question: the same 90 seconds a past paper allows (the
+ * real 40-question paper allows 60 minutes, as the full mock does). A timed set on one
+ * topic (src/lib/timedSetPaper.ts) keeps this pace.
+ */
+export const EXAM_PACE_MS_PER_QUESTION = PAST_PAPER_MS_PER_QUESTION;
+
 export interface PastPaperInfo {
   year: number;
   /** Questions of this paper held in the bank. */
@@ -502,7 +520,7 @@ export const RECENT_TESTS_AVOIDED = 10;
  * test, 1 for the one before, and so on. Past-paper sittings are left out: their
  * questions never go on a generated test.
  */
-async function recentTestQuestions(studentId: string): Promise<Map<string, number>> {
+export async function recentTestQuestions(studentId: string): Promise<Map<string, number>> {
   const recentTests = await prisma.mockTest.findMany({
     where: { studentId, type: { not: 'pyq' } },
     orderBy: { startedAt: 'desc' },
