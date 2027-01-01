@@ -12,7 +12,7 @@ import re
 from fractions import Fraction as F
 
 import expr as E
-from lib import MARK, NOTE, Q, W, beat, choose, need, pick, value_of
+from lib import MARK, NOTE, Q, W, beat, choose, need, pick, slip, value_of
 
 LETTER_PAIRS = [("p", "q"), ("a", "b"), ("x", "y"), ("c", "d"), ("r", "k"), ("y", "z")]
 
@@ -25,27 +25,72 @@ def said(text):
     return re.sub(r"\s+", " ", s).strip()
 
 
+def slip_numbers(node, vals, mode):
+    """The numbers put in as a slip writes them: 'join' writes 5p (p = 7) as 57, 'plus' as (5 + 7)."""
+    k = node[0]
+    if k == "num":
+        return str(node[1])
+    if k == "var":
+        return str(vals[node[1]])
+    if k == "br":
+        return "(%s)" % slip_numbers(node[1], vals, mode)
+    if E._implicit(node) and mode == "join":
+        return "%d%d" % (node[2][1], vals[node[3][1]])
+    if E._implicit(node) and mode == "plus":
+        return "(%d + %d)" % (node[2][1], vals[node[3][1]])
+    return "%s %s %s" % (slip_numbers(node[2], vals, mode), node[1], slip_numbers(node[3], vals, mode))
+
+
+def left_to_right_chain(text_numbers):
+    """The single steps a child writes working the printed numbers strictly left to right, or None
+    when a step would go below 0."""
+    toks = text_numbers.replace("(", " ").replace(")", " ").split()
+    v = F(toks[0])
+    out = []
+    i = 1
+    while i < len(toks):
+        s, b = toks[i], F(toks[i + 1])
+        nv = {"+": v + b, "−": v - b, "×": v * b, "÷": v / b}[s]
+        if nv < 0 or nv.denominator != 1:
+            return None
+        out.append("%s %s %s" % (E.fmtq(v), s, E.fmtq(b)))
+        v = nv
+        i += 2
+    return out
+
+
+def check_it(nums, right, v):
+    """A nearby number no slip gives: put it back against the true working."""
+    return (E.fmtq(v), "Check it: %s = %s, so %s is %s too many: %s − %s = %s." % (
+        nums, E.fmtq(right), E.fmtq(v), E.fmtq(v - right), E.fmtq(v), E.fmtq(v - right), E.fmtq(right)))
+
+
 def slips(tree, vals, right):
-    """Distractors from named slips, each (text, note)."""
+    """Distractors from named slips, each (text, note) with the slip's sum written out."""
     out = []
     j = E.value(tree, vals, "join")
     if j != right and j > 0 and j.denominator == 1:
-        out.append((E.fmtq(j), "This writes the number next to its letter as digits side by side. A number next to a letter means times."))
+        out.append(slip(slip_numbers(tree, vals, "join"), "This writes the number next to its letter as digits side by side: {sum}. "
+                        "A number next to a letter means times."))
     p = E.value(tree, vals, "plus")
     if p != right and p > 0 and p.denominator == 1:
-        out.append((E.fmtq(p), "This adds the number to the letter's value. A number next to a letter means times."))
+        out.append(slip(slip_numbers(tree, vals, "plus"), "This adds the number to the letter's value: {sum}. A number next to a letter means times."))
     l2r = E.left_to_right(E.numbers(tree, vals))
-    if l2r != right and l2r > 0 and l2r.denominator == 1:
-        out.append((E.fmtq(l2r), "This works from left to right. Times and brackets come before adding and taking away."))
+    chain = left_to_right_chain(E.numbers(tree, vals))
+    if l2r != right and l2r > 0 and l2r.denominator == 1 and chain:
+        done = ["%s = %s" % (c, E.fmtq(E.left_to_right(c))) for c in chain[:-1]]
+        out.append(slip(chain[-1], "This works from left to right: %s{sum}. Times and brackets come before adding and taking away." % (
+            "".join(d + ", then " for d in done))))
     if tree[0] == "op" and tree[1] in "+−":
         flipped = E.op("+" if tree[1] == "−" else "−", tree[2], tree[3])
         f = E.value(flipped, vals)
         if f != right and f > 0:
-            out.append((E.fmtq(f), "This %s the last part. Look at the sign in front of it: it says %s." % (
+            out.append(slip(E.numbers(flipped, vals), "This %s the last part: {sum}. Look at the sign in front of it: it says %s." % (
                 "adds" if tree[1] == "−" else "takes away", "take away" if tree[1] == "−" else "add")))
         first = E.value(tree[2], vals)
-        if first != right and first > 0:
-            out.append((E.fmtq(first), "This is only the first part. The last part still has to be %s." % ("taken away" if tree[1] == "−" else "added")))
+        if first != right and first > 0 and tree[2][0] not in ("num", "var"):
+            out.append(slip(E.numbers(tree[2], vals), "This is only the first part: {sum}. The last part still has to be %s." % (
+                "taken away" if tree[1] == "−" else "added")))
     return out
 
 
@@ -137,8 +182,8 @@ def a1(rng, level, i):
         q = q % (u, vals[u], w, vals[w], form)
     else:
         q = q % (form, u, vals[u], w, vals[w])
-    wrong = slips(tree, vals, right) + [(E.fmtq(right + 2), "Check each step again: one of the sums is off by 2."),
-                                        (E.fmtq(right + 10), "Check each step again: one of the sums is off by 10.")]
+    nums = E.numbers(tree, vals)
+    wrong = slips(tree, vals, right) + [check_it(nums, right, right + 2), check_it(nums, right, right + 10)]
     st = E.steps(tree, vals)
     hints = [
         "Put %d in place of %s and %d in place of %s." % (vals[u], u, vals[w], w),
@@ -186,8 +231,9 @@ def a2(rng, level, i):
     if bad[w] > 0 and bad[w] != pw:
         v = E.value(tree, bad)
         if v > 0 and v != right:
-            wrong.append((E.fmtq(v), "This reads %s as %d + %d %s %d. But %d%s means %d times %s." % (derived, m, pu, "+" if plus else "−", c, m, u, m, u)))
-    wrong += [(E.fmtq(right + 4), "Check each step again: one of the sums is off."), (E.fmtq(right * 2), "This doubles the answer at the end.")]
+            wrong.append(slip(E.numbers(tree, bad), "This reads %s as %d + %d %s %d = %d, so it works out {sum}. But %d%s means %d times %s." % (
+                derived, m, pu, "+" if plus else "−", c, bad[w], m, u, m, u)))
+    wrong += [check_it(E.numbers(tree, vals), right, right + 4), slip("%s × 2" % E.fmtq(right), "This doubles the answer at the end: {sum}.")]
     dline = "%d × %d %s %d = %d" % (m, pu, "+" if plus else "−", c, pw)
     st = E.steps(tree, vals)
     hints = [
@@ -247,13 +293,13 @@ def a3(rng, level, i):
     assert value_of(E.numbers(tree, vals)) == right
     form = E.letters(tree)
     q = "What is the value of %s when %s = %d, %s = %d and %s = %d?" % (form, u, vals[u], v, vals[v], w, vals[w])
-    wrong = slips(tree, vals, right) + [(E.fmtq(right + 3), "Check each step again: one sum is off."),
-                                        (E.fmtq(right + 12), "Check each step again: one sum is off.")]
+    nums = E.numbers(tree, vals)
+    wrong = slips(tree, vals, right) + [check_it(nums, right, right + 3), check_it(nums, right, right + 12)]
     swapped = dict(vals)
     swapped[u], swapped[v] = vals[v], vals[u]
     sv = E.value(tree, swapped)
     if sv > 0 and sv != right:
-        wrong.insert(0, (E.fmtq(sv), "This swaps the values of %s and %s. Put each number in place of its own letter." % (u, v)))
+        wrong.insert(0, slip(E.numbers(tree, swapped), "This swaps the values of %s and %s: {sum}. Put each number in place of its own letter." % (u, v)))
     st = E.steps(tree, vals)
     hints = [
         "Put %d for %s, %d for %s and %d for %s." % (vals[u], u, vals[v], v, vals[w], w),
@@ -309,14 +355,16 @@ def a4(rng, level, i):
     wrong = []
     st = E.steps(tree, vals)
     # slip: forget the outer multiplier (one side only / half perimeter)
-    inner = E.value(tree[3], vals)
-    wrong.append((E.fmtq(inner), "This is %s. The perimeter goes all the way round: %s." % ("length + breadth, half the way round" if shape == 0 else "one side", rule)))
+    wrong.append(slip(E.numbers(tree[3][1], vals), "This is %s: {sum}. The perimeter goes all the way round: %s." % (
+        "length + breadth, half the way round" if shape == 0 else "one side", rule)))
     wrong += slips(tree, vals, right)
+    nums = E.numbers(tree, vals)
     if shape == 0:
-        wrong.append((E.fmtq(E.value(length, vals) * E.value(breadth, vals)), "This multiplies length and breadth: that is the area, not the perimeter."))
+        wrong.append(slip("%s × %s" % (E.fmtq(E.value(length, vals)), E.fmtq(E.value(breadth, vals))),
+                          "This multiplies length and breadth: {sum}. That is the area, not the perimeter."))
     else:
-        wrong.append((E.fmtq(right + 4), "Check the side first, then multiply."))
-    wrong.append((E.fmtq(right + 8), "Check each step again."))
+        wrong.append(check_it(nums, right, right + 4))
+    wrong.append(check_it(nums, right, right + 8))
     hints = [
         "The perimeter is %s." % rule,
         "First find the length of each side with %s = %d, then use %s." % (v, n, rule),
@@ -371,9 +419,14 @@ def a5(rng, level, i):
     target = cands[0][1]
     need(len({c[1] for c in cands}) == 4)
     q = "Which of these expressions has the value %d when %s = %d and %s = %d?" % (target, u, vu, w, vw)
+    def minus_note(what, x, y):
+        if x * vu - y * vw > 0:
+            return "%s: %d × %d − %d × %d = %d, not %d." % (what, x, vu, y, vw, x * vu - y * vw, target)
+        return "%s: %d × %d = %d and %d × %d = %d, and %d is not more than %d, so it cannot come to %d." % (
+            what, x, vu, x * vu, y, vw, y * vw, x * vu, y * vw, target)
     wrong = [(cands[1][0], "Here the numbers are swapped: %d × %d + %d × %d = %d, not %d." % (B, vu, A, vw, cands[1][1], target)),
-             (cands[2][0], "This takes away instead of adding: it comes to %d." % cands[2][1]),
-             (cands[3][0], "This swaps the numbers and takes away: it does not come to %d." % target)]
+             (cands[2][0], minus_note("This takes away instead of adding", A, B)),
+             (cands[3][0], minus_note("This swaps the numbers and takes away", B, A))]
     hints = [
         "Put %d for %s and %d for %s into each expression." % (vu, u, vw, w),
         "Work out the times first in each one, then add or take away.",
@@ -431,9 +484,15 @@ def a6(rng, level, i):
     for _ in range(nth):
         walk += 2 if after else -2
     assert walk - test == shift
-    wrong = [(form(plus_k + nth if after else plus_k - nth), "This moves %d steps of 1. Each %s number is 2 away from the next one." % (nth, kind)),
-             (form(plus_k + 2 * nth - 2 if after else plus_k - 2 * nth + 2), "This counts %s itself as the first one. The first %s number %s it is 2 away." % (start, kind, "after" if after else "before")),
-             (form(plus_k - 2 * nth if after else plus_k + 2 * nth), "This goes the other way. %s means %s." % ("After" if after else "Before", "add" if after else "take away"))]
+    def moved(k, up):
+        """How the start moves by k: 'P + 8 − 11 = P − 3', or 'P + 11' when the start is the letter."""
+        return "%s %s %d = %s" % (start, "+" if up else "−", k, form(plus_k + (k if up else -k))) if plus_k else "%s %s %d" % (L, "+" if up else "−", k)
+    wrong = [(form(plus_k + nth if after else plus_k - nth), "This moves %d steps of 1: %s. Each %s number is 2 away from the next one." % (
+                nth, moved(nth, after), kind)),
+             (form(plus_k + 2 * nth - 2 if after else plus_k - 2 * nth + 2), "This counts %s itself as the first one, so it moves only %d steps of 2: %s. "
+              "The first %s number %s it is 2 away." % (start, nth - 1, moved(2 * nth - 2, after), kind, "after" if after else "before")),
+             (form(plus_k - 2 * nth if after else plus_k + 2 * nth), "This goes the other way: %s. %s means %s." % (
+                 moved(2 * nth, not after), "After" if after else "Before", "add" if after else "take away"))]
     hints = [
         "%s numbers go up in steps of 2: the next one after %s is %s + 2." % (kind.capitalize(), L if not plus_k else start, start),
         "The %s %s number %s it is %d steps of 2 away." % (_ord(nth), kind, "after" if after else "before", nth),
@@ -488,9 +547,12 @@ def a7(rng, level, i):
     t = 5
     side_val = A * t - B if minus else A * t + B
     assert sides * side_val == (sides * A * t - sides * B if minus else sides * A * t + sides * B)
-    wrong = [("%d%s %s %d" % (sides * A, v, "−" if minus else "+", B), "This multiplies only the %d%s by %d. The %d must be multiplied by %d too." % (A, v, sides, B, sides)),
-             ("%d%s %s %d" % (A + sides, v, "−" if minus else "+", B + sides), "This adds %d instead of multiplying by %d." % (sides, sides)),
-             ("%d%s %s %d" % (2 * A, v, "−" if minus else "+", 2 * B), "This is two sides. A %s has %d equal sides." % (name, sides))]
+    wrong = [("%d%s %s %d" % (sides * A, v, "−" if minus else "+", B), "This multiplies only the %d%s by %d, and %d × %d = %d. The %d must be multiplied by %d too." % (
+                A, v, sides, sides, A, sides * A, B, sides)),
+             ("%d%s %s %d" % (A + sides, v, "−" if minus else "+", B + sides), "This adds %d to each part instead of multiplying by %d: %d + %d = %d and %d + %d = %d." % (
+                 sides, sides, A, sides, A + sides, B, sides, B + sides)),
+             ("%d%s %s %d" % (2 * A, v, "−" if minus else "+", 2 * B), "This is two sides: 2 × %d = %d and 2 × %d = %d. A %s has %d equal sides." % (
+                 A, 2 * A, B, 2 * B, name, sides))]
     hints = [
         "A %s has %d equal sides, so the perimeter is %d × side." % (name, sides, sides),
         "Multiply both parts of the side by %d: the %d%s and the %d." % (sides, A, v, B),
@@ -531,9 +593,12 @@ def a8(rng, level, i):
     q = "What is the sum of (%s) and (%s)?" % (e1, e2)
     t = 4
     assert (A * t + B) + (C * t - D) == (A + C) * t + (B - D)
-    wrong = [("%d%s + %d" % (A + C, v, B + D), "This adds the %d. But it is minus %d, so it is taken away." % (D, D)),
-             ("%d%s" % (A + C + B - D, v), "This joins the plain numbers to the %s's. Only like terms can be added together." % v),
-             ("%d%s + %d" % (A * C, v, B - D), "This multiplies %d and %d. To add %d%s and %d%s, add the numbers: %d%s." % (A, C, A, v, C, v, A + C, v))]
+    wrong = [("%d%s + %d" % (A + C, v, B + D), "The %s's are right, %d + %d = %d, but this adds the %d: %d + %d = %d. It is minus %d, so it is taken away." % (
+                v, A, C, A + C, D, B, D, B + D, D)),
+             ("%d%s" % (A + C + B - D, v), "This joins the plain numbers to the %s's: %d + %d = %d. Only like terms can be added together." % (
+                 v, A + C, B - D, A + C + B - D)),
+             ("%d%s + %d" % (A * C, v, B - D), "This multiplies %d and %d: %d × %d = %d. To add %d%s and %d%s, add the numbers: %d + %d = %d. "
+              "The %d − %d = %d part is right." % (A, C, A, C, A * C, A, v, C, v, A, C, A + C, B, D, B - D))]
     hints = [
         "Put the %s's together and the plain numbers together." % v,
         "%d%s + %d%s = %d%s. Then %d − %d." % (A, v, C, v, A + C, v, B, D),
