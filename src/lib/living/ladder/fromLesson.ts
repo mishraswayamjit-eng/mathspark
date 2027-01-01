@@ -32,6 +32,7 @@ import { LADDERS, UNIT_WORD, factorBetween, familyOf, rungIndex, unitFromWord, t
 import { num } from '../ratio/format';
 import { givensBefore, labelLines, lit, mathsLines, N, q, questionText, re, startFor, type Line } from '../ratio/read';
 import { buildChange, buildContainers, buildConvert, buildJoin } from './build';
+import { isGrade4Question } from '../expr/grade4';
 import { ladderProblems } from './checks';
 import type { LadderScene } from './types';
 
@@ -190,6 +191,50 @@ const containers: Reader = (ctx) => {
   return [{ name: 'containers, sharing the millilitres', scene: scene && R.eq(scene.answer.value, n) ? scene : null, from: first, reached: share, value: n }];
 };
 
+/**
+ * Grade 4 wording of the glasses shape (Release 4.1): the given line "15 litres. Glasses of 250 ml.
+ * How many?", the container named in the lesson's opening sentence ("We have a drum with 15 litres",
+ * "A tank holds 10 litres"), then the per-litre route as Grade 4 writes it: "15 × 1000 = 15000",
+ * "4 × 250 = 1000" (either order), "15 × 4 = 60". Same recipe and truth rules as `containers`;
+ * only the words it reads differ. Grade 4 ids only, so no Grade 5 lesson is read differently.
+ */
+const G4_GLASSES = `${N} ?litres?\\. Glasses of ${N} ?ml\\. How many\\?`;
+const G4_CONTAINER = /\b(?:a|the) (drum|tank|bottle|jug|bucket|can|pot)\b/i;
+
+const containersG4: Reader = (ctx) => {
+  if (!isGrade4Question(ctx.id)) return [];
+  const given = ctx.labels.find((l) => l.beat === 0 && re(G4_GLASSES).test(l.text));
+  const named = G4_CONTAINER.exec(ctx.beats[0]?.say ?? '');
+  const first = ctx.lines[0];
+  if (!given || !named || !first) return [];
+  const gm = re(G4_GLASSES).exec(given.text) as RegExpExecArray;
+  const L = q(gm[1]);
+  const g = q(gm[2]);
+  // The opening sentence names the same litres it puts in the container.
+  if (!new RegExp(`\\b${lit(t(L))} litres?\\b`, 'i').test(ctx.beats[0]?.say ?? '')) return [];
+  const down = sum(first.text, '×');
+  if (!down || !R.eq(down[0], L) || !R.eq(down[1], R.q(1000))) return [];
+  const start = ladderStart(ctx.beats, ctx.lines, first);
+  const base = { id: ctx.id, container: named[1].toLowerCase(), glassName: 'glass', litres: L, glass: g, givens: givensFor(ctx, start) };
+  const after = ctx.lines.slice(1);
+  // Per litre: "k × g = 1000" or "g × k = 1000", then "L × k = n".
+  let k: Q | null = null;
+  for (const l of after) {
+    const x = sum(l.text, '×');
+    if (!x || !R.eq(x[2], R.q(1000))) continue;
+    if (R.eq(x[1], g)) k = x[0];
+    else if (R.eq(x[0], g)) k = x[1];
+    if (k) break;
+  }
+  if (!k) return [];
+  const per = k;
+  const tot = after.find((l) => { const x = sum(l.text, '×'); return x && R.eq(x[0], L) && R.eq(x[1], per); });
+  if (!tot) return [];
+  const n = (sum(tot.text, '×') as [Q, Q, Q])[2];
+  const scene = buildContainers({ ...base, route: 'perLitre' });
+  return [{ name: 'containers per litre (Grade 4 words)', scene: scene && R.eq(scene.answer.value, n) ? scene : null, from: first, reached: tot, value: n }];
+};
+
 /** A lesson of a held shape (a conversion, or glasses from litres): never a prelude, so the switch holds it whole. */
 function heldShape(ctx: Ctx): boolean {
   return ctx.labels.some((l) => l.beat === 0 && new RegExp(`^${N} ?${UNIT_WORD} = \\? ?${UNIT_WORD}$`, 'i').test(l.text))
@@ -245,7 +290,7 @@ const join: Reader = (ctx) => {
   return [];
 };
 
-const HELD: Reader[] = [convert, containers];
+const HELD: Reader[] = [convert, containers, containersG4];
 const PRELUDES: Reader[] = [join, change];
 
 // ── Splicing ─────────────────────────────────────────────────────────────────
