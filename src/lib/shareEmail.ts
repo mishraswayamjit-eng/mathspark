@@ -16,6 +16,9 @@ export type ParentEmailOnRecord = string | null | undefined;
 /** What the child can actually do when there is no parent email on record. */
 export const NO_PARENT_EMAIL_LINE = 'Ask a grown-up to add a parent email in Profile, under For parents.';
 
+/** When email is not set up on the server yet (no API key or no sender address). */
+export const EMAIL_NOT_SET_UP_LINE = "Sending isn't switched on yet. Show your grown-up on this screen instead!";
+
 /** The row's second line. */
 export function shareEmailSubtitle(email: ParentEmailOnRecord): string {
   if (typeof email === 'string' && email !== '') return `To ${email}`;

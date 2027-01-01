@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
 import { prisma } from '@/lib/db';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { checkRateLimit } from '@/lib/rateLimit';
@@ -8,14 +7,14 @@ import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
 import { TOPIC_TREE } from '@/data/topicTree';
 import { SITE_URL } from '@/lib/siteUrl';
-import { NO_PARENT_EMAIL_LINE } from '@/lib/shareEmail';
+import { EMAIL_NOT_SET_UP_LINE, NO_PARENT_EMAIL_LINE } from '@/lib/shareEmail';
+import { isEmailConfigured, sendEmail } from '@/lib/mailer';
 import { PARENT_EMAIL_SELECT, belongsToParentAccount, maskEmail, parentEmailOnRecord } from '@/lib/parentEmail';
 import {
   NEW_PARENT_EMAIL_LINE, SHARED_ENOUGH_TODAY_LINE, emailSafeName, normaliseEmail, parentEmailRecentlyChanged,
   takeShareEmailToAddress,
 } from '@/lib/shareEmailGuard';
 
-const FROM    = process.env.RESEND_FROM_EMAIL ?? 'MathSpark <noreply@mathspark.app>';
 const APP_URL = SITE_URL;
 
 // GET /api/share/email
@@ -125,6 +124,11 @@ export async function POST(req: Request) {
     if (!student || !to) {
       return NextResponse.json({ error: NO_PARENT_EMAIL_LINE }, { status: 400 });
     }
+    // Email not set up (no API key or no sender address): a kind line, and the
+    // address's daily count is not touched.
+    if (!isEmailConfigured()) {
+      return NextResponse.json({ error: EMAIL_NOT_SET_UP_LINE }, { status: 503 });
+    }
 
     const facts = await resolveShareFacts(cardType, cardData, studentId, student);
     if ('refused' in facts) {
@@ -145,13 +149,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: SHARED_ENOUGH_TODAY_LINE }, { status: 429 });
     }
 
-    const resend = new Resend(process.env.RESEND_API_KEY);
     const { subject, html } = buildShareEmail(facts, emailSafeName(student.name), studentId);
 
-    // Resend reports delivery problems in the result rather than by throwing.
-    const { error: sendError } = await resend.emails.send({ from: FROM, to, subject, html });
-    if (sendError) {
-      logError('[share/email] Resend:', sendError);
+    // sendEmail never throws; it logs the reason without the address.
+    const sent = await sendEmail('share/email', { to, subject, html });
+    if (!sent.ok) {
+      if (sent.reason === 'not_configured') {
+        return NextResponse.json({ error: EMAIL_NOT_SET_UP_LINE }, { status: 503 });
+      }
       return NextResponse.json({ error: "We couldn't send that email. Please try again." }, { status: 502 });
     }
 

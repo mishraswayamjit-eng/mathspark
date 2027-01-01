@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/lib/db', () => import('@/lib/__mocks__/db'));
 vi.mock('@/lib/logger', () => ({ logError: vi.fn() }));
@@ -13,7 +13,7 @@ import { prisma } from '@/lib/__mocks__/db';
 import { logError } from '@/lib/logger';
 import { GET, POST } from '@/app/api/share/email/route';
 import {
-  NO_PARENT_EMAIL_LINE, canTrySendingEmail, parentEmailFromReply, shareEmailSubtitle,
+  EMAIL_NOT_SET_UP_LINE, NO_PARENT_EMAIL_LINE, canTrySendingEmail, parentEmailFromReply, shareEmailSubtitle,
 } from '../shareEmail';
 import {
   NEW_PARENT_EMAIL_LINE, SHARED_ENOUGH_TODAY_LINE, SHARE_EMAILS_PER_ADDRESS_PER_DAY, noteParentEmailChanged,
@@ -92,11 +92,19 @@ describe('GET /api/share/email', () => {
   });
 });
 
+// Email is set up (an API key and a sender address) unless a test says otherwise.
+function emailSetUp() {
+  vi.stubEnv('RESEND_API_KEY', 'test-key');
+  vi.stubEnv('RESEND_FROM_EMAIL', 'MathSpark <hello@owned.example>');
+}
+
 describe('POST /api/share/email', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     send.mockResolvedValue({ error: null });
+    emailSetUp();
   });
+  afterEach(() => { vi.unstubAllEnvs(); });
 
   function share() {
     return POST(new Request('http://x/api/share/email', {
@@ -116,7 +124,23 @@ describe('POST /api/share/email', () => {
     const text = await res.text();
     expect(JSON.parse(text)).toEqual({ success: true });
     expect(text).not.toContain('sunita');
-    expect(send.mock.calls[0][0].to).toBe('sunita@gmail.com');
+    expect(send.mock.calls[0][0].to).toEqual(['sunita@gmail.com']);
+    expect(send.mock.calls[0][0].from).toBe('MathSpark <hello@owned.example>');
+  });
+
+  it('with no sender address set, sends nothing and says so kindly', async () => {
+    vi.stubEnv('RESEND_FROM_EMAIL', '');
+    who.mockResolvedValue('kid-post-3');
+    prisma.student.findUnique.mockResolvedValue({
+      name: 'Asha', currentStreak: 4, totalDaysPracticed: 9,
+      parentEmail: 'mum@example.com', parent: null,
+    });
+    const res = await share();
+    expect(res.status).toBe(503);
+    const body = await res.json();
+    expect(body.error).toBe(EMAIL_NOT_SET_UP_LINE);
+    expect(body.error).not.toMatch(/error|failed|wrong|incorrect/i);
+    expect(send).not.toHaveBeenCalled();
   });
 
   it('with no address on record, says what the child can do', async () => {
@@ -140,7 +164,9 @@ describe('POST /api/share/email guards (shared with "Send my progress")', () => 
     send.mockResolvedValue({ error: null });
     n += 1;
     address = `guard${n}@example.com`;
+    emailSetUp();
   });
+  afterEach(() => { vi.unstubAllEnvs(); });
 
   function kid(over: Record<string, unknown> = {}) {
     return {
@@ -214,7 +240,7 @@ describe('POST /api/share/email guards (shared with "Send my progress")', () => 
       parent: { email: address, deletedAt: null, emailVerifiedAt: new Date() },
     }));
     expect((await share()).status).toBe(200);
-    expect(send.mock.calls[0][0].to).toBe(address);
+    expect(send.mock.calls[0][0].to).toEqual([address]);
   });
 
   it('never lets the child\'s name form a link in the subject or body', async () => {

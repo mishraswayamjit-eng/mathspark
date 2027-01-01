@@ -46,14 +46,18 @@ laptop sidebar stays the narrow rail, so the maths gets the width. One helper de
 layout renders `<WidePage>` and the column lets go (CSS `:has()`, no JavaScript).
 
 **Shell variables** for fixed layers inside a page: `--shell-left` (0, 96 or 232px), `--shell-inset`,
-`--shell-bottom` (height of the phone tabs, or 0), `--content-max` (560px, or none on a wide page) and
-`--shell-fab` (phones: the room kept at the bottom of the page for the floating "Ask Sparky" button, or 0).
+`--shell-bottom` (height of the phone tabs, or 0), `--content-max` (560px, or none on a wide page),
+`--shell-fab` (phones: the room kept at the bottom of the page for the floating "Ask Sparky" button, or 0) and
+`--shell-fab-lane` (phones: the width that button takes at the screen's right edge, or 0).
 
 **The floating "Ask Sparky" button (phones).** It never sits on content or on a bar's buttons. A page with no
 bar fixed to the bottom gets `--shell-fab` of bottom padding, so its last card or button can be scrolled clear. A
 focus screen's `ActionBar` (`data-sticky-bar="dock"`) keeps a lane free at its right end and the button docks in
-it. Any other bar fixed to the bottom must carry plain `data-sticky-bar`: the button then lifts above it. The
-rules are in `src/app/globals.css`; the button is not shown in practice sessions.
+it. Any other bar fixed to the bottom must carry plain `data-sticky-bar`: the button then lifts above it. A
+button in the middle of a page that reaches the right edge would pass under the floating button as the page
+scrolls; where that matters (Profile's "Send my progress") the control keeps `--shell-fab-lane` of room on its
+right, less its own distance from the edge. The rules are in `src/app/globals.css`; the button is not shown in
+practice sessions.
 
 ## 3. Tokens
 

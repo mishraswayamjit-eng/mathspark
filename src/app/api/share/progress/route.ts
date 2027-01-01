@@ -11,6 +11,8 @@ import { buildReportEmail, reportTopicName } from '@/lib/emailReport';
 import { isEmailConfigured, publicBaseUrl, sendEmail } from '@/lib/mailer';
 import { bandMoves, topicThatHelpsNext, weekNumbers, REPORT_WEEK_MS } from '@/lib/weeklyReport/decide';
 import { makeUnsubscribeToken } from '@/lib/weeklyReport/unsubscribeToken';
+import { chapterProgressRows, weekTopicLines } from '@/lib/weeklyReport/topics';
+import { loadGradeAnswerCounts } from '@/lib/student/nodeCounts';
 import { belongsToParentAccount, parentEmailOnRecord } from '@/lib/parentEmail';
 import {
   SHARED_ENOUGH_TODAY_LINE, emailSafeName, normaliseEmail, parentEmailRecentlyChanged, takeShareEmailToAddress,
@@ -71,7 +73,7 @@ export async function POST(req: Request) {
     const student = await prisma.student.findUnique({
       where:  { id: studentId },
       select: {
-        id: true, name: true, weeklyReportOptOut: true, parentEmail: true,
+        id: true, name: true, grade: true, weeklyReportOptOut: true, parentEmail: true,
         parent: { select: { email: true, deletedAt: true, emailVerifiedAt: true } },
       },
     });
@@ -102,7 +104,7 @@ export async function POST(req: Request) {
     const [week, progress, streakAttempts, topics] = await Promise.all([
       prisma.attempt.findMany({
         where:  { studentId, createdAt: { gte: weekStart } },
-        select: { isCorrect: true, createdAt: true, question: { select: { topicId: true } } },
+        select: { isCorrect: true, createdAt: true, question: { select: { topicId: true, subTopic: true, nodeId: true } } },
         orderBy: { createdAt: 'desc' },
         take: WEEK_MAX_ROWS,
       }),
@@ -114,11 +116,19 @@ export async function POST(req: Request) {
       getTopicsCached(),
     ]);
 
+    // The same topic lines as the weekly email and the parent's report: one per
+    // chapter for a keyed grade such as Grade 5 (src/lib/weeklyReport/topics.ts).
+    const lines = weekTopicLines(student.grade);
     const numbers = weekNumbers(
-      week.map((a) => ({ topicId: a.question.topicId, isCorrect: a.isCorrect, createdAt: a.createdAt })),
+      week.map((a) => ({ topicId: lines.lineFor(a.question), isCorrect: a.isCorrect, createdAt: a.createdAt })),
       now,
     );
     if (numbers.questionsAnswered === 0) return reply({ sent: false, message: PROGRESS_NOTHING_YET_LINE });
+    // A chapter's totals so far come from the answers (the report's count), read
+    // before the day's sends are counted.
+    const moveRows = lines.byChapter
+      ? chapterProgressRows((await loadGradeAnswerCounts(student.id, student.grade))?.byNode)
+      : progress;
 
     // At most a few emails a day to one address, whichever child or screen sends them.
     if (!takeShareEmailToAddress(to, now.getTime())) {
@@ -127,7 +137,7 @@ export async function POST(req: Request) {
     // Counted before sending, so two taps at once cannot both get through.
     recordRateLimitHit(dayKey, DAY_MS);
 
-    const topicName = (id: string) => reportTopicName(id, topics.find((t) => t.id === id)?.name);
+    const topicName = (id: string) => lines.chapterName(id) ?? reportTopicName(id, topics.find((t) => t.id === id)?.name);
     const helpsNextId = topicThatHelpsNext(numbers.topics);
     const baseUrl = publicBaseUrl();
     const { subject, html } = buildReportEmail({
@@ -137,7 +147,7 @@ export async function POST(req: Request) {
       daysPractised: numbers.daysPractised,
       streakDays: computeStreak(streakAttempts, false, now),
       topics: numbers.topics.map((t) => ({ name: topicName(t.topicId), answered: t.answered, correct: t.correct })),
-      bandMoves: bandMoves(progress, numbers.topics).map((m) => ({ name: topicName(m.topicId), from: m.from, to: m.to })),
+      bandMoves: bandMoves(moveRows, numbers.topics).map((m) => ({ name: topicName(m.topicId), from: m.from, to: m.to })),
       helpsNext: helpsNextId ? topicName(helpsNextId) : null,
       proof: null,
       ctaUrl: linked ? `${baseUrl}/parent/${student.id}` : `${baseUrl}/auth/parent-link/request`,

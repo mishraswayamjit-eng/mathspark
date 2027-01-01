@@ -44,6 +44,8 @@ import { isAppChromeHidden, isBottomNavHidden, isFocusPath, type TabHref } from 
 //   --shell-fab     phones only: the room kept at the bottom of <main> for the
 //                   floating "Ask Sparky" button, or 0 (set in globals.css,
 //                   "The floating Ask Sparky button")
+//   --shell-fab-lane phones only: the width that button takes at the screen's
+//                   right edge (with a gap), or 0
 // Usage: `left-[var(--shell-left,0px)]`, `bottom-[var(--shell-bottom,0px)]`,
 // a toast centred on the content: `left-[calc(50%_+_var(--shell-left,0px)_/_2)]`.
 

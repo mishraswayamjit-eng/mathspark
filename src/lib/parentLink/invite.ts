@@ -16,7 +16,7 @@ export async function sendParentLink(rawEmail: string, context: string): Promise
     const email = normaliseEmail(rawEmail);
     if (!email) return;
     if (!isEmailConfigured()) {
-      logError(`[${context}] email is not set up (RESEND_API_KEY); no parent link was sent`);
+      logError(`[${context}] email is not set up (RESEND_API_KEY and RESEND_FROM_EMAIL); no parent link was sent`);
       return;
     }
 

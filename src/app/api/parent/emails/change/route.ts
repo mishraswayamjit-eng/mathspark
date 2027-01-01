@@ -76,7 +76,7 @@ export async function POST(req: Request) {
     }
 
     if (!isEmailConfigured()) {
-      logError('[parent/emails/change] email is not set up (RESEND_API_KEY); no link was sent');
+      logError('[parent/emails/change] email is not set up (RESEND_API_KEY and RESEND_FROM_EMAIL); no link was sent');
       return NextResponse.json({ error: 'Email is not set up.' }, { status: 503 });
     }
 

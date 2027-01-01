@@ -27,7 +27,7 @@ import {
 import SectionTitle from '@/components/ui/SectionTitle';
 import Card from '@/components/ui/Card';
 import { getTopicsForGrade } from '@/data/topicTree';
-import { maskEmail, type ParentContact } from '@/lib/parentEmail';
+import { PARENT_EMAIL_PIN_NOT_RIGHT_LINE, maskEmail, type ParentContact } from '@/lib/parentEmail';
 
 /**
  * Story page for the Progress and people screens (Progress, the report for a
@@ -295,7 +295,7 @@ function ProfileStory({ dialog, toast, emailCase }: { dialog: boolean; toast: bo
             <ChatRow />
             <ParentsSection
               parentContact={contact} newParentEmail={email} onNewParentEmail={setEmail} onAddEmail={noop} savingContact={false}
-              onChangeEmail={async () => false} startChangingEmail={emailCase === 'own-change'}
+              onChangeEmail={async () => ({ ok: false as const, message: PARENT_EMAIL_PIN_NOT_RIGHT_LINE })} startChangingEmail={emailCase === 'own-change'}
               grade={5} gradeLocked={contact.byParentAccount} pendingGrade={pending} onPickGrade={setPending} onKeepGrade={() => setPending(null)} onChangeGrade={() => setPending(null)} savingGrade={false}
               showSubscription onLogout={noop} loggingOut={false}
             />

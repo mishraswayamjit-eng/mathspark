@@ -92,7 +92,8 @@ export function reportKind(input: {
 // ── The small, honest numbers ───────────────────────────────────────────────
 
 export interface WeekAttempt {
-  topicId: string;
+  /** The topic line the answer counts under; null counts in the totals only. */
+  topicId: string | null;
   isCorrect: boolean;
   createdAt: Date;
 }
@@ -125,6 +126,7 @@ export function weekNumbers(attempts: WeekAttempt[], now: Date): WeekNumbers {
     answered++;
     if (a.isCorrect) correct++;
     days[istDayNumber(a.createdAt)] = true;
+    if (a.topicId === null) continue;
     const row = byTopic[a.topicId] ?? (byTopic[a.topicId] = { topicId: a.topicId, answered: 0, correct: 0 });
     row.answered++;
     if (a.isCorrect) row.correct++;
