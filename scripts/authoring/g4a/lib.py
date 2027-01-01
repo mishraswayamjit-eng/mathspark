@@ -6,7 +6,9 @@ Ids are G4B_<TOPIC>_nnn; the source is 'g4_authored', like the G4A_ rows.
 Every question is made by a generator function in one of the t_*.py files. A generator computes
 its answer with exact arithmetic (int or fractions.Fraction), works it out a second way and
 asserts the two agree, builds three wrong choices from named slips (each with a kind note that
-says which slip gives it), and writes the three hints, the worked steps and the "Explain it to
+says which slip gives it and writes the slip's sum, made with slip(); a number from the question
+is named as such; a nearby number no slip gives gets a "Check it: ..." note with a true sum), and
+writes the three hints, the worked steps and the "Explain it to
 me" lesson from the same numbers. build.py checks everything again and writes the bank rows,
 the lessons (data/teach/parts/g4b-<topic>.json) and the narration (data/question-speech/parts-g4).
 
@@ -14,9 +16,21 @@ Nothing here is typed by eye: every number in a question, choice, hint, step or 
 from the generator's own arithmetic.
 """
 import hashlib
+import importlib.util
 import math
+import os
 import re
 from fractions import Fraction as F
+
+# The rule for wrong-option notes (scripts/authoring/g4_notes.py). A wrong option from a named slip
+# is made with slip(made, note, show): its number is the value of the slip's arithmetic `made`, and
+# "{sum}" in the note becomes "made = value", so the note always writes the sum that gives it.
+_notes_spec = importlib.util.spec_from_file_location(
+    "g4a_g4_notes", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "g4_notes.py"))
+_notes = importlib.util.module_from_spec(_notes_spec)
+_notes_spec.loader.exec_module(_notes)
+slip = _notes.slip
+plain = _notes.plain
 
 # ── Numbers ──────────────────────────────────────────────────────────────────
 
