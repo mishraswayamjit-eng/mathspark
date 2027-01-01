@@ -49,6 +49,7 @@ export function testTitle(type: string, pastPapersOn: boolean = true): string {
   if (type === 'quick') return 'Quick test';
   if (type === 'ipm') return 'Full mock';
   if (type === 'pyq') return pastPapersOn ? 'Past paper' : 'Test';
+  if (type === 'timed') return 'Timed set';
   return 'Test';
 }
 
@@ -312,7 +313,7 @@ function QuitDialog({
 // ── The screen ────────────────────────────────────────────────────────────────
 
 export interface TestSessionViewProps {
-  /** The test's kind (`quick`, `ipm`, `pyq`), for the header. */
+  /** The test's kind (`quick`, `ipm`, `pyq`, `timed`), for the header. */
   type: string;
   responses: MockTestResponse[];
   totalQuestions: number;

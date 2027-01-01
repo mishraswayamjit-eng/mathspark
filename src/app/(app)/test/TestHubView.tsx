@@ -46,6 +46,7 @@ export function testLabel(type: string, pastPapersOn: boolean = true): string {
   if (type === 'quick') return 'quick test';
   if (type === 'ipm') return 'full mock';
   if (type === 'pyq') return pastPapersOn ? 'past paper' : 'test';
+  if (type === 'timed') return 'timed set';
   return 'test';
 }
 
