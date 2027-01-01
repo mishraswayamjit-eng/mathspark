@@ -119,13 +119,16 @@ export function workingSteps(scene: SceneBase): number {
   return lines + sums.size;
 }
 
-/** Numbers the lesson's lines work out (the right side of "a op b = c", one number), in order. */
+/**
+ * Numbers the lesson's lines work out (the right side of "a op b = c", one number), in order.
+ * A fraction turned into a number counts too ("75/100 = 0.75").
+ */
 function workedOut(lines: string[]): number[] {
   const out: number[] = [];
   for (const text of lines) {
     const parts = text.split('=');
     if (parts.length < 2) continue;
-    if (!/[+−×÷]/.test(parts[0])) continue;
+    if (!/[+−×÷/]/.test(parts[0])) continue;
     const right = parts[parts.length - 1].trim();
     if (/[+−×÷]/.test(right.replace(/^−/, ''))) continue;
     const ns = numbersIn(right);
