@@ -249,28 +249,27 @@ function isUniqueViolation(err: unknown): boolean {
 
 // ── Add XP to weekly league + lifetime total ──────────────────────────────────
 
-export async function addWeeklyXP(studentId: string, xpAmount: number): Promise<void> {
-  if (xpAmount <= 0) return;
+/**
+ * Credits XP earned outside a transaction of the caller's (mock tests,
+ * lessons) through the same daily cap as practice and flashcards
+ * (creditCappedXP). Returns the XP actually credited.
+ */
+export async function addWeeklyXP(studentId: string, xpAmount: number): Promise<number> {
+  if (!(xpAmount > 0)) return 0;
 
   const membership = await ensureCurrentWeekLeague(studentId);
 
   const today = usageDayKey(); // the India-time day
 
-  await prisma.$transaction([
-    prisma.leagueMembership.update({
-      where: { id: membership.id },
-      data:  { weeklyXP: { increment: xpAmount } },
-    }),
-    prisma.student.update({
-      where: { id: studentId },
-      data:  { totalLifetimeXP: { increment: xpAmount } },
-    }),
-    prisma.usageLog.upsert({
+  return prisma.$transaction(async (tx) => {
+    // Writes (and so locks) today's log row first, as creditCappedXP requires.
+    await tx.usageLog.upsert({
       where:  { studentId_date: { studentId, date: today } },
-      update: { xpEarned: { increment: xpAmount } },
-      create: { studentId, date: today, xpEarned: xpAmount },
-    }),
-  ]);
+      update: { xpEarned: { increment: 0 } },
+      create: { studentId, date: today },
+    });
+    return creditCappedXP(tx, studentId, membership.id, xpAmount, today);
+  });
 }
 
 // ── Count correct attempts in the trailing 7 days ─────────────────────────────

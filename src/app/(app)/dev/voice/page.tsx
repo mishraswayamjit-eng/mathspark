@@ -87,12 +87,13 @@ export default function VoiceTestPage() {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ text: spoken, model, speaker, pace, temperature }),
       });
-      const data = (await res.json()) as { audio?: string; mime?: string; voice?: Heard; error?: string; detail?: string };
+      const data = (await res.json()) as { audio?: string; mime?: string; voice?: Heard; error?: string };
       if (!res.ok || !data.audio) {
         setMessage(
           res.status === 503 ? 'SARVAM_API_KEY is not set for this deployment yet.'
             : res.status === 401 ? 'Sign in as a student first, then come back to this page.'
-            : `${data.error || 'The voice could not be played.'}${data.detail ? ` Sarvam said: ${data.detail}` : ''}`,
+            : res.status === 502 ? `${data.error || 'The voice could not be played.'} Sarvam's reason is in the server log.`
+            : data.error || 'The voice could not be played.',
         );
         return;
       }

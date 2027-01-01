@@ -50,10 +50,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Reset link is invalid or has expired.' }, { status: 400 });
     }
 
+    // The link was emailed to this address, so using it proves the parent controls
+    // the inbox: the email counts as proven (only the first proof is recorded).
+    // The new password also ends every other session of this account
+    // (src/lib/parentAccount.ts compares a fingerprint of the password hash).
     const passwordHash = await bcrypt.hash(password, 12);
     await prisma.parent.update({
       where: { id: parent.id },
-      data:  { passwordHash, resetToken: null, resetTokenExpiry: null },
+      data:  {
+        passwordHash, resetToken: null, resetTokenExpiry: null,
+        emailVerifiedAt: parent.emailVerifiedAt ?? new Date(),
+      },
     });
 
     return NextResponse.json({ ok: true });

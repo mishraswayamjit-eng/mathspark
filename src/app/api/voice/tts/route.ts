@@ -74,8 +74,9 @@ export async function GET(req: Request) {
     });
     const ms = Date.now() - started;
     if (!res.ok) {
-      const detail = (await res.text()).slice(0, 300);
-      return Response.json({ available: true, voice: settings, check: { ok: false, status: res.status, ms, detail } }, { headers });
+      // Sarvam's own words stay in the server log, never in the browser.
+      logError(`[voice/tts] check: Sarvam returned ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      return Response.json({ available: true, voice: settings, check: { ok: false, status: res.status, ms } }, { headers });
     }
     const data: unknown = await res.json();
     const audios = (data as { audios?: unknown }).audios;
@@ -150,10 +151,11 @@ export async function POST(req: Request) {
     return Response.json({ error: 'Voice has had a busy day. It will be back tomorrow!' }, { status: 429 });
   }
 
+  // requestSpeech logs Sarvam's own message on the server; it is not sent back.
   const spoken = await requestSpeech(text, voice, apiKey, 'voice/tts');
   if (!spoken.ok) {
     refundVoiceChars(studentId, text.length);
-    return Response.json({ error: 'Voice is unavailable right now.', detail: spoken.detail }, { status: 502 });
+    return Response.json({ error: 'Voice is unavailable right now.' }, { status: 502 });
   }
   return Response.json({
     audio: spoken.audio,

@@ -7,6 +7,10 @@ export default withAuth({
   pages: {
     signIn: '/auth/login',
   },
+  // A session that was ended (src/lib/parentAccount.ts) has no parent id.
+  callbacks: {
+    authorized: ({ token }) => typeof token?.id === 'string' && token.id.length > 0,
+  },
 });
 
 export const config = {
