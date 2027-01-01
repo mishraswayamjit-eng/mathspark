@@ -17,6 +17,9 @@ import {
   gradeDailyChallenge,
   indiaDayOfYear,
 } from '@/lib/dailyChallenge';
+import { isBankDailyGrade, DAILY_QUESTIONS } from '@/lib/dailyPlan';
+import { bankAnswerKey, loadBankDaily, toChallengeQuestions } from '@/lib/dailyBank';
+import { loadLookupSoon } from '@/lib/figures/lazyLookup';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,6 +42,10 @@ interface StoredData {
   challenges: Record<string, StoredChallenge[]>;
 }
 
+// Grades 4 and 5 are built from the question bank (src/lib/dailyBank.ts): ids
+// only, every question read from the database. The other grades still play the
+// stored copies in data/daily-challenges.json (unchanged for now).
+//
 // Cache the parsed JSON in memory (survives across requests in the same serverless instance)
 let cached: StoredData | null = null;
 
@@ -57,8 +64,8 @@ interface Todays {
   index: number;
 }
 
-/** Today's (India-time) challenge for a grade, or null when that grade has none. */
-function todaysChallenge(grade: number, now: Date): Todays | null {
+/** Today's (India-time) stored challenge for a grade, or null when that grade has none. */
+function todaysStoredChallenge(grade: number, now: Date): Todays | null {
   const data = loadData();
   if (!data || !data.challenges) return null;
   const list = data.challenges[String(grade)];
@@ -101,7 +108,43 @@ export async function GET() {
       return NextResponse.json({ error: 'Student not found' }, { status: 404, headers: NO_STORE });
     }
 
-    const todays = todaysChallenge(student.grade, now);
+    if (isBankDailyGrade(student.grade)) {
+      const [bank, lookup] = await Promise.all([loadBankDaily(student.grade, now), loadLookupSoon()]);
+      if (!bank || bank.kind === 'rest') {
+        // Too few of today's questions can be served: nothing is shown or marked.
+        return NextResponse.json(
+          { error: 'Today\u2019s challenge is resting. Come back tomorrow!', reason: 'rest', grade: student.grade, streak },
+          { status: 404, headers: NO_STORE },
+        );
+      }
+      const questions = toChallengeQuestions(bank.rows, lookup.withVisual);
+      const answerKey: Record<string, string> = {};
+      for (let i = 0; i < bank.rows.length; i++) answerKey[String(i + 1)] = bank.rows[i].correctAnswer;
+      const meta = loadData()?.meta ?? {};
+      return NextResponse.json(
+        {
+          meta,
+          challenge: {
+            challengeId: bank.challengeId,
+            grade: student.grade,
+            day: bank.dayOfYear,
+            questionsCount: questions.length,
+            estimatedMinutes: Math.max(1, Math.ceil((questions.length * 3) / DAILY_QUESTIONS)),
+            questions,
+            answerKey,
+            funFact: '',
+          },
+          dayOfYear: bank.dayOfYear,
+          index: bank.dayOfYear - 1,
+          grade: student.grade,
+          streak,
+          completedToday: done !== null,
+        },
+        { headers: NO_STORE },
+      );
+    }
+
+    const todays = todaysStoredChallenge(student.grade, now);
     if (!todays) {
       return NextResponse.json(
         { error: `No challenges for grade ${student.grade}`, grade: student.grade, streak },
@@ -130,15 +173,18 @@ export async function GET() {
 // POST /api/daily-challenge-data
 // Body: { challengeId: string, answers: string[] }   one letter A-D per question, in order
 //
-// Finishes today's challenge. The answers are marked HERE against the stored
-// answer key (the score the browser worked out is never asked for), and the XP
+// Finishes today's challenge. The answers are marked HERE against the answer
+// key: for Grades 4 and 5 the database's key for today's questions, read again
+// now; for the other grades the stored key (the score the browser worked out is
+// never asked for), and the XP
 // is paid through the daily cap, at most once per child per India-time day: the
 // `ContentView` row written below is the record, and its unique key refuses a
 // second one. That row also makes today count for the streak.
 //
 // Reply: { score, total, results, xpAwarded, alreadyCompleted, streak }
 //   409 { error, reason: 'stale' } when `challengeId` is not today's challenge
-//   (the day changed while the child was playing): nothing is recorded.
+//   (the day changed while the child was playing, or today's questions changed
+//   since they were shown): nothing is recorded.
 export async function POST(req: Request) {
   const studentId = await getAuthenticatedStudentId();
   if (!studentId) {
@@ -175,19 +221,28 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Student not found' }, { status: 404, headers: NO_STORE });
     }
 
-    const todays = todaysChallenge(student.grade, now);
-    if (!todays) {
-      return NextResponse.json({ error: `No challenges for grade ${student.grade}` }, { status: 404, headers: NO_STORE });
-    }
-    if (todays.challenge.challengeId !== body.challengeId) {
-      return NextResponse.json(
-        { error: 'A fresh challenge is ready for you. Let\u2019s play today\u2019s one!', reason: 'stale' },
-        { status: 409, headers: NO_STORE },
-      );
+    const staleReply = () => NextResponse.json(
+      { error: 'A fresh challenge is ready for you. Let\u2019s play today\u2019s one!', reason: 'stale' },
+      { status: 409, headers: NO_STORE },
+    );
+
+    let key: ReadonlyArray<{ correctAnswer: string }>;
+    if (isBankDailyGrade(student.grade)) {
+      // Today's questions read again from the database: the key is the database's.
+      const bank = await loadBankDaily(student.grade, now);
+      if (!bank || bank.kind === 'rest' || bank.challengeId !== body.challengeId) return staleReply();
+      key = bankAnswerKey(bank.rows);
+    } else {
+      const todays = todaysStoredChallenge(student.grade, now);
+      if (!todays) {
+        return NextResponse.json({ error: `No challenges for grade ${student.grade}` }, { status: 404, headers: NO_STORE });
+      }
+      if (todays.challenge.challengeId !== body.challengeId) return staleReply();
+      key = todays.challenge.questions;
     }
 
-    // Server-side marking: the child's letters against the stored key.
-    const mark = gradeDailyChallenge(todays.challenge.questions, body.answers);
+    // Server-side marking: the child's letters against the key.
+    const mark = gradeDailyChallenge(key, body.answers);
     if (!mark) {
       return NextResponse.json({ error: 'Invalid answers' }, { status: 400, headers: NO_STORE });
     }

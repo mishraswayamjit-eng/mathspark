@@ -16,6 +16,13 @@ export interface ChallengeQuestion {
   hints: string[];
   stepByStep: Array<{ step: number; text: string; latex?: string }>;
   topicBucket: string;
+  // Sent for the grades built from the question bank (src/lib/dailyBank.ts):
+  questionLatex?: string;
+  difficulty?: string;
+  /** The figure the question needs and its step pictures, as practice serves them. */
+  visual?: import('@/lib/figures/types').ServedVisual;
+  speech?: import('@/types').QuestionSpeech;
+  voiceSigs?: Record<string, string>;
 }
 
 export interface DailyChallenge {
@@ -58,6 +65,8 @@ export type TodaysChallengeLoad =
   | { kind: 'ok'; data: TodaysChallengeResponse }
   /** This grade has no challenges. */
   | { kind: 'none'; grade: number | null }
+  /** Today's challenge cannot be served (too few of its questions are available): come back tomorrow. */
+  | { kind: 'rest' }
   /** Not signed in, offline, or the server could not answer. */
   | { kind: 'unavailable' };
 
@@ -67,11 +76,13 @@ export async function loadTodaysChallenge(): Promise<TodaysChallengeLoad> {
     const res = await fetch('/api/daily-challenge-data', { cache: 'no-store' });
     if (res.status === 404) {
       let grade: number | null = null;
+      let rest = false;
       try {
         const body = await res.json();
         if (body && typeof body.grade === 'number') grade = body.grade;
+        rest = !!body && body.reason === 'rest';
       } catch { /* no body: grade stays unknown */ }
-      return { kind: 'none', grade };
+      return rest ? { kind: 'rest' } : { kind: 'none', grade };
     }
     if (!res.ok) return { kind: 'unavailable' };
     return { kind: 'ok', data: (await res.json()) as TodaysChallengeResponse };
