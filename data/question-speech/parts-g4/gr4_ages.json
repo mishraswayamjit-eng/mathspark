@@ -1009,7 +1009,7 @@
  "G4_C_AGES_005": {
   "q": "A mother is 3 times as old as her daughter. Their ages add up to 56 years. How old is the daughter?",
   "options": [
-   "17",
+   "28",
    "14",
    "42",
    "53"
@@ -1028,7 +1028,7 @@
  "G4_C_AGES_006": {
   "q": "A mother is 4 times as old as her daughter. Their ages add up to 35 years. How old is the daughter?",
   "options": [
-   "11",
+   "30",
    "28",
    "7",
    "31"
@@ -1048,7 +1048,7 @@
   "q": "A father is 5 times as old as his son. Their ages add up to 66 years. How old is the father?",
   "options": [
    "55",
-   "60",
+   "33",
    "11",
    "61"
   ],
@@ -1066,7 +1066,7 @@
  "G4_C_AGES_008": {
   "q": "A mother is 4 times as old as her daughter. Their ages add up to 30 years. How old is the daughter?",
   "options": [
-   "10",
+   "15",
    "24",
    "26",
    "6"
@@ -1104,7 +1104,7 @@
  "G4_C_AGES_010": {
   "q": "An aunt is 4 times as old as her niece. In 6 years, their ages will add up to 32 years. How old is the niece now?",
   "options": [
-   "6",
+   "5",
    "4",
    "10",
    "16"
@@ -1143,7 +1143,7 @@
   "q": "A father is 6 times as old as his son. In 5 years, their ages will add up to 45 years. How old is the son now?",
   "options": [
    "5",
-   "7",
+   "6",
    "10",
    "30"
   ],
@@ -1199,7 +1199,7 @@
  "G4_C_AGES_015": {
   "q": "The ages of Meera and Dev add up to 51 years. Dev is 5 years older than Meera. How old is Meera?",
   "options": [
-   "24",
+   "5",
    "46",
    "23",
    "28"
@@ -1218,7 +1218,7 @@
  "G4_C_AGES_016": {
   "q": "The ages of Kabir and Anaya add up to 49 years. Anaya is 7 years older than Kabir. How old is Anaya?",
   "options": [
-   "29",
+   "7",
    "42",
    "21",
    "28"
@@ -1238,7 +1238,7 @@
   "q": "Dev is 14 years old and his uncle is 39. In how many years will the uncle be twice as old as Dev?",
   "options": [
    "25",
-   "13",
+   "14",
    "11",
    "12"
   ],
@@ -1258,7 +1258,7 @@
   "options": [
    "19",
    "28",
-   "21",
+   "9",
    "20"
   ],
   "hints": [
@@ -1334,7 +1334,7 @@
   "options": [
    "48",
    "30",
-   "49",
+   "33",
    "15"
   ],
   "hints": [
