@@ -8,11 +8,12 @@ import Button, { buttonClass } from '@/components/ui/Button';
 import Icon, { type IconName, type IconTone } from '@/components/ui/Icon';
 import SectionTitle from '@/components/ui/SectionTitle';
 import { WidePage } from '@/components/ui/PageColumn';
-import { PUBLIC_QUESTION_FLOOR_TEXT } from '@/lib/seo/bankFacts';
+import { PLANS as CATALOGUE, YEARLY_MONTHS_CHARGED, type PlanKey } from '@/lib/billing/plans';
+import { PAID_PLAN_KEYS, comparisonRows, planFeatureLines } from '@/lib/billing/planFeatures';
 
 // The pricing page itself (Notebook look). page.tsx decides whether it is shown
-// (the monetization switch); the dev story renders it directly. Change no price
-// or plan here without the owner. Promises the code does not keep were removed
+// (the monetization switch); the dev story renders it directly. Prices and plans
+// come from the plan catalogue (see "Plan data" below). Promises the code does not keep were removed
 // (no free trial, refund, sibling discount, proration or "100 AI chats a day"
 // exists in the code, and the coaching price comparison had no source): see
 // docs/mathspark-discovery-progress.md. The subscription design for Release 4
@@ -27,10 +28,11 @@ import { PUBLIC_QUESTION_FLOOR_TEXT } from '@/lib/seo/bankFacts';
 // edge; no tape, so the badge has the edge to itself). Ticks are drawn.
 
 interface Plan {
-  id: string;
+  id: PlanKey;
   icon: IconName;
   tone: IconTone;
   name: string;
+  /** Rupees, from the plan catalogue (src/lib/billing/plans.ts). */
   monthly: number;
   annual: number;
   annualMonthly: number;
@@ -40,98 +42,43 @@ interface Plan {
 }
 
 // ── Plan data ──────────────────────────────────────────────────────────────
+// Names, prices and what each plan includes come from the plan catalogue
+// (src/lib/billing/plans.ts, PROVISIONAL prices) and src/lib/billing/planFeatures.ts:
+// change them there, never here. Every paid plan has the whole app; plans differ
+// in the number of children and Sparky's allowance.
 
-const PLANS: Plan[] = [
-  {
-    id:      'starter',
-    icon:    'sparkle',
-    tone:    'success',
-    name:    'Starter',
-    monthly: 500,
-    annual:  4800,
-    annualMonthly: 400,
-    popular: false,
-    features: [
-      `${PUBLIC_QUESTION_FLOOR_TEXT}+ practice questions`,
-      '1 hour / day',
-      '3-level hint system',
-      'Step-by-step solutions',
-      '5 AI tutor chats / day',
-      'Progress tracking',
-    ],
-    locked: [
-      'Diagnostic quiz',
-      'Adaptive difficulty',
-      'Misconception feedback',
-      'Mock test mode',
-      'Parent dashboard',
-      'Badges & streaks',
-    ],
-  },
-  {
-    id:      'advanced',
-    icon:    'rocket',
-    tone:    'action',
-    name:    'Advanced',
-    monthly: 1500,
-    annual:  14400,
-    annualMonthly: 1200,
-    popular: true,
-    features: [
-      'Everything in Starter',
-      '5 hours / day',
-      'Diagnostic quiz',
-      'Adaptive difficulty engine',
-      'Misconception feedback',
-      'Mock test mode',
-      '25 AI tutor chats / day',
-    ],
-    locked: [
-      'Full dashboard & analytics',
-      'Parent dashboard',
-      'Badges & streaks',
-    ],
-  },
-  {
-    id:      'unlimited',
-    icon:    'trophy',
-    tone:    'star',
-    name:    'Unlimited',
-    monthly: 5000,
-    annual:  48000,
-    annualMonthly: 4000,
-    popular: false,
-    features: [
-      'Everything in Advanced',
-      'Unlimited time / day',
-      'Mock test mode (all tests)',
-      'Full dashboard & analytics',
-      'Parent dashboard',
-      'Badges, streaks & XP',
-    ],
+const LOOK: Record<PlanKey, { icon: IconName; tone: IconTone }> = {
+  free:        { icon: 'sparkle', tone: 'success' },
+  solo:        { icon: 'sparkle', tone: 'success' },
+  family:      { icon: 'rocket',  tone: 'action' },
+  family_plus: { icon: 'trophy',  tone: 'star' },
+};
+
+const rupees = (paise: number) => Math.round(paise / 100);
+
+const PLANS: Plan[] = PAID_PLAN_KEYS.map((key) => {
+  const plan = CATALOGUE[key];
+  const yearly = plan.priceYearlyPaise ?? plan.priceMonthlyPaise * YEARLY_MONTHS_CHARGED;
+  return {
+    id: key,
+    icon: LOOK[key].icon,
+    tone: LOOK[key].tone,
+    name: plan.name,
+    monthly: rupees(plan.priceMonthlyPaise),
+    annual: rupees(yearly),
+    annualMonthly: Math.round(rupees(yearly) / 12),
+    popular: key === 'family',
+    features: planFeatureLines(key),
     locked: [],
-  },
-];
+  };
+});
 
 // Questions and answers: none yet. Every earlier answer promised something the code
 // does not do (a 7-day trial, proration, sibling discount, refunds, what happens at
 // expiry). Add one back only when it is true.
 const FAQS: Array<{ q: string; a: string }> = [];
 
-const COMPARISON_ROWS = [
-  { feature: 'Practice questions',      starter: `${PUBLIC_QUESTION_FLOOR_TEXT}+`, advanced: `${PUBLIC_QUESTION_FLOOR_TEXT}+`, unlimited: `${PUBLIC_QUESTION_FLOOR_TEXT}+` },
-  { feature: 'Daily time limit',        starter: '1 hour',   advanced: '5 hours',  unlimited: 'Unlimited' },
-  { feature: 'Hint system',             starter: true,        advanced: true,        unlimited: true },
-  { feature: 'Step-by-step solutions',  starter: true,        advanced: true,        unlimited: true },
-  { feature: 'Diagnostic quiz',         starter: false,       advanced: true,        unlimited: true },
-  { feature: 'Adaptive difficulty',     starter: false,       advanced: true,        unlimited: true },
-  { feature: 'Misconception feedback',  starter: false,       advanced: true,        unlimited: true },
-  { feature: 'Progress tracking',       starter: true,        advanced: true,        unlimited: true },
-  { feature: 'Full dashboard',          starter: false,       advanced: false,       unlimited: true },
-  { feature: 'Mock test mode',          starter: false,       advanced: true,        unlimited: true },
-  { feature: 'Parent dashboard',        starter: false,       advanced: false,       unlimited: true },
-  { feature: 'Badges & streaks',        starter: false,       advanced: false,       unlimited: true },
-];
+const COMPARISON_ROWS = comparisonRows();
 
 function Check() {
   return (
@@ -215,7 +162,7 @@ export default function PricingView() {
                 <BillingChoice on={!annual} onClick={() => setAnnual(false)}>Monthly</BillingChoice>
                 <BillingChoice on={annual} onClick={() => setAnnual(true)}>
                   Annual
-                  <span className="bg-star text-ink text-caption px-2 py-0.5 rounded-full border-2 border-[color:var(--fill-outline)]">Save 20%</span>
+                  <span className="bg-star text-ink text-caption px-2 py-0.5 rounded-full border-2 border-[color:var(--fill-outline)]">1 month free</span>
                 </BillingChoice>
               </div>
             </div>
@@ -316,9 +263,9 @@ export default function PricingView() {
                       {COMPARISON_ROWS.map((row, i) => (
                         <tr key={i} className={i % 2 === 0 ? 'bg-card' : 'bg-soft'}>
                           <th scope="row" className="text-left px-3 py-2.5 text-label font-bold text-ink">{row.feature}</th>
-                          <td className="text-center px-2 py-2.5"><Cell v={row.starter} /></td>
-                          <td className="text-center px-2 py-2.5"><Cell v={row.advanced} /></td>
-                          <td className="text-center px-2 py-2.5"><Cell v={row.unlimited} /></td>
+                          {row.cells.map((cell, j) => (
+                            <td key={j} className="text-center px-2 py-2.5"><Cell v={cell} /></td>
+                          ))}
                         </tr>
                       ))}
                     </tbody>

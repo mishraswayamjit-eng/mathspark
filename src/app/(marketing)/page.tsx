@@ -22,6 +22,8 @@ import TopicFamilies from '@/components/landing/TopicFamilies';
 import PencilPath from '@/components/ui/PencilPath';
 import { publishedPageMetadata, seoConfig, serializeJsonLd, siteJsonLd } from '@/lib/seo/site';
 import { PUBLIC_QUESTION_FLOOR_TEXT } from '@/lib/seo/bankFacts';
+import { PLANS as CATALOGUE, formatRupees } from '@/lib/billing/plans';
+import { PAID_PLAN_KEYS, planFeatureLines } from '@/lib/billing/planFeatures';
 
 // Title, description, the preferred address and indexing (src/lib/seo/site.ts). Every
 // word must stay true of the app: Grades 4 and 5 are the supported grades
@@ -37,23 +39,18 @@ export const metadata: Metadata = publishedPageMetadata('/', {
 // Data (server-only — never shipped to client JS bundle)
 // ─────────────────────────────────────────────────────────────────────────────
 
-const PLANS = [
-  {
-    id: 'starter', name: 'Starter', icon: 'rocket' as IconName, monthly: 500,
-    popular: false,
-    features: [`${PUBLIC_QUESTION_FLOOR_TEXT}+ practice questions`,'1 hour / day','3-level hint system','Step-by-step solutions','5 AI tutor chats / day','Progress tracking'],
-  },
-  {
-    id: 'advanced', name: 'Advanced', icon: 'streak' as IconName, monthly: 1500,
-    popular: true,
-    features: ['Everything in Starter','5 hours / day','Diagnostic quiz','Adaptive difficulty engine','Misconception feedback','25 AI tutor chats / day'],
-  },
-  {
-    id: 'unlimited', name: 'Unlimited', icon: 'trophy' as IconName, monthly: 5000,
-    popular: false,
-    features: ['Everything in Advanced','Unlimited time / day','Mock test mode (all tests)','Full dashboard & analytics','Parent dashboard','Badges, streaks & XP'],
-  },
-];
+// The paid plans, prices and what each includes, from the plan catalogue
+// (src/lib/billing/plans.ts, PROVISIONAL prices; src/lib/billing/planFeatures.ts).
+// Shown only when the monetization switch is on.
+const PLAN_ICONS: Record<string, IconName> = { solo: 'rocket', family: 'streak', family_plus: 'trophy' };
+const PLANS = PAID_PLAN_KEYS.map((key) => ({
+  id: key,
+  name: CATALOGUE[key].name,
+  icon: PLAN_ICONS[key] ?? 'rocket',
+  monthlyPaise: CATALOGUE[key].priceMonthlyPaise,
+  popular: key === 'family',
+  features: planFeatureLines(key),
+}));
 
 // Never claim past papers, real or official IPM questions, or any link with the IPM
 // organisers: the owner holds no rights to past papers (owner decision, 31 Dec 2026).
@@ -517,7 +514,7 @@ export default function LandingPage() {
                         <span className="text-ink font-extrabold text-title">{plan.name}</span>
                       </div>
                       <div className="flex items-baseline gap-1 mb-5">
-                        <span className="font-display text-display text-ink">₹{plan.monthly.toLocaleString('en-IN')}</span>
+                        <span className="font-display text-display text-ink">{formatRupees(plan.monthlyPaise)}</span>
                         <span className="text-ink-muted text-label">/mo</span>
                       </div>
                       <ul className="space-y-2 flex-1 mb-5">
