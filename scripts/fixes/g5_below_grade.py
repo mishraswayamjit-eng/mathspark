@@ -377,6 +377,7 @@ def undo(kind, write):
 # -- sizing -------------------------------------------------------------------------------------
 
 PRACTICE_MIN = 15   # per level: a 14-day seen window, three right answers to finish a step, room for misses
+DAILY_MIN_EASY = 3  # Daily Challenge: one Easy a day, a topic about every 4 days, no repeat inside 21 days
 
 
 def size():
@@ -408,10 +409,14 @@ def size():
         after = collections.Counter(q["difficulty"] for q in qs if q["id"] not in gone)
         to = collections.Counter(d["to"] for d in mine.values() if d["action"] == "move")
         low = [l for l in ("Easy", "Medium") if after[l] < PRACTICE_MIN]
+        dc = collections.Counter(q["difficulty"] for q in qs if q["id"] not in gone
+                                 and q["source"] not in ("ai_generated", "ipm_textbook"))
+        if dc["Easy"] < DAILY_MIN_EASY:
+            low.append("daily Easy %d" % dc["Easy"])
         print("%-16s %15s %6d %5d %6d %6d %5d %15s  %s%s" % (
             node[4:], "%d/%d/%d" % (now["Easy"], now["Medium"], now["Hard"]), len(mine), act["move"], dup, nohome, act["look"],
             "%d/%d/%d" % (after["Easy"], after["Medium"], after["Hard"]), ", ".join("%s %d" % kv for kv in to.most_common()),
-            ("   BELOW %d: %s" % (PRACTICE_MIN, "/".join(low))) if low else ""))
+            ("   LOW: %s" % ", ".join(low)) if low else ""))
         tot.update({"below": len(mine), "move": act["move"], "dup": dup, "nohome": nohome, "look": act["look"]})
     print("%-16s %15s %6d %5d %6d %6d %5d" % ("TOTAL", "", tot["below"], tot["move"], tot["dup"], tot["nohome"], tot["look"]))
     looks = [(k, d) for k, d in dec.items() if d["action"] == "look"]

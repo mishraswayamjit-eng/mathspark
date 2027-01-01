@@ -363,6 +363,24 @@ def main():
             "%d -> %d" % (now["Hard"], after["Hard"]), sum(1 for q in rows if q["node"] == node and is_real(q)),
             em["Medium"], em["Hard"]))
 
+    # -- 5b. New Medium and Hard questions each exam topic needs for daily mocks ----------------
+    shape = test_pools.paper_shape(5) or []
+    easy_share, hard_share = test_pools.difficulty_mix(5) or (0.05, 0.35)
+    med_share = 1 - easy_share - hard_share
+    print("\n5b. Daily 40-question mocks without a repeat (audited paper shape, mix E/M/H %.2f/%.2f/%.2f;"
+          " counts only questions a generated test may draw)" % (easy_share, med_share, hard_share))
+    print("   %-16s %5s %8s %8s %10s %10s %12s" % ("topic", "slots", "have M", "have H", "10 tests", "30 tests",
+                                                "write (30)"))
+    for node, w in shape:
+        slots = w * 40
+        qs = [q for q in rows if q["node"] == node and not is_real(q) and q["id"] not in gone and test_pools.mock_eligible(q)]
+        c = collections.Counter(moved.get(q["id"], q["difficulty"]) for q in qs)
+        need = lambda days, share: int(math.ceil(slots * days * share))  # noqa: E731
+        print("   %-16s %5.1f %8d %8d %10s %10s %12s" % (
+            node[4:], slots, c["Medium"], c["Hard"], "M%d H%d" % (need(10, med_share), need(10, hard_share)),
+            "M%d H%d" % (need(30, med_share), need(30, hard_share)),
+            "M%d H%d" % (max(0, need(30, med_share) - c["Medium"]), max(0, need(30, hard_share) - c["Hard"]))))
+
     # -- 6. Real-paper skills the bank under-serves -------------------------------------------
     if os.path.exists(SKILLS):
         with io.open(SKILLS, encoding="utf-8") as fh:
