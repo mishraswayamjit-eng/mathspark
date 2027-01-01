@@ -35,6 +35,7 @@ import {
 import { testTypeLabel } from '@/lib/testTypeLabel';
 import { isPastPapersEnabled } from '@/lib/pastPapers';
 import { DAILY_CHALLENGE_KIND } from '@/lib/dailyChallenge';
+import { buildExamReadyView, type ExamReadyView } from '@/lib/examReady';
 
 // ─── What the report shows ───────────────────────────────────────────────────
 
@@ -123,6 +124,11 @@ export interface ParentReportData {
     flashcardSessions: number;
     flashcardCards: number;
   };
+  /**
+   * Exam readiness (src/lib/examReady), from the same topic rows as the list
+   * above. Null where the child's grade does not get it or there is nothing to show.
+   */
+  examReady: ExamReadyView | null;
 }
 
 // ─── The rows it is built from ───────────────────────────────────────────────
@@ -160,6 +166,11 @@ export interface ParentReportInput {
   flashcardSessions: ReadonlyArray<{ createdAt: Date; cardsReviewed: number; duration: number }>;
   /** Attempt.timeTakenMs of the answers in the week window (0: not measured). */
   weekAnswerTimesMs: ReadonlyArray<number>;
+  /**
+   * Exam readiness, when the child's grade gets it (examReadyOffered): the topic ids
+   * that have questions, or null when that read failed. Left out: no exam readiness.
+   */
+  examReady?: { withQuestions: ReadonlySet<string> | null } | null;
 }
 
 /** How many of the latest tests the report lists. */
@@ -289,5 +300,6 @@ export function buildParentReport(input: ParentReportInput): ParentReportData {
       flashcardSessions: input.flashcardSessions.length,
       flashcardCards,
     },
+    examReady: input.examReady ? buildExamReadyView(nodeTopics, input.examReady.withQuestions) : null,
   };
 }

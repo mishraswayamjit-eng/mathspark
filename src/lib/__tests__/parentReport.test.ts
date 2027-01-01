@@ -263,3 +263,28 @@ describe('buildParentReport: other children', () => {
     expect(report.stats.mastered).toBe(2);
   });
 });
+
+describe('buildParentReport: exam readiness', () => {
+  const ALL = new Set(getTopicsForGrade(5).map((n) => n.id));
+
+  it('is left out unless the loader hands in the topics with questions', () => {
+    expect(buildParentReport(grade5Input()).examReady).toBeNull();
+    expect(buildParentReport(grade5Input({ examReady: null })).examReady).toBeNull();
+  });
+
+  it('is built from the same topic rows as the list, strengths included', () => {
+    const report = buildParentReport(grade5Input({ examReady: { withQuestions: ALL } }));
+    const view = report.examReady;
+    if (!view || view.status !== 'ready') throw new Error('expected a view');
+    expect(view.started).toBe(true);
+    // The Strong topics are the report's Strong and Mastered bands.
+    const strongIds = report.families.flatMap((f) => f.started).filter((t) => t.band === 'strong' || t.band === 'mastered').map((t) => t.id);
+    expect(view.strong.map((t) => t.id).sort()).toEqual(strongIds.sort());
+    expect(view.next).toHaveLength(3);
+    view.next.forEach((t) => expect(t.href).toBe(`/topic/${t.id}`));
+  });
+
+  it('says so kindly when the topics with questions could not be read', () => {
+    expect(buildParentReport(grade5Input({ examReady: { withQuestions: null } })).examReady).toEqual({ status: 'unavailable' });
+  });
+});

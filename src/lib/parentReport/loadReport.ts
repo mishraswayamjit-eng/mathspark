@@ -12,6 +12,8 @@ import { displayName } from '@/lib/displayName';
 import { weeklyWindowStart } from '@/lib/studentDashboard';
 import { loadStreakAttempts } from '@/lib/student/streakData';
 import { loadGradeAnswerCounts } from '@/lib/student/nodeCounts';
+import { examReadyOffered } from '@/lib/examReady';
+import { loadNodesWithQuestions } from '@/lib/examReady/load';
 import { buildParentReport, RECENT_TESTS, type ParentReportData } from './buildReport';
 
 /** Upper bounds on rows read (each is a few small columns). */
@@ -33,10 +35,11 @@ export async function loadParentReport(studentId: string, now: Date = new Date()
     select: { name: true, grade: true },
   });
   if (!student) return null;
+  const offerExamReady = examReadyOffered(student.grade);
 
   const [
     progress, allTopics, answerCounts, practiceMoments, totalSolved,
-    tests, testsFinished, contentViews, lessonLevels, flashcardSessions, weekAnswers,
+    tests, testsFinished, contentViews, lessonLevels, flashcardSessions, weekAnswers, withQuestions,
   ] = await Promise.all([
     prisma.progress.findMany({
       where: { studentId },
@@ -77,6 +80,8 @@ export async function loadParentReport(studentId: string, now: Date = new Date()
       select: { timeTakenMs: true },
       take: MAX_WEEK_ANSWERS,
     }),
+    // Exam readiness: the topics with questions (null on a failed read; src/lib/examReady/load.ts).
+    offerExamReady ? loadNodesWithQuestions(student.grade) : Promise.resolve(null),
   ]);
 
   // Only the child's own grade: a Grade 5 report must not list the Grade 4
@@ -108,5 +113,6 @@ export async function loadParentReport(studentId: string, now: Date = new Date()
     lessonLevels,
     flashcardSessions,
     weekAnswerTimesMs: weekAnswers.map((a) => a.timeTakenMs),
+    examReady: offerExamReady ? { withQuestions } : null,
   });
 }
