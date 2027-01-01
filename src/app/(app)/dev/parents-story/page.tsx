@@ -38,6 +38,8 @@ import AddChildBlocked from '../../parent/add-child/AddChildBlocked';
 import { canAddChild, type AddChildBlock } from '@/lib/billing/addChild';
 import { AI_HELP_KINDS, entitlementsFor, type CapCeilings, type SubscriptionStatus } from '@/lib/billing/entitlements';
 import type { PlanKey } from '@/lib/billing/plans';
+import { billingSummary, type FamilyState } from '@/lib/billing/offers';
+import PlanView from '../../parent/plan/PlanView';
 import { ChatList, ChatTranscript, ChatsLayout, ChatsSkeleton } from '../../parent/[studentId]/chats/ChatsView';
 import {
   CHATS_NOT_NOW_LINE, chatsHref, firstLineOf, forParent, type ChildChatMessage, type ChildChatSession,
@@ -325,6 +327,34 @@ function AddChildFull({ block }: { block: AddChildBlock }) {
     </Bare>
   );
 }
+
+// ─── Your plan (payments on) ─────────────────────────────────────────────────
+
+// A fixed "today" so the dates and the amounts due never change.
+const PLAN_NOW = new Date('2027-01-10T06:30:00.000Z');
+const PLAN_START = new Date('2026-12-25T06:30:00.000Z');
+const PLAN_END = new Date('2027-01-25T06:30:00.000Z');
+
+function planState(over: Partial<FamilyState>): FamilyState {
+  return {
+    planKey: null, status: 'none', billingPeriod: 'monthly', extraChildren: 0,
+    trialEndsAt: null, currentPeriodStart: null, currentPeriodEnd: null, graceEndsAt: null,
+    pendingPlanKey: null, activeChildren: 1, pausedChildren: 0,
+    ...over,
+  };
+}
+
+function PlanStory({ state, canPay = true, message = '' }: { state: FamilyState; canPay?: boolean; message?: string }) {
+  return (
+    <Bare>
+      <ParentFrame header={{ title: 'Your plan', backHref: '/dev/parents-story', backLabel: 'Back to the parent dashboard' }} width="narrow">
+        <PlanView summary={billingSummary(state, PLAN_NOW)} canPay={canPay} message={message} onChoose={noop} onExtraPlace={noop} onCancel={noop} />
+      </ParentFrame>
+    </Bare>
+  );
+}
+
+const PAID = { currentPeriodStart: PLAN_START, currentPeriodEnd: PLAN_END };
 
 // ─── Frames ──────────────────────────────────────────────────────────────────
 
@@ -647,6 +677,16 @@ const VIEWS: Record<string, { label: string; render: () => ReactNode }> = {
   'add-child-trial': { label: 'Add a child, payments on: free trial full', render: () => <AddChildFull block={storyBlock('family', 'trialing', 2)} /> },
   'add-child-extra': { label: 'Add a child, payments on: Family Plus full (an extra place)', render: () => <AddChildFull block={storyBlock('family_plus', 'active', 3)} /> },
   'add-child-account-full': { label: 'Add a child, payments on: five children, the account limit', render: () => <AddChildFull block={storyBlock('family_plus', 'active', 5, 2)} /> },
+  'plan-trial': { label: 'Your plan: the free trial (choose a plan)', render: () => <PlanStory state={planState({ planKey: 'family', status: 'trialing', trialEndsAt: new Date('2027-01-14T06:30:00.000Z'), activeChildren: 2 })} /> },
+  'plan-free': { label: 'Your plan: Free, one child waiting for a place', render: () => <PlanStory state={planState({ planKey: 'free', status: 'lapsed', activeChildren: 1, pausedChildren: 1 })} /> },
+  'plan-solo': { label: 'Your plan: Solo, active (move up)', render: () => <PlanStory state={planState({ planKey: 'solo', status: 'active', ...PAID })} /> },
+  'plan-family-plus': { label: 'Your plan: Family Plus, active (an extra place, move down)', render: () => <PlanStory state={planState({ planKey: 'family_plus', status: 'active', extraChildren: 1, activeChildren: 4, ...PAID })} /> },
+  'plan-yearly': { label: 'Your plan: Family, yearly', render: () => <PlanStory state={planState({ planKey: 'family', status: 'active', billingPeriod: 'yearly', currentPeriodStart: PLAN_START, currentPeriodEnd: new Date('2027-12-25T06:30:00.000Z'), activeChildren: 2 })} /> },
+  'plan-downgrade': { label: 'Your plan: Family Plus, moving to Family at renewal', render: () => <PlanStory state={planState({ planKey: 'family_plus', status: 'active', pendingPlanKey: 'family', activeChildren: 2, ...PAID })} /> },
+  'plan-cancelled': { label: 'Your plan: Family, stopped renewing', render: () => <PlanStory state={planState({ planKey: 'family', status: 'cancelled', activeChildren: 2, ...PAID })} /> },
+  'plan-past-due': { label: 'Your plan: Family, a renewal payment did not go through', render: () => <PlanStory state={planState({ planKey: 'family', status: 'past_due', graceEndsAt: new Date('2027-01-16T06:30:00.000Z'), activeChildren: 2, ...PAID })} /> },
+  'plan-done': { label: 'Your plan: after a change (done line)', render: () => <PlanStory state={planState({ planKey: 'family', status: 'active', activeChildren: 2, ...PAID })} message="Done. Your plan is up to date." /> },
+  'plan-soon': { label: 'Your plan: no provider yet (plans open soon)', render: () => <PlanStory state={planState({ planKey: 'family', status: 'trialing', trialEndsAt: new Date('2027-01-14T06:30:00.000Z') })} canPay={false} /> },
 
   'not-found': { label: 'Not found (root)', render: () => <Bare><NotFound /></Bare> },
   'root-error': { label: 'Root error boundary', render: () => <Bare><RootError error={err} reset={noop} /></Bare> },

@@ -62,6 +62,8 @@ function ParentDashboard() {
   const params = useSearchParams();
   const managing = params?.get('view') === 'manage';
   const [children, setChildren] = useState<Child[]>([]);
+  // Plans exist in this environment (PAYMENTS_PROVIDER): show "Your plan".
+  const [plansOn, setPlansOn] = useState(false);
   const [loading,  setLoading]  = useState(true);
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [busyId,    setBusyId]    = useState<string | null>(null);
@@ -106,6 +108,17 @@ function ParentDashboard() {
       })
       .catch((err) => { logError('[parent/dashboard] fetch children', err); setLoading(false); });
   }, [status, lock.opened]);
+
+  // Whether plans exist here (always false while payments are off, the default).
+  useEffect(() => {
+    if (status !== 'authenticated') return;
+    let live = true;
+    fetch('/api/parent/billing/mode', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : { on: false }))
+      .then((d: { on?: boolean }) => { if (live) setPlansOn(d.on === true); })
+      .catch((err) => logError('[parent/dashboard] billing mode', err));
+    return () => { live = false; };
+  }, [status]);
 
   if (status === 'loading' || loading) {
     return managing ? <DashboardSkeleton /> : <PickerSkeleton />;
@@ -337,6 +350,7 @@ function ParentDashboard() {
           <DashboardSide
             monetized={MONETIZATION_ENABLED}
             showAdd={children.length > 0}
+            plan={plansOn}
             emails={
               <SignInEmailsCard
                 data={emails.data}
