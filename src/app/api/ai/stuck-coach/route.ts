@@ -10,6 +10,7 @@ import { kidSafeRules, gradeDescriptor } from '@/lib/llm/guardrails';
 import { buildGroundedUserPrompt } from '@/lib/llm/grounding';
 import { isQuestionInOpenTest } from '@/lib/openTest';
 import { takeAiHelpUse } from '@/lib/llm/aiHelpCap';
+import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -105,7 +106,7 @@ Keep it to 2-3 short sentences. Warm, encouraging, never discouraging. End with 
   });
 
   // Daily cap per child: past it, the same kind line as when the model is down.
-  if (!takeAiHelpUse('stuck-coach', studentId)) {
+  if (!takeAiHelpUse('stuck-coach', studentId, await entitlementsForStudent(studentId))) {
     return new Response(FALLBACK, { headers: TEXT_HEADERS });
   }
 

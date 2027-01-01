@@ -20,6 +20,7 @@ import { isLlmConfigured } from '@/lib/llm/client';
 import { generateSurfacePlan } from '@/lib/llm/surface';
 import { isExamReadinessShown } from '@/lib/examReadiness';
 import { takeAiHelpUse } from '@/lib/llm/aiHelpCap';
+import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
 import type { SurfaceInput } from '@/lib/llm/surface';
 import { logError } from '@/lib/logger';
 
@@ -108,7 +109,7 @@ export async function recomputeStudentAnalytics(
   // Last in the chain: a use is counted only when the model would be called.
   // Past the daily cap the stored narration is left as it is.
   const wantsSurface =
-    surfaceMode !== 'skip' && isAiSurfaceEnabled() && isLlmConfigured() && takeAiHelpUse('home-narration', studentId);
+    surfaceMode !== 'skip' && isAiSurfaceEnabled() && isLlmConfigured() && takeAiHelpUse('home-narration', studentId, await entitlementsForStudent(studentId));
   const surfaceInput: SurfaceInput = {
     grade: student.grade,
     studentName: student.name,

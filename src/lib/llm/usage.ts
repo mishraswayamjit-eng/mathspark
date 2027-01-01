@@ -1,7 +1,8 @@
 import { prisma } from '@/lib/db';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
 import { usageDayKey } from '@/lib/sharedUtils';
-import { aiChatDailyCap, effectiveChatLimit } from './dailyCaps';
+import { effectiveChatLimit } from './dailyCaps';
+import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
 import type { LlmFeature } from './types';
 
 /** Daily message budget for a student with no active subscription. */
@@ -70,6 +71,9 @@ export async function checkAndIncrementUsage(
   const now = new Date();
   const dayStart = istDayStart(now);
   const logDate = usageLogDate(now);
+  // The child's chat cap: AI_CHAT_DAILY_CAP while payments are off (the
+  // entitlements give exactly today's value), a plan's cap later.
+  const ent = await entitlementsForStudent(studentId);
 
   return prisma.$transaction(async (tx) => {
     const student = await tx.student.findUnique({
@@ -82,12 +86,14 @@ export async function checkAndIncrementUsage(
 
     if (!student) return { allowed: false, remaining: 0 };
 
+    // The old per-child plan limit (MONETIZATION_ENABLED, off; to be retired
+    // with it, see design/SUBSCRIPTION-PLAN.md) still sits under the cap.
     const planLimit = MONETIZATION_ENABLED
       ? (student.subscription?.aiChatDailyLimit ?? FREE_DAILY_LIMIT)
       : MONETIZATION_OFF_DAILY_LIMIT;
-    // The daily cap (`AI_CHAT_DAILY_CAP`, default 30) applies whatever the plan
-    // and whether or not monetisation is on: the lower of the two is the limit.
-    const limit = effectiveChatLimit(planLimit, aiChatDailyCap());
+    // The child's daily chat cap (entitlements; `AI_CHAT_DAILY_CAP`, default
+    // 30, while payments are off): the lower of the two is the limit.
+    const limit = effectiveChatLimit(planLimit, ent.chat.daily);
     if (limit <= 0) return { allowed: false, remaining: 0 };
 
     // A new day in India starts the count again. Both writes below carry their

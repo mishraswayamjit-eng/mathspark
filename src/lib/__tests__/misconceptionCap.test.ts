@@ -28,6 +28,11 @@ vi.mock('@/lib/llm/cache', () => ({
 
 import { DEFAULT_AI_HELP_DAILY_CAP, aiHelpDailyCap } from '@/lib/llm/dailyCaps';
 import { takeAiHelpUse } from '@/lib/llm/aiHelpCap';
+import { entitlementsFor } from '@/lib/billing/entitlements';
+import { readCapCeilings } from '@/lib/billing/loadEntitlements';
+
+/** The child's entitlements with payments off: today's env caps. */
+const today = () => entitlementsFor({ payments: 'off' }, readCapCeilings());
 import { POST as misconception } from '@/app/api/ai/misconception/route';
 
 const ENV = ['AI_MISCONCEPTION_DAILY_CAP', 'AI_HOME_NARRATION_DAILY_CAP'];
@@ -74,9 +79,9 @@ describe('the daily cap on the common-mistake nudge and Home narration', () => {
   it('counts Home narration per child and per India-time day', () => {
     process.env.AI_HOME_NARRATION_DAILY_CAP = '1';
     const day = Date.parse('2026-12-31T12:00:00Z');
-    expect(takeAiHelpUse('home-narration', 'kid-h', day)).toBe(true);
-    expect(takeAiHelpUse('home-narration', 'kid-h', day)).toBe(false);
-    expect(takeAiHelpUse('home-narration', 'kid-h', Date.parse('2026-12-31T18:31:00Z'))).toBe(true);
+    expect(takeAiHelpUse('home-narration', 'kid-h', today(), day)).toBe(true);
+    expect(takeAiHelpUse('home-narration', 'kid-h', today(), day)).toBe(false);
+    expect(takeAiHelpUse('home-narration', 'kid-h', today(), Date.parse('2026-12-31T18:31:00Z'))).toBe(true);
   });
 
   it('at the cap the nudge route gives { nudge: null } (the verified note shows), never an error', async () => {

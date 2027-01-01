@@ -17,10 +17,17 @@
 // Counted in server memory, like the board coach and the AI helpers: a cold
 // start or a second server instance starts its own count, so each figure is a
 // ceiling per instance, not an exact number across servers.
+//
+// The counters take their limits from the child's entitlements
+// (src/lib/billing/entitlements.ts). With payments off those are exactly the
+// env values read below; a plan can only lower them (the env value is the
+// ceiling). AI_VOICE_MAX_CHARS is a per-request size, not an allowance, and
+// stays env only.
 
 import { rateLimitHits, recordRateLimitHit } from '@/lib/rateLimit';
 import { istDayNumber } from '@/lib/sharedUtils';
 import { decideDailyCap, readDailyCap } from '@/lib/llm/dailyCaps';
+import type { Entitlements } from '@/lib/billing/entitlements';
 
 export const DEFAULT_VOICE_DAILY_CHARS = 72_000;
 export const DEFAULT_VOICE_MAX_CHARS = 1_200;
@@ -103,9 +110,13 @@ function pruneOldDays(today: number): void {
  * Counts one speaking request for this child today (both routes share it).
  * Returns false, counting nothing, when the day's call ceiling is reached.
  */
-export function takeVoiceCall(studentId: string, now: number = Date.now()): boolean {
+export function takeVoiceCall(
+  studentId: string,
+  ent: Pick<Entitlements, 'voiceCalls'>,
+  now: number = Date.now(),
+): boolean {
   const key = `voice-calls-day:${studentId}:${istDayNumber(now)}`;
-  if (!decideDailyCap(rateLimitHits(key), voiceDailyCalls()).allowed) return false;
+  if (!decideDailyCap(rateLimitHits(key), ent.voiceCalls.daily).allowed) return false;
   recordRateLimitHit(key, DAY_MS);
   return true;
 }
@@ -115,12 +126,17 @@ export function takeVoiceCall(studentId: string, now: number = Date.now()): bool
  * Returns false, reserving nothing, when they do not fit in what is left.
  * Give them back with `refundVoiceChars` if the speech is not made.
  */
-export function reserveVoiceChars(studentId: string, chars: number, now: number = Date.now()): boolean {
+export function reserveVoiceChars(
+  studentId: string,
+  chars: number,
+  ent: Pick<Entitlements, 'voiceChars'>,
+  now: number = Date.now(),
+): boolean {
   const n = Math.max(0, Math.ceil(chars));
   const key = charsKey(studentId, now);
   if (!charsUsed.has(key) && charsUsed.size > 5_000) pruneOldDays(istDayNumber(now));
   const used = charsUsed.get(key) ?? 0;
-  if (used + n > voiceDailyChars()) return false;
+  if (used + n > ent.voiceChars.daily) return false;
   charsUsed.set(key, used + n);
   return true;
 }
@@ -142,9 +158,13 @@ export function voiceCharsUsed(studentId: string, now: number = Date.now()): num
  * Counts one spoken turn listened to for this child today. Returns false,
  * counting nothing, when the day's cap is reached.
  */
-export function takeListenTurn(studentId: string, now: number = Date.now()): boolean {
+export function takeListenTurn(
+  studentId: string,
+  ent: Pick<Entitlements, 'listenTurns'>,
+  now: number = Date.now(),
+): boolean {
   const key = `voice-stt-day:${studentId}:${istDayNumber(now)}`;
-  if (!decideDailyCap(rateLimitHits(key), voiceSttDailyCap()).allowed) return false;
+  if (!decideDailyCap(rateLimitHits(key), ent.listenTurns.daily).allowed) return false;
   recordRateLimitHit(key, DAY_MS);
   return true;
 }

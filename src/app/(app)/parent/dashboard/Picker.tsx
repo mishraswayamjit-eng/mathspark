@@ -7,6 +7,7 @@ import { displayName } from '@/lib/displayName';
 import { FormMessage } from '../../auth/_parts/Field';
 import ParentFrame from '../_parts/ParentFrame';
 import type { Child } from './parts';
+import { ACCOUNT_CHILD_LIMIT } from '@/lib/billing/plans';
 
 // "Who's practising?": the first screen a signed-in parent with at least one
 // child lands on (Notebook look, calm). A centred heading, one big tile per
@@ -21,8 +22,8 @@ import type { Child } from './parts';
 //   Tablet    three or four a row, bigger tiles
 //   Laptop    all in one row (at most 5 children plus "Add a child")
 
-/** The most children one parent account can have (POST /api/parent/children). */
-export const MAX_CHILDREN = 5;
+/** The most children one parent account can have (the plan catalogue, src/lib/billing/plans.ts). */
+export const MAX_CHILDREN = ACCOUNT_CHILD_LIMIT;
 
 /** Each child's tile colour, by their place in the list: the deep shade of a topic family. */
 export function avatarClass(index: number): string {

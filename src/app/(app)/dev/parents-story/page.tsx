@@ -34,6 +34,10 @@ import ExamGoalForm from '../../parent/[studentId]/ExamGoalForm';
 import EmptyState from '@/components/ui/EmptyState';
 import ParentError from '../../parent/error';
 import PricingView from '../../../(marketing)/pricing/PricingView';
+import AddChildBlocked from '../../parent/add-child/AddChildBlocked';
+import { canAddChild, type AddChildBlock } from '@/lib/billing/addChild';
+import { AI_HELP_KINDS, entitlementsFor, type CapCeilings, type SubscriptionStatus } from '@/lib/billing/entitlements';
+import type { PlanKey } from '@/lib/billing/plans';
 
 import RootError from '../../../error';
 import NotFound from '../../../not-found';
@@ -74,8 +78,10 @@ import TestResultsLoading from '../../test/[testId]/results/loading';
  * lists them. Screens that are chrome-free in the app (the parent area,
  * pricing, running tests, public profiles, the root error and not-found pages)
  * are drawn over the shell here, so they look as they do for real. Buttons that
- * would call the API do nothing. Not here: /parent/add-child (it needs a signed-in
- * parent; it is one card in the same frame as the parent error screen).
+ * would call the API do nothing. Not here: the /parent/add-child form (it needs a
+ * signed-in parent; it is one card in the same frame as the parent error screen).
+ * Here: its "no free place in the plan" note (payments on only), built by the
+ * real gate (src/lib/billing/addChild.ts).
  */
 
 // ─── Sample data ─────────────────────────────────────────────────────────────
@@ -223,6 +229,36 @@ function cardProps(child: Child, monetized: boolean, over: Partial<ChildCardProp
     onCancelRemove: noop,
     ...over,
   };
+}
+
+// ─── Add a child with no free place (payments on) ────────────────────────────
+
+// The env ceilings play no part in the add-a-child decision.
+const STORY_CEILINGS: CapCeilings = {
+  chatDaily: 1000, coachDaily: 1000, voiceCharsDaily: 1_000_000, voiceCallsDaily: 1000, listenTurnsDaily: 1000,
+  helpDaily: Object.fromEntries(AI_HELP_KINDS.map((k) => [k, 1000])) as CapCeilings['helpDaily'],
+};
+
+function storyBlock(planKey: PlanKey | null, status: SubscriptionStatus, children: number, extraChildren = 0): AddChildBlock {
+  const ent = entitlementsFor({ payments: 'on', planKey, status, activeChildren: children, extraChildren }, STORY_CEILINGS);
+  const decision = canAddChild(ent, children);
+  if (decision.allowed) throw new Error('story: this family still has a free place');
+  return decision.block;
+}
+
+function AddChildFull({ block }: { block: AddChildBlock }) {
+  return (
+    <Bare>
+      <ParentFrame
+        header={{ title: 'Add a child', backHref: '/dev/parents-story', backLabel: 'Back to the parent dashboard' }}
+        width="narrow"
+      >
+        <div className="space-y-4 pt-2 tab:pt-4">
+          <AddChildBlocked block={block} backHref="/dev/parents-story" />
+        </div>
+      </ParentFrame>
+    </Bare>
+  );
 }
 
 // ─── Frames ──────────────────────────────────────────────────────────────────
@@ -521,6 +557,11 @@ const VIEWS: Record<string, { label: string; render: () => ReactNode }> = {
   'report-skeleton': { label: 'Child report loading', render: () => <Bare><ReportSkeleton /></Bare> },
   'parent-error': { label: 'Parent area error', render: () => <Bare><ParentError error={err} reset={noop} /></Bare> },
   pricing: { label: 'Pricing (shown when monetization is on)', render: () => <Bare><PricingView /></Bare> },
+  'add-child-full': { label: 'Add a child, payments on: Solo plan full (move to a bigger plan)', render: () => <AddChildFull block={storyBlock('solo', 'active', 1)} /> },
+  'add-child-free': { label: 'Add a child, payments on: Free plan full', render: () => <AddChildFull block={storyBlock(null, 'none', 1)} /> },
+  'add-child-trial': { label: 'Add a child, payments on: free trial full', render: () => <AddChildFull block={storyBlock('family', 'trialing', 2)} /> },
+  'add-child-extra': { label: 'Add a child, payments on: Family Plus full (an extra place)', render: () => <AddChildFull block={storyBlock('family_plus', 'active', 3)} /> },
+  'add-child-account-full': { label: 'Add a child, payments on: five children, the account limit', render: () => <AddChildFull block={storyBlock('family_plus', 'active', 5, 2)} /> },
 
   'not-found': { label: 'Not found (root)', render: () => <Bare><NotFound /></Bare> },
   'root-error': { label: 'Root error boundary', render: () => <Bare><RootError error={err} reset={noop} /></Bare> },

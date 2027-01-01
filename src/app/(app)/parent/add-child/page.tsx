@@ -15,11 +15,14 @@ import IconDisc from '../_parts/IconDisc';
 import { GrownUpsDialog, LockedParentScreen } from '../_parts/GrownUpsDialog';
 import { useGrownUpLock } from '../_parts/useGrownUpLock';
 import { repliedLocked } from '@/lib/parent/grownUpLock';
+import { ACCOUNT_CHILD_LIMIT } from '@/lib/billing/plans';
+import type { AddChildBlock } from '@/lib/billing/addChild';
+import AddChildBlocked, { blockFromReply } from './AddChildBlocked';
 
 /** A plain message for each way adding a child can be turned down; the server's own text stays in the log. */
 function addChildMessage(status: number): string {
   if (status === 429) return TOO_MANY_TRIES;
-  if (status === 400) return 'Please check the name and the grade. One parent account can have up to 5 children.';
+  if (status === 400) return `Please check the name and the grade. One parent account can have up to ${ACCOUNT_CHILD_LIMIT} children.`;
   if (status === 401) return 'Please sign in again to add a child.';
   return TRY_AGAIN;
 }
@@ -34,6 +37,8 @@ export default function AddChildPage() {
   const [grade,   setGrade]   = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [error,   setError]   = useState('');
+  // Payments on and no free place in the plan: the note replaces the form.
+  const [blocked, setBlocked] = useState<AddChildBlock | null>(null);
   const lock = useGrownUpLock();
   const { lock: relock } = lock;
   // 'checking' until the server says whether the grown-up area is open.
@@ -104,6 +109,15 @@ export default function AddChildPage() {
         setLoading(false);
         return;
       }
+      if (res.status === 402) {
+        // No free place in the family's plan (only with payments on).
+        const block = blockFromReply(await res.json().catch(() => null));
+        if (block) {
+          setBlocked(block);
+          setLoading(false);
+          return;
+        }
+      }
       if (!res.ok) {
         logError('[parent/add-child] add child', new Error(`HTTP ${res.status}`));
         setError(addChildMessage(res.status));
@@ -130,48 +144,54 @@ export default function AddChildPage() {
       width="narrow"
     >
       <div className="space-y-4 pt-2 tab:pt-4">
-        <Card pop pad="lg">
-          <div className="text-center mb-6">
-            <IconDisc name="child" size="lg" className="mx-auto mb-3" />
-            <h2 className="font-display text-heading tab:text-display text-ink">Add a child</h2>
-            <p className="text-body text-ink-muted mt-1.5">Create your child&apos;s learning profile</p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <Field
-              id="child-name" name="name" label="Child's first name" placeholder="e.g. Arjun" required
-              autoComplete="off" value={name} onChange={setName}
-            />
-
-            <div>
-              <label htmlFor="child-grade" className="block text-label font-extrabold text-ink mb-1.5">
-                Grade
-              </label>
-              <select
-                id="child-grade"
-                value={grade ?? ''} onChange={(e) => setGrade(Number(e.target.value))}
-                className={inputClass}
-              >
-                <option value="" disabled>Select grade</option>
-                {CHILD_GRADES.map((g) => (
-                  <option key={g} value={g}>Grade {g}</option>
-                ))}
-              </select>
+        {blocked ? (
+          <AddChildBlocked block={blocked} />
+        ) : (
+          <Card pop pad="lg">
+            <div className="text-center mb-6">
+              <IconDisc name="child" size="lg" className="mx-auto mb-3" />
+              <h2 className="font-display text-heading tab:text-display text-ink">Add a child</h2>
+              <p className="text-body text-ink-muted mt-1.5">Create your child&apos;s learning profile</p>
             </div>
 
-            <FormMessage>{error}</FormMessage>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <Field
+                id="child-name" name="name" label="Child's first name" placeholder="e.g. Arjun" required
+                autoComplete="off" value={name} onChange={setName}
+              />
 
-            <Button type="submit" full disabled={!grade} loading={loading}>
-              Add child
-            </Button>
-          </form>
-        </Card>
+              <div>
+                <label htmlFor="child-grade" className="block text-label font-extrabold text-ink mb-1.5">
+                  Grade
+                </label>
+                <select
+                  id="child-grade"
+                  value={grade ?? ''} onChange={(e) => setGrade(Number(e.target.value))}
+                  className={inputClass}
+                >
+                  <option value="" disabled>Select grade</option>
+                  {CHILD_GRADES.map((g) => (
+                    <option key={g} value={g}>Grade {g}</option>
+                  ))}
+                </select>
+              </div>
 
-        <p className="text-label text-ink-muted text-center">
-          {MONETIZATION_ENABLED
-            ? 'After adding your child, subscribe to unlock full access.'
-            : 'After adding your child, set a login PIN for them on your dashboard.'}
-        </p>
+              <FormMessage>{error}</FormMessage>
+
+              <Button type="submit" full disabled={!grade} loading={loading}>
+                Add child
+              </Button>
+            </form>
+          </Card>
+        )}
+
+        {!blocked && (
+          <p className="text-label text-ink-muted text-center">
+            {MONETIZATION_ENABLED
+              ? 'After adding your child, subscribe to unlock full access.'
+              : 'After adding your child, set a login PIN for them on your dashboard.'}
+          </p>
+        )}
       </div>
       {resend && lock.locked && (
         <GrownUpsDialog {...lockDialog} onCancel={() => { setResend(false); router.push('/parent/dashboard'); }} />

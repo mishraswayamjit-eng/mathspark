@@ -2,6 +2,7 @@ import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { logError } from '@/lib/logger';
 import { takeListenTurn } from '@/lib/speech/voiceBudget';
+import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
 
 export const dynamic = 'force-dynamic';
 
@@ -66,7 +67,8 @@ export async function POST(req: Request) {
   // server memory: a ceiling per instance). At the cap the answer is 503, the
   // same as "listening is not switched on here": the app then listens with the
   // browser's own speech recognition, which costs nothing, without a message.
-  if (!takeListenTurn(studentId)) {
+  // The cap is the child's entitlement (the env value while payments are off).
+  if (!takeListenTurn(studentId, await entitlementsForStudent(studentId))) {
     return Response.json({ error: 'Listening is resting for today.' }, { status: 503 });
   }
 

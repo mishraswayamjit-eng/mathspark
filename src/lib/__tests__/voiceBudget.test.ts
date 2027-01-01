@@ -25,6 +25,11 @@ import {
   voiceMaxChars,
   voiceSttDailyCap,
 } from '@/lib/speech/voiceBudget';
+import { entitlementsFor } from '@/lib/billing/entitlements';
+import { readCapCeilings } from '@/lib/billing/loadEntitlements';
+
+/** The child's entitlements with payments off: today's env caps. */
+const today = () => entitlementsFor({ payments: 'off' }, readCapCeilings());
 import { POST as tts } from '@/app/api/voice/tts/route';
 import { GET as say } from '@/app/api/voice/say/route';
 import { POST as stt } from '@/app/api/voice/stt/route';
@@ -109,14 +114,14 @@ describe('the daily character budget', () => {
   it('reserves, refuses past the budget, refunds, and starts again the next India-time day', () => {
     process.env.AI_VOICE_DAILY_CHARS = '1000';
     const day = Date.parse('2026-12-31T12:00:00Z');
-    expect(reserveVoiceChars('kid-b', 600, day)).toBe(true);
-    expect(reserveVoiceChars('kid-b', 500, day)).toBe(false);
+    expect(reserveVoiceChars('kid-b', 600, today(), day)).toBe(true);
+    expect(reserveVoiceChars('kid-b', 500, today(), day)).toBe(false);
     expect(voiceCharsUsed('kid-b', day)).toBe(600);
     refundVoiceChars('kid-b', 200, day);
-    expect(reserveVoiceChars('kid-b', 500, day)).toBe(true);
-    expect(reserveVoiceChars('kid-c', 1000, day)).toBe(true);   // another child has their own budget
+    expect(reserveVoiceChars('kid-b', 500, today(), day)).toBe(true);
+    expect(reserveVoiceChars('kid-c', 1000, today(), day)).toBe(true);   // another child has their own budget
     // 19:00 UTC is 00:30 the next day in India.
-    expect(reserveVoiceChars('kid-b', 900, Date.parse('2026-12-31T19:00:00Z'))).toBe(true);
+    expect(reserveVoiceChars('kid-b', 900, today(), Date.parse('2026-12-31T19:00:00Z'))).toBe(true);
   });
 });
 
@@ -174,7 +179,7 @@ describe('POST /api/voice/stt', () => {
   it('has a daily cap and answers 503 at it, so the app listens with the browser', async () => {
     process.env.SARVAM_STT_ENABLED = 'on';
     process.env.AI_VOICE_STT_DAILY_CAP = '1';
-    expect(takeListenTurn(me)).toBe(true);
+    expect(takeListenTurn(me, today())).toBe(true);
     const form = new FormData();
     form.append('file', new Blob([new Uint8Array(10)], { type: 'audio/webm' }), 'speech.webm');
     const res = await stt(new Request('http://x/api/voice/stt', { method: 'POST', body: form }));
