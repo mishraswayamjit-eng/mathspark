@@ -8,7 +8,10 @@ import type { LadderInfo } from '@/lib/practice/ladderTypes';
 //     "Quick test, full mock and past papers");
 //   - starting a past-paper test (POST /api/mock-tests with type `pyq`): refused with a
 //     kind line, never an error;
-//   - the "Real exam" name of a topic's last practice step, which reads "Exam-style".
+//   - the "Real exam" name of a topic's last practice step, which reads "Exam-style";
+//   - the IPM predictor (it is built from past papers): the page /exam-prep/predictor is
+//     not found, the Exam tips link to it is gone, and GET /api/ipm-predictor refuses
+//     with a kind line (owner decision, 1 Jan 2027).
 // What practice and the mock tests serve does not change either way.
 //
 // Pure, no server imports: the server reads the switch (isPastPapersEnabled) and hands the
@@ -28,6 +31,9 @@ export function isPastPapersEnabled(env: Record<string, string | undefined> = pr
 
 /** What a child hears when a past-paper test is asked for while the switch is off. */
 export const PAST_PAPERS_OFF_MESSAGE = "That test isn't here just now. A quick test or a full mock is ready for you.";
+
+/** What the predictor API answers while the switch is off (403). */
+export const PREDICTOR_OFF_MESSAGE = "The exam predictor isn't here just now. Strategy Bank and Mistake Patterns are ready for you.";
 
 /** The name of a past-paper test already taken, while the switch is off. */
 export const PAST_PAPER_NEUTRAL_LABEL = 'Practice paper';
