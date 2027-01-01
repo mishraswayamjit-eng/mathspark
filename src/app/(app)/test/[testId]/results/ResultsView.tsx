@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import KatexRenderer from '@/components/KatexRenderer';
 import ShareSheet from '@/components/ShareSheet';
@@ -24,6 +24,9 @@ import { optionNote } from '@/lib/kindNote';
 import type { MockTestDetail, MockTestResponse, TopicResult, Recommendation } from '@/types';
 import { testTypeLabel } from '@/lib/testTypeLabel';
 import { usePastPapersEnabled } from '@/components/pastPapers/PastPapersSetting';
+import AskSparkyButton from '@/components/shell/AskSparkyButton';
+import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
+import { reviewScreenContext } from '@/lib/screenNotes';
 
 // Test results, drawn (Notebook look). The page (results/page.tsx) loads the
 // test and decides where to send a child whose test is not graded; this file
@@ -181,6 +184,20 @@ function BandMeter({ fraction, barClass }: { fraction: number; barClass: string 
 /** One question of the test, opened to show the answers, the common mistake and the steps. */
 function QuestionAccordion({ r, idx }: { r: MockTestResponse; idx: number }) {
   const [open, setOpen] = useState(false);
+
+  // An opened question is what Sparky sees (the same note practice sends after an
+  // answer: the question, the choices, the child's pick and how it was marked). The
+  // test is marked, so the chat may use the verified steps. Closed: nothing.
+  const question = r.question;
+  const sparkyContext = () =>
+    question ? reviewScreenContext(question, r.selectedAnswer, r.isCorrect === true, topicBucketFor(question).name) : null;
+  useEffect(() => {
+    if (!open || !question) return undefined;
+    const ctx = sparkyContext();
+    if (ctx) publishScreenContext(ctx);
+    return () => clearScreenContext();
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!r.question) return null;
 
   const q = r.question;
@@ -263,9 +280,18 @@ function QuestionAccordion({ r, idx }: { r: MockTestResponse; idx: number }) {
             </div>
           )}
 
-          <Button variant="secondary" full iconEnd="arrow-right" href={topicBucketFor(q).href}>
-            Practise similar
-          </Button>
+          <div className="grid gap-2 tab:grid-cols-2">
+            <Button variant="secondary" full iconEnd="arrow-right" href={topicBucketFor(q).href}>
+              Practise similar
+            </Button>
+            <AskSparkyButton
+              full
+              onBeforeOpen={() => {
+                const ctx = sparkyContext();
+                if (ctx) publishScreenContext(ctx);
+              }}
+            />
+          </div>
         </div>
       )}
     </div>

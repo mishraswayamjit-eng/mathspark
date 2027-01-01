@@ -107,7 +107,19 @@ export function isFocusPath(pathname: string): boolean {
  * The widget also needs a signed-in child; that check stays with the caller.
  */
 export function isSparkyWidgetHidden(pathname: string): boolean {
+  if (isTestResultsPath(pathname)) return false;
   return isAppChromeHidden(pathname) || pathname === '/chat' || pathname.startsWith('/chat/');
+}
+
+/**
+ * The results review of a test, `/test/<testId>/results`. It has no navigation (the
+ * app chrome stays hidden, as for the whole test) but Sparky is offered there: the
+ * page is shown only for a marked test, so no answer can still be changed. The
+ * running test, `/test/<testId>`, keeps Sparky hidden. The review shows no floating
+ * button: each opened question has its own "Ask Sparky" (SparkyWidget).
+ */
+export function isTestResultsPath(pathname: string): boolean {
+  return /^\/test\/[^/]+\/results\/?$/.test(pathname) && !pathname.startsWith('/test/history/');
 }
 
 /** The four tabs of the bottom bar, by where each one goes. */

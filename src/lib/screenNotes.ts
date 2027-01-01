@@ -55,3 +55,24 @@ export function handsOnScreenContext(
     questionText: `${task.prompt} (A hands-on lesson: the child taps the pieces of a shape to colour them. The shape has ${task.pieces} pieces, not all the same size. So far the child has coloured ${task.colouredNow}.)`,
   };
 }
+
+/** A test question on the results review: the same shape practice publishes after an answer. */
+export function reviewScreenContext(
+  question: { id: string; questionText: string; option1: string; option2: string; option3: string; option4: string },
+  selectedAnswer: string | null | undefined,
+  isCorrect: boolean,
+  topicName: string | undefined,
+): ScreenContext {
+  const options = [question.option1, question.option2, question.option3, question.option4];
+  const pick = selectedAnswer ? 'ABCD'.indexOf(selectedAnswer) : -1;
+  return {
+    screen: 'practice',
+    questionId: question.id,
+    topicName: topicName ? `${topicName} (test review)` : 'Test review',
+    questionText: question.questionText,
+    options,
+    chosen: pick >= 0 ? options[pick] : undefined,
+    // The test is marked and the right answer is on screen; a skipped question counts as not yet.
+    outcome: isCorrect ? 'right' : 'not yet',
+  };
+}

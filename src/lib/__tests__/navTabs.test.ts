@@ -118,4 +118,12 @@ describe('where the app chrome hides (unchanged by the responsive shell)', () =>
     expect(isSparkyWidgetHidden('/start')).toBe(true);
     expect(isSparkyWidgetHidden('/test/abc123')).toBe(true);
   });
+
+  it('offers Sparky on a marked test\'s results review, never on the running test', () => {
+    expect(isSparkyWidgetHidden('/test/abc123/results')).toBe(false);
+    expect(isSparkyWidgetHidden('/test/abc123')).toBe(true);
+    expect(isSparkyWidgetHidden('/test/abc123/results/extra')).toBe(true);
+    // The review still has no navigation.
+    expect(isAppChromeHidden('/test/abc123/results')).toBe(true);
+  });
 });
