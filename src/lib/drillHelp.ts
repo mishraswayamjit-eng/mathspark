@@ -82,6 +82,16 @@ export function realSteps(steps: unknown): unknown[] {
   });
 }
 
+/**
+ * The steps worth showing as a solution: the real ones. A list that is only a
+ * letter ("The answer is C.") or filler gives []. Used by the result panels, which
+ * show "no worked solution yet" and the way to Sparky instead of an empty solution.
+ */
+export function shownSteps<T>(steps: T[] | null | undefined): T[] {
+  if (!Array.isArray(steps)) return [];
+  return realSteps(steps).length > 0 ? steps.filter((s) => !isLetterOnlyStep(s)) : [];
+}
+
 /** True when the steps are a worked solution: at least two real steps and none that only names a letter. */
 export function hasWorkedSteps(steps: unknown): boolean {
   if (!Array.isArray(steps)) return false;

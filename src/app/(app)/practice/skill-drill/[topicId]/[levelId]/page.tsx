@@ -13,6 +13,9 @@ import { useSounds } from '@/hooks/useSounds';
 import type { Question, AnswerKey, StepItem } from '@/types';
 import { logError } from '@/lib/logger';
 import { optionNote } from '@/lib/kindNote';
+import { shownSteps } from '@/lib/drillHelp';
+import NoSolutionNote from '@/components/practice/NoSolutionNote';
+import AskSparkyButton from '@/components/shell/AskSparkyButton';
 import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
 import { logContentView } from '@/lib/contentView';
 import { availableDrillLevels, isDrillLevelOpen, type DrillLevelProgress } from '@/lib/drillUnlock';
@@ -589,6 +592,8 @@ export default function SkillDrillSessionPage() {
     const totalQ = activeSession.questions.length;
     const correctSoFar = results.filter(Boolean).length;
     const gotItRight = selected === adapted.correctAnswer;
+    // Only real steps are a solution: never promise one that is only a letter.
+    const solutionSteps = shownSteps(adapted.stepByStep);
 
     const quit = () => {
       if (confirm('Quit this drill? Your progress for this session won\'t be saved.')) {
@@ -607,7 +612,9 @@ export default function SkillDrillSessionPage() {
           <p role="status" className={`text-body font-extrabold ${gotItRight ? 'text-success' : 'text-retry'}`}>
             {gotItRight
               ? ['Great job!', 'You got it!', 'Excellent!', 'Well done!', 'Awesome!'][currentIdx % 5]
-              : "Not quite — let's look at the solution!"}
+              : solutionSteps.length > 0
+              ? "Not quite — let's look at the solution!"
+              : "Not quite — let's think about this together!"}
           </p>
         </div>
 
@@ -637,10 +644,12 @@ export default function SkillDrillSessionPage() {
           />
         )}
 
-        {/* Steps */}
-        {adapted.stepByStep.length > 0 && (
-          <StepByStep steps={adapted.stepByStep} />
-        )}
+        {/* Steps, or (with nothing worked to show) a kind line and the way to Sparky */}
+        {solutionSteps.length > 0 ? (
+          <StepByStep steps={solutionSteps} />
+        ) : !gotItRight ? (
+          <NoSolutionNote />
+        ) : null}
       </div>
     ) : undefined;
 
@@ -662,11 +671,14 @@ export default function SkillDrillSessionPage() {
               </div>
             }
             right={
+              <>
+              <AskSparkyButton compact />
               <span className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-control border-outline border-line shadow-card bg-card text-label font-extrabold text-ink whitespace-nowrap">
                 <Icon name="check" size={20} tone="success" />
                 {correctSoFar}
                 <span className="sr-only"> right so far</span>
               </span>
+              </>
             }
           />
 

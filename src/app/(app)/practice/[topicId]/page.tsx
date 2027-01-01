@@ -34,6 +34,9 @@ import { SessionTopBar, SparkySays, XpChip, SidePane, WorkPaneDock, PRACTICE_STA
 import { retryAfterFirstAnswer, resultView, type RetryState } from '@/components/practice/helpLadder';
 import { logError } from '@/lib/logger';
 import { optionNote } from '@/lib/kindNote';
+import { shownSteps } from '@/lib/drillHelp';
+import NoSolutionNote from '@/components/practice/NoSolutionNote';
+import AskSparkyButton from '@/components/shell/AskSparkyButton';
 import { publishScreenContext, clearScreenContext, requestOpenSparky } from '@/lib/sparkyContext';
 import FigureView from '@/components/figures/FigureView';
 import WorkPane from '@/components/figures/WorkPane';
@@ -1973,7 +1976,7 @@ export default function PracticePage() {
       level={level}
       onPickLevel={levelOffered ? pickLevelInSession : undefined}
       progress={progressStrip}
-      right={<><XpChip xp={xp} />{voiceButton}</>}
+      right={<><AskSparkyButton compact /><XpChip xp={xp} />{voiceButton}</>}
     />
   );
 
@@ -2317,7 +2320,9 @@ export default function PracticePage() {
                                   onLevelUp={openBonusHint}
                                   spoken={bonusQuestion.speech ? bonusQuestion.speech.hints : undefined}
                                 />
-                                <StepByStep steps={bonusQuestion.stepByStep} />
+                                {shownSteps(bonusQuestion.stepByStep).length > 0
+                                  ? <StepByStep steps={shownSteps(bonusQuestion.stepByStep)} />
+                                  : <NoSolutionNote />}
                               </>
                             )}
 
