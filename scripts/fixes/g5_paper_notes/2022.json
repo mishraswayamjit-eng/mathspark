@@ -1,0 +1,1084 @@
+{
+ "EXT_G5_FP_2022_001": {
+  "key": "A",
+  "options": {
+   "A": "Rs.312",
+   "B": "Rs.382",
+   "C": "Rs.354",
+   "D": "Rs.360"
+  },
+  "notes": {
+   "A": "Yes! One book costs 936 ÷ 144 = 6.5 rupees, and 48 × 6.5 = 312.",
+   "B": "48 books are one third of a gross of 144. Check it: 3 × 382 = 1146, more than 936.",
+   "C": "Check it: 3 × 354 = 1062, more than 936. 48 books are a third of a gross, so three lots of their cost make Rs.936.",
+   "D": "48 books are one third of a gross. Check it: 3 × 360 = 1080, more than 936."
+  },
+  "calc": {
+   "A": [
+    "936 ÷ 144 = 6.5",
+    "48 × 6.5 = 312"
+   ],
+   "B": [
+    "3 × 382 = 1146"
+   ],
+   "C": [
+    "3 × 354 = 1062"
+   ],
+   "D": [
+    "3 × 360 = 1080"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_002": {
+  "key": "D",
+  "options": {
+   "A": "79",
+   "B": "67",
+   "C": "63",
+   "D": "None of these"
+  },
+  "notes": {
+   "A": "Check it: after 37 the gap would be 79 − 37 = 42, but the gaps 4, 8, 16 double each time.",
+   "B": "Check it: 67 − 37 = 30, but the next gap should be double 16. Then check the last jump up to 133 as well.",
+   "C": "Check it: 63 − 37 = 26, but the gaps double each time: 4, 8, 16, and then double again.",
+   "D": "Yes! The gaps double: 4, 8, 16, 32, 64. So K = 37 + 32 = 69, and 69 + 64 = 133. 69 is not offered."
+  },
+  "calc": {
+   "A": [
+    "79 − 37 = 42"
+   ],
+   "B": [
+    "67 − 37 = 30"
+   ],
+   "C": [
+    "63 − 37 = 26"
+   ],
+   "D": [
+    "K = 37 + 32 = 69",
+    "69 + 64 = 133"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_003": {
+  "key": "B",
+  "options": {
+   "A": "64",
+   "B": "54",
+   "C": "56",
+   "D": "65"
+  },
+  "notes": {
+   "A": "Check it: 1015 − 64 = 951, which is not a square: 30 × 30 = 900 and 31 × 31 = 961.",
+   "B": "Yes! 31 × 31 = 961 is the greatest three-digit square (32 × 32 = 1024), and 1015 − 961 = 54.",
+   "C": "Check it: 1015 − 56 = 959, which is not a square. The greatest three-digit square is 31 × 31 = 961.",
+   "D": "Check it: 1015 − 65 = 950, which is not a square. Find the greatest square below 1000 first."
+  },
+  "calc": {
+   "A": [
+    "1015 − 64 = 951",
+    "30 × 30 = 900",
+    "31 × 31 = 961"
+   ],
+   "B": [
+    "31 × 31 = 961",
+    "32 × 32 = 1024",
+    "1015 − 961 = 54"
+   ],
+   "C": [
+    "1015 − 56 = 959",
+    "31 × 31 = 961"
+   ],
+   "D": [
+    "1015 − 65 = 950"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_005": {
+  "key": "B",
+  "options": {
+   "A": "Rs.500",
+   "B": "Rs.400",
+   "C": "Rs.300",
+   "D": "Rs.450"
+  },
+  "notes": {
+   "A": "Check it: 8% of 500 = 40 a year, and 5 × 40 = 200, more than 160.",
+   "B": "Yes! 8 × 5 = 40, so Rs.160 is 40% of the principal, and 160 × 100 ÷ 40 = 400.",
+   "C": "Check it: 8% of 300 = 24 a year, and 5 × 24 = 120, less than 160.",
+   "D": "Check it: 8% of 450 = 36 a year, and 5 × 36 = 180, more than 160."
+  },
+  "calc": {
+   "A": [
+    "8% of 500 = 40",
+    "5 × 40 = 200"
+   ],
+   "B": [
+    "8 × 5 = 40",
+    "160 × 100 ÷ 40 = 400"
+   ],
+   "C": [
+    "8% of 300 = 24",
+    "5 × 24 = 120"
+   ],
+   "D": [
+    "8% of 450 = 36",
+    "5 × 36 = 180"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_006": {
+  "key": "A",
+  "options": {
+   "A": "6",
+   "B": "8",
+   "C": "7",
+   "D": "4"
+  },
+  "notes": {
+   "A": "Yes! Opening the brackets gives 8x − 4 on the left and 5x + 14 on the right, so 3x = 18 and x = 6.",
+   "B": "Put 8 back in: 4 × (2 × 8 − 1) = 60, but 5 × (8 + 2) + 4 = 54. The two sides must match.",
+   "C": "Put 7 back in: 4 × (2 × 7 − 1) = 52, but 5 × (7 + 2) + 4 = 49. The two sides must match.",
+   "D": "Put 4 back in: 4 × (2 × 4 − 1) = 28, but 5 × (4 + 2) + 4 = 34. The two sides must match."
+  },
+  "calc": {
+   "A": [
+    "3x = 18",
+    "x = 6"
+   ],
+   "B": [
+    "4 × (2 × 8 − 1) = 60",
+    "5 × (8 + 2) + 4 = 54"
+   ],
+   "C": [
+    "4 × (2 × 7 − 1) = 52",
+    "5 × (7 + 2) + 4 = 49"
+   ],
+   "D": [
+    "4 × (2 × 4 − 1) = 28",
+    "5 × (4 + 2) + 4 = 34"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_007": {
+  "key": "D",
+  "options": {
+   "A": "9458",
+   "B": "11664",
+   "C": "9770",
+   "D": "9530"
+  },
+  "notes": {
+   "A": "This adds 7 × 7 = 49: 9409 + 49 = 9458. But 7 has only one digit; the smallest two-digit prime is 11.",
+   "B": "This squares the sum: (97 + 11) × (97 + 11) = 11664. The question asks you to square each prime first, then add.",
+   "C": "Check the smaller prime: the smallest two-digit prime is 11, and 11 × 11 = 121. Add that to 97 × 97 = 9409.",
+   "D": "Yes! 97 × 97 = 9409 and 11 × 11 = 121, and 9409 + 121 = 9530."
+  },
+  "calc": {
+   "A": [
+    "7 × 7 = 49",
+    "9409 + 49 = 9458"
+   ],
+   "B": [
+    "(97 + 11) × (97 + 11) = 11664"
+   ],
+   "C": [
+    "11 × 11 = 121",
+    "97 × 97 = 9409"
+   ],
+   "D": [
+    "97 × 97 = 9409",
+    "11 × 11 = 121",
+    "9409 + 121 = 9530"
+   ]
+  },
+  "slip": [
+   "A",
+   "B"
+  ]
+ },
+ "EXT_G5_FP_2022_008": {
+  "key": "C",
+  "options": {
+   "A": "(Z − 4)",
+   "B": "(Z + 3)",
+   "C": "(Z + 4)",
+   "D": "(Z − 3)"
+  },
+  "notes": {
+   "A": "Going back 19 odd numbers from Z + 41 takes you back by 1 + 18 × 2 = 37. Since 41 is more than 37, the result is still more than Z.",
+   "B": "Z + 41 is even, so Z is odd and Z + 3 is even. The odd numbers before Z + 41 are all odd, so this cannot be one.",
+   "C": "Yes! Going back 19 odd numbers takes away 1 + 18 × 2 = 37, and (Z + 41) − 37 = Z + 4.",
+   "D": "Z + 41 is even, so Z is odd and Z − 3 is even. The number you want is an odd number, so this cannot be it."
+  },
+  "calc": {
+   "A": [
+    "1 + 18 × 2 = 37"
+   ],
+   "C": [
+    "1 + 18 × 2 = 37",
+    "(Z + 41) − 37 = Z + 4"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_009": {
+  "key": "D",
+  "options": {
+   "A": "10",
+   "B": "12",
+   "C": "13",
+   "D": "None of these"
+  },
+  "notes": {
+   "A": "Check the ends: 11 × 11 = 121 is the first odd three-digit square and 31 × 31 = 961 the last. Count the odd numbers from 11 to 31, both included.",
+   "B": "Count only odd numbers whose squares have three digits, from 11 up to 31. Both 10 × 10 = 100 and 32 × 32 = 1024 are even, so they do not count.",
+   "C": "Only odd numbers give odd squares, and the squares must have three digits: 31 × 31 = 961 is the last. List the odd numbers from 11 to 31 and count them.",
+   "D": "Yes! The odd numbers from 11 to 31 give the odd three-digit squares. There are 11 of them, and 11 is not offered."
+  },
+  "calc": {
+   "A": [
+    "11 × 11 = 121",
+    "31 × 31 = 961"
+   ],
+   "B": [
+    "10 × 10 = 100",
+    "32 × 32 = 1024"
+   ],
+   "C": [
+    "31 × 31 = 961"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_010": {
+  "key": "B",
+  "options": {
+   "A": "12/10",
+   "B": "21/10",
+   "C": "29/10",
+   "D": "None of these"
+  },
+  "notes": {
+   "A": "Check it: 2/5 + 12/10 = 4/10 + 12/10 = 16/10, but 5/2 = 25/10.",
+   "B": "Yes! 5/2 = 25/10 and 2/5 = 4/10, and 25/10 − 4/10 = 21/10.",
+   "C": "This adds: 5/2 + 2/5 = 29/10. To find what must be added to 2/5, take 2/5 away from 5/2.",
+   "D": "One of the choices works. Take 2/5 away from 5/2, using tenths for both: 5/2 = 25/10 and 2/5 = 4/10."
+  },
+  "calc": {
+   "A": [
+    "2/5 + 12/10 = 4/10 + 12/10 = 16/10",
+    "5/2 = 25/10"
+   ],
+   "B": [
+    "5/2 = 25/10",
+    "2/5 = 4/10",
+    "25/10 − 4/10 = 21/10"
+   ],
+   "C": [
+    "5/2 + 2/5 = 29/10"
+   ],
+   "D": [
+    "5/2 = 25/10",
+    "2/5 = 4/10"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2022_011": {
+  "key": "C",
+  "options": {
+   "A": "12%",
+   "B": "16%",
+   "C": "19%",
+   "D": "21%"
+  },
+  "notes": {
+   "A": "Check it: 12% of 400 = 48, but the loss is 400 − 324 = 76 rupees.",
+   "B": "Check it: 16% of 400 = 64, but the loss is 400 − 324 = 76 rupees.",
+   "C": "Yes! The loss is 400 − 324 = 76 rupees, and 76 ÷ 400 × 100 = 19, so it is 19%.",
+   "D": "Check it: 21% of 400 = 84, more than the loss of 400 − 324 = 76 rupees."
+  },
+  "calc": {
+   "A": [
+    "12% of 400 = 48",
+    "400 − 324 = 76"
+   ],
+   "B": [
+    "16% of 400 = 64",
+    "400 − 324 = 76"
+   ],
+   "C": [
+    "400 − 324 = 76",
+    "76 ÷ 400 × 100 = 19"
+   ],
+   "D": [
+    "21% of 400 = 84",
+    "400 − 324 = 76"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_012": {
+  "key": "B",
+  "options": {
+   "A": "15",
+   "B": "12",
+   "C": "10",
+   "D": "20"
+  },
+  "notes": {
+   "A": "Check it: in 15 seconds at 10 m/s the train goes 15 × 10 = 150 metres, more than its own 120 metres.",
+   "B": "Yes! 36 × 5 ÷ 18 = 10 m/s, and 120 ÷ 10 = 12 seconds to move its own length past the pole.",
+   "C": "10 is the speed in metres per second: 36 × 5 ÷ 18 = 10. To pass the pole the train covers its own 120 metres, so divide 120 by the speed.",
+   "D": "Check it: in 20 seconds at 10 m/s the train goes 20 × 10 = 200 metres, more than its own 120 metres."
+  },
+  "calc": {
+   "A": [
+    "15 × 10 = 150"
+   ],
+   "B": [
+    "36 × 5 ÷ 18 = 10",
+    "120 ÷ 10 = 12"
+   ],
+   "C": [
+    "36 × 5 ÷ 18 = 10"
+   ],
+   "D": [
+    "20 × 10 = 200"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2022_013": {
+  "key": "C",
+  "options": {
+   "A": "7",
+   "B": "8",
+   "C": "9",
+   "D": "15"
+  },
+  "notes": {
+   "A": "Check it: 7 + 7 + 7 + 7 = 28 seventeenths, but the fractions must make 2 whole ones, which is 34 seventeenths.",
+   "B": "Check it: 7 + 8 + 8 + 8 = 31 seventeenths, not the 34 seventeenths needed.",
+   "C": "Yes! The whole numbers make 32, so the fractions make 2 = 34/17, and 7 + 9 + 9 + 9 = 34.",
+   "D": "15 is the whole number in the first term. The whole numbers make 32, so the four fractions must make 34 − 32 = 2 whole ones."
+  },
+  "calc": {
+   "A": [
+    "7 + 7 + 7 + 7 = 28"
+   ],
+   "B": [
+    "7 + 8 + 8 + 8 = 31"
+   ],
+   "C": [
+    "2 = 34/17",
+    "7 + 9 + 9 + 9 = 34"
+   ],
+   "D": [
+    "34 − 32 = 2"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_014": {
+  "key": "A",
+  "options": {
+   "A": "147.847",
+   "B": "148.477",
+   "C": "147.787",
+   "D": "None of these"
+  },
+  "notes": {
+   "A": "Yes! 7.007 + 0.070 = 7.077, then 7.077 + 70.700 = 77.777, and 77.777 + 70.070 = 147.847.",
+   "B": "Line up the decimal points and give each number 3 decimal places: 7.007, 0.070, 70.700, 70.070. Then add column by column.",
+   "C": "Check the hundredths column: line up the points and write 0.070 and 70.070 with three decimal places before adding.",
+   "D": "One of the choices matches. Line up the decimal points, give every number 3 decimal places, and add carefully."
+  },
+  "calc": {
+   "A": [
+    "7.007 + 0.070 = 7.077",
+    "7.077 + 70.700 = 77.777",
+    "77.777 + 70.070 = 147.847"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_015": {
+  "key": "C",
+  "options": {
+   "A": "350",
+   "B": "450",
+   "C": "420",
+   "D": "380"
+  },
+  "notes": {
+   "A": "Check it: 40% of 350 = 140, but he needed 94 + 74 = 168 marks to pass.",
+   "B": "Check it: 40% of 450 = 180, more than the 94 + 74 = 168 marks needed to pass.",
+   "C": "Yes! The pass mark is 94 + 74 = 168, which is 40%, so 1% is 4.2 and the maximum is 4.2 × 100 = 420.",
+   "D": "Check it: 40% of 380 = 152, less than the 94 + 74 = 168 marks needed to pass."
+  },
+  "calc": {
+   "A": [
+    "40% of 350 = 140",
+    "94 + 74 = 168"
+   ],
+   "B": [
+    "40% of 450 = 180",
+    "94 + 74 = 168"
+   ],
+   "C": [
+    "94 + 74 = 168",
+    "4.2 × 100 = 420"
+   ],
+   "D": [
+    "40% of 380 = 152",
+    "94 + 74 = 168"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_016": {
+  "key": "D",
+  "options": {
+   "A": "432 sq.cm",
+   "B": "315 sq.cm",
+   "C": "891 sq.cm",
+   "D": "567 sq.cm"
+  },
+  "notes": {
+   "A": "The perimeter goes round all four sides, so length plus breadth is only half of 96. Then split that into two sides that differ by 6.",
+   "B": "Check the sides: they must add up to half the perimeter, 96 ÷ 2 = 48 cm, with the breadth 6 cm less. Find the length first.",
+   "C": "This makes the breadth 27 + 6 = 33 cm, longer than the length, and 27 × 33 = 891. The breadth is 6 cm less than the length.",
+   "D": "Yes! Length and breadth add up to 96 ÷ 2 = 48, so the length is 27 cm and the breadth 21 cm, and 27 × 21 = 567."
+  },
+  "calc": {
+   "B": [
+    "96 ÷ 2 = 48"
+   ],
+   "C": [
+    "27 + 6 = 33",
+    "27 × 33 = 891"
+   ],
+   "D": [
+    "96 ÷ 2 = 48",
+    "27 × 21 = 567"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2022_017": {
+  "key": "B",
+  "options": {
+   "A": "24",
+   "B": "22",
+   "C": "12",
+   "D": "26"
+  },
+  "notes": {
+   "A": "Work out each \"of\" carefully: 2/5 of 40 = 16 and 1/9 of 27 = 3. Then double the bracket and take it from 5/6 of 72.",
+   "B": "Yes! 5/6 of 72 = 60, the bracket is 16 + 3 = 19, and 60 − 2 × 19 = 22.",
+   "C": "This is 72 ÷ 6 = 12, only one sixth of 72. You need 5/6 of 72, then take away 2 times the bracket.",
+   "D": "Check the order: work out the \"of\" parts and the bracket first, then multiply the bracket by 2, then take it from 5/6 of 72 = 60."
+  },
+  "calc": {
+   "A": [
+    "2/5 of 40 = 16",
+    "1/9 of 27 = 3"
+   ],
+   "B": [
+    "5/6 of 72 = 60",
+    "16 + 3 = 19",
+    "60 − 2 × 19 = 22"
+   ],
+   "C": [
+    "72 ÷ 6 = 12"
+   ],
+   "D": [
+    "5/6 of 72 = 60"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2022_018": {
+  "key": "B",
+  "options": {
+   "A": "5 + 2Z = 3Z + 2",
+   "B": "5Z + 6 = 7Z − 8",
+   "C": "4Z + 7 = 2Z + 28",
+   "D": "None of these"
+  },
+  "notes": {
+   "A": "Put the value of Z into both sides: the left side comes to 19 and the right side to 23, so they are not equal.",
+   "B": "Yes! With Z = 7 both sides come to 41: 35 + 6 = 41 and 49 − 8 = 41.",
+   "C": "Put the value of Z into both sides: the left side comes to 35 and the right side to 42, so they are not equal.",
+   "D": "One of the equations does balance. Put the value of Z into both sides of each one and look for two equal sides."
+  },
+  "calc": {
+   "B": [
+    "Z = 7",
+    "35 + 6 = 41",
+    "49 − 8 = 41"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_019": {
+  "key": "D",
+  "options": {
+   "A": "157",
+   "B": "1170",
+   "C": "171",
+   "D": "117"
+  },
+  "notes": {
+   "A": "Check it: 221 × 157 = 34697, not 13 × 1989 = 25857.",
+   "B": "This is ten times too big: 221 × 1170 = 258570, but 13 × 1989 = 25857. Divide 25857 by 221 carefully.",
+   "C": "Check it: 221 × 171 = 37791, more than 13 × 1989 = 25857.",
+   "D": "Yes! 13 × 1989 = 25857, and 25857 ÷ 221 = 117."
+  },
+  "calc": {
+   "A": [
+    "221 × 157 = 34697",
+    "13 × 1989 = 25857"
+   ],
+   "B": [
+    "221 × 1170 = 258570",
+    "13 × 1989 = 25857"
+   ],
+   "C": [
+    "221 × 171 = 37791",
+    "13 × 1989 = 25857"
+   ],
+   "D": [
+    "13 × 1989 = 25857",
+    "25857 ÷ 221 = 117"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_020": {
+  "key": "B",
+  "options": {
+   "A": "South-East",
+   "B": "South",
+   "C": "East",
+   "D": "South-West"
+  },
+  "notes": {
+   "A": "Anticlockwise goes N → NW → W, the other way round from clockwise. From north-east, count 225 ÷ 45 = 5 steps that way.",
+   "B": "Yes! The 180° turn takes her to north-east, and 225° anticlockwise is 5 steps: N, NW, W, SW, S.",
+   "C": "East is one step clockwise from north-east, but she turns anticlockwise: 225 ÷ 45 = 5 steps, going N, NW, W and on.",
+   "D": "That is where she started. Turning 180° one way and 225° the other leaves her 225 − 180 = 45 degrees anticlockwise from the start."
+  },
+  "calc": {
+   "A": [
+    "225 ÷ 45 = 5"
+   ],
+   "C": [
+    "225 ÷ 45 = 5"
+   ],
+   "D": [
+    "225 − 180 = 45"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_021": {
+  "key": "C",
+  "options": {
+   "A": "(6 ÷ 21 − 9)",
+   "B": "(21 − 9 × 36)",
+   "C": "(21 − 9)",
+   "D": "(9 × 36)"
+  },
+  "notes": {
+   "A": "Inside this bracket a small fraction takes away a bigger number, which is below zero, so the whole left side stays below zero. It cannot make 29.",
+   "B": "This bracket is a big number below zero, so 6 divided by it is tiny, and the left side ends up close to 11, not 29.",
+   "C": "Yes! 21 − 9 = 12, then 6 ÷ 12 × 36 + 11 = 18 + 11 = 29.",
+   "D": "Multiplying comes first anyway, so this bracket changes nothing. Without a new bracket the left side is a big number below zero."
+  },
+  "calc": {
+   "C": [
+    "21 − 9 = 12",
+    "6 ÷ 12 × 36 + 11 = 18 + 11 = 29"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_022": {
+  "key": "A",
+  "options": {
+   "A": "Rs.34980",
+   "B": "Rs.34780",
+   "C": "Rs.35980",
+   "D": "Rs.34890"
+  },
+  "notes": {
+   "A": "Yes! 8% of 26500 is 2120 a year, 2120 × 4 = 8480, and 26500 + 8480 = 34980.",
+   "B": "The interest is 2120 × 4 = 8480 rupees. Line up 26500 and 8480 and add the columns carefully.",
+   "C": "The amount is the principal plus 4 years of interest at 2120 a year. Work out 2120 × 4 first, then add 26500.",
+   "D": "Find the interest first: 1% of 26500 is 265, so 8% is 265 × 8 = 2120 a year. Then add 4 years of it to the principal."
+  },
+  "calc": {
+   "A": [
+    "2120 × 4 = 8480",
+    "26500 + 8480 = 34980"
+   ],
+   "B": [
+    "2120 × 4 = 8480"
+   ],
+   "D": [
+    "265 × 8 = 2120"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_023": {
+  "key": "D",
+  "options": {
+   "A": "1808",
+   "B": "970608",
+   "C": "79764",
+   "D": "50808"
+  },
+  "notes": {
+   "A": "1808 is too small: the smallest possible product is 18 × 106 = 1908.",
+   "B": "970608 is too big: the largest possible product is 98 × 996 = 97608, and 970608 has more digits.",
+   "C": "The last digits multiply to 8 × 6 = 48, so the product must end in 8. 79764 ends in 4.",
+   "D": "Yes! 58 × 876 = 50808. It ends in 8, as 8 × 6 = 48 does, and it lies between 1908 and 97608."
+  },
+  "calc": {
+   "A": [
+    "18 × 106 = 1908"
+   ],
+   "B": [
+    "98 × 996 = 97608"
+   ],
+   "C": [
+    "8 × 6 = 48"
+   ],
+   "D": [
+    "58 × 876 = 50808",
+    "8 × 6 = 48"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_024": {
+  "key": "A",
+  "options": {
+   "A": "3.886",
+   "B": "38.86",
+   "C": "0.3886",
+   "D": "None of these"
+  },
+  "notes": {
+   "A": "Yes! Each number is divided by 10, so the product is divided by 100: 388.6 ÷ 100 = 3.886.",
+   "B": "This divides 388.6 by 10 only: 388.6 ÷ 10 = 38.86. Both numbers were divided by 10, so the product is divided by 10 × 10 = 100.",
+   "C": "This divides by 1000: 388.6 ÷ 1000 = 0.3886. Each number was divided by 10 just once, so the product is divided by 10 × 10 = 100.",
+   "D": "One of the choices fits. 0.67 is 6.7 ÷ 10 and 5.8 is 58 ÷ 10, so divide 388.6 by 10 twice."
+  },
+  "calc": {
+   "A": [
+    "388.6 ÷ 100 = 3.886"
+   ],
+   "B": [
+    "388.6 ÷ 10 = 38.86",
+    "10 × 10 = 100"
+   ],
+   "C": [
+    "388.6 ÷ 1000 = 0.3886",
+    "10 × 10 = 100"
+   ]
+  },
+  "slip": [
+   "B",
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2022_025": {
+  "key": "B",
+  "options": {
+   "A": "90000",
+   "B": "4000",
+   "C": "40000",
+   "D": "9000"
+  },
+  "notes": {
+   "A": "That is the place value of the 9. The number has 7 digits, 6 7 9 4 5 2 1, so the middle one is the 4th digit.",
+   "B": "Yes! 67,94,521 has 7 digits, the middle one is 4, and it is in the thousands place: 4 × 1000 = 4000.",
+   "C": "Check which place the middle digit is in: write 67,94,521 and name the places from the right: ones, tens, hundreds, and so on.",
+   "D": "The 9 is not in the middle: 6 7 9 4 5 2 1 has 3 digits before the middle one and 3 after it."
+  },
+  "calc": {
+   "B": [
+    "4 × 1000 = 4000"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_026": {
+  "key": "C",
+  "options": {
+   "A": "2s + 3r + 3w",
+   "B": "3r + 3w − 6s",
+   "C": "6s + 3w + 3r",
+   "D": "3w − 3r + 6s"
+  },
+  "notes": {
+   "A": "The w's and r's are fine, but check the s's: there is an s term in all three brackets. Add all of them, keeping each sign.",
+   "B": "Check the s terms: two of the three are plus, so together they make a positive amount. Add them again, keeping each sign.",
+   "C": "Yes! w's: 4w + 2w − 3w = 3w; s's: 5s − 3s + 4s = 6s; r's: −3r + 2r + 4r = 3r.",
+   "D": "Check the r terms: two of the three are plus, so together they make a positive amount. Add them again, keeping each sign."
+  },
+  "calc": {
+   "C": [
+    "4w + 2w − 3w = 3w",
+    "5s − 3s + 4s = 6s",
+    "−3r + 2r + 4r = 3r"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_028": {
+  "key": "D",
+  "options": {
+   "A": "125 units",
+   "B": "120 units",
+   "C": "80 units",
+   "D": "100 units"
+  },
+  "notes": {
+   "A": "Put a = 5 into each side: 3a + 5 = 15 + 5 = 20. Do the same for the other two sides, then add all three.",
+   "B": "Check 7a + 10 with a = 5: 7 × 5 + 10 = 45. Work out all three sides carefully, then add them.",
+   "C": "Add the plain numbers too: 5 + 10 + 15 = 30 comes on top of the a parts, 3a + 7a + 4a = 14a.",
+   "D": "Yes! With a = 5 the sides are 20, 45 and 35, and 20 + 45 + 35 = 100."
+  },
+  "calc": {
+   "A": [
+    "a = 5",
+    "3a + 5 = 15 + 5 = 20"
+   ],
+   "B": [
+    "a = 5",
+    "7 × 5 + 10 = 45"
+   ],
+   "C": [
+    "5 + 10 + 15 = 30",
+    "3a + 7a + 4a = 14a"
+   ],
+   "D": [
+    "a = 5",
+    "20 + 45 + 35 = 100"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_029": {
+  "key": "B",
+  "options": {
+   "A": "42 cm",
+   "B": "28 cm",
+   "C": "21 cm",
+   "D": "14 cm"
+  },
+  "notes": {
+   "A": "This is 84 ÷ 2 = 42, the length and breadth together. The breadth is half the length, so split 42 so that one part is twice the other.",
+   "B": "Yes! Length and breadth add up to 84 ÷ 2 = 42, the breadth is half the length, and 42 ÷ 1.5 = 28 cm.",
+   "C": "This shares 42 equally: 42 ÷ 2 = 21. But the length is twice the breadth, so the length gets 2 of the 3 equal parts.",
+   "D": "This is the breadth: 42 ÷ 3 = 14. The question asks for the length, which is twice the breadth."
+  },
+  "calc": {
+   "A": [
+    "84 ÷ 2 = 42"
+   ],
+   "B": [
+    "84 ÷ 2 = 42",
+    "42 ÷ 1.5 = 28"
+   ],
+   "C": [
+    "42 ÷ 2 = 21"
+   ],
+   "D": [
+    "42 ÷ 3 = 14"
+   ]
+  },
+  "slip": [
+   "A",
+   "C",
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2022_030": {
+  "key": "D",
+  "options": {
+   "A": "84.6 km",
+   "B": "80 km",
+   "C": "85.4 km",
+   "D": "None of these"
+  },
+  "notes": {
+   "A": "Check the digits: 24 × 3600 = 86400 metres. Change that to km carefully.",
+   "B": "The speed is 600 ÷ 25 = 24 metres each second, and one hour has 3600 seconds. Multiply those, then change metres to km.",
+   "C": "85.4 km is 85.4 × 1000 = 85400 metres, but the car goes 24 × 3600 = 86400 metres in an hour.",
+   "D": "Yes! 600 ÷ 25 = 24 m each second, and 24 × 3600 = 86400 m in an hour. That is 86.4 km, which is not offered."
+  },
+  "calc": {
+   "A": [
+    "24 × 3600 = 86400"
+   ],
+   "B": [
+    "600 ÷ 25 = 24"
+   ],
+   "C": [
+    "85.4 × 1000 = 85400",
+    "24 × 3600 = 86400"
+   ],
+   "D": [
+    "600 ÷ 25 = 24",
+    "24 × 3600 = 86400"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_031": {
+  "key": "B",
+  "options": {
+   "A": "Rs.20240",
+   "B": "Rs.21240",
+   "C": "Rs.21420",
+   "D": "Rs.20420"
+  },
+  "notes": {
+   "A": "Check the profit: 18% of 18000 = 3240. Add it to 18000 carefully, column by column.",
+   "B": "Yes! 18% of 18000 = 3240, and 18000 + 3240 = 21240.",
+   "C": "Check it: 21420 − 18000 = 3420, but the profit is 18% of 18000 = 3240. Watch the order of the digits.",
+   "D": "Check it: 20420 − 18000 = 2420, but the profit is 18% of 18000 = 3240."
+  },
+  "calc": {
+   "A": [
+    "18% of 18000 = 3240"
+   ],
+   "B": [
+    "18% of 18000 = 3240",
+    "18000 + 3240 = 21240"
+   ],
+   "C": [
+    "21420 − 18000 = 3420",
+    "18% of 18000 = 3240"
+   ],
+   "D": [
+    "20420 − 18000 = 2420",
+    "18% of 18000 = 3240"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_032": {
+  "key": "A",
+  "options": {
+   "A": "2559",
+   "B": "2342",
+   "C": "2680",
+   "D": "2278"
+  },
+  "notes": {
+   "A": "Yes! 861, 435 and 1263 have digit sums 15, 12 and 12, and 861 + 435 + 1263 = 2559.",
+   "B": "This adds 218: 861 + 218 + 1263 = 2342. But 2 + 1 + 8 = 11, not a multiple of 3, so 218 is not divisible by 3.",
+   "C": "Test each number: it is divisible by 3 when its digits add up to a multiple of 3. 218 and 764 do not pass that test.",
+   "D": "Check 1263: 1 + 2 + 6 + 3 = 12, a multiple of 3, so it counts. Add every number whose digit sum is a multiple of 3."
+  },
+  "calc": {
+   "A": [
+    "861 + 435 + 1263 = 2559"
+   ],
+   "B": [
+    "861 + 218 + 1263 = 2342",
+    "2 + 1 + 8 = 11"
+   ],
+   "D": [
+    "1 + 2 + 6 + 3 = 12"
+   ]
+  },
+  "slip": [
+   "B"
+  ]
+ },
+ "EXT_G5_FP_2022_033": {
+  "key": "C",
+  "options": {
+   "A": "149",
+   "B": "127",
+   "C": "139",
+   "D": "137"
+  },
+  "notes": {
+   "A": "Check it: 149 − 19 = 130, which is not a whole number of jumps of 12, so 149 is not in the series.",
+   "B": "This is the 10th term: 19 + 9 × 12 = 127. The 11th term is 10 jumps of 12 after 19.",
+   "C": "Yes! The jump is 31 − 19 = 12, and the 11th term is 19 + 10 × 12 = 139.",
+   "D": "Check it: 137 − 19 = 118, which is not a whole number of jumps of 12, so 137 is not in the series."
+  },
+  "calc": {
+   "A": [
+    "149 − 19 = 130"
+   ],
+   "B": [
+    "19 + 9 × 12 = 127"
+   ],
+   "C": [
+    "31 − 19 = 12",
+    "19 + 10 × 12 = 139"
+   ],
+   "D": [
+    "137 − 19 = 118"
+   ]
+  },
+  "slip": [
+   "B"
+  ]
+ },
+ "EXT_G5_FP_2022_035": {
+  "key": "C",
+  "options": {
+   "A": "W + 2 = 192",
+   "B": "2W = 192",
+   "C": "W + (W + 2) = 192",
+   "D": "W² = 192"
+  },
+  "notes": {
+   "A": "This sets only the second odd number equal to the total. The sum means the first number and the second number added together.",
+   "B": "This adds W to itself, as if both numbers were the same. Consecutive odd numbers are not equal: the next odd number is W plus two.",
+   "C": "Yes! Consecutive odd numbers differ by 2, so they are W and W + 2, and their sum gives W + (W + 2) = 192.",
+   "D": "W² means W times W. The question says the two numbers are added, and the second odd number is two more than W."
+  },
+  "calc": {
+   "C": [
+    "W + (W + 2) = 192"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_036": {
+  "key": "A",
+  "options": {
+   "A": "61",
+   "B": "51",
+   "C": "72",
+   "D": "71"
+  },
+  "notes": {
+   "A": "Yes! 13 × 14 = 182, the smallest two-digit odd number is 11, 11 × 11 = 121, and 182 − 121 = 61.",
+   "B": "Check it: 182 − 51 = 131, but the square of 11 is 11 × 11 = 121.",
+   "C": "Check it: 182 − 72 = 110, which is 11 × 10, not 11 × 11 = 121.",
+   "D": "Check it: 182 − 71 = 111, but the square of 11 is 11 × 11 = 121."
+  },
+  "calc": {
+   "A": [
+    "13 × 14 = 182",
+    "11 × 11 = 121",
+    "182 − 121 = 61"
+   ],
+   "B": [
+    "182 − 51 = 131",
+    "11 × 11 = 121"
+   ],
+   "C": [
+    "182 − 72 = 110",
+    "11 × 11 = 121"
+   ],
+   "D": [
+    "182 − 71 = 111",
+    "11 × 11 = 121"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_037": {
+  "key": "B",
+  "options": {
+   "A": "12",
+   "B": "16",
+   "C": "24",
+   "D": "32"
+  },
+  "notes": {
+   "A": "Check it: 25% of 12 = 3, and 6 − 3 = 3, not 2.",
+   "B": "Yes! 15% of 40 = 6, so 25% of A must be 4, and A = 4 × 4 = 16.",
+   "C": "Check it: 25% of 24 = 6, and 6 − 6 = 0, not 2.",
+   "D": "Check it: 25% of 32 = 8, and 6 − 8 is below zero, not 2."
+  },
+  "calc": {
+   "A": [
+    "25% of 12 = 3",
+    "6 − 3 = 3"
+   ],
+   "B": [
+    "15% of 40 = 6",
+    "A = 4 × 4 = 16"
+   ],
+   "C": [
+    "25% of 24 = 6",
+    "6 − 6 = 0"
+   ],
+   "D": [
+    "25% of 32 = 8"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_038": {
+  "key": "D",
+  "options": {
+   "A": "30",
+   "B": "20",
+   "C": "35",
+   "D": "25"
+  },
+  "notes": {
+   "A": "Check it: one jug holds 10000 ÷ 16 = 625 ml, and 30 × 625 = 18750 ml, more than 15625.",
+   "B": "Check it: one jug holds 10000 ÷ 16 = 625 ml, and 20 × 625 = 12500 ml, less than 15625.",
+   "C": "Check it: one jug holds 10000 ÷ 16 = 625 ml, and 35 × 625 = 21875 ml, more than 15625.",
+   "D": "Yes! One jug holds 10000 ÷ 16 = 625 ml, and 15625 ÷ 625 = 25 jugs."
+  },
+  "calc": {
+   "A": [
+    "10000 ÷ 16 = 625",
+    "30 × 625 = 18750"
+   ],
+   "B": [
+    "10000 ÷ 16 = 625",
+    "20 × 625 = 12500"
+   ],
+   "C": [
+    "10000 ÷ 16 = 625",
+    "35 × 625 = 21875"
+   ],
+   "D": [
+    "10000 ÷ 16 = 625",
+    "15625 ÷ 625 = 25"
+   ]
+  }
+ },
+ "EXT_G5_FP_2022_039": {
+  "key": "C",
+  "options": {
+   "A": "196",
+   "B": "184",
+   "C": "186",
+   "D": "192"
+  },
+  "notes": {
+   "A": "Find the HCF and the LCM separately: the HCF of 12 and 90 is 2 × 3 = 6. Then find the LCM from the prime factors.",
+   "B": "Check the LCM: it uses 2 twice, 3 twice and 5 once, so it is 2 × 2 × 3 × 3 × 5 = 180. Then add the HCF.",
+   "C": "Yes! The HCF is 2 × 3 = 6, the LCM is 2 × 2 × 3 × 3 × 5 = 180, and 180 + 6 = 186.",
+   "D": "This adds 12 to the LCM: 180 + 12 = 192. But 12 does not divide 90, so the HCF is smaller."
+  },
+  "calc": {
+   "A": [
+    "2 × 3 = 6"
+   ],
+   "B": [
+    "2 × 2 × 3 × 3 × 5 = 180"
+   ],
+   "C": [
+    "2 × 3 = 6",
+    "2 × 2 × 3 × 3 × 5 = 180",
+    "180 + 6 = 186"
+   ],
+   "D": [
+    "180 + 12 = 192"
+   ]
+  },
+  "slip": [
+   "D"
+  ]
+ }
+}
