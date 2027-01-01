@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import LoadingState from '@/components/ui/LoadingState';
 import { logError } from '@/lib/logger';
+import { unlockAfterSignIn } from '@/lib/parent/grownUpLock';
 import AuthScreen, { textLinkClass } from '../_parts/AuthScreen';
 import Field, { FormMessage } from '../_parts/Field';
 import { isSignInFault, parentSignInMessage, TRY_AGAIN } from '../_parts/messages';
@@ -52,6 +53,8 @@ function LoginForm() {
       });
 
       if (result?.ok) {
+        // A fresh sign-in counts as unlocked: the grown-up area opens without asking again.
+        await unlockAfterSignIn(password);
         router.push(callbackUrl);
         return;
       }

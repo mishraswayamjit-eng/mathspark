@@ -3,15 +3,17 @@
 //
 // A keyed grade keeps every question under ONE database topic ("grade5"), so the
 // Progress table holds a single row for the whole grade. Its real topics are the
-// topic-tree nodes (src/data/topicTree.ts), and their numbers are the ones the
-// Brain Engine already worked out and stored in StudentAnalytics.topicMastery
-// (src/lib/brain/engine.ts, computeTopicMastery). This file only reads them:
-// it never recomputes mastery.
+// topic-tree nodes (src/data/topicTree.ts). Their answer counts come from the
+// Attempt rows (countAnswersByNode, read by ./nodeCounts.ts), so they never wait
+// for a recompute; mastery and status are the ones the Brain Engine stored in
+// StudentAnalytics.topicMastery (src/lib/brain/engine.ts, computeTopicMastery).
+// This file never recomputes mastery.
 //
 // Pure: no database. Safe for server and client code.
 
 import { getTopicsForGrade } from '@/data/topicTree';
 import { practiceUrlForNode } from '@/lib/brain/practiceUrl';
+import { nodeIdForQuestion } from '@/lib/sharedUtils';
 
 /**
  * One topic of the child's grade: a topic-tree node with the Brain Engine's
@@ -40,13 +42,68 @@ export interface NodeTopicRow {
 
 const NODE_STATUSES = ['mastered', 'strong', 'developing', 'weak', 'not_started'];
 
+/** Answers and right answers. */
+export interface AnswerCount {
+  attempted: number;
+  correct: number;
+}
+
+/**
+ * The child's answers in a grade, counted straight from the Attempt rows (see
+ * loadGradeAnswerCounts in ./nodeCounts.ts): every answer in the grade's
+ * database topics (`overall`) and, per topic-tree node, the answers placed
+ * there by `nodeIdForQuestion` (`byNode`). An answer counts under one node at
+ * most, so the nodes never add up to more than `overall`.
+ */
+export interface GradeAnswerCounts {
+  overall: AnswerCount;
+  byNode: Record<string, AnswerCount>;
+}
+
+/**
+ * Count answers by node. `rows` are answers grouped by question (any grouping
+ * works: each row adds its `attempted` and `correct` to one node). Pure.
+ */
+export function countAnswersByNode(
+  rows: ReadonlyArray<{
+    question: { topicId: string; subTopic: string | null; nodeId?: string | null };
+    attempted: number;
+    correct: number;
+  }>,
+  grade: number,
+): GradeAnswerCounts {
+  const nodes = getTopicsForGrade(grade);
+  const overall: AnswerCount = { attempted: 0, correct: 0 };
+  const byNode: Record<string, AnswerCount> = {};
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    overall.attempted += row.attempted;
+    overall.correct += row.correct;
+    const id = nodeIdForQuestion(row.question, nodes);
+    if (!id) continue;
+    const c = byNode[id] || (byNode[id] = { attempted: 0, correct: 0 });
+    c.attempted += row.attempted;
+    c.correct += row.correct;
+  }
+  return { overall, byNode };
+}
+
 /**
  * Per-topic rows for a keyed grade. One row per topic-tree node, in tree order,
  * with the stored per-node mastery (zeros for a node nothing is stored for).
- * Null for a grade whose topics each have their own database topic (Grade 4):
- * there the Progress table rows are already one per topic.
+ * Null for a grade with no keyed topic-tree nodes: there the Progress table
+ * rows are already one per topic.
+ *
+ * With `counts` (answers counted from the Attempt rows), each row's answers and
+ * right answers come from `counts`, so they are right the moment an answer is
+ * stored; the stored engine row then only gives `mastery` and `status`, which
+ * are worked out when Home recomputes them.
  */
-export function nodeTopicRows(storedMastery: unknown, grade: number): NodeTopicRow[] | null {
+export function nodeTopicRows(
+  storedMastery: unknown,
+  grade: number,
+  counts?: GradeAnswerCounts | null,
+): NodeTopicRow[] | null {
   const nodes = getTopicsForGrade(grade);
   if (!nodes.some((n) => Boolean(n.subTopicKey))) return null;
 
@@ -74,8 +131,26 @@ export function nodeTopicRows(storedMastery: unknown, grade: number): NodeTopicR
 
   return nodes.map((node) => {
     const stored = Object.prototype.hasOwnProperty.call(byId, node.id) ? byId[node.id] : null;
-    const attempted = stored ? Math.max(0, Math.round(stored.attempted)) : 0;
-    const accuracy = stored ? Math.min(1, Math.max(0, stored.accuracy)) : 0;
+    const counted = counts && Object.prototype.hasOwnProperty.call(counts.byNode, node.id)
+      ? counts.byNode[node.id]
+      : null;
+    let attempted: number;
+    let correct: number;
+    let accuracy: number;
+    if (counts) {
+      attempted = counted ? Math.max(0, Math.round(counted.attempted)) : 0;
+      correct = counted ? Math.max(0, Math.min(Math.round(counted.correct), attempted)) : 0;
+      accuracy = attempted > 0 ? correct / attempted : 0;
+    } else {
+      attempted = stored ? Math.max(0, Math.round(stored.attempted)) : 0;
+      accuracy = stored ? Math.min(1, Math.max(0, stored.accuracy)) : 0;
+      correct = Math.round(accuracy * attempted);
+    }
+    let status = 'not_started';
+    if (attempted > 0) {
+      // The engine's status once it has seen this topic; until then, "developing".
+      status = stored && stored.attempted > 0 ? stored.status : 'developing';
+    }
     return {
       id: node.id,
       name: node.name,
@@ -83,10 +158,10 @@ export function nodeTopicRows(storedMastery: unknown, grade: number): NodeTopicR
       href: practiceUrlForNode(node),
       extra: node.extra === true,
       attempted,
-      correct: Math.round(accuracy * attempted),
+      correct,
       accuracy,
       mastery: stored ? Math.min(1, Math.max(0, stored.mastery)) : 0,
-      status: stored && attempted > 0 ? stored.status : 'not_started',
+      status,
     };
   });
 }

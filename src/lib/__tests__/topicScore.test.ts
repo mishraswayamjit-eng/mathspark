@@ -12,8 +12,11 @@ import {
   istDaysBetween,
   pickReviewTopics,
   pickTopics,
+  REASON_VARIANTS,
   scoreTopics,
   topicFactsFromAnswers,
+  topicReason,
+  withDistinctReasons,
   type TopicFacts,
 } from '../brain/topicScore';
 import { examWeightOf } from '../brain/examWeight';
@@ -55,6 +58,11 @@ function fact(nodeId: string, over: Partial<TopicFacts> = {}): TopicFacts {
 const EASY_OPS = ['gr5_operations1', 'gr5_operations2'];
 
 /** Only words a child should read, and one sentence. */
+/** No past papers, counts of papers or years in words a child or parent reads. */
+function expectNoPapers(text: string): void {
+  expect(text).not.toMatch(/papers?\b|\b(19|20)\d\d\b/i);
+}
+
 function expectKind(text: string): void {
   expect(text).not.toMatch(/wrong|incorrect|fail|error|mistake|bad|poor|weak/i);
   expect(text).not.toMatch(/a great one to practise next|Lots of new questions|good one to start/i);
@@ -76,11 +84,13 @@ describe('Sia as the old rules saw her (the owner\'s screen)', () => {
     const { all, then } = home(SIA_AS_SEEN);
     for (const a of all) expect(EASY_OPS).not.toContain(a.nodeId);
     // Before: Decimal Fractions (tried once), Multiplication & Division, Addition & Subtraction.
-    expect(then.map((t) => t.topicId)).toEqual(['gr5_placevalue', 'gr5_fractions', 'gr5_area']);
+    // Now: the owner's core topics first (src/data/examEmphasis.ts), then her stale overlap topic.
+    expect(then.map((t) => t.topicId)).toEqual(['gr5_variation', 'gr5_sequences', 'gr5_decimals']);
     expect(then.map((t) => t.reason)).toEqual([
-      'Last practised 20 days ago, and it came up in every one of the last 10 IPM papers.',
-      '2 of your last 5 answers were tricky, and it came up in every one of the last 10 IPM papers.',
-      '2 of your last 5 answers were tricky, and it came up in 9 of the last 10 IPM papers.',
+      // Two rows with the same numbers: the second gets another wording, never the same line twice.
+      '2 of your last 5 answers were tricky, and it is a big topic in IPM-style exams.',
+      '2 of your last 5 answers were tricky, and it is a key topic for IPM-style exams.',
+      'Last practised 14 days ago, and it is a big topic in IPM-style exams.',
     ]);
   });
 
@@ -96,7 +106,7 @@ describe('Sia as the old rules saw her (the owner\'s screen)', () => {
   it('nudges a spaced review only with the real number of days, and not for a topic already on screen', () => {
     const scored = scoresOf(SIA_AS_SEEN);
     const reviews = pickReviewTopics(scored);
-    expect(reviews.map((t) => [t.nodeId, t.daysSince])).toEqual([['gr5_placevalue', 20], ['gr5_decimals', 14]]);
+    expect(reviews.map((t) => [t.nodeId, t.daysSince])).toEqual([['gr5_decimals', 14], ['gr5_placevalue', 20]]);
     const nudges = buildNudges({
       now: new Date('2026-12-31T05:00:00Z'),
       masteries: [],
@@ -111,7 +121,7 @@ describe('Sia as the old rules saw her (the owner\'s screen)', () => {
     const onScreen = home(SIA_AS_SEEN).then.map((t) => t.topicId);
     const shown = nudges.filter((n) => !n.topicId || onScreen.indexOf(n.topicId) === -1);
     expect(shown.map((n) => n.message)).toEqual([
-      'You last practised Decimal Fractions 14 days ago. Want a quick refresher?',
+      'You last practised Numbers & Place Value 20 days ago. Want a quick refresher?',
     ]);
   });
 });
@@ -133,13 +143,15 @@ describe('a Sia-like child: strong on Equations and Speed, middling Fractions an
   it('shows the missed question, a review, a gap and a heavy new topic, from three families', () => {
     const { hero, then } = home(SIA_LIKE);
     expect(hero.nodeId).toBe('gr5_squares');
-    expect(then.map((t) => t.topicId)).toEqual(['gr5_placevalue', 'gr5_fractions', 'gr5_area']);
+    expect(then.map((t) => t.topicId)).toEqual(['gr5_placevalue', 'gr5_profitloss', 'gr5_hcflcm']);
     expect(then.map((t) => t.title)).toEqual([
       'Quick review: Numbers & Place Value',
-      'Keep going with Fractions',
-      'Start Area & Perimeter',
+      'Start Profit & Loss',
+      'Start HCF & LCM',
     ]);
-    expect(then[2].reason).toBe('New for you, and it came up in 9 of the last 10 IPM papers.');
+    expect(then[1].reason).toBe('New for you, and it is a big topic in IPM-style exams.');
+    // Both are new and big exam topics: the second row is worded differently.
+    expect(then[2].reason).toBe('New for you, and IPM-style exams often test it.');
   });
 
   it('would not hold the operations back for a child who is not strong on what builds on them', () => {
@@ -178,6 +190,64 @@ describe('the Home list', () => {
       }
     }
   });
+
+  it('never shows the same reason twice, and never cites past papers, paper counts or years', () => {
+    const NEW_CHILD: SampleChild = { name: 'New', grade: 5, topics: [], daysSinceLastMock: null };
+    for (const child of [...children, NEW_CHILD]) {
+      const { all } = home(child);
+      const reasons = all.map((a) => a.reason);
+      expect(new Set(reasons).size).toBe(reasons.length);
+      for (const r of reasons) expectNoPapers(r);
+    }
+  });
+});
+
+describe('reason wording', () => {
+  it('never names papers, counts of papers or years, for any topic in any state', () => {
+    for (const grade of [2, 3, 4, 5, 6, 7, 8, 9]) {
+      for (const node of getTopicsForGrade(grade)) {
+        for (const state of ['new', 'practising', 'strong'] as const) {
+          for (let v = 0; v < REASON_VARIANTS; v++) {
+            expectNoPapers(topicReason({
+              nodeId: node.id, state, attempts: state === 'new' ? 0 : 10, accuracy: 0.7,
+              daysSince: state === 'new' ? null : 9, recentCount: 5, recentMisses: 1, focus: false,
+            }, v));
+          }
+        }
+      }
+    }
+  });
+
+  it('gives repeated reasons another wording by row position, the same way every time', () => {
+    const facts = ['gr5_squares', 'gr5_profitloss', 'gr5_hcflcm', 'gr5_variation'].map((id) => fact(id));
+    const rows = scoreTopics(facts);
+    // All four are new and big exam topics: the same line before varying.
+    expect(new Set(rows.map((t) => t.reason)).size).toBe(1);
+    const varied = withDistinctReasons(rows);
+    expect(varied.map((t) => t.reason)).toEqual([
+      'New for you, and it is a big topic in IPM-style exams.',
+      'New for you, and it comes up often in IPM-style exams.',
+      'New for you, and it is a key topic for IPM-style exams.',
+      'New for you, and IPM-style exams often test it.',
+    ]);
+    expect(withDistinctReasons(rows).map((t) => t.reason)).toEqual(varied.map((t) => t.reason));
+    // Only the wording changes: the same topics, in the same order, with the same scores.
+    expect(varied.map((t) => [t.nodeId, t.score])).toEqual(rows.map((t) => [t.nodeId, t.score]));
+  });
+
+  it('also steps around reasons already in the list above', () => {
+    const [row] = scoreTopics([fact('gr5_squares')]);
+    const [varied] = withDistinctReasons([row], [row.reason]);
+    expect(varied.reason).not.toBe(row.reason);
+    expect(varied.reason.startsWith('New for you, and ')).toBe(true);
+  });
+
+  it('varies "New for you" itself when there is no exam line', () => {
+    const rows = scoreTopics(['gr5_counting', 'gr5_mixed'].map((id) => fact(id)));
+    const reasons = withDistinctReasons(rows).map((t) => t.reason);
+    expect(reasons[0]).toBe('New for you.');
+    expect(new Set(reasons).size).toBe(2);
+  });
 });
 
 describe('a brand-new Grade 5 child', () => {
@@ -186,14 +256,16 @@ describe('a brand-new Grade 5 child', () => {
   it('starts gently on the heaviest IPM topic, then three more from different families', () => {
     const { hero, then } = home(NEW_CHILD);
     expect(hero.ruleId).toBe('new_start');
-    expect(hero.nodeId).toBe('gr5_placevalue');
+    expect(hero.nodeId).toBe('gr5_equations');
     expect(hero.reason).toBe("Let's try a few questions together so Sparky can find the best next step for you.");
     // Decimal Fractions is the second "number" topic (the cap is two), Percentage would be next.
-    expect(then.map((t) => t.topicId)).toEqual(['gr5_fractions', 'gr5_area', 'gr5_decimals']);
+    expect(then.map((t) => t.topicId)).toEqual(['gr5_squares', 'gr5_profitloss', 'gr5_hcflcm']);
     for (const t of then) {
       expect(t.title.startsWith('Start ')).toBe(true);
       expect(t.reason.startsWith('New for you')).toBe(true);
     }
+    // Three new, big exam topics: three different wordings.
+    expect(new Set(then.map((t) => t.reason)).size).toBe(3);
   });
 
   it('is never sent to an extra-practice topic or a light basic topic first', () => {
@@ -220,11 +292,11 @@ describe('a child who has mastered everything', () => {
   it('is offered review by decay: the long-unpractised heavy topics first, with the days said', () => {
     const { all } = home(MASTERED);
     expect(all[0].ruleId).toBe('review_idle');
-    // Fractions (25 days, heavy) before Percentage (30 days, lighter), then Area (16 days).
-    expect(all.slice(0, 3).map((a) => a.nodeId)).toEqual(['gr5_fractions', 'gr5_percentage', 'gr5_area']);
-    expect(all[0].reason).toContain('last practised 25 days ago');
+    // These three share a tier (the Grade 4 overlap), so the longest gap leads: Percentage (30 days), Fractions (25), Area (16).
+    expect(all.slice(0, 3).map((a) => a.nodeId)).toEqual(['gr5_percentage', 'gr5_fractions', 'gr5_area']);
+    expect(all[0].reason).toContain('last practised 30 days ago');
     const scored = scoresOf(MASTERED);
-    expect(pickReviewTopics(scored).map((t) => t.nodeId)).toEqual(['gr5_fractions', 'gr5_percentage']);
+    expect(pickReviewTopics(scored).map((t) => t.nodeId)).toEqual(['gr5_percentage', 'gr5_fractions']);
   });
 });
 
@@ -270,20 +342,20 @@ describe('scoreTopics', () => {
     const plain = scoreTopics([fact('gr5_angles', { attempts: 8, accuracy: 0.8, daysSince: 1, recent: [true] })])[0];
     const focus = scoreTopics([fact('gr5_angles', { attempts: 8, accuracy: 0.8, daysSince: 1, recent: [true], focus: true })])[0];
     expect(focus.score - plain.score).toBeCloseTo(0.05, 10);
-    expect(focus.reason).toBe('You picked this as a focus topic, and it came up in every one of the last 10 IPM papers.');
+    expect(focus.reason).toBe('You picked this as a focus topic, and it is a big topic in IPM-style exams.');
   });
 
   it('builds every reason from the topic\'s own numbers', () => {
     const tricky = scoreTopics([fact('gr5_hcflcm', { attempts: 9, accuracy: 0.6, daysSince: 1, recent: [false, true, false, false, true] })])[0];
-    expect(tricky.reason).toBe('3 of your last 5 answers were tricky, and it came up in every one of the last 10 IPM papers.');
+    expect(tricky.reason).toBe('3 of your last 5 answers were tricky, and it is a big topic in IPM-style exams.');
     const stale = scoreTopics([fact('gr5_operations1', { attempts: 4, accuracy: 0.75, daysSince: 9, recent: [true, true, false, true] })])[0];
-    // Addition & Subtraction is in 4 of 10 papers: not worth saying.
+    // Addition & Subtraction is not a big exam topic: no exam line.
     expect(stale.reason).toBe('Last practised 9 days ago.');
     const steady = scoreTopics([fact('gr5_integers', { attempts: 10, accuracy: 0.7, daysSince: 2, recent: [true, true, false, true, true] })])[0];
     expect(steady.reason).toBe('7 of your 10 answers right so far.');
     const strongOld = scoreTopics([fact('gr5_decimals', { attempts: 12, accuracy: 0.9, daysSince: 8, recent: [true] })])[0];
     expect(strongOld.state).toBe('strong');
-    expect(strongOld.reason).toBe('You were strong here, last practised 8 days ago, and it came up in 9 of the last 10 IPM papers.');
+    expect(strongOld.reason).toBe('You were strong here, last practised 8 days ago, and it is a big topic in IPM-style exams.');
   });
 
   it('spreads a list over families while others are left, and fills from the rest when not', () => {

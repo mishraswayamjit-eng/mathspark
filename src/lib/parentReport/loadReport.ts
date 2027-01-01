@@ -1,13 +1,17 @@
 // SERVER ONLY: talks to the database. Never import this from a client component.
 //
 // Reads the rows the parent's report is built from (read only: nothing is
-// written, nothing is recomputed) and hands them to buildParentReport().
+// written, nothing is recomputed) and hands them to buildParentReport(). The
+// per-topic numbers are counted from the answers themselves (loadGradeAnswerCounts),
+// so the report is right without the child opening Home first.
 
 import { prisma } from '@/lib/db';
 import { getTopicsCached } from '@/lib/topicCache';
-import { TOPIC_ORDER, buildLookupMap, getDisplayName } from '@/lib/sharedUtils';
+import { TOPIC_ORDER, buildLookupMap } from '@/lib/sharedUtils';
+import { displayName } from '@/lib/displayName';
 import { weeklyWindowStart } from '@/lib/studentDashboard';
 import { loadStreakAttempts } from '@/lib/student/streakData';
+import { loadGradeAnswerCounts } from '@/lib/student/nodeCounts';
 import { buildParentReport, RECENT_TESTS, type ParentReportData } from './buildReport';
 
 /** Upper bounds on rows read (each is a few small columns). */
@@ -24,24 +28,23 @@ export async function loadParentReport(studentId: string, now: Date = new Date()
   const weekStart = weeklyWindowStart(now);
   const finishedTest = { studentId, status: 'completed', score: { not: null } };
 
+  const student = await prisma.student.findUnique({
+    where: { id: studentId },
+    select: { name: true, grade: true },
+  });
+  if (!student) return null;
+
   const [
-    student, progress, allTopics, analytics, practiceMoments, totalSolved,
+    progress, allTopics, answerCounts, practiceMoments, totalSolved,
     tests, testsFinished, contentViews, lessonLevels, flashcardSessions, weekAnswers,
   ] = await Promise.all([
-    prisma.student.findUnique({
-      where: { id: studentId },
-      select: { name: true, displayName: true, grade: true },
-    }),
     prisma.progress.findMany({
       where: { studentId },
       select: { topicId: true, attempted: true, correct: true },
     }),
     getTopicsCached(),
-    // Per-topic numbers the Brain Engine already worked out (read only).
-    prisma.studentAnalytics.findUnique({
-      where: { studentId },
-      select: { topicMastery: true },
-    }),
+    // Per-topic answers, counted from the Attempt rows (each answer under one topic).
+    loadGradeAnswerCounts(studentId, student.grade),
     // The same moments the child's streak and week chart are counted from.
     loadStreakAttempts(studentId, now),
     prisma.attempt.count({ where: { studentId, isCorrect: true } }),
@@ -76,8 +79,6 @@ export async function loadParentReport(studentId: string, now: Date = new Date()
     }),
   ]);
 
-  if (!student) return null;
-
   // Only the child's own grade: a Grade 5 report must not list the Grade 4
   // chapters. (filter() also copies, so the shared topic cache is not re-sorted.)
   const progressMap = buildLookupMap(progress, 'topicId');
@@ -91,9 +92,14 @@ export async function loadParentReport(studentId: string, now: Date = new Date()
 
   return buildParentReport({
     now,
-    student: { name: getDisplayName(student.name, student.displayName), grade: student.grade },
+    // The child's real first name (capitalised for show), never the leaderboard
+    // name: the report is for the child's own grown-up.
+    student: { name: displayName(student.name), grade: student.grade },
     gradeTopics,
-    storedNodeMastery: analytics?.topicMastery ?? null,
+    // Not read: the report shows answers and bands only, never the engine's
+    // mastery or status, and its counts come from `answerCounts`.
+    storedNodeMastery: null,
+    answerCounts,
     practiceMoments,
     totalSolved,
     tests,

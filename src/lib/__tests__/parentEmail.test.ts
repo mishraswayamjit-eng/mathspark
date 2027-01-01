@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import bcrypt from 'bcryptjs';
 
 vi.mock('@/lib/db', () => import('@/lib/__mocks__/db'));
 vi.mock('@/lib/logger', () => ({ logError: vi.fn() }));
@@ -11,9 +12,11 @@ import { prisma } from '@/lib/__mocks__/db';
 import { GET as getProfile } from '@/app/api/profile/route';
 import { PATCH } from '@/app/api/student/route';
 import {
-  PARENT_EMAIL_LOCKED_LINE, childMayAddParentEmail, maskEmail, parentContactView, parentEmailOnRecord,
+  PARENT_EMAIL_GROWN_UP_LINE, PARENT_EMAIL_LOCKED_LINE, PARENT_EMAIL_OWN_PIN_LINE, PARENT_EMAIL_PIN_LINE,
+  PARENT_EMAIL_PIN_NOT_RIGHT_LINE, childMayAddParentEmail, maskEmail, parentContactView, parentEmailOnRecord,
   type ParentEmailRow,
 } from '@/lib/parentEmail';
+import { parentEmailRecentlyChanged } from '@/lib/shareEmailGuard';
 
 const UNKIND = /error|failed|wrong|incorrect/i;
 
@@ -66,9 +69,12 @@ describe('maskEmail', () => {
 
   it('is what the profile sends, never the full address', () => {
     const view = parentContactView(PARENT_CREATED);
-    expect(view).toEqual({ email: 's•••••@gmail.com', byParentAccount: true, canAdd: false });
-    expect(parentContactView(SIGNED_UP_ALONE)).toEqual({ email: 'd•••••@example.com', byParentAccount: false, canAdd: false });
-    expect(parentContactView(NO_EMAIL)).toEqual({ email: null, byParentAccount: false, canAdd: true });
+    expect(view).toEqual({ email: 's•••••@gmail.com', byParentAccount: true, canAdd: false, canChange: false });
+    // A child who signed up alone may change it (with their PIN); only then.
+    expect(parentContactView(SIGNED_UP_ALONE)).toEqual({ email: 'd•••••@example.com', byParentAccount: false, canAdd: false, canChange: true });
+    expect(parentContactView(NO_EMAIL)).toEqual({ email: null, byParentAccount: false, canAdd: true, canChange: false });
+    expect(parentContactView({ parentEmail: 'dad@example.com', parent: { email: 'x@example.com', deletedAt: new Date() } }).canChange)
+      .toBe(true);
   });
 });
 
@@ -100,7 +106,7 @@ describe('GET /api/profile', () => {
     expect(res.status).toBe(200);
     const text = await res.text();
     const body = JSON.parse(text);
-    expect(body.parentContact).toEqual({ email: 's•••••@gmail.com', byParentAccount: true, canAdd: false });
+    expect(body.parentContact).toEqual({ email: 's•••••@gmail.com', byParentAccount: true, canAdd: false, canChange: false });
     // The full address never leaves the server, in any field.
     expect(text.toLowerCase()).not.toContain('sunita');
     expect(body.student).not.toHaveProperty('parentEmail');
@@ -115,11 +121,11 @@ describe('GET /api/profile', () => {
     who.mockResolvedValue('kid-profile-2');
     prisma.student.findUnique.mockResolvedValue(profileRow(SIGNED_UP_ALONE));
     let body = await (await getProfile()).json();
-    expect(body.parentContact).toEqual({ email: 'd•••••@example.com', byParentAccount: false, canAdd: false });
+    expect(body.parentContact).toEqual({ email: 'd•••••@example.com', byParentAccount: false, canAdd: false, canChange: true });
 
     prisma.student.findUnique.mockResolvedValue(profileRow(NO_EMAIL));
     body = await (await getProfile()).json();
-    expect(body.parentContact).toEqual({ email: null, byParentAccount: false, canAdd: true });
+    expect(body.parentContact).toEqual({ email: null, byParentAccount: false, canAdd: true, canChange: false });
   });
 });
 
@@ -130,53 +136,148 @@ function patch(body: unknown) {
   return PATCH(new Request('http://x/api/student', { method: 'PATCH', body: JSON.stringify(body) }));
 }
 
+const PIN = '2468';
+const PIN_HASH = bcrypt.hashSync(PIN, 4);
+/** The not-linked condition the conditional write carries. */
+const NOT_LINKED = { OR: [{ parentId: null }, { parent: { is: { deletedAt: { not: null } } } }] };
+
+function wrote() {
+  return prisma.student.update.mock.calls.length + prisma.student.updateMany.mock.calls.length > 0;
+}
+
 describe('PATCH /api/student parentEmail', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     kid += 1;
     who.mockResolvedValue(`kid-pe-${kid}`);
     prisma.student.update.mockResolvedValue({});
+    prisma.student.updateMany.mockResolvedValue({ count: 1 });
   });
 
   it('refuses a change when the child belongs to a parent account', async () => {
-    prisma.student.findUnique.mockResolvedValue(PARENT_CREATED);
+    prisma.student.findUnique.mockResolvedValue({ ...PARENT_CREATED, pinHash: PIN_HASH });
     const res = await patch({ parentEmail: 'someone@else.com' });
     expect(res.status).toBe(403);
     const body = await res.json();
     expect(body.error).toBe(PARENT_EMAIL_LOCKED_LINE);
     expect(body.error).not.toMatch(UNKIND);
-    expect(prisma.student.update).not.toHaveBeenCalled();
+    expect(wrote()).toBe(false);
   });
 
-  it('refuses a change when the child signed up alone with an email', async () => {
-    prisma.student.findUnique.mockResolvedValue(SIGNED_UP_ALONE);
+  it('still refuses a linked child who sends the right PIN', async () => {
+    prisma.student.findUnique.mockResolvedValue({ ...PARENT_CREATED, pinHash: PIN_HASH });
+    const res = await patch({ parentEmail: 'someone@else.com', currentPin: PIN });
+    expect(res.status).toBe(403);
+    expect((await res.json()).error).toBe(PARENT_EMAIL_LOCKED_LINE);
+    expect(wrote()).toBe(false);
+  });
+
+  it('asks a child who signed up alone for their PIN before changing it', async () => {
+    prisma.student.findUnique.mockResolvedValue({ ...SIGNED_UP_ALONE, pinHash: PIN_HASH });
     const res = await patch({ parentEmail: 'new@example.com' });
     expect(res.status).toBe(403);
+    const body = await res.json();
+    expect(body).toEqual({ error: PARENT_EMAIL_PIN_LINE, requiresCurrentPin: true });
+    expect(wrote()).toBe(false);
+  });
+
+  it('turns down a PIN that does not match, kindly', async () => {
+    prisma.student.findUnique.mockResolvedValue({ ...SIGNED_UP_ALONE, pinHash: PIN_HASH });
+    for (const currentPin of ['1357', '24680', 'abcd']) {
+      const res = await patch({ parentEmail: 'new@example.com', currentPin });
+      expect(res.status).toBe(403);
+      const body = await res.json();
+      expect(body.error).toBe(PARENT_EMAIL_PIN_NOT_RIGHT_LINE);
+      expect(body.error).not.toMatch(UNKIND);
+    }
+    expect(wrote()).toBe(false);
+    expect(parentEmailRecentlyChanged(`kid-pe-${kid}`)).toBe(false);
+  });
+
+  it('with the right PIN, changes it in one conditional write and starts the 24-hour wait', async () => {
+    prisma.student.findUnique.mockResolvedValue({ ...SIGNED_UP_ALONE, pinHash: PIN_HASH });
+    const res = await patch({ parentEmail: ' New@Example.com ', currentPin: PIN });
+    expect(res.status).toBe(200);
     expect(prisma.student.update).not.toHaveBeenCalled();
+    expect(prisma.student.updateMany.mock.calls[0][0]).toEqual({
+      where: { id: `kid-pe-${kid}`, deletedAt: null, AND: [{ parentEmail: 'dad@example.com' }, NOT_LINKED] },
+      data: { parentEmail: 'new@example.com' },
+    });
+    expect(parentEmailRecentlyChanged(`kid-pe-${kid}`)).toBe(true);
+  });
+
+  it('counts every PIN try: after 8 in 15 minutes even the right PIN waits', async () => {
+    prisma.student.findUnique.mockResolvedValue({ ...SIGNED_UP_ALONE, pinHash: PIN_HASH });
+    for (let i = 0; i < 8; i++) {
+      expect((await patch({ parentEmail: 'new@example.com', currentPin: '0000' })).status).toBe(403);
+    }
+    const res = await patch({ parentEmail: 'new@example.com', currentPin: PIN });
+    expect(res.status).toBe(429);
+    expect((await res.json()).error).not.toMatch(UNKIND);
+    expect(wrote()).toBe(false);
+  });
+
+  it('refuses when the email changed (or the child was linked) between the check and the write', async () => {
+    prisma.student.findUnique.mockResolvedValue({ ...SIGNED_UP_ALONE, pinHash: PIN_HASH });
+    prisma.student.updateMany.mockResolvedValue({ count: 0 });
+    const res = await patch({ parentEmail: 'new@example.com', currentPin: PIN });
+    expect(res.status).toBe(403);
+    expect((await res.json()).error).toBe(PARENT_EMAIL_LOCKED_LINE);
+    expect(parentEmailRecentlyChanged(`kid-pe-${kid}`)).toBe(false);
+  });
+
+  it('a child without a PIN on record cannot change it', async () => {
+    prisma.student.findUnique.mockResolvedValue({ ...SIGNED_UP_ALONE, pinHash: null });
+    const res = await patch({ parentEmail: 'new@example.com', currentPin: PIN });
+    expect(res.status).toBe(403);
+    expect(wrote()).toBe(false);
+  });
+
+  it('tells the child the truth about who can change it', () => {
+    expect(PARENT_EMAIL_OWN_PIN_LINE).toMatch(/PIN/);
+    expect(PARENT_EMAIL_GROWN_UP_LINE).toMatch(/parent dashboard/);
+    for (const line of [PARENT_EMAIL_OWN_PIN_LINE, PARENT_EMAIL_PIN_LINE, PARENT_EMAIL_PIN_NOT_RIGHT_LINE]) {
+      expect(line).not.toMatch(UNKIND);
+    }
   });
 
   it('refuses the whole save when a change to the email rides along with other fields', async () => {
     prisma.student.findUnique.mockResolvedValue(PARENT_CREATED);
     const res = await patch({ name: 'Asha', parentEmail: 'new@example.com' });
     expect(res.status).toBe(403);
-    expect(prisma.student.update).not.toHaveBeenCalled();
+    expect(wrote()).toBe(false);
   });
 
   it('never clears it', async () => {
     const res = await patch({ parentEmail: '  ' });
     expect(res.status).toBe(400);
     expect((await res.json()).error).not.toMatch(UNKIND);
-    expect(prisma.student.update).not.toHaveBeenCalled();
+    expect(wrote()).toBe(false);
   });
 
-  it('lets a child with no email at all add one', async () => {
+  it('lets a child with no email at all add one, only while there is still none (one conditional write)', async () => {
     prisma.student.findUnique.mockResolvedValue(NO_EMAIL);
     const res = await patch({ parentEmail: ' Mum@Example.com ' });
     expect(res.status).toBe(200);
-    expect(prisma.student.update.mock.calls[0][0]).toEqual({
-      where: { id: `kid-pe-${kid}` },
+    expect(prisma.student.update).not.toHaveBeenCalled();
+    expect(prisma.student.updateMany.mock.calls[0][0]).toEqual({
+      where: {
+        id: `kid-pe-${kid}`,
+        deletedAt: null,
+        AND: [{ OR: [{ parentEmail: null }, { parentEmail: '' }] }, NOT_LINKED],
+      },
       data: { parentEmail: 'mum@example.com' },
     });
+    // Adding counts as a change for the share emails too.
+    expect(parentEmailRecentlyChanged(`kid-pe-${kid}`)).toBe(true);
+  });
+
+  it('a second add racing the first finds one already there and is refused', async () => {
+    prisma.student.findUnique.mockResolvedValue(NO_EMAIL);
+    prisma.student.updateMany.mockResolvedValue({ count: 0 });
+    const res = await patch({ parentEmail: 'other@example.com' });
+    expect(res.status).toBe(403);
+    expect((await res.json()).error).toBe(PARENT_EMAIL_LOCKED_LINE);
   });
 
   it('lets a child add one when the parent account was closed and none is stored', async () => {
@@ -189,7 +290,7 @@ describe('PATCH /api/student parentEmail', () => {
     prisma.student.findUnique.mockResolvedValue(NO_EMAIL);
     const res = await patch({ parentEmail: 'not an email' });
     expect(res.status).toBe(400);
-    expect(prisma.student.update).not.toHaveBeenCalled();
+    expect(wrote()).toBe(false);
   });
 
   it('leaves saves without parentEmail alone (no extra read)', async () => {

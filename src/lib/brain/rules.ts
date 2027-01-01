@@ -5,7 +5,7 @@
 // here is deterministic so it can be unit-tested without a database.
 
 import { MS_PER_DAY, MS_PER_HOUR } from '@/lib/timeConstants';
-import { istDayNumber, matchesSubTopicKey } from '@/lib/sharedUtils';
+import { istDayNumber, nodeIdForQuestion } from '@/lib/sharedUtils';
 import { practiceUrlForNodeId } from './practiceUrl';
 import type { Nudge, NudgeKind, TopicMasteryEntry } from './engine';
 
@@ -72,7 +72,7 @@ interface DropNode {
 interface DropAttempt {
   isCorrect: boolean;
   createdAt: Date;
-  question: { topicId: string; subTopic: string | null };
+  question: { topicId: string; subTopic: string | null; nodeId?: string | null };
 }
 
 /** Fewest answers in each week before the two weeks are compared. */
@@ -93,6 +93,8 @@ export function findAccuracyDropNodeIds(
   const oneWeekAgo = now.getTime() - 7 * MS_PER_DAY;
   const twoWeeksAgo = now.getTime() - 14 * MS_PER_DAY;
   const out: string[] = [];
+  // Each answer counts under exactly one node (its question's own node first).
+  const nodeOf = attempts.map((a) => nodeIdForQuestion(a.question, nodes));
 
   for (let n = 0; n < nodes.length; n++) {
     const node = nodes[n];
@@ -103,8 +105,7 @@ export function findAccuracyDropNodeIds(
 
     for (let i = 0; i < attempts.length; i++) {
       const a = attempts[i];
-      if (a.question.topicId !== node.dbTopicId) continue;
-      if (node.subTopicKey && !matchesSubTopicKey(a.question.subTopic, node.subTopicKey)) continue;
+      if (nodeOf[i] !== node.id) continue;
       const at = new Date(a.createdAt).getTime();
       if (at < twoWeeksAgo) continue;
       if (at >= oneWeekAgo) {

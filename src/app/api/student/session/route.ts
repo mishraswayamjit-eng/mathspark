@@ -5,6 +5,7 @@ import { prisma } from '@/lib/db';
 import { createStudentToken, COOKIE_NAME } from '@/lib/studentAuth';
 import { checkRateLimit, isRateLimited, recordRateLimitHit } from '@/lib/rateLimit';
 import { validateBody, ValidationError } from '@/lib/validateBody';
+import { clearParentUnlockCookie } from '@/lib/parent/unlock';
 import bcrypt from 'bcryptjs';
 
 export const dynamic = 'force-dynamic';
@@ -109,6 +110,9 @@ export async function POST(req: Request) {
     path: '/',
     maxAge: 30 * 24 * 60 * 60, // 30 days
   });
+  // A child now has the device (picked on "Who's practising?" or signed in with
+  // a PIN): the grown-up area locks again (src/lib/parent/unlock.ts).
+  clearParentUnlockCookie(res);
 
   return res;
 }
@@ -124,6 +128,8 @@ export async function DELETE() {
     path: '/',
     maxAge: 0,
   });
+  // Ending a session (a child logging out, or the parent signing out) locks the grown-up area too.
+  clearParentUnlockCookie(res);
 
   return res;
 }

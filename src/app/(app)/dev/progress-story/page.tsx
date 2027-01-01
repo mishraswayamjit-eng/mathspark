@@ -122,7 +122,8 @@ function StoryNav() {
     ['?view=league-loading', 'League loading'],
     ['?view=profile', 'Profile'],
     ['?view=profile&dialog=1', 'Profile: name'],
-    ['?view=profile&email=own', 'Profile: signed up alone'],
+    ['?view=profile&email=own', 'Profile: signed up alone (can change with PIN)'],
+    ['?view=profile&email=own-change', 'Profile: signed up alone, changing the parent email'],
     ['?view=profile&email=none', 'Profile: no parent email'],
     ['?view=profile-loading', 'Profile loading'],
     ['?view=public', 'Public profile'],
@@ -242,9 +243,10 @@ function LeagueStory({ low, promo }: { low: boolean; promo: boolean }) {
 
 /** The parent email cases on Profile: the child belongs to a parent account, signed up alone, or has none. */
 const STORY_CONTACTS: Record<string, ParentContact> = {
-  parent: { email: maskEmail('sunita.rao@gmail.com'), byParentAccount: true, canAdd: false },
-  own: { email: maskEmail('dad@example.com'), byParentAccount: false, canAdd: false },
-  none: { email: null, byParentAccount: false, canAdd: true },
+  parent: { email: maskEmail('sunita.rao@gmail.com'), byParentAccount: true, canAdd: false, canChange: false },
+  own: { email: maskEmail('dad@example.com'), byParentAccount: false, canAdd: false, canChange: true },
+  'own-change': { email: maskEmail('dad@example.com'), byParentAccount: false, canAdd: false, canChange: true },
+  none: { email: null, byParentAccount: false, canAdd: true, canChange: false },
 };
 
 function ProfileStory({ dialog, toast, emailCase }: { dialog: boolean; toast: boolean; emailCase: string }) {
@@ -293,6 +295,7 @@ function ProfileStory({ dialog, toast, emailCase }: { dialog: boolean; toast: bo
             <ChatRow />
             <ParentsSection
               parentContact={contact} newParentEmail={email} onNewParentEmail={setEmail} onAddEmail={noop} savingContact={false}
+              onChangeEmail={async () => false} startChangingEmail={emailCase === 'own-change'}
               grade={5} pendingGrade={pending} onPickGrade={setPending} onKeepGrade={() => setPending(null)} onChangeGrade={() => setPending(null)} savingGrade={false}
               showSubscription onLogout={noop} loggingOut={false}
             />

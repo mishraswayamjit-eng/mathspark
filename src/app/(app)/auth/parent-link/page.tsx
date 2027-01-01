@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Button from '@/components/ui/Button';
 import LoadingState from '@/components/ui/LoadingState';
 import { logError } from '@/lib/logger';
+import { unlockAfterSignIn } from '@/lib/parent/grownUpLock';
 import { joinNames } from '@/lib/parentLink/decide';
 import AuthScreen from '../_parts/AuthScreen';
 import Field, { FormMessage } from '../_parts/Field';
@@ -67,7 +68,12 @@ function ParentLink() {
         // Sign the new parent straight in. If that does not work they can still
         // sign in by hand: the account exists.
         const result = await signIn('credentials', { email: data.email, password: body.password, redirect: false });
-        if (result?.ok) { router.push('/parent/dashboard'); return; }
+        if (result?.ok) {
+          // A fresh sign-in counts as unlocked: the grown-up area opens without asking again.
+          await unlockAfterSignIn(body.password);
+          router.push('/parent/dashboard');
+          return;
+        }
       }
       setState('done');
     } catch (err) {

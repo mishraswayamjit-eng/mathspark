@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Button from '@/components/ui/Button';
 import { logError } from '@/lib/logger';
+import { unlockAfterSignIn } from '@/lib/parent/grownUpLock';
 import AuthScreen, { textLinkClass } from '../_parts/AuthScreen';
 import Field, { FormMessage } from '../_parts/Field';
 import { registerMessage, TRY_AGAIN } from '../_parts/messages';
@@ -42,8 +43,11 @@ export default function RegisterPage() {
         redirect: false,
       });
 
-      if (result?.ok) router.push('/parent/dashboard');
-      else router.push('/auth/login');
+      if (result?.ok) {
+        // A fresh sign-in counts as unlocked: the grown-up area opens without asking again.
+        await unlockAfterSignIn(form.password);
+        router.push('/parent/dashboard');
+      } else router.push('/auth/login');
     } catch (err) {
       logError('[auth/register] create account', err);
       setError(TRY_AGAIN);

@@ -7,13 +7,29 @@ import { checkRateLimit } from '@/lib/rateLimit';
 import { logError } from '@/lib/logger';
 import { isChildGrade } from '@/lib/parent/childEdit';
 import { secondEmailForNewChild } from '@/lib/parent/signInEmails';
+import { isParentUnlocked, requireParentUnlock } from '@/lib/parent/unlock';
+
+const NO_STORE = { 'Cache-Control': 'private, no-store' };
 
 // GET /api/parent/children — list parent's children
+//   Locked (src/lib/parent/unlock.ts): only what "Who's practising?" needs, each
+//   child's id, first name and grade, and `locked: true`. The picker is for the
+//   whole family, so it needs no password.
+//   Unlocked: the details the Manage children cards show.
 export async function GET() {
   try {
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    if (!(await isParentUnlocked(session.user.id))) {
+      const kids = await prisma.student.findMany({
+        where: { parentId: session.user.id, deletedAt: null },
+        select: { id: true, name: true, grade: true },
+        orderBy: { createdAt: 'asc' },
+      });
+      return NextResponse.json({ children: kids, locked: true }, { headers: NO_STORE });
     }
 
     const rows = await prisma.student.findMany({
@@ -39,19 +55,21 @@ export async function GET() {
     // whether a PIN has been set.
     const children = rows.map(({ pinHash, ...child }) => ({ ...child, hasPin: Boolean(pinHash) }));
 
-    return NextResponse.json({ children }, { headers: { 'Cache-Control': 'private, no-store' } });
+    return NextResponse.json({ children, locked: false }, { headers: NO_STORE });
   } catch (err) {
     logError('[parent/children GET]', err);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
 
-// POST /api/parent/children — add a child
+// POST /api/parent/children — add a child (grown-up area: needs the parent lock open)
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  const locked = await requireParentUnlock(session.user.id);
+  if (locked) return locked;
 
   // Rate limit: 10 child additions per parent per hour
   if (!checkRateLimit(`add-child:${session.user.id}`, 10, 3_600_000)) {

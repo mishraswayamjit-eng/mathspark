@@ -8,6 +8,7 @@ import type { ScreenContext } from '@/lib/sparkyContext';
 import { PHOTO_NOTE } from '@/lib/chatPhotoNote';
 import { stripStoredScreenNote } from '@/lib/chatScreenNote';
 import { extractVisual } from '@/lib/visuals/spec';
+import { mergeHistory } from '@/lib/chatHistoryMerge';
 import { useStudent } from '@/components/shell/StudentProvider';
 import type { IconName } from '@/components/ui/Icon';
 
@@ -181,7 +182,6 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
   const studentId    = student ? student.id : storedId;
   const studentName  = student ? student.name : storedName;
   const studentGrade = student ? student.grade : storedGrade;
-  const [sessionId,    setSessionId]    = useState<string | null>(null);
   const [messages,     setMessages]     = useState<ChatUiMessage[]>([]);
   const [input,        setInput]        = useState('');
   const [isLoading,    setIsLoading]    = useState(false);
@@ -194,6 +194,17 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
 
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // The conversation's session id. A ref, not state: `sendMessage` may wait for
+  // the history load (below) and must read the id as it is after that wait.
+  const sessionIdRef = useRef<string | null>(null);
+  // Settles when the saved history has loaded (or failed to). The child may type
+  // and send straight away: the message shows at once, and only the request to
+  // Sparky waits for this, so it goes to the right conversation and the history
+  // can never replace it on screen.
+  const historyReadyRef = useRef<Promise<void>>(Promise.resolve());
+  // Set once the child has sent anything in this view.
+  const sentRef = useRef(false);
+
   // Keep the persisted session id in sync so a new conversation on /chat and the
   // widget (or vice-versa) continue the same thread.
   const persistSession = useCallback((id: string | null) => {
@@ -203,6 +214,11 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
     } catch { /* ignore */ }
   }, []);
 
+  const adoptSession = useCallback((id: string | null) => {
+    sessionIdRef.current = id;
+    persistSession(id);
+  }, [persistSession]);
+
   // Boot: load student + rehydrate the shared session (persisted id first, else
   // most recent) + proactive opening nudge.
   useEffect(() => {
@@ -211,6 +227,8 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
     const name  = student ? student.name : (localStorage.getItem('mathspark_student_name') ?? '');
     const grade = student ? student.grade : (isNaN(storedGradeNum) ? 4 : storedGradeNum);
     if (!sid) { onNoStudent?.(); setInitialized(true); return; }
+    let historyLoaded = () => {};
+    historyReadyRef.current = new Promise<void>((resolve) => { historyLoaded = resolve; });
     setStudentId(sid);
     setStudentName(name);
     setStudentGrade(grade);
@@ -222,7 +240,8 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
       // Written by the practice screens (a `toDateString()` value) and the streak tracker.
       const lastPractice = localStorage.getItem('mathspark_last_practice_date') ?? null;
       const opening = getOpeningMessage(name || 'friend', grade, lastPractice, readStreakDays());
-      setMessages([{ id: 'opening', role: 'assistant', content: opening }]);
+      // Merged, not replaced: anything the child already sent stays, after the greeting.
+      setMessages((prev) => mergeHistory([{ id: 'opening', role: 'assistant', content: opening }], prev));
     };
 
     let alive = true;
@@ -235,9 +254,8 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
         const stored = session && session.messages ? session.messages : [];
         if (session && stored.length > 0) {
           const loadedId = session.id;
-          setSessionId(loadedId);
-          persistSession(loadedId);
-          setMessages(toUiMessages(stored));
+          adoptSession(loadedId);
+          setMessages((prev) => mergeHistory(toUiMessages(stored), prev));
 
           // The last word is the child's: Sparky's reply is probably still being
           // written (they moved here from the other chat view mid-reply). Show
@@ -246,7 +264,9 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
           // unanswered one is not going to get its reply now.
           const last = stored[stored.length - 1];
           const sentAt = last.createdAt ? new Date(last.createdAt).getTime() : NaN;
-          if (last.role === 'user' && !isNaN(sentAt) && Math.abs(Date.now() - sentAt) < PENDING_REPLY_WINDOW_MS) {
+          // Not when the child has already sent something here: that send owns
+          // the waiting state, and a recheck could replace the screen mid-reply.
+          if (!sentRef.current && last.role === 'user' && !isNaN(sentAt) && Math.abs(Date.now() - sentAt) < PENDING_REPLY_WINDOW_MS) {
             setIsLoading(true);
             recheckTimer = setTimeout(() => {
               recheckTimer = null;
@@ -273,10 +293,12 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
         logError('[sparky] fetch session history', err);
         showOpening();
         setInitialized(true);
-      });
+      })
+      .then(() => historyLoaded());
 
     return () => {
       alive = false;
+      historyLoaded();
       if (recheckTimer !== null) clearTimeout(recheckTimer);
     };
   }, []);  // eslint-disable-line react-hooks/exhaustive-deps
@@ -317,6 +339,7 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
     const trimmed = text.trim() || (photo ? 'Here is my working. Can you check it? 📷' : '');
     if (!trimmed || isLoading || !studentId) return null;
 
+    sentRef.current = true;
     setInput('');
     if (photo) {
       setAttachment(null);
@@ -347,6 +370,10 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
     let fullText = '';
 
     try {
+      // Sent before the saved history came back: wait for it (usually a moment),
+      // so this goes to the conversation the history belongs to.
+      await historyReadyRef.current;
+      const sessionId = sessionIdRef.current;
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -417,10 +444,7 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
       // student). Always adopt the server's id so the widget and /chat page
       // keep driving the same persisted thread.
       const newSessionId = res.headers.get('X-Session-Id');
-      if (newSessionId && newSessionId !== sessionId) {
-        setSessionId(newSessionId);
-        persistSession(newSessionId);
-      }
+      if (newSessionId && newSessionId !== sessionId) adoptSession(newSessionId);
 
       const reader  = res.body.getReader();
       const decoder = new TextDecoder();
@@ -456,22 +480,21 @@ export function useSparkyChat(opts: UseSparkyChatOptions = {}) {
       setStreamingMsg('');
       inputRef.current?.focus();
     }
-  }, [studentId, sessionId, isLoading, persistSession, attachment]);
+  }, [studentId, isLoading, adoptSession, attachment]);
 
   // ── New conversation ──────────────────────────────────────────────────────
 
   const startNewChat = useCallback(() => {
     // Not while a reply is arriving: it would land in the new conversation.
     if (isLoading) return;
-    setSessionId(null);
-    persistSession(null);
+    adoptSession(null);
     setRateLimited(false);
     setMessages([{
       id: `new-${Date.now()}`,
       role: 'assistant',
       content: `Starting fresh! 🌟 What maths topic shall we explore today, ${studentName || 'friend'}?`,
     }]);
-  }, [studentName, persistSession, isLoading]);
+  }, [studentName, adoptSession, isLoading]);
 
   const studentInitial = studentName ? studentName[0].toUpperCase() : '?';
 

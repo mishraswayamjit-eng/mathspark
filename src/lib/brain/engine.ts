@@ -2,7 +2,7 @@ import { MS_PER_DAY } from '@/lib/timeConstants';
 import { prisma } from '@/lib/db';
 import { TOPIC_TREE, getTopicsForGrade, isExtraTopicId } from '@/data/topicTree';
 import { parseStringArray } from '@/lib/jsonFields';
-import { computeStreak, matchesSubTopicKey } from '@/lib/sharedUtils';
+import { computeStreak, nodeIdForQuestion } from '@/lib/sharedUtils';
 import { loadStreakAttempts } from '@/lib/student/streakData';
 import { practiceUrlForNode, practiceUrlForNodeId } from './practiceUrl';
 import {
@@ -11,7 +11,7 @@ import {
   speedScore,
   streakBeforeToday,
 } from './rules';
-import { pickReviewTopics, pickTopics, scoreTopics, topicFactsFromAnswers } from './topicScore';
+import { pickReviewTopics, pickTopics, scoreTopics, topicFactsFromAnswers, withDistinctReasons } from './topicScore';
 import type { ScoredTopic, TopicFacts, TopicState } from './topicScore';
 
 // ── Shared Types ──────────────────────────────────────────────────────────────
@@ -143,7 +143,7 @@ export interface GradeAnswer {
   isCorrect: boolean;
   timeTakenMs: number;
   createdAt: Date;
-  question: { topicId: string; subTopic: string | null };
+  question: { topicId: string; subTopic: string | null; nodeId?: string | null };
 }
 
 /**
@@ -164,7 +164,7 @@ export async function loadGradeAnswers(studentId: string, grade: number): Promis
       isCorrect: true,
       timeTakenMs: true,
       createdAt: true,
-      question: { select: { topicId: true, subTopic: true } },
+      question: { select: { topicId: true, subTopic: true, nodeId: true } },
     },
     orderBy: { createdAt: 'desc' },
     take: MASTERY_ATTEMPT_WINDOW,
@@ -189,16 +189,11 @@ export async function computeTopicMastery(
   const allAttempts = answers ?? await loadGradeAnswers(studentId, grade);
 
   const entries: TopicMasteryEntry[] = [];
+  // Each answer counts under exactly one node (its question's own node first).
+  const nodeOf = allAttempts.map((a) => nodeIdForQuestion(a.question, topics));
 
   for (const node of topics) {
-    // Filter attempts for this topic node
-    const topicAttempts = allAttempts.filter((a) => {
-      if (a.question.topicId !== node.dbTopicId) return false;
-      if (node.subTopicKey) {
-        return matchesSubTopicKey(a.question.subTopic, node.subTopicKey);
-      }
-      return true;
-    });
+    const topicAttempts = allAttempts.filter((_, i) => nodeOf[i] === node.id);
 
     const count = topicAttempts.length;
     const correctCount = topicAttempts.filter((a) => a.isCorrect).length;
@@ -383,7 +378,8 @@ export async function computeTopicPriorities(
 export function prioritiesFromScores(scored: ScoredTopic[], facts: TopicFacts[]): TopicPriority[] {
   const lastAt: Record<string, string> = {};
   for (const f of facts) if (f.lastAt) lastAt[f.nodeId] = f.lastAt;
-  return scored.map((t) => {
+  // No reason repeated word for word down the list.
+  return withDistinctReasons(scored).map((t) => {
     const node = TOPIC_TREE.find((n) => n.id === t.nodeId);
     return {
       topicId:   t.nodeId,
@@ -443,7 +439,8 @@ export async function generateDailyPlan(
     where: { id: studentId },
     select: { grade: true, focusTopics: true },
   }));
-  const picks = pickTopics(scoreTopics(f), 3);
+  // No reason repeated word for word in the plan.
+  const picks = withDistinctReasons(pickTopics(scoreTopics(f), 3));
   const items: DailyPlanItem[] = [];
   const minutes = [12, 8, 8];
 
@@ -541,7 +538,7 @@ export async function generateNudges(
       select: {
         isCorrect: true,
         createdAt: true,
-        question: { select: { topicId: true, subTopic: true } },
+        question: { select: { topicId: true, subTopic: true, nodeId: true } },
       },
     }),
     prisma.mockTest.findFirst({

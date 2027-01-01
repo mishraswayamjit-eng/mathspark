@@ -16,6 +16,9 @@ import { Picker, PickerSkeleton } from './Picker';
 import EditChildDialog from './EditChildDialog';
 import { ChangeEmailDialog, SecondEmailDialog, SignInEmailsCard } from './SignInEmails';
 import { useSignInEmails } from './useSignInEmails';
+import { repliedLocked } from '@/lib/parent/grownUpLock';
+import { LockedParentScreen } from '../_parts/GrownUpsDialog';
+import { useGrownUpLock } from '../_parts/useGrownUpLock';
 
 /** A plain message for a request that did not go through; the server's own text stays in the log. */
 function plainMessage(status: number, fallback: string): string {
@@ -40,6 +43,11 @@ const MANAGE_HREF = '/parent/dashboard?view=manage';
 // A signed-in parent with at least one child lands on "Who's practising?"
 // (Picker); `?view=manage` (or no children yet) shows the cards. useSearchParams
 // needs a Suspense boundary in the App Router.
+//
+// The parent lock (src/lib/parent/grownUpLock.ts): the picker needs no password
+// (it is for the whole family), but the cards, the sign-in emails and every
+// change do. While locked the server lists only names and grades, and this page
+// shows "Grown-ups only" instead of the cards. Picking a child locks it again.
 export default function ParentDashboardPage() {
   return (
     <Suspense fallback={<PickerSkeleton />}>
@@ -71,8 +79,17 @@ function ParentDashboard() {
   const [editId,     setEditId]     = useState<string | null>(null);
   const [editSaving, setEditSaving] = useState(false);
   const [editError,  setEditError]  = useState<string | null>(null);
-  // The "Sign-in emails" card (Manage children only).
-  const emails = useSignInEmails(status === 'authenticated' && managing);
+  // The parent lock: `detailsOpen` once the server sent the cards' details (unlocked).
+  const lock = useGrownUpLock();
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [asking, setAsking] = useState(true);
+  const relock = () => { setDetailsOpen(false); setAsking(true); lock.lock(); };
+  // The "Sign-in emails" card (Manage children only, unlocked only).
+  const emails = useSignInEmails(
+    status === 'authenticated' && managing && detailsOpen && !lock.locked,
+    lock.opened,
+    relock,
+  );
 
   useEffect(() => {
     if (status === 'unauthenticated') router.replace('/auth/login');
@@ -82,9 +99,13 @@ function ParentDashboard() {
     if (status !== 'authenticated') return;
     fetch('/api/parent/children')
       .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
-      .then((d) => { setChildren(d.children ?? []); setLoading(false); })
+      .then((d) => {
+        setChildren(d.children ?? []);
+        setDetailsOpen(d.locked === false);
+        setLoading(false);
+      })
       .catch((err) => { logError('[parent/dashboard] fetch children', err); setLoading(false); });
-  }, [status]);
+  }, [status, lock.opened]);
 
   if (status === 'loading' || loading) {
     return managing ? <DashboardSkeleton /> : <PickerSkeleton />;
@@ -95,6 +116,7 @@ function ParentDashboard() {
     setRemoveError(null);
     try {
       const res = await fetch(`/api/parent/children/${childId}`, { method: 'DELETE' });
+      if (await repliedLocked(res)) { relock(); return; }
       if (!res.ok) {
         logError('[parent/dashboard] remove child', new Error(`HTTP ${res.status}`));
         setRemoveError(plainMessage(res.status, REMOVE_MESSAGE));
@@ -124,6 +146,7 @@ function ParentDashboard() {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ pin: pinValue }),
       });
+      if (await repliedLocked(res)) { relock(); return; }
       if (!res.ok) {
         logError('[parent/dashboard] set child PIN', new Error(`HTTP ${res.status}`));
         setPinMsg({ childId, ok: false, text: plainMessage(res.status, PIN_MESSAGE) });
@@ -151,6 +174,7 @@ function ParentDashboard() {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(edit),
       });
+      if (await repliedLocked(res)) { relock(); return; }
       if (!res.ok) {
         logError('[parent/dashboard] edit child', new Error(`HTTP ${res.status}`));
         setEditError(editMessage(res.status));
@@ -177,7 +201,11 @@ function ParentDashboard() {
   // ("Practice →"), so the next person on this device does not land in it.
   async function signOutEverywhere() {
     try {
-      await fetch('/api/student/session', { method: 'DELETE' });
+      // Ends any child session and locks the grown-up area (both clear their cookies).
+      await Promise.all([
+        fetch('/api/student/session', { method: 'DELETE' }),
+        fetch('/api/parent/unlock', { method: 'DELETE' }),
+      ]);
     } catch (err) {
       logError('[parent/dashboard] end child session', err);
     }
@@ -220,6 +248,25 @@ function ParentDashboard() {
   const firstName = displayName(session?.user?.name?.trim().split(/\s+/)[0]);
   const signOutButton = <Button variant="secondary" onClick={signOutEverywhere}>Sign out</Button>;
   const editing = editId ? children.find((c) => c.id === editId) : undefined;
+
+  // Manage children while locked: "Grown-ups only", and nothing about the children.
+  if ((managing || children.length === 0) && (!detailsOpen || lock.locked)) {
+    return (
+      <LockedParentScreen
+        title="Parent dashboard"
+        right={signOutButton}
+        asking={asking}
+        onAsk={() => setAsking(true)}
+        dialog={{
+          busy: lock.busy,
+          message: lock.message,
+          onUnlock: (password) => { void lock.unlock(password); },
+          // Back to "Who's practising?" when there is one; else stay here, locked.
+          onCancel: () => { if (children.length > 0) router.push('/parent/dashboard'); else setAsking(false); },
+        }}
+      />
+    );
+  }
 
   if (!managing && children.length > 0) {
     return (

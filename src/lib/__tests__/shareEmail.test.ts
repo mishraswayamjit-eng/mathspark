@@ -15,6 +15,9 @@ import { GET, POST } from '@/app/api/share/email/route';
 import {
   NO_PARENT_EMAIL_LINE, canTrySendingEmail, parentEmailFromReply, shareEmailSubtitle,
 } from '../shareEmail';
+import {
+  NEW_PARENT_EMAIL_LINE, SHARED_ENOUGH_TODAY_LINE, SHARE_EMAILS_PER_ADDRESS_PER_DAY, noteParentEmailChanged,
+} from '../shareEmailGuard';
 
 describe('the "Send via Email" row', () => {
   it('names the parent email on record', () => {
@@ -125,5 +128,112 @@ describe('POST /api/share/email', () => {
     expect(res.status).toBe(400);
     expect((await res.json()).error).toBe(NO_PARENT_EMAIL_LINE);
     expect(send).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/share/email guards (shared with "Send my progress")', () => {
+  let n = 0;
+  let address = '';
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    send.mockResolvedValue({ error: null });
+    n += 1;
+    address = `guard${n}@example.com`;
+  });
+
+  function kid(over: Record<string, unknown> = {}) {
+    return {
+      name: 'Asha', currentStreak: 4, totalDaysPracticed: 9,
+      parentEmail: address, parent: null,
+      ...over,
+    };
+  }
+
+  function share() {
+    return POST(new Request('http://x/api/share/email', {
+      method: 'POST',
+      body: JSON.stringify({ cardType: 'streak', cardData: {} }),
+    }));
+  }
+
+  it('reads the parent account\'s proof as well as the address', async () => {
+    who.mockResolvedValue(`kid-guard-${n}`);
+    prisma.student.findUnique.mockResolvedValue(kid());
+    await share();
+    expect(prisma.student.findUnique.mock.calls[0][0].select.parent).toEqual({
+      select: { email: true, deletedAt: true, emailVerifiedAt: true },
+    });
+  });
+
+  it(`sends at most ${SHARE_EMAILS_PER_ADDRESS_PER_DAY} a day to one address, whichever child sends them`, async () => {
+    prisma.student.findUnique.mockResolvedValue(kid());
+    for (let i = 0; i < SHARE_EMAILS_PER_ADDRESS_PER_DAY; i++) {
+      who.mockResolvedValue(`kid-cap-${n}-${i}`);
+      expect((await share()).status).toBe(200);
+    }
+    who.mockResolvedValue(`kid-cap-${n}-last`);
+    const res = await share();
+    expect(res.status).toBe(429);
+    const body = await res.json();
+    expect(body.error).toBe(SHARED_ENOUGH_TODAY_LINE);
+    expect(body.error).not.toMatch(/error|failed|wrong|incorrect/i);
+    expect(send).toHaveBeenCalledTimes(SHARE_EMAILS_PER_ADDRESS_PER_DAY);
+  });
+
+  it('a share turned down before sending does not use up the address\'s day', async () => {
+    who.mockResolvedValue(`kid-refused-${n}`);
+    prisma.student.findUnique.mockResolvedValue(kid());
+    for (let i = 0; i < 4; i++) {
+      const res = await POST(new Request('http://x/api/share/email', {
+        method: 'POST',
+        body: JSON.stringify({ cardType: 'badge', cardData: {} }),
+      }));
+      expect(res.status).toBe(400);
+    }
+    expect((await share()).status).toBe(200);
+  });
+
+  it('waits a day after the child changed the parent email', async () => {
+    const id = `kid-cool-${n}`;
+    who.mockResolvedValue(id);
+    prisma.student.findUnique.mockResolvedValue(kid());
+    noteParentEmailChanged(id);
+    const res = await share();
+    expect(res.status).toBe(429);
+    expect((await res.json()).error).toBe(NEW_PARENT_EMAIL_LINE);
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it('but not when the address is the proved email of the parent account the child belongs to', async () => {
+    const id = `kid-proved-${n}`;
+    who.mockResolvedValue(id);
+    noteParentEmailChanged(id);
+    prisma.student.findUnique.mockResolvedValue(kid({
+      parentEmail: 'typed@example.com',
+      parent: { email: address, deletedAt: null, emailVerifiedAt: new Date() },
+    }));
+    expect((await share()).status).toBe(200);
+    expect(send.mock.calls[0][0].to).toBe(address);
+  });
+
+  it('never lets the child\'s name form a link in the subject or body', async () => {
+    who.mockResolvedValue(`kid-name-${n}`);
+    prisma.student.findUnique.mockResolvedValue(kid({ name: 'visit evil.example now' }));
+    expect((await share()).status).toBe(200);
+    const email = send.mock.calls[0][0];
+    expect(email.subject).not.toContain('evil.example');
+    expect(email.html).not.toContain('evil.example');
+    expect(email.subject).toContain('Your child');
+  });
+
+  it('keeps an ordinary name, cut to a safe length', async () => {
+    who.mockResolvedValue(`kid-long-${n}`);
+    prisma.student.findUnique.mockResolvedValue(kid({ name: 'Asha\nBcc: x ' + 'a'.repeat(60) }));
+    expect((await share()).status).toBe(200);
+    const email = send.mock.calls[0][0];
+    expect(email.subject).not.toMatch(/[\r\n]/);
+    expect(email.subject).toContain('Asha Bcc: x');
+    expect(email.subject).not.toContain('a'.repeat(31));
   });
 });

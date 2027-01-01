@@ -9,7 +9,11 @@ import { logError } from '@/lib/logger';
 import { TOPIC_TREE } from '@/data/topicTree';
 import { SITE_URL } from '@/lib/siteUrl';
 import { NO_PARENT_EMAIL_LINE } from '@/lib/shareEmail';
-import { PARENT_EMAIL_SELECT, maskEmail, parentEmailOnRecord } from '@/lib/parentEmail';
+import { PARENT_EMAIL_SELECT, belongsToParentAccount, maskEmail, parentEmailOnRecord } from '@/lib/parentEmail';
+import {
+  NEW_PARENT_EMAIL_LINE, SHARED_ENOUGH_TODAY_LINE, emailSafeName, normaliseEmail, parentEmailRecentlyChanged,
+  takeShareEmailToAddress,
+} from '@/lib/shareEmailGuard';
 
 const FROM    = process.env.RESEND_FROM_EMAIL ?? 'MathSpark <noreply@mathspark.app>';
 const APP_URL = SITE_URL;
@@ -61,6 +65,14 @@ export async function GET() {
 //                     server badge catalogue, and no screen shares badge cards.
 // cardData may still supply plain numbers for a lesson (score, XP); they are
 // coerced and clamped.
+//
+// The guards shared with "Send my progress" (src/lib/shareEmailGuard.ts):
+//   - at most SHARE_EMAILS_PER_ADDRESS_PER_DAY emails to one address a day,
+//     whichever child or screen sends them (429, a kind line);
+//   - no email for 24 hours after the child's parent email was changed, unless
+//     it is the proved email of the parent account the child belongs to (429);
+//   - the name in the subject and body is emailSafeName(Student.name), so it
+//     can never form a link.
 
 type ShareFacts =
   | { kind: 'lesson'; topicName: string | null; topicEmoji: string; correct: number; total: number; xp: number }
@@ -102,7 +114,10 @@ export async function POST(req: Request) {
 
     const student = await prisma.student.findUnique({
       where:  { id: studentId },
-      select: { name: true, currentStreak: true, totalDaysPracticed: true, ...PARENT_EMAIL_SELECT },
+      select: {
+        name: true, currentStreak: true, totalDaysPracticed: true, parentEmail: true,
+        parent: { select: { email: true, deletedAt: true, emailVerifiedAt: true } },
+      },
     });
 
     // The parent account's email when the child belongs to one, else the sign-up address.
@@ -116,8 +131,22 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: facts.refused }, { status: 400 });
     }
 
+    // A parent email changed in the last day waits, unless it is the proved
+    // email of the parent account the child belongs to.
+    const proved = Boolean(
+      belongsToParentAccount(student) && student.parent?.emailVerifiedAt && normaliseEmail(student.parent.email) === to,
+    );
+    if (parentEmailRecentlyChanged(studentId) && !proved) {
+      return NextResponse.json({ error: NEW_PARENT_EMAIL_LINE }, { status: 429 });
+    }
+    // At most a few emails a day to one address (counted before sending, so two
+    // taps at once cannot both get through).
+    if (!takeShareEmailToAddress(to)) {
+      return NextResponse.json({ error: SHARED_ENOUGH_TODAY_LINE }, { status: 429 });
+    }
+
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const { subject, html } = buildShareEmail(facts, student.name, studentId);
+    const { subject, html } = buildShareEmail(facts, emailSafeName(student.name), studentId);
 
     // Resend reports delivery problems in the result rather than by throwing.
     const { error: sendError } = await resend.emails.send({ from: FROM, to, subject, html });
@@ -291,13 +320,14 @@ function todayLabel(): string {
 
 function buildShareEmail(
   facts:       ShareFacts,
-  rawName:     string,
+  safeName:    string,
   studentId:   string,
 ): { subject: string; html: string } {
   const progressUrl = `${APP_URL}/parent/${studentId}`;
   const esc = escapeHtml; // shorthand
+  // `safeName` is emailSafeName(Student.name): plain text, one line, never link-like.
   // Subject is plain text (no escaping); everything in the HTML body is escaped.
-  const plainName = rawName.replace(/[\r\n]+/g, ' ').trim() || 'Your child';
+  const plainName = safeName || 'Your child';
   const name = esc(plainName);
   const date = esc(todayLabel());
 

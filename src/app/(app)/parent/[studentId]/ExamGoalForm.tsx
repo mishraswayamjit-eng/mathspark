@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import { logError } from '@/lib/logger';
+import { repliedLocked } from '@/lib/parent/grownUpLock';
 import { TARGET_SCORE_MAX } from '@/lib/parentLink/examGoal';
 import Field, { inputClass } from '../../auth/_parts/Field';
 import IconDisc from '../_parts/IconDisc';
@@ -21,9 +22,11 @@ export interface ExamGoalFormProps {
    * loading it. Saving still goes to the API as usual.
    */
   preview?: { examDate: string; targetScore: number | null };
+  /** The grown-up area locked meanwhile (the parent lock): the page asks for the password. */
+  onLocked?: () => void;
 }
 
-export default function ExamGoalForm({ studentId, childName, preview }: ExamGoalFormProps) {
+export default function ExamGoalForm({ studentId, childName, preview, onLocked }: ExamGoalFormProps) {
   const [ready, setReady] = useState(preview !== undefined);
   const [examDate, setExamDate] = useState(preview?.examDate ?? '');
   const [target, setTarget] = useState(preview?.targetScore ? String(preview.targetScore) : '');
@@ -36,6 +39,7 @@ export default function ExamGoalForm({ studentId, childName, preview }: ExamGoal
     let live = true;
     fetch(`/api/parent/children/${encodeURIComponent(studentId)}/goal`)
       .then(async (res) => {
+        if (live && (await repliedLocked(res))) { onLocked?.(); return; }
         if (!live || !res.ok) return;
         const data: { examDate: string | null; targetScore: number | null } = await res.json();
         setExamDate(data.examDate ?? '');
@@ -44,7 +48,7 @@ export default function ExamGoalForm({ studentId, childName, preview }: ExamGoal
       })
       .catch((err) => logError('[parent/goal] load', err));
     return () => { live = false; };
-  }, [studentId, previewing]);
+  }, [studentId, previewing]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   // Nothing is shown until the goal has loaded for a parent who may change it.
   if (!ready) return null;
@@ -64,6 +68,7 @@ export default function ExamGoalForm({ studentId, childName, preview }: ExamGoal
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ examDate, targetScore: score }),
       });
+      if (await repliedLocked(res)) { onLocked?.(); return; }
       if (res.ok) setNote({ kind: 'saved', text: 'Saved.' });
       else if (res.status === 400) {
         const data: { error?: string } = await res.json();

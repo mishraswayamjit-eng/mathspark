@@ -17,6 +17,8 @@ import {
 } from '../../parent/dashboard/parts';
 import { Picker, PickerSkeleton } from '../../parent/dashboard/Picker';
 import EditChildDialog from '../../parent/dashboard/EditChildDialog';
+import { GrownUpsDialog, LockedParentScreen } from '../../parent/_parts/GrownUpsDialog';
+import { UNLOCK_NOT_RIGHT_LINE, UNLOCK_TOO_MANY_LINE } from '@/lib/parent/grownUpLock';
 import {
   ChangeEmailDialog,
   SecondEmailDialog,
@@ -377,6 +379,69 @@ const VIEWS: Record<string, { label: string; render: () => ReactNode }> = {
   'picker-full': { label: "Who's practising? (five children: no Add tile)", render: () => <Bare><PickerView kids={[NEW_CHILD, HISTORY_CHILD, LOWER_CHILD, ...MORE_KIDS]} /></Bare> },
   'picker-states': { label: "Who's practising? (one opening, one could not open)", render: () => <Bare><PickerView kids={[NEW_CHILD, HISTORY_CHILD, LOWER_CHILD]} openingId={HISTORY_CHILD.id} failedId={NEW_CHILD.id} /></Bare> },
   'picker-skeleton': { label: "Who's practising? loading", render: () => <Bare><PickerSkeleton /></Bare> },
+  'lock-dialog': {
+    label: 'Grown-ups only: Manage children, when locked, asks for the parent password',
+    render: () => (
+      <Bare>
+        <LockedParentScreen
+          title="Parent dashboard"
+          asking
+          onAsk={noop}
+          dialog={{ busy: false, message: null, onUnlock: noop, onCancel: noop }}
+        />
+      </Bare>
+    ),
+  },
+  'lock-dialog-not-right': {
+    label: `Grown-ups only: the password did not match ("${UNLOCK_NOT_RIGHT_LINE}")`,
+    render: () => (
+      <Bare>
+        <LockedParentScreen
+          title="Progress report"
+          asking
+          onAsk={noop}
+          dialog={{ busy: false, message: UNLOCK_NOT_RIGHT_LINE, onUnlock: noop, onCancel: noop }}
+        />
+      </Bare>
+    ),
+  },
+  'lock-dialog-too-many': {
+    label: 'Grown-ups only: too many tries',
+    render: () => (
+      <Bare>
+        <LockedParentScreen
+          title="Parent dashboard"
+          asking
+          onAsk={noop}
+          dialog={{ busy: false, message: UNLOCK_TOO_MANY_LINE, onUnlock: noop, onCancel: noop }}
+        />
+      </Bare>
+    ),
+  },
+  'lock-cancelled': {
+    label: 'Grown-ups only: dialog closed, no children yet (asks again with a button)',
+    render: () => (
+      <Bare>
+        <LockedParentScreen
+          title="Parent dashboard"
+          asking={false}
+          onAsk={noop}
+          dialog={{ busy: false, message: null, onUnlock: noop, onCancel: noop }}
+        />
+      </Bare>
+    ),
+  },
+  'lock-over-form': {
+    label: 'Grown-ups only: over Add a child, locked while the form was open',
+    render: () => (
+      <Bare>
+        <ParentFrame header={{ title: 'Add a child' }} width="narrow">
+          <p className="text-body text-ink-muted">(The Add a child form sits here.)</p>
+        </ParentFrame>
+        <GrownUpsDialog busy={false} message={null} onUnlock={noop} onCancel={noop} />
+      </Bare>
+    ),
+  },
   'dashboard-edit': {
     label: 'Parent dashboard: Edit dialog (name and grade)',
     render: () => (
