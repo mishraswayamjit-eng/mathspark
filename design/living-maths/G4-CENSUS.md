@@ -2,7 +2,10 @@
 
 Census of 31 Dec 2026, taken on branch `lm-g4-plan` from `world` at 6df0bf8, **re-measured 1 Jan 2027 on branch
 `r41-lm-g4-live` with the Grade 4 gate** (see "The Grade 4 gate" below: 1,107 served before it, 977 with it and
-this round's extensions). Same shape as `G5-CENSUS.md`; the plan built on it is `G4-PLAN.md`.
+this round's extensions). The tables below were re-measured again on 1 Jan 2027 after the 923 authored Grade 4
+questions (`G4B_`, `G4_C_`, `G4D_`; branch `r41-g4-content`): 1,646 of 2,997 served with the gate (the 977
+served before are unchanged; 669 of the new questions are served, 104 are refused by the gate). Same shape as
+`G5-CENSUS.md`; the plan built on it is `G4-PLAN.md`.
 
 ## The Grade 4 gate (1 Jan 2027)
 
