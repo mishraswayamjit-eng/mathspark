@@ -111,7 +111,7 @@ export const LESSON_TOPICS: LessonTopicMeta[] = [
     topic: 'Squares & Roots',
     emoji: '🔲',
     color: '#A855F7',
-    gradeRange: [5, 9],
+    gradeRange: [4, 9],
     description: 'Square numbers, square roots and their patterns',
   },
   {
