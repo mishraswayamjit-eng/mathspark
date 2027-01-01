@@ -47,6 +47,8 @@ function usageLogDate(now: Date): Date {
 export interface UsageResult {
   allowed: boolean;
   remaining: number;
+  /** Why a message was refused: the day's cap, or (with a plan) the month's allowance. */
+  reason?: 'daily' | 'monthly';
 }
 
 /**
@@ -94,7 +96,20 @@ export async function checkAndIncrementUsage(
     // The child's daily chat cap (entitlements; `AI_CHAT_DAILY_CAP`, default
     // 30, while payments are off): the lower of the two is the limit.
     const limit = effectiveChatLimit(planLimit, ent.chat.daily);
-    if (limit <= 0) return { allowed: false, remaining: 0 };
+    if (limit <= 0) return { allowed: false, remaining: 0, reason: 'daily' };
+
+    // A plan's monthly allowance (payments on only: with payments off there is
+    // none and no query is made). Counted from the family's allowance period on
+    // the UsageLog rows this function already writes.
+    if (ent.chat.monthly !== null && ent.period) {
+      const sum = await tx.usageLog.aggregate({
+        where: { studentId, date: { gte: usageDayKey(ent.period.start) } },
+        _sum: { aiChatMessages: true },
+      });
+      if ((sum._sum.aiChatMessages ?? 0) >= ent.chat.monthly) {
+        return { allowed: false, remaining: 0, reason: 'monthly' };
+      }
+    }
 
     // A new day in India starts the count again. Both writes below carry their
     // own condition, so two requests arriving together cannot both slip past
@@ -118,7 +133,7 @@ export async function checkAndIncrementUsage(
         where: { id: studentId, aiChatMessagesUsedToday: { lt: limit } },
         data: { aiChatMessagesUsedToday: { increment: 1 }, lastActiveDate: now },
       });
-      if (bumped.count !== 1) return { allowed: false, remaining: 0 };
+      if (bumped.count !== 1) return { allowed: false, remaining: 0, reason: 'daily' };
     }
 
     const after = await tx.student.findUnique({

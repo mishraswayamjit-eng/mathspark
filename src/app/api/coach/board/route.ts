@@ -8,8 +8,9 @@ import { withVisual } from '@/lib/figures/lookup';
 import { isLlmConfigured } from '@/lib/llm/client';
 import { isBoardCoachEnabled } from '@/lib/llm/featureFlags';
 import { askBoardCoach, type BoardCoachQuestion } from '@/lib/llm/boardCoach';
-import { AI_REST_MESSAGE, decideDailyCap } from '@/lib/llm/dailyCaps';
+import { AI_MONTH_REST_MESSAGE, AI_REST_MESSAGE } from '@/lib/llm/dailyCaps';
 import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
+import { takeCoachLook } from '@/lib/billing/childMeters';
 import { istDayNumber } from '@/lib/sharedUtils';
 import { isQuestionInOpenTest } from '@/lib/openTest';
 
@@ -31,11 +32,11 @@ export const maxDuration = 30;
  * (default 20, see src/lib/llm/dailyCaps.ts). Past it no model is called. The
  * child is told once, kindly (and again whenever they press "Check my
  * working"); otherwise the reply is quiet. Both carry `capped: true`.
- * LIMITATION: nothing in the database records a look (the picture is never
- * stored, and there is no column for the count), so the count is kept in this
- * server's memory. It starts again when the server restarts and is not shared
- * between servers, so the cap is a good brake, not an exact one. An exact cap
- * needs a counter column (a schema change).
+ * The looks are counted on the child's UsageLog row for the day
+ * (UsageLog.coachLooks, src/lib/billing/childMeters.ts; the picture is never
+ * stored), so the cap holds across servers. If that count cannot be read, this
+ * server's memory counts instead, as it used to. With a plan (payments on) a
+ * monthly allowance applies too, with its own kind line.
  *
  * Coaching only: nothing here reads or writes XP, mastery or grading, and the
  * picture is neither logged nor stored.
@@ -112,25 +113,24 @@ export async function POST(req: Request) {
     return quietJson(429, 'Sparky has had enough looks at this one.');
   }
 
-  // The day's looks. The key carries the India-time day, so the count starts
-  // again at midnight in India; a look is counted only once the request is a
-  // good one, just before the model would be called.
+  // The day's looks (India-time day, so the count starts again at midnight in
+  // India); a look is counted only once the request is a good one, just before
+  // the model would be called.
   const day = istDayNumber(Date.now());
-  const dayKey = `coach-board-day:${studentId}:${day}`;
   // The cap is the child's entitlement: AI_BOARD_COACH_DAILY_CAP while payments are off.
   const ent = await entitlementsForStudent(studentId);
-  const cap = decideDailyCap(rateLimitHits(dayKey), ent.coach.daily);
-  if (!cap.allowed) {
+  const look = await takeCoachLook(studentId, ent);
+  if (!look.allowed) {
     // Say so once a day, and whenever the child asks; otherwise stay quiet.
     const toldKey = `coach-board-rest-told:${studentId}:${day}`;
     const tell = asked || rateLimitHits(toldKey) === 0;
     if (tell) recordRateLimitHit(toldKey, DAY_MS);
+    const line = look.reason === 'monthly' ? AI_MONTH_REST_MESSAGE : AI_REST_MESSAGE;
     return Response.json(
-      { status: 'on_track', say: tell ? AI_REST_MESSAGE : '', quiet: !tell, capped: true },
+      { status: 'on_track', say: tell ? line : '', quiet: !tell, capped: true },
       { headers: { 'Cache-Control': 'no-store' } },
     );
   }
-  recordRateLimitHit(dayKey, DAY_MS);
 
   try {
     const [inTest, row, student] = await Promise.all([

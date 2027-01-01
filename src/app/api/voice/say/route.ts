@@ -9,8 +9,9 @@ import {
   normaliseSpeechText,
 } from '@/lib/speech/voices';
 import { verifySpeechSig } from '@/lib/speech/voiceSign';
-import { refundVoiceChars, reserveVoiceChars, takeVoiceCall, voiceMaxChars } from '@/lib/speech/voiceBudget';
+import { takeVoiceCall, voiceMaxChars } from '@/lib/speech/voiceBudget';
 import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
+import { refundVoice, reserveVoice } from '@/lib/billing/childMeters';
 
 export const dynamic = 'force-dynamic';
 
@@ -91,22 +92,27 @@ export async function GET(req: Request) {
   }
   // At the day's call ceiling or character budget: 429, and the app reads the
   // line with the device's own voice. The limits are the child's entitlements
-  // (today's env values while payments are off).
+  // (today's env values while payments are off; with a plan, its monthly
+  // allowance too). Characters are counted on the child's UsageLog row.
   const ent = await entitlementsForStudent(studentId);
-  if (!takeVoiceCall(studentId, ent) || !reserveVoiceChars(studentId, text.length, ent)) {
+  if (!takeVoiceCall(studentId, ent)) {
+    return refuse(429, 'Voice has had a busy day. It will be back tomorrow!');
+  }
+  const hold = await reserveVoice(studentId, text.length, ent);
+  if (!hold.allowed) {
     return refuse(429, 'Voice has had a busy day. It will be back tomorrow!');
   }
 
   const spoken = await requestSpeech(text, voiceSettings({ voice: profile.id, speed: speed.id }), apiKey, 'voice/say');
   if (!spoken.ok) {
-    refundVoiceChars(studentId, text.length);
+    await refundVoice(studentId, text.length, hold.via);
     return refuse(502, 'Voice is unavailable right now.');
   }
 
   const decoded = Buffer.from(spoken.audio, 'base64');
   // A clip this small is not speech; storing it for a year would silence the line for everyone.
   if (decoded.length < 256) {
-    refundVoiceChars(studentId, text.length);
+    await refundVoice(studentId, text.length, hold.via);
     return refuse(502, 'Voice is unavailable right now.');
   }
   const body = new ArrayBuffer(decoded.length);
