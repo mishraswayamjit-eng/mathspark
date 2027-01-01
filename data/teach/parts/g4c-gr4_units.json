@@ -128,75 +128,75 @@
     }
    },
    {
-    "say": "Start with the kilometres. 1 kilometre is 10000 metres, so 3 kilometres is 30000 metres.",
+    "say": "Start with the kilometres. 1 kilometre is 1000 metres, so 3 kilometres is 3000 metres.",
     "board": [
      {
       "op": "write",
       "id": "f1",
-      "text": "1 km = 10000 m",
+      "text": "1 km = 1000 m",
       "label": true
      },
      {
       "op": "write",
       "id": "w1",
-      "text": "3 × 10000 = 30000"
+      "text": "3 × 1000 = 3000"
      }
     ]
    },
    {
-    "say": "Now the hectometres. 1 hectometre is 1000 metres, so 1 hectometre is 1000 metres.",
+    "say": "Now the hectometres. 1 hectometre is 100 metres, so 1 hectometre is 100 metres.",
     "board": [
      {
       "op": "write",
       "id": "f2",
-      "text": "1 hm = 1000 m",
+      "text": "1 hm = 100 m",
       "label": true
      },
      {
       "op": "write",
       "id": "w2",
-      "text": "1 × 1000 = 1000"
+      "text": "1 × 100 = 100"
      }
     ]
    },
    {
-    "say": "And 1 decametre is 100 metres, so 8 decametres is 800 metres.",
+    "say": "And 1 decametre is 10 metres, so 8 decametres is 80 metres.",
     "board": [
      {
       "op": "write",
       "id": "f3",
-      "text": "1 dam = 100 m",
+      "text": "1 dam = 10 m",
       "label": true
      },
      {
       "op": "write",
       "id": "w3",
-      "text": "8 × 100 = 800"
+      "text": "8 × 10 = 80"
      }
     ]
    },
    {
-    "say": "Now everything is in metres, so we can add. 30000 plus 1000 is 31000.",
+    "say": "Now everything is in metres, so we can add. 3000 plus 100 is 3100.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "30000 + 1000 = 31000"
+      "text": "3000 + 100 = 3100"
      }
     ]
    },
    {
-    "say": "And 800 more makes 31800. So the total is 31800 metres.",
+    "say": "And 80 more makes 3180. So the total is 3180 metres.",
     "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "31000 + 800 = 31800"
+      "text": "3100 + 80 = 3180"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "31800 m",
+      "text": "3180 m",
       "tone": "answer",
       "label": true
      },
@@ -204,7 +204,7 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "31800 m"
+       "text": "3180 m"
       },
       "shape": "circle"
      }
@@ -554,80 +554,80 @@
     }
    },
    {
-    "say": "Start with the kilometres. 1 kilometre is 10000 metres, so 4 kilometres is 40000 metres.",
+    "say": "Start with the kilometres. 1 kilometre is 1000 metres, so 4 kilometres is 4000 metres.",
     "board": [
      {
       "op": "write",
       "id": "f1",
-      "text": "1 km = 10000 m",
+      "text": "1 km = 1000 m",
       "label": true
      },
      {
       "op": "write",
       "id": "w1",
-      "text": "4 × 10000 = 40000"
+      "text": "4 × 1000 = 4000"
      }
     ]
    },
    {
-    "say": "Now the hectometres. 1 hectometre is 1000 metres, so 9 hectometres is 9000 metres.",
+    "say": "Now the hectometres. 1 hectometre is 100 metres, so 9 hectometres is 900 metres.",
     "board": [
      {
       "op": "write",
       "id": "f2",
-      "text": "1 hm = 1000 m",
+      "text": "1 hm = 100 m",
       "label": true
      },
      {
       "op": "write",
       "id": "w2",
-      "text": "9 × 1000 = 9000"
+      "text": "9 × 100 = 900"
      }
     ]
    },
    {
-    "say": "And 1 decametre is 100 metres, so 4 decametres is 400 metres.",
+    "say": "And 1 decametre is 10 metres, so 4 decametres is 40 metres.",
     "board": [
      {
       "op": "write",
       "id": "f3",
-      "text": "1 dam = 100 m",
+      "text": "1 dam = 10 m",
       "label": true
      },
      {
       "op": "write",
       "id": "w3",
-      "text": "4 × 100 = 400"
+      "text": "4 × 10 = 40"
      }
     ]
    },
    {
-    "say": "Now everything is in metres, so we can add. 40000 plus 9000 is 49000.",
+    "say": "Now everything is in metres, so we can add. 4000 plus 900 is 4900.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "40000 + 9000 = 49000"
+      "text": "4000 + 900 = 4900"
      }
     ]
    },
    {
-    "say": "And 400 more makes 49400. So the total is 49400 metres.",
+    "say": "And 40 more makes 4940. So the total is 4940 metres.",
     "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "49000 + 400 = 49400"
+      "text": "4900 + 40 = 4940"
      }
     ]
    },
    {
-    "say": "The question wants kilometres. 1 kilometre is 10000 metres, so divide by 10000. 49400 divided by 10000 is 4.94.",
+    "say": "The question wants kilometres. 1 kilometre is 1000 metres, so divide by 1000. 4940 divided by 1000 is 4.94.",
     "board": [
      {
       "op": "write",
       "id": "d",
-      "text": "49400 ÷ 10000 = 4.94"
+      "text": "4940 ÷ 1000 = 4.94"
      },
      {
       "op": "write",
