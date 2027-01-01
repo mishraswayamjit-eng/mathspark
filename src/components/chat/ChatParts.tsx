@@ -263,7 +263,7 @@ export function ChatFrame({
 }
 
 /** The chat page's header: Sparky, "Maths tutor · Online", back, About Sparky and New chat. */
-export function ChatHeader({ onNewChat, busy, about }: { onNewChat: () => void; busy: boolean; about?: AboutControl }) {
+export function ChatHeader({ onNewChat, busy, about, backHref = '/home' }: { onNewChat: () => void; busy: boolean; about?: AboutControl; /** Where Back goes: the screen the chat was opened from, else Home. */ backHref?: string }) {
   return (
     <PageHeader
       title={
@@ -273,7 +273,7 @@ export function ChatHeader({ onNewChat, busy, about }: { onNewChat: () => void; 
         </span>
       }
       subtitle="Maths tutor · Online"
-      backHref="/home"
+      backHref={backHref}
       backLabel="Back"
       right={
         <span className="flex items-center gap-2">

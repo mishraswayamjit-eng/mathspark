@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import Sparky from '@/components/Sparky';
+import { fullChatHref } from '@/lib/chatReturn';
 import Button from '@/components/ui/Button';
 import IconButton from '@/components/ui/IconButton';
 import Icon from '@/components/ui/Icon';
@@ -51,6 +52,13 @@ export interface SparkyPanelProps {
 
 export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
   const ctx = useScreenContext();
+
+  // Where the panel was opened (its path and query), so the full-screen chat's Back
+  // button returns here and not to Home.
+  const [here, setHere] = useState('');
+  useEffect(() => {
+    if (open) setHere(`${window.location.pathname}${window.location.search}`);
+  }, [open]);
 
   const {
     studentGrade,
@@ -154,6 +162,7 @@ export default function SparkyPanel({ open, onClose }: SparkyPanelProps) {
           onClose={onClose}
           aboutOpen={about.open}
           onAbout={about.toggle}
+          fullScreenHref={fullChatHref(here)}
         />
       }
       question={
@@ -289,6 +298,7 @@ export function PanelHeader({
   onClose,
   aboutOpen = false,
   onAbout,
+  fullScreenHref = '/chat',
 }: {
   subtitle: string;
   busy: boolean;
@@ -296,6 +306,8 @@ export function PanelHeader({
   onNewChat: () => void;
   onToggleTall: () => void;
   onClose: () => void;
+  /** The full-screen chat, with the screen to come back to (src/lib/chatReturn.ts). */
+  fullScreenHref?: string;
   /** "About Sparky" is showing (src/lib/chatAboutSparky.ts). */
   aboutOpen?: boolean;
   /** Opens and closes "About Sparky"; no button without it. */
@@ -330,7 +342,7 @@ export function PanelHeader({
         New
       </Button>
       {/* Not while a reply is arriving: leaving now would lose the rest of it. */}
-      <IconButton label="Open full screen" icon="expand" href="/chat" onDark disabled={busy} />
+      <IconButton label="Open full screen" icon="expand" href={fullScreenHref} onDark disabled={busy} />
       <IconButton
         label={tall ? 'Make the chat smaller' : 'Make the chat taller'}
         icon={tall ? 'chevron-down' : 'chevron-up'}

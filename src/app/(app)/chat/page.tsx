@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { chatReturnPath } from '@/lib/chatReturn';
 import MessageBubble from '@/components/chat/MessageBubble';
 import ChatComposer from '@/components/chat/ChatComposer';
 import {
@@ -20,6 +21,12 @@ import { getTopicsForGrade } from '@/data/topicTree';
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function ChatPage() {
+  // Back returns to the screen the chat was opened from (a practice question, a lesson),
+  // read from the link once the page is in the browser; Home until then and otherwise.
+  const [backHref, setBackHref] = useState('/home');
+  useEffect(() => {
+    setBackHref(chatReturnPath(new URLSearchParams(window.location.search).get('from')));
+  }, []);
   const router = useRouter();
 
   const {
@@ -75,7 +82,7 @@ export default function ChatPage() {
   return (
     <ChatFrame
       header={
-        <ChatHeader onNewChat={startNewChat} busy={isLoading} about={{ open: about.open, onToggle: about.toggle }} />
+        <ChatHeader onNewChat={startNewChat} busy={isLoading} about={{ open: about.open, onToggle: about.toggle }} backHref={backHref} />
       }
       messages={
         <>
