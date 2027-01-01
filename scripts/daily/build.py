@@ -1,4 +1,4 @@
-"""Build the Daily Challenge plan for Grades 4 and 5 from the question bank.
+"""Build the Daily Challenge plan for Grades 3, 4 and 5 from the question bank.
 
     python -X utf8 scripts/daily/build.py            # write src/data/dailyChallenge/plan.json
     python -X utf8 scripts/daily/build.py --check    # rebuild in memory; exit 1 if the file differs
@@ -18,13 +18,16 @@ scripts/bank/sync.mjs loads):
   - not from a real past paper (sources starting with a past-paper prefix, or ids
     PYQ_* / EXT_G<n>_FP_*): those stay reserved for the past-paper sittings;
   - filed under one of the grade's exam topics (the `node`), not an extra-practice
-    topic (`extra: true` in src/data/topicTree.ts);
+    topic (`extra: true` in src/data/topicTree.ts). Grade 3 is different: most of its
+    bank has no node, so each question is given a topic family from its node, the
+    stem in its id (VAR_G3_vary_<stem>_V..) or its label ("Grade 3 - Money ..."),
+    see GRADE3_FAMILIES; a question no family takes is left out;
   - question text, four non-empty and different options, and a key A-D;
   - a question that talks about a figure, diagram, table or graph only when the app
     holds that figure (src/data/questionFigures/figures.json or questionDiagrams.ts).
 
 How a day is put together (deterministic: the same bank gives the same file):
-  - five different topics a day, chosen by a smooth weighted rotation (weight = the
+  - five different topics (families, for Grade 3) a day, chosen by a smooth weighted rotation (weight = the
     square root of the topic's eligible questions, so big topics come more often but
     small ones are not drowned out, and no topic comes twice in a day);
   - difficulty Easy, Medium, Medium, Medium, Hard (the nearest level when a topic has
@@ -45,7 +48,7 @@ import sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = os.path.join(ROOT, "src", "data", "dailyChallenge", "plan.json")
 
-GRADES = [4, 5]
+GRADES = [3, 4, 5]
 DAYS = 366
 PRIMARY = 5
 RESERVE = 3
@@ -70,6 +73,46 @@ FIGURE_WORDS = re.compile(
     r"\b(figure|diagram|shown|picture|graph|shaded|table|given below|adjoining|pictograph|bar chart|grid below)\b",
     re.I,
 )
+
+
+# Grade 3: topic families for the spread only (never shown). The first family whose
+# words appear in the question's node, id stem or label takes it.
+GRADE3_FAMILIES = [
+    ("fractions", ["fraction"]),
+    ("factors", ["multiply", "factor", "hcf", "lcm", "divisib", "division", "square"]),
+    ("money", ["money", "exchange"]),
+    ("measurement", ["measurement", "weight", "capacity", "calendar", "time"]),
+    ("geometry", ["angle", "geometry", "perimeter", "area", "shape"]),
+    ("operations", ["bodmas", "addition", "subtraction", "carry"]),
+    ("reasoning", ["age", "algebra", "equation", "ratio", "proportion", "logic", "balance",
+                   "venn", "crypt", "legs"]),
+    ("numbers", ["number", "counting", "place value", "roman", "digit", "pattern", "sequence"]),
+]
+VARIANT_STEM = re.compile(r"^VAR_G\d_vary_([a-z_]+?)_V\d+$")
+LABEL_PREFIX = re.compile(r"^Grade\s*\d+\s*[^A-Za-z0-9]+\s*")
+
+
+def grade3_family(q):
+    node = q.get("node")
+    stem = VARIANT_STEM.match(q["id"])
+    label = LABEL_PREFIX.sub("", str(q.get("subTopic") or ""))
+    text = " ".join([node if isinstance(node, str) else "", stem.group(1).replace("_", " ") if stem else "", label]).lower()
+    for family, words in GRADE3_FAMILIES:
+        if any(w in text for w in words):
+            return family
+    return None
+
+
+def topic_of(q, grade, extras):
+    """The topic a question counts under for the spread, or None when it has none."""
+    node = q.get("node")
+    if grade == 3:
+        if node is not None and (not isinstance(node, str) or not node.startswith("gr3_")):
+            return None
+        return grade3_family(q)
+    if not isinstance(node, str) or not node.startswith(f"gr{grade}_") or node in extras:
+        return None
+    return node
 
 
 def key(*parts):
@@ -105,10 +148,10 @@ def why_not(q, grade, extras, figures):
     if source.startswith(PAST_PAPER_PREFIXES) or PAST_PAPER_ID.match(q["id"]):
         return "past paper"
     node = q.get("node")
-    if not isinstance(node, str) or not node.startswith(f"gr{grade}_"):
-        return "no topic of this grade"
-    if node in extras:
+    if isinstance(node, str) and node in extras:
         return "extra-practice topic"
+    if topic_of(q, grade, extras) is None:
+        return "no topic of this grade"
     opts = option_texts(q)
     if len(opts) != 4 or any(o == "" for o in opts):
         return "fewer than four options"
@@ -176,21 +219,24 @@ class Bucket:
         return qid
 
 
-def build_grade(grade, eligible):
+def build_grade(grade, eligible, extras):
     by_node = {}
     level_of = {}
     node_of = {}
     for q in eligible:
-        by_node.setdefault(q["node"], {}).setdefault(q["difficulty"], []).append(q["id"])
+        topic = topic_of(q, grade, extras)
+        by_node.setdefault(topic, {}).setdefault(q["difficulty"], []).append(q["id"])
         level_of[q["id"]] = q["difficulty"]
-        node_of[q["id"]] = q["node"]
+        node_of[q["id"]] = topic
     nodes = sorted(by_node)
-    if len(nodes) < PRIMARY + RESERVE:
-        raise SystemExit(f"Grade {grade}: only {len(nodes)} topics, need {PRIMARY + RESERVE}")
+    if len(nodes) < PRIMARY:
+        raise SystemExit(f"Grade {grade}: only {len(nodes)} topics, need {PRIMARY}")
     buckets = {(n, lv): Bucket(grade, n, lv, ids) for n in nodes for lv, ids in by_node[n].items()}
     weight = {n: math.sqrt(sum(len(v) for v in by_node[n].values())) for n in nodes}
     total = sum(weight.values())
-    credit = {n: 0.0 for n in nodes}
+    # Two rotations: one for the primaries, one for the reserves. With one, a grade with
+    # about eight topics would give the same five topics every primary slot.
+    credits = ({n: 0.0 for n in nodes}, {n: 0.0 for n in nodes})
     tie = {n: key(grade, "tie", n) for n in nodes}
 
     last_seen = {}
@@ -199,9 +245,11 @@ def build_grade(grade, eligible):
         used_nodes = set()
         picks = []
         for slot, level in enumerate(PRIMARY_LEVELS + RESERVE_LEVELS):
+            credit = credits[0] if slot < PRIMARY else credits[1]
             for n in nodes:
                 credit[n] += weight[n]
-            node = max((n for n in nodes if n not in used_nodes), key=lambda n: (credit[n], tie[n]))
+            free = [n for n in nodes if n not in used_nodes] or nodes  # reserves may repeat a topic if they must
+            node = max(free, key=lambda n: (credit[n], tie[n]))
             credit[node] -= total
             used_nodes.add(node)
             qid = None
@@ -217,6 +265,10 @@ def build_grade(grade, eligible):
                     if b is not None:
                         qid = b.take_any()
                         break
+            if qid in picks:  # only possible for a reserve that repeats a topic
+                qid = next((b.take_any() for lv in NEAREST[level] for b in [buckets.get((node, lv))] if b), qid)
+                if qid in picks:
+                    continue
             picks.append(qid)
             last_seen[qid] = day
         primary = sorted(picks[:PRIMARY], key=lambda i: LEVEL_RANK[level_of[i]])  # stable: easiest first
@@ -261,7 +313,9 @@ def stats(grade, days, level_of, node_of, eligible_count, skipped):
                 gaps.append(i - seen[q])
             seen[q] = i
     if gaps:
-        print(f"  repeats of a question within the year: {len(gaps)}, shortest gap {min(gaps)} days")
+        short = sum(1 for x in gaps if x <= RECENT_DAYS)
+        print(f"  repeats of a question within the year: {len(gaps)}, shortest gap {min(gaps)} days, "
+              f"{short} inside the {RECENT_DAYS}-day gap")
 
 
 def build():
@@ -279,7 +333,7 @@ def build():
     details = {}
     for g in GRADES:
         eligible, skipped = load_grade(g, extras, figures)
-        days, level_of, node_of = build_grade(g, eligible)
+        days, level_of, node_of = build_grade(g, eligible, extras)
         plan["grades"][str(g)] = days
         details[g] = (days, level_of, node_of, len(eligible), skipped)
     return plan, details
