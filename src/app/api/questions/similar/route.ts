@@ -4,11 +4,13 @@ import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { parseUnknownArray } from '@/lib/jsonFields';
 import { logError } from '@/lib/logger';
 import { loadLookupSoon } from '@/lib/figures/lazyLookup';
+import { levelForPractice } from '@/lib/practice/level';
 
 export const dynamic = 'force-dynamic';
 
 // GET /api/questions/similar
-// Params: questionId, subTopic (required), topicId, difficulty, wasCorrect, exclude (comma-sep IDs)
+// Params: questionId, subTopic (required), topicId, difficulty, wasCorrect, exclude (comma-sep IDs),
+//         level ("Pick a level": easy|medium|hard keeps the similar question to that level; anything else is ignored)
 export async function GET(req: Request) {
   try {
     const studentId = await getAuthenticatedStudentId();
@@ -23,6 +25,7 @@ export async function GET(req: Request) {
     const difficulty  = searchParams.get('difficulty')  ?? 'Medium';
     const wasCorrect  = searchParams.get('wasCorrect')  === 'true';
     const excludeIds  = (searchParams.get('exclude') ?? '').split(',').filter(Boolean);
+    const level       = levelForPractice(searchParams.get('level'));
 
     if (!subTopic || subTopic.length > 100) {
       return NextResponse.json({ error: 'subTopic required (max 100 chars)' }, { status: 400 });
@@ -34,7 +37,10 @@ export async function GET(req: Request) {
     // The figures, narration and fixes (about 8 MB of JSON) load while the
     // database read is in flight, not before it (src/lib/figures/lazyLookup.ts).
     const [q, { withVisual }] = await Promise.all([
-      findSimilarQuestion({ questionId, subTopic, topicId, difficulty, wasCorrect }, excludeIds),
+      findSimilarQuestion(
+        level ? { questionId, subTopic, topicId, difficulty, wasCorrect, level } : { questionId, subTopic, topicId, difficulty, wasCorrect },
+        excludeIds,
+      ),
       loadLookupSoon(),
     ]);
 
