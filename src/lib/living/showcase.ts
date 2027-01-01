@@ -277,6 +277,22 @@ export const LIVING_GROUPS: LivingGroup[] = [
       { questionId: 'G4A_COUNTING_040', node: 'gr4_counting', title: 'Swap the two digits', label: '4 and 7, each used once' },
     ],
   },
+  {
+    board: 'time',
+    name: 'Clocks and calendars',
+    emoji: '🕒',
+    blurb: 'Sweep the clock hands, hop along the time line, count whole weeks on the calendar',
+    lessons: [
+      { questionId: 'G5A_MEASUREMENT_019', node: 'gr5_measurement', title: 'Count both days', label: '25 Jan to 5 Mar in a leap year' },
+      { questionId: 'G4A_TIME_009', node: 'gr4_time', title: 'Through midnight', label: '9:30 pm, then 6 h 45 min' },
+      { questionId: 'G4A_TIME_006', node: 'gr4_time', title: 'How long is school?', label: '8:00 am to 1:30 pm' },
+      { questionId: 'G4A_TIME_001', node: 'gr4_time', title: 'The 24-hour clock', label: '17:20 on the 12-hour clock' },
+      { questionId: 'G4A_TIME_004', node: 'gr4_time', title: 'Minutes into hours', label: '135 minutes' },
+      { questionId: 'G4A_TIME_011', node: 'gr4_time', title: 'Jumps of 7', label: 'The 5th is a Tuesday: the 23rd?' },
+      { questionId: 'G4A_TIME_014', node: 'gr4_time', title: 'Sundays in a month', label: '30 days, the 1st a Saturday' },
+      { questionId: 'Q_CH17_018', node: 'gr4_time', title: 'Which days come 5 times?', label: '9th April is a Monday' },
+    ],
+  },
 ];
 
 /** A lesson and the group it belongs to, by question id. Null when it is not on the home. */

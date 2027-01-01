@@ -30,7 +30,7 @@ How it was made:
 | Integers | `gr5_integers` | 46 | 46 | 34 | 74% | expr 34 |
 | BODMAS & Order of Operations | `gr5_bodmas` | 226 | 226 | 209 | 92% | expr 206, flow 3 |
 | Square Numbers & Roots | `gr5_squares` | 170 | 170 | 136 | 80% | squares 130, expr 5, flow 1 |
-| HCF & LCM | `gr5_hcflcm` | 263 | 263 | 248 | 94% | factors 248 |
+| HCF & LCM | `gr5_hcflcm` | 263 | 263 | 249 | 95% | factors 248, time 1 |
 | Algebraic Expressions | `gr5_algebra` | 105 | 105 | 74 | 70% | expr 71, flow 3 |
 | Equations | `gr5_equations` | 307 | 307 | 284 | 93% | flow 284 |
 | Fractions | `gr5_fractions` | 296 | 296 | 260 | 88% | fractions 260 |
@@ -45,9 +45,9 @@ How it was made:
 | Triangles | `gr5_triangles` | 41 | 41 | 29 | 71% | geometry 29 |
 | Area & Perimeter | `gr5_area` | 217 | 217 | 176 | 81% | geometry 175, flow 1 |
 | Counting & Number Formation | `gr5_counting` | 89 | 89 | 89 | 100% | counting 89 |
-| Measurement | `gr5_measurement` | 79 | 79 | 64 | 81% | ladder 33, bar 31 |
+| Measurement | `gr5_measurement` | 79 | 79 | 65 | 82% | ladder 33, bar 31, time 1 |
 | Mixed Problem Solving | `gr5_mixed` | 65 | 65 | 48 | 74% | bar 45, sequence 3 |
-| **All Grade 5** | | **3591** | **3591** | **2943** | **82%** | |
+| **All Grade 5** | | **3591** | **3591** | **2945** | **82%** | |
 
 ## 2. Served by an existing board if its chapter were opened
 
@@ -72,9 +72,9 @@ Each board refuses chapters outside its `nodes` set. Trying every board on every
 | Time, Distance & Speed | 32 | place 31, expr 1 |
 | Angles & Lines | 3 | place 3 |
 | Area & Perimeter | 18 | place 11, expr 4, squares 3 |
-| Measurement | 4 | expr 2, place 2 |
+| Measurement | 3 | place 2, expr 1 |
 | Mixed Problem Solving | 8 | place 4, expr 4 |
-| **All** | **204** | expr 28, bar 2, place 169, squares 4, ratio 1 |
+| **All** | **203** | expr 27, bar 2, place 169, squares 4, ratio 1 |
 
 ## 3. Why served topics still have gaps
 
@@ -101,7 +101,7 @@ Shapes: 5 × Which expression has the greatest or least value, or equals a numbe
 **Square Numbers & Roots** (34 not served of 170).
 Shapes: 9 × Least number to add or subtract to reach a perfect square (or how many are left over); 7 × Which option is a perfect square (or not a square); 6 × Expressions with squares: x² − y², (x + y)², sums of squares, numbers between two squares; 4 × Next perfect square: add a border (2n + 1) or step to a bigger square.
 
-**HCF & LCM** (15 not served of 263).
+**HCF & LCM** (14 not served of 263).
 Shapes: 6 × HCF × LCM = product of the two numbers; 4 × HCF or LCM of three numbers (often then how many each); 1 × LCM or HCF with a remainder; 1 × HCF of large numbers by differences or division, and HCF or LCM of two numbers the tree refuses.
 
 **Algebraic Expressions** (31 not served of 105).
@@ -148,9 +148,9 @@ Shapes: 8 × Angles from the 180° rule (ratios, isosceles, exterior); 4 × Name
 **Area & Perimeter** (41 not served of 217).
 Shapes: 11 × Side from perimeter or area (then the other measure); 8 × Two shapes with equal perimeter or area; 6 × Triangles inside area questions (half a rectangle, a missing side, possible perimeters); 4 × Paths, borders, cut-outs and painted walls (outer minus inner).
 
-**Measurement** (15 not served of 79).
-Board reasons: 15 × bar no recipe matches the lesson.
-Shapes: 9 × Clock times, durations, calendars; 6 × Measurement puzzles (overlaps, cuts, posts, leaks).
+**Measurement** (14 not served of 79).
+Board reasons: 14 × bar no recipe matches the lesson.
+Shapes: 8 × Clock times, durations, calendars; 6 × Measurement puzzles (overlaps, cuts, posts, leaks).
 
 **Mixed Problem Solving** (17 not served of 65).
 Board reasons: 16 × bar no recipe matches the lesson; 1 × bar average: move N: "…" does not fit in part iN.
@@ -244,12 +244,11 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Square story with several steps (trays, rangoli, gardens, money) | 2 | 0 / 0 | no | Square and root | `AIGEN_…6b6b46` Riya is making a square rangoli pattern for Diwali. She starts with a…<br>`AIGEN_…9e4932` Arjun is helping his father tile their square courtyard. His father t… | Each story chains a square or root with other operations in its own order; a board could only animate the square step. |
 | Other | 2 | 0 / 1 | no | — | `EXT_G5_FP_2024_030` Which of the following is true?<br>`EXT_G5_WS_B5_001` In writing all the two-digit perfect squares, which digit is used the… | No rule matched. |
 
-### HCF & LCM (`gr5_hcflcm`): 15 not served
+### HCF & LCM (`gr5_hcflcm`): 14 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | Key is "None of these", "All of these" or "data inadequate" | 1 | 0 / 1 | partly | — | `EXT_G5_WS_B6_011` The product of two numbers is 600 and their HCF is 5. Find the greate… | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
-| Bells, lights or dogs together again: LCM, then a clock time | 1 | 0 / 0 | yes | Factor tree, more shapes | `EXT_G5_FP_2020_017` Three electronic bells beep after every 2, 5 and 8 minutes. If they a… | LCM from trees, then add minutes to a start time: a fixed two-part shape. |
 | LCM or HCF with a remainder | 1 | 0 / 0 | yes | Factor tree, more shapes | `AIGEN_…65c8f4` Arjun is organizing a cricket tournament and wants to give equal priz… | LCM + r or HCF of (n − r): one extra step. |
 | HCF or LCM of three numbers (often then how many each) | 4 | 0 / 0 | yes | Factor tree, more shapes | `AIGEN_…e8f31e` Arjun is organizing a cricket tournament for his school's Sports Day.…<br>`EXT_G5_FP_2020_029` The H.C.F. of 513, 1134 and 1215 is:<br>`EXT_G5_WS_B6_002` The HCF of 56 and 1✻9 is 7. Which digit can replace the asterisk? | Three trees and a three-circle Venn; then each number ÷ HCF. Answers often have two parts ("60 bags, 12 each"). |
 | HCF × LCM = product of the two numbers | 6 | 0 / 0 | yes | Factor tree, more shapes | `EXT_G5_FP_2022_019` The HCF and LCM of two numbers are 13 and 1989 respectively. If one o…<br>`EXT_G5_FP_2024_032` LCM and HCF of two numbers are 168 and 7 respectively. One of the num…<br>`EXT_G5_WS_B6_009` If the product of two numbers is 640 and their LCM is 80, find their… | One identity, then a division: the lessons write it the same way. |
@@ -406,11 +405,11 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Other area and perimeter questions (regular polygons, decimals) | 4 | 0 / 1 | yes | Area and perimeter, more recipes | `EXT_G5_FP_2018_009` The perimeter of a rectangle is 72 cm. The length and breadth of the…<br>`IPMTB_grade5_ch20_q008` Which playground is bigger? (1) Rectangular shape having length 25 m.…<br>`IPMTB_grade5_ch20_q013` The floor of a room is rectangular in shape. It's length is 5 meters… | Side × count or ÷ count. |
 | Other | 4 | 0 / 1 | no | — | `EXT_G5_FP_2018_009` The perimeter of a rectangle is 72 cm. The length and breadth of the…<br>`IPMTB_grade5_ch20_q008` Which playground is bigger? (1) Rectangular shape having length 25 m.…<br>`IPMTB_grade5_ch20_q013` The floor of a room is rectangular in shape. It's length is 5 meters… | No rule matched. |
 
-### Measurement (`gr5_measurement`): 15 not served
+### Measurement (`gr5_measurement`): 14 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
-| Clock times, durations, calendars | 9 | 0 / 0 | partly | Unit ladder | `G5A_MEASUREMENT_006` A plane leaves Mumbai when the clocks in Mumbai show 11:40 p.m. It la…<br>`G5A_MEASUREMENT_013` A candle 24 cm tall burns down by 3 mm every 5 minutes. It is lit at…<br>`G5A_MEASUREMENT_019` A sports camp runs every day from 25 January 2024 to 5 March 2024, co… | A timeline in hours and minutes; the puzzles add gains, losses and time zones. |
+| Clock times, durations, calendars | 8 | 0 / 0 | partly | Unit ladder | `G5A_MEASUREMENT_006` A plane leaves Mumbai when the clocks in Mumbai show 11:40 p.m. It la…<br>`G5A_MEASUREMENT_008` Buses leave a depot every 25 minutes. The first bus of the day leaves…<br>`G5A_MEASUREMENT_016` A wall clock takes 6 seconds to strike 4 o'clock, timed from the firs… | A timeline in hours and minutes; the puzzles add gains, losses and time zones. |
 | Measurement puzzles (overlaps, cuts, posts, leaks) | 6 | 0 / 0 | no | — | `G5A_MEASUREMENT_003` A rectangular garden is 12 m long and 7 m 50 cm wide. Posts are put a…<br>`G5A_MEASUREMENT_009` A model of a tower is made so that 1 cm on the model stands for 6 m o…<br>`G5A_MEASUREMENT_015` Kiran drank half of the juice in a jug and then 150 ml more. Later hi… | Each puzzle has its own trick (fence posts, overlaps, one more cut); nothing shared to generate. |
 
 ### Mixed Problem Solving (`gr5_mixed`): 17 not served
@@ -438,15 +437,15 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 | 5 | Interest year strip | extend | 19 | 15 | 24 | 0 | 0 | interest: two-accounts 9, find-time 5, find-principal 8, interest-or-amount 6, find-rate 6 | One block of interest per year beside the principal, so rate, time or principal is found by dividing the blocks back out; two accounts side by side. | bar board (interest recipe, tape) |
 | 6 | Place board, digits | extend | 26 | 4 | 24 | 0 | 0 | placevalue: place-value 8, digit-sum 1, form-number 4; operations1: missing-digits 1; operations2: missing-digits 6, one-step 4, other 2; algebra: digits 1; decimals: concept 3 | Digits dropped into the place chart to make the greatest or smallest number, digit sums added under the chart, two digits swapped to show the change in place value, and missing digits found column by column. | place board (chart, column sums) |
 | 7 | Area and perimeter, more recipes | extend | 23 | 6 | 23 | 0 | 0 | area: inverse 11, composite 4, compare-shapes 8, other 4, cost-tiles 1, circle 1 | The rectangle stage run backwards (side from perimeter or area), with a path or border cut away (outer minus inner), and two shapes with the same perimeter side by side. | geometry board (rectangle stage, unit squares) |
-| 8 | Factor tree, more shapes | extend | 17 | 11 | 20 | 0 | 0 | operations2: remainder 6; divisibility: remainders 1, factor-count 2, missing-digit 3, nearest-multiple 2; hcflcm: three-numbers 4, remainder 1, large-hcf 1, bells 1, hcf-lcm-product 6, other 1 | Three trees and a three-circle Venn for HCF or LCM of three numbers, the LCM carried on to a clock time or a count of multiples, and remainders added back. | factor board (tree, Venn, digit rules) |
+| 8 | Factor tree, more shapes | extend | 16 | 11 | 19 | 0 | 0 | operations2: remainder 6; divisibility: remainders 1, factor-count 2, missing-digit 3, nearest-multiple 2; hcflcm: three-numbers 4, remainder 1, large-hcf 1, hcf-lcm-product 6, other 1 | Three trees and a three-circle Venn for HCF or LCM of three numbers, the LCM carried on to a clock time or a count of multiples, and remainders added back. | factor board (tree, Venn, digit rules) |
 | 9 | Sequence strip | new board | 14 | 10 | 17 | 0 | 0 | placevalue: nth-odd-even 5; sequences: story 3, growing 3, nth-term 6, next-ap 3, sum 2; mixed: nth-odd-even 1, consecutive 1 | The terms sit in boxes on a strip with a jump arc (+d, ×r) between each pair; the nth term is the first box plus (n − 1) jumps, and a sum pairs the ends. | tape (boxes in a row); expr for the a + (n − 1)d line |
 | 10 | Fraction wall, more shapes | extend | 8 | 16 | 15 | 0 | 0 | fractions: remaining 8, compare 5, other 6, story 2, mixed-number 1, equivalent 1, whole-from-part 1 | The fraction wall used to compare and order (common denominator rows), find a missing numerator, and take fractions of what is left in turn. | fractions board (fraction wall) |
 | 11 | Equations board, more shapes | extend | 4 | 19 | 13 | 0 | 0 | equations: other 15, system 4; fractions: fraction-equation 4 | The equations board with √x as the unknown (then square it), two equations at once (sum and difference), and equations written from words. | flow board (linear generator) |
 | 12 | Square and root | new board | 11 | 11 | 15 | 2 | 0 | squares: next-square 4, sum-odds 1, is-square 7, nearest-square 9, find-root 1 | An n × n square of dots or tiles that is split into tens and units to work out n², bracketed between two known squares to find a root, and grown by one border (2n + 1) to reach the next square. | geometry unit squares; place column × for n × n; tape for the 2n + 1 border |
 | 13 | Triangle facts on the geometry board | extend | 8 | 10 | 12 | 0 | 0 | triangles: angle-sum 8, classify 4; area: triangle-sides 6 | A triangle whose angles fill in from the 180° rule (ratios as one tape of parts, isosceles twins), sides tested against each other, and its type named from what was found. | geometry board; tape for angle ratios |
 | 14 | Ratio (unitary) table | new board | 8 | 2 | 8 | 0 | 0 | variation: three-part 2, unitary 7, inverse 1 | Two rows (quantity and cost, men and days) with ÷ and × arrows down to one unit and back up, or a kept product for inverse variation; three-part ratios as one tape. | bar board arithmetic and ledger; tape for three-part ratios |
-| 15 | Unit ladder | new board | 0 | 9 | 5 | 0 | 0 | measurement: time 9 | A ladder of units (km, m, cm, mm; kg, g; litre, ml; hours, minutes) where a quantity steps down or up by its factor, then is shared into containers with any remainder shown. | place board slide (× and ÷ by 10, 100, 1000); journey timeline for clock times |
-| 16 | Angle facts on the geometry board | extend | 8 | 0 | 7 | 0 | 0 | angles: comp-supp 8 | Crossing lines, straight angles, complements and supplements and parallel lines on the twin stage, with each angle filled in as it is found. | geometry board (angle stage, protractor check) |
+| 15 | Angle facts on the geometry board | extend | 8 | 0 | 7 | 0 | 0 | angles: comp-supp 8 | Crossing lines, straight angles, complements and supplements and parallel lines on the twin stage, with each angle filled in as it is found. | geometry board (angle stage, protractor check) |
+| 16 | Unit ladder | new board | 0 | 8 | 4 | 0 | 0 | measurement: time 8 | A ladder of units (km, m, cm, mm; kg, g; litre, ml; hours, minutes) where a quantity steps down or up by its factor, then is shared into containers with any remainder shown. | place board slide (× and ÷ by 10, 100, 1000); journey timeline for clock times |
 | 17 | Counting boxes | new board | 0 | 1 | 1 | 0 | 0 | placevalue: count-digits 1 | One box per digit place with the number of choices written in it and multiplied; ranges of numbers as a strip counted in steps (odd, even, multiples); page digits by blocks of 1-, 2- and 3-digit numbers. | place chart (digit slots); tape for ranges |
 
 ## 6. Coverage reachable if every family is built
@@ -462,7 +461,7 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 | Integers | 46 | 34 | 5 | 7 | 46 | 100% | 42 | 91% | 0 |
 | BODMAS & Order of Operations | 226 | 209 | 11 | 5 | 225 | 100% | 221 | 98% | 0 |
 | Square Numbers & Roots | 170 | 136 | 17 | 11 | 164 | 96% | 156 | 92% | 0 |
-| HCF & LCM | 263 | 248 | 12 | 2 | 262 | 100% | 259 | 98% | 0 |
+| HCF & LCM | 263 | 249 | 11 | 2 | 262 | 100% | 259 | 98% | 0 |
 | Algebraic Expressions | 105 | 74 | 7 | 15 | 96 | 91% | 87 | 83% | 0 |
 | Equations | 307 | 284 | 1 | 19 | 304 | 99% | 294 | 96% | 0 |
 | Fractions | 296 | 260 | 12 | 23 | 295 | 100% | 282 | 95% | 0 |
@@ -477,9 +476,9 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 | Triangles | 41 | 29 | 8 | 4 | 41 | 100% | 38 | 93% | 0 |
 | Area & Perimeter | 217 | 176 | 23 | 16 | 215 | 99% | 204 | 94% | 0 |
 | Counting & Number Formation | 89 | 89 | 0 | 0 | 89 | 100% | 89 | 100% | 0 |
-| Measurement | 79 | 64 | 0 | 9 | 73 | 92% | 69 | 87% | 0 |
+| Measurement | 79 | 65 | 0 | 8 | 73 | 92% | 69 | 87% | 0 |
 | Mixed Problem Solving | 65 | 48 | 2 | 3 | 53 | 82% | 51 | 78% | 0 |
-| **All Grade 5** | **3591** | **2943** | **285** | **241** | **3469** | **97%** | **3308** | **92%** | **22** |
+| **All Grade 5** | **3591** | **2945** | **284** | **240** | **3469** | **97%** | **3308** | **92%** | **22** |
 
 Topics under 70% even on the likely count: none.
 

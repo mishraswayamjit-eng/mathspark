@@ -42,6 +42,7 @@ import { BEGIN, END, censusMarkdown } from '../../../scripts/living/report';
  * deliberate cut from the 31 Dec 2026 count (1,107) to 947 (and 2 more when a fraction turned
  * into a decimal first counted as worked out); the place and ladder extensions and the
  * gr5_operations1 borrowing for Time, Data and Counting of the same round brought it to 977.
+ * The time board (clocks and calendars, through gr5_measurement) brought Time from 5 to 41: 1013.
  * Raise a floor when it grows; lower one only with a gate change like that one, said here.
  */
 const FLOORS: Record<string, number> = {
@@ -55,7 +56,7 @@ const FLOORS: Record<string, number> = {
   gr4_equations: 99,
   gr4_puzzles: 13,
   gr4_sequences: 57,
-  gr4_time: 5,
+  gr4_time: 41,
   gr4_angles: 54,
   gr4_triangles: 46,
   gr4_quads: 62,
@@ -68,7 +69,7 @@ const FLOORS: Record<string, number> = {
 };
 
 /** Grade 4 served with Grade 4 open (1 Jan 2027, with the Grade 4 gate). */
-const TOTAL_FLOOR = 977;
+const TOTAL_FLOOR = 1013;
 
 const OPEN = [4, 5] as const;
 const DOC = path.join(process.cwd(), 'design', 'living-maths', 'G4-CENSUS.md');

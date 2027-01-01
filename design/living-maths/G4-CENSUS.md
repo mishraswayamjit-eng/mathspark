@@ -69,7 +69,7 @@ How it was made:
 | Equations | `gr4_equations` | 134 | 134 | 99 | 74% | flow 99 |
 | Puzzles & Magic Squares | `gr4_puzzles` | 61 | 61 | 13 | 21% | expr 9, place 4 |
 | Sequence & Series | `gr4_sequences` | 86 | 86 | 57 | 66% | sequence 53, place 4 |
-| Measurement of Time & Calendar | `gr4_time` | 72 | 72 | 5 | 7% | expr 4, place 1 |
+| Measurement of Time & Calendar | `gr4_time` | 72 | 72 | 41 | 57% | time 40, expr 1 |
 | Angles | `gr4_angles` | 119 | 119 | 54 | 45% | geometry 52, flow 2 |
 | Triangles | `gr4_triangles` | 106 | 106 | 46 | 43% | geometry 46 |
 | Quadrilaterals | `gr4_quads` | 126 | 126 | 62 | 49% | geometry 61, flow 1 |
@@ -79,7 +79,7 @@ How it was made:
 | Ratio & Proportion | `gr4_ratio` | 69 | 69 | 32 | 46% | bar 21, ratio 11 |
 | Age Problems | `gr4_ages` | 58 | 58 | 31 | 53% | bar 17, expr 13, place 1 |
 | Counting & Arrangements | `gr4_counting` | 58 | 58 | 13 | 22% | expr 8, counting 5 |
-| **All Grade 4** | | **2074** | **2074** | **977** | **47%** | |
+| **All Grade 4** | | **2074** | **2074** | **1013** | **49%** | |
 
 ## 2. Served by an existing board if its chapter were opened
 
@@ -142,9 +142,9 @@ Shapes: 16 × Expressions with "of" and fractions; 13 × Expressions the board r
 **Sequence & Series** (29 not served of 86).
 Shapes: 8 × Other; 8 × The nth term of an arithmetic sequence: first + (n − 1) × difference; 3 × Next term or missing term, constant difference; 2 × Growing differences (differences go up by a fixed step).
 
-**Measurement of Time & Calendar** (67 not served of 72).
-Board reasons: 67 × bar no recipe matches the lesson.
-Shapes: 53 × Clock times, durations, calendars; 12 × Measurement puzzles (overlaps, cuts, posts, leaks); 1 × Key is "None of these", "All of these" or "data inadequate"; 1 × No working: the lesson has no line of maths.
+**Measurement of Time & Calendar** (31 not served of 72).
+Board reasons: 31 × bar no recipe matches the lesson.
+Shapes: 21 × Clock times, durations, calendars; 8 × Measurement puzzles (overlaps, cuts, posts, leaks); 1 × Key is "None of these", "All of these" or "data inadequate"; 1 × No working: the lesson has no line of maths.
 
 **Angles** (65 not served of 119).
 Shapes: 17 × Complements and supplements (including with letters); 15 × Clock hands; 13 × Turning to face a direction (compass); 8 × No working: the lesson has no line of maths.
@@ -294,14 +294,14 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Special patterns: squares, primes, Roman numerals, fractions, repeating cycles, digit patterns | 2 | 0 / 0 | no | — | `EXT_G4_FP_2024_002` (x+9) is 2-digit prime. Find 12th even number after it?<br>`Q_CH16_010` Find the next term in the sequence: 1/5, 2/5, 4/5, 7/5, 11/5, ______ | Each pattern is its own idea; no shared working. |
 | Other | 8 | 0 / 1 | no | — | `EXT_G4_FP_2021_030` 59th odd number prior to 726?<br>`PYQ_2016_Q01` Which of the following numbers should replace the ★ in the following…<br>`Q_CH16_004` What is the next number in the sequence: 1, 8, 27, 64, 125, ______ | No rule matched. |
 
-### Measurement of Time & Calendar (`gr4_time`): 67 not served
+### Measurement of Time & Calendar (`gr4_time`): 31 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | No working: the lesson has no line of maths | 1 | 0 / 1 | no | never: words only | `Q_CH17_022` Rahul celebrated his 5th birthday on 3rd August 2014 which was a Sund… | Nothing to animate: the lesson explains in words only. |
 | Key is "None of these", "All of these" or "data inadequate" | 1 | 0 / 1 | partly | — | `EXT_G4_FP_2023_034` Angle between hour and minute hand at 8:30 am? | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
-| Clock times, durations, calendars | 53 | 0 / 33 | partly | Unit ladder | `EXT_G4_FP_2020_009` 17th of month is Saturday. First day of month was?<br>`G4A_TIME_001` A train leaves Pune station at 17:20 on the 24-hour clock. What is th…<br>`PYQ_2019_Q33` A boy celebrated his 10th birthday on 15th April 2019 which was a Mon… | A timeline in hours and minutes; the puzzles add gains, losses and time zones. |
-| Measurement puzzles (overlaps, cuts, posts, leaks) | 12 | 0 / 5 | no | — | `EXT_G4_FP_2021_022` Teacher: angle between hands=45°. What time?<br>`G4A_TIME_002` How many days are there altogether in the months of June and July?<br>`Q_CH17_001` Which of the following is a leap year? | Each puzzle has its own trick (fence posts, overlaps, one more cut); nothing shared to generate. |
+| Clock times, durations, calendars | 21 | 0 / 7 | partly | Unit ladder | `EXT_G4_FP_2020_033` At half past six, angle between hour and minute hand?<br>`EXT_G4_WS2_CH17_001` If it takes 10 seconds to print a picture, how many pictures can be p…<br>`G4A_TIME_013` Anil practises the tabla for 40 minutes every day. For how long does… | A timeline in hours and minutes; the puzzles add gains, losses and time zones. |
+| Measurement puzzles (overlaps, cuts, posts, leaks) | 8 | 0 / 3 | no | — | `EXT_G4_FP_2021_022` Teacher: angle between hands=45°. What time?<br>`EXT_G4_WS2_CH17_008` How many leap years are there between 1990 and 2004?<br>`PYQ_2018_Q18` Express the time 3 hrs 45 min as decimal fraction | Each puzzle has its own trick (fence posts, overlaps, one more cut); nothing shared to generate. |
 
 ### Angles (`gr4_angles`): 65 not served
 
@@ -416,14 +416,14 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 | 1 | Area and perimeter, more recipes | extend | 40 | 43 | 56 | 0 | 0 | quads: inverse 10, compare-shapes 9, other 18, composite 8, cost-tiles 4; circle: circle 19, compare-shapes 3, composite 12 | The rectangle stage run backwards (side from perimeter or area), with a path or border cut away (outer minus inner), and two shapes with the same perimeter side by side. | geometry board (rectangle stage, unit squares) |
 | 2 | Expressions board, more shapes | extend | 40 | 42 | 55 | 0 | 0 | fractions: expression 7; algebra: story 7, simplify 10, evaluate 5; puzzles: fraction-of 16, compare-options 12, other 13, story 3; quads: algebra 1; circle: algebra 1; squares: square-expression 7 | The equals ladder with powers (5², 2³), fraction-of terms, negative middle results, letters replaced by their values, and several option expressions worked out side by side. | expr board (equals ladder) |
 | 3 | Factor tree, more shapes | extend | 23 | 47 | 43 | 0 | 0 | factors: other 45, large-hcf 1, hcf-lcm-product 5, three-numbers 12, remainder 4, bells 2; data: venn 1 | Three trees and a three-circle Venn for HCF or LCM of three numbers, the LCM carried on to a clock time or a count of multiples, and remainders added back. | factor board (tree, Venn, digit rules) |
-| 4 | Unit ladder | new board | 0 | 56 | 28 | 0 | 6 | units: time 3; time: time 53 | A ladder of units (km, m, cm, mm; kg, g; litre, ml; hours, minutes) where a quantity steps down or up by its factor, then is shared into containers with any remainder shown. | place board slide (× and ÷ by 10, 100, 1000); journey timeline for clock times |
-| 5 | Triangle facts on the geometry board | extend | 41 | 12 | 41 | 0 | 0 | triangles: angle-sum 41, classify 10; quads: triangle-sides 1; circle: triangle-sides 1 | A triangle whose angles fill in from the 180° rule (ratios as one tape of parts, isosceles twins), sides tested against each other, and its type named from what was found. | geometry board; tape for angle ratios |
-| 6 | Money ledger | new board | 25 | 22 | 32 | 19 | 0 | decimals: story 9; data: average 13; ages: ages 25 | Two columns, money out and money in, filled line by line from the story, then totalled and compared (profit, loss, short by); signed amounts as gains and losses for integers. | bar board (two compared bars); place column sums for the totals |
-| 7 | Place board, digits | extend | 37 | 5 | 34 | 0 | 0 | numbers: place-value 9, form-number 4; operations: missing-digits 5; decimals: concept 24 | Digits dropped into the place chart to make the greatest or smallest number, digit sums added under the chart, two digits swapped to show the change in place value, and missing digits found column by column. | place board (chart, column sums) |
-| 8 | Fraction wall, more shapes | extend | 16 | 26 | 27 | 0 | 0 | fractions: equivalent 6, compare 10, other 15, remaining 9, story 2 | The fraction wall used to compare and order (common denominator rows), find a missing numerator, and take fractions of what is left in turn. | fractions board (fraction wall) |
-| 9 | Equations board, more shapes | extend | 2 | 30 | 17 | 0 | 0 | fractions: fraction-equation 2; equations: other 30 | The equations board with √x as the unknown (then square it), two equations at once (sum and difference), and equations written from words. | flow board (linear generator) |
-| 10 | Sequence strip | new board | 13 | 11 | 17 | 0 | 0 | numbers: nth-odd-even 6; sequences: growing 2, sum 2, nth-term 8, next-ap 3, story 2, odd-one-out 1 | The terms sit in boxes on a strip with a jump arc (+d, ×r) between each pair; the nth term is the first box plus (n − 1) jumps, and a sum pairs the ends. | tape (boxes in a row); expr for the a + (n − 1)d line |
-| 11 | Angle facts on the geometry board | extend | 17 | 7 | 18 | 0 | 0 | angles: comp-supp 17, other 5, crossing 2 | Crossing lines, straight angles, complements and supplements and parallel lines on the twin stage, with each angle filled in as it is found. | geometry board (angle stage, protractor check) |
+| 4 | Triangle facts on the geometry board | extend | 41 | 12 | 41 | 0 | 0 | triangles: angle-sum 41, classify 10; quads: triangle-sides 1; circle: triangle-sides 1 | A triangle whose angles fill in from the 180° rule (ratios as one tape of parts, isosceles twins), sides tested against each other, and its type named from what was found. | geometry board; tape for angle ratios |
+| 5 | Money ledger | new board | 25 | 22 | 32 | 19 | 0 | decimals: story 9; data: average 13; ages: ages 25 | Two columns, money out and money in, filled line by line from the story, then totalled and compared (profit, loss, short by); signed amounts as gains and losses for integers. | bar board (two compared bars); place column sums for the totals |
+| 6 | Place board, digits | extend | 37 | 5 | 34 | 0 | 0 | numbers: place-value 9, form-number 4; operations: missing-digits 5; decimals: concept 24 | Digits dropped into the place chart to make the greatest or smallest number, digit sums added under the chart, two digits swapped to show the change in place value, and missing digits found column by column. | place board (chart, column sums) |
+| 7 | Fraction wall, more shapes | extend | 16 | 26 | 27 | 0 | 0 | fractions: equivalent 6, compare 10, other 15, remaining 9, story 2 | The fraction wall used to compare and order (common denominator rows), find a missing numerator, and take fractions of what is left in turn. | fractions board (fraction wall) |
+| 8 | Equations board, more shapes | extend | 2 | 30 | 17 | 0 | 0 | fractions: fraction-equation 2; equations: other 30 | The equations board with √x as the unknown (then square it), two equations at once (sum and difference), and equations written from words. | flow board (linear generator) |
+| 9 | Sequence strip | new board | 13 | 11 | 17 | 0 | 0 | numbers: nth-odd-even 6; sequences: growing 2, sum 2, nth-term 8, next-ap 3, story 2, odd-one-out 1 | The terms sit in boxes on a strip with a jump arc (+d, ×r) between each pair; the nth term is the first box plus (n − 1) jumps, and a sum pairs the ends. | tape (boxes in a row); expr for the a + (n − 1)d line |
+| 10 | Angle facts on the geometry board | extend | 17 | 7 | 18 | 0 | 0 | angles: comp-supp 17, other 5, crossing 2 | Crossing lines, straight angles, complements and supplements and parallel lines on the twin stage, with each angle filled in as it is found. | geometry board (angle stage, protractor check) |
+| 11 | Unit ladder | new board | 0 | 24 | 12 | 0 | 6 | units: time 3; time: time 21 | A ladder of units (km, m, cm, mm; kg, g; litre, ml; hours, minutes) where a quantity steps down or up by its factor, then is shared into containers with any remainder shown. | place board slide (× and ÷ by 10, 100, 1000); journey timeline for clock times |
 | 12 | Ratio (unitary) table | new board | 17 | 5 | 17 | 0 | 0 | ratio: unitary 16, three-part 5, inverse 1 | Two rows (quantity and cost, men and days) with ÷ and × arrows down to one unit and back up, or a kept product for inverse variation; three-part ratios as one tape. | bar board arithmetic and ledger; tape for three-part ratios |
 | 13 | Counting boxes | new board | 7 | 10 | 11 | 0 | 0 | numbers: count-digits 3; counting: handshakes 5, arrangements 2, odd-even-range 1, n-digit-count 4, page-digits 2 | One box per digit place with the number of choices written in it and multiplied; ranges of numbers as a strip counted in steps (odd, even, multiples); page digits by blocks of 1-, 2- and 3-digit numbers. | place chart (digit slots); tape for ranges |
 | 14 | Square and root | new board | 8 | 8 | 11 | 7 | 0 | squares: is-square 7, nearest-square 6, square-of 1, next-square 1, find-root 1 | An n × n square of dots or tiles that is split into tens and units to work out n², bracketed between two known squares to find a root, and grown by one border (2n + 1) to reach the next square. | geometry unit squares; place column × for n × n; tape for the 2n + 1 border |
@@ -447,7 +447,7 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 | Equations | 134 | 99 | 0 | 30 | 129 | 96% | 114 | 85% | 0 |
 | Puzzles & Magic Squares | 61 | 13 | 28 | 16 | 57 | 93% | 45 | 74% | 0 |
 | Sequence & Series | 86 | 57 | 13 | 5 | 75 | 87% | 71 | 83% | 0 |
-| Measurement of Time & Calendar | 72 | 5 | 0 | 53 | 58 | 81% | 32 | 44% | 0 |
+| Measurement of Time & Calendar | 72 | 41 | 0 | 21 | 62 | 86% | 52 | 72% | 0 |
 | Angles | 119 | 54 | 17 | 7 | 78 | 66% | 72 | 61% | 28 |
 | Triangles | 106 | 46 | 41 | 10 | 97 | 92% | 86 | 81% | 0 |
 | Quadrilaterals | 126 | 62 | 37 | 14 | 113 | 90% | 100 | 79% | 0 |
@@ -457,9 +457,9 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 | Ratio & Proportion | 69 | 32 | 17 | 15 | 64 | 93% | 54 | 78% | 0 |
 | Age Problems | 58 | 31 | 25 | 0 | 56 | 97% | 52 | 90% | 0 |
 | Counting & Arrangements | 58 | 13 | 7 | 7 | 27 | 47% | 22 | 38% | 0 |
-| **All Grade 4** | **2074** | **977** | **286** | **334** | **1597** | **77%** | **1390** | **67%** | **34** |
+| **All Grade 4** | **2074** | **1013** | **286** | **302** | **1601** | **77%** | **1410** | **68%** | **34** |
 
-Topics under 70% even on the likely count: `gr4_numbers`, `gr4_operations`, `gr4_decimals`, `gr4_units`, `gr4_algebra`, `gr4_time`, `gr4_angles`, `gr4_circle`, `gr4_data`, `gr4_squares`, `gr4_counting`.
+Topics under 70% even on the likely count: `gr4_numbers`, `gr4_operations`, `gr4_decimals`, `gr4_units`, `gr4_algebra`, `gr4_angles`, `gr4_circle`, `gr4_data`, `gr4_squares`, `gr4_counting`.
 
 ## 7. Questions no board should serve
 
@@ -482,8 +482,8 @@ Groups with no family proposed (reasoning, words, one-off puzzles; they keep the
 
 | Group | Questions |
 |---|---:|
-| Measurement puzzles (overlaps, cuts, posts, leaks) | 68 |
 | Long sums in a story, patterns and carry questions | 64 |
+| Measurement puzzles (overlaps, cuts, posts, leaks) | 64 |
 | Other | 46 |
 | Decimal reasoning (calculator slips, ÷ 0.25) | 40 |
 | Write an expression or equation from words (answer has letters) | 36 |
@@ -493,7 +493,7 @@ Groups with no family proposed (reasoning, words, one-off puzzles; they keep the
 | Answer is a name or a statement (what kind of angle, which statement is true) | 4 |
 | Form the equation from words (answer is an equation) | 3 |
 | Special patterns: squares, primes, Roman numerals, fractions, repeating cycles, digit patterns | 2 |
-| **Total** | **316** |
+| **Total** | **312** |
 
 
 <!-- census:end -->

@@ -43,6 +43,7 @@ import { sequenceLogic } from './sequence/logic';
 import { ratioLogic } from './ratio';
 import { ladderLogic } from './ladder';
 import { countingLogic } from './counting/logic';
+import { timeLogic } from './time';
 
 export interface BoardLogic<S extends SceneBase = SceneBase> {
   /** The board's name, as scenes carry it in `board` ('flow' when absent). */
@@ -87,6 +88,7 @@ export const BOARDS: ReadonlyArray<BoardLogic> = [
   ratioLogic,
   ladderLogic,
   countingLogic,
+  timeLogic,
   // Last: in chapters other than equations it serves only what no other board does.
   flowLogic,
 ];

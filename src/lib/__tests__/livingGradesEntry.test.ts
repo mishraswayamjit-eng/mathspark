@@ -131,19 +131,20 @@ describe('default switches: Grade 4 has no Living Maths entry point', () => {
 });
 
 describe('LIVING_GRADES=5,4: Grade 4 entry points appear with the census counts', () => {
-  // With the Grade 4 gate (src/lib/living/g4Gate.ts), re-measured 1 Jan 2027: 1,107 before it.
-  it('the Grade 4 map serves 977, topic by topic as the census measured', () => {
+  // With the Grade 4 gate (src/lib/living/g4Gate.ts), re-measured 1 Jan 2027: 1,107 before it, 977 with it;
+  // the time board (clocks and calendars) then brought Grade 4 Time from 5 to 41: 1,013.
+  it('the Grade 4 map serves 1013, topic by topic as the census measured', () => {
     set('5,4');
     const map = livingAvailability(4);
     expect(map).not.toBeNull();
     if (!map) return;
-    expect(map.served).toBe(977);
+    expect(map.served).toBe(1013);
     // Every Grade 4 topic now has something served (time too), so all its questions count.
     expect(map.questions).toBe(2074);
     expect(livingAvailabilityByGrade().map((m) => m.grade)).toEqual([4, 5]);
     expect(livingForTopic('gr4_operations')?.served).toBe(132);
     expect(livingForTopic('gr4_equations')?.served).toBe(99);
-    expect(livingForTopic('gr4_time')?.served).toBe(5);
+    expect(livingForTopic('gr4_time')?.served).toBe(41);
     for (const t of G4) expect(livingServesNode(t.id), t.id).toBe(true);
   });
 
@@ -159,13 +160,13 @@ describe('LIVING_GRADES=5,4: Grade 4 entry points appear with the census counts'
   it('the Learn card and the Living Maths home show a Grade 4 child its own count and list', () => {
     set('5,4');
     const living = learnPageLiving();
-    expect(livingServedFor(living, 4)).toBe(977);
+    expect(livingServedFor(living, 4)).toBe(1013);
     const html = learnHtml(4);
     expect(html).toContain('data-testid="learn-living"');
-    expect(html).toContain('977 questions with an animated explanation');
+    expect(html).toContain('1,013 questions with an animated explanation');
     const g4 = hubForGrade(hubs(), 4);
     expect(g4?.grade).toBe(4);
-    expect(g4?.served).toBe(977);
+    expect(g4?.served).toBe(1013);
     const listed = g4 ? g4.families.flatMap((f) => f.topics.map((t) => t.nodeId)) : [];
     expect(listed.length).toBe(20);
     for (const id of listed) expect(id).toMatch(/^gr4_/);
@@ -213,6 +214,6 @@ describe('LIVING_GRADES=5,4: Grade 4 entry points appear with the census counts'
     expect(livingAvailability(5)).toBeNull();
     expect(livingForTopic('gr5_equations')).toBeNull();
     expect(livingServesNode('gr5_equations')).toBe(false);
-    expect(livingAvailability(4)?.served).toBe(977);
+    expect(livingAvailability(4)?.served).toBe(1013);
   });
 });
