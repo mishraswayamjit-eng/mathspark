@@ -1966,7 +1966,8 @@ export default function PracticePage() {
   const stickerTopic = focusNode ? focusNode.id : topicId;
   const subTitle = focusTitle && topicName && topicName !== topicId && topicName !== focusTitle ? topicName : '';
 
-  // The top of a question screen: back, where the child is, the progress, XP and voice.
+  // The top of a question screen: back, where the child is, the progress (with the
+  // level control and Ask Sparky at its end), XP and voice.
   const header = (
     <SessionTopBar
       onBack={() => router.push('/practice')}
@@ -1978,7 +1979,8 @@ export default function PracticePage() {
       level={level}
       onPickLevel={levelOffered ? pickLevelInSession : undefined}
       progress={progressStrip}
-      right={<><AskSparkyButton compact /><XpChip xp={xp} />{voiceButton}</>}
+      help={<AskSparkyButton compact="lap" />}
+      right={<><XpChip xp={xp} />{voiceButton}</>}
     />
   );
 

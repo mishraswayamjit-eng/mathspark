@@ -19,6 +19,8 @@ import { preloadSparkyPanel } from '@/components/SparkyWidget';
  * the daily message cap is kept by the chat itself.
  *
  * `compact`: icon only on a phone (the label stays as its spoken name), for a top bar.
+ * `compact="lap"`: icon only below 1360px, for the practice top bar, where the level
+ * control and the progress share the row from 700px.
  * `onInk`: for the ink header bar (PageHeader's `right` slot).
  */
 export default function AskSparkyButton({
@@ -27,7 +29,7 @@ export default function AskSparkyButton({
   onInk = false,
   className,
 }: {
-  compact?: boolean;
+  compact?: boolean | 'lap';
   full?: boolean;
   /** On the ink header bar (PageHeader's right slot). */
   onInk?: boolean;
@@ -42,8 +44,8 @@ export default function AskSparkyButton({
         variant={onInk ? 'onInk' : 'secondary'}
         icon="chat"
         full={full}
-        hideLabelUnder={compact ? 'tab' : undefined}
-        className={`${compact ? 'px-3 tab:px-4' : ''} ${className ?? ''}`.trim()}
+        hideLabelUnder={compact === 'lap' ? 'lap' : compact ? 'tab' : undefined}
+        className={`${compact === 'lap' ? 'px-3 lap:px-4' : compact ? 'px-3 tab:px-4' : ''} ${className ?? ''}`.trim()}
         onClick={requestOpenSparky}
       >
         Ask Sparky
