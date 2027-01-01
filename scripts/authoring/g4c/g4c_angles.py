@@ -5,8 +5,8 @@ ratio puzzles, clock hands). Each template computes its answer two ways (see g4c
 from fractions import Fraction as F
 
 from g4c_kit import flow_parts_lesson, missing_lesson, parts_lesson
-from g4c_lib import (ANS, ASK, B, Bad, FIG, G, MARK, NOTE, STRIKE, W, ask_order, deg, fx, generate, item, pick,
-                     sub_steps, add_steps)
+from g4c_lib import (ANS, ASK, B, Bad, FIG, G, MARK, NOTE, STRIKE, W, ask_order, check_it, check_sum, deg, fx, generate,
+                     from_text, item, pick, slip, sub_steps, add_steps)
 
 NODE = "gr4_angles"
 
@@ -19,10 +19,24 @@ def whole_or_half(r, lo, hi, half):
 
 
 def off10(x, avoid):
+    """A nearby number (10 or 20 away): its note must be a "Check it" sum for that number."""
     for c in (x + 10, x - 10, x + 20, x - 20):
         if c > 0 and c not in avoid:
             return c
     raise Bad("slip")
+
+
+def partner_check(v, total, k, v_is_big):
+    """A nearby number v for 'one angle is k times the other, together total': put v back."""
+    rest = total - v
+    if v_is_big:
+        return check_it(deg(v), "Check it: %d − %s = %s, and %d × %s = %s, not %s." % (total, fx(v), fx(rest), k, fx(rest), fx(k * rest), fx(v)))
+    return check_it(deg(v), "Check it: %d − %s = %s, and %d × %s = %s, not %s." % (total, fx(v), fx(rest), k, fx(v), fx(k * v), fx(rest)))
+
+
+def parts_made(total, n, p):
+    """The arithmetic for p of n equal parts of total: "180 ÷ 5" or "180 ÷ 5 × 3"."""
+    return "%s ÷ %d" % (fx(total), n) if p == 1 else "%s ÷ %d × %d" % (fx(total), n, p)
 
 
 # ── 1. Three (or four) angles on a straight line ─────────────────────────────
@@ -58,9 +72,10 @@ def line_third(r, i):
     if x < 15 or x > 150 or x in known:
         raise Bad("shape")
     check = next(F(v, 2) for v in range(1, 361) if s + F(v, 2) == 180)
-    slips = [(deg(s), "%s is the angles we know added together. Take that away from 180° to find %s." % (deg(s), what)),
-             (deg(360 - s), "%s comes from using 360°. That is for angles all the way round a point. On a straight line the total is 180°." % deg(360 - s)),
-             (deg(off10(x, {s, 360 - s})), "This comes from a slip in the subtraction. Check it by adding: %s + %s = 180." % (fx(s), fx(x)))]
+    add = " + ".join(fx(k) for k in known)
+    slips = [slip(add, "That is only the angles we know, added together: {sum}. Take that away from 180 to find %s." % what, deg),
+             slip("360 − %s" % fx(s), "That uses 360, the total all the way round a point: {sum}. On a straight line the total is 180°.", deg),
+             check_sum(deg, off10(x, {s, 360 - s}), [s], 180, "Take %s away from 180 again." % fx(s))]
     given = "On a straight line: " + ", ".join(deg(k) for k in known) + " and ?"
     parts = [{"label": deg(k), "size": float(k)} for k in known] + [{"label": "?"}]
     final = {"kind": "angles", "layout": "onLine", "parts": [{"label": deg(k), "size": float(k)} for k in known] + [{"label": deg(x), "size": float(x)}],
@@ -118,10 +133,16 @@ def point_missing(r, i):
     if x < 30 or x > 200 or x in known:
         raise Bad("shape")
     check = next(F(v, 2) for v in range(1, 721) if s + F(v, 2) == 360)
-    slips = [(deg(s), "%s is the angles we know added together. Take it away from 360° to find %s." % (deg(s), what)),
-             (deg(abs(180 - s)) if abs(180 - s) not in (0, x) else deg(x + 20),
-              "This comes from using 180°, the angle on a straight line. All the way round a point is 360°."),
-             (deg(off10(x, {s, abs(180 - s), x + 20})), "This comes from a slip in the subtraction. Check it by adding: %s + %s = 360." % (fx(s), fx(x)))]
+    add = " + ".join(fx(k) for k in known)
+    if abs(180 - s) in (0, x):
+        s180 = check_sum(deg, x + 20, [s], 360, "Take %s away from 360 again." % fx(s))
+    elif s > 180:
+        s180 = slip("%s − 180" % fx(s), "That takes away 180, the angle on a straight line: {sum}. All the way round a point is 360°, so take %s away from 360." % fx(s), deg)
+    else:
+        s180 = slip("180 − %s" % fx(s), "That uses 180, the angle on a straight line: {sum}. All the way round a point is 360°.", deg)
+    slips = [slip(add, "That is only the angles we know, added together: {sum}. Take it away from 360 to find %s." % what, deg),
+             s180,
+             check_sum(deg, off10(x, {s, abs(180 - s), x + 20}), [s], 360, "Take %s away from 360 again." % fx(s))]
     given = "Angles round a point: " + ", ".join(deg(k) for k in known) + " and ?"
     parts = [{"label": deg(k), "size": float(k)} for k in known] + [{"label": "?"}]
     final = {"kind": "angles", "layout": "aroundPoint", "parts": [{"label": deg(k), "size": float(k)} for k in known] + [{"label": deg(x), "size": float(x)}],
@@ -167,9 +188,9 @@ def right_parts(r, i):
         raise Bad("same")
     check = next(F(v) for v in range(1, 91) if a + v == 90)
     text = pick(("rt", i), RIGHT_STORIES).format(a=deg(a))
-    slips = [(deg(180 - a), "%s comes from using 180°. The two parts make a right angle, which is 90°." % deg(180 - a)),
-             (deg(a), "That is the angle we were given. The other part is what is left of the 90°."),
-             (deg(off10(x, {180 - a, a})), "This comes from a slip in the subtraction. Check it by adding: %s + %s = 90." % (fx(a), fx(x)))]
+    slips = [slip("180 − %s" % fx(a), "That uses 180: {sum}. The two parts make a right angle, which is 90°.", deg),
+             from_text(deg(a), "%s is the angle we were given. The other part is what is left of the 90°." % deg(a)),
+             check_sum(deg, off10(x, {180 - a, a}), [a], 90, "Take %s away from 90 again." % fx(a))]
     given = "Right angle split into %s and ?" % deg(a)
     fig = {"kind": "angles", "layout": "inRightAngle", "parts": [{"label": deg(a), "size": float(a)}, {"label": "?"}]}
     final = {"kind": "angles", "layout": "inRightAngle", "parts": [{"label": deg(a), "size": float(a)}, {"label": deg(x), "size": float(x)}], "highlight": ["p1"]}
@@ -205,9 +226,10 @@ def comp_supp(r, i):
         x = comp + supp
         check = 270 - 2 * a
         text = "An angle measures %s. What is the sum of its complement and its supplement?" % deg(a)
-        slips = [(deg(supp), "%s is only the supplement. Add the complement, %s, to it." % (deg(supp), deg(comp))),
-                 (deg(comp + supp + a), "This also adds the angle itself. The question wants only its two partners."),
-                 (deg(x + 10 if x + 10 != comp + supp + a else x - 10), "Check the two partners: the complement is 90° − %s and the supplement is 180° − %s." % (deg(a), deg(a)))]
+        v = x + 10 if x + 10 != comp + supp + a else x - 10
+        slips = [slip("180 − %s" % fx(a), "That is only the supplement: {sum}. Add the complement, 90 − %s = %s, to it." % (fx(a), fx(comp)), deg),
+                 slip("%s + %s + %s" % (fx(comp), fx(supp), fx(a)), "That also adds the angle itself: {sum}. The question wants only its two partners.", deg),
+                 check_it(deg(v), "Check it: %s − %s = %s, but the complement is 90 − %s = %s." % (fx(v), fx(supp), fx(v - supp), fx(a), fx(comp)))]
         diff = "Medium"
         given = "Angle %s. Complement + supplement = ?" % deg(a)
         beats = [
@@ -238,9 +260,9 @@ def comp_supp(r, i):
         x = supp - comp
         check = F(90)
         text = "An angle measures %s. By how many degrees is its supplement bigger than its complement?" % deg(a)
-        slips = [(deg(supp), "%s is the supplement itself. Take the complement, %s, away from it." % (deg(supp), deg(comp))),
-                 (deg(comp), "%s is the complement. The question asks how much bigger the supplement is." % deg(comp)),
-                 (deg(180), "180° is what an angle and its supplement make together, not the difference asked for.")]
+        slips = [slip("180 − %s" % fx(a), "That is the supplement itself: {sum}. Take the complement, 90 − %s = %s, away from it." % (fx(a), fx(comp)), deg),
+                 slip("90 − %s" % fx(a), "That is the complement: {sum}. The question asks how much bigger the supplement is.", deg),
+                 slip("%s + %s" % (fx(a), fx(supp)), "That is the angle and its supplement together: {sum}. The question asks for the difference between the supplement and the complement.", deg)]
         diff = "Hard"
         given = "Angle %s. Supplement − complement = ?" % deg(a)
         beats = [B("The angle measures %s degrees. We compare its supplement with its complement." % fx(a), G("l1", given),
@@ -270,9 +292,9 @@ def comp_supp(r, i):
             check = s_given - 90
             text = "The supplement of an angle is %s. What is the complement of the same angle?" % deg(s_given)
             given = "Supplement = %s. Complement = ?" % deg(s_given)
-            slips = [(deg(a), "%s is the angle itself. Its complement is 90° minus it." % deg(a)),
-                     (deg(180 - s_given + 90), "This adds 90° instead of taking the angle away from 90°."),
-                     (deg(s_given - 90 + 10), "Check the angle first: 180° − %s = %s." % (deg(s_given), deg(a)))]
+            slips = [slip("180 − %s" % fx(s_given), "That is the angle itself: {sum}. Its complement is 90° minus it.", deg),
+                     slip("%s + 90" % fx(a), "That adds 90 to the angle: {sum}. The complement is 90 minus the angle.", deg),
+                     check_sum(deg, s_given - 90 + 10, [a], 90, "First find the angle: 180 − %s = %s." % (fx(s_given), fx(a)))]
             first_line = "180 − %s = %s" % (fx(s_given), fx(a))
             second_line = "90 − %s = %s" % (fx(a), fx(x))
             first_say = "The angle and its supplement make 180. So the angle is 180 minus %s, which is %s." % (fx(s_given), fx(a))
@@ -286,9 +308,9 @@ def comp_supp(r, i):
             check = c_given + 90
             text = "The complement of an angle is %s. What is the supplement of the same angle?" % deg(c_given)
             given = "Complement = %s. Supplement = ?" % deg(c_given)
-            slips = [(deg(a), "%s is the angle itself. Its supplement is 180° minus it." % deg(a)),
-                     (deg(180 - c_given), "This takes the complement from 180°. First find the angle: 90° − %s." % deg(c_given)),
-                     (deg(x + 10), "Check the angle first: 90° − %s = %s." % (deg(c_given), deg(a)))]
+            slips = [slip("90 − %s" % fx(c_given), "That is the angle itself: {sum}. Its supplement is 180° minus it.", deg),
+                     slip("180 − %s" % fx(c_given), "That takes the complement from 180: {sum}. First find the angle: 90 − %s = %s." % (fx(c_given), fx(a)), deg),
+                     check_sum(deg, x + 10, [a], 180, "First find the angle: 90 − %s = %s." % (fx(c_given), fx(a)))]
             first_line = "90 − %s = %s" % (fx(c_given), fx(a))
             second_line = "180 − %s = %s" % (fx(a), fx(x))
             first_say = "The angle and its complement make 90. So the angle is 90 minus %s, which is %s." % (fx(c_given), fx(a))
@@ -319,9 +341,9 @@ def comp_supp(r, i):
         check = 270 - a
         text = "An angle measures %s. What do the angle, its complement and its supplement add up to?" % deg(a)
         given = "Angle %s. Angle + complement + supplement = ?" % deg(a)
-        slips = [(deg(comp + supp), "%s leaves out the angle itself. The question adds all three." % deg(comp + supp)),
-                 (deg(270), "270° is 90° + 180°. That is true only if the angle itself counts as 0°. Take the angle away once: 270° − %s." % deg(a)),
-                 (deg(x + 10), "Check each partner: the complement is 90° − %s and the supplement is 180° − %s." % (deg(a), deg(a)))]
+        slips = [slip("%s + %s" % (fx(comp), fx(supp)), "That leaves out the angle itself: {sum}. The question adds all three.", deg),
+                 slip("90 + 180", "That adds 90 and 180: {sum}. It forgets to take the angle away from both. Take it away once: 270 − %s = %s." % (fx(a), fx(x)), deg),
+                 check_it(deg(x + 10), "Check it: %s − %s = %s, but the two partners make %s + %s = %s." % (fx(x + 10), fx(a), fx(x + 10 - a), fx(comp), fx(supp), fx(comp + supp)))]
         diff = "Hard"
         beats = [B("The angle is %s degrees. We add the angle, its complement and its supplement." % fx(a), G("l1", given),
                    FIG("f1", {"kind": "angles", "layout": "single", "parts": [{"label": deg(a), "size": float(a)}]}))]
@@ -365,9 +387,9 @@ def crossing(r, i):
             check = 180 - (180 - a)
             text = story + " What is the angle straight opposite to it?"
             given = "Lines cross: one angle is %s. Opposite = ?" % deg(a)
-            slips = [(deg(180 - a), "%s is the angle next to it, on the same straight line. The angle straight opposite is equal to %s." % (deg(180 - a), deg(a))),
-                     (deg(360 - a), "This takes the angle from 360°. Opposite angles at a crossing are equal."),
-                     (deg(abs(90 - a)), "This uses 90°. The lines are not said to be at right angles; opposite angles are simply equal.")]
+            slips = [slip("180 − %s" % fx(a), "That is the angle next to it, on the same straight line: {sum}. The angle straight opposite is equal to %s." % deg(a), deg),
+                     slip("360 − %s" % fx(a), "That takes the angle from 360: {sum}. Opposite angles at a crossing are equal.", deg),
+                     slip(("90 − %s" if a < 90 else "%s − 90") % fx(a), "That uses 90: {sum}. The lines are not said to be at right angles; opposite angles are simply equal.", deg)]
             diff = "Easy"
             parts = [{"label": deg(a), "size": float(a)}, {"label": "p"}, {"label": "?"}, {"label": "q"}]
             beats = [B("Two lines cross, and one angle is %s degrees. We want the angle straight across." % fx(a), G("l1", given),
@@ -394,9 +416,9 @@ def crossing(r, i):
             check = next(F(v) for v in range(1, 180) if a + v == 180)
             text = story + " What is the angle next to it, on the same straight line?"
             given = "Lines cross: one angle is %s. Angle next to it = ?" % deg(a)
-            slips = [(deg(a), "%s is the angle straight opposite, not the one next to it." % deg(a)),
-                     (deg(360 - a), "This uses 360°. Two angles next to each other on a straight line make 180°."),
-                     (deg(off10(x, {a, 360 - a})), "This is a slip in the subtraction. Check: %s + %s = 180." % (fx(a), fx(x)))]
+            slips = [from_text(deg(a), "%s is the angle straight opposite, not the one next to it." % deg(a)),
+                     slip("360 − %s" % fx(a), "That uses 360: {sum}. Two angles next to each other on a straight line make 180°.", deg),
+                     check_sum(deg, off10(x, {a, 360 - a}), [a], 180, "Take %s away from 180 again." % fx(a))]
             diff = "Medium"
             fig = {"kind": "angles", "layout": "onLine", "parts": [{"label": deg(a), "size": float(a)}, {"label": "?"}]}
             final = {"kind": "angles", "layout": "onLine", "parts": [{"label": deg(a), "size": float(a)}, {"label": deg(x), "size": float(x)}], "highlight": ["p1"]}
@@ -425,11 +447,10 @@ def crossing(r, i):
         check = 180 - small
         text = ("Two straight lines cross each other. One of the angles formed is %d times the angle next to it. What is the bigger of these two angles?" % k)
         given = "Lines cross. One angle = %d × its neighbour. Bigger = ?" % k
-        slips = [(deg(small), "%s is the smaller angle, 1 part. The bigger angle has %d parts." % (deg(small), k)),
-                 (deg(F(360, k + 1) * k) if F(360, k + 1) * k < 360 else deg(big + 10),
-                  "This shares 360° instead of 180°. The two angles next to each other lie on one straight line, so they make 180°."),
-                 (deg(F(180, k) * (k - 1)) if F(180, k) * (k - 1) not in (small, big) else deg(big - 10),
-                  "This shares 180° into %d parts. The small angle is 1 part and the big one is %d, so there are %d parts." % (k, k, k + 1))]
+        assert F(180, k) * (k - 1) not in (small, big)
+        slips = [slip("180 ÷ %d" % (k + 1), "That is the smaller angle, 1 part: {sum}. The bigger angle has %d parts." % k, deg),
+                 slip("360 ÷ %d × %d" % (k + 1, k), "That shares 360 instead of 180: {sum}. The two angles next to each other lie on one straight line, so they make 180°.", deg),
+                 slip("180 ÷ %d × %d" % (k, k - 1), "That shares 180 into %d parts and takes %d of them: {sum}. The small angle is 1 part and the big one is %d, so there are %d parts." % (k, k - 1, k, k + 1), deg)]
         diff = "Hard"
         parts_fig = {"kind": "angles", "layout": "onLine", "parts": [{"label": "small"}, {"label": "%d times as big" % k}]}
         final = {"kind": "angles", "layout": "onLine", "parts": [{"label": deg(small), "size": float(small)}, {"label": deg(big), "size": float(big)}]}
@@ -469,11 +490,13 @@ def times_partner(r, i):
         given = "Angle = 1/%d of its %s. Angle = ?" % (k, partner)
         want, want_word, parts = 0, "angle", [1, k]
         label = "angle: 1 part, %s: %d parts" % (partner, k)
-        slips = [(deg(k * x), "%s is the %s, the %d parts. The angle is the 1 part." % (deg(k * x), partner, k)),
-                 (deg(F(total, k)) if F(total, k).denominator == 1 else deg(x + 10),
-                  "This divides %d° by %d. The angle and its %s make %d + 1 = %d parts." % (total, k, partner, k, k + 1)),
-                 (deg(F(270 - total, k + 1)) if F(270 - total, k + 1).denominator == 1 and F(270 - total, k + 1) not in (x, k * x) else deg(x + 20),
-                  "This uses a different total. A %s makes %d° with the angle." % (partner, total))]
+        other = 270 - total
+        slips = [slip(parts_made(total, k + 1, k), "That is the %s, the %d parts: {sum}. The angle is the 1 part." % (partner, k), deg),
+                 slip("%d ÷ %d" % (total, k), "That divides %d by %d: {sum}. The angle and its %s make %d + 1 = %d parts." % (total, k, partner, k, k + 1), deg)
+                 if F(total, k).denominator == 1 else partner_check(x + 10, total, k, False),
+                 slip("%d ÷ %d" % (other, k + 1), "That uses %d, the total for a %s: {sum}. A %s makes %d° with the angle." % (
+                     other, "complement" if other == 90 else "supplement", partner, total), deg)
+                 if F(other, k + 1).denominator == 1 and F(other, k + 1) not in (x, k * x) else partner_check(x + 20, total, k, False)]
         diff = "Hard"
     else:
         ans = k * x
@@ -481,11 +504,16 @@ def times_partner(r, i):
         given = "Angle = %d × its %s. Angle = ?" % (k, partner)
         want, want_word, parts = 1, "angle", [1, k]
         label = "%s: 1 part, angle: %d parts" % (partner, k)
-        slips = [(deg(x), "%s is the %s, the 1 part. The angle is %d times as big." % (deg(x), partner, k)),
-                 (deg(F(total, k) * (k - 1)) if (F(total, k) * (k - 1)).denominator == 1 and F(total, k) * (k - 1) not in (x, ans) else deg(ans - 10),
-                  "This shares %d° into %d parts. The angle is %d parts and its %s is 1 more part: %d parts." % (total, k, k, partner, k + 1)),
-                 (deg(F(270 - total, k + 1) * k) if (F(270 - total, k + 1) * k).denominator == 1 and F(270 - total, k + 1) * k < 180 and F(270 - total, k + 1) * k not in (x, ans) else deg(ans + 10),
-                  "This uses a different total. An angle and its %s make %d°." % (partner, total))]
+        other = 270 - total
+        wk = F(total, k) * (k - 1)
+        wo = F(other, k + 1) * k
+        slips = [slip("%d ÷ %d" % (total, k + 1), "That is the %s, the 1 part: {sum}. The angle is %d times as big." % (partner, k), deg),
+                 slip(parts_made(total, k, k - 1), "That shares %d into %d parts, as if the angle were %d part%s and its %s 1: {sum}. The angle is %d parts and its %s is 1 more part: %d parts." % (
+                     total, k, k - 1, "" if k == 2 else "s", partner, k, partner, k + 1), deg)
+                 if wk.denominator == 1 and wk not in (x, ans) else partner_check(ans - 10, total, k, True),
+                 slip(parts_made(other, k + 1, k), "That uses %d, the total for a %s: {sum}. An angle and its %s make %d°." % (
+                     other, "complement" if other == 90 else "supplement", partner, total), deg)
+                 if wo.denominator == 1 and wo < 180 and wo not in (x, ans) else partner_check(ans + 10, total, k, True)]
         diff = "Medium" if total == 90 or k <= 3 else "Hard"
     check = next(F(v) for v in range(1, total) if (v * k + v == total if mode.endswith("frac") else v + F(v, k) == total))
     if len({o for o, _ in slips} | {deg(ans)}) != 4:
@@ -527,9 +555,9 @@ def differ_by(r, i):
     text = "Two angles are %s. One of them is %s more than the other. What is the %s angle?" % (partner, deg(d), word)
     given = "Two %s angles differ by %s. %s = ?" % (partner, deg(d), word.capitalize())
     other = small if ask_big else big
-    slips = [(deg(other), "%s is the %s angle. The question asks for the %s one." % (deg(other), "smaller" if ask_big else "larger", word)),
-             (deg(F(total, 2)), "%s is half of %d°. That would make the two angles equal, but they differ by %s." % (deg(F(total, 2)), total, deg(d))),
-             (deg(total - d), "This takes %s from %d°. That is both angles without the difference; halve it to get the smaller angle." % (deg(d), total))]
+    slips = [slip("(%d %s %s) ÷ 2" % (total, "−" if ask_big else "+", fx(d)), "That is the %s angle: {sum}. The question asks for the %s one." % ("smaller" if ask_big else "larger", word), deg),
+             slip("%d ÷ 2" % total, "That is half of %d: {sum}. That would make the two angles equal, but they differ by %s." % (total, deg(d)), deg),
+             slip("%d − %s" % (total, fx(d)), "That takes %s from %d: {sum}. That is two smaller angles together; halve it to get the smaller angle." % (deg(d), total), deg)]
     if len({o for o, _ in slips} | {deg(ans)}) != 4:
         raise Bad("dup")
     key = "db%d" % i
@@ -586,11 +614,13 @@ def ratio_angles(r, i):
         ans = one
         other_total = 360 if total == 180 else 180
         wrong_total = F(other_total, n)
-        slips = [(deg(one * parts[-1]), "%s is the largest angle, %d parts. The smallest angle is 1 part." % (deg(one * parts[-1]), parts[-1])),
-                 (deg(wrong_total) if wrong_total.denominator == 1 else deg(ans + 10),
-                  "This shares %d° instead of %d°. These angles make %d° together." % (other_total, total, total)),
-                 (deg(F(total, 3)) if F(total, 3) != one * parts[-1] else deg(ans + 20),
-                  "This shares %d° into 3 equal angles. The angles are not equal: they are in the ratio %s." % (total, ratio))]
+        def one_check(v):
+            return check_it(deg(v), "Check it: if 1 part is %s, the %d parts make %s × %d = %s, not %d." % (fx(v), n, fx(v), n, fx(v * n), total))
+        slips = [slip(parts_made(total, n, parts[-1]), "That is the largest angle, %d parts: {sum}. The smallest angle is 1 part." % parts[-1], deg),
+                 slip("%d ÷ %d" % (other_total, n), "That shares %d instead of %d: {sum}. These angles make %d° together." % (other_total, total, total), deg)
+                 if wrong_total.denominator == 1 else one_check(ans + 10),
+                 slip("%d ÷ 3" % total, "That shares %d into 3 equal angles: {sum}. The angles are not equal: they are in the ratio %s." % (total, ratio), deg)
+                 if F(total, 3) != one * parts[-1] else one_check(ans + 20)]
         layout = "onLine" if mode == "line3" else "aroundPoint"
         coefs = parts
         labels = ["x°" if c == 1 else "%dx°" % c for c in coefs]
@@ -628,10 +658,10 @@ def ratio_angles(r, i):
         given = "Two %s angles, ratio %s. %s = ?" % (where, ratio, word.capitalize())
         other_total = 180 if total == 90 else 90
         wt = F(other_total, n) * parts[want]
-        slips = [(deg(one * parts[1 - want]), "%s is the %s angle. The question asks for the %s one." % (deg(one * parts[1 - want]), "smaller" if want_big else "larger", word)),
-                 (deg(wt) if wt.denominator == 1 and wt != one * parts[1 - want] else deg(ans + 10),
-                  "This shares %d° instead of %d°. %s angles make %d° together." % (other_total, total, where.capitalize(), total)),
-                 (deg(F(total, 2)), "This shares %d° equally. The angles are in the ratio %s, so they are not equal." % (total, ratio))]
+        slips = [slip(parts_made(total, n, parts[1 - want]), "That is the %s angle: {sum}. The question asks for the %s one." % ("smaller" if want_big else "larger", word), deg),
+                 slip(parts_made(other_total, n, parts[want]), "That shares %d instead of %d: {sum}. %s angles make %d° together." % (other_total, total, where.capitalize(), total), deg)
+                 if wt.denominator == 1 and wt != one * parts[1 - want] else partner_check(ans + 10, total, k, want_big),
+                 slip("%d ÷ 2" % total, "That shares %d equally: {sum}. The angles are in the ratio %s, so they are not equal." % (total, ratio), deg)]
         layout = "onLine" if total == 180 else "inRightAngle"
         fig = {"kind": "angles", "layout": layout, "parts": [{"label": "small" if p == 1 else "%d times as big" % p} for p in parts]}
         final = {"kind": "angles", "layout": layout, "parts": [{"label": deg(one * p), "size": float(one * p)} for p in parts]}
@@ -753,10 +783,22 @@ def clock_angle(r, i):
     text = pick(("clk", i), ["What is the smaller angle between the hour hand and the minute hand of a clock at %s?",
                              "Meena looks at the wall clock at %s. What is the smaller angle between its hour hand and its minute hand?"]) % t
     naive = abs(30 * h - 6 * m)
+    naive_made = "%d − %d" % (max(30 * h, 6 * m), min(30 * h, 6 * m))
+    if naive > 180:
+        naive_made = "360 − (%s)" % naive_made
     naive = min(naive, 360 - naive)
-    slips = [(deg(naive) if naive != x else deg(x + 15), "This forgets that the hour hand also moves: in %d minutes it moves %s past the %d." % (m, deg(F(m, 2)), h)),
-             (deg(360 - x), "%s is the bigger angle, the long way round. The question asks for the smaller one." % deg(360 - x)),
-             (deg(x + 5 if x + 5 not in (naive, 360 - x) else x + 10), "Check each hand from 12: the minute hand is at %s and the hour hand at %s." % (deg(min_pos), deg(hour_pos)))]
+
+    def hands_check(v):
+        """Put v back: from one hand, v degrees does not reach the other."""
+        lo, hi = min(hour_pos, min_pos), max(hour_pos, min_pos)
+        where = ("the minute hand is at %d × 6 = %s and the hour hand at %d × 30 + %d ÷ 2 = %s" % (m, fx(min_pos), h, m, fx(hour_pos)))
+        if gap <= 180:
+            return check_it(deg(v), "Check it: %s, and %s + %s = %s, not %s." % (where, fx(lo), fx(v), fx(lo + v), fx(hi)))
+        return check_it(deg(v), "Check it: %s, and %s + %s = %s, not 360 + %s = %s." % (where, fx(hi), fx(v), fx(hi + v), fx(lo), fx(360 + lo)))
+    slips = [slip(naive_made, "That keeps the hour hand on the %d, at %d × 30 = %d, with the minute hand at %d × 6 = %d: {sum}. But in %d minutes the hour hand also moves %s past the %d." % (
+                 h, h, 30 * h, m, 6 * m, m, deg(F(m, 2)), h), deg) if naive != x else hands_check(x + 15),
+             slip("360 − %s" % fx(x), "That is the bigger angle, the long way round: {sum}. The question asks for the smaller one.", deg),
+             hands_check(x + 5 if x + 5 not in (naive, 360 - x) else x + 10)]
     if len({o for o, _ in slips} | {deg(x)}) != 4:
         raise Bad("dup")
     key = "ck%d" % i
@@ -800,9 +842,11 @@ def hand_turn(r, i):
         lines = ["%d ÷ 60 = %s" % (s, fx(mins)), "%s × 6 = %s" % (fx(mins), fx(x))]
         first = "%d seconds is %s minutes, because 60 seconds make a minute." % (s, fx(mins))
         rate = "The minute hand turns 360 degrees in 60 minutes, which is 6 degrees each minute."
-        wrong = [(deg(s // 10) if s // 10 != x else deg(x * 2), "This divides the seconds by 10. Change the seconds to minutes first: %d ÷ 60 = %s." % (s, fx(mins))),
-                 (deg(30 * mins), "This uses 30° a minute, the hour hand's turn in one hour. The minute hand turns 6° a minute."),
-                 (deg(x + 6), "Count again: %s minutes at 6° a minute." % fx(mins))]
+        # s ÷ 10 is always the answer here (6° a minute is s ÷ 10), so that slip cannot be an option:
+        # the hour hand's half a degree a minute is used instead.
+        wrong = [slip("%s ÷ 2" % fx(mins), "That uses half a degree a minute, the hour hand's turn: {sum}. The minute hand turns 6° a minute, and %d seconds is %d ÷ 60 = %s minutes." % (s, s, fx(mins)), deg),
+                 slip("%s × 30" % fx(mins), "That uses 30 a minute: {sum}. But 30° is the hour hand's turn in a whole hour. The minute hand turns 6° a minute.", deg),
+                 check_it(deg(x + 6), "Check it: %s ÷ 6 = %s minutes, but %d seconds is %d ÷ 60 = %s minutes." % (fx(x + 6), fx(F(x + 6, 6)), s, s, fx(mins)))]
     elif mode == "min_min":
         m = r.choice([7, 12, 14, 18, 25, 35, 40, 45])
         x = F(6 * m)
@@ -811,9 +855,10 @@ def hand_turn(r, i):
         lines = ["360 ÷ 60 = 6", "%d × 6 = %s" % (m, fx(x))]
         first = "The minute hand turns all the way round, 360 degrees, in 60 minutes."
         rate = "So it turns 6 degrees each minute."
-        wrong = [(deg(F(m, 2)), "Half a degree a minute is the hour hand. The minute hand turns 6° a minute."),
-                 (deg(30 * m) if 30 * m < 1000 else deg(x + 30), "This uses 30° a minute. The minute hand turns 360° in 60 minutes, which is 6° a minute."),
-                 (deg(x + 6), "Count again: %d minutes at 6° a minute." % m)]
+        wrong = [slip("%d ÷ 2" % m, "That uses half a degree a minute, the hour hand's turn: {sum}. The minute hand turns 6° a minute.", deg),
+                 slip("%d × 30" % m, "That uses 30 a minute: {sum}. The minute hand turns 360° in 60 minutes, which is 6° a minute.", deg) if 30 * m < 1000
+                 else slip("360 − %s" % fx(x), "That is the part of the full turn still to go: {sum}. The hand has already turned %d × 6 = %s." % (m, fx(x)), deg),
+                 check_it(deg(x + 6), "Check it: %s ÷ 6 = %s minutes, not %d." % (fx(x + 6), fx(F(x + 6, 6)), m))]
     elif mode == "hour_hr":
         hh = r.choice([2, 4, 5, 7])
         x = F(30 * hh)
@@ -822,9 +867,9 @@ def hand_turn(r, i):
         lines = ["360 ÷ 12 = 30", "%d × 30 = %s" % (hh, fx(x))]
         first = "The hour hand goes all the way round, 360 degrees, in 12 hours."
         rate = "So it turns 30 degrees each hour."
-        wrong = [(deg(6 * hh), "6° a step is the minute hand's turn each minute. The hour hand turns 30° each hour."),
-                 (deg(360 - x), "This is the angle the long way round. The hand turns forward from 12 to %d." % hh),
-                 (deg(x + 30), "Count the hours again: from 12 to %d is %d hours." % (hh, hh))]
+        wrong = [slip("%d × 6" % hh, "That uses 6 a step, the minute hand's turn each minute: {sum}. The hour hand turns 30° each hour.", deg),
+                 slip("360 − %s" % fx(x), "That is the angle the long way round: {sum}. The hand turns forward from 12 to %d." % hh, deg),
+                 check_it(deg(x + 30), "Check it: %s ÷ 30 = %s hours, but from 12 to %d is %d hours." % (fx(x + 30), fx(F(x + 30, 30)), hh, hh))]
     else:
         m = r.choice([20, 30, 40, 50, 90, 100])
         x = F(m, 2)
@@ -833,9 +878,13 @@ def hand_turn(r, i):
         lines = ["30 ÷ 60 = 1/2", "%d ÷ 2 = %s" % (m, fx(x))]
         first = "The hour hand turns 30 degrees, from one number to the next, in 60 minutes."
         rate = "So each minute it turns half a degree."
-        wrong = [(deg(6 * m) if 6 * m < 400 else deg(x * 4), "6° a minute is the minute hand. The hour hand turns only half a degree a minute."),
-                 (deg(30 * m // 10) if 30 * m // 10 != x else deg(x + 20), "This is not the hour hand's rate. It turns 30° in 60 minutes."),
-                 (deg(x + 5), "Check: %d minutes at half a degree a minute." % m)]
+        def half_check(v):
+            return check_it(deg(v), "Check it: at half a degree a minute, %s° takes %s × 2 = %s minutes, not %d." % (fx(v), fx(v), fx(2 * v), m))
+        assert 30 * m // 10 != x
+        wrong = [slip("%d × 6" % m, "That uses 6 a minute, the minute hand's turn: {sum}. The hour hand turns only half a degree a minute.", deg)
+                 if 6 * m < 400 else half_check(x * 4),
+                 slip("%d ÷ 10 × 30" % m, "That turns 30 every 10 minutes: {sum}. The hour hand takes 60 minutes to turn 30°.", deg),
+                 half_check(x + 5)]
     if len({o for o, _ in wrong} | {deg(x)}) != 4:
         raise Bad("dup")
     key = "ht%d" % i
