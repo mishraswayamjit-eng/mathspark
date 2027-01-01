@@ -5,6 +5,7 @@ import { shuffle } from './shuffle';
 import { getTopicsForGrade } from '@/data/topicTree';
 import { chapterFor, type Chapter, type ChapterQuestion } from './chapters';
 import type { Difficulty } from '@/types';
+import { difficultyForLevel, type PracticeLevel } from './practice/level';
 import {
   LADDER_WINDOW_DAYS,
   computeLadder,
@@ -160,6 +161,15 @@ export async function getNextQuestion(
  * fallback (every question of the pool was answered in the seen window or is already
  * in this lesson, so one is served again). "Pick a chapter" uses it to tell the child
  * once that they have seen every question in the chapter. It changes nothing else.
+ *
+ * `level` ("Pick a level", src/lib/practice/level.ts): the caller has already checked
+ * it (`levelForPractice`). Only questions of that difficulty are served, inside the same
+ * pool (topic, chapter, usable rows, source switches and ranking, the seen window). The
+ * difficulty is fixed, so nothing moves it: no mastery mix, no confidence nudge, no
+ * streak rule, and no topic ladder (`ladder` is null). Never a repeat: when the level
+ * has no question left that was not seen in the window or in this lesson, the pick is
+ * null and `levelRunOut` is true (the practice screen then offers the next level up or
+ * Mixed). Without `level` nothing changes.
  */
 export async function getNextQuestionWithLadder(
   studentId: string,
@@ -168,7 +178,10 @@ export async function getNextQuestionWithLadder(
   subTopicKey: string = '',
   confidence?: 'low' | 'high',
   chapter: Chapter | null = null,
+  level: PracticeLevel | null = null,
 ) {
+  // "Pick a level": the one difficulty this session keeps to, or null (Mixed).
+  const pinned: Difficulty | null = level ? difficultyForLevel(level) : null;
   // The chapter to keep to: only with a topic key, as the caller checked.
   const inChapter: ((q: ChapterQuestion) => boolean) | null =
     chapter && subTopicKey
@@ -227,7 +240,14 @@ export async function getNextQuestionWithLadder(
     // Parallel DB reads. The topic is read whole but light (three short
     // columns), so a topic of any size is reached; full rows are fetched below
     // only for the questions that can be served now.
-    const lightWhere = { topicId, ...inKey, ...USABLE_QUESTION_FILTER, ...aiSourceFilter() };
+    const lightWhere = {
+      topicId,
+      ...inKey,
+      ...USABLE_QUESTION_FILTER,
+      ...aiSourceFilter(),
+      // "Pick a level": only that difficulty is read (and checked again on the full rows).
+      ...(pinned ? { difficulty: pinned } : {}),
+    };
     const [lightPool, sessionAttempts, progress, misconceptionAttempts] = await Promise.all([
       // On the chapter path the read also takes the two text columns the classifier needs.
       inChapter
@@ -275,7 +295,8 @@ export async function getNextQuestionWithLadder(
     for (const a of sessionAttempts) seenBefore.add(a.questionId);
     let candidateIds = poolIds.filter((id) => !seenBefore.has(id));
     if (candidateIds.length === 0) {
-      if (!allowRepeats) return null;
+      // A pinned level never serves a question again: the level has run out.
+      if (!allowRepeats || pinned) return null;
       const inLesson = new Set<string>(clientExcludeIds);
       candidateIds = poolIds.filter((id) => !inLesson.has(id));
       servedAgain = true;
@@ -287,7 +308,7 @@ export async function getNextQuestionWithLadder(
             where: { id: { in: candidateIds }, ...USABLE_QUESTION_FILTER, ...aiSourceFilter() },
           })
         : [];
-    const allQuestions = fetchedQuestions.filter(belongs);
+    const allQuestions = fetchedQuestions.filter((q) => belongs(q) && (!pinned || q.difficulty === pinned));
 
     // Compute boosted subTopics (3+ misconception attempts → higher priority)
     const subTopicMiscCounts = new Map<string, number>();
@@ -308,6 +329,17 @@ export async function getNextQuestionWithLadder(
       ...clientExcludeIds,
     ]);
     const available = allQuestions.filter((q) => !seenIds.has(q.id));
+
+    // "Pick a level": the difficulty is fixed. No mastery mix, no confidence nudge, no
+    // streak rule, no other difficulty, and never a repeat.
+    if (pinned) {
+      if (available.length === 0) return null;
+      if (boostedSubTopics.size > 0) {
+        const boosted = available.filter((q) => boostedSubTopics.has(q.subTopic));
+        if (boosted.length > 0) return pickBest(boosted);
+      }
+      return pickBest(available);
+    }
 
     // Streak/difficulty is a *today-only* signal. Attempts without a createdAt
     // (unit-test fixtures) are treated as today so test behaviour is unchanged.
@@ -433,11 +465,11 @@ export async function getNextQuestionWithLadder(
       // topic still has unseen questions.
       for (const k of ordered) {
         const q = await pickForSubtopic(k, false);
-        if (q) return { question: q, ladder: null, servedAgain: false }; // first sub-topic with an unseen question wins
+        if (q) return { question: q, ladder: null, servedAgain: false, levelRunOut: false }; // first sub-topic with an unseen question wins
       }
       for (const k of ordered) {
         const q = await pickForSubtopic(k);
-        if (q) return { question: q, ladder: null, servedAgain };
+        if (q) return { question: q, ladder: null, servedAgain, levelRunOut: false };
       }
       // Every sub-topic exhausted → fall through to whole-pool (original behavior).
     }
@@ -512,6 +544,20 @@ export async function getNextQuestionWithLadder(
       (a) => belongs(a.questionId, a.question.subTopic, a.question.nodeId) && (!chapterIds || chapterIds.has(a.questionId)),
     );
 
+    // "Pick a level": the topic's (or chapter's) questions of that difficulty only, not
+    // seen in the rolling window nor in this lesson. The ladder does not apply (the child
+    // chose the difficulty) and nothing is served again: an empty level has run out.
+    if (pinned) {
+      const seenHere = new Set<string>(clientExcludeIds);
+      for (const a of topicAttempts) {
+        if (!a.createdAt || new Date(a.createdAt) >= seenWindowStart) seenHere.add(a.questionId);
+      }
+      const fresh = pool.filter((q) => q.difficulty === pinned && !seenHere.has(q.id));
+      const chosenAtLevel = pickBest(fresh);
+      const atLevel = chosenAtLevel ? await prisma.question.findUnique({ where: { id: chosenAtLevel.id } }) : null;
+      return { question: atLevel, ladder: null, servedAgain: false, levelRunOut: atLevel === null };
+    }
+
     // "Already doing well": the child's last 10 answers in this grade before
     // they began this topic (or up to now, if they have not begun). Fixed once
     // the topic is begun, so the starting step does not move under the child.
@@ -553,12 +599,12 @@ export async function getNextQuestionWithLadder(
       tiers = ladderTiers(plan, pool.filter((q) => !inLesson.has(q.id)));
       servedAgain = true;
     }
-    if (tiers.length === 0) return { question: null, ladder: null, servedAgain: false }; // truly exhausted
+    if (tiers.length === 0) return { question: null, ladder: null, servedAgain: false, levelRunOut: false }; // truly exhausted
 
     const chosen = pickBest(tiers[0]);
     const question = chosen ? await prisma.question.findUnique({ where: { id: chosen.id } }) : null;
     if (!question) return null;
-    return { question, ladder: withServedQuestion(plan.info, isRealExamSource(question.source)), servedAgain };
+    return { question, ladder: withServedQuestion(plan.info, isRealExamSource(question.source)), servedAgain, levelRunOut: false };
   }
 
   if (gradeMatch && subTopicKey && process.env.TOPIC_LADDER !== 'off') {
@@ -576,5 +622,11 @@ export async function getNextQuestionWithLadder(
 
   // ch-series, focused path without a ladder, and safety fallback
   const question = await pickForSubtopic(subTopicKey);
-  return { question, ladder: null, servedAgain: question ? servedAgain : false };
+  return {
+    question,
+    ladder: null,
+    servedAgain: question ? servedAgain : false,
+    // A pinned level with nothing left to serve: the level has run out (never a repeat).
+    levelRunOut: pinned !== null && !question,
+  };
 }

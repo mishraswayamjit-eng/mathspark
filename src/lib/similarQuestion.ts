@@ -1,6 +1,7 @@
 import { prisma, USABLE_QUESTION_FILTER, aiSourceFilter } from './db';
 import { TOPIC_TREE } from '@/data/topicTree';
 import { matchesSubTopicKey } from './sharedUtils';
+import { difficultyForLevel, type PracticeLevel } from './practice/level';
 
 type Difficulty = 'Easy' | 'Medium' | 'Hard';
 const DIFFICULTIES: Difficulty[] = ['Easy', 'Medium', 'Hard'];
@@ -11,6 +12,12 @@ export interface FindSimilarParams {
   topicId:    string;
   difficulty: string;
   wasCorrect: boolean;
+  /**
+   * "Pick a level": the session keeps to this level (already checked by
+   * `levelForPractice`), so the similar question is of that difficulty only: no step
+   * up or down, and no "any difficulty" fallback. Absent or null: as before.
+   */
+  level?: PracticeLevel | null;
 }
 
 type QuestionRow = Awaited<ReturnType<typeof prisma.question.findMany>>[number];
@@ -57,12 +64,14 @@ function topicKeysFor(topicId: string, subTopic: string): string[] {
  * Difficulty:
  *  - the child missed it  → the same level or one easier (reinforce)
  *  - the child got it     → the same level or one harder (stretch)
+ *  - a pinned level ("Pick a level") → that level only, with no fallback to another
  */
 export async function findSimilarQuestion(
   params: FindSimilarParams,
   excludeIds: string[],
 ) {
   const { questionId, subTopic, topicId, difficulty, wasCorrect } = params;
+  const pinned = params.level ? difficultyForLevel(params.level) : null;
 
   // Always leave out the question just answered.
   const excluded = Array.from(new Set<string>([questionId, ...excludeIds]));
@@ -71,7 +80,7 @@ export async function findSimilarQuestion(
   const origIdx = found === -1 ? 1 : found;
   const lo = wasCorrect ? origIdx : Math.max(origIdx - 1, 0);
   const hi = wasCorrect ? Math.min(origIdx + 1, 2) : origIdx;
-  const allowedDiff: string[] = DIFFICULTIES.slice(lo, hi + 1);
+  const allowedDiff: string[] = pinned ? [pinned] : DIFFICULTIES.slice(lo, hi + 1);
 
   const base = {
     id: { notIn: excluded },
@@ -107,7 +116,7 @@ export async function findSimilarQuestion(
     })).filter(sameNode);
     const atLevel = siblings.filter((q) => allowedDiff.indexOf(q.difficulty) !== -1);
     if (atLevel.length > 0) return pickRandom(atLevel);
-    if (siblings.length > 0) return pickRandom(siblings);
+    if (siblings.length > 0 && !pinned) return pickRandom(siblings);
     // A label that names no topic must not be used to find "the same concept".
     if (keys.length === 0 && /^grade\d+$/.test(topicId)) return null;
   }
@@ -147,7 +156,7 @@ export async function findSimilarQuestion(
   );
   const inTopicAtLevel = inTopic.filter((q) => allowedDiff.indexOf(q.difficulty) !== -1);
   if (inTopicAtLevel.length > 0) return pickRandom(inTopicAtLevel);
-  if (inTopic.length > 0) return pickRandom(inTopic);
+  if (inTopic.length > 0 && !pinned) return pickRandom(inTopic);
 
   if (sameChapter.length > 0) return pickRandom(sameChapter);
   return null;

@@ -20,6 +20,7 @@ import type { WhatsNextSuggestion } from '@/lib/whatsNext';
 import type { QuestionResult } from './constants';
 import { sessionEndLine, sessionScore } from './helpLadder';
 import { dailyXpCapLine } from '@/lib/xpCapNote';
+import type { LevelOffer } from '@/lib/practice/level';
 
 // The full-screen moments of a practice session that are not a question:
 // the start of the review round, the end of the session, and the screens for
@@ -83,6 +84,10 @@ export function SessionEndScreen({
   chapterName,
   chapterAllSeen = false,
   anotherChapterHref,
+  levelName,
+  levelRunOut = false,
+  levelOffers,
+  onPickLevel,
 }: {
   /** The lesson's answers, in order (first answers only: the graded ones). */
   results: QuestionResult[];
@@ -116,6 +121,14 @@ export function SessionEndScreen({
   chapterAllSeen?: boolean;
   /** Back to the topic page's chapter list. Left out: no "Another chapter" button. */
   anotherChapterHref?: string;
+  /** The level the lesson kept to, when the child picked one ("Pick a level"), e.g. "Hard". */
+  levelName?: string;
+  /** The picked level has no new questions left: a kind note says so. */
+  levelRunOut?: boolean;
+  /** Level changes to offer ("Try Hard next", "Back to Mixed"). Left out or empty: none. */
+  levelOffers?: LevelOffer[];
+  /** Starts practice at the chosen level (null is Mixed). */
+  onPickLevel?: (offer: LevelOffer) => void;
 }) {
   const [showShare, setShowShare] = useState(false);
   const score = sessionScore(results);
@@ -182,6 +195,7 @@ export function SessionEndScreen({
               <p className={`text-label font-bold ${topicId ? topicClasses(topicId).scope : ''}`} style={END_TOPIC_COLOUR}>{topicName}</p>
             ) : null}
             {chapterName ? <p className="text-label font-bold text-ink-muted" data-testid="session-end-chapter">{chapterName}</p> : null}
+            {levelName ? <p className="text-label font-bold text-ink-muted" data-testid="session-end-level">{levelName} questions</p> : null}
             <p className="text-body font-bold text-ink">{line}</p>
           </div>
 
@@ -220,7 +234,21 @@ export function SessionEndScreen({
             </Note>
           ) : null}
 
+          {levelRunOut && levelName ? (
+            <Note sparky="kind" sparkySize={56} title={`You've done every ${levelName} question here for now!`}>
+              <span data-testid="session-end-level-done">{LEVEL_RUN_OUT_LINE}</span>
+            </Note>
+          ) : null}
+
           <div className="w-full grid gap-3">
+            {/* A level that has run out: its ways on come first. */}
+            {levelRunOut && levelOffers && onPickLevel
+              ? levelOffers.map((offer) => (
+                  <Button key={offer.level ?? 'mixed'} variant="secondary" full icon="practise" onClick={() => onPickLevel(offer)}>
+                    {offer.label}
+                  </Button>
+                ))
+              : null}
             {/* The next-step card carries the screen's one main button when it is there. */}
             <Button variant={hasNextCard || onJourney ? 'secondary' : 'primary'} full icon="replay" onClick={onPractiseAgain}>
               Practise again
@@ -230,6 +258,13 @@ export function SessionEndScreen({
                 Another chapter
               </Button>
             ) : null}
+            {!levelRunOut && levelOffers && onPickLevel
+              ? levelOffers.map((offer) => (
+                  <Button key={offer.level ?? 'mixed'} variant="secondary" full icon="practise" onClick={() => onPickLevel(offer)}>
+                    {offer.label}
+                  </Button>
+                ))
+              : null}
             <Button variant="secondary" full icon="home" href={homeHref}>
               Back to Home
             </Button>
@@ -242,6 +277,38 @@ export function SessionEndScreen({
         </div>
       </div>
     </WidePage>
+  );
+}
+
+/** The kind line when a picked level has no new questions left (both screens say the same). */
+export const LEVEL_RUN_OUT_LINE =
+  "Brilliant work. There are no new ones at this level right now, so let's try another way to practise.";
+
+/**
+ * A picked level has no new questions left before the lesson could start ("Pick a
+ * level"): say so kindly and offer the next level up or Mixed, never the same questions again.
+ */
+export function LevelRunOutScreen({
+  levelName,
+  offers,
+  onPick,
+}: {
+  levelName: string;
+  offers: LevelOffer[];
+  onPick: (offer: LevelOffer) => void;
+}) {
+  return (
+    <div className="flex flex-col justify-center min-h-screen px-4 gap-3 bg-paper" data-testid="level-run-out">
+      <EmptyState mood="kind" title={`You've done every ${levelName} question here for now!`} line={LEVEL_RUN_OUT_LINE} />
+      {offers.map((offer, i) => (
+        <Button key={offer.level ?? 'mixed'} variant={i === 0 ? 'primary' : 'secondary'} full icon="practise" onClick={() => onPick(offer)}>
+          {offer.label}
+        </Button>
+      ))}
+      <Button variant="secondary" full href="/practice">
+        Back to practice
+      </Button>
+    </div>
   );
 }
 
