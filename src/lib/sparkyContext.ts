@@ -52,7 +52,7 @@ export interface ScreenContext {
 }
 
 /** The most `shownLines` a screen sends (the chat route keeps the same limit). */
-export const SCREEN_LINES_MAX = 8;
+export { SCREEN_LINES_MAX } from '@/lib/screenLinesMax';
 
 let current: ScreenContext | null = null;
 const listeners = new Set<() => void>();
