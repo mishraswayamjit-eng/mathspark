@@ -27,39 +27,48 @@ import { teachFor } from '@/lib/teach/lookup';
 import { BORROWED_CHAPTERS, borrowedChapters } from '@/lib/living/borrowed';
 import { DEFAULT_LIVING_GRADES } from '@/lib/living/grades';
 import { numbersIn } from '@/lib/living/lessonParts';
-import { BOARDS, LIVING_NODES, boardOf, livingLessonFor, livingServesNode } from '@/lib/living/registry';
+import { g4GateProblems } from '@/lib/living/g4Gate';
+import { BOARDS, LIVING_NODES, boardOf, livingLessonFor, livingLessonInChapter, livingServesNode } from '@/lib/living/registry';
 import type { AvailabilityFile } from '@/lib/livingAvailability';
 import { censusQuestions, censusTable, type CensusQuestion, type TopicCensus } from '../../../scripts/living/census';
 import { buildAvailability } from '../../../scripts/living/availability';
 import { classify } from '../../../scripts/living/classify';
 import { BEGIN, END, censusMarkdown } from '../../../scripts/living/report';
 
-/** Served per topic with Grade 4 open, 31 Dec 2026 (branch lm-g4-plan from world at 6df0bf8). */
+/**
+ * Served per topic with Grade 4 open, re-measured 1 Jan 2027 with the Grade 4 gate
+ * (src/lib/living/g4Gate.ts: Grade 4 words, no negative numbers, a hand-back has at least
+ * two steps of working, the place board never animates only the last sum). The gate was a
+ * deliberate cut from the 31 Dec 2026 count (1,107) to 947 (and 2 more when a fraction turned
+ * into a decimal first counted as worked out); the place and ladder extensions and the
+ * gr5_operations1 borrowing for Time, Data and Counting of the same round brought it to 977.
+ * Raise a floor when it grows; lower one only with a gate change like that one, said here.
+ */
 const FLOORS: Record<string, number> = {
-  gr4_numbers: 64,
+  gr4_numbers: 55,
   gr4_factors: 81,
   gr4_fractions: 89,
-  gr4_operations: 168,
-  gr4_decimals: 65,
-  gr4_units: 47,
-  gr4_algebra: 73,
-  gr4_equations: 109,
-  gr4_puzzles: 17,
-  gr4_sequences: 65,
-  gr4_time: 0,
-  gr4_angles: 61,
-  gr4_triangles: 55,
-  gr4_quads: 76,
-  gr4_circle: 31,
-  gr4_data: 8,
+  gr4_operations: 132,
+  gr4_decimals: 36,
+  gr4_units: 32,
+  gr4_algebra: 71,
+  gr4_equations: 99,
+  gr4_puzzles: 13,
+  gr4_sequences: 57,
+  gr4_time: 5,
+  gr4_angles: 54,
+  gr4_triangles: 46,
+  gr4_quads: 62,
+  gr4_circle: 25,
+  gr4_data: 17,
   gr4_squares: 27,
   gr4_ratio: 32,
-  gr4_ages: 34,
-  gr4_counting: 5,
+  gr4_ages: 31,
+  gr4_counting: 13,
 };
 
-/** Grade 4 served with Grade 4 open: the plan's measured total. */
-const TOTAL_FLOOR = 1107;
+/** Grade 4 served with Grade 4 open (1 Jan 2027, with the Grade 4 gate). */
+const TOTAL_FLOOR = 977;
 
 const OPEN = [4, 5] as const;
 const DOC = path.join(process.cwd(), 'design', 'living-maths', 'G4-CENSUS.md');
@@ -145,9 +154,11 @@ describe('Living Maths census, Grade 4', () => {
       expect(board?.board, q.id).toBe(q.board);
       expect(board ? board.problems(lesson.scene) : ['no board'], q.id).toEqual([]);
       // Borrowing changes only which boards are tried: the scene is exactly what the Grade 5
-      // chapter's boards make for this lesson and keyed answer (where the keyed-answer match lives).
-      const own = livingLessonFor(chapter, q.id, q.beats, q.keyed, [5]);
+      // chapter's boards make for this lesson and keyed answer (where the keyed-answer match lives),
+      // with the Grade 4 gate on top.
+      const own = livingLessonInChapter(chapter, q.id, q.beats, q.keyed, { grade4: true });
       expect(own, q.id).toEqual(lesson);
+      expect(g4GateProblems(lesson, q.beats), q.id).toEqual([]);
       // And no Grade 4 scene is served without Grade 4 open.
       expect(livingLessonFor(q.node, q.id, q.beats, q.keyed, [5]), q.id).toBeNull();
       checked++;

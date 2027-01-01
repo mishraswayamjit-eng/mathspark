@@ -16,7 +16,9 @@
  * LIVING_GRADES, read by `livingGrades()`; a caller may pass the grades instead).
  * Grade 5 chapters are the boards' own. A Grade 4 topic borrows the boards of the
  * Grade 5 chapter(s) in ./borrowed.ts: that changes only which boards are tried,
- * never a truth check or the keyed-answer match.
+ * never a truth check or the keyed-answer match. A Grade 4 scene must also pass the
+ * Grade 4 gate (./g4Gate.ts: Grade 4 words, no numbers below zero, enough working
+ * before a hand-back, not just a last sum), which only ever takes scenes away.
  */
 
 import type { TeachBeat } from '@/lib/teach/types';
@@ -27,6 +29,7 @@ import { FLOW_NODES, livingFromLesson, livingGrades } from './fromLesson';
 import { gradeOfNode, livingOpenTo } from './grades';
 import { borrowedChapters } from './borrowed';
 import { sceneProblems } from './sceneChecks';
+import { g4GateProblems } from './g4Gate';
 import { ledgerLogic } from './ledger';
 import { barLogic } from './bar';
 import { journeyLogic } from './journey';
@@ -113,14 +116,25 @@ export function livingServesNode(node: string, grades: readonly number[] = livin
   return boardChaptersFor(node, grades).length > 0;
 }
 
-/** The Living lesson in one chapter, from the first of its boards that can make one. */
-function lessonInChapter(chapter: string, questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson | null {
+/**
+ * The Living lesson in one chapter, from the first of its boards that can make one. With
+ * `grade4`, a board's lesson must also pass the Grade 4 gate (./g4Gate.ts), else the chapter's
+ * next board is tried.
+ */
+export function livingLessonInChapter(
+  chapter: string,
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+  opts: { grade4?: boolean } = {},
+): LivingLesson | null {
   for (const b of BOARDS) {
     if (!b.nodes.has(chapter)) continue;
     const lesson = b.fromLesson(questionId, beats, correctOptionText, chapter);
     if (!lesson) continue;
     // Every board checks its own scenes; this is the last word before a child sees one.
     if (b.problems(lesson.scene).length > 0) continue;
+    if (opts.grade4 && g4GateProblems(lesson, beats).length > 0) continue;
     return lesson;
   }
   return null;
@@ -138,8 +152,9 @@ export function livingLessonWithChapter(
   correctOptionText: string,
   grades: readonly number[] = livingGrades(),
 ): { lesson: LivingLesson; chapter: string } | null {
+  const grade4 = gradeOfNode(node) === 4;
   for (const chapter of boardChaptersFor(node, grades)) {
-    const lesson = lessonInChapter(chapter, questionId, beats, correctOptionText);
+    const lesson = livingLessonInChapter(chapter, questionId, beats, correctOptionText, { grade4 });
     if (lesson) return { lesson, chapter };
   }
   return null;

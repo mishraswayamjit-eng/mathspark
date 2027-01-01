@@ -30,11 +30,15 @@ import { censusQuestions, type CensusQuestion } from '../../../scripts/living/ce
 const OPEN = [4, 5] as const;
 const TOPICS = ['gr4_algebra', 'gr4_puzzles', 'gr4_numbers', 'gr4_operations', 'gr4_decimals'];
 
-/** Grade 4-only place scenes per topic, measured 31 Dec 2026 (raise when it grows; never lower). */
+/**
+ * Grade 4-only place scenes per topic (raise when it grows). Re-measured 1 Jan 2027 with the
+ * Grade 4 gate (src/lib/living/g4Gate.ts): decimals fell from 10 to 2 because most of them only
+ * added up an answer the lesson had already worked out (the gate's last-step rule).
+ */
 const GRADE4_ONLY_FLOORS: Record<string, number> = {
   gr4_numbers: 13,
   gr4_operations: 22,
-  gr4_decimals: 10,
+  gr4_decimals: 2,
 };
 
 const d = (s: string) => parseDec(s) as Dec;

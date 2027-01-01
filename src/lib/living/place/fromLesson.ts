@@ -48,6 +48,7 @@ import { buildShareScene, buildTableScene } from './divide';
 import { decStr, digitsOf, eq, fromInt, isWhole, parseDec, shift, sub, add, mul, type Dec } from './num';
 import type { PlaceScene } from './types';
 import { isGrade4Question } from '../expr/grade4';
+import { g4GateProblems } from '../g4Gate';
 
 /** Chapters (topic-tree nodes) this board serves. */
 export const PLACE_NODES: ReadonlySet<string> = new Set([
@@ -137,19 +138,43 @@ export function placeFromLesson(
   const keyed = keyedNumber(correctOptionText);
   if (!keyed || mentionsMillions(beats)) return null;
   const answered = answeredAt(beats);
-  return (
-    chartLesson(questionId, beats, keyed, answered)
-    ?? answerLineLesson(questionId, beats, keyed, answered)
-    ?? handBackLesson(questionId, beats, keyed, answered)
-    ?? pickLesson(questionId, beats, keyed, answered)
-    ?? mostLesson(questionId, beats, keyed, answered)
-    ?? arrangeLesson(questionId, beats, keyed, answered)
-    ?? extremeLesson(questionId, beats, keyed, answered)
-    ?? chartLesson(questionId, beats, keyed, answered, { worthLabels: true })
-    ?? zeroLesson(questionId, beats, keyed, answered)
-    ?? moreAnswerLesson(questionId, beats, keyed, answered)
-    ?? (isGrade4Question(questionId) ? grade4Lesson(questionId, beats, keyed, answered) : null)
+  const ways: Array<() => LivingLesson<PlaceScene> | null> = [
+    () => chartLesson(questionId, beats, keyed, answered),
+    () => answerLineLesson(questionId, beats, keyed, answered),
+    () => handBackLesson(questionId, beats, keyed, answered),
+    () => pickLesson(questionId, beats, keyed, answered),
+    () => mostLesson(questionId, beats, keyed, answered),
+    () => arrangeLesson(questionId, beats, keyed, answered),
+    () => extremeLesson(questionId, beats, keyed, answered),
+    () => chartLesson(questionId, beats, keyed, answered, { worthLabels: true }),
+    () => zeroLesson(questionId, beats, keyed, answered),
+    () => moreAnswerLesson(questionId, beats, keyed, answered),
+  ];
+  if (!isGrade4Question(questionId)) {
+    for (const way of ways) {
+      const lesson = way();
+      if (lesson) return lesson;
+    }
+    return null;
+  }
+  // Grade 4 (Release 4.1): the first way whose lesson a Grade 4 child may see (../g4Gate.ts). A
+  // way that animates only the lesson's last sum, or hands back too soon, gives the next way its
+  // turn (the Grade 4 shapes below teach the question's own sum: "98 + 47" in columns, not "130 +
+  // 15"). Grade 5 ids never come here, so every Grade 5 scene stays exactly as it was.
+  ways.push(
+    () => smallSumLesson(questionId, beats, keyed, answered),
+    () => digitSumOfLesson(questionId, beats, keyed, answered),
+    () => chartLesson(questionId, beats, keyed, answered, { worthLabels: true, grade4: true }),
+    () => arrangeG4Lesson(questionId, beats, keyed, answered),
+    () => mostG4Lesson(questionId, beats, keyed, answered),
+    () => changeLesson(questionId, beats, keyed, answered),
+    () => givenSumLesson(questionId, beats, keyed, answered),
   );
+  for (const way of ways) {
+    const lesson = way();
+    if (lesson && g4GateProblems(lesson, beats).length === 0) return lesson;
+  }
+  return null;
 }
 
 // ── 1. The chart ─────────────────────────────────────────────────────────────
@@ -605,13 +630,30 @@ function seatLabel(text: string, digits: Array<{ digit: number; place: number }>
   });
 }
 
-function grade4Lesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
-  return smallSumLesson(questionId, beats, keyed, answered)
-    ?? digitSumOfLesson(questionId, beats, keyed, answered)
-    ?? chartLesson(questionId, beats, keyed, answered, { worthLabels: true, grade4: true })
-    ?? arrangeG4Lesson(questionId, beats, keyed, answered)
-    ?? mostG4Lesson(questionId, beats, keyed, answered)
-    ?? changeLesson(questionId, beats, keyed, answered);
+/**
+ * The question's own sum, Grade 4: the lesson's first given line is one column sum with "?" for
+ * the answer ("12.1212 + 17.005 = ?", "0.0357 × 100 = ?"), the line is true with the keyed
+ * answer put in (parseArith checks it), and the lesson works before it answers. The scene works
+ * that sum in columns (or slides it) from the question's own numbers and ends on the key; the
+ * lesson's own route to the same answer (tens and ones, rounding) is what it replaces.
+ */
+function givenSumLesson(questionId: string, beats: TeachBeat[], keyed: Dec, answered: number): LivingLesson<PlaceScene> | null {
+  if (answered < 0) return null;
+  const given = writesOf(beats).find((w) => {
+    const op = beats[w.beat].board?.[w.op];
+    return !!op && op.op === 'write' && op.tone === 'given';
+  });
+  if (!given || given.beat > answered) return null;
+  const m = /^(.+?)\s*=\s*\?\s*$/.exec(given.text.replace(/\s+/g, ' ').trim());
+  if (!m) return null;
+  const a = parseArith(`${m[1]} = ${decStr(keyed)}`);
+  if (!a) return null;
+  // A slide (× or ÷ by 10, 100, 1000; parseArith allows ÷ only by those) or a column sum.
+  const slide = a.op === '÷' || (a.op === '×' && a.terms.length === 2 && a.terms.some((t) => (powerOfTen(t) ?? 0) > 0));
+  if (!slide && (a.op === '÷' || !columnable(a.op, a.terms))) return null;
+  const scene = sceneFor(questionId, a, 'answer');
+  if (!sound(scene) || !eq(parseDec(scene.answer.value) as Dec, keyed)) return null;
+  return assembleLesson(beats, scene, { beat: given.beat, op: given.op + 1 });
 }
 
 /** A list of plain numbers: "0.5, 0.05, 0.55, 0.505", "0.007    0.07    7.07    0.70", "0.5 or 0.05". */

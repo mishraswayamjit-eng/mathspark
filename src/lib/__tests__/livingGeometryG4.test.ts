@@ -101,12 +101,14 @@ describe('every Grade 4 question of Angles, Triangles, Quadrilaterals and Circle
     expect(offenders).toEqual([]);
   });
 
-  it('serves at least what this round measured (31 Dec 2026)', () => {
-    expect(served.gr4_angles).toBeGreaterThanOrEqual(59);
-    expect(served.gr4_triangles).toBeGreaterThanOrEqual(55);
-    expect(served.gr4_quads).toBeGreaterThanOrEqual(75);
-    expect(served.gr4_circle).toBeGreaterThanOrEqual(31);
-    expect(added).toBeGreaterThanOrEqual(76);
+  // Re-measured 1 Jan 2027 with the Grade 4 gate (src/lib/living/g4Gate.ts), which refuses a
+  // hand-back after a single calculation: 59/55/75/31 and 76 added on 31 Dec 2026 before it.
+  it('serves at least what was measured with the Grade 4 gate (1 Jan 2027)', () => {
+    expect(served.gr4_angles).toBeGreaterThanOrEqual(52);
+    expect(served.gr4_triangles).toBeGreaterThanOrEqual(46);
+    expect(served.gr4_quads).toBeGreaterThanOrEqual(61);
+    expect(served.gr4_circle).toBeGreaterThanOrEqual(25);
+    expect(added).toBeGreaterThanOrEqual(60);
   });
 });
 

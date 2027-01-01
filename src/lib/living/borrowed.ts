@@ -16,6 +16,11 @@
  *
  * Order matters: the first chapter that makes a scene wins. A topic with no fitting Grade 5
  * chapter lists the nearest ones; the census shows how little they serve.
+ *
+ * Time, Data and Counting also borrow gr5_operations1 (1 Jan 2027): there a lesson whose whole
+ * working is one expression (days in a holiday, an average, fence posts) plays on the
+ * order-of-operations board. Other topics were tried the same way and left out: the scenes were
+ * true but often not the topic's own method ("180 − 90 − 50 − 8" for an angle).
  */
 
 export const BORROWED_CHAPTERS: Readonly<Record<string, readonly string[]>> = {
@@ -29,16 +34,16 @@ export const BORROWED_CHAPTERS: Readonly<Record<string, readonly string[]>> = {
   gr4_equations: ['gr5_equations'],
   gr4_puzzles: ['gr5_bodmas', 'gr5_operations2', 'gr5_mixed'],
   gr4_sequences: ['gr5_sequences', 'gr5_placevalue'],
-  gr4_time: ['gr5_measurement'],
+  gr4_time: ['gr5_measurement', 'gr5_operations1'],
   gr4_angles: ['gr5_angles'],
   gr4_triangles: ['gr5_triangles', 'gr5_angles'],
   gr4_quads: ['gr5_area', 'gr5_angles'],
   gr4_circle: ['gr5_area', 'gr5_angles'],
-  gr4_data: ['gr5_mixed', 'gr5_percentage'],
+  gr4_data: ['gr5_mixed', 'gr5_percentage', 'gr5_operations1'],
   gr4_squares: ['gr5_squares'],
   gr4_ratio: ['gr5_variation'],
   gr4_ages: ['gr5_operations1', 'gr5_equations', 'gr5_mixed'],
-  gr4_counting: ['gr5_counting'],
+  gr4_counting: ['gr5_counting', 'gr5_operations1'],
 };
 
 /** The chapters a topic borrows, or an empty list (a board's own chapter, or a topic with none). */
