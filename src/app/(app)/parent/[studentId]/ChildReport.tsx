@@ -12,6 +12,7 @@ import Panes from '@/components/ui/Panes';
 import SectionTitle from '@/components/ui/SectionTitle';
 import MasteryDots from '@/components/ui/MasteryDots';
 import TopicSticker from '@/components/ui/TopicSticker';
+import { CHATS_TITLE, REPORT_CHATS_BUTTON, reportChatsLine } from '@/lib/parent/childChats';
 
 // A child's progress report for their parent (Notebook look, calm: no tilt,
 // no doodles). Presentational: page.tsx fetches the report and passes it in;
@@ -153,9 +154,11 @@ export interface ChildReportProps {
   data: ReportData;
   /** The exam goal form (page.tsx passes <ExamGoalForm />). */
   examGoal: ReactNode;
+  /** Where the child's Sparky chats are read (src/lib/parent/childChats.ts); no card without it. */
+  chatsLink?: string;
 }
 
-export default function ChildReport({ data, examGoal }: ChildReportProps) {
+export default function ChildReport({ data, examGoal, chatsLink }: ChildReportProps) {
   const [copied,  setCopied]  = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
 
@@ -358,6 +361,19 @@ export default function ChildReport({ data, examGoal }: ChildReportProps) {
           </ul>
         )}
       </Card>
+
+      {/* ── Sparky chats (read only) ─────────────────────────────────────── */}
+      {chatsLink ? (
+        <Card as="section" pad="lg" aria-label={CHATS_TITLE} className="min-w-0">
+          <SectionTitle as="h2" size="title" icon="chat">{CHATS_TITLE}</SectionTitle>
+          <p className="text-label text-ink-muted mt-1">{reportChatsLine(student.name)}</p>
+          <div className="mt-3">
+            <Button variant="secondary" full href={chatsLink} icon="chat" iconEnd="arrow-right">
+              {REPORT_CHATS_BUTTON}
+            </Button>
+          </div>
+        </Card>
+      ) : null}
 
       {examGoal}
 

@@ -12,6 +12,7 @@ import ChildReport, { type ReportData } from './ChildReport';
 import ReportSkeleton from './ReportSkeleton';
 import ExamGoalForm from './ExamGoalForm';
 import { displayName } from '@/lib/displayName';
+import { chatsHref } from '@/lib/parent/childChats';
 
 // ─── Page ──────────────────────────────────────────────────────────────────────
 // A child's progress report for the parent account the child was added to. The
@@ -97,6 +98,7 @@ export default function ParentDashboardPage() {
     >
       <ChildReport
         data={data}
+        chatsLink={chatsHref(studentId)}
         examGoal={<ExamGoalForm key={lock.opened} studentId={studentId} childName={student.name} onLocked={() => { setData(null); relock(); }} />}
       />
     </ParentFrame>

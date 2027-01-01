@@ -34,6 +34,12 @@ import ExamGoalForm from '../../parent/[studentId]/ExamGoalForm';
 import EmptyState from '@/components/ui/EmptyState';
 import ParentError from '../../parent/error';
 import PricingView from '../../../(marketing)/pricing/PricingView';
+import { ChatList, ChatTranscript, ChatsLayout, ChatsSkeleton } from '../../parent/[studentId]/chats/ChatsView';
+import {
+  CHATS_NOT_NOW_LINE, chatsHref, firstLineOf, forParent, type ChildChatMessage, type ChildChatSession,
+} from '@/lib/parent/childChats';
+import { storeWithScreenNote } from '@/lib/chatScreenNote';
+import { PHOTO_NOTE } from '@/lib/chatPhotoNote';
 
 import RootError from '../../../error';
 import NotFound from '../../../not-found';
@@ -198,6 +204,65 @@ const REPORT_NEW: ReportData = buildParentReport({
   weekAnswerTimesMs: [],
 });
 
+// Sparky chats: sample rows as they are stored (one with the app's hidden screen
+// note, which the same helpers as the API take out), then shaped like the API's reply.
+const STORED_CHAT: Array<{ id: string; role: 'user' | 'assistant'; content: string; at: string }> = [
+  {
+    id: 'm1', role: 'user', at: '2026-12-30T11:02:00.000Z',
+    content: storeWithScreenNote('Screen: practice\nQuestion: What is 3/4 of 20?', 'Q_G4_FRAC_007', 'I got 12 but the answer is 15. Why?'),
+  },
+  {
+    id: 'm2', role: 'assistant', at: '2026-12-30T11:02:20.000Z',
+    content: 'Good question! 3/4 of 20 means: split 20 into 4 equal parts, then take 3 of them.\n20 ÷ 4 = 5, so one part is 5.\nThree parts: 5 × 3 = 15.\nI think you may have done 20 − 8 = 12. Shall we try one more?',
+  },
+  { id: 'm3', role: 'user', at: '2026-12-30T11:03:10.000Z', content: 'yes please' },
+  { id: 'm4', role: 'assistant', at: '2026-12-30T11:03:25.000Z', content: 'Here you go: what is 2/5 of 30? Take your time and tell me how you worked it out.' },
+  { id: 'm5', role: 'user', at: '2026-12-30T11:05:00.000Z', content: `${PHOTO_NOTE} Is this right?` },
+  { id: 'm6', role: 'assistant', at: '2026-12-30T11:05:30.000Z', content: 'Yes! 30 ÷ 5 = 6, and 6 × 2 = 12. You showed every step. Well done.' },
+];
+const STORY_MESSAGES: ChildChatMessage[] = STORED_CHAT.map((m) => ({ id: m.id, role: m.role, text: forParent(m.content), at: m.at }));
+
+const STORY_SESSIONS: ChildChatSession[] = [
+  { id: 'chat_today', startedAt: '2026-12-31T04:40:00.000Z', lastAt: '2026-12-31T04:48:00.000Z', firstLine: firstLineOf('Can you quiz me on time and the calendar?'), messageCount: 8 },
+  { id: 'chat_frac', startedAt: '2026-12-30T11:02:00.000Z', lastAt: '2026-12-30T11:05:30.000Z', firstLine: firstLineOf(STORED_CHAT[0].content), messageCount: STORY_MESSAGES.length },
+  { id: 'chat_long', startedAt: '2026-12-27T13:15:00.000Z', lastAt: '2026-12-27T13:40:00.000Z', firstLine: firstLineOf('Why do we need to find the LCM before adding fractions with different denominators, and is there a quicker way to do it when the numbers are big like 24 and 36?'), messageCount: 22 },
+  { id: 'chat_empty_first', startedAt: '2026-12-26T09:00:00.000Z', lastAt: '2026-12-26T09:01:00.000Z', firstLine: '', messageCount: 1 },
+];
+
+function ChatsStory({ state }: { state: 'reading' | 'first' | 'empty' | 'more' | 'loading-chat' }) {
+  const sessions = state === 'empty' ? [] : STORY_SESSIONS;
+  const picked = state === 'reading' || state === 'more' || state === 'loading-chat' ? STORY_SESSIONS[1] : null;
+  return (
+    <ChatsLayout
+      childName="arjun"
+      readingFirst={picked !== null}
+      list={
+        <ChatList
+          childName="arjun"
+          sessions={sessions}
+          selectedId={picked ? picked.id : null}
+          onPick={noop}
+          hasMore={state === 'more'}
+          loadingMore={false}
+          onMore={noop}
+          message={state === 'more' ? CHATS_NOT_NOW_LINE : null}
+        />
+      }
+      reading={
+        <ChatTranscript
+          childName="arjun"
+          session={picked}
+          messages={state === 'more' ? STORY_MESSAGES.slice(0, 4) : STORY_MESSAGES}
+          loading={state === 'loading-chat'}
+          hasMore={state === 'more'}
+          loadingMore={false}
+          onMore={noop}
+        />
+      }
+    />
+  );
+}
+
 const noop = () => {};
 
 function cardProps(child: Child, monetized: boolean, over: Partial<ChildCardProps> = {}): ChildCardProps {
@@ -353,6 +418,7 @@ function Report({ id, data, goal }: { id: string; data: ReportData; goal: { exam
     >
       <ChildReport
         data={data}
+        chatsLink={chatsHref(id)}
         examGoal={<ExamGoalForm studentId={id} childName={data.student.name} preview={goal} />}
       />
     </ParentFrame>
@@ -519,6 +585,25 @@ const VIEWS: Record<string, { label: string; render: () => ReactNode }> = {
   'report-history': { label: 'Child report: Arjun, Grade 4, with history', render: () => <Bare><Report id={HISTORY_CHILD.id} data={REPORT_HISTORY} goal={{ examDate: '2027-02-14', targetScore: 40 }} /></Bare> },
   'report-new': { label: 'Child report: Meera, new', render: () => <Bare><Report id={NEW_CHILD.id} data={REPORT_NEW} goal={{ examDate: '', targetScore: null }} /></Bare> },
   'report-skeleton': { label: 'Child report loading', render: () => <Bare><ReportSkeleton /></Bare> },
+  chats: { label: 'Sparky chats: reading one chat (screen note taken out, a photo note)', render: () => <Bare><ChatsStory state="reading" /></Bare> },
+  'chats-first': { label: 'Sparky chats: the list, nothing picked yet', render: () => <Bare><ChatsStory state="first" /></Bare> },
+  'chats-empty': { label: 'Sparky chats: no chats yet', render: () => <Bare><ChatsStory state="empty" /></Bare> },
+  'chats-more': { label: 'Sparky chats: more to show, and a list that could not load more', render: () => <Bare><ChatsStory state="more" /></Bare> },
+  'chats-loading-chat': { label: 'Sparky chats: a chat loading', render: () => <Bare><ChatsStory state="loading-chat" /></Bare> },
+  'chats-skeleton': { label: 'Sparky chats loading', render: () => <Bare><ChatsSkeleton /></Bare> },
+  'chats-locked': {
+    label: 'Sparky chats: locked, asks for the parent password',
+    render: () => (
+      <Bare>
+        <LockedParentScreen
+          title="Sparky chats"
+          asking
+          onAsk={noop}
+          dialog={{ busy: false, message: null, onUnlock: noop, onCancel: noop }}
+        />
+      </Bare>
+    ),
+  },
   'parent-error': { label: 'Parent area error', render: () => <Bare><ParentError error={err} reset={noop} /></Bare> },
   pricing: { label: 'Pricing (shown when monetization is on)', render: () => <Bare><PricingView /></Bare> },
 

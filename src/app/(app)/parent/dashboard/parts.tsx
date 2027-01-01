@@ -12,6 +12,7 @@ import { displayName } from '@/lib/displayName';
 import ParentFrame from '../_parts/ParentFrame';
 import IconDisc from '../_parts/IconDisc';
 import { PARENT_UNLOCK_MINUTES } from '@/lib/parent/grownUpLock';
+import { CHATS_TITLE, chatsHref } from '@/lib/parent/childChats';
 
 // The parent dashboard's pieces (Notebook look, calm): one card per child, the
 // side pane (add a child, plans, good to know) and the page layout, shared by
@@ -189,6 +190,15 @@ export function ChildCard({
             className="flex-1 min-w-[140px]"
           >
             Report
+          </Button>
+          <Button
+            variant="secondary"
+            href={chatsHref(child.id)}
+            icon="chat"
+            aria-label={`${name}'s Sparky chats`}
+            className="flex-1 min-w-[140px]"
+          >
+            {CHATS_TITLE}
           </Button>
         </div>
         {loginFailed && (
