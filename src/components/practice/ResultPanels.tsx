@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import KatexRenderer from '@/components/KatexRenderer';
 import StepByStep from '@/components/StepByStep';
 import HintSystem from '@/components/HintSystem';
@@ -170,6 +170,12 @@ export interface ResultPanelProps {
   onHintLevelUp: (n: number) => void;
   /** Sparky's own hint starts by itself when "More help" opens (a question missed before). */
   showCoach: boolean;
+  /**
+   * Draws the line row instead of the default (Sparky, the line, the +XP stamp). For the
+   * Adventure quest dress (src/components/adventure/QuestResult.tsx), which keeps
+   * everything under the line as it is. It must carry its own `role="status"`.
+   */
+  lineSlot?: ReactNode;
 }
 
 /**
@@ -192,6 +198,7 @@ export function ResultPanel({
   hintLevel,
   onHintLevelUp,
   showCoach,
+  lineSlot,
 }: ResultPanelProps) {
   const [moreOpen, setMoreOpen] = useState(false);
   // A new question, or a new stage of this one: "More help" starts closed.
@@ -226,6 +233,7 @@ export function ResultPanel({
       {/* The line, with Sparky (and the XP a right first answer earned). The live
           region is this row only, so a screen reader says the line, not every
           button and step in the panel. */}
+      {lineSlot !== undefined ? lineSlot : (
       <div className="flex items-center gap-3" role="status">
         <div className={`flex-shrink-0 ${right ? 'animate-sparky-dance' : ''}`} aria-hidden="true">
           <Sparky mood={good ? 'cheering' : 'kind'} size={56} />
@@ -244,6 +252,7 @@ export function ResultPanel({
           </div>
         )}
       </div>
+      )}
 
       {/* The answer (after a miss: a right first answer already shows it in the options) */}
       {!right && correctText && (

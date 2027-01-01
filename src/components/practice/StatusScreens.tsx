@@ -20,7 +20,7 @@ import type { WhatsNextSuggestion } from '@/lib/whatsNext';
 import type { QuestionResult } from './constants';
 import { sessionEndLine, sessionScore } from './helpLadder';
 import { dailyXpCapLine } from '@/lib/xpCapNote';
-import type { LevelOffer } from '@/lib/practice/level';
+import type { LevelOffer, PracticeLevel } from '@/lib/practice/level';
 
 // The full-screen moments of a practice session that are not a question:
 // the start of the review round, the end of the session, and the screens for
@@ -67,28 +67,8 @@ function Stat({ icon, value, label }: { icon: IconName; value: string; label: st
   );
 }
 
-/**
- * The one screen at the end of a session: the score, the XP earned, the best
- * run of right answers, one kind line, what to do next, and two ways on.
- */
-export function SessionEndScreen({
-  results,
-  totalXp,
-  xpCapped = false,
-  topicName,
-  whatsNextSuggestions,
-  onPractiseAgain,
-  homeHref = '/home',
-  shareData,
-  topicId,
-  chapterName,
-  chapterAllSeen = false,
-  anotherChapterHref,
-  levelName,
-  levelRunOut = false,
-  levelOffers,
-  onPickLevel,
-}: {
+/** What the end of a session shows (the Notebook end card and the Adventure camp take the same props). */
+export interface SessionEndProps {
   /** The lesson's answers, in order (first answers only: the graded ones). */
   results: QuestionResult[];
   /** XP the server credited in this session. */
@@ -129,7 +109,32 @@ export function SessionEndScreen({
   levelOffers?: LevelOffer[];
   /** Starts practice at the chosen level (null is Mixed). */
   onPickLevel?: (offer: LevelOffer) => void;
-}) {
+  /** The level the lesson kept to (null or absent: Mixed). Drawn by the Adventure camp (story words); the Notebook card shows `levelName`. */
+  level?: PracticeLevel | null;
+}
+
+/**
+ * The one screen at the end of a session: the score, the XP earned, the best
+ * run of right answers, one kind line, what to do next, and two ways on.
+ */
+export function SessionEndScreen({
+  results,
+  totalXp,
+  xpCapped = false,
+  topicName,
+  whatsNextSuggestions,
+  onPractiseAgain,
+  homeHref = '/home',
+  shareData,
+  topicId,
+  chapterName,
+  chapterAllSeen = false,
+  anotherChapterHref,
+  levelName,
+  levelRunOut = false,
+  levelOffers,
+  onPickLevel,
+}: SessionEndProps) {
   const [showShare, setShowShare] = useState(false);
   const score = sessionScore(results);
   const line = sessionEndLine(score.correct, score.total);
