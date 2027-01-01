@@ -66,7 +66,13 @@ export function StopRow({
 }) {
   const tc = topicClasses(topicId);
   return (
-    <li data-testid={link.kind === 'practise' ? 'topic-practise' : `topic-link-${link.kind}`}>
+    // The Practise row ends in its "Start" pill (or the go square): on a phone it keeps the
+    // floating Ask Sparky button's lane clear (--shell-fab-lane, 0 where there is no
+    // button; less the page's own 16px edge), so the button never sits on it.
+    <li
+      data-testid={link.kind === 'practise' ? 'topic-practise' : `topic-link-${link.kind}`}
+      className={link.kind === 'practise' ? 'mr-[max(0px,calc(var(--shell-fab-lane,0px)_-_16px))]' : undefined}
+    >
       <ListRow
         href={link.href}
         icon={link.icon}
