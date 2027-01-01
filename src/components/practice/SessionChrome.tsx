@@ -40,6 +40,7 @@ export function SessionTopBar({
   level,
   onPickLevel,
   progress,
+  help,
   right,
 }: {
   onBack: () => void;
@@ -61,6 +62,11 @@ export function SessionTopBar({
   level?: PracticeLevel | null;
   onPickLevel?: (level: PracticeLevel | null) => void;
   progress: ReactNode;
+  /**
+   * A help control (Ask Sparky) at the end of the progress row, after the level control:
+   * on a phone the first row is full (back, title, XP, voice), the second has room.
+   */
+  help?: ReactNode;
   right?: ReactNode;
 }) {
   return (
@@ -105,6 +111,7 @@ export function SessionTopBar({
             ))}
           </select>
         ) : null}
+        {help}
       </div>
       <div className="col-start-3 row-start-1 flex items-center gap-2 tab:col-start-4">
         {right}

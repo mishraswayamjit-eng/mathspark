@@ -4,7 +4,9 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Sparky from '@/components/Sparky';
 import { useReadAloud } from '@/hooks/useReadAloud';
 import { toSpeech } from '@/lib/speech/mathToSpeech';
-import { publishScreenContext, clearScreenContext, requestOpenSparky } from '@/lib/sparkyContext';
+import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
+import AskSparkyButton from '@/components/shell/AskSparkyButton';
+import { handsOnScreenContext } from '@/lib/screenNotes';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import IconButton from '@/components/ui/IconButton';
@@ -120,17 +122,19 @@ export default function HandsOnPlayer({ lesson, startAt = 0 }: HandsOnPlayerProp
 
   // Tell the Sparky widget what is on screen, so "help me with this" works here too.
   const colouredNow = figure && task ? colouredFraction(figure, shaded, task.target[1]) : '';
+  // A screen with no task (Sparky explaining) still names the lesson and what it says.
   useEffect(() => {
-    if (!task || !figure) {
+    if (!screen) {
       clearScreenContext();
       return;
     }
-    publishScreenContext({
-      screen: 'practice',
-      topicName: HANDS_ON_TOPIC,
-      questionText: `${task.prompt} (A hands-on lesson: the child taps the pieces of a shape to colour them. The shape has ${figure.pieces.length} pieces, not all the same size. So far the child has coloured ${colouredNow}.)`,
-    });
-  }, [task, figure, colouredNow]);
+    publishScreenContext(handsOnScreenContext(
+      HANDS_ON_TOPIC,
+      lesson.title,
+      line,
+      task && figure ? { prompt: task.prompt, pieces: figure.pieces.length, colouredNow } : null,
+    ));
+  }, [task, figure, colouredNow, screen, line, lesson.title]);
   useEffect(() => () => clearScreenContext(), []);
 
   const toggle = useCallback((i: number) => {
@@ -232,6 +236,8 @@ export default function HandsOnPlayer({ lesson, startAt = 0 }: HandsOnPlayerProp
               </div>
             </div>
           </div>
+          {/* Sparky is one tap away on every screen of the lesson. */}
+          <AskSparkyButton compact />
           {supported && (
             <IconButton
               onClick={toggleSound}
@@ -348,8 +354,6 @@ export default function HandsOnPlayer({ lesson, startAt = 0 }: HandsOnPlayerProp
                 <ActionBar aria-label="Lesson buttons" className="gap-2 tab:gap-3 tab:justify-end">
                   {!resolved && (
                     <>
-                      {/* On a phone "Ask Sparky" shows its icon only, so the three fit on one row at 320px. */}
-                      <Button variant="secondary" icon="chat" hideLabelUnder="tab" onClick={requestOpenSparky} className="shrink-0 px-3 tab:px-4">Ask Sparky</Button>
                       <Button variant="secondary" onClick={showMe} className="whitespace-nowrap">I don&apos;t know</Button>
                       <Button onClick={check} disabled={!anyColoured} className="flex-1 tab:flex-none tab:min-w-[180px]">Check</Button>
                     </>

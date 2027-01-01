@@ -11,6 +11,8 @@ import Icon from '@/components/ui/Icon';
 import Stamp from '@/components/ui/Stamp';
 import type { ButtonVariant } from '@/components/ui/Button';
 import { optionNote } from '@/lib/kindNote';
+import { shownSteps } from '@/lib/drillHelp';
+import NoSolutionNote from './NoSolutionNote';
 import type { Question, AnswerKey } from '@/types';
 import type { ButtonRank, ResultView } from './helpLadder';
 
@@ -207,7 +209,12 @@ export function ResultPanel({
   // on screen in this panel, so the note goes through the gate as revealed.
   const mistakeNote = !right && !question.interactionType ? optionNote(question, firstPick, true) : '';
 
-  const hasSteps = Array.isArray(question.stepByStep) && question.stepByStep.length > 0;
+  // Only real steps: a "solution" that only names a letter is not shown as one.
+  const steps = shownSteps(question.stepByStep);
+  const hasSteps = steps.length > 0;
+  // After a miss with nothing worked to show (no steps, no picture steps): say so kindly
+  // and offer Sparky in the open, instead of an empty solution.
+  const noSolution = !right && !hasSteps && !onPictureSteps;
   const moreId = `more-help-${question.id}`;
 
   return (
@@ -252,7 +259,8 @@ export function ResultPanel({
       )}
 
       {/* After a miss: the worked steps, in the open */}
-      {!right && view.steps === 'open' && hasSteps && <StepByStep steps={question.stepByStep} />}
+      {!right && view.steps === 'open' && hasSteps && <StepByStep steps={steps} />}
+      {noSolution && <NoSolutionNote />}
       {!right && view.steps === 'open' && onPictureSteps && (
         <div className="tab:hidden">
           <Button variant="secondary" full icon="book" onClick={onPictureSteps}>
@@ -302,7 +310,7 @@ export function ResultPanel({
               />
             )}
 
-            {right && view.steps === 'more' && hasSteps && <StepByStep steps={question.stepByStep} />}
+            {right && view.steps === 'more' && hasSteps && <StepByStep steps={steps} />}
             {right && onPictureSteps && (
               <div className="tab:hidden">
                 <Button variant="secondary" full icon="book" onClick={onPictureSteps}>

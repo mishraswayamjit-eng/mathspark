@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState, useCallback, useMemo, useRef } from 'react';
+import React, { useState, useCallback, useMemo, useRef, useEffect } from 'react';
+import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
+import { slideScreenContext } from '@/lib/screenNotes';
 import SlideRenderer from './SlideRenderer';
 import { toSlides } from '@/lib/lessonSlideAdapter';
 import AiExplainInline from '@/components/AiExplainInline';
@@ -18,6 +20,8 @@ interface LessonViewerProps {
   /** Identify the lesson for the AI "explain differently" feature. */
   topicSlug?: string;
   levelId?: number;
+  /** The lesson level's name, for Sparky's screen note. */
+  title?: string;
 }
 
 // ── Slide Mode ────────────────────────────────────────────────────────────────
@@ -27,6 +31,7 @@ function SlideModeViewer({
   onDone,
   topicSlug,
   levelId,
+  title,
 }: LessonViewerProps) {
   const [lessonIndex, setLessonIndex] = useState(0);
   const [slideIndex, setSlideIndex] = useState(0);
@@ -42,6 +47,13 @@ function SlideModeViewer({
   );
 
   const isLastSlide = slideIndex === slides.length - 1;
+
+  // Tell Sparky which lesson and slide are on screen (the lesson's own words only).
+  const slideNow = slides[Math.min(slideIndex, slides.length - 1)];
+  useEffect(() => {
+    publishScreenContext(slideScreenContext(title, lesson.title, slideNow));
+  }, [title, lesson.title, slideNow]);
+  useEffect(() => () => clearScreenContext(), []);
 
   const nextSlide = useCallback(() => {
     if (isLastSlide) {

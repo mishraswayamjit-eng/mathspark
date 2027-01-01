@@ -20,6 +20,13 @@ describe('kindNote: wording rules', () => {
     expect(kindNoteRule(undefined, REVEALED)).toBe('empty');
   });
 
+  it('hides a note that is only a placeholder ("Not quite!"), never a "common mistake" of nothing', () => {
+    for (const note of ['Not quite!', 'not quite', 'Not quite — try again!', 'Try again.', 'Correct!', 'Well done! Correct!', 'Almost!']) {
+      expect(kindNoteRule(note, REVEALED), note).toBe('placeholder');
+    }
+    expect(kindNoteRule('Not quite. You counted each handshake twice.', REVEALED)).toBeNull();
+  });
+
   it('hides a note longer than the limit, and keeps one at the limit', () => {
     expect(kindNoteRule('a'.repeat(KIND_NOTE_MAX + 1), REVEALED)).toBe('tooLong');
     expect(kindNoteRule('a'.repeat(KIND_NOTE_MAX), REVEALED)).toBeNull();
@@ -114,7 +121,7 @@ describe('optionNote', () => {
 // ── Every note in the bank ───────────────────────────────────────────────────
 
 const FORBIDDEN_ANYWHERE = /\b(?:wrong\w*|incorrect\w*|error\w*|erroneous\w*|fail\w*)\b/i;
-const RULES: KindNoteRule[] = ['tooLong', 'forbiddenWord', 'thirdPerson', 'drafting', 'givesAnswer'];
+const RULES: KindNoteRule[] = ['placeholder', 'tooLong', 'forbiddenWord', 'thirdPerson', 'drafting', 'givesAnswer'];
 
 function gradeNotes(grade: number): Array<{ id: string; note: string; question: NoteFields; pick: string }> {
   const dir = path.join(process.cwd(), 'data', 'bank', `grade${grade}`);

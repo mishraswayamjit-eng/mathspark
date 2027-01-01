@@ -5545,7 +5545,8 @@
    "Think of whole numbers first: if you have 5 sweets and you eat all 5, how many are left? Taking a fraction away from itself works the same way."
   ],
   "steps": [
-   "Look at the two fractions: 14 over 15, minus 14 over 15. You are taking away exactly what you started with, so nothing is left: 14 minus 14 equals 0. The answer is 0."
+   "Both fractions have 15 at the bottom, so every piece is the same size. You only need to subtract the top numbers.",
+   "14 minus 14 equals 0: you are taking away exactly what you started with, so nothing is left. The answer is 0."
   ]
  },
  "VAR_G5_vary_fraction_arithmetic_V415": {

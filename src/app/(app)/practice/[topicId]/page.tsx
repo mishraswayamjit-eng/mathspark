@@ -34,6 +34,9 @@ import { SessionTopBar, SparkySays, XpChip, SidePane, WorkPaneDock, PRACTICE_STA
 import { retryAfterFirstAnswer, resultView, type RetryState } from '@/components/practice/helpLadder';
 import { logError } from '@/lib/logger';
 import { optionNote } from '@/lib/kindNote';
+import { shownSteps } from '@/lib/drillHelp';
+import NoSolutionNote from '@/components/practice/NoSolutionNote';
+import AskSparkyButton from '@/components/shell/AskSparkyButton';
 import { publishScreenContext, clearScreenContext, requestOpenSparky } from '@/lib/sparkyContext';
 import FigureView from '@/components/figures/FigureView';
 import WorkPane from '@/components/figures/WorkPane';
@@ -162,6 +165,7 @@ export default function PracticePage() {
   const chapterParam = searchParams.get('chapter') ?? '';
   const chapter = chapterParam ? chapterForPractice(topicId, subTopicParam, chapterParam) : null;
   const chapterId = chapter ? chapter.id : '';
+  const chapterName = chapter ? chapter.name : '';
   const chapterEncoded = chapterId ? `&chapter=${encodeURIComponent(chapterId)}` : '';
   // "Pick a level": the one difficulty this session keeps to (`level=easy|medium|hard`),
   // or null for Mixed. Anything else in the link is ignored. It lives in the address only
@@ -785,8 +789,9 @@ export default function PracticePage() {
       options: shownQuestion.interactionType ? undefined : options,
       chosen: pickIndex >= 0 && !shownQuestion.interactionType ? options[pickIndex] : undefined,
       outcome: shownPick ? (shownRight ? 'right' : 'not yet') : undefined,
+      chapterName: chapterName || undefined,
     });
-  }, [shownQuestion, shownPick, shownRight, topicName]);
+  }, [shownQuestion, shownPick, shownRight, topicName, chapterName]);
 
   // Clear context when leaving the practice page.
   useEffect(() => () => clearScreenContext(), []);
@@ -1961,7 +1966,8 @@ export default function PracticePage() {
   const stickerTopic = focusNode ? focusNode.id : topicId;
   const subTitle = focusTitle && topicName && topicName !== topicId && topicName !== focusTitle ? topicName : '';
 
-  // The top of a question screen: back, where the child is, the progress, XP and voice.
+  // The top of a question screen: back, where the child is, the progress (with the
+  // level control and Ask Sparky at its end), XP and voice.
   const header = (
     <SessionTopBar
       onBack={() => router.push('/practice')}
@@ -1973,6 +1979,7 @@ export default function PracticePage() {
       level={level}
       onPickLevel={levelOffered ? pickLevelInSession : undefined}
       progress={progressStrip}
+      help={<AskSparkyButton compact="lap" />}
       right={<><XpChip xp={xp} />{voiceButton}</>}
     />
   );
@@ -2317,7 +2324,9 @@ export default function PracticePage() {
                                   onLevelUp={openBonusHint}
                                   spoken={bonusQuestion.speech ? bonusQuestion.speech.hints : undefined}
                                 />
-                                <StepByStep steps={bonusQuestion.stepByStep} />
+                                {shownSteps(bonusQuestion.stepByStep).length > 0
+                                  ? <StepByStep steps={shownSteps(bonusQuestion.stepByStep)} />
+                                  : <NoSolutionNote />}
                               </>
                             )}
 
@@ -2465,6 +2474,7 @@ export default function PracticePage() {
             key={shownQuestion.id}
             questionId={shownQuestion.id}
             onClose={() => setShowTeach(false)}
+            onAskSparky={() => { setShowTeach(false); requestOpenSparky(); }}
             closeLabel="Back to the question"
             fallback={<StepPlayer question={shownQuestion} />}
             fill
@@ -2483,6 +2493,7 @@ export default function PracticePage() {
             key={currentQuestion.id}
             questionId={currentQuestion.id}
             onClose={() => setLinked('after')}
+            onAskSparky={() => { setLinked('after'); requestOpenSparky(); }}
             closeLabel="Now let me try"
             fallback={<StepPlayer question={currentQuestion} />}
             fill

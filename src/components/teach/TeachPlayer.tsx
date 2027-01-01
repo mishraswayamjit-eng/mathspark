@@ -18,6 +18,8 @@ import { useLessonPlayer } from './player/useLessonPlayer';
 import { rememberTeachAvailability } from './player/useTeachAvailable';
 import { logContentView } from '@/lib/contentView';
 import { registerVoiceSignatures } from '@/lib/speech/serverVoice';
+import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
+import { teachScreenLines } from '@/lib/teach/screenLines';
 
 /**
  * "Explain it to me": plays the teacher's lesson for one question.
@@ -77,6 +79,18 @@ export interface TeachPlayerProps {
    * player's parent must be the sheet's scrolling box.
    */
   fill?: boolean;
+  /**
+   * Tell Sparky what is on screen (the chat's screen note): the lesson, the line being
+   * said and the working so far, with the question's bank id. For a page that is the
+   * lesson (Living Maths); the practice sheet leaves this out, since the practice
+   * screen already tells Sparky about its question.
+   */
+  screenNote?: { lessonTitle: string; topicName?: string };
+  /**
+   * An "Ask Sparky" button beside the cross. For the lesson sheet over the practice
+   * screen, which covers the chat: the screen closes the sheet, then opens Sparky.
+   */
+  onAskSparky?: () => void;
 }
 
 type Load =
@@ -103,6 +117,8 @@ export default function TeachPlayer({
   lead,
   aside,
   fill = false,
+  screenNote,
+  onAskSparky,
 }: TeachPlayerProps) {
   const [load, setLoad] = useState<Load>(initial ? { status: 'ready', beats: initial.beats, living: initial.living } : { status: 'loading' });
   const [attempt, setAttempt] = useState(0);
@@ -163,6 +179,27 @@ export default function TeachPlayer({
   const player = useLessonPlayer(beats);
   const { view, togglePause, back, forward } = player;
   const playing = load.status === 'ready';
+
+  // What is on screen, for Sparky (only where the page asks for it).
+  const noteTitle = screenNote ? screenNote.lessonTitle : '';
+  const noteTopic = screenNote && screenNote.topicName ? screenNote.topicName : '';
+  const beatNow = playing && beats.length > 0 ? view.index : -1;
+  useEffect(() => {
+    if (!noteTitle) return;
+    const lines = teachScreenLines(beats, beatNow);
+    publishScreenContext({
+      screen: 'lesson',
+      questionId,
+      topicName: noteTopic || undefined,
+      lessonTitle: noteTitle,
+      stepText: lines.stepText || undefined,
+      shownLines: lines.shownLines.length > 0 ? lines.shownLines : undefined,
+    });
+  }, [noteTitle, noteTopic, questionId, beats, beatNow]);
+  useEffect(() => {
+    if (!noteTitle) return undefined;
+    return () => clearScreenContext();
+  }, [noteTitle]);
 
   // A record that the lesson was opened and, later, finished. Nothing is scored.
   const finished = playing && view.stage === 'done';
@@ -277,7 +314,12 @@ export default function TeachPlayer({
 
   const sparkyMood = view.stage === 'done' ? 'celebrating' : view.stage === 'asking' ? 'thinking' : 'happy';
 
-  const closeButton = onClose ? <IconButton label="Close the lesson" icon="close" onClick={onClose} /> : null;
+  const closeButton = onClose || onAskSparky ? (
+    <>
+      {onAskSparky ? <IconButton label="Ask Sparky" icon="chat" onClick={onAskSparky} /> : null}
+      {onClose ? <IconButton label="Close the lesson" icon="close" onClick={onClose} /> : null}
+    </>
+  ) : null;
 
   const partLine = playing && view.stage !== 'ready' ? (
     <p className="text-caption font-extrabold text-ink-muted">

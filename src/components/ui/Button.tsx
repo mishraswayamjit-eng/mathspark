@@ -47,8 +47,8 @@ export interface ButtonProps {
   iconEnd?: GlyphValue;
   /** Hide the icons below this width (`440` px, or `tab`): narrow phones get the label alone. */
   hideIconUnder?: 440 | 'tab';
-  /** Hide the label below `tab` (it stays as the spoken name): a phone gets the icon alone. Needs `icon`. */
-  hideLabelUnder?: 'tab';
+  /** Hide the label below `tab` (or `lap`, for a crowded bar); it stays as the spoken name. Needs `icon`. */
+  hideLabelUnder?: 'tab' | 'lap';
   className?: string;
   'aria-label'?: string;
   'aria-expanded'?: boolean;
@@ -77,6 +77,11 @@ const VARIANT: Record<ButtonVariant, string> = {
 const ICON_HIDE: Record<440 | 'tab', string> = {
   440: 'hidden min-[440px]:inline-flex',
   tab: 'hidden tab:inline-flex',
+};
+
+const LABEL_HIDE: Record<'tab' | 'lap', string> = {
+  tab: 'sr-only tab:not-sr-only',
+  lap: 'sr-only lap:not-sr-only',
 };
 
 // Disabled looks flat, not faded: the label stays readable (muted ink on soft).
@@ -138,7 +143,7 @@ function ButtonInner(
   ) : (
     <>
       {icon ? glyph(icon, 24) : null}
-      {hideLabelUnder ? <span className="sr-only tab:not-sr-only">{children}</span> : children}
+      {hideLabelUnder ? <span className={LABEL_HIDE[hideLabelUnder]}>{children}</span> : children}
       {iconEnd ? glyph(iconEnd, 22) : null}
     </>
   );
