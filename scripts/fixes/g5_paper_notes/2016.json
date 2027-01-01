@@ -1,0 +1,967 @@
+{
+ "EXT_G5_FP_2016_002": {
+  "key": "B",
+  "options": {
+   "A": "12",
+   "B": "19",
+   "C": "16",
+   "D": "15"
+  },
+  "notes": {
+   "A": "Take a pair away from the total each time: 24 minus the first and second bags leaves the third bag. Find the first bag the same way, then add.",
+   "B": "Yes! The third bag has 24 − 11 = 13, the first has 24 − 18 = 6, and 6 + 13 = 19.",
+   "C": "The first and third bags hold more than the third bag alone, which is 24 − 11 = 13. Find the first bag too: 24 take away the second and third.",
+   "D": "Find each bag by taking a pair away from 24: the first bag is 24 − 18 = 6. Then find the third bag the same way and add."
+  },
+  "calc": {
+   "B": [
+    "24 − 11 = 13",
+    "24 − 18 = 6",
+    "6 + 13 = 19"
+   ],
+   "C": [
+    "24 − 11 = 13"
+   ],
+   "D": [
+    "24 − 18 = 6"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_003": {
+  "key": "B",
+  "options": {
+   "A": "48",
+   "B": "47",
+   "C": "45",
+   "D": "49"
+  },
+  "notes": {
+   "A": "This is 64 − 16 = 48, which counts one of the end numbers. Numbers between 16 and 64 leave out both ends.",
+   "B": "Yes! The whole numbers from 17 to 63 lie between 16 and 64, and there are 64 − 16 − 1 = 47 of them.",
+   "C": "Check the ends: 4² = 16 and 4³ = 64. The numbers between run from 17 up to 63; count them carefully.",
+   "D": "This is 64 − 16 + 1 = 49, which counts both 16 and 64. Numbers between them leave both ends out."
+  },
+  "calc": {
+   "A": [
+    "64 − 16 = 48"
+   ],
+   "B": [
+    "64 − 16 − 1 = 47"
+   ],
+   "C": [
+    "4² = 16",
+    "4³ = 64"
+   ],
+   "D": [
+    "64 − 16 + 1 = 49"
+   ]
+  },
+  "slip": [
+   "A",
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2016_004": {
+  "key": "C",
+  "options": {
+   "A": "12:45",
+   "B": "12:30",
+   "C": "12:48",
+   "D": "12:28"
+  },
+  "notes": {
+   "A": "This time is three quarters of an hour past noon. The hand has gone 4/5 of the way, which is a little more than 3/4. Find 4/5 of 60 minutes.",
+   "B": "This is only halfway round to the 1. The hand has gone 4/5 of the way, well past halfway. Find 4/5 of the 60 minutes.",
+   "C": "Yes! The hour hand takes 60 minutes to go from 12 to 1, and 4/5 of 60 = 48 minutes, so it is 12:48.",
+   "D": "4/5 is more than half, so more than 30 minutes have passed. Find one fifth of 60 minutes, then take 4 of those fifths."
+  },
+  "calc": {
+   "C": [
+    "4/5 of 60 = 48"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_005": {
+  "key": "D",
+  "options": {
+   "A": "360",
+   "B": "120",
+   "C": "200",
+   "D": "300"
+  },
+  "notes": {
+   "A": "This is 36 × 10 = 360, as if 36 were 10%. Here 36 is 12%, so find 1% first by dividing by 12.",
+   "B": "Check it: 12% of 120 = 14.4, far less than 36. Find 1% first: 36 ÷ 12 = 3, then multiply by 100.",
+   "C": "Check it: 12% of 200 = 24, not 36. Find 1% of the number first: 36 ÷ 12 = 3.",
+   "D": "Yes! 12% is 36, so 1% is 36 ÷ 12 = 3, and 100% is 3 × 100 = 300."
+  },
+  "calc": {
+   "A": [
+    "36 × 10 = 360"
+   ],
+   "B": [
+    "12% of 120 = 14.4",
+    "36 ÷ 12 = 3"
+   ],
+   "C": [
+    "12% of 200 = 24",
+    "36 ÷ 12 = 3"
+   ],
+   "D": [
+    "36 ÷ 12 = 3",
+    "3 × 100 = 300"
+   ]
+  },
+  "slip": [
+   "A"
+  ]
+ },
+ "EXT_G5_FP_2016_007": {
+  "key": "A",
+  "options": {
+   "A": "8 hrs",
+   "B": "16 hrs",
+   "C": "28 hrs",
+   "D": "48 hrs"
+  },
+  "notes": {
+   "A": "Yes! Regular pay is 40 × 3 = 120 rupees, overtime pay is 168 − 120 = 48, and 48 ÷ 6 = 8 hours at Rs.6 an hour.",
+   "B": "This pays overtime at Rs.3 an hour: 48 ÷ 3 = 16. Overtime pays twice as much, Rs.6 an hour.",
+   "C": "This is 168 ÷ 6 = 28, as if all of Rs.168 were overtime. First take away the pay for the regular 40 hours.",
+   "D": "Rs.48 is the overtime pay, not the hours: 168 − 120 = 48. Divide it by the overtime rate, Rs.6 an hour."
+  },
+  "calc": {
+   "A": [
+    "40 × 3 = 120",
+    "168 − 120 = 48",
+    "48 ÷ 6 = 8"
+   ],
+   "B": [
+    "48 ÷ 3 = 16"
+   ],
+   "C": [
+    "168 ÷ 6 = 28"
+   ],
+   "D": [
+    "168 − 120 = 48"
+   ]
+  },
+  "slip": [
+   "B",
+   "C",
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2016_008": {
+  "key": "C",
+  "options": {
+   "A": "98",
+   "B": "62",
+   "C": "119",
+   "D": "142"
+  },
+  "notes": {
+   "A": "This is the 9th term: 79 + 19 = 98. One more gap, 21, takes you to the 10th.",
+   "B": "62 is only the 7th term. Keep going: the gaps grow by 2 each time, so add 17, then 19, then 21.",
+   "C": "Yes! The gaps 5, 7, 9, 11 … grow by 2, and the terms run 2, 7, 14, 23, 34, 47, 62, 79, 98, 119.",
+   "D": "This goes past the 10th term. 2 is the 1st term, so count each term as you add the growing gaps."
+  },
+  "calc": {
+   "A": [
+    "79 + 19 = 98"
+   ]
+  },
+  "slip": [
+   "A"
+  ]
+ },
+ "EXT_G5_FP_2016_009": {
+  "key": "A",
+  "options": {
+   "A": "−24",
+   "B": "6",
+   "C": "0",
+   "D": "−12"
+  },
+  "notes": {
+   "A": "Yes! Opening the bracket gives 3x − 4x − 24, so −x − 24 must be 0, and x = −24.",
+   "B": "Put 6 back in: 3 × 6 − 4 × (6 + 6) = 18 − 48 = −30, not 0. Open the bracket first: the 4 multiplies both x and 6.",
+   "C": "Put 0 back in: 3 × 0 − 4 × (0 + 6) = −4 × 6, which is not 0. Open the bracket, collect the x terms, then find x.",
+   "D": "Put −12 back in: 3 × (−12) = −36 and −12 + 6 = −6, and −36 − 4 × (−6) is not 0. Open the bracket and collect the x terms again."
+  },
+  "calc": {
+   "A": [
+    "x = −24"
+   ],
+   "B": [
+    "3 × 6 − 4 × (6 + 6) = 18 − 48 = −30"
+   ],
+   "C": [
+    "3 × 0 − 4 × (0 + 6) = −4 × 6"
+   ],
+   "D": [
+    "3 × (−12) = −36",
+    "−12 + 6 = −6"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_010": {
+  "key": "B",
+  "options": {
+   "A": "1.15 hr",
+   "B": "1.25 hr",
+   "C": "0.75 min",
+   "D": "1.015 hr"
+  },
+  "notes": {
+   "A": "This writes the 15 minutes straight after the point, as if an hour had 100 minutes. An hour has 60 minutes: what part of 60 is 15?",
+   "B": "Yes! 15 minutes is 15/60 = 1/4 = 0.25 of an hour, so 1 hr 15 min is 1.25 hr.",
+   "C": "He played for more than an hour, so the time in hours is more than 1. This is less than 1, and it is in minutes, not hours.",
+   "D": "This writes 15 minutes after a 0, as if they were thousandths of an hour. Change 15 minutes to a part of an hour first: 15 out of 60."
+  },
+  "calc": {
+   "B": [
+    "15/60 = 1/4 = 0.25"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_011": {
+  "key": "A",
+  "options": {
+   "A": "6",
+   "B": "9",
+   "C": "18",
+   "D": "12"
+  },
+  "notes": {
+   "A": "Yes! 6 divides 18, 24 and 36 exactly, and no bigger number divides all three.",
+   "B": "9 divides 18 and 36, but not 24. The HCF must divide all three numbers exactly.",
+   "C": "18 divides 18 and 36, but not 24. The HCF must divide all three numbers exactly.",
+   "D": "12 divides 24 and 36, but not 18. The HCF must divide all three numbers exactly."
+  }
+ },
+ "EXT_G5_FP_2016_012": {
+  "key": "D",
+  "options": {
+   "A": "1/4",
+   "B": "23/24",
+   "C": "11/12",
+   "D": "17/24"
+  },
+  "notes": {
+   "A": "1/4 is less than 1/3, so it is too small. In 24ths, 1/4 = 6/24 and 1/3 = 8/24.",
+   "B": "23/24 is more than 7/8, which is 21/24, so it is too big.",
+   "C": "11/12 = 22/24, which is more than 7/8 = 21/24, so it is too big.",
+   "D": "Yes! In 24ths, 1/3 = 8/24 and 7/8 = 21/24, and 17/24 sits between them."
+  },
+  "calc": {
+   "A": [
+    "1/4 = 6/24",
+    "1/3 = 8/24"
+   ],
+   "C": [
+    "11/12 = 22/24",
+    "7/8 = 21/24"
+   ],
+   "D": [
+    "1/3 = 8/24",
+    "7/8 = 21/24"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_013": {
+  "key": "C",
+  "options": {
+   "A": "12 minutes",
+   "B": "18 minutes",
+   "C": "19 minutes",
+   "D": "15 minutes"
+  },
+  "notes": {
+   "A": "Check: walking one way takes 55 ÷ 2 = 27.5 minutes, so one ride takes what is left of the 37 minutes. Both ways means two rides.",
+   "B": "This is 55 − 37 = 18, how much longer one walk takes than one ride. Find one ride instead: take one walk, half of 55, from 37.",
+   "C": "Yes! One walk takes 55 ÷ 2 = 27.5 minutes, one ride 37 − 27.5 = 9.5, and two rides 2 × 9.5 = 19 minutes.",
+   "D": "Walking one way takes half of 55 minutes. Take that from 37 to find one ride, then double it for both ways."
+  },
+  "calc": {
+   "A": [
+    "55 ÷ 2 = 27.5"
+   ],
+   "B": [
+    "55 − 37 = 18"
+   ],
+   "C": [
+    "55 ÷ 2 = 27.5",
+    "37 − 27.5 = 9.5",
+    "2 × 9.5 = 19"
+   ]
+  },
+  "slip": [
+   "B"
+  ]
+ },
+ "EXT_G5_FP_2016_014": {
+  "key": "A",
+  "options": {
+   "A": "Rs.16",
+   "B": "Rs.16.80",
+   "C": "Rs.14.40",
+   "D": "Rs.19.20"
+  },
+  "notes": {
+   "A": "Yes! The cost is 48 + 32 = 80 rupees, the selling price is 80 × 120 ÷ 100 = 96, and 96 ÷ 6 = 16 per dozen.",
+   "B": "The two prices are not for equal amounts: 4 dozen at one price and 2 dozen at the other. Find the total cost of all 6 dozen first.",
+   "C": "This adds 20% to Rs.12 only: 12 × 120 ÷ 100 = 14.4. Some oranges cost more, so find the total cost of all 6 dozen first.",
+   "D": "This adds 20% to the dearer price only. Most of the oranges were the cheaper ones, so find the total cost of all 6 dozen first."
+  },
+  "calc": {
+   "A": [
+    "48 + 32 = 80",
+    "80 × 120 ÷ 100 = 96",
+    "96 ÷ 6 = 16"
+   ],
+   "C": [
+    "12 × 120 ÷ 100 = 14.4"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2016_015": {
+  "key": "B",
+  "options": {
+   "A": "160 cm²",
+   "B": "96 cm²",
+   "C": "144 cm²",
+   "D": "Data inadequate"
+  },
+  "notes": {
+   "A": "This multiplies 8 × 20 = 160, but 20 cm is the length and breadth together, half the perimeter. Take 8 away from 20 first to find the other side.",
+   "B": "Yes! Half the perimeter is 40 ÷ 2 = 20 cm, so the other side is 20 − 8 = 12 cm, and the area is 8 × 12 = 96 cm².",
+   "C": "This is 12 × 12 = 144, as if the shape were a square. This rectangle has one side of 8 cm, so multiply the two different sides.",
+   "D": "There is enough to go on: half the perimeter gives the length and breadth together, 40 ÷ 2 = 20 cm. Take away the side you know to find the other one."
+  },
+  "calc": {
+   "A": [
+    "8 × 20 = 160"
+   ],
+   "B": [
+    "40 ÷ 2 = 20",
+    "20 − 8 = 12",
+    "8 × 12 = 96"
+   ],
+   "C": [
+    "12 × 12 = 144"
+   ],
+   "D": [
+    "40 ÷ 2 = 20"
+   ]
+  },
+  "slip": [
+   "A",
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2016_016": {
+  "key": "C",
+  "options": {
+   "A": "502",
+   "B": "334",
+   "C": "167",
+   "D": "83"
+  },
+  "notes": {
+   "A": "This counts the multiples of 4 only: 2008 ÷ 4 = 502. A number divisible by both 4 and 6 is a multiple of their LCM, 12.",
+   "B": "This counts the multiples of 6 only: 2008 ÷ 6 = 334 remainder 4. Numbers divisible by both 4 and 6 are the multiples of 12.",
+   "C": "Yes! The LCM of 4 and 6 is 12, and 2008 ÷ 12 = 167 remainder 4, so there are 167 such numbers.",
+   "D": "This divides by 4 × 6 = 24: 2008 ÷ 24 = 83 remainder 16. But 12 is already a multiple of both 4 and 6, so count the multiples of 12."
+  },
+  "calc": {
+   "A": [
+    "2008 ÷ 4 = 502"
+   ],
+   "B": [
+    "2008 ÷ 6 = 334 remainder 4"
+   ],
+   "C": [
+    "2008 ÷ 12 = 167 remainder 4"
+   ],
+   "D": [
+    "4 × 6 = 24",
+    "2008 ÷ 24 = 83 remainder 16"
+   ]
+  },
+  "slip": [
+   "A",
+   "B",
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2016_017": {
+  "key": "A",
+  "options": {
+   "A": "Rs.21",
+   "B": "Rs.18",
+   "C": "Rs.18.75",
+   "D": "Rs.16"
+  },
+  "notes": {
+   "A": "Yes! 1 gm costs 12 ÷ 40 = 0.3 rupees, so 70 gm cost 70 × 0.3 = 21 rupees.",
+   "B": "Find the cost of 1 gm first: 12 ÷ 40 = 0.3 rupees. Then 70 gm cost 70 times as much.",
+   "C": "Find the cost of 10 gm first: 40 gm is 4 lots of 10 gm, so 10 gm cost 12 ÷ 4 = 3 rupees. Then 70 gm is 7 lots.",
+   "D": "Check it: 70 gm is almost twice 40 gm, so it should cost almost twice Rs.12."
+  },
+  "calc": {
+   "A": [
+    "12 ÷ 40 = 0.3",
+    "70 × 0.3 = 21"
+   ],
+   "B": [
+    "12 ÷ 40 = 0.3"
+   ],
+   "C": [
+    "12 ÷ 4 = 3"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_018": {
+  "key": "C",
+  "options": {
+   "A": "one thousand tens",
+   "B": "one lakh tens",
+   "C": "ten lakh tens",
+   "D": "ten thousand tens"
+  },
+  "notes": {
+   "A": "One thousand tens is only ten thousand, far less than a crore. Write a crore as 1,00,00,000 and divide it by 10.",
+   "B": "One lakh tens is far less than a crore, which is 100 lakh. Divide 1,00,00,000 by 10 and read the result in lakhs.",
+   "C": "Yes! 1 crore = 1,00,00,000, and 1,00,00,000 ÷ 10 = 10,00,000, which is ten lakh.",
+   "D": "Ten thousand tens make one lakh, far less than a crore. A crore is 100 lakh: divide 1,00,00,000 by 10."
+  },
+  "calc": {
+   "C": [
+    "1 crore = 1,00,00,000",
+    "1,00,00,000 ÷ 10 = 10,00,000"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_019": {
+  "key": "B",
+  "options": {
+   "A": "4000",
+   "B": "400",
+   "C": "40",
+   "D": "4"
+  },
+  "notes": {
+   "A": "This puts the 4 in the thousands place. Build the smallest odd number first: 0 cannot go first, and the last digit must be odd.",
+   "B": "Yes! The smallest odd number is 10487, where the 4 is in the hundreds place: 4 × 100 = 400.",
+   "C": "This puts the 4 in the tens place. Build the smallest odd number first: the smallest non-zero digit in front, and an odd digit at the end.",
+   "D": "4 is the digit's face value. Its place value depends on where it sits in the smallest odd number you can make."
+  },
+  "calc": {
+   "B": [
+    "4 × 100 = 400"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_021": {
+  "key": "A",
+  "options": {
+   "A": "5",
+   "B": "6",
+   "C": "3",
+   "D": "4"
+  },
+  "notes": {
+   "A": "Yes! One toffee costs 1/6 rupee, and 1/6 × 6/5 = 1/5 rupee with the gain, so 5 toffees make a rupee.",
+   "B": "Selling 6 for a rupee is the cost price, so there is no gain. To gain, each toffee must sell for more, so fewer go for a rupee.",
+   "C": "Selling 3 for a rupee doubles the price: a gain of 100%, not 20%. Find the cost of one toffee, then add 20% of it.",
+   "D": "Selling 4 for a rupee, each toffee brings 1/4 rupee instead of 1/6: a gain of half the cost, much more than 20%."
+  },
+  "calc": {
+   "A": [
+    "1/6 × 6/5 = 1/5"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_022": {
+  "key": "C",
+  "options": {
+   "A": "−1",
+   "B": "2b",
+   "C": "1",
+   "D": "−2a"
+  },
+  "notes": {
+   "A": "This comes from a slip with a sign on the plain numbers. The letters all cancel, so add just the three plain numbers, keeping the sign in front of each one.",
+   "B": "This adds b + b = 2b but leaves out the −2b in the third expression. Take that away too, and see what is left of the b's.",
+   "C": "Yes! The a's cancel, the b's cancel (b + b − 2b = 0), and the plain numbers give −1 + 1 + 1 = 1.",
+   "D": "This takes the a in the first expression as −a: −a − a = −2a. The first has +a and the second has −a, so the a's cancel out."
+  },
+  "calc": {
+   "B": [
+    "b + b = 2b"
+   ],
+   "C": [
+    "b + b − 2b = 0",
+    "−1 + 1 + 1 = 1"
+   ],
+   "D": [
+    "−a − a = −2a"
+   ]
+  },
+  "slip": [
+   "B",
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2016_023": {
+  "key": "B",
+  "options": {
+   "A": "8.75",
+   "B": "7.42",
+   "C": "7.6",
+   "D": "1.82"
+  },
+  "notes": {
+   "A": "8.75 is more than 8, but this sum starts at 8 and takes away more than it adds back (4.2 ÷ 6 is bigger than 0.3 × 0.4). Do the ÷ and × first.",
+   "B": "Yes! 4.2 ÷ 6 = 0.7 and 0.3 × 0.4 = 0.12 come first, then 8 − 0.7 + 0.12 = 7.42.",
+   "C": "This adds 0.3 instead of 0.3 × 0.4: 8 − 0.7 + 0.3 = 7.6. Multiply first: 0.3 × 0.4 is much smaller than 0.3.",
+   "D": "Adding and taking away come last, from left to right: start from 8, take away 4.2 ÷ 6, then add 0.3 × 0.4. The result is not much less than 8."
+  },
+  "calc": {
+   "B": [
+    "4.2 ÷ 6 = 0.7",
+    "0.3 × 0.4 = 0.12",
+    "8 − 0.7 + 0.12 = 7.42"
+   ],
+   "C": [
+    "8 − 0.7 + 0.3 = 7.6"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2016_024": {
+  "key": "C",
+  "options": {
+   "A": "one",
+   "B": "two",
+   "C": "three",
+   "D": "four"
+  },
+  "notes": {
+   "A": "More than one digit stays put. Write 1 2 3 4 5 7 8 under 2 1 3 8 5 7 4 and tick each place where the two digits match.",
+   "B": "Look again at every place: write 1 2 3 4 5 7 8 under 2 1 3 8 5 7 4 and tick each place where the digits match. Count the ticks.",
+   "C": "Yes! Under 2 1 3 8 5 7 4 write 1 2 3 4 5 7 8: only 3, 5 and 7 stay in the same place.",
+   "D": "Compare each place carefully: write the digits in ascending order under the number and tick only exact matches. Fewer than four match."
+  }
+ },
+ "EXT_G5_FP_2016_025": {
+  "key": "B",
+  "options": {
+   "A": "1962",
+   "B": "1952",
+   "C": "1960",
+   "D": "1956"
+  },
+  "notes": {
+   "A": "Born in 1962, he would be 2000 − 1962 = 38 in 2000, and 38 is not a multiple of 8.",
+   "B": "Yes! In 2000 he was 2000 − 1952 = 48 = 8 × 6, and in 2001 he was 49 = 7 × 7.",
+   "C": "Born in 1960, he was 2000 − 1960 = 40 in 2000, a multiple of 8. But in 2001 he was 41, which is not a multiple of 7.",
+   "D": "Born in 1956, he was 2000 − 1956 = 44 in 2000, and 44 is not a multiple of 8."
+  },
+  "calc": {
+   "A": [
+    "2000 − 1962 = 38"
+   ],
+   "B": [
+    "2000 − 1952 = 48 = 8 × 6",
+    "49 = 7 × 7"
+   ],
+   "C": [
+    "2000 − 1960 = 40"
+   ],
+   "D": [
+    "2000 − 1956 = 44"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_027": {
+  "key": "B",
+  "options": {
+   "A": "Rs.3",
+   "B": "Rs.5",
+   "C": "Rs.7",
+   "D": "Rs.6"
+  },
+  "notes": {
+   "A": "Halve the second line first: 1 toast and 1 sandwich cost 9 ÷ 2 = 4.5 rupees. Adding a tea only makes it more, so the total is more than Rs.3.",
+   "B": "Yes! Toast costs Rs.3.50, a sandwich Rs.1 and a tea Rs.0.50, and 3.5 + 1 + 0.5 = 5.",
+   "C": "That is too much. Use T + E = 4 and S + 2E = 2 to find each price in turn: a tea costs well under Rs.1.",
+   "D": "Toast and sandwich cost 9 ÷ 2 = 4.5 rupees, so the tea would cost 6 − 4.5 = 1.5 rupees. Then 2 teas alone cost more than Rs.2, which cannot be."
+  },
+  "calc": {
+   "A": [
+    "9 ÷ 2 = 4.5"
+   ],
+   "B": [
+    "3.5 + 1 + 0.5 = 5"
+   ],
+   "C": [
+    "T + E = 4",
+    "S + 2E = 2"
+   ],
+   "D": [
+    "9 ÷ 2 = 4.5",
+    "6 − 4.5 = 1.5"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_028": {
+  "key": "C",
+  "options": {
+   "A": "Rs.1200",
+   "B": "Rs.1150",
+   "C": "Rs.1170",
+   "D": "Rs.570"
+  },
+  "notes": {
+   "A": "Rs.1200 is what he paid. He gained on the dog but lost on the cat, so work out each selling price on its own.",
+   "B": "Find each price on its own: the dog sold for 600 × 120 ÷ 100 = 720 rupees. Now find the cat's price after a 25% loss, and add.",
+   "C": "Yes! The dog sold for 600 × 120 ÷ 100 = 720 rupees, the cat for 600 × 75 ÷ 100 = 450, and 720 + 450 = 1170.",
+   "D": "Rs.570 is less than one pet's cost. He sold both pets, the dog for more than Rs.600 and the cat for less, so add the two selling prices."
+  },
+  "calc": {
+   "B": [
+    "600 × 120 ÷ 100 = 720"
+   ],
+   "C": [
+    "600 × 120 ÷ 100 = 720",
+    "600 × 75 ÷ 100 = 450",
+    "720 + 450 = 1170"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_029": {
+  "key": "D",
+  "options": {
+   "A": "1/3",
+   "B": "1/4",
+   "C": "2/3",
+   "D": "1/12"
+  },
+  "notes": {
+   "A": "Put all four fractions in twelfths first, then add and take away only the top numbers, in order, keeping each sign. Watch the two minus signs.",
+   "B": "This is just 1/2 − 1/4 = 1/4. The − 1/3 + 1/6 at the end still has to be done.",
+   "C": "This adds only 1/2 + 1/6 = 2/3 and leaves out the two fractions being taken away.",
+   "D": "Yes! In twelfths: 6/12 − 3/12 − 4/12 + 2/12 = 1/12."
+  },
+  "calc": {
+   "B": [
+    "1/2 − 1/4 = 1/4"
+   ],
+   "C": [
+    "1/2 + 1/6 = 2/3"
+   ],
+   "D": [
+    "6/12 − 3/12 − 4/12 + 2/12 = 1/12"
+   ]
+  },
+  "slip": [
+   "B",
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2016_030": {
+  "key": "B",
+  "options": {
+   "A": "1/24",
+   "B": "1/32",
+   "C": "1/40",
+   "D": "1/42"
+  },
+  "notes": {
+   "A": "Compare the 2nd, 4th and 6th terms: 4, 16, 64, each 4 times the last. The 1st, 3rd and 5th terms follow a times step in the bottom number too.",
+   "B": "Yes! The 1st, 3rd and 5th terms divide by 4 each time: 1/8 ÷ 4 = 1/32.",
+   "C": "From 1/2 to 1/8 the bottom number is multiplied by 4, not added to. Use the same step again from 1/8.",
+   "D": "The bottom numbers 2 and 8 follow a times pattern: 2 × 4 = 8. Keep that same pattern going from 8."
+  },
+  "calc": {
+   "B": [
+    "1/8 ÷ 4 = 1/32"
+   ],
+   "D": [
+    "2 × 4 = 8"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_031": {
+  "key": "C",
+  "options": {
+   "A": "9 × 3 + 3",
+   "B": "3 × 3 + 9",
+   "C": "9 − 3 × 3",
+   "D": "(9 + 3) × 3"
+  },
+  "notes": {
+   "A": "Multiply first, then add: this one comes to 30, which is large. Look for an expression where something is taken away.",
+   "B": "Multiply first, then add: this one comes to 18. Work out all four the same way and compare them.",
+   "C": "Yes! Multiplying comes first: 9 − 3 × 3 = 9 − 9 = 0, the smallest of the four.",
+   "D": "Brackets first, then multiply: this one comes to 36, the biggest of the four. The question asks for the least."
+  },
+  "calc": {
+   "C": [
+    "9 − 3 × 3 = 9 − 9 = 0"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_032": {
+  "key": "C",
+  "options": {
+   "A": "49%",
+   "B": "4.9%",
+   "C": "7%",
+   "D": "0.7%"
+  },
+  "notes": {
+   "A": "This is the discount in rupees: 700 − 651 = 49. To make it a percent, find what part of 700 it is and multiply by 100.",
+   "B": "This divides the discount by 10: 49 ÷ 10 = 4.9. A percent compares the discount with the price, Rs.700: work out 49 ÷ 700 × 100.",
+   "C": "Yes! The discount is 700 − 651 = 49 rupees, and 49 ÷ 700 × 100 = 7, so it is 7%.",
+   "D": "0.7% of Rs.700 is only about Rs.5, much less than the Rs.49 discount. Work out 49 ÷ 700 × 100."
+  },
+  "calc": {
+   "A": [
+    "700 − 651 = 49"
+   ],
+   "B": [
+    "49 ÷ 10 = 4.9"
+   ],
+   "C": [
+    "700 − 651 = 49",
+    "49 ÷ 700 × 100 = 7"
+   ]
+  },
+  "slip": [
+   "A",
+   "B"
+  ]
+ },
+ "EXT_G5_FP_2016_033": {
+  "key": "B",
+  "options": {
+   "A": "2.7",
+   "B": "2.25",
+   "C": "2.3",
+   "D": "2.75"
+  },
+  "notes": {
+   "A": "This puts a point in 27 as if a dozen were 10 eggs. A dozen is 12, so find how many twelves there are in 27.",
+   "B": "Yes! 27 ÷ 12 is 2 dozen with 3 eggs left over, and 3/12 = 1/4 = 0.25, so it is 2.25 dozen.",
+   "C": "This takes the 3 left-over eggs as tenths: 2 + 3/10 = 2.3. But 3 eggs are 3 out of 12, a part of a dozen, not 3 tenths.",
+   "D": "This counts the 3 left-over eggs as 3/4 of a dozen: 2 + 3/4 = 2.75. But 3 eggs are 3 out of 12, a much smaller part of a dozen."
+  },
+  "calc": {
+   "B": [
+    "3/12 = 1/4 = 0.25"
+   ],
+   "C": [
+    "2 + 3/10 = 2.3"
+   ],
+   "D": [
+    "2 + 3/4 = 2.75"
+   ]
+  },
+  "slip": [
+   "C",
+   "D"
+  ]
+ },
+ "EXT_G5_FP_2016_034": {
+  "key": "C",
+  "options": {
+   "A": "15",
+   "B": "16",
+   "C": "18",
+   "D": "22"
+  },
+  "notes": {
+   "A": "Check it: 15 buckets hold 15 × 9 = 135 litres, less than 162. Each bucket holds 108 ÷ 12 = 9 litres.",
+   "B": "Check it: 16 buckets hold 16 × 9 = 144 litres, less than 162. Each bucket holds 108 ÷ 12 = 9 litres.",
+   "C": "Yes! One bucket holds 108 ÷ 12 = 9 litres, and 162 ÷ 9 = 18 buckets.",
+   "D": "Check it: 22 buckets hold 22 × 9 = 198 litres, more than 162. Each bucket holds 108 ÷ 12 = 9 litres."
+  },
+  "calc": {
+   "A": [
+    "15 × 9 = 135",
+    "108 ÷ 12 = 9"
+   ],
+   "B": [
+    "16 × 9 = 144",
+    "108 ÷ 12 = 9"
+   ],
+   "C": [
+    "108 ÷ 12 = 9",
+    "162 ÷ 9 = 18"
+   ],
+   "D": [
+    "22 × 9 = 198",
+    "108 ÷ 12 = 9"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_035": {
+  "key": "A",
+  "options": {
+   "A": "10",
+   "B": "12",
+   "C": "8",
+   "D": "11"
+  },
+  "notes": {
+   "A": "Yes! E = 21 − 13 = 8, and working back along the chain A costs 2, so A + E = 2 + 8 = 10.",
+   "B": "Find E first: all five cost 21, and A + B and C + D together cost 6 + 7 = 13. Then work back along the chain to find A.",
+   "C": "This is the price of E alone: 21 − 13 = 8. The question asks for A and E together, so find A as well.",
+   "D": "Find E from the total first: 21 take away A + B and C + D. Then work back: D, then C, then B, then A."
+  },
+  "calc": {
+   "A": [
+    "E = 21 − 13 = 8",
+    "A + E = 2 + 8 = 10"
+   ],
+   "B": [
+    "6 + 7 = 13"
+   ],
+   "C": [
+    "21 − 13 = 8"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2016_037": {
+  "key": "D",
+  "options": {
+   "A": "30°",
+   "B": "20°",
+   "C": "60°",
+   "D": "45°"
+  },
+  "notes": {
+   "A": "Check it: 3 × 30 = 90, but the supplement of 30° is 180 − 30 = 150. Three times the angle must equal its supplement.",
+   "B": "Check it: 3 × 20 = 60, but the supplement of 20° is 180 − 20 = 160. Three times the angle must equal its supplement.",
+   "C": "This shares 180° into 3 parts: 180 ÷ 3 = 60. But three times the angle is 180° minus the angle, so the angle and its supplement make 4 equal parts.",
+   "D": "Yes! 3 × 45 = 135 and 180 − 45 = 135, so three times the angle is exactly its supplement."
+  },
+  "calc": {
+   "A": [
+    "3 × 30 = 90",
+    "180 − 30 = 150"
+   ],
+   "B": [
+    "3 × 20 = 60",
+    "180 − 20 = 160"
+   ],
+   "C": [
+    "180 ÷ 3 = 60"
+   ],
+   "D": [
+    "3 × 45 = 135",
+    "180 − 45 = 135"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2016_038": {
+  "key": "C",
+  "options": {
+   "A": "26 cm",
+   "B": "28 cm",
+   "C": "36 cm",
+   "D": "34 cm"
+  },
+  "notes": {
+   "A": "Put a = 3 into each side first, for example 2a + 6 = 2 × 3 + 6 = 12. Do the same for the other two sides, then add all three.",
+   "B": "Check the plain numbers: 6 + 5 + 7 = 18, and the a's give 2a + 3a + a = 6a. With a = 3, work out 6a and add 18.",
+   "C": "Yes! With a = 3 the sides are 12, 14 and 10 cm, and 12 + 14 + 10 = 36 cm.",
+   "D": "Check a + 7 carefully: with a = 3 it is 3 + 7 = 10. Work out the other two sides the same way, then add all three."
+  },
+  "calc": {
+   "A": [
+    "a = 3",
+    "2a + 6 = 2 × 3 + 6 = 12"
+   ],
+   "B": [
+    "6 + 5 + 7 = 18",
+    "2a + 3a + a = 6a",
+    "a = 3"
+   ],
+   "C": [
+    "a = 3",
+    "12 + 14 + 10 = 36"
+   ],
+   "D": [
+    "a = 3",
+    "3 + 7 = 10"
+   ]
+  }
+ },
+ "EXT_G5_FP_2016_039": {
+  "key": "B",
+  "options": {
+   "A": "Rs.4000",
+   "B": "Rs.3000",
+   "C": "Rs.1500",
+   "D": "Rs.2500"
+  },
+  "notes": {
+   "A": "Check it: 5 years at 10% add half the sum, and 4000 + 4000 ÷ 2 = 6000, not 4500.",
+   "B": "Yes! 5 years at 10% add 50%, so 150% of the sum is 4500. Then 1% is 4500 ÷ 150 = 30, and the sum is Rs.3000.",
+   "C": "This is the interest: 4500 ÷ 3 = 1500. The question asks for the sum lent, which earns that interest.",
+   "D": "Check it: 5 years at 10% add half the sum, and 2500 + 2500 ÷ 2 = 3750, not 4500."
+  },
+  "calc": {
+   "A": [
+    "4000 + 4000 ÷ 2 = 6000"
+   ],
+   "B": [
+    "4500 ÷ 150 = 30"
+   ],
+   "C": [
+    "4500 ÷ 3 = 1500"
+   ],
+   "D": [
+    "2500 + 2500 ÷ 2 = 3750"
+   ]
+  },
+  "slip": [
+   "C"
+  ]
+ },
+ "EXT_G5_FP_2016_040": {
+  "key": "A",
+  "options": {
+   "A": "(f + 40)",
+   "B": "(f + 30)",
+   "C": "(f − 31)",
+   "D": "(f − 30)"
+  },
+  "notes": {
+   "A": "Yes! The 25th odd number after f − 9 is (f − 9) + 1 + 24 × 2 = f + 40.",
+   "B": "f + 30 is odd, but check how far on it is. The 25th odd number after f − 9 is 1 + 24 × 2 more than f − 9: work that out and add it on.",
+   "C": "The odd numbers come after f − 9, so they are bigger than it, but f − 31 is smaller than f − 9. It is also even, because f − 9 is even.",
+   "D": "The odd numbers come after f − 9, so they are bigger than it. f − 30 is smaller than f − 9, so it comes before, not after."
+  },
+  "calc": {
+   "A": [
+    "(f − 9) + 1 + 24 × 2 = f + 40"
+   ]
+  }
+ }
+}
