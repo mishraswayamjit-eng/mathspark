@@ -1,0 +1,1180 @@
+{
+ "G4D_DATA_001": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Mon 12, Tue 29, Wed 18, Thu 35, Fri 41: how many in all?",
+      "tone": "given"
+     }
+    ],
+    "say": "The table shows the books borrowed from the school library on each day. We want the total for the week."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "all 5 days",
+      "only the biggest day",
+      "the first and the last"
+     ],
+     "ifNot": "The total for the week needs every day in the table.",
+     "kind": "choose"
+    },
+    "say": "In all means add every day. Which days do we add?"
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "12 + 29 = 41"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "41 + 18 = 59"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "59 + 35 = 94"
+     },
+     {
+      "id": "s3",
+      "op": "write",
+      "text": "94 + 41 = 135"
+     }
+    ],
+    "say": "Add them one at a time."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Total = 135 books",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "135"
+      }
+     }
+    ],
+    "say": "The total is 135 books."
+   },
+   {
+    "say": "Check by adding in a different order, from the last day back. You get 135 again."
+   },
+   {
+    "say": "For a total, add every row of the table, one at a time."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_DATA_002": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Mon 28, Tue 36, Wed 18, Thu 47, Fri 37",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Busiest − quietest = ?",
+      "tone": "given"
+     }
+    ],
+    "say": "The table shows the books borrowed from the school library. How many more on the busiest day than on the quietest day?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "Thursday, 47",
+      "Monday, 28",
+      "Wednesday, 18"
+     ],
+     "ifNot": "Look for the biggest number in the table: 47.",
+     "kind": "choose"
+    },
+    "say": "Which is the busiest day?"
+   },
+   {
+    "board": [
+     {
+      "line": "q",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "Thu 47"
+      }
+     },
+     {
+      "line": "q",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "Wed 18"
+      }
+     }
+    ],
+    "say": "Thursday with 47 is the busiest. The smallest number is 18, on Wednesday, so that is the quietest."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "47 − 18 = 29"
+     }
+    ],
+    "say": "How many more means subtract: 47 minus 18 is 29."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "29 more",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "29"
+      }
+     }
+    ],
+    "say": "So there were 29 more on the busiest day."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "18 + 29 = 47"
+     }
+    ],
+    "say": "Check: 18 plus 29 makes 47."
+   },
+   {
+    "say": "Find the biggest and the smallest first, then subtract to see how many more."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_DATA_003": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Mon 13, Tue 37, Wed 25, Thu 48, Fri 31, Sat 30",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Fri + Sat = ?",
+      "tone": "given"
+     }
+    ],
+    "say": "The table shows the glasses of lemonade sold at a stall for six days. We want Friday and Saturday together."
+   },
+   {
+    "board": [
+     {
+      "line": "q",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "Fri 31"
+      }
+     },
+     {
+      "line": "q",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "Sat 30"
+      }
+     }
+    ],
+    "say": "Find the two days in the table."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "take away",
+      "add"
+     ],
+     "ifNot": "Together means putting the two amounts into one, so we add.",
+     "kind": "choose"
+    },
+    "say": "Together means add, or take away?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "31 + 30 = 61"
+     }
+    ],
+    "say": "31 plus 30 is 61."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "61 glasses",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "61"
+      }
+     }
+    ],
+    "say": "So there were 61 on Friday and Saturday together."
+   },
+   {
+    "say": "Read the question for the days it wants, and use only those rows."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_DATA_004": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Mean of 21, 27, 30, 13, 29 = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "bars": [
+        {
+         "label": "Mon",
+         "value": 21
+        },
+        {
+         "label": "Tue",
+         "value": 27
+        },
+        {
+         "label": "Wed",
+         "value": 30
+        },
+        {
+         "label": "Thu",
+         "value": 13
+        },
+        {
+         "label": "Fri",
+         "value": 29
+        }
+       ],
+       "kind": "barChart",
+       "note": "Average = ?"
+      }
+     }
+    ],
+    "say": "What is the average of 21, 27, 30, 13 and 29?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Mean = total ÷ how many numbers"
+     }
+    ],
+    "say": "Mean is another word for average, the fair share. Add all the numbers, then divide by how many there are."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "21 + 27 = 48"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "48 + 30 = 78"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "78 + 13 = 91"
+     },
+     {
+      "id": "s3",
+      "op": "write",
+      "text": "91 + 29 = 120"
+     }
+    ],
+    "say": "Add them one at a time. The total is 120."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "2",
+      "30, the biggest number",
+      "5, how many numbers there are"
+     ],
+     "ifNot": "Count the numbers: there are 5 of them. The fair share divides the total by 5.",
+     "kind": "choose"
+    },
+    "say": "The total is 120. What do we divide it by?"
+   },
+   {
+    "board": [
+     {
+      "id": "e",
+      "op": "write",
+      "text": "120 ÷ 5 = 24"
+     }
+    ],
+    "say": "120 divided by 5 is 24."
+   },
+   {
+    "board": [
+     {
+      "id": "fa",
+      "label": true,
+      "op": "write",
+      "text": "Mean = 24",
+      "tone": "answer"
+     },
+     {
+      "line": "fa",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "24"
+      }
+     }
+    ],
+    "say": "The mean is 24."
+   },
+   {
+    "say": "For any mean: add everything up, then divide by how many numbers there are."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_DATA_005": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Mon 41, Tue 29, Wed 25, Thu 24, Fri ?",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Total 139. Fri = ?",
+      "tone": "given"
+     }
+    ],
+    "say": "The table shows the children who came to the chess club, but one day is missing. The total for the week is 139."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "41 + 29 = 70"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "70 + 25 = 95"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "95 + 24 = 119"
+     }
+    ],
+    "say": "First add the four days we know. Together they make 119."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes",
+      "No, take it away from 139"
+     ],
+     "ifNot": "119 is the four known days. The missing day is what is left of the total.",
+     "kind": "choose"
+    },
+    "say": "Is 119 the answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "139 − 119 = 20"
+     }
+    ],
+    "say": "139 minus 119 is 20."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Friday: 20",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "20"
+      }
+     }
+    ],
+    "say": "So there were 20 on Friday."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "119 + 20 = 139"
+     }
+    ],
+    "say": "Check: 119 plus 20 makes 139, the total."
+   },
+   {
+    "say": "When one row is missing, add the others and take them away from the total."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_DATA_006": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "1 picture = 10 books. Pictures: 8, 7, 5, 2",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Books in all = ?",
+      "tone": "given"
+     }
+    ],
+    "say": "One picture stands for 10 books. We want the books for all four days."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "8 + 7 = 15"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "15 + 5 = 20"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "20 + 2 = 22"
+     }
+    ],
+    "say": "First count all the pictures. Together there are 22."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, each picture is 10 books",
+      "Yes"
+     ],
+     "ifNot": "Each picture stands for 10 books, so multiply the pictures by 10.",
+     "kind": "choose"
+    },
+    "say": "Is 22 the number of books?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "22 × 10 = 220"
+     }
+    ],
+    "say": "22 pictures, each 10 books. 22 times 10 is 220."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "220 books",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "220"
+      }
+     }
+    ],
+    "say": "So 220 books were borrowed."
+   },
+   {
+    "say": "In a pictograph, always read the key first. Count pictures, then multiply by the key."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_DATA_007": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Mon 39, Tue 13, Wed 46, Thu 20, Fri 22: how many in all?",
+      "tone": "given"
+     }
+    ],
+    "say": "The table shows the kilograms of tomatoes sold by a shopkeeper on each day. We want the total for the week."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "all 5 days",
+      "the first and the last",
+      "only the biggest day"
+     ],
+     "ifNot": "The total for the week needs every day in the table.",
+     "kind": "choose"
+    },
+    "say": "In all means add every day. Which days do we add?"
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "39 + 13 = 52"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "52 + 46 = 98"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "98 + 20 = 118"
+     },
+     {
+      "id": "s3",
+      "op": "write",
+      "text": "118 + 22 = 140"
+     }
+    ],
+    "say": "Add them one at a time."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Total = 140 kilograms",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "140"
+      }
+     }
+    ],
+    "say": "The total is 140 kilograms."
+   },
+   {
+    "say": "Check by adding in a different order, from the last day back. You get 140 again."
+   },
+   {
+    "say": "For a total, add every row of the table, one at a time."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_DATA_008": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Mon 33, Tue 18, Wed 28, Thu 31, Fri 21",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Busiest − quietest = ?",
+      "tone": "given"
+     }
+    ],
+    "say": "The table shows the kilograms of tomatoes sold by a shopkeeper. How many more on the busiest day than on the quietest day?"
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Tuesday, 18",
+      "Monday, 33",
+      "Wednesday, 28"
+     ],
+     "ifNot": "Look for the biggest number in the table: 33.",
+     "kind": "choose"
+    },
+    "say": "Which is the busiest day?"
+   },
+   {
+    "board": [
+     {
+      "line": "q",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "Mon 33"
+      }
+     },
+     {
+      "line": "q",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "Tue 18"
+      }
+     }
+    ],
+    "say": "Monday with 33 is the busiest. The smallest number is 18, on Tuesday, so that is the quietest."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "33 − 18 = 15"
+     }
+    ],
+    "say": "How many more means subtract: 33 minus 18 is 15."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "15 more",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "15"
+      }
+     }
+    ],
+    "say": "So there were 15 more on the busiest day."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "18 + 15 = 33"
+     }
+    ],
+    "say": "Check: 18 plus 15 makes 33."
+   },
+   {
+    "say": "Find the biggest and the smallest first, then subtract to see how many more."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_DATA_009": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Mon 33, Tue 23, Wed 40, Thu 21, Fri 28, Sat 20",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Fri + Sat = ?",
+      "tone": "given"
+     }
+    ],
+    "say": "The table shows the books borrowed from the school library for six days. We want Friday and Saturday together."
+   },
+   {
+    "board": [
+     {
+      "line": "q",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "Fri 28"
+      }
+     },
+     {
+      "line": "q",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "Sat 20"
+      }
+     }
+    ],
+    "say": "Find the two days in the table."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "add",
+      "take away"
+     ],
+     "ifNot": "Together means putting the two amounts into one, so we add.",
+     "kind": "choose"
+    },
+    "say": "Together means add, or take away?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "28 + 20 = 48"
+     }
+    ],
+    "say": "28 plus 20 is 48."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "48 books",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "48"
+      }
+     }
+    ],
+    "say": "So there were 48 on Friday and Saturday together."
+   },
+   {
+    "say": "Read the question for the days it wants, and use only those rows."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_DATA_010": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Mean of 36, 33, 39, 37, 20 = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "bars": [
+        {
+         "label": "Mon",
+         "value": 36
+        },
+        {
+         "label": "Tue",
+         "value": 33
+        },
+        {
+         "label": "Wed",
+         "value": 39
+        },
+        {
+         "label": "Thu",
+         "value": 37
+        },
+        {
+         "label": "Fri",
+         "value": 20
+        }
+       ],
+       "kind": "barChart",
+       "note": "Average = ?"
+      }
+     }
+    ],
+    "say": "What is the average of 36, 33, 39, 37 and 20?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Mean = total ÷ how many numbers"
+     }
+    ],
+    "say": "Mean is another word for average, the fair share. Add all the numbers, then divide by how many there are."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "36 + 33 = 69"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "69 + 39 = 108"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "108 + 37 = 145"
+     },
+     {
+      "id": "s3",
+      "op": "write",
+      "text": "145 + 20 = 165"
+     }
+    ],
+    "say": "Add them one at a time. The total is 165."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "39, the biggest number",
+      "2",
+      "5, how many numbers there are"
+     ],
+     "ifNot": "Count the numbers: there are 5 of them. The fair share divides the total by 5.",
+     "kind": "choose"
+    },
+    "say": "The total is 165. What do we divide it by?"
+   },
+   {
+    "board": [
+     {
+      "id": "e",
+      "op": "write",
+      "text": "165 ÷ 5 = 33"
+     }
+    ],
+    "say": "165 divided by 5 is 33."
+   },
+   {
+    "board": [
+     {
+      "id": "fa",
+      "label": true,
+      "op": "write",
+      "text": "Mean = 33",
+      "tone": "answer"
+     },
+     {
+      "line": "fa",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "33"
+      }
+     }
+    ],
+    "say": "The mean is 33."
+   },
+   {
+    "say": "For any mean: add everything up, then divide by how many numbers there are."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_DATA_011": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Mon 35, Tue 45, Wed 18, Thu ?, Fri 41",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Total 160. Thu = ?",
+      "tone": "given"
+     }
+    ],
+    "say": "The table shows the glasses of lemonade sold at a stall, but one day is missing. The total for the week is 160."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "35 + 45 = 80"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "80 + 18 = 98"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "98 + 41 = 139"
+     }
+    ],
+    "say": "First add the four days we know. Together they make 139."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes",
+      "No, take it away from 160"
+     ],
+     "ifNot": "139 is the four known days. The missing day is what is left of the total.",
+     "kind": "choose"
+    },
+    "say": "Is 139 the answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "160 − 139 = 21"
+     }
+    ],
+    "say": "160 minus 139 is 21."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Thursday: 21",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "21"
+      }
+     }
+    ],
+    "say": "So there were 21 on Thursday."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "139 + 21 = 160"
+     }
+    ],
+    "say": "Check: 139 plus 21 makes 160, the total."
+   },
+   {
+    "say": "When one row is missing, add the others and take them away from the total."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_DATA_012": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "1 picture = 4 books. Pictures: 7, 4, 9, 2",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Books in all = ?",
+      "tone": "given"
+     }
+    ],
+    "say": "One picture stands for 4 books. We want the books for all four days."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "7 + 4 = 11"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "11 + 9 = 20"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "20 + 2 = 22"
+     }
+    ],
+    "say": "First count all the pictures. Together there are 22."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, each picture is 4 books",
+      "Yes"
+     ],
+     "ifNot": "Each picture stands for 4 books, so multiply the pictures by 4.",
+     "kind": "choose"
+    },
+    "say": "Is 22 the number of books?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "22 × 4 = 88"
+     }
+    ],
+    "say": "22 pictures, each 4 books. 22 times 4 is 88."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "88 books",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "88"
+      }
+     }
+    ],
+    "say": "So 88 books were borrowed."
+   },
+   {
+    "say": "In a pictograph, always read the key first. Count pictures, then multiply by the key."
+   }
+  ],
+  "origin": "rule"
+ }
+}

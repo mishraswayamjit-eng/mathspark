@@ -70,16 +70,16 @@ How it was made:
 | Puzzles & Magic Squares | `gr4_puzzles` | 119 | 119 | 70 | 59% | expr 66, place 4 |
 | Sequence & Series | `gr4_sequences` | 129 | 129 | 97 | 75% | sequence 93, place 4 |
 | Measurement of Time & Calendar | `gr4_time` | 122 | 122 | 8 | 7% | expr 7, place 1 |
-| Angles | `gr4_angles` | 119 | 119 | 54 | 45% | geometry 52, flow 2 |
-| Triangles | `gr4_triangles` | 106 | 106 | 46 | 43% | geometry 46 |
-| Quadrilaterals | `gr4_quads` | 126 | 126 | 62 | 49% | geometry 61, flow 1 |
-| Circle | `gr4_circle` | 72 | 72 | 25 | 35% | geometry 25 |
-| Data Handling & Graphs | `gr4_data` | 77 | 77 | 17 | 22% | expr 8, bar 8, place 1 |
+| Angles | `gr4_angles` | 186 | 186 | 100 | 54% | geometry 82, flow 18 |
+| Triangles | `gr4_triangles` | 171 | 171 | 92 | 54% | geometry 92 |
+| Quadrilaterals | `gr4_quads` | 191 | 191 | 87 | 46% | geometry 81, flow 6 |
+| Circle | `gr4_circle` | 114 | 114 | 57 | 50% | geometry 57 |
+| Data Handling & Graphs | `gr4_data` | 89 | 89 | 23 | 26% | expr 13, bar 9, place 1 |
 | Squares & Square Roots | `gr4_squares` | 107 | 107 | 58 | 54% | squares 54, expr 4 |
 | Ratio & Proportion | `gr4_ratio` | 93 | 93 | 53 | 57% | ratio 28, bar 25 |
 | Age Problems | `gr4_ages` | 81 | 81 | 54 | 67% | expr 28, bar 25, place 1 |
-| Counting & Arrangements | `gr4_counting` | 58 | 58 | 13 | 22% | expr 8, counting 5 |
-| **All Grade 4** | | **2710** | **2710** | **1463** | **54%** | |
+| Counting & Arrangements | `gr4_counting` | 94 | 94 | 41 | 44% | counting 33, expr 8 |
+| **All Grade 4** | | **2997** | **2997** | **1646** | **55%** | |
 
 ## 2. Served by an existing board if its chapter were opened
 
@@ -97,15 +97,15 @@ Each board refuses chapters outside its `nodes` set. Trying every board on every
 | Equations | 18 | flow 12, expr 5, place 1 |
 | Puzzles & Magic Squares | 1 | squares 1 |
 | Sequence & Series | 12 | expr 11, squares 1 |
-| Angles | 14 | geometry 7, expr 7 |
-| Triangles | 11 | geometry 9, expr 2 |
-| Quadrilaterals | 29 | geometry 13, squares 7, expr 7, place 2 |
-| Circle | 9 | geometry 6, expr 2, squares 1 |
+| Angles | 26 | geometry 18, expr 8 |
+| Triangles | 28 | geometry 20, expr 6, place 2 |
+| Quadrilaterals | 58 | geometry 39, squares 10, expr 7, place 2 |
+| Circle | 13 | geometry 7, place 3, expr 2, squares 1 |
 | Data Handling & Graphs | 2 | squares 2 |
 | Squares & Square Roots | 1 | expr 1 |
 | Ratio & Proportion | 7 | expr 4, place 2, squares 1 |
 | Counting & Arrangements | 2 | squares 2 |
-| **All** | **157** | expr 66, place 16, squares 23, journey 1, ratio 4, flow 12, geometry 35 |
+| **All** | **219** | expr 71, place 21, squares 26, journey 1, ratio 4, flow 12, geometry 84 |
 
 ## 3. Why served topics still have gaps
 
@@ -146,21 +146,21 @@ Shapes: 8 × Other; 8 × The nth term of an arithmetic sequence: first + (n − 
 Board reasons: 114 × bar no recipe matches the lesson.
 Shapes: 88 × Clock times, durations, calendars; 21 × Measurement puzzles (overlaps, cuts, posts, leaks); 4 × No working: the lesson has no line of maths; 1 × Key is "None of these", "All of these" or "data inadequate".
 
-**Angles** (65 not served of 119).
-Shapes: 17 × Complements and supplements (including with letters); 15 × Clock hands; 13 × Turning to face a direction (compass); 8 × No working: the lesson has no line of maths.
+**Angles** (86 not served of 186).
+Shapes: 28 × Complements and supplements (including with letters); 21 × Clock hands; 17 × Turning to face a direction (compass); 8 × No working: the lesson has no line of maths.
 
-**Triangles** (60 not served of 106).
-Shapes: 41 × Angles from the 180° rule (ratios, isosceles, exterior); 10 × Name the type of triangle (answer in words); 9 × No working: the lesson has no line of maths.
+**Triangles** (79 not served of 171).
+Shapes: 57 × Angles from the 180° rule (ratios, isosceles, exterior); 10 × Name the type of triangle (answer in words); 9 × No working: the lesson has no line of maths; 2 × Other triangle questions.
 
-**Quadrilaterals** (64 not served of 126).
-Shapes: 18 × Other area and perimeter questions (regular polygons, decimals); 13 × No working: the lesson has no line of maths; 10 × Side from perimeter or area (then the other measure); 9 × Two shapes with equal perimeter or area.
+**Quadrilaterals** (104 not served of 191).
+Shapes: 24 × Other area and perimeter questions (regular polygons, decimals); 20 × Two shapes with equal perimeter or area; 17 × Tiles, cost per square metre, how many fit; 16 × Side from perimeter or area (then the other measure).
 
-**Circle** (47 not served of 72).
-Shapes: 19 × Circles (circumference with π); 12 × Paths, borders, cut-outs and painted walls (outer minus inner); 11 × No working: the lesson has no line of maths; 3 × Two shapes with equal perimeter or area.
+**Circle** (57 not served of 114).
+Shapes: 24 × Circles (circumference with π); 17 × Paths, borders, cut-outs and painted walls (outer minus inner); 11 × No working: the lesson has no line of maths; 3 × Two shapes with equal perimeter or area.
 
-**Data Handling & Graphs** (60 not served of 77).
-Board reasons: 60 × bar no recipe matches the lesson.
-Shapes: 19 × Multi-step money and quantity word problems; 18 × Needs the printed figure (the question points at a picture); 13 × Averages; 9 × No working: the lesson has no line of maths.
+**Data Handling & Graphs** (66 not served of 89).
+Board reasons: 66 × bar no recipe matches the lesson.
+Shapes: 25 × Multi-step money and quantity word problems; 18 × Needs the printed figure (the question points at a picture); 13 × Averages; 9 × No working: the lesson has no line of maths.
 
 **Squares & Square Roots** (49 not served of 107).
 Shapes: 13 × Other; 10 × Least number to add or subtract to reach a perfect square (or how many are left over); 8 × Which option is a perfect square (or not a square); 7 × Expressions with squares: x² − y², (x + y)², sums of squares, numbers between two squares.
@@ -172,8 +172,8 @@ Shapes: 16 × Unitary method: cost or amount for a new quantity (direct); 8 × O
 **Age Problems** (27 not served of 81).
 Shapes: 25 × Ages later or earlier; 2 × Long sums in a story, patterns and carry questions.
 
-**Counting & Arrangements** (45 not served of 58).
-Shapes: 21 × Other; 9 × No working: the lesson has no line of maths; 5 × Games, handshakes, pairs; 4 × How many n-digit numbers (all, odd, even) there are.
+**Counting & Arrangements** (53 not served of 94).
+Shapes: 24 × Other; 10 × Games, handshakes, pairs; 9 × No working: the lesson has no line of maths; 4 × How many n-digit numbers (all, odd, even) there are.
 
 ## 4. What the unserved questions are, topic by topic
 
@@ -304,43 +304,46 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Clock times, durations, calendars | 88 | 0 / 33 | partly | Unit ladder | `EXT_G4_FP_2020_009` 17th of month is Saturday. First day of month was?<br>`G4_C_TIME_003` 22 August 2025 was a Friday. What day of the week was 10 September 20…<br>`G4_C_TIME_041` Write 11967 seconds in hours, minutes and seconds. | A timeline in hours and minutes; the puzzles add gains, losses and time zones. |
 | Measurement puzzles (overlaps, cuts, posts, leaks) | 21 | 0 / 5 | no | — | `EXT_G4_FP_2021_022` Teacher: angle between hands=45°. What time?<br>`G4_C_TIME_022` A cricket match starts at 6:45 am and ends at 2:40 pm. How long does…<br>`G4_C_TIME_048` What date is 58 days after 16 April 2028? (Give the day and month.) | Each puzzle has its own trick (fence posts, overlaps, one more cut); nothing shared to generate. |
 
-### Angles (`gr4_angles`): 65 not served
+### Angles (`gr4_angles`): 86 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | No working: the lesson has no line of maths | 8 | 0 / 4 | no | never: words only | `EXT_G4_WS2_CH18_001` A line segment has how many end points?<br>`EXT_G4_WS2_CH18_003` Three or more points on the same line are called:<br>`G4A_ANGLES_004` Arjun is facing East. He makes a three-quarter turn anticlockwise. Wh… | Nothing to animate: the lesson explains in words only. |
 | Key is "None of these", "All of these" or "data inadequate" | 1 | 0 / 1 | partly | — | `EXT_G4_FP_2024_038` Man walking south-west turns clockwise to face north. Degrees turned? | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
-| Turning to face a direction (compass) | 13 | 0 / 10 | no | — | `EXT_G4_FP_2020_025` Man facing north turns 135° left, then 225° right. Facing?<br>`G4A_ANGLES_012` From 2:10 to 2:50 on the same afternoon, both hands of a clock keep t…<br>`G4A_ANGLES_017` A toy robot is facing North. Each time Kavya presses a button, the ro… | Owner decision: compass questions keep the ordinary lesson. |
-| Clock hands | 15 | 0 / 14 | no | — | `EXT_G4_FP_2024_017` Angle between hour and minute hand at 7:20 pm?<br>`PYQ_2019_Q40` When a boy asks a teacher, what is the time now?, the teacher replies…<br>`Q_CH18_015` At which of these times is the angle between the clock hands the GREA… | Owner decision: clock questions keep the ordinary lesson. |
-| Complements and supplements (including with letters) | 17 | 0 / 12 | yes | Angle facts on the geometry board | `EXT_G4_FP_2021_016` Angle = 35°. Sum of complementary and supplementary?<br>`EXT_G4_FP_2025_031` Which pair of angles is supplementary?<br>`PYQ_2017_Q40` Which of the following pairs of angles are complementary to each othe… | 90 − a or 180 − a; letter answers need the board to carry a letter. |
+| Turning to face a direction (compass) | 17 | 0 / 10 | no | — | `EXT_G4_FP_2020_025` Man facing north turns 135° left, then 225° right. Facing?<br>`G4A_ANGLES_013` At 12 noon the hour hand of a clock points straight up at the 12. Lat…<br>`G4D_ANGLES_064` Through how many degrees does the minute hand of a clock turn in 900… | Owner decision: compass questions keep the ordinary lesson. |
+| Clock hands | 21 | 0 / 20 | no | — | `EXT_G4_FP_2024_017` Angle between hour and minute hand at 7:20 pm?<br>`G4D_ANGLES_061` Meena looks at the wall clock at 11:30. What is the smaller angle bet…<br>`Q_CH18_013` At which of these times will the angle between the clock hands be obt… | Owner decision: clock questions keep the ordinary lesson. |
+| Complements and supplements (including with letters) | 28 | 0 / 19 | yes | Angle facts on the geometry board | `EXT_G4_FP_2021_016` Angle = 35°. Sum of complementary and supplementary?<br>`G4D_ANGLES_020` An angle measures 25°. What is the sum of its complement and its supp…<br>`G4D_ANGLES_056` Which pair of angles given below is complementary? | 90 − a or 180 − a; letter answers need the board to carry a letter. |
 | Crossing lines and straight angles (vertically opposite, linear pairs, angles round a point) | 2 | 0 / 2 | partly | Angle facts on the geometry board | `G4A_ANGLES_009` Two straight lines cross each other. One of the angles formed is 4 ti…<br>`G4A_ANGLES_019` Two straight lines cross each other and make four angles around the c… | Fixed facts, but the stories add halving and ratio steps in their own order. |
 | Answer is a name or a statement (what kind of angle, which statement is true) | 4 | 0 / 4 | no | — | `EXT_G4_WS2_CH18_006` An angle of 180° is called a:<br>`EXT_G4_WS2_CH18_007` What type of angle is 135°?<br>`EXT_G4_WS2_CH18_008` Two angles that add up to 90° are called: | The key is words; the working is a check, not a calculation. |
 | Other angle questions (ratios, rays round a point, rangoli stories) | 5 | 0 / 5 | partly | Angle facts on the geometry board | `EXT_G4_FP_2025_013` Angle between hour and minute at 18 minutes past 5?<br>`EXT_G4_WS2_CH18_005` A right angle measures:<br>`G4A_ANGLES_002` A round pizza is cut from the centre into 8 equal slices. Ria eats 3… | Mixed. |
 | Other | 5 | 0 / 5 | no | — | `EXT_G4_FP_2025_013` Angle between hour and minute at 18 minutes past 5?<br>`EXT_G4_WS2_CH18_005` A right angle measures:<br>`G4A_ANGLES_002` A round pizza is cut from the centre into 8 equal slices. Ria eats 3… | No rule matched. |
 
-### Triangles (`gr4_triangles`): 60 not served
+### Triangles (`gr4_triangles`): 79 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | No working: the lesson has no line of maths | 9 | 0 / 9 | no | never: words only | `EXT_G4_WS2_CH19_002` A triangle with all sides equal is called:<br>`G4A_TRIANGLES_002` The angles of a triangle are 35°, 55° and 90°. What kind of triangle…<br>`Q_CH19_016` How many axes of symmetry does a scalene triangle have? | Nothing to animate: the lesson explains in words only. |
 | Name the type of triangle (answer in words) | 10 | 0 / 7 | partly | Triangle facts on the geometry board | `EXT_G4_FP_2022_019` Which pair can be isosceles triangle angles?<br>`G4A_TRIANGLES_014` An isosceles triangle has a perimeter of 50 cm. One of its sides is 1…<br>`Q_CH19_006` Which of the following are the measures of the angles of an isosceles… | Work out the angles or sides, then name it; the key is words, so the board must end on a label. |
-| Angles from the 180° rule (ratios, isosceles, exterior) | 41 | 0 / 34 | yes | Triangle facts on the geometry board | `EXT_G4_FP_2021_035` Which angles CANNOT be triangle angles?<br>`G4A_TRIANGLES_015` Which of these statements about triangles is true?<br>`G4A_TRIANGLES_028` Two sides of a triangle are 9 cm and 4 cm. The third side is a whole… | 180 − the known angles, or 180 ÷ the ratio parts: fixed shapes. |
+| Angles from the 180° rule (ratios, isosceles, exterior) | 57 | 0 / 41 | yes | Triangle facts on the geometry board | `EXT_G4_FP_2021_035` Which angles CANNOT be triangle angles?<br>`G4A_TRIANGLES_021` Aman has a big box of sticks. Every stick is 3 cm, 4 cm or 8 cm long,…<br>`G4D_TRIANGLES_059` Priya wants to draw a triangle with the three side lengths given. For… | 180 − the known angles, or 180 ÷ the ratio parts: fixed shapes. |
+| Sides: can these make a triangle, possible third side, Pythagoras | 1 | 0 / 1 | partly | Triangle facts on the geometry board | `G4D_TRIANGLES_039` Riya places two equilateral tiles of side 19 cm so that they share on… | Sum and difference of two sides; the right-angle checks square the sides. |
+| Other triangle questions | 2 | 0 / 1 | partly | Triangle facts on the geometry board | `G4D_TRIANGLES_055` A triangular piece of paper has an area of 95 sq cm. Its base is 10 c…<br>`G4D_TRIANGLES_060` A carpenter joins three wooden strips end to end to make a triangular… | Mixed. |
+| Other | 2 | 0 / 1 | no | — | `G4D_TRIANGLES_055` A triangular piece of paper has an area of 95 sq cm. Its base is 10 c…<br>`G4D_TRIANGLES_060` A carpenter joins three wooden strips end to end to make a triangular… | No rule matched. |
 
-### Quadrilaterals (`gr4_quads`): 64 not served
+### Quadrilaterals (`gr4_quads`): 104 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | No working: the lesson has no line of maths | 13 | 0 / 10 | no | never: words only | `EXT_G4_WS2_CH20_003` A rectangle has:<br>`G4A_QUADS_022` Which of these statements about quadrilaterals is true?<br>`Q_CH20_018` In a rhombus, the axes of symmetry are: | Nothing to animate: the lesson explains in words only. |
 | Sides written with letters (perimeter as an expression) | 1 | 0 / 1 | partly | Expressions board, more shapes | `EXT_G4_FP_2021_038` Perimeter of square a = 28cm. Area of rectangle 3a × 2a? | Add the sides as expressions, then substitute. |
-| Two shapes with equal perimeter or area | 9 | 0 / 9 | yes | Area and perimeter, more recipes | `EXT_G4_FP_2020_028` Wire bent into rectangle 16×12cm. Same wire bent into square. Side?<br>`G4A_QUADS_005` A wire is bent into a square of side 18 cm. The same wire is then ben…<br>`Q_CH20_014` The perimeter of an equilateral triangle is equal to that of a square… | Work out one shape, carry the number to the other. |
+| Two shapes with equal perimeter or area | 20 | 0 / 20 | yes | Area and perimeter, more recipes | `EXT_G4_FP_2020_028` Wire bent into rectangle 16×12cm. Same wire bent into square. Side?<br>`G4D_QUADS_026` A wire is bent into a rectangle 33 cm long and 23 cm wide. The same w…<br>`G4D_QUADS_033` The perimeter of a square is equal to the perimeter of a rectangle 30… | Work out one shape, carry the number to the other. |
 | Triangles inside area questions (half a rectangle, a missing side, possible perimeters) | 1 | 0 / 0 | partly | Triangle facts on the geometry board | `PYQ_2016_Q29` A square and an equilateral triangle have equal perimeter. Then which… | Triangle inequality or a missing side; small. |
-| Side from perimeter or area (then the other measure) | 10 | 0 / 9 | yes | Area and perimeter, more recipes | `EXT_G4_FP_2020_017` Rectangle length 2 more than width. Length=8ft. Area?<br>`G4A_QUADS_017` A rectangle has an area of 24 sq cm. Its length is made 2 times as lo…<br>`PYQ_2017_Q21` The length of a rectangle is twice its breadth and both are natural n… | Half the perimeter minus the length, or area ÷ length: two fixed steps, then often area or perimeter. |
-| Paths, borders, cut-outs and painted walls (outer minus inner) | 8 | 0 / 8 | partly | Area and perimeter, more recipes | `EXT_G4_FP_2024_024` Eight equal circles are drawn inside a rectangle in 2 rows of 4. Each…<br>`G4A_QUADS_006` A rectangular garden is 20 m long and 14 m wide. A path 2 m wide runs…<br>`G4A_QUADS_012` A rectangular field is 30 m long and 20 m wide. Fence posts are fixed… | Outer area minus inner area is regular; the stories add tiles, cans and costs. |
-| Tiles, cost per square metre, how many fit | 4 | 0 / 4 | partly | Area and perimeter, more recipes | `G4A_QUADS_007` A floor is 6 m long and 4 m wide. It is covered with square tiles of…<br>`G4A_QUADS_011` A hall is 12 m long and 9 m wide. Carpet for the whole floor costs ₹1…<br>`G4A_QUADS_020` A big square is divided by straight lines into 3 rows of 3 equal smal… | Area then ÷ or ×. |
-| Other area and perimeter questions (regular polygons, decimals) | 18 | 0 / 15 | yes | Area and perimeter, more recipes | `EXT_G4_FP_2022_013` Perimeter of square = 132cm. Area?<br>`G4A_QUADS_010` A rectangle is 20 cm long and 15 cm wide. Its length is made 5 cm lon…<br>`Q_CH20_007` Find the side of a square whose perimeter is numerically equal to its… | Side × count or ÷ count. |
-| Other | 18 | 0 / 15 | no | — | `EXT_G4_FP_2022_013` Perimeter of square = 132cm. Area?<br>`G4A_QUADS_010` A rectangle is 20 cm long and 15 cm wide. Its length is made 5 cm lon…<br>`Q_CH20_007` Find the side of a square whose perimeter is numerically equal to its… | No rule matched. |
+| Side from perimeter or area (then the other measure) | 16 | 0 / 15 | yes | Area and perimeter, more recipes | `EXT_G4_FP_2020_017` Rectangle length 2 more than width. Length=8ft. Area?<br>`G4D_QUADS_013` The perimeter of a square is 24 cm. What is its area?<br>`G4D_QUADS_025` The area of a rectangle is 312 sq cm and its length is 24 cm. What is… | Half the perimeter minus the length, or area ÷ length: two fixed steps, then often area or perimeter. |
+| Paths, borders, cut-outs and painted walls (outer minus inner) | 12 | 0 / 12 | partly | Area and perimeter, more recipes | `EXT_G4_FP_2024_024` Eight equal circles are drawn inside a rectangle in 2 rows of 4. Each…<br>`G4A_QUADS_012` A rectangular field is 30 m long and 20 m wide. Fence posts are fixed…<br>`G4D_QUADS_040` A rectangle 24 cm long and 6 cm wide is cut into 4 equal squares. By… | Outer area minus inner area is regular; the stories add tiles, cans and costs. |
+| Tiles, cost per square metre, how many fit | 17 | 0 / 17 | partly | Area and perimeter, more recipes | `G4A_QUADS_007` A floor is 6 m long and 4 m wide. It is covered with square tiles of…<br>`G4D_QUADS_041` Meena puts 5 square tiles of side 9 cm in one straight row, edge to e…<br>`G4D_QUADS_054` A school puts a wire all round its rectangular garden, 25 m by 21 m.… | Area then ÷ or ×. |
+| Other area and perimeter questions (regular polygons, decimals) | 24 | 0 / 21 | yes | Area and perimeter, more recipes | `EXT_G4_FP_2022_013` Perimeter of square = 132cm. Area?<br>`G4A_QUADS_023` The four angles of a quadrilateral add up to 360°. Which of these can…<br>`PYQ_2019_Q30` The perimeter of a square is 36 cm. Three such squares are joined edg… | Side × count or ÷ count. |
+| Other | 24 | 0 / 21 | no | — | `EXT_G4_FP_2022_013` Perimeter of square = 132cm. Area?<br>`G4A_QUADS_023` The four angles of a quadrilateral add up to 360°. Which of these can…<br>`PYQ_2019_Q30` The perimeter of a square is 36 cm. Three such squares are joined edg… | No rule matched. |
 
-### Circle (`gr4_circle`): 47 not served
+### Circle (`gr4_circle`): 57 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
@@ -348,10 +351,10 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Sides written with letters (perimeter as an expression) | 1 | 0 / 1 | partly | Expressions board, more shapes | `Q_CH21_017` The area of a circle is 616 cm². Find its radius. (Use π = 22/7) | Add the sides as expressions, then substitute. |
 | Two shapes with equal perimeter or area | 3 | 0 / 3 | yes | Area and perimeter, more recipes | `EXT_G4_FP_2022_020` Circumference and area of circle are numerically same. Diameter?<br>`G4A_CIRCLE_011` Two circles are drawn with the same centre. The radius of the big cir…<br>`G4A_CIRCLE_016` The radius of a big circle is equal to the diameter of a small circle… | Work out one shape, carry the number to the other. |
 | Triangles inside area questions (half a rectangle, a missing side, possible perimeters) | 1 | 0 / 1 | partly | Triangle facts on the geometry board | `G4A_CIRCLE_017` Three equal circles with centres A, B and C each have a radius of 4 c… | Triangle inequality or a missing side; small. |
-| Paths, borders, cut-outs and painted walls (outer minus inner) | 12 | 0 / 11 | partly | Area and perimeter, more recipes | `EXT_G4_FP_2022_033` Eight equal circles are drawn inside a rectangle in 2 rows of 4. Each…<br>`G4A_CIRCLE_019` A small circle of radius 3 cm lies inside a big circle of radius 10 c…<br>`G4A_CIRCLE_026` Twelve equal circles are drawn inside a rectangle in 3 rows of 4. Eac… | Outer area minus inner area is regular; the stories add tiles, cans and costs. |
-| Circles (circumference with π) | 19 | 0 / 16 | partly | Area and perimeter, more recipes | `EXT_G4_FP_2021_024` Area of circle = 3× circumference. Radius?<br>`G4A_CIRCLE_007` Six round bangles, each of radius 4 cm, are placed in a straight row…<br>`G4A_CIRCLE_023` Five points are marked on a circle. Every pair of points is joined by… | The geometry board has no circle yet. |
+| Paths, borders, cut-outs and painted walls (outer minus inner) | 17 | 0 / 16 | partly | Area and perimeter, more recipes | `EXT_G4_FP_2022_033` Eight equal circles are drawn inside a rectangle in 2 rows of 4. Each…<br>`G4A_CIRCLE_021` The circumference of a circle is 88 cm. The circle fits exactly insid…<br>`G4A_CIRCLE_031` A small circle is drawn inside a big circle. The small circle touches… | Outer area minus inner area is regular; the stories add tiles, cans and costs. |
+| Circles (circumference with π) | 24 | 0 / 20 | partly | Area and perimeter, more recipes | `EXT_G4_FP_2021_024` Area of circle = 3× circumference. Radius?<br>`G4A_CIRCLE_012` The diameter of a circle is 12 cm longer than its radius. What is the…<br>`G4A_CIRCLE_030` Eight points are marked on a circle, equally spaced all the way round… | The geometry board has no circle yet. |
 
-### Data Handling & Graphs (`gr4_data`): 60 not served
+### Data Handling & Graphs (`gr4_data`): 66 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
@@ -359,7 +362,7 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | No working: the lesson has no line of maths | 9 | 0 / 4 | no | never: words only | `G4A_DATA_001` Rohit's runs in five cricket matches were: Match 1 34, Match 2 52, Ma…<br>`Q_DH_005` The mode of 3, 5, 7, 5, 9, 5, 2 is:<br>`Q_DH_014` Find the median of: 7, 3, 9, 5, 11. | Nothing to animate: the lesson explains in words only. |
 | Two overlapping groups (at least one, both, neither) | 1 | 0 / 1 | partly | Factor tree, more shapes | `G4A_DATA_038` In a class of 40 children, 24 like cricket and 20 like football. 6 ch… | The factor board's Venn could hold counts instead of primes. |
 | Averages | 13 | 0 / 8 | partly | Money ledger | `G4A_DATA_023` Meera read 12 pages on Monday, 0 pages on Tuesday, 9 pages on Wednesd…<br>`G4A_DATA_036` Class 4A has 20 children and their average mark in a test is 30. Clas…<br>`G4A_DATA_044` Ravi took five tests, each out of 20 marks. In four of them he got 12… | Total = average × count, then take away; varied stories. |
-| Multi-step money and quantity word problems | 19 | 0 / 17 | no | Money ledger | `G4A_DATA_004` The number of children present in Class 4 was: Mon 38, Tue 35, Wed 40…<br>`G4A_DATA_020` A tally chart of birds uses bundles of 5 and single strokes. Crows: 2…<br>`G4A_DATA_034` Four friends have 8, 14, 11 and 7 marbles. They share the marbles so… | Each story has its own chain of 3 to 8 operations. |
+| Multi-step money and quantity word problems | 25 | 0 / 17 | no | Money ledger | `G4A_DATA_004` The number of children present in Class 4 was: Mon 38, Tue 35, Wed 40…<br>`G4A_DATA_025` A school has three clubs. Art: 9 girls and 6 boys. Music: 7 girls and…<br>`G4D_DATA_003` The table shows the glasses of lemonade sold at a stall over six days… | Each story has its own chain of 3 to 8 operations. |
 
 ### Squares & Square Roots (`gr4_squares`): 49 not served
 
@@ -393,7 +396,7 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Ages later or earlier | 25 | 0 / 7 | yes | Money ledger | `BOOST_EXT_G4_FP_2016_010_07` Arjun is 47 years old and Riya is 9 years old. What was the differenc…<br>`G4A_AGES_008` Ravi is 12 years old now. In how many years will he be 20 years old?<br>`G4A_AGES_030` A father is 40 years old. His three children are 4, 6 and 8 years old… | Each age moves by the same years. |
 | Long sums in a story, patterns and carry questions | 2 | 0 / 1 | no | — | `G4A_AGES_022` Aman is twice as old as Bhavna. Four years ago, Aman was three times…<br>`G4A_AGES_024` Neel says that in 6 years he will be twice as old as he was 2 years a… | Each its own. |
 
-### Counting & Arrangements (`gr4_counting`): 45 not served
+### Counting & Arrangements (`gr4_counting`): 53 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
@@ -403,8 +406,8 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | How many odd or even numbers in a range | 1 | 0 / 0 | yes | Counting boxes | `G4A_COUNTING_006` How many even numbers are there from 1 to 30? | (last − first) ÷ 2 + 1 on a strip; one shape. |
 | How many n-digit numbers (all, odd, even) there are | 4 | 0 / 0 | yes | Counting boxes | `G4A_COUNTING_008` How many different 2-digit numbers can you make using only the digits…<br>`G4A_COUNTING_025` How many 2-digit numbers have a tens digit that is bigger than the on…<br>`G4A_COUNTING_026` How many 3-digit numbers have digits that add up to 4? | Boxes for each place with 9, 10, 10, 5 choices: the counting-boxes picture. |
 | Arrangements of given digits (how many numbers can be formed) | 2 | 0 / 1 | partly | Counting boxes | `EXT_G4_FP_2024_029` Using digits 1,5,3,7 each once, how many numbers >5000?<br>`G4A_COUNTING_015` A window has 4 small square panes, arranged as 2 rows of 2. Counting… | Boxes with choices multiplied, but zero and repeats change the first box each time. |
-| Games, handshakes, pairs | 5 | 0 / 0 | partly | Counting boxes | `EXT_G4_FP_2021_004` A,B,C,D play chess. Each plays 2 games with every other. Total games?<br>`EXT_G4_FP_2023_035` 15 people meeting, each shakes hands once. Total handshakes?<br>`G4A_COUNTING_016` 16 players enter a knockout badminton tournament. In every match the… | n(n − 1) ÷ 2 with a tree; rare. |
-| Other | 21 | 0 / 4 | no | — | `EXT_G4_FP_2021_014` Points on circle, max 15 line segments. How many points?<br>`G4A_COUNTING_027` A square board is divided into 9 small squares, in 3 rows of 3. Count…<br>`G4A_COUNTING_037` Ria writes down all the whole numbers from 6 to 10: 6, 7, 8, 9, 10. H… | No rule matched. |
+| Games, handshakes, pairs | 10 | 0 / 0 | partly | Counting boxes | `EXT_G4_FP_2021_004` A,B,C,D play chess. Each plays 2 games with every other. Total games?<br>`G4A_COUNTING_019` An ice-cream shop has 4 flavours: mango, chocolate, vanilla and straw…<br>`G4D_COUNTING_003` In a school kabaddi league, each of 8 teams plays every other team ex… | n(n − 1) ÷ 2 with a tree; rare. |
+| Other | 24 | 0 / 4 | no | — | `EXT_G4_FP_2021_014` Points on circle, max 15 line segments. How many points?<br>`G4A_COUNTING_028` Four small squares are joined in a single row to make a long strip. C…<br>`G4A_COUNTING_042` Ravi is 4th in a queue. How many children are standing in front of hi… | No rule matched. |
 
 ## 5. What new boards would unlock (generated ranking)
 
@@ -414,20 +417,20 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 
 | # | Family | Kind | Regular | Partly | Likely | Stretch | Owner-held | Topics and groups | Draws | Reuses |
 |---:|---|---|---:|---:|---:|---:|---:|---|---|---|
-| 1 | Unit ladder | new board | 0 | 91 | 46 | 0 | 14 | units: time 3; time: time 88 | A ladder of units (km, m, cm, mm; kg, g; litre, ml; hours, minutes) where a quantity steps down or up by its factor, then is shared into containers with any remainder shown. | place board slide (× and ÷ by 10, 100, 1000); journey timeline for clock times |
-| 2 | Expressions board, more shapes | extend | 44 | 43 | 59 | 0 | 0 | fractions: expression 7; algebra: story 7, simplify 10, substitute-compare 4, evaluate 5; puzzles: fraction-of 16, compare-options 12, other 14, story 3; quads: algebra 1; circle: algebra 1; squares: square-expression 7 | The equals ladder with powers (5², 2³), fraction-of terms, negative middle results, letters replaced by their values, and several option expressions worked out side by side. | expr board (equals ladder) |
-| 3 | Area and perimeter, more recipes | extend | 40 | 43 | 56 | 0 | 0 | quads: inverse 10, compare-shapes 9, other 18, composite 8, cost-tiles 4; circle: circle 19, compare-shapes 3, composite 12 | The rectangle stage run backwards (side from perimeter or area), with a path or border cut away (outer minus inner), and two shapes with the same perimeter side by side. | geometry board (rectangle stage, unit squares) |
+| 1 | Area and perimeter, more recipes | extend | 63 | 70 | 89 | 0 | 0 | quads: inverse 16, compare-shapes 20, other 24, composite 12, cost-tiles 17; circle: circle 24, compare-shapes 3, composite 17 | The rectangle stage run backwards (side from perimeter or area), with a path or border cut away (outer minus inner), and two shapes with the same perimeter side by side. | geometry board (rectangle stage, unit squares) |
+| 2 | Unit ladder | new board | 0 | 91 | 46 | 0 | 14 | units: time 3; time: time 88 | A ladder of units (km, m, cm, mm; kg, g; litre, ml; hours, minutes) where a quantity steps down or up by its factor, then is shared into containers with any remainder shown. | place board slide (× and ÷ by 10, 100, 1000); journey timeline for clock times |
+| 3 | Expressions board, more shapes | extend | 44 | 43 | 59 | 0 | 0 | fractions: expression 7; algebra: story 7, simplify 10, substitute-compare 4, evaluate 5; puzzles: fraction-of 16, compare-options 12, other 14, story 3; quads: algebra 1; circle: algebra 1; squares: square-expression 7 | The equals ladder with powers (5², 2³), fraction-of terms, negative middle results, letters replaced by their values, and several option expressions worked out side by side. | expr board (equals ladder) |
 | 4 | Factor tree, more shapes | extend | 30 | 49 | 50 | 0 | 0 | factors: other 47, large-hcf 1, hcf-lcm-product 10, three-numbers 12, remainder 6, bells 2; data: venn 1 | Three trees and a three-circle Venn for HCF or LCM of three numbers, the LCM carried on to a clock time or a count of multiples, and remainders added back. | factor board (tree, Venn, digit rules) |
-| 5 | Triangle facts on the geometry board | extend | 41 | 12 | 41 | 0 | 0 | triangles: angle-sum 41, classify 10; quads: triangle-sides 1; circle: triangle-sides 1 | A triangle whose angles fill in from the 180° rule (ratios as one tape of parts, isosceles twins), sides tested against each other, and its type named from what was found. | geometry board; tape for angle ratios |
+| 5 | Triangle facts on the geometry board | extend | 57 | 15 | 56 | 0 | 0 | triangles: angle-sum 57, classify 10, sides 1, other 2; quads: triangle-sides 1; circle: triangle-sides 1 | A triangle whose angles fill in from the 180° rule (ratios as one tape of parts, isosceles twins), sides tested against each other, and its type named from what was found. | geometry board; tape for angle ratios |
 | 6 | Place board, digits | extend | 42 | 9 | 40 | 0 | 0 | numbers: place-value 12, form-number 4; operations: missing-digits 9; decimals: concept 26 | Digits dropped into the place chart to make the greatest or smallest number, digit sums added under the chart, two digits swapped to show the change in place value, and missing digits found column by column. | place board (chart, column sums) |
-| 7 | Money ledger | new board | 25 | 22 | 32 | 19 | 0 | decimals: story 9; data: average 13; ages: ages 25 | Two columns, money out and money in, filled line by line from the story, then totalled and compared (profit, loss, short by); signed amounts as gains and losses for integers. | bar board (two compared bars); place column sums for the totals |
+| 7 | Money ledger | new board | 25 | 22 | 32 | 25 | 0 | decimals: story 9; data: average 13; ages: ages 25 | Two columns, money out and money in, filled line by line from the story, then totalled and compared (profit, loss, short by); signed amounts as gains and losses for integers. | bar board (two compared bars); place column sums for the totals |
 | 8 | Fraction wall, more shapes | extend | 17 | 28 | 28 | 0 | 0 | fractions: equivalent 6, compare 11, other 17, remaining 9, story 2 | The fraction wall used to compare and order (common denominator rows), find a missing numerator, and take fractions of what is left in turn. | fractions board (fraction wall) |
-| 9 | Equations board, more shapes | extend | 2 | 33 | 18 | 0 | 0 | fractions: fraction-equation 2; equations: other 33 | The equations board with √x as the unknown (then square it), two equations at once (sum and difference), and equations written from words. | flow board (linear generator) |
-| 10 | Sequence strip | new board | 16 | 11 | 19 | 0 | 0 | numbers: nth-odd-even 6; sequences: growing 2, sum 2, nth-term 8, next-ap 6, story 2, odd-one-out 1 | The terms sit in boxes on a strip with a jump arc (+d, ×r) between each pair; the nth term is the first box plus (n − 1) jumps, and a sum pairs the ends. | tape (boxes in a row); expr for the a + (n − 1)d line |
-| 11 | Angle facts on the geometry board | extend | 17 | 7 | 18 | 0 | 0 | angles: comp-supp 17, other 5, crossing 2 | Crossing lines, straight angles, complements and supplements and parallel lines on the twin stage, with each angle filled in as it is found. | geometry board (angle stage, protractor check) |
+| 9 | Angle facts on the geometry board | extend | 28 | 7 | 27 | 0 | 0 | angles: comp-supp 28, other 5, crossing 2 | Crossing lines, straight angles, complements and supplements and parallel lines on the twin stage, with each angle filled in as it is found. | geometry board (angle stage, protractor check) |
+| 10 | Equations board, more shapes | extend | 2 | 33 | 18 | 0 | 0 | fractions: fraction-equation 2; equations: other 33 | The equations board with √x as the unknown (then square it), two equations at once (sum and difference), and equations written from words. | flow board (linear generator) |
+| 11 | Sequence strip | new board | 16 | 11 | 19 | 0 | 0 | numbers: nth-odd-even 6; sequences: growing 2, sum 2, nth-term 8, next-ap 6, story 2, odd-one-out 1 | The terms sit in boxes on a strip with a jump arc (+d, ×r) between each pair; the nth term is the first box plus (n − 1) jumps, and a sum pairs the ends. | tape (boxes in a row); expr for the a + (n − 1)d line |
 | 12 | Ratio (unitary) table | new board | 17 | 5 | 17 | 0 | 0 | ratio: unitary 16, three-part 5, inverse 1 | Two rows (quantity and cost, men and days) with ÷ and × arrows down to one unit and back up, or a kept product for inverse variation; three-part ratios as one tape. | bar board arithmetic and ledger; tape for three-part ratios |
-| 13 | Square and root | new board | 12 | 9 | 15 | 7 | 0 | squares: is-square 8, nearest-square 10, square-of 1, next-square 1, find-root 1 | An n × n square of dots or tiles that is split into tens and units to work out n², bracketed between two known squares to find a root, and grown by one border (2n + 1) to reach the next square. | geometry unit squares; place column × for n × n; tape for the 2n + 1 border |
-| 14 | Counting boxes | new board | 7 | 10 | 11 | 0 | 0 | numbers: count-digits 3; counting: handshakes 5, arrangements 2, odd-even-range 1, n-digit-count 4, page-digits 2 | One box per digit place with the number of choices written in it and multiplied; ranges of numbers as a strip counted in steps (odd, even, multiples); page digits by blocks of 1-, 2- and 3-digit numbers. | place chart (digit slots); tape for ranges |
+| 13 | Counting boxes | new board | 7 | 15 | 13 | 0 | 0 | numbers: count-digits 3; counting: handshakes 10, arrangements 2, odd-even-range 1, n-digit-count 4, page-digits 2 | One box per digit place with the number of choices written in it and multiplied; ranges of numbers as a strip counted in steps (odd, even, multiples); page digits by blocks of 1-, 2- and 3-digit numbers. | place chart (digit slots); tape for ranges |
+| 14 | Square and root | new board | 12 | 9 | 15 | 7 | 0 | squares: is-square 8, nearest-square 10, square-of 1, next-square 1, find-root 1 | An n × n square of dots or tiles that is split into tens and units to work out n², bracketed between two known squares to find a root, and grown by one border (2n + 1) to reach the next square. | geometry unit squares; place column × for n × n; tape for the 2n + 1 border |
 | 15 | Per-cent bar, more recipes | extend | 0 | 13 | 7 | 0 | 0 | ratio: ratio-other 8, ratio-change 5 | The bar board's 100% tape, run backwards (whole from a part, cost price from selling price), as a fraction of the whole (what per cent), or twice in a row (successive changes, discounts). | bar board (tape, percent recipe) |
 | 16 | Interest year strip | extend | 0 | 0 | 0 | 0 | 0 |  | One block of interest per year beside the principal, so rate, time or principal is found by dividing the blocks back out; two accounts side by side. | bar board (interest recipe, tape) |
 | 17 | Journey board, more shapes | extend | 0 | 0 | 0 | 0 | 0 |  | Two travellers on one road (meeting, racing, who arrives first), a journey in legs with average speed as total distance over total time, and streams. | journey board (road and clock) |
@@ -449,18 +452,18 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 | Puzzles & Magic Squares | 119 | 70 | 28 | 17 | 115 | 97% | 102 | 86% | 0 |
 | Sequence & Series | 129 | 97 | 16 | 5 | 118 | 91% | 113 | 88% | 0 |
 | Measurement of Time & Calendar | 122 | 8 | 0 | 88 | 96 | 79% | 52 | 43% | 0 |
-| Angles | 119 | 54 | 17 | 7 | 78 | 66% | 72 | 61% | 28 |
-| Triangles | 106 | 46 | 41 | 10 | 97 | 92% | 86 | 81% | 0 |
-| Quadrilaterals | 126 | 62 | 37 | 14 | 113 | 90% | 100 | 79% | 0 |
-| Circle | 72 | 25 | 3 | 33 | 61 | 85% | 44 | 61% | 0 |
-| Data Handling & Graphs | 77 | 17 | 0 | 14 | 31 | 40% | 24 | 31% | 0 |
+| Angles | 186 | 100 | 28 | 7 | 135 | 73% | 127 | 68% | 38 |
+| Triangles | 171 | 92 | 57 | 13 | 162 | 95% | 147 | 86% | 0 |
+| Quadrilaterals | 191 | 87 | 60 | 31 | 178 | 93% | 154 | 81% | 0 |
+| Circle | 114 | 57 | 3 | 43 | 103 | 90% | 81 | 71% | 0 |
+| Data Handling & Graphs | 89 | 23 | 0 | 14 | 37 | 42% | 30 | 34% | 0 |
 | Squares & Square Roots | 107 | 58 | 19 | 9 | 86 | 80% | 79 | 74% | 0 |
 | Ratio & Proportion | 93 | 53 | 17 | 18 | 88 | 95% | 76 | 82% | 0 |
 | Age Problems | 81 | 54 | 25 | 0 | 79 | 98% | 75 | 93% | 0 |
-| Counting & Arrangements | 58 | 13 | 7 | 7 | 27 | 47% | 22 | 38% | 0 |
-| **All Grade 4** | **2710** | **1463** | **310** | **385** | **2158** | **80%** | **1920** | **71%** | **42** |
+| Counting & Arrangements | 94 | 41 | 7 | 12 | 60 | 64% | 53 | 56% | 0 |
+| **All Grade 4** | **2997** | **1646** | **360** | **420** | **2426** | **81%** | **2164** | **72%** | **52** |
 
-Topics under 70% even on the likely count: `gr4_operations`, `gr4_decimals`, `gr4_units`, `gr4_algebra`, `gr4_time`, `gr4_angles`, `gr4_circle`, `gr4_data`, `gr4_counting`.
+Topics under 70% even on the likely count: `gr4_operations`, `gr4_decimals`, `gr4_units`, `gr4_algebra`, `gr4_time`, `gr4_angles`, `gr4_data`, `gr4_counting`.
 
 ## 7. Questions no board should serve
 
@@ -474,10 +477,10 @@ Held by an owner decision for now (each would fit a family; revisiting the decis
 
 | Decision | Questions |
 |---|---:|
-| clock hands keep the ordinary lesson (geometry decision) | 15 |
+| clock hands keep the ordinary lesson (geometry decision) | 21 |
+| compass turns keep the ordinary lesson (geometry decision) | 17 |
 | unit conversions keep their table lessons (bar-model decision) | 14 |
-| compass turns keep the ordinary lesson (geometry decision) | 13 |
-| **Total** | **42** |
+| **Total** | **52** |
 
 Groups with no family proposed (reasoning, words, one-off puzzles; they keep the ordinary lesson):
 
@@ -486,7 +489,7 @@ Groups with no family proposed (reasoning, words, one-off puzzles; they keep the
 | Measurement puzzles (overlaps, cuts, posts, leaks) | 93 |
 | Long sums in a story, patterns and carry questions | 78 |
 | Decimal reasoning (calculator slips, ÷ 0.25) | 57 |
-| Other | 47 |
+| Other | 50 |
 | Write an expression or equation from words (answer has letters) | 43 |
 | Roman numerals and number names | 19 |
 | Number puzzles (palindromes, reversed digits, clues) | 19 |
@@ -494,7 +497,7 @@ Groups with no family proposed (reasoning, words, one-off puzzles; they keep the
 | Answer is a name or a statement (what kind of angle, which statement is true) | 4 |
 | Form the equation from words (answer is an equation) | 3 |
 | Special patterns: squares, primes, Roman numerals, fractions, repeating cycles, digit patterns | 2 |
-| **Total** | **380** |
+| **Total** | **383** |
 
 
 <!-- census:end -->

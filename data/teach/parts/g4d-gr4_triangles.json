@@ -1,0 +1,9497 @@
+{
+ "G4D_TRIANGLES_001": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Triangle: angles 82°, 58° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "?",
+        "b": "82°",
+        "c": "58°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "A triangle has three angles, and we know two of them."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "360°",
+      "90°",
+      "180°"
+     ],
+     "ifNot": "Tear the three corners off a paper triangle and they fit together along a straight line. A straight line is 180 degrees.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "82 + 50 = 132"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "82 + 58 = 140"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 140."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 140°",
+      "No, take it away from 180"
+     ],
+     "ifNot": "140 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 140. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 140 = 40"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 140 is 40."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 40°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "40°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "40°",
+        "b": "82°",
+        "c": "58°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "So the third angle is 40 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "82 + 58 + 40 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The trap is to stop after adding. The sum is only the two angles we know; the third angle is what is left."
+   },
+   {
+    "say": "So for the third angle of a triangle: add the two you know, then take that away from 180."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_002": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Triangle: angles 45°, 48° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "?",
+        "b": "45°",
+        "c": "48°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "A triangle has three angles, and we know two of them."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "180°",
+      "90°",
+      "360°"
+     ],
+     "ifNot": "Tear the three corners off a paper triangle and they fit together along a straight line. A straight line is 180 degrees.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "45 + 40 = 85"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "45 + 48 = 93"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 93."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 93°",
+      "No, take it away from 180"
+     ],
+     "ifNot": "93 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 93. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 90 = 90"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "180 − 93 = 87"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 93 is 87."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 87°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "87°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "87°",
+        "b": "45°",
+        "c": "48°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "So the third angle is 87 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "45 + 48 + 87 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The trap is to stop after adding. The sum is only the two angles we know; the third angle is what is left."
+   },
+   {
+    "say": "So for the third angle of a triangle: add the two you know, then take that away from 180."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_003": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Triangle: angles 31°, 54° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "?",
+        "b": "31°",
+        "c": "54°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "A triangle has three angles, and we know two of them."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "360°",
+      "180°",
+      "90°"
+     ],
+     "ifNot": "Tear the three corners off a paper triangle and they fit together along a straight line. A straight line is 180 degrees.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "31 + 50 = 81"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "31 + 54 = 85"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 85."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 85°",
+      "No, take it away from 180"
+     ],
+     "ifNot": "85 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 85. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 80 = 100"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "180 − 85 = 95"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 85 is 95."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 95°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "95°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "95°",
+        "b": "31°",
+        "c": "54°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "So the third angle is 95 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "31 + 54 + 95 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The trap is to stop after adding. The sum is only the two angles we know; the third angle is what is left."
+   },
+   {
+    "say": "So for the third angle of a triangle: add the two you know, then take that away from 180."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_004": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Triangle: angles 55°, 68° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "?",
+        "b": "55°",
+        "c": "68°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "A triangle has three angles, and we know two of them."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "90°",
+      "180°",
+      "360°"
+     ],
+     "ifNot": "Tear the three corners off a paper triangle and they fit together along a straight line. A straight line is 180 degrees.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "55 + 60 = 115"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "55 + 68 = 123"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 123."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, take it away from 180",
+      "Yes, the answer is 123°"
+     ],
+     "ifNot": "123 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 123. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 120 = 60"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "180 − 123 = 57"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 123 is 57."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 57°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "57°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "57°",
+        "b": "55°",
+        "c": "68°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "So the third angle is 57 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "55 + 68 + 57 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The trap is to stop after adding. The sum is only the two angles we know; the third angle is what is left."
+   },
+   {
+    "say": "So for the third angle of a triangle: add the two you know, then take that away from 180."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_005": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Triangle: angles 89.5°, 53° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "?",
+        "b": "89.5°",
+        "c": "53°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "A triangle has three angles, and we know two of them."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "180°",
+      "90°",
+      "360°"
+     ],
+     "ifNot": "Tear the three corners off a paper triangle and they fit together along a straight line. A straight line is 180 degrees.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "89.5 + 53 = 142.5"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 142.5."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 142.5°",
+      "No, take it away from 180"
+     ],
+     "ifNot": "142.5 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 142.5. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 142.5 = 37.5"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 142.5 is 37.5."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 37.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "37.5°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "37.5°",
+        "b": "89.5°",
+        "c": "53°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "So the third angle is 37.5 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "89.5 + 53 + 37.5 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The trap is to stop after adding. The sum is only the two angles we know; the third angle is what is left."
+   },
+   {
+    "say": "So for the third angle of a triangle: add the two you know, then take that away from 180."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_006": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Triangle: angles 38.5°, 42.5° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "?",
+        "b": "38.5°",
+        "c": "42.5°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "A triangle has three angles, and we know two of them."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "90°",
+      "180°",
+      "360°"
+     ],
+     "ifNot": "Tear the three corners off a paper triangle and they fit together along a straight line. A straight line is 180 degrees.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "38.5 + 42.5 = 81"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 81."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, take it away from 180",
+      "Yes, the answer is 81°"
+     ],
+     "ifNot": "81 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 81. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 80 = 100"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "180 − 81 = 99"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 81 is 99."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 99°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "99°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "99°",
+        "b": "38.5°",
+        "c": "42.5°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "So the third angle is 99 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "38.5 + 42.5 + 99 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The trap is to stop after adding. The sum is only the two angles we know; the third angle is what is left."
+   },
+   {
+    "say": "So for the third angle of a triangle: add the two you know, then take that away from 180."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_007": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Triangle: angles 44.5°, 76° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "?",
+        "b": "44.5°",
+        "c": "76°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "A triangle has three angles, and we know two of them."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "360°",
+      "90°",
+      "180°"
+     ],
+     "ifNot": "Tear the three corners off a paper triangle and they fit together along a straight line. A straight line is 180 degrees.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "44.5 + 76 = 120.5"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 120.5."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, take it away from 180",
+      "Yes, the answer is 120.5°"
+     ],
+     "ifNot": "120.5 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 120.5. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 120.5 = 59.5"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 120.5 is 59.5."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 59.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "59.5°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "59.5°",
+        "b": "44.5°",
+        "c": "76°"
+       },
+       "kind": "triangle",
+       "shape": "scalene"
+      }
+     }
+    ],
+    "say": "So the third angle is 59.5 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "44.5 + 76 + 59.5 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The trap is to stop after adding. The sum is only the two angles we know; the third angle is what is left."
+   },
+   {
+    "say": "So for the third angle of a triangle: add the two you know, then take that away from 180."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_008": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Angles in the ratio 1 : 2 : 9. Largest angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "1 part",
+        "2 parts",
+        "9 parts"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     },
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The angles of this triangle are in the ratio 1 to 2 to 9. We want the largest angle."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "1 part, 2 parts, 9 parts"
+     }
+    ],
+    "say": "Think of equal parts: 1 part, 2 parts, 9 parts."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "3 parts",
+      "12 parts",
+      "13 parts"
+     ],
+     "ifNot": "Count every part of every share: add the ratio numbers together.",
+     "kind": "choose"
+    },
+    "say": "How many equal parts are there altogether?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "1 + 2 + 9 = 12"
+     }
+    ],
+    "say": "1 plus 2 plus 9 makes 12. So there are 12 equal parts in all."
+   },
+   {
+    "say": "All 12 parts together make 180 degrees."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "180 − 12",
+      "180 ÷ 12",
+      "180 × 12"
+     ],
+     "ifNot": "Sharing equally means dividing: 180 shared among 12 equal parts.",
+     "kind": "choose"
+    },
+    "say": "So how big is 1 part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "180 ÷ 12 = 15"
+     }
+    ],
+    "say": "180 divided by 12 is 15. So 1 part is 15 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "9 × 15 = 135"
+     }
+    ],
+    "say": "Careful: 15 is only 1 part. The largest angle has 9 parts. 9 times 15 is 135."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Largest angle = 135°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "135°"
+      }
+     }
+    ],
+    "say": "So the largest angle is 135 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "15 + 30 + 135 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "15°",
+        "30°",
+        "135°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "Check: the shares make 180 together. It works."
+   },
+   {
+    "say": "So with a ratio: add the parts, divide 180 by that to get 1 part, then multiply by the parts you need."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_009": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Angles in the ratio 1 : 1 : 2. Largest angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "1 part",
+        "1 part",
+        "2 parts"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     },
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The angles of this triangle are in the ratio 1 to 1 to 2. We want the largest angle."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "1 part, 1 part, 2 parts"
+     }
+    ],
+    "say": "Think of equal parts: 1 part, 1 part, 2 parts."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "3 parts",
+      "4 parts",
+      "5 parts"
+     ],
+     "ifNot": "Count every part of every share: add the ratio numbers together.",
+     "kind": "choose"
+    },
+    "say": "How many equal parts are there altogether?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "1 + 1 + 2 = 4"
+     }
+    ],
+    "say": "1 plus 1 plus 2 makes 4. So there are 4 equal parts in all."
+   },
+   {
+    "say": "All 4 parts together make 180 degrees."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "180 × 4",
+      "180 ÷ 4",
+      "180 − 4"
+     ],
+     "ifNot": "Sharing equally means dividing: 180 shared among 4 equal parts.",
+     "kind": "choose"
+    },
+    "say": "So how big is 1 part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "180 ÷ 4 = 45"
+     }
+    ],
+    "say": "180 divided by 4 is 45. So 1 part is 45 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "2 × 45 = 90"
+     }
+    ],
+    "say": "Careful: 45 is only 1 part. The largest angle has 2 parts. 2 times 45 is 90."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Largest angle = 90°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "90°"
+      }
+     }
+    ],
+    "say": "So the largest angle is 90 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "45 + 45 + 90 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "45°",
+        "45°",
+        "90°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "Check: the shares make 180 together. It works."
+   },
+   {
+    "say": "So with a ratio: add the parts, divide 180 by that to get 1 part, then multiply by the parts you need."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_010": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Angles in the ratio 1 : 2 : 3. Largest angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "1 part",
+        "2 parts",
+        "3 parts"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     },
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The angles of this triangle are in the ratio 1 to 2 to 3. We want the largest angle."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "1 part, 2 parts, 3 parts"
+     }
+    ],
+    "say": "Think of equal parts: 1 part, 2 parts, 3 parts."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "3 parts",
+      "6 parts",
+      "7 parts"
+     ],
+     "ifNot": "Count every part of every share: add the ratio numbers together.",
+     "kind": "choose"
+    },
+    "say": "How many equal parts are there altogether?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "1 + 2 + 3 = 6"
+     }
+    ],
+    "say": "1 plus 2 plus 3 makes 6. So there are 6 equal parts in all."
+   },
+   {
+    "say": "All 6 parts together make 180 degrees."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "180 − 6",
+      "180 ÷ 6",
+      "180 × 6"
+     ],
+     "ifNot": "Sharing equally means dividing: 180 shared among 6 equal parts.",
+     "kind": "choose"
+    },
+    "say": "So how big is 1 part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "180 ÷ 6 = 30"
+     }
+    ],
+    "say": "180 divided by 6 is 30. So 1 part is 30 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "3 × 30 = 90"
+     }
+    ],
+    "say": "Careful: 30 is only 1 part. The largest angle has 3 parts. 3 times 30 is 90."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Largest angle = 90°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "90°"
+      }
+     }
+    ],
+    "say": "So the largest angle is 90 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "30 + 60 + 90 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "30°",
+        "60°",
+        "90°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "Check: the shares make 180 together. It works."
+   },
+   {
+    "say": "So with a ratio: add the parts, divide 180 by that to get 1 part, then multiply by the parts you need."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_011": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Angles in the ratio 2 : 3 : 5. Smallest angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "2 parts",
+        "3 parts",
+        "5 parts"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     },
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The angles of this triangle are in the ratio 2 to 3 to 5. We want the smallest angle."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "2 parts, 3 parts, 5 parts"
+     }
+    ],
+    "say": "Think of equal parts: 2 parts, 3 parts, 5 parts."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "10 parts",
+      "3 parts",
+      "11 parts"
+     ],
+     "ifNot": "Count every part of every share: add the ratio numbers together.",
+     "kind": "choose"
+    },
+    "say": "How many equal parts are there altogether?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "2 + 3 + 5 = 10"
+     }
+    ],
+    "say": "2 plus 3 plus 5 makes 10. So there are 10 equal parts in all."
+   },
+   {
+    "say": "All 10 parts together make 180 degrees."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "180 × 10",
+      "180 − 10",
+      "180 ÷ 10"
+     ],
+     "ifNot": "Sharing equally means dividing: 180 shared among 10 equal parts.",
+     "kind": "choose"
+    },
+    "say": "So how big is 1 part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "180 ÷ 10 = 18"
+     }
+    ],
+    "say": "180 divided by 10 is 18. So 1 part is 18 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "2 × 18 = 36"
+     }
+    ],
+    "say": "Careful: 18 is only 1 part. The smallest angle has 2 parts. 2 times 18 is 36."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Smallest angle = 36°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "36°"
+      }
+     }
+    ],
+    "say": "So the smallest angle is 36 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "36 + 54 + 90 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "36°",
+        "54°",
+        "90°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "Check: the shares make 180 together. It works."
+   },
+   {
+    "say": "So with a ratio: add the parts, divide 180 by that to get 1 part, then multiply by the parts you need."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_012": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Angles in the ratio 1 : 2 : 6. Largest angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "1 part",
+        "2 parts",
+        "6 parts"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     },
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The angles of this triangle are in the ratio 1 to 2 to 6. We want the largest angle."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "1 part, 2 parts, 6 parts"
+     }
+    ],
+    "say": "Think of equal parts: 1 part, 2 parts, 6 parts."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "10 parts",
+      "3 parts",
+      "9 parts"
+     ],
+     "ifNot": "Count every part of every share: add the ratio numbers together.",
+     "kind": "choose"
+    },
+    "say": "How many equal parts are there altogether?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "1 + 2 + 6 = 9"
+     }
+    ],
+    "say": "1 plus 2 plus 6 makes 9. So there are 9 equal parts in all."
+   },
+   {
+    "say": "All 9 parts together make 180 degrees."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "180 × 9",
+      "180 − 9",
+      "180 ÷ 9"
+     ],
+     "ifNot": "Sharing equally means dividing: 180 shared among 9 equal parts.",
+     "kind": "choose"
+    },
+    "say": "So how big is 1 part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "180 ÷ 9 = 20"
+     }
+    ],
+    "say": "180 divided by 9 is 20. So 1 part is 20 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "6 × 20 = 120"
+     }
+    ],
+    "say": "Careful: 20 is only 1 part. The largest angle has 6 parts. 6 times 20 is 120."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Largest angle = 120°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "120°"
+      }
+     }
+    ],
+    "say": "So the largest angle is 120 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "20 + 40 + 120 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "20°",
+        "40°",
+        "120°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "Check: the shares make 180 together. It works."
+   },
+   {
+    "say": "So with a ratio: add the parts, divide 180 by that to get 1 part, then multiply by the parts you need."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_013": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Angles in the ratio 1 : 5 : 6. Largest angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "1 part",
+        "5 parts",
+        "6 parts"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     },
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The angles of this triangle are in the ratio 1 to 5 to 6. We want the largest angle."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "1 part, 5 parts, 6 parts"
+     }
+    ],
+    "say": "Think of equal parts: 1 part, 5 parts, 6 parts."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "13 parts",
+      "3 parts",
+      "12 parts"
+     ],
+     "ifNot": "Count every part of every share: add the ratio numbers together.",
+     "kind": "choose"
+    },
+    "say": "How many equal parts are there altogether?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "1 + 5 + 6 = 12"
+     }
+    ],
+    "say": "1 plus 5 plus 6 makes 12. So there are 12 equal parts in all."
+   },
+   {
+    "say": "All 12 parts together make 180 degrees."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "180 × 12",
+      "180 − 12",
+      "180 ÷ 12"
+     ],
+     "ifNot": "Sharing equally means dividing: 180 shared among 12 equal parts.",
+     "kind": "choose"
+    },
+    "say": "So how big is 1 part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "180 ÷ 12 = 15"
+     }
+    ],
+    "say": "180 divided by 12 is 15. So 1 part is 15 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "6 × 15 = 90"
+     }
+    ],
+    "say": "Careful: 15 is only 1 part. The largest angle has 6 parts. 6 times 15 is 90."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Largest angle = 90°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "90°"
+      }
+     }
+    ],
+    "say": "So the largest angle is 90 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "15 + 75 + 90 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "15°",
+        "75°",
+        "90°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "Check: the shares make 180 together. It works."
+   },
+   {
+    "say": "So with a ratio: add the parts, divide 180 by that to get 1 part, then multiply by the parts you need."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_014": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Angles in the ratio 1 : 1 : 4. Largest angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "1 part",
+        "1 part",
+        "4 parts"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     },
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The angles of this triangle are in the ratio 1 to 1 to 4. We want the largest angle."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "1 part, 1 part, 4 parts"
+     }
+    ],
+    "say": "Think of equal parts: 1 part, 1 part, 4 parts."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "7 parts",
+      "3 parts",
+      "6 parts"
+     ],
+     "ifNot": "Count every part of every share: add the ratio numbers together.",
+     "kind": "choose"
+    },
+    "say": "How many equal parts are there altogether?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "1 + 1 + 4 = 6"
+     }
+    ],
+    "say": "1 plus 1 plus 4 makes 6. So there are 6 equal parts in all."
+   },
+   {
+    "say": "All 6 parts together make 180 degrees."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "180 − 6",
+      "180 × 6",
+      "180 ÷ 6"
+     ],
+     "ifNot": "Sharing equally means dividing: 180 shared among 6 equal parts.",
+     "kind": "choose"
+    },
+    "say": "So how big is 1 part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "180 ÷ 6 = 30"
+     }
+    ],
+    "say": "180 divided by 6 is 30. So 1 part is 30 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "4 × 30 = 120"
+     }
+    ],
+    "say": "Careful: 30 is only 1 part. The largest angle has 4 parts. 4 times 30 is 120."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Largest angle = 120°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "120°"
+      }
+     }
+    ],
+    "say": "So the largest angle is 120 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "30 + 30 + 120 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "30°",
+        "30°",
+        "120°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         2.89
+        ],
+        [
+         10.0,
+         2.89
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "Check: the shares make 180 together. It works."
+   },
+   {
+    "say": "So with a ratio: add the parts, divide 180 by that to get 1 part, then multiply by the parts you need."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_015": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle. Vertex angle = 59°. Each base angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "59°",
+        "b": "?",
+        "c": "?"
+       },
+       "kind": "triangle",
+       "note": "The two base angles marked ? are equal",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "The vertex angle of this isosceles triangle is 59 degrees. How big is each base angle?"
+   },
+   {
+    "say": "The vertex angle is at the top, between the two equal sides. The two base angles at the bottom are equal, like twins."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "just 59",
+      "180 − 59 = 121",
+      "180 + 59 = 239"
+     ],
+     "ifNot": "Take the vertex angle out of the 180. What is left belongs to the two base angles together.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The three angles of a triangle make 180. So what do the two base angles share?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "180 − 59 = 121"
+     }
+    ],
+    "say": "121. That is both base angles together."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "70.5°",
+      "60.5°",
+      "121°"
+     ],
+     "ifNot": "The two base angles are equal, and they share 121. So each one is half of 121.",
+     "kind": "choose"
+    },
+    "say": "So how big is each base angle?"
+   },
+   {
+    "board": [
+     {
+      "id": "h0",
+      "op": "write",
+      "text": "120 ÷ 2 = 60"
+     },
+     {
+      "id": "h1",
+      "op": "write",
+      "text": "1 ÷ 2 = 0.5"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "121 ÷ 2 = 60.5"
+     }
+    ],
+    "say": "Half of 121 is 60.5."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Each base angle = 60.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "60.5°"
+      }
+     }
+    ],
+    "say": "So each base angle is 60.5 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "59 + 60.5 + 60.5 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "59°",
+        "b": "60.5°",
+        "c": "60.5°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "Check: 59 plus 60.5 plus 60.5 makes 180."
+   },
+   {
+    "say": "When you know the vertex angle: take it from 180, then halve what is left."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_016": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle. Vertex angle = 57°. Each base angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "57°",
+        "b": "?",
+        "c": "?"
+       },
+       "kind": "triangle",
+       "note": "The two base angles marked ? are equal",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "The vertex angle of this isosceles triangle is 57 degrees. How big is each base angle?"
+   },
+   {
+    "say": "The vertex angle is at the top, between the two equal sides. The two base angles at the bottom are equal, like twins."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "180 − 57 = 123",
+      "180 + 57 = 237",
+      "just 57"
+     ],
+     "ifNot": "Take the vertex angle out of the 180. What is left belongs to the two base angles together.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The three angles of a triangle make 180. So what do the two base angles share?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "180 − 57 = 123"
+     }
+    ],
+    "say": "123. That is both base angles together."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "71.5°",
+      "123°",
+      "61.5°"
+     ],
+     "ifNot": "The two base angles are equal, and they share 123. So each one is half of 123.",
+     "kind": "choose"
+    },
+    "say": "So how big is each base angle?"
+   },
+   {
+    "board": [
+     {
+      "id": "h0",
+      "op": "write",
+      "text": "120 ÷ 2 = 60"
+     },
+     {
+      "id": "h1",
+      "op": "write",
+      "text": "3 ÷ 2 = 1.5"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "123 ÷ 2 = 61.5"
+     }
+    ],
+    "say": "Half of 123 is 61.5."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Each base angle = 61.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "61.5°"
+      }
+     }
+    ],
+    "say": "So each base angle is 61.5 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "57 + 61.5 + 61.5 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "57°",
+        "b": "61.5°",
+        "c": "61.5°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "Check: 57 plus 61.5 plus 61.5 makes 180."
+   },
+   {
+    "say": "When you know the vertex angle: take it from 180, then halve what is left."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_017": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle. Vertex angle = 113°. Each base angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "113°",
+        "b": "?",
+        "c": "?"
+       },
+       "kind": "triangle",
+       "note": "The two base angles marked ? are equal",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "The vertex angle of this isosceles triangle is 113 degrees. How big is each base angle?"
+   },
+   {
+    "say": "The vertex angle is at the top, between the two equal sides. The two base angles at the bottom are equal, like twins."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "just 113",
+      "180 − 113 = 67",
+      "180 + 113 = 293"
+     ],
+     "ifNot": "Take the vertex angle out of the 180. What is left belongs to the two base angles together.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The three angles of a triangle make 180. So what do the two base angles share?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "180 − 113 = 67"
+     }
+    ],
+    "say": "67. That is both base angles together."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "67°",
+      "43.5°",
+      "33.5°"
+     ],
+     "ifNot": "The two base angles are equal, and they share 67. So each one is half of 67.",
+     "kind": "choose"
+    },
+    "say": "So how big is each base angle?"
+   },
+   {
+    "board": [
+     {
+      "id": "h0",
+      "op": "write",
+      "text": "60 ÷ 2 = 30"
+     },
+     {
+      "id": "h1",
+      "op": "write",
+      "text": "7 ÷ 2 = 3.5"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "67 ÷ 2 = 33.5"
+     }
+    ],
+    "say": "Half of 67 is 33.5."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Each base angle = 33.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "33.5°"
+      }
+     }
+    ],
+    "say": "So each base angle is 33.5 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "113 + 33.5 + 33.5 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "113°",
+        "b": "33.5°",
+        "c": "33.5°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "Check: 113 plus 33.5 plus 33.5 makes 180."
+   },
+   {
+    "say": "When you know the vertex angle: take it from 180, then halve what is left."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_018": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle. Vertex angle = 41°. Each base angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "41°",
+        "b": "?",
+        "c": "?"
+       },
+       "kind": "triangle",
+       "note": "The two base angles marked ? are equal",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "The vertex angle of this isosceles triangle is 41 degrees. How big is each base angle?"
+   },
+   {
+    "say": "The vertex angle is at the top, between the two equal sides. The two base angles at the bottom are equal, like twins."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "just 41",
+      "180 − 41 = 139",
+      "180 + 41 = 221"
+     ],
+     "ifNot": "Take the vertex angle out of the 180. What is left belongs to the two base angles together.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The three angles of a triangle make 180. So what do the two base angles share?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "180 − 41 = 139"
+     }
+    ],
+    "say": "139. That is both base angles together."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "139°",
+      "69.5°",
+      "79.5°"
+     ],
+     "ifNot": "The two base angles are equal, and they share 139. So each one is half of 139.",
+     "kind": "choose"
+    },
+    "say": "So how big is each base angle?"
+   },
+   {
+    "board": [
+     {
+      "id": "h0",
+      "op": "write",
+      "text": "130 ÷ 2 = 65"
+     },
+     {
+      "id": "h1",
+      "op": "write",
+      "text": "9 ÷ 2 = 4.5"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "139 ÷ 2 = 69.5"
+     }
+    ],
+    "say": "Half of 139 is 69.5."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Each base angle = 69.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "69.5°"
+      }
+     }
+    ],
+    "say": "So each base angle is 69.5 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "41 + 69.5 + 69.5 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "41°",
+        "b": "69.5°",
+        "c": "69.5°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "Check: 41 plus 69.5 plus 69.5 makes 180."
+   },
+   {
+    "say": "When you know the vertex angle: take it from 180, then halve what is left."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_019": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle. Vertex angle = 53°. Each base angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "53°",
+        "b": "?",
+        "c": "?"
+       },
+       "kind": "triangle",
+       "note": "The two base angles marked ? are equal",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "The vertex angle of this isosceles triangle is 53 degrees. How big is each base angle?"
+   },
+   {
+    "say": "The vertex angle is at the top, between the two equal sides. The two base angles at the bottom are equal, like twins."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "180 − 53 = 127",
+      "just 53",
+      "180 + 53 = 233"
+     ],
+     "ifNot": "Take the vertex angle out of the 180. What is left belongs to the two base angles together.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The three angles of a triangle make 180. So what do the two base angles share?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "180 − 53 = 127"
+     }
+    ],
+    "say": "127. That is both base angles together."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "127°",
+      "73.5°",
+      "63.5°"
+     ],
+     "ifNot": "The two base angles are equal, and they share 127. So each one is half of 127.",
+     "kind": "choose"
+    },
+    "say": "So how big is each base angle?"
+   },
+   {
+    "board": [
+     {
+      "id": "h0",
+      "op": "write",
+      "text": "120 ÷ 2 = 60"
+     },
+     {
+      "id": "h1",
+      "op": "write",
+      "text": "7 ÷ 2 = 3.5"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "127 ÷ 2 = 63.5"
+     }
+    ],
+    "say": "Half of 127 is 63.5."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Each base angle = 63.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "63.5°"
+      }
+     }
+    ],
+    "say": "So each base angle is 63.5 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "53 + 63.5 + 63.5 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "53°",
+        "b": "63.5°",
+        "c": "63.5°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "Check: 53 plus 63.5 plus 63.5 makes 180."
+   },
+   {
+    "say": "When you know the vertex angle: take it from 180, then halve what is left."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_020": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle. Vertex angle = 115°. Each base angle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "115°",
+        "b": "?",
+        "c": "?"
+       },
+       "kind": "triangle",
+       "note": "The two base angles marked ? are equal",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "The vertex angle of this isosceles triangle is 115 degrees. How big is each base angle?"
+   },
+   {
+    "say": "The vertex angle is at the top, between the two equal sides. The two base angles at the bottom are equal, like twins."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "180 − 115 = 65",
+      "just 115",
+      "180 + 115 = 295"
+     ],
+     "ifNot": "Take the vertex angle out of the 180. What is left belongs to the two base angles together.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     }
+    ],
+    "say": "The three angles of a triangle make 180. So what do the two base angles share?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "180 − 115 = 65"
+     }
+    ],
+    "say": "65. That is both base angles together."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "32.5°",
+      "42.5°",
+      "65°"
+     ],
+     "ifNot": "The two base angles are equal, and they share 65. So each one is half of 65.",
+     "kind": "choose"
+    },
+    "say": "So how big is each base angle?"
+   },
+   {
+    "board": [
+     {
+      "id": "h0",
+      "op": "write",
+      "text": "60 ÷ 2 = 30"
+     },
+     {
+      "id": "h1",
+      "op": "write",
+      "text": "5 ÷ 2 = 2.5"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "65 ÷ 2 = 32.5"
+     }
+    ],
+    "say": "Half of 65 is 32.5."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Each base angle = 32.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "32.5°"
+      }
+     }
+    ],
+    "say": "So each base angle is 32.5 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "115 + 32.5 + 32.5 = 180"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "115°",
+        "b": "32.5°",
+        "c": "32.5°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "Check: 115 plus 32.5 plus 32.5 makes 180."
+   },
+   {
+    "say": "When you know the vertex angle: take it from 180, then halve what is left."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_021": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle: angles 76°, 76° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "?",
+        "b": "76°",
+        "c": "76°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "An isosceles triangle has two equal angles. Here each one is 76 degrees."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "360°",
+      "90°",
+      "180°"
+     ],
+     "ifNot": "The three corners of any triangle fit together along a straight line, and a straight line is 180 degrees.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "76 + 70 = 146"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "76 + 76 = 152"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 152."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 152°",
+      "No, take it away from 180"
+     ],
+     "ifNot": "152 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 152. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 150 = 30"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "180 − 152 = 28"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 152 is 28."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 28°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "28°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "28°",
+        "b": "76°",
+        "c": "76°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "So the third angle is 28 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "76 + 76 + 28 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The slip to avoid is taking away only one of the equal angles. Both of them are in the triangle."
+   },
+   {
+    "say": "So in an isosceles triangle: the equal angle counts twice. Add both, then take the sum from 180."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_022": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle: angles 35°, 35° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "?",
+        "b": "35°",
+        "c": "35°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "An isosceles triangle has two equal angles. Here each one is 35 degrees."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "360°",
+      "180°",
+      "90°"
+     ],
+     "ifNot": "The three corners of any triangle fit together along a straight line, and a straight line is 180 degrees.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "35 + 30 = 65"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "35 + 35 = 70"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 70."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, take it away from 180",
+      "Yes, the answer is 70°"
+     ],
+     "ifNot": "70 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 70. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 70 = 110"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 70 is 110."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 110°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "110°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "110°",
+        "b": "35°",
+        "c": "35°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "So the third angle is 110 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "35 + 35 + 110 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The slip to avoid is taking away only one of the equal angles. Both of them are in the triangle."
+   },
+   {
+    "say": "So in an isosceles triangle: the equal angle counts twice. Add both, then take the sum from 180."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_023": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle: angles 59°, 59° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "?",
+        "b": "59°",
+        "c": "59°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "An isosceles triangle has two equal angles. Here each one is 59 degrees."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "360°",
+      "90°",
+      "180°"
+     ],
+     "ifNot": "The three corners of any triangle fit together along a straight line, and a straight line is 180 degrees.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "59 + 50 = 109"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "59 + 59 = 118"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 118."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 118°",
+      "No, take it away from 180"
+     ],
+     "ifNot": "118 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 118. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 110 = 70"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "180 − 118 = 62"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 118 is 62."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 62°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "62°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "62°",
+        "b": "59°",
+        "c": "59°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "So the third angle is 62 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "59 + 59 + 62 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The slip to avoid is taking away only one of the equal angles. Both of them are in the triangle."
+   },
+   {
+    "say": "So in an isosceles triangle: the equal angle counts twice. Add both, then take the sum from 180."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_024": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle: angles 64.5°, 64.5° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "?",
+        "b": "64.5°",
+        "c": "64.5°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "An isosceles triangle has two equal angles. Here each one is 64.5 degrees."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "360°",
+      "90°",
+      "180°"
+     ],
+     "ifNot": "The three corners of any triangle fit together along a straight line, and a straight line is 180 degrees.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "64.5 + 64.5 = 129"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 129."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 129°",
+      "No, take it away from 180"
+     ],
+     "ifNot": "129 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 129. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 120 = 60"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "180 − 129 = 51"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 129 is 51."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 51°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "51°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "51°",
+        "b": "64.5°",
+        "c": "64.5°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "So the third angle is 51 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "64.5 + 64.5 + 51 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The slip to avoid is taking away only one of the equal angles. Both of them are in the triangle."
+   },
+   {
+    "say": "So in an isosceles triangle: the equal angle counts twice. Add both, then take the sum from 180."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_025": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle: angles 46.5°, 46.5° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "?",
+        "b": "46.5°",
+        "c": "46.5°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "An isosceles triangle has two equal angles. Here each one is 46.5 degrees."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "180°",
+      "90°",
+      "360°"
+     ],
+     "ifNot": "The three corners of any triangle fit together along a straight line, and a straight line is 180 degrees.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "46.5 + 46.5 = 93"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 93."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 93°",
+      "No, take it away from 180"
+     ],
+     "ifNot": "93 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 93. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 90 = 90"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "180 − 93 = 87"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 93 is 87."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 87°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "87°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "angles": {
+        "a": "87°",
+        "b": "46.5°",
+        "c": "46.5°"
+       },
+       "kind": "triangle",
+       "shape": "isosceles"
+      }
+     }
+    ],
+    "say": "So the third angle is 87 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "46.5 + 46.5 + 87 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The slip to avoid is taking away only one of the equal angles. Both of them are in the triangle."
+   },
+   {
+    "say": "So in an isosceles triangle: the equal angle counts twice. Add both, then take the sum from 180."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_026": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Right-angled triangle: angles 90°, 30° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "?",
+        "90°",
+        "30°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "This triangle has a right angle, 90 degrees, and an angle of 30 degrees."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "180°",
+      "90°",
+      "360°"
+     ],
+     "ifNot": "Every triangle's three angles make 180 degrees together. The 90 is just one of the three angles here.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "90 + 30 = 120"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 120."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 120°",
+      "No, take it away from 180"
+     ],
+     "ifNot": "120 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 120. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 120 = 60"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 120 is 60."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 60°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "60°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "60°",
+        "90°",
+        "30°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "So the third angle is 60 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "90 + 30 + 60 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The slip to avoid is forgetting the right angle. It is one of the three angles, so it must be counted."
+   },
+   {
+    "say": "So in a right-angled triangle the other two angles always make 90 together."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_027": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Right-angled triangle: angles 90°, 15° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "?",
+        "90°",
+        "15°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "This triangle has a right angle, 90 degrees, and an angle of 15 degrees."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "90°",
+      "360°",
+      "180°"
+     ],
+     "ifNot": "Every triangle's three angles make 180 degrees together. The 90 is just one of the three angles here.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "90 + 10 = 100"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "90 + 15 = 105"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 105."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, take it away from 180",
+      "Yes, the answer is 105°"
+     ],
+     "ifNot": "105 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 105. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 100 = 80"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "180 − 105 = 75"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 105 is 75."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 75°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "75°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "75°",
+        "90°",
+        "15°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "So the third angle is 75 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "90 + 15 + 75 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The slip to avoid is forgetting the right angle. It is one of the three angles, so it must be counted."
+   },
+   {
+    "say": "So in a right-angled triangle the other two angles always make 90 together."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_028": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Right-angled triangle: angles 90°, 64° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "?",
+        "90°",
+        "64°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "This triangle has a right angle, 90 degrees, and an angle of 64 degrees."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "180°",
+      "360°",
+      "90°"
+     ],
+     "ifNot": "Every triangle's three angles make 180 degrees together. The 90 is just one of the three angles here.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "90 + 60 = 150"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "90 + 64 = 154"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 154."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 154°",
+      "No, take it away from 180"
+     ],
+     "ifNot": "154 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 154. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 150 = 30"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "180 − 154 = 26"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 154 is 26."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 26°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "26°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "26°",
+        "90°",
+        "64°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "So the third angle is 26 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "90 + 64 + 26 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The slip to avoid is forgetting the right angle. It is one of the three angles, so it must be counted."
+   },
+   {
+    "say": "So in a right-angled triangle the other two angles always make 90 together."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_029": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Right-angled triangle: angles 90°, 31° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "?",
+        "90°",
+        "31°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "This triangle has a right angle, 90 degrees, and an angle of 31 degrees."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "180°",
+      "90°",
+      "360°"
+     ],
+     "ifNot": "Every triangle's three angles make 180 degrees together. The 90 is just one of the three angles here.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "90 + 30 = 120"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "90 + 31 = 121"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 121."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 121°",
+      "No, take it away from 180"
+     ],
+     "ifNot": "121 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 121. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 120 = 60"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "180 − 121 = 59"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 121 is 59."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 59°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "59°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "59°",
+        "90°",
+        "31°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "So the third angle is 59 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "90 + 31 + 59 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The slip to avoid is forgetting the right angle. It is one of the three angles, so it must be counted."
+   },
+   {
+    "say": "So in a right-angled triangle the other two angles always make 90 together."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_030": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Right-angled triangle: angles 90°, 73.5° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "?",
+        "90°",
+        "73.5°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "This triangle has a right angle, 90 degrees, and an angle of 73.5 degrees."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "180°",
+      "360°",
+      "90°"
+     ],
+     "ifNot": "Every triangle's three angles make 180 degrees together. The 90 is just one of the three angles here.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "90 + 73.5 = 163.5"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 163.5."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, take it away from 180",
+      "Yes, the answer is 163.5°"
+     ],
+     "ifNot": "163.5 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 163.5. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 163.5 = 16.5"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 163.5 is 16.5."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 16.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "16.5°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "16.5°",
+        "90°",
+        "73.5°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "So the third angle is 16.5 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "90 + 73.5 + 16.5 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The slip to avoid is forgetting the right angle. It is one of the three angles, so it must be counted."
+   },
+   {
+    "say": "So in a right-angled triangle the other two angles always make 90 together."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_031": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Right-angled triangle: angles 90°, 21.5° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "?",
+        "90°",
+        "21.5°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "This triangle has a right angle, 90 degrees, and an angle of 21.5 degrees."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "90°",
+      "180°",
+      "360°"
+     ],
+     "ifNot": "Every triangle's three angles make 180 degrees together. The 90 is just one of the three angles here.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a triangle = 180°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "180°"
+      }
+     }
+    ],
+    "say": "So all of them together make 180. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "90 + 21.5 = 111.5"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 111.5."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 111.5°",
+      "No, take it away from 180"
+     ],
+     "ifNot": "111.5 is the angles we were given, added together. We still need the part that is missing from the 180.",
+     "kind": "choose"
+    },
+    "say": "We have 111.5. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "180 − 111.5 = 68.5"
+     }
+    ],
+    "say": "The third angle is what is left of the 180. 180 minus 111.5 is 68.5."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third angle = 68.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "68.5°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "68.5°",
+        "90°",
+        "21.5°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "So the third angle is 68.5 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "90 + 21.5 + 68.5 = 180"
+     }
+    ],
+    "say": "Check by adding them all. They make 180, just as they should."
+   },
+   {
+    "say": "The slip to avoid is forgetting the right angle. It is one of the three angles, so it must be counted."
+   },
+   {
+    "say": "So in a right-angled triangle the other two angles always make 90 together."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_032": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle with one angle of 35°.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Which can be another of its angles?",
+      "tone": "given"
+     },
+     {
+      "id": "l3",
+      "label": true,
+      "op": "write",
+      "text": "145°, 72.5°, 55° or 17.5°",
+      "tone": "given"
+     }
+    ],
+    "say": "One angle of an isosceles triangle is 35 degrees. Which of these can be another of its angles?"
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "3 angles = 180°"
+     }
+    ],
+    "say": "An isosceles triangle has two equal angles, the twins, and one odd angle. The 35 could be a twin, or it could be the odd one. We try both."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "label": true,
+      "op": "write",
+      "text": "Case 1: 35°, 35°, ?"
+     },
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "35 + 35 = 70"
+     },
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "180 − 70 = 110"
+     }
+    ],
+    "say": "Case 1: 35 is a twin. 35 plus 35 is 70, and 180 minus 70 is 110."
+   },
+   {
+    "say": "So in case 1 the other angles are 35 and 110. Neither of those is among the choices. On to case 2."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "180 + 35 = 215",
+      "just 35",
+      "180 − 35 = 145"
+     ],
+     "ifNot": "The three angles make 180. Take away the 35, and the twins share what is left.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "c2",
+      "label": true,
+      "op": "write",
+      "text": "Case 2: 35°, ?, ?"
+     }
+    ],
+    "say": "Case 2: 35 is the odd one. What do the twins share between them?"
+   },
+   {
+    "board": [
+     {
+      "id": "l7",
+      "op": "write",
+      "text": "180 − 35 = 145"
+     }
+    ],
+    "say": "145. Careful: that is both twins together, not one angle."
+   },
+   {
+    "board": [
+     {
+      "id": "l8",
+      "op": "write",
+      "text": "145 ÷ 2 = 72.5"
+     }
+    ],
+    "say": "Each twin is half of 145, which is 72.5."
+   },
+   {
+    "board": [
+     {
+      "id": "l9",
+      "op": "write",
+      "text": "35 + 72.5 + 72.5 = 180"
+     }
+    ],
+    "say": "Check: 35 plus 72.5 plus 72.5 makes 180."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "72.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "72.5°"
+      }
+     },
+     {
+      "line": "l3",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "72.5°"
+      }
+     }
+    ],
+    "say": "So another angle of the triangle can be 72.5 degrees."
+   },
+   {
+    "say": "For isosceles puzzles, try the angle as a twin, then as the odd one."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_033": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle with one angle of 77°.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Which can be another of its angles?",
+      "tone": "given"
+     },
+     {
+      "id": "l3",
+      "label": true,
+      "op": "write",
+      "text": "103°, 51.5°, 13° or 38.5°",
+      "tone": "given"
+     }
+    ],
+    "say": "One angle of an isosceles triangle is 77 degrees. Which of these can be another of its angles?"
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "3 angles = 180°"
+     }
+    ],
+    "say": "An isosceles triangle has two equal angles, the twins, and one odd angle. The 77 could be a twin, or it could be the odd one. We try both."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "label": true,
+      "op": "write",
+      "text": "Case 1: 77°, 77°, ?"
+     },
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "77 + 77 = 154"
+     },
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "180 − 154 = 26"
+     }
+    ],
+    "say": "Case 1: 77 is a twin. 77 plus 77 is 154, and 180 minus 154 is 26."
+   },
+   {
+    "say": "So in case 1 the other angles are 77 and 26. Neither of those is among the choices. On to case 2."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "180 − 77 = 103",
+      "180 + 77 = 257",
+      "just 77"
+     ],
+     "ifNot": "The three angles make 180. Take away the 77, and the twins share what is left.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "c2",
+      "label": true,
+      "op": "write",
+      "text": "Case 2: 77°, ?, ?"
+     }
+    ],
+    "say": "Case 2: 77 is the odd one. What do the twins share between them?"
+   },
+   {
+    "board": [
+     {
+      "id": "l7",
+      "op": "write",
+      "text": "180 − 77 = 103"
+     }
+    ],
+    "say": "103. Careful: that is both twins together, not one angle."
+   },
+   {
+    "board": [
+     {
+      "id": "l8",
+      "op": "write",
+      "text": "103 ÷ 2 = 51.5"
+     }
+    ],
+    "say": "Each twin is half of 103, which is 51.5."
+   },
+   {
+    "board": [
+     {
+      "id": "l9",
+      "op": "write",
+      "text": "77 + 51.5 + 51.5 = 180"
+     }
+    ],
+    "say": "Check: 77 plus 51.5 plus 51.5 makes 180."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "51.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "51.5°"
+      }
+     },
+     {
+      "line": "l3",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "51.5°"
+      }
+     }
+    ],
+    "say": "So another angle of the triangle can be 51.5 degrees."
+   },
+   {
+    "say": "For isosceles puzzles, try the angle as a twin, then as the odd one."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_034": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle with one angle of 51°.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Which can be another of its angles?",
+      "tone": "given"
+     },
+     {
+      "id": "l3",
+      "label": true,
+      "op": "write",
+      "text": "129°, 64.5°, 39° or 25.5°",
+      "tone": "given"
+     }
+    ],
+    "say": "One angle of an isosceles triangle is 51 degrees. Which of these can be another of its angles?"
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "3 angles = 180°"
+     }
+    ],
+    "say": "An isosceles triangle has two equal angles, the twins, and one odd angle. The 51 could be a twin, or it could be the odd one. We try both."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "label": true,
+      "op": "write",
+      "text": "Case 1: 51°, 51°, ?"
+     },
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "51 + 51 = 102"
+     },
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "180 − 102 = 78"
+     }
+    ],
+    "say": "Case 1: 51 is a twin. 51 plus 51 is 102, and 180 minus 102 is 78."
+   },
+   {
+    "say": "So in case 1 the other angles are 51 and 78. Neither of those is among the choices. On to case 2."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "just 51",
+      "180 + 51 = 231",
+      "180 − 51 = 129"
+     ],
+     "ifNot": "The three angles make 180. Take away the 51, and the twins share what is left.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "c2",
+      "label": true,
+      "op": "write",
+      "text": "Case 2: 51°, ?, ?"
+     }
+    ],
+    "say": "Case 2: 51 is the odd one. What do the twins share between them?"
+   },
+   {
+    "board": [
+     {
+      "id": "l7",
+      "op": "write",
+      "text": "180 − 51 = 129"
+     }
+    ],
+    "say": "129. Careful: that is both twins together, not one angle."
+   },
+   {
+    "board": [
+     {
+      "id": "l8",
+      "op": "write",
+      "text": "129 ÷ 2 = 64.5"
+     }
+    ],
+    "say": "Each twin is half of 129, which is 64.5."
+   },
+   {
+    "board": [
+     {
+      "id": "l9",
+      "op": "write",
+      "text": "51 + 64.5 + 64.5 = 180"
+     }
+    ],
+    "say": "Check: 51 plus 64.5 plus 64.5 makes 180."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "64.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "64.5°"
+      }
+     },
+     {
+      "line": "l3",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "64.5°"
+      }
+     }
+    ],
+    "say": "So another angle of the triangle can be 64.5 degrees."
+   },
+   {
+    "say": "For isosceles puzzles, try the angle as a twin, then as the odd one."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_035": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle with one angle of 49°.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Which can be another of its angles?",
+      "tone": "given"
+     },
+     {
+      "id": "l3",
+      "label": true,
+      "op": "write",
+      "text": "131°, 65.5°, 41° or 24.5°",
+      "tone": "given"
+     }
+    ],
+    "say": "One angle of an isosceles triangle is 49 degrees. Which of these can be another of its angles?"
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "3 angles = 180°"
+     }
+    ],
+    "say": "An isosceles triangle has two equal angles, the twins, and one odd angle. The 49 could be a twin, or it could be the odd one. We try both."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "label": true,
+      "op": "write",
+      "text": "Case 1: 49°, 49°, ?"
+     },
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "49 + 49 = 98"
+     },
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "180 − 98 = 82"
+     }
+    ],
+    "say": "Case 1: 49 is a twin. 49 plus 49 is 98, and 180 minus 98 is 82."
+   },
+   {
+    "say": "So in case 1 the other angles are 49 and 82. Neither of those is among the choices. On to case 2."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "just 49",
+      "180 − 49 = 131",
+      "180 + 49 = 229"
+     ],
+     "ifNot": "The three angles make 180. Take away the 49, and the twins share what is left.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "c2",
+      "label": true,
+      "op": "write",
+      "text": "Case 2: 49°, ?, ?"
+     }
+    ],
+    "say": "Case 2: 49 is the odd one. What do the twins share between them?"
+   },
+   {
+    "board": [
+     {
+      "id": "l7",
+      "op": "write",
+      "text": "180 − 49 = 131"
+     }
+    ],
+    "say": "131. Careful: that is both twins together, not one angle."
+   },
+   {
+    "board": [
+     {
+      "id": "l8",
+      "op": "write",
+      "text": "131 ÷ 2 = 65.5"
+     }
+    ],
+    "say": "Each twin is half of 131, which is 65.5."
+   },
+   {
+    "board": [
+     {
+      "id": "l9",
+      "op": "write",
+      "text": "49 + 65.5 + 65.5 = 180"
+     }
+    ],
+    "say": "Check: 49 plus 65.5 plus 65.5 makes 180."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "65.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "65.5°"
+      }
+     },
+     {
+      "line": "l3",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "65.5°"
+      }
+     }
+    ],
+    "say": "So another angle of the triangle can be 65.5 degrees."
+   },
+   {
+    "say": "For isosceles puzzles, try the angle as a twin, then as the odd one."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_036": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle with one angle of 61°.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Which can be another of its angles?",
+      "tone": "given"
+     },
+     {
+      "id": "l3",
+      "label": true,
+      "op": "write",
+      "text": "119°, 29°, 59.5° or 30.5°",
+      "tone": "given"
+     }
+    ],
+    "say": "One angle of an isosceles triangle is 61 degrees. Which of these can be another of its angles?"
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "3 angles = 180°"
+     }
+    ],
+    "say": "An isosceles triangle has two equal angles, the twins, and one odd angle. The 61 could be a twin, or it could be the odd one. We try both."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "label": true,
+      "op": "write",
+      "text": "Case 1: 61°, 61°, ?"
+     },
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "61 + 61 = 122"
+     },
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "180 − 122 = 58"
+     }
+    ],
+    "say": "Case 1: 61 is a twin. 61 plus 61 is 122, and 180 minus 122 is 58."
+   },
+   {
+    "say": "So in case 1 the other angles are 61 and 58. Neither of those is among the choices. On to case 2."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "just 61",
+      "180 + 61 = 241",
+      "180 − 61 = 119"
+     ],
+     "ifNot": "The three angles make 180. Take away the 61, and the twins share what is left.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "c2",
+      "label": true,
+      "op": "write",
+      "text": "Case 2: 61°, ?, ?"
+     }
+    ],
+    "say": "Case 2: 61 is the odd one. What do the twins share between them?"
+   },
+   {
+    "board": [
+     {
+      "id": "l7",
+      "op": "write",
+      "text": "180 − 61 = 119"
+     }
+    ],
+    "say": "119. Careful: that is both twins together, not one angle."
+   },
+   {
+    "board": [
+     {
+      "id": "l8",
+      "op": "write",
+      "text": "119 ÷ 2 = 59.5"
+     }
+    ],
+    "say": "Each twin is half of 119, which is 59.5."
+   },
+   {
+    "board": [
+     {
+      "id": "l9",
+      "op": "write",
+      "text": "61 + 59.5 + 59.5 = 180"
+     }
+    ],
+    "say": "Check: 61 plus 59.5 plus 59.5 makes 180."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "59.5°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "59.5°"
+      }
+     },
+     {
+      "line": "l3",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "59.5°"
+      }
+     }
+    ],
+    "say": "So another angle of the triangle can be 59.5 degrees."
+   },
+   {
+    "say": "For isosceles puzzles, try the angle as a twin, then as the odd one."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_037": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Equilateral triangle, perimeter 27 cm. Each side = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "kind": "triangle",
+       "note": "Perimeter = 27 cm",
+       "shape": "equilateral",
+       "sides": {
+        "ab": "?",
+        "bc": "?",
+        "ca": "?"
+       }
+      }
+     }
+    ],
+    "say": "The perimeter of an equilateral triangle is 27 centimetres. How long is each side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "side + side + side = 27"
+     }
+    ],
+    "say": "Equilateral means three equal sides. Together they make the perimeter, 27."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "27 ÷ 3",
+      "27 ÷ 2",
+      "27 × 3"
+     ],
+     "ifNot": "The 27 is shared equally among 3 sides. Sharing equally means dividing by 3.",
+     "kind": "choose"
+    },
+    "say": "How do we find one side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "27 ÷ 3 = 9"
+     }
+    ],
+    "say": "27 divided by 3 is 9."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Each side = 9 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "9 cm"
+      }
+     }
+    ],
+    "say": "So each side is 9 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "9 + 9 + 9 = 27"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "kind": "triangle",
+       "shape": "equilateral",
+       "sides": {
+        "ab": "9 cm",
+        "bc": "9 cm",
+        "ca": "9 cm"
+       }
+      }
+     }
+    ],
+    "say": "Check: 9 plus 9 plus 9 makes 27."
+   },
+   {
+    "say": "Perimeter of an equilateral triangle, divided by 3, gives the side."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_038": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Equilateral triangle, perimeter 102 cm. Each side = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "kind": "triangle",
+       "note": "Perimeter = 102 cm",
+       "shape": "equilateral",
+       "sides": {
+        "ab": "?",
+        "bc": "?",
+        "ca": "?"
+       }
+      }
+     }
+    ],
+    "say": "The perimeter of an equilateral triangle is 102 centimetres. How long is each side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "side + side + side = 102"
+     }
+    ],
+    "say": "Equilateral means three equal sides. Together they make the perimeter, 102."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "102 ÷ 3",
+      "102 × 3",
+      "102 ÷ 2"
+     ],
+     "ifNot": "The 102 is shared equally among 3 sides. Sharing equally means dividing by 3.",
+     "kind": "choose"
+    },
+    "say": "How do we find one side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "102 ÷ 3 = 34"
+     }
+    ],
+    "say": "102 divided by 3 is 34."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Each side = 34 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "34 cm"
+      }
+     }
+    ],
+    "say": "So each side is 34 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "34 + 34 + 34 = 102"
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "kind": "triangle",
+       "shape": "equilateral",
+       "sides": {
+        "ab": "34 cm",
+        "bc": "34 cm",
+        "ca": "34 cm"
+       }
+      }
+     }
+    ],
+    "say": "Check: 34 plus 34 plus 34 makes 102."
+   },
+   {
+    "say": "Perimeter of an equilateral triangle, divided by 3, gives the side."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_039": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "2 equilateral triangles, side 19 cm, joined.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter of the new shape = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "dashed": [
+        {
+         "from": 1,
+         "to": 3
+        }
+       ],
+       "edges": [
+        "19 cm",
+        "19 cm",
+        "19 cm",
+        "19 cm"
+       ],
+       "kind": "polygon",
+       "note": "Perimeter = ?",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         7.5,
+         4.33
+        ],
+        [
+         2.5,
+         4.33
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "Two equilateral triangles with sides of 19 centimetres are joined along one side. We want the perimeter of the new shape."
+   },
+   {
+    "say": "Each triangle has 3 sides. The side they share is now inside the shape, so it is not on the edge any more."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "5 sides",
+      "4 sides",
+      "6 sides"
+     ],
+     "ifNot": "Walk round the outside: each triangle gives 2 outside sides. The joined side is inside.",
+     "kind": "choose"
+    },
+    "say": "How many sides are on the outside of the new shape?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "4 × 19 = 76"
+     }
+    ],
+    "say": "4 sides, and each is 19 centimetres. 4 times 19 is 76."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 76 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "76 cm"
+      }
+     }
+    ],
+    "say": "So the perimeter is 76 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "6 − 2 = 4"
+     }
+    ],
+    "say": "Check another way: 2 triangles have 6 sides. Take away the shared side from both, and 4 are left."
+   },
+   {
+    "say": "When shapes are joined, the edges they share go inside. Count only the outside edges."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_040": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "2 equilateral triangles, side 13 cm, joined.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter of the new shape = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "dashed": [
+        {
+         "from": 1,
+         "to": 3
+        }
+       ],
+       "edges": [
+        "13 cm",
+        "13 cm",
+        "13 cm",
+        "13 cm"
+       ],
+       "kind": "polygon",
+       "note": "Perimeter = ?",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         7.5,
+         4.33
+        ],
+        [
+         2.5,
+         4.33
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "Two equilateral triangles with sides of 13 centimetres are joined along one side. We want the perimeter of the new shape."
+   },
+   {
+    "say": "Each triangle has 3 sides. The side they share is now inside the shape, so it is not on the edge any more."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "6 sides",
+      "5 sides",
+      "4 sides"
+     ],
+     "ifNot": "Walk round the outside: each triangle gives 2 outside sides. The joined side is inside.",
+     "kind": "choose"
+    },
+    "say": "How many sides are on the outside of the new shape?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "4 × 13 = 52"
+     }
+    ],
+    "say": "4 sides, and each is 13 centimetres. 4 times 13 is 52."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 52 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "52 cm"
+      }
+     }
+    ],
+    "say": "So the perimeter is 52 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "6 − 2 = 4"
+     }
+    ],
+    "say": "Check another way: 2 triangles have 6 sides. Take away the shared side from both, and 4 are left."
+   },
+   {
+    "say": "When shapes are joined, the edges they share go inside. Count only the outside edges."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_041": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Triangle's perimeter = perimeter of a square of side 18 cm",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Side of the triangle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "kind": "rectangle",
+       "length": "18 cm",
+       "note": "An equilateral triangle has the same perimeter. Its side = ?",
+       "square": true
+      }
+     }
+    ],
+    "say": "An equilateral triangle has the same perimeter as a square of side 18 centimetres. What is the side of the triangle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "4 × 18 = 72"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "72"
+      },
+      "text": "perimeter"
+     }
+    ],
+    "say": "Start with the shape we know. The square has 4 sides of 18 centimetres. 4 times 18 is 72."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "72 ÷ 4",
+      "72 ÷ 3",
+      "3 × 18"
+     ],
+     "ifNot": "The triangle shares its 72 centimetres equally among 3 sides. So we divide by 3.",
+     "kind": "choose"
+    },
+    "say": "The triangle has the same perimeter, 72 centimetres, and 3 equal sides. So how do we find one side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "72 ÷ 3 = 24"
+     }
+    ],
+    "say": "72 divided by 3 is 24."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Side of triangle = 24 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "24"
+      }
+     }
+    ],
+    "say": "Each side of the triangle is 24 centimetres."
+   },
+   {
+    "say": "Notice that 24 is more than 18. The triangle has fewer sides to share the same perimeter, so each side is longer."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "3 × 24 = 72"
+     }
+    ],
+    "say": "Check: 3 sides of 24 make 72, the same as the square."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_042": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Triangle's perimeter = perimeter of a square of side 21 cm",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Side of the triangle = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "kind": "rectangle",
+       "length": "21 cm",
+       "note": "An equilateral triangle has the same perimeter. Its side = ?",
+       "square": true
+      }
+     }
+    ],
+    "say": "An equilateral triangle has the same perimeter as a square of side 21 centimetres. What is the side of the triangle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "4 × 21 = 84"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "84"
+      },
+      "text": "perimeter"
+     }
+    ],
+    "say": "Start with the shape we know. The square has 4 sides of 21 centimetres. 4 times 21 is 84."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "84 ÷ 4",
+      "84 ÷ 3",
+      "3 × 21"
+     ],
+     "ifNot": "The triangle shares its 84 centimetres equally among 3 sides. So we divide by 3.",
+     "kind": "choose"
+    },
+    "say": "The triangle has the same perimeter, 84 centimetres, and 3 equal sides. So how do we find one side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "84 ÷ 3 = 28"
+     }
+    ],
+    "say": "84 divided by 3 is 28."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Side of triangle = 28 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "28"
+      }
+     }
+    ],
+    "say": "Each side of the triangle is 28 centimetres."
+   },
+   {
+    "say": "Notice that 28 is more than 21. The triangle has fewer sides to share the same perimeter, so each side is longer."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "3 × 28 = 84"
+     }
+    ],
+    "say": "Check: 3 sides of 28 make 84, the same as the square."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_043": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles: equal sides 11 cm each, third side 17 cm.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "edges": [
+        "11 cm",
+        "17 cm",
+        "11 cm"
+       ],
+       "kind": "polygon",
+       "note": "Perimeter = ?",
+       "points": [
+        [
+         3.54,
+         0.0
+        ],
+        [
+         0.0,
+         10.0
+        ],
+        [
+         7.07,
+         10.0
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "An isosceles triangle has 2 equal sides of 11 centimetres each, and a third side of 17. We want its perimeter."
+   },
+   {
+    "say": "The perimeter is the walk all the way round the triangle. So we need the length of every side."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "11, 17 and 17",
+      "11, 11 and 17",
+      "just 11 and 17"
+     ],
+     "ifNot": "The question says 2 equal sides of 11 each. So the 11 comes twice, and the third side once.",
+     "kind": "choose"
+    },
+    "say": "What are the 3 sides?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "label": true,
+      "op": "write",
+      "text": "Sides: 11 cm, 11 cm, 17 cm"
+     }
+    ],
+    "say": "11, 11 and 17. The 11 is there twice because it is the equal pair."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "11 + 11 = 22"
+     },
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "22 + 17 = 39"
+     }
+    ],
+    "say": "Now add them. 11 plus 11 is 22, and 22 plus 17 is 39."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 39 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "l6",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "39 cm"
+      }
+     }
+    ],
+    "say": "So the perimeter is 39 centimetres."
+   },
+   {
+    "say": "The slip to dodge is adding only 11 and 17. That leaves out a side."
+   },
+   {
+    "say": "For a perimeter, list all the sides first, then add."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_044": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles: equal sides 14 m each, third side 21 m.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "edges": [
+        "14 m",
+        "21 m",
+        "14 m"
+       ],
+       "kind": "polygon",
+       "note": "Perimeter = ?",
+       "points": [
+        [
+         3.54,
+         0.0
+        ],
+        [
+         0.0,
+         10.0
+        ],
+        [
+         7.07,
+         10.0
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "An isosceles triangle has 2 equal sides of 14 metres each, and a third side of 21. We want its perimeter."
+   },
+   {
+    "say": "The perimeter is the walk all the way round the triangle. So we need the length of every side."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "just 14 and 21",
+      "14, 21 and 21",
+      "14, 14 and 21"
+     ],
+     "ifNot": "The question says 2 equal sides of 14 each. So the 14 comes twice, and the third side once.",
+     "kind": "choose"
+    },
+    "say": "What are the 3 sides?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "label": true,
+      "op": "write",
+      "text": "Sides: 14 m, 14 m, 21 m"
+     }
+    ],
+    "say": "14, 14 and 21. The 14 is there twice because it is the equal pair."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "14 + 14 = 28"
+     },
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "28 + 21 = 49"
+     }
+    ],
+    "say": "Now add them. 14 plus 14 is 28, and 28 plus 21 is 49."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 49 m",
+      "tone": "answer"
+     },
+     {
+      "line": "l6",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "49 m"
+      }
+     }
+    ],
+    "say": "So the perimeter is 49 metres."
+   },
+   {
+    "say": "The slip to dodge is adding only 14 and 21. That leaves out a side."
+   },
+   {
+    "say": "For a perimeter, list all the sides first, then add."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_045": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle: perimeter 33 cm, base 15 cm.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Each equal side = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "edges": [
+        "?",
+        "15 cm",
+        "?"
+       ],
+       "kind": "polygon",
+       "note": "Perimeter = 33 cm",
+       "points": [
+        [
+         3.54,
+         0.0
+        ],
+        [
+         0.0,
+         10.0
+        ],
+        [
+         7.07,
+         10.0
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "An isosceles triangle has a perimeter of 33 centimetres, and its base is 15. How long is each equal side?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "side + side + base = perimeter"
+     }
+    ],
+    "say": "The perimeter is the base and the two equal sides together."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "33 − 15 = 18",
+      "33 + 15 = 48",
+      "33 ÷ 3"
+     ],
+     "ifNot": "Take the base out of the perimeter. What is left is the two equal sides.",
+     "kind": "choose"
+    },
+    "say": "So what do the two equal sides make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "33 − 15 = 18"
+     }
+    ],
+    "say": "33 minus 15 is 18. That is both equal sides together."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "18 ÷ 2 = 9"
+     }
+    ],
+    "say": "Each equal side is half of 18, which is 9."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Each equal side = 9 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "9 cm"
+      }
+     }
+    ],
+    "say": "So each equal side is 9 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "9 + 9 + 15 = 33"
+     }
+    ],
+    "say": "Check: 9 plus 9 plus 15 makes 33."
+   },
+   {
+    "say": "Take the odd side away first, then share what is left between the two equal sides."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_046": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle: perimeter 75 cm, base 31 cm.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Each equal side = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "edges": [
+        "?",
+        "31 cm",
+        "?"
+       ],
+       "kind": "polygon",
+       "note": "Perimeter = 75 cm",
+       "points": [
+        [
+         3.54,
+         0.0
+        ],
+        [
+         0.0,
+         10.0
+        ],
+        [
+         7.07,
+         10.0
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "An isosceles triangle has a perimeter of 75 centimetres, and its base is 31. How long is each equal side?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "side + side + base = perimeter"
+     }
+    ],
+    "say": "The perimeter is the base and the two equal sides together."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "75 + 31 = 106",
+      "75 − 31 = 44",
+      "75 ÷ 3"
+     ],
+     "ifNot": "Take the base out of the perimeter. What is left is the two equal sides.",
+     "kind": "choose"
+    },
+    "say": "So what do the two equal sides make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "75 − 31 = 44"
+     }
+    ],
+    "say": "75 minus 31 is 44. That is both equal sides together."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "44 ÷ 2 = 22"
+     }
+    ],
+    "say": "Each equal side is half of 44, which is 22."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Each equal side = 22 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "22 cm"
+      }
+     }
+    ],
+    "say": "So each equal side is 22 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "22 + 22 + 31 = 75"
+     }
+    ],
+    "say": "Check: 22 plus 22 plus 31 makes 75."
+   },
+   {
+    "say": "Take the odd side away first, then share what is left between the two equal sides."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_047": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle: perimeter 21 cm, equal sides 8 cm.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Third side = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "edges": [
+        "8 cm",
+        "?",
+        "8 cm"
+       ],
+       "kind": "polygon",
+       "note": "Perimeter = 21 cm",
+       "points": [
+        [
+         3.54,
+         0.0
+        ],
+        [
+         0.0,
+         10.0
+        ],
+        [
+         7.07,
+         10.0
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "An isosceles triangle has a perimeter of 21 centimetres. Each equal side is 8. How long is the third side?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "side + side + third side = perimeter"
+     }
+    ],
+    "say": "The perimeter is all three sides together. Two of them are 8 each."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "just 8",
+      "8 + 8 = 16",
+      "8 × 3 = 24"
+     ],
+     "ifNot": "There are two sides of 8, so add 8 and 8.",
+     "kind": "choose"
+    },
+    "say": "What do the two equal sides make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "8 + 8 = 16"
+     }
+    ],
+    "say": "8 plus 8 is 16."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "21 − 16 = 5"
+     }
+    ],
+    "say": "The third side is what is left: 21 minus 16 is 5."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third side = 5 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "5 cm"
+      }
+     }
+    ],
+    "say": "So the third side is 5 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "8 + 8 + 5 = 21"
+     }
+    ],
+    "say": "Check: 8 plus 8 plus 5 makes 21."
+   },
+   {
+    "say": "The equal side counts twice. Take both away from the perimeter."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_048": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Isosceles triangle: perimeter 77 cm, equal sides 21 cm.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Third side = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "edges": [
+        "21 cm",
+        "?",
+        "21 cm"
+       ],
+       "kind": "polygon",
+       "note": "Perimeter = 77 cm",
+       "points": [
+        [
+         3.54,
+         0.0
+        ],
+        [
+         0.0,
+         10.0
+        ],
+        [
+         7.07,
+         10.0
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "An isosceles triangle has a perimeter of 77 centimetres. Each equal side is 21. How long is the third side?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "side + side + third side = perimeter"
+     }
+    ],
+    "say": "The perimeter is all three sides together. Two of them are 21 each."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "just 21",
+      "21 + 21 = 42",
+      "21 × 3 = 63"
+     ],
+     "ifNot": "There are two sides of 21, so add 21 and 21.",
+     "kind": "choose"
+    },
+    "say": "What do the two equal sides make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "21 + 21 = 42"
+     }
+    ],
+    "say": "21 plus 21 is 42."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "77 − 42 = 35"
+     }
+    ],
+    "say": "The third side is what is left: 77 minus 42 is 35."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Third side = 35 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "35 cm"
+      }
+     }
+    ],
+    "say": "So the third side is 35 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "21 + 21 + 35 = 77"
+     }
+    ],
+    "say": "Check: 21 plus 21 plus 35 makes 77."
+   },
+   {
+    "say": "The equal side counts twice. Take both away from the perimeter."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_049": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Triangle: base 25 cm, height 20 cm. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "height": "20 cm",
+       "kind": "triangle",
+       "note": "Area = ?",
+       "shape": "scalene",
+       "sides": {
+        "bc": "25 cm"
+       }
+      }
+     }
+    ],
+    "say": "The triangle has a base of 25 centimetres and a height of 20. We want its area, the space inside it."
+   },
+   {
+    "board": [
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "enclose": true,
+       "height": "20 cm",
+       "kind": "triangle",
+       "shape": "scalene",
+       "sides": {
+        "bc": "25 cm"
+       }
+      }
+     }
+    ],
+    "say": "Here is a neat trick. Draw a rectangle round the triangle, with the same base and the same height."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "a quarter of it",
+      "all of it",
+      "half of it"
+     ],
+     "ifNot": "Cut the rectangle along the triangle's sides. The leftover pieces fit exactly on top of the triangle. So the triangle is half.",
+     "kind": "choose"
+    },
+    "say": "How much of that rectangle does the triangle fill?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "25 × 20 = 500"
+     }
+    ],
+    "say": "Half of it. So first we find the rectangle. 25 times 20 is 500."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "500 ÷ 2 = 250"
+     }
+    ],
+    "say": "The triangle is half of the rectangle, and half of 500 is 250."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "Area = 250 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "l4",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "250 sq cm"
+      }
+     }
+    ],
+    "say": "Area is measured in little squares, so it is 250 square centimetres."
+   },
+   {
+    "say": "So for a triangle's area: base times height, then half. And always give it in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_050": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Triangle: base 25 m, height 20 m. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "height": "20 m",
+       "kind": "triangle",
+       "note": "Area = ?",
+       "shape": "scalene",
+       "sides": {
+        "bc": "25 m"
+       }
+      }
+     }
+    ],
+    "say": "The triangle has a base of 25 metres and a height of 20. We want its area, the space inside it."
+   },
+   {
+    "board": [
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "enclose": true,
+       "height": "20 m",
+       "kind": "triangle",
+       "shape": "scalene",
+       "sides": {
+        "bc": "25 m"
+       }
+      }
+     }
+    ],
+    "say": "Here is a neat trick. Draw a rectangle round the triangle, with the same base and the same height."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "half of it",
+      "a quarter of it",
+      "all of it"
+     ],
+     "ifNot": "Cut the rectangle along the triangle's sides. The leftover pieces fit exactly on top of the triangle. So the triangle is half.",
+     "kind": "choose"
+    },
+    "say": "How much of that rectangle does the triangle fill?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "25 × 20 = 500"
+     }
+    ],
+    "say": "Half of it. So first we find the rectangle. 25 times 20 is 500."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "500 ÷ 2 = 250"
+     }
+    ],
+    "say": "The triangle is half of the rectangle, and half of 500 is 250."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "Area = 250 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "l4",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "250 sq m"
+      }
+     }
+    ],
+    "say": "Area is measured in little squares, so it is 250 square metres."
+   },
+   {
+    "say": "So for a triangle's area: base times height, then half. And always give it in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_051": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Triangle: base 12 cm, height 5 cm. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "height": "5 cm",
+       "kind": "triangle",
+       "note": "Area = ?",
+       "shape": "scalene",
+       "sides": {
+        "bc": "12 cm"
+       }
+      }
+     }
+    ],
+    "say": "The triangle has a base of 12 centimetres and a height of 5. We want its area, the space inside it."
+   },
+   {
+    "board": [
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "enclose": true,
+       "height": "5 cm",
+       "kind": "triangle",
+       "shape": "scalene",
+       "sides": {
+        "bc": "12 cm"
+       }
+      }
+     }
+    ],
+    "say": "Here is a neat trick. Draw a rectangle round the triangle, with the same base and the same height."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "half of it",
+      "all of it",
+      "a quarter of it"
+     ],
+     "ifNot": "Cut the rectangle along the triangle's sides. The leftover pieces fit exactly on top of the triangle. So the triangle is half.",
+     "kind": "choose"
+    },
+    "say": "How much of that rectangle does the triangle fill?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "12 × 5 = 60"
+     }
+    ],
+    "say": "Half of it. So first we find the rectangle. 12 times 5 is 60."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "60 ÷ 2 = 30"
+     }
+    ],
+    "say": "The triangle is half of the rectangle, and half of 60 is 30."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "Area = 30 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "l4",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "30 sq cm"
+      }
+     }
+    ],
+    "say": "Area is measured in little squares, so it is 30 square centimetres."
+   },
+   {
+    "say": "So for a triangle's area: base times height, then half. And always give it in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_052": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Right-angled triangle, sides 16 cm and 4 cm. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "edges": [
+        "4 cm",
+        "16 cm",
+        null
+       ],
+       "kind": "polygon",
+       "note": "Area = ?",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "A right-angled triangle has sides of 16 centimetres and 4 centimetres meeting at the right angle. We want its area."
+   },
+   {
+    "board": [
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "dashed": [
+        {
+         "from": 0,
+         "to": 2
+        }
+       ],
+       "edges": [
+        null,
+        "4 cm",
+        "16 cm",
+        null
+       ],
+       "kind": "polygon",
+       "note": "Two of the triangles make a rectangle",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         7.5
+        ],
+        [
+         0,
+         7.5
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "Put 2 of these triangles together and they make a rectangle, 16 by 4."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "16 × 4 = 64",
+      "16 − 4",
+      "16 + 4 = 20"
+     ],
+     "ifNot": "The area of a rectangle is its length times its breadth. Adding gives a length, not the space inside.",
+     "kind": "choose"
+    },
+    "say": "What is the area of that rectangle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "16 × 4 = 64"
+     }
+    ],
+    "say": "16 times 4 is 64. That is the whole rectangle."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "64",
+      "half of 64",
+      "twice 64"
+     ],
+     "ifNot": "Two equal triangles fill the rectangle. So one triangle is half of 64.",
+     "kind": "choose"
+    },
+    "say": "Our triangle is one of the two equal halves. So what is its area?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "64 ÷ 2 = 32"
+     }
+    ],
+    "say": "Half of 64 is 32."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "Area = 32 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "l4",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "32 sq cm"
+      }
+     }
+    ],
+    "say": "The area of the triangle is 32 square centimetres."
+   },
+   {
+    "say": "For a right-angled triangle: multiply the two sides at the right angle, then halve."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_053": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Right-angled triangle, sides 6 cm and 18 cm. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "edges": [
+        "18 cm",
+        "6 cm",
+        null
+       ],
+       "kind": "polygon",
+       "note": "Area = ?",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         7.5
+        ],
+        [
+         10,
+         7.5
+        ]
+       ],
+       "rightAngles": [
+        1
+       ]
+      }
+     }
+    ],
+    "say": "A right-angled triangle has sides of 6 centimetres and 18 centimetres meeting at the right angle. We want its area."
+   },
+   {
+    "board": [
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "dashed": [
+        {
+         "from": 0,
+         "to": 2
+        }
+       ],
+       "edges": [
+        null,
+        "18 cm",
+        "6 cm",
+        null
+       ],
+       "kind": "polygon",
+       "note": "Two of the triangles make a rectangle",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         7.5
+        ],
+        [
+         0,
+         7.5
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "Put 2 of these triangles together and they make a rectangle, 6 by 18."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "6 × 18 = 108",
+      "6 + 18 = 24",
+      "18 − 6"
+     ],
+     "ifNot": "The area of a rectangle is its length times its breadth. Adding gives a length, not the space inside.",
+     "kind": "choose"
+    },
+    "say": "What is the area of that rectangle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "6 × 18 = 108"
+     }
+    ],
+    "say": "6 times 18 is 108. That is the whole rectangle."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "half of 108",
+      "108",
+      "twice 108"
+     ],
+     "ifNot": "Two equal triangles fill the rectangle. So one triangle is half of 108.",
+     "kind": "choose"
+    },
+    "say": "Our triangle is one of the two equal halves. So what is its area?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "108 ÷ 2 = 54"
+     }
+    ],
+    "say": "Half of 108 is 54."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "label": true,
+      "op": "write",
+      "text": "Area = 54 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "l4",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "54 sq cm"
+      }
+     }
+    ],
+    "say": "The area of the triangle is 54 square centimetres."
+   },
+   {
+    "say": "For a right-angled triangle: multiply the two sides at the right angle, then halve."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_054": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Triangle: area 15 sq cm, base 5 cm. Height = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "height": "?",
+       "kind": "triangle",
+       "note": "Area = 15 sq cm",
+       "shape": "scalene",
+       "sides": {
+        "bc": "5 cm"
+       }
+      }
+     }
+    ],
+    "say": "A triangle has an area of 15 square centimetres and a base of 5. What is its height?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "base × height = 2 × area"
+     }
+    ],
+    "say": "A triangle is half of the rectangle with the same base and height. So base times height is twice the area."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "15 × 2 = 30",
+      "15 ÷ 2",
+      "15 − 5"
+     ],
+     "ifNot": "The triangle is only half of the rectangle. To get the whole rectangle, double the area.",
+     "kind": "choose"
+    },
+    "say": "So what is base times height here?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "15 × 2 = 30"
+     }
+    ],
+    "say": "15 times 2 is 30."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "30 ÷ 5 = 6"
+     }
+    ],
+    "say": "The base is 5, so the height is 30 divided by 5, which is 6."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Height = 6 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "6 cm"
+      }
+     }
+    ],
+    "say": "So the height is 6 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "5 × 6 ÷ 2 = 15"
+     }
+    ],
+    "say": "Check: 5 times 6 is 30, and half of it is 15, the area."
+   },
+   {
+    "say": "Going backwards from the area: double it first, then divide by the base."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_055": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Triangle: area 95 sq cm, base 10 cm. Height = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "height": "?",
+       "kind": "triangle",
+       "note": "Area = 95 sq cm",
+       "shape": "scalene",
+       "sides": {
+        "bc": "10 cm"
+       }
+      }
+     }
+    ],
+    "say": "A triangle has an area of 95 square centimetres and a base of 10. What is its height?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "base × height = 2 × area"
+     }
+    ],
+    "say": "A triangle is half of the rectangle with the same base and height. So base times height is twice the area."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "95 − 10",
+      "95 ÷ 2",
+      "95 × 2 = 190"
+     ],
+     "ifNot": "The triangle is only half of the rectangle. To get the whole rectangle, double the area.",
+     "kind": "choose"
+    },
+    "say": "So what is base times height here?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "95 × 2 = 190"
+     }
+    ],
+    "say": "95 times 2 is 190."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "190 ÷ 10 = 19"
+     }
+    ],
+    "say": "The base is 10, so the height is 190 divided by 10, which is 19."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Height = 19 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "19 cm"
+      }
+     }
+    ],
+    "say": "So the height is 19 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "10 × 19 ÷ 2 = 95"
+     }
+    ],
+    "say": "Check: 10 times 19 is 190, and half of it is 95, the area."
+   },
+   {
+    "say": "Going backwards from the area: double it first, then divide by the base."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_056": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Which lengths CANNOT be the sides of a triangle?",
+      "tone": "given"
+     },
+     {
+      "id": "la",
+      "label": true,
+      "op": "write",
+      "text": "A: 6 cm, 9 cm, 11 cm",
+      "tone": "given"
+     },
+     {
+      "id": "lb",
+      "label": true,
+      "op": "write",
+      "text": "B: 2 cm, 9 cm, 11 cm",
+      "tone": "given"
+     },
+     {
+      "id": "lc",
+      "label": true,
+      "op": "write",
+      "text": "C: 5 cm, 6 cm, 10 cm",
+      "tone": "given"
+     },
+     {
+      "id": "ld",
+      "label": true,
+      "op": "write",
+      "text": "D: 4 cm, 5 cm, 8 cm",
+      "tone": "given"
+     }
+    ],
+    "say": "Here are 4 sets of lengths. 3 sets can be the sides of a triangle. One set cannot. Let's find it."
+   },
+   {
+    "say": "Think of 3 sticks. Lay the longest one flat. The 2 shorter ones rise up from its ends, and they must meet. They can only meet if together they are longer than the long stick."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "2 shorter sides together > longest side"
+     }
+    ],
+    "say": "So here is the test: add the 2 shorter lengths, and compare with the longest."
+   },
+   {
+    "board": [
+     {
+      "id": "t0",
+      "op": "write",
+      "text": "6 + 9 = 15 > 11"
+     }
+    ],
+    "say": "A: 6 plus 9 is 15, more than 11. Fine."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "no, they would lie flat",
+      "yes, 11 is enough"
+     ],
+     "ifNot": "The 2 short sticks together are exactly as long as the long one. They can only lie flat on top of it. No triangle rises up.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "t1",
+      "op": "write",
+      "text": "2 + 9 = 11"
+     }
+    ],
+    "say": "B: 2 plus 9 is 11, and the longest side is also 11. Can these 3 make a triangle?"
+   },
+   {
+    "board": [
+     {
+      "line": "lb",
+      "op": "strike",
+      "target": {
+       "text": "B: 2 cm, 9 cm, 11 cm"
+      }
+     }
+    ],
+    "say": "They lie flat. Equal is not enough: the 2 short sides must be longer than the long side."
+   },
+   {
+    "board": [
+     {
+      "id": "t2",
+      "op": "write",
+      "text": "5 + 6 = 11 > 10"
+     }
+    ],
+    "say": "C: 5 plus 6 is 11, more than 10. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "t3",
+      "op": "write",
+      "text": "4 + 5 = 9 > 8"
+     }
+    ],
+    "say": "D: 4 plus 5 is 9, more than 8. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "l7",
+      "label": true,
+      "op": "write",
+      "text": "2 cm, 9 cm, 11 cm cannot make a triangle",
+      "tone": "answer"
+     },
+     {
+      "line": "l7",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "2 cm, 9 cm, 11 cm"
+      }
+     }
+    ],
+    "say": "So the set that cannot make a triangle is 2, 9 and 11 centimetres."
+   },
+   {
+    "say": "The trap is the equal case. More than: yes. Only equal to: no."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_057": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Which lengths CANNOT be the sides of a triangle?",
+      "tone": "given"
+     },
+     {
+      "id": "la",
+      "label": true,
+      "op": "write",
+      "text": "A: 4 cm, 4 cm, 6 cm",
+      "tone": "given"
+     },
+     {
+      "id": "lb",
+      "label": true,
+      "op": "write",
+      "text": "B: 3 cm, 7 cm, 12 cm",
+      "tone": "given"
+     },
+     {
+      "id": "lc",
+      "label": true,
+      "op": "write",
+      "text": "C: 7 cm, 10 cm, 14 cm",
+      "tone": "given"
+     },
+     {
+      "id": "ld",
+      "label": true,
+      "op": "write",
+      "text": "D: 4 cm, 9 cm, 10 cm",
+      "tone": "given"
+     }
+    ],
+    "say": "Here are 4 sets of lengths. 3 sets can be the sides of a triangle. One set cannot. Let's find it."
+   },
+   {
+    "say": "Think of 3 sticks. Lay the longest one flat. The 2 shorter ones rise up from its ends, and they must meet. They can only meet if together they are longer than the long stick."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "2 shorter sides together > longest side"
+     }
+    ],
+    "say": "So here is the test: add the 2 shorter lengths, and compare with the longest."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "shorter than the longest",
+      "longer than the longest"
+     ],
+     "ifNot": "The two short sticks have to reach each other above the long stick. Together they must be longer than it.",
+     "kind": "choose"
+    },
+    "say": "For a triangle, the two shorter sides together must be what?"
+   },
+   {
+    "board": [
+     {
+      "id": "t0",
+      "op": "write",
+      "text": "4 + 4 = 8 > 6"
+     }
+    ],
+    "say": "A: 4 plus 4 is 8, more than 6. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "t1",
+      "op": "write",
+      "text": "3 + 7 = 10 < 12"
+     },
+     {
+      "line": "lb",
+      "op": "strike",
+      "target": {
+       "text": "B: 3 cm, 7 cm, 12 cm"
+      }
+     }
+    ],
+    "say": "B: 3 plus 7 is 10, less than 12. The two short sticks cannot reach each other."
+   },
+   {
+    "board": [
+     {
+      "id": "t2",
+      "op": "write",
+      "text": "7 + 10 = 17 > 14"
+     }
+    ],
+    "say": "C: 7 plus 10 is 17, more than 14. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "t3",
+      "op": "write",
+      "text": "4 + 9 = 13 > 10"
+     }
+    ],
+    "say": "D: 4 plus 9 is 13, more than 10. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "l7",
+      "label": true,
+      "op": "write",
+      "text": "3 cm, 7 cm, 12 cm cannot make a triangle",
+      "tone": "answer"
+     },
+     {
+      "line": "l7",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "3 cm, 7 cm, 12 cm"
+      }
+     }
+    ],
+    "say": "So the set that cannot make a triangle is 3, 7 and 12 centimetres."
+   },
+   {
+    "say": "The trap is the equal case. More than: yes. Only equal to: no."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_058": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Which lengths CANNOT be the sides of a triangle?",
+      "tone": "given"
+     },
+     {
+      "id": "la",
+      "label": true,
+      "op": "write",
+      "text": "A: 8 cm, 9 cm, 10 cm",
+      "tone": "given"
+     },
+     {
+      "id": "lb",
+      "label": true,
+      "op": "write",
+      "text": "B: 8 cm, 9 cm, 11 cm",
+      "tone": "given"
+     },
+     {
+      "id": "lc",
+      "label": true,
+      "op": "write",
+      "text": "C: 3 cm, 6 cm, 8 cm",
+      "tone": "given"
+     },
+     {
+      "id": "ld",
+      "label": true,
+      "op": "write",
+      "text": "D: 3 cm, 4 cm, 7 cm",
+      "tone": "given"
+     }
+    ],
+    "say": "Here are 4 sets of lengths. 3 sets can be the sides of a triangle. One set cannot. Let's find it."
+   },
+   {
+    "say": "Think of 3 sticks. Lay the longest one flat. The 2 shorter ones rise up from its ends, and they must meet. They can only meet if together they are longer than the long stick."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "2 shorter sides together > longest side"
+     }
+    ],
+    "say": "So here is the test: add the 2 shorter lengths, and compare with the longest."
+   },
+   {
+    "board": [
+     {
+      "id": "t0",
+      "op": "write",
+      "text": "8 + 9 = 17 > 10"
+     }
+    ],
+    "say": "A: 8 plus 9 is 17, more than 10. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "t1",
+      "op": "write",
+      "text": "8 + 9 = 17 > 11"
+     }
+    ],
+    "say": "B: 8 plus 9 is 17, more than 11. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "t2",
+      "op": "write",
+      "text": "3 + 6 = 9 > 8"
+     }
+    ],
+    "say": "C: 3 plus 6 is 9, more than 8. Fine."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "no, they would lie flat",
+      "yes, 7 is enough"
+     ],
+     "ifNot": "The 2 short sticks together are exactly as long as the long one. They can only lie flat on top of it. No triangle rises up.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "t3",
+      "op": "write",
+      "text": "3 + 4 = 7"
+     }
+    ],
+    "say": "D: 3 plus 4 is 7, and the longest side is also 7. Can these 3 make a triangle?"
+   },
+   {
+    "board": [
+     {
+      "line": "ld",
+      "op": "strike",
+      "target": {
+       "text": "D: 3 cm, 4 cm, 7 cm"
+      }
+     }
+    ],
+    "say": "They lie flat. Equal is not enough: the 2 short sides must be longer than the long side."
+   },
+   {
+    "board": [
+     {
+      "id": "l7",
+      "label": true,
+      "op": "write",
+      "text": "3 cm, 4 cm, 7 cm cannot make a triangle",
+      "tone": "answer"
+     },
+     {
+      "line": "l7",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "3 cm, 4 cm, 7 cm"
+      }
+     }
+    ],
+    "say": "So the set that cannot make a triangle is 3, 4 and 7 centimetres."
+   },
+   {
+    "say": "The trap is the equal case. More than: yes. Only equal to: no."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_059": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Which lengths CANNOT be the sides of a triangle?",
+      "tone": "given"
+     },
+     {
+      "id": "la",
+      "label": true,
+      "op": "write",
+      "text": "A: 3 cm, 6 cm, 11 cm",
+      "tone": "given"
+     },
+     {
+      "id": "lb",
+      "label": true,
+      "op": "write",
+      "text": "B: 6 cm, 12 cm, 15 cm",
+      "tone": "given"
+     },
+     {
+      "id": "lc",
+      "label": true,
+      "op": "write",
+      "text": "C: 4 cm, 7 cm, 10 cm",
+      "tone": "given"
+     },
+     {
+      "id": "ld",
+      "label": true,
+      "op": "write",
+      "text": "D: 5 cm, 10 cm, 14 cm",
+      "tone": "given"
+     }
+    ],
+    "say": "Here are 4 sets of lengths. 3 sets can be the sides of a triangle. One set cannot. Let's find it."
+   },
+   {
+    "say": "Think of 3 sticks. Lay the longest one flat. The 2 shorter ones rise up from its ends, and they must meet. They can only meet if together they are longer than the long stick."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "2 shorter sides together > longest side"
+     }
+    ],
+    "say": "So here is the test: add the 2 shorter lengths, and compare with the longest."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "longer than the longest",
+      "shorter than the longest"
+     ],
+     "ifNot": "The two short sticks have to reach each other above the long stick. Together they must be longer than it.",
+     "kind": "choose"
+    },
+    "say": "For a triangle, the two shorter sides together must be what?"
+   },
+   {
+    "board": [
+     {
+      "id": "t0",
+      "op": "write",
+      "text": "3 + 6 = 9 < 11"
+     },
+     {
+      "line": "la",
+      "op": "strike",
+      "target": {
+       "text": "A: 3 cm, 6 cm, 11 cm"
+      }
+     }
+    ],
+    "say": "A: 3 plus 6 is 9, less than 11. The two short sticks cannot reach each other."
+   },
+   {
+    "board": [
+     {
+      "id": "t1",
+      "op": "write",
+      "text": "6 + 12 = 18 > 15"
+     }
+    ],
+    "say": "B: 6 plus 12 is 18, more than 15. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "t2",
+      "op": "write",
+      "text": "4 + 7 = 11 > 10"
+     }
+    ],
+    "say": "C: 4 plus 7 is 11, more than 10. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "t3",
+      "op": "write",
+      "text": "5 + 10 = 15 > 14"
+     }
+    ],
+    "say": "D: 5 plus 10 is 15, more than 14. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "l7",
+      "label": true,
+      "op": "write",
+      "text": "3 cm, 6 cm, 11 cm cannot make a triangle",
+      "tone": "answer"
+     },
+     {
+      "line": "l7",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "3 cm, 6 cm, 11 cm"
+      }
+     }
+    ],
+    "say": "So the set that cannot make a triangle is 3, 6 and 11 centimetres."
+   },
+   {
+    "say": "The trap is the equal case. More than: yes. Only equal to: no."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_060": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Which lengths CANNOT be the sides of a triangle?",
+      "tone": "given"
+     },
+     {
+      "id": "la",
+      "label": true,
+      "op": "write",
+      "text": "A: 4 cm, 8 cm, 9 cm",
+      "tone": "given"
+     },
+     {
+      "id": "lb",
+      "label": true,
+      "op": "write",
+      "text": "B: 6 cm, 9 cm, 14 cm",
+      "tone": "given"
+     },
+     {
+      "id": "lc",
+      "label": true,
+      "op": "write",
+      "text": "C: 5 cm, 7 cm, 12 cm",
+      "tone": "given"
+     },
+     {
+      "id": "ld",
+      "label": true,
+      "op": "write",
+      "text": "D: 8 cm, 12 cm, 16 cm",
+      "tone": "given"
+     }
+    ],
+    "say": "Here are 4 sets of lengths. 3 sets can be the sides of a triangle. One set cannot. Let's find it."
+   },
+   {
+    "say": "Think of 3 sticks. Lay the longest one flat. The 2 shorter ones rise up from its ends, and they must meet. They can only meet if together they are longer than the long stick."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "2 shorter sides together > longest side"
+     }
+    ],
+    "say": "So here is the test: add the 2 shorter lengths, and compare with the longest."
+   },
+   {
+    "board": [
+     {
+      "id": "t0",
+      "op": "write",
+      "text": "4 + 8 = 12 > 9"
+     }
+    ],
+    "say": "A: 4 plus 8 is 12, more than 9. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "t1",
+      "op": "write",
+      "text": "6 + 9 = 15 > 14"
+     }
+    ],
+    "say": "B: 6 plus 9 is 15, more than 14. Fine."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "yes, 12 is enough",
+      "no, they would lie flat"
+     ],
+     "ifNot": "The 2 short sticks together are exactly as long as the long one. They can only lie flat on top of it. No triangle rises up.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "t2",
+      "op": "write",
+      "text": "5 + 7 = 12"
+     }
+    ],
+    "say": "C: 5 plus 7 is 12, and the longest side is also 12. Can these 3 make a triangle?"
+   },
+   {
+    "board": [
+     {
+      "line": "lc",
+      "op": "strike",
+      "target": {
+       "text": "C: 5 cm, 7 cm, 12 cm"
+      }
+     }
+    ],
+    "say": "They lie flat. Equal is not enough: the 2 short sides must be longer than the long side."
+   },
+   {
+    "board": [
+     {
+      "id": "t3",
+      "op": "write",
+      "text": "8 + 12 = 20 > 16"
+     }
+    ],
+    "say": "D: 8 plus 12 is 20, more than 16. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "l7",
+      "label": true,
+      "op": "write",
+      "text": "5 cm, 7 cm, 12 cm cannot make a triangle",
+      "tone": "answer"
+     },
+     {
+      "line": "l7",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "5 cm, 7 cm, 12 cm"
+      }
+     }
+    ],
+    "say": "So the set that cannot make a triangle is 5, 7 and 12 centimetres."
+   },
+   {
+    "say": "The trap is the equal case. More than: yes. Only equal to: no."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_061": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Which lengths CANNOT be the sides of a triangle?",
+      "tone": "given"
+     },
+     {
+      "id": "la",
+      "label": true,
+      "op": "write",
+      "text": "A: 6 cm, 12 cm, 13 cm",
+      "tone": "given"
+     },
+     {
+      "id": "lb",
+      "label": true,
+      "op": "write",
+      "text": "B: 4 cm, 10 cm, 12 cm",
+      "tone": "given"
+     },
+     {
+      "id": "lc",
+      "label": true,
+      "op": "write",
+      "text": "C: 4 cm, 9 cm, 14 cm",
+      "tone": "given"
+     },
+     {
+      "id": "ld",
+      "label": true,
+      "op": "write",
+      "text": "D: 6 cm, 10 cm, 14 cm",
+      "tone": "given"
+     }
+    ],
+    "say": "Here are 4 sets of lengths. 3 sets can be the sides of a triangle. One set cannot. Let's find it."
+   },
+   {
+    "say": "Think of 3 sticks. Lay the longest one flat. The 2 shorter ones rise up from its ends, and they must meet. They can only meet if together they are longer than the long stick."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "2 shorter sides together > longest side"
+     }
+    ],
+    "say": "So here is the test: add the 2 shorter lengths, and compare with the longest."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "longer than the longest",
+      "shorter than the longest"
+     ],
+     "ifNot": "The two short sticks have to reach each other above the long stick. Together they must be longer than it.",
+     "kind": "choose"
+    },
+    "say": "For a triangle, the two shorter sides together must be what?"
+   },
+   {
+    "board": [
+     {
+      "id": "t0",
+      "op": "write",
+      "text": "6 + 12 = 18 > 13"
+     }
+    ],
+    "say": "A: 6 plus 12 is 18, more than 13. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "t1",
+      "op": "write",
+      "text": "4 + 10 = 14 > 12"
+     }
+    ],
+    "say": "B: 4 plus 10 is 14, more than 12. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "t2",
+      "op": "write",
+      "text": "4 + 9 = 13 < 14"
+     },
+     {
+      "line": "lc",
+      "op": "strike",
+      "target": {
+       "text": "C: 4 cm, 9 cm, 14 cm"
+      }
+     }
+    ],
+    "say": "C: 4 plus 9 is 13, less than 14. The two short sticks cannot reach each other."
+   },
+   {
+    "board": [
+     {
+      "id": "t3",
+      "op": "write",
+      "text": "6 + 10 = 16 > 14"
+     }
+    ],
+    "say": "D: 6 plus 10 is 16, more than 14. Fine."
+   },
+   {
+    "board": [
+     {
+      "id": "l7",
+      "label": true,
+      "op": "write",
+      "text": "4 cm, 9 cm, 14 cm cannot make a triangle",
+      "tone": "answer"
+     },
+     {
+      "line": "l7",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "4 cm, 9 cm, 14 cm"
+      }
+     }
+    ],
+    "say": "So the set that cannot make a triangle is 4, 9 and 14 centimetres."
+   },
+   {
+    "say": "The trap is the equal case. More than: yes. Only equal to: no."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_062": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Sticks: 4, 7, 11, 15 cm. Pick 3 for a triangle.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "How many different triangles?",
+      "tone": "given"
+     }
+    ],
+    "say": "Meera has 4 sticks. We pick 3 at a time to make a triangle. How many different triangles?"
+   },
+   {
+    "say": "First list every way to pick 3 sticks. Then test each pick, because not every pick closes into a triangle."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "12 ways",
+      "3 ways",
+      "4 ways"
+     ],
+     "ifNot": "Each time, exactly 1 stick stays behind. There are 4 sticks that could stay behind, so there are 4 ways.",
+     "kind": "choose"
+    },
+    "say": "Picking 3 sticks out of 4 is the same as leaving 1 stick out. How many ways are there?"
+   },
+   {
+    "board": [
+     {
+      "id": "p1",
+      "label": true,
+      "op": "write",
+      "text": "4, 7, 11"
+     },
+     {
+      "id": "p2",
+      "label": true,
+      "op": "write",
+      "text": "4, 7, 15"
+     },
+     {
+      "id": "p3",
+      "label": true,
+      "op": "write",
+      "text": "4, 11, 15"
+     },
+     {
+      "id": "p4",
+      "label": true,
+      "op": "write",
+      "text": "7, 11, 15"
+     }
+    ],
+    "say": "4 ways. Here they are, in order."
+   },
+   {
+    "board": [
+     {
+      "id": "t0",
+      "op": "write",
+      "text": "4 + 7 = 11"
+     },
+     {
+      "line": "p1",
+      "op": "strike",
+      "target": {
+       "text": "4, 7, 11"
+      }
+     }
+    ],
+    "say": "The test: the 2 shorter sticks together must be longer than the longest. 4 plus 7 is exactly 11. They would lie flat, so no triangle."
+   },
+   {
+    "board": [
+     {
+      "id": "t1",
+      "op": "write",
+      "text": "4 + 7 = 11 < 15"
+     },
+     {
+      "line": "p2",
+      "op": "strike",
+      "target": {
+       "text": "4, 7, 15"
+      }
+     }
+    ],
+    "say": "4 plus 7 is 11, less than 15. The sticks cannot reach."
+   },
+   {
+    "board": [
+     {
+      "id": "t2",
+      "op": "write",
+      "text": "4 + 11 = 15"
+     },
+     {
+      "line": "p3",
+      "op": "strike",
+      "target": {
+       "text": "4, 11, 15"
+      }
+     }
+    ],
+    "say": "4 plus 11 is exactly 15. They would lie flat, so no triangle."
+   },
+   {
+    "board": [
+     {
+      "id": "t3",
+      "op": "write",
+      "text": "7 + 11 = 18 > 15"
+     },
+     {
+      "line": "p4",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "7, 11, 15"
+      }
+     }
+    ],
+    "say": "7 plus 11 is 18, more than 15. A triangle."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "1 triangle",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "1 triangle"
+      }
+     }
+    ],
+    "say": "Count the picks that passed. That makes 1."
+   },
+   {
+    "say": "List in order, test every pick, and watch for the one where the short sticks only just equal the long one."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_063": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Sticks: 5, 10, 13, 14 cm. Pick 3 for a triangle.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "How many different triangles?",
+      "tone": "given"
+     }
+    ],
+    "say": "Ananya has 4 sticks. We pick 3 at a time to make a triangle. How many different triangles?"
+   },
+   {
+    "say": "First list every way to pick 3 sticks. Then test each pick, because not every pick closes into a triangle."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "4 ways",
+      "3 ways",
+      "12 ways"
+     ],
+     "ifNot": "Each time, exactly 1 stick stays behind. There are 4 sticks that could stay behind, so there are 4 ways.",
+     "kind": "choose"
+    },
+    "say": "Picking 3 sticks out of 4 is the same as leaving 1 stick out. How many ways are there?"
+   },
+   {
+    "board": [
+     {
+      "id": "p1",
+      "label": true,
+      "op": "write",
+      "text": "5, 10, 13"
+     },
+     {
+      "id": "p2",
+      "label": true,
+      "op": "write",
+      "text": "5, 10, 14"
+     },
+     {
+      "id": "p3",
+      "label": true,
+      "op": "write",
+      "text": "5, 13, 14"
+     },
+     {
+      "id": "p4",
+      "label": true,
+      "op": "write",
+      "text": "10, 13, 14"
+     }
+    ],
+    "say": "4 ways. Here they are, in order."
+   },
+   {
+    "board": [
+     {
+      "id": "t0",
+      "op": "write",
+      "text": "5 + 10 = 15 > 13"
+     },
+     {
+      "line": "p1",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "5, 10, 13"
+      }
+     }
+    ],
+    "say": "The test: the 2 shorter sticks together must be longer than the longest. 5 plus 10 is 15, more than 13. A triangle."
+   },
+   {
+    "board": [
+     {
+      "id": "t1",
+      "op": "write",
+      "text": "5 + 10 = 15 > 14"
+     },
+     {
+      "line": "p2",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "5, 10, 14"
+      }
+     }
+    ],
+    "say": "5 plus 10 is 15, more than 14. A triangle."
+   },
+   {
+    "board": [
+     {
+      "id": "t2",
+      "op": "write",
+      "text": "5 + 13 = 18 > 14"
+     },
+     {
+      "line": "p3",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "5, 13, 14"
+      }
+     }
+    ],
+    "say": "5 plus 13 is 18, more than 14. A triangle."
+   },
+   {
+    "board": [
+     {
+      "id": "t3",
+      "op": "write",
+      "text": "10 + 13 = 23 > 14"
+     },
+     {
+      "line": "p4",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "10, 13, 14"
+      }
+     }
+    ],
+    "say": "10 plus 13 is 23, more than 14. A triangle."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "4 triangles",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "4 triangles"
+      }
+     }
+    ],
+    "say": "Count the picks that passed. That makes 4."
+   },
+   {
+    "say": "List in order, test every pick, and watch for the one where the short sticks only just equal the long one."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_064": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Sticks: 3, 8, 11, 14 cm. Pick 3 for a triangle.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "How many different triangles?",
+      "tone": "given"
+     }
+    ],
+    "say": "Kabir has 4 sticks. We pick 3 at a time to make a triangle. How many different triangles?"
+   },
+   {
+    "say": "First list every way to pick 3 sticks. Then test each pick, because not every pick closes into a triangle."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "12 ways",
+      "3 ways",
+      "4 ways"
+     ],
+     "ifNot": "Each time, exactly 1 stick stays behind. There are 4 sticks that could stay behind, so there are 4 ways.",
+     "kind": "choose"
+    },
+    "say": "Picking 3 sticks out of 4 is the same as leaving 1 stick out. How many ways are there?"
+   },
+   {
+    "board": [
+     {
+      "id": "p1",
+      "label": true,
+      "op": "write",
+      "text": "3, 8, 11"
+     },
+     {
+      "id": "p2",
+      "label": true,
+      "op": "write",
+      "text": "3, 8, 14"
+     },
+     {
+      "id": "p3",
+      "label": true,
+      "op": "write",
+      "text": "3, 11, 14"
+     },
+     {
+      "id": "p4",
+      "label": true,
+      "op": "write",
+      "text": "8, 11, 14"
+     }
+    ],
+    "say": "4 ways. Here they are, in order."
+   },
+   {
+    "board": [
+     {
+      "id": "t0",
+      "op": "write",
+      "text": "3 + 8 = 11"
+     },
+     {
+      "line": "p1",
+      "op": "strike",
+      "target": {
+       "text": "3, 8, 11"
+      }
+     }
+    ],
+    "say": "The test: the 2 shorter sticks together must be longer than the longest. 3 plus 8 is exactly 11. They would lie flat, so no triangle."
+   },
+   {
+    "board": [
+     {
+      "id": "t1",
+      "op": "write",
+      "text": "3 + 8 = 11 < 14"
+     },
+     {
+      "line": "p2",
+      "op": "strike",
+      "target": {
+       "text": "3, 8, 14"
+      }
+     }
+    ],
+    "say": "3 plus 8 is 11, less than 14. The sticks cannot reach."
+   },
+   {
+    "board": [
+     {
+      "id": "t2",
+      "op": "write",
+      "text": "3 + 11 = 14"
+     },
+     {
+      "line": "p3",
+      "op": "strike",
+      "target": {
+       "text": "3, 11, 14"
+      }
+     }
+    ],
+    "say": "3 plus 11 is exactly 14. They would lie flat, so no triangle."
+   },
+   {
+    "board": [
+     {
+      "id": "t3",
+      "op": "write",
+      "text": "8 + 11 = 19 > 14"
+     },
+     {
+      "line": "p4",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "8, 11, 14"
+      }
+     }
+    ],
+    "say": "8 plus 11 is 19, more than 14. A triangle."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "1 triangle",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "1 triangle"
+      }
+     }
+    ],
+    "say": "Count the picks that passed. That makes 1."
+   },
+   {
+    "say": "List in order, test every pick, and watch for the one where the short sticks only just equal the long one."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_TRIANGLES_065": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Sticks: 3, 5, 8, 14 cm. Pick 3 for a triangle.",
+      "tone": "given"
+     },
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "How many different triangles?",
+      "tone": "given"
+     }
+    ],
+    "say": "Meera has 4 sticks. We pick 3 at a time to make a triangle. How many different triangles?"
+   },
+   {
+    "say": "First list every way to pick 3 sticks. Then test each pick, because not every pick closes into a triangle."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "4 ways",
+      "3 ways",
+      "12 ways"
+     ],
+     "ifNot": "Each time, exactly 1 stick stays behind. There are 4 sticks that could stay behind, so there are 4 ways.",
+     "kind": "choose"
+    },
+    "say": "Picking 3 sticks out of 4 is the same as leaving 1 stick out. How many ways are there?"
+   },
+   {
+    "board": [
+     {
+      "id": "p1",
+      "label": true,
+      "op": "write",
+      "text": "3, 5, 8"
+     },
+     {
+      "id": "p2",
+      "label": true,
+      "op": "write",
+      "text": "3, 5, 14"
+     },
+     {
+      "id": "p3",
+      "label": true,
+      "op": "write",
+      "text": "3, 8, 14"
+     },
+     {
+      "id": "p4",
+      "label": true,
+      "op": "write",
+      "text": "5, 8, 14"
+     }
+    ],
+    "say": "4 ways. Here they are, in order."
+   },
+   {
+    "board": [
+     {
+      "id": "t0",
+      "op": "write",
+      "text": "3 + 5 = 8"
+     },
+     {
+      "line": "p1",
+      "op": "strike",
+      "target": {
+       "text": "3, 5, 8"
+      }
+     }
+    ],
+    "say": "The test: the 2 shorter sticks together must be longer than the longest. 3 plus 5 is exactly 8. They would lie flat, so no triangle."
+   },
+   {
+    "board": [
+     {
+      "id": "t1",
+      "op": "write",
+      "text": "3 + 5 = 8 < 14"
+     },
+     {
+      "line": "p2",
+      "op": "strike",
+      "target": {
+       "text": "3, 5, 14"
+      }
+     }
+    ],
+    "say": "3 plus 5 is 8, less than 14. The sticks cannot reach."
+   },
+   {
+    "board": [
+     {
+      "id": "t2",
+      "op": "write",
+      "text": "3 + 8 = 11 < 14"
+     },
+     {
+      "line": "p3",
+      "op": "strike",
+      "target": {
+       "text": "3, 8, 14"
+      }
+     }
+    ],
+    "say": "3 plus 8 is 11, less than 14. The sticks cannot reach."
+   },
+   {
+    "board": [
+     {
+      "id": "t3",
+      "op": "write",
+      "text": "5 + 8 = 13 < 14"
+     },
+     {
+      "line": "p4",
+      "op": "strike",
+      "target": {
+       "text": "5, 8, 14"
+      }
+     }
+    ],
+    "say": "5 plus 8 is 13, less than 14. The sticks cannot reach."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "0 triangles",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "0 triangles"
+      }
+     }
+    ],
+    "say": "Count the picks that passed. That makes 0."
+   },
+   {
+    "say": "List in order, test every pick, and watch for the one where the short sticks only just equal the long one."
+   }
+  ],
+  "origin": "rule"
+ }
+}

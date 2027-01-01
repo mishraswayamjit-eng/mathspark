@@ -1,0 +1,3388 @@
+{
+ "G4D_COUNTING_001": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "8 in all. Each pair meets once. How many pairs?",
+      "tone": "given"
+     }
+    ],
+    "say": "8 in all, and each pair meets once. How many handshakes?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "First: 7 new pairs"
+     }
+    ],
+    "say": "Take them one at a time. The first one meets each of the others: that is 7."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "7 more",
+      "8 more",
+      "6 more"
+     ],
+     "ifNot": "The second one has met the first already, so that pair is not new. Only the 6 after it are new.",
+     "kind": "choose"
+    },
+    "say": "The second one has already met the first. How many new pairs does the second one make?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Then 6, 5, ... down to 1"
+     }
+    ],
+    "say": "6 more. Then the third makes 5 more, and so on, down to 1 for the last but one."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 + 6 + 5 + 4 + 3 + 2 + 1 = 28"
+     }
+    ],
+    "say": "Add them all: that makes 28 pairs."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "8 × 7 = 56"
+     },
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "56 ÷ 2 = 28"
+     }
+    ],
+    "say": "Check with a quick rule: each of the 8 meets 7 others, which counts every pair twice. 8 times 7 is 56, and half of that is 28."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "28 handshakes",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "28"
+      }
+     }
+    ],
+    "say": "So there are 28 handshakes."
+   },
+   {
+    "say": "The trap is counting each pair twice. A meeting B and B meeting A is the same pair."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_002": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "6 in all. Each pair meets once. How many pairs?",
+      "tone": "given"
+     }
+    ],
+    "say": "6 in all, and each pair meets once. How many handshakes?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "First: 5 new pairs"
+     }
+    ],
+    "say": "Take them one at a time. The first one meets each of the others: that is 5."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "4 more",
+      "5 more",
+      "6 more"
+     ],
+     "ifNot": "The second one has met the first already, so that pair is not new. Only the 4 after it are new.",
+     "kind": "choose"
+    },
+    "say": "The second one has already met the first. How many new pairs does the second one make?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Then 4, 3, ... down to 1"
+     }
+    ],
+    "say": "4 more. Then the third makes 3 more, and so on, down to 1 for the last but one."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "5 + 4 + 3 + 2 + 1 = 15"
+     }
+    ],
+    "say": "Add them all: that makes 15 pairs."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "6 × 5 = 30"
+     },
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "30 ÷ 2 = 15"
+     }
+    ],
+    "say": "Check with a quick rule: each of the 6 meets 5 others, which counts every pair twice. 6 times 5 is 30, and half of that is 15."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "15 handshakes",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "15"
+      }
+     }
+    ],
+    "say": "So there are 15 handshakes."
+   },
+   {
+    "say": "The trap is counting each pair twice. A meeting B and B meeting A is the same pair."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_003": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "8 in all. Each pair meets once. How many pairs?",
+      "tone": "given"
+     }
+    ],
+    "say": "8 in all, and each pair meets once. How many matches?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "First: 7 new pairs"
+     }
+    ],
+    "say": "Take them one at a time. The first one meets each of the others: that is 7."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "7 more",
+      "8 more",
+      "6 more"
+     ],
+     "ifNot": "The second one has met the first already, so that pair is not new. Only the 6 after it are new.",
+     "kind": "choose"
+    },
+    "say": "The second one has already met the first. How many new pairs does the second one make?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Then 6, 5, ... down to 1"
+     }
+    ],
+    "say": "6 more. Then the third makes 5 more, and so on, down to 1 for the last but one."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 + 6 + 5 + 4 + 3 + 2 + 1 = 28"
+     }
+    ],
+    "say": "Add them all: that makes 28 pairs."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "8 × 7 = 56"
+     },
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "56 ÷ 2 = 28"
+     }
+    ],
+    "say": "Check with a quick rule: each of the 8 meets 7 others, which counts every pair twice. 8 times 7 is 56, and half of that is 28."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "28 matches",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "28"
+      }
+     }
+    ],
+    "say": "So there are 28 matches."
+   },
+   {
+    "say": "The trap is counting each pair twice. A meeting B and B meeting A is the same pair."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_004": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "10 in all. Each pair meets once. How many pairs?",
+      "tone": "given"
+     }
+    ],
+    "say": "10 in all, and each pair meets once. How many pairs?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "First: 9 new pairs"
+     }
+    ],
+    "say": "Take them one at a time. The first one meets each of the others: that is 9."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "8 more",
+      "9 more",
+      "10 more"
+     ],
+     "ifNot": "The second one has met the first already, so that pair is not new. Only the 8 after it are new.",
+     "kind": "choose"
+    },
+    "say": "The second one has already met the first. How many new pairs does the second one make?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Then 8, 7, ... down to 1"
+     }
+    ],
+    "say": "8 more. Then the third makes 7 more, and so on, down to 1 for the last but one."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 45"
+     }
+    ],
+    "say": "Add them all: that makes 45 pairs."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "10 × 9 = 90"
+     },
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "90 ÷ 2 = 45"
+     }
+    ],
+    "say": "Check with a quick rule: each of the 10 meets 9 others, which counts every pair twice. 10 times 9 is 90, and half of that is 45."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "2 × 45 = 90"
+     }
+    ],
+    "say": "Each pair plays 2 games. 2 times 45 is 90."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "90 games",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "90"
+      }
+     }
+    ],
+    "say": "So there are 90 games."
+   },
+   {
+    "say": "The trap is counting each pair twice. A meeting B and B meeting A is the same pair."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_005": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "5 in all. Each pair meets once. How many pairs?",
+      "tone": "given"
+     }
+    ],
+    "say": "5 in all, and each pair meets once. How many handshakes?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "First: 4 new pairs"
+     }
+    ],
+    "say": "Take them one at a time. The first one meets each of the others: that is 4."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "5 more",
+      "4 more",
+      "3 more"
+     ],
+     "ifNot": "The second one has met the first already, so that pair is not new. Only the 3 after it are new.",
+     "kind": "choose"
+    },
+    "say": "The second one has already met the first. How many new pairs does the second one make?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Then 3, 2, ... down to 1"
+     }
+    ],
+    "say": "3 more. Then the third makes 2 more, and so on, down to 1 for the last but one."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "4 + 3 + 2 + 1 = 10"
+     }
+    ],
+    "say": "Add them all: that makes 10 pairs."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "5 × 4 = 20"
+     },
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "20 ÷ 2 = 10"
+     }
+    ],
+    "say": "Check with a quick rule: each of the 5 meets 4 others, which counts every pair twice. 5 times 4 is 20, and half of that is 10."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "10 handshakes",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "10"
+      }
+     }
+    ],
+    "say": "So there are 10 handshakes."
+   },
+   {
+    "say": "The trap is counting each pair twice. A meeting B and B meeting A is the same pair."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_006": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "10 points on a circle, every pair joined. Lines?",
+      "tone": "given"
+     }
+    ],
+    "say": "10 points on a circle, and every pair is joined. How many lines?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "First point: 9 lines"
+     }
+    ],
+    "say": "The first point joins each of the other 9."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "10",
+      "8",
+      "9"
+     ],
+     "ifNot": "Its line to the first point is already drawn. Only the 8 after it are new.",
+     "kind": "choose"
+    },
+    "say": "The second point is already joined to the first. How many new lines does it add?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 45"
+     }
+    ],
+    "say": "8. Then 7, and so on down to 1."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "10 × 9 = 90"
+     },
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "90 ÷ 2 = 45"
+     }
+    ],
+    "say": "Check: each of the 10 points has 9 lines, which counts every line twice. 10 times 9 is 90, and half is 45."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "45 lines",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "45"
+      }
+     }
+    ],
+    "say": "So 45 lines are drawn."
+   },
+   {
+    "say": "Every line has two ends. Counting lines from every point counts each line twice."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_007": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "10 points on a circle, every pair joined. Lines?",
+      "tone": "given"
+     }
+    ],
+    "say": "10 points on a circle, and every pair is joined. How many lines?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "First point: 9 lines"
+     }
+    ],
+    "say": "The first point joins each of the other 9."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "8",
+      "9",
+      "10"
+     ],
+     "ifNot": "Its line to the first point is already drawn. Only the 8 after it are new.",
+     "kind": "choose"
+    },
+    "say": "The second point is already joined to the first. How many new lines does it add?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 45"
+     }
+    ],
+    "say": "8. Then 7, and so on down to 1."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "10 × 9 = 90"
+     },
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "90 ÷ 2 = 45"
+     }
+    ],
+    "say": "Check: each of the 10 points has 9 lines, which counts every line twice. 10 times 9 is 90, and half is 45."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "45 lines",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "45"
+      }
+     }
+    ],
+    "say": "So 45 lines are drawn."
+   },
+   {
+    "say": "Every line has two ends. Counting lines from every point counts each line twice."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_008": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Points on a circle, every pair joined: 36 lines.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "How many points?",
+      "tone": "given"
+     }
+    ],
+    "say": "Every pair of points on the circle is joined, and there are 36 lines. How many points?"
+   },
+   {
+    "say": "With some number of points, the first point joins all the others, the next joins the rest, and so on. We add up until we reach 36."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "37",
+      "72",
+      "36"
+     ],
+     "ifNot": "Each line is one pair of points. We need the pairs to add up to the 36 lines.",
+     "kind": "choose"
+    },
+    "say": "Try adding 1, 2, 3 and so on. Which total do we need to reach?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36"
+     }
+    ],
+    "say": "1 plus 2 plus 3 and so on up to 8 makes 36."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "8 + 1 = 9"
+     }
+    ],
+    "say": "The last number we added is 8, which is one less than the points. So there are 9 points."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "9 × 8 = 72"
+     },
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "72 ÷ 2 = 36"
+     }
+    ],
+    "say": "Check: 9 times 8 is 72, and half of it is 36 lines."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "9 points",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "9"
+      }
+     }
+    ],
+    "say": "So there are 9 points."
+   },
+   {
+    "say": "With any number of points, the lines are 1 plus 2 plus 3 and so on, up to one less than the points. Add until you reach the total."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_009": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Digits 1, 6, 9, 2, each once. 4-digit odd numbers?",
+      "tone": "given"
+     }
+    ],
+    "say": "We have the digits 1, 6, 9 and 2. Using each one only once, how many 4 digit odd numbers can we make?"
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "its first digit is odd",
+      "its last digit is odd",
+      "all its digits are odd"
+     ],
+     "ifNot": "Only the ones digit decides whether a number is odd or even.",
+     "kind": "choose"
+    },
+    "say": "What makes a number odd?"
+   },
+   {
+    "board": [
+     {
+      "id": "b",
+      "label": true,
+      "op": "write",
+      "text": "_ _ _ [1 or 9]"
+     }
+    ],
+    "say": "So the last digit must be odd. Our odd digits are 1 and 9. That is 2 choices for the ones place."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "3 × 2 × 1 = 6"
+     }
+    ],
+    "say": "Say we put 1 last. The other 3 digits fill the other places: 3, then 2, then 1 choices. That is 6 numbers."
+   },
+   {
+    "board": [
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "2 × 6 = 12"
+     }
+    ],
+    "say": "It is the same for each odd digit in the last place. 2 times 6 is 12."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "12 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "12 numbers"
+      }
+     }
+    ],
+    "say": "So 12 odd numbers can be made."
+   },
+   {
+    "say": "The plan: fill the place that has a rule first. Then count the choices for the other places and multiply."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_010": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Digits 7, 5, 8, 2, each once. 4-digit even numbers?",
+      "tone": "given"
+     }
+    ],
+    "say": "We have the digits 7, 5, 8 and 2. Using each one only once, how many 4 digit even numbers can we make?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "its first digit is even",
+      "all its digits are even",
+      "its last digit is even"
+     ],
+     "ifNot": "Only the ones digit decides whether a number is odd or even.",
+     "kind": "choose"
+    },
+    "say": "What makes a number even?"
+   },
+   {
+    "board": [
+     {
+      "id": "b",
+      "label": true,
+      "op": "write",
+      "text": "_ _ _ [8 or 2]"
+     }
+    ],
+    "say": "So the last digit must be even. Our even digits are 8 and 2. That is 2 choices for the ones place."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "3 × 2 × 1 = 6"
+     }
+    ],
+    "say": "Say we put 8 last. The other 3 digits fill the other places: 3, then 2, then 1 choices. That is 6 numbers."
+   },
+   {
+    "board": [
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "2 × 6 = 12"
+     }
+    ],
+    "say": "It is the same for each even digit in the last place. 2 times 6 is 12."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "12 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "12 numbers"
+      }
+     }
+    ],
+    "say": "So 12 even numbers can be made."
+   },
+   {
+    "say": "The plan: fill the place that has a rule first. Then count the choices for the other places and multiply."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_011": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Digits 3, 6, 4, 7, each once. 4-digit odd numbers?",
+      "tone": "given"
+     }
+    ],
+    "say": "We have the digits 3, 6, 4 and 7. Using each one only once, how many 4 digit odd numbers can we make?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "all its digits are odd",
+      "its first digit is odd",
+      "its last digit is odd"
+     ],
+     "ifNot": "Only the ones digit decides whether a number is odd or even.",
+     "kind": "choose"
+    },
+    "say": "What makes a number odd?"
+   },
+   {
+    "board": [
+     {
+      "id": "b",
+      "label": true,
+      "op": "write",
+      "text": "_ _ _ [3 or 7]"
+     }
+    ],
+    "say": "So the last digit must be odd. Our odd digits are 3 and 7. That is 2 choices for the ones place."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "3 × 2 × 1 = 6"
+     }
+    ],
+    "say": "Say we put 3 last. The other 3 digits fill the other places: 3, then 2, then 1 choices. That is 6 numbers."
+   },
+   {
+    "board": [
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "2 × 6 = 12"
+     }
+    ],
+    "say": "It is the same for each odd digit in the last place. 2 times 6 is 12."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "12 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "12 numbers"
+      }
+     }
+    ],
+    "say": "So 12 odd numbers can be made."
+   },
+   {
+    "say": "The plan: fill the place that has a rule first. Then count the choices for the other places and multiply."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_012": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Digits 6, 0, 3, each once. 3-digit numbers?",
+      "tone": "given"
+     }
+    ],
+    "say": "Using each of the digits 6, 0 and 3 exactly once, how many 3-digit numbers can be made?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "3",
+      "6",
+      "0"
+     ],
+     "ifNot": "If 0 goes first, the number is not really a 3-digit number.",
+     "kind": "choose"
+    },
+    "say": "One of these digits cannot go in the hundreds place. Which one?"
+   },
+   {
+    "board": [
+     {
+      "id": "m1",
+      "label": true,
+      "op": "write",
+      "text": "603, 630"
+     }
+    ],
+    "say": "So the hundreds digit is 6 or 3: 2 choices. Start with 6: the other two digits can go either way round."
+   },
+   {
+    "board": [
+     {
+      "id": "m2",
+      "label": true,
+      "op": "write",
+      "text": "360, 306"
+     }
+    ],
+    "say": "Start with 3 and we get two more."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "2 + 2 = 4"
+     }
+    ],
+    "say": "Count them: 2 numbers and 2 numbers. 2 plus 2 is 4."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "4 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "4 numbers"
+      }
+     }
+    ],
+    "say": "So 4 three-digit numbers can be made."
+   },
+   {
+    "say": "The trap is 3 times 2 times 1, which is 6. That also counts numbers that start with 0. Watch out for 0 at the front."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_013": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Digits 1, 9, 6, each once. 3-digit odd numbers?",
+      "tone": "given"
+     }
+    ],
+    "say": "We have the digits 1, 9 and 6. Using each one only once, how many 3 digit odd numbers can we make?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "its first digit is odd",
+      "all its digits are odd",
+      "its last digit is odd"
+     ],
+     "ifNot": "Only the ones digit decides whether a number is odd or even.",
+     "kind": "choose"
+    },
+    "say": "What makes a number odd?"
+   },
+   {
+    "board": [
+     {
+      "id": "b",
+      "label": true,
+      "op": "write",
+      "text": "_ _ [1 or 9]"
+     }
+    ],
+    "say": "So the last digit must be odd. Our odd digits are 1 and 9. That is 2 choices for the ones place."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "2 × 1 = 2"
+     }
+    ],
+    "say": "Say we put 1 last. The other 2 digits fill the other places: 2, then 1 choices. That is 2 numbers."
+   },
+   {
+    "board": [
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "2 × 2 = 4"
+     }
+    ],
+    "say": "It is the same for each odd digit in the last place. 2 times 2 is 4."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "4 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "4 numbers"
+      }
+     }
+    ],
+    "say": "So 4 odd numbers can be made."
+   },
+   {
+    "say": "The plan: fill the place that has a rule first. Then count the choices for the other places and multiply."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_014": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Digits 8, 0, 2, each once. 3-digit numbers?",
+      "tone": "given"
+     }
+    ],
+    "say": "Using each of the digits 8, 0 and 2 exactly once, how many 3-digit numbers can be made?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "8",
+      "2",
+      "0"
+     ],
+     "ifNot": "If 0 goes first, the number is not really a 3-digit number.",
+     "kind": "choose"
+    },
+    "say": "One of these digits cannot go in the hundreds place. Which one?"
+   },
+   {
+    "board": [
+     {
+      "id": "m1",
+      "label": true,
+      "op": "write",
+      "text": "802, 820"
+     }
+    ],
+    "say": "So the hundreds digit is 8 or 2: 2 choices. Start with 8: the other two digits can go either way round."
+   },
+   {
+    "board": [
+     {
+      "id": "m2",
+      "label": true,
+      "op": "write",
+      "text": "280, 208"
+     }
+    ],
+    "say": "Start with 2 and we get two more."
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "2 + 2 = 4"
+     }
+    ],
+    "say": "Count them: 2 numbers and 2 numbers. 2 plus 2 is 4."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "4 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "4 numbers"
+      }
+     }
+    ],
+    "say": "So 4 three-digit numbers can be made."
+   },
+   {
+    "say": "The trap is 3 times 2 times 1, which is 6. That also counts numbers that start with 0. Watch out for 0 at the front."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_015": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "digits 3, 0, 7, 6: 4-digit numbers below 5000",
+      "tone": "given"
+     }
+    ],
+    "say": "Digits 3, 0, 7 and 6, each used once. We want the 4 digit numbers that are less than 5000."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "only 3",
+      "any of them",
+      "3 or 0"
+     ],
+     "ifNot": "0 cannot lead a 4 digit number. And a thousands digit of 5 or more makes the number at least 5000.",
+     "kind": "choose"
+    },
+    "say": "The thousands digit decides whether a number is below 5000. Which of our digits can go there?"
+   },
+   {
+    "board": [
+     {
+      "id": "p1",
+      "label": true,
+      "op": "write",
+      "text": "thousands: only 3"
+     }
+    ],
+    "say": "So the thousands digit is 3."
+   },
+   {
+    "board": [
+     {
+      "id": "m",
+      "op": "write",
+      "text": "3 × 2 × 1 = 6"
+     }
+    ],
+    "say": "The other three digits fill the other three places. 3 choices for the hundreds, then 2 for the tens, then 1 for the units."
+   },
+   {
+    "board": [
+     {
+      "id": "l",
+      "label": true,
+      "op": "write",
+      "text": "3067, 3076, 3607, 3670, 3706, 3760"
+     }
+    ],
+    "say": "Let's list them to be sure."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "6 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "6"
+      }
+     }
+    ],
+    "say": "So 6 numbers can be formed."
+   },
+   {
+    "say": "Deal with the place that has a rule first. Here that was the thousands place. Then count the rest and multiply."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_016": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "digits 9, 7, 0, 3: 4-digit numbers below 5000",
+      "tone": "given"
+     }
+    ],
+    "say": "Digits 9, 7, 0 and 3, each used once. We want the 4 digit numbers that are less than 5000."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "only 3",
+      "3 or 9",
+      "any of them"
+     ],
+     "ifNot": "0 cannot lead a 4 digit number. And a thousands digit of 5 or more makes the number at least 5000.",
+     "kind": "choose"
+    },
+    "say": "The thousands digit decides whether a number is below 5000. Which of our digits can go there?"
+   },
+   {
+    "board": [
+     {
+      "id": "p1",
+      "label": true,
+      "op": "write",
+      "text": "thousands: only 3"
+     }
+    ],
+    "say": "So the thousands digit is 3."
+   },
+   {
+    "board": [
+     {
+      "id": "m",
+      "op": "write",
+      "text": "3 × 2 × 1 = 6"
+     }
+    ],
+    "say": "The other three digits fill the other three places. 3 choices for the hundreds, then 2 for the tens, then 1 for the units."
+   },
+   {
+    "board": [
+     {
+      "id": "l",
+      "label": true,
+      "op": "write",
+      "text": "3079, 3097, 3709, 3790, 3907, 3970"
+     }
+    ],
+    "say": "Let's list them to be sure."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "6 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "6"
+      }
+     }
+    ],
+    "say": "So 6 numbers can be formed."
+   },
+   {
+    "say": "Deal with the place that has a rule first. Here that was the thousands place. Then count the rest and multiply."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_017": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "digits 0, 4, 1, 9: 4-digit numbers below 5000",
+      "tone": "given"
+     }
+    ],
+    "say": "Digits 0, 4, 1 and 9, each used once. We want the 4 digit numbers that are less than 5000."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "4 or 1",
+      "4 or 1 or 0",
+      "any of them"
+     ],
+     "ifNot": "0 cannot lead a 4 digit number. And a thousands digit of 5 or more makes the number at least 5000.",
+     "kind": "choose"
+    },
+    "say": "The thousands digit decides whether a number is below 5000. Which of our digits can go there?"
+   },
+   {
+    "board": [
+     {
+      "id": "p1",
+      "label": true,
+      "op": "write",
+      "text": "thousands: 4 or 1"
+     }
+    ],
+    "say": "So the thousands digit is 4 or 1."
+   },
+   {
+    "board": [
+     {
+      "id": "m",
+      "op": "write",
+      "text": "2 × 3 × 2 × 1 = 12"
+     }
+    ],
+    "say": "2 choices for the thousands. Then the other three digits fill the other places: 3 choices for the hundreds, 2 for the tens, 1 for the units."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "12 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "12"
+      }
+     }
+    ],
+    "say": "So 12 numbers can be formed."
+   },
+   {
+    "say": "Deal with the place that has a rule first. Here that was the thousands place. Then count the rest and multiply."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_018": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "digits 0, 4, 6, 8: 4-digit numbers below 6000",
+      "tone": "given"
+     }
+    ],
+    "say": "Digits 0, 4, 6 and 8, each used once. We want the 4 digit numbers that are less than 6000."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "4 or 0",
+      "any of them",
+      "only 4"
+     ],
+     "ifNot": "0 cannot lead a 4 digit number. And a thousands digit of 6 or more makes the number at least 6000.",
+     "kind": "choose"
+    },
+    "say": "The thousands digit decides whether a number is below 6000. Which of our digits can go there?"
+   },
+   {
+    "board": [
+     {
+      "id": "p1",
+      "label": true,
+      "op": "write",
+      "text": "thousands: only 4"
+     }
+    ],
+    "say": "So the thousands digit is 4."
+   },
+   {
+    "board": [
+     {
+      "id": "m",
+      "op": "write",
+      "text": "3 × 2 × 1 = 6"
+     }
+    ],
+    "say": "The other three digits fill the other three places. 3 choices for the hundreds, then 2 for the tens, then 1 for the units."
+   },
+   {
+    "board": [
+     {
+      "id": "l",
+      "label": true,
+      "op": "write",
+      "text": "4068, 4086, 4608, 4680, 4806, 4860"
+     }
+    ],
+    "say": "Let's list them to be sure."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "6 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "6"
+      }
+     }
+    ],
+    "say": "So 6 numbers can be formed."
+   },
+   {
+    "say": "Deal with the place that has a rule first. Here that was the thousands place. Then count the rest and multiply."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_019": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "2-digit multiples of 7: how many?",
+      "tone": "given"
+     }
+    ],
+    "say": "How many 2-digit numbers are multiples of 7?"
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "7 × 2 = 14"
+     }
+    ],
+    "say": "Multiples of 7 are the 7 times table. The first one with 2 digits is 14."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "105: still a 2-digit number",
+      "105: too big, it has 3 digits"
+     ],
+     "ifNot": "105 has 3 digits, so it is too big.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "7 × 14 = 98"
+     },
+     {
+      "id": "c3",
+      "op": "write",
+      "text": "7 × 15 = 105"
+     }
+    ],
+    "say": "Now the biggest one. 7 times 14 is 98. What about 7 times 15?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "7 × 2, ... , 7 × 14"
+     }
+    ],
+    "say": "So our multiples go from 7 times 2 up to 7 times 14."
+   },
+   {
+    "board": [
+     {
+      "id": "c4",
+      "op": "write",
+      "text": "14 − 2 + 1 = 13"
+     }
+    ],
+    "say": "Now count the multipliers from 2 to 14. Subtract, and add 1 because both ends count: 13."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "13 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "13 numbers"
+      }
+     }
+    ],
+    "say": "So there are 13 two-digit multiples of 7."
+   },
+   {
+    "say": "Find the first and the last, then count, remembering both ends."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_020": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "2-digit multiples of 6: how many?",
+      "tone": "given"
+     }
+    ],
+    "say": "How many 2-digit numbers are multiples of 6?"
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "6 × 2 = 12"
+     }
+    ],
+    "say": "Multiples of 6 are the 6 times table. The first one with 2 digits is 12."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "102: too big, it has 3 digits",
+      "102: still a 2-digit number"
+     ],
+     "ifNot": "102 has 3 digits, so it is too big.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "6 × 16 = 96"
+     },
+     {
+      "id": "c3",
+      "op": "write",
+      "text": "6 × 17 = 102"
+     }
+    ],
+    "say": "Now the biggest one. 6 times 16 is 96. What about 6 times 17?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "6 × 2, ... , 6 × 16"
+     }
+    ],
+    "say": "So our multiples go from 6 times 2 up to 6 times 16."
+   },
+   {
+    "board": [
+     {
+      "id": "c4",
+      "op": "write",
+      "text": "16 − 2 + 1 = 15"
+     }
+    ],
+    "say": "Now count the multipliers from 2 to 16. Subtract, and add 1 because both ends count: 15."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "15 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "15 numbers"
+      }
+     }
+    ],
+    "say": "So there are 15 two-digit multiples of 6."
+   },
+   {
+    "say": "Find the first and the last, then count, remembering both ends."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_021": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "2-digit multiples of 12: how many?",
+      "tone": "given"
+     }
+    ],
+    "say": "How many 2-digit numbers are multiples of 12?"
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "12 × 1 = 12"
+     }
+    ],
+    "say": "Multiples of 12 are the 12 times table. The first one with 2 digits is 12."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "108: still a 2-digit number",
+      "108: too big, it has 3 digits"
+     ],
+     "ifNot": "108 has 3 digits, so it is too big.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "12 × 8 = 96"
+     },
+     {
+      "id": "c3",
+      "op": "write",
+      "text": "12 × 9 = 108"
+     }
+    ],
+    "say": "Now the biggest one. 12 times 8 is 96. What about 12 times 9?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "12 × 1, ... , 12 × 8"
+     }
+    ],
+    "say": "So our multiples go from 12 times 1 up to 12 times 8."
+   },
+   {
+    "board": [
+     {
+      "id": "c4",
+      "op": "write",
+      "text": "8 − 1 + 1 = 8"
+     }
+    ],
+    "say": "Now count the multipliers from 1 to 8. Subtract, and add 1 because both ends count: 8."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "8 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "8 numbers"
+      }
+     }
+    ],
+    "say": "So there are 8 two-digit multiples of 12."
+   },
+   {
+    "say": "Find the first and the last, then count, remembering both ends."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_022": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "2-digit multiples of 9: how many?",
+      "tone": "given"
+     }
+    ],
+    "say": "How many 2-digit numbers are multiples of 9?"
+   },
+   {
+    "board": [
+     {
+      "id": "c1",
+      "op": "write",
+      "text": "9 × 2 = 18"
+     }
+    ],
+    "say": "Multiples of 9 are the 9 times table. The first one with 2 digits is 18."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "108: too big, it has 3 digits",
+      "108: still a 2-digit number"
+     ],
+     "ifNot": "108 has 3 digits, so it is too big.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "c2",
+      "op": "write",
+      "text": "9 × 11 = 99"
+     },
+     {
+      "id": "c3",
+      "op": "write",
+      "text": "9 × 12 = 108"
+     }
+    ],
+    "say": "Now the biggest one. 9 times 11 is 99. What about 9 times 12?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "9 × 2, ... , 9 × 11"
+     }
+    ],
+    "say": "So our multiples go from 9 times 2 up to 9 times 11."
+   },
+   {
+    "board": [
+     {
+      "id": "c4",
+      "op": "write",
+      "text": "11 − 2 + 1 = 10"
+     }
+    ],
+    "say": "Now count the multipliers from 2 to 11. Subtract, and add 1 because both ends count: 10."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "10 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "10 numbers"
+      }
+     }
+    ],
+    "say": "So there are 10 two-digit multiples of 9."
+   },
+   {
+    "say": "Find the first and the last, then count, remembering both ends."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_023": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Multiples of 4 between 76 and 177: how many?",
+      "tone": "given"
+     }
+    ],
+    "say": "How many numbers between 76 and 177 are in the 4 times table?"
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, both ends count",
+      "No, between leaves out the ends"
+     ],
+     "ifNot": "Between means the numbers strictly inside, so 76 and 177 themselves are not counted.",
+     "kind": "choose"
+    },
+    "say": "Do we count 76 and 177 themselves?"
+   },
+   {
+    "board": [
+     {
+      "id": "a1",
+      "op": "write",
+      "text": "80 = 4 × 20"
+     }
+    ],
+    "say": "Between leaves out the ends. The first multiple of 4 after 76 is 80, which is 4 times 20."
+   },
+   {
+    "board": [
+     {
+      "id": "b1",
+      "op": "write",
+      "text": "176 = 4 × 44"
+     }
+    ],
+    "say": "The last one before 177 is 176, which is 4 times 44."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "44 − 20 + 1 = 25"
+     }
+    ],
+    "say": "So we are counting from multiple number 20 to multiple number 44 in the table. Subtract to get the jumps, and add 1 because both ends count. That makes 25."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "25 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "25"
+      }
+     }
+    ],
+    "say": "So there are 25 numbers."
+   },
+   {
+    "say": "The classic slip is forgetting that plus 1. Find the first and the last, see which numbers they are in the table, subtract, and add 1."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_024": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Multiples of 8 between 52 and 123: how many?",
+      "tone": "given"
+     }
+    ],
+    "say": "How many numbers between 52 and 123 are in the 8 times table?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, between leaves out the ends",
+      "Yes, both ends count"
+     ],
+     "ifNot": "Between means the numbers strictly inside, so 52 and 123 themselves are not counted.",
+     "kind": "choose"
+    },
+    "say": "Do we count 52 and 123 themselves?"
+   },
+   {
+    "board": [
+     {
+      "id": "a1",
+      "op": "write",
+      "text": "56 = 8 × 7"
+     }
+    ],
+    "say": "Between leaves out the ends. The first multiple of 8 after 52 is 56, which is 8 times 7."
+   },
+   {
+    "board": [
+     {
+      "id": "b1",
+      "op": "write",
+      "text": "120 = 8 × 15"
+     }
+    ],
+    "say": "The last one before 123 is 120, which is 8 times 15."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "15 − 7 + 1 = 9"
+     }
+    ],
+    "say": "So we are counting from multiple number 7 to multiple number 15 in the table. Subtract to get the jumps, and add 1 because both ends count. That makes 9."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "9 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "9"
+      }
+     }
+    ],
+    "say": "So there are 9 numbers."
+   },
+   {
+    "say": "The classic slip is forgetting that plus 1. Find the first and the last, see which numbers they are in the table, subtract, and add 1."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_025": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Multiples of 3 between 36 and 127: how many?",
+      "tone": "given"
+     }
+    ],
+    "say": "How many numbers between 36 and 127 are in the 3 times table?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, between leaves out the ends",
+      "Yes, both ends count"
+     ],
+     "ifNot": "Between means the numbers strictly inside, so 36 and 127 themselves are not counted.",
+     "kind": "choose"
+    },
+    "say": "Do we count 36 and 127 themselves?"
+   },
+   {
+    "board": [
+     {
+      "id": "a1",
+      "op": "write",
+      "text": "39 = 3 × 13"
+     }
+    ],
+    "say": "Between leaves out the ends. The first multiple of 3 after 36 is 39, which is 3 times 13."
+   },
+   {
+    "board": [
+     {
+      "id": "b1",
+      "op": "write",
+      "text": "126 = 3 × 42"
+     }
+    ],
+    "say": "The last one before 127 is 126, which is 3 times 42."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "42 − 13 + 1 = 30"
+     }
+    ],
+    "say": "So we are counting from multiple number 13 to multiple number 42 in the table. Subtract to get the jumps, and add 1 because both ends count. That makes 30."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "30 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "30"
+      }
+     }
+    ],
+    "say": "So there are 30 numbers."
+   },
+   {
+    "say": "The classic slip is forgetting that plus 1. Find the first and the last, see which numbers they are in the table, subtract, and add 1."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_026": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Multiples of 7 between 96 and 170: how many?",
+      "tone": "given"
+     }
+    ],
+    "say": "How many numbers between 96 and 170 are in the 7 times table?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, between leaves out the ends",
+      "Yes, both ends count"
+     ],
+     "ifNot": "Between means the numbers strictly inside, so 96 and 170 themselves are not counted.",
+     "kind": "choose"
+    },
+    "say": "Do we count 96 and 170 themselves?"
+   },
+   {
+    "board": [
+     {
+      "id": "a1",
+      "op": "write",
+      "text": "98 = 7 × 14"
+     }
+    ],
+    "say": "Between leaves out the ends. The first multiple of 7 after 96 is 98, which is 7 times 14."
+   },
+   {
+    "board": [
+     {
+      "id": "b1",
+      "op": "write",
+      "text": "168 = 7 × 24"
+     }
+    ],
+    "say": "The last one before 170 is 168, which is 7 times 24."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "24 − 14 + 1 = 11"
+     }
+    ],
+    "say": "So we are counting from multiple number 14 to multiple number 24 in the table. Subtract to get the jumps, and add 1 because both ends count. That makes 11."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "11 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "11"
+      }
+     }
+    ],
+    "say": "So there are 11 numbers."
+   },
+   {
+    "say": "The classic slip is forgetting that plus 1. Find the first and the last, see which numbers they are in the table, subtract, and add 1."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_027": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "From 1 to 363: how many are divisible by 6?",
+      "tone": "given"
+     }
+    ],
+    "say": "We are counting the numbers from 1 to 363 that 6 divides exactly, with nothing left over."
+   },
+   {
+    "board": [
+     {
+      "id": "idea",
+      "label": true,
+      "op": "write",
+      "text": "divisible by 6 = a multiple of 6"
+     }
+    ],
+    "say": "Divisible by 6 means the number is in the 6 times table. So we are counting multiples of 6."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "366",
+      "360",
+      "354"
+     ],
+     "ifNot": "366 is past 363. The last multiple inside the range is 360.",
+     "kind": "choose"
+    },
+    "say": "Which is the last multiple of 6 that does not go past 363?"
+   },
+   {
+    "board": [
+     {
+      "id": "top",
+      "op": "write",
+      "text": "6 × 60 = 360"
+     },
+     {
+      "id": "over",
+      "op": "write",
+      "text": "6 × 61 = 366"
+     },
+     {
+      "line": "over",
+      "note": "past 363",
+      "op": "strike",
+      "target": {
+       "text": "366"
+      }
+     }
+    ],
+    "say": "6 times 60 is 360. One more step gives 366, and that is past 363."
+   },
+   {
+    "board": [
+     {
+      "id": "first",
+      "op": "write",
+      "text": "6 × 1 = 6"
+     }
+    ],
+    "say": "Our range begins at 1, and the first multiple, 6, is already inside. So all 60 multiples count."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "60 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "60"
+      }
+     }
+    ],
+    "say": "So 60 numbers from 1 to 363 are divisible by 6."
+   },
+   {
+    "say": "When the range starts at 1, just find the last multiple and see which number it is in the times table."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_028": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "From 1 to 357: how many are divisible by 11?",
+      "tone": "given"
+     }
+    ],
+    "say": "We are counting the numbers from 1 to 357 that 11 divides exactly, with nothing left over."
+   },
+   {
+    "board": [
+     {
+      "id": "idea",
+      "label": true,
+      "op": "write",
+      "text": "divisible by 11 = a multiple of 11"
+     }
+    ],
+    "say": "Divisible by 11 means the number is in the 11 times table. So we are counting multiples of 11."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "363",
+      "341",
+      "352"
+     ],
+     "ifNot": "363 is past 357. The last multiple inside the range is 352.",
+     "kind": "choose"
+    },
+    "say": "Which is the last multiple of 11 that does not go past 357?"
+   },
+   {
+    "board": [
+     {
+      "id": "top",
+      "op": "write",
+      "text": "11 × 32 = 352"
+     },
+     {
+      "id": "over",
+      "op": "write",
+      "text": "11 × 33 = 363"
+     },
+     {
+      "line": "over",
+      "note": "past 357",
+      "op": "strike",
+      "target": {
+       "text": "363"
+      }
+     }
+    ],
+    "say": "11 times 32 is 352. One more step gives 363, and that is past 357."
+   },
+   {
+    "board": [
+     {
+      "id": "first",
+      "op": "write",
+      "text": "11 × 1 = 11"
+     }
+    ],
+    "say": "Our range begins at 1, and the first multiple, 11, is already inside. So all 32 multiples count."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "32 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "32"
+      }
+     }
+    ],
+    "say": "So 32 numbers from 1 to 357 are divisible by 11."
+   },
+   {
+    "say": "When the range starts at 1, just find the last multiple and see which number it is in the times table."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_029": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "From 1 to 267: how many are divisible by 6?",
+      "tone": "given"
+     }
+    ],
+    "say": "We are counting the numbers from 1 to 267 that 6 divides exactly, with nothing left over."
+   },
+   {
+    "board": [
+     {
+      "id": "idea",
+      "label": true,
+      "op": "write",
+      "text": "divisible by 6 = a multiple of 6"
+     }
+    ],
+    "say": "Divisible by 6 means the number is in the 6 times table. So we are counting multiples of 6."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "258",
+      "270",
+      "264"
+     ],
+     "ifNot": "270 is past 267. The last multiple inside the range is 264.",
+     "kind": "choose"
+    },
+    "say": "Which is the last multiple of 6 that does not go past 267?"
+   },
+   {
+    "board": [
+     {
+      "id": "top",
+      "op": "write",
+      "text": "6 × 44 = 264"
+     },
+     {
+      "id": "over",
+      "op": "write",
+      "text": "6 × 45 = 270"
+     },
+     {
+      "line": "over",
+      "note": "past 267",
+      "op": "strike",
+      "target": {
+       "text": "270"
+      }
+     }
+    ],
+    "say": "6 times 44 is 264. One more step gives 270, and that is past 267."
+   },
+   {
+    "board": [
+     {
+      "id": "first",
+      "op": "write",
+      "text": "6 × 1 = 6"
+     }
+    ],
+    "say": "Our range begins at 1, and the first multiple, 6, is already inside. So all 44 multiples count."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "44 numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "44"
+      }
+     }
+    ],
+    "say": "So 44 numbers from 1 to 267 are divisible by 6."
+   },
+   {
+    "say": "When the range starts at 1, just find the last multiple and see which number it is in the times table."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_030": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Odd numbers from 250 to 270: how many?",
+      "tone": "given"
+     }
+    ],
+    "say": "From 250 to 270, how many of the numbers are odd? Let's count them without writing every one."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "251",
+      "252",
+      "250"
+     ],
+     "ifNot": "251 is the first odd number from 250 onwards.",
+     "kind": "choose"
+    },
+    "say": "Where does our list start? Which is the first odd number in the range?"
+   },
+   {
+    "board": [
+     {
+      "id": "ends",
+      "label": true,
+      "op": "write",
+      "text": "first 251       last 269"
+     }
+    ],
+    "say": "So we start at 251. And the last one is 269."
+   },
+   {
+    "board": [
+     {
+      "id": "span",
+      "op": "write",
+      "text": "269 − 251 = 18"
+     },
+     {
+      "id": "j",
+      "op": "write",
+      "text": "18 ÷ 2 = 9"
+     }
+    ],
+    "say": "From 251 to 269 is 18. Each jump is 2, so that is 9 jumps."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "9",
+      "18",
+      "10"
+     ],
+     "ifNot": "Think of fence posts. 1 jump joins 2 numbers, and 2 jumps join 3. There is always one more number than jumps.",
+     "kind": "choose"
+    },
+    "say": "9 jumps. So how many numbers are on our list?"
+   },
+   {
+    "board": [
+     {
+      "id": "cnt",
+      "op": "write",
+      "text": "9 + 1 = 10"
+     }
+    ],
+    "say": "One more than the jumps: 9 plus 1 is 10."
+   },
+   {
+    "board": [
+     {
+      "id": "chk",
+      "op": "write",
+      "text": "2 × 5 = 10"
+     }
+    ],
+    "say": "Check another way. Any 10 numbers in a row hold 5 odd ones. From 250 to 270 there are 2 runs of 10, and 270 at the end is not odd, so it adds nothing."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "10 odd numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "10"
+      }
+     }
+    ],
+    "say": "So there are 10 odd numbers from 250 to 270."
+   },
+   {
+    "say": "First one, last one, count the jumps of 2, and add 1. The add 1 is the step people forget."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_031": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Even numbers from 261 to 281: how many?",
+      "tone": "given"
+     }
+    ],
+    "say": "From 261 to 281, how many of the numbers are even? Let's count them without writing every one."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "261",
+      "263",
+      "262"
+     ],
+     "ifNot": "262 is the first even number from 261 onwards.",
+     "kind": "choose"
+    },
+    "say": "Where does our list start? Which is the first even number in the range?"
+   },
+   {
+    "board": [
+     {
+      "id": "ends",
+      "label": true,
+      "op": "write",
+      "text": "first 262       last 280"
+     }
+    ],
+    "say": "So we start at 262. And the last one is 280."
+   },
+   {
+    "board": [
+     {
+      "id": "span",
+      "op": "write",
+      "text": "280 − 262 = 18"
+     },
+     {
+      "id": "j",
+      "op": "write",
+      "text": "18 ÷ 2 = 9"
+     }
+    ],
+    "say": "From 262 to 280 is 18. Each jump is 2, so that is 9 jumps."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "10",
+      "18",
+      "9"
+     ],
+     "ifNot": "Think of fence posts. 1 jump joins 2 numbers, and 2 jumps join 3. There is always one more number than jumps.",
+     "kind": "choose"
+    },
+    "say": "9 jumps. So how many numbers are on our list?"
+   },
+   {
+    "board": [
+     {
+      "id": "cnt",
+      "op": "write",
+      "text": "9 + 1 = 10"
+     }
+    ],
+    "say": "One more than the jumps: 9 plus 1 is 10."
+   },
+   {
+    "board": [
+     {
+      "id": "chk",
+      "op": "write",
+      "text": "2 × 5 = 10"
+     }
+    ],
+    "say": "Check another way. Any 10 numbers in a row hold 5 even ones. From 261 to 281 there are 2 runs of 10, and 281 at the end is not even, so it adds nothing."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "10 even numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "10"
+      }
+     }
+    ],
+    "say": "So there are 10 even numbers from 261 to 281."
+   },
+   {
+    "say": "First one, last one, count the jumps of 2, and add 1. The add 1 is the step people forget."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_032": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Odd numbers from 240 to 260: how many?",
+      "tone": "given"
+     }
+    ],
+    "say": "From 240 to 260, how many of the numbers are odd? Let's count them without writing every one."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "241",
+      "240",
+      "242"
+     ],
+     "ifNot": "241 is the first odd number from 240 onwards.",
+     "kind": "choose"
+    },
+    "say": "Where does our list start? Which is the first odd number in the range?"
+   },
+   {
+    "board": [
+     {
+      "id": "ends",
+      "label": true,
+      "op": "write",
+      "text": "first 241       last 259"
+     }
+    ],
+    "say": "So we start at 241. And the last one is 259."
+   },
+   {
+    "board": [
+     {
+      "id": "span",
+      "op": "write",
+      "text": "259 − 241 = 18"
+     },
+     {
+      "id": "j",
+      "op": "write",
+      "text": "18 ÷ 2 = 9"
+     }
+    ],
+    "say": "From 241 to 259 is 18. Each jump is 2, so that is 9 jumps."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "10",
+      "18",
+      "9"
+     ],
+     "ifNot": "Think of fence posts. 1 jump joins 2 numbers, and 2 jumps join 3. There is always one more number than jumps.",
+     "kind": "choose"
+    },
+    "say": "9 jumps. So how many numbers are on our list?"
+   },
+   {
+    "board": [
+     {
+      "id": "cnt",
+      "op": "write",
+      "text": "9 + 1 = 10"
+     }
+    ],
+    "say": "One more than the jumps: 9 plus 1 is 10."
+   },
+   {
+    "board": [
+     {
+      "id": "chk",
+      "op": "write",
+      "text": "2 × 5 = 10"
+     }
+    ],
+    "say": "Check another way. Any 10 numbers in a row hold 5 odd ones. From 240 to 260 there are 2 runs of 10, and 260 at the end is not odd, so it adds nothing."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "10 odd numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "10"
+      }
+     }
+    ],
+    "say": "So there are 10 odd numbers from 240 to 260."
+   },
+   {
+    "say": "First one, last one, count the jumps of 2, and add 1. The add 1 is the step people forget."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_033": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Even numbers from 161 to 181: how many?",
+      "tone": "given"
+     }
+    ],
+    "say": "From 161 to 181, how many of the numbers are even? Let's count them without writing every one."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "161",
+      "162",
+      "163"
+     ],
+     "ifNot": "162 is the first even number from 161 onwards.",
+     "kind": "choose"
+    },
+    "say": "Where does our list start? Which is the first even number in the range?"
+   },
+   {
+    "board": [
+     {
+      "id": "ends",
+      "label": true,
+      "op": "write",
+      "text": "first 162       last 180"
+     }
+    ],
+    "say": "So we start at 162. And the last one is 180."
+   },
+   {
+    "board": [
+     {
+      "id": "span",
+      "op": "write",
+      "text": "180 − 162 = 18"
+     },
+     {
+      "id": "j",
+      "op": "write",
+      "text": "18 ÷ 2 = 9"
+     }
+    ],
+    "say": "From 162 to 180 is 18. Each jump is 2, so that is 9 jumps."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "18",
+      "9",
+      "10"
+     ],
+     "ifNot": "Think of fence posts. 1 jump joins 2 numbers, and 2 jumps join 3. There is always one more number than jumps.",
+     "kind": "choose"
+    },
+    "say": "9 jumps. So how many numbers are on our list?"
+   },
+   {
+    "board": [
+     {
+      "id": "cnt",
+      "op": "write",
+      "text": "9 + 1 = 10"
+     }
+    ],
+    "say": "One more than the jumps: 9 plus 1 is 10."
+   },
+   {
+    "board": [
+     {
+      "id": "chk",
+      "op": "write",
+      "text": "2 × 5 = 10"
+     }
+    ],
+    "say": "Check another way. Any 10 numbers in a row hold 5 even ones. From 161 to 181 there are 2 runs of 10, and 181 at the end is not even, so it adds nothing."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "10 even numbers",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "10"
+      }
+     }
+    ],
+    "say": "So there are 10 even numbers from 161 to 181."
+   },
+   {
+    "say": "First one, last one, count the jumps of 2, and add 1. The add 1 is the step people forget."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_034": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "A book has 62 pages. How many digits?",
+      "tone": "given"
+     }
+    ],
+    "say": "A book with 62 pages. Every page has its number printed on it, and we are counting all the digits in those numbers."
+   },
+   {
+    "board": [
+     {
+      "id": "eg",
+      "label": true,
+      "op": "write",
+      "text": "page 5: 1 digit      page 50: 2 digits"
+     }
+    ],
+    "say": "Careful: this is not the same as counting pages. Page 5 uses 1 digit, but page 50 uses 2."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "pages 1 to 9",
+      "pages 1 to 10",
+      "pages 0 to 9"
+     ],
+     "ifNot": "Page 10 already needs 2 digits, a 1 and a 0. And there is no page 0. So the 1 digit pages are 1 to 9.",
+     "kind": "choose"
+    },
+    "say": "So we sort the pages by how many digits they use. Which pages use just 1 digit?"
+   },
+   {
+    "board": [
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "9 × 1 = 9"
+     }
+    ],
+    "say": "That is 9 pages with 1 digit each. 9 digits so far."
+   },
+   {
+    "board": [
+     {
+      "id": "p2",
+      "op": "write",
+      "text": "62 − 9 = 53"
+     },
+     {
+      "id": "d2",
+      "op": "write",
+      "text": "53 × 2 = 106"
+     }
+    ],
+    "say": "Next come the 2 digit pages, from 10 up to 62. 62 minus 9 is 53 pages, and 53 times 2 is 106 digits."
+   },
+   {
+    "board": [
+     {
+      "id": "tot",
+      "op": "write",
+      "text": "9 + 106 = 115"
+     }
+    ],
+    "say": "Now add up the digits: 9 plus 106 makes 115."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "115 digits",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "115"
+      }
+     }
+    ],
+    "say": "So numbering all 62 pages takes 115 digits."
+   },
+   {
+    "say": "Group the pages by the length of their numbers, work out each group, and add them up."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_035": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "A book has 63 pages. How many digits?",
+      "tone": "given"
+     }
+    ],
+    "say": "A book with 63 pages. Every page has its number printed on it, and we are counting all the digits in those numbers."
+   },
+   {
+    "board": [
+     {
+      "id": "eg",
+      "label": true,
+      "op": "write",
+      "text": "page 5: 1 digit      page 50: 2 digits"
+     }
+    ],
+    "say": "Careful: this is not the same as counting pages. Page 5 uses 1 digit, but page 50 uses 2."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "pages 1 to 10",
+      "pages 0 to 9",
+      "pages 1 to 9"
+     ],
+     "ifNot": "Page 10 already needs 2 digits, a 1 and a 0. And there is no page 0. So the 1 digit pages are 1 to 9.",
+     "kind": "choose"
+    },
+    "say": "So we sort the pages by how many digits they use. Which pages use just 1 digit?"
+   },
+   {
+    "board": [
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "9 × 1 = 9"
+     }
+    ],
+    "say": "That is 9 pages with 1 digit each. 9 digits so far."
+   },
+   {
+    "board": [
+     {
+      "id": "p2",
+      "op": "write",
+      "text": "63 − 9 = 54"
+     },
+     {
+      "id": "d2",
+      "op": "write",
+      "text": "54 × 2 = 108"
+     }
+    ],
+    "say": "Next come the 2 digit pages, from 10 up to 63. 63 minus 9 is 54 pages, and 54 times 2 is 108 digits."
+   },
+   {
+    "board": [
+     {
+      "id": "tot",
+      "op": "write",
+      "text": "9 + 108 = 117"
+     }
+    ],
+    "say": "Now add up the digits: 9 plus 108 makes 117."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "117 digits",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "117"
+      }
+     }
+    ],
+    "say": "So numbering all 63 pages takes 117 digits."
+   },
+   {
+    "say": "Group the pages by the length of their numbers, work out each group, and add them up."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_COUNTING_036": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "A book has 233 pages. How many digits?",
+      "tone": "given"
+     }
+    ],
+    "say": "A book with 233 pages. Every page has its number printed on it, and we are counting all the digits in those numbers."
+   },
+   {
+    "board": [
+     {
+      "id": "eg",
+      "label": true,
+      "op": "write",
+      "text": "page 5: 1 digit      page 50: 2 digits"
+     }
+    ],
+    "say": "Careful: this is not the same as counting pages. Page 5 uses 1 digit, but page 50 uses 2."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "pages 0 to 9",
+      "pages 1 to 9",
+      "pages 1 to 10"
+     ],
+     "ifNot": "Page 10 already needs 2 digits, a 1 and a 0. And there is no page 0. So the 1 digit pages are 1 to 9.",
+     "kind": "choose"
+    },
+    "say": "So we sort the pages by how many digits they use. Which pages use just 1 digit?"
+   },
+   {
+    "board": [
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "9 × 1 = 9"
+     }
+    ],
+    "say": "That is 9 pages with 1 digit each. 9 digits so far."
+   },
+   {
+    "board": [
+     {
+      "id": "p2",
+      "op": "write",
+      "text": "99 − 9 = 90"
+     },
+     {
+      "id": "d2",
+      "op": "write",
+      "text": "90 × 2 = 180"
+     }
+    ],
+    "say": "Next, pages 10 to 99 use 2 digits. That is 90 pages, and 90 times 2 is 180 digits."
+   },
+   {
+    "board": [
+     {
+      "id": "g3",
+      "label": true,
+      "op": "write",
+      "text": "pages 100 to 233: 3 digits"
+     },
+     {
+      "id": "p3",
+      "op": "write",
+      "text": "233 − 99 = 134"
+     },
+     {
+      "id": "d3",
+      "op": "write",
+      "text": "134 × 3 = 402"
+     }
+    ],
+    "say": "Then pages 100 to 233 use 3 digits. 233 minus 99 is 134 pages, and 134 times 3 is 402."
+   },
+   {
+    "board": [
+     {
+      "id": "tot",
+      "op": "write",
+      "text": "9 + 180 + 402 = 591"
+     }
+    ],
+    "say": "Add up the digits: 9 plus 180 plus 402 makes 591."
+   },
+   {
+    "board": [
+     {
+      "id": "ans",
+      "label": true,
+      "op": "write",
+      "text": "591 digits",
+      "tone": "answer"
+     },
+     {
+      "line": "ans",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "591"
+      }
+     }
+    ],
+    "say": "So numbering all 233 pages takes 591 digits."
+   },
+   {
+    "say": "Group the pages by the length of their numbers, work out each group, and add them up."
+   }
+  ],
+  "origin": "rule"
+ }
+}

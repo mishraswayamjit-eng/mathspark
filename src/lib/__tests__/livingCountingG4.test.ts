@@ -31,7 +31,7 @@ describe('counting boxes, Grade 4', () => {
   });
 
   it(`serves at least ${FLOOR} Grade 4 counting questions`, () => {
-    expect(qs.length).toBe(58);
+    expect(qs.length).toBe(94);
     expect(served.length).toBeGreaterThanOrEqual(FLOOR);
   });
 
