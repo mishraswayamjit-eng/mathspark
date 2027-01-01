@@ -231,7 +231,8 @@ describe('rankNextActions', () => {
         expect(c.drillLevelId).toBeDefined();
         expect(`${c.drillTopicId}:${c.drillLevelId}`).toMatch(DRILL_REF);
       }
-      expect(withDrill).toBe(19);
+      // 19 Grade 5 sub-topics and 16 Grade 4 topics.
+      expect(withDrill).toBe(35);
     });
 
     it('offers a drill shared by two sub-topics only once', () => {
@@ -346,7 +347,8 @@ describe('rankNextActions', () => {
         if (list.length > 0) mapped += 1;
         for (let k = 0; k < list.length; k++) expect(list[k]).toMatch(STRATEGY_REF);
       }
-      expect(mapped).toBe(8);
+      // 8 Grade 5 sub-topics and 6 Grade 4 topics.
+      expect(mapped).toBe(14);
     });
   });
 
@@ -534,5 +536,28 @@ describe('rankNextActions', () => {
     // 20:00 UTC on the 14th is 01:30 on the 15th in India.
     expect(dayKey(new Date('2026-11-14T20:00:00.000Z'))).toBe('2026-11-15');
     expect(dayKey(new Date('2026-11-14T18:00:00.000Z'))).toBe('2026-11-14');
+  });
+});
+
+describe('Grade 4 content suggestions (the map now covers Grade 4)', () => {
+  const g4 = (nodeId: string, name: string, dbTopicId: string, over?: Partial<NodeSignal>) =>
+    node(nodeId, name, '', { dbTopicId, subTopicKey: undefined, ...(over || {}) });
+
+  it('offers the hands-on fraction lessons after three misses', () => {
+    const out = rankNextActions(input([g4('gr4_fractions', 'Fractions', 'ch07-08', { misses7d: 3, attempts: 6, accuracy: 0.5 })]));
+    expect(out[0].ruleId).toBe('lesson_after_misses');
+    expect(out[0].actionType).toBe('hands_on');
+    expect(out[0].href).toBe('/learn/hands-on/fr-equal-parts');
+  });
+
+  it('offers the concept lesson for a Grade 4 chapter topic', () => {
+    const out = rankNextActions(input([g4('gr4_decimals', 'Decimal Fractions', 'ch11', { misses7d: 3, attempts: 6, accuracy: 0.5 })]));
+    expect(out[0].ruleId).toBe('lesson_after_misses');
+    expect(out[0].href).toBe('/learn/lessons/decimals');
+  });
+
+  it('offers a drill at the lowest level a Grade 4 child is shown', () => {
+    const out = rankNextActions(input([g4('gr4_ages', 'Age Problems', 'grade4', { subTopicKey: 'age', attempts: 9, accuracy: 0.7 })]));
+    expect(byRule(out, 'drill_close')?.href).toBe('/practice/skill-drill/age_problems/L1');
   });
 });

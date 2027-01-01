@@ -1,15 +1,18 @@
 /**
- * Which learning content belongs to which Grade 5 topic-tree node.
+ * Which learning content belongs to which Grade 4 and Grade 5 topic-tree node.
  *
  * Built by reading the content itself (src/data/lessonTopics.ts,
  * src/data/handsOn/fractions.json, data/skill-drills.json, data/math-stories.json,
  * data/strategy-bank.json, data/concept_flashcards_all_grades.json) against the
- * Grade 5 nodes in src/data/topicTree.ts. A field is present only where the
- * content really is about that node; nothing is guessed, so gaps are real gaps.
+ * Grade 4 and Grade 5 nodes in src/data/topicTree.ts. A field is present only
+ * where the content really is about that node and made for its grade; nothing is
+ * guessed, so gaps are real gaps. src/lib/__tests__/topicContentLinks.test.ts
+ * checks that every link a Grade 4 or Grade 5 topic page offers opens something.
  *
- * Grade 5 only for now. Other grades have no entry and so get no content actions.
+ * Other grades have no entry and so get no content actions.
  * The topic page (src/app/(app)/topic/[nodeId]) reads every field; the
- * next-action rules read all but conceptTrainerSlug and exampleTopic.
+ * next-action rules read all but conceptTrainerSlug, exampleTopic and the
+ * `extra…` fields.
  *
  * Server-side use only (it reads the hands-on lesson list through
  * src/lib/handsOn/partition.ts). Do not import it into a client component.
@@ -20,42 +23,195 @@ import { HANDS_ON_LESSONS } from '@/lib/handsOn/partition';
 export interface TopicContent {
   /** Concept lesson slug (src/data/lessonTopics.ts) → /learn/lessons/[slug]. */
   lessonSlug?: string;
+  /** More concept lessons about this node, shown on the topic page only. */
+  extraLessonSlugs?: string[];
   /** Hands-on lesson ids, in teaching order → /learn/hands-on/[id]. */
   handsOnLessonIds?: string[];
   /** Skill-drill topic (data/skill-drills.json). */
   drillTopicId?: string;
   /**
-   * The lowest drill level that has sessions and whose gradeRange covers Grade 5.
-   * That level is always open to a Grade 5 child: levels below their grade are
-   * not shown to them, and the lowest level shown needs nothing finished first
-   * (src/lib/drillUnlock.ts). Higher levels unlock on the device, in
-   * localStorage where the server cannot see it, so they are never linked to.
+   * The lowest drill level the child of this node's grade is shown: its
+   * gradeRange covers the grade and it has sessions once the grade's band is
+   * applied (src/lib/drillBand.ts). That level is always open: the lowest level
+   * shown needs nothing finished first (src/lib/drillUnlock.ts). Higher levels
+   * unlock on the device, in localStorage where the server cannot see it, so
+   * they are never linked to.
    */
   drillLevelId?: string;
-  /** `topicId` values in data/math-stories.json with a story tagged for Grade 5. */
+  /**
+   * `topicId` values in data/math-stories.json. Only the stories tagged for the
+   * node's grade are shown.
+   */
   storyTopicIds?: string[];
   /**
    * Strategy ids (data/strategy-bank.json) that are a trick for this topic and
-   * cover Grade 5, simplest first: the first one the child has not opened is the
-   * one suggested.
+   * cover the node's grade, simplest first: the first one the child has not
+   * opened is the one suggested.
    */
   strategyIds?: string[];
-  /** Grade 5 flashcard deck (`topicId` in data/concept_flashcards_all_grades.json). */
+  /** Flashcard deck of the node's grade (`topicId` in data/concept_flashcards_all_grades.json). */
   flashcardTopicId?: string;
+  /** More flashcard decks of the node's grade, shown on the topic page only. */
+  extraFlashcardTopicIds?: string[];
   /** Concept trainer slug (src/data/conceptTrainers.ts) → /learn/concept-trainer/[slug]. */
   conceptTrainerSlug?: string;
   /**
-   * `topic` in data/worked-examples.json that has Grade 5 examples about this
-   * node. Shown on the topic page only; the next-action rules do not read it.
+   * `topic` in data/worked-examples.json about this node. The topic page shows it
+   * only when that topic has examples for the node's grade; the next-action
+   * rules do not read it.
    */
   exampleTopic?: string;
 }
 
-const GRADE5_HANDS_ON_FRACTIONS: string[] = HANDS_ON_LESSONS
-  .filter((l) => l.grades.indexOf(5) !== -1)
-  .map((l) => l.id);
+function handsOnFractionsFor(grade: number): string[] {
+  return HANDS_ON_LESSONS.filter((l) => l.grades.indexOf(grade) !== -1).map((l) => l.id);
+}
 
-export const TOPIC_CONTENT_MAP: Record<string, TopicContent> = {
+const GRADE5_HANDS_ON_FRACTIONS: string[] = handsOnFractionsFor(5);
+const GRADE4_HANDS_ON_FRACTIONS: string[] = handsOnFractionsFor(4);
+
+/**
+ * Grade 4. No worked examples exist for Grade 4, so no node has exampleTopic.
+ * Left out on purpose, as not right for Grade 4:
+ *   - the Ratios lesson (one of its five levels is percentages, another profit
+ *     sharing; Grade 4 learns neither), so Ratio has no lesson;
+ *   - the story "Tree Branching — Powers of 2" (tagged squares, but it teaches
+ *     powers and indices, not squares);
+ *   - "India by Numbers" (speed and square roots of millions) and
+ *     "Virat's Strike Rate" (percentages);
+ *   - the trick "Squaring Numbers Near 50" (made for Grade 5 and up);
+ *   - percentage, speed and average drills (no question in the Grade 4 band).
+ * Puzzles, Data Handling, Ages and Counting have no lesson; Data Handling has
+ * nothing besides practice.
+ */
+const GRADE4_CONTENT: Record<string, TopicContent> = {
+  gr4_numbers: {
+    lessonSlug: 'place-value',
+    drillTopicId: 'place_value_number_system',
+    drillLevelId: 'L2',
+    flashcardTopicId: 'numbers',
+    extraFlashcardTopicIds: ['roman'],
+  },
+  gr4_factors: {
+    lessonSlug: 'factors-primes',
+    extraLessonSlugs: ['hcf-lcm'],
+    drillTopicId: 'factors_multiples',
+    drillLevelId: 'L1',
+    strategyIds: ['STR_024'],
+    flashcardTopicId: 'factors',
+  },
+  gr4_fractions: {
+    lessonSlug: 'fractions',
+    handsOnLessonIds: GRADE4_HANDS_ON_FRACTIONS,
+    drillTopicId: 'fractions_decimals',
+    drillLevelId: 'L1',
+    storyTopicIds: ['fractions'],
+    strategyIds: ['STR_026'],
+    flashcardTopicId: 'fractions',
+    conceptTrainerSlug: 'fractions-g4',
+  },
+  gr4_operations: {
+    lessonSlug: 'bodmas',
+    extraLessonSlugs: ['multiplication-division', 'addition-subtraction'],
+    drillTopicId: 'arithmetic_operations',
+    drillLevelId: 'L2',
+    strategyIds: ['STR_017', 'STR_016', 'STR_014', 'STR_030'],
+    flashcardTopicId: 'bodmas',
+  },
+  gr4_decimals: {
+    lessonSlug: 'decimals',
+    drillTopicId: 'fractions_decimals',
+    drillLevelId: 'L1',
+    flashcardTopicId: 'decimals',
+  },
+  gr4_units: {
+    drillTopicId: 'money_measurement',
+    drillLevelId: 'L2',
+    // "The Rupee's Journey": 1 rupee = 100 paise, and sums of coins.
+    storyTopicIds: ['decimals'],
+    strategyIds: ['STR_028'],
+    flashcardTopicId: 'measurement',
+  },
+  gr4_algebra: {
+    lessonSlug: 'algebraic-expressions',
+    drillTopicId: 'algebra_equations',
+    drillLevelId: 'L1',
+    flashcardTopicId: 'algebra',
+  },
+  gr4_equations: {
+    lessonSlug: 'equations',
+    drillTopicId: 'algebra_equations',
+    drillLevelId: 'L1',
+    strategyIds: ['STR_007'],
+    flashcardTopicId: 'algebra',
+  },
+  gr4_puzzles: {
+    flashcardTopicId: 'magic_squares',
+  },
+  gr4_sequences: {
+    lessonSlug: 'sequences',
+    drillTopicId: 'patterns_sequences',
+    drillLevelId: 'L1',
+    storyTopicIds: ['patterns'],
+    flashcardTopicId: 'sequences',
+  },
+  gr4_time: {
+    lessonSlug: 'time-calendar',
+    drillTopicId: 'time_calendar_clock',
+    drillLevelId: 'L2',
+    strategyIds: ['STR_032'],
+    flashcardTopicId: 'time_calendar',
+  },
+  gr4_angles: {
+    lessonSlug: 'geometry',
+    drillTopicId: 'geometry_angles',
+    drillLevelId: 'L1',
+    // "Rangoli Symmetry": a pattern repeats every 360° ÷ n.
+    storyTopicIds: ['geometry'],
+    flashcardTopicId: 'angles',
+  },
+  gr4_triangles: {
+    lessonSlug: 'geometry',
+    drillTopicId: 'geometry_angles',
+    drillLevelId: 'L1',
+    flashcardTopicId: 'triangles',
+  },
+  gr4_quads: {
+    lessonSlug: 'geometry',
+    extraLessonSlugs: ['area-perimeter'],
+    drillTopicId: 'area_perimeter_mensuration',
+    drillLevelId: 'L1',
+    flashcardTopicId: 'quadrilaterals',
+  },
+  gr4_circle: {
+    // Grade 4 circle questions use radius, π = 22/7, circumference and area:
+    // the "Circles" level of this lesson.
+    lessonSlug: 'area-perimeter',
+    flashcardTopicId: 'circles',
+  },
+  // No lesson, flashcards, drill (the average drill has nothing in the Grade 4
+  // band), story or trick is about reading data for Grade 4: practice only.
+  gr4_data: {},
+  gr4_squares: {
+    lessonSlug: 'squares-roots',
+    drillTopicId: 'squares_roots_indices',
+    drillLevelId: 'L1',
+  },
+  gr4_ratio: {
+    drillTopicId: 'ratio_proportion',
+    drillLevelId: 'L1',
+    storyTopicIds: ['ratio'],
+  },
+  gr4_ages: {
+    drillTopicId: 'age_problems',
+    drillLevelId: 'L1',
+  },
+  gr4_counting: {
+    storyTopicIds: ['counting'],
+  },
+};
+
+const GRADE5_CONTENT: Record<string, TopicContent> = {
   gr5_placevalue: {
     lessonSlug: 'place-value',
     drillTopicId: 'place_value_number_system',
@@ -192,6 +348,8 @@ export const TOPIC_CONTENT_MAP: Record<string, TopicContent> = {
     strategyIds: ['STR_029'],
   },
 };
+
+export const TOPIC_CONTENT_MAP: Record<string, TopicContent> = { ...GRADE4_CONTENT, ...GRADE5_CONTENT };
 
 const NO_CONTENT: TopicContent = {};
 
