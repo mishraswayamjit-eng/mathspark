@@ -1,12 +1,15 @@
 # MathSpark discovery (search, AI search and parent trust): progress
 
-Branch `discovery-1` (from `rel-3-2`), for Release 4. Nothing here is deployed.
-Last updated 31 Dec 2026. Phase 0 (baseline) and Phase 1 (technical discovery and trust) are done; Phase 2 has not started.
+Branch `discovery-1` (from `rel-3-2`), then `r4-discovery` (`discovery-1` merged with the release code `31705fc`), for
+Release 4. Nothing here is deployed.
+Last updated 1 Jan 2027. Phase 0 (baseline), Phase 1 (technical discovery and trust) and the Phase 1 follow-ups are
+done; Phase 2 has not started.
 
 ## Owner decisions applied (31 Dec 2026)
 
 1. **Marketing and pre-login pages are always Notebook** and never read the look cookie, so they can be prerendered.
-   The look chooser applies only inside the app (`src/app/(app)`).
+   The look chooser applies only inside the app (`src/app/(app)`). Extended 1 Jan 2027: every page a visitor sees
+   before signing in, inside the app too, is Notebook; the chooser and Adventure apply only to a signed-in child.
 2. **No rights to IPM past papers.** No public page, metadata or structured data may claim past papers, real or
    official IPM questions, affiliation, or past-paper counts. Wording: "modelled on IPM exam patterns". A
    "not affiliated with the organisers of the IPM exam" line sits where IPM is named prominently.
@@ -133,7 +136,7 @@ Verdicts: **True** (the code shows it), **Changed** (wording changed; the new wo
 | "24 Grade 5 topics" (stats bar) | `getTopicsForGrade(5)` = 24, of which 4 are extra-practice topics | True (now read from the topic tree) |
 | "10 questions in a session" | `LESSON_SIZE = 10` | True (now read from code) |
 | "5 questions to find a start", "5-question quiz" | `QUIZ_LENGTH = 5` | True (now read from code) |
-| "Takes 2 minutes", "2-minute start" | No measurement | **Owner** (unmeasured estimate; consider "a few minutes") |
+| "Takes 2 minutes", "2-minute start", "in 2 minutes" (home) | No measurement | **Changed** (1 Jan): "Takes a few minutes", "A quick start", "in a few minutes" |
 | "No sign up. No email." (hero demo, quiz) | Demo and quiz need no account; sign-up comes after results | True |
 | "For Grades 4–5 right now" | `SUPPORTED_GRADES = [4, 5]` | True |
 | "Free", "Try it free", "Start practising, free" | `MONETIZATION_ENABLED = false` | True today; must change with Release 4 subscriptions |
@@ -141,7 +144,7 @@ Verdicts: **True** (the code shows it), **Changed** (wording changed; the new wo
 | "Mock test mode (all papers)" (hidden plan lists) | As above | **Changed** to "(all tests)" |
 | "Everything your child needs to ace the IPM" (heading) | Outcome promise, no basis | **Changed** to "Everything for IPM practice in one place" |
 | "IPM practice question" (hero demo chip) | A `hand_crafted` question, not an IPM paper question | **Changed** to "IPM-style practice question" |
-| H1 "Try an IPM practice question right now." | Same as above | **Owner**: kept (brief said keep the H1); recommend "Try an IPM-style practice question" |
+| H1 "Try an IPM practice question right now." | Same as above | **Changed** (1 Jan): "Try an IPM-style practice question right now." |
 | Affiliation | No affiliation | **Added** "MathSpark is independent and not affiliated with the organisers of the IPM exam." (hero caption and footer) |
 | "2x Learning Growth with Adaptive Practice" + "students improved at 2x the rate" (research) | Study (Muralidharan, Singh & Ganimian 2019) tested Mindspark, an after-school programme, not MathSpark | **Changed**: "Practice pitched at each child's level"; body keeps 619 students and 0.37 SD and says the study tested that programme, not MathSpark |
 | "Interleaved Practice Doubles Test Scores", "61% versus 37%", "d = 0.83" (research) | 61 vs 37 is not double; product effect not measured | **Changed**: "Mixing different question types"; body describes the trial (787 students, mixed practice led to higher later scores) and notes MathSpark's mock tests mix topics |
@@ -171,9 +174,14 @@ Verdicts: **True** (the code shows it), **Changed** (wording changed; the new wo
 1. **Privacy notice and Terms**: no approved documents (drafts only, in `docs/privacy/`; no company registered).
    The footer links are removed, not replaced. A children's app collecting a parent email needs both.
 2. **Past papers inside the app**: the owner has no rights to IPM past papers, but the bank holds 721 past-paper
-   questions (Grade 4: 374, Grade 5: 347), served in "Past paper" tests. Also derived or third-party: 1,503
-   variants generated from extracted papers or worksheets, 260 worksheet extracts, 302 textbook imports. The public
-   pages no longer mention them; the app still serves them. Needs a legal decision.
+   questions (Grade 4: 374, Grade 5: 347), served in "Past paper" tests and in the last ("Real exam") step of a
+   topic's practice. Also derived or third-party: 1,503 variants generated from extracted papers or worksheets, 260
+   worksheet extracts, 302 textbook imports. The public pages no longer mention them; the app still serves them.
+   Needs a legal decision. Since 1 Jan the past papers section and every label that names past papers can be
+   switched off in one step (`PAST_PAPERS_ENABLED=off`, below); what is served does not change with it.
+   The public "4,400+" figure counts these rows too (past papers 721, variants 1,503, worksheet extracts 260):
+   without them about 1,960 always-served Grade 4 and 5 questions remain, so the figure must be recounted if any of
+   them is withdrawn.
 3. **A domain and `NEXT_PUBLIC_SITE_URL`**: until set, the site is deliberately `noindex` everywhere (including the
    current vercel.app address, which drops out of search).
 4. **Email**: the weekly parent email (claimed on the front page) needs Resend and a sending domain.
@@ -184,16 +192,55 @@ Verdicts: **True** (the code shows it), **Changed** (wording changed; the new wo
 - **AI training crawlers** (`AI_TRAINING_CRAWLERS` in `src/lib/seo/site.ts`): `'undecided'` today. Choose
   `'allow'` (training crawlers named and allowed public pages) or `'block'`. Search and AI-search crawlers are
   unaffected either way.
-- **H1 wording**: "Try an IPM practice question" → recommend "Try an IPM-style practice question" (E2E specs
-  `smoke/all-pages` and `cross-cutting/deep-linking` would change with it).
-- **"2 minutes"** claim: keep, or say "a few minutes".
-- **Pre-login pages inside the app** (`/start`, `/student/login`): they live under `(app)` and still follow a look
-  chosen earlier on the same device (the look is read there; the pages are per request anyway because of the
-  session). Making them always Notebook means changing the sign-up screens, which this phase was not allowed to
-  touch. `/auth/*` is already always Notebook.
+- **`PAST_PAPERS_ENABLED`**: ON by default (today). Switch it off on Vercel (`off`) if the rights are not cleared.
+- **"about 2 minutes" on `/start`** ("Five quick questions, about 2 minutes"): also unmeasured; not changed (the
+  follow-up covered the home page only). Recommend "a few minutes".
+- **Full mock wording on the Tests screen** ("Built like the real paper", "Topics balanced the way the real papers
+  balance them"): describes the real paper's shape, not its questions; left alone (mock-test files are being
+  changed by another agent). Recommend "Modelled on IPM exam patterns" if the owner wants it softer.
 - **`lang="en-IN"`**: possible, but the look guard tests pin `lang="en"`; low value since Open Graph says `en_IN`.
 
+## Phase 1 follow-ups (1 Jan 2027, branch `r4-discovery`)
+
+Merge: `discovery-1` + `31705fc` (release code: parent area, chat, Home) merged with no conflicts (no file was changed
+on both sides). Both checks passed straight after the merge (153 files, 5,403 tests).
+
+1. **Every page before sign-in is Notebook** (owner rule). The `(app)` layout passes `signedIn` to `AppLook`. Signed
+   out, `LookProvider` draws Notebook whatever the `ms_look` cookie says (`/start`, `/student/login`, `/auth/*`,
+   shared reports and profiles), and no script writes a look onto `<html>`. The cookie is still read (the page is per
+   request anyway) so a child who signs in without a reload gets the device's look: `LookFollowsChild`
+   (`src/components/shell/`) tells the provider when `StudentProvider` finds the child. Picking a look counts as
+   signed in, so the last step of sign-up still switches the screen. The developer pages (`/dev/**`) keep showing
+   the device's look for previews. Rule: `appLook()` and `htmlLookScript()` in `src/lib/look/switch.ts`. Guard tests:
+   new `preLoginLook` (the rule, the `<html>` script run against a pretend page, `AppLook` and the shell drawn
+   signed out on every pre-login page, the wiring), `shellLook` updated to the new `AppLook` contract; `twoLooks`,
+   `look`, `designTokens`, `designRatchet` unchanged and green. E2E `look/chooser` now expects Notebook on
+   `/student/login` after a pretend sign-up (the cookie still says `world`). `design/DESIGN.md` and the "Two looks"
+   row in `CLAUDE.md` say who sees a chosen look.
+2. **Home page wording**: H1 "Try an IPM-style practice question". Swept the public pages, metadata, share image,
+   manifest and JSON-LD again: no remaining wording implies official IPM material, affiliation, real past papers,
+   paper counts or paper years (the years left on the page are the three studies' publication years). The
+   not-affiliated line stays in the hero and the footer.
+3. **`PAST_PAPERS_ENABLED`** (`src/lib/pastPapers.ts`, default ON). Off: the Tests screen draws no "Past papers"
+   section; `POST /api/mock-tests` with `pyq` answers 403 with a kind line the screen shows as it is (nothing is read
+   or created); `GET` lists none (`pastPapersEnabled: false`); "Past paper" becomes "Practice paper" (history, results,
+   parent report) or "Test" (a running test's header) or "test" (the open-test card); the practice screen's Tests line
+   drops "past papers"; the ladder's "Real exam" step and the topic page's practice line read "Exam-style". Served
+   questions never change. Client screens get the switch from the `(app)` layout (`PastPapersSetting`). Tests for both
+   states: `src/lib/__tests__/pastPapers.test.ts`. `CLAUDE.md` entry "Past papers switch".
+4. **"2 minutes"** on the home page: "A quick start", "Takes a few minutes", "See it for yourself in a few minutes".
+
+Not verified here (needs the app or a database): the look on a real sign-in (the switch from Notebook to the
+device's look after `/student/login` happens when `StudentProvider` has refetched the child, so Home may show
+Notebook for a moment first); the Tests screen with the switch off in a browser; E2E (not run locally).
+
 ## What Phase 2 (twelve IPM class and topic landing pages) needs from the code
+
+Still open after the follow-ups: the landing pages themselves; a server-rendered static question view (KaTeX on the
+server); the per-topic public counts (original sources only, see below); a decision on the "4,400+" figure if
+rights-uncleared rows are withdrawn; the launch blockers above (privacy notice and terms, domain and
+`NEXT_PUBLIC_SITE_URL`, email, study details). Pages must say "IPM-style" / "modelled on IPM exam patterns", never
+name papers or years, and carry the not-affiliated line where IPM is named prominently.
 
 - **Routes**: new pages under `(marketing)` (static, Notebook, outside the app shell), each added to
   `publishedRoutes()` so it gets a canonical, `index` and a sitemap entry. Check the prefix rules: `PRIVATE_PATHS`
