@@ -8,6 +8,7 @@ import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
+import { PAST_PAPERS_OFF_MESSAGE, isPastPapersEnabled } from '@/lib/pastPapers';
 import type { PYQYear } from '@/types';
 
 /** The kinds of test the Tests screen offers. Nothing else can be started. */
@@ -70,7 +71,8 @@ async function findOpenTest(studentId: string): Promise<OpenTest | null> {
 }
 
 // GET /api/mock-tests
-// → { grade, pastPapers: [{ year, questions, fullSize, minutes }], inProgress: null | { testId, type, startedAt, timeLimitMs, totalQuestions, answered } }
+// → { grade, pastPapersEnabled, pastPapers: [{ year, questions, fullSize, minutes }], inProgress: null | { testId, type, startedAt, timeLimitMs, totalQuestions, answered } }
+// With PAST_PAPERS_ENABLED off (src/lib/pastPapers.ts): pastPapersEnabled false and no past papers.
 export async function GET() {
   try {
     const studentId = await getAuthenticatedStudentId();
@@ -82,11 +84,13 @@ export async function GET() {
       prisma.student.findUnique({ where: { id: studentId }, select: { grade: true } }),
     ]);
     const grade = student?.grade ?? 4;
-    // The real past papers this grade can sit, counted from the bank itself.
-    const pastPapers = await listPastPapers(grade);
+    // The real past papers this grade can sit, counted from the bank itself (none while
+    // the PAST_PAPERS_ENABLED switch is off).
+    const pastPapersEnabled = isPastPapersEnabled();
+    const pastPapers = pastPapersEnabled ? await listPastPapers(grade) : [];
     if (!open) {
       return NextResponse.json(
-        { inProgress: null, grade, pastPapers },
+        { inProgress: null, grade, pastPapersEnabled, pastPapers },
         { headers: { 'Cache-Control': 'private, no-store' } },
       );
     }
@@ -96,6 +100,7 @@ export async function GET() {
     return NextResponse.json(
       {
         grade,
+        pastPapersEnabled,
         pastPapers,
         inProgress: {
           testId: open.id,
@@ -142,6 +147,11 @@ export async function POST(req: Request) {
 
     if (!isStartableType(type)) {
       return NextResponse.json({ error: 'Invalid test type' }, { status: 400 });
+    }
+    // Past papers switched off (PAST_PAPERS_ENABLED): none can be started. A kind line the
+    // Tests screen shows as it is; nothing is read or created.
+    if (type === 'pyq' && !isPastPapersEnabled()) {
+      return NextResponse.json({ error: PAST_PAPERS_OFF_MESSAGE, unavailable: true }, { status: 403 });
     }
     if (type === 'pyq' && !year) {
       return NextResponse.json({ error: 'year required for pyq type' }, { status: 400 });

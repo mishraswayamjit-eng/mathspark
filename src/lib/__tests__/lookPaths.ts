@@ -27,7 +27,7 @@ export const LOOK_AWARE: Array<{ re: RegExp; why: string }> = [
   { re: /^src\/components\/Sparky\.tsx$/, why: "Sparky's two dresses" },
   { re: /^src\/components\/sparkyMoods\.ts$/, why: "Sparky's dress names" },
   { re: /^src\/app\/\(app\)\/dev\//, why: 'developer pages and story pages' },
-  { re: /^src\/app\/layout\.tsx$/, why: 'the root layout puts the look on <html>' },
+  { re: /^src\/app\/layout\.tsx$/, why: 'the root layout puts the switch default on <html>' },
   { re: /^src\/app\/api\/look\//, why: 'POST /api/look keeps the choice' },
 ];
 

@@ -8,11 +8,15 @@ import Button, { buttonClass } from '@/components/ui/Button';
 import Icon, { type IconName, type IconTone } from '@/components/ui/Icon';
 import SectionTitle from '@/components/ui/SectionTitle';
 import { WidePage } from '@/components/ui/PageColumn';
+import { PUBLIC_QUESTION_FLOOR_TEXT } from '@/lib/seo/bankFacts';
 
 // The pricing page itself (Notebook look). page.tsx decides whether it is shown
-// (the monetization switch); the dev story renders it directly. The plans,
-// prices, claims and buttons are exactly as before: change no price, promise
-// or wording here without the owner.
+// (the monetization switch); the dev story renders it directly. Change no price
+// or plan here without the owner. Promises the code does not keep were removed
+// (no free trial, refund, sibling discount, proration or "100 AI chats a day"
+// exists in the code, and the coaching price comparison had no source): see
+// docs/mathspark-discovery-progress.md. The subscription design for Release 4
+// replaces this page.
 //
 //   Phone     one column: the offer and the Monthly / Annual choice, the three
 //             plans, the comparison, questions, the last call
@@ -48,7 +52,7 @@ const PLANS: Plan[] = [
     annualMonthly: 400,
     popular: false,
     features: [
-      '5,000+ practice questions',
+      `${PUBLIC_QUESTION_FLOOR_TEXT}+ practice questions`,
       '1 hour / day',
       '3-level hint system',
       'Step-by-step solutions',
@@ -100,31 +104,25 @@ const PLANS: Plan[] = [
     features: [
       'Everything in Advanced',
       'Unlimited time / day',
-      '100 AI tutor chats / day',
-      'Mock test mode (all papers)',
+      'Mock test mode (all tests)',
       'Full dashboard & analytics',
       'Parent dashboard',
       'Badges, streaks & XP',
-      'Monthly new content',
     ],
     locked: [],
   },
 ];
 
-const FAQS = [
-  { q: 'Is there a free trial?',            a: 'Yes! All plans come with a 7-day free trial. No payment required to start.' },
-  { q: 'Can I switch plans?',               a: "Yes, upgrade or downgrade anytime. We'll prorate the difference automatically." },
-  { q: 'What happens when my plan expires?',a: "You keep all your progress but can't practise new questions until you renew." },
-  { q: 'Do you offer sibling discounts?',   a: 'Yes! Get 50% off for a second child on the same parent account.' },
-  { q: 'Can I get a refund?',               a: "Full refund within 7 days if you're not satisfied — no questions asked." },
-];
+// Questions and answers: none yet. Every earlier answer promised something the code
+// does not do (a 7-day trial, proration, sibling discount, refunds, what happens at
+// expiry). Add one back only when it is true.
+const FAQS: Array<{ q: string; a: string }> = [];
 
 const COMPARISON_ROWS = [
-  { feature: 'Practice questions',      starter: '5,000+',   advanced: '5,000+',   unlimited: '5,000+' },
+  { feature: 'Practice questions',      starter: `${PUBLIC_QUESTION_FLOOR_TEXT}+`, advanced: `${PUBLIC_QUESTION_FLOOR_TEXT}+`, unlimited: `${PUBLIC_QUESTION_FLOOR_TEXT}+` },
   { feature: 'Daily time limit',        starter: '1 hour',   advanced: '5 hours',  unlimited: 'Unlimited' },
   { feature: 'Hint system',             starter: true,        advanced: true,        unlimited: true },
   { feature: 'Step-by-step solutions',  starter: true,        advanced: true,        unlimited: true },
-  { feature: 'AI tutor chats / day',    starter: '5',         advanced: '25',        unlimited: '100' },
   { feature: 'Diagnostic quiz',         starter: false,       advanced: true,        unlimited: true },
   { feature: 'Adaptive difficulty',     starter: false,       advanced: true,        unlimited: true },
   { feature: 'Misconception feedback',  starter: false,       advanced: true,        unlimited: true },
@@ -206,7 +204,7 @@ export default function PricingView() {
             {/* Hero */}
             <div className="text-center mx-auto max-w-[680px]">
               <h2 className="font-display text-heading tab:text-display text-ink">
-                IPM prep for a fraction of coaching costs
+                Choose a plan
               </h2>
               <p className="text-label tab:text-body text-ink-muted mt-2 max-w-[44ch] mx-auto">
                 Maths practice and IPM prep for Grades 4–5, any time your child is ready.
@@ -278,23 +276,12 @@ export default function PricingView() {
 
                     <div className="mt-5">
                       <Button full href="/auth/register" variant={plan.popular ? 'primary' : 'secondary'}>
-                        Start free trial
+                        Get started
                       </Button>
                     </div>
-                    <p className="text-center text-caption text-ink-muted mt-2">7-day free trial · No card required</p>
                   </div>
                 </Card>
               ))}
-            </div>
-
-            {/* Value comparison */}
-            <div className="ui-hint flex items-start gap-3 mx-auto max-w-[880px]">
-              <Icon name="lightbulb" size={26} tone="sparky" className="mt-0.5 text-hint-ink" />
-              <p className="text-label">
-                <strong>Compare:</strong> Private coaching costs ₹18,000/month for 3 sessions/week.
-                MathSpark Unlimited gives you 24/7 AI-powered practice, adaptive learning, and detailed analytics
-                for <strong>₹5,000/month</strong> — <strong>72% less than coaching</strong>, available anytime.
-              </p>
             </div>
 
             {/* Feature comparison table */}
@@ -341,8 +328,10 @@ export default function PricingView() {
             </div>
 
             {/* FAQ and the last call: stacked on a phone, side by side from `tab` */}
-            <div className="grid grid-cols-1 gap-8 tab:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] tab:gap-6 lap:gap-10 items-start">
-              <div className="min-w-0">
+            <div className={FAQS.length > 0
+              ? 'grid grid-cols-1 gap-8 tab:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] tab:gap-6 lap:gap-10 items-start'
+              : 'mx-auto max-w-[560px]'}>
+              {FAQS.length > 0 && <div className="min-w-0">
                 <SectionTitle>Frequently asked questions</SectionTitle>
                 <div className="space-y-2 mt-3">
                   {FAQS.map((faq, i) => (
@@ -362,16 +351,15 @@ export default function PricingView() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </div>}
 
               {/* CTA footer */}
-              <div className="bg-ink [--focus-ring:var(--color-focus-ring-dark)] rounded-card border-2 border-line-strong p-6 text-center tab:mt-[60px]">
+              <div className={`bg-ink [--focus-ring:var(--color-focus-ring-dark)] rounded-card border-2 border-line-strong p-6 text-center${FAQS.length > 0 ? ' tab:mt-[60px]' : ''}`}>
                 <p className="text-white font-display text-heading mb-1">Ready to get started?</p>
                 <p className="text-white/70 text-label mb-4">Maths practice and IPM prep for Grades 4–5</p>
                 <Link href="/auth/register" className={buttonClass({ full: true, className: 'border-white' })}>
-                  Start free trial
+                  Get started
                 </Link>
-                <p className="text-white/70 text-caption mt-3">7-day free trial · No card required · Cancel anytime</p>
               </div>
             </div>
           </div>

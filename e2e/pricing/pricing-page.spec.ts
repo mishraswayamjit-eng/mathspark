@@ -10,7 +10,7 @@ publicTest.describe('Pricing — switched off', () => {
   publicTest('/pricing sends visitors to the home page', async ({ page }) => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
     await page.waitForURL((url) => url.pathname === '/', { timeout: 15_000 });
-    await publicExpect(page.getByRole('link', { name: /start free trial/i })).toHaveCount(0);
+    await publicExpect(page.getByRole('link', { name: /get started/i })).toHaveCount(0);
     await publicExpect(page.getByRole('region', { name: /plan$/i })).toHaveCount(0);
   });
 });
@@ -24,7 +24,7 @@ publicTest.describe('Pricing — page load', () => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
 
     await publicExpect(
-      page.getByRole('heading', { name: /IPM prep for a fraction of coaching costs/i }),
+      page.getByRole('heading', { name: /^Choose a plan$/i }),
     ).toBeVisible({ timeout: 15_000 });
   });
 
@@ -48,11 +48,11 @@ publicTest.describe('Pricing — page load', () => {
     await publicExpect(page.getByText('Most popular', { exact: true })).toHaveCount(1);
   });
 
-  publicTest('every plan has a Start free trial link to sign-up', async ({ page }) => {
+  publicTest('every plan has a Get started link to sign-up', async ({ page }) => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
 
     for (const plan of PLANS) {
-      const trial = page.getByRole('region', { name: `${plan} plan` }).getByRole('link', { name: 'Start free trial' });
+      const trial = page.getByRole('region', { name: `${plan} plan` }).getByRole('link', { name: 'Get started' });
       await publicExpect(trial).toBeVisible({ timeout: 15_000 });
       await publicExpect(trial).toHaveAttribute('href', '/auth/register');
     }
@@ -100,7 +100,7 @@ publicTest.describe('Pricing — toggle', () => {
   });
 });
 
-publicTest.describe('Pricing — features & FAQ', () => {
+publicTest.describe('Pricing — features & promises', () => {
   publicTest.skip(!MONETIZATION_ENABLED, 'Monetization is off: no pricing page');
 
   publicTest('compare all features opens the comparison table', async ({ page }) => {
@@ -123,33 +123,13 @@ publicTest.describe('Pricing — features & FAQ', () => {
     await publicExpect(table.getByText('Not included', { exact: true }).first()).toBeAttached();
   });
 
-  publicTest('FAQ questions are listed', async ({ page }) => {
+  publicTest('makes no promise the app does not keep', async ({ page }) => {
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
-
-    await publicExpect(page.getByRole('heading', { name: 'Frequently asked questions' })).toBeVisible({ timeout: 15_000 });
-    const faqs = [
-      'Is there a free trial?',
-      'Can I switch plans?',
-      'What happens when my plan expires?',
-      'Do you offer sibling discounts?',
-      'Can I get a refund?',
-    ];
-    for (const q of faqs) {
-      await publicExpect(page.getByRole('button', { name: q })).toBeVisible();
+    await publicExpect(page.getByRole('heading', { name: /^Choose a plan$/i })).toBeVisible({ timeout: 15_000 });
+    // No trial, refund, sibling discount, proration or coaching price comparison exists in the code.
+    for (const text of [/free trial/i, /refund/i, /sibling/i, /prorate/i, /coaching/i, /100 AI tutor chats/i]) {
+      await publicExpect(page.getByText(text)).toHaveCount(0);
     }
-  });
-
-  publicTest('clicking a FAQ question shows its answer', async ({ page }) => {
-    await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
-
-    const faq = page.getByRole('button', { name: 'Is there a free trial?' });
-    await publicExpect(faq).toHaveAttribute('aria-expanded', 'false', { timeout: 15_000 });
-    const answer = page.getByText(/All plans come with a 7-day free trial/);
-    await publicExpect(answer).toHaveCount(0);
-
-    await faq.click();
-    await publicExpect(faq).toHaveAttribute('aria-expanded', 'true');
-    await publicExpect(answer).toBeVisible();
   });
 
   publicTest('page has no JS errors', async ({ page }) => {
@@ -158,7 +138,7 @@ publicTest.describe('Pricing — features & FAQ', () => {
 
     await page.goto('/pricing', { waitUntil: 'domcontentloaded' });
     await publicExpect(
-      page.getByRole('heading', { name: /IPM prep for a fraction of coaching costs/i }),
+      page.getByRole('heading', { name: /^Choose a plan$/i }),
     ).toBeVisible({ timeout: 15_000 });
 
     publicExpect(errors).toHaveLength(0);

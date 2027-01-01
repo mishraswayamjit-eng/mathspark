@@ -129,9 +129,9 @@ test.describe('localStorage Persistence', () => {
 
 publicTest.describe('Public Pages — no auth required', () => {
   const publicRoutes: { route: string; heading: RegExp }[] = [
-    { route: '/', heading: /Try an IPM practice question/i },
+    { route: '/', heading: /Try an IPM-style practice question/i },
     // /pricing exists only while monetization is on (see e2e/pricing)
-    ...(MONETIZATION_ENABLED ? [{ route: '/pricing', heading: /IPM prep for a fraction of coaching costs/i }] : []),
+    ...(MONETIZATION_ENABLED ? [{ route: '/pricing', heading: /^Choose a plan$/i }] : []),
     { route: '/start', heading: /I'm Sparky/ },
     { route: '/student/login', heading: /^Student sign in$/ },
     { route: '/auth/login', heading: /^Parent sign in$/ },

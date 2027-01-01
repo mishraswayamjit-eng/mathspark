@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '@/components/ui/Icon';
 import type { LadderInfo } from '@/lib/practice/ladderTypes';
+import { ladderWording } from '@/lib/pastPapers';
+import { usePastPapersEnabled } from '@/components/pastPapers/PastPapersSetting';
 
 interface TopicLadderProps {
   ladder: LadderInfo;
@@ -35,7 +37,10 @@ const NO_MOMENT: Moment = { kind: 'none' };
  * newly ticked step) is scale-only and is switched off by the global
  * reduced-motion rule.
  */
-export default function TopicLadder({ ladder, variant }: TopicLadderProps) {
+export default function TopicLadder({ ladder: given, variant }: TopicLadderProps) {
+  // With PAST_PAPERS_ENABLED off the last step is never called "Real exam" (src/lib/pastPapers.ts).
+  const pastPapersOn = usePastPapersEnabled();
+  const ladder = useMemo(() => ladderWording(given, pastPapersOn), [given, pastPapersOn]);
   const previous = useRef<LadderInfo | null>(null);
   const [moment, setMoment] = useState<Moment>(NO_MOMENT);
 

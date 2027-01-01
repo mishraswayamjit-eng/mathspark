@@ -413,6 +413,12 @@ there. Wording never differs by look.
 
 A route group's `layout.tsx` may also wrap its pages in `<NotebookOnly>` (grown-up pages, calm screens).
 
+**Who sees a chosen look.** Only a signed-in child. Every page before sign-in is Notebook, whatever the device chose
+earlier: the pages outside the app never read the look cookie (they are prerendered), and inside the app
+(`/start`, `/student/login`, `/auth/*`, shared reports and profiles) the provider draws Notebook until a child is
+signed in or picks a look (the last step of sign-up). The rule is `appLook()` in `src/lib/look/switch.ts`; the
+developer pages (`/dev/**`) are the one exception, so both looks can be checked there.
+
 **Inside a part.** Draw per look with CSS variables where you can: the same class in every look, reading a variable
 the look sets. Where the structure differs, render both variants and show one with a variable
 (`display: var(--x-show-world)`), or read `useLook()` inside the part. Write look CSS only as variables set on the
@@ -452,4 +458,4 @@ the 900px line of a full-page shot, and dates drawn on the server follow the rea
 | `src/lib/__tests__/designTokens.test.ts` | Every look-scoped token has a value per look; `tokens.css` is exactly what the script writes; every variable the code reads exists; every text/UI pair (hand-kept, plus those read from the parts and `globals.css`) passes 4.5:1 / 3:1 in both looks |
 | `src/lib/__tests__/twoLooks.test.ts` | No look name outside the look-aware paths; no look descendant rule or class variant; the same variables in every look |
 | `src/lib/__tests__/designRatchet.test.ts` | Counts that may only go down: ink outlines, arbitrary shadows, hex (screens, `.ts` tables, drawing code), `font-hand`, tilt, raw tape/note/stamp/dots/highlighter, the pencil filter, hand-drawn graph paper, the margin line |
-| `src/lib/look/__tests__/` | The switch: on when unset, off only for `off`; with it off, `<html>` has no `data-look` and the shell says `notebook`; with it on and no cookie, the look is Notebook |
+| `src/lib/look/__tests__/` | The switch: on when unset, off only for `off`; with it off, `<html>` has no `data-look` and the shell says `notebook`; with it on and no cookie, the look is Notebook; before sign-in the app is Notebook whatever the cookie (`preLoginLook`) |

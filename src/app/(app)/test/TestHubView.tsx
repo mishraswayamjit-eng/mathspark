@@ -16,6 +16,8 @@ import { PlaceEmblem } from '@/components/places/PlaceScene';
 //   Phone: one column: the open test (if any), quick test, full mock, past papers.
 //   Tablet: quick test and full mock side by side, past papers across under them.
 //   Laptop: the three in a row.
+// With the PAST_PAPERS_ENABLED switch off (src/lib/pastPapers.ts) the past papers section is
+// not drawn and a past-paper test is never called one; the other two cards sit side by side.
 
 export interface OpenTest {
   testId: string;
@@ -40,10 +42,10 @@ export interface StartBody {
 
 export type Busy = 'quick' | 'ipm' | number | null;
 
-export function testLabel(type: string): string {
+export function testLabel(type: string, pastPapersOn: boolean = true): string {
   if (type === 'quick') return 'quick test';
   if (type === 'ipm') return 'full mock';
-  if (type === 'pyq') return 'past paper';
+  if (type === 'pyq') return pastPapersOn ? 'past paper' : 'test';
   return 'test';
 }
 
@@ -85,6 +87,8 @@ function KindHeading({ icon, title, size, summit = false, children }: { icon: Ic
 
 export interface TestHubViewProps {
   grade: number;
+  /** The PAST_PAPERS_ENABLED switch (default on): off hides the past papers section. */
+  pastPapersOn?: boolean;
   /** null while loading. */
   pastPapers: PastPaper[] | null;
   openTest: OpenTest | null;
@@ -100,7 +104,7 @@ export interface TestHubViewProps {
 }
 
 export default function TestHubView({
-  grade, pastPapers, openTest, pendingStart, busy, ending, error,
+  grade, pastPapersOn = true, pastPapers, openTest, pendingStart, busy, ending, error,
   onStart, onCarryOn, onEndOpenTest, onEndAndStartPending, onCancelPending,
 }: TestHubViewProps) {
   const somePaperIsShort = !!pastPapers && pastPapers.some((p) => p.questions < p.fullSize);
@@ -121,7 +125,7 @@ export default function TestHubView({
                 </span>
                 <div className="min-w-0">
                   <Stamp tone="star" icon="flag">In progress</Stamp>
-                  <p className="text-ink text-body font-extrabold mt-1.5">You have a {testLabel(openTest.type)} open</p>
+                  <p className="text-ink text-body font-extrabold mt-1.5">You have a {testLabel(openTest.type, pastPapersOn)} open</p>
                   <p className="text-ink-muted text-label font-bold mt-0.5">
                     {`${openTest.answered} of ${openTest.totalQuestions} answered · the clock is still running`}
                   </p>
@@ -144,7 +148,7 @@ export default function TestHubView({
             </p>
           )}
 
-          <div className="grid gap-6 tab:grid-cols-2 tab:items-start lap:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)]">
+          <div className={`grid gap-6 tab:grid-cols-2 tab:items-start ${pastPapersOn ? 'lap:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)]' : ''}`}>
             {/* ── 1. Quick test ── */}
             <Card as="section" pad="lg" className="grid gap-4">
               <KindHeading icon="clock" title="Quick test" size="15 questions · 20 minutes">
@@ -166,61 +170,63 @@ export default function TestHubView({
               </Button>
             </Card>
 
-            {/* ── 3. Past papers ── */}
-            <Card as="section" pad="lg" className="grid gap-4 tab:col-span-2 lap:col-span-1">
-              <KindHeading icon="paper" title="Past papers" summit>
-                {`The real questions from the actual IPM papers for Grade ${grade}, in the paper's own order.`}
-              </KindHeading>
+            {/* ── 3. Past papers (only while PAST_PAPERS_ENABLED is on) ── */}
+            {pastPapersOn && (
+              <Card as="section" pad="lg" className="grid gap-4 tab:col-span-2 lap:col-span-1">
+                <KindHeading icon="paper" title="Past papers" summit>
+                  {`The real questions from the actual IPM papers for Grade ${grade}, in the paper's own order.`}
+                </KindHeading>
 
-              {pastPapers === null ? (
-                <div className="grid grid-cols-1 min-[400px]:grid-cols-2 tab:grid-cols-3 lap:grid-cols-1 gap-3" aria-hidden="true">
-                  {[0, 1, 2, 3].map((i) => (
-                    <div key={i} className="h-[76px] rounded-card bg-soft border-2 border-line motion-safe:animate-pulse" />
-                  ))}
-                </div>
-              ) : pastPapers.length === 0 ? (
-                <p className="rounded-tile border-2 border-dashed border-line px-4 py-3 text-ink-muted text-label font-bold">
-                  {`We don't have past papers for Grade ${grade} yet.`}
-                </p>
-              ) : (
-                <>
-                  <ul className="grid grid-cols-1 min-[400px]:grid-cols-2 tab:grid-cols-3 lap:grid-cols-1 gap-3">
-                    {pastPapers.map((p) => (
-                      <li key={p.year} className="min-w-0">
-                        <button
-                          type="button"
-                          onClick={() => onStart({ type: 'pyq', year: p.year })}
-                          disabled={busy !== null}
-                          className="w-full min-h-[76px] text-left flex items-center gap-3 rounded-card border-2 border-line-strong bg-card px-3.5 py-3 ui-edge ui-press transition-[transform,box-shadow,background-color] duration-150 hover:bg-action-soft disabled:bg-soft disabled:border-line disabled:shadow-none disabled:active:translate-x-0 disabled:active:translate-y-0"
-                        >
-                          <span className="w-10 h-10 rounded-note border-outline border-line bg-soft grid place-items-center shrink-0 text-ink" aria-hidden="true">
-                            <Icon name="paper" size={24} tone="action" />
-                          </span>
-                          <span className="flex-1 min-w-0">
-                            <span className="block text-ink text-body font-extrabold">{`IPM ${p.year}`}</span>
-                            <span className="block text-ink-muted text-caption font-bold">
-                              {p.questions < p.fullSize
-                                ? `${p.questions} of ${p.fullSize} questions · ${p.minutes} min`
-                                : `${p.questions} questions · ${p.minutes} min`}
-                            </span>
-                          </span>
-                          {busy === p.year ? (
-                            <span className="inline-block w-5 h-5 border-2 border-line border-t-action rounded-full animate-spin shrink-0" aria-hidden="true" />
-                          ) : (
-                            <Icon name="arrow-right" size={20} className="text-action shrink-0 [--icon-fill:transparent]" />
-                          )}
-                        </button>
-                      </li>
+                {pastPapers === null ? (
+                  <div className="grid grid-cols-1 min-[400px]:grid-cols-2 tab:grid-cols-3 lap:grid-cols-1 gap-3" aria-hidden="true">
+                    {[0, 1, 2, 3].map((i) => (
+                      <div key={i} className="h-[76px] rounded-card bg-soft border-2 border-line motion-safe:animate-pulse" />
                     ))}
-                  </ul>
-                  {somePaperIsShort && (
-                    <p className="text-ink-muted text-caption font-bold">
-                      Questions that need a picture are left out for now, so some papers are a little shorter than the real one.
-                    </p>
-                  )}
-                </>
-              )}
-            </Card>
+                  </div>
+                ) : pastPapers.length === 0 ? (
+                  <p className="rounded-tile border-2 border-dashed border-line px-4 py-3 text-ink-muted text-label font-bold">
+                    {`We don't have past papers for Grade ${grade} yet.`}
+                  </p>
+                ) : (
+                  <>
+                    <ul className="grid grid-cols-1 min-[400px]:grid-cols-2 tab:grid-cols-3 lap:grid-cols-1 gap-3">
+                      {pastPapers.map((p) => (
+                        <li key={p.year} className="min-w-0">
+                          <button
+                            type="button"
+                            onClick={() => onStart({ type: 'pyq', year: p.year })}
+                            disabled={busy !== null}
+                            className="w-full min-h-[76px] text-left flex items-center gap-3 rounded-card border-2 border-line-strong bg-card px-3.5 py-3 ui-edge ui-press transition-[transform,box-shadow,background-color] duration-150 hover:bg-action-soft disabled:bg-soft disabled:border-line disabled:shadow-none disabled:active:translate-x-0 disabled:active:translate-y-0"
+                          >
+                            <span className="w-10 h-10 rounded-note border-outline border-line bg-soft grid place-items-center shrink-0 text-ink" aria-hidden="true">
+                              <Icon name="paper" size={24} tone="action" />
+                            </span>
+                            <span className="flex-1 min-w-0">
+                              <span className="block text-ink text-body font-extrabold">{`IPM ${p.year}`}</span>
+                              <span className="block text-ink-muted text-caption font-bold">
+                                {p.questions < p.fullSize
+                                  ? `${p.questions} of ${p.fullSize} questions · ${p.minutes} min`
+                                  : `${p.questions} questions · ${p.minutes} min`}
+                              </span>
+                            </span>
+                            {busy === p.year ? (
+                              <span className="inline-block w-5 h-5 border-2 border-line border-t-action rounded-full animate-spin shrink-0" aria-hidden="true" />
+                            ) : (
+                              <Icon name="arrow-right" size={20} className="text-action shrink-0 [--icon-fill:transparent]" />
+                            )}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                    {somePaperIsShort && (
+                      <p className="text-ink-muted text-caption font-bold">
+                        Questions that need a picture are left out for now, so some papers are a little shorter than the real one.
+                      </p>
+                    )}
+                  </>
+                )}
+              </Card>
+            )}
           </div>
 
           {/* Past results */}
@@ -234,6 +240,7 @@ export default function TestHubView({
       {pendingStart && openTest && (
         <OpenTestDialog
           openTest={openTest}
+          pastPapersOn={pastPapersOn}
           onCarryOn={onCarryOn}
           onEndAndStartPending={onEndAndStartPending}
           onCancelPending={onCancelPending}
@@ -246,11 +253,13 @@ export default function TestHubView({
 /** Starting a test while another is open: carry on, end it, or cancel (Escape). */
 function OpenTestDialog({
   openTest,
+  pastPapersOn,
   onCarryOn,
   onEndAndStartPending,
   onCancelPending,
 }: {
   openTest: OpenTest;
+  pastPapersOn: boolean;
   onCarryOn: (testId: string) => void;
   onEndAndStartPending: () => void;
   onCancelPending: () => void;
@@ -269,7 +278,7 @@ function OpenTestDialog({
       >
         <h3 id="open-test-title" className="font-display text-heading text-ink text-center">You already have a test open</h3>
         <p className="text-ink-muted text-label text-center">
-          {`Your ${testLabel(openTest.type)} has ${openTest.answered} of ${openTest.totalQuestions} answered. Carry on with it, or end it (no score) and start the new one.`}
+          {`Your ${testLabel(openTest.type, pastPapersOn)} has ${openTest.answered} of ${openTest.totalQuestions} answered. Carry on with it, or end it (no score) and start the new one.`}
         </p>
         <Button full onClick={() => onCarryOn(openTest.testId)}>
           Carry on with it

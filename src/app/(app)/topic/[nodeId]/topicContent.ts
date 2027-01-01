@@ -186,13 +186,18 @@ function livingLinks(node: TopicNode): TopicLink[] {
   return [];
 }
 
-/** What the practice for this topic is, in one line. */
-export function practiceSummary(node: TopicNode): string {
+/**
+ * What the practice for this topic is, in one line. `pastPapersOn` is the
+ * PAST_PAPERS_ENABLED switch (src/lib/pastPapers.ts): with it off the last step is
+ * "Exam-style questions", as the ladder calls it then.
+ */
+export function practiceSummary(node: TopicNode, pastPapersOn: boolean = true): string {
   if (!node.subTopicKey) return 'Questions that start where you are and grow with you';
   // An extra-practice topic is not a chapter of the real paper, so it has no exam step.
-  return isExtraTopic(node)
-    ? 'Warm-up → Build → Challenge'
-    : 'Warm-up → Build → Challenge → Real exam questions';
+  if (isExtraTopic(node)) return 'Warm-up → Build → Challenge';
+  return pastPapersOn
+    ? 'Warm-up → Build → Challenge → Real exam questions'
+    : 'Warm-up → Build → Challenge → Exam-style questions';
 }
 
 /**

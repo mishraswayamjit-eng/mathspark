@@ -39,7 +39,7 @@ async function expectNoJSErrors(
 
 publicTest.describe('Public pages', () => {
   publicTest('/ — landing page', async ({ page }) => {
-    await expectNoJSErrors(page, '/', 'Try an IPM practice question');
+    await expectNoJSErrors(page, '/', 'Try an IPM-style practice question');
   });
 
   publicTest('/auth/login', async ({ page }) => {

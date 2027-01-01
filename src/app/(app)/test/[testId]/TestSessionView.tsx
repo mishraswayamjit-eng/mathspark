@@ -12,6 +12,7 @@ import ActionBar from '@/components/ui/ActionBar';
 import { WidePage } from '@/components/ui/PageColumn';
 import { cardClass } from '@/components/ui/Card';
 import { useDialogFocus } from '@/components/ui/useDialogFocus';
+import { usePastPapersEnabled } from '@/components/pastPapers/PastPapersSetting';
 import { PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
 import { optionLayout, bigOptionsGridCls } from '@/components/practice/optionLayout';
 import { tidyQuestionText, questionTextSize, type QuestionTextSize } from '@/lib/questionDisplay';
@@ -40,11 +41,14 @@ export function formatTime(ms: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
-/** The kind of test, for the header (the words the Tests screen uses). */
-export function testTitle(type: string): string {
+/**
+ * The kind of test, for the header (the words the Tests screen uses). With the
+ * PAST_PAPERS_ENABLED switch off a past-paper test is just "Test".
+ */
+export function testTitle(type: string, pastPapersOn: boolean = true): string {
   if (type === 'quick') return 'Quick test';
   if (type === 'ipm') return 'Full mock';
-  if (type === 'pyq') return 'Past paper';
+  if (type === 'pyq') return pastPapersOn ? 'Past paper' : 'Test';
   return 'Test';
 }
 
@@ -343,6 +347,7 @@ export default function TestSessionView(props: TestSessionViewProps) {
     type, responses, totalQuestions: totalQ, currentNum, remaining, isOffline, submitError, submitting,
     ending, endError, showNavigator, showSubmitModal, showQuitModal,
   } = props;
+  const pastPapersOn = usePastPapersEnabled();
 
   const currentResponse = responses.find((r) => r.questionNumber === currentNum);
   const currentQuestion = currentResponse?.question;
@@ -533,7 +538,7 @@ export default function TestSessionView(props: TestSessionViewProps) {
     <WidePage className="min-h-screen bg-paper">
       {/* ── Top: leave, the kind of test, how many are answered, the clock ── */}
       <PageHeader
-        title={testTitle(type)}
+        title={testTitle(type, pastPapersOn)}
         onBack={props.onExit}
         backLabel="Exit test"
         column="max-w-[1320px]"
