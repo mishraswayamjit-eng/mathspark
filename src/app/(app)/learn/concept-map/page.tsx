@@ -15,6 +15,7 @@ import { topicFamilyClasses } from '@/data/topicColors';
 import { CardGrid, ExpandCard, FilterChip, FilterRow, LearnSubPage, SparkyIntro, TryNext } from '@/components/lesson/learnParts';
 import { domainLook } from '@/components/lesson/learnLooks';
 import { logError } from '@/lib/logger';
+import LoadFailed from '@/components/ui/LoadFailed';
 import { useStudentGrade } from '@/components/lesson/useStudentGrade';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -231,10 +232,13 @@ export default function ConceptMapPage() {
   const [domains, setDomains] = useState<Record<string, DomainMeta>>({});
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [selectedGrade, setSelectedGrade] = useState<number | null>(null);
   const [expandedDomain, setExpandedDomain] = useState<string | null>(null);
   const [detail, setDetail] = useState<ConceptDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  // The concept whose details did not come back: the sheet says so, with Try again.
+  const [detailFailedId, setDetailFailedId] = useState<string | null>(null);
   // The child's grade from the app shell (null for a moment when it is not known yet).
   const studentGrade = useStudentGrade();
   // False until the starting grade has been chosen; the map is not fetched before then.
@@ -244,13 +248,13 @@ export default function ConceptMapPage() {
 
   // Lock body scroll when detail sheet is open
   useEffect(() => {
-    if (detail || detailLoading) {
+    if (detail || detailLoading || detailFailedId) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
     }
     return () => { document.body.style.overflow = ''; };
-  }, [detail, detailLoading]);
+  }, [detail, detailLoading, detailFailedId]);
 
   // The map opens on the child's own grade. Chosen once; after that the chips are in charge.
   useEffect(() => {
@@ -267,7 +271,7 @@ export default function ConceptMapPage() {
     setLoading(true);
     setFetchError(false);
     fetch(`/api/concept-map${qs}`)
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`concept-map ${r.status}`); return r.json(); })
       .then((data) => {
         // A later grade choice has started its own fetch: this answer is stale.
         if (!live) return;
@@ -275,18 +279,19 @@ export default function ConceptMapPage() {
         setEdges(data.edges ?? []);
         if (data.meta?.domains) setDomains(data.meta.domains);
       })
-      .catch((err) => { if (!live) return; logError('[fetch]', err); setFetchError(true); })
+      .catch((err) => { if (!live) return; logError('[concept-map] fetch', err); setFetchError(true); })
       .finally(() => { if (live) setLoading(false); });
     return () => { live = false; };
-  }, [ready, selectedGrade]);
+  }, [ready, selectedGrade, attempt]);
 
   // Fetch concept detail
   const openDetail = useCallback((id: string) => {
     setDetailLoading(true);
+    setDetailFailedId(null);
     fetch(`/api/concept-map?id=${encodeURIComponent(id)}`)
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`concept-map detail ${r.status}`); return r.json(); })
       .then((data) => setDetail(data))
-      .catch((err) => logError('[fetch]', err))
+      .catch((err) => { logError('[concept-map] fetch detail', err); setDetail(null); setDetailFailedId(id); })
       .finally(() => setDetailLoading(false));
   }, []);
 
@@ -320,7 +325,7 @@ export default function ConceptMapPage() {
 
   const grades = [2, 3, 4, 5, 6, 7, 8, 9];
 
-  const closeSheet = () => { setDetail(null); setDetailLoading(false); };
+  const closeSheet = () => { setDetail(null); setDetailLoading(false); setDetailFailedId(null); };
 
   // Open an island from the map: its card below opens and comes into view.
   const pickIsland = (domain: string) => {
@@ -447,14 +452,7 @@ export default function ConceptMapPage() {
         )}
 
         {/* Could not load */}
-        {!loading && fetchError && (
-          <EmptyState
-            mood="thinking"
-            title="Oops! Sparky tripped over a number"
-            line="Could not load the concept map."
-            action={{ label: 'Try again', onClick: () => window.location.reload() }}
-          />
-        )}
+        {!loading && fetchError && <LoadFailed onRetry={() => setAttempt((n) => n + 1)} />}
 
         {/* Empty state */}
         {!loading && !fetchError && nodes.length === 0 && (
@@ -467,11 +465,15 @@ export default function ConceptMapPage() {
       </LearnSubPage>
 
       {/* ── Concept Detail Sheet: from the bottom on phone, from the right on tablet and laptop ── */}
-      {(detail || detailLoading) && (
+      {(detail || detailLoading || detailFailedId) && (
         <ConceptSheetFrame onClose={closeSheet}>
           {detailLoading && !detail ? (
             <div className="p-5">
               <LoadingState rows={3} label="Getting the concept ready" />
+            </div>
+          ) : detailFailedId && !detail ? (
+            <div className="p-5">
+              <LoadFailed onRetry={() => openDetail(detailFailedId)} />
             </div>
           ) : detail ? (
             <ConceptDetailSheet detail={detail} onClose={() => setDetail(null)} onNavigate={openDetail} />
