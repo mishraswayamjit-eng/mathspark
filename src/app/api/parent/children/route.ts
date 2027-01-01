@@ -98,11 +98,14 @@ export async function POST(req: Request) {
     }
 
     // With payments on, the family's plan must have a free place
-    // (src/lib/billing/addChild.ts). 402 with a kind note, never a fault: the
-    // page shows what would make room. With payments off (the default) this
-    // is skipped and adding a child works as it always has.
+    // (src/lib/billing/addChild.ts). Paused children (outside the plan) do not
+    // take a place, so the family's own count of active children is used. 402
+    // with a kind note, never a fault: the page shows what would make room and
+    // leads to "Your plan". With payments off (the default) this is skipped and
+    // adding a child works as it always has.
     if (paymentsOn()) {
-      const gate = canAddChild(await entitlementsForFamily(session.user.id, count), count);
+      const ent = await entitlementsForFamily(session.user.id, count);
+      const gate = canAddChild(ent, ent.children.active);
       if (!gate.allowed) {
         return NextResponse.json(
           { error: gate.block.title, code: ADD_CHILD_BLOCKED_CODE, block: gate.block },
