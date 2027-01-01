@@ -1,0 +1,1904 @@
+{
+ "G4_C_AGES_001": {
+  "topic": "gr4_ages",
+  "kind": "group-total-moves",
+  "difficulty": "Easy",
+  "board": "bar"
+ },
+ "G4_C_AGES_002": {
+  "topic": "gr4_ages",
+  "kind": "group-total-moves",
+  "difficulty": "Medium",
+  "board": "bar"
+ },
+ "G4_C_AGES_003": {
+  "topic": "gr4_ages",
+  "kind": "group-total-moves",
+  "difficulty": "Hard",
+  "board": "bar"
+ },
+ "G4_C_AGES_004": {
+  "topic": "gr4_ages",
+  "kind": "group-total-moves",
+  "difficulty": "Medium",
+  "board": "bar"
+ },
+ "G4_C_AGES_005": {
+  "topic": "gr4_ages",
+  "kind": "times-as-old-sum",
+  "difficulty": "Medium",
+  "board": "bar"
+ },
+ "G4_C_AGES_006": {
+  "topic": "gr4_ages",
+  "kind": "times-as-old-sum",
+  "difficulty": "Medium",
+  "board": "bar"
+ },
+ "G4_C_AGES_007": {
+  "topic": "gr4_ages",
+  "kind": "times-as-old-sum",
+  "difficulty": "Hard",
+  "board": "bar"
+ },
+ "G4_C_AGES_008": {
+  "topic": "gr4_ages",
+  "kind": "times-as-old-sum",
+  "difficulty": "Medium",
+  "board": "bar"
+ },
+ "G4_C_AGES_009": {
+  "topic": "gr4_ages",
+  "kind": "times-as-old-sum",
+  "difficulty": "Hard",
+  "board": "bar"
+ },
+ "G4_C_AGES_010": {
+  "topic": "gr4_ages",
+  "kind": "times-as-old-later-sum",
+  "difficulty": "Hard",
+  "board": "bar"
+ },
+ "G4_C_AGES_011": {
+  "topic": "gr4_ages",
+  "kind": "times-as-old-later-sum",
+  "difficulty": "Hard",
+  "board": "bar"
+ },
+ "G4_C_AGES_012": {
+  "topic": "gr4_ages",
+  "kind": "times-as-old-later-sum",
+  "difficulty": "Hard",
+  "board": "bar"
+ },
+ "G4_C_AGES_013": {
+  "topic": "gr4_ages",
+  "kind": "sum-and-difference",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_AGES_014": {
+  "topic": "gr4_ages",
+  "kind": "sum-and-difference",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_AGES_015": {
+  "topic": "gr4_ages",
+  "kind": "sum-and-difference",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_AGES_016": {
+  "topic": "gr4_ages",
+  "kind": "sum-and-difference",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_AGES_017": {
+  "topic": "gr4_ages",
+  "kind": "twice-as-old-when",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_AGES_018": {
+  "topic": "gr4_ages",
+  "kind": "twice-as-old-when",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_AGES_019": {
+  "topic": "gr4_ages",
+  "kind": "twice-as-old-when",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_AGES_020": {
+  "topic": "gr4_ages",
+  "kind": "twice-as-old-when",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_AGES_021": {
+  "topic": "gr4_ages",
+  "kind": "age-at-birth-gap",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_AGES_022": {
+  "topic": "gr4_ages",
+  "kind": "age-at-birth-gap",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_AGES_023": {
+  "topic": "gr4_ages",
+  "kind": "age-at-birth-gap",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_001": {
+  "topic": "gr4_algebra",
+  "kind": "value-two-letters",
+  "difficulty": "Easy",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_002": {
+  "topic": "gr4_algebra",
+  "kind": "value-two-letters",
+  "difficulty": "Easy",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_003": {
+  "topic": "gr4_algebra",
+  "kind": "value-two-letters",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_004": {
+  "topic": "gr4_algebra",
+  "kind": "value-two-letters",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_005": {
+  "topic": "gr4_algebra",
+  "kind": "value-two-letters",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_006": {
+  "topic": "gr4_algebra",
+  "kind": "value-two-letters",
+  "difficulty": "Easy",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_007": {
+  "topic": "gr4_algebra",
+  "kind": "value-two-letters",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_008": {
+  "topic": "gr4_algebra",
+  "kind": "value-derived-letter",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_009": {
+  "topic": "gr4_algebra",
+  "kind": "value-derived-letter",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_010": {
+  "topic": "gr4_algebra",
+  "kind": "value-derived-letter",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_011": {
+  "topic": "gr4_algebra",
+  "kind": "value-derived-letter",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_012": {
+  "topic": "gr4_algebra",
+  "kind": "value-derived-letter",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_013": {
+  "topic": "gr4_algebra",
+  "kind": "value-derived-letter",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_014": {
+  "topic": "gr4_algebra",
+  "kind": "value-three-letters",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_015": {
+  "topic": "gr4_algebra",
+  "kind": "value-three-letters",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_016": {
+  "topic": "gr4_algebra",
+  "kind": "value-three-letters",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_017": {
+  "topic": "gr4_algebra",
+  "kind": "value-three-letters",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_018": {
+  "topic": "gr4_algebra",
+  "kind": "value-three-letters",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_019": {
+  "topic": "gr4_algebra",
+  "kind": "value-three-letters",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_020": {
+  "topic": "gr4_algebra",
+  "kind": "perimeter-value",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_021": {
+  "topic": "gr4_algebra",
+  "kind": "perimeter-value",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_022": {
+  "topic": "gr4_algebra",
+  "kind": "perimeter-value",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_023": {
+  "topic": "gr4_algebra",
+  "kind": "perimeter-value",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_024": {
+  "topic": "gr4_algebra",
+  "kind": "perimeter-value",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_025": {
+  "topic": "gr4_algebra",
+  "kind": "which-expression",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_ALGEBRA_026": {
+  "topic": "gr4_algebra",
+  "kind": "which-expression",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_ALGEBRA_027": {
+  "topic": "gr4_algebra",
+  "kind": "which-expression",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_ALGEBRA_028": {
+  "topic": "gr4_algebra",
+  "kind": "which-expression",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_ALGEBRA_029": {
+  "topic": "gr4_algebra",
+  "kind": "even-odd-after-letter",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_ALGEBRA_030": {
+  "topic": "gr4_algebra",
+  "kind": "even-odd-after-letter",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_ALGEBRA_031": {
+  "topic": "gr4_algebra",
+  "kind": "even-odd-after-letter",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_ALGEBRA_032": {
+  "topic": "gr4_algebra",
+  "kind": "even-odd-after-letter",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_ALGEBRA_033": {
+  "topic": "gr4_algebra",
+  "kind": "perimeter-expression",
+  "difficulty": "Easy",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_034": {
+  "topic": "gr4_algebra",
+  "kind": "perimeter-expression",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_035": {
+  "topic": "gr4_algebra",
+  "kind": "perimeter-expression",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_036": {
+  "topic": "gr4_algebra",
+  "kind": "add-expressions",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_037": {
+  "topic": "gr4_algebra",
+  "kind": "add-expressions",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_ALGEBRA_038": {
+  "topic": "gr4_algebra",
+  "kind": "add-expressions",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_EQUATIONS_001": {
+  "topic": "gr4_equations",
+  "kind": "one-step-each-side",
+  "difficulty": "Easy",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_002": {
+  "topic": "gr4_equations",
+  "kind": "one-step-each-side",
+  "difficulty": "Easy",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_003": {
+  "topic": "gr4_equations",
+  "kind": "one-step-each-side",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_004": {
+  "topic": "gr4_equations",
+  "kind": "one-step-each-side",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_005": {
+  "topic": "gr4_equations",
+  "kind": "one-step-each-side",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_006": {
+  "topic": "gr4_equations",
+  "kind": "one-step-each-side",
+  "difficulty": "Easy",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_007": {
+  "topic": "gr4_equations",
+  "kind": "letters-both-sides",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_008": {
+  "topic": "gr4_equations",
+  "kind": "letters-both-sides",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_009": {
+  "topic": "gr4_equations",
+  "kind": "letters-both-sides",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_010": {
+  "topic": "gr4_equations",
+  "kind": "letters-both-sides",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_011": {
+  "topic": "gr4_equations",
+  "kind": "letters-both-sides",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_012": {
+  "topic": "gr4_equations",
+  "kind": "letters-both-sides",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_013": {
+  "topic": "gr4_equations",
+  "kind": "letters-both-sides",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_014": {
+  "topic": "gr4_equations",
+  "kind": "bracket",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_015": {
+  "topic": "gr4_equations",
+  "kind": "bracket",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_016": {
+  "topic": "gr4_equations",
+  "kind": "bracket",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_017": {
+  "topic": "gr4_equations",
+  "kind": "bracket",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_018": {
+  "topic": "gr4_equations",
+  "kind": "bracket",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_019": {
+  "topic": "gr4_equations",
+  "kind": "bracket",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_020": {
+  "topic": "gr4_equations",
+  "kind": "solve-then-evaluate",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_021": {
+  "topic": "gr4_equations",
+  "kind": "solve-then-evaluate",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_022": {
+  "topic": "gr4_equations",
+  "kind": "solve-then-evaluate",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_023": {
+  "topic": "gr4_equations",
+  "kind": "solve-then-evaluate",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_024": {
+  "topic": "gr4_equations",
+  "kind": "solve-then-evaluate",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_025": {
+  "topic": "gr4_equations",
+  "kind": "solve-then-evaluate",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_026": {
+  "topic": "gr4_equations",
+  "kind": "think-of-a-number",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_027": {
+  "topic": "gr4_equations",
+  "kind": "think-of-a-number",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_028": {
+  "topic": "gr4_equations",
+  "kind": "think-of-a-number",
+  "difficulty": "Easy",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_029": {
+  "topic": "gr4_equations",
+  "kind": "think-of-a-number",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_030": {
+  "topic": "gr4_equations",
+  "kind": "think-of-a-number",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_031": {
+  "topic": "gr4_equations",
+  "kind": "consecutive-numbers",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_032": {
+  "topic": "gr4_equations",
+  "kind": "consecutive-numbers",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_033": {
+  "topic": "gr4_equations",
+  "kind": "consecutive-numbers",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_034": {
+  "topic": "gr4_equations",
+  "kind": "consecutive-numbers",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_035": {
+  "topic": "gr4_equations",
+  "kind": "consecutive-numbers",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_036": {
+  "topic": "gr4_equations",
+  "kind": "more-than-and-total",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_037": {
+  "topic": "gr4_equations",
+  "kind": "more-than-and-total",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_038": {
+  "topic": "gr4_equations",
+  "kind": "more-than-and-total",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_039": {
+  "topic": "gr4_equations",
+  "kind": "more-than-and-total",
+  "difficulty": "Hard",
+  "board": "flow"
+ },
+ "G4_C_EQUATIONS_040": {
+  "topic": "gr4_equations",
+  "kind": "more-than-and-total",
+  "difficulty": "Medium",
+  "board": "flow"
+ },
+ "G4_C_PUZZLES_001": {
+  "topic": "gr4_puzzles",
+  "kind": "signs-in-boxes",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_002": {
+  "topic": "gr4_puzzles",
+  "kind": "signs-in-boxes",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_003": {
+  "topic": "gr4_puzzles",
+  "kind": "signs-in-boxes",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_004": {
+  "topic": "gr4_puzzles",
+  "kind": "signs-in-boxes",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_005": {
+  "topic": "gr4_puzzles",
+  "kind": "signs-in-boxes",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_006": {
+  "topic": "gr4_puzzles",
+  "kind": "signs-in-boxes",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_007": {
+  "topic": "gr4_puzzles",
+  "kind": "signs-in-boxes",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_008": {
+  "topic": "gr4_puzzles",
+  "kind": "magic-square-missing",
+  "difficulty": "Easy",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_009": {
+  "topic": "gr4_puzzles",
+  "kind": "magic-square-missing",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_010": {
+  "topic": "gr4_puzzles",
+  "kind": "magic-square-missing",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_011": {
+  "topic": "gr4_puzzles",
+  "kind": "magic-square-missing",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_012": {
+  "topic": "gr4_puzzles",
+  "kind": "magic-square-missing",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_013": {
+  "topic": "gr4_puzzles",
+  "kind": "magic-square-missing",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_014": {
+  "topic": "gr4_puzzles",
+  "kind": "magic-square-missing",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_015": {
+  "topic": "gr4_puzzles",
+  "kind": "magic-square-missing",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_016": {
+  "topic": "gr4_puzzles",
+  "kind": "magic-square-centre",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_017": {
+  "topic": "gr4_puzzles",
+  "kind": "magic-square-centre",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_018": {
+  "topic": "gr4_puzzles",
+  "kind": "magic-square-centre",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_019": {
+  "topic": "gr4_puzzles",
+  "kind": "magic-square-centre",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_020": {
+  "topic": "gr4_puzzles",
+  "kind": "column-rule",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_021": {
+  "topic": "gr4_puzzles",
+  "kind": "column-rule",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_022": {
+  "topic": "gr4_puzzles",
+  "kind": "column-rule",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_023": {
+  "topic": "gr4_puzzles",
+  "kind": "column-rule",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_024": {
+  "topic": "gr4_puzzles",
+  "kind": "column-rule",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_025": {
+  "topic": "gr4_puzzles",
+  "kind": "column-rule",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_026": {
+  "topic": "gr4_puzzles",
+  "kind": "column-rule",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_027": {
+  "topic": "gr4_puzzles",
+  "kind": "queue-total",
+  "difficulty": "Easy",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_028": {
+  "topic": "gr4_puzzles",
+  "kind": "queue-between",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_029": {
+  "topic": "gr4_puzzles",
+  "kind": "queue-total-gap",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_030": {
+  "topic": "gr4_puzzles",
+  "kind": "queue-total",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_031": {
+  "topic": "gr4_puzzles",
+  "kind": "queue-between",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_032": {
+  "topic": "gr4_puzzles",
+  "kind": "queue-total-gap",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_033": {
+  "topic": "gr4_puzzles",
+  "kind": "queue-total",
+  "difficulty": "Easy",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_034": {
+  "topic": "gr4_puzzles",
+  "kind": "queue-between",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_035": {
+  "topic": "gr4_puzzles",
+  "kind": "overlap-both",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_036": {
+  "topic": "gr4_puzzles",
+  "kind": "overlap-total",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_037": {
+  "topic": "gr4_puzzles",
+  "kind": "overlap-neither",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_038": {
+  "topic": "gr4_puzzles",
+  "kind": "overlap-both",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_039": {
+  "topic": "gr4_puzzles",
+  "kind": "overlap-total",
+  "difficulty": "Easy",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_040": {
+  "topic": "gr4_puzzles",
+  "kind": "overlap-neither",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_041": {
+  "topic": "gr4_puzzles",
+  "kind": "overlap-both",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_042": {
+  "topic": "gr4_puzzles",
+  "kind": "working-backwards",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_043": {
+  "topic": "gr4_puzzles",
+  "kind": "working-backwards",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_044": {
+  "topic": "gr4_puzzles",
+  "kind": "working-backwards",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_045": {
+  "topic": "gr4_puzzles",
+  "kind": "working-backwards",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_046": {
+  "topic": "gr4_puzzles",
+  "kind": "working-backwards",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_047": {
+  "topic": "gr4_puzzles",
+  "kind": "working-backwards",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_048": {
+  "topic": "gr4_puzzles",
+  "kind": "working-backwards",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_049": {
+  "topic": "gr4_puzzles",
+  "kind": "handshakes",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_050": {
+  "topic": "gr4_puzzles",
+  "kind": "round-robin",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_051": {
+  "topic": "gr4_puzzles",
+  "kind": "handshakes",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_052": {
+  "topic": "gr4_puzzles",
+  "kind": "matches-twice",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_053": {
+  "topic": "gr4_puzzles",
+  "kind": "round-robin",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_054": {
+  "topic": "gr4_puzzles",
+  "kind": "handshakes",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_055": {
+  "topic": "gr4_puzzles",
+  "kind": "count-squares",
+  "difficulty": "Medium",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_056": {
+  "topic": "gr4_puzzles",
+  "kind": "count-squares",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_057": {
+  "topic": "gr4_puzzles",
+  "kind": "count-squares",
+  "difficulty": "Easy",
+  "board": "expr"
+ },
+ "G4_C_PUZZLES_058": {
+  "topic": "gr4_puzzles",
+  "kind": "count-squares",
+  "difficulty": "Hard",
+  "board": "expr"
+ },
+ "G4_C_RATIO_001": {
+  "topic": "gr4_ratio",
+  "kind": "unitary-cost",
+  "difficulty": "Easy",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_002": {
+  "topic": "gr4_ratio",
+  "kind": "unitary-cost",
+  "difficulty": "Medium",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_003": {
+  "topic": "gr4_ratio",
+  "kind": "unitary-cost",
+  "difficulty": "Medium",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_004": {
+  "topic": "gr4_ratio",
+  "kind": "unitary-cost",
+  "difficulty": "Hard",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_005": {
+  "topic": "gr4_ratio",
+  "kind": "unitary-cost",
+  "difficulty": "Medium",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_006": {
+  "topic": "gr4_ratio",
+  "kind": "unitary-cost",
+  "difficulty": "Hard",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_007": {
+  "topic": "gr4_ratio",
+  "kind": "map-or-speed",
+  "difficulty": "Medium",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_008": {
+  "topic": "gr4_ratio",
+  "kind": "map-or-speed",
+  "difficulty": "Medium",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_009": {
+  "topic": "gr4_ratio",
+  "kind": "map-or-speed",
+  "difficulty": "Hard",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_010": {
+  "topic": "gr4_ratio",
+  "kind": "workers-and-days",
+  "difficulty": "Medium",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_011": {
+  "topic": "gr4_ratio",
+  "kind": "workers-and-days",
+  "difficulty": "Hard",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_012": {
+  "topic": "gr4_ratio",
+  "kind": "workers-and-days",
+  "difficulty": "Medium",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_013": {
+  "topic": "gr4_ratio",
+  "kind": "workers-and-days",
+  "difficulty": "Hard",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_014": {
+  "topic": "gr4_ratio",
+  "kind": "share-in-ratio",
+  "difficulty": "Medium",
+  "board": "bar"
+ },
+ "G4_C_RATIO_015": {
+  "topic": "gr4_ratio",
+  "kind": "share-in-ratio",
+  "difficulty": "Hard",
+  "board": "bar"
+ },
+ "G4_C_RATIO_016": {
+  "topic": "gr4_ratio",
+  "kind": "share-in-ratio",
+  "difficulty": "Medium",
+  "board": "bar"
+ },
+ "G4_C_RATIO_017": {
+  "topic": "gr4_ratio",
+  "kind": "share-in-ratio",
+  "difficulty": "Hard",
+  "board": "bar"
+ },
+ "G4_C_RATIO_018": {
+  "topic": "gr4_ratio",
+  "kind": "ratio-and-difference",
+  "difficulty": "Hard",
+  "board": "bar"
+ },
+ "G4_C_RATIO_019": {
+  "topic": "gr4_ratio",
+  "kind": "ratio-and-difference",
+  "difficulty": "Medium",
+  "board": "bar"
+ },
+ "G4_C_RATIO_020": {
+  "topic": "gr4_ratio",
+  "kind": "ratio-and-difference",
+  "difficulty": "Hard",
+  "board": "bar"
+ },
+ "G4_C_RATIO_021": {
+  "topic": "gr4_ratio",
+  "kind": "ratio-and-difference",
+  "difficulty": "Hard",
+  "board": "bar"
+ },
+ "G4_C_RATIO_022": {
+  "topic": "gr4_ratio",
+  "kind": "recipe",
+  "difficulty": "Easy",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_023": {
+  "topic": "gr4_ratio",
+  "kind": "recipe",
+  "difficulty": "Medium",
+  "board": "ratio"
+ },
+ "G4_C_RATIO_024": {
+  "topic": "gr4_ratio",
+  "kind": "recipe",
+  "difficulty": "Medium",
+  "board": "ratio"
+ },
+ "G4_C_SEQUENCES_001": {
+  "topic": "gr4_sequences",
+  "kind": "next-equal-jumps",
+  "difficulty": "Easy",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_002": {
+  "topic": "gr4_sequences",
+  "kind": "next-equal-jumps",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_003": {
+  "topic": "gr4_sequences",
+  "kind": "next-equal-jumps",
+  "difficulty": "Easy",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_004": {
+  "topic": "gr4_sequences",
+  "kind": "next-equal-jumps",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_005": {
+  "topic": "gr4_sequences",
+  "kind": "next-growing-jumps",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_006": {
+  "topic": "gr4_sequences",
+  "kind": "next-growing-jumps",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_007": {
+  "topic": "gr4_sequences",
+  "kind": "next-growing-jumps",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_008": {
+  "topic": "gr4_sequences",
+  "kind": "next-growing-jumps",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_009": {
+  "topic": "gr4_sequences",
+  "kind": "next-growing-jumps",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_010": {
+  "topic": "gr4_sequences",
+  "kind": "next-growing-jumps",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_011": {
+  "topic": "gr4_sequences",
+  "kind": "next-growing-jumps",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_012": {
+  "topic": "gr4_sequences",
+  "kind": "far-term-equal-jumps",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_013": {
+  "topic": "gr4_sequences",
+  "kind": "far-term-equal-jumps",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_014": {
+  "topic": "gr4_sequences",
+  "kind": "far-term-equal-jumps",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_015": {
+  "topic": "gr4_sequences",
+  "kind": "far-term-equal-jumps",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_016": {
+  "topic": "gr4_sequences",
+  "kind": "far-term-equal-jumps",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_017": {
+  "topic": "gr4_sequences",
+  "kind": "far-term-equal-jumps",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_018": {
+  "topic": "gr4_sequences",
+  "kind": "far-term-equal-jumps",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_019": {
+  "topic": "gr4_sequences",
+  "kind": "far-term-changing-jumps",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_020": {
+  "topic": "gr4_sequences",
+  "kind": "far-term-changing-jumps",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_021": {
+  "topic": "gr4_sequences",
+  "kind": "far-term-changing-jumps",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_022": {
+  "topic": "gr4_sequences",
+  "kind": "far-term-changing-jumps",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_023": {
+  "topic": "gr4_sequences",
+  "kind": "far-term-changing-jumps",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_024": {
+  "topic": "gr4_sequences",
+  "kind": "missing-middle",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_025": {
+  "topic": "gr4_sequences",
+  "kind": "missing-middle",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_026": {
+  "topic": "gr4_sequences",
+  "kind": "missing-middle",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_027": {
+  "topic": "gr4_sequences",
+  "kind": "missing-middle",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_028": {
+  "topic": "gr4_sequences",
+  "kind": "missing-middle",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_029": {
+  "topic": "gr4_sequences",
+  "kind": "missing-middle",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_030": {
+  "topic": "gr4_sequences",
+  "kind": "sum-odd-numbers",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_031": {
+  "topic": "gr4_sequences",
+  "kind": "sum-evenly-spaced",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_032": {
+  "topic": "gr4_sequences",
+  "kind": "sum-evenly-spaced",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_033": {
+  "topic": "gr4_sequences",
+  "kind": "sum-odd-numbers",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_034": {
+  "topic": "gr4_sequences",
+  "kind": "sum-evenly-spaced",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_035": {
+  "topic": "gr4_sequences",
+  "kind": "sum-evenly-spaced",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_036": {
+  "topic": "gr4_sequences",
+  "kind": "next-multiplying",
+  "difficulty": "Easy",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_037": {
+  "topic": "gr4_sequences",
+  "kind": "next-multiplying",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_038": {
+  "topic": "gr4_sequences",
+  "kind": "next-multiplying",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_039": {
+  "topic": "gr4_sequences",
+  "kind": "next-multiplying",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_040": {
+  "topic": "gr4_sequences",
+  "kind": "next-multiplying",
+  "difficulty": "Easy",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_041": {
+  "topic": "gr4_sequences",
+  "kind": "how-many-numbers",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_042": {
+  "topic": "gr4_sequences",
+  "kind": "how-many-numbers",
+  "difficulty": "Medium",
+  "board": "sequence"
+ },
+ "G4_C_SEQUENCES_043": {
+  "topic": "gr4_sequences",
+  "kind": "how-many-numbers",
+  "difficulty": "Hard",
+  "board": "sequence"
+ },
+ "G4_C_TIME_001": {
+  "topic": "gr4_time",
+  "kind": "weekday-later-date",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_002": {
+  "topic": "gr4_time",
+  "kind": "weekday-later-date",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_003": {
+  "topic": "gr4_time",
+  "kind": "weekday-later-date",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_004": {
+  "topic": "gr4_time",
+  "kind": "weekday-later-date",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_005": {
+  "topic": "gr4_time",
+  "kind": "weekday-later-date",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_006": {
+  "topic": "gr4_time",
+  "kind": "weekday-later-date",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_007": {
+  "topic": "gr4_time",
+  "kind": "same-date-later-year",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_008": {
+  "topic": "gr4_time",
+  "kind": "same-date-later-year",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_009": {
+  "topic": "gr4_time",
+  "kind": "same-date-later-year",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_010": {
+  "topic": "gr4_time",
+  "kind": "same-date-later-year",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_011": {
+  "topic": "gr4_time",
+  "kind": "same-date-later-year",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_012": {
+  "topic": "gr4_time",
+  "kind": "weekday-count-in-month",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_013": {
+  "topic": "gr4_time",
+  "kind": "weekday-count-in-month",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_014": {
+  "topic": "gr4_time",
+  "kind": "weekday-count-in-month",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_015": {
+  "topic": "gr4_time",
+  "kind": "weekday-count-in-month",
+  "difficulty": "Easy",
+  "board": null
+ },
+ "G4_C_TIME_016": {
+  "topic": "gr4_time",
+  "kind": "arrival-time",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_017": {
+  "topic": "gr4_time",
+  "kind": "arrival-time",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_018": {
+  "topic": "gr4_time",
+  "kind": "arrival-time",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_019": {
+  "topic": "gr4_time",
+  "kind": "arrival-time",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_020": {
+  "topic": "gr4_time",
+  "kind": "arrival-time",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_021": {
+  "topic": "gr4_time",
+  "kind": "arrival-time",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_022": {
+  "topic": "gr4_time",
+  "kind": "duration",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_023": {
+  "topic": "gr4_time",
+  "kind": "duration",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_024": {
+  "topic": "gr4_time",
+  "kind": "duration",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_025": {
+  "topic": "gr4_time",
+  "kind": "duration",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_026": {
+  "topic": "gr4_time",
+  "kind": "duration",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_027": {
+  "topic": "gr4_time",
+  "kind": "fast-slow-clock",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_028": {
+  "topic": "gr4_time",
+  "kind": "fast-slow-clock",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_029": {
+  "topic": "gr4_time",
+  "kind": "fast-slow-clock",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_030": {
+  "topic": "gr4_time",
+  "kind": "fast-slow-clock",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_031": {
+  "topic": "gr4_time",
+  "kind": "fast-slow-clock",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_032": {
+  "topic": "gr4_time",
+  "kind": "together-again",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_033": {
+  "topic": "gr4_time",
+  "kind": "together-again",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_034": {
+  "topic": "gr4_time",
+  "kind": "together-again",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_035": {
+  "topic": "gr4_time",
+  "kind": "together-again",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_036": {
+  "topic": "gr4_time",
+  "kind": "together-again",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_037": {
+  "topic": "gr4_time",
+  "kind": "time-units",
+  "difficulty": "Easy",
+  "board": null
+ },
+ "G4_C_TIME_038": {
+  "topic": "gr4_time",
+  "kind": "time-units",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_039": {
+  "topic": "gr4_time",
+  "kind": "time-units",
+  "difficulty": "Easy",
+  "board": null
+ },
+ "G4_C_TIME_040": {
+  "topic": "gr4_time",
+  "kind": "time-units",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_041": {
+  "topic": "gr4_time",
+  "kind": "time-units",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_042": {
+  "topic": "gr4_time",
+  "kind": "24-hour-clock",
+  "difficulty": "Easy",
+  "board": null
+ },
+ "G4_C_TIME_043": {
+  "topic": "gr4_time",
+  "kind": "24-hour-clock",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_044": {
+  "topic": "gr4_time",
+  "kind": "24-hour-clock",
+  "difficulty": "Easy",
+  "board": null
+ },
+ "G4_C_TIME_045": {
+  "topic": "gr4_time",
+  "kind": "24-hour-clock",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_046": {
+  "topic": "gr4_time",
+  "kind": "date-after-days",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_047": {
+  "topic": "gr4_time",
+  "kind": "date-after-days",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_048": {
+  "topic": "gr4_time",
+  "kind": "date-after-days",
+  "difficulty": "Medium",
+  "board": null
+ },
+ "G4_C_TIME_049": {
+  "topic": "gr4_time",
+  "kind": "date-after-days",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_TIME_050": {
+  "topic": "gr4_time",
+  "kind": "date-after-days",
+  "difficulty": "Hard",
+  "board": null
+ },
+ "G4_C_UNITS_001": {
+  "topic": "gr4_units",
+  "kind": "three-units-into-one",
+  "difficulty": "Easy",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_002": {
+  "topic": "gr4_units",
+  "kind": "three-units-into-one",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_003": {
+  "topic": "gr4_units",
+  "kind": "three-units-into-one",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_004": {
+  "topic": "gr4_units",
+  "kind": "three-units-into-one",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_005": {
+  "topic": "gr4_units",
+  "kind": "three-units-into-one",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_006": {
+  "topic": "gr4_units",
+  "kind": "three-units-into-one",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_007": {
+  "topic": "gr4_units",
+  "kind": "three-units-into-one",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_008": {
+  "topic": "gr4_units",
+  "kind": "three-units-into-one",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_009": {
+  "topic": "gr4_units",
+  "kind": "mixed-to-decimal",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_010": {
+  "topic": "gr4_units",
+  "kind": "mixed-to-decimal",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_011": {
+  "topic": "gr4_units",
+  "kind": "mixed-to-decimal",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_012": {
+  "topic": "gr4_units",
+  "kind": "mixed-to-decimal",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_013": {
+  "topic": "gr4_units",
+  "kind": "mixed-to-decimal",
+  "difficulty": "Easy",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_014": {
+  "topic": "gr4_units",
+  "kind": "mixed-to-decimal",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_015": {
+  "topic": "gr4_units",
+  "kind": "decimal-to-small-unit",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_016": {
+  "topic": "gr4_units",
+  "kind": "decimal-to-small-unit",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_017": {
+  "topic": "gr4_units",
+  "kind": "decimal-to-small-unit",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_018": {
+  "topic": "gr4_units",
+  "kind": "decimal-to-small-unit",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_019": {
+  "topic": "gr4_units",
+  "kind": "decimal-to-small-unit",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_020": {
+  "topic": "gr4_units",
+  "kind": "containers",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_021": {
+  "topic": "gr4_units",
+  "kind": "containers",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_022": {
+  "topic": "gr4_units",
+  "kind": "containers",
+  "difficulty": "Easy",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_023": {
+  "topic": "gr4_units",
+  "kind": "containers",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_024": {
+  "topic": "gr4_units",
+  "kind": "containers",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_025": {
+  "topic": "gr4_units",
+  "kind": "containers",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_026": {
+  "topic": "gr4_units",
+  "kind": "add-mixed-lengths",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_027": {
+  "topic": "gr4_units",
+  "kind": "add-mixed-lengths",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_028": {
+  "topic": "gr4_units",
+  "kind": "add-mixed-lengths",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_029": {
+  "topic": "gr4_units",
+  "kind": "add-mixed-lengths",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_030": {
+  "topic": "gr4_units",
+  "kind": "add-mixed-lengths",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_031": {
+  "topic": "gr4_units",
+  "kind": "equal-groups",
+  "difficulty": "Medium",
+  "board": "bar"
+ },
+ "G4_C_UNITS_032": {
+  "topic": "gr4_units",
+  "kind": "equal-groups",
+  "difficulty": "Medium",
+  "board": "bar"
+ },
+ "G4_C_UNITS_033": {
+  "topic": "gr4_units",
+  "kind": "equal-groups",
+  "difficulty": "Hard",
+  "board": "bar"
+ },
+ "G4_C_UNITS_034": {
+  "topic": "gr4_units",
+  "kind": "equal-groups",
+  "difficulty": "Medium",
+  "board": "bar"
+ },
+ "G4_C_UNITS_035": {
+  "topic": "gr4_units",
+  "kind": "container-then-share",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_036": {
+  "topic": "gr4_units",
+  "kind": "container-then-share",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_037": {
+  "topic": "gr4_units",
+  "kind": "container-then-share",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_038": {
+  "topic": "gr4_units",
+  "kind": "container-then-share",
+  "difficulty": "Medium",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_039": {
+  "topic": "gr4_units",
+  "kind": "stack-of-sheets",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_040": {
+  "topic": "gr4_units",
+  "kind": "stack-of-sheets",
+  "difficulty": "Hard",
+  "board": "ladder"
+ },
+ "G4_C_UNITS_041": {
+  "topic": "gr4_units",
+  "kind": "stack-of-sheets",
+  "difficulty": "Medium",
+  "board": "ladder"
+ }
+}
