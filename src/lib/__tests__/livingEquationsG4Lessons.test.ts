@@ -8,7 +8,8 @@
  * scripts/teach/gen/g4_gr4_equations_hand_*.py and checked by scripts/teach/validate.py, before
  * the working it already had. Nothing here changes the board.
  *
- * With Grade 4 open (LIVING_GRADES=5,4) this pins, for every one of them:
+ * With Grade 4 open (LIVING_GRADES=5,4) this pins, for every one of them the Grade 4 gate does
+ * not refuse (GATED lists those it does):
  *   - the equations board serves it, from the lesson's own equation line, through the borrowed
  *     Grade 5 equations chapter;
  *   - the scene passes sceneProblems() with nothing found;
@@ -29,7 +30,8 @@ import path from 'path';
 import { describe, expect, it } from 'vitest';
 import { teachFor } from '@/lib/teach/lookup';
 import type { TeachBeat } from '@/lib/teach/types';
-import { boardOf, livingLessonWithChapter } from '@/lib/living/registry';
+import { boardOf, livingLessonInChapter, livingLessonWithChapter } from '@/lib/living/registry';
+import { g4GateProblems } from '@/lib/living/g4Gate';
 import { DEFAULT_LIVING_GRADES } from '@/lib/living/grades';
 import { evaluate, solveLinear } from '@/lib/living/equation';
 import { keyedIs, numbersIn, close } from '@/lib/living/lessonParts';
@@ -78,9 +80,24 @@ const ADDED: Record<string, { equation: string; value: number; ends: 'keyed' | '
   Q_CH14_025: { equation: '(m − 1) + m + (m + 1) = 36', value: 12, ends: 'hand-back' },
 };
 
-/** Grade 4 equations questions the equations board served before these lessons, and after. */
-const SERVED_BEFORE = 79;
-const SERVED_AFTER = 109;
+/**
+ * Lessons above that the Grade 4 gate (src/lib/living/g4Gate.ts, 1 Jan 2027) now refuses, with
+ * why: their working shows a negative number, or the scene hands back after one step. Each still
+ * gets a true scene without the gate; for Grade 4 the ordinary lesson plays instead.
+ */
+const GATED: Record<string, string> = {
+  G4A_EQUATIONS_008: 'negative number shown',
+  G4A_EQUATIONS_016: 'negative number shown',
+  G4A_EQUATIONS_025: 'negative number shown',
+  PYQ_2016_Q07: 'hand-back after 1 step',
+};
+
+/**
+ * Grade 4 equations questions the equations board serves besides the lessons above (79 before the
+ * gate; it refused 6 of them), and in all (109 before the gate, 99 with it).
+ */
+const SERVED_BEFORE = 73;
+const SERVED_AFTER = 99;
 
 const FORBIDDEN = /\b(wrong|incorrect|failed|fail|error)\b/i;
 
@@ -139,8 +156,25 @@ describe('Grade 4 equations lessons that write their equation', () => {
     }
   });
 
+  it('the gated ones still get a true scene without the Grade 4 gate, and none with it', () => {
+    for (const [id, why] of Object.entries(GATED)) {
+      expect(ADDED[id], id).toBeDefined();
+      const beats = beatsOf(id);
+      const keyed = keyedOf(rowOf(id));
+      expect(livingLessonWithChapter(NODE, id, beats, keyed, OPEN), id).toBeNull();
+      const ungated = livingLessonInChapter('gr5_equations', id, beats, keyed);
+      expect(ungated, id).not.toBeNull();
+      if (!ungated) continue;
+      expect(boardOf(ungated.scene)?.problems(ungated.scene), id).toEqual([]);
+      const problems = g4GateProblems(ungated, beats);
+      expect(problems.length, id).toBeGreaterThan(0);
+      expect(problems.join(' '), id).toContain(why.split(' after')[0]);
+    }
+  });
+
   it('with LIVING_GRADES=5,4 the equations board serves each from its equation, truthfully', () => {
     for (const [id, { equation, value, ends }] of Object.entries(ADDED)) {
+      if (GATED[id]) continue;
       const beats = beatsOf(id);
       const keyed = keyedOf(rowOf(id));
       const found = livingLessonWithChapter(NODE, id, beats, keyed, OPEN);
@@ -189,7 +223,7 @@ describe('Grade 4 equations lessons that write their equation', () => {
       }
     }
     expect(served).toBeGreaterThanOrEqual(SERVED_AFTER);
-    expect(served - Object.keys(ADDED).length).toBe(SERVED_BEFORE);
+    expect(served - (Object.keys(ADDED).length - Object.keys(GATED).length)).toBe(SERVED_BEFORE);
   });
 
   it('with the default switches, none of them is served', () => {
