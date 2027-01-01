@@ -576,8 +576,13 @@ def clue_number(num, order, diff, extra=None):
     if extra:
         i, j, k = extra
         sw3 = dict(dig)
-        sw3[i] = dig[j] - k if dig[j] - k >= 0 else dig[j] + k + 1
-        cands.insert(1, (ind(int("".join(str(sw3[x]) for x in range(nd - 1, -1, -1)))), "The %s digit is %d more than the %s digit, not less." % (PLACE[i], k, PLACE[j])))
+        if dig[j] - k >= 0:
+            sw3[i] = dig[j] - k
+            note3 = "The %s digit is %d more than the %s digit, not less." % (PLACE[i], k, PLACE[j])
+        else:
+            sw3[i] = dig[j] + k + 1
+            note3 = "The %s digit is exactly %d more than the %s digit: %d + %d = %d." % (PLACE[i], k, PLACE[j], dig[j], k, dig[j] + k)
+        cands.insert(1, (ind(int("".join(str(sw3[x]) for x in range(nd - 1, -1, -1)))), note3))
     wrong = distinct(ind(num), cands)
     hints = ["Draw %d empty seats and name them from the right: ones, tens, hundreds, and so on." % nd,
              "The greatest place is the seat furthest to the left; the least place is the ones.",
