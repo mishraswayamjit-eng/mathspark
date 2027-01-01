@@ -101,12 +101,26 @@ export function isFocusPath(pathname: string): boolean {
 }
 
 /**
+ * True on a test's results, `/test/<testId>/results`. The test is graded there (the
+ * page sends a child whose test is still open back to it), so its review may offer
+ * "Ask Sparky"; the running test itself never does.
+ */
+export function isTestResultsPath(pathname: string): boolean {
+  const test = segmentsAfter(pathname, '/test/');
+  return !!test && test.length === 2 && test[0] !== 'history' && test[1] === 'results';
+}
+
+/**
  * Where the Sparky chat widget (its floating button on phones, and the
  * "Ask Sparky" item in the tablet rail and laptop sidebar) is not offered:
  * wherever the app chrome is hidden, and on the full chat page itself.
+ * The one screen without chrome that keeps the widget is a test's results
+ * (isTestResultsPath), for the review's "Ask Sparky" buttons; it shows no
+ * floating button there (SparkyWidget).
  * The widget also needs a signed-in child; that check stays with the caller.
  */
 export function isSparkyWidgetHidden(pathname: string): boolean {
+  if (isTestResultsPath(pathname)) return false;
   return isAppChromeHidden(pathname) || pathname === '/chat' || pathname.startsWith('/chat/');
 }
 
