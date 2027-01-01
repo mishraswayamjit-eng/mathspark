@@ -20,6 +20,7 @@ export default function FlashcardsPage() {
   const [stats, setStats] = useState<FlashcardStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   // The child's grade comes from the student the app shell loaded; the grade
   // stored on the device is only a fallback (it can be missing or another child's).
   const { student } = useStudent();
@@ -33,9 +34,13 @@ export default function FlashcardsPage() {
       : (localStorage.getItem('mathspark_student_grade') || '4');
     if (!sid) { router.replace('/start'); return; }
 
+    let live = true;
+    setLoading(true);
+    setFetchError(false);
     fetch(`/api/flashcards?grade=${grade}`)
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`flashcards ${r.status}`); return r.json(); })
       .then((data) => {
+        if (!live) return;
         setDecks(data.decks ?? []);
         setStats(data.stats ?? null);
         // Cache due count for BottomNav badge
@@ -44,10 +49,14 @@ export default function FlashcardsPage() {
           try { localStorage.setItem('mathspark_cards_due', String(dueDeck.dueCount)); } catch {}
         }
       })
-      .catch((err) => { logError('[fetch]', err); setFetchError(true); })
-      .finally(() => setLoading(false));
+      .catch((err) => {
+        logError('[flashcards] fetch', err);
+        if (live) setFetchError(true);
+      })
+      .finally(() => { if (live) setLoading(false); });
+    return () => { live = false; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [attempt]);
 
   const openDeck = useCallback((deckId: string, mode: string = 'classic') => {
     router.push(`/flashcards/session?deck=${deckId}&mode=${mode}`);
@@ -70,7 +79,7 @@ export default function FlashcardsPage() {
           loading={loading}
           fetchError={fetchError}
           onOpen={openDeck}
-          onRetry={() => window.location.reload()}
+          onRetry={() => setAttempt((n) => n + 1)}
         />
       </div>
     </WidePage>
