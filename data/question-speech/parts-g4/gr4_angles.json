@@ -2064,7 +2064,7 @@
  "G4D_ANGLES_064": {
   "q": "Through how many degrees does the minute hand of a clock turn in 900 seconds?",
   "options": [
-   "180 degrees",
+   "7.5 degrees",
    "90 degrees",
    "450 degrees",
    "96 degrees"
@@ -2084,7 +2084,7 @@
   "q": "Through how many degrees does the minute hand of a clock turn in 45 minutes?",
   "options": [
    "22.5 degrees",
-   "300 degrees",
+   "90 degrees",
    "270 degrees",
    "276 degrees"
   ],

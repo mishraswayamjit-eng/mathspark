@@ -7,18 +7,24 @@ from fractions import Fraction as F
 from itertools import combinations
 
 from g4c_kit import missing_lesson, parts_lesson
-from g4c_lib import (ANS, ASK, B, Bad, FIG, G, MARK, NOTE, STRIKE, W, ask_order, deg, fx, generate, item, pick,
-                     terminating)
+from g4c_lib import (ANS, ASK, B, Bad, FIG, G, MARK, NOTE, STRIKE, W, ask_order, check_it, check_sum, deg, from_text, fx,
+                     generate, item, pick, slip, terminating)
 
 NODE = "gr4_triangles"
 TRI_PTS = [[5.0, 0.0], [0.0, 2.89], [10.0, 2.89]]
 
 
 def off10(x, avoid):
+    """A nearby number (10 or 20 away): its note must be a "Check it" sum for that number."""
     for c in (x + 10, x - 10, x + 20, x - 20):
         if c > 0 and c not in avoid:
             return c
     raise Bad("slip")
+
+
+def parts_made(total, n, p):
+    """The arithmetic for p of n equal parts of total: "180 ÷ 6" or "180 ÷ 6 × 3"."""
+    return "%s ÷ %d" % (fx(total), n) if p == 1 else "%s ÷ %d × %d" % (fx(total), n, p)
 
 
 def cm(v, unit="cm"):
@@ -52,9 +58,9 @@ def third_angle(r, i):
         raise Bad("shape")
     check = next(F(v, 2) for v in range(1, 361) if s + F(v, 2) == 180)
     text = pick(("third", i), THIRD_STORIES).format(a=deg(a), b=deg(b))
-    slips = [(deg(s), "%s is the two angles added together. Take that away from 180° to find the third angle." % deg(s)),
-             (deg(360 - s), "%s comes from using 360°. The three angles of a triangle add up to 180°." % deg(360 - s)),
-             (deg(off10(x, {s, 360 - s})), "This comes from a slip in the subtraction. Check by adding: %s + %s + %s = 180." % (fx(a), fx(b), fx(x)))]
+    slips = [slip("%s + %s" % (fx(a), fx(b)), "That is the two angles added together: {sum}. Take that away from 180 to find the third angle.", deg),
+             slip("360 − %s" % fx(s), "That uses 360: {sum}. The three angles of a triangle add up to 180°.", deg),
+             check_sum(deg, off10(x, {s, 360 - s}), [a, b], 180, "Take %s away from 180 again." % fx(s))]
     fig = {"kind": "triangle", "shape": "scalene", "angles": {"a": "?", "b": deg(a), "c": deg(b)}}
     final = {"kind": "triangle", "shape": "scalene", "angles": {"a": deg(x), "b": deg(a), "c": deg(b)}}
     beats, got = missing_lesson(
@@ -104,17 +110,19 @@ def ratio_tri(r, i):
     check = F(180) * parts[want] / n
     rtxt = " : ".join(str(p) for p in parts)
     text = pick(("rts", i), RATIO_STORIES).format(r=rtxt, w=want_word)
-    other = one * (min(parts) if want_word == "largest" else max(parts))
-    other_note = "That is the %s angle. The question asks for the %s one." % ("smallest" if want_word == "largest" else "largest", want_word)
+    op = min(parts) if want_word == "largest" else max(parts)
+    other = one * op
+    other_slip = lambda: slip(parts_made(180, n, op), "That is the %s angle: {sum}. The question asks for the %s one." % ("smallest" if want_word == "largest" else "largest", want_word), deg)
     if other == one:
-        other = one * sorted(parts)[1]
-        other_note = "That is the middle angle. The question asks for the %s one." % want_word
+        op = sorted(parts)[1]
+        other = one * op
+        other_slip = lambda: slip(parts_made(180, n, op), "That is the middle angle: {sum}. The question asks for the %s one." % want_word, deg)
     if other == one or other == ans:
         other = F(180, 3)
-        other_note = "This shares 180° equally among the 3 angles. They are not equal: they are in the ratio %s." % " : ".join(str(p) for p in parts)
-    slips = [(deg(one), "%s is only 1 part (180° ÷ %d). The %s angle has %d part%s." % (deg(one), n, want_word, parts[want], "" if parts[want] == 1 else "s")),
-             (deg(other), other_note),
-             (deg(F(360, n) * parts[want]), "This comes from sharing 360°. The angles of a triangle add up to 180°.")]
+        other_slip = lambda: slip("180 ÷ 3", "That shares 180 equally among the 3 angles: {sum}. They are not all equal: they are in the ratio %s." % " : ".join(str(p) for p in parts), deg)
+    slips = [slip("180 ÷ %d" % n, "That is only 1 part: {sum}. The %s angle has %d part%s." % (want_word, parts[want], "" if parts[want] == 1 else "s"), deg),
+             other_slip(),
+             slip(parts_made(360, n, parts[want]), "That shares 360: {sum}. The angles of a triangle add up to 180°.", deg)]
     corners = ["%d part%s" % (p, "" if p == 1 else "s") for p in parts]
     fig = {"kind": "polygon", "points": TRI_PTS, "corners": corners}
     final = {"kind": "polygon", "points": TRI_PTS, "corners": [deg(one * p) for p in parts]}
@@ -152,10 +160,10 @@ def iso_base(r, i):
         "An isosceles triangle has a vertex angle of {v}. How big is each base angle?",
         "A roof frame is an isosceles triangle. The angle at the top, between the two equal sloping sides, is {v}. What is each angle at the bottom?",
     ]).format(v=deg(v))
-    slips = [(deg(left), "%s is both base angles together. Each base angle is half of it." % deg(left)),
-             (deg(v), "That is the vertex angle itself. The two base angles share what is left of 180°."),
-             (deg((180 - v / 2)) if (180 - v / 2) != x else deg(x + 10),
-              "This halves the vertex angle and takes that from 180°. Take the whole vertex angle from 180° first, then halve what is left.")]
+    assert 180 - v / 2 != x
+    slips = [slip("180 − %s" % fx(v), "That is both base angles together: {sum}. Each base angle is half of it.", deg),
+             from_text(deg(v), "%s is the vertex angle itself. The two base angles share what is left of 180°." % deg(v)),
+             slip("180 − %s ÷ 2" % fx(v), "That halves the vertex angle and takes that from 180: {sum}. Take the whole vertex angle from 180° first, then halve what is left.", deg)]
     if len({s[0] for s in slips} | {deg(x)}) != 4:
         raise Bad("dup")
     halves = []
@@ -204,9 +212,9 @@ def iso_vertex(r, i):
         "In an isosceles triangle, the two base angles are {b} each. What is the vertex angle?",
         "A slice of cake is shaped like an isosceles triangle. Its two equal corners are {b} each. How big is the third corner?",
     ]).format(b=deg(b))
-    slips = [(deg(180 - b), "This takes away only one base angle. There are two equal angles of %s." % deg(b)),
-             (deg(2 * b), "%s is the two equal angles together. The third angle is what is left of 180°." % deg(2 * b)),
-             (deg(off10(x, {180 - b, 2 * b})), "This comes from a slip in the subtraction. Check: %s + %s + %s = 180." % (fx(b), fx(b), fx(x)))]
+    slips = [slip("180 − %s" % fx(b), "That takes away only one base angle: {sum}. There are two equal angles of %s." % deg(b), deg),
+             slip("%s + %s" % (fx(b), fx(b)), "That is the two equal angles together: {sum}. The third angle is what is left of 180°.", deg),
+             check_sum(deg, off10(x, {180 - b, 2 * b}), [b, b], 180, "Take %s away from 180 again." % fx(2 * b))]
     fig = {"kind": "triangle", "shape": "isosceles", "angles": {"a": "?", "b": deg(b), "c": deg(b)}}
     final = {"kind": "triangle", "shape": "isosceles", "angles": {"a": deg(x), "b": deg(b), "c": deg(b)}}
     beats, got = missing_lesson(
@@ -244,9 +252,9 @@ def right_tri(r, i):
         "One angle of a right-angled triangle is {a}. What is the third angle?",
         "A ladder leans against a wall, and the wall, the ground and the ladder make a right-angled triangle. The ladder makes an angle of {a} with the ground. What angle does it make with the wall?",
     ]).format(a=deg(a))
-    slips = [(deg(180 - a), "This forgets the right angle. The triangle also has a 90° angle."),
-             (deg(s), "%s is the right angle and the given angle together. Take that from 180°." % deg(s)),
-             (deg(off10(x, {180 - a, s})), "This comes from a slip in the subtraction. Check: 90 + %s + %s = 180." % (fx(a), fx(x)))]
+    slips = [slip("180 − %s" % fx(a), "That forgets the right angle: {sum}. The triangle also has a 90° angle.", deg),
+             slip("90 + %s" % fx(a), "That is the right angle and the given angle together: {sum}. Take that from 180°.", deg),
+             check_sum(deg, off10(x, {180 - a, s}), [90, a], 180, "Take %s away from 180 again." % fx(s))]
     fig = {"kind": "polygon", "points": [[0, 0], [0, 7.5], [10, 7.5]], "rightAngles": [1], "corners": ["?", "90°", deg(a)]}
     final = {"kind": "polygon", "points": [[0, 0], [0, 7.5], [10, 7.5]], "rightAngles": [1], "corners": [deg(x), "90°", deg(a)]}
     beats, got = missing_lesson(
@@ -284,9 +292,11 @@ def iso_which(r, i):
         raise Bad("overlap")
     check = next(F(k, 2) for k in range(1, 361) if g + 2 * F(k, 2) == 180)
     text = "One angle of an isosceles triangle is %s. Which of these can be another angle of the same triangle?" % deg(g)
-    slips = [(deg(180 - g), "%s is both equal angles together when %s is the odd angle. Each of them is half of it." % (deg(180 - g), deg(g))),
-             (deg(90 - g), "%s is 90° − %s. That would need a right angle, and then no two angles would be equal." % (deg(90 - g), deg(g))),
-             (deg(wrongs[2]), "This does not fit. Try %s as one of the equal angles, then as the odd angle: the other angles are %s or %s." % (deg(g), deg(t1), deg(tw)))]
+    assert wrongs[2] == g / 2
+    slips = [slip("180 − %s" % fx(g), "That is both equal angles together when %s is the odd angle: {sum}. Each of them is half of it." % deg(g), deg),
+             slip("90 − %s" % fx(g), "That takes %s from 90: {sum}. That would need a right angle, and then no two angles would be equal." % deg(g), deg),
+             slip("%s ÷ 2" % fx(g), "That halves %s: {sum}. Halving does not give another angle here. Try %s as one of the equal angles, then as the odd angle: the other angles are %s or %s." % (
+                 deg(g), deg(g), deg(t1), deg(tw)), deg)]
 
     def lesson(options):
         half_line = "%s ÷ 2 = %s" % (fx(180 - g), fx(tw))
@@ -335,10 +345,10 @@ def equi(r, i):
             "A wire {p} cm long is bent to make an equilateral triangle, with nothing left over. How long is each side?",
         ]).format(p=p)
         ans, check = F(s), F(p, 3)
-        slips = [(cm(F(p, 2)), "This shares the perimeter among 2 sides. A triangle has 3 sides."),
-                 (cm(3 * p), "This multiplies by 3. One side must be shorter than the whole way round."),
-                 (cm(F(p, 4)), "This shares the perimeter among 4 sides, as for a square. A triangle has 3.") if p % 4 == 0
-                 else (cm(s + 3), "This is not a third of %d. Check that 3 sides of the answer make %d cm." % (p, p))]
+        slips = [slip("%d ÷ 2" % p, "That shares the perimeter among 2 sides: {sum}. A triangle has 3 sides.", cm),
+                 slip("%d × 3" % p, "That multiplies by 3: {sum}. One side must be shorter than the whole way round.", cm),
+                 slip("%d ÷ 4" % p, "That shares the perimeter among 4 sides, as for a square: {sum}. A triangle has 3.", cm) if p % 4 == 0
+                 else check_it(cm(s + 3), "Check it: 3 × %d = %d, not %d." % (s + 3, 3 * (s + 3), p))]
         ch, ai = ask_order("eqb%d" % i, "%d ÷ 3" % p, ["%d × 3" % p, "%d ÷ 2" % p])
         beats = [
             B("The perimeter of an equilateral triangle is %d centimetres. How long is each side?" % p,
@@ -365,9 +375,9 @@ def equi(r, i):
             "Riya places two equilateral tiles of side {s} cm so that they share one full side, making a rhombus. What is the perimeter of the rhombus?",
         ]).format(s=s)
         ans, check = F(p), F(2 * 3 * s - 2 * s)
-        slips = [(cm(6 * s), "%d cm is the two triangles' perimeters added. The shared side is inside the shape and is not part of the edge." % (6 * s)),
-                 (cm(5 * s), "This takes away the shared side only once. It is lost from both triangles, so take it away twice."),
-                 (cm(3 * s), "%d cm is the perimeter of one triangle only." % (3 * s))]
+        slips = [slip("3 × %d + 3 × %d" % (s, s), "That is the two triangles' perimeters added: {sum}. The shared side is inside the shape and is not part of the edge.", cm),
+                 slip("3 × %d + 3 × %d − %d" % (s, s, s), "That takes away the shared side only once: {sum}. It is lost from both triangles, so take it away twice.", cm),
+                 slip("3 × %d" % s, "That is the perimeter of one triangle only: {sum}.", cm)]
         ch, ai = ask_order("eqj%d" % i, "4 sides", ["6 sides", "5 sides"])
         beats = [
             B("Two equilateral triangles with sides of %d centimetres are joined along one side. We want the perimeter of the new shape." % s,
@@ -397,9 +407,10 @@ def equi(r, i):
             "A wire is bent into a square of side {a} cm. The same wire is then bent into an equilateral triangle. How long is each side of the triangle?",
         ]).format(a=a)
         ans, check = F(s), F(4 * a, 3)
-        slips = [(cm(p), "%d cm is the whole perimeter. The triangle shares it among its 3 sides." % p),
-                 (cm(a), "That is the side of the square. The triangle has fewer sides, so each side is longer."),
-                 (cm(F(3 * a, 4)) if (3 * a) % 4 == 0 else cm(s + 2), "This does not give the same perimeter: check that 3 sides of the answer make %d cm." % p)]
+        slips = [slip("4 × %d" % a, "That is the whole perimeter: {sum}. The triangle shares it among its 3 sides.", cm),
+                 from_text(cm(a), "%d cm is the side of the square. The triangle has fewer sides, so each side is longer." % a),
+                 slip("3 × %d ÷ 4" % a, "That swaps the 3 and the 4: {sum}. The square's perimeter is 4 × %d = %d, and the triangle shares it among 3 sides." % (a, p), cm)
+                 if (3 * a) % 4 == 0 else check_it(cm(s + 2), "Check it: 3 × %d = %d, not %d." % (s + 2, 3 * (s + 2), p))]
         ch, ai = ask_order("eqs%d" % i, "%d ÷ 3" % p, ["%d ÷ 4" % p, "3 × %d" % a])
         beats = [
             B("An equilateral triangle has the same perimeter as a square of side %d centimetres. What is the side of the triangle?" % a,
@@ -439,9 +450,10 @@ def iso_perim(r, i):
         ]).format(e=e, b=b)
         u = "m" if "garden" in text else "cm"
         ans, check = F(p), F(e + e + b)
-        slips = [(cm(e + b, u), "This adds one equal side and the third side. The equal side is there twice."),
-                 (cm(2 * b + e, u), "This doubles the other side. The %d is the side that comes twice." % e),
-                 (cm(3 * e, u), "This takes all three sides as %d. The third side is %d." % (e, b))]
+        show = lambda v: cm(v, u)
+        slips = [slip("%d + %d" % (e, b), "That adds one equal side and the third side: {sum}. The equal side is there twice.", show),
+                 slip("%d + %d + %d" % (e, b, b), "That doubles the other side: {sum}. The %d is the side that comes twice." % e, show),
+                 slip("%d + %d + %d" % (e, e, e), "That takes all three sides as %d: {sum}. The third side is %d." % (e, b), show)]
         ch, ai = ask_order("ipf%d" % i, "%d, %d and %d" % (e, e, b), ["%d, %d and %d" % (e, b, b), "just %d and %d" % (e, b)])
         w = UNIT_WORD[u]
         beats = [
@@ -467,9 +479,13 @@ def iso_perim(r, i):
             "An isosceles triangle has a perimeter of {p} cm and a base of {b} cm. The other two sides are equal. How long is each of them?",
         ]).format(p=p, b=b)
         ans, check = F(e), F(p - b, 2)
-        slips = [(cm(p - b), "%d cm is both equal sides together. Each one is half of it." % (p - b)),
-                 (cm(F(p, 3)) if p % 3 == 0 and F(p, 3) != e else cm(e + 3), "This shares the perimeter among 3 equal sides. Only two sides are equal here."),
-                 (cm(F(p, 2)) if p % 2 == 0 else cm(e + 5), "This halves the whole perimeter without taking away the base first.")]
+        def side_check(v):
+            return check_it(cm(v), "Check it: %d + %d + %d = %d, not %d." % (v, v, b, 2 * v + b, p))
+        slips = [slip("%d − %d" % (p, b), "That is both equal sides together: {sum}. Each one is half of it.", cm),
+                 slip("%d ÷ 3" % p, "That shares the perimeter among 3 equal sides: {sum}. Only two sides are equal here.", cm)
+                 if p % 3 == 0 and F(p, 3) != e else side_check(e + 3),
+                 slip("%d ÷ 2" % p, "That halves the whole perimeter without taking away the base first: {sum}.", cm)
+                 if p % 2 == 0 else side_check(e + 5)]
         ch, ai = ask_order("ips%d" % i, "%d − %d = %d" % (p, b, p - b), ["%d + %d = %d" % (p, b, p + b), "%d ÷ 3" % p])
         beats = [
             B("An isosceles triangle has a perimeter of %d centimetres, and its base is %d. How long is each equal side?" % (p, b),
@@ -495,9 +511,10 @@ def iso_perim(r, i):
             "A wire {p} cm long is bent into an isosceles triangle whose two equal sides are {e} cm each. How long is the third side?",
         ]).format(p=p, e=e)
         ans, check = F(b), F(p - e - e)
-        slips = [(cm(p - e), "This takes away only one equal side. There are two sides of %d cm." % e),
-                 (cm(2 * e), "%d cm is the two equal sides together. The third side is what is left of %d cm." % (2 * e, p)),
-                 (cm(b + 10) if b + 10 not in (p - e, 2 * e) else cm(b + 1), "This comes from a slip in the subtraction. Check: %d + %d + %d = %d." % (e, e, b, p))]
+        v = b + 10 if b + 10 not in (p - e, 2 * e) else b + 1
+        slips = [slip("%d − %d" % (p, e), "That takes away only one equal side: {sum}. There are two sides of %d cm." % e, cm),
+                 slip("%d + %d" % (e, e), "That is the two equal sides together: {sum}. The third side is what is left of %d cm." % p, cm),
+                 check_sum(cm, v, [e, e], p, "Take %d away from %d again." % (2 * e, p))]
         ch, ai = ask_order("ipb%d" % i, "%d + %d = %d" % (e, e, 2 * e), ["just %d" % e, "%d × 3 = %d" % (e, 3 * e)])
         beats = [
             B("An isosceles triangle has a perimeter of %d centimetres. Each equal side is %d. How long is the third side?" % (p, e),
@@ -536,9 +553,12 @@ def tri_area(r, i):
         ]).format(b=b, h=h)
         u = "m" if "sail" in text else "cm"
         ans, check = A, F(b, 2) * h
-        slips = [(sq(b * h, u), "%d is the rectangle round the triangle. The triangle is only half of it." % (b * h)),
-                 (sq(b + h, u), "This adds the base and the height. Area needs base × height, then half."),
-                 (sq(F(b + h, 2), u) if F(b + h, 2) != A and (b + h) % 2 == 0 else sq(A + 10, u), "This is not half of base × height. Multiply %d × %d first, then halve." % (b, h))]
+        show = lambda v: sq(v, u)
+        slips = [slip("%d × %d" % (b, h), "That is the rectangle round the triangle: {sum}. The triangle is only half of it.", show),
+                 slip("%d + %d" % (b, h), "That adds the base and the height: {sum}. Area needs base × height, then half.", show),
+                 slip("(%d + %d) ÷ 2" % (b, h), "That adds the base and the height, then halves: {sum}. Multiply %d × %d first, then halve." % (b, h), show)
+                 if F(b + h, 2) != A and (b + h) % 2 == 0 else
+                 check_it(show(A + 10), "Check it: %s × 2 = %s, not %d × %d = %d." % (fx(A + 10), fx(2 * (A + 10)), b, h, b * h))]
         ch, ai = ask_order("tab%d" % i, "half of it", ["all of it", "a quarter of it"])
         w = UNIT_WORD[u]
         beats = [
@@ -565,9 +585,10 @@ def tri_area(r, i):
             "A set square is a right-angled triangle. The two edges that meet at the right angle are {b} cm and {h} cm long. What is its area?",
         ]).format(b=b, h=h)
         ans, check = A, F(h, 2) * b
-        slips = [(sq(b * h), "%d sq cm is the rectangle made by two of these triangles. One triangle is half." % (b * h)),
-                 (sq(b + h), "This adds the two sides. For area, multiply them and then halve."),
-                 (sq(2 * b * h) if 2 * b * h != A else sq(A + 4), "This doubles instead of halving. The triangle is half of the rectangle.")]
+        assert 2 * b * h != A
+        slips = [slip("%d × %d" % (b, h), "That is the rectangle made by two of these triangles: {sum}. One triangle is half.", sq),
+                 slip("%d + %d" % (b, h), "That adds the two sides: {sum}. For area, multiply them and then halve.", sq),
+                 slip("%d × %d × 2" % (b, h), "That doubles instead of halving: {sum}. The triangle is half of the rectangle.", sq)]
         ch, ai = ask_order("tal%d" % i, "%d × %d = %d" % (b, h, b * h), ["%d + %d = %d" % (b, h, b + h), "%d − %d" % (max(b, h), min(b, h))])
         ch2, ai2 = ask_order("tam%d" % i, "half of %d" % (b * h), ["%d" % (b * h), "twice %d" % (b * h)])
         beats = [
@@ -596,9 +617,12 @@ def tri_area(r, i):
         ]).format(A=fx(A), b=b)
         ans, check = F(h), 2 * A / b
         q = A / b
-        slips = [(cm(q) if terminating(q) and q != h else cm(h + 2), "This divides the area by the base but forgets the half: base × height is twice the area."),
-                 (cm(2 * A), "%s is the rectangle round the triangle, base × height. Divide it by the base." % fx(2 * A)),
-                 (cm(A - b) if A - b > 0 and A - b != h else cm(h + 5), "This takes the base away from the area. Area and length cannot be subtracted.")]
+        assert terminating(q) and q != h
+        slips = [slip("%s ÷ %d" % (fx(A), b), "That divides the area by the base but forgets the half: {sum}. Base × height is twice the area.", cm),
+                 slip("%s × 2" % fx(A), "That is the rectangle round the triangle, base × height: {sum}. Divide it by the base.", cm),
+                 slip("%s − %d" % (fx(A), b), "That takes the base away from the area: {sum}. Area and length cannot be subtracted.", cm)
+                 if A - b > 0 and A - b != h else
+                 check_it(cm(h + 5), "Check it: %d × %d ÷ 2 = %s, not %s." % (b, h + 5, fx(F(b * (h + 5), 2)), fx(A)))]
         ch, ai = ask_order("tak%d" % i, "%s × 2 = %s" % (fx(A), fx(2 * A)), ["%s ÷ 2" % fx(A), "%s − %d" % (fx(A), b)])
         beats = [
             B("A triangle has an area of %s square centimetres and a base of %d. What is its height?" % (fx(A), b),
@@ -717,13 +741,16 @@ def sticks(r, i):
     for v in [4, n + 1, n - 1, 3, 2, 1, 0]:
         if v == n or v < 0 or v > 4 or str(v) in [x[0] for x in slips]:
             continue
+        extra = abs(v - n)
+        picks_word = "%d pick%s" % (extra, "" if extra == 1 else "s")
         if v == 4:
-            note = "There are 4 ways to pick 3 sticks, but not every pick closes into a triangle. Test each one."
+            slips.append(slip("%d + %d" % (n, extra), "That counts all 4 ways to pick 3 sticks, even the %s that do%s not pass the test: {sum}. Not every pick closes into a triangle." % (
+                picks_word, "es" if extra == 1 else ""), str))
         elif v > n:
-            note = "This counts a pick that fails the test, where the two short sticks only equal or fall short of the long one."
+            slips.append(slip("%d + %d" % (n, extra), "That also counts %s that do%s not pass the test, where the two short sticks only equal or fall short of the long one: {sum}." % (
+                picks_word, "es" if extra == 1 else ""), str))
         else:
-            note = "This misses a pick that passes the test. Check every pick again."
-        slips.append((str(v), note))
+            slips.append(slip("%d − %d" % (n, extra), "That misses %s that pass%s the test: {sum}. Check every pick again." % (picks_word, "es" if extra == 1 else ""), str))
         if len(slips) == 3:
             break
     ch, ai = ask_order("stk%d" % i, "4 ways", ["3 ways", "12 ways"])

@@ -5,7 +5,7 @@ question. Each template computes its answer two ways (see g4c_lib.item).
 """
 from fractions import Fraction as F
 
-from g4c_lib import (ANS, ASK, B, Bad, FIG, G, MARK, NOTE, STRIKE, W, PI, ask_order, fx, generate, item, pick)
+from g4c_lib import (ANS, ASK, B, Bad, FIG, G, MARK, NOTE, STRIKE, W, PI, ask_order, check_it, from_text, fx, generate, item, pick, slip)
 
 NODE = "gr4_circle"
 UNIT_WORD = {"cm": "centimetres", "m": "metres"}
@@ -48,8 +48,11 @@ def r_d(r, i):
         text = pick(("rd", i), ["The diameter of a round clock face is {d} cm. What is its radius?",
                                 "A circular rangoli has a diameter of {d} cm. How long is its radius?"]).format(d=d)
         ans, check = F(rad), F(d, 2)
-        slips = [(L(2 * d, u), "This doubles the diameter. The radius is half of the diameter."), (L(d, u), "That is the diameter itself. The radius is half of it."),
-                 (L(F(d, 4), u) if d % 4 == 0 else L(rad + 1, u), "This does not halve the diameter. Check: 2 radii make one diameter.")]
+        show = lambda v: L(v, u)
+        slips = [slip("2 × %d" % d, "That doubles the diameter: {sum}. The radius is half of the diameter.", show),
+                 from_text(show(d), "%d cm is the diameter itself. The radius is half of it." % d),
+                 slip("%d ÷ 4" % d, "That halves the diameter twice: {sum}. Halve it just once: 2 radii make one diameter.", show) if d % 4 == 0
+                 else check_it(show(rad + 1), "Check it: 2 × %d = %d, not %d. 2 radii make one diameter." % (rad + 1, 2 * (rad + 1), d))]
         ch, ai = ask_order("rd%d" % i, "half of %d" % d, ["twice %d" % d, "%d itself" % d])
         beats = [
             B("The diameter is %d centimetres. What is the radius?" % d, G("q", "Circle: diameter %d cm. Radius = ?" % d),
@@ -70,8 +73,11 @@ def r_d(r, i):
         text = pick(("dr", i), ["The radius of a round table top is {r} cm. What is the length of the longest straight line that can be drawn across it?",
                                 "A circle has a radius of {r} cm. What is its diameter?"]).format(r=rad)
         ans, check = F(d), F(rad + rad)
-        slips = [(L(F(rad, 2), u) if rad % 2 == 0 else L(rad + 2, u), "This halves the radius. The diameter is twice the radius."), (L(rad, u), "That is the radius. The longest line across a circle is the diameter, two radii."),
-                 (L(4 * rad, u), "This doubles twice. The diameter is just 2 radii.")]
+        show = lambda v: L(v, u)
+        slips = [slip("%d ÷ 2" % rad, "That halves the radius: {sum}. The diameter is twice the radius.", show) if rad % 2 == 0
+                 else slip("%d + 2" % rad, "That adds 2 to the radius: {sum}. The diameter is 2 times the radius, not 2 more.", show),
+                 from_text(show(rad), "%d cm is the radius. The longest line across a circle is the diameter, two radii." % rad),
+                 slip("4 × %d" % rad, "That doubles twice: {sum}. The diameter is just 2 radii.", show)]
         ch, ai = ask_order("dr%d" % i, "the diameter", ["the radius"])
         beats = [
             B("The radius is %d centimetres. We want the longest line straight across the circle." % rad, G("q", "Circle: radius %d cm. Diameter = ?" % rad),
@@ -94,8 +100,10 @@ def r_d(r, i):
         text = pick(("sqc", i), ["A circle of radius {r} cm fits exactly inside a square, touching all four sides. What is the perimeter of the square?",
                                  "A round cake of radius {r} cm just fits in a square box, touching all four sides. What is the perimeter of the bottom of the box?"]).format(r=rad)
         ans, check = F(P), F(8 * rad)
-        slips = [(L(4 * rad, u), "This uses the radius as the side of the square. The side is the diameter."), (L(side, u), "%d cm is one side. The perimeter is 4 sides." % side),
-                 (L(side * side, u), "This is side × side, which is an area. The perimeter is 4 × side.")]
+        show = lambda v: L(v, u)
+        slips = [slip("4 × %d" % rad, "That uses the radius as the side of the square: {sum}. The side is the diameter.", show),
+                 slip("2 × %d" % rad, "That is one side, the diameter: {sum}. The perimeter is 4 sides.", show),
+                 slip("%d × %d" % (side, side), "That is side × side, which is an area: {sum}. The perimeter is 4 × side.", show)]
         ch, ai = ask_order("sqc%d" % i, "the diameter", ["the radius"])
         beats = [
             B("A circle of radius %d centimetres fits exactly inside a square, touching all four sides. What is the perimeter of the square?" % rad,
@@ -120,8 +128,10 @@ def r_d(r, i):
         text = pick(("cn", i), ["Two round coins lie flat on a table and touch each other. Their radii are {a} cm and {b} cm. How far apart are their centres?",
                                 "Two circular plates touch each other on a table. One has a radius of {a} cm and the other {b} cm. What is the distance between their centres?"]).format(a=a, b=b)
         check = F(2 * a + 2 * b, 2)
-        slips = [(L(2 * (a + b), u), "This adds the two diameters. From centre to centre is one radius of each."), (L(abs(a - b), u), "This subtracts. The two radii lie end to end, so add them."),
-                 (L(2 * a + b, u), "This uses one diameter and one radius. From each centre to the touching point is just the radius.")]
+        show = lambda v: L(v, u)
+        slips = [slip("2 × %d + 2 × %d" % (a, b), "That adds the two diameters: {sum}. From centre to centre is one radius of each.", show),
+                 slip("%d − %d" % (max(a, b), min(a, b)), "That subtracts: {sum}. The two radii lie end to end, so add them.", show),
+                 slip("2 × %d + %d" % (a, b), "That uses one diameter and one radius: {sum}. From each centre to the touching point is just the radius.", show)]
         if len({s[0] for s in slips} | {L(ans, u)}) != 4:
             raise Bad("dup")
         ch, ai = ask_order("cn%d" % i, "%d + %d" % (a, b), ["%d − %d" % (max(a, b), min(a, b)), "2 × (%d + %d)" % (a, b)])
@@ -164,10 +174,15 @@ def circumference(r, i):
     text = "What is the circumference of a circle whose %s?%s" % (what.replace("radius ", "radius is ").replace("diameter ", "diameter is "), USE) if name == "a circle" else \
         "What is the distance all the way round %s with %s?%s" % (name, what, USE)
     half = F(C, 2)
-    slips = [(L(half, u), "This uses %s as the diameter. The diameter is twice the radius." % L(rad, u)) if given_r else
-             (L(2 * C, u), "This doubles the diameter twice. Circumference = 22/7 × diameter."),
-             (L(PI * F(rad) * F(rad), u) if (PI * F(rad) * F(rad)).denominator == 1 else L(C + 22, u), "This multiplies by the radius twice, which gives the area. The distance round is 22/7 × diameter."),
-             (L(d, u) if L(d, u) != L(half, u) else L(C - 11, u), "That is the diameter. The circumference is a bit more than 3 times the diameter.")]
+    show = lambda v: L(v, u)
+    assert L(d, u) != L(half, u)
+    slips = [slip("22/7 × %s" % fx(rad), "That uses the radius, %s, as the diameter: {sum}. The diameter is twice the radius." % L(rad, u), show) if given_r else
+             slip("2 × 22/7 × %d" % d, "That uses the rule with 2, which is for the radius: {sum}. With the diameter, circumference = 22/7 × diameter.", show),
+             slip("22/7 × %s × %s" % (fx(rad), fx(rad)), "That multiplies by the radius twice, which gives the area: {sum}. The distance round is 22/7 × diameter.", show)
+             if (PI * F(rad) * F(rad)).denominator == 1 else
+             check_it(show(C + 22), "Check it: %d ÷ 22 × 7 = %d, so that is the distance round a circle of diameter %d, not %d." % (C + 22, (C + 22) // 22 * 7, (C + 22) // 22 * 7, d)),
+             slip("2 × %s" % fx(rad), "That is the diameter: {sum}. The circumference is a bit more than 3 times the diameter.", show) if given_r else
+             from_text(show(d), "%s is the diameter itself. The circumference is a bit more than 3 times the diameter." % L(d, u))]
     if len({s[0] for s in slips} | {L(C, u)}) != 4:
         raise Bad("dup")
     w = UNIT_WORD[u]
@@ -212,14 +227,15 @@ def back(r, i):
     check = F(C) / PI / (2 if want_r else 1)
     wname = "radius" if want_r else "diameter"
     text = story.format(C=C, u=u, w=wname, use=USE)
+    show = lambda v: L(v, u)
     if want_r:
-        slips = [(L(d, u), "%s is the diameter. The radius is half of it." % L(d, u)),
-                 (L(F(C, 2), u), "This just halves the circumference. First share it into 22 parts, then take 7 of them for the diameter."),
-                 (L(2 * d, u), "This doubles the diameter instead of halving it. The radius is half of the diameter.")]
+        slips = [slip("%d ÷ 22 × 7" % C, "That is the diameter: {sum}. The radius is half of it.", show),
+                 slip("%d ÷ 2" % C, "That just halves the circumference: {sum}. First share it into 22 parts, then take 7 of them for the diameter.", show),
+                 slip("2 × %d" % d, "That doubles the diameter instead of halving it: {sum}. The radius is half of the diameter.", show)]
     else:
-        slips = [(L(rad, u), "That is the radius. The question asks for the diameter, twice the radius."),
-                 (L(F(C, 2), u), "This just halves the circumference. First share it into 22 parts, then take 7 of them."),
-                 (L(2 * d, u), "This doubles the diameter. The diameter is 7 of the 22 parts.")]
+        slips = [slip("%d ÷ 22 × 7 ÷ 2" % C, "That is the radius: {sum}. The question asks for the diameter, twice the radius.", show),
+                 slip("%d ÷ 2" % C, "That just halves the circumference: {sum}. First share it into 22 parts, then take 7 of them.", show),
+                 slip("%d ÷ 22 × 14" % C, "That takes 14 of the 22 parts: {sum}. The diameter is 7 of the 22 parts.", show)]
     if len({s[0] for s in slips} | {L(ans, u)}) != 4:
         raise Bad("dup")
     w = UNIT_WORD[u]
@@ -257,9 +273,10 @@ def area(r, i):
     A = m * rad
     check = PI * rad * rad
     text = story.format(r=rad, u=u, use=USE)
-    slips = [(SQ(2 * m, u), "This is 2 × 22/7 × radius, the distance round. The area uses the radius twice and has no 2."),
-             (SQ(m, u), "This uses the radius only once. Area = 22/7 × radius × radius."),
-             (SQ(4 * A, u), "This uses the diameter in place of the radius. Area uses the radius twice.")]
+    show = lambda v: SQ(v, u)
+    slips = [slip("2 × 22/7 × %d" % rad, "That is 2 × 22/7 × radius, the distance round: {sum}. The area uses the radius twice and has no 2.", show),
+             slip("22/7 × %d" % rad, "That uses the radius only once: {sum}. Area = 22/7 × radius × radius.", show),
+             slip("22/7 × %d × %d" % (2 * rad, 2 * rad), "That uses the diameter in place of the radius: {sum}. Area uses the radius twice.", show)]
     w = UNIT_WORD[u]
     ch, ai = ask_order("ar%d" % i, "22/7 × %d × %d" % (rad, rad), ["2 × 22/7 × %d" % rad, "22/7 × %d" % rad])
     ops, words = times22(q, "l4")
@@ -295,9 +312,11 @@ def area_from_c(r, i):
                 ("The circumference of a circle is {C} {u}. What is its area?{use}", "m")][i % 4]
     check = PI * (F(C) / PI / 2) ** 2
     text = story.format(C=C, u=u, use=USE)
-    slips = [(SQ(22 * d * d // 7, u), "This uses the diameter as the radius. The radius is half the diameter."),
-             (SQ(C * rad, u) if C * rad != A else SQ(A + 22, u), "This multiplies the circumference by the radius. Area = 22/7 × radius × radius."),
-             (SQ(C, u), "%d is the circumference, the distance round. The area is the space inside." % C)]
+    show = lambda v: SQ(v, u)
+    assert C * rad != A
+    slips = [slip("22/7 × %d × %d" % (d, d), "That uses the diameter as the radius: {sum}. The radius is half the diameter.", show),
+             slip("%d × %d" % (C, rad), "That multiplies the circumference by the radius: {sum}. Area = 22/7 × radius × radius.", show),
+             from_text(show(C), "%d is the circumference, the distance round. The area is the space inside." % C)]
     if len({s[0] for s in slips} | {SQ(A, u)}) != 4:
         raise Bad("dup")
     w = UNIT_WORD[u]
@@ -336,9 +355,9 @@ def wheel(r, i):
         text = pick(("wh", i), ["A wheel has a diameter of {d} cm. How many complete turns will it make to cover {D} cm?{use}",
                                 "The wheel of Ravi's cycle has a diameter of {d} cm. How many full turns does it make when the cycle goes {D} cm?{use}"]).format(d=d, D=dist, use=USE)
         ans, check = F(n), F(dist) / (PI * d)
-        slips = [(str(2 * n), "This takes one turn as 22/7 × radius, only half the circumference. One turn covers 22/7 × diameter."),
-                 (str(C), "%d cm is how far the wheel goes in one turn. Divide the distance by it." % C),
-                 (str(n + 1), "This comes from a slip in the division. Check: %d × turns must make %d." % (C, dist))]
+        slips = [slip("%d ÷ %d" % (dist, C // 2), "That takes one turn as 22/7 × radius, 22/7 × %d = %d, only half the circumference: {sum}. One turn covers 22/7 × diameter." % (d // 2, C // 2), str),
+                 slip("22/7 × %d" % d, "That is how far the wheel goes in one turn, in cm: {sum}. Divide the distance by it.", str),
+                 check_it(str(n + 1), "Check it: %d × %d = %d, not %d." % (C, n + 1, C * (n + 1), dist))]
         if len({s[0] for s in slips} | {str(n)}) != 4:
             raise Bad("dup")
         ans_txt = str(n)
@@ -362,8 +381,11 @@ def wheel(r, i):
         text = pick(("whd", i), ["A wheel of diameter {d} cm makes {n} complete turns. How far does it travel?{use}",
                                  "A garden roller has a diameter of {d} cm. How far does it move forward in {n} full turns?{use}"]).format(d=d, n=n, use=USE)
         ans, check = F(dist), F(n) * PI * d
-        slips = [(L(n * d, u), "This multiplies the diameter by the turns. One turn covers the circumference."), (L(C, u), "%d cm is one turn only. Multiply by %d turns." % (C, n)),
-                 (L(n * C // 2 if (n * C) % 2 == 0 else n * C + C, u), "This uses half a circumference for each turn. One turn lays the whole rim on the ground." if (n * C) % 2 == 0 else "This counts one turn too many.")]
+        show = lambda v: L(v, u)
+        assert (n * C) % 2 == 0
+        slips = [slip("%d × %d" % (n, d), "That multiplies the diameter by the turns: {sum}. One turn covers the circumference.", show),
+                 slip("22/7 × %d" % d, "That is one turn only: {sum}. Multiply by %d turns." % n, show),
+                 slip("%d × %d ÷ 2" % (n, C), "That uses half a circumference for each turn: {sum}. One turn lays the whole rim on the ground.", show)]
         if len({s[0] for s in slips} | {L(dist, u)}) != 4:
             raise Bad("dup")
         ans_txt = L(dist, u)
@@ -398,8 +420,10 @@ def laps(r, i):
     who = pick(("lp", i), ["Anu", "Dev", "Farah", "Rohan"])
     text = "%s runs %d laps of a circular track of radius %d m. How far does %s run?%s" % (who, k, rad, "she" if who in ("Anu", "Farah") else "he", USE)
     check = k * 2 * PI * rad
-    slips = [(L(C, u), "%d m is one lap. %s runs %d laps." % (C, who, k)), (L(k * C // 2, u), "This uses the radius in place of the diameter. One lap is 22/7 × diameter."),
-             (L(k * d, u), "This multiplies the diameter by the laps. One lap is the circumference.")]
+    show = lambda v: L(v, u)
+    slips = [slip("22/7 × %d" % d, "That is one lap: {sum}. %s runs %d laps." % (who, k), show),
+             slip("%d × 22/7 × %d" % (k, rad), "That uses the radius in place of the diameter: {sum}. One lap is 22/7 × diameter.", show),
+             slip("%d × %d" % (k, d), "That multiplies the diameter by the laps: {sum}. One lap is the circumference.", show)]
     ch, ai = ask_order("lp%d" % i, "the circumference", ["the area", "the diameter"])
     ops, words = circ_of_d(d, "l3")
     last = "l3m0" if d // 7 <= 10 else "l3m2"
@@ -433,9 +457,10 @@ def semicircle(r, i):
     P = curve + d
     text = story.format(d=d, u=u, use=USE)
     check = PI * d / 2 + d
-    slips = [(L(curve, u), "%d is only the curved edge. The straight edge, the diameter, is part of the perimeter too." % curve),
-             (L(C, u), "%d is the circumference of the whole circle. A semicircle has half of it, plus the diameter." % C),
-             (L(C + d, u), "This takes the whole circle's curve. Only half of it belongs to the semicircle.")]
+    show = lambda v: L(v, u)
+    slips = [slip("22/7 × %d ÷ 2" % d, "That is only the curved edge: {sum}. The straight edge, the diameter, is part of the perimeter too.", show),
+             slip("22/7 × %d" % d, "That is the circumference of the whole circle: {sum}. A semicircle has half of it, plus the diameter.", show),
+             slip("22/7 × %d + %d" % (d, d), "That takes the whole circle's curve: {sum}. Only half of it belongs to the semicircle.", show)]
     w = UNIT_WORD[u]
     ch, ai = ask_order("sc%d" % i, "a curved edge and a straight edge", ["a curved edge only"])
     q = d // 7
@@ -474,15 +499,17 @@ def packed(r, i):
     n = rows * cols
     text = ("%d equal coins, each of radius %d cm, are laid in %d rows of %d inside a rectangular box. They touch each other and the sides of the box. What is the %s of the box?"
             % (n, rad, rows, cols, want))
+    show = lambda v: L(v, u)
     if want == "perimeter":
-        slips = [(L(n * d, u), "This adds the widths of all %d coins. The perimeter is 2 × (length + breadth) of the box." % n),
-                 (L(l + b, u), "%d cm is one length and one breadth, halfway round." % (l + b)),
-                 (L(l * b, u), "This multiplies length × breadth, an area. The perimeter goes round the edge.")]
+        slips = [slip("%d × %d" % (n, d), "That adds the widths of all %d coins: {sum}. The perimeter is 2 × (length + breadth) of the box." % n, show),
+                 slip("%d + %d" % (l, b), "That is one length and one breadth, halfway round: {sum}. Double it.", show),
+                 slip("%d × %d" % (l, b), "That multiplies length × breadth, an area: {sum}. The perimeter goes round the edge.", show)]
     else:
         k = cols if want == "length" else rows
-        slips = [(L(k * rad, u), "This uses the radius as the width of a coin. Each coin is a diameter wide."),
-                 (L((rows if want == "length" else cols) * d, u), "That is the %s. Check which way the %d coins go." % ("breadth" if want == "length" else "length", k)),
-                 (L(n * d, u), "This lines up all %d coins in one row. They are in %d rows of %d." % (n, rows, cols))]
+        other = rows if want == "length" else cols
+        slips = [slip("%d × %d" % (k, rad), "That uses the radius as the width of a coin: {sum}. Each coin is a diameter wide.", show),
+                 slip("%d × %d" % (other, d), "That is the %s: {sum}. Check which way the %d coins go." % ("breadth" if want == "length" else "length", k), show),
+                 slip("%d × %d" % (n, d), "That lines up all %d coins in one row: {sum}. They are in %d rows of %d." % (n, rows, cols), show)]
     if len({s[0] for s in slips} | {L(ans, u)}) != 4:
         raise Bad("dup")
     ch, ai = ask_order("pk%d" % i, "%d cm" % d, ["%d cm" % rad, "%d cm" % (4 * rad)])

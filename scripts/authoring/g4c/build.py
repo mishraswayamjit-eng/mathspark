@@ -9,6 +9,11 @@ Ids are G4D_<TOPIC>_nnn, numbered in the order the templates produce them. The s
 'g4_authored' (the same as the G4A_ rows). Every answer is computed by a template in
 g4c_<topic>.py, derived a second way and asserted (g4c_lib.item). Nothing is hand-typed.
 
+Checks (both modes; --write refuses to write if any fails): no text repeats the bank or this pass;
+every lesson passes scripts/teach/validate.py and every narration entry scripts/speech/validate.py;
+every wrong option's note passes scripts/authoring/g4_notes.py (it writes the slip's sum that
+gives the option, names the question's own number, or is a true "Check it" sum for that number).
+
 What --write touches:
   data/bank/grade4/<topic>.json (through scripts/bank/bank.py save_bank, which also keeps
     data/bank/_meta.json and src/data/bank/seedIds.json in step)
@@ -118,6 +123,8 @@ def check(built, existing):
         seen.add(t)
         problems += teach.check_script(qid, lesson, row)
         problems += speech.check_entry(qid, spk, row)
+        # Every wrong option's note says where its number comes from, truly (g4_notes.py).
+        problems += lib.g4_notes.note_problems(row)
     return problems
 
 

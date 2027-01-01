@@ -7,7 +7,8 @@ two ways (see g4c_lib.item).
 from fractions import Fraction as F
 
 from g4c_kit import missing_lesson
-from g4c_lib import (ANS, ASK, B, Bad, FIG, G, MARK, NOTE, W, ask_order, deg, fx, generate, inr, item, pick)
+from g4c_lib import (ANS, ASK, B, Bad, FIG, G, MARK, NOTE, W, ask_order, check_it, check_sum, deg, from_text, fx, generate, inr, item,
+                     pick, slip)
 
 NODE = "gr4_quads"
 UNIT_WORD = {"cm": "centimetres", "m": "metres"}
@@ -76,9 +77,11 @@ def rect_area(r, i):
     text = story.format(l=l, b=b)
     A = l * b
     check = sum(b for _ in range(l))
-    slips = [(SQ(2 * (l + b), u), "%d is the perimeter, the distance round the edge. Area is the space inside: length × breadth." % (2 * (l + b))),
-             (SQ(l + b, u), "This adds the length and the breadth. Area needs length × breadth."),
-             (SQ(A + 10 * b if (A + 10 * b) != 2 * (l + b) else A - b, u), "This comes from a slip in the multiplication. Split it: %d × %d in two easy parts, then add." % (l, b))]
+    show = lambda v: SQ(v, u)
+    near = A + 10 * b if (A + 10 * b) != 2 * (l + b) else A - b
+    slips = [slip("2 × (%d + %d)" % (l, b), "That is the perimeter, the distance round the edge: {sum}. Area is the space inside: length × breadth.", show),
+             slip("%d + %d" % (l, b), "That adds the length and the breadth: {sum}. Area needs length × breadth.", show),
+             check_it(show(near), "Check it: %d ÷ %d = %d, not %d. Split %d × %d into two easy parts, then add." % (near, b, near // b, l, l, b))]
     lines, words = mul_lines(l, b, "ra%d" % i)
     w = UNIT_WORD[u]
     ch, ai = ask_order("ra%d" % i, "%d × %d" % (l, b), ["%d + %d" % (l, b), "2 × (%d + %d)" % (l, b)])
@@ -116,9 +119,10 @@ def rect_perim(r, i):
         text = "%s walks %d rounds of a rectangular park %d m long and %d m wide. How far does %s walk in all?" % (who, k, l, b, "she" if who in ("Sana", "Tara") else "he")
         ans = k * P
         check = k * (l + b + l + b)
-        slips = [(L(P, u), "%d m is one round. %s walks %d rounds." % (P, who, k)),
-                 (L(k * half, u), "This counts half a round each time. One round is two lengths and two breadths."),
-                 (L(k * l * b, u), "This uses the area. Walking round the park is the perimeter.")]
+        show = lambda v: L(v, u)
+        slips = [slip("2 × (%d + %d)" % (l, b), "That is one round: {sum}. %s walks %d rounds." % (who, k), show),
+                 slip("%d × (%d + %d)" % (k, l, b), "That counts half a round each time: {sum}. One round is two lengths and two breadths.", show),
+                 slip("%d × %d × %d" % (k, l, b), "That uses the area: {sum}. Walking round the park is the perimeter.", show)]
         ch, ai = ask_order("rp%d" % i, "No, it is half a round", ["Yes"])
         beats = [
             B("%s walks %d rounds of a park %d metres long and %d metres wide. How far in all?" % (who, k, l, b),
@@ -143,9 +147,10 @@ def rect_perim(r, i):
         ]).format(l=l, b=b)
         ans = P
         check = l + b + l + b
-        slips = [(L(half, u), "%d m is only one length and one breadth, halfway round. Double it." % half),
-                 (L(l * b, u), "%d is the area, the space inside. The fence goes round the edge." % (l * b)),
-                 (L(2 * l + b, u), "This misses one side. A rectangle has two lengths and two breadths.")]
+        show = lambda v: L(v, u)
+        slips = [slip("%d + %d" % (l, b), "That is only one length and one breadth, halfway round: {sum}. Double it.", show),
+                 slip("%d × %d" % (l, b), "That is the area, the space inside: {sum}. The fence goes round the edge.", show),
+                 slip("%d + %d + %d" % (l, l, b), "That misses one side: {sum}. A rectangle has two lengths and two breadths.", show)]
         ch, ai = ask_order("rpp%d" % i, "No, it is half a round", ["Yes"])
         beats = [
             B("A rectangle %d metres long and %d metres wide. We want the distance all the way round it." % (l, b),
@@ -178,9 +183,11 @@ def sq_perim_area(r, i):
     ])
     text = story.format(P=P, u=u)
     check = next(k for k in range(1, 100) if 4 * k == P) ** 2
-    slips = [(SQ(2 * s, u), "This is side + side. The side is right, but the area is side × side."),
-             (SQ(F(P, 2) ** 2, u) if (P // 2) ** 2 != A else SQ(A + s, u), "This uses half the perimeter as the side. A square has 4 equal sides, so divide by 4."),
-             (SQ(P, u), "This stops at the perimeter. The area is side × side.")]
+    show = lambda v: SQ(v, u)
+    assert (P // 2) ** 2 != A
+    slips = [slip("%d + %d" % (s, s), "The side is right, %d ÷ 4 = %d, but this adds side + side: {sum}. The area is side × side." % (P, s), show),
+             slip("%d × %d" % (P // 2, P // 2), "That uses half the perimeter as the side: {sum}. A square has 4 equal sides, so divide by 4.", show),
+             from_text(show(P), "%d is the perimeter: this stops there. The area is side × side." % P)]
     if len({x[0] for x in slips} | {SQ(A, u)}) != 4:
         raise Bad("dup")
     w = UNIT_WORD[u]
@@ -219,9 +226,10 @@ def rect_back(r, i):
             "A rectangular photo has a border {P} cm long all round it. The photo is {l} cm long. How wide is it?",
         ]).format(P=P, l=l)
         ans, check = F(b), F(P - 2 * l, 2)
-        slips = [(L(P - l, u), "This takes one length from the whole perimeter. Another length and two breadths are still in it."),
-                 (L(P - 2 * l, u), "%d cm is both breadths together. Each breadth is half of it." % (P - 2 * l)),
-                 (L(half, u), "%d cm is one length and one breadth together, halfway round." % half)]
+        show = lambda v: L(v, u)
+        slips = [slip("%d − %d" % (P, l), "That takes one length from the whole perimeter: {sum}. Another length and two breadths are still in it.", show),
+                 slip("%d − 2 × %d" % (P, l), "That is both breadths together: {sum}. Each breadth is half of it.", show),
+                 slip("%d ÷ 2" % P, "That is one length and one breadth together, halfway round: {sum}. Take the length away from it.", show)]
         ch, ai = ask_order("rbp%d" % i, "%d − %d" % (half, l), ["%d − %d" % (P, l), "%d + %d" % (half, l)])
         beats = [
             B("The perimeter of a rectangle is %d centimetres, and its length is %d. What is the breadth?" % (P, l),
@@ -247,9 +255,14 @@ def rect_back(r, i):
             "A rectangular sticker covers {A} sq cm. It is {l} cm long. How wide is it?",
         ]).format(A=A, l=l)
         ans, check = F(b), F(A, l)
-        slips = [(L(A - l, u), "This takes the length from the area. Area is length × breadth, so divide."),
-                 (L(F(A, 2) - l, u) if (A % 2 == 0 and A // 2 - l > 0 and A // 2 - l != b) else L(b + 10, u), "This treats the area like a perimeter. Area ÷ length gives the breadth."),
-                 (L(b + 1 if b + 1 != l else b + 2, u), "This comes from a slip in the division. Check: %d × breadth must make %d." % (l, A))]
+        show = lambda v: L(v, u)
+
+        def times_check(v):
+            return check_it(show(v), "Check it: %d × %d = %d, not %d." % (l, v, l * v, A))
+        slips = [slip("%d − %d" % (A, l), "That takes the length from the area: {sum}. Area is length × breadth, so divide.", show),
+                 slip("%d ÷ 2 − %d" % (A, l), "That treats the area like a perimeter: {sum}. Area ÷ length gives the breadth.", show)
+                 if (A % 2 == 0 and A // 2 - l > 0 and A // 2 - l != b) else times_check(b + 10),
+                 times_check(b + 1 if b + 1 != l else b + 2)]
         if len({x[0] for x in slips} | {L(b, u)}) != 4:
             raise Bad("dup")
         ch, ai = ask_order("rba%d" % i, "%d ÷ %d" % (A, l), ["%d − %d" % (A, l), "%d × %d" % (A, l)])
@@ -285,9 +298,11 @@ def wire(r, i):
             "Asha bends a wire into a rectangle of length {l} cm and breadth {b} cm. She opens it out and bends it into a square. How long is each side of the square?",
         ]).format(l=l, b=b)
         ans, check = F(s), F(l + b, 2)
-        slips = [(L(l + b, u), "%d cm is half the wire. The square has 4 sides, so share the whole %d cm among 4." % (l + b, P)),
-                 (L(P, u), "%d cm is the whole wire. Each side of the square is a quarter of it." % P),
-                 (L(s + 4 if s + 4 != l + b else s + 2, u), "This does not share the wire equally. Check: 4 sides of the answer must make %d cm." % P)]
+        show = lambda v: L(v, u)
+        v = s + 4 if s + 4 != l + b else s + 2
+        slips = [slip("%d + %d" % (l, b), "That is half the wire: {sum}. The square has 4 sides, so share the whole %d cm among 4." % P, show),
+                 slip("2 × (%d + %d)" % (l, b), "That is the whole wire: {sum}. Each side of the square is a quarter of it.", show),
+                 check_it(show(v), "Check it: 4 × %d = %d, not %d." % (v, 4 * v, P))]
         ch, ai = ask_order("wsq%d" % i, "perimeter", ["area", "length"])
         ch2, ai2 = ask_order("wsr%d" % i, "%d ÷ 4" % P, ["%d ÷ 2" % P, "%d × 4" % P])
         beats = [
@@ -322,9 +337,10 @@ def wire(r, i):
             "Kabir makes a square of side {s} cm with a piece of wire. He then uses the same wire to make a rectangle of length {l} cm. What is the breadth of the rectangle?",
         ]).format(s=s, l=l)
         ans, check = F(b), F(2 * s - l)
-        slips = [(L(P - l, u), "This takes one length from the whole wire. The rectangle has two lengths and two breadths."),
-                 (L(P - 2 * l, u), "%d cm is both breadths together. Each breadth is half of it." % (P - 2 * l)),
-                 (L(s, u), "That is the side of the square. The rectangle is longer, so its breadth is shorter.")]
+        show = lambda v: L(v, u)
+        slips = [slip("%d − %d" % (P, l), "That takes one length from the whole wire, 4 × %d = %d: {sum}. The rectangle has two lengths and two breadths." % (s, P), show),
+                 slip("%d − 2 × %d" % (P, l), "That is both breadths together: {sum}. Each breadth is half of it.", show),
+                 from_text(show(s), "%d cm is the side of the square. The rectangle is longer, so its breadth is shorter." % s)]
         if len({x[0] for x in slips} | {L(b, u)}) != 4:
             raise Bad("dup")
         half = P // 2
@@ -370,9 +386,10 @@ def equal_perim(r, i):
                  else G("q", "Square's perimeter = rectangle %d cm by %d cm" % (l, b)), G("q2", "Area of the square = ?")]
         fig = {"kind": "polygon", "points": [[0, 0], [12, 0], [12, 3], [0, 3]], "edges": ["%d cm" % l, None, None, "%d cm" % b], "note": "A square has the same perimeter. Area of the square = ?"}
         extra = ("Here is something neat. The rectangle's area is %d times %d, only %d. Same perimeter, but the square holds more." % (l, b, l * b), W("l5", "%d × %d = %d" % (l, b, l * b))) if s * s > l * b else None
-        slips = [(SQ(l * b, u), "%d sq cm is the rectangle's area. The square has the same perimeter, not the same area." % (l * b)),
-                 (SQ(P, u), "%d cm is the perimeter. The area is side × side." % P),
-                 (SQ((l + b) ** 2, u), "This uses %d, half the perimeter, as the side. A square's side is the perimeter ÷ 4." % (l + b))]
+        show = lambda v: SQ(v, u)
+        slips = [slip("%d × %d" % (l, b), "That is the rectangle's area: {sum}. The square has the same perimeter, not the same area.", show),
+                 slip("2 × (%d + %d)" % (l, b), "That is the perimeter: {sum}. The area is side × side.", show),
+                 slip("%d × %d" % (l + b, l + b), "That uses half the perimeter, %d + %d = %d, as the side: {sum}. A square's side is the perimeter ÷ 4." % (l, b, l + b), show)]
         hint3 = "A similar one: a rectangle 16 cm by 4 cm has perimeter 40 cm, so the square's side is 10 cm and its area is 100 sq cm."
         first = ("The rectangle's perimeter.", "2 × (%d + %d) = %d" % (l, b, P))
     else:
@@ -381,6 +398,10 @@ def equal_perim(r, i):
         if P % 4:
             raise Bad("not whole")
         s = P // 4
+        if s == 3:
+            # The old third option (side × side + side) equalled the perimeter here, so side 3 was
+            # always drawn again; keep that, so every question of this type stays as it was.
+            raise Bad("side 3")
         text = pick(("ept", i), [
             "A square has the same perimeter as an equilateral triangle of side {t} cm. What is the area of the square?",
             "A wire is bent into an equilateral triangle of side {t} cm. The same wire is then bent into a square. What is the area of the square?",
@@ -390,9 +411,12 @@ def equal_perim(r, i):
         given = [G("q", "Square's perimeter = equilateral triangle of side %d cm" % t), G("q2", "Area of the square = ?")]
         fig = {"kind": "triangle", "shape": "equilateral", "sides": {"ab": "%d cm" % t, "bc": "%d cm" % t, "ca": "%d cm" % t}, "note": "A square has the same perimeter. Area = ?"}
         extra = None
-        slips = [(SQ(t * t, u), "This uses the triangle's side as the square's side. Find the perimeter first, then divide by 4."),
-                 (SQ(P, u), "%d cm is the perimeter. The area is side × side." % P),
-                 (SQ(4 * s, u) if 4 * s != P else SQ(s * s + s, u), "This is 4 × side, the perimeter again. The area is side × side.")]
+        show = lambda v: SQ(v, u)
+        # 4 × side is the perimeter itself, so that slip cannot be a second option: half the
+        # perimeter used as the side is the third slip instead.
+        slips = [slip("%d × %d" % (t, t), "That uses the triangle's side as the square's side: {sum}. Find the perimeter first, then divide by 4.", show),
+                 slip("3 × %d" % t, "That is the perimeter: {sum}. The area is side × side.", show),
+                 slip("%d × %d" % (P // 2, P // 2), "That uses half the perimeter, %d ÷ 2 = %d, as the side: {sum}. A square's side is the perimeter ÷ 4." % (P, P // 2), show)]
         hint3 = "A similar one: a triangle of side 8 cm has perimeter 24 cm, so the square's side is 6 cm and its area is 36 sq cm."
         first = ("The triangle's perimeter.", "3 × %d = %d" % (t, P))
     A = s * s
@@ -434,9 +458,11 @@ def cut_join(r, i):
         rp = 2 * (l + s)
         ans = sq_total - rp
         check = (k - 1) * 2 * s
-        slips = [(L(sq_total, u), "%d cm is the squares' total. The question asks how much MORE than the rectangle's %d cm." % (sq_total, rp)),
-                 (L(rp, u), "%d cm is the rectangle's perimeter. Find the squares' total and subtract." % rp),
-                 (L((k - 1) * s, u) if (k - 1) * s != ans else L(ans + s, u), "This counts each cut once. Every cut makes TWO new edges, one on each piece.")]
+        show = lambda v: L(v, u)
+        assert (k - 1) * s != ans
+        slips = [slip("%d × 4 × %d" % (k, s), "That is the squares' total: {sum}. The question asks how much MORE than the rectangle's %d cm." % rp, show),
+                 slip("2 × (%d + %d)" % (l, s), "That is the rectangle's perimeter: {sum}. Find the squares' total and subtract.", show),
+                 slip("%d × %d" % (k - 1, s), "That counts each of the %d cuts once: {sum}. Every cut makes TWO new edges, one on each piece." % (k - 1), show)]
         if len({x[0] for x in slips} | {L(ans, u)}) != 4:
             raise Bad("dup")
         ch, ai = ask_order("cut%d" % i, "The cuts make new edges", ["The squares are bigger", "The paper got bigger"])
@@ -471,9 +497,10 @@ def cut_join(r, i):
         l = n * s
         ans = 2 * (l + s)
         check = (2 * n + 2) * s
-        slips = [(L(n * 4 * s, u), "%d cm adds the perimeters of all the squares. The edges where squares touch are inside the rectangle." % (n * 4 * s)),
-                 (L(l + s, u), "%d cm is one length and one breadth, only halfway round." % (l + s)),
-                 (L(2 * l, u), "This forgets the two short ends of the rectangle.")]
+        show = lambda v: L(v, u)
+        slips = [slip("%d × 4 × %d" % (n, s), "That adds the perimeters of all the squares: {sum}. The edges where squares touch are inside the rectangle.", show),
+                 slip("%d × %d + %d" % (n, s, s), "That is one length and one breadth, only halfway round: {sum}. Double it.", show),
+                 slip("2 × %d × %d" % (n, s), "That counts only the two long sides: {sum}. It forgets the two short ends of the rectangle.", show)]
         ch, ai = ask_order("join%d" % i, "%d cm" % l, ["%d cm" % s, "%d cm" % (4 * s)])
         beats = [
             B("%d equal squares with sides of %d centimetres are placed in a row. What is the perimeter of the rectangle they make?" % (n, s),
@@ -511,9 +538,17 @@ def k_times(r, i):
     half = P // 2
     n = k + 1
     check = (F(P, 2 * n)) * (F(P, 2 * n) * k)
-    slips = [(SQ(F(P, 4) ** 2, u) if (P % 4 == 0 and (P // 4) ** 2 != A) else SQ(A + b * b, u), "This treats the rectangle as a square. Its length is %d times its breadth." % k),
-             (SQ(b * b * k * 2, u) if b * b * k * 2 != A else SQ(A * 2 + 1, u), "This doubles the area. Check: length × breadth, with length = %d × breadth." % k),
-             (SQ(P, u), "%d is the perimeter. The area is length × breadth." % P)]
+    show = lambda v: SQ(v, u)
+    if P % 4 == 0 and (P // 4) ** 2 != A:
+        first = slip("%d × %d" % (P // 4, P // 4), "That treats the rectangle as a square, with side %d ÷ 4 = %d: {sum}. Its length is %d times its breadth." % (P, P // 4, k), show)
+    else:
+        # A square's side would not be whole: the slip of sharing the whole perimeter, not half of it.
+        first = slip("%d × %d" % (2 * k * b, 2 * b), "That shares the whole perimeter into %d parts, %d ÷ %d = %d, instead of half of it, so both sides come out twice as long: {sum}. Share half the perimeter, %d ÷ 2 = %d." % (
+            n, P, n, 2 * b, P, half), show)
+    assert b * b * k * 2 != A
+    slips = [first,
+             slip("%d × %d × 2" % (l, b), "That doubles the area: {sum}. The area is just length × breadth, with length = %d × breadth." % k, show),
+             from_text(show(P), "%d is the perimeter. The area is length × breadth." % P)]
     if len({x[0] for x in slips} | {SQ(A, u)}) != 4:
         raise Bad("dup")
     w = UNIT_WORD[u]
@@ -556,9 +591,9 @@ def cost(r, i):
             "A school puts a wire all round its rectangular garden, {l} m by {b} m. The wire costs ₹{c} a metre. What is the total cost?",
         ]).format(l=l, b=b, c=rate)
         check = (l + b + l + b) * rate
-        slips = [(RS(l * b * rate), "This uses the area. Fencing goes round the edge, so use the perimeter."),
-                 (RS((l + b) * rate), "This uses only half the perimeter. The fence goes all the way round."),
-                 (RS(P), "%d m is the perimeter. Multiply it by ₹%d for each metre." % (P, rate))]
+        slips = [slip("%d × %d × %d" % (l, b, rate), "That uses the area: {sum}. Fencing goes round the edge, so use the perimeter.", RS),
+                 slip("(%d + %d) × %d" % (l, b, rate), "That uses only half the perimeter: {sum}. The fence goes all the way round.", RS),
+                 slip("2 × (%d + %d)" % (l, b), "That is the perimeter in metres: {sum}. Multiply it by ₹%d for each metre." % rate, RS)]
         ch, ai = ask_order("cf%d" % i, "perimeter", ["area"])
         lines, words = mul_lines(P, rate, "cf%d" % i)
         beats = [
@@ -583,9 +618,9 @@ def cost(r, i):
             "A rectangular wall is {l} m long and {b} m high. Painting it costs ₹{c} for each square metre. What does it cost to paint the wall?",
         ]).format(l=l, b=b, c=rate)
         check = sum(rate * b for _ in range(l))
-        slips = [(RS(2 * (l + b) * rate), "This uses the perimeter. Covering the whole floor uses the area."),
-                 (RS(A), "%d sq m is the area. Multiply it by ₹%d for each square metre." % (A, rate)),
-                 (RS((l + b) * rate), "This adds the length and the breadth. The area is length × breadth.")]
+        slips = [slip("2 × (%d + %d) × %d" % (l, b, rate), "That uses the perimeter: {sum}. Covering the whole surface uses the area.", RS),
+                 slip("%d × %d" % (l, b), "That is the area in square metres: {sum}. Multiply it by ₹%d for each square metre." % rate, RS),
+                 slip("(%d + %d) × %d" % (l, b, rate), "That adds the length and the breadth: {sum}. The area is length × breadth.", RS)]
         ch, ai = ask_order("cc%d" % i, "area", ["perimeter"])
         lines, words = mul_lines(l, b, "cc%d" % i)
         lines2, words2 = mul_lines(A, rate, "cd%d" % i) if A < 100 else (["%d × %d = %d" % (A, rate, ans)], "%d times %d is %d." % (A, rate, ans))
@@ -619,9 +654,15 @@ def quad_angle(r, i):
         "A field has four straight sides. Three of its corner angles are {a}, {b} and {c}. What is the fourth corner angle?",
         "In quadrilateral ABCD, angle A = {a}, angle B = {b} and angle C = {c}. What is angle D?",
     ]).format(a=deg(a), b=deg(b), c=deg(c))
-    slips = [(deg(s), "%s is the three angles added. Take that away from 360°." % deg(s)),
-             (deg(abs(180 - s)) if abs(180 - s) not in (0, x) else deg(x + 20), "This uses 180°, the angle sum of a triangle. A quadrilateral's angles add up to 360°."),
-             (deg(x + 10 if x + 10 != abs(180 - s) else x - 10), "This comes from a slip in the subtraction. Check: %s + %s + %s + %s = 360." % (fx(a), fx(b), fx(c), fx(x)))]
+    if abs(180 - s) in (0, x):
+        s180 = check_sum(deg, x + 20, [a, b, c], 360, "Take %s away from 360 again." % fx(s))
+    elif s > 180:
+        s180 = slip("%s − 180" % fx(s), "That takes 180 away, the angle sum of a triangle: {sum}. A quadrilateral's angles add up to 360°, so take %s from 360." % fx(s), deg)
+    else:
+        s180 = slip("180 − %s" % fx(s), "That uses 180, the angle sum of a triangle: {sum}. A quadrilateral's angles add up to 360°.", deg)
+    slips = [slip("%s + %s + %s" % (fx(a), fx(b), fx(c)), "That is the three angles added: {sum}. Take that away from 360°.", deg),
+             s180,
+             check_sum(deg, x + 10 if x + 10 != abs(180 - s) else x - 10, [a, b, c], 360, "Take %s away from 360 again." % fx(s))]
     if len({t[0] for t in slips} | {deg(x)}) != 4:
         raise Bad("dup")
     pts = [[0, 0], [10, 0], [8.5, 6], [1.5, 7]]
@@ -659,9 +700,9 @@ def tiles(r, i):
         "A rectangular verandah {l} m long and {b} m wide is paved with square stones of side {t} cm. How many stones are used?",
     ]).format(l=lm, b=bm, t=t)
     check = (lm * 100 * bm * 100) // (t * t)
-    slips = [(str(lm * bm), "%d is the floor's area in square metres. Each tile is much smaller than a square metre." % (lm * bm)),
-             (str(along + across), "This adds the tiles along the length and along the width. Multiply them: rows × tiles in a row."),
-             (str(2 * (along + across)), "This counts tiles round the edge only. The whole floor is covered.")]
+    slips = [slip("%d × %d" % (lm, bm), "That is the floor's area in square metres: {sum}. Each tile is much smaller than a square metre.", str),
+             slip("%d + %d" % (along, across), "That adds the tiles along the length and along the width: {sum}. Multiply them: rows × tiles in a row.", str),
+             slip("2 × (%d + %d)" % (along, across), "That goes round the edge, as for a perimeter: {sum}. The whole floor is covered, so multiply: rows × tiles in a row.", str)]
     if len({s[0] for s in slips} | {str(n)}) != 4:
         raise Bad("dup")
     ch, ai = ask_order("tl%d" % i, "%d tiles" % per_m, ["%d tiles" % t, "1 tile"])

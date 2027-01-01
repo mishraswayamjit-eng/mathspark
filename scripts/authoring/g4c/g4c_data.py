@@ -4,7 +4,7 @@ no figure-only numbers. Each template computes its answer two ways (see g4c_lib.
 """
 from fractions import Fraction as F
 
-from g4c_lib import (ANS, ASK, B, Bad, FIG, G, MARK, W, ask_order, generate, item, pick)
+from g4c_lib import (ANS, ASK, B, Bad, FIG, G, MARK, W, ask_order, generate, item, pick, slip_v)
 
 NODE = "gr4_data"
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
@@ -26,6 +26,9 @@ def add_chain(vals, prefix):
 
 
 def slips_from(ans, cands, unit=""):
+    """Three distractors from (value, note) candidates, skipping the answer and repeats. Each
+    candidate is slip_v(made, note) (a named slip whose note writes its sum), or (value, note)
+    with the value in the question and named in the note, or a "Check it" note for that value."""
     out = []
     for v, note in cands:
         t = ("%d %s" % (v, unit)).strip()
@@ -52,9 +55,11 @@ def table_q(r, i):
         for v in vals:
             check += v
         text = "The table shows the %s in one week: %s. How many %s in all?" % (what, tt, unit)
-        slips = slips_from(ans, [(ans - vals[-1], "This leaves out %s. Add every day in the table." % days[-1]),
-                                 (ans + 10, "This comes from a slip in the adding. Add one day at a time."),
-                                 (max(vals) * n, "This uses the biggest day for every day. Add the real numbers.")], unit)
+        first4 = " + ".join(str(v) for v in vals[:-1])
+        slips = slips_from(ans, [slip_v(first4, "That leaves out %s: {sum}. Add every day in the table." % days[-1]),
+                                 (ans + 10, "Check it: %d − %d = %d, but the other days make %s = %d. Add one day at a time." % (
+                                     ans + 10, vals[-1], ans + 10 - vals[-1], first4, ans - vals[-1])),
+                                 slip_v("%d × %d" % (max(vals), n), "That uses the biggest day for every day: {sum}. Add the real numbers.")], unit)
         ops, tot = add_chain(vals, "s")
         beats = [B("The table shows the %s on each day. We want the total for the week." % what, G("q", "%s: how many in all?" % ", ".join("%s %d" % (SHORT[d], v) for d, v in zip(days, vals)))),
                  B("In all means add every day. Which days do we add?", ask=ASK(*ask_order("tq%d" % i, "all %d days" % n, ["only the biggest day", "the first and the last"]),
@@ -71,9 +76,10 @@ def table_q(r, i):
         check = next(k for k in range(0, 100) if lo + k == hi)
         dh, dl = days[vals.index(hi)], days[vals.index(lo)]
         text = "The table shows the %s in one week: %s. How many more were there on the busiest day than on the quietest day?" % (what, tt)
-        slips = slips_from(ans, [(hi + lo, "This adds the two days. How many more means subtract."), (hi, "That is the busiest day itself. Subtract the quietest day from it."),
-                                 (hi - sorted(vals)[1], "This uses the second quietest day. The quietest day is %s with %d." % (dl, lo)),
-                                 (sorted(vals)[-2] - lo, "This uses the second busiest day. The busiest day is %s with %d." % (dh, hi))], unit)
+        slips = slips_from(ans, [slip_v("%d + %d" % (hi, lo), "That adds the two days: {sum}. How many more means subtract."),
+                                 (hi, "%d is the busiest day itself. Subtract the quietest day from it." % hi),
+                                 slip_v("%d − %d" % (hi, sorted(vals)[1]), "That uses the second quietest day: {sum}. The quietest day is %s with %d." % (dl, lo)),
+                                 slip_v("%d − %d" % (sorted(vals)[-2], lo), "That uses the second busiest day: {sum}. The busiest day is %s with %d." % (dh, hi))], unit)
         beats = [B("The table shows the %s. How many more on the busiest day than on the quietest day?" % what,
                    G("q", "%s" % ", ".join("%s %d" % (SHORT[d], v) for d, v in zip(days, vals))), G("q2", "Busiest − quietest = ?")),
                  B("Which is the busiest day?", ask=ASK(*ask_order("td%d" % i, "%s, %d" % (dh, hi), ["%s, %d" % next((d, v) for d, v in zip(days, vals) if d not in (dh, dl)), "%s, %d" % (dl, lo)]),
@@ -90,8 +96,10 @@ def table_q(r, i):
         ans = sum(part)
         check = sum(vals) - sum(vals[:-2])
         text = "The table shows the %s over six days: %s. How many were there on Friday and Saturday together?" % (what, tt)
-        slips = slips_from(ans, [(sum(vals), "This adds all six days. Only Friday and Saturday are wanted."), (abs(part[0] - part[1]), "This subtracts. Together means add."),
-                                 (sum(vals[:2]), "This adds Monday and Tuesday. Read the days carefully."), (ans + 10, "This comes from a slip in the adding.")], unit)
+        slips = slips_from(ans, [slip_v(" + ".join(str(v) for v in vals), "That adds all six days: {sum}. Only Friday and Saturday are wanted."),
+                                 slip_v("%d − %d" % (max(part), min(part)), "That subtracts: {sum}. Together means add."),
+                                 slip_v("%d + %d" % (vals[0], vals[1]), "That adds Monday and Tuesday: {sum}. Read the days carefully."),
+                                 (ans + 10, "Check it: %d − %d = %d, not %d." % (ans + 10, part[1], ans + 10 - part[1], part[0]))], unit)
         beats = [B("The table shows the %s for six days. We want Friday and Saturday together." % what,
                    G("q", "%s" % ", ".join("%s %d" % (SHORT[d], v) for d, v in zip(days, vals))), G("q2", "Fri + Sat = ?")),
                  B("Find the two days in the table.", MARK("q", "Fri %d" % part[0]), MARK("q", "Sat %d" % part[1])),
@@ -108,13 +116,12 @@ def table_q(r, i):
         ans = tot // n
         check = F(tot, n)
         text = "The table shows the %s on five days: %s. What is the average number per day?" % (what, tt)
-        cands = [(tot, "%d is the total. The average shares it equally among the %d days." % (tot, n))]
+        cands = [slip_v(" + ".join(str(v) for v in vals), "That is the total: {sum}. The average shares it equally among the %d days." % n)]
         if (max(vals) + min(vals)) % 2 == 0:
-            cands.append(((max(vals) + min(vals)) // 2, "This is halfway between the biggest and the smallest. The average uses every day."))
+            cands.append(slip_v("(%d + %d) ÷ 2" % (max(vals), min(vals)), "That is halfway between the biggest and the smallest: {sum}. The average uses every day."))
         if tot % 4 == 0:
-            cands.append((tot // 4, "This divides the total by 4. There are 5 days, so divide by 5."))
-        cands += [(ans + 5, "This comes from a slip. Add all five days, then divide by 5."),
-                  (ans - 5, "This comes from a slip. Add all five days, then divide by 5.")]
+            cands.append(slip_v("%d ÷ 4" % tot, "That divides the total by 4: {sum}. There are 5 days, so divide by 5."))
+        cands += [(v, "Check it: %d × 5 = %d, not %d. Add all five days, then divide by 5." % (v, 5 * v, tot)) for v in (ans + 5, ans - 5)]
         slips = slips_from(ans, cands, unit)
         ops, t2 = add_chain(vals, "s")
         lst = ", ".join(str(v) for v in vals)
@@ -139,8 +146,9 @@ def table_q(r, i):
         shown = ", ".join("%s %s" % (d, "?" if k == miss else str(v)) for k, (d, v) in enumerate(zip(days, vals)))
         text = "The table shows the %s in one week: %s. The total for the week is %d. How many were there on %s?" % (what, shown, tot, days[miss])
         s_known = sum(known)
-        slips = slips_from(ans, [(s_known, "%d is the other four days added. Take it away from the total %d." % (s_known, tot)), (tot, "That is the total for the whole week."),
-                                 (ans + 10, "This comes from a slip in the subtraction. Check by adding all five days."), (ans - 10, "This comes from a slip in the subtraction.")], unit)
+        slips = slips_from(ans, [slip_v(" + ".join(str(v) for v in known), "That is the other four days added: {sum}. Take it away from the total, %d." % tot),
+                                 (tot, "%d is the total for the whole week." % tot)]
+                           + [(v, "Check it: %d + %d = %d, not %d." % (s_known, v, s_known + v, tot)) for v in (ans + 10, ans - 10)], unit)
         ops, t2 = add_chain(known, "s")
         beats = [B("The table shows the %s, but one day is missing. The total for the week is %d." % (what, tot),
                    G("q", "%s" % ", ".join("%s %s" % (SHORT[d], "?" if k == miss else str(v)) for k, (d, v) in enumerate(zip(days, vals)))), G("q2", "Total %d. %s = ?" % (tot, SHORT[days[miss]]))),
@@ -162,9 +170,11 @@ def table_q(r, i):
         check = sum(key * p for p in pics)
         text = ("In a pictograph about books borrowed from a library, one picture of a book stands for %d books. It shows %s. How many books were borrowed on these four days?"
                 % (key, ", ".join("%d pictures for %s" % (p, d) for p, d in zip(pics, d4))))
-        slips = slips_from(ans, [(sum(pics), "%d is the number of pictures. Each picture stands for %d books." % (sum(pics), key)),
-                                 (key * max(pics), "This is only the busiest day. Add all four days."), (ans + key, "This counts one picture too many."),
-                                 (ans - key, "This counts one picture too few.")])
+        tp0 = sum(pics)
+        slips = slips_from(ans, [slip_v(" + ".join(str(p) for p in pics), "That is the number of pictures: {sum}. Each picture stands for %d books." % key),
+                                 slip_v("%d × %d" % (key, max(pics)), "That is only the busiest day: {sum}. Add all four days."),
+                                 slip_v("%d × %d" % (key, tp0 + 1), "That counts one picture too many: {sum}. There are %d pictures." % tp0),
+                                 slip_v("%d × %d" % (key, tp0 - 1), "That counts one picture too few: {sum}. There are %d pictures." % tp0)])
         ops, tp = add_chain(pics, "s")
         beats = [B("One picture stands for %d books. We want the books for all four days." % key,
                    G("q", "1 picture = %d books. Pictures: %s" % (key, ", ".join(str(p) for p in pics))), G("q2", "Books in all = ?")),

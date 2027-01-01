@@ -1506,7 +1506,7 @@
   "options": [
    "64 square centimetres",
    "24 square centimetres",
-   "42 square centimetres",
+   "144 square centimetres",
    "36 square centimetres"
   ],
   "hints": [
@@ -1525,7 +1525,7 @@
   "options": [
    "576 square centimetres",
    "72 square centimetres",
-   "342 square centimetres",
+   "1296 square centimetres",
    "324 square centimetres"
   ],
   "hints": [
@@ -1545,7 +1545,7 @@
    "81 square centimetres",
    "144 square centimetres",
    "36 square centimetres",
-   "90 square centimetres"
+   "324 square centimetres"
   ],
   "hints": [
    "Both shapes have the same perimeter. Find that perimeter first.",
@@ -1715,7 +1715,7 @@
  "G4D_QUADS_046": {
   "q": "A rectangular garden is 2 times as long as it is wide. The fence round it is 42 centimetres long. What is the area of the garden?",
   "options": [
-   "147 square centimetres",
+   "392 square centimetres",
    "196 square centimetres",
    "98 square centimetres",
    "42 square centimetres"
