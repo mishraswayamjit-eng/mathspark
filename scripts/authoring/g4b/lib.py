@@ -97,6 +97,25 @@ def norm(text):
     return re.sub(r"\s+", " ", str(text).replace("−", "-")).strip().lower()
 
 
+# "a" before a word that starts with a vowel sound. Only these nouns: the single letter a is an
+# algebra letter ("a and b") and must stay as it is.
+_AN_WORDS = ("aunt", "uncle", "equilateral", "old", "hour", "eight", "eleven")
+_AN_RE = re.compile(r"\b([Aa]) (?=(?:%s)\b)" % "|".join(_AN_WORDS))
+
+
+def articles(x):
+    """'a aunt' -> 'an aunt' in every string of x (strings, lists, tuples, dicts)."""
+    if isinstance(x, str):
+        return _AN_RE.sub(lambda m: m.group(1) + "n ", x)
+    if isinstance(x, list):
+        return [articles(v) for v in x]
+    if isinstance(x, tuple):
+        return tuple(articles(v) for v in x)
+    if isinstance(x, dict):
+        return {k: articles(v) for k, v in x.items()}
+    return x
+
+
 class Q(object):
     """One question as a generator returns it.
 
@@ -108,12 +127,12 @@ class Q(object):
                  check=None, answer_value=None):
         self.kind = kind
         self.difficulty = difficulty
-        self.text = text
-        self.right = right
-        self.wrong = wrong
-        self.hints = hints
-        self.steps = steps
-        self.beats = beats
+        self.text = articles(text)
+        self.right = articles(right)
+        self.wrong = articles(wrong)
+        self.hints = articles(hints)
+        self.steps = articles(steps)
+        self.beats = articles(beats)
         self.board = board          # the Living Maths board this type is shaped for, or None
         self.check = check          # teach-lesson check {variable, value}, or None
         self.answer_value = answer_value

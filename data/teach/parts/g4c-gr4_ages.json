@@ -766,12 +766,12 @@
   "origin": "rule",
   "beats": [
    {
-    "say": "A aunt is 4 times as old as the niece. In 6 years, their ages will add up to 32. How old is the niece now?",
+    "say": "An aunt is 4 times as old as the niece. In 6 years, their ages will add up to 32. How old is the niece now?",
     "board": [
      {
       "op": "write",
       "id": "g1",
-      "text": "A aunt is 4 times as old as the niece",
+      "text": "An aunt is 4 times as old as the niece",
       "tone": "given",
       "label": true
      },

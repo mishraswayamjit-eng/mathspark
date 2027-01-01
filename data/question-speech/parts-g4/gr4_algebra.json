@@ -1641,7 +1641,7 @@
   ]
  },
  "G4_C_ALGEBRA_034": {
-  "q": "Each side of a equilateral triangle is 3 x minus 5 centimetres. Which expression gives its perimeter in centimetres?",
+  "q": "Each side of an equilateral triangle is 3 x minus 5 centimetres. Which expression gives its perimeter in centimetres?",
   "options": [
    "9 x minus 5",
    "6 x minus 8",
@@ -1649,7 +1649,7 @@
    "6 x minus 10"
   ],
   "hints": [
-   "A equilateral triangle has 3 equal sides, so the perimeter is 3 times side.",
+   "An equilateral triangle has 3 equal sides, so the perimeter is 3 times side.",
    "Multiply both parts of the side by 3: the 3 x and the 5.",
    "A similar one: a square with side 2 a plus 3 centimetres has perimeter 4 times 2 a plus 3 equals 8 a plus 12 centimetres."
   ],

@@ -3248,7 +3248,7 @@
     ]
    },
    {
-    "say": "How many equal sides does a equilateral triangle have?",
+    "say": "How many equal sides does an equilateral triangle have?",
     "ask": {
      "kind": "choose",
      "choices": [
@@ -3257,7 +3257,7 @@
       "4"
      ],
      "answer": 0,
-     "ifNot": "Count them: a equilateral triangle has 3 equal sides."
+     "ifNot": "Count them: an equilateral triangle has 3 equal sides."
     }
    },
    {
