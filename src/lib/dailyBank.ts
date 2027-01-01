@@ -130,7 +130,7 @@ export function toChallengeQuestions(rows: ReadonlyArray<DailyRow>, withVisual: 
   const out: ChallengeQuestion[] = [];
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
-    const served = withVisual({ ...r, stepByStep: parseUnknownArray(r.stepByStep) }, { withSolution: true });
+    const served = withVisual({ ...r, stepByStep: parseUnknownArray(r.stepByStep, r.id) }, { withSolution: true });
     const steps: ChallengeQuestion['stepByStep'] = [];
     const rawSteps = Array.isArray(served.stepByStep) ? served.stepByStep : [];
     for (let s = 0; s < rawSteps.length; s++) {

@@ -4,6 +4,7 @@ import { getTopicsForGrade, extraTopicKeys } from '@/data/topicTree';
 import { paperShape } from '@/data/mockPaperShape';
 import { shuffle } from '@/lib/shuffle';
 import { matchesSubTopicKey } from '@/lib/sharedUtils';
+import { parseUnknownArray } from '@/lib/jsonFields';
 import type { PYQYear } from '@/types';
 
 // ── Config ────────────────────────────────────────────────────────────────────
@@ -93,8 +94,9 @@ export const TOPIC_NAMES: Record<string, string> = {
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 /** Safe JSON parse for stepByStep — never crash on bad data */
-function safeParseSteps(json: string | null): unknown[] {
-  try { return JSON.parse(json ?? '[]'); } catch { return []; }
+/** A question's stored steps; a malformed value is logged (question id only) and gives []. */
+function safeParseSteps(json: string | null, questionId: string): unknown[] {
+  return parseUnknownArray(json ?? '[]', questionId);
 }
 
 
@@ -388,7 +390,7 @@ export async function generatePYQPaper(year: PYQYear, grade: number = 4) {
   return {
     questions: questions.map((q) => ({
       ...q,
-      stepByStep: safeParseSteps(q.stepByStep),
+      stepByStep: safeParseSteps(q.stepByStep, q.id),
     })),
     timeLimitMs:    questions.length * PAST_PAPER_MS_PER_QUESTION,
     totalQuestions: questions.length,
@@ -666,7 +668,7 @@ async function generateBlueprintPaper(studentId: string, grade: number, cfg: Pap
   return {
     questions: ordered.map((q) => ({
       ...q,
-      stepByStep: safeParseSteps(q.stepByStep),
+      stepByStep: safeParseSteps(q.stepByStep, q.id),
     })),
     timeLimitMs:    cfg.timeLimitMs,
     totalQuestions: ordered.length,

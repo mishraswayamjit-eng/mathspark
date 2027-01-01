@@ -63,7 +63,7 @@ export async function GET(req: Request) {
       );
     }
 
-    const stepByStep = parseUnknownArray(q.stepByStep);
+    const stepByStep = parseUnknownArray(q.stepByStep, q.id);
     // correctAnswer is included: adaptive practice grades per-question on the
     // client for instant feedback, offline play, option highlighting, and the
     // post-answer reveal. The authoritative record (XP, progress, mastery) is

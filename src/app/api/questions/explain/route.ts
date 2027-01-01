@@ -77,7 +77,7 @@ export async function GET(req: Request) {
     // explained meanwhile, as the lesson route would hold it back too.
     if (testRunning) return notAvailable();
 
-    const stepByStep = parseUnknownArray(question.stepByStep);
+    const stepByStep = parseUnknownArray(question.stepByStep, questionId);
     // Same payload as /api/questions/next (correctAnswer included for the same
     // reason: practice marks the answer on the spot, and /api/attempts re-grades
     // on the server, so XP, mastery and progress never depend on this value).

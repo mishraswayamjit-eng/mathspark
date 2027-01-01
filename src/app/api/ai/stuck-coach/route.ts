@@ -80,7 +80,7 @@ export async function POST(req: Request) {
 
   // Extract verified step text (grounding) without leaking the final answer.
   // We drop the last step, which typically states the answer outright.
-  const steps = parseUnknownArray(question.stepByStep)
+  const steps = parseUnknownArray(question.stepByStep, questionId)
     .map((s) => {
       if (!s || typeof s !== 'object') return '';
       const obj = s as { text?: unknown; latex?: unknown };
