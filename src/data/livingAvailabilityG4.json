@@ -3,26 +3,26 @@
   "topics": {
     "gr4_numbers": {
       "questions": {
-        "real": 117,
+        "real": 167,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 64,
+        "real": 114,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "place": 64
+        "place": 114
       },
       "chapters": {
         "gr4_numbers.placevalue": {
-          "real": 41,
+          "real": 74,
           "ai": 0,
           "textbook": 0
         },
         "gr4_numbers.forming": {
-          "real": 14,
+          "real": 28,
           "ai": 0,
           "textbook": 0
         },
@@ -32,7 +32,7 @@
           "textbook": 0
         },
         "gr4_numbers.digits": {
-          "real": 7,
+          "real": 10,
           "ai": 0,
           "textbook": 0
         }
@@ -40,36 +40,36 @@
     },
     "gr4_factors": {
       "questions": {
-        "real": 160,
+        "real": 245,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 81,
+        "real": 157,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "factors": 81
+        "factors": 157
       },
       "chapters": {
         "gr4_factors.factors": {
-          "real": 9,
+          "real": 15,
           "ai": 0,
           "textbook": 0
         },
         "gr4_factors.divisibility": {
-          "real": 16,
+          "real": 37,
           "ai": 0,
           "textbook": 0
         },
         "gr4_factors.hcflcm": {
-          "real": 46,
+          "real": 70,
           "ai": 0,
           "textbook": 0
         },
         "gr4_factors.word": {
-          "real": 10,
+          "real": 35,
           "ai": 0,
           "textbook": 0
         }
@@ -77,37 +77,37 @@
     },
     "gr4_fractions": {
       "questions": {
-        "real": 142,
+        "real": 186,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 89,
+        "real": 130,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "fractions": 88,
+        "fractions": 129,
         "flow": 1
       },
       "chapters": {
         "gr4_fractions.basics": {
-          "real": 20,
+          "real": 38,
           "ai": 0,
           "textbook": 0
         },
         "gr4_fractions.compare": {
-          "real": 17,
+          "real": 25,
           "ai": 0,
           "textbook": 0
         },
         "gr4_fractions.addsub": {
-          "real": 18,
+          "real": 27,
           "ai": 0,
           "textbook": 0
         },
         "gr4_fractions.of": {
-          "real": 31,
+          "real": 37,
           "ai": 0,
           "textbook": 0
         },
@@ -120,38 +120,38 @@
     },
     "gr4_operations": {
       "questions": {
-        "real": 201,
+        "real": 261,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 168,
+        "real": 223,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "place": 90,
-        "expr": 77,
+        "place": 112,
+        "expr": 110,
         "bar": 1
       },
       "chapters": {
         "gr4_operations.basic": {
-          "real": 50,
+          "real": 52,
           "ai": 0,
           "textbook": 0
         },
         "gr4_operations.bodmas": {
-          "real": 70,
+          "real": 92,
           "ai": 0,
           "textbook": 0
         },
         "gr4_operations.signs": {
-          "real": 12,
+          "real": 23,
           "ai": 0,
           "textbook": 0
         },
         "gr4_operations.word": {
-          "real": 36,
+          "real": 56,
           "ai": 0,
           "textbook": 0
         }
@@ -159,37 +159,37 @@
     },
     "gr4_decimals": {
       "questions": {
-        "real": 112,
+        "real": 155,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 65,
+        "real": 104,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "place": 63,
+        "place": 102,
         "expr": 2
       },
       "chapters": {
         "gr4_decimals.place": {
-          "real": 10,
+          "real": 24,
           "ai": 0,
           "textbook": 0
         },
         "gr4_decimals.convert": {
-          "real": 7,
+          "real": 13,
           "ai": 0,
           "textbook": 0
         },
         "gr4_decimals.calc": {
-          "real": 19,
+          "real": 33,
           "ai": 0,
           "textbook": 0
         },
         "gr4_decimals.word": {
-          "real": 29,
+          "real": 34,
           "ai": 0,
           "textbook": 0
         }
@@ -553,27 +553,27 @@
     },
     "gr4_squares": {
       "questions": {
-        "real": 70,
+        "real": 107,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 27,
+        "real": 58,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "squares": 23,
+        "squares": 54,
         "expr": 4
       },
       "chapters": {
         "gr4_squares.squares": {
-          "real": 15,
+          "real": 27,
           "ai": 0,
           "textbook": 0
         },
         "gr4_squares.puzzles": {
-          "real": 12,
+          "real": 31,
           "ai": 0,
           "textbook": 0
         }
