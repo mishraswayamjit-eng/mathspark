@@ -13,7 +13,7 @@ Question types (modelled on the kinds the real papers ask, not their text or num
 """
 import itertools
 
-from lib import ANS, ASK, B, CIRC, FIG, GIVEN, LB, Q, UL, W, ind, pick, similar
+from lib import ANS, ASK, B, CIRC, FIG, GIVEN, LB, Q, UL, W, ind, pick, similar, slip
 
 TOPIC = "gr4_numbers"
 
@@ -62,6 +62,22 @@ def seat_times(i):
     return "1" if i == 0 else ind(10 ** i)
 
 
+def islip(made, note):
+    """slip() for whole numbers written with Indian commas: the option is the value of `made`
+    (worked out by the notes rule's parser), and "{sum}" becomes "made = value", both with commas."""
+    text, _ = slip(made.replace(",", ""), "{sum}")
+    v = int(text)
+    return ind(v), note.replace("{sum}", "%s = %s" % (made, ind(v)))
+
+
+def expand(num):
+    """A number as the sum of what its digits are worth: 86431 -> '80,000 + 6,000 + 400 + 30 + 1'."""
+    s = str(int(num))
+    terms = [ind(int(c) * 10 ** (len(s) - 1 - k)) for k, c in enumerate(s) if c != "0"]
+    assert len(terms) > 1, num
+    return " + ".join(terms)
+
+
 def distinct(ans, cands, k=3):
     out = []
     for v, note in cands:
@@ -86,11 +102,13 @@ def pv_difference(n, da, db, diff):
     text = pick(key, ["What is the difference between the place values of %d and %d in %s?" % (da, db, ind(n)),
                       "In the number %s, find the difference between the place value of %d and the place value of %d." % (ind(n), da, db)])
     wrong = distinct(ans, [
-        (ind(pa + pb), "%s adds the two place values. Difference means take away." % ind(pa + pb)),
-        (ind(pa - db), "%s takes away the face value of %d. We need its place value, %s." % (ind(pa - db), db, ind(pb)) if ib > 0 else None),
-        (ind(pa // 10 - pb) if pa // 10 > pb else None, "This counts the %d one seat too low. It is in the %s place." % (da, PLACE[ia])),
-        (ind(da - db) if da > db else None, "%d − %d uses only the digits. Each digit is worth more because of its seat." % (da, db)),
-        (ind(pa * 10 - pb), "This puts the %d one seat too high. It is in the %s place." % (da, PLACE[ia])),
+        islip("%s + %s" % (ind(pa), ind(pb)), "That adds the two place values: {sum}. Difference means take away."),
+        islip("%s − %d" % (ind(pa), db), "That takes away the face value of %d: {sum}. We need its place value, %s." % (db, ind(pb))) if ib > 0 else (None, None),
+        islip("%s − %s" % (ind(pa // 10), ind(pb)), "This counts the %d one seat too low, as %s: {sum}. It is in the %s place, so it is worth %s." % (
+            da, ind(pa // 10), PLACE[ia], ind(pa))) if pa // 10 > pb else (None, None),
+        islip("%d − %d" % (da, db), "That uses only the digits: {sum}. Each digit is worth more because of its seat.") if da > db else (None, None),
+        islip("%s − %s" % (ind(pa * 10), ind(pb)), "This puts the %d one seat too high, as %s: {sum}. It is in the %s place, so it is worth %s." % (
+            da, ind(pa * 10), PLACE[ia], ind(pa))),
     ])
     hints = [
         "Place value = the digit × the value of its place. Count the places from the right.",
@@ -134,10 +152,12 @@ def pv_face(n, d, mode, d2, diff):
         text = pick(key, ["What is the difference between the place value and the face value of %d in %s?" % (d, ind(n)),
                           "In %s, by how much is the place value of %d more than its face value?" % (ind(n), d)])
         wrong = distinct(ans, [
-            (ind(p), "%s is the place value alone. Take away the face value, %d." % (ind(p), d)),
-            (ind(p + d), "%s adds the two values. Difference means take away." % ind(p + d)),
-            (ind(p // 10 - d), "This counts the %d one seat too low. It is in the %s place." % (d, PLACE[i])),
-            (ind(p * 10 - d), "This counts the %d one seat too high. It is in the %s place." % (d, PLACE[i])),
+            islip("%d × %s" % (d, seat_times(i)), "That is the place value alone: {sum}. Now take away the face value, %d." % d),
+            islip("%s + %d" % (ind(p), d), "That adds the two values: {sum}. Difference means take away."),
+            islip("%s − %d" % (ind(p // 10), d), "This counts the %d one seat too low, as %s: {sum}. It is in the %s place, so it is worth %s." % (
+                d, ind(p // 10), PLACE[i], ind(p))),
+            islip("%s − %d" % (ind(p * 10), d), "This counts the %d one seat too high, as %s: {sum}. It is in the %s place, so it is worth %s." % (
+                d, ind(p * 10), PLACE[i], ind(p))),
         ])
         hints = ["The face value of a digit is the digit itself. Its place value depends on its seat.",
                  "Find the place value of %d, then take away %d." % (d, d),
@@ -169,10 +189,11 @@ def pv_face(n, d, mode, d2, diff):
         text = pick(key, ["What is the product of the place value of %d and the face value of %d in %s?" % (d, d2, ind(n)),
                           "In %s, multiply the place value of %d by the face value of %d. What do you get?" % (ind(n), d, d2)])
         wrong = distinct(ans, [
-            (ind(p * p2), "%s uses the place value of %d. The question asks for its face value, %d." % (ind(p * p2), d2, d2)),
-            (ind(d * d2), "%s multiplies the two face values. The %d needs its place value, %s." % (ind(d * d2), d, ind(p))),
-            (ind(p + d2), "%s adds. Product means multiply." % ind(p + d2)),
-            (ind(ans * 10), "This counts the %d one seat too high. It is in the %s place." % (d, PLACE[i])),
+            islip("%s × %s" % (ind(p), ind(p2)), "That uses the place value of %d, %s: {sum}. The question asks for its face value, %d." % (d2, ind(p2), d2)),
+            islip("%d × %d" % (d, d2), "That multiplies the two face values: {sum}. The %d needs its place value, %s." % (d, ind(p))),
+            islip("%s + %d" % (ind(p), d2), "That adds: {sum}. Product means multiply."),
+            islip("%s × %d" % (ind(p * 10), d2), "This counts the %d one seat too high, as %s: {sum}. It is in the %s place, so it is worth %s." % (
+                d, ind(p * 10), PLACE[i], ind(p))),
         ])
         hints = ["Face value is the digit itself. Place value is the digit × the value of its place.",
                  "Find the place value of %d and the face value of %d, then multiply." % (d, d2),
@@ -218,11 +239,13 @@ def swap_difference(n, a, b, diff):
     key = "sw%d_%d_%d" % (n, a, b)
     text = pick(key, ["In %s, the digits %d and %d change places. What is the difference between the new number and the old number?" % (ind(n), a, b),
                       "The digits %d and %d of %s are interchanged. Find the difference between the two numbers." % (a, b, ind(n))])
+    hi_d, lo_d = max(x, y), min(x, y)
     wrong = distinct(ans, [
-        (ind(big_seat), "%s counts only the %s seat. The %s seat changed too." % (ind(big_seat), PLACE[ih], PLACE[il])),
-        (ind(big_seat + small_seat), "This adds both changes. One seat went up and the other went down, so take one from the other."),
-        (ind(abs(y - x) * 10 ** (ih - 1) - small_seat) if ih - 1 > il else None, "This counts the %s seat one place too low." % PLACE[ih]),
-        (ind(abs(y - x)), "%d is the difference of the digits. Each digit is worth more because of its seat." % abs(y - x)),
+        islip("%s − %s" % (ind(hi_d * 10 ** ih), ind(lo_d * 10 ** ih)), "That counts only the %s seat: {sum}. The %s seat changed too." % (PLACE[ih], PLACE[il])),
+        islip("%s + %s" % (ind(big_seat), ind(small_seat)), "That adds both changes: {sum}. One seat went up and the other went down, so take one from the other."),
+        islip("%s − %s" % (ind(big_seat // 10), ind(small_seat)), "This counts the %s seat one place too low, as %s: {sum}. The change there is %s." % (
+            PLACE[ih], ind(big_seat // 10), ind(big_seat))) if ih - 1 > il else (None, None),
+        islip("%d − %d" % (hi_d, lo_d), "That is only the difference of the digits: {sum}. Each digit is worth more because of its seat."),
     ])
     hints = ["Write the new number under the old one. Only two seats change.",
              "One seat goes up and the other goes down. Find each change, then take the smaller from the bigger.",
@@ -285,12 +308,15 @@ def pv_times(n, a, b, diff):
                           "How many times the place value of %d is the place value of %d in %s?" % (db, da, ind(n))])
         given = "%s: (value of %d) is ? times (value of %d)" % (ind(n), da, db)
     seat_ratio = 10 ** (ia - ib)
+    assert seat_ratio == 10 ** ia // 10 ** ib
     wrong = distinct(ans, [
-        (ind(pa - pb), "%s is how much more, found by taking away. How many times means divide." % ind(pa - pb)),
-        (ind(seat_ratio) if not same else None, "%s compares only the seats. The digits are different, so use the place values %s and %s." % (ind(seat_ratio), ind(pa), ind(pb))),
-        (ind(ans * 10), "This puts the %d one seat too high. Count the seats from the right again." % da),
-        (ind(ans // 10) if ans % 10 == 0 and ans // 10 > 1 else None, "This puts the %d one seat too low. Count the seats from the right again." % da),
-        (ind(pa), "%s is the place value of the first digit. Divide it by %s." % (ind(pa), ind(pb))),
+        islip("%s − %s" % (ind(pa), ind(pb)), "That is how much more, found by taking away: {sum}. How many times means divide."),
+        islip("%s ÷ %s" % (ind(10 ** ia), ind(10 ** ib)), "That compares only the seats: {sum}. The digits are different, so use the place values %s and %s." % (
+            ind(pa), ind(pb))) if not same else (None, None),
+        islip("%s ÷ %s" % (ind(pa * 10), ind(pb)), "This puts the %d one seat too high, as %s: {sum}. Count the seats from the right again." % (da, ind(pa * 10))),
+        islip("%s ÷ %s" % (ind(pa // 10), ind(pb)), "This puts the %d one seat too low, as %s: {sum}. Count the seats from the right again." % (
+            da, ind(pa // 10))) if ans % 10 == 0 and ans // 10 > 1 else (None, None),
+        islip("%d × %s" % (da, seat_times(ia)), "That is only the place value of the first digit: {sum}. Divide it by %s." % ind(pb)),
     ])
     hints = ["Find the place value of each digit first.",
              "How many times means divide: the first place value ÷ the second.",
@@ -388,20 +414,26 @@ def digits_extreme(ds, want, rule, diff):
         text = "Using each of the digits %s exactly once, what is the %s %d-digit number?" % (dl_, want, nd)
         given = "Digits %s: %s %d-digit number = ?" % (dl_, want, nd)
     cands = []
+    if rule in ("even", "odd"):
+        broken = lambda num: "it ends in %s, so it is not %s" % (num[-1], rule)
+    elif rule:
+        broken = lambda num: "it has %s in the %s place, not %d" % (num[len(num) - 1 - rule[2]], PLACE[rule[2]], rule[1])
+    keeps = "It keeps the rule" if rule else "It uses each digit once"
     if free_best != ans:
-        cands.append((ind(int(free_best)), "%s is the %s number from these digits, but it breaks the rule%s." % (ind(int(free_best)), want, (": it is not %s" % rule) if rule in ("even", "odd") else "")))
-    cands.append((ind(int(runner)), "%s keeps the rule, but %s is %s." % (ind(int(runner)), ind(int(ans)), "greater" if want == "greatest" else "smaller")))
+        cands.append(islip(expand(free_best), "That is the %s number from these digits: {sum}. But %s." % (want, broken(free_best))))
+    cands.append(islip(expand(runner), "%s: {sum}. But %s is %s." % (keeps, ind(int(ans)), "greater" if want == "greatest" else "smaller")))
     if 0 in ds and want == "smallest":
         lead0 = "".join(map(str, sorted(ds)))
         alt = lead0[1] + lead0[0] + lead0[2:]
         nz = [c for c in sorted(ds) if c != 0]
         up = str(nz[0]) + "".join(map(str, nz[1:])) + "0"
         if _ok(up, rule):
-            cands.append((ind(int(up)), "%s puts the 0 last. The 0 can sit right behind the first digit, which makes the number smaller." % ind(int(up))))
+            cands.append(islip(expand(up), "That puts the 0 last: {sum}. The 0 can sit right behind the first digit, which makes the number smaller."))
     others = [v for v in valid if v not in (ans, runner)]
     far = others[len(others) // 2] if others else None
     if far:
-        cands.append((ind(int(far)), "%s keeps the rule, but it is not the %s. Put the %s digits in the highest seats." % (ind(int(far)), want, "biggest" if want == "greatest" else "smallest")))
+        cands.append(islip(expand(far), "%s: {sum}. But it is not the %s: put the %s digits in the highest seats." % (
+            keeps, want, "biggest" if want == "greatest" else "smallest")))
     wrong = distinct(ind(int(ans)), cands)
     hints = ["For the greatest number, the biggest digits go in the highest seats; for the smallest, the smallest digits do (but never 0 first).",
              ("First decide which digit must go in the ones place so the number is %s." % rule) if rule in ("even", "odd")
@@ -486,11 +518,12 @@ def greatest_smallest(ds, op, diff):
         s0 = int("".join(map(str, sorted(ds))))   # the 0 put first: too few digits
         nz = sorted(d for d in ds if d != 0)
         s_end = int("".join(map(str, nz)) + "0")
-        cands.append((ind(g - s0 if op == "−" else g + s0), "This uses %s as the smallest, but a number cannot start with 0. The smallest is %s." % (ind(s0), ind(s))))
-        cands.append((ind(g - s_end if op == "−" else g + s_end), "This uses %s as the smallest. The 0 can sit right behind the first digit: %s is smaller." % (ind(s_end), ind(s))))
-    cands.append((ind(g + s if op == "−" else g - s), "%s %s the two numbers. The question asks for their %s." % (ind(g + s if op == "−" else g - s), "adds" if op == "−" else "takes away", word)))
-    cands.append((ind(s), "%s is only the smallest number. The question wants the %s." % (ind(s), word)))
-    cands.append((ind(g), "%s is only the greatest number. The question wants the %s." % (ind(g), word)))
+        cands.append(islip("%s %s %s" % (ind(g), op, ind(s0)), "That takes %s as the smallest: {sum}. But a number cannot start with 0, so the smallest is %s." % (ind(s0), ind(s))))
+        cands.append(islip("%s %s %s" % (ind(g), op, ind(s_end)), "That takes %s as the smallest: {sum}. The 0 can sit right behind the first digit: %s is smaller." % (ind(s_end), ind(s))))
+    cands.append(islip("%s %s %s" % (ind(g), "+" if op == "−" else "−", ind(s)), "That %s the two numbers: {sum}. The question asks for their %s." % (
+        "adds" if op == "−" else "takes away", word)))
+    cands.append(islip(expand(s), "That is only the smallest number: {sum}. The question wants the %s." % word))
+    cands.append(islip(expand(g), "That is only the greatest number: {sum}. The question wants the %s." % word))
     wrong = distinct(ind(ans), cands)
     hints = ["For the greatest number, write the digits from biggest to smallest.",
              "For the smallest, start with the smallest digit that is not 0; a 0 can come second." if 0 in ds else "For the smallest, write the digits from smallest to biggest.",
@@ -565,24 +598,30 @@ def clue_number(num, order, diff, extra=None):
     swapped = dict(dig)
     swapped[nd - 1], swapped[0] = dig[0], dig[nd - 1]
     swap_num = int("".join(str(swapped[i]) for i in range(nd - 1, -1, -1)))
-    cands = [(ind(int(told)), "%s writes the digits in the order the clues were told. Each digit must go to its own seat." % ind(int(told)))]
+    cands = [islip(expand(told), "That writes the digits in the order the clues were told: {sum}. Each digit must go to the seat its clue names.")]
     if swapped[nd - 1] != 0:
-        cands.append((ind(swap_num), "This mixes up the greatest place and the least place. The greatest place is at the far left."))
+        cands.append(islip(expand(swap_num), "This mixes up the greatest place and the least place: {sum}. The greatest place is at the far left."))
     # one middle pair swapped
     a_, b_ = 1, 2
     sw2 = dict(dig)
     sw2[a_], sw2[b_] = dig[b_], dig[a_]
-    cands.append((ind(int("".join(str(sw2[i]) for i in range(nd - 1, -1, -1)))), "Check the %s and %s digits again: they have changed places." % (PLACE[a_], PLACE[b_])))
+    cands.append(islip(expand("".join(str(sw2[i]) for i in range(nd - 1, -1, -1))), "This swaps the %s and %s digits: {sum}. The clues put %d in the %s place and %d in the %s place." % (
+        PLACE[a_], PLACE[b_], dig[b_], PLACE[b_], dig[a_], PLACE[a_])))
     if extra:
         i, j, k = extra
         sw3 = dict(dig)
         if dig[j] - k >= 0:
+            # The slip: k less instead of k more.
             sw3[i] = dig[j] - k
-            note3 = "The %s digit is %d more than the %s digit, not less." % (PLACE[i], k, PLACE[j])
+            note3 = "That makes the %s digit %d less than the %s digit, %d − %d = %d: {sum}. It is %d more: %d + %d = %d." % (
+                PLACE[i], k, PLACE[j], dig[j], k, dig[j] - k, k, dig[j], k, dig[i])
         else:
-            sw3[i] = dig[j] + k + 1
-            note3 = "The %s digit is exactly %d more than the %s digit: %d + %d = %d." % (PLACE[i], k, PLACE[j], dig[j], k, dig[j] + k)
-        cands.insert(1, (ind(int("".join(str(sw3[x]) for x in range(nd - 1, -1, -1)))), note3))
+            # The slip: the clue's own number, k, written as the digit.
+            sw3[i] = k
+            note3 = "That puts the clue's %d itself in the %s place: {sum}. The %s digit is %d more than the %s digit: %d + %d = %d." % (
+                k, PLACE[i], PLACE[i], k, PLACE[j], dig[j], k, dig[i])
+        assert sw3[i] != dig[i]
+        cands.insert(1, islip(expand("".join(str(sw3[x]) for x in range(nd - 1, -1, -1))), note3))
     wrong = distinct(ind(num), cands)
     hints = ["Draw %d empty seats and name them from the right: ones, tens, hundreds, and so on." % nd,
              "The greatest place is the seat furthest to the left; the least place is the ones.",
@@ -638,13 +677,16 @@ def pv_in_greatest(nums, d, want, diff):
     other = max(nums) if want == "smallest" else min(nums)
     oi = where(other, d)
     runner = sorted(nums)[-2 if want == "greatest" else 1]
-    cands = [(ind(pv(other, oi)), "%s is the place value of %d in %s, the %s number." % (ind(pv(other, oi)), d, ind(other), "smallest" if want == "greatest" else "greatest")),
-             (ind(pv(runner, where(runner, d))), "%s is its place value in %s. Check which number is the %s again." % (ind(pv(runner, where(runner, d))), ind(runner), want)),
+    def pv_sum(x):
+        return "%d × %s" % (d, seat_times(where(x, d)))
+
+    cands = [islip(pv_sum(other), "That is the place value of %d in %s, the %s number: {sum}." % (d, ind(other), "smallest" if want == "greatest" else "greatest")),
+             islip(pv_sum(runner), "That is its place value in %s: {sum}. Check which number is the %s again." % (ind(runner), want)),
              (str(d), "%d is the face value. The place value depends on the seat." % d),
-             (ind(ans * 10), "This counts the %d one seat too high." % d)]
+             islip("%d × %s" % (d, ind(10 ** (i + 1))), "This counts the %d one seat too high: {sum}. In %s the %d is in the %s place." % (d, ind(pickn), d, PLACE[i]))]
     for x in nums:
         if x not in (pickn, other, runner):
-            cands.append((ind(pv(x, where(x, d))), "%s is its place value in %s, which is not the %s number." % (ind(pv(x, where(x, d))), ind(x), want)))
+            cands.append(islip(pv_sum(x), "That is its place value in %s, which is not the %s number: {sum}." % (ind(x), want)))
     wrong = distinct(ind(ans), cands)
     hints = ["First find the %s number: compare the digits from the left." % want,
              "Then find the seat of %d in that number and multiply." % d,
@@ -726,12 +768,14 @@ def number_name(n, diff):
     # Slips: the thousands written without its place-holding zero, or the ones without theirs.
     cands = []
     if t < 10:
-        cands.append((ind(int(str(l) + str(t) + "%03d" % u)), "This leaves out the 0 that holds the ten-thousands place. One lakh needs 6 digits in all."))
+        short = str(l) + str(t) + "%03d" % u
+        cands.append(islip(expand(short), "That leaves out the 0 that holds the ten-thousands place, so it reads {sum}, with only %d digits. %s lakh needs %d digits." % (
+            len(short), two(l).capitalize(), len(str(n)))))
     if u < 100:
-        cands.append((ind(int(str(l) + "%02d" % t + str(u))), "This leaves out a 0 in the hundreds or tens place, so the number has too few digits."))
-    cands.append((ind(l * 100000 + t * 10000 + u), "This writes the thousands one place too high."))
-    cands.append((ind(l * 10000 + t * 1000 + u), "This takes a lakh as 10,000. A lakh is 1,00,000."))
-    cands.append((ind(n + 1000 * 9), "Check the thousands again."))
+        cands.append(islip(expand(str(l) + "%02d" % t + str(u)), "The last part, %s, needs 3 seats: %03d. Written as just %d, the number reads {sum}." % (three(u), u, u)))
+    assert u > 0
+    cands.append(islip("%s + %d × 10,000 + %d" % (ind(l * 100000), t, u), "That writes the thousands one place too high, as ten-thousands: {sum}."))
+    cands.append(islip("%d × 10,000 + %s + %d" % (l, ind(t * 1000), u), "That takes a lakh as 10,000: {sum}. A lakh is 1,00,000."))
     wrong = distinct(ind(n), cands)
     hints = ["Split the name into lakhs, thousands and the rest.",
              "1 lakh = 1,00,000 and 1 thousand = 1,000. Put a 0 in every empty place.",
