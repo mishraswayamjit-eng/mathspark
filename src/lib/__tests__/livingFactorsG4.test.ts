@@ -54,7 +54,7 @@ describe('factor board, Grade 4 Factors & Multiples', () => {
   }, 120000);
 
   it('serves at least the measured count, every one on the factor board', () => {
-    expect(qs.length).toBe(160);
+    expect(qs.length).toBe(245);
     expect(served.size).toBeGreaterThanOrEqual(FLOOR);
     for (const [id, l] of Array.from(served)) expect(l.scene.board, id).toBe('factors');
     for (const q of qs) expect(!!q.board, q.id).toBe(served.has(q.id));

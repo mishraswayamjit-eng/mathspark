@@ -33,7 +33,7 @@ describe('square and root board, Grade 4', () => {
   });
 
   it(`serves at least ${FLOOR} Grade 4 squares questions on the board`, () => {
-    expect(qs.length).toBe(70);
+    expect(qs.length).toBe(107);
     expect(served.length).toBeGreaterThanOrEqual(FLOOR);
   });
 

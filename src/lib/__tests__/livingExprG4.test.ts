@@ -6,7 +6,7 @@
  * questions (src/lib/living/expr/grade4.ts), so every Grade 5 scene stays as it was.
  *
  * Checks here:
- *   - the Grade 4 id test matches every Grade 4 bank id and no Grade 5 bank id;
+ *   - the Grade 4 id test matches every Grade 4 bank id and no id of any other grade;
  *   - over every Grade 4 question of the topics this work touched, each served expressions
  *     scene passes the board's truth checks and ends on the keyed answer (or hands back);
  *   - the Grade 4 shape serves the measured questions, and the same lesson under a
@@ -47,6 +47,20 @@ describe('Grade 4 question ids', () => {
     expect(g5.length).toBeGreaterThan(1000);
     expect(g4.filter((id) => !isGrade4Question(id))).toEqual([]);
     expect(g5.filter((id) => isGrade4Question(id))).toEqual([]);
+  });
+
+  it('matches no id of any other grade in the bank', () => {
+    const grades = readdirSync(path.join(process.cwd(), 'data', 'bank'))
+      .map((d) => /^grade(\d+)$/.exec(d))
+      .filter((m): m is RegExpExecArray => m !== null)
+      .map((m) => Number(m[1]))
+      .filter((g) => g !== 4);
+    expect(grades).toEqual(expect.arrayContaining([2, 3, 5, 6, 7, 8, 9]));
+    for (const g of grades) {
+      const ids = bankIds(g);
+      expect(ids.length, `grade ${g}`).toBeGreaterThan(0);
+      expect(ids.filter((id) => isGrade4Question(id)), `grade ${g}`).toEqual([]);
+    }
   });
 });
 
