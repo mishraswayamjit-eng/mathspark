@@ -78,7 +78,7 @@ const COMPARISON_ROWS = [
 const HOW_IT_WORKS = [
   { n: '01', title: 'Try a question, right now',
     body: 'Answer the question above. No sign up, no email — just see how it feels to learn with MathSpark.' },
-  { n: '02', title: '2-minute start',
+  { n: '02', title: 'A quick start',
     body: 'Pick your grade and answer 5 quick questions. No timer. We find out what your child already knows and start from there.' },
   { n: '03', title: 'A short practice each day',
     body: "Ten questions at your child's level, with hints, step-by-step solutions, streaks and XP." },
@@ -213,7 +213,7 @@ export default function LandingPage() {
         <div className={`${WRAP} grid gap-12 tab:grid-cols-2 tab:gap-10 lap:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lap:gap-20 items-center pt-10 pb-16 tab:pt-14 lap:pt-20 lap:pb-24`}>
           <div className="min-w-0">
             <h1 className="font-display text-display tab:text-stage lap:text-board text-ink leading-[1.12] mb-4">
-              Try an IPM practice question<br />
+              Try an IPM-style practice question<br />
               <Highlight wipe>right now.</Highlight>
             </h1>
             <p className="text-ink-muted text-body lap:text-question leading-relaxed mb-3 max-w-[34rem]">
@@ -294,7 +294,7 @@ export default function LandingPage() {
               <Link href="/start" className={buttonClass({ className: 'px-8 min-h-[56px]' })}>
                 Start the free 5-question quiz
               </Link>
-              <p className="text-ink-muted text-caption mt-3">Takes 2 minutes. No sign up needed. For Grades 4–5 right now.</p>
+              <p className="text-ink-muted text-caption mt-3">Takes a few minutes. No sign up needed. For Grades 4–5 right now.</p>
             </div>
           </SectionFade>
         </div>
@@ -548,7 +548,7 @@ export default function LandingPage() {
             </span>
             <div>
               <h2 className="font-display text-heading tab:text-display text-ink mb-3 leading-tight">
-                See it for yourself in 2 minutes.
+                See it for yourself in a few minutes.
               </h2>
               <p className="text-ink-muted text-body mb-6 max-w-[32rem] mx-auto tab:mx-0">
                 Pick your grade, answer 5 questions, and see where to start. No sign up needed. For Grades 4–5 right now.

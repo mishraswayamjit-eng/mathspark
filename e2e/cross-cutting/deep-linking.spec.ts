@@ -129,7 +129,7 @@ test.describe('localStorage Persistence', () => {
 
 publicTest.describe('Public Pages — no auth required', () => {
   const publicRoutes: { route: string; heading: RegExp }[] = [
-    { route: '/', heading: /Try an IPM practice question/i },
+    { route: '/', heading: /Try an IPM-style practice question/i },
     // /pricing exists only while monetization is on (see e2e/pricing)
     ...(MONETIZATION_ENABLED ? [{ route: '/pricing', heading: /^Choose a plan$/i }] : []),
     { route: '/start', heading: /I'm Sparky/ },
