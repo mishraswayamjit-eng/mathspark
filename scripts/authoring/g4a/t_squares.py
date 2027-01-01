@@ -11,7 +11,9 @@ Question types (modelled on the kinds the real papers ask, not their text or num
   smallest_multiplier  the smallest number to multiply by to get a perfect square
   odd_sum          the sum of the odd numbers from 1 as a square
 """
-from lib import ASK, B, CIRC, FIG, GIVEN, LB, Q, STRIKE, W, isqrt_exact, pf, pick, similar, token_targets
+from fractions import Fraction as F
+
+from lib import ASK, B, CIRC, FIG, GIVEN, LB, Q, STRIKE, W, isqrt_exact, pf, pick, similar, slip, token_targets
 
 TOPIC = "gr4_squares"
 
@@ -23,6 +25,17 @@ def sq_lines(n, ids):
         return [W(ids[2], "%d × %d = %d" % (n, n, n * n))], "%d times %d is %d." % (n, n, n * n)
     ops = [W(ids[0], "%d × %d = %d" % (n, t, n * t)), W(ids[1], "%d × %d = %d" % (n, u, n * u)), W(ids[2], "%d × %d = %d" % (n, n, n * n))]
     return ops, "%d times %d is %d, and %d times %d is %d. Together, %d." % (n, t, n * t, n, u, n * u, n * n)
+
+
+def S(made, note):
+    """A wrong choice from a named slip: (its whole-number value, the note with the slip's sum)."""
+    text, n = slip(made, note)
+    v = F(text)
+    assert v.denominator == 1, (made, text)
+    return int(v), n
+
+
+NONE = (None, None)
 
 
 def distinct(ans, cands, k=3):
@@ -44,10 +57,10 @@ def square_of(n, diff):
     assert ans == t * t + 2 * t * u + u * u
     key = "so%d" % n
     text = pick(key, ["What is the square of %d?" % n, "Find the square of %d." % n])
-    wrong = distinct(ans, [(t * t + u * u, "%d squares only the tens and the ones. That leaves out part of the square." % (t * t + u * u)),
-                           (2 * n, "%d is %d × 2. Squaring means %d × %d." % (2 * n, n, n, n)),
-                           (n * (n + 1), "This is one %d too many: %d × %d." % (n, n, n + 1)),
-                           (ans - 10, "Check the adding again.")])
+    wrong = distinct(ans, [S("%d × %d + %d × %d" % (t, t, u, u), "That squares only the tens and the ones: {sum}. It leaves out part of the square: multiply all of %d by %d." % (n, n)),
+                           S("%d × 2" % n, "That doubles %d: {sum}. Squaring means %d × %d." % (n, n, n)),
+                           S("%d × %d" % (n, n + 1), "That is one %d too many: {sum}. Squaring means %d × %d." % (n, n, n)),
+                           (ans - 10, "Check it: %d + 10 = %d, which is %d × %d." % (ans - 10, ans, n, n))])
     hints = ["The square of a number is the number times itself.",
              "Split one %d into %d and %d, multiply each part, then add." % (n, t, u),
              similar([ans], "A similar one: 23 × 23 = 23 × 20 + 23 × 3 = 460 + 69 = 529.", "A similar one: 31 × 31 = 31 × 30 + 31 × 1 = 930 + 31 = 961.")]
@@ -81,10 +94,10 @@ def root_of(N, diff):
     key = "ro%d" % N
     text = pick(key, ["Find the square root of %d." % N, "What is the square root of %d?" % N])
     other = [c for c in cands if c != r]
-    wrong = distinct(r, [(other[0] if other else None, "%d × %d = %d, not %d. Check which of the two it is." % (other[0], other[0], other[0] ** 2, N) if other else None),
-                         (N // 2 if N % 2 == 0 else None, "%d is half of %d. A square root is the number that times itself makes %d." % (N // 2, N, N)),
-                         (T * 10, "%d × %d = %d, which is less than %d." % (T * 10, T * 10, (T * 10) ** 2, N)),
-                         (r + 2, "%d × %d = %d, which is more than %d." % (r + 2, r + 2, (r + 2) ** 2, N))])
+    wrong = distinct(r, [(other[0], "Check it: %d × %d = %d, not %d. Its last digit fits, so test both numbers that fit." % (other[0], other[0], other[0] ** 2, N)) if other else NONE,
+                         S("%d ÷ 2" % N, "That halves %d: {sum}. A square root is the number that times itself makes %d." % (N, N)) if N % 2 == 0 else NONE,
+                         (T * 10, "Check it: %d × %d = %d, which is less than %d." % (T * 10, T * 10, (T * 10) ** 2, N)),
+                         (r + 2, "Check it: %d × %d = %d, which is more than %d." % (r + 2, r + 2, (r + 2) ** 2, N))])
     hints = ["Find two tens whose squares are just below and just above %d." % N,
              "Look at the last digit of %d: it tells you the last digit of the root." % N,
              similar([r], "A similar one: 1369 lies between 900 and 1600, ends in 9, and 37 × 37 = 1369.", "A similar one: 2116 lies between 1600 and 2500, ends in 6, and 46 × 46 = 2116.")]
@@ -135,18 +148,18 @@ def least_change(N, mode, diff):
     if mode == "add":
         text = pick(key, ["What is the least number that must be added to %d to make it a perfect square?" % N,
                           "Which smallest number should be added to %d so that the result is a square number?" % N])
-        wrong = distinct(ans, [(N - lo, "%d is what must be taken away to reach %d. The question says add." % (N - lo, lo)),
-                               (s, "%d is the number we square, not the number to add." % s),
-                               (hi + (2 * s + 1) - N, "That reaches %d × %d. There is a nearer square, %d." % (s + 1, s + 1, hi)),
-                               (ans + 10, "Check the gap again: %d − %d." % (hi, N))])
+        wrong = distinct(ans, [S("%d − %d" % (N, lo), "That takes away, down to the square below: {sum}. The question says add, so go up to the next square."),
+                               S("%d ÷ %d" % (hi, s), "That is the number we square, not the number to add: {sum}, so %d × %d = %d." % (s, s, hi)),
+                               S("%d − %d" % ((s + 1) ** 2, N), "That goes up to %d × %d = %d: {sum}. There is a nearer square, %d × %d = %d." % (s + 1, s + 1, (s + 1) ** 2, s, s, hi)),
+                               (ans + 10, "Check it: %d + %d = %d, which is not a perfect square." % (N, ans + 10, hi + 10)) if not isqrt_exact(hi + 10) else NONE])
         given = "%d + ? = a square number" % N
     else:
         text = pick(key, ["What is the least number that must be subtracted from %d to get a perfect square?" % N,
                           "Which smallest number must be taken away from %d to leave a perfect square?" % N])
-        wrong = distinct(ans, [(hi - N, "%d must be added to reach %d. The question says take away." % (hi - N, hi)),
-                               (r, "%d is the number we square, not the number to take away." % r),
-                               (N - (r - 1) ** 2, "That reaches %d × %d. There is a nearer square, %d." % (r - 1, r - 1, lo)),
-                               (ans + 10, "Check the gap again: %d − %d." % (N, lo))])
+        wrong = distinct(ans, [S("%d − %d" % (hi, N), "That is the gap up to the next square: {sum}. The question says take away, so go down to the square below."),
+                               S("%d ÷ %d" % (lo, r), "That is the number we square, not the number to take away: {sum}, so %d × %d = %d." % (r, r, lo)),
+                               S("%d − %d" % (N, (r - 1) ** 2), "That goes down to %d × %d = %d: {sum}. There is a nearer square, %d × %d = %d." % (r - 1, r - 1, (r - 1) ** 2, r, r, lo)),
+                               (ans + 10, "Check it: %d − %d = %d, which is not a perfect square." % (N, ans + 10, lo - 10)) if not isqrt_exact(lo - 10) else NONE])
         given = "%d − ? = a perfect square  (smallest ?)" % N
     hints = ["Find the perfect squares just below and just above %d." % N,
              ("The number to add is the gap up to the next square." if mode == "add" else "The number to take away is the gap down to the square just below."),
@@ -200,7 +213,7 @@ def which_square(nums, rule, diff):
             note = "%d ends in %d, and no perfect square ends in %d." % (n, n % 10, n % 10) if n % 10 in (2, 3, 7, 8) else "%d is not a square: %d × %d = %d." % (n, isqrt_exact_floor(n), isqrt_exact_floor(n), isqrt_exact_floor(n) ** 2)
         elif rule == "zeros":
             z = len(str(n)) - len(str(n).rstrip("0"))
-            note = ("%d ends in %d zeros. A perfect square ends in an even number of zeros." % (n, z)) if z % 2 else "%d is not a square: %d × %d = %d." % (n, isqrt_exact_floor(n), isqrt_exact_floor(n), isqrt_exact_floor(n) ** 2)
+            note = ("%d ends in %d zero%s. A perfect square ends in an even number of zeros." % (n, z, "" if z == 1 else "s")) if z % 2 else "%d is not a square: %d × %d = %d." % (n, isqrt_exact_floor(n), isqrt_exact_floor(n), isqrt_exact_floor(n) ** 2)
         else:
             note = "%d ends in 5 but not in 25. Every square that ends in 5 ends in 25." % n if n % 100 != 25 else "%d is not a square." % n
         wrong.append((n, note))
@@ -253,11 +266,11 @@ def rows_story(kind, N, who, diff):
         ans = r
         text = "%d %s stand in a square, with the same number in every row and every column. How many stand in each row?" % (N, who)
         given = "%d %s in a square. Each row = ?" % (N, who)
-        wrong = distinct(ans, [(N // 4 if N % 4 == 0 else None, "%d is %d shared by 4 sides. A square arrangement means rows × columns = %d." % (N // 4, N, N)),
-                               (N // 2 if N % 2 == 0 else None, "%d is half of %d. We need the number that times itself makes %d." % (N // 2, N, N)),
-                               (r + 1, "%d × %d = %d, which is more than %d." % (r + 1, r + 1, (r + 1) ** 2, N)),
-                               (r - 1, "%d × %d = %d, which is less than %d." % (r - 1, r - 1, (r - 1) ** 2, N)),
-                               (r + 10, "%d × %d = %d, which is far more than %d." % (r + 10, r + 10, (r + 10) ** 2, N))])
+        wrong = distinct(ans, [S("%d ÷ 4" % N, "That shares %d among 4 sides: {sum}. A square arrangement means rows × columns = %d, with rows = columns." % (N, N)) if N % 4 == 0 else NONE,
+                               S("%d ÷ 2" % N, "That halves %d: {sum}. We need the number that times itself makes %d." % (N, N)) if N % 2 == 0 else NONE,
+                               (r + 1, "Check it: %d × %d = %d, which is more than %d." % (r + 1, r + 1, (r + 1) ** 2, N)),
+                               (r - 1, "Check it: %d × %d = %d, which is less than %d." % (r - 1, r - 1, (r - 1) ** 2, N)),
+                               (r + 10, "Check it: %d × %d = %d, which is far more than %d." % (r + 10, r + 10, (r + 10) ** 2, N))])
         T = r // 10 * 10
         beats = [
             B("%d %s stand in a square. We need the number in one row. That number, times itself, is %d." % (N, who, N), GIVEN("l1", given), LB("l2", "? × ? = %d" % N)),
@@ -281,18 +294,18 @@ def rows_story(kind, N, who, diff):
             ans = N - lo
             text = "A teacher has %d %s. She makes them stand in the biggest square she can, with equal rows and columns. How many are left out?" % (N, who)
             given = "%d %s, biggest possible square. Left out = ?" % (N, who)
-            wrong = distinct(ans, [(hi - N, "%d is how many more would be needed for the next square. The question asks how many are left out." % (hi - N)),
-                                   (r, "%d is the number in each row, not the number left out." % r),
-                                   (N - (r - 1) ** 2, "That uses a %d by %d square. A bigger one, %d by %d, fits." % (r - 1, r - 1, r, r)),
-                                   (ans + 1, "Check the take-away again: %d − %d." % (N, lo))])
+            wrong = distinct(ans, [S("%d − %d" % (hi, N), "That is how many more the next square, %d by %d, would need: {sum}. The question asks how many are left out." % (r + 1, r + 1)),
+                                   S("%d ÷ %d" % (lo, r), "That is the number in each row: %d %s make %d rows, and {sum}. The question asks how many are left out." % (lo, who, r)),
+                                   S("%d − %d" % (N, (r - 1) ** 2), "That uses a %d by %d square: {sum}. A bigger one, %d by %d, fits." % (r - 1, r - 1, r, r)),
+                                   (ans + 1, "Check it: %d + %d = %d, not %d." % (lo, ans + 1, N + 1, N))])
         else:
             ans = hi - N
             text = "A gardener has %d plants. He wants to plant all of them in a square, with equal rows and columns. What is the least number of extra plants he needs?" % N
             given = "%d plants, all in a square. Extra plants needed = ?" % N
-            wrong = distinct(ans, [(N - lo, "%d plants would be left over in the smaller square. He wants to use all of them, so he needs more." % (N - lo)),
-                                   (r + 1, "%d is the number in each row of the bigger square, not the extra plants." % (r + 1)),
-                                   ((r + 2) ** 2 - N, "That makes a %d by %d square. A smaller one, %d by %d, is enough." % (r + 2, r + 2, r + 1, r + 1)),
-                                   (ans + 1, "Check the gap again: %d − %d." % (hi, N))])
+            wrong = distinct(ans, [S("%d − %d" % (N, lo), "That many would be left over in the smaller square, %d by %d: {sum}. He wants to use all of them, so he needs more." % (r, r)),
+                                   S("%d ÷ %d" % (hi, r + 1), "That is the number in each row of the bigger square: {sum}, so %d × %d = %d. The question asks for the extra plants." % (r + 1, r + 1, hi)),
+                                   S("%d − %d" % ((r + 2) ** 2, N), "That makes a %d by %d square: {sum}. A smaller one, %d by %d, is enough." % (r + 2, r + 2, r + 1, r + 1)),
+                                   (ans + 1, "Check it: %d + %d = %d, which is not a perfect square." % (N, ans + 1, hi + 1))])
         beats = [
             B(("We make the biggest square we can from %d. Some will not fit. How many?" % N) if kind == "left" else
               ("All %d plants must go into a square, so we need the next square above %d." % (N, N)), GIVEN("l1", given)),
@@ -329,10 +342,12 @@ def next_square(n, step, style, diff):
         ans = m * m
         text = "The square of a number is %d. What is the square of the number that is 1 %s?" % (n * n, "more" if step > 0 else "less")
         given = "A number squared is %d. (The number %s 1) squared = ?" % (n * n, "+" if step > 0 else "−")
-        wrong = distinct(ans, [(n * n + step, "That adds %s 1 to the square. Change the number first, then square it." % ("" if step > 0 else "minus")),
-                               (n * n + 2 * step * n, "This forgets one small piece: %d × %d = %d." % (m, m, ans)),
-                               (m, "%d is the new number. One more step: square it." % m),
-                               ((n + 2 * step) ** 2, "That changes the number by 2.")])
+        sg = "+" if step > 0 else "−"
+        wrong = distinct(ans, [S("%d %s 1" % (n * n, sg), "That changes the square by 1: {sum}. Change the number first, then square it."),
+                               S("%d %s %d" % (n * n, sg, 2 * n), ("That adds two lots of %d but forgets to add 1: {sum}. In fact %d × %d = %d." if step > 0 else
+                                                              "That takes away two lots of %d but forgets to add 1 back: {sum}. In fact %d × %d = %d.") % (n, m, m, ans)),
+                               S("%d %s 1" % (n, sg), "That is the new number: {sum}. One more step: square it."),
+                               S("%d × %d" % (n + 2 * step, n + 2 * step), "That changes the number by 2: {sum}. Change it by 1 only.")])
         hints = ["First find the number whose square is %d." % (n * n), "Change it by 1, then square it.",
                  similar([ans], "A similar one: a number squared is 196, so the number is 14, and 15 × 15 = 225.", "A similar one: a number squared is 289, so the number is 17, and 18 × 18 = 324.")]
         steps = [("%d × %d = %d, so the number is %d." % (n, n, n * n, n), ""), ("The new number is %d." % m, ""), ("%d × %d = %d." % (m, m, ans), "")]
@@ -358,10 +373,10 @@ def next_square(n, step, style, diff):
         assert ans == 2 * n + 1
         text = "Rohan has made a square with %d small tiles. How many more tiles does he need to make the next bigger square?" % (n * n)
         given = "%d tiles in a square. Tiles for the next bigger square?" % (n * n)
-        wrong = distinct(ans, [(m * m, "%d is the whole new square. Take away the %d tiles he already has." % (m * m, n * n)),
-                               (2 * n, "%d adds one new row and one new column, but forgets the corner tile." % (2 * n)),
-                               (n, "%d is one new row only. A new column is needed too." % n),
-                               (4 * m, "%d goes round all four sides. The square grows on two sides only." % (4 * m))])
+        wrong = distinct(ans, [S("%d × %d" % (m, m), "That is the whole new square: {sum}. Take away the %d tiles he already has." % (n * n)),
+                               S("%d + %d" % (n, n), "That adds one new row and one new column, {sum}, but forgets the corner tile."),
+                               S("%d ÷ %d" % (n * n, n), "That is one new row only: each row has {sum} tiles. A new column and a corner tile are needed too."),
+                               S("4 × %d" % m, "That goes round all four sides: {sum}. The square grows on two sides only.")])
         hints = ["First find how many tiles are in each row now.", "The next square has one more in each row and column.",
                  similar([ans], "A similar one: 49 tiles make 7 by 7; 8 by 8 needs 64, so 15 more.", "A similar one: 36 tiles make 6 by 6; 7 by 7 needs 49, so 13 more.")]
         steps = [("%d = %d × %d, so each row has %d tiles." % (n * n, n, n, n), ""), ("The next square is %d × %d = %d." % (m, m, m * m), ""),
@@ -393,15 +408,16 @@ def smallest_multiplier(N, diff):
     assert ans > 1 and isqrt_exact(N * ans)
     for k in range(2, ans):
         assert not isqrt_exact(N * k)
+    assert not isqrt_exact(N * ans * ans)    # the "squares it" option's note says so
     root = isqrt_exact(N * ans)
     key = "sm%d" % N
     text = pick(key, ["What is the smallest number by which %d must be multiplied to get a perfect square?" % N,
                       "By which smallest number should %d be multiplied so that the product is a square number?" % N])
     small = min(f)
-    wrong = distinct(ans, [(small if small != ans else None, "%d × %d = %d, which is not a perfect square." % (N, small, N * small)),
-                           (ans * ans, "%d × %d works too, but it is not the smallest: %d alone is enough." % (N, ans * ans, ans)),
-                           (N, "%d × %d is a perfect square, but a much smaller number works." % (N, N)),
-                           (ans + 1, "%d × %d = %d, which is not a perfect square." % (N, ans + 1, N * (ans + 1)))])
+    wrong = distinct(ans, [(small, "Check it: %d × %d = %d, which is not a perfect square. The smallest prime factor is not always the answer." % (N, small, N * small)) if small != ans else NONE,
+                           S("%d × %d" % (ans, ans), "That squares %d: {sum}. But %d × %d = %d, which is not a perfect square. The prime without a partner is needed only once: %d × %d = %d = %d × %d." % (ans, N, ans * ans, N * ans * ans, N, ans, N * ans, root, root)),
+                           (N, "%d is the number in the question. %d × %d is a perfect square, but a much smaller number works." % (N, N, N)),
+                           (ans + 1, "Check it: %d × %d = %d, which is not a perfect square." % (N, ans + 1, N * (ans + 1))) if not isqrt_exact(N * (ans + 1)) else NONE])
     hints = ["Break %d into prime factors." % N, "In a perfect square every prime factor comes in pairs. Find the prime without a partner.",
              similar([ans], "A similar one: 72 = 2 × 2 × 2 × 3 × 3. One 2 has no partner, so multiply by 2: 144 = 12 × 12.",
                      "A similar one: 50 = 2 × 5 × 5. The 2 has no partner, so multiply by 2: 100 = 10 × 10.")]
@@ -433,10 +449,10 @@ def odd_sum(last, diff):
     assert ans == sum(range(1, last + 1, 2))
     key = "os%d" % last
     text = "Look at the pattern: 1 + 3 = 4, 1 + 3 + 5 = 9, 1 + 3 + 5 + 7 = 16. What is the sum 1 + 3 + 5 + ... + %d?" % last
-    wrong = distinct(ans, [(last * last, "%d is %d × %d. The pattern squares how many odd numbers there are, not the last one." % (last * last, last, last)),
-                           ((count + 1) ** 2, "That counts one odd number too many: there are %d from 1 to %d." % (count, last)),
-                           ((count - 1) ** 2, "That counts one odd number too few: there are %d from 1 to %d." % (count, last)),
-                           (count, "%d is how many odd numbers there are. One more step: square it." % count)])
+    wrong = distinct(ans, [S("%d × %d" % (last, last), "That squares the last number: {sum}. The pattern squares how many odd numbers there are."),
+                           S("%d × %d" % (count + 1, count + 1), "That counts one odd number too many: {sum}. There are %d from 1 to %d." % (count, last)),
+                           S("%d × %d" % (count - 1, count - 1), "That counts one odd number too few: {sum}. There are %d from 1 to %d." % (count, last)),
+                           S("(%d + 1) ÷ 2" % last, "That is how many odd numbers there are: {sum}. One more step: square it.")])
     hints = ["The answers 4, 9, 16 are squares.", "Count how many odd numbers there are from 1 to %d, then square that count." % last,
              similar([ans], "A similar one: 1 + 3 + 5 + ... + 19 has 10 odd numbers, so the sum is 10 × 10 = 100.",
                      "A similar one: 1 + 3 + 5 + ... + 23 has 12 odd numbers, so the sum is 12 × 12 = 144.")]
@@ -461,7 +477,7 @@ def odd_sum(last, diff):
 
 def items():
     out = []
-    for n, d in [(37, "Easy"), (48, "Medium"), (56, "Medium"), (73, "Hard")]:
+    for n, d in [(43, "Easy"), (48, "Medium"), (56, "Medium"), (73, "Hard")]:   # 43, not 37: "Find the square of 37." is a Grade 8 question
         out.append(square_of(n, d))
     for N, d in [(1764, "Medium"), (2809, "Hard"), (3136, "Medium"), (7569, "Hard")]:
         out.append(root_of(N, d))
