@@ -1069,6 +1069,222 @@
    "Dev's row had 1 more picture than Bala's row."
   ]
  },
+ "G4D_DATA_001": {
+  "q": "The table shows the books borrowed from the school library in one week: Monday 12, Tuesday 29, Wednesday 18, Thursday 35, Friday 41. How many books in all?",
+  "options": [
+   "94 books",
+   "145 books",
+   "135 books",
+   "205 books"
+  ],
+  "hints": [
+   "Read the numbers in the question carefully, one row at a time.",
+   "Decide whether to add, subtract or share, then work one step at a time.",
+   "A similar one: Monday 10, Tuesday 14, Wednesday 12 make 36 in all, and 36 divided by 3 equals 12 a day."
+  ],
+  "steps": [
+   "Add every day. 12 plus 29 plus 18 plus 35 plus 41 equals 135.",
+   "The total is 135 books."
+  ]
+ },
+ "G4D_DATA_002": {
+  "q": "The table shows the books borrowed from the school library in one week: Monday 28, Tuesday 36, Wednesday 18, Thursday 47, Friday 37. How many more were there on the busiest day than on the quietest day?",
+  "options": [
+   "29 books",
+   "65 books",
+   "47 books",
+   "19 books"
+  ],
+  "hints": [
+   "Read the numbers in the question carefully, one row at a time.",
+   "Decide whether to add, subtract or share, then work one step at a time.",
+   "A similar one: Monday 10, Tuesday 14, Wednesday 12 make 36 in all, and 36 divided by 3 equals 12 a day."
+  ],
+  "steps": [
+   "Busiest day: Thursday, 47. Quietest day: Wednesday, 18.",
+   "Subtract. 47 minus 18 equals 29."
+  ]
+ },
+ "G4D_DATA_003": {
+  "q": "The table shows the glasses of lemonade sold at a stall over six days: Monday 13, Tuesday 37, Wednesday 25, Thursday 48, Friday 31, Saturday 30. How many were there on Friday and Saturday together?",
+  "options": [
+   "184 glasses",
+   "61 glasses",
+   "1 glasses",
+   "50 glasses"
+  ],
+  "hints": [
+   "Read the numbers in the question carefully, one row at a time.",
+   "Decide whether to add, subtract or share, then work one step at a time.",
+   "A similar one: Monday 10, Tuesday 14, Wednesday 12 make 36 in all, and 36 divided by 3 equals 12 a day."
+  ],
+  "steps": [
+   "Friday and Saturday. 31 plus 30 equals 61.",
+   "Together: 61 glasses."
+  ]
+ },
+ "G4D_DATA_004": {
+  "q": "The table shows the glasses of lemonade sold at a stall on five days: Monday 21, Tuesday 27, Wednesday 30, Thursday 13, Friday 29. What is the average number per day?",
+  "options": [
+   "120 glasses",
+   "29 glasses",
+   "21 glasses",
+   "24 glasses"
+  ],
+  "hints": [
+   "Read the numbers in the question carefully, one row at a time.",
+   "Decide whether to add, subtract or share, then work one step at a time.",
+   "A similar one: Monday 10, Tuesday 14, Wednesday 12 make 36 in all, and 36 divided by 3 equals 12 a day."
+  ],
+  "steps": [
+   "Add all five days. 21 plus 27 plus 30 plus 13 plus 29 equals 120.",
+   "Divide by 5. 120 divided by 5 equals 24."
+  ]
+ },
+ "G4D_DATA_005": {
+  "q": "The table shows the children who came to the chess club in one week: Monday 41, Tuesday 29, Wednesday 25, Thursday 24, Friday?. The total for the week is 139. How many were there on Friday?",
+  "options": [
+   "119 children",
+   "139 children",
+   "20 children",
+   "30 children"
+  ],
+  "hints": [
+   "Read the numbers in the question carefully, one row at a time.",
+   "Decide whether to add, subtract or share, then work one step at a time.",
+   "A similar one: Monday 10, Tuesday 14, Wednesday 12 make 36 in all, and 36 divided by 3 equals 12 a day."
+  ],
+  "steps": [
+   "Add the four known days. 41 plus 29 plus 25 plus 24 equals 119.",
+   "Take it from the total. 139 minus 119 equals 20."
+  ]
+ },
+ "G4D_DATA_006": {
+  "q": "In a pictograph about books borrowed from a library, one picture of a book stands for 10 books. It shows 8 pictures for Monday, 7 pictures for Tuesday, 5 pictures for Wednesday, 2 pictures for Thursday. How many books were borrowed on these four days?",
+  "options": [
+   "220",
+   "22",
+   "80",
+   "230"
+  ],
+  "hints": [
+   "Read the numbers in the question carefully, one row at a time.",
+   "Decide whether to add, subtract or share, then work one step at a time.",
+   "A similar one: Monday 10, Tuesday 14, Wednesday 12 make 36 in all, and 36 divided by 3 equals 12 a day."
+  ],
+  "steps": [
+   "Count the pictures. 8 plus 7 plus 5 plus 2 equals 22.",
+   "Each picture is 10 books. 22 times 10 equals 220."
+  ]
+ },
+ "G4D_DATA_007": {
+  "q": "The table shows the kilograms of tomatoes sold by a shopkeeper in one week: Monday 39, Tuesday 13, Wednesday 46, Thursday 20, Friday 22. How many kilograms in all?",
+  "options": [
+   "118 kilograms",
+   "140 kilograms",
+   "150 kilograms",
+   "230 kilograms"
+  ],
+  "hints": [
+   "Read the numbers in the question carefully, one row at a time.",
+   "Decide whether to add, subtract or share, then work one step at a time.",
+   "A similar one: Monday 10, Tuesday 14, Wednesday 12 make 36 in all, and 36 divided by 3 equals 12 a day."
+  ],
+  "steps": [
+   "Add every day. 39 plus 13 plus 46 plus 20 plus 22 equals 140.",
+   "The total is 140 kilograms."
+  ]
+ },
+ "G4D_DATA_008": {
+  "q": "The table shows the kilograms of tomatoes sold by a shopkeeper in one week: Monday 33, Tuesday 18, Wednesday 28, Thursday 31, Friday 21. How many more were there on the busiest day than on the quietest day?",
+  "options": [
+   "51 kilograms",
+   "33 kilograms",
+   "15 kilograms",
+   "12 kilograms"
+  ],
+  "hints": [
+   "Read the numbers in the question carefully, one row at a time.",
+   "Decide whether to add, subtract or share, then work one step at a time.",
+   "A similar one: Monday 10, Tuesday 14, Wednesday 12 make 36 in all, and 36 divided by 3 equals 12 a day."
+  ],
+  "steps": [
+   "Busiest day: Monday, 33. Quietest day: Tuesday, 18.",
+   "Subtract. 33 minus 18 equals 15."
+  ]
+ },
+ "G4D_DATA_009": {
+  "q": "The table shows the books borrowed from the school library over six days: Monday 33, Tuesday 23, Wednesday 40, Thursday 21, Friday 28, Saturday 20. How many were there on Friday and Saturday together?",
+  "options": [
+   "165 books",
+   "48 books",
+   "8 books",
+   "56 books"
+  ],
+  "hints": [
+   "Read the numbers in the question carefully, one row at a time.",
+   "Decide whether to add, subtract or share, then work one step at a time.",
+   "A similar one: Monday 10, Tuesday 14, Wednesday 12 make 36 in all, and 36 divided by 3 equals 12 a day."
+  ],
+  "steps": [
+   "Friday and Saturday. 28 plus 20 equals 48.",
+   "Together: 48 books."
+  ]
+ },
+ "G4D_DATA_010": {
+  "q": "The table shows the books borrowed from the school library on five days: Monday 36, Tuesday 33, Wednesday 39, Thursday 37, Friday 20. What is the average number per day?",
+  "options": [
+   "33 books",
+   "165 books",
+   "38 books",
+   "29 books"
+  ],
+  "hints": [
+   "Read the numbers in the question carefully, one row at a time.",
+   "Decide whether to add, subtract or share, then work one step at a time.",
+   "A similar one: Monday 10, Tuesday 14, Wednesday 12 make 36 in all, and 36 divided by 3 equals 12 a day."
+  ],
+  "steps": [
+   "Add all five days. 36 plus 33 plus 39 plus 37 plus 20 equals 165.",
+   "Divide by 5. 165 divided by 5 equals 33."
+  ]
+ },
+ "G4D_DATA_011": {
+  "q": "The table shows the glasses of lemonade sold at a stall in one week: Monday 35, Tuesday 45, Wednesday 18, Thursday?, Friday 41. The total for the week is 160. How many were there on Thursday?",
+  "options": [
+   "139 glasses",
+   "160 glasses",
+   "31 glasses",
+   "21 glasses"
+  ],
+  "hints": [
+   "Read the numbers in the question carefully, one row at a time.",
+   "Decide whether to add, subtract or share, then work one step at a time.",
+   "A similar one: Monday 10, Tuesday 14, Wednesday 12 make 36 in all, and 36 divided by 3 equals 12 a day."
+  ],
+  "steps": [
+   "Add the four known days. 35 plus 45 plus 18 plus 41 equals 139.",
+   "Take it from the total. 160 minus 139 equals 21."
+  ]
+ },
+ "G4D_DATA_012": {
+  "q": "In a pictograph about books borrowed from a library, one picture of a book stands for 4 books. It shows 7 pictures for Monday, 4 pictures for Tuesday, 9 pictures for Wednesday, 2 pictures for Thursday. How many books were borrowed on these four days?",
+  "options": [
+   "22",
+   "36",
+   "92",
+   "88"
+  ],
+  "hints": [
+   "Read the numbers in the question carefully, one row at a time.",
+   "Decide whether to add, subtract or share, then work one step at a time.",
+   "A similar one: Monday 10, Tuesday 14, Wednesday 12 make 36 in all, and 36 divided by 3 equals 12 a day."
+  ],
+  "steps": [
+   "Count the pictures. 7 plus 4 plus 9 plus 2 equals 22.",
+   "Each picture is 4 books. 22 times 4 equals 88."
+  ]
+ },
  "Q_DH_001": {
   "q": "In a pictograph, one apple picture stands for 5 apples. If Monday shows three apple pictures, how many apples were sold?",
   "options": [

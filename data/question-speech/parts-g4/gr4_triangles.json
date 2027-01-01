@@ -865,6 +865,1289 @@
    "So it is an isosceles triangle."
   ]
  },
+ "G4D_TRIANGLES_001": {
+  "q": "Aman cuts a triangle out of card. Two of its corners measure 82 degrees and 58 degrees. How big is the third corner?",
+  "options": [
+   "140 degrees",
+   "220 degrees",
+   "40 degrees",
+   "50 degrees"
+  ],
+  "hints": [
+   "What do the three angles of every triangle add up to?",
+   "The three angles make 180 degrees. Add the two you know and take the total away from 180 degrees.",
+   "A similar one: angles of 50 degrees and 60 degrees make 110 degrees, so the third angle is 180 degrees minus 110 degrees equals 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Add the two angles we know. 82 plus 58 equals 140.",
+   "Take this away from 180 degrees. 180 minus 140 equals 40.",
+   "The third angle is 40 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_002": {
+  "q": "In triangle PQR, angle P is 45 degrees and angle Q is 48 degrees. What is angle R?",
+  "options": [
+   "93 degrees",
+   "267 degrees",
+   "97 degrees",
+   "87 degrees"
+  ],
+  "hints": [
+   "What do the three angles of every triangle add up to?",
+   "The three angles make 180 degrees. Add the two you know and take the total away from 180 degrees.",
+   "A similar one: angles of 50 degrees and 60 degrees make 110 degrees, so the third angle is 180 degrees minus 110 degrees equals 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Add the two angles we know. 45 plus 48 equals 93.",
+   "Take this away from 180 degrees. 180 minus 93 equals 87.",
+   "The third angle is 87 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_003": {
+  "q": "A triangular flag has two of its angles equal to 31 degrees and 54 degrees. What is its third angle?",
+  "options": [
+   "85 degrees",
+   "275 degrees",
+   "95 degrees",
+   "105 degrees"
+  ],
+  "hints": [
+   "What do the three angles of every triangle add up to?",
+   "The three angles make 180 degrees. Add the two you know and take the total away from 180 degrees.",
+   "A similar one: angles of 50 degrees and 60 degrees make 110 degrees, so the third angle is 180 degrees minus 110 degrees equals 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Add the two angles we know. 31 plus 54 equals 85.",
+   "Take this away from 180 degrees. 180 minus 85 equals 95.",
+   "The third angle is 95 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_004": {
+  "q": "Two angles of a triangle are 55 degrees and 68 degrees. What is the third angle?",
+  "options": [
+   "123 degrees",
+   "237 degrees",
+   "57 degrees",
+   "67 degrees"
+  ],
+  "hints": [
+   "What do the three angles of every triangle add up to?",
+   "The three angles make 180 degrees. Add the two you know and take the total away from 180 degrees.",
+   "A similar one: angles of 50 degrees and 60 degrees make 110 degrees, so the third angle is 180 degrees minus 110 degrees equals 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Add the two angles we know. 55 plus 68 equals 123.",
+   "Take this away from 180 degrees. 180 minus 123 equals 57.",
+   "The third angle is 57 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_005": {
+  "q": "In triangle PQR, angle P is 89.5 degrees and angle Q is 53 degrees. What is angle R?",
+  "options": [
+   "37.5 degrees",
+   "142.5 degrees",
+   "217.5 degrees",
+   "47.5 degrees"
+  ],
+  "hints": [
+   "What do the three angles of every triangle add up to?",
+   "The three angles make 180 degrees. Add the two you know and take the total away from 180 degrees.",
+   "A similar one: angles of 50 degrees and 60 degrees make 110 degrees, so the third angle is 180 degrees minus 110 degrees equals 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Add the two angles we know. 89.5 plus 53 equals 142.5.",
+   "Take this away from 180 degrees. 180 minus 142.5 equals 37.5.",
+   "The third angle is 37.5 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_006": {
+  "q": "In triangle PQR, angle P is 38.5 degrees and angle Q is 42.5 degrees. What is angle R?",
+  "options": [
+   "81 degrees",
+   "279 degrees",
+   "109 degrees",
+   "99 degrees"
+  ],
+  "hints": [
+   "What do the three angles of every triangle add up to?",
+   "The three angles make 180 degrees. Add the two you know and take the total away from 180 degrees.",
+   "A similar one: angles of 50 degrees and 60 degrees make 110 degrees, so the third angle is 180 degrees minus 110 degrees equals 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Add the two angles we know. 38.5 plus 42.5 equals 81.",
+   "Take this away from 180 degrees. 180 minus 81 equals 99.",
+   "The third angle is 99 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_007": {
+  "q": "Two angles of a triangle are 44.5 degrees and 76 degrees. What is the third angle?",
+  "options": [
+   "59.5 degrees",
+   "120.5 degrees",
+   "239.5 degrees",
+   "69.5 degrees"
+  ],
+  "hints": [
+   "What do the three angles of every triangle add up to?",
+   "The three angles make 180 degrees. Add the two you know and take the total away from 180 degrees.",
+   "A similar one: angles of 50 degrees and 60 degrees make 110 degrees, so the third angle is 180 degrees minus 110 degrees equals 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Add the two angles we know. 44.5 plus 76 equals 120.5.",
+   "Take this away from 180 degrees. 180 minus 120.5 equals 59.5.",
+   "The third angle is 59.5 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_008": {
+  "q": "Neha draws a triangle whose angles are in the ratio 1 is to 2 is to 9. How big is its largest angle?",
+  "options": [
+   "135 degrees",
+   "15 degrees",
+   "30 degrees",
+   "270 degrees"
+  ],
+  "hints": [
+   "The three angles share 180 degrees in the ratio 1 is to 2 is to 9.",
+   "Add the ratio numbers to find how many equal parts there are. Then 180 degrees divided by parts gives 1 part.",
+   "A similar one: ratio 1 is to 2 is to 3 has 6 parts. 180 degrees divided by 6 equals 30 degrees, so the angles are 30 degrees, 60 degrees and 90 degrees."
+  ],
+  "steps": [
+   "The angles share 180 degrees in the ratio 1 is to 2 is to 9.",
+   "Add the parts. 1 plus 2 plus 9 equals 12.",
+   "Find 1 part. 180 divided by 12 equals 15.",
+   "The largest angle has 9 parts. 9 times 15 equals 135."
+  ]
+ },
+ "G4D_TRIANGLES_009": {
+  "q": "The three angles of a triangular garden are in the ratio 1 is to 1 is to 2. Find the largest angle.",
+  "options": [
+   "45 degrees",
+   "90 degrees",
+   "60 degrees",
+   "180 degrees"
+  ],
+  "hints": [
+   "The three angles share 180 degrees in the ratio 1 is to 1 is to 2.",
+   "Add the ratio numbers to find how many equal parts there are. Then 180 degrees divided by parts gives 1 part.",
+   "A similar one: ratio 1 is to 2 is to 3 has 6 parts. 180 degrees divided by 6 equals 30 degrees, so the angles are 30 degrees, 60 degrees and 90 degrees."
+  ],
+  "steps": [
+   "The angles share 180 degrees in the ratio 1 is to 1 is to 2.",
+   "Add the parts. 1 plus 1 plus 2 equals 4.",
+   "Find 1 part. 180 divided by 4 equals 45.",
+   "The largest angle has 2 parts. 2 times 45 equals 90."
+  ]
+ },
+ "G4D_TRIANGLES_010": {
+  "q": "The three angles of a triangular garden are in the ratio 1 is to 2 is to 3. Find the largest angle.",
+  "options": [
+   "30 degrees",
+   "90 degrees",
+   "60 degrees",
+   "180 degrees"
+  ],
+  "hints": [
+   "The three angles share 180 degrees in the ratio 1 is to 2 is to 3.",
+   "Add the ratio numbers to find how many equal parts there are. Then 180 degrees divided by parts gives 1 part.",
+   "A similar one: ratio 1 is to 2 is to 3 has 6 parts. 180 degrees divided by 6 equals 30 degrees, so the angles are 30 degrees, 60 degrees and 90 degrees."
+  ],
+  "steps": [
+   "The angles share 180 degrees in the ratio 1 is to 2 is to 3.",
+   "Add the parts. 1 plus 2 plus 3 equals 6.",
+   "Find 1 part. 180 divided by 6 equals 30.",
+   "The largest angle has 3 parts. 3 times 30 equals 90."
+  ]
+ },
+ "G4D_TRIANGLES_011": {
+  "q": "The angles of a triangle are in the ratio 2 is to 3 is to 5. What is the smallest angle?",
+  "options": [
+   "36 degrees",
+   "18 degrees",
+   "90 degrees",
+   "72 degrees"
+  ],
+  "hints": [
+   "The three angles share 180 degrees in the ratio 2 is to 3 is to 5.",
+   "Add the ratio numbers to find how many equal parts there are. Then 180 degrees divided by parts gives 1 part.",
+   "A similar one: ratio 1 is to 2 is to 3 has 6 parts. 180 degrees divided by 6 equals 30 degrees, so the angles are 30 degrees, 60 degrees and 90 degrees."
+  ],
+  "steps": [
+   "The angles share 180 degrees in the ratio 2 is to 3 is to 5.",
+   "Add the parts. 2 plus 3 plus 5 equals 10.",
+   "Find 1 part. 180 divided by 10 equals 18.",
+   "The smallest angle has 2 parts. 2 times 18 equals 36."
+  ]
+ },
+ "G4D_TRIANGLES_012": {
+  "q": "The angles of a triangle are in the ratio 1 is to 2 is to 6. What is the largest angle?",
+  "options": [
+   "20 degrees",
+   "40 degrees",
+   "240 degrees",
+   "120 degrees"
+  ],
+  "hints": [
+   "The three angles share 180 degrees in the ratio 1 is to 2 is to 6.",
+   "Add the ratio numbers to find how many equal parts there are. Then 180 degrees divided by parts gives 1 part.",
+   "A similar one: ratio 1 is to 2 is to 3 has 6 parts. 180 degrees divided by 6 equals 30 degrees, so the angles are 30 degrees, 60 degrees and 90 degrees."
+  ],
+  "steps": [
+   "The angles share 180 degrees in the ratio 1 is to 2 is to 6.",
+   "Add the parts. 1 plus 2 plus 6 equals 9.",
+   "Find 1 part. 180 divided by 9 equals 20.",
+   "The largest angle has 6 parts. 6 times 20 equals 120."
+  ]
+ },
+ "G4D_TRIANGLES_013": {
+  "q": "Neha draws a triangle whose angles are in the ratio 1 is to 5 is to 6. How big is its largest angle?",
+  "options": [
+   "15 degrees",
+   "90 degrees",
+   "75 degrees",
+   "180 degrees"
+  ],
+  "hints": [
+   "The three angles share 180 degrees in the ratio 1 is to 5 is to 6.",
+   "Add the ratio numbers to find how many equal parts there are. Then 180 degrees divided by parts gives 1 part.",
+   "A similar one: ratio 1 is to 2 is to 3 has 6 parts. 180 degrees divided by 6 equals 30 degrees, so the angles are 30 degrees, 60 degrees and 90 degrees."
+  ],
+  "steps": [
+   "The angles share 180 degrees in the ratio 1 is to 5 is to 6.",
+   "Add the parts. 1 plus 5 plus 6 equals 12.",
+   "Find 1 part. 180 divided by 12 equals 15.",
+   "The largest angle has 6 parts. 6 times 15 equals 90."
+  ]
+ },
+ "G4D_TRIANGLES_014": {
+  "q": "The three angles of a triangular garden are in the ratio 1 is to 1 is to 4. Find the largest angle.",
+  "options": [
+   "30 degrees",
+   "60 degrees",
+   "240 degrees",
+   "120 degrees"
+  ],
+  "hints": [
+   "The three angles share 180 degrees in the ratio 1 is to 1 is to 4.",
+   "Add the ratio numbers to find how many equal parts there are. Then 180 degrees divided by parts gives 1 part.",
+   "A similar one: ratio 1 is to 2 is to 3 has 6 parts. 180 degrees divided by 6 equals 30 degrees, so the angles are 30 degrees, 60 degrees and 90 degrees."
+  ],
+  "steps": [
+   "The angles share 180 degrees in the ratio 1 is to 1 is to 4.",
+   "Add the parts. 1 plus 1 plus 4 equals 6.",
+   "Find 1 part. 180 divided by 6 equals 30.",
+   "The largest angle has 4 parts. 4 times 30 equals 120."
+  ]
+ },
+ "G4D_TRIANGLES_015": {
+  "q": "An isosceles triangle has a vertex angle of 59 degrees. How big is each base angle?",
+  "options": [
+   "121 degrees",
+   "60.5 degrees",
+   "59 degrees",
+   "150.5 degrees"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal angles, the base angles.",
+   "Take the vertex angle away from 180 degrees. The two base angles share what is left equally.",
+   "A similar one: vertex angle 40 degrees. 180 degrees minus 40 degrees equals 140 degrees, and half of 140 degrees is 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Take away the vertex angle. 180 minus 59 equals 121.",
+   "The two equal base angles share this. 121 divided by 2 equals 60.5.",
+   "Each base angle is 60.5 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_016": {
+  "q": "The angle between the two equal sides of an isosceles triangle is 57 degrees. What is each of the other two angles?",
+  "options": [
+   "123 degrees",
+   "57 degrees",
+   "151.5 degrees",
+   "61.5 degrees"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal angles, the base angles.",
+   "Take the vertex angle away from 180 degrees. The two base angles share what is left equally.",
+   "A similar one: vertex angle 40 degrees. 180 degrees minus 40 degrees equals 140 degrees, and half of 140 degrees is 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Take away the vertex angle. 180 minus 57 equals 123.",
+   "The two equal base angles share this. 123 divided by 2 equals 61.5.",
+   "Each base angle is 61.5 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_017": {
+  "q": "A roof frame is an isosceles triangle. The angle at the top, between the two equal sloping sides, is 113 degrees. What is each angle at the bottom?",
+  "options": [
+   "67 degrees",
+   "113 degrees",
+   "123.5 degrees",
+   "33.5 degrees"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal angles, the base angles.",
+   "Take the vertex angle away from 180 degrees. The two base angles share what is left equally.",
+   "A similar one: vertex angle 40 degrees. 180 degrees minus 40 degrees equals 140 degrees, and half of 140 degrees is 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Take away the vertex angle. 180 minus 113 equals 67.",
+   "The two equal base angles share this. 67 divided by 2 equals 33.5.",
+   "Each base angle is 33.5 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_018": {
+  "q": "An isosceles triangle has a vertex angle of 41 degrees. How big is each base angle?",
+  "options": [
+   "139 degrees",
+   "41 degrees",
+   "159.5 degrees",
+   "69.5 degrees"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal angles, the base angles.",
+   "Take the vertex angle away from 180 degrees. The two base angles share what is left equally.",
+   "A similar one: vertex angle 40 degrees. 180 degrees minus 40 degrees equals 140 degrees, and half of 140 degrees is 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Take away the vertex angle. 180 minus 41 equals 139.",
+   "The two equal base angles share this. 139 divided by 2 equals 69.5.",
+   "Each base angle is 69.5 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_019": {
+  "q": "A roof frame is an isosceles triangle. The angle at the top, between the two equal sloping sides, is 53 degrees. What is each angle at the bottom?",
+  "options": [
+   "127 degrees",
+   "53 degrees",
+   "63.5 degrees",
+   "153.5 degrees"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal angles, the base angles.",
+   "Take the vertex angle away from 180 degrees. The two base angles share what is left equally.",
+   "A similar one: vertex angle 40 degrees. 180 degrees minus 40 degrees equals 140 degrees, and half of 140 degrees is 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Take away the vertex angle. 180 minus 53 equals 127.",
+   "The two equal base angles share this. 127 divided by 2 equals 63.5.",
+   "Each base angle is 63.5 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_020": {
+  "q": "The angle between the two equal sides of an isosceles triangle is 115 degrees. What is each of the other two angles?",
+  "options": [
+   "65 degrees",
+   "115 degrees",
+   "122.5 degrees",
+   "32.5 degrees"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal angles, the base angles.",
+   "Take the vertex angle away from 180 degrees. The two base angles share what is left equally.",
+   "A similar one: vertex angle 40 degrees. 180 degrees minus 40 degrees equals 140 degrees, and half of 140 degrees is 70 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Take away the vertex angle. 180 minus 115 equals 65.",
+   "The two equal base angles share this. 65 divided by 2 equals 32.5.",
+   "Each base angle is 32.5 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_021": {
+  "q": "In an isosceles triangle, the two base angles are 76 degrees each. What is the vertex angle?",
+  "options": [
+   "28 degrees",
+   "104 degrees",
+   "152 degrees",
+   "38 degrees"
+  ],
+  "hints": [
+   "The triangle has two angles of 76 degrees, not one.",
+   "Add the two equal angles and take the total away from 180 degrees.",
+   "A similar one: base angles of 70 degrees each make 140 degrees, so the third angle is 180 degrees minus 140 degrees equals 40 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Add the two equal angles. 76 plus 76 equals 152.",
+   "Take this away from 180 degrees. 180 minus 152 equals 28.",
+   "The third angle is 28 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_022": {
+  "q": "In an isosceles triangle, the two base angles are 35 degrees each. What is the vertex angle?",
+  "options": [
+   "145 degrees",
+   "70 degrees",
+   "120 degrees",
+   "110 degrees"
+  ],
+  "hints": [
+   "The triangle has two angles of 35 degrees, not one.",
+   "Add the two equal angles and take the total away from 180 degrees.",
+   "A similar one: base angles of 70 degrees each make 140 degrees, so the third angle is 180 degrees minus 140 degrees equals 40 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Add the two equal angles. 35 plus 35 equals 70.",
+   "Take this away from 180 degrees. 180 minus 70 equals 110.",
+   "The third angle is 110 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_023": {
+  "q": "A slice of cake is shaped like an isosceles triangle. Its two equal corners are 59 degrees each. How big is the third corner?",
+  "options": [
+   "121 degrees",
+   "118 degrees",
+   "62 degrees",
+   "72 degrees"
+  ],
+  "hints": [
+   "The triangle has two angles of 59 degrees, not one.",
+   "Add the two equal angles and take the total away from 180 degrees.",
+   "A similar one: base angles of 70 degrees each make 140 degrees, so the third angle is 180 degrees minus 140 degrees equals 40 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Add the two equal angles. 59 plus 59 equals 118.",
+   "Take this away from 180 degrees. 180 minus 118 equals 62.",
+   "The third angle is 62 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_024": {
+  "q": "A slice of cake is shaped like an isosceles triangle. Its two equal corners are 64.5 degrees each. How big is the third corner?",
+  "options": [
+   "51 degrees",
+   "115.5 degrees",
+   "129 degrees",
+   "61 degrees"
+  ],
+  "hints": [
+   "The triangle has two angles of 64.5 degrees, not one.",
+   "Add the two equal angles and take the total away from 180 degrees.",
+   "A similar one: base angles of 70 degrees each make 140 degrees, so the third angle is 180 degrees minus 140 degrees equals 40 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Add the two equal angles. 64.5 plus 64.5 equals 129.",
+   "Take this away from 180 degrees. 180 minus 129 equals 51.",
+   "The third angle is 51 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_025": {
+  "q": "A slice of cake is shaped like an isosceles triangle. Its two equal corners are 46.5 degrees each. How big is the third corner?",
+  "options": [
+   "133.5 degrees",
+   "93 degrees",
+   "97 degrees",
+   "87 degrees"
+  ],
+  "hints": [
+   "The triangle has two angles of 46.5 degrees, not one.",
+   "Add the two equal angles and take the total away from 180 degrees.",
+   "A similar one: base angles of 70 degrees each make 140 degrees, so the third angle is 180 degrees minus 140 degrees equals 40 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees.",
+   "Add the two equal angles. 46.5 plus 46.5 equals 93.",
+   "Take this away from 180 degrees. 180 minus 93 equals 87.",
+   "The third angle is 87 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_026": {
+  "q": "A ladder leans against a wall, and the wall, the ground and the ladder make a right-angled triangle. The ladder makes an angle of 30 degrees with the ground. What angle does it make with the wall?",
+  "options": [
+   "60 degrees",
+   "150 degrees",
+   "120 degrees",
+   "70 degrees"
+  ],
+  "hints": [
+   "A right angle is 90 degrees. The three angles of the triangle still add up to 180 degrees.",
+   "Add 90 degrees and 30 degrees, then take the total from 180 degrees.",
+   "A similar one: angles 90 degrees and 35 degrees make 125 degrees, so the third angle is 180 degrees minus 125 degrees equals 55 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees, and one of them is 90 degrees.",
+   "Add the two angles we know. 90 plus 30 equals 120.",
+   "Take this away from 180 degrees. 180 minus 120 equals 60.",
+   "The third angle is 60 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_027": {
+  "q": "One angle of a right-angled triangle is 15 degrees. What is the third angle?",
+  "options": [
+   "165 degrees",
+   "105 degrees",
+   "75 degrees",
+   "85 degrees"
+  ],
+  "hints": [
+   "A right angle is 90 degrees. The three angles of the triangle still add up to 180 degrees.",
+   "Add 90 degrees and 15 degrees, then take the total from 180 degrees.",
+   "A similar one: angles 90 degrees and 35 degrees make 125 degrees, so the third angle is 180 degrees minus 125 degrees equals 55 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees, and one of them is 90 degrees.",
+   "Add the two angles we know. 90 plus 15 equals 105.",
+   "Take this away from 180 degrees. 180 minus 105 equals 75.",
+   "The third angle is 75 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_028": {
+  "q": "One angle of a right-angled triangle is 64 degrees. What is the third angle?",
+  "options": [
+   "26 degrees",
+   "116 degrees",
+   "154 degrees",
+   "36 degrees"
+  ],
+  "hints": [
+   "A right angle is 90 degrees. The three angles of the triangle still add up to 180 degrees.",
+   "Add 90 degrees and 64 degrees, then take the total from 180 degrees.",
+   "A similar one: angles 90 degrees and 35 degrees make 125 degrees, so the third angle is 180 degrees minus 125 degrees equals 55 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees, and one of them is 90 degrees.",
+   "Add the two angles we know. 90 plus 64 equals 154.",
+   "Take this away from 180 degrees. 180 minus 154 equals 26.",
+   "The third angle is 26 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_029": {
+  "q": "One angle of a right-angled triangle is 31 degrees. What is the third angle?",
+  "options": [
+   "149 degrees",
+   "121 degrees",
+   "59 degrees",
+   "69 degrees"
+  ],
+  "hints": [
+   "A right angle is 90 degrees. The three angles of the triangle still add up to 180 degrees.",
+   "Add 90 degrees and 31 degrees, then take the total from 180 degrees.",
+   "A similar one: angles 90 degrees and 35 degrees make 125 degrees, so the third angle is 180 degrees minus 125 degrees equals 55 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees, and one of them is 90 degrees.",
+   "Add the two angles we know. 90 plus 31 equals 121.",
+   "Take this away from 180 degrees. 180 minus 121 equals 59.",
+   "The third angle is 59 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_030": {
+  "q": "In triangle ABC, angle B is a right angle and angle A is 73.5 degrees. What is angle C?",
+  "options": [
+   "16.5 degrees",
+   "106.5 degrees",
+   "163.5 degrees",
+   "26.5 degrees"
+  ],
+  "hints": [
+   "A right angle is 90 degrees. The three angles of the triangle still add up to 180 degrees.",
+   "Add 90 degrees and 73.5 degrees, then take the total from 180 degrees.",
+   "A similar one: angles 90 degrees and 35 degrees make 125 degrees, so the third angle is 180 degrees minus 125 degrees equals 55 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees, and one of them is 90 degrees.",
+   "Add the two angles we know. 90 plus 73.5 equals 163.5.",
+   "Take this away from 180 degrees. 180 minus 163.5 equals 16.5.",
+   "The third angle is 16.5 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_031": {
+  "q": "A ladder leans against a wall, and the wall, the ground and the ladder make a right-angled triangle. The ladder makes an angle of 21.5 degrees with the ground. What angle does it make with the wall?",
+  "options": [
+   "158.5 degrees",
+   "111.5 degrees",
+   "68.5 degrees",
+   "78.5 degrees"
+  ],
+  "hints": [
+   "A right angle is 90 degrees. The three angles of the triangle still add up to 180 degrees.",
+   "Add 90 degrees and 21.5 degrees, then take the total from 180 degrees.",
+   "A similar one: angles 90 degrees and 35 degrees make 125 degrees, so the third angle is 180 degrees minus 125 degrees equals 55 degrees."
+  ],
+  "steps": [
+   "The angles of a triangle add up to 180 degrees, and one of them is 90 degrees.",
+   "Add the two angles we know. 90 plus 21.5 equals 111.5.",
+   "Take this away from 180 degrees. 180 minus 111.5 equals 68.5.",
+   "The third angle is 68.5 degrees."
+  ]
+ },
+ "G4D_TRIANGLES_032": {
+  "q": "One angle of an isosceles triangle is 35 degrees. Which of these can be another angle of the same triangle?",
+  "options": [
+   "145 degrees",
+   "72.5 degrees",
+   "55 degrees",
+   "17.5 degrees"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal angles. The 35 degrees could be one of the equal pair, or the odd one.",
+   "Try both cases. If 35 degrees is the odd angle, the equal pair share 180 degrees minus 35 degrees.",
+   "A similar one: one angle is 50 degrees. As a twin: 50 degrees, 50 degrees, 80 degrees. As the odd angle: 50 degrees, 65 degrees, 65 degrees."
+  ],
+  "steps": [
+   "Case 1 is to 35 degrees is one of the two equal angles. 180 minus 35 minus 35 equals 110.",
+   "The other angles are 35 degrees and 110 degrees: neither is a choice.",
+   "Case 2 is to 35 degrees is the odd angle. The equal angles share the rest. 180 minus 35 equals 145.",
+   "Each equal angle is half of that. 145 divided by 2 equals 72.5."
+  ]
+ },
+ "G4D_TRIANGLES_033": {
+  "q": "One angle of an isosceles triangle is 77 degrees. Which of these can be another angle of the same triangle?",
+  "options": [
+   "103 degrees",
+   "51.5 degrees",
+   "13 degrees",
+   "38.5 degrees"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal angles. The 77 degrees could be one of the equal pair, or the odd one.",
+   "Try both cases. If 77 degrees is the odd angle, the equal pair share 180 degrees minus 77 degrees.",
+   "A similar one: one angle is 50 degrees. As a twin: 50 degrees, 50 degrees, 80 degrees. As the odd angle: 50 degrees, 65 degrees, 65 degrees."
+  ],
+  "steps": [
+   "Case 1 is to 77 degrees is one of the two equal angles. 180 minus 77 minus 77 equals 26.",
+   "The other angles are 77 degrees and 26 degrees: neither is a choice.",
+   "Case 2 is to 77 degrees is the odd angle. The equal angles share the rest. 180 minus 77 equals 103.",
+   "Each equal angle is half of that. 103 divided by 2 equals 51.5."
+  ]
+ },
+ "G4D_TRIANGLES_034": {
+  "q": "One angle of an isosceles triangle is 51 degrees. Which of these can be another angle of the same triangle?",
+  "options": [
+   "129 degrees",
+   "64.5 degrees",
+   "39 degrees",
+   "25.5 degrees"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal angles. The 51 degrees could be one of the equal pair, or the odd one.",
+   "Try both cases. If 51 degrees is the odd angle, the equal pair share 180 degrees minus 51 degrees.",
+   "A similar one: one angle is 50 degrees. As a twin: 50 degrees, 50 degrees, 80 degrees. As the odd angle: 50 degrees, 65 degrees, 65 degrees."
+  ],
+  "steps": [
+   "Case 1 is to 51 degrees is one of the two equal angles. 180 minus 51 minus 51 equals 78.",
+   "The other angles are 51 degrees and 78 degrees: neither is a choice.",
+   "Case 2 is to 51 degrees is the odd angle. The equal angles share the rest. 180 minus 51 equals 129.",
+   "Each equal angle is half of that. 129 divided by 2 equals 64.5."
+  ]
+ },
+ "G4D_TRIANGLES_035": {
+  "q": "One angle of an isosceles triangle is 49 degrees. Which of these can be another angle of the same triangle?",
+  "options": [
+   "131 degrees",
+   "65.5 degrees",
+   "41 degrees",
+   "24.5 degrees"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal angles. The 49 degrees could be one of the equal pair, or the odd one.",
+   "Try both cases. If 49 degrees is the odd angle, the equal pair share 180 degrees minus 49 degrees.",
+   "A similar one: one angle is 50 degrees. As a twin: 50 degrees, 50 degrees, 80 degrees. As the odd angle: 50 degrees, 65 degrees, 65 degrees."
+  ],
+  "steps": [
+   "Case 1 is to 49 degrees is one of the two equal angles. 180 minus 49 minus 49 equals 82.",
+   "The other angles are 49 degrees and 82 degrees: neither is a choice.",
+   "Case 2 is to 49 degrees is the odd angle. The equal angles share the rest. 180 minus 49 equals 131.",
+   "Each equal angle is half of that. 131 divided by 2 equals 65.5."
+  ]
+ },
+ "G4D_TRIANGLES_036": {
+  "q": "One angle of an isosceles triangle is 61 degrees. Which of these can be another angle of the same triangle?",
+  "options": [
+   "119 degrees",
+   "29 degrees",
+   "59.5 degrees",
+   "30.5 degrees"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal angles. The 61 degrees could be one of the equal pair, or the odd one.",
+   "Try both cases. If 61 degrees is the odd angle, the equal pair share 180 degrees minus 61 degrees.",
+   "A similar one: one angle is 50 degrees. As a twin: 50 degrees, 50 degrees, 80 degrees. As the odd angle: 50 degrees, 65 degrees, 65 degrees."
+  ],
+  "steps": [
+   "Case 1 is to 61 degrees is one of the two equal angles. 180 minus 61 minus 61 equals 58.",
+   "The other angles are 61 degrees and 58 degrees: neither is a choice.",
+   "Case 2 is to 61 degrees is the odd angle. The equal angles share the rest. 180 minus 61 equals 119.",
+   "Each equal angle is half of that. 119 divided by 2 equals 59.5."
+  ]
+ },
+ "G4D_TRIANGLES_037": {
+  "q": "The perimeter of an equilateral triangle is 27 centimetres. How long is each side?",
+  "options": [
+   "9 centimetres",
+   "13.5 centimetres",
+   "81 centimetres",
+   "12 centimetres"
+  ],
+  "hints": [
+   "Equilateral means all three sides are equal.",
+   "Divide the perimeter by 3.",
+   "A similar one: perimeter 30 centimetres gives sides of 30 divided by 3 equals 10 centimetres."
+  ],
+  "steps": [
+   "An equilateral triangle has 3 equal sides.",
+   "Share the perimeter among 3 sides. 27 divided by 3 equals 9.",
+   "Each side is 9 centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_038": {
+  "q": "The perimeter of an equilateral triangle is 102 centimetres. How long is each side?",
+  "options": [
+   "51 centimetres",
+   "34 centimetres",
+   "306 centimetres",
+   "37 centimetres"
+  ],
+  "hints": [
+   "Equilateral means all three sides are equal.",
+   "Divide the perimeter by 3.",
+   "A similar one: perimeter 30 centimetres gives sides of 30 divided by 3 equals 10 centimetres."
+  ],
+  "steps": [
+   "An equilateral triangle has 3 equal sides.",
+   "Share the perimeter among 3 sides. 102 divided by 3 equals 34.",
+   "Each side is 34 centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_039": {
+  "q": "Riya places two equilateral tiles of side 19 centimetres so that they share one full side, making a rhombus. What is the perimeter of the rhombus?",
+  "options": [
+   "76 centimetres",
+   "114 centimetres",
+   "95 centimetres",
+   "57 centimetres"
+  ],
+  "hints": [
+   "The perimeter is only the outside edge.",
+   "The side where the triangles meet is inside the shape. Count the outside sides.",
+   "A similar one: two equilateral triangles of side 5 centimetres joined make 4 outside sides, so 4 times 5 equals 20 centimetres."
+  ],
+  "steps": [
+   "Each triangle has 3 sides of 19 centimetres. The shared side is inside the new shape.",
+   "The new shape has 4 outside sides. 6 minus 2 equals 4.",
+   "Perimeter equals 4 sides. 4 times 19 equals 76."
+  ]
+ },
+ "G4D_TRIANGLES_040": {
+  "q": "Two equilateral triangles, each of side 13 centimetres, are joined along one side to make a four-sided shape. What is the perimeter of the new shape?",
+  "options": [
+   "78 centimetres",
+   "65 centimetres",
+   "52 centimetres",
+   "39 centimetres"
+  ],
+  "hints": [
+   "The perimeter is only the outside edge.",
+   "The side where the triangles meet is inside the shape. Count the outside sides.",
+   "A similar one: two equilateral triangles of side 5 centimetres joined make 4 outside sides, so 4 times 5 equals 20 centimetres."
+  ],
+  "steps": [
+   "Each triangle has 3 sides of 13 centimetres. The shared side is inside the new shape.",
+   "The new shape has 4 outside sides. 6 minus 2 equals 4.",
+   "Perimeter equals 4 sides. 4 times 13 equals 52."
+  ]
+ },
+ "G4D_TRIANGLES_041": {
+  "q": "The perimeter of an equilateral triangle is equal to the perimeter of a square of side 18 centimetres. What is the side of the triangle?",
+  "options": [
+   "72 centimetres",
+   "18 centimetres",
+   "24 centimetres",
+   "26 centimetres"
+  ],
+  "hints": [
+   "Find the perimeter of the square first.",
+   "Share that perimeter among the 3 equal sides of the triangle.",
+   "A similar one: a square of side 6 centimetres has perimeter 24 centimetres, so the triangle's side is 24 divided by 3 equals 8 centimetres."
+  ],
+  "steps": [
+   "Perimeter of the square. 4 times 18 equals 72.",
+   "The triangle has the same perimeter, shared among 3 sides. 72 divided by 3 equals 24.",
+   "Each side of the triangle is 24 centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_042": {
+  "q": "A wire is bent into a square of side 21 centimetres. The same wire is then bent into an equilateral triangle. How long is each side of the triangle?",
+  "options": [
+   "84 centimetres",
+   "21 centimetres",
+   "28 centimetres",
+   "30 centimetres"
+  ],
+  "hints": [
+   "Find the perimeter of the square first.",
+   "Share that perimeter among the 3 equal sides of the triangle.",
+   "A similar one: a square of side 6 centimetres has perimeter 24 centimetres, so the triangle's side is 24 divided by 3 equals 8 centimetres."
+  ],
+  "steps": [
+   "Perimeter of the square. 4 times 21 equals 84.",
+   "The triangle has the same perimeter, shared among 3 sides. 84 divided by 3 equals 28.",
+   "Each side of the triangle is 28 centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_043": {
+  "q": "An isosceles triangle has two equal sides of 11 centimetres each. Its third side is 17 centimetres. What is its perimeter?",
+  "options": [
+   "28 centimetres",
+   "45 centimetres",
+   "39 centimetres",
+   "33 centimetres"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal sides.",
+   "Write down all three sides before adding: the equal side comes twice.",
+   "A similar one: equal sides 7 centimetres and third side 4 centimetres give 7 plus 7 plus 4 equals 18 centimetres."
+  ],
+  "steps": [
+   "The sides are 11, 11 and 17.",
+   "Add all three. 11 plus 11 plus 17 equals 39.",
+   "The perimeter is 39 centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_044": {
+  "q": "A triangular garden bed has two equal sides of 14 metres each and a third side of 21 metres. How much fencing goes all the way round it?",
+  "options": [
+   "35 metres",
+   "49 metres",
+   "56 metres",
+   "42 metres"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal sides.",
+   "Write down all three sides before adding: the equal side comes twice.",
+   "A similar one: equal sides 7 centimetres and third side 4 centimetres give 7 plus 7 plus 4 equals 18 centimetres."
+  ],
+  "steps": [
+   "The sides are 14, 14 and 21.",
+   "Add all three. 14 plus 14 plus 21 equals 49.",
+   "The perimeter is 49 metres."
+  ]
+ },
+ "G4D_TRIANGLES_045": {
+  "q": "An isosceles triangle has a perimeter of 33 centimetres and a base of 15 centimetres. The other two sides are equal. How long is each of them?",
+  "options": [
+   "18 centimetres",
+   "11 centimetres",
+   "14 centimetres",
+   "9 centimetres"
+  ],
+  "hints": [
+   "Perimeter equals equal side plus equal side plus base.",
+   "Take the base away from the perimeter, then halve.",
+   "A similar one: perimeter 20 centimetres, base 6 centimetres. 20 minus 6 equals 14, and half of 14 is 7 centimetres."
+  ],
+  "steps": [
+   "Take the base away from the perimeter. 33 minus 15 equals 18.",
+   "The two equal sides share this. 18 divided by 2 equals 9.",
+   "Each equal side is 9 centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_046": {
+  "q": "The perimeter of an isosceles triangle is 75 centimetres. Its third side, which is not equal to the others, is 31 centimetres. How long is each equal side?",
+  "options": [
+   "44 centimetres",
+   "22 centimetres",
+   "25 centimetres",
+   "27 centimetres"
+  ],
+  "hints": [
+   "Perimeter equals equal side plus equal side plus base.",
+   "Take the base away from the perimeter, then halve.",
+   "A similar one: perimeter 20 centimetres, base 6 centimetres. 20 minus 6 equals 14, and half of 14 is 7 centimetres."
+  ],
+  "steps": [
+   "Take the base away from the perimeter. 75 minus 31 equals 44.",
+   "The two equal sides share this. 44 divided by 2 equals 22.",
+   "Each equal side is 22 centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_047": {
+  "q": "The perimeter of an isosceles triangle is 21 centimetres. Each of its two equal sides is 8 centimetres. How long is the third side?",
+  "options": [
+   "13 centimetres",
+   "16 centimetres",
+   "15 centimetres",
+   "5 centimetres"
+  ],
+  "hints": [
+   "The perimeter is the three sides added.",
+   "Two sides are 8 centimetres each. Take both away from 21 centimetres.",
+   "A similar one: perimeter 25 centimetres, equal sides 9 centimetres. 25 minus 18 equals 7 centimetres."
+  ],
+  "steps": [
+   "The two equal sides together. 8 plus 8 equals 16.",
+   "Take them away from the perimeter. 21 minus 16 equals 5.",
+   "The third side is 5 centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_048": {
+  "q": "The perimeter of an isosceles triangle is 77 centimetres. Each of its two equal sides is 21 centimetres. How long is the third side?",
+  "options": [
+   "56 centimetres",
+   "42 centimetres",
+   "45 centimetres",
+   "35 centimetres"
+  ],
+  "hints": [
+   "The perimeter is the three sides added.",
+   "Two sides are 21 centimetres each. Take both away from 77 centimetres.",
+   "A similar one: perimeter 25 centimetres, equal sides 9 centimetres. 25 minus 18 equals 7 centimetres."
+  ],
+  "steps": [
+   "The two equal sides together. 21 plus 21 equals 42.",
+   "Take them away from the perimeter. 77 minus 42 equals 35.",
+   "The third side is 35 centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_049": {
+  "q": "Triangle XYZ has base YZ equals 25 centimetres and a height of 20 centimetres from X to YZ. What is the area of triangle XYZ?",
+  "options": [
+   "500 square centimetres",
+   "250 square centimetres",
+   "45 square centimetres",
+   "260 square centimetres"
+  ],
+  "hints": [
+   "A triangle is half of the rectangle with the same base and height.",
+   "Multiply the base by the height, then halve.",
+   "A similar one: base 6 centimetres, height 4 centimetres. 6 times 4 equals 24, and half of 24 is 12 square centimetres."
+  ],
+  "steps": [
+   "Base times height gives the rectangle round the triangle. 25 times 20 equals 500.",
+   "The triangle is half of it. 500 divided by 2 equals 250.",
+   "The area is 250 square centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_050": {
+  "q": "A triangular sail has a base of 25 metres and a height of 20 metres. How much cloth is in the sail?",
+  "options": [
+   "250 square metres",
+   "500 square metres",
+   "45 square metres",
+   "260 square metres"
+  ],
+  "hints": [
+   "A triangle is half of the rectangle with the same base and height.",
+   "Multiply the base by the height, then halve.",
+   "A similar one: base 6 centimetres, height 4 centimetres. 6 times 4 equals 24, and half of 24 is 12 square centimetres."
+  ],
+  "steps": [
+   "Base times height gives the rectangle round the triangle. 25 times 20 equals 500.",
+   "The triangle is half of it. 500 divided by 2 equals 250.",
+   "The area is 250 square metres."
+  ]
+ },
+ "G4D_TRIANGLES_051": {
+  "q": "A triangle has a base of 12 centimetres and a height of 5 centimetres. What is its area?",
+  "options": [
+   "30 square centimetres",
+   "60 square centimetres",
+   "17 square centimetres",
+   "40 square centimetres"
+  ],
+  "hints": [
+   "A triangle is half of the rectangle with the same base and height.",
+   "Multiply the base by the height, then halve.",
+   "A similar one: base 6 centimetres, height 4 centimetres. 6 times 4 equals 24, and half of 24 is 12 square centimetres."
+  ],
+  "steps": [
+   "Base times height gives the rectangle round the triangle. 12 times 5 equals 60.",
+   "The triangle is half of it. 60 divided by 2 equals 30.",
+   "The area is 30 square centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_052": {
+  "q": "A right-angled triangle has the two sides that make the right angle equal to 16 centimetres and 4 centimetres. What is its area?",
+  "options": [
+   "64 square centimetres",
+   "20 square centimetres",
+   "128 square centimetres",
+   "32 square centimetres"
+  ],
+  "hints": [
+   "Two copies of a right-angled triangle make a rectangle.",
+   "Multiply the two sides at the right angle, then halve.",
+   "A similar one: sides 6 centimetres and 8 centimetres. 6 times 8 equals 48, and half of 48 is 24 square centimetres."
+  ],
+  "steps": [
+   "Two such triangles make a rectangle. 16 times 4 equals 64.",
+   "One triangle is half of it. 64 divided by 2 equals 32.",
+   "The area is 32 square centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_053": {
+  "q": "A set square is a right-angled triangle. The two edges that meet at the right angle are 6 centimetres and 18 centimetres long. What is its area?",
+  "options": [
+   "108 square centimetres",
+   "54 square centimetres",
+   "24 square centimetres",
+   "216 square centimetres"
+  ],
+  "hints": [
+   "Two copies of a right-angled triangle make a rectangle.",
+   "Multiply the two sides at the right angle, then halve.",
+   "A similar one: sides 6 centimetres and 8 centimetres. 6 times 8 equals 48, and half of 48 is 24 square centimetres."
+  ],
+  "steps": [
+   "Two such triangles make a rectangle. 6 times 18 equals 108.",
+   "One triangle is half of it. 108 divided by 2 equals 54.",
+   "The area is 54 square centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_054": {
+  "q": "The area of a triangle is 15 square centimetres and its base is 5 centimetres. What is its height?",
+  "options": [
+   "3 centimetres",
+   "6 centimetres",
+   "30 centimetres",
+   "10 centimetres"
+  ],
+  "hints": [
+   "Area of a triangle equals half of base times height.",
+   "Double the area to get base times height, then divide by the base.",
+   "A similar one: area 12 square centimetres, base 6 centimetres. 12 times 2 equals 24, and 24 divided by 6 equals 4 centimetres."
+  ],
+  "steps": [
+   "Base times height is twice the area. 15 times 2 equals 30.",
+   "Divide by the base. 30 divided by 5 equals 6.",
+   "The height is 6 centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_055": {
+  "q": "A triangular piece of paper has an area of 95 square centimetres. Its base is 10 centimetres. How tall is it, from the base to the top corner?",
+  "options": [
+   "9.5 centimetres",
+   "190 centimetres",
+   "19 centimetres",
+   "85 centimetres"
+  ],
+  "hints": [
+   "Area of a triangle equals half of base times height.",
+   "Double the area to get base times height, then divide by the base.",
+   "A similar one: area 12 square centimetres, base 6 centimetres. 12 times 2 equals 24, and 24 divided by 6 equals 4 centimetres."
+  ],
+  "steps": [
+   "Base times height is twice the area. 95 times 2 equals 190.",
+   "Divide by the base. 190 divided by 10 equals 19.",
+   "The height is 19 centimetres."
+  ]
+ },
+ "G4D_TRIANGLES_056": {
+  "q": "Which of these sets of three lengths can not be the three sides of a triangle?",
+  "options": [
+   "6 centimetres, 9 centimetres, 11 centimetres",
+   "2 centimetres, 9 centimetres, 11 centimetres",
+   "5 centimetres, 6 centimetres, 10 centimetres",
+   "4 centimetres, 5 centimetres, 8 centimetres"
+  ],
+  "hints": [
+   "Think of three sticks. When can the two shorter sticks meet above the longest one?",
+   "Add the two shorter lengths. For a triangle, the total must be MORE than the longest length.",
+   "A similar one: 3 centimetres, 4 centimetres, 8 centimetres. 3 plus 4 equals 7, which is less than 8, so no triangle."
+  ],
+  "steps": [
+   "Test each set: the two shorter sides together must be longer than the longest side.",
+   "For 2 centimetres, 9 centimetres, 11 centimetres:. 2 plus 9 equals 11.",
+   "11 is not more than 11, so these lengths cannot make a triangle."
+  ]
+ },
+ "G4D_TRIANGLES_057": {
+  "q": "Arjun has sticks of many lengths. With which of these sets of three sticks can he NOT make a triangle?",
+  "options": [
+   "4 centimetres, 4 centimetres, 6 centimetres",
+   "3 centimetres, 7 centimetres, 12 centimetres",
+   "7 centimetres, 10 centimetres, 14 centimetres",
+   "4 centimetres, 9 centimetres, 10 centimetres"
+  ],
+  "hints": [
+   "Think of three sticks. When can the two shorter sticks meet above the longest one?",
+   "Add the two shorter lengths. For a triangle, the total must be MORE than the longest length.",
+   "A similar one: 3 centimetres, 4 centimetres, 8 centimetres. 3 plus 4 equals 7, which is less than 8, so no triangle."
+  ],
+  "steps": [
+   "Test each set: the two shorter sides together must be longer than the longest side.",
+   "For 3 centimetres, 7 centimetres, 12 centimetres:. 3 plus 7 equals 10.",
+   "10 is not more than 12, so these lengths cannot make a triangle."
+  ]
+ },
+ "G4D_TRIANGLES_058": {
+  "q": "Three sides of a triangle are to be chosen. Which set of lengths will NOT make a triangle?",
+  "options": [
+   "8 centimetres, 9 centimetres, 10 centimetres",
+   "8 centimetres, 9 centimetres, 11 centimetres",
+   "3 centimetres, 6 centimetres, 8 centimetres",
+   "3 centimetres, 4 centimetres, 7 centimetres"
+  ],
+  "hints": [
+   "Think of three sticks. When can the two shorter sticks meet above the longest one?",
+   "Add the two shorter lengths. For a triangle, the total must be MORE than the longest length.",
+   "A similar one: 3 centimetres, 4 centimetres, 8 centimetres. 3 plus 4 equals 7, which is less than 8, so no triangle."
+  ],
+  "steps": [
+   "Test each set: the two shorter sides together must be longer than the longest side.",
+   "For 3 centimetres, 4 centimetres, 7 centimetres:. 3 plus 4 equals 7.",
+   "7 is not more than 7, so these lengths cannot make a triangle."
+  ]
+ },
+ "G4D_TRIANGLES_059": {
+  "q": "Priya wants to draw a triangle with the three side lengths given. For which set is it impossible?",
+  "options": [
+   "3 centimetres, 6 centimetres, 11 centimetres",
+   "6 centimetres, 12 centimetres, 15 centimetres",
+   "4 centimetres, 7 centimetres, 10 centimetres",
+   "5 centimetres, 10 centimetres, 14 centimetres"
+  ],
+  "hints": [
+   "Think of three sticks. When can the two shorter sticks meet above the longest one?",
+   "Add the two shorter lengths. For a triangle, the total must be MORE than the longest length.",
+   "A similar one: 3 centimetres, 4 centimetres, 8 centimetres. 3 plus 4 equals 7, which is less than 8, so no triangle."
+  ],
+  "steps": [
+   "Test each set: the two shorter sides together must be longer than the longest side.",
+   "For 3 centimetres, 6 centimetres, 11 centimetres:. 3 plus 6 equals 9.",
+   "9 is not more than 11, so these lengths cannot make a triangle."
+  ]
+ },
+ "G4D_TRIANGLES_060": {
+  "q": "A carpenter joins three wooden strips end to end to make a triangular frame. Which set of strips can NOT be used?",
+  "options": [
+   "4 centimetres, 8 centimetres, 9 centimetres",
+   "6 centimetres, 9 centimetres, 14 centimetres",
+   "5 centimetres, 7 centimetres, 12 centimetres",
+   "8 centimetres, 12 centimetres, 16 centimetres"
+  ],
+  "hints": [
+   "Think of three sticks. When can the two shorter sticks meet above the longest one?",
+   "Add the two shorter lengths. For a triangle, the total must be MORE than the longest length.",
+   "A similar one: 3 centimetres, 4 centimetres, 8 centimetres. 3 plus 4 equals 7, which is less than 8, so no triangle."
+  ],
+  "steps": [
+   "Test each set: the two shorter sides together must be longer than the longest side.",
+   "For 5 centimetres, 7 centimetres, 12 centimetres:. 5 plus 7 equals 12.",
+   "12 is not more than 12, so these lengths cannot make a triangle."
+  ]
+ },
+ "G4D_TRIANGLES_061": {
+  "q": "Which set of three lengths can never be the three sides of one triangle?",
+  "options": [
+   "6 centimetres, 12 centimetres, 13 centimetres",
+   "4 centimetres, 10 centimetres, 12 centimetres",
+   "4 centimetres, 9 centimetres, 14 centimetres",
+   "6 centimetres, 10 centimetres, 14 centimetres"
+  ],
+  "hints": [
+   "Think of three sticks. When can the two shorter sticks meet above the longest one?",
+   "Add the two shorter lengths. For a triangle, the total must be MORE than the longest length.",
+   "A similar one: 3 centimetres, 4 centimetres, 8 centimetres. 3 plus 4 equals 7, which is less than 8, so no triangle."
+  ],
+  "steps": [
+   "Test each set: the two shorter sides together must be longer than the longest side.",
+   "For 4 centimetres, 9 centimetres, 14 centimetres:. 4 plus 9 equals 13.",
+   "13 is not more than 14, so these lengths cannot make a triangle."
+  ]
+ },
+ "G4D_TRIANGLES_062": {
+  "q": "Meera has four sticks of lengths 4, 7, 11 and 15 centimetres. She picks three sticks at a time to make a triangle. How many different triangles can be made?",
+  "options": [
+   "1",
+   "4",
+   "2",
+   "0"
+  ],
+  "hints": [
+   "List every way to pick 3 of the 4 sticks: there are 4 ways.",
+   "Test each pick: the two shorter sticks together must be longer than the longest.",
+   "A similar one: sticks 2, 3, 4 and 6. Picks 2,3,4 and 3,4,6 pass; 2,3,6 and 2,4,6 do not. So 2 triangles."
+  ],
+  "steps": [
+   "The 4 ways to pick 3 sticks:",
+   "4, 7, 11:. 4 plus 7 equals 11.",
+   "4, 7, 15:. 4 plus 7 equals 11.",
+   "4, 11, 15:. 4 plus 11 equals 15.",
+   "7, 11, 15:. 7 plus 11 equals 18.",
+   "1 pick passes the test."
+  ]
+ },
+ "G4D_TRIANGLES_063": {
+  "q": "Ananya has four sticks of lengths 5, 10, 13 and 14 centimetres. She picks three sticks at a time to make a triangle. How many different triangles can be made?",
+  "options": [
+   "4",
+   "3",
+   "2",
+   "1"
+  ],
+  "hints": [
+   "List every way to pick 3 of the 4 sticks: there are 4 ways.",
+   "Test each pick: the two shorter sticks together must be longer than the longest.",
+   "A similar one: sticks 2, 3, 4 and 6. Picks 2,3,4 and 3,4,6 pass; 2,3,6 and 2,4,6 do not. So 2 triangles."
+  ],
+  "steps": [
+   "The 4 ways to pick 3 sticks:",
+   "5, 10, 13:. 5 plus 10 equals 15.",
+   "5, 10, 14:. 5 plus 10 equals 15.",
+   "5, 13, 14:. 5 plus 13 equals 18.",
+   "10, 13, 14:. 10 plus 13 equals 23.",
+   "4 picks pass the test."
+  ]
+ },
+ "G4D_TRIANGLES_064": {
+  "q": "Kabir has four sticks of lengths 3, 8, 11 and 14 centimetres. He picks three sticks at a time to make a triangle. How many different triangles can be made?",
+  "options": [
+   "4",
+   "2",
+   "0",
+   "1"
+  ],
+  "hints": [
+   "List every way to pick 3 of the 4 sticks: there are 4 ways.",
+   "Test each pick: the two shorter sticks together must be longer than the longest.",
+   "A similar one: sticks 2, 3, 4 and 6. Picks 2,3,4 and 3,4,6 pass; 2,3,6 and 2,4,6 do not. So 2 triangles."
+  ],
+  "steps": [
+   "The 4 ways to pick 3 sticks:",
+   "3, 8, 11:. 3 plus 8 equals 11.",
+   "3, 8, 14:. 3 plus 8 equals 11.",
+   "3, 11, 14:. 3 plus 11 equals 14.",
+   "8, 11, 14:. 8 plus 11 equals 19.",
+   "1 pick passes the test."
+  ]
+ },
+ "G4D_TRIANGLES_065": {
+  "q": "Meera has four sticks of lengths 3, 5, 8 and 14 centimetres. She picks three sticks at a time to make a triangle. How many different triangles can be made?",
+  "options": [
+   "0",
+   "4",
+   "1",
+   "3"
+  ],
+  "hints": [
+   "List every way to pick 3 of the 4 sticks: there are 4 ways.",
+   "Test each pick: the two shorter sticks together must be longer than the longest.",
+   "A similar one: sticks 2, 3, 4 and 6. Picks 2,3,4 and 3,4,6 pass; 2,3,6 and 2,4,6 do not. So 2 triangles."
+  ],
+  "steps": [
+   "The 4 ways to pick 3 sticks:",
+   "3, 5, 8:. 3 plus 5 equals 8.",
+   "3, 5, 14:. 3 plus 5 equals 8.",
+   "3, 8, 14:. 3 plus 8 equals 11.",
+   "5, 8, 14:. 5 plus 8 equals 13.",
+   "0 picks pass the test."
+  ]
+ },
  "PH3_EXT_G4_FP_2016_022_02": {
   "q": "In a triangle, two angles are 41 degrees and 40 degrees. Find the third angle.",
   "options": [

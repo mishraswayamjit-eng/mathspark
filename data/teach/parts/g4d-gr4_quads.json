@@ -1,0 +1,8066 @@
+{
+ "G4D_QUADS_001": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: length 41 m, breadth 6 m. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "6 m",
+       "inside": "Area = ?",
+       "kind": "rectangle",
+       "length": "41 m",
+       "proportion": 3.0
+      }
+     }
+    ],
+    "say": "A rectangle 41 metres long and 6 metres wide. What is its area?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "2 × (41 + 6)",
+      "41 + 6",
+      "41 × 6"
+     ],
+     "ifNot": "Adding the sides takes you along the edge. Rows of squares are counted by multiplying: 41 times 6.",
+     "kind": "choose"
+    },
+    "say": "Area is the space inside: 6 rows of little squares with 41 in each row. Which sum counts them?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Area = length × breadth"
+     }
+    ],
+    "say": "So we need 41 times 6."
+   },
+   {
+    "board": [
+     {
+      "id": "l0",
+      "op": "write",
+      "text": "41 × 6 = 40 × 6 + 1 × 6"
+     },
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "40 × 6 = 240"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "1 × 6 = 6"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "240 + 6 = 246"
+     }
+    ],
+    "say": "Split 41 into 40 and 1. 40 times 6 is 240, and 1 times 6 is 6. Together, 246."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 246 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "246"
+      }
+     }
+    ],
+    "say": "The area is 246 square metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "246 ÷ 6 = 41"
+     }
+    ],
+    "say": "Check by going backwards: 246 shared into 6 rows gives 41 in each row."
+   },
+   {
+    "say": "For area, multiply length by breadth, and give the answer in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_002": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: length 28 cm, breadth 16 cm. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "16 cm",
+       "inside": "Area = ?",
+       "kind": "rectangle",
+       "length": "28 cm",
+       "proportion": 1.75
+      }
+     }
+    ],
+    "say": "A rectangle 28 centimetres long and 16 centimetres wide. What is its area?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "28 × 16",
+      "28 + 16",
+      "2 × (28 + 16)"
+     ],
+     "ifNot": "Adding the sides takes you along the edge. Rows of squares are counted by multiplying: 28 times 16.",
+     "kind": "choose"
+    },
+    "say": "Area is the space inside: 16 rows of little squares with 28 in each row. Which sum counts them?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Area = length × breadth"
+     }
+    ],
+    "say": "So we need 28 times 16."
+   },
+   {
+    "board": [
+     {
+      "id": "l0",
+      "op": "write",
+      "text": "28 × 16 = 20 × 16 + 8 × 16"
+     },
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "20 × 16 = 320"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "8 × 16 = 128"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "320 + 128 = 448"
+     }
+    ],
+    "say": "Split 28 into 20 and 8. 20 times 16 is 320, and 8 times 16 is 128. Together, 448."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 448 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "448"
+      }
+     }
+    ],
+    "say": "The area is 448 square centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "448 ÷ 16 = 28"
+     }
+    ],
+    "say": "Check by going backwards: 448 shared into 16 rows gives 28 in each row."
+   },
+   {
+    "say": "For area, multiply length by breadth, and give the answer in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_003": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: length 27 m, breadth 9 m. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "9 m",
+       "inside": "Area = ?",
+       "kind": "rectangle",
+       "length": "27 m",
+       "proportion": 3.0
+      }
+     }
+    ],
+    "say": "A rectangle 27 metres long and 9 metres wide. What is its area?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "27 + 9",
+      "2 × (27 + 9)",
+      "27 × 9"
+     ],
+     "ifNot": "Adding the sides takes you along the edge. Rows of squares are counted by multiplying: 27 times 9.",
+     "kind": "choose"
+    },
+    "say": "Area is the space inside: 9 rows of little squares with 27 in each row. Which sum counts them?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Area = length × breadth"
+     }
+    ],
+    "say": "So we need 27 times 9."
+   },
+   {
+    "board": [
+     {
+      "id": "l0",
+      "op": "write",
+      "text": "27 × 9 = 20 × 9 + 7 × 9"
+     },
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "20 × 9 = 180"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "7 × 9 = 63"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "180 + 63 = 243"
+     }
+    ],
+    "say": "Split 27 into 20 and 7. 20 times 9 is 180, and 7 times 9 is 63. Together, 243."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 243 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "243"
+      }
+     }
+    ],
+    "say": "The area is 243 square metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "243 ÷ 9 = 27"
+     }
+    ],
+    "say": "Check by going backwards: 243 shared into 9 rows gives 27 in each row."
+   },
+   {
+    "say": "For area, multiply length by breadth, and give the answer in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_004": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: length 33 cm, breadth 18 cm. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "18 cm",
+       "inside": "Area = ?",
+       "kind": "rectangle",
+       "length": "33 cm",
+       "proportion": 1.83
+      }
+     }
+    ],
+    "say": "A rectangle 33 centimetres long and 18 centimetres wide. What is its area?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "33 × 18",
+      "33 + 18",
+      "2 × (33 + 18)"
+     ],
+     "ifNot": "Adding the sides takes you along the edge. Rows of squares are counted by multiplying: 33 times 18.",
+     "kind": "choose"
+    },
+    "say": "Area is the space inside: 18 rows of little squares with 33 in each row. Which sum counts them?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Area = length × breadth"
+     }
+    ],
+    "say": "So we need 33 times 18."
+   },
+   {
+    "board": [
+     {
+      "id": "l0",
+      "op": "write",
+      "text": "33 × 18 = 30 × 18 + 3 × 18"
+     },
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "30 × 18 = 540"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "3 × 18 = 54"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "540 + 54 = 594"
+     }
+    ],
+    "say": "Split 33 into 30 and 3. 30 times 18 is 540, and 3 times 18 is 54. Together, 594."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 594 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "594"
+      }
+     }
+    ],
+    "say": "The area is 594 square centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "594 ÷ 18 = 33"
+     }
+    ],
+    "say": "Check by going backwards: 594 shared into 18 rows gives 33 in each row."
+   },
+   {
+    "say": "For area, multiply length by breadth, and give the answer in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_005": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: length 12 m, breadth 8 m. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "8 m",
+       "inside": "Area = ?",
+       "kind": "rectangle",
+       "length": "12 m",
+       "proportion": 1.5
+      }
+     }
+    ],
+    "say": "A rectangle 12 metres long and 8 metres wide. What is its area?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "2 × (12 + 8)",
+      "12 + 8",
+      "12 × 8"
+     ],
+     "ifNot": "Adding the sides takes you along the edge. Rows of squares are counted by multiplying: 12 times 8.",
+     "kind": "choose"
+    },
+    "say": "Area is the space inside: 8 rows of little squares with 12 in each row. Which sum counts them?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Area = length × breadth"
+     }
+    ],
+    "say": "So we need 12 times 8."
+   },
+   {
+    "board": [
+     {
+      "id": "l0",
+      "op": "write",
+      "text": "12 × 8 = 10 × 8 + 2 × 8"
+     },
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "10 × 8 = 80"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 8 = 16"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "80 + 16 = 96"
+     }
+    ],
+    "say": "Split 12 into 10 and 2. 10 times 8 is 80, and 2 times 8 is 16. Together, 96."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 96 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "96"
+      }
+     }
+    ],
+    "say": "The area is 96 square metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "96 ÷ 8 = 12"
+     }
+    ],
+    "say": "Check by going backwards: 96 shared into 8 rows gives 12 in each row."
+   },
+   {
+    "say": "For area, multiply length by breadth, and give the answer in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_006": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: length 36 cm, breadth 16 cm. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "16 cm",
+       "inside": "Area = ?",
+       "kind": "rectangle",
+       "length": "36 cm",
+       "proportion": 2.25
+      }
+     }
+    ],
+    "say": "A rectangle 36 centimetres long and 16 centimetres wide. What is its area?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "2 × (36 + 16)",
+      "36 + 16",
+      "36 × 16"
+     ],
+     "ifNot": "Adding the sides takes you along the edge. Rows of squares are counted by multiplying: 36 times 16.",
+     "kind": "choose"
+    },
+    "say": "Area is the space inside: 16 rows of little squares with 36 in each row. Which sum counts them?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "Area = length × breadth"
+     }
+    ],
+    "say": "So we need 36 times 16."
+   },
+   {
+    "board": [
+     {
+      "id": "l0",
+      "op": "write",
+      "text": "36 × 16 = 30 × 16 + 6 × 16"
+     },
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "30 × 16 = 480"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "6 × 16 = 96"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "480 + 96 = 576"
+     }
+    ],
+    "say": "Split 36 into 30 and 6. 30 times 16 is 480, and 6 times 16 is 96. Together, 576."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 576 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "576"
+      }
+     }
+    ],
+    "say": "The area is 576 square centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "576 ÷ 16 = 36"
+     }
+    ],
+    "say": "Check by going backwards: 576 shared into 16 rows gives 36 in each row."
+   },
+   {
+    "say": "For area, multiply length by breadth, and give the answer in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_007": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: 86 m long, 24 m wide. Perimeter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "24 m",
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "86 m",
+       "note": "Perimeter = ?",
+       "proportion": 3.0
+      }
+     }
+    ],
+    "say": "A rectangle 86 metres long and 24 metres wide. We want the distance all the way round it."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "86 + 24 = 110"
+     }
+    ],
+    "say": "One length and one width: 86 plus 24 is 110."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, it is half a round",
+      "Yes"
+     ],
+     "ifNot": "One length and one breadth take you to the opposite corner, only halfway round.",
+     "kind": "choose"
+    },
+    "say": "Is 110 metres the whole way round?"
+   },
+   {
+    "board": [
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "110"
+      },
+      "text": "halfway round"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 110 = 220"
+     }
+    ],
+    "say": "Halfway. Double it: 2 times 110 is 220."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 220 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "220"
+      }
+     }
+    ],
+    "say": "So the perimeter is 220 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "86 + 24 + 86 + 24 = 220"
+     }
+    ],
+    "say": "Check by adding all four sides: 86, 24, 86 and 24 make 220."
+   },
+   {
+    "say": "The perimeter is two lengths and two breadths. Add one of each, then double."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_008": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: 56 m long, 27 m wide. Perimeter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "27 m",
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "56 m",
+       "note": "Perimeter = ?",
+       "proportion": 2.07
+      }
+     }
+    ],
+    "say": "A rectangle 56 metres long and 27 metres wide. We want the distance all the way round it."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "56 + 27 = 83"
+     }
+    ],
+    "say": "One length and one width: 56 plus 27 is 83."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes",
+      "No, it is half a round"
+     ],
+     "ifNot": "One length and one breadth take you to the opposite corner, only halfway round.",
+     "kind": "choose"
+    },
+    "say": "Is 83 metres the whole way round?"
+   },
+   {
+    "board": [
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "83"
+      },
+      "text": "halfway round"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 83 = 166"
+     }
+    ],
+    "say": "Halfway. Double it: 2 times 83 is 166."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 166 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "166"
+      }
+     }
+    ],
+    "say": "So the perimeter is 166 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "56 + 27 + 56 + 27 = 166"
+     }
+    ],
+    "say": "Check by adding all four sides: 56, 27, 56 and 27 make 166."
+   },
+   {
+    "say": "The perimeter is two lengths and two breadths. Add one of each, then double."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_009": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Park: 86 m long, 15 m wide. 3 rounds.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Total distance = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "15 m",
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "86 m",
+       "note": "3 rounds of the park = ?",
+       "proportion": 3.0
+      }
+     }
+    ],
+    "say": "Vikram walks 3 rounds of a park 86 metres long and 15 metres wide. How far in all?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "86 + 15 = 101"
+     }
+    ],
+    "say": "One round is the perimeter of the park. One length and one width: 86 plus 15 is 101."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes",
+      "No, it is half a round"
+     ],
+     "ifNot": "86 plus 15 takes you along one long side and one short side. You are at the opposite corner, only halfway round.",
+     "kind": "choose"
+    },
+    "say": "Is 101 metres one full round?"
+   },
+   {
+    "board": [
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "101"
+      },
+      "text": "halfway round"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 101 = 202"
+     }
+    ],
+    "say": "101 is only halfway. Double it for a full round: 2 times 101 is 202 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "3 × 202 = 606"
+     }
+    ],
+    "say": "3 rounds. 3 times 202 is 606 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Total = 606 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "606"
+      }
+     }
+    ],
+    "say": "So the total distance is 606 metres."
+   },
+   {
+    "say": "Two things to watch: double for the full round, then multiply by the number of rounds."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_010": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: 53 m long, 41 m wide. Perimeter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "41 m",
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "53 m",
+       "note": "Perimeter = ?",
+       "proportion": 1.29
+      }
+     }
+    ],
+    "say": "A rectangle 53 metres long and 41 metres wide. We want the distance all the way round it."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "53 + 41 = 94"
+     }
+    ],
+    "say": "One length and one width: 53 plus 41 is 94."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes",
+      "No, it is half a round"
+     ],
+     "ifNot": "One length and one breadth take you to the opposite corner, only halfway round.",
+     "kind": "choose"
+    },
+    "say": "Is 94 metres the whole way round?"
+   },
+   {
+    "board": [
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "94"
+      },
+      "text": "halfway round"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 94 = 188"
+     }
+    ],
+    "say": "Halfway. Double it: 2 times 94 is 188."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 188 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "188"
+      }
+     }
+    ],
+    "say": "So the perimeter is 188 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "53 + 41 + 53 + 41 = 188"
+     }
+    ],
+    "say": "Check by adding all four sides: 53, 41, 53 and 41 make 188."
+   },
+   {
+    "say": "The perimeter is two lengths and two breadths. Add one of each, then double."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_011": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: 41 m long, 39 m wide. Perimeter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "39 m",
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "41 m",
+       "note": "Perimeter = ?",
+       "proportion": 1.1
+      }
+     }
+    ],
+    "say": "A rectangle 41 metres long and 39 metres wide. We want the distance all the way round it."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "41 + 39 = 80"
+     }
+    ],
+    "say": "One length and one width: 41 plus 39 is 80."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, it is half a round",
+      "Yes"
+     ],
+     "ifNot": "One length and one breadth take you to the opposite corner, only halfway round.",
+     "kind": "choose"
+    },
+    "say": "Is 80 metres the whole way round?"
+   },
+   {
+    "board": [
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "80"
+      },
+      "text": "halfway round"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 80 = 160"
+     }
+    ],
+    "say": "Halfway. Double it: 2 times 80 is 160."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 160 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "160"
+      }
+     }
+    ],
+    "say": "So the perimeter is 160 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "41 + 39 + 41 + 39 = 160"
+     }
+    ],
+    "say": "Check by adding all four sides: 41, 39, 41 and 39 make 160."
+   },
+   {
+    "say": "The perimeter is two lengths and two breadths. Add one of each, then double."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_012": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Park: 47 m long, 12 m wide. 5 rounds.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Total distance = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "12 m",
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "47 m",
+       "note": "5 rounds of the park = ?",
+       "proportion": 3.0
+      }
+     }
+    ],
+    "say": "Vikram walks 5 rounds of a park 47 metres long and 12 metres wide. How far in all?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "47 + 12 = 59"
+     }
+    ],
+    "say": "One round is the perimeter of the park. One length and one width: 47 plus 12 is 59."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, it is half a round",
+      "Yes"
+     ],
+     "ifNot": "47 plus 12 takes you along one long side and one short side. You are at the opposite corner, only halfway round.",
+     "kind": "choose"
+    },
+    "say": "Is 59 metres one full round?"
+   },
+   {
+    "board": [
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "59"
+      },
+      "text": "halfway round"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 59 = 118"
+     }
+    ],
+    "say": "59 is only halfway. Double it for a full round: 2 times 59 is 118 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "5 × 118 = 590"
+     }
+    ],
+    "say": "5 rounds. 5 times 118 is 590 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Total = 590 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "590"
+      }
+     }
+    ],
+    "say": "So the total distance is 590 metres."
+   },
+   {
+    "say": "Two things to watch: double for the full round, then multiply by the number of rounds."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_013": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Square: perimeter = 24 cm. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "?",
+       "note": "Perimeter = 24 cm",
+       "square": true
+      }
+     }
+    ],
+    "say": "A square has a perimeter of 24 centimetres. We want its area."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "24 ÷ 2",
+      "24 ÷ 4",
+      "24 × 4"
+     ],
+     "ifNot": "The perimeter is 4 equal sides put together. To find one side, share 24 among 4.",
+     "kind": "choose"
+    },
+    "say": "First we need the side. A square has 4 equal sides that share the 24. Which sum gives one side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "24 ÷ 4 = 6"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "6"
+      },
+      "text": "side"
+     }
+    ],
+    "say": "24 divided by 4 is 6. So each side is 6 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "6 × 6 = 36"
+     }
+    ],
+    "say": "Now the area: side times side. 6 times 6 is 36."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 36 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "36"
+      }
+     }
+    ],
+    "say": "So the area is 36 square centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "4 × 6 = 24"
+     }
+    ],
+    "say": "Check: 4 sides of 6 make 24, the perimeter we were given."
+   },
+   {
+    "say": "From the perimeter, find the side first. Then side times side gives the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_014": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Square: perimeter = 96 m. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "?",
+       "note": "Perimeter = 96 m",
+       "square": true
+      }
+     }
+    ],
+    "say": "A square has a perimeter of 96 metres. We want its area."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "96 × 4",
+      "96 ÷ 2",
+      "96 ÷ 4"
+     ],
+     "ifNot": "The perimeter is 4 equal sides put together. To find one side, share 96 among 4.",
+     "kind": "choose"
+    },
+    "say": "First we need the side. A square has 4 equal sides that share the 96. Which sum gives one side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "96 ÷ 4 = 24"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "24"
+      },
+      "text": "side"
+     }
+    ],
+    "say": "96 divided by 4 is 24. So each side is 24 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "24 × 24 = 576"
+     }
+    ],
+    "say": "Now the area: side times side. 24 times 24 is 576."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 576 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "576"
+      }
+     }
+    ],
+    "say": "So the area is 576 square metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "4 × 24 = 96"
+     }
+    ],
+    "say": "Check: 4 sides of 24 make 96, the perimeter we were given."
+   },
+   {
+    "say": "From the perimeter, find the side first. Then side times side gives the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_015": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Square: perimeter = 76 m. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "?",
+       "note": "Perimeter = 76 m",
+       "square": true
+      }
+     }
+    ],
+    "say": "A square has a perimeter of 76 metres. We want its area."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "76 ÷ 2",
+      "76 ÷ 4",
+      "76 × 4"
+     ],
+     "ifNot": "The perimeter is 4 equal sides put together. To find one side, share 76 among 4.",
+     "kind": "choose"
+    },
+    "say": "First we need the side. A square has 4 equal sides that share the 76. Which sum gives one side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "76 ÷ 4 = 19"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "19"
+      },
+      "text": "side"
+     }
+    ],
+    "say": "76 divided by 4 is 19. So each side is 19 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "19 × 19 = 361"
+     }
+    ],
+    "say": "Now the area: side times side. 19 times 19 is 361."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 361 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "361"
+      }
+     }
+    ],
+    "say": "So the area is 361 square metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "4 × 19 = 76"
+     }
+    ],
+    "say": "Check: 4 sides of 19 make 76, the perimeter we were given."
+   },
+   {
+    "say": "From the perimeter, find the side first. Then side times side gives the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_016": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Square: perimeter = 40 m. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "?",
+       "note": "Perimeter = 40 m",
+       "square": true
+      }
+     }
+    ],
+    "say": "A square has a perimeter of 40 metres. We want its area."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "40 ÷ 2",
+      "40 × 4",
+      "40 ÷ 4"
+     ],
+     "ifNot": "The perimeter is 4 equal sides put together. To find one side, share 40 among 4.",
+     "kind": "choose"
+    },
+    "say": "First we need the side. A square has 4 equal sides that share the 40. Which sum gives one side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "40 ÷ 4 = 10"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "10"
+      },
+      "text": "side"
+     }
+    ],
+    "say": "40 divided by 4 is 10. So each side is 10 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "10 × 10 = 100"
+     }
+    ],
+    "say": "Now the area: side times side. 10 times 10 is 100."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 100 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "100"
+      }
+     }
+    ],
+    "say": "So the area is 100 square metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "4 × 10 = 40"
+     }
+    ],
+    "say": "Check: 4 sides of 10 make 40, the perimeter we were given."
+   },
+   {
+    "say": "From the perimeter, find the side first. Then side times side gives the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_017": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Square: perimeter = 36 cm. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "?",
+       "note": "Perimeter = 36 cm",
+       "square": true
+      }
+     }
+    ],
+    "say": "A square has a perimeter of 36 centimetres. We want its area."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "36 ÷ 2",
+      "36 ÷ 4",
+      "36 × 4"
+     ],
+     "ifNot": "The perimeter is 4 equal sides put together. To find one side, share 36 among 4.",
+     "kind": "choose"
+    },
+    "say": "First we need the side. A square has 4 equal sides that share the 36. Which sum gives one side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "36 ÷ 4 = 9"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "9"
+      },
+      "text": "side"
+     }
+    ],
+    "say": "36 divided by 4 is 9. So each side is 9 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "9 × 9 = 81"
+     }
+    ],
+    "say": "Now the area: side times side. 9 times 9 is 81."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 81 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "81"
+      }
+     }
+    ],
+    "say": "So the area is 81 square centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "4 × 9 = 36"
+     }
+    ],
+    "say": "Check: 4 sides of 9 make 36, the perimeter we were given."
+   },
+   {
+    "say": "From the perimeter, find the side first. Then side times side gives the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_018": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Square: perimeter = 60 cm. Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "?",
+       "note": "Perimeter = 60 cm",
+       "square": true
+      }
+     }
+    ],
+    "say": "A square has a perimeter of 60 centimetres. We want its area."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "60 × 4",
+      "60 ÷ 2",
+      "60 ÷ 4"
+     ],
+     "ifNot": "The perimeter is 4 equal sides put together. To find one side, share 60 among 4.",
+     "kind": "choose"
+    },
+    "say": "First we need the side. A square has 4 equal sides that share the 60. Which sum gives one side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "60 ÷ 4 = 15"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "15"
+      },
+      "text": "side"
+     }
+    ],
+    "say": "60 divided by 4 is 15. So each side is 15 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "15 × 15 = 225"
+     }
+    ],
+    "say": "Now the area: side times side. 15 times 15 is 225."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 225 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "225"
+      }
+     }
+    ],
+    "say": "So the area is 225 square centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "4 × 15 = 60"
+     }
+    ],
+    "say": "Check: 4 sides of 15 make 60, the perimeter we were given."
+   },
+   {
+    "say": "From the perimeter, find the side first. Then side times side gives the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_019": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: perimeter = 70 cm, length = 21 cm. Breadth = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "?",
+       "kind": "rectangle",
+       "length": "21 cm",
+       "note": "Perimeter = 70 cm"
+      }
+     }
+    ],
+    "say": "The perimeter of a rectangle is 70 centimetres, and its length is 21. What is the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "70 ÷ 2 = 35"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "35"
+      },
+      "text": "length + breadth"
+     }
+    ],
+    "say": "The perimeter is two lengths and two breadths. So half of it is one length plus one breadth. Half of 70 is 35."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "70 − 21",
+      "35 − 21",
+      "35 + 21"
+     ],
+     "ifNot": "70 is the whole way round. One length and one breadth make only 35. So we take 21 away from 35.",
+     "kind": "choose"
+    },
+    "say": "Length plus breadth is 35, and the length is 21. How do we find the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "35 − 21 = 14"
+     }
+    ],
+    "say": "35 minus 21 is 14."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Breadth = 14 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "14"
+      }
+     }
+    ],
+    "say": "The breadth is 14 centimetres."
+   },
+   {
+    "say": "The trap is taking 21 from 70 straight away. That removes one length, but another length and two breadths are still there."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (21 + 14) = 70"
+     }
+    ],
+    "say": "Check: 21 plus 14 is 35, and double 35 is 70. It fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_020": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: perimeter = 100 cm, length = 27 cm. Breadth = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "?",
+       "kind": "rectangle",
+       "length": "27 cm",
+       "note": "Perimeter = 100 cm"
+      }
+     }
+    ],
+    "say": "The perimeter of a rectangle is 100 centimetres, and its length is 27. What is the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "100 ÷ 2 = 50"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "50"
+      },
+      "text": "length + breadth"
+     }
+    ],
+    "say": "The perimeter is two lengths and two breadths. So half of it is one length plus one breadth. Half of 100 is 50."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "50 + 27",
+      "100 − 27",
+      "50 − 27"
+     ],
+     "ifNot": "100 is the whole way round. One length and one breadth make only 50. So we take 27 away from 50.",
+     "kind": "choose"
+    },
+    "say": "Length plus breadth is 50, and the length is 27. How do we find the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "50 − 27 = 23"
+     }
+    ],
+    "say": "50 minus 27 is 23."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Breadth = 23 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "23"
+      }
+     }
+    ],
+    "say": "The breadth is 23 centimetres."
+   },
+   {
+    "say": "The trap is taking 27 from 100 straight away. That removes one length, but another length and two breadths are still there."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (27 + 23) = 100"
+     }
+    ],
+    "say": "Check: 27 plus 23 is 50, and double 50 is 100. It fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_021": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: perimeter = 74 cm, length = 20 cm. Breadth = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "?",
+       "kind": "rectangle",
+       "length": "20 cm",
+       "note": "Perimeter = 74 cm"
+      }
+     }
+    ],
+    "say": "The perimeter of a rectangle is 74 centimetres, and its length is 20. What is the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "74 ÷ 2 = 37"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "37"
+      },
+      "text": "length + breadth"
+     }
+    ],
+    "say": "The perimeter is two lengths and two breadths. So half of it is one length plus one breadth. Half of 74 is 37."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "37 − 20",
+      "74 − 20",
+      "37 + 20"
+     ],
+     "ifNot": "74 is the whole way round. One length and one breadth make only 37. So we take 20 away from 37.",
+     "kind": "choose"
+    },
+    "say": "Length plus breadth is 37, and the length is 20. How do we find the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "37 − 20 = 17"
+     }
+    ],
+    "say": "37 minus 20 is 17."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Breadth = 17 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "17"
+      }
+     }
+    ],
+    "say": "The breadth is 17 centimetres."
+   },
+   {
+    "say": "The trap is taking 20 from 74 straight away. That removes one length, but another length and two breadths are still there."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (20 + 17) = 74"
+     }
+    ],
+    "say": "Check: 20 plus 17 is 37, and double 37 is 74. It fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_022": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: perimeter = 118 cm, length = 35 cm. Breadth = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "?",
+       "kind": "rectangle",
+       "length": "35 cm",
+       "note": "Perimeter = 118 cm"
+      }
+     }
+    ],
+    "say": "The perimeter of a rectangle is 118 centimetres, and its length is 35. What is the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "118 ÷ 2 = 59"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "59"
+      },
+      "text": "length + breadth"
+     }
+    ],
+    "say": "The perimeter is two lengths and two breadths. So half of it is one length plus one breadth. Half of 118 is 59."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "118 − 35",
+      "59 − 35",
+      "59 + 35"
+     ],
+     "ifNot": "118 is the whole way round. One length and one breadth make only 59. So we take 35 away from 59.",
+     "kind": "choose"
+    },
+    "say": "Length plus breadth is 59, and the length is 35. How do we find the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "59 − 35 = 24"
+     }
+    ],
+    "say": "59 minus 35 is 24."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Breadth = 24 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "24"
+      }
+     }
+    ],
+    "say": "The breadth is 24 centimetres."
+   },
+   {
+    "say": "The trap is taking 35 from 118 straight away. That removes one length, but another length and two breadths are still there."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (35 + 24) = 118"
+     }
+    ],
+    "say": "Check: 35 plus 24 is 59, and double 59 is 118. It fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_023": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: area = 1008 sq cm, length = 36 cm. Breadth = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "?",
+       "inside": "Area = 1008 sq cm",
+       "kind": "rectangle",
+       "length": "36 cm"
+      }
+     }
+    ],
+    "say": "A rectangle has an area of 1008 square centimetres and a length of 36. What is its breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "length × breadth = area"
+     }
+    ],
+    "say": "Area is length times breadth. So 36 times the breadth makes 1008."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "1008 − 36",
+      "1008 × 36",
+      "1008 ÷ 36"
+     ],
+     "ifNot": "Going backwards from a times sum means dividing. Share 1008 into 36 equal rows.",
+     "kind": "choose"
+    },
+    "say": "Which sum gives the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "1008 ÷ 36 = 28"
+     }
+    ],
+    "say": "1008 divided by 36 is 28."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Breadth = 28 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "28"
+      }
+     }
+    ],
+    "say": "So the breadth is 28 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "36 × 28 = 1008"
+     }
+    ],
+    "say": "Check: 36 times 28 is 1008, the area."
+   },
+   {
+    "say": "Area to a side: divide the area by the side you know."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_024": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: area = 68 sq cm, length = 17 cm. Breadth = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "?",
+       "inside": "Area = 68 sq cm",
+       "kind": "rectangle",
+       "length": "17 cm"
+      }
+     }
+    ],
+    "say": "A rectangle has an area of 68 square centimetres and a length of 17. What is its breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "length × breadth = area"
+     }
+    ],
+    "say": "Area is length times breadth. So 17 times the breadth makes 68."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "68 − 17",
+      "68 ÷ 17",
+      "68 × 17"
+     ],
+     "ifNot": "Going backwards from a times sum means dividing. Share 68 into 17 equal rows.",
+     "kind": "choose"
+    },
+    "say": "Which sum gives the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "68 ÷ 17 = 4"
+     }
+    ],
+    "say": "68 divided by 17 is 4."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Breadth = 4 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "4"
+      }
+     }
+    ],
+    "say": "So the breadth is 4 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "17 × 4 = 68"
+     }
+    ],
+    "say": "Check: 17 times 4 is 68, the area."
+   },
+   {
+    "say": "Area to a side: divide the area by the side you know."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_025": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle: area = 312 sq cm, length = 24 cm. Breadth = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "?",
+       "inside": "Area = 312 sq cm",
+       "kind": "rectangle",
+       "length": "24 cm"
+      }
+     }
+    ],
+    "say": "A rectangle has an area of 312 square centimetres and a length of 24. What is its breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "length × breadth = area"
+     }
+    ],
+    "say": "Area is length times breadth. So 24 times the breadth makes 312."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "312 ÷ 24",
+      "312 × 24",
+      "312 − 24"
+     ],
+     "ifNot": "Going backwards from a times sum means dividing. Share 312 into 24 equal rows.",
+     "kind": "choose"
+    },
+    "say": "Which sum gives the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "312 ÷ 24 = 13"
+     }
+    ],
+    "say": "312 divided by 24 is 13."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Breadth = 13 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "13"
+      }
+     }
+    ],
+    "say": "So the breadth is 13 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "24 × 13 = 312"
+     }
+    ],
+    "say": "Check: 24 times 13 is 312, the area."
+   },
+   {
+    "say": "Area to a side: divide the area by the side you know."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_026": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Wire: rectangle 33 cm by 23 cm, then a square. Side = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "23 cm",
+       "kind": "rectangle",
+       "length": "33 cm",
+       "note": "The same wire is bent into a square. Side = ?",
+       "proportion": 1.43
+      }
+     }
+    ],
+    "say": "A wire is bent into a rectangle, 33 centimetres by 23. Then the same wire is bent into a square. How long is each side of the square?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "perimeter",
+      "area",
+      "length"
+     ],
+     "ifNot": "The wire is the edge of the shape, not the space inside. The distance round the edge is the perimeter.",
+     "kind": "choose"
+    },
+    "say": "The wire goes all the way round the rectangle. So the length of the wire is the rectangle's what?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "33 + 23 = 56"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "56"
+      },
+      "text": "halfway round"
+     }
+    ],
+    "say": "One length and one width make 33 plus 23, which is 56. That is halfway round."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 56 = 112"
+     },
+     {
+      "line": "l2",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "112"
+      },
+      "text": "the wire"
+     }
+    ],
+    "say": "Double it for the whole wire. 2 times 56 is 112 centimetres."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "112 × 4",
+      "112 ÷ 2",
+      "112 ÷ 4"
+     ],
+     "ifNot": "The wire is shared equally among the 4 sides of the square. Sharing equally means dividing by 4.",
+     "kind": "choose"
+    },
+    "say": "Now the same 112 centimetres is bent into a square, and a square has 4 equal sides. What do we do with 112?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "112 ÷ 4 = 28"
+     }
+    ],
+    "say": "112 divided by 4 is 28."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Side of the square = 28 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "28"
+      }
+     }
+    ],
+    "say": "So each side of the square is 28 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "4 × 28 = 112"
+     }
+    ],
+    "say": "Check: 4 sides of 28 make 112, the whole wire. It fits."
+   },
+   {
+    "say": "Same wire means same perimeter. Find the perimeter first, then share it among the new sides."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_027": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Wire: rectangle 17 cm by 9 cm, then a square. Side = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "9 cm",
+       "kind": "rectangle",
+       "length": "17 cm",
+       "note": "The same wire is bent into a square. Side = ?",
+       "proportion": 1.89
+      }
+     }
+    ],
+    "say": "A wire is bent into a rectangle, 17 centimetres by 9. Then the same wire is bent into a square. How long is each side of the square?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "area",
+      "length",
+      "perimeter"
+     ],
+     "ifNot": "The wire is the edge of the shape, not the space inside. The distance round the edge is the perimeter.",
+     "kind": "choose"
+    },
+    "say": "The wire goes all the way round the rectangle. So the length of the wire is the rectangle's what?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "17 + 9 = 26"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "26"
+      },
+      "text": "halfway round"
+     }
+    ],
+    "say": "One length and one width make 17 plus 9, which is 26. That is halfway round."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 26 = 52"
+     },
+     {
+      "line": "l2",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "52"
+      },
+      "text": "the wire"
+     }
+    ],
+    "say": "Double it for the whole wire. 2 times 26 is 52 centimetres."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "52 ÷ 2",
+      "52 ÷ 4",
+      "52 × 4"
+     ],
+     "ifNot": "The wire is shared equally among the 4 sides of the square. Sharing equally means dividing by 4.",
+     "kind": "choose"
+    },
+    "say": "Now the same 52 centimetres is bent into a square, and a square has 4 equal sides. What do we do with 52?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "52 ÷ 4 = 13"
+     }
+    ],
+    "say": "52 divided by 4 is 13."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Side of the square = 13 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "13"
+      }
+     }
+    ],
+    "say": "So each side of the square is 13 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "4 × 13 = 52"
+     }
+    ],
+    "say": "Check: 4 sides of 13 make 52, the whole wire. It fits."
+   },
+   {
+    "say": "Same wire means same perimeter. Find the perimeter first, then share it among the new sides."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_028": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Wire: rectangle 37 cm by 7 cm, then a square. Side = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "7 cm",
+       "kind": "rectangle",
+       "length": "37 cm",
+       "note": "The same wire is bent into a square. Side = ?",
+       "proportion": 3.0
+      }
+     }
+    ],
+    "say": "A wire is bent into a rectangle, 37 centimetres by 7. Then the same wire is bent into a square. How long is each side of the square?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "length",
+      "area",
+      "perimeter"
+     ],
+     "ifNot": "The wire is the edge of the shape, not the space inside. The distance round the edge is the perimeter.",
+     "kind": "choose"
+    },
+    "say": "The wire goes all the way round the rectangle. So the length of the wire is the rectangle's what?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "37 + 7 = 44"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "44"
+      },
+      "text": "halfway round"
+     }
+    ],
+    "say": "One length and one width make 37 plus 7, which is 44. That is halfway round."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 44 = 88"
+     },
+     {
+      "line": "l2",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "88"
+      },
+      "text": "the wire"
+     }
+    ],
+    "say": "Double it for the whole wire. 2 times 44 is 88 centimetres."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "88 ÷ 2",
+      "88 × 4",
+      "88 ÷ 4"
+     ],
+     "ifNot": "The wire is shared equally among the 4 sides of the square. Sharing equally means dividing by 4.",
+     "kind": "choose"
+    },
+    "say": "Now the same 88 centimetres is bent into a square, and a square has 4 equal sides. What do we do with 88?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "88 ÷ 4 = 22"
+     }
+    ],
+    "say": "88 divided by 4 is 22."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Side of the square = 22 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "22"
+      }
+     }
+    ],
+    "say": "So each side of the square is 22 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "4 × 22 = 88"
+     }
+    ],
+    "say": "Check: 4 sides of 22 make 88, the whole wire. It fits."
+   },
+   {
+    "say": "Same wire means same perimeter. Find the perimeter first, then share it among the new sides."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_029": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Wire: square of side 10 cm, then a rectangle.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle length 18 cm. Breadth = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "10 cm",
+       "note": "Same wire: a rectangle 18 cm long",
+       "square": true
+      }
+     }
+    ],
+    "say": "A wire is bent into a square of side 10 centimetres. Then the same wire becomes a rectangle 18 long. How wide is the rectangle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "4 × 10 = 40"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "40"
+      },
+      "text": "the wire"
+     }
+    ],
+    "say": "The wire is the square's perimeter: 4 sides of 10. 4 times 10 is 40."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "40 ÷ 2 = 20"
+     }
+    ],
+    "say": "The rectangle uses the same 40 centimetres. Half of it is one length plus one breadth: 20."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "40 − 18",
+      "20 − 18",
+      "20 + 18"
+     ],
+     "ifNot": "One length and one breadth make 20. Take the length away from 20.",
+     "kind": "choose"
+    },
+    "say": "The length is 18. How do we find the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "20 − 18 = 2"
+     }
+    ],
+    "say": "20 minus 18 is 2."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Breadth = 2 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "2"
+      }
+     }
+    ],
+    "say": "So the rectangle is 2 centimetres wide."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (18 + 2) = 40"
+     }
+    ],
+    "say": "Check: 2 times 18 plus 2 is 40, the whole wire."
+   },
+   {
+    "say": "Same wire, same perimeter. Halve it to get length plus breadth, then take away the length."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_030": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Wire: square of side 18 cm, then a rectangle.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle length 22 cm. Breadth = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "18 cm",
+       "note": "Same wire: a rectangle 22 cm long",
+       "square": true
+      }
+     }
+    ],
+    "say": "A wire is bent into a square of side 18 centimetres. Then the same wire becomes a rectangle 22 long. How wide is the rectangle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "4 × 18 = 72"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "72"
+      },
+      "text": "the wire"
+     }
+    ],
+    "say": "The wire is the square's perimeter: 4 sides of 18. 4 times 18 is 72."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "72 ÷ 2 = 36"
+     }
+    ],
+    "say": "The rectangle uses the same 72 centimetres. Half of it is one length plus one breadth: 36."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "36 − 22",
+      "72 − 22",
+      "36 + 22"
+     ],
+     "ifNot": "One length and one breadth make 36. Take the length away from 36.",
+     "kind": "choose"
+    },
+    "say": "The length is 22. How do we find the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "36 − 22 = 14"
+     }
+    ],
+    "say": "36 minus 22 is 14."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Breadth = 14 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "14"
+      }
+     }
+    ],
+    "say": "So the rectangle is 14 centimetres wide."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (22 + 14) = 72"
+     }
+    ],
+    "say": "Check: 2 times 22 plus 14 is 72, the whole wire."
+   },
+   {
+    "say": "Same wire, same perimeter. Halve it to get length plus breadth, then take away the length."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_031": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Wire: square of side 27 cm, then a rectangle.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle length 35 cm. Breadth = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "27 cm",
+       "note": "Same wire: a rectangle 35 cm long",
+       "square": true
+      }
+     }
+    ],
+    "say": "A wire is bent into a square of side 27 centimetres. Then the same wire becomes a rectangle 35 long. How wide is the rectangle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "4 × 27 = 108"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "108"
+      },
+      "text": "the wire"
+     }
+    ],
+    "say": "The wire is the square's perimeter: 4 sides of 27. 4 times 27 is 108."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "108 ÷ 2 = 54"
+     }
+    ],
+    "say": "The rectangle uses the same 108 centimetres. Half of it is one length plus one breadth: 54."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "108 − 35",
+      "54 − 35",
+      "54 + 35"
+     ],
+     "ifNot": "One length and one breadth make 54. Take the length away from 54.",
+     "kind": "choose"
+    },
+    "say": "The length is 35. How do we find the breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "54 − 35 = 19"
+     }
+    ],
+    "say": "54 minus 35 is 19."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Breadth = 19 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "19"
+      }
+     }
+    ],
+    "say": "So the rectangle is 19 centimetres wide."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (35 + 19) = 108"
+     }
+    ],
+    "say": "Check: 2 times 35 plus 19 is 108, the whole wire."
+   },
+   {
+    "say": "Same wire, same perimeter. Halve it to get length plus breadth, then take away the length."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_032": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter of square = perimeter of rectangle 13 cm by 9 cm",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Area of the square = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "edges": [
+        "13 cm",
+        null,
+        null,
+        "9 cm"
+       ],
+       "kind": "polygon",
+       "note": "A square has the same perimeter. Area of the square = ?",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         12,
+         0
+        ],
+        [
+         12,
+         3
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "A square has the same perimeter as this shape. We want the area of the square."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "13 + 9 = 22"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 22 = 44"
+     }
+    ],
+    "say": "First the rectangle's perimeter. 13 plus 9 is 22. That is halfway round, so double it: 44."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "11 cm",
+      "22 cm",
+      "13 cm"
+     ],
+     "ifNot": "A square has 4 equal sides. Share the 44 centimetres among all 4 of them.",
+     "kind": "choose"
+    },
+    "say": "The square's perimeter is also 44 centimetres. How long is each side of the square?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "44 ÷ 4 = 11"
+     }
+    ],
+    "say": "44 divided by 4 is 11. The side of the square is 11 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "11 × 11 = 121"
+     }
+    ],
+    "say": "Now the area: side times side. 11 times 11 is 121."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area of square = 121 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "121"
+      }
+     }
+    ],
+    "say": "The area of the square is 121 square centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "13 × 9 = 117"
+     }
+    ],
+    "say": "Here is something neat. The rectangle's area is 13 times 9, only 117. Same perimeter, but the square holds more."
+   },
+   {
+    "say": "Same perimeter links the two shapes. From the perimeter we find the side, then side times side gives the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_033": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter of square = perimeter of rectangle 30 cm by 20 cm",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Area of the square = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "edges": [
+        "30 cm",
+        null,
+        null,
+        "20 cm"
+       ],
+       "kind": "polygon",
+       "note": "A square has the same perimeter. Area of the square = ?",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         12,
+         0
+        ],
+        [
+         12,
+         3
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "A square has the same perimeter as this shape. We want the area of the square."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "30 + 20 = 50"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 50 = 100"
+     }
+    ],
+    "say": "First the rectangle's perimeter. 30 plus 20 is 50. That is halfway round, so double it: 100."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "25 cm",
+      "27 cm",
+      "50 cm"
+     ],
+     "ifNot": "A square has 4 equal sides. Share the 100 centimetres among all 4 of them.",
+     "kind": "choose"
+    },
+    "say": "The square's perimeter is also 100 centimetres. How long is each side of the square?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "100 ÷ 4 = 25"
+     }
+    ],
+    "say": "100 divided by 4 is 25. The side of the square is 25 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "25 × 25 = 625"
+     }
+    ],
+    "say": "Now the area: side times side. 25 times 25 is 625."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area of square = 625 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "625"
+      }
+     }
+    ],
+    "say": "The area of the square is 625 square centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "30 × 20 = 600"
+     }
+    ],
+    "say": "Here is something neat. The rectangle's area is 30 times 20, only 600. Same perimeter, but the square holds more."
+   },
+   {
+    "say": "Same perimeter links the two shapes. From the perimeter we find the side, then side times side gives the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_034": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter of square = perimeter of rectangle 40 cm by 18 cm",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Area of the square = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "edges": [
+        "40 cm",
+        null,
+        null,
+        "18 cm"
+       ],
+       "kind": "polygon",
+       "note": "A square has the same perimeter. Area of the square = ?",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         12,
+         0
+        ],
+        [
+         12,
+         3
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "A square has the same perimeter as this shape. We want the area of the square."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "40 + 18 = 58"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 58 = 116"
+     }
+    ],
+    "say": "First the rectangle's perimeter. 40 plus 18 is 58. That is halfway round, so double it: 116."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "58 cm",
+      "29 cm",
+      "31 cm"
+     ],
+     "ifNot": "A square has 4 equal sides. Share the 116 centimetres among all 4 of them.",
+     "kind": "choose"
+    },
+    "say": "The square's perimeter is also 116 centimetres. How long is each side of the square?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "116 ÷ 4 = 29"
+     }
+    ],
+    "say": "116 divided by 4 is 29. The side of the square is 29 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "29 × 29 = 841"
+     }
+    ],
+    "say": "Now the area: side times side. 29 times 29 is 841."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area of square = 841 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "841"
+      }
+     }
+    ],
+    "say": "The area of the square is 841 square centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "40 × 18 = 720"
+     }
+    ],
+    "say": "Here is something neat. The rectangle's area is 40 times 18, only 720. Same perimeter, but the square holds more."
+   },
+   {
+    "say": "Same perimeter links the two shapes. From the perimeter we find the side, then side times side gives the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_035": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Square's perimeter = equilateral triangle of side 8 cm",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Area of the square = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "kind": "triangle",
+       "note": "A square has the same perimeter. Area = ?",
+       "shape": "equilateral",
+       "sides": {
+        "ab": "8 cm",
+        "bc": "8 cm",
+        "ca": "8 cm"
+       }
+      }
+     }
+    ],
+    "say": "A square has the same perimeter as this shape. We want the area of the square."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "3 × 8 = 24"
+     }
+    ],
+    "say": "First the triangle's perimeter. It has 3 equal sides of 8. 3 times 8 is 24."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "12 cm",
+      "6 cm",
+      "8 cm"
+     ],
+     "ifNot": "A square has 4 equal sides. Share the 24 centimetres among all 4 of them.",
+     "kind": "choose"
+    },
+    "say": "The square's perimeter is also 24 centimetres. How long is each side of the square?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "24 ÷ 4 = 6"
+     }
+    ],
+    "say": "24 divided by 4 is 6. The side of the square is 6 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "6 × 6 = 36"
+     }
+    ],
+    "say": "Now the area: side times side. 6 times 6 is 36."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area of square = 36 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "36"
+      }
+     }
+    ],
+    "say": "The area of the square is 36 square centimetres."
+   },
+   {
+    "say": "Same perimeter links the two shapes. From the perimeter we find the side, then side times side gives the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_036": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Square's perimeter = equilateral triangle of side 24 cm",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Area of the square = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "kind": "triangle",
+       "note": "A square has the same perimeter. Area = ?",
+       "shape": "equilateral",
+       "sides": {
+        "ab": "24 cm",
+        "bc": "24 cm",
+        "ca": "24 cm"
+       }
+      }
+     }
+    ],
+    "say": "A square has the same perimeter as this shape. We want the area of the square."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "3 × 24 = 72"
+     }
+    ],
+    "say": "First the triangle's perimeter. It has 3 equal sides of 24. 3 times 24 is 72."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "36 cm",
+      "20 cm",
+      "18 cm"
+     ],
+     "ifNot": "A square has 4 equal sides. Share the 72 centimetres among all 4 of them.",
+     "kind": "choose"
+    },
+    "say": "The square's perimeter is also 72 centimetres. How long is each side of the square?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "72 ÷ 4 = 18"
+     }
+    ],
+    "say": "72 divided by 4 is 18. The side of the square is 18 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "18 × 18 = 324"
+     }
+    ],
+    "say": "Now the area: side times side. 18 times 18 is 324."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area of square = 324 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "324"
+      }
+     }
+    ],
+    "say": "The area of the square is 324 square centimetres."
+   },
+   {
+    "say": "Same perimeter links the two shapes. From the perimeter we find the side, then side times side gives the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_037": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Square's perimeter = equilateral triangle of side 12 cm",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Area of the square = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "kind": "triangle",
+       "note": "A square has the same perimeter. Area = ?",
+       "shape": "equilateral",
+       "sides": {
+        "ab": "12 cm",
+        "bc": "12 cm",
+        "ca": "12 cm"
+       }
+      }
+     }
+    ],
+    "say": "A square has the same perimeter as this shape. We want the area of the square."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "3 × 12 = 36"
+     }
+    ],
+    "say": "First the triangle's perimeter. It has 3 equal sides of 12. 3 times 12 is 36."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "18 cm",
+      "9 cm",
+      "11 cm"
+     ],
+     "ifNot": "A square has 4 equal sides. Share the 36 centimetres among all 4 of them.",
+     "kind": "choose"
+    },
+    "say": "The square's perimeter is also 36 centimetres. How long is each side of the square?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "36 ÷ 4 = 9"
+     }
+    ],
+    "say": "36 divided by 4 is 9. The side of the square is 9 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "9 × 9 = 81"
+     }
+    ],
+    "say": "Now the area: side times side. 9 times 9 is 81."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area of square = 81 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "81"
+      }
+     }
+    ],
+    "say": "The area of the square is 81 square centimetres."
+   },
+   {
+    "say": "Same perimeter links the two shapes. From the perimeter we find the side, then side times side gives the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_038": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle 8 cm by 2 cm, cut into 4 equal squares.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Squares' perimeters − rectangle's perimeter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "2 cm",
+       "grid": {
+        "cols": 4,
+        "rows": 1
+       },
+       "kind": "rectangle",
+       "length": "8 cm",
+       "note": "Cut into 4 equal squares"
+      }
+     }
+    ],
+    "say": "A rectangle 8 centimetres long and 2 wide is cut into 4 equal squares. How much more is the squares' total perimeter?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "4 × 2 = 8"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "8"
+      },
+      "text": "one square"
+     }
+    ],
+    "say": "First the squares. The rectangle is 2 wide, so each square has a side of 2. Its perimeter is 4 times 2, which is 8."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "4 × 8 = 32"
+     },
+     {
+      "line": "l2",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "32"
+      },
+      "text": "all squares"
+     }
+    ],
+    "say": "There are 4 squares. 4 times 8 is 32 centimetres in all."
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "8 + 2 = 10"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "2 × 10 = 20"
+     },
+     {
+      "line": "l3",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "20"
+      },
+      "text": "rectangle"
+     }
+    ],
+    "say": "Now the rectangle. Length plus breadth is 8 plus 2, which is 10. Double it: 20 centimetres."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "The cuts make new edges",
+      "The paper got bigger",
+      "The squares are bigger"
+     ],
+     "ifNot": "Each cut opens up two fresh edges, one on each side of the cut. Those edges were hidden inside the rectangle before.",
+     "kind": "choose"
+    },
+    "say": "The squares have 32 and the rectangle has 20. Same paper! So why do the squares have more?"
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "32 − 20 = 12"
+     }
+    ],
+    "say": "Every cut makes new edges. 32 minus 20 is 12."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "12 cm more",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "12"
+      }
+     }
+    ],
+    "say": "The squares have 12 centimetres more."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "3 × 2 × 2 = 12"
+     }
+    ],
+    "say": "Check with the cuts. 3 cuts, each making 2 new edges of 2 centimetres."
+   },
+   {
+    "say": "Read the last words carefully. It asks how much more, so find both totals and subtract."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_039": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "5 squares of side 2 cm in a row. Perimeter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "2 cm",
+       "grid": {
+        "cols": 5,
+        "rows": 1
+       },
+       "kind": "rectangle",
+       "length": "10 cm",
+       "note": "Perimeter = ?"
+      }
+     }
+    ],
+    "say": "5 equal squares with sides of 2 centimetres are placed in a row. What is the perimeter of the rectangle they make?"
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "2 cm",
+      "10 cm",
+      "8 cm"
+     ],
+     "ifNot": "The 5 squares sit end to end, so the length is 5 sides of 2.",
+     "kind": "choose"
+    },
+    "say": "The rectangle is as wide as one square, 2 centimetres. How long is it?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "5 × 2 = 10"
+     }
+    ],
+    "say": "5 times 2 is 10. So the rectangle is 10 by 2."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "10 + 2 = 12"
+     }
+    ],
+    "say": "Length plus breadth: 10 plus 2 is 12. That is halfway round."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "2 × 12 = 24"
+     }
+    ],
+    "say": "Double it: 2 times 12 is 24."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 24 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "24"
+      }
+     }
+    ],
+    "say": "So the perimeter is 24 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "12 × 2 = 24"
+     }
+    ],
+    "say": "Check by counting edges round the outside: 5 on top, 5 underneath and 1 at each end make 12 edges of 2."
+   },
+   {
+    "say": "When squares are joined, the edges that touch go inside. Only the outside counts."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_040": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle 24 cm by 6 cm, cut into 4 equal squares.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Squares' perimeters − rectangle's perimeter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "6 cm",
+       "grid": {
+        "cols": 4,
+        "rows": 1
+       },
+       "kind": "rectangle",
+       "length": "24 cm",
+       "note": "Cut into 4 equal squares"
+      }
+     }
+    ],
+    "say": "A rectangle 24 centimetres long and 6 wide is cut into 4 equal squares. How much more is the squares' total perimeter?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "4 × 6 = 24"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "24"
+      },
+      "text": "one square"
+     }
+    ],
+    "say": "First the squares. The rectangle is 6 wide, so each square has a side of 6. Its perimeter is 4 times 6, which is 24."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "4 × 24 = 96"
+     },
+     {
+      "line": "l2",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "96"
+      },
+      "text": "all squares"
+     }
+    ],
+    "say": "There are 4 squares. 4 times 24 is 96 centimetres in all."
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "24 + 6 = 30"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "2 × 30 = 60"
+     },
+     {
+      "line": "l3",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "60"
+      },
+      "text": "rectangle"
+     }
+    ],
+    "say": "Now the rectangle. Length plus breadth is 24 plus 6, which is 30. Double it: 60 centimetres."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "The paper got bigger",
+      "The cuts make new edges",
+      "The squares are bigger"
+     ],
+     "ifNot": "Each cut opens up two fresh edges, one on each side of the cut. Those edges were hidden inside the rectangle before.",
+     "kind": "choose"
+    },
+    "say": "The squares have 96 and the rectangle has 60. Same paper! So why do the squares have more?"
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "96 − 60 = 36"
+     }
+    ],
+    "say": "Every cut makes new edges. 96 minus 60 is 36."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "36 cm more",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "36"
+      }
+     }
+    ],
+    "say": "The squares have 36 centimetres more."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "3 × 2 × 6 = 36"
+     }
+    ],
+    "say": "Check with the cuts. 3 cuts, each making 2 new edges of 6 centimetres."
+   },
+   {
+    "say": "Read the last words carefully. It asks how much more, so find both totals and subtract."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_041": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "5 squares of side 9 cm in a row. Perimeter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "9 cm",
+       "grid": {
+        "cols": 5,
+        "rows": 1
+       },
+       "kind": "rectangle",
+       "length": "45 cm",
+       "note": "Perimeter = ?"
+      }
+     }
+    ],
+    "say": "5 equal squares with sides of 9 centimetres are placed in a row. What is the perimeter of the rectangle they make?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "45 cm",
+      "9 cm",
+      "36 cm"
+     ],
+     "ifNot": "The 5 squares sit end to end, so the length is 5 sides of 9.",
+     "kind": "choose"
+    },
+    "say": "The rectangle is as wide as one square, 9 centimetres. How long is it?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "5 × 9 = 45"
+     }
+    ],
+    "say": "5 times 9 is 45. So the rectangle is 45 by 9."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "45 + 9 = 54"
+     }
+    ],
+    "say": "Length plus breadth: 45 plus 9 is 54. That is halfway round."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "2 × 54 = 108"
+     }
+    ],
+    "say": "Double it: 2 times 54 is 108."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 108 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "108"
+      }
+     }
+    ],
+    "say": "So the perimeter is 108 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "12 × 9 = 108"
+     }
+    ],
+    "say": "Check by counting edges round the outside: 5 on top, 5 underneath and 1 at each end make 12 edges of 9."
+   },
+   {
+    "say": "When squares are joined, the edges that touch go inside. Only the outside counts."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_042": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle 20 cm by 4 cm, cut into 5 equal squares.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Squares' perimeters − rectangle's perimeter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "4 cm",
+       "grid": {
+        "cols": 5,
+        "rows": 1
+       },
+       "kind": "rectangle",
+       "length": "20 cm",
+       "note": "Cut into 5 equal squares"
+      }
+     }
+    ],
+    "say": "A rectangle 20 centimetres long and 4 wide is cut into 5 equal squares. How much more is the squares' total perimeter?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "4 × 4 = 16"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "16"
+      },
+      "text": "one square"
+     }
+    ],
+    "say": "First the squares. The rectangle is 4 wide, so each square has a side of 4. Its perimeter is 4 times 4, which is 16."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "5 × 16 = 80"
+     },
+     {
+      "line": "l2",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "80"
+      },
+      "text": "all squares"
+     }
+    ],
+    "say": "There are 5 squares. 5 times 16 is 80 centimetres in all."
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "20 + 4 = 24"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "2 × 24 = 48"
+     },
+     {
+      "line": "l3",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "48"
+      },
+      "text": "rectangle"
+     }
+    ],
+    "say": "Now the rectangle. Length plus breadth is 20 plus 4, which is 24. Double it: 48 centimetres."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "The squares are bigger",
+      "The cuts make new edges",
+      "The paper got bigger"
+     ],
+     "ifNot": "Each cut opens up two fresh edges, one on each side of the cut. Those edges were hidden inside the rectangle before.",
+     "kind": "choose"
+    },
+    "say": "The squares have 80 and the rectangle has 48. Same paper! So why do the squares have more?"
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "80 − 48 = 32"
+     }
+    ],
+    "say": "Every cut makes new edges. 80 minus 48 is 32."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "32 cm more",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "32"
+      }
+     }
+    ],
+    "say": "The squares have 32 centimetres more."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "4 × 2 × 4 = 32"
+     }
+    ],
+    "say": "Check with the cuts. 4 cuts, each making 2 new edges of 4 centimetres."
+   },
+   {
+    "say": "Read the last words carefully. It asks how much more, so find both totals and subtract."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_043": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "7 squares of side 12 cm in a row. Perimeter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "12 cm",
+       "grid": {
+        "cols": 7,
+        "rows": 1
+       },
+       "kind": "rectangle",
+       "length": "84 cm",
+       "note": "Perimeter = ?"
+      }
+     }
+    ],
+    "say": "7 equal squares with sides of 12 centimetres are placed in a row. What is the perimeter of the rectangle they make?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "84 cm",
+      "12 cm",
+      "48 cm"
+     ],
+     "ifNot": "The 7 squares sit end to end, so the length is 7 sides of 12.",
+     "kind": "choose"
+    },
+    "say": "The rectangle is as wide as one square, 12 centimetres. How long is it?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "7 × 12 = 84"
+     }
+    ],
+    "say": "7 times 12 is 84. So the rectangle is 84 by 12."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "84 + 12 = 96"
+     }
+    ],
+    "say": "Length plus breadth: 84 plus 12 is 96. That is halfway round."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "2 × 96 = 192"
+     }
+    ],
+    "say": "Double it: 2 times 96 is 192."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 192 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "192"
+      }
+     }
+    ],
+    "say": "So the perimeter is 192 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "16 × 12 = 192"
+     }
+    ],
+    "say": "Check by counting edges round the outside: 7 on top, 7 underneath and 1 at each end make 16 edges of 12."
+   },
+   {
+    "say": "When squares are joined, the edges that touch go inside. Only the outside counts."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_044": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Length = 2 × breadth. Perimeter = 48 cm.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "1 part",
+       "kind": "rectangle",
+       "length": "2 parts",
+       "note": "Perimeter = 48 cm",
+       "proportion": 2
+      }
+     }
+    ],
+    "say": "The length of this rectangle is 2 times its breadth, and its perimeter is 48 centimetres. We want its area."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "48 ÷ 2 = 24"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "24"
+      },
+      "text": "length + breadth"
+     }
+    ],
+    "say": "Half the perimeter is one length and one breadth. Half of 48 is 24."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "2 parts",
+      "3 parts",
+      "6 parts"
+     ],
+     "ifNot": "The breadth is 1 part and the length is 2 parts. Together that is 2 plus 1.",
+     "kind": "choose"
+    },
+    "say": "Call the breadth 1 part. Then the length is 2 parts. How many parts make length plus breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 + 1 = 3"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "24 ÷ 3 = 8"
+     }
+    ],
+    "say": "3 parts make 24. So 1 part is 24 divided by 3, which is 8."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "2 × 8 = 16"
+     }
+    ],
+    "say": "The breadth is 8, and the length is 2 times 8, which is 16."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "16 × 8 = 128"
+     }
+    ],
+    "say": "Now the area: 16 times 8 is 128."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 128 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "128"
+      }
+     }
+    ],
+    "say": "So the area is 128 square centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (16 + 8) = 48"
+     }
+    ],
+    "say": "Check: 2 times 16 plus 8 makes 48, the perimeter."
+   },
+   {
+    "say": "Share half the perimeter into parts first. Then find the length and breadth, and only then the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_045": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Length = 3 × breadth. Perimeter = 32 m.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "1 part",
+       "kind": "rectangle",
+       "length": "3 parts",
+       "note": "Perimeter = 32 m",
+       "proportion": 3
+      }
+     }
+    ],
+    "say": "The length of this rectangle is 3 times its breadth, and its perimeter is 32 metres. We want its area."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "32 ÷ 2 = 16"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "16"
+      },
+      "text": "length + breadth"
+     }
+    ],
+    "say": "Half the perimeter is one length and one breadth. Half of 32 is 16."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "4 parts",
+      "3 parts",
+      "8 parts"
+     ],
+     "ifNot": "The breadth is 1 part and the length is 3 parts. Together that is 3 plus 1.",
+     "kind": "choose"
+    },
+    "say": "Call the breadth 1 part. Then the length is 3 parts. How many parts make length plus breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "3 + 1 = 4"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "16 ÷ 4 = 4"
+     }
+    ],
+    "say": "4 parts make 16. So 1 part is 16 divided by 4, which is 4."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "3 × 4 = 12"
+     }
+    ],
+    "say": "The breadth is 4, and the length is 3 times 4, which is 12."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "12 × 4 = 48"
+     }
+    ],
+    "say": "Now the area: 12 times 4 is 48."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 48 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "48"
+      }
+     }
+    ],
+    "say": "So the area is 48 square metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (12 + 4) = 32"
+     }
+    ],
+    "say": "Check: 2 times 12 plus 4 makes 32, the perimeter."
+   },
+   {
+    "say": "Share half the perimeter into parts first. Then find the length and breadth, and only then the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_046": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Length = 2 × breadth. Perimeter = 42 cm.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "1 part",
+       "kind": "rectangle",
+       "length": "2 parts",
+       "note": "Perimeter = 42 cm",
+       "proportion": 2
+      }
+     }
+    ],
+    "say": "The length of this rectangle is 2 times its breadth, and its perimeter is 42 centimetres. We want its area."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "42 ÷ 2 = 21"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "21"
+      },
+      "text": "length + breadth"
+     }
+    ],
+    "say": "Half the perimeter is one length and one breadth. Half of 42 is 21."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "6 parts",
+      "3 parts",
+      "2 parts"
+     ],
+     "ifNot": "The breadth is 1 part and the length is 2 parts. Together that is 2 plus 1.",
+     "kind": "choose"
+    },
+    "say": "Call the breadth 1 part. Then the length is 2 parts. How many parts make length plus breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 + 1 = 3"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "21 ÷ 3 = 7"
+     }
+    ],
+    "say": "3 parts make 21. So 1 part is 21 divided by 3, which is 7."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "2 × 7 = 14"
+     }
+    ],
+    "say": "The breadth is 7, and the length is 2 times 7, which is 14."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "14 × 7 = 98"
+     }
+    ],
+    "say": "Now the area: 14 times 7 is 98."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 98 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "98"
+      }
+     }
+    ],
+    "say": "So the area is 98 square centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (14 + 7) = 42"
+     }
+    ],
+    "say": "Check: 2 times 14 plus 7 makes 42, the perimeter."
+   },
+   {
+    "say": "Share half the perimeter into parts first. Then find the length and breadth, and only then the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_047": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Length = 4 × breadth. Perimeter = 40 m.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "1 part",
+       "kind": "rectangle",
+       "length": "4 parts",
+       "note": "Perimeter = 40 m",
+       "proportion": 3
+      }
+     }
+    ],
+    "say": "The length of this rectangle is 4 times its breadth, and its perimeter is 40 metres. We want its area."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "40 ÷ 2 = 20"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "20"
+      },
+      "text": "length + breadth"
+     }
+    ],
+    "say": "Half the perimeter is one length and one breadth. Half of 40 is 20."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "5 parts",
+      "10 parts",
+      "4 parts"
+     ],
+     "ifNot": "The breadth is 1 part and the length is 4 parts. Together that is 4 plus 1.",
+     "kind": "choose"
+    },
+    "say": "Call the breadth 1 part. Then the length is 4 parts. How many parts make length plus breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "4 + 1 = 5"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "20 ÷ 5 = 4"
+     }
+    ],
+    "say": "5 parts make 20. So 1 part is 20 divided by 5, which is 4."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "4 × 4 = 16"
+     }
+    ],
+    "say": "The breadth is 4, and the length is 4 times 4, which is 16."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "16 × 4 = 64"
+     }
+    ],
+    "say": "Now the area: 16 times 4 is 64."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 64 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "64"
+      }
+     }
+    ],
+    "say": "So the area is 64 square metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (16 + 4) = 40"
+     }
+    ],
+    "say": "Check: 2 times 16 plus 4 makes 40, the perimeter."
+   },
+   {
+    "say": "Share half the perimeter into parts first. Then find the length and breadth, and only then the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_048": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Length = 3 × breadth. Perimeter = 120 cm.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "1 part",
+       "kind": "rectangle",
+       "length": "3 parts",
+       "note": "Perimeter = 120 cm",
+       "proportion": 3
+      }
+     }
+    ],
+    "say": "The length of this rectangle is 3 times its breadth, and its perimeter is 120 centimetres. We want its area."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "120 ÷ 2 = 60"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "60"
+      },
+      "text": "length + breadth"
+     }
+    ],
+    "say": "Half the perimeter is one length and one breadth. Half of 120 is 60."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "4 parts",
+      "3 parts",
+      "8 parts"
+     ],
+     "ifNot": "The breadth is 1 part and the length is 3 parts. Together that is 3 plus 1.",
+     "kind": "choose"
+    },
+    "say": "Call the breadth 1 part. Then the length is 3 parts. How many parts make length plus breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "3 + 1 = 4"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "60 ÷ 4 = 15"
+     }
+    ],
+    "say": "4 parts make 60. So 1 part is 60 divided by 4, which is 15."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "3 × 15 = 45"
+     }
+    ],
+    "say": "The breadth is 15, and the length is 3 times 15, which is 45."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "45 × 15 = 675"
+     }
+    ],
+    "say": "Now the area: 45 times 15 is 675."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 675 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "675"
+      }
+     }
+    ],
+    "say": "So the area is 675 square centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (45 + 15) = 120"
+     }
+    ],
+    "say": "Check: 2 times 45 plus 15 makes 120, the perimeter."
+   },
+   {
+    "say": "Share half the perimeter into parts first. Then find the length and breadth, and only then the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_049": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Length = 5 × breadth. Perimeter = 144 m.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Area = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "1 part",
+       "kind": "rectangle",
+       "length": "5 parts",
+       "note": "Perimeter = 144 m",
+       "proportion": 3
+      }
+     }
+    ],
+    "say": "The length of this rectangle is 5 times its breadth, and its perimeter is 144 metres. We want its area."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "144 ÷ 2 = 72"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "72"
+      },
+      "text": "length + breadth"
+     }
+    ],
+    "say": "Half the perimeter is one length and one breadth. Half of 144 is 72."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "12 parts",
+      "6 parts",
+      "5 parts"
+     ],
+     "ifNot": "The breadth is 1 part and the length is 5 parts. Together that is 5 plus 1.",
+     "kind": "choose"
+    },
+    "say": "Call the breadth 1 part. Then the length is 5 parts. How many parts make length plus breadth?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "5 + 1 = 6"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "72 ÷ 6 = 12"
+     }
+    ],
+    "say": "6 parts make 72. So 1 part is 72 divided by 6, which is 12."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "5 × 12 = 60"
+     }
+    ],
+    "say": "The breadth is 12, and the length is 5 times 12, which is 60."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "60 × 12 = 720"
+     }
+    ],
+    "say": "Now the area: 60 times 12 is 720."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 720 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "720"
+      }
+     }
+    ],
+    "say": "So the area is 720 square metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × (60 + 12) = 144"
+     }
+    ],
+    "say": "Check: 2 times 60 plus 12 makes 144, the perimeter."
+   },
+   {
+    "say": "Share half the perimeter into parts first. Then find the length and breadth, and only then the area."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_050": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Plot 22 m by 8 m. Fence ₹10 per m. Cost = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "8 m",
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "22 m",
+       "note": "Fence all round: ₹10 per m",
+       "proportion": 2.75
+      }
+     }
+    ],
+    "say": "A plot 22 metres by 8 metres is fenced all round. Fencing costs 10 rupees for each metre. What is the total cost?"
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "area",
+      "perimeter"
+     ],
+     "ifNot": "The fence goes round the outside, so it is as long as the perimeter. Area is for covering the inside.",
+     "kind": "choose"
+    },
+    "say": "The fence goes along the edge. Which measure is that?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "22 + 8 = 30"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 30 = 60"
+     }
+    ],
+    "say": "The perimeter: 22 plus 8 is 30, and double is 60 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "m0",
+      "op": "write",
+      "text": "60 × 10 = 600"
+     }
+    ],
+    "say": "Each metre costs 10 rupees. 60 times 10 is 600."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Cost = ₹600",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "₹600"
+      }
+     }
+    ],
+    "say": "So the fencing costs 600 rupees."
+   },
+   {
+    "say": "Going round the edge uses the perimeter. Then multiply by the cost of one metre."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_051": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle 39 m by 9 m. ₹6 per sq m. Cost = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "9 m",
+       "inside": "₹6 per sq m",
+       "kind": "rectangle",
+       "length": "39 m",
+       "proportion": 3.0
+      }
+     }
+    ],
+    "say": "A surface 39 metres by 9 metres is covered. It costs 6 rupees for each square metre. What is the total cost?"
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "perimeter",
+      "area"
+     ],
+     "ifNot": "Covering means filling the space inside, and the space inside is the area.",
+     "kind": "choose"
+    },
+    "say": "Covering the whole surface uses which measure?"
+   },
+   {
+    "board": [
+     {
+      "id": "l0",
+      "op": "write",
+      "text": "39 × 9 = 30 × 9 + 9 × 9"
+     },
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "30 × 9 = 270"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "9 × 9 = 81"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "270 + 81 = 351"
+     }
+    ],
+    "say": "The area: Split 39 into 30 and 9. 30 times 9 is 270, and 9 times 9 is 81. Together, 351."
+   },
+   {
+    "board": [
+     {
+      "id": "m0",
+      "op": "write",
+      "text": "351 × 6 = 2106"
+     }
+    ],
+    "say": "Each square metre costs 6 rupees. 351 times 6 is 2106."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Cost = ₹2,106",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "₹2,106"
+      }
+     }
+    ],
+    "say": "So the total cost is 2,106 rupees."
+   },
+   {
+    "say": "Covering a surface uses the area. Then multiply by the cost of one square metre."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_052": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Plot 29 m by 9 m. Fence ₹15 per m. Cost = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "9 m",
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "29 m",
+       "note": "Fence all round: ₹15 per m",
+       "proportion": 3.0
+      }
+     }
+    ],
+    "say": "A plot 29 metres by 9 metres is fenced all round. Fencing costs 15 rupees for each metre. What is the total cost?"
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "area",
+      "perimeter"
+     ],
+     "ifNot": "The fence goes round the outside, so it is as long as the perimeter. Area is for covering the inside.",
+     "kind": "choose"
+    },
+    "say": "The fence goes along the edge. Which measure is that?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "29 + 9 = 38"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 38 = 76"
+     }
+    ],
+    "say": "The perimeter: 29 plus 9 is 38, and double is 76 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "m0",
+      "op": "write",
+      "text": "76 × 15 = 70 × 15 + 6 × 15"
+     },
+     {
+      "id": "m1",
+      "op": "write",
+      "text": "70 × 15 = 1050"
+     },
+     {
+      "id": "m2",
+      "op": "write",
+      "text": "6 × 15 = 90"
+     },
+     {
+      "id": "m3",
+      "op": "write",
+      "text": "1050 + 90 = 1140"
+     }
+    ],
+    "say": "Each metre costs 15 rupees. Split 76 into 70 and 6. 70 times 15 is 1050, and 6 times 15 is 90. Together, 1140."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Cost = ₹1,140",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "₹1,140"
+      }
+     }
+    ],
+    "say": "So the fencing costs 1,140 rupees."
+   },
+   {
+    "say": "Going round the edge uses the perimeter. Then multiply by the cost of one metre."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_053": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle 25 m by 10 m. ₹10 per sq m. Cost = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "10 m",
+       "inside": "₹10 per sq m",
+       "kind": "rectangle",
+       "length": "25 m",
+       "proportion": 2.5
+      }
+     }
+    ],
+    "say": "A surface 25 metres by 10 metres is covered. It costs 10 rupees for each square metre. What is the total cost?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "area",
+      "perimeter"
+     ],
+     "ifNot": "Covering means filling the space inside, and the space inside is the area.",
+     "kind": "choose"
+    },
+    "say": "Covering the whole surface uses which measure?"
+   },
+   {
+    "board": [
+     {
+      "id": "l0",
+      "op": "write",
+      "text": "25 × 10 = 20 × 10 + 5 × 10"
+     },
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "20 × 10 = 200"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "5 × 10 = 50"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "200 + 50 = 250"
+     }
+    ],
+    "say": "The area: Split 25 into 20 and 5. 20 times 10 is 200, and 5 times 10 is 50. Together, 250."
+   },
+   {
+    "board": [
+     {
+      "id": "m0",
+      "op": "write",
+      "text": "250 × 10 = 2500"
+     }
+    ],
+    "say": "Each square metre costs 10 rupees. 250 times 10 is 2500."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Cost = ₹2,500",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "₹2,500"
+      }
+     }
+    ],
+    "say": "So the total cost is 2,500 rupees."
+   },
+   {
+    "say": "Covering a surface uses the area. Then multiply by the cost of one square metre."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_054": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Plot 25 m by 21 m. Fence ₹10 per m. Cost = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "21 m",
+       "highlight": [
+        "border"
+       ],
+       "kind": "rectangle",
+       "length": "25 m",
+       "note": "Fence all round: ₹10 per m",
+       "proportion": 1.19
+      }
+     }
+    ],
+    "say": "A plot 25 metres by 21 metres is fenced all round. Fencing costs 10 rupees for each metre. What is the total cost?"
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "area",
+      "perimeter"
+     ],
+     "ifNot": "The fence goes round the outside, so it is as long as the perimeter. Area is for covering the inside.",
+     "kind": "choose"
+    },
+    "say": "The fence goes along the edge. Which measure is that?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "25 + 21 = 46"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 46 = 92"
+     }
+    ],
+    "say": "The perimeter: 25 plus 21 is 46, and double is 92 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "m0",
+      "op": "write",
+      "text": "92 × 10 = 90 × 10 + 2 × 10"
+     },
+     {
+      "id": "m1",
+      "op": "write",
+      "text": "90 × 10 = 900"
+     },
+     {
+      "id": "m2",
+      "op": "write",
+      "text": "2 × 10 = 20"
+     },
+     {
+      "id": "m3",
+      "op": "write",
+      "text": "900 + 20 = 920"
+     }
+    ],
+    "say": "Each metre costs 10 rupees. Split 92 into 90 and 2. 90 times 10 is 900, and 2 times 10 is 20. Together, 920."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Cost = ₹920",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "₹920"
+      }
+     }
+    ],
+    "say": "So the fencing costs 920 rupees."
+   },
+   {
+    "say": "Going round the edge uses the perimeter. Then multiply by the cost of one metre."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_055": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Rectangle 25 m by 7 m. ₹5 per sq m. Cost = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "7 m",
+       "inside": "₹5 per sq m",
+       "kind": "rectangle",
+       "length": "25 m",
+       "proportion": 3.0
+      }
+     }
+    ],
+    "say": "A surface 25 metres by 7 metres is covered. It costs 5 rupees for each square metre. What is the total cost?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "area",
+      "perimeter"
+     ],
+     "ifNot": "Covering means filling the space inside, and the space inside is the area.",
+     "kind": "choose"
+    },
+    "say": "Covering the whole surface uses which measure?"
+   },
+   {
+    "board": [
+     {
+      "id": "l0",
+      "op": "write",
+      "text": "25 × 7 = 20 × 7 + 5 × 7"
+     },
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "20 × 7 = 140"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "5 × 7 = 35"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "140 + 35 = 175"
+     }
+    ],
+    "say": "The area: Split 25 into 20 and 5. 20 times 7 is 140, and 5 times 7 is 35. Together, 175."
+   },
+   {
+    "board": [
+     {
+      "id": "m0",
+      "op": "write",
+      "text": "175 × 5 = 875"
+     }
+    ],
+    "say": "Each square metre costs 5 rupees. 175 times 5 is 875."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Cost = ₹875",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "₹875"
+      }
+     }
+    ],
+    "say": "So the total cost is 875 rupees."
+   },
+   {
+    "say": "Covering a surface uses the area. Then multiply by the cost of one square metre."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_056": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Quadrilateral: angles 63°, 84°, 83° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "63°",
+        "84°",
+        "83°",
+        "?"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         8.5,
+         6
+        ],
+        [
+         1.5,
+         7
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "A quadrilateral has four angles, and we know three of them."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "90°",
+      "360°",
+      "180°"
+     ],
+     "ifNot": "A line from one corner to the opposite corner cuts a quadrilateral into two triangles. Each triangle's angles make 180, so together they make 360.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a quadrilateral = 360°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "360°"
+      }
+     }
+    ],
+    "say": "So all of them together make 360. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "e",
+      "op": "write",
+      "text": "63 + 84 + 83 + x = 360"
+     },
+     {
+      "line": "e",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "x"
+      }
+     }
+    ],
+    "say": "Call the missing angle x. Then all of them together make 360."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "63 + 80 = 143"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "63 + 84 = 147"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "147 + 80 = 227"
+     },
+     {
+      "id": "s3",
+      "op": "write",
+      "text": "147 + 83 = 230"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 230."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 230°",
+      "No, take it away from 360"
+     ],
+     "ifNot": "230 is the angles we were given, added together. We still need the part that is missing from the 360.",
+     "kind": "choose"
+    },
+    "say": "We have 230. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "360 − 230 = 130"
+     }
+    ],
+    "say": "The fourth angle is what is left of the 360. 360 minus 230 is 130."
+   },
+   {
+    "board": [
+     {
+      "id": "x",
+      "op": "write",
+      "text": "x = 130"
+     },
+     {
+      "line": "x",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "x = 130"
+      }
+     }
+    ],
+    "say": "So x is 130."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Fourth angle = 130°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "130°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "63°",
+        "84°",
+        "83°",
+        "130°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         8.5,
+         6
+        ],
+        [
+         1.5,
+         7
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "So the fourth angle is 130 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "63 + 84 + 83 + 130 = 360"
+     }
+    ],
+    "say": "Check by adding them all. They make 360, just as they should."
+   },
+   {
+    "say": "Look at the shape first. Four corners means 360. Three corners, a triangle, means 180."
+   },
+   {
+    "say": "So for a quadrilateral: add the three angles you know, then take the total away from 360."
+   }
+  ],
+  "check": {
+   "value": "130",
+   "variable": "x"
+  },
+  "origin": "rule"
+ },
+ "G4D_QUADS_057": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Quadrilateral: angles 64°, 118°, 84° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "64°",
+        "118°",
+        "84°",
+        "?"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         8.5,
+         6
+        ],
+        [
+         1.5,
+         7
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "A quadrilateral has four angles, and we know three of them."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "90°",
+      "180°",
+      "360°"
+     ],
+     "ifNot": "A line from one corner to the opposite corner cuts a quadrilateral into two triangles. Each triangle's angles make 180, so together they make 360.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a quadrilateral = 360°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "360°"
+      }
+     }
+    ],
+    "say": "So all of them together make 360. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "e",
+      "op": "write",
+      "text": "64 + 118 + 84 + x = 360"
+     },
+     {
+      "line": "e",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "x"
+      }
+     }
+    ],
+    "say": "Call the missing angle x. Then all of them together make 360."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "64 + 110 = 174"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "64 + 118 = 182"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "182 + 80 = 262"
+     },
+     {
+      "id": "s3",
+      "op": "write",
+      "text": "182 + 84 = 266"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 266."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 266°",
+      "No, take it away from 360"
+     ],
+     "ifNot": "266 is the angles we were given, added together. We still need the part that is missing from the 360.",
+     "kind": "choose"
+    },
+    "say": "We have 266. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "360 − 260 = 100"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "360 − 266 = 94"
+     }
+    ],
+    "say": "The fourth angle is what is left of the 360. 360 minus 266 is 94."
+   },
+   {
+    "board": [
+     {
+      "id": "x",
+      "op": "write",
+      "text": "x = 94"
+     },
+     {
+      "line": "x",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "x = 94"
+      }
+     }
+    ],
+    "say": "So x is 94."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Fourth angle = 94°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "94°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "64°",
+        "118°",
+        "84°",
+        "94°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         8.5,
+         6
+        ],
+        [
+         1.5,
+         7
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "So the fourth angle is 94 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "64 + 118 + 84 + 94 = 360"
+     }
+    ],
+    "say": "Check by adding them all. They make 360, just as they should."
+   },
+   {
+    "say": "Look at the shape first. Four corners means 360. Three corners, a triangle, means 180."
+   },
+   {
+    "say": "So for a quadrilateral: add the three angles you know, then take the total away from 360."
+   }
+  ],
+  "check": {
+   "value": "94",
+   "variable": "x"
+  },
+  "origin": "rule"
+ },
+ "G4D_QUADS_058": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Quadrilateral: angles 64°, 91°, 112° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "64°",
+        "91°",
+        "112°",
+        "?"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         8.5,
+         6
+        ],
+        [
+         1.5,
+         7
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "A quadrilateral has four angles, and we know three of them."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "360°",
+      "180°",
+      "90°"
+     ],
+     "ifNot": "A line from one corner to the opposite corner cuts a quadrilateral into two triangles. Each triangle's angles make 180, so together they make 360.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a quadrilateral = 360°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "360°"
+      }
+     }
+    ],
+    "say": "So all of them together make 360. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "e",
+      "op": "write",
+      "text": "64 + 91 + 112 + x = 360"
+     },
+     {
+      "line": "e",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "x"
+      }
+     }
+    ],
+    "say": "Call the missing angle x. Then all of them together make 360."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "64 + 90 = 154"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "64 + 91 = 155"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "155 + 110 = 265"
+     },
+     {
+      "id": "s3",
+      "op": "write",
+      "text": "155 + 112 = 267"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 267."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "Yes, the answer is 267°",
+      "No, take it away from 360"
+     ],
+     "ifNot": "267 is the angles we were given, added together. We still need the part that is missing from the 360.",
+     "kind": "choose"
+    },
+    "say": "We have 267. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "360 − 260 = 100"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "360 − 267 = 93"
+     }
+    ],
+    "say": "The fourth angle is what is left of the 360. 360 minus 267 is 93."
+   },
+   {
+    "board": [
+     {
+      "id": "x",
+      "op": "write",
+      "text": "x = 93"
+     },
+     {
+      "line": "x",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "x = 93"
+      }
+     }
+    ],
+    "say": "So x is 93."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Fourth angle = 93°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "93°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "64°",
+        "91°",
+        "112°",
+        "93°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         8.5,
+         6
+        ],
+        [
+         1.5,
+         7
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "So the fourth angle is 93 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "64 + 91 + 112 + 93 = 360"
+     }
+    ],
+    "say": "Check by adding them all. They make 360, just as they should."
+   },
+   {
+    "say": "Look at the shape first. Four corners means 360. Three corners, a triangle, means 180."
+   },
+   {
+    "say": "So for a quadrilateral: add the three angles you know, then take the total away from 360."
+   }
+  ],
+  "check": {
+   "value": "93",
+   "variable": "x"
+  },
+  "origin": "rule"
+ },
+ "G4D_QUADS_059": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Quadrilateral: angles 122°, 104°, 53° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "122°",
+        "104°",
+        "53°",
+        "?"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         8.5,
+         6
+        ],
+        [
+         1.5,
+         7
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "A quadrilateral has four angles, and we know three of them."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "180°",
+      "360°",
+      "90°"
+     ],
+     "ifNot": "A line from one corner to the opposite corner cuts a quadrilateral into two triangles. Each triangle's angles make 180, so together they make 360.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a quadrilateral = 360°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "360°"
+      }
+     }
+    ],
+    "say": "So all of them together make 360. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "e",
+      "op": "write",
+      "text": "122 + 104 + 53 + x = 360"
+     },
+     {
+      "line": "e",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "x"
+      }
+     }
+    ],
+    "say": "Call the missing angle x. Then all of them together make 360."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "122 + 100 = 222"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "122 + 104 = 226"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "226 + 50 = 276"
+     },
+     {
+      "id": "s3",
+      "op": "write",
+      "text": "226 + 53 = 279"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 279."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, take it away from 360",
+      "Yes, the answer is 279°"
+     ],
+     "ifNot": "279 is the angles we were given, added together. We still need the part that is missing from the 360.",
+     "kind": "choose"
+    },
+    "say": "We have 279. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "360 − 270 = 90"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "360 − 279 = 81"
+     }
+    ],
+    "say": "The fourth angle is what is left of the 360. 360 minus 279 is 81."
+   },
+   {
+    "board": [
+     {
+      "id": "x",
+      "op": "write",
+      "text": "x = 81"
+     },
+     {
+      "line": "x",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "x = 81"
+      }
+     }
+    ],
+    "say": "So x is 81."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Fourth angle = 81°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "81°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "122°",
+        "104°",
+        "53°",
+        "81°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         8.5,
+         6
+        ],
+        [
+         1.5,
+         7
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "So the fourth angle is 81 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "122 + 104 + 53 + 81 = 360"
+     }
+    ],
+    "say": "Check by adding them all. They make 360, just as they should."
+   },
+   {
+    "say": "Look at the shape first. Four corners means 360. Three corners, a triangle, means 180."
+   },
+   {
+    "say": "So for a quadrilateral: add the three angles you know, then take the total away from 360."
+   }
+  ],
+  "check": {
+   "value": "81",
+   "variable": "x"
+  },
+  "origin": "rule"
+ },
+ "G4D_QUADS_060": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Quadrilateral: angles 72°, 52°, 81° and ?",
+      "tone": "given"
+     },
+     {
+      "id": "f1",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "72°",
+        "52°",
+        "81°",
+        "?"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         8.5,
+         6
+        ],
+        [
+         1.5,
+         7
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "A quadrilateral has four angles, and we know three of them."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "90°",
+      "360°",
+      "180°"
+     ],
+     "ifNot": "A line from one corner to the opposite corner cuts a quadrilateral into two triangles. Each triangle's angles make 180, so together they make 360.",
+     "kind": "choose"
+    },
+    "say": "What do these angles make together?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "label": true,
+      "op": "write",
+      "text": "Angles of a quadrilateral = 360°"
+     },
+     {
+      "line": "l2",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "360°"
+      }
+     }
+    ],
+    "say": "So all of them together make 360. First we add the ones we know."
+   },
+   {
+    "board": [
+     {
+      "id": "e",
+      "op": "write",
+      "text": "72 + 52 + 81 + x = 360"
+     },
+     {
+      "line": "e",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "x"
+      }
+     }
+    ],
+    "say": "Call the missing angle x. Then all of them together make 360."
+   },
+   {
+    "board": [
+     {
+      "id": "s0",
+      "op": "write",
+      "text": "72 + 50 = 122"
+     },
+     {
+      "id": "s1",
+      "op": "write",
+      "text": "72 + 52 = 124"
+     },
+     {
+      "id": "s2",
+      "op": "write",
+      "text": "124 + 80 = 204"
+     },
+     {
+      "id": "s3",
+      "op": "write",
+      "text": "124 + 81 = 205"
+     }
+    ],
+    "say": "Add the angles we know, in easy steps. Together they make 205."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "No, take it away from 360",
+      "Yes, the answer is 205°"
+     ],
+     "ifNot": "205 is the angles we were given, added together. We still need the part that is missing from the 360.",
+     "kind": "choose"
+    },
+    "say": "We have 205. Is that our answer?"
+   },
+   {
+    "board": [
+     {
+      "id": "d0",
+      "op": "write",
+      "text": "360 − 200 = 160"
+     },
+     {
+      "id": "d1",
+      "op": "write",
+      "text": "360 − 205 = 155"
+     }
+    ],
+    "say": "The fourth angle is what is left of the 360. 360 minus 205 is 155."
+   },
+   {
+    "board": [
+     {
+      "id": "x",
+      "op": "write",
+      "text": "x = 155"
+     },
+     {
+      "line": "x",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "x = 155"
+      }
+     }
+    ],
+    "say": "So x is 155."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Fourth angle = 155°",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "155°"
+      }
+     },
+     {
+      "id": "f2",
+      "op": "figure",
+      "spec": {
+       "corners": [
+        "72°",
+        "52°",
+        "81°",
+        "155°"
+       ],
+       "kind": "polygon",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         8.5,
+         6
+        ],
+        [
+         1.5,
+         7
+        ]
+       ]
+      }
+     }
+    ],
+    "say": "So the fourth angle is 155 degrees."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "72 + 52 + 81 + 155 = 360"
+     }
+    ],
+    "say": "Check by adding them all. They make 360, just as they should."
+   },
+   {
+    "say": "Look at the shape first. Four corners means 360. Three corners, a triangle, means 180."
+   },
+   {
+    "say": "So for a quadrilateral: add the three angles you know, then take the total away from 360."
+   }
+  ],
+  "check": {
+   "value": "155",
+   "variable": "x"
+  },
+  "origin": "rule"
+ },
+ "G4D_QUADS_061": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Floor 8 m by 4 m. Tiles 20 cm by 20 cm. How many?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "4 m",
+       "kind": "rectangle",
+       "length": "8 m",
+       "note": "Square tiles of side 20 cm",
+       "proportion": 2.0
+      }
+     }
+    ],
+    "say": "A floor 8 metres long and 4 metres wide is covered with square tiles of side 20 centimetres. How many tiles?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "1 tile",
+      "20 tiles",
+      "5 tiles"
+     ],
+     "ifNot": "Each tile is 20 centimetres. 100 divided by 20 tells how many fit in a metre.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "u",
+      "label": true,
+      "op": "write",
+      "text": "1 m = 100 cm"
+     }
+    ],
+    "say": "First make the units the same. 1 metre is 100 centimetres. How many tiles fit along 1 metre?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "100 ÷ 20 = 5"
+     }
+    ],
+    "say": "100 divided by 20 is 5 tiles in each metre."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "8 × 5 = 40"
+     }
+    ],
+    "say": "Along the 8 metre length: 8 times 5 is 40 tiles."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "4 × 5 = 20"
+     }
+    ],
+    "say": "Across the 4 metre width: 4 times 5 is 20 tiles."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "40 × 20 = 800"
+     }
+    ],
+    "say": "So there are 20 rows with 40 tiles in each row. 40 times 20 is 800."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "800 tiles",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "800"
+      }
+     }
+    ],
+    "say": "So 800 tiles are needed."
+   },
+   {
+    "say": "Change metres to centimetres first, then count rows and tiles in a row."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_062": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Floor 5 m by 3 m. Tiles 25 cm by 25 cm. How many?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "3 m",
+       "kind": "rectangle",
+       "length": "5 m",
+       "note": "Square tiles of side 25 cm",
+       "proportion": 1.67
+      }
+     }
+    ],
+    "say": "A floor 5 metres long and 3 metres wide is covered with square tiles of side 25 centimetres. How many tiles?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "25 tiles",
+      "1 tile",
+      "4 tiles"
+     ],
+     "ifNot": "Each tile is 25 centimetres. 100 divided by 25 tells how many fit in a metre.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "u",
+      "label": true,
+      "op": "write",
+      "text": "1 m = 100 cm"
+     }
+    ],
+    "say": "First make the units the same. 1 metre is 100 centimetres. How many tiles fit along 1 metre?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "100 ÷ 25 = 4"
+     }
+    ],
+    "say": "100 divided by 25 is 4 tiles in each metre."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "5 × 4 = 20"
+     }
+    ],
+    "say": "Along the 5 metre length: 5 times 4 is 20 tiles."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "3 × 4 = 12"
+     }
+    ],
+    "say": "Across the 3 metre width: 3 times 4 is 12 tiles."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "20 × 12 = 240"
+     }
+    ],
+    "say": "So there are 12 rows with 20 tiles in each row. 20 times 12 is 240."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "240 tiles",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "240"
+      }
+     }
+    ],
+    "say": "So 240 tiles are needed."
+   },
+   {
+    "say": "Change metres to centimetres first, then count rows and tiles in a row."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_063": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Floor 8 m by 5 m. Tiles 25 cm by 25 cm. How many?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "5 m",
+       "kind": "rectangle",
+       "length": "8 m",
+       "note": "Square tiles of side 25 cm",
+       "proportion": 1.6
+      }
+     }
+    ],
+    "say": "A floor 8 metres long and 5 metres wide is covered with square tiles of side 25 centimetres. How many tiles?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "4 tiles",
+      "25 tiles",
+      "1 tile"
+     ],
+     "ifNot": "Each tile is 25 centimetres. 100 divided by 25 tells how many fit in a metre.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "u",
+      "label": true,
+      "op": "write",
+      "text": "1 m = 100 cm"
+     }
+    ],
+    "say": "First make the units the same. 1 metre is 100 centimetres. How many tiles fit along 1 metre?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "100 ÷ 25 = 4"
+     }
+    ],
+    "say": "100 divided by 25 is 4 tiles in each metre."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "8 × 4 = 32"
+     }
+    ],
+    "say": "Along the 8 metre length: 8 times 4 is 32 tiles."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "5 × 4 = 20"
+     }
+    ],
+    "say": "Across the 5 metre width: 5 times 4 is 20 tiles."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "32 × 20 = 640"
+     }
+    ],
+    "say": "So there are 20 rows with 32 tiles in each row. 32 times 20 is 640."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "640 tiles",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "640"
+      }
+     }
+    ],
+    "say": "So 640 tiles are needed."
+   },
+   {
+    "say": "Change metres to centimetres first, then count rows and tiles in a row."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_064": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Floor 6 m by 3 m. Tiles 25 cm by 25 cm. How many?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "3 m",
+       "kind": "rectangle",
+       "length": "6 m",
+       "note": "Square tiles of side 25 cm",
+       "proportion": 2.0
+      }
+     }
+    ],
+    "say": "A floor 6 metres long and 3 metres wide is covered with square tiles of side 25 centimetres. How many tiles?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "4 tiles",
+      "1 tile",
+      "25 tiles"
+     ],
+     "ifNot": "Each tile is 25 centimetres. 100 divided by 25 tells how many fit in a metre.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "u",
+      "label": true,
+      "op": "write",
+      "text": "1 m = 100 cm"
+     }
+    ],
+    "say": "First make the units the same. 1 metre is 100 centimetres. How many tiles fit along 1 metre?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "100 ÷ 25 = 4"
+     }
+    ],
+    "say": "100 divided by 25 is 4 tiles in each metre."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "6 × 4 = 24"
+     }
+    ],
+    "say": "Along the 6 metre length: 6 times 4 is 24 tiles."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "3 × 4 = 12"
+     }
+    ],
+    "say": "Across the 3 metre width: 3 times 4 is 12 tiles."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "24 × 12 = 288"
+     }
+    ],
+    "say": "So there are 12 rows with 24 tiles in each row. 24 times 12 is 288."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "288 tiles",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "288"
+      }
+     }
+    ],
+    "say": "So 288 tiles are needed."
+   },
+   {
+    "say": "Change metres to centimetres first, then count rows and tiles in a row."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_QUADS_065": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Floor 8 m by 3 m. Tiles 50 cm by 50 cm. How many?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "3 m",
+       "kind": "rectangle",
+       "length": "8 m",
+       "note": "Square tiles of side 50 cm",
+       "proportion": 2.67
+      }
+     }
+    ],
+    "say": "A floor 8 metres long and 3 metres wide is covered with square tiles of side 50 centimetres. How many tiles?"
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "50 tiles",
+      "1 tile",
+      "2 tiles"
+     ],
+     "ifNot": "Each tile is 50 centimetres. 100 divided by 50 tells how many fit in a metre.",
+     "kind": "choose"
+    },
+    "board": [
+     {
+      "id": "u",
+      "label": true,
+      "op": "write",
+      "text": "1 m = 100 cm"
+     }
+    ],
+    "say": "First make the units the same. 1 metre is 100 centimetres. How many tiles fit along 1 metre?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "100 ÷ 50 = 2"
+     }
+    ],
+    "say": "100 divided by 50 is 2 tiles in each metre."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "8 × 2 = 16"
+     }
+    ],
+    "say": "Along the 8 metre length: 8 times 2 is 16 tiles."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "3 × 2 = 6"
+     }
+    ],
+    "say": "Across the 3 metre width: 3 times 2 is 6 tiles."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "16 × 6 = 96"
+     }
+    ],
+    "say": "So there are 6 rows with 16 tiles in each row. 16 times 6 is 96."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "96 tiles",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "96"
+      }
+     }
+    ],
+    "say": "So 96 tiles are needed."
+   },
+   {
+    "say": "Change metres to centimetres first, then count rows and tiles in a row."
+   }
+  ],
+  "origin": "rule"
+ }
+}
