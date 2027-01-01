@@ -2,12 +2,17 @@
  * Everything a topic page can link to, for one topic-tree node.
  *
  * Server only: it reads the content files themselves (strategy bank, stories,
- * flashcards, hands-on lessons) and the Living Maths boards, so every row carries
- * the content's real name. Nothing is fetched and no model is called; this only
- * points at content that already exists. A group with nothing mapped is left out.
+ * flashcards, worked examples, hands-on lessons) and the Living Maths boards, so
+ * every row carries the content's real name. Nothing is fetched and no model is
+ * called; this only points at content that already exists. A group with nothing
+ * mapped is left out.
+ *
+ * A row is shown only when its content exists for the node's grade: a lesson or
+ * trick whose grade range covers it, stories and flashcards tagged for it, solved
+ * examples of that topic and grade. So a link never opens an empty page.
  *
  * Where the mapping comes from:
- *   - a node listed in src/data/topicContentMap.ts (Grade 5 today) uses that
+ *   - a node listed in src/data/topicContentMap.ts (Grades 4 and 5) uses that
  *     map and nothing else;
  *   - any other node gets what src/data/conceptTopicMap.ts already links to
  *     exactly this node (flashcards and solved examples);
@@ -32,6 +37,7 @@ import { BOARDS, LIVING_NODES } from '@/lib/living/registry';
 import { LIVING_GROUPS, livingLessonHref, livingLessonsForNode } from '@/lib/living/showcase';
 import strategyBank from '../../../../../data/strategy-bank.json';
 import storyBank from '../../../../../data/math-stories.json';
+import workedExamples from '../../../../../data/worked-examples.json';
 
 export interface TopicLink {
   /** What kind of thing it is: living | lesson | examples | stories | hands-on | trainer | drill | flashcards | trick. */
@@ -54,6 +60,7 @@ interface StrategyMeta {
   name: string;
   emoji?: string;
   description?: string;
+  gradeRange?: number[];
 }
 
 interface StoryMeta {
@@ -65,6 +72,20 @@ interface StoryMeta {
 
 const STRATEGIES: StrategyMeta[] = (strategyBank as unknown as { strategies: StrategyMeta[] }).strategies || [];
 const STORIES: StoryMeta[] = (storyBank as unknown as { stories: StoryMeta[] }).stories || [];
+
+/** `${topic}::${grade}` for every worked-example topic and grade that has examples. */
+const EXAMPLE_TOPIC_GRADES = new Set<string>(
+  ((workedExamples as unknown as { examples: Array<{ topic: string; grade: number }> }).examples || [])
+    .map((e) => `${e.topic}::${e.grade}`),
+);
+
+/**
+ * True when /learn/examples?topic=…&grade=… has something to show: the page
+ * filters by exactly that topic and grade.
+ */
+export function hasWorkedExamples(topic: string, grade: number): boolean {
+  return EXAMPLE_TOPIC_GRADES.has(`${topic}::${grade}`);
+}
 
 /** How a worked-example topic is written for a child. */
 const EXAMPLE_LABEL: Record<string, string> = {
@@ -92,10 +113,14 @@ function pushUnique(list: string[], value: string): void {
 function contentFor(node: TopicNode): { content: TopicContent; flashcardDecks: string[]; exampleTopics: string[] } {
   if (Object.prototype.hasOwnProperty.call(TOPIC_CONTENT_MAP, node.id)) {
     const content = TOPIC_CONTENT_MAP[node.id];
+    const flashcardDecks: string[] = [];
+    if (content.flashcardTopicId) flashcardDecks.push(content.flashcardTopicId);
+    const extraDecks = content.extraFlashcardTopicIds || [];
+    for (let i = 0; i < extraDecks.length; i++) pushUnique(flashcardDecks, extraDecks[i]);
     return {
       content,
-      flashcardDecks: content.flashcardTopicId ? [content.flashcardTopicId] : [],
-      exampleTopics: content.exampleTopic ? [content.exampleTopic] : [],
+      flashcardDecks,
+      exampleTopics: content.exampleTopic && hasWorkedExamples(content.exampleTopic, node.grade) ? [content.exampleTopic] : [],
     };
   }
 
@@ -114,7 +139,7 @@ function contentFor(node: TopicNode): { content: TopicContent; flashcardDecks: s
       }
     }
     if (!linked) continue;
-    if (mapping.exampleTopic) pushUnique(exampleTopics, mapping.exampleTopic);
+    if (mapping.exampleTopic && hasWorkedExamples(mapping.exampleTopic, node.grade)) pushUnique(exampleTopics, mapping.exampleTopic);
     for (let k = 0; k < mapping.flashcardLinks.length; k++) {
       if (mapping.flashcardLinks[k].grade === node.grade) pushUnique(flashcardDecks, mapping.flashcardLinks[k].topicId);
     }
@@ -189,10 +214,15 @@ export function buildTopicGroups(node: TopicNode): TopicGroups {
   const living = livingLinks(node);
   for (let i = 0; i < living.length; i++) watch.push(living[i]);
 
-  // ── Watch: the concept lesson ──
-  if (content.lessonSlug) {
+  // ── Watch: the concept lessons (only those made for the node's grade) ──
+  const lessonSlugs: string[] = [];
+  if (content.lessonSlug) lessonSlugs.push(content.lessonSlug);
+  const extraLessons = content.extraLessonSlugs || [];
+  for (let i = 0; i < extraLessons.length; i++) pushUnique(lessonSlugs, extraLessons[i]);
+  for (let s = 0; s < lessonSlugs.length; s++) {
     for (let i = 0; i < LESSON_TOPICS.length; i++) {
-      if (LESSON_TOPICS[i].id !== content.lessonSlug) continue;
+      if (LESSON_TOPICS[i].id !== lessonSlugs[s]) continue;
+      if (!gradeInRange(LESSON_TOPICS[i].gradeRange, node.grade)) break;
       watch.push({
         kind: 'lesson',
         href: `/learn/lessons/${LESSON_TOPICS[i].id}`,
@@ -239,7 +269,7 @@ export function buildTopicGroups(node: TopicNode): TopicGroups {
   const handsOnIds = content.handsOnLessonIds || [];
   for (let i = 0; i < handsOnIds.length; i++) {
     const lesson = getLesson(handsOnIds[i]);
-    if (!lesson) continue;
+    if (!lesson || lesson.grades.indexOf(node.grade) === -1) continue;
     todo.push({
       kind: 'hands-on',
       href: `/learn/hands-on/${lesson.id}`,
@@ -253,6 +283,7 @@ export function buildTopicGroups(node: TopicNode): TopicGroups {
   if (content.conceptTrainerSlug) {
     for (let i = 0; i < CONCEPT_TRAINERS.length; i++) {
       if (CONCEPT_TRAINERS[i].slug !== content.conceptTrainerSlug) continue;
+      if (!gradeInRange(CONCEPT_TRAINERS[i].gradeRange, node.grade)) break;
       todo.push({
         kind: 'trainer',
         href: `/learn/concept-trainer/${CONCEPT_TRAINERS[i].slug}`,
@@ -294,6 +325,8 @@ export function buildTopicGroups(node: TopicNode): TopicGroups {
   for (let i = 0; i < strategyIds.length; i++) {
     for (let k = 0; k < STRATEGIES.length; k++) {
       if (STRATEGIES[k].id !== strategyIds[i]) continue;
+      // The tricks page lists only the tricks made for the child's grade.
+      if (!gradeInRange(STRATEGIES[k].gradeRange, node.grade)) break;
       todo.push({
         kind: 'trick',
         href: `/learn/strategies?open=${encodeURIComponent(STRATEGIES[k].id)}`,
