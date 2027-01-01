@@ -1,0 +1,143 @@
+/*
+ * Adventure quests (src/components/adventure): the motion inline styles cannot do.
+ * Colours are not here: the parts read the look's tokens (var(--color-…)) and the place
+ * palette (--p-*, --pl-*).
+ *
+ * Rules (design/adventure/ADVENTURE-2-PLAN.md 2.4, 2.13):
+ *   - Every animation is a response to the child (an answer, the end of a quest); nothing
+ *     moves while the child reads or thinks, and nothing loops for ever.
+ *   - Transform and opacity only (the lit window is a fill change on one small rect).
+ *     No filters, blur or animated shadows.
+ *   - Every animation lives inside `prefers-reduced-motion: no-preference`: under reduced
+ *     motion nothing here runs and every element is drawn in its end state.
+ *     (src/lib/__tests__/adventureDress.test.ts checks this file.)
+ */
+
+/* The pennant's place on the trail: moved with transform (the wrapper is the trail's size). */
+.pennantTrack {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pennantTrack {
+    transition: transform 650ms cubic-bezier(0.45, 0, 0.3, 1) 350ms;
+  }
+
+  /* One hop when the pennant moves on (the element is re-keyed per stone). */
+  .hop {
+    animation: quest-hop 650ms ease-in-out 350ms both;
+  }
+
+  /* Sparky peeking over the board cheers once on a right answer. */
+  .cheer {
+    animation: quest-cheer 700ms ease-out 1;
+  }
+
+  /* The right answer stone pops; a Challenge stone pops a little bigger. */
+  .pop {
+    animation: quest-pop 450ms cubic-bezier(0.3, 1.6, 0.5, 1) 1;
+  }
+  .popBig {
+    animation: quest-pop-big 600ms cubic-bezier(0.3, 1.6, 0.5, 1) 1;
+  }
+
+  /* A first try that was not right settles: a small wobble, not a shake. */
+  .settle {
+    animation: quest-settle 420ms ease 1;
+    transform-origin: 50% 100%;
+  }
+
+  /* A moment card rises into place. */
+  .rise {
+    animation: quest-rise 350ms ease-out 1;
+  }
+
+  /* The XP satchel bumps when sparks land in it. */
+  .bump {
+    animation: quest-bump 500ms ease 1;
+  }
+
+  /* Camp: the recap stones land one by one (delay set per stone). */
+  .land {
+    animation: quest-land 400ms ease-out both;
+  }
+
+  /* Camp: a newly lit window glows on, once, after the card has settled. */
+  .lit {
+    animation: quest-lit 1400ms ease-out 1200ms both;
+  }
+  .ray {
+    animation: quest-ray 1400ms ease-out 1600ms both;
+    transform-origin: 50% 20%;
+  }
+
+  /* Camp: the fire flickers a few times, then is still. */
+  .flame {
+    animation: quest-flame 900ms ease-in-out 6 alternate;
+    transform-origin: 50% 100%;
+    transform-box: fill-box;
+  }
+}
+
+@keyframes quest-hop {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(-22px); }
+  80% { transform: translateY(0); }
+  90% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes quest-cheer {
+  30% { transform: translateY(-14px); }
+  60% { transform: translateY(0); }
+  78% { transform: translateY(-5px); }
+}
+
+@keyframes quest-pop {
+  0% { transform: scale(0.96); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes quest-pop-big {
+  0% { transform: scale(0.94); }
+  55% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes quest-settle {
+  25% { transform: rotate(-1.5deg); }
+  60% { transform: rotate(1.1deg); }
+  100% { transform: none; }
+}
+
+@keyframes quest-rise {
+  from { transform: translateY(14px); opacity: 0.2; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes quest-bump {
+  40% { transform: scale(1.16); }
+}
+
+@keyframes quest-land {
+  from { transform: translateY(-14px) scale(0.6); opacity: 0; }
+}
+
+@keyframes quest-lit {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes quest-ray {
+  0% { opacity: 0; transform: scale(0.6); }
+  50% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes quest-flame {
+  from { transform: scaleY(0.88) scaleX(1.04); }
+  to { transform: scaleY(1.08) scaleX(0.95); }
+}
