@@ -4,6 +4,8 @@ import bcrypt from 'bcryptjs';
 import { prisma } from '@/lib/db';
 import { logError } from '@/lib/logger';
 import { checkRateLimit, isRateLimited, recordRateLimitHit, clientIpFromForwardedFor } from '@/lib/rateLimit';
+import { emailTokenMatches, parentEmailProofRequired, passwordFingerprint, recheckParentToken } from '@/lib/parentAccount';
+import { EMAIL_NOT_VERIFIED } from '@/app/(app)/auth/_parts/messages';
 
 /**
  * Lazy getter for NEXTAUTH_SECRET — read at request time, not module init.
@@ -26,6 +28,8 @@ export const authOptions: NextAuthOptions = {
       credentials: {
         email:    { label: 'Email',    type: 'email'    },
         password: { label: 'Password', type: 'password' },
+        // From the "confirm your email" link (/auth/login?verify=...). Optional.
+        verifyToken: { label: 'Confirm link', type: 'hidden' },
       },
       async authorize(credentials, req) {
         if (!credentials?.email || !credentials?.password) return null;
@@ -52,6 +56,7 @@ export const authOptions: NextAuthOptions = {
           recordRateLimitHit(emailKey, 60 * 60_000);
         };
 
+        let signedIn: { id: string; email: string; name: string; pwv: string } | null = null;
         try {
           const parent = await prisma.parent.findUnique({
             where: { email },
@@ -69,13 +74,34 @@ export const authOptions: NextAuthOptions = {
             return null;
           }
 
-          return { id: parent.id, email: parent.email, name: parent.name };
+          // The email must be proven before the account opens anything: anyone
+          // can type any address at /auth/register. Proof is the confirm link
+          // emailed at sign-up (it brings `verifyToken` here, with the password),
+          // a password reset or the parent link. Only someone who knows the
+          // password learns that the email is unproven.
+          // Stop-gap: only while email can be sent (parentEmailProofRequired).
+          // Without email an unproven parent signs in as before, and the
+          // address is NOT marked as proven.
+          let proven = Boolean(parent.emailVerifiedAt);
+          if (!proven && emailTokenMatches(parent, credentials.verifyToken, new Date())) {
+            await prisma.parent.update({
+              where: { id: parent.id },
+              data:  { emailVerifiedAt: new Date(), resetToken: null, resetTokenExpiry: null },
+            });
+            proven = true;
+          }
+          if (proven || !parentEmailProofRequired()) {
+            signedIn = { id: parent.id, email: parent.email, name: parent.name, pwv: passwordFingerprint(parent.passwordHash) };
+          }
         } catch (err) {
           logError('[authorize] DB error:', err);
           // Re-throw so NextAuth surfaces a Configuration error rather than
           // silently returning "Incorrect email or password"
           throw err;
         }
+        // Right password, email not proven yet (and proof is required): the login page explains what to do.
+        if (!signedIn) throw new Error(EMAIL_NOT_VERIFIED);
+        return signedIn;
       },
     }),
   ],
@@ -85,8 +111,15 @@ export const authOptions: NextAuthOptions = {
   },
   callbacks: {
     async jwt({ token, user }) {
-      if (user) token.id = user.id;
-      return token;
+      if (user) {
+        // `pwv` comes from authorize above.
+        const pwv = (user as { pwv?: unknown }).pwv;
+        return { ...token, id: user.id, pwv: typeof pwv === 'string' ? pwv : undefined, checkedAt: Date.now() };
+      }
+      // Ends the session when the account was closed, its password changed since
+      // sign-in or (while email proof is required) its email is unproven.
+      // Checked at most every 5 minutes.
+      return recheckParentToken(token, Date.now());
     },
     async session({ session, token }) {
       if (token) session.user.id = token.id as string;

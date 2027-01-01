@@ -9,13 +9,16 @@ import { logError } from '@/lib/logger';
 import { unlockAfterSignIn } from '@/lib/parent/grownUpLock';
 import AuthScreen, { textLinkClass } from '../_parts/AuthScreen';
 import Field, { FormMessage } from '../_parts/Field';
-import { registerMessage, TRY_AGAIN } from '../_parts/messages';
+import { registerMessage, registerNextStep, TRY_AGAIN } from '../_parts/messages';
 
 export default function RegisterPage() {
   const router = useRouter();
   const [form,    setForm]    = useState({ name: '', email: '', password: '', phone: '' });
   const [loading, setLoading] = useState(false);
   const [error,   setError]   = useState('');
+  // Set once the account is made while email can be sent: the parent confirms
+  // the email from the link before signing in (registerNextStep).
+  const [done,    setDone]    = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -36,13 +39,19 @@ export default function RegisterPage() {
         return;
       }
 
-      // Auto-login after registration
+      const next = registerNextStep(await res.json().catch(() => ({})));
+      if (!next.signIn) {
+        setDone(next.message);
+        setLoading(false);
+        return;
+      }
+
+      // Email is not set up (stop-gap): sign straight in, as before.
       const result = await signIn('credentials', {
         email:    form.email,
         password: form.password,
         redirect: false,
       });
-
       if (result?.ok) {
         // A fresh sign-in counts as unlocked: the grown-up area opens without asking again.
         await unlockAfterSignIn(form.password);
@@ -57,6 +66,21 @@ export default function RegisterPage() {
 
   function field(k: keyof typeof form) {
     return (value: string) => setForm((f) => ({ ...f, [k]: value }));
+  }
+
+  if (done) {
+    return (
+      <AuthScreen
+        title="Parent account"
+        backHref="/auth/login"
+        backLabel="Back to parent sign in"
+        icon="mail"
+        heading="Check your email"
+        line={done}
+      >
+        <Button full href="/auth/login">Go to sign in</Button>
+      </AuthScreen>
+    );
   }
 
   return (

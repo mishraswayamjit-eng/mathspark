@@ -5,6 +5,29 @@ import { checkRateLimit } from '@/lib/rateLimit';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { passwordProblem } from '@/lib/passwordRules';
 import { logError } from '@/lib/logger';
+import { escapeHtml } from '@/lib/emailReport';
+import { publicBaseUrl, sendEmail } from '@/lib/mailer';
+import { newEmailToken, parentEmailProofRequired, VERIFY_LINK_TTL_MS } from '@/lib/parentAccount';
+
+/**
+ * Emails the "confirm your email" link. False when it could not be sent (not
+ * set up, or the provider refused it); sendEmail logs why, without the address.
+ * The sender is RESEND_FROM_EMAIL (src/lib/mailer.ts); there is no built-in one.
+ */
+async function sendConfirmEmail(email: string, name: string, rawToken: string): Promise<boolean> {
+  const link = `${publicBaseUrl()}/auth/login?verify=${rawToken}`;
+  const sent = await sendEmail('auth/register', {
+    to:      email,
+    subject: 'Confirm your MathSpark email',
+    html: `
+        <p>Hi ${escapeHtml(name)},</p>
+        <p>Please confirm this is your email: open the link below and sign in with the password you chose. The link works for 24 hours.</p>
+        <p><a href="${link}" style="background:#58CC02;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;">Confirm and sign in</a></p>
+        <p>If you didn't make a MathSpark account, ignore this email: nobody can sign in with this address until it is confirmed.</p>
+      `,
+  });
+  return sent.ok;
+}
 
 export async function POST(req: Request) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0] ?? 'unknown';
@@ -42,6 +65,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'An account with this email already exists.' }, { status: 409 });
     }
 
+    // While email can be sent (parentEmailProofRequired), the account cannot sign
+    // in until the email is proven (src/lib/auth.ts): a one-time link goes to the
+    // address, and the parent signs in from it. The token shares the reset
+    // columns, so it also works as a reset link (both only prove control of the
+    // inbox). Without email (stop-gap) there is no link: the page signs the
+    // parent straight in, and the address stays unproven.
+    const confirmEmail = parentEmailProofRequired();
+    const confirm = confirmEmail ? newEmailToken() : null;
     const passwordHash = await bcrypt.hash(password, 12);
     const parent = await prisma.parent.create({
       data: {
@@ -49,10 +80,18 @@ export async function POST(req: Request) {
         email:        emailClean,
         passwordHash,
         phone:        phone?.trim().slice(0, 20) || null,
+        ...(confirm && {
+          resetToken:       confirm.hash,
+          resetTokenExpiry: new Date(Date.now() + VERIFY_LINK_TTL_MS),
+        }),
       },
     });
 
-    return NextResponse.json({ id: parent.id, name: parent.name, email: parent.email }, { status: 201 });
+    const emailSent = confirm ? await sendConfirmEmail(emailClean, parent.name, confirm.raw) : false;
+    return NextResponse.json(
+      { id: parent.id, name: parent.name, email: parent.email, confirmEmail, emailSent },
+      { status: 201 },
+    );
   } catch (err) {
     if (err instanceof ValidationError) {
       return NextResponse.json({ error: err.message }, { status: 400 });

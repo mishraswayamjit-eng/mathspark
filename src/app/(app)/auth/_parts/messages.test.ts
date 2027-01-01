@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
+  EMAIL_NOT_VERIFIED,
+  registeredMessage,
   forgotPasswordMessage,
   isSignInFault,
   lookupMessage,
   newPasswordProblem,
   parentSignInMessage,
   registerMessage,
+  registerNextStep,
   resetPasswordMessage,
   studentSessionMessage,
 } from './messages';
@@ -47,6 +50,18 @@ describe('account messages', () => {
     expect(isSignInFault(null)).toBe(false);
   });
 
+  it('asks a parent with an unconfirmed email to use the emailed link, kindly', () => {
+    const m = parentSignInMessage(EMAIL_NOT_VERIFIED);
+    expect(m).toContain('confirm your email');
+    expect(m).toContain('Forgot your password?');
+    expect(isSignInFault(EMAIL_NOT_VERIFIED)).toBe(false);
+    for (const line of [m, registeredMessage(true), registeredMessage(false)]) {
+      expect(line).not.toMatch(DEVELOPER_TEXT);
+      expect(line).not.toMatch(BANNED);
+    }
+    expect(registeredMessage(false)).toContain('Forgot your password?');
+  });
+
   it('points an existing parent to sign-in', () => {
     expect(registerMessage(409)).toContain('already exists');
   });
@@ -62,5 +77,22 @@ describe('account messages', () => {
   it('has nothing to say when a profile was found', () => {
     expect(lookupMessage(200, true)).toBeNull();
     expect(lookupMessage(200, false)).toContain("couldn't find");
+  });
+});
+
+describe('after POST /api/auth/register (registerNextStep)', () => {
+  it('email not set up (stop-gap): signs the parent straight in', () => {
+    expect(registerNextStep({ confirmEmail: false, emailSent: false })).toEqual({ signIn: true });
+  });
+
+  it('email set up: "Check your email", never an automatic sign-in', () => {
+    expect(registerNextStep({ confirmEmail: true, emailSent: true })).toEqual({ signIn: false, message: registeredMessage(true) });
+    expect(registerNextStep({ confirmEmail: true, emailSent: false })).toEqual({ signIn: false, message: registeredMessage(false) });
+  });
+
+  it('an answer it cannot read never signs in', () => {
+    for (const body of [{}, null, 'x', { confirmEmail: 'false' }, { emailSent: true }]) {
+      expect(registerNextStep(body)).toMatchObject({ signIn: false });
+    }
   });
 });

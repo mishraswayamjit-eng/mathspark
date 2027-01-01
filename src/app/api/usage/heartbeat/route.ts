@@ -6,6 +6,7 @@ import { MONETIZATION_ENABLED } from '@/lib/monetization';
 import { logError } from '@/lib/logger';
 import { istDayStart, usageDayKey } from '@/lib/sharedUtils';
 import { getEffectivePlan } from '@/lib/tierGate';
+import { checkRateLimit } from '@/lib/rateLimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +17,11 @@ export async function POST() {
     const studentId = await getAuthenticatedStudentId();
     if (!studentId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    // One beat a minute per open practice page; 30 a minute leaves room for
+    // many tabs at once while stopping a script from adding minutes.
+    if (!checkRateLimit(`usage-heartbeat:${studentId}`, 30, 60_000)) {
+      return NextResponse.json({ error: 'Too many requests. Try again in a moment.' }, { status: 429 });
     }
 
     // Monetization OFF → no usage tracking/gating; always allow.

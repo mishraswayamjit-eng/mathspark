@@ -9,10 +9,10 @@ import { TOPIC_TREE } from '@/data/topicTree';
 import { SITE_URL } from '@/lib/siteUrl';
 import { EMAIL_NOT_SET_UP_LINE, NO_PARENT_EMAIL_LINE } from '@/lib/shareEmail';
 import { isEmailConfigured, sendEmail } from '@/lib/mailer';
-import { PARENT_EMAIL_SELECT, belongsToParentAccount, maskEmail, parentEmailOnRecord } from '@/lib/parentEmail';
+import { PARENT_EMAIL_SELECT, maskEmail, parentEmailOnRecord } from '@/lib/parentEmail';
 import {
-  NEW_PARENT_EMAIL_LINE, SHARED_ENOUGH_TODAY_LINE, emailSafeName, normaliseEmail, parentEmailRecentlyChanged,
-  takeShareEmailToAddress,
+  NEW_PARENT_EMAIL_LINE, SHARED_ENOUGH_TODAY_LINE, emailSafeName, normaliseEmail,
+  parentEmailRecentlyChanged, takeShareEmailToAddress,
 } from '@/lib/shareEmailGuard';
 
 const APP_URL = SITE_URL;
@@ -114,8 +114,8 @@ export async function POST(req: Request) {
     const student = await prisma.student.findUnique({
       where:  { id: studentId },
       select: {
-        name: true, currentStreak: true, totalDaysPracticed: true, parentEmail: true,
-        parent: { select: { email: true, deletedAt: true, emailVerifiedAt: true } },
+        name: true, parentEmail: true, currentStreak: true, totalDaysPracticed: true,
+        parent: { select: { email: true, emailVerifiedAt: true, deletedAt: true } },
       },
     });
 
@@ -130,21 +130,20 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: EMAIL_NOT_SET_UP_LINE }, { status: 503 });
     }
 
+    // Cooling-off after the parent email is changed (counted in server memory,
+    // see shareEmailGuard.ts), unless the address the email would go to is the
+    // proved email of the parent account the child belongs to.
+    if (parentEmailRecentlyChanged(studentId) && !isProvedParentAddress(to, student.parent)) {
+      return NextResponse.json({ error: NEW_PARENT_EMAIL_LINE }, { status: 429 });
+    }
+
     const facts = await resolveShareFacts(cardType, cardData, studentId, student);
     if ('refused' in facts) {
       return NextResponse.json({ error: facts.refused }, { status: 400 });
     }
 
-    // A parent email changed in the last day waits, unless it is the proved
-    // email of the parent account the child belongs to.
-    const proved = Boolean(
-      belongsToParentAccount(student) && student.parent?.emailVerifiedAt && normaliseEmail(student.parent.email) === to,
-    );
-    if (parentEmailRecentlyChanged(studentId) && !proved) {
-      return NextResponse.json({ error: NEW_PARENT_EMAIL_LINE }, { status: 429 });
-    }
-    // At most a few emails a day to one address (counted before sending, so two
-    // taps at once cannot both get through).
+    // At most a few emails a day to one address, whichever child or screen
+    // sends them (counted before sending, so two taps at once cannot both get through).
     if (!takeShareEmailToAddress(to)) {
       return NextResponse.json({ error: SHARED_ENOUGH_TODAY_LINE }, { status: 429 });
     }
@@ -169,6 +168,17 @@ export async function POST(req: Request) {
     logError('[share/email]', err);
     return NextResponse.json({ error: "We couldn't send that email. Please try again." }, { status: 500 });
   }
+}
+
+/** True when `address` is the email of the child's linked parent account and that parent has proved it. */
+function isProvedParentAddress(
+  address: string,
+  parent: { email: string; emailVerifiedAt: Date | null; deletedAt: Date | null } | null,
+): boolean {
+  return Boolean(
+    parent && !parent.deletedAt && parent.emailVerifiedAt &&
+    normaliseEmail(parent.email) === normaliseEmail(address),
+  );
 }
 
 // ── Server-side facts ───────────────────────────────────────────────────────

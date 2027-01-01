@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
+import { checkRateLimit } from '@/lib/rateLimit';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { isPastAnswerDeadline } from '@/lib/mockTest';
 import { logError } from '@/lib/logger';
@@ -15,6 +16,11 @@ export async function PATCH(
     const studentId = await getAuthenticatedStudentId();
     if (!studentId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    // Each answer, flag and time update is one call. A child answering as fast
+    // as they can tap stays far below 120 a minute.
+    if (!checkRateLimit(`mock-tests-response:${studentId}`, 120, 60_000)) {
+      return NextResponse.json({ error: 'Too many requests. Try again in a moment.' }, { status: 429 });
     }
 
     const { testId } = params;

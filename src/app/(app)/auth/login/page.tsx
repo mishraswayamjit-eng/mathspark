@@ -34,6 +34,9 @@ function LoginForm() {
   const router       = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl  = safeCallbackUrl(searchParams.get('callbackUrl'));
+  // From the "confirm your email" link emailed at sign-up. Signing in with it
+  // (and the right password) marks the email as confirmed.
+  const verifyToken  = searchParams.get('verify') ?? '';
 
   const [email,    setEmail]    = useState('');
   const [password, setPassword] = useState('');
@@ -49,6 +52,7 @@ function LoginForm() {
       const result = await signIn('credentials', {
         email:    email.toLowerCase().trim(),
         password,
+        ...(verifyToken && { verifyToken }),
         redirect: false,
       });
 
@@ -75,7 +79,7 @@ function LoginForm() {
       backLabel="Back to the front page"
       icon="parent"
       heading="Welcome back"
-      line="Sign in to see how your child is doing"
+      line={verifyToken ? 'Sign in to confirm your email' : 'Sign in to see how your child is doing'}
       below={
         <>
           <p className="text-center text-label text-ink-muted">

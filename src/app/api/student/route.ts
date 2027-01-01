@@ -49,7 +49,6 @@ export async function PATCH(req: Request) {
 
     const body = validateBody<{
       parentEmail?: string;
-      parentWhatsApp?: string;
       name?: string;
       displayName?: string;
       avatarColor?: string;
@@ -62,19 +61,20 @@ export async function PATCH(req: Request) {
       sessionLengthMins?: number;
       focusTopics?: unknown[];
       confidentTopics?: unknown[];
-      city?: string;
       preferredPracticeTime?: string;
       pin?: string;
       currentPin?: string;
     }>(rawBody, {
-      parentEmail: 'string?', parentWhatsApp: 'string?', name: 'string?',
+      parentEmail: 'string?', name: 'string?',
       displayName: 'string?', avatarColor: 'string?', hiddenFromLeaderboard: 'boolean?',
       grade: 'number?', examName: 'string?', examDate: 'string?', targetScore: 'number?',
       dailyGoalMins: 'number?', sessionLengthMins: 'number?',
       focusTopics: 'array?', confidentTopics: 'array?',
-      city: 'string?', preferredPracticeTime: 'string?', pin: 'string?', currentPin: 'string?',
+      preferredPracticeTime: 'string?', pin: 'string?', currentPin: 'string?',
     });
 
+    // Not accepted (CLAUDE.md rule 8: no phone number or location for a child):
+    // `parentWhatsApp` and `city` in a body are ignored. The columns stay.
     const data: Record<string, unknown> = {};
 
     // PIN update — must be exactly 4 digits. Clearing is NOT allowed: a PIN is
@@ -218,10 +218,6 @@ export async function PATCH(req: Request) {
       }
       data.parentEmail = email;
     }
-    if (typeof body.parentWhatsApp !== 'undefined') {
-      const wa = (body.parentWhatsApp ?? '').replace(/[^\d+\s-]/g, '').trim().slice(0, 20);
-      data.parentWhatsApp = wa || null;
-    }
     if (typeof body.name !== 'undefined') {
       const n = (body.name ?? '').trim().slice(0, 50);
       if (n) data.name = n;
@@ -264,7 +260,6 @@ export async function PATCH(req: Request) {
       const list = (body.confidentTopics ?? []).filter((t): t is string => typeof t === 'string').slice(0, 50).map((t) => t.slice(0, 50));
       data.confidentTopics = JSON.stringify(list);
     }
-    if (typeof body.city !== 'undefined') data.city = cleanStr(body.city ?? '', 100);
     if (typeof body.preferredPracticeTime !== 'undefined') data.preferredPracticeTime = cleanStr(body.preferredPracticeTime ?? '', 50);
 
     if (typeof body.displayName !== 'undefined') {

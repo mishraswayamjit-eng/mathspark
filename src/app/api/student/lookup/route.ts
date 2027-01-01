@@ -3,8 +3,14 @@ import { prisma } from '@/lib/db';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { logError } from '@/lib/logger';
 
+const TOO_MANY_LOOKUPS = 'Too many tries. Take a short break and try again in a few minutes.';
+
 // GET /api/student/lookup?email=parent@email.com
-// Used by student login page to find children for a given parent email
+// Used by student login page to find children for a given parent email.
+// Answers only what the "Who are you?" picker draws: { children: [{ id, name }] }.
+// An unknown email, a removed parent account and an email with no children all
+// get the same 200 `{ children: [] }`, so the route says nothing more about an
+// address than the list itself.
 export async function GET(req: Request) {
   try {
     // Dual-window anti-enumeration guard. The query is keyed by email but the
@@ -15,12 +21,18 @@ export async function GET(req: Request) {
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0] ?? 'unknown';
     if (!checkRateLimit(`lookup-burst:${ip}`, 3, 60_000) ||
         !checkRateLimit(`lookup:${ip}`, 10, 60 * 60_000)) {
-      return NextResponse.json({ error: 'Too many requests.' }, { status: 429 });
+      return NextResponse.json({ error: TOO_MANY_LOOKUPS }, { status: 429 });
     }
 
     const { searchParams } = new URL(req.url);
-    const email = searchParams.get('email')?.toLowerCase().trim();
+    const email = searchParams.get('email')?.toLowerCase().trim().slice(0, 254);
     if (!email) return NextResponse.json({ error: 'email required' }, { status: 400 });
+
+    // Per email too, whatever the IP: one address cannot be looked up again and
+    // again from many IPs. A parent fixing a typo looks up different addresses.
+    if (!checkRateLimit(`lookup-email:${email}`, 5, 10 * 60_000)) {
+      return NextResponse.json({ error: TOO_MANY_LOOKUPS }, { status: 429 });
+    }
 
     const [parent, byEmail] = await Promise.all([
       prisma.parent.findUnique({
