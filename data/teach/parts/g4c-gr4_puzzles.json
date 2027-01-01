@@ -1,0 +1,5093 @@
+{
+ "G4_C_PUZZLES_001": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Three boxes to fill with signs, so that the line comes to 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "18 □ 2 □ 11 □ 4 = 60",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Try minus plus divide first. That needs a division that is not a whole number here, so it cannot land on 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "18 − 2 + 11 ÷ 4"
+     },
+     {
+      "op": "strike",
+      "line": "t",
+      "target": {
+       "text": "18 − 2 + 11 ÷ 4"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Now try minus plus times. Which part do we work out first?",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "18 − 2 + 11 × 4"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2 + 11",
+      "11 × 4",
+      "18 − 2"
+     ],
+     "answer": 1,
+     "ifNot": "Times and divide come before plus and minus. So 11 times 4 goes first."
+    }
+   },
+   {
+    "say": "First, 11 times 4. So the line is now 18 minus 2 plus 44.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "18 − 2 + 11 × 4 = 18 − 2 + 44"
+     }
+    ]
+   },
+   {
+    "say": "Next, left to right. So the line is now 16 plus 44.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "18 − 2 + 44 = 16 + 44"
+     }
+    ]
+   },
+   {
+    "say": "And that comes to 60. That is the one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "18 − 2 + 11 × 4 = 60",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "60"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the signs are minus, plus, times. For box puzzles, test each set and follow the proper order every time."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_002": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Three boxes to fill with signs, so that the line comes to 23.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "14 □ 7 □ 2 □ 19 = 23",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Try plus times minus first. Done in the proper order, 14 plus 7 times 2 minus 19 comes to 9. Not 23.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "14 + 7 × 2 − 19"
+     },
+     {
+      "op": "write",
+      "id": "t1",
+      "text": "14 + 7 × 2 − 19 = 9"
+     },
+     {
+      "op": "strike",
+      "line": "t",
+      "target": {
+       "text": "14 + 7 × 2 − 19"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Now try divide times plus. Which part do we work out first?",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "14 ÷ 7 × 2 + 19"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7 × 2",
+      "2 + 19",
+      "14 ÷ 7"
+     ],
+     "answer": 2,
+     "ifNot": "Times and divide come before plus and minus. So 14 divided by 7 goes first."
+    }
+   },
+   {
+    "say": "First, 14 divided by 7. So the line is now 2 times 2 plus 19.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "14 ÷ 7 × 2 + 19 = 2 × 2 + 19"
+     }
+    ]
+   },
+   {
+    "say": "Next, left to right. So the line is now 4 plus 19.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "2 × 2 + 19 = 4 + 19"
+     }
+    ]
+   },
+   {
+    "say": "And that comes to 23. That is the one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "14 ÷ 7 × 2 + 19 = 23",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "23"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the signs are divided by, times, plus. For box puzzles, test each set and follow the proper order every time."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_003": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Three boxes to fill with signs, so that the line comes to 86.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "14 □ 2 □ 12 □ 2 = 86",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Try minus times plus first. That needs a division that is not a whole number here, so it cannot land on 86.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "14 − 2 × 12 + 2"
+     },
+     {
+      "op": "strike",
+      "line": "t",
+      "target": {
+       "text": "14 − 2 × 12 + 2"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Now try divide times plus. Which part do we work out first?",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "14 ÷ 2 × 12 + 2"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "14 ÷ 2",
+      "2 × 12",
+      "12 + 2"
+     ],
+     "answer": 0,
+     "ifNot": "Times and divide come before plus and minus. So 14 divided by 2 goes first."
+    }
+   },
+   {
+    "say": "First, 14 divided by 2. So the line is now 7 times 12 plus 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "14 ÷ 2 × 12 + 2 = 7 × 12 + 2"
+     }
+    ]
+   },
+   {
+    "say": "Next, left to right. So the line is now 84 plus 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "7 × 12 + 2 = 84 + 2"
+     }
+    ]
+   },
+   {
+    "say": "And that comes to 86. That is the one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "14 ÷ 2 × 12 + 2 = 86",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "86"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the signs are divided by, times, plus. For box puzzles, test each set and follow the proper order every time."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_004": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Three boxes to fill with signs, so that the line comes to 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "5 □ 5 □ 5 □ 3 = 15",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Try plus minus times first. That needs a division that is not a whole number here, so it cannot land on 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "5 + 5 − 5 × 3"
+     },
+     {
+      "op": "strike",
+      "line": "t",
+      "target": {
+       "text": "5 + 5 − 5 × 3"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Now try minus plus times. Which part do we work out first?",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "5 − 5 + 5 × 3"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5 − 5",
+      "5 + 5",
+      "5 × 3"
+     ],
+     "answer": 2,
+     "ifNot": "Times and divide come before plus and minus. So 5 times 3 goes first."
+    }
+   },
+   {
+    "say": "First, 5 times 3. So the line is now 5 minus 5 plus 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "5 − 5 + 5 × 3 = 5 − 5 + 15"
+     }
+    ]
+   },
+   {
+    "say": "Next, left to right. So the line is now 0 plus 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "5 − 5 + 15 = 0 + 15"
+     }
+    ]
+   },
+   {
+    "say": "And that comes to 15. That is the one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "5 − 5 + 5 × 3 = 15",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "15"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the signs are minus, plus, times. For box puzzles, test each set and follow the proper order every time."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_005": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Three boxes to fill with signs, so that the line comes to 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6 □ 3 □ 2 □ 8 = 4",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Try plus times divide first. That needs a division that is not a whole number here, so it cannot land on 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "6 + 3 × 2 ÷ 8"
+     },
+     {
+      "op": "strike",
+      "line": "t",
+      "target": {
+       "text": "6 + 3 × 2 ÷ 8"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Now try plus times minus. Which part do we work out first?",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "6 + 3 × 2 − 8"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6 + 3",
+      "2 − 8",
+      "3 × 2"
+     ],
+     "answer": 2,
+     "ifNot": "Times and divide come before plus and minus. So 3 times 2 goes first."
+    }
+   },
+   {
+    "say": "First, 3 times 2. So the line is now 6 plus 6 minus 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "6 + 3 × 2 − 8 = 6 + 6 − 8"
+     }
+    ]
+   },
+   {
+    "say": "Next, left to right. So the line is now 12 minus 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "6 + 6 − 8 = 12 − 8"
+     }
+    ]
+   },
+   {
+    "say": "And that comes to 4. That is the one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "6 + 3 × 2 − 8 = 4",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "4"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the signs are plus, times, minus. For box puzzles, test each set and follow the proper order every time."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_006": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Three boxes to fill with signs, so that the line comes to 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "7 □ 9 □ 9 □ 6 = 12",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Try times plus divide first. That needs a division that is not a whole number here, so it cannot land on 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "7 × 9 + 9 ÷ 6"
+     },
+     {
+      "op": "strike",
+      "line": "t",
+      "target": {
+       "text": "7 × 9 + 9 ÷ 6"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Now try minus divide plus. Which part do we work out first?",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "7 − 9 ÷ 9 + 6"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9 + 6",
+      "9 ÷ 9",
+      "7 − 9"
+     ],
+     "answer": 1,
+     "ifNot": "Times and divide come before plus and minus. So 9 divided by 9 goes first."
+    }
+   },
+   {
+    "say": "First, 9 divided by 9. So the line is now 7 minus 1 plus 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "7 − 9 ÷ 9 + 6 = 7 − 1 + 6"
+     }
+    ]
+   },
+   {
+    "say": "Next, left to right. So the line is now 6 plus 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "7 − 1 + 6 = 6 + 6"
+     }
+    ]
+   },
+   {
+    "say": "And that comes to 12. That is the one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7 − 9 ÷ 9 + 6 = 12",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "12"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the signs are minus, divided by, plus. For box puzzles, test each set and follow the proper order every time."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_007": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Three boxes to fill with signs, so that the line comes to 52.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6 □ 8 □ 11 □ 15 = 52",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Try times minus divide first. That needs a division that is not a whole number here, so it cannot land on 52.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "6 × 8 − 11 ÷ 15"
+     },
+     {
+      "op": "strike",
+      "line": "t",
+      "target": {
+       "text": "6 × 8 − 11 ÷ 15"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Now try times minus plus. Which part do we work out first?",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "6 × 8 − 11 + 15"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "8 − 11",
+      "11 + 15",
+      "6 × 8"
+     ],
+     "answer": 2,
+     "ifNot": "Times and divide come before plus and minus. So 6 times 8 goes first."
+    }
+   },
+   {
+    "say": "First, 6 times 8. So the line is now 48 minus 11 plus 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "6 × 8 − 11 + 15 = 48 − 11 + 15"
+     }
+    ]
+   },
+   {
+    "say": "Next, left to right. So the line is now 37 plus 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "48 − 11 + 15 = 37 + 15"
+     }
+    ]
+   },
+   {
+    "say": "And that comes to 52. That is the one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "6 × 8 − 11 + 15 = 52",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "52"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the signs are times, minus, plus. For box puzzles, test each set and follow the proper order every time."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_008": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "In a magic square, every row, every column and both diagonals add up to the same total. We must find X.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Magic square.  X = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We need the magic total first. Which line has all three numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the last column",
+      "none of them",
+      "the middle column"
+     ],
+     "answer": 2,
+     "ifNot": "The middle column shows 6, 14 and 22, with no letters. So it gives the total."
+    }
+   },
+   {
+    "say": "6 plus 14 plus 22 is 42. So every line adds up to 42.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "6 + 14 + 22 = 42"
+     },
+     {
+      "op": "write",
+      "id": "tl",
+      "text": "every line = 42",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "X sits in the last column, with 10 and 12. Those three must make 42 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "xl",
+      "text": "X + 10 + 12 = 42",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So X is 42 take away 10, take away 12. What is X?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "22",
+      "20",
+      "32"
+     ],
+     "answer": 1,
+     "ifNot": "42 take away 10 is 32, and take away 12 more leaves 20."
+    }
+   },
+   {
+    "say": "42 take away 10 is 32. Take away 12 more and we reach 20. So X is 20.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "42 − 10 − 12 = 20",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "20"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 20 plus 10 plus 12 is 42. It makes the magic total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "20 + 10 + 12 = 42"
+     }
+    ]
+   },
+   {
+    "say": "In a magic square, find the total from a full line first. Then each missing number is the total take away the other two."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_009": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "In a magic square, every row, every column and both diagonals add up to the same total. We must find X.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Magic square.  X = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We need the magic total first. Which line has all three numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "none of them",
+      "the middle row",
+      "the diagonal"
+     ],
+     "answer": 1,
+     "ifNot": "The middle row shows 26, 34 and 42, with no letters. So it gives the total."
+    }
+   },
+   {
+    "say": "26 plus 34 plus 42 is 102. So every line adds up to 102.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "26 + 34 + 42 = 102"
+     },
+     {
+      "op": "write",
+      "id": "tl",
+      "text": "every line = 102",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "X sits in the diagonal, with 34 and 38. Those three must make 102 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "xl",
+      "text": "X + 34 + 38 = 102",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So X is 102 take away 34, take away 38. What is X?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "30",
+      "68",
+      "72"
+     ],
+     "answer": 0,
+     "ifNot": "102 take away 34 is 68, and take away 38 more leaves 30."
+    }
+   },
+   {
+    "say": "102 take away 34 is 68. Take away 38 more and we reach 30. So X is 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "102 − 34 − 38 = 30",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "30"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 30 plus 34 plus 38 is 102. It makes the magic total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "30 + 34 + 38 = 102"
+     }
+    ]
+   },
+   {
+    "say": "In a magic square, find the total from a full line first. Then each missing number is the total take away the other two."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_010": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "In a magic square, every row, every column and both diagonals add up to the same total. We must find X.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Magic square.  X = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We need the magic total first. Which line has all three numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the top row",
+      "the last column",
+      "none of them"
+     ],
+     "answer": 0,
+     "ifNot": "The top row shows 17, 12 and 13, with no letters. So it gives the total."
+    }
+   },
+   {
+    "say": "17 plus 12 plus 13 is 42. So every line adds up to 42.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "17 + 12 + 13 = 42"
+     },
+     {
+      "op": "write",
+      "id": "tl",
+      "text": "every line = 42",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "X sits in the last column, with 13 and 11. Those three must make 42 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "xl",
+      "text": "X + 13 + 11 = 42",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So X is 42 take away 13, take away 11. What is X?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "29",
+      "24",
+      "18"
+     ],
+     "answer": 2,
+     "ifNot": "42 take away 13 is 29, and take away 11 more leaves 18."
+    }
+   },
+   {
+    "say": "42 take away 13 is 29. Take away 11 more and we reach 18. So X is 18.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "42 − 13 − 11 = 18",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "18"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 18 plus 13 plus 11 is 42. It makes the magic total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "18 + 13 + 11 = 42"
+     }
+    ]
+   },
+   {
+    "say": "In a magic square, find the total from a full line first. Then each missing number is the total take away the other two."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_011": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "In a magic square, every row, every column and both diagonals add up to the same total. We must find X.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Magic square.  X = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We need the magic total first. Which line has all three numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "none of them",
+      "the diagonal"
+     ],
+     "answer": 1,
+     "ifNot": "The diagonal shows 26, 22 and 18, with no letters. So it gives the total."
+    }
+   },
+   {
+    "say": "26 plus 22 plus 18 is 66. So every line adds up to 66.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "26 + 22 + 18 = 66"
+     },
+     {
+      "op": "write",
+      "id": "tl",
+      "text": "every line = 66",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "X sits in the diagonal, with 22 and 34. Those three must make 66 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "xl",
+      "text": "X + 22 + 34 = 66",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So X is 66 take away 22, take away 34. What is X?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10",
+      "44",
+      "56"
+     ],
+     "answer": 0,
+     "ifNot": "66 take away 22 is 44, and take away 34 more leaves 10."
+    }
+   },
+   {
+    "say": "66 take away 22 is 44. Take away 34 more and we reach 10. So X is 10.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "66 − 22 − 34 = 10",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "10"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 10 plus 22 plus 34 is 66. It makes the magic total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "10 + 22 + 34 = 66"
+     }
+    ]
+   },
+   {
+    "say": "In a magic square, find the total from a full line first. Then each missing number is the total take away the other two."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_012": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "In a magic square, every row, every column and both diagonals add up to the same total. We must find X.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Magic square.  X = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We need the magic total first. Which line has all three numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the diagonal",
+      "the first column",
+      "none of them"
+     ],
+     "answer": 0,
+     "ifNot": "The diagonal shows 13, 10 and 7, with no letters. So it gives the total."
+    }
+   },
+   {
+    "say": "13 plus 10 plus 7 is 30. So every line adds up to 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "13 + 10 + 7 = 30"
+     },
+     {
+      "op": "write",
+      "id": "tl",
+      "text": "every line = 30",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "X sits in the first column, with 9 and 7. Those three must make 30 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "xl",
+      "text": "X + 9 + 7 = 30",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So X is 30 take away 9, take away 7. What is X?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "16",
+      "14",
+      "21"
+     ],
+     "answer": 1,
+     "ifNot": "30 take away 9 is 21, and take away 7 more leaves 14."
+    }
+   },
+   {
+    "say": "30 take away 9 is 21. Take away 7 more and we reach 14. So X is 14.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "30 − 9 − 7 = 14",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "14"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 14 plus 9 plus 7 is 30. It makes the magic total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "14 + 9 + 7 = 30"
+     }
+    ]
+   },
+   {
+    "say": "In a magic square, find the total from a full line first. Then each missing number is the total take away the other two."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_013": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "In a magic square, every row, every column and both diagonals add up to the same total. We must find X.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Magic square.  X = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We need the magic total first. Which line has all three numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the top row",
+      "the last column",
+      "none of them"
+     ],
+     "answer": 0,
+     "ifNot": "The top row shows 32, 17 and 20, with no letters. So it gives the total."
+    }
+   },
+   {
+    "say": "32 plus 17 plus 20 is 69. So every line adds up to 69.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "32 + 17 + 20 = 69"
+     },
+     {
+      "op": "write",
+      "id": "tl",
+      "text": "every line = 69",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "X sits in the last column, with 20 and 14. Those three must make 69 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "xl",
+      "text": "X + 20 + 14 = 69",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So X is 69 take away 20, take away 14. What is X?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "34",
+      "35",
+      "49"
+     ],
+     "answer": 1,
+     "ifNot": "69 take away 20 is 49, and take away 14 more leaves 35."
+    }
+   },
+   {
+    "say": "69 take away 20 is 49. Take away 14 more and we reach 35. So X is 35.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "69 − 20 − 14 = 35",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "35"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 35 plus 20 plus 14 is 69. It makes the magic total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "35 + 20 + 14 = 69"
+     }
+    ]
+   },
+   {
+    "say": "In a magic square, find the total from a full line first. Then each missing number is the total take away the other two."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_014": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "In a magic square, every row, every column and both diagonals add up to the same total. We must find X.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Magic square.  X = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We need the magic total first. Which line has all three numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the diagonal",
+      "the middle column",
+      "none of them"
+     ],
+     "answer": 0,
+     "ifNot": "The diagonal shows 10, 16 and 22, with no letters. So it gives the total."
+    }
+   },
+   {
+    "say": "10 plus 16 plus 22 is 48. So every line adds up to 48.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "10 + 16 + 22 = 48"
+     },
+     {
+      "op": "write",
+      "id": "tl",
+      "text": "every line = 48",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "X sits in the middle column, with 16 and 8. Those three must make 48 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "xl",
+      "text": "X + 16 + 8 = 48",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So X is 48 take away 16, take away 8. What is X?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "32",
+      "24"
+     ],
+     "answer": 1,
+     "ifNot": "48 take away 16 is 32, and take away 8 more leaves 24."
+    }
+   },
+   {
+    "say": "48 take away 16 is 32. Take away 8 more and we reach 24. So X is 24.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "48 − 16 − 8 = 24",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "24"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 24 plus 16 plus 8 is 48. It makes the magic total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "24 + 16 + 8 = 48"
+     }
+    ]
+   },
+   {
+    "say": "In a magic square, find the total from a full line first. Then each missing number is the total take away the other two."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_015": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "In a magic square, every row, every column and both diagonals add up to the same total. We must find X.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Magic square.  X = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We need the magic total first. Which line has all three numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "none of them",
+      "the top row",
+      "the diagonal"
+     ],
+     "answer": 1,
+     "ifNot": "The top row shows 20, 22 and 12, with no letters. So it gives the total."
+    }
+   },
+   {
+    "say": "20 plus 22 plus 12 is 54. So every line adds up to 54.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "20 + 22 + 12 = 54"
+     },
+     {
+      "op": "write",
+      "id": "tl",
+      "text": "every line = 54",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "X sits in the diagonal, with 12 and 18. Those three must make 54 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "xl",
+      "text": "X + 12 + 18 = 54",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So X is 54 take away 12, take away 18. What is X?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "24",
+      "42",
+      "30"
+     ],
+     "answer": 0,
+     "ifNot": "54 take away 12 is 42, and take away 18 more leaves 24."
+    }
+   },
+   {
+    "say": "54 take away 12 is 42. Take away 18 more and we reach 24. So X is 24.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "54 − 12 − 18 = 24",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "24"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 24 plus 12 plus 18 is 54. It makes the magic total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "24 + 12 + 18 = 54"
+     }
+    ]
+   },
+   {
+    "say": "In a magic square, find the total from a full line first. Then each missing number is the total take away the other two."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_016": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Every line of this magic square adds up to 18. We must find X, in a corner.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Every line = 18.  X = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Here is a fact about every 3 by 3 magic square: the centre number is the total divided by 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "centre = total ÷ 3",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So what is the centre, Y?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9",
+      "6",
+      "12"
+     ],
+     "answer": 1,
+     "ifNot": "18 divided by 3 is 6."
+    }
+   },
+   {
+    "say": "18 divided by 3 is 6. So Y is 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "y",
+      "text": "18 ÷ 3 = 6"
+     }
+    ]
+   },
+   {
+    "say": "X is on a diagonal with Y and 7. The diagonal must make 18.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "X + 6 + 7 = 18",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "18 take away 6 is 12. Take away 7 more and we reach 5. So X is 5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "18 − 6 − 7 = 5",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "5"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 5 plus 6 plus 7 is 18.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "5 + 6 + 7 = 18"
+     }
+    ]
+   },
+   {
+    "say": "Remember the centre fact: total divided by 3. Then any line through the centre gives the missing number."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_017": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Every line of this magic square adds up to 60. We must find X, in a corner.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Every line = 60.  X = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Here is a fact about every 3 by 3 magic square: the centre number is the total divided by 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "centre = total ÷ 3",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So what is the centre, Y?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "30",
+      "20",
+      "40"
+     ],
+     "answer": 1,
+     "ifNot": "60 divided by 3 is 20."
+    }
+   },
+   {
+    "say": "60 divided by 3 is 20. So Y is 20.",
+    "board": [
+     {
+      "op": "write",
+      "id": "y",
+      "text": "60 ÷ 3 = 20"
+     }
+    ]
+   },
+   {
+    "say": "X is on a diagonal with Y and 11. The diagonal must make 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "X + 20 + 11 = 60",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "60 take away 20 is 40. Take away 11 more and we reach 29. So X is 29.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "60 − 20 − 11 = 29",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "29"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 29 plus 20 plus 11 is 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "29 + 20 + 11 = 60"
+     }
+    ]
+   },
+   {
+    "say": "Remember the centre fact: total divided by 3. Then any line through the centre gives the missing number."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_018": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Every line of this magic square adds up to 30. We must find X, in a corner.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Every line = 30.  X = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Here is a fact about every 3 by 3 magic square: the centre number is the total divided by 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "centre = total ÷ 3",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So what is the centre, Y?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "20",
+      "15",
+      "10"
+     ],
+     "answer": 2,
+     "ifNot": "30 divided by 3 is 10."
+    }
+   },
+   {
+    "say": "30 divided by 3 is 10. So Y is 10.",
+    "board": [
+     {
+      "op": "write",
+      "id": "y",
+      "text": "30 ÷ 3 = 10"
+     }
+    ]
+   },
+   {
+    "say": "X is on a diagonal with Y and 12. The diagonal must make 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "X + 10 + 12 = 30",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "30 take away 10 is 20. Take away 12 more and we reach 8. So X is 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "30 − 10 − 12 = 8",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 8 plus 10 plus 12 is 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "8 + 10 + 12 = 30"
+     }
+    ]
+   },
+   {
+    "say": "Remember the centre fact: total divided by 3. Then any line through the centre gives the missing number."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_019": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Every line of this magic square adds up to 75. We must find X, in a corner.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Every line = 75.  X = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Here is a fact about every 3 by 3 magic square: the centre number is the total divided by 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "centre = total ÷ 3",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So what is the centre, Y?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "25",
+      "50",
+      "28"
+     ],
+     "answer": 0,
+     "ifNot": "75 divided by 3 is 25."
+    }
+   },
+   {
+    "say": "75 divided by 3 is 25. So Y is 25.",
+    "board": [
+     {
+      "op": "write",
+      "id": "y",
+      "text": "75 ÷ 3 = 25"
+     }
+    ]
+   },
+   {
+    "say": "X is on a diagonal with Y and 28. The diagonal must make 75.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "X + 25 + 28 = 75",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "75 take away 25 is 50. Take away 28 more and we reach 22. So X is 22.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "75 − 25 − 28 = 22",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "22"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 22 plus 25 plus 28 is 75.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "22 + 25 + 28 = 75"
+     }
+    ]
+   },
+   {
+    "say": "Remember the centre fact: total divided by 3. Then any line through the centre gives the missing number."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_020": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A square of numbers. Each column follows the same rule, going down. We must find Z, at the bottom of the third column.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Each column follows the same rule.  Z = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The first column is 14, 2 and 256. The second is 5, 2 and 49. Which rule works for both columns?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "times each by itself, then add",
+      "add, then times itself",
+      "take away, then times itself"
+     ],
+     "answer": 1,
+     "ifNot": "Test it: 14 plus 2 times 14 plus 2 equals 256, and 5 plus 2 times 5 plus 2 equals 49. Only this rule fits both."
+    }
+   },
+   {
+    "say": "Let's test it. The first column works, and so does the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "(14 + 2) × (14 + 2) = 256"
+     },
+     {
+      "op": "write",
+      "id": "r2",
+      "text": "(5 + 2) × (5 + 2) = 49"
+     }
+    ]
+   },
+   {
+    "say": "A rule must work every time, and it does. Now the third column: 11 and 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r3",
+      "text": "rule: add, then times itself",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So Z is (11 plus 2) times (11 plus 2). Work it out, one step at a time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(11 + 2) × (11 + 2) = 169",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "169"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So Z is 169. Find a rule in one complete column, test it on another, and only then use it on the column with the gap."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_021": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A square of numbers. Each column follows the same rule, going down. We must find Z, at the bottom of the third column.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Each column follows the same rule.  Z = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The first column is 7, 3 and 16. The second is 6, 4 and 4. Which rule works for both columns?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take away, then times itself",
+      "add, then times itself",
+      "times each by itself, then add"
+     ],
+     "answer": 0,
+     "ifNot": "Test it: 7 minus 3 times 7 minus 3 equals 16, and 6 minus 4 times 6 minus 4 equals 4. Only this rule fits both."
+    }
+   },
+   {
+    "say": "Let's test it. The first column works, and so does the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "(7 − 3) × (7 − 3) = 16"
+     },
+     {
+      "op": "write",
+      "id": "r2",
+      "text": "(6 − 4) × (6 − 4) = 4"
+     }
+    ]
+   },
+   {
+    "say": "A rule must work every time, and it does. Now the third column: 12 and 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r3",
+      "text": "rule: take away, then times itself",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So Z is (12 minus 8) times (12 minus 8). Work it out, one step at a time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(12 − 8) × (12 − 8) = 16",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "16"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So Z is 16. Find a rule in one complete column, test it on another, and only then use it on the column with the gap."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_022": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A square of numbers. Each column follows the same rule, going down. We must find Z, at the bottom of the third column.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Each column follows the same rule.  Z = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The first column is 13, 9 and 250. The second is 4, 7 and 65. Which rule works for both columns?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add, then times itself",
+      "take away, then times itself",
+      "times each by itself, then add"
+     ],
+     "answer": 2,
+     "ifNot": "Test it: 13 times 13 plus 9 times 9 equals 250, and 4 times 4 plus 7 times 7 equals 65. Only this rule fits both."
+    }
+   },
+   {
+    "say": "Let's test it. The first column works, and so does the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "13 × 13 + 9 × 9 = 250"
+     },
+     {
+      "op": "write",
+      "id": "r2",
+      "text": "4 × 4 + 7 × 7 = 65"
+     }
+    ]
+   },
+   {
+    "say": "A rule must work every time, and it does. Now the third column: 3 and 5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r3",
+      "text": "rule: times each by itself, then add",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So Z is 3 times 3 plus 5 times 5. Work it out, one step at a time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "3 × 3 + 5 × 5 = 34",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "34"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So Z is 34. Find a rule in one complete column, test it on another, and only then use it on the column with the gap."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_023": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A square of numbers. Each column follows the same rule, going down. We must find Z, at the bottom of the third column.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Each column follows the same rule.  Z = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The first column is 13, 8 and 125. The second is 10, 3 and 43. Which rule works for both columns?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add, then times itself",
+      "take away, then times itself",
+      "multiply, then add both"
+     ],
+     "answer": 2,
+     "ifNot": "Test it: 13 times 8 plus 13 plus 8 equals 125, and 10 times 3 plus 10 plus 3 equals 43. Only this rule fits both."
+    }
+   },
+   {
+    "say": "Let's test it. The first column works, and so does the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "13 × 8 + 13 + 8 = 125"
+     },
+     {
+      "op": "write",
+      "id": "r2",
+      "text": "10 × 3 + 10 + 3 = 43"
+     }
+    ]
+   },
+   {
+    "say": "A rule must work every time, and it does. Now the third column: 15 and 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r3",
+      "text": "rule: multiply, then add both",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So Z is 15 times 2 plus 15 plus 2. Work it out, one step at a time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "15 × 2 + 15 + 2 = 47",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "47"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So Z is 47. Find a rule in one complete column, test it on another, and only then use it on the column with the gap."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_024": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A square of numbers. Each column follows the same rule, going down. We must find Z, at the bottom of the third column.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Each column follows the same rule.  Z = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The first column is 15, 2 and 289. The second is 3, 3 and 36. Which rule works for both columns?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "times each by itself, then add",
+      "add, then times itself",
+      "take away, then times itself"
+     ],
+     "answer": 1,
+     "ifNot": "Test it: 15 plus 2 times 15 plus 2 equals 289, and 3 plus 3 times 3 plus 3 equals 36. Only this rule fits both."
+    }
+   },
+   {
+    "say": "Let's test it. The first column works, and so does the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "(15 + 2) × (15 + 2) = 289"
+     },
+     {
+      "op": "write",
+      "id": "r2",
+      "text": "(3 + 3) × (3 + 3) = 36"
+     }
+    ]
+   },
+   {
+    "say": "A rule must work every time, and it does. Now the third column: 12 and 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r3",
+      "text": "rule: add, then times itself",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So Z is (12 plus 2) times (12 plus 2). Work it out, one step at a time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(12 + 2) × (12 + 2) = 196",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "196"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So Z is 196. Find a rule in one complete column, test it on another, and only then use it on the column with the gap."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_025": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A square of numbers. Each column follows the same rule, going down. We must find Z, at the bottom of the third column.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Each column follows the same rule.  Z = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The first column is 14, 3 and 121. The second is 5, 1 and 16. Which rule works for both columns?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "times each by itself, then add",
+      "take away, then times itself",
+      "add, then times itself"
+     ],
+     "answer": 1,
+     "ifNot": "Test it: 14 minus 3 times 14 minus 3 equals 121, and 5 minus 1 times 5 minus 1 equals 16. Only this rule fits both."
+    }
+   },
+   {
+    "say": "Let's test it. The first column works, and so does the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "(14 − 3) × (14 − 3) = 121"
+     },
+     {
+      "op": "write",
+      "id": "r2",
+      "text": "(5 − 1) × (5 − 1) = 16"
+     }
+    ]
+   },
+   {
+    "say": "A rule must work every time, and it does. Now the third column: 8 and 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r3",
+      "text": "rule: take away, then times itself",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So Z is (8 minus 2) times (8 minus 2). Work it out, one step at a time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(8 − 2) × (8 − 2) = 36",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "36"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So Z is 36. Find a rule in one complete column, test it on another, and only then use it on the column with the gap."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_026": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A square of numbers. Each column follows the same rule, going down. We must find Z, at the bottom of the third column.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Each column follows the same rule.  Z = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The first column is 15, 9 and 306. The second is 10, 8 and 164. Which rule works for both columns?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add, then times itself",
+      "take away, then times itself",
+      "times each by itself, then add"
+     ],
+     "answer": 2,
+     "ifNot": "Test it: 15 times 15 plus 9 times 9 equals 306, and 10 times 10 plus 8 times 8 equals 164. Only this rule fits both."
+    }
+   },
+   {
+    "say": "Let's test it. The first column works, and so does the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r1",
+      "text": "15 × 15 + 9 × 9 = 306"
+     },
+     {
+      "op": "write",
+      "id": "r2",
+      "text": "10 × 10 + 8 × 8 = 164"
+     }
+    ]
+   },
+   {
+    "say": "A rule must work every time, and it does. Now the third column: 6 and 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "r3",
+      "text": "rule: times each by itself, then add",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So Z is 6 times 6 plus 3 times 3. Work it out, one step at a time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "6 × 6 + 3 × 3 = 45",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "45"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So Z is 45. Find a rule in one complete column, test it on another, and only then use it on the column with the gap."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_027": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Riya is 9th from the front and 18th from the back. How many are in the queue altogether?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Riya: 9th from the front, 18th from the back",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "From the front, there are 9 up to and including Riya. From the back, there are 18, again including Riya.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "9 + 18 = 27"
+     }
+    ]
+   },
+   {
+    "say": "Adding gives 27. But is that the number in the queue?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, add 1 more",
+      "no, Riya is counted twice",
+      "yes, it is 27"
+     ],
+     "answer": 1,
+     "ifNot": "Riya is in both counts, once from each end. So 27 counts Riya twice."
+    }
+   },
+   {
+    "say": "Riya was counted twice, so we take 1 away.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "9 + 18 − 1 = 26",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "26"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with a small line: 3rd from the front and 2nd from the back. That is 3 plus 2 minus 1, which is 4. Draw it: it works.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "3 + 2 − 1 = 4"
+     }
+    ]
+   },
+   {
+    "say": "So there are 26 in the queue. When a place is counted from both ends, add the two places and take away 1."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_028": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "There are 68 in the queue. Arjun is 11th from the front and Anaya is 17th from the back. How many are between them?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "68 in all.  Arjun: 11th from front.  Anaya: 17th from back.",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "From the front, Arjun and those before make 11 places. From the back, Anaya and those after make 17 places.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "front end: 11 places",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "b",
+      "text": "back end: 17 places",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Who is left once we take both groups away?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "everyone",
+      "Arjun and Anaya",
+      "only those between them"
+     ],
+     "answer": 2,
+     "ifNot": "The two groups include Arjun and Anaya themselves. What is left is only those between them."
+    }
+   },
+   {
+    "say": "So we take both groups away from 68.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "68 − 11 − 17 = 40",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "40"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 11 plus 40 plus 17 is 68. Every place is counted once.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "11 + 40 + 17 = 68"
+     }
+    ]
+   },
+   {
+    "say": "So 40 are between them. Count each end group including the person named, and take both from the total."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_029": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Meera is 7th from the top, Rohan is 12th from the bottom, and 10 are between them. How many are in the class?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Meera: 7th from top.  10 between.  Rohan: 12th from bottom.",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Split the class into three parts: 7 up to Meera, 10 between, and 12 from Rohan to the bottom.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "parts: 7, 10, 12",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Is anyone counted twice here?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "yes, take 2 away",
+      "no, each part is separate",
+      "yes, take 1 away"
+     ],
+     "answer": 1,
+     "ifNot": "Meera is only in the first part and Rohan only in the last. Nobody is in two parts."
+    }
+   },
+   {
+    "say": "So we just add the three parts.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7 + 10 + 12 = 29",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "29"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check from the top: Meera is number 7, so Rohan is number 7 plus 10 plus 1, which is 18. From the bottom that makes Rohan 12th. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "7 + 10 + 1 = 18"
+     }
+    ]
+   },
+   {
+    "say": "So there are 29 in the class. Draw the line in parts and make sure nobody is counted twice."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_030": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Kabir is 17th from the left and 30th from the right. How many are in the row altogether?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Kabir: 17th from the left, 30th from the right",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "From the left, there are 17 up to and including Kabir. From the right, there are 30, again including Kabir.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "17 + 30 = 47"
+     }
+    ]
+   },
+   {
+    "say": "Adding gives 47. But is that the number in the row?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "yes, it is 47",
+      "no, add 1 more",
+      "no, Kabir is counted twice"
+     ],
+     "answer": 2,
+     "ifNot": "Kabir is in both counts, once from each end. So 47 counts Kabir twice."
+    }
+   },
+   {
+    "say": "Kabir was counted twice, so we take 1 away.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "17 + 30 − 1 = 46",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "46"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with a small line: 3rd from the front and 2nd from the back. That is 3 plus 2 minus 1, which is 4. Draw it: it works.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "3 + 2 − 1 = 4"
+     }
+    ]
+   },
+   {
+    "say": "So there are 46 in the row. When a place is counted from both ends, add the two places and take away 1."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_031": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "There are 36 in the class. Isha is 6th from the top and Vihaan is 22nd from the bottom. How many are between them?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "36 in all.  Isha: 6th from top.  Vihaan: 22nd from bottom.",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "From the top, Isha and those before make 6 places. From the bottom, Vihaan and those after make 22 places.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "top end: 6 places",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "b",
+      "text": "bottom end: 22 places",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Who is left once we take both groups away?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "Isha and Vihaan",
+      "only those between them",
+      "everyone"
+     ],
+     "answer": 1,
+     "ifNot": "The two groups include Isha and Vihaan themselves. What is left is only those between them."
+    }
+   },
+   {
+    "say": "So we take both groups away from 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "36 − 6 − 22 = 8",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 6 plus 8 plus 22 is 36. Every place is counted once.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "6 + 8 + 22 = 36"
+     }
+    ]
+   },
+   {
+    "say": "So 8 are between them. Count each end group including the person named, and take both from the total."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_032": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Dev is 21st from the top, Tara is 17th from the bottom, and 7 are between them. How many are in the class?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Dev: 21st from top.  7 between.  Tara: 17th from bottom.",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Split the class into three parts: 21 up to Dev, 7 between, and 17 from Tara to the bottom.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "parts: 21, 7, 17",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Is anyone counted twice here?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "yes, take 1 away",
+      "yes, take 2 away",
+      "no, each part is separate"
+     ],
+     "answer": 2,
+     "ifNot": "Dev is only in the first part and Tara only in the last. Nobody is in two parts."
+    }
+   },
+   {
+    "say": "So we just add the three parts.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "21 + 7 + 17 = 45",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "45"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check from the top: Dev is number 21, so Tara is number 21 plus 7 plus 1, which is 29. From the bottom that makes Tara 17th. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "21 + 7 + 1 = 29"
+     }
+    ]
+   },
+   {
+    "say": "So there are 45 in the class. Draw the line in parts and make sure nobody is counted twice."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_033": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Anaya is 27th from the front and 28th from the back. How many are in the queue altogether?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Anaya: 27th from the front, 28th from the back",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "From the front, there are 27 up to and including Anaya. From the back, there are 28, again including Anaya.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "27 + 28 = 55"
+     }
+    ]
+   },
+   {
+    "say": "Adding gives 55. But is that the number in the queue?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, Anaya is counted twice",
+      "yes, it is 55",
+      "no, add 1 more"
+     ],
+     "answer": 0,
+     "ifNot": "Anaya is in both counts, once from each end. So 55 counts Anaya twice."
+    }
+   },
+   {
+    "say": "Anaya was counted twice, so we take 1 away.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "27 + 28 − 1 = 54",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "54"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with a small line: 3rd from the front and 2nd from the back. That is 3 plus 2 minus 1, which is 4. Draw it: it works.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "3 + 2 − 1 = 4"
+     }
+    ]
+   },
+   {
+    "say": "So there are 54 in the queue. When a place is counted from both ends, add the two places and take away 1."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_034": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "There are 69 in the queue. Rohan is 16th from the front and Riya is 8th from the back. How many are between them?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "69 in all.  Rohan: 16th from front.  Riya: 8th from back.",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "From the front, Rohan and those before make 16 places. From the back, Riya and those after make 8 places.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "front end: 16 places",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "b",
+      "text": "back end: 8 places",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Who is left once we take both groups away?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "only those between them",
+      "everyone",
+      "Rohan and Riya"
+     ],
+     "answer": 0,
+     "ifNot": "The two groups include Rohan and Riya themselves. What is left is only those between them."
+    }
+   },
+   {
+    "say": "So we take both groups away from 69.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "69 − 16 − 8 = 45",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "45"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 16 plus 45 plus 8 is 69. Every place is counted once.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "16 + 45 + 8 = 69"
+     }
+    ]
+   },
+   {
+    "say": "So 45 are between them. Count each end group including the person named, and take both from the total."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_035": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here are the facts. Each of them likes at least one of the two: 43 like cricket and 32 like football. How many like both?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Cricket: 43. Football: 32. Total: 56. Both = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's add the two groups. 43 plus 32 is 75.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "43 + 32 = 75"
+     }
+    ]
+   },
+   {
+    "say": "But there are only 56 children! Why did we get 75?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the groups are equal",
+      "some were counted twice",
+      "someone was left out"
+     ],
+     "answer": 1,
+     "ifNot": "Everyone who does both was counted once in each group. That makes the count too big."
+    }
+   },
+   {
+    "say": "Everyone who does both was counted once with cricket and once again with football. So the extra is exactly those who do both."
+   },
+   {
+    "say": "43 plus 32, take away 56, is 19. So 19 do both.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "43 + 32 − 56 = 19",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "19"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check. Only cricket: 43 take away 19 is 24. Only football: 32 take away 19 is 13. Together with the 19 who do both, that makes 56.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "43 − 19 = 24"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "32 − 19 = 13"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "24 + 19 + 13 = 56"
+     }
+    ]
+   },
+   {
+    "say": "When two groups overlap, adding them counts the overlap twice. Compare with the real total to find it."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_036": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here are the facts. Everyone is in at least one. How many students are in the group?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Maths: 22. Art: 13. Both: 7. Total = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Adding the two groups gives 22 plus 13, which is 35.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "22 + 13 = 35"
+     }
+    ]
+   },
+   {
+    "say": "But is 35 the number of students?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, add 7 more",
+      "no, 7 were counted twice",
+      "yes"
+     ],
+     "answer": 1,
+     "ifNot": "The 7 who do both are in the Maths group and in the Art group. They were counted twice."
+    }
+   },
+   {
+    "say": "So we take the 7 away once.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "22 + 13 − 7 = 28",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "28"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check. Only Maths: 22 take away 7 is 15. Only Art: 13 take away 7 is 6. Together with the 7 who do both, that makes 28.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "22 − 7 = 15"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "13 − 7 = 6"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "15 + 7 + 6 = 28"
+     }
+    ]
+   },
+   {
+    "say": "When two groups overlap, adding them counts the overlap twice. Compare with the real total to find it."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_037": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here are the facts. 24 have a cat, 30 have a dog, and 4 have neither. How many have both?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Cat: 24. Dog: 30. Total: 52. Neither: 4. Both = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "4 do neither, so they are in no group. The rest do at least one: 52 take away 4 is 48.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "52 − 4 = 48"
+     }
+    ]
+   },
+   {
+    "say": "The two groups add up to 24 plus 30, which is 54. That is more than 48. Why?",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "24 + 30 = 54"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "someone was left out",
+      "the 4 were added",
+      "those who do both are counted twice"
+     ],
+     "answer": 2,
+     "ifNot": "Those who do both sit in both groups, so they were counted twice."
+    }
+   },
+   {
+    "say": "So the extra is those who do both. In one line: the two groups, plus those doing neither, take away everyone.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "24 + 30 + 4 − 52 = 6",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "6"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check. Only cat: 24 take away 6 is 18. Only dog: 30 take away 6 is 24. Together with the 6 who do both and the 4 who do neither, that makes 52.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "24 − 6 = 18"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "30 − 6 = 24"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "18 + 6 + 24 + 4 = 52"
+     }
+    ]
+   },
+   {
+    "say": "When two groups overlap, adding them counts the overlap twice. Compare with the real total to find it."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_038": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here are the facts. Each of them reads at least one of the two: 37 read Hindi and 24 read English. How many read both?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Hindi: 37. English: 24. Total: 47. Both = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's add the two groups. 37 plus 24 is 61.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "37 + 24 = 61"
+     }
+    ]
+   },
+   {
+    "say": "But there are only 47 people! Why did we get 61?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "some were counted twice",
+      "someone was left out",
+      "the groups are equal"
+     ],
+     "answer": 0,
+     "ifNot": "Everyone who does both was counted once in each group. That makes the count too big."
+    }
+   },
+   {
+    "say": "Everyone who does both was counted once with Hindi and once again with English. So the extra is exactly those who do both."
+   },
+   {
+    "say": "37 plus 24, take away 47, is 14. So 14 do both.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "37 + 24 − 47 = 14",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "14"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check. Only Hindi: 37 take away 14 is 23. Only English: 24 take away 14 is 10. Together with the 14 who do both, that makes 47.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "37 − 14 = 23"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "24 − 14 = 10"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "23 + 14 + 10 = 47"
+     }
+    ]
+   },
+   {
+    "say": "When two groups overlap, adding them counts the overlap twice. Compare with the real total to find it."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_039": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here are the facts. Everyone plays at least one. How many children are in the group?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Flute: 27. Tabla: 23. Both: 8. Total = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Adding the two groups gives 27 plus 23, which is 50.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "27 + 23 = 50"
+     }
+    ]
+   },
+   {
+    "say": "But is 50 the number of children?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, add 8 more",
+      "no, 8 were counted twice",
+      "yes"
+     ],
+     "answer": 1,
+     "ifNot": "The 8 who do both are in the flute group and in the tabla group. They were counted twice."
+    }
+   },
+   {
+    "say": "So we take the 8 away once.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "27 + 23 − 8 = 42",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "42"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check. Only flute: 27 take away 8 is 19. Only tabla: 23 take away 8 is 15. Together with the 8 who do both, that makes 42.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "27 − 8 = 19"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "23 − 8 = 15"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "19 + 8 + 15 = 42"
+     }
+    ]
+   },
+   {
+    "say": "When two groups overlap, adding them counts the overlap twice. Compare with the real total to find it."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_040": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here are the facts. 25 like cricket, 27 like football, and 12 like neither. How many like both?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Cricket: 25. Football: 27. Total: 52. Neither: 12. Both = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "12 do neither, so they are in no group. The rest do at least one: 52 take away 12 is 40.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "52 − 12 = 40"
+     }
+    ]
+   },
+   {
+    "say": "The two groups add up to 25 plus 27, which is 52. That is more than 40. Why?",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "25 + 27 = 52"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "someone was left out",
+      "the 12 were added",
+      "those who do both are counted twice"
+     ],
+     "answer": 2,
+     "ifNot": "Those who do both sit in both groups, so they were counted twice."
+    }
+   },
+   {
+    "say": "So the extra is those who do both. In one line: the two groups, plus those doing neither, take away everyone.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "25 + 27 + 12 − 52 = 12",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "12"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check. Only cricket: 25 take away 12 is 13. Only football: 27 take away 12 is 15. Together with the 12 who do both and the 12 who do neither, that makes 52.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "25 − 12 = 13"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "27 − 12 = 15"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "13 + 12 + 15 + 12 = 52"
+     }
+    ]
+   },
+   {
+    "say": "When two groups overlap, adding them counts the overlap twice. Compare with the real total to find it."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_041": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here are the facts. Each of them is in at least one of the two: 21 are in the Maths club and 20 are in the Art club. How many are in both?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Maths: 21. Art: 20. Total: 32. Both = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's add the two groups. 21 plus 20 is 41.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "21 + 20 = 41"
+     }
+    ]
+   },
+   {
+    "say": "But there are only 32 students! Why did we get 41?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "someone was left out",
+      "the groups are equal",
+      "some were counted twice"
+     ],
+     "answer": 2,
+     "ifNot": "Everyone who does both was counted once in each group. That makes the count too big."
+    }
+   },
+   {
+    "say": "Everyone who does both was counted once with Maths and once again with Art. So the extra is exactly those who do both."
+   },
+   {
+    "say": "21 plus 20, take away 32, is 9. So 9 do both.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "21 + 20 − 32 = 9",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "9"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check. Only Maths: 21 take away 9 is 12. Only Art: 20 take away 9 is 11. Together with the 9 who do both, that makes 32.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "21 − 9 = 12"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "20 − 9 = 11"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "12 + 9 + 11 = 32"
+     }
+    ]
+   },
+   {
+    "say": "When two groups overlap, adding them counts the overlap twice. Compare with the real total to find it."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_042": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know how the story ends: 22 left. We must find how it started. So we work backwards.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "start → ... → 22 left",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What was the very last thing that happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "kept half",
+      "gave away 10",
+      "gave away half"
+     ],
+     "answer": 1,
+     "ifNot": "The last step of the story was giving 10 away. We undo that first."
+    }
+   },
+   {
+    "say": "To undo giving away 10, we add 10 back. Before that, there were 22 plus 10, which is 32.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "22 + 10 = 32"
+     }
+    ]
+   },
+   {
+    "say": "Before that, Meera gave half away and kept half. So 32 was half of the pile. To undo it, we multiply by 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "32 × 2 = 64"
+     }
+    ]
+   },
+   {
+    "say": "All in one line, working backwards:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(22 + 10) × 2 = 64",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "64"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check forwards. Start with 64. Half of 64 is 32, take away 10 is 22. It ends on 22, just right.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "64 ÷ 2 = 32"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "32 − 10 = 22"
+     }
+    ]
+   },
+   {
+    "say": "So Meera had 64 at first. To work backwards, undo the last step first: add back what was taken, and multiply back what was divided."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_043": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know how the story ends: 9 left. We must find how it started. So we work backwards.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "start → ... → 9 left",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What was the very last thing that happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "spent 7",
+      "gave away 15",
+      "gave away half"
+     ],
+     "answer": 1,
+     "ifNot": "The last step of the story was giving 15 away. We undo that first."
+    }
+   },
+   {
+    "say": "To undo giving away 15, we add 15 back. Before that, there were 9 plus 15, which is 24.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "9 + 15 = 24"
+     }
+    ]
+   },
+   {
+    "say": "Before that, Kabir gave half away and kept half. So 24 was half of the pile. To undo it, we multiply by 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "24 × 2 = 48"
+     }
+    ]
+   },
+   {
+    "say": "And first of all, 7 were spent. Add them back: 48 plus 7 is 55.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "48 + 7 = 55"
+     }
+    ]
+   },
+   {
+    "say": "All in one line, working backwards:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(9 + 15) × 2 + 7 = 55",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "55"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check forwards. Start with 55, take away 7 to get 48. Half of 48 is 24, take away 15 is 9. It ends on 9, just right.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "48 ÷ 2 = 24"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "24 − 15 = 9"
+     }
+    ]
+   },
+   {
+    "say": "So Kabir had 55 at first. To work backwards, undo the last step first: add back what was taken, and multiply back what was divided."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_044": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know how the story ends: 26 left. We must find how it started. So we work backwards.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "start → ... → 26 left",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What was the very last thing that happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "gave away 4",
+      "gave away half",
+      "kept half"
+     ],
+     "answer": 0,
+     "ifNot": "The last step of the story was giving 4 away. We undo that first."
+    }
+   },
+   {
+    "say": "To undo giving away 4, we add 4 back. Before that, there were 26 plus 4, which is 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "26 + 4 = 30"
+     }
+    ]
+   },
+   {
+    "say": "Before that, Isha gave half away and kept half. So 30 was half of the pile. To undo it, we multiply by 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "30 × 2 = 60"
+     }
+    ]
+   },
+   {
+    "say": "All in one line, working backwards:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(26 + 4) × 2 = 60",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "60"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check forwards. Start with 60. Half of 60 is 30, take away 4 is 26. It ends on 26, just right.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "60 ÷ 2 = 30"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "30 − 4 = 26"
+     }
+    ]
+   },
+   {
+    "say": "So Isha had 60 at first. To work backwards, undo the last step first: add back what was taken, and multiply back what was divided."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_045": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know how the story ends: 9 left. We must find how it started. So we work backwards.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "start → ... → 9 left",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What was the very last thing that happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "gave away two-thirds",
+      "lost 7",
+      "gave away 9"
+     ],
+     "answer": 2,
+     "ifNot": "The last step of the story was giving 9 away. We undo that first."
+    }
+   },
+   {
+    "say": "To undo giving away 9, we add 9 back. Before that, there were 9 plus 9, which is 18.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "9 + 9 = 18"
+     }
+    ]
+   },
+   {
+    "say": "Before that, Dev gave two-thirds away and kept one-third. So 18 was one-third of the pile. To undo it, we multiply by 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "18 × 3 = 54"
+     }
+    ]
+   },
+   {
+    "say": "And first of all, 7 were lost. Add them back: 54 plus 7 is 61.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "54 + 7 = 61"
+     }
+    ]
+   },
+   {
+    "say": "All in one line, working backwards:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(9 + 9) × 3 + 7 = 61",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "61"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check forwards. Start with 61, take away 7 to get 54. One-third of 54 is 18, take away 9 is 9. It ends on 9, just right.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "54 ÷ 3 = 18"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "18 − 9 = 9"
+     }
+    ]
+   },
+   {
+    "say": "So Dev had 61 at first. To work backwards, undo the last step first: add back what was taken, and multiply back what was divided."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_046": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know how the story ends: 22 left. We must find how it started. So we work backwards.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "start → ... → 22 left",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What was the very last thing that happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "spent 3",
+      "gave away 10",
+      "gave away half"
+     ],
+     "answer": 1,
+     "ifNot": "The last step of the story was giving 10 away. We undo that first."
+    }
+   },
+   {
+    "say": "To undo giving away 10, we add 10 back. Before that, there were 22 plus 10, which is 32.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "22 + 10 = 32"
+     }
+    ]
+   },
+   {
+    "say": "Before that, Anaya gave half away and kept half. So 32 was half of the pile. To undo it, we multiply by 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "32 × 2 = 64"
+     }
+    ]
+   },
+   {
+    "say": "And first of all, 3 were spent. Add them back: 64 plus 3 is 67.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "64 + 3 = 67"
+     }
+    ]
+   },
+   {
+    "say": "All in one line, working backwards:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(22 + 10) × 2 + 3 = 67",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "67"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check forwards. Start with 67, take away 3 to get 64. Half of 64 is 32, take away 10 is 22. It ends on 22, just right.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "64 ÷ 2 = 32"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "32 − 10 = 22"
+     }
+    ]
+   },
+   {
+    "say": "So Anaya had 67 at first. To work backwards, undo the last step first: add back what was taken, and multiply back what was divided."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_047": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know how the story ends: 27 left. We must find how it started. So we work backwards.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "start → ... → 27 left",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What was the very last thing that happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "kept half",
+      "gave away 14",
+      "gave away half"
+     ],
+     "answer": 1,
+     "ifNot": "The last step of the story was giving 14 away. We undo that first."
+    }
+   },
+   {
+    "say": "To undo giving away 14, we add 14 back. Before that, there were 27 plus 14, which is 41.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "27 + 14 = 41"
+     }
+    ]
+   },
+   {
+    "say": "Before that, Rohan gave half away and kept half. So 41 was half of the pile. To undo it, we multiply by 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "41 × 2 = 82"
+     }
+    ]
+   },
+   {
+    "say": "All in one line, working backwards:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(27 + 14) × 2 = 82",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "82"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check forwards. Start with 82. Half of 82 is 41, take away 14 is 27. It ends on 27, just right.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "82 ÷ 2 = 41"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "41 − 14 = 27"
+     }
+    ]
+   },
+   {
+    "say": "So Rohan had 82 at first. To work backwards, undo the last step first: add back what was taken, and multiply back what was divided."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_048": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know how the story ends: 17 left. We must find how it started. So we work backwards.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "start → ... → 17 left",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What was the very last thing that happened?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "gave away half",
+      "ate 11",
+      "gave away 12"
+     ],
+     "answer": 2,
+     "ifNot": "The last step of the story was giving 12 away. We undo that first."
+    }
+   },
+   {
+    "say": "To undo giving away 12, we add 12 back. Before that, there were 17 plus 12, which is 29.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "17 + 12 = 29"
+     }
+    ]
+   },
+   {
+    "say": "Before that, Sara gave half away and kept half. So 29 was half of the pile. To undo it, we multiply by 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "29 × 2 = 58"
+     }
+    ]
+   },
+   {
+    "say": "And first of all, 11 were ate. Add them back: 58 plus 11 is 69.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "58 + 11 = 69"
+     }
+    ]
+   },
+   {
+    "say": "All in one line, working backwards:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(17 + 12) × 2 + 11 = 69",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "69"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check forwards. Start with 69, take away 11 to get 58. Half of 58 is 29, take away 12 is 17. It ends on 17, just right.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "58 ÷ 2 = 29"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "29 − 12 = 17"
+     }
+    ]
+   },
+   {
+    "say": "So Sara had 69 at first. To work backwards, undo the last step first: add back what was taken, and multiply back what was divided."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_049": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "6 friends, and every pair meets exactly once. How many handshakes is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6 friends, every pair once",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Start with one friend. How many others does that friend meet?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5",
+      "6",
+      "7"
+     ],
+     "answer": 0,
+     "ifNot": "Nobody meets themselves, so each friend meets the other 5."
+    }
+   },
+   {
+    "say": "Each of the 6 friends meets 5 others. That looks like 6 times 5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "6 × 5 = 30"
+     }
+    ]
+   },
+   {
+    "say": "But when Riya meets Arjun, that is the same handshake as Arjun meeting Riya. So every handshake was counted twice.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "each handshake counted twice",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we halve it. All in one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "6 × 5 ÷ 2 = 15",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "15"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check another way. The first friend meets 5 new people, the next one fewer, and so on down to 1. Adding 5 down to 1 also gives 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "1 + 2 + ... + 5 = 15",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So there are 15 handshakes. Count from one person, multiply, then halve, because every pair was counted twice."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_050": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "14 players, and every pair meets exactly once. How many games is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "14 players, every pair once",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Start with one player. How many others does that player meet?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "15",
+      "13",
+      "14"
+     ],
+     "answer": 1,
+     "ifNot": "Nobody meets themselves, so each player meets the other 13."
+    }
+   },
+   {
+    "say": "Each of the 14 players meets 13 others. That looks like 14 times 13.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "14 × 13 = 182"
+     }
+    ]
+   },
+   {
+    "say": "But when Riya meets Arjun, that is the same game as Arjun meeting Riya. So every game was counted twice.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "each game counted twice",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we halve it. All in one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "14 × 13 ÷ 2 = 91",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "91"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check another way. The first player meets 13 new people, the next one fewer, and so on down to 1. Adding 13 down to 1 also gives 91.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "1 + 2 + ... + 13 = 91",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So there are 91 games. Count from one person, multiply, then halve, because every pair was counted twice."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_051": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "22 friends, and every pair meets exactly once. How many handshakes is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "22 friends, every pair once",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Start with one friend. How many others does that friend meet?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "22",
+      "23",
+      "21"
+     ],
+     "answer": 2,
+     "ifNot": "Nobody meets themselves, so each friend meets the other 21."
+    }
+   },
+   {
+    "say": "Each of the 22 friends meets 21 others. That looks like 22 times 21.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "22 × 21 = 462"
+     }
+    ]
+   },
+   {
+    "say": "But when Riya meets Arjun, that is the same handshake as Arjun meeting Riya. So every handshake was counted twice.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "each handshake counted twice",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we halve it. All in one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "22 × 21 ÷ 2 = 231",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "231"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check another way. The first friend meets 21 new people, the next one fewer, and so on down to 1. Adding 21 down to 1 also gives 231.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "1 + 2 + ... + 21 = 231",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So there are 231 handshakes. Count from one person, multiply, then halve, because every pair was counted twice."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_052": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "21 teams. Each pair plays twice, once on each ground. How many matches?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "21 teams, each pair plays twice",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Think of home matches. Each team plays every other team once at home. How many home matches does one team have?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "42",
+      "20",
+      "21"
+     ],
+     "answer": 1,
+     "ifNot": "A team cannot play itself, so it plays the other 20 teams at home."
+    }
+   },
+   {
+    "say": "Each of the 21 teams has 20 home matches, and every match is exactly one team's home match.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "21 teams × 20 home matches",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we multiply.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "21 × 20 = 420",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "420"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with 3 teams: each has 2 home matches, so 3 times 2 is 6. List them: each pair twice, 3 pairs, 6 matches. It works.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "3 × 2 = 6"
+     }
+    ]
+   },
+   {
+    "say": "So 420 matches are played. Count from one team's point of view, then make sure no match is counted twice."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_053": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "8 players, and every pair meets exactly once. How many games is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "8 players, every pair once",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Start with one player. How many others does that player meet?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7",
+      "8",
+      "9"
+     ],
+     "answer": 0,
+     "ifNot": "Nobody meets themselves, so each player meets the other 7."
+    }
+   },
+   {
+    "say": "Each of the 8 players meets 7 others. That looks like 8 times 7.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "8 × 7 = 56"
+     }
+    ]
+   },
+   {
+    "say": "But when Riya meets Arjun, that is the same game as Arjun meeting Riya. So every game was counted twice.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "each game counted twice",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we halve it. All in one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "8 × 7 ÷ 2 = 28",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "28"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check another way. The first player meets 7 new people, the next one fewer, and so on down to 1. Adding 7 down to 1 also gives 28.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "1 + 2 + ... + 7 = 28",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So there are 28 games. Count from one person, multiply, then halve, because every pair was counted twice."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_054": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "18 friends, and every pair meets exactly once. How many handshakes is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "18 friends, every pair once",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Start with one friend. How many others does that friend meet?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "18",
+      "19",
+      "17"
+     ],
+     "answer": 2,
+     "ifNot": "Nobody meets themselves, so each friend meets the other 17."
+    }
+   },
+   {
+    "say": "Each of the 18 friends meets 17 others. That looks like 18 times 17.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "18 × 17 = 306"
+     }
+    ]
+   },
+   {
+    "say": "But when Riya meets Arjun, that is the same handshake as Arjun meeting Riya. So every handshake was counted twice.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "each handshake counted twice",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we halve it. All in one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "18 × 17 ÷ 2 = 153",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "153"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check another way. The first friend meets 17 new people, the next one fewer, and so on down to 1. Adding 17 down to 1 also gives 153.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "1 + 2 + ... + 17 = 153",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So there are 153 handshakes. Count from one person, multiply, then halve, because every pair was counted twice."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_055": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We must count every square in a 4 by 4 grid of small squares, small and big.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4 by 4 grid.  All squares = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The smallest squares first. There are 4 rows of 4, so 16 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "1 by 1: 4 × 4 = 16",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the 2 by 2 squares. How many places can one sit in a row?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2",
+      "3",
+      "4"
+     ],
+     "answer": 1,
+     "ifNot": "A 2 by 2 square covers two columns, so it can start in the first 3 columns only."
+    }
+   },
+   {
+    "say": "It can start in 3 places along and 3 places down, so there are 9 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "2 by 2: 3 × 3 = 9",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Each bigger size fits one place fewer each way. So the counts are the square numbers, down to 1 for the whole grid.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l",
+      "text": "counts: 16, 9, 4, 1",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add them all up.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "16 + 9 + 4 + 1 = 30",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "30"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So there are 30 squares. Remember: count size by size, and do not forget the whole grid itself."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_056": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We must count every square in a 5 by 5 grid of small squares, small and big.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "5 by 5 grid.  All squares = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The smallest squares first. There are 5 rows of 5, so 25 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "1 by 1: 5 × 5 = 25",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the 2 by 2 squares. How many places can one sit in a row?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4",
+      "5",
+      "3"
+     ],
+     "answer": 0,
+     "ifNot": "A 2 by 2 square covers two columns, so it can start in the first 4 columns only."
+    }
+   },
+   {
+    "say": "It can start in 4 places along and 4 places down, so there are 16 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "2 by 2: 4 × 4 = 16",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Each bigger size fits one place fewer each way. So the counts are the square numbers, down to 1 for the whole grid.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l",
+      "text": "counts: 25, 16, 9, 4, 1",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add them all up.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "25 + 16 + 9 + 4 + 1 = 55",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "55"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So there are 55 squares. Remember: count size by size, and do not forget the whole grid itself."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_057": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We must count every square in a 3 by 3 grid of small squares, small and big.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "3 by 3 grid.  All squares = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The smallest squares first. There are 3 rows of 3, so 9 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "1 by 1: 3 × 3 = 9",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the 2 by 2 squares. How many places can one sit in a row?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4",
+      "2",
+      "3"
+     ],
+     "answer": 1,
+     "ifNot": "A 2 by 2 square covers two columns, so it can start in the first 2 columns only."
+    }
+   },
+   {
+    "say": "It can start in 2 places along and 2 places down, so there are 4 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "2 by 2: 2 × 2 = 4",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Each bigger size fits one place fewer each way. So the counts are the square numbers, down to 1 for the whole grid.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l",
+      "text": "counts: 9, 4, 1",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add them all up.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "9 + 4 + 1 = 14",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "14"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So there are 14 squares. Remember: count size by size, and do not forget the whole grid itself."
+   }
+  ]
+ },
+ "G4_C_PUZZLES_058": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We must count every square in a 6 by 6 grid of small squares, small and big.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6 by 6 grid.  All squares = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The smallest squares first. There are 6 rows of 6, so 36 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a",
+      "text": "1 by 1: 6 × 6 = 36",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the 2 by 2 squares. How many places can one sit in a row?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5",
+      "6",
+      "4"
+     ],
+     "answer": 0,
+     "ifNot": "A 2 by 2 square covers two columns, so it can start in the first 5 columns only."
+    }
+   },
+   {
+    "say": "It can start in 5 places along and 5 places down, so there are 25 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "2 by 2: 5 × 5 = 25",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Each bigger size fits one place fewer each way. So the counts are the square numbers, down to 1 for the whole grid.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l",
+      "text": "counts: 36, 25, 16, 9, 4, 1",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add them all up.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "36 + 25 + 16 + 9 + 4 + 1 = 91",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "91"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So there are 91 squares. Remember: count size by size, and do not forget the whole grid itself."
+   }
+  ]
+ }
+}

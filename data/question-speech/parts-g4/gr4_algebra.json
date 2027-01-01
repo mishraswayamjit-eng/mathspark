@@ -1013,6 +1013,728 @@
    "All the cutting takes 3 n minus 3 minutes."
   ]
  },
+ "G4_C_ALGEBRA_001": {
+  "q": "If p equals 6 and q equals 2, what is the value of 8 p plus 7 q?",
+  "options": [
+   "158",
+   "62",
+   "23",
+   "110"
+  ],
+  "hints": [
+   "Put 6 in place of p and 2 in place of q.",
+   "A number next to a letter means times. Do brackets first, then times, then add or take away.",
+   "A similar one: if a equals 3 and b equals 2, then 4 a minus b equals 4 times 3 minus 2 equals 12 minus 2 equals 10."
+  ],
+  "steps": [
+   "Put the numbers in: 8 times 6 plus 7 times 2.",
+   "Work it out: 8 times 6 equals 48, 7 times 2 equals 14.",
+   "Last: 48 plus 14 equals 62. So 8 p plus 7 q equals 62."
+  ]
+ },
+ "G4_C_ALGEBRA_002": {
+  "q": "If a equals 7 and b equals 6, what is the value of 3 a minus 3 b?",
+  "options": [
+   "3",
+   "1",
+   "108",
+   "39"
+  ],
+  "hints": [
+   "Put 7 in place of a and 6 in place of b.",
+   "A number next to a letter means times. Do brackets first, then times, then add or take away.",
+   "A similar one: if a equals 3 and b equals 2, then 4 a minus b equals 4 times 3 minus 2 equals 12 minus 2 equals 10."
+  ],
+  "steps": [
+   "Put the numbers in: 3 times 7 minus 3 times 6.",
+   "Work it out: 3 times 7 equals 21, 3 times 6 equals 18.",
+   "Last: 21 minus 18 equals 3. So 3 a minus 3 b equals 3."
+  ]
+ },
+ "G4_C_ALGEBRA_003": {
+  "q": "If x equals 2 and y equals 4, what is the value of x times y minus 6?",
+  "options": [
+   "14",
+   "8",
+   "4",
+   "2"
+  ],
+  "hints": [
+   "Put 2 in place of x and 4 in place of y.",
+   "A number next to a letter means times. Do brackets first, then times, then add or take away.",
+   "A similar one: if a equals 3 and b equals 2, then 4 a minus b equals 4 times 3 minus 2 equals 12 minus 2 equals 10."
+  ],
+  "steps": [
+   "Put the numbers in: 2 times 4 minus 6.",
+   "Work it out: 2 times 4 equals 8.",
+   "Last: 8 minus 6 equals 2. So x times y minus 6 equals 2."
+  ]
+ },
+ "G4_C_ALGEBRA_004": {
+  "q": "If c equals 6 and d equals 7, what is the value of c plus d times d minus c?",
+  "options": [
+   "85",
+   "15",
+   "13",
+   "23"
+  ],
+  "hints": [
+   "Put 6 in place of c and 7 in place of d.",
+   "A number next to a letter means times. Do brackets first, then times, then add or take away.",
+   "A similar one: if a equals 3 and b equals 2, then 4 a minus b equals 4 times 3 minus 2 equals 12 minus 2 equals 10."
+  ],
+  "steps": [
+   "Put the numbers in: 6 plus 7 times 7 minus 6.",
+   "Work it out: 6 plus 7 equals 13, 7 minus 6 equals 1.",
+   "Last: 13 times 1 equals 13. So c plus d times d minus c equals 13."
+  ]
+ },
+ "G4_C_ALGEBRA_005": {
+  "q": "If r equals 6 and k equals 7, what is the value of 2 r plus 5 k minus 4?",
+  "options": [
+   "79",
+   "43",
+   "16",
+   "115"
+  ],
+  "hints": [
+   "Put 6 in place of r and 7 in place of k.",
+   "A number next to a letter means times. Do brackets first, then times, then add or take away.",
+   "A similar one: if a equals 3 and b equals 2, then 4 a minus b equals 4 times 3 minus 2 equals 12 minus 2 equals 10."
+  ],
+  "steps": [
+   "Put the numbers in: 2 times 6 plus 5 times 7 minus 4.",
+   "Work it out: 2 times 6 equals 12, 5 times 7 equals 35, 12 plus 35 equals 47.",
+   "Last: 47 minus 4 equals 43. So 2 r plus 5 k minus 4 equals 43."
+  ]
+ },
+ "G4_C_ALGEBRA_006": {
+  "q": "If y equals 9 and z equals 6, what is the value of 5 y minus 2 z?",
+  "options": [
+   "6",
+   "258",
+   "57",
+   "33"
+  ],
+  "hints": [
+   "Put 9 in place of y and 6 in place of z.",
+   "A number next to a letter means times. Do brackets first, then times, then add or take away.",
+   "A similar one: if a equals 3 and b equals 2, then 4 a minus b equals 4 times 3 minus 2 equals 12 minus 2 equals 10."
+  ],
+  "steps": [
+   "Put the numbers in: 5 times 9 minus 2 times 6.",
+   "Work it out: 5 times 9 equals 45, 2 times 6 equals 12.",
+   "Last: 45 minus 12 equals 33. So 5 y minus 2 z equals 33."
+  ]
+ },
+ "G4_C_ALGEBRA_007": {
+  "q": "If p equals 5 and q equals 3, what is the value of 7 p minus 9 q?",
+  "options": [
+   "8",
+   "78",
+   "62",
+   "35"
+  ],
+  "hints": [
+   "Put 5 in place of p and 3 in place of q.",
+   "A number next to a letter means times. Do brackets first, then times, then add or take away.",
+   "A similar one: if a equals 3 and b equals 2, then 4 a minus b equals 4 times 3 minus 2 equals 12 minus 2 equals 10."
+  ],
+  "steps": [
+   "Put the numbers in: 7 times 5 minus 9 times 3.",
+   "Work it out: 7 times 5 equals 35, 9 times 3 equals 27.",
+   "Last: 35 minus 27 equals 8. So 7 p minus 9 q equals 8."
+  ]
+ },
+ "G4_C_ALGEBRA_008": {
+  "q": "If x equals 8 and y equals 2 x plus 5, what is the value of y minus x times y plus x?",
+  "options": [
+   "281",
+   "161",
+   "377",
+   "381"
+  ],
+  "hints": [
+   "First find y: it is 2 times x, plus 5.",
+   "y equals 2 times 8 plus 5. Then put both numbers into y minus x times y plus x.",
+   "A similar one: if a equals 2 and b equals 3 a plus 1, then b equals 7, so b minus a equals 7 minus 2 equals 5."
+  ],
+  "steps": [
+   "First y: 2 times 8 plus 5 equals 21.",
+   "Put in x equals 8 and y equals 21: 21 minus 8 times 21 plus 8.",
+   "21 minus 8 equals 13, 21 plus 8 equals 29, 13 times 29 equals 377. So the value is 377."
+  ]
+ },
+ "G4_C_ALGEBRA_009": {
+  "q": "If c equals 7 and d equals 2 c plus 4, what is the value of 2 d minus 4 c?",
+  "options": [
+   "171",
+   "8",
+   "9",
+   "224"
+  ],
+  "hints": [
+   "First find d: it is 2 times c, plus 4.",
+   "d equals 2 times 7 plus 4. Then put both numbers into 2 d minus 4 c.",
+   "A similar one: if a equals 2 and b equals 3 a plus 1, then b equals 7, so b minus a equals 7 minus 2 equals 5."
+  ],
+  "steps": [
+   "First d: 2 times 7 plus 4 equals 18.",
+   "Put in c equals 7 and d equals 18 is to 2 times 18 minus 4 times 7.",
+   "2 times 18 equals 36, 4 times 7 equals 28, 36 minus 28 equals 8. So the value is 8."
+  ]
+ },
+ "G4_C_ALGEBRA_010": {
+  "q": "If r equals 5 and k equals 2 r minus 4, what is the value of 6 r plus 6 times k minus r?",
+  "options": [
+   "71",
+   "17",
+   "211",
+   "36"
+  ],
+  "hints": [
+   "First find k: it is 2 times r, minus 4.",
+   "k equals 2 times 5 minus 4. Then put both numbers into 6 r plus 6 times k minus r.",
+   "A similar one: if a equals 2 and b equals 3 a plus 1, then b equals 7, so b minus a equals 7 minus 2 equals 5."
+  ],
+  "steps": [
+   "First k: 2 times 5 minus 4 equals 6.",
+   "Put in r equals 5 and k equals 6 is to 6 times 5 plus 6 times 6 minus 5.",
+   "6 times 5 equals 30, 6 minus 5 equals 1, 6 times 1 equals 6, 30 plus 6 equals 36. So the value is 36."
+  ]
+ },
+ "G4_C_ALGEBRA_011": {
+  "q": "If y equals 4 and z equals 3 y plus 4, what is the value of z minus y times z plus y?",
+  "options": [
+   "196",
+   "105",
+   "240",
+   "244"
+  ],
+  "hints": [
+   "First find z: it is 3 times y, plus 4.",
+   "z equals 3 times 4 plus 4. Then put both numbers into z minus y times z plus y.",
+   "A similar one: if a equals 2 and b equals 3 a plus 1, then b equals 7, so b minus a equals 7 minus 2 equals 5."
+  ],
+  "steps": [
+   "First z: 3 times 4 plus 4 equals 16.",
+   "Put in y equals 4 and z equals 16: 16 minus 4 times 16 plus 4.",
+   "16 minus 4 equals 12, 16 plus 4 equals 20, 12 times 20 equals 240. So the value is 240."
+  ]
+ },
+ "G4_C_ALGEBRA_012": {
+  "q": "If p equals 6 and q equals 2 p plus 2, what is the value of 5 q minus 5 p?",
+  "options": [
+   "40",
+   "458",
+   "8",
+   "390"
+  ],
+  "hints": [
+   "First find q: it is 2 times p, plus 2.",
+   "q equals 2 times 6 plus 2. Then put both numbers into 5 q minus 5 p.",
+   "A similar one: if a equals 2 and b equals 3 a plus 1, then b equals 7, so b minus a equals 7 minus 2 equals 5."
+  ],
+  "steps": [
+   "First q: 2 times 6 plus 2 equals 14.",
+   "Put in p equals 6 and q equals 14 is to 5 times 14 minus 5 times 6.",
+   "5 times 14 equals 70, 5 times 6 equals 30, 70 minus 30 equals 40. So the value is 40."
+  ]
+ },
+ "G4_C_ALGEBRA_013": {
+  "q": "If a equals 7 and b equals 3 a minus 1, what is the value of 6 a plus 4 times b minus a?",
+  "options": [
+   "119",
+   "65",
+   "94",
+   "913"
+  ],
+  "hints": [
+   "First find b: it is 3 times a, minus 1.",
+   "b equals 3 times 7 minus 1. Then put both numbers into 6 a plus 4 times b minus a.",
+   "A similar one: if a equals 2 and b equals 3 a plus 1, then b equals 7, so b minus a equals 7 minus 2 equals 5."
+  ],
+  "steps": [
+   "First b: 3 times 7 minus 1 equals 20.",
+   "Put in a equals 7 and b equals 20 is to 6 times 7 plus 4 times 20 minus 7.",
+   "6 times 7 equals 42, 20 minus 7 equals 13, 4 times 13 equals 52, 42 plus 52 equals 94. So the value is 94."
+  ]
+ },
+ "G4_C_ALGEBRA_014": {
+  "q": "What is the value of 4 x minus 4 y plus 6 z when x equals 9, y equals 3 and z equals 2?",
+  "options": [
+   "68",
+   "36",
+   "14",
+   "204"
+  ],
+  "hints": [
+   "Put 9 for x, 3 for y and 2 for z.",
+   "Do any bracket first, then the times, then add and take away from left to right.",
+   "A similar one: x equals 2, y equals 3, z equals 4 gives 5 x minus 2 y plus z equals 10 minus 6 plus 4 equals 8."
+  ],
+  "steps": [
+   "Put the numbers in: 4 times 9 minus 4 times 3 plus 6 times 2.",
+   "Work it out: 4 times 9 equals 36, 4 times 3 equals 12, 36 minus 12 equals 24, 6 times 2 equals 12.",
+   "Last: 24 plus 12 equals 36. The value is 36."
+  ]
+ },
+ "G4_C_ALGEBRA_015": {
+  "q": "What is the value of a times b plus c minus 5 b when a equals 6, b equals 7 and c equals 9?",
+  "options": [
+   "75",
+   "39",
+   "84",
+   "61"
+  ],
+  "hints": [
+   "Put 6 for a, 7 for b and 9 for c.",
+   "Do any bracket first, then the times, then add and take away from left to right.",
+   "A similar one: x equals 2, y equals 3, z equals 4 gives 5 x minus 2 y plus z equals 10 minus 6 plus 4 equals 8."
+  ],
+  "steps": [
+   "Put the numbers in: 6 times 7 plus 9 minus 5 times 7.",
+   "Work it out: 7 plus 9 equals 16, 6 times 16 equals 96, 5 times 7 equals 35.",
+   "Last: 96 minus 35 equals 61. The value is 61."
+  ]
+ },
+ "G4_C_ALGEBRA_016": {
+  "q": "What is the value of p times q plus q times r when p equals 7, q equals 5 and r equals 3?",
+  "options": [
+   "50",
+   "56",
+   "120",
+   "20"
+  ],
+  "hints": [
+   "Put 7 for p, 5 for q and 3 for r.",
+   "Do any bracket first, then the times, then add and take away from left to right.",
+   "A similar one: x equals 2, y equals 3, z equals 4 gives 5 x minus 2 y plus z equals 10 minus 6 plus 4 equals 8."
+  ],
+  "steps": [
+   "Put the numbers in: 7 times 5 plus 5 times 3.",
+   "Work it out: 7 times 5 equals 35, 5 times 3 equals 15.",
+   "Last: 35 plus 15 equals 50. The value is 50."
+  ]
+ },
+ "G4_C_ALGEBRA_017": {
+  "q": "What is the value of 2 x minus 2 y plus 5 z when x equals 6, y equals 4 and z equals 8?",
+  "options": [
+   "36",
+   "60",
+   "15",
+   "44"
+  ],
+  "hints": [
+   "Put 6 for x, 4 for y and 8 for z.",
+   "Do any bracket first, then the times, then add and take away from left to right.",
+   "A similar one: x equals 2, y equals 3, z equals 4 gives 5 x minus 2 y plus z equals 10 minus 6 plus 4 equals 8."
+  ],
+  "steps": [
+   "Put the numbers in: 2 times 6 minus 2 times 4 plus 5 times 8.",
+   "Work it out: 2 times 6 equals 12, 2 times 4 equals 8, 12 minus 8 equals 4, 5 times 8 equals 40.",
+   "Last: 4 plus 40 equals 44. The value is 44."
+  ]
+ },
+ "G4_C_ALGEBRA_018": {
+  "q": "What is the value of a times b plus c minus 5 b when a equals 2, b equals 3 and c equals 9?",
+  "options": [
+   "23",
+   "9",
+   "16",
+   "30"
+  ],
+  "hints": [
+   "Put 2 for a, 3 for b and 9 for c.",
+   "Do any bracket first, then the times, then add and take away from left to right.",
+   "A similar one: x equals 2, y equals 3, z equals 4 gives 5 x minus 2 y plus z equals 10 minus 6 plus 4 equals 8."
+  ],
+  "steps": [
+   "Put the numbers in: 2 times 3 plus 9 minus 5 times 3.",
+   "Work it out: 3 plus 9 equals 12, 2 times 12 equals 24, 5 times 3 equals 15.",
+   "Last: 24 minus 15 equals 9. The value is 9."
+  ]
+ },
+ "G4_C_ALGEBRA_019": {
+  "q": "What is the value of p times q plus q times r when p equals 2, q equals 5 and r equals 7?",
+  "options": [
+   "45",
+   "24",
+   "105",
+   "10"
+  ],
+  "hints": [
+   "Put 2 for p, 5 for q and 7 for r.",
+   "Do any bracket first, then the times, then add and take away from left to right.",
+   "A similar one: x equals 2, y equals 3, z equals 4 gives 5 x minus 2 y plus z equals 10 minus 6 plus 4 equals 8."
+  ],
+  "steps": [
+   "Put the numbers in: 2 times 5 plus 5 times 7.",
+   "Work it out: 2 times 5 equals 10, 5 times 7 equals 35.",
+   "Last: 10 plus 35 equals 45. The value is 45."
+  ]
+ },
+ "G4_C_ALGEBRA_020": {
+  "q": "A rectangle has length 3 a plus 5 centimetres and breadth a plus 9 centimetres. What is its perimeter, in centimetres, when a equals 7?",
+  "options": [
+   "42",
+   "116",
+   "84",
+   "62"
+  ],
+  "hints": [
+   "The perimeter is 2 times length plus breadth.",
+   "First find the length of each side with a equals 7, then use 2 times length plus breadth.",
+   "A similar one: a square with side 2 a plus 1 centimetres and a equals 3 has side 7 centimetres, so its perimeter is 4 times 7 equals 28 centimetres."
+  ],
+  "steps": [
+   "Perimeter equals 2 times length plus breadth equals 2 times 3 a plus 5 plus a plus 9.",
+   "Put in a equals 7 is to 2 times 3 times 7 plus 5 plus 7 plus 9.",
+   "3 times 7 equals 21, 21 plus 5 equals 26, 7 plus 9 equals 16, 26 plus 16 equals 42, 2 times 42 equals 84. The perimeter is 84 centimetres."
+  ]
+ },
+ "G4_C_ALGEBRA_021": {
+  "q": "Each side of a square is 3 x minus 9 centimetres long. What is its perimeter, in centimetres, when x equals 4?",
+  "options": [
+   "12",
+   "3",
+   "100",
+   "39"
+  ],
+  "hints": [
+   "The perimeter is 4 times side.",
+   "First find the length of each side with x equals 4, then use 4 times side.",
+   "A similar one: a square with side 2 a plus 1 centimetres and a equals 3 has side 7 centimetres, so its perimeter is 4 times 7 equals 28 centimetres."
+  ],
+  "steps": [
+   "Perimeter equals 4 times side equals 4 times 3 x minus 9.",
+   "Put in x equals 4 is to 4 times 3 times 4 minus 9.",
+   "3 times 4 equals 12, 12 minus 9 equals 3, 4 times 3 equals 12. The perimeter is 12 centimetres."
+  ]
+ },
+ "G4_C_ALGEBRA_022": {
+  "q": "Each side of an equilateral triangle is 2 p plus 3 centimetres long. What is its perimeter, in centimetres, when p equals 6?",
+  "options": [
+   "15",
+   "87",
+   "33",
+   "45"
+  ],
+  "hints": [
+   "The perimeter is 3 times side.",
+   "First find the length of each side with p equals 6, then use 3 times side.",
+   "A similar one: a square with side 2 a plus 1 centimetres and a equals 3 has side 7 centimetres, so its perimeter is 4 times 7 equals 28 centimetres."
+  ],
+  "steps": [
+   "Perimeter equals 3 times side equals 3 times 2 p plus 3.",
+   "Put in p equals 6 is to 3 times 2 times 6 plus 3.",
+   "2 times 6 equals 12, 12 plus 3 equals 15, 3 times 15 equals 45. The perimeter is 45 centimetres."
+  ]
+ },
+ "G4_C_ALGEBRA_023": {
+  "q": "A rectangle has length 4 y plus 3 centimetres and breadth y plus 3 centimetres. What is its perimeter, in centimetres, when y equals 7?",
+  "options": [
+   "41",
+   "82",
+   "120",
+   "48"
+  ],
+  "hints": [
+   "The perimeter is 2 times length plus breadth.",
+   "First find the length of each side with y equals 7, then use 2 times length plus breadth.",
+   "A similar one: a square with side 2 a plus 1 centimetres and a equals 3 has side 7 centimetres, so its perimeter is 4 times 7 equals 28 centimetres."
+  ],
+  "steps": [
+   "Perimeter equals 2 times length plus breadth equals 2 times 4 y plus 3 plus y plus 3.",
+   "Put in y equals 7 is to 2 times 4 times 7 plus 3 plus 7 plus 3.",
+   "4 times 7 equals 28, 28 plus 3 equals 31, 7 plus 3 equals 10, 31 plus 10 equals 41, 2 times 41 equals 82. The perimeter is 82 centimetres."
+  ]
+ },
+ "G4_C_ALGEBRA_024": {
+  "q": "Each side of a square is 2 k minus 1 centimetres long. What is its perimeter, in centimetres, when k equals 5?",
+  "options": [
+   "9",
+   "96",
+   "36",
+   "24"
+  ],
+  "hints": [
+   "The perimeter is 4 times side.",
+   "First find the length of each side with k equals 5, then use 4 times side.",
+   "A similar one: a square with side 2 a plus 1 centimetres and a equals 3 has side 7 centimetres, so its perimeter is 4 times 7 equals 28 centimetres."
+  ],
+  "steps": [
+   "Perimeter equals 4 times side equals 4 times 2 k minus 1.",
+   "Put in k equals 5 is to 4 times 2 times 5 minus 1.",
+   "2 times 5 equals 10, 10 minus 1 equals 9, 4 times 9 equals 36. The perimeter is 36 centimetres."
+  ]
+ },
+ "G4_C_ALGEBRA_025": {
+  "q": "Which of these expressions has the value 21 when a equals 3 and b equals 2?",
+  "options": [
+   "3 a plus 5 b",
+   "5 a minus 3 b",
+   "3 a minus 5 b",
+   "5 a plus 3 b"
+  ],
+  "hints": [
+   "Put 3 for a and 2 for b into each expression.",
+   "Work out the times first in each one, then add or take away.",
+   "Stop when you find the one that comes to 21. Check the others do not."
+  ],
+  "steps": [
+   "5 a plus 3 b equals 5 times 3 plus 3 times 2 equals 15 plus 6 equals 21.",
+   "3 a plus 5 b equals 3 times 3 plus 5 times 2 equals 19, which is different.",
+   "So the expression with value 21 is 5 a plus 3 b."
+  ]
+ },
+ "G4_C_ALGEBRA_026": {
+  "q": "Which of these expressions has the value 53 when x equals 3 and y equals 4?",
+  "options": [
+   "8 x plus 7 y",
+   "7 x plus 8 y",
+   "7 x minus 8 y",
+   "8 x minus 7 y"
+  ],
+  "hints": [
+   "Put 3 for x and 4 for y into each expression.",
+   "Work out the times first in each one, then add or take away.",
+   "Stop when you find the one that comes to 53. Check the others do not."
+  ],
+  "steps": [
+   "7 x plus 8 y equals 7 times 3 plus 8 times 4 equals 21 plus 32 equals 53.",
+   "8 x plus 7 y equals 8 times 3 plus 7 times 4 equals 52, which is different.",
+   "So the expression with value 53 is 7 x plus 8 y."
+  ]
+ },
+ "G4_C_ALGEBRA_027": {
+  "q": "Which of these expressions has the value 68 when c equals 4 and d equals 8?",
+  "options": [
+   "7 c plus 3 d",
+   "3 c minus 7 d",
+   "3 c plus 7 d",
+   "7 c minus 3 d"
+  ],
+  "hints": [
+   "Put 4 for c and 8 for d into each expression.",
+   "Work out the times first in each one, then add or take away.",
+   "Stop when you find the one that comes to 68. Check the others do not."
+  ],
+  "steps": [
+   "3 c plus 7 d equals 3 times 4 plus 7 times 8 equals 12 plus 56 equals 68.",
+   "7 c plus 3 d equals 7 times 4 plus 3 times 8 equals 52, which is different.",
+   "So the expression with value 68 is 3 c plus 7 d."
+  ]
+ },
+ "G4_C_ALGEBRA_028": {
+  "q": "Which of these expressions has the value 36 when r equals 8 and k equals 5?",
+  "options": [
+   "2 r plus 4 k",
+   "4 r plus 2 k",
+   "2 r minus 4 k",
+   "4 r minus 2 k"
+  ],
+  "hints": [
+   "Put 8 for r and 5 for k into each expression.",
+   "Work out the times first in each one, then add or take away.",
+   "Stop when you find the one that comes to 36. Check the others do not."
+  ],
+  "steps": [
+   "2 r plus 4 k equals 2 times 8 plus 4 times 5 equals 16 plus 20 equals 36.",
+   "4 r plus 2 k equals 4 times 8 plus 2 times 5 equals 42, which is different.",
+   "So the expression with value 36 is 2 r plus 4 k."
+  ]
+ },
+ "G4_C_ALGEBRA_029": {
+  "q": "P is an even number. What is the 12th even number after it?",
+  "options": [
+   "P plus 12",
+   "P plus 24",
+   "P plus 22",
+   "P minus 24"
+  ],
+  "hints": [
+   "Even numbers go up in steps of 2: the next one after P is P plus 2.",
+   "The 12th even number after it is 12 steps of 2 away.",
+   "A similar one: the 4th even number after 10 is 10 plus 8 equals 18, because 4 steps of 2 make 8."
+  ],
+  "steps": [
+   "Each even number is 2 more than the one before it.",
+   "12 steps of 2 make 24, so we add 24.",
+   "P plus 24 equals P plus 24."
+  ]
+ },
+ "G4_C_ALGEBRA_030": {
+  "q": "Q plus 8 is an odd number. What is the 11th odd number before it?",
+  "options": [
+   "Q minus 14",
+   "Q minus 3",
+   "Q minus 12",
+   "Q plus 30"
+  ],
+  "hints": [
+   "Odd numbers go up in steps of 2: the next one after Q plus 8 is Q plus 8 plus 2.",
+   "The 11th odd number before it is 11 steps of 2 away.",
+   "A similar one: the 4th even number after 10 is 10 plus 8 equals 18, because 4 steps of 2 make 8."
+  ],
+  "steps": [
+   "Each odd number is 2 more than the one before it.",
+   "11 steps of 2 make 22, so we take away 22.",
+   "Q plus 8 minus 22 equals Q minus 14."
+  ]
+ },
+ "G4_C_ALGEBRA_031": {
+  "q": "N plus 10 is an even number. What is the 11th even number after it?",
+  "options": [
+   "N plus 21",
+   "N plus 30",
+   "N plus 32",
+   "N minus 12"
+  ],
+  "hints": [
+   "Even numbers go up in steps of 2: the next one after N plus 10 is N plus 10 plus 2.",
+   "The 11th even number after it is 11 steps of 2 away.",
+   "A similar one: the 4th even number after 10 is 10 plus 8 equals 18, because 4 steps of 2 make 8."
+  ],
+  "steps": [
+   "Each even number is 2 more than the one before it.",
+   "11 steps of 2 make 22, so we add 22.",
+   "N plus 10 plus 22 equals N plus 32."
+  ]
+ },
+ "G4_C_ALGEBRA_032": {
+  "q": "K is an odd number. What is the 10th odd number after it?",
+  "options": [
+   "K plus 10",
+   "K plus 18",
+   "K minus 20",
+   "K plus 20"
+  ],
+  "hints": [
+   "Odd numbers go up in steps of 2: the next one after K is K plus 2.",
+   "The 10th odd number after it is 10 steps of 2 away.",
+   "A similar one: the 4th even number after 10 is 10 plus 8 equals 18, because 4 steps of 2 make 8."
+  ],
+  "steps": [
+   "Each odd number is 2 more than the one before it.",
+   "10 steps of 2 make 20, so we add 20.",
+   "K plus 20 equals K plus 20."
+  ]
+ },
+ "G4_C_ALGEBRA_033": {
+  "q": "Each side of a square is 4 a plus 9 centimetres. Which expression gives its perimeter in centimetres?",
+  "options": [
+   "16 a plus 9",
+   "8 a plus 13",
+   "8 a plus 18",
+   "16 a plus 36"
+  ],
+  "hints": [
+   "A square has 4 equal sides, so the perimeter is 4 times side.",
+   "Multiply both parts of the side by 4: the 4 a and the 9.",
+   "A similar one: a square with side 2 a plus 3 centimetres has perimeter 4 times 2 a plus 3 equals 8 a plus 12 centimetres."
+  ],
+  "steps": [
+   "Perimeter equals 4 times 4 a plus 9.",
+   "4 times 4 a equals 16 a and 4 times 9 equals 36.",
+   "So the perimeter is 16 a plus 36 centimetres."
+  ]
+ },
+ "G4_C_ALGEBRA_034": {
+  "q": "Each side of a equilateral triangle is 3 x minus 5 centimetres. Which expression gives its perimeter in centimetres?",
+  "options": [
+   "9 x minus 5",
+   "6 x minus 8",
+   "9 x minus 15",
+   "6 x minus 10"
+  ],
+  "hints": [
+   "A equilateral triangle has 3 equal sides, so the perimeter is 3 times side.",
+   "Multiply both parts of the side by 3: the 3 x and the 5.",
+   "A similar one: a square with side 2 a plus 3 centimetres has perimeter 4 times 2 a plus 3 equals 8 a plus 12 centimetres."
+  ],
+  "steps": [
+   "Perimeter equals 3 times 3 x minus 5.",
+   "3 times 3 x equals 9 x and 3 times 5 equals 15.",
+   "So the perimeter is 9 x minus 15 centimetres."
+  ]
+ },
+ "G4_C_ALGEBRA_035": {
+  "q": "Each side of a regular pentagon is 2 p plus 2 centimetres. Which expression gives its perimeter in centimetres?",
+  "options": [
+   "10 p plus 10",
+   "10 p plus 2",
+   "7 p plus 7",
+   "4 p plus 4"
+  ],
+  "hints": [
+   "A regular pentagon has 5 equal sides, so the perimeter is 5 times side.",
+   "Multiply both parts of the side by 5: the 2 p and the 2.",
+   "A similar one: a square with side 2 a plus 3 centimetres has perimeter 4 times 2 a plus 3 equals 8 a plus 12 centimetres."
+  ],
+  "steps": [
+   "Perimeter equals 5 times 2 p plus 2.",
+   "5 times 2 p equals 10 p and 5 times 2 equals 10.",
+   "So the perimeter is 10 p plus 10 centimetres."
+  ]
+ },
+ "G4_C_ALGEBRA_036": {
+  "q": "What is the sum of 6 a plus 13 and 2 a minus 9?",
+  "options": [
+   "8 a plus 22",
+   "8 a plus 4",
+   "12 a",
+   "12 a plus 4"
+  ],
+  "hints": [
+   "Put the a's together and the plain numbers together.",
+   "6 a plus 2 a equals 8 a. Then 13 minus 9.",
+   "A similar one: 3 a plus 5 plus 2 a minus 1 equals 5 a plus 4."
+  ],
+  "steps": [
+   "Write it as one line: 6 a plus 13 plus 2 a minus 9.",
+   "The a's: 6 a plus 2 a equals 8 a. The numbers: 13 minus 9 equals 4.",
+   "So the sum is 8 a plus 4."
+  ]
+ },
+ "G4_C_ALGEBRA_037": {
+  "q": "What is the sum of 6 x plus 12 and 2 x minus 4?",
+  "options": [
+   "8 x plus 8",
+   "8 x plus 16",
+   "16 x",
+   "12 x plus 8"
+  ],
+  "hints": [
+   "Put the x's together and the plain numbers together.",
+   "6 x plus 2 x equals 8 x. Then 12 minus 4.",
+   "A similar one: 3 a plus 5 plus 2 a minus 1 equals 5 a plus 4."
+  ],
+  "steps": [
+   "Write it as one line: 6 x plus 12 plus 2 x minus 4.",
+   "The x's: 6 x plus 2 x equals 8 x. The numbers: 12 minus 4 equals 8.",
+   "So the sum is 8 x plus 8."
+  ]
+ },
+ "G4_C_ALGEBRA_038": {
+  "q": "What is the sum of 2 p plus 14 and 5 p minus 2?",
+  "options": [
+   "7 p plus 16",
+   "7 p plus 12",
+   "19 p",
+   "10 p plus 12"
+  ],
+  "hints": [
+   "Put the p's together and the plain numbers together.",
+   "2 p plus 5 p equals 7 p. Then 14 minus 2.",
+   "A similar one: 3 a plus 5 plus 2 a minus 1 equals 5 a plus 4."
+  ],
+  "steps": [
+   "Write it as one line: 2 p plus 14 plus 5 p minus 2.",
+   "The p's: 2 p plus 5 p equals 7 p. The numbers: 14 minus 2 equals 12.",
+   "So the sum is 7 p plus 12."
+  ]
+ },
  "PYQ_2016_Q19": {
   "q": "Which of the given expressions below would have a value of 70 when m equals 5 and n equals 7?",
   "options": [

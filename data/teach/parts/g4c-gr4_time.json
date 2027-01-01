@@ -1,0 +1,4349 @@
+{
+ "G4_C_TIME_001": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know 18 June 2024 was a Tuesday. We want the day for 15 July 2024.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "18 June 2024: Tuesday.  15 July 2024: ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First count the days. June has 30 days, so after the 18 there are 12 days left in it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "30 − 18 = 12"
+     }
+    ]
+   },
+   {
+    "say": "And 15 days of July. Altogether that is 27 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "12 + 15 = 27"
+     }
+    ]
+   },
+   {
+    "say": "Every 7 days brings us back to Tuesday. So what matters?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the number of months",
+      "all 27 days one by one",
+      "the days left after sevens"
+     ],
+     "answer": 2,
+     "ifNot": "After each 7 days it is Tuesday again. Only the left-over days move the weekday on."
+    }
+   },
+   {
+    "say": "27 is 3 sevens and 6 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "27 = 3 × 7 + 6"
+     }
+    ]
+   },
+   {
+    "say": "So we move 6 days on from Tuesday. That gives Monday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "15 July 2024: Monday",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "Monday"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For weekday questions: count the days, throw away the sevens, and move on by what is left."
+   }
+  ]
+ },
+ "G4_C_TIME_002": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know 28 June 2028 was a Wednesday. We want the day for 4 September 2028.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "28 June 2028: Wednesday.  4 September 2028: ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First count the days. June has 30 days, so after the 28 there are 2 days left in it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "30 − 28 = 2"
+     }
+    ]
+   },
+   {
+    "say": "Then the whole of July and August: 62 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "31 + 31 = 62"
+     }
+    ]
+   },
+   {
+    "say": "And 4 days of September. Altogether that is 68 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "2 + 62 + 4 = 68"
+     }
+    ]
+   },
+   {
+    "say": "Every 7 days brings us back to Wednesday. So what matters?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "all 68 days one by one",
+      "the days left after sevens",
+      "the number of months"
+     ],
+     "answer": 1,
+     "ifNot": "After each 7 days it is Wednesday again. Only the left-over days move the weekday on."
+    }
+   },
+   {
+    "say": "68 is 9 sevens and 5 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "68 = 9 × 7 + 5"
+     }
+    ]
+   },
+   {
+    "say": "So we move 5 days on from Wednesday. That gives Monday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4 September 2028: Monday",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "Monday"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For weekday questions: count the days, throw away the sevens, and move on by what is left."
+   }
+  ]
+ },
+ "G4_C_TIME_003": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know 22 August 2025 was a Friday. We want the day for 10 September 2025.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "22 August 2025: Friday.  10 September 2025: ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First count the days. August has 31 days, so after the 22 there are 9 days left in it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "31 − 22 = 9"
+     }
+    ]
+   },
+   {
+    "say": "And 10 days of September. Altogether that is 19 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "9 + 10 = 19"
+     }
+    ]
+   },
+   {
+    "say": "Every 7 days brings us back to Friday. So what matters?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "all 19 days one by one",
+      "the days left after sevens",
+      "the number of months"
+     ],
+     "answer": 1,
+     "ifNot": "After each 7 days it is Friday again. Only the left-over days move the weekday on."
+    }
+   },
+   {
+    "say": "19 is 2 sevens and 5 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "19 = 2 × 7 + 5"
+     }
+    ]
+   },
+   {
+    "say": "So we move 5 days on from Friday. That gives Wednesday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "10 September 2025: Wednesday",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "Wednesday"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For weekday questions: count the days, throw away the sevens, and move on by what is left."
+   }
+  ]
+ },
+ "G4_C_TIME_004": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know 9 February 2025 was a Sunday. We want the day for 19 May 2025.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "9 February 2025: Sunday.  19 May 2025: ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First count the days. February has 28 days, so after the 9 there are 19 days left in it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "28 − 9 = 19"
+     }
+    ]
+   },
+   {
+    "say": "Then the whole of March and April: 61 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "31 + 30 = 61"
+     }
+    ]
+   },
+   {
+    "say": "And 19 days of May. Altogether that is 99 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "19 + 61 + 19 = 99"
+     }
+    ]
+   },
+   {
+    "say": "Every 7 days brings us back to Sunday. So what matters?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the days left after sevens",
+      "the number of months",
+      "all 99 days one by one"
+     ],
+     "answer": 0,
+     "ifNot": "After each 7 days it is Sunday again. Only the left-over days move the weekday on."
+    }
+   },
+   {
+    "say": "99 is 14 sevens and 1 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "99 = 14 × 7 + 1"
+     }
+    ]
+   },
+   {
+    "say": "So we move 1 day on from Sunday. That gives Monday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "19 May 2025: Monday",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "Monday"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For weekday questions: count the days, throw away the sevens, and move on by what is left."
+   }
+  ]
+ },
+ "G4_C_TIME_005": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know 24 May 2026 was a Sunday. We want the day for 6 July 2026.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "24 May 2026: Sunday.  6 July 2026: ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First count the days. May has 31 days, so after the 24 there are 7 days left in it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "31 − 24 = 7"
+     }
+    ]
+   },
+   {
+    "say": "Then the whole of June: 30 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "June: 30 days",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "And 6 days of July. Altogether that is 43 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "7 + 30 + 6 = 43"
+     }
+    ]
+   },
+   {
+    "say": "Every 7 days brings us back to Sunday. So what matters?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "all 43 days one by one",
+      "the days left after sevens",
+      "the number of months"
+     ],
+     "answer": 1,
+     "ifNot": "After each 7 days it is Sunday again. Only the left-over days move the weekday on."
+    }
+   },
+   {
+    "say": "43 is 6 sevens and 1 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "43 = 6 × 7 + 1"
+     }
+    ]
+   },
+   {
+    "say": "So we move 1 day on from Sunday. That gives Monday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "6 July 2026: Monday",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "Monday"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For weekday questions: count the days, throw away the sevens, and move on by what is left."
+   }
+  ]
+ },
+ "G4_C_TIME_006": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know 14 March 2024 was a Thursday. We want the day for 26 April 2024.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "14 March 2024: Thursday.  26 April 2024: ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First count the days. March has 31 days, so after the 14 there are 17 days left in it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "31 − 14 = 17"
+     }
+    ]
+   },
+   {
+    "say": "And 26 days of April. Altogether that is 43 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "17 + 26 = 43"
+     }
+    ]
+   },
+   {
+    "say": "Every 7 days brings us back to Thursday. So what matters?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the number of months",
+      "all 43 days one by one",
+      "the days left after sevens"
+     ],
+     "answer": 2,
+     "ifNot": "After each 7 days it is Thursday again. Only the left-over days move the weekday on."
+    }
+   },
+   {
+    "say": "43 is 6 sevens and 1 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "43 = 6 × 7 + 1"
+     }
+    ]
+   },
+   {
+    "say": "So we move 1 day on from Thursday. That gives Friday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "26 April 2024: Friday",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "Friday"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For weekday questions: count the days, throw away the sevens, and move on by what is left."
+   }
+  ]
+ },
+ "G4_C_TIME_007": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "16 February 2019 was a Saturday. We want the same date 2 years later.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "16 February 2019: Saturday.  16 February 2021: ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "An ordinary year has 365 days. How many weeks is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "52 × 7 = 364"
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "365 = 52 × 7 + 1"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "52 weeks exactly",
+      "50 weeks and 15 days",
+      "52 weeks and 1 day"
+     ],
+     "answer": 2,
+     "ifNot": "52 sevens are 364, and 1 day is left over."
+    }
+   },
+   {
+    "say": "So each ordinary year moves the weekday on by 1 day. 2 years move it on by 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2 × 1 = 2"
+     }
+    ]
+   },
+   {
+    "say": "Now the leap days. A 29 February falls in between: 2020. Each one adds 1 more day.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3l",
+      "text": "29 February in between: 2020",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "2 + 1 = 3"
+     }
+    ]
+   },
+   {
+    "say": "So we move 3 days on from Saturday. That gives Tuesday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "16 February 2021: Tuesday",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "Tuesday"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the leap years: a year is a leap year when it divides exactly by 4. Only a 29 February between the two dates counts."
+   },
+   {
+    "say": "Same date, later year: 1 day on for each year, and 1 more for each 29 February in between."
+   }
+  ]
+ },
+ "G4_C_TIME_008": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "17 November 2023 was a Friday. We want the same date 6 years later.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "17 November 2023: Friday.  17 November 2029: ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "An ordinary year has 365 days. How many weeks is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "52 × 7 = 364"
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "365 = 52 × 7 + 1"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "50 weeks and 15 days",
+      "52 weeks and 1 day",
+      "52 weeks exactly"
+     ],
+     "answer": 1,
+     "ifNot": "52 sevens are 364, and 1 day is left over."
+    }
+   },
+   {
+    "say": "So each ordinary year moves the weekday on by 1 day. 6 years move it on by 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "6 × 1 = 6"
+     }
+    ]
+   },
+   {
+    "say": "Now the leap days. A 29 February falls in between: 2024, 2028. Each one adds 1 more day.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3l",
+      "text": "29 February in between: 2024, 2028",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "6 + 2 = 8"
+     }
+    ]
+   },
+   {
+    "say": "So we move 8 days on from Friday. That gives Saturday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "17 November 2029: Saturday",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "Saturday"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the leap years: a year is a leap year when it divides exactly by 4. Only a 29 February between the two dates counts."
+   },
+   {
+    "say": "Same date, later year: 1 day on for each year, and 1 more for each 29 February in between."
+   }
+  ]
+ },
+ "G4_C_TIME_009": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "4 June 2019 was a Tuesday. We want the same date 6 years later.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4 June 2019: Tuesday.  4 June 2025: ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "An ordinary year has 365 days. How many weeks is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "52 × 7 = 364"
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "365 = 52 × 7 + 1"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "50 weeks and 15 days",
+      "52 weeks and 1 day",
+      "52 weeks exactly"
+     ],
+     "answer": 1,
+     "ifNot": "52 sevens are 364, and 1 day is left over."
+    }
+   },
+   {
+    "say": "So each ordinary year moves the weekday on by 1 day. 6 years move it on by 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "6 × 1 = 6"
+     }
+    ]
+   },
+   {
+    "say": "Now the leap days. A 29 February falls in between: 2020, 2024. Each one adds 1 more day.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3l",
+      "text": "29 February in between: 2020, 2024",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "6 + 2 = 8"
+     }
+    ]
+   },
+   {
+    "say": "So we move 8 days on from Tuesday. That gives Wednesday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4 June 2025: Wednesday",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "Wednesday"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the leap years: a year is a leap year when it divides exactly by 4. Only a 29 February between the two dates counts."
+   },
+   {
+    "say": "Same date, later year: 1 day on for each year, and 1 more for each 29 February in between."
+   }
+  ]
+ },
+ "G4_C_TIME_010": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "17 February 2020 was a Monday. We want the same date 1 year later.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "17 February 2020: Monday.  17 February 2021: ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "An ordinary year has 365 days. How many weeks is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "52 × 7 = 364"
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "365 = 52 × 7 + 1"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "50 weeks and 15 days",
+      "52 weeks and 1 day",
+      "52 weeks exactly"
+     ],
+     "answer": 1,
+     "ifNot": "52 sevens are 364, and 1 day is left over."
+    }
+   },
+   {
+    "say": "So each ordinary year moves the weekday on by 1 day. 1 year move it on by 1.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "1 × 1 = 1"
+     }
+    ]
+   },
+   {
+    "say": "Now the leap days. A 29 February falls in between: 2020. Each one adds 1 more day.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3l",
+      "text": "29 February in between: 2020",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "1 + 1 = 2"
+     }
+    ]
+   },
+   {
+    "say": "So we move 2 days on from Monday. That gives Wednesday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "17 February 2021: Wednesday",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "Wednesday"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the leap years: a year is a leap year when it divides exactly by 4. Only a 29 February between the two dates counts."
+   },
+   {
+    "say": "Same date, later year: 1 day on for each year, and 1 more for each 29 February in between."
+   }
+  ]
+ },
+ "G4_C_TIME_011": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "17 January 2020 was a Friday. We want the same date 4 years later.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "17 January 2020: Friday.  17 January 2024: ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "An ordinary year has 365 days. How many weeks is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "52 × 7 = 364"
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "365 = 52 × 7 + 1"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "52 weeks exactly",
+      "50 weeks and 15 days",
+      "52 weeks and 1 day"
+     ],
+     "answer": 2,
+     "ifNot": "52 sevens are 364, and 1 day is left over."
+    }
+   },
+   {
+    "say": "So each ordinary year moves the weekday on by 1 day. 4 years move it on by 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4 × 1 = 4"
+     }
+    ]
+   },
+   {
+    "say": "Now the leap days. A 29 February falls in between: 2020. Each one adds 1 more day.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3l",
+      "text": "29 February in between: 2020",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "4 + 1 = 5"
+     }
+    ]
+   },
+   {
+    "say": "So we move 5 days on from Friday. That gives Wednesday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "17 January 2024: Wednesday",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "Wednesday"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the leap years: a year is a leap year when it divides exactly by 4. Only a 29 February between the two dates counts."
+   },
+   {
+    "say": "Same date, later year: 1 day on for each year, and 1 more for each 29 February in between."
+   }
+  ]
+ },
+ "G4_C_TIME_012": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The month has 31 days and starts on a Monday. How many Mondays?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "31 days. 1st: Monday. Mondays = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the date of the first Monday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "first Monday: the 1",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What do we add to get to the next Monday?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10",
+      "7",
+      "5"
+     ],
+     "answer": 1,
+     "ifNot": "A week has 7 days, so the same weekday comes every 7 days."
+    }
+   },
+   {
+    "say": "Keep adding 7: 1, 8, 15, 22, 29. The next would be past 31.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "Mondays: 1, 8, 15, 22, 29",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "29 + 7 = 36"
+     }
+    ]
+   },
+   {
+    "say": "Count them: 5 Mondays.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "5 Mondays",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "5"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "A quick check: 28 days make exactly 4 weeks. The 3 extra days are the first days of the week in the month, and those days come 5 times.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "28 = 4 × 7"
+     }
+    ]
+   },
+   {
+    "say": "Find the first one, then add 7 until you run out of month."
+   }
+  ]
+ },
+ "G4_C_TIME_013": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The month has 31 days and starts on a Sunday. How many Thursdays?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "31 days. 1st: Sunday. Thursdays = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the date of the first Thursday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "first Thursday: the 5",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What do we add to get to the next Thursday?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10",
+      "7",
+      "5"
+     ],
+     "answer": 1,
+     "ifNot": "A week has 7 days, so the same weekday comes every 7 days."
+    }
+   },
+   {
+    "say": "Keep adding 7: 5, 12, 19, 26. The next would be past 31.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "Thursdays: 5, 12, 19, 26",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "26 + 7 = 33"
+     }
+    ]
+   },
+   {
+    "say": "Count them: 4 Thursdays.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4 Thursdays",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "4"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "A quick check: 28 days make exactly 4 weeks. The 3 extra days are the first days of the week in the month, and those days come 5 times.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "28 = 4 × 7"
+     }
+    ]
+   },
+   {
+    "say": "Find the first one, then add 7 until you run out of month."
+   }
+  ]
+ },
+ "G4_C_TIME_014": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The month has 29 days and starts on a Thursday. How many Saturdays?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "29 days. 1st: Thursday. Saturdays = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the date of the first Saturday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "first Saturday: the 3",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What do we add to get to the next Saturday?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7",
+      "5",
+      "10"
+     ],
+     "answer": 0,
+     "ifNot": "A week has 7 days, so the same weekday comes every 7 days."
+    }
+   },
+   {
+    "say": "Keep adding 7: 3, 10, 17, 24. The next would be past 29.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "Saturdays: 3, 10, 17, 24",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "24 + 7 = 31"
+     }
+    ]
+   },
+   {
+    "say": "Count them: 4 Saturdays.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4 Saturdays",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "4"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "A quick check: 28 days make exactly 4 weeks. The 1 extra day are the first days of the week in the month, and those days come 5 times.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "28 = 4 × 7"
+     }
+    ]
+   },
+   {
+    "say": "Find the first one, then add 7 until you run out of month."
+   }
+  ]
+ },
+ "G4_C_TIME_015": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The month has 30 days and starts on a Thursday. How many Fridays?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "30 days. 1st: Thursday. Fridays = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the date of the first Friday.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "first Friday: the 2",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What do we add to get to the next Friday?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7",
+      "5",
+      "10"
+     ],
+     "answer": 0,
+     "ifNot": "A week has 7 days, so the same weekday comes every 7 days."
+    }
+   },
+   {
+    "say": "Keep adding 7: 2, 9, 16, 23, 30. The next would be past 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "Fridays: 2, 9, 16, 23, 30",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "30 + 7 = 37"
+     }
+    ]
+   },
+   {
+    "say": "Count them: 5 Fridays.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "5 Fridays",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "5"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "A quick check: 28 days make exactly 4 weeks. The 2 extra days are the first days of the week in the month, and those days come 5 times.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "28 = 4 × 7"
+     }
+    ]
+   },
+   {
+    "say": "Find the first one, then add 7 until you run out of month."
+   }
+  ]
+ },
+ "G4_C_TIME_016": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A flight leaves at 8 55 a m, and the journey takes 5 hours 40 minutes. When does it arrive?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Leaves 8:55 am. Takes 5 hours 40 minutes. Arrives ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add the hours first. 5 hours after 8 55 a m is 1 55 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "8:55 am + 5 hours: 1:55 pm",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the minutes. 55 plus 40 is 95 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "55 + 40 = 95"
+     }
+    ]
+   },
+   {
+    "say": "That is more than 60. What do we do with 95 minutes?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "95 − 60 = 35"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "make 1 hour and 35 minutes",
+      "write 95 minutes",
+      "make 1 hour and 55 minutes"
+     ],
+     "answer": 0,
+     "ifNot": "60 minutes make 1 hour. So 95 minutes is 1 hour and 35 minutes."
+    }
+   },
+   {
+    "say": "So it arrives at 2 35 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "2:35 pm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "2:35 pm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by counting back: 5 hours 40 minutes before 2 35 p m is 8 55 a m. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "2:35 pm − 5 hours 40 minutes = 8:55 am",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Watch noon and midnight: going past noon turns am into pm, and going past midnight turns pm into am."
+   }
+  ]
+ },
+ "G4_C_TIME_017": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A train leaves at 10 40 a m, and the journey takes 4 hours 40 minutes. When does it arrive?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Leaves 10:40 am. Takes 4 hours 40 minutes. Arrives ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add the hours first. 4 hours after 10 40 a m is 2 40 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "10:40 am + 4 hours: 2:40 pm",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the minutes. 40 plus 40 is 80 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "40 + 40 = 80"
+     }
+    ]
+   },
+   {
+    "say": "That is more than 60. What do we do with 80 minutes?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "80 − 60 = 20"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "write 80 minutes",
+      "make 1 hour and 40 minutes",
+      "make 1 hour and 20 minutes"
+     ],
+     "answer": 2,
+     "ifNot": "60 minutes make 1 hour. So 80 minutes is 1 hour and 20 minutes."
+    }
+   },
+   {
+    "say": "So it arrives at 3 20 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "3:20 pm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "3:20 pm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by counting back: 4 hours 40 minutes before 3 20 p m is 10 40 a m. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "3:20 pm − 4 hours 40 minutes = 10:40 am",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Watch noon and midnight: going past noon turns am into pm, and going past midnight turns pm into am."
+   }
+  ]
+ },
+ "G4_C_TIME_018": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A ferry leaves at 6 05 a m, and the journey takes 8 hours. When does it arrive?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Leaves 6:05 am. Takes 8 hours. Arrives ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add the hours first. 8 hours after 6 05 a m is 2 05 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "6:05 am + 8 hours: 2:05 pm",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "No minutes to add. Did we pass noon or midnight on the way?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "always",
+      "check the hours",
+      "never"
+     ],
+     "answer": 1,
+     "ifNot": "Going past noon or midnight switches am and pm."
+    }
+   },
+   {
+    "say": "So it arrives at 2 05 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "2:05 pm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "2:05 pm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by counting back: 8 hours before 2 05 p m is 6 05 a m. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "2:05 pm − 8 hours = 6:05 am",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Watch noon and midnight: going past noon turns am into pm, and going past midnight turns pm into am."
+   }
+  ]
+ },
+ "G4_C_TIME_019": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A ferry leaves at 5 30 a m, and the journey takes 11 hours 30 minutes. When does it arrive?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Leaves 5:30 am. Takes 11 hours 30 minutes. Arrives ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add the hours first. 11 hours after 5 30 a m is 4 30 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "5:30 am + 11 hours: 4:30 pm",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the minutes. 30 plus 30 is 60 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "30 + 30 = 60"
+     }
+    ]
+   },
+   {
+    "say": "That is more than 60. What do we do with 60 minutes?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "60 − 60 = 0"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "write 60 minutes",
+      "make 1 hour and 20 minutes",
+      "make 1 hour and 0 minutes"
+     ],
+     "answer": 2,
+     "ifNot": "60 minutes make 1 hour. So 60 minutes is 1 hour and 0 minutes."
+    }
+   },
+   {
+    "say": "So it arrives at 5 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "5:00 pm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "5:00 pm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by counting back: 11 hours 30 minutes before 5 p m is 5 30 a m. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "5:00 pm − 11 hours 30 minutes = 5:30 am",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Watch noon and midnight: going past noon turns am into pm, and going past midnight turns pm into am."
+   }
+  ]
+ },
+ "G4_C_TIME_020": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A train leaves at 9 30 a m, and the journey takes 9 hours 40 minutes. When does it arrive?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Leaves 9:30 am. Takes 9 hours 40 minutes. Arrives ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add the hours first. 9 hours after 9 30 a m is 6 30 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "9:30 am + 9 hours: 6:30 pm",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the minutes. 30 plus 40 is 70 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "30 + 40 = 70"
+     }
+    ]
+   },
+   {
+    "say": "That is more than 60. What do we do with 70 minutes?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "70 − 60 = 10"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "make 1 hour and 10 minutes",
+      "write 70 minutes",
+      "make 1 hour and 30 minutes"
+     ],
+     "answer": 0,
+     "ifNot": "60 minutes make 1 hour. So 70 minutes is 1 hour and 10 minutes."
+    }
+   },
+   {
+    "say": "So it arrives at 7 10 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7:10 pm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "7:10 pm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by counting back: 9 hours 40 minutes before 7 10 p m is 9 30 a m. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "7:10 pm − 9 hours 40 minutes = 9:30 am",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Watch noon and midnight: going past noon turns am into pm, and going past midnight turns pm into am."
+   }
+  ]
+ },
+ "G4_C_TIME_021": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A train leaves at 7 55 a m, and the journey takes 7 hours 55 minutes. When does it arrive?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Leaves 7:55 am. Takes 7 hours 55 minutes. Arrives ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add the hours first. 7 hours after 7 55 a m is 2 55 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "7:55 am + 7 hours: 2:55 pm",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the minutes. 55 plus 55 is 110 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "55 + 55 = 110"
+     }
+    ]
+   },
+   {
+    "say": "That is more than 60. What do we do with 110 minutes?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "110 − 60 = 50"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "make 1 hour and 50 minutes",
+      "write 110 minutes",
+      "make 1 hour and 70 minutes"
+     ],
+     "answer": 0,
+     "ifNot": "60 minutes make 1 hour. So 110 minutes is 1 hour and 50 minutes."
+    }
+   },
+   {
+    "say": "So it arrives at 3 50 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "3:50 pm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "3:50 pm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by counting back: 7 hours 55 minutes before 3 50 p m is 7 55 a m. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "3:50 pm − 7 hours 55 minutes = 7:55 am",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Watch noon and midnight: going past noon turns am into pm, and going past midnight turns pm into am."
+   }
+  ]
+ },
+ "G4_C_TIME_022": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "It starts at 6 45 a m and ends at 2 40 p m. How long is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6:45 am to 2:40 pm = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Count up in jumps. First, up to the next whole hour: 7 a m. That is 15 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "6:45 am to 7:00 am",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "60 − 45 = 15"
+     }
+    ]
+   },
+   {
+    "say": "Then whole hours, from 7 a m to 2 p m. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "7:00 am to 2:00 pm: 7 hours",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "8",
+      "5",
+      "7"
+     ],
+     "answer": 2,
+     "ifNot": "Count the hours one by one on the clock, and remember that after noon the count starts again at 1."
+    }
+   },
+   {
+    "say": "Then the last 40 minutes, up to 2 40 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "15 + 40 = 55"
+     }
+    ]
+   },
+   {
+    "say": "Altogether: 7 hours 55 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7 hours 55 minutes",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "7 hours 55 minutes"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a duration, count up: to the next hour, whole hours, then the minutes left. Never subtract clock times like ordinary numbers."
+   }
+  ]
+ },
+ "G4_C_TIME_023": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "It starts at 10 25 p m and ends at 7 15 a m. How long is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "10:25 pm to 7:15 am = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Count up in jumps. First, up to the next whole hour: 11 p m. That is 35 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "10:25 pm to 11:00 pm",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "60 − 25 = 35"
+     }
+    ]
+   },
+   {
+    "say": "Then whole hours, from 11 p m to 7 a m. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "11:00 pm to 7:00 am: 8 hours",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9",
+      "4",
+      "8"
+     ],
+     "answer": 2,
+     "ifNot": "Count the hours one by one on the clock, and remember that after noon the count starts again at 1."
+    }
+   },
+   {
+    "say": "Then the last 15 minutes, up to 7 15 a m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "35 + 15 = 50"
+     }
+    ]
+   },
+   {
+    "say": "Altogether: 8 hours 50 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "8 hours 50 minutes",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8 hours 50 minutes"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a duration, count up: to the next hour, whole hours, then the minutes left. Never subtract clock times like ordinary numbers."
+   }
+  ]
+ },
+ "G4_C_TIME_024": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "It starts at 9 30 a m and ends at 5 15 p m. How long is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "9:30 am to 5:15 pm = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Count up in jumps. First, up to the next whole hour: 10 a m. That is 30 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "9:30 am to 10:00 am",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "60 − 30 = 30"
+     }
+    ]
+   },
+   {
+    "say": "Then whole hours, from 10 a m to 5 p m. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "10:00 am to 5:00 pm: 7 hours",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "8",
+      "5",
+      "7"
+     ],
+     "answer": 2,
+     "ifNot": "Count the hours one by one on the clock, and remember that after noon the count starts again at 1."
+    }
+   },
+   {
+    "say": "Then the last 15 minutes, up to 5 15 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "30 + 15 = 45"
+     }
+    ]
+   },
+   {
+    "say": "Altogether: 7 hours 45 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7 hours 45 minutes",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "7 hours 45 minutes"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a duration, count up: to the next hour, whole hours, then the minutes left. Never subtract clock times like ordinary numbers."
+   }
+  ]
+ },
+ "G4_C_TIME_025": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "It starts at 8 30 p m and ends at 5 15 a m. How long is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "8:30 pm to 5:15 am = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Count up in jumps. First, up to the next whole hour: 9 p m. That is 30 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "8:30 pm to 9:00 pm",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "60 − 30 = 30"
+     }
+    ]
+   },
+   {
+    "say": "Then whole hours, from 9 p m to 5 a m. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "9:00 pm to 5:00 am: 8 hours",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9",
+      "4",
+      "8"
+     ],
+     "answer": 2,
+     "ifNot": "Count the hours one by one on the clock, and remember that after noon the count starts again at 1."
+    }
+   },
+   {
+    "say": "Then the last 15 minutes, up to 5 15 a m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "30 + 15 = 45"
+     }
+    ]
+   },
+   {
+    "say": "Altogether: 8 hours 45 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "8 hours 45 minutes",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8 hours 45 minutes"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a duration, count up: to the next hour, whole hours, then the minutes left. Never subtract clock times like ordinary numbers."
+   }
+  ]
+ },
+ "G4_C_TIME_026": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "It starts at 8 30 a m and ends at 6 25 p m. How long is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "8:30 am to 6:25 pm = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Count up in jumps. First, up to the next whole hour: 9 a m. That is 30 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "8:30 am to 9:00 am",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "60 − 30 = 30"
+     }
+    ]
+   },
+   {
+    "say": "Then whole hours, from 9 a m to 6 p m. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "9:00 am to 6:00 pm: 9 hours",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9",
+      "10",
+      "3"
+     ],
+     "answer": 0,
+     "ifNot": "Count the hours one by one on the clock, and remember that after noon the count starts again at 1."
+    }
+   },
+   {
+    "say": "Then the last 25 minutes, up to 6 25 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "30 + 25 = 55"
+     }
+    ]
+   },
+   {
+    "say": "Altogether: 9 hours 55 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "9 hours 55 minutes",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "9 hours 55 minutes"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a duration, count up: to the next hour, whole hours, then the minutes left. Never subtract clock times like ordinary numbers."
+   }
+  ]
+ },
+ "G4_C_TIME_027": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The clock was right at 6 a m. It gains 3 minutes every hour. What does it show at 3 p m?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Right at 6:00 am. Gains 3 min each hour. At 3:00 pm shows ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, how many hours pass? From 6 a m to 3 p m is 9 hours.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "15 − 6 = 9"
+     }
+    ]
+   },
+   {
+    "say": "In each of those hours the clock gains 3 minutes. How much altogether?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "9 × 3 = 27"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "30 minutes",
+      "27 minutes",
+      "3 minutes"
+     ],
+     "answer": 1,
+     "ifNot": "9 hours, 3 minutes each: 9 times 3."
+    }
+   },
+   {
+    "say": "A clock that gains runs fast. So it shows 27 minutes after 3 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "27 minutes fast",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the clock shows 3 27 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "3:27 pm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "3:27 pm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "A fast clock is ahead of the real time, a slow clock is behind. Find the total, then move the right way."
+   }
+  ]
+ },
+ "G4_C_TIME_028": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The clock was right at 10 a m. It loses 2 minutes every hour. What does it show at 9 p m?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Right at 10:00 am. Loses 2 min each hour. At 9:00 pm shows ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, how many hours pass? From 10 a m to 9 p m is 11 hours.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "21 − 10 = 11"
+     }
+    ]
+   },
+   {
+    "say": "In each of those hours the clock loses 2 minutes. How much altogether?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "11 × 2 = 22"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "22 minutes",
+      "2 minutes",
+      "24 minutes"
+     ],
+     "answer": 0,
+     "ifNot": "11 hours, 2 minutes each: 11 times 2."
+    }
+   },
+   {
+    "say": "A clock that loses runs slow. So it shows 22 minutes before 9 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "22 minutes slow",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the clock shows 8 38 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "8:38 pm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8:38 pm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "A fast clock is ahead of the real time, a slow clock is behind. Find the total, then move the right way."
+   }
+  ]
+ },
+ "G4_C_TIME_029": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The clock was right at 7 a m. It gains 5 minutes every hour. What does it show at 4 p m?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Right at 7:00 am. Gains 5 min each hour. At 4:00 pm shows ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, how many hours pass? From 7 a m to 4 p m is 9 hours.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "16 − 7 = 9"
+     }
+    ]
+   },
+   {
+    "say": "In each of those hours the clock gains 5 minutes. How much altogether?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "9 × 5 = 45"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "45 minutes",
+      "5 minutes",
+      "50 minutes"
+     ],
+     "answer": 0,
+     "ifNot": "9 hours, 5 minutes each: 9 times 5."
+    }
+   },
+   {
+    "say": "A clock that gains runs fast. So it shows 45 minutes after 4 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "45 minutes fast",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the clock shows 4 45 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4:45 pm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "4:45 pm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "A fast clock is ahead of the real time, a slow clock is behind. Find the total, then move the right way."
+   }
+  ]
+ },
+ "G4_C_TIME_030": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The clock was right at 9 a m. It loses 6 minutes every hour. What does it show at 2 p m?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Right at 9:00 am. Loses 6 min each hour. At 2:00 pm shows ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, how many hours pass? From 9 a m to 2 p m is 5 hours.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "14 − 9 = 5"
+     }
+    ]
+   },
+   {
+    "say": "In each of those hours the clock loses 6 minutes. How much altogether?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "5 × 6 = 30"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "36 minutes",
+      "30 minutes",
+      "6 minutes"
+     ],
+     "answer": 1,
+     "ifNot": "5 hours, 6 minutes each: 5 times 6."
+    }
+   },
+   {
+    "say": "A clock that loses runs slow. So it shows 30 minutes before 2 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "30 minutes slow",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the clock shows 1 30 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "1:30 pm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "1:30 pm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "A fast clock is ahead of the real time, a slow clock is behind. Find the total, then move the right way."
+   }
+  ]
+ },
+ "G4_C_TIME_031": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The clock was right at 10 a m. It gains 5 minutes every hour. What does it show at 9 p m?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Right at 10:00 am. Gains 5 min each hour. At 9:00 pm shows ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, how many hours pass? From 10 a m to 9 p m is 11 hours.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "21 − 10 = 11"
+     }
+    ]
+   },
+   {
+    "say": "In each of those hours the clock gains 5 minutes. How much altogether?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "11 × 5 = 55"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "60 minutes",
+      "55 minutes",
+      "5 minutes"
+     ],
+     "answer": 1,
+     "ifNot": "11 hours, 5 minutes each: 11 times 5."
+    }
+   },
+   {
+    "say": "A clock that gains runs fast. So it shows 55 minutes after 9 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "55 minutes fast",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the clock shows 9 55 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "9:55 pm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "9:55 pm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "A fast clock is ahead of the real time, a slow clock is behind. Find the total, then move the right way."
+   }
+  ]
+ },
+ "G4_C_TIME_032": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "They ring together at 7 35 a m. One every 20 minutes, the other every 30. When together again?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Together at 7:35 am. Every 20 and every 30 min. Next?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "List the minutes for the first: 20, 40, 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "20: 20, 40, 60",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "And for the second: 30, 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "30: 30, 60",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which number is the first one in both lists?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "3 × 20 = 60"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "60",
+      "600",
+      "50"
+     ],
+     "answer": 0,
+     "ifNot": "60 is the smallest number that both 20 and 30 go into."
+    }
+   },
+   {
+    "say": "So they are together again 60 minutes after 7 35 a m. That is 8 35 a m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "8:35 am",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8:35 am"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Things that repeat meet again after the smallest number both go into. Then add it to the starting time."
+   }
+  ]
+ },
+ "G4_C_TIME_033": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "They flash together at 9 15 a m. One every 10 minutes, the other every 25. When together again?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Together at 9:15 am. Every 10 and every 25 min. Next?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "List the minutes for the first: 10, 20, 30, 40, 50.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "10: 10, 20, 30, 40, 50",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "And for the second: 25, 50.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "25: 25, 50",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which number is the first one in both lists?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "5 × 10 = 50"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "35",
+      "50",
+      "250"
+     ],
+     "answer": 1,
+     "ifNot": "50 is the smallest number that both 10 and 25 go into."
+    }
+   },
+   {
+    "say": "So they are together again 50 minutes after 9 15 a m. That is 10 05 a m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "10:05 am",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "10:05 am"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Things that repeat meet again after the smallest number both go into. Then add it to the starting time."
+   }
+  ]
+ },
+ "G4_C_TIME_034": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "They leave the depot together at 8 25 a m. One every 12 minutes, the other every 18. When together again?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Together at 8:25 am. Every 12 and every 18 min. Next?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "List the minutes for the first: 12, 24, 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "12: 12, 24, 36",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "And for the second: 18, 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "18: 18, 36",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which number is the first one in both lists?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "3 × 12 = 36"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "216",
+      "30",
+      "36"
+     ],
+     "answer": 2,
+     "ifNot": "36 is the smallest number that both 12 and 18 go into."
+    }
+   },
+   {
+    "say": "So they are together again 36 minutes after 8 25 a m. That is 9 01 a m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "9:01 am",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "9:01 am"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Things that repeat meet again after the smallest number both go into. Then add it to the starting time."
+   }
+  ]
+ },
+ "G4_C_TIME_035": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "They flash together at 10 a m. One every 15 minutes, the other every 20. When together again?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Together at 10:00 am. Every 15 and every 20 min. Next?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "List the minutes for the first: 15, 30, 45, 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "15: 15, 30, 45, 60",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "And for the second: 20, 40, 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "20: 20, 40, 60",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which number is the first one in both lists?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "4 × 15 = 60"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "300",
+      "35",
+      "60"
+     ],
+     "answer": 2,
+     "ifNot": "60 is the smallest number that both 15 and 20 go into."
+    }
+   },
+   {
+    "say": "So they are together again 60 minutes after 10 a m. That is 11 a m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "11:00 am",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "11:00 am"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Things that repeat meet again after the smallest number both go into. Then add it to the starting time."
+   }
+  ]
+ },
+ "G4_C_TIME_036": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "They ring together at 7 10 a m. One every 9 minutes, the other every 12. When together again?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Together at 7:10 am. Every 9 and every 12 min. Next?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "List the minutes for the first: 9, 18, 27, 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "9: 9, 18, 27, 36",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "And for the second: 12, 24, 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "12: 12, 24, 36",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which number is the first one in both lists?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "4 × 9 = 36"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "21",
+      "36",
+      "108"
+     ],
+     "answer": 1,
+     "ifNot": "36 is the smallest number that both 9 and 12 go into."
+    }
+   },
+   {
+    "say": "So they are together again 36 minutes after 7 10 a m. That is 7 46 a m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7:46 am",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "7:46 am"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Things that repeat meet again after the smallest number both go into. Then add it to the starting time."
+   }
+  ]
+ },
+ "G4_C_TIME_037": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "How many minutes are there in 6 hours 22 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "How many minutes are there in 6 hours 22 minutes?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Time does not count in tens. How many go in the bigger unit?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "30 minutes in an hour",
+      "60 minutes in an hour",
+      "100 minutes in an hour"
+     ],
+     "answer": 1,
+     "ifNot": "Units of time do not go in tens or hundreds like metres and grams."
+    }
+   },
+   {
+    "say": "Here is the fact we need: 1 hour is 60 minutes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Next: 6 times 60 is 360.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "6 × 60 = 360"
+     }
+    ]
+   },
+   {
+    "say": "Next: 360 plus 22 is 382.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "360 + 22 = 382"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 382.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "382",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "382"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Time does not go in tens, so never move the digits the way you would for metres or grams."
+   }
+  ]
+ },
+ "G4_C_TIME_038": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Write 14170 seconds in hours, minutes and seconds.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "14170 seconds = ? h ? min ? s",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Time does not count in tens. How many go in the bigger unit?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "60 seconds in an hour",
+      "3600 seconds in an hour",
+      "1000 seconds in an hour"
+     ],
+     "answer": 1,
+     "ifNot": "Units of time do not go in tens or hundreds like metres and grams."
+    }
+   },
+   {
+    "say": "Here is the fact we need: 1 hour is 3600 seconds.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 hour = 3600 seconds",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Next: 3 times 3600 is 10800.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "3 × 3600 = 10800"
+     }
+    ]
+   },
+   {
+    "say": "Next: 14170 minus 10800 is 3370.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "14170 − 10800 = 3370"
+     }
+    ]
+   },
+   {
+    "say": "Next: 56 times 60 is 3360.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "56 × 60 = 3360"
+     }
+    ]
+   },
+   {
+    "say": "Next: 3370 minus 3360 is 10.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "3370 − 3360 = 10"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 3 hours 56 minutes 10 seconds.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "3 hours 56 minutes 10 seconds",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "3"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Time does not go in tens, so never move the digits the way you would for metres or grams."
+   }
+  ]
+ },
+ "G4_C_TIME_039": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A festival lasts 2 days 9 hours. How many hours is that.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "How many hours is that?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Time does not count in tens. How many go in the bigger unit?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "24 hours in a day",
+      "12 hours in a day",
+      "60 hours in a day"
+     ],
+     "answer": 0,
+     "ifNot": "Units of time do not go in tens or hundreds like metres and grams."
+    }
+   },
+   {
+    "say": "Here is the fact we need: 1 day is 24 hours.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 day = 24 hours",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Next: 2 times 24 is 48.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "2 × 24 = 48"
+     }
+    ]
+   },
+   {
+    "say": "Next: 48 plus 9 is 57.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "48 + 9 = 57"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 57.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "57",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "57"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Time does not go in tens, so never move the digits the way you would for metres or grams."
+   }
+  ]
+ },
+ "G4_C_TIME_040": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A song is 14 minutes 53 seconds long. How many seconds is that.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "How many seconds is that?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Time does not count in tens. How many go in the bigger unit?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100 seconds in a minute",
+      "30 seconds in a minute",
+      "60 seconds in a minute"
+     ],
+     "answer": 2,
+     "ifNot": "Units of time do not go in tens or hundreds like metres and grams."
+    }
+   },
+   {
+    "say": "Here is the fact we need: 1 minute is 60 seconds.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 minute = 60 seconds",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Next: 14 times 60 is 840.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "14 × 60 = 840"
+     }
+    ]
+   },
+   {
+    "say": "Next: 840 plus 53 is 893.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "840 + 53 = 893"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 893.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "893",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "893"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Time does not go in tens, so never move the digits the way you would for metres or grams."
+   }
+  ]
+ },
+ "G4_C_TIME_041": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Write 11967 seconds in hours, minutes and seconds.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "11967 seconds = ? h ? min ? s",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Time does not count in tens. How many go in the bigger unit?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "60 seconds in an hour",
+      "3600 seconds in an hour",
+      "1000 seconds in an hour"
+     ],
+     "answer": 1,
+     "ifNot": "Units of time do not go in tens or hundreds like metres and grams."
+    }
+   },
+   {
+    "say": "Here is the fact we need: 1 hour is 3600 seconds.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 hour = 3600 seconds",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Next: 3 times 3600 is 10800.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "3 × 3600 = 10800"
+     }
+    ]
+   },
+   {
+    "say": "Next: 11967 minus 10800 is 1167.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "11967 − 10800 = 1167"
+     }
+    ]
+   },
+   {
+    "say": "Next: 19 times 60 is 1140.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "19 × 60 = 1140"
+     }
+    ]
+   },
+   {
+    "say": "Next: 1167 minus 1140 is 27.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "1167 − 1140 = 27"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 3 hours 19 minutes 27 seconds.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "3 hours 19 minutes 27 seconds",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "3"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Time does not go in tens, so never move the digits the way you would for metres or grams."
+   }
+  ]
+ },
+ "G4_C_TIME_042": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We must change 6 25 p m to the 24-hour clock.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6:25 pm = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Is this time before noon or after noon?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "before noon",
+      "exactly noon",
+      "after noon"
+     ],
+     "answer": 2,
+     "ifNot": "pm times are after noon."
+    }
+   },
+   {
+    "say": "After noon, the 24-hour clock keeps counting on instead of starting again at 1. So we add twelve hours.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "6 + 12 = 18"
+     }
+    ]
+   },
+   {
+    "say": "The minutes do not change. So the answer is 18 25.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "18:25",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "18:25"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: both ways of writing it name the same moment of the day.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "6:25 pm = 18:25",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "On the 24-hour clock, am hours stay the same and pm hours keep counting on from noon. The minutes never change."
+   }
+  ]
+ },
+ "G4_C_TIME_043": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We must change 9 55 a m to the 24-hour clock.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "9:55 am = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Is this time before noon or after noon?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "exactly noon",
+      "before noon",
+      "after noon"
+     ],
+     "answer": 1,
+     "ifNot": "am times are before noon."
+    }
+   },
+   {
+    "say": "Before noon, the hours are the same on both clocks. The 24-hour clock just writes two digits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "hours stay: 9",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The minutes do not change. So the answer is 09 55.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "09:55",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "09:55"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: both ways of writing it name the same moment of the day.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "9:55 am = 09:55",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "On the 24-hour clock, am hours stay the same and pm hours keep counting on from noon. The minutes never change."
+   }
+  ]
+ },
+ "G4_C_TIME_044": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We must change 21 20 to the 12-hour clock.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "21:20 = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Is this time before noon or after noon?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "after noon",
+      "before noon",
+      "exactly noon"
+     ],
+     "answer": 0,
+     "ifNot": "pm times are after noon."
+    }
+   },
+   {
+    "say": "After noon, the 24-hour clock keeps counting on instead of starting again at 1. So we take away twelve hours.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "21 − 12 = 9"
+     }
+    ]
+   },
+   {
+    "say": "The minutes do not change. So the answer is 9 20 p m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "9:20 pm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "9:20 pm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: both ways of writing it name the same moment of the day.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "9:20 pm = 21:20",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "On the 24-hour clock, am hours stay the same and pm hours keep counting on from noon. The minutes never change."
+   }
+  ]
+ },
+ "G4_C_TIME_045": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We must change 4 50 to the 12-hour clock.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "04:50 = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Is this time before noon or after noon?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "exactly noon",
+      "before noon",
+      "after noon"
+     ],
+     "answer": 1,
+     "ifNot": "am times are before noon."
+    }
+   },
+   {
+    "say": "Before noon, the hours are the same on both clocks. The 24-hour clock just writes two digits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "hours stay: 4",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The minutes do not change. So the answer is 4 50 a m.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4:50 am",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "4:50 am"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: both ways of writing it name the same moment of the day.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "4:50 am = 04:50",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "On the 24-hour clock, am hours stay the same and pm hours keep counting on from noon. The minutes never change."
+   }
+  ]
+ },
+ "G4_C_TIME_046": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We start on 24 May 2028 and go 68 days on.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "24 May 2028 + 68 days = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, the rest of May. It has 31 days, so 7 days are left after the 24.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "31 − 24 = 7"
+     }
+    ]
+   },
+   {
+    "say": "Do we count 24 May 2028 itself?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, start the day after",
+      "yes, it is day 1",
+      "only if it is a Monday"
+     ],
+     "answer": 0,
+     "ifNot": "The first day after 24 May 2028 is day 1. The starting day is day 0."
+    }
+   },
+   {
+    "say": "That leaves 61 days to go.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "68 − 7 = 61"
+     }
+    ]
+   },
+   {
+    "say": "The whole of June is 30 days. 61 take away 30 leaves 31.",
+    "board": [
+     {
+      "op": "write",
+      "id": "mJun",
+      "text": "61 − 30 = 31"
+     }
+    ]
+   },
+   {
+    "say": "31 days into July is the 31.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "31 July",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "31 July"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a date so many days on: use up the rest of the month, then whole months, and the days left give the date."
+   }
+  ]
+ },
+ "G4_C_TIME_047": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We start on 1 September 2024 and go 77 days on.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "1 September 2024 + 77 days = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, the rest of September. It has 30 days, so 29 days are left after the 1.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "30 − 1 = 29"
+     }
+    ]
+   },
+   {
+    "say": "Do we count 1 September 2024 itself?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "only if it is a Monday",
+      "no, start the day after",
+      "yes, it is day 1"
+     ],
+     "answer": 1,
+     "ifNot": "The first day after 1 September 2024 is day 1. The starting day is day 0."
+    }
+   },
+   {
+    "say": "That leaves 48 days to go.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "77 − 29 = 48"
+     }
+    ]
+   },
+   {
+    "say": "The whole of October is 31 days. 48 take away 31 leaves 17.",
+    "board": [
+     {
+      "op": "write",
+      "id": "mOct",
+      "text": "48 − 31 = 17"
+     }
+    ]
+   },
+   {
+    "say": "17 days into November is the 17.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "17 November",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "17 November"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a date so many days on: use up the rest of the month, then whole months, and the days left give the date."
+   }
+  ]
+ },
+ "G4_C_TIME_048": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We start on 16 April 2028 and go 58 days on.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "16 April 2028 + 58 days = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, the rest of April. It has 30 days, so 14 days are left after the 16.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "30 − 16 = 14"
+     }
+    ]
+   },
+   {
+    "say": "Do we count 16 April 2028 itself?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "only if it is a Monday",
+      "no, start the day after",
+      "yes, it is day 1"
+     ],
+     "answer": 1,
+     "ifNot": "The first day after 16 April 2028 is day 1. The starting day is day 0."
+    }
+   },
+   {
+    "say": "That leaves 44 days to go.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "58 − 14 = 44"
+     }
+    ]
+   },
+   {
+    "say": "The whole of May is 31 days. 44 take away 31 leaves 13.",
+    "board": [
+     {
+      "op": "write",
+      "id": "mMay",
+      "text": "44 − 31 = 13"
+     }
+    ]
+   },
+   {
+    "say": "13 days into June is the 13.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "13 June",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "13 June"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a date so many days on: use up the rest of the month, then whole months, and the days left give the date."
+   }
+  ]
+ },
+ "G4_C_TIME_049": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We start on 26 January 2027 and go 76 days on.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "26 January 2027 + 76 days = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, the rest of January. It has 31 days, so 5 days are left after the 26.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "31 − 26 = 5"
+     }
+    ]
+   },
+   {
+    "say": "Do we count 26 January 2027 itself?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, start the day after",
+      "yes, it is day 1",
+      "only if it is a Monday"
+     ],
+     "answer": 0,
+     "ifNot": "The first day after 26 January 2027 is day 1. The starting day is day 0."
+    }
+   },
+   {
+    "say": "That leaves 71 days to go.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "76 − 5 = 71"
+     }
+    ]
+   },
+   {
+    "say": "The whole of February is 28 days. 71 take away 28 leaves 43.",
+    "board": [
+     {
+      "op": "write",
+      "id": "mFeb",
+      "text": "71 − 28 = 43"
+     }
+    ]
+   },
+   {
+    "say": "The whole of March is 31 days. 43 take away 31 leaves 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "mMar",
+      "text": "43 − 31 = 12"
+     }
+    ]
+   },
+   {
+    "say": "12 days into April is the 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "12 April",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "12 April"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a date so many days on: use up the rest of the month, then whole months, and the days left give the date."
+   }
+  ]
+ },
+ "G4_C_TIME_050": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We start on 9 July 2025 and go 115 days on.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "9 July 2025 + 115 days = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, the rest of July. It has 31 days, so 22 days are left after the 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "31 − 9 = 22"
+     }
+    ]
+   },
+   {
+    "say": "Do we count 9 July 2025 itself?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, start the day after",
+      "yes, it is day 1",
+      "only if it is a Monday"
+     ],
+     "answer": 0,
+     "ifNot": "The first day after 9 July 2025 is day 1. The starting day is day 0."
+    }
+   },
+   {
+    "say": "That leaves 93 days to go.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "115 − 22 = 93"
+     }
+    ]
+   },
+   {
+    "say": "The whole of August is 31 days. 93 take away 31 leaves 62.",
+    "board": [
+     {
+      "op": "write",
+      "id": "mAug",
+      "text": "93 − 31 = 62"
+     }
+    ]
+   },
+   {
+    "say": "The whole of September is 30 days. 62 take away 30 leaves 32.",
+    "board": [
+     {
+      "op": "write",
+      "id": "mSep",
+      "text": "62 − 30 = 32"
+     }
+    ]
+   },
+   {
+    "say": "The whole of October is 31 days. 32 take away 31 leaves 1.",
+    "board": [
+     {
+      "op": "write",
+      "id": "mOct",
+      "text": "32 − 31 = 1"
+     }
+    ]
+   },
+   {
+    "say": "1 days into November is the 1.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "1 November",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "1 November"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a date so many days on: use up the rest of the month, then whole months, and the days left give the date."
+   }
+  ]
+ }
+}

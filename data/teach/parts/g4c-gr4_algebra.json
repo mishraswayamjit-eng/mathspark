@@ -1,0 +1,3727 @@
+{
+ "G4_C_ALGEBRA_001": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "p is 6 and q is 2. We want the value of 8 p plus 7 q.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "p = 6, q = 2",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "8p + 7q",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at 8 p. The 8 and the p sit side by side. When p is 6, what does that mean?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "86",
+      "8 plus 6",
+      "8 times 6"
+     ],
+     "answer": 2,
+     "ifNot": "A number next to a letter means times. So 8 p is 8 times 6."
+    }
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "8 × 6 + 7 × 2"
+     }
+    ]
+   },
+   {
+    "say": "There are 3 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7 × 2",
+      "48 + 14",
+      "8 × 6"
+     ],
+     "answer": 2,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "8 times 6 is 48. 7 times 2 is 14.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "8 × 6 = 48"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "7 × 2 = 14"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 48 plus 14 is 62.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "48 + 14 = 62",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "62"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 62. Swap the letters for their numbers, then do the jobs in the right order."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_002": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "a is 7 and b is 6. We want the value of 3 a minus 3 b.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "a = 7, b = 6",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "3a − 3b",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at 3 a. The 3 and the a sit side by side. When a is 7, what does that mean?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "37",
+      "3 plus 7",
+      "3 times 7"
+     ],
+     "answer": 2,
+     "ifNot": "A number next to a letter means times. So 3 a is 3 times 7."
+    }
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "3 × 7 − 3 × 6"
+     }
+    ]
+   },
+   {
+    "say": "There are 3 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "21 − 18",
+      "3 × 7",
+      "3 × 6"
+     ],
+     "answer": 1,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "3 times 7 is 21. 3 times 6 is 18.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "3 × 7 = 21"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "3 × 6 = 18"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 21 minus 18 is 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "21 − 18 = 3",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "3"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 3. Swap the letters for their numbers, then do the jobs in the right order."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_003": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "x is 2 and y is 4. We want the value of x times y minus 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "x = 2, y = 4",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "x × y − 6",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "2 × 4 − 6"
+     }
+    ]
+   },
+   {
+    "say": "There are 2 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2 × 4",
+      "8 − 6"
+     ],
+     "answer": 0,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "2 times 4 is 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "2 × 4 = 8"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 8 minus 6 is 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "8 − 6 = 2",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "2"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 2. Swap the letters for their numbers, then do the jobs in the right order."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_004": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "c is 6 and d is 7. We want the value of open bracket c plus d close bracket times open bracket d minus c close bracket.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "c = 6, d = 7",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "(c + d) × (d − c)",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "(6 + 7) × (7 − 6)"
+     }
+    ]
+   },
+   {
+    "say": "There are 3 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7 − 6",
+      "13 × 1",
+      "6 + 7"
+     ],
+     "answer": 2,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "6 plus 7 is 13. 7 minus 6 is 1.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "6 + 7 = 13"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "7 − 6 = 1"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 13 times 1 is 13.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "13 × 1 = 13",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "13"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 13. Swap the letters for their numbers, then do the jobs in the right order."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_005": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "r is 6 and k is 7. We want the value of 2 r plus 5 k minus 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "r = 6, k = 7",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "2r + 5k − 4",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at 2 r. The 2 and the r sit side by side. When r is 6, what does that mean?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "26",
+      "2 plus 6",
+      "2 times 6"
+     ],
+     "answer": 2,
+     "ifNot": "A number next to a letter means times. So 2 r is 2 times 6."
+    }
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "2 × 6 + 5 × 7 − 4"
+     }
+    ]
+   },
+   {
+    "say": "There are 4 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2 × 6",
+      "5 × 7",
+      "12 + 35"
+     ],
+     "answer": 0,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "2 times 6 is 12. 5 times 7 is 35.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "2 × 6 = 12"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "5 × 7 = 35"
+     }
+    ]
+   },
+   {
+    "say": "12 plus 35 is 47.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "12 + 35 = 47"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 47 minus 4 is 43.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "47 − 4 = 43",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "43"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 43. Swap the letters for their numbers, then do the jobs in the right order."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_006": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "y is 9 and z is 6. We want the value of 5 y minus 2 z.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "y = 9, z = 6",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "5y − 2z",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at 5 y. The 5 and the y sit side by side. When y is 9, what does that mean?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5 times 9",
+      "59",
+      "5 plus 9"
+     ],
+     "answer": 0,
+     "ifNot": "A number next to a letter means times. So 5 y is 5 times 9."
+    }
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "5 × 9 − 2 × 6"
+     }
+    ]
+   },
+   {
+    "say": "There are 3 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2 × 6",
+      "45 − 12",
+      "5 × 9"
+     ],
+     "answer": 2,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "5 times 9 is 45. 2 times 6 is 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "5 × 9 = 45"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "2 × 6 = 12"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 45 minus 12 is 33.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "45 − 12 = 33",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "33"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 33. Swap the letters for their numbers, then do the jobs in the right order."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_007": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "p is 5 and q is 3. We want the value of 7 p minus 9 q.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "p = 5, q = 3",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "7p − 9q",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at 7 p. The 7 and the p sit side by side. When p is 5, what does that mean?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7 plus 5",
+      "7 times 5",
+      "75"
+     ],
+     "answer": 1,
+     "ifNot": "A number next to a letter means times. So 7 p is 7 times 5."
+    }
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "7 × 5 − 9 × 3"
+     }
+    ]
+   },
+   {
+    "say": "There are 3 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "35 − 27",
+      "7 × 5",
+      "9 × 3"
+     ],
+     "answer": 1,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "7 times 5 is 35. 9 times 3 is 27.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "7 × 5 = 35"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "9 × 3 = 27"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 35 minus 27 is 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "35 − 27 = 8",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 8. Swap the letters for their numbers, then do the jobs in the right order."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_008": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "x is 8, and y is 2 x, plus 5. We want the value of open bracket y minus x close bracket times open bracket y plus x close bracket.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "x = 8,  y = 2x + 5",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "(y − x) × (y + x)",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Before we can use y, we need its number. How do we find y?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "28 plus 5",
+      "2 plus 8",
+      "2 times 8, plus 5"
+     ],
+     "answer": 2,
+     "ifNot": "2 x means 2 times x, and x is 8."
+    }
+   },
+   {
+    "say": "2 times 8, plus 5, makes 21. So y is 21.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "2 × 8 + 5 = 21"
+     },
+     {
+      "op": "note",
+      "line": "d",
+      "target": {
+       "text": "21"
+      },
+      "text": "y = 21"
+     }
+    ]
+   },
+   {
+    "say": "Now put 8 for x and 21 for y, and work it out. 21 minus 8 is 13.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "21 − 8 = 13"
+     }
+    ]
+   },
+   {
+    "say": "21 plus 8 is 29.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "21 + 8 = 29"
+     }
+    ]
+   },
+   {
+    "say": "And 13 times 29 is 377.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "13 × 29 = 377",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "377"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 377. Find the letter that depends on the other first, then work out each part."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_009": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "c is 7, and d is 2 c, plus 4. We want the value of 2 d minus 4 c.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "c = 7,  d = 2c + 4",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "2d − 4c",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Before we can use d, we need its number. How do we find d?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2 times 7, plus 4",
+      "27 plus 4",
+      "2 plus 7"
+     ],
+     "answer": 0,
+     "ifNot": "2 c means 2 times c, and c is 7."
+    }
+   },
+   {
+    "say": "2 times 7, plus 4, makes 18. So d is 18.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "2 × 7 + 4 = 18"
+     },
+     {
+      "op": "note",
+      "line": "d",
+      "target": {
+       "text": "18"
+      },
+      "text": "d = 18"
+     }
+    ]
+   },
+   {
+    "say": "Now put 7 for c and 18 for d, and work it out. 2 times 18 is 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "2 × 18 = 36"
+     }
+    ]
+   },
+   {
+    "say": "4 times 7 is 28.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "4 × 7 = 28"
+     }
+    ]
+   },
+   {
+    "say": "And 36 minus 28 is 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "36 − 28 = 8",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 8. Find the letter that depends on the other first, then work out each part."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_010": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "r is 5, and k is 2 r, minus 4. We want the value of 6 r plus 6 times open bracket k minus r close bracket.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "r = 5,  k = 2r − 4",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "6r + 6 × (k − r)",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Before we can use k, we need its number. How do we find k?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "25 minus 4",
+      "2 plus 5",
+      "2 times 5, minus 4"
+     ],
+     "answer": 2,
+     "ifNot": "2 r means 2 times r, and r is 5."
+    }
+   },
+   {
+    "say": "2 times 5, minus 4, makes 6. So k is 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "2 × 5 − 4 = 6"
+     },
+     {
+      "op": "note",
+      "line": "d",
+      "target": {
+       "text": "6"
+      },
+      "text": "k = 6"
+     }
+    ]
+   },
+   {
+    "say": "Now put 5 for r and 6 for k, and work it out. 6 times 5 is 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "6 × 5 = 30"
+     }
+    ]
+   },
+   {
+    "say": "6 minus 5 is 1.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "6 − 5 = 1"
+     }
+    ]
+   },
+   {
+    "say": "6 times 1 is 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "6 × 1 = 6"
+     }
+    ]
+   },
+   {
+    "say": "And 30 plus 6 is 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "30 + 6 = 36",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "36"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 36. Find the letter that depends on the other first, then work out each part."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_011": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "y is 4, and z is 3 y, plus 4. We want the value of open bracket z minus y close bracket times open bracket z plus y close bracket.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "y = 4,  z = 3y + 4",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "(z − y) × (z + y)",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Before we can use z, we need its number. How do we find z?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "34 plus 4",
+      "3 plus 4",
+      "3 times 4, plus 4"
+     ],
+     "answer": 2,
+     "ifNot": "3 y means 3 times y, and y is 4."
+    }
+   },
+   {
+    "say": "3 times 4, plus 4, makes 16. So z is 16.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "3 × 4 + 4 = 16"
+     },
+     {
+      "op": "note",
+      "line": "d",
+      "target": {
+       "text": "16"
+      },
+      "text": "z = 16"
+     }
+    ]
+   },
+   {
+    "say": "Now put 4 for y and 16 for z, and work it out. 16 minus 4 is 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "16 − 4 = 12"
+     }
+    ]
+   },
+   {
+    "say": "16 plus 4 is 20.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "16 + 4 = 20"
+     }
+    ]
+   },
+   {
+    "say": "And 12 times 20 is 240.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "12 × 20 = 240",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "240"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 240. Find the letter that depends on the other first, then work out each part."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_012": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "p is 6, and q is 2 p, plus 2. We want the value of 5 q minus 5 p.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "p = 6,  q = 2p + 2",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "5q − 5p",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Before we can use q, we need its number. How do we find q?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2 times 6, plus 2",
+      "26 plus 2",
+      "2 plus 6"
+     ],
+     "answer": 0,
+     "ifNot": "2 p means 2 times p, and p is 6."
+    }
+   },
+   {
+    "say": "2 times 6, plus 2, makes 14. So q is 14.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "2 × 6 + 2 = 14"
+     },
+     {
+      "op": "note",
+      "line": "d",
+      "target": {
+       "text": "14"
+      },
+      "text": "q = 14"
+     }
+    ]
+   },
+   {
+    "say": "Now put 6 for p and 14 for q, and work it out. 5 times 14 is 70.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "5 × 14 = 70"
+     }
+    ]
+   },
+   {
+    "say": "5 times 6 is 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "5 × 6 = 30"
+     }
+    ]
+   },
+   {
+    "say": "And 70 minus 30 is 40.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "70 − 30 = 40",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "40"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 40. Find the letter that depends on the other first, then work out each part."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_013": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "a is 7, and b is 3 a, minus 1. We want the value of 6 a plus 4 times open bracket b minus a close bracket.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "a = 7,  b = 3a − 1",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "6a + 4 × (b − a)",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Before we can use b, we need its number. How do we find b?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3 times 7, minus 1",
+      "37 minus 1",
+      "3 plus 7"
+     ],
+     "answer": 0,
+     "ifNot": "3 a means 3 times a, and a is 7."
+    }
+   },
+   {
+    "say": "3 times 7, minus 1, makes 20. So b is 20.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "3 × 7 − 1 = 20"
+     },
+     {
+      "op": "note",
+      "line": "d",
+      "target": {
+       "text": "20"
+      },
+      "text": "b = 20"
+     }
+    ]
+   },
+   {
+    "say": "Now put 7 for a and 20 for b, and work it out. 6 times 7 is 42.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "6 × 7 = 42"
+     }
+    ]
+   },
+   {
+    "say": "20 minus 7 is 13.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "20 − 7 = 13"
+     }
+    ]
+   },
+   {
+    "say": "4 times 13 is 52.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "4 × 13 = 52"
+     }
+    ]
+   },
+   {
+    "say": "And 42 plus 52 is 94.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "42 + 52 = 94",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "94"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 94. Find the letter that depends on the other first, then work out each part."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_014": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "x is 9, y is 3 and z is 2. We want the value of 4 x minus 4 y plus 6 z.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "x = 9, y = 3, z = 2",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "4x − 4y + 6z",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at 4 x. The 4 and the x sit side by side. When x is 9, what does that mean?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4 plus 9",
+      "4 times 9",
+      "49"
+     ],
+     "answer": 1,
+     "ifNot": "A number next to a letter means times. So 4 x is 4 times 9."
+    }
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "4 × 9 − 4 × 3 + 6 × 2"
+     }
+    ]
+   },
+   {
+    "say": "There are 5 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4 × 3",
+      "36 − 12",
+      "4 × 9"
+     ],
+     "answer": 2,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "4 times 9 is 36. 4 times 3 is 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "4 × 9 = 36"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "4 × 3 = 12"
+     }
+    ]
+   },
+   {
+    "say": "36 minus 12 is 24. 6 times 2 is 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "36 − 12 = 24"
+     },
+     {
+      "op": "write",
+      "id": "w3",
+      "text": "6 × 2 = 12"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 24 plus 12 is 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "24 + 12 = 36",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "36"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 36. With three letters, take care to put each number in its own place."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_015": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "a is 6, b is 7 and c is 9. We want the value of a times open bracket b plus c close bracket minus 5 b.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "a = 6, b = 7, c = 9",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "a × (b + c) − 5b",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at 5 b. The 5 and the b sit side by side. When b is 7, what does that mean?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5 plus 7",
+      "5 times 7",
+      "57"
+     ],
+     "answer": 1,
+     "ifNot": "A number next to a letter means times. So 5 b is 5 times 7."
+    }
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "6 × (7 + 9) − 5 × 7"
+     }
+    ]
+   },
+   {
+    "say": "There are 4 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7 + 9",
+      "6 × 16",
+      "5 × 7"
+     ],
+     "answer": 0,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "7 plus 9 is 16. 6 times 16 is 96.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "7 + 9 = 16"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "6 × 16 = 96"
+     }
+    ]
+   },
+   {
+    "say": "5 times 7 is 35.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "5 × 7 = 35"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 96 minus 35 is 61.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "96 − 35 = 61",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "61"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 61. With three letters, take care to put each number in its own place."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_016": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "p is 7, q is 5 and r is 3. We want the value of p times q plus q times r.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "p = 7, q = 5, r = 3",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "p × q + q × r",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "7 × 5 + 5 × 3"
+     }
+    ]
+   },
+   {
+    "say": "There are 3 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7 × 5",
+      "5 × 3",
+      "35 + 15"
+     ],
+     "answer": 0,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "7 times 5 is 35. 5 times 3 is 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "7 × 5 = 35"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "5 × 3 = 15"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 35 plus 15 is 50.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "35 + 15 = 50",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "50"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 50. With three letters, take care to put each number in its own place."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_017": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "x is 6, y is 4 and z is 8. We want the value of 2 x minus 2 y plus 5 z.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "x = 6, y = 4, z = 8",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "2x − 2y + 5z",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at 2 x. The 2 and the x sit side by side. When x is 6, what does that mean?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "26",
+      "2 plus 6",
+      "2 times 6"
+     ],
+     "answer": 2,
+     "ifNot": "A number next to a letter means times. So 2 x is 2 times 6."
+    }
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "2 × 6 − 2 × 4 + 5 × 8"
+     }
+    ]
+   },
+   {
+    "say": "There are 5 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "12 − 8",
+      "2 × 6",
+      "2 × 4"
+     ],
+     "answer": 1,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "2 times 6 is 12. 2 times 4 is 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "2 × 6 = 12"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "2 × 4 = 8"
+     }
+    ]
+   },
+   {
+    "say": "12 minus 8 is 4. 5 times 8 is 40.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "12 − 8 = 4"
+     },
+     {
+      "op": "write",
+      "id": "w3",
+      "text": "5 × 8 = 40"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 4 plus 40 is 44.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4 + 40 = 44",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "44"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 44. With three letters, take care to put each number in its own place."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_018": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "a is 2, b is 3 and c is 9. We want the value of a times open bracket b plus c close bracket minus 5 b.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "a = 2, b = 3, c = 9",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "a × (b + c) − 5b",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at 5 b. The 5 and the b sit side by side. When b is 3, what does that mean?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5 plus 3",
+      "5 times 3",
+      "53"
+     ],
+     "answer": 1,
+     "ifNot": "A number next to a letter means times. So 5 b is 5 times 3."
+    }
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "2 × (3 + 9) − 5 × 3"
+     }
+    ]
+   },
+   {
+    "say": "There are 4 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5 × 3",
+      "3 + 9",
+      "2 × 12"
+     ],
+     "answer": 1,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "3 plus 9 is 12. 2 times 12 is 24.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "3 + 9 = 12"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "2 × 12 = 24"
+     }
+    ]
+   },
+   {
+    "say": "5 times 3 is 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "5 × 3 = 15"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 24 minus 15 is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "24 − 15 = 9",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "9"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 9. With three letters, take care to put each number in its own place."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_019": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "p is 2, q is 5 and r is 7. We want the value of p times q plus q times r.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "p = 2, q = 5, r = 7",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "p × q + q × r",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we swap each letter for its number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "2 × 5 + 5 × 7"
+     }
+    ]
+   },
+   {
+    "say": "There are 3 jobs here. Which job do we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5 × 7",
+      "10 + 35",
+      "2 × 5"
+     ],
+     "answer": 2,
+     "ifNot": "Brackets first, then times and divide, then adding and taking away."
+    }
+   },
+   {
+    "say": "2 times 5 is 10. 5 times 7 is 35.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "2 × 5 = 10"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "5 × 7 = 35"
+     }
+    ]
+   },
+   {
+    "say": "Last job: 10 plus 35 is 45.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "10 + 35 = 45",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "45"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the value is 45. With three letters, take care to put each number in its own place."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_020": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A rectangle has length 3a plus 5 centimetres and breadth a plus 9 centimetres. We want the perimeter when a is 7.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "a = 7",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The perimeter is the distance all the way round. What is the rule for this shape?",
+    "board": [
+     {
+      "op": "write",
+      "id": "r",
+      "text": "Perimeter = 2 × (length + breadth)",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "length times breadth",
+      "add two sides",
+      "2 times length plus breadth"
+     ],
+     "answer": 2,
+     "ifNot": "Going all the way round means adding every side. That is 2 times length plus breadth."
+    }
+   },
+   {
+    "say": "So with letters the perimeter is 2 times open bracket open bracket 3 a plus 5 close bracket plus open bracket a plus 9 close bracket close bracket.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "2 × ((3a + 5) + (a + 9))",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now put 7 in place of a.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "2 × ((3 × 7 + 5) + (7 + 9))"
+     }
+    ]
+   },
+   {
+    "say": "3 times 7 is 21. 21 plus 5 is 26.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "3 × 7 = 21"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "21 + 5 = 26"
+     }
+    ]
+   },
+   {
+    "say": "7 plus 9 is 16. 26 plus 16 is 42.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "7 + 9 = 16"
+     },
+     {
+      "op": "write",
+      "id": "w3",
+      "text": "26 + 16 = 42"
+     }
+    ]
+   },
+   {
+    "say": "Last, 2 times 42 is 84.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "2 × 42 = 84",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "84"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the perimeter is 84 centimetres. Write the rule with letters, put the number in, then work it out."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_021": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Each side of a square is 3x minus 9 centimetres long. We want the perimeter when x is 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "x = 4",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The perimeter is the distance all the way round. What is the rule for this shape?",
+    "board": [
+     {
+      "op": "write",
+      "id": "r",
+      "text": "Perimeter = 4 × side",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4 times side",
+      "side times side",
+      "add two sides"
+     ],
+     "answer": 0,
+     "ifNot": "Going all the way round means adding every side. That is 4 times side."
+    }
+   },
+   {
+    "say": "So with letters the perimeter is 4 times open bracket 3 x minus 9 close bracket.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "4 × (3x − 9)",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now put 4 in place of x.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "4 × (3 × 4 − 9)"
+     }
+    ]
+   },
+   {
+    "say": "3 times 4 is 12. 12 minus 9 is 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "3 × 4 = 12"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "12 − 9 = 3"
+     }
+    ]
+   },
+   {
+    "say": "Last, 4 times 3 is 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4 × 3 = 12",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "12"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the perimeter is 12 centimetres. Write the rule with letters, put the number in, then work it out."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_022": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Each side of an equilateral triangle is 2p plus 3 centimetres long. We want the perimeter when p is 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "p = 6",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The perimeter is the distance all the way round. What is the rule for this shape?",
+    "board": [
+     {
+      "op": "write",
+      "id": "r",
+      "text": "Perimeter = 3 × side",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3 times side",
+      "side times side",
+      "add two sides"
+     ],
+     "answer": 0,
+     "ifNot": "Going all the way round means adding every side. That is 3 times side."
+    }
+   },
+   {
+    "say": "So with letters the perimeter is 3 times open bracket 2 p plus 3 close bracket.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "3 × (2p + 3)",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now put 6 in place of p.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "3 × (2 × 6 + 3)"
+     }
+    ]
+   },
+   {
+    "say": "2 times 6 is 12. 12 plus 3 is 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "2 × 6 = 12"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "12 + 3 = 15"
+     }
+    ]
+   },
+   {
+    "say": "Last, 3 times 15 is 45.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "3 × 15 = 45",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "45"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the perimeter is 45 centimetres. Write the rule with letters, put the number in, then work it out."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_023": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A rectangle has length 4y plus 3 centimetres and breadth y plus 3 centimetres. We want the perimeter when y is 7.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "y = 7",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The perimeter is the distance all the way round. What is the rule for this shape?",
+    "board": [
+     {
+      "op": "write",
+      "id": "r",
+      "text": "Perimeter = 2 × (length + breadth)",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "length times breadth",
+      "add two sides",
+      "2 times length plus breadth"
+     ],
+     "answer": 2,
+     "ifNot": "Going all the way round means adding every side. That is 2 times length plus breadth."
+    }
+   },
+   {
+    "say": "So with letters the perimeter is 2 times open bracket open bracket 4 y plus 3 close bracket plus open bracket y plus 3 close bracket close bracket.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "2 × ((4y + 3) + (y + 3))",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now put 7 in place of y.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "2 × ((4 × 7 + 3) + (7 + 3))"
+     }
+    ]
+   },
+   {
+    "say": "4 times 7 is 28. 28 plus 3 is 31.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "4 × 7 = 28"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "28 + 3 = 31"
+     }
+    ]
+   },
+   {
+    "say": "7 plus 3 is 10. 31 plus 10 is 41.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "7 + 3 = 10"
+     },
+     {
+      "op": "write",
+      "id": "w3",
+      "text": "31 + 10 = 41"
+     }
+    ]
+   },
+   {
+    "say": "Last, 2 times 41 is 82.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "2 × 41 = 82",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "82"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the perimeter is 82 centimetres. Write the rule with letters, put the number in, then work it out."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_024": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Each side of a square is 2k minus 1 centimetres long. We want the perimeter when k is 5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "k = 5",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The perimeter is the distance all the way round. What is the rule for this shape?",
+    "board": [
+     {
+      "op": "write",
+      "id": "r",
+      "text": "Perimeter = 4 × side",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "side times side",
+      "add two sides",
+      "4 times side"
+     ],
+     "answer": 2,
+     "ifNot": "Going all the way round means adding every side. That is 4 times side."
+    }
+   },
+   {
+    "say": "So with letters the perimeter is 4 times open bracket 2 k minus 1 close bracket.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "4 × (2k − 1)",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now put 5 in place of k.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n",
+      "text": "4 × (2 × 5 − 1)"
+     }
+    ]
+   },
+   {
+    "say": "2 times 5 is 10. 10 minus 1 is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w0",
+      "text": "2 × 5 = 10"
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "10 − 1 = 9"
+     }
+    ]
+   },
+   {
+    "say": "Last, 4 times 9 is 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4 × 9 = 36",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "36"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So the perimeter is 36 centimetres. Write the rule with letters, put the number in, then work it out."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_025": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "a is 3 and b is 2. Which expression comes to 21?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "a = 3, b = 2",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We test each one by putting the numbers in. Start with 3 a plus 5 b.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t1",
+      "text": "3 × 3 + 5 × 2 = 19"
+     }
+    ]
+   },
+   {
+    "say": "That makes 19, not 21. So it is not this one."
+   },
+   {
+    "say": "Next, 5 a plus 3 b. What is 5 times 3, plus 3 times 2?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "13",
+      "21",
+      "19"
+     ],
+     "answer": 1,
+     "ifNot": "Times first: 5 times 3 and 3 times 2, then add."
+    }
+   },
+   {
+    "say": "5 times 3 is 15, and 3 times 2 is 6. Together 21.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t2",
+      "text": "5 × 3 = 15"
+     },
+     {
+      "op": "write",
+      "id": "t3",
+      "text": "3 × 2 = 6"
+     },
+     {
+      "op": "write",
+      "id": "t4",
+      "text": "15 + 6 = 21"
+     }
+    ]
+   },
+   {
+    "say": "The two with a minus are smaller, so they cannot reach 21."
+   },
+   {
+    "say": "So the expression is 5 a plus 3 b. Its value is 21.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "5a + 3b",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "5a + 3b"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Put the numbers into each choice, one at a time, and keep the one that comes out right."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_026": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "x is 3 and y is 4. Which expression comes to 53?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "x = 3, y = 4",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We test each one by putting the numbers in. Start with 8 x plus 7 y.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t1",
+      "text": "8 × 3 + 7 × 4 = 52"
+     }
+    ]
+   },
+   {
+    "say": "That makes 52, not 53. So it is not this one."
+   },
+   {
+    "say": "Next, 7 x plus 8 y. What is 7 times 3, plus 8 times 4?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "22",
+      "53",
+      "52"
+     ],
+     "answer": 1,
+     "ifNot": "Times first: 7 times 3 and 8 times 4, then add."
+    }
+   },
+   {
+    "say": "7 times 3 is 21, and 8 times 4 is 32. Together 53.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t2",
+      "text": "7 × 3 = 21"
+     },
+     {
+      "op": "write",
+      "id": "t3",
+      "text": "8 × 4 = 32"
+     },
+     {
+      "op": "write",
+      "id": "t4",
+      "text": "21 + 32 = 53"
+     }
+    ]
+   },
+   {
+    "say": "The two with a minus are smaller, so they cannot reach 53."
+   },
+   {
+    "say": "So the expression is 7 x plus 8 y. Its value is 53.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7x + 8y",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "7x + 8y"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Put the numbers into each choice, one at a time, and keep the one that comes out right."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_027": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "c is 4 and d is 8. Which expression comes to 68?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "c = 4, d = 8",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We test each one by putting the numbers in. Start with 7 c plus 3 d.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t1",
+      "text": "7 × 4 + 3 × 8 = 52"
+     }
+    ]
+   },
+   {
+    "say": "That makes 52, not 68. So it is not this one."
+   },
+   {
+    "say": "Next, 3 c plus 7 d. What is 3 times 4, plus 7 times 8?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "52",
+      "22",
+      "68"
+     ],
+     "answer": 2,
+     "ifNot": "Times first: 3 times 4 and 7 times 8, then add."
+    }
+   },
+   {
+    "say": "3 times 4 is 12, and 7 times 8 is 56. Together 68.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t2",
+      "text": "3 × 4 = 12"
+     },
+     {
+      "op": "write",
+      "id": "t3",
+      "text": "7 × 8 = 56"
+     },
+     {
+      "op": "write",
+      "id": "t4",
+      "text": "12 + 56 = 68"
+     }
+    ]
+   },
+   {
+    "say": "The two with a minus are smaller, so they cannot reach 68."
+   },
+   {
+    "say": "So the expression is 3 c plus 7 d. Its value is 68.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "3c + 7d",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "3c + 7d"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Put the numbers into each choice, one at a time, and keep the one that comes out right."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_028": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "r is 8 and k is 5. Which expression comes to 36?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "r = 8, k = 5",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We test each one by putting the numbers in. Start with 4 r plus 2 k.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t1",
+      "text": "4 × 8 + 2 × 5 = 42"
+     }
+    ]
+   },
+   {
+    "say": "That makes 42, not 36. So it is not this one."
+   },
+   {
+    "say": "Next, 2 r plus 4 k. What is 2 times 8, plus 4 times 5?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "42",
+      "19",
+      "36"
+     ],
+     "answer": 2,
+     "ifNot": "Times first: 2 times 8 and 4 times 5, then add."
+    }
+   },
+   {
+    "say": "2 times 8 is 16, and 4 times 5 is 20. Together 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t2",
+      "text": "2 × 8 = 16"
+     },
+     {
+      "op": "write",
+      "id": "t3",
+      "text": "4 × 5 = 20"
+     },
+     {
+      "op": "write",
+      "id": "t4",
+      "text": "16 + 20 = 36"
+     }
+    ]
+   },
+   {
+    "say": "The two with a minus are smaller, so they cannot reach 36."
+   },
+   {
+    "say": "So the expression is 2 r plus 4 k. Its value is 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "2r + 4k",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "2r + 4k"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Put the numbers into each choice, one at a time, and keep the one that comes out right."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_029": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "P is an even number. We want the 12th even number after it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "start: P",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Even numbers come in steps of 2, like 20, 22, 24. How far is it from one even number to the next?",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "20, 22, 24",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "12",
+      "2",
+      "1"
+     ],
+     "answer": 1,
+     "ifNot": "Look at 20, 22, 24: each is 2 more than the one before."
+    }
+   },
+   {
+    "say": "So the 12th one after it is 12 steps of 2 away. 12 times 2 is 24.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "12 × 2 = 24"
+     }
+    ]
+   },
+   {
+    "say": "After means we add.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "P + 24",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the answer is P plus 24.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "P + 24",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "P + 24"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test it with a real number: if the start were 20, 12 steps of 2 up reach 44.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "start 20, end 44",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Steps of 2 for even or odd numbers: multiply the count by 2, then add or take away. The answer is P plus 24."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_030": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Q plus 8 is an odd number. We want the 11th odd number before it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "start: Q + 8",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Odd numbers come in steps of 2, like 21, 23, 25. How far is it from one odd number to the next?",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "21, 23, 25",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1",
+      "11",
+      "2"
+     ],
+     "answer": 2,
+     "ifNot": "Look at 21, 23, 25: each is 2 more than the one before."
+    }
+   },
+   {
+    "say": "So the 11th one before it is 11 steps of 2 away. 11 times 2 is 22.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "11 × 2 = 22"
+     }
+    ]
+   },
+   {
+    "say": "Before means we take away.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "Q + 8 − 22",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Q plus 8, minus 22. The numbers join up: Q minus 14.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "Q + 8 − 22 = Q − 14",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the answer is Q minus 14.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Q − 14",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "Q − 14"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test it with a real number: if the start were 29, 11 steps of 2 down reach 7.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "start 29, end 7",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Steps of 2 for even or odd numbers: multiply the count by 2, then add or take away. The answer is Q minus 14."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_031": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "N plus 10 is an even number. We want the 11th even number after it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "start: N + 10",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Even numbers come in steps of 2, like 20, 22, 24. How far is it from one even number to the next?",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "20, 22, 24",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1",
+      "11",
+      "2"
+     ],
+     "answer": 2,
+     "ifNot": "Look at 20, 22, 24: each is 2 more than the one before."
+    }
+   },
+   {
+    "say": "So the 11th one after it is 11 steps of 2 away. 11 times 2 is 22.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "11 × 2 = 22"
+     }
+    ]
+   },
+   {
+    "say": "After means we add.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "N + 10 + 22",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "N plus 10, plus 22. The numbers join up: N plus 32.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "N + 10 + 22 = N + 32",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the answer is N plus 32.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "N + 32",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "N + 32"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test it with a real number: if the start were 30, 11 steps of 2 up reach 52.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "start 30, end 52",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Steps of 2 for even or odd numbers: multiply the count by 2, then add or take away. The answer is N plus 32."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_032": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "K is an odd number. We want the 10th odd number after it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "start: K",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Odd numbers come in steps of 2, like 21, 23, 25. How far is it from one odd number to the next?",
+    "board": [
+     {
+      "op": "write",
+      "id": "e",
+      "text": "21, 23, 25",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2",
+      "1",
+      "10"
+     ],
+     "answer": 0,
+     "ifNot": "Look at 21, 23, 25: each is 2 more than the one before."
+    }
+   },
+   {
+    "say": "So the 10th one after it is 10 steps of 2 away. 10 times 2 is 20.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "10 × 2 = 20"
+     }
+    ]
+   },
+   {
+    "say": "After means we add.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "K + 20",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the answer is K plus 20.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "K + 20",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "K + 20"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test it with a real number: if the start were 21, 10 steps of 2 up reach 41.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "start 21, end 41",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Steps of 2 for even or odd numbers: multiply the count by 2, then add or take away. The answer is K plus 20."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_033": {
+  "origin": "rule",
+  "check": {
+   "variable": "a",
+   "value": "36"
+  },
+  "beats": [
+   {
+    "say": "Each side of the square is 4 a plus 9 centimetres. We want the perimeter.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "side = 4a + 9",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How many equal sides does a square have?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3",
+      "5",
+      "4"
+     ],
+     "answer": 2,
+     "ifNot": "Count them: a square has 4 equal sides."
+    }
+   },
+   {
+    "say": "Going all the way round, we add the 4 sides.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "4a + 9 + 4a + 9 + 4a + 9 + 4a + 9"
+     }
+    ]
+   },
+   {
+    "say": "The 4 multiplies both parts inside the bracket. What is 4 times 9?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "13",
+      "36",
+      "9"
+     ],
+     "answer": 1,
+     "ifNot": "Careful: the 9 is inside the bracket too, so it is multiplied by 4."
+    }
+   },
+   {
+    "say": "4 times 4 a is 16 a. And 4 times 9 is 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "4 × 4a = 16a"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4 × 9 = 36"
+     }
+    ]
+   },
+   {
+    "say": "So the perimeter is 16 a plus 36 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "16a + 36",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "16a + 36"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test it with a equal to 5. One side is 29, and 4 sides make 116. The expression gives 116 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "4 × 29 = 116"
+     }
+    ]
+   },
+   {
+    "say": "Multiply every part of the side by the number of sides. The answer is 16 a plus 36."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_034": {
+  "origin": "rule",
+  "check": {
+   "variable": "x",
+   "value": "15"
+  },
+  "beats": [
+   {
+    "say": "Each side of the equilateral triangle is 3 x minus 5 centimetres. We want the perimeter.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "side = 3x − 5",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How many equal sides does a equilateral triangle have?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3",
+      "2",
+      "4"
+     ],
+     "answer": 0,
+     "ifNot": "Count them: a equilateral triangle has 3 equal sides."
+    }
+   },
+   {
+    "say": "Going all the way round, we add the 3 sides.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "3x − 5 + 3x − 5 + 3x − 5"
+     }
+    ]
+   },
+   {
+    "say": "The 3 multiplies both parts inside the bracket. What is 3 times 5?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "15",
+      "5",
+      "8"
+     ],
+     "answer": 0,
+     "ifNot": "Careful: the 5 is inside the bracket too, so it is multiplied by 3."
+    }
+   },
+   {
+    "say": "3 times 3 x is 9 x. And 3 times 5 is 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "3 × 3x = 9x"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3 × 5 = 15"
+     }
+    ]
+   },
+   {
+    "say": "So the perimeter is 9 x minus 15 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "9x − 15",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "9x − 15"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test it with x equal to 5. One side is 10, and 3 sides make 30. The expression gives 30 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "3 × 10 = 30"
+     }
+    ]
+   },
+   {
+    "say": "Multiply every part of the side by the number of sides. The answer is 9 x minus 15."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_035": {
+  "origin": "rule",
+  "check": {
+   "variable": "p",
+   "value": "10"
+  },
+  "beats": [
+   {
+    "say": "Each side of the regular pentagon is 2 p plus 2 centimetres. We want the perimeter.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "side = 2p + 2",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How many equal sides does a regular pentagon have?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4",
+      "6",
+      "5"
+     ],
+     "answer": 2,
+     "ifNot": "Count them: a regular pentagon has 5 equal sides."
+    }
+   },
+   {
+    "say": "Going all the way round, we add the 5 sides.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "2p + 2 + 2p + 2 + 2p + 2 + 2p + 2 + 2p + 2"
+     }
+    ]
+   },
+   {
+    "say": "The 5 multiplies both parts inside the bracket. What is 5 times 2?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2",
+      "7",
+      "10"
+     ],
+     "answer": 2,
+     "ifNot": "Careful: the 2 is inside the bracket too, so it is multiplied by 5."
+    }
+   },
+   {
+    "say": "5 times 2 p is 10 p. And 5 times 2 is 10.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "5 × 2p = 10p"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "5 × 2 = 10"
+     }
+    ]
+   },
+   {
+    "say": "So the perimeter is 10 p plus 10 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "10p + 10",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "10p + 10"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test it with p equal to 5. One side is 12, and 5 sides make 60. The expression gives 60 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "5 × 12 = 60"
+     }
+    ]
+   },
+   {
+    "say": "Multiply every part of the side by the number of sides. The answer is 10 p plus 10."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_036": {
+  "origin": "rule",
+  "check": {
+   "variable": "a",
+   "value": "4"
+  },
+  "beats": [
+   {
+    "say": "We are adding 6 a plus 13 and 2 a minus 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "(6a + 13) + (2a − 9)",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's write it as one line. The minus 9 keeps its sign.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l",
+      "text": "6a + 13 + 2a − 9"
+     }
+    ]
+   },
+   {
+    "say": "Which parts can be added together?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the a's together",
+      "every number together",
+      "the first two parts"
+     ],
+     "answer": 0,
+     "ifNot": "Only like parts join up: a's with a's, numbers with numbers."
+    }
+   },
+   {
+    "say": "6 a and 2 a make 8 a.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "6a + 2a = 8a"
+     }
+    ]
+   },
+   {
+    "say": "And the numbers: 13 minus 9 is 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "13 − 9 = 4"
+     }
+    ]
+   },
+   {
+    "say": "So the sum is 8 a plus 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "8a + 4",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8a + 4"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test with a equal to 4: the two parts are 37 and -1, which make 36. And the answer gives 36 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "37 + -1 = 36"
+     }
+    ]
+   },
+   {
+    "say": "Add like with like, and keep each sign with its number. The answer is 8 a plus 4."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_037": {
+  "origin": "rule",
+  "check": {
+   "variable": "x",
+   "value": "8"
+  },
+  "beats": [
+   {
+    "say": "We are adding 6 x plus 12 and 2 x minus 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "(6x + 12) + (2x − 4)",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's write it as one line. The minus 4 keeps its sign.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l",
+      "text": "6x + 12 + 2x − 4"
+     }
+    ]
+   },
+   {
+    "say": "Which parts can be added together?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the x's together",
+      "every number together",
+      "the first two parts"
+     ],
+     "answer": 0,
+     "ifNot": "Only like parts join up: x's with x's, numbers with numbers."
+    }
+   },
+   {
+    "say": "6 x and 2 x make 8 x.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "6x + 2x = 8x"
+     }
+    ]
+   },
+   {
+    "say": "And the numbers: 12 minus 4 is 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "12 − 4 = 8"
+     }
+    ]
+   },
+   {
+    "say": "So the sum is 8 x plus 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "8x + 8",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8x + 8"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test with x equal to 4: the two parts are 36 and 4, which make 40. And the answer gives 40 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "36 + 4 = 40"
+     }
+    ]
+   },
+   {
+    "say": "Add like with like, and keep each sign with its number. The answer is 8 x plus 8."
+   }
+  ]
+ },
+ "G4_C_ALGEBRA_038": {
+  "origin": "rule",
+  "check": {
+   "variable": "p",
+   "value": "12"
+  },
+  "beats": [
+   {
+    "say": "We are adding 2 p plus 14 and 5 p minus 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "(2p + 14) + (5p − 2)",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's write it as one line. The minus 2 keeps its sign.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l",
+      "text": "2p + 14 + 5p − 2"
+     }
+    ]
+   },
+   {
+    "say": "Which parts can be added together?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the first two parts",
+      "the p's together",
+      "every number together"
+     ],
+     "answer": 1,
+     "ifNot": "Only like parts join up: p's with p's, numbers with numbers."
+    }
+   },
+   {
+    "say": "2 p and 5 p make 7 p.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "2p + 5p = 7p"
+     }
+    ]
+   },
+   {
+    "say": "And the numbers: 14 minus 2 is 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "14 − 2 = 12"
+     }
+    ]
+   },
+   {
+    "say": "So the sum is 7 p plus 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7p + 12",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "7p + 12"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test with p equal to 4: the two parts are 22 and 18, which make 40. And the answer gives 40 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t",
+      "text": "22 + 18 = 40"
+     }
+    ]
+   },
+   {
+    "say": "Add like with like, and keep each sign with its number. The answer is 7 p plus 12."
+   }
+  ]
+ }
+}

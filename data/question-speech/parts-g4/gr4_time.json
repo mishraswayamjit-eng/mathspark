@@ -757,6 +757,953 @@
    "The latest she can leave home is 1 10 p m."
   ]
  },
+ "G4_C_TIME_001": {
+  "q": "18 June 2024 was a Tuesday. What day of the week was 15 July 2024?",
+  "options": [
+   "Tuesday",
+   "Monday",
+   "Sunday",
+   "Wednesday"
+  ],
+  "hints": [
+   "Count the days from 18 June 2024 to 15 July 2024.",
+   "Every 7 days the weekday comes round again. Only the days left over after sevens matter.",
+   "A similar one: 3 March is a Monday; 3 April is 31 days later: 31 equals 4 times 7 plus 3, so Thursday."
+  ],
+  "steps": [
+   "Days left in June after the 18 is to 30 minus 18 equals 12.",
+   "Then 15 days of July.",
+   "Total 27 days equals 3 times 7 plus 6, so move 6 days on from Tuesday: Monday."
+  ]
+ },
+ "G4_C_TIME_002": {
+  "q": "28 June 2028 is a Wednesday. What day of the week will 4 September 2028 be?",
+  "options": [
+   "Tuesday",
+   "Sunday",
+   "Friday",
+   "Monday"
+  ],
+  "hints": [
+   "Count the days from 28 June 2028 to 4 September 2028.",
+   "Every 7 days the weekday comes round again. Only the days left over after sevens matter.",
+   "A similar one: 3 March is a Monday; 3 April is 31 days later: 31 equals 4 times 7 plus 3, so Thursday."
+  ],
+  "steps": [
+   "Days left in June after the 28 is to 30 minus 28 equals 2.",
+   "Full months between: 62 days. Then 4 days of September.",
+   "Total 68 days equals 9 times 7 plus 5, so move 5 days on from Wednesday: Monday."
+  ]
+ },
+ "G4_C_TIME_003": {
+  "q": "22 August 2025 was a Friday. What day of the week was 10 September 2025?",
+  "options": [
+   "Thursday",
+   "Tuesday",
+   "Wednesday",
+   "Sunday"
+  ],
+  "hints": [
+   "Count the days from 22 August 2025 to 10 September 2025.",
+   "Every 7 days the weekday comes round again. Only the days left over after sevens matter.",
+   "A similar one: 3 March is a Monday; 3 April is 31 days later: 31 equals 4 times 7 plus 3, so Thursday."
+  ],
+  "steps": [
+   "Days left in August after the 22 is to 31 minus 22 equals 9.",
+   "Then 10 days of September.",
+   "Total 19 days equals 2 times 7 plus 5, so move 5 days on from Friday: Wednesday."
+  ]
+ },
+ "G4_C_TIME_004": {
+  "q": "9 February 2025 was a Sunday. What day of the week was 19 May 2025?",
+  "options": [
+   "Monday",
+   "Tuesday",
+   "Sunday",
+   "Saturday"
+  ],
+  "hints": [
+   "Count the days from 9 February 2025 to 19 May 2025.",
+   "Every 7 days the weekday comes round again. Only the days left over after sevens matter.",
+   "A similar one: 3 March is a Monday; 3 April is 31 days later: 31 equals 4 times 7 plus 3, so Thursday."
+  ],
+  "steps": [
+   "Days left in February after the 9 is to 28 minus 9 equals 19.",
+   "Full months between: 61 days. Then 19 days of May.",
+   "Total 99 days equals 14 times 7 plus 1, so move 1 day on from Sunday: Monday."
+  ]
+ },
+ "G4_C_TIME_005": {
+  "q": "24 May 2026 was a Sunday. What day of the week was 6 July 2026?",
+  "options": [
+   "Tuesday",
+   "Sunday",
+   "Monday",
+   "Saturday"
+  ],
+  "hints": [
+   "Count the days from 24 May 2026 to 6 July 2026.",
+   "Every 7 days the weekday comes round again. Only the days left over after sevens matter.",
+   "A similar one: 3 March is a Monday; 3 April is 31 days later: 31 equals 4 times 7 plus 3, so Thursday."
+  ],
+  "steps": [
+   "Days left in May after the 24 is to 31 minus 24 equals 7.",
+   "Full months between: 30 days. Then 6 days of July.",
+   "Total 43 days equals 6 times 7 plus 1, so move 1 day on from Sunday: Monday."
+  ]
+ },
+ "G4_C_TIME_006": {
+  "q": "14 March 2024 was a Thursday. What day of the week was 26 April 2024?",
+  "options": [
+   "Friday",
+   "Saturday",
+   "Thursday",
+   "Wednesday"
+  ],
+  "hints": [
+   "Count the days from 14 March 2024 to 26 April 2024.",
+   "Every 7 days the weekday comes round again. Only the days left over after sevens matter.",
+   "A similar one: 3 March is a Monday; 3 April is 31 days later: 31 equals 4 times 7 plus 3, so Thursday."
+  ],
+  "steps": [
+   "Days left in March after the 14 is to 31 minus 14 equals 17.",
+   "Then 26 days of April.",
+   "Total 43 days equals 6 times 7 plus 1, so move 1 day on from Thursday: Friday."
+  ]
+ },
+ "G4_C_TIME_007": {
+  "q": "16 February 2019 was a Saturday. On what day of the week does 16 February 2021 fall?",
+  "options": [
+   "Monday",
+   "Wednesday",
+   "Saturday",
+   "Tuesday"
+  ],
+  "hints": [
+   "365 days is 52 weeks and 1 day. So each ordinary year moves the weekday on by 1.",
+   "A 29 February between the two dates adds one more day.",
+   "A similar one: 10 May 2021 was a Monday; 10 May 2022 was a Tuesday."
+  ],
+  "steps": [
+   "Each year moves the weekday on by 1 365 equals 52 times 7 plus 1: 2 years give 2.",
+   "Leap days in between: 29 February 2020, so 1 more.",
+   "Move on 3 days from Saturday: Tuesday."
+  ]
+ },
+ "G4_C_TIME_008": {
+  "q": "17 November 2023 was a Friday. On what day of the week does 17 November 2029 fall?",
+  "options": [
+   "Thursday",
+   "Saturday",
+   "Sunday",
+   "Friday"
+  ],
+  "hints": [
+   "365 days is 52 weeks and 1 day. So each ordinary year moves the weekday on by 1.",
+   "A 29 February between the two dates adds one more day.",
+   "A similar one: 10 May 2021 was a Monday; 10 May 2022 was a Tuesday."
+  ],
+  "steps": [
+   "Each year moves the weekday on by 1 365 equals 52 times 7 plus 1: 6 years give 6.",
+   "Leap days in between: 29 February 2024, 29 February 2028, so 2 more.",
+   "Move on 8 days from Friday: Saturday."
+  ]
+ },
+ "G4_C_TIME_009": {
+  "q": "4 June 2019 was a Tuesday. On what day of the week does 4 June 2025 fall?",
+  "options": [
+   "Monday",
+   "Thursday",
+   "Wednesday",
+   "Tuesday"
+  ],
+  "hints": [
+   "365 days is 52 weeks and 1 day. So each ordinary year moves the weekday on by 1.",
+   "A 29 February between the two dates adds one more day.",
+   "A similar one: 10 May 2021 was a Monday; 10 May 2022 was a Tuesday."
+  ],
+  "steps": [
+   "Each year moves the weekday on by 1 365 equals 52 times 7 plus 1: 6 years give 6.",
+   "Leap days in between: 29 February 2020, 29 February 2024, so 2 more.",
+   "Move on 8 days from Tuesday: Wednesday."
+  ]
+ },
+ "G4_C_TIME_010": {
+  "q": "17 February 2020 was a Monday. On what day of the week does 17 February 2021 fall?",
+  "options": [
+   "Tuesday",
+   "Thursday",
+   "Monday",
+   "Wednesday"
+  ],
+  "hints": [
+   "365 days is 52 weeks and 1 day. So each ordinary year moves the weekday on by 1.",
+   "A 29 February between the two dates adds one more day.",
+   "A similar one: 10 May 2021 was a Monday; 10 May 2022 was a Tuesday."
+  ],
+  "steps": [
+   "Each year moves the weekday on by 1 365 equals 52 times 7 plus 1: 1 years give 1.",
+   "Leap days in between: 29 February 2020, so 1 more.",
+   "Move on 2 days from Monday: Wednesday."
+  ]
+ },
+ "G4_C_TIME_011": {
+  "q": "17 January 2020 was a Friday. On what day of the week does 17 January 2024 fall?",
+  "options": [
+   "Wednesday",
+   "Tuesday",
+   "Thursday",
+   "Friday"
+  ],
+  "hints": [
+   "365 days is 52 weeks and 1 day. So each ordinary year moves the weekday on by 1.",
+   "A 29 February between the two dates adds one more day.",
+   "A similar one: 10 May 2021 was a Monday; 10 May 2022 was a Tuesday."
+  ],
+  "steps": [
+   "Each year moves the weekday on by 1 365 equals 52 times 7 plus 1: 4 years give 4.",
+   "Leap days in between: 29 February 2020, so 1 more.",
+   "Move on 5 days from Friday: Wednesday."
+  ]
+ },
+ "G4_C_TIME_012": {
+  "q": "A month has 31 days, and its 1st day is a Monday. How many Mondays are there in this month?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "3"
+  ],
+  "hints": [
+   "Find the date of the first Monday.",
+   "Keep adding 7 until you pass 31.",
+   "A similar one: a 30-day month starting on Monday has 5 Mondays and 5 Tuesdays."
+  ],
+  "steps": [
+   "The 1st is a Monday, so the first Monday is the 1.",
+   "Mondays fall on 1, 8, 15, 22, 29.",
+   "That is 5 Mondays."
+  ]
+ },
+ "G4_C_TIME_013": {
+  "q": "A month has 31 days, and its 1st day is a Sunday. How many Thursdays are there in this month?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "3"
+  ],
+  "hints": [
+   "Find the date of the first Thursday.",
+   "Keep adding 7 until you pass 31.",
+   "A similar one: a 30-day month starting on Monday has 5 Mondays and 5 Tuesdays."
+  ],
+  "steps": [
+   "The 1st is a Sunday, so the first Thursday is the 5.",
+   "Thursdays fall on 5, 12, 19, 26.",
+   "That is 4 Thursdays."
+  ]
+ },
+ "G4_C_TIME_014": {
+  "q": "A month has 29 days, and its 1st day is a Thursday. How many Saturdays are there in this month?",
+  "options": [
+   "5",
+   "6",
+   "3",
+   "4"
+  ],
+  "hints": [
+   "Find the date of the first Saturday.",
+   "Keep adding 7 until you pass 29.",
+   "A similar one: a 30-day month starting on Monday has 5 Mondays and 5 Tuesdays."
+  ],
+  "steps": [
+   "The 1st is a Thursday, so the first Saturday is the 3.",
+   "Saturdays fall on 3, 10, 17, 24.",
+   "That is 4 Saturdays."
+  ]
+ },
+ "G4_C_TIME_015": {
+  "q": "A month has 30 days, and its 1st day is a Thursday. How many Fridays are there in this month?",
+  "options": [
+   "4",
+   "6",
+   "5",
+   "3"
+  ],
+  "hints": [
+   "Find the date of the first Friday.",
+   "Keep adding 7 until you pass 30.",
+   "A similar one: a 30-day month starting on Monday has 5 Mondays and 5 Tuesdays."
+  ],
+  "steps": [
+   "The 1st is a Thursday, so the first Friday is the 2.",
+   "Fridays fall on 2, 9, 16, 23, 30.",
+   "That is 5 Fridays."
+  ]
+ },
+ "G4_C_TIME_016": {
+  "q": "A flight leaves at 8 55 a m. The journey takes 5 hours 40 minutes. At what time does it arrive?",
+  "options": [
+   "2 35 a m",
+   "2 35 p m",
+   "1 35 p m",
+   "1 15 p m"
+  ],
+  "hints": [
+   "Add the hours first, then the minutes.",
+   "If the minutes go past 60, carry 1 hour. Watch for 12 noon and midnight.",
+   "A similar one: 9 30 p m plus 6 hours 45 minutes equals 4 15 a m."
+  ],
+  "steps": [
+   "Add 5 hours: 1 55 p m.",
+   "Add 40 minutes: 2 35 p m.",
+   "It arrives at 2 35 p m."
+  ]
+ },
+ "G4_C_TIME_017": {
+  "q": "A train leaves at 10 40 a m. The journey takes 4 hours 40 minutes. At what time does it arrive?",
+  "options": [
+   "3 20 p m",
+   "3 20 a m",
+   "2 20 p m",
+   "2 00 p m"
+  ],
+  "hints": [
+   "Add the hours first, then the minutes.",
+   "If the minutes go past 60, carry 1 hour. Watch for 12 noon and midnight.",
+   "A similar one: 9 30 p m plus 6 hours 45 minutes equals 4 15 a m."
+  ],
+  "steps": [
+   "Add 4 hours: 2 40 p m.",
+   "Add 40 minutes: 3 20 p m.",
+   "It arrives at 3 20 p m."
+  ]
+ },
+ "G4_C_TIME_018": {
+  "q": "A ferry leaves at 6 05 a m. The journey takes 8 hours. At what time does it arrive?",
+  "options": [
+   "2 05 a m",
+   "3 05 p m",
+   "2 05 p m",
+   "2 35 p m"
+  ],
+  "hints": [
+   "Add the hours first, then the minutes.",
+   "If the minutes go past 60, carry 1 hour. Watch for 12 noon and midnight.",
+   "A similar one: 9 30 p m plus 6 hours 45 minutes equals 4 15 a m."
+  ],
+  "steps": [
+   "Add 8 hours: 2 05 p m.",
+   "No minutes to add.",
+   "It arrives at 2 05 p m."
+  ]
+ },
+ "G4_C_TIME_019": {
+  "q": "A ferry leaves at 5 30 a m. The journey takes 11 hours 30 minutes. At what time does it arrive?",
+  "options": [
+   "5 00 a m",
+   "5 00 p m",
+   "4 00 p m",
+   "5 40 p m"
+  ],
+  "hints": [
+   "Add the hours first, then the minutes.",
+   "If the minutes go past 60, carry 1 hour. Watch for 12 noon and midnight.",
+   "A similar one: 9 30 p m plus 6 hours 45 minutes equals 4 15 a m."
+  ],
+  "steps": [
+   "Add 11 hours: 4 30 p m.",
+   "Add 30 minutes: 5 00 p m.",
+   "It arrives at 5 00 p m."
+  ]
+ },
+ "G4_C_TIME_020": {
+  "q": "A train leaves at 9 30 a m. The journey takes 9 hours 40 minutes. At what time does it arrive?",
+  "options": [
+   "7 10 a m",
+   "6 10 p m",
+   "5 50 p m",
+   "7 10 p m"
+  ],
+  "hints": [
+   "Add the hours first, then the minutes.",
+   "If the minutes go past 60, carry 1 hour. Watch for 12 noon and midnight.",
+   "A similar one: 9 30 p m plus 6 hours 45 minutes equals 4 15 a m."
+  ],
+  "steps": [
+   "Add 9 hours: 6 30 p m.",
+   "Add 40 minutes: 7 10 p m.",
+   "It arrives at 7 10 p m."
+  ]
+ },
+ "G4_C_TIME_021": {
+  "q": "A train leaves at 7 55 a m. The journey takes 7 hours 55 minutes. At what time does it arrive?",
+  "options": [
+   "3 50 p m",
+   "3 50 a m",
+   "2 50 p m",
+   "2 00 p m"
+  ],
+  "hints": [
+   "Add the hours first, then the minutes.",
+   "If the minutes go past 60, carry 1 hour. Watch for 12 noon and midnight.",
+   "A similar one: 9 30 p m plus 6 hours 45 minutes equals 4 15 a m."
+  ],
+  "steps": [
+   "Add 7 hours: 2 55 p m.",
+   "Add 55 minutes: 3 50 p m.",
+   "It arrives at 3 50 p m."
+  ]
+ },
+ "G4_C_TIME_022": {
+  "q": "A cricket match starts at 6 45 a m and ends at 2 40 p m. How long does it last?",
+  "options": [
+   "8 hours 35 minutes",
+   "4 hours 5 minutes",
+   "7 hours 55 minutes",
+   "6 hours 55 minutes"
+  ],
+  "hints": [
+   "Count up to the next whole hour first.",
+   "Then count whole hours, then the minutes left.",
+   "A similar one: 8 40 a m to 3 15 p m: 20 minutes, 6 hours, 15 minutes: 6 hours 35 minutes."
+  ],
+  "steps": [
+   "6 45 a m to 7 00 a m: 15 minutes.",
+   "7 00 a m to 2 00 p m: 7 hours.",
+   "2 00 p m to 2 40 p m: 40 minutes. Total: 7 hours 55 minutes."
+  ]
+ },
+ "G4_C_TIME_023": {
+  "q": "A train journey starts at 10 25 p m and ends at 7 15 a m the next morning. How long does it last?",
+  "options": [
+   "9 hours 30 minutes",
+   "3 hours 10 minutes",
+   "7 hours 50 minutes",
+   "8 hours 50 minutes"
+  ],
+  "hints": [
+   "Count up to the next whole hour first.",
+   "Then count whole hours, then the minutes left.",
+   "A similar one: 8 40 a m to 3 15 p m: 20 minutes, 6 hours, 15 minutes: 6 hours 35 minutes."
+  ],
+  "steps": [
+   "10 25 p m to 11 00 p m: 35 minutes.",
+   "11 00 p m to 7 00 a m: 8 hours.",
+   "7 00 a m to 7 15 a m: 15 minutes. Total: 8 hours 50 minutes."
+  ]
+ },
+ "G4_C_TIME_024": {
+  "q": "A train journey starts at 9 30 a m and ends at 5 15 p m. How long does it last?",
+  "options": [
+   "8 hours 25 minutes",
+   "7 hours 45 minutes",
+   "4 hours 15 minutes",
+   "6 hours 45 minutes"
+  ],
+  "hints": [
+   "Count up to the next whole hour first.",
+   "Then count whole hours, then the minutes left.",
+   "A similar one: 8 40 a m to 3 15 p m: 20 minutes, 6 hours, 15 minutes: 6 hours 35 minutes."
+  ],
+  "steps": [
+   "9 30 a m to 10 00 a m: 30 minutes.",
+   "10 00 a m to 5 00 p m: 7 hours.",
+   "5 00 p m to 5 15 p m: 15 minutes. Total: 7 hours 45 minutes."
+  ]
+ },
+ "G4_C_TIME_025": {
+  "q": "A cricket match starts at 8 30 p m and ends at 5 15 a m the next morning. How long does it last?",
+  "options": [
+   "9 hours 25 minutes",
+   "3 hours 15 minutes",
+   "8 hours 45 minutes",
+   "7 hours 45 minutes"
+  ],
+  "hints": [
+   "Count up to the next whole hour first.",
+   "Then count whole hours, then the minutes left.",
+   "A similar one: 8 40 a m to 3 15 p m: 20 minutes, 6 hours, 15 minutes: 6 hours 35 minutes."
+  ],
+  "steps": [
+   "8 30 p m to 9 00 p m: 30 minutes.",
+   "9 00 p m to 5 00 a m: 8 hours.",
+   "5 00 a m to 5 15 a m: 15 minutes. Total: 8 hours 45 minutes."
+  ]
+ },
+ "G4_C_TIME_026": {
+  "q": "A wedding function starts at 8 30 a m and ends at 6 25 p m. How long does it last?",
+  "options": [
+   "9 hours 55 minutes",
+   "10 hours 35 minutes",
+   "2 hours 5 minutes",
+   "8 hours 55 minutes"
+  ],
+  "hints": [
+   "Count up to the next whole hour first.",
+   "Then count whole hours, then the minutes left.",
+   "A similar one: 8 40 a m to 3 15 p m: 20 minutes, 6 hours, 15 minutes: 6 hours 35 minutes."
+  ],
+  "steps": [
+   "8 30 a m to 9 00 a m: 30 minutes.",
+   "9 00 a m to 6 00 p m: 9 hours.",
+   "6 00 p m to 6 25 p m: 25 minutes. Total: 9 hours 55 minutes."
+  ]
+ },
+ "G4_C_TIME_027": {
+  "q": "A clock is set right at 6 00 a m. It gains 3 minutes every hour. What time will it show when the correct time is 3 00 p m the same day?",
+  "options": [
+   "2 33 p m",
+   "3 03 p m",
+   "3 30 p m",
+   "3 27 p m"
+  ],
+  "hints": [
+   "How many hours pass from 6 00 a m to 3 00 p m?",
+   "Multiply the hours by 3 minutes, then add.",
+   "A similar one: gains 2 minutes an hour for 5 hours: 10 minutes fast."
+  ],
+  "steps": [
+   "From 6 00 a m to 3 00 p m is 9 hours.",
+   "Gain: 9 times 3 equals 27 minutes.",
+   "The clock shows 3 27 p m."
+  ]
+ },
+ "G4_C_TIME_028": {
+  "q": "A clock is set right at 10 00 a m. It loses 2 minutes every hour. What time will it show when the correct time is 9 00 p m the same day?",
+  "options": [
+   "9 22 p m",
+   "8 38 p m",
+   "8 58 p m",
+   "8 36 p m"
+  ],
+  "hints": [
+   "How many hours pass from 10 00 a m to 9 00 p m?",
+   "Multiply the hours by 2 minutes, then take away.",
+   "A similar one: gains 2 minutes an hour for 5 hours: 10 minutes fast."
+  ],
+  "steps": [
+   "From 10 00 a m to 9 00 p m is 11 hours.",
+   "Loss: 11 times 2 equals 22 minutes.",
+   "The clock shows 8 38 p m."
+  ]
+ },
+ "G4_C_TIME_029": {
+  "q": "A clock is set right at 7 00 a m. It gains 5 minutes every hour. What time will it show when the correct time is 4 00 p m the same day?",
+  "options": [
+   "3 15 p m",
+   "4 05 p m",
+   "4 45 p m",
+   "4 50 p m"
+  ],
+  "hints": [
+   "How many hours pass from 7 00 a m to 4 00 p m?",
+   "Multiply the hours by 5 minutes, then add.",
+   "A similar one: gains 2 minutes an hour for 5 hours: 10 minutes fast."
+  ],
+  "steps": [
+   "From 7 00 a m to 4 00 p m is 9 hours.",
+   "Gain: 9 times 5 equals 45 minutes.",
+   "The clock shows 4 45 p m."
+  ]
+ },
+ "G4_C_TIME_030": {
+  "q": "A clock is set right at 9 00 a m. It loses 6 minutes every hour. What time will it show when the correct time is 2 00 p m the same day?",
+  "options": [
+   "2 30 p m",
+   "1 54 p m",
+   "1 24 p m",
+   "1 30 p m"
+  ],
+  "hints": [
+   "How many hours pass from 9 00 a m to 2 00 p m?",
+   "Multiply the hours by 6 minutes, then take away.",
+   "A similar one: gains 2 minutes an hour for 5 hours: 10 minutes fast."
+  ],
+  "steps": [
+   "From 9 00 a m to 2 00 p m is 5 hours.",
+   "Loss: 5 times 6 equals 30 minutes.",
+   "The clock shows 1 30 p m."
+  ]
+ },
+ "G4_C_TIME_031": {
+  "q": "A clock is set right at 10 00 a m. It gains 5 minutes every hour. What time will it show when the correct time is 9 00 p m the same day?",
+  "options": [
+   "9 55 p m",
+   "8 05 p m",
+   "9 05 p m",
+   "10 00 p m"
+  ],
+  "hints": [
+   "How many hours pass from 10 00 a m to 9 00 p m?",
+   "Multiply the hours by 5 minutes, then add.",
+   "A similar one: gains 2 minutes an hour for 5 hours: 10 minutes fast."
+  ],
+  "steps": [
+   "From 10 00 a m to 9 00 p m is 11 hours.",
+   "Gain: 11 times 5 equals 55 minutes.",
+   "The clock shows 9 55 p m."
+  ]
+ },
+ "G4_C_TIME_032": {
+  "q": "Two bells ring together at 7 35 a m. One rings every 20 minutes and the other every 30 minutes. When will they next ring together?",
+  "options": [
+   "5 35 p m",
+   "8 35 a m",
+   "8 25 a m",
+   "8 05 a m"
+  ],
+  "hints": [
+   "List the times for each one: every 20 minutes and every 30 minutes.",
+   "Find the smallest number of minutes in both lists.",
+   "A similar one: every 4 and every 6 minutes: together again after 12 minutes."
+  ],
+  "steps": [
+   "Multiples of 20 is to 20, 40, 60, 80,...",
+   "The smallest that 30 also goes into is 60 minutes.",
+   "7 35 a m plus 60 minutes equals 8 35 a m."
+  ]
+ },
+ "G4_C_TIME_033": {
+  "q": "Two lights flash together at 9 15 a m. One flashes every 10 minutes and the other every 25 minutes. When will they next flash together?",
+  "options": [
+   "1 25 p m",
+   "10 05 a m",
+   "9 50 a m",
+   "9 40 a m"
+  ],
+  "hints": [
+   "List the times for each one: every 10 minutes and every 25 minutes.",
+   "Find the smallest number of minutes in both lists.",
+   "A similar one: every 4 and every 6 minutes: together again after 12 minutes."
+  ],
+  "steps": [
+   "Multiples of 10 is to 10, 20, 30, 40, 50,...",
+   "The smallest that 25 also goes into is 50 minutes.",
+   "9 15 a m plus 50 minutes equals 10 05 a m."
+  ]
+ },
+ "G4_C_TIME_034": {
+  "q": "Two buses leave the depot together at 8 25 a m. One leaves every 12 minutes and the other every 18 minutes. When will they next leave the depot together?",
+  "options": [
+   "12 01 p m",
+   "8 55 a m",
+   "9 01 a m",
+   "8 43 a m"
+  ],
+  "hints": [
+   "List the times for each one: every 12 minutes and every 18 minutes.",
+   "Find the smallest number of minutes in both lists.",
+   "A similar one: every 4 and every 6 minutes: together again after 12 minutes."
+  ],
+  "steps": [
+   "Multiples of 12 is to 12, 24, 36, 48,...",
+   "The smallest that 18 also goes into is 36 minutes.",
+   "8 25 a m plus 36 minutes equals 9 01 a m."
+  ]
+ },
+ "G4_C_TIME_035": {
+  "q": "Two lights flash together at 10 00 a m. One flashes every 15 minutes and the other every 20 minutes. When will they next flash together?",
+  "options": [
+   "11 00 a m",
+   "3 00 p m",
+   "10 35 a m",
+   "10 20 a m"
+  ],
+  "hints": [
+   "List the times for each one: every 15 minutes and every 20 minutes.",
+   "Find the smallest number of minutes in both lists.",
+   "A similar one: every 4 and every 6 minutes: together again after 12 minutes."
+  ],
+  "steps": [
+   "Multiples of 15 is to 15, 30, 45, 60, 75,...",
+   "The smallest that 20 also goes into is 60 minutes.",
+   "10 00 a m plus 60 minutes equals 11 00 a m."
+  ]
+ },
+ "G4_C_TIME_036": {
+  "q": "Two bells ring together at 7 10 a m. One rings every 9 minutes and the other every 12 minutes. When will they next ring together?",
+  "options": [
+   "8 58 a m",
+   "7 31 a m",
+   "7 22 a m",
+   "7 46 a m"
+  ],
+  "hints": [
+   "List the times for each one: every 9 minutes and every 12 minutes.",
+   "Find the smallest number of minutes in both lists.",
+   "A similar one: every 4 and every 6 minutes: together again after 12 minutes."
+  ],
+  "steps": [
+   "Multiples of 9 is to 9, 18, 27, 36, 45,...",
+   "The smallest that 12 also goes into is 36 minutes.",
+   "7 10 a m plus 36 minutes equals 7 46 a m."
+  ]
+ },
+ "G4_C_TIME_037": {
+  "q": "How many minutes are there in 6 hours 22 minutes?",
+  "options": [
+   "622",
+   "360",
+   "382",
+   "28"
+  ],
+  "hints": [
+   "Remember: 60 seconds make 1 minute, 60 minutes make 1 hour, 24 hours make 1 day.",
+   "Change the bigger unit first, then add or take away the rest.",
+   "A similar one: 2 hours 15 minutes equals 120 plus 15 equals 135 minutes."
+  ],
+  "steps": [
+   "6 hours equals 6 times 60 equals 360 minutes.",
+   "360 plus 22 equals 382 minutes."
+  ]
+ },
+ "G4_C_TIME_038": {
+  "q": "Write 14170 seconds in hours, minutes and seconds.",
+  "options": [
+   "2 hours 36 minutes 10 seconds",
+   "3 hours 57 minutes 10 seconds",
+   "3 hours 33 minutes 70 seconds",
+   "3 hours 56 minutes 10 seconds"
+  ],
+  "hints": [
+   "Remember: 60 seconds make 1 minute, 60 minutes make 1 hour, 24 hours make 1 day.",
+   "Change the bigger unit first, then add or take away the rest.",
+   "A similar one: 2 hours 15 minutes equals 120 plus 15 equals 135 minutes."
+  ],
+  "steps": [
+   "1 hour equals 3600 seconds; 3 hours equals 10800 seconds, leaving 3370.",
+   "3370 seconds equals 56 minutes 3360 seconds and 10 seconds.",
+   "So 3 hours 56 minutes 10 seconds."
+  ]
+ },
+ "G4_C_TIME_039": {
+  "q": "A festival lasts 2 days 9 hours. How many hours is that?",
+  "options": [
+   "33",
+   "57",
+   "48",
+   "129"
+  ],
+  "hints": [
+   "Remember: 60 seconds make 1 minute, 60 minutes make 1 hour, 24 hours make 1 day.",
+   "Change the bigger unit first, then add or take away the rest.",
+   "A similar one: 2 hours 15 minutes equals 120 plus 15 equals 135 minutes."
+  ],
+  "steps": [
+   "2 days equals 2 times 24 equals 48 hours.",
+   "48 plus 9 equals 57 hours."
+  ]
+ },
+ "G4_C_TIME_040": {
+  "q": "A song is 14 minutes 53 seconds long. How many seconds is that?",
+  "options": [
+   "893",
+   "1453",
+   "840",
+   "67"
+  ],
+  "hints": [
+   "Remember: 60 seconds make 1 minute, 60 minutes make 1 hour, 24 hours make 1 day.",
+   "Change the bigger unit first, then add or take away the rest.",
+   "A similar one: 2 hours 15 minutes equals 120 plus 15 equals 135 minutes."
+  ],
+  "steps": [
+   "14 minutes equals 14 times 60 equals 840 seconds.",
+   "840 plus 53 equals 893 seconds."
+  ]
+ },
+ "G4_C_TIME_041": {
+  "q": "Write 11967 seconds in hours, minutes and seconds.",
+  "options": [
+   "3 hours 19 minutes 27 seconds",
+   "1 hour 99 minutes 27 seconds",
+   "3 hours 20 minutes 27 seconds",
+   "3 hours 11 minutes 67 seconds"
+  ],
+  "hints": [
+   "Remember: 60 seconds make 1 minute, 60 minutes make 1 hour, 24 hours make 1 day.",
+   "Change the bigger unit first, then add or take away the rest.",
+   "A similar one: 2 hours 15 minutes equals 120 plus 15 equals 135 minutes."
+  ],
+  "steps": [
+   "1 hour equals 3600 seconds; 3 hours equals 10800 seconds, leaving 1167.",
+   "1167 seconds equals 19 minutes 1140 seconds and 27 seconds.",
+   "So 3 hours 19 minutes 27 seconds."
+  ]
+ },
+ "G4_C_TIME_042": {
+  "q": "The flight lands at 6 25 p m. What is this time on the 24-hour clock?",
+  "options": [
+   "06 is to 25",
+   "18 is to 35",
+   "19 is to 25",
+   "18 is to 25"
+  ],
+  "hints": [
+   "Hours after 12 noon: add 12 to go to the 24-hour clock, take away 12 to come back.",
+   "Before noon the hours stay the same with a 0 in front.",
+   "A similar one: 7 45 p m is 19 is to 45, and 08 is to 10 is 8 10 a m."
+  ],
+  "steps": [
+   "6 25 p m is after noon.",
+   "Hours: 6 plus 12 equals 18.",
+   "So 6 25 p m equals 18 is to 25."
+  ]
+ },
+ "G4_C_TIME_043": {
+  "q": "The flight lands at 9 55 a m. What is this time on the 24-hour clock?",
+  "options": [
+   "21 is to 55",
+   "09 is to 05",
+   "09 is to 55",
+   "10 is to 55"
+  ],
+  "hints": [
+   "Hours after 12 noon: add 12 to go to the 24-hour clock, take away 12 to come back.",
+   "Before noon the hours stay the same with a 0 in front.",
+   "A similar one: 7 45 p m is 19 is to 45, and 08 is to 10 is 8 10 a m."
+  ],
+  "steps": [
+   "9 55 a m is before noon.",
+   "Hours stay 9.",
+   "So 9 55 a m equals 09 is to 55."
+  ]
+ },
+ "G4_C_TIME_044": {
+  "q": "The show starts at 21 is to 20 on the 24-hour clock. What is this time on the 12-hour clock?",
+  "options": [
+   "9 20 a m",
+   "9 20 p m",
+   "7 20 p m",
+   "10 20 p m"
+  ],
+  "hints": [
+   "Hours after 12 noon: add 12 to go to the 24-hour clock, take away 12 to come back.",
+   "Before noon the hours stay the same with a 0 in front.",
+   "A similar one: 7 45 p m is 19 is to 45, and 08 is to 10 is 8 10 a m."
+  ],
+  "steps": [
+   "9 20 p m is after noon.",
+   "Hours: 9 plus 12 equals 21.",
+   "So 9 20 p m equals 21 is to 20."
+  ]
+ },
+ "G4_C_TIME_045": {
+  "q": "The shop opens at 04 is to 50 on the 24-hour clock. What is this time on the 12-hour clock?",
+  "options": [
+   "4 50 a m",
+   "4 50 p m",
+   "6 50 a m",
+   "5 50 a m"
+  ],
+  "hints": [
+   "Hours after 12 noon: add 12 to go to the 24-hour clock, take away 12 to come back.",
+   "Before noon the hours stay the same with a 0 in front.",
+   "A similar one: 7 45 p m is 19 is to 45, and 08 is to 10 is 8 10 a m."
+  ],
+  "steps": [
+   "4 50 a m is before noon.",
+   "Hours stay 4.",
+   "So 4 50 a m equals 04 is to 50."
+  ]
+ },
+ "G4_C_TIME_046": {
+  "q": "What date is 68 days after 24 May 2028? Give the day and month.",
+  "options": [
+   "1 August",
+   "30 July",
+   "31 July",
+   "29 July"
+  ],
+  "hints": [
+   "Count the days left in May first.",
+   "Then take away whole months until fewer days are left than the next month has.",
+   "A similar one: 40 days after 10 March: 21 left in March, 19 more: 19 April."
+  ],
+  "steps": [
+   "Days left in May after the 24 is to 31 minus 24 equals 7.",
+   "Whole months: June 30. Days still to go: 31.",
+   "So the date is 31 July."
+  ]
+ },
+ "G4_C_TIME_047": {
+  "q": "What date is 77 days after 1 September 2024? Give the day and month.",
+  "options": [
+   "18 November",
+   "16 November",
+   "15 November",
+   "17 November"
+  ],
+  "hints": [
+   "Count the days left in September first.",
+   "Then take away whole months until fewer days are left than the next month has.",
+   "A similar one: 40 days after 10 March: 21 left in March, 19 more: 19 April."
+  ],
+  "steps": [
+   "Days left in September after the 1 is to 30 minus 1 equals 29.",
+   "Whole months: October 31. Days still to go: 17.",
+   "So the date is 17 November."
+  ]
+ },
+ "G4_C_TIME_048": {
+  "q": "What date is 58 days after 16 April 2028? Give the day and month.",
+  "options": [
+   "14 June",
+   "13 June",
+   "12 June",
+   "11 June"
+  ],
+  "hints": [
+   "Count the days left in April first.",
+   "Then take away whole months until fewer days are left than the next month has.",
+   "A similar one: 40 days after 10 March: 21 left in March, 19 more: 19 April."
+  ],
+  "steps": [
+   "Days left in April after the 16 is to 30 minus 16 equals 14.",
+   "Whole months: May 31. Days still to go: 13.",
+   "So the date is 13 June."
+  ]
+ },
+ "G4_C_TIME_049": {
+  "q": "What date is 76 days after 26 January 2027? Give the day and month.",
+  "options": [
+   "13 April",
+   "11 April",
+   "12 April",
+   "14 April"
+  ],
+  "hints": [
+   "Count the days left in January first.",
+   "Then take away whole months until fewer days are left than the next month has.",
+   "A similar one: 40 days after 10 March: 21 left in March, 19 more: 19 April."
+  ],
+  "steps": [
+   "Days left in January after the 26 is to 31 minus 26 equals 5.",
+   "Whole months: February 28, March 31. Days still to go: 12.",
+   "So the date is 12 April."
+  ]
+ },
+ "G4_C_TIME_050": {
+  "q": "What date is 115 days after 9 July 2025? Give the day and month.",
+  "options": [
+   "1 November",
+   "2 November",
+   "31 October",
+   "30 October"
+  ],
+  "hints": [
+   "Count the days left in July first.",
+   "Then take away whole months until fewer days are left than the next month has.",
+   "A similar one: 40 days after 10 March: 21 left in March, 19 more: 19 April."
+  ],
+  "steps": [
+   "Days left in July after the 9 is to 31 minus 9 equals 22.",
+   "Whole months: August 31, September 30, October 31. Days still to go: 1.",
+   "So the date is 1 November."
+  ]
+ },
  "PYQ_2016_Q27": {
   "q": "In the year 2016 Republic day was on Tuesday. In which year would Republic Day fall on a Sunday?",
   "options": [
