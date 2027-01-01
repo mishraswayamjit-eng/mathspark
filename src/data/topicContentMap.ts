@@ -80,7 +80,10 @@ const GRADE4_HANDS_ON_FRACTIONS: string[] = handsOnFractionsFor(4);
  *   - "India by Numbers" (speed and square roots of millions) and
  *     "Virat's Strike Rate" (percentages);
  *   - the trick "Squaring Numbers Near 50" (made for Grade 5 and up);
- *   - percentage, speed and average drills (no question in the Grade 4 band).
+ *   - percentage, speed and average drills (no question in the Grade 4 band);
+ *   - the time, angles, triangles and quadrilaterals drills, and Level 1 of the
+ *     fractions drill: too few of their Grade 4-band questions have real hints
+ *     and a worked solution to fill a session (src/lib/drillHelp.ts, Jan 2027).
  * Puzzles, Data Handling, Ages and Counting have no lesson; Data Handling has
  * nothing besides practice.
  */
@@ -104,7 +107,7 @@ const GRADE4_CONTENT: Record<string, TopicContent> = {
     lessonSlug: 'fractions',
     handsOnLessonIds: GRADE4_HANDS_ON_FRACTIONS,
     drillTopicId: 'fractions_decimals',
-    drillLevelId: 'L1',
+    drillLevelId: 'L2',
     storyTopicIds: ['fractions'],
     strategyIds: ['STR_026'],
     flashcardTopicId: 'fractions',
@@ -121,7 +124,7 @@ const GRADE4_CONTENT: Record<string, TopicContent> = {
   gr4_decimals: {
     lessonSlug: 'decimals',
     drillTopicId: 'fractions_decimals',
-    drillLevelId: 'L1',
+    drillLevelId: 'L2',
     flashcardTopicId: 'decimals',
   },
   gr4_units: {
@@ -157,30 +160,22 @@ const GRADE4_CONTENT: Record<string, TopicContent> = {
   },
   gr4_time: {
     lessonSlug: 'time-calendar',
-    drillTopicId: 'time_calendar_clock',
-    drillLevelId: 'L2',
     strategyIds: ['STR_032'],
     flashcardTopicId: 'time_calendar',
   },
   gr4_angles: {
     lessonSlug: 'geometry',
-    drillTopicId: 'geometry_angles',
-    drillLevelId: 'L1',
     // "Rangoli Symmetry": a pattern repeats every 360° ÷ n.
     storyTopicIds: ['geometry'],
     flashcardTopicId: 'angles',
   },
   gr4_triangles: {
     lessonSlug: 'geometry',
-    drillTopicId: 'geometry_angles',
-    drillLevelId: 'L1',
     flashcardTopicId: 'triangles',
   },
   gr4_quads: {
     lessonSlug: 'geometry',
     extraLessonSlugs: ['area-perimeter'],
-    drillTopicId: 'area_perimeter_mensuration',
-    drillLevelId: 'L1',
     flashcardTopicId: 'quadrilaterals',
   },
   gr4_circle: {
@@ -333,12 +328,12 @@ const GRADE5_CONTENT: Record<string, TopicContent> = {
   gr5_angles: {
     lessonSlug: 'geometry',
     drillTopicId: 'geometry_angles',
-    drillLevelId: 'L1',
+    drillLevelId: 'L2',
   },
   gr5_triangles: {
     lessonSlug: 'geometry',
     drillTopicId: 'geometry_angles',
-    drillLevelId: 'L1',
+    drillLevelId: 'L2',
   },
   gr5_area: {
     lessonSlug: 'area-perimeter',

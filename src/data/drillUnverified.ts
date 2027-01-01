@@ -106,3 +106,15 @@ export const DRILL_IDS_KEY_DIFFERS: readonly string[] = [
   'EXT_G4_FP_2025_027', 'EXT_G4_FP_2025_038', 'EXT_G4_WS2_CH17_006',
   'EXT_G5_WS_B3_001', 'PH3_EXT_G4_FP_2017_040_03',
 ];
+
+/**
+ * In the bank with the same keyed answer, but the bank has since reworded the
+ * question or its choices (clearer wording, a corrected choice). The drill copy is
+ * the old wording, so it is not given: what the child sees would not be the
+ * reviewed question (and Sparky, who reads the bank's wording, would see another).
+ */
+export const DRILL_IDS_COPY_DIFFERS: readonly string[] = [
+  'BOOST_EXT_G4_WS2_CH14_007_07', 'EXT_G4_FP_2020_006', 'EXT_G4_FP_2021_032',
+  'EXT_G4_FP_2024_011', 'VAR2_EXT_G4_FP_2022_012_01', 'VAR2_EXT_G4_FP_2023_006_01',
+  'VAR2_EXT_G4_FP_2023_028_03', 'VAR2_EXT_G4_FP_2024_001_03', 'VAR2_EXT_G4_WS2_CH13_002_01',
+];

@@ -231,8 +231,9 @@ describe('rankNextActions', () => {
         expect(c.drillLevelId).toBeDefined();
         expect(`${c.drillTopicId}:${c.drillLevelId}`).toMatch(DRILL_REF);
       }
-      // 19 Grade 5 sub-topics and 16 Grade 4 topics.
-      expect(withDrill).toBe(35);
+      // 19 Grade 5 sub-topics and 12 Grade 4 topics (time, angles, triangles and quadrilaterals lost
+      // their Grade 4 drill to the help rule, src/lib/drillHelp.ts).
+      expect(withDrill).toBe(31);
     });
 
     it('offers a drill shared by two sub-topics only once', () => {

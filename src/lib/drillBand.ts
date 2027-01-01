@@ -12,8 +12,10 @@
  * every grade.
  *
  * A question is also never given when its answer cannot be checked against the
- * question bank (src/data/drillUnverified.ts): it is no longer in the bank, or
- * the bank keys a different answer.
+ * question bank (src/data/drillUnverified.ts): it is no longer in the bank, the
+ * bank keys a different answer, or the bank has reworded it. Nor when it has no
+ * real help for a child who is stuck (src/lib/drillHelp.ts): no real hint, or no
+ * worked solution (a single step "The answer is C.").
  *
  * Levels are still the ones whose gradeRange covers the grade. When a level has
  * questions that cannot be given, its sessions are rebuilt from the ones that can: in the bank's own order, each question once, ten to a session (the
@@ -24,7 +26,8 @@
  */
 
 import { gradeInRange } from '@/lib/sharedUtils';
-import { DRILL_IDS_KEY_DIFFERS, DRILL_IDS_NOT_IN_BANK } from '@/data/drillUnverified';
+import { DRILL_IDS_COPY_DIFFERS, DRILL_IDS_KEY_DIFFERS, DRILL_IDS_NOT_IN_BANK } from '@/data/drillUnverified';
+import { drillQuestionHasHelp } from '@/lib/drillHelp';
 
 /** How many grades above the child's own grade a drill question may come from. */
 export const DRILL_GRADES_ABOVE = 1;
@@ -76,16 +79,28 @@ export function inDrillBand(originalGrade: unknown, grade: number): boolean {
   return typeof originalGrade === 'number' && originalGrade <= grade + DRILL_GRADES_ABOVE;
 }
 
-const UNVERIFIED = new Set<string>([...DRILL_IDS_NOT_IN_BANK, ...DRILL_IDS_KEY_DIFFERS]);
+const UNVERIFIED = new Set<string>([...DRILL_IDS_NOT_IN_BANK, ...DRILL_IDS_KEY_DIFFERS, ...DRILL_IDS_COPY_DIFFERS]);
+
+/** drillQuestionHasHelp per question object (the data is loaded once and kept). */
+const HAS_HELP = new WeakMap<object, boolean>();
+
+function hasHelp(q: DrillQuestionRow): boolean {
+  let known = HAS_HELP.get(q);
+  if (known === undefined) {
+    known = drillQuestionHasHelp({ hints: q.hints, stepByStep: q.stepByStep });
+    HAS_HELP.set(q, known);
+  }
+  return known;
+}
 
 /** True when a drill question's answer cannot be checked against the question bank. */
 export function isUnverifiedDrillQuestion(sourceId: string): boolean {
   return UNVERIFIED.has(sourceId);
 }
 
-/** True when a drill question may be given to a `grade` child: in band, with a checked answer. */
+/** True when a drill question may be given to a `grade` child: in band, with a checked answer and real help. */
 export function servableDrillQuestion(q: DrillQuestionRow, grade: number): boolean {
-  return inDrillBand(q.originalGrade, grade) && !UNVERIFIED.has(q.sourceId);
+  return inDrillBand(q.originalGrade, grade) && !UNVERIFIED.has(q.sourceId) && hasHelp(q);
 }
 
 /**

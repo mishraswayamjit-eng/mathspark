@@ -185,7 +185,6 @@ describe('what a Grade 4 child sees on each topic page', () => {
         "gr4_angles": [
           "Lesson: Geometry",
           "A maths story (Look for: Rangoli Symmetry)",
-          "Skill drill · Level 1",
           "Flashcards: Angles",
         ],
         "gr4_circle": [
@@ -198,7 +197,7 @@ describe('what a Grade 4 child sees on each topic page', () => {
         "gr4_data": [],
         "gr4_decimals": [
           "Lesson: Decimal Fractions",
-          "Skill drill · Level 1",
+          "Skill drill · Level 2",
           "Flashcards: Decimals",
         ],
         "gr4_equations": [
@@ -221,7 +220,7 @@ describe('what a Grade 4 child sees on each topic page', () => {
           "Hands-on: Big parts and small parts",
           "Hands-on: Same amount, different names",
           "Concept trainer: Fraction Sense · Grade 4",
-          "Skill drill · Level 1",
+          "Skill drill · Level 2",
           "Flashcards: Fractions",
           "Trick: The Fraction Benchmark",
         ],
@@ -248,7 +247,6 @@ describe('what a Grade 4 child sees on each topic page', () => {
         "gr4_quads": [
           "Lesson: Geometry",
           "Lesson: Area & Perimeter",
-          "Skill drill · Level 1",
           "Flashcards: Quadrilaterals",
         ],
         "gr4_ratio": [
@@ -267,13 +265,11 @@ describe('what a Grade 4 child sees on each topic page', () => {
         ],
         "gr4_time": [
           "Lesson: Time & Calendar",
-          "Skill drill · Level 2",
           "Flashcards: Time & Calendar",
           "Trick: Calendar Pattern: Odd Days",
         ],
         "gr4_triangles": [
           "Lesson: Geometry",
-          "Skill drill · Level 1",
           "Flashcards: Triangles",
         ],
         "gr4_units": [
