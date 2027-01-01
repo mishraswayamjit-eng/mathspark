@@ -20,7 +20,7 @@ import { buildChatHistory, storedNoteQuestionIds } from '@/lib/llm/chatHistory';
 import { withFixes } from '@/lib/questionFixes';
 import { parseUnknownArray } from '@/lib/jsonFields';
 import { isQuestionInOpenTest, openTestQuestionIds } from '@/lib/openTest';
-import { SCREEN_LINES_MAX } from '@/lib/sparkyContext';
+import { SCREEN_LINES_MAX } from '@/lib/screenLinesMax';
 
 export const dynamic = 'force-dynamic';
 // NOTE: maxDuration is ignored on Vercel Hobby (10s hard limit). Only effective on Pro+.

@@ -8,7 +8,7 @@
  */
 
 import type { TeachBeat } from './types';
-import { SCREEN_LINES_MAX } from '@/lib/sparkyContext';
+import { SCREEN_LINES_MAX } from '@/lib/screenLinesMax';
 
 export interface TeachScreenLines {
   /** What the lesson is saying now ('' before it starts). */
