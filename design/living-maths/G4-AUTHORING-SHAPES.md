@@ -39,9 +39,10 @@ written in a served shape below, and some existing lessons rewritten into one.
     (`G4_MIN_HANDBACK_STEPS`). One unit change followed by the rest in words, or one calculation on a figure,
     gets the ordinary lesson. Either let the board's shape carry the whole question or keep the question
     single-shape.
-11. **Time, data and counting stories** are served when the whole working is one expression the lesson writes
-    on one line ("14 + 31 + 3" days, "(44 + 26 + 51 + 56 + 48) ÷ 5", "40 ÷ 5 + 1" posts). Examples:
-    `G4A_TIME_012`, `Q_CH17_020`, `G4A_COUNTING_003`, `G4A_COUNTING_023`.
+11. **Data and counting stories** are served when the whole working is one expression the lesson writes
+    on one line ("(44 + 26 + 51 + 56 + 48) ÷ 5", "40 ÷ 5 + 1" posts). Examples: `G4A_COUNTING_003`,
+    `G4A_COUNTING_023`. **Clocks and calendars now have their own board** (the time board, below): write the
+    opening line in one of its shapes. `G4A_TIME_012` and `Q_CH17_020` moved from the one-sum shape to it.
 12. **Litres into glasses** is served per litre for Grade 4 ("20 litres, glasses of 250 ml": a drum, tank,
     bottle, jug, bucket, can or pot in the opening line, "L × 1000 = X", then per litre, then "L × k = n").
     Example: `VAR2_EXT_G4_FP_2021_009_02`.
@@ -117,7 +118,39 @@ per cent on a cost. Examples: `VAR_EXT_G4_FP_2016_032_05`, `VAR_EXT_G4_FP_2023_0
 ### Unit ladder (31 of 103 units)
 Serves best: one conversion "5 kg = ? g", "2000 ml = ? litres" (the lesson's first maths line is "5 × 1000 =
 5000"); containers ("A drum holds 15 litres. How many glasses of 250 ml?"). Example: `G4A_UNITS_036`,
-`VAR2_EXT_G4_FP_2021_009_02`. Clocks and calendars are refused (no board shows time truthfully yet).
+`VAR2_EXT_G4_FP_2021_009_02`. Time units ("3 days = ? hours", "135 minutes = ? hours ? minutes") go to the time
+board below.
+
+### Time board (40 of 72 time; 48 of the 50 `G4_C_TIME_*` rows on `r41-g4-author-b`)
+Reads the lesson's **first beat label line(s)** exactly (design: `boards/time.md`). Times always carry am/pm
+("9:30 pm"; the board writes "pm", the voice says "p.m.") or are two-digit 24-hour ("09:45", "21:20"). The key is
+the answer in the same form ("4:15 am", "5 hours 30 minutes", "Saturday", "Sunday and Monday", "31 July", "2027",
+"72"). The lesson ends with an answer line (tone `answer`) that says the same. Serves:
+- Arrival: `Leaves 8:55 am. Takes 5 hours 40 minutes. Arrives ?` (or `Departs … Journey …`). `G4A_TIME_009`.
+- How long: `6:45 am to 2:40 pm = ?`, `School: 8:00 am to 1:30 pm. How long?`; through midnight pm to am is fine,
+  on the 24-hour clock add "next morning". `G4A_TIME_006`, `G4A_TIME_010`.
+- 24-hour clock: `6:25 pm = ?` / `21:20 = ?` with the spoken line naming "the 24-hour clock" or "the 12-hour
+  clock". `G4A_TIME_001`.
+- Fast or slow clock: `Right at 6:00 am. Gains 3 min each hour. At 3:00 pm shows ?`. `EXT_G4_WS2_CH17_006`.
+- Together again: `Together at 7:35 am. Every 20 and every 30 min. Next?` (the spoken line says "together again";
+  the wait at most 240 minutes and 8 steps of the biggest gap). `G4_C_TIME_032`.
+- Changing units, one step down or up: `3 hours 45 minutes = ? minutes`, `135 minutes = ? hours ? minutes`,
+  `3 days = ? hours`, or the spoken line `A song is 14 minutes 53 seconds long. How many seconds is that?` with the
+  label `How many seconds is that?`. `G4A_TIME_004`. Not hours-minutes-seconds answers; not two steps (hours to
+  seconds).
+- Weekday from a date: `18 June 2024: Tuesday.  15 July 2024: ?`, `5th = Tuesday.  23rd = ?` (spoken: "in a
+  month"; dates up to the 28th), `Republic Day 2007 = Friday. Republic Day 2008 = ?`. Up to 11 whole months between.
+  `Q_CH17_010`, `G4A_TIME_011`.
+- Same date later (up to 8 years) and the year a date falls on a weekday (up to 11): `1 January 2006 = Sunday.
+  1 January 2010 = ?`, `2nd October 2000 = Monday. Sunday in which year?`. `Q_CH17_025`.
+- Days from today `Today = Wednesday. 10 days from today = ?`; date some days on `24 May 2028 + 68 days = ?`; days
+  between `20 February 2024 → 5 March 2024: how many days?` or `… to …, counting both dates = ? days` (a span across
+  February needs the year). `G4A_TIME_005`, `G4A_TIME_012`.
+- One weekday in a month `31 days. 1st: Monday. Mondays = ?`; which days come 5 times `9th April 1990 = Monday.
+  Which days came 5 times?` (key names all of them). `G4A_TIME_014`, `Q_CH17_018`.
+Avoid (ordinary lesson): clock-hand angles, time zones, "quarter to" in words, times without am/pm, days-in-months
+sums, leap-year counts and odd days, the n-th ring of a bell, how late, birthdays in words, a key that is one of
+several right days.
 
 ### Ratio table (11 of 69 ratio)
 The lesson writes two short lines, one pair of amounts each, "?" for the one asked, then plain unitary sums:
@@ -138,7 +171,7 @@ condition words are a closed list: odd, even, a multiple of k, below a number, e
 
 | Topic | Served today | Cheapest shapes to add |
 |---|---:|---|
-| Time & Calendar | 0% | none served by any board yet: author other topics first |
+| Time & Calendar | 57% | the time board shapes above (arrival, how long, weekday from a date, days between) |
 | Data Handling | 10% | averages (bar board); no pictographs |
 | Counting | 8% | digits each used once; multiples of k in a range |
 | Puzzles | 27% | BODMAS "which signs go in the boxes" written as the expression with the signs put in |
