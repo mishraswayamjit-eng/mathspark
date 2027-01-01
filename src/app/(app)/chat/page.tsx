@@ -5,11 +5,13 @@ import { useRouter } from 'next/navigation';
 import MessageBubble from '@/components/chat/MessageBubble';
 import ChatComposer from '@/components/chat/ChatComposer';
 import {
+  AboutSparkyNote,
   ChatHeader,
   ChatFrame, StreamingReply, TypingReply, ChatGettingReady, SuggestionChips, DailyCapNote,
 } from '@/components/chat/ChatParts';
 import { useSparkyChat, getQuickReplies } from '@/components/chat/useSparkyChat';
 import { useVoiceLoop } from '@/components/chat/useVoiceLoop';
+import { useAboutSparky } from '@/components/chat/useAboutSparky';
 import { WhiteboardPanel } from '@/components/visuals/VisualBoard';
 import { extractVisual, type VisualSpec } from '@/lib/visuals/spec';
 import { startersForTopics } from '@/lib/visuals/topicMap';
@@ -31,6 +33,9 @@ export default function ChatPage() {
 
   // Voice conversation: what the child says is sent like a typed message.
   const voice = useVoiceLoop((text) => sendMessage(text, null, { usePhoto: false }));
+
+  // "About Sparky": by itself the first time on this device, then from the header.
+  const about = useAboutSparky();
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -70,10 +75,12 @@ export default function ChatPage() {
   return (
     <ChatFrame
       header={
-        <ChatHeader onNewChat={startNewChat} busy={isLoading} />
+        <ChatHeader onNewChat={startNewChat} busy={isLoading} about={{ open: about.open, onToggle: about.toggle }} />
       }
       messages={
         <>
+          {about.open && <AboutSparkyNote onClose={about.close} />}
+
           {!initialized && <ChatGettingReady size={80} />}
 
           {initialized && messages.map((msg) => (

@@ -213,28 +213,41 @@ test.describe('Profile — for parents', () => {
     await expect(page.locator('input[type="tel"]')).toHaveCount(0);
   });
 
-  test('change grade shows Grades 2 to 9 with the child\'s own grade chosen', async ({
-    authenticatedPage: page,
-  }) => {
+  // Test children belong to a parent account (CI) or signed up alone (local).
+  // Linked: the grade is shown and only a grown-up changes it. Alone: Grades 2
+  // to 9, and a change asks first, with the child's own PIN (checked by the server).
+  test('the grade is shown, and changeable only as the rules allow', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
+    const locked = page.getByRole('region', { name: 'My grade' });
     const grades = page.getByRole('group', { name: 'Change grade' });
-    await expect(grades).toBeVisible({ timeout: 15_000 });
-    await expect(grades.getByRole('button')).toHaveCount(8);
-    await expect(grades.getByRole('button', { name: 'Grade 4', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(locked.or(grades)).toBeVisible({ timeout: 15_000 });
+    if (await locked.count()) {
+      await expect(locked).toContainText('Grade 4');
+      await expect(locked).toContainText('A grown-up can change your grade from the parent dashboard.');
+      await expect(locked.getByRole('button')).toHaveCount(0);
+      await expect(grades).toHaveCount(0);
+    } else {
+      await expect(grades.getByRole('button')).toHaveCount(8);
+      await expect(grades.getByRole('button', { name: 'Grade 4', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    }
   });
 
-  test('changing grade asks first, and "Keep Grade 4" changes nothing', async ({ authenticatedPage: page }) => {
+  test('changing grade (signed up alone) asks first with the PIN, and "Keep Grade 4" changes nothing', async ({ authenticatedPage: page }) => {
     await page.goto('/profile', { waitUntil: 'domcontentloaded' });
     await waitForDataLoad(page);
 
+    const locked = page.getByRole('region', { name: 'My grade' });
     const grades = page.getByRole('group', { name: 'Change grade' });
-    await expect(grades).toBeVisible({ timeout: 15_000 });
+    await expect(locked.or(grades)).toBeVisible({ timeout: 15_000 });
+    test.skip(await locked.count() > 0, 'Linked to a parent account: only a grown-up changes the grade.');
     await grades.getByRole('button', { name: 'Grade 5', exact: true }).click();
 
     const ask = page.getByRole('alertdialog', { name: 'Change grade' });
     await expect(ask).toContainText('Change to Grade 5?');
+    await expect(ask.getByLabel('Your 4-digit PIN')).toHaveAttribute('type', 'password');
+    await expect(ask.getByRole('button', { name: 'Yes, change' })).toBeDisabled();
     await ask.getByRole('button', { name: 'Keep Grade 4' }).click();
 
     await expect(ask).toHaveCount(0);

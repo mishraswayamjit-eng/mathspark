@@ -4,7 +4,9 @@ import type { ReactNode } from 'react';
 import Sparky, { type SparkyMood } from '@/components/Sparky';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
+import IconButton from '@/components/ui/IconButton';
 import { WidePage } from '@/components/ui/PageColumn';
+import { ABOUT_SPARKY_LINE, ABOUT_SPARKY_OK, ABOUT_SPARKY_TITLE } from '@/lib/chatAboutSparky';
 import PageHeader from '@/components/ui/PageHeader';
 import VisualBoard from '@/components/visuals/VisualBoard';
 import type { VisualSpec } from '@/lib/visuals/spec';
@@ -160,6 +162,36 @@ export function SuggestionChips({
   );
 }
 
+/**
+ * "About Sparky" (src/lib/chatAboutSparky.ts): a calm card at the top of the
+ * conversation saying that Sparky is a computer helper that can make mistakes,
+ * and that grown-ups can see the chats. Shown the first time the chat opens on
+ * a device and from the header's "About Sparky" button (useAboutSparky).
+ */
+export function AboutSparkyNote({ onClose }: { onClose: () => void }) {
+  return (
+    <section
+      aria-label={ABOUT_SPARKY_TITLE}
+      className="mb-4 flex items-start gap-3 rounded-card border-2 border-line-strong bg-card p-3 shadow-hard-xs animate-fade-in"
+    >
+      <Icon name="info" size={26} tone="action" className="shrink-0 mt-0.5 text-ink" />
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-title text-ink">{ABOUT_SPARKY_TITLE}</p>
+        <p className="text-label font-semibold text-ink mt-0.5">{ABOUT_SPARKY_LINE}</p>
+        <div className="mt-2">
+          <Button variant="secondary" onClick={onClose}>{ABOUT_SPARKY_OK}</Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The header's "About Sparky" button: opens and closes the card above. */
+export interface AboutControl {
+  open: boolean;
+  onToggle: () => void;
+}
+
 /** The daily cap was reached: a kind line from a sleepy Sparky, never an error. */
 export function DailyCapNote() {
   return (
@@ -230,8 +262,8 @@ export function ChatFrame({
   );
 }
 
-/** The chat page's header: Sparky, "Maths tutor · Online", back, and New chat. */
-export function ChatHeader({ onNewChat, busy }: { onNewChat: () => void; busy: boolean }) {
+/** The chat page's header: Sparky, "Maths tutor · Online", back, About Sparky and New chat. */
+export function ChatHeader({ onNewChat, busy, about }: { onNewChat: () => void; busy: boolean; about?: AboutControl }) {
   return (
     <PageHeader
       title={
@@ -244,9 +276,20 @@ export function ChatHeader({ onNewChat, busy }: { onNewChat: () => void; busy: b
       backHref="/home"
       backLabel="Back"
       right={
-        <Button variant="onInk" onClick={onNewChat} disabled={busy} className="shrink-0">
-          New chat
-        </Button>
+        <span className="flex items-center gap-2">
+          {about ? (
+            <IconButton
+              label={ABOUT_SPARKY_TITLE}
+              icon="info"
+              pressed={about.open}
+              onDark
+              onClick={about.onToggle}
+            />
+          ) : null}
+          <Button variant="onInk" onClick={onNewChat} disabled={busy} className="shrink-0">
+            New chat
+          </Button>
+        </span>
       }
     />
   );

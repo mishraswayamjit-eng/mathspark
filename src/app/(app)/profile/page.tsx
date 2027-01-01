@@ -10,6 +10,7 @@ import { useStudent } from '@/components/shell/StudentProvider';
 import { resolveStudentId } from '@/components/shell/restoreStudentId';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
 import { maskEmail, type ParentContact } from '@/lib/parentEmail';
+import { GRADE_LOCKED_LINE } from '@/lib/student/gradeChange';
 import { TIER_NAMES } from '../leaderboard/LeagueParts';
 import {
   ChatRow,
@@ -321,13 +322,20 @@ export default function ProfilePage() {
     if (!saved.ok) { setConfidentTopics(before); showToast(saved.error, false); }
   }
 
-  // Runs only after "Yes, change" (see the "For parents" section).
-  async function changeGrade(g: number) {
+  // Runs only after "Yes, change" with the child's PIN (see the "For parents"
+  // section). Only for a child who signed up alone: the server refuses a child
+  // linked to a parent account (src/lib/student/gradeChange.ts).
+  async function changeGrade(g: number, pin: string): Promise<boolean> {
     setSavingGrade(true);
-    const saved = await patchStudent({ grade: g, focusTopics: [], confidentTopics: [] });
+    const saved = await patchStudent({ grade: g, currentPin: pin, focusTopics: [], confidentTopics: [] });
     setSavingGrade(false);
+    if (!saved.ok) {
+      showToast(saved.error, false);
+      // A PIN that did not match keeps the question open for another try.
+      if (saved.status !== 403 || saved.error === GRADE_LOCKED_LINE) setPendingGrade(null);
+      return false;
+    }
     setPendingGrade(null);
-    if (!saved.ok) { showToast(saved.error, false); return; }
 
     setGrade(g);
     setFocusTopics([]);
@@ -346,6 +354,7 @@ export default function ProfilePage() {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({}),
     }).catch((err) => logError('[fetch]', err));
+    return true;
   }
 
   // Profile has no tab of its own; it opens from the avatar in a page header,
@@ -515,6 +524,7 @@ export default function ProfilePage() {
                 onChangeEmail={changeParentEmail}
                 savingContact={savingContact}
                 grade={grade}
+                gradeLocked={parentContact.byParentAccount}
                 pendingGrade={pendingGrade}
                 onPickGrade={setPendingGrade}
                 onKeepGrade={() => setPendingGrade(null)}

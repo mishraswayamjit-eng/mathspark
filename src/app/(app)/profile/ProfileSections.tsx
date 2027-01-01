@@ -15,6 +15,7 @@ import { chosenLabel, chosenNames, chosenTopics } from '@/lib/student/profileVie
 import {
   PARENT_EMAIL_ADD_LINE, PARENT_EMAIL_GROWN_UP_LINE, PARENT_EMAIL_OWN_PIN_LINE, type ParentContact,
 } from '@/lib/parentEmail';
+import { GRADE_GROWN_UP_LINE, GRADE_OWN_PIN_LINE } from '@/lib/student/gradeChange';
 import SendProgressButton from '@/components/progress/SendProgressButton';
 import { TierBadge, initialOnColour } from '../leaderboard/LeagueParts';
 import { displayName } from '@/lib/displayName';
@@ -528,9 +529,111 @@ export function ParentEmailCard({
   );
 }
 
+export interface GradeCardProps {
+  grade: number;
+  /** The child belongs to a parent account: the grade is shown, and a grown-up changes it. */
+  locked: boolean;
+  pendingGrade: number | null;
+  onPickGrade: (g: number) => void;
+  onKeepGrade: () => void;
+  /** Saves the grade with the child's PIN (the server checks it); resolves true when saved. */
+  onChangeGrade: (g: number, pin: string) => Promise<boolean> | void;
+  savingGrade: boolean;
+}
+
+/**
+ * The child's grade (src/lib/student/gradeChange.ts). Linked to a parent account:
+ * shown, with who can change it, and nothing to tap. Signed up alone: Grades 2 to
+ * 9; picking one asks first, and "Yes, change" needs the child's own PIN.
+ */
+export function GradeCard({
+  grade, locked, pendingGrade, onPickGrade, onKeepGrade, onChangeGrade, savingGrade,
+}: GradeCardProps) {
+  const [pin, setPin] = useState('');
+
+  if (locked) {
+    return (
+      <Card as="section" aria-label="My grade">
+        <p className={FIELD_LABEL_CLASS}>My grade</p>
+        <p className="mt-1.5 flex items-center gap-2 text-body font-extrabold text-ink">
+          <Icon name="lock" size={22} tone="action" />
+          {`Grade ${grade}`}
+        </p>
+        <p className="text-caption text-ink-muted mt-1.5">{GRADE_GROWN_UP_LINE}</p>
+      </Card>
+    );
+  }
+
+  async function confirm(e: React.FormEvent) {
+    e.preventDefault();
+    if (pendingGrade === null || !/^\d{4}$/.test(pin) || savingGrade) return;
+    const tried = pin;
+    // A PIN is never kept in the box after a try, right or not.
+    setPin('');
+    await onChangeGrade(pendingGrade, tried);
+  }
+
+  function keep() {
+    setPin('');
+    onKeepGrade();
+  }
+
+  return (
+    <Card as="section" aria-label="Change grade">
+      <p id="profile-grade" className={`${FIELD_LABEL_CLASS} mb-1.5`}>Change grade</p>
+      <div className="grid grid-cols-4 gap-2" role="group" aria-labelledby="profile-grade">
+        {[2, 3, 4, 5, 6, 7, 8, 9].map((g) => (
+          <button
+            key={g}
+            type="button"
+            onClick={() => { if (g !== grade) onPickGrade(g); }}
+            aria-pressed={grade === g}
+            disabled={savingGrade}
+            className={`${CHOICE_CLASS} disabled:opacity-60 ${grade === g ? CHOICE_ON : CHOICE_OFF}`}
+          >
+            {`Grade ${g}`}
+          </button>
+        ))}
+      </div>
+      <p className="text-caption text-ink-muted mt-2">{GRADE_OWN_PIN_LINE}</p>
+      {/* One tap must not switch the whole app to another grade: ask first, with the child's PIN. */}
+      {pendingGrade !== null && (
+        <form
+          onSubmit={confirm}
+          className="mt-3 rounded-control border-2 border-[color:var(--card-line-strong)] bg-hint p-3"
+          role="alertdialog"
+          aria-label="Change grade"
+        >
+          <p className="font-display text-title text-hint-ink">{`Change to Grade ${pendingGrade}?`}</p>
+          <p className="text-label text-hint-ink mt-0.5">
+            {`Topics and practice will switch to Grade ${pendingGrade}. Everything done so far is kept.`}
+          </p>
+          <label htmlFor="profile-grade-pin" className={`${FIELD_LABEL_CLASS} mt-3`}>Your 4-digit PIN</label>
+          <input
+            id="profile-grade-pin"
+            type="password" inputMode="numeric" autoComplete="off"
+            value={pin}
+            onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
+            maxLength={4}
+            className={INPUT_CLASS}
+          />
+          <div className="flex flex-wrap gap-2 mt-3">
+            <Button type="submit" full loading={savingGrade} disabled={pin.length !== 4} className="flex-1 basis-[10rem]">
+              Yes, change
+            </Button>
+            <Button variant="secondary" full onClick={keep} disabled={savingGrade} className="flex-1 basis-[10rem]">
+              {`Keep Grade ${grade}`}
+            </Button>
+          </div>
+        </form>
+      )}
+    </Card>
+  );
+}
+
 export function ParentsSection({
   parentContact, newParentEmail, onNewParentEmail, onAddEmail, savingContact, onChangeEmail, startChangingEmail,
-  grade, pendingGrade, onPickGrade, onKeepGrade, onChangeGrade, savingGrade,
+  grade, gradeLocked = false, pendingGrade, onPickGrade, onKeepGrade, onChangeGrade, savingGrade,
   showSubscription, onLogout, loggingOut,
 }: {
   parentContact: ParentContact;
@@ -541,10 +644,12 @@ export function ParentsSection({
   onChangeEmail?: (change: ParentEmailChange) => Promise<boolean>;
   startChangingEmail?: boolean;
   grade: number;
+  /** The child belongs to a parent account: only a grown-up changes the grade (no buttons). */
+  gradeLocked?: boolean;
   pendingGrade: number | null;
   onPickGrade: (g: number) => void;
   onKeepGrade: () => void;
-  onChangeGrade: (g: number) => void;
+  onChangeGrade: GradeCardProps['onChangeGrade'];
   savingGrade: boolean;
   showSubscription: boolean;
   onLogout: () => void;
@@ -570,40 +675,15 @@ export function ParentsSection({
         startChanging={startChangingEmail}
       />
 
-      <Card as="section" aria-label="Change grade">
-        <p id="profile-grade" className={`${FIELD_LABEL_CLASS} mb-1.5`}>Change grade</p>
-        <div className="grid grid-cols-4 gap-2" role="group" aria-labelledby="profile-grade">
-          {[2, 3, 4, 5, 6, 7, 8, 9].map((g) => (
-            <button
-              key={g}
-              type="button"
-              onClick={() => { if (g !== grade) onPickGrade(g); }}
-              aria-pressed={grade === g}
-              disabled={savingGrade}
-              className={`${CHOICE_CLASS} disabled:opacity-60 ${grade === g ? CHOICE_ON : CHOICE_OFF}`}
-            >
-              {`Grade ${g}`}
-            </button>
-          ))}
-        </div>
-        {/* One tap must not switch the whole app to another grade: ask first. */}
-        {pendingGrade !== null && (
-          <div className="mt-3 rounded-control border-2 border-[color:var(--card-line-strong)] bg-hint p-3" role="alertdialog" aria-label="Change grade">
-            <p className="font-display text-title text-hint-ink">{`Change to Grade ${pendingGrade}?`}</p>
-            <p className="text-label text-hint-ink mt-0.5">
-              {`Topics and practice will switch to Grade ${pendingGrade}. Everything done so far is kept.`}
-            </p>
-            <div className="flex flex-wrap gap-2 mt-3">
-              <Button full onClick={() => onChangeGrade(pendingGrade)} loading={savingGrade} className="flex-1 basis-[10rem]">
-                Yes, change
-              </Button>
-              <Button variant="secondary" full onClick={onKeepGrade} disabled={savingGrade} className="flex-1 basis-[10rem]">
-                {`Keep Grade ${grade}`}
-              </Button>
-            </div>
-          </div>
-        )}
-      </Card>
+      <GradeCard
+        grade={grade}
+        locked={gradeLocked}
+        pendingGrade={pendingGrade}
+        onPickGrade={onPickGrade}
+        onKeepGrade={onKeepGrade}
+        onChangeGrade={onChangeGrade}
+        savingGrade={savingGrade}
+      />
 
       {/* Subscription (only while payments are switched on) */}
       {showSubscription && (
