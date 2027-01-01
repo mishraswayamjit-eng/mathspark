@@ -49,7 +49,7 @@ import type { LadderInfo } from '@/lib/practice/ladderTypes';
 import { ladderAfterAnswer } from '@/lib/practice/ladder';
 import { TOPIC_TREE } from '@/data/topicTree';
 import { chapterForPractice } from '@/lib/chapters/offer';
-import { LEVEL_LABEL, levelForPractice, levelOffers, practiceHrefWithLevel, type LevelOffer } from '@/lib/practice/level';
+import { LEVEL_LABEL, levelForPractice, levelOffers, practiceHrefWithLevel, type LevelOffer, type PracticeLevel } from '@/lib/practice/level';
 import { rememberLevelChoice } from '@/components/topics/LevelPicker';
 import { fetchWithRetry, isAbortError } from '@/lib/practice/fetchWithRetry';
 
@@ -1652,6 +1652,13 @@ export default function PracticePage() {
     window.location.assign(practiceHrefWithLevel(`${window.location.pathname}${window.location.search}`, offer.level));
   }
 
+  // The level control in the top bar: the same change, made mid-session. Picking the
+  // level already in use does nothing.
+  function pickLevelInSession(next: PracticeLevel | null) {
+    if (next === level) return;
+    practiseAtLevel({ level: next, label: '' });
+  }
+
   // ── Full-screen phases ─────────────────────────────────────────────────────
 
   if (phase === 'error') {
@@ -1963,6 +1970,8 @@ export default function PracticePage() {
       subtitle={subTitle}
       chapterName={chapter ? chapter.name : undefined}
       levelName={level ? LEVEL_LABEL[level] : undefined}
+      level={level}
+      onPickLevel={levelOffered ? pickLevelInSession : undefined}
       progress={progressStrip}
       right={<><XpChip xp={xp} />{voiceButton}</>}
     />
