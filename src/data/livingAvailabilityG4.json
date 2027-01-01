@@ -381,18 +381,18 @@
     },
     "gr4_angles": {
       "questions": {
-        "real": 119,
+        "real": 186,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 61,
+        "real": 118,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "geometry": 59,
-        "flow": 2
+        "geometry": 100,
+        "flow": 18
       },
       "chapters": {
         "gr4_angles.types": {
@@ -401,17 +401,17 @@
           "textbook": 0
         },
         "gr4_angles.compsupp": {
-          "real": 46,
+          "real": 74,
           "ai": 0,
           "textbook": 0
         },
         "gr4_angles.lines": {
-          "real": 15,
+          "real": 37,
           "ai": 0,
           "textbook": 0
         },
         "gr4_angles.clock": {
-          "real": 0,
+          "real": 7,
           "ai": 0,
           "textbook": 0
         }
@@ -419,31 +419,31 @@
     },
     "gr4_triangles": {
       "questions": {
-        "real": 106,
+        "real": 171,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 55,
+        "real": 112,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "geometry": 55
+        "geometry": 112
       },
       "chapters": {
         "gr4_triangles.anglesum": {
-          "real": 37,
+          "real": 72,
           "ai": 0,
           "textbook": 0
         },
         "gr4_triangles.kinds": {
-          "real": 2,
+          "real": 3,
           "ai": 0,
           "textbook": 0
         },
         "gr4_triangles.sides": {
-          "real": 16,
+          "real": 37,
           "ai": 0,
           "textbook": 0
         }
@@ -451,37 +451,37 @@
     },
     "gr4_quads": {
       "questions": {
-        "real": 126,
+        "real": 191,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 76,
+        "real": 127,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "geometry": 75,
-        "flow": 1
+        "geometry": 121,
+        "flow": 6
       },
       "chapters": {
         "gr4_quads.perimeter": {
-          "real": 23,
-          "ai": 0,
-          "textbook": 0
-        },
-        "gr4_quads.area": {
           "real": 31,
           "ai": 0,
           "textbook": 0
         },
+        "gr4_quads.area": {
+          "real": 36,
+          "ai": 0,
+          "textbook": 0
+        },
         "gr4_quads.shapes": {
-          "real": 0,
+          "real": 3,
           "ai": 0,
           "textbook": 0
         },
         "gr4_quads.word": {
-          "real": 22,
+          "real": 57,
           "ai": 0,
           "textbook": 0
         }
@@ -489,31 +489,31 @@
     },
     "gr4_circle": {
       "questions": {
-        "real": 72,
+        "real": 114,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 31,
+        "real": 64,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "geometry": 31
+        "geometry": 64
       },
       "chapters": {
         "gr4_circle.parts": {
-          "real": 5,
+          "real": 7,
           "ai": 0,
           "textbook": 0
         },
         "gr4_circle.measure": {
-          "real": 22,
+          "real": 51,
           "ai": 0,
           "textbook": 0
         },
         "gr4_circle.shapes": {
-          "real": 4,
+          "real": 6,
           "ai": 0,
           "textbook": 0
         }
@@ -521,17 +521,17 @@
     },
     "gr4_data": {
       "questions": {
-        "real": 77,
+        "real": 89,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 8,
+        "real": 9,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "bar": 8
+        "bar": 9
       },
       "chapters": {
         "gr4_data.graphs": {
@@ -540,7 +540,7 @@
           "textbook": 0
         },
         "gr4_data.average": {
-          "real": 7,
+          "real": 8,
           "ai": 0,
           "textbook": 0
         },
@@ -643,21 +643,21 @@
     },
     "gr4_counting": {
       "questions": {
-        "real": 58,
+        "real": 94,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 5,
+        "real": 33,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "counting": 5
+        "counting": 33
       },
       "chapters": {
         "gr4_counting.numbers": {
-          "real": 5,
+          "real": 33,
           "ai": 0,
           "textbook": 0
         },
