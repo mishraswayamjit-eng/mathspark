@@ -757,6 +757,1105 @@
    "The laddoo is in Box 2."
   ]
  },
+ "G4_C_PUZZLES_001": {
+  "q": "Which signs should go in the boxes, in order, so that this is true? 18 blank 2 blank 11 blank 4 equals 60",
+  "options": [
+   "minus plus divided by",
+   "minus divided by times",
+   "minus plus times",
+   "divided by plus times"
+  ],
+  "hints": [
+   "Try each set of signs. Always do times and divide before plus and minus.",
+   "Put the signs of one option in the boxes and work the line out properly.",
+   "A similar one: 6 blank 2 blank 3 equals 12 works with plus and times, because 6 plus 2 times 3 equals 12."
+  ],
+  "steps": [
+   "Try minus plus times: 18 minus 2 plus 11 times 4.",
+   "Times and divide first, then plus and minus from left to right: 18 minus 2 plus 11 times 4 equals 18 minus 2 plus 44 equals 16 plus 44 equals 60.",
+   "It comes to 60, so the signs are minus plus times."
+  ]
+ },
+ "G4_C_PUZZLES_002": {
+  "q": "Which signs should go in the boxes, in order, so that this is true? 14 blank 7 blank 2 blank 19 equals 23",
+  "options": [
+   "plus times minus",
+   "minus times plus",
+   "divided by minus plus",
+   "divided by times plus"
+  ],
+  "hints": [
+   "Try each set of signs. Always do times and divide before plus and minus.",
+   "Put the signs of one option in the boxes and work the line out properly.",
+   "A similar one: 6 blank 2 blank 3 equals 12 works with plus and times, because 6 plus 2 times 3 equals 12."
+  ],
+  "steps": [
+   "Try divided by times plus: 14 divided by 7 times 2 plus 19.",
+   "Times and divide first, then plus and minus from left to right: 14 divided by 7 times 2 plus 19 equals 2 times 2 plus 19 equals 4 plus 19 equals 23.",
+   "It comes to 23, so the signs are divided by times plus."
+  ]
+ },
+ "G4_C_PUZZLES_003": {
+  "q": "Which signs should go in the boxes, in order, so that this is true? 14 blank 2 blank 12 blank 2 equals 86",
+  "options": [
+   "minus times plus",
+   "divided by times plus",
+   "divided by minus plus",
+   "divided by times minus"
+  ],
+  "hints": [
+   "Try each set of signs. Always do times and divide before plus and minus.",
+   "Put the signs of one option in the boxes and work the line out properly.",
+   "A similar one: 6 blank 2 blank 3 equals 12 works with plus and times, because 6 plus 2 times 3 equals 12."
+  ],
+  "steps": [
+   "Try divided by times plus: 14 divided by 2 times 12 plus 2.",
+   "Times and divide first, then plus and minus from left to right: 14 divided by 2 times 12 plus 2 equals 7 times 12 plus 2 equals 84 plus 2 equals 86.",
+   "It comes to 86, so the signs are divided by times plus."
+  ]
+ },
+ "G4_C_PUZZLES_004": {
+  "q": "Which signs should go in the boxes, in order, so that this is true? 5 blank 5 blank 5 blank 3 equals 15",
+  "options": [
+   "minus plus times",
+   "plus minus times",
+   "minus plus divided by",
+   "minus divided by times"
+  ],
+  "hints": [
+   "Try each set of signs. Always do times and divide before plus and minus.",
+   "Put the signs of one option in the boxes and work the line out properly.",
+   "A similar one: 6 blank 2 blank 3 equals 12 works with plus and times, because 6 plus 2 times 3 equals 12."
+  ],
+  "steps": [
+   "Try minus plus times: 5 minus 5 plus 5 times 3.",
+   "Times and divide first, then plus and minus from left to right: 5 minus 5 plus 5 times 3 equals 5 minus 5 plus 15 equals 0 plus 15 equals 15.",
+   "It comes to 15, so the signs are minus plus times."
+  ]
+ },
+ "G4_C_PUZZLES_005": {
+  "q": "Which signs should go in the boxes, in order, so that this is true? 6 blank 3 blank 2 blank 8 equals 4",
+  "options": [
+   "plus times divided by",
+   "plus times minus",
+   "plus divided by minus",
+   "divided by times minus"
+  ],
+  "hints": [
+   "Try each set of signs. Always do times and divide before plus and minus.",
+   "Put the signs of one option in the boxes and work the line out properly.",
+   "A similar one: 6 blank 2 blank 3 equals 12 works with plus and times, because 6 plus 2 times 3 equals 12."
+  ],
+  "steps": [
+   "Try plus times minus: 6 plus 3 times 2 minus 8.",
+   "Times and divide first, then plus and minus from left to right: 6 plus 3 times 2 minus 8 equals 6 plus 6 minus 8 equals 12 minus 8 equals 4.",
+   "It comes to 4, so the signs are plus times minus."
+  ]
+ },
+ "G4_C_PUZZLES_006": {
+  "q": "Which signs should go in the boxes, in order, so that this is true? 7 blank 9 blank 9 blank 6 equals 12",
+  "options": [
+   "times plus divided by",
+   "minus times plus",
+   "minus divided by times",
+   "minus divided by plus"
+  ],
+  "hints": [
+   "Try each set of signs. Always do times and divide before plus and minus.",
+   "Put the signs of one option in the boxes and work the line out properly.",
+   "A similar one: 6 blank 2 blank 3 equals 12 works with plus and times, because 6 plus 2 times 3 equals 12."
+  ],
+  "steps": [
+   "Try minus divided by plus: 7 minus 9 divided by 9 plus 6.",
+   "Times and divide first, then plus and minus from left to right: 7 minus 9 divided by 9 plus 6 equals 7 minus 1 plus 6 equals 6 plus 6 equals 12.",
+   "It comes to 12, so the signs are minus divided by plus."
+  ]
+ },
+ "G4_C_PUZZLES_007": {
+  "q": "Which signs should go in the boxes, in order, so that this is true? 6 blank 8 blank 11 blank 15 equals 52",
+  "options": [
+   "times minus divided by",
+   "times divided by plus",
+   "times minus plus",
+   "divided by minus plus"
+  ],
+  "hints": [
+   "Try each set of signs. Always do times and divide before plus and minus.",
+   "Put the signs of one option in the boxes and work the line out properly.",
+   "A similar one: 6 blank 2 blank 3 equals 12 works with plus and times, because 6 plus 2 times 3 equals 12."
+  ],
+  "steps": [
+   "Try times minus plus: 6 times 8 minus 11 plus 15.",
+   "Times and divide first, then plus and minus from left to right: 6 times 8 minus 11 plus 15 equals 48 minus 11 plus 15 equals 37 plus 15 equals 52.",
+   "It comes to 52, so the signs are times minus plus."
+  ]
+ },
+ "G4_C_PUZZLES_008": {
+  "q": "In this magic square, every row, column and diagonal adds up to the same total. Top row:?, 6, X. Middle row:?, 14, 10. Bottom row:?, 22, 12. What is X?",
+  "options": [
+   "20",
+   "32",
+   "22",
+   "14"
+  ],
+  "hints": [
+   "Find a line where all three numbers are shown. Its total is the magic total.",
+   "Then look at the line through X. X is the magic total take away the other two numbers.",
+   "A similar one: if each line makes 15 and X sits with 8 and 1, then X equals 15 minus 8 minus 1 equals 6."
+  ],
+  "steps": [
+   "The middle column is complete: 6 plus 14 plus 22 equals 42, so every line adds up to 42.",
+   "X is in the last column with 10 and 12.",
+   "X equals 42 minus 10 minus 12 equals 20."
+  ]
+ },
+ "G4_C_PUZZLES_009": {
+  "q": "In this magic square, every row, column and diagonal adds up to the same total. Top row: X,?,?. Middle row: 26, 34, 42. Bottom row:?,?, 38. What is X?",
+  "options": [
+   "68",
+   "30",
+   "72",
+   "34"
+  ],
+  "hints": [
+   "Find a line where all three numbers are shown. Its total is the magic total.",
+   "Then look at the line through X. X is the magic total take away the other two numbers.",
+   "A similar one: if each line makes 15 and X sits with 8 and 1, then X equals 15 minus 8 minus 1 equals 6."
+  ],
+  "steps": [
+   "The middle row is complete: 26 plus 34 plus 42 equals 102, so every line adds up to 102.",
+   "X is in the diagonal with 34 and 38.",
+   "X equals 102 minus 34 minus 38 equals 30."
+  ]
+ },
+ "G4_C_PUZZLES_010": {
+  "q": "In this magic square, every row, column and diagonal adds up to the same total. Top row: 17, 12, 13. Middle row:?,?, X. Bottom row:?,?, 11. What is X?",
+  "options": [
+   "29",
+   "24",
+   "14",
+   "18"
+  ],
+  "hints": [
+   "Find a line where all three numbers are shown. Its total is the magic total.",
+   "Then look at the line through X. X is the magic total take away the other two numbers.",
+   "A similar one: if each line makes 15 and X sits with 8 and 1, then X equals 15 minus 8 minus 1 equals 6."
+  ],
+  "steps": [
+   "The top row is complete: 17 plus 12 plus 13 equals 42, so every line adds up to 42.",
+   "X is in the last column with 13 and 11.",
+   "X equals 42 minus 13 minus 11 equals 18."
+  ]
+ },
+ "G4_C_PUZZLES_011": {
+  "q": "In this magic square, every row, column and diagonal adds up to the same total. Top row: 26, A, X. Middle row: B, 22, C. Bottom row: 34, D, 18. What is X?",
+  "options": [
+   "10",
+   "44",
+   "56",
+   "22"
+  ],
+  "hints": [
+   "Find a line where all three numbers are shown. Its total is the magic total.",
+   "Then look at the line through X. X is the magic total take away the other two numbers.",
+   "A similar one: if each line makes 15 and X sits with 8 and 1, then X equals 15 minus 8 minus 1 equals 6."
+  ],
+  "steps": [
+   "The diagonal is complete: 26 plus 22 plus 18 equals 66, so every line adds up to 66.",
+   "X is in the diagonal with 22 and 34.",
+   "X equals 66 minus 22 minus 34 equals 10."
+  ]
+ },
+ "G4_C_PUZZLES_012": {
+  "q": "In this magic square, every row, column and diagonal adds up to the same total. Top row: 9,?, 13. Middle row: X, 10,?. Bottom row: 7,?,?. What is X?",
+  "options": [
+   "21",
+   "16",
+   "14",
+   "10"
+  ],
+  "hints": [
+   "Find a line where all three numbers are shown. Its total is the magic total.",
+   "Then look at the line through X. X is the magic total take away the other two numbers.",
+   "A similar one: if each line makes 15 and X sits with 8 and 1, then X equals 15 minus 8 minus 1 equals 6."
+  ],
+  "steps": [
+   "The diagonal is complete: 13 plus 10 plus 7 equals 30, so every line adds up to 30.",
+   "X is in the first column with 9 and 7.",
+   "X equals 30 minus 9 minus 7 equals 14."
+  ]
+ },
+ "G4_C_PUZZLES_013": {
+  "q": "In this magic square, every row, column and diagonal adds up to the same total. Top row: 32, 17, 20. Middle row: A, B, X. Bottom row: C, D, 14. What is X?",
+  "options": [
+   "49",
+   "34",
+   "23",
+   "35"
+  ],
+  "hints": [
+   "Find a line where all three numbers are shown. Its total is the magic total.",
+   "Then look at the line through X. X is the magic total take away the other two numbers.",
+   "A similar one: if each line makes 15 and X sits with 8 and 1, then X equals 15 minus 8 minus 1 equals 6."
+  ],
+  "steps": [
+   "The top row is complete: 32 plus 17 plus 20 equals 69, so every line adds up to 69.",
+   "X is in the last column with 20 and 14.",
+   "X equals 69 minus 20 minus 14 equals 35."
+  ]
+ },
+ "G4_C_PUZZLES_014": {
+  "q": "In this magic square, every row, column and diagonal adds up to the same total. Top row:?, X, 10. Middle row:?, 16,?. Bottom row: 22, 8,?. What is X?",
+  "options": [
+   "24",
+   "32",
+   "16",
+   "25"
+  ],
+  "hints": [
+   "Find a line where all three numbers are shown. Its total is the magic total.",
+   "Then look at the line through X. X is the magic total take away the other two numbers.",
+   "A similar one: if each line makes 15 and X sits with 8 and 1, then X equals 15 minus 8 minus 1 equals 6."
+  ],
+  "steps": [
+   "The diagonal is complete: 10 plus 16 plus 22 equals 48, so every line adds up to 48.",
+   "X is in the middle column with 16 and 8.",
+   "X equals 48 minus 16 minus 8 equals 24."
+  ]
+ },
+ "G4_C_PUZZLES_015": {
+  "q": "In this magic square, every row, column and diagonal adds up to the same total. Top row: 20, 22, 12. Middle row: A, 18, B. Bottom row: X, C, D. What is X?",
+  "options": [
+   "42",
+   "30",
+   "24",
+   "18"
+  ],
+  "hints": [
+   "Find a line where all three numbers are shown. Its total is the magic total.",
+   "Then look at the line through X. X is the magic total take away the other two numbers.",
+   "A similar one: if each line makes 15 and X sits with 8 and 1, then X equals 15 minus 8 minus 1 equals 6."
+  ],
+  "steps": [
+   "The top row is complete: 20 plus 22 plus 12 equals 54, so every line adds up to 54.",
+   "X is in the diagonal with 12 and 18.",
+   "X equals 54 minus 12 minus 18 equals 24."
+  ]
+ },
+ "G4_C_PUZZLES_016": {
+  "q": "In a magic square every row, column and diagonal adds up to 18. Top row: 3,?, X. Middle row:?, Y,?. Bottom row: 7,?, 9. What is X?",
+  "options": [
+   "11",
+   "5",
+   "6",
+   "12"
+  ],
+  "hints": [
+   "The centre of a 3 by 3 magic square is always the total divided by 3.",
+   "X is on a diagonal with the centre and 7.",
+   "A similar one: total 15, so the centre is 5; a corner opposite 8 is 15 minus 5 minus 8 equals 2."
+  ],
+  "steps": [
+   "The centre Y equals 18 divided by 3 equals 6.",
+   "X is on a diagonal with Y and 7.",
+   "X equals 18 minus 6 minus 7 equals 5."
+  ]
+ },
+ "G4_C_PUZZLES_017": {
+  "q": "In a magic square every row, column and diagonal adds up to 60. Top row: 17, 32, 11. Middle row: 14, Y,?. Bottom row: X, 8, 23. What is X?",
+  "options": [
+   "49",
+   "29",
+   "20",
+   "40"
+  ],
+  "hints": [
+   "The centre of a 3 by 3 magic square is always the total divided by 3.",
+   "X is on a diagonal with the centre and 11.",
+   "A similar one: total 15, so the centre is 5; a corner opposite 8 is 15 minus 5 minus 8 equals 2."
+  ],
+  "steps": [
+   "The centre Y equals 60 divided by 3 equals 20.",
+   "X is on a diagonal with Y and 11.",
+   "X equals 60 minus 20 minus 11 equals 29."
+  ]
+ },
+ "G4_C_PUZZLES_018": {
+  "q": "In a magic square every row, column and diagonal adds up to 30. Top row: 12,?, 4. Middle row:?, Y,?. Bottom row: 16,?, X. What is X?",
+  "options": [
+   "8",
+   "18",
+   "10",
+   "20"
+  ],
+  "hints": [
+   "The centre of a 3 by 3 magic square is always the total divided by 3.",
+   "X is on a diagonal with the centre and 12.",
+   "A similar one: total 15, so the centre is 5; a corner opposite 8 is 15 minus 5 minus 8 equals 2."
+  ],
+  "steps": [
+   "The centre Y equals 30 divided by 3 equals 10.",
+   "X is on a diagonal with Y and 12.",
+   "X equals 30 minus 10 minus 12 equals 8."
+  ]
+ },
+ "G4_C_PUZZLES_019": {
+  "q": "In a magic square every row, column and diagonal adds up to 75. Top row: X, 19, 34. Middle row: 37, Y,?. Bottom row: 16, 31, 28. What is X?",
+  "options": [
+   "47",
+   "25",
+   "22",
+   "50"
+  ],
+  "hints": [
+   "The centre of a 3 by 3 magic square is always the total divided by 3.",
+   "X is on a diagonal with the centre and 28.",
+   "A similar one: total 15, so the centre is 5; a corner opposite 8 is 15 minus 5 minus 8 equals 2."
+  ],
+  "steps": [
+   "The centre Y equals 75 divided by 3 equals 25.",
+   "X is on a diagonal with Y and 28.",
+   "X equals 75 minus 25 minus 28 equals 22."
+  ]
+ },
+ "G4_C_PUZZLES_020": {
+  "q": "Look at this square of numbers. Top row: 14, 5, 11. Middle row: 2, 2, 2. Bottom row: 256, 49, Z. The numbers going down each column follow the same rule. Which number is in place of Z?",
+  "options": [
+   "81",
+   "125",
+   "35",
+   "169"
+  ],
+  "hints": [
+   "Use the top two numbers of a column to make the bottom one. Find a rule that works for the first column.",
+   "Test your rule on the second column before you use it on the third.",
+   "A similar one: 2, 3 gives 25 and 4, 1 gives 25 with the rule top plus middle times top plus middle."
+  ],
+  "steps": [
+   "First column: 14 plus 2 times 14 plus 2 equals 256.",
+   "Second column: 5 plus 2 times 5 plus 2 equals 49. The rule fits both.",
+   "Third column: Z equals 11 plus 2 times 11 plus 2 equals 169."
+  ]
+ },
+ "G4_C_PUZZLES_021": {
+  "q": "Look at this square of numbers. Top row: 7, 6, 12. Middle row: 3, 4, 8. Bottom row: 16, 4, Z. The numbers going down each column follow the same rule. Which number is in place of Z?",
+  "options": [
+   "400",
+   "16",
+   "208",
+   "116"
+  ],
+  "hints": [
+   "Use the top two numbers of a column to make the bottom one. Find a rule that works for the first column.",
+   "Test your rule on the second column before you use it on the third.",
+   "A similar one: 2, 3 gives 25 and 4, 1 gives 25 with the rule top plus middle times top plus middle."
+  ],
+  "steps": [
+   "First column: 7 minus 3 times 7 minus 3 equals 16.",
+   "Second column: 6 minus 4 times 6 minus 4 equals 4. The rule fits both.",
+   "Third column: Z equals 12 minus 8 times 12 minus 8 equals 16."
+  ]
+ },
+ "G4_C_PUZZLES_022": {
+  "q": "Look at this square of numbers. Top row: 13, 4, 3. Middle row: 9, 7, 5. Bottom row: 250, 65, Z. The numbers going down each column follow the same rule. Which number is in place of Z?",
+  "options": [
+   "64",
+   "4",
+   "34",
+   "23"
+  ],
+  "hints": [
+   "Use the top two numbers of a column to make the bottom one. Find a rule that works for the first column.",
+   "Test your rule on the second column before you use it on the third.",
+   "A similar one: 2, 3 gives 25 and 4, 1 gives 25 with the rule top plus middle times top plus middle."
+  ],
+  "steps": [
+   "First column: 13 times 13 plus 9 times 9 equals 250.",
+   "Second column: 4 times 4 plus 7 times 7 equals 65. The rule fits both.",
+   "Third column: Z equals 3 times 3 plus 5 times 5 equals 34."
+  ]
+ },
+ "G4_C_PUZZLES_023": {
+  "q": "Look at this square of numbers. Top row: 13, 10, 15. Middle row: 8, 3, 2. Bottom row: 125, 43, Z. The numbers going down each column follow the same rule. Which number is in place of Z?",
+  "options": [
+   "289",
+   "169",
+   "229",
+   "47"
+  ],
+  "hints": [
+   "Use the top two numbers of a column to make the bottom one. Find a rule that works for the first column.",
+   "Test your rule on the second column before you use it on the third.",
+   "A similar one: 2, 3 gives 25 and 4, 1 gives 25 with the rule top plus middle times top plus middle."
+  ],
+  "steps": [
+   "First column: 13 times 8 plus 13 plus 8 equals 125.",
+   "Second column: 10 times 3 plus 10 plus 3 equals 43. The rule fits both.",
+   "Third column: Z equals 15 times 2 plus 15 plus 2 equals 47."
+  ]
+ },
+ "G4_C_PUZZLES_024": {
+  "q": "Look at this square of numbers. Top row: 15, 3, 12. Middle row: 2, 3, 2. Bottom row: 289, 36, Z. The numbers going down each column follow the same rule. Which number is in place of Z?",
+  "options": [
+   "196",
+   "100",
+   "148",
+   "38"
+  ],
+  "hints": [
+   "Use the top two numbers of a column to make the bottom one. Find a rule that works for the first column.",
+   "Test your rule on the second column before you use it on the third.",
+   "A similar one: 2, 3 gives 25 and 4, 1 gives 25 with the rule top plus middle times top plus middle."
+  ],
+  "steps": [
+   "First column: 15 plus 2 times 15 plus 2 equals 289.",
+   "Second column: 3 plus 3 times 3 plus 3 equals 36. The rule fits both.",
+   "Third column: Z equals 12 plus 2 times 12 plus 2 equals 196."
+  ]
+ },
+ "G4_C_PUZZLES_025": {
+  "q": "Look at this square of numbers. Top row: 14, 5, 8. Middle row: 3, 1, 2. Bottom row: 121, 16, Z. The numbers going down each column follow the same rule. Which number is in place of Z?",
+  "options": [
+   "36",
+   "100",
+   "68",
+   "26"
+  ],
+  "hints": [
+   "Use the top two numbers of a column to make the bottom one. Find a rule that works for the first column.",
+   "Test your rule on the second column before you use it on the third.",
+   "A similar one: 2, 3 gives 25 and 4, 1 gives 25 with the rule top plus middle times top plus middle."
+  ],
+  "steps": [
+   "First column: 14 minus 3 times 14 minus 3 equals 121.",
+   "Second column: 5 minus 1 times 5 minus 1 equals 16. The rule fits both.",
+   "Third column: Z equals 8 minus 2 times 8 minus 2 equals 36."
+  ]
+ },
+ "G4_C_PUZZLES_026": {
+  "q": "Look at this square of numbers. Top row: 15, 10, 6. Middle row: 9, 8, 3. Bottom row: 306, 164, Z. The numbers going down each column follow the same rule. Which number is in place of Z?",
+  "options": [
+   "81",
+   "45",
+   "9",
+   "27"
+  ],
+  "hints": [
+   "Use the top two numbers of a column to make the bottom one. Find a rule that works for the first column.",
+   "Test your rule on the second column before you use it on the third.",
+   "A similar one: 2, 3 gives 25 and 4, 1 gives 25 with the rule top plus middle times top plus middle."
+  ],
+  "steps": [
+   "First column: 15 times 15 plus 9 times 9 equals 306.",
+   "Second column: 10 times 10 plus 8 times 8 equals 164. The rule fits both.",
+   "Third column: Z equals 6 times 6 plus 3 times 3 equals 45."
+  ]
+ },
+ "G4_C_PUZZLES_027": {
+  "q": "In a queue, Riya is 9th from the front and 18th from the back. How many children are there in the queue?",
+  "options": [
+   "27",
+   "25",
+   "26",
+   "28"
+  ],
+  "hints": [
+   "Count the children from the front up to Riya, and from the back up to Riya.",
+   "Adding the two counts counts Riya twice.",
+   "A similar one: 5th from the front and 3rd from the back makes 5 plus 3 minus 1 equals 7 in the line."
+  ],
+  "steps": [
+   "Counting from the front, Riya is number 9; from the back, number 18.",
+   "Adding them counts Riya twice: 9 plus 18 equals 27.",
+   "So the queue has 9 plus 18 minus 1 equals 26 children."
+  ]
+ },
+ "G4_C_PUZZLES_028": {
+  "q": "There are 68 children in a queue. Arjun is 11th from the front and Anaya is 17th from the back. How many children are between Arjun and Anaya?",
+  "options": [
+   "42",
+   "41",
+   "39",
+   "40"
+  ],
+  "hints": [
+   "Arjun and the children ahead of Arjun use up 11 places. Anaya and those behind use up 17 places.",
+   "Take both groups away from 68.",
+   "A similar one: 20 in a line, 4th from the front and 6th from the back: 20 minus 4 minus 6 equals 10 between them."
+  ],
+  "steps": [
+   "Arjun and everyone in front of him: 11 places.",
+   "Anaya and everyone behind: 17 places.",
+   "Between them: 68 minus 11 minus 17 equals 40."
+  ]
+ },
+ "G4_C_PUZZLES_029": {
+  "q": "In a class, Meera is 7th from the top. Rohan is 12th from the bottom. Meera is above Rohan, and there are 10 students between them. How many students are in the class?",
+  "options": [
+   "28",
+   "31",
+   "29",
+   "19"
+  ],
+  "hints": [
+   "Split the class into three parts: up to Meera, between them, and from Rohan to the bottom.",
+   "Each part is already counted once. Add them.",
+   "A similar one: 4th from the front, 3 between, 5th from the back makes 4 plus 3 plus 5 equals 12."
+  ],
+  "steps": [
+   "Up to and including Meera: 7. Between them: 10.",
+   "From Rohan to the bottom: 12.",
+   "Total: 7 plus 10 plus 12 equals 29."
+  ]
+ },
+ "G4_C_PUZZLES_030": {
+  "q": "In a row, Kabir is 17th from the left and 30th from the right. How many children are there in the row?",
+  "options": [
+   "47",
+   "45",
+   "48",
+   "46"
+  ],
+  "hints": [
+   "Count the children from the left up to Kabir, and from the right up to Kabir.",
+   "Adding the two counts counts Kabir twice.",
+   "A similar one: 5th from the front and 3rd from the back makes 5 plus 3 minus 1 equals 7 in the line."
+  ],
+  "steps": [
+   "Counting from the left, Kabir is number 17; from the right, number 30.",
+   "Adding them counts Kabir twice: 17 plus 30 equals 47.",
+   "So the row has 17 plus 30 minus 1 equals 46 children."
+  ]
+ },
+ "G4_C_PUZZLES_031": {
+  "q": "There are 36 students in a class. Isha is 6th from the top and Vihaan is 22nd from the bottom. How many students are between Isha and Vihaan?",
+  "options": [
+   "10",
+   "8",
+   "9",
+   "7"
+  ],
+  "hints": [
+   "Isha and the students ahead of Isha use up 6 places. Vihaan and those behind use up 22 places.",
+   "Take both groups away from 36.",
+   "A similar one: 20 in a line, 4th from the front and 6th from the back: 20 minus 4 minus 6 equals 10 between them."
+  ],
+  "steps": [
+   "Isha and everyone in front of her: 6 places.",
+   "Vihaan and everyone behind: 22 places.",
+   "Between them: 36 minus 6 minus 22 equals 8."
+  ]
+ },
+ "G4_C_PUZZLES_032": {
+  "q": "In a class, Dev is 21st from the top. Tara is 17th from the bottom. Dev is above Tara, and there are 7 students between them. How many students are in the class?",
+  "options": [
+   "45",
+   "44",
+   "47",
+   "38"
+  ],
+  "hints": [
+   "Split the class into three parts: up to Dev, between them, and from Tara to the bottom.",
+   "Each part is already counted once. Add them.",
+   "A similar one: 4th from the front, 3 between, 5th from the back makes 4 plus 3 plus 5 equals 12."
+  ],
+  "steps": [
+   "Up to and including Dev: 21. Between them: 7.",
+   "From Tara to the bottom: 17.",
+   "Total: 21 plus 7 plus 17 equals 45."
+  ]
+ },
+ "G4_C_PUZZLES_033": {
+  "q": "In a queue, Anaya is 27th from the front and 28th from the back. How many children are there in the queue?",
+  "options": [
+   "55",
+   "53",
+   "54",
+   "56"
+  ],
+  "hints": [
+   "Count the children from the front up to Anaya, and from the back up to Anaya.",
+   "Adding the two counts counts Anaya twice.",
+   "A similar one: 5th from the front and 3rd from the back makes 5 plus 3 minus 1 equals 7 in the line."
+  ],
+  "steps": [
+   "Counting from the front, Anaya is number 27; from the back, number 28.",
+   "Adding them counts Anaya twice: 27 plus 28 equals 55.",
+   "So the queue has 27 plus 28 minus 1 equals 54 children."
+  ]
+ },
+ "G4_C_PUZZLES_034": {
+  "q": "There are 69 children in a queue. Rohan is 16th from the front and Riya is 8th from the back. How many children are between Rohan and Riya?",
+  "options": [
+   "47",
+   "46",
+   "44",
+   "45"
+  ],
+  "hints": [
+   "Rohan and the children ahead of Rohan use up 16 places. Riya and those behind use up 8 places.",
+   "Take both groups away from 69.",
+   "A similar one: 20 in a line, 4th from the front and 6th from the back: 20 minus 4 minus 6 equals 10 between them."
+  ],
+  "steps": [
+   "Rohan and everyone in front of him: 16 places.",
+   "Riya and everyone behind: 8 places.",
+   "Between them: 69 minus 16 minus 8 equals 45."
+  ]
+ },
+ "G4_C_PUZZLES_035": {
+  "q": "There are 56 children. Each of them likes at least one of the two: 43 like cricket and 32 like football. How many like both?",
+  "options": [
+   "19",
+   "75",
+   "13",
+   "24"
+  ],
+  "hints": [
+   "Add the two groups. Why is it more than the total?",
+   "The extra is those counted twice.",
+   "A similar one: 10 children, 7 and 6 in two groups: 7 plus 6 minus 10 equals 3 in both."
+  ],
+  "steps": [
+   "43 plus 32 equals 75, which is more than 56.",
+   "Those in both were counted twice: 75 minus 56 equals 19.",
+   "So 43 plus 32 minus 56 equals 19 do both."
+  ]
+ },
+ "G4_C_PUZZLES_036": {
+  "q": "In a group of students, 22 are in the Maths club, 13 are in the Art club, and 7 are in both. Everyone is in at least one. How many students are in the group?",
+  "options": [
+   "35",
+   "28",
+   "42",
+   "21"
+  ],
+  "hints": [
+   "Adding the two groups counts some people twice. Who?",
+   "Take away those who do both, once.",
+   "A similar one: 8 and 5 in two groups, 2 in both: 8 plus 5 minus 2 equals 11 people."
+  ],
+  "steps": [
+   "22 plus 13 equals 35 counts the 7 who do both twice.",
+   "Total: 22 plus 13 minus 7 equals 28."
+  ]
+ },
+ "G4_C_PUZZLES_037": {
+  "q": "There are 52 families. 24 have a cat, 30 have a dog, and 4 have neither. How many have both?",
+  "options": [
+   "6",
+   "2",
+   "10",
+   "48"
+  ],
+  "hints": [
+   "First find how many do at least one.",
+   "Then add the two groups and compare.",
+   "A similar one: 20 children, 3 do neither, groups of 10 and 12 is to 10 plus 12 plus 3 minus 20 equals 5 do both."
+  ],
+  "steps": [
+   "At least one: 52 minus 4 equals 48.",
+   "Both: 24 plus 30 minus 48 equals 6.",
+   "In one line: 24 plus 30 plus 4 minus 52 equals 6."
+  ]
+ },
+ "G4_C_PUZZLES_038": {
+  "q": "There are 47 people. Each of them reads at least one of the two: 37 read Hindi and 24 read English. How many read both?",
+  "options": [
+   "61",
+   "10",
+   "14",
+   "23"
+  ],
+  "hints": [
+   "Add the two groups. Why is it more than the total?",
+   "The extra is those counted twice.",
+   "A similar one: 10 children, 7 and 6 in two groups: 7 plus 6 minus 10 equals 3 in both."
+  ],
+  "steps": [
+   "37 plus 24 equals 61, which is more than 47.",
+   "Those in both were counted twice: 61 minus 47 equals 14.",
+   "So 37 plus 24 minus 47 equals 14 do both."
+  ]
+ },
+ "G4_C_PUZZLES_039": {
+  "q": "In a group of children, 27 play the flute, 23 play the tabla, and 8 play both. Everyone plays at least one. How many children are in the group?",
+  "options": [
+   "50",
+   "42",
+   "58",
+   "34"
+  ],
+  "hints": [
+   "Adding the two groups counts some people twice. Who?",
+   "Take away those who do both, once.",
+   "A similar one: 8 and 5 in two groups, 2 in both: 8 plus 5 minus 2 equals 11 people."
+  ],
+  "steps": [
+   "27 plus 23 equals 50 counts the 8 who do both twice.",
+   "Total: 27 plus 23 minus 8 equals 42."
+  ]
+ },
+ "G4_C_PUZZLES_040": {
+  "q": "There are 52 children. 25 like cricket, 27 like football, and 12 like neither. How many like both?",
+  "options": [
+   "0",
+   "24",
+   "40",
+   "12"
+  ],
+  "hints": [
+   "First find how many do at least one.",
+   "Then add the two groups and compare.",
+   "A similar one: 20 children, 3 do neither, groups of 10 and 12 is to 10 plus 12 plus 3 minus 20 equals 5 do both."
+  ],
+  "steps": [
+   "At least one: 52 minus 12 equals 40.",
+   "Both: 25 plus 27 minus 40 equals 12.",
+   "In one line: 25 plus 27 plus 12 minus 52 equals 12."
+  ]
+ },
+ "G4_C_PUZZLES_041": {
+  "q": "There are 32 students. Each of them is in at least one of the two: 21 are in the Maths club and 20 are in the Art club. How many are in both?",
+  "options": [
+   "9",
+   "41",
+   "11",
+   "12"
+  ],
+  "hints": [
+   "Add the two groups. Why is it more than the total?",
+   "The extra is those counted twice.",
+   "A similar one: 10 children, 7 and 6 in two groups: 7 plus 6 minus 10 equals 3 in both."
+  ],
+  "steps": [
+   "21 plus 20 equals 41, which is more than 32.",
+   "Those in both were counted twice: 41 minus 32 equals 9.",
+   "So 21 plus 20 minus 32 equals 9 do both."
+  ]
+ },
+ "G4_C_PUZZLES_042": {
+  "q": "Meera had some sweets. She gave half of them to a friend, and then gave 10 to a sister. Now 22 are left. How many sweets did Meera have at first?",
+  "options": [
+   "54",
+   "64",
+   "44",
+   "32"
+  ],
+  "hints": [
+   "Work backwards from the end. Undo the last thing first.",
+   "Adding back the 10 comes first. Then half was kept, so multiply by 2.",
+   "A similar one: gave half away, then 3 more, 5 left: 5 plus 3 times 2 equals 16 at first."
+  ],
+  "steps": [
+   "Undo the last step: 22 plus 10 equals 32 before the 10 were given.",
+   "Undo the half: 32 was half of the pile, so 32 times 2 equals 64.",
+   "So Meera had 64 at first."
+  ]
+ },
+ "G4_C_PUZZLES_043": {
+  "q": "Kabir had some money, in rupees. He spent 7 rupees. Then he gave half of the rest to a friend, and after that gave 15 rupees to a brother. Now 9 rupees is left. How much money did Kabir have at first, in rupees?",
+  "options": [
+   "40",
+   "48",
+   "55",
+   "31"
+  ],
+  "hints": [
+   "Work backwards from the end. Undo the last thing first.",
+   "Adding back the 15 comes first. Then half was kept, so multiply by 2.",
+   "A similar one: gave half away, then 3 more, 5 left: 5 plus 3 times 2 equals 16 at first."
+  ],
+  "steps": [
+   "Undo the last step: 9 plus 15 equals 24 before the 15 were given.",
+   "Undo the half: 24 was half of the pile, so 24 times 2 equals 48.",
+   "Undo the first step: 48 plus 7 equals 55. At first: 55."
+  ]
+ },
+ "G4_C_PUZZLES_044": {
+  "q": "Isha had some marbles. She gave half of them to a friend, and then gave 4 to a sister. Now 26 are left. How many marbles did Isha have at first?",
+  "options": [
+   "56",
+   "52",
+   "30",
+   "60"
+  ],
+  "hints": [
+   "Work backwards from the end. Undo the last thing first.",
+   "Adding back the 4 comes first. Then half was kept, so multiply by 2.",
+   "A similar one: gave half away, then 3 more, 5 left: 5 plus 3 times 2 equals 16 at first."
+  ],
+  "steps": [
+   "Undo the last step: 26 plus 4 equals 30 before the 4 were given.",
+   "Undo the half: 30 was half of the pile, so 30 times 2 equals 60.",
+   "So Isha had 60 at first."
+  ]
+ },
+ "G4_C_PUZZLES_045": {
+  "q": "Dev had some marbles. He lost 7 of them. Then he gave two-thirds of the rest to a friend, and after that gave 9 to a brother. Now 9 are left. How many marbles did Dev have at first?",
+  "options": [
+   "43",
+   "61",
+   "54",
+   "25"
+  ],
+  "hints": [
+   "Work backwards from the end. Undo the last thing first.",
+   "Adding back the 9 comes first. Then one-third was kept, so multiply by 3.",
+   "A similar one: gave half away, then 3 more, 5 left: 5 plus 3 times 2 equals 16 at first."
+  ],
+  "steps": [
+   "Undo the last step: 9 plus 9 equals 18 before the 9 were given.",
+   "Undo the two-thirds: 18 was one-third of the pile, so 18 times 3 equals 54.",
+   "Undo the first step: 54 plus 7 equals 61. At first: 61."
+  ]
+ },
+ "G4_C_PUZZLES_046": {
+  "q": "Anaya had some money, in rupees. She spent 3 rupees. Then she gave half of the rest to a friend, and after that gave 10 rupees to a brother. Now 22 rupees is left. How much money did Anaya have at first, in rupees?",
+  "options": [
+   "57",
+   "64",
+   "67",
+   "35"
+  ],
+  "hints": [
+   "Work backwards from the end. Undo the last thing first.",
+   "Adding back the 10 comes first. Then half was kept, so multiply by 2.",
+   "A similar one: gave half away, then 3 more, 5 left: 5 plus 3 times 2 equals 16 at first."
+  ],
+  "steps": [
+   "Undo the last step: 22 plus 10 equals 32 before the 10 were given.",
+   "Undo the half: 32 was half of the pile, so 32 times 2 equals 64.",
+   "Undo the first step: 64 plus 3 equals 67. At first: 67."
+  ]
+ },
+ "G4_C_PUZZLES_047": {
+  "q": "Rohan had some marbles. He gave half of them to a friend, and then gave 14 to a sister. Now 27 are left. How many marbles did Rohan have at first?",
+  "options": [
+   "68",
+   "54",
+   "41",
+   "82"
+  ],
+  "hints": [
+   "Work backwards from the end. Undo the last thing first.",
+   "Adding back the 14 comes first. Then half was kept, so multiply by 2.",
+   "A similar one: gave half away, then 3 more, 5 left: 5 plus 3 times 2 equals 16 at first."
+  ],
+  "steps": [
+   "Undo the last step: 27 plus 14 equals 41 before the 14 were given.",
+   "Undo the half: 41 was half of the pile, so 41 times 2 equals 82.",
+   "So Rohan had 82 at first."
+  ]
+ },
+ "G4_C_PUZZLES_048": {
+  "q": "Sara had some sweets. She ate 11 of them. Then she gave half of the rest to a friend, and after that gave 12 to a brother. Now 17 are left. How many sweets did Sara have at first?",
+  "options": [
+   "69",
+   "57",
+   "58",
+   "40"
+  ],
+  "hints": [
+   "Work backwards from the end. Undo the last thing first.",
+   "Adding back the 12 comes first. Then half was kept, so multiply by 2.",
+   "A similar one: gave half away, then 3 more, 5 left: 5 plus 3 times 2 equals 16 at first."
+  ],
+  "steps": [
+   "Undo the last step: 17 plus 12 equals 29 before the 12 were given.",
+   "Undo the half: 29 was half of the pile, so 29 times 2 equals 58.",
+   "Undo the first step: 58 plus 11 equals 69. At first: 69."
+  ]
+ },
+ "G4_C_PUZZLES_049": {
+  "q": "At a party, 6 friends meet. Each friend shakes hands with every other friend exactly once. How many handshakes are there?",
+  "options": [
+   "30",
+   "21",
+   "18",
+   "15"
+  ],
+  "hints": [
+   "How many others does one friend meet?",
+   "Multiply by the number of friends, then think: is each handshake counted twice?",
+   "A similar one: 5 friends, each meets 4 is to 5 times 4 divided by 2 equals 10 handshakes."
+  ],
+  "steps": [
+   "Each friend meets the other 5.",
+   "6 times 5 equals 30 counts each handshake twice, once for each person.",
+   "So there are 6 times 5 divided by 2 equals 15."
+  ]
+ },
+ "G4_C_PUZZLES_050": {
+  "q": "In a chess club, 14 players each play one game against every other player. How many games are played?",
+  "options": [
+   "182",
+   "91",
+   "105",
+   "98"
+  ],
+  "hints": [
+   "How many others does one player meet?",
+   "Multiply by the number of players, then think: is each game counted twice?",
+   "A similar one: 5 friends, each meets 4 is to 5 times 4 divided by 2 equals 10 handshakes."
+  ],
+  "steps": [
+   "Each player meets the other 13.",
+   "14 times 13 equals 182 counts each game twice, once for each person.",
+   "So there are 14 times 13 divided by 2 equals 91."
+  ]
+ },
+ "G4_C_PUZZLES_051": {
+  "q": "At a party, 22 friends meet. Each friend shakes hands with every other friend exactly once. How many handshakes are there?",
+  "options": [
+   "462",
+   "253",
+   "231",
+   "242"
+  ],
+  "hints": [
+   "How many others does one friend meet?",
+   "Multiply by the number of friends, then think: is each handshake counted twice?",
+   "A similar one: 5 friends, each meets 4 is to 5 times 4 divided by 2 equals 10 handshakes."
+  ],
+  "steps": [
+   "Each friend meets the other 21.",
+   "22 times 21 equals 462 counts each handshake twice, once for each person.",
+   "So there are 22 times 21 divided by 2 equals 231."
+  ]
+ },
+ "G4_C_PUZZLES_052": {
+  "q": "In a league, 21 teams each play every other team twice, once at home and once away. How many matches are played?",
+  "options": [
+   "420",
+   "210",
+   "441",
+   "840"
+  ],
+  "hints": [
+   "Each team plays every other team at home once. How many home games does one team have?",
+   "Every match is somebody's home game.",
+   "A similar one: 4 teams, each plays 3 home games: 4 times 3 equals 12 matches."
+  ],
+  "steps": [
+   "Each team has 20 home matches, one against each other team.",
+   "Every match is exactly one team's home match: 21 times 20 equals 420."
+  ]
+ },
+ "G4_C_PUZZLES_053": {
+  "q": "In a chess club, 8 players each play one game against every other player. How many games are played?",
+  "options": [
+   "56",
+   "28",
+   "36",
+   "32"
+  ],
+  "hints": [
+   "How many others does one player meet?",
+   "Multiply by the number of players, then think: is each game counted twice?",
+   "A similar one: 5 friends, each meets 4 is to 5 times 4 divided by 2 equals 10 handshakes."
+  ],
+  "steps": [
+   "Each player meets the other 7.",
+   "8 times 7 equals 56 counts each game twice, once for each person.",
+   "So there are 8 times 7 divided by 2 equals 28."
+  ]
+ },
+ "G4_C_PUZZLES_054": {
+  "q": "At a party, 18 friends meet. Each friend shakes hands with every other friend exactly once. How many handshakes are there?",
+  "options": [
+   "306",
+   "171",
+   "162",
+   "153"
+  ],
+  "hints": [
+   "How many others does one friend meet?",
+   "Multiply by the number of friends, then think: is each handshake counted twice?",
+   "A similar one: 5 friends, each meets 4 is to 5 times 4 divided by 2 equals 10 handshakes."
+  ],
+  "steps": [
+   "Each friend meets the other 17.",
+   "18 times 17 equals 306 counts each handshake twice, once for each person.",
+   "So there are 18 times 17 divided by 2 equals 153."
+  ]
+ },
+ "G4_C_PUZZLES_055": {
+  "q": "How many squares of all sizes are there in a 4 by 4 grid of small squares?",
+  "options": [
+   "16",
+   "29",
+   "30",
+   "26"
+  ],
+  "hints": [
+   "Count the 1 by 1 squares, then the 2 by 2 squares, and so on.",
+   "A 4 by 4 grid has 16 squares of size 1 by 1. How many of size 2 by 2?",
+   "A similar one: a 2 by 2 grid has 4 small squares and 1 big one, 5 in all."
+  ],
+  "steps": [
+   "Size 1 by 1 is to 4 times 4 equals 16. Size 2 by 2 is to 3 times 3 equals 9.",
+   "The counts go down through the square numbers: 16, 9, 4, 1.",
+   "Total: 16 plus 9 plus 4 plus 1 equals 30."
+  ]
+ },
+ "G4_C_PUZZLES_056": {
+  "q": "How many squares of all sizes are there in a 5 by 5 grid of small squares?",
+  "options": [
+   "55",
+   "25",
+   "54",
+   "51"
+  ],
+  "hints": [
+   "Count the 1 by 1 squares, then the 2 by 2 squares, and so on.",
+   "A 5 by 5 grid has 25 squares of size 1 by 1. How many of size 2 by 2?",
+   "A similar one: a 2 by 2 grid has 4 small squares and 1 big one, 5 in all."
+  ],
+  "steps": [
+   "Size 1 by 1 is to 5 times 5 equals 25. Size 2 by 2 is to 4 times 4 equals 16.",
+   "The counts go down through the square numbers: 25, 16, 9, 4, 1.",
+   "Total: 25 plus 16 plus 9 plus 4 plus 1 equals 55."
+  ]
+ },
+ "G4_C_PUZZLES_057": {
+  "q": "How many squares of all sizes are there in a 3 by 3 grid of small squares?",
+  "options": [
+   "14",
+   "9",
+   "13",
+   "10"
+  ],
+  "hints": [
+   "Count the 1 by 1 squares, then the 2 by 2 squares, and so on.",
+   "A 3 by 3 grid has 9 squares of size 1 by 1. How many of size 2 by 2?",
+   "A similar one: a 2 by 2 grid has 4 small squares and 1 big one, 5 in all."
+  ],
+  "steps": [
+   "Size 1 by 1 is to 3 times 3 equals 9. Size 2 by 2 is to 2 times 2 equals 4.",
+   "The counts go down through the square numbers: 9, 4, 1.",
+   "Total: 9 plus 4 plus 1 equals 14."
+  ]
+ },
+ "G4_C_PUZZLES_058": {
+  "q": "How many squares of all sizes are there in a 6 by 6 grid of small squares?",
+  "options": [
+   "36",
+   "90",
+   "87",
+   "91"
+  ],
+  "hints": [
+   "Count the 1 by 1 squares, then the 2 by 2 squares, and so on.",
+   "A 6 by 6 grid has 36 squares of size 1 by 1. How many of size 2 by 2?",
+   "A similar one: a 2 by 2 grid has 4 small squares and 1 big one, 5 in all."
+  ],
+  "steps": [
+   "Size 1 by 1 is to 6 times 6 equals 36. Size 2 by 2 is to 5 times 5 equals 25.",
+   "The counts go down through the square numbers: 36, 25, 16, 9, 4, 1.",
+   "Total: 36 plus 25 plus 16 plus 9 plus 4 plus 1 equals 91."
+  ]
+ },
  "PYQ_2018_Q24": {
   "q": "A boy has six number cards: 4, 4, 4, 9, 9, 9. He uses 5 of the cards to make a 3-digit number and a 2-digit number. Which of these can be the difference between the 3-digit number and the 2-digit number?",
   "options": [

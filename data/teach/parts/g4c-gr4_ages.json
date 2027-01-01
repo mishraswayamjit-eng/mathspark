@@ -1,0 +1,2170 @@
+{
+ "G4_C_AGES_001": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Two friends. Their ages add up to 43. We go 9 years ahead.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "2 people, sum of ages = 43 years",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Sum after 9 years = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How much older does each one get in 9 years?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9 years each",
+      "9 years in all",
+      "18 years each"
+     ],
+     "answer": 0,
+     "ifNot": "Every person has the same number of birthdays. Each age moves by 9."
+    }
+   },
+   {
+    "say": "Every one of the 2 ages goes up by 9. So the total goes up by 9, 2 times.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "2 × 9 = 18"
+     }
+    ]
+   },
+   {
+    "say": "All in one line: start from 43 and add 9 for each person.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "43 + 9 + 9 = 61",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "61"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So their ages will add up to 61. The trap is to add 9 only once."
+   },
+   {
+    "say": "When time passes, everyone in the sum moves. 2 people means the years are counted 2 times."
+   }
+  ]
+ },
+ "G4_C_AGES_002": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Three children. Their ages add up to 81. We go 6 years back.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "3 people, sum of ages = 81 years",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Sum before 6 years = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How much younger was each one 6 years ago?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6 years each",
+      "6 years in all",
+      "18 years each"
+     ],
+     "answer": 0,
+     "ifNot": "Every person has the same number of birthdays. Each age moves by 6."
+    }
+   },
+   {
+    "say": "Every one of the 3 ages goes down by 6. So the total goes down by 6, 3 times.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "3 × 6 = 18"
+     }
+    ]
+   },
+   {
+    "say": "All in one line: start from 81 and take away 6 for each person.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "81 − 6 − 6 − 6 = 63",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "63"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So their ages added up to 63. The trap is to take away 6 only once."
+   },
+   {
+    "say": "When time passes, everyone in the sum moves. 3 people means the years are counted 3 times."
+   }
+  ]
+ },
+ "G4_C_AGES_003": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Four sisters. Their ages add up to 129. We go 9 years ahead.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "4 people, sum of ages = 129 years",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Sum after 9 years = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How much older does each one get in 9 years?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9 years each",
+      "9 years in all",
+      "36 years each"
+     ],
+     "answer": 0,
+     "ifNot": "Every person has the same number of birthdays. Each age moves by 9."
+    }
+   },
+   {
+    "say": "Every one of the 4 ages goes up by 9. So the total goes up by 9, 4 times.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "4 × 9 = 36"
+     }
+    ]
+   },
+   {
+    "say": "All in one line: start from 129 and add 9 for each person.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "129 + 9 + 9 + 9 + 9 = 165",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "165"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So their ages will add up to 165. The trap is to add 9 only once."
+   },
+   {
+    "say": "When time passes, everyone in the sum moves. 4 people means the years are counted 4 times."
+   }
+  ]
+ },
+ "G4_C_AGES_004": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Three children. Their ages add up to 93. We go 4 years back.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "3 people, sum of ages = 93 years",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Sum before 4 years = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How much younger was each one 4 years ago?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4 years each",
+      "4 years in all",
+      "12 years each"
+     ],
+     "answer": 0,
+     "ifNot": "Every person has the same number of birthdays. Each age moves by 4."
+    }
+   },
+   {
+    "say": "Every one of the 3 ages goes down by 4. So the total goes down by 4, 3 times.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "3 × 4 = 12"
+     }
+    ]
+   },
+   {
+    "say": "All in one line: start from 93 and take away 4 for each person.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "93 − 4 − 4 − 4 = 81",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "81"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "So their ages added up to 81. The trap is to take away 4 only once."
+   },
+   {
+    "say": "When time passes, everyone in the sum moves. 3 people means the years are counted 3 times."
+   }
+  ]
+ },
+ "G4_C_AGES_005": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A mother is 3 times as old as the daughter. Their ages add up to 56. How old is the daughter?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "A mother is 3 times as old as the daughter",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Their ages add up to 56. The daughter = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Think of the daughter's age as 1 block. The mother is 3 times as old, so 3 of the same blocks. How many blocks altogether?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4",
+      "3",
+      "6"
+     ],
+     "answer": 0,
+     "ifNot": "3 blocks and 1 block make 4 blocks. Do not forget the daughter's own block."
+    }
+   },
+   {
+    "say": "1 plus 3 is 4 blocks. This is the trap: do not forget the daughter's own block.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "1 + 3 = 4"
+     }
+    ]
+   },
+   {
+    "say": "The 4 blocks add up to 56. So one block is 56 divided by 4, which is 14.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "56 ÷ 4 = 14"
+     }
+    ]
+   },
+   {
+    "say": "The daughter is one block. So the daughter is 14 years old.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "The daughter is 14 years old",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "14"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the mother is 3 times 14, which is 42. And 14 plus 42 is 56. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "3 × 14 = 42"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "14 + 42 = 56"
+     }
+    ]
+   },
+   {
+    "say": "So when one age is so many times another, draw blocks, count them all, and share the total."
+   }
+  ]
+ },
+ "G4_C_AGES_006": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A mother is 4 times as old as the daughter. Their ages add up to 35. How old is the daughter?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "A mother is 4 times as old as the daughter",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Their ages add up to 35. The daughter = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Think of the daughter's age as 1 block. The mother is 4 times as old, so 4 of the same blocks. How many blocks altogether?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "8",
+      "5",
+      "4"
+     ],
+     "answer": 1,
+     "ifNot": "4 blocks and 1 block make 5 blocks. Do not forget the daughter's own block."
+    }
+   },
+   {
+    "say": "1 plus 4 is 5 blocks. This is the trap: do not forget the daughter's own block.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "1 + 4 = 5"
+     }
+    ]
+   },
+   {
+    "say": "The 5 blocks add up to 35. So one block is 35 divided by 5, which is 7.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "35 ÷ 5 = 7"
+     }
+    ]
+   },
+   {
+    "say": "The daughter is one block. So the daughter is 7 years old.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "The daughter is 7 years old",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "7"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the mother is 4 times 7, which is 28. And 7 plus 28 is 35. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "4 × 7 = 28"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "7 + 28 = 35"
+     }
+    ]
+   },
+   {
+    "say": "So when one age is so many times another, draw blocks, count them all, and share the total."
+   }
+  ]
+ },
+ "G4_C_AGES_007": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A father is 5 times as old as the son. Their ages add up to 66. How old is the father?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "A father is 5 times as old as the son",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Their ages add up to 66. The father = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Think of the son's age as 1 block. The father is 5 times as old, so 5 of the same blocks. How many blocks altogether?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6",
+      "5",
+      "10"
+     ],
+     "answer": 0,
+     "ifNot": "5 blocks and 1 block make 6 blocks. Do not forget the son's own block."
+    }
+   },
+   {
+    "say": "1 plus 5 is 6 blocks. This is the trap: do not forget the son's own block.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "1 + 5 = 6"
+     }
+    ]
+   },
+   {
+    "say": "The 6 blocks add up to 66. So one block is 66 divided by 6, which is 11.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "66 ÷ 6 = 11"
+     }
+    ]
+   },
+   {
+    "say": "The father is 5 blocks. 5 times 11 is 55.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "5 × 11 = 55"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "The father is 55 years old",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "55"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 11 plus 55 is 66. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "11 + 55 = 66"
+     }
+    ]
+   },
+   {
+    "say": "So when one age is so many times another, draw blocks, count them all, and share the total."
+   }
+  ]
+ },
+ "G4_C_AGES_008": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A mother is 4 times as old as the daughter. Their ages add up to 30. How old is the daughter?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "A mother is 4 times as old as the daughter",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Their ages add up to 30. The daughter = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Think of the daughter's age as 1 block. The mother is 4 times as old, so 4 of the same blocks. How many blocks altogether?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "8",
+      "5",
+      "4"
+     ],
+     "answer": 1,
+     "ifNot": "4 blocks and 1 block make 5 blocks. Do not forget the daughter's own block."
+    }
+   },
+   {
+    "say": "1 plus 4 is 5 blocks. This is the trap: do not forget the daughter's own block.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "1 + 4 = 5"
+     }
+    ]
+   },
+   {
+    "say": "The 5 blocks add up to 30. So one block is 30 divided by 5, which is 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "30 ÷ 5 = 6"
+     }
+    ]
+   },
+   {
+    "say": "The daughter is one block. So the daughter is 6 years old.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "The daughter is 6 years old",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "6"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the mother is 4 times 6, which is 24. And 6 plus 24 is 30. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "4 × 6 = 24"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "6 + 24 = 30"
+     }
+    ]
+   },
+   {
+    "say": "So when one age is so many times another, draw blocks, count them all, and share the total."
+   }
+  ]
+ },
+ "G4_C_AGES_009": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A mother is 4 times as old as the daughter. Their ages add up to 40. How old is the daughter?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "A mother is 4 times as old as the daughter",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Their ages add up to 40. The daughter = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Think of the daughter's age as 1 block. The mother is 4 times as old, so 4 of the same blocks. How many blocks altogether?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5",
+      "4",
+      "8"
+     ],
+     "answer": 0,
+     "ifNot": "4 blocks and 1 block make 5 blocks. Do not forget the daughter's own block."
+    }
+   },
+   {
+    "say": "1 plus 4 is 5 blocks. This is the trap: do not forget the daughter's own block.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "1 + 4 = 5"
+     }
+    ]
+   },
+   {
+    "say": "The 5 blocks add up to 40. So one block is 40 divided by 5, which is 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "40 ÷ 5 = 8"
+     }
+    ]
+   },
+   {
+    "say": "The daughter is one block. So the daughter is 8 years old.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "The daughter is 8 years old",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the mother is 4 times 8, which is 32. And 8 plus 32 is 40. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "4 × 8 = 32"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "8 + 32 = 40"
+     }
+    ]
+   },
+   {
+    "say": "So when one age is so many times another, draw blocks, count them all, and share the total."
+   }
+  ]
+ },
+ "G4_C_AGES_010": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "An aunt is 4 times as old as the niece. In 6 years, their ages will add up to 32. How old is the niece now?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "An aunt is 4 times as old as the niece",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "In 6 years their ages add up to 32",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g3",
+      "text": "The niece now = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "In 6 years they add up to 32. So what do they add up to today?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "20",
+      "26",
+      "44"
+     ],
+     "answer": 0,
+     "ifNot": "Both of them are 6 years older then. So take 6 away twice: once for each."
+    }
+   },
+   {
+    "say": "32, minus 6, minus 6, is 20. Two people, so the 6 comes off twice.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "32 − 6 − 6 = 20"
+     }
+    ]
+   },
+   {
+    "say": "Today the niece is 1 block and the aunt is 4 blocks. That is 5 blocks.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "1 + 4 = 5"
+     }
+    ]
+   },
+   {
+    "say": "5 blocks make 20. 20 divided by 5 is 4. The niece is one block.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "20 ÷ 5 = 4"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "The niece is 4 years old now",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "4"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the aunt is 4 times 4, which is 16. In 6 years they are 10 and 22, and together that is 32.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "4 × 4 = 16"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "10 + 22 = 32"
+     }
+    ]
+   },
+   {
+    "say": "So bring the sum to the same time as the other clue. Then use blocks."
+   }
+  ]
+ },
+ "G4_C_AGES_011": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A father is 3 times as old as the son. In 6 years, their ages will add up to 36. How old is the son now?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "A father is 3 times as old as the son",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "In 6 years their ages add up to 36",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g3",
+      "text": "The son now = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "In 6 years they add up to 36. So what do they add up to today?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "30",
+      "48",
+      "24"
+     ],
+     "answer": 2,
+     "ifNot": "Both of them are 6 years older then. So take 6 away twice: once for each."
+    }
+   },
+   {
+    "say": "36, minus 6, minus 6, is 24. Two people, so the 6 comes off twice.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "36 − 6 − 6 = 24"
+     }
+    ]
+   },
+   {
+    "say": "Today the son is 1 block and the father is 3 blocks. That is 4 blocks.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "1 + 3 = 4"
+     }
+    ]
+   },
+   {
+    "say": "4 blocks make 24. 24 divided by 4 is 6. The son is one block.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "24 ÷ 4 = 6"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "The son is 6 years old now",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "6"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the father is 3 times 6, which is 18. In 6 years they are 12 and 24, and together that is 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "3 × 6 = 18"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "12 + 24 = 36"
+     }
+    ]
+   },
+   {
+    "say": "So bring the sum to the same time as the other clue. Then use blocks."
+   }
+  ]
+ },
+ "G4_C_AGES_012": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A father is 6 times as old as the son. In 5 years, their ages will add up to 45. How old is the son now?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "A father is 6 times as old as the son",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "In 5 years their ages add up to 45",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g3",
+      "text": "The son now = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "In 5 years they add up to 45. So what do they add up to today?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "35",
+      "40",
+      "55"
+     ],
+     "answer": 0,
+     "ifNot": "Both of them are 5 years older then. So take 5 away twice: once for each."
+    }
+   },
+   {
+    "say": "45, minus 5, minus 5, is 35. Two people, so the 5 comes off twice.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "45 − 5 − 5 = 35"
+     }
+    ]
+   },
+   {
+    "say": "Today the son is 1 block and the father is 6 blocks. That is 7 blocks.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "1 + 6 = 7"
+     }
+    ]
+   },
+   {
+    "say": "7 blocks make 35. 35 divided by 7 is 5. The son is one block.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "35 ÷ 7 = 5"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "The son is 5 years old now",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "5"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the father is 6 times 5, which is 30. In 5 years they are 10 and 35, and together that is 45.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "6 × 5 = 30"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "10 + 35 = 45"
+     }
+    ]
+   },
+   {
+    "say": "So bring the sum to the same time as the other clue. Then use blocks."
+   }
+  ]
+ },
+ "G4_C_AGES_013": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Riya and Kabir's ages add up to 56. Kabir is 24 years older. How old is Riya?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Riya + Kabir = 56 years",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Kabir is 24 years older. Riya = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Picture two bars. Kabir's bar is longer by 24. If we cut those 24 years off, what is left?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "three bars",
+      "two equal bars",
+      "one bar"
+     ],
+     "answer": 1,
+     "ifNot": "Without the extra 24 years, Kabir's bar is as long as Riya's. Two equal bars."
+    }
+   },
+   {
+    "say": "56 take away 24 is 32. That is two equal bars.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "56 − 24 = 32"
+     }
+    ]
+   },
+   {
+    "say": "Half of 32 is 16. So Riya is 16.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "32 ÷ 2 = 16"
+     }
+    ]
+   },
+   {
+    "say": "In one line: take the difference away, then halve.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(56 − 24) ÷ 2 = 16",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "16"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 16 plus 40 is 56, and 40 minus 16 is 24. Both clues fit.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "16 + 40 = 56"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "40 − 16 = 24"
+     }
+    ]
+   },
+   {
+    "say": "Sum and difference: take the difference away and halve for the younger one; add it and halve for the older one."
+   }
+  ]
+ },
+ "G4_C_AGES_014": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Arjun and Isha's ages add up to 28. Isha is 6 years older. How old is Isha?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Arjun + Isha = 28 years",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Isha is 6 years older. Isha = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Picture two bars. Isha's bar is longer by 6. If we cut those 6 years off, what is left?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "two equal bars",
+      "one bar",
+      "three bars"
+     ],
+     "answer": 0,
+     "ifNot": "Without the extra 6 years, Isha's bar is as long as Arjun's. Two equal bars."
+    }
+   },
+   {
+    "say": "28 take away 6 is 22. That is two equal bars.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "28 − 6 = 22"
+     }
+    ]
+   },
+   {
+    "say": "Half of 22 is 11. So Arjun is 11.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "22 ÷ 2 = 11"
+     }
+    ]
+   },
+   {
+    "say": "Isha is 6 years older: 11 plus 6 is 17.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "11 + 6 = 17"
+     }
+    ]
+   },
+   {
+    "say": "There is a short way too: add the difference and halve. In one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(28 + 6) ÷ 2 = 17",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "17"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 11 plus 17 is 28, and 17 minus 11 is 6. Both clues fit.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "11 + 17 = 28"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "17 − 11 = 6"
+     }
+    ]
+   },
+   {
+    "say": "Sum and difference: take the difference away and halve for the younger one; add it and halve for the older one."
+   }
+  ]
+ },
+ "G4_C_AGES_015": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Meera and Dev's ages add up to 51. Dev is 5 years older. How old is Meera?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Meera + Dev = 51 years",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Dev is 5 years older. Meera = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Picture two bars. Dev's bar is longer by 5. If we cut those 5 years off, what is left?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "two equal bars",
+      "one bar",
+      "three bars"
+     ],
+     "answer": 0,
+     "ifNot": "Without the extra 5 years, Dev's bar is as long as Meera's. Two equal bars."
+    }
+   },
+   {
+    "say": "51 take away 5 is 46. That is two equal bars.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "51 − 5 = 46"
+     }
+    ]
+   },
+   {
+    "say": "Half of 46 is 23. So Meera is 23.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "46 ÷ 2 = 23"
+     }
+    ]
+   },
+   {
+    "say": "In one line: take the difference away, then halve.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(51 − 5) ÷ 2 = 23",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "23"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 23 plus 28 is 51, and 28 minus 23 is 5. Both clues fit.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "23 + 28 = 51"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "28 − 23 = 5"
+     }
+    ]
+   },
+   {
+    "say": "Sum and difference: take the difference away and halve for the younger one; add it and halve for the older one."
+   }
+  ]
+ },
+ "G4_C_AGES_016": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Kabir and Anaya's ages add up to 49. Anaya is 7 years older. How old is Anaya?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Kabir + Anaya = 49 years",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Anaya is 7 years older. Anaya = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Picture two bars. Anaya's bar is longer by 7. If we cut those 7 years off, what is left?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "three bars",
+      "two equal bars",
+      "one bar"
+     ],
+     "answer": 1,
+     "ifNot": "Without the extra 7 years, Anaya's bar is as long as Kabir's. Two equal bars."
+    }
+   },
+   {
+    "say": "49 take away 7 is 42. That is two equal bars.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "49 − 7 = 42"
+     }
+    ]
+   },
+   {
+    "say": "Half of 42 is 21. So Kabir is 21.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "42 ÷ 2 = 21"
+     }
+    ]
+   },
+   {
+    "say": "Anaya is 7 years older: 21 plus 7 is 28.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "21 + 7 = 28"
+     }
+    ]
+   },
+   {
+    "say": "There is a short way too: add the difference and halve. In one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(49 + 7) ÷ 2 = 28",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "28"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 21 plus 28 is 49, and 28 minus 21 is 7. Both clues fit.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "21 + 28 = 49"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "28 − 21 = 7"
+     }
+    ]
+   },
+   {
+    "say": "Sum and difference: take the difference away and halve for the younger one; add it and halve for the older one."
+   }
+  ]
+ },
+ "G4_C_AGES_017": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Dev is 14 and the uncle is 39. When will the uncle be twice as old as Dev?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Dev = 14 years, uncle = 39 years",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Uncle twice as old in ? years",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, the gap between their ages. 39 minus 14 is 25. Every birthday adds 1 to both, so this gap never changes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "39 − 14 = 25"
+     }
+    ]
+   },
+   {
+    "say": "Twice as old means the uncle's age is two of Dev's ages. So the gap between them is exactly one of Dev's ages. How old must Dev be then?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "39",
+      "28",
+      "25"
+     ],
+     "answer": 2,
+     "ifNot": "The gap is 25 and it never changes. When it equals Dev's age, the uncle is twice as old."
+    }
+   },
+   {
+    "say": "So Dev must be 25. Dev is 14 now, so that is 25 take away 14 years from now.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "25 − 14 = 11"
+     }
+    ]
+   },
+   {
+    "say": "All in one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "39 − 14 − 14 = 11",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "11"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: in 11 years Dev is 25 and the uncle is 50. And 25 times 2 is 50. Twice as old!",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "14 + 11 = 25"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "39 + 11 = 50"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "25 × 2 = 50"
+     }
+    ]
+   },
+   {
+    "say": "The gap between two ages never changes. Use it, and twice-as-old questions become one take-away."
+   }
+  ]
+ },
+ "G4_C_AGES_018": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Kabir is 9 and the father is 37. When will the father be twice as old as Kabir?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Kabir = 9 years, father = 37 years",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Father twice as old in ? years",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, the gap between their ages. 37 minus 9 is 28. Every birthday adds 1 to both, so this gap never changes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "37 − 9 = 28"
+     }
+    ]
+   },
+   {
+    "say": "Twice as old means the father's age is two of Kabir's ages. So the gap between them is exactly one of Kabir's ages. How old must Kabir be then?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "37",
+      "18",
+      "28"
+     ],
+     "answer": 2,
+     "ifNot": "The gap is 28 and it never changes. When it equals Kabir's age, the father is twice as old."
+    }
+   },
+   {
+    "say": "So Kabir must be 28. Kabir is 9 now, so that is 28 take away 9 years from now.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "28 − 9 = 19"
+     }
+    ]
+   },
+   {
+    "say": "All in one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "37 − 9 − 9 = 19",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "19"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: in 19 years Kabir is 28 and the father is 56. And 28 times 2 is 56. Twice as old!",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "9 + 19 = 28"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "37 + 19 = 56"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "28 × 2 = 56"
+     }
+    ]
+   },
+   {
+    "say": "The gap between two ages never changes. Use it, and twice-as-old questions become one take-away."
+   }
+  ]
+ },
+ "G4_C_AGES_019": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Dev is 15 and the uncle is 48. When will the uncle be twice as old as Dev?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Dev = 15 years, uncle = 48 years",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Uncle twice as old in ? years",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, the gap between their ages. 48 minus 15 is 33. Every birthday adds 1 to both, so this gap never changes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "48 − 15 = 33"
+     }
+    ]
+   },
+   {
+    "say": "Twice as old means the uncle's age is two of Dev's ages. So the gap between them is exactly one of Dev's ages. How old must Dev be then?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "48",
+      "30",
+      "33"
+     ],
+     "answer": 2,
+     "ifNot": "The gap is 33 and it never changes. When it equals Dev's age, the uncle is twice as old."
+    }
+   },
+   {
+    "say": "So Dev must be 33. Dev is 15 now, so that is 33 take away 15 years from now.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "33 − 15 = 18"
+     }
+    ]
+   },
+   {
+    "say": "All in one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "48 − 15 − 15 = 18",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "18"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: in 18 years Dev is 33 and the uncle is 66. And 33 times 2 is 66. Twice as old!",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "15 + 18 = 33"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "48 + 18 = 66"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "33 × 2 = 66"
+     }
+    ]
+   },
+   {
+    "say": "The gap between two ages never changes. Use it, and twice-as-old questions become one take-away."
+   }
+  ]
+ },
+ "G4_C_AGES_020": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Dev is 6 and the uncle is 34. When will the uncle be twice as old as Dev?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Dev = 6 years, uncle = 34 years",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Uncle twice as old in ? years",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, the gap between their ages. 34 minus 6 is 28. Every birthday adds 1 to both, so this gap never changes.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "34 − 6 = 28"
+     }
+    ]
+   },
+   {
+    "say": "Twice as old means the uncle's age is two of Dev's ages. So the gap between them is exactly one of Dev's ages. How old must Dev be then?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "12",
+      "28",
+      "34"
+     ],
+     "answer": 1,
+     "ifNot": "The gap is 28 and it never changes. When it equals Dev's age, the uncle is twice as old."
+    }
+   },
+   {
+    "say": "So Dev must be 28. Dev is 6 now, so that is 28 take away 6 years from now.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "28 − 6 = 22"
+     }
+    ]
+   },
+   {
+    "say": "All in one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "34 − 6 − 6 = 22",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "22"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: in 22 years Dev is 28 and the uncle is 56. And 28 times 2 is 56. Twice as old!",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "6 + 22 = 28"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "34 + 22 = 56"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "28 × 2 = 56"
+     }
+    ]
+   },
+   {
+    "say": "The gap between two ages never changes. Use it, and twice-as-old questions become one take-away."
+   }
+  ]
+ },
+ "G4_C_AGES_021": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The father was 32 when the son was born. Now their ages add up to 42. How old is the son?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Father was 32 at the son's birth",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Sum now = 42. Son = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "On the day the son was born, the father was 32. How much older is the father today?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "fewer than 32 years",
+      "32 years",
+      "more than 32 years"
+     ],
+     "answer": 1,
+     "ifNot": "Both have the same birthdays every year, so the gap stays 32 years."
+    }
+   },
+   {
+    "say": "So the father is always 32 years older. Cut those 32 years off the sum and two equal ages are left.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "42 − 32 = 10"
+     }
+    ]
+   },
+   {
+    "say": "Half of 10 is 5. That is the son's age.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "10 ÷ 2 = 5"
+     }
+    ]
+   },
+   {
+    "say": "In one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(42 − 32) ÷ 2 = 5",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "5"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 5 plus 37 is 42, and 37 minus 5 is 32. Both clues fit.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "5 + 37 = 42"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "37 − 5 = 32"
+     }
+    ]
+   },
+   {
+    "say": "The age of a parent when a child is born is the gap between their ages, for ever."
+   }
+  ]
+ },
+ "G4_C_AGES_022": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The aunt was 33 when the niece was born. Now their ages add up to 63. How old is the aunt?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Aunt was 33 at the niece's birth",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Sum now = 63. Aunt = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "On the day the niece was born, the aunt was 33. How much older is the aunt today?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "more than 33 years",
+      "fewer than 33 years",
+      "33 years"
+     ],
+     "answer": 2,
+     "ifNot": "Both have the same birthdays every year, so the gap stays 33 years."
+    }
+   },
+   {
+    "say": "So the aunt is always 33 years older. Cut those 33 years off the sum and two equal ages are left.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "63 − 33 = 30"
+     }
+    ]
+   },
+   {
+    "say": "Half of 30 is 15. That is the niece's age.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "30 ÷ 2 = 15"
+     }
+    ]
+   },
+   {
+    "say": "The aunt is 33 years older: 15 plus 33 is 48.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "15 + 33 = 48"
+     }
+    ]
+   },
+   {
+    "say": "In one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(63 + 33) ÷ 2 = 48",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "48"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 15 plus 48 is 63, and 48 minus 15 is 33. Both clues fit.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "15 + 48 = 63"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "48 − 15 = 33"
+     }
+    ]
+   },
+   {
+    "say": "The age of a parent when a child is born is the gap between their ages, for ever."
+   }
+  ]
+ },
+ "G4_C_AGES_023": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The mother was 32 when the daughter was born. Now their ages add up to 50. How old is the daughter?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Mother was 32 at the daughter's birth",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Sum now = 50. Daughter = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "On the day the daughter was born, the mother was 32. How much older is the mother today?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "more than 32 years",
+      "fewer than 32 years",
+      "32 years"
+     ],
+     "answer": 2,
+     "ifNot": "Both have the same birthdays every year, so the gap stays 32 years."
+    }
+   },
+   {
+    "say": "So the mother is always 32 years older. Cut those 32 years off the sum and two equal ages are left.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "50 − 32 = 18"
+     }
+    ]
+   },
+   {
+    "say": "Half of 18 is 9. That is the daughter's age.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "18 ÷ 2 = 9"
+     }
+    ]
+   },
+   {
+    "say": "In one line:",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "(50 − 32) ÷ 2 = 9",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "9"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 9 plus 41 is 50, and 41 minus 9 is 32. Both clues fit.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "9 + 41 = 50"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "41 − 9 = 32"
+     }
+    ]
+   },
+   {
+    "say": "The age of a parent when a child is born is the gap between their ages, for ever."
+   }
+  ]
+ }
+}

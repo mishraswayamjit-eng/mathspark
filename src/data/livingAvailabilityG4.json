@@ -198,22 +198,22 @@
     },
     "gr4_units": {
       "questions": {
-        "real": 103,
+        "real": 144,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 32,
+        "real": 49,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "bar": 16,
-        "ladder": 16
+        "ladder": 33,
+        "bar": 16
       },
       "chapters": {
         "gr4_units.convert": {
-          "real": 3,
+          "real": 8,
           "ai": 0,
           "textbook": 0
         },
@@ -223,7 +223,7 @@
           "textbook": 0
         },
         "gr4_units.word": {
-          "real": 25,
+          "real": 37,
           "ai": 0,
           "textbook": 0
         }
@@ -231,27 +231,27 @@
     },
     "gr4_algebra": {
       "questions": {
-        "real": 131,
+        "real": 169,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 71,
+        "real": 98,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "expr": 67,
+        "expr": 94,
         "place": 4
       },
       "chapters": {
         "gr4_algebra.substitute": {
-          "real": 57,
+          "real": 81,
           "ai": 0,
           "textbook": 0
         },
         "gr4_algebra.simplify": {
-          "real": 13,
+          "real": 16,
           "ai": 0,
           "textbook": 0
         },
@@ -264,31 +264,31 @@
     },
     "gr4_equations": {
       "questions": {
-        "real": 134,
+        "real": 174,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 99,
+        "real": 136,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "flow": 99
+        "flow": 136
       },
       "chapters": {
         "gr4_equations.solve": {
-          "real": 61,
+          "real": 73,
           "ai": 0,
           "textbook": 0
         },
         "gr4_equations.both": {
-          "real": 8,
+          "real": 18,
           "ai": 0,
           "textbook": 0
         },
         "gr4_equations.word": {
-          "real": 30,
+          "real": 45,
           "ai": 0,
           "textbook": 0
         }
@@ -296,32 +296,32 @@
     },
     "gr4_puzzles": {
       "questions": {
-        "real": 61,
+        "real": 119,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 13,
+        "real": 70,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "expr": 9,
+        "expr": 66,
         "place": 4
       },
       "chapters": {
         "gr4_puzzles.magic": {
-          "real": 8,
+          "real": 27,
           "ai": 0,
           "textbook": 0
         },
         "gr4_puzzles.digits": {
-          "real": 2,
+          "real": 9,
           "ai": 0,
           "textbook": 0
         },
         "gr4_puzzles.logic": {
-          "real": 3,
+          "real": 34,
           "ai": 0,
           "textbook": 0
         }
@@ -329,27 +329,27 @@
     },
     "gr4_sequences": {
       "questions": {
-        "real": 86,
+        "real": 129,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 57,
+        "real": 97,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "sequence": 53,
+        "sequence": 93,
         "place": 4
       },
       "chapters": {
         "gr4_sequences.next": {
-          "real": 35,
+          "real": 60,
           "ai": 0,
           "textbook": 0
         },
         "gr4_sequences.nth": {
-          "real": 22,
+          "real": 37,
           "ai": 0,
           "textbook": 0
         }
@@ -357,22 +357,22 @@
     },
     "gr4_time": {
       "questions": {
-        "real": 72,
+        "real": 122,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 5,
+        "real": 8,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "expr": 4,
+        "expr": 7,
         "place": 1
       },
       "chapters": {
         "gr4_time.time": {
-          "real": 2,
+          "real": 5,
           "ai": 0,
           "textbook": 0
         },
@@ -587,32 +587,32 @@
     },
     "gr4_ratio": {
       "questions": {
-        "real": 69,
+        "real": 93,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 32,
+        "real": 53,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "bar": 21,
-        "ratio": 11
+        "ratio": 28,
+        "bar": 25
       },
       "chapters": {
         "gr4_ratio.ratio": {
-          "real": 11,
+          "real": 12,
           "ai": 0,
           "textbook": 0
         },
         "gr4_ratio.share": {
-          "real": 13,
+          "real": 17,
           "ai": 0,
           "textbook": 0
         },
         "gr4_ratio.unitary": {
-          "real": 8,
+          "real": 24,
           "ai": 0,
           "textbook": 0
         }
@@ -620,18 +620,18 @@
     },
     "gr4_ages": {
       "questions": {
-        "real": 58,
+        "real": 81,
         "ai": 0,
         "textbook": 0
       },
       "served": {
-        "real": 31,
+        "real": 54,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
-        "bar": 17,
-        "expr": 13,
+        "expr": 28,
+        "bar": 25,
         "place": 1
       },
       "chapters": {
@@ -641,7 +641,7 @@
           "textbook": 0
         },
         "gr4_ages.relations": {
-          "real": 11,
+          "real": 34,
           "ai": 0,
           "textbook": 0
         }

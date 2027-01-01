@@ -1,0 +1,4001 @@
+{
+ "G4_C_UNITS_001": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have to add 3 hectometres, 4 decametres and 1 metre. Three amounts, in three different units.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "3 hm + 4 dam + 1 m = ? m",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we just add 3 and 4 and 1? Not yet. What must we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "make all the units the same",
+      "add 3, 4 and 1",
+      "multiply them all"
+     ],
+     "answer": 0,
+     "ifNot": "A hectometre is much bigger than a metre. We must change them into one unit first."
+    }
+   },
+   {
+    "say": "Start with the hectometres. 1 hectometre is 100 metres, so 3 hectometres is 300 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f1",
+      "text": "1 hm = 100 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "3 × 100 = 300"
+     }
+    ]
+   },
+   {
+    "say": "Now the decametres. 1 decametre is 10 metres, so 4 decametres is 40 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f2",
+      "text": "1 dam = 10 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "4 × 10 = 40"
+     }
+    ]
+   },
+   {
+    "say": "Now everything is in metres, so we can add. 300 plus 40 is 340.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "300 + 40 = 340"
+     }
+    ]
+   },
+   {
+    "say": "And 1 more makes 341. So the total is 341 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "340 + 1 = 341"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "341 m",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "341 m"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: same units first, then add. Never just push the numbers together."
+   }
+  ]
+ },
+ "G4_C_UNITS_002": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have to add 3 kilometres, 1 hectometre and 8 decametres. Three amounts, in three different units.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "3 km + 1 hm + 8 dam = ? m",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we just add 3 and 1 and 8? Not yet. What must we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "make all the units the same",
+      "add 3, 1 and 8",
+      "multiply them all"
+     ],
+     "answer": 0,
+     "ifNot": "A kilometre is much bigger than a decametre. We must change them into one unit first."
+    }
+   },
+   {
+    "say": "Start with the kilometres. 1 kilometre is 10000 metres, so 3 kilometres is 30000 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f1",
+      "text": "1 km = 10000 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "3 × 10000 = 30000"
+     }
+    ]
+   },
+   {
+    "say": "Now the hectometres. 1 hectometre is 1000 metres, so 1 hectometre is 1000 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f2",
+      "text": "1 hm = 1000 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "1 × 1000 = 1000"
+     }
+    ]
+   },
+   {
+    "say": "And 1 decametre is 100 metres, so 8 decametres is 800 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f3",
+      "text": "1 dam = 100 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w3",
+      "text": "8 × 100 = 800"
+     }
+    ]
+   },
+   {
+    "say": "Now everything is in metres, so we can add. 30000 plus 1000 is 31000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "30000 + 1000 = 31000"
+     }
+    ]
+   },
+   {
+    "say": "And 800 more makes 31800. So the total is 31800 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "31000 + 800 = 31800"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "31800 m",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "31800 m"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: same units first, then add. Never just push the numbers together."
+   }
+  ]
+ },
+ "G4_C_UNITS_003": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have to add 3 metres, 1 decimetre and 1 centimetre. Three amounts, in three different units.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "3 m + 1 dm + 1 cm = ? cm",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we just add 3 and 1 and 1? Not yet. What must we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add 3, 1 and 1",
+      "multiply them all",
+      "make all the units the same"
+     ],
+     "answer": 2,
+     "ifNot": "A metre is much bigger than a centimetre. We must change them into one unit first."
+    }
+   },
+   {
+    "say": "Start with the metres. 1 metre is 100 centimetres, so 3 metres is 300 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f1",
+      "text": "1 m = 100 cm",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "3 × 100 = 300"
+     }
+    ]
+   },
+   {
+    "say": "Now the decimetres. 1 decimetre is 10 centimetres, so 1 decimetre is 10 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f2",
+      "text": "1 dm = 10 cm",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "1 × 10 = 10"
+     }
+    ]
+   },
+   {
+    "say": "Now everything is in centimetres, so we can add. 300 plus 10 is 310.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "300 + 10 = 310"
+     }
+    ]
+   },
+   {
+    "say": "And 1 more makes 311. So the total is 311 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "310 + 1 = 311"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "311 cm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "311 cm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: same units first, then add. Never just push the numbers together."
+   }
+  ]
+ },
+ "G4_C_UNITS_004": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have to add 4 hectograms, 1 decagram and 5 grams. Three amounts, in three different units.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4 hg + 1 dag + 5 g = ? hg",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we just add 4 and 1 and 5? Not yet. What must we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "make all the units the same",
+      "add 4, 1 and 5",
+      "multiply them all"
+     ],
+     "answer": 0,
+     "ifNot": "A hectogram is much bigger than a gram. We must change them into one unit first."
+    }
+   },
+   {
+    "say": "Start with the hectograms. 1 hectogram is 100 grams, so 4 hectograms is 400 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f1",
+      "text": "1 hg = 100 g",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "4 × 100 = 400"
+     }
+    ]
+   },
+   {
+    "say": "Now the decagrams. 1 decagram is 10 grams, so 1 decagram is 10 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f2",
+      "text": "1 dag = 10 g",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "1 × 10 = 10"
+     }
+    ]
+   },
+   {
+    "say": "Now everything is in grams, so we can add. 400 plus 10 is 410.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "400 + 10 = 410"
+     }
+    ]
+   },
+   {
+    "say": "And 5 more makes 415. So the total is 415 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "410 + 5 = 415"
+     }
+    ]
+   },
+   {
+    "say": "The question wants hectograms. 1 hectogram is 100 grams, so divide by 100. 415 divided by 100 is 4.15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "415 ÷ 100 = 4.15"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4.15 hg",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "4.15 hg"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: same units first, then add. Never just push the numbers together."
+   }
+  ]
+ },
+ "G4_C_UNITS_005": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have to add 6 hectometres, 9 decametres and 7 metres. Three amounts, in three different units.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6 hm + 9 dam + 7 m = ? m",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we just add 6 and 9 and 7? Not yet. What must we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiply them all",
+      "make all the units the same",
+      "add 6, 9 and 7"
+     ],
+     "answer": 1,
+     "ifNot": "A hectometre is much bigger than a metre. We must change them into one unit first."
+    }
+   },
+   {
+    "say": "Start with the hectometres. 1 hectometre is 100 metres, so 6 hectometres is 600 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f1",
+      "text": "1 hm = 100 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "6 × 100 = 600"
+     }
+    ]
+   },
+   {
+    "say": "Now the decametres. 1 decametre is 10 metres, so 9 decametres is 90 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f2",
+      "text": "1 dam = 10 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "9 × 10 = 90"
+     }
+    ]
+   },
+   {
+    "say": "Now everything is in metres, so we can add. 600 plus 90 is 690.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "600 + 90 = 690"
+     }
+    ]
+   },
+   {
+    "say": "And 7 more makes 697. So the total is 697 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "690 + 7 = 697"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "697 m",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "697 m"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: same units first, then add. Never just push the numbers together."
+   }
+  ]
+ },
+ "G4_C_UNITS_006": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have to add 4 kilometres, 9 hectometres and 4 decametres. Three amounts, in three different units.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4 km + 9 hm + 4 dam = ? km",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we just add 4 and 9 and 4? Not yet. What must we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiply them all",
+      "make all the units the same",
+      "add 4, 9 and 4"
+     ],
+     "answer": 1,
+     "ifNot": "A kilometre is much bigger than a decametre. We must change them into one unit first."
+    }
+   },
+   {
+    "say": "Start with the kilometres. 1 kilometre is 10000 metres, so 4 kilometres is 40000 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f1",
+      "text": "1 km = 10000 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "4 × 10000 = 40000"
+     }
+    ]
+   },
+   {
+    "say": "Now the hectometres. 1 hectometre is 1000 metres, so 9 hectometres is 9000 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f2",
+      "text": "1 hm = 1000 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "9 × 1000 = 9000"
+     }
+    ]
+   },
+   {
+    "say": "And 1 decametre is 100 metres, so 4 decametres is 400 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f3",
+      "text": "1 dam = 100 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w3",
+      "text": "4 × 100 = 400"
+     }
+    ]
+   },
+   {
+    "say": "Now everything is in metres, so we can add. 40000 plus 9000 is 49000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "40000 + 9000 = 49000"
+     }
+    ]
+   },
+   {
+    "say": "And 400 more makes 49400. So the total is 49400 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "49000 + 400 = 49400"
+     }
+    ]
+   },
+   {
+    "say": "The question wants kilometres. 1 kilometre is 10000 metres, so divide by 10000. 49400 divided by 10000 is 4.94.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "49400 ÷ 10000 = 4.94"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4.94 km",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "4.94 km"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: same units first, then add. Never just push the numbers together."
+   }
+  ]
+ },
+ "G4_C_UNITS_007": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have to add 6 metres, 1 decimetre and 3 centimetres. Three amounts, in three different units.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6 m + 1 dm + 3 cm = ? cm",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we just add 6 and 1 and 3? Not yet. What must we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "make all the units the same",
+      "add 6, 1 and 3",
+      "multiply them all"
+     ],
+     "answer": 0,
+     "ifNot": "A metre is much bigger than a centimetre. We must change them into one unit first."
+    }
+   },
+   {
+    "say": "Start with the metres. 1 metre is 100 centimetres, so 6 metres is 600 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f1",
+      "text": "1 m = 100 cm",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "6 × 100 = 600"
+     }
+    ]
+   },
+   {
+    "say": "Now the decimetres. 1 decimetre is 10 centimetres, so 1 decimetre is 10 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f2",
+      "text": "1 dm = 10 cm",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "1 × 10 = 10"
+     }
+    ]
+   },
+   {
+    "say": "Now everything is in centimetres, so we can add. 600 plus 10 is 610.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "600 + 10 = 610"
+     }
+    ]
+   },
+   {
+    "say": "And 3 more makes 613. So the total is 613 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "610 + 3 = 613"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "613 cm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "613 cm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: same units first, then add. Never just push the numbers together."
+   }
+  ]
+ },
+ "G4_C_UNITS_008": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have to add 2 hectograms, 7 decagrams and 9 grams. Three amounts, in three different units.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "2 hg + 7 dag + 9 g = ? g",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we just add 2 and 7 and 9? Not yet. What must we do first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiply them all",
+      "make all the units the same",
+      "add 2, 7 and 9"
+     ],
+     "answer": 1,
+     "ifNot": "A hectogram is much bigger than a gram. We must change them into one unit first."
+    }
+   },
+   {
+    "say": "Start with the hectograms. 1 hectogram is 100 grams, so 2 hectograms is 200 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f1",
+      "text": "1 hg = 100 g",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w1",
+      "text": "2 × 100 = 200"
+     }
+    ]
+   },
+   {
+    "say": "Now the decagrams. 1 decagram is 10 grams, so 7 decagrams is 70 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f2",
+      "text": "1 dag = 10 g",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "w2",
+      "text": "7 × 10 = 70"
+     }
+    ]
+   },
+   {
+    "say": "Now everything is in grams, so we can add. 200 plus 70 is 270.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "200 + 70 = 270"
+     }
+    ]
+   },
+   {
+    "say": "And 9 more makes 279. So the total is 279 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "270 + 9 = 279"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "279 g",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "279 g"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: same units first, then add. Never just push the numbers together."
+   }
+  ]
+ },
+ "G4_C_UNITS_009": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have 18 kilograms 84 grams. We want it as one decimal number of kilograms.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "18 kg 84 g = ? kg",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 18 kilograms stay as they are. It is the 84 grams we must change. How many grams make 1 kilogram?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1000",
+      "100",
+      "10000"
+     ],
+     "answer": 0,
+     "ifNot": "1 kilogram is 1000 grams."
+    }
+   },
+   {
+    "say": "1000 grams make 1 kilogram. So we divide the grams by 1000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1000 g = 1 kg",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d",
+      "text": "84 ÷ 1000 = 0.084"
+     }
+    ]
+   },
+   {
+    "say": "84 divided by 1000 is 0.084. Dividing by 1000 moves the digits 3 places, so zeros stand in front where needed."
+   },
+   {
+    "say": "Now join it to the 18 whole kilograms. 18 plus 0.084 is 18.084.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "18 + 0.084 = 18.084"
+     }
+    ]
+   },
+   {
+    "say": "So it is 18.084 kilograms.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "18.084 kg",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "18.084 kg"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: grams to kilograms means 3 decimal places. Fill any empty place with a 0."
+   }
+  ]
+ },
+ "G4_C_UNITS_010": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have 4 kilometres 1 metres. We want it as one decimal number of kilometres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4 km 1 m = ? km",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 4 kilometres stay as they are. It is the 1 metres we must change. How many metres make 1 kilometre?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10000",
+      "1000",
+      "100"
+     ],
+     "answer": 1,
+     "ifNot": "1 kilometre is 1000 metres."
+    }
+   },
+   {
+    "say": "1000 metres make 1 kilometre. So we divide the metres by 1000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1000 m = 1 km",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d",
+      "text": "1 ÷ 1000 = 0.001"
+     }
+    ]
+   },
+   {
+    "say": "1 divided by 1000 is 0.001. Dividing by 1000 moves the digits 3 places, so zeros stand in front where needed."
+   },
+   {
+    "say": "Now join it to the 4 whole kilometres. 4 plus 0.001 is 4.001.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "4 + 0.001 = 4.001"
+     }
+    ]
+   },
+   {
+    "say": "So it is 4.001 kilometres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4.001 km",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "4.001 km"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: metres to kilometres means 3 decimal places. Fill any empty place with a 0."
+   }
+  ]
+ },
+ "G4_C_UNITS_011": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have 17 litres 15 millilitres. We want it as one decimal number of litres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "17 litres 15 ml = ? litres",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 17 litres stay as they are. It is the 15 millilitres we must change. How many millilitres make 1 litre?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100",
+      "10000",
+      "1000"
+     ],
+     "answer": 2,
+     "ifNot": "1 litre is 1000 millilitres."
+    }
+   },
+   {
+    "say": "1000 millilitres make 1 litre. So we divide the millilitres by 1000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1000 ml = 1 litre",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d",
+      "text": "15 ÷ 1000 = 0.015"
+     }
+    ]
+   },
+   {
+    "say": "15 divided by 1000 is 0.015. Dividing by 1000 moves the digits 3 places, so zeros stand in front where needed."
+   },
+   {
+    "say": "Now join it to the 17 whole litres. 17 plus 0.015 is 17.015.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "17 + 0.015 = 17.015"
+     }
+    ]
+   },
+   {
+    "say": "So it is 17.015 litres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "17.015 litres",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "17.015 litres"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: millilitres to litres means 3 decimal places. Fill any empty place with a 0."
+   }
+  ]
+ },
+ "G4_C_UNITS_012": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have 16 metres 3 centimetres. We want it as one decimal number of metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "16 m 3 cm = ? m",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 16 metres stay as they are. It is the 3 centimetres we must change. How many centimetres make 1 metre?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1000",
+      "100",
+      "10"
+     ],
+     "answer": 1,
+     "ifNot": "1 metre is 100 centimetres."
+    }
+   },
+   {
+    "say": "100 centimetres make 1 metre. So we divide the centimetres by 100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "100 cm = 1 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d",
+      "text": "3 ÷ 100 = 0.03"
+     }
+    ]
+   },
+   {
+    "say": "3 divided by 100 is 0.03. Dividing by 100 moves the digits 2 places, so zeros stand in front where needed."
+   },
+   {
+    "say": "Now join it to the 16 whole metres. 16 plus 0.03 is 16.03.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "16 + 0.03 = 16.03"
+     }
+    ]
+   },
+   {
+    "say": "So it is 16.03 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "16.03 m",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "16.03 m"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: centimetres to metres means 2 decimal places. Fill any empty place with a 0."
+   }
+  ]
+ },
+ "G4_C_UNITS_013": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have 2 kilograms 600 grams. We want it as one decimal number of kilograms.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "2 kg 600 g = ? kg",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 2 kilograms stay as they are. It is the 600 grams we must change. How many grams make 1 kilogram?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1000",
+      "100",
+      "10000"
+     ],
+     "answer": 0,
+     "ifNot": "1 kilogram is 1000 grams."
+    }
+   },
+   {
+    "say": "1000 grams make 1 kilogram. So we divide the grams by 1000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1000 g = 1 kg",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d",
+      "text": "600 ÷ 1000 = 0.6"
+     }
+    ]
+   },
+   {
+    "say": "600 divided by 1000 is 0.6. Dividing by 1000 moves the digits 3 places, so no zero is needed in front."
+   },
+   {
+    "say": "Now join it to the 2 whole kilograms. 2 plus 0.6 is 2.6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "2 + 0.6 = 2.6"
+     }
+    ]
+   },
+   {
+    "say": "So it is 2.6 kilograms.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "2.6 kg",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "2.6 kg"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: grams to kilograms means 3 decimal places. Fill any empty place with a 0."
+   }
+  ]
+ },
+ "G4_C_UNITS_014": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We have 18 kilometres 37 metres. We want it as one decimal number of kilometres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "18 km 37 m = ? km",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 18 kilometres stay as they are. It is the 37 metres we must change. How many metres make 1 kilometre?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10000",
+      "1000",
+      "100"
+     ],
+     "answer": 1,
+     "ifNot": "1 kilometre is 1000 metres."
+    }
+   },
+   {
+    "say": "1000 metres make 1 kilometre. So we divide the metres by 1000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1000 m = 1 km",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d",
+      "text": "37 ÷ 1000 = 0.037"
+     }
+    ]
+   },
+   {
+    "say": "37 divided by 1000 is 0.037. Dividing by 1000 moves the digits 3 places, so zeros stand in front where needed."
+   },
+   {
+    "say": "Now join it to the 18 whole kilometres. 18 plus 0.037 is 18.037.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j",
+      "text": "18 + 0.037 = 18.037"
+     }
+    ]
+   },
+   {
+    "say": "So it is 18.037 kilometres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "18.037 km",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "18.037 km"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Remember: metres to kilometres means 3 decimal places. Fill any empty place with a 0."
+   }
+  ]
+ },
+ "G4_C_UNITS_015": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We want to write 5.2 kilometres in metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "5.2 km = ? m",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which is the smaller unit?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "a kilometre",
+      "they are the same",
+      "a metre"
+     ],
+     "answer": 2,
+     "ifNot": "A metre is much smaller than a kilometre, so we will need many of them."
+    }
+   },
+   {
+    "say": "Small units mean we need more of them. 1 kilometre is 1000 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 km = 1000 m",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we multiply 5.2 by 1000. The digits slide 3 places to the left, and zeros fill any empty places. That gives 5200.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "5.2 × 1000 = 5200"
+     }
+    ]
+   },
+   {
+    "say": "Check it in two parts: 5 whole kilometres are 5000 metres, and 0.2 of a kilometre is 200 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c0",
+      "text": "5.2 = 5 + 0.2"
+     },
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "5 × 1000 = 5000"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "5000 + 200 = 5200"
+     }
+    ]
+   },
+   {
+    "say": "So 5.2 kilometres is 5200 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "5200 m",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "5200 m"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Big unit to small unit: multiply. The number of metres is always bigger than the number of kilometres."
+   }
+  ]
+ },
+ "G4_C_UNITS_016": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We want to write 2.4 litres in millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "2.4 litres = ? ml",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which is the smaller unit?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "they are the same",
+      "a millilitre",
+      "a litre"
+     ],
+     "answer": 1,
+     "ifNot": "A millilitre is much smaller than a litre, so we will need many of them."
+    }
+   },
+   {
+    "say": "Small units mean we need more of them. 1 litre is 1000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 litre = 1000 ml",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we multiply 2.4 by 1000. The digits slide 3 places to the left, and zeros fill any empty places. That gives 2400.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "2.4 × 1000 = 2400"
+     }
+    ]
+   },
+   {
+    "say": "Check it in two parts: 2 whole litres are 2000 millilitres, and 0.4 of a litre is 400 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c0",
+      "text": "2.4 = 2 + 0.4"
+     },
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "2 × 1000 = 2000"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "2000 + 400 = 2400"
+     }
+    ]
+   },
+   {
+    "say": "So 2.4 litres is 2400 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "2400 ml",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "2400 ml"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Big unit to small unit: multiply. The number of millilitres is always bigger than the number of litres."
+   }
+  ]
+ },
+ "G4_C_UNITS_017": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We want to write 5.07 metres in centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "5.07 m = ? cm",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which is the smaller unit?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "a metre",
+      "they are the same",
+      "a centimetre"
+     ],
+     "answer": 2,
+     "ifNot": "A centimetre is much smaller than a metre, so we will need many of them."
+    }
+   },
+   {
+    "say": "Small units mean we need more of them. 1 metre is 100 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 m = 100 cm",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we multiply 5.07 by 100. The digits slide 2 places to the left, and zeros fill any empty places. That gives 507.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "5.07 × 100 = 507"
+     }
+    ]
+   },
+   {
+    "say": "Check it in two parts: 5 whole metres are 500 centimetres, and 0.07 of a metre is 7 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c0",
+      "text": "5.07 = 5 + 0.07"
+     },
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "5 × 100 = 500"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "500 + 7 = 507"
+     }
+    ]
+   },
+   {
+    "say": "So 5.07 metres is 507 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "507 cm",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "507 cm"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Big unit to small unit: multiply. The number of centimetres is always bigger than the number of metres."
+   }
+  ]
+ },
+ "G4_C_UNITS_018": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We want to write 3.05 kilograms in grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "3.05 kg = ? g",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which is the smaller unit?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "a gram",
+      "a kilogram",
+      "they are the same"
+     ],
+     "answer": 0,
+     "ifNot": "A gram is much smaller than a kilogram, so we will need many of them."
+    }
+   },
+   {
+    "say": "Small units mean we need more of them. 1 kilogram is 1000 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 kg = 1000 g",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we multiply 3.05 by 1000. The digits slide 3 places to the left, and zeros fill any empty places. That gives 3050.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "3.05 × 1000 = 3050"
+     }
+    ]
+   },
+   {
+    "say": "Check it in two parts: 3 whole kilograms are 3000 grams, and 0.05 of a kilogram is 50 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c0",
+      "text": "3.05 = 3 + 0.05"
+     },
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "3 × 1000 = 3000"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "3000 + 50 = 3050"
+     }
+    ]
+   },
+   {
+    "say": "So 3.05 kilograms is 3050 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "3050 g",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "3050 g"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Big unit to small unit: multiply. The number of grams is always bigger than the number of kilograms."
+   }
+  ]
+ },
+ "G4_C_UNITS_019": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We want to write 8.06 kilometres in metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "8.06 km = ? m",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which is the smaller unit?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "they are the same",
+      "a metre",
+      "a kilometre"
+     ],
+     "answer": 1,
+     "ifNot": "A metre is much smaller than a kilometre, so we will need many of them."
+    }
+   },
+   {
+    "say": "Small units mean we need more of them. 1 kilometre is 1000 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 km = 1000 m",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So we multiply 8.06 by 1000. The digits slide 3 places to the left, and zeros fill any empty places. That gives 8060.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m",
+      "text": "8.06 × 1000 = 8060"
+     }
+    ]
+   },
+   {
+    "say": "Check it in two parts: 8 whole kilometres are 8000 metres, and 0.06 of a kilometre is 60 more.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c0",
+      "text": "8.06 = 8 + 0.06"
+     },
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "8 × 1000 = 8000"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "8000 + 60 = 8060"
+     }
+    ]
+   },
+   {
+    "say": "So 8.06 kilometres is 8060 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "8060 m",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8060 m"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Big unit to small unit: multiply. The number of metres is always bigger than the number of kilometres."
+   }
+  ]
+ },
+ "G4_C_UNITS_020": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A drum holds 10 litres of water. We fill glasses of 125 millilitres each. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "10 litres. Glasses of 125 ml. How many?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we divide 10 by 125 just like that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, change to kg first",
+      "no, change to ml first",
+      "yes"
+     ],
+     "answer": 1,
+     "ifNot": "The water is in litres and the glasses are in millilitres. Make the units match first."
+    }
+   },
+   {
+    "say": "1 litre is 1000 millilitres. So 10 litres is 10000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 litre = 1000 ml",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "m",
+      "text": "10 × 1000 = 10000"
+     }
+    ]
+   },
+   {
+    "say": "Think of 1 litre first. 8 glasses of 125 make 1000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "8 × 125 = 1000"
+     }
+    ]
+   },
+   {
+    "say": "So 10 litres need 10 times as many. How many 125-millilitre glasses fit in 10000 millilitres? 80 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans0",
+      "text": "10000 ÷ 125 = 80"
+     }
+    ]
+   },
+   {
+    "say": "So 80 glasses can be filled.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "80 glasses",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "80"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 80 glasses of 125 millilitres make 10000 millilitres. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "80 × 125 = 10000"
+     }
+    ]
+   },
+   {
+    "say": "Same units first, then divide."
+   }
+  ]
+ },
+ "G4_C_UNITS_021": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A can holds 14 litres of milk. We fill cups of 250 millilitres each. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "14 litres. Cups of 250 ml. How many?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we divide 14 by 250 just like that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, change to ml first",
+      "yes",
+      "no, change to kg first"
+     ],
+     "answer": 0,
+     "ifNot": "The milk is in litres and the cups are in millilitres. Make the units match first."
+    }
+   },
+   {
+    "say": "1 litre is 1000 millilitres. So 14 litres is 14000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 litre = 1000 ml",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "m",
+      "text": "14 × 1000 = 14000"
+     }
+    ]
+   },
+   {
+    "say": "Think of 1 litre first. 4 cups of 250 make 1000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "4 × 250 = 1000"
+     }
+    ]
+   },
+   {
+    "say": "So 14 litres need 14 times as many. How many 250-millilitre cups fit in 14000 millilitres? 56 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans0",
+      "text": "14000 ÷ 250 = 56"
+     }
+    ]
+   },
+   {
+    "say": "So 56 cups can be filled.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "56 cups",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "56"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 56 cups of 250 millilitres make 14000 millilitres. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "56 × 250 = 14000"
+     }
+    ]
+   },
+   {
+    "say": "Same units first, then divide."
+   }
+  ]
+ },
+ "G4_C_UNITS_022": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A can holds 5 litres of milk. We fill cups of 500 millilitres each. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "5 litres. Cups of 500 ml. How many?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we divide 5 by 500 just like that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, change to ml first",
+      "yes",
+      "no, change to kg first"
+     ],
+     "answer": 0,
+     "ifNot": "The milk is in litres and the cups are in millilitres. Make the units match first."
+    }
+   },
+   {
+    "say": "1 litre is 1000 millilitres. So 5 litres is 5000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 litre = 1000 ml",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "m",
+      "text": "5 × 1000 = 5000"
+     }
+    ]
+   },
+   {
+    "say": "Think of 1 litre first. 2 cups of 500 make 1000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "2 × 500 = 1000"
+     }
+    ]
+   },
+   {
+    "say": "So 5 litres need 5 times as many. How many 500-millilitre cups fit in 5000 millilitres? 10 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans0",
+      "text": "5000 ÷ 500 = 10"
+     }
+    ]
+   },
+   {
+    "say": "So 10 cups can be filled.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "10 cups",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "10"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 10 cups of 500 millilitres make 5000 millilitres. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "10 × 500 = 5000"
+     }
+    ]
+   },
+   {
+    "say": "Same units first, then divide."
+   }
+  ]
+ },
+ "G4_C_UNITS_023": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A drum holds 13 litres of water. We fill glasses of 500 millilitres each. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "13 litres. Glasses of 500 ml. How many?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we divide 13 by 500 just like that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "yes",
+      "no, change to kg first",
+      "no, change to ml first"
+     ],
+     "answer": 2,
+     "ifNot": "The water is in litres and the glasses are in millilitres. Make the units match first."
+    }
+   },
+   {
+    "say": "1 litre is 1000 millilitres. So 13 litres is 13000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 litre = 1000 ml",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "m",
+      "text": "13 × 1000 = 13000"
+     }
+    ]
+   },
+   {
+    "say": "Think of 1 litre first. 2 glasses of 500 make 1000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "2 × 500 = 1000"
+     }
+    ]
+   },
+   {
+    "say": "So 13 litres need 13 times as many. How many 500-millilitre glasses fit in 13000 millilitres? 26 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans0",
+      "text": "13000 ÷ 500 = 26"
+     }
+    ]
+   },
+   {
+    "say": "So 26 glasses can be filled.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "26 glasses",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "26"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 26 glasses of 500 millilitres make 13000 millilitres. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "26 × 500 = 13000"
+     }
+    ]
+   },
+   {
+    "say": "Same units first, then divide."
+   }
+  ]
+ },
+ "G4_C_UNITS_024": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A can holds 3 litres of milk. We fill cups of 125 millilitres each. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "3 litres. Cups of 125 ml. How many?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we divide 3 by 125 just like that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, change to ml first",
+      "yes",
+      "no, change to kg first"
+     ],
+     "answer": 0,
+     "ifNot": "The milk is in litres and the cups are in millilitres. Make the units match first."
+    }
+   },
+   {
+    "say": "1 litre is 1000 millilitres. So 3 litres is 3000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 litre = 1000 ml",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "m",
+      "text": "3 × 1000 = 3000"
+     }
+    ]
+   },
+   {
+    "say": "Think of 1 litre first. 8 cups of 125 make 1000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p",
+      "text": "8 × 125 = 1000"
+     }
+    ]
+   },
+   {
+    "say": "So 3 litres need 3 times as many. How many 125-millilitre cups fit in 3000 millilitres? 24 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans0",
+      "text": "3000 ÷ 125 = 24"
+     }
+    ]
+   },
+   {
+    "say": "So 24 cups can be filled.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "24 cups",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "24"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 24 cups of 125 millilitres make 3000 millilitres. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "24 × 125 = 3000"
+     }
+    ]
+   },
+   {
+    "say": "Same units first, then divide."
+   }
+  ]
+ },
+ "G4_C_UNITS_025": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A tank holds 6 litres of juice. We fill bottles of 400 millilitres each. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6 litres. Bottles of 400 ml. How many?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Can we divide 6 by 400 just like that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, change to kg first",
+      "no, change to ml first",
+      "yes"
+     ],
+     "answer": 1,
+     "ifNot": "The juice is in litres and the bottles are in millilitres. Make the units match first."
+    }
+   },
+   {
+    "say": "1 litre is 1000 millilitres. So 6 litres is 6000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 litre = 1000 ml",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "m",
+      "text": "6 × 1000 = 6000"
+     }
+    ]
+   },
+   {
+    "say": "Now share 6000 millilitres into bottles of 400. 6000 divided by 400 is 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans0",
+      "text": "6000 ÷ 400 = 15"
+     }
+    ]
+   },
+   {
+    "say": "So 15 bottles can be filled.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "15 bottles",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "15"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 15 bottles of 400 millilitres make 6000 millilitres. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "15 × 400 = 6000"
+     }
+    ]
+   },
+   {
+    "say": "Same units first, then divide."
+   }
+  ]
+ },
+ "G4_C_UNITS_026": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Riya walks 2 kilometres 76 metres, then 861 metres, then 1.4 kilometres. How far in all?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "2 km 76 m + 861 m + 1.4 km = ? m",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 3 distances are written in 3 different ways. What is the safest plan?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add the numbers as they are",
+      "change them all into centimetres",
+      "change them all into metres"
+     ],
+     "answer": 2,
+     "ifNot": "Metres is the smallest unit here, and it keeps the numbers whole. Change everything into metres."
+    }
+   },
+   {
+    "say": "1 kilometre is 1000 metres. So 2 kilometres 76 metres is 2000 plus 76, which is 2076 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 km = 1000 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "2000 + 76 = 2076"
+     }
+    ]
+   },
+   {
+    "say": "861 metres is already in metres. And 1.4 kilometres is 1.4 times 1000, which is 1400 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "1.4 × 1000 = 1400"
+     }
+    ]
+   },
+   {
+    "say": "Now add. 2076 plus 1400 is 3476. Then 861 more makes 4337 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "2076 + 1400 = 3476"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3476 + 861 = 4337"
+     }
+    ]
+   },
+   {
+    "say": "So Riya walks 4337 metres in all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "4337 m",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "4337 m"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The plan: everything into the small unit, add, then change back if the question asks."
+   }
+  ]
+ },
+ "G4_C_UNITS_027": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Arjun walks 4 kilometres 6 metres, then 350 metres, then 2.7 kilometres. How far in all?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4 km 6 m + 350 m + 2.7 km = ? km",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 3 distances are written in 3 different ways. What is the safest plan?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add the numbers as they are",
+      "change them all into centimetres",
+      "change them all into metres"
+     ],
+     "answer": 2,
+     "ifNot": "Metres is the smallest unit here, and it keeps the numbers whole. Change everything into metres."
+    }
+   },
+   {
+    "say": "1 kilometre is 1000 metres. So 4 kilometres 6 metres is 4000 plus 6, which is 4006 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 km = 1000 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "4000 + 6 = 4006"
+     }
+    ]
+   },
+   {
+    "say": "350 metres is already in metres. And 2.7 kilometres is 2.7 times 1000, which is 2700 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "2.7 × 1000 = 2700"
+     }
+    ]
+   },
+   {
+    "say": "Now add. 4006 plus 2700 is 6706. Then 350 more makes 7056 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "4006 + 2700 = 6706"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "6706 + 350 = 7056"
+     }
+    ]
+   },
+   {
+    "say": "Back to kilometres: divide by 1000. 7056 divided by 1000 is 7.056.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "7056 ÷ 1000 = 7.056"
+     }
+    ]
+   },
+   {
+    "say": "So Arjun walks 7.056 kilometres in all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7.056 km",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "7.056 km"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The plan: everything into the small unit, add, then change back if the question asks."
+   }
+  ]
+ },
+ "G4_C_UNITS_028": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Meera walks 1 kilometres 25 metres, then 640 metres, then 3.5 kilometres. How far in all?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "1 km 25 m + 640 m + 3.5 km = ? m",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 3 distances are written in 3 different ways. What is the safest plan?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "change them all into centimetres",
+      "change them all into metres",
+      "add the numbers as they are"
+     ],
+     "answer": 1,
+     "ifNot": "Metres is the smallest unit here, and it keeps the numbers whole. Change everything into metres."
+    }
+   },
+   {
+    "say": "1 kilometre is 1000 metres. So 1 kilometres 25 metres is 1000 plus 25, which is 1025 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 km = 1000 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "1000 + 25 = 1025"
+     }
+    ]
+   },
+   {
+    "say": "640 metres is already in metres. And 3.5 kilometres is 3.5 times 1000, which is 3500 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "3.5 × 1000 = 3500"
+     }
+    ]
+   },
+   {
+    "say": "Now add. 1025 plus 3500 is 4525. Then 640 more makes 5165 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "1025 + 3500 = 4525"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4525 + 640 = 5165"
+     }
+    ]
+   },
+   {
+    "say": "So Meera walks 5165 metres in all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "5165 m",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "5165 m"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The plan: everything into the small unit, add, then change back if the question asks."
+   }
+  ]
+ },
+ "G4_C_UNITS_029": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Kabir walks 3 kilometres 5 metres, then 597 metres, then 3.6 kilometres. How far in all?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "3 km 5 m + 597 m + 3.6 km = ? km",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 3 distances are written in 3 different ways. What is the safest plan?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add the numbers as they are",
+      "change them all into centimetres",
+      "change them all into metres"
+     ],
+     "answer": 2,
+     "ifNot": "Metres is the smallest unit here, and it keeps the numbers whole. Change everything into metres."
+    }
+   },
+   {
+    "say": "1 kilometre is 1000 metres. So 3 kilometres 5 metres is 3000 plus 5, which is 3005 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 km = 1000 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "3000 + 5 = 3005"
+     }
+    ]
+   },
+   {
+    "say": "597 metres is already in metres. And 3.6 kilometres is 3.6 times 1000, which is 3600 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "3.6 × 1000 = 3600"
+     }
+    ]
+   },
+   {
+    "say": "Now add. 3005 plus 3600 is 6605. Then 597 more makes 7202 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "3005 + 3600 = 6605"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "6605 + 597 = 7202"
+     }
+    ]
+   },
+   {
+    "say": "Back to kilometres: divide by 1000. 7202 divided by 1000 is 7.202.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "7202 ÷ 1000 = 7.202"
+     }
+    ]
+   },
+   {
+    "say": "So Kabir walks 7.202 kilometres in all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7.202 km",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "7.202 km"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The plan: everything into the small unit, add, then change back if the question asks."
+   }
+  ]
+ },
+ "G4_C_UNITS_030": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Isha walks 4 kilometres 18 metres, then 522 metres, then 3.1 kilometres. How far in all?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4 km 18 m + 522 m + 3.1 km = ? km",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 3 distances are written in 3 different ways. What is the safest plan?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add the numbers as they are",
+      "change them all into centimetres",
+      "change them all into metres"
+     ],
+     "answer": 2,
+     "ifNot": "Metres is the smallest unit here, and it keeps the numbers whole. Change everything into metres."
+    }
+   },
+   {
+    "say": "1 kilometre is 1000 metres. So 4 kilometres 18 metres is 4000 plus 18, which is 4018 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 km = 1000 m",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "4000 + 18 = 4018"
+     }
+    ]
+   },
+   {
+    "say": "522 metres is already in metres. And 3.1 kilometres is 3.1 times 1000, which is 3100 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "3.1 × 1000 = 3100"
+     }
+    ]
+   },
+   {
+    "say": "Now add. 4018 plus 3100 is 7118. Then 522 more makes 7640 metres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "4018 + 3100 = 7118"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "7118 + 522 = 7640"
+     }
+    ]
+   },
+   {
+    "say": "Back to kilometres: divide by 1000. 7640 divided by 1000 is 7.64.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d",
+      "text": "7640 ÷ 1000 = 7.64"
+     }
+    ]
+   },
+   {
+    "say": "So Isha walks 7.64 kilometres in all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7.64 km",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "7.64 km"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The plan: everything into the small unit, add, then change back if the question asks."
+   }
+  ]
+ },
+ "G4_C_UNITS_031": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "There are 8 packets of dal, and each is 3 kilograms 450 grams. We want the total in grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "8 packets, each 3 kg 450 g. Total in grams?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Each amount mixes two units. What is a good first step?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "change one into grams",
+      "add 3 and 450",
+      "multiply 450 by 8"
+     ],
+     "answer": 0,
+     "ifNot": "Change one of them into grams first. Then everything is in one unit."
+    }
+   },
+   {
+    "say": "1 kilogram is 1000 grams. So 3 kilograms is 3000 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 kg = 1000 g",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "3 × 1000 = 3000"
+     }
+    ]
+   },
+   {
+    "say": "Now add on the 450. One of them is 3450 grams. Careful: that is only one, and there are 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "3000 + 450 = 3450"
+     }
+    ]
+   },
+   {
+    "say": "So we need 3450 times 8. Let's do it in two easy parts: 3000 times 8 is 24000, and 450 times 8 is 3600.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "3000 × 8 = 24000"
+     },
+     {
+      "op": "write",
+      "id": "p2",
+      "text": "450 × 8 = 3600"
+     }
+    ]
+   },
+   {
+    "say": "Put the two parts together. 24000 plus 3600 makes 27600.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "24000 + 3600 = 27600"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "27600 g",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "27600 g"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The plan to remember: change everything into the small unit first, then multiply."
+   }
+  ]
+ },
+ "G4_C_UNITS_032": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "There are 4 jugs of juice, and each is 3 litres 350 millilitres. We want the total in millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4 jugs, each 3 litres 350 ml. Total in ml?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Each amount mixes two units. What is a good first step?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "change one into millilitres",
+      "add 3 and 350",
+      "multiply 350 by 4"
+     ],
+     "answer": 0,
+     "ifNot": "Change one of them into millilitres first. Then everything is in one unit."
+    }
+   },
+   {
+    "say": "1 litre is 1000 millilitres. So 3 litres is 3000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 litre = 1000 ml",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "3 × 1000 = 3000"
+     }
+    ]
+   },
+   {
+    "say": "Now add on the 350. One of them is 3350 millilitres. Careful: that is only one, and there are 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "3000 + 350 = 3350"
+     }
+    ]
+   },
+   {
+    "say": "So we need 3350 times 4. Let's do it in two easy parts: 3000 times 4 is 12000, and 350 times 4 is 1400.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "3000 × 4 = 12000"
+     },
+     {
+      "op": "write",
+      "id": "p2",
+      "text": "350 × 4 = 1400"
+     }
+    ]
+   },
+   {
+    "say": "Put the two parts together. 12000 plus 1400 makes 13400.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "12000 + 1400 = 13400"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "13400 ml",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "13400 ml"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The plan to remember: change everything into the small unit first, then multiply."
+   }
+  ]
+ },
+ "G4_C_UNITS_033": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "There are 9 sacks of potatoes, and each is 5 kilograms 250 grams. We want the total in grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "9 sacks, each 5 kg 250 g. Total in grams?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Each amount mixes two units. What is a good first step?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiply 250 by 9",
+      "change one into grams",
+      "add 5 and 250"
+     ],
+     "answer": 1,
+     "ifNot": "Change one of them into grams first. Then everything is in one unit."
+    }
+   },
+   {
+    "say": "1 kilogram is 1000 grams. So 5 kilograms is 5000 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 kg = 1000 g",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "5 × 1000 = 5000"
+     }
+    ]
+   },
+   {
+    "say": "Now add on the 250. One of them is 5250 grams. Careful: that is only one, and there are 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "5000 + 250 = 5250"
+     }
+    ]
+   },
+   {
+    "say": "So we need 5250 times 9. Let's do it in two easy parts: 5000 times 9 is 45000, and 250 times 9 is 2250.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "5000 × 9 = 45000"
+     },
+     {
+      "op": "write",
+      "id": "p2",
+      "text": "250 × 9 = 2250"
+     }
+    ]
+   },
+   {
+    "say": "Put the two parts together. 45000 plus 2250 makes 47250.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "45000 + 2250 = 47250"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "47250 g",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "47250 g"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The plan to remember: change everything into the small unit first, then multiply."
+   }
+  ]
+ },
+ "G4_C_UNITS_034": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "There are 6 jugs of juice, and each is 1 litres 350 millilitres. We want the total in millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6 jugs, each 1 litres 350 ml. Total in ml?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Each amount mixes two units. What is a good first step?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add 1 and 350",
+      "multiply 350 by 6",
+      "change one into millilitres"
+     ],
+     "answer": 2,
+     "ifNot": "Change one of them into millilitres first. Then everything is in one unit."
+    }
+   },
+   {
+    "say": "1 litre is 1000 millilitres. So 1 litre is 1000 millilitres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 litre = 1000 ml",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "1 × 1000 = 1000"
+     }
+    ]
+   },
+   {
+    "say": "Now add on the 350. One of them is 1350 millilitres. Careful: that is only one, and there are 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "1000 + 350 = 1350"
+     }
+    ]
+   },
+   {
+    "say": "So we need 1350 times 6. Let's do it in two easy parts: 1000 times 6 is 6000, and 350 times 6 is 2100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "1000 × 6 = 6000"
+     },
+     {
+      "op": "write",
+      "id": "p2",
+      "text": "350 × 6 = 2100"
+     }
+    ]
+   },
+   {
+    "say": "Put the two parts together. 6000 plus 2100 makes 8100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s",
+      "text": "6000 + 2100 = 8100"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "8100 ml",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "8100 ml"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The plan to remember: change everything into the small unit first, then multiply."
+   }
+  ]
+ },
+ "G4_C_UNITS_035": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "An empty basket weighs 600 grams. With 12 equal mangoes in it, it weighs 4 kilograms 800 grams. What does one weigh?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Basket 600 g. With 12 mangoes: 4 kg 800 g.",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "1 = ? g",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First make it all grams. 4 kilograms is 4000 grams, and 800 more makes 4800 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 kg = 1000 g",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "4000 + 800 = 4800"
+     }
+    ]
+   },
+   {
+    "say": "Is 4800 grams the weight of the mangoes?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, the basket is in it",
+      "yes",
+      "no, add the basket"
+     ],
+     "answer": 0,
+     "ifNot": "The 4800 grams include the basket itself. Take it away first."
+    }
+   },
+   {
+    "say": "Take the basket away. 4800 minus 600 is 4200 grams. That is the 12 mangoes alone.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "4800 − 600 = 4200"
+     }
+    ]
+   },
+   {
+    "say": "Now share 4200 among 12. 4200 divided by 12 is 350.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "4200 ÷ 12 = 350"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "350 g",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "350 g"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 12 times 350 is 4200, and the basket's 600 makes 4800. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "12 × 350 = 4200"
+     },
+     {
+      "op": "write",
+      "id": "k2",
+      "text": "4200 + 600 = 4800"
+     }
+    ]
+   },
+   {
+    "say": "When something is weighed in a container, take the container away first."
+   }
+  ]
+ },
+ "G4_C_UNITS_036": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "An empty crate weighs 500 grams. With 7 equal melons in it, it weighs 3 kilograms 650 grams. What does one weigh?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Crate 500 g. With 7 melons: 3 kg 650 g.",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "1 = ? g",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First make it all grams. 3 kilograms is 3000 grams, and 650 more makes 3650 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 kg = 1000 g",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "3000 + 650 = 3650"
+     }
+    ]
+   },
+   {
+    "say": "Is 3650 grams the weight of the melons?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, add the crate",
+      "no, the crate is in it",
+      "yes"
+     ],
+     "answer": 1,
+     "ifNot": "The 3650 grams include the crate itself. Take it away first."
+    }
+   },
+   {
+    "say": "Take the crate away. 3650 minus 500 is 3150 grams. That is the 7 melons alone.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "3650 − 500 = 3150"
+     }
+    ]
+   },
+   {
+    "say": "Now share 3150 among 7. 3150 divided by 7 is 450.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "3150 ÷ 7 = 450"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "450 g",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "450 g"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 7 times 450 is 3150, and the crate's 500 makes 3650. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "7 × 450 = 3150"
+     },
+     {
+      "op": "write",
+      "id": "k2",
+      "text": "3150 + 500 = 3650"
+     }
+    ]
+   },
+   {
+    "say": "When something is weighed in a container, take the container away first."
+   }
+  ]
+ },
+ "G4_C_UNITS_037": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "An empty basket weighs 600 grams. With 9 equal mangoes in it, it weighs 4 kilograms 650 grams. What does one weigh?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Basket 600 g. With 9 mangoes: 4 kg 650 g.",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "1 = ? g",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First make it all grams. 4 kilograms is 4000 grams, and 650 more makes 4650 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 kg = 1000 g",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "4000 + 650 = 4650"
+     }
+    ]
+   },
+   {
+    "say": "Is 4650 grams the weight of the mangoes?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, add the basket",
+      "no, the basket is in it",
+      "yes"
+     ],
+     "answer": 1,
+     "ifNot": "The 4650 grams include the basket itself. Take it away first."
+    }
+   },
+   {
+    "say": "Take the basket away. 4650 minus 600 is 4050 grams. That is the 9 mangoes alone.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "4650 − 600 = 4050"
+     }
+    ]
+   },
+   {
+    "say": "Now share 4050 among 9. 4050 divided by 9 is 450.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "4050 ÷ 9 = 450"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "450 g",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "450 g"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 9 times 450 is 4050, and the basket's 600 makes 4650. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "9 × 450 = 4050"
+     },
+     {
+      "op": "write",
+      "id": "k2",
+      "text": "4050 + 600 = 4650"
+     }
+    ]
+   },
+   {
+    "say": "When something is weighed in a container, take the container away first."
+   }
+  ]
+ },
+ "G4_C_UNITS_038": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "An empty crate weighs 400 grams. With 10 equal melons in it, it weighs 2 kilograms 900 grams. What does one weigh?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Crate 400 g. With 10 melons: 2 kg 900 g.",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "1 = ? g",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First make it all grams. 2 kilograms is 2000 grams, and 900 more makes 2900 grams.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 kg = 1000 g",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "2000 + 900 = 2900"
+     }
+    ]
+   },
+   {
+    "say": "Is 2900 grams the weight of the melons?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, add the crate",
+      "no, the crate is in it",
+      "yes"
+     ],
+     "answer": 1,
+     "ifNot": "The 2900 grams include the crate itself. Take it away first."
+    }
+   },
+   {
+    "say": "Take the crate away. 2900 minus 400 is 2500 grams. That is the 10 melons alone.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "2900 − 400 = 2500"
+     }
+    ]
+   },
+   {
+    "say": "Now share 2500 among 10. 2500 divided by 10 is 250.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "2500 ÷ 10 = 250"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "250 g",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "250 g"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 10 times 250 is 2500, and the crate's 400 makes 2900. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "k",
+      "text": "10 × 250 = 2500"
+     },
+     {
+      "op": "write",
+      "id": "k2",
+      "text": "2500 + 400 = 2900"
+     }
+    ]
+   },
+   {
+    "say": "When something is weighed in a container, take the container away first."
+   }
+  ]
+ },
+ "G4_C_UNITS_039": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "100 sheets make a pile 2 centimetres thick. The big stack is 1 metre 12 centimetres thick. How many sheets?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "100 sheets = 2 cm thick",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Stack: 1 m 12 cm. How many sheets?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, make the stack all centimetres. 1 metre is 100 centimetres, so the stack is 100 plus 12, which is 112 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 m = 100 cm",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "100 + 12 = 112"
+     }
+    ]
+   },
+   {
+    "say": "Now, 100 sheets fill 2 centimetres. So how many sheets fit in just 1 centimetre?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100",
+      "200",
+      "50"
+     ],
+     "answer": 2,
+     "ifNot": "Share the 100 sheets over 2 centimetres: 100 divided by 2."
+    }
+   },
+   {
+    "say": "100 divided by 2 is 50. So every centimetre holds 50 sheets.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "100 ÷ 2 = 50"
+     }
+    ]
+   },
+   {
+    "say": "The stack is 112 centimetres thick, so we need 112 times 50. That is 5600.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "112 × 50 = 5600"
+     }
+    ]
+   },
+   {
+    "say": "So there are 5600 sheets in the stack.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "5600 sheets",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "5600"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The plan: find how many fit in 1 centimetre, then multiply by the number of centimetres."
+   }
+  ]
+ },
+ "G4_C_UNITS_040": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "200 sheets make a pile 4 centimetres thick. The big stack is 1 metre 44 centimetres thick. How many sheets?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "200 sheets = 4 cm thick",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Stack: 1 m 44 cm. How many sheets?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, make the stack all centimetres. 1 metre is 100 centimetres, so the stack is 100 plus 44, which is 144 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 m = 100 cm",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "100 + 44 = 144"
+     }
+    ]
+   },
+   {
+    "say": "Now, 200 sheets fill 4 centimetres. So how many sheets fit in just 1 centimetre?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "200",
+      "800",
+      "50"
+     ],
+     "answer": 2,
+     "ifNot": "Share the 200 sheets over 4 centimetres: 200 divided by 4."
+    }
+   },
+   {
+    "say": "200 divided by 4 is 50. So every centimetre holds 50 sheets.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "200 ÷ 4 = 50"
+     }
+    ]
+   },
+   {
+    "say": "The stack is 144 centimetres thick, so we need 144 times 50. That is 7200.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "144 × 50 = 7200"
+     }
+    ]
+   },
+   {
+    "say": "So there are 7200 sheets in the stack.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7200 sheets",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "7200"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The plan: find how many fit in 1 centimetre, then multiply by the number of centimetres."
+   }
+  ]
+ },
+ "G4_C_UNITS_041": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "250 sheets make a pile 2 centimetres thick. The big stack is 1 metre 18 centimetres thick. How many sheets?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "250 sheets = 2 cm thick",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Stack: 1 m 18 cm. How many sheets?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, make the stack all centimetres. 1 metre is 100 centimetres, so the stack is 100 plus 18, which is 118 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "f",
+      "text": "1 m = 100 cm",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "a",
+      "text": "100 + 18 = 118"
+     }
+    ]
+   },
+   {
+    "say": "Now, 250 sheets fill 2 centimetres. So how many sheets fit in just 1 centimetre?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "500",
+      "125",
+      "250"
+     ],
+     "answer": 1,
+     "ifNot": "Share the 250 sheets over 2 centimetres: 250 divided by 2."
+    }
+   },
+   {
+    "say": "250 divided by 2 is 125. So every centimetre holds 125 sheets.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b",
+      "text": "250 ÷ 2 = 125"
+     }
+    ]
+   },
+   {
+    "say": "The stack is 118 centimetres thick, so we need 118 times 125. That is 14750.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "118 × 125 = 14750"
+     }
+    ]
+   },
+   {
+    "say": "So there are 14750 sheets in the stack.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "14750 sheets",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "14750"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The plan: find how many fit in 1 centimetre, then multiply by the number of centimetres."
+   }
+  ]
+ }
+}

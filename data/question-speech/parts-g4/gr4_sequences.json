@@ -540,6 +540,824 @@
    "The 1st number of the pattern is 7."
   ]
  },
+ "G4_C_SEQUENCES_001": {
+  "q": "Find the next number in the series: 51, 57, 63, 69, 75,?",
+  "options": [
+   "81",
+   "87",
+   "69",
+   "91"
+  ],
+  "hints": [
+   "Find the jump between neighbours. Is it the same every time?",
+   "57 minus 51 is the jump. Check it on another pair too.",
+   "A similar one: 12, 19, 26, 33 goes up by 7 each time, so next is 40."
+  ],
+  "steps": [
+   "The jump: 57 minus 51 equals 6, and 63 minus 57 equals 6. The series goes up by 6 each time.",
+   "Next number: 75 plus 6 equals 81."
+  ]
+ },
+ "G4_C_SEQUENCES_002": {
+  "q": "What comes next? 559, 620, 681, 742, 803, blank",
+  "options": [
+   "925",
+   "864",
+   "742",
+   "874"
+  ],
+  "hints": [
+   "Find the jump between neighbours. Is it the same every time?",
+   "620 minus 559 is the jump. Check it on another pair too.",
+   "A similar one: 12, 19, 26, 33 goes up by 7 each time, so next is 40."
+  ],
+  "steps": [
+   "The jump: 620 minus 559 equals 61, and 681 minus 620 equals 61. The series goes up by 61 each time.",
+   "Next number: 803 plus 61 equals 864."
+  ]
+ },
+ "G4_C_SEQUENCES_003": {
+  "q": "Which number comes next in the series 123, 107, 91, 75, 59,...?",
+  "options": [
+   "27",
+   "75",
+   "43",
+   "33"
+  ],
+  "hints": [
+   "Find the jump between neighbours. Is it the same every time?",
+   "123 minus 107 is the jump. Check it on another pair too.",
+   "A similar one: 12, 19, 26, 33 goes up by 7 each time, so next is 40."
+  ],
+  "steps": [
+   "The jump: 123 minus 107 equals 16, and 107 minus 91 equals 16. The series goes down by 16 each time.",
+   "Next number: 59 minus 16 equals 43."
+  ]
+ },
+ "G4_C_SEQUENCES_004": {
+  "q": "Which number comes next in the series 280, 336, 392, 448, 504,...?",
+  "options": [
+   "616",
+   "448",
+   "570",
+   "560"
+  ],
+  "hints": [
+   "Find the jump between neighbours. Is it the same every time?",
+   "336 minus 280 is the jump. Check it on another pair too.",
+   "A similar one: 12, 19, 26, 33 goes up by 7 each time, so next is 40."
+  ],
+  "steps": [
+   "The jump: 336 minus 280 equals 56, and 392 minus 336 equals 56. The series goes up by 56 each time.",
+   "Next number: 504 plus 56 equals 560."
+  ]
+ },
+ "G4_C_SEQUENCES_005": {
+  "q": "Series: 98, 110, 125, 143, 164, A. Find A.",
+  "options": [
+   "188",
+   "185",
+   "191",
+   "167"
+  ],
+  "hints": [
+   "The jumps are not all the same. Look at the jumps themselves.",
+   "The jumps are 12, 15, 18, 21. How do they change?",
+   "A similar one: 2, 3, 5, 8, 12 has jumps 1, 2, 3, 4, so next is 12 plus 5 equals 17."
+  ],
+  "steps": [
+   "The jumps are 12, 15, 18, 21. Each one is 3 more than the one before.",
+   "So the next jump is 24.",
+   "Next number: 164 plus 24 equals 188."
+  ]
+ },
+ "G4_C_SEQUENCES_006": {
+  "q": "Series: 154, 151, 146, 139, 130,?. Find?.",
+  "options": [
+   "121",
+   "119",
+   "117",
+   "128"
+  ],
+  "hints": [
+   "The drops are not all the same. Look at the drops themselves.",
+   "The drops are 3, 5, 7, 9. How do they change?",
+   "A similar one: 2, 3, 5, 8, 12 has jumps 1, 2, 3, 4, so next is 12 plus 5 equals 17."
+  ],
+  "steps": [
+   "The drops are 3, 5, 7, 9. Each one is 2 more than the one before.",
+   "So the next drop is 11.",
+   "Next number: 130 minus 11 equals 119."
+  ]
+ },
+ "G4_C_SEQUENCES_007": {
+  "q": "What number comes in place of A? 256, 279, 298, 313, 324, A",
+  "options": [
+   "335",
+   "327",
+   "320",
+   "331"
+  ],
+  "hints": [
+   "The jumps are not all the same. Look at the jumps themselves.",
+   "The jumps are 23, 19, 15, 11. How do they change?",
+   "A similar one: 2, 3, 5, 8, 12 has jumps 1, 2, 3, 4, so next is 12 plus 5 equals 17."
+  ],
+  "steps": [
+   "The jumps are 23, 19, 15, 11. Each one is 4 less than the one before.",
+   "So the next jump is 7.",
+   "Next number: 324 plus 7 equals 331."
+  ]
+ },
+ "G4_C_SEQUENCES_008": {
+  "q": "Series: 274, 282, 292, 304, 318,?. Find?.",
+  "options": [
+   "332",
+   "336",
+   "334",
+   "320"
+  ],
+  "hints": [
+   "The jumps are not all the same. Look at the jumps themselves.",
+   "The jumps are 8, 10, 12, 14. How do they change?",
+   "A similar one: 2, 3, 5, 8, 12 has jumps 1, 2, 3, 4, so next is 12 plus 5 equals 17."
+  ],
+  "steps": [
+   "The jumps are 8, 10, 12, 14. Each one is 2 more than the one before.",
+   "So the next jump is 16.",
+   "Next number: 318 plus 16 equals 334."
+  ]
+ },
+ "G4_C_SEQUENCES_009": {
+  "q": "Find the next number: 192, 184, 173, 159, 142, star",
+  "options": [
+   "125",
+   "122",
+   "119",
+   "139"
+  ],
+  "hints": [
+   "The drops are not all the same. Look at the drops themselves.",
+   "The drops are 8, 11, 14, 17. How do they change?",
+   "A similar one: 2, 3, 5, 8, 12 has jumps 1, 2, 3, 4, so next is 12 plus 5 equals 17."
+  ],
+  "steps": [
+   "The drops are 8, 11, 14, 17. Each one is 3 more than the one before.",
+   "So the next drop is 20.",
+   "Next number: 142 minus 20 equals 122."
+  ]
+ },
+ "G4_C_SEQUENCES_010": {
+  "q": "Find the next number: 542, 552, 568, 590, 618, star",
+  "options": [
+   "652",
+   "646",
+   "658",
+   "624"
+  ],
+  "hints": [
+   "The jumps are not all the same. Look at the jumps themselves.",
+   "The jumps are 10, 16, 22, 28. How do they change?",
+   "A similar one: 2, 3, 5, 8, 12 has jumps 1, 2, 3, 4, so next is 12 plus 5 equals 17."
+  ],
+  "steps": [
+   "The jumps are 10, 16, 22, 28. Each one is 6 more than the one before.",
+   "So the next jump is 34.",
+   "Next number: 618 plus 34 equals 652."
+  ]
+ },
+ "G4_C_SEQUENCES_011": {
+  "q": "What number comes in place of star? 231, 262, 286, 303, 313, star",
+  "options": [
+   "323",
+   "309",
+   "316",
+   "306"
+  ],
+  "hints": [
+   "The jumps are not all the same. Look at the jumps themselves.",
+   "The jumps are 31, 24, 17, 10. How do they change?",
+   "A similar one: 2, 3, 5, 8, 12 has jumps 1, 2, 3, 4, so next is 12 plus 5 equals 17."
+  ],
+  "steps": [
+   "The jumps are 31, 24, 17, 10. Each one is 7 less than the one before.",
+   "So the next jump is 3.",
+   "Next number: 313 plus 3 equals 316."
+  ]
+ },
+ "G4_C_SEQUENCES_012": {
+  "q": "Find the 23rd number of the series: 39, 47, 55, 63, 71,...",
+  "options": [
+   "223",
+   "176",
+   "207",
+   "215"
+  ],
+  "hints": [
+   "Find the jump. How many jumps take you from the 1st number to the 23rd?",
+   "There is 1 fewer jump than 23. Multiply the jumps, then add the 1st number.",
+   "A similar one: 5, 8, 11,... has 9 jumps of 3 to reach the 10th term, so 5 plus 27 equals 32."
+  ],
+  "steps": [
+   "The jump is 8 each time 47 minus 39 equals 8.",
+   "From the 1st to the 23rd number: 23 minus 1 equals 22 jumps, covering 22 times 8 equals 176.",
+   "23rd number: 39 plus 176 equals 215."
+  ]
+ },
+ "G4_C_SEQUENCES_013": {
+  "q": "What is the 38th number in the series 5, 17, 29, 41, 53,...?",
+  "options": [
+   "461",
+   "444",
+   "449",
+   "437"
+  ],
+  "hints": [
+   "Find the jump. How many jumps take you from the 1st number to the 38th?",
+   "There is 1 fewer jump than 38. Multiply the jumps, then add the 1st number.",
+   "A similar one: 5, 8, 11,... has 9 jumps of 3 to reach the 10th term, so 5 plus 27 equals 32."
+  ],
+  "steps": [
+   "The jump is 12 each time 17 minus 5 equals 12.",
+   "From the 1st to the 38th number: 38 minus 1 equals 37 jumps, covering 37 times 12 equals 444.",
+   "38th number: 5 plus 444 equals 449."
+  ]
+ },
+ "G4_C_SEQUENCES_014": {
+  "q": "What is the 17th term in the series 38, 43, 48, 53, 58,...?",
+  "options": [
+   "118",
+   "123",
+   "80",
+   "113"
+  ],
+  "hints": [
+   "Find the jump. How many jumps take you from the 1st term to the 17th?",
+   "There is 1 fewer jump than 17. Multiply the jumps, then add the 1st term.",
+   "A similar one: 5, 8, 11,... has 9 jumps of 3 to reach the 10th term, so 5 plus 27 equals 32."
+  ],
+  "steps": [
+   "The jump is 5 each time 43 minus 38 equals 5.",
+   "From the 1st to the 17th term: 17 minus 1 equals 16 jumps, covering 16 times 5 equals 80.",
+   "17th term: 38 plus 80 equals 118."
+  ]
+ },
+ "G4_C_SEQUENCES_015": {
+  "q": "What is the 48th term in the series 703, 689, 675, 661, 647,...?",
+  "options": [
+   "31",
+   "45",
+   "658",
+   "59"
+  ],
+  "hints": [
+   "Find the jump. How many jumps take you from the 1st term to the 48th?",
+   "There is 1 fewer jump than 48. Multiply the jumps, then take them from the 1st term.",
+   "A similar one: 5, 8, 11,... has 9 jumps of 3 to reach the 10th term, so 5 plus 27 equals 32."
+  ],
+  "steps": [
+   "The jump is 14 each time 703 minus 689 equals 14.",
+   "From the 1st to the 48th term: 48 minus 1 equals 47 jumps, covering 47 times 14 equals 658.",
+   "48th term: 703 minus 658 equals 45."
+  ]
+ },
+ "G4_C_SEQUENCES_016": {
+  "q": "Find the 46th term of the series: 12, 33, 54, 75, 96,...",
+  "options": [
+   "978",
+   "945",
+   "936",
+   "957"
+  ],
+  "hints": [
+   "Find the jump. How many jumps take you from the 1st term to the 46th?",
+   "There is 1 fewer jump than 46. Multiply the jumps, then add the 1st term.",
+   "A similar one: 5, 8, 11,... has 9 jumps of 3 to reach the 10th term, so 5 plus 27 equals 32."
+  ],
+  "steps": [
+   "The jump is 21 each time 33 minus 12 equals 21.",
+   "From the 1st to the 46th term: 46 minus 1 equals 45 jumps, covering 45 times 21 equals 945.",
+   "46th term: 12 plus 945 equals 957."
+  ]
+ },
+ "G4_C_SEQUENCES_017": {
+  "q": "Find the 21st term of the series: 39, 45, 51, 57, 63,...",
+  "options": [
+   "165",
+   "120",
+   "159",
+   "153"
+  ],
+  "hints": [
+   "Find the jump. How many jumps take you from the 1st term to the 21st?",
+   "There is 1 fewer jump than 21. Multiply the jumps, then add the 1st term.",
+   "A similar one: 5, 8, 11,... has 9 jumps of 3 to reach the 10th term, so 5 plus 27 equals 32."
+  ],
+  "steps": [
+   "The jump is 6 each time 45 minus 39 equals 6.",
+   "From the 1st to the 21st term: 21 minus 1 equals 20 jumps, covering 20 times 6 equals 120.",
+   "21st term: 39 plus 120 equals 159."
+  ]
+ },
+ "G4_C_SEQUENCES_018": {
+  "q": "In the series 16, 39, 62, 85, 108,... what is the 47th term?",
+  "options": [
+   "1097",
+   "1058",
+   "1051",
+   "1074"
+  ],
+  "hints": [
+   "Find the jump. How many jumps take you from the 1st term to the 47th?",
+   "There is 1 fewer jump than 47. Multiply the jumps, then add the 1st term.",
+   "A similar one: 5, 8, 11,... has 9 jumps of 3 to reach the 10th term, so 5 plus 27 equals 32."
+  ],
+  "steps": [
+   "The jump is 23 each time 39 minus 16 equals 23.",
+   "From the 1st to the 47th term: 47 minus 1 equals 46 jumps, covering 46 times 23 equals 1058.",
+   "47th term: 16 plus 1058 equals 1074."
+  ]
+ },
+ "G4_C_SEQUENCES_019": {
+  "q": "What is the 9th number in the series 68, 87, 104, 119, 132,...?",
+  "options": [
+   "184",
+   "164",
+   "159",
+   "167"
+  ],
+  "hints": [
+   "The jumps are not equal. How do they change?",
+   "The jumps are 19, 17, 15, 13. Keep the pattern going, one term at a time.",
+   "A similar one: 1, 2, 4, 7, 11 has jumps 1, 2, 3, 4; the 7th term is 11 plus 5 plus 6 equals 22."
+  ],
+  "steps": [
+   "The jumps are 19, 17, 15, 13: each is 2 less than the one before.",
+   "The next jumps are 11, 9, 7, 5.",
+   "Walk on from 132 the 5th term: 143, 152, 159, 164.",
+   "So the 9th term is 164."
+  ]
+ },
+ "G4_C_SEQUENCES_020": {
+  "q": "Find the 9th term of the series: 31, 35, 40, 46, 53,...",
+  "options": [
+   "91",
+   "81",
+   "80",
+   "103"
+  ],
+  "hints": [
+   "The jumps are not equal. How do they change?",
+   "The jumps are 4, 5, 6, 7. Keep the pattern going, one term at a time.",
+   "A similar one: 1, 2, 4, 7, 11 has jumps 1, 2, 3, 4; the 7th term is 11 plus 5 plus 6 equals 22."
+  ],
+  "steps": [
+   "The jumps are 4, 5, 6, 7: each is 1 more than the one before.",
+   "The next jumps are 8, 9, 10, 11.",
+   "Walk on from 53 the 5th term: 61, 70, 80, 91.",
+   "So the 9th term is 91."
+  ]
+ },
+ "G4_C_SEQUENCES_021": {
+  "q": "What is the 10th number in the series 32, 44, 55, 65, 74,...?",
+  "options": [
+   "119",
+   "100",
+   "107",
+   "104"
+  ],
+  "hints": [
+   "The jumps are not equal. How do they change?",
+   "The jumps are 12, 11, 10, 9. Keep the pattern going, one term at a time.",
+   "A similar one: 1, 2, 4, 7, 11 has jumps 1, 2, 3, 4; the 7th term is 11 plus 5 plus 6 equals 22."
+  ],
+  "steps": [
+   "The jumps are 12, 11, 10, 9: each is 1 less than the one before.",
+   "The next jumps are 8, 7, 6, 5, 4.",
+   "Walk on from 74 the 5th term: 82, 89, 95, 100, 104.",
+   "So the 10th term is 104."
+  ]
+ },
+ "G4_C_SEQUENCES_022": {
+  "q": "What is the 10th number in the series 25, 32, 41, 52, 65,...?",
+  "options": [
+   "130",
+   "160",
+   "137",
+   "185"
+  ],
+  "hints": [
+   "The jumps are not equal. How do they change?",
+   "The jumps are 7, 9, 11, 13. Keep the pattern going, one term at a time.",
+   "A similar one: 1, 2, 4, 7, 11 has jumps 1, 2, 3, 4; the 7th term is 11 plus 5 plus 6 equals 22."
+  ],
+  "steps": [
+   "The jumps are 7, 9, 11, 13: each is 2 more than the one before.",
+   "The next jumps are 15, 17, 19, 21, 23.",
+   "Walk on from 65 the 5th term: 80, 97, 116, 137, 160.",
+   "So the 10th term is 160."
+  ]
+ },
+ "G4_C_SEQUENCES_023": {
+  "q": "Find the 10th term of the series: 32, 48, 63, 77, 90,...",
+  "options": [
+   "155",
+   "132",
+   "140",
+   "147"
+  ],
+  "hints": [
+   "The jumps are not equal. How do they change?",
+   "The jumps are 16, 15, 14, 13. Keep the pattern going, one term at a time.",
+   "A similar one: 1, 2, 4, 7, 11 has jumps 1, 2, 3, 4; the 7th term is 11 plus 5 plus 6 equals 22."
+  ],
+  "steps": [
+   "The jumps are 16, 15, 14, 13: each is 1 less than the one before.",
+   "The next jumps are 12, 11, 10, 9, 8.",
+   "Walk on from 90 the 5th term: 102, 113, 123, 132, 140.",
+   "So the 10th term is 140."
+  ]
+ },
+ "G4_C_SEQUENCES_024": {
+  "q": "What number should replace? in the series 23, 31, 41, 53,?, 83, 101?",
+  "options": [
+   "67",
+   "65",
+   "69",
+   "71"
+  ],
+  "hints": [
+   "Find the jumps you can see. Are they growing?",
+   "The jumps are 8, 10, 12. What comes next?",
+   "A similar one: 1, 3, 6, 10,?, 21 has jumps 2, 3, 4, so? equals 10 plus 5 equals 15."
+  ],
+  "steps": [
+   "The jumps are 8, 10, 12: each is 2 more than the one before.",
+   "The next jump is 14, so the missing number is 53 plus 14 equals 67.",
+   "Check: 67 plus 16 equals 83 and 83 plus 18 equals 101."
+  ]
+ },
+ "G4_C_SEQUENCES_025": {
+  "q": "Find the missing number: 1048, 993, 938, blank, 828, 773",
+  "options": [
+   "828",
+   "883",
+   "993",
+   "873"
+  ],
+  "hints": [
+   "Find the jump from two neighbours you can see.",
+   "Check the jump on a second pair, then make one jump from 938.",
+   "A similar one: 120, 135, blank, 165 has jumps of 15, so blank equals 150."
+  ],
+  "steps": [
+   "The jump: 1048 minus 993 equals 55, and 828 minus 773 equals 55.",
+   "Missing number: 938 minus 55 equals 883.",
+   "Check: 883 minus 55 equals 828, the next number in the list."
+  ]
+ },
+ "G4_C_SEQUENCES_026": {
+  "q": "What number should replace? in the series 7, 10, 17, 28,?, 62, 85?",
+  "options": [
+   "39",
+   "47",
+   "51",
+   "43"
+  ],
+  "hints": [
+   "Find the jumps you can see. Are they growing?",
+   "The jumps are 3, 7, 11. What comes next?",
+   "A similar one: 1, 3, 6, 10,?, 21 has jumps 2, 3, 4, so? equals 10 plus 5 equals 15."
+  ],
+  "steps": [
+   "The jumps are 3, 7, 11: each is 4 more than the one before.",
+   "The next jump is 15, so the missing number is 28 plus 15 equals 43.",
+   "Check: 43 plus 19 equals 62 and 62 plus 23 equals 85."
+  ]
+ },
+ "G4_C_SEQUENCES_027": {
+  "q": "Which number goes in star? 391, 436, 481, star, 571, 616",
+  "options": [
+   "571",
+   "436",
+   "526",
+   "536"
+  ],
+  "hints": [
+   "Find the jump from two neighbours you can see.",
+   "Check the jump on a second pair, then make one jump from 481.",
+   "A similar one: 120, 135, blank, 165 has jumps of 15, so blank equals 150."
+  ],
+  "steps": [
+   "The jump: 436 minus 391 equals 45, and 616 minus 571 equals 45.",
+   "Missing number: 481 plus 45 equals 526.",
+   "Check: 526 plus 45 equals 571, the next number in the list."
+  ]
+ },
+ "G4_C_SEQUENCES_028": {
+  "q": "Which number goes in star? 41, 52, 66, 83, star, 126, 152",
+  "options": [
+   "103",
+   "100",
+   "106",
+   "109"
+  ],
+  "hints": [
+   "Find the jumps you can see. Are they growing?",
+   "The jumps are 11, 14, 17. What comes next?",
+   "A similar one: 1, 3, 6, 10,?, 21 has jumps 2, 3, 4, so? equals 10 plus 5 equals 15."
+  ],
+  "steps": [
+   "The jumps are 11, 14, 17: each is 3 more than the one before.",
+   "The next jump is 20, so the missing number is 83 plus 20 equals 103.",
+   "Check: 103 plus 23 equals 126 and 126 plus 26 equals 152."
+  ]
+ },
+ "G4_C_SEQUENCES_029": {
+  "q": "Find the missing number: 631, 605,?, 553, 527, 501",
+  "options": [
+   "553",
+   "631",
+   "579",
+   "569"
+  ],
+  "hints": [
+   "Find the jump from two neighbours you can see.",
+   "Check the jump on a second pair, then make one jump from 605.",
+   "A similar one: 120, 135, blank, 165 has jumps of 15, so blank equals 150."
+  ],
+  "steps": [
+   "The jump: 631 minus 605 equals 26, and 553 minus 527 equals 26.",
+   "Missing number: 605 minus 26 equals 579.",
+   "Check: 579 minus 26 equals 553, the next number in the list."
+  ]
+ },
+ "G4_C_SEQUENCES_030": {
+  "q": "Find the sum of the first 12 odd numbers.",
+  "options": [
+   "156",
+   "144",
+   "529",
+   "132"
+  ],
+  "hints": [
+   "Start small: 1 plus 3, then 1 plus 3 plus 5. What do you notice?",
+   "The sum of the first few odd numbers is the count times itself.",
+   "A similar one: 1 plus 3 plus 5 plus 7 plus 9 is 5 numbers, so the sum is 5 times 5 equals 25."
+  ],
+  "steps": [
+   "1 plus 3 equals 4 equals 2 times 2 and 1 plus 3 plus 5 equals 9 equals 3 times 3: the sum is the count times itself.",
+   "There are 12 odd numbers the last is 23.",
+   "Sum equals 12 times 12 equals 144."
+  ]
+ },
+ "G4_C_SEQUENCES_031": {
+  "q": "Find the sum: 5 plus 10 plus 15 plus... plus 60",
+  "options": [
+   "780",
+   "325",
+   "455",
+   "390"
+  ],
+  "hints": [
+   "First count how many numbers there are. Then pair the first with the last.",
+   "60 minus 5 equals 55, and 55 divided by 5 equals 11 jumps, so there is 1 more number than jumps.",
+   "A similar one: 2 plus 4 plus 6 plus 8 plus 10 plus 12 is 6 numbers, 3 pairs of 14, so 42."
+  ],
+  "steps": [
+   "Count: 60 minus 5 equals 55, 55 divided by 5 equals 11 jumps, so 12 numbers.",
+   "Pair the ends: 5 plus 60 equals 65. 12 numbers make 6 pairs.",
+   "Sum equals 6 times 65 equals 390."
+  ]
+ },
+ "G4_C_SEQUENCES_032": {
+  "q": "Add up the series 16, 22, 28,..., 130.",
+  "options": [
+   "1460",
+   "2920",
+   "1387",
+   "1606"
+  ],
+  "hints": [
+   "First count how many numbers there are. Then pair the first with the last.",
+   "130 minus 16 equals 114, and 114 divided by 6 equals 19 jumps, so there is 1 more number than jumps.",
+   "A similar one: 2 plus 4 plus 6 plus 8 plus 10 plus 12 is 6 numbers, 3 pairs of 14, so 42."
+  ],
+  "steps": [
+   "Count: 130 minus 16 equals 114, 114 divided by 6 equals 19 jumps, so 20 numbers.",
+   "Pair the ends: 16 plus 130 equals 146. 20 numbers make 10 pairs.",
+   "Sum equals 10 times 146 equals 1460."
+  ]
+ },
+ "G4_C_SEQUENCES_033": {
+  "q": "What is 1 plus 3 plus 5 plus... plus 41?",
+  "options": [
+   "462",
+   "1681",
+   "420",
+   "441"
+  ],
+  "hints": [
+   "Start small: 1 plus 3, then 1 plus 3 plus 5. What do you notice?",
+   "The sum of the first few odd numbers is the count times itself.",
+   "A similar one: 1 plus 3 plus 5 plus 7 plus 9 is 5 numbers, so the sum is 5 times 5 equals 25."
+  ],
+  "steps": [
+   "1 plus 3 equals 4 equals 2 times 2 and 1 plus 3 plus 5 equals 9 equals 3 times 3: the sum is the count times itself.",
+   "From 1 to 41 there are 41 plus 1 divided by 2 equals 21 odd numbers.",
+   "Sum equals 21 times 21 equals 441."
+  ]
+ },
+ "G4_C_SEQUENCES_034": {
+  "q": "Add up the series 6, 10, 14,..., 42.",
+  "options": [
+   "480",
+   "216",
+   "240",
+   "288"
+  ],
+  "hints": [
+   "First count how many numbers there are. Then pair the first with the last.",
+   "42 minus 6 equals 36, and 36 divided by 4 equals 9 jumps, so there is 1 more number than jumps.",
+   "A similar one: 2 plus 4 plus 6 plus 8 plus 10 plus 12 is 6 numbers, 3 pairs of 14, so 42."
+  ],
+  "steps": [
+   "Count: 42 minus 6 equals 36, 36 divided by 4 equals 9 jumps, so 10 numbers.",
+   "Pair the ends: 6 plus 42 equals 48. 10 numbers make 5 pairs.",
+   "Sum equals 5 times 48 equals 240."
+  ]
+ },
+ "G4_C_SEQUENCES_035": {
+  "q": "Find the sum: 8 plus 12 plus 16 plus... plus 84",
+  "options": [
+   "1840",
+   "920",
+   "874",
+   "1012"
+  ],
+  "hints": [
+   "First count how many numbers there are. Then pair the first with the last.",
+   "84 minus 8 equals 76, and 76 divided by 4 equals 19 jumps, so there is 1 more number than jumps.",
+   "A similar one: 2 plus 4 plus 6 plus 8 plus 10 plus 12 is 6 numbers, 3 pairs of 14, so 42."
+  ],
+  "steps": [
+   "Count: 84 minus 8 equals 76, 76 divided by 4 equals 19 jumps, so 20 numbers.",
+   "Pair the ends: 8 plus 84 equals 92. 20 numbers make 10 pairs.",
+   "Sum equals 10 times 92 equals 920."
+  ]
+ },
+ "G4_C_SEQUENCES_036": {
+  "q": "Find the next number: 6, 12, 24, 48, 96,?",
+  "options": [
+   "192",
+   "144",
+   "98",
+   "288"
+  ],
+  "hints": [
+   "The jumps keep changing. Try dividing a number by the one before it.",
+   "6 times? equals 12. Does the same rule work for the next pair?",
+   "A similar one: 5, 10, 20, 40 doubles each time, so next is 80."
+  ],
+  "steps": [
+   "The jumps 6, 12, 24, 48 are not equal, so try multiplying.",
+   "6 times 2 equals 12 and 12 times 2 equals 24: each number is 2 times the one before.",
+   "Next: 96 times 2 equals 192."
+  ]
+ },
+ "G4_C_SEQUENCES_037": {
+  "q": "What comes next in the pattern 4, 12, 36, 108, 324,...?",
+  "options": [
+   "540",
+   "327",
+   "1296",
+   "972"
+  ],
+  "hints": [
+   "The jumps keep changing. Try dividing a number by the one before it.",
+   "4 times? equals 12. Does the same rule work for the next pair?",
+   "A similar one: 5, 10, 20, 40 doubles each time, so next is 80."
+  ],
+  "steps": [
+   "The jumps 8, 24, 72, 216 are not equal, so try multiplying.",
+   "4 times 3 equals 12 and 12 times 3 equals 36: each number is 3 times the one before.",
+   "Next: 324 times 3 equals 972."
+  ]
+ },
+ "G4_C_SEQUENCES_038": {
+  "q": "Find the next number: 9, 36, 144, 576,?",
+  "options": [
+   "1008",
+   "580",
+   "2304",
+   "2880"
+  ],
+  "hints": [
+   "The jumps keep changing. Try dividing a number by the one before it.",
+   "9 times? equals 36. Does the same rule work for the next pair?",
+   "A similar one: 5, 10, 20, 40 doubles each time, so next is 80."
+  ],
+  "steps": [
+   "The jumps 27, 108, 432 are not equal, so try multiplying.",
+   "9 times 4 equals 36 and 36 times 4 equals 144: each number is 4 times the one before.",
+   "Next: 576 times 4 equals 2304."
+  ]
+ },
+ "G4_C_SEQUENCES_039": {
+  "q": "What comes next in the pattern 2, 10, 50, 250,...?",
+  "options": [
+   "1250",
+   "450",
+   "255",
+   "1500"
+  ],
+  "hints": [
+   "The jumps keep changing. Try dividing a number by the one before it.",
+   "2 times? equals 10. Does the same rule work for the next pair?",
+   "A similar one: 5, 10, 20, 40 doubles each time, so next is 80."
+  ],
+  "steps": [
+   "The jumps 8, 40, 200 are not equal, so try multiplying.",
+   "2 times 5 equals 10 and 10 times 5 equals 50: each number is 5 times the one before.",
+   "Next: 250 times 5 equals 1250."
+  ]
+ },
+ "G4_C_SEQUENCES_040": {
+  "q": "What comes next in the pattern 8, 24, 72, 216, 648,...?",
+  "options": [
+   "1080",
+   "1944",
+   "651",
+   "2592"
+  ],
+  "hints": [
+   "The jumps keep changing. Try dividing a number by the one before it.",
+   "8 times? equals 24. Does the same rule work for the next pair?",
+   "A similar one: 5, 10, 20, 40 doubles each time, so next is 80."
+  ],
+  "steps": [
+   "The jumps 16, 48, 144, 432 are not equal, so try multiplying.",
+   "8 times 3 equals 24 and 24 times 3 equals 72: each number is 3 times the one before.",
+   "Next: 648 times 3 equals 1944."
+  ]
+ },
+ "G4_C_SEQUENCES_041": {
+  "q": "How many numbers are there in the list 8, 17, 26,..., 359?",
+  "options": [
+   "39",
+   "41",
+   "40",
+   "38"
+  ],
+  "hints": [
+   "Find the jump. How far is it from the first number to the last?",
+   "Divide that distance by the jump to count the jumps. Then think: jumps or numbers?",
+   "A similar one: 5, 8, 11,..., 20 is 15 divided by 3 equals 5 jumps, so 6 numbers."
+  ],
+  "steps": [
+   "The jump is 9. From 8 to 359 is to 359 minus 8 equals 351.",
+   "351 divided by 9 equals 39 jumps.",
+   "There is 1 more number than jumps: 39 plus 1 equals 40."
+  ]
+ },
+ "G4_C_SEQUENCES_042": {
+  "q": "How many terms does the series 11, 16, 21,..., 266 have?",
+  "options": [
+   "52",
+   "51",
+   "53",
+   "50"
+  ],
+  "hints": [
+   "Find the jump. How far is it from the first number to the last?",
+   "Divide that distance by the jump to count the jumps. Then think: jumps or numbers?",
+   "A similar one: 5, 8, 11,..., 20 is 15 divided by 3 equals 5 jumps, so 6 numbers."
+  ],
+  "steps": [
+   "The jump is 5. From 11 to 266 is to 266 minus 11 equals 255.",
+   "255 divided by 5 equals 51 jumps.",
+   "There is 1 more number than jumps: 51 plus 1 equals 52."
+  ]
+ },
+ "G4_C_SEQUENCES_043": {
+  "q": "How many numbers are there in the list 15, 19, 23,..., 259?",
+  "options": [
+   "61",
+   "62",
+   "63",
+   "64"
+  ],
+  "hints": [
+   "Find the jump. How far is it from the first number to the last?",
+   "Divide that distance by the jump to count the jumps. Then think: jumps or numbers?",
+   "A similar one: 5, 8, 11,..., 20 is 15 divided by 3 equals 5 jumps, so 6 numbers."
+  ],
+  "steps": [
+   "The jump is 4. From 15 to 259 is to 259 minus 15 equals 244.",
+   "244 divided by 4 equals 61 jumps.",
+   "There is 1 more number than jumps: 61 plus 1 equals 62."
+  ]
+ },
  "PH3_EXT_G4_FP_2017_005_02_b": {
   "q": "Find the next number in the sequence: 20, 35, 50, 65, blank.",
   "options": [

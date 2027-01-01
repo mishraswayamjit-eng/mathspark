@@ -930,6 +930,443 @@
    "That pair comes from 12 and 30, so her uncle is 30 years old now."
   ]
  },
+ "G4_C_AGES_001": {
+  "q": "The ages of two friends add up to 43 years. What will their ages add up to after 9 years?",
+  "options": [
+   "52",
+   "61",
+   "25",
+   "43"
+  ],
+  "hints": [
+   "Every one of them grows older by 9 years.",
+   "There are 2 people, so the total changes by 9, 2 times.",
+   "A similar one: 3 children's ages add to 20; after 2 years they add to 20 plus 2 plus 2 plus 2 equals 26."
+  ],
+  "steps": [
+   "Each of the 2 ages goes up by 9.",
+   "Total change: 2 times 9 equals 18.",
+   "New total: 43 plus 9 plus 9 equals 61."
+  ]
+ },
+ "G4_C_AGES_002": {
+  "q": "The ages of three children add up to 81 years today. What did their ages add up to 6 years ago?",
+  "options": [
+   "75",
+   "99",
+   "63",
+   "69"
+  ],
+  "hints": [
+   "Every one of them grows younger by 6 years.",
+   "There are 3 people, so the total changes by 6, 3 times.",
+   "A similar one: 3 children's ages add to 20; after 2 years they add to 20 plus 2 plus 2 plus 2 equals 26."
+  ],
+  "steps": [
+   "Each of the 3 ages goes down by 6.",
+   "Total change: 3 times 6 equals 18.",
+   "New total: 81 minus 6 minus 6 minus 6 equals 63."
+  ]
+ },
+ "G4_C_AGES_003": {
+  "q": "The ages of four sisters add up to 129 years. What will their ages add up to after 9 years?",
+  "options": [
+   "165",
+   "138",
+   "93",
+   "156"
+  ],
+  "hints": [
+   "Every one of them grows older by 9 years.",
+   "There are 4 people, so the total changes by 9, 4 times.",
+   "A similar one: 3 children's ages add to 20; after 2 years they add to 20 plus 2 plus 2 plus 2 equals 26."
+  ],
+  "steps": [
+   "Each of the 4 ages goes up by 9.",
+   "Total change: 4 times 9 equals 36.",
+   "New total: 129 plus 9 plus 9 plus 9 plus 9 equals 165."
+  ]
+ },
+ "G4_C_AGES_004": {
+  "q": "The ages of three children add up to 93 years today. What did their ages add up to 4 years ago?",
+  "options": [
+   "89",
+   "105",
+   "85",
+   "81"
+  ],
+  "hints": [
+   "Every one of them grows younger by 4 years.",
+   "There are 3 people, so the total changes by 4, 3 times.",
+   "A similar one: 3 children's ages add to 20; after 2 years they add to 20 plus 2 plus 2 plus 2 equals 26."
+  ],
+  "steps": [
+   "Each of the 3 ages goes down by 4.",
+   "Total change: 3 times 4 equals 12.",
+   "New total: 93 minus 4 minus 4 minus 4 equals 81."
+  ]
+ },
+ "G4_C_AGES_005": {
+  "q": "A mother is 3 times as old as her daughter. Their ages add up to 56 years. How old is the daughter?",
+  "options": [
+   "17",
+   "14",
+   "42",
+   "53"
+  ],
+  "hints": [
+   "Think of the daughter's age as 1 block. The mother is 3 blocks.",
+   "How many blocks in all? Share 56 among them.",
+   "A similar one: father 3 times as old, sum 48 is to 4 blocks of 12, so the son is 12."
+  ],
+  "steps": [
+   "The daughter is 1 block, the mother 3 blocks: 3 plus 1 equals 4 blocks.",
+   "One block: 56 divided by 4 equals 14 years.",
+   "The daughter is 14."
+  ]
+ },
+ "G4_C_AGES_006": {
+  "q": "A mother is 4 times as old as her daughter. Their ages add up to 35 years. How old is the daughter?",
+  "options": [
+   "11",
+   "28",
+   "7",
+   "31"
+  ],
+  "hints": [
+   "Think of the daughter's age as 1 block. The mother is 4 blocks.",
+   "How many blocks in all? Share 35 among them.",
+   "A similar one: father 3 times as old, sum 48 is to 4 blocks of 12, so the son is 12."
+  ],
+  "steps": [
+   "The daughter is 1 block, the mother 4 blocks: 4 plus 1 equals 5 blocks.",
+   "One block: 35 divided by 5 equals 7 years.",
+   "The daughter is 7."
+  ]
+ },
+ "G4_C_AGES_007": {
+  "q": "A father is 5 times as old as his son. Their ages add up to 66 years. How old is the father?",
+  "options": [
+   "55",
+   "60",
+   "11",
+   "61"
+  ],
+  "hints": [
+   "Think of the son's age as 1 block. The father is 5 blocks.",
+   "How many blocks in all? Share 66 among them.",
+   "A similar one: father 3 times as old, sum 48 is to 4 blocks of 12, so the son is 12."
+  ],
+  "steps": [
+   "The son is 1 block, the father 5 blocks: 5 plus 1 equals 6 blocks.",
+   "One block: 66 divided by 6 equals 11 years.",
+   "The father is 5 times 11 equals 55."
+  ]
+ },
+ "G4_C_AGES_008": {
+  "q": "A mother is 4 times as old as her daughter. Their ages add up to 30 years. How old is the daughter?",
+  "options": [
+   "10",
+   "24",
+   "26",
+   "6"
+  ],
+  "hints": [
+   "Think of the daughter's age as 1 block. The mother is 4 blocks.",
+   "How many blocks in all? Share 30 among them.",
+   "A similar one: father 3 times as old, sum 48 is to 4 blocks of 12, so the son is 12."
+  ],
+  "steps": [
+   "The daughter is 1 block, the mother 4 blocks: 4 plus 1 equals 5 blocks.",
+   "One block: 30 divided by 5 equals 6 years.",
+   "The daughter is 6."
+  ]
+ },
+ "G4_C_AGES_009": {
+  "q": "A mother is 4 times as old as her daughter. Their ages add up to 40 years. How old is the daughter?",
+  "options": [
+   "10",
+   "32",
+   "36",
+   "8"
+  ],
+  "hints": [
+   "Think of the daughter's age as 1 block. The mother is 4 blocks.",
+   "How many blocks in all? Share 40 among them.",
+   "A similar one: father 3 times as old, sum 48 is to 4 blocks of 12, so the son is 12."
+  ],
+  "steps": [
+   "The daughter is 1 block, the mother 4 blocks: 4 plus 1 equals 5 blocks.",
+   "One block: 40 divided by 5 equals 8 years.",
+   "The daughter is 8."
+  ]
+ },
+ "G4_C_AGES_010": {
+  "q": "An aunt is 4 times as old as her niece. In 6 years, their ages will add up to 32 years. How old is the niece now?",
+  "options": [
+   "6",
+   "4",
+   "10",
+   "16"
+  ],
+  "hints": [
+   "One clue is about today, the other about 6 years from now. Bring the sum back to today.",
+   "Both of them are 6 years older then, so take 6 away twice.",
+   "A similar one: mother 5 times as old; in 6 years the sum is 60: today 48, 6 blocks of 8."
+  ],
+  "steps": [
+   "Sum today: 32 minus 6 minus 6 equals 20.",
+   "Blocks: 1 plus 4 equals 5.",
+   "The niece: 20 divided by 5 equals 4."
+  ]
+ },
+ "G4_C_AGES_011": {
+  "q": "A father is 3 times as old as his son. In 6 years, their ages will add up to 36 years. How old is the son now?",
+  "options": [
+   "8",
+   "9",
+   "6",
+   "12"
+  ],
+  "hints": [
+   "One clue is about today, the other about 6 years from now. Bring the sum back to today.",
+   "Both of them are 6 years older then, so take 6 away twice.",
+   "A similar one: mother 5 times as old; in 6 years the sum is 60: today 48, 6 blocks of 8."
+  ],
+  "steps": [
+   "Sum today: 36 minus 6 minus 6 equals 24.",
+   "Blocks: 1 plus 3 equals 4.",
+   "The son: 24 divided by 4 equals 6."
+  ]
+ },
+ "G4_C_AGES_012": {
+  "q": "A father is 6 times as old as his son. In 5 years, their ages will add up to 45 years. How old is the son now?",
+  "options": [
+   "5",
+   "7",
+   "10",
+   "30"
+  ],
+  "hints": [
+   "One clue is about today, the other about 5 years from now. Bring the sum back to today.",
+   "Both of them are 5 years older then, so take 5 away twice.",
+   "A similar one: mother 5 times as old; in 6 years the sum is 60: today 48, 6 blocks of 8."
+  ],
+  "steps": [
+   "Sum today: 45 minus 5 minus 5 equals 35.",
+   "Blocks: 1 plus 6 equals 7.",
+   "The son: 35 divided by 7 equals 5."
+  ]
+ },
+ "G4_C_AGES_013": {
+  "q": "The ages of Riya and Kabir add up to 56 years. Kabir is 24 years older than Riya. How old is Riya?",
+  "options": [
+   "28",
+   "16",
+   "32",
+   "40"
+  ],
+  "hints": [
+   "If Kabir were not older, the two ages would be equal.",
+   "Take the 24 extra years away from 56, then halve.",
+   "A similar one: sum 30, difference 6: 30 minus 6 divided by 2 equals 12 and 18."
+  ],
+  "steps": [
+   "Without the 24 extra years: 56 minus 24 equals 32, two equal ages.",
+   "Riya: 32 divided by 2 equals 16.",
+   "So Riya is 16."
+  ]
+ },
+ "G4_C_AGES_014": {
+  "q": "The ages of Arjun and Isha add up to 28 years. Isha is 6 years older than Arjun. How old is Isha?",
+  "options": [
+   "17",
+   "14",
+   "22",
+   "11"
+  ],
+  "hints": [
+   "If Isha were not older, the two ages would be equal.",
+   "Take the 6 extra years away from 28, then halve.",
+   "A similar one: sum 30, difference 6: 30 minus 6 divided by 2 equals 12 and 18."
+  ],
+  "steps": [
+   "Without the 6 extra years: 28 minus 6 equals 22, two equal ages.",
+   "Arjun: 22 divided by 2 equals 11.",
+   "Isha: 11 plus 6 equals 17."
+  ]
+ },
+ "G4_C_AGES_015": {
+  "q": "The ages of Meera and Dev add up to 51 years. Dev is 5 years older than Meera. How old is Meera?",
+  "options": [
+   "24",
+   "46",
+   "23",
+   "28"
+  ],
+  "hints": [
+   "If Dev were not older, the two ages would be equal.",
+   "Take the 5 extra years away from 51, then halve.",
+   "A similar one: sum 30, difference 6: 30 minus 6 divided by 2 equals 12 and 18."
+  ],
+  "steps": [
+   "Without the 5 extra years: 51 minus 5 equals 46, two equal ages.",
+   "Meera: 46 divided by 2 equals 23.",
+   "So Meera is 23."
+  ]
+ },
+ "G4_C_AGES_016": {
+  "q": "The ages of Kabir and Anaya add up to 49 years. Anaya is 7 years older than Kabir. How old is Anaya?",
+  "options": [
+   "29",
+   "42",
+   "21",
+   "28"
+  ],
+  "hints": [
+   "If Anaya were not older, the two ages would be equal.",
+   "Take the 7 extra years away from 49, then halve.",
+   "A similar one: sum 30, difference 6: 30 minus 6 divided by 2 equals 12 and 18."
+  ],
+  "steps": [
+   "Without the 7 extra years: 49 minus 7 equals 42, two equal ages.",
+   "Kabir: 42 divided by 2 equals 21.",
+   "Anaya: 21 plus 7 equals 28."
+  ]
+ },
+ "G4_C_AGES_017": {
+  "q": "Dev is 14 years old and his uncle is 39. In how many years will the uncle be twice as old as Dev?",
+  "options": [
+   "25",
+   "13",
+   "11",
+   "12"
+  ],
+  "hints": [
+   "The gap between their ages never changes. What is it?",
+   "When the uncle is twice as old, the gap is equal to Dev's age then.",
+   "A similar one: son 10, father 34: gap 24, so the son must be 24: in 14 years."
+  ],
+  "steps": [
+   "The gap: 39 minus 14 equals 25 years, always.",
+   "Twice as old means the gap equals Dev's age: Dev must be 25.",
+   "Years from now: 25 minus 14 equals 11."
+  ]
+ },
+ "G4_C_AGES_018": {
+  "q": "Kabir is 9 years old and his father is 37. In how many years will the father be twice as old as Kabir?",
+  "options": [
+   "19",
+   "28",
+   "21",
+   "20"
+  ],
+  "hints": [
+   "The gap between their ages never changes. What is it?",
+   "When the father is twice as old, the gap is equal to Kabir's age then.",
+   "A similar one: son 10, father 34: gap 24, so the son must be 24: in 14 years."
+  ],
+  "steps": [
+   "The gap: 37 minus 9 equals 28 years, always.",
+   "Twice as old means the gap equals Kabir's age: Kabir must be 28.",
+   "Years from now: 28 minus 9 equals 19."
+  ]
+ },
+ "G4_C_AGES_019": {
+  "q": "Dev is 15 years old and his uncle is 48. In how many years will the uncle be twice as old as Dev?",
+  "options": [
+   "33",
+   "9",
+   "19",
+   "18"
+  ],
+  "hints": [
+   "The gap between their ages never changes. What is it?",
+   "When the uncle is twice as old, the gap is equal to Dev's age then.",
+   "A similar one: son 10, father 34: gap 24, so the son must be 24: in 14 years."
+  ],
+  "steps": [
+   "The gap: 48 minus 15 equals 33 years, always.",
+   "Twice as old means the gap equals Dev's age: Dev must be 33.",
+   "Years from now: 33 minus 15 equals 18."
+  ]
+ },
+ "G4_C_AGES_020": {
+  "q": "Dev is 6 years old and his uncle is 34. In how many years will the uncle be twice as old as Dev?",
+  "options": [
+   "28",
+   "22",
+   "11",
+   "23"
+  ],
+  "hints": [
+   "The gap between their ages never changes. What is it?",
+   "When the uncle is twice as old, the gap is equal to Dev's age then.",
+   "A similar one: son 10, father 34: gap 24, so the son must be 24: in 14 years."
+  ],
+  "steps": [
+   "The gap: 34 minus 6 equals 28 years, always.",
+   "Twice as old means the gap equals Dev's age: Dev must be 28.",
+   "Years from now: 28 minus 6 equals 22."
+  ]
+ },
+ "G4_C_AGES_021": {
+  "q": "A father was 32 years old when his son was born. Now their ages add up to 42 years. How old is the son now?",
+  "options": [
+   "10",
+   "5",
+   "21",
+   "37"
+  ],
+  "hints": [
+   "On the day the son was born, how many years older was the father? That gap never changes.",
+   "Take the gap away from the sum, then halve.",
+   "A similar one: the mother was 25 at the birth and the sum now is 41: 41 minus 25 divided by 2 equals 8."
+  ],
+  "steps": [
+   "The father is always 32 years older than the son.",
+   "Son: 42 minus 32 divided by 2 equals 5.",
+   "So the son is 5."
+  ]
+ },
+ "G4_C_AGES_022": {
+  "q": "An aunt was 33 years old when her niece was born. Now their ages add up to 63 years. How old is the aunt now?",
+  "options": [
+   "48",
+   "30",
+   "49",
+   "15"
+  ],
+  "hints": [
+   "On the day the niece was born, how many years older was the aunt? That gap never changes.",
+   "Take the gap away from the sum, then halve.",
+   "A similar one: the mother was 25 at the birth and the sum now is 41: 41 minus 25 divided by 2 equals 8."
+  ],
+  "steps": [
+   "The aunt is always 33 years older than the niece.",
+   "Niece: 63 minus 33 divided by 2 equals 15.",
+   "Aunt: 15 plus 33 equals 48."
+  ]
+ },
+ "G4_C_AGES_023": {
+  "q": "A mother was 32 years old when her daughter was born. Now their ages add up to 50 years. How old is the daughter now?",
+  "options": [
+   "18",
+   "25",
+   "41",
+   "9"
+  ],
+  "hints": [
+   "On the day the daughter was born, how many years older was the mother? That gap never changes.",
+   "Take the gap away from the sum, then halve.",
+   "A similar one: the mother was 25 at the birth and the sum now is 41: 41 minus 25 divided by 2 equals 8."
+  ],
+  "steps": [
+   "The mother is always 32 years older than the daughter.",
+   "Daughter: 50 minus 32 divided by 2 equals 9.",
+   "So the daughter is 9."
+  ]
+ },
  "PYQ_2016_Q10": {
   "q": "Sarika is born in the year 2006 and Surya is born in the year 2013. In which year will Sarika be twice the age of Surya?",
   "options": [

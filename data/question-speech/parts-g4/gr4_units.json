@@ -1193,6 +1193,781 @@
    "Divide 36 by 12. The seller has 3 dozen bananas."
   ]
  },
+ "G4_C_UNITS_001": {
+  "q": "Find: 3 hectometres plus 4 decametres plus 1 metres equals? metres",
+  "options": [
+   "8 metres",
+   "341 metres",
+   "71 metres",
+   "701 metres"
+  ],
+  "hints": [
+   "Change every part into metres before you add.",
+   "1 hectometres equals 100 metres and 1 decametres equals 10 metres.",
+   "A similar one: 2 metres plus 3 decimetres plus 4 centimetres equals 200 plus 30 plus 4 equals 234 centimetres."
+  ],
+  "steps": [
+   "3 hectometres equals 3 times 100 equals 300 metres.",
+   "4 decametres equals 4 times 10 equals 40 metres.",
+   "Add: 300 plus 40 plus 1 equals 341 metres."
+  ]
+ },
+ "G4_C_UNITS_002": {
+  "q": "Find: 3 kilometres plus 1 hectometres plus 8 decametres equals? metres",
+  "options": [
+   "12 metres",
+   "4800 metres",
+   "31800 metres",
+   "40800 metres"
+  ],
+  "hints": [
+   "Change every part into metres before you add.",
+   "1 kilometres equals 10000 metres and 1 hectometres equals 1000 metres.",
+   "A similar one: 2 metres plus 3 decimetres plus 4 centimetres equals 200 plus 30 plus 4 equals 234 centimetres."
+  ],
+  "steps": [
+   "3 kilometres equals 3 times 10000 equals 30000 metres.",
+   "1 hectometres equals 1 times 1000 equals 1000 metres.",
+   "8 decametres equals 800 metres.",
+   "Add: 30000 plus 1000 plus 800 equals 31800 metres."
+  ]
+ },
+ "G4_C_UNITS_003": {
+  "q": "How many centimetres are there in 3 metres, 1 decimetres and 1 centimetres?",
+  "options": [
+   "311 centimetres",
+   "5 centimetres",
+   "41 centimetres",
+   "401 centimetres"
+  ],
+  "hints": [
+   "Change every part into centimetres before you add.",
+   "1 metres equals 100 centimetres and 1 decimetres equals 10 centimetres.",
+   "A similar one: 2 metres plus 3 decimetres plus 4 centimetres equals 200 plus 30 plus 4 equals 234 centimetres."
+  ],
+  "steps": [
+   "3 metres equals 3 times 100 equals 300 centimetres.",
+   "1 decimetres equals 1 times 10 equals 10 centimetres.",
+   "Add: 300 plus 10 plus 1 equals 311 centimetres."
+  ]
+ },
+ "G4_C_UNITS_004": {
+  "q": "Find: 4 hectograms plus 1 decagrams plus 5 grams equals? hectograms",
+  "options": [
+   "41.5 hectograms",
+   "4.015 hectograms",
+   "415 hectograms",
+   "4.15 hectograms"
+  ],
+  "hints": [
+   "Change every part into grams before you add.",
+   "1 hectograms equals 100 grams and 1 decagrams equals 10 grams.",
+   "A similar one: 2 metres plus 3 decimetres plus 4 centimetres equals 200 plus 30 plus 4 equals 234 centimetres."
+  ],
+  "steps": [
+   "4 hectograms equals 4 times 100 equals 400 grams.",
+   "1 decagrams equals 1 times 10 equals 10 grams.",
+   "Add: 400 plus 10 plus 5 equals 415 grams; in hectograms that is 415 divided by 100 equals 4.15."
+  ]
+ },
+ "G4_C_UNITS_005": {
+  "q": "How many metres are there in 6 hectometres, 9 decametres and 7 metres?",
+  "options": [
+   "22 metres",
+   "157 metres",
+   "697 metres",
+   "1507 metres"
+  ],
+  "hints": [
+   "Change every part into metres before you add.",
+   "1 hectometres equals 100 metres and 1 decametres equals 10 metres.",
+   "A similar one: 2 metres plus 3 decimetres plus 4 centimetres equals 200 plus 30 plus 4 equals 234 centimetres."
+  ],
+  "steps": [
+   "6 hectometres equals 6 times 100 equals 600 metres.",
+   "9 decametres equals 9 times 10 equals 90 metres.",
+   "Add: 600 plus 90 plus 7 equals 697 metres."
+  ]
+ },
+ "G4_C_UNITS_006": {
+  "q": "Write as kilometres only: 4 kilometres plus 9 hectometres plus 4 decametres",
+  "options": [
+   "49.4 kilometres",
+   "4.94 kilometres",
+   "4.094 kilometres",
+   "49400 kilometres"
+  ],
+  "hints": [
+   "Change every part into metres before you add.",
+   "1 kilometres equals 10000 metres and 1 hectometres equals 1000 metres.",
+   "A similar one: 2 metres plus 3 decimetres plus 4 centimetres equals 200 plus 30 plus 4 equals 234 centimetres."
+  ],
+  "steps": [
+   "4 kilometres equals 4 times 10000 equals 40000 metres.",
+   "9 hectometres equals 9 times 1000 equals 9000 metres.",
+   "4 decametres equals 400 metres.",
+   "Add: 40000 plus 9000 plus 400 equals 49400 metres; in kilometres that is 49400 divided by 10000 equals 4.94."
+  ]
+ },
+ "G4_C_UNITS_007": {
+  "q": "How many centimetres are there in 6 metres, 1 decimetres and 3 centimetres?",
+  "options": [
+   "613 centimetres",
+   "10 centimetres",
+   "73 centimetres",
+   "703 centimetres"
+  ],
+  "hints": [
+   "Change every part into centimetres before you add.",
+   "1 metres equals 100 centimetres and 1 decimetres equals 10 centimetres.",
+   "A similar one: 2 metres plus 3 decimetres plus 4 centimetres equals 200 plus 30 plus 4 equals 234 centimetres."
+  ],
+  "steps": [
+   "6 metres equals 6 times 100 equals 600 centimetres.",
+   "1 decimetres equals 1 times 10 equals 10 centimetres.",
+   "Add: 600 plus 10 plus 3 equals 613 centimetres."
+  ]
+ },
+ "G4_C_UNITS_008": {
+  "q": "Find: 2 hectograms plus 7 decagrams plus 9 grams equals? grams",
+  "options": [
+   "18 grams",
+   "99 grams",
+   "909 grams",
+   "279 grams"
+  ],
+  "hints": [
+   "Change every part into grams before you add.",
+   "1 hectograms equals 100 grams and 1 decagrams equals 10 grams.",
+   "A similar one: 2 metres plus 3 decimetres plus 4 centimetres equals 200 plus 30 plus 4 equals 234 centimetres."
+  ],
+  "steps": [
+   "2 hectograms equals 2 times 100 equals 200 grams.",
+   "7 decagrams equals 7 times 10 equals 70 grams.",
+   "Add: 200 plus 70 plus 9 equals 279 grams."
+  ]
+ },
+ "G4_C_UNITS_009": {
+  "q": "A bag of rice weighs 18 kilograms 84 grams. What is this in kilograms?",
+  "options": [
+   "18.84 kilograms",
+   "18.0084 kilograms",
+   "18.084 kilograms",
+   "180.84 kilograms"
+  ],
+  "hints": [
+   "The 18 kilograms stay as they are. Change the 84 grams into a part of a kilogram.",
+   "1000 grams make 1 kilogram, so divide 84 by 1000.",
+   "A similar one: 4 kilometres 75 metres equals 4 plus 0.075 equals 4.075 kilometres."
+  ],
+  "steps": [
+   "1000 grams make 1 kilogram, so 84 grams equals 84 divided by 1000 equals 0.084 kilograms.",
+   "Add the whole kilograms: 18 plus 0.084 equals 18.084.",
+   "So it is 18.084 kilograms."
+  ]
+ },
+ "G4_C_UNITS_010": {
+  "q": "A cycle track is 4 kilometres 1 metres. What is this in kilometres?",
+  "options": [
+   "4.1 kilometres",
+   "4.001 kilometres",
+   "4.0001 kilometres",
+   "40.01 kilometres"
+  ],
+  "hints": [
+   "The 4 kilometres stay as they are. Change the 1 metres into a part of a kilometre.",
+   "1000 metres make 1 kilometre, so divide 1 by 1000.",
+   "A similar one: 4 kilometres 75 metres equals 4 plus 0.075 equals 4.075 kilometres."
+  ],
+  "steps": [
+   "1000 metres make 1 kilometre, so 1 metres equals 1 divided by 1000 equals 0.001 kilometres.",
+   "Add the whole kilometres: 4 plus 0.001 equals 4.001.",
+   "So it is 4.001 kilometres."
+  ]
+ },
+ "G4_C_UNITS_011": {
+  "q": "A can holds 17 litres 15 millilitres. What is this in litres?",
+  "options": [
+   "17.015 litres",
+   "17.15 litres",
+   "17.0015 litres",
+   "170.15 litres"
+  ],
+  "hints": [
+   "The 17 litres stay as they are. Change the 15 millilitres into a part of a litre.",
+   "1000 millilitres make 1 litre, so divide 15 by 1000.",
+   "A similar one: 4 kilometres 75 metres equals 4 plus 0.075 equals 4.075 kilometres."
+  ],
+  "steps": [
+   "1000 millilitres make 1 litre, so 15 millilitres equals 15 divided by 1000 equals 0.015 litres.",
+   "Add the whole litres: 17 plus 0.015 equals 17.015.",
+   "So it is 17.015 litres."
+  ]
+ },
+ "G4_C_UNITS_012": {
+  "q": "A rope is 16 metres 3 centimetres. What is this in metres?",
+  "options": [
+   "16.3 metres",
+   "16.003 metres",
+   "160.3 metres",
+   "16.03 metres"
+  ],
+  "hints": [
+   "The 16 metres stay as they are. Change the 3 centimetres into a part of a metre.",
+   "100 centimetres make 1 metre, so divide 3 by 100.",
+   "A similar one: 4 kilometres 75 metres equals 4 plus 0.075 equals 4.075 kilometres."
+  ],
+  "steps": [
+   "100 centimetres make 1 metre, so 3 centimetres equals 3 divided by 100 equals 0.03 metres.",
+   "Add the whole metres: 16 plus 0.03 equals 16.03.",
+   "So it is 16.03 metres."
+  ]
+ },
+ "G4_C_UNITS_013": {
+  "q": "A bag of rice weighs 2 kilograms 600 grams. What is this in kilograms?",
+  "options": [
+   "2.6 kilograms",
+   "2.06 kilograms",
+   "26 kilograms",
+   "3.6 kilograms"
+  ],
+  "hints": [
+   "The 2 kilograms stay as they are. Change the 600 grams into a part of a kilogram.",
+   "1000 grams make 1 kilogram, so divide 600 by 1000.",
+   "A similar one: 4 kilometres 75 metres equals 4 plus 0.075 equals 4.075 kilometres."
+  ],
+  "steps": [
+   "1000 grams make 1 kilogram, so 600 grams equals 600 divided by 1000 equals 0.6 kilograms.",
+   "Add the whole kilograms: 2 plus 0.6 equals 2.6.",
+   "So it is 2.6 kilograms."
+  ]
+ },
+ "G4_C_UNITS_014": {
+  "q": "A cycle track is 18 kilometres 37 metres. What is this in kilometres?",
+  "options": [
+   "18.37 kilometres",
+   "18.037 kilometres",
+   "18.0037 kilometres",
+   "180.37 kilometres"
+  ],
+  "hints": [
+   "The 18 kilometres stay as they are. Change the 37 metres into a part of a kilometre.",
+   "1000 metres make 1 kilometre, so divide 37 by 1000.",
+   "A similar one: 4 kilometres 75 metres equals 4 plus 0.075 equals 4.075 kilometres."
+  ],
+  "steps": [
+   "1000 metres make 1 kilometre, so 37 metres equals 37 divided by 1000 equals 0.037 kilometres.",
+   "Add the whole kilometres: 18 plus 0.037 equals 18.037.",
+   "So it is 18.037 kilometres."
+  ]
+ },
+ "G4_C_UNITS_015": {
+  "q": "Fill in the blank: 5.2 kilometres equals? metres",
+  "options": [
+   "520 metres",
+   "52 metres",
+   "5200 metres",
+   "5002 metres"
+  ],
+  "hints": [
+   "1 kilometre is 1000 metres. Multiply by 1000.",
+   "Multiplying by 1000 moves every digit 3 places to the left. Fill empty places with zeros.",
+   "A similar one: 2.05 kilograms equals 2.05 times 1000 equals 2050 grams."
+  ],
+  "steps": [
+   "1 kilometres equals 1000 metres.",
+   "5.2 times 1000 equals 5200.",
+   "So it is 5200 metres."
+  ]
+ },
+ "G4_C_UNITS_016": {
+  "q": "Fill in the blank: 2.4 litres equals? millilitres",
+  "options": [
+   "240 millilitres",
+   "24 millilitres",
+   "2004 millilitres",
+   "2400 millilitres"
+  ],
+  "hints": [
+   "1 litre is 1000 millilitres. Multiply by 1000.",
+   "Multiplying by 1000 moves every digit 3 places to the left. Fill empty places with zeros.",
+   "A similar one: 2.05 kilograms equals 2.05 times 1000 equals 2050 grams."
+  ],
+  "steps": [
+   "1 litre equals 1000 millilitres.",
+   "2.4 times 1000 equals 2400.",
+   "So it is 2400 millilitres."
+  ]
+ },
+ "G4_C_UNITS_017": {
+  "q": "Fill in the blank: 5.07 metres equals? centimetres",
+  "options": [
+   "50.7 centimetres",
+   "607 centimetres",
+   "507 centimetres",
+   "5070 centimetres"
+  ],
+  "hints": [
+   "1 metre is 100 centimetres. Multiply by 100.",
+   "Multiplying by 100 moves every digit 2 places to the left. Fill empty places with zeros.",
+   "A similar one: 2.05 kilograms equals 2.05 times 1000 equals 2050 grams."
+  ],
+  "steps": [
+   "1 metres equals 100 centimetres.",
+   "5.07 times 100 equals 507.",
+   "So it is 507 centimetres."
+  ]
+ },
+ "G4_C_UNITS_018": {
+  "q": "Fill in the blank: 3.05 kilograms equals? grams",
+  "options": [
+   "3050 grams",
+   "305 grams",
+   "3005 grams",
+   "30500 grams"
+  ],
+  "hints": [
+   "1 kilogram is 1000 grams. Multiply by 1000.",
+   "Multiplying by 1000 moves every digit 3 places to the left. Fill empty places with zeros.",
+   "A similar one: 2.05 kilograms equals 2.05 times 1000 equals 2050 grams."
+  ],
+  "steps": [
+   "1 kilograms equals 1000 grams.",
+   "3.05 times 1000 equals 3050.",
+   "So it is 3050 grams."
+  ]
+ },
+ "G4_C_UNITS_019": {
+  "q": "Fill in the blank: 8.06 kilometres equals? metres",
+  "options": [
+   "806 metres",
+   "8060 metres",
+   "8006 metres",
+   "80600 metres"
+  ],
+  "hints": [
+   "1 kilometre is 1000 metres. Multiply by 1000.",
+   "Multiplying by 1000 moves every digit 3 places to the left. Fill empty places with zeros.",
+   "A similar one: 2.05 kilograms equals 2.05 times 1000 equals 2050 grams."
+  ],
+  "steps": [
+   "1 kilometres equals 1000 metres.",
+   "8.06 times 1000 equals 8060.",
+   "So it is 8060 metres."
+  ]
+ },
+ "G4_C_UNITS_020": {
+  "q": "A drum holds 10 litres of water. How many glasses of 125 millilitres each can be filled from it?",
+  "options": [
+   "800",
+   "72",
+   "8",
+   "80"
+  ],
+  "hints": [
+   "Change the litres into millilitres first.",
+   "1 litre equals 1000 millilitres. Then count how many 125 millilitres fit.",
+   "A similar one: 3 litres into 250 millilitres glasses: 3000 divided by 250 equals 12 glasses."
+  ],
+  "steps": [
+   "10 litres equals 10000 millilitres.",
+   "10000 divided by 125 equals 80.",
+   "So 80 glasses can be filled."
+  ]
+ },
+ "G4_C_UNITS_021": {
+  "q": "A can holds 14 litres of milk. How many cups of 250 millilitres each can be filled from it?",
+  "options": [
+   "560",
+   "52",
+   "56",
+   "28"
+  ],
+  "hints": [
+   "Change the litres into millilitres first.",
+   "1 litre equals 1000 millilitres. Then count how many 250 millilitres fit.",
+   "A similar one: 3 litres into 250 millilitres glasses: 3000 divided by 250 equals 12 glasses."
+  ],
+  "steps": [
+   "14 litres equals 14000 millilitres.",
+   "14000 divided by 250 equals 56.",
+   "So 56 cups can be filled."
+  ]
+ },
+ "G4_C_UNITS_022": {
+  "q": "A can holds 5 litres of milk. How many cups of 500 millilitres each can be filled from it?",
+  "options": [
+   "10",
+   "100",
+   "8",
+   "1"
+  ],
+  "hints": [
+   "Change the litres into millilitres first.",
+   "1 litre equals 1000 millilitres. Then count how many 500 millilitres fit.",
+   "A similar one: 3 litres into 250 millilitres glasses: 3000 divided by 250 equals 12 glasses."
+  ],
+  "steps": [
+   "5 litres equals 5000 millilitres.",
+   "5000 divided by 500 equals 10.",
+   "So 10 cups can be filled."
+  ]
+ },
+ "G4_C_UNITS_023": {
+  "q": "A drum holds 13 litres of water. How many glasses of 500 millilitres each can be filled from it?",
+  "options": [
+   "260",
+   "24",
+   "13",
+   "26"
+  ],
+  "hints": [
+   "Change the litres into millilitres first.",
+   "1 litre equals 1000 millilitres. Then count how many 500 millilitres fit.",
+   "A similar one: 3 litres into 250 millilitres glasses: 3000 divided by 250 equals 12 glasses."
+  ],
+  "steps": [
+   "13 litres equals 13000 millilitres.",
+   "13000 divided by 500 equals 26.",
+   "So 26 glasses can be filled."
+  ]
+ },
+ "G4_C_UNITS_024": {
+  "q": "A can holds 3 litres of milk. How many cups of 125 millilitres each can be filled from it?",
+  "options": [
+   "240",
+   "24",
+   "16",
+   "12"
+  ],
+  "hints": [
+   "Change the litres into millilitres first.",
+   "1 litre equals 1000 millilitres. Then count how many 125 millilitres fit.",
+   "A similar one: 3 litres into 250 millilitres glasses: 3000 divided by 250 equals 12 glasses."
+  ],
+  "steps": [
+   "3 litres equals 3000 millilitres.",
+   "3000 divided by 125 equals 24.",
+   "So 24 cups can be filled."
+  ]
+ },
+ "G4_C_UNITS_025": {
+  "q": "A tank holds 6 litres of juice. How many bottles of 400 millilitres each can be filled from it?",
+  "options": [
+   "150",
+   "15",
+   "17",
+   "16"
+  ],
+  "hints": [
+   "Change the litres into millilitres first.",
+   "1 litre equals 1000 millilitres. Then count how many 400 millilitres fit.",
+   "A similar one: 3 litres into 250 millilitres glasses: 3000 divided by 250 equals 12 glasses."
+  ],
+  "steps": [
+   "6 litres equals 6000 millilitres.",
+   "6000 divided by 400 equals 15.",
+   "So 15 bottles can be filled."
+  ]
+ },
+ "G4_C_UNITS_026": {
+  "q": "On a trek, Riya walks 2 kilometres 76 metres in the morning, 861 metres before lunch and 1.4 kilometres in the evening. How far does she walk in all, in metres?",
+  "options": [
+   "5021 metres",
+   "3077 metres",
+   "3476 metres",
+   "4337 metres"
+  ],
+  "hints": [
+   "Change every distance into metres first.",
+   "2 kilometres 76 metres equals 2000 plus 76 metres, and 1.4 kilometres equals 1.4 times 1000 metres.",
+   "A similar one: 1 kilometres 50 metres plus 300 metres plus 0.5 kilometres equals 1050 plus 300 plus 500 equals 1850 metres."
+  ],
+  "steps": [
+   "2 kilometres 76 metres equals 2076 metres, and 1.4 kilometres equals 1400 metres.",
+   "Add: 2076 plus 861 plus 1400 equals 4337 metres."
+  ]
+ },
+ "G4_C_UNITS_027": {
+  "q": "On a trek, Arjun walks 4 kilometres 6 metres in the morning, 350 metres before lunch and 2.7 kilometres in the evening. How far does he walk in all, in kilometres?",
+  "options": [
+   "7.056 kilometres",
+   "7.11 kilometres",
+   "4.626 kilometres",
+   "6.706 kilometres"
+  ],
+  "hints": [
+   "Change every distance into metres first.",
+   "4 kilometres 6 metres equals 4000 plus 6 metres, and 2.7 kilometres equals 2.7 times 1000 metres.",
+   "A similar one: 1 kilometres 50 metres plus 300 metres plus 0.5 kilometres equals 1050 plus 300 plus 500 equals 1850 metres."
+  ],
+  "steps": [
+   "4 kilometres 6 metres equals 4006 metres, and 2.7 kilometres equals 2700 metres.",
+   "Add: 4006 plus 350 plus 2700 equals 7056 metres.",
+   "In kilometres: 7056 divided by 1000 equals 7.056 kilometres."
+  ]
+ },
+ "G4_C_UNITS_028": {
+  "q": "On a trek, Meera walks 1 kilometres 25 metres in the morning, 640 metres before lunch and 3.5 kilometres in the evening. How far does she walk in all, in metres?",
+  "options": [
+   "5390 metres",
+   "2015 metres",
+   "5165 metres",
+   "4525 metres"
+  ],
+  "hints": [
+   "Change every distance into metres first.",
+   "1 kilometres 25 metres equals 1000 plus 25 metres, and 3.5 kilometres equals 3.5 times 1000 metres.",
+   "A similar one: 1 kilometres 50 metres plus 300 metres plus 0.5 kilometres equals 1050 plus 300 plus 500 equals 1850 metres."
+  ],
+  "steps": [
+   "1 kilometres 25 metres equals 1025 metres, and 3.5 kilometres equals 3500 metres.",
+   "Add: 1025 plus 640 plus 3500 equals 5165 metres."
+  ]
+ },
+ "G4_C_UNITS_029": {
+  "q": "On a trek, Kabir walks 3 kilometres 5 metres in the morning, 597 metres before lunch and 3.6 kilometres in the evening. How far does he walk in all, in kilometres?",
+  "options": [
+   "7.202 kilometres",
+   "7.247 kilometres",
+   "3.962 kilometres",
+   "6.605 kilometres"
+  ],
+  "hints": [
+   "Change every distance into metres first.",
+   "3 kilometres 5 metres equals 3000 plus 5 metres, and 3.6 kilometres equals 3.6 times 1000 metres.",
+   "A similar one: 1 kilometres 50 metres plus 300 metres plus 0.5 kilometres equals 1050 plus 300 plus 500 equals 1850 metres."
+  ],
+  "steps": [
+   "3 kilometres 5 metres equals 3005 metres, and 3.6 kilometres equals 3600 metres.",
+   "Add: 3005 plus 597 plus 3600 equals 7202 metres.",
+   "In kilometres: 7202 divided by 1000 equals 7.202 kilometres."
+  ]
+ },
+ "G4_C_UNITS_030": {
+  "q": "On a trek, Isha walks 4 kilometres 18 metres in the morning, 522 metres before lunch and 3.1 kilometres in the evening. How far does she walk in all, in kilometres?",
+  "options": [
+   "7.802 kilometres",
+   "7.64 kilometres",
+   "4.85 kilometres",
+   "7.118 kilometres"
+  ],
+  "hints": [
+   "Change every distance into metres first.",
+   "4 kilometres 18 metres equals 4000 plus 18 metres, and 3.1 kilometres equals 3.1 times 1000 metres.",
+   "A similar one: 1 kilometres 50 metres plus 300 metres plus 0.5 kilometres equals 1050 plus 300 plus 500 equals 1850 metres."
+  ],
+  "steps": [
+   "4 kilometres 18 metres equals 4018 metres, and 3.1 kilometres equals 3100 metres.",
+   "Add: 4018 plus 522 plus 3100 equals 7640 metres.",
+   "In kilometres: 7640 divided by 1000 equals 7.64 kilometres."
+  ]
+ },
+ "G4_C_UNITS_031": {
+  "q": "A shop has 8 packets of dal. Each weighs 3 kilograms 450 grams. What is their total weight in grams?",
+  "options": [
+   "3450 grams",
+   "24450 grams",
+   "6000 grams",
+   "27600 grams"
+  ],
+  "hints": [
+   "Change one packet into grams first.",
+   "3 kilograms 450 grams equals 3450 grams. Then multiply by 8.",
+   "A similar one: 3 bags of 2 kilograms 500 grams equals 3 times 2500 equals 7500 grams."
+  ],
+  "steps": [
+   "One: 3 kilograms 450 grams equals 3000 plus 450 equals 3450 grams.",
+   "All 8 is to 3450 times 8 equals 27600 grams."
+  ]
+ },
+ "G4_C_UNITS_032": {
+  "q": "Isha buys 4 jugs of juice. Each holds 3 litres 350 millilitres. How many millilitres is that in all?",
+  "options": [
+   "3350 millilitres",
+   "12350 millilitres",
+   "13400 millilitres",
+   "2600 millilitres"
+  ],
+  "hints": [
+   "Change one jug into millilitres first.",
+   "3 litres 350 millilitres equals 3350 millilitres. Then multiply by 4.",
+   "A similar one: 3 bags of 2 kilograms 500 grams equals 3 times 2500 equals 7500 grams."
+  ],
+  "steps": [
+   "One: 3 litres 350 millilitres equals 3000 plus 350 equals 3350 millilitres.",
+   "All 4 is to 3350 times 4 equals 13400 millilitres."
+  ]
+ },
+ "G4_C_UNITS_033": {
+  "q": "A shop has 9 sacks of potatoes. Each weighs 5 kilograms 250 grams. What is their total weight in grams?",
+  "options": [
+   "5250 grams",
+   "45250 grams",
+   "6750 grams",
+   "47250 grams"
+  ],
+  "hints": [
+   "Change one sack into grams first.",
+   "5 kilograms 250 grams equals 5250 grams. Then multiply by 9.",
+   "A similar one: 3 bags of 2 kilograms 500 grams equals 3 times 2500 equals 7500 grams."
+  ],
+  "steps": [
+   "One: 5 kilograms 250 grams equals 5000 plus 250 equals 5250 grams.",
+   "All 9 is to 5250 times 9 equals 47250 grams."
+  ]
+ },
+ "G4_C_UNITS_034": {
+  "q": "Anaya buys 6 jugs of juice. Each holds 1 litres 350 millilitres. How many millilitres is that in all?",
+  "options": [
+   "8100 millilitres",
+   "1350 millilitres",
+   "6350 millilitres",
+   "2700 millilitres"
+  ],
+  "hints": [
+   "Change one jug into millilitres first.",
+   "1 litres 350 millilitres equals 1350 millilitres. Then multiply by 6.",
+   "A similar one: 3 bags of 2 kilograms 500 grams equals 3 times 2500 equals 7500 grams."
+  ],
+  "steps": [
+   "One: 1 litres 350 millilitres equals 1000 plus 350 equals 1350 millilitres.",
+   "All 6 is to 1350 times 6 equals 8100 millilitres."
+  ]
+ },
+ "G4_C_UNITS_035": {
+  "q": "An empty basket weighs 600 grams. When 12 mangoes of equal weight are put in it, it weighs 4 kilograms 800 grams. What is the weight of one of the mangoes, in grams?",
+  "options": [
+   "400 grams",
+   "4200 grams",
+   "350 grams",
+   "50 grams"
+  ],
+  "hints": [
+   "Change the full weight into grams first.",
+   "Take away the basket's 600 grams. What is left is the mangoes alone.",
+   "A similar one: box 200 grams, with 4 equal books 1 kilograms 400 grams: 1400 minus 200 divided by 4 equals 300 grams each."
+  ],
+  "steps": [
+   "4 kilograms 800 grams equals 4800 grams.",
+   "Mangoes alone: 4800 minus 600 equals 4200 grams.",
+   "One: 4200 divided by 12 equals 350 grams."
+  ]
+ },
+ "G4_C_UNITS_036": {
+  "q": "An empty crate weighs 500 grams. When 7 melons of equal weight are put in it, it weighs 3 kilograms 650 grams. What is the weight of one of the melons, in grams?",
+  "options": [
+   "522 grams",
+   "450 grams",
+   "3150 grams",
+   "500 grams"
+  ],
+  "hints": [
+   "Change the full weight into grams first.",
+   "Take away the crate's 500 grams. What is left is the melons alone.",
+   "A similar one: box 200 grams, with 4 equal books 1 kilograms 400 grams: 1400 minus 200 divided by 4 equals 300 grams each."
+  ],
+  "steps": [
+   "3 kilograms 650 grams equals 3650 grams.",
+   "Melons alone: 3650 minus 500 equals 3150 grams.",
+   "One: 3150 divided by 7 equals 450 grams."
+  ]
+ },
+ "G4_C_UNITS_037": {
+  "q": "An empty basket weighs 600 grams. When 9 mangoes of equal weight are put in it, it weighs 4 kilograms 650 grams. What is the weight of one of the mangoes, in grams?",
+  "options": [
+   "450 grams",
+   "517 grams",
+   "4050 grams",
+   "50 grams"
+  ],
+  "hints": [
+   "Change the full weight into grams first.",
+   "Take away the basket's 600 grams. What is left is the mangoes alone.",
+   "A similar one: box 200 grams, with 4 equal books 1 kilograms 400 grams: 1400 minus 200 divided by 4 equals 300 grams each."
+  ],
+  "steps": [
+   "4 kilograms 650 grams equals 4650 grams.",
+   "Mangoes alone: 4650 minus 600 equals 4050 grams.",
+   "One: 4050 divided by 9 equals 450 grams."
+  ]
+ },
+ "G4_C_UNITS_038": {
+  "q": "An empty crate weighs 400 grams. When 10 melons of equal weight are put in it, it weighs 2 kilograms 900 grams. What is the weight of one of the melons, in grams?",
+  "options": [
+   "290 grams",
+   "250 grams",
+   "2500 grams",
+   "70 grams"
+  ],
+  "hints": [
+   "Change the full weight into grams first.",
+   "Take away the crate's 400 grams. What is left is the melons alone.",
+   "A similar one: box 200 grams, with 4 equal books 1 kilograms 400 grams: 1400 minus 200 divided by 4 equals 300 grams each."
+  ],
+  "steps": [
+   "2 kilograms 900 grams equals 2900 grams.",
+   "Melons alone: 2900 minus 400 equals 2500 grams.",
+   "One: 2500 divided by 10 equals 250 grams."
+  ]
+ },
+ "G4_C_UNITS_039": {
+  "q": "A pack of 100 sheets of paper is 2 centimetres thick. A stack of the same paper is 1 metres 12 centimetres thick. How many sheets are in the stack?",
+  "options": [
+   "560",
+   "600",
+   "5600",
+   "11200"
+  ],
+  "hints": [
+   "How many sheets make 1 centimetres?",
+   "Change the stack into centimetres: 1 metres equals 100 centimetres.",
+   "A similar one: 200 sheets are 2 centimetres thick, so 100 sheets make each centimetre; a 50 centimetres stack has 5000 sheets."
+  ],
+  "steps": [
+   "1 centimetres holds 100 divided by 2 equals 50 sheets.",
+   "The stack is 100 plus 12 equals 112 centimetres.",
+   "Sheets: 112 times 50 equals 5600."
+  ]
+ },
+ "G4_C_UNITS_040": {
+  "q": "A pack of 200 sheets of paper is 4 centimetres thick. A stack of the same paper is 1 metres 44 centimetres thick. How many sheets are in the stack?",
+  "options": [
+   "720",
+   "2200",
+   "28800",
+   "7200"
+  ],
+  "hints": [
+   "How many sheets make 1 centimetres?",
+   "Change the stack into centimetres: 1 metres equals 100 centimetres.",
+   "A similar one: 200 sheets are 2 centimetres thick, so 100 sheets make each centimetre; a 50 centimetres stack has 5000 sheets."
+  ],
+  "steps": [
+   "1 centimetres holds 200 divided by 4 equals 50 sheets.",
+   "The stack is 100 plus 44 equals 144 centimetres.",
+   "Sheets: 144 times 50 equals 7200."
+  ]
+ },
+ "G4_C_UNITS_041": {
+  "q": "A pack of 250 sheets of paper is 2 centimetres thick. A stack of the same paper is 1 metres 18 centimetres thick. How many sheets are in the stack?",
+  "options": [
+   "1475",
+   "2250",
+   "14750",
+   "29500"
+  ],
+  "hints": [
+   "How many sheets make 1 centimetres?",
+   "Change the stack into centimetres: 1 metres equals 100 centimetres.",
+   "A similar one: 200 sheets are 2 centimetres thick, so 100 sheets make each centimetre; a 50 centimetres stack has 5000 sheets."
+  ],
+  "steps": [
+   "1 centimetres holds 250 divided by 2 equals 125 sheets.",
+   "The stack is 100 plus 18 equals 118 centimetres.",
+   "Sheets: 118 times 125 equals 14750."
+  ]
+ },
  "PYQ_2016_Q38": {
   "q": "Which of the following is equal to 11.11 kilograms?",
   "options": [
