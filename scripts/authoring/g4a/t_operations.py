@@ -12,8 +12,11 @@ Question types (modelled on the kinds the real papers ask, not their text or num
   gap_subtract     what must be taken from the sum of two numbers to leave a third
   compare_sign     which sign, <, > or =, goes between two expressions
 """
+import re
+from fractions import Fraction as F
+
 import expr as E
-from lib import ANS, ANSM, ASK, B, BOX, CIRC, GIVEN, GIVENM, LB, Q, STRIKE, UL, W, money, pick, similar
+from lib import ANS, ANSM, ASK, B, BOX, CIRC, GIVEN, GIVENM, LB, Q, STRIKE, UL, W, money, pick, similar, slip
 
 TOPIC = "gr4_operations"
 
@@ -29,34 +32,84 @@ def say_expr(text):
     return s
 
 
+def chain_slip(st, lead, tail):
+    """A wrong choice from a slip worked in several steps: the note writes every step, the last as
+    its sum (slip() takes the option's number from that last little sum)."""
+    earlier = ", ".join("%s = %d" % (little, v) for little, v, _ in st[:-1])
+    note = lead + (": %s, then {sum}." % earlier if earlier else ": {sum}.") + " " + tail
+    text, note = slip(st[-1][0], note)
+    return int(text), note
+
+
+def _slip_steps(expr, rule):
+    """The steps a slip takes, or None when a step is not a whole number of at least 0."""
+    try:
+        st, v = E.steps(expr, rule)
+    except ZeroDivisionError:
+        return None
+    if any(val.denominator != 1 or val < 0 for _, val, _ in st):
+        return None
+    return st
+
+
+def _drops(expr):
+    """The expression with one 'sign number' left out, for every plain number after a sign:
+    [(the part left out, the shorter expression)]."""
+    toks = re.findall(r"\d+|[+−×÷()\[\]{}]", expr)
+    out = []
+    for i in range(1, len(toks) - 1):
+        if toks[i] in E.OPS and toks[i + 1].isdigit():
+            rest = toks[:i] + toks[i + 2:]
+            out.append(("%s %s" % (toks[i], toks[i + 1]), E.render([F(int(t)) if t.isdigit() else t for t in rest])))
+    return out
+
+
+SWAP = {"+": ("−", "takes away instead of adding"), "−": ("+", "adds instead of taking away"),
+        "×": ("+", "adds instead of multiplying"), "÷": ("−", "takes away instead of dividing")}
+
+
 def bodmas_wrongs(expr, ans):
-    """Three wrong choices from named slips."""
+    """Three wrong choices from named slips; each note writes the slip's working."""
     st, _ = E.whole_steps(expr)
     cands = []
-    v = E.slip(expr, "ltr")
-    if v is not None:
-        cands.append((v, "%d comes from working strictly from left to right. Times and divide must be done before plus and minus." % v))
-    v = E.slip(expr, "addfirst")
-    if v is not None:
-        cands.append((v, "%d comes from adding or taking away before multiplying or dividing. Times and divide come first." % v))
+    s = _slip_steps(expr, "ltr")
+    if s:
+        cands.append(chain_slip(s, "That works strictly from left to right", "Times and divide must be done before plus and minus."))
+    s = _slip_steps(expr, "addfirst")
+    if s:
+        cands.append(chain_slip(s, "That adds and takes away before multiplying and dividing", "Times and divide come first."))
     if any(c in expr for c in "([{"):
-        v = E.slip(expr, "nobrackets")
-        if v is not None:
-            cands.append((v, "%d comes from ignoring the brackets. Whatever is inside a bracket must be worked out first." % v))
+        s = _slip_steps(expr, "nobrackets")
+        if s:
+            cands.append(chain_slip(s, "That leaves out the brackets", "Whatever is inside a bracket must be worked out first."))
     little, _, _ = st[-1]
     a, op, b = little.split(" ")
     a, b = int(a), int(b)
     if len(st) > 1:
-        cands.append((a, "%d is what you have just before the last step. %s is still to do." % (a, little)))
-    swap = {"+": a - b, "−": a + b, "×": a + b, "÷": a - b}[op]
-    if swap >= 0:
-        cands.append((swap, "The last step is %s, so it is %s, not %d." % (little, OPWORD[op], swap)))
-    cands.append((ans + 10, "Check each step again: one sum has slipped by 10."))
-    cands.append((ans + 2, "Check each step again: one sum is a little out."))
+        made = [x for x in st[:-1] if x[1] == a]
+        if made:
+            cands.append(chain_slip([made[-1]], "That stops too soon", "The last step, %s, is still to do." % little))
+        else:
+            cands.append((a, "That is only the %d the sum starts with. The last step, %s, is still to do." % (a, little)))
+    other, what = SWAP[op]
+    if (a - b if other == "−" else a + b) >= 0:
+        text, note = slip("%d %s %d" % (a, other, b), "The last step is %s, but this %s: {sum}." % (little, what))
+        cands.append((int(text), note))
+    s = _slip_steps(expr, "mdas")
+    if s:
+        cands.append(chain_slip(s, "That does every × before any ÷, and every + before any −",
+                                "Times and divide go from left to right, and so do plus and minus."))
+    drops = []
+    for part, shorter in _drops(expr):
+        s = _slip_steps(shorter, "bodmas")
+        if s:
+            drops.append(chain_slip(s, "That leaves out the %s" % part, "Every part of the sum must be used."))
+    cands += sorted(drops, key=lambda c: abs(c[0] - ans))   # the nearest first
     out = []
     for v, note in cands:
         if v != ans and v not in [x for x, _ in out] and v >= 0:
             out.append((v, note))
+    assert len(out) >= 3, (expr, out)
     return out[:3]
 
 
@@ -191,7 +244,7 @@ def bracket_where(nums, ops, target, good, bad, diff):
         if v2 is None:
             note = "With the bracket round %s, a step would go below zero or not share out evenly, so it cannot give %d." % (inside(*ij)[1:-1], target)
         else:
-            note = "With the bracket round %s, the value is %d, not %d." % (inside(*ij)[1:-1], v2, target)
+            note = "With the bracket round %s: %s = %d, not %d." % (inside(*ij)[1:-1], build(*ij), v2, target)
         wrong.append((inside(*ij), note))
     none_v = E.value(plain)
     text = "Where must one pair of brackets be put to make this true?  %s = %d" % (plain, target)
@@ -312,11 +365,14 @@ def common_number(m, terms, diff):
     _, ans2 = E.whole_steps(expr)
     assert ans2 == ans
     key = "cn" + expr
-    all_plus = sum(k for _, k, _ in terms) * m
+    counts = " ".join(("%d" % k) if i == 0 else ("%s %d" % (sg, k)) for i, (sg, k, _) in enumerate(terms))
+    minus_k = [k for sg, k, _ in terms if sg == "−"]
+    assert len(minus_k) == 1
     wrong = [
-        (all_plus, "%d adds every part, but one part has a minus in front: it is taken away." % all_plus),
-        (count, "%d is how many %ds there are. One more step: multiply by %d." % (count, m, m)),
-        (ans + m, "Count the %ds again: this is one %d too many." % (m, m)),
+        slip("(%s) × %d" % (" + ".join(str(k) for _, k, _ in terms), m),
+             "That adds every part: {sum}. But the %d lots of %d have a minus in front, so they are taken away." % (minus_k[0], m)),
+        slip(counts, "That counts the %ds: {sum}. One more step: multiply by %d." % (m, m)),
+        (ans + m, "Check it: %d ÷ %d = %d lots of %d, but there are %s = %d lots." % (ans + m, m, count + 1, m, counts, count)),
     ]
     text = pick(key, ["%s = ?" % expr, "Find the value of %s." % expr])
     hints = [
@@ -324,7 +380,6 @@ def common_number(m, terms, diff):
         "Each part is some lots of %d. Count the lots: add the plus parts and take away the minus part." % m,
         "A similar one: 5 × 3 + 7 × 3 − 2 × 3 = (5 + 7 − 2) × 3 = 10 × 3 = 30.",
     ]
-    counts = " ".join(("%d" % k) if i == 0 else ("%s %d" % (sg, k)) for i, (sg, k, _) in enumerate(terms))
     steps = [
         ("Every part has %d in it, so count the lots of %d: %s = %d." % (m, m, counts, count), ""),
         ("So the value is %d × %d = %d." % (count, m, ans), "%d \\times %d = %d" % (count, m, ans)),
@@ -367,12 +422,13 @@ def dozen_gross(kind, a, b, diff):
         ans = total // (12 * b)
         assert ans * 12 * b == total and a * 12 // b == ans
         text = "A shopkeeper buys %d gross of pencils. He packs them in boxes of %s. How many boxes does he fill?" % (a, "one dozen" if b == 1 else "%d dozen" % b)
-        wrong = [(total, "%d is the number of pencils. The question asks for boxes." % total),
-                 (a * 12, "%d is the number of dozens. Each box holds %d dozen." % (a * 12, b) if b > 1 else "%d is right only if a gross were 10 dozen." % (a * 12)),
-                 (a * 10 // b if a * 10 % b == 0 and a * 10 // b != ans else ans + 12, "A gross is 12 dozen, not 10 dozen." if a * 10 % b == 0 else "Count again: a gross is 12 dozen.")]
+        wrong = [slip("%d × 144" % a, "That is the number of pencils: {sum}. The question asks for boxes."),
+                 slip("%d × 12" % a, "That is the number of dozens: {sum}. Each box holds %d dozen." % b),
+                 slip("%d ÷ %d" % (total, b), "That packs %d pencils in a box: {sum}. But each box holds %d dozen, which is %d × 12 = %d pencils." % (b, b, b, 12 * b))]
         if b == 1:
-            wrong[1] = (a * 10, "%d takes a gross as 10 dozen. A gross is 12 dozen." % (a * 10))
-            wrong[2] = (a * 144 // 10 if a * 144 % 10 == 0 else ans + 12, "Count again: a gross is 12 dozen, and each box holds one dozen.")
+            assert total % 10 == 0
+            wrong[1] = slip("%d × 10" % a, "That takes a gross as 10 dozen: {sum}. A gross is 12 dozen.")
+            wrong[2] = slip("%d ÷ 10" % total, "That packs 10 pencils in a box: {sum}. But a dozen is 12, so each box holds 12.")
         lines = [("1 gross = 12 dozen", True), ("%d × 12 = %d" % (a, a * 12), False)]
         if b > 1:
             lines.append(("%d ÷ %d = %d" % (a * 12, b, ans), False))
@@ -386,9 +442,9 @@ def dozen_gross(kind, a, b, diff):
         ans = a * 12 + b * 20
         assert ans == 12 * a + 20 * b
         text = "Raju buys %d dozen bananas and Seema buys %d score bananas. How many bananas do they buy altogether?" % (a, b)
-        wrong = [(a * 12 + b * 12, "This counts a score as 12. A score is 20."),
-                 (a * 10 + b * 20, "This counts a dozen as 10. A dozen is 12."),
-                 (a + b, "%d is the number of dozens and scores together. Change each to bananas first." % (a + b))]
+        wrong = [slip("%d × 12 + %d × 12" % (a, b), "That counts a score as 12: {sum}. A score is 20."),
+                 slip("%d × 10 + %d × 20" % (a, b), "That counts a dozen as 10: {sum}. A dozen is 12."),
+                 slip("%d + %d" % (a, b), "That adds the dozens and the scores: {sum}. Change each to bananas first.")]
         lines = [("1 dozen = 12, 1 score = 20", True), ("%d × 12 = %d" % (a, a * 12), False), ("%d × 20 = %d" % (b, b * 20), False)]
         steps = [("%d dozen = %d × 12 = %d bananas." % (a, a, a * 12), ""), ("%d score = %d × 20 = %d bananas." % (b, b, b * 20), ""),
                  ("Altogether %d + %d = %d bananas." % (a * 12, b * 20, ans), "%d + %d = %d" % (a * 12, b * 20, ans))]
@@ -398,9 +454,9 @@ def dozen_gross(kind, a, b, diff):
         ans = total - b * 12
         assert ans == (a * 12 - b) * 12
         text = "A box has %d gross of buttons. %d dozen buttons are used. How many buttons are left?" % (a, b)
-        wrong = [(a * 12 - b, "%d is the number of dozens left. Change dozens to buttons: multiply by 12." % (a * 12 - b)),
-                 (a * 100 - b * 12, "This takes a gross as 100. A gross is 144."),
-                 (total - b, "This takes away %d buttons, but %d dozen were used." % (b, b))]
+        wrong = [slip("%d × 12 − %d" % (a, b), "That is the number of dozens left: {sum}. Change dozens to buttons: multiply by 12."),
+                 slip("%d × 100 − %d × 12" % (a, b), "That takes a gross as 100: {sum}. A gross is 144."),
+                 slip("%d − %d" % (total, b), "That takes away %d buttons: {sum}. But %d dozen were used, which is %d × 12 = %d buttons." % (b, b, b, b * 12))]
         lines = [("1 gross = 144", True), ("%d × 144 = %d" % (a, total), False), ("%d × 12 = %d" % (b, b * 12), False)]
         steps = [("%d gross = %d × 144 = %d buttons." % (a, a, total), ""), ("%d dozen = %d × 12 = %d buttons." % (b, b, b * 12), ""),
                  ("Left: %d − %d = %d buttons." % (total, b * 12, ans), "%d - %d = %d" % (total, b * 12, ans))]
@@ -456,10 +512,15 @@ def gross_cost(group, n_group, cost, n, item, diff):
         text = "%s of %s costs %s. What is the cost of %d %s?" % (gword[0].upper() + gword[1:], item, money(cost), n, item)
     else:
         text = "%s %s cost %s. What is the cost of %d %s?" % ("A dozen" if n_group == 1 else gword[0].upper() + gword[1:], item, money(cost), n, item)
-    wrong = [(money(cost * n // (size // 12 * 10)) if cost * n % (size // 12 * 10) == 0 else money(ans + each * 12),
-              "This takes a dozen as 10. A dozen is 12." if cost * n % (size // 12 * 10) == 0 else "This is the cost of 12 more %s than asked." % item),
-             (money(each), "%s is the cost of one. Multiply by %d." % (money(each), n)),
-             (money(ans - each), "This is the cost of one fewer than %d." % n)]
+    ten = size // 12 * 10        # the group counted with a dozen as 10
+    assert cost * n % ten == 0
+    if group == "gross":
+        as_ten = "%s as %d × 12 × 10 = %d" % (gword, n_group, ten) if n_group > 1 else "a gross as 12 × 10 = %d" % ten
+    else:
+        as_ten = "%s as %d × 10 = %d" % (gword, n_group, ten) if n_group > 1 else None
+    wrong = [slip("%d ÷ %d × %d" % (cost, ten, n), "That takes a dozen as 10%s: {sum}. A dozen is 12." % (", so " + as_ten if as_ten else ""), money),
+             slip("%d ÷ %d" % (cost, size), "That is the cost of one: {sum}. Multiply by %d." % n, money),
+             slip("%d × %d" % (n - 1, each), "That is the cost of %d, one fewer than %d: {sum}." % (n - 1, n), money)]
     hints = [
         "First find how many %s there are in %s." % (item, gword),
         "Find the cost of one, then multiply by %d." % n,
@@ -499,11 +560,15 @@ def divide_back(a, q, r, b, diff):
         text = "When a number is divided by %d, the quotient is %d and the remainder is %d. What is the quotient when the same number is divided by %d?" % (a, q, r, b)
     else:
         text = "A number divided by %d gives %d, with nothing left over. What do you get when the same number is divided by %d?" % (a, q, b)
-    wrong = [(a * q // b if (a * q) % b == 0 and a * q // b != ans else ans + 1, "This forgets the remainder %d. The number is %d × %d + %d." % (r, a, q, r) if r else "Count again: this is one more than the answer."),
-             (q * a, "%d is the number itself. One more step: divide it by %d." % (q * a + r, b) if r == 0 else "%d leaves out the remainder and stops before dividing by %d." % (q * a, b)),
-             (q + a, "%d adds %d and %d. To find the number, multiply the divisor by the quotient." % (q + a, a, q))]
-    if r:
-        wrong[1] = (n, "%d is the number itself. One more step: divide it by %d." % (n, b))
+    if r and (a * q) % b == 0 and a * q // b != ans:
+        first = slip("%d ÷ %d" % (a * q, b), "That leaves out the remainder %d: %d × %d = %d, then {sum}. The number is %d + %d = %d." % (r, a, q, a * q, a * q, r, n))
+    elif r:
+        first = slip("%d × %d" % (a, q), "That leaves out the remainder %d and stops before dividing: {sum}. The number is %d + %d = %d; then divide it by %d." % (r, a * q, r, n, b))
+    else:
+        first = (ans + 1, "Check it: %d × %d = %d, not %d." % (b, ans + 1, b * (ans + 1), n))
+    wrong = [first,
+             slip("%d × %d%s" % (a, q, (" + %d" % r) if r else ""), "That is the number itself: {sum}. One more step: divide it by %d." % b),
+             slip("%d + %d" % (a, q), "That adds %d and %d: {sum}. To find the number, multiply the divisor by the quotient." % (a, q))]
     hints = [
         "First find the number: divisor × quotient + remainder.",
         "Then divide that number by %d." % b,
@@ -536,9 +601,10 @@ def gap_subtract(a, b, c, diff):
     key = "gs%d_%d_%d" % (a, b, c)
     text = pick(key, ["What number must be subtracted from the sum of %d and %d to get %d?" % (a, b, c),
                       "The sum of %d and %d is found. Which number must be taken away from it to leave %d?" % (a, b, c)])
-    wrong = [(s + c, "%d adds %d to the sum. We need the gap between the sum and %d." % (s + c, c, c)),
-             (s, "%d is the sum of %d and %d. One more step: how much must go to leave %d?" % (s, a, b, c)),
-             (a - c if a > c else b + c - a, "This leaves out one of the two numbers. First add %d and %d." % (a, b))]
+    wrong = [slip("%d + %d + %d" % (a, b, c), "That adds %d as well: {sum}. We need the gap between the sum and %d." % (c, c)),
+             slip("%d + %d" % (a, b), "That is the sum of %d and %d: {sum}. One more step: how much must go to leave %d?" % (a, b, c)),
+             slip("%d − %d" % (a, c) if a > c else "%d − %d" % (c, a),
+                  "That leaves out %d and finds the gap between %d and %d: {sum}. First add %d and %d." % (b, a, c, a, b))]
     hints = [
         "First add the two numbers.",
         "The number to take away is the gap between the sum and %d." % c,
