@@ -28,6 +28,11 @@ model Parent {
   deletedAt        DateTime?
   children         Student[]
   orders           Order[]
+  // Release 4 (subscriptions, design/SUBSCRIPTION-PLAN.md section 8.3): the
+  // Indian state for the GST place of supply, the family's plan and its payments.
+  billingState       String?
+  familySubscription FamilySubscription?
+  payments           Payment[]
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
 
@@ -111,6 +116,8 @@ model Student {
   city                    String?
   preferredPracticeTime   String?       // "morning"|"afternoon"|"evening"
   sessionLengthMins       Int           @default(15)
+  // Release 4: set while the child is outside the family's plan (paused); null = active.
+  planPausedAt            DateTime?
   analytics               StudentAnalytics?
   // ── Relations ──
   progress                Progress[]
@@ -168,8 +175,82 @@ model UsageLog {
   questionsAttempted Int      @default(0)
   aiChatMessages     Int      @default(0)
   xpEarned           Int      @default(0)
+  // Release 4 (design/SUBSCRIPTION-PLAN.md section 8.2): per-child meters, one row per India-time day.
+  coachLooks         Int      @default(0)  // board-coach looks
+  voiceChars         Int      @default(0)  // characters spoken live by Sarvam
+  listenTurns        Int      @default(0)  // spoken turns listened to by Sarvam
+  helpUses           Int      @default(0)  // AI helper uses, all kinds together
 
   @@unique([studentId, date])
+}
+
+// ── Family subscriptions (Release 4, design/SUBSCRIPTION-PLAN.md section 8.3) ──
+
+// One subscription per family (the parent account).
+model FamilySubscription {
+  id                     String    @id @default(cuid())
+  parentId               String    @unique
+  parent                 Parent    @relation(fields: [parentId], references: [id])
+  planKey                String    // "free" | "solo" | "family" | "family_plus" (src/lib/billing/plans.ts)
+  planVersion            Int       @default(1)         // the catalogue version bought (grandfathering)
+  billingPeriod          String    @default("monthly") // "monthly" | "yearly"
+  extraChildren          Int       @default(0)
+  status                 String    // "trialing" | "active" | "past_due" | "grace" | "cancelled" | "lapsed"
+  trialEndsAt            DateTime?
+  currentPeriodStart     DateTime?
+  currentPeriodEnd       DateTime?
+  graceEndsAt            DateTime?
+  cancelAtPeriodEnd      Boolean   @default(false)
+  pendingPlanKey         String?   // a downgrade waiting for the period end
+  provider               String    @default("none")   // "none" | "test" | "razorpay" | "comp"
+  providerCustomerId     String?
+  providerSubscriptionId String?   @unique
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  @@index([status, currentPeriodEnd])
+}
+
+// One row per charge or one-time payment. Replaces Order (which is per child).
+model Payment {
+  id                String    @id @default(cuid())
+  parentId          String
+  parent            Parent    @relation(fields: [parentId], references: [id])
+  kind              String    // "first" | "renewal" | "upgrade" | "extra_child" | "yearly"
+  planKey           String
+  amountPaise       Int       // what the parent paid, GST included
+  taxPaise          Int       @default(0)
+  status            String    // "pending" | "paid" | "failed" | "refunded" | "partly_refunded"
+  refundedPaise     Int       @default(0)
+  provider          String
+  providerPaymentId String?   @unique
+  providerOrderId   String?
+  invoiceNumber     String?   @unique
+  periodStart       DateTime?
+  periodEnd         DateTime?
+  createdAt         DateTime  @default(now())
+
+  @@index([parentId, createdAt])
+}
+
+// Every provider event, stored once (idempotency and audit). No payload is kept.
+model PaymentEvent {
+  id          String    @id @default(cuid())
+  provider    String
+  eventId     String
+  type        String
+  receivedAt  DateTime  @default(now())
+  processedAt DateTime?
+  result      String?   // "applied" | "ignored" | "error: ..."
+
+  @@unique([provider, eventId])
+}
+
+// One trial per parent email. Only a SHA-256 of the normalised email is kept.
+model TrialGrant {
+  emailHash String   @id
+  grantedAt DateTime @default(now())
+  endsAt    DateTime
 }
 
 // ── Topic ──────────────────────────────────────────────────────────────────
