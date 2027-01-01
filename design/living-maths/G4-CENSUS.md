@@ -39,22 +39,22 @@ How it was made:
 | Fractions | `gr4_fractions` | 142 | 142 | 89 | 63% | fractions 88, flow 1 |
 | Operations & BODMAS | `gr4_operations` | 201 | 201 | 168 | 84% | place 90, expr 77, bar 1 |
 | Decimal Fractions | `gr4_decimals` | 112 | 112 | 65 | 58% | place 63, expr 2 |
-| Decimal Units of Measurement | `gr4_units` | 103 | 103 | 47 | 46% | ladder 31, bar 16 |
-| Algebraic Expressions | `gr4_algebra` | 131 | 131 | 73 | 56% | expr 67, place 6 |
-| Equations | `gr4_equations` | 134 | 134 | 109 | 81% | flow 109 |
-| Puzzles & Magic Squares | `gr4_puzzles` | 61 | 61 | 17 | 28% | expr 9, place 8 |
-| Sequence & Series | `gr4_sequences` | 86 | 86 | 65 | 76% | sequence 53, place 12 |
-| Measurement of Time & Calendar | `gr4_time` | 72 | 72 | 0 | 0% | — |
+| Decimal Units of Measurement | `gr4_units` | 144 | 144 | 82 | 57% | ladder 66, bar 16 |
+| Algebraic Expressions | `gr4_algebra` | 169 | 169 | 100 | 59% | expr 94, place 6 |
+| Equations | `gr4_equations` | 174 | 174 | 149 | 86% | flow 149 |
+| Puzzles & Magic Squares | `gr4_puzzles` | 119 | 119 | 74 | 62% | expr 66, place 8 |
+| Sequence & Series | `gr4_sequences` | 129 | 129 | 105 | 81% | sequence 93, place 12 |
+| Measurement of Time & Calendar | `gr4_time` | 122 | 122 | 0 | 0% | — |
 | Angles | `gr4_angles` | 119 | 119 | 61 | 51% | geometry 59, flow 2 |
 | Triangles | `gr4_triangles` | 106 | 106 | 55 | 52% | geometry 55 |
 | Quadrilaterals | `gr4_quads` | 126 | 126 | 76 | 60% | geometry 75, flow 1 |
 | Circle | `gr4_circle` | 72 | 72 | 31 | 43% | geometry 31 |
 | Data Handling & Graphs | `gr4_data` | 77 | 77 | 8 | 10% | bar 8 |
 | Squares & Square Roots | `gr4_squares` | 70 | 70 | 27 | 39% | squares 23, expr 4 |
-| Ratio & Proportion | `gr4_ratio` | 69 | 69 | 32 | 46% | bar 21, ratio 11 |
-| Age Problems | `gr4_ages` | 58 | 58 | 34 | 59% | bar 17, expr 12, place 5 |
+| Ratio & Proportion | `gr4_ratio` | 93 | 93 | 53 | 57% | ratio 28, bar 25 |
+| Age Problems | `gr4_ages` | 81 | 81 | 57 | 70% | expr 27, bar 24, place 6 |
 | Counting & Arrangements | `gr4_counting` | 58 | 58 | 5 | 9% | counting 5 |
-| **All Grade 4** | | **2074** | **2074** | **1107** | **53%** | |
+| **All Grade 4** | | **2391** | **2391** | **1350** | **56%** | |
 
 ## 2. Served by an existing board if its chapter were opened
 
@@ -66,20 +66,20 @@ Each board refuses chapters outside its `nodes` set. Trying every board on every
 | Factors & Multiples | 21 | place 16, expr 5 |
 | Fractions | 4 | place 4 |
 | Operations & BODMAS | 3 | squares 2, journey 1 |
-| Decimal Units of Measurement | 28 | place 25, expr 2, squares 1 |
+| Decimal Units of Measurement | 34 | place 31, expr 2, squares 1 |
 | Algebraic Expressions | 1 | squares 1 |
 | Equations | 7 | expr 5, place 2 |
-| Sequence & Series | 5 | expr 4, squares 1 |
-| Measurement of Time & Calendar | 9 | place 6, expr 3 |
+| Sequence & Series | 8 | expr 7, squares 1 |
+| Measurement of Time & Calendar | 12 | place 8, expr 4 |
 | Angles | 7 | expr 7 |
 | Triangles | 4 | expr 2, place 2 |
 | Quadrilaterals | 18 | place 7, expr 6, squares 5 |
 | Circle | 6 | place 4, squares 1, expr 1 |
 | Data Handling & Graphs | 15 | place 7, expr 5, squares 3 |
 | Squares & Square Roots | 9 | place 8, expr 1 |
-| Ratio & Proportion | 13 | place 8, expr 4, squares 1 |
+| Ratio & Proportion | 14 | place 9, expr 4, squares 1 |
 | Counting & Arrangements | 11 | expr 7, squares 2, geometry 1, place 1 |
-| **All** | **162** | expr 53, place 90, squares 17, journey 1, geometry 1 |
+| **All** | **175** | expr 57, place 99, squares 17, journey 1, geometry 1 |
 
 ## 3. Why served topics still have gaps
 
@@ -100,21 +100,21 @@ Shapes: 26 × Long sums in a story, patterns and carry questions; 5 × Missing d
 **Decimal Fractions** (47 not served of 112).
 Shapes: 23 × Decimal reasoning (calculator slips, ÷ 0.25); 17 × Decimal place value, comparing, writing tenths; 4 × Decimal stories with several steps (litres, metres, money); 2 × No working: the lesson has no line of maths.
 
-**Decimal Units of Measurement** (56 not served of 103).
-Board reasons: 56 × bar no recipe matches the lesson.
-Shapes: 45 × Measurement puzzles (overlaps, cuts, posts, leaks); 4 × No working: the lesson has no line of maths; 3 × Convert between units (mm, cm, m, km; g, kg; ml, litre); 2 × Key is "None of these", "All of these" or "data inadequate".
+**Decimal Units of Measurement** (62 not served of 144).
+Board reasons: 62 × bar no recipe matches the lesson.
+Shapes: 51 × Measurement puzzles (overlaps, cuts, posts, leaks); 4 × No working: the lesson has no line of maths; 3 × Convert between units (mm, cm, m, km; g, kg; ml, litre); 2 × Key is "None of these", "All of these" or "data inadequate".
 
-**Algebraic Expressions** (58 not served of 131).
-Shapes: 36 × Write an expression or equation from words (answer has letters); 10 × Simplify, expand or divide expressions (answer has letters); 6 × Expression stories with a number answer; 4 × Value of an expression when the letters are given.
+**Algebraic Expressions** (69 not served of 169).
+Shapes: 43 × Write an expression or equation from words (answer has letters); 10 × Simplify, expand or divide expressions (answer has letters); 6 × Expression stories with a number answer; 4 × Put in the values and compare the options.
 
-**Equations** (25 not served of 134).
+**Equations** (25 not served of 174).
 Shapes: 21 × Equations the generator refuses (fractions, unknown under a bar, negatives, traps); 3 × Form the equation from words (answer is an equation); 1 × Key is "None of these", "All of these" or "data inadequate".
 
-**Puzzles & Magic Squares** (44 not served of 61).
-Shapes: 13 × Expressions the board refuses (negative middle results, long lines); 12 × Expressions with "of" and fractions; 12 × Which expression has the greatest or least value, or equals a number; 4 × No working: the lesson has no line of maths.
+**Puzzles & Magic Squares** (45 not served of 119).
+Shapes: 14 × Expressions the board refuses (negative middle results, long lines); 12 × Expressions with "of" and fractions; 12 × Which expression has the greatest or least value, or equals a number; 4 × No working: the lesson has no line of maths.
 
-**Sequence & Series** (21 not served of 86).
-Shapes: 4 × Other; 4 × The nth term of an arithmetic sequence: first + (n − 1) × difference; 3 × Next term or missing term, constant difference; 2 × Growing differences (differences go up by a fixed step).
+**Sequence & Series** (24 not served of 129).
+Shapes: 6 × Next term or missing term, constant difference; 4 × Other; 4 × The nth term of an arithmetic sequence: first + (n − 1) × difference; 2 × Growing differences (differences go up by a fixed step).
 
 **Angles** (58 not served of 119).
 Shapes: 15 × Clock hands; 13 × Turning to face a direction (compass); 10 × Complements and supplements (including with letters); 8 × No working: the lesson has no line of maths.
@@ -135,11 +135,11 @@ Shapes: 23 × Needs the printed figure (the question points at a picture); 20 ×
 **Squares & Square Roots** (43 not served of 70).
 Shapes: 12 × Other; 7 × Expressions with squares: x² − y², (x + y)², sums of squares, numbers between two squares; 7 × Square story with several steps (trays, rangoli, gardens, money); 7 × Which option is a perfect square (or not a square).
 
-**Ratio & Proportion** (37 not served of 69).
-Board reasons: 37 × bar no recipe matches the lesson.
+**Ratio & Proportion** (40 not served of 93).
+Board reasons: 40 × bar no recipe matches the lesson.
 Shapes: 16 × Unitary method: cost or amount for a new quantity (direct); 8 × Other ratio questions; 5 × Other; 5 × Three people in a ratio, or two ratios joined.
 
-**Age Problems** (24 not served of 58).
+**Age Problems** (24 not served of 81).
 Shapes: 22 × Ages later or earlier; 2 × Long sums in a story, patterns and carry questions.
 
 **Counting & Arrangements** (53 not served of 58).
@@ -209,7 +209,7 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Decimal reasoning (calculator slips, ÷ 0.25) | 23 | 0 / 13 | no | — | `EXT_G4_FP_2022_021` Solve: 12.1212+17.005−9.1102=?<br>`G4A_DECIMALS_015` One cricket ball weighs 0.16 kg. What is the weight of 25 such balls?<br>`G4A_DECIMALS_039` Asha saves Rs. 2.50 on Monday. Each day after that she saves 50 paise… | Reasoning about operations. |
 | Other | 23 | 0 / 13 | no | — | `EXT_G4_FP_2022_021` Solve: 12.1212+17.005−9.1102=?<br>`G4A_DECIMALS_015` One cricket ball weighs 0.16 kg. What is the weight of 25 such balls?<br>`G4A_DECIMALS_039` Asha saves Rs. 2.50 on Monday. Each day after that she saves 50 paise… | No rule matched. |
 
-### Decimal Units of Measurement (`gr4_units`): 56 not served
+### Decimal Units of Measurement (`gr4_units`): 62 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
@@ -217,16 +217,17 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Key is "None of these", "All of these" or "data inadequate" | 2 | 0 / 0 | partly | — | `EXT_G4_FP_2023_024` 100 decigrams + 300 decagrams = ___ grams<br>`EXT_G4_FP_2025_034` 160 hectogram rice distributed among 25 people. Each gets ___ grams. | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
 | Convert between units (mm, cm, m, km; g, kg; ml, litre) | 3 | 0 / 0 | yes | Unit ladder | `EXT_G4_FP_2024_040` Convert 29 decameters to centimeters.<br>`G4A_UNITS_037` A jug holds 2000 ml of water. How many litres is that?<br>`PYQ_2017_Q30` Express 7 kg 70gm as a decimal equivalent in kg. | One step on the ladder (× or ÷ by 10, 100, 1000); the bar board left unit conversions on their table lessons. |
 | Clock times, durations, calendars | 2 | 0 / 0 | partly | Unit ladder | `G4A_UNITS_018` A leaking tap drips 5 ml of water every minute. How many litres of wa…<br>`G4A_UNITS_029` An empty tank holds 50 litres. A tap pours 4 litres of water into it… | A timeline in hours and minutes; the puzzles add gains, losses and time zones. |
-| Measurement puzzles (overlaps, cuts, posts, leaks) | 45 | 0 / 0 | no | — | `EXT_G4_FP_2020_029` Gold ring 5g 15mg as decimal grams?<br>`G4A_UNITS_020` Pencils are sold only in packets of a dozen, and erasers only in pack…<br>`PYQ_2019_Q37` Express 7 kg 70 gram as decimal: | Each puzzle has its own trick (fence posts, overlaps, one more cut); nothing shared to generate. |
+| Measurement puzzles (overlaps, cuts, posts, leaks) | 51 | 0 / 0 | no | — | `EXT_G4_FP_2020_029` Gold ring 5g 15mg as decimal grams?<br>`G4A_UNITS_024` A shopkeeper buys 1 gross of pens for ₹720 and sells them at ₹8 each.…<br>`PYQ_2018_Q26` Twelve dozens of notebooks are piled up. Each notebook is 5mm thick.… | Each puzzle has its own trick (fence posts, overlaps, one more cut); nothing shared to generate. |
 
-### Algebraic Expressions (`gr4_algebra`): 58 not served
+### Algebraic Expressions (`gr4_algebra`): 69 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | No working: the lesson has no line of maths | 2 | 0 / 1 | no | never: words only | `PYQ_2018_Q37` The side of a square measures (3a + 2b). Its perimeter would be?<br>`Q_CH13_024` Which of the following pairs are unlike terms? | Nothing to animate: the lesson explains in words only. |
+| Put in the values and compare the options | 4 | 0 / 0 | yes | Expressions board, more shapes | `G4_C_ALGEBRA_025` Which of these expressions has the value 21 when a = 3 and b = 2?<br>`G4_C_ALGEBRA_026` Which of these expressions has the value 53 when x = 3 and y = 4?<br>`G4_C_ALGEBRA_027` Which of these expressions has the value 68 when c = 4 and d = 8? | Each option is an expression worked out with the values: the equals ladder four times. |
 | Value of an expression when the letters are given | 4 | 0 / 0 | yes | Expressions board, more shapes | `Q_CH13_001` If a = 3, find the value of a + 4.<br>`Q_CH13_002_V02` If a=3,b=9: a²=?<br>`Q_CH13_005` If a = 3, find the value of a². | Replace the letters, then the equals ladder. |
 | Simplify, expand or divide expressions (answer has letters) | 10 | 0 / 5 | partly | Expressions board, more shapes | `EXT_G4_WS2_CH13_004` What is 4 more than the sum of a and b?<br>`G4A_ALGEBRA_003` Simplify: 7a + 3b − 2a + b<br>`PYQ_2017_Q18` The sum of the ages of a mother and daughter 5 years ago was 5x. How… | Like terms and the distributive law with letters; the lessons check with a number instead of moving terms. |
-| Write an expression or equation from words (answer has letters) | 36 | 0 / 25 | no | — | `EXT_G4_FP_2020_037` Rectangle: length=breadth+2. Breadth=a+2. Perimeter?<br>`G4A_ALGEBRA_012` Riya has 3 boxes with m mangoes in each and 5 loose mangoes. Sameer h…<br>`PYQ_2017_Q24` The letter 'P' represents an even number. Which of the following woul… | Translation from words; the lessons try numbers, there is no working to animate. |
+| Write an expression or equation from words (answer has letters) | 43 | 0 / 25 | no | — | `EXT_G4_FP_2020_037` Rectangle: length=breadth+2. Breadth=a+2. Perimeter?<br>`G4A_ALGEBRA_014` A piece of wire is bent to make a square with each side (3a + 6) cm l…<br>`G4_C_ALGEBRA_035` Each side of a regular pentagon is (2p + 2) cm. Which expression give… | Translation from words; the lessons try numbers, there is no working to animate. |
 | Expression stories with a number answer | 6 | 0 / 5 | partly | Expressions board, more shapes | `EXT_G4_WS2_CH13_002` Mann reads k pages in an hour. How many pages can he read in 6 hours?<br>`G4A_ALGEBRA_023` Five whole numbers come one after another, like 6, 7, 8, 9, 10. The m…<br>`Q_CH13_014` Diya has m ten-rupee notes. What is the total amount Diya has? | Build the expression, then evaluate. |
 
 ### Equations (`gr4_equations`): 25 not served
@@ -238,7 +239,7 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Equations the generator refuses (fractions, unknown under a bar, negatives, traps) | 21 | 0 / 4 | partly | Equations board, more shapes | `EXT_G4_FP_2021_036` 1/3+1/2+1/x=4. Find x.<br>`G4A_EQUATIONS_022` The two digits of a two-digit number add up to 9. When the digits are…<br>`G4A_EQUATIONS_032` When a number is divided by 8, the quotient is 9 and the remainder is… | Listed in SCALE-UP: each needs its own generator step. |
 | Other | 21 | 0 / 4 | no | — | `EXT_G4_FP_2021_036` 1/3+1/2+1/x=4. Find x.<br>`G4A_EQUATIONS_022` The two digits of a two-digit number add up to 9. When the digits are…<br>`G4A_EQUATIONS_032` When a number is divided by 8, the quotient is 9 and the remainder is… | No rule matched. |
 
-### Puzzles & Magic Squares (`gr4_puzzles`): 44 not served
+### Puzzles & Magic Squares (`gr4_puzzles`): 45 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
@@ -246,10 +247,10 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Which expression has the greatest or least value, or equals a number | 12 | 0 / 7 | yes | Expressions board, more shapes | `EXT_G4_FP_2022_005` 2-digit × 3-digit: (*8)×(**7). Which can be product?<br>`G4A_PUZZLES_007` Two signs are missing: 8 __ 4 __ 2 = 10. Which two signs, in this ord…<br>`G4A_PUZZLES_022` I am a 3-digit number. My hundreds digit is double my ones digit. My… | Each option on the equals ladder; four short ladders. |
 | Expressions with "of" and fractions | 12 | 0 / 7 | yes | Expressions board, more shapes | `EXT_G4_FP_2020_010` Teacher's 3-digit odd number: hundreds digit >8, tens digit 4 more th…<br>`EXT_G4_FP_2024_035` Queue of 63 students. You are 13th from beginning, friend is 19th fro…<br>`Q_CH15_001` In a 3×3 magic square, the sums of each row, column, and diagonal are: | "of" as ×, fractions exact: the ladder with fraction terms. |
 | Word problems written as one expression | 3 | 0 / 2 | partly | Expressions board, more shapes | `Q_CH15_004` In this magic square, find A and B. / 9 / 15 / 6 / / A / 10 / 13 / /…<br>`Q_CH15_013` Find the missing number: / 3 / 4 / 25 / / 5 / 7 / 71 / / 6 / 8 / ? /<br>`Q_CH15_025` Rohan makes a 3×3 magic square using 9 consecutive odd numbers starti… | Build the expression from the story, then ladder it. |
-| Expressions the board refuses (negative middle results, long lines) | 13 | 0 / 11 | partly | Expressions board, more shapes | `G4A_PUZZLES_003` In the sum 4P + 25 = 71, the letter P stands for one digit, so 4P is…<br>`G4A_PUZZLES_010` In the sum 3P + P8 = 82, the letter P stands for the same digit both…<br>`G4A_PUZZLES_021` In the sum P + P + P = QP, the letters P and Q stand for two differen… | Owner default: negatives refused in nested brackets for now. |
-| Other | 13 | 0 / 11 | no | — | `G4A_PUZZLES_003` In the sum 4P + 25 = 71, the letter P stands for one digit, so 4P is…<br>`G4A_PUZZLES_010` In the sum 3P + P8 = 82, the letter P stands for the same digit both…<br>`G4A_PUZZLES_021` In the sum P + P + P = QP, the letters P and Q stand for two differen… | No rule matched. |
+| Expressions the board refuses (negative middle results, long lines) | 14 | 0 / 11 | partly | Expressions board, more shapes | `G4A_PUZZLES_003` In the sum 4P + 25 = 71, the letter P stands for one digit, so 4P is…<br>`G4A_PUZZLES_010` In the sum 3P + P8 = 82, the letter P stands for the same digit both…<br>`G4A_PUZZLES_021` In the sum P + P + P = QP, the letters P and Q stand for two differen… | Owner default: negatives refused in nested brackets for now. |
+| Other | 14 | 0 / 11 | no | — | `G4A_PUZZLES_003` In the sum 4P + 25 = 71, the letter P stands for one digit, so 4P is…<br>`G4A_PUZZLES_010` In the sum 3P + P8 = 82, the letter P stands for the same digit both…<br>`G4A_PUZZLES_021` In the sum P + P + P = QP, the letters P and Q stand for two differen… | No rule matched. |
 
-### Sequence & Series (`gr4_sequences`): 21 not served
+### Sequence & Series (`gr4_sequences`): 24 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
@@ -257,20 +258,20 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | The nth term of an arithmetic sequence: first + (n − 1) × difference | 4 | 0 / 1 | yes | Sequence strip | `EXT_G4_WS2_CH16_018` A sequence is formed by repeating 5 symbols: *, ■, ○, △, ⊕. Which sym…<br>`G4A_SEQUENCES_001` Look at this number pattern: 2, 50, 5, 46, 8, 42, 11, 38, ... What is…<br>`G4A_SEQUENCES_005` Farid arranges dots in rows to make a triangle. The 1st row has 1 dot… | One formula with a picture (n − 1 jumps); lessons write exactly "(n − 1) × d", then add. |
 | Sequence word problem (rows, rings, days) | 2 | 0 / 1 | partly | Sequence strip | `G4A_SEQUENCES_006` Arun saves ₹5 on the first day. Every day after that he saves ₹3 more…<br>`G4A_SEQUENCES_008` Pattern A is 5, 9, 13, 17, ... and goes up by 4 each time. Pattern B… | Usually an arithmetic sequence underneath, but each asks for something different (a term, a sum, how many fit). |
 | Sum of an arithmetic sequence (pair the ends) | 2 | 0 / 1 | partly | Sequence strip | `EXT_G4_FP_2021_027` Sum of series 1,3,5,7,...,27?<br>`PYQ_2017_Q05` A man walked a total of 66 km in 6 days. Every day he walked 4 km les… | Pairing first and last is regular; counting the terms first and odd counts vary. |
-| Next term or missing term, constant difference | 3 | 0 / 0 | yes | Sequence strip | `EXT_G4_WS2_CH16_017` How many terms are in the sequence: 1, 7, 13, 19, 25, ......., 103?<br>`G4A_SEQUENCES_002` The pattern 4, 9, 14, 19, ... goes up by 5 each time and ends at 99.…<br>`PYQ_2017_Q12` How many terms are there in the sequence: 1, 8, 15, 22, 29, .........… | Find the difference from two pairs, then add it on: the most regular shape in the chapter. |
+| Next term or missing term, constant difference | 6 | 0 / 0 | yes | Sequence strip | `EXT_G4_WS2_CH16_017` How many terms are in the sequence: 1, 7, 13, 19, 25, ......., 103?<br>`G4_C_SEQUENCES_041` How many numbers are there in the list 8, 17, 26, ..., 359?<br>`G4_C_SEQUENCES_043` How many numbers are there in the list 15, 19, 23, ..., 259? | Find the difference from two pairs, then add it on: the most regular shape in the chapter. |
 | Growing differences (differences go up by a fixed step) | 2 | 0 / 0 | yes | Sequence strip | `EXT_G4_FP_2020_003` Series: 64,81,100,121,... Which number NOT in series?<br>`Q_CH16_009` Find the next two terms: 4, 7, 11, 18, 29, ______, ______ | Two rows of jumps (the differences, then their differences); a fixed method. |
 | Which number does not belong (odd one out) | 1 | 0 / 1 | partly | Sequence strip | `Q_CH16_021` Which number does NOT belong: 2, 5, 10, 17, 28, 37 | Differences show the break; the lesson then names the fix. |
 | Special patterns: squares, primes, Roman numerals, fractions, repeating cycles, digit patterns | 2 | 0 / 0 | no | — | `EXT_G4_FP_2024_002` (x+9) is 2-digit prime. Find 12th even number after it?<br>`Q_CH16_010` Find the next term in the sequence: 1/5, 2/5, 4/5, 7/5, 11/5, ______ | Each pattern is its own idea; no shared working. |
 | Other | 4 | 0 / 0 | no | — | `EXT_G4_FP_2023_003` W+9 is odd. 48th even number after it?<br>`Q_CH16_001` Find the missing term: 9999999, 777777, ______, 3333, 111<br>`Q_CH16_007` Which number should replace the asterisk? 37, 39, 42, 47, 54, *, 78 | No rule matched. |
 
-### Measurement of Time & Calendar (`gr4_time`): 72 not served
+### Measurement of Time & Calendar (`gr4_time`): 122 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
-| No working: the lesson has no line of maths | 1 | 0 / 1 | no | never: words only | `Q_CH17_022` Rahul celebrated his 5th birthday on 3rd August 2014 which was a Sund… | Nothing to animate: the lesson explains in words only. |
+| No working: the lesson has no line of maths | 4 | 0 / 1 | no | never: words only | `G4_C_TIME_018` A ferry leaves at 6:05 am. The journey takes 8 hours. At what time do…<br>`G4_C_TIME_043` The flight lands at 9:55 am. What is this time on the 24-hour clock?<br>`G4_C_TIME_045` The shop opens at 04:50 on the 24-hour clock. What is this time on th… | Nothing to animate: the lesson explains in words only. |
 | Key is "None of these", "All of these" or "data inadequate" | 1 | 0 / 1 | partly | — | `EXT_G4_FP_2023_034` Angle between hour and minute hand at 8:30 am? | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
-| Clock times, durations, calendars | 56 | 0 / 33 | partly | Unit ladder | `EXT_G4_FP_2020_009` 17th of month is Saturday. First day of month was?<br>`G4A_TIME_003` How many days are there in February 2028?<br>`PYQ_2019_Q33` A boy celebrated his 10th birthday on 15th April 2019 which was a Mon… | A timeline in hours and minutes; the puzzles add gains, losses and time zones. |
-| Measurement puzzles (overlaps, cuts, posts, leaks) | 14 | 0 / 6 | no | — | `EXT_G4_FP_2021_022` Teacher: angle between hands=45°. What time?<br>`EXT_G4_WS2_CH17_010` The school vacation began on 22nd April and lasted for 40 days. When…<br>`PYQ_2018_Q18` Express the time 3 hrs 45 min as decimal fraction | Each puzzle has its own trick (fence posts, overlaps, one more cut); nothing shared to generate. |
+| Clock times, durations, calendars | 94 | 0 / 33 | partly | Unit ladder | `EXT_G4_FP_2020_009` 17th of month is Saturday. First day of month was?<br>`G4_C_TIME_003` 22 August 2025 was a Friday. What day of the week was 10 September 20…<br>`G4_C_TIME_040` A song is 14 minutes 53 seconds long. How many seconds is that? | A timeline in hours and minutes; the puzzles add gains, losses and time zones. |
+| Measurement puzzles (overlaps, cuts, posts, leaks) | 23 | 0 / 6 | no | — | `EXT_G4_FP_2021_022` Teacher: angle between hands=45°. What time?<br>`G4A_TIME_010` A train leaves Mumbai at 22:40 and reaches Goa at 05:10 the next morn…<br>`G4_C_TIME_047` What date is 77 days after 1 September 2024? (Give the day and month.) | Each puzzle has its own trick (fence posts, overlaps, one more cut); nothing shared to generate. |
 
 ### Angles (`gr4_angles`): 58 not served
 
@@ -343,13 +344,13 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Square story with several steps (trays, rangoli, gardens, money) | 7 | 0 / 4 | no | Square and root | `EXT_G4_FP_2021_005` In a hall, the chairs are arranged so that the number of rows is equa…<br>`G4A_SQUARES_039` 144 children stand in a square formation, with the same number in eve…<br>`G4A_SQUARES_042` Soldiers stand in a square formation, with the same number in every r… | Each story chains a square or root with other operations in its own order; a board could only animate the square step. |
 | Other | 12 | 0 / 3 | no | — | `EXT_G4_FP_2023_032` Sum of which two numbers gives a square? 159&165, 198&145, 189&330, n…<br>`G4A_SQUARES_004` A number ends in the digit 7. Which digit does its square end in?<br>`G4A_SQUARES_034` I am a two-digit perfect square. The sum of my two digits is 13. Whic… | No rule matched. |
 
-### Ratio & Proportion (`gr4_ratio`): 37 not served
+### Ratio & Proportion (`gr4_ratio`): 40 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | Inverse variation (men and days, same work, speed and time) | 1 | 0 / 0 | yes | Ratio (unitary) table | `G4A_RATIO_032` 8 workers can paint a school in 12 days, all working at the same spee… | Keep the product (men × days), then divide: one shape. |
 | Three people in a ratio, or two ratios joined | 5 | 0 / 3 | partly | Ratio (unitary) table | `G4A_RATIO_014` ₹ 120 is shared among Amit, Bina and Chetan in the ratio 1 : 2 : 3. H…<br>`G4A_RATIO_020` What is the ratio 18 : 24 : 30 in its simplest form?<br>`G4A_RATIO_028` 96 sweets are shared among three children in the ratio 1 : 3 : 4. Wha… | One tape of a + b + c parts is regular; joining two ratios (a : b and b : c) adds a step. |
-| A ratio that changes after more is added | 2 | 0 / 1 | partly | Per-cent bar, more recipes | `G4A_RATIO_018` 45 mangoes are shared between Kiran and Leela in the ratio 4 : 5. How…<br>`G4A_RATIO_044` Some sweets are shared between Anu and Bala in the ratio 3 : 4, with… | Bar model with an extra piece; the stories differ. |
+| A ratio that changes after more is added | 5 | 0 / 1 | partly | Per-cent bar, more recipes | `G4A_RATIO_018` 45 mangoes are shared between Kiran and Leela in the ratio 4 : 5. How…<br>`G4A_RATIO_044` Some sweets are shared between Anu and Bala in the ratio 3 : 4, with…<br>`G4_C_RATIO_018` In a class, the ratio of boys to girls is 4 : 7. There are 12 more gi… | Bar model with an extra piece; the stories differ. |
 | Unitary method: cost or amount for a new quantity (direct) | 16 | 0 / 8 | yes | Ratio (unitary) table | `G4A_RATIO_003` 4 notebooks cost ₹ 60. How many rupees does 1 notebook cost?<br>`G4A_RATIO_025` Asha's money and Bina's money are in the ratio 2 : 3. Bina's money an…<br>`G4A_RATIO_036` A carpenter takes 12 minutes to cut a long wooden pole into 4 pieces.… | Divide to one, multiply up; the bar recipe refuses decimal unit values and dozens, the table would not. |
 | Other ratio questions | 8 | 0 / 2 | partly | Per-cent bar, more recipes | `G4A_RATIO_001` A class has 12 boys and 18 girls. What is the ratio of boys to girls…<br>`G4A_RATIO_005` Which of these ratios is equal to 2 : 3?<br>`G4A_RATIO_012` A kabaddi club has 20 children. 8 of them are girls. What is the rati… | Bar model ratio with an untidy step. |
 | Other | 5 | 0 / 0 | no | — | `BOOST_EXT_G4_WS2_CH17_003_06` If 4 : 7 = 8 : x, find x.<br>`BOOST_EXT_G4_WS2_CH17_003_08` If 3 : 6 = 6 : x, find x.<br>`G4A_RATIO_030` To make green paint, a painter mixes 2 tins of blue with every 3 tins… | No rule matched. |
@@ -382,21 +383,21 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 
 | # | Family | Kind | Regular | Partly | Likely | Stretch | Owner-held | Topics and groups | Draws | Reuses |
 |---:|---|---|---:|---:|---:|---:|---:|---|---|---|
-| 1 | Expressions board, more shapes | extend | 35 | 41 | 50 | 0 | 0 | fractions: expression 7; algebra: story 6, simplify 10, evaluate 4; puzzles: fraction-of 12, compare-options 12, other 13, story 3; quads: algebra 1; circle: algebra 1; squares: square-expression 7 | The equals ladder with powers (5², 2³), fraction-of terms, negative middle results, letters replaced by their values, and several option expressions worked out side by side. | expr board (equals ladder) |
-| 2 | Factor tree, more shapes | extend | 23 | 47 | 43 | 0 | 0 | factors: other 45, large-hcf 1, hcf-lcm-product 5, three-numbers 12, remainder 4, bells 2; data: venn 1 | Three trees and a three-circle Venn for HCF or LCM of three numbers, the LCM carried on to a clock time or a count of multiples, and remainders added back. | factor board (tree, Venn, digit rules) |
-| 3 | Area and perimeter, more recipes | extend | 29 | 34 | 42 | 0 | 0 | quads: inverse 7, other 17, compare-shapes 3, composite 5, cost-tiles 3; circle: circle 16, compare-shapes 2, composite 10 | The rectangle stage run backwards (side from perimeter or area), with a path or border cut away (outer minus inner), and two shapes with the same perimeter side by side. | geometry board (rectangle stage, unit squares) |
-| 4 | Unit ladder | new board | 0 | 58 | 29 | 0 | 3 | units: time 2; time: time 56 | A ladder of units (km, m, cm, mm; kg, g; litre, ml; hours, minutes) where a quantity steps down or up by its factor, then is shared into containers with any remainder shown. | place board slide (× and ÷ by 10, 100, 1000); journey timeline for clock times |
+| 1 | Unit ladder | new board | 0 | 96 | 48 | 0 | 3 | units: time 2; time: time 94 | A ladder of units (km, m, cm, mm; kg, g; litre, ml; hours, minutes) where a quantity steps down or up by its factor, then is shared into containers with any remainder shown. | place board slide (× and ÷ by 10, 100, 1000); journey timeline for clock times |
+| 2 | Expressions board, more shapes | extend | 39 | 42 | 54 | 0 | 0 | fractions: expression 7; algebra: story 6, simplify 10, substitute-compare 4, evaluate 4; puzzles: fraction-of 12, compare-options 12, other 14, story 3; quads: algebra 1; circle: algebra 1; squares: square-expression 7 | The equals ladder with powers (5², 2³), fraction-of terms, negative middle results, letters replaced by their values, and several option expressions worked out side by side. | expr board (equals ladder) |
+| 3 | Factor tree, more shapes | extend | 23 | 47 | 43 | 0 | 0 | factors: other 45, large-hcf 1, hcf-lcm-product 5, three-numbers 12, remainder 4, bells 2; data: venn 1 | Three trees and a three-circle Venn for HCF or LCM of three numbers, the LCM carried on to a clock time or a count of multiples, and remainders added back. | factor board (tree, Venn, digit rules) |
+| 4 | Area and perimeter, more recipes | extend | 29 | 34 | 42 | 0 | 0 | quads: inverse 7, other 17, compare-shapes 3, composite 5, cost-tiles 3; circle: circle 16, compare-shapes 2, composite 10 | The rectangle stage run backwards (side from perimeter or area), with a path or border cut away (outer minus inner), and two shapes with the same perimeter side by side. | geometry board (rectangle stage, unit squares) |
 | 5 | Triangle facts on the geometry board | extend | 34 | 10 | 34 | 0 | 0 | triangles: angle-sum 34, classify 8; quads: triangle-sides 1; circle: triangle-sides 1 | A triangle whose angles fill in from the 180° rule (ratios as one tape of parts, isosceles twins), sides tested against each other, and its type named from what was found. | geometry board; tape for angle ratios |
 | 6 | Money ledger | new board | 22 | 20 | 29 | 20 | 0 | decimals: story 4; data: average 16; ages: ages 22 | Two columns, money out and money in, filled line by line from the story, then totalled and compared (profit, loss, short by); signed amounts as gains and losses for integers. | bar board (two compared bars); place column sums for the totals |
 | 7 | Fraction wall, more shapes | extend | 16 | 26 | 27 | 0 | 0 | fractions: equivalent 6, compare 10, other 15, remaining 9, story 2 | The fraction wall used to compare and order (common denominator rows), find a missing numerator, and take fractions of what is left in turn. | fractions board (fraction wall) |
 | 8 | Place board, digits | extend | 27 | 5 | 25 | 0 | 0 | numbers: place-value 6, form-number 4; operations: missing-digits 5; decimals: concept 17 | Digits dropped into the place chart to make the greatest or smallest number, digit sums added under the chart, two digits swapped to show the change in place value, and missing digits found column by column. | place board (chart, column sums) |
 | 9 | Equations board, more shapes | extend | 2 | 21 | 12 | 0 | 0 | fractions: fraction-equation 2; equations: other 21 | The equations board with √x as the unknown (then square it), two equations at once (sum and difference), and equations written from words. | flow board (linear generator) |
 | 10 | Ratio (unitary) table | new board | 17 | 5 | 17 | 0 | 0 | ratio: unitary 16, three-part 5, inverse 1 | Two rows (quantity and cost, men and days) with ÷ and × arrows down to one unit and back up, or a kept product for inverse variation; three-part ratios as one tape. | bar board arithmetic and ledger; tape for three-part ratios |
-| 11 | Sequence strip | new board | 9 | 9 | 12 | 0 | 0 | numbers: nth-odd-even 4; sequences: growing 2, sum 2, next-ap 3, nth-term 4, story 2, odd-one-out 1 | The terms sit in boxes on a strip with a jump arc (+d, ×r) between each pair; the nth term is the first box plus (n − 1) jumps, and a sum pairs the ends. | tape (boxes in a row); expr for the a + (n − 1)d line |
+| 11 | Sequence strip | new board | 12 | 9 | 15 | 0 | 0 | numbers: nth-odd-even 4; sequences: growing 2, sum 2, next-ap 6, nth-term 4, story 2, odd-one-out 1 | The terms sit in boxes on a strip with a jump arc (+d, ×r) between each pair; the nth term is the first box plus (n − 1) jumps, and a sum pairs the ends. | tape (boxes in a row); expr for the a + (n − 1)d line |
 | 12 | Angle facts on the geometry board | extend | 10 | 7 | 12 | 0 | 0 | angles: comp-supp 10, other 5, crossing 2 | Crossing lines, straight angles, complements and supplements and parallel lines on the twin stage, with each angle filled in as it is found. | geometry board (angle stage, protractor check) |
 | 13 | Square and root | new board | 8 | 8 | 11 | 7 | 0 | squares: is-square 7, nearest-square 6, square-of 1, next-square 1, find-root 1 | An n × n square of dots or tiles that is split into tens and units to work out n², bracketed between two known squares to find a root, and grown by one border (2n + 1) to reach the next square. | geometry unit squares; place column × for n × n; tape for the 2n + 1 border |
 | 14 | Counting boxes | new board | 7 | 9 | 10 | 0 | 0 | numbers: count-digits 2; counting: handshakes 5, arrangements 2, odd-even-range 1, n-digit-count 4, page-digits 2 | One box per digit place with the number of choices written in it and multiplied; ranges of numbers as a strip counted in steps (odd, even, multiples); page digits by blocks of 1-, 2- and 3-digit numbers. | place chart (digit slots); tape for ranges |
-| 15 | Per-cent bar, more recipes | extend | 0 | 10 | 5 | 0 | 0 | ratio: ratio-other 8, ratio-change 2 | The bar board's 100% tape, run backwards (whole from a part, cost price from selling price), as a fraction of the whole (what per cent), or twice in a row (successive changes, discounts). | bar board (tape, percent recipe) |
+| 15 | Per-cent bar, more recipes | extend | 0 | 13 | 7 | 0 | 0 | ratio: ratio-other 8, ratio-change 5 | The bar board's 100% tape, run backwards (whole from a part, cost price from selling price), as a fraction of the whole (what per cent), or twice in a row (successive changes, discounts). | bar board (tape, percent recipe) |
 | 16 | Interest year strip | extend | 0 | 0 | 0 | 0 | 0 |  | One block of interest per year beside the principal, so rate, time or principal is found by dividing the blocks back out; two accounts side by side. | bar board (interest recipe, tape) |
 | 17 | Journey board, more shapes | extend | 0 | 0 | 0 | 0 | 0 |  | Two travellers on one road (meeting, racing, who arrives first), a journey in legs with average speed as total distance over total time, and streams. | journey board (road and clock) |
 
@@ -411,22 +412,22 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 | Fractions | 142 | 89 | 18 | 33 | 140 | 99% | 121 | 85% | 0 |
 | Operations & BODMAS | 201 | 168 | 0 | 5 | 173 | 86% | 171 | 85% | 0 |
 | Decimal Fractions | 112 | 65 | 17 | 4 | 86 | 77% | 81 | 72% | 0 |
-| Decimal Units of Measurement | 103 | 47 | 0 | 2 | 49 | 48% | 48 | 47% | 3 |
-| Algebraic Expressions | 131 | 73 | 4 | 16 | 93 | 71% | 84 | 64% | 0 |
-| Equations | 134 | 109 | 0 | 21 | 130 | 97% | 120 | 90% | 0 |
-| Puzzles & Magic Squares | 61 | 17 | 24 | 16 | 57 | 93% | 45 | 74% | 0 |
-| Sequence & Series | 86 | 65 | 9 | 5 | 79 | 92% | 75 | 87% | 0 |
-| Measurement of Time & Calendar | 72 | 0 | 0 | 56 | 56 | 78% | 28 | 39% | 0 |
+| Decimal Units of Measurement | 144 | 82 | 0 | 2 | 84 | 58% | 83 | 58% | 3 |
+| Algebraic Expressions | 169 | 100 | 8 | 16 | 124 | 73% | 115 | 68% | 0 |
+| Equations | 174 | 149 | 0 | 21 | 170 | 98% | 160 | 92% | 0 |
+| Puzzles & Magic Squares | 119 | 74 | 24 | 17 | 115 | 97% | 103 | 87% | 0 |
+| Sequence & Series | 129 | 105 | 12 | 5 | 122 | 95% | 118 | 91% | 0 |
+| Measurement of Time & Calendar | 122 | 0 | 0 | 94 | 94 | 77% | 47 | 39% | 0 |
 | Angles | 119 | 61 | 10 | 7 | 78 | 66% | 73 | 61% | 28 |
 | Triangles | 106 | 55 | 34 | 8 | 97 | 92% | 88 | 83% | 0 |
 | Quadrilaterals | 126 | 76 | 27 | 10 | 113 | 90% | 104 | 83% | 0 |
 | Circle | 72 | 31 | 2 | 28 | 61 | 85% | 47 | 65% | 0 |
 | Data Handling & Graphs | 77 | 8 | 0 | 17 | 25 | 32% | 17 | 22% | 0 |
 | Squares & Square Roots | 70 | 27 | 15 | 8 | 50 | 71% | 44 | 63% | 0 |
-| Ratio & Proportion | 69 | 32 | 17 | 15 | 64 | 93% | 54 | 78% | 0 |
-| Age Problems | 58 | 34 | 22 | 0 | 56 | 97% | 53 | 91% | 0 |
+| Ratio & Proportion | 93 | 53 | 17 | 18 | 88 | 95% | 76 | 82% | 0 |
+| Age Problems | 81 | 57 | 22 | 0 | 79 | 98% | 76 | 94% | 0 |
 | Counting & Arrangements | 58 | 5 | 7 | 7 | 19 | 33% | 14 | 24% | 0 |
-| **All Grade 4** | **2074** | **1107** | **239** | **310** | **1656** | **80%** | **1467** | **71%** | **31** |
+| **All Grade 4** | **2391** | **1350** | **246** | **352** | **1948** | **81%** | **1738** | **73%** | **31** |
 
 Topics under 70% even on the likely count: `gr4_numbers`, `gr4_units`, `gr4_algebra`, `gr4_time`, `gr4_angles`, `gr4_circle`, `gr4_data`, `gr4_squares`, `gr4_counting`.
 
@@ -434,9 +435,9 @@ Topics under 70% even on the likely count: `gr4_numbers`, `gr4_units`, `gr4_alge
 
 | Reason | Questions |
 |---|---:|
-| words only | 82 |
+| words only | 85 |
 | figure-dependent | 24 |
-| **Total** | **106** |
+| **Total** | **109** |
 
 Held by an owner decision for now (each would fit a family; revisiting the decision makes them reachable):
 
@@ -451,9 +452,9 @@ Groups with no family proposed (reasoning, words, one-off puzzles; they keep the
 
 | Group | Questions |
 |---|---:|
-| Measurement puzzles (overlaps, cuts, posts, leaks) | 59 |
+| Measurement puzzles (overlaps, cuts, posts, leaks) | 74 |
 | Other | 50 |
-| Write an expression or equation from words (answer has letters) | 36 |
+| Write an expression or equation from words (answer has letters) | 43 |
 | Long sums in a story, patterns and carry questions | 28 |
 | Decimal reasoning (calculator slips, ÷ 0.25) | 23 |
 | Roman numerals and number names | 19 |
@@ -462,7 +463,7 @@ Groups with no family proposed (reasoning, words, one-off puzzles; they keep the
 | Answer is a name or a statement (what kind of angle, which statement is true) | 4 |
 | Form the equation from words (answer is an equation) | 3 |
 | Special patterns: squares, primes, Roman numerals, fractions, repeating cycles, digit patterns | 2 |
-| **Total** | **254** |
+| **Total** | **276** |
 
 
 <!-- census:end -->

@@ -81,6 +81,9 @@ const ADDED: Record<string, { equation: string; value: number; ends: 'keyed' | '
 /** Grade 4 equations questions the equations board served before these lessons, and after. */
 const SERVED_BEFORE = 79;
 const SERVED_AFTER = 109;
+/** Questions authored after these lessons (ids G4_C_, 1 Jan 2027), each with its own lesson, all served. */
+const AUTHORED_LATER = /^G4_C_/;
+const AUTHORED_LATER_SERVED = 40;
 
 const FORBIDDEN = /\b(wrong|incorrect|failed|fail|error)\b/i;
 
@@ -172,6 +175,7 @@ describe('Grade 4 equations lessons that write their equation', () => {
 
   it('every Grade 4 equations question the board serves passes its truth checks and agrees with the key', () => {
     let served = 0;
+    let later = 0;
     for (const r of ROWS) {
       const t = teachFor(r.id);
       if (!t) continue;
@@ -179,6 +183,7 @@ describe('Grade 4 equations lessons that write their equation', () => {
       const found = livingLessonWithChapter(NODE, r.id, t.beats, keyed, OPEN);
       if (!found) continue;
       served++;
+      if (AUTHORED_LATER.test(r.id)) later++;
       const scene = found.lesson.scene;
       const board = boardOf(scene);
       expect(board ? board.problems(scene) : ['no board'], r.id).toEqual([]);
@@ -188,8 +193,9 @@ describe('Grade 4 equations lessons that write their equation', () => {
         expect(reaches, r.id).toBe(true);
       }
     }
-    expect(served).toBeGreaterThanOrEqual(SERVED_AFTER);
-    expect(served - Object.keys(ADDED).length).toBe(SERVED_BEFORE);
+    expect(served).toBeGreaterThanOrEqual(SERVED_AFTER + AUTHORED_LATER_SERVED);
+    expect(later).toBe(AUTHORED_LATER_SERVED);
+    expect(served - Object.keys(ADDED).length - later).toBe(SERVED_BEFORE);
   });
 
   it('with the default switches, none of them is served', () => {
