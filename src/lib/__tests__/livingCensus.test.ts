@@ -41,12 +41,13 @@ const FLOORS: Record<string, number> = {
   // 59 until 31 Dec 2026, lowered on purpose (the one case a floor may go down): three money
   // ledger scenes stopped being served when every part of a bar had to carry its own value
   // (AIGEN 25704843, a62bebf7, 4dcb7702; see src/lib/__tests__/livingLedger.test.ts).
-  gr5_profitloss: 56,
-  gr5_interest: 115,
-  gr5_speed: 52,
+  // 56 until Jan 2027; raised by re-measuring after the G5B exam-level questions were added.
+  gr5_profitloss: 94,
+  gr5_interest: 118,
+  gr5_speed: 89,
   gr5_angles: 121,
   gr5_triangles: 29,
-  gr5_area: 152,
+  gr5_area: 176,
   gr5_counting: 89,
   gr5_measurement: 64,
   gr5_mixed: 48,

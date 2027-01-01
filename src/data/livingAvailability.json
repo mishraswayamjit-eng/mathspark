@@ -539,27 +539,27 @@
     },
     "gr5_profitloss": {
       "questions": {
-        "real": 28,
+        "real": 128,
         "ai": 47,
         "textbook": 0
       },
       "served": {
-        "real": 16,
+        "real": 54,
         "ai": 40,
         "textbook": 0
       },
       "boards": {
-        "ledger": 48,
-        "bar": 8
+        "ledger": 66,
+        "bar": 28
       },
       "chapters": {
         "gr5_profitloss.basics": {
-          "real": 9,
+          "real": 13,
           "ai": 26,
           "textbook": 0
         },
         "gr5_profitloss.percent": {
-          "real": 7,
+          "real": 41,
           "ai": 14,
           "textbook": 0
         }
@@ -567,17 +567,17 @@
     },
     "gr5_interest": {
       "questions": {
-        "real": 85,
+        "real": 110,
         "ai": 43,
         "textbook": 0
       },
       "served": {
-        "real": 78,
+        "real": 81,
         "ai": 37,
         "textbook": 0
       },
       "boards": {
-        "bar": 115
+        "bar": 118
       },
       "chapters": {
         "gr5_interest.find": {
@@ -586,12 +586,12 @@
           "textbook": 0
         },
         "gr5_interest.missing": {
-          "real": 6,
+          "real": 7,
           "ai": 0,
           "textbook": 0
         },
         "gr5_interest.word": {
-          "real": 5,
+          "real": 7,
           "ai": 37,
           "textbook": 0
         }
@@ -599,31 +599,31 @@
     },
     "gr5_speed": {
       "questions": {
-        "real": 33,
+        "real": 133,
         "ai": 40,
         "textbook": 0
       },
       "served": {
-        "real": 22,
+        "real": 59,
         "ai": 30,
         "textbook": 0
       },
       "boards": {
-        "journey": 52
+        "journey": 89
       },
       "chapters": {
         "gr5_speed.basics": {
-          "real": 12,
+          "real": 32,
           "ai": 0,
           "textbook": 0
         },
         "gr5_speed.units": {
-          "real": 7,
+          "real": 19,
           "ai": 2,
           "textbook": 0
         },
         "gr5_speed.journeys": {
-          "real": 3,
+          "real": 8,
           "ai": 28,
           "textbook": 0
         }
@@ -691,17 +691,17 @@
     },
     "gr5_area": {
       "questions": {
-        "real": 108,
+        "real": 138,
         "ai": 36,
         "textbook": 43
       },
       "served": {
-        "real": 91,
+        "real": 115,
         "ai": 28,
         "textbook": 33
       },
       "boards": {
-        "geometry": 151,
+        "geometry": 175,
         "flow": 1
       },
       "chapters": {
@@ -721,7 +721,7 @@
           "textbook": 3
         },
         "gr5_area.word": {
-          "real": 4,
+          "real": 28,
           "ai": 28,
           "textbook": 3
         }

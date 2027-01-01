@@ -194,6 +194,12 @@ function expectedFrom(kind: string, text: string): number[] | null {
   const k = times ? Number(times[1] ?? times[2]) : /twice|double|half/i.test(t) ? 2 : /x \+ x/.test(t) ? 2 : null;
   const perM = /perimeter[^\d]{0,30}(\d+(?:\.\d+)?)/i.exec(t);
   const per = perM ? Number(perM[1]) : null;
+  // A rectangle the question states as "L m long and B m wide" (the first such pair): its area
+  // or its perimeter. Added with the G5B exam-level area questions (Jan 2027), whose first-kind
+  // scenes are not in the fixture and so count as newly served here.
+  const lw = /(\d+(?:\.\d+)?)\s*(cm|m)\s+long\s+and\s+(\d+(?:\.\d+)?)\s*(cm|m)\s+wide/i.exec(t);
+  if (kind === 'rectArea') return lw && lw[2] === lw[4] ? [Number(lw[1]) * Number(lw[3])] : null;
+  if (kind === 'rectPerimeter') return lw && lw[2] === lw[4] ? [2 * (Number(lw[1]) + Number(lw[3]))] : null;
   if (kind === 'isoBase') return deg.length > 0 ? [(180 - deg[0]) / 2] : null;
   if (kind === 'crossing') {
     const opp = /opposite[^\d]{0,24}?(\d+(?:\.\d+)?)\s*°/i.exec(t);
