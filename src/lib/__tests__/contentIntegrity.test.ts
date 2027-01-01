@@ -242,7 +242,8 @@ describe('content integrity ratchets: skill drills as served (src/lib/drillBand.
   // Grades 4 and 5. data/skill-drills.json is being repaired (Release 4.1): lower these then.
   const DRILL_CEILINGS: Record<number, Partial<Record<Flag, number>>> = {
     4: { noSteps: 0, noRealHint: 0, noUsefulNote: 18, misleading: 0, badOptions: 0 },
-    5: { noSteps: 0, noRealHint: 0, noUsefulNote: 49, misleading: 0, badOptions: 0 },
+    // noUsefulNote 49 -> 39 with the one-grade-below drill floor (1 Jan 2027).
+    5: { noSteps: 0, noRealHint: 0, noUsefulNote: 39, misleading: 0, badOptions: 0 },
   };
 
   for (const grade of [4, 5]) {
@@ -257,9 +258,10 @@ describe('content integrity ratchets: skill drills as served (src/lib/drillBand.
       }
     });
 
-    it(`Grade ${grade}: no drill question comes from more than one grade above`, () => {
+    it(`Grade ${grade}: no drill question comes from more than one grade above or below`, () => {
       for (const q of Array.from(servedDrillQuestions(grade).values())) {
         expect((q as unknown as { originalGrade: number }).originalGrade).toBeLessThanOrEqual(grade + 1);
+        expect((q as unknown as { originalGrade: number }).originalGrade).toBeGreaterThanOrEqual(grade - 1);
       }
     });
   }
