@@ -4,6 +4,7 @@ import { useLook } from '@/lib/look/LookProvider';
 import TopicRouteNotebook, { type TopicRouteProps } from '@/components/topics/TopicRouteNotebook';
 import TopicRouteWorld from '@/components/topics/TopicRouteWorld';
 import LevelPicker, { useLevelChoice } from '@/components/topics/LevelPicker';
+import TimedSetEntry from '@/components/topics/TimedSetEntry';
 import { practiceHrefWithLevel } from '@/lib/practice/level';
 
 // The body of a topic page (its standing card and its stops): one of the three look
@@ -21,6 +22,9 @@ import { practiceHrefWithLevel } from '@/lib/practice/level';
 // the same picker and a practice link that already carries the level (`level=<level>`;
 // Mixed adds nothing). "Pick a chapter" builds its rows from that link, so a chapter and
 // a level combine.
+//
+// "Timed set" (src/lib/timedSet.ts): drawn for both looks after the level picker when the
+// server offers one for this topic (`timedSetOffer`).
 
 export type TopicRouteViewProps = TopicRouteProps;
 
@@ -31,6 +35,7 @@ export default function TopicRouteView(props: TopicRouteViewProps) {
     ...props,
     practiceHref: practiceHrefWithLevel(props.practiceHref, level),
     levelPicker: <LevelPicker value={level} onChange={setLevel} />,
+    timedSet: props.timedSetOffer ? <TimedSetEntry offer={props.timedSetOffer} /> : undefined,
   };
   if (look === 'world') return <TopicRouteWorld {...withLevel} />;
   return <TopicRouteNotebook {...withLevel} />;
