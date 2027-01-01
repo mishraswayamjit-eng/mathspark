@@ -1,0 +1,222 @@
+{
+ "_about": "Written by scripts/audit/held_back.py. Never served to a child until a person resolves them (re-derive the key, or reword the option in fixes.json); no key is changed here. Do not edit by hand.",
+ "questions": {
+  "EXT_G2_PP_01_032": {
+   "grade": 2,
+   "key": "B",
+   "reasons": [
+    "duplicateOptions"
+   ]
+  },
+  "EXT_G2_PP_02_023": {
+   "grade": 2,
+   "key": "A",
+   "reasons": [
+    "duplicateOptions"
+   ]
+  },
+  "EXT_G2_PP_02_038": {
+   "grade": 2,
+   "key": "D",
+   "reasons": [
+    "duplicateOptions"
+   ]
+  },
+  "EXT_G2_PP_04_001": {
+   "grade": 2,
+   "key": "A",
+   "reasons": [
+    "duplicateOptions"
+   ]
+  },
+  "EXT_G3_MF_2012_008": {
+   "grade": 3,
+   "key": "A",
+   "reasons": [
+    "duplicateOptions"
+   ]
+  },
+  "EXT_G3_MF_2014_004": {
+   "grade": 3,
+   "key": "D",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2014_005": {
+   "grade": 3,
+   "key": "B",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2014_006": {
+   "grade": 3,
+   "key": "C",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2014_007": {
+   "grade": 3,
+   "key": "D",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2014_008": {
+   "grade": 3,
+   "key": "C",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2014_009": {
+   "grade": 3,
+   "key": "A",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2014_010": {
+   "grade": 3,
+   "key": "D",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2014_011": {
+   "grade": 3,
+   "key": "B",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2014_014": {
+   "grade": 3,
+   "key": "B",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2016_004": {
+   "grade": 3,
+   "key": "D",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2016_005": {
+   "grade": 3,
+   "key": "A",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2016_007": {
+   "grade": 3,
+   "key": "B",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2016_008": {
+   "grade": 3,
+   "key": "A",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2016_011": {
+   "grade": 3,
+   "key": "A",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2016_012": {
+   "grade": 3,
+   "key": "D",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2016_013": {
+   "grade": 3,
+   "key": "C",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2018_005": {
+   "grade": 3,
+   "key": "A",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2018_006": {
+   "grade": 3,
+   "key": "D",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2018_007": {
+   "grade": 3,
+   "key": "C",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2018_008": {
+   "grade": 3,
+   "key": "A",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2018_009": {
+   "grade": 3,
+   "key": "C",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2022_007": {
+   "grade": 3,
+   "key": "C",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2022_011": {
+   "grade": 3,
+   "key": "A",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2022_012": {
+   "grade": 3,
+   "key": "D",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G3_MF_2022_013": {
+   "grade": 3,
+   "key": "C",
+   "reasons": [
+    "contradicts"
+   ]
+  },
+  "EXT_G6_FP_2016_007": {
+   "grade": 6,
+   "key": "A",
+   "reasons": [
+    "duplicateOptions"
+   ]
+  }
+ }
+}

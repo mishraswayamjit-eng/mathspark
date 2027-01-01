@@ -13,7 +13,8 @@
  *
  * A question is also never given when its answer cannot be checked against the
  * question bank (src/data/drillUnverified.ts): it is no longer in the bank, the
- * bank keys a different answer, or the bank has reworded it. Nor when it has no
+ * bank keys a different answer, or the bank has reworded it; nor when the bank holds it
+ * back (src/lib/heldBack.ts: its notes contradict its key). Nor when it has no
  * real help for a child who is stuck (src/lib/drillHelp.ts): no real hint, or no
  * worked solution (a single step "The answer is C.").
  *
@@ -28,6 +29,7 @@
 import { gradeInRange } from '@/lib/sharedUtils';
 import { DRILL_IDS_COPY_DIFFERS, DRILL_IDS_KEY_DIFFERS, DRILL_IDS_NOT_IN_BANK } from '@/data/drillUnverified';
 import { drillQuestionHasHelp } from '@/lib/drillHelp';
+import { isHeldBackQuestion } from '@/lib/heldBack';
 
 /** How many grades above the child's own grade a drill question may come from. */
 export const DRILL_GRADES_ABOVE = 1;
@@ -93,14 +95,17 @@ function hasHelp(q: DrillQuestionRow): boolean {
   return known;
 }
 
-/** True when a drill question's answer cannot be checked against the question bank. */
+/**
+ * True when a drill question's answer cannot be checked against the question bank, or the
+ * bank holds that question back until a person resolves it (src/lib/heldBack.ts).
+ */
 export function isUnverifiedDrillQuestion(sourceId: string): boolean {
-  return UNVERIFIED.has(sourceId);
+  return UNVERIFIED.has(sourceId) || isHeldBackQuestion(sourceId);
 }
 
 /** True when a drill question may be given to a `grade` child: in band, with a checked answer and real help. */
 export function servableDrillQuestion(q: DrillQuestionRow, grade: number): boolean {
-  return inDrillBand(q.originalGrade, grade) && !UNVERIFIED.has(q.sourceId) && hasHelp(q);
+  return inDrillBand(q.originalGrade, grade) && !isUnverifiedDrillQuestion(q.sourceId) && hasHelp(q);
 }
 
 /**

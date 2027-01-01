@@ -20,6 +20,7 @@ import {
 import { isBankDailyGrade, DAILY_QUESTIONS } from '@/lib/dailyPlan';
 import { bankAnswerKey, loadBankDaily, toChallengeQuestions } from '@/lib/dailyBank';
 import { loadLookupSoon } from '@/lib/figures/lazyLookup';
+import { storedChallengeWithoutHeldBack } from '@/lib/heldBack';
 
 export const dynamic = 'force-dynamic';
 
@@ -72,8 +73,11 @@ function todaysStoredChallenge(grade: number, now: Date): Todays | null {
   if (!list || list.length === 0) return null;
   const dayOfYear = indiaDayOfYear(now);
   const index = challengeIndexForDay(dayOfYear, list.length);
-  const challenge = list[index];
-  if (!challenge || !Array.isArray(challenge.questions)) return null;
+  const stored = list[index];
+  if (!stored || !Array.isArray(stored.questions)) return null;
+  // Questions the bank holds back (src/lib/heldBack.ts) are taken out of the stored copy.
+  const challenge = storedChallengeWithoutHeldBack(stored);
+  if (challenge.questions.length === 0) return null;
   return { meta: data.meta, challenge, dayOfYear, index };
 }
 

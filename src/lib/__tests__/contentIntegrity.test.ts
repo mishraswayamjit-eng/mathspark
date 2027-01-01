@@ -7,6 +7,7 @@ import { TOPIC_TREE } from '@/data/topicTree';
 import { matchesSubTopicKey } from '@/lib/sharedUtils';
 import fixesJson from '@/data/questionFixes/fixes.json';
 import dailyPlan from '@/data/dailyChallenge/plan.json';
+import { HELD_BACK_QUESTION_IDS, isHeldBackQuestion } from '@/lib/heldBack';
 
 /**
  * Content integrity ratchets (design/INTEGRITY-AUDIT.md).
@@ -205,6 +206,22 @@ describe('content integrity ratchets: question bank', () => {
       }
     });
   }
+});
+
+describe('held-back list (src/data/heldBackQuestions.json, scripts/audit/held_back.py)', () => {
+  it('holds exactly the bank rows that mislead (notes or steps contradict the key) or have bad options', () => {
+    const expected = BANK.filter((r) => {
+      const f = FLAGS.get(r.id)!;
+      return f.has('misleading') || f.has('badOptions');
+    }).map((r) => r.id).sort();
+    expect([...HELD_BACK_QUESTION_IDS].sort()).toEqual(expected);
+  });
+
+  it('no servable bank row misleads or has bad options', () => {
+    const servable = BANK.filter((r) => !isHeldBackQuestion(r.id));
+    const bad = servable.filter((r) => FLAGS.get(r.id)!.has('misleading') || FLAGS.get(r.id)!.has('badOptions'));
+    expect(bad.map((r) => r.id)).toEqual([]);
+  });
 });
 
 describe('content integrity ratchets: skill drills as served (src/lib/drillBand.ts)', () => {
