@@ -1749,7 +1749,7 @@
   "options": [
    "9.46",
    "8.26",
-   "7.88",
+   "7.6",
    "7.74"
   ],
   "hints": [
@@ -1769,7 +1769,7 @@
    "5.72",
    "4.68",
    "5.32",
-   "5.16"
+   "4.2"
   ],
   "hints": [
    "How far off means the difference between the two numbers.",
@@ -1787,7 +1787,7 @@
   "options": [
    "8.085",
    "7.425",
-   "6.88",
+   "6.35",
    "6.615"
   ],
   "hints": [
@@ -1807,7 +1807,7 @@
    "7.59",
    "6.39",
    "6.21",
-   "6.52"
+   "5.9"
   ],
   "hints": [
    "How far off means the difference between the two numbers.",

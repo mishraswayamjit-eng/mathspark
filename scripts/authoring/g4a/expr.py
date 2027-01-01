@@ -9,6 +9,7 @@ the whole expression after it). Every value is a Fraction; callers assert whole 
   'ltr'      strictly left to right (brackets still first)
   'addfirst' + and − before × and ÷
   'nobrackets' the brackets ignored
+  'mdas'     every × before any ÷, then every + before any − (brackets still first)
 """
 import re
 from fractions import Fraction as F
@@ -59,6 +60,11 @@ def _flat_step(seg, rule):
     ops = [(i, seg[i]) for i in range(1, len(seg), 2)]
     if rule == "ltr":
         return ops[0][0]
+    if rule == "mdas":
+        for sign in ("×", "÷", "+", "−"):
+            first = [i for i, o in ops if o == sign]
+            if first:
+                return first[0]
     if rule == "addfirst":
         first = [i for i, o in ops if o in ("+", "−")]
     else:

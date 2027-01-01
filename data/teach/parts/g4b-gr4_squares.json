@@ -3,86 +3,86 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "The square of 37 means 37 multiplied by itself.",
+    "say": "The square of 43 means 43 multiplied by itself.",
     "board": [
      {
       "op": "write",
       "id": "l1",
-      "text": "The square of 37 = ?",
+      "text": "The square of 43 = ?",
       "label": true,
       "tone": "given"
      }
     ]
    },
    {
-    "say": "Which sum gives the square of 37?",
+    "say": "Which sum gives the square of 43?",
     "ask": {
      "kind": "choose",
      "choices": [
-      "37 × 2",
-      "37 × 37",
-      "37 + 37"
+      "43 × 2",
+      "43 + 43",
+      "43 × 43"
      ],
-     "answer": 1,
-     "ifNot": "Squaring means the number times itself. So it is 37 times 37, not 37 times 2."
+     "answer": 2,
+     "ifNot": "Squaring means the number times itself. So it is 43 times 43, not 43 times 2."
     }
    },
    {
-    "say": "37 times 37 is easier in two parts. Split one 37 into 30 and 7.",
+    "say": "43 times 43 is easier in two parts. Split one 43 into 40 and 3.",
     "board": [
      {
       "op": "write",
       "id": "l2",
-      "text": "37 × 37 = 37 × 30 + 37 × 7"
+      "text": "43 × 43 = 43 × 40 + 43 × 3"
      }
     ]
    },
    {
-    "say": "37 times 30 is 1110. And 37 times 7 is 259.",
+    "say": "43 times 40 is 1720. And 43 times 3 is 129.",
     "board": [
      {
       "op": "write",
       "id": "l3",
-      "text": "37 × 30 = 1110"
+      "text": "43 × 40 = 1720"
      },
      {
       "op": "write",
       "id": "l4",
-      "text": "37 × 7 = 259"
+      "text": "43 × 3 = 129"
      }
     ]
    },
    {
-    "say": "1110 plus 259 is 1369. So the square of 37 is 1369.",
+    "say": "1720 plus 129 is 1849. So the square of 43 is 1849.",
     "board": [
      {
       "op": "write",
       "id": "l5",
-      "text": "1110 + 259 = 1369"
+      "text": "1720 + 129 = 1849"
      },
      {
       "op": "write",
       "id": "l6",
-      "text": "1369",
+      "text": "1849",
       "tone": "answer"
      },
      {
       "op": "mark",
       "line": "l6",
       "target": {
-       "text": "1369"
+       "text": "1849"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Careful: 30 times 30 plus 7 times 7 is only 949. That leaves out part of the square.",
+    "say": "Careful: 40 times 40 plus 3 times 3 is only 1609. That leaves out part of the square.",
     "board": [
      {
       "op": "write",
       "id": "l7",
-      "text": "30 × 30 + 7 × 7 = 949"
+      "text": "40 × 40 + 3 × 3 = 1609"
      }
     ]
    },

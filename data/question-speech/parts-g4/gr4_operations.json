@@ -1176,7 +1176,7 @@
   "options": [
    "39",
    "48",
-   "40",
+   "14",
    "30"
   ],
   "hints": [
@@ -1233,8 +1233,8 @@
   "options": [
    "17",
    "8",
-   "27",
-   "19"
+   "53",
+   "66"
   ],
   "hints": [
    "BODMAS: brackets first, then division and multiplication, then addition and subtraction.",
@@ -1252,7 +1252,7 @@
   "options": [
    "20",
    "14",
-   "36",
+   "51",
    "26"
   ],
   "hints": [
@@ -1309,7 +1309,7 @@
   "options": [
    "7",
    "5",
-   "19",
+   "37",
    "9"
   ],
   "hints": [
@@ -1366,8 +1366,8 @@
   "options": [
    "5",
    "41",
-   "51",
-   "43"
+   "46",
+   "20"
   ],
   "hints": [
    "Start with the innermost bracket and work outwards.",
@@ -1423,7 +1423,7 @@
   "options": [
    "200",
    "272",
-   "138",
+   "192",
    "128"
   ],
   "hints": [
@@ -1816,7 +1816,7 @@
    "576",
    "48",
    "16",
-   "28"
+   "192"
   ],
   "hints": [
    "1 dozen equals 12, 1 score equals 20 and 1 gross equals 12 dozen equals 144.",
@@ -2075,7 +2075,7 @@
  "G4B_OPERATIONS_049": {
   "q": "When a number is divided by 6, the quotient is 25 and the remainder is 2. What is the quotient when the same number is divided by 8?",
   "options": [
-   "20",
+   "150",
    "19",
    "152",
    "31"
@@ -2186,7 +2186,7 @@
    "655",
    "5345",
    "3000",
-   "1347"
+   "346"
   ],
   "hints": [
    "First add the two numbers.",
@@ -2204,7 +2204,7 @@
    "2117",
    "15933",
    "9025",
-   "5373"
+   "1628"
   ],
   "hints": [
    "First add the two numbers.",

@@ -14,9 +14,32 @@ Question types (modelled on the kinds the real papers ask, not their text or num
 """
 from fractions import Fraction as F
 
+import lib
 from lib import ANS, ASK, B, CIRC, FIG, GIVEN, GIVENM, LB, Q, W, frac, gcd, lcm, mixed, pick, similar
+from lib import slip as nslip
 
 TOPIC = "gr4_fractions"
+
+_sv = lib._notes.side_value   # the value of a written calculation, read as the notes checker reads it
+
+
+def fsum(made, note, text, mid=None):
+    """A wrong option that is a fraction, from a named slip, as (option text, note).
+
+    made  the slip's arithmetic, e.g. "(2 + 1)/(5 + 3)"; text  the option as printed ("3/8");
+    mid   an optional unsimplified result written in between ("6/24"). "{sum}" in the note becomes
+    "made = mid = text"; the value of `made` must be the option's value."""
+    v = _sv(made)
+    assert v is not None and v == _sv(text), (made, text)
+    assert note.count("{sum}") == 1, note
+    s = made + (" = %s" % mid if mid else "") + " = " + text
+    return text, note.replace("{sum}", s)
+
+
+def mid_(n, d):
+    """'n/d' when it is not how fs prints n/d (so it is worth writing before the simplified form)."""
+    t = "%d/%d" % (n, d)
+    return t if t != frac(F(n, d)) else None
 
 
 def fv(text):
@@ -88,18 +111,28 @@ def add_sub(a, b, c, d, op, diff):
     word = "plus" if op == "+" else "take away"
     cands = []
     if op == "+":
-        cands.append((fs(F(a + c, b + d)), "This adds the tops and adds the bottoms. First give both fractions the same bottom number."))
-        cands.append((fs(F(A + c, L)), "This changes only the first fraction to %ds. The second must be changed too." % L if kc != 1 else None))
-        cands.append((fs(F(a + C, L)), "This changes only the second fraction to %ds. The first must be changed too." % L if ka != 1 else None))
-        cands.append((fs(F(a + c, L)), "This puts the tops over %d without changing them. Each top must be multiplied like its bottom." % L))
-        cands.append((fs(F(a * c, b * d) + 0), "This multiplies the fractions. The sign says add."))
+        cands.append(fsum("(%d + %d)/(%d + %d)" % (a, c, b, d), "This adds the tops and adds the bottoms: {sum}. First give both fractions the same bottom number.",
+                          fs(F(a + c, b + d)), mid_(a + c, b + d)))
+        if kc != 1:
+            cands.append(fsum("%d/%d + %d/%d" % (A, L, c, L), "This leaves the top of %d/%d as %d: {sum}. But %d/%d is %d/%d." % (c, d, c, c, d, C, L),
+                              fs(F(A + c, L)), mid_(A + c, L)))
+        if ka != 1:
+            cands.append(fsum("%d/%d + %d/%d" % (a, L, C, L), "This leaves the top of %d/%d as %d: {sum}. But %d/%d is %d/%d." % (a, b, a, a, b, A, L),
+                              fs(F(a + C, L)), mid_(a + C, L)))
+        cands.append(fsum("%d/%d + %d/%d" % (a, L, c, L), "This puts the tops over %d without changing them: {sum}. Each top must be multiplied like its bottom." % L,
+                          fs(F(a + c, L)), mid_(a + c, L)))
+        cands.append(fsum("%d/%d × %d/%d" % (a, b, c, d), "This multiplies the fractions: {sum}. The sign says add.", fs(F(a * c, b * d)), mid_(a * c, b * d)))
     else:
         if a > c and b > d:
-            cands.append((fs(F(a - c, b - d)), "This takes away the tops and takes away the bottoms. First give both fractions the same bottom number."))
-        cands.append((fs(F(A - c, L)) if A > c else None, "This changes only the first fraction to %ds. The second must be changed too." % L if kc != 1 else None))
-        cands.append((fs(F(A + C, L)), "This adds. The sign says take away."))
-        cands.append((fs(F(a, L)) if a > c else None, "Check the tops again: each top must be multiplied like its bottom."))
-        cands.append((fs(F(S + 1, L)), "Check the take-away of the tops again: %d − %d = %d." % (A, C, S)))
+            cands.append(fsum("(%d − %d)/(%d − %d)" % (a, c, b, d), "This takes away the tops and takes away the bottoms: {sum}. First give both fractions the same bottom number.",
+                              fs(F(a - c, b - d)), mid_(a - c, b - d)))
+        if A > c and kc != 1:
+            cands.append(fsum("%d/%d − %d/%d" % (A, L, c, L), "This leaves the top of %d/%d as %d: {sum}. But %d/%d is %d/%d." % (c, d, c, c, d, C, L),
+                              fs(F(A - c, L)), mid_(A - c, L)))
+        cands.append(fsum("%d/%d + %d/%d" % (a, b, c, d), "This adds: {sum}. The sign says take away.", fs(F(A + C, L)), mid_(A + C, L)))
+        if a > c:
+            cands.append(fsum("%d/%d − %d/%d" % (a, L, c, L), "This takes the tops away without changing them: {sum}. Each top must be multiplied like its bottom.",
+                              fs(F(a - c, L)), mid_(a - c, L)))
     wrong = distinct(fs(ans), cands)
     hints = [
         "Fractions can be %s only when their bottoms match." % ("added" if op == "+" else "subtracted"),
@@ -169,7 +202,12 @@ def compare_two(a, b, c, d, diff):
     assert (A > C) == (x > y) and a * d != c * b and ((a * d > c * b) == (x > y))
     key = "ct%d_%d_%d_%d" % (a, b, c, d)
     text = "Which is greater: %d/%d or %d/%d?" % (a, b, c, d)
-    wrong = [(fs(small), "%s is a little smaller: with the same bottom it is %d/%d against %d/%d." % (fs(small), min(A, C), L, max(A, C), L)),
+    def eqv(x):
+        k = L // x.denominator
+        assert k > 1, (x, L)
+        return "%d/%d = (%d × %d)/(%d × %d) = %d/%d" % (x.numerator, x.denominator, x.numerator, k, x.denominator, k, x.numerator * k, L)
+
+    wrong = [(fs(small), "%s is a little smaller: %s, and %s." % (fs(small), eqv(small), eqv(big))),
              ("Both are equal", "They are not equal: %d/%d and %d/%d have different tops." % (A, L, C, L)),
              ("They cannot be compared", "Any two fractions can be compared: give them the same bottom, then compare the tops.")]
     hints = ["Give the two fractions the same bottom number.",
@@ -211,11 +249,36 @@ def order_list(fr, want, method, diff):
     key = "ol" + lst + want
     word = {"smallest": "Smallest", "greatest": "Greatest", "largest": "Largest"}[want]
     text = "Which fraction is the %s: %s?" % (want, lst)
+    L_all = 1
+    for _, d in fr:
+        L_all = lcm(L_all, d)
+
+    def why(n, d, v):
+        """A true note for the option n/d: how it compares with the answer, with the sum that gives n/d."""
+        rel = "bigger" if v > target else "smaller"
+        head = "%d/%d is %s than %d/%d: " % (n, d, rel, tn, td)
+        if method == "same_top":
+            return head + "%d × 1/%d = %d/%d and %d × 1/%d = %d/%d, and a 1/%d piece is %s than a 1/%d piece." % (n, d, n, d, tn, td, tn, td, d, rel, td)
+        if method == "short":
+            return head + "1 − 1/%d = %d/%d and 1 − 1/%d = %d/%d, and the missing piece 1/%d is %s than 1/%d." % (
+                d, n, d, td, tn, td, d, "smaller" if v > target else "bigger", td)
+        if method == "half":
+            if v > F(1, 2):
+                return head + "1/2 + %s = %d/%d is more than one half, and %d/%d is less than one half, because %d × 2 = %d is less than %d." % (
+                    frac(v - F(1, 2)), n, d, tn, td, tn, 2 * tn, td)
+            return head + "1/2 − %s = %d/%d is less than one half, and %d/%d is more than one half, because %d × 2 = %d is more than %d." % (
+                frac(F(1, 2) - v), n, d, tn, td, tn, 2 * tn, td)
+
+        def as_l(nn, dd):
+            k = L_all // dd
+            return "(%d × %d)/(%d × %d) = %d/%d" % (nn, k, dd, k, nn * k, L_all) if k > 1 else "%d/%d" % (nn, dd)
+        assert L_all // d > 1
+        return head + "%s and %s." % (as_l(n, d), as_l(tn, td))
+
     wrong = []
     for (n, d), v in zip(fr, vals):
         if v != target:
-            rel = "bigger" if v > target else "smaller"
-            wrong.append(("%d/%d" % (n, d), "%d/%d is %s than %d/%d." % (n, d, rel, tn, td)))
+            wrong.append(("%d/%d" % (n, d), why(n, d, v)))
     hints = ["Look for a shortcut before finding a common bottom.",
              {"same_top": "The tops are the same: the bigger the bottom, the smaller the pieces.",
               "short": "Each fraction is one piece short of a whole. Compare the missing pieces.",
@@ -315,10 +378,11 @@ def missing_equiv(a, b, n, diff):
     assert F(ans, n) == F(a, b)
     key = "me%d_%d_%d" % (a, b, n)
     text = pick(key, ["Find the missing number: %d/%d = ?/%d" % (a, b, n), "What number goes in the box?  %d/%d = □/%d" % (a, b, n)])
-    wrong = distinct(str(ans), [(str(a + (n - b)), "%d adds %d to the top, as the bottom went up by %d. Multiply instead: the bottom was multiplied by %d." % (a + n - b, n - b, n - b, k)),
-                                (str(k), "%d is what the bottom was multiplied by. The top must be multiplied by it too." % k),
-                                (str(a * k + k), "Check the multiplying again: %d × %d." % (a, k)),
-                                (str(n - a), "This takes the top from the new bottom. Multiply the top by %d instead." % k)])
+    near = a * k + k
+    wrong = distinct(str(ans), [nslip("%d + %d" % (a, n - b), "This adds %d to the top because the bottom went up by %d: {sum}. Multiply instead: the bottom was multiplied by %d." % (n - b, n - b, k)),
+                                nslip("%d ÷ %d" % (n, b), "That is what the bottom was multiplied by: {sum}. The top must be multiplied by %d too." % k),
+                                (str(near), "Check it: %d ÷ %d = %d, so %d/%d is %d/%d, not %d/%d." % (near, k, a + 1, near, n, a + 1, b, a, b)),
+                                nslip("%d − %d" % (n, a), "This takes the top from the new bottom: {sum}. Multiply the top by %d instead." % k)])
     hints = ["The bottom was multiplied by some number. Which one?",
              "Multiply the top by the same number.",
              similar([ans], "A similar one: 2/3 = ?/12. 3 × 4 = 12, so the top is 2 × 4 = 8.", "A similar one: 3/5 = ?/20. 5 × 4 = 20, so the top is 3 × 4 = 12.")]
@@ -351,10 +415,10 @@ def mixed_star(w, r, d, diff):
     assert F(ans, d) == w + F(r, d)
     key = "ms%d_%d_%d" % (w, r, d)
     text = "★/%d = %d %d/%d. Which number does ★ stand for?" % (d, w, r, d)
-    wrong = distinct(str(ans), [(str(w * d), "%d is only the wholes, %d × %d. Add the %d extra pieces too." % (w * d, w, d, r)),
-                                (str(w * r + d), "This multiplies the whole number by the top. Multiply the whole number by the bottom, then add the top."),
-                                (str(w + r), "%d adds the whole number and the top. Each whole is %d pieces." % (w + r, d)),
-                                (str(ans + d), "This counts one whole too many.")])
+    wrong = distinct(str(ans), [nslip("%d × %d" % (w, d), "That is only the wholes: {sum}. Add the %d extra pieces too." % r),
+                                nslip("%d × %d + %d" % (w, r, d), "This multiplies the whole number by the top and adds the bottom: {sum}. Multiply the whole number by the bottom, then add the top."),
+                                nslip("%d + %d" % (w, r), "This adds the whole number and the top: {sum}. Each whole is %d pieces." % d),
+                                nslip("%d × %d + %d" % (w + 1, d, r), "This counts one whole too many: {sum}. There are %d wholes." % w)])
     hints = ["Each whole is %d pieces of size 1/%d." % (d, d),
              "Multiply the whole number by the bottom, then add the top.",
              similar([ans], "A similar one: ★/7 = 4 3/7, so ★ = 4 × 7 + 3 = 31.", "A similar one: ★/9 = 5 2/9, so ★ = 5 × 9 + 2 = 47.")]
@@ -399,10 +463,13 @@ def to_mixed(n, d, diff):
     key = "tm%d_%d" % (n, d)
     ans = "%d %d/%d" % (q, r, d)
     text = pick(key, ["Express %d/%d as a mixed fraction." % (n, d), "Write %d/%d as a mixed number." % (n, d)])
-    wrong = distinct(ans, [("%d %d/%d" % (q + 1, r, d), "That is one whole too many: %d × %d = %d, which is more than %d." % (q + 1, d, (q + 1) * d, n)),
-                           ("%d %d/%d" % (q - 1, r, d), "That is one whole too few: %d wholes and %d over %d make only %d pieces." % (q - 1, r, d, (q - 1) * d + r)),
-                           ("%d %d/%d" % (q, d - r, d), "The top of the fraction part is what is left over after the wholes: %d, not %d." % (r, d - r)),
-                           ("%d %d/%d" % (r, q, d) if q < d else None, "This swaps the whole number and the top.")])
+    def as_top(w_, t_):
+        """'w t/d is (w × d + t)/d = N/d': the sum that gives the mixed number w t/d."""
+        return "%d %d/%d is (%d × %d + %d)/%d = %d/%d" % (w_, t_, d, w_, d, t_, d, w_ * d + t_, d)
+    wrong = distinct(ans, [("%d %d/%d" % (q + 1, r, d), "That is one whole too many: %s, which is more than %d/%d." % (as_top(q + 1, r), n, d)),
+                           ("%d %d/%d" % (q - 1, r, d), "That is one whole too few: %s, which is less than %d/%d." % (as_top(q - 1, r), n, d)),
+                           ("%d %d/%d" % (q, d - r, d), "The top must be what is left over after the wholes, not what a whole still needs: %s, not %d/%d." % (as_top(q, d - r), n, d)),
+                           ("%d %d/%d" % (r, q, d) if q < d else None, "This swaps the whole number and the top: %s, not %d/%d." % (as_top(r, q), n, d))])
     hints = ["Every %d pieces make one whole, so divide %d by %d." % (d, n, d),
              "The quotient is the whole number; the remainder goes on top.",
              similar([q, r], "A similar one: 47/6. 6 × 7 = 42, with 5 left over, so 47/6 = 7 5/6.", "A similar one: 38/5. 5 × 7 = 35, with 3 left over, so 38/5 = 7 3/5.")]
@@ -453,17 +520,17 @@ def fraction_of(N, a, b, mode, name, item, diff):
     key = "fo%d_%d_%d%s" % (N, a, b, mode)
     if mode == "of":
         text = pick(key, ["What is %d/%d of %d?" % (a, b, N), "%s has %d %s and gives away %d/%d of them. How many %s does %s give away?" % (name, N, item, a, b, item, name)])
-        cands = [(str(part), "%d is only one part, 1/%d of %d. The top number is %d, so take %d parts." % (part, b, N, a, a)),
-                 (str(N - give), "%d is what is left, not the part asked for." % (N - give)),
-                 (str(N // a) if N % a == 0 else None, "This divides by the top number. Divide by the bottom, then multiply by the top."),
-                 (str(give + part), "That is one part too many: take %d parts of %d." % (a, part))]
+        cands = [nslip("%d ÷ %d" % (N, b), "That is only one part: {sum}. The top number is %d, so take %d parts." % (a, a)),
+                 nslip("(%d − %d) × %d" % (b, a, part), "That is what is left over: {sum}. The question asks for the %d parts." % a),
+                 nslip("%d ÷ %d" % (N, a), "This divides by the top number: {sum}. Divide by the bottom, then multiply by the top.") if N % a == 0 else (None, None),
+                 nslip("%d × %d" % (a + 1, part), "That is one part too many: {sum}. Take %d parts of %d." % (a, part))]
     else:
         text = "%s has %d %s. %s gives %d/%d of them to a friend. How many %s does %s have left?" % (name, N, item, name, a, b, item, name)
-        cands = [(str(give), "%d is how many %s were given away. The question asks how many are left." % (give, item)),
-                 (str(N - part) if a > 1 else None, "This takes away only 1/%d. %d/%d were given away." % (b, a, b)),
-                 (str(part), "%d is one part. Take the %d given-away parts from %d." % (part, a, N)),
-                 (str(N - give + part), "That leaves one part too many: %d parts were given away." % a),
-                 (str(N // a) if N % a == 0 else None, "This divides by the top number. Divide by the bottom to find one part.")]
+        cands = [nslip("%d × %d" % (a, part), "That is how many %s were given away: {sum}. The question asks how many are left." % item),
+                 nslip("%d − %d" % (N, part), "This takes away only 1/%d: {sum}. But %d/%d were given away." % (b, a, b)) if a > 1 else (None, None),
+                 nslip("%d ÷ %d" % (N, b), "That is one part: {sum}. Take the %d given-away parts from %d." % (a, N)),
+                 nslip("%d × %d" % (b - a + 1, part), "That leaves one part too many: {sum}. %s gave away %d parts." % (name, a)),
+                 nslip("%d ÷ %d" % (N, a), "This divides by the top number: {sum}. Divide by the bottom to find one part.") if N % a == 0 else (None, None)]
     wrong = distinct(str(ans), cands)
     hints = ["Divide by the bottom number to find one part.",
              "Multiply one part by the top number." + ("" if mode == "of" else " Then read carefully: how many are left?"),
@@ -514,10 +581,11 @@ def lowest_terms(n, d, s, diff):
     assert F(n, d) == F(p, q) and gcd(p, q) == 1
     key = "lt%d_%d" % (n, d)
     text = pick(key, ["Reduce %d/%d to its lowest terms." % (n, d), "Write %d/%d in its simplest form." % (n, d)])
-    wrong = distinct(fs(F(p, q)), [("%d/%d" % (p, d // s), "This divides the top by %d but the bottom only by %d. Top and bottom must be divided by the same number." % (g, s)),
-                                   ("%d/%d" % (n // s, q), "This divides the bottom by %d but the top only by %d. Top and bottom must be divided by the same number." % (g, s)),
-                                   (fs(F(d - n, d)), "%s is the part that is left over, %d out of %d, not %d out of %d." % (fs(F(d - n, d)), d - n, d, n, d)),
-                                   ("%d/%d" % (p + 1, q), "Check the top again: %d ÷ %d = %d." % (n, g, p))])
+    wrong = distinct(fs(F(p, q)), [fsum("(%d ÷ %d)/(%d ÷ %d)" % (n, g, d, s), "This divides the top by %d but the bottom only by %d: {sum}. Top and bottom must be divided by the same number." % (g, s),
+                                        "%d/%d" % (p, d // s)),
+                                   fsum("(%d ÷ %d)/(%d ÷ %d)" % (n, s, d, g), "This divides the bottom by %d but the top only by %d: {sum}. Top and bottom must be divided by the same number." % (g, s),
+                                        "%d/%d" % (n // s, q)),
+                                   fsum("(%d − %d)/%d" % (d, n, d), "That is the part left over: {sum}, not %d out of %d." % (n, d), fs(F(d - n, d)), mid_(d - n, d))])
     hints = ["Find a number that goes into both the top and the bottom.",
              "Keep dividing the top and the bottom by the same number until only 1 goes into both.",
              similar([p, q], "A similar one: 84/126: ÷ 2 gives 42/63, then ÷ 21 gives 2/3.", "A similar one: 90/135: ÷ 5 gives 18/27, then ÷ 9 gives 2/3.")]
@@ -553,10 +621,16 @@ def time_fraction(amount, unit, diff):
     assert g * q == whole and g * p == amount and g > 1
     key = "tf%d%s" % (amount, unit)
     text = pick(key, ["What fraction of %s is %d %s?" % (wname, amount, unit), "%d %s is what fraction of %s?" % (amount, unit, wname)])
-    wrong = distinct(fs(x), [(fs(F(amount, slip)) if amount < slip else None, "This takes %s as %d %s. It is %d." % (wname, slip, unit, whole)),
-                             (fs(F(whole - amount, whole)), "%s is the rest of %s, not the %d %s." % (fs(F(whole - amount, whole)), wname, amount, unit)),
-                             ("%d/%d" % (p, q + 1), "Check the dividing again: %d ÷ %d = %d." % (whole, g, q)),
-                             ("%d/%d" % (p + 1, q), "Check the dividing again: %d ÷ %d = %d." % (amount, g, p))])
+    def over(top, bottom):
+        """'(top ÷ h)/(bottom ÷ h)' with h their biggest common factor ('top ÷ bottom' when it is 1)."""
+        h = gcd(top, bottom)
+        return "(%d ÷ %d)/(%d ÷ %d)" % (top, h, bottom, h) if h > 1 else "%d ÷ %d" % (top, bottom)
+    c_slip = fsum(over(amount, slip), "This takes %s as %d %s: {sum}. But %s has %d %s." % (wname, slip, unit, wname, whole, unit), fs(F(amount, slip)))
+    c_rest = fsum("(%d − %d)/%d" % (whole, amount, whole), "That is the rest of %s, not the %d %s: {sum}." % (wname, amount, unit),
+                  fs(F(whole - amount, whole)), mid_(whole - amount, whole))
+    c_flip = fsum(over(whole, amount), "This turns the fraction upside down: {sum}. The %d %s go on top, over the %d %s in %s." % (amount, unit, whole, unit, wname),
+                  fs(F(whole, amount)))
+    wrong = distinct(fs(x), [c_rest, c_slip, c_flip] if unit == "hours" else [c_slip, c_rest, c_flip])
     hints = ["First find how many %s there are in %s." % (unit, wname),
              "Put %d over that number, then simplify." % amount,
              similar([p, q], "A similar one: 6 hours of a day is 6/24 = 1/4.", "A similar one: 20 minutes of an hour is 20/60 = 1/3.")]
@@ -585,7 +659,7 @@ def items():
         out.append(add_sub(a, b, c, d, op, df))
     for a, b, c, d, op, df in [(7, 10, 1, 4, "−", "Medium"), (5, 6, 3, 8, "−", "Hard"), (11, 12, 3, 4, "−", "Medium"), (8, 9, 5, 6, "−", "Hard")]:
         out.append(add_sub(a, b, c, d, op, df))
-    for a, b, c, d, df in [(7, 9, 4, 5, "Hard"), (5, 7, 2, 3, "Medium"), (3, 8, 2, 5, "Medium"), (9, 11, 5, 6, "Hard")]:
+    for a, b, c, d, df in [(7, 9, 4, 5, "Hard"), (4, 7, 3, 5, "Medium"), (3, 7, 2, 5, "Medium"), (9, 11, 5, 6, "Hard")]:
         out.append(compare_two(a, b, c, d, df))
     for fr, want, method, df in [([(5, 9), (5, 12), (5, 7), (5, 11)], "smallest", "same_top", "Easy"),
                                  ([(14, 15), (11, 12), (20, 21), (8, 9)], "greatest", "short", "Hard"),
@@ -601,7 +675,7 @@ def items():
         out.append(to_mixed(n, d, df))
     for N, a, b, mode, name, item, df in [(56, 5, 7, "of", "Anjali", "beads", "Medium"), (48, 3, 8, "left", "Kabir", "stickers", "Medium"),
                                           (54, 7, 9, "of", "Meera", "stamps", "Hard"), (40, 5, 8, "left", "Rohit", "marbles", "Hard"),
-                                          (45, 2, 5, "left", "Tanvi", "coins", "Medium"), (60, 3, 4, "of", "Irfan", "pencils", "Easy")]:
+                                          (45, 2, 5, "left", "Tanvi", "coins", "Medium"), (55, 3, 5, "of", "Irfan", "pencils", "Easy")]:
         out.append(fraction_of(N, a, b, mode, name, item, df))
     for n, d, s, df in [(84, 147, 3, "Hard"), (96, 156, 2, "Medium"), (135, 225, 5, "Hard"), (91, 143, 13, "Hard")]:
         if s == 13:

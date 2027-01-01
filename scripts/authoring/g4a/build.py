@@ -17,8 +17,13 @@ Checks made here, on every question, before anything is written (any failure sto
   - the generator's own asserts (answer found two ways; each wrong choice differs from the key);
   - four different choices; for "which of these" questions, exactly one choice passes the test;
   - every sum written out in the question, hints, steps and notes is true;
+  - every wrong option's note says where its number comes from and is true for it
+    (scripts/authoring/g4_notes.py note_problems: the sum the slip makes, a number in the
+    question, or a "Check it" sum);
   - no hint states the answer; the last step does;
-  - no word the tone rule bans; no question text repeats one already in the bank;
+  - no word the tone rule bans; no question text repeats another question of this set or any
+    question already in the bank, in any grade (texts compared once lower-cased, with
+    everything but letters and digits taken out);
   - the lesson passes the teach checker; the narration passes the speech checker.
 """
 import argparse
@@ -49,6 +54,7 @@ def _load(name, *path):
 fixes_check = _load("g4b_fixes_check", "scripts", "fixes", "check.py")       # false_arithmetic, answer_numbers
 teach_check = _load("g4b_teach_check", "scripts", "teach", "validate.py")    # check_script, check_line
 speech_check = _load("g4b_speech_check", "scripts", "speech", "validate.py")  # check_entry, source_strings
+g4_notes = _load("g4b_g4_notes", "scripts", "authoring", "g4_notes.py")       # note_problems
 
 from lib import spoken  # noqa: E402
 
@@ -126,6 +132,7 @@ def row_problems(row, q):
         out.append("%s: the last step does not state the answer %r" % (qid, key))
     if not (2 <= len(row["stepByStep"]) <= 5):
         out.append("%s: needs 2 to 5 steps" % qid)
+    out += g4_notes.note_problems(row)
     if q.answer_check is not None:
         passing = [o["text"] for o in row["options"] if q.answer_check(o["text"])]
         if passing != [key]:
@@ -164,7 +171,8 @@ def main():
 
     questions = bank.load_bank()
     old = [q for q in questions if not q["id"].startswith(PREFIX)]
-    seen = {norm_text(q.get("questionText") or "") for q in old if str(q.get("node") or "").startswith("gr4_")}
+    # Every question of every grade: a new question must not repeat any of them word for word.
+    seen = {norm_text(q.get("questionText") or "") for q in old}
 
     made = collect()
     rows, lessons, speech, problems = [], collections.defaultdict(dict), collections.defaultdict(dict), []
@@ -210,7 +218,7 @@ def main():
 
     if problems:
         print("\n%d PROBLEMS" % len(problems))
-        for p in problems[:80]:
+        for p in problems[:400]:
             print("  " + p)
         sys.exit(1)
 

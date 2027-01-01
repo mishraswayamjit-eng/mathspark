@@ -1221,22 +1221,22 @@
   ]
  },
  "G4B_SQUARES_001": {
-  "q": "Find the square of 37.",
+  "q": "What is the square of 43?",
   "options": [
-   "1369",
-   "949",
-   "74",
-   "1406"
+   "1849",
+   "1609",
+   "86",
+   "1892"
   ],
   "hints": [
    "The square of a number is the number times itself.",
-   "Split one 37 into 30 and 7, multiply each part, then add.",
+   "Split one 43 into 40 and 3, multiply each part, then add.",
    "A similar one: 23 times 23 equals 23 times 20 plus 23 times 3 equals 460 plus 69 equals 529."
   ],
   "steps": [
-   "37 times 37 equals 37 times 30 plus 37 times 7.",
-   "1110 plus 259 equals 1369.",
-   "So the square of 37 is 1369."
+   "43 times 43 equals 43 times 40 plus 43 times 3.",
+   "1720 plus 129 equals 1849.",
+   "So the square of 43 is 1849."
   ]
  },
  "G4B_SQUARES_002": {
