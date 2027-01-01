@@ -983,7 +983,8 @@ def main():
         for letter, kind in sol.kinds.items():
             if kind != "keyed":
                 slip_tally[sol.template]["named" if kind != "general" else "general"] += 1
-                slip_tally[sol.template][kind] += 1
+                if kind != "general":
+                    slip_tally[sol.template][kind] += 1
 
         own = [s.get("text", "") for s in q.get("stepByStep") or []]
         pane = [s.get("text", "") for s in (figures.get(q["id"]) or {}).get("steps") or []]
