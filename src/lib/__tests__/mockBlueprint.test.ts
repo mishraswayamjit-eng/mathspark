@@ -10,7 +10,7 @@ import { getTopicsForGrade } from '../../data/topicTree';
 import { paperShape } from '../../data/mockPaperShape';
 import {
   TEST_CONFIG, paperConfig, buildGradeSlots, buildGradeBlueprint, shapeCounts, spreadDifficulty,
-  generateMockPaper, isMockEligibleSource, isPastPaperSource, pickFresh, isExtraPracticeQuestion,
+  generateMockPaper, isMockEligibleSource, isPastPaperSource, pickFresh, isExtraPracticeQuestion, mockQuestionsPer40,
   type BlueprintSlot, type GeneratedTestType, type SlotSupply,
 } from '../mockTest';
 import { matchesSubTopicKey } from '../sharedUtils';
@@ -100,7 +100,7 @@ const nodeOf = (grade: number, id: string) => getTopicsForGrade(grade).find((t) 
 // ── Paper shapes ─────────────────────────────────────────────────────────────
 
 describe('paper shapes for Grades 4 and 5', () => {
-  it('name only exam topics of their grade, live and audited', () => {
+  it('name only exam topics of their grade, blueprint and audited', () => {
     for (const grade of [4, 5]) {
       for (const audited of [false, true]) {
         const shape = paperShape(grade, audited)!;
@@ -117,7 +117,7 @@ describe('paper shapes for Grades 4 and 5', () => {
     }
   });
 
-  it('live shapes add up to a 40-question paper; audited shares add up to 1', () => {
+  it('blueprint shapes add up to a 40-question paper; audited shares add up to 1', () => {
     for (const grade of [4, 5]) {
       expect(paperShape(grade, false)!.reduce((s, r) => s + r.weight, 0)).toBe(40);
       const audited = paperShape(grade, true)!.reduce((s, r) => s + r.weight, 0);
@@ -126,17 +126,21 @@ describe('paper shapes for Grades 4 and 5', () => {
     }
   });
 
-  it('use the live shapes unless MOCK_AUDITED_WEIGHTS is on', () => {
-    vi.stubEnv('MOCK_AUDITED_WEIGHTS', '');
-    expect(paperShape(4)).toEqual(paperShape(4, false));
-    expect(paperShape(5)).toEqual(paperShape(5, false));
-    vi.stubEnv('MOCK_AUDITED_WEIGHTS', 'on');
-    expect(paperShape(4)).toEqual(paperShape(4, true));
-    expect(paperShape(5)).toEqual(paperShape(5, true));
+  it('use the audited shapes unless MOCK_AUDITED_WEIGHTS is off', () => {
+    for (const v of ['', 'on', 'true', 'anything']) {
+      vi.stubEnv('MOCK_AUDITED_WEIGHTS', v);
+      expect(paperShape(4), v).toEqual(paperShape(4, true));
+      expect(paperShape(5), v).toEqual(paperShape(5, true));
+    }
+    for (const v of ['off', 'OFF', 'false', '0', 'no', ' off ']) {
+      vi.stubEnv('MOCK_AUDITED_WEIGHTS', v);
+      expect(paperShape(4), v).toEqual(paperShape(4, false));
+      expect(paperShape(5), v).toEqual(paperShape(5, false));
+    }
     expect(paperShape(6)).toBeNull();
   });
 
-  it('keeps the live Grade 5 paper as it was (topic keys and counts)', () => {
+  it('keeps the blueprint Grade 5 paper (switch off) as it was (topic keys and counts)', () => {
     const before: Array<[string, number]> = [
       ['place value', 4], ['sequence', 2], ['square', 2], ['addition', 2], ['multiplication', 2],
       ['bodmas', 2], ['equation', 2], ['algebra', 2], ['hcf', 2], ['fraction', 2],
@@ -147,8 +151,7 @@ describe('paper shapes for Grades 4 and 5', () => {
     expect(now).toEqual(before);
   });
 
-  it('builds the audited Grade 4 paper with Factors as the biggest topic and no Ratio or Data Handling', () => {
-    vi.stubEnv('MOCK_AUDITED_WEIGHTS', 'on');
+  it('builds the default (audited) Grade 4 paper with Factors as the biggest topic and no Ratio or Data Handling', () => {
     const totals: Record<string, number> = {};
     const runs = 400;
     for (let run = 0; run < runs; run++) {
@@ -159,6 +162,33 @@ describe('paper shapes for Grades 4 and 5', () => {
     expect(totals.gr4_factors / runs).toBeGreaterThan(5.4);
     expect(totals.gr4_factors / runs).toBeLessThan(6.1);
     expect(totals.gr4_ages / runs).toBeGreaterThan(0.3); // about every other paper
+  });
+});
+
+describe('questions per 40-question mock (the topic audit route reads this)', () => {
+  const sum = (m: Record<string, number>) => Object.values(m).reduce((s, v) => s + v, 0);
+
+  it('follows the default (audited) shape for Grade 4: no Ratio, no Data Handling', () => {
+    const m = mockQuestionsPer40(4);
+    expect(sum(m)).toBeCloseTo(40, 6);
+    expect(m.gr4_ratio).toBe(0);
+    expect(m.gr4_data).toBe(0);
+    expect(m.gr4_factors).toBeGreaterThan(5.6);
+    expect(m.gr4_factors).toBeLessThan(5.8);
+  });
+
+  it('follows the blueprint shape with the switch off', () => {
+    vi.stubEnv('MOCK_AUDITED_WEIGHTS', 'off');
+    const m = mockQuestionsPer40(4);
+    expect(m.gr4_ratio).toBe(0.5);
+    expect(m.gr4_numbers).toBe(3);
+    expect(mockQuestionsPer40(5).gr5_area).toBe(4);
+  });
+
+  it('gives Grade 5 extra-practice topics nothing, and other grades their exam weight', () => {
+    const m5 = mockQuestionsPer40(5);
+    for (const id of ['gr5_counting', 'gr5_measurement', 'gr5_mixed', 'gr5_integers']) expect(m5[id], id).toBe(0);
+    expect(mockQuestionsPer40(6).gr6_percentages).toBeCloseTo(10, 6);
   });
 });
 
@@ -212,32 +242,58 @@ describe('shapeCounts', () => {
 
 describe('Grade 4 tests cover the exam topics', () => {
   const examTopics = getTopicsForGrade(4).filter((t) => !t.extra && t.id !== 'gr4_data').map((t) => t.id);
+  // The default (audited) shape gives Ratio no slot: no paper question is filed
+  // under it (owner decision, Jan 2027). Data Handling has no slot in either shape.
+  const auditedTopics = examTopics.filter((id) => id !== 'gr4_ratio');
 
   it('has 19 exam topics besides Data Handling, including the grade4-pool four', () => {
     expect(examTopics.length).toBe(19);
     for (const id of ['gr4_squares', 'gr4_ratio', 'gr4_ages', 'gr4_counting']) expect(examTopics).toContain(id);
+    expect(auditedTopics.length).toBe(18);
   });
 
-  for (const type of TYPES) {
-    it(`puts every exam topic on a ${type} test sooner or later, and never Data Handling`, () => {
-      const cfg = paperConfig(type, 4);
-      const seen = new Set<string>();
-      for (let run = 0; run < 600 && seen.size < examTopics.length; run++) {
-        const slots = buildGradeBlueprint(4, cfg);
-        let total = 0;
-        for (const s of slots) {
-          seen.add(s.node!);
-          total += s.count;
-          expect(s.topicId).not.toBe('dh');
-          expect(s.count).toBe(s.easy + s.medium + s.hard);
-        }
-        expect(total).toBe(cfg.totalQuestions);
+  /** The topics a run of many tests of one type puts on the paper. */
+  function topicsOver(type: GeneratedTestType, want: number): string[] {
+    const cfg = paperConfig(type, 4);
+    const seen = new Set<string>();
+    for (let run = 0; run < 800 && seen.size < want; run++) {
+      const slots = buildGradeBlueprint(4, cfg);
+      let total = 0;
+      for (const s of slots) {
+        seen.add(s.node!);
+        total += s.count;
+        expect(s.topicId).not.toBe('dh');
+        expect(s.count).toBe(s.easy + s.medium + s.hard);
       }
-      expect(Array.from(seen).sort()).toEqual(examTopics.slice().sort());
+      expect(total).toBe(cfg.totalQuestions);
+    }
+    return Array.from(seen).sort();
+  }
+
+  for (const type of TYPES) {
+    it(`default: puts every exam topic but Ratio on a ${type} test sooner or later, never Ratio or Data Handling`, () => {
+      expect(topicsOver(type, auditedTopics.length + 1)).toEqual(auditedTopics.slice().sort());
+    });
+
+    it(`switch off: puts all 19 exam topics on a ${type} test sooner or later, never Data Handling`, () => {
+      vi.stubEnv('MOCK_AUDITED_WEIGHTS', 'off');
+      expect(topicsOver(type, examTopics.length)).toEqual(examTopics.slice().sort());
     });
   }
 
-  it('gives Squares two questions and Counting one on every 40-question mock', () => {
+  it('default: about 6 Factors, 2 Squares and 1 Counting per 40-question mock on average', () => {
+    const totals: Record<string, number> = {};
+    const runs = 400;
+    for (let run = 0; run < runs; run++) {
+      for (const s of buildGradeSlots(4, 40)) totals[s.node!] = (totals[s.node!] ?? 0) + s.count;
+    }
+    expect(totals.gr4_squares / runs).toBeGreaterThan(1.6);
+    expect(totals.gr4_squares / runs).toBeLessThan(2.0);
+    expect(totals.gr4_counting / runs).toBeGreaterThan(0.9);
+  });
+
+  it('switch off: gives Squares two questions and Counting one on every 40-question mock', () => {
+    vi.stubEnv('MOCK_AUDITED_WEIGHTS', 'off');
     for (let run = 0; run < 20; run++) {
       const slots = buildGradeSlots(4, 40);
       expect(slots.find((s) => s.node === 'gr4_squares')!.count).toBe(2);
@@ -304,8 +360,9 @@ describe('difficulty mix', () => {
     expect(slots[1].hard).toBe(3);
   });
 
-  for (const grade of [4, 5]) {
-    it(`Grade ${grade}: generated mocks from the bank hold the mix within bounds`, async () => {
+  for (const grade of [4, 5]) for (const switchOff of [false, true]) {
+    it(`Grade ${grade}, ${switchOff ? 'switch off' : 'default'}: generated mocks from the bank hold the mix within bounds`, async () => {
+      if (switchOff) vi.stubEnv('MOCK_AUDITED_WEIGHTS', 'off');
       const cfg = paperConfig('ipm', grade);
       for (let run = 0; run < 15; run++) {
         const paper = await generateMockPaper(`s${run}`, 'ipm', undefined, grade);
@@ -332,9 +389,11 @@ describe('every slot has enough questions to draw from', () => {
   // switches. At least 8 per question the slot puts on a 40-question mock, and
   // never under 15, so a week of daily mocks does not repeat a question.
   //
-  // Known gaps in the Grade 5 bank (topic audit: under-supplied for their marks),
-  // held to a lower floor of 10 until the bank grows. Remove a topic from this
-  // list once it clears the normal floor: the last test below fails until then.
+  // Known gaps in the Grade 5 bank (topic audit: under-supplied for their marks).
+  // Under the default (audited) shape Speed has 15 questions against a floor of 16
+  // and Profit & loss 10 against 15: they are BELOW the normal floor and are held
+  // to a lower floor of 10 until the bank grows. Remove a topic from this list
+  // once it clears the normal floor: the last test below fails until then.
   const KNOWN_THIN: Record<string, true> = { gr5_profitloss: true, gr5_speed: true };
   const floorFor = (node: string, per40: number) => (KNOWN_THIN[node] ? 10 : Math.max(15, Math.ceil(8 * per40)));
   const poolOf = (grade: number, id: string) => {
@@ -344,7 +403,7 @@ describe('every slot has enough questions to draw from', () => {
 
   for (const grade of [4, 5]) {
     for (const audited of [false, true]) {
-      it(`Grade ${grade}, ${audited ? 'audited' : 'live'} shape`, () => {
+      it(`Grade ${grade}, ${audited ? 'audited (default)' : 'blueprint (switch off)'} shape`, () => {
         for (const row of paperShape(grade, audited)!) {
           const per40 = audited ? row.weight * 40 : row.weight;
           const size = poolOf(grade, row.node);
@@ -355,9 +414,9 @@ describe('every slot has enough questions to draw from', () => {
     }
   }
 
-  it('lists as thin only the topics that still are', () => {
+  it('lists as thin only the topics that still are under the default shape', () => {
     for (const id of Object.keys(KNOWN_THIN)) {
-      const per40 = paperShape(5, false)!.find((r) => r.node === id)!.weight;
+      const per40 = paperShape(5, true)!.find((r) => r.node === id)!.weight * 40;
       expect(poolOf(5, id), id).toBeLessThan(Math.max(15, Math.ceil(8 * per40)));
     }
   });

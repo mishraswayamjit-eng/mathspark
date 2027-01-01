@@ -26,8 +26,9 @@ export const TEST_CONFIG = {
  * The mix below sits close to that, with two differences: a couple of Easy
  * questions stay as the paper's opening (they come first), and Grade 4 Hard stays
  * a little under half because its Hard pools are the thinnest (9 to 11 questions
- * in Numbers, Algebra, Equations and Operations): at a full half those would come
- * round again within about a week of daily mocks. Where a topic has no question
+ * in Numbers, Algebra, Equations and Operations; 14 in Factors, which the audited
+ * shape gives about 6 questions a paper): at a full half those would come round
+ * again within about a week of daily mocks. Where a topic has no question
  * left at a difficulty, `spreadDifficulty` moves that question to another topic.
  */
 const DIFFICULTY_MIX: Record<number, { easy: number; hard: number }> = {
@@ -223,6 +224,27 @@ export function buildGradeSlots(grade: number, totalQuestions: number): Blueprin
       topicId: r.topic.dbTopicId, subTopicKey: r.topic.subTopicKey, node: r.topic.id,
       count: r.rawCount, easy: 0, medium: 0, hard: 0,
     }));
+}
+
+/**
+ * How many questions each topic-tree node gets on a 40-question mock, on
+ * average: from the grade's paper shape where there is one (following the
+ * MOCK_AUDITED_WEIGHTS switch), else from topicTree `examWeight`. A node with no
+ * slot (extra practice, Grade 4 Data Handling, Ratio under the audited shape) is 0.
+ */
+export function mockQuestionsPer40(grade: number): Record<string, number> {
+  const out: Record<string, number> = {};
+  const topics = getTopicsForGrade(grade).filter(t => !t.id.endsWith('_ipm'));
+  for (const t of topics) out[t.id] = 0;
+  const shape = paperShape(grade);
+  if (shape) {
+    const rows = shape.filter((r) => r.node in out && r.weight > 0);
+    const sum = rows.reduce((s, r) => s + r.weight, 0);
+    for (const r of rows) out[r.node] = (r.weight * 40) / sum;
+    return out;
+  }
+  for (const t of topics) if (!t.extra) out[t.id] = Math.max(0, t.examWeight) * 40;
+  return out;
 }
 
 /**

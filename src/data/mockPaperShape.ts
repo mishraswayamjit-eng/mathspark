@@ -14,12 +14,13 @@
 export interface ShapeRow {
   /** Topic-tree node id (src/data/topicTree.ts). Never an extra-practice node. */
   node: string;
-  /** Relative weight. In the live shapes: questions per 40-question paper. */
+  /** Relative weight. Blueprint shapes: questions per 40-question paper; audited: paper shares. */
   weight: number;
 }
 
 /**
- * The live shapes (questions per 40-question paper).
+ * The hand-set blueprint shapes (questions per 40-question paper). Not the
+ * default since Jan 2027: they build the tests only with MOCK_AUDITED_WEIGHTS=off.
  *
  * Grade 5: 18 topics, about two questions each; Numbers + Place value and
  * Perimeter + Area share a topic here, hence the 4s (the Std V finals 2016-2025
@@ -32,7 +33,7 @@ export interface ShapeRow {
  * Decimals, the two slots (after Numbers) the topic audit found most over-weighted.
  * Data Handling has no slot: the papers do not test it.
  */
-const LIVE_SHAPE: Record<number, ShapeRow[]> = {
+const BLUEPRINT_SHAPE: Record<number, ShapeRow[]> = {
   4: [
     { node: 'gr4_numbers', weight: 3 },
     { node: 'gr4_factors', weight: 4 },
@@ -77,13 +78,14 @@ const LIVE_SHAPE: Record<number, ShapeRow[]> = {
 };
 
 /**
- * Prepared, not live: each topic's share of the ten papers per grade (2016-2025),
+ * The default (owner decision, Jan 2027): each topic's share of the ten papers per grade (2016-2025),
  * from the Grade 4 / Grade 5 topic audit (31 Dec 2026, section 6b, "Proposed weight").
  * Differences of a point or two are within the audit's margin (about +-2 points).
  *
  * Grade 4 Ratio and Data Handling have no paper question filed under them (the six
  * unitary-method questions are filed under Operations and Units), so they get no
- * slot here. Switch on with MOCK_AUDITED_WEIGHTS=on.
+ * slot here: Ratio leaves Grade 4 tests (accepted by the owner). Set
+ * MOCK_AUDITED_WEIGHTS=off to go back to the blueprint shapes.
  */
 const AUDITED_SHAPE: Record<number, ShapeRow[]> = {
   4: [
@@ -129,21 +131,22 @@ const AUDITED_SHAPE: Record<number, ShapeRow[]> = {
 };
 
 /**
- * True when the audited shapes build the tests (env MOCK_AUDITED_WEIGHTS set to
- * on/true/1/yes). Default OFF: the live shapes.
+ * True when the audited shapes build the tests: the default. The env setting
+ * MOCK_AUDITED_WEIGHTS=off (or false, 0, no) is the kill switch back to the
+ * blueprint shapes; any other value, or none, keeps the audited shapes.
  */
 export function isAuditedMockWeightsOn(): boolean {
   const v = process.env.MOCK_AUDITED_WEIGHTS;
-  if (!v) return false;
+  if (!v) return true;
   const s = v.trim().toLowerCase();
-  return s === 'on' || s === 'true' || s === '1' || s === 'yes';
+  return !(s === 'off' || s === 'false' || s === '0' || s === 'no');
 }
 
 /**
  * The paper shape for a grade, or null where none has been measured (the grade's
- * tests are then built from topicTree `examWeight`). `audited` defaults to the flag.
+ * tests are then built from topicTree `examWeight`). `audited` defaults to the switch.
  */
 export function paperShape(grade: number, audited: boolean = isAuditedMockWeightsOn()): ShapeRow[] | null {
-  const table = audited ? AUDITED_SHAPE : LIVE_SHAPE;
+  const table = audited ? AUDITED_SHAPE : BLUEPRINT_SHAPE;
   return table[grade] ?? null;
 }
