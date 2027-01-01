@@ -973,7 +973,12 @@ export default function PracticePage() {
       // (One try with a time limit, so a slow check can never hold the lesson up.)
       fetchWithRetry('/api/usage/check', {}, { ...ONE_TRY, signal })
         .then((r) => r.ok ? r.json() : { allowed: true, used: 0, limit: 0, trial: null })
-        .catch((err) => { logError('[practice] usage check', err); return { allowed: true, used: 0, limit: 0, trial: null }; }),
+        .catch((err) => {
+          // The page closed (or React set it up twice in development): not a fault,
+          // so not logged. A time-out or a failed check is (RetriesUsedUpError).
+          if (!isAbortError(err)) logError('[practice] usage check', err);
+          return { allowed: true, used: 0, limit: 0, trial: null };
+        }),
       fetchWithRetry('/api/topics', {}, { signal })
         .then((r) => { if (!r.ok) throw new Error('Topics fetch failed'); return r.json(); }),
       loadFirst(),
