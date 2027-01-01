@@ -103,13 +103,13 @@ export function parentScore(readiness: number): string {
 /** What the figure is, in one paragraph. */
 export function parentExplainer(name: string, total: number): string {
   return `An estimate of how much of the exam paper ${name} can already do, from practice answers in the ${total} exam ${topicsWord(total)}. `
-    + 'Each topic counts by its share of the paper, and counts in full after '
+    + 'Each topic counts by how much it matters in the exam, and counts in full after '
     + `${FULL_COUNT_ANSWERS} answers.`;
 }
 
 /** The note under every parent figure. */
 export const PARENT_FOOTNOTE =
-  "The topic shares are the app's estimate of the paper. This is a guide based on practice in MathSpark, not a predicted mark or rank.";
+  "How much each topic counts is the app's estimate of the exam. This is a guide based on practice in MathSpark, not a predicted mark or rank.";
 
 /** No answers yet: no figure. */
 export function parentNotStarted(name: string): string {
@@ -121,14 +121,14 @@ export function parentCounts(counts: Record<ExamTopicState, number>): string {
   return `${STATE_LABEL.strong} ${counts.strong} · ${STATE_LABEL.getting_there} ${counts.getting_there} · ${STATE_LABEL.not_started} ${counts.not_started}`;
 }
 
-/** Share of the paper as a whole percentage (at least 1 for a topic in scope). */
+/** A topic's share of the figure as a whole percentage (at least 1 for a topic in scope). */
 export function sharePct(share: number): number {
   return Math.max(1, Math.round(share * 100));
 }
 
 /** One line for a topic on the parent's list. */
 export function parentReason(t: Pick<ExamTopic, 'attempted' | 'correct' | 'pct' | 'share'>): string {
-  const paper = `About ${sharePct(t.share)}% of the paper`;
+  const paper = `Counts for about ${sharePct(t.share)}% of the figure`;
   if (t.attempted === 0) return `${paper}. Not started yet.`;
   const right = `${t.correct} of ${t.attempted} right`;
   if (t.attempted < FULL_COUNT_ANSWERS) return `${paper}. ${right} so far; too few answers to count in full.`;

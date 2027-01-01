@@ -277,9 +277,9 @@ describe('the words', () => {
     expect(copy.nameList(['A', 'B', 'C'])).toBe('A, B and C');
   });
 
-  it('the parent line gives the share of the paper and the plain counts', () => {
-    expect(copy.parentReason(sample({}))).toBe('About 7% of the paper. Not started yet.');
-    expect(copy.parentReason(sample({ attempted: 12, correct: 5, pct: 42 }))).toBe('About 7% of the paper. 5 of 12 right (42%).');
+  it('the parent line gives the topic’s share of the figure and the plain counts', () => {
+    expect(copy.parentReason(sample({}))).toBe('Counts for about 7% of the figure. Not started yet.');
+    expect(copy.parentReason(sample({ attempted: 12, correct: 5, pct: 42 }))).toBe('Counts for about 7% of the figure. 5 of 12 right (42%).');
     expect(copy.sharePct(0.001)).toBe(1);
   });
 });
