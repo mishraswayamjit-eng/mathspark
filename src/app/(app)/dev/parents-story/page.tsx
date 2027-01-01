@@ -29,6 +29,7 @@ import ConfirmNewEmailView, { type ConfirmState } from '../../auth/confirm-new-e
 import { CHANGE_EMAIL_CONTACT_LINE, linkSentLine, type SignInEmails } from '@/lib/parent/signInEmails';
 import ChildReport, { type ReportData } from '../../parent/[studentId]/ChildReport';
 import { buildParentReport } from '@/lib/parentReport/buildReport';
+import { getTopicsForGrade } from '@/data/topicTree';
 import ReportSkeleton from '../../parent/[studentId]/ReportSkeleton';
 import ExamGoalForm from '../../parent/[studentId]/ExamGoalForm';
 import EmptyState from '@/components/ui/EmptyState';
@@ -140,6 +141,9 @@ function moments(perDay: number[]): Array<{ createdAt: Date }> {
 
 const daysAgo = (n: number) => new Date(STORY_NOW.getTime() - n * 86_400_000);
 
+/** Exam readiness (Grade 5): every topic has questions in the sample bank. */
+const EXAM_READY_ALL = { withQuestions: new Set(getTopicsForGrade(5).map((n) => n.id)) };
+
 /** Stored Brain Engine rows: [node id, answers, right answers]. */
 function stored(rows: Array<[string, number, number]>) {
   return rows.map(([topicId, attemptsCount, correct]) => ({
@@ -169,6 +173,7 @@ const REPORT_SIA: ReportData = buildParentReport({
   lessonLevels: [{ completedAt: daysAgo(3), durationSec: 420 }],
   flashcardSessions: [{ createdAt: daysAgo(4), cardsReviewed: 18, duration: 240 }],
   weekAnswerTimesMs: Array.from({ length: 29 }, () => 45_000),
+  examReady: EXAM_READY_ALL,
 });
 
 const REPORT_HISTORY: ReportData = buildParentReport({
@@ -208,6 +213,7 @@ const REPORT_NEW: ReportData = buildParentReport({
   lessonLevels: [],
   flashcardSessions: [],
   weekAnswerTimesMs: [],
+  examReady: EXAM_READY_ALL,
 });
 
 // Sparky chats: sample rows as they are stored (one with the app's hidden screen
@@ -620,6 +626,7 @@ const VIEWS: Record<string, { label: string; render: () => ReactNode }> = {
   'report-sia': { label: 'Child report: Sia, Grade 5, topics, tests and lessons', render: () => <Bare><Report id="story_sia" data={REPORT_SIA} goal={{ examDate: '2027-02-14', targetScore: 40 }} /></Bare> },
   'report-history': { label: 'Child report: Arjun, Grade 4, with history', render: () => <Bare><Report id={HISTORY_CHILD.id} data={REPORT_HISTORY} goal={{ examDate: '2027-02-14', targetScore: 40 }} /></Bare> },
   'report-new': { label: 'Child report: Meera, new', render: () => <Bare><Report id={NEW_CHILD.id} data={REPORT_NEW} goal={{ examDate: '', targetScore: null }} /></Bare> },
+  'report-exam-unavailable': { label: 'Child report: Sia, exam readiness could not be worked out', render: () => <Bare><Report id="story_sia" data={{ ...REPORT_SIA, examReady: { status: 'unavailable' } }} goal={{ examDate: '2027-02-14', targetScore: 40 }} /></Bare> },
   'report-skeleton': { label: 'Child report loading', render: () => <Bare><ReportSkeleton /></Bare> },
   chats: { label: 'Sparky chats: reading one chat (screen note taken out, a photo note)', render: () => <Bare><ChatsStory state="reading" /></Bare> },
   'chats-first': { label: 'Sparky chats: the list, nothing picked yet', render: () => <Bare><ChatsStory state="first" /></Bare> },
