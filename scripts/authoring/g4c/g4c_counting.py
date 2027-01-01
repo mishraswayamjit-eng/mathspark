@@ -7,7 +7,7 @@ force listing (itertools or a loop), and item() asserts that the two agree.
 from fractions import Fraction as F
 from itertools import combinations, permutations
 
-from g4c_lib import (ANS, ASK, B, Bad, G, MARK, NOTE, STRIKE, W, ask_order, generate, item, pick)
+from g4c_lib import (ANS, ASK, B, Bad, G, MARK, NOTE, STRIKE, W, ask_order, generate, item, pick, slip_v)
 
 NODE = "gr4_counting"
 
@@ -19,7 +19,9 @@ def digits_text(ds, final_and=False):
 
 
 def slips_from(n, cands):
-    """Three distractors from (value, note) candidates, skipping the answer and repeats."""
+    """Three distractors from (value, note) candidates, skipping the answer and repeats. Each
+    candidate is slip_v(made, note) (a named slip whose note writes its sum), or (value, note)
+    with the value in the question and named in the note, or a "Check it" note for that value."""
     out = []
     for v, note in cands:
         if v == n or v <= 0 or str(v) in [o[0] for o in out]:
@@ -50,11 +52,13 @@ def handshakes(r, i):
         text = "In a chess club of %d players, every player plays every other player twice, once with white and once with black. How many games are played?" % n
         ans, check = 2 * pairs, 2 * brute
         unit, each = "games", "plays"
-    slips = slips_from(ans, [(n * (n - 1), "This counts every pair twice: when A meets B and again when B meets A. Halve it." if mode != "twice"
-                              else "This is right only if each pair meets twice. Check: each pair plays 2 games, so it is pairs × 2."),
-                             (pairs if mode == "twice" else n * n, "This counts each pair only once. Every pair plays two games." if mode == "twice" else "This counts everyone meeting themselves too. Nobody %s themselves." % each.split()[0]),
-                             (n * (n - 1) // 2 + n, "This adds the people too. Count only the pairs."),
-                             (2 * n, "This is not the number of pairs. List: the first meets %d, the next meets %d more, and so on." % (n - 1, n - 2))])
+    # In "twice" the first candidate is the answer itself, so slips_from skips it.
+    slips = slips_from(ans, [slip_v("%d × %d" % (n, n - 1), "That counts every pair twice, when A meets B and again when B meets A: {sum}. Halve it."),
+                             slip_v("%d × %d ÷ 2" % (n, n - 1), "That counts each pair only once: {sum}. Every pair plays two games.") if mode == "twice"
+                             else slip_v("%d × %d" % (n, n), "That counts everyone meeting themselves too: {sum}. Nobody %s themselves." % each.split()[0]),
+                             slip_v("%d × %d ÷ 2 + %d" % (n, n - 1, n), "That adds the people to the pairs: {sum}. Count only the pairs."),
+                             (2 * n, "Check it: %d ÷ %d = 2, but each of the %d meets %d others, not 2. List: the first meets %d, the next meets %d more, and so on." % (
+                                 2 * n, n, n, n - 1, n - 1, n - 2))])
     seq = list(range(n - 1, 0, -1))
     sum_line = " + ".join(str(v) for v in seq) + " = %d" % pairs
     if len(sum_line) > 60:
@@ -94,8 +98,9 @@ def chords(r, i):
     if back:
         text = "Some points are marked on a circle, and every pair of points is joined by a straight line. %d lines are drawn in all. How many points are there?" % c
         ans, check = n, next(k for k in range(2, 50) if sum(1 for _ in combinations(range(k), 2)) == c)
-        slips = slips_from(n, [(2 * n if 2 * n != c else n + 2, "Try it: with that many points, the number of lines is not %d." % c), (n + 1, "With %d points there would be %d lines, too many." % (n + 1, (n + 1) * n // 2)),
-                               (n - 1, "With %d points there would be only %d lines." % (n - 1, (n - 1) * (n - 2) // 2)), (c // 2, "This halves the lines. Each point joins every other point; test the count.")])
+        def lines_check(v):
+            return (v, "Check it: with %d points there are %d × %d ÷ 2 = %d lines, not %d." % (v, v, v - 1, v * (v - 1) // 2, c))
+        slips = slips_from(n, [lines_check(2 * n if 2 * n != c else n + 2), lines_check(n + 1), lines_check(n - 1), lines_check(c // 2)])
         beats = [
             B("Every pair of points on the circle is joined, and there are %d lines. How many points?" % c, G("q", "Points on a circle, every pair joined: %d lines." % c), G("q2", "How many points?")),
             B("With some number of points, the first point joins all the others, the next joins the rest, and so on. We add up until we reach %d." % c),
@@ -112,8 +117,10 @@ def chords(r, i):
         text = pick(("ch", i), ["{n} points are marked on a circle. Every pair of points is joined by a straight line. How many lines are drawn?",
                                 "Riya marks {n} dots on a round plate's rim and joins every dot to every other dot with a straight line. How many lines does she draw?"]).format(n=n)
         ans, check = c, brute
-        slips = slips_from(c, [(n * (n - 1), "This counts every line twice, once from each end. Halve it."), (n, "%d lines only join each point to its neighbour, round the circle. Every pair is joined." % n),
-                               (c - n, "This leaves out the lines round the edge between neighbours."), (c + n, "This counts some lines twice.")])
+        slips = slips_from(c, [slip_v("%d × %d" % (n, n - 1), "That counts every line twice, once from each end: {sum}. Halve it."),
+                               (n, "%d lines only join each point to its neighbour, round the circle. Every pair is joined." % n),
+                               slip_v("%d − %d" % (c, n), "That leaves out the %d lines round the edge between neighbours: {sum}." % n),
+                               slip_v("%d + %d" % (c, n), "That counts the %d lines round the edge twice: {sum}." % n)])
         beats = [
             B("%d points on a circle, and every pair is joined. How many lines?" % n, G("q", "%d points on a circle, every pair joined. Lines?" % n)),
             B("The first point joins each of the other %d." % (n - 1), W("l1", "First point: %d lines" % (n - 1), label=True)),
@@ -172,12 +179,16 @@ def digits_once(r, i):
         text = pick(("do", i), ["Using each of the digits {d} exactly once, how many {k}-digit {w} numbers can be made?",
                                 "How many {k}-digit {w} numbers can be formed with the digits {d}, using each digit only once?"]).format(d=digits_text(ds, True), k=k, w=want)
         chain = " × ".join(str(v) for v in range(rest, 0, -1))
-        slips = slips_from(ans, [(per * k, "%d counts every number the digits can make. Only the %s ones are wanted." % (per * k, want)),
-                                 (per, "%d is only the numbers ending in one of the %s digits. Count them for every %s digit." % (per, want, want) if len(good) > 1 else "This counts the other digits in a row, not the numbers."),
-                                 ((k - len(good)) * per, "This counts the numbers that end in the other kind of digit."),
-                                 (ans + per, "This counts one ending too many."),
-                                 (len(good) * k ** (k - 1), "This lets a digit be used more than once. Each digit may be used only once."),
-                                 (2 * ans, "This counts every number twice.")])
+        other_kind = "even" if want == "odd" else "odd"
+        chain_k = " × ".join(str(v) for v in range(k, 0, -1))
+        # With one odd (or even) digit, per is the answer itself, so slips_from skips it.
+        slips = slips_from(ans, [slip_v(chain_k, "That counts every number the digits can make: {sum}. Only the %s ones are wanted." % want),
+                                 slip_v(chain, "That is only the numbers ending in %d: {sum}. Count them for every %s digit." % (good[0], want)),
+                                 slip_v("%d × %d" % (k - len(good), per), "That counts the numbers that end in the %s digits: {sum}." % other_kind),
+                                 slip_v("%d × %d" % (len(good) + 1, per), "That counts one ending too many: {sum}. There %s only %d %s digit%s." % (
+                                     "is" if len(good) == 1 else "are", len(good), want, "" if len(good) == 1 else "s")),
+                                 slip_v("%d × %s" % (len(good), " × ".join([str(k)] * (k - 1))), "That lets a digit be used more than once: {sum}. Each digit may be used only once."),
+                                 slip_v("2 × %d" % ans, "That counts every number twice: {sum}.")])
         ch, ai = ask_order("do%d" % i, "its last digit is %s" % want, ["its first digit is %s" % want, "all its digits are %s" % want])
         slot = " ".join(["_"] * (k - 1)) + " [" + " or ".join(str(d) for d in good) + "]"
         beats = [
@@ -202,8 +213,10 @@ def digits_once(r, i):
         ans = 2 * 2 * 1
         text = pick(("dz", i), ["Using each of the digits {d} exactly once, how many 3-digit numbers can be made?",
                                 "How many different 3-digit numbers can Arun make with the digits {d} if he uses each digit once?"]).format(d=digits_text(ds, True))
-        slips = slips_from(ans, [(6, "6 counts the numbers that start with 0 too. A 3-digit number cannot start with 0."), (3, "This counts only one number for each digit."),
-                                 (2, "This counts the numbers for only one starting digit."), (9, "This is 3 × 3. Each digit can be used only once.")])
+        slips = slips_from(ans, [slip_v("3 × 2 × 1", "That counts the numbers that start with 0 too: {sum}. A 3-digit number cannot start with 0."),
+                                 slip_v("1 + 1 + 1", "That counts only one number for each digit: {sum}."),
+                                 slip_v("2 × 1", "That counts the numbers for only one starting digit: {sum}. There are 2 starting digits."),
+                                 slip_v("3 × 3", "That is {sum}, as if each digit could be used again. Each digit can be used only once.")])
         ch, ai = ask_order("dz%d" % i, "0", [str(nz[0]), str(nz[1])])
         lists = []
         for h in nz:
@@ -242,10 +255,11 @@ def below(r, i):
     brute = sum(1 for p in permutations(ds, 4) if p[0] != 0 and int("".join(map(str, p))) < lim)
     dtxt = digits_text(ds)
     text = "How many 4-digit numbers less than %d can be formed using the digits %s, each only once?" % (lim, digits_text(ds, True))
-    slips = slips_from(ans, [(24 if 0 not in ds else 18, "This counts every 4-digit number the digits make. Only those below %d are wanted." % lim),
-                             (6 if ans != 6 else 12, "This counts the numbers for only one thousands digit." if ans != 6 else "This lets a digit that is too big, or 0, lead the number."),
-                             (ans + 6, "This lets one more digit lead the number. Check which thousands digits keep it below %d." % lim),
-                             (4, "This counts one number for each digit.")])
+    slips = slips_from(ans, [slip_v("4 × 3 × 2 × 1" if 0 not in ds else "3 × 3 × 2 × 1", "That counts every 4-digit number the digits make: {sum}. Only those below %d are wanted." % lim),
+                             slip_v("3 × 2 × 1", "That counts the numbers for only one thousands digit: {sum}.") if ans != 6
+                             else slip_v("2 × 3 × 2 × 1", "That lets a digit that is too big, or 0, lead the number too: {sum}. Only %d keeps it below %d." % (lead[0], lim)),
+                             slip_v("%d × 6" % (len(lead) + 1), "That lets one more digit lead the number: {sum}. Check which thousands digits keep it below %d." % lim),
+                             slip_v("1 + 1 + 1 + 1", "That counts one number for each digit: {sum}.")])
     only = " or ".join(str(d) for d in lead)
     wrong = [d for d in ds if d not in lead]
     ch, ai = ask_order("bl%d" % i, "only " + only if len(lead) == 1 else only, ["%s or %d" % (only, wrong[0]), "any of them"])
@@ -282,11 +296,20 @@ def mult2(r, i):
     ans = last_m - first_m + 1
     brute = sum(1 for v in range(10, 100) if v % k == 0)
     text = pick(("m2", i), ["How many 2-digit numbers are there in the {k} times table?", "How many 2-digit numbers can be divided exactly by {k}?"]).format(k=k)
-    slips = slips_from(ans, [(last_m, "%d counts %d itself, which has only 1 digit." % (last_m, k) if first_m == 2 else "This counts from the first multiple of %d, not the first 2-digit one." % k),
-                             (ans - 1, "This forgets to count both ends. From the first to the last, add 1 after subtracting."),
-                             (ans + 1, "This counts one multiple too many. Check the first and the last 2-digit multiples."),
-                             (ans + 2, "This counts past the ends: %d × %d and %d × %d are not 2-digit numbers." % (k, first_m - 1, k, last_m + 1)),
-                             (90 // k if 90 // k != ans else ans + 3, "This divides 90 by %d. Count the multiples themselves, from the first to the last." % k)])
+    past = [k * (last_m + 1), k * (last_m + 2)]
+    if first_m > 1:
+        two_more = slip_v("%d + 2" % ans, "That counts past both ends: %d × %d = %d and %d × %d = %d are not 2-digit numbers: {sum}." % (
+            k, first_m - 1, k * (first_m - 1), k, last_m + 1, past[0]))
+    else:
+        two_more = slip_v("%d + 2" % ans, "That counts %d × %d = %d and %d × %d = %d too, which have 3 digits: {sum}." % (k, last_m + 1, past[0], k, last_m + 2, past[1]))
+    n90 = 90 // k if 90 // k != ans else ans + 3
+    # With first_m = 1 (k = 11 or 12) the first candidate is the answer itself, so slips_from skips it.
+    slips = slips_from(ans, [slip_v("%d + 1" % ans, "That counts %d × 1 = %d too, which has only 1 digit: {sum}." % (k, k)) if first_m == 2
+                             else slip_v("%d − 1 + 1" % last_m, "That counts from %d × 1: {sum}." % k),
+                             slip_v("%d − %d" % (last_m, first_m), "That counts the jumps but forgets to add 1: {sum}. Both the first and the last count."),
+                             slip_v("%d + 1" % ans, "That also counts %d × %d = %d, which has 3 digits: {sum}." % (k, last_m + 1, past[0])),
+                             two_more,
+                             (n90, "Check it: %d × %d = %d, and that many multiples of %d is not the count from %d to %d." % (n90, k, n90 * k, k, k * first_m, k * last_m))])
     first, last = k * first_m, k * last_m
     ch, ai = ask_order("m2%d" % i, "%d: too big, it has 3 digits" % (k * (last_m + 1)), ["%d: still a 2-digit number" % (k * (last_m + 1))])
     beats = [
@@ -322,11 +345,24 @@ def between(r, i):
     if ans < 4:
         raise Bad("small")
     text = pick(("bt", i), ["How many numbers between {a} and {b} are exactly divisible by {k}?", "How many multiples of {k} are there between {a} and {b}?"]).format(a=a, b=b, k=k)
-    slips = slips_from(ans, [(lm - fm, "This counts the jumps, not the numbers. Add 1 because both the first and the last count."),
-                             (ans + 1, "This counts one end that is not between %d and %d, or counts one number twice." % (a, b)),
-                             ((b - a) // k + 2, "This is not counted from the first to the last multiple. Find them first."),
-                             (ans + 2, "This counts one number too many at each end.")])
     first, last = k * fm, k * lm
+
+    def count_check(v):
+        """Put v back: v multiples from the first one end at k × (fm + v − 1)."""
+        end = fm + v - 1
+        where = "which is not between %d and %d" % (a, b) if k * end >= b else "but the last one before %d is %d × %d = %d" % (b, k, lm, last)
+        return (v, "Check it: starting at %d × %d, %d numbers end at %d × (%d + %d − 1) = %d × %d = %d, %s." % (k, fm, v, k, fm, v, k, end, k * end, where))
+    ends = [e for e in (a, b) if e % k == 0]
+    if ends:
+        one_more = slip_v("%d + 1" % ans, "That also counts %d, but between %d and %d leaves out the ends: {sum}." % (ends[0], a, b))
+    else:
+        one_more = count_check(ans + 1)
+    if len(ends) == 2:
+        two_more = slip_v("%d + 2" % ans, "That also counts %d and %d, but between leaves out the ends: {sum}." % (a, b))
+    else:
+        two_more = count_check(ans + 2)
+    slips = slips_from(ans, [slip_v("%d − %d" % (lm, fm), "That counts the jumps, not the numbers: {sum}. Add 1 because both the first and the last count."),
+                             one_more, count_check((b - a) // k + 2), two_more])
     ch, ai = ask_order("bt%d" % i, "%d − %d + 1 = %d" % (lm, fm, ans), ["%d − %d = %d" % (lm, fm, lm - fm), "%d + %d = %d" % (lm, fm, lm + fm)])
     beats = [
         B("How many numbers between %d and %d are in the %d times table?" % (a, b, k), G("q", "Multiples of %d between %d and %d: how many?" % (k, a, b))),
@@ -357,8 +393,10 @@ def from1(r, i):
     m = N // k
     brute = sum(1 for v in range(1, N + 1) if v % k == 0)
     text = pick(("f1", i), ["How many numbers from 1 to {N} are divisible by {k}?", "Sita writes the numbers from 1 to {N}. How many of them can be divided exactly by {k}?"]).format(N=N, k=k)
-    slips = slips_from(m, [(m + 1, "This counts %d, which is past %d." % (k * (m + 1), N)), (m - 1, "This leaves out one multiple. %d itself is the first one." % k),
-                           (N // 10, "This divides by 10, not by %d." % k), (m + 2, "This counts too far past %d." % N)])
+    slips = slips_from(m, [slip_v("%d + 1" % m, "That also counts %d × %d = %d, which is past %d: {sum}." % (k, m + 1, k * (m + 1), N)),
+                           slip_v("%d − 1" % m, "That leaves out one multiple: {sum}. The first one is %d itself, %d × 1." % (k, k)),
+                           slip_v("%d ÷ 10" % (N - N % 10), "That counts the multiples of 10 instead: the last one up to %d is %d, and {sum}. Count the multiples of %d." % (N, N - N % 10, k)),
+                           slip_v("%d + 2" % m, "That counts %d × %d = %d and %d × %d = %d too, which are past %d: {sum}." % (k, m + 1, k * (m + 1), k, m + 2, k * (m + 2), N))])
     ch, ai = ask_order("f1%d" % i, "%d" % (k * m), ["%d" % (k * (m - 1)), "%d" % (k * (m + 1))])
     beats = [
         B("We are counting the numbers from 1 to %d that %d divides exactly, with nothing left over." % (N, k), G("q", "From 1 to %d: how many are divisible by %d?" % (N, k))),
@@ -393,10 +431,12 @@ def odd_even(r, i):
     assert ans == 5 * runs
     text = pick(("oe", i), ["How many {w} numbers are there from {a} to {b}?", "Manu counts every {w} number from {a} up to {b}. How many does he count?"]).format(w=want.lower(), a=a, b=b)
     span = last - first
-    slips = slips_from(ans, [(span // 2, "%d is the number of jumps of 2. There is one more number than jumps." % (span // 2)),
-                             ((b - a) // 2 + 2 if (b - a) // 2 + 2 != ans else ans + 2, "This counts from the ends of the range without checking whether they are %s." % want.lower()),
-                             (b - a + 1, "%d is every number from %d to %d. Only the %s ones count." % (b - a + 1, a, b, want.lower())),
-                             (ans - 1, "This leaves out one end.")])
+    # a and b are both of the other kind, so counting them as well gives ans + 2 (= (b − a) ÷ 2 + 2).
+    assert (b - a) // 2 + 2 == ans + 2 and a % 2 != par and b % 2 != par
+    slips = slips_from(ans, [slip_v("(%d − %d) ÷ 2" % (last, first), "That is the number of jumps of 2: {sum}. There is one more number than jumps."),
+                             slip_v("%d + 2" % ans, "That also counts the two ends, %d and %d, which are not %s: {sum}." % (a, b, want.lower())),
+                             slip_v("%d − %d + 1" % (b, a), "That is every number from %d to %d: {sum}. Only the %s ones count." % (a, b, want.lower())),
+                             slip_v("%d − 1" % ans, "That leaves out one end: {sum}.")])
     ch, ai = ask_order("oe%d" % i, "%d" % first, ["%d" % (first + 1), "%d" % (first - 1)])
     ch2, ai2 = ask_order("of%d" % i, "%d" % ans, ["%d" % (span // 2), "%d" % span])
     beats = [
@@ -428,10 +468,14 @@ def pages(r, i):
     ans = 9 + 2 * two + 3 * three
     text = pick(("pg", i), ["A book has {N} pages. How many digits are used to number all the pages?",
                             "Rahul numbers the pages of his scrapbook from 1 to {N}. How many digits does he write in all?"]).format(N=N)
-    slips = slips_from(ans, [(2 * N, "This counts 2 digits on every page. Pages 1 to 9 use only 1 digit each."),
+    tail = " + 3 × %d" % three if three else ""
+    slips = slips_from(ans, [slip_v("2 × %d" % N, "That counts 2 digits on every page: {sum}. Pages 1 to 9 use only 1 digit each."),
                              (N, "%d is the number of pages. Many pages use more than one digit." % N),
-                             (9 + 2 * (N - 9) if three else ans - 2, "This gives every page from 10 onwards 2 digits. Pages from 100 use 3." if three else "This counts page 10 as 1 digit too."),
-                             (ans + 2, "This counts one extra 2-digit page.")])
+                             slip_v("9 + 2 × %d" % (N - 9), "That gives every page from 10 onwards 2 digits: {sum}. Pages from 100 use 3.") if three
+                             else slip_v("9 + 2 × (%d − 10)" % N, "That counts the pages from 10 to %d as %d − 10 = %d, one too few: {sum}. From 10 to %d there are %d − 9 = %d pages." % (
+                                 N, N, N - 10, N, N, N - 9)),
+                             slip_v("9 + 2 × %d%s" % (two + 1, tail), "That counts one extra 2-digit page: {sum}. Pages 10 to 99 are 90 pages." if three
+                                    else "That counts one extra 2-digit page: {sum}. From 10 to %d there are %d − 9 = %d pages." % (N, N, two))])
     ch, ai = ask_order("pg%d" % i, "pages 1 to 9", ["pages 1 to 10", "pages 0 to 9"])
     beats = [
         B("A book with %d pages. Every page has its number printed on it, and we are counting all the digits in those numbers." % N, G("q", "A book has %d pages. How many digits?" % N)),
