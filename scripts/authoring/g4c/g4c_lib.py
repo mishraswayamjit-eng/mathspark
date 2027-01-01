@@ -5,8 +5,17 @@ to me" lesson and a narration entry, and checks what can be checked here.
 
 Safety (CLAUDE.md, Safety & Content Rules): a template computes its answer with exact
 arithmetic (ints and fractions.Fraction) and gives a SECOND, independent derivation; `item()`
-asserts that the two agree, that the four options are distinct, and that every distractor is
-named by the slip that gives it. Nothing here is typed in by hand.
+asserts that the two agree and that the four options are distinct. Nothing here is typed in by
+hand.
+
+Wrong options and their notes (scripts/authoring/g4_notes.py): the note on a wrong option must be
+true for the number the child picked. A wrong option is built in one of three ways:
+  slip(made, note, show)  a named slip: `made` is the slip's arithmetic ("180 − 65"), the option's
+                          number is the value of `made`, and the note writes "made = value";
+  from_text(text, note)   a number from the question itself, named in the note;
+  check_it(text, note)    a nearby number no slip gives: the note starts "Check it" and puts
+                          that number back into a true sum ("Check it: 80 + 110 = 190, not 180.").
+build.py and test_g4c.py run g4_notes.note_problems() on every row and refuse any that fails.
 """
 import hashlib
 import os
@@ -19,7 +28,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "bank"))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "speech"))
+sys.path.insert(0, os.path.join(ROOT, "scripts", "authoring"))
 import common  # noqa: E402  (scripts/speech/common.py: speak(), number_tokens())
+import g4_notes  # noqa: E402  (scripts/authoring/g4_notes.py: the rule for wrong-option notes)
 
 PI = F(22, 7)
 LETTERS = "ABCD"
@@ -203,7 +214,7 @@ def item(qtype, difficulty, text, answer, value, check, correct_note, slips, hin
 
     answer        the keyed option text
     value, check  the answer's value by the template's main route, and by a second route
-    slips         three (option text, note) pairs: each note names the slip that gives it
+    slips         three (option text, note) pairs from slip(), from_text() or check_it()
     steps         list of (text, plain maths line or None)
     board         the Living Maths board this question is shaped for (None: no board expected)
     """
@@ -325,9 +336,41 @@ def sub_steps(a, b):
     return out
 
 
-def near_slip(v, r, avoid, step=10):
-    """A subtraction or addition slip near v (off by ten), not in avoid."""
-    for c in (v + step, v - step, v + 2 * step, v - 2 * step):
-        if c > 0 and c not in avoid:
-            return c
-    raise Bad("no near slip")
+# ── Wrong options and their notes (see the module docstring) ─────────────────
+
+def value_of(made):
+    """The exact value of a slip's arithmetic, read by the same parser the notes checker uses."""
+    v = g4_notes.side_value(made)
+    assert v is not None, "not a calculation: %r" % made
+    return v
+
+
+def slip(made, note, show=fx):
+    """A wrong option from a named slip, as (option text, note): the option's number is the value
+    of `made`, and "{sum}" in the note becomes "made = value" (g4_notes.slip)."""
+    return g4_notes.slip(made, note, show)
+
+
+def slip_v(made, note):
+    """As slip(), as (value, note) for candidate lists that choose their options later."""
+    v, filled = g4_notes.slip(made, note, lambda x: x)
+    return (int(v) if v.denominator == 1 else v), filled
+
+
+def from_text(text, note):
+    """A wrong option that is a number from the question itself; the note names that number."""
+    return text, note
+
+
+def check_it(text, note):
+    """A nearby number that no slip gives: the note puts it back into a true sum."""
+    assert note.startswith("Check it"), note
+    return text, note
+
+
+def check_sum(show, v, parts, total, tail=""):
+    """A nearby number v for 'the total minus what we know': the note adds v to the known parts
+    ("Check it: 110 + 80 = 190, not 180.")."""
+    s = sum(F(p) for p in parts) + F(v)
+    terms = " + ".join(fx(p) for p in list(parts) + [v])
+    return check_it(show(v), "Check it: %s = %s, not %s.%s" % (terms, fx(s), fx(total), (" " + tail) if tail else ""))
