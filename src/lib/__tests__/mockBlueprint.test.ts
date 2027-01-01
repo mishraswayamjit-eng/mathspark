@@ -10,10 +10,11 @@ import { getTopicsForGrade } from '../../data/topicTree';
 import { paperShape } from '../../data/mockPaperShape';
 import {
   TEST_CONFIG, paperConfig, buildGradeSlots, buildGradeBlueprint, shapeCounts, spreadDifficulty,
-  generateMockPaper, isMockEligibleSource, isPastPaperSource, pickFresh, isExtraPracticeQuestion, mockQuestionsPer40,
+  generateMockPaper, hasServedWorkedSolution, isMockEligibleSource, isPastPaperSource, pickFresh, isExtraPracticeQuestion, mockQuestionsPer40,
   type BlueprintSlot, type GeneratedTestType, type SlotSupply,
 } from '../mockTest';
 import { matchesSubTopicKey } from '../sharedUtils';
+import { realStepCount } from '../workedSolution';
 import { extraTopicKeys } from '../../data/topicTree';
 
 // ── The bank as question rows ────────────────────────────────────────────────
@@ -21,6 +22,7 @@ import { extraTopicKeys } from '../../data/topicTree';
 interface BankRow {
   id: string; node: string; topicId: string; subTopic: string; difficulty: string; source: string;
   questionText: string; correctAnswer: string; options: Array<{ text: string }>;
+  stepByStep?: unknown[];
 }
 interface QRow {
   id: string; node: string; topicId: string; subTopic: string; difficulty: string; source: string;
@@ -42,7 +44,7 @@ function loadBank(grade: number): QRow[] {
         questionText: r.questionText, questionLatex: '', correctAnswer: r.correctAnswer,
         option1: r.options[0]?.text ?? '', option2: r.options[1]?.text ?? '',
         option3: r.options[2]?.text ?? '', option4: r.options[3]?.text ?? '',
-        hint1: '', hint2: '', hint3: '', stepByStep: '[]',
+        hint1: '', hint2: '', hint3: '', stepByStep: JSON.stringify(r.stepByStep ?? []),
         misconceptionA: '', misconceptionB: '', misconceptionC: '', misconceptionD: '',
       });
     }
@@ -91,7 +93,8 @@ function slotPool(grade: number, slot: { topicId: string; subTopicKey?: string }
     q.topicId === slot.topicId
     && (!slot.subTopicKey || matchesSubTopicKey(q.subTopic, slot.subTopicKey))
     && isMockEligibleSource(q.source)
-    && !isExtraPracticeQuestion(q.subTopic, extra));
+    && !isExtraPracticeQuestion(q.subTopic, extra)
+    && hasServedWorkedSolution(q));
 }
 
 const TYPES: GeneratedTestType[] = ['quick', 'half', 'full', 'ipm'];
@@ -472,11 +475,28 @@ describe('generated tests keep their exclusions', () => {
             expect(q.source).not.toBe('ipm_textbook');
             expect(q.topicId).not.toBe('dh');
             expect(isExtraPracticeQuestion(q.subTopic, extra), q.id).toBe(false);
+            // The results review must have a worked solution to show (audit B8).
+            expect(realStepCount(q.stepByStep), `${q.id} has no worked solution`).toBeGreaterThan(0);
           }
         }
       });
     }
   }
+
+  it('never draws a question with no real worked solution (a step that only names the letter does not count)', async () => {
+    const fake = { ...BANK[4][0], id: 'FAKE_NO_STEPS', stepByStep: JSON.stringify([{ step: 1, text: 'The answer is C.' }]) };
+    expect(hasServedWorkedSolution(fake)).toBe(false);
+    expect(hasServedWorkedSolution({ ...fake, stepByStep: '[]' })).toBe(false);
+    expect(hasServedWorkedSolution({ ...fake, stepByStep: JSON.stringify([{ step: 1, text: '6 x 7 = 42' }]) })).toBe(true);
+    // Served alongside the whole Grade 4 bank, it never reaches a paper.
+    vi.mocked(prisma.question.findMany).mockImplementation(
+      ((args: { where: Where }) => Promise.resolve(applyWhere([fake, ...ALL_ROWS], args.where))) as never,
+    );
+    for (let run = 0; run < 10; run++) {
+      const paper = await generateMockPaper(`s${run}`, 'ipm', undefined, 4);
+      expect(paper.questions.map((q) => q.id)).not.toContain('FAKE_NO_STEPS');
+    }
+  });
 });
 
 // ── Recent tests ─────────────────────────────────────────────────────────────

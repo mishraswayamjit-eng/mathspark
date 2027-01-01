@@ -5,6 +5,8 @@ import { paperShape } from '@/data/mockPaperShape';
 import { shuffle } from '@/lib/shuffle';
 import { matchesSubTopicKey } from '@/lib/sharedUtils';
 import { parseUnknownArray } from '@/lib/jsonFields';
+import { withFixes } from '@/lib/questionFixes';
+import { hasWorkedSolution } from '@/lib/workedSolution';
 import type { PYQYear } from '@/types';
 
 // ── Config ────────────────────────────────────────────────────────────────────
@@ -94,6 +96,16 @@ export const TOPIC_NAMES: Record<string, string> = {
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 /** Safe JSON parse for stepByStep — never crash on bad data */
+/**
+ * True when the question has a real worked solution as the review screen would show it
+ * (the fix overlay's steps laid on top): a generated paper never draws one without, so
+ * the results review always has a solution to show after a miss (audit B8).
+ */
+export function hasServedWorkedSolution(q: { id: string; stepByStep: string | null }): boolean {
+  const served = withFixes({ id: q.id, stepByStep: parseUnknownArray(q.stepByStep ?? '[]', q.id) }, { withSolution: true });
+  return hasWorkedSolution(served.stepByStep);
+}
+
 /** A question's stored steps; a malformed value is logged (question id only) and gives []. */
 function safeParseSteps(json: string | null, questionId: string): unknown[] {
   return parseUnknownArray(json ?? '[]', questionId);
@@ -564,7 +576,8 @@ async function generateBlueprintPaper(studentId: string, grade: number, cfg: Pap
   const topicIds = Array.from(new Set(slots.map(b => b.topicId)));
 
   // Extra-practice questions are dropped here, so neither a slot nor the
-  // whole-grade fallback pool below can put one on a test.
+  // whole-grade fallback pool below can put one on a test. So is a question with
+  // no real worked solution: the review after the test must be able to show one.
   const extraKeys = extraTopicKeys(grade);
   const allQuestions = (await prisma.question.findMany({
     where: {
@@ -573,7 +586,7 @@ async function generateBlueprintPaper(studentId: string, grade: number, cfg: Pap
       ...USABLE_QUESTION_FILTER,
     },
     select: QUESTION_SELECT,
-  })).filter((q) => !isExtraPracticeQuestion(q.subTopic, extraKeys));
+  })).filter((q) => !isExtraPracticeQuestion(q.subTopic, extraKeys) && hasServedWorkedSolution(q));
 
   type QRow = typeof allQuestions[number];
 
