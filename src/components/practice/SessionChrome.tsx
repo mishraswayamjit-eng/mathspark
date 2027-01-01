@@ -70,9 +70,9 @@ export function SessionTopBar({
   right?: ReactNode;
 }) {
   return (
-    <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 mb-4 tab:grid-cols-[auto_minmax(0,auto)_minmax(0,1fr)_auto] tab:gap-x-4 tab:mb-5">
+    <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 mb-4 lap:grid-cols-[auto_minmax(0,auto)_minmax(0,1fr)_auto] tab:gap-x-4 tab:mb-5">
       <IconButton label={backLabel} icon="back" onClick={onBack} />
-      <div className="min-w-0 flex items-center gap-3 tab:max-w-[320px]">
+      <div className="min-w-0 flex items-center gap-3 lap:max-w-[320px]">
         <span className="hidden tab:block flex-shrink-0">
           <TopicSticker topic={topic} size="sm" />
         </span>
@@ -95,7 +95,7 @@ export function SessionTopBar({
           ) : null}
         </div>
       </div>
-      <div className="col-span-3 row-start-2 min-w-0 flex items-center gap-3 tab:col-span-1 tab:row-start-1 tab:col-start-3">
+      <div className="col-span-3 row-start-2 min-w-0 flex items-center gap-3 lap:col-span-1 lap:row-start-1 lap:col-start-3">
         <div className="min-w-0 flex-1">{progress}</div>
         {onPickLevel ? (
           <select
@@ -113,7 +113,7 @@ export function SessionTopBar({
         ) : null}
         {help}
       </div>
-      <div className="col-start-3 row-start-1 flex items-center gap-2 tab:col-start-4">
+      <div className="col-start-3 row-start-1 flex items-center gap-2 lap:col-start-4">
         {right}
       </div>
     </header>
