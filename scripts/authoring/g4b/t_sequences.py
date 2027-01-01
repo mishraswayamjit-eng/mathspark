@@ -6,7 +6,7 @@ types follow the series questions Grade 4 papers ask: the next number (equal or 
 multiplying), a number missing in the middle, a term far along, a sum of an evenly spaced list and
 how many numbers a list holds.
 """
-from lib import MARK, Q, W, beat, choose, need, pick
+from lib import MARK, Q, W, beat, choose, need, pick, slip, wslip
 
 
 def JN(line, nth, text, place="below"):
@@ -32,6 +32,11 @@ def add_split(a, d):
     if d > 0:
         return ["%d + %d = %d" % (a, tens, a + tens), "%d + %d = %d" % (a + tens, ones, a + d)]
     return ["%d − %d = %d" % (a, tens, a - tens), "%d − %d = %d" % (a - tens, ones, a + d)]
+
+
+def go(a, d):
+    """'a + d' or 'a − |d|' as a sum to work out (no result)."""
+    return "%d %s %d" % (a, "+" if d >= 0 else "−", abs(d))
 
 
 def step(a, d):
@@ -70,13 +75,17 @@ def s1(rng, level, i):
     # Second way: the 6th term straight from the 1st: 5 equal jumps.
     assert a + 5 * d == ans and ans > 0
     dd = abs(d)
+    pm = "−" if down else "+"
     wrong = [
-        (str(terms[-1] + 2 * d), "That adds the jump twice. One step along the series is one jump of %d." % dd),
-        (str(terms[-1] - d), "That goes the other way. The series %s, so the next number is %s." % (
+        wslip("%d %s 2 × %d" % (terms[-1], pm, dd), "That adds the jump twice: {sum}. One step along the series is one jump of %d." % dd)
+        if not down else
+        wslip("%d %s 2 × %d" % (terms[-1], pm, dd), "That takes the jump away twice: {sum}. One step along the series is one jump of %d." % dd),
+        slip(go(terms[-1], -d), "That goes the other way: {sum}. The series %s, so the next number is %s." % (
             "goes down" if down else "goes up", "smaller" if down else "bigger")),
-        (str(terms[-1] + d + (10 if d > 0 else -10)), "Check the subtraction that found the jump: %d and %d are %d apart, not %d." % (
-            terms[1], terms[0], dd, dd + 10)),
-        (str(terms[-1] + d - (10 if d > 0 else -10)), "Check the jump again: %d and %d are %d apart." % (terms[1], terms[0], dd)),
+        wslip("%d %s %d" % (terms[-1], pm, dd + 10), "That takes the jump as %d: {sum}. But %d − %d = %d, so the jump is %d." % (
+            dd + 10, max(terms[0], terms[1]), min(terms[0], terms[1]), dd, dd)),
+        wslip("%d %s %d" % (terms[-1], pm, dd - 10), "That takes the jump as %d: {sum}. But %d − %d = %d, so the jump is %d." % (
+            dd - 10, max(terms[0], terms[1]), min(terms[0], terms[1]), dd, dd)) if dd > 10 else None,
     ]
     q = pick(("s1", i), ["Find the next number in the series: %s, ?", "What comes next? %s, ___", "Which number comes next in the series %s, ...?"])
     q = q % series(terms)
@@ -150,11 +159,19 @@ def s2(rng, level, i):
     word = "drops" if down else "jumps"
     abs_j = [abs(j) for j in jumps]
     grow = abs_j[1] - abs_j[0]
+    skip_j = abs(nxt) + grow          # the jump after the next one (grow < 0 when the jumps shrink)
+    near = ans + (1 if ans % 2 else -1)
     wrong = [
-        (str(terms[-1] + diffs[-1]), "That uses the last %s again. The %s change each time, so the next one is %d." % (word[:-1], word, abs(nxt))),
-        (str(terms[-1] + nxt + (nxt - diffs[-1])), "That skips a %s. After %d comes %d, not %d." % (word[:-1], abs(diffs[-1]), abs(nxt), abs(nxt + nxt - diffs[-1]))),
-        (str(terms[-2] + nxt), "That starts from %d. The new %s starts from the last number, %d." % (terms[-2], word[:-1], terms[-1])),
-        (str(ans + (1 if ans % 2 else -1)), "Close! Check the last %s sum again." % ("take-away" if down else "adding")),
+        wslip(go(terms[-1], diffs[-1]), "That uses the last %s again: {sum}. The %s change each time, so the next one is %d." % (
+            word[:-1], word, abs(nxt))),
+        (wslip(go(terms[-1], skip_j if nxt > 0 else -skip_j), "That skips a %s: {sum}. After %d comes %d, not %d." % (
+            word[:-1], abs(diffs[-1]), abs(nxt), skip_j)) if skip_j > 0 else None)
+        or wslip(go(terms[-1], abs(diffs[-1]) - grow if nxt > 0 else -(abs(diffs[-1]) - grow)),
+                 "That makes the %s grow by %d: {sum}. Here the %s get %d smaller each time, so the next one is %d." % (
+                     word, abs(grow), word, abs(grow), abs(nxt))),
+        wslip(go(terms[-2], nxt), "That starts from %d: {sum}. The new %s starts from the last number, %d." % (terms[-2], word[:-1], terms[-1])),
+        ("%d" % near, "Check it: %s, but the next %s is %d." % (
+            "%d − %d = %d" % (max(near, terms[-1]), min(near, terms[-1]), abs(near - terms[-1])), word[:-1], abs(nxt))),
     ]
     letter = pick(("s2l", i), ["?", "A", "★"])
     q = pick(("s2", i), ["Find the next number: %s, %s", "Series: %s, %s. Find %s.", "What number comes in place of %s? %s, %s"])
@@ -227,12 +244,13 @@ def s3(rng, level, i):
     assert t == ans
     dd = abs(d)
     cover = (n - 1) * dd
+    pm = "−" if down else "+"
     wrong = [
-        (str(a + n * d), "That makes %d jumps. The 1st term is there before any jump, so there are %d jumps." % (n, n - 1)),
-        (str(cover), "That is just the jumps. Remember to start from the 1st term, %d." % a),
-        (str(a + (n - 2) * d), "That makes one jump too few. From the 1st term to the %s there are %d jumps." % (
+        wslip("%d %s %d × %d" % (a, pm, n, dd), "That makes %d jumps: {sum}. The 1st term is there before any jump, so there are %d jumps." % (n, n - 1)),
+        slip("%d × %d" % (n - 1, dd), "That is just the jumps: {sum}. Remember to start from the 1st term, %d." % a),
+        wslip("%d %s %d × %d" % (a, pm, n - 2, dd), "That makes one jump too few: {sum}. From the 1st term to the %s there are %d jumps." % (
             "%dth" % n if n % 10 not in (1, 2, 3) or 10 <= n % 100 <= 20 else {1: "%dst", 2: "%dnd", 3: "%drd"}[n % 10] % n, n - 1)),
-        (str(a + (n - 1) * d + (dd if d > 0 else -dd) * 2), "Count the jumps again: %d − 1 = %d." % (n, n - 1)),
+        wslip("%d %s %d × %d" % (a, pm, n + 1, dd), "That makes %d jumps: {sum}. Count the jumps again: %d − 1 = %d." % (n + 1, n, n - 1)),
     ]
     from lib import ordinal
     nth = ordinal(n)
@@ -311,12 +329,14 @@ def s4(rng, level, i):
     seen = terms[:5]
     nxt = jumps[4:]
     walk = [(terms[4 + j], nxt[j]) for j in range(len(nxt))]
+    after = jumps[-1] - k if shrink else jumps[-1] + k
     wrong = [
-        (str(seen[-1] + (target - 5) * jumps[3]), "That keeps the jump at %d. The jumps change by %d each time." % (jumps[3], k)),
-        (str(terms[target - 2]), "That is the %s term. One more jump reaches the %s." % (ordinal(target - 1), ordinal(target))),
-        (str(terms[target] if target < len(terms) else ans + (jumps[-1] - k if shrink else jumps[-1] + k)),
-         "That goes one term too far. Count: %d is the 5th term." % seen[-1]),
-        (str(ans + 1), "Close! Check the last adding step."),
+        slip("%d + %d × %d" % (seen[-1], target - 5, jumps[3]), "That keeps the jump at %d: {sum}. The jumps change by %d each time." % (jumps[3], k)),
+        slip("%d + %s" % (seen[-1], " + ".join(str(j) for j in jumps[4:target - 2])),
+             "That is the %s term: {sum}. One more jump reaches the %s." % (ordinal(target - 1), ordinal(target))),
+        slip("%d + %d" % (ans, after), "That goes one term too far: {sum} is the %s term. Count: %d is the 5th term." % (
+            ordinal(target + 1), seen[-1])) if after > 0 else None,
+        ("%d" % (ans + 1), "Check it: %d − %d = %d, but the last jump is %d." % (ans + 1, terms[target - 2], jumps[-1] + 1, jumps[-1])),
     ]
     nth = ordinal(target)
     q = pick(("s4", i), ["Find the %s term of the series: %s, ...", "What is the %s number in the series %s, ...?"]) % (nth, series(seen))
@@ -408,18 +428,22 @@ def s5(rng, level, i):
     rj = jumps[gap - 1]
     if growing:
         wrong = [
-            (str(prev + jumps[gap - 2]), "That uses the last jump again. The jumps grow by %d, so the next jump is %d." % (k, rj)),
-            (str(ans + k), "That jump is too big. After %d comes %d." % (jumps[gap - 2], rj)),
-            (str(ans + 2 * k), "Test it against the numbers after the gap: the jumps must keep growing by %d." % k),
-            (str(ans + 1), "Close! Check the adding again."),
+            slip("%d + %d" % (prev, jumps[gap - 2]), "That uses the last jump again: {sum}. The jumps grow by %d, so the next jump is %d." % (k, rj)),
+            slip("%d + %d" % (prev, rj + k), "That jump is too big: {sum}. After %d comes %d." % (jumps[gap - 2], rj)),
+            ("%d" % (ans + 2 * k), "Check it: %d − %d = %d, but the next jump is %d. Test it against the numbers after the gap too." % (
+                ans + 2 * k, prev, rj + 2 * k, rj)),
+            ("%d" % (ans + 1), "Check it: %d − %d = %d, but the next jump is %d." % (ans + 1, prev, rj + 1, rj)),
         ]
     else:
         dd = abs(d)
+        pm = "−" if d < 0 else "+"
         wrong = [
-            (str(prev + 2 * d), "That makes two jumps. The missing number is only one jump from %d." % prev),
-            (str(prev - d), "That goes the other way along. The series %s." % ("goes down" if d < 0 else "goes up")),
-            (str(prev + d + (10 if d > 0 else -10)), "Check the jump: %d and %d are %d apart." % (terms[0], terms[1], dd)),
-            (str(prev + d - (10 if d > 0 else -10)), "Check the jump again on a pair you can see."),
+            wslip("%d %s 2 × %d" % (prev, pm, dd), "That makes two jumps: {sum}. The missing number is only one jump from %d." % prev),
+            wslip(go(prev, -d), "That goes the other way along: {sum}. The series %s." % ("goes down" if d < 0 else "goes up")),
+            wslip("%d %s %d" % (prev, pm, dd + 10), "That takes the jump as %d: {sum}. But %d − %d = %d, so the jump is %d." % (
+                dd + 10, max(terms[0], terms[1]), min(terms[0], terms[1]), dd, dd)),
+            wslip("%d %s %d" % (prev, pm, dd - 10), "That takes the jump as %d: {sum}. But %d − %d = %d, so the jump is %d." % (
+                dd - 10, max(terms[0], terms[1]), min(terms[0], terms[1]), dd, dd)),
         ]
     bx = {"★": "the star", "?": "the question mark", "___": "the gap"}[box]
     q = pick(("s5", i), ["Find the missing number: %s", "What number should replace %s in the series %s?", "Which number goes in %s? %s"])
@@ -513,10 +537,10 @@ def s6(rng, level, i):
         q = pick(("s6o", i), ["Find the sum of the first %d odd numbers." % n, "What is 1 + 3 + 5 + ... + %d?" % last])
         given = "Sum of the first %d odd numbers = ?" % n if q.startswith("Find") else "1 + 3 + 5 + ... + %d = ?" % last
         wrong = [
-            (str(n * (n + 1)), "That is %d × %d. For odd numbers from 1 the sum is the count times itself: %d × %d." % (n, n + 1, n, n)),
-            (str(last * last), "%d is the last number, not the count. There are %d odd numbers, so the sum is %d × %d." % (last, n, n, n)),
-            (str(n * (n - 1)), "That is %d × %d. The rule is the count times itself." % (n, n - 1)),
-            (str(n * n + n), "Check the rule again: count × count."),
+            slip("%d × %d" % (n, n + 1), "That is {sum}. For odd numbers from 1 the sum is the count times itself: %d × %d." % (n, n)),
+            slip("%d × %d" % (last, last), "That is {sum}. But %d is the last number, not the count. There are %d odd numbers, so the sum is %d × %d." % (
+                last, n, n, n)),
+            slip("%d × %d" % (n, n - 1), "That is {sum}. The rule is the count times itself." ),
         ]
         hints = [
             "Start small: 1 + 3, then 1 + 3 + 5. What do you notice?",
@@ -570,11 +594,13 @@ def s6(rng, level, i):
     q = pick(("s6e", i), ["Find the sum: %d + %d + %d + ... + %d", "Add up the series %d, %d, %d, ..., %d."]) % (a, a + d, a + 2 * d, last)
     span = last - a
     wrong = [
-        (str(pair * cnt), "That counts every pair twice. %d numbers make %d pairs." % (cnt, cnt // 2)),
-        (str(pair * (cnt - 1) // 2) if (pair * (cnt - 1)) % 2 == 0 else str(pair * (cnt // 2 - 1)),
-         "Count the numbers again: %d − %d = %d, %d ÷ %d = %d jumps, so %d numbers." % (last, a, span, span, d, span // d, cnt)),
-        (str(pair * (cnt + 2) // 2), "That counts one pair too many. There are %d numbers, so %d pairs." % (cnt, cnt // 2)),
-        (str(last * cnt // 2) if (last * cnt) % 2 == 0 else str(ans + d), "Each pair is first + last = %d, not just the last number." % pair),
+        slip("%d × %d" % (pair, cnt), "That counts every pair twice: {sum}. There are %d numbers, so %d pairs." % (cnt, cnt // 2)),
+        wslip("%d × %d ÷ 2" % (pair, cnt - 1), "That uses %d numbers, the number of jumps: {sum}. Count the numbers again: "
+              "%d − %d = %d, %d ÷ %d = %d jumps, so %d numbers." % (cnt - 1, last, a, span, span, d, span // d, cnt))
+        or slip("%d × %d" % (cnt // 2 - 1, pair), "That is one pair too few: {sum}. Count the numbers again: "
+                "%d − %d = %d, %d ÷ %d = %d jumps, so %d numbers and %d pairs." % (last, a, span, span, d, span // d, cnt, cnt // 2)),
+        slip("%d × %d" % (cnt // 2 + 1, pair), "That counts one pair too many: {sum}. There are %d numbers, so %d pairs." % (cnt, cnt // 2)),
+        slip("%d × %d" % (cnt // 2, last), "That pairs up the last number only: {sum}. Each pair is first + last = %d." % pair),
     ]
     hints = [
         "First count how many numbers there are. Then pair the first with the last.",
@@ -625,10 +651,10 @@ def s7(rng, level, i):
     assert ans // r == terms[-1]
     jumps = [terms[k + 1] - terms[k] for k in range(cnt - 1)]
     wrong = [
-        (str(terms[-1] + jumps[-1]), "That adds the last jump, %d, again. The jumps keep changing; each number is %d times the one before." % (jumps[-1], r)),
-        (str(terms[-1] + r), "That adds %d. Here we multiply by %d each time." % (r, r)),
-        (str(terms[-1] * (r + 1)), "That multiplies by %d. Check: %d × %d = %d, so the rule is times %d." % (r + 1, terms[0], r, terms[1], r)),
-        (str(terms[-1] * r + terms[-1]), "Check the multiplying again: %d × %d." % (terms[-1], r)),
+        slip("%d + %d" % (terms[-1], jumps[-1]), "That adds the last jump, %d, again: {sum}. The jumps keep changing; each number is %d times the one before." % (
+            jumps[-1], r)),
+        slip("%d + %d" % (terms[-1], r), "That adds %d: {sum}. Here we multiply by %d each time." % (r, r)),
+        slip("%d × %d" % (terms[-1], r + 1), "That multiplies by %d: {sum}. Check: %d × %d = %d, so the rule is times %d." % (r + 1, terms[0], r, terms[1], r)),
     ]
     q = pick(("s7", i), ["Find the next number: %s, ?", "What comes next in the pattern %s, ...?"]) % series(terms)
     hints = [
@@ -676,10 +702,10 @@ def s8(rng, level, i):
     # Second way: count them.
     assert len(range(a, last + 1, d)) == cnt
     wrong = [
-        (str(cnt - 1), "%d is the number of jumps. The first number is there before any jump, so add 1." % (cnt - 1)),
-        (str(cnt + 1), "That counts one number too many. %d jumps means %d numbers." % (cnt - 1, cnt)),
-        (str(last // d), "That divides the last number by %d. Count the jumps from the first number, %d, instead." % (d, a)),
-        (str(cnt - 2), "Count again: %d − %d = %d, and %d ÷ %d = %d jumps." % (last, a, span, span, d, cnt - 1)),
+        slip("%d ÷ %d" % (span, d), "That is the number of jumps: {sum}. The first number is there before any jump, so add 1."),
+        ("%d" % (cnt + 1), "Check it: %d numbers have %d − 1 = %d jumps, but %d ÷ %d = %d jumps." % (cnt + 1, cnt + 1, cnt, span, d, cnt - 1)),
+        wslip("%d ÷ %d" % (last, d), "That divides the last number by %d: {sum}. Count the jumps from the first number, %d, instead." % (d, a)),
+        slip("%d − 1" % (cnt - 1), "That takes 1 away from the %d jumps: {sum}. There is 1 more number than jumps, so add 1." % (cnt - 1)),
     ]
     q = pick(("s8", i), ["How many numbers are there in the list %d, %d, %d, ..., %d?", "How many terms does the series %d, %d, %d, ..., %d have?"]) % (
         a, a + d, a + 2 * d, last)
