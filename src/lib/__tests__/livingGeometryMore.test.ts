@@ -197,16 +197,47 @@ function expectedFrom(kind: string, text: string): number[] | null {
   // A rectangle the question states as "L m long and B m wide" (the first such pair): its area
   // or its perimeter. Added with the G5B exam-level area questions (Jan 2027), whose first-kind
   // scenes are not in the fixture and so count as newly served here.
-  const lw = /(\d+(?:\.\d+)?)\s*(cm|m)\s+long\s+and\s+(\d+(?:\.\d+)?)\s*(cm|m)\s+wide/i.exec(t);
-  if (kind === 'rectArea') return lw && lw[2] === lw[4] ? [Number(lw[1]) * Number(lw[3])] : null;
-  if (kind === 'rectPerimeter') return lw && lw[2] === lw[4] ? [2 * (Number(lw[1]) + Number(lw[3]))] : null;
+  // G5C (Jan 2027) adds a wall "L m long and H m high", a room "L m long, W m wide and H m high"
+  // (the scene finds the distance round the floor, the lesson goes on to the walls) and a square
+  // "with a side of S" whose area a rectangle shares (the scene finds that area first).
+  const lw = /(\d+(?:\.\d+)?)\s*(cm|m)\s+long\s+and\s+(\d+(?:\.\d+)?)\s*(cm|m)\s+(?:wide|high)/i.exec(t);
+  const room = /(\d+(?:\.\d+)?)\s*(cm|m)\s+long,\s*(\d+(?:\.\d+)?)\s*(cm|m)\s+wide\s+and\s+\d+(?:\.\d+)?\s*(?:cm|m)\s+high/i.exec(t);
+  const sq = /^A square(?: [a-z]+)? has a side of (\d+(?:\.\d+)?)\s*(?:cm|m)\b.*\bsame area\b/i.exec(t);
+  if (kind === 'rectArea') return sq ? [Number(sq[1]) * Number(sq[1])] : lw && lw[2] === lw[4] ? [Number(lw[1]) * Number(lw[3])] : null;
+  if (kind === 'rectPerimeter') {
+    if (room && room[2] === room[4]) return [2 * (Number(room[1]) + Number(room[3]))];
+    return lw && lw[2] === lw[4] ? [2 * (Number(lw[1]) + Number(lw[3]))] : null;
+  }
+  if (kind === 'angleSum') {
+    // An isosceles triangle "the two equal angles are each E" or "... at the ends of the third side are each E".
+    const each = /\beach (\d+(?:\.\d+)?)\s*°/i.exec(t);
+    if (each && /equal/i.test(t)) return [180 - 2 * Number(each[1])];
+    // A right-angled corner and one more angle.
+    if (/right angle/i.test(t) && deg.length === 1) return [90 - deg[0]];
+    return deg.length === 2 ? [180 - deg[0] - deg[1]] : null;
+  }
+  if (kind === 'triArea') {
+    const legs = /meet at the right angle are (\d+(?:\.\d+)?)\s*(cm|m) and (\d+(?:\.\d+)?)\s*(cm|m)\b|edges are (\d+(?:\.\d+)?)\s*(cm|m) and (\d+(?:\.\d+)?)\s*(cm|m)\b/i.exec(t);
+    if (!legs || !/right-angled/i.test(t)) return null;
+    const [a, u, b, v] = legs[1] ? [legs[1], legs[2], legs[3], legs[4]] : [legs[5], legs[6], legs[7], legs[8]];
+    return u === v ? [(Number(a) * Number(b)) / 2] : null;
+  }
+  if (kind === 'angles') {
+    // "The supplement of the complement of D": the scene works out the inner one first.
+    const two = /(supplement|complement) of the (supplement|complement) of (\d+(?:\.\d+)?)\s*°/i.exec(t);
+    if (!two) return null;
+    const whole = (w: string) => (/supplement/i.test(w) ? 180 : 90);
+    const inner = whole(two[2]) - Number(two[3]);
+    return [inner, whole(two[1]) - inner];
+  }
   if (kind === 'isoBase') return deg.length > 0 ? [(180 - deg[0]) / 2] : null;
   if (kind === 'crossing') {
     const opp = /opposite[^\d]{0,24}?(\d+(?:\.\d+)?)\s*°/i.exec(t);
     return opp ? [Number(opp[1])] : deg.length > 0 ? [deg[0]] : null;
   }
   if (kind === 'angleParts') {
-    const total = /complement/i.test(t) ? 90 : 180;
+    // "Together make a right angle" (G5C, Jan 2027) is a complementary pair too.
+    const total = /complement|make a right angle/i.test(t) ? 90 : 180;
     if (/\bequal\b/i.test(t) && !times) return [total / 2];
     if (!k) return null;
     return [total / (k + 1), (k * total) / (k + 1)];
@@ -220,6 +251,9 @@ function expectedFrom(kind: string, text: string): number[] | null {
     return null;
   }
   if (kind === 'sideBack') {
+    // "The fence all round it is 120 m long" (G5C) is the perimeter too.
+    const round = /fence all round it is (\d+(?:\.\d+)?)/i.exec(t);
+    if (per === null && round && /equilateral/i.test(t)) return [Number(round[1]) / 3];
     if (per === null) return null;
     if (/equilateral/i.test(t)) return [per / 3];
     if (/square/i.test(t) && !/rectangle/i.test(t)) return [per / 4];

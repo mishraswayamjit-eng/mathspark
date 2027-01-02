@@ -10099,5 +10099,1825 @@
    "Count in twelves: 12, 24, 36, 48, 60. That is 5 groups.",
    "There are 5 dozens of bananas."
   ]
+ },
+ "G5C_DECIMALS_001": {
+  "q": "Aditi buys 3 kites at 43.45 rupees each, a roll of string for 149.65 rupees and a packet of sweets for 33.40 rupees. She pays with a 500 rupees note. How much change does she get?",
+  "options": [
+   "273.50 rupees",
+   "186.60 rupees",
+   "313.40 rupees",
+   "220 rupees"
+  ],
+  "hints": [
+   "Find the whole bill first, then take it away from the note.",
+   "The kites cost 3 times 43.45 rupees. Add the other two prices to that.",
+   "A similar one: 2 pens at 12.50 rupees each and a ruler for 8.25 rupees cost 25 rupees plus 8.25 rupees equals 33.25 rupees, so a 50 rupees note gives 16.75 rupees back."
+  ],
+  "steps": [
+   "Kites: 3 times 43.45 equals 130.35 rupees.",
+   "Bill: 130.35 plus 149.65 plus 33.40 equals 313.40 rupees.",
+   "Change: 500 minus 313.40 equals 186.60 rupees.",
+   "So Aditi gets 186.60 rupees change."
+  ]
+ },
+ "G5C_DECIMALS_002": {
+  "q": "At a shop, 3 kites cost 25.15 rupees each, a roll of string costs 147.30 rupees and a packet of sweets costs 47.05 rupees. Kavya buys 3 kites, one string and one sweets, and pays with a 500 rupees note. What change should she get back?",
+  "options": [
+   "230.20 rupees",
+   "280.50 rupees",
+   "269.80 rupees",
+   "277.25 rupees"
+  ],
+  "hints": [
+   "Find the whole bill first, then take it away from the note.",
+   "The kites cost 3 times 25.15 rupees. Add the other two prices to that.",
+   "A similar one: 2 pens at 12.50 rupees each and a ruler for 8.25 rupees cost 25 rupees plus 8.25 rupees equals 33.25 rupees, so a 50 rupees note gives 16.75 rupees back."
+  ],
+  "steps": [
+   "Kites: 3 times 25.15 equals 75.45 rupees.",
+   "Bill: 75.45 plus 147.30 plus 47.05 equals 269.80 rupees.",
+   "Change: 500 minus 269.80 equals 230.20 rupees.",
+   "So Kavya gets 230.20 rupees change."
+  ]
+ },
+ "G5C_DECIMALS_003": {
+  "q": "Aditi buys 3 bars of soap at 46.60 rupees each, a tube of toothpaste for 122.05 rupees and a comb for 25.15 rupees. She pays with a 500 rupees note. How much change does she get?",
+  "options": [
+   "306.20 rupees",
+   "287 rupees",
+   "213 rupees",
+   "238.15 rupees"
+  ],
+  "hints": [
+   "Find the whole bill first, then take it away from the note.",
+   "The soap cost 3 times 46.60 rupees. Add the other two prices to that.",
+   "A similar one: 2 pens at 12.50 rupees each and a ruler for 8.25 rupees cost 25 rupees plus 8.25 rupees equals 33.25 rupees, so a 50 rupees note gives 16.75 rupees back."
+  ],
+  "steps": [
+   "Soap: 3 times 46.60 equals 139.80 rupees.",
+   "Bill: 139.80 plus 122.05 plus 25.15 equals 287 rupees.",
+   "Change: 500 minus 287 equals 213 rupees.",
+   "So Aditi gets 213 rupees change."
+  ]
+ },
+ "G5C_DECIMALS_004": {
+  "q": "At a shop, 3 bars of soap cost 34.80 rupees each, a tube of toothpaste costs 120.80 rupees and a comb costs 32.35 rupees. Manoj buys 3 bars of soap, one toothpaste and one comb, and pays with a 500 rupees note. What change should he get back?",
+  "options": [
+   "312.05 rupees",
+   "257.55 rupees",
+   "274.80 rupees",
+   "242.45 rupees"
+  ],
+  "hints": [
+   "Find the whole bill first, then take it away from the note.",
+   "The soap cost 3 times 34.80 rupees. Add the other two prices to that.",
+   "A similar one: 2 pens at 12.50 rupees each and a ruler for 8.25 rupees cost 25 rupees plus 8.25 rupees equals 33.25 rupees, so a 50 rupees note gives 16.75 rupees back."
+  ],
+  "steps": [
+   "Soap: 3 times 34.80 equals 104.40 rupees.",
+   "Bill: 104.40 plus 120.80 plus 32.35 equals 257.55 rupees.",
+   "Change: 500 minus 257.55 equals 242.45 rupees.",
+   "So Manoj gets 242.45 rupees change."
+  ]
+ },
+ "G5C_DECIMALS_005": {
+  "q": "Aditi buys 2 notebooks at 26.90 rupees each, a geometry box for 127.10 rupees and a pen for 18.60 rupees. She pays with a 500 rupees note. How much change does she get?",
+  "options": [
+   "300.50 rupees",
+   "327.40 rupees",
+   "199.50 rupees",
+   "319.10 rupees"
+  ],
+  "hints": [
+   "Find the whole bill first, then take it away from the note.",
+   "The notebooks cost 2 times 26.90 rupees. Add the other two prices to that.",
+   "A similar one: 2 pens at 12.50 rupees each and a ruler for 8.25 rupees cost 25 rupees plus 8.25 rupees equals 33.25 rupees, so a 50 rupees note gives 16.75 rupees back."
+  ],
+  "steps": [
+   "Notebooks: 2 times 26.90 equals 53.80 rupees.",
+   "Bill: 53.80 plus 127.10 plus 18.60 equals 199.50 rupees.",
+   "Change: 500 minus 199.50 equals 300.50 rupees.",
+   "So Aditi gets 300.50 rupees change."
+  ]
+ },
+ "G5C_DECIMALS_006": {
+  "q": "8 metres of cloth cost 966 rupees. What is the cost of 10 metres of cloth?",
+  "options": [
+   "241.50 rupees",
+   "1207.50 rupees",
+   "9660 rupees",
+   "120.75 rupees"
+  ],
+  "hints": [
+   "Find the cost of 1 metre first.",
+   "Share 966 rupees equally over 8 to get the cost of 1 metre, then multiply by 10.",
+   "A similar one: 4 kilograms cost 130, rupees so 1 kilograms costs 130 divided by 4 equals 32.50 rupees, and 6 kilograms cost 6 times 32.50 equals 195 rupees."
+  ],
+  "steps": [
+   "1 metre costs 966 divided by 8 equals 120.75 rupees.",
+   "10 metres cost 10 times 120.75 equals 1207.50 rupees.",
+   "So 10 metres of cloth cost 1207.50 rupees."
+  ]
+ },
+ "G5C_DECIMALS_007": {
+  "q": "Fatima pays 487.50 rupees for 6 kilograms of rice. At the same rate, how much will she pay for 10 kilograms?",
+  "options": [
+   "325 rupees",
+   "4875 rupees",
+   "812.50 rupees",
+   "81.25 rupees"
+  ],
+  "hints": [
+   "Find the cost of 1 kilogram first.",
+   "Share 487.50 rupees equally over 6 to get the cost of 1 kilogram, then multiply by 10.",
+   "A similar one: 4 kilograms cost 130, rupees so 1 kilograms costs 130 divided by 4 equals 32.50 rupees, and 6 kilograms cost 6 times 32.50 equals 195 rupees."
+  ],
+  "steps": [
+   "1 kilogram costs 487.50 divided by 6 equals 81.25 rupees.",
+   "10 kilograms cost 10 times 81.25 equals 812.50 rupees.",
+   "So 10 kilograms of rice cost 812.50 rupees."
+  ]
+ },
+ "G5C_DECIMALS_008": {
+  "q": "4 litres of milk cost 263 rupees. What is the cost of 8 litres of milk?",
+  "options": [
+   "263 rupees",
+   "2104 rupees",
+   "52.60 rupees",
+   "526 rupees"
+  ],
+  "hints": [
+   "Find the cost of 1 litre first.",
+   "Share 263 rupees equally over 4 to get the cost of 1 litre, then multiply by 8.",
+   "A similar one: 4 kilograms cost 130, rupees so 1 kilograms costs 130 divided by 4 equals 32.50 rupees, and 6 kilograms cost 6 times 32.50 equals 195 rupees."
+  ],
+  "steps": [
+   "1 litre costs 263 divided by 4 equals 65.75 rupees.",
+   "8 litres cost 8 times 65.75 equals 526 rupees.",
+   "So 8 litres of milk cost 526 rupees."
+  ]
+ },
+ "G5C_DECIMALS_009": {
+  "q": "Aditya pays 781.50 rupees for 6 litres of mustard oil. At the same rate, how much will he pay for 12 litres?",
+  "options": [
+   "781.50 rupees",
+   "9378 rupees",
+   "1563 rupees",
+   "156.30 rupees"
+  ],
+  "hints": [
+   "Find the cost of 1 litre first.",
+   "Share 781.50 rupees equally over 6 to get the cost of 1 litre, then multiply by 12.",
+   "A similar one: 4 kilograms cost 130, rupees so 1 kilograms costs 130 divided by 4 equals 32.50 rupees, and 6 kilograms cost 6 times 32.50 equals 195 rupees."
+  ],
+  "steps": [
+   "1 litre costs 781.50 divided by 6 equals 130.25 rupees.",
+   "12 litres cost 12 times 130.25 equals 1563 rupees.",
+   "So 12 litres of mustard oil cost 1563 rupees."
+  ]
+ },
+ "G5C_DECIMALS_010": {
+  "q": "8 litres of milk cost 422 rupees. What is the cost of 12 litres of milk?",
+  "options": [
+   "211 rupees",
+   "5064 rupees",
+   "63.30 rupees",
+   "633 rupees"
+  ],
+  "hints": [
+   "Find the cost of 1 litre first.",
+   "Share 422 rupees equally over 8 to get the cost of 1 litre, then multiply by 12.",
+   "A similar one: 4 kilograms cost 130, rupees so 1 kilograms costs 130 divided by 4 equals 32.50 rupees, and 6 kilograms cost 6 times 32.50 equals 195 rupees."
+  ],
+  "steps": [
+   "1 litre costs 422 divided by 8 equals 52.75 rupees.",
+   "12 litres cost 12 times 52.75 equals 633 rupees.",
+   "So 12 litres of milk cost 633 rupees."
+  ]
+ },
+ "G5C_DECIMALS_011": {
+  "q": "Marbles cost 8.75 rupees each. Nandini buys 2 dozen and 5 marbles. How much does she pay?",
+  "options": [
+   "218.75 rupees",
+   "253.75 rupees",
+   "210 rupees",
+   "61.25 rupees"
+  ],
+  "hints": [
+   "Count how many marbles that is first: a dozen is 12.",
+   "2 dozen is 2 times 12. Add the 5 extra, then multiply by 8.75 rupees.",
+   "A similar one: 2 dozen and 3 buttons at 1.50 rupees each is 27 buttons, and 27 times 1.50 equals 40.50 rupees."
+  ],
+  "steps": [
+   "2 dozen and 5 more is 2 times 12 plus 5 equals 29 marbles.",
+   "Cost equals 29 times 8.75 equals 253.75 rupees.",
+   "So Nandini pays 253.75 rupees."
+  ]
+ },
+ "G5C_DECIMALS_012": {
+  "q": "Bananas are sold at 78 rupees a dozen. What do 18 bananas cost?",
+  "options": [
+   "117 rupees",
+   "140.40 rupees",
+   "78 rupees",
+   "156 rupees"
+  ],
+  "hints": [
+   "Find the price of 1 banana from the price of a dozen.",
+   "A dozen is 12, so 1 banana costs 78 rupees divided by 12. Then multiply by 18.",
+   "A similar one: at 42 rupees a dozen, 1 costs 42 divided by 12 equals 3.50 rupees, so 18 cost 18 times 3.50 equals 63 rupees."
+  ],
+  "steps": [
+   "18 bananas is 1 dozen and a half.",
+   "1 banana costs 78 divided by 12 equals 6.50 rupees.",
+   "18 bananas cost 18 times 6.50 equals 117 rupees.",
+   "So 18 bananas cost 117 rupees."
+  ]
+ },
+ "G5C_DECIMALS_013": {
+  "q": "Pencils cost 7.75 rupees each. Zoya buys 3 dozen and 8 pencils. How much does she pay?",
+  "options": [
+   "294.50 rupees",
+   "279 rupees",
+   "341 rupees",
+   "85.25 rupees"
+  ],
+  "hints": [
+   "Count how many pencils that is first: a dozen is 12.",
+   "3 dozen is 3 times 12. Add the 8 extra, then multiply by 7.75 rupees.",
+   "A similar one: 2 dozen and 3 buttons at 1.50 rupees each is 27 buttons, and 27 times 1.50 equals 40.50 rupees."
+  ],
+  "steps": [
+   "3 dozen and 8 more is 3 times 12 plus 8 equals 44 pencils.",
+   "Cost equals 44 times 7.75 equals 341 rupees.",
+   "So Zoya pays 341 rupees."
+  ]
+ },
+ "G5C_DECIMALS_014": {
+  "q": "Bananas are sold at 126 rupees a dozen. What do 54 bananas cost?",
+  "options": [
+   "680.40 rupees",
+   "567 rupees",
+   "504 rupees",
+   "630 rupees"
+  ],
+  "hints": [
+   "Find the price of 1 banana from the price of a dozen.",
+   "A dozen is 12, so 1 banana costs 126 rupees divided by 12. Then multiply by 54.",
+   "A similar one: at 42 rupees a dozen, 1 costs 42 divided by 12 equals 3.50 rupees, so 18 cost 18 times 3.50 equals 63 rupees."
+  ],
+  "steps": [
+   "54 bananas is 4 dozen and a half.",
+   "1 banana costs 126 divided by 12 equals 10.50 rupees.",
+   "54 bananas cost 54 times 10.50 equals 567 rupees.",
+   "So 54 bananas cost 567 rupees."
+  ]
+ },
+ "G5C_DECIMALS_015": {
+  "q": "In a quiz, Siddharth got 12 over 25 of the questions right. What per cent of the questions did he get right?",
+  "options": [
+   "0.48 per cent",
+   "52 per cent",
+   "4.8 per cent",
+   "48 per cent"
+  ],
+  "hints": [
+   "Change the fraction to a decimal first, then the decimal to a per cent.",
+   "Divide 12 by 25. Per cent means out of 100, so then multiply by 100.",
+   "A similar one: 1 over 8 equals 1 divided by 8 equals 0.125, and 0.125 times 100 equals 12.5, so 1 over 8 is 12.5 per cent."
+  ],
+  "steps": [
+   "12 over 25 equals 12 divided by 25 equals 0.48.",
+   "As a per cent: 0.48 times 100 equals 48.",
+   "So it is 48 per cent."
+  ]
+ },
+ "G5C_DECIMALS_016": {
+  "q": "21 over 40 of a school garden is planted with spinach. What per cent of the garden is planted with spinach?",
+  "options": [
+   "52.5 per cent",
+   "0.525 per cent",
+   "47.5 per cent",
+   "5.25 per cent"
+  ],
+  "hints": [
+   "Change the fraction to a decimal first, then the decimal to a per cent.",
+   "Divide 21 by 40. Per cent means out of 100, so then multiply by 100.",
+   "A similar one: 1 over 8 equals 1 divided by 8 equals 0.125, and 0.125 times 100 equals 12.5, so 1 over 8 is 12.5 per cent."
+  ],
+  "steps": [
+   "21 over 40 equals 21 divided by 40 equals 0.525.",
+   "As a per cent: 0.525 times 100 equals 52.5.",
+   "So it is 52.5 per cent."
+  ]
+ },
+ "G5C_DECIMALS_017": {
+  "q": "In a quiz, Manoj got 37 over 40 of the questions right. What per cent of the questions did he get right?",
+  "options": [
+   "0.925 per cent",
+   "7.5 per cent",
+   "92.5 per cent",
+   "9.25 per cent"
+  ],
+  "hints": [
+   "Change the fraction to a decimal first, then the decimal to a per cent.",
+   "Divide 37 by 40. Per cent means out of 100, so then multiply by 100.",
+   "A similar one: 1 over 8 equals 1 divided by 8 equals 0.125, and 0.125 times 100 equals 12.5, so 1 over 8 is 12.5 per cent."
+  ],
+  "steps": [
+   "37 over 40 equals 37 divided by 40 equals 0.925.",
+   "As a per cent: 0.925 times 100 equals 92.5.",
+   "So it is 92.5 per cent."
+  ]
+ },
+ "G5C_DECIMALS_018": {
+  "q": "3 over 8 of a school garden is planted with tomatoes. What per cent of the garden is planted with tomatoes?",
+  "options": [
+   "37.5 per cent",
+   "0.375 per cent",
+   "62.5 per cent",
+   "3.75 per cent"
+  ],
+  "hints": [
+   "Change the fraction to a decimal first, then the decimal to a per cent.",
+   "Divide 3 by 8. Per cent means out of 100, so then multiply by 100.",
+   "A similar one: 1 over 8 equals 1 divided by 8 equals 0.125, and 0.125 times 100 equals 12.5, so 1 over 8 is 12.5 per cent."
+  ],
+  "steps": [
+   "3 over 8 equals 3 divided by 8 equals 0.375.",
+   "As a per cent: 0.375 times 100 equals 37.5.",
+   "So it is 37.5 per cent."
+  ]
+ },
+ "G5C_DECIMALS_019": {
+  "q": "A train journey takes 1 hour 15 minutes. How long is that in hours, written as a decimal?",
+  "options": [
+   "1.15 hours",
+   "1.75 hours",
+   "0.75 hours",
+   "1.25 hours"
+  ],
+  "hints": [
+   "An hour has 60 minutes, so 15 minutes is 15 sixtieths of an hour.",
+   "Work out 15 divided by 60 as a decimal, then add it to the 1 whole hour.",
+   "A similar one: 1 hour 6 minutes. 6 divided by 60 equals 0.1, so it is 1.1 hours."
+  ],
+  "steps": [
+   "An hour has 60 minutes, so 15 minutes is 15 divided by 60 of an hour.",
+   "15 divided by 60 equals 0.25.",
+   "Time equals 1 plus 0.25 equals 1.25 hours.",
+   "So it is 1.25 hours."
+  ]
+ },
+ "G5C_DECIMALS_020": {
+  "q": "Shreya studied for 4 hours 54 minutes on Sunday. Write this time in hours as a decimal.",
+  "options": [
+   "4.54 hours",
+   "4.9 hours",
+   "4.1 hours",
+   "2.94 hours"
+  ],
+  "hints": [
+   "An hour has 60 minutes, so 54 minutes is 54 sixtieths of an hour.",
+   "Work out 54 divided by 60 as a decimal, then add it to the 4 whole hours.",
+   "A similar one: 1 hour 6 minutes. 6 divided by 60 equals 0.1, so it is 1.1 hours."
+  ],
+  "steps": [
+   "An hour has 60 minutes, so 54 minutes is 54 divided by 60 of an hour.",
+   "54 divided by 60 equals 0.9.",
+   "Time equals 4 plus 0.9 equals 4.9 hours.",
+   "So it is 4.9 hours."
+  ]
+ },
+ "G5C_DECIMALS_021": {
+  "q": "A train journey takes 3 hours 12 minutes. How long is that in hours, written as a decimal?",
+  "options": [
+   "3.2 hours",
+   "3.12 hours",
+   "3.8 hours",
+   "1.92 hours"
+  ],
+  "hints": [
+   "An hour has 60 minutes, so 12 minutes is 12 sixtieths of an hour.",
+   "Work out 12 divided by 60 as a decimal, then add it to the 3 whole hours.",
+   "A similar one: 1 hour 6 minutes. 6 divided by 60 equals 0.1, so it is 1.1 hours."
+  ],
+  "steps": [
+   "An hour has 60 minutes, so 12 minutes is 12 divided by 60 of an hour.",
+   "12 divided by 60 equals 0.2.",
+   "Time equals 3 plus 0.2 equals 3.2 hours.",
+   "So it is 3.2 hours."
+  ]
+ },
+ "G5C_DECIMALS_022": {
+  "q": "A school buys 32 copies of a storybook at 26.25 rupees each. Which is the best estimate of the total cost?",
+  "options": [
+   "600 rupees",
+   "900 rupees",
+   "9000 rupees",
+   "90 rupees"
+  ],
+  "hints": [
+   "Round each number to the nearest ten first.",
+   "26.25 rupees is about 30 rupees and 32 is about 30. Multiply the rounded numbers.",
+   "A similar one: 11 pens at 48.75 rupees each. 11 is about 10 and 48.75 rupees is about 50, rupees so about 10 times 50 equals 500 rupees."
+  ],
+  "steps": [
+   "26.25 rupees is nearest 30, rupees and 32 is nearest 30.",
+   "Estimate equals 30 times 30 equals 900 rupees.",
+   "So the best estimate is 900 rupees."
+  ]
+ },
+ "G5C_DECIMALS_023": {
+  "q": "Arjun wants to buy 18 water bottles at 70.30 rupees each. About how much money does he need? Choose the best estimate.",
+  "options": [
+   "1600 rupees",
+   "14000 rupees",
+   "1400 rupees",
+   "140 rupees"
+  ],
+  "hints": [
+   "Round each number to the nearest ten first.",
+   "70.30 rupees is about 70 rupees and 18 is about 20. Multiply the rounded numbers.",
+   "A similar one: 11 pens at 48.75 rupees each. 11 is about 10 and 48.75 rupees is about 50, rupees so about 10 times 50 equals 500 rupees."
+  ],
+  "steps": [
+   "70.30 rupees is nearest 70, rupees and 18 is nearest 20.",
+   "Estimate equals 70 times 20 equals 1400 rupees.",
+   "So the best estimate is 1400 rupees."
+  ]
+ },
+ "G5C_DECIMALS_024": {
+  "q": "A school buys 29 water bottles at 41.85 rupees each. Which is the best estimate of the total cost?",
+  "options": [
+   "1500 rupees",
+   "12000 rupees",
+   "120 rupees",
+   "1200 rupees"
+  ],
+  "hints": [
+   "Round each number to the nearest ten first.",
+   "41.85 rupees is about 40 rupees and 29 is about 30. Multiply the rounded numbers.",
+   "A similar one: 11 pens at 48.75 rupees each. 11 is about 10 and 48.75 rupees is about 50, rupees so about 10 times 50 equals 500 rupees."
+  ],
+  "steps": [
+   "41.85 rupees is nearest 40, rupees and 29 is nearest 30.",
+   "Estimate equals 40 times 30 equals 1200 rupees.",
+   "So the best estimate is 1200 rupees."
+  ]
+ },
+ "G5C_DECIMALS_025": {
+  "q": "Sana wants to buy 29 lunch boxes at 59.55 rupees each. About how much money does she need? Choose the best estimate.",
+  "options": [
+   "1800 rupees",
+   "1500 rupees",
+   "18000 rupees",
+   "180 rupees"
+  ],
+  "hints": [
+   "Round each number to the nearest ten first.",
+   "59.55 rupees is about 60 rupees and 29 is about 30. Multiply the rounded numbers.",
+   "A similar one: 11 pens at 48.75 rupees each. 11 is about 10 and 48.75 rupees is about 50, rupees so about 10 times 50 equals 500 rupees."
+  ],
+  "steps": [
+   "59.55 rupees is nearest 60, rupees and 29 is nearest 30.",
+   "Estimate equals 60 times 30 equals 1800 rupees.",
+   "So the best estimate is 1800 rupees."
+  ]
+ },
+ "G5C_DECIMALS_026": {
+  "q": "Harsh had to divide a number by 10. By mistake he multiplied it by 10 and got 608. What should his answer have been?",
+  "options": [
+   "60.8",
+   "0.608",
+   "608",
+   "6.08"
+  ],
+  "hints": [
+   "First undo the slip to find the number Harsh started with.",
+   "608 is 10 times the number, so divide it by 10. Then divide it by 10, as he should have.",
+   "A similar one: to divide by 10, Ravi multiplied by 10 and got 37. The number was 3.7, so dividing by 10 gives 0.37."
+  ],
+  "steps": [
+   "The number times 10 equals 608, so the number equals 608 divided by 10 equals 60.8.",
+   "60.8 divided by 10 equals 6.08.",
+   "So the answer should have been 6.08."
+  ]
+ },
+ "G5C_DECIMALS_027": {
+  "q": "Aditya had to divide a number by 100. By mistake he multiplied it by 10 and got 457. What should his answer have been?",
+  "options": [
+   "45.7",
+   "0.457",
+   "4.57",
+   "457"
+  ],
+  "hints": [
+   "First undo the slip to find the number Aditya started with.",
+   "457 is 10 times the number, so divide it by 10. Then divide it by 100, as he should have.",
+   "A similar one: to divide by 10, Ravi multiplied by 10 and got 37. The number was 3.7, so dividing by 10 gives 0.37."
+  ],
+  "steps": [
+   "The number times 10 equals 457, so the number equals 457 divided by 10 equals 45.7.",
+   "45.7 divided by 100 equals 0.457.",
+   "So the answer should have been 0.457."
+  ]
+ },
+ "G5C_DECIMALS_028": {
+  "q": "Nandini had to divide a number by 10. By mistake she multiplied it by 10 and got 585. What should her answer have been?",
+  "options": [
+   "58.5",
+   "0.585",
+   "5.85",
+   "585"
+  ],
+  "hints": [
+   "First undo the slip to find the number Nandini started with.",
+   "585 is 10 times the number, so divide it by 10. Then divide it by 10, as she should have.",
+   "A similar one: to divide by 10, Ravi multiplied by 10 and got 37. The number was 3.7, so dividing by 10 gives 0.37."
+  ],
+  "steps": [
+   "The number times 10 equals 585, so the number equals 585 divided by 10 equals 58.5.",
+   "58.5 divided by 10 equals 5.85.",
+   "So the answer should have been 5.85."
+  ]
+ },
+ "G5C_DECIMALS_029": {
+  "q": "Siddharth had to divide a number by 100. By mistake he multiplied it by 10 and got 436. What should his answer have been?",
+  "options": [
+   "0.436",
+   "43.6",
+   "4.36",
+   "436"
+  ],
+  "hints": [
+   "First undo the slip to find the number Siddharth started with.",
+   "436 is 10 times the number, so divide it by 10. Then divide it by 100, as he should have.",
+   "A similar one: to divide by 10, Ravi multiplied by 10 and got 37. The number was 3.7, so dividing by 10 gives 0.37."
+  ],
+  "steps": [
+   "The number times 10 equals 436, so the number equals 436 divided by 10 equals 43.6.",
+   "43.6 divided by 100 equals 0.436.",
+   "So the answer should have been 0.436."
+  ]
+ },
+ "G5C_DECIMALS_030": {
+  "q": "Gauri had to divide a number by 10. By mistake she multiplied it by 10 and got 968. What should her answer have been?",
+  "options": [
+   "96.8",
+   "0.968",
+   "9.68",
+   "968"
+  ],
+  "hints": [
+   "First undo the slip to find the number Gauri started with.",
+   "968 is 10 times the number, so divide it by 10. Then divide it by 10, as she should have.",
+   "A similar one: to divide by 10, Ravi multiplied by 10 and got 37. The number was 3.7, so dividing by 10 gives 0.37."
+  ],
+  "steps": [
+   "The number times 10 equals 968, so the number equals 968 divided by 10 equals 96.8.",
+   "96.8 divided by 10 equals 9.68.",
+   "So the answer should have been 9.68."
+  ]
+ },
+ "G5C_DECIMALS_031": {
+  "q": "Rohan worked out 2.1 plus 6.57 and wrote 6.78. By how much is his answer less than the true sum?",
+  "options": [
+   "8.67",
+   "1.89",
+   "15.45",
+   "6.78"
+  ],
+  "hints": [
+   "Find the true sum first, then the gap between it and Rohan's answer.",
+   "Line up the decimal points: write 2.1 as 2.10 before adding.",
+   "A similar one: 3.2 plus 1.45 is 3.20 plus 1.45 equals 4.65. Someone who wrote 1.77 is 4.65 minus 1.77 equals 2.88 short."
+  ],
+  "steps": [
+   "True sum: 2.10 plus 6.57 equals 8.67.",
+   "Rohan lined up the last digits, as if 2.1 were 0.21.",
+   "Gap: 8.67 minus 6.78 equals 1.89.",
+   "So Rohan's answer is 1.89 less."
+  ]
+ },
+ "G5C_DECIMALS_032": {
+  "q": "Sana worked out 6.3 times 0.7 and wrote 44.1. By how much is her answer more than the true product?",
+  "options": [
+   "4.41",
+   "48.51",
+   "44.1",
+   "39.69"
+  ],
+  "hints": [
+   "Work out the true product first, then the gap.",
+   "Multiply 63 times 7, then count the decimal places in 6.3 and 0.7: one each, so two in all.",
+   "A similar one: 0.3 times 0.2. 3 times 2 equals 6 and there are two places, so 0.06. Someone who wrote 0.6 is 0.54 too big."
+  ],
+  "steps": [
+   "Whole numbers first: 63 times 7 equals 441.",
+   "Two decimal places in all, so 6.3 times 0.7 equals 4.41.",
+   "Gap: 44.1 minus 4.41 equals 39.69.",
+   "So Sana's answer is 39.69 too big."
+  ]
+ },
+ "G5C_DECIMALS_033": {
+  "q": "Harsh worked out 2.9 plus 4.49 and wrote 4.78. By how much is his answer less than the true sum?",
+  "options": [
+   "7.39",
+   "12.17",
+   "4.78",
+   "2.61"
+  ],
+  "hints": [
+   "Find the true sum first, then the gap between it and Harsh's answer.",
+   "Line up the decimal points: write 2.9 as 2.90 before adding.",
+   "A similar one: 3.2 plus 1.45 is 3.20 plus 1.45 equals 4.65. Someone who wrote 1.77 is 4.65 minus 1.77 equals 2.88 short."
+  ],
+  "steps": [
+   "True sum: 2.90 plus 4.49 equals 7.39.",
+   "Harsh lined up the last digits, as if 2.9 were 0.29.",
+   "Gap: 7.39 minus 4.78 equals 2.61.",
+   "So Harsh's answer is 2.61 less."
+  ]
+ },
+ "G5C_DECIMALS_034": {
+  "q": "Nandini worked out 1.7 times 0.3 and wrote 5.1. By how much is her answer more than the true product?",
+  "options": [
+   "0.51",
+   "4.59",
+   "5.61",
+   "5.1"
+  ],
+  "hints": [
+   "Work out the true product first, then the gap.",
+   "Multiply 17 times 3, then count the decimal places in 1.7 and 0.3: one each, so two in all.",
+   "A similar one: 0.3 times 0.2. 3 times 2 equals 6 and there are two places, so 0.06. Someone who wrote 0.6 is 0.54 too big."
+  ],
+  "steps": [
+   "Whole numbers first: 17 times 3 equals 51.",
+   "Two decimal places in all, so 1.7 times 0.3 equals 0.51.",
+   "Gap: 5.1 minus 0.51 equals 4.59.",
+   "So Nandini's answer is 4.59 too big."
+  ]
+ },
+ "G5C_DECIMALS_035": {
+  "q": "A tailor has 43 metres of cloth. He makes 3 shirts using 2.5 metres each and 4 kurtas using 2.15 metres each. How much cloth is left?",
+  "options": [
+   "38.35 metres",
+   "16.1 metres",
+   "26.9 metres",
+   "35.5 metres"
+  ],
+  "hints": [
+   "Find how much goes into the shirts and into the kurtas, add them, then take the total from 43.",
+   "The shirts use 3 times 2.5 and the kurtas use 4 times 2.15.",
+   "A similar one: 10 metres of ribbon, 3 pieces of 1.5 metres and 2 pieces of 0.75 metres use 4.5 plus 1.5 equals 6 metres, leaving 4 metres."
+  ],
+  "steps": [
+   "Shirts: 3 times 2.5 equals 7.5 metres.",
+   "Kurtas: 4 times 2.15 equals 8.6 metres.",
+   "Used: 7.5 plus 8.6 equals 16.1 metres.",
+   "Left: 43 minus 16.1 equals 26.9 metres.",
+   "So 26.9 metres of cloth is left."
+  ]
+ },
+ "G5C_DECIMALS_036": {
+  "q": "A dairy has 53 litres of milk. It fills 13 bottles of 2.25 litres each and 17 packets of 0.5 litres each. How much milk is left?",
+  "options": [
+   "15.25 litres",
+   "50.25 litres",
+   "37.75 litres",
+   "23.75 litres"
+  ],
+  "hints": [
+   "Find how much goes into the bottles and into the packets, add them, then take the total from 53.",
+   "The bottles use 13 times 2.25 and the packets use 17 times 0.5.",
+   "A similar one: 10 metres of ribbon, 3 pieces of 1.5 metres and 2 pieces of 0.75 metres use 4.5 plus 1.5 equals 6 metres, leaving 4 metres."
+  ],
+  "steps": [
+   "Bottles: 13 times 2.25 equals 29.25 litres.",
+   "Packets: 17 times 0.5 equals 8.5 litres.",
+   "Used: 29.25 plus 8.5 equals 37.75 litres.",
+   "Left: 53 minus 37.75 equals 15.25 litres.",
+   "So 15.25 litres of milk is left."
+  ]
+ },
+ "G5C_DECIMALS_037": {
+  "q": "A tailor has 38 metres of cloth. She makes 6 shirts using 1.45 metres each and 6 kurtas using 1.9 metres each. How much cloth is left?",
+  "options": [
+   "34.65 metres",
+   "17.9 metres",
+   "20.1 metres",
+   "29.3 metres"
+  ],
+  "hints": [
+   "Find how much goes into the shirts and into the kurtas, add them, then take the total from 38.",
+   "The shirts use 6 times 1.45 and the kurtas use 6 times 1.9.",
+   "A similar one: 10 metres of ribbon, 3 pieces of 1.5 metres and 2 pieces of 0.75 metres use 4.5 plus 1.5 equals 6 metres, leaving 4 metres."
+  ],
+  "steps": [
+   "Shirts: 6 times 1.45 equals 8.7 metres.",
+   "Kurtas: 6 times 1.9 equals 11.4 metres.",
+   "Used: 8.7 plus 11.4 equals 20.1 metres.",
+   "Left: 38 minus 20.1 equals 17.9 metres.",
+   "So 17.9 metres of cloth is left."
+  ]
+ },
+ "G5C_DECIMALS_038": {
+  "q": "A dairy has 40 litres of milk. It fills 18 bottles of 1.75 litres each and 10 packets of 0.5 litres each. How much milk is left?",
+  "options": [
+   "3.5 litres",
+   "37.75 litres",
+   "36.5 litres",
+   "8.5 litres"
+  ],
+  "hints": [
+   "Find how much goes into the bottles and into the packets, add them, then take the total from 40.",
+   "The bottles use 18 times 1.75 and the packets use 10 times 0.5.",
+   "A similar one: 10 metres of ribbon, 3 pieces of 1.5 metres and 2 pieces of 0.75 metres use 4.5 plus 1.5 equals 6 metres, leaving 4 metres."
+  ],
+  "steps": [
+   "Bottles: 18 times 1.75 equals 31.5 litres.",
+   "Packets: 10 times 0.5 equals 5 litres.",
+   "Used: 31.5 plus 5 equals 36.5 litres.",
+   "Left: 40 minus 36.5 equals 3.5 litres.",
+   "So 3.5 litres of milk is left."
+  ]
+ },
+ "G5C_DECIMALS_039": {
+  "q": "A tailor has 21 metres of cloth. She makes 5 shirts using 2.65 metres each and 4 kurtas using 1.1 metres each. How much cloth is left?",
+  "options": [
+   "17.25 metres",
+   "17.65 metres",
+   "7.75 metres",
+   "3.35 metres"
+  ],
+  "hints": [
+   "Find how much goes into the shirts and into the kurtas, add them, then take the total from 21.",
+   "The shirts use 5 times 2.65 and the kurtas use 4 times 1.1.",
+   "A similar one: 10 metres of ribbon, 3 pieces of 1.5 metres and 2 pieces of 0.75 metres use 4.5 plus 1.5 equals 6 metres, leaving 4 metres."
+  ],
+  "steps": [
+   "Shirts: 5 times 2.65 equals 13.25 metres.",
+   "Kurtas: 4 times 1.1 equals 4.4 metres.",
+   "Used: 13.25 plus 4.4 equals 17.65 metres.",
+   "Left: 21 minus 17.65 equals 3.35 metres.",
+   "So 3.35 metres of cloth is left."
+  ]
+ },
+ "G5C_DECIMALS_040": {
+  "q": "Which of these numbers is the greatest: 0.7, 31 over 40, 76 per cent or 0.692?",
+  "options": [
+   "0.692",
+   "76 per cent",
+   "31 over 40",
+   "0.7"
+  ],
+  "hints": [
+   "Write all four numbers as decimals with the same number of places, then compare.",
+   "31 over 40 equals 31 divided by 40 and 76 per cent equals 76 divided by 100. Then fill with zeros to three places.",
+   "A similar one: 0.7, 3 over 4 and 72 per cent are 0.700, 0.750 and 0.720, so 3 over 4 is the greatest and 0.7 the smallest."
+  ],
+  "steps": [
+   "As decimals: 31 over 40 equals 31 divided by 40 equals 0.775, and 76 per cent equals 76 divided by 100 equals 0.76.",
+   "To three places, largest first: 0.775, 0.760, 0.700, 0.692.",
+   "So the greatest is 31 over 40."
+  ]
+ },
+ "G5C_DECIMALS_041": {
+  "q": "Which of these numbers is the smallest: 0.7, 71 per cent, 18 over 25 or 0.697?",
+  "options": [
+   "71 per cent",
+   "0.697",
+   "18 over 25",
+   "0.7"
+  ],
+  "hints": [
+   "Write all four numbers as decimals with the same number of places, then compare.",
+   "18 over 25 equals 18 divided by 25 and 71 per cent equals 71 divided by 100. Then fill with zeros to three places.",
+   "A similar one: 0.7, 3 over 4 and 72 per cent are 0.700, 0.750 and 0.720, so 3 over 4 is the greatest and 0.7 the smallest."
+  ],
+  "steps": [
+   "As decimals: 18 over 25 equals 18 divided by 25 equals 0.72, and 71 per cent equals 71 divided by 100 equals 0.71.",
+   "To three places, largest first: 0.720, 0.710, 0.700, 0.697.",
+   "So the smallest is 0.697."
+  ]
+ },
+ "G5C_DECIMALS_042": {
+  "q": "Which of these numbers is the greatest: 0.692, 27 over 40, 0.7 or 68 per cent?",
+  "options": [
+   "0.692",
+   "68 per cent",
+   "0.7",
+   "27 over 40"
+  ],
+  "hints": [
+   "Write all four numbers as decimals with the same number of places, then compare.",
+   "27 over 40 equals 27 divided by 40 and 68 per cent equals 68 divided by 100. Then fill with zeros to three places.",
+   "A similar one: 0.7, 3 over 4 and 72 per cent are 0.700, 0.750 and 0.720, so 3 over 4 is the greatest and 0.7 the smallest."
+  ],
+  "steps": [
+   "As decimals: 27 over 40 equals 27 divided by 40 equals 0.675, and 68 per cent equals 68 divided by 100 equals 0.68.",
+   "To three places, largest first: 0.700, 0.692, 0.680, 0.675.",
+   "So the greatest is 0.7."
+  ]
+ },
+ "G5C_DECIMALS_043": {
+  "q": "Neha buys a bag of rice weighing 3 kilograms 55 grams and a bag of dal weighing 1 kilograms 350 grams. What is the total weight in kilograms?",
+  "options": [
+   "4.405 kilograms",
+   "4.9 kilograms",
+   "8.05 kilograms",
+   "0.405 kilograms"
+  ],
+  "hints": [
+   "Write each weight in kilograms first. 1 kilograms is 1000 grams.",
+   "55 grams is 55 divided by 1000 of a kilogram: count the places carefully, it is less than a tenth.",
+   "A similar one: 4 kilograms 8 g is 4.008 kilograms, and 1 kilograms 200 g is 1.2 kilograms, so together 5.208 kilograms."
+  ],
+  "steps": [
+   "55 g equals 55 divided by 1000 equals 0.055 kilograms, so the rice weighs 3.055 kilograms.",
+   "350 g equals 350 divided by 1000 equals 0.35 kilograms, so the dal weighs 1.35 kilograms.",
+   "Total equals 3.055 plus 1.35 equals 4.405 kilograms.",
+   "So together they weigh 4.405 kilograms."
+  ]
+ },
+ "G5C_DECIMALS_044": {
+  "q": "A parcel weighs 3 kilograms 25 grams and a second parcel weighs 3 kilograms 150 grams. What do the two parcels weigh together, in kilograms?",
+  "options": [
+   "6.4 kilograms",
+   "7.75 kilograms",
+   "0.175 kilograms",
+   "6.175 kilograms"
+  ],
+  "hints": [
+   "Write each weight in kilograms first. 1 kilograms is 1000 grams.",
+   "25 grams is 25 divided by 1000 of a kilogram: count the places carefully, it is less than a tenth.",
+   "A similar one: 4 kilograms 8 g is 4.008 kilograms, and 1 kilograms 200 g is 1.2 kilograms, so together 5.208 kilograms."
+  ],
+  "steps": [
+   "25 g equals 25 divided by 1000 equals 0.025 kilograms, so the first parcel weighs 3.025 kilograms.",
+   "150 g equals 150 divided by 1000 equals 0.15 kilograms, so the second parcel weighs 3.15 kilograms.",
+   "Total equals 3.025 plus 3.15 equals 6.175 kilograms.",
+   "So together they weigh 6.175 kilograms."
+  ]
+ },
+ "G5C_DECIMALS_045": {
+  "q": "Imran buys a bag of rice weighing 8 kilograms 25 grams and a bag of dal weighing 1 kilograms 850 grams. What is the total weight in kilograms?",
+  "options": [
+   "10.1 kilograms",
+   "17.75 kilograms",
+   "0.875 kilograms",
+   "9.875 kilograms"
+  ],
+  "hints": [
+   "Write each weight in kilograms first. 1 kilograms is 1000 grams.",
+   "25 grams is 25 divided by 1000 of a kilogram: count the places carefully, it is less than a tenth.",
+   "A similar one: 4 kilograms 8 g is 4.008 kilograms, and 1 kilograms 200 g is 1.2 kilograms, so together 5.208 kilograms."
+  ],
+  "steps": [
+   "25 g equals 25 divided by 1000 equals 0.025 kilograms, so the rice weighs 8.025 kilograms.",
+   "850 g equals 850 divided by 1000 equals 0.85 kilograms, so the dal weighs 1.85 kilograms.",
+   "Total equals 8.025 plus 1.85 equals 9.875 kilograms.",
+   "So together they weigh 9.875 kilograms."
+  ]
+ },
+ "G5C_INTEGERS_001": {
+  "q": "At 6 am in Dras the temperature was minus 11 degrees Celsius. By noon it had risen by 14 degrees Celsius, and by 10 pm it had fallen by 7 degrees Celsius from the noon reading. What was the temperature at 10 pm?",
+  "options": [
+   "18 degrees Celsius",
+   "minus 4 degrees Celsius",
+   "minus 18 degrees Celsius",
+   "3 degrees Celsius"
+  ],
+  "hints": [
+   "Start at the first reading and move up for a rise and down for a fall, one change at a time.",
+   "The first change starts from minus 11 degrees Celsius. Work out that reading before the second change.",
+   "A similar one: minus 8 degrees Celsius rises by 11 degrees Celsius to 3 degrees Celsius, then falls by 5 degrees Celsius to minus 2 degrees Celsius."
+  ],
+  "steps": [
+   "Start at minus 11 degrees Celsius.",
+   "First change: minus 11 plus 14 equals 3, so 3 degrees Celsius.",
+   "Second change: 3 minus 7 equals minus 4.",
+   "So the temperature was minus 4 degrees Celsius."
+  ]
+ },
+ "G5C_INTEGERS_002": {
+  "q": "At 9 pm in Kargil the temperature was minus 7 degrees Celsius. By 4 am it had fallen by 7 degrees Celsius, and by noon the next day it had risen by 6 degrees Celsius from the 4 am reading. What was the temperature at noon?",
+  "options": [
+   "6 degrees Celsius",
+   "minus 6 degrees Celsius",
+   "minus 14 degrees Celsius",
+   "minus 8 degrees Celsius"
+  ],
+  "hints": [
+   "Start at the first reading and move up for a rise and down for a fall, one change at a time.",
+   "The first change starts from minus 7 degrees Celsius. Work out that reading before the second change.",
+   "A similar one: minus 8 degrees Celsius rises by 11 degrees Celsius to 3 degrees Celsius, then falls by 5 degrees Celsius to minus 2 degrees Celsius."
+  ],
+  "steps": [
+   "Start at minus 7 degrees Celsius.",
+   "First change: minus 7 minus 7 equals minus 14, so minus 14 degrees Celsius.",
+   "Second change: minus 14 plus 6 equals minus 8.",
+   "So the temperature was minus 8 degrees Celsius."
+  ]
+ },
+ "G5C_INTEGERS_003": {
+  "q": "At 6 am in Kaza the temperature was minus 7 degrees Celsius. By noon it had risen by 8 degrees Celsius, and by 10 pm it had fallen by 10 degrees Celsius from the noon reading. What was the temperature at 10 pm?",
+  "options": [
+   "5 degrees Celsius",
+   "minus 5 degrees Celsius",
+   "minus 9 degrees Celsius",
+   "1 degrees Celsius"
+  ],
+  "hints": [
+   "Start at the first reading and move up for a rise and down for a fall, one change at a time.",
+   "The first change starts from minus 7 degrees Celsius. Work out that reading before the second change.",
+   "A similar one: minus 8 degrees Celsius rises by 11 degrees Celsius to 3 degrees Celsius, then falls by 5 degrees Celsius to minus 2 degrees Celsius."
+  ],
+  "steps": [
+   "Start at minus 7 degrees Celsius.",
+   "First change: minus 7 plus 8 equals 1, so 1 degrees Celsius.",
+   "Second change: 1 minus 10 equals minus 9.",
+   "So the temperature was minus 9 degrees Celsius."
+  ]
+ },
+ "G5C_INTEGERS_004": {
+  "q": "At 9 pm in Keylong the temperature was minus 7 degrees Celsius. By 4 am it had fallen by 7 degrees Celsius, and by noon the next day it had risen by 11 degrees Celsius from the 4 am reading. What was the temperature at noon?",
+  "options": [
+   "minus 3 degrees Celsius",
+   "11 degrees Celsius",
+   "minus 11 degrees Celsius",
+   "minus 14 degrees Celsius"
+  ],
+  "hints": [
+   "Start at the first reading and move up for a rise and down for a fall, one change at a time.",
+   "The first change starts from minus 7 degrees Celsius. Work out that reading before the second change.",
+   "A similar one: minus 8 degrees Celsius rises by 11 degrees Celsius to 3 degrees Celsius, then falls by 5 degrees Celsius to minus 2 degrees Celsius."
+  ],
+  "steps": [
+   "Start at minus 7 degrees Celsius.",
+   "First change: minus 7 minus 7 equals minus 14, so minus 14 degrees Celsius.",
+   "Second change: minus 14 plus 11 equals minus 3.",
+   "So the temperature was minus 3 degrees Celsius."
+  ]
+ },
+ "G5C_INTEGERS_005": {
+  "q": "On a January afternoon the temperature in Dras was minus 7 degrees Celsius and in Kochi it was 25 degrees Celsius. How many degrees warmer was Kochi than Dras?",
+  "options": [
+   "18 degrees Celsius",
+   "25 degrees Celsius",
+   "7 degrees Celsius",
+   "32 degrees Celsius"
+  ],
+  "hints": [
+   "Picture a thermometer. Climb from minus 7 degrees Celsius up to zero, then on up to 25 degrees Celsius.",
+   "From minus 7 degrees Celsius up to 0 degrees Celsius is 7 degrees. How far is it from 0 degrees Celsius up to 25 degrees Celsius?",
+   "A similar one: from minus 5 degrees Celsius up to 0 degrees Celsius is 5 degrees and from 0 degrees Celsius up to 12 degrees Celsius is 12 more, so they are 17 degrees apart."
+  ],
+  "steps": [
+   "From minus 7 degrees Celsius up to 0 degrees Celsius is 7 degrees.",
+   "From 0 degrees Celsius up to 25 degrees Celsius is 25 degrees.",
+   "Difference equals 7 plus 25 equals 32, which is 25 minus minus 7 equals 32.",
+   "So Kochi was 32 degrees Celsius warmer."
+  ]
+ },
+ "G5C_INTEGERS_006": {
+  "q": "One winter night the temperature in Sonamarg was minus 3 degrees Celsius and in Gulmarg it was minus 12 degrees Celsius. How many degrees colder was Gulmarg than Sonamarg?",
+  "options": [
+   "15 degrees Celsius",
+   "9 degrees Celsius",
+   "12 degrees Celsius",
+   "3 degrees Celsius"
+  ],
+  "hints": [
+   "Both places are below zero. Picture them on a thermometer: which is lower, and by how much?",
+   "Sonamarg is 3 degrees below zero and Gulmarg is 12 degrees below zero. Find the gap between 3 and 12.",
+   "A similar one: minus 3 degrees Celsius and minus 10 degrees Celsius are 10 minus 3 equals 7 degrees apart."
+  ],
+  "steps": [
+   "Sonamarg is 3 degrees below zero and Gulmarg is 12 degrees below zero.",
+   "Difference equals 12 minus 3 equals 9.",
+   "Check: minus 3 minus minus 12 equals 9.",
+   "So Gulmarg was 9 degrees Celsius colder."
+  ]
+ },
+ "G5C_INTEGERS_007": {
+  "q": "On a January afternoon the temperature in Kaza was minus 6 degrees Celsius and in Chennai it was 26 degrees Celsius. How many degrees warmer was Chennai than Kaza?",
+  "options": [
+   "32 degrees Celsius",
+   "20 degrees Celsius",
+   "26 degrees Celsius",
+   "6 degrees Celsius"
+  ],
+  "hints": [
+   "Picture a thermometer. Climb from minus 6 degrees Celsius up to zero, then on up to 26 degrees Celsius.",
+   "From minus 6 degrees Celsius up to 0 degrees Celsius is 6 degrees. How far is it from 0 degrees Celsius up to 26 degrees Celsius?",
+   "A similar one: from minus 5 degrees Celsius up to 0 degrees Celsius is 5 degrees and from 0 degrees Celsius up to 12 degrees Celsius is 12 more, so they are 17 degrees apart."
+  ],
+  "steps": [
+   "From minus 6 degrees Celsius up to 0 degrees Celsius is 6 degrees.",
+   "From 0 degrees Celsius up to 26 degrees Celsius is 26 degrees.",
+   "Difference equals 6 plus 26 equals 32, which is 26 minus minus 6 equals 32.",
+   "So Chennai was 32 degrees Celsius warmer."
+  ]
+ },
+ "G5C_INTEGERS_008": {
+  "q": "One winter night the temperature in Tawang was minus 8 degrees Celsius and in Gulmarg it was minus 20 degrees Celsius. How many degrees colder was Gulmarg than Tawang?",
+  "options": [
+   "28 degrees Celsius",
+   "20 degrees Celsius",
+   "12 degrees Celsius",
+   "8 degrees Celsius"
+  ],
+  "hints": [
+   "Both places are below zero. Picture them on a thermometer: which is lower, and by how much?",
+   "Tawang is 8 degrees below zero and Gulmarg is 20 degrees below zero. Find the gap between 8 and 20.",
+   "A similar one: minus 3 degrees Celsius and minus 10 degrees Celsius are 10 minus 3 equals 7 degrees apart."
+  ],
+  "steps": [
+   "Tawang is 8 degrees below zero and Gulmarg is 20 degrees below zero.",
+   "Difference equals 20 minus 8 equals 12.",
+   "Check: minus 8 minus minus 20 equals 12.",
+   "So Gulmarg was 12 degrees Celsius colder."
+  ]
+ },
+ "G5C_INTEGERS_009": {
+  "q": "In a metro station in Delhi the ground floor is numbered 0, the floors above are 1, 2, 3, … and the basement floors are minus 1, minus 2, minus 3, … Aditya gets into the lift at floor 5. The lift goes down 12 floors, then up 5 floors, then down 6 floors. At which floor does it stop?",
+  "options": [
+   "18",
+   "minus 2",
+   "minus 8",
+   "minus 18"
+  ],
+  "hints": [
+   "Think of the floors as a number line standing up: up adds, down takes away.",
+   "Start at floor 5 and do the trips in order: first down 12.",
+   "A similar one: from floor 2, down 5 floors is floor minus 3, then up 1 floor is floor minus 2."
+  ],
+  "steps": [
+   "5 minus 12 equals minus 7.",
+   "minus 7 plus 5 equals minus 2.",
+   "minus 2 minus 6 equals minus 8.",
+   "So the lift stops at floor minus 8."
+  ]
+ },
+ "G5C_INTEGERS_010": {
+  "q": "In an office in Gurugram the ground floor is numbered 0, the floors above are 1, 2, 3, … and the basement floors are minus 1, minus 2, minus 3, … Rohan gets into the lift at floor minus 3. The lift goes up 6 floors, then down 7 floors, then down 4 floors. At which floor does it stop?",
+  "options": [
+   "2",
+   "minus 8",
+   "minus 4",
+   "minus 20"
+  ],
+  "hints": [
+   "Think of the floors as a number line standing up: up adds, down takes away.",
+   "Start at floor minus 3 and do the trips in order: first up 6.",
+   "A similar one: from floor 2, down 5 floors is floor minus 3, then up 1 floor is floor minus 2."
+  ],
+  "steps": [
+   "minus 3 plus 6 equals 3.",
+   "3 minus 7 equals minus 4.",
+   "minus 4 minus 4 equals minus 8.",
+   "So the lift stops at floor minus 8."
+  ]
+ },
+ "G5C_INTEGERS_011": {
+  "q": "In an office in Gurugram the ground floor is numbered 0, the floors above are 1, 2, 3, … and the basement floors are minus 1, minus 2, minus 3, … Sameer gets into the lift at floor 3. The lift goes down 8 floors, then up 2 floors, then down 6 floors. At which floor does it stop?",
+  "options": [
+   "15",
+   "minus 3",
+   "minus 13",
+   "minus 9"
+  ],
+  "hints": [
+   "Think of the floors as a number line standing up: up adds, down takes away.",
+   "Start at floor 3 and do the trips in order: first down 8.",
+   "A similar one: from floor 2, down 5 floors is floor minus 3, then up 1 floor is floor minus 2."
+  ],
+  "steps": [
+   "3 minus 8 equals minus 5.",
+   "minus 5 plus 2 equals minus 3.",
+   "minus 3 minus 6 equals minus 9.",
+   "So the lift stops at floor minus 9."
+  ]
+ },
+ "G5C_INTEGERS_012": {
+  "q": "Aarav's savings-club card shows 300 rupees. He spends 450 rupees on a bicycle bell and lock, borrowing the rest from the club, so his card now shows a negative amount. Then he pays in 300 rupees. What does his card show now?",
+  "options": [
+   "150 rupees",
+   "450 rupees",
+   "1050 rupees",
+   "600 rupees"
+  ],
+  "hints": [
+   "Spending takes money off the card and paying in adds it back. The card can go below zero.",
+   "First find the card after spending: 300 minus 450. It is below zero.",
+   "A similar one: a card at 100 rupees spends 160 rupees and shows minus 60 rupees. Paying in 90 rupees brings it to 30 rupees."
+  ],
+  "steps": [
+   "After spending: 300 minus 450 equals minus 150.",
+   "After paying in: minus 150 plus 300 equals 150.",
+   "So the card shows 150 rupees."
+  ]
+ },
+ "G5C_INTEGERS_013": {
+  "q": "Fatima's savings-club card shows 390 rupees. She spends 540 rupees on a pair of shoes, borrowing the rest from the club, so her card now shows a negative amount. How much must she pay in so that the card shows 90 rupees?",
+  "options": [
+   "150 rupees",
+   "60 rupees",
+   "630 rupees",
+   "240 rupees"
+  ],
+  "hints": [
+   "First find what the card shows after spending. It is below zero.",
+   "From below zero, climb up to zero, then on up to 90 rupees.",
+   "A similar one: a card at minus 40 rupees needs 40 rupees to reach zero and 25 rupees more to reach 25, rupees so 65 rupees in all."
+  ],
+  "steps": [
+   "After spending: 390 minus 540 equals minus 150.",
+   "To reach 0 needs 150, rupees and to reach 90 rupees needs 90 rupees more.",
+   "Pay in equals 150 plus 90 equals 240, which is 90 minus minus 150 equals 240.",
+   "So she must pay in 240 rupees."
+  ]
+ },
+ "G5C_INTEGERS_014": {
+  "q": "Sana's savings-club card shows 300 rupees. She spends 550 rupees on a cricket bat, borrowing the rest from the club, so her card now shows a negative amount. Then she pays in 450 rupees. What does her card show now?",
+  "options": [
+   "700 rupees",
+   "1300 rupees",
+   "200 rupees",
+   "750 rupees"
+  ],
+  "hints": [
+   "Spending takes money off the card and paying in adds it back. The card can go below zero.",
+   "First find the card after spending: 300 minus 550. It is below zero.",
+   "A similar one: a card at 100 rupees spends 160 rupees and shows minus 60 rupees. Paying in 90 rupees brings it to 30 rupees."
+  ],
+  "steps": [
+   "After spending: 300 minus 550 equals minus 250.",
+   "After paying in: minus 250 plus 450 equals 200.",
+   "So the card shows 200 rupees."
+  ]
+ },
+ "G5C_INTEGERS_015": {
+  "q": "On a number line, point A is at minus 7. Point B is 15 units to the right of A, and point C is 14 units to the left of B. At which number is C?",
+  "options": [
+   "minus 6",
+   "8",
+   "minus 8",
+   "minus 21"
+  ],
+  "hints": [
+   "Moving right adds and moving left takes away. Find B first, then C from B.",
+   "B is at minus 7 plus 15.",
+   "A similar one: from minus 6, 10 to the right is 4, and then 7 to the left is minus 3."
+  ],
+  "steps": [
+   "B equals minus 7 plus 15 equals 8.",
+   "C equals 8 minus 14 equals minus 6.",
+   "So C is at minus 6."
+  ]
+ },
+ "G5C_INTEGERS_016": {
+  "q": "On a number line, point A is at minus 9. Point B is 15 units to the right of A, and point C is 5 units to the left of B. At which number is C?",
+  "options": [
+   "19",
+   "1",
+   "minus 19",
+   "6"
+  ],
+  "hints": [
+   "Moving right adds and moving left takes away. Find B first, then C from B.",
+   "B is at minus 9 plus 15.",
+   "A similar one: from minus 6, 10 to the right is 4, and then 7 to the left is minus 3."
+  ],
+  "steps": [
+   "B equals minus 9 plus 15 equals 6.",
+   "C equals 6 minus 5 equals 1.",
+   "So C is at 1."
+  ]
+ },
+ "G5C_INTEGERS_017": {
+  "q": "On a number line, point A is at minus 8. Point B is 15 units to the right of A, and point C is 11 units to the left of B. At which number is C?",
+  "options": [
+   "12",
+   "minus 4",
+   "minus 12",
+   "7"
+  ],
+  "hints": [
+   "Moving right adds and moving left takes away. Find B first, then C from B.",
+   "B is at minus 8 plus 15.",
+   "A similar one: from minus 6, 10 to the right is 4, and then 7 to the left is minus 3."
+  ],
+  "steps": [
+   "B equals minus 8 plus 15 equals 7.",
+   "C equals 7 minus 11 equals minus 4.",
+   "So C is at minus 4."
+  ]
+ },
+ "G5C_INTEGERS_018": {
+  "q": "What is the value of minus 6 times 5 times minus 6 times minus 3?",
+  "options": [
+   "540",
+   "180",
+   "minus 540",
+   "minus 108"
+  ],
+  "hints": [
+   "Work out the size first, then count the minus signs to get the sign.",
+   "Two minus signs multiply to a plus. What does a third minus sign do?",
+   "A similar one: minus 2 times 3 times minus 1 equals 6, because two minus signs make a plus."
+  ],
+  "steps": [
+   "minus 6 times 5 equals minus 30.",
+   "minus 30 times minus 6 equals 180.",
+   "180 times minus 3 equals minus 540.",
+   "So the value is minus 540."
+  ]
+ },
+ "G5C_INTEGERS_019": {
+  "q": "What is the value of 5 times minus 2 times minus 3 times minus 3?",
+  "options": [
+   "90",
+   "30",
+   "minus 18",
+   "minus 90"
+  ],
+  "hints": [
+   "Work out the size first, then count the minus signs to get the sign.",
+   "Two minus signs multiply to a plus. What does a third minus sign do?",
+   "A similar one: minus 2 times 3 times minus 1 equals 6, because two minus signs make a plus."
+  ],
+  "steps": [
+   "5 times minus 2 equals minus 10.",
+   "minus 10 times minus 3 equals 30.",
+   "30 times minus 3 equals minus 90.",
+   "So the value is minus 90."
+  ]
+ },
+ "G5C_INTEGERS_020": {
+  "q": "What is the value of minus 5 times 6 times minus 2 times minus 4?",
+  "options": [
+   "minus 240",
+   "240",
+   "60",
+   "minus 40"
+  ],
+  "hints": [
+   "Work out the size first, then count the minus signs to get the sign.",
+   "Two minus signs multiply to a plus. What does a third minus sign do?",
+   "A similar one: minus 2 times 3 times minus 1 equals 6, because two minus signs make a plus."
+  ],
+  "steps": [
+   "minus 5 times 6 equals minus 30.",
+   "minus 30 times minus 2 equals 60.",
+   "60 times minus 4 equals minus 240.",
+   "So the value is minus 240."
+  ]
+ },
+ "G5C_INTEGERS_021": {
+  "q": "Work out: minus 7 times 8 minus minus 24 divided by 4 plus 13",
+  "options": [
+   "minus 37",
+   "minus 49",
+   "5",
+   "75"
+  ],
+  "hints": [
+   "Times and divide first, then add and take away from left to right. Watch every minus sign.",
+   "minus 7 times 8 is negative, and minus 24 divided by 4 is negative too. Taking away a negative number adds.",
+   "A similar one: minus 2 times 5 minus minus 8 divided by 4 plus 3 equals minus 10 plus 2 plus 3 equals minus 5."
+  ],
+  "steps": [
+   "minus 7 times 8 equals minus 56 and minus 24 divided by 4 equals minus 6.",
+   "minus 56 minus minus 6 equals minus 56 plus 6 equals minus 50.",
+   "minus 50 plus 13 equals minus 37.",
+   "So the value is minus 37."
+  ]
+ },
+ "G5C_INTEGERS_022": {
+  "q": "Work out: minus 2 times 5 minus minus 8 divided by 4 plus 9",
+  "options": [
+   "minus 3",
+   "21",
+   "minus 17",
+   "1"
+  ],
+  "hints": [
+   "Times and divide first, then add and take away from left to right. Watch every minus sign.",
+   "minus 2 times 5 is negative, and minus 8 divided by 4 is negative too. Taking away a negative number adds.",
+   "A similar one: minus 2 times 5 minus minus 8 divided by 4 plus 3 equals minus 10 plus 2 plus 3 equals minus 5."
+  ],
+  "steps": [
+   "minus 2 times 5 equals minus 10 and minus 8 divided by 4 equals minus 2.",
+   "minus 10 minus minus 2 equals minus 10 plus 2 equals minus 8.",
+   "minus 8 plus 9 equals 1.",
+   "So the value is 1."
+  ]
+ },
+ "G5C_INTEGERS_023": {
+  "q": "Work out: minus 5 times 6 minus minus 20 divided by 5 plus 18",
+  "options": [
+   "minus 16",
+   "16",
+   "minus 8",
+   "52"
+  ],
+  "hints": [
+   "Times and divide first, then add and take away from left to right. Watch every minus sign.",
+   "minus 5 times 6 is negative, and minus 20 divided by 5 is negative too. Taking away a negative number adds.",
+   "A similar one: minus 2 times 5 minus minus 8 divided by 4 plus 3 equals minus 10 plus 2 plus 3 equals minus 5."
+  ],
+  "steps": [
+   "minus 5 times 6 equals minus 30 and minus 20 divided by 5 equals minus 4.",
+   "minus 30 minus minus 4 equals minus 30 plus 4 equals minus 26.",
+   "minus 26 plus 18 equals minus 8.",
+   "So the value is minus 8."
+  ]
+ },
+ "G5C_INTEGERS_024": {
+  "q": "Work out: minus 5 times 5 minus minus 40 divided by 5 plus 4",
+  "options": [
+   "minus 29",
+   "minus 13",
+   "7",
+   "37"
+  ],
+  "hints": [
+   "Times and divide first, then add and take away from left to right. Watch every minus sign.",
+   "minus 5 times 5 is negative, and minus 40 divided by 5 is negative too. Taking away a negative number adds.",
+   "A similar one: minus 2 times 5 minus minus 8 divided by 4 plus 3 equals minus 10 plus 2 plus 3 equals minus 5."
+  ],
+  "steps": [
+   "minus 5 times 5 equals minus 25 and minus 40 divided by 5 equals minus 8.",
+   "minus 25 minus minus 8 equals minus 25 plus 8 equals minus 17.",
+   "minus 17 plus 4 equals minus 13.",
+   "So the value is minus 13."
+  ]
+ },
+ "G5C_INTEGERS_025": {
+  "q": "On a number line an ant is at minus 17 and a beetle is at 15. A grain of sugar lies exactly halfway between them. At which number is the sugar?",
+  "options": [
+   "16",
+   "1",
+   "minus 1",
+   "minus 16"
+  ],
+  "hints": [
+   "Find the gap between them first, then go half of it from one end.",
+   "From minus 17 up to 0 is 17, and from 0 up to 15 is 15 more.",
+   "A similar one: minus 6 and 10 are 16 apart. Half of 16 is 8, and minus 6 plus 8 equals 2."
+  ],
+  "steps": [
+   "Gap equals 17 plus 15 equals 32.",
+   "Half the gap equals 32 divided by 2 equals 16.",
+   "Halfway point equals minus 17 plus 16 equals minus 1.",
+   "So it is at minus 1."
+  ]
+ },
+ "G5C_INTEGERS_026": {
+  "q": "A diver is 10 metres below the surface of a lake, which we write as minus 10, and a kingfisher sits on a branch 12 metres above the surface, at 12. A fish swims exactly halfway between them. At which number is the fish?",
+  "options": [
+   "1",
+   "11",
+   "minus 1",
+   "minus 11"
+  ],
+  "hints": [
+   "Find the gap between them first, then go half of it from one end.",
+   "From minus 10 up to 0 is 10, and from 0 up to 12 is 12 more.",
+   "A similar one: minus 6 and 10 are 16 apart. Half of 16 is 8, and minus 6 plus 8 equals 2."
+  ],
+  "steps": [
+   "Gap equals 10 plus 12 equals 22.",
+   "Half the gap equals 22 divided by 2 equals 11.",
+   "Halfway point equals minus 10 plus 11 equals 1.",
+   "So it is at 1."
+  ]
+ },
+ "G5C_INTEGERS_027": {
+  "q": "On a number line an ant is at minus 15 and a beetle is at 23. A grain of sugar lies exactly halfway between them. At which number is the sugar?",
+  "options": [
+   "19",
+   "4",
+   "minus 4",
+   "minus 19"
+  ],
+  "hints": [
+   "Find the gap between them first, then go half of it from one end.",
+   "From minus 15 up to 0 is 15, and from 0 up to 23 is 23 more.",
+   "A similar one: minus 6 and 10 are 16 apart. Half of 16 is 8, and minus 6 plus 8 equals 2."
+  ],
+  "steps": [
+   "Gap equals 15 plus 23 equals 38.",
+   "Half the gap equals 38 divided by 2 equals 19.",
+   "Halfway point equals minus 15 plus 19 equals 4.",
+   "So it is at 4."
+  ]
+ },
+ "G5C_INTEGERS_028": {
+  "q": "Three friends each multiply copies of minus 1 together: Kavya 49 copies, Dev 26 copies and Sameer 32 copies. What is the total of all their answers?",
+  "options": [
+   "minus 107",
+   "3",
+   "minus 3",
+   "1"
+  ],
+  "hints": [
+   "Try small cases: two copies of minus 1 multiply to 1, three copies to minus 1. What decides the sign?",
+   "An even number of copies pairs up completely; an odd number leaves one minus 1 over.",
+   "A similar one: 6 copies of minus 1 make 1 and 9 copies make minus 1, so the total of those two is 0."
+  ],
+  "steps": [
+   "An even number of copies of minus 1 makes 1; an odd number makes minus 1.",
+   "49 is odd, so minus 1; 26 is even, so 1; 32 is even, so 1.",
+   "Total equals minus 1 plus 1 plus 1 equals 1.",
+   "So the total is 1."
+  ]
+ },
+ "G5C_INTEGERS_029": {
+  "q": "Four friends each multiply copies of minus 1 together: Gauri 31 copies, Dev 42 copies, Imran 28 copies and Lina 16 copies. What is the total of all their answers?",
+  "options": [
+   "minus 117",
+   "2",
+   "4",
+   "minus 4"
+  ],
+  "hints": [
+   "Try small cases: two copies of minus 1 multiply to 1, three copies to minus 1. What decides the sign?",
+   "An even number of copies pairs up completely; an odd number leaves one minus 1 over.",
+   "A similar one: 6 copies of minus 1 make 1 and 9 copies make minus 1, so the total of those two is 0."
+  ],
+  "steps": [
+   "An even number of copies of minus 1 makes 1; an odd number makes minus 1.",
+   "31 is odd, so minus 1; 42 is even, so 1; 28 is even, so 1; 16 is even, so 1.",
+   "Total equals minus 1 plus 1 plus 1 plus 1 equals 2.",
+   "So the total is 2."
+  ]
+ },
+ "G5C_INTEGERS_030": {
+  "q": "The pattern 5, 2, minus 1, minus 4, … goes down by the same amount each time. What is its 9th term?",
+  "options": [
+   "minus 22",
+   "19",
+   "minus 16",
+   "minus 19"
+  ],
+  "hints": [
+   "Find how much the pattern goes down each time, then count the jumps to the term you want.",
+   "From the 1st term to the 9th term there are 9 minus 1 jumps.",
+   "A similar one: 10, 7, 4, … goes down by 3, so the 6th term is 10 minus 5 times 3 equals minus 5."
+  ],
+  "steps": [
+   "It goes down by 3 each time: 5 minus 2 equals 3.",
+   "Jumps to the 9th term equals 9 minus 1 equals 8, so it goes down 8 times 3 equals 24.",
+   "9th term equals 5 minus 24 equals minus 19.",
+   "So the 9th term is minus 19."
+  ]
+ },
+ "G5C_INTEGERS_031": {
+  "q": "The pattern 9, 4, minus 1, minus 6, … goes down by the same amount each time. Which term is the first one less than minus 24?",
+  "options": [
+   "the 7th term",
+   "the 9th term",
+   "the 8th term",
+   "the 6th term"
+  ],
+  "hints": [
+   "Find how much the pattern goes down each time, then how many jumps it takes to get below minus 24.",
+   "From 9, count how far it is to minus 24, and how many jumps of 5 that needs.",
+   "A similar one: 9, 5, 1, … goes down by 4. The terms are 9, 5, 1, minus 3, minus 7, so the first one less than minus 5 is the 5th term."
+  ],
+  "steps": [
+   "It goes down by 5 each time: 9 minus 4 equals 5.",
+   "The 7th term is 9 minus 6 times 5 equals minus 21.",
+   "The 8th term is minus 21 minus 5 equals minus 26, which is less than minus 24.",
+   "So the first term less than minus 24 is the 8th term."
+  ]
+ },
+ "G5C_INTEGERS_032": {
+  "q": "The pattern 7, 4, 1, minus 2, … goes down by the same amount each time. What is its 12th term?",
+  "options": [
+   "minus 26",
+   "minus 29",
+   "26",
+   "minus 23"
+  ],
+  "hints": [
+   "Find how much the pattern goes down each time, then count the jumps to the term you want.",
+   "From the 1st term to the 12th term there are 12 minus 1 jumps.",
+   "A similar one: 10, 7, 4, … goes down by 3, so the 6th term is 10 minus 5 times 3 equals minus 5."
+  ],
+  "steps": [
+   "It goes down by 3 each time: 7 minus 4 equals 3.",
+   "Jumps to the 12th term equals 12 minus 1 equals 11, so it goes down 11 times 3 equals 33.",
+   "12th term equals 7 minus 33 equals minus 26.",
+   "So the 12th term is minus 26."
+  ]
+ },
+ "G5C_INTEGERS_033": {
+  "q": "In a quiz each right answer earns 4 marks and each answer that is not right loses 2 marks. Riya answered all 27 questions and scored 72 marks. How many answers were right?",
+  "options": [
+   "21",
+   "6",
+   "18",
+   "9"
+  ],
+  "hints": [
+   "Imagine every answer were right. How far short of that full score is 72?",
+   "Each answer that is not right costs 4 plus 2 marks compared with a right one.",
+   "A similar one: plus 3 and minus 1 on 10 questions with a score of 22. Full marks is 30, short by 8, and each miss costs 4, so 2 misses and 8 right."
+  ],
+  "steps": [
+   "All right would score 27 times 4 equals 108.",
+   "Short by 108 minus 72 equals 36, and each miss costs 4 plus 2 equals 6.",
+   "Misses equals 36 divided by 6 equals 6, so right equals 27 minus 6 equals 21.",
+   "Check: 21 times 4 minus 6 times 2 equals 84 minus 12 equals 72.",
+   "So 21 answers were right."
+  ]
+ },
+ "G5C_INTEGERS_034": {
+  "q": "In a quiz each right answer earns 5 marks and each answer that is not right loses 2 marks. Siddharth answered all 36 questions and scored 110 marks. How many answers were right?",
+  "options": [
+   "10",
+   "26",
+   "22",
+   "1"
+  ],
+  "hints": [
+   "Imagine every answer were right. How far short of that full score is 110?",
+   "Each answer that is not right costs 5 plus 2 marks compared with a right one.",
+   "A similar one: plus 3 and minus 1 on 10 questions with a score of 22. Full marks is 30, short by 8, and each miss costs 4, so 2 misses and 8 right."
+  ],
+  "steps": [
+   "All right would score 36 times 5 equals 180.",
+   "Short by 180 minus 110 equals 70, and each miss costs 5 plus 2 equals 7.",
+   "Misses equals 70 divided by 7 equals 10, so right equals 36 minus 10 equals 26.",
+   "Check: 26 times 5 minus 10 times 2 equals 130 minus 20 equals 110.",
+   "So 26 answers were right."
+  ]
+ },
+ "G5C_INTEGERS_035": {
+  "q": "In a quiz each right answer earns 4 marks and each answer that is not right loses 2 marks. Sameer answered all 37 questions and scored 100 marks. How many answers were right?",
+  "options": [
+   "8",
+   "25",
+   "29",
+   "13"
+  ],
+  "hints": [
+   "Imagine every answer were right. How far short of that full score is 100?",
+   "Each answer that is not right costs 4 plus 2 marks compared with a right one.",
+   "A similar one: plus 3 and minus 1 on 10 questions with a score of 22. Full marks is 30, short by 8, and each miss costs 4, so 2 misses and 8 right."
+  ],
+  "steps": [
+   "All right would score 37 times 4 equals 148.",
+   "Short by 148 minus 100 equals 48, and each miss costs 4 plus 2 equals 6.",
+   "Misses equals 48 divided by 6 equals 8, so right equals 37 minus 8 equals 29.",
+   "Check: 29 times 4 minus 8 times 2 equals 116 minus 16 equals 100.",
+   "So 29 answers were right."
+  ]
+ },
+ "G5C_OPERATIONS1_001": {
+  "q": "On Saturday 37,637 people visited a book fair in Kolkata, and on Sunday 5,545 people visited. How many visits were there over the two days?",
+  "options": [
+   "43,172",
+   "42,182",
+   "43,182",
+   "32,092"
+  ],
+  "hints": [
+   "Ask yourself whether the total grows or shrinks.",
+   "Write 5,545 under 37,637 with the ones lined up, then add from the ones.",
+   "A similar one: 15,478 plus 6,935 equals 22,413. The ones make 13, so write 3 and carry 1."
+  ],
+  "steps": [
+   "Both amounts go together, so add: 37,637 plus 5,545.",
+   "Add column by column from the ones, carrying 1 whenever a column makes 10 or more.",
+   "37,637 plus 5,545 equals 43,182.",
+   "So the answer is 43,182 visits."
+  ]
+ },
+ "G5C_OPERATIONS1_002": {
+  "q": "A dairy in Anand collected 3,98,189 litres of milk in one week and 36,044 litres the next week. How many litres did it collect in the two weeks?",
+  "options": [
+   "4,34,233",
+   "4,34,223",
+   "4,34,133",
+   "3,62,145"
+  ],
+  "hints": [
+   "Ask yourself whether the total grows or shrinks.",
+   "Write 36,044 under 3,98,189 with the ones lined up, then add from the ones.",
+   "A similar one: 15,478 plus 6,935 equals 22,413. The ones make 13, so write 3 and carry 1."
+  ],
+  "steps": [
+   "Both amounts go together, so add: 3,98,189 plus 36,044.",
+   "Add column by column from the ones, carrying 1 whenever a column makes 10 or more.",
+   "3,98,189 plus 36,044 equals 4,34,233.",
+   "So the answer is 4,34,233 litres."
+  ]
+ },
+ "G5C_OPERATIONS1_003": {
+  "q": "A school in Jaipur raised 62,291 rupees for a new library and has spent 32,303 rupees on books so far. How much money is left?",
+  "options": [
+   "29,998 rupees",
+   "30,988 rupees",
+   "94,594 rupees",
+   "29,988 rupees"
+  ],
+  "hints": [
+   "What is left, or how many more, is found by taking the smaller amount from the bigger one.",
+   "Write 32,303 under 62,291 with the ones lined up, and take away from the ones.",
+   "A similar one: 52,304 minus 18,657 equals 33,647. Each time you borrow, make the digit you borrowed from 1 less."
+  ],
+  "steps": [
+   "Take the smaller amount from the bigger one: 62,291 minus 32,303.",
+   "Take away column by column from the ones, borrowing where the top digit is too small.",
+   "62,291 minus 32,303 equals 29,988.",
+   "So the answer is 29,988 rupees."
+  ]
+ },
+ "G5C_OPERATIONS1_004": {
+  "q": "A factory in Surat made 2,46,052 shirts this year and 71,345 shirts last year. How many more shirts did it make this year?",
+  "options": [
+   "1,74,717",
+   "1,74,707",
+   "1,75,707",
+   "3,17,397"
+  ],
+  "hints": [
+   "What is left, or how many more, is found by taking the smaller amount from the bigger one.",
+   "Write 71,345 under 2,46,052 with the ones lined up, and take away from the ones.",
+   "A similar one: 52,304 minus 18,657 equals 33,647. Each time you borrow, make the digit you borrowed from 1 less."
+  ],
+  "steps": [
+   "Take the smaller amount from the bigger one: 2,46,052 minus 71,345.",
+   "Take away column by column from the ones, borrowing where the top digit is too small.",
+   "2,46,052 minus 71,345 equals 1,74,707.",
+   "So the answer is 1,74,707."
+  ]
+ },
+ "G5C_OPERATIONS1_005": {
+  "q": "Kabir's school in Bhopal wants to collect 75,000 old newspapers for recycling. So far it has collected 56,342. How many more newspapers does it need?",
+  "options": [
+   "18,000",
+   "658",
+   "1,31,342",
+   "18,658"
+  ],
+  "hints": [
+   "The newspapers still needed are the gap between what the school has and its target.",
+   "Count on: from 56,342 up to the next thousand, then on to 75,000.",
+   "A similar one: from 27,650 up to 40,000 is 350 to reach 28,000 and 12,000 more, so 12,350."
+  ],
+  "steps": [
+   "From 56,342 up to 57,000 is 658.",
+   "From 57,000 up to 75,000 is 18,000.",
+   "Needed equals 658 plus 18,000 equals 18,658.",
+   "So 18,658 more newspapers are needed."
+  ]
+ },
+ "G5C_OPERATIONS1_006": {
+  "q": "Using each of the digits 9, 7, 6, 0, 1 exactly once, make the greatest and the smallest 5-digit numbers. What is their difference?",
+  "options": [
+   "95,931",
+   "86,931",
+   "1,08,289",
+   "86,941"
+  ],
+  "hints": [
+   "For the greatest number put the biggest digits in the biggest places. For the smallest, the smallest digits go first.",
+   "A 5-digit number cannot start with 0, so the smallest number starts with the smallest digit that is not 0.",
+   "A similar one: with 6, 0, 3, 8, 1 the greatest is 86,310 and the smallest is 10,368."
+  ],
+  "steps": [
+   "Greatest: digits from biggest to smallest, 97,610.",
+   "Smallest: it cannot start with 0 1,679 has only four digits, so it is 10,679.",
+   "Difference equals 97,610 minus 10,679 equals 86,931.",
+   "So the difference is 86,931."
+  ]
+ },
+ "G5C_OPERATIONS1_007": {
+  "q": "Tanvi buys a cricket bat for 4,776 rupees and a helmet for 6,839 rupees. She pays with 20,000 rupees. How much change does she get?",
+  "options": [
+   "8,385 rupees",
+   "15,224 rupees",
+   "11,615 rupees",
+   "8,395 rupees"
+  ],
+  "hints": [
+   "First find what the two things cost together, then see what is left from the money paid.",
+   "Add 4,776 rupees and 6,839 rupees first.",
+   "A similar one: 3,450 rupees plus 2,175 rupees equals 5,625, rupees and 10,000 rupees minus 5,625 rupees equals 4,375 rupees change."
+  ],
+  "steps": [
+   "Total cost equals 4,776 plus 6,839 equals 11,615.",
+   "Change equals 20,000 minus 11,615 equals 8,385.",
+   "Check: 11,615 plus 8,385 equals 20,000.",
+   "So the change is 8,385 rupees."
+  ]
+ },
+ "G5C_OPERATIONS1_008": {
+  "q": "Round each number to the nearest thousand, then add to estimate 44,487 plus 17,177. What is the estimate?",
+  "options": [
+   "61,664",
+   "62,000",
+   "61,000",
+   "63,000"
+  ],
+  "hints": [
+   "Round each number to the nearest thousand first, and only then add.",
+   "Look at the hundreds digit of each number: 5 or more rounds up, 4 or less rounds down.",
+   "A similar one: 41,380 rounds to 41,000 and 17,650 rounds to 18,000, so the estimate is 59,000."
+  ],
+  "steps": [
+   "44,487 lies between 44,000 and 45,000; its hundreds digit is 4, so it rounds to 44,000.",
+   "17,177 lies between 17,000 and 18,000; its hundreds digit is 1, so it rounds to 17,000.",
+   "Estimate equals 44,000 plus 17,000 equals 61,000.",
+   "So the estimate is 61,000."
+  ]
+ },
+ "G5C_OPERATIONS1_009": {
+  "q": "In the sum 2 blank,842 plus 24,476 equals 51,318, one digit is hidden by the box. Which digit goes in the box?",
+  "options": [
+   "7",
+   "6",
+   "8",
+   "2"
+  ],
+  "hints": [
+   "The first number plus 24,476 makes 51,318. How can you find the first number?",
+   "Take 24,476 from 51,318, then read the digit in the box's place.",
+   "A similar one: if 3 blank,415 plus 12,300 makes 48,715, then 48,715 minus 12,300 equals 36,415, so the box is 6."
+  ],
+  "steps": [
+   "The first number equals 51,318 minus 24,476 equals 26,842.",
+   "The box is its thousands digit.",
+   "Check: 26,842 plus 24,476 equals 51,318.",
+   "So the missing digit is 6."
+  ]
+ },
+ "G5C_OPERATIONS1_010": {
+  "q": "In the sum 33, blank 78 plus 16,756 equals 49,834, one digit is hidden by the box. Which digit goes in the box?",
+  "options": [
+   "1",
+   "7",
+   "3",
+   "0"
+  ],
+  "hints": [
+   "The first number plus 16,756 makes 49,834. How can you find the first number?",
+   "Take 16,756 from 49,834, then read the digit in the box's place.",
+   "A similar one: if 3 blank,415 plus 12,300 makes 48,715, then 48,715 minus 12,300 equals 36,415, so the box is 6."
+  ],
+  "steps": [
+   "The first number equals 49,834 minus 16,756 equals 33,078.",
+   "The box is its hundreds digit.",
+   "Check: 33,078 plus 16,756 equals 49,834.",
+   "So the missing digit is 0."
+  ]
+ },
+ "G5C_OPERATIONS1_011": {
+  "q": "Priya had to add 1,667 to a number. By mistake she took 1,667 away instead and got 35,982. What answer should she have got?",
+  "options": [
+   "39,316",
+   "37,649",
+   "34,315",
+   "39,306"
+  ],
+  "hints": [
+   "First undo the mistake to find the number Priya started with.",
+   "Priya took 1,667 away, so add 1,667 back to 35,982.",
+   "A similar one: meant to add 500 but took it away and got 2,000. The number was 2,500, so the answer is 3,000."
+  ],
+  "steps": [
+   "Undo the mistake: 35,982 plus 1,667 equals 37,649, the number Priya started with.",
+   "Do what Priya should have done: 37,649 plus 1,667 equals 39,316.",
+   "Check: 39,316 minus 35,982 equals 3,334, which is 1,667 plus 1,667 equals 3,334.",
+   "So the answer should be 39,316."
+  ]
+ },
+ "G5C_OPERATIONS1_012": {
+  "q": "Tejas had to take 1,765 away from a number. By mistake he added 1,765 instead and got 58,237. What answer should he have got?",
+  "options": [
+   "56,472",
+   "60,002",
+   "54,707",
+   "54,717"
+  ],
+  "hints": [
+   "First undo the mistake to find the number Tejas started with.",
+   "Tejas added 1,765, so take 1,765 away from 58,237.",
+   "A similar one: meant to take away 400 but added it and got 3,000. The number was 2,600, so the answer is 2,200."
+  ],
+  "steps": [
+   "Undo the mistake: 58,237 minus 1,765 equals 56,472, the number Tejas started with.",
+   "Do what Tejas should have done: 56,472 minus 1,765 equals 54,707.",
+   "Check: 58,237 minus 54,707 equals 3,530, which is 1,765 plus 1,765 equals 3,530.",
+   "So the answer should be 54,707."
+  ]
  }
 }

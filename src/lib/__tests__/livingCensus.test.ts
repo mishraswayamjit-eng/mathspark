@@ -24,30 +24,32 @@ import { BEGIN, END, censusMarkdown } from '../../../scripts/living/report';
 /** Served questions per topic on 29 Dec 2026 (branch notebook at 890a55c). Raise a floor when a board grows; never lower one. */
 const FLOORS: Record<string, number> = {
   gr5_placevalue: 209,
-  gr5_operations1: 70,
+  gr5_operations1: 82,
   gr5_operations2: 90,
   gr5_divisibility: 45,
-  gr5_integers: 34,
+  gr5_integers: 64,
   gr5_bodmas: 209,
   gr5_squares: 136,
   gr5_hcflcm: 249,
   gr5_algebra: 74,
   gr5_equations: 284,
   gr5_fractions: 260,
-  gr5_decimals: 54,
+  gr5_decimals: 91,
   gr5_sequences: 91,
   gr5_variation: 93,
-  gr5_percentage: 218,
+  gr5_percentage: 248,
   // 59 until 31 Dec 2026, lowered on purpose (the one case a floor may go down): three money
   // ledger scenes stopped being served when every part of a bar had to carry its own value
   // (AIGEN 25704843, a62bebf7, 4dcb7702; see src/lib/__tests__/livingLedger.test.ts).
   // 56 until Jan 2027; raised by re-measuring after the G5B exam-level questions were added.
+  // Area, angles, decimals, triangles, integers, interest, percentage and operations1 raised by
+  // re-measuring after the G5C exam-level questions (round two, Jan 2027).
   gr5_profitloss: 94,
-  gr5_interest: 118,
+  gr5_interest: 131,
   gr5_speed: 89,
-  gr5_angles: 121,
-  gr5_triangles: 29,
-  gr5_area: 176,
+  gr5_angles: 154,
+  gr5_triangles: 63,
+  gr5_area: 217,
   gr5_counting: 89,
   gr5_measurement: 65,
   gr5_mixed: 48,

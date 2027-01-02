@@ -10828,5 +10828,999 @@
    "Profit per cent equals 2 divided by 8 times 100 equals 25.",
    "So the profit is 25 per cent."
   ]
+ },
+ "G5C_INTEREST_001": {
+  "q": "Shreya puts 1000 rupees in a cooperative bank at 15 per cent per annum simple interest. How much will she get back after 2 years?",
+  "options": [
+   "300 rupees",
+   "1300 rupees",
+   "1150 rupees",
+   "1170 rupees"
+  ],
+  "hints": [
+   "The amount is the principal plus the interest for all 2 years.",
+   "Every 100 rupees earns 15 rupees in a year. How many hundreds are in 1000 rupees?",
+   "A similar one: 500 rupees at 4 per cent for 3 years. 5 hundreds earn 5 times 4 equals 20 rupees a year, so 60 rupees in 3 years, and the amount is 560 rupees."
+  ],
+  "steps": [
+   "Hundreds in the principal: 1000 divided by 100 equals 10.",
+   "Interest for one year equals 10 times 15 equals 150 rupees.",
+   "Interest for 2 years equals 150 times 2 equals 300 rupees.",
+   "Amount equals 1000 plus 300 equals 1300 rupees."
+  ]
+ },
+ "G5C_INTEREST_002": {
+  "q": "Aarav borrows 1000 rupees from a bank at 6 per cent per annum simple interest. What amount must he repay after 6 years?",
+  "options": [
+   "360 rupees",
+   "1060 rupees",
+   "1360 rupees",
+   "1120 rupees"
+  ],
+  "hints": [
+   "The amount is the principal plus the interest for all 6 years.",
+   "Every 100 rupees earns 6 rupees in a year. How many hundreds are in 1000 rupees?",
+   "A similar one: 500 rupees at 4 per cent for 3 years. 5 hundreds earn 5 times 4 equals 20 rupees a year, so 60 rupees in 3 years, and the amount is 560 rupees."
+  ],
+  "steps": [
+   "Hundreds in the principal: 1000 divided by 100 equals 10.",
+   "Interest for one year equals 10 times 6 equals 60 rupees.",
+   "Interest for 6 years equals 60 times 6 equals 360 rupees.",
+   "Amount equals 1000 plus 360 equals 1360 rupees."
+  ]
+ },
+ "G5C_INTEREST_003": {
+  "q": "Lakshmi deposits 5400 rupees in a cooperative bank that pays 9 per cent per annum simple interest. How much interest will she earn in 5 years?",
+  "options": [
+   "2430 rupees",
+   "7830 rupees",
+   "486 rupees",
+   "756 rupees"
+  ],
+  "hints": [
+   "Simple interest is the same every year. Find one year's interest first.",
+   "Every 100 rupees earns 9 rupees in a year. 5400 rupees is 54 hundreds.",
+   "A similar one: 600 rupees at 5 per cent for 3 years. 6 hundreds earn 6 times 5 equals 30 rupees a year, so 90 rupees in 3 years."
+  ],
+  "steps": [
+   "Hundreds in the principal: 5400 divided by 100 equals 54.",
+   "Interest for one year equals 54 times 9 equals 486 rupees.",
+   "Interest for 5 years equals 486 times 5 equals 2430 rupees.",
+   "So the interest is 2430 rupees."
+  ]
+ },
+ "G5C_INTEREST_004": {
+  "q": "A shopkeeper borrows 6300 rupees for 3 years at 7 per cent per annum simple interest. How much interest must he pay?",
+  "options": [
+   "7623 rupees",
+   "441 rupees",
+   "630 rupees",
+   "1323 rupees"
+  ],
+  "hints": [
+   "Simple interest is the same every year. Find one year's interest first.",
+   "Every 100 rupees earns 7 rupees in a year. 6300 rupees is 63 hundreds.",
+   "A similar one: 600 rupees at 5 per cent for 3 years. 6 hundreds earn 6 times 5 equals 30 rupees a year, so 90 rupees in 3 years."
+  ],
+  "steps": [
+   "Hundreds in the principal: 6300 divided by 100 equals 63.",
+   "Interest for one year equals 63 times 7 equals 441 rupees.",
+   "Interest for 3 years equals 441 times 3 equals 1323 rupees.",
+   "So the interest is 1323 rupees."
+  ]
+ },
+ "G5C_INTEREST_005": {
+  "q": "Meera keeps 9000 rupees in a post office savings scheme at 10 per cent per annum simple interest for 3 months. How much interest does she earn?",
+  "options": [
+   "225 rupees",
+   "2700 rupees",
+   "900 rupees",
+   "9225 rupees"
+  ],
+  "hints": [
+   "The rate is per annum, which means for one year. Find one year's interest, then one month's.",
+   "One year is 12 months, so one month's interest is a twelfth of one year's interest.",
+   "A similar one: 1200 rupees at 10 per cent for 3 months. One year gives 120, rupees one month 10, rupees so 3 months give 30 rupees."
+  ],
+  "steps": [
+   "Interest for one year equals 9000 times 10 divided by 100 equals 900 rupees.",
+   "Interest for one month equals 900 divided by 12 equals 75 rupees.",
+   "Interest for 3 months equals 75 times 3 equals 225 rupees.",
+   "So the interest is 225 rupees."
+  ]
+ },
+ "G5C_INTEREST_006": {
+  "q": "What is the simple interest on 10000 rupees for 8 months at 12 per cent per annum?",
+  "options": [
+   "9600 rupees",
+   "800 rupees",
+   "1200 rupees",
+   "10800 rupees"
+  ],
+  "hints": [
+   "The rate is per annum, which means for one year. Find one year's interest, then one month's.",
+   "One year is 12 months, so one month's interest is a twelfth of one year's interest.",
+   "A similar one: 1200 rupees at 10 per cent for 3 months. One year gives 120, rupees one month 10, rupees so 3 months give 30 rupees."
+  ],
+  "steps": [
+   "Interest for one year equals 10000 times 12 divided by 100 equals 1200 rupees.",
+   "Interest for one month equals 1200 divided by 12 equals 100 rupees.",
+   "Interest for 8 months equals 100 times 8 equals 800 rupees.",
+   "So the interest is 800 rupees."
+  ]
+ },
+ "G5C_INTEREST_007": {
+  "q": "Manoj deposits 1400 rupees in a bank. After 2 years he gets back 1624 rupees. What is the rate of simple interest per annum?",
+  "options": [
+   "16 per cent",
+   "58 per cent",
+   "112 per cent",
+   "8 per cent"
+  ],
+  "hints": [
+   "First find the interest: the money at the end take away the money at the start.",
+   "Share the interest over the 2 years, then share one year's interest over the hundreds in 1400 rupees.",
+   "A similar one: 2000 rupees becomes 2600 rupees in 5 years. Interest 600, rupees so 120 rupees a year. 20 hundreds earn 120, rupees so each earns 6 rupees: the rate is 6 per cent."
+  ],
+  "steps": [
+   "Interest equals 1624 minus 1400 equals 224 rupees.",
+   "Interest for one year equals 224 divided by 2 equals 112 rupees.",
+   "Hundreds in 1400 rupees: 1400 divided by 100 equals 14, and 112 divided by 14 equals 8.",
+   "So the rate is 8 per cent per annum."
+  ]
+ },
+ "G5C_INTEREST_008": {
+  "q": "Sana borrows 2200 rupees and clears the loan after 5 years by paying 2640 rupees. What rate of simple interest per annum was charged?",
+  "options": [
+   "20 per cent",
+   "24 per cent",
+   "4 per cent",
+   "88 per cent"
+  ],
+  "hints": [
+   "First find the interest: the money at the end take away the money at the start.",
+   "Share the interest over the 5 years, then share one year's interest over the hundreds in 2200 rupees.",
+   "A similar one: 2000 rupees becomes 2600 rupees in 5 years. Interest 600, rupees so 120 rupees a year. 20 hundreds earn 120, rupees so each earns 6 rupees: the rate is 6 per cent."
+  ],
+  "steps": [
+   "Interest equals 2640 minus 2200 equals 440 rupees.",
+   "Interest for one year equals 440 divided by 5 equals 88 rupees.",
+   "Hundreds in 2200 rupees: 2200 divided by 100 equals 22, and 88 divided by 22 equals 4.",
+   "So the rate is 4 per cent per annum."
+  ]
+ },
+ "G5C_INTEREST_009": {
+  "q": "In how many years will 2600 rupees amount to 4160 rupees at 10 per cent per annum simple interest?",
+  "options": [
+   "6 years",
+   "16 years",
+   "156 years",
+   "7 years"
+  ],
+  "hints": [
+   "Find the interest first, then how much interest comes in one year.",
+   "One year's interest is 10 per cent of 2600 rupees. How many of those make the whole interest?",
+   "A similar one: 1000 rupees grows to 1300 rupees at 6 per cent. Interest 300, rupees one year 60, rupees so 300 divided by 60 equals 5 years."
+  ],
+  "steps": [
+   "Interest equals 4160 minus 2600 equals 1560 rupees.",
+   "Interest for one year equals 2600 divided by 100 times 10 equals 260 rupees.",
+   "Years equals 1560 divided by 260 equals 6.",
+   "So it takes 6 years."
+  ]
+ },
+ "G5C_INTEREST_010": {
+  "q": "Sana puts 2700 rupees in a savings scheme that pays 5 per cent per annum simple interest. After how many years will it grow to 3510 rupees?",
+  "options": [
+   "26 years",
+   "6 years",
+   "162 years",
+   "7 years"
+  ],
+  "hints": [
+   "Find the interest first, then how much interest comes in one year.",
+   "One year's interest is 5 per cent of 2700 rupees. How many of those make the whole interest?",
+   "A similar one: 1000 rupees grows to 1300 rupees at 6 per cent. Interest 300, rupees one year 60, rupees so 300 divided by 60 equals 5 years."
+  ],
+  "steps": [
+   "Interest equals 3510 minus 2700 equals 810 rupees.",
+   "Interest for one year equals 2700 divided by 100 times 5 equals 135 rupees.",
+   "Years equals 810 divided by 135 equals 6.",
+   "So it takes 6 years."
+  ]
+ },
+ "G5C_INTEREST_011": {
+  "q": "Gauri deposited some money in a bank at 12 per cent per annum simple interest. After 4 years the interest was 2064 rupees. How much did she deposit?",
+  "options": [
+   "17200 rupees",
+   "6364 rupees",
+   "4300 rupees",
+   "6192 rupees"
+  ],
+  "hints": [
+   "Find one year's interest first, then think: each 100 rupees earns 12 rupees of it.",
+   "One year's interest is 2064 rupees divided by 4. How many 100 rupeess earn that much at 12 per cent?",
+   "A similar one: 240 rupees interest in 4 years at 5 per cent. One year 60 rupees; each 100 rupees earns 5, rupees so there are 12 hundreds: 1200 rupees."
+  ],
+  "steps": [
+   "Interest for one year equals 2064 divided by 4 equals 516 rupees.",
+   "Hundreds equals 516 divided by 12 equals 43, because each 100 rupees earns 12 rupees.",
+   "Principal equals 43 times 100 equals 4300 rupees.",
+   "So the sum deposited is 4300 rupees."
+  ]
+ },
+ "G5C_INTEREST_012": {
+  "q": "What sum of money earns 1875 rupees as simple interest in 5 years at 15 per cent per annum?",
+  "options": [
+   "12500 rupees",
+   "4375 rupees",
+   "5625 rupees",
+   "2500 rupees"
+  ],
+  "hints": [
+   "Find one year's interest first, then think: each 100 rupees earns 15 rupees of it.",
+   "One year's interest is 1875 rupees divided by 5. How many 100 rupeess earn that much at 15 per cent?",
+   "A similar one: 240 rupees interest in 4 years at 5 per cent. One year 60 rupees; each 100 rupees earns 5, rupees so there are 12 hundreds: 1200 rupees."
+  ],
+  "steps": [
+   "Interest for one year equals 1875 divided by 5 equals 375 rupees.",
+   "Hundreds equals 375 divided by 15 equals 25, because each 100 rupees earns 15 rupees.",
+   "Principal equals 25 times 100 equals 2500 rupees.",
+   "So the sum deposited is 2500 rupees."
+  ]
+ },
+ "G5C_INTEREST_013": {
+  "q": "Yash puts 4000 rupees in Bank A at 9 per cent per annum and 4300 rupees in Bank B at 6 per cent per annum, both at simple interest. In 4 years, how much more interest does Bank A pay than Bank B?",
+  "options": [
+   "2472 rupees",
+   "102 rupees",
+   "1440 rupees",
+   "408 rupees"
+  ],
+  "hints": [
+   "Work out each bank's interest on its own, then compare.",
+   "Bank A: 40 hundreds earn 9 rupees each a year. Bank B: 43 hundreds earn 6 rupees each a year.",
+   "A similar one: 1000 rupees at 5 per cent for 2 years earns 100 rupees; 500 rupees at 6 per cent for 2 years earns 60 rupees; the first pays 40 rupees more."
+  ],
+  "steps": [
+   "Bank A: 40 times 9 equals 360 rupees a year, so 360 times 4 equals 1440 rupees.",
+   "Bank B: 43 times 6 equals 258 rupees a year, so 258 times 4 equals 1032 rupees.",
+   "Difference equals 1440 minus 1032 equals 408 rupees.",
+   "So Bank A pays 408 rupees more."
+  ]
+ },
+ "G5C_INTEREST_014": {
+  "q": "A school keeps 4400 rupees in Bank A at 6 per cent per annum simple interest and 2700 rupees in Bank B at 5 per cent per annum simple interest. How much more interest does Bank A give than Bank B in 2 years?",
+  "options": [
+   "798 rupees",
+   "129 rupees",
+   "258 rupees",
+   "528 rupees"
+  ],
+  "hints": [
+   "Work out each bank's interest on its own, then compare.",
+   "Bank A: 44 hundreds earn 6 rupees each a year. Bank B: 27 hundreds earn 5 rupees each a year.",
+   "A similar one: 1000 rupees at 5 per cent for 2 years earns 100 rupees; 500 rupees at 6 per cent for 2 years earns 60 rupees; the first pays 40 rupees more."
+  ],
+  "steps": [
+   "Bank A: 44 times 6 equals 264 rupees a year, so 264 times 2 equals 528 rupees.",
+   "Bank B: 27 times 5 equals 135 rupees a year, so 135 times 2 equals 270 rupees.",
+   "Difference equals 528 minus 270 equals 258 rupees.",
+   "So Bank A pays 258 rupees more."
+  ]
+ },
+ "G5C_INTEREST_015": {
+  "q": "Lakshmi has 4000 rupees. She puts 1800 rupees in one bank at 8 per cent per annum and the rest in another bank at 6 per cent per annum, both at simple interest. How much interest does she earn in all in 2 years?",
+  "options": [
+   "640 rupees",
+   "552 rupees",
+   "504 rupees",
+   "276 rupees"
+  ],
+  "hints": [
+   "First find how much goes to the second bank. Then find each bank's interest on its own.",
+   "The second bank gets 4000 rupees minus 1800 rupees. Work out one year's interest in each bank.",
+   "A similar one: 3000, rupees with 1000 rupees at 5 per cent and the rest at 4 per cent for 2 years. 50 rupees and 80 rupees a year, so 260 rupees in 2 years."
+  ],
+  "steps": [
+   "Second bank equals 4000 minus 1800 equals 2200 rupees.",
+   "First bank: 1800 times 8 times 2 divided by 100 equals 288 rupees.",
+   "Second bank: 2200 times 6 times 2 divided by 100 equals 264 rupees.",
+   "Total interest equals 288 plus 264 equals 552 rupees."
+  ]
+ },
+ "G5C_PERCENTAGE_001": {
+  "q": "Gaurav buys a school bag for 800 rupees and sells it for 1200 rupees. What is his profit per cent?",
+  "options": [
+   "50 per cent",
+   "400 per cent",
+   "150 per cent",
+   "0.5 per cent"
+  ],
+  "hints": [
+   "First find the profit in rupees. Then compare it with the cost price.",
+   "1 per cent of the cost price 800 rupees is 8 rupees. How many of those make the profit?",
+   "A similar one: bought for 400 rupees and sold for 460 rupees. The profit is 60, rupees and 1 per cent of 400 rupees is 4, rupees so the profit is 60 divided by 4 equals 15 per cent."
+  ],
+  "steps": [
+   "Profit equals 1200 minus 800 equals 400 rupees.",
+   "1 per cent of the cost price equals 800 divided by 100 equals 8 rupees.",
+   "400 divided by 8 equals 50, so the profit is 50 per cent.",
+   "So the profit is 50 per cent."
+  ]
+ },
+ "G5C_PERCENTAGE_002": {
+  "q": "In a sale, a pair of shoes marked 1600 rupees is sold for 960 rupees. What is the discount per cent?",
+  "options": [
+   "640 per cent",
+   "60 per cent",
+   "40 per cent",
+   "0.4 per cent"
+  ],
+  "hints": [
+   "First find the discount in rupees. Then compare it with the marked price.",
+   "1 per cent of the marked price 1600 rupees is 16 rupees. How many of those make the discount?",
+   "A similar one: bought for 400 rupees and sold for 460 rupees. The profit is 60, rupees and 1 per cent of 400 rupees is 4, rupees so the profit is 60 divided by 4 equals 15 per cent."
+  ],
+  "steps": [
+   "Discount equals 1600 minus 960 equals 640 rupees.",
+   "1 per cent of the marked price equals 1600 divided by 100 equals 16 rupees.",
+   "640 divided by 16 equals 40, so the discount is 40 per cent.",
+   "So the discount is 40 per cent."
+  ]
+ },
+ "G5C_PERCENTAGE_003": {
+  "q": "Kavya buys a pressure cooker for 2100 rupees and sells it for 2352 rupees. What is her profit per cent?",
+  "options": [
+   "252 per cent",
+   "112 per cent",
+   "0.12 per cent",
+   "12 per cent"
+  ],
+  "hints": [
+   "First find the profit in rupees. Then compare it with the cost price.",
+   "1 per cent of the cost price 2100 rupees is 21 rupees. How many of those make the profit?",
+   "A similar one: bought for 400 rupees and sold for 460 rupees. The profit is 60, rupees and 1 per cent of 400 rupees is 4, rupees so the profit is 60 divided by 4 equals 15 per cent."
+  ],
+  "steps": [
+   "Profit equals 2352 minus 2100 equals 252 rupees.",
+   "1 per cent of the cost price equals 2100 divided by 100 equals 21 rupees.",
+   "252 divided by 21 equals 12, so the profit is 12 per cent.",
+   "So the profit is 12 per cent."
+  ]
+ },
+ "G5C_PERCENTAGE_004": {
+  "q": "In a sale, a bicycle marked 1500 rupees is sold for 1425 rupees. What is the discount per cent?",
+  "options": [
+   "75 per cent",
+   "5 per cent",
+   "95 per cent",
+   "0.05 per cent"
+  ],
+  "hints": [
+   "First find the discount in rupees. Then compare it with the marked price.",
+   "1 per cent of the marked price 1500 rupees is 15 rupees. How many of those make the discount?",
+   "A similar one: bought for 400 rupees and sold for 460 rupees. The profit is 60, rupees and 1 per cent of 400 rupees is 4, rupees so the profit is 60 divided by 4 equals 15 per cent."
+  ],
+  "steps": [
+   "Discount equals 1500 minus 1425 equals 75 rupees.",
+   "1 per cent of the marked price equals 1500 divided by 100 equals 15 rupees.",
+   "75 divided by 15 equals 5, so the discount is 5 per cent.",
+   "So the discount is 5 per cent."
+  ]
+ },
+ "G5C_PERCENTAGE_005": {
+  "q": "Zoya gets 2100 rupees for the school fair. She spends 20 per cent of it on bangles and then 30 per cent of the money left on sweets. How much money does she have left?",
+  "options": [
+   "1176 rupees",
+   "1050 rupees",
+   "1680 rupees",
+   "504 rupees"
+  ],
+  "hints": [
+   "Work in order. Each per cent belongs to the money there is at that moment.",
+   "After the first spend she has 2100 rupees minus 20 per cent of it. The 30 per cent is of that new amount.",
+   "A similar one: 1000, rupees spend 20 per cent, then 50 per cent of the rest. 20 per cent of 1000 is 200, leaving 800; half of 800 is 400, leaving 400 rupees."
+  ],
+  "steps": [
+   "First spend: 20 per cent of 2100 is 420, rupees leaving 2100 minus 420 equals 1680 rupees.",
+   "Second spend: 30 per cent of 1680 is 504 rupees.",
+   "Left equals 1680 minus 504 equals 1176 rupees.",
+   "So Zoya has 1176 rupees left."
+  ]
+ },
+ "G5C_PERCENTAGE_006": {
+  "q": "Rohan gets 2200 rupees as a birthday gift. He spends 30 per cent of it on a geometry box and then 10 per cent of the money left on some pens. How much money does he have left?",
+  "options": [
+   "1320 rupees",
+   "1540 rupees",
+   "154 rupees",
+   "1386 rupees"
+  ],
+  "hints": [
+   "Work in order. Each per cent belongs to the money there is at that moment.",
+   "After the first spend he has 2200 rupees minus 30 per cent of it. The 10 per cent is of that new amount.",
+   "A similar one: 1000, rupees spend 20 per cent, then 50 per cent of the rest. 20 per cent of 1000 is 200, leaving 800; half of 800 is 400, leaving 400 rupees."
+  ],
+  "steps": [
+   "First spend: 30 per cent of 2200 is 660, rupees leaving 2200 minus 660 equals 1540 rupees.",
+   "Second spend: 10 per cent of 1540 is 154 rupees.",
+   "Left equals 1540 minus 154 equals 1386 rupees.",
+   "So Rohan has 1386 rupees left."
+  ]
+ },
+ "G5C_PERCENTAGE_007": {
+  "q": "Pooja gets 1600 rupees for the school fair. She spends 30 per cent of it on a kite and then 25 per cent of the money left on some manjha. How much money does she have left?",
+  "options": [
+   "720 rupees",
+   "840 rupees",
+   "1120 rupees",
+   "280 rupees"
+  ],
+  "hints": [
+   "Work in order. Each per cent belongs to the money there is at that moment.",
+   "After the first spend she has 1600 rupees minus 30 per cent of it. The 25 per cent is of that new amount.",
+   "A similar one: 1000, rupees spend 20 per cent, then 50 per cent of the rest. 20 per cent of 1000 is 200, leaving 800; half of 800 is 400, leaving 400 rupees."
+  ],
+  "steps": [
+   "First spend: 30 per cent of 1600 is 480, rupees leaving 1600 minus 480 equals 1120 rupees.",
+   "Second spend: 25 per cent of 1120 is 280 rupees.",
+   "Left equals 1120 minus 280 equals 840 rupees.",
+   "So Pooja has 840 rupees left."
+  ]
+ },
+ "G5C_PERCENTAGE_008": {
+  "q": "4 per cent of the trees in a park are neem trees. If 60 trees are neem trees, how many trees in the park are there?",
+  "options": [
+   "2.4",
+   "62.5",
+   "1500",
+   "15"
+  ],
+  "hints": [
+   "The whole is 100 per cent. You know what 4 per cent of it is.",
+   "If 4 per cent is 60, find what 1 per cent is, then 100 per cent.",
+   "A similar one: 30 per cent of a number is 90. Then 1 per cent is 90 divided by 30 equals 3, and 100 per cent is 300."
+  ],
+  "steps": [
+   "4 per cent of the whole equals 60.",
+   "1 per cent equals 60 divided by 4 equals 15.",
+   "100 per cent equals 100 times 15 equals 1500.",
+   "So there are 1500 trees in the park."
+  ]
+ },
+ "G5C_PERCENTAGE_009": {
+  "q": "Exactly 1050 mangoes are ripe, and this is 75 per cent of all of them. How many mangoes in the basket are there?",
+  "options": [
+   "1400",
+   "787.5",
+   "4200",
+   "14"
+  ],
+  "hints": [
+   "The whole is 100 per cent. You know what 75 per cent of it is.",
+   "If 75 per cent is 1050, find what 1 per cent is, then 100 per cent.",
+   "A similar one: 30 per cent of a number is 90. Then 1 per cent is 90 divided by 30 equals 3, and 100 per cent is 300."
+  ],
+  "steps": [
+   "75 per cent of the whole equals 1050.",
+   "1 per cent equals 1050 divided by 75 equals 14.",
+   "100 per cent equals 100 times 14 equals 1400.",
+   "So there are 1400 mangoes in the basket."
+  ]
+ },
+ "G5C_PERCENTAGE_010": {
+  "q": "60 per cent of the trees in a park are neem trees. If 840 trees are neem trees, how many trees in the park are there?",
+  "options": [
+   "504",
+   "1400",
+   "2100",
+   "14"
+  ],
+  "hints": [
+   "The whole is 100 per cent. You know what 60 per cent of it is.",
+   "If 60 per cent is 840, find what 1 per cent is, then 100 per cent.",
+   "A similar one: 30 per cent of a number is 90. Then 1 per cent is 90 divided by 30 equals 3, and 100 per cent is 300."
+  ],
+  "steps": [
+   "60 per cent of the whole equals 840.",
+   "1 per cent equals 840 divided by 60 equals 14.",
+   "100 per cent equals 100 times 14 equals 1400.",
+   "So there are 1400 trees in the park."
+  ]
+ },
+ "G5C_PERCENTAGE_011": {
+  "q": "Simran buys 11 boxes of sparklers at 50 rupees each. The shop gives 10 per cent off the whole bill. She pays with a 1000 rupees note. How much change does she get?",
+  "options": [
+   "450 rupees",
+   "495 rupees",
+   "395 rupees",
+   "505 rupees"
+  ],
+  "hints": [
+   "Find the whole bill first, take the discount off it, then work out the change.",
+   "The bill is 11 times 50 rupees. 10 per cent of the bill comes off.",
+   "A similar one: 5 pens at 40 rupees make 200 rupees. 10 per cent off is 20, rupees so 180 rupees is paid, and a 500 rupees note gets 320 rupees back."
+  ],
+  "steps": [
+   "Bill equals 11 times 50 equals 550 rupees.",
+   "Discount: 10 per cent of 550 is 55, rupees so she pays 550 minus 55 equals 495 rupees.",
+   "Change equals 1000 minus 495 equals 505 rupees.",
+   "So she gets 505 rupees back."
+  ]
+ },
+ "G5C_PERCENTAGE_012": {
+  "q": "Farhan buys 10 kites at 40 rupees each. The shop gives 10 per cent off the whole bill. He pays with a 1000 rupees note. How much change does he get?",
+  "options": [
+   "600 rupees",
+   "360 rupees",
+   "640 rupees",
+   "560 rupees"
+  ],
+  "hints": [
+   "Find the whole bill first, take the discount off it, then work out the change.",
+   "The bill is 10 times 40 rupees. 10 per cent of the bill comes off.",
+   "A similar one: 5 pens at 40 rupees make 200 rupees. 10 per cent off is 20, rupees so 180 rupees is paid, and a 500 rupees note gets 320 rupees back."
+  ],
+  "steps": [
+   "Bill equals 10 times 40 equals 400 rupees.",
+   "Discount: 10 per cent of 400 is 40, rupees so he pays 400 minus 40 equals 360 rupees.",
+   "Change equals 1000 minus 360 equals 640 rupees.",
+   "So he gets 640 rupees back."
+  ]
+ },
+ "G5C_PERCENTAGE_013": {
+  "q": "Sameer buys 8 notebooks at 30 rupees each. The shop gives 10 per cent off the whole bill. He pays with a 2000 rupees note. How much change does he get?",
+  "options": [
+   "1760 rupees",
+   "1784 rupees",
+   "216 rupees",
+   "1736 rupees"
+  ],
+  "hints": [
+   "Find the whole bill first, take the discount off it, then work out the change.",
+   "The bill is 8 times 30 rupees. 10 per cent of the bill comes off.",
+   "A similar one: 5 pens at 40 rupees make 200 rupees. 10 per cent off is 20, rupees so 180 rupees is paid, and a 500 rupees note gets 320 rupees back."
+  ],
+  "steps": [
+   "Bill equals 8 times 30 equals 240 rupees.",
+   "Discount: 10 per cent of 240 is 24, rupees so he pays 240 minus 24 equals 216 rupees.",
+   "Change equals 2000 minus 216 equals 1784 rupees.",
+   "So he gets 1784 rupees back."
+  ]
+ },
+ "G5C_PERCENTAGE_014": {
+  "q": "There are 700 children in a school. 70 per cent of them are boys, and 40 per cent of the boys come by bus. How many boys come by bus?",
+  "options": [
+   "280",
+   "490",
+   "294",
+   "196"
+  ],
+  "hints": [
+   "Two steps: first find how many boys there are, then take the second per cent of them.",
+   "The 40 per cent is of the boys, not of all 700 children.",
+   "A similar one: 300 children, 40 per cent are girls, 50 per cent of the girls sing. Girls: 120; half of 120 is 60."
+  ],
+  "steps": [
+   "Boys: 70 per cent of 700 is 490.",
+   "Boys who come by bus: 40 per cent of 490 is 196.",
+   "So 196 boys come by bus."
+  ]
+ },
+ "G5C_PERCENTAGE_015": {
+  "q": "There are 240 children in a class. 25 per cent of them are girls, and 50 per cent of the girls play kabaddi. How many girls play kabaddi?",
+  "options": [
+   "120",
+   "60",
+   "30",
+   "180"
+  ],
+  "hints": [
+   "Two steps: first find how many girls there are, then take the second per cent of them.",
+   "The 50 per cent is of the girls, not of all 240 children.",
+   "A similar one: 300 children, 40 per cent are girls, 50 per cent of the girls sing. Girls: 120; half of 120 is 60."
+  ],
+  "steps": [
+   "Girls: 25 per cent of 240 is 60.",
+   "Girls who play kabaddi: 50 per cent of 60 is 30.",
+   "So 30 girls play kabaddi."
+  ]
+ },
+ "G5C_PERCENTAGE_016": {
+  "q": "There are 700 children in a class. 70 per cent of them are boys, and 20 per cent of the boys play chess. How many boys play chess?",
+  "options": [
+   "98",
+   "140",
+   "490",
+   "392"
+  ],
+  "hints": [
+   "Two steps: first find how many boys there are, then take the second per cent of them.",
+   "The 20 per cent is of the boys, not of all 700 children.",
+   "A similar one: 300 children, 40 per cent are girls, 50 per cent of the girls sing. Girls: 120; half of 120 is 60."
+  ],
+  "steps": [
+   "Boys: 70 per cent of 700 is 490.",
+   "Boys who play chess: 20 per cent of 490 is 98.",
+   "So 98 boys play chess."
+  ]
+ },
+ "G5C_PERCENTAGE_017": {
+  "q": "A English test has 500 marks. To pass, a child must score 40 per cent of the marks. Diya scores 184. How many more marks did she need to pass?",
+  "options": [
+   "200 marks",
+   "316 marks",
+   "384 marks",
+   "16 marks"
+  ],
+  "hints": [
+   "First work out the pass mark in marks, then compare it with Diya's score.",
+   "The pass mark is 40 per cent of 500 marks.",
+   "A similar one: a 60-mark test with a pass mark of 40 per cent needs 24 marks. A score of 17 is 7 short."
+  ],
+  "steps": [
+   "Pass mark: 40 per cent of 500 is 200.",
+   "Marks short equals 200 minus 184 equals 16.",
+   "So Diya needed 16 marks more."
+  ]
+ },
+ "G5C_PERCENTAGE_018": {
+  "q": "The pass mark in a maths exam is 25 per cent of 300 marks. Ananya got 72 marks. By how many marks did she miss the pass mark?",
+  "options": [
+   "75 marks",
+   "228 marks",
+   "3 marks",
+   "147 marks"
+  ],
+  "hints": [
+   "First work out the pass mark in marks, then compare it with Ananya's score.",
+   "The pass mark is 25 per cent of 300 marks.",
+   "A similar one: a 60-mark test with a pass mark of 40 per cent needs 24 marks. A score of 17 is 7 short."
+  ],
+  "steps": [
+   "Pass mark: 25 per cent of 300 is 75.",
+   "Marks short equals 75 minus 72 equals 3.",
+   "So Ananya needed 3 marks more."
+  ]
+ },
+ "G5C_PERCENTAGE_019": {
+  "q": "The population of a village is 11200. In one year it grows by 20 per cent, and then 110 people move away to the city. What is the population now?",
+  "options": [
+   "13330",
+   "13440",
+   "8850",
+   "13308"
+  ],
+  "hints": [
+   "Two changes, one after the other: first the per cent change, then the people who left.",
+   "20 per cent of 11200 is the change in the first year.",
+   "A similar one: 5000 people, up 10 per cent, then 300 leave. 10 per cent of 5000 is 500, so 5500, then 5200."
+  ],
+  "steps": [
+   "20 per cent of 11200 is 2240.",
+   "After the change: 11200 plus 2240 equals 13440.",
+   "Then: 13440 minus 110 equals 13330.",
+   "So the population is now 13330."
+  ]
+ },
+ "G5C_PERCENTAGE_020": {
+  "q": "A town had 11000 people. During a dry year the population fell by 20 per cent. The next year 150 people came to live there. What is the population now?",
+  "options": [
+   "8800",
+   "8950",
+   "13350",
+   "8650"
+  ],
+  "hints": [
+   "Two changes, one after the other: first the per cent change, then the people who came.",
+   "20 per cent of 11000 is the change in the first year.",
+   "A similar one: 5000 people, up 10 per cent, then 300 leave. 10 per cent of 5000 is 500, so 5500, then 5200."
+  ],
+  "steps": [
+   "20 per cent of 11000 is 2200.",
+   "After the change: 11000 minus 2200 equals 8800.",
+   "Then: 8800 plus 150 equals 8950.",
+   "So the population is now 8950."
+  ]
+ },
+ "G5C_PERCENTAGE_021": {
+  "q": "Sana gets 1000 rupees as Pongal gift money. She spends 20 per cent of it on a book and then 50 per cent of the money left on some colour pencils. Then she pays 150 rupees for a gift for a friend. How much money does she have left?",
+  "options": [
+   "150 rupees",
+   "250 rupees",
+   "650 rupees",
+   "400 rupees"
+  ],
+  "hints": [
+   "Work in order. Each per cent belongs to the money there is at that moment.",
+   "After the first spend she has 1000 rupees minus 20 per cent of it. The 50 per cent is of that new amount.",
+   "A similar one: 1000, rupees spend 20 per cent, then 50 per cent of the rest. 20 per cent of 1000 is 200, leaving 800; half of 800 is 400, leaving 400 rupees."
+  ],
+  "steps": [
+   "First spend: 20 per cent of 1000 is 200, rupees leaving 1000 minus 200 equals 800 rupees.",
+   "Second spend: 50 per cent of 800 is 400 rupees.",
+   "Left equals 800 minus 400 equals 400 rupees.",
+   "After the 150 rupees: 400 minus 150 equals 250 rupees.",
+   "So Sana has 250 rupees left."
+  ]
+ },
+ "G5C_PERCENTAGE_022": {
+  "q": "Rohan gets 5100 rupees from selling rakhis. He spends 40 per cent of it on a storybook and then 10 per cent of the money left on a puzzle. Then he pays 150 rupees for a gift for a friend. How much money does he have left?",
+  "options": [
+   "2400 rupees",
+   "2910 rupees",
+   "2604 rupees",
+   "306 rupees"
+  ],
+  "hints": [
+   "Work in order. Each per cent belongs to the money there is at that moment.",
+   "After the first spend he has 5100 rupees minus 40 per cent of it. The 10 per cent is of that new amount.",
+   "A similar one: 1000, rupees spend 20 per cent, then 50 per cent of the rest. 20 per cent of 1000 is 200, leaving 800; half of 800 is 400, leaving 400 rupees."
+  ],
+  "steps": [
+   "First spend: 40 per cent of 5100 is 2040, rupees leaving 5100 minus 2040 equals 3060 rupees.",
+   "Second spend: 10 per cent of 3060 is 306 rupees.",
+   "Left equals 3060 minus 306 equals 2754 rupees.",
+   "After the 150 rupees: 2754 minus 150 equals 2604 rupees.",
+   "So Rohan has 2604 rupees left."
+  ]
+ },
+ "G5C_PERCENTAGE_023": {
+  "q": "A shopkeeper sells a bicycle for 6820 rupees and makes a profit of 10 per cent on what it cost her. What was the cost price?",
+  "options": [
+   "6138 rupees",
+   "68200 rupees",
+   "7502 rupees",
+   "6200 rupees"
+  ],
+  "hints": [
+   "Call the cost price 100 per cent. Then 6820 rupees is 110 per cent of it, not 100 per cent.",
+   "110 per cent is 11 pieces of 10 per cent. Find one piece from 6820, rupees then take 10 pieces.",
+   "A similar one: after a 20 per cent rise a price is 360 rupees. That is 120 per cent equals 6 pieces of 20 per cent, so one piece is 60 rupees and the old price is 5 times 60 equals 300 rupees."
+  ],
+  "steps": [
+   "Cost price equals 100 per cent, so the selling price equals 100 per cent plus 10 per cent equals 110 per cent.",
+   "110 per cent equals 11 times 10 per cent, so one piece equals 6820 divided by 11 equals 620 rupees.",
+   "100 per cent equals 10 times 10 per cent, so cost price equals 10 times 620 equals 6200 rupees.",
+   "So the cost price was 6200 rupees."
+  ]
+ },
+ "G5C_PERCENTAGE_024": {
+  "q": "In a sale a water bottle has 25 per cent taken off its price. It now costs 3600 rupees. What was its price before the sale?",
+  "options": [
+   "4800 rupees",
+   "4500 rupees",
+   "14400 rupees",
+   "2700 rupees"
+  ],
+  "hints": [
+   "Call the price before the sale 100 per cent. Then 3600 rupees is 75 per cent of it, not 100 per cent.",
+   "75 per cent is 3 pieces of 25 per cent. Find one piece from 3600, rupees then take 4 pieces.",
+   "A similar one: after a 20 per cent rise a price is 360 rupees. That is 120 per cent equals 6 pieces of 20 per cent, so one piece is 60 rupees and the old price is 5 times 60 equals 300 rupees."
+  ],
+  "steps": [
+   "Old price equals 100 per cent, so the sale price equals 100 per cent minus 25 per cent equals 75 per cent.",
+   "75 per cent equals 3 times 25 per cent, so one piece equals 3600 divided by 3 equals 1200 rupees.",
+   "100 per cent equals 4 times 25 per cent, so old price equals 4 times 1200 equals 4800 rupees.",
+   "So the price before the sale was 4800 rupees."
+  ]
+ },
+ "G5C_PERCENTAGE_025": {
+  "q": "A shopkeeper sells a school bag for 7350 rupees and makes a profit of 40 per cent on what it cost him. What was the cost price?",
+  "options": [
+   "5250 rupees",
+   "4410 rupees",
+   "18375 rupees",
+   "10290 rupees"
+  ],
+  "hints": [
+   "Call the cost price 100 per cent. Then 7350 rupees is 140 per cent of it, not 100 per cent.",
+   "140 per cent is 7 pieces of 20 per cent. Find one piece from 7350, rupees then take 5 pieces.",
+   "A similar one: after a 20 per cent rise a price is 360 rupees. That is 120 per cent equals 6 pieces of 20 per cent, so one piece is 60 rupees and the old price is 5 times 60 equals 300 rupees."
+  ],
+  "steps": [
+   "Cost price equals 100 per cent, so the selling price equals 100 per cent plus 40 per cent equals 140 per cent.",
+   "140 per cent equals 7 times 20 per cent, so one piece equals 7350 divided by 7 equals 1050 rupees.",
+   "100 per cent equals 5 times 20 per cent, so cost price equals 5 times 1050 equals 5250 rupees.",
+   "So the cost price was 5250 rupees."
+  ]
+ },
+ "G5C_PERCENTAGE_026": {
+  "q": "A shopkeeper marks a ceiling fan 20 per cent above its cost price of 1000 rupees. In a sale he gives 10 per cent off the marked price. What is the sale price?",
+  "options": [
+   "1100 rupees",
+   "1200 rupees",
+   "1080 rupees",
+   "900 rupees"
+  ],
+  "hints": [
+   "Two changes, one after the other. The second per cent is of the price after the first change.",
+   "First find the marked price: 1000 rupees plus 20 per cent of it. Then take 10 per cent of that new price off.",
+   "A similar one: 500 rupees raised by 20 per cent is 600 rupees; 10 per cent off 600 rupees is 60, rupees so 540, rupees not 550 rupees."
+  ],
+  "steps": [
+   "Rise: 20 per cent of 1000 is 200, rupees so the marked price equals 1000 plus 200 equals 1200 rupees.",
+   "Cut: 10 per cent of 1200 is 120 rupees.",
+   "Sale price equals 1200 minus 120 equals 1080 rupees.",
+   "So the sale price is 1080 rupees."
+  ]
+ },
+ "G5C_PERCENTAGE_027": {
+  "q": "The price of a cricket bat was 5300 rupees. It was raised by 10 per cent, and later the new price was cut by 20 per cent. What is the final price?",
+  "options": [
+   "4770 rupees",
+   "4664 rupees",
+   "5830 rupees",
+   "4240 rupees"
+  ],
+  "hints": [
+   "Two changes, one after the other. The second per cent is of the price after the first change.",
+   "First find the new price: 5300 rupees plus 10 per cent of it. Then take 20 per cent of that new price off.",
+   "A similar one: 500 rupees raised by 20 per cent is 600 rupees; 10 per cent off 600 rupees is 60, rupees so 540, rupees not 550 rupees."
+  ],
+  "steps": [
+   "Rise: 10 per cent of 5300 is 530, rupees so the new price equals 5300 plus 530 equals 5830 rupees.",
+   "Cut: 20 per cent of 5830 is 1166 rupees.",
+   "Final price equals 5830 minus 1166 equals 4664 rupees.",
+   "So the final price is 4664 rupees."
+  ]
+ },
+ "G5C_PERCENTAGE_028": {
+  "q": "A shopkeeper marks a cricket bat 50 per cent above its cost price of 1400 rupees. In a sale he gives 20 per cent off the marked price. What is the sale price?",
+  "options": [
+   "1820 rupees",
+   "2100 rupees",
+   "1120 rupees",
+   "1680 rupees"
+  ],
+  "hints": [
+   "Two changes, one after the other. The second per cent is of the price after the first change.",
+   "First find the marked price: 1400 rupees plus 50 per cent of it. Then take 20 per cent of that new price off.",
+   "A similar one: 500 rupees raised by 20 per cent is 600 rupees; 10 per cent off 600 rupees is 60, rupees so 540, rupees not 550 rupees."
+  ],
+  "steps": [
+   "Rise: 50 per cent of 1400 is 700, rupees so the marked price equals 1400 plus 700 equals 2100 rupees.",
+   "Cut: 20 per cent of 2100 is 420 rupees.",
+   "Sale price equals 2100 minus 420 equals 1680 rupees.",
+   "So the sale price is 1680 rupees."
+  ]
+ },
+ "G5C_PERCENTAGE_029": {
+  "q": "In a class, 60 per cent of the children are girls, and 40 per cent of the girls learn dance. What per cent of all the children are girls who learn dance?",
+  "options": [
+   "40 per cent",
+   "24 per cent",
+   "20 per cent",
+   "60 per cent"
+  ],
+  "hints": [
+   "No number of children is given, so pick an easy one: say there are 100 children.",
+   "Out of 100 children, 60 are girls. Now find 40 per cent of those 60.",
+   "A similar one: 60 per cent are boys and 50 per cent of the boys cycle. Of 100 children, 60 are boys and 30 cycle: 30 per cent."
+  ],
+  "steps": [
+   "Say there are 100 children: 60 per cent of 100 is 60 girls.",
+   "40 per cent of 60 is 24.",
+   "24 out of 100 is 24 per cent.",
+   "So 24 per cent of all the children are girls who learn dance."
+  ]
+ },
+ "G5C_PERCENTAGE_030": {
+  "q": "40 per cent of the children in a class are girls. Of these girls, 25 per cent play kabaddi. What per cent of all the children in the class are girls who play kabaddi?",
+  "options": [
+   "25 per cent",
+   "15 per cent",
+   "10 per cent",
+   "40 per cent"
+  ],
+  "hints": [
+   "No number of children is given, so pick an easy one: say there are 100 children.",
+   "Out of 100 children, 40 are girls. Now find 25 per cent of those 40.",
+   "A similar one: 60 per cent are boys and 50 per cent of the boys cycle. Of 100 children, 60 are boys and 30 cycle: 30 per cent."
+  ],
+  "steps": [
+   "Say there are 100 children: 40 per cent of 100 is 40 girls.",
+   "25 per cent of 40 is 10.",
+   "10 out of 100 is 10 per cent.",
+   "So 10 per cent of all the children are girls who play kabaddi."
+  ]
+ },
+ "G5C_PERCENTAGE_031": {
+  "q": "To pass an exam, a child needs 30 per cent of the total marks. Farhan scored 150 marks and was 15 marks short of passing. What are the total marks?",
+  "options": [
+   "500",
+   "450",
+   "165",
+   "550"
+  ],
+  "hints": [
+   "Being 15 marks short means the pass mark is 15 marks more than Farhan's score.",
+   "The pass mark is 30 per cent of the total. Find 1 per cent, then 100 per cent.",
+   "A similar one: pass at 40 per cent, scored 70, short by 10. The pass mark 80 is 40 per cent, so 1 per cent is 2 and the total is 200."
+  ],
+  "steps": [
+   "Pass mark equals 150 plus 15 equals 165.",
+   "30 per cent of the total equals 165, so 1 per cent equals 165 divided by 30 equals 5.5.",
+   "Total equals 100 times 5.5 equals 550.",
+   "So the total is 550 marks."
+  ]
+ },
+ "G5C_PERCENTAGE_032": {
+  "q": "Priya got 537 marks in a test and missed the pass mark by 33 marks. The pass mark is 60 per cent of the total. What is the total number of marks?",
+  "options": [
+   "950",
+   "895",
+   "840",
+   "570"
+  ],
+  "hints": [
+   "Being 33 marks short means the pass mark is 33 marks more than Priya's score.",
+   "The pass mark is 60 per cent of the total. Find 1 per cent, then 100 per cent.",
+   "A similar one: pass at 40 per cent, scored 70, short by 10. The pass mark 80 is 40 per cent, so 1 per cent is 2 and the total is 200."
+  ],
+  "steps": [
+   "Pass mark equals 537 plus 33 equals 570.",
+   "60 per cent of the total equals 570, so 1 per cent equals 570 divided by 60 equals 9.5.",
+   "Total equals 100 times 9.5 equals 950.",
+   "So the total is 950 marks."
+  ]
+ },
+ "G5C_PERCENTAGE_033": {
+  "q": "Tejas earns from a stall 160 rupees and Tanvi earns from a stall 200 rupees. By what per cent is Tejas's amount less than Tanvi's?",
+  "options": [
+   "25 per cent",
+   "40 per cent",
+   "20 per cent",
+   "80 per cent"
+  ],
+  "hints": [
+   "Find the gap in rupees. Then ask: more or less than whose amount? That amount is the 100 per cent.",
+   "Compare the gap with Tanvi's 200 rupees.",
+   "A similar one: 60 rupees and 90 rupees. The gap is 30 rupees. Compared with 60 rupees that is half, so 90 rupees is 50 per cent more than 60 rupees."
+  ],
+  "steps": [
+   "Gap equals 200 minus 160 equals 40 rupees.",
+   "Compare with 200 rupees: 40 divided by 200 times 100 equals 20.",
+   "So Tejas's amount is 20 per cent less."
+  ]
+ },
+ "G5C_PERCENTAGE_034": {
+  "q": "Rohan collects for charity 600 rupees and Arjun collects for charity 750 rupees. By what per cent is Arjun's amount more than Rohan's?",
+  "options": [
+   "20 per cent",
+   "150 per cent",
+   "125 per cent",
+   "25 per cent"
+  ],
+  "hints": [
+   "Find the gap in rupees. Then ask: more or less than whose amount? That amount is the 100 per cent.",
+   "Compare the gap with Rohan's 600 rupees.",
+   "A similar one: 60 rupees and 90 rupees. The gap is 30 rupees. Compared with 60 rupees that is half, so 90 rupees is 50 per cent more than 60 rupees."
+  ],
+  "steps": [
+   "Gap equals 750 minus 600 equals 150 rupees.",
+   "Compare with 600 rupees: 150 divided by 600 times 100 equals 25.",
+   "So Arjun's amount is 25 per cent more."
+  ]
+ },
+ "G5C_PERCENTAGE_035": {
+  "q": "Anjali saves 240 rupees and Manoj saves 300 rupees. By what per cent is Anjali's amount less than Manoj's?",
+  "options": [
+   "25 per cent",
+   "20 per cent",
+   "60 per cent",
+   "80 per cent"
+  ],
+  "hints": [
+   "Find the gap in rupees. Then ask: more or less than whose amount? That amount is the 100 per cent.",
+   "Compare the gap with Manoj's 300 rupees.",
+   "A similar one: 60 rupees and 90 rupees. The gap is 30 rupees. Compared with 60 rupees that is half, so 90 rupees is 50 per cent more than 60 rupees."
+  ],
+  "steps": [
+   "Gap equals 300 minus 240 equals 60 rupees.",
+   "Compare with 300 rupees: 60 divided by 300 times 100 equals 20.",
+   "So Anjali's amount is 20 per cent less."
+  ]
  }
 }

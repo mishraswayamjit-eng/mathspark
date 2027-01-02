@@ -135,6 +135,12 @@ function independentProblems(m: Made): string[] {
         if (rowNum(R(f.a)) - rowNum(R(f.b)) !== rowNum(R(f.result))) bad.push('difference');
         break;
       }
+      case 'sum': {
+        // Column addition (the board's first shape; new lessons with it came with G5C, Jan 2027).
+        const total = f.rows.reduce((acc, id) => acc + rowNum(R(id)), ZERO);
+        if (f.rows.length < 2 || total !== rowNum(R(f.result))) bad.push(`sum ${f.rows.map((id) => R(id).value).join(' + ')} ≠ ${R(f.result).value}`);
+        break;
+      }
       case 'slide': {
         const from = rowNum(R(f.from)), to = rowNum(R(f.to));
         const ok = f.by >= 0 ? from * pow10(f.by) === to : to * pow10(-f.by) === from;
@@ -203,7 +209,8 @@ function independentProblems(m: Made): string[] {
   // The answer.
   const ans = R(s.answer.row);
   if (textNum(s.answer.value) !== rowNum(ans)) bad.push('the answer is not its row');
-  const k = textNum(m.keyed);
+  // A keyed answer may carry a plain unit ("1.25 hours", "26.9 m", "4.405 kg"; G5C, Jan 2027).
+  const k = textNum(m.keyed.replace(/\s+(?:hours?|m|cm|km|kg|g|litres?|ml)$/, ''));
   if (s.ends === 'answer') {
     if (k === null || k !== rowNum(ans)) bad.push(`answer ${s.answer.value} is not the keyed ${m.keyed}`);
   } else {

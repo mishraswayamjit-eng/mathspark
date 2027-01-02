@@ -359,8 +359,8 @@ const twoNums = (text: string) => Array.from(text.matchAll(/(\d+(?:\.\d+)?)/g)).
 function expectedFrom(kind: string, text: string, options: string[], keyed: string): number | null {
   const t = text.replace(/\s+/g, ' ');
   switch (kind) {
-    case 'squareBack': { const p = after(t, /perimeter of (?:a |the )?square is (\d+(?:\.\d+)?)/i); return p === null ? null : (p / 4) ** 2; }
-    case 'squareTrial': { const a = after(t, /area of a square is (\d+(?:\.\d+)?)/i); return a === null ? null : 4 * Math.sqrt(a); }
+    case 'squareBack': { const p = after(t, /perimeter of (?:a |the )?square(?: courtyard| playground| plot| garden| park| field)? is (\d+(?:\.\d+)?)/i); return p === null ? null : (p / 4) ** 2; }
+    case 'squareTrial': { const a = after(t, /area of a square(?: courtyard| playground| plot| garden| park| field)? is (\d+(?:\.\d+)?)/i); return a === null ? null : 4 * Math.sqrt(a); }
     case 'regular': {
       const n = /regular (pentagon|hexagon|octagon)/i.exec(t);
       if (!n) return null;
@@ -369,8 +369,9 @@ function expectedFrom(kind: string, text: string, options: string[], keyed: stri
       return per !== null ? per / SIDES[n[1].toLowerCase()] : side !== null ? side * SIDES[n[1].toLowerCase()] : null;
     }
     case 'diffRect': {
-      const per = after(t, /perimeter of a rectangle is (\d+(?:\.\d+)?)/i);
-      const d = after(t, /(\d+(?:\.\d+)?) cm\.? (?:less|greater|bigger|more)/i);
+      // G5C (Jan 2027): "the perimeter of a rectangular field is 132 m, and its length is 6 m more".
+      const per = after(t, /perimeter of a rectangle is (\d+(?:\.\d+)?)/i) ?? after(t, /perimeter of a rectangular (?:field|tile|plot|garden|park) is (\d+(?:\.\d+)?)/i);
+      const d = after(t, /(\d+(?:\.\d+)?) (?:cm|m)\.? (?:less|greater|bigger|more)/i);
       if (per === null || d === null) return null;
       const b = (per / 2 - d) / 2;
       return b * (b + d);
@@ -398,9 +399,10 @@ function expectedFrom(kind: string, text: string, options: string[], keyed: stri
       return /find it'?s base/i.test(t) && h !== null ? (2 * area) / h : /find its height/i.test(t) && b !== null ? (2 * area) / b : null;
     }
     case 'suppPart': {
-      const s = after(t, /sum of two angles is (\d+)/i);
-      const k = after(t, /one of the angle is (\d+)/i);
-      if (s === null || k === null || !/supplementary angle of the smaller/i.test(t)) return null;
+      // Also "Two angles add up to 160°. One of them is 85°. ... the supplement of the smaller angle" (G5C).
+      const s = after(t, /sum of two angles is (\d+)/i) ?? after(t, /two angles add up to (\d+)/i);
+      const k = after(t, /one of the angle is (\d+)/i) ?? after(t, /one of them is (\d+)/i);
+      if (s === null || k === null || !/supplementary angle of the smaller|supplement of the smaller angle/i.test(t)) return null;
       return 180 - Math.min(k, s - k);
     }
     case 'parallel': { const p = after(t, /add up to (\d+)°/); return p === null || !/parallel/.test(t) || !/obtuse/.test(t) ? null : 180 - p / 2; }

@@ -8437,5 +8437,2865 @@
    "Area equals 51 times 17 equals 867 square metres.",
    "So the area is 867 square metres."
   ]
+ },
+ "G5C_ANGLES_001": {
+  "q": "Three angles sit next to each other on a straight line, sharing one corner point. They are x degrees, 2x degrees and 60 degrees. What is the value of x?",
+  "options": [
+   "40",
+   "60",
+   "100",
+   "80"
+  ],
+  "hints": [
+   "Angles side by side on a straight line add up to 180 degrees.",
+   "Add the angles as they are written, then put the x's together and the plain numbers together.",
+   "A similar one: angles of x, 2x and 30 degrees on a line give 3x plus 30 equals 180, so 3x equals 150 and x equals 50."
+  ],
+  "steps": [
+   "Angles on a straight line: x plus 2x plus 60 equals 180.",
+   "Put like parts together: 3x plus 60 equals 180.",
+   "3x equals 180 minus 60 equals 120.",
+   "x equals 120 divided by 3 equals 40.",
+   "So x equals 40."
+  ]
+ },
+ "G5C_ANGLES_002": {
+  "q": "Three angles lie side by side along a straight line. They are x degrees, x plus 35 degrees and 25 degrees. What is the value of x?",
+  "options": [
+   "120",
+   "77.5",
+   "150",
+   "60"
+  ],
+  "hints": [
+   "Angles side by side on a straight line add up to 180 degrees.",
+   "Add the angles as they are written, then put the x's together and the plain numbers together.",
+   "A similar one: angles of x, 2x and 30 degrees on a line give 3x plus 30 equals 180, so 3x equals 150 and x equals 50."
+  ],
+  "steps": [
+   "Angles on a straight line: x plus x plus 35 plus 25 equals 180.",
+   "Put like parts together: 2x plus 60 equals 180.",
+   "2x equals 180 minus 60 equals 120.",
+   "x equals 120 divided by 2 equals 60.",
+   "So x equals 60."
+  ]
+ },
+ "G5C_ANGLES_003": {
+  "q": "Three angles lie side by side along a straight line. They are x degrees, 4x degrees and 60 degrees. What is the value of x?",
+  "options": [
+   "30",
+   "60",
+   "24",
+   "36"
+  ],
+  "hints": [
+   "Angles side by side on a straight line add up to 180 degrees.",
+   "Add the angles as they are written, then put the x's together and the plain numbers together.",
+   "A similar one: angles of x, 2x and 30 degrees on a line give 3x plus 30 equals 180, so 3x equals 150 and x equals 50."
+  ],
+  "steps": [
+   "Angles on a straight line: x plus 4x plus 60 equals 180.",
+   "Put like parts together: 5x plus 60 equals 180.",
+   "5x equals 180 minus 60 equals 120.",
+   "x equals 120 divided by 5 equals 24.",
+   "So x equals 24."
+  ]
+ },
+ "G5C_ANGLES_004": {
+  "q": "Three angles lie side by side along a straight line. They are x degrees, x plus 15 degrees and 55 degrees. What is the value of x?",
+  "options": [
+   "110",
+   "55",
+   "62.5",
+   "145"
+  ],
+  "hints": [
+   "Angles side by side on a straight line add up to 180 degrees.",
+   "Add the angles as they are written, then put the x's together and the plain numbers together.",
+   "A similar one: angles of x, 2x and 30 degrees on a line give 3x plus 30 equals 180, so 3x equals 150 and x equals 50."
+  ],
+  "steps": [
+   "Angles on a straight line: x plus x plus 15 plus 55 equals 180.",
+   "Put like parts together: 2x plus 70 equals 180.",
+   "2x equals 180 minus 70 equals 110.",
+   "x equals 110 divided by 2 equals 55.",
+   "So x equals 55."
+  ]
+ },
+ "G5C_ANGLES_005": {
+  "q": "Four angles meet at a point, filling the whole turn. They are x degrees, 2x degrees, 3x degrees and 120 degrees. What is the value of x?",
+  "options": [
+   "10",
+   "48",
+   "40",
+   "60"
+  ],
+  "hints": [
+   "Angles all the way round a point add up to 360 degrees.",
+   "Add all the angles, put the x's together and the plain numbers together, and make it equal 360.",
+   "A similar one: angles of x, 2x, 3x and 60 degrees round a point give 6x plus 60 equals 360, so 6x equals 300 and x equals 50."
+  ],
+  "steps": [
+   "Round a point: x plus 2x plus 3x plus 120 equals 360.",
+   "Put like parts together: 6x plus 120 equals 360.",
+   "6x equals 360 minus 120 equals 240.",
+   "x equals 240 divided by 6 equals 40."
+  ]
+ },
+ "G5C_ANGLES_006": {
+  "q": "Four angles meet at a point, filling the whole turn. They are x degrees, x plus 10 degrees, 80 degrees and 50 degrees. What is the value of x?",
+  "options": [
+   "110",
+   "20",
+   "220",
+   "115"
+  ],
+  "hints": [
+   "Angles all the way round a point add up to 360 degrees.",
+   "Add all the angles, put the x's together and the plain numbers together, and make it equal 360.",
+   "A similar one: angles of x, 2x, 3x and 60 degrees round a point give 6x plus 60 equals 360, so 6x equals 300 and x equals 50."
+  ],
+  "steps": [
+   "Round a point: x plus x plus 10 plus 80 plus 50 equals 360.",
+   "Put like parts together: 2x plus 140 equals 360.",
+   "2x equals 360 minus 140 equals 220.",
+   "x equals 220 divided by 2 equals 110."
+  ]
+ },
+ "G5C_ANGLES_007": {
+  "q": "Four angles meet at a point, filling the whole turn. They are x degrees, 3x degrees, 4x degrees and 80 degrees. What is the value of x?",
+  "options": [
+   "12.5",
+   "40",
+   "45",
+   "35"
+  ],
+  "hints": [
+   "Angles all the way round a point add up to 360 degrees.",
+   "Add all the angles, put the x's together and the plain numbers together, and make it equal 360.",
+   "A similar one: angles of x, 2x, 3x and 60 degrees round a point give 6x plus 60 equals 360, so 6x equals 300 and x equals 50."
+  ],
+  "steps": [
+   "Round a point: x plus 3x plus 4x plus 80 equals 360.",
+   "Put like parts together: 8x plus 80 equals 360.",
+   "8x equals 360 minus 80 equals 280.",
+   "x equals 280 divided by 8 equals 35."
+  ]
+ },
+ "G5C_ANGLES_008": {
+  "q": "Two straight lines cross each other. Two vertically opposite angles are 4x plus 10 degrees and 2x plus 80 degrees. What is the value of x?",
+  "options": [
+   "15",
+   "35",
+   "45",
+   "17.5"
+  ],
+  "hints": [
+   "When two straight lines cross, the angles straight across from each other are equal.",
+   "Write 4x plus 10 equals 2x plus 80, then take 2x from both sides.",
+   "A similar one: 3x plus 10 equals x plus 50 gives 2x plus 10 equals 50, so 2x equals 40 and x equals 20."
+  ],
+  "steps": [
+   "Vertically opposite angles are equal: 4x plus 10 equals 2x plus 80.",
+   "Take 2x from both sides: 2x plus 10 equals 80.",
+   "2x equals 80 minus 10 equals 70.",
+   "x equals 70 divided by 2 equals 35."
+  ]
+ },
+ "G5C_ANGLES_009": {
+  "q": "Two straight lines cross each other. Two vertically opposite angles are 2x plus 15 degrees and x plus 60 degrees. What is the value of x?",
+  "options": [
+   "35",
+   "75",
+   "45",
+   "22.5"
+  ],
+  "hints": [
+   "When two straight lines cross, the angles straight across from each other are equal.",
+   "Write 2x plus 15 equals x plus 60, then take x from both sides.",
+   "A similar one: 3x plus 10 equals x plus 50 gives 2x plus 10 equals 50, so 2x equals 40 and x equals 20."
+  ],
+  "steps": [
+   "Vertically opposite angles are equal: 2x plus 15 equals x plus 60.",
+   "Take x from both sides: x plus 15 equals 60.",
+   "x equals 60 minus 15 equals 45.",
+   "So x equals 45."
+  ]
+ },
+ "G5C_ANGLES_010": {
+  "q": "Two straight lines cross each other. Two vertically opposite angles are 3x plus 5 degrees and 2x plus 50 degrees. What is the value of x?",
+  "options": [
+   "25",
+   "45",
+   "55",
+   "15"
+  ],
+  "hints": [
+   "When two straight lines cross, the angles straight across from each other are equal.",
+   "Write 3x plus 5 equals 2x plus 50, then take 2x from both sides.",
+   "A similar one: 3x plus 10 equals x plus 50 gives 2x plus 10 equals 50, so 2x equals 40 and x equals 20."
+  ],
+  "steps": [
+   "Vertically opposite angles are equal: 3x plus 5 equals 2x plus 50.",
+   "Take 2x from both sides: x plus 5 equals 50.",
+   "x equals 50 minus 5 equals 45.",
+   "So x equals 45."
+  ]
+ },
+ "G5C_ANGLES_011": {
+  "q": "What is the supplement of the complement of 64 degrees?",
+  "options": [
+   "154 degrees",
+   "26 degrees",
+   "116 degrees",
+   "334 degrees"
+  ],
+  "hints": [
+   "Work from the inside: first the complement of 64 degrees, then the supplement of that.",
+   "Complements add up to 90 degrees; supplements add up to 180 degrees.",
+   "A similar one: the complement of 35 degrees is 55 degrees, and the supplement of 55 degrees is 125 degrees."
+  ],
+  "steps": [
+   "The complement of 64 degrees is 90 minus 64 equals 26 degrees.",
+   "The supplement of 26 degrees is 180 minus 26 equals 154 degrees.",
+   "So the answer is 154 degrees."
+  ]
+ },
+ "G5C_ANGLES_012": {
+  "q": "What is the complement of the supplement of 165 degrees?",
+  "options": [
+   "15 degrees",
+   "105 degrees",
+   "165 degrees",
+   "75 degrees"
+  ],
+  "hints": [
+   "Work from the inside: first the supplement of 165 degrees, then the complement of that.",
+   "Supplements add up to 180 degrees; complements add up to 90 degrees.",
+   "A similar one: the supplement of 130 degrees is 50 degrees, and the complement of 50 degrees is 40 degrees."
+  ],
+  "steps": [
+   "The supplement of 165 degrees is 180 minus 165 equals 15 degrees.",
+   "The complement of 15 degrees is 90 minus 15 equals 75 degrees.",
+   "So the answer is 75 degrees."
+  ]
+ },
+ "G5C_ANGLES_013": {
+  "q": "Two angles add up to 160 degrees. One of them is 85 degrees. What is the supplement of the smaller angle?",
+  "options": [
+   "75 degrees",
+   "95 degrees",
+   "105 degrees",
+   "15 degrees"
+  ],
+  "hints": [
+   "Two jobs: find the other angle first, then its supplement.",
+   "The other angle is 160 minus 85. A supplement adds up to 180 degrees with its angle.",
+   "A similar one: two angles make 150 degrees and one is 90 degrees. The other is 60 degrees, and its supplement is 120 degrees."
+  ],
+  "steps": [
+   "The other angle equals 160 minus 85 equals 75 degrees, the smaller one.",
+   "Its supplement equals 180 minus 75 equals 105 degrees.",
+   "So the supplement of the smaller angle is 105 degrees."
+  ]
+ },
+ "G5C_ANGLES_014": {
+  "q": "What is the supplement of the complement of 13 degrees?",
+  "options": [
+   "77 degrees",
+   "167 degrees",
+   "283 degrees",
+   "103 degrees"
+  ],
+  "hints": [
+   "Work from the inside: first the complement of 13 degrees, then the supplement of that.",
+   "Complements add up to 90 degrees; supplements add up to 180 degrees.",
+   "A similar one: the complement of 35 degrees is 55 degrees, and the supplement of 55 degrees is 125 degrees."
+  ],
+  "steps": [
+   "The complement of 13 degrees is 90 minus 13 equals 77 degrees.",
+   "The supplement of 77 degrees is 180 minus 77 equals 103 degrees.",
+   "So the answer is 103 degrees."
+  ]
+ },
+ "G5C_ANGLES_015": {
+  "q": "Two parallel lines are crossed by a third straight line. Two alternate angles between the parallel lines are 2x minus 5 degrees and x plus 50 degrees. What is the value of x?",
+  "options": [
+   "45",
+   "55",
+   "27.5",
+   "105"
+  ],
+  "hints": [
+   "Alternate angles sit on opposite sides of the crossing line, between the parallel lines. They are equal.",
+   "Write 2x minus 5 equals x plus 50 and solve for x.",
+   "A similar one: 3x minus 10 equals x plus 30. Take x from both sides and add 10: 2x equals 40, so x equals 20."
+  ],
+  "steps": [
+   "Alternate angles are equal: 2x minus 5 equals x plus 50.",
+   "Take x from both sides: x minus 5 equals 50.",
+   "x equals 50 plus 5 equals 55.",
+   "So x equals 55."
+  ]
+ },
+ "G5C_ANGLES_016": {
+  "q": "Two parallel lines are crossed by a third straight line. Two angles between the parallel lines, on the same side of the third line, are 2x plus 40 degrees and 3x plus 30 degrees. What is the value of x?",
+  "options": [
+   "22",
+   "10",
+   "58",
+   "4"
+  ],
+  "hints": [
+   "Two angles between parallel lines, on the same side of the crossing line, add up to 180 degrees.",
+   "Write 2x plus 40 plus 3x plus 30 equals 180, then put like parts together.",
+   "A similar one: 2x plus 10 and x plus 20 on the same side give 3x plus 30 equals 180, so x equals 50."
+  ],
+  "steps": [
+   "Same-side angles between parallel lines: 2x plus 40 plus 3x plus 30 equals 180.",
+   "So 5x plus 70 equals 180.",
+   "5x equals 180 minus 70 equals 110.",
+   "x equals 110 divided by 5 equals 22."
+  ]
+ },
+ "G5C_ANGLES_017": {
+  "q": "Two parallel lines are crossed by a third straight line. Two alternate angles between the parallel lines are 3x minus 20 degrees and x plus 70 degrees. What is the value of x?",
+  "options": [
+   "32.5",
+   "25",
+   "45",
+   "30"
+  ],
+  "hints": [
+   "Alternate angles sit on opposite sides of the crossing line, between the parallel lines. They are equal.",
+   "Write 3x minus 20 equals x plus 70 and solve for x.",
+   "A similar one: 3x minus 10 equals x plus 30. Take x from both sides and add 10: 2x equals 40, so x equals 20."
+  ],
+  "steps": [
+   "Alternate angles are equal: 3x minus 20 equals x plus 70.",
+   "Take x from both sides: 2x minus 20 makes 70.",
+   "2x equals 70 plus 20 equals 90.",
+   "x equals 90 divided by 2 equals 45."
+  ]
+ },
+ "G5C_ANGLES_018": {
+  "q": "Two angles lie side by side on a straight line. One of them is 2 times the other. What is the larger angle?",
+  "options": [
+   "120 degrees",
+   "60 degrees",
+   "240 degrees",
+   "90 degrees"
+  ],
+  "hints": [
+   "The two angles together make 180 degrees.",
+   "Call the smaller angle x. Then the larger is 2x, and x plus 2x equals 180.",
+   "A similar one: on a line, one angle is 3 times the other. 4 parts make 180 degrees, so the smaller is 45 degrees and the larger 135 degrees."
+  ],
+  "steps": [
+   "Smaller equals x, larger equals 2x, and x plus 2x equals 180.",
+   "3x equals 180, so x equals 180 divided by 3 equals 60.",
+   "Larger equals 2 times 60 equals 120 degrees.",
+   "So the larger angle is 120 degrees."
+  ]
+ },
+ "G5C_ANGLES_019": {
+  "q": "Two angles together make a right angle. One of them is 4 times the other. What is the smaller angle?",
+  "options": [
+   "72 degrees",
+   "22.5 degrees",
+   "36 degrees",
+   "18 degrees"
+  ],
+  "hints": [
+   "The two angles together make 90 degrees.",
+   "Call the smaller angle x. Then the larger is 4x, and x plus 4x equals 90.",
+   "A similar one: on a line, one angle is 3 times the other. 4 parts make 180 degrees, so the smaller is 45 degrees and the larger 135 degrees."
+  ],
+  "steps": [
+   "Smaller equals x, larger equals 4x, and x plus 4x equals 90.",
+   "5x equals 90, so x equals 90 divided by 5 equals 18.",
+   "The smaller angle is 18 degrees."
+  ]
+ },
+ "G5C_ANGLES_020": {
+  "q": "Two angles lie side by side on a straight line. One of them is 9 times the other. What is the larger angle?",
+  "options": [
+   "18 degrees",
+   "162 degrees",
+   "81 degrees",
+   "324 degrees"
+  ],
+  "hints": [
+   "The two angles together make 180 degrees.",
+   "Call the smaller angle x. Then the larger is 9x, and x plus 9x equals 180.",
+   "A similar one: on a line, one angle is 3 times the other. 4 parts make 180 degrees, so the smaller is 45 degrees and the larger 135 degrees."
+  ],
+  "steps": [
+   "Smaller equals x, larger equals 9x, and x plus 9x equals 180.",
+   "10x equals 180, so x equals 180 divided by 10 equals 18.",
+   "Larger equals 9 times 18 equals 162 degrees.",
+   "So the larger angle is 162 degrees."
+  ]
+ },
+ "G5C_ANGLES_021": {
+  "q": "Two angles together make a right angle. One of them is 2 times the other. What is the larger angle?",
+  "options": [
+   "30 degrees",
+   "120 degrees",
+   "60 degrees",
+   "240 degrees"
+  ],
+  "hints": [
+   "The two angles together make 90 degrees.",
+   "Call the smaller angle x. Then the larger is 2x, and x plus 2x equals 90.",
+   "A similar one: on a line, one angle is 3 times the other. 4 parts make 180 degrees, so the smaller is 45 degrees and the larger 135 degrees."
+  ],
+  "steps": [
+   "Smaller equals x, larger equals 2x, and x plus 2x equals 90.",
+   "3x equals 90, so x equals 90 divided by 3 equals 30.",
+   "Larger equals 2 times 30 equals 60 degrees.",
+   "So the larger angle is 60 degrees."
+  ]
+ },
+ "G5C_ANGLES_022": {
+  "q": "A four-sided plot of land has angles of x degrees, 3x degrees, 4x degrees and 80 degrees. What is the value of x?",
+  "options": [
+   "12.5",
+   "35",
+   "40",
+   "45"
+  ],
+  "hints": [
+   "The four angles of any quadrilateral add up to 360 degrees.",
+   "Write x plus 3x plus 4x plus 80 equals 360, then put the x's together.",
+   "A similar one: angles of x, 2x, 3x and 60 degrees give 6x plus 60 equals 360, so 6x equals 300 and x equals 50."
+  ],
+  "steps": [
+   "Angles of a quadrilateral: x plus 3x plus 4x plus 80 equals 360.",
+   "So 8x plus 80 equals 360.",
+   "8x equals 360 minus 80 equals 280.",
+   "x equals 280 divided by 8 equals 35."
+  ]
+ },
+ "G5C_ANGLES_023": {
+  "q": "Vivaan draws a quadrilateral. One of its angles is a right angle, and two others are 110 degrees and 65 degrees. What is the fourth angle?",
+  "options": [
+   "185 degrees",
+   "5 degrees",
+   "85 degrees",
+   "95 degrees"
+  ],
+  "hints": [
+   "The four angles of a quadrilateral add up to 360 degrees. A right angle is 90 degrees.",
+   "Add the three angles you know, then take the total from 360.",
+   "A similar one: a right angle, 100 degrees and 80 degrees make 270 degrees, so the fourth angle is 360 minus 270 equals 90 degrees."
+  ],
+  "steps": [
+   "A right angle is 90 degrees. Three angles: 90 plus 110 plus 65 equals 265.",
+   "Fourth angle equals 360 minus 265 equals 95 degrees.",
+   "So the fourth angle is 95 degrees."
+  ]
+ },
+ "G5C_ANGLES_024": {
+  "q": "A kite-shaped frame has angles of x degrees, 2x degrees, 3x degrees and 120 degrees. What is the value of x?",
+  "options": [
+   "40",
+   "10",
+   "48",
+   "60"
+  ],
+  "hints": [
+   "The four angles of any quadrilateral add up to 360 degrees.",
+   "Write x plus 2x plus 3x plus 120 equals 360, then put the x's together.",
+   "A similar one: angles of x, 2x, 3x and 60 degrees give 6x plus 60 equals 360, so 6x equals 300 and x equals 50."
+  ],
+  "steps": [
+   "Angles of a quadrilateral: x plus 2x plus 3x plus 120 equals 360.",
+   "So 6x plus 120 equals 360.",
+   "6x equals 360 minus 120 equals 240.",
+   "x equals 240 divided by 6 equals 40."
+  ]
+ },
+ "G5C_ANGLES_025": {
+  "q": "What is the smaller angle between the hour hand and the minute hand of the clock on the classroom wall at 2:30?",
+  "options": [
+   "120 degrees",
+   "105 degrees",
+   "255 degrees",
+   "90 degrees"
+  ],
+  "hints": [
+   "Find where each hand points, in degrees from the 12, then take the gap.",
+   "The minute hand turns 6 degrees a minute. The hour hand turns 30 degrees an hour and half a degree for every minute after the hour.",
+   "A similar one: at 3:20 the hour hand is at 90 plus 10 equals 100 degrees and the minute hand at 120 degrees, so the angle is 20 degrees."
+  ],
+  "steps": [
+   "Hour hand: 30 times 2 plus 30 divided by 2 equals 75 degrees from the 12.",
+   "Minute hand: 6 times 30 equals 180 degrees from the 12.",
+   "Gap equals 180 minus 75 equals 105 degrees, the smaller way round.",
+   "So the smaller angle is 105 degrees."
+  ]
+ },
+ "G5C_ANGLES_026": {
+  "q": "What is the smaller angle between the hour hand and the minute hand of the clock at the railway station at 6:40?",
+  "options": [
+   "320 degrees",
+   "20 degrees",
+   "40 degrees",
+   "60 degrees"
+  ],
+  "hints": [
+   "Find where each hand points, in degrees from the 12, then take the gap.",
+   "The minute hand turns 6 degrees a minute. The hour hand turns 30 degrees an hour and half a degree for every minute after the hour.",
+   "A similar one: at 3:20 the hour hand is at 90 plus 10 equals 100 degrees and the minute hand at 120 degrees, so the angle is 20 degrees."
+  ],
+  "steps": [
+   "Hour hand: 30 times 6 plus 40 divided by 2 equals 200 degrees from the 12.",
+   "Minute hand: 6 times 40 equals 240 degrees from the 12.",
+   "Gap equals 240 minus 200 equals 40 degrees, the smaller way round.",
+   "So the smaller angle is 40 degrees."
+  ]
+ },
+ "G5C_ANGLES_027": {
+  "q": "What is the smaller angle between the hour hand and the minute hand of the school clock at 4:45?",
+  "options": [
+   "150 degrees",
+   "232.5 degrees",
+   "105 degrees",
+   "127.5 degrees"
+  ],
+  "hints": [
+   "Find where each hand points, in degrees from the 12, then take the gap.",
+   "The minute hand turns 6 degrees a minute. The hour hand turns 30 degrees an hour and half a degree for every minute after the hour.",
+   "A similar one: at 3:20 the hour hand is at 90 plus 10 equals 100 degrees and the minute hand at 120 degrees, so the angle is 20 degrees."
+  ],
+  "steps": [
+   "Hour hand: 30 times 4 plus 45 divided by 2 equals 142.5 degrees from the 12.",
+   "Minute hand: 6 times 45 equals 270 degrees from the 12.",
+   "Gap equals 270 minus 142.5 equals 127.5 degrees, the smaller way round.",
+   "So the smaller angle is 127.5 degrees."
+  ]
+ },
+ "G5C_ANGLES_028": {
+  "q": "Anjali stands in the school ground facing South. Through what angle must she turn clockwise to face North-East?",
+  "options": [
+   "225 degrees",
+   "135 degrees",
+   "150 degrees",
+   "45 degrees"
+  ],
+  "hints": [
+   "The eight compass points are 45 degrees apart, going round clockwise: N, NE, E, SE, S, SW, W, NW.",
+   "Count the steps clockwise from South to North-East, then multiply by 45 degrees.",
+   "A similar one: from North to South-East clockwise is 3 steps, so 3 times 45 equals 135 degrees."
+  ],
+  "steps": [
+   "Clockwise from South to North-East is 5 steps of 45 degrees.",
+   "Turn equals 5 times 45 equals 225 degrees.",
+   "So she turns 225 degrees clockwise."
+  ]
+ },
+ "G5C_ANGLES_029": {
+  "q": "Farhan stands on the terrace facing West. He turns 135 degrees clockwise and then 45 degrees anticlockwise. Which direction is he facing now?",
+  "options": [
+   "East",
+   "South",
+   "North-East",
+   "North"
+  ],
+  "hints": [
+   "A clockwise turn and an anticlockwise turn partly cancel. Find what is left.",
+   "135 degrees clockwise and 45 degrees anticlockwise leave 90 degrees clockwise. Each 45 degrees is one compass step.",
+   "A similar one: facing North, 135 degrees clockwise then 45 degrees anticlockwise leaves 90 degrees clockwise, so East."
+  ],
+  "steps": [
+   "Net turn equals 135 minus 45 equals 90 degrees clockwise.",
+   "90 divided by 45 equals 2 steps clockwise from West.",
+   "So he faces North."
+  ]
+ },
+ "G5C_ANGLES_030": {
+  "q": "The minute hand of a kitchen clock moves for 35 minutes. Through how many degrees does it turn?",
+  "options": [
+   "17.5 degrees",
+   "150 degrees",
+   "210 degrees",
+   "175 degrees"
+  ],
+  "hints": [
+   "In 60 minutes the minute hand makes one full turn of 360 degrees.",
+   "360 divided by 60 gives the degrees for one minute. Then multiply by 35.",
+   "A similar one: in 10 minutes the minute hand turns 10 times 6 equals 60 degrees."
+  ],
+  "steps": [
+   "In 60 minutes the minute hand turns 360 degrees, so 360 divided by 60 equals 6 degrees a minute.",
+   "In 35 minutes: 35 times 6 equals 210 degrees.",
+   "So it turns 210 degrees."
+  ]
+ },
+ "G5C_ANGLES_031": {
+  "q": "Three angles lie side by side along a straight line. They are 3x plus 5 degrees, 2x minus 15 degrees and x plus 40 degrees. What is the value of x?",
+  "options": [
+   "25",
+   "20",
+   "30",
+   "55"
+  ],
+  "hints": [
+   "Angles side by side on a straight line add up to 180 degrees.",
+   "Add the angles as they are written, then put the x's together and the plain numbers together.",
+   "A similar one: angles of x, 2x and 30 degrees on a line give 3x plus 30 equals 180, so 3x equals 150 and x equals 50."
+  ],
+  "steps": [
+   "Angles on a straight line: 3x plus 5 plus 2x minus 15 plus x plus 40 equals 180.",
+   "Put like parts together: 6x plus 30 equals 180.",
+   "6x equals 180 minus 30 equals 150.",
+   "x equals 150 divided by 6 equals 25.",
+   "So x equals 25."
+  ]
+ },
+ "G5C_ANGLES_032": {
+  "q": "Three angles together make a straight angle. They are 2x plus 20 degrees, 3x minus 30 degrees and x plus 40 degrees. What is the value of x?",
+  "options": [
+   "15",
+   "25",
+   "30",
+   "55"
+  ],
+  "hints": [
+   "Angles side by side on a straight line add up to 180 degrees.",
+   "Add the angles as they are written, then put the x's together and the plain numbers together.",
+   "A similar one: angles of x, 2x and 30 degrees on a line give 3x plus 30 equals 180, so 3x equals 150 and x equals 50."
+  ],
+  "steps": [
+   "Angles on a straight line: 2x plus 20 plus 3x minus 30 plus x plus 40 equals 180.",
+   "Put like parts together: 6x plus 30 equals 180.",
+   "6x equals 180 minus 30 equals 150.",
+   "x equals 150 divided by 6 equals 25.",
+   "So x equals 25."
+  ]
+ },
+ "G5C_ANGLES_033": {
+  "q": "Four angles meet at a point. Three of them are x plus 30 degrees, 2x minus 30 degrees and 3x plus 30 degrees. The fourth is a right angle. What is the value of x?",
+  "options": [
+   "40",
+   "55",
+   "10",
+   "30"
+  ],
+  "hints": [
+   "Angles all the way round a point add up to 360 degrees. A right angle is 90 degrees.",
+   "Add all the angles, put the x's together and the plain numbers together, and make it equal 360.",
+   "A similar one: angles of x, 2x, 3x and 60 degrees round a point give 6x plus 60 equals 360, so 6x equals 300 and x equals 50."
+  ],
+  "steps": [
+   "A right angle is 90 degrees, so x plus 30 plus 2x minus 30 plus 3x plus 30 plus 90 equals 360.",
+   "Put like parts together: 6x plus 120 equals 360.",
+   "6x equals 360 minus 120 equals 240.",
+   "x equals 240 divided by 6 equals 40."
+  ]
+ },
+ "G5C_ANGLES_034": {
+  "q": "Four angles meet at a point. Three of them are 2x plus 10 degrees, x minus 30 degrees and 3x plus 20 degrees. The fourth is a right angle. What is the value of x?",
+  "options": [
+   "60",
+   "15",
+   "45",
+   "35"
+  ],
+  "hints": [
+   "Angles all the way round a point add up to 360 degrees. A right angle is 90 degrees.",
+   "Add all the angles, put the x's together and the plain numbers together, and make it equal 360.",
+   "A similar one: angles of x, 2x, 3x and 60 degrees round a point give 6x plus 60 equals 360, so 6x equals 300 and x equals 50."
+  ],
+  "steps": [
+   "A right angle is 90 degrees, so 2x plus 10 plus x minus 30 plus 3x plus 20 plus 90 equals 360.",
+   "Put like parts together: 6x plus 90 equals 360.",
+   "6x equals 360 minus 90 equals 270.",
+   "x equals 270 divided by 6 equals 45."
+  ]
+ },
+ "G5C_ANGLES_035": {
+  "q": "Two straight lines cross each other. One of the angles is 3x plus 30 degrees and the angle next to it, on the same straight line, is 2x plus 40 degrees. What is the value of x?",
+  "options": [
+   "10",
+   "58",
+   "27.5",
+   "22"
+  ],
+  "hints": [
+   "Next-door angles along a straight line add up to 180 degrees. They are not equal.",
+   "Write 3x plus 30 plus 2x plus 40 equals 180, then put the x's together and the plain numbers together.",
+   "A similar one: 2x plus 10 and x plus 20 next to each other give 3x plus 30 equals 180, so x equals 50."
+  ],
+  "steps": [
+   "Next-door angles on a line: 3x plus 30 plus 2x plus 40 equals 180.",
+   "So 5x plus 70 equals 180.",
+   "5x equals 180 minus 70 equals 110.",
+   "x equals 110 divided by 5 equals 22."
+  ]
+ },
+ "G5C_ANGLES_036": {
+  "q": "Two straight lines cross each other. One of the angles is 3x plus 25 degrees and the angle next to it, on the same straight line, is 2x plus 35 degrees. What is the value of x?",
+  "options": [
+   "10",
+   "24",
+   "60",
+   "30"
+  ],
+  "hints": [
+   "Next-door angles along a straight line add up to 180 degrees. They are not equal.",
+   "Write 3x plus 25 plus 2x plus 35 equals 180, then put the x's together and the plain numbers together.",
+   "A similar one: 2x plus 10 and x plus 20 next to each other give 3x plus 30 equals 180, so x equals 50."
+  ],
+  "steps": [
+   "Next-door angles on a line: 3x plus 25 plus 2x plus 35 equals 180.",
+   "So 5x plus 60 equals 180.",
+   "5x equals 180 minus 60 equals 120.",
+   "x equals 120 divided by 5 equals 24."
+  ]
+ },
+ "G5C_ANGLES_037": {
+  "q": "The supplement of an angle is 10 times its complement. What is the angle?",
+  "options": [
+   "10 degrees",
+   "100 degrees",
+   "80 degrees",
+   "81 degrees"
+  ],
+  "hints": [
+   "An angle's supplement is always 90 degrees bigger than its complement.",
+   "If the complement is 1 part, the supplement is 10 parts, so 10 minus 1 parts make 90 degrees.",
+   "A similar one: supplement 3 times the complement. 2 parts make 90 degrees, so the complement is 45 degrees and the angle 45 degrees."
+  ],
+  "steps": [
+   "Supplement minus complement equals 180 minus 90 equals 90 degrees.",
+   "Complement equals 1 part, supplement equals 10 parts, so 9 parts equals 90 degrees.",
+   "Complement equals 90 divided by 9 equals 10 degrees.",
+   "Angle equals 90 minus 10 equals 80 degrees."
+  ]
+ },
+ "G5C_ANGLES_038": {
+  "q": "An angle is 50 degrees more than its complement. What is the supplement of the angle?",
+  "options": [
+   "110 degrees",
+   "70 degrees",
+   "160 degrees",
+   "65 degrees"
+  ],
+  "hints": [
+   "The angle and its complement add up to 90 degrees, and the angle is the bigger one by 50 degrees.",
+   "Take the gap off, share what is left equally, then add the gap back to get the angle.",
+   "A similar one: an angle 20 degrees more than its complement is 90 plus 20 divided by 2 equals 55 degrees, and its supplement is 125 degrees."
+  ],
+  "steps": [
+   "Angle plus complement equals 90, and angle minus complement equals 50.",
+   "Angle equals 90 plus 50 divided by 2 equals 70 degrees.",
+   "Supplement equals 180 minus 70 equals 110 degrees.",
+   "So the supplement is 110 degrees."
+  ]
+ },
+ "G5C_ANGLES_039": {
+  "q": "A straight line crosses two parallel lines. An angle at the first crossing and its alternate angle at the second crossing add up to 92 degrees. What is the size of each obtuse angle formed at the crossings?",
+  "options": [
+   "46 degrees",
+   "88 degrees",
+   "268 degrees",
+   "134 degrees"
+  ],
+  "hints": [
+   "Alternate angles between parallel lines are equal.",
+   "Share 92 degrees between the two equal angles, then use the straight line.",
+   "A similar one: two alternate angles make 100 degrees, so each is 50 degrees, and each obtuse angle is 180 minus 50 equals 130 degrees."
+  ],
+  "steps": [
+   "Alternate angles are equal: each is 92 divided by 2 equals 46 degrees.",
+   "Each obtuse angle sits beside one on a straight line: 180 minus 46 equals 134 degrees.",
+   "So each obtuse angle is 134 degrees."
+  ]
+ },
+ "G5C_ANGLES_040": {
+  "q": "Two parallel lines are crossed by a third straight line. Of the two angles between the parallel lines on the same side of the third line, one is 8 times the other. What is the larger angle?",
+  "options": [
+   "20 degrees",
+   "160 degrees",
+   "80 degrees",
+   "320 degrees"
+  ],
+  "hints": [
+   "Same-side angles between parallel lines add up to 180 degrees.",
+   "Call the smaller angle 1 part. The larger is 8 parts, so 8 plus 1 parts make 180 degrees.",
+   "A similar one: one is 2 times the other, so 3 parts make 180 degrees. One part is 60 degrees, and the larger is 120 degrees."
+  ],
+  "steps": [
+   "Same-side angles make 180 degrees: 1 part plus 8 parts equals 9 parts.",
+   "One part equals 180 divided by 9 equals 20 degrees.",
+   "Larger angle equals 8 times 20 equals 160 degrees.",
+   "So the larger angle is 160 degrees."
+  ]
+ },
+ "G5C_ANGLES_041": {
+  "q": "A straight line crosses two parallel lines. An angle at the first crossing and its alternate angle at the second crossing add up to 148 degrees. What is the size of each obtuse angle formed at the crossings?",
+  "options": [
+   "74 degrees",
+   "106 degrees",
+   "32 degrees",
+   "212 degrees"
+  ],
+  "hints": [
+   "Alternate angles between parallel lines are equal.",
+   "Share 148 degrees between the two equal angles, then use the straight line.",
+   "A similar one: two alternate angles make 100 degrees, so each is 50 degrees, and each obtuse angle is 180 minus 50 equals 130 degrees."
+  ],
+  "steps": [
+   "Alternate angles are equal: each is 148 divided by 2 equals 74 degrees.",
+   "Each obtuse angle sits beside one on a straight line: 180 minus 74 equals 106 degrees.",
+   "So each obtuse angle is 106 degrees."
+  ]
+ },
+ "G5C_ANGLES_042": {
+  "q": "Three angles lie side by side along a straight line. They are in the ratio 1: 2: 6. What is the largest angle?",
+  "options": [
+   "240 degrees",
+   "20 degrees",
+   "120 degrees",
+   "30 degrees"
+  ],
+  "hints": [
+   "Angles on a straight line add up to 180 degrees.",
+   "The ratio has 1 plus 2 plus 6 parts in all. Find one part first.",
+   "A similar one: angles on a line in the ratio 1: 2: 3 make 6 parts, so one part is 30 degrees and the largest is 90 degrees."
+  ],
+  "steps": [
+   "Parts in all: 1 plus 2 plus 6 equals 9.",
+   "One part equals 180 divided by 9 equals 20 degrees.",
+   "Largest angle equals 6 times 20 equals 120 degrees.",
+   "So the largest angle is 120 degrees."
+  ]
+ },
+ "G5C_ANGLES_043": {
+  "q": "Three angles meet at a point and fill the whole turn. They are in the ratio 4: 5: 6. What is the largest angle?",
+  "options": [
+   "144 degrees",
+   "72 degrees",
+   "24 degrees",
+   "96 degrees"
+  ],
+  "hints": [
+   "Angles round a point add up to 360 degrees.",
+   "The ratio has 4 plus 5 plus 6 parts in all. Find one part first.",
+   "A similar one: angles on a line in the ratio 1: 2: 3 make 6 parts, so one part is 30 degrees and the largest is 90 degrees."
+  ],
+  "steps": [
+   "Parts in all: 4 plus 5 plus 6 equals 15.",
+   "One part equals 360 divided by 15 equals 24 degrees.",
+   "Largest angle equals 6 times 24 equals 144 degrees.",
+   "So the largest angle is 144 degrees."
+  ]
+ },
+ "G5C_ANGLES_044": {
+  "q": "The four angles of a quadrilateral are 2x plus 40 degrees, 3x minus 15 degrees, x plus 20 degrees and 105 degrees. What is the value of x?",
+  "options": [
+   "30",
+   "5",
+   "42",
+   "35"
+  ],
+  "hints": [
+   "The four angles of a quadrilateral add up to 360 degrees.",
+   "Add all four angles, put the x's together and the plain numbers together. Watch the one that is taken away.",
+   "A similar one: angles of x plus 10, 2x minus 10, 3x and 60 degrees give 6x plus 60 equals 360, so 6x equals 300 and x equals 50."
+  ],
+  "steps": [
+   "Angles of a quadrilateral: 2x plus 40 plus 3x minus 15 plus x plus 20 plus 105 equals 360.",
+   "Put like parts together: 6x plus 150 equals 360.",
+   "6x equals 360 minus 150 equals 210.",
+   "x equals 210 divided by 6 equals 35."
+  ]
+ },
+ "G5C_ANGLES_045": {
+  "q": "The angles of a quadrilateral are in the ratio 1: 5: 6: 8. What is the difference between its largest and smallest angles?",
+  "options": [
+   "126 degrees",
+   "63 degrees",
+   "144 degrees",
+   "7 degrees"
+  ],
+  "hints": [
+   "The four angles of a quadrilateral add up to 360 degrees.",
+   "Add the numbers of the ratio to count the parts, then find one part.",
+   "A similar one: ratio 1: 2: 3: 4 makes 10 parts, so one part is 36 degrees and the largest angle is 144 degrees."
+  ],
+  "steps": [
+   "Parts: 1 plus 5 plus 6 plus 8 equals 20.",
+   "One part equals 360 divided by 20 equals 18 degrees.",
+   "Difference equals 8 minus 1 times 18 equals 126 degrees.",
+   "So the difference is 126 degrees."
+  ]
+ },
+ "G5C_ANGLES_046": {
+  "q": "The angles of a quadrilateral are in the ratio 1: 3: 6: 8. What is the largest angle?",
+  "options": [
+   "80 degrees",
+   "160 degrees",
+   "20 degrees",
+   "45 degrees"
+  ],
+  "hints": [
+   "The four angles of a quadrilateral add up to 360 degrees.",
+   "Add the numbers of the ratio to count the parts, then find one part.",
+   "A similar one: ratio 1: 2: 3: 4 makes 10 parts, so one part is 36 degrees and the largest angle is 144 degrees."
+  ],
+  "steps": [
+   "Parts: 1 plus 3 plus 6 plus 8 equals 18.",
+   "One part equals 360 divided by 18 equals 20 degrees.",
+   "Largest angle equals 8 times 20 equals 160 degrees.",
+   "So the largest angle is 160 degrees."
+  ]
+ },
+ "G5C_ANGLES_047": {
+  "q": "What is the smaller angle between the hour hand and the minute hand of the clock tower in the town square at 10:28?",
+  "options": [
+   "132 degrees",
+   "214 degrees",
+   "146 degrees",
+   "160 degrees"
+  ],
+  "hints": [
+   "Find where each hand points, in degrees from the 12, then take the gap.",
+   "The minute hand turns 6 degrees a minute. The hour hand turns 30 degrees an hour and half a degree for every minute after the hour.",
+   "A similar one: at 3:20 the hour hand is at 90 plus 10 equals 100 degrees and the minute hand at 120 degrees, so the angle is 20 degrees."
+  ],
+  "steps": [
+   "Hour hand: 30 times 10 plus 28 divided by 2 equals 314 degrees from the 12.",
+   "Minute hand: 6 times 28 equals 168 degrees from the 12.",
+   "Gap equals 314 minus 168 equals 146 degrees, the smaller way round.",
+   "So the smaller angle is 146 degrees."
+  ]
+ },
+ "G5C_ANGLES_048": {
+  "q": "What is the reflex angle between the hour hand and the minute hand of the school clock at 1:48?",
+  "options": [
+   "258 degrees",
+   "126 degrees",
+   "210 degrees",
+   "234 degrees"
+  ],
+  "hints": [
+   "Find where each hand points, in degrees from the 12, then take the gap.",
+   "The minute hand turns 6 degrees a minute. The hour hand turns 30 degrees an hour and half a degree for every minute after the hour.",
+   "A similar one: at 3:20 the hour hand is at 90 plus 10 equals 100 degrees and the minute hand at 120 degrees, so the angle is 20 degrees."
+  ],
+  "steps": [
+   "Hour hand: 30 times 1 plus 48 divided by 2 equals 54 degrees from the 12.",
+   "Minute hand: 6 times 48 equals 288 degrees from the 12.",
+   "Gap equals 288 minus 54 equals 234 degrees, more than half a turn, so the smaller way is 360 minus 234 equals 126 degrees.",
+   "Reflex angle equals 360 minus 126 equals 234 degrees."
+  ]
+ },
+ "G5C_ANGLES_049": {
+  "q": "Ishita stands at a crossroads in the village facing West. She turns 180 degrees clockwise, then 135 degrees anticlockwise, then 90 degrees clockwise. What is the smallest angle she must turn through to face West again?",
+  "options": [
+   "225 degrees",
+   "135 degrees",
+   "45 degrees",
+   "90 degrees"
+  ],
+  "hints": [
+   "Treat clockwise as adding and anticlockwise as taking away, then see how far round she has turned.",
+   "180 minus 135 plus 90 gives the net clockwise turn. Then find the shorter way back.",
+   "A similar one: 180 degrees clockwise, 90 degrees anticlockwise, 45 degrees clockwise leaves 135 degrees clockwise, so the smallest turn back is 135 degrees anticlockwise."
+  ],
+  "steps": [
+   "Net turn equals 180 minus 135 plus 90 equals 135 degrees clockwise.",
+   "The shorter way back is 135 degrees anticlockwise.",
+   "So the smallest turn back is 135 degrees."
+  ]
+ },
+ "G5C_ANGLES_050": {
+  "q": "Nikhil starts homework at 2 00 p m and finishes at 5 20 p m. Through how many degrees does the hour hand of the clock turn in that time?",
+  "options": [
+   "90 degrees",
+   "110 degrees",
+   "100 degrees",
+   "120 degrees"
+  ],
+  "hints": [
+   "The hour hand turns 30 degrees every hour, which is half a degree every minute.",
+   "Find how long the homework took in hours and minutes, then turn each part into degrees.",
+   "A similar one: from 2:00 to 4:20 is 2 hours 20 minutes, so the hour hand turns 60 plus 10 equals 70 degrees."
+  ],
+  "steps": [
+   "Time taken: from 2:00 to 5:20 is 3 hours 20 minutes.",
+   "3 hours: 30 times 3 equals 90 degrees.",
+   "20 minutes: 20 divided by 2 equals 10 degrees.",
+   "Hour hand turns 90 plus 10 equals 100 degrees."
+  ]
+ },
+ "G5C_AREA_001": {
+  "q": "The floor of a shop is made of two rectangular parts joined together: the main part is 24 metres long and 11 metres wide, and the store room is 9 metres long and 5 metres wide. What is the area of the whole floor?",
+  "options": [
+   "309 square metres",
+   "528 square metres",
+   "219 square metres",
+   "264 square metres"
+  ],
+  "hints": [
+   "The floor is two rectangles. Find the area of each one, then put them together.",
+   "The main part is 24 times 11 square metres. Work out the store room the same way.",
+   "A similar one: a room 10 metres by 6 metres joined to a porch 3 metres by 2 metres has a floor of 60 plus 6 equals 66 square metres."
+  ],
+  "steps": [
+   "Main part equals 24 times 11 equals 264 square metres.",
+   "Store room equals 9 times 5 equals 45 square metres.",
+   "Whole floor equals 264 plus 45 equals 309 square metres.",
+   "So the whole floor has an area of 309 square metres."
+  ]
+ },
+ "G5C_AREA_002": {
+  "q": "The floor of a library is made of two rectangular parts joined together: the main part is 30 metres long and 6 metres wide, and the reading corner is 10 metres long and 5 metres wide. What is the cost of carpeting the whole floor at 40 rupees per square metre?",
+  "options": [
+   "17600 rupees",
+   "7200 rupees",
+   "9200 rupees",
+   "5200 rupees"
+  ],
+  "hints": [
+   "The floor is two rectangles. Find the area of each one, then put them together.",
+   "The main part is 30 times 6 square metres. Work out the reading corner the same way.",
+   "A similar one: a room 10 metres by 6 metres joined to a porch 3 metres by 2 metres has a floor of 60 plus 6 equals 66 square metres."
+  ],
+  "steps": [
+   "Main part equals 30 times 6 equals 180 square metres.",
+   "Reading corner equals 10 times 5 equals 50 square metres.",
+   "Whole floor equals 180 plus 50 equals 230 square metres.",
+   "Cost equals 230 times 40 equals 9200 rupees.",
+   "So carpeting costs 9200 rupees."
+  ]
+ },
+ "G5C_AREA_003": {
+  "q": "The floor of a school hall is made of two rectangular parts joined together: the main part is 22 metres long and 6 metres wide, and the stage is 7 metres long and 5 metres wide. What is the area of the whole floor?",
+  "options": [
+   "319 square metres",
+   "97 square metres",
+   "132 square metres",
+   "167 square metres"
+  ],
+  "hints": [
+   "The floor is two rectangles. Find the area of each one, then put them together.",
+   "The main part is 22 times 6 square metres. Work out the stage the same way.",
+   "A similar one: a room 10 metres by 6 metres joined to a porch 3 metres by 2 metres has a floor of 60 plus 6 equals 66 square metres."
+  ],
+  "steps": [
+   "Main part equals 22 times 6 equals 132 square metres.",
+   "Stage equals 7 times 5 equals 35 square metres.",
+   "Whole floor equals 132 plus 35 equals 167 square metres.",
+   "So the whole floor has an area of 167 square metres."
+  ]
+ },
+ "G5C_AREA_004": {
+  "q": "The perimeter of a square courtyard is 48 metres. What is its area?",
+  "options": [
+   "576 square metres",
+   "144 square metres",
+   "48 square metres",
+   "2304 square metres"
+  ],
+  "hints": [
+   "A square has four equal sides. Find one side from the perimeter first.",
+   "The side is 48 divided by 4. Then the area is side times side.",
+   "A similar one: a square with a perimeter of 36 metres has sides of 9 metres and an area of 81 square metres."
+  ],
+  "steps": [
+   "Side equals 48 divided by 4 equals 12 metres.",
+   "Area equals 12 times 12 equals 144 square metres.",
+   "So the area is 144 square metres."
+  ]
+ },
+ "G5C_AREA_005": {
+  "q": "The perimeter of a square playground is 76 metres. What is the cost of turfing it at 15 rupees per square metre?",
+  "options": [
+   "21660 rupees",
+   "5415 rupees",
+   "1140 rupees",
+   "285 rupees"
+  ],
+  "hints": [
+   "A square has four equal sides. Find one side from the perimeter first.",
+   "The side is 76 divided by 4. Then the area is side times side.",
+   "A similar one: a square with a perimeter of 36 metres has sides of 9 metres and an area of 81 square metres."
+  ],
+  "steps": [
+   "Side equals 76 divided by 4 equals 19 metres.",
+   "Area equals 19 times 19 equals 361 square metres.",
+   "Cost equals 361 times 15 equals 5415 rupees.",
+   "So turfing costs 5415 rupees."
+  ]
+ },
+ "G5C_AREA_006": {
+  "q": "The perimeter of a square plot is 160 metres. What is its area?",
+  "options": [
+   "1600 square metres",
+   "6400 square metres",
+   "160 square metres",
+   "25600 square metres"
+  ],
+  "hints": [
+   "A square has four equal sides. Find one side from the perimeter first.",
+   "The side is 160 divided by 4. Then the area is side times side.",
+   "A similar one: a square with a perimeter of 36 metres has sides of 9 metres and an area of 81 square metres."
+  ],
+  "steps": [
+   "Side equals 160 divided by 4 equals 40 metres.",
+   "Area equals 40 times 40 equals 1600 square metres.",
+   "So the area is 1600 square metres."
+  ]
+ },
+ "G5C_AREA_007": {
+  "q": "The perimeter of a rectangular field is 132 metres, and its length is 6 metres more than its breadth. What is its area?",
+  "options": [
+   "1287 square metres",
+   "2160 square metres",
+   "1080 square metres",
+   "1980 square metres"
+  ],
+  "hints": [
+   "Half the perimeter is one length and one breadth.",
+   "Half of 132 is 66. The length and breadth differ by 6, so take that off or add it and halve.",
+   "A similar one: perimeter 30 metres, length 3 metres more than the breadth. Half is 15, 15 minus 3 equals 12, so the breadth is 6 metres, the length 9 metres, and the area 54 square metres."
+  ],
+  "steps": [
+   "Length plus breadth equals 132 divided by 2 equals 66 metres.",
+   "Two breadths equals 66 minus 6 equals 60, so breadth equals 60 divided by 2 equals 30 metres.",
+   "Length equals 30 plus 6 equals 36 metres.",
+   "Area equals 36 times 30 equals 1080 square metres.",
+   "So the area is 1080 square metres."
+  ]
+ },
+ "G5C_AREA_008": {
+  "q": "The perimeter of a rectangular tile is 88 centimetres, and its breadth is 8 centimetres less than its length. What is its area?",
+  "options": [
+   "308 square centimetres",
+   "936 square centimetres",
+   "792 square centimetres",
+   "468 square centimetres"
+  ],
+  "hints": [
+   "Half the perimeter is one length and one breadth.",
+   "Half of 88 is 44. The length and breadth differ by 8, so take that off or add it and halve.",
+   "A similar one: perimeter 30 metres, length 3 metres more than the breadth. Half is 15, 15 minus 3 equals 12, so the breadth is 6 metres, the length 9 metres, and the area 54 square metres."
+  ],
+  "steps": [
+   "Length plus breadth equals 88 divided by 2 equals 44 centimetres.",
+   "Two lengths equals 44 plus 8 equals 52, so length equals 52 divided by 2 equals 26 centimetres.",
+   "Breadth equals 26 minus 8 equals 18 centimetres.",
+   "Area equals 26 times 18 equals 468 square centimetres.",
+   "So the area is 468 square centimetres."
+  ]
+ },
+ "G5C_AREA_009": {
+  "q": "The perimeter of a rectangular tile is 52 centimetres, and its length is 12 centimetres more than its breadth. What is its area?",
+  "options": [
+   "133 square centimetres",
+   "325 square centimetres",
+   "266 square centimetres",
+   "182 square centimetres"
+  ],
+  "hints": [
+   "Half the perimeter is one length and one breadth.",
+   "Half of 52 is 26. The length and breadth differ by 12, so take that off or add it and halve.",
+   "A similar one: perimeter 30 metres, length 3 metres more than the breadth. Half is 15, 15 minus 3 equals 12, so the breadth is 6 metres, the length 9 metres, and the area 54 square metres."
+  ],
+  "steps": [
+   "Length plus breadth equals 52 divided by 2 equals 26 centimetres.",
+   "Two breadths equals 26 minus 12 equals 14, so breadth equals 14 divided by 2 equals 7 centimetres.",
+   "Length equals 7 plus 12 equals 19 centimetres.",
+   "Area equals 19 times 7 equals 133 square centimetres.",
+   "So the area is 133 square centimetres."
+  ]
+ },
+ "G5C_AREA_010": {
+  "q": "Tejas wants to paint one wall of his room. The wall is 14 metres long and 4 metres high, and it has a window 2 metres wide and 1 metres high. Painting costs 18 rupees per square metre. What will it cost to paint the wall?",
+  "options": [
+   "1008 rupees",
+   "1044 rupees",
+   "954 rupees",
+   "972 rupees"
+  ],
+  "hints": [
+   "Paint covers the wall but not the window.",
+   "The wall is 14 times 4 square metres. Take away the window, 2 times 1 square metres.",
+   "A similar one: a wall 6 metres by 3 metres with a window 2 metres by 1 metres leaves 18 minus 2 equals 16 square metres to paint. At 10 rupees a square metre that is 160 rupees."
+  ],
+  "steps": [
+   "Wall equals 14 times 4 equals 56 square metres.",
+   "Window equals 2 times 1 equals 2 square metres.",
+   "To paint equals 56 minus 2 equals 54 square metres.",
+   "Cost equals 54 times 18 equals 972 rupees.",
+   "So painting costs 972 rupees."
+  ]
+ },
+ "G5C_AREA_011": {
+  "q": "Shreya wants to paint one wall of her room. The wall is 8 metres long and 4 metres high, and it has a door 2 metres wide and 2 metres high. Painting costs 20 rupees per square metre. What will it cost to paint the wall?",
+  "options": [
+   "640 rupees",
+   "720 rupees",
+   "560 rupees",
+   "480 rupees"
+  ],
+  "hints": [
+   "Paint covers the wall but not the door.",
+   "The wall is 8 times 4 square metres. Take away the door, 2 times 2 square metres.",
+   "A similar one: a wall 6 metres by 3 metres with a window 2 metres by 1 metres leaves 18 minus 2 equals 16 square metres to paint. At 10 rupees a square metre that is 160 rupees."
+  ],
+  "steps": [
+   "Wall equals 8 times 4 equals 32 square metres.",
+   "Door equals 2 times 2 equals 4 square metres.",
+   "To paint equals 32 minus 4 equals 28 square metres.",
+   "Cost equals 28 times 20 equals 560 rupees.",
+   "So painting costs 560 rupees."
+  ]
+ },
+ "G5C_AREA_012": {
+  "q": "Rohan wants to paint one wall of his room. The wall is 9 metres long and 5 metres high, and it has a window 3 metres wide and 2 metres high. Painting costs 30 rupees per square metre. What will it cost to paint the wall?",
+  "options": [
+   "1350 rupees",
+   "1170 rupees",
+   "1530 rupees",
+   "1200 rupees"
+  ],
+  "hints": [
+   "Paint covers the wall but not the window.",
+   "The wall is 9 times 5 square metres. Take away the window, 3 times 2 square metres.",
+   "A similar one: a wall 6 metres by 3 metres with a window 2 metres by 1 metres leaves 18 minus 2 equals 16 square metres to paint. At 10 rupees a square metre that is 160 rupees."
+  ],
+  "steps": [
+   "Wall equals 9 times 5 equals 45 square metres.",
+   "Window equals 3 times 2 equals 6 square metres.",
+   "To paint equals 45 minus 6 equals 39 square metres.",
+   "Cost equals 39 times 30 equals 1170 rupees.",
+   "So painting costs 1170 rupees."
+  ]
+ },
+ "G5C_AREA_013": {
+  "q": "A rectangular sheet of thick card is 48 centimetres long and 28 centimetres wide. Rectangular cards 8 centimetres long and 4 centimetres wide are cut from it, with the cards' lengths along the sheet's length. How many cards can be cut, with nothing left over?",
+  "options": [
+   "13 cards",
+   "168 cards",
+   "42 cards",
+   "336 cards"
+  ],
+  "hints": [
+   "Each card covers its own area of the sheet. Find both areas.",
+   "The sheet is 48 times 28 square centimetres and one card is 8 times 4 square centimetres.",
+   "A similar one: a 30 centimetres by 20 centimetres sheet cut into 5 centimetres by 4 centimetres cards: 600 divided by 20 equals 30 cards."
+  ],
+  "steps": [
+   "Sheet equals 48 times 28 equals 1344 square centimetres.",
+   "One card equals 8 times 4 equals 32 square centimetres.",
+   "Cards equals 1344 divided by 32 equals 42.",
+   "So 42 cards can be cut."
+  ]
+ },
+ "G5C_AREA_014": {
+  "q": "A rectangular sheet of coloured paper is 24 centimetres long and 9 centimetres wide. Rectangular cards 8 centimetres long and 3 centimetres wide are cut from it, with the cards' lengths along the sheet's length. Each card is sold for 2 rupees. How much money do all the cards bring?",
+  "options": [
+   "12 rupees",
+   "432 rupees",
+   "54 rupees",
+   "18 rupees"
+  ],
+  "hints": [
+   "Each card covers its own area of the sheet. Find both areas.",
+   "The sheet is 24 times 9 square centimetres and one card is 8 times 3 square centimetres.",
+   "A similar one: a 30 centimetres by 20 centimetres sheet cut into 5 centimetres by 4 centimetres cards: 600 divided by 20 equals 30 cards."
+  ],
+  "steps": [
+   "Sheet equals 24 times 9 equals 216 square centimetres.",
+   "One card equals 8 times 3 equals 24 square centimetres.",
+   "Cards equals 216 divided by 24 equals 9.",
+   "Money equals 9 times 2 equals 18 rupees.",
+   "So the cards bring 18 rupees."
+  ]
+ },
+ "G5C_AREA_015": {
+  "q": "A rectangular sheet of thick card is 24 centimetres long and 6 centimetres wide. Rectangular cards 4 centimetres long and 2 centimetres wide are cut from it, with the cards' lengths along the sheet's length. How many cards can be cut, with nothing left over?",
+  "options": [
+   "9 cards",
+   "18 cards",
+   "36 cards",
+   "5 cards"
+  ],
+  "hints": [
+   "Each card covers its own area of the sheet. Find both areas.",
+   "The sheet is 24 times 6 square centimetres and one card is 4 times 2 square centimetres.",
+   "A similar one: a 30 centimetres by 20 centimetres sheet cut into 5 centimetres by 4 centimetres cards: 600 divided by 20 equals 30 cards."
+  ],
+  "steps": [
+   "Sheet equals 24 times 6 equals 144 square centimetres.",
+   "One card equals 4 times 2 equals 8 square centimetres.",
+   "Cards equals 144 divided by 8 equals 18.",
+   "So 18 cards can be cut."
+  ]
+ },
+ "G5C_AREA_016": {
+  "q": "A rectangle is 39 metres long and 27 metres wide. A square has the same perimeter as the rectangle. What is the area of the square?",
+  "options": [
+   "1089 square metres",
+   "1053 square metres",
+   "4356 square metres",
+   "132 square metres"
+  ],
+  "hints": [
+   "Same perimeter means the square uses the same length all the way round.",
+   "The rectangle's perimeter is 2 times 39 plus 27. A square shares that equally over four sides.",
+   "A similar one: a rectangle 7 centimetres by 3 centimetres has a perimeter of 20 centimetres, so the square's side is 5 centimetres and its area 25 square centimetres."
+  ],
+  "steps": [
+   "Perimeter equals 2 times 39 plus 27 equals 132 metres.",
+   "Side of the square equals 132 divided by 4 equals 33 metres.",
+   "Area of the square equals 33 times 33 equals 1089 square metres.",
+   "So the square's area is 1089 square metres."
+  ]
+ },
+ "G5C_AREA_017": {
+  "q": "A rectangle is 21 centimetres long and 5 centimetres wide. A square has the same perimeter. How much more area does the square have than the rectangle?",
+  "options": [
+   "64 square centimetres",
+   "169 square centimetres",
+   "256 square centimetres",
+   "571 square centimetres"
+  ],
+  "hints": [
+   "Same perimeter means the square uses the same length all the way round.",
+   "The rectangle's perimeter is 2 times 21 plus 5. A square shares that equally over four sides.",
+   "A similar one: a rectangle 7 centimetres by 3 centimetres has a perimeter of 20 centimetres, so the square's side is 5 centimetres and its area 25 square centimetres."
+  ],
+  "steps": [
+   "Perimeter equals 2 times 21 plus 5 equals 52 centimetres.",
+   "Side of the square equals 52 divided by 4 equals 13 centimetres.",
+   "Area of the square equals 13 times 13 equals 169 square centimetres.",
+   "Rectangle equals 21 times 5 equals 105, so the difference equals 169 minus 105 equals 64 square centimetres.",
+   "So the square has 64 square centimetres more."
+  ]
+ },
+ "G5C_AREA_018": {
+  "q": "A rectangle is 33 centimetres long and 29 centimetres wide. A square has the same perimeter as the rectangle. What is the area of the square?",
+  "options": [
+   "957 square centimetres",
+   "3844 square centimetres",
+   "961 square centimetres",
+   "124 square centimetres"
+  ],
+  "hints": [
+   "Same perimeter means the square uses the same length all the way round.",
+   "The rectangle's perimeter is 2 times 33 plus 29. A square shares that equally over four sides.",
+   "A similar one: a rectangle 7 centimetres by 3 centimetres has a perimeter of 20 centimetres, so the square's side is 5 centimetres and its area 25 square centimetres."
+  ],
+  "steps": [
+   "Perimeter equals 2 times 33 plus 29 equals 124 centimetres.",
+   "Side of the square equals 124 divided by 4 equals 31 centimetres.",
+   "Area of the square equals 31 times 31 equals 961 square centimetres.",
+   "So the square's area is 961 square centimetres."
+  ]
+ },
+ "G5C_AREA_019": {
+  "q": "A rectangular temple garden is 36 metres long and 10 metres wide. It has 4 square flower beds, each of side 3 metres. The rest is grass. What is the area of the grass?",
+  "options": [
+   "351 square metres",
+   "336 square metres",
+   "360 square metres",
+   "324 square metres"
+  ],
+  "hints": [
+   "The grass is the whole temple garden take away the flower beds.",
+   "Find one bed's area, then multiply by 4 for all the beds.",
+   "A similar one: a 10 metres by 8 metres garden with 2 beds of 2 metres by 2 metres has 80 minus 8 equals 72 square metres of grass."
+  ],
+  "steps": [
+   "Whole temple garden equals 36 times 10 equals 360 square metres.",
+   "One bed equals 3 times 3 equals 9 square metres, so 4 beds equals 4 times 9 equals 36 square metres.",
+   "Grass equals 360 minus 36 equals 324 square metres.",
+   "So the grass covers 324 square metres."
+  ]
+ },
+ "G5C_AREA_020": {
+  "q": "A rectangular park is 35 metres long and 27 metres wide. It has 4 rectangular flower beds, each 4 metres long and 1 metres wide. The rest is grass. What is the area of the grass?",
+  "options": [
+   "941 square metres",
+   "929 square metres",
+   "925 square metres",
+   "945 square metres"
+  ],
+  "hints": [
+   "The grass is the whole park take away the flower beds.",
+   "Find one bed's area, then multiply by 4 for all the beds.",
+   "A similar one: a 10 metres by 8 metres garden with 2 beds of 2 metres by 2 metres has 80 minus 8 equals 72 square metres of grass."
+  ],
+  "steps": [
+   "Whole park equals 35 times 27 equals 945 square metres.",
+   "One bed equals 4 times 1 equals 4 square metres, so 4 beds equals 4 times 4 equals 16 square metres.",
+   "Grass equals 945 minus 16 equals 929 square metres.",
+   "So the grass covers 929 square metres."
+  ]
+ },
+ "G5C_AREA_021": {
+  "q": "A rectangular school garden is 25 metres long and 10 metres wide. It has 4 square flower beds, each of side 3 metres. The rest is grass. What is the area of the grass?",
+  "options": [
+   "214 square metres",
+   "241 square metres",
+   "226 square metres",
+   "250 square metres"
+  ],
+  "hints": [
+   "The grass is the whole school garden take away the flower beds.",
+   "Find one bed's area, then multiply by 4 for all the beds.",
+   "A similar one: a 10 metres by 8 metres garden with 2 beds of 2 metres by 2 metres has 80 minus 8 equals 72 square metres of grass."
+  ],
+  "steps": [
+   "Whole school garden equals 25 times 10 equals 250 square metres.",
+   "One bed equals 3 times 3 equals 9 square metres, so 4 beds equals 4 times 9 equals 36 square metres.",
+   "Grass equals 250 minus 36 equals 214 square metres.",
+   "So the grass covers 214 square metres."
+  ]
+ },
+ "G5C_AREA_022": {
+  "q": "The area of a square garden is 961 square metres. What is its perimeter?",
+  "options": [
+   "62 metres",
+   "31 metres",
+   "120 metres",
+   "124 metres"
+  ],
+  "hints": [
+   "The perimeter needs the side. The side times itself makes the area.",
+   "30 times 30 equals 900 is a little less than 961, so the side is a bit more than 30.",
+   "A similar one: a square of 625 square metres. 20 times 20 equals 400 is too small, and 25 times 25 equals 625, so the side is 25 metres and the perimeter 100 metres."
+  ],
+  "steps": [
+   "30 times 30 equals 900, too small, so try a bit more.",
+   "31 times 31 equals 961, so the side is 31 metres.",
+   "Perimeter equals 4 times 31 equals 124 metres.",
+   "So the perimeter is 124 metres."
+  ]
+ },
+ "G5C_AREA_023": {
+  "q": "The area of a square park is 1024 square metres. What is the cost of fencing it all round at 30 rupees per metre?",
+  "options": [
+   "960 rupees",
+   "3840 rupees",
+   "1920 rupees",
+   "3600 rupees"
+  ],
+  "hints": [
+   "The perimeter needs the side. The side times itself makes the area.",
+   "30 times 30 equals 900 is a little less than 1024, so the side is a bit more than 30.",
+   "A similar one: a square of 625 square metres. 20 times 20 equals 400 is too small, and 25 times 25 equals 625, so the side is 25 metres and the perimeter 100 metres."
+  ],
+  "steps": [
+   "30 times 30 equals 900, too small, so try a bit more.",
+   "32 times 32 equals 1024, so the side is 32 metres.",
+   "Perimeter equals 4 times 32 equals 128 metres.",
+   "Cost equals 128 times 30 equals 3840 rupees.",
+   "So fencing costs 3840 rupees."
+  ]
+ },
+ "G5C_AREA_024": {
+  "q": "The area of a square park is 361 square metres. What is its perimeter?",
+  "options": [
+   "38 metres",
+   "19 metres",
+   "76 metres",
+   "40 metres"
+  ],
+  "hints": [
+   "The perimeter needs the side. The side times itself makes the area.",
+   "10 times 10 equals 100 is a little less than 361, so the side is a bit more than 10.",
+   "A similar one: a square of 625 square metres. 20 times 20 equals 400 is too small, and 25 times 25 equals 625, so the side is 25 metres and the perimeter 100 metres."
+  ],
+  "steps": [
+   "10 times 10 equals 100, too small, so try a bit more.",
+   "19 times 19 equals 361, so the side is 19 metres.",
+   "Perimeter equals 4 times 19 equals 76 metres.",
+   "So the perimeter is 76 metres."
+  ]
+ },
+ "G5C_AREA_025": {
+  "q": "The area of a square park is 2116 square metres. What is the cost of fencing it all round at 15 rupees per metre?",
+  "options": [
+   "2760 rupees",
+   "690 rupees",
+   "1380 rupees",
+   "2400 rupees"
+  ],
+  "hints": [
+   "The perimeter needs the side. The side times itself makes the area.",
+   "40 times 40 equals 1600 is a little less than 2116, so the side is a bit more than 40.",
+   "A similar one: a square of 625 square metres. 20 times 20 equals 400 is too small, and 25 times 25 equals 625, so the side is 25 metres and the perimeter 100 metres."
+  ],
+  "steps": [
+   "40 times 40 equals 1600, too small, so try a bit more.",
+   "46 times 46 equals 2116, so the side is 46 metres.",
+   "Perimeter equals 4 times 46 equals 184 metres.",
+   "Cost equals 184 times 15 equals 2760 rupees.",
+   "So fencing costs 2760 rupees."
+  ]
+ },
+ "G5C_AREA_026": {
+  "q": "A rectangular swimming pool is 27 metres long and 11 metres wide. A path runs all round it on the outside: it is 1 metres wide along each long side and 4 metres wide along each short side. What is the area of the path?",
+  "options": [
+   "254 square metres",
+   "158 square metres",
+   "142 square metres",
+   "75 square metres"
+  ],
+  "hints": [
+   "Draw the swimming pool with a bigger rectangle round it. The path along the short sides makes the length longer.",
+   "The outer length is 27 plus 4 plus 4 metres and the outer breadth is 11 plus 1 plus 1 metres.",
+   "A similar one: a 10 metres by 6 metres lawn with a path 1 metres wide along the long sides and 2 metres along the short sides makes a 14 metres by 8 metres rectangle: 112 minus 60 equals 52 square metres."
+  ],
+  "steps": [
+   "Swimming pool equals 27 times 11 equals 297 square metres.",
+   "Outer length equals 27 plus 4 plus 4 equals 35 metres, outer breadth equals 11 plus 1 plus 1 equals 13 metres, so the outer area equals 35 times 13 equals 455 square metres.",
+   "Path equals 455 minus 297 equals 158 square metres.",
+   "So the path has an area of 158 square metres."
+  ]
+ },
+ "G5C_AREA_027": {
+  "q": "A rectangular lawn is 32 metres long and 11 metres wide. A path runs all round it on the outside: it is 1 metres wide along each long side and 3 metres wide along each short side. What is the cost of paving the path at 15 rupees per square metre?",
+  "options": [
+   "3390 rupees",
+   "1950 rupees",
+   "2130 rupees",
+   "1020 rupees"
+  ],
+  "hints": [
+   "Draw the lawn with a bigger rectangle round it. The path along the short sides makes the length longer.",
+   "The outer length is 32 plus 3 plus 3 metres and the outer breadth is 11 plus 1 plus 1 metres.",
+   "A similar one: a 10 metres by 6 metres lawn with a path 1 metres wide along the long sides and 2 metres along the short sides makes a 14 metres by 8 metres rectangle: 112 minus 60 equals 52 square metres."
+  ],
+  "steps": [
+   "Lawn equals 32 times 11 equals 352 square metres.",
+   "Outer length equals 32 plus 3 plus 3 equals 38 metres, outer breadth equals 11 plus 1 plus 1 equals 13 metres, so the outer area equals 38 times 13 equals 494 square metres.",
+   "Path equals 494 minus 352 equals 142 square metres.",
+   "Cost equals 142 times 15 equals 2130 rupees.",
+   "So paving costs 2130 rupees."
+  ]
+ },
+ "G5C_AREA_028": {
+  "q": "A rectangular swimming pool is 38 metres long and 21 metres wide. A path runs all round it on the outside: it is 3 metres wide along each long side and 4 metres wide along each short side. What is the area of the path?",
+  "options": [
+   "478 square metres",
+   "396 square metres",
+   "210 square metres",
+   "444 square metres"
+  ],
+  "hints": [
+   "Draw the swimming pool with a bigger rectangle round it. The path along the short sides makes the length longer.",
+   "The outer length is 38 plus 4 plus 4 metres and the outer breadth is 21 plus 3 plus 3 metres.",
+   "A similar one: a 10 metres by 6 metres lawn with a path 1 metres wide along the long sides and 2 metres along the short sides makes a 14 metres by 8 metres rectangle: 112 minus 60 equals 52 square metres."
+  ],
+  "steps": [
+   "Swimming pool equals 38 times 21 equals 798 square metres.",
+   "Outer length equals 38 plus 4 plus 4 equals 46 metres, outer breadth equals 21 plus 3 plus 3 equals 27 metres, so the outer area equals 46 times 27 equals 1242 square metres.",
+   "Path equals 1242 minus 798 equals 444 square metres.",
+   "So the path has an area of 444 square metres."
+  ]
+ },
+ "G5C_AREA_029": {
+  "q": "A rectangular garden is 19 metres long and 14 metres wide. A path runs all round it on the outside: it is 3 metres wide along each long side and 1 metres wide along each short side. What is the cost of paving the path at 30 rupees per square metre?",
+  "options": [
+   "4020 rupees",
+   "4260 rupees",
+   "4620 rupees",
+   "2220 rupees"
+  ],
+  "hints": [
+   "Draw the garden with a bigger rectangle round it. The path along the short sides makes the length longer.",
+   "The outer length is 19 plus 1 plus 1 metres and the outer breadth is 14 plus 3 plus 3 metres.",
+   "A similar one: a 10 metres by 6 metres lawn with a path 1 metres wide along the long sides and 2 metres along the short sides makes a 14 metres by 8 metres rectangle: 112 minus 60 equals 52 square metres."
+  ],
+  "steps": [
+   "Garden equals 19 times 14 equals 266 square metres.",
+   "Outer length equals 19 plus 1 plus 1 equals 21 metres, outer breadth equals 14 plus 3 plus 3 equals 20 metres, so the outer area equals 21 times 20 equals 420 square metres.",
+   "Path equals 420 minus 266 equals 154 square metres.",
+   "Cost equals 154 times 30 equals 4620 rupees.",
+   "So paving costs 4620 rupees."
+  ]
+ },
+ "G5C_AREA_030": {
+  "q": "A rectangular courtyard is 38 metres long and 9 metres wide. Then its length is increased by 4 metres and its breadth is decreased by 1 metres. What happens to its area?",
+  "options": [
+   "6 square metres more",
+   "4 square metres less",
+   "3 square metres more",
+   "6 square metres less"
+  ],
+  "hints": [
+   "Find the old area and the new area, then compare them.",
+   "The new rectangle is 38 plus 4 m by 9 minus 1 m.",
+   "A similar one: 10 metres by 6 metres is 60 square metres. With the length 2 metres more and the breadth 1 metres less it is 12 metres by 5 metres, 60 square metres: no change."
+  ],
+  "steps": [
+   "Old area equals 38 times 9 equals 342 square metres.",
+   "New sides: 38 plus 4 equals 42 metres and 9 minus 1 equals 8 metres.",
+   "New area equals 42 times 8 equals 336 square metres.",
+   "Change equals 342 minus 336 equals 6 square metres less.",
+   "So the area is 6 square metres less."
+  ]
+ },
+ "G5C_AREA_031": {
+  "q": "A rectangular garden is 32 metres long and 9 metres wide. Then its length is decreased by 4 metres and its breadth is increased by 5 metres. What happens to its area?",
+  "options": [
+   "104 square metres less",
+   "104 square metres more",
+   "20 square metres more",
+   "1 square metres more"
+  ],
+  "hints": [
+   "Find the old area and the new area, then compare them.",
+   "The new rectangle is 32 minus 4 m by 9 plus 5 m.",
+   "A similar one: 10 metres by 6 metres is 60 square metres. With the length 2 metres more and the breadth 1 metres less it is 12 metres by 5 metres, 60 square metres: no change."
+  ],
+  "steps": [
+   "Old area equals 32 times 9 equals 288 square metres.",
+   "New sides: 32 minus 4 equals 28 metres and 9 plus 5 equals 14 metres.",
+   "New area equals 28 times 14 equals 392 square metres.",
+   "Change equals 392 minus 288 equals 104 square metres more.",
+   "So the area is 104 square metres more."
+  ]
+ },
+ "G5C_AREA_032": {
+  "q": "A rectangular garden is 33 metres long and 24 metres wide. Then its length is increased by 3 metres and its breadth is decreased by 1 metres. What happens to its area?",
+  "options": [
+   "36 square metres more",
+   "36 square metres less",
+   "3 square metres more",
+   "2 square metres more"
+  ],
+  "hints": [
+   "Find the old area and the new area, then compare them.",
+   "The new rectangle is 33 plus 3 m by 24 minus 1 m.",
+   "A similar one: 10 metres by 6 metres is 60 square metres. With the length 2 metres more and the breadth 1 metres less it is 12 metres by 5 metres, 60 square metres: no change."
+  ],
+  "steps": [
+   "Old area equals 33 times 24 equals 792 square metres.",
+   "New sides: 33 plus 3 equals 36 metres and 24 minus 1 equals 23 metres.",
+   "New area equals 36 times 23 equals 828 square metres.",
+   "Change equals 828 minus 792 equals 36 square metres more.",
+   "So the area is 36 square metres more."
+  ]
+ },
+ "G5C_AREA_033": {
+  "q": "A rectangular plot is 26 metres long and 24 metres wide. Then its length is decreased by 8 metres and its breadth is increased by 3 metres. What happens to its area?",
+  "options": [
+   "138 square metres more",
+   "24 square metres less",
+   "138 square metres less",
+   "5 square metres less"
+  ],
+  "hints": [
+   "Find the old area and the new area, then compare them.",
+   "The new rectangle is 26 minus 8 m by 24 plus 3 m.",
+   "A similar one: 10 metres by 6 metres is 60 square metres. With the length 2 metres more and the breadth 1 metres less it is 12 metres by 5 metres, 60 square metres: no change."
+  ],
+  "steps": [
+   "Old area equals 26 times 24 equals 624 square metres.",
+   "New sides: 26 minus 8 equals 18 metres and 24 plus 3 equals 27 metres.",
+   "New area equals 18 times 27 equals 486 square metres.",
+   "Change equals 624 minus 486 equals 138 square metres less.",
+   "So the area is 138 square metres less."
+  ]
+ },
+ "G5C_AREA_034": {
+  "q": "A square has a side of 15 centimetres. A rectangle has the same area as the square, and its length is 25 centimetres. What is the perimeter of the rectangle?",
+  "options": [
+   "60 centimetres",
+   "68 centimetres",
+   "34 centimetres",
+   "80 centimetres"
+  ],
+  "hints": [
+   "Find the square's area first: the rectangle has the same area.",
+   "The rectangle's breadth is the area divided by its length, 25.",
+   "A similar one: a square of side 6 metres has an area of 36 square metres. A rectangle 9 metres long with that area is 4 metres wide, so its perimeter is 26 metres."
+  ],
+  "steps": [
+   "Area of the square equals 15 times 15 equals 225 square centimetres.",
+   "Breadth of the rectangle equals 225 divided by 25 equals 9 centimetres.",
+   "Perimeter equals 2 times 25 plus 9 equals 68 centimetres.",
+   "So the perimeter is 68 centimetres."
+  ]
+ },
+ "G5C_AREA_035": {
+  "q": "A square garden has a side of 22 metres. A rectangular garden has the same area, and its length is 44 metres. What is the cost of fencing the rectangular garden at 25 rupees per metre?",
+  "options": [
+   "2750 rupees",
+   "2200 rupees",
+   "1375 rupees",
+   "3300 rupees"
+  ],
+  "hints": [
+   "Find the square's area first: the rectangle has the same area.",
+   "The rectangle's breadth is the area divided by its length, 44.",
+   "A similar one: a square of side 6 metres has an area of 36 square metres. A rectangle 9 metres long with that area is 4 metres wide, so its perimeter is 26 metres."
+  ],
+  "steps": [
+   "Area of the square equals 22 times 22 equals 484 square metres.",
+   "Breadth of the rectangle equals 484 divided by 44 equals 11 metres.",
+   "Perimeter equals 2 times 44 plus 11 equals 110 metres.",
+   "Cost equals 110 times 25 equals 2750 rupees.",
+   "So fencing costs 2750 rupees."
+  ]
+ },
+ "G5C_AREA_036": {
+  "q": "A square has a side of 18 metres. A rectangle has the same area as the square, and its length is 36 metres. What is the perimeter of the rectangle?",
+  "options": [
+   "72 metres",
+   "45 metres",
+   "108 metres",
+   "90 metres"
+  ],
+  "hints": [
+   "Find the square's area first: the rectangle has the same area.",
+   "The rectangle's breadth is the area divided by its length, 36.",
+   "A similar one: a square of side 6 metres has an area of 36 square metres. A rectangle 9 metres long with that area is 4 metres wide, so its perimeter is 26 metres."
+  ],
+  "steps": [
+   "Area of the square equals 18 times 18 equals 324 square metres.",
+   "Breadth of the rectangle equals 324 divided by 36 equals 9 metres.",
+   "Perimeter equals 2 times 36 plus 9 equals 90 metres.",
+   "So the perimeter is 90 metres."
+  ]
+ },
+ "G5C_AREA_037": {
+  "q": "A square garden has a side of 30 metres. A rectangular garden has the same area, and its length is 36 metres. What is the cost of fencing the rectangular garden at 12 rupees per metre?",
+  "options": [
+   "1464 rupees",
+   "1440 rupees",
+   "732 rupees",
+   "1584 rupees"
+  ],
+  "hints": [
+   "Find the square's area first: the rectangle has the same area.",
+   "The rectangle's breadth is the area divided by its length, 36.",
+   "A similar one: a square of side 6 metres has an area of 36 square metres. A rectangle 9 metres long with that area is 4 metres wide, so its perimeter is 26 metres."
+  ],
+  "steps": [
+   "Area of the square equals 30 times 30 equals 900 square metres.",
+   "Breadth of the rectangle equals 900 divided by 36 equals 25 metres.",
+   "Perimeter equals 2 times 36 plus 25 equals 122 metres.",
+   "Cost equals 122 times 12 equals 1464 rupees.",
+   "So fencing costs 1464 rupees."
+  ]
+ },
+ "G5C_AREA_038": {
+  "q": "A room is 7 metres long, 5 metres wide and 4 metres high. It has a door 1 metres wide and 2 metres high. Zoya wants to paint the four walls at 30 rupees per square metre. What will it cost?",
+  "options": [
+   "990 rupees",
+   "2820 rupees",
+   "1380 rupees",
+   "2880 rupees"
+  ],
+  "hints": [
+   "Open the four walls out flat: they make one long strip as long as the distance round the floor.",
+   "That strip is 2 times 7 plus 5 m long and 4 metres high. Then take away what is not painted.",
+   "A similar one: a room 5 metres by 4 metres and 3 metres high has walls 18 metres long in all, so 18 times 3 equals 54 square metres of wall before taking away the door."
+  ],
+  "steps": [
+   "Distance round the floor equals 2 times 7 plus 5 equals 24 metres.",
+   "Four walls equals 24 times 4 equals 96 square metres.",
+   "Door equals 1 times 2 equals 2 square metres, so to paint equals 96 minus 2 equals 94 square metres.",
+   "Cost equals 94 times 30 equals 2820 rupees.",
+   "So painting costs 2820 rupees."
+  ]
+ },
+ "G5C_AREA_039": {
+  "q": "A room is 6 metres long, 5 metres wide and 3 metres high. It has a door 1 metres wide and 2 metres high and a window 2 metres wide and 2 metres high. Ishita wants to paint the four walls at 30 rupees per square metre. What will it cost?",
+  "options": [
+   "720 rupees",
+   "810 rupees",
+   "1800 rupees",
+   "1980 rupees"
+  ],
+  "hints": [
+   "Open the four walls out flat: they make one long strip as long as the distance round the floor.",
+   "That strip is 2 times 6 plus 5 m long and 3 metres high. Then take away what is not painted.",
+   "A similar one: a room 5 metres by 4 metres and 3 metres high has walls 18 metres long in all, so 18 times 3 equals 54 square metres of wall before taking away the door."
+  ],
+  "steps": [
+   "Distance round the floor equals 2 times 6 plus 5 equals 22 metres.",
+   "Four walls equals 22 times 3 equals 66 square metres.",
+   "Door and window equals 1 times 2 plus 2 times 2 equals 6 square metres, so to paint equals 66 minus 6 equals 60 square metres.",
+   "Cost equals 60 times 30 equals 1800 rupees.",
+   "So painting costs 1800 rupees."
+  ]
+ },
+ "G5C_AREA_040": {
+  "q": "A room is 9 metres long, 7 metres wide and 4 metres high. It has a door 1 metres wide and 2 metres high. Shreya wants to paint the four walls at 20 rupees per square metre. What will it cost?",
+  "options": [
+   "1220 rupees",
+   "1240 rupees",
+   "2560 rupees",
+   "2520 rupees"
+  ],
+  "hints": [
+   "Open the four walls out flat: they make one long strip as long as the distance round the floor.",
+   "That strip is 2 times 9 plus 7 m long and 4 metres high. Then take away what is not painted.",
+   "A similar one: a room 5 metres by 4 metres and 3 metres high has walls 18 metres long in all, so 18 times 3 equals 54 square metres of wall before taking away the door."
+  ],
+  "steps": [
+   "Distance round the floor equals 2 times 9 plus 7 equals 32 metres.",
+   "Four walls equals 32 times 4 equals 128 square metres.",
+   "Door equals 1 times 2 equals 2 square metres, so to paint equals 128 minus 2 equals 126 square metres.",
+   "Cost equals 126 times 20 equals 2520 rupees.",
+   "So painting costs 2520 rupees."
+  ]
+ },
+ "G5C_AREA_041": {
+  "q": "A room is 9 metres long, 5 metres wide and 4 metres high. It has a door 1 metres wide and 2 metres high and a window 2 metres wide and 1 metres high. Nandini wants to paint the four walls at 30 rupees per square metre. What will it cost?",
+  "options": [
+   "1230 rupees",
+   "3240 rupees",
+   "1560 rupees",
+   "3360 rupees"
+  ],
+  "hints": [
+   "Open the four walls out flat: they make one long strip as long as the distance round the floor.",
+   "That strip is 2 times 9 plus 5 m long and 4 metres high. Then take away what is not painted.",
+   "A similar one: a room 5 metres by 4 metres and 3 metres high has walls 18 metres long in all, so 18 times 3 equals 54 square metres of wall before taking away the door."
+  ],
+  "steps": [
+   "Distance round the floor equals 2 times 9 plus 5 equals 28 metres.",
+   "Four walls equals 28 times 4 equals 112 square metres.",
+   "Door and window equals 1 times 2 plus 2 times 1 equals 4 square metres, so to paint equals 112 minus 4 equals 108 square metres.",
+   "Cost equals 108 times 30 equals 3240 rupees.",
+   "So painting costs 3240 rupees."
+  ]
+ },
+ "G5C_AREA_042": {
+  "q": "The length and breadth of a rectangular park are in the ratio 7: 3, and its perimeter is 40 metres. What is its area?",
+  "options": [
+   "84 square metres",
+   "336 square metres",
+   "21 square metres",
+   "196 square metres"
+  ],
+  "hints": [
+   "Call one part of the ratio 1 part. The length is 7 parts and the breadth 3 parts.",
+   "Going round is two lengths and two breadths: 2 times 7 plus 3 parts make 40 metres.",
+   "A similar one: ratio 3: 1 and perimeter 40 metres. Going round is 8 parts, so 1 part is 5 metres: 15 metres by 5 metres, area 75 square metres."
+  ],
+  "steps": [
+   "Parts round the rectangle equals 2 times 7 plus 3 equals 20.",
+   "One part equals 40 divided by 20 equals 2 metres, so the sides are 7 times 2 equals 14 metres and 3 times 2 equals 6 metres.",
+   "Area equals 14 times 6 equals 84 square metres.",
+   "So the area is 84 square metres."
+  ]
+ },
+ "G5C_AREA_043": {
+  "q": "The length and breadth of a rectangular field are in the ratio 3: 2, and its perimeter is 60 metres. What is the cost of levelling it at 40 rupees per square metre?",
+  "options": [
+   "34560 rupees",
+   "2400 rupees",
+   "8640 rupees",
+   "12960 rupees"
+  ],
+  "hints": [
+   "Call one part of the ratio 1 part. The length is 3 parts and the breadth 2 parts.",
+   "Going round is two lengths and two breadths: 2 times 3 plus 2 parts make 60 metres.",
+   "A similar one: ratio 3: 1 and perimeter 40 metres. Going round is 8 parts, so 1 part is 5 metres: 15 metres by 5 metres, area 75 square metres."
+  ],
+  "steps": [
+   "Parts round the rectangle equals 2 times 3 plus 2 equals 10.",
+   "One part equals 60 divided by 10 equals 6 metres, so the sides are 3 times 6 equals 18 metres and 2 times 6 equals 12 metres.",
+   "Area equals 18 times 12 equals 216 square metres.",
+   "Cost equals 216 times 40 equals 8640 rupees.",
+   "So levelling costs 8640 rupees."
+  ]
+ },
+ "G5C_AREA_044": {
+  "q": "The length and breadth of a rectangular field are in the ratio 4: 3, and its perimeter is 84 metres. What is its area?",
+  "options": [
+   "1728 square metres",
+   "12 square metres",
+   "576 square metres",
+   "432 square metres"
+  ],
+  "hints": [
+   "Call one part of the ratio 1 part. The length is 4 parts and the breadth 3 parts.",
+   "Going round is two lengths and two breadths: 2 times 4 plus 3 parts make 84 metres.",
+   "A similar one: ratio 3: 1 and perimeter 40 metres. Going round is 8 parts, so 1 part is 5 metres: 15 metres by 5 metres, area 75 square metres."
+  ],
+  "steps": [
+   "Parts round the rectangle equals 2 times 4 plus 3 equals 14.",
+   "One part equals 84 divided by 14 equals 6 metres, so the sides are 4 times 6 equals 24 metres and 3 times 6 equals 18 metres.",
+   "Area equals 24 times 18 equals 432 square metres.",
+   "So the area is 432 square metres."
+  ]
+ },
+ "G5C_AREA_045": {
+  "q": "The length and breadth of a rectangular field are in the ratio 5: 3, and its perimeter is 32 metres. What is the cost of levelling it at 25 rupees per square metre?",
+  "options": [
+   "6000 rupees",
+   "1500 rupees",
+   "800 rupees",
+   "2500 rupees"
+  ],
+  "hints": [
+   "Call one part of the ratio 1 part. The length is 5 parts and the breadth 3 parts.",
+   "Going round is two lengths and two breadths: 2 times 5 plus 3 parts make 32 metres.",
+   "A similar one: ratio 3: 1 and perimeter 40 metres. Going round is 8 parts, so 1 part is 5 metres: 15 metres by 5 metres, area 75 square metres."
+  ],
+  "steps": [
+   "Parts round the rectangle equals 2 times 5 plus 3 equals 16.",
+   "One part equals 32 divided by 16 equals 2 metres, so the sides are 5 times 2 equals 10 metres and 3 times 2 equals 6 metres.",
+   "Area equals 10 times 6 equals 60 square metres.",
+   "Cost equals 60 times 25 equals 1500 rupees.",
+   "So levelling costs 1500 rupees."
+  ]
+ },
+ "G5C_TRIANGLES_001": {
+  "q": "A ladder leans against a wall. The wall stands at a right angle to the flat ground, and the ladder makes an angle of 20 degrees with the ground. What angle does the ladder make with the wall?",
+  "options": [
+   "160 degrees",
+   "70 degrees",
+   "90 degrees",
+   "250 degrees"
+  ],
+  "hints": [
+   "The wall, the ground and the ladder make a triangle, and one of its angles is the right angle.",
+   "The three angles add up to 180 degrees. Two of them are 90 degrees and 20 degrees.",
+   "A similar one: a right-angled triangle with an angle of 30 degrees has 180 minus 90 minus 30 equals 60 degrees as its third angle."
+  ],
+  "steps": [
+   "The triangle has a right angle 90 degrees and an angle of 20 degrees.",
+   "The two known angles add up to 90 plus 20 equals 110.",
+   "Third angle equals 180 minus 110 equals 70.",
+   "So the angle is 70 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_002": {
+  "q": "Kavya's wooden ramp is a right-angled triangle: its upright back meets the ground at a right angle. The slope meets the ground at 24 degrees. What is the angle at the top, between the slope and the upright back?",
+  "options": [
+   "156 degrees",
+   "90 degrees",
+   "66 degrees",
+   "246 degrees"
+  ],
+  "hints": [
+   "The wall, the ground and the slope make a triangle, and one of its angles is the right angle.",
+   "The three angles add up to 180 degrees. Two of them are 90 degrees and 24 degrees.",
+   "A similar one: a right-angled triangle with an angle of 30 degrees has 180 minus 90 minus 30 equals 60 degrees as its third angle."
+  ],
+  "steps": [
+   "The triangle has a right angle 90 degrees and an angle of 24 degrees.",
+   "The two known angles add up to 90 plus 24 equals 114.",
+   "Third angle equals 180 minus 114 equals 66.",
+   "So the angle is 66 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_003": {
+  "q": "A kite string is tied to a peg in the ground and runs up to a straight pole. The pole stands at a right angle to the ground, and the string makes 19 degrees with the ground. What angle does the string make with the pole?",
+  "options": [
+   "161 degrees",
+   "90 degrees",
+   "251 degrees",
+   "71 degrees"
+  ],
+  "hints": [
+   "The wall, the ground and the string make a triangle, and one of its angles is the right angle.",
+   "The three angles add up to 180 degrees. Two of them are 90 degrees and 19 degrees.",
+   "A similar one: a right-angled triangle with an angle of 30 degrees has 180 minus 90 minus 30 equals 60 degrees as its third angle."
+  ],
+  "steps": [
+   "The triangle has a right angle 90 degrees and an angle of 19 degrees.",
+   "The two known angles add up to 90 plus 19 equals 109.",
+   "Third angle equals 180 minus 109 equals 71.",
+   "So the angle is 71 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_004": {
+  "q": "The front of a hut's roof is an isosceles triangle: its two sloping sides are equal. The angle at the top of the roof is 98 degrees. What is each of the two angles at the bottom of the roof?",
+  "options": [
+   "41 degrees",
+   "82 degrees",
+   "49 degrees",
+   "131 degrees"
+  ],
+  "hints": [
+   "In an isosceles triangle, the two angles opposite the equal sides are equal.",
+   "Take the 98 degrees angle from 180 degrees, then share what is left between the two equal angles.",
+   "A similar one: if the top angle is 40 degrees, each of the others is 180 minus 40 divided by 2 equals 70 degrees."
+  ],
+  "steps": [
+   "The three angles add up to 180 degrees.",
+   "The two equal angles together equals 180 minus 98 equals 82.",
+   "Each equal angle equals 82 divided by 2 equals 41.",
+   "So each angle is 41 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_005": {
+  "q": "Manoj folds a square scarf into an isosceles triangle with two equal sides. The angle between the two equal sides is 102 degrees. What is each of the other two angles?",
+  "options": [
+   "78 degrees",
+   "51 degrees",
+   "39 degrees",
+   "129 degrees"
+  ],
+  "hints": [
+   "In an isosceles triangle, the two angles opposite the equal sides are equal.",
+   "Take the 102 degrees angle from 180 degrees, then share what is left between the two equal angles.",
+   "A similar one: if the top angle is 40 degrees, each of the others is 180 minus 40 divided by 2 equals 70 degrees."
+  ],
+  "steps": [
+   "The three angles add up to 180 degrees.",
+   "The two equal angles together equals 180 minus 102 equals 78.",
+   "Each equal angle equals 78 divided by 2 equals 39.",
+   "So each angle is 39 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_006": {
+  "q": "The front of a hut's roof is an isosceles triangle: its two sloping sides are equal. The angle at the top of the roof is 44 degrees. What is each of the two angles at the bottom of the roof?",
+  "options": [
+   "136 degrees",
+   "68 degrees",
+   "22 degrees",
+   "158 degrees"
+  ],
+  "hints": [
+   "In an isosceles triangle, the two angles opposite the equal sides are equal.",
+   "Take the 44 degrees angle from 180 degrees, then share what is left between the two equal angles.",
+   "A similar one: if the top angle is 40 degrees, each of the others is 180 minus 40 divided by 2 equals 70 degrees."
+  ],
+  "steps": [
+   "The three angles add up to 180 degrees.",
+   "The two equal angles together equals 180 minus 44 equals 136.",
+   "Each equal angle equals 136 divided by 2 equals 68.",
+   "So each angle is 68 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_007": {
+  "q": "In triangle PQR, the side QR is made longer beyond R to a point S. Angle P is 71 degrees and angle Q is 53 degrees. What is the exterior angle PRS?",
+  "options": [
+   "124 degrees",
+   "56 degrees",
+   "109 degrees",
+   "236 degrees"
+  ],
+  "hints": [
+   "An exterior angle of a triangle equals the two inside angles that are far from it, added together.",
+   "The two far angles here are 71 degrees and 53 degrees.",
+   "A similar one: far angles of 40 degrees and 75 degrees give an exterior angle of 40 plus 75 equals 115 degrees."
+  ],
+  "steps": [
+   "The exterior angle equals the two far inside angles added together.",
+   "Exterior angle equals 71 plus 53 equals 124.",
+   "Check: the inside angle at that corner is 180 minus 124 equals 56, and 71 plus 53 plus 56 equals 180.",
+   "So the exterior angle is 124 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_008": {
+  "q": "A triangular flag is pinned to a straight pole. Two of its angles, away from the pole corner, are 28 degrees and 76 degrees. The pole carries on past that corner in a straight line. What is the exterior angle at that corner?",
+  "options": [
+   "76 degrees",
+   "152 degrees",
+   "256 degrees",
+   "104 degrees"
+  ],
+  "hints": [
+   "An exterior angle of a triangle equals the two inside angles that are far from it, added together.",
+   "The two far angles here are 28 degrees and 76 degrees.",
+   "A similar one: far angles of 40 degrees and 75 degrees give an exterior angle of 40 plus 75 equals 115 degrees."
+  ],
+  "steps": [
+   "The exterior angle equals the two far inside angles added together.",
+   "Exterior angle equals 28 plus 76 equals 104.",
+   "Check: the inside angle at that corner is 180 minus 104 equals 76, and 28 plus 76 plus 76 equals 180.",
+   "So the exterior angle is 104 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_009": {
+  "q": "A flower bed in a park is an equilateral triangle. The fence all round it is 120 metres long. How long is each side of the flower bed?",
+  "options": [
+   "30 metres",
+   "360 metres",
+   "60 metres",
+   "40 metres"
+  ],
+  "hints": [
+   "All three sides of an equilateral triangle are equal.",
+   "The fence is the perimeter: 3 equal sides together make 120 metres.",
+   "A similar one: an equilateral triangle with a perimeter of 75 metres has sides of 75 divided by 3 equals 25 metres."
+  ],
+  "steps": [
+   "Perimeter equals 3 equal sides equals 120 metres.",
+   "Each side equals 120 divided by 3 equals 40 metres.",
+   "Check: 40 plus 40 plus 40 equals 120.",
+   "So each side is 40 metres."
+  ]
+ },
+ "G5C_TRIANGLES_010": {
+  "q": "Sana bends a wire into a square of side 36 centimetres. Then she bends the same wire into an equilateral triangle. How long is each side of the triangle?",
+  "options": [
+   "144 centimetres",
+   "48 centimetres",
+   "36 centimetres",
+   "27 centimetres"
+  ],
+  "hints": [
+   "The same wire makes both shapes, so their perimeters are equal.",
+   "Find the wire's length from the square first: 4 sides of 36 centimetres.",
+   "A similar one: a square of side 15 centimetres uses 60 centimetres of wire, which makes a triangle with sides of 60 divided by 3 equals 20 centimetres."
+  ],
+  "steps": [
+   "Wire equals perimeter of the square equals 4 times 36 equals 144 centimetres.",
+   "The triangle's 3 equal sides share it: 144 divided by 3 equals 48 centimetres.",
+   "Check: 3 times 48 equals 144.",
+   "So each side is 48 centimetres."
+  ]
+ },
+ "G5C_TRIANGLES_011": {
+  "q": "A flag for Nandini's school sports day is a right-angled triangle. The two sides that meet at the right angle are 16 centimetres and 25 centimetres long. What is the area of the flag?",
+  "options": [
+   "400 square centimetres",
+   "41 square centimetres",
+   "200 square centimetres",
+   "82 square centimetres"
+  ],
+  "hints": [
+   "A right-angled triangle is half of a rectangle with the same two short sides.",
+   "The rectangle would be 16 times 25. Take half of it.",
+   "A similar one: a right-angled triangle with short sides 8 centimetres and 6 centimetres has an area of one half times 8 times 6 equals 24 square centimetres."
+  ],
+  "steps": [
+   "The triangle is half of a 16 by 25 rectangle.",
+   "Rectangle equals 16 times 25 equals 400.",
+   "Triangle equals one half times 400 equals 400 divided by 2 equals 200.",
+   "So the area is 200 square centimetres."
+  ]
+ },
+ "G5C_TRIANGLES_012": {
+  "q": "A corner of a rectangular garden is cut off to make a right-angled triangular herb patch. The two sides along the garden's edges are 16 metres and 40 metres. What is the area of the herb patch?",
+  "options": [
+   "320 square metres",
+   "640 square metres",
+   "56 square metres",
+   "112 square metres"
+  ],
+  "hints": [
+   "A right-angled triangle is half of a rectangle with the same two short sides.",
+   "The rectangle would be 16 times 40. Take half of it.",
+   "A similar one: a right-angled triangle with short sides 8 centimetres and 6 centimetres has an area of one half times 8 times 6 equals 24 square centimetres."
+  ],
+  "steps": [
+   "The triangle is half of a 16 by 40 rectangle.",
+   "Rectangle equals 16 times 40 equals 640.",
+   "Triangle equals one half times 640 equals 640 divided by 2 equals 320.",
+   "So the area is 320 square metres."
+  ]
+ },
+ "G5C_TRIANGLES_013": {
+  "q": "The angles of a triangular sail are in the ratio 2: 3: 4. What is its largest angle?",
+  "options": [
+   "160 degrees",
+   "20 degrees",
+   "80 degrees",
+   "60 degrees"
+  ],
+  "hints": [
+   "A ratio of 2: 3: 4 means the 180 degrees is shared into 2 plus 3 plus 4 equal parts.",
+   "Find one part first: 180 divided by number of parts. Then the largest angle is 4 parts.",
+   "A similar one: angles in the ratio 1: 2: 3 make 6 parts, so one part is 30 degrees and the angles are 30 degrees, 60 degrees and 90 degrees."
+  ],
+  "steps": [
+   "Parts in all equals 2 plus 3 plus 4 equals 9.",
+   "One part equals 180 divided by 9 equals 20.",
+   "The angles are 2 times 20 equals 40, 3 times 20 equals 60 and 4 times 20 equals 80.",
+   "So the largest angle is 80 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_014": {
+  "q": "The angles of a triangular garden plot are in the ratio 3: 4: 8. What is its smallest angle?",
+  "options": [
+   "96 degrees",
+   "48 degrees",
+   "72 degrees",
+   "36 degrees"
+  ],
+  "hints": [
+   "A ratio of 3: 4: 8 means the 180 degrees is shared into 3 plus 4 plus 8 equal parts.",
+   "Find one part first: 180 divided by number of parts. Then the smallest angle is 3 parts.",
+   "A similar one: angles in the ratio 1: 2: 3 make 6 parts, so one part is 30 degrees and the angles are 30 degrees, 60 degrees and 90 degrees."
+  ],
+  "steps": [
+   "Parts in all equals 3 plus 4 plus 8 equals 15.",
+   "One part equals 180 divided by 15 equals 12.",
+   "The angles are 3 times 12 equals 36, 4 times 12 equals 48 and 8 times 12 equals 96.",
+   "So the smallest angle is 36 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_015": {
+  "q": "The angles of a triangular sail are in the ratio 3: 7: 8. What is its largest angle?",
+  "options": [
+   "80 degrees",
+   "160 degrees",
+   "10 degrees",
+   "70 degrees"
+  ],
+  "hints": [
+   "A ratio of 3: 7: 8 means the 180 degrees is shared into 3 plus 7 plus 8 equal parts.",
+   "Find one part first: 180 divided by number of parts. Then the largest angle is 8 parts.",
+   "A similar one: angles in the ratio 1: 2: 3 make 6 parts, so one part is 30 degrees and the angles are 30 degrees, 60 degrees and 90 degrees."
+  ],
+  "steps": [
+   "Parts in all equals 3 plus 7 plus 8 equals 18.",
+   "One part equals 180 divided by 18 equals 10.",
+   "The angles are 3 times 10 equals 30, 7 times 10 equals 70 and 8 times 10 equals 80.",
+   "So the largest angle is 80 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_016": {
+  "q": "The angles of a triangular sail are in the ratio 3: 5: 12. What is its smallest angle?",
+  "options": [
+   "108 degrees",
+   "27 degrees",
+   "45 degrees",
+   "54 degrees"
+  ],
+  "hints": [
+   "A ratio of 3: 5: 12 means the 180 degrees is shared into 3 plus 5 plus 12 equal parts.",
+   "Find one part first: 180 divided by number of parts. Then the smallest angle is 3 parts.",
+   "A similar one: angles in the ratio 1: 2: 3 make 6 parts, so one part is 30 degrees and the angles are 30 degrees, 60 degrees and 90 degrees."
+  ],
+  "steps": [
+   "Parts in all equals 3 plus 5 plus 12 equals 20.",
+   "One part equals 180 divided by 20 equals 9.",
+   "The angles are 3 times 9 equals 27, 5 times 9 equals 45 and 12 times 9 equals 108.",
+   "So the smallest angle is 27 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_017": {
+  "q": "One angle of a triangular piece of cardboard is 38 degrees. A second angle is twice the first. What is the third angle?",
+  "options": [
+   "104 degrees",
+   "114 degrees",
+   "66 degrees",
+   "140 degrees"
+  ],
+  "hints": [
+   "Work out the second angle first, then use the 180 degrees rule.",
+   "The second angle is twice the first. Then take both angles from 180 degrees.",
+   "A similar one: one angle 40 degrees, a second 25 degrees more, so 65 degrees. The third is 180 minus 40 minus 65 equals 75 degrees."
+  ],
+  "steps": [
+   "Second angle equals 2 times 38 equals 76.",
+   "The two angles together equals 38 plus 76 equals 114.",
+   "Third angle equals 180 minus 114 equals 66.",
+   "So the third angle is 66 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_018": {
+  "q": "One angle of a triangular signboard is 46 degrees. A second angle is 38 degrees more than the first. What is the third angle?",
+  "options": [
+   "96 degrees",
+   "88 degrees",
+   "130 degrees",
+   "50 degrees"
+  ],
+  "hints": [
+   "Work out the second angle first, then use the 180 degrees rule.",
+   "The second angle is 38 degrees more than the first. Then take both angles from 180 degrees.",
+   "A similar one: one angle 40 degrees, a second 25 degrees more, so 65 degrees. The third is 180 minus 40 minus 65 equals 75 degrees."
+  ],
+  "steps": [
+   "Second angle equals 46 plus 38 equals 84.",
+   "The two angles together equals 46 plus 84 equals 130.",
+   "Third angle equals 180 minus 130 equals 50.",
+   "So the third angle is 50 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_019": {
+  "q": "One angle of a triangular piece of cardboard is 25 degrees. A second angle is twice the first. What is the third angle?",
+  "options": [
+   "130 degrees",
+   "105 degrees",
+   "75 degrees",
+   "153 degrees"
+  ],
+  "hints": [
+   "Work out the second angle first, then use the 180 degrees rule.",
+   "The second angle is twice the first. Then take both angles from 180 degrees.",
+   "A similar one: one angle 40 degrees, a second 25 degrees more, so 65 degrees. The third is 180 minus 40 minus 65 equals 75 degrees."
+  ],
+  "steps": [
+   "Second angle equals 2 times 25 equals 50.",
+   "The two angles together equals 25 plus 50 equals 75.",
+   "Third angle equals 180 minus 75 equals 105.",
+   "So the third angle is 105 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_020": {
+  "q": "In an isosceles triangle, the two equal angles are each 74 degrees. What is the third angle?",
+  "options": [
+   "32 degrees",
+   "106 degrees",
+   "148 degrees",
+   "53 degrees"
+  ],
+  "hints": [
+   "Two angles are 74 degrees each, so together they take up 2 times 74 degrees.",
+   "The third angle is what is left of 180 degrees after both equal angles.",
+   "A similar one: two equal angles of 50 degrees each leave 180 minus 50 minus 50 equals 80 degrees for the third angle."
+  ],
+  "steps": [
+   "The two equal angles together equals 74 plus 74 equals 148.",
+   "Third angle equals 180 minus 148 equals 32.",
+   "Check: 74 plus 74 plus 32 equals 180.",
+   "So the third angle is 32 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_021": {
+  "q": "Pooja cuts a triangle from card with two equal sides. The two angles at the ends of the third side are each 76 degrees. What is the angle between the two equal sides?",
+  "options": [
+   "104 degrees",
+   "152 degrees",
+   "28 degrees",
+   "52 degrees"
+  ],
+  "hints": [
+   "Two angles are 76 degrees each, so together they take up 2 times 76 degrees.",
+   "The third angle is what is left of 180 degrees after both equal angles.",
+   "A similar one: two equal angles of 50 degrees each leave 180 minus 50 minus 50 equals 80 degrees for the third angle."
+  ],
+  "steps": [
+   "The two equal angles together equals 76 plus 76 equals 152.",
+   "Third angle equals 180 minus 152 equals 28.",
+   "Check: 76 plus 76 plus 28 equals 180.",
+   "So the third angle is 28 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_022": {
+  "q": "In an isosceles triangle, the two equal angles are each 64 degrees. What is the third angle?",
+  "options": [
+   "52 degrees",
+   "116 degrees",
+   "128 degrees",
+   "58 degrees"
+  ],
+  "hints": [
+   "Two angles are 64 degrees each, so together they take up 2 times 64 degrees.",
+   "The third angle is what is left of 180 degrees after both equal angles.",
+   "A similar one: two equal angles of 50 degrees each leave 180 minus 50 minus 50 equals 80 degrees for the third angle."
+  ],
+  "steps": [
+   "The two equal angles together equals 64 plus 64 equals 128.",
+   "Third angle equals 180 minus 128 equals 52.",
+   "Check: 64 plus 64 plus 52 equals 180.",
+   "So the third angle is 52 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_023": {
+  "q": "In triangle ABC, the side BC is made longer beyond C. The exterior angle at C is 121 degrees, and angle A is 43 degrees. What is angle B?",
+  "options": [
+   "59 degrees",
+   "78 degrees",
+   "164 degrees",
+   "137 degrees"
+  ],
+  "hints": [
+   "An exterior angle equals the two inside angles far from it added together.",
+   "So angle A and angle B together make 121 degrees.",
+   "A similar one: an exterior angle of 120 degrees with one far angle of 50 degrees leaves 70 degrees for the other far angle."
+  ],
+  "steps": [
+   "The exterior angle at C equals angle A plus angle B.",
+   "Angle B equals 121 minus 43 equals 78.",
+   "Check: angle C equals 180 minus 121 equals 59, and 43 plus 78 plus 59 equals 180.",
+   "So angle B is 78 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_024": {
+  "q": "One side of a triangle is made longer, making an exterior angle of 119 degrees. One of the two inside angles far from it is 56 degrees. What is the largest inside angle of the triangle?",
+  "options": [
+   "119 degrees",
+   "61 degrees",
+   "124 degrees",
+   "63 degrees"
+  ],
+  "hints": [
+   "An exterior angle equals the two inside angles far from it added together.",
+   "The inside angle next to the exterior angle makes 180 degrees with it.",
+   "A similar one: an exterior angle of 120 degrees with one far angle of 50 degrees leaves 70 degrees for the other far angle."
+  ],
+  "steps": [
+   "The other far angle equals 119 minus 56 equals 63.",
+   "The inside angle next to the exterior angle equals 180 minus 119 equals 61.",
+   "The three angles are 56, 63 and 61 they add up to 180.",
+   "So the largest inside angle is 63 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_025": {
+  "q": "Priya has two sticks, 7 centimetres and 17 centimetres long, for two sides of a triangle. The third stick must be a whole number of centimetres. How many different lengths could the third stick be?",
+  "options": [
+   "15",
+   "14",
+   "23",
+   "13"
+  ],
+  "hints": [
+   "Any two sides of a triangle together must be longer than the third side.",
+   "The third side must be longer than 17 minus 7 and shorter than 7 plus 17.",
+   "A similar one: sides of 3 centimetres and 8 centimetres. The third side is between 5 centimetres and 11 centimetres, so it can be 6, 7, 8, 9 or 10 centimetres."
+  ],
+  "steps": [
+   "The third side must be longer than 17 minus 7 equals 10 centimetres.",
+   "It must be shorter than 7 plus 17 equals 24 centimetres.",
+   "Whole numbers from 11 to 23: 23 minus 11 plus 1 equals 13 lengths.",
+   "So the third stick could be 13 different lengths."
+  ]
+ },
+ "G5C_TRIANGLES_026": {
+  "q": "Two sides of a triangular frame are 10 centimetres and 21 centimetres. The third side is a whole number of centimetres. What is the greatest length the third side can have?",
+  "options": [
+   "31 centimetres",
+   "12 centimetres",
+   "30 centimetres",
+   "32 centimetres"
+  ],
+  "hints": [
+   "Any two sides of a triangle together must be longer than the third side.",
+   "The third side must be longer than 21 minus 10 and shorter than 10 plus 21.",
+   "A similar one: sides of 3 centimetres and 8 centimetres. The third side is between 5 centimetres and 11 centimetres, so it can be 6, 7, 8, 9 or 10 centimetres."
+  ],
+  "steps": [
+   "The third side must be shorter than 10 plus 21 equals 31 centimetres.",
+   "It must also be longer than 21 minus 10 equals 11 centimetres.",
+   "The greatest whole number below 31 is 31 minus 1 equals 30.",
+   "So the greatest length is 30 centimetres."
+  ]
+ },
+ "G5C_TRIANGLES_027": {
+  "q": "Aarav has two sticks, 11 centimetres and 22 centimetres long, for two sides of a triangle. The third stick must be a whole number of centimetres. How many different lengths could the third stick be?",
+  "options": [
+   "23",
+   "21",
+   "22",
+   "32"
+  ],
+  "hints": [
+   "Any two sides of a triangle together must be longer than the third side.",
+   "The third side must be longer than 22 minus 11 and shorter than 11 plus 22.",
+   "A similar one: sides of 3 centimetres and 8 centimetres. The third side is between 5 centimetres and 11 centimetres, so it can be 6, 7, 8, 9 or 10 centimetres."
+  ],
+  "steps": [
+   "The third side must be longer than 22 minus 11 equals 11 centimetres.",
+   "It must be shorter than 11 plus 22 equals 33 centimetres.",
+   "Whole numbers from 12 to 32: 32 minus 12 plus 1 equals 21 lengths.",
+   "So the third stick could be 21 different lengths."
+  ]
+ },
+ "G5C_TRIANGLES_028": {
+  "q": "The two equal sides of an isosceles triangular garden are 54 metres each. Its perimeter is 174 metres. How long is the third side?",
+  "options": [
+   "66 metres",
+   "120 metres",
+   "108 metres",
+   "58 metres"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal sides. The perimeter is all three sides together.",
+   "Take away what you know from 174 metres, then see what is left.",
+   "A similar one: equal sides of 10 centimetres and a perimeter of 32 centimetres leave 32 minus 10 minus 10 equals 12 centimetres for the third side."
+  ],
+  "steps": [
+   "The two equal sides together equals 54 plus 54 equals 108 metres.",
+   "Third side equals 174 minus 108 equals 66 metres.",
+   "Check: 54 plus 54 plus 66 equals 174.",
+   "So the third side is 66 metres."
+  ]
+ },
+ "G5C_TRIANGLES_029": {
+  "q": "An isosceles triangular badge has a perimeter of 185 centimetres. Its unequal side is 35 centimetres. How long is each of the two equal sides?",
+  "options": [
+   "150 centimetres",
+   "75 centimetres",
+   "110 centimetres",
+   "50 centimetres"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal sides. The perimeter is all three sides together.",
+   "Take away what you know from 185 centimetres, then see what is left.",
+   "A similar one: equal sides of 10 centimetres and a perimeter of 32 centimetres leave 32 minus 10 minus 10 equals 12 centimetres for the third side."
+  ],
+  "steps": [
+   "The two equal sides together equals 185 minus 35 equals 150 centimetres.",
+   "Each equal side equals 150 divided by 2 equals 75 centimetres.",
+   "Check: 75 plus 75 plus 35 equals 185.",
+   "So each equal side is 75 centimetres."
+  ]
+ },
+ "G5C_TRIANGLES_030": {
+  "q": "The two equal sides of an isosceles triangular garden are 90 metres each. Its perimeter is 239 metres. How long is the third side?",
+  "options": [
+   "59 metres",
+   "149 metres",
+   "180 metres",
+   "329 metres"
+  ],
+  "hints": [
+   "An isosceles triangle has two equal sides. The perimeter is all three sides together.",
+   "Take away what you know from 239 metres, then see what is left.",
+   "A similar one: equal sides of 10 centimetres and a perimeter of 32 centimetres leave 32 minus 10 minus 10 equals 12 centimetres for the third side."
+  ],
+  "steps": [
+   "The two equal sides together equals 90 plus 90 equals 180 metres.",
+   "Third side equals 239 minus 180 equals 59 metres.",
+   "Check: 90 plus 90 plus 59 equals 239.",
+   "So the third side is 59 metres."
+  ]
+ },
+ "G5C_TRIANGLES_031": {
+  "q": "The angles of a triangle are in the ratio 3: 7: 8. What kind of triangle is it?",
+  "options": [
+   "right-angled",
+   "obtuse-angled",
+   "equilateral",
+   "acute-angled"
+  ],
+  "hints": [
+   "Find all three angles first. Then look at the largest one.",
+   "Compare the largest angle with 90 degrees: less, equal or more?",
+   "A similar one: angles of 30 degrees, 50 degrees and 100 degrees. The largest, 100 degrees, is more than 90 degrees, so the triangle is obtuse-angled."
+  ],
+  "steps": [
+   "Parts equals 3 plus 7 plus 8 equals 18, so one part equals 180 divided by 18 equals 10.",
+   "The angles are 30, 70 and 80.",
+   "The largest angle is 80, compared with 90.",
+   "So the triangle is acute-angled."
+  ]
+ },
+ "G5C_TRIANGLES_032": {
+  "q": "Two angles of a triangular tile are 29 degrees and 54 degrees. What kind of triangle is the tile, by its angles?",
+  "options": [
+   "acute-angled",
+   "right-angled",
+   "obtuse-angled",
+   "equilateral"
+  ],
+  "hints": [
+   "Find all three angles first. Then look at the largest one.",
+   "Compare the largest angle with 90 degrees: less, equal or more?",
+   "A similar one: angles of 30 degrees, 50 degrees and 100 degrees. The largest, 100 degrees, is more than 90 degrees, so the triangle is obtuse-angled."
+  ],
+  "steps": [
+   "Third angle equals 180 minus 29 minus 54 equals 97.",
+   "The angles are 29, 54 and 97.",
+   "The largest angle is 97, compared with 90.",
+   "So the triangle is obtuse-angled."
+  ]
+ },
+ "G5C_TRIANGLES_033": {
+  "q": "In an isosceles triangle, the two equal sides are 4x plus 3 centimetres and 6x minus 3 centimetres, and the third side is 3x plus 1 centimetres. What is the perimeter of the triangle?",
+  "options": [
+   "3 centimetres",
+   "25 centimetres",
+   "45 centimetres",
+   "40 centimetres"
+  ],
+  "hints": [
+   "The two equal sides are equal, so set 4x plus 3 equal to 6x minus 3 and find x.",
+   "Add 3 to both sides and take 4x from both sides; then put x into all three sides.",
+   "A similar one: equal sides x plus 7 and 2x plus 2 give x equals 5, so the sides are 12 and 12."
+  ],
+  "steps": [
+   "The equal sides match: 4x plus 3 equals 6x minus 3.",
+   "Add 3 to both sides and take away 4x: 2x equals 6, so x equals 6 divided by 2 equals 3.",
+   "Sides: 4 times 3 plus 3 equals 15, 15, and 3 times 3 plus 1 equals 10.",
+   "Perimeter equals 15 plus 15 plus 10 equals 40 centimetres.",
+   "So the perimeter is 40 centimetres."
+  ]
+ },
+ "G5C_TRIANGLES_034": {
+  "q": "An isosceles triangle has two equal sides of 3x plus 1 centimetres each and a third side of 2x plus 9 centimetres. Its perimeter is 67 centimetres. How long is the third side?",
+  "options": [
+   "23 centimetres",
+   "7 centimetres",
+   "22 centimetres",
+   "45 centimetres"
+  ],
+  "hints": [
+   "Write the perimeter with x: two equal sides and the third side.",
+   "Gather the x's and the numbers, set the total equal to 67, and solve for x.",
+   "A similar one: equal sides x plus 2 and third side x plus 1 with perimeter 20 give 3x plus 5 equals 20, so x equals 5."
+  ],
+  "steps": [
+   "Perimeter: 2 times 3x plus 1 plus 2x plus 9 equals 8x plus 11.",
+   "8x plus 11 equals 67, so 8x equals 67 minus 11 equals 56.",
+   "x equals 56 divided by 8 equals 7.",
+   "Third side equals 2 times 7 plus 9 equals 23 centimetres.",
+   "So the third side is 23 centimetres."
+  ]
+ },
+ "G5C_TRIANGLES_035": {
+  "q": "In an isosceles triangle, the two equal sides are 2x plus 9 centimetres and 5x minus 6 centimetres, and the third side is 2x plus 7 centimetres. What is the perimeter of the triangle?",
+  "options": [
+   "5 centimetres",
+   "55 centimetres",
+   "36 centimetres",
+   "57 centimetres"
+  ],
+  "hints": [
+   "The two equal sides are equal, so set 2x plus 9 equal to 5x minus 6 and find x.",
+   "Add 6 to both sides and take 2x from both sides; then put x into all three sides.",
+   "A similar one: equal sides x plus 7 and 2x plus 2 give x equals 5, so the sides are 12 and 12."
+  ],
+  "steps": [
+   "The equal sides match: 2x plus 9 equals 5x minus 6.",
+   "Add 6 to both sides and take away 2x: 3x equals 15, so x equals 15 divided by 3 equals 5.",
+   "Sides: 2 times 5 plus 9 equals 19, 19, and 2 times 5 plus 7 equals 17.",
+   "Perimeter equals 19 plus 19 plus 17 equals 55 centimetres.",
+   "So the perimeter is 55 centimetres."
+  ]
+ },
+ "G5C_TRIANGLES_036": {
+  "q": "An exterior angle of a triangle is 108 degrees. Of the two inside angles far from it, one is 8 degrees more than the other. What is the largest inside angle of the triangle?",
+  "options": [
+   "58 degrees",
+   "108 degrees",
+   "72 degrees",
+   "50 degrees"
+  ],
+  "hints": [
+   "The exterior angle equals the two far inside angles added together.",
+   "Take the extra 8 degrees away from 108 degrees; what is left is two copies of the smaller far angle.",
+   "A similar one: an exterior angle of 100 degrees whose far angles differ by 20 degrees gives far angles of 40 degrees and 60 degrees."
+  ],
+  "steps": [
+   "The far angles add up to 108: 108 minus 8 equals 100, and 100 divided by 2 equals 50.",
+   "The far angles are 50 and 50 plus 8 equals 58.",
+   "The third angle equals 180 minus 108 equals 72.",
+   "So the largest inside angle is 72 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_037": {
+  "q": "An exterior angle of a triangle is 102 degrees. Of the two inside angles far from it, one is 24 degrees more than the other. What is the smallest inside angle of the triangle?",
+  "options": [
+   "39 degrees",
+   "51 degrees",
+   "63 degrees",
+   "78 degrees"
+  ],
+  "hints": [
+   "The exterior angle equals the two far inside angles added together.",
+   "Take the extra 24 degrees away from 102 degrees; what is left is two copies of the smaller far angle.",
+   "A similar one: an exterior angle of 100 degrees whose far angles differ by 20 degrees gives far angles of 40 degrees and 60 degrees."
+  ],
+  "steps": [
+   "The far angles add up to 102: 102 minus 24 equals 78, and 78 divided by 2 equals 39.",
+   "The far angles are 39 and 39 plus 24 equals 63.",
+   "The third angle equals 180 minus 102 equals 78.",
+   "So the smallest inside angle is 39 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_038": {
+  "q": "An exterior angle of a triangle is 108 degrees. Of the two inside angles far from it, one is 22 degrees more than the other. What is the largest inside angle of the triangle?",
+  "options": [
+   "65 degrees",
+   "72 degrees",
+   "108 degrees",
+   "43 degrees"
+  ],
+  "hints": [
+   "The exterior angle equals the two far inside angles added together.",
+   "Take the extra 22 degrees away from 108 degrees; what is left is two copies of the smaller far angle.",
+   "A similar one: an exterior angle of 100 degrees whose far angles differ by 20 degrees gives far angles of 40 degrees and 60 degrees."
+  ],
+  "steps": [
+   "The far angles add up to 108: 108 minus 22 equals 86, and 86 divided by 2 equals 43.",
+   "The far angles are 43 and 43 plus 22 equals 65.",
+   "The third angle equals 180 minus 108 equals 72.",
+   "So the largest inside angle is 72 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_039": {
+  "q": "A triangular plot of land is isosceles. Its perimeter is 81 metres, and its third side is 6 metres longer than each of the equal sides. How long is each equal side?",
+  "options": [
+   "37.5 metres",
+   "27 metres",
+   "31 metres",
+   "25 metres"
+  ],
+  "hints": [
+   "Call each equal side one length. The third side is that length and 6 metres more.",
+   "Take the extra 6 metres off the perimeter; what is left is 3 equal lengths.",
+   "A similar one: perimeter 40 centimetres and the third side 4 centimetres longer. 40 minus 4 equals 36, and 36 divided by 3 equals 12 centimetres for each equal side."
+  ],
+  "steps": [
+   "Take off the extra: 81 minus 6 equals 75 metres.",
+   "That is 3 equal lengths: 75 divided by 3 equals 25 metres for each equal side.",
+   "Third side equals 25 plus 6 equals 31 metres; check 25 plus 25 plus 31 equals 81.",
+   "So each equal side is 25 metres."
+  ]
+ },
+ "G5C_TRIANGLES_040": {
+  "q": "A triangular plot of land is isosceles. Its perimeter is 108 metres, and its third side is 9 metres longer than each of the equal sides. How long is the third side?",
+  "options": [
+   "33 metres",
+   "45 metres",
+   "42 metres",
+   "58.5 metres"
+  ],
+  "hints": [
+   "Call each equal side one length. The third side is that length and 9 metres more.",
+   "Take the extra 9 metres off the perimeter; what is left is 3 equal lengths.",
+   "A similar one: perimeter 40 centimetres and the third side 4 centimetres longer. 40 minus 4 equals 36, and 36 divided by 3 equals 12 centimetres for each equal side."
+  ],
+  "steps": [
+   "Take off the extra: 108 minus 9 equals 99 metres.",
+   "That is 3 equal lengths: 99 divided by 3 equals 33 metres for each equal side.",
+   "Third side equals 33 plus 9 equals 42 metres; check 33 plus 33 plus 42 equals 108.",
+   "So the third side is 42 metres."
+  ]
+ },
+ "G5C_TRIANGLES_041": {
+  "q": "A triangular plot of land is isosceles. Its perimeter is 108 metres, and its third side is 9 metres longer than each of the equal sides. How long is each equal side?",
+  "options": [
+   "49.5 metres",
+   "36 metres",
+   "42 metres",
+   "33 metres"
+  ],
+  "hints": [
+   "Call each equal side one length. The third side is that length and 9 metres more.",
+   "Take the extra 9 metres off the perimeter; what is left is 3 equal lengths.",
+   "A similar one: perimeter 40 centimetres and the third side 4 centimetres longer. 40 minus 4 equals 36, and 36 divided by 3 equals 12 centimetres for each equal side."
+  ],
+  "steps": [
+   "Take off the extra: 108 minus 9 equals 99 metres.",
+   "That is 3 equal lengths: 99 divided by 3 equals 33 metres for each equal side.",
+   "Third side equals 33 plus 9 equals 42 metres; check 33 plus 33 plus 42 equals 108.",
+   "So each equal side is 33 metres."
+  ]
+ },
+ "G5C_TRIANGLES_042": {
+  "q": "In a triangle, one angle is 3 times the smallest angle, and the third angle is 45 degrees more than the smallest angle. What is the largest angle of the triangle?",
+  "options": [
+   "81 degrees",
+   "27 degrees",
+   "72 degrees",
+   "108 degrees"
+  ],
+  "hints": [
+   "Call the smallest angle x. Then write the other two angles with x.",
+   "The angles are x, 3x and x plus 45. They add up to 180 degrees.",
+   "A similar one: angles x, 2x and x plus 20 give 4x plus 20 equals 180, so x equals 40 and the angles are 40 degrees, 80 degrees and 60 degrees."
+  ],
+  "steps": [
+   "Angles: x, 3x and x plus 45, so x plus 3x plus x plus 45 equals 180, which is 5x plus 45 equals 180.",
+   "5x equals 180 minus 45 equals 135, so x equals 135 divided by 5 equals 27.",
+   "The angles are 27, 3 times 27 equals 81 and 27 plus 45 equals 72.",
+   "So the largest angle is 81 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_043": {
+  "q": "A triangular roof truss has one angle that is 3 times its smallest angle. Its third angle is 20 degrees more than the smallest. What is the largest angle of the truss?",
+  "options": [
+   "32 degrees",
+   "96 degrees",
+   "52 degrees",
+   "108 degrees"
+  ],
+  "hints": [
+   "Call the smallest angle x. Then write the other two angles with x.",
+   "The angles are x, 3x and x plus 20. They add up to 180 degrees.",
+   "A similar one: angles x, 2x and x plus 20 give 4x plus 20 equals 180, so x equals 40 and the angles are 40 degrees, 80 degrees and 60 degrees."
+  ],
+  "steps": [
+   "Angles: x, 3x and x plus 20, so x plus 3x plus x plus 20 equals 180, which is 5x plus 20 equals 180.",
+   "5x equals 180 minus 20 equals 160, so x equals 160 divided by 5 equals 32.",
+   "The angles are 32, 3 times 32 equals 96 and 32 plus 20 equals 52.",
+   "So the largest angle is 96 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_044": {
+  "q": "In a triangle, one angle is 3 times the smallest angle, and the third angle is 10 degrees more than the smallest angle. What is the largest angle of the triangle?",
+  "options": [
+   "34 degrees",
+   "44 degrees",
+   "102 degrees",
+   "108 degrees"
+  ],
+  "hints": [
+   "Call the smallest angle x. Then write the other two angles with x.",
+   "The angles are x, 3x and x plus 10. They add up to 180 degrees.",
+   "A similar one: angles x, 2x and x plus 20 give 4x plus 20 equals 180, so x equals 40 and the angles are 40 degrees, 80 degrees and 60 degrees."
+  ],
+  "steps": [
+   "Angles: x, 3x and x plus 10, so x plus 3x plus x plus 10 equals 180, which is 5x plus 10 equals 180.",
+   "5x equals 180 minus 10 equals 170, so x equals 170 divided by 5 equals 34.",
+   "The angles are 34, 3 times 34 equals 102 and 34 plus 10 equals 44.",
+   "So the largest angle is 102 degrees."
+  ]
+ },
+ "G5C_TRIANGLES_045": {
+  "q": "A triangle has a base of 22 centimetres, and its height to that base is 21 centimetres. Another side of the same triangle is 33 centimetres long. What is the height drawn to the 33 centimetres side?",
+  "options": [
+   "7 centimetres",
+   "14 centimetres",
+   "31.5 centimetres",
+   "231 centimetres"
+  ],
+  "hints": [
+   "Any side can be the base, with its own height. The area stays the same.",
+   "Find the area from the 22 centimetres base first, then use it with the 33 centimetres side.",
+   "A similar one: base 10 centimetres, height 6 centimetres gives an area of 30 square centimetres. With a 12 centimetres side as base, 12 times height equals 60, so the height is 5 centimetres."
+  ],
+  "steps": [
+   "Area equals one half times 22 times 21 equals 231 square centimetres.",
+   "With the 33 centimetres side as base: one half times 33 times height equals 231, so 33 times height equals 462.",
+   "Height equals 462 divided by 33 equals 14 centimetres.",
+   "So the height to the 33 centimetres side is 14 centimetres."
+  ]
+ },
+ "G5C_TRIANGLES_046": {
+  "q": "Sana's garden has a right-angled triangular corner plot of area 357 square metres. One of the two sides at the right angle is 34 metres. How long is the other side at the right angle?",
+  "options": [
+   "10.5 metres",
+   "714 metres",
+   "323 metres",
+   "21 metres"
+  ],
+  "hints": [
+   "A right-angled triangle is half of a rectangle with the same two short sides.",
+   "So the rectangle would have an area of 2 times 357 square metres, and one of its sides is 34 metres.",
+   "A similar one: a right-angled triangle of area 30 square metres with one short side 6 metres: 6 times other equals 60, so the other side is 10 metres."
+  ],
+  "steps": [
+   "Area equals one half times 34 times other side equals 357.",
+   "So 34 times other side equals 2 times 357 equals 714.",
+   "Other side equals 714 divided by 34 equals 21 metres.",
+   "So the other side is 21 metres."
+  ]
+ },
+ "G5C_TRIANGLES_047": {
+  "q": "A triangle has a base of 12 centimetres, and its height to that base is 11 centimetres. Another side of the same triangle is 33 centimetres long. What is the height drawn to the 33 centimetres side?",
+  "options": [
+   "4 centimetres",
+   "2 centimetres",
+   "30.25 centimetres",
+   "66 centimetres"
+  ],
+  "hints": [
+   "Any side can be the base, with its own height. The area stays the same.",
+   "Find the area from the 12 centimetres base first, then use it with the 33 centimetres side.",
+   "A similar one: base 10 centimetres, height 6 centimetres gives an area of 30 square centimetres. With a 12 centimetres side as base, 12 times height equals 60, so the height is 5 centimetres."
+  ],
+  "steps": [
+   "Area equals one half times 12 times 11 equals 66 square centimetres.",
+   "With the 33 centimetres side as base: one half times 33 times height equals 66, so 33 times height equals 132.",
+   "Height equals 132 divided by 33 equals 4 centimetres.",
+   "So the height to the 33 centimetres side is 4 centimetres."
+  ]
  }
 }
