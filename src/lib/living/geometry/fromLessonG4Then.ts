@@ -23,7 +23,7 @@
  * Nothing here grades, scores or saves, and nothing calls a model.
  */
 
-import type { TeachBeat } from '@/lib/teach/types';
+import type { BoardOp, TeachBeat } from '@/lib/teach/types';
 import { eq, q, type Q } from '../build/rational';
 import { answeredAt, opsBetween, type LivingLesson } from '../lessonParts';
 import type { LessonAccept } from '../registry';
@@ -76,7 +76,8 @@ export function questionRules(beats: TeachBeat[]): number[] {
   const out = new Set<number>();
   if (/\bsquares?\b|\brhombus\b/i.test(asked)) out.add(4);
   if (/\bequilateral\b/i.test(asked)) out.add(3);
-  if (/\brectang\w*|\btwice\b|\bdouble\b|\bhalf\b/i.test(asked)) out.add(2);
+  // 2 lengths and 2 breadths; twice, double, half; a diameter is 2 radii.
+  if (/\brectang\w*|\btwice\b|\bdouble\b|\bhalf\b/i.test(asked) || (/\bradius\b/i.test(asked) && /\bdiameter\b/i.test(asked))) out.add(2);
   if (/\bcomplement\w*|\bright angle|\bsquare corner/i.test(asked)) out.add(90);
   if (/\bsupplement\w*|\bstraight (line|angle)|\btriangles?\b/i.test(asked)) out.add(180);
   if (/\bquadrilaterals?\b|\bfull turn|\bcomplete turn/i.test(asked)) out.add(360);
@@ -141,7 +142,8 @@ export function goOn(lesson: LivingLesson<GeoScene>, beats: TeachBeat[], plainWo
     if (stated.some((s) => eq(s, v))) return { from: 'given' };
     return null;
   };
-  walk: for (let b = reached; b < answered; b++) {
+  // Up to the lesson's answer: a line in the answer's own beat before it may be the last row.
+  walk: for (let b = reached; b <= answered; b++) {
     const bo = beats[b].board ?? [];
     for (let i = b === reached ? at + 1 : 0; i < bo.length; i++) {
       const o = bo[i];
@@ -149,6 +151,7 @@ export function goOn(lesson: LivingLesson<GeoScene>, beats: TeachBeat[], plainWo
       if (o.label && o.tone !== 'given' && o.tone !== 'answer') continue;
       const r = o.tone === 'given' || o.tone === 'answer' ? null : readRow(o.text);
       if (!r) break walk;
+      if (isHelper(r, bo, i, beats, b)) continue;
       const sa = pick(r.a);
       const sb = pick(r.b);
       const c = work(r.a, r.op, r.b);
@@ -170,6 +173,23 @@ export function goOn(lesson: LivingLesson<GeoScene>, beats: TeachBeat[], plainWo
     return { ...lesson, scene: built, after: beats.slice(last.beat + 1), solvedOps: opsBetween(beats, lesson.intro.length, last.beat) };
   }
   return null;
+}
+
+/**
+ * A helper line for the one right after it in the same beat, worked in the head on the way: the same
+ * sum with a number rounded down to its tens ("90 − 30 = 60" before "90 − 35 = 55", "50 + 140 = 190"
+ * before "55 + 145 = 200"), whose result no later line uses. It is passed over; the full line is written.
+ */
+function isHelper(r: { a: Q; op: ThenOp; b: Q; c: Q }, ops: BoardOp[], i: number, beats: TeachBeat[], beat: number): boolean {
+  if (r.op !== '+' && r.op !== '−') return false;
+  const next = ops.slice(i + 1).find((o) => o.op === 'write');
+  const full = next && next.op === 'write' && !next.label ? readRow(next.text) : null;
+  if (!full || full.op !== r.op) return false;
+  const tens = (x: Q, y: Q) => x.d === 1 && y.d === 1 && (eq(x, y) || (x.n % 10 === 0 && y.n > x.n && y.n - x.n < 10));
+  if (!tens(r.a, full.a) || !tens(r.b, full.b) || (eq(r.a, full.a) && eq(r.b, full.b))) return false;
+  // Its result is used by no later line.
+  const later = beats.slice(beat).flatMap((b, k) => (b.board ?? []).filter((o, j) => o.op === 'write' && (k > 0 || j > i + 1)).map((o) => (o as { text: string }).text));
+  return !later.some((t) => numbersOf(t).some((v) => eq(v, r.c)));
 }
 
 /** The stage's result is used, and every row's result but the last is used by a later row. */
