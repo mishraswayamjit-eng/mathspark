@@ -353,11 +353,12 @@ def m_unit_time(rng, k):
     dec = F(m, 60)
     T = h + dec
     need(T * 60 == h * 60 + m and places(dec) <= 2, "hours two ways")
+    hw = "1 hour" if h == 1 else "%d hours" % h
     if tpl == "a":
-        q = "%s %d hours %d minutes. How long is that in hours, written as a decimal?" % (rng.choice(TIMES), h, m)
+        q = "%s %s %d minutes. How long is that in hours, written as a decimal?" % (rng.choice(TIMES), hw, m)
     else:
         name, he, his, him = person(rng)
-        q = "%s studied for %d hours %d minutes on Sunday. Write this time in hours as a decimal." % (name, h, m)
+        q = "%s studied for %s %d minutes on Sunday. Write this time in hours as a decimal." % (name, hw, m)
     hr = lambda x: "%s hours" % n(x)
     ans = hr(T)
     wrong = [
@@ -370,7 +371,7 @@ def m_unit_time(rng, k):
     ]
     hints = [
         "An hour has 60 minutes, so %d minutes is %d sixtieths of an hour." % (m, m),
-        "Work out %d ÷ 60 as a decimal, then add it to the %d whole hours." % (m, h),
+        "Work out %d ÷ 60 as a decimal, then add it to the %s." % (m, "1 whole hour" if h == 1 else "%d whole hours" % h),
         "A similar one: 1 hour 6 minutes. 6 ÷ 60 = 0.1, so it is 1.1 hours.",
     ]
     steps = [
@@ -380,9 +381,9 @@ def m_unit_time(rng, k):
         "So it is %s." % ans,
     ]
     beats = [
-        B("We want %d hours %d minutes written in hours, as a decimal." % (h, m),
-          W("q", "%d hours %d minutes = ? hours" % (h, m), "given", True)),
-        B("The %d hours are whole hours. The %d minutes are part of an hour. How do we find what part?" % (h, m),
+        B("We want %s %d minutes written in hours, as a decimal." % (hw, m),
+          W("q", "%s %d minutes = ? hours" % (hw, m), "given", True)),
+        B("The %s %s. The %d minutes are part of an hour. How do we find what part?" % (hw, "is a whole hour" if h == 1 else "are whole hours", m),
           ask=ASK(["%d ÷ 60" % m, "%d ÷ 100" % m, "%d ÷ 10" % m], 0, "An hour has 60 minutes, so divide the minutes by 60.", rot=k)),
         B("%d divided by 60 is %s." % (m, n(dec)), W("l1", "1 hour = 60 minutes", label=True),
           W("s1", "%d ÷ 60 = %s" % (m, n(dec))), NOTE("s1", "= %s" % n(dec), "of an hour")),
@@ -392,7 +393,7 @@ def m_unit_time(rng, k):
           W("c1", "%s × 60 = %d" % (n(T), h * 60 + m)), W("c2", "%d × 60 + %d = %d" % (h, m, h * 60 + m))),
         B("So it is %s hours. Minutes are sixtieths of an hour, not hundredths." % n(T)),
     ]
-    note = "Yes! %d ÷ 60 = %s, so %d hours %d minutes is %s hours." % (m, n(dec), h, m, n(T))
+    note = "Yes! %d ÷ 60 = %s, so %s %d minutes is %s hours." % (m, n(dec), hw, m, n(T))
     return tpl, item(q=q, ans=ans, ans_note=note, wrong=wrong, hints=hints, steps=steps, lesson_beats=beats, key=("hm", h, m))
 
 

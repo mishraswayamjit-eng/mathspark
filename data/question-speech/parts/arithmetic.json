@@ -10444,7 +10444,7 @@
   ]
  },
  "G5C_DECIMALS_019": {
-  "q": "A train journey takes 1 hours 15 minutes. How long is that in hours, written as a decimal?",
+  "q": "A train journey takes 1 hour 15 minutes. How long is that in hours, written as a decimal?",
   "options": [
    "1.15 hours",
    "1.75 hours",
@@ -10453,7 +10453,7 @@
   ],
   "hints": [
    "An hour has 60 minutes, so 15 minutes is 15 sixtieths of an hour.",
-   "Work out 15 divided by 60 as a decimal, then add it to the 1 whole hours.",
+   "Work out 15 divided by 60 as a decimal, then add it to the 1 whole hour.",
    "A similar one: 1 hour 6 minutes. 6 divided by 60 equals 0.1, so it is 1.1 hours."
   ],
   "steps": [

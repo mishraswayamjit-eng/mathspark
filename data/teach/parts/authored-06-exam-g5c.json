@@ -13706,19 +13706,19 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "We want 1 hours 15 minutes written in hours, as a decimal.",
+    "say": "We want 1 hour 15 minutes written in hours, as a decimal.",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "1 hours 15 minutes = ? hours",
+      "text": "1 hour 15 minutes = ? hours",
       "label": true,
       "tone": "given"
      }
     ]
    },
    {
-    "say": "The 1 hours are whole hours. The 15 minutes are part of an hour. How do we find what part?",
+    "say": "The 1 hour is a whole hour. The 15 minutes are part of an hour. How do we find what part?",
     "ask": {
      "kind": "choose",
      "choices": [
