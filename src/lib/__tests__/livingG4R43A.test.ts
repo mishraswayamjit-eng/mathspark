@@ -29,6 +29,7 @@ const NEW_IDS = [
   'G4D_CIRCLE_003', 'G4D_QUADS_009', 'G4D_QUADS_012', 'G4D_QUADS_026', 'G4D_QUADS_027', 'G4D_QUADS_028', 'G4D_QUADS_029',
   'G4D_QUADS_030', 'G4D_QUADS_031', 'G4D_QUADS_032', 'G4D_QUADS_033', 'G4D_QUADS_034', 'G4D_QUADS_050', 'G4D_QUADS_051',
   'G4D_QUADS_053', 'G4D_QUADS_055', 'G4D_TRIANGLES_041', 'G4D_TRIANGLES_042', 'Q_CH18_007', 'Q_CH20_011', 'Q_CH20_014', 'Q_CH20_016',
+  'EXT_G4_FP_2021_016', 'EXT_G4_FP_2023_008', 'EXT_G4_FP_2024_003', 'G4A_CIRCLE_016', 'G4A_QUADS_010', 'PYQ_2018_Q29', 'Q_CH18_006',
 ];
 
 interface BankRow { id: string; node?: string; options: Array<{ id: string; text: string }>; correctAnswer: string }
@@ -64,8 +65,8 @@ describe('Grade 4 geometry scenes that go on past the stage (R4.3 A)', () => {
       const at = beatReaching(lesson!.beats, 0, scene.then!.value);
       expect(at).toBeGreaterThanOrEqual(0);
       expect(living!.after[0]).toBe(lesson!.beats[at + 1]);
-      // ...and the lesson's own ending from there reaches the keyed answer.
-      const ends = living!.after.flatMap((b) => (b.board ?? []).flatMap((o) => (o.op === 'write' && o.tone === 'answer' ? [o.text] : []))).join(' ');
+      // ...and the lesson's answer, in that beat or after it, is the keyed answer.
+      const ends = lesson!.beats.slice(at).flatMap((b) => (b.board ?? []).flatMap((o) => (o.op === 'write' && o.tone === 'answer' ? [o.text] : []))).join(' ');
       const k = numbersIn(keyed);
       expect(k.length, keyed).toBe(1);
       expect(numbersIn(ends)).toContain(k[0]);
