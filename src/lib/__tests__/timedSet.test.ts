@@ -54,6 +54,11 @@ function many(n: number, prefix: string, over: Partial<TimedSetCandidate> = {}):
   return Array.from({ length: n }, (_, i) => q(`${prefix}${i}`, over));
 }
 
+/** Rows as the database gives them, each with a worked solution (a timed set, like a mock, needs one). */
+function solved(rows: TimedSetCandidate[], steps: unknown[] = [{ text: 'Take 25 from both sides: 9x = 108.' }, { text: 'x = 12.' }]) {
+  return rows.map((r) => ({ ...r, stepByStep: JSON.stringify(steps) }));
+}
+
 const EQUATIONS = { id: 'gr5_equations', grade: 5 };
 const everySource = () => true;
 
@@ -213,7 +218,7 @@ describe('the database side', () => {
   });
 
   it('reads Medium and Hard, usable rows, the mock sources only, of the topic\'s pool', async () => {
-    findMany.mockResolvedValue(many(12, 'm'));
+    findMany.mockResolvedValue(solved(many(12, 'm')));
     await timedSetOfferFor('gr5_equations');
     const where = findMany.mock.calls[0][0].where;
     expect(where.topicId).toBe('grade5');
@@ -224,9 +229,9 @@ describe('the database side', () => {
   });
 
   it('offers a set only where the topic has ten', async () => {
-    findMany.mockResolvedValueOnce(many(10, 'm'));
+    findMany.mockResolvedValueOnce(solved(many(10, 'm')));
     expect(await timedSetOfferFor('gr5_equations')).toEqual({ nodeId: 'gr5_equations', questions: 10, minutes: 15 });
-    findMany.mockResolvedValueOnce(many(9, 'm'));
+    findMany.mockResolvedValueOnce(solved(many(9, 'm')));
     expect(await timedSetOfferFor('gr5_fractions')).toBeNull();
     // Not a timed-set topic: no read at all
     findMany.mockClear();
@@ -234,15 +239,20 @@ describe('the database side', () => {
     expect(findMany).not.toHaveBeenCalled();
   });
 
+  it('leaves out questions with no worked solution, as a generated mock does', async () => {
+    findMany.mockResolvedValueOnce([...solved(many(9, 'm')), ...solved(many(3, 'x'), [{ text: 'The answer is C.' }]), ...solved(many(2, 'y'), [])]);
+    expect(await timedSetOfferFor('gr5_equations')).toBeNull();
+  });
+
   it('a failed read offers nothing and is not cached', async () => {
     findMany.mockRejectedValueOnce(new Error('down'));
     expect(await timedSetOfferFor('gr5_equations')).toBeNull();
-    findMany.mockResolvedValueOnce(many(10, 'm'));
+    findMany.mockResolvedValueOnce(solved(many(10, 'm')));
     expect(await timedSetOfferFor('gr5_equations')).not.toBeNull();
   });
 
   it('builds a set of ten from the pool, avoiding the recent tests', async () => {
-    findMany.mockResolvedValue([...many(12, 'm'), ...many(6, 'h', { difficulty: 'Hard' })]);
+    findMany.mockResolvedValue(solved([...many(12, 'm'), ...many(6, 'h', { difficulty: 'Hard' })]));
     mockTestFindMany.mockResolvedValue([{ responses: [{ questionId: 'm0' }, { questionId: 'm1' }] }]);
     const set = await generateTimedSet('s1', timedSetNode('gr5_equations')!);
     expect(set.totalQuestions).toBe(10);
@@ -254,7 +264,7 @@ describe('the database side', () => {
   });
 
   it('builds nothing for a topic that cannot fill a set', async () => {
-    findMany.mockResolvedValue(many(7, 'm'));
+    findMany.mockResolvedValue(solved(many(7, 'm')));
     mockTestFindMany.mockResolvedValue([]);
     const set = await generateTimedSet('s1', timedSetNode('gr5_equations')!);
     expect(set.totalQuestions).toBe(0);

@@ -2,7 +2,9 @@
  * Timed sets, the database side (server only). The rules are in src/lib/timedSet.ts.
  *
  * One light read per topic: the topic's database pool, Medium and Hard, usable rows,
- * the sources a generated mock may use (`mockSourceWhere`). The selection itself is the
+ * the sources a generated mock may use (`mockSourceWhere`), and, as for a generated mock,
+ * only questions with a worked solution to show in the review (`hasServedWorkedSolution`).
+ * The selection itself is the
  * pure code in timedSet.ts.
  *
  * Whether a topic page offers a set is cached in server memory per topic for an hour
@@ -11,7 +13,9 @@
  */
 
 import { prisma, USABLE_QUESTION_FILTER } from '@/lib/db';
-import { EXAM_PACE_MS_PER_QUESTION, examHardShare, isMockEligibleSource, mockSourceWhere, recentTestQuestions } from '@/lib/mockTest';
+import {
+  EXAM_PACE_MS_PER_QUESTION, examHardShare, hasServedWorkedSolution, isMockEligibleSource, mockSourceWhere, recentTestQuestions,
+} from '@/lib/mockTest';
 import { logError } from '@/lib/logger';
 import type { TopicNode } from '@/data/topicTree';
 import {
@@ -45,9 +49,9 @@ export async function timedSetPoolFor(node: TopicNode): Promise<TimedSetCandidat
       ...mockSourceWhere(),
       ...USABLE_QUESTION_FILTER,
     },
-    select: { id: true, topicId: true, subTopic: true, nodeId: true, difficulty: true, source: true },
+    select: { id: true, topicId: true, subTopic: true, nodeId: true, difficulty: true, source: true, stepByStep: true },
   });
-  return timedSetPool(rows, node, isMockEligibleSource);
+  return timedSetPool(rows.filter(hasServedWorkedSolution), node, isMockEligibleSource);
 }
 
 const TTL_MS = 60 * 60 * 1000;
