@@ -32,6 +32,19 @@ export const QUEST_HEADINGS = {
   windowLit: 'A new window is lit',
 } as const;
 
+/**
+ * The tutor's line to show beside a quest question. A line said while the question was
+ * still open (the welcome "The first question is up.", a hint, a pause) belongs to that
+ * open question: once it is answered, and no new line came with the answer, the line
+ * gives way to the standing line instead of staying up beside the result.
+ *   caption      the tutor's line now ('' for none)
+ *   answered     the question on screen has been answered
+ *   openCaption  the line that was up while this same question was open (null: not known)
+ */
+export function companionCaption(caption: string, answered: boolean, openCaption: string | null): string {
+  return answered && caption !== '' && caption === openCaption ? '' : caption;
+}
+
 /** Camp's line under the heading: true to the session, never a telling-off. */
 export function campLine(right: number, total: number): string {
   if (total <= 0) return 'You reached camp. Nice exploring today!';
