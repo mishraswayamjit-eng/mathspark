@@ -48,12 +48,13 @@ const RULES: Array<{ name: string; re: RegExp; max: number; use: string }> = [
 // What is left (29 Dec 2026, Phase 4 sweep) is all Living Maths board drawing code
 // (src/components/living), which scales its type with the board (em sizes and a few
 // px labels) and is owned by the Living Maths build:
-// XS 2: FlowScene and LivingScene captions. PX 35: board labels (BarBoard 5,
-//   DigitBoard 4, FactorBoard 4, FractionsBoard 2, JourneyBoard 8, PairBoard 6,
-//   journey/parts 2, PlaceBoard 1, Tape 3). UPPER 5: board check labels.
+// XS 2: FlowScene and LivingScene captions. PX 15 (2 Jan 2027, the journey board's
+//   two-mover picture and parts drawn from their type): board labels (BarBoard 2,
+//   DigitBoard 4, FactorBoard 4, FractionsBoard 1, PlaceBoard 1, Tape 3). UPPER 5: board
+//   check labels.
 function MAX_XS(): number { return 2; }
 function MAX_SM(): number { return 0; }
-function MAX_PX(): number { return 35; }
+function MAX_PX(): number { return 15; }
 function MAX_UPPER(): number { return 5; }
 function MAX_DUO(): number { return 0; }
 
