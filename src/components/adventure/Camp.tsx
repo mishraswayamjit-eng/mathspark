@@ -170,7 +170,7 @@ export default function Camp({
               newFrom={movedUp && landmark ? landmark.windowsBefore : undefined}
               initial={initial}
             />
-            <div className="absolute left-[48%] bottom-1 -translate-x-1/2">
+            <div className="absolute left-[58%] bottom-1 -translate-x-1/2">
               <Sparky mood="cheering" size={76} />
             </div>
           </div>

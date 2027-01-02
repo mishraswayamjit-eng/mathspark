@@ -43,7 +43,7 @@ export default function CampScene({ windows, newFrom, initial }: {
   const letter = initial.slice(0, 1).toUpperCase();
 
   return (
-    <svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMax slice" className="block w-full h-full" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" className="block w-full h-full" aria-hidden="true" focusable="false">
       <rect x="0" y="0" width="360" height="200" style={{ fill: C.sky }} />
       <rect x="0" y="90" width="360" height="110" style={{ fill: C.sky2 }} />
       {STARS.map(([x, y, r]) => (
