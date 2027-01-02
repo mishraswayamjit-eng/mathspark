@@ -21,6 +21,7 @@ import type { StepAsk } from '../types';
 import type { RowToken } from './types';
 import { STAR, tokenKey, type DigitFrame, type DigitLine, type DigitNum, type DigitRow, type DigitScene } from './digitTypes';
 import { buildPairs, type PairsInput } from './digitPairs';
+import { buildRule, type RuleInput } from './digitRule';
 import { buildSolve, type SolveInput } from './digitSolve';
 import { factTokens, hash, listOf, lotsAndMore, ordinal, Refuse, refuse, row, sumTokens, tok, WORD } from './digitWords';
 
@@ -55,7 +56,8 @@ export type DigitSceneInput =
   | { id: string; mode: 'missing'; divisor: number; pattern: string; pick: 'smallest' | 'largest' }
   | { id: string; mode: 'nudge'; divisor: number; factors: [number, number]; direction: 'add' | 'take' }
   | SolveInput
-  | PairsInput;
+  | PairsInput
+  | RuleInput;
 
 export function whyNotDigits(input: DigitSceneInput): string | null {
   try {
@@ -80,6 +82,7 @@ function build(input: DigitSceneInput): DigitScene {
   if (input.mode === 'missing') return buildMissing(input);
   if (input.mode === 'solve') return buildSolve(input);
   if (input.mode === 'pairs') return buildPairs(input);
+  if (input.mode === 'rule') return buildRule(input);
   return buildNudge(input);
 }
 
