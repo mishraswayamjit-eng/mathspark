@@ -2345,7 +2345,7 @@ export default function PracticePage() {
                                 />
                                 {shownSteps(bonusQuestion.stepByStep).length > 0
                                   ? <StepByStep steps={shownSteps(bonusQuestion.stepByStep)} />
-                                  : <NoSolutionNote />}
+                                  : <NoSolutionNote hasLesson={teachAvailable} />}
                               </>
                             )}
 
