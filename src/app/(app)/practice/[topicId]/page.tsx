@@ -55,17 +55,10 @@ import { chapterForPractice } from '@/lib/chapters/offer';
 import { LEVEL_LABEL, levelForPractice, levelOffers, practiceHrefWithLevel, type LevelCounts, type LevelOffer, type PracticeLevel } from '@/lib/practice/level';
 import { rememberLevelChoice } from '@/components/topics/LevelPicker';
 import { fetchWithRetry, isAbortError } from '@/lib/practice/fetchWithRetry';
+import { createSaveGate, nextWaitsForSave } from '@/lib/practice/saveGate';
 
 /** How long an open question can sit untouched before the tutor says something, once. */
 const IDLE_SECONDS = 40;
-
-/**
- * How long the next question waits for the answer just given to be saved
- * before it is fetched anyway. The server picks the next question from the
- * recorded answers, so fetching after the save keeps it in step; the cap keeps
- * a slow save from holding the child up.
- */
-const PREFETCH_WAIT_MS = 800;
 
 /**
  * How long the loading screen shows before a calm "still getting it" line is
@@ -189,8 +182,9 @@ export default function PracticePage() {
   // with a question. Null when practice is not on a single topic.
   const [ladder,      setLadder]      = useState<LadderInfo | null>(null);
   // The ladder as moved on by the answer just given, until the server's next
-  // one arrives. The next question is fetched while that answer is still being
-  // saved, so the ladder that comes with it can be one answer behind.
+  // one arrives. The next question waits for that answer to be saved (see
+  // saveGate below), but only up to a cap: past it the ladder that comes with
+  // the question can be one answer behind.
   const answeredLadderRef = useRef<LadderInfo | null>(null);
   // The ladder as it stood just BEFORE that answer. A server ladder that is
   // exactly this one has not caught up with the answer yet; any other one is
@@ -269,9 +263,16 @@ export default function PracticePage() {
   // ── Adaptive fetching refs ──────────────────────────────────────────────────
   // Stable ref for studentId so callbacks never capture a stale closure.
   const studentIdRef      = useRef<string | null>(null);
-  // Pre-fetched next question (filled immediately after user answers).
+  // Pre-fetched next question (fetched once the answer just given is saved).
   const prefetchRef       = useRef<Question | null>(null);
   const isFetchingRef     = useRef(false);
+  // Every answer being saved goes through this gate, and the next question is
+  // asked for only once they are saved (capped): the server picks it from the
+  // recorded answers (the topic ladder, the streak rules). See src/lib/practice/saveGate.ts.
+  const [saveGate] = useState(createSaveGate);
+  // With a picked level the saved answers cannot change the pick: no waiting,
+  // and the next question may be fetched before the one on screen is answered.
+  const waitsForSave = nextWaitsForSave(level);
   // BUG 2 FIX: Guard against double-advance (two "Got it!" buttons, timer + tap, etc.)
   const isAdvancingRef    = useRef(false);
   // BUG 1 FIX: Track every question ID served in this lesson so we never repeat.
@@ -437,9 +438,14 @@ export default function PracticePage() {
   // twenty seconds) before anything rejects. Trying again is safe: the route
   // only reads, and the address (with the seen ids) is built once, so a try
   // that was given up on can never put a question on screen.
+  //
+  // It first waits for the answers already given to be saved (at most
+  // SAVE_WAIT_CAP_MS), so the server picks with every first answer counted;
+  // not with a picked level, where the saved answers cannot change the pick.
   const fetchOneAdaptive = useCallback(async (): Promise<Question | null> => {
     const sid = studentIdRef.current;
     if (!sid) return null;
+    if (waitsForSave) await saveGate.settled();
     const excludeParam = Array.from(seenQuestionIdsRef.current).join(',');
     const subTopicEncoded = subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : '';
     const confidence = confidenceRef.current;
@@ -478,7 +484,7 @@ export default function PracticePage() {
     // Client-side duplicate guard: reject if we've already shown this question
     if (seenQuestionIdsRef.current.has(q.id)) return null;
     return q;
-  }, [topicId, subTopicParam, chapterEncoded, levelEncoded, router]);
+  }, [topicId, subTopicParam, chapterEncoded, levelEncoded, router, waitsForSave, saveGate]);
 
   // Ask the confidence question at most once per topic per day, and never on
   // the topic ladder (it would change nothing there).
@@ -636,7 +642,8 @@ export default function PracticePage() {
   }
 
   // Resolves once the answer has been saved, or has been put in the queue
-  // (never rejects), so the caller can fetch the next question after it.
+  // (never rejects). It is tracked by the save gate, so the next question is
+  // fetched after it (see fetchOneAdaptive).
   function submitAttempt(payload: AttemptPayload, onXpAwarded?: (xp: number) => void): Promise<void> {
     // If it has to wait in the queue, it keeps the time it was really given.
     const forQueue: AttemptPayload = { ...payload, answeredAt: new Date().toISOString() };
@@ -644,7 +651,7 @@ export default function PracticePage() {
       queueAttempt(forQueue);
       return Promise.resolve();
     }
-    return fetch('/api/attempts', {
+    const saved = fetch('/api/attempts', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(payload),
@@ -659,20 +666,8 @@ export default function PracticePage() {
         if (onXpAwarded && data?.xpAwarded) onXpAwarded(data.xpAwarded);
       })
       .catch((err) => { logError('[practice] save attempt', err); queueAttempt(forQueue); });
-  }
-
-  // Fetch the next question ahead of time, once the answer just given has been
-  // saved (so the server picks from the up-to-date record), or after a short
-  // wait if the save is slow.
-  function prefetchAfter(saved: Promise<void>) {
-    let started = false;
-    const go = () => {
-      if (started) return;
-      started = true;
-      prefetchNext();
-    };
-    const cap = setTimeout(go, PREFETCH_WAIT_MS);
-    saved.then(() => { clearTimeout(cap); go(); });
+    saveGate.track(saved);
+    return saved;
   }
 
   // ── Online / offline listeners ─────────────────────────────────────────────
@@ -1075,8 +1070,10 @@ export default function PracticePage() {
         } else {
           setPhase('intro');
         }
-        // Immediately prefetch the second question
-        prefetchNext();
+        // With a picked level the second question can be fetched now (the answer
+        // to the first cannot change it). Otherwise it is fetched once the first
+        // answer is saved (handleAnswer), so the server picks it with that answer counted.
+        if (!waitsForSave) prefetchNext();
       })
       .catch((err) => {
         // The page closed (or React set it up twice in development): nothing to show.
@@ -1091,7 +1088,7 @@ export default function PracticePage() {
 
   // ── Advance to next question ───────────────────────────────────────────────
   // Questions are fetched one at a time from the adaptive engine.
-  // We pre-fetch the next question as soon as the user answers, so the advance
+  // We pre-fetch the next question once the user's answer is saved, so the advance
   // is instant in the common case; a brief loading screen covers the rare miss.
   const advance = useCallback(() => {
     // BUG 2 FIX: Prevent double-advance from two "Got it!" buttons, timer+tap, etc.
@@ -1330,10 +1327,10 @@ export default function PracticePage() {
       });
     }
 
-    // Record attempt (offline-aware); show XP float only when server confirms XP was awarded
-    let saved: Promise<void> = Promise.resolve();
+    // Record attempt (offline-aware); show XP float only when server confirms XP was awarded.
+    // Sent before the next question is asked for below, so the save gate holds it.
     if (studentId) {
-      saved = submitAttempt(
+      submitAttempt(
         {
           questionId: currentQuestion.id,
           topicId,
@@ -1365,10 +1362,12 @@ export default function PracticePage() {
     track('question_answered', { topicId, correct });
 
     // Pre-fetch next adaptive question during the result display window, so
-    // advance() finds it ready and shows no loading gap. It is fetched once the
-    // answer above has been saved: the server chooses from the recorded answers.
+    // advance() finds it ready and shows no loading gap. It is asked for once
+    // the answer above has been saved (the save gate, in fetchOneAdaptive): the
+    // server chooses from the recorded answers. Moving on before then waits for
+    // this same fetch (the loading screen covers the gap).
     if (!isReviewing && qIndex + 1 < LESSON_SIZE) {
-      prefetchAfter(saved);
+      prefetchNext();
     }
     // No moving on by itself: the child presses "Next" when ready, so the
     // lesson ("See it move") can be reached after a right answer too.
@@ -1656,7 +1655,8 @@ export default function PracticePage() {
       if (!q) { setLoadFailed(false); setPhase('error'); return; }
       setQuestions([q]);
       setPhase('answering');
-      prefetchNext();
+      // As at the start: fetched ahead only with a picked level.
+      if (!waitsForSave) prefetchNext();
     }).catch((err) => {
       if (isAbortError(err)) return; // the page closed
       // The first question of the new lesson could not be fetched, even after
@@ -1760,11 +1760,13 @@ export default function PracticePage() {
         onConfidence={askConfidence ? (confidence) => {
           confidenceRef.current = confidence;
           try { localStorage.setItem(confidenceKey, new Date().toDateString()); } catch { /* storage unavailable */ }
-          // The second question was picked before we knew this: pick it again with the signal.
+          // If the second question was already picked (or is being picked) without
+          // this, pick it again with the signal. Usually it is not fetched yet: it
+          // is asked for after the first answer, and takes the signal then.
           if (confidence !== 'medium') {
             if (isFetchingRef.current) {
               discardPrefetchRef.current = true;   // the fetch in flight did not know this
-            } else {
+            } else if (prefetchRef.current) {
               prefetchRef.current = null;
               prefetchNext();
             }
