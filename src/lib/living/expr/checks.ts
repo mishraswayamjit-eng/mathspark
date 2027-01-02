@@ -70,6 +70,14 @@
  *      answer line is that one number, copied from the order line, and ringed; a "which is?"
  *      turn offers the list's numbers and the one that works is that number; for a statement,
  *      the order line is the statement and it is ringed. No marker, no hops, no notes, no check lines.
+ *  20. parts (Grade 4): the lesson's single steps, each true, at least three, and at least one
+ *      bringing together the results of two earlier steps; every result but the last is used by
+ *      exactly one later step and the last makes the value; no step goes back to a number an
+ *      earlier step made and a step has since used; the ladder does exactly those steps, one per
+ *      solving line, in order, with the same numbers. A scene has parts or a run, not both.
+ *  14 also covers a sign box (Grade 4): the template has exactly one box, the start line is the
+ *      part before it (as written, letters still in), the part after it reads, and the keyed sign
+ *      is true of the two parts' values (with the given values put in for any letters).
  */
 
 import * as R from '../build/rational';
@@ -200,6 +208,7 @@ function check(scene: ExprScene, bad: (msg: string) => void): void {
   // 14-16. Claims, runs and derived letters.
   if (scene.claim) checkClaim(scene, answer, bad);
   if (scene.run) checkRun(scene, firstSolve, answer, bad);
+  if (scene.parts) checkParts(scene, firstSolve, answer, bad);
   if (scene.derived) checkDerived(scene, given, bad);
 
   // 13 and 18. The number-line strip.
@@ -813,6 +822,25 @@ function checkClaim(scene: ExprScene, answer: number, bad: (msg: string) => void
       if (!scene.given || scene.given.length === 0) bad('claim: an equation side with no values for its letters');
       break;
     }
+    case 'box': {
+      const boxes = claim.template.match(BOX) ?? [];
+      if (boxes.length !== 1) { bad('claim: the template does not have exactly one box'); break; }
+      if (!['<', '>', '='].includes(claim.sign)) { bad('claim: a sign that does not compare'); break; }
+      const [left, right] = claim.template.split(BOX).map((p) => p.trim());
+      if (tidyText(left) !== start) bad('claim: the start line is not the part before the box');
+      if (!tidyText(right)) { bad('claim: the part after the box does not read'); break; }
+      const given = new Map<string, Q>((scene.given ?? []).map((g) => [g.letter, R.parseDecimal(g.value)]));
+      try {
+        const l = evaluateText(left, given);
+        const r = evaluateText(right, given);
+        if (!R.eq(l, value)) bad('claim: the part before the box is not worth the value');
+        const c = R.cmp(l, r);
+        if ((c < 0 ? '<' : c > 0 ? '>' : '=') !== claim.sign) bad('claim: the keyed sign is not true of the two parts');
+      } catch {
+        bad('claim: the two parts cannot be worked out');
+      }
+      break;
+    }
     case 'values': {
       const s = sides(claim.equation);
       if (!s) { bad('claim: the equation is not "expression = number"'); break; }
@@ -851,6 +879,46 @@ function checkRun(scene: ExprScene, firstSolve: number, answer: number, bad: (ms
     const made = note ? line.tokens.find((t) => t.id === note.at) : undefined;
     if (!made || made.kind !== 'num' || !R.eq(numValue(made.text), c)) bad(`run: line ${firstSolve + i} does not make ${m[4]}`);
   });
+}
+
+/** 20 (Grade 4): the ladder does the lesson's steps that come together from parts, in order. */
+function checkParts(scene: ExprScene, firstSolve: number, answer: number, bad: (msg: string) => void): void {
+  const parts = scene.parts ?? [];
+  if (parts.length < 3) bad('parts: fewer than three steps');
+  if (scene.run) bad('parts: a scene with both parts and a run');
+  if (scene.given || scene.numberLine || scene.check !== 'undo') bad('parts: not a plain ladder');
+  const solving = scene.lines.slice(firstSolve, answer + 1);
+  if (solving.length !== parts.length) { bad('parts: the ladder does not have one line per step'); return; }
+  const steps = parts.map((text) => RUN_LINE.exec(text));
+  if (steps.some((m) => !m)) { bad('parts: a step is not "number sign number = number"'); return; }
+  const ms = steps as RegExpExecArray[];
+  // Which earlier result each step uses: the latest not yet used, with that value.
+  const used = new Array<boolean>(ms.length).fill(false);
+  let joins = 0;
+  ms.forEach((m, i) => {
+    const a = numValue(m[1]);
+    const b = numValue(m[3]);
+    const c = numValue(m[4]);
+    if (!R.eq(apply(a, m[2] as ExprOp, b), c)) bad(`parts: step ${i} (${parts[i]}) is not true`);
+    let takes = 0;
+    for (const v of [a, b]) {
+      for (let j = i - 1; j >= 0; j--) {
+        if (!used[j] && R.eq(numValue(ms[j][4]), v)) { used[j] = true; takes++; break; }
+      }
+    }
+    if (takes === 2) joins++;
+    // A step that makes again a number an earlier step made and a step has since used is the
+    // lesson checking (going back to where it was), not working.
+    if (ms.slice(0, i).some((e, j) => used[j] && R.eq(numValue(e[4]), c))) bad(`parts: step ${i} (${parts[i]}) goes back to a number already used`);
+    const line = solving[i];
+    const note = line.frames.flatMap((f) => f.notes ?? []).find((n) => n.place === 'slot');
+    if (!note || note.text !== `${m[1]} ${m[2]} ${m[3]}`) bad(`parts: line ${firstSolve + i} does not do step ${i} (${parts[i]})`);
+    const made = note ? line.tokens.find((t) => t.id === note.at) : undefined;
+    if (!made || made.kind !== 'num' || !R.eq(numValue(made.text), c)) bad(`parts: line ${firstSolve + i} does not make ${m[4]}`);
+  });
+  if (joins === 0) bad('parts: no step brings two parts together');
+  if (used.slice(0, -1).some((u) => !u)) bad('parts: a step whose result is never used');
+  if (!R.eq(numValue(ms[ms.length - 1][4]), parseValue(scene.value))) bad('parts: the last step does not make the value');
 }
 
 /** 16: each derived letter's value is its expression worked out from the others. */

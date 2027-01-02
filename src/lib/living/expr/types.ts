@@ -131,6 +131,9 @@ export interface ExprLine {
  *              and make it true;
  *   side       the keyed option is an equation with letters ("5Z + 6 = 7Z − 8"); the start
  *              line is its left side, and the lesson's own ending does the right side.
+ *   box        Grade 4, "which sign goes in the box?": the keyed sign (<, > or =) goes in the
+ *              one box of `template` ("18 × 18 + 24 □ 17 × 19 + 30"); the start line is the
+ *              part before the box, and the lesson's own ending does the other side and compares.
  * `target`, when there is one, is the number the start line must come to.
  */
 export type ExprClaim =
@@ -139,7 +142,8 @@ export type ExprClaim =
   | { kind: 'signs'; template: string; signs: string[]; target?: string }
   | { kind: 'brackets'; plain: string; inner: string; target?: string }
   | { kind: 'values'; equation: string }
-  | { kind: 'side'; text: string };
+  | { kind: 'side'; text: string }
+  | { kind: 'box'; template: string; sign: '<' | '>' | '=' };
 
 export interface ExprScene {
   board: 'expr';
@@ -153,6 +157,13 @@ export interface ExprScene {
    * solving line does exactly one of them (rule 15).
    */
   run?: string[];
+  /**
+   * Grade 4: the lesson wrote single steps that come together from parts ("11 × 12 = 132",
+   * "6 × 20 = 120", "132 + 120 = 252"), which the scene writes as one line ("11 × 12 + 6 × 20")
+   * and works out: these are the lesson's lines, in order, and each solving line does exactly
+   * one of them (rule 20).
+   */
+  parts?: string[];
   /** Letters whose values come from the others: { letter: 'c', expr: 'b − a' } (rule 16). */
   derived?: { letter: string; expr: string }[];
   /** What the expression comes to, exactly, as written on the answer line: "7.42", "13". */
