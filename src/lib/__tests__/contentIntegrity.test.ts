@@ -186,7 +186,8 @@ const BANK_CEILINGS: Record<Flag, Record<number, number>> = {
   noRealHint: { 2: 764, 3: 667, 4: 0, 5: 0, 6: 478, 7: 471, 8: 459, 9: 461 },
   // No wrong option has a note a child may read that gives a reason.
   // (Grade 3 is 772 on rel-4-1a: kindNote.ts now also hides placeholder notes such as "Correct!".)
-  noUsefulNote: { 2: 800, 3: 772, 4: 1, 5: 361, 6: 969, 7: 749, 8: 478, 9: 490 },
+  // (Grade 5 361 -> 15 on rel-4-1, 2 Jan 2027: the past-paper notes and the G5B_/G5C_ rows, which all carry notes.)
+  noUsefulNote: { 2: 800, 3: 772, 4: 1, 5: 15, 6: 969, 7: 749, 8: 478, 9: 490 },
   // Praises a wrong option, or a step/hint names a letter that is not the key.
   misleading: { 2: 0, 3: 25, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
   // Key not among the options, an empty option, or two options the same.
@@ -324,8 +325,9 @@ describe('content integrity ratchets: dead ends', () => {
       }
     }
     if (PRINT) console.log('empty levels', emptyLevels.join(', '));
+    // None on 2 Jan 2027 (rel-4-1: the G5C Easy questions filled gr5_operations1 and gr5_triangles);
     // gr5_operations1:Easy and gr5_triangles:Easy on 1 Jan 2027 (with AI_QUESTIONS_SERVE off).
-    expect(emptyLevels.length, emptyLevels.join(', ')).toBeLessThanOrEqual(2);
+    expect(emptyLevels.length, emptyLevels.join(', ')).toBeLessThanOrEqual(0);
   });
 
   it('lesson quiz items with no worked solution do not grow (the quiz format has no solution field)', () => {
