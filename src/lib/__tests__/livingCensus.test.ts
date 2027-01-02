@@ -42,9 +42,12 @@ const FLOORS: Record<string, number> = {
   // ledger scenes stopped being served when every part of a bar had to carry its own value
   // (AIGEN 25704843, a62bebf7, 4dcb7702; see src/lib/__tests__/livingLedger.test.ts).
   // 56 until Jan 2027; raised by re-measuring after the G5B exam-level questions were added.
-  gr5_profitloss: 94,
-  gr5_interest: 118,
-  gr5_speed: 89,
+  // 94 until 2 Jan 2027; raised when the exam lessons were reshaped and the bar board read cost prices by pieces.
+  gr5_profitloss: 142,
+  // 118 until 2 Jan 2027 (interest round four on the bar board, reshaped exam lessons).
+  gr5_interest: 140,
+  // 89 until 2 Jan 2027 (the journey board's unit changes, crossings, return trips, samples, meetings).
+  gr5_speed: 136,
   gr5_angles: 121,
   gr5_triangles: 29,
   gr5_area: 176,
