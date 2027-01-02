@@ -60,6 +60,8 @@ export interface ExprSceneInput {
   claim?: ExprScene['claim'];
   /** Carried onto the scene: the lesson's run of single steps that the start line writes as one. */
   run?: string[];
+  /** Carried onto the scene (Grade 4): the lesson's steps that come together from parts. */
+  parts?: string[];
   /** Carried onto the scene: letters whose values come from the others. */
   derived?: ExprScene['derived'];
   /**
@@ -577,6 +579,7 @@ function build(input: ExprSceneInput): ExprScene {
       lines,
       ...(input.claim ? { claim: input.claim } : {}),
       ...(input.run ? { run: input.run } : {}),
+      ...(input.parts ? { parts: input.parts } : {}),
       ...(input.derived && input.derived.length > 0 ? { derived: input.derived } : {}),
     };
   }
@@ -653,6 +656,7 @@ function build(input: ExprSceneInput): ExprScene {
     lines,
     ...(input.claim ? { claim: input.claim } : {}),
     ...(input.run ? { run: input.run } : {}),
+    ...(input.parts ? { parts: input.parts } : {}),
     ...(input.derived && input.derived.length > 0 ? { derived: input.derived } : {}),
   };
 }
