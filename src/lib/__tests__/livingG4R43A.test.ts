@@ -41,6 +41,8 @@ const NEW_IDS = [
 const SIDE_IDS = ['G4A_TRIANGLES_008', 'G4D_TRIANGLES_045', 'G4D_TRIANGLES_046', 'Q_CH19_018'];
 /** A rectangle's other side back from its area (buildG4RectBack.ts): the scene ends on the keyed answer. */
 const RECT_IDS = ['G4D_QUADS_023', 'G4D_QUADS_024', 'G4D_QUADS_025', 'Q_CH20_024'];
+/** The area from the circumference: back to the radius along the lesson's route, handing back there (fromLessonG4.ts). */
+const CIRCLE_IDS = ['G4D_CIRCLE_022', 'G4D_CIRCLE_023', 'G4D_CIRCLE_024', 'G4D_CIRCLE_025'];
 
 interface BankRow { id: string; node?: string; options: Array<{ id: string; text: string }>; correctAnswer: string }
 
@@ -127,6 +129,30 @@ describe('Grade 4 geometry scenes that go on past the stage (R4.3 A)', () => {
     });
   }
 
+  for (const id of CIRCLE_IDS) {
+    it(`${id}: back to the radius along the lesson's route, handing back where the lesson writes it`, () => {
+      const row = rows.get(id)!;
+      const lesson = teachFor(id)!;
+      const living = livingLessonFor(row.node ?? row.topic, id, lesson.beats, keyedText(row), [4, 5]);
+      expect(living, id).not.toBeNull();
+      const scene = living!.scene as GeoScene;
+      expect(scene.kind).toBe('circleBack');
+      expect(geometryProblems(scene)).toEqual([]);
+      expect(g4GateProblems(living!, lesson.beats)).toEqual([]);
+      const at = beatReaching(lesson.beats, 0, scene.result.value);
+      expect(living!.after[0]).toBe(lesson.beats[at + 1]);
+      const written = lesson.beats.slice(0, at + 1).flatMap((b) => (b.board ?? []).flatMap((o) => (o.op === 'write' ? [o.text.replace(/\s+/g, ' ')] : [])));
+      for (const ln of scene.lines.filter((l) => l.work?.kind === 'calc')) expect(written, id).toContain(ln.work!.text.replace(/\s+/g, ' '));
+    });
+  }
+
+  it('a lesson that goes back to the radius its own way (2 × 22 = 44 first) gets no circle scene', () => {
+    const row = rows.get('EXT_G4_FP_2023_033')!;
+    const lesson = teachFor('EXT_G4_FP_2023_033')!;
+    const living = livingLessonFor(row.node ?? row.topic, row.id, lesson.beats, keyedText(row), [4, 5]);
+    expect(living === null || (living.scene as GeoScene).kind !== 'circleBack').toBe(true);
+  });
+
   it('the sides back from the perimeter or the area give nothing for any Grade 5 question, or without the Grade 4 accept', () => {
     let seen = 0;
     for (const topic of getTopicsForGrade(5)) {
@@ -156,7 +182,7 @@ describe('the new Grade 4 scenes on the stage', () => {
   const rows = new Map(bank(4).map((r) => [r.id, r]));
   const overlap = (a: { x0: number; y0: number; x1: number; y1: number }, b: typeof a) => a.x0 < b.x1 - 0.01 && b.x0 < a.x1 - 0.01 && a.y0 < b.y1 - 0.01 && b.y0 < a.y1 - 0.01;
   it('keep every label on the stage and clear of the others, and draw the shape big enough to read', () => {
-    for (const id of [...NEW_IDS, ...SIDE_IDS, ...RECT_IDS]) {
+    for (const id of [...NEW_IDS, ...SIDE_IDS, ...RECT_IDS, ...CIRCLE_IDS]) {
       const row = rows.get(id)!;
       const lesson = teachFor(id)!;
       const scene = livingLessonFor(row.node ?? row.topic, id, lesson.beats, keyedText(row), [4, 5])!.scene as GeoScene;
